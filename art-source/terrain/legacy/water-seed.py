@@ -4,10 +4,10 @@ with the bank and shelf drawn in, the stamps and the compose stamp list.
 
     python3 terrain/legacy/water-seed.py [swatch|masks]     (from art-source/)
 
-Swatch (terrain/water-spring-swatch.png, 64 by 64, seamless on 16): open surface on X3
-with soft X4 patches (smooth noise on the 64 px torus, ordered dither at the edge) and
-short shallow diagonal ripple marks, an X5 tail and an X6 head, kept inside the 16 px
-windows so a piece never shows half a mark.
+Swatch (terrain/water-spring-swatch.png, 64 by 64, seamless on 16): open surface on X3,
+short shallow diagonal ripple marks (X5 tail, X6 head) and X4 sheen lenses, all kept
+inside the 16 px windows so any window tiles with any other and a piece never shows half
+a mark.
 
 Masks (terrain/water-spring-mask.png): one layer. The water piece holds the whole pond
 edge inside the water cells' own half: from the land in, a raised bank of rounded earth
@@ -19,7 +19,9 @@ distance field t, so they join across every piece seam: t = min(distance to land
 R - distance to the water core E), E the water at least R from land; the second term
 rounds the water's outer corners, the first its inner ones. The lumps and stones are
 Voronoi cells of point sets periodic on 16 px (a piece's own pixel = map pixel mod 16),
-so they match across seams too. Edge variants differ by stamps (lumps, reeds)."""
+so they match across seams too. Edge variants differ by stamps (lumps, reeds). The bands fit in the 8 px half of
+the water cell (a full piece has none), so bank, ink and shelf share those 8 px, and
+the grass fringe covers 1 to 3 px of the bank."""
 import json
 import os
 import sys
@@ -40,10 +42,11 @@ BITS = RULES["corner_bits"]
 PLAIN = {v: k for k, v in RULES["pieces"].items()}
 DIAG = [d["name"] for d in RULES["diagonal"]["pieces"].values()]
 EDGES = ["edge-top", "edge-bottom", "edge-left", "edge-right"]
-R = 8.0     # corner rounding: the water core is the water at least R px from land
-BANK = 2.6  # bank width (distance from land), before the lumps
-BULGE = 1.3  # a lump pushes the bank edge out by up to this, the gaps pull it in
-SHELF = 2.6  # the shelf after the ink line (the foam row included)
+R = 8.0     # corner rounding: the water core is the water at least R px from land; a core
+#             under 16 px (a one tile 45 degree inlet, whose core is a few dots) is dropped
+BANK = 3.0  # bank width (distance from land), before the lumps
+BULGE = 0.9  # a lump pushes the bank edge out by up to this, the gaps pull it in
+SHELF = 3.2  # the shelf after the ink line (the foam row included)
 
 
 def tok(t):
@@ -148,10 +151,10 @@ def dist_to(g):
     return np.sqrt(d2.min(-1))
 
 
-def periodic_points(seed, spacing, jitter):
-    """A jittered grid of points on the 16 px torus: (x, y, hash) tuples."""
+def periodic_points(seed, k, jitter):
+    """A jittered k by k grid of points on the 16 px torus: (x, y, hash) tuples."""
     out = []
-    k = C // spacing
+    spacing = C / k
     for j in range(k):
         for i in range(k):
             off = (spacing / 2) * (j % 2)  # rows offset half a step: a looser hex grid
@@ -180,8 +183,8 @@ def voronoi(points, u, v):
     return best
 
 
-LUMPS = periodic_points("lump", 4, 2.6)
-STONES = periodic_points("stone", 4, 2.2)
+LUMPS = periodic_points("lump", 3, 2.6)
+STONES = periodic_points("stone", 3, 2.2)
 
 
 def water_mask(name):
@@ -192,11 +195,11 @@ def water_mask(name):
     v, u = np.mgrid[-PAD:C + PAD, -PAD:C + PAD].astype(float)
     dl = dist_to(~g)
     e = g & (dl >= R)
-    t = np.minimum(dl, R - dist_to(e)) if e.any() else dl
+    t = np.minimum(dl, R - dist_to(e)) if e.sum() >= 16 else dl
     # lumps: each bank pixel belongs to its nearest lump centre; near the centre the
     # bank reaches further into the water, between lumps it notches in
     ldx, ldy, ld, ld2, lh = voronoi(LUMPS, u, v)
-    rad = 2.0 + 0.9 * lh
+    rad = 2.6 + 1.0 * lh
     bulge = BULGE * (1 - np.clip(ld / rad, 0, 1.4) ** 2)
     edge = BANK + bulge
     bank = g & (t < edge)
@@ -214,9 +217,9 @@ def water_mask(name):
     # shelf: stones as Voronoi cells, X5 body, X4 in the crevices, X6 glint top left
     sdx, sdy, sd, sd2, sh = voronoi(STONES, u, v)
     out[shelf] = tok("X5")
-    crev = shelf & (sd2 - sd < 0.9) & (sh > 0.0)
+    crev = shelf & (sd2 - sd < 0.7) & (sdy > -0.5)  # crevices on the lower sides only
     out[crev] = tok("X4")
-    glint = shelf & ~crev & (sdx < -0.3) & (sdy < -0.3) & (sd < 1.6) & (sd > 0.6)
+    glint = shelf & ~crev & (sdx < -0.3) & (sdy < -0.3) & (sd < 1.9) & (sd > 0.9)
     out[glint] = tok("X6")
     # foam: the water pixels touching the ink, dotted in 2 by 2 blocks
     near_ink = np.zeros_like(ink)
@@ -262,7 +265,6 @@ STAMP_ART = {
     # reed base: three dark stems rising from the bank edge
     "water-reed": ["..C3....", "..C3..C4", "C2C3..C3", "C2C2C2C2", "L1L1L1.."],
     "water-ripple": ["....X6X6", "X5X5X6..", ],
-    "water-foam": ["X7..X7..X7"],
     "bank-lump": ["..D3D3..", "D3D3Y1D2", "Y1D2D2D1", "..D1D1.."],
 }
 
@@ -281,7 +283,7 @@ def write_stamps():
 
 def stamp_lines(cells):
     """Edge variants: a bank lump stamp on -v2, a reed clump on -v3; full variants get a
-    lily pad, a ripple and foam dots (left in the list for hand moves)."""
+    lily pad or a ripple (left in the list for hand moves)."""
     lines = ["# Water stamps (seeded by legacy/water-seed.py; edit by hand from now on).",
              "# cell: stamp.png x y [shift], coordinates in the cell"]
     for name, m in cells.items():
@@ -294,14 +296,14 @@ def stamp_lines(cells):
             cx = int(np.clip(xs.mean(), 3, 10)) if base in ("edge-left", "edge-right") else 4 + int(h01(name) * 6)
             cy = int(np.clip(ys.mean(), 3, 10)) if base in ("edge-top", "edge-bottom") else 4 + int(h01(name, 1) * 6)
             if k == 1:
-                lines.append(f"{name}: bank-lump.png {cx - 2} {cy - 2}")
+                lines.append(f"{name}: ../stamps/bank-lump.png {cx - 2} {cy - 2}")
             else:
-                lines.append(f"{name}: water-reed.png {cx - 2} {cy - 3}")
-    lines.append("full-v3: water-lily.png 2 5")
-    lines.append("full-v3: water-lily-bud.png 4 5")
-    lines.append("full-v4: water-ripple.png 6 9")
-    lines.append("full-v5: water-lily.png 4 9")
-    lines.append("full-v6: water-foam.png 3 7")
+                lines.append(f"{name}: ../stamps/water-reed.png {cx - 2} {cy - 3}")
+    lines.append("full-v3: ../stamps/water-lily.png 2 5")
+    lines.append("full-v3: ../stamps/water-lily-bud.png 4 5")
+    lines.append("full-v4: ../stamps/water-ripple.png 6 9")
+    lines.append("full-v5: ../stamps/water-ripple.png 3 4")
+    lines.append("full-v6: ../stamps/water-ripple.png 8 3")
     return lines
 
 

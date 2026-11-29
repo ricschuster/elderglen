@@ -4,6 +4,8 @@
 # cell, a lone earth cell, a tilled bed with a watered patch on field earth, and open grass
 # (right and bottom) for the tone zones. Two parallel 45 degree paths each way leave a one tile diagonal strip of grass
 # between them (rules diagonal.strip).
+# A pond (~, water) bottom right: a rounded outline with 45 degree runs, a one tile
+# inlet to the left, its right corner touching a straight path, the rest in grass.
 gggggggggggggggggggggggggggggggg
 gggpppppppppppppggggpggggggggggg
 gggpgggggggggggpgpgggggggggggggg
@@ -20,11 +22,11 @@ gggeettwwwttteeggggggggggpgggggg
 gggeettwwwttttegggggggggggpggggg
 gggeetttttttteeggggggggggggpgggg
 gggeeeeeeeeeeeegggggggggggggpggg
-ggggggggggggggpgpggggggggggggggg
-gggggggggggggpgpgggggggggggggggg
-ggggggggggggpgpggggggggggggggggg
-gggggggggggpgpgggggggggggggggggg
-ggggggggggpgpggggggggggggggggggg
-gggggggggpgggggggggggggggggggggg
-ggggggggpggggggggggggggggggggggg
-gggggggpgggggggggggggggggggggggg
+ggggggggggggggpgpgggg~~~~gggpggg
+gggggggggggggpgpgggg~~~~~~~gpggg
+ggggggggggggpgpgggg~~~~~~~~~pggg
+gggggggggggpgpggggg~~~~~~~~~pggg
+ggggggggggpgpggg~~~~~~~~~~ggpggg
+gggggggggpggggggggg~~~~~~gggpggg
+ggggggggpggggggggggg~~~~ggggpggg
+gggggggpggggggggggggggggggggpggg

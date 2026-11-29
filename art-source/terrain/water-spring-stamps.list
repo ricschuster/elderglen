@@ -1,0 +1,15 @@
+# Water stamps (seeded by legacy/water-seed.py; edit by hand from now on).
+# cell: stamp.png x y [shift], coordinates in the cell
+edge-top-v2: ../stamps/bank-lump.png 2 4
+edge-bottom-v2: ../stamps/bank-lump.png 4 6
+edge-left-v2: ../stamps/bank-lump.png 4 7
+edge-right-v2: ../stamps/bank-lump.png 6 6
+edge-top-v3: ../stamps/water-reed.png 6 3
+edge-bottom-v3: ../stamps/water-reed.png 7 5
+edge-left-v3: ../stamps/water-reed.png 4 2
+edge-right-v3: ../stamps/water-reed.png 6 1
+full-v3: ../stamps/water-lily.png 2 5
+full-v3: ../stamps/water-lily-bud.png 4 5
+full-v4: ../stamps/water-ripple.png 6 9
+full-v5: ../stamps/water-ripple.png 3 4
+full-v6: ../stamps/water-ripple.png 8 3
