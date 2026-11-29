@@ -10,12 +10,9 @@ handoffs hold that. Full history to 2026-11-11 is in the archive.
 
 ## FOCUS NOW: art (owner, 2026-11-29)
 
-The owner picks the art up next, ahead of the M3b list. Note 115 (sprite sheet pipeline,
-settled in outline) and note 99. Open, in order: detail layer storage (recommended: named
-objects in a Tiled object layer), the joint pieces where diagonals meet straight paths and
-plazas, sheet names, portraits pencil or pixel (witch test in
-`art-source/witch-pixel-portrait-test/`), then a style target (one farm corner, one villager),
-then the note 115 build order.
+The owner picks the art up next, ahead of the M3b list. Note 115 (sprite sheet pipeline) is
+settled: joints, detail layer, sheet names, portraits pixel from pencil (note 15). Open, in
+order: a style target (one farm corner, one villager; note 99), then the note 115 build order.
 
 ## NOW: finish M3b (agreed 2026-11-12)
 

@@ -1,6 +1,6 @@
 # 115 Sprite sheet pipeline
 
-Status: **settled in outline** (2026-11-29; details still open, see the end). The owner chose image files seeded from the code art (note 99,
+Status: **settled** (2026-11-29; the last details were settled the same day). The owner chose image files seeded from the code art (note 99,
 2026-11-29). This note designs how that works: where the files live, how they are laid out
 and named, how today's code art becomes the first sheets, how the game loads them, and how
 the code painters retire. It changes no rule, number or map layout. Open questions are at
@@ -41,7 +41,7 @@ facings and a four frame walk.
    one folder per family (`art/items/`, `art/crops/`, `art/people/`, `art/terrain/`, ...). A
    sheet is a grid of fixed cells (16 by 16 for most families). Beside each sheet sits a
    small JSON file naming its cells in order (`items-goods.png` and `items-goods.json`:
-   `["egg", "milk", "honey", ...]`). An editor's own working file (an `.aseprite` file, say)
+   see "Sheet list and cell names" for the format). An editor's own working file (an `.aseprite` file, say)
    may sit beside the PNG, but the PNG is what the game reads.
 2. **One sheet per kind, not one per picture.** About 30 sheets, so an artist sees a whole
    kind side by side (all fish, all spring crops) and keeps them consistent. Cells are added
@@ -106,8 +106,7 @@ facings and a four frame walk.
   fixes everywhere; a few variant pieces picked at random break up open ground. Buildings,
   trees, rocks and fences are whole sprites (note 99). A sparing, hand-placed detail layer
   adds one-off touches where a map needs character (the square, festival spots). Not Stardew,
-  which places every tile by hand (saved page Modding:Maps). Left to design: how the detail
-  layer is stored in the map files.
+  which places every tile by hand (saved page Modding:Maps). Storage: see below.
 - **Piece set: 16 per ground type per season, dual grid** (owner, 2026-11-29, after comparing
   `art-source/autotile-test/compare_16_vs_47.png` and `compare_matched.png`; the owner preferred
   the 16 look in both). Pieces sit on cell corners, half a tile off the map grid; the map
@@ -116,18 +115,89 @@ facings and a four frame walk.
   drawn full width (the drawn edge is the cell edge, so it matches where you can walk) and cells
   touching only at a corner join. Staircase edges on diagonals are handled by:
   - **Diagonal pieces** (`diagonals_and_edges.png`): 10 more per ground type (4 outer corners, 4
-    inner corners, 2 joins) cut at 45 degrees. The painter uses one only where the same piece
-    repeats one cell along the 45 degree line, so diagonal runs become straight lines while
-    plazas, lone cells and holes keep round corners. That makes 26 pieces per type per season.
+    inner corners, 2 joins) cut at 45 degrees. That makes 26 pieces per type per season.
+  - **Painter rule and joints** (owner, 2026-11-29, `joints.png` panel 3, script
+    `make_joints.py`): the painter uses a diagonal piece only where the same piece repeats in a
+    run of 3 or more along the 45 degree line, and never on an outer corner that sits on a
+    straight edge of 2 or more pieces. So diagonal runs become straight lines, while plaza
+    corners, path feet, lone cells and holes keep round corners. No joint pieces: where a
+    diagonal meets a straight path or a plaza a one-tile step stays, and the detail layer
+    smooths it where a map needs it. Not Stardew, which places every tile by hand.
   - **Edge variants:** 2 or 3 versions of each straight edge piece (a grass notch, a path bulge,
     a tuft), picked by a stable random per spot, to break the regular rhythm.
   - **The detail layer** on diagonals that matter, and the map habit of straight runs with bends.
+- **Detail layer storage** (owner, 2026-11-29):
+  - **Named objects.** Each map gets a Tiled object layer `detail`. A mark is a point object
+    whose `name` is a detail sheet cell name (for example `path-crack-2`), at a pixel
+    position. No tile numbers, so the export script can reorder sheets freely. Tiled shows
+    the marks as dots, not pictures. Not Stardew, which uses tile layers by tile number (saved
+    page Modding:Maps, which also warns that reordering a tilesheet breaks maps).
+  - **Snapped to 4 px**, so a mark can sit on the dual grid joints half a tile off the map
+    grid. Not Stardew (tile grid only).
+  - **Seasons:** a mark is placed once. Each season's detail sheet has its own picture for
+    that name; a season with no cell for it draws nothing (flowers gone in winter).
+  - **Two layers** (Stardew has Front and AlwaysFront): `detail` is flat, drawn over the
+    ground and autotile pieces and under people, crops and objects. `detail-front` is drawn
+    over everything, the player included, for overhanging leaves and roof edges. Neither has
+    collision or any game effect; anything that blocks or sorts by depth stays a whole sprite
+    (note 99).
+  - **Defaults, not asked:** festival and other variants use the existing suffix rule
+    (`detail-night-market`, `detail-front-night-market`), shown under the same flags as the
+    other variant layers (ADR 0014). No flip or rotate; a mirrored mark is its own cell. A
+    map test checks that every name exists in the detail sheets and every position is a
+    multiple of 4. Claude places marks by script; the layout page (note 87) shows them later.
+
+## Sheet list and cell names (owner, 2026-11-29)
+
+Counted from the running game on 2026-11-29: 1,035 textures, of which about 990 are painted
+pictures in about 40 key families (the rest are text labels, the two map canvases and the
+placeholder tile strip, which get no sheet).
+
+- **File names:** `art/<family>/<family>-<kind>[-<season>].png`, with the name file beside
+  it under the same name. Season sheets hold the same names in each season; the loader picks
+  the current season's sheet.
+- **Name files list full texture keys** (owner): `items-fish.json` lists `"icon-carp"`, the
+  exact key the game asks for, so a code search for a key finds its cell. The file is
+  `{ "cell": [16, 16], "names": [...] }`; the cell size is per sheet. Not Stardew, which finds
+  sprites by position with no names.
+- **Layout (default, not asked):** 16 cells to a row, filled left to right, new cells at the
+  end. Pictures smaller than the cell sit bottom centre, so anchors match today's sprites.
+- **Item icons by kind, about 12 sheets** (owner): `items-seeds`, `items-crops`,
+  `items-forage`, `items-fish`, `items-minerals` (ores, gems, geodes), `items-artifacts`,
+  `items-dishes`, `items-artisan`, `items-tools`, `items-wear` (rings, boots, hats, clothes),
+  `items-materials`, `items-misc`. The export script sorts each icon with the same lookups
+  the game uses today (`iconKey` in `src/scenes/art.ts`); anything unmatched goes to
+  `items-misc`. Not Stardew, which (from memory, not checked) keeps most items on one big
+  object sheet.
+- **The other families (default, not asked):**
+
+  | Folder | Sheets | Keys today |
+  | --- | --- | --- |
+  | `art/crops/` | `crops-stages`, one row per crop | `crop-<id>-<stage>` (108) |
+  | `art/placed/` | `placed-machines` (machines, tappers, sprinklers, crab pots, garden pot), `placed-furniture`, `placed-decor` (farm decor, wallpaper and floors, lights, chests), `placed-ponds` (80 by 80 cells) | `machine-*`, `furniture-*`, `farmdecor-*`, `decor-*`, `light-*`, `chest-*`, `fish-pond*` |
+  | `art/nature/` | `nature-<season>` (trees, fruit trees, stumps, weeds, grass, twig), `nature-rocks` (no season), `nature-forage` | `tree-*`, `fruit-*`, `stump-*`, `weed`, `grass`, `twig`, `rock-*`, `forage-*` |
+  | `art/creatures/` | `creatures` | `creature-*` (16) |
+  | `art/animals/` | `animals` (32 by 32 cells, the horse included) | `animal-*`, `steed` |
+  | `art/people/` | named when the note 15 body is drawn (layers: body, clothes, hair, hats) | `player`, `villager-*`, `hat-shape` |
+  | `art/terrain/` | `terrain-<ground>-<season>`, one per ground type; interiors and the mines have no season | none (painted into the map canvas) |
+  | `art/detail/` | `detail-<season>`, flat and front marks together (the map layer decides the draw order) | none (new) |
+  | `art/ui/` | `ui-frame` | `ui-frame` |
+
+- **Autotile cell names, descriptive** (owner). Pieces are named by where the ground type
+  sits in the four corners (tl, tr, bl, br) of the dual grid piece:
+  - `full` (all four), `corner-tl` and so on (one corner), `edge-top`, `edge-bottom`,
+    `edge-left`, `edge-right` (two on one side), `inner-tl` and so on (three, named by the
+    missing corner), `join-tlbr` and `join-trbl` (two opposite). The empty piece is not drawn.
+    That is 15 cells.
+  - Diagonals: `diag-corner-tl` and so on, `diag-inner-tl` and so on, `diag-join-tlbr`,
+    `diag-join-trbl` (10).
+  - Variants add `-v2`, `-v3`: `edge-top-v2` (edge variants), `full-v2` (open ground).
+  Not Stardew, whose map tiles are numbered positions on a tilesheet (saved page
+  Modding:Maps).
 
 ## Still open
 
-- Where a diagonal meets a straight path or a plaza corner, the joint pieces need a look on the
-  style target (the test shows a cut plaza corner where a diagonal runs into it).
-- How the detail layer sits in the map files (a Tiled layer with its own small tileset is the
-  likely fit with ADR 0014).
-- The sheet list and cell names per family, made by the export script.
-- Portraits: pencil or pixel, after the owner's look at the witch test (note 99).
+Nothing in this note. Portraits were settled 2026-11-29 as pixel art from the owner's pencil
+(note 15 decision 1); they go in `art/portraits/`, one sheet per person,
+`portraits-<person>.png`, 64 by 64 cells named `portrait-<person>-<expression>`
+(`portrait-hattie-neutral`), neutral first. Next: the style target (note 99).
