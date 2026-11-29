@@ -3,11 +3,11 @@ Spring ground swatches for note 116 step 3, 64 by 64, seamless (everything wraps
 
     python3 terrain/legacy/swatch-seed.py [grass|earth|path|tilled ...]   (from art-source/)
 
-grass:  rule 4 noise in four turf tones (U2 to U5), made by annealing a small energy
-        model: vertical light-over-dark steps are rewarded (a blade with a lit tip),
-        same tone neighbours are penalised (mostly single pixels), tone shares held to
-        the targets, a faint smooth field shifts the tone a little (no flat patches).
-        Round 2: calmer and darker, then explicit blades (U2 root, U4/U5 tip) on top.
+grass:  four turf tones (U2 to U5). Round 1 was rule 4 fine noise and read as carpet;
+        round 2 a calmer noise with lit flecks, still static at 4x. Round 3: a quiet U3
+        field with sparse U2 grain, and jittered groups of 2 or 3 leaning blades (U2
+        root, U4 body, U5 tip) so blades read at 4x; rule 4's single pixel share is
+        given up for that (owner and coordinator, 2026-11-29).
 earth:  dirt 2 bulk with earth Y0/Y1 near tone grain, rounded 3 to 6 px stones.
 path:   track J1 bulk with J0/J2 grain, soft scuffs, larger stones, some in groups.
 tilled: soil S2 bulk, S1/S3 grain, dark S0 dots on a jittered 4 px grid.
@@ -65,67 +65,58 @@ def put(a, x, y, v):
 
 
 # ---- grass --------------------------------------------------------------------------
+# Round 3: readable blade groups on a quiet field. Templates are drawn leaning right and
+# mirrored for a left lean (30 percent): T lit tip (U5), b blade body (U4), r dark root
+# (U2) that separates each group from the field.
+BLADES = [
+    (["T.T", "b.b", "b.b", ".b.", ".r."], 3),              # V
+    (["..T", "T.b", "b.b", "bb.", "rr."], 3),              # leaning pair
+    ([".T..", ".b.T", "Tb.b", "bbb.", "rrr."], 3),         # Y of three
+    ([".T", ".b", "b.", "b.", "r."], 2),                   # single, leaning
+    (["T..", "b.T", "b.b", ".bb", ".rr"], 3),              # pair
+    (["..T.", "T.b.", "b.b.", "b.bT", ".bb.", ".rr."], 2),  # tall fan of three
+    (["T", "b", "b", "r"], 1),                             # single, upright
+]
+BLADE_STEP = {"T": 5, "b": 4, "r": 2}
+BLADE_AREA = 50  # about one group per 50 px, at least 6 px apart
+
+
 def grass(seed=116):
-    """Round 2: a calmer anneal (vertical same tones allowed, darker shares, few loose
-    lights), then explicit blades on top: a U2 root, U3 body, U4 or U5 tip, jittered."""
+    """Round 3: the field is mostly U3 with sparse U2 grain and a few soft U2 clusters,
+    and single U4 grain only (U4 and U5 belong to the blades). Blade groups sit jittered,
+    never on a lattice, each inside one 16 px window so window pairings show no seam."""
     rng = random.Random(seed)
-    tones = [ix("turf", s) for s in (2, 3, 4, 5)]
-    target = np.array([0.07, 0.63, 0.27, 0.03])
-    field = smooth_field(rng, 2.0)
-    t = np.array([[rng.choices(range(4), target)[0] for _ in range(N)] for _ in range(N)])
-    w_same_h, w_same_v, w_up, w_far, w_diag, w_share, w_field = 0.15, 0.05, 0.3, 1.2, 0.1, 400.0, 0.08
-    counts = np.bincount(t.ravel(), minlength=4).astype(float)
-
-    def local(x, y, k):
-        e = 0.0
-        up, dn = t[(y - 1) % N, x], t[(y + 1) % N, x]
-        lf, rt = t[y, (x - 1) % N], t[y, (x + 1) % N]
-        e += w_same_h * ((k == lf) + (k == rt))
-        e += w_same_v * ((k == up) + (k == dn))
-        e -= w_up * ((up == k + 1) + (k == dn + 1))
-        e += w_far * sum(abs(k - n) >= 2 for n in (up, dn, lf, rt))
-        diag = (t[(y - 1) % N, (x - 1) % N], t[(y - 1) % N, (x + 1) % N],
-                t[(y + 1) % N, (x - 1) % N], t[(y + 1) % N, (x + 1) % N])
-        e += w_diag * sum(k == d for d in diag)  # no checkerboard
-        if k == 3:  # the light tone belongs to blades, not the ground noise
-            e += 0.8
-        e -= w_field * field[y, x] * (k - 1.5)
-        return e
-
-    temp = 2.0
-    for sweep in range(SWEEPS):
-        for _ in range(N * N):
-            x, y = rng.randrange(N), rng.randrange(N)
-            old, new = t[y, x], rng.randrange(4)
-            if new == old:
-                continue
-            c2 = counts.copy()
-            c2[old] -= 1
-            c2[new] += 1
-            d_share = w_share * (((c2 / (N * N) - target) ** 2).sum()
-                                 - ((counts / (N * N) - target) ** 2).sum()) * 100
-            d = local(x, y, new) - local(x, y, old) + d_share
-            if d < 0 or rng.random() < math.exp(-d / temp):
-                t[y, x] = new
-                counts = c2
-        temp = max(0.25, temp * 0.9)
-    # blades: about one per 20 px, at least 3 px apart, root at the bottom
-    for x, y in spaced_points(rng, N * N // BLADE_AREA, 3, edges=False):
-        n = rng.choice((2, 3, 3))
-        tip = 3 if rng.random() < 0.9 else 2
-        col = [0, tip] if n == 2 else [0, 1, tip]
-        lean = rng.choice((0, 0, 0, -1, 1))
-        for k, s in enumerate(col):
-            dx = lean if (k == n - 1) else 0
-            t[(y - k) % N, (x + dx) % N] = s
-        above = ((y - n) % N, (x + lean) % N)
-        if t[above] >= 2:  # the tip stands against a calmer pixel above it
-            t[above] = 1
+    tones = [ix("turf", s) for s in range(8)]
+    t = np.full((N, N), 3, int)
+    t[smooth_field(rng, 0.9) < -2.0] = 2
+    smooth_field(rng, 0.9)  # round 3 dropped the U4 clusters; keeps the random stream
+    r = np.array([[rng.random() for _ in range(N)] for _ in range(N)])
+    t[r < 0.06] = 2
+    t[(r >= 0.06) & (r < 0.075)] = 4
+    gap = int(math.sqrt(BLADE_AREA) * 0.85)
+    shapes, weights = zip(*BLADES)
+    placed, tries = [], 0
+    while len(placed) < N * N // BLADE_AREA and tries < 300000:
+        tries += 1
+        shape = rng.choices(shapes, weights)[0]
+        flip = rng.random() < 0.3
+        x, y = rng.randrange(N), rng.randrange(N)  # (x, y): bottom left of the group
+        if y % 16 < len(shape) - 1 or x % 16 > 16 - len(shape[0]):
+            continue  # the group would straddle a window edge
+        if all(min(abs(x - q[0]), N - abs(x - q[0])) ** 2
+               + min(abs(y - q[1]), N - abs(y - q[1])) ** 2 >= gap * gap for q, _, _ in placed):
+            placed.append(((x, y), shape, flip))
+    for (x, y), shape, flip in placed:
+        h = len(shape)
+        for j, row in enumerate(shape):
+            row = row[::-1] if flip else row
+            for i, c in enumerate(row):
+                if c in BLADE_STEP:
+                    t[(y - h + 1 + j) % N, (x + i) % N] = BLADE_STEP[c]
+                if c == "T" and j == 0 and t[(y - h) % N, (x + i) % N] >= 4:
+                    t[(y - h) % N, (x + i) % N] = 3  # a calm pixel above the top tips
     return np.array(tones)[t]
 
-
-BLADE_AREA = 14
-SWEEPS = 0  # round 2: the base is plain random grain; blades give the structure
 
 # ---- dirt ---------------------------------------------------------------------------
 # Rounded stones, rows top to bottom: l lit (top left), b body, d dark (bottom right).
