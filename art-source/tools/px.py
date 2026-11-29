@@ -154,6 +154,8 @@ def from_text(text):
         if not line.strip():
             continue
         body = re.sub(r"^\s*\d+ ", "", line.rstrip())  # optional row number
+        # `L6*12` repeats a token 12 times (handy for flat zones such as mass maps)
+        body = re.sub(r"(..)\*(\d+)", lambda m: m.group(1) * int(m.group(2)), body)
         if len(body) % 2:
             raise SystemExit(f"odd row length: {line!r}")
         row = []
@@ -306,13 +308,19 @@ def hist(x, bins=5):
 
 def cmd_compare(a):
     out = os.path.abspath(a.out or os.path.join(
-        SHOTS, "compare-" + os.path.splitext(os.path.basename(a.png))[0] + ".png"))
+        SHOTS, "compare-" + os.path.splitext(os.path.basename(a.png))[0]
+        + ("-crop" if a.region else "") + ".png"))
     if not out.startswith(SHOTS + os.sep):
         raise SystemExit(f"compare writes only under {SHOTS} (it holds reference pixels)")
     idx = read_indexed(a.png)
     ref = np.array(Image.open(a.ref).convert("RGB"))
     z = a.zoom
-    ours = zoom(composite(idx, a.bg), z).convert("RGB")
+    comp = composite(idx, a.bg)
+    if a.region:  # crop both to the same box before zooming
+        x, y, w, h = parse_region(a.region, idx.shape[1], idx.shape[0])
+        comp, ref = comp[y:y + h, x:x + w], ref[y:y + h, x:x + w]
+        idx = idx[y:y + h, x:x + w]
+    ours = zoom(comp, z).convert("RGB")
     refz = zoom(ref, z)
     W = refz.width + ours.width + 30
     img = Image.new("RGB", (W, max(refz.height, ours.height) + 24), (40, 36, 44))
@@ -334,15 +342,15 @@ def cmd_compare(a):
 
 
 # ---- stamp --------------------------------------------------------------------------
-def shifted(st, shift):
-    if not shift:
+def shifted(st, shift, floor=0):
+    if not shift and not floor:
         return st
     out = st.copy()
     for i in np.unique(st):
         if i:
             r, s = RAMP_OF[i], STEP_OF[i]
             top = max(k for (rr, k) in INDEX_OF if rr == r)
-            out[st == i] = INDEX_OF[(r, min(top, max(0, s + shift)))]
+            out[st == i] = INDEX_OF[(r, min(top, max(min(s, floor), s + shift)))]
     return out
 
 
@@ -354,8 +362,24 @@ def paste(target, st, x, y):
                 target[y + dy, x + dx] = st[dy, dx]
 
 
+# Mass map zone (its step on a 7 step ramp, 0 to 6) to (shift, floor) for every stamp
+# pixel: the light cap lifts the stamp a step, the mid zones keep or drop it, and nothing
+# goes below step 1 (so the gaps stay a step above the outline) except in the deep shadow
+# (zone 0 or 1), where the highlights go and the gaps merge into the darkest tone.
+MASS_SHIFT = [(-4, 0), (-4, 0), (-2, 1), (-1, 1), (-1, 1), (0, 1), (1, 1)]
+
+
+def mass_shift(mass, st, x, y):
+    """Shift from the mass zone under the stamp's centre; None outside the mass."""
+    cx, cy = x + st.shape[1] // 2, y + st.shape[0] // 2
+    if not (0 <= cy < mass.shape[0] and 0 <= cx < mass.shape[1]) or not mass[cy, cx]:
+        return None
+    return MASS_SHIFT[min(6, STEP_OF[mass[cy, cx]])]
+
+
 def cmd_stamp(a):
     target = read_indexed(a.target)
+    mass = read_indexed(a.mass) if a.mass else None
     if a.list:  # lines: stamp.png x y [shift]; '#' comments; paths relative to the list
         base = os.path.dirname(os.path.abspath(a.list))
         cache, n = {}, 0
@@ -367,8 +391,14 @@ def cmd_stamp(a):
                 p = os.path.join(base, line[0])
                 if p not in cache:
                     cache[p] = read_indexed(p)
-                paste(target, shifted(cache[p], int(line[3]) if len(line) > 3 else 0),
-                      int(line[1]), int(line[2]))
+                x, y = int(line[1]), int(line[2])
+                shift, floor = int(line[3]) if len(line) > 3 else 0, 0
+                if mass is not None:
+                    m = mass_shift(mass, cache[p], x, y)
+                    if m is None:  # the mass map is also the silhouette
+                        continue
+                    shift, floor = shift + m[0], m[1]
+                paste(target, shifted(cache[p], shift, floor), x, y)
                 n += 1
         print(f"stamped {n} times into {a.target}")
     else:
@@ -432,6 +462,7 @@ def main():
     s.add_argument("--zoom", type=int, default=4)
     s.add_argument("--bg", default="grass")
     s.add_argument("--out", help="must be under docs/reference/stardew/screenshots/")
+    s.add_argument("--region", help="x,y,w,h: crop both before zooming (use --zoom 8 or more)")
     s.set_defaults(f=cmd_compare)
     s = sub.add_parser("stamp", help="paste a stamp (index 0 skipped); or --list a file")
     s.add_argument("stamp", nargs="?")
@@ -440,6 +471,8 @@ def main():
     s.add_argument("y", type=int, nargs="?", default=0)
     s.add_argument("--shift", type=int, default=0, help="move every pixel N steps on its ramp")
     s.add_argument("--list", help="placement file: stamp.png x y [shift] per line")
+    s.add_argument("--mass", help="mass map PNG: each placement adds the shift of the zone "
+                   "under the stamp's centre and is skipped where the map is transparent")
     s.set_defaults(f=cmd_stamp)
     s = sub.add_parser("outline", help="set edge pixels (touching transparency) to step 0")
     s.add_argument("png")

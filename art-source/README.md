@@ -20,6 +20,19 @@ Open the PNG directly: it is indexed and carries the palette. To load the palett
 own, use the palette menu, Load Palette, and pick `palette/elderglen.gpl`. Keep the
 sprite in Indexed colour mode and transparent colour index 0; save as PNG.
 
+## Form first: silhouette, mass map, then stamps
+
+Paint the big form before any detail. An object with texture (a tree crown, a bush) gets a
+mass map beside it, `objects/<name>-mass.png`: same size, a few flat zones on the leaf ramp
+(`L6` light cap, `L5` upper mid, `L4` and `L3` lower mid, `L2` shadow, `L0` deep shadow),
+edited through `px txt` like any image (`L6*12` in the text repeats a token). Its outline is
+the silhouette. Then `stamp --list stamps/crown-r4.list --mass objects/tree-mass.png` places
+the stamps: each takes the shift of the zone under its centre (highlight, body and edge
+move together; in the deep shadow the highlights go and the gaps merge) and is skipped
+outside the mass. Judge the form at a glance first, the leaves second. The crown is rebuilt
+as `new`, stamp the trunk, `stamp --list --mass`, `outline --ramp leaf`, then hand patches
+through `txt` and `png`.
+
 ## The loop
 
 1. Look: `python3 tools/px.py txt objects/tree.png --region 8,52,44,16` prints a text grid.
@@ -37,7 +50,8 @@ sprite in Indexed colour mode and transparent colour index 0; save as PNG.
    dark and bright share, outline violations; `--show` lists them).
 6. Compare: `python3 tools/px.py compare objects/tree.png docs/reference/stardew/screenshots/ref/ref-tree.png`
    writes the side by side only under the git ignored `docs/reference/stardew/screenshots/`
-   and prints value and saturation histograms. Never commit that picture.
+   and prints value and saturation histograms. Never commit that picture. `--region x,y,w,h
+   --zoom 8` crops both to the same box for a close look.
 7. Show: `python3 tools/px.py render objects/tree.png --zoom 4 --bg grass`.
 
 Other commands: `new <png> w h` (empty canvas). Run tools from the repo root or
