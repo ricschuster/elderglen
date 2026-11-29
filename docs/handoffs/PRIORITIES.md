@@ -8,6 +8,15 @@ or issue for detail. Move finished items and built-status detail to
 `PRIORITIES_ARCHIVE.md` in the same pull request. Do not keep a session log here; the
 handoffs hold that. Full history to 2026-11-11 is in the archive.
 
+## FOCUS NOW: art (owner, 2026-11-29)
+
+The owner picks the art up next, ahead of the M3b list. Note 115 (sprite sheet pipeline,
+settled in outline) and note 99. Open, in order: detail layer storage (recommended: named
+objects in a Tiled object layer), the joint pieces where diagonals meet straight paths and
+plazas, sheet names, portraits pencil or pixel (witch test in
+`art-source/witch-pixel-portrait-test/`), then a style target (one farm corner, one villager),
+then the note 115 build order.
+
 ## NOW: finish M3b (agreed 2026-11-12)
 
 The exit test is "bundles 1 to 26 can be filled". Work this list top to bottom; the first
@@ -40,9 +49,8 @@ Built 2026-11-21 (handoff 2026-11-21j): #991 wedding movement (player wedding on
 
 Alongside: the wiki (#910, note 100; built for every category, every item has a picture; text cleared for crops, fish, forage, items, places and rooms; draft text left for bundles, recipes, people and five gem names; left: owner reads the draft text and clears flags, gift lists (`giftsDraft`), people prose with the voice sheets, hosting after M3d), Stardew checks rows (open: SC-188 only; the rest answered or closed as ours, on purpose, 2026-11-17). M4 hosting spike filed as #948.
 
-Designed 2026-11-24: notes 108 to 113 (#1014 to #1018). **Built 2026-11-24 (handoffs 2026-11-24b and c, headless):** #1014 guest screens (groups 1 to 5), #1015 guests off the farm (steps 1 to 4 plus the finishing pass: slayer screen, fishing bar, ice and pier, bombs), #1016 guest cabins, #1017 festivals with several players, guest copies follow the host's results (`worldfx`), note 106 step 8, Social player rows. Sim (#181): sprinklers, can refill, deterministic per seed; still no Last Seat in 168 days (note 16). **Left for the owner:** play all of it with two players (none was run in a browser), and the sim pacing options in note 16. **Build list next:** note 113 (after the M4 groups); loose ends in handoff 2026-11-25.
 
-Built 2026-11-25 (handoff 2026-11-25, headless): #1018 year two; sim trace (note 16); per-player guest settings, wardrobe, friendship and villager marriage; furniture, chests and machines in any house; cabin move and demolish with a lost and found box. Decided: Specialty Fish 4 of 4 and the Last Seat after all 26 (Stardew); note 114 odd requests (M5). **Later session:** sim bot only (river and lake pots, Cook's and Host's letters and tea), 20-run rerun.
+M4 built headless 2026-11-24 and 2026-11-25 (#1014 to #1018, detail in `PRIORITIES_ARCHIVE.md`); left the owner's two-player play and note 113 (#1024). Sim (#181) rerun 2026-11-29: Trap Catch works, the hall never finishes (note 16).
 
 2026-11-29 (handoff 2026-11-29): #876 festival rulings built and all six in-place festivals passed by hand. **Parked build list** (not started): guest `worldfx` drift (quests, achievements, guide, wallet); guest letters beyond the Feast letter; a guest's villager spouse in the cabin (spouse room, children, divorce chest, other players at the wedding); M4 leftovers (guest animals, guest pile pickup, camp chest, villager lock); small fixes (pier gate tile, chest colour repaint, the pearl with one free slot). The spouse and M4 items stop on design gaps.
 
