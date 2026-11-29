@@ -91,6 +91,17 @@ facings and a four frame walk.
 4. People on the note 15 body (new drawing), then the animals.
 5. From here on, art improvement is editing sheets (note 99's style rules), family by family.
 
+## Owner answers (2026-11-29)
+
+- **People: yes**, the note 15 body as part of this work (16 by 32, four facings, walk frames,
+  layers). Stardew does the same (saved page Modding:NPC data).
+- **Who draws: Claude**, family by family, with the owner's review before each merge.
+- **Editor:** follows from Claude drawing. Claude works on the PNG files directly with scripts
+  (palette indexed edits, looking at each result as an image), so no editor is required. The
+  owner may open any sheet in any PNG editor to look or touch up. Aseprite stays optional; it
+  has a command line mode Claude could drive if layered working files are ever wanted.
+- **The land: under discussion.** See below.
+
 ## Open questions for the owner
 
 1. The editor. Recommended: Aseprite (paid, or free to build from source); LibreSprite is a
