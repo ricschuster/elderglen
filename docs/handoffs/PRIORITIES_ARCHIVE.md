@@ -508,3 +508,11 @@ Item 5, **#951: play M3b end to end.** A checklist plus the stage jumper (note 4
 M4 paragraph before 2026-11-20:
 
 M4 built headless 2026-11-18h (note 53). Two-tablet plus desktop check ran **2026-11-19f** (handoff 2026-11-19f): join by discovery and typed address, clock, read-only menus, till/plant/water, blocking with the jam pass, guest bin, host drop and the night report with beds all work by hand. Fixed on the way: lobby crash, empty packs, guest report day, duplicate names. **Next:** guest harvest and other tools, guest shop by hand, marriage flow by hand, villager lock (needs guest courtship first), file saves before release, `late-game-100` on the SM-T500. Layout page (slices 1 to 5) waits for the owner's look.
+
+---
+
+## Moved 2026-11-29
+
+Designed 2026-11-24: notes 108 to 113 (#1014 to #1018). **Built 2026-11-24 (handoffs 2026-11-24b and c, headless):** #1014 guest screens (groups 1 to 5), #1015 guests off the farm (steps 1 to 4 plus the finishing pass: slayer screen, fishing bar, ice and pier, bombs), #1016 guest cabins, #1017 festivals with several players, guest copies follow the host's results (`worldfx`), note 106 step 8, Social player rows. Sim (#181): sprinklers, can refill, deterministic per seed; still no Last Seat in 168 days (note 16). **Left for the owner:** play all of it with two players (none was run in a browser), and the sim pacing options in note 16. **Build list next:** note 113 (after the M4 groups); loose ends in handoff 2026-11-25.
+
+Built 2026-11-25 (handoff 2026-11-25, headless): #1018 year two; sim trace (note 16); per-player guest settings, wardrobe, friendship and villager marriage; furniture, chests and machines in any house; cabin move and demolish with a lost and found box. Decided: Specialty Fish 4 of 4 and the Last Seat after all 26 (Stardew); note 114 odd requests (M5). **Later session:** sim bot only (river and lake pots, Cook's and Host's letters and tea), 20-run rerun.

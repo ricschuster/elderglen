@@ -9,13 +9,14 @@ import {
   festivalMapFor,
   type Festival,
   enterProblem,
-  FESTIVAL_RETURN,
   festivalDayToday,
   leaveFestival,
   counterOf,
 } from "../core/festivals";
 import { itemById } from "../core/items";
 import type { GameState } from "../core/save";
+import { homeDoor, type HomeDoor } from "../core/homes";
+import { LOCAL_PLAYER } from "../core/players";
 import {
   TABLE_SIZE,
   groupOf,
@@ -138,16 +139,19 @@ export class FestivalScene extends Phaser.Scene {
     });
   }
 
-  /** Leave a festival map: the clock moves on and the player is back at the farm. */
+  /**
+   * Leave a festival: the clock moves on and the player is back at their own door on the farm (note 14, owner
+   * 2026-11-29, Stardew), from a festival map or one held in place alike.
+   */
   private goHome(): void {
     // With other players the festival ends when every player has chosen to leave; the host sends everyone home.
     const net = currentSession();
     if (net)
       return festivalAsk(net, { kind: "festival-leave" }, (why) => {
         if (why !== undefined) return this.say(why);
-        this.close(false);
+        this.close(false, homeDoor(this.state, net.localId));
       });
-    this.close(true, { map: "farm", entry: FESTIVAL_RETURN });
+    this.close(true, homeDoor(this.state, LOCAL_PLAYER));
   }
 
   private enter(): void {
@@ -455,7 +459,10 @@ export class FestivalScene extends Phaser.Scene {
   }
 
   /** Close the screen. Leaving a festival you went to moves the clock on. */
-  private close(left: boolean, goto?: { map: string; entry: string }): void {
+  private close(
+    left: boolean,
+    goto?: HomeDoor | { map: string; entry: string },
+  ): void {
     if (left) leaveFestival(this.state);
     this.scene.stop();
     this.scene.resume("farm", goto ? { goto } : undefined);

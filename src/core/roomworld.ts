@@ -1,6 +1,7 @@
 // The RoomWorld adapter over a real GameState (note 53, steps 2, 5, 6 and 7 together). The Room
 // asks it to admit guests, apply intents, step the day end and make snapshots. Free of Phaser and
 // the DOM. Only a small first set of intent kinds is wired (see `apply`).
+import { queueFeastLetter } from "./feastexchange";
 import { DAY_END as CLOCK_END } from "./clock";
 import { DayEndTracker, type DayEndDecision, type Presence } from "./dayend";
 import {
@@ -645,7 +646,11 @@ export class GameRoomWorld implements RoomWorld {
     this.lastVillagerNews = {};
     for (const id of g.players.ids) {
       if (id === LOCAL_PLAYER) continue;
-      asPlayer(g, id, () => g.mail.deliver(day));
+      // The Feast letter is made at run time, for each player on their own (note 111).
+      asPlayer(g, id, () => {
+        queueFeastLetter(g, day);
+        g.mail.deliver(day);
+      });
       this.villagerMorning(id);
       if (this.tracker.presence(id) === "dropped") continue;
       const slept = this.sleptIn.get(id);

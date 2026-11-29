@@ -53,6 +53,22 @@ screen, the title screen, light and weather.
 - **The interface** has its own pixel font and framed panels, shared by the HUD and every
   menu screen.
 
+## How art is made from now on (decided 2026-11-29)
+
+The owner chose image files, seeded from the code art. Today's painters export their
+pictures once as PNG sprite sheets, which become the source and are edited in a pixel
+editor (Aseprite or LibreSprite) by the owner, Claude or a hired artist. The game loads the
+sheets. The code painters retire sheet by sheet. Not yet designed: the sheet layout, the
+file names, the export script, the loader and how seasons and tints are kept.
+
+Still open: whether portraits stay pencil (note 15) or become pixel art. Owner asked
+whether a pencil drawing can be the base of a pixel portrait (2026-11-29).
+Test the same day (`art-source/witch-pixel-portrait-test/`, `compare.png`): the witch drawing,
+cropped to head and shoulders, shrunk to 64 by 64, each part sorted by material onto its own
+ramp, a tinted outline, then a hand pass on the face (eyes, mouth, blush). Shrinking and
+cutting the colours alone gives mud (`auto-steps-only.png`); the material ramps and the
+hand-drawn face are what make it read. Waits on the owner's look.
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and

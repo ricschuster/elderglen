@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   bestCast,
   castHitChance,
+  dishEaseOf,
   cashCropFor,
   cropFromList,
   fillsWant,
@@ -9,7 +10,12 @@ import {
   pickiestFirst,
   playFight,
   plannedHerdStep,
+  POT_SITES,
+  potKindOfWater,
+  potSitesFor,
+  potsFor,
   rabbitTarget,
+  WATER_MAPS,
   type HerdPrices,
   type HerdState,
   type Want,
@@ -229,5 +235,71 @@ describe("sim bot: crops", () => {
     expect(cropFromList(roots, "spring", 20)).toBe("parsnip");
     expect(cropFromList(roots, "summer", 20)).toBe("radish");
     expect(cropFromList(roots, "winter", 20)).toBeUndefined();
+  });
+});
+
+describe("sim bot: shellfish pots", () => {
+  it("keeps pots on the river and every lake as well as the pond and the sea", () => {
+    const waters = new Set(POT_SITES.map((s) => s.water));
+    for (const w of [
+      "farm-pond",
+      "river",
+      "marsh-lake",
+      "forest-lake",
+      "mountain-lake",
+      "sea",
+    ] as const)
+      expect(waters.has(w), w).toBe(true);
+  });
+
+  it("stands each site on the map the bot walks to for that water", () => {
+    for (const s of POT_SITES) expect(WATER_MAPS[s.water], s.water).toBe(s.map);
+  });
+
+  it("calls only the sea salt", () => {
+    expect(potKindOfWater("sea")).toBe("salt");
+    for (const s of POT_SITES.filter((x) => x.water !== "sea"))
+      expect(potKindOfWater(s.water)).toBe("fresh");
+  });
+
+  it("wants fresh pots only while only fresh shellfish are owed, and none when nothing is", () => {
+    const fresh = potSitesFor(new Set(["fresh"]));
+    expect(fresh.length).toBeGreaterThan(0);
+    expect(fresh.some((s) => s.water === "sea")).toBe(false);
+    expect(potSitesFor(new Set(["salt"])).map((s) => s.water)).toEqual(["sea"]);
+    expect(potsFor(new Set())).toBe(0);
+    expect(potsFor(new Set(["fresh", "salt"]))).toBe(
+      POT_SITES.reduce((n, s) => n + s.count, 0),
+    );
+  });
+});
+
+describe("sim bot: choosing dishes for the hall", () => {
+  it("ranks a dish the pack can cook ahead of one it lacks goods for", () => {
+    const pack: Record<string, number> = { egg: 2, milk: 1 };
+    const held = (id: string) => pack[id] ?? 0;
+    const custard = dishEaseOf(
+      [
+        { item: "egg", count: 2 },
+        { item: "milk", count: 1 },
+      ],
+      held,
+    );
+    const pie = dishEaseOf(
+      [
+        { item: "potato", count: 1 },
+        { item: "leek", count: 1 },
+        { item: "cheese", count: 1 },
+      ],
+      held,
+    );
+    expect(custard).toBeLessThan(pie);
+    expect(custard).toBe(3);
+  });
+
+  it("counts each missing kind once and breaks ties by units", () => {
+    const none = () => 0;
+    expect(dishEaseOf([{ item: "pumpkin", count: 1 }], none)).toBe(101);
+    expect(dishEaseOf([{ item: "wheat", count: 2 }], none)).toBe(102);
   });
 });

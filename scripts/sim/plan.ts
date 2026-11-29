@@ -12,6 +12,7 @@ import {
   type FightSetup,
   type Water,
 } from "../../src/core/fishing";
+import type { PotKind } from "../../src/core/fishing";
 import { NIGHTFALL } from "../../src/core/clock";
 import type { Season } from "../../src/core/calendar";
 import { CROPS } from "../../src/core/crops";
@@ -60,6 +61,54 @@ export const WATER_MAPS: Partial<Record<Water, string>> = {
   "forest-lake": "forest",
   "mountain-lake": "mountain",
 };
+
+/** How hard a dish is to cook now: 100 for each kind of ingredient the pack lacks, plus the units it takes. Lower is easier. */
+export function dishEaseOf(
+  ingredients: readonly { item: string; count: number }[],
+  held: (item: string) => number,
+): number {
+  let score = 0;
+  for (const i of ingredients) {
+    if (held(i.item) < i.count) score += 100;
+    score += i.count;
+  }
+  return score;
+}
+
+/** A water where the bot sets shellfish pots: the map to stand on, the water, and how many pots go there. */
+export interface PotSite {
+  map: string;
+  water: Water;
+  count: number;
+}
+
+/**
+ * Where the bot keeps pots (trace 2026-11-25: pots on the pond and the sea alone never gave the
+ * river and lake shellfish). Fresh pots take the river, the marsh lake and the Forest and
+ * Mountain lakes as well as the farm pond; salt pots take the sea.
+ */
+export const POT_SITES: readonly PotSite[] = [
+  { map: "farm", water: "farm-pond", count: 2 },
+  { map: "delta", water: "river", count: 2 },
+  { map: "delta", water: "marsh-lake", count: 1 },
+  { map: "delta", water: "sea", count: 2 },
+  { map: "forest", water: "forest-lake", count: 1 },
+  { map: "mountain", water: "mountain-lake", count: 1 },
+];
+
+/** The kind of shellfish a water gives: only the sea is salt. */
+export const potKindOfWater = (water: Water): PotKind =>
+  water === "sea" ? "salt" : "fresh";
+
+/** The pot sites worth keeping while shellfish of these kinds are still wanted. */
+export function potSitesFor(kinds: ReadonlySet<PotKind>): PotSite[] {
+  return POT_SITES.filter((s) => kinds.has(potKindOfWater(s.water)));
+}
+
+/** Pots the bot wants standing or in the pack: the total of the sites for these kinds. */
+export function potsFor(kinds: ReadonlySet<PotKind>): number {
+  return potSitesFor(kinds).reduce((n, s) => n + s.count, 0);
+}
 
 /** Share of casts that give the Pearl Lobster at sea (`pots.json`, `rodLobsterChance`). */
 const LOBSTER_CHANCE = 0.03;

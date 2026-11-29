@@ -43,7 +43,15 @@ import {
   permitProblem,
 } from "../core/marketpier";
 import { GuestSession } from "../net/session";
-import { festivalAsk } from "./farm-festival-net";
+import { inPlaceHere, inPlaceOn } from "../core/festivalclock";
+import { resolveMapId } from "../core/farmtypes";
+import type { Exit } from "../core/map";
+import {
+  festivalAsk,
+  festivalView,
+  goHomeFromFestival,
+} from "./farm-festival-net";
+import { LOCAL_PLAYER } from "../core/players";
 import { DEPTH, sortDepth } from "./depth";
 import { tileOf } from "../core/movement";
 import { hallRestored } from "../core/bundles";
@@ -64,6 +72,43 @@ export function festivalMinutes(farm: FarmScene): number {
         Math.min(1, (farm.time.now - farm.tickAt) / (TICK_MS / DEV_SPEED)) *
           TICK_MINUTES
     : clock.minutes;
+}
+
+/** How long a contest's result line shows before the player is sent home (ms). */
+const HOME_AFTER_CONTEST_MS = 3000;
+
+/**
+ * A contest that ends its festival (the hunt, the ice judging) sends the player home after its result line, as
+ * Stardew does (note 14, owner 2026-11-29). Alone only: in a session the host ends it for everyone.
+ */
+export function homeAfterContest(farm: FarmScene): void {
+  if (farm.net) return;
+  farm.time.delayedCall(HOME_AFTER_CONTEST_MS, () =>
+    goHomeFromFestival(farm, LOCAL_PLAYER),
+  );
+}
+
+/**
+ * Walking out of a festival held in place asks first, as the way home on a festival map does (note 111, owner
+ * 2026-11-29: the clock stands still until the festival ends, so leaving is a choice). True when it asked.
+ */
+export function askLeavePlace(farm: FarmScene, exit: Exit): boolean {
+  const target = resolveMapId(exit.map, farm.state.farmType);
+  if (target === farm.mapId || isFestivalMap(farm.mapId)) return false;
+  const hall = hallRestored(farm.state.hall);
+  const view = farm.net
+    ? festivalView(farm.net, farm.state.day.clock.day)
+    : undefined;
+  const on = farm.net
+    ? !!view &&
+      view.ahead &&
+      !view.ended &&
+      view.entered.includes(farm.net.localId) &&
+      inPlaceHere(farm.state, farm.mapId, hall)
+    : inPlaceOn(farm.state, farm.mapId, hall);
+  if (!on) return false;
+  farm.open("festival", { mode: "leave" });
+  return true;
 }
 
 /**
@@ -314,7 +359,7 @@ export function updateHunt(farm: FarmScene, dt: number): void {
         / +/g,
         " ",
       );
-  finishHunt(farm.state, f, s);
+  if (finishHunt(farm.state, f, s)) homeAfterContest(farm);
   farm.huntGfx.destroy();
   farm.huntText?.destroy();
   farm.huntGfx = farm.huntText = farm.hunt = undefined;

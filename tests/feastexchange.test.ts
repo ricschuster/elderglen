@@ -11,6 +11,9 @@ import {
   queueFeastLetter,
 } from "../src/core/feastexchange";
 import { FRIEND_IDS } from "../src/core/friendship";
+import { Room } from "../src/core/room";
+import { GameRoomWorld } from "../src/core/roomworld";
+import { LOCAL_PLAYER } from "../src/core/players";
 import { newGame, type GameState } from "../src/core/save";
 import { villagerById } from "../src/core/villagers";
 
@@ -139,5 +142,25 @@ describe("feast lantern prop", () => {
     g.festivalsJoined.push(`feast-given:1`);
     expect(lanternTile(g, map, false)).toBeUndefined();
     expect(who).toBeTruthy();
+  });
+});
+
+describe("the Feast letter for every player (note 111, owner 2026-11-29)", () => {
+  it("is made for each guest on the Winter 18 morning, in their own mailbox", () => {
+    const g = newGame("standard", "separate");
+    const world = new GameRoomWorld(g, { random: () => 0.5 });
+    const room = new Room(world);
+    const ann = room.join("Ann")!;
+    const day = SEASONS.indexOf("winter") * DAYS_PER_SEASON + 18;
+    g.day.clock.day = day;
+    (
+      world as unknown as { guestsWake(d: { passOut: string[] }): void }
+    ).guestsWake({
+      passOut: [],
+    });
+    const mine = g.players.get(ann).mail;
+    expect(mine.has("feast-letter-1")).toBe(true);
+    expect(mine.pending()).toHaveLength(1);
+    expect(g.players.get(LOCAL_PLAYER).mail.has("feast-letter-1")).toBe(false);
   });
 });

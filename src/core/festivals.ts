@@ -157,9 +157,9 @@ export const inZone = (z: Zone, x: number, y: number): boolean =>
 /**
  * Note 82 decision 12: a festival's place cannot be entered before it opens.
  * True when `tile` on `mapId` is in today's festival place and it is earlier
- * than the opening time. Only the festival zone is shut, not the whole map,
- * because the Forest and the delta are also roads (the note leaves this open;
- * this is the placeholder choice). Evening festivals never shut.
+ * than the opening time. This is the zone test, used for steps within the
+ * festival's map; coming in from another map shuts the whole map
+ * (`festivalMapShut`, owner 2026-11-29). Evening festivals never shut.
  */
 export function festivalAreaShut(
   day: number,
@@ -175,6 +175,21 @@ export function festivalAreaShut(
   return p.map === mapId && inZone(p.zone, x, y);
 }
 
+/**
+ * Note 82 decision 12 (owner, 2026-11-29, Stardew): before opening, the whole map the festival is held on
+ * is shut to anyone coming in from another map, the Forest and the delta included.
+ */
+export function festivalMapShut(
+  day: number,
+  minutes: number,
+  mapId: string,
+  hallRestored = false,
+): boolean {
+  const f = festivalDayToday(day);
+  if (!f || minutes >= f.opens) return false;
+  return festivalPlace(f, hallRestored, dateOf(day).year).map === mapId;
+}
+
 /** Where the player stands: a map and a tile. */
 export interface MapTile {
   map: string;
@@ -183,10 +198,10 @@ export interface MapTile {
 }
 
 /**
- * Whether the player may not step from `from` to `to` because `to` is in a
- * festival place that is not open yet (note 82 decision 12). A player already
- * inside the shut zone is never blocked, so nobody is stranded, and moving
- * within the zone stays allowed. A missing `from` counts as outside.
+ * Whether the player may not step from `from` to `to` because the festival is not open yet (note 82
+ * decision 12): onto its map from another map, or onto its zone from elsewhere on the same map. A player
+ * already inside the shut zone is never blocked, so nobody is stranded, and moving within the zone stays
+ * allowed. A missing `from` counts as outside.
  */
 export function festivalStepShut(
   day: number,
@@ -195,6 +210,9 @@ export function festivalStepShut(
   to: MapTile,
   hallRestored = false,
 ): boolean {
+  // Coming in from another map: the whole festival map is shut until opening.
+  if (from?.map !== to.map)
+    return festivalMapShut(day, minutes, to.map, hallRestored);
   if (!festivalAreaShut(day, minutes, to.map, to.x, to.y, hallRestored))
     return false;
   const inside =
@@ -365,8 +383,10 @@ export function festivalGateHolds(day: number): string[] {
 /**
  * Walking into a festival held in place (note 82: the Forest clearing and lake,
  * the Beach, the Hearthwell street and square, the hall). The festival has no
- * map of its own, so it is joined the moment the player stands in its place
- * while it is open. Returns the festival when this step newly joined it.
+ * map of its own, so it is joined the moment the player stands anywhere on the
+ * map it is held on while it is open (owner 2026-11-29, Stardew: the festival,
+ * and its stopped clock, start on entering the map). Returns the festival when
+ * this step newly joined it.
  */
 export function walkIntoPlace(
   g: GameState,
@@ -379,7 +399,7 @@ export function walkIntoPlace(
   const f = festivalDayToday(day);
   if (!f || festivalMapFor(f, dateOf(day).year)) return undefined;
   const p = festivalPlace(f, hallRestored, dateOf(day).year);
-  if (p.map !== mapId || !inZone(p.zone, x, y)) return undefined;
+  if (p.map !== mapId) return undefined;
   if (g.festivalsJoined.includes(joinKey(f, day))) return undefined;
   return enterFestival(g);
 }

@@ -26,6 +26,16 @@ Headless run 2026-11-21, `playtest:sweep` with `KIND=festival` (11 runs, 70 s) p
 - pass: Walk in and join: green and hedge festivals through the gate, the six in-place festivals, both Hollow Eve years (small and large maze), Frostday, the Feast (in place and at the hall). Counters and panels open and close, the visit is recorded, the farm runs after leaving.
 - pass: Night Market: the sweep opens it; stalls, panel and leaving work. The three evenings are stages (`night-market-evening-1` to `3`); the crowd, hats, pier and float are left to the owner's look.
 - Found and fixed: five festivals failed first (hat parade, seedswap fair, cake day, Frostday, Hollow Eve). The Use key talked to the stallkeeper standing beside the counter, so the counter never opened. A service on the faced tile now wins (`talkTarget` `exactOnly`, `FarmScene.meetVillager`, test in `tests/villager-tiles.test.ts`). After the fix 11 of 11 pass.
+- pass (owner, browser, 2026-11-29, #876 build): Hat Parade by hand. The whole map is shut before 12:00, villagers are already in place at opening, the clock stops while inside, talking to Cuthbert starts the march (the clock runs 14:00 to its end), and leaving asks "Leave the Hat Parade?".
+- pass (owner, browser, 2026-11-29): Seedswap Fair in the Forest, the same as the Hat Parade. Found: leaving let the player walk on to wherever they were going; Stardew sends them home. Fixed: leaving puts each player at their own door on the farm (note 14, SC-227).
+- pass (owner, browser, 2026-11-29): leaving a festival alone lands at the farmhouse door, and the ice judging sends you home about 3 s after the result.
+- todo: the seed hunt sends you home a moment after the result; with two players, a guest lands at their cabin door and gets their own Feast letter.
+- pass (owner, browser, 2026-11-29): Seedswap Fair joins and stops the clock on entering the Forest once open, and leaving the Forest asks "Leave the Seedswap Fair?" (note 82 decision 11).
+- pass (owner, browser, 2026-11-29): Hat Parade joins on entering Hearthwell, the same.
+- pass (owner, browser, 2026-11-29): Cake Day joins on entering Hearthwell, the clock stops, leaving asks, and the cake table takes a dish (given from the console: the stage and debug menu give no dish).
+- pass (owner, browser, 2026-11-29): Lamplight Evening joins on entering the delta after 17:00, the clock stops, leaving asks, and buying and floating the lantern work.
+- pass (owner, browser, 2026-11-29): Frostday joins on entering the Forest, the clock stops, leaving asks, and the ice fishing contest works (rod from the debug menu, Items, Fish and rods).
+- pass (owner, browser, 2026-11-29): Midwinter Feast on the square joins on entering Hearthwell, the clock stops, leaving asks, and the gift exchange works (lantern over the recipient, the gift, the present back). Every festival held in place now passes the map-entry join.
 - owner: festival looks and feel with the crowd walking (art is placeholder), and the Stardew festival rows still open.
 
 ## Mines and combat

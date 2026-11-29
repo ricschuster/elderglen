@@ -41,7 +41,11 @@ Hearthwell south green: only the Harvest Showing is on the green now.
     festival map as built (note 66); the walk before it costs normal time. The
     way home still asks first. The note 66 built behaviour (the farm sign sends
     the player to the green or hedge) changes to a plain exit walk when the
-    Hearthwell variants are built.
+    Hearthwell variants are built. **Joining a festival held in place (owner,
+    2026-11-29, Stardew):** stepping onto the map it is held on while it is open
+    joins it, and the clock stops from there, not from its clearing or street.
+    Leaving that map asks first. The Night Market, an evening festival that does
+    not take over the day, is not joined this way.
 12. **Festival areas are shut before the festival opens (owner, 2026-11-11, a
     side point).** On a festival day the festival's place cannot be entered
     before its opening time, as in Stardew (saved Egg Festival page: entering
@@ -52,6 +56,14 @@ Hearthwell south green: only the Harvest Showing is on the green now.
     festival areas. Open: whether a whole map is shut (the Forest, the delta) or
     only the festival zone, since the Forest and the delta are also roads to other
     places; the owner said "most" areas, so some stay open.
+    **Decided (owner, 2026-11-29, Stardew):** the entrances to the festival's
+    map are blocked before opening, as Stardew blocks the town entrance, not
+    only the festival zone. This includes the Forest and the delta, so they stop
+    being roads until opening. Not built: today only the zone is shut
+    (`festivalStepShut`).
+13. **Villagers are already in place at opening (owner, 2026-11-29, Stardew).**
+    No walk-in from their normal place. The built pop-in already does this, so
+    the "walk-in at opening" below is dropped, not left to build.
 
 ## Built 2026-11-16: the plain walk (decision 11) for the green and the hedge
 
@@ -738,7 +750,7 @@ marcher glides between tiles (a 600 ms tween, placeholder). Defaults where the n
 in at their spot when the festival opens (no walk from their normal place; only the walk to and from the
 march line); the green and the hedge show the layout villagers too (time is frozen there, so they stand);
 in the hedge, talking to a villager shows `nicheLine(id)` with their name instead of the normal talk (no
-gift or friendship step there). Not built: the walk-in at opening. The player joining the march and the even-year map are built (below and above). Tests in
+gift or friendship step there). The walk-in at opening is dropped (decision 13, 2026-11-29). The player joining the march and the even-year map are built (below and above). Tests in
 `tests/townfolk.test.ts`. Not looked at in a browser.
 
 ## Built status (2026-11-14, the player joins the march, #876)
@@ -755,3 +767,5 @@ lasts from the join to the end of the march: about 45 game minutes for the 14:00
 14:30 join, 30 to 60 seconds of play. A hat is any hat. Tests: `tests/parade.test.ts`. Not looked at in a browser.
 
 Settled 2026-11-20: the reveal shows the giver walking over and a present float (placeholder). After a successful gift the giver walks from their seat to the nearest free tile next to the recipient, pauses 1.5 s and walks back, while the present icon floats up over the recipient; the message and rewards are unchanged. Scene code: `src/scenes/farm-feast-reveal.ts`; pure plan: `src/core/feastreveal.ts`.
+
+**Built 2026-11-29 (decision 12):** `festivalMapShut` in `festivals.ts`; `festivalStepShut` now shuts the whole festival map to anyone coming in from another map before opening (the Forest and the delta included), and keeps the zone rule for steps within the map. `FarmScene.exitShutForFestival` already calls it, so the shut line shows and the player stays put. Tests in `tests/festivals.test.ts`.

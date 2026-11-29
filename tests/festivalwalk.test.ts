@@ -74,7 +74,7 @@ describe("the plain walk to festival maps (note 82 decision 11)", () => {
     });
 
     for (const f of IN_PLACE.filter((x) => !x.evening)) {
-      it(`${f.id}: joins inside its place once open, not before, not elsewhere`, () => {
+      it(`${f.id}: joins anywhere on its map once open, not before, not elsewhere`, () => {
         const p = festivalPlace(f, false);
         const x = p.zone.x + 1;
         const y = p.zone.y + 1;
@@ -92,9 +92,9 @@ describe("the plain walk to festival maps (note 82 decision 11)", () => {
         expect(walkIntoPlace(g, p.map, x, y)).toBeUndefined();
         g.day.clock.minutes = f.opens + 5;
         expect(walkIntoPlace(g, "farm", x, y)).toBeUndefined();
-        expect(walkIntoPlace(g, p.map, p.zone.x - 1, y)).toBeUndefined();
         expect(g.festivalsJoined).toEqual([]);
-        expect(walkIntoPlace(g, p.map, x, y)?.id).toBe(f.id);
+        // Owner 2026-11-29 (Stardew): entering the map joins, far from the place itself.
+        expect(walkIntoPlace(g, p.map, 0, 0)?.id).toBe(f.id);
         expect(g.festivalsJoined).toHaveLength(1);
         // Only the first step joins.
         expect(walkIntoPlace(g, p.map, x, y)).toBeUndefined();

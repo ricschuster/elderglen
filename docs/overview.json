@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-18",
+  "updated": "2026-11-29",
   "about": "Hand-kept map of the design. Edit this file, then run npm run overview. Issue titles and states come from docs/overview-issues.json, refreshed with npm run overview:refresh (needs gh). npm run overview:check fails if a note, heading, area or issue reference is wrong, or if overview.html is stale.",
   "groups": {
     "core": "Core loop",
@@ -1238,8 +1238,8 @@
       "group": "craft",
       "pos": [740, 60],
       "built": "partial",
-      "builtNote": "Placeholder art, with a polish pass on people, animals, creatures, crops, forage and tiles, fish art for all 52 fish, pond art and a painted map pipeline (2026-11-13). A portrait and shared sprite body is designed (#58). Sound has no plan yet.",
-      "summary": "Portraits over a shared sprite body; sound has no plan yet.",
+      "builtNote": "Placeholder art drawn in code, with a polish pass on people, animals, creatures, crops, forage and tiles, fish art for all 52 fish, pond art and a painted map pipeline (2026-11-13). A move to PNG sprite sheets is designed (note 115, 2026-11-29), not built. A witch pixel portrait test exists. Audio first pass built (note 107).",
+      "summary": "PNG sprite sheets seeded from the code art, drawn by Claude; autotile land; 16x32 walking people.",
       "items": [
         {
           "s": "decided",
@@ -1247,9 +1247,19 @@
           "ref": "15_character_art.md#Decisions"
         },
         {
+          "s": "decided",
+          "t": "Art is PNG image files seeded once from the code art, edited from then on (owner 2026-11-29)",
+          "ref": "99_art_polish_and_style.md#How art is made from now on (decided 2026-11-29)"
+        },
+        {
+          "s": "decided",
+          "t": "Sprite sheet pipeline: sheets per family with name files, same texture keys, painters as fallback; people on the 16x32 note 15 body (Stardew); Claude draws, owner reviews; land from dual grid autotile sheets (26 pieces per type per season, look A, diagonal pieces, edge variants) plus a hand-placed detail layer",
+          "ref": "115_sprite_sheet_pipeline.md#Owner answers (2026-11-29)"
+        },
+        {
           "s": "open",
-          "t": "Who draws the final body; frame size",
-          "ref": "15_character_art.md#Open"
+          "t": "Detail layer storage, diagonal joint pieces, sheet names, portraits pencil or pixel, then a style target",
+          "ref": "115_sprite_sheet_pipeline.md#Still open"
         },
         {
           "s": "open",

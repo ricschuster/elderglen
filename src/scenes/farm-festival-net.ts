@@ -1,8 +1,12 @@
+import { dateOf } from "../core/calendar";
+import { hallRestored } from "../core/bundles";
 import {
-  FESTIVAL_RETURN,
   festivalDayToday,
+  festivalMapFor,
   festivalOfMap,
+  festivalPlace,
 } from "../core/festivals";
+import { homeDoor } from "../core/homes";
 import { festivalLayout } from "../core/festivalroutes";
 import type { FestivalView, Intent } from "../core/protocol";
 import {
@@ -62,9 +66,33 @@ interface Seen {
 }
 const seen = new WeakMap<FarmScene, Seen>();
 
+/** The player stands at today's festival: on its own map, or on the map of the place it is held in. */
+export function atFestival(farm: FarmScene): boolean {
+  if (festivalOfMap(farm.mapId)) return true;
+  const day = farm.state.day.clock.day;
+  const f = festivalDayToday(day);
+  if (!f || festivalMapFor(f, dateOf(day).year)) return false;
+  return (
+    festivalPlace(f, hallRestored(farm.state.hall), dateOf(day).year).map ===
+    farm.mapId
+  );
+}
+
+/**
+ * Send the player home from a festival: Stardew puts them on the farm at their own door (note 14, owner
+ * 2026-11-29). `key` is whose door: the local player alone, `net.localId` in a session.
+ */
+export function goHomeFromFestival(
+  farm: FarmScene,
+  key: Parameters<typeof homeDoor>[1],
+): void {
+  const d = homeDoor(farm.state, key);
+  farm.travel(d.map, d.entry, d.at);
+}
+
 /**
  * Each frame in a session: show the host's festival lines (prizes, winners), the waiting line while this player is
- * in and others are not, and when the festival ends send everyone back where they came in (the clock is the host's).
+ * in and others are not, and when the festival ends send everyone home to their own door (the clock is the host's).
  */
 export function pollFestivalNet(farm: FarmScene): void {
   const net = farm.net;
@@ -89,7 +117,7 @@ export function pollFestivalNet(farm: FarmScene): void {
   }
   if (view.ended && s.endedDay !== day && view.entered.includes(me)) {
     s.endedDay = day;
-    if (festivalOfMap(farm.mapId)) farm.travel("farm", FESTIVAL_RETURN);
+    if (atFestival(farm)) goHomeFromFestival(farm, net.localId);
     else {
       farm.message = "The festival is over.";
       farm.render();

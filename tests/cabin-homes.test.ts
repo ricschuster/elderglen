@@ -6,6 +6,7 @@ import {
   CABIN_STYLES,
   cabinDoorTile,
   cabinOf,
+  cabinSpawnTile,
   joinNeedsCabin,
   loadCabinBook,
   newCabinBook,
@@ -22,6 +23,7 @@ import {
   bedOf,
   defaultBed,
   homeData,
+  homeDoor,
   homeMapId,
   homeOwnerOf,
   homeVisibleTier,
@@ -227,6 +229,21 @@ describe("beds", () => {
     expect(ownHomeMap(g, LOCAL_PLAYER)).toBe("house");
     expect(ownWakeSpot(g, bo)?.map).toBe("house@p3");
     expect(ownWakeSpot(g, "p9")).toBeUndefined();
+  });
+
+  it("going home from a festival lands each player at their own door on the farm (note 14, Stardew)", () => {
+    const { g, ann } = hosted();
+    expect(homeDoor(g, LOCAL_PLAYER)).toEqual({
+      map: "farm",
+      entry: "from_house",
+    });
+    expect(homeDoor(g, ann)).toEqual({
+      map: "farm",
+      entry: "door",
+      at: cabinSpawnTile(cabinOf(g.cabins!, ann)!),
+    });
+    // A player with no cabin goes to the farmhouse door.
+    expect(homeDoor(g, "p9")).toEqual({ map: "farm", entry: "from_house" });
   });
 
   it("a moved bed is the owner's alone, on free floor, and is where they wake", () => {

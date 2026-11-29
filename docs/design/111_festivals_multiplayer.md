@@ -127,9 +127,47 @@ rewards, held by `GameRoomWorld.festival`), `seedhunt.ts`, `icefishing.ts`, `cak
   now counts only on Hearthwell, and the permit, the hours and the pearl are checked as the sender. Guests' other
   intents (tools, forage) on a town are still refused "Nothing to do here."
 
+## Owner rulings 2026-11-29
+
+- **The clock stops at every festival (Stardew).** Rule 1 stands for the festivals held in place too, not only the
+  green and the hedge. The build so far keeps the clock running there because the Hat Parade march and the stalls
+  run on it. **Decided (owner, 2026-11-29, Stardew):** with the clock stopped, a festival's main event (the Hat
+  Parade march, and any other timed main event held in place) starts when a player talks to the festival's
+  organiser, as the green and the hedge already do with the clock frozen. Stalls and counters are open the whole
+  time the festival is on, with no stall hours. The Night Market stays exempt and keeps its clock.
+- **Confirmed after the build (owner, 2026-11-29):** the Hat Parade march runs on the world clock from 14:00 to
+  its end and the clock holds again after it, with no second timer. Walking out of an in-place festival asks
+  "Leave the X?" first (Stardew, from memory, not checked).
+- **Keys from before the gate: accepted.** A player who held the key before the gate existed walks out and in once
+  on the first hosted day of an old save. No fix.
+- **Guests get their own Feast letter.** Each player receives the Feast letter, so guest mail for letters made at
+  run time is needed.
+
+**Built 2026-11-29 (clock at festivals held in place).** `src/core/festivalclock.ts`: the clock stands still from the moment
+a player is in a festival held in place until it ends (single player: `inPlaceClockHeld`, joined and on the place's map; session:
+`RoomFestival.clockHeld` is now true for every gated festival). Cuthbert is the organiser of every festival (notes 82 and 105
+name him at each), `ORGANISER`. Talking to him at the Hat Parade starts the march (`startParade`, intent `parade-start`, any
+player inside): the clock goes to 14:00 and runs until `PARADE_RUN_END` (the last marcher home plus 10 minutes), then stands
+still again. The hunt and the ice judging are started by talking to him as before. Choices made, for the owner: (1) the march
+runs on the world clock rather than a second timer, so the villagers' paths and the join window are unchanged; (2) walking out
+of the place asks "Leave the ...?" first (`askLeavePlace`, the same screen as the way home), since there is no exit sign, and
+in a session it sends `festival-leave`; (3) the Hat Parade does not end the festival by itself; (4) the Frostday short-count
+rule "loses from 17:00" can no longer trigger with the clock stopped. Tests: `tests/festivalclock.test.ts`,
+`tests/festival-socket.test.ts`. Run only headless.
+
+**Built 2026-11-29 (leaving goes home).** Owner, after playing the Seedswap Fair: leaving a festival puts each player on the
+farm at their own door (Stardew, note 14, SC-227), not through the exit they walked to. `homeDoor` (`src/core/homes.ts`): the
+farmhouse door for the host and a spouse, a guest's cabin door. Used by the leave screen (`FestivalScene.goHome`, a festival
+map or one held in place), the session's end of the festival (`pollFestivalNet`, any player still at the festival) and, alone,
+by a contest that ends its festival (`homeAfterContest`, 3 s after the result line). Test: `tests/cabin-homes.test.ts`.
+
+**Built 2026-11-29 (guest Feast letter).** The mailbox already keeps letters made at run time (`MailEntry.letter`) and is per player, so the
+only gap was making the letter: `GameRoomWorld.guestsWake` now runs `queueFeastLetter` as each guest before delivering their mail, so each
+guest gets the Winter 18 letter naming their own recipient. Achievement letters are not made for guests. Test: `tests/feastexchange.test.ts`.
+
 Not done or loose ends, for the owner:
 
-- **Friendship is still one pool for the farm** (note 53 says per player, not built). Each player's parade, lantern
+- **Friendship was one pool for the farm** (now per player, built 2026-11-25, handoff item 7; the lines below are stale). Each player's parade, lantern
   and cake awards add to that pool, so more players give more points (capped by hearts), and the host's gift
   exchange moves the same pool. The wardrobe is also one: a guest who wins a hat puts it in the farm's wardrobe, and
   the hat parade checks the farm's worn hat.

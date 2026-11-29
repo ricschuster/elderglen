@@ -78,6 +78,9 @@ import {
   rabbitTarget,
   WATER_MAPS,
   plannedHerdStep,
+  dishEaseOf,
+  potSitesFor,
+  potsFor,
   type HerdPrices,
   type HerdState,
   type HerdStep,
@@ -125,6 +128,7 @@ import {
   rodById,
   RODS,
   type FishDef,
+  type PotKind,
   type Water,
 } from "../../src/core/fishing";
 import { ENERGY_FLOOR } from "../../src/core/energy";
@@ -136,6 +140,7 @@ import {
   landTrash,
   placePot,
   POT_ITEM,
+  POT_PRICE,
   SHELLFISH,
 } from "../../src/core/pots";
 import { landFind } from "../../src/core/waterfinds";
@@ -337,8 +342,15 @@ const FISH_IDS = new Set<string>([...FISH.map((f) => f.id), "pearl-lobster"]);
 /** The meals a player cooks first for a slot that takes any meal. */
 const MEAL_ORDER = ["fried-egg", "baked-potato", "garden-salad"];
 
-/** The villager whose recipe the Cook's bundle waits on: the innkeeper, who teaches a dish at five hearts. */
-const FRIEND = "hattie";
+/** The far pots (river, lakes, sea) are visited every this many played days. */
+const POT_ROUND_DAYS = 3;
+
+/**
+ * The villagers called on for a Cook's recipe letter at five hearts: the innkeeper (the custard, two eggs
+ * and milk). Odette's market pie and hotpot were tried and left out (trace 2026-11-29): the pie wants
+ * cheese from a press, and a known pie crowded the easy custard out of the dish plan.
+ */
+const FRIENDS = ["hattie"];
 
 /** The metal a slot that takes any bar is filled with: the cheapest. */
 const PREFERRED: Record<string, string> = { "any-bar": "copper-bar" };
@@ -1476,6 +1488,15 @@ class Bot {
     add("corn", this.unmetOf("oil") - this.brewing("oil"));
   }
 
+  /** How hard the first known dish of a slot is to cook now: kinds of ingredient the pack lacks, then units. Slots with no known dish sort last. */
+  private dishEase(w: Want): number {
+    const dish = (w.anyOf ?? [w.item])
+      .map((id) => dishById(id))
+      .find((d) => !!d && dishKnown(this.g, d));
+    if (!dish) return 1e6;
+    return dishEaseOf(dish.ingredients, (id) => this.g.inventory.count(id));
+  }
+
   /** The dishes to cook for the unmet dish slots, as dish id and how many. */
   private planDishes(): { dish: string; n: number }[] {
     const g = this.g;
@@ -1486,7 +1507,10 @@ class Bot {
       if (g.hall.complete(b.id)) continue;
       let slotsLeft = b.required - g.hall.handedIn(b.id).length;
       const seen = new Set<string>();
-      for (const w of unmet.filter((u) => u.bundle === b.id)) {
+      const mine = unmet.filter((u) => u.bundle === b.id);
+      // The slots go to the dishes easiest to cook now (trace 2026-11-29: a pie that wants a press crowded out the custard).
+      mine.sort((a, c) => this.dishEase(a) - this.dishEase(c));
+      for (const w of mine) {
         const known = (w.anyOf ?? [w.item])
           .filter((id) => {
             const d = dishById(id);
@@ -1640,23 +1664,36 @@ class Bot {
       g.inventory.count("plain-bait") < 10 &&
       !g.tackle.rig(held ?? best?.id ?? "").bait;
     const needPots =
-      this.potsWanted() > g.inventory.count(POT_ITEM) + this.placedPots();
-    if (!wantRod && !needBait && !needPots) return;
+      this.potsWanted() > g.inventory.count(POT_ITEM) + this.placedPots() &&
+      g.money > 300 + POT_PRICE;
+    // Pots eat a bait a night each.
+    const needPotBait =
+      this.potsWanted() > 0 && g.inventory.count("plain-bait") < 12;
+    if (!wantRod && !needBait && !needPots && !needPotBait) return;
     if (!this.walker.goToService("fisher-hut", "fisher")) return;
     if (wantRod && best) buy(g.inventory, g, best.id);
-    if (needBait || g.inventory.count("plain-bait") < 10)
+    if (needBait || g.inventory.count("plain-bait") < 12)
       buy(g.inventory, g, "plain-bait", 40);
     if (needPots) {
       const n =
         this.potsWanted() - g.inventory.count(POT_ITEM) - this.placedPots();
-      if (n > 0 && g.money > n * 150 + 300) buy(g.inventory, g, POT_ITEM, n);
+      // As many as the purse allows, so a poor start still sets some.
+      const afford = Math.floor((g.money - 300) / POT_PRICE);
+      if (Math.min(n, afford) > 0)
+        buy(g.inventory, g, POT_ITEM, Math.min(n, afford));
     }
     this.walker.go("farm");
   }
 
+  /** The kinds of pot water that still hold a shellfish the hall wants. */
+  private potKindsWanted(): Set<PotKind> {
+    const kinds = new Set<PotKind>();
+    for (const s of SHELLFISH) if (this.unmetOf(s.id) > 0) kinds.add(s.water);
+    return kinds;
+  }
+
   private potsWanted(): number {
-    const shell = SHELLFISH.some((s) => this.unmetOf(s.id) > 0);
-    return shell ? 5 : 0;
+    return potsFor(this.potKindsWanted());
   }
 
   private placedPots(): number {
@@ -1737,7 +1774,7 @@ class Bot {
         casts++;
       }
       this.pickUp(this.walker.pos);
-      if (plan.water === "sea" || plan.water === "river") this.tendPotsHere();
+      if (this.potsWanted() > 0) this.tendPotsHere();
       this.walker.go("farm");
     }
   }
@@ -1801,31 +1838,58 @@ class Bot {
     return true;
   }
 
-  /** Set pots on the farm pond and tend them each day: collect, then bait for the night. */
+  /** The farm pond pots are tended each day; the pots on the river and the lakes every few days (`potRounds`). */
   private tendPots(): void {
-    const g = this.g;
     if (this.lateNight || this.potsWanted() === 0) return;
+    // Pots and their bait are bought at the fisher's hut, even on a day with no cast (trace 2026-11-29: runs that never fished never set a pot).
+    this.stockTackle();
     this.walker.go("farm");
     this.tendPotsHere();
+    if (this.daysPlayed % POT_ROUND_DAYS === 0) this.potRounds();
+  }
+
+  /** A round of the far waters: the delta (river, marsh lake, sea), the Forest lake, the Mountain lake. Each map is entered once. */
+  private potRounds(): void {
+    const sites = potSitesFor(this.potKindsWanted()).filter(
+      (s) => s.map !== "farm",
+    );
+    for (const mapId of new Set(sites.map((s) => s.map))) {
+      if (this.lateNight) break;
+      if (!this.walker.tryEnter(mapId)) continue;
+      this.tendPotsHere();
+    }
+    this.walker.go("farm");
   }
 
   /** Pots on the map the bot stands on: place the ones in the pack, collect, bait. */
   private tendPotsHere(): void {
     const g = this.g;
     const mapId = this.walker.mapId;
-    const kind = mapId === "farm" ? "farm-pond" : "sea";
-    const here = [...g.pots.each(mapId)];
-    // Place the pots the pack holds: three fresh on the farm pond, two salt at the sea.
-    const limit = mapId === "farm" ? 3 : mapId === "delta" ? 2 : 0;
-    if (limit > 0) {
-      const shore = this.shore(kind)
-        .map((s) => s)
-        .slice(0, 40);
-      for (const s of shore) {
-        if (here.length >= limit || g.inventory.count(POT_ITEM) < 1) break;
-        if (g.pots.get(mapId, s.x, s.y)) continue;
-        if (this.act(s, () => placePot(g, this.walker.map, mapId, s.x, s.y)))
-          here.push(g.pots.get(mapId, s.x, s.y) as never);
+    const map = this.walker.map;
+    const sites = potSitesFor(this.potKindsWanted()).filter(
+      (s) => s.map === mapId,
+    );
+    for (const site of sites) {
+      // Nothing to place: skip the shore search, which walks every shore tile.
+      if (g.inventory.count(POT_ITEM) < 1) break;
+      const standing = [...g.pots.each(mapId)].filter(
+        (p) => map.waterKindAt(p.x, p.y) === site.water,
+      ).length;
+      let left = site.count - standing;
+      if (left <= 0) continue;
+      // The nearest shore tiles first, so the walk stays short.
+      const shore = this.shore(site.water);
+      const costs = this.walker.costsNextTo(shore);
+      const order = shore
+        .map((spot, i) => ({ spot, cost: costs[i] as number }))
+        .filter((e) => e.cost < Infinity)
+        .sort((a, b) => a.cost - b.cost)
+        .slice(0, 30);
+      for (const { spot } of order) {
+        if (left <= 0 || g.inventory.count(POT_ITEM) < 1) break;
+        if (g.pots.get(mapId, spot.x, spot.y)) continue;
+        if (this.act(spot, () => placePot(g, map, mapId, spot.x, spot.y)))
+          left--;
       }
     }
     for (const p of [...g.pots.each(mapId)]) {
@@ -1901,24 +1965,27 @@ class Bot {
     for (const e of [...g.mail.pending()]) openLetter(g, e.id);
   }
 
-  /** Call on the innkeeper: a talk a day and a liked gift now and then, for the recipe she sends at five hearts. */
+  /** Call on the innkeeper: a talk a day and a liked gift now and then, for the Cook's recipe she sends at five hearts. */
   private socialize(): void {
     const g = this.g;
     if (!this.p.plansWholeHall || this.lateNight) return;
     if (!this.dueFor(this.p.socialEvery)) return;
     if (g.hall.complete("cooks") || this.cookDishesKnown() >= 3) return;
+    const friends = FRIENDS.filter((f) => g.friendship.hearts(f) < 5);
+    if (friends.length === 0) return;
     if (!this.walker.goToService("inn", "counter")) return;
-    g.friendship.talk(FRIEND, this.day);
-    if (g.friendship.canGift(FRIEND, this.day)) {
+    for (const friend of friends) {
+      g.friendship.talk(friend, this.day);
+      if (!g.friendship.canGift(friend, this.day)) continue;
       const taste = { love: 2, like: 1 } as Record<string, number>;
       let best: { id: string; rank: number } | undefined;
       for (const s of this.stacks()) {
         const base = splitQuality(s.id).base;
         if (s.count <= this.owedOf(base) || base.endsWith("-seed")) continue;
-        const rank = taste[tasteOf(FRIEND, base)] ?? 0;
+        const rank = taste[tasteOf(friend, base)] ?? 0;
         if (rank > 0 && (!best || rank > best.rank)) best = { id: s.id, rank };
       }
-      if (best && g.friendship.gift(FRIEND, best.id, this.day).ok)
+      if (best && g.friendship.gift(friend, best.id, this.day).ok)
         g.inventory.remove(best.id);
     }
     this.walker.go("farm");

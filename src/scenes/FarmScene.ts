@@ -31,6 +31,11 @@ import {
 } from "../core/areas";
 
 import { eventAtTile, placesAt } from "../core/eventrun";
+import {
+  inPlaceClockHeld,
+  ORGANISER,
+  startParade,
+} from "../core/festivalclock";
 import { huntOffer, type HuntState } from "../core/seedhunt";
 import {
   awardIcePrize,
@@ -320,6 +325,8 @@ import {
 } from "./farm-festival-net";
 import {
   updateParade,
+  askLeavePlace,
+  homeAfterContest,
   festivalAction,
   pierKeeper,
   pierFloat,
@@ -958,7 +965,12 @@ export class FarmScene extends Phaser.Scene {
         if (
           this.net instanceof HostSession
             ? this.net.world.festival.clockHeld()
-            : isFestivalMap(this.mapId)
+            : isFestivalMap(this.mapId) ||
+              inPlaceClockHeld(
+                this.state,
+                this.mapId,
+                hallRestored(this.state.hall),
+              )
         )
           return;
         // A guest's clock follows the host's day message, so it does not tick (note 53).
@@ -973,7 +985,10 @@ export class FarmScene extends Phaser.Scene {
     // shutdown or each map change would add another and run it twice.
     const resumed = (
       _sys: unknown,
-      data?: { sleep?: boolean; goto?: { map: string; entry: string } },
+      data?: {
+        sleep?: boolean;
+        goto?: { map: string; entry: string; at?: { x: number; y: number } };
+      },
     ) => {
       syncCombatSettings(this);
       if (this.pendingWake) {
@@ -982,7 +997,8 @@ export class FarmScene extends Phaser.Scene {
         return this.applyWake(w);
       }
       if (data?.sleep) return this.endDay();
-      if (data?.goto) return this.travel(data.goto.map, data.goto.entry);
+      if (data?.goto)
+        return this.travel(data.goto.map, data.goto.entry, data.goto.at);
       // Slept or passed out away from the farm: the night put the farm's world
       // back, so wake at home.
       if (isAreaMap(this.mapId) && areaOf(this.state) === undefined)
@@ -1429,6 +1445,7 @@ export class FarmScene extends Phaser.Scene {
       return true;
     }
     if (!this.net && this.iceTalk(who.id)) return true;
+    if (!this.net && who.id === ORGANISER && this.startMarch()) return true;
     const held = heldAt(this.state, this.selected);
     const hall = hallRestored(this.state.hall);
     const feast = this.net
@@ -1728,6 +1745,8 @@ export class FarmScene extends Phaser.Scene {
   }
 
   private leave(exit: Exit): void {
+    // Walking out of a festival held in place asks first (the clock stands still there).
+    if (askLeavePlace(this, exit)) return;
     // In a session the host's gate takes the player in first, and says "Waiting for ..." until all are in (note 111).
     if (this.net && !isFestivalMap(this.mapId) && isFestivalMap(exit.map))
       return enterFestivalNet(this, () => this.leaveInto(exit));
@@ -2516,6 +2535,14 @@ export class FarmScene extends Phaser.Scene {
       this.render();
     };
     if (
+      who === ORGANISER &&
+      f.id === "hat-parade" &&
+      this.mapId === "hearthwell"
+    ) {
+      festivalAsk(this.net, { kind: "parade-start" }, say);
+      return true;
+    }
+    if (
       who === "cuthbert" &&
       f.id === "seedswap-fair" &&
       this.mapId === "forest"
@@ -2540,6 +2567,17 @@ export class FarmScene extends Phaser.Scene {
     return false;
   }
 
+  /** Cuthbert starts the Hat Parade march (single player): the clock goes to two o'clock and runs for the march. */
+  private startMarch(): boolean {
+    const f = festivalDayToday(this.state.day.clock.day);
+    if (f?.id !== "hat-parade" || this.mapId !== "hearthwell") return false;
+    const r = startParade(this.state);
+    this.message = r.line;
+    this.villagerStamp = -1;
+    this.render();
+    return true;
+  }
+
   /** Talk to Cuthbert at the contest: the count, or the judging, the prize and the end of the festival. */
   private iceTalk(who: string): boolean {
     const f = festivalDayToday(this.state.day.clock.day);
@@ -2554,7 +2592,7 @@ export class FarmScene extends Phaser.Scene {
       if (won)
         this.message +=
           ` ${won.hat ? `You get the ${hatById(won.hat)?.name ?? "hat"}. ` : ""}${won.frostfin ? "You get a Frostfin." : ""}`.trim();
-      finishIceFishing(this.state, s);
+      if (finishIceFishing(this.state, s)) homeAfterContest(this);
       this.ice = undefined;
     }
     this.render();
