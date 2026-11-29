@@ -75,7 +75,7 @@ A scripted mock-up sets the look before any sheet is drawn: a farm start of 20 b
 tiles with a cottage corner, bin, plaza and a 45 degree path, tilled soil with crops at
 four stages, fence, tree, rocks, bush, pond with dock and reeds, small props, and one
 villager on the note 15 body (`art-source/style-target/make_target.py`, output
-`target-v2-3x.png` to `target-v4-4x.png`, `palette-draft.png`). Decided so far (owner):
+`target-v2-3x.png` to `target-v5-4x.png`, `palette-draft.png`). Decided so far (owner):
 
 - **Outline: dark all round** (Stardew, from memory). The darkest tone of the thing's own
   ramp on every edge. A softer outline, one tone lighter on the lit top and left, was
@@ -105,14 +105,33 @@ version 3 applies them (observed look only, nothing copied):
    props a little larger than their tile.
 4. **Depth on buildings.** A 3/4 roof with a hip side and ridge, a deep eave shadow,
    recessed windows with frames, sills and shutters, a plank deck with steps.
-5. **Calm ground, busy objects.** Ground texture is sparse; richness sits in objects and
-   tall grass clumps (no outline, dark at the root, light at the tips).
+5. **Calm ground, busy objects.** Ground is low in contrast; the strongest detail sits in
+   objects and tall grass clumps (no outline, dark at the root, light at the tips). Corrected
+   by version 5: the ground is low in contrast but textured all over, never flat.
 6. **Strong cast shadows**, two tones down in the middle, one at the rim.
 
 The target is judged at 4x, the zoom of that screenshot. Version 4 adds trees of hard
 edged leaf clumps with inked gaps between them, bigger crops with leaf ovals, tile seams
 and rim stones on tilled soil, and stones along the pond bank (`target-v4-4x.png`,
 `target-v4-closeups.png`). The villager stays 16 by 32 (owner, note 15).
+
+Version 5 (`target-v5-4x.png`, `target-v5-closeups.png`) follows eleven more screenshots
+from the owner (farm, pond, river, town street, trail, interiors; spring and rain). Looking
+at them, again observed look only:
+
+1. **Ground textured all over.** Grass is a dense field of small blade marks in three tones
+   over soft shade, mid and sunlit zones; dirt has a fine speckle, pebble groups and dents.
+2. **No line where grass meets path.** A jagged fringe of blades hangs over the dirt, with
+   a soft shade under the tips.
+3. **More saturation.** Golden orange dirt, yellow green grass (the ring 1 path, grass,
+   leaf and soil ramps were pushed this way).
+4. **Leaves, not balls.** Canopies and bushes are small pointed leaf shapes, each lit at
+   the top left, over a dark body, with a ragged outline and branches in the shaded
+   underside. Big soft shadow pools under trees.
+5. **Water** has diagonal ripples, a submerged stone shelf with a dotted foam line, and a
+   raised earth bank of rounded lumps.
+6. **Tilled soil** is one dark blob with a fuzzy edge and specks, watered tiles darker; no
+   tile seams or rim stones (version 4 guessed those).
 
 ## Checks
 

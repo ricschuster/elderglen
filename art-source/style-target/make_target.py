@@ -16,10 +16,10 @@ def hx(s):
 
 # Draft palette. Each ramp: tone 0 (darkest, cool) .. 4 (lightest, warm).
 LAND = {  # ring 1 land palette: would be swapped per ring or region
-    "grass": ["#1a4034", "#2b6a3e", "#4a9a3c", "#7cc044", "#bfe466"],
-    "leaf": ["#16302e", "#255638", "#3a823a", "#62ac3e", "#a8dc58"],
-    "soil": ["#3a2430", "#5a3934", "#7a5238", "#9c6d45", "#bc8c5a"],
-    "path": ["#5a3f3a", "#8e6a48", "#b8945e", "#dcbc80", "#f4e2b0"],
+    "grass": ["#123a2e", "#1e6634", "#3a962e", "#68be30", "#b2e44c"],
+    "leaf": ["#0f2a28", "#1c5232", "#2f8030", "#58ae34", "#a2dc4a"],
+    "soil": ["#2a1620", "#46282a", "#663e30", "#8a5a3a", "#ae7c4c"],
+    "path": ["#5e3426", "#9c5e2e", "#cc8a38", "#e8b04e", "#fad888"],
     "wood": ["#3a2128", "#6a3e2e", "#9a6236", "#c88a48", "#ecc06c"],
     "stone": ["#2d2e45", "#4b4f66", "#767c8a", "#a8aeb2", "#e2e4d6"],
     "roof": ["#3a1a2a", "#7a2e30", "#b44a34", "#e0703e", "#ffa45c"],
@@ -129,143 +129,169 @@ def paint(mask, n, t):
     img[mask] = col(n, t)
 
 
-paint(np.ones((PH, PW), bool), "grass", 2)
-# grass: clusters, not noise. Dark clumps, then tufts with a shadow under them.
-for _ in range(70):
-    x, y = rng.integers(0, PW), rng.integers(0, PH)
-    r = rng.integers(2, 4)
-    m = (xx - x) ** 2 + ((yy - y) * 1.6) ** 2 <= r * r
-    paint(m, "grass", 1)
-for _ in range(12):  # sunlit patches: soft clusters one tone up, a few flecks two up
-    x, y = rng.integers(0, PW), rng.integers(0, PH)
-    for _ in range(5):
-        r = rng.integers(3, 6)
-        bx, by = x + rng.integers(-6, 7), y + rng.integers(-4, 5)
-        m = (xx - bx) ** 2 + ((yy - by) * 1.5) ** 2 <= r * r
-        paint(m, "grass", 3)
-grassy = ~dilate(path | soil | water, 2)
-for _ in range(14):  # clover: three leaf clusters
-    x, y = rng.integers(3, PW - 3), rng.integers(3, PH - 3)
-    if grassy[y, x]:
-        for dx, dy in [(-1, 0), (1, 0), (0, -1)]:
-            img[y + dy, x + dx] = col("grass", 4)
-        img[y, x] = col("grass", 3)
-        img[y + 1, x] = col("grass", 1)
-for gy in range(2, PH, 8):
-    for gx in range(2, PW, 8):
-        x = gx + rng.integers(-2, 3)
-        y = gy + rng.integers(-2, 3)
-        if not (0 < x < PW - 4 and 1 < y < PH - 2) or not grassy[y, x] or rng.random() < 0.4:
+def vnoise(scale):
+    gw, gh = PW // scale + 2, PH // scale + 2
+    g = Image.fromarray((rng.random((gh, gw)) * 255).astype(np.uint8))
+    g = g.resize((gw * scale, gh * scale), Image.BICUBIC)
+    return np.asarray(g, float)[:PH, :PW] / 255
+
+
+def put_px(x, y, n, t):
+    if 0 <= x < PW and 0 <= y < PH:
+        img[y, x] = col(n, t)
+
+
+# v5: the ground is textured all over, low in contrast (screenshots, 2026-11-29). Grass is a
+# field of small blade marks on three zones: shade, mid, sun.
+zn = vnoise(36)
+zone = np.where(zn < 0.2, 1, np.where(zn > 0.62, 3, 2))
+for t in (1, 2, 3):
+    paint(zone == t, "grass", t)
+for gy in range(0, PH + 2, 3):
+    for gx in range(0, PW + 2, 3):
+        x = gx + int(rng.integers(0, 3)) + (1 if (gy // 3) % 2 else 0)
+        y = gy + int(rng.integers(0, 3))
+        if not (0 <= x < PW and 0 <= y < PH):
             continue
-        big = rng.random() < 0.3
-        for dx, dy, t in [(0, 0, 3), (2, -1, 3), (4, 0, 3), (1, 1, 1), (2, 1, 1), (3, 1, 1)] + (
-            [(2, -2, 4), (0, -1, 4)] if big else []
-        ):
-            if 0 <= x + dx < PW and 0 <= y + dy < PH:
-                img[y + dy, x + dx] = col("grass", t)
-# flowers in small groups
-for _ in range(24):
+        b = int(zone[y, x])
+        r = rng.random()
+        if r < 0.55:  # a V of two blades
+            put_px(x - 1, y - 1, "grass", b + 1)
+            put_px(x + 1, y - 1, "grass", b + 1)
+            put_px(x, y, "grass", b + 1)
+            put_px(x, y + 1, "grass", b - 1)
+        elif r < 0.85:  # one blade
+            put_px(x, y - 1, "grass", b + 1 + (rng.random() < 0.15))
+            put_px(x, y, "grass", b + 1)
+            put_px(x, y + 1, "grass", b - 1)
+        else:  # a dark gap
+            put_px(x, y, "grass", max(0, b - 1))
+grassy = ~dilate(path | cells_mask(MAP, "S") | water, 3)
+for _ in range(22):  # flowers in small groups
     x, y = rng.integers(8, PW - 8), rng.integers(8, PH - 8)
-    kind = rng.choice(["pink", "gold", "plaster"])
+    kind = rng.choice(["pink", "gold", "plaster", "cloth"])
     for _ in range(rng.integers(3, 6)):
-        fx, fy = x + rng.integers(-5, 6), y + rng.integers(-4, 5)
+        fx, fy = x + rng.integers(-6, 7), y + rng.integers(-4, 5)
         if not grassy[fy, fx]:
             continue
+        put_px(fx, fy + 1, "grass", 0)
         for dx, dy in [(0, -1), (-1, 0), (1, 0), (0, 1)]:
-            img[fy + dy, fx + dx] = col(kind, 4 if kind != "plaster" else 4)
-        img[fy, fx] = col("gold", 3) if kind != "gold" else col("red", 3)
-        img[fy + 2, fx] = col("grass", 1)
+            put_px(fx + dx, fy + dy, kind, 4 if dy < 1 else 3)
+        put_px(fx, fy, "gold", 4 if kind != "gold" else 2)
 
-# path: pebbles in clusters, top and left rim in the grass lip's shadow, bottom rim lit
+# path: speckle all over, dents, pebbles; no edge line
 paint(path, "path", 3)
-for _ in range(90):
-    x, y = rng.integers(0, PW - 3), rng.integers(0, PH - 3)
-    if erode(path, 0)[y, x] and path[y + 2, x + 2]:
-        img[y, x] = col("path", 4)
-        img[y + 1, x] = col("path", 2)
-        img[y + 1, x + 1] = col("path", 2)
-        if rng.random() < 0.4:
-            img[y, x + 1] = col("path", 4)
-up_grass = path & ~shift(path, 0, 1)
-left_grass = path & ~shift(path, 1, 0)
-down_grass = path & ~shift(path, 0, -1)
-right_grass = path & ~shift(path, -1, 0)
-paint((down_grass | right_grass), "path", 4)
-paint(up_grass | left_grass, "path", 1)
-paint((shift(up_grass, 0, 1) | shift(left_grass, 1, 0)) & path & ~up_grass & ~left_grass, "path", 2)
-lip = dilate(path, 1) & ~path
-paint(lip, "grass", 1)
+r = rng.random((PH, PW))
+paint(path & (r < 0.06), "path", 2)
+paint(path & (r > 0.975), "path", 4)
+pr = shift(path & (r < 0.06), 1, 0) & path & (rng.random((PH, PW)) < 0.5)
+paint(pr, "path", 2)
 inner_path = erode(path, 3)
-for _ in range(16):  # larger stones half sunk in the path
-    x, y = rng.integers(2, PW - 5), rng.integers(2, PH - 4)
-    if inner_path[y:y + 3, x:x + 4].all():
-        img[y, x + 1:x + 3] = col("stone", 4)
-        img[y + 1, x:x + 4] = col("stone", 3)
-        img[y + 1, x] = col("stone", 4)
-        img[y + 2, x + 1:x + 4] = col("path", 1)
-edge_in = path & ~erode(path, 2)
-ys, xs = np.nonzero(edge_in & (rng.random((PH, PW)) < 0.035))
-for y, x in zip(ys, xs):  # grass creeping over the path rim
-    for dx, dy, t in [(0, 0, 3), (1, -1, 4), (2, 0, 3), (1, 0, 2)]:
-        if 0 <= x + dx < PW and 0 <= y + dy < PH:
-            img[y + dy, x + dx] = col("grass", t)
+for _ in range(10):  # hoof and foot dents: a dark arc over a lit one
+    x, y = rng.integers(2, PW - 6), rng.integers(2, PH - 5)
+    if inner_path[y:y + 4, x:x + 5].all():
+        for dx in range(1, 4):
+            put_px(x + dx, y, "path", 2)
+        put_px(x, y + 1, "path", 2)
+        put_px(x + 4, y + 1, "path", 4)
+        for dx in range(1, 4):
+            put_px(x + dx, y + 2, "path", 4)
+for _ in range(26):  # pebbles in small groups
+    x, y = rng.integers(2, PW - 8), rng.integers(2, PH - 6)
+    for _ in range(rng.integers(1, 4)):
+        px_, py_ = x + rng.integers(0, 6), y + rng.integers(0, 4)
+        if inner_path[py_, px_] and inner_path[py_ + 2, px_ + 2]:
+            big = rng.random() < 0.35
+            put_px(px_, py_, "stone", 4)
+            put_px(px_ + 1, py_, "stone", 3)
+            put_px(px_, py_ + 1, "stone", 3)
+            put_px(px_ + 1, py_ + 1, "stone", 2)
+            put_px(px_ + 1, py_ + 2, "path", 2)
+            put_px(px_ + 2, py_ + 1, "path", 2)
+            if big:
+                put_px(px_ + 2, py_, "stone", 3)
+                put_px(px_ + 2, py_ + 1, "stone", 1)
+                put_px(px_ + 3, py_ + 1, "path", 2)
+# grass fringe over the path rim: blades hang down from grass above (with a soft shade below
+# the tips), poke up from grass below, and a pixel in from the sides
+gr = ~path
+for y, x in zip(*np.nonzero(path & shift(gr, 0, 1))):
+    L = int(rng.choice([0, 1, 1, 2, 2, 3]))
+    for i in range(L):
+        put_px(x, y + i, "grass", 2 if i < L - 1 else 3)
+    if y + L < PH and path[y + L, x]:
+        put_px(x, y + L, "path", 2)
+for y, x in zip(*np.nonzero(path & shift(gr, 0, -1))):
+    L = int(rng.choice([0, 1, 1, 2]))
+    for i in range(L):
+        put_px(x, y - i, "grass", 3 if i < L - 1 else 4)
+for y, x in zip(*np.nonzero(path & (shift(gr, 1, 0) | shift(gr, -1, 0)))):
+    if rng.random() < 0.55:
+        put_px(x, y, "grass", 2 if gr[y, max(0, x - 1)] else 3)
 
-# tilled soil: two furrows a tile, sunken edge
+# tilled soil: one dark blob with a fuzzy edge, specks and clods; watered tiles darker
+cells = smooth(cells_mask(MAP, "S"), 2)
+ring = dilate(cells, 2) & ~erode(cells, 1)
+soil = smooth((cells & ~ring) | (ring & (vnoise(3) > 0.5)), 1)
 paint(soil, "soil", 2)
 for cx, cy in [(1, 8), (2, 8), (4, 9), (5, 9), (6, 9), (1, 10), (2, 10)]:  # watered today
     m = soil & (xx >= cx * T) & (xx < cx * T + T) & (yy >= cy * T) & (yy < cy * T + T)
     paint(m, "soil", 1)
-for _ in range(90):
-    x, y = rng.integers(0, PW - 2), rng.integers(0, PH - 2)
-    if erode(soil, 2)[y, x]:
-        c = tuple(int(v) for v in img[y, x])
-        t = LOOKUP[c][1] if c in LOOKUP else 2
-        img[y, x] = col("soil", t + 2)
-        img[y + 1, x] = col("soil", t)
-        img[y + 1, x + 1] = col("soil", max(0, t - 1))
-fur = soil & ((yy % T == 5) | (yy % T == 12))
-paint(fur, "soil", 0)
-paint(shift(fur, 0, -1) & soil & ~fur, "soil", 3)
-paint(soil & (xx % T == 0) & (yy % T > 2) & (yy % T < 14), "soil", 1)
-paint(soil & ~shift(soil, 0, 1), "soil", 0)
+r = rng.random((PH, PW))
+for y, x in zip(*np.nonzero(soil & (r < 0.07))):
+    c = tuple(int(v) for v in img[y, x])
+    t = LOOKUP[c][1]
+    put_px(x, y, "soil", t + 1)
+    if y + 1 < PH and soil[y + 1, x]:
+        put_px(x, y + 1, "soil", max(0, t - 1))
+paint(soil & (r > 0.96), "soil", 0)
+paint(soil & ~shift(soil, 0, 1), "soil", 0)  # sunken top edge in shade
 paint(soil & ~shift(soil, 0, 2) & shift(soil, 0, 1), "soil", 1)
-paint(soil & ~shift(soil, 1, 0), "soil", 1)
-paint(soil & ~shift(soil, 0, -1), "soil", 3)
-paint(dilate(soil, 1) & ~soil, "grass", 0)
-for _ in range(12):
-    ys_, xs_ = np.nonzero(dilate(soil, 2) & ~dilate(soil, 1))
-    i = rng.integers(len(ys_))
-    y, x = ys_[i], xs_[i]
-    img[y, x:x + 3] = col("stone", 3)
-    img[y, x] = col("stone", 4)
-    img[y + 1, x:x + 3] = col("stone", 1)
+paint(soil & ~shift(soil, 0, -1), "soil", 3)  # lit lower lip
+crumbs = dilate(soil, 1) & ~soil & (rng.random((PH, PW)) < 0.45)
+paint(crumbs, "soil", 1)
 
-# water: earth bank, darker band near the edge, ripples and glints, foam on the lit side
-bank = dilate(water, 2) & ~water
-paint(bank, "path", 2)
-paint(bank & shift(water, 0, -1) | bank & shift(water, 0, -2), "soil", 2)  # face above water
-paint(dilate(water, 3) & ~dilate(water, 2), "grass", 1)
+# water: diagonal ripples, a submerged stone shelf with a dotted foam line, an earth bank of
+# rounded lumps with an ink line where it meets the water
+bank = dilate(water, 4) & ~water & ~path
+paint(bank, "path", 3)
 paint(water, "water", 2)
-inner = erode(water, 3)
-paint(water & ~inner, "water", 1)
-paint(water & ~shift(water, 0, 1), "water", 0)
-paint(water & ~shift(water, 0, -1), "water", 4)
-for _ in range(45):
-    x, y = rng.integers(0, PW - 6), rng.integers(0, PH)
-    if erode(water, 4)[y, x:x + 6].all():
-        L = rng.integers(3, 6)
-        img[y, x:x + L] = col("water", 3)
-        if rng.random() < 0.3:
-            img[y - 1, x + 1] = col("water", 4)
-bank_ring = bank & ~shift(water, 0, -2)
-ys_, xs_ = np.nonzero(bank_ring)
-for _ in range(14):
-    i = rng.integers(len(ys_))
+deep = erode(water, 6)
+dn = vnoise(5)
+paint(deep & ((xx + 2 * yy) % 9 == 0) & (dn > 0.45), "water", 3)
+paint(deep & ((xx + 2 * yy + 4) % 9 == 0) & (dn < 0.4), "water", 1)
+paint(deep & ((xx + 2 * yy) % 9 == 1) & (dn > 0.8), "water", 4)
+shelf = water & ~deep
+paint(shelf, "stone", 2)
+rs = rng.random((PH, PW))
+paint(shelf & (rs < 0.35), "water", 2)
+paint(shelf & (rs > 0.85), "stone", 1)
+paint(shelf & (rs > 0.95), "stone", 3)
+foam = deep & ~erode(deep, 1) & ((xx + yy) % 3 != 0)
+paint(foam, "water", 4)
+paint(shelf & ~erode(water, 1) & (rs < 0.5), "water", 4)  # a wet glint at the rim
+ys_, xs_ = np.nonzero(bank & dilate(water, 3))
+order = np.argsort(ys_ * PW + xs_)
+done = np.zeros((PH, PW), bool)
+for i in order[::5]:  # rounded earth lumps along the bank
     y, x = ys_[i], xs_[i]
-    for dx, dy, t in [(0, 0, 4), (1, 0, 3), (2, 0, 3), (-1, 1, 3), (0, 1, 3), (1, 1, 2), (2, 1, 2), (3, 1, 1),
-                      (-1, 2, 1), (0, 2, 1), (1, 2, 1), (2, 2, 1)]:
-        if 0 <= x + dx < PW and 0 <= y + dy < PH:
-            img[y + dy, x + dx] = col("stone", t)
+    if done[y, x]:
+        continue
+    for dy in range(-3, 4):
+        for dx in range(-4, 5):
+            yy_, xx_ = y + dy, x + dx
+            if not (0 <= yy_ < PH and 0 <= xx_ < PW) or not bank[yy_, xx_]:
+                continue
+            d = (dx / 4.2) ** 2 + (dy / 3.2) ** 2
+            if d > 1:
+                continue
+            done[yy_, xx_] = True
+            s_ = -dx * 0.55 - dy * 0.65
+            t = 4 if s_ > 1.6 else 3 if s_ > 0 else 2 if s_ > -1.6 else 1
+            put_px(xx_, yy_, "path", t)
+paint(water & ~shift(water, 0, 1), "path", -1)  # ink where the bank face meets the water
+paint(bank & shift(water, 0, -1), "path", 1)  # bank face just above the water
+paint(dilate(bank, 1) & ~bank & ~water & ~path, "grass", 1)
 # lily pad
 lx, ly = 290, 172
 m = ((xx - lx) ** 2 + ((yy - ly) * 1.5) ** 2 <= 20) & ~((xx > lx) & (np.abs(yy - ly) <= 0))
@@ -407,8 +433,8 @@ VILL = [
 KEY = {
     "h": ("hair", 3), "H": ("hair", 2), "k": ("hair", 4), "d": ("hair", 1), "e": ("hair", -1),
     "s": ("skin", 3), "S": ("skin", 2), "l": ("skin", 4), "m": ("skin", 1), "c": ("pink", 3),
-    "b": ("cloth", 3), "B": ("cloth", 2), "n": ("cloth", 4), "D": ("cloth", 0),
-    "a": ("plaster", 4), "A": ("plaster", 3), "w": ("wood", 2), "W": ("wood", 1),
+    "b": ("cloth", 2), "B": ("cloth", 1), "n": ("cloth", 3), "D": ("cloth", 0),
+    "a": ("plaster", 4), "A": ("plaster", 2), "w": ("wood", 2), "W": ("wood", 1),
 }
 assert len(VILL) == 32 and all(len(r) == 16 for r in VILL), [len(r) for r in VILL]
 
@@ -485,16 +511,49 @@ def villager_tall():
     return s
 
 
+def foliage(s, m, n, cx, cy, R, Ry=None, ragged=0.35):
+    """v5 leaves: a dark body under small pointed leaf shapes, each lit at the top left,
+    shaded by one big sphere; ragged leaf tips on the outline."""
+    h, w = m.shape
+    m = m | (dilate(m, 1) & (rng.random((h, w)) < ragged))
+    gy_, gx_ = np.mgrid[0:h, 0:w]
+    L = np.array([-0.55, -0.65, 0.52])
+    L /= np.linalg.norm(L)
+    nx, ny = (gx_ + 0.5 - cx) / R, (gy_ + 0.5 - cy) / (Ry or R)
+    nz = np.sqrt(np.clip(1 - nx * nx - ny * ny, 0, 1))
+    sh = nx * L[0] + ny * L[1] + nz * L[2]
+    base = np.where(sh < 0.12, 1, np.where(sh < 0.45, 2, np.where(sh < 0.74, 3, 4)))
+    s.m[m] = MID[n]
+    s.t[m] = np.maximum(0, base[m] - 1)
+    for y in range(-2, h, 4):
+        for x in range(-3, w, 4):
+            x_ = x + int(rng.integers(0, 2)) + (2 if (y // 4) % 2 else 0)
+            y_ = y + int(rng.integers(0, 2))
+            if not (0 <= x_ < w and 0 <= y_ < h) or not m[y_, x_]:
+                continue
+            b = int(base[y_, x_])
+            for dx, dy, t in [(0, 0, b + (b >= 2)), (1, 0, b + (b >= 3)), (-1, 1, b), (0, 1, b), (1, 1, b), (2, 1, b - 1),
+                              (-1, 2, b - 1), (0, 2, b), (1, 2, b - 1), (0, 3, b - 2), (1, 3, b - 2)]:
+                X, Y = x_ + dx, y_ + dy
+                if 0 <= X < w and 0 <= Y < h and m[Y, X]:
+                    s.t[Y, X] = min(4, max(0, t))
+    deep = m & (base == 1) & (s.t <= 0) & (rng.random((h, w)) < 0.3)
+    s.t[deep] = -1
+    return m
+
+
 def tree():
     s = Spr(56, 72)
     cx = 28
     # trunk with root flare
     for y in range(40, 70):
-        half = 4 + (1 if y > 63 else 0) + (1 if y > 66 else 0)
+        half = 4 + (y > 62) + (y > 65) + (y > 67) * 2
         for x in range(cx - half, cx + half):
             t = 3 if x < cx - 1 else 2 if x < cx + 2 else 1
-            if (y * 3 + x) % 7 == 0:
+            if (y * 3 + x) % 7 == 0 or (x == cx and y % 5 < 3):
                 t = max(1, t - 1)
+            if x == cx - 3 and y % 6 < 4:
+                t = 4
             s.put(x, y, "wood", t)
     gy_, gx_ = np.mgrid[0:72, 0:56]
     L = np.array([-0.55, -0.65, 0.52])
@@ -509,28 +568,18 @@ def tree():
             m |= np.hypot(gx_ + 0.5 - bx, gy_ + 0.5 - by) <= r * 0.34
             bumps.append((bx, by, a_))
         behind = (s.m == MID["leaf"]) & ~m
-        R = r * 1.15
-        nx, ny = (gx_ + 0.5 - ccx) / R, (gy_ + 0.5 - ccy) / R
-        nz = np.sqrt(np.clip(1 - nx * nx - ny * ny, 0, 1))
-        sh = nx * L[0] + ny * L[1] + nz * L[2]
-        tone = np.where(sh < 0.2, 1, np.where(sh < 0.55, 2, np.where(sh < 0.82, 3, 4)))
-        s.m[m] = MID["leaf"]
-        s.t[m] = tone[m]
-        for bx, by, a_ in bumps:  # each bump: lit crescent up-left, dark crescent down-right
-            for y in range(int(by - 4), int(by + 5)):
-                for x in range(int(bx - 4), int(bx + 5)):
-                    if not (0 <= x < 56 and 0 <= y < 72) or not m[y, x]:
-                        continue
-                    d = np.hypot(x + 0.5 - bx, y + 0.5 - by)
-                    if r * 0.22 <= d <= r * 0.34:
-                        if (x - bx) + (y - by) < -1:
-                            s.t[y, x] = min(4, s.t[y, x] + 1)
-                        elif (x - bx) + (y - by) > 1.5:
-                            s.t[y, x] = max(0, s.t[y, x] - 1)
+        m = foliage(s, m, "leaf", ccx - r * 0.25, ccy - r * 0.3, r * 1.2, ragged=0.3)
         gap = behind & (shift(m, 0, 1) | shift(m, 1, 0) | shift(m, 1, 1))
         s.t[gap] = -1
         gap2 = behind & ~gap & (shift(m, 0, 2) | shift(m, 2, 1))
         s.t[gap2] = 0
+    for (x0, y0), (x1, y1) in [((cx, 40), (cx, 33)), ((cx, 36), (cx - 8, 30)), ((cx, 37), (cx + 7, 31))]:
+        for k in range(9):  # branches seen in the shaded underside
+            x, y = round(x0 + (x1 - x0) * k / 8), round(y0 + (y1 - y0) * k / 8)
+            if s.m[y, x] == MID["leaf"] and s.t[y, x] <= 1:
+                s.put(x, y, "wood", 1)
+                if s.m[y, x + 1] == MID["leaf"] and s.t[y, x + 1] <= 1:
+                    s.put(x + 1, y, "wood", 0)
     for x, y in [(cx - 6, 33), (cx + 4, 21), (cx - 15, 24)]:  # holes where sky shows through
         if s.m[y, x] == MID["leaf"]:
             s.t[y, x] = -1
@@ -555,8 +604,11 @@ def rock():
 
 def bush():
     s = Spr(20, 16)
-    for ox, oy, r in [(6, 9, 6), (13, 8, 6), (9, 5, 6), (10, 10, 6)]:
-        ball(s, ox, oy, r, "leaf")
+    gy_, gx_ = np.mgrid[0:16, 0:20]
+    m = np.zeros((16, 20), bool)
+    for ox, oy, r in [(6, 9, 5.5), (13, 8, 5.5), (9, 5, 5.5), (10, 10, 5.5)]:
+        m |= np.hypot(gx_ + 0.5 - ox, gy_ + 0.5 - oy) <= r
+    foliage(s, m, "leaf", 8, 6, 10, 8, ragged=0.3)
     for x, y in [(5, 8), (12, 6), (9, 11), (14, 10)]:
         s.put(x, y, "red", 3)
         s.put(x - 1, y - 1, "red", 4)
@@ -923,9 +975,9 @@ def scene(style):
     global img
     img = ground.copy()
     # shadows first (down and right of each standing thing)
-    shadow(17 * T + 10, 5 * T - 1, 20, 5)  # tree
+    shadow(17 * T + 12, 5 * T, 26, 8)  # tree: a big soft pool
     shadow(15 * T + 10, 6 * T - 2, 8, 3)  # rock
-    shadow(19 * T + 9, 6 * T - 2, 9, 3)  # bush
+    shadow(19 * T + 10, 6 * T - 1, 12, 4)  # bush
     shadow(7 * T + 9, 4 * T - 1, 8, 2.5)  # bin
     shadow(7 * T + 9, 6 * T - 1, 6, 2)  # villager
     shadow(7 * T + 10, 11 * T - 2, 7, 2.5)  # rock 2
@@ -972,9 +1024,8 @@ def scene(style):
 
 
 A = scene("A")
-B = scene("B")
-V = 4
-A.resize((PW * 4, PH * 4), Image.NEAREST).save("target-v4-4x.png")
+B = A
+A.resize((PW * 4, PH * 4), Image.NEAREST).save("target-v5-4x.png")
 
 # ---------------------------------------------------------------- sheets
 font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
@@ -982,19 +1033,8 @@ small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16
 BG = (236, 224, 196)
 TXT = (40, 30, 40)
 Z = 3
-A.save("target-A-1x.png")
-B.save("target-B-1x.png")
+A.save("target-v5-1x.png")
 pad = 20
-sheet = Image.new("RGB", (PW * Z + pad * 2, (PH * Z + 40) * 2 + pad * 3), BG)
-d = ImageDraw.Draw(sheet)
-for i, (im, lab) in enumerate(
-    [(A, "A  Outline all round, darkest tone (Stardew, from memory)"),
-     (B, "B  Outline one tone lighter on the lit top and left")]
-):
-    y = pad + i * (PH * Z + 40 + pad)
-    d.text((pad, y), lab, font=font, fill=TXT)
-    sheet.paste(im.resize((PW * Z, PH * Z), Image.NEAREST), (pad, y + 34))
-sheet.save("target-compare.png")
 
 # close-ups at 6x: villager, tree, rock, bin, crops, A over B
 Zc = 6
@@ -1006,9 +1046,9 @@ boxes = [("villager", (7 * T - 2, 4 * T - 2, 8 * T + 2, 6 * T + 1)),
          ("crops", crops_box)]
 wsum = sum((b[2] - b[0]) * Zc for _, b in boxes) + pad * (len(boxes) + 1)
 hmax = max((b[3] - b[1]) * Zc for _, b in boxes)
-cu = Image.new("RGB", (wsum, (hmax + 40) * 2 + pad * 3), BG)
+cu = Image.new("RGB", (wsum, hmax + 40 + pad * 2), BG)
 d = ImageDraw.Draw(cu)
-for r, (im, lab) in enumerate([(A, "A"), (B, "B")]):
+for r, (im, lab) in enumerate([(A, "v5")]):
     x = pad
     y = pad + r * (hmax + 40 + pad)
     d.text((pad, y), lab, font=font, fill=TXT)
@@ -1017,7 +1057,7 @@ for r, (im, lab) in enumerate([(A, "A"), (B, "B")]):
         cu.paste(part.resize((part.width * Zc, part.height * Zc), Image.NEAREST), (x, y + 34))
         d.text((x + 30, y + 4), name, font=small, fill=TXT)
         x += part.width * Zc + pad
-cu.save("target-closeups.png")
+cu.save("target-v5-closeups.png")
 
 # palette swatches: land (per ring) and core (shared)
 sw = 34
@@ -1036,6 +1076,6 @@ for title, group in rows:
         y += sw + 4
     y += 8
 pal.save("palette-draft.png")
-used = {tuple(int(v) for v in p) for im in (A, B) for p in np.asarray(im).reshape(-1, 3)}
+used = {tuple(int(v) for v in p) for im in (A,) for p in np.asarray(im).reshape(-1, 3)}
 stray = [c for c in used if c not in LOOKUP and c not in INK.values()]
-print("sizes", sheet.size, cu.size, pal.size, "colours used", len(used), "stray", len(stray))
+print("sizes", cu.size, pal.size, "colours used", len(used), "stray", len(stray))
