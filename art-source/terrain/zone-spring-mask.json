@@ -1,0 +1,20 @@
+{
+  "cell": [16, 16],
+  "names": [
+    "corner-br",
+    "corner-bl",
+    "edge-bottom",
+    "corner-tr",
+    "edge-right",
+    "join-trbl",
+    "inner-tl",
+    "corner-tl",
+    "join-tlbr",
+    "edge-left",
+    "inner-tr",
+    "edge-top",
+    "inner-bl",
+    "inner-br",
+    "full"
+  ]
+}
