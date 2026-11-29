@@ -106,12 +106,18 @@ facings and a four frame walk.
   fixes everywhere; a few variant pieces picked at random break up open ground. Buildings,
   trees, rocks and fences are whole sprites (note 99). A sparing, hand-placed detail layer
   adds one-off touches where a map needs character (the square, festival spots). Not Stardew,
-  which places every tile by hand (saved page Modding:Maps). Left to design: the piece set
-  per ground type (16 or 47), and how the detail layer is stored in the map files.
+  which places every tile by hand (saved page Modding:Maps). Left to design: how the detail
+  layer is stored in the map files.
+- **Piece set: 16 per ground type per season, dual grid** (owner, 2026-11-29, after comparing
+  `art-source/autotile-test/compare_16_vs_47.png` and `compare_matched.png`; the owner preferred
+  the 16 look in both). Pieces sit on cell corners, half a tile off the map grid; the map
+  painter places them offset with one extra row and column at the edges. Ground types are drawn
+  over each other in a fixed order. Path width (full or pulled in) and whether cells touching
+  only at a corner join are drawing choices, settled on the style target.
 
 ## Still open
 
-- The piece set per ground type: 16 pieces (corners only) or 47 (every edge and corner case).
+- Path width and diagonal joins for the 16 pieces (on the style target).
 - How the detail layer sits in the map files (a Tiled layer with its own small tileset is the
   likely fit with ADR 0014).
 - The sheet list and cell names per family, made by the export script.
