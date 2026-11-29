@@ -1,20 +1,29 @@
 # Dual grid preview field (note 116, preview step). One letter per map cell, letters as in
 # dualgrid-rules.json: g grass, p path, e field earth, t tilled soil, w watered tilled soil.
-# Straight runs (top and left), a plaza with a hole, a 45 degree path, a lone path cell, a
-# lone earth cell, and a tilled bed with a watered patch on field earth.
-gggggggggggggggggggggggg
-gggpppppppppppppggggpggg
-gggpgggggggggggpgggggggg
-gggpggpppppgggggpggggggg
-gggpggpppppggggggpgggggg
-gggpggppgppgggggggpggggg
-gggpggpppppggggggggpgggg
-gggpggpppppgggggggggpggg
-gggpgggegggggggggggggpgg
-gggpggggggggggggggggggpg
-gggeeeeeeeeeeeeggggggggp
-gggeetttttttteeggggggggg
-gggeettwwwttteeggggggggg
-gggeettwwwtttteggggggggg
-gggeetttttttteeggggggggg
-gggeeeeeeeeeeeeggggggggg
+# Straight runs (top and left), a plaza with a hole, a 45 degree path each way, a lone path
+# cell, a lone earth cell, a tilled bed with a watered patch on field earth, and open grass
+# (right and bottom) for the tone zones.
+gggggggggggggggggggggggggggggggg
+gggpppppppppppppggggpggggggggggg
+gggpgggggggggggpgggggggggggggggg
+gggpggpppppgggggpggggggggggggggg
+gggpggpppppggggggpgggggggggggggg
+gggpggppgppgggggggpggggggggggggg
+gggpggpppppggggggggpgggggggggggg
+gggpggpppppgggggggggpggggggggggg
+gggpgggegggggggggggggpgggggggggg
+gggpggggggggggggggggggpggggggggg
+gggeeeeeeeeeeeeggggggggpgggggggg
+gggeetttttttteegggggggggpggggggg
+gggeettwwwttteeggggggggggpgggggg
+gggeettwwwttttegggggggggggpggggg
+gggeetttttttteeggggggggggggpgggg
+gggeeeeeeeeeeeegggggggggggggpggg
+ggggggggggggggpggggggggggggggggg
+gggggggggggggpgggggggggggggggggg
+ggggggggggggpggggggggggggggggggg
+gggggggggggpgggggggggggggggggggg
+ggggggggggpggggggggggggggggggggg
+gggggggggpgggggggggggggggggggggg
+ggggggggpggggggggggggggggggggggg
+gggggggpgggggggggggggggggggggggg
