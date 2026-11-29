@@ -52,6 +52,14 @@ Hearthwell south green: only the Harvest Showing is on the green now.
     festival areas. Open: whether a whole map is shut (the Forest, the delta) or
     only the festival zone, since the Forest and the delta are also roads to other
     places; the owner said "most" areas, so some stay open.
+    **Decided (owner, 2026-11-29, Stardew):** the entrances to the festival's
+    map are blocked before opening, as Stardew blocks the town entrance, not
+    only the festival zone. This includes the Forest and the delta, so they stop
+    being roads until opening. Not built: today only the zone is shut
+    (`festivalStepShut`).
+13. **Villagers are already in place at opening (owner, 2026-11-29, Stardew).**
+    No walk-in from their normal place. The built pop-in already does this, so
+    the "walk-in at opening" below is dropped, not left to build.
 
 ## Built 2026-11-16: the plain walk (decision 11) for the green and the hedge
 
@@ -738,7 +746,7 @@ marcher glides between tiles (a 600 ms tween, placeholder). Defaults where the n
 in at their spot when the festival opens (no walk from their normal place; only the walk to and from the
 march line); the green and the hedge show the layout villagers too (time is frozen there, so they stand);
 in the hedge, talking to a villager shows `nicheLine(id)` with their name instead of the normal talk (no
-gift or friendship step there). Not built: the walk-in at opening. The player joining the march and the even-year map are built (below and above). Tests in
+gift or friendship step there). The walk-in at opening is dropped (decision 13, 2026-11-29). The player joining the march and the even-year map are built (below and above). Tests in
 `tests/townfolk.test.ts`. Not looked at in a browser.
 
 ## Built status (2026-11-14, the player joins the march, #876)

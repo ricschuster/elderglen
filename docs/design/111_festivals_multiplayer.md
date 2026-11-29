@@ -127,9 +127,18 @@ rewards, held by `GameRoomWorld.festival`), `seedhunt.ts`, `icefishing.ts`, `cak
   now counts only on Hearthwell, and the permit, the hours and the pearl are checked as the sender. Guests' other
   intents (tools, forage) on a town are still refused "Nothing to do here."
 
+## Owner rulings 2026-11-29
+
+- **The clock stops at every festival (Stardew).** Rule 1 stands for the festivals held in place too, not only the
+  green and the hedge. The build so far keeps the clock running there because the Hat Parade march and the stalls
+  run on it, so they need their own timer first. Open: how the march and the stall hours run with the clock
+  stopped (design before build). The Night Market stays exempt.
+- **Guests get their own Feast letter.** Each player receives the Feast letter, so guest mail for letters made at
+  run time is needed.
+
 Not done or loose ends, for the owner:
 
-- **Friendship is still one pool for the farm** (note 53 says per player, not built). Each player's parade, lantern
+- **Friendship was one pool for the farm** (now per player, built 2026-11-25, handoff item 7; the lines below are stale). Each player's parade, lantern
   and cake awards add to that pool, so more players give more points (capped by hearts), and the host's gift
   exchange moves the same pool. The wardrobe is also one: a guest who wins a hat puts it in the farm's wardrobe, and
   the hat parade checks the farm's worn hat.
