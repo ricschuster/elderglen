@@ -135,6 +135,9 @@ rewards, held by `GameRoomWorld.festival`), `seedhunt.ts`, `icefishing.ts`, `cak
   Parade march, and any other timed main event held in place) starts when a player talks to the festival's
   organiser, as the green and the hedge already do with the clock frozen. Stalls and counters are open the whole
   time the festival is on, with no stall hours. The Night Market stays exempt and keeps its clock.
+- **Confirmed after the build (owner, 2026-11-29):** the Hat Parade march runs on the world clock from 14:00 to
+  its end and the clock holds again after it, with no second timer. Walking out of an in-place festival asks
+  "Leave the X?" first (Stardew, from memory, not checked).
 - **Keys from before the gate: accepted.** A player who held the key before the gate existed walks out and in once
   on the first hosted day of an old save. No fix.
 - **Guests get their own Feast letter.** Each player receives the Feast letter, so guest mail for letters made at
