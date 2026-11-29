@@ -1,0 +1,10 @@
+# House front, parts on top (no mass): px stamp --list stamps/house-parts.list objects/house.png
+window.png 62 11
+window.png 90 11
+shutter.png 30 47
+window.png 36 47
+shutter.png 59 47
+door.png 80 44
+post.png 2 42 0 1 0 4 8
+post-trim.png 14 42 0 1 0 4 8
+post-trim.png 75 42 0 1 0 4 8

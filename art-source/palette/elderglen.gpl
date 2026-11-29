@@ -73,3 +73,25 @@ Columns: 8
 128 113  92	stone 2
 163 150 124	stone 3
 204 194 167	stone 4
+ 89   9  20	siding 0
+117  21  14	siding 1
+153  54  18	siding 2
+184  87  22	siding 3
+214 124  34	siding 4
+242 168  63	siding 5
+255 207 102	siding 6
+255 233 143	siding 7
+ 92   9  31	shingle 0
+107   9  25	shingle 1
+133  11  19	shingle 2
+158  25  16	shingle 3
+189  50  23	shingle 4
+219  78  31	shingle 5
+242 120  58	shingle 6
+252 174 106	shingle 7
+ 92   9  28	paint 0
+133  24  35	paint 1
+178  58  54	paint 2
+209 100  84	paint 3
+235 145 117	paint 4
+250 193 160	paint 5

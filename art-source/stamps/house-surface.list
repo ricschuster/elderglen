@@ -1,0 +1,41 @@
+# House front, hard surfaces. Use: cp objects/house-mass.png objects/house.png, then
+# px stamp --list stamps/house-surface.list objects/house.png --mass objects/house-mass.png --clip --pixel
+# then px outline objects/house.png --ramp shingle, then house-parts.list
+# (--pixel lets shade bands cross tall planks; --clip keeps planks on the siding zones
+# and shingles on the shingle zones).
+# Columns: stamp x y [shift [nx dx ny dy]].
+# Siding, upper floor: two plank shapes alternating, the second a row lower so joints vary.
+plank-a.png 21 5 0 8 10 4 8
+plank-b.png 26 1 0 8 10 5 8
+# Siding, lower floor and porch shade (the deep zone darkens the planks).
+plank-a.png 19 42 0 8 10 4 8
+plank-b.png 24 38 0 8 10 5 8
+plank-b.png 8 42 0 1 0 4 8
+# Shingles: courses bottom up (8 px apart, 5 px rows, staggered 4), so each course
+# covers the top of the one below; the rake line goes over them.
+shingle-a.png -4 31 0 9 8 1 0
+shingle-b.png 0 26 0 9 8 1 0
+shingle-a.png -4 21 0 9 8 1 0
+shingle-b.png 0 16 0 9 8 1 0
+shingle-a.png -4 11 0 9 8 1 0
+shingle-b.png 0 6 0 9 8 1 0
+shingle-a.png -4 1 0 9 8 1 0
+shingle-b.png 0 -4 0 9 8 1 0
+rake.png 0 52
+rake.png 4 48
+rake.png 8 44
+rake.png 12 40
+rake.png 16 36
+rake.png 20 32
+rake.png 24 28
+rake.png 28 24
+rake.png 32 20
+rake.png 36 16
+rake.png 40 12
+rake.png 44 8
+rake.png 48 4
+rake.png 52 0
+# Gable end boards, the beam and the top eave over the shingles.
+board-h.png 0 14 0 1 0 6 5
+beam.png 11 36 0 11 8 1 0
+beam.png 52 -1 0 6 8 1 0

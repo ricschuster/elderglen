@@ -354,12 +354,16 @@ def shifted(st, shift, floor=0):
     return out
 
 
-def paste(target, st, x, y):
+def paste(target, st, x, y, clip=None):
+    """Index 0 is skipped; with clip (a mass map), so is every pixel whose mass zone is
+    transparent or on another ramp (roof stamps stay on the roof, planks on the wall)."""
     h, w = target.shape
     for dy in range(st.shape[0]):
         for dx in range(st.shape[1]):
             if st[dy, dx] and 0 <= x + dx < w and 0 <= y + dy < h:
-                target[y + dy, x + dx] = st[dy, dx]
+                c = None if clip is None else clip[y + dy, x + dx]
+                if c is None or (c and RAMP_OF[c] == RAMP_OF[st[dy, dx]]):
+                    target[y + dy, x + dx] = st[dy, dx]
 
 
 # Mass map zone (its step on a 7 step ramp, 0 to 6) to (shift, floor) for every stamp
@@ -367,6 +371,20 @@ def paste(target, st, x, y):
 # goes below step 1 (so the gaps stay a step above the outline) except in the deep shadow
 # (zone 0 or 1), where the highlights go and the gaps merge into the darkest tone.
 MASS_SHIFT = [(-4, 0), (-4, 0), (-2, 1), (-1, 1), (-1, 1), (0, 1), (1, 1)]
+
+
+def paste_zoned(target, st, x, y, mass, shift, clip):
+    """Like paste, but every pixel takes the shift of the mass zone under it, so a thin
+    shade band (under an eave or a beam) crosses a tall stamp such as a plank."""
+    h, w = target.shape
+    for dy in range(st.shape[0]):
+        for dx in range(st.shape[1]):
+            ty, tx = y + dy, x + dx
+            if not (st[dy, dx] and 0 <= tx < w and 0 <= ty < h and mass[ty, tx]):
+                continue
+            m = MASS_SHIFT[min(6, STEP_OF[mass[ty, tx]])]
+            px = shifted(st[dy:dy + 1, dx:dx + 1], shift + m[0], m[1])
+            paste(target, px, tx, ty, clip)
 
 
 def mass_shift(mass, st, x, y):
@@ -380,7 +398,12 @@ def mass_shift(mass, st, x, y):
 def cmd_stamp(a):
     target = read_indexed(a.target)
     mass = read_indexed(a.mass) if a.mass else None
-    if a.list:  # lines: stamp.png x y [shift]; '#' comments; paths relative to the list
+    clip = mass if a.clip else None
+    if a.clip and mass is None:
+        raise SystemExit("--clip needs --mass")
+    if a.list:  # lines: stamp.png x y [shift [nx dx ny dy]]; '#' comments; paths relative
+        # to the list. The optional repeat places an nx by ny grid, dx and dy apart, in
+        # rows top to bottom (hard surfaces: planks, shingle courses).
         base = os.path.dirname(os.path.abspath(a.list))
         cache, n = {}, 0
         with open(a.list) as f:
@@ -391,18 +414,32 @@ def cmd_stamp(a):
                 p = os.path.join(base, line[0])
                 if p not in cache:
                     cache[p] = read_indexed(p)
-                x, y = int(line[1]), int(line[2])
-                shift, floor = int(line[3]) if len(line) > 3 else 0, 0
-                if mass is not None:
-                    m = mass_shift(mass, cache[p], x, y)
-                    if m is None:  # the mass map is also the silhouette
-                        continue
-                    shift, floor = shift + m[0], m[1]
-                paste(target, shifted(cache[p], shift, floor), x, y)
-                n += 1
+                x0, y0 = int(line[1]), int(line[2])
+                base_shift = int(line[3]) if len(line) > 3 else 0
+                nx, dx, ny, dy = (int(v) for v in line[4:8]) if len(line) > 7 else (1, 0, 1, 0)
+                for j in range(ny):
+                    for i in range(nx):
+                        x, y = x0 + i * dx, y0 + j * dy
+                        shift, floor = base_shift, 0
+                        if mass is not None:
+                            m = mass_shift(mass, cache[p], x, y)
+                            if m is None:  # the mass map is also the silhouette
+                                continue
+                            shift, floor = shift + m[0], m[1]
+                        if a.pixel:  # each pixel takes the zone under it
+                            paste_zoned(target, cache[p], x, y, mass, base_shift, clip)
+                        else:
+                            paste(target, shifted(cache[p], shift, floor), x, y, clip)
+                        n += 1
         print(f"stamped {n} times into {a.target}")
     else:
-        paste(target, shifted(read_indexed(a.stamp), a.shift), a.x, a.y)
+        st = read_indexed(a.stamp)
+        shift, floor = a.shift, 0
+        if mass is not None:
+            m = mass_shift(mass, st, a.x, a.y)
+            if m is not None:
+                shift, floor = shift + m[0], m[1]
+        paste(target, shifted(st, shift, floor), a.x, a.y, clip)
         print(f"stamped {a.stamp} at {a.x},{a.y} into {a.target}")
     write_indexed(target, a.target)
 
@@ -470,7 +507,12 @@ def main():
     s.add_argument("x", type=int, nargs="?", default=0)
     s.add_argument("y", type=int, nargs="?", default=0)
     s.add_argument("--shift", type=int, default=0, help="move every pixel N steps on its ramp")
-    s.add_argument("--list", help="placement file: stamp.png x y [shift] per line")
+    s.add_argument("--list", help="placement file: stamp.png x y [shift [nx dx ny dy]] per "
+                   "line (the four extra columns repeat the stamp on a grid)")
+    s.add_argument("--pixel", action="store_true", help="with --mass and --list: shift each "
+                   "pixel by the zone under it, not the stamp centre (shade bands on walls)")
+    s.add_argument("--clip", action="store_true", help="with --mass: also drop stamp pixels "
+                   "outside the mass or on a zone of another ramp (hard edges: roof line, wall)")
     s.add_argument("--mass", help="mass map PNG: each placement adds the shift of the zone "
                    "under the stamp's centre and is skipped where the map is transparent")
     s.set_defaults(f=cmd_stamp)

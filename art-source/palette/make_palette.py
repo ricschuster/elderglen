@@ -29,6 +29,17 @@ RAMPS = [
     ("post", "P", [6, 16, 26, 34, 44], [42, 60, 52, 54, 68], [24, 34, 41, 50, 66]),
     ("crop", "C", [182, 172, 164, 156, 146, 132], [92, 88, 84, 80, 70, 52], [22, 36, 48, 60, 78, 94]),
     ("stone", "K", [20, 30, 36, 40, 44], [40, 30, 28, 24, 18], [22, 36, 50, 64, 80]),
+    # Append only from here: palette indices are the contract between the PNGs, Aseprite
+    # and px, so new ramps go after the existing entries and old ones never change.
+    # SIDING and SHINGLE: eight step house wall and roof (rule 9: buildings use seven to
+    # nine tones per material); hue still bends to yellow in the light (rule 1). Step 0
+    # sits a touch off WALL 0 and ROOF 0 so every entry is a distinct colour.
+    ("siding", "H", [352, 4, 16, 24, 30, 35, 41, 48], [90, 88, 88, 88, 84, 74, 60, 44],
+     [35, 46, 60, 72, 84, 95, 100, 100]),
+    ("shingle", "F", [344, 350, 356, 4, 10, 15, 20, 28], [90, 92, 92, 90, 88, 86, 76, 58],
+     [36, 42, 52, 62, 74, 86, 95, 99]),
+    # PAINT: the painted door and shutters, a softer red (lower saturation in the light).
+    ("paint", "A", [346, 354, 2, 8, 14, 22], [90, 82, 70, 60, 50, 36], [36, 52, 70, 82, 92, 98]),
 ]
 
 # Entry 0 is a placeholder for transparency, so palette indices match the indexed PNGs
