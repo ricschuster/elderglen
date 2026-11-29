@@ -4,6 +4,7 @@
 import { maps } from "../content/maps";
 import {
   cabinOf,
+  cabinSpawnTile,
   type Cabin,
   newCabinBook,
   type CabinBook,
@@ -84,6 +85,26 @@ export function ownHomeMap(g: GameState, key: PlayerId): string | undefined {
   const owner = homeOwnerFor(g, key);
   if (owner === LOCAL_PLAYER) return HOUSE_MAP;
   return g.cabins && cabinOf(g.cabins, owner) ? homeMapId(owner) : undefined;
+}
+
+/** Where a player goes home to on the farm: an entry, and a tile for a guest's cabin door. */
+export interface HomeDoor {
+  map: "farm";
+  entry: string;
+  at?: { x: number; y: number };
+}
+
+/**
+ * The farm spot outside a player's own home (note 14, owner 2026-11-29, Stardew): the farmhouse door for the
+ * host and their spouse, a guest's own cabin door otherwise. A guest without a cabin goes to the farmhouse door.
+ */
+export function homeDoor(g: GameState, key: PlayerId): HomeDoor {
+  const owner = homeOwnerFor(g, key);
+  const cabin =
+    owner !== LOCAL_PLAYER && g.cabins ? cabinOf(g.cabins, owner) : undefined;
+  return cabin
+    ? { map: "farm", entry: "door", at: cabinSpawnTile(cabin) }
+    : { map: "farm", entry: "from_house" };
 }
 
 /** The cabin a home instance is, if it is a guest's. */

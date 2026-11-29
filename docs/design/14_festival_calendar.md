@@ -24,9 +24,13 @@ here.
 - The village changes for the day (decoration, villagers gathered at the
   green). The festival is open from noon to 6 pm so the player can still do the
   morning chores. As in Stardew, time stands still while the player is at the
-  festival. Leaving puts the player back where they went in, with the clock at
-  10 pm (from memory of Stardew; the day does not end, so the player can still
-  water and then sleep). The game asks before going in, since the lost
+  festival. Leaving puts the player on the farm at their own door, with the
+  clock at the festival's end (22:00, Lamplight Evening 23:00, Hollow Eve 24:00).
+  The day does not end, so the player can still water and then sleep. Checked
+  on the saved Festivals, Egg Festival and Luau pages (SC-227); owner chose the
+  Stardew rule 2026-11-29 after playing the Seedswap Fair. A guest lands at
+  their own cabin door, and a contest that ends its festival (the hunt, the ice
+  judging) sends the player home after its result line. The game asks before going in, since the lost
   afternoon cannot be undone. Nothing is lost by skipping it (revised during
   #132).
 - No pressure: no timer on joining, no penalty for missing one, no score

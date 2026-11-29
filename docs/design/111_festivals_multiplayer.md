@@ -155,6 +155,12 @@ in a session it sends `festival-leave`; (3) the Hat Parade does not end the fest
 rule "loses from 17:00" can no longer trigger with the clock stopped. Tests: `tests/festivalclock.test.ts`,
 `tests/festival-socket.test.ts`. Run only headless.
 
+**Built 2026-11-29 (leaving goes home).** Owner, after playing the Seedswap Fair: leaving a festival puts each player on the
+farm at their own door (Stardew, note 14, SC-227), not through the exit they walked to. `homeDoor` (`src/core/homes.ts`): the
+farmhouse door for the host and a spouse, a guest's cabin door. Used by the leave screen (`FestivalScene.goHome`, a festival
+map or one held in place), the session's end of the festival (`pollFestivalNet`, any player still at the festival) and, alone,
+by a contest that ends its festival (`homeAfterContest`, 3 s after the result line). Test: `tests/cabin-homes.test.ts`.
+
 **Built 2026-11-29 (guest Feast letter).** The mailbox already keeps letters made at run time (`MailEntry.letter`) and is per player, so the
 only gap was making the letter: `GameRoomWorld.guestsWake` now runs `queueFeastLetter` as each guest before delivering their mail, so each
 guest gets the Winter 18 letter naming their own recipient. Achievement letters are not made for guests. Test: `tests/feastexchange.test.ts`.

@@ -326,6 +326,7 @@ import {
 import {
   updateParade,
   askLeavePlace,
+  homeAfterContest,
   festivalAction,
   pierKeeper,
   pierFloat,
@@ -984,7 +985,10 @@ export class FarmScene extends Phaser.Scene {
     // shutdown or each map change would add another and run it twice.
     const resumed = (
       _sys: unknown,
-      data?: { sleep?: boolean; goto?: { map: string; entry: string } },
+      data?: {
+        sleep?: boolean;
+        goto?: { map: string; entry: string; at?: { x: number; y: number } };
+      },
     ) => {
       syncCombatSettings(this);
       if (this.pendingWake) {
@@ -993,7 +997,8 @@ export class FarmScene extends Phaser.Scene {
         return this.applyWake(w);
       }
       if (data?.sleep) return this.endDay();
-      if (data?.goto) return this.travel(data.goto.map, data.goto.entry);
+      if (data?.goto)
+        return this.travel(data.goto.map, data.goto.entry, data.goto.at);
       // Slept or passed out away from the farm: the night put the farm's world
       // back, so wake at home.
       if (isAreaMap(this.mapId) && areaOf(this.state) === undefined)
@@ -2587,7 +2592,7 @@ export class FarmScene extends Phaser.Scene {
       if (won)
         this.message +=
           ` ${won.hat ? `You get the ${hatById(won.hat)?.name ?? "hat"}. ` : ""}${won.frostfin ? "You get a Frostfin." : ""}`.trim();
-      finishIceFishing(this.state, s);
+      if (finishIceFishing(this.state, s)) homeAfterContest(this);
       this.ice = undefined;
     }
     this.render();
