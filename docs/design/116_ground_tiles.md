@@ -37,8 +37,7 @@ map layout; the twelve map tile ids stay (ADR 0014).
 - **Ground for each map id.** Grass (1), flowers (2) and tree (6) cells are grass ground;
   the flowers and the tree stay the painter's own props on top. Path (3) is path; earth (5)
   is field earth. Every outdoor cell gets a field earth `full` piece first, so no gap ever
-  shows under the dual grid's edge pieces. Water (4) keeps today's placeholder until its
-  round.
+  shows under the dual grid's edge pieces. Water (4) is the pond (see "Water", below).
 - **Draw order, bottom to top:** field earth, path, tilled soil dry, tilled soil wet, grass,
   grass tone zones. Grass is on top so its blade fringe hangs 1 to 3 px over whatever dirt
   is beside it (rule 5). Tilled soil sits on field earth only (the soil layer, note 67).
@@ -190,6 +189,46 @@ seed script not rerun):
 - **Seams of open grass.** Blade groups cut by the off-grid `full` windows, with two
   thirds or less inside the piece, are faded into the ground in the `full` masks (18
   stubs); groups mostly inside stay.
+
+## Water (style target v8, 2026-11-29)
+
+The water round of the version 8 plan (note 99), by a sub-agent: spring pond pieces built
+like the grounds, still water only (animation is decided later). Sources and commands in
+`art-source/README.md` (Terrain). Defaults chosen in the build, not asked:
+
+- **Swatch.** `water-spring-swatch.png`: X3 surface, X4 sheen lenses (two to four stacked
+  short dashes) and short shallow diagonal ripples (an X5 tail, an X6 head), all kept off
+  the 16 px window lines. Smooth X3 and X4 zones were tried first and failed the any
+  window seam test (a flat surface has almost no interior contrast, so any mismatched
+  edge is a seam); larger depth zones are a follow-up.
+- **One layer.** The bank, the X0 ink line, the dotted X7 foam and the stone shelf are
+  painted into the water mask, not a separate layer: the bank sits inside the water
+  cells' own half, so the grass drawn on top hangs its fringe and lip over it (rule 5),
+  and one corner rule serves the whole edge. A separate bank layer would need its own
+  corner logic and would sit over the grass fringe. Mask pixels on the water, stone, dirt
+  and earth ramps are drawn as themselves (`px compose --literal`); `U4` is open water
+  from the swatch as in every mask.
+- **Bands.** From the land in: a bank of rounded earth lumps about 2 to 4 px (dirt 1 to 3
+  and earth 1, lit top left, a darker face over the ink), the X0 ink, then about 3 px of
+  shelf (X5 over Voronoi stones, X4 crevices on their lower sides, an X6 glint top left),
+  its first row dotted with X7 foam in 2 by 2 blocks. All of it fits in the 8 px half of
+  the water cell, since a `full` piece has no edge. Every band is a level of one distance
+  field (distance to land, capped by 8 minus the distance to the water at least 8 px from
+  land, which rounds the outer corners), and the lumps and stones are cells of point sets
+  periodic on 16 px, so every seam joins. A one tile inlet is bank and shelf with a sliver
+  of open water.
+- **Draw order:** field earth, path, tilled soil, wet, water, grass. Water covers the
+  ragged edges of the dirt grounds and lies under the grass fringe; diagonal offset +3
+  like path and tilled soil. Map letter `~` is water.
+- **Pieces.** The 15 shapes plus `full`, the 10 diagonals, two extra versions of each
+  straight edge (a bank lump stamp, a reed base), a `-v2` of each diagonal, `full` to
+  `full-v6` (one with a lily pad and bud, two with an extra ripple). The masks were seeded
+  by `terrain/legacy/water-seed.py`; a hand pass on the shelf rim followed, so the PNGs are
+  the source from here.
+- **How it reads.** At 4x the pond reads as water in a grass field: a thin lumpy earth
+  bank under the grass tips, a dark ink edge, a pale shelf and foam ring, a calm blue
+  surface. Its outline still follows the cell steps where the 45 degree rule does not
+  apply; corners round by 1 to 3 px. No palette step appended.
 
 ## Order of work
 
