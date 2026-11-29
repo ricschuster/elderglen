@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   bestCast,
   castHitChance,
+  dishEaseOf,
   cashCropFor,
   cropFromList,
   fillsWant,
@@ -270,5 +271,35 @@ describe("sim bot: shellfish pots", () => {
     expect(potsFor(new Set(["fresh", "salt"]))).toBe(
       POT_SITES.reduce((n, s) => n + s.count, 0),
     );
+  });
+});
+
+describe("sim bot: choosing dishes for the hall", () => {
+  it("ranks a dish the pack can cook ahead of one it lacks goods for", () => {
+    const pack: Record<string, number> = { egg: 2, milk: 1 };
+    const held = (id: string) => pack[id] ?? 0;
+    const custard = dishEaseOf(
+      [
+        { item: "egg", count: 2 },
+        { item: "milk", count: 1 },
+      ],
+      held,
+    );
+    const pie = dishEaseOf(
+      [
+        { item: "potato", count: 1 },
+        { item: "leek", count: 1 },
+        { item: "cheese", count: 1 },
+      ],
+      held,
+    );
+    expect(custard).toBeLessThan(pie);
+    expect(custard).toBe(3);
+  });
+
+  it("counts each missing kind once and breaks ties by units", () => {
+    const none = () => 0;
+    expect(dishEaseOf([{ item: "pumpkin", count: 1 }], none)).toBe(101);
+    expect(dishEaseOf([{ item: "wheat", count: 2 }], none)).toBe(102);
   });
 });

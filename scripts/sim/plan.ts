@@ -62,6 +62,19 @@ export const WATER_MAPS: Partial<Record<Water, string>> = {
   "mountain-lake": "mountain",
 };
 
+/** How hard a dish is to cook now: 100 for each kind of ingredient the pack lacks, plus the units it takes. Lower is easier. */
+export function dishEaseOf(
+  ingredients: readonly { item: string; count: number }[],
+  held: (item: string) => number,
+): number {
+  let score = 0;
+  for (const i of ingredients) {
+    if (held(i.item) < i.count) score += 100;
+    score += i.count;
+  }
+  return score;
+}
+
 /** A water where the bot sets shellfish pots: the map to stand on, the water, and how many pots go there. */
 export interface PotSite {
   map: string;

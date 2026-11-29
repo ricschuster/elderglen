@@ -78,6 +78,7 @@ import {
   rabbitTarget,
   WATER_MAPS,
   plannedHerdStep,
+  dishEaseOf,
   potSitesFor,
   potsFor,
   type HerdPrices,
@@ -344,8 +345,12 @@ const MEAL_ORDER = ["fried-egg", "baked-potato", "garden-salad"];
 /** The far pots (river, lakes, sea) are visited every this many played days. */
 const POT_ROUND_DAYS = 3;
 
-/** The villagers whose letters teach a Cook's dish at five hearts: the innkeeper (custard), then Odette (market pie). */
-const FRIENDS = ["hattie", "odette"];
+/**
+ * The villagers called on for a Cook's recipe letter at five hearts: the innkeeper (the custard, two eggs
+ * and milk). Odette's market pie and hotpot were tried and left out (trace 2026-11-29): the pie wants
+ * cheese from a press, and a known pie crowded the easy custard out of the dish plan.
+ */
+const FRIENDS = ["hattie"];
 
 /** The metal a slot that takes any bar is filled with: the cheapest. */
 const PREFERRED: Record<string, string> = { "any-bar": "copper-bar" };
@@ -1483,6 +1488,15 @@ class Bot {
     add("corn", this.unmetOf("oil") - this.brewing("oil"));
   }
 
+  /** How hard the first known dish of a slot is to cook now: kinds of ingredient the pack lacks, then units. Slots with no known dish sort last. */
+  private dishEase(w: Want): number {
+    const dish = (w.anyOf ?? [w.item])
+      .map((id) => dishById(id))
+      .find((d) => !!d && dishKnown(this.g, d));
+    if (!dish) return 1e6;
+    return dishEaseOf(dish.ingredients, (id) => this.g.inventory.count(id));
+  }
+
   /** The dishes to cook for the unmet dish slots, as dish id and how many. */
   private planDishes(): { dish: string; n: number }[] {
     const g = this.g;
@@ -1493,7 +1507,10 @@ class Bot {
       if (g.hall.complete(b.id)) continue;
       let slotsLeft = b.required - g.hall.handedIn(b.id).length;
       const seen = new Set<string>();
-      for (const w of unmet.filter((u) => u.bundle === b.id)) {
+      const mine = unmet.filter((u) => u.bundle === b.id);
+      // The slots go to the dishes easiest to cook now (trace 2026-11-29: a pie that wants a press crowded out the custard).
+      mine.sort((a, c) => this.dishEase(a) - this.dishEase(c));
+      for (const w of mine) {
         const known = (w.anyOf ?? [w.item])
           .filter((id) => {
             const d = dishById(id);
@@ -1948,12 +1965,7 @@ class Bot {
     for (const e of [...g.mail.pending()]) openLetter(g, e.id);
   }
 
-  /**
-   * Call on the villagers who send a Cook's dish by letter at five hearts: a talk a day and a liked gift
-   * now and then. Hattie first (the custard), then Odette (the market pie), until three of the Cook's
-   * dishes are known. Odette is called on at the inn counter too, a simplification of the sim (her
-   * daily round is not modelled).
-   */
+  /** Call on the innkeeper: a talk a day and a liked gift now and then, for the Cook's recipe she sends at five hearts. */
   private socialize(): void {
     const g = this.g;
     if (!this.p.plansWholeHall || this.lateNight) return;
