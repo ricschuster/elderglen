@@ -52,7 +52,7 @@ map layout; the twelve map tile ids stay (ADR 0014).
 - **Tone zones.** A smooth value noise per map, its features about 6 to 10 tiles across,
   seeded by map id. Corners below a low threshold are shade (about a quarter of the grass),
   above a high one are sunlit (about a tenth, rule 4's light tenth). A zone is drawn only
-  on grass and with its own dithered edge masks (16 shapes, no diagonals), as a recolour of
+  on grass, picked per pixel with a dithered edge (shape pass, below), as a recolour of
   the grass beneath one step down or up its ramp. If the grass ramp lacks a step at either
   end, a step is appended to the palette (append-only, ADR 0018).
 - **Tilled soil is drawn live.** The soil layer changes as the player hoes and waters, so
@@ -135,6 +135,38 @@ Masks, pieces and preview, by a sub-agent; sources and commands in `art-source/R
   down or up; the swatch's U2 to U5 leaves room both ways, so no palette step appended.
 - **Variants.** Two extra versions of each straight edge (another fringe or wear seed and
   other stamps); grass `full` to `full-v4`, path and earth to `full-v3`.
+
+Shape pass (step 4, 2026-11-29, a separate sub-agent; supersedes the matching points
+above):
+
+- **Tone zones per pixel.** The cell zones read as blocks on the tile grid. Zones are now
+  picked per pixel from the same noise plus two small octaves (1 and 0.5 tiles) that
+  notch the edges, against the shares' quantiles over the grass pixels, with a 4 by 4
+  ordered dither over 6 percent of the range around each cut. The zone mask sheet is
+  gone. The sunlit step (U plus one) was judged fine at this share.
+- **Open grass.** The swatch keeps blade groups off its 16 px window edges, so aligned
+  `full` windows showed a lattice of quiet rows. Grass `full` goes to `full-v8` (path and
+  earth to `full-v4`), every `full` variant's window moved off the grid by a hashed 0 to
+  15 px (read wrapping), and with 4 or more variants spots side by side pick from
+  alternate halves (rules `variants.checker_from`), so neighbours never match.
+- **Wider diagonals.** Diagonal cells now come from `px diagonal_shape` with an offset per
+  ground (rules `diagonal.offset`): grass gives up 3 pixel diagonals, path and tilled soil
+  take them, so a 45 degree path is about 15.6 px across (22 along a row) instead of
+  11.3. Inner corners and joins stay the exact complement of the other side, now with
+  the opposite offset. The corner cuts are 8 and 7 px legs (corner-tr `d <= -9`,
+  corner-br `s >= 24`): the first cut left a 0 or 2 px step at every piece seam, now
+  every 45 degree edge steps 1 px a row (selftest renders both diagonals and both blob
+  sides at offsets 0, 3 and -3).
+- **Lip.** Field earth's bulk is dirt 2, which stepped to dirt 1 (18 value down, redder):
+  a hard line. `step_down` takes a per token `map`; field earth (D2 and its Y grain) now
+  goes to S4 and path (track) to Y0, both about one soft tone down. No palette step.
+- **Diagonal fringe.** Staircase pixels grow tips more often (over 0.25 and beating their
+  two staircase neighbours), 3 or 4 px so they clear the step, the part past the notch
+  one step lighter (mask `U5`). Every diagonal cell has a `-v2`.
+- **Bed crumbs.** Tilled straight edges to `-v5`, crumbs on about one ring pixel in 12.
+
+No mask had been edited by hand yet, so the shape pass changed `legacy/mask-seed.py` and
+reseeded the masks and stamp lists; from here on they are edited by hand again.
 
 ## Order of work
 
