@@ -226,6 +226,8 @@ from the screenshots (owner, 2026-11-29: stitched parts as a 1:1 reference). The
 writes the reference beside ours to `screenshots/basics-compare.png` when the git ignored
 `screenshots/ref/` holds the panels. Working panel against panel added these rules:
 
+<!-- markdownlint-disable MD029 -->
+
 11. **Canopy leaves tile the whole crown.** About 5 by 4 px pointed leaves, in four shapes, on
     a staggered lattice with a pixel of jitter, painted top to bottom so each covers the dark
     lower edge of the leaf above. No flat body shows. Lit leaves sit all over the crown; the
@@ -243,6 +245,8 @@ writes the reference beside ours to `screenshots/basics-compare.png` when the gi
 14. **Crops are fans of pointed blades** with an outline in their darkest tone, a 1 px stem,
     lit tips, one plant per tile. Each crop has its own ramp (the reference kale is teal),
     following rule 1.
+
+<!-- markdownlint-enable MD029 -->
 
 Left for the target: the fence, path and wall already match closely; the tree is near (its
 leaves are a touch less distinct); windows want chunkier frames.
