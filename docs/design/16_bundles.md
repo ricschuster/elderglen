@@ -606,6 +606,59 @@ on candles. Intermediate, with the same bot, finishes Trap Catch in 2 of 20 runs
    fewer wool in the Weaver's, Hearth Fire and Long Road. Money is no longer the wall, so this is
    a lower priority than it was.
 
+## Rerun after river pots, letters and tea (2026-11-29)
+
+Bot work only (#181, options 4 and 5). No game number, content file or price changed. 20 runs x 168
+days per persona, medians, the 2026-11-25 numbers in brackets.
+
+### Bot changes
+
+1. **Pots on every water.** The bot keeps shellfish pots on the farm pond (2), the delta river (2),
+   the marsh lake (1) and the sea (2), the Forest lake (1) and the Mountain lake (1), only for the
+   kinds (fresh, salt) the hall still wants. Pots and bait are bought at the fisher's hut on any
+   day, not only a fishing day (pots were never bought in runs that did not fish). The far pots are
+   collected and baited every 3 played days. Sites live in `scripts/sim/plan.ts` (`POT_SITES`).
+2. **Cook's dish order.** The dish plan gave its three Cook's slots to dishes in list order, so a
+   known market pie (cheese from a press) could crowd out the easy custard. Slots now go to the dish
+   easiest to cook with what the pack holds (`dishEaseOf`). Hattie stays the only villager called on.
+3. **Odette was tried and dropped** (letters for the pie and the hotpot): the known pie starved the
+   custard in the traced seeds, and it dropped Cook's to 1 of 20 until the ordering above.
+4. Tests: `tests/simplan.test.ts` (pot sites, kinds, dish ease). The Host's tea (herb tea, from
+   dandelions at foraging level 2) was already planned; no tea change was made.
+
+### Medians
+
+| | Expert | Intermediate | Casual |
+| --- | --- | --- | --- |
+| Withered crops a run | 117 (96) | 78 (70) | 74 (57) |
+| Sprinklers at day 168, first on day | 24, 45 (18, 45) | 22, 63 (18, 67) | 0 |
+| Money at season ends 1 to 6 | 5,190; 32,204; 52,360; 59,654; 100,001; 136,941 | 2,733; 6,148; 17,509; 5,269; 15,529; 33,575 | 4,154; 3,995; 13,684; 14,533; 20,692; 25,796 |
+| Runs finishing Smith's / Cook's / Host's (of 20) | 20 / 5 / 9 (20 / 8 / 8) | 18 / 7 / 5 (18 / 4 / 7) | 0 / 0 / 0 |
+| Artisan Goods / Specialty Fish / Trap Catch (of 20) | 19 / 12 / 14 (20 / 11 / 0) | 17 / 6 / 14 (16 / 3 / 2) | 0 / 0 / 7 |
+| Weaver's / Lamplighter's (of 20) | 15 / 17 (14 / 14) | 14 / 13 | 0 / 0 |
+| Hall finished, Last Seat open, Last Seat finished | 0, 0, 0 | 0, 0, 0 | 0, 0, 0 |
+
+Trap Catch median day 35 (expert). **No persona finishes the hall, the Last Seat never opens and is
+never finished.** The expert's withered count rose (117 against 96): more days go to the pots and
+the bot's day changed, not traced.
+
+### Walls left
+
+- Expert short at the end: Cook's 15 of 20 (pumpkin soup, mushroom stew and the pie and hotpot
+  slots empty), Host's 11 (honey cake, tea, bread), Specialty Fish 8 (Crowned Tunny), Trap Catch 6,
+  Weaver's 5, Lamplighter's 3. Then the three Last Seat bundles stay locked behind them.
+- Cook's and Host's are mostly timing: the kitchen (10,000g, `HOUSE_UPGRADES`) comes on day 44 to
+  70, the pumpkin only grows in fall and wheat only in summer and fall, so a run that misses the
+  first fall waits for year 2, past day 168. Traced on a few seeds only; not fixed.
+- Trap Catch 6 of 20 still short: not traced (a run with no gold early, or no bait).
+
+### Open follow-ups (not done)
+
+- Trace Cook's and Host's per seed: kitchen day, pumpkin and wheat planting days, eggs held.
+- Trace the 6 Trap Catch misses and the rise in withered crops.
+- Options 2 (rare fish weight), 4 (`required: 5`) and 6 (wool) stay proposals, none applied. With
+  pots working, Trap Catch finishes in 14 of 20 expert runs, so option 4 looks unnecessary.
+
 ## Room rewards that did nothing (owner, 2026-11-12, #871)
 
 - **Guests' Board:** +500 friendship with everyone met (Stardew, recalled, the saved
