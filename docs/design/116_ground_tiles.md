@@ -168,6 +168,29 @@ above):
 No mask had been edited by hand yet, so the shape pass changed `legacy/mask-seed.py` and
 reseeded the masks and stamp lists; from here on they are edited by hand again.
 
+Hand pass (step 4, 2026-11-29, a sub-agent; masks and swatches edited as sources, the
+seed script not rerun):
+
+- **Diagonal fringe.** The side of the top left to bottom right diagonal that faces up
+  and right had few tips that showed, and every 45 degree edge read as a saw blade. Every
+  grass diagonal cell and its `-v2` was redrawn: tips in loose groups of one to three, two
+  or three staircase steps apart, gaps of two or three steps, 2 to 5 px long (now and
+  then a stub), some leaning; the part past the notch one step lighter, about half the
+  ends with a lit tip stamp. Both sides of both diagonals have the same density.
+- **Path and field earth.** Same ramps as before, but field earth is flatter (no stones
+  but three small ones, its grain leans to the darker earth tone) and the path lighter
+  and worn: soft dithered patches one step up its track ramp, short J0 scuffs and 16
+  clear pebbles kept off the 16 px window lines. No palette step appended.
+- **Diagonal strip of grass.** A one tile diagonal strip of grass between two 45 degree
+  paths was 7 px across. New rule `diagonal.strip`: a diagonal outer corner or own-run
+  join whose grass cells are all strip cells (no grass cell beside them, one diagonally)
+  draws a `-strip` cell cut at offset -1 (14 px along a row, about 10 across); the path
+  beside it gives up 2 px on that side, a single diagonal path keeps its width. Six
+  strip cells in the grass mask, a case each way in the preview, a px selftest case.
+- **Seams of open grass.** Blade groups cut by the off-grid `full` windows, with two
+  thirds or less inside the piece, are faded into the ground in the `full` masks (18
+  stubs); groups mostly inside stay.
+
 ## Order of work
 
 1. Palette: check the grass, dirt and soil ramps against rules 1, 2, 4 and 13; append the

@@ -177,6 +177,10 @@ shifts), `dirt` 2 plus `earth` (field earth grain), `dirt` 3 plus `grain` (path)
   `full` variant's window off the 16 px grid (hashed, wrapping) so open ground shows no
   lattice. Diagonal cells come from `px diagonal_shape` with the ground's
   `diagonal.offset` (grass -3, path and tilled +3: 45 degree paths about a tile wide).
+  Grass also has six `-strip` cells (outer corners and joins at offset -1, rules
+  `diagonal.strip`) for a one tile diagonal strip of grass. The diagonal fringe and the
+  `full` seam fades are hand edits in the mask (note 116, hand pass); field earth is the
+  flat dirt, the path the lighter worn one with pebbles.
 - **`terrain/dualgrid-rules.json`** holds the rules as data, for px and later the game's
   painter: `corner_bits` (tl 8, tr 4, bl 2, br 1), `pieces` (corner mask to piece name),
   `diagonal` (`min_run` 3; per mask the diagonal cell and the 45 degree `along` step; for
@@ -186,7 +190,8 @@ shifts), `dirt` 2 plus `earth` (field earth grain), `dirt` 3 plus `grain` (path)
   tilled and wet), `recolour` (`wet`: soil to wet, step for step), `lip` (the one step
   down per ramp, with a per token `map`; field earth goes to S4 and path to Y0) and
   `zones` (noise octaves, the dither band, the shade and sunlit quantiles and their turf
-  shifts). `variants.checker_from` (4): with that many versions, spots side by side pick
+  shifts), and `diagonal.strip` (strip cells: suffix and offset per ground).
+  `variants.checker_from` (4): with that many versions, spots side by side pick
   from alternate halves so neighbours never match. `diagonal.offset` sets the diagonal
   cell geometry per ground (used when making masks). The rules are
   symmetric: both ground types meeting at a spot pick matching shapes, so the type drawn on
