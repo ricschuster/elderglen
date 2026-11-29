@@ -24,7 +24,8 @@ path:   the core with a ragged worn edge: about 1 in 6 edge pixels bitten off, 1
 tilled: the core; the outer ring U6 (two steps up the soil ramp at compose), the next U5:
         rule 13's soft two step edge into the dirt.
 Edge variants: -v2 and -v3 of the four straight edges (another fringe or wear seed and
-other stamps); grass full-v2 to full-v8, path and earth full-v2 to -v4."""
+other stamps), tilled also -v4 and -v5 (more crumb seeds); -v2 of every diagonal
+cell; grass full-v2 to full-v8, path and earth full-v2 to -v4."""
 import json
 import os
 import sys
@@ -194,7 +195,7 @@ def tilled_mask(name, seed):
     dist_in, _ = nearest(g)
     out = crop(~g & (dist_in > 1.01) & (dist_in <= 3.01))
     spots = [(x, y) for y in range(C) for x in range(C)
-             if out[y, x] and h01("crumb", seed, x, y) < 0.05]
+             if out[y, x] and h01("crumb", seed, x, y) < 0.08]
     return crop(m), spots
 
 
@@ -247,7 +248,8 @@ def main():
     build("path-spring", path_mask, shaped + ["full-v2", "full-v3", "full-v4"],
           lambda n, x, y: "../stamps/" + ("pebble-a.png" if h01("p", n, x, y) < .5
                                          else "pebble-b.png") + f" {x} {y} 0")
-    build("tilled-spring", tilled_mask, shaped,
+    bed = shaped + [e + v for v in ("-v4", "-v5") for e in EDGES]  # crumbs vary more
+    build("tilled-spring", tilled_mask, bed,
           lambda n, x, y: "../stamps/" + ("crumb-a.png" if h01("c", n, x, y) < .6
                                          else "crumb-b.png") + f" {x} {y} 0")
     build("earth-spring", grass_mask, ["full", "full-v2", "full-v3", "full-v4"], None)

@@ -43,6 +43,14 @@
     "diag-inner-bl-v2",
     "diag-inner-br-v2",
     "diag-join-trbl-v2",
-    "diag-join-tlbr-v2"
+    "diag-join-tlbr-v2",
+    "edge-top-v4",
+    "edge-bottom-v4",
+    "edge-left-v4",
+    "edge-right-v4",
+    "edge-top-v5",
+    "edge-bottom-v5",
+    "edge-left-v5",
+    "edge-right-v5"
   ]
 }
