@@ -152,6 +152,10 @@ in a session it sends `festival-leave`; (3) the Hat Parade does not end the fest
 rule "loses from 17:00" can no longer trigger with the clock stopped. Tests: `tests/festivalclock.test.ts`,
 `tests/festival-socket.test.ts`. Run only headless.
 
+**Built 2026-11-29 (guest Feast letter).** The mailbox already keeps letters made at run time (`MailEntry.letter`) and is per player, so the
+only gap was making the letter: `GameRoomWorld.guestsWake` now runs `queueFeastLetter` as each guest before delivering their mail, so each
+guest gets the Winter 18 letter naming their own recipient. Achievement letters are not made for guests. Test: `tests/feastexchange.test.ts`.
+
 Not done or loose ends, for the owner:
 
 - **Friendship was one pool for the farm** (now per player, built 2026-11-25, handoff item 7; the lines below are stale). Each player's parade, lantern
