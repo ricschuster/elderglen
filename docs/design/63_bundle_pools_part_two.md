@@ -253,6 +253,68 @@ the two replies.
   valley comes first." (Greencoat: "Spoken like a farmer. The road will wait.").
   Either way he hands over the letter, and nothing else changes.
 
+### Draft spots and hats (assistant's, 2026-11-29, for the owner to check)
+
+Placeholders on `hearthwell.json`. The road runs east along rows 60 to 64 to the
+broken bridge (x 109 to 113, y 60 to 64), which is walkable once mended. The
+middle rows 61 to 63 stay clear from x 96 so the player can walk up. The camera
+pans from the square (72,62) to hold on (108,62).
+
+- **On the bridge, facing west:** Cuthbert (110,61), Rundahl as Old Greencoat
+  (110,63). The player stops at (108,62), facing east.
+- **North edge of the road, row 60, west to east:** Bramwell 98, Aurelle 99,
+  Dunmar 100, Odette 101, Dorrie 102, Cordelia 103, Barnaby 104, Hattie 105,
+  Podge 106, Pim 107, Fitch 108.
+- **South edge of the road, row 64, west to east:** Walter 98, Hester 99,
+  Alder 100, Tilda 101, Rufus 102, Linnet 103, Thistle 104, Dilly 105, Rushie
+  106, Wren 107, Toby 108. The children stand nearest the bridge.
+- **Visitors from outside Hearthwell, on the grass at row 65:** Rosmarin 102,
+  Thalwen 103, Maren 104, Korvi 105, Marl 106.
+- **Aldreth:** (108,66), by the river and apart from the crowd. She says
+  nothing (as above).
+
+**Signature hats.** Cordelia made every one of them. That is the reason the
+whole valley has them, and it gives her one line in the scene. Each hat is new,
+a villager-only id that no shop sells, so none clashes with the hats players
+can get (the heart event ribbons, Hester's knit cap and the jester's cap stay as
+they are). Placeholder art: one shape and colour each.
+
+| Villager | Hat |
+| --- | --- |
+| Cuthbert | Tall reeve's hat with a brass badge |
+| Rundahl | Wide green traveller's hat, the brim worn soft |
+| Cordelia | Pincushion hat, bristling with pins |
+| Barnaby | Plaid flat cap |
+| Odette | Ledger-blue bonnet |
+| Dorrie | Straw sunhat with a cherry sprig |
+| Fitch | Paper crown from the shop's wrapping |
+| Alder | Seed-pod wreath |
+| Bramwell | Leather smith's cap, soot on the brim |
+| Hattie | Kitchen kerchief with a sprig of thyme |
+| Podge | Felt bowler |
+| Pim | Big spotted bow |
+| Aurelle | Herb circlet |
+| Dunmar | Reading cap with a quill |
+| Tilda | Headscarf with a wood-shaving curl |
+| Rufus | Woven reed hat |
+| Wren | Folded sailor hat of sawmill paper |
+| Linnet | Flower clip hat |
+| Thistle | Thistle-down beret |
+| Hester | Lace cap |
+| Walter | Old straw hat with a fishing fly |
+| Toby | Acorn cap |
+| Dilly | Farm hat with a hen feather |
+| Rushie | Oilskin sou'wester |
+| Rosmarin | Wide witch's brim with drying herbs |
+| Thalwen | Travelling hood (she never takes off the coat) |
+| Maren | Padded training headband |
+| Korvi | Miner's cap with a small lamp |
+| Marl | Flat stone-grey cap |
+| Aldreth | None: her dusty courier hood, as always |
+
+Open for the owner: the spots above, the hat list, and whether players can ever
+get a signature hat (for example as a 10-heart gift).
+
 ## Bundles 20, 24 and 26 (owner answers 2026-11-11)
 
 Built: all three are in `bundles.json` (`lamplighters`, `hosts`, `storytellers`). The asks
