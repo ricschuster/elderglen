@@ -24,7 +24,7 @@ path:   the core with a ragged worn edge: about 1 in 6 edge pixels bitten off, 1
 tilled: the core; the outer ring U6 (two steps up the soil ramp at compose), the next U5:
         rule 13's soft two step edge into the dirt.
 Edge variants: -v2 and -v3 of the four straight edges (another fringe or wear seed and
-other stamps); grass full-v2 to full-v4, path and earth full-v2 and -v3."""
+other stamps); grass full-v2 to full-v8, path and earth full-v2 to -v4."""
 import json
 import os
 import sys
@@ -235,15 +235,15 @@ def main():
     stamp("crumb-b.png", ["S2 S0"])
     plain = list(RULES["pieces"].values())
     shaped = plain + DIAG + [e + v for v in ("-v2", "-v3") for e in EDGES]
-    build("grass-spring", grass_mask, shaped + ["full-v2", "full-v3", "full-v4"],
+    build("grass-spring", grass_mask, shaped + [f"full-v{k}" for k in range(2, 9)],
           lambda n, x, y: f"../stamps/tip-a.png {x} {y} {0 if h01('s', n, x, y) < .6 else -1}")
-    build("path-spring", path_mask, shaped + ["full-v2", "full-v3"],
+    build("path-spring", path_mask, shaped + ["full-v2", "full-v3", "full-v4"],
           lambda n, x, y: "../stamps/" + ("pebble-a.png" if h01("p", n, x, y) < .5
                                          else "pebble-b.png") + f" {x} {y} 0")
     build("tilled-spring", tilled_mask, shaped,
           lambda n, x, y: "../stamps/" + ("crumb-a.png" if h01("c", n, x, y) < .6
                                          else "crumb-b.png") + f" {x} {y} 0")
-    build("earth-spring", grass_mask, ["full", "full-v2", "full-v3"], None)
+    build("earth-spring", grass_mask, ["full", "full-v2", "full-v3", "full-v4"], None)
 
 
 if __name__ == "__main__":

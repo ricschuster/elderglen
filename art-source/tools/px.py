@@ -792,13 +792,26 @@ def split_variant(name):
 
 def swatch_window(name, sw, cell):
     """Top left of the swatch window for a cell: stable per base name (crc32), and each
-    variant (-v2, -v3) moves on one window, so variants of a piece always differ."""
+    variant (-v2, -v3) moves on one window, so variants of a piece always differ. A
+    `full` cell's window is also moved off the 16 px grid by a hashed 0 to 15 px each way
+    (read wrapping): the swatch keeps its blade groups off the window edges, which would
+    show as a lattice of quiet rows and columns if every open cell used aligned windows."""
     import zlib
     cw, ch = cell
     nx, ny = sw.shape[1] // cw, sw.shape[0] // ch
     base, k = split_variant(name)
     i = (zlib.crc32(base.encode()) + k) % (nx * ny)
-    return (i % nx) * cw, (i // nx) * ch
+    x, y = (i % nx) * cw, (i // nx) * ch
+    if base == "full" and k:
+        j = zlib.crc32(name.encode())
+        x, y = x + j % cw, y + (j >> 8) % ch
+    return x, y
+
+
+def window(sw, x, y, cell):
+    """The cell sized window of the swatch at x, y, wrapping past its edges."""
+    cw, ch = cell
+    return sw.take(range(y, y + ch), 0, mode="wrap").take(range(x, x + cw), 1, mode="wrap")
 
 
 def compose(sw, masks, cell, names, stamps=()):
@@ -816,7 +829,7 @@ def compose(sw, masks, cell, names, stamps=()):
         y, x = (k // per_row) * ch, (k % per_row) * cw
         m = masks[y:y + ch, x:x + cw]
         sx, sy = swatch_window(n, sw, cell)
-        win = sw[sy:sy + ch, sx:sx + cw]
+        win = window(sw, sx, sy, cell)
         ground = (m > 0) & ~step0[m]
         out[y:y + ch, x:x + cw][ground] = win[ground]
         for step in range(1, 8):  # a turf mask pixel off step 4 shifts the swatch pixel
@@ -947,6 +960,8 @@ def pick_variant(cells, name, x, y, ground, rules):
     opts = [name + suf for suf in rules["variants"]["suffixes"] if name + suf in cells]
     if not opts:
         return None
+    if len(opts) >= rules["variants"].get("checker_from", 99):
+        opts = opts[(x + y) % 2::2]  # spots side by side never share a variant
     return opts[variant_hash(x, y, string_salt(ground)) % len(opts)]
 
 
@@ -1164,6 +1179,18 @@ def terrain_selftest(d):
     assert (out[8:, 16:32] == 0).all() and (out[:8, 16:32] > 0).all(), "edge mask not applied"
     assert (shade[8, 16:32] == s0).all() and (shade > 0).sum() == 16, "shade row wrong"
     assert swatch_window("full-v2", sw, (16, 16)) != (sx, sy), "variants share a window"
+    wx, wy = swatch_window("full-v3", sw, (16, 16))
+    assert (wx % 16, wy % 16) != (0, 0), "full variants sit off the 16 px grid"
+    assert np.array_equal(window(sw, 60, 2, (16, 16))[:, 4], sw[2:18, 0]), "window wraps"
+    vrules = load_rules()
+    fulls = {"full" + v: 0 for v in vrules["variants"]["suffixes"]}
+    pick = {(x, y): pick_variant(fulls, "full", x, y, "grass", vrules)
+            for y in range(12) for x in range(12)}
+    assert all(pick[(x, y)] != pick[(x + 1, y)] and pick[(x, y)] != pick[(x, y + 1)]
+               for y in range(11) for x in range(11)), "side by side spots share a variant"
+    assert len(set(pick.values())) == 8, "every variant gets used"
+    few = {"edge-top": 0, "edge-top-v2": 0, "edge-top-v3": 0}
+    assert len({pick_variant(few, "edge-top", x, 0, "grass", vrules) for x in range(30)}) == 3
     st = np.zeros((2, 2), np.uint8)
     st[0, 0] = INDEX_OF[("turf", 6)]
     stp = os.path.join(d, "tip.png")

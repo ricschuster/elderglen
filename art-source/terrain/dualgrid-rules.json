@@ -77,8 +77,9 @@
     }
   },
   "variants": {
-    "about": "When the sheet holds name-v2, name-v3 (and so on), each spot picks among name and its variants by k = hash(x, y, salt) mod count. salt = Java string hash of the ground type (s = s * 31 + char code, mod 2^32). hash: h = (x * 374761393 + y * 668265263 + salt) mod 2^32; h = ((h xor (h >> 13)) * 1274126177) mod 2^32; h = h xor (h >> 16).",
-    "suffixes": ["", "-v2", "-v3", "-v4"]
+    "about": "When the sheet holds name-v2, name-v3 (and so on), each spot picks among name and its variants by k = hash(x, y, salt) mod count. salt = Java string hash of the ground type (s = s * 31 + char code, mod 2^32). hash: h = (x * 374761393 + y * 668265263 + salt) mod 2^32; h = ((h xor (h >> 13)) * 1274126177) mod 2^32; h = h xor (h >> 16). With checker_from or more options, a spot with x + y even picks among the 1st, 3rd, 5th (and so on) options only and an odd spot among the 2nd, 4th and so on, so spots side by side (left, right, above, below) never share a variant: k = hash mod (that half's count).",
+    "suffixes": ["", "-v2", "-v3", "-v4", "-v5", "-v6", "-v7", "-v8"],
+    "checker_from": 4
   },
   "base": "earth",
   "order": ["earth", "path", "tilled", "wet", "grass", "shade", "sunlit"],
