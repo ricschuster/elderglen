@@ -1,0 +1,107 @@
+# 116 Ground tiles: grass, field earth, path, tilled soil
+
+Status: **settled** (2026-11-29, owner answers in session). Nothing is built. This note
+designs the first autotile sheets, the third art kind after objects and buildings (ADR
+0018). It builds on note 115 (dual grid, 16 plus 10 diagonal pieces per ground type per
+season, edge variants, a fixed draw order, the detail layer) and on note 99's style
+rules, the construction rules 4, 5, 6, 10 and 13 most of all. It changes no rule, number or
+map layout; the twelve map tile ids stay (ADR 0014).
+
+## Owner answers (2026-11-29)
+
+1. **Scope: four ground types, spring only.** Grass, field earth, path, and tilled soil
+   (dry and wet). Summer, fall and winter follow once the spring look is approved. Water
+   and its bank (lumps, stone shelf, foam line, v5 rule 5) get their own round. Not
+   Stardew, which (from memory, not checked) has one outdoor tilesheet per season from the
+   start; we draw one season first so the look settles before four times the drawing.
+2. **Open grass: variants plus tone zones.** Three or four `full` variants picked by a
+   stable random per spot (note 115), and over them large shade and sunlit zones laid by a
+   stable noise map, drawn with the same piece shapes as a one step recolour with dithered
+   edges (v7 rule 3). Not Stardew, whose mapmaker (from memory, not checked) places grass
+   variants by hand with no generated zones.
+3. **Field earth and path: one gold dirt ramp.** Both are the saturated gold dirt of rules
+   4 and 10. Field earth is nearly flat with a fine grain of two or three near tones
+   (neighbouring pixels differ by about 0.02 in value) and a few separate pebbles. The path
+   is one step lighter and worn, with pebble groups. This replaces note 67's pale yellow
+   field; note 67's rule (the hoe works on the soil layer only) is unchanged. The farm
+   ground reads as gold, as in the owner's screenshots.
+4. **Tilled soil joins into beds.** Neighbouring tilled tiles merge into one dark bed, with
+   rule 13's soft two step edge only on the outside, using the same 16 plus 10 pieces as
+   every ground type. Wet soil is the same pieces recoloured darker through the palette
+   (note 115 decision 6), not drawn twice. Stardew joins tilled soil too (seen in the
+   owner's screenshots, v5 rule 6).
+
+## Defaults (not asked)
+
+- **Ground for each map id.** Grass (1), flowers (2) and tree (6) cells are grass ground;
+  the flowers and the tree stay the painter's own props on top. Path (3) is path; earth (5)
+  is field earth. Every outdoor cell gets a field earth `full` piece first, so no gap ever
+  shows under the dual grid's edge pieces. Water (4) keeps today's placeholder until its
+  round.
+- **Draw order, bottom to top:** field earth, path, tilled soil dry, tilled soil wet, grass,
+  grass tone zones. Grass is on top so its blade fringe hangs 1 to 3 px over whatever dirt
+  is beside it (rule 5). Tilled soil sits on field earth only (the soil layer, note 67).
+- **The lip under the fringe** (rule 5: the dirt along grass is one tone darker for 1 to
+  2 px) is not drawn into the grass pieces, because the dirt under them varies (earth,
+  path, tilled). Each grass piece has a shade mask cell of the same name
+  (`terrain-grass-shade-spring`); the painter draws the dirt below one step down its own
+  ramp through that mask, then the grass. The same "one step down" recolour per ground
+  type gives rule 6's cast shadows (two steps in the middle, one at a dithered rim) when
+  tree and building shadows are drawn later.
+- **Tone zones.** A smooth value noise per map, its features about 6 to 10 tiles across,
+  seeded by map id. Corners below a low threshold are shade (about a quarter of the grass),
+  above a high one are sunlit (about a tenth, rule 4's light tenth). A zone is drawn only
+  on grass and with its own dithered edge masks (16 shapes, no diagonals), as a recolour of
+  the grass beneath one step down or up its ramp. If the grass ramp lacks a step at either
+  end, a step is appended to the palette (append-only, ADR 0018).
+- **Tilled soil is drawn live.** The soil layer changes as the player hoes and waters, so
+  it is not part of the map canvas painted once. A soil layer keeps one dual grid render;
+  hoeing, watering, the night's drying and a crop's removal redraw only the four pieces
+  around the changed tile. Dry and wet are two joined layers: every tilled tile is in the
+  dry bed, watered tiles also in the wet bed, so a watered patch inside a dry bed gets its
+  own soft edge. This replaces the `soil-dry` and `soil-wet` sprites in `art.ts`.
+- **Diagonals for tilled soil.** The painter rule of note 115 applies (a run of 3 or more
+  along the 45 degree line). Players hoe in rows and squares, so diagonals will be rare.
+
+## How the pieces are made (ADR 0018 passes)
+
+1. **Swatch first.** For each ground type a seamless 64 by 64 swatch: wraps at every 16 px
+   so any 16 by 16 window tiles with any other. The `full` variants are cut from it. Form
+   first: the swatch is judged at 4x as a field before any edge is drawn.
+2. **Edge masks.** One mask per piece name (15 plus 10 diagonals, plus edge variants): the
+   ground's shape in the piece, full width (look A). Grass masks carry the fringe of blade
+   tips; tilled soil masks carry the two step edge; path masks a slightly ragged worn edge;
+   field earth needs only `full` (it is the base).
+3. **Compose.** Piece = swatch clipped by mask, plus edge stamps (blade tips, pebbles at a
+   path edge, crumbs at a bed edge), with edge variants from stamp choice.
+4. **Preview.** A script assembles a test field from the pieces with the same dual grid
+   logic the game will use (straight runs, a plaza, a 45 degree path, a lone cell, a hole, a
+   tilled bed with a watered patch, open grass with zones), written as
+   `art-source/terrain/preview-4x.png`. A compare against a reference panel goes only to the
+   git ignored screenshots folder (ADR 0002).
+5. **Shape pass** by a separate sub-agent on the fringes and bed edges; the owner's hand pass
+   on grass blades is optional.
+
+Terrain has no outline (note 99), so `px lint` skips the outline check for these sheets. The
+sources live in `art-source/terrain/` (`grass-spring.png`, `grass-spring-mask.png` and so on,
+cells laid out and named as note 115: 16 to a row, descriptive names); the game sheets
+`art/terrain/terrain-<ground>-spring.png` are exported once the loader exists (note 115
+build order step 3).
+
+## px work this needs
+
+- `wrap`: checks a swatch tiles seamlessly on 16 (and shows it 3 by 3).
+- `compose`: swatch, mask and stamp list to a piece sheet.
+- `dualgrid`: a small text map of ground letters to a preview image, sharing its corner
+  rule and the diagonal rule with the game's painter code (one table, tested both sides).
+
+## Order of work
+
+1. Palette: check the grass, dirt and soil ramps against rules 1, 2, 4 and 13; append the
+   steps the zones and wet soil need.
+2. px `wrap`, `compose`, `dualgrid`.
+3. Swatches (grass, field earth, path, tilled), owner looks at the field at 4x.
+4. Masks and pieces, preview, shape pass, owner looks.
+5. With v8 of the style target (note 99), which uses these pieces for its ground.
+6. In the game, after the note 115 loader: the terrain painter picks pieces, the live soil
+   layer.
