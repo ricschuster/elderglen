@@ -148,7 +148,9 @@ shifts), `dirt` 2 plus `earth` (field earth grain), `dirt` 3 plus `grain` (path)
   it `U4`) is ground. Each cell takes the swatch pixels under its ground from a 16 by 16
   swatch window picked by a stable hash of the cell's base name, each `-v2`, `-v3` one
   window on, so variants differ. The name file is copied beside `out.png`; `--shade-out`
-  writes the step 0 pixels as the shade sheet (`terrain-grass-shade-spring`). Stamp list
+  writes the step 0 pixels as the shade sheet (`terrain-grass-shade-spring`). A ground
+  pixel on the turf ramp off step 4 also shifts the swatch pixel by its step minus 4 (`U5`
+  one up, `U6` two up, `U3` one down): the tilled bed's two step edge. Stamp list
   lines are `px stamp` list lines led by the cell name, coordinates in that cell, stamps
   clipped to the cell: `edge-top: tip.png 3 7 0` (grids and `step` lines work too).
 - `px dualgrid <map.txt> <out.png> --sheet <type>=<pieces.png> ... [--order
@@ -157,15 +159,30 @@ shifts), `dirt` 2 plus `earth` (field earth grain), `dirt` 3 plus `grain` (path)
   row and column; the base (`earth`) `full` goes under every cell, then each type in
   order, piece by which corners are that type, with the diagonal rule and `-v2`/`-v3`
   variants by a stable hash per spot. A missing diagonal cell falls back to the plain
-  piece; a missing plain cell is skipped with a warning. `terrain/preview-map.txt` is the
-  test field.
+  piece; a missing plain cell is skipped with a warning. `--shade grass=<shade.png>`
+  first sends what is drawn under each grass piece's shade cell one step down (the lip,
+  rules `lip.step_down`). The zone types (`shade`, `sunlit`, rules `zones`) are grass
+  cells picked by noise seeded by `--map-id` (default the map file name), drawn with
+  `--sheet zone=<zone mask sheet>` and the 15 plain shapes as a turf recolour.
+  `terrain/preview-map.txt` is the test field.
+- **Spring pieces (note 116 step 4).** Sources per ground: `<ground>-spring-swatch.png`,
+  `<ground>-spring-mask.png` (plus name file) and `<ground>-spring-stamps.list` (lit blade
+  tips, path pebbles, bed crumbs; stamps in `stamps/`). The masks were seeded once by
+  `terrain/legacy/mask-seed.py` and are edited by hand from now on (the shape pass).
+  `sh terrain/build-spring.sh` (from `art-source/`) composes `<ground>-spring.png` and
+  `grass-shade-spring.png` and writes `terrain/preview-4x.png`. Grass has 25 pieces, two
+  extra versions of each straight edge and `full` to `full-v4`; path the same with
+  `full-v3`; tilled the 25 plus edge versions (wet is the tilled sheet recoloured);
+  earth `full` to `full-v3`; `zone-spring-mask.png` the 15 plain zone shapes.
 - **`terrain/dualgrid-rules.json`** holds the rules as data, for px and later the game's
   painter: `corner_bits` (tl 8, tr 4, bl 2, br 1), `pieces` (corner mask to piece name),
   `diagonal` (`min_run` 3; per mask the diagonal cell and the 45 degree `along` step; for
   joins the `across` pair drawn when another type's diagonal join crosses the spot;
   `guard`: corners that stay round beside a straight edge of 2), `variants` (suffixes and
   the hash, spelled out), `base`, `order`, `letters` (map letter to ground types; `w` is
-  tilled and wet) and `recolour` (`wet`: soil to wet, step for step). The rules are
+  tilled and wet), `recolour` (`wet`: soil to wet, step for step), `lip` (the one step
+  down per ramp; field earth and path drop to dirt 1 and dirt 2) and `zones` (noise
+  octaves, the shade and sunlit quantiles and their turf shifts). The rules are
   symmetric: both ground types meeting at a spot pick matching shapes, so the type drawn on
   top never undoes the diagonal or the guard of the one below.
 

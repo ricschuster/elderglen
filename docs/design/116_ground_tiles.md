@@ -1,6 +1,7 @@
 # 116 Ground tiles: grass, field earth, path, tilled soil
 
-Status: **settled** (2026-11-29, owner answers in session). Nothing is built. This note
+Status: **settled** (2026-11-29, owner answers in session). Steps 1 to 3 and the masks,
+pieces and preview of step 4 are built (see "Built so far"); the shape pass is next. This note
 designs the first autotile sheets, the third art kind after objects and buildings (ADR
 0018). It builds on note 115 (dual grid, 16 plus 10 diagonal pieces per ground type per
 season, edge variants, a fixed draw order, the detail layer) and on note 99's style
@@ -107,6 +108,33 @@ build order step 3).
 - `compose`: swatch, mask and stamp list to a piece sheet.
 - `dualgrid`: a small text map of ground letters to a preview image, sharing its corner
   rule and the diagonal rule with the game's painter code (one table, tested both sides).
+
+## Built so far (step 4, 2026-11-29)
+
+Masks, pieces and preview, by a sub-agent; sources and commands in `art-source/README.md`
+(Terrain). Defaults chosen in the build, not asked:
+
+- **Diagonal geometry.** Diagonal cells cut at 45 degrees through pixel centres (an outer
+  corner is a right triangle with 8 px legs), each inner corner the exact complement of
+  the outer corner of the same name and each join the complement of its across pair, so a
+  45 degree path is a clean staircase about 0.7 tiles wide (the same area as the stepped
+  cells).
+- **Fringe.** Blade tips grow from edge pixels whose hash is a local maximum (about one
+  edge pixel in three), 1 to 3 px, upright where they can, one longer on a 45 degree edge
+  so they clear the step. Some tip ends take a lit stamp.
+- **Lip.** The shade mask is the dirt within 2 px of the grass and beside each tip. One
+  step down is a per ramp table (`lip.step_down` in the rules): dirt, soil, wet and turf
+  move one step; field earth (no darker step of its own) drops to dirt 1 and path to dirt 2.
+  No palette step appended.
+- **Tilled edge.** The outer ring of the bed two steps up the soil ramp, the next ring one
+  (mask pixels `U6` and `U5`, a compose step shift), so the bed lightens into the dirt.
+- **Tone zones.** Value noise of two octaves (8 tiles weight 1, 4 tiles weight 0.35) at
+  cell centres, seeded by the map file name; the shade and sunlit cells are the grass
+  cells under the 25th and over the 90th percentile of the map's own grass, so the shares
+  are exact. Edges dithered over 4 px (a quarter, a half, three quarters). Turf one step
+  down or up; the swatch's U2 to U5 leaves room both ways, so no palette step appended.
+- **Variants.** Two extra versions of each straight edge (another fringe or wear seed and
+  other stamps); grass `full` to `full-v4`, path and earth to `full-v3`.
 
 ## Order of work
 
