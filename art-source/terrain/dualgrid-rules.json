@@ -1,6 +1,11 @@
 {
   "about": "Dual grid ground rules (notes 115 and 116), read by px dualgrid and later by the game's terrain painter. A piece sits on a map cell corner (spot x,y with 0 <= x <= width, 0 <= y <= height), half a tile up and left of cell x,y; its four corners are cells (x-1,y-1) tl, (x,y-1) tr, (x-1,y) bl, (x,y) br. Cells off the map copy the nearest map cell.",
-  "corner_bits": { "tl": 8, "tr": 4, "bl": 2, "br": 1 },
+  "corner_bits": {
+    "tl": 8,
+    "tr": 4,
+    "bl": 2,
+    "br": 1
+  },
   "pieces": {
     "1": "corner-br",
     "2": "corner-bl",
@@ -22,14 +27,38 @@
     "about": "A diagonal-capable piece uses its diagonal cell when the same corner mask repeats in a run of min_run or more spots along its 45 degree line (counted both ways, the spot itself included), unless the guard holds. A join whose run lies on the crossing line instead (another ground type's diagonal join through this spot) draws the across pair, the two diagonal outer corners that are the exact complement of that band. Guard: a corner (outer, or inner, which is the other ground type's outer corner, so both types at a spot agree) with a straight edge piece on an axis neighbour spot whose next spot the same way is the same straight piece stays round (a plaza corner). Masks equal exactly when their complements do, so every rule gives the same answer for both ground types meeting at a spot. Fallback: a missing diagonal cell uses the plain piece.",
     "min_run": 3,
     "pieces": {
-      "1": { "name": "diag-corner-br", "along": [1, -1] },
-      "2": { "name": "diag-corner-bl", "along": [1, 1] },
-      "4": { "name": "diag-corner-tr", "along": [1, 1] },
-      "8": { "name": "diag-corner-tl", "along": [1, -1] },
-      "7": { "name": "diag-inner-tl", "along": [1, -1] },
-      "11": { "name": "diag-inner-tr", "along": [1, 1] },
-      "13": { "name": "diag-inner-bl", "along": [1, 1] },
-      "14": { "name": "diag-inner-br", "along": [1, -1] },
+      "1": {
+        "name": "diag-corner-br",
+        "along": [1, -1]
+      },
+      "2": {
+        "name": "diag-corner-bl",
+        "along": [1, 1]
+      },
+      "4": {
+        "name": "diag-corner-tr",
+        "along": [1, 1]
+      },
+      "8": {
+        "name": "diag-corner-tl",
+        "along": [1, -1]
+      },
+      "7": {
+        "name": "diag-inner-tl",
+        "along": [1, -1]
+      },
+      "11": {
+        "name": "diag-inner-tr",
+        "along": [1, 1]
+      },
+      "13": {
+        "name": "diag-inner-bl",
+        "along": [1, 1]
+      },
+      "14": {
+        "name": "diag-inner-br",
+        "along": [1, -1]
+      },
       "6": {
         "name": "diag-join-trbl",
         "along": [1, -1],
@@ -52,7 +81,7 @@
     "suffixes": ["", "-v2", "-v3", "-v4"]
   },
   "base": "earth",
-  "order": ["earth", "path", "tilled", "wet", "grass"],
+  "order": ["earth", "path", "tilled", "wet", "grass", "shade", "sunlit"],
   "letters": {
     "about": "Map letter to the ground types of that cell (besides the base, which is under every cell). Unknown letters get the base only.",
     "g": ["grass"],
@@ -67,6 +96,54 @@
   },
   "recolour": {
     "about": "Per ground type, ramp to ramp step for step, applied when drawing that type: the wet bed is the tilled pieces recoloured (note 115 decision 6).",
-    "wet": { "soil": "wet" }
+    "wet": {
+      "soil": "wet"
+    }
+  },
+  "lip": {
+    "about": "A ground type with a shade sheet (grass: terrain-grass-shade-spring, note 116) first sends what is already drawn under its shade pixels one step down, then is drawn on top (rule 5's lip; later rule 6's cast shadows use the same table). step_down per ramp: shift moves along the ramp (clamped); to sends every step to one token, for the near tone ramps that have no darker step of their own (field earth and path drop to the darker gold dirt).",
+    "step_down": {
+      "turf": {
+        "shift": -1
+      },
+      "dirt": {
+        "shift": -1
+      },
+      "grain": {
+        "shift": -1
+      },
+      "soil": {
+        "shift": -1
+      },
+      "wet": {
+        "shift": -1
+      },
+      "earth": {
+        "to": "D1"
+      },
+      "track": {
+        "to": "D2"
+      }
+    }
+  },
+  "zones": {
+    "about": "Grass tone zones (note 116). Smooth value noise at each cell centre, seeded by the map id (string hash as in variants): per octave [size in tiles, weight] a lattice of hashed values (the variants hash, salt + 977 * octave) smoothstep blended, then summed. Over the map's own cells with the `on` type, cells under the `below` quantile are shade and over the `above` quantile sunlit. Each zone type is drawn after grass with the zone mask sheet's 15 plain shapes (no diagonals) as a recolour of what is beneath: its ramp moved by shift (only that ramp changes, so zones show on grass alone).",
+    "on": "grass",
+    "octaves": [
+      [8, 1.0],
+      [4, 0.35]
+    ],
+    "types": {
+      "shade": {
+        "below": 0.25,
+        "ramp": "turf",
+        "shift": -1
+      },
+      "sunlit": {
+        "above": 0.9,
+        "ramp": "turf",
+        "shift": 1
+      }
+    }
   }
 }
