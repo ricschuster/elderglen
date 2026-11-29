@@ -187,10 +187,10 @@ draft of each map.
 - What lies beyond the bridge. Ring 2 is a separate design.
 - Confirm the area sizes in the draft table above against the first Tiled
   drafts (view size is settled, ADR 0009).
-- The transition look between areas.
-- Whether fishing also happens beyond the farm's big south pond, or stays at
-  the delta, beach and cove (#181). Only the big farm pond holds fish
-  (`55_farm_layout.md`).
+- The transition look between areas: settled 2026-11-11, a short fade to
+  black (note 81, decision 1; built, `FADE_MS` in `FarmScene.ts`).
+- Fishing beyond the farm pond: settled, three lakes open from the start
+  (Forest, Mountain, delta) plus the river, beach and cove (note 21, #181).
 
 ## Farmstead
 
