@@ -1,0 +1,8 @@
+# Tree round 6: leaves stamped over the limbs (stamps/limbs.png at 10 47), so the limbs
+# hide their tips in the foliage and show through gaps lower down. Use with
+# --mass ../objects/tree-mass.png.
+leaf-e.png 10 48
+leaf-a.png 24 49
+leaf-f.png 37 48
+leaf-d.png 34 55 -1
+leaf-d.png 15 56 -1

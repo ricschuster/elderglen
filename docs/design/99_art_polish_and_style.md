@@ -58,8 +58,15 @@ screen, the title screen, light and weather.
 The owner chose image files, seeded from the code art. Today's painters export their
 pictures once as PNG sprite sheets, which become the source and are edited in a pixel
 editor (Aseprite or LibreSprite) by the owner, Claude or a hired artist. The game loads the
-sheets. The code painters retire sheet by sheet. Not yet designed: the sheet layout, the
-file names, the export script, the loader and how seasons and tints are kept.
+sheets. The code painters retire sheet by sheet. Not yet designed: the loader and how
+seasons and tints are kept.
+
+Workflow (decided 2026-11-29, ADR 0018, working page `art-source/README.md`): indexed PNGs
+are the source, one append-only palette, Claude draws through the `px` text view with
+stamps and a mass map (form first), Aseprite built from source for the owner and for a
+headless sheet export. Three passes: structure (Claude), shape (a separate Claude
+sub-agent), leaf-level hand pass (the owner or an artist, optional). Test objects: the
+tree (eight rounds) and the house front (one round, close) in `art-source/objects/`.
 
 Portraits: pixel art from the owner's pencil drawings (owner, 2026-11-29; note 15 decision 1). Owner asked
 whether a pencil drawing can be the base of a pixel portrait (2026-11-29).

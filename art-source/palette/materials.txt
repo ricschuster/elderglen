@@ -1,0 +1,9 @@
+# Material groups for `px lint` and `px check-all`: one group per line, ramp names
+# separated by commas. Ramps in a group count as one material for the outline check, so a
+# seam between them is not an edge that needs the outline tone. --group on the command
+# line adds to these; --no-materials ignores this file.
+# The crown: emerald is the leaf's light cap (tree round 6).
+leaf,emerald
+# A building front: siding, shingle, trim, glass and paint are parts of one object whose
+# inner part lines are drawn by its stamps; the silhouette edge is still checked.
+siding,shingle,trim,glass,paint,wall,roof
