@@ -26,6 +26,8 @@ Headless run 2026-11-21, `playtest:sweep` with `KIND=festival` (11 runs, 70 s) p
 - pass: Walk in and join: green and hedge festivals through the gate, the six in-place festivals, both Hollow Eve years (small and large maze), Frostday, the Feast (in place and at the hall). Counters and panels open and close, the visit is recorded, the farm runs after leaving.
 - pass: Night Market: the sweep opens it; stalls, panel and leaving work. The three evenings are stages (`night-market-evening-1` to `3`); the crowd, hats, pier and float are left to the owner's look.
 - Found and fixed: five festivals failed first (hat parade, seedswap fair, cake day, Frostday, Hollow Eve). The Use key talked to the stallkeeper standing beside the counter, so the counter never opened. A service on the faced tile now wins (`talkTarget` `exactOnly`, `FarmScene.meetVillager`, test in `tests/villager-tiles.test.ts`). After the fix 11 of 11 pass.
+- pass (owner, browser, 2026-11-29, #876 build): Hat Parade by hand. The whole map is shut before 12:00, villagers are already in place at opening, the clock stops while inside, talking to Cuthbert starts the march (the clock runs 14:00 to its end), and leaving asks "Leave the Hat Parade?".
+- todo: the same #876 checks by hand at a Forest or delta festival (Seedswap Fair, Frostday, Lamplight Evening), and a guest's own Feast letter with two players.
 - owner: festival looks and feel with the crowd walking (art is placeholder), and the Stardew festival rows still open.
 
 ## Mines and combat
