@@ -108,13 +108,16 @@
     }
   },
   "lip": {
-    "about": "A ground type with a shade sheet (grass: terrain-grass-shade-spring, note 116) first sends what is already drawn under its shade pixels one step down, then is drawn on top (rule 5's lip; later rule 6's cast shadows use the same table). step_down per ramp: shift moves along the ramp (clamped); to sends every step to one token, for the near tone ramps that have no darker step of their own (field earth and path drop to the darker gold dirt).",
+    "about": "A ground type with a shade sheet (grass: terrain-grass-shade-spring, note 116) first sends what is already drawn under its shade pixels one step down, then is drawn on top (rule 5's lip; later rule 6's cast shadows use the same table). step_down per ramp: shift moves along the ramp (clamped); to sends every step to one token, for the near tone ramps that have no darker step of their own; map overrides single tokens. The lip should read as one soft tone under the fringe on every ground (shape pass, 2026-11-29): field earth's bulk D2 and its Y grain go to S4 (about 6 value down, a touch less saturated) instead of D1 (18 down and redder, a hard line), and the path's track tones to Y0 (10 down) instead of D2 (nearly its own tone).",
     "step_down": {
       "turf": {
         "shift": -1
       },
       "dirt": {
-        "shift": -1
+        "shift": -1,
+        "map": {
+          "D2": "S4"
+        }
       },
       "grain": {
         "shift": -1
@@ -126,10 +129,10 @@
         "shift": -1
       },
       "earth": {
-        "to": "D1"
+        "to": "S4"
       },
       "track": {
-        "to": "D2"
+        "to": "Y0"
       }
     }
   },

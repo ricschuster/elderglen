@@ -1017,15 +1017,18 @@ def recolour_lut(spec):
 
 def step_lut(spec):
     """Index map for a per ramp step change: {ramp: {"shift": n}} moves along the ramp
-    (clamped), {ramp: {"to": token}} sends every step to one token; other ramps stay."""
+    (clamped), {ramp: {"to": token}} sends every step to one token, and an optional
+    "map" {token: token} overrides single steps of that ramp; other ramps stay."""
     lut = np.arange(len(PAL), dtype=np.uint8)
     for i in range(1, len(PAL)):
         rule = spec.get(RAMP_OF[i])
-        if rule is None:
+        if rule is None or not isinstance(rule, dict):
             continue
-        if "to" in rule:
+        if TOKENS[i] in rule.get("map", {}):
+            lut[i] = TOKEN_INDEX[rule["map"][TOKENS[i]]]
+        elif "to" in rule:
             lut[i] = TOKEN_INDEX[rule["to"]]
-        else:
+        elif "shift" in rule:
             top = max(k for (r, k) in INDEX_OF if r == RAMP_OF[i])
             lut[i] = INDEX_OF[(RAMP_OF[i], min(top, max(0, STEP_OF[i] + rule["shift"])))]
     return lut
@@ -1337,9 +1340,11 @@ def terrain_selftest(d):
     assert list(o2[:4, 0]) == [soil[4], soil[3], soil[1], soil[2]], "mask step shift"
     # step_lut: shifts clamp on the ramp, `to` sends a ramp to one token
     lut = step_lut(rules["lip"]["step_down"])
-    assert lut[INDEX_OF[("dirt", 2)]] == INDEX_OF[("dirt", 1)]
+    assert lut[INDEX_OF[("dirt", 3)]] == INDEX_OF[("dirt", 2)]
+    assert lut[INDEX_OF[("dirt", 2)]] == TOKEN_INDEX["S4"], "map overrides one step"
     assert lut[INDEX_OF[("turf", 0)]] == INDEX_OF[("turf", 0)], "clamped at step 0"
-    assert lut[INDEX_OF[("earth", 1)]] == INDEX_OF[("dirt", 1)], "earth drops to dirt 1"
+    assert lut[INDEX_OF[("earth", 1)]] == TOKEN_INDEX["S4"], "earth grain goes with D2"
+    assert lut[INDEX_OF[("track", 2)]] == TOKEN_INDEX["Y0"], "path drops to field earth"
     assert lut[INDEX_OF[("leaf", 3)]] == INDEX_OF[("leaf", 3)], "other ramps stay"
     # tone zones: noise is stable per map id, the quantiles give the shares, grass only
     n1, n2 = zone_noise(20, 12, "farm", [[8, 1.0]]), zone_noise(20, 12, "farm", [[8, 1.0]])
@@ -1371,7 +1376,7 @@ def terrain_selftest(d):
     rows2 = ["ggg", "eee", "eee"]
     img, warns = dualgrid(rows2, {"earth": {"full": ecell}, "grass": gcells},
                           rules, ["earth", "grass"], {"grass": shade})
-    assert img[17, 24] == INDEX_OF[("dirt", 1)] and img[18, 24] == INDEX_OF[("dirt", 2)], \
+    assert img[17, 24] == TOKEN_INDEX["S4"] and img[18, 24] == INDEX_OF[("dirt", 2)], \
         "the lip goes one step down under the grass edge"
     assert img[4, 4] == INDEX_OF[("turf", 3)] and not warns, warns
     zr = dict(rules, zones=dict(rules["zones"], types={"shade": {"below": 0.9, "ramp":
