@@ -35,7 +35,7 @@ Headless run 2026-11-21, `playtest:sweep` with `KIND=festival` (11 runs, 70 s) p
 - pass (owner, browser, 2026-11-29): Cake Day joins on entering Hearthwell, the clock stops, leaving asks, and the cake table takes a dish (given from the console: the stage and debug menu give no dish).
 - pass (owner, browser, 2026-11-29): Lamplight Evening joins on entering the delta after 17:00, the clock stops, leaving asks, and buying and floating the lantern work.
 - pass (owner, browser, 2026-11-29): Frostday joins on entering the Forest, the clock stops, leaving asks, and the ice fishing contest works (rod from the debug menu, Items, Fish and rods).
-- todo: the same map-entry join for the Midwinter Feast.
+- pass (owner, browser, 2026-11-29): Midwinter Feast on the square joins on entering Hearthwell, the clock stops, leaving asks, and the gift exchange works (lantern over the recipient, the gift, the present back). Every festival held in place now passes the map-entry join.
 - owner: festival looks and feel with the crowd walking (art is placeholder), and the Stardew festival rows still open.
 
 ## Mines and combat
