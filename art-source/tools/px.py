@@ -225,8 +225,10 @@ def cmd_selftest(a):
         assert palette_drift(p)  # the RGBA file is not indexed
         write_indexed(idx, p)
         assert not palette_drift(p), "fresh file drifts"
+        assert is_terrain(os.path.join(TERRAIN, "x.png")) and not is_terrain(p)
+        terrain = terrain_selftest(d)
     print(f"selftest ok: {len(PAL)} palette entries, txt/png round trip byte identical, "
-          "list placements and palette drift checked")
+          f"list placements and palette drift checked; terrain: {terrain}")
 
 
 # ---- lint ---------------------------------------------------------------------------
@@ -367,6 +369,9 @@ def lint(path, groups=(), show=False, quiet=False):
         s, v = stats(idx)
         say(f"  dark (value < 42) {np.mean(v < 0.42):.0%}, bright (value > 78) "
             f"{np.mean(v > 0.78):.0%}, saturation > 70: {np.mean(s > 0.70):.0%}")
+    if is_terrain(path):  # terrain has no outline (note 99)
+        say("  outline: not checked (terrain)")
+        return [], 0
     vt, vo, edge = boundary_violations(idx, groups)
     say(f"  outline: {int(edge.sum())} edge pixels; {int(vt.sum())} on transparency and "
         f"{int(vo.sum())} against another material are not step 0 or 1")
@@ -397,8 +402,8 @@ def is_render(path):
 
 
 def cmd_check_all(a):
-    """Lints every source PNG under objects/ and stamps/ (renders and objects/legacy/
-    skipped) and the .gpl against the lock; exit 1 on any palette fault, or with
+    """Lints every source PNG under objects/, stamps/ and terrain/ (renders and
+    objects/legacy/ skipped; terrain without the outline check) and the .gpl against the lock; exit 1 on any palette fault, or with
     --strict on any outline violation."""
     groups = lint_groups(a)
     bad = 0
@@ -406,8 +411,10 @@ def cmd_check_all(a):
         print(f"palette: {f}")
         bad += 1
     files = []
-    for sub in ("objects", "stamps"):
+    for sub in ("objects", "stamps", "terrain"):
         d = os.path.join(ROOT, "art-source", sub)
+        if not os.path.isdir(d):
+            continue
         files += sorted(os.path.join(d, n) for n in os.listdir(d)
                         if n.endswith(".png") and not is_render(n))
     for path in files:
@@ -580,29 +587,33 @@ def placements(list_path):
         stamp.png x y shift step n dx dy         n placements in a line, each dx,dy on
                                                  from the last (diagonals: a rake edge)
     '#' starts a comment; stamp paths are relative to the list file."""
-    base = os.path.dirname(os.path.abspath(list_path))
-    out = []
     with open(list_path) as f:
-        for k, line in enumerate(f, 1):
-            w = line.split("#")[0].split()
-            if not w:
-                continue
-            p = os.path.join(base, w[0])
-            try:
-                x0, y0 = int(w[1]), int(w[2])
-                shift = int(w[3]) if len(w) > 3 else 0
-                if len(w) > 4 and w[4] == "step":
-                    n, dx, dy = (int(v) for v in w[5:8])
-                    if len(w) != 8:
-                        raise ValueError
-                    out += [(p, x0 + i * dx, y0 + i * dy, shift) for i in range(n)]
-                    continue
-                if len(w) not in (3, 4, 8):
+        return placement_lines(f, os.path.dirname(os.path.abspath(list_path)), list_path)
+
+
+def placement_lines(lines, base, list_path, first=1):
+    """placements() for lines already read; base is the folder stamp paths are relative to."""
+    out = []
+    for k, line in enumerate(lines, first):
+        w = line.split("#")[0].split()
+        if not w:
+            continue
+        p = os.path.join(base, w[0])
+        try:
+            x0, y0 = int(w[1]), int(w[2])
+            shift = int(w[3]) if len(w) > 3 else 0
+            if len(w) > 4 and w[4] == "step":
+                n, dx, dy = (int(v) for v in w[5:8])
+                if len(w) != 8:
                     raise ValueError
-                nx, dx, ny, dy = (int(v) for v in w[4:8]) if len(w) == 8 else (1, 0, 1, 0)
-            except (ValueError, IndexError):
-                raise SystemExit(f"{list_path}:{k}: bad line {line.strip()!r}; see px stamp -h")
-            out += [(p, x0 + i * dx, y0 + j * dy, shift) for j in range(ny) for i in range(nx)]
+                out += [(p, x0 + i * dx, y0 + i * dy, shift) for i in range(n)]
+                continue
+            if len(w) not in (3, 4, 8):
+                raise ValueError
+            nx, dx, ny, dy = (int(v) for v in w[4:8]) if len(w) == 8 else (1, 0, 1, 0)
+        except (ValueError, IndexError):
+            raise SystemExit(f"{list_path}:{k}: bad line {line.strip()!r}; see px stamp -h")
+        out += [(p, x0 + i * dx, y0 + j * dy, shift) for j in range(ny) for i in range(nx)]
     return out
 
 
@@ -688,6 +699,424 @@ def cmd_recolour(a):
     print(f"recoloured {n} pixels in {a.png}")
 
 
+# ---- terrain: wrap, compose, dualgrid (note 116) ---------------------------------------
+TERRAIN = os.path.join(ROOT, "art-source", "terrain")
+RULES = os.path.join(TERRAIN, "dualgrid-rules.json")
+CELL = 16
+SEAM_LIMIT = 1.5  # a wrap seam may be this many times as busy as interior neighbours
+
+
+def is_terrain(path):
+    """Terrain sources have no outline (note 99), so lint skips the outline check."""
+    return os.path.abspath(path).startswith(TERRAIN + os.sep)
+
+
+def value_of(idx):
+    return np.array([h[2] for h in HSV])[idx]
+
+
+def seam_report(idx, tile=CELL):
+    """Wrap seam contrast of a swatch: (rows of (label, seam, interior, ratio), worst).
+    seam = mean value difference of the pixel pairs across the edge, interior = mean
+    difference of neighbouring pixels across every other column (or row), ratio their
+    quotient. 'wrap' is the swatch's own edge; 'any window' is the worst pairing of any
+    tile-wide window's right (bottom) edge with any window's left (top) edge."""
+    v = value_of(idx)
+    h, w = v.shape
+    rows = []
+    for axis, label in ((1, "left/right"), (0, "top/bottom")):
+        a = v if axis == 1 else v.T  # columns run along axis 1
+        n = a.shape[1]
+        interior = float(np.abs(np.diff(a, axis=1)).mean()) or 1e-6
+        own = float(np.abs(a[:, -1] - a[:, 0]).mean())
+        rows.append((f"wrap {label}", own, interior, own / interior))
+        if n % tile == 0 and n > tile:
+            worst = max(float(np.abs(a[:, r * tile + tile - 1] - a[:, l * tile]).mean())
+                        for r in range(n // tile) for l in range(n // tile))
+            rows.append((f"any window {label}", worst, interior, worst / interior))
+    return rows, max(r[3] for r in rows)
+
+
+def cmd_wrap(a):
+    idx = read_indexed(a.png)
+    h, w = idx.shape
+    if (idx == 0).any():
+        print(f"warning: {int((idx == 0).sum())} transparent pixels; a swatch is opaque")
+    rows, worst = seam_report(idx, a.tile)
+    print(f"{a.png}: {w}x{h}, tile {a.tile}" +
+          ("" if w % a.tile == 0 and h % a.tile == 0 else f" (size is not a multiple of {a.tile})"))
+    print(f"  {'edge':24s} {'seam':>6s} {'interior':>9s} {'ratio':>6s}")
+    for label, seam, inner, ratio in rows:
+        flag = "" if ratio <= SEAM_LIMIT else "  SEAM"
+        print(f"  {label:24s} {seam:6.3f} {inner:9.3f} {ratio:6.2f}{flag}")
+    out = a.out or os.path.splitext(a.png)[0] + f"-wrap-{a.zoom}x.png"
+    zoom(to_rgba(np.tile(idx, (3, 3))), a.zoom).save(out)
+    print(f"wrote {out} (3 by 3)")
+    if worst > SEAM_LIMIT:
+        raise SystemExit(f"seam: worst ratio {worst:.2f} is over {SEAM_LIMIT}")
+
+
+def names_path(png):
+    return os.path.splitext(png)[0] + ".json"
+
+
+def read_sheet(png):
+    """(index array, cell size (w, h), names) of a sheet with a note 115 name file."""
+    import json
+    with open(names_path(png)) as f:
+        meta = json.load(f)
+    idx = read_indexed(png)
+    cw, ch = meta["cell"]
+    names = meta["names"]
+    per_row = idx.shape[1] // cw
+    rows = -(-len(names) // per_row) if per_row else 0
+    if not per_row or idx.shape[1] % cw or idx.shape[0] < rows * ch:
+        raise SystemExit(f"{png}: {idx.shape[1]}x{idx.shape[0]} does not hold "
+                         f"{len(names)} cells of {cw}x{ch}")
+    if len(set(names)) != len(names):
+        raise SystemExit(f"{names_path(png)}: duplicate names")
+    return idx, (cw, ch), names
+
+
+def sheet_cells(idx, cell, names):
+    cw, ch = cell
+    per_row = idx.shape[1] // cw
+    return {n: idx[(k // per_row) * ch:(k // per_row + 1) * ch,
+                   (k % per_row) * cw:(k % per_row + 1) * cw] for k, n in enumerate(names)}
+
+
+def split_variant(name):
+    m = re.match(r"^(.*)-v(\d+)$", name)
+    return (m.group(1), int(m.group(2)) - 1) if m else (name, 0)
+
+
+def swatch_window(name, sw, cell):
+    """Top left of the swatch window for a cell: stable per base name (crc32), and each
+    variant (-v2, -v3) moves on one window, so variants of a piece always differ."""
+    import zlib
+    cw, ch = cell
+    nx, ny = sw.shape[1] // cw, sw.shape[0] // ch
+    base, k = split_variant(name)
+    i = (zlib.crc32(base.encode()) + k) % (nx * ny)
+    return (i % nx) * cw, (i // nx) * ch
+
+
+def compose(sw, masks, cell, names, stamps=()):
+    """Piece sheet and shade sheet from a swatch and a mask sheet. Mask encoding: index 0
+    is no ground; a pixel on step 0 of any ramp is the shade mask only (the dirt below goes
+    one step down, the grass lip, rule 5), not ground; any other opaque pixel is ground."""
+    out = np.zeros_like(masks)
+    shade = np.zeros_like(masks)
+    cw, ch = cell
+    per_row = masks.shape[1] // cw
+    step0 = np.array([False] + [s == 0 for s in STEP_OF[1:]])
+    for k, n in enumerate(names):
+        y, x = (k // per_row) * ch, (k % per_row) * cw
+        m = masks[y:y + ch, x:x + cw]
+        sx, sy = swatch_window(n, sw, cell)
+        win = sw[sy:sy + ch, sx:sx + cw]
+        ground = (m > 0) & ~step0[m]
+        out[y:y + ch, x:x + cw][ground] = win[ground]
+        shade[y:y + ch, x:x + cw][step0[m]] = m[step0[m]]
+    pos = {n: ((k % per_row) * cw, (k // per_row) * ch) for k, n in enumerate(names)}
+    cache = {}
+    for name, p, sx, sy, shift in stamps:
+        if name not in pos:
+            raise SystemExit(f"stamp list names cell {name!r}, not in the mask sheet")
+        if p not in cache:
+            cache[p] = read_indexed(p)
+        x, y = pos[name]
+        cellv = out[y:y + ch, x:x + cw]  # a view: stamps stay inside their own cell
+        paste(cellv, shifted(cache[p], shift), sx, sy)
+    return out, shade
+
+
+def stamp_list(path):
+    """Compose stamp lists: px stamp list lines, each led by the cell name and a colon,
+    coordinates relative to that cell: `edge-top: tip.png 3 7 0` (grids and steps too)."""
+    base = os.path.dirname(os.path.abspath(path))
+    out = []
+    with open(path) as f:
+        for k, line in enumerate(f, 1):
+            body = line.split("#")[0].strip()
+            if not body:
+                continue
+            name, sep, rest = body.partition(":")
+            if not sep or not rest.strip():
+                raise SystemExit(f"{path}:{k}: lines read `cell-name: stamp.png x y [shift]`")
+            out += [(name.strip(), *pl) for pl in placement_lines([rest], base, path, k)]
+    return out
+
+
+def cmd_compose(a):
+    import json
+    import shutil
+    sw = read_indexed(a.swatch)
+    masks, cell, names = read_sheet(a.masks)
+    if sw.shape[0] % cell[1] or sw.shape[1] % cell[0]:
+        raise SystemExit(f"{a.swatch}: size is not a multiple of the {cell[0]}x{cell[1]} cell")
+    out, shade = compose(sw, masks, cell, names, stamp_list(a.stamps) if a.stamps else ())
+    write_indexed(out, a.out)
+    shutil.copyfile(names_path(a.masks), names_path(a.out))
+    print(f"wrote {a.out} and {os.path.basename(names_path(a.out))} ({len(names)} cells)")
+    if a.shade_out:
+        write_indexed(shade, a.shade_out)
+        with open(names_path(a.shade_out), "w") as f:
+            json.dump({"cell": list(cell), "names": names}, f, indent=2)
+            f.write("\n")
+        print(f"wrote {a.shade_out} (shade masks, {int((shade > 0).sum())} pixels)")
+
+
+# The dual grid rules: one table in art-source/terrain/dualgrid-rules.json, shared with the
+# game's terrain painter (note 116).
+def load_rules(path=RULES):
+    import json
+    with open(path) as f:
+        r = json.load(f)
+    r["pieces"] = {int(k): v for k, v in r["pieces"].items()}
+    r["diagonal"]["pieces"] = {int(k): v for k, v in r["diagonal"]["pieces"].items()}
+    return r
+
+
+def corner_mask(has, x, y, bits):
+    """Corner mask of spot x,y for one ground type; has(cx, cy) says whether a cell has it."""
+    return ((bits["tl"] if has(x - 1, y - 1) else 0) | (bits["tr"] if has(x, y - 1) else 0) |
+            (bits["bl"] if has(x - 1, y) else 0) | (bits["br"] if has(x, y) else 0))
+
+
+def choose_piece(has, x, y, rules):
+    """(piece names, plain name) for spot x,y, or None for the empty piece. names is the
+    diagonal cell (or the across pair for a join) when the note 115 rule asks for it, else
+    (plain,); plain is the fallback when a diagonal cell is missing."""
+    bits = rules["corner_bits"]
+    mask_at = lambda sx, sy: corner_mask(has, sx, sy, bits)  # noqa: E731
+    b = mask_at(x, y)
+    if not b:
+        return None
+    plain = rules["pieces"][b]
+    dg = rules["diagonal"]
+    d = dg["pieces"].get(b)
+    if d is None:
+        return (plain,), plain
+
+    def run(dx, dy):
+        n = 1
+        for sgn in (1, -1):
+            k = 1
+            while mask_at(x + sgn * k * dx, y + sgn * k * dy) == b:
+                n += 1
+                k += 1
+        return n
+    dx, dy = d["along"]
+    if run(dx, dy) < dg["min_run"]:
+        if "across" in d and run(dx, -dy) >= dg["min_run"]:
+            return tuple(d["across"]), plain
+        return (plain,), plain
+    g = dg["guard"]
+    if b in g["corners"]:
+        for ax, ay in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            s = mask_at(x + ax, y + ay)
+            if s in g["straight"] and all(mask_at(x + ax * k, y + ay * k) == s
+                                          for k in range(2, g["min_straight_run"] + 1)):
+                return (plain,), plain
+    return (d["name"],), plain
+
+
+def variant_hash(x, y, salt):
+    m = 0xFFFFFFFF
+    h = (x * 374761393 + y * 668265263 + salt) & m
+    h = ((h ^ (h >> 13)) * 1274126177) & m
+    return h ^ (h >> 16)
+
+
+def string_salt(s):
+    h = 0
+    for c in s:
+        h = (h * 31 + ord(c)) & 0xFFFFFFFF
+    return h
+
+
+def pick_variant(cells, name, x, y, ground, rules):
+    opts = [name + suf for suf in rules["variants"]["suffixes"] if name + suf in cells]
+    if not opts:
+        return None
+    return opts[variant_hash(x, y, string_salt(ground)) % len(opts)]
+
+
+def read_map(path):
+    with open(path) as f:
+        rows = [ln.rstrip("\n") for ln in f if ln.strip() and not ln.startswith("#")]
+    w = max(len(r) for r in rows)
+    return [r.ljust(w, ".") for r in rows]
+
+
+def recolour_lut(spec):
+    """Index map for a {ramp: ramp} recolour, step for step (clamped to the target)."""
+    lut = np.arange(len(PAL), dtype=np.uint8)
+    for src, dst in (spec or {}).items():
+        top = max(k for (r, k) in INDEX_OF if r == dst)
+        for i in range(1, len(PAL)):
+            if RAMP_OF[i] == src:
+                lut[i] = INDEX_OF[(dst, min(top, STEP_OF[i]))]
+    return lut
+
+
+def dualgrid(rows, sheets, rules, order):
+    """Index image of a ground map: the base type's full piece at every spot, then each
+    type in order, piece by corner mask, half a tile up and left (one extra row and
+    column of spots). sheets: type to {name: cell array}. Returns (image, warnings)."""
+    h, w = len(rows), len(rows[0])
+    letters = rules["letters"]
+    base = rules["base"]
+    img = np.zeros((h * CELL, w * CELL), np.uint8)
+    warn = {}
+
+    def put(cell, x, y, lut):
+        for dy in range(CELL):
+            ty = y * CELL - CELL // 2 + dy
+            if 0 <= ty < img.shape[0]:
+                for dx in range(CELL):
+                    tx = x * CELL - CELL // 2 + dx
+                    if 0 <= tx < img.shape[1] and cell[dy, dx]:
+                        img[ty, tx] = lut[cell[dy, dx]]
+
+    for ground in order:
+        cells = sheets.get(ground)
+        lut = recolour_lut(rules.get("recolour", {}).get(ground))
+        if ground == base:
+            has = lambda cx, cy: True  # noqa: E731  (under every cell)
+        else:
+            def has(cx, cy, g=ground):
+                cx, cy = min(w - 1, max(0, cx)), min(h - 1, max(0, cy))
+                return g in letters.get(rows[cy][cx], [])
+            if not any(has(cx, cy) for cy in range(h) for cx in range(w)):
+                continue
+        if cells is None:
+            warn[f"no sheet for {ground}; skipped"] = 1
+            continue
+        for y in range(h + 1):
+            for x in range(w + 1):
+                got = choose_piece(has, x, y, rules)
+                if got is None:
+                    continue
+                names = [pick_variant(cells, n, x, y, ground, rules) for n in got[0]]
+                if None in names and got[0] != (got[1],):
+                    names = [pick_variant(cells, got[1], x, y, ground, rules)]
+                if None in names:
+                    key = f"{ground}: no cell {got[1]!r}; skipped"
+                    warn[key] = warn.get(key, 0) + 1
+                    continue
+                for name in names:
+                    put(cells[name], x, y, lut)
+    return img, [f"{k} ({n} spots)" for k, n in warn.items()]
+
+
+def cmd_dualgrid(a):
+    rules = load_rules(a.rules)
+    sheets = {}
+    for spec in a.sheet or []:
+        ground, _, png = spec.partition("=")
+        idx, cell, names = read_sheet(png)
+        if tuple(cell) != (CELL, CELL):
+            raise SystemExit(f"{png}: dual grid pieces are {CELL}x{CELL}")
+        sheets[ground] = sheet_cells(idx, cell, names)
+    order = a.order.split(",") if a.order else rules["order"]
+    if rules["base"] not in order:
+        order = [rules["base"]] + order
+    img, warns = dualgrid(read_map(a.map), sheets, rules, order)
+    for wmsg in warns:
+        print(f"warning: {wmsg}")
+    zoom(to_rgba(img), a.zoom).save(a.out)
+    print(f"wrote {a.out} ({img.shape[1]}x{img.shape[0]} at {a.zoom}x)")
+
+
+def terrain_selftest(d):
+    """Synthetic checks for wrap, compose and dualgrid in the temp dir d."""
+    import json
+    rng = np.random.default_rng(7)
+    turf = [INDEX_OF[("turf", s)] for s in range(2, 6)]
+    sw = rng.choice(turf, (64, 64)).astype(np.uint8)
+    assert seam_report(sw)[1] < SEAM_LIMIT, "random noise should wrap"
+    grad = np.repeat(np.array([turf[k // 16] for k in range(64)], np.uint8)[None], 64, 0)
+    assert seam_report(grad)[1] > SEAM_LIMIT, "a hard band edge should be a seam"
+    # compose: two cells, a full mask and a top edge with a step 0 shade row under it
+    g, s0 = INDEX_OF[("turf", 4)], INDEX_OF[("turf", 0)]
+    masks = np.zeros((16, 48), np.uint8)
+    masks[:, 0:16] = g
+    masks[0:8, 16:32] = g
+    masks[8, 16:32] = s0
+    masks[:, 32:48] = g
+    names = ["full", "edge-top", "full-v2"]
+    out, shade = compose(sw, masks, (16, 16), names)
+    sx, sy = swatch_window("full", sw, (16, 16))
+    assert np.array_equal(out[:, 0:16], sw[sy:sy + 16, sx:sx + 16]), "full is not the window"
+    assert (out[8:, 16:32] == 0).all() and (out[:8, 16:32] > 0).all(), "edge mask not applied"
+    assert (shade[8, 16:32] == s0).all() and (shade > 0).sum() == 16, "shade row wrong"
+    assert swatch_window("full-v2", sw, (16, 16)) != (sx, sy), "variants share a window"
+    st = np.zeros((2, 2), np.uint8)
+    st[0, 0] = INDEX_OF[("turf", 6)]
+    stp = os.path.join(d, "tip.png")
+    write_indexed(st, stp)
+    lst = os.path.join(d, "c.list")
+    with open(lst, "w") as f:
+        f.write("edge-top: tip.png 3 9 0\nfull: tip.png 15 15 1  # clipped to its cell\n")
+    out2, _ = compose(sw, masks, (16, 16), names, stamp_list(lst))
+    assert out2[9, 19] == INDEX_OF[("turf", 6)] and out2[15, 15] == INDEX_OF[("turf", 7)]
+    assert np.array_equal(out2[:, 16], out[:, 16]), "a stamp leaked into the next cell"
+    # dualgrid: the corner rule and the diagonal rule
+    rules = load_rules()
+
+    def pieces(rows, want=True):  # want=False: the other ground type's view
+        hh, ww = len(rows), len(rows[0])
+        has = lambda cx, cy: (rows[min(hh - 1, max(0, cy))][min(ww - 1, max(0, cx))] == "p") == want  # noqa: E731
+        return {(x, y): (choose_piece(has, x, y, rules) or ((None,), None))[0][0]
+                for y in range(hh + 1) for x in range(ww + 1)}
+    lone = pieces(["...", ".p.", "..."])
+    assert lone[(1, 1)] == "corner-br" and lone[(2, 2)] == "corner-tl"
+    diag = pieces(["p.....", ".p....", "..p...", "...p..", "....p.", "......"])
+    assert diag[(2, 2)] == "diag-join-tlbr" and diag[(3, 2)] == "diag-corner-bl"
+    path45 = ["p.....", ".p....", "..p...", "...p..", "....p.", "......"]
+    grass = lambda cx, cy: path45[min(5, max(0, cy))][min(5, max(0, cx))] != "p"  # noqa: E731
+    assert choose_piece(grass, 2, 2, rules)[0] == ("diag-corner-tr", "diag-corner-bl"), \
+        "a join across another type's diagonal draws the complement pair"
+    assert pieces(path45, False)[(3, 2)] == "diag-inner-bl"
+    short = pieces(["......", ".p....", "..p...", "......"])
+    assert short[(2, 2)] == "join-tlbr", "a run of 2 stays plain"
+    plaza = pieces(["......", ".ppp..", ".ppp..", ".ppp..", "......"])
+    assert plaza[(1, 1)] == "corner-br" and plaza[(2, 1)] == "edge-bottom"
+    stair = pieces(["p.....", "pp....", "ppp...", "pppp..", "ppppp.", "ppppp.", "ppppp."])
+    assert stair[(3, 2)] == "diag-corner-bl" and stair[(3, 3)] == "diag-inner-tr"
+    assert stair[(5, 4)] == "corner-bl", "a corner on a straight edge of 2 stays round"
+    assert pieces(["p.....", "pp....", "ppp...", "pppp..", "ppppp.", "ppppp.", "ppppp."],
+                  False)[(5, 4)] == "inner-bl", "the guard holds for both ground types"
+    # a full render with flat pieces: base under everything, path cells in path colour
+    pcol, ecol = INDEX_OF[("dirt", 3)], INDEX_OF[("earth", 0)]
+    flat = {n: np.full((16, 16), pcol, np.uint8) for n in rules["pieces"].values()}
+    for b, n in rules["pieces"].items():  # quadrants: set where the corner is path
+        c = np.zeros((16, 16), np.uint8)
+        for bit, (yy, xx) in (("tl", (0, 0)), ("tr", (0, 8)), ("bl", (8, 0)), ("br", (8, 8))):
+            if b & rules["corner_bits"][bit]:
+                c[yy:yy + 8, xx:xx + 8] = pcol
+        flat[n] = c
+    img, warns = dualgrid(["..p", "..p", "ppp"], {"earth": {"full": np.full((16, 16), ecol,
+                          np.uint8)}, "path": flat}, rules, ["earth", "path"])
+    assert img[4, 4] == ecol and img[4, 36] == pcol and img[40, 4] == pcol, "placement"
+    assert img[20, 20] == ecol and not warns, f"placement or warnings {warns}"
+    mp = os.path.join(d, "m.txt")
+    with open(mp, "w") as f:
+        f.write("ggp\nwtp\n")
+    for ground, cells in (("earth", {"full": flat["full"]}), ("path", flat)):
+        sheet = np.concatenate(list(cells.values()), axis=1)
+        write_indexed(sheet, os.path.join(d, f"{ground}.png"))
+        with open(os.path.join(d, f"{ground}.json"), "w") as f:
+            json.dump({"cell": [16, 16], "names": list(cells)}, f)
+    sheets = {g_: sheet_cells(*read_sheet(os.path.join(d, f"{g_}.png")))
+              for g_ in ("earth", "path")}
+    _, warns = dualgrid(read_map(mp), sheets, rules, rules["order"])
+    assert any("no sheet for grass" in w_ for w_ in warns), warns
+    return "wrap, compose (masks, shade, stamps, variants) and dualgrid (corner and diagonal rules)"
+
+
 def cmd_new(a):
     write_indexed(np.zeros((a.h, a.w), np.uint8), a.png)
     print(f"wrote empty {a.w}x{a.h} {a.png}")
@@ -720,7 +1149,7 @@ def main():
                        "unchanged); fixes an older palette, refuses real drift")
     s.add_argument("png", nargs="+")
     s.set_defaults(f=cmd_repalette)
-    s = sub.add_parser("check-all", help="lint every PNG under objects/ and stamps/ and the "
+    s = sub.add_parser("check-all", help="lint every PNG under objects/, stamps/, terrain/ and the "
                        "palette lock; exit 1 on a palette fault")
     s.add_argument("--strict", action="store_true", help="also fail on outline violations")
     s.add_argument("--group", action="append", help="extra material group (repeatable)")
@@ -769,6 +1198,34 @@ def main():
     s.add_argument("--mass", help="mass map PNG: only where it is opaque, or in --zone")
     s.add_argument("--zone", help="with --mass: zone tokens, e.g. L6,L5")
     s.set_defaults(f=cmd_recolour)
+    s = sub.add_parser("wrap", help="terrain: check a swatch tiles seamlessly (seam "
+                       "contrast per wrap edge) and write a 3 by 3 preview")
+    s.add_argument("png")
+    s.add_argument("--tile", type=int, default=CELL, help="window size every window must "
+                   "tile with (default 16)")
+    s.add_argument("--out", help="preview path (default <png>-wrap-<zoom>x.png)")
+    s.add_argument("--zoom", type=int, default=4)
+    s.set_defaults(f=cmd_wrap)
+    s = sub.add_parser("compose", help="terrain: swatch clipped by each mask cell, plus "
+                       "stamps, to a piece sheet (name file copied)")
+    s.add_argument("swatch")
+    s.add_argument("masks", help="mask sheet with a name file beside it; index 0 no ground, "
+                   "step 0 of any ramp shade mask only, any other opaque pixel ground")
+    s.add_argument("out")
+    s.add_argument("--stamps", help="list file: `cell-name: stamp.png x y [shift]` "
+                   "(px stamp list lines, cell relative)")
+    s.add_argument("--shade-out", help="also write the shade mask sheet (step 0 pixels)")
+    s.set_defaults(f=cmd_compose)
+    s = sub.add_parser("dualgrid", help="terrain: a text map of ground letters to a dual "
+                       "grid preview (rules in art-source/terrain/dualgrid-rules.json)")
+    s.add_argument("map")
+    s.add_argument("out")
+    s.add_argument("--sheet", action="append", help="type=pieces.png (repeatable), e.g. "
+                   "path=terrain/path-spring.png")
+    s.add_argument("--order", help="draw order, comma separated (default from the rules)")
+    s.add_argument("--rules", default=RULES)
+    s.add_argument("--zoom", type=int, default=4)
+    s.set_defaults(f=cmd_dualgrid)
     s = sub.add_parser("new", help="write an empty (transparent) indexed PNG")
     s.add_argument("png")
     s.add_argument("w", type=int)
