@@ -62,6 +62,18 @@ map layout; the twelve map tile ids stay (ADR 0014).
   own soft edge. This replaces the `soil-dry` and `soil-wet` sprites in `art.ts`.
 - **Diagonals for tilled soil.** The painter rule of note 115 applies (a run of 3 or more
   along the 45 degree line). Players hoe in rows and squares, so diagonals will be rare.
+- **Diagonals between layered types** (found building `px dualgrid`, 2026-11-29). With
+  types drawn over each other, the type on top sees a spot from the other side: where one
+  type has an outer corner, the type over it has an inner corner or a join. The rule is
+  applied so both agree at a spot: a join crossed by another type's diagonal run draws two
+  diagonal outer corners, and the corner guard (no diagonal on a straight edge of 2 or
+  more) covers inner corners too. Without this a 1 wide 45 degree path came out chopped.
+  The rule lives in one table, `art-source/terrain/dualgrid-rules.json`, which the game's
+  painter will read as well.
+- **Palette** (appended 2026-11-29, indices 94 to 108): `turf` (U, eight steps, the grass;
+  the swatch uses U2 to U5 so zones and shadows have a step either side), `earth` (Y, two
+  near tones for the field earth grain), `wet` (V, the soil hue darker, step for step, the
+  wet recolour). The older `grass` ramp stays for the objects that use it.
 
 ## How the pieces are made (ADR 0018 passes)
 

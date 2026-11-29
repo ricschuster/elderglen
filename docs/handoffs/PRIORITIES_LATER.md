@@ -52,3 +52,7 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
   `node scripts/playtest/artsheet.mjs`.
 - Tablet follow-ups (#523; #336 closed), notes 45 and 60 open items, barn stall wing, note 54 answer
   sheet.
+- Local LLM trial (owner, 2026-11-29: parked, revisit when appropriate). The machine has an RTX 3090
+  (24 GB) and 220 GB RAM; Ollama holds `qwen3.6:27b` (fits on the GPU) and `qwen2.5-coder:7b`. Not as
+  sub-agents (the Agent tool takes Claude models only) but as a script for bulk text drafts the owner
+  reviews anyway: villager lines, wiki draft text from the voice sheets. Not for the art passes.
