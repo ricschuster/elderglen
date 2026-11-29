@@ -53,6 +53,17 @@ screen, the title screen, light and weather.
 - **The interface** has its own pixel font and framed panels, shared by the HUD and every
   menu screen.
 
+## How art is made from now on (decided 2026-11-29)
+
+The owner chose image files, seeded from the code art. Today's painters export their
+pictures once as PNG sprite sheets, which become the source and are edited in a pixel
+editor (Aseprite or LibreSprite) by the owner, Claude or a hired artist. The game loads the
+sheets. The code painters retire sheet by sheet. Not yet designed: the sheet layout, the
+file names, the export script, the loader and how seasons and tints are kept.
+
+Still open: whether portraits stay pencil (note 15) or become pixel art. Owner asked
+whether a pencil drawing can be the base of a pixel portrait (2026-11-29).
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and
