@@ -112,12 +112,21 @@ facings and a four frame walk.
   `art-source/autotile-test/compare_16_vs_47.png` and `compare_matched.png`; the owner preferred
   the 16 look in both). Pieces sit on cell corners, half a tile off the map grid; the map
   painter places them offset with one extra row and column at the edges. Ground types are drawn
-  over each other in a fixed order. Path width (full or pulled in) and whether cells touching
-  only at a corner join are drawing choices, settled on the style target.
+  over each other in a fixed order. - **Look: A** (owner, 2026-11-29, `look_choices.png`): every ground type, water included, is
+  drawn full width (the drawn edge is the cell edge, so it matches where you can walk) and cells
+  touching only at a corner join. Staircase edges on diagonals are handled by:
+  - **Diagonal pieces** (`diagonals_and_edges.png`): 10 more per ground type (4 outer corners, 4
+    inner corners, 2 joins) cut at 45 degrees. The painter uses one only where the same piece
+    repeats one cell along the 45 degree line, so diagonal runs become straight lines while
+    plazas, lone cells and holes keep round corners. That makes 26 pieces per type per season.
+  - **Edge variants:** 2 or 3 versions of each straight edge piece (a grass notch, a path bulge,
+    a tuft), picked by a stable random per spot, to break the regular rhythm.
+  - **The detail layer** on diagonals that matter, and the map habit of straight runs with bends.
 
 ## Still open
 
-- Path width and diagonal joins for the 16 pieces (on the style target).
+- Where a diagonal meets a straight path or a plaza corner, the joint pieces need a look on the
+  style target (the test shows a cut plaza corner where a diagonal runs into it).
 - How the detail layer sits in the map files (a Tiled layer with its own small tileset is the
   likely fit with ADR 0014).
 - The sheet list and cell names per family, made by the export script.
