@@ -69,6 +69,10 @@ RAMPS = [
     # WET: tilled soil watered, the SOIL hue darker, step for step (S0 to V0 and so on),
     # so the wet bed is the dry pieces recoloured (note 115 decision 6).
     ("wet", "V", [20, 24, 27, 28, 30], [88, 88, 86, 86, 84], [26, 38, 44, 48, 54]),
+    # TRACK: the path, half a step over the field earth (owner, swatch round 2): DIRT 2 is
+    # 78 and DIRT 3 is 91, and no dirt tone sits between; mixing the two speckles or seams.
+    # J1 is the bulk, J0 and J2 its fine grain (rule 4: about 0.03 apart), warm hue 34 to 37.
+    ("track", "J", [34, 35, 37], [86, 85, 84], [82, 85, 88]),
 ]
 
 # Entry 0 is a placeholder for transparency, so palette indices match the indexed PNGs

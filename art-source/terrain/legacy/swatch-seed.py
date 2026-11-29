@@ -7,8 +7,9 @@ grass:  rule 4 noise in four turf tones (U2 to U5), made by annealing a small en
         model: vertical light-over-dark steps are rewarded (a blade with a lit tip),
         same tone neighbours are penalised (mostly single pixels), tone shares held to
         the targets, a faint smooth field shifts the tone a little (no flat patches).
-earth:  dirt 2 bulk with earth Y0/Y1 near tone grain, a few separate pebbles.
-path:   dirt 3 bulk with grain N0 to N2, faint smooth wear, pebble groups.
+        Round 2: calmer and darker, then explicit blades (U2 root, U4/U5 tip) on top.
+earth:  dirt 2 bulk with earth Y0/Y1 near tone grain, rounded 3 to 6 px stones.
+path:   track J1 bulk with J0/J2 grain, soft scuffs, larger stones, some in groups.
 tilled: soil S2 bulk, S1/S3 grain, dark S0 dots on a jittered 4 px grid.
 `stats` prints the numbers the report quotes (shares, neighbour value difference,
 single pixel groups)."""
@@ -65,12 +66,14 @@ def put(a, x, y, v):
 
 # ---- grass --------------------------------------------------------------------------
 def grass(seed=116):
+    """Round 2: a calmer anneal (vertical same tones allowed, darker shares, few loose
+    lights), then explicit blades on top: a U2 root, U3 body, U4 or U5 tip, jittered."""
     rng = random.Random(seed)
     tones = [ix("turf", s) for s in (2, 3, 4, 5)]
-    target = np.array([0.12, 0.40, 0.36, 0.12])
+    target = np.array([0.07, 0.63, 0.27, 0.03])
     field = smooth_field(rng, 2.0)
     t = np.array([[rng.choices(range(4), target)[0] for _ in range(N)] for _ in range(N)])
-    w_same_h, w_same_v, w_up, w_far, w_diag, w_share, w_field = 1.0, 0.1, 1.1, 0.7, 0.2, 400.0, 0.12
+    w_same_h, w_same_v, w_up, w_far, w_diag, w_share, w_field = 0.15, 0.05, 0.3, 1.2, 0.1, 400.0, 0.08
     counts = np.bincount(t.ravel(), minlength=4).astype(float)
 
     def local(x, y, k):
@@ -79,19 +82,18 @@ def grass(seed=116):
         lf, rt = t[y, (x - 1) % N], t[y, (x + 1) % N]
         e += w_same_h * ((k == lf) + (k == rt))
         e += w_same_v * ((k == up) + (k == dn))
-        # a blade: the pixel above is one step lighter (tip on top), lean allowed
         e -= w_up * ((up == k + 1) + (k == dn + 1))
         e += w_far * sum(abs(k - n) >= 2 for n in (up, dn, lf, rt))
         diag = (t[(y - 1) % N, (x - 1) % N], t[(y - 1) % N, (x + 1) % N],
                 t[(y + 1) % N, (x - 1) % N], t[(y + 1) % N, (x + 1) % N])
         e += w_diag * sum(k == d for d in diag)  # no checkerboard
-        if k == 3 and dn != 2:  # the light tone sits on a blade, not loose
+        if k == 3:  # the light tone belongs to blades, not the ground noise
             e += 0.8
         e -= w_field * field[y, x] * (k - 1.5)
         return e
 
     temp = 2.0
-    for sweep in range(40):
+    for sweep in range(SWEEPS):
         for _ in range(N * N):
             x, y = rng.randrange(N), rng.randrange(N)
             old, new = t[y, x], rng.randrange(4)
@@ -107,31 +109,74 @@ def grass(seed=116):
                 t[y, x] = new
                 counts = c2
         temp = max(0.25, temp * 0.9)
+    # blades: about one per 20 px, at least 3 px apart, root at the bottom
+    for x, y in spaced_points(rng, N * N // BLADE_AREA, 3, edges=False):
+        n = rng.choice((2, 3, 3))
+        tip = 3 if rng.random() < 0.9 else 2
+        col = [0, tip] if n == 2 else [0, 1, tip]
+        lean = rng.choice((0, 0, 0, -1, 1))
+        for k, s in enumerate(col):
+            dx = lean if (k == n - 1) else 0
+            t[(y - k) % N, (x + dx) % N] = s
+        above = ((y - n) % N, (x + lean) % N)
+        if t[above] >= 2:  # the tip stands against a calmer pixel above it
+            t[above] = 1
     return np.array(tones)[t]
 
 
+BLADE_AREA = 14
+SWEEPS = 0  # round 2: the base is plain random grain; blades give the structure
+
 # ---- dirt ---------------------------------------------------------------------------
-def pebble(a, rng, x, y, lit, body, dark, big=True):
-    shape = rng.choice(("2x2", "L", "bar")) if big else "dot"
-    if shape == "2x2":
-        put(a, x, y, lit), put(a, x + 1, y, body), put(a, x, y + 1, body), put(a, x + 1, y + 1, dark)
-    elif shape == "L":
-        put(a, x, y, lit), put(a, x + 1, y, body), put(a, x + 1, y + 1, dark)
-    elif shape == "bar":
-        put(a, x, y, lit), put(a, x + 1, y, body), put(a, x + 2, y, body), put(a, x + 2, y + 1, dark)
-    else:
-        put(a, x, y, lit), put(a, x + 1, y + 1, dark)
+# Rounded stones, rows top to bottom: l lit (top left), b body, d dark (bottom right).
+STONES = {
+    3: [["lb", ".d"]],
+    4: [["lb", "bd"]],
+    5: [["lbb", ".bd"], [".lb", "lbd"]],
+    6: [["lbb", "bbd"], [".lb", "lbb", ".bd"]],
+    8: [[".lb.", "lbbd", ".bd."], ["lbb.", "bbbd", ".dd."]],
+}
 
 
-def spaced_points(rng, n, gap):
+def stone_fits(x, y, shape):
+    h, w = len(shape), len(shape[0])
+    return 1 <= x % 16 <= 15 - w and 1 <= y % 16 <= 15 - h  # off the window edges
+
+
+def stone(a, x, y, shape, lit, body, dark):
+    for j, row in enumerate(shape):
+        for i, c in enumerate(row):
+            if c != ".":
+                put(a, x + i, y + j, {"l": lit, "b": body, "d": dark}[c])
+
+
+def stone_spots(a, rng, spots, sizes, group_share, lit, body, dark):
+    """Spots spread irregularly; some hold a loose group of 2 or 3 stones."""
+    for gx, gy in spaced_points(rng, spots, 9, edges=False):
+        n = rng.choice((2, 2, 3)) if rng.random() < group_share else 1
+        placed, tries = 0, 0
+        while placed < n and tries < 60:
+            tries += 1
+            shape = rng.choice(STONES[rng.choice(sizes)])
+            x = gx + (rng.randint(-3, 3) if placed else 0)
+            y = gy + (rng.randint(-3, 3) if placed else 0)
+            if not stone_fits(x, y, shape):
+                if not placed:
+                    gx, gy = rng.randrange(N), rng.randrange(N)
+                continue
+            stone(a, x, y, shape, lit, body, dark)
+            placed += 1
+
+
+def spaced_points(rng, n, gap, edges=True):
     pts, tries = [], 0
     while len(pts) < n:
         tries += 1
         if tries % 2000 == 0:
             gap -= 1  # the spacing cannot always be met on a 64 px torus
         p = (rng.randrange(N), rng.randrange(N))
-        if p[0] % 16 in (0, 13, 14, 15) or p[1] % 16 in (0, 14, 15):
-            continue  # off the 16 px window edges (pebbles would cut there, and seam)
+        if edges and (p[0] % 16 in (0, 13, 14, 15) or p[1] % 16 in (0, 14, 15)):
+            continue  # off the 16 px window edges
         if all(min(abs(p[0] - q[0]), N - abs(p[0] - q[0])) ** 2
                + min(abs(p[1] - q[1]), N - abs(p[1] - q[1])) ** 2 >= gap * gap for q in pts):
             pts.append(p)
@@ -142,36 +187,46 @@ def earth(seed=117):
     rng = random.Random(seed)
     field = smooth_field(rng, 5.0)
     a = grain(rng, ix("dirt", 2), [ix("earth", 0), ix("earth", 1)], [0.16, 0.13], field, 0.3)
-    for x, y in spaced_points(rng, 7, 16):
-        pebble(a, rng, x, y, ix("grain", 1), ix("dirt", 3), ix("dirt", 1))
+    stone_spots(a, rng, 12, (3, 4, 5, 5, 6), 0.3, ix("dirt", 4), ix("dirt", 3), ix("dirt", 1))
     return a
 
 
 def path(seed=118):
+    """Round 2: half a step over the field earth on the TRACK ramp (J1 bulk, J0/J2 grain),
+    soft darker scuffs, stones a little larger and more of them."""
     rng = random.Random(seed)
     wear = smooth_field(rng, 4.0)
-    a = grain(rng, ix("dirt", 3), [ix("grain", 0), ix("grain", 1), ix("grain", 2)],
-              [0.15, 0.13, 0.05], wear, 0.4)
-    for gx, gy in spaced_points(rng, 5, 24):
-        for _ in range(rng.choice((2, 3, 3, 4))):
-            x, y = gx + rng.randint(-4, 4), gy + rng.randint(-3, 3)
-            if x % 16 in (0, 13, 14, 15) or y % 16 in (0, 14, 15):
-                continue
-            pebble(a, rng, x, y, ix("dirt", 4), ix("grain", 2), ix("dirt", 2))
+    a = grain(rng, ix("track", 1), [ix("track", 0), ix("track", 2)], [0.16, 0.16], wear, 0.3)
+    # scuffs: short soft streaks one tone down, dithered ends, inside a window
+    placed = 0
+    while placed < 6:
+        L, x0, y0 = rng.randint(5, 9), rng.randrange(N), rng.randrange(N)
+        if not (1 <= x0 % 16 <= 14 - L and 2 <= y0 % 16 <= 12):
+            continue
+        tilt = rng.choice((0, 0, 1, -1))
+        for i in range(L):
+            yy = y0 + (tilt * i) // 4
+            end = i in (0, L - 1)
+            for dy in (0, 1):
+                if rng.random() < (0.4 if end else 0.95 if dy == 0 else 0.55):
+                    put(a, x0 + i, yy + dy, ix("dirt", 2) if rng.random() < 0.75 else ix("earth", 0))
+        placed += 1
+    stone_spots(a, rng, 11, (4, 5, 6, 6, 8), 0.45, ix("dirt", 4), ix("grain", 1), ix("dirt", 1))
     return a
 
 
 def tilled(seed=119):
     rng = random.Random(seed)
     field = smooth_field(rng, 5.0)
-    a = grain(rng, ix("soil", 2), [ix("soil", 1), ix("soil", 3)], [0.06, 0.15], field, 0.4)
+    a = grain(rng, ix("soil", 2), [ix("soil", 1), ix("soil", 3)], [0.04, 0.12], field, 0.4)
     for gy in range(0, N, 4):
         for gx in range(0, N, 4):
-            if rng.random() < 0.55:
+            if rng.random() < 0.4:
                 x, y = gx + rng.randint(0, 3), gy + rng.randint(0, 3)
                 put(a, x, y, ix("soil", 0))
-                if rng.random() < 0.3:
-                    put(a, x, y + 1, ix("soil", 1))
+                if rng.random() < 0.25:  # a small clod: a second dot beside it
+                    dx, dy = rng.choice(((1, 0), (0, 1), (1, 1)))
+                    put(a, x + dx, y + dy, ix("soil", 1))
     return a
 
 
