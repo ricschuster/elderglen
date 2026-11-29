@@ -44,6 +44,8 @@ Designed 2026-11-24: notes 108 to 113 (#1014 to #1018). **Built 2026-11-24 (hand
 
 Built 2026-11-25 (handoff 2026-11-25, headless): #1018 year two; sim trace (note 16); per-player guest settings, wardrobe, friendship and villager marriage; furniture, chests and machines in any house; cabin move and demolish with a lost and found box. Decided: Specialty Fish 4 of 4 and the Last Seat after all 26 (Stardew); note 114 odd requests (M5). **Later session:** sim bot only (river and lake pots, Cook's and Host's letters and tea), 20-run rerun.
 
+2026-11-29 (handoff 2026-11-29): #876 festival rulings built and all six in-place festivals passed by hand. **Parked build list** (not started): guest `worldfx` drift (quests, achievements, guide, wallet); guest letters beyond the Feast letter; a guest's villager spouse in the cabin (spouse room, children, divorce chest, other players at the wedding); M4 leftovers (guest animals, guest pile pickup, camp chest, villager lock); small fixes (pier gate tile, chest colour repaint, the pearl with one free slot). The spouse and M4 items stop on design gaps.
+
 ## Milestone order (ADR 0012)
 
 M3 (close out: the owner's play), M3b ring 1 systems, M4 multiplayer, M3c story and
