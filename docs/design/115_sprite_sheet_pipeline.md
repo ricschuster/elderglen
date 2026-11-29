@@ -1,0 +1,107 @@
+# 115 Sprite sheet pipeline
+
+Status: **draft** (2026-11-29). The owner chose image files seeded from the code art (note 99,
+2026-11-29). This note designs how that works: where the files live, how they are laid out
+and named, how today's code art becomes the first sheets, how the game loads them, and how
+the code painters retire. It changes no rule, number or map layout. Open questions are at
+the end; nothing is built.
+
+## What there is today (counted 2026-11-29)
+
+The running game paints about 1,000 pictures at start up (`makeArt` in `src/scenes/art.ts`
+and its companions, about 7,000 lines):
+
+| Family | Count | Size |
+| --- | --- | --- |
+| Item icons (`icon-*`: goods, seeds, fish, tools, artisan goods, minerals) | 634 | 16 by 16 |
+| Crop growth stages | 108 | 16 by 16 |
+| Furniture | 68 | 16 by 16 |
+| Forage | 39 | 16 by 16 |
+| Machines, lights, chests, farm decor, decor, sprinklers, tappers | about 70 | 16 by 16 |
+| Creatures | 16 | 16 by 16 |
+| Villagers and the player | 13 | 16 by 16, one frame each |
+| Trees, fruit trees, rocks, stumps, weeds | about 30 | 16 by 16 |
+| Farm animals and the horse | 9 | up to 26 by 16 |
+| The UI frame | 1 | 24 by 24 |
+
+Two kinds of art are not fixed pictures at all:
+
+- **The land** (`mapart.ts`, `art-terrain.ts`, `art-structures.ts`, `art-interiors.ts`). Each
+  map's tile layers are painted once into one big canvas by passes that look at a cell's
+  neighbours, the layers under it, the season and the kind of place. The map files keep twelve
+  placeholder tile ids (ADR 0014).
+- **Text labels** (name tags and such), drawn by the browser. They stay as they are.
+
+People do not yet match note 15: they are 16 by 16 with one frame, not 16 by 32 with four
+facings and a four frame walk.
+
+## Decisions proposed
+
+1. **Files.** The source of each picture is a PNG sheet under `art/` at the repo root,
+   one folder per family (`art/items/`, `art/crops/`, `art/people/`, `art/terrain/`, ...). A
+   sheet is a grid of fixed cells (16 by 16 for most families). Beside each sheet sits a
+   small JSON file naming its cells in order (`items-goods.png` and `items-goods.json`:
+   `["egg", "milk", "honey", ...]`). An editor's own working file (an `.aseprite` file, say)
+   may sit beside the PNG, but the PNG is what the game reads.
+2. **One sheet per kind, not one per picture.** About 30 sheets, so an artist sees a whole
+   kind side by side (all fish, all spring crops) and keeps them consistent. Cells are added
+   at the end; a name moves only with its JSON line.
+3. **Same texture keys.** The loader registers every named cell under the key the game uses
+   today (`icon-egg`, `crop-parsnip-3`, `villager-hattie`). No scene code changes when a
+   picture moves from code to a sheet.
+4. **Retire sheet by sheet, with a fallback.** At start up the loader reads the sheets first,
+   then runs the code painters only for keys no sheet gave. A family moves when its sheet is
+   committed; its painter is deleted once the sheet covers every key. The game never shows a
+   missing picture during the move.
+5. **Seeding.** A one-time export script (`scripts/art/export-sheets.mjs`) runs the game in a
+   headless browser, takes every painted canvas texture and writes the first sheets and their
+   name files. After that the sheets are the source and the script is not run again over them
+   (as with the map generators, ADR 0014).
+6. **Variants by recolour, not by copy**, where today's code already recolours: hair, skin and
+   clothes on people, dyed and tailored clothes, chest colours. The sheet holds one grey or
+   base version and a palette table maps it to each colour at load. Things that differ in
+   shape (quality stars aside) are drawn cells.
+7. **Seasons as their own sheets** for the land and trees (spring, summer, fall, winter), since
+   snow and fall colour change shapes as well as colours. Interiors and the mines have one.
+8. **The land from tile sheets.** Each ground type (grass, path, water, earth, wall, roof...)
+   gets an autotile sheet: a fixed set of cells for every edge and corner case. The map
+   painter keeps its passes and its twelve ids but picks cells from the sheets instead of
+   drawing pixels. See open question 2.
+9. **People on the note 15 body.** The people sheets follow note 15: 16 by 32, rows down,
+   right and up (left mirrored), four walk frames, in layers (body, clothes, hair, hat)
+   recoloured per person. Seeding gives only the current one-frame look, so people are the
+   one family that needs new drawing before its sheet is useful. See open question 3.
+10. **Checks.** A unit test reads every name file and fails on a duplicate name, a name the
+    game never asks for, or a sheet whose size does not match its cell count. A palette lint
+    warns on pure black and on colours far from the shared ramps (note 99). `npm run
+    wiki:images` reads the same sheets.
+11. **Editing loop.** Sheets are served by Vite, so saving a PNG and reloading the page shows
+    the change. A small debug view (Debug, Art) lists every key and whether it comes from a
+    sheet or a painter.
+12. **Licences.** `ASSET_LICENCES.md` gets one row per folder under `art/`. Work by a hired
+    artist is listed with its own licence before it is merged.
+
+## Order of work (when built)
+
+1. The loader with the fallback, and the checks, with no sheets yet (nothing changes on screen).
+2. The export script; commit the seeded sheets for the 16 by 16 families. The game looks the
+   same, now read from files. Delete those painters.
+3. The land: autotile sheet layout, seeded from the terrain painters, and the map painter
+   switched to it.
+4. People on the note 15 body (new drawing), then the animals.
+5. From here on, art improvement is editing sheets (note 99's style rules), family by family.
+
+## Open questions for the owner
+
+1. The editor. Recommended: Aseprite (paid, or free to build from source); LibreSprite is a
+   free fork with fewer features. Any editor that saves PNG works with this layout. Stardew:
+   drawn by its solo developer in a general image editor, from memory, not checked.
+2. The land. Recommended: autotile sheets picked by the existing map painter, keeping the
+   twelve ids and ADR 0014. Stardew: each map is tiles placed by hand from tile sheets (PNG
+   images) in a map editor such as Tiled (saved page Modding:Maps); for us that means redoing
+   every map in Tiled with real tilesets.
+3. People. Recommended: move to the note 15 body (16 by 32, four facings, walk frames) as part
+   of this work. Stardew: each villager's sheet is frames of exactly 16 by 32 with movement
+   frames, and portraits are 64 by 64 frames, one per emotion (saved page Modding:NPC data).
+4. Who draws. Recommended: Claude improves sheets family by family with the owner's review,
+   and a hired pixel artist is an option later for people and portraits.
