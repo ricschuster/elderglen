@@ -1,5 +1,8 @@
 # 67 Diggable earth and the start look
 
+Update 2026-11-29: note 116 redraws the field earth as saturated gold dirt (one ramp with the
+path), replacing the pale yellow look; the hoe rule here is unchanged.
+
 Status: settled and built 2026-11-07 (owner: pale earth, no tillable green grass on the farm, yards pale too, rocks and forage may stand on the field, and a yellower tint for fertile land). Standard has 887 tillable tiles, all of the walkable ground bar paths. Woodland has 404 (46 percent), keeping green forest and its three forage clearings. Earlier text: draft, revised the same day. File name kept from the first
 draft ("any grass"). The owner's playtest said "no tilled areas at start", and
 then, asked what the start should look like, "hoe works on any grass". After the

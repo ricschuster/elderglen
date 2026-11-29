@@ -66,8 +66,9 @@ Three passes, decided 2026-11-29 after the tree rounds (ADR 0018):
 
 ## Checks and export
 
-- `python3 tools/px.py check-all` lints every PNG under `objects/` and `stamps/` (zoomed
-  renders such as `tree-4x.png` and `objects/legacy/` skipped) and the .gpl against the
+- `python3 tools/px.py check-all` lints every PNG under `objects/`, `stamps/` and
+  `terrain/` (zoomed renders such as `tree-4x.png` and `objects/legacy/` skipped; terrain
+  has no outline, note 99, so its outline check is skipped) and the .gpl against the
   lock. Exit 1 on any palette fault; `--strict` also fails on outline violations, which are
   otherwise listed as counts (a hand pass may leave some on purpose).
 - `python3 tools/export_sheets.py` packs the objects into `build/objects.png` with headless
@@ -126,6 +127,47 @@ through `txt` and `png`.
    and prints value and saturation histograms. Never commit that picture. `--region x,y,w,h
    --zoom 8` crops both to the same box for a close look.
 7. Show: `python3 tools/px.py render objects/tree.png --zoom 4 --bg grass`.
+
+## Terrain
+
+Ground autotiles (note 116, dual grid and piece names from note 115) live in `terrain/`.
+Ground ramps: `turf` (grass ground, swatch on U2 to U5, zones and shadows by step
+shifts), `dirt` 2 plus `earth` (field earth grain), `dirt` 3 plus `grain` (path), `soil`
+(tilled) and `wet` (watered, the soil pieces recoloured step for step).
+
+- `px wrap <swatch.png> [--tile 16] [--out preview.png] [--zoom 4]`: seam contrast of the
+  swatch's own wrap edges and of the worst pairing of any 16 px window's right (bottom)
+  edge with any window's left (top) edge, each as a ratio to the interior neighbour
+  contrast (value difference). Over 1.5 is a seam (exit 1). Writes a 3 by 3 tiled preview
+  (default `<swatch>-wrap-4x.png`, skipped by `check-all` as a render).
+- `px compose <swatch.png> <masks.png> <out.png> [--stamps list] [--shade-out shade.png]`:
+  `masks.png` is a sheet of 16 by 16 mask cells with a note 115 name file beside it
+  (`masks.json`: `{ "cell": [16, 16], "names": ["full", "edge-top", ...] }`). **Mask
+  encoding:** index 0 is no ground; a pixel on step 0 of any ramp (draw it `U0`) is shade
+  mask only, the dirt under a grass lip (rule 5), not ground; any other opaque pixel (draw
+  it `U4`) is ground. Each cell takes the swatch pixels under its ground from a 16 by 16
+  swatch window picked by a stable hash of the cell's base name, each `-v2`, `-v3` one
+  window on, so variants differ. The name file is copied beside `out.png`; `--shade-out`
+  writes the step 0 pixels as the shade sheet (`terrain-grass-shade-spring`). Stamp list
+  lines are `px stamp` list lines led by the cell name, coordinates in that cell, stamps
+  clipped to the cell: `edge-top: tip.png 3 7 0` (grids and `step` lines work too).
+- `px dualgrid <map.txt> <out.png> --sheet <type>=<pieces.png> ... [--order
+  earth,path,tilled,wet,grass] [--zoom 4]`: a text map, one letter per cell (`#` lines are
+  comments), to a preview. Pieces sit on cell corners, half a tile up and left, one extra
+  row and column; the base (`earth`) `full` goes under every cell, then each type in
+  order, piece by which corners are that type, with the diagonal rule and `-v2`/`-v3`
+  variants by a stable hash per spot. A missing diagonal cell falls back to the plain
+  piece; a missing plain cell is skipped with a warning. `terrain/preview-map.txt` is the
+  test field.
+- **`terrain/dualgrid-rules.json`** holds the rules as data, for px and later the game's
+  painter: `corner_bits` (tl 8, tr 4, bl 2, br 1), `pieces` (corner mask to piece name),
+  `diagonal` (`min_run` 3; per mask the diagonal cell and the 45 degree `along` step; for
+  joins the `across` pair drawn when another type's diagonal join crosses the spot;
+  `guard`: corners that stay round beside a straight edge of 2), `variants` (suffixes and
+  the hash, spelled out), `base`, `order`, `letters` (map letter to ground types; `w` is
+  tilled and wet) and `recolour` (`wet`: soil to wet, step for step). The rules are
+  symmetric: both ground types meeting at a spot pick matching shapes, so the type drawn on
+  top never undoes the diagonal or the guard of the one below.
 
 Other commands: `new <png> w h` (empty canvas). Run tools from the repo root or
 `art-source/`; paths are ordinary file paths.
