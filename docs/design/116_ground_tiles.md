@@ -110,6 +110,9 @@ build order step 3).
 
 ## Built so far (step 4, 2026-11-29)
 
+Owner, 2026-11-29, after the hand pass: good for now, not fully happy; revisit after style
+target v8, when the pieces sit in the full scene.
+
 Masks, pieces and preview, by a sub-agent; sources and commands in `art-source/README.md`
 (Terrain). Defaults chosen in the build, not asked:
 
