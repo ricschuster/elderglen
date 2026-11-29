@@ -73,7 +73,8 @@ map layout; the twelve map tile ids stay (ADR 0014).
 - **Palette** (appended 2026-11-29, indices 94 to 108): `turf` (U, eight steps, the grass;
   the swatch uses U2 to U5 so zones and shadows have a step either side), `earth` (Y, two
   near tones for the field earth grain), `wet` (V, the soil hue darker, step for step, the
-  wet recolour). The older `grass` ramp stays for the objects that use it.
+  wet recolour), and `track` (J, three tones between dirt 2 and 3, the path, swatch round 2,
+  indices 109 to 111). The older `grass` ramp stays for the objects that use it.
 
 ## How the pieces are made (ADR 0018 passes)
 
