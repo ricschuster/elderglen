@@ -169,6 +169,88 @@ showed them three ways. The owner's verdict: some of the basics are the issue. N
 down the construction rules the screenshots show (description only, ADR 0002), rebuild a
 small original tile set from them, then version 8.
 
+### Style basics study (2026-11-29)
+
+Owner, 2026-11-29: for this study, tracing and sampling pixels from the screenshots is
+allowed, to understand how the art is built. Nothing sampled goes into game files or the
+committed palette: our ramps are built from the rules below. The screenshots and any side
+by side picture with them stay in the git ignored `docs/reference/stardew/screenshots/`.
+
+Method: the screenshots are an exact 4x zoom, so each was brought back to its 1x pixels
+and measured (tones per material in hue, saturation and value; how much neighbouring
+pixels differ; how big same colour groups are), then compared with version 7. The
+construction rules, with the numbers behind them:
+
+1. **One hue track for light and shade.** Every material bends toward yellow in its light
+   and away from yellow in its shade. Orange wood runs hue 38 (light) to 16 and then a
+   wine red at 348 (shade); red roof 22 to 348; grass and leaves 88 (light) to 158, a teal
+   (shade); bark 42 to 20; water 204 to 228. The swing is 30 to 70 degrees over a ramp.
+   Shadows are not a shared blue: warm things go red in shade, greens go teal.
+2. **Saturation stays high down to the darkest tone.** Middle and shade tones sit at
+   saturation 80 to 95, the darkest leaf tone too (value 11, saturation 90). Only the top
+   highlight drops (45 to 60). Weathered wood and stone are the exception (25 to 60). In
+   the screenshots 64 to 89 percent of pixels have saturation over 70; version 7 has 47.
+   This is most of the warmth the owner sees.
+3. **The outline is the darkest step of the material's own track.** House: wine red
+   (hue 348, value 35, saturation 90). Fence: dark red brown (value 24). Canopy: its
+   darkest leaf green (value 11), as the canopy edge itself, not an added line. Version 7's
+   ink is near black (value 7 to 18) and reads harsher.
+4. **Ground: dirt nearly flat, grass busy but low.** Dirt is one tone with a fine grain of
+   two or three near tones (value differs by 2 to 4) and a few separate pebbles; neighbouring
+   pixels differ by 0.016 in value, version 7's path by 0.146, nine times busier. Grass is
+   fine noise (72 percent single pixels, neighbours differ by 0.11, so not clean tufts) in
+   four main tones whose bulk is the low middle (value 52 to 64); the lightest grass
+   (value 78) is a tenth of the pixels. Version 7's grass sits one tone higher (63 and 77)
+   with an extra lime tone at 90.
+5. **Grass meets dirt with a fringe and a lip.** Blade tips hang 1 to 3 px over the dirt,
+   and the dirt along the grass is one tone darker for 1 to 2 px.
+6. **Cast shadows step the ground down its own ramp.** Under a tree the dirt goes red brown
+   and the grass goes teal: two tones down in the middle, one at a dithered rim.
+7. **Canopies are dense small leaves.** A leaf is about 4 by 3 px: a lit tip, a middle
+   row, a one pixel dark gap below. Tips are brightest at the top left of the canopy and
+   darken downward. Seven tones from value 11 to 100, saturation 85 to 93 throughout.
+8. **Round things are lit in a band.** Trunks and posts have a dark rim on both sides and a
+   highlight band just off centre, not a lit left side.
+9. **Buildings use more tones.** Seven to nine per material (wood, roof), saturated orange
+   wood and red roof, wine trim boards 2 to 3 px wide at corners and around windows.
+10. **The frame is warm.** Warm hues are 37 to 76 percent of the pixels even in the grassy
+    scenes (version 7: 31); the farm ground is a saturated gold.
+
+The owner's four named causes, checked against the numbers: outline colour (rule 3) and
+warm light (rules 1, 2 and 10) hold; rounded volume holds (rule 8); "drawn tufts" does not,
+the grass is noise, and the calm comes from the dirt being flat (rule 4).
+
+Test panels (`make_basics.py`, `basics-4x.png`), all original, built from the rules: five
+panels (path, fence, tree, house, crops), each the size and subject of a reference panel cut
+from the screenshots (owner, 2026-11-29: stitched parts as a 1:1 reference). The script
+writes the reference beside ours to `screenshots/basics-compare.png` when the git ignored
+`screenshots/ref/` holds the panels. Working panel against panel added these rules:
+
+<!-- markdownlint-disable MD029 -->
+
+11. **Canopy leaves tile the whole crown.** About 5 by 4 px pointed leaves, in four shapes, on
+    a staggered lattice with a pixel of jitter, painted top to bottom so each covers the dark
+    lower edge of the leaf above. No flat body shows. Lit leaves sit all over the crown; the
+    light only nudges the top tone (top left lightest). The value spread to aim for: about
+    55 percent of canopy pixels under value 42, 11 percent over 78. Rows without jitter read
+    as stripes; scattered leaves without a lattice merge into blotches. The silhouette is a
+    union of lobes with its darkest tone as the rim, and the trunk forks into the lower crown,
+    mostly hidden.
+12. **Roof shingles are rounded tongues in courses along the slope**, the body hatched in two
+    dark reds, the down slope tip lit 2 px deep, wine joints; the edge board is thick (about
+    6 px) with a 2 px lit band, and throws a shade on the wall beside it.
+13. **Tilled soil is the dirt's own hue, darker** (about value 60, saturation 84, not a dull
+    brown), with a fine grain and a scatter of dark dots on a loose 4 px grid, and a soft
+    two step edge into the dirt.
+14. **Crops are fans of pointed blades** with an outline in their darkest tone, a 1 px stem,
+    lit tips, one plant per tile. Each crop has its own ramp (the reference kale is teal),
+    following rule 1.
+
+<!-- markdownlint-enable MD029 -->
+
+Left for the target: the fence, path and wall already match closely; the tree is near (its
+leaves are a touch less distinct); windows want chunkier frames.
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and

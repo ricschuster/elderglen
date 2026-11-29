@@ -12,10 +12,10 @@ handoffs hold that. Full history to 2026-11-11 is in the archive.
 
 The owner picks the art up next, ahead of the M3b list. Note 115 (sprite sheet pipeline) is
 settled: joints, detail layer, sheet names, portraits pixel from pencil (note 15). Open, in
-order: the style target (note 99; v7 and a test strip shown 2026-11-29, **not locked**; the
-owner says "some of the basics are the issue": next, study how Stardew's art is built, in
-words only (ADR 0002), rebuild a small original tile set from those rules, then v8 and the
-lock; handoff 2026-11-29c), then the note 115 build order.
+order: the style target (note 99; v7 **not locked**; the basics study 2026-11-29 measured
+the screenshots at 1x and wrote rules 1 to 14; five original test panels (`make_basics.py`)
+sit 1:1 beside reference crops; next, another round on the tree leaves and window frames,
+then v8 and the lock; handoff 2026-11-29d), then the note 115 build order.
 
 ## NOW: finish M3b (agreed 2026-11-12)
 
