@@ -12,10 +12,12 @@ handoffs hold that. Full history to 2026-11-11 is in the archive.
 
 The owner picks the art up next, ahead of the M3b list. Note 115 (sprite sheet pipeline) is
 settled: joints, detail layer, sheet names, portraits pixel from pencil (note 15). Open, in
-order: the style target (note 99; v7 **not locked**; the basics study 2026-11-29 measured
-the screenshots at 1x and wrote rules 1 to 14; five original test panels (`make_basics.py`)
-sit 1:1 beside reference crops; next, another round on the tree leaves and window frames,
-then v8 and the lock; handoff 2026-11-29d), then the note 115 build order.
+order: the style target (note 99; v7 **not locked**; rules 1 to 14 from the basics study),
+then the note 115 build order. The workflow is settled (ADR 0018, `art-source/README.md`):
+indexed PNGs, append-only palette, the `px` tool, Aseprite built from source, three passes
+(structure, shape, optional leaf-level hand pass). Test objects: tree round 9 and the house
+front. Next: ground tiles as Tiled terrain sets (third art kind), then v8 from the rules
+and the lock (handoff 2026-11-29e).
 
 ## NOW: finish M3b (agreed 2026-11-12)
 
