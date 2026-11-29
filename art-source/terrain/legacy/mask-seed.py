@@ -5,7 +5,7 @@ items 2 and 3).
     python3 terrain/legacy/mask-seed.py      (from art-source/)
 
 Writes, in terrain/: <ground>-spring-mask.png plus its name file for grass, path, tilled,
-earth (full only, the base) and zone (the 15 plain shapes, tone zones), and
+earth (full only, the base), and
 <ground>-spring-stamps.list for grass, path and tilled; the stamps go in stamps/.
 
 Geometry (look A, note 115): a piece is 16 by 16 on a cell corner, each 8 by 8 quadrant
@@ -23,7 +23,6 @@ path:   the core with a ragged worn edge: about 1 in 6 edge pixels bitten off, 1
         added just outside.
 tilled: the core; the outer ring U6 (two steps up the soil ramp at compose), the next U5:
         rule 13's soft two step edge into the dirt.
-zone:   the core with a graded 4 px ordered dither along its inner edge (v7 rule 3).
 Edge variants: -v2 and -v3 of the four straight edges (another fringe or wear seed and
 other stamps); grass full-v2 to full-v4, path and earth full-v2 and -v3."""
 import json
@@ -193,24 +192,6 @@ def tilled_mask(name, seed):
     return crop(m), spots
 
 
-def zone_mask(name, _seed):
-    g = core(name)
-    if g.all():
-        return np.full((C, C), tok("U4"), np.uint8), []
-    dist_out, _ = nearest(~g)
-    yy, xx = np.mgrid[0:g.shape[0], 0:g.shape[1]]
-    # a 4 by 4 ordered dither, graded over 4 px: a quarter, then half, then three quarters
-    # of the pixels. Pieces sit at spot * 16 - 8, so the pattern lines up across the map.
-    bayer = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]])
-    level = bayer[yy % 4, xx % 4]
-    need = np.where(dist_out <= 1.01, 4, np.where(dist_out <= 2.01, 8,
-                    np.where(dist_out <= 4.01, 12, 16)))
-    keep = g & (level < need)
-    m = np.zeros(g.shape, np.uint8)
-    m[keep] = tok("U4")
-    return crop(m), []
-
-
 def write_sheet(stem, cells):
     names = list(cells)
     rows = -(-len(names) // 16)
@@ -263,7 +244,6 @@ def main():
           lambda n, x, y: "../stamps/" + ("crumb-a.png" if h01("c", n, x, y) < .6
                                          else "crumb-b.png") + f" {x} {y} 0")
     build("earth-spring", grass_mask, ["full", "full-v2", "full-v3"], None)
-    build("zone-spring", zone_mask, plain, None)
 
 
 if __name__ == "__main__":

@@ -891,11 +891,10 @@ def corner_mask(has, x, y, bits):
             (bits["bl"] if has(x - 1, y) else 0) | (bits["br"] if has(x, y) else 0))
 
 
-def choose_piece(has, x, y, rules, diagonals=True):
+def choose_piece(has, x, y, rules):
     """(piece names, plain name) for spot x,y, or None for the empty piece. names is the
     diagonal cell (or the across pair for a join) when the note 115 rule asks for it, else
-    (plain,); plain is the fallback when a diagonal cell is missing. diagonals=False gives
-    the 16 plain shapes only (tone zones)."""
+    (plain,); plain is the fallback when a diagonal cell is missing."""
     bits = rules["corner_bits"]
     mask_at = lambda sx, sy: corner_mask(has, sx, sy, bits)  # noqa: E731
     b = mask_at(x, y)
@@ -903,7 +902,7 @@ def choose_piece(has, x, y, rules, diagonals=True):
         return None
     plain = rules["pieces"][b]
     dg = rules["diagonal"]
-    d = dg["pieces"].get(b) if diagonals else None
+    d = dg["pieces"].get(b)
     if d is None:
         return (plain,), plain
 
@@ -985,47 +984,64 @@ def step_lut(spec):
     return lut
 
 
-def zone_noise(w, h, map_id, octaves):
-    """Smooth value noise at each cell centre, seeded by the map id: per octave a lattice
-    of hashed values every `size` tiles, smoothstep blended, weighted and summed."""
+def hash_grid(x, y, salt):
+    """variant_hash over integer arrays (the same numbers, element by element)."""
+    m = 0xFFFFFFFF
+    h = ((np.asarray(x, np.int64) * 374761393 + np.asarray(y, np.int64) * 668265263
+          + salt) & m).astype(np.uint64)
+    h = ((h ^ (h >> np.uint64(13))) * np.uint64(1274126177)) & np.uint64(m)
+    return h ^ (h >> np.uint64(16))
+
+
+def zone_noise(w, h, map_id, octaves, res=1):
+    """Smooth value noise over a w by h cell map, res samples per tile each way, sampled
+    at sample centres ((i + 0.5) / res tiles), seeded by the map id: per octave a lattice
+    of hashed values every `size` tiles (sizes under 1 allowed), smoothstep blended,
+    weighted and summed. res=1 gives one value per cell centre, res=16 one per pixel."""
     salt = string_salt(map_id)
-    out = np.zeros((h, w))
+    fy, fx = np.mgrid[0:h * res, 0:w * res]
+    out = np.zeros((h * res, w * res))
     for k, (size, weight) in enumerate(octaves):
-        def lattice(ix, iy):
-            return variant_hash(ix, iy, (salt + k * 977) & 0xFFFFFFFF) / 0xFFFFFFFF
-        for cy in range(h):
-            for cx in range(w):
-                fx, fy = (cx + 0.5) / size, (cy + 0.5) / size
-                ix, iy = int(np.floor(fx)), int(np.floor(fy))
-                tx, ty = fx - ix, fy - iy
-                tx, ty = tx * tx * (3 - 2 * tx), ty * ty * (3 - 2 * ty)
-                top = lattice(ix, iy) * (1 - tx) + lattice(ix + 1, iy) * tx
-                bot = lattice(ix, iy + 1) * (1 - tx) + lattice(ix + 1, iy + 1) * tx
-                out[cy, cx] += weight * (top * (1 - ty) + bot * ty)
+        s_ = (salt + k * 977) & 0xFFFFFFFF
+        ux, uy = (fx + 0.5) / res / size, (fy + 0.5) / res / size
+        ix, iy = np.floor(ux).astype(np.int64), np.floor(uy).astype(np.int64)
+        tx, ty = ux - ix, uy - iy
+        tx, ty = tx * tx * (3 - 2 * tx), ty * ty * (3 - 2 * ty)
+        lat = lambda a, b: hash_grid(a, b, s_) / 0xFFFFFFFF  # noqa: E731
+        top = lat(ix, iy) * (1 - tx) + lat(ix + 1, iy) * tx
+        bot = lat(ix, iy + 1) * (1 - tx) + lat(ix + 1, iy + 1) * tx
+        out += weight * (top * (1 - ty) + bot * ty)
     return out
 
 
-def zone_cells(rows, rules, map_id):
-    """{zone type: set of (cx, cy)}: grass cells whose noise is under the shade quantile
-    or over the sunlit one, the quantiles taken over the map's own grass cells."""
+BAYER4 = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]])
+
+
+def zone_masks(rows, rules, map_id):
+    """{zone type: bool array, one per map pixel}: per pixel noise against the shade
+    (below) or sunlit (above) quantile of the noise over the pixels of the map's own `on`
+    cells, so the shares hold. Near the threshold an ordered 4 by 4 dither (map pixel
+    coordinates) blends in over `dither` of the quantile range, the zone's soft edge."""
     z = rules.get("zones")
     if not z:
         return {}
     h, w = len(rows), len(rows[0])
-    on = [(cx, cy) for cy in range(h) for cx in range(w)
-          if z["on"] in rules["letters"].get(rows[cy][cx], [])]
-    if not on:
+    on = np.array([[z["on"] in rules["letters"].get(rows[cy][cx], []) for cx in range(w)]
+                   for cy in range(h)])
+    if not on.any():
         return {}
-    n = zone_noise(w, h, map_id, z["octaves"])
-    vals = np.array([n[cy, cx] for cx, cy in on])
+    on = np.kron(on, np.ones((CELL, CELL), bool))
+    n = zone_noise(w, h, map_id, z["octaves"], res=CELL)
+    yy, xx = np.mgrid[0:h * CELL, 0:w * CELL]
+    t = (BAYER4[yy % 4, xx % 4] + 0.5) / 16
+    vals = n[on]
+    band = z.get("dither", 0.0) / 2
     out = {}
-    for name, t in z["types"].items():
-        if "below" in t:
-            lim = np.quantile(vals, t["below"])
-            out[name] = {c for c, v in zip(on, vals) if v < lim}
-        else:
-            lim = np.quantile(vals, t["above"])
-            out[name] = {c for c, v in zip(on, vals) if v > lim}
+    for name, ty in z["types"].items():
+        q = ty["below"] if "below" in ty else ty["above"]
+        lo, hi = np.quantile(vals, [max(0, q - band), min(1, q + band)])
+        cut = lo + t * (hi - lo)
+        out[name] = n < cut if "below" in ty else n > lo + (1 - t) * (hi - lo)
     return out
 
 
@@ -1034,14 +1050,14 @@ def dualgrid(rows, sheets, rules, order, shades=None, map_id="map"):
     type in order, piece by corner mask, half a tile up and left (one extra row and
     column of spots). sheets: type to {name: cell array}. shades: type to {name: shade
     cell}; before a type with a shade sheet is drawn, the pixels under its shade cells go
-    one step down (rules lip.step_down, the grass lip). Zone types (rules zones) are cells
-    picked by noise, drawn with the plain 16 shapes as a recolour of what is beneath
-    through the `zone` mask sheet. Returns (image, warnings)."""
+    one step down (rules lip.step_down, the grass lip). Zone types (rules zones) are pixels
+    picked by noise (zone_masks), a recolour of what is beneath on the zone's ramp only.
+    Returns (image, warnings)."""
     h, w = len(rows), len(rows[0])
     letters = rules["letters"]
     base = rules["base"]
     zones = rules.get("zones", {})
-    zcells = zone_cells(rows, rules, map_id) if any(
+    zmasks = zone_masks(rows, rules, map_id) if any(
         g in zones.get("types", {}) for g in order) else {}
     shades = shades or {}
     down = step_lut(rules.get("lip", {}).get("step_down", {}))
@@ -1059,29 +1075,28 @@ def dualgrid(rows, sheets, rules, order, shades=None, map_id="map"):
 
     for ground in order:
         zone = zones.get("types", {}).get(ground)
-        if zone is not None:
-            cells = sheets.get("zone")
-            lut = step_lut({zone["ramp"]: {"shift": zone["shift"]}})
-            has = lambda cx, cy, s=zcells.get(ground, set()): (  # noqa: E731
-                (min(w - 1, max(0, cx)), min(h - 1, max(0, cy))) in s)
+        if zone is not None:  # a per pixel recolour of what is beneath, on its ramp only
+            if ground in zmasks:
+                lut = step_lut({zone["ramp"]: {"shift": zone["shift"]}})
+                img[zmasks[ground]] = lut[img[zmasks[ground]]]
+            continue
+        cells = sheets.get(ground)
+        lut = recolour_lut(rules.get("recolour", {}).get(ground))
+        if ground == base:
+            has = lambda cx, cy: True  # noqa: E731  (under every cell)
         else:
-            cells = sheets.get(ground)
-            lut = recolour_lut(rules.get("recolour", {}).get(ground))
-            if ground == base:
-                has = lambda cx, cy: True  # noqa: E731  (under every cell)
-            else:
-                def has(cx, cy, g=ground):
-                    cx, cy = min(w - 1, max(0, cx)), min(h - 1, max(0, cy))
-                    return g in letters.get(rows[cy][cx], [])
+            def has(cx, cy, g=ground):
+                cx, cy = min(w - 1, max(0, cx)), min(h - 1, max(0, cy))
+                return g in letters.get(rows[cy][cx], [])
         if not any(has(cx, cy) for cy in range(h) for cx in range(w)):
             continue
         if cells is None:
-            warn[f"no sheet for {'zone' if zone else ground}; skipped"] = 1
+            warn[f"no sheet for {ground}; skipped"] = 1
             continue
         placed = []
         for y in range(h + 1):
             for x in range(w + 1):
-                got = choose_piece(has, x, y, rules, diagonals=zone is None)
+                got = choose_piece(has, x, y, rules)
                 if got is None:
                     continue
                 names = [pick_variant(cells, n, x, y, ground, rules) for n in got[0]]
@@ -1098,7 +1113,7 @@ def dualgrid(rows, sheets, rules, order, shades=None, map_id="map"):
                 if name in shade:
                     put(shade[name], x, y, down, recolour=True)
         for name, x, y in placed:
-            put(cells[name], x, y, lut, recolour=zone is not None)
+            put(cells[name], x, y, lut)
     return img, [f"{k} ({n} spots)" for k, n in warn.items()]
 
 
@@ -1230,15 +1245,20 @@ def terrain_selftest(d):
     assert np.array_equal(n1, n2) and not np.array_equal(n1, zone_noise(20, 12, "town",
                                                                         [[8, 1.0]]))
     assert np.abs(np.diff(n1, axis=1)).max() < 0.2, "noise should be smooth"
+    assert np.allclose(zone_noise(20, 12, "farm", [[8, 1.0]], res=16)[8::16, 8::16], n1,
+                       atol=0.02), "per pixel noise matches the cell centre noise"
+    assert hash_grid(np.array([-3, 5]), np.array([7, -2]), 99).tolist() == [
+        variant_hash(-3, 7, 99), variant_hash(5, -2, 99)], "hash_grid is variant_hash"
     zmap = ["g" * 20] * 10 + ["p" * 20] * 2
-    zc = zone_cells(zmap, rules, "farm")
-    assert 45 <= len(zc["shade"]) <= 55 and 15 <= len(zc["sunlit"]) <= 25, \
-        (len(zc["shade"]), len(zc["sunlit"]))
-    assert all(cy < 10 for _, cy in zc["shade"] | zc["sunlit"]), "zones on grass only"
-    assert not zc["shade"] & zc["sunlit"]
-    # diagonals=False keeps the plain shape (zones have no diagonal cells)
-    d45 = lambda cx, cy: path45[min(5, max(0, cy))][min(5, max(0, cx))] == "p"  # noqa: E731
-    assert choose_piece(d45, 2, 2, rules, diagonals=False)[0] == ("join-tlbr",)
+    zm = zone_masks(zmap, rules, "farm")
+    gpx = zm["shade"][:160]
+    assert 0.22 <= gpx.mean() <= 0.28 and 0.07 <= zm["sunlit"][:160].mean() <= 0.13, \
+        (gpx.mean(), zm["sunlit"][:160].mean())
+    assert not (zm["shade"] & zm["sunlit"]).any()
+    cells = gpx.reshape(10, 16, 20, 16).mean(axis=(1, 3))
+    assert ((cells > 0.05) & (cells < 0.95)).sum() >= 8, "zone edges cut through cells"
+    assert 0.01 < zm["shade"][:160][(cells.repeat(16, 0).repeat(16, 1) > 0.3) & (
+        cells.repeat(16, 0).repeat(16, 1) < 0.7)].mean() < 0.99, "dithered edge"
     # dualgrid: the lip under a grass piece, then a zone recolour on turf pixels only
     ecell = np.full((16, 16), INDEX_OF[("dirt", 2)], np.uint8)
     gfull = np.full((16, 16), INDEX_OF[("turf", 3)], np.uint8)
@@ -1247,7 +1267,6 @@ def terrain_selftest(d):
     gcells["full"] = gfull
     shade = {n_: np.zeros((16, 16), np.uint8) for n_ in gcells}
     shade["edge-top"][8:10, :] = s0  # the two rows under a grass top half
-    zsheet = {n_: (flat[n_] > 0).astype(np.uint8) * g for n_ in flat}
     rows2 = ["ggg", "eee", "eee"]
     img, warns = dualgrid(rows2, {"earth": {"full": ecell}, "grass": gcells},
                           rules, ["earth", "grass"], {"grass": shade})
@@ -1256,10 +1275,10 @@ def terrain_selftest(d):
     assert img[4, 4] == INDEX_OF[("turf", 3)] and not warns, warns
     zr = dict(rules, zones=dict(rules["zones"], types={"shade": {"below": 0.9, "ramp":
                                 "turf", "shift": -1}}))
-    img2, _ = dualgrid(rows2, {"earth": {"full": ecell}, "grass": gcells, "zone": zsheet},
-                       zr, ["earth", "grass", "shade"], {"grass": shade}, "m")
-    zx, zy = sorted(zone_cells(rows2, zr, "m")["shade"])[0]
-    assert img2[zy * 16 + 4, zx * 16 + 4] == INDEX_OF[("turf", 2)], "shade steps grass down"
+    img2, _ = dualgrid(rows2, {"earth": {"full": ecell}, "grass": gcells}, zr,
+                       ["earth", "grass", "shade"], {"grass": shade}, "m")
+    zy, zx = np.argwhere(zone_masks(rows2, zr, "m")["shade"][:8])[0]
+    assert img2[zy, zx] == INDEX_OF[("turf", 2)], "shade steps grass down"
     assert img2[40, 40] == INDEX_OF[("dirt", 2)], "a zone leaves other ramps alone"
     return ("wrap, compose (masks, shade, stamps, variants, step shifts) and dualgrid "
             "(corner and diagonal rules, lip, tone zones)")
@@ -1369,7 +1388,7 @@ def main():
     s.add_argument("map")
     s.add_argument("out")
     s.add_argument("--sheet", action="append", help="type=pieces.png (repeatable), e.g. "
-                   "path=terrain/path-spring.png; zone=<mask sheet> for the tone zones")
+                   "path=terrain/path-spring.png")
     s.add_argument("--shade", action="append", help="type=shade.png (repeatable): the lip "
                    "drawn one step down before that type, e.g. grass=terrain/"
                    "terrain-grass-shade-spring.png")

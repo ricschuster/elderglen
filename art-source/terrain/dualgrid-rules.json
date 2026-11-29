@@ -127,12 +127,15 @@
     }
   },
   "zones": {
-    "about": "Grass tone zones (note 116). Smooth value noise at each cell centre, seeded by the map id (string hash as in variants): per octave [size in tiles, weight] a lattice of hashed values (the variants hash, salt + 977 * octave) smoothstep blended, then summed. Over the map's own cells with the `on` type, cells under the `below` quantile are shade and over the `above` quantile sunlit. Each zone type is drawn after grass with the zone mask sheet's 15 plain shapes (no diagonals) as a recolour of what is beneath: its ramp moved by shift (only that ramp changes, so zones show on grass alone).",
+    "about": "Grass tone zones (note 116), per pixel. Smooth value noise at each pixel centre in tile units ((px + 0.5) / 16), seeded by the map id (string hash as in variants): per octave [size in tiles, weight] a lattice of hashed values (the variants hash, salt + 977 * octave) smoothstep blended, then summed; the small octaves notch the edges so patches read organic, not tile shaped. Over the pixels of the map's own cells with the `on` type, pixels under the `below` quantile are shade and over the `above` quantile sunlit. Near the threshold, over `dither` of the quantile range centred on it, a 4 by 4 ordered dither (Bayer, by map pixel) blends the zone in: the soft edge. A zone is a recolour of what is beneath, its ramp moved by shift (only that ramp changes, so zones show on grass alone).",
     "on": "grass",
     "octaves": [
       [8, 1.0],
-      [4, 0.35]
+      [4, 0.35],
+      [1, 0.1],
+      [0.5, 0.05]
     ],
+    "dither": 0.06,
     "types": {
       "shade": {
         "below": 0.25,

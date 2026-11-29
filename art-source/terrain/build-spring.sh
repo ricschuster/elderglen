@@ -14,4 +14,4 @@ px compose $T/earth-spring-swatch.png $T/earth-spring-mask.png $T/earth-spring.p
 px dualgrid $T/preview-map.txt $T/preview-4x.png --sheet earth=$T/earth-spring.png \
   --sheet path=$T/path-spring.png --sheet tilled=$T/tilled-spring.png \
   --sheet wet=$T/tilled-spring.png --sheet grass=$T/grass-spring.png \
-  --sheet zone=$T/zone-spring-mask.png --shade grass=$T/grass-shade-spring.png
+  --shade grass=$T/grass-shade-spring.png
