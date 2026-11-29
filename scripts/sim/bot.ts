@@ -1853,6 +1853,8 @@ class Bot {
       (s) => s.map === mapId,
     );
     for (const site of sites) {
+      // Nothing to place: skip the shore search, which walks every shore tile.
+      if (g.inventory.count(POT_ITEM) < 1) break;
       const standing = [...g.pots.each(mapId)].filter(
         (p) => map.waterKindAt(p.x, p.y) === site.water,
       ).length;
