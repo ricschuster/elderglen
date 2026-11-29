@@ -69,6 +69,48 @@ ramp, a tinted outline, then a hand pass on the face (eyes, mouth, blush). Shrin
 cutting the colours alone gives mud (`auto-steps-only.png`); the material ramps and the
 hand-drawn face are what make it read. The owner chose this way after looking.
 
+## Style target (2026-11-29, in progress)
+
+A scripted mock-up sets the look before any sheet is drawn: a farm start of 20 by 12
+tiles with a cottage corner, bin, plaza and a 45 degree path, tilled soil with crops at
+four stages, fence, tree, rocks, bush, pond with dock and reeds, small props, and one
+villager on the note 15 body (`art-source/style-target/make_target.py`, output
+`target-v2-3x.png`, `target-closeups.png`, `palette-draft.png`). Decided so far (owner):
+
+- **Outline: dark all round** (Stardew, from memory). The darkest tone of the thing's own
+  ramp on every edge. A softer outline, one tone lighter on the lit top and left, was
+  shown beside it and read less well on busy grass.
+- **Richer, Stardew level of detail.** Dense grass tufts, sunlit patches, clover and
+  flower groups; stones and creeping grass on paths; clods and watered tiles in soil;
+  small props (weeds, twigs, stumps, mushrooms, reeds, pots, a barrel, ivy, moss).
+  Version 1 was calmer and was judged too plain.
+- **Palette: shared core, a land palette per ring, an accent set.** The core (skin, hair,
+  cloth, and accent ramps such as pink, gold and red) is the same everywhere, so a person
+  looks the same in every ring. The land ramps (grass, leaf, soil, path, wood, stone, roof,
+  water, plaster and so on) are a set per ring or region: ring 1 gentle green and the
+  mines, ring 2 an elven valley and wild lands, ring 3 grim dark lands and a white stone
+  city. Items, fish, gems and effects may also use an accent set. Every ramp has five tones,
+  shifted cool in shade and warm in light. A sheet checker enforces the palettes per sheet
+  family (note 115). The ring 1 draft is 15 ramps of five plus three inks; the target
+  uses 77 colours and none outside the palette.
+
+After version 2 the owner showed a Stardew farm screenshot (1920 by 1080, 4x zoom) and said
+it still looked much better. Looking at it, density was not the gap; these were, and
+version 3 applies them (observed look only, nothing copied):
+
+1. **Ink outline.** A near black outline tinted per family (warm, cool, green), on the
+   outer edge and on inner part lines: each plank, shingle, rail, frame and shutter.
+2. **Wider ramps.** Highlights near cream and yellow, shadows deep; not a narrow middle.
+3. **Chunky shapes.** Fence posts about 6 px wide with rounded caps and thick rails;
+   props a little larger than their tile.
+4. **Depth on buildings.** A 3/4 roof with a hip side and ridge, a deep eave shadow,
+   recessed windows with frames, sills and shutters, a plank deck with steps.
+5. **Calm ground, busy objects.** Ground texture is sparse; richness sits in objects and
+   tall grass clumps (no outline, dark at the root, light at the tips).
+6. **Strong cast shadows**, two tones down in the middle, one at the rim.
+
+The target is judged at 4x, the zoom of that screenshot.
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and
