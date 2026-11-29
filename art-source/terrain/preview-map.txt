@@ -2,28 +2,29 @@
 # dualgrid-rules.json: g grass, p path, e field earth, t tilled soil, w watered tilled soil.
 # Straight runs (top and left), a plaza with a hole, a 45 degree path each way, a lone path
 # cell, a lone earth cell, a tilled bed with a watered patch on field earth, and open grass
-# (right and bottom) for the tone zones.
+# (right and bottom) for the tone zones. Two parallel 45 degree paths each way leave a one tile diagonal strip of grass
+# between them (rules diagonal.strip).
 gggggggggggggggggggggggggggggggg
 gggpppppppppppppggggpggggggggggg
-gggpgggggggggggpgggggggggggggggg
-gggpggpppppgggggpggggggggggggggg
-gggpggpppppggggggpgggggggggggggg
-gggpggppgppgggggggpggggggggggggg
-gggpggpppppggggggggpgggggggggggg
-gggpggpppppgggggggggpggggggggggg
-gggpgggegggggggggggggpgggggggggg
-gggpggggggggggggggggggpggggggggg
-gggeeeeeeeeeeeeggggggggpgggggggg
+gggpgggggggggggpgpgggggggggggggg
+gggpggpppppgggggpgpggggggggggggg
+gggpggpppppggggggpgpgggggggggggg
+gggpggppgppgggggggpgpggggggggggg
+gggpggpppppggggggggpgpgggggggggg
+gggpggpppppgggggggggpgpggggggggg
+gggpgggegggggggggggggpgpgggggggg
+gggpggggggggggggggggggpgpggggggg
+gggeeeeeeeeeeeeggggggggpgpgggggg
 gggeetttttttteegggggggggpggggggg
 gggeettwwwttteeggggggggggpgggggg
 gggeettwwwttttegggggggggggpggggg
 gggeetttttttteeggggggggggggpgggg
 gggeeeeeeeeeeeegggggggggggggpggg
-ggggggggggggggpggggggggggggggggg
-gggggggggggggpgggggggggggggggggg
-ggggggggggggpggggggggggggggggggg
-gggggggggggpgggggggggggggggggggg
-ggggggggggpggggggggggggggggggggg
+ggggggggggggggpgpggggggggggggggg
+gggggggggggggpgpgggggggggggggggg
+ggggggggggggpgpggggggggggggggggg
+gggggggggggpgpgggggggggggggggggg
+ggggggggggpgpggggggggggggggggggg
 gggggggggpgggggggggggggggggggggg
 ggggggggpggggggggggggggggggggggg
 gggggggpgggggggggggggggggggggggg

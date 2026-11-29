@@ -974,6 +974,32 @@ def choose_piece(has, x, y, rules):
     return (d["name"],), plain
 
 
+STRIP_CELLS = {"corner-tl": ((-1, -1),), "corner-tr": ((0, -1),), "corner-bl": ((-1, 0),),
+               "corner-br": ((0, 0),), "join-tlbr": ((-1, -1), (0, 0)),
+               "join-trbl": ((0, -1), (-1, 0))}
+
+
+def strip_names(names, has, x, y, ground, rules):
+    """Rules diagonal.strip: a diagonal outer corner or join whose own cells of this
+    ground are all strip cells (one cell wide along a 45 degree line: no cell of the
+    ground beside it, one diagonally) takes the strip cell (name + suffix), cut wider,
+    so a one tile diagonal strip of grass is not a thin sliver."""
+    st = rules["diagonal"].get("strip", {})
+    if ground not in st.get("offset", {}):
+        return names
+
+    def strip(cx, cy):
+        return (not any(has(cx + ax, cy + ay) for ax, ay in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                and any(has(cx + ax, cy + ay) for ax in (1, -1) for ay in (1, -1)))
+    out = []
+    for n in names:
+        cs = STRIP_CELLS.get(n[len("diag-"):]) if n.startswith("diag-") else None
+        if cs and all(strip(x + dx, y + dy) for dx, dy in cs):
+            n += st["suffix"]
+        out.append(n)
+    return tuple(out)
+
+
 def variant_hash(x, y, salt):
     m = 0xFFFFFFFF
     h = (x * 374761393 + y * 668265263 + salt) & m
@@ -1149,7 +1175,11 @@ def dualgrid(rows, sheets, rules, order, shades=None, map_id="map"):
                 got = choose_piece(has, x, y, rules)
                 if got is None:
                     continue
-                names = [pick_variant(cells, n, x, y, ground, rules) for n in got[0]]
+                suf = rules["diagonal"].get("strip", {}).get("suffix")
+                names = [pick_variant(cells, n, x, y, ground, rules) or (
+                         suf and n.endswith(suf) and
+                         pick_variant(cells, n[:-len(suf)], x, y, ground, rules)) or None
+                         for n in strip_names(got[0], has, x, y, ground, rules)]
                 if None in names and got[0] != (got[1],):
                     names = [pick_variant(cells, got[1], x, y, ground, rules)]
                 if None in names:
@@ -1304,6 +1334,30 @@ def terrain_selftest(d):
                 assert first[1] - first[0] == 16 + 2 * o, (k_, o, first)
     off = rules["diagonal"]["offset"]
     assert off["grass"] == -off["path"] == -off["tilled"], "grass gives what the others take"
+    # strip cells: a one tile diagonal strip of grass between paths is cut at the strip
+    # offset (wider), a single 45 degree path through grass keeps its width; both ways
+    so = rules["diagonal"]["strip"]["offset"]["grass"]
+    suf = rules["diagonal"]["strip"]["suffix"]
+    gcs = dict(sq, **{dd["name"]: diagonal_shape(dd["name"], off["grass"], uu, vv)
+                      for dd in rules["diagonal"]["pieces"].values()})
+    gcs.update({n_ + suf: diagonal_shape(n_, so, uu, vv) for n_ in gcs
+                if n_.startswith("diag-corner-") or n_.startswith("diag-join-")})
+    gcs = {k_: v_.astype(np.uint8) * INDEX_OF[("turf", 4)] for k_, v_ in gcs.items()}
+    for flip in (False, True):
+        for k_, (strip_, want_) in {"strip": (True, 16 + 2 * so),
+                                    "path": (False, 16 - 2 * off["grass"])}.items():
+            def gc(x, y):
+                d_ = (nn - 1 - x if flip else x) - y
+                return d_ == 0 if strip_ else d_ != 0
+            m_ = ["".join("g" if gc(x, y) else ("p" if strip_ and abs(
+                (nn - 1 - x if flip else x) - y) == 1 else "g" if strip_ else "p")
+                for x in range(nn)) for y in range(nn)]
+            im_, _ = dualgrid(m_, {"earth": {"full": np.ones((16, 16), np.uint8)},
+                                   "grass": gcs}, rules, ["earth", "grass"])
+            sub = im_[56:-56, 40:-40] == INDEX_OF[("turf", 4)]
+            for r_ in range(sub.shape[0]):
+                runs = np.flatnonzero(np.diff(sub[r_].astype(int)))
+                assert want_ in np.diff(runs).tolist(), (k_, flip, r_, runs, want_)
     # a full render with flat pieces: base under everything, path cells in path colour
     pcol, ecol = INDEX_OF[("dirt", 3)], INDEX_OF[("earth", 0)]
     flat = {n: np.full((16, 16), pcol, np.uint8) for n in rules["pieces"].values()}

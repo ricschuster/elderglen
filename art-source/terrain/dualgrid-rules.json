@@ -32,6 +32,13 @@
       "path": 3,
       "tilled": 3
     },
+    "strip": {
+      "about": "A one tile diagonal strip of a ground (a cell of it with none beside it, one diagonally) is a sliver at the ground's own offset (grass -3: 10 px along a row, 7 across). Where a diagonal outer corner, or a join drawn on its own run, has only strip cells of that ground at its corners, a ground listed here draws the cell name plus suffix instead, cut at this offset (falling back to the plain diagonal cell if the sheet lacks it). Grass -1: the strip is 14 px along a row, about 10 across, and the path beside it gives up 2 px on that side only; a single 45 degree path keeps its width, since its grass cells are not strips.",
+      "suffix": "-strip",
+      "offset": {
+        "grass": -1
+      }
+    },
     "pieces": {
       "1": {
         "name": "diag-corner-br",

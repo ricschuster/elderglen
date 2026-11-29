@@ -89,3 +89,14 @@ diag-join-tlbr-v2: ../stamps/tip-a.png 0 9 -1
 diag-join-tlbr-v2: ../stamps/tip-a.png 5 12 0
 diag-join-tlbr-v2: ../stamps/tip-a.png 7 13 0
 diag-join-tlbr-v2: ../stamps/tip-a.png 9 15 0
+diag-corner-br-strip: ../stamps/tip-a.png 12 10 -1
+diag-corner-bl-strip: ../stamps/tip-a.png 4 7 0
+diag-corner-bl-strip: ../stamps/tip-a.png 5 11 0
+diag-corner-tr-strip: ../stamps/tip-a.png 11 3 0
+diag-corner-tl-strip: ../stamps/tip-a.png 3 5 0
+diag-join-trbl-strip: ../stamps/tip-a.png 0 5 0
+diag-join-trbl-strip: ../stamps/tip-a.png 3 1 0
+diag-join-trbl-strip: ../stamps/tip-a.png 10 14 0
+diag-join-tlbr-strip: ../stamps/tip-a.png 15 6 0
+diag-join-tlbr-strip: ../stamps/tip-a.png 1 10 0
+diag-join-tlbr-strip: ../stamps/tip-a.png 2 14 -1

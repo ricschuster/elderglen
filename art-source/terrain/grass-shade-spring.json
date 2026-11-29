@@ -1,5 +1,8 @@
 {
-  "cell": [16, 16],
+  "cell": [
+    16,
+    16
+  ],
   "names": [
     "corner-br",
     "corner-bl",
@@ -50,6 +53,12 @@
     "full-v5",
     "full-v6",
     "full-v7",
-    "full-v8"
+    "full-v8",
+    "diag-corner-br-strip",
+    "diag-corner-bl-strip",
+    "diag-corner-tr-strip",
+    "diag-corner-tl-strip",
+    "diag-join-trbl-strip",
+    "diag-join-tlbr-strip"
   ]
 }
