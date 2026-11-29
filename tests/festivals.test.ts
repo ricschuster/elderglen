@@ -301,7 +301,7 @@ describe("2026-11-11 festival data (notes 14, 80 and 82)", () => {
 
 describe("festival areas are shut before opening (note 82, decision 12)", () => {
   const frost = dayOf("winter", 8);
-  it("shuts the festival zone, not the rest of the map, until it opens", () => {
+  it("shuts the festival zone of a map until it opens", () => {
     expect(festivalAreaShut(frost, 11 * 60, "forest", 46, 22)).toBe(true);
     expect(festivalAreaShut(frost, 12 * 60, "forest", 46, 22)).toBe(false);
     expect(festivalAreaShut(frost, 11 * 60, "forest", 90, 50)).toBe(false);
@@ -339,6 +339,30 @@ describe("stepping into a shut festival place (note 82 decision 12)", () => {
     expect(festivalStepShut(frost, 11 * 60, undefined, lake)).toBe(true);
   });
 
+  it("shuts the Forest and the delta as roads on their festival days", () => {
+    const farm = { map: "farm", x: 5, y: 5 };
+    expect(
+      festivalStepShut(frost, 11 * 60, farm, { map: "forest", x: 90, y: 50 }),
+    ).toBe(true);
+    expect(
+      festivalStepShut(frost, 12 * 60, farm, { map: "forest", x: 90, y: 50 }),
+    ).toBe(false);
+    expect(
+      festivalStepShut(dayOf("summer", 24), 16 * 60, farm, {
+        map: "delta",
+        x: 5,
+        y: 5,
+      }),
+    ).toBe(true);
+    expect(
+      festivalStepShut(frost + 1, 8 * 60, farm, {
+        map: "forest",
+        x: 90,
+        y: 50,
+      }),
+    ).toBe(false);
+  });
+
   it("never blocks a player already inside, or one heading outside", () => {
     const inside = { map: "forest", x: 47, y: 22 };
     expect(festivalStepShut(frost, 11 * 60, inside, lake)).toBe(false);
@@ -361,22 +385,23 @@ describe("stepping into a shut festival place (note 82 decision 12)", () => {
       ).toBe(false);
   });
 
-  it("shuts the place of every day festival and no other tile", () => {
+  it("shuts the whole map of every day festival to someone coming from another map", () => {
     for (const f of FESTIVALS.filter((x) => !x.evening)) {
       const day = dayOf(f.season, f.day);
       const { map, zone } = f.place;
+      const away = { map: "farm", x: 5, y: 5 };
       expect(
-        festivalStepShut(day, f.opens - 1, out, { map, x: zone.x, y: zone.y }),
+        festivalStepShut(day, f.opens - 1, away, { map, x: zone.x, y: zone.y }),
       ).toBe(true);
       expect(
-        festivalStepShut(day, f.opens, out, { map, x: zone.x, y: zone.y }),
+        festivalStepShut(day, f.opens, away, { map, x: zone.x, y: zone.y }),
       ).toBe(false);
+      const beyond = { map, x: zone.x + zone.w, y: zone.y };
+      // Another map: the whole map is shut. The same map: only the zone.
+      expect(festivalStepShut(day, f.opens - 1, away, beyond)).toBe(true);
+      expect(festivalStepShut(day, f.opens, away, beyond)).toBe(false);
       expect(
-        festivalStepShut(day, f.opens - 1, out, {
-          map,
-          x: zone.x + zone.w,
-          y: zone.y,
-        }),
+        festivalStepShut(day, f.opens - 1, { map, x: 0, y: 0 }, beyond),
       ).toBe(false);
     }
   });

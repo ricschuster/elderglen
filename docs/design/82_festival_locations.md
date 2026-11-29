@@ -763,3 +763,5 @@ lasts from the join to the end of the march: about 45 game minutes for the 14:00
 14:30 join, 30 to 60 seconds of play. A hat is any hat. Tests: `tests/parade.test.ts`. Not looked at in a browser.
 
 Settled 2026-11-20: the reveal shows the giver walking over and a present float (placeholder). After a successful gift the giver walks from their seat to the nearest free tile next to the recipient, pauses 1.5 s and walks back, while the present icon floats up over the recipient; the message and rewards are unchanged. Scene code: `src/scenes/farm-feast-reveal.ts`; pure plan: `src/core/feastreveal.ts`.
+
+**Built 2026-11-29 (decision 12):** `festivalMapShut` in `festivals.ts`; `festivalStepShut` now shuts the whole festival map to anyone coming in from another map before opening (the Forest and the delta included), and keeps the zone rule for steps within the map. `FarmScene.exitShutForFestival` already calls it, so the shut line shows and the player stays put. Tests in `tests/festivals.test.ts`.
