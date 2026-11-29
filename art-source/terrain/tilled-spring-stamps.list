@@ -46,3 +46,16 @@ edge-left-v2: ../stamps/crumb-a.png 10 12 0
 edge-right-v2: ../stamps/crumb-a.png 5 11 0
 edge-top-v3: ../stamps/crumb-a.png 1 10 0
 edge-left-v3: ../stamps/crumb-a.png 9 15 0
+diag-corner-br-v2: ../stamps/crumb-a.png 15 3 0
+diag-corner-bl-v2: ../stamps/crumb-a.png 0 1 0
+diag-corner-bl-v2: ../stamps/crumb-a.png 1 3 0
+diag-corner-bl-v2: ../stamps/crumb-a.png 3 6 0
+diag-corner-tr-v2: ../stamps/crumb-a.png 5 3 0
+diag-corner-tr-v2: ../stamps/crumb-a.png 6 4 0
+diag-corner-tl-v2: ../stamps/crumb-a.png 10 2 0
+diag-corner-tl-v2: ../stamps/crumb-a.png 5 8 0
+diag-inner-br-v2: ../stamps/crumb-a.png 15 15 0
+diag-join-trbl-v2: ../stamps/crumb-a.png 1 0 0
+diag-join-trbl-v2: ../stamps/crumb-a.png 0 2 0
+diag-join-trbl-v2: ../stamps/crumb-b.png 14 14 0
+diag-join-trbl-v2: ../stamps/crumb-b.png 13 15 0

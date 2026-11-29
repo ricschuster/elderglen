@@ -38,3 +38,7 @@ edge-bottom-v3: ../stamps/pebble-b.png 6 8 0
 edge-left-v3: ../stamps/pebble-a.png 7 2 0
 edge-right-v3: ../stamps/pebble-b.png 8 8 0
 edge-right-v3: ../stamps/pebble-b.png 8 13 0
+diag-corner-bl-v2: ../stamps/pebble-a.png 9 14 0
+diag-inner-tl-v2: ../stamps/pebble-a.png 2 3 0
+diag-inner-tl-v2: ../stamps/pebble-a.png 1 4 0
+diag-join-tlbr-v2: ../stamps/pebble-a.png 15 4 0

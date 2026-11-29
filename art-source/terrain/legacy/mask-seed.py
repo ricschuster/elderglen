@@ -110,26 +110,40 @@ def grass_mask(name, seed, ground="grass"):
     # it grows straight out, up or down where it can (blades stand upright, so a
     # diagonal edge gets vertical tips too), else sideways
     tip = np.zeros_like(g)
+    lit = np.zeros_like(g)  # staircase tip pixels past the notch: one step lighter (U5)
     ends = []
     for (y, x), dirs in out4.items():
-        if any(r.get((y + dy, x + dx), -1) > r[(y, x)]
-               for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx):
-            continue
         vert = [d for d in dirs if d[1] == 0]
+        side = [d for d in dirs if d[0] == 0]
+        step45 = bool(vert and side)  # a pixel of a 45 degree staircase (or a corner)
+        if step45:
+            # shape pass: on a staircase the tips that grew from one in three local
+            # maxima, 1 or 2 px past the notch, read sparse and comb like; here a pixel
+            # over 0.25 that beats its two staircase neighbours grows 3 or 4 px, the part
+            # past the notch one step lighter so it reads as a blade, not a jag
+            if r[(y, x)] < 0.25 or any(r.get((y + dy, x + dx), -1) > r[(y, x)]
+                                       for dy, dx in ((-1, -1), (-1, 1), (1, -1), (1, 1))):
+                continue
+        elif any(r.get((y + dy, x + dx), -1) > r[(y, x)]
+                 for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dy or dx):
+            continue
         pick = vert or dirs
         dy, dx = pick[int(h01("dir", seed, int(y), int(x)) * len(pick))]
         length = tip_length(0.3 + 0.7 * h01("len", seed, int(y), int(x)))
-        if vert and len(dirs) > len(vert):  # on a 45 degree step the first pixel only
-            length += 1                     # fills the notch, so the tip grows one more
-        k = 0
+        if step45:  # the first pixel only fills the notch and the second just clears
+            length = 3 + (h01("len", seed, int(y), int(x)) > 0.6)  # the step: 3 or 4
+        k, ty, tx = 0, y, x
         for k in range(1, length + 1):
-            ty, tx = y + dy * k, x + dx * k
-            if not (0 <= ty < n and 0 <= tx < n) or g[ty, tx]:
+            ny_, nx_ = ty + dy, tx + dx
+            if not (0 <= ny_ < n and 0 <= nx_ < n) or g[ny_, nx_]:
                 k -= 1
                 break
+            ty, tx = ny_, nx_
             tip[ty, tx] = True
+            if step45 and k >= 2:
+                lit[ty, tx] = True
         if k >= 2:
-            ends.append((x + dx * k - 8, y + dy * k - 8))
+            ends.append((tx - 8, ty - 8))
     beside = np.zeros_like(tip)
     for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
         beside |= np.roll(np.roll(tip, dy, 0), dx, 1)
@@ -137,6 +151,7 @@ def grass_mask(name, seed, ground="grass"):
     m = np.zeros(g.shape, np.uint8)
     m[lip] = tok("U0")
     m[g | tip] = tok("U4")
+    m[lit] = tok("U5")
     # some tip ends take a lit stamp (compose stamps clip to the cell)
     ends = [(x, y) for x, y in ends if 0 <= x < C and 0 <= y < C
             and h01("lit", seed, x, y) < 0.55]
@@ -225,7 +240,8 @@ def main():
     stamp("crumb-a.png", ["S1"])
     stamp("crumb-b.png", ["S2 S0"])
     plain = list(RULES["pieces"].values())
-    shaped = plain + DIAG + [e + v for v in ("-v2", "-v3") for e in EDGES]
+    shaped = plain + DIAG + [e + v for v in ("-v2", "-v3") for e in EDGES] + [
+        d + "-v2" for d in DIAG]
     build("grass-spring", grass_mask, shaped + [f"full-v{k}" for k in range(2, 9)],
           lambda n, x, y: f"../stamps/tip-a.png {x} {y} {0 if h01('s', n, x, y) < .6 else -1}")
     build("path-spring", path_mask, shaped + ["full-v2", "full-v3", "full-v4"],
