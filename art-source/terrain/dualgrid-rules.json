@@ -26,6 +26,12 @@
   "diagonal": {
     "about": "A diagonal-capable piece uses its diagonal cell when the same corner mask repeats in a run of min_run or more spots along its 45 degree line (counted both ways, the spot itself included), unless the guard holds. A join whose run lies on the crossing line instead (another ground type's diagonal join through this spot) draws the across pair, the two diagonal outer corners that are the exact complement of that band. Guard: a corner (outer, or inner, which is the other ground type's outer corner, so both types at a spot agree) with a straight edge piece on an axis neighbour spot whose next spot the same way is the same straight piece stays round (a plaza corner). Masks equal exactly when their complements do, so every rule gives the same answer for both ground types meeting at a spot. Fallback: a missing diagonal cell uses the plain piece.",
     "min_run": 3,
+    "offset": {
+      "about": "Diagonal cell geometry per ground type (px diagonal_shape, used when the masks are made; the painter only draws the pieces). Outer corners grow by offset pixel diagonals, inner corners and joins are the complement of the other side with the opposite offset. Grass is drawn over path and tilled soil, so it gives up 3 diagonals and they take 3: a 45 degree path is 22 px wide along a row, about 15.6 px across, close to a straight path's 16, where offset 0 gave 11.3 (the area of the stepped cells).",
+      "grass": -3,
+      "path": 3,
+      "tilled": 3
+    },
     "pieces": {
       "1": {
         "name": "diag-corner-br",

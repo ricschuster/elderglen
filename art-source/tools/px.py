@@ -898,6 +898,38 @@ def load_rules(path=RULES):
     return r
 
 
+def diagonal_shape(name, offset, u, v):
+    """Ground of a diagonal cell (`diag-...`) at pixel indices u (x), v (y) of its 16 by 16
+    piece, cut at 45 degrees through pixel centres (d = v - u, s = u + v). An outer
+    corner with offset 0 is a right triangle with 8 px legs (corner-bl d >= 8, corner-tl
+    s <= 7) or 7 px legs (corner-tr d <= -9, corner-br s >= 24): a 45 degree band is an
+    even 16 px along a row, so its two sides cannot mirror each other. With these every
+    45 degree edge, of a band or of a blob, steps exactly 1 px a row across piece seams
+    (the first cut, tr d <= -8 and br s >= 23, left a 0 or 2 px step at seams). A
+    positive offset grows it along the diagonal by that many pixel diagonals, a negative
+    one shrinks it (rules diagonal.offset, per ground type). An inner corner is the exact
+    complement of the outer corner of the same name with the opposite offset, a join
+    the complement of its across pair with the opposite offset: so a type with offset +o
+    under a type with -o fits it exactly, and a 45 degree band of the +o type is 16 + 2o
+    px wide along a row ((16 + 2o) / sqrt 2 across)."""
+    u, v = np.asarray(u), np.asarray(v)
+    d, s = v - u, u + v
+
+    def corner(k, o):
+        return {"corner-bl": d >= 8 - o, "corner-tr": d <= -9 + o,
+                "corner-tl": s <= 7 + o, "corner-br": s >= 24 - o}[k]
+    kind = name[len("diag-"):]
+    if kind.startswith("corner-"):
+        return corner(kind, offset)
+    if kind.startswith("inner-"):
+        return ~corner("corner-" + kind[len("inner-"):], -offset)
+    if kind == "join-tlbr":
+        return ~(corner("corner-tr", -offset) | corner("corner-bl", -offset))
+    if kind == "join-trbl":
+        return ~(corner("corner-tl", -offset) | corner("corner-br", -offset))
+    raise ValueError(f"not a diagonal cell: {name}")
+
+
 def corner_mask(has, x, y, bits):
     """Corner mask of spot x,y for one ground type; has(cx, cy) says whether a cell has it."""
     return ((bits["tl"] if has(x - 1, y - 1) else 0) | (bits["tr"] if has(x, y - 1) else 0) |
@@ -1227,6 +1259,48 @@ def terrain_selftest(d):
     assert stair[(5, 4)] == "corner-bl", "a corner on a straight edge of 2 stays round"
     assert pieces(["p.....", "pp....", "ppp...", "pppp..", "ppppp.", "ppppp.", "ppppp."],
                   False)[(5, 4)] == "inner-bl", "the guard holds for both ground types"
+    # diagonal geometry: complements across types with opposite offsets, band widths
+    vv, uu = np.mgrid[0:16, 0:16]
+    for o in (0, 3):
+        for k in ("bl", "tr", "tl", "br"):
+            assert np.array_equal(diagonal_shape("diag-inner-" + k, -o, uu, vv),
+                                  ~diagonal_shape("diag-corner-" + k, o, uu, vv))
+        assert np.array_equal(diagonal_shape("diag-join-tlbr", o, uu, vv), ~(
+            diagonal_shape("diag-corner-tr", -o, uu, vv) |
+            diagonal_shape("diag-corner-bl", -o, uu, vv))), "join is its across pair's gap"
+    # every 45 degree edge, of a 1 wide path or a blob, either way, offset 0, +3 or -3,
+    # steps exactly 1 px a row across piece seams; a band is 16 + 2o px along a row
+    sq = {}
+    for b_, n_ in rules["pieces"].items():
+        c = np.zeros((16, 16), bool)
+        for bit, (yy, xx) in (("tl", (0, 0)), ("tr", (0, 8)), ("bl", (8, 0)), ("br", (8, 8))):
+            if b_ & rules["corner_bits"][bit]:
+                c[yy:yy + 8, xx:xx + 8] = True
+        sq[n_] = c
+    nn = 12
+    maps45 = {k_: ["".join("p" if f(x, y) else "." for x in range(nn)) for y in range(nn)]
+              for k_, f in (("d1", lambda x, y: x == y), ("d2", lambda x, y: x == nn - 1 - y),
+                            ("b1", lambda x, y: y >= x), ("b2", lambda x, y: x + y >= nn - 1),
+                            ("b3", lambda x, y: y <= x), ("b4", lambda x, y: x + y <= nn - 1))}
+    for o in (0, 3, -3):
+        cs = dict(sq, **{dd["name"]: diagonal_shape(dd["name"], o, uu, vv)
+                         for dd in rules["diagonal"]["pieces"].values()})
+        cs = {k_: v_.astype(np.uint8) * pcol_ for k_, v_ in cs.items()
+              for pcol_ in [INDEX_OF[("dirt", 3)]]}
+        for k_, m_ in maps45.items():
+            im_, _ = dualgrid(m_, {"earth": {"full": np.ones((16, 16), np.uint8)},
+                                   "path": cs}, rules, ["earth", "path"])
+            sub = im_[56:-56] > 1  # rows away from the map ends, full width
+            first = np.flatnonzero(np.diff(sub[0].astype(int)))
+            for r_ in range(sub.shape[0] - 1):
+                a_, b_ = (np.flatnonzero(np.diff(sub[q].astype(int))) for q in (r_, r_ + 1))
+                ok = len(a_) == len(b_) == len(first) and len(set((b_ - a_).tolist())) == 1
+                assert ok and abs(int(b_[0] - a_[0])) == 1, \
+                    f"45 degree edge not a clean staircase ({k_}, offset {o}, row {r_})"
+            if k_[0] == "d":
+                assert first[1] - first[0] == 16 + 2 * o, (k_, o, first)
+    off = rules["diagonal"]["offset"]
+    assert off["grass"] == -off["path"] == -off["tilled"], "grass gives what the others take"
     # a full render with flat pieces: base under everything, path cells in path colour
     pcol, ecol = INDEX_OF[("dirt", 3)], INDEX_OF[("earth", 0)]
     flat = {n: np.full((16, 16), pcol, np.uint8) for n in rules["pieces"].values()}

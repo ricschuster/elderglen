@@ -55,24 +55,15 @@ def h01(*k):
     return zlib.crc32(repr(k).encode()) / 2 ** 32
 
 
-def core(name, pad=8):
+def core(name, ground, pad=8):
     """Ground of a piece on a (16 + 2 pad) square canvas: the piece and the cells (or the
-    diagonal line) continued past its edges, so distances near a seam come out right."""
+    diagonal line) continued past its edges, so distances near a seam come out right.
+    Diagonal cells use px.diagonal_shape with the ground's rules diagonal.offset."""
     n = C + 2 * pad
     v, u = np.mgrid[-pad:C + pad, -pad:C + pad]
     base = name.split("-v")[0] if "-v" in name else name
     if base.startswith("diag-"):
-        d, s = v - u, u + v
-        corner = {"corner-bl": d >= 8, "corner-tr": d <= -8,
-                  "corner-tl": s <= 7, "corner-br": s >= 23}
-        kind = base[5:]
-        if kind.startswith("corner-"):
-            return corner[kind]
-        if kind.startswith("inner-"):
-            return ~corner["corner-" + kind[6:]]
-        if kind == "join-tlbr":
-            return ~(corner["corner-tr"] | corner["corner-bl"])
-        return ~(corner["corner-tl"] | corner["corner-br"])
+        return px.diagonal_shape(base, RULES["diagonal"]["offset"].get(ground, 0), u, v)
     b = PLAIN[base]
     cu, cv = np.clip(u, 0, C - 1), np.clip(v, 0, C - 1)
     right, low = cu >= C // 2, cv >= C // 2
@@ -101,8 +92,8 @@ def tip_length(r):
     return 0 if r < 0.3 else 1 if r < 0.6 else 2 if r < 0.88 else 3
 
 
-def grass_mask(name, seed):
-    g = core(name)
+def grass_mask(name, seed, ground="grass"):
+    g = core(name, ground)
     if g.all():
         return np.full((C, C), tok("U4"), np.uint8), []
     dist, _ = nearest(g)
@@ -153,7 +144,7 @@ def grass_mask(name, seed):
 
 
 def path_mask(name, seed):
-    g = core(name)
+    g = core(name, "path")
     m = np.zeros(g.shape, np.uint8)
     if g.all():
         return np.full((C, C), tok("U4"), np.uint8), []
@@ -177,7 +168,7 @@ def path_mask(name, seed):
 
 
 def tilled_mask(name, seed):
-    g = core(name)
+    g = core(name, "tilled")
     if g.all():
         return np.full((C, C), tok("U4"), np.uint8), []
     dist_out, _ = nearest(~g)
