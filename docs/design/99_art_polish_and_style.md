@@ -75,7 +75,7 @@ A scripted mock-up sets the look before any sheet is drawn: a farm start of 20 b
 tiles with a cottage corner, bin, plaza and a 45 degree path, tilled soil with crops at
 four stages, fence, tree, rocks, bush, pond with dock and reeds, small props, and one
 villager on the note 15 body (`art-source/style-target/make_target.py`, output
-`target-v2-3x.png` to `target-v5-4x.png`, `palette-draft.png`). Decided so far (owner):
+`target-v2-3x.png` to `target-v6-4x.png`, `palette-draft.png`). Decided so far (owner):
 
 - **Outline: dark all round** (Stardew, from memory). The darkest tone of the thing's own
   ramp on every edge. A softer outline, one tone lighter on the lit top and left, was
@@ -132,6 +132,11 @@ at them, again observed look only:
    raised earth bank of rounded lumps.
 6. **Tilled soil** is one dark blob with a fuzzy edge and specks, watered tiles darker; no
    tile seams or rim stones (version 4 guessed those).
+
+Version 6 (`target-v6-4x.png`, `target-v6-closeups.png`, owner asked for one more round)
+fixes three gaps left in version 5: a livelier villager (red dress, white apron, gold belt,
+wider hair shine, shaded hair side, blush), a pond edge that curves free of the tile grid,
+and crops that fill their tile and stand taller (20 by 26).
 
 ## Checks
 

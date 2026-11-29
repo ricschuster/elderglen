@@ -251,6 +251,8 @@ paint(soil & ~shift(soil, 0, -1), "soil", 3)  # lit lower lip
 crumbs = dilate(soil, 1) & ~soil & (rng.random((PH, PW)) < 0.45)
 paint(crumbs, "soil", 1)
 
+water = smooth(erode(water, 4) | (dilate(water, 3) & ~erode(water, 4) & (vnoise(9) > 0.45)), 4)
+water = (water | dock) & ~path
 # water: diagonal ripples, a submerged stone shelf with a dotted foam line, an earth bank of
 # rounded lumps with an ink line where it meets the water
 bank = dilate(water, 4) & ~water & ~path
@@ -433,7 +435,7 @@ VILL = [
 KEY = {
     "h": ("hair", 3), "H": ("hair", 2), "k": ("hair", 4), "d": ("hair", 1), "e": ("hair", -1),
     "s": ("skin", 3), "S": ("skin", 2), "l": ("skin", 4), "m": ("skin", 1), "c": ("pink", 3),
-    "b": ("cloth", 2), "B": ("cloth", 1), "n": ("cloth", 3), "D": ("cloth", 0),
+    "b": ("red", 2), "B": ("red", 1), "n": ("red", 3), "D": ("red", 0),
     "a": ("plaster", 4), "A": ("plaster", 2), "w": ("wood", 2), "W": ("wood", 1),
 }
 assert len(VILL) == 32 and all(len(r) == 16 for r in VILL), [len(r) for r in VILL]
@@ -449,8 +451,16 @@ def villager():
         s.put(x, y, "hair", 4)  # shine band across the crown, lit strand on the left
     for x, y in [(7, 22), (8, 22), (7, 23)]:
         s.put(x, y, "plaster", 2)  # apron pocket
-    s.put(5, 8, "plaster", 4)  # eye glints
-    s.put(8, 8, "plaster", 4)
+    for x in range(4, 12):  # gold belt over the apron
+        if s.m[17, x] >= 0:
+            s.put(x, 17, "gold", 3 if x < 8 else 2)
+    s.put(7, 17, "gold", 4)
+    for x, y in [(5, 2), (4, 3), (4, 4), (5, 4), (11, 2), (12, 3)]:
+        s.put(x, y, "hair", 4)  # wider shine
+    for y in range(6, 14):  # shaded right side of the hair
+        s.put(12, y, "hair", 1)
+    s.put(6, 7, "skin", 4)  # lit brow
+    s.put(10, 11, "pink", 2)  # blush on the shaded cheek
     return s
 
 
@@ -799,40 +809,42 @@ def leaf_oval(s, cx, cy, rx, ry, n="leaf", vein=True):
 
 
 def crop(stage, kind="leafy"):
-    s = Spr(18, 22)
+    # v6: crops fill their tile and stand taller (20 by 26, feet at the bottom row)
+    s = Spr(20, 26)
     if stage == 0:
-        for x, y in [(6, 17), (11, 16)]:
+        for x, y in [(6, 20), (12, 19)]:
             s.put(x, y, "soil", 4)
             s.put(x + 1, y, "soil", 3)
             s.put(x, y + 1, "soil", 1)
+            s.put(x + 1, y + 1, "soil", 0)
     elif stage == 1:
-        s.rect(9, 14, 10, 18, "leaf", 2)
-        leaf_oval(s, 6.5, 13.5, 3, 1.8, vein=False)
-        leaf_oval(s, 12.5, 12.5, 3, 1.8, vein=False)
+        s.rect(10, 15, 11, 22, "leaf", 2)
+        leaf_oval(s, 6.5, 15, 4, 2.4, vein=False)
+        leaf_oval(s, 14, 13.5, 4, 2.4, vein=False)
     elif stage == 2:
-        s.rect(9, 12, 10, 18, "leaf", 2)
-        leaf_oval(s, 5, 13, 4, 2.4, vein=False)
-        leaf_oval(s, 14, 12, 4, 2.4, vein=False)
-        leaf_oval(s, 9.5, 9, 3, 3.6, vein=False)
+        s.rect(10, 12, 11, 22, "leaf", 2)
+        leaf_oval(s, 5, 16, 5, 3, vein=False)
+        leaf_oval(s, 15.5, 15, 5, 3, vein=False)
+        leaf_oval(s, 10.5, 9.5, 3.6, 4.6, vein=False)
     elif kind == "leafy":
-        leaf_oval(s, 4, 14, 4.5, 3)
-        leaf_oval(s, 14, 14, 4.5, 3)
-        leaf_oval(s, 5, 9, 4, 3.2)
-        leaf_oval(s, 13, 9, 4, 3.2)
-        ball(s, 9, 12, 5.5, "grass")
-        for x, y in [(7, 9), (9, 8), (11, 10)]:
+        leaf_oval(s, 4.5, 18, 5, 3.4)
+        leaf_oval(s, 15.5, 18, 5, 3.4)
+        leaf_oval(s, 5, 11, 4.6, 3.8)
+        leaf_oval(s, 15, 11, 4.6, 3.8)
+        ball(s, 10, 14.5, 7, "grass")
+        for x, y in [(7, 10), (9, 9), (11, 11), (8, 12)]:
             s.put(x, y, "grass", 4)
-        s.put(9, 14, "grass", 1)
-        s.put(10, 15, "grass", 1)
+        for x, y in [(10, 18), (11, 19), (13, 16)]:
+            s.put(x, y, "grass", 1)
     else:
-        s.rect(13, 0, 15, 20, "wood", 3)
-        s.rect(14, 0, 15, 20, "wood", 1)
-        s.rect(13, 0, 15, 1, "wood", 4)
-        for cx_, cy_, rx, ry in [(7, 4, 4, 3), (5, 10, 4.5, 3), (10, 8, 4, 3), (7, 15, 5, 3)]:
+        s.rect(15, 0, 17, 24, "wood", 3)
+        s.rect(16, 0, 17, 24, "wood", 1)
+        s.rect(15, 0, 17, 1, "wood", 4)
+        for cx_, cy_, rx, ry in [(8, 4, 5, 3.4), (5, 11, 5, 3.4), (11, 9, 4.6, 3.4), (8, 18, 6, 3.6)]:
             leaf_oval(s, cx_, cy_, rx, ry)
-        for ox, oy in [(4, 7), (9, 12), (7, 2), (11, 16)]:
-            ball(s, ox, oy, 2.8, "red")
-            s.put(ox - 1, oy - 2, "leaf", 2)
+        for ox, oy in [(4, 8), (10, 14), (8, 2.5), (12, 20), (5, 16)]:
+            ball(s, ox, oy, 3.2, "red")
+            s.put(int(ox) - 1, int(oy) - 3, "leaf", 2)
     return s
 
 
@@ -958,16 +970,17 @@ def ivy(h):
 def root_crop(stage):
     if stage < 3:
         return crop(stage)
-    s = Spr(18, 22)
-    for cx_, cy_, rx, ry in [(5, 6, 3, 4.5), (9, 4, 2.6, 4.5), (13, 6, 3, 4.5)]:
+    s = Spr(20, 26)
+    for cx_, cy_, rx, ry in [(5, 7, 3.6, 5.5), (10, 4.5, 3, 5.5), (15, 7, 3.6, 5.5)]:
         leaf_oval(s, cx_, cy_, rx, ry)
-    for x, y in [(7, 10), (8, 10), (10, 10), (9, 11)]:
+    for x, y in [(8, 12), (9, 12), (11, 12), (10, 13)]:
         s.put(x, y, "pink", 1)
-    ball(s, 9, 15, 5, "pink", ry=4.2)
-    s.put(7, 13, "plaster", 4)
-    s.rect(8, 19, 10, 21, "pink", 1)
-    for x in (4, 5, 13, 14):
-        s.put(x, 18, "soil", 3)
+    ball(s, 10, 18, 6.2, "pink", ry=5.2)
+    s.put(7, 15, "plaster", 4)
+    s.put(8, 15, "pink", 4)
+    s.rect(9, 23, 11, 25, "pink", 1)
+    for x in (3, 4, 15, 16):
+        s.put(x, 22, "soil", 3)
     return s
 
 
@@ -1017,7 +1030,7 @@ def scene(style):
                 continue
             kind = "leafy" if cx <= 2 else "root" if cx <= 4 else "stake"
             spr = root_crop(st) if kind == "root" else crop(st, kind)
-            items.append((ry * T + 15, spr, cx * T - 1, ry * T - 6))
+            items.append((ry * T + 15, spr, cx * T - 2, ry * T - 9))
     for _, s, x, y in sorted(items, key=lambda i: i[0]):
         blit(s, x, y, style)
     return Image.fromarray(img.copy())
@@ -1025,7 +1038,7 @@ def scene(style):
 
 A = scene("A")
 B = A
-A.resize((PW * 4, PH * 4), Image.NEAREST).save("target-v5-4x.png")
+A.resize((PW * 4, PH * 4), Image.NEAREST).save("target-v6-4x.png")
 
 # ---------------------------------------------------------------- sheets
 font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
@@ -1033,7 +1046,7 @@ small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16
 BG = (236, 224, 196)
 TXT = (40, 30, 40)
 Z = 3
-A.save("target-v5-1x.png")
+A.save("target-v6-1x.png")
 pad = 20
 
 # close-ups at 6x: villager, tree, rock, bin, crops, A over B
@@ -1048,7 +1061,7 @@ wsum = sum((b[2] - b[0]) * Zc for _, b in boxes) + pad * (len(boxes) + 1)
 hmax = max((b[3] - b[1]) * Zc for _, b in boxes)
 cu = Image.new("RGB", (wsum, hmax + 40 + pad * 2), BG)
 d = ImageDraw.Draw(cu)
-for r, (im, lab) in enumerate([(A, "v5")]):
+for r, (im, lab) in enumerate([(A, "v6")]):
     x = pad
     y = pad + r * (hmax + 40 + pad)
     d.text((pad, y), lab, font=font, fill=TXT)
@@ -1057,7 +1070,7 @@ for r, (im, lab) in enumerate([(A, "v5")]):
         cu.paste(part.resize((part.width * Zc, part.height * Zc), Image.NEAREST), (x, y + 34))
         d.text((x + 30, y + 4), name, font=small, fill=TXT)
         x += part.width * Zc + pad
-cu.save("target-v5-closeups.png")
+cu.save("target-v6-closeups.png")
 
 # palette swatches: land (per ring) and core (shared)
 sw = 34
