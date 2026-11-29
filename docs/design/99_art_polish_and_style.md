@@ -220,12 +220,32 @@ The owner's four named causes, checked against the numbers: outline colour (rule
 warm light (rules 1, 2 and 10) hold; rounded volume holds (rule 8); "drawn tufts" does not,
 the grass is noise, and the calm comes from the dirt being flat (rule 4).
 
-Test tile set (`make_basics.py`, `basics-4x.png`): grass, a path with fringe and lip, a tree,
-a wall and roof corner with a window, tilled soil with crops, fence posts and a stone, all
-original, built from rules 1 to 9. It has 95 percent of pixels over saturation 70 and a
-dirt neighbour difference of 0.025. Not yet as good as the screenshots: the canopy's lit
-leaves are less bright against their gaps and its outline is a plain circle, and the roof
-shingles read as bricks.
+Test panels (`make_basics.py`, `basics-4x.png`), all original, built from the rules: five
+panels (path, fence, tree, house, crops), each the size and subject of a reference panel cut
+from the screenshots (owner, 2026-11-29: stitched parts as a 1:1 reference). The script
+writes the reference beside ours to `screenshots/basics-compare.png` when the git ignored
+`screenshots/ref/` holds the panels. Working panel against panel added these rules:
+
+11. **Canopy leaves tile the whole crown.** About 5 by 4 px pointed leaves, in four shapes, on
+    a staggered lattice with a pixel of jitter, painted top to bottom so each covers the dark
+    lower edge of the leaf above. No flat body shows. Lit leaves sit all over the crown; the
+    light only nudges the top tone (top left lightest). The value spread to aim for: about
+    55 percent of canopy pixels under value 42, 11 percent over 78. Rows without jitter read
+    as stripes; scattered leaves without a lattice merge into blotches. The silhouette is a
+    union of lobes with its darkest tone as the rim, and the trunk forks into the lower crown,
+    mostly hidden.
+12. **Roof shingles are rounded tongues in courses along the slope**, the body hatched in two
+    dark reds, the down slope tip lit 2 px deep, wine joints; the edge board is thick (about
+    6 px) with a 2 px lit band, and throws a shade on the wall beside it.
+13. **Tilled soil is the dirt's own hue, darker** (about value 60, saturation 84, not a dull
+    brown), with a fine grain and a scatter of dark dots on a loose 4 px grid, and a soft
+    two step edge into the dirt.
+14. **Crops are fans of pointed blades** with an outline in their darkest tone, a 1 px stem,
+    lit tips, one plant per tile. Each crop has its own ramp (the reference kale is teal),
+    following rule 1.
+
+Left for the target: the fence, path and wall already match closely; the tree is near (its
+leaves are a touch less distinct); windows want chunkier frames.
 
 ## Checks
 
