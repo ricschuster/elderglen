@@ -61,13 +61,82 @@ editor (Aseprite or LibreSprite) by the owner, Claude or a hired artist. The gam
 sheets. The code painters retire sheet by sheet. Not yet designed: the sheet layout, the
 file names, the export script, the loader and how seasons and tints are kept.
 
-Still open: whether portraits stay pencil (note 15) or become pixel art. Owner asked
+Portraits: pixel art from the owner's pencil drawings (owner, 2026-11-29; note 15 decision 1). Owner asked
 whether a pencil drawing can be the base of a pixel portrait (2026-11-29).
 Test the same day (`art-source/witch-pixel-portrait-test/`, `compare.png`): the witch drawing,
 cropped to head and shoulders, shrunk to 64 by 64, each part sorted by material onto its own
 ramp, a tinted outline, then a hand pass on the face (eyes, mouth, blush). Shrinking and
 cutting the colours alone gives mud (`auto-steps-only.png`); the material ramps and the
-hand-drawn face are what make it read. Waits on the owner's look.
+hand-drawn face are what make it read. The owner chose this way after looking.
+
+## Style target (2026-11-29, in progress)
+
+A scripted mock-up sets the look before any sheet is drawn: a farm start of 20 by 12
+tiles with a cottage corner, bin, plaza and a 45 degree path, tilled soil with crops at
+four stages, fence, tree, rocks, bush, pond with dock and reeds, small props, and one
+villager on the note 15 body (`art-source/style-target/make_target.py`, output
+`target-v2-3x.png` to `target-v6-4x.png`, `palette-draft.png`). Decided so far (owner):
+
+- **Outline: dark all round** (Stardew, from memory). The darkest tone of the thing's own
+  ramp on every edge. A softer outline, one tone lighter on the lit top and left, was
+  shown beside it and read less well on busy grass.
+- **Richer, Stardew level of detail.** Dense grass tufts, sunlit patches, clover and
+  flower groups; stones and creeping grass on paths; clods and watered tiles in soil;
+  small props (weeds, twigs, stumps, mushrooms, reeds, pots, a barrel, ivy, moss).
+  Version 1 was calmer and was judged too plain.
+- **Palette: shared core, a land palette per ring, an accent set.** The core (skin, hair,
+  cloth, and accent ramps such as pink, gold and red) is the same everywhere, so a person
+  looks the same in every ring. The land ramps (grass, leaf, soil, path, wood, stone, roof,
+  water, plaster and so on) are a set per ring or region: ring 1 gentle green and the
+  mines, ring 2 an elven valley and wild lands, ring 3 grim dark lands and a white stone
+  city. Items, fish, gems and effects may also use an accent set. Every ramp has five tones,
+  shifted cool in shade and warm in light. A sheet checker enforces the palettes per sheet
+  family (note 115). The ring 1 draft is 15 ramps of five plus three inks; the target
+  uses 77 colours and none outside the palette.
+
+After version 2 the owner showed a Stardew farm screenshot (1920 by 1080, 4x zoom) and said
+it still looked much better. Looking at it, density was not the gap; these were, and
+version 3 applies them (observed look only, nothing copied):
+
+1. **Ink outline.** A near black outline tinted per family (warm, cool, green), on the
+   outer edge and on inner part lines: each plank, shingle, rail, frame and shutter.
+2. **Wider ramps.** Highlights near cream and yellow, shadows deep; not a narrow middle.
+3. **Chunky shapes.** Fence posts about 6 px wide with rounded caps and thick rails;
+   props a little larger than their tile.
+4. **Depth on buildings.** A 3/4 roof with a hip side and ridge, a deep eave shadow,
+   recessed windows with frames, sills and shutters, a plank deck with steps.
+5. **Calm ground, busy objects.** Ground is low in contrast; the strongest detail sits in
+   objects and tall grass clumps (no outline, dark at the root, light at the tips). Corrected
+   by version 5: the ground is low in contrast but textured all over, never flat.
+6. **Strong cast shadows**, two tones down in the middle, one at the rim.
+
+The target is judged at 4x, the zoom of that screenshot. Version 4 adds trees of hard
+edged leaf clumps with inked gaps between them, bigger crops with leaf ovals, tile seams
+and rim stones on tilled soil, and stones along the pond bank (`target-v4-4x.png`,
+`target-v4-closeups.png`). The villager stays 16 by 32 (owner, note 15).
+
+Version 5 (`target-v5-4x.png`, `target-v5-closeups.png`) follows eleven more screenshots
+from the owner (farm, pond, river, town street, trail, interiors; spring and rain). Looking
+at them, again observed look only:
+
+1. **Ground textured all over.** Grass is a dense field of small blade marks in three tones
+   over soft shade, mid and sunlit zones; dirt has a fine speckle, pebble groups and dents.
+2. **No line where grass meets path.** A jagged fringe of blades hangs over the dirt, with
+   a soft shade under the tips.
+3. **More saturation.** Golden orange dirt, yellow green grass (the ring 1 path, grass,
+   leaf and soil ramps were pushed this way).
+4. **Leaves, not balls.** Canopies and bushes are small pointed leaf shapes, each lit at
+   the top left, over a dark body, with a ragged outline and branches in the shaded
+   underside. Big soft shadow pools under trees.
+5. **Water** has diagonal ripples, a submerged stone shelf with a dotted foam line, and a
+   raised earth bank of rounded lumps.
+6. **Tilled soil** is one dark blob with a fuzzy edge and specks, watered tiles darker; no
+   tile seams or rim stones (version 4 guessed those).
+
+Version 6 (`target-v6-4x.png`, `target-v6-closeups.png`, owner asked for one more round)
+fixes three gaps left in version 5: a livelier villager (red dress, white apron, gold belt,
+wider hair shine, shaded hair side, blush), a pond edge that curves free of the tile grid,
+and crops that fill their tile and stand taller (20 by 26).
 
 ## Checks
 

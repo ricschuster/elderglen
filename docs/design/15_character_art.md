@@ -18,12 +18,25 @@ character does not scale.
 
 ## Decisions
 
-1. **Portraits are hand drawn.** Dialogue portraits are the owner's drawings,
-   cut out and scaled. Target size is a 64 by 64 box shown at 4x (256 pixels on
-   the 960 by 540 screen), as in Stardew Valley. The pencil texture is kept on
-   purpose. It is the game's own look, and it is cheap.
+1. **Portraits are pixel art from the owner's pencil** (owner, 2026-11-29, replacing
+   "hand drawn, pencil kept"). The owner draws each person in pencil; Claude turns the
+   drawing into a 64 by 64 pixel portrait shown at 4x (256 pixels on the 960 by 540
+   screen), as the witch test did (`art-source/witch-pixel-portrait-test/`, note 99):
+   material ramps from the shared palette, a tinted outline, then a hand pass on the face.
+   One style with the pixel world. Stardew portraits are 64 by 64 too (SC-22).
+   - **Expressions vary per person** (owner, Stardew; SC-228): every person has a neutral
+     portrait, and others (happy, sad, surprised, angry and so on) as their lines and
+     heart events need. Claude makes the extra expressions by redrawing the eyes, brows and
+     mouth on the neutral portrait. A dialogue line names its expression; a missing one
+     falls back to neutral.
+   - **No player portrait in dialogue** (owner). The player still has a character view:
+     the Pack tab beside the worn slots, the wardrobe, and the player rows on Social show
+     the player's layered world sprite (decision 2) scaled up, so it always matches their
+     hair, clothes and hat (default, not asked; SC-229).
 2. **World characters share one sprite body.** The player and villagers are
-   built from one body template, 16 by 32 pixels, four directions (down,
+   built from one body template, 16 by 32 pixels (size confirmed by the owner on
+   2026-11-29 after seeing 16 by 32 and 20 by 40 side by side in the style target,
+   note 99; Stardew's size from memory), four directions (down,
    right, up, left) and four walk frames each. Characters differ by layers on
    top, not by new full sheets.
 3. **Left is the right-facing row, mirrored.** Only three rows are drawn.
@@ -85,8 +98,8 @@ than the player have fixed looks in content data.
 - The test sprite was placed pixel by pixel in code. It is recognisable but
   rough: the front-view face is a few pixels, and the hat brim is narrower
   than in the drawing because a wide brim hides the face at 16 pixels.
-- The pencil portrait and a flat pixel sprite sit a little apart in style. That
-  is acceptable for this game, but it should be a choice, not an accident.
+- The pencil portrait and a flat pixel sprite sit a little apart in style. Settled
+  2026-11-29: portraits become pixel art from the pencil drawing (decision 1).
 - Not checked: the sprite on real farm tiles, and on a small phone screen.
 - The test code is not part of the game. It lives on the branch
   `test/witch-portrait` as a reference only (a portrait scene, a walking scene
@@ -97,8 +110,8 @@ than the player have fixed looks in content data.
 - One body sheet, three rows by four frames, drawn once.
 - A hair style is a back and a front sheet. An outfit is one sheet. A hat is
   one sheet, or four sprites with an offset table.
-- A new villager is then mostly a choice of existing layers, plus one drawn
-  portrait. Only distinctive characters need their own sheets.
+- A new villager is then mostly a choice of existing layers, plus one pencil
+  drawing turned into a pixel portrait and its expressions. Only distinctive characters need their own sheets.
 
 ## Cuts
 
@@ -110,11 +123,7 @@ issue 133 needs: body, one hair style and a few hats.
 
 - Who draws the final pixel body: the owner, a commissioned artist, or an
   asset pack? An asset pack needs a licence check first (`ASSET_LICENCES.md`).
-- Is 16 by 32 enough for the style the art pass wants? Taller or wider frames
-  change every layer, so decide before drawing.
 - Do child or tall villagers need a different body? If yes, they get their own
   shared template.
-- Does the player get a drawn portrait, given that the look can change? One
-  option is a portrait per hair and outfit set, another is no player portrait.
 - Frame and portrait sizes are Stardew's, recalled from memory and not checked
   against the game.
