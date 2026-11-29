@@ -27,10 +27,11 @@
     "about": "A diagonal-capable piece uses its diagonal cell when the same corner mask repeats in a run of min_run or more spots along its 45 degree line (counted both ways, the spot itself included), unless the guard holds. A join whose run lies on the crossing line instead (another ground type's diagonal join through this spot) draws the across pair, the two diagonal outer corners that are the exact complement of that band. Guard: a corner (outer, or inner, which is the other ground type's outer corner, so both types at a spot agree) with a straight edge piece on an axis neighbour spot whose next spot the same way is the same straight piece stays round (a plaza corner). Masks equal exactly when their complements do, so every rule gives the same answer for both ground types meeting at a spot. Fallback: a missing diagonal cell uses the plain piece.",
     "min_run": 3,
     "offset": {
-      "about": "Diagonal cell geometry per ground type (px diagonal_shape, used when the masks are made; the painter only draws the pieces). Outer corners grow by offset pixel diagonals, inner corners and joins are the complement of the other side with the opposite offset. Grass is drawn over path and tilled soil, so it gives up 3 diagonals and they take 3: a 45 degree path is 22 px wide along a row, about 15.6 px across, close to a straight path's 16, where offset 0 gave 11.3 (the area of the stepped cells).",
+      "about": "Diagonal cell geometry per ground type (px diagonal_shape, used when the masks are made; the painter only draws the pieces). Outer corners grow by offset pixel diagonals, inner corners and joins are the complement of the other side with the opposite offset. Grass is drawn over path, tilled soil and water, so it gives up 3 diagonals and they take 3: a 45 degree path is 22 px wide along a row, about 15.6 px across, close to a straight path's 16, where offset 0 gave 11.3 (the area of the stepped cells).",
       "grass": -3,
       "path": 3,
-      "tilled": 3
+      "tilled": 3,
+      "water": 3
     },
     "strip": {
       "about": "A one tile diagonal strip of a ground (a cell of it with none beside it, one diagonally) is a sliver at the ground's own offset (grass -3: 10 px along a row, 7 across). Where a diagonal outer corner, or a join drawn on its own run, has only strip cells of that ground at its corners, a ground listed here draws the cell name plus suffix instead, cut at this offset (falling back to the plain diagonal cell if the sheet lacks it). Grass -1: the strip is 14 px along a row, about 10 across, and the path beside it gives up 2 px on that side only; a single 45 degree path keeps its width, since its grass cells are not strips.",
@@ -95,7 +96,17 @@
     "checker_from": 4
   },
   "base": "earth",
-  "order": ["earth", "path", "tilled", "wet", "grass", "shade", "sunlit"],
+  "order": [
+    "earth",
+    "path",
+    "tilled",
+    "wet",
+    "water",
+    "grass",
+    "shade",
+    "sunlit"
+  ],
+  "order_about": "Water (the pond, note 116) is drawn over field earth, path and tilled soil, so its bank covers their ragged edges, and under grass, so the grass fringe and its lip hang over the bank. The bank, ink line, foam and shelf are inside the water pieces (one layer).",
   "letters": {
     "about": "Map letter to the ground types of that cell (besides the base, which is under every cell). Unknown letters get the base only.",
     "g": ["grass"],
@@ -103,7 +114,7 @@
     "T": ["grass"],
     "e": [],
     ".": [],
-    "~": [],
+    "~": ["water"],
     "p": ["path"],
     "t": ["tilled"],
     "w": ["tilled", "wet"]

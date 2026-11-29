@@ -814,24 +814,28 @@ def window(sw, x, y, cell):
     return sw.take(range(y, y + ch), 0, mode="wrap").take(range(x, x + cw), 1, mode="wrap")
 
 
-def compose(sw, masks, cell, names, stamps=()):
+def compose(sw, masks, cell, names, stamps=(), literal=()):
     """Piece sheet and shade sheet from a swatch and a mask sheet. Mask encoding: index 0
     is no ground; a pixel on step 0 of any ramp is the shade mask only (the dirt below goes
     one step down, the grass lip, rule 5), not ground; any other opaque pixel is ground.
     A ground pixel on the turf ramp also shifts the swatch pixel by its step minus 4 (U4
-    plain, U5 one step up, U3 one down): the tilled bed's two step edge."""
+    plain, U5 one step up, U3 one down): the tilled bed's two step edge. A mask pixel on
+    one of the `literal` ramps (step 0 included) is drawn as itself: the pond's bank,
+    ink line, foam and shelf are painted in the water mask (note 116, Water)."""
     out = np.zeros_like(masks)
     shade = np.zeros_like(masks)
     cw, ch = cell
     per_row = masks.shape[1] // cw
-    step0 = np.array([False] + [s == 0 for s in STEP_OF[1:]])
+    lit = np.array([False] + [r in literal for r in RAMP_OF[1:]])
+    step0 = np.array([False] + [s == 0 for s in STEP_OF[1:]]) & ~lit
     for k, n in enumerate(names):
         y, x = (k // per_row) * ch, (k % per_row) * cw
         m = masks[y:y + ch, x:x + cw]
         sx, sy = swatch_window(n, sw, cell)
         win = window(sw, sx, sy, cell)
-        ground = (m > 0) & ~step0[m]
+        ground = (m > 0) & ~step0[m] & ~lit[m]
         out[y:y + ch, x:x + cw][ground] = win[ground]
+        out[y:y + ch, x:x + cw][lit[m]] = m[lit[m]]
         for step in range(1, 8):  # a turf mask pixel off step 4 shifts the swatch pixel
             hit = ground & (m == INDEX_OF.get(("turf", step), -1))
             if step != 4 and hit.any():
@@ -875,7 +879,12 @@ def cmd_compose(a):
     masks, cell, names = read_sheet(a.masks)
     if sw.shape[0] % cell[1] or sw.shape[1] % cell[0]:
         raise SystemExit(f"{a.swatch}: size is not a multiple of the {cell[0]}x{cell[1]} cell")
-    out, shade = compose(sw, masks, cell, names, stamp_list(a.stamps) if a.stamps else ())
+    literal = [r for r in (a.literal or "").split(",") if r]
+    bad = [r for r in literal if r not in RAMP_OF]
+    if bad:
+        raise SystemExit(f"--literal: no ramp {', '.join(bad)}")
+    out, shade = compose(sw, masks, cell, names, stamp_list(a.stamps) if a.stamps else (),
+                         literal)
     write_indexed(out, a.out)
     shutil.copyfile(names_path(a.masks), names_path(a.out))
     print(f"wrote {a.out} and {os.path.basename(names_path(a.out))} ({len(names)} cells)")
@@ -1333,7 +1342,12 @@ def terrain_selftest(d):
             if k_[0] == "d":
                 assert first[1] - first[0] == 16 + 2 * o, (k_, o, first)
     off = rules["diagonal"]["offset"]
-    assert off["grass"] == -off["path"] == -off["tilled"], "grass gives what the others take"
+    assert off["grass"] == -off["path"] == -off["tilled"] == -off["water"], \
+        "grass gives what the others take"
+    oo = rules["order"]
+    assert oo.index("tilled") < oo.index("water") < oo.index("grass"), \
+        "water over the dirt grounds, under the grass fringe"
+    assert rules["letters"]["~"] == ["water"]
     # strip cells: a one tile diagonal strip of grass between paths is cut at the strip
     # offset (wider), a single 45 degree path through grass keeps its width; both ways
     so = rules["diagonal"]["strip"]["offset"]["grass"]
@@ -1392,6 +1406,14 @@ def terrain_selftest(d):
     m2[2, :] = INDEX_OF[("turf", 3)]
     o2, _ = compose(sw2, m2, (16, 16), ["full"])
     assert list(o2[:4, 0]) == [soil[4], soil[3], soil[1], soil[2]], "mask step shift"
+    # compose --literal: mask pixels on listed ramps are drawn as themselves (step 0 too,
+    # so the pond's X0 ink is not a shade pixel), other ramps keep their meaning
+    m3 = np.full((16, 16), g, np.uint8)
+    m3[0, 0], m3[0, 1], m3[0, 2] = TOKEN_INDEX["X0"], TOKEN_INDEX["D3"], s0
+    o3, sh3 = compose(sw2, m3, (16, 16), ["full"], literal=("water", "dirt"))
+    assert (o3[0, 0], o3[0, 1], o3[0, 2], o3[5, 5]) == (TOKEN_INDEX["X0"], TOKEN_INDEX["D3"],
+                                                        0, soil[2]), "literal pixels"
+    assert sh3[0, 2] == s0 and sh3[0, 0] == 0, "literal step 0 is not shade"
     # step_lut: shifts clamp on the ramp, `to` sends a ramp to one token
     lut = step_lut(rules["lip"]["step_down"])
     assert lut[INDEX_OF[("dirt", 3)]] == INDEX_OF[("dirt", 2)]
@@ -1542,6 +1564,8 @@ def main():
     s.add_argument("--stamps", help="list file: `cell-name: stamp.png x y [shift]` "
                    "(px stamp list lines, cell relative)")
     s.add_argument("--shade-out", help="also write the shade mask sheet (step 0 pixels)")
+    s.add_argument("--literal", help="comma separated ramps whose mask pixels are drawn "
+                   "as themselves, step 0 included (the pond bank: water,stone,dirt,earth)")
     s.set_defaults(f=cmd_compose)
     s = sub.add_parser("dualgrid", help="terrain: a text map of ground letters to a dual "
                        "grid preview (rules in art-source/terrain/dualgrid-rules.json)")
