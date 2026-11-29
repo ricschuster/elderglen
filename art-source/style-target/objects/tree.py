@@ -28,53 +28,62 @@ def ramp(hs, ss, vs):
 # the darkest tone). Index 0 is the darkest and doubles as the outline (rule 3). The
 # darkest leaf tone is lifted off near black (value 18, not 12).
 GRASS = ramp([158, 146, 124, 106, 96, 88], [88, 86, 76, 84, 82, 70], [24, 36, 50, 62, 75, 87])
-LEAF = ramp([162, 154, 144, 132, 120, 106, 92], [90, 90, 88, 86, 86, 84, 78],
-            [18, 27, 37, 50, 66, 84, 97])
+LEAF = ramp([164, 156, 146, 134, 120, 104, 90], [92, 94, 94, 92, 90, 88, 80],
+            [18, 28, 40, 54, 70, 86, 98])
 BARK = ramp([356, 10, 20, 27, 32, 37, 42], [84, 86, 90, 90, 88, 84, 72],
             [22, 33, 46, 60, 74, 86, 94])
 
 # ---- stamps -------------------------------------------------------------------------
-# One leaf: a rounded shield 6 px wide. Digits are steps down from the leaf's top tone:
-# 0 the lit top left edge, 1 the body, 2 the shaded lower right, 3 the underside that
-# tucks under the lit tops of the next row. Two widths, same light logic.
+# One leaf: a downward-pointing drop, 5 px wide and 7 tall. Digits are steps down from
+# the leaf's highlight tone T: 0 the vertical highlight streak through the upper middle,
+# 1 the body, 2 the dark right edge and tip (STEP below). Each leaf spans three tones; a
+# 1 px gap ring one more step down goes round it, so every leaf keeps its own edge. Two streak
+# placements, same light logic.
 LEAVES = [
-    [".0000.",
-     "001111",
-     "011112",
-     ".1223.",
-     "..33.."],
-    [".000..",
-     "00111.",
-     "011112",
-     ".1223.",
-     "..33.."],
+    [".111.",
+     "11011",
+     "10012",
+     "10012",
+     "11012",
+     ".112.",
+     "..2.."],
+    [".111.",
+     "11011",
+     "11002",
+     "11012",
+     "11012",
+     ".112.",
+     "..2.."],
 ]
 
-# Crown layout: one character per leaf on a regular staggered grid (5 px across, 4 px
-# down, odd rows shifted 3 px right, which lays the rows like scales). The digit is the
-# leaf's top tone in LEAF; '.' is no leaf, 'x' a hole where a limb shows. The tones step
-# down row by row from the top left (light) to the bottom right (shade), so the light
-# reads from the layout, not from scattered spots. The outline of the egg shape (widest a
-# little above the middle) comes from the leaf tips themselves.
+# Steps down the ramp for highlight, body and tip: a wide span so neighbouring tones
+# do not blend. The gap ring sits one further step down.
+STEP = (0, 1, 3)
+
+# Crown layout: one character per leaf on a staggered grid (6 px across, 5 px down, odd
+# rows shifted 3 px), so each pointed tip falls in the notch between two leaves of the
+# row below. The digit is the leaf's highlight tone in LEAF; '.' is no leaf, 'x' a gap
+# where a limb peeks through. Tones alternate within a row so neighbours stand apart,
+# and the whole set steps down from the top left to the bottom right. Leaves are laid
+# top to bottom; the egg outline is the leaves' own scalloped gap ring.
 LAYOUT = [
-    "....665....",
-    "..656554...",
-    "..6565544..",
-    ".65655454..",
-    ".656545443.",
-    ".55454343..",
-    ".545434343.",
-    ".45434x33..",
-    ".434343332.",
-    ".3x343232..",
-    "..3432x32..",
-    "..3232x2...",
-    "...32322...",
-    "....22.....",
+    "...666.....",
+    ".656565....",
+    ".6565654...",
+    "65656545...",
+    "565654545..",
+    "54545434...",
+    "454543434..",
+    "4343x343...",
+    ".343433x...",
+    ".x23232....",
+    "..3232x....",
+    "...22......",
 ]
-LX0, LY0 = 1, 4
-SHAPE = [[(c + 2 * r) % 3 == 0 and 1 or 0 for c in range(11)] for r in range(14)]
-JITTER = [[(0, 1, 0, 0, -1)[(c * 2 + r * 3) % 5] for c in range(11)] for r in range(14)]
+LX0, LY0 = 2, 3
+SHAPE = [[(c + r) % 2 for c in range(11)] for r in range(len(LAYOUT))]
+JITTER = [[(0, 1, 0, -1, 0, 1, -1)[(c * 3 + r * 2) % 7] for c in range(11)]
+          for r in range(len(LAYOUT))]
 
 # Trunk and roots: digits index BARK, '.' is clear. Dark rims on both sides, a lit band
 # left of centre, two darker vertical grain lines (rule 8). The fork climbs into the
@@ -151,8 +160,16 @@ def fill_holes(mask):
 def leaf_cells():
     for r, row in enumerate(LAYOUT):
         for c, ch in enumerate(row):
-            if ch != ".":
-                yield r, c, ch, LX0 + c * 5 + (3 if r % 2 else 0), LY0 + r * 4 + JITTER[r][c]
+            if ch == ".":
+                continue
+            x = LX0 + c * 6 + (3 if r % 2 else 0)
+            # Edge leaves lean out a pixel on alternate rows, so the sides scallop
+            # instead of stacking into straight columns.
+            if c == len(row) - len(row.lstrip(".")):
+                x -= r % 2
+            elif c == len(row.rstrip(".")) - 1:
+                x += (r + 1) % 2
+            yield r, c, ch, x, LY0 + r * 5 + JITTER[r][c]
 
 
 def stamp_pixels(st, x, y):
@@ -166,9 +183,18 @@ def draw():
     img = np.zeros((H, W, 3), np.uint8)
     draw_grass(img)
 
+    def ring(st, x, y):  # the stamp grown by 1 px (4 neighbours), minus itself
+        own = {(px, py) for px, py, _ in stamp_pixels(st, x, y)}
+        grown = {(px + dx, py + dy) for px, py in own
+                 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))}
+        return [(px, py) for px, py in grown - own if 0 <= px < W and 0 <= py < H]
+
     mask = np.zeros((H, W), bool)
     for r, c, ch, x, y in leaf_cells():
-        for px, py, _ in stamp_pixels(LEAVES[SHAPE[r][c]], x, y):
+        st = LEAVES[SHAPE[r][c]]
+        for px, py, _ in stamp_pixels(st, x, y):
+            mask[py, px] = True
+        for px, py in ring(st, x, y):
             mask[py, px] = True
     mask = fill_holes(mask)
 
@@ -177,7 +203,7 @@ def draw():
             if p != ".":
                 img[TRUNK_Y + dy, TRUNK_X + dx] = BARK[int(p)]
 
-    img[mask] = LEAF[1]  # body under the leaves: holes read as shade, not grass
+    img[mask] = LEAF[0]  # dark body: the gaps between leaves
     for (x, y), (ddx, ddy), n in LIMBS:
         for k in range(n):
             px, py = x + ddx * k, y + ddy * k
@@ -185,19 +211,20 @@ def draw():
                 img[py, px] = BARK[2]
                 img[py + 1, px] = BARK[0]
 
-    for r, c, ch, x, y in leaf_cells():  # top to bottom, each row over the last
+    # Top to bottom. A leaf's gap ring only darkens pixels no leaf has claimed yet, so
+    # the tips of the row above stay in front of it; its own pixels go on top.
+    leafy = np.zeros((H, W), bool)
+    for r, c, ch, x, y in leaf_cells():
         if ch == "x":
             continue
         T = int(ch)
-        for px, py, d in stamp_pixels(LEAVES[SHAPE[r][c]], x, y):
-            img[py, px] = LEAF[max(0, T - d)]
-
-    inner = mask.copy()  # rim: darkest leaf tone on the outer ring (rule 3)
-    inner[1:] &= mask[:-1]
-    inner[:-1] &= mask[1:]
-    inner[:, 1:] &= mask[:, :-1]
-    inner[:, :-1] &= mask[:, 1:]
-    img[mask & ~inner] = LEAF[0]
+        st = LEAVES[SHAPE[r][c]]
+        for px, py in ring(st, x, y):
+            if not leafy[py, px]:
+                img[py, px] = LEAF[max(0, T - 4)]
+        for px, py, d in stamp_pixels(st, x, y):
+            img[py, px] = LEAF[max(0, T - STEP[d])]
+            leafy[py, px] = True
     return img, mask
 
 
