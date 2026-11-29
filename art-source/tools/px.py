@@ -1,0 +1,461 @@
+#!/usr/bin/env python3
+"""px: the Elderglen pixel art tool (note 99, "How art is made from now on").
+
+Indexed PNGs on the shared palette (art-source/palette/elderglen.gpl) are the source of
+truth. The owner edits them in LibreSprite or Aseprite; Claude edits them through a
+lossless text view. Run `px.py -h` for the commands; art-source/README.md has the loop.
+
+Text grid format: two characters per pixel, a ramp letter and a step digit, so `L0` is
+leaf step 0 (darkest, the outline tone) and `L6` leaf step 6 (lightest). `..` is
+transparent (index 0). Lines starting with `#` are comments: the header names the size
+and region, and a legend line per ramp lists its letter and steps. One character per
+pixel cannot cover 13 ramps of up to 7 steps readably, hence two.
+
+Never point `compare` at a path outside docs/reference/stardew/screenshots/: its output
+holds reference pixels (ADR 0002). The command refuses other paths.
+"""
+import argparse
+import colorsys
+import os
+import re
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+GPL = os.path.join(ROOT, "art-source", "palette", "elderglen.gpl")
+SHOTS = os.path.join(ROOT, "docs", "reference", "stardew", "screenshots")
+sys.path.insert(0, os.path.join(ROOT, "art-source", "palette"))
+from make_palette import RAMPS  # noqa: E402  (letters per ramp)
+
+LETTER = {name: letter for name, letter, *_ in RAMPS}
+
+
+# ---- palette ------------------------------------------------------------------------
+def load_palette():
+    """Returns colours (list of RGB), names (list), tokens (list of 2-char codes)."""
+    cols, names = [], []
+    with open(GPL) as f:
+        for line in f:
+            m = re.match(r"\s*(\d+)\s+(\d+)\s+(\d+)\s+(.*)$", line)
+            if m:
+                cols.append(tuple(int(m.group(i)) for i in (1, 2, 3)))
+                names.append(m.group(4).strip())
+    tokens = []
+    for n in names:
+        if n == "transparent":
+            tokens.append("..")
+        else:
+            ramp, step = n.rsplit(" ", 1)
+            tokens.append(LETTER[ramp] + step)
+    if len(set(cols[1:])) != len(cols) - 1:
+        sys.exit("palette has duplicate colours; RGB to index mapping would be ambiguous")
+    return cols, names, tokens
+
+
+PAL, NAMES, TOKENS = load_palette()
+TOKEN_INDEX = {t: i for i, t in enumerate(TOKENS)}
+RAMP_OF = [None] + [n.rsplit(" ", 1)[0] for n in NAMES[1:]]
+STEP_OF = [None] + [int(n.rsplit(" ", 1)[1]) for n in NAMES[1:]]
+INDEX_OF = {(RAMP_OF[i], STEP_OF[i]): i for i in range(1, len(NAMES))}
+HSV = [colorsys.rgb_to_hsv(*(c / 255 for c in p)) for p in PAL]
+
+
+def flat_palette():
+    flat = [v for c in PAL for v in c]
+    return flat + [0] * (768 - len(flat))
+
+
+# ---- image io -----------------------------------------------------------------------
+def read_indexed(path):
+    """Any PNG to an index array on our palette; exits on a colour not in it."""
+    img = Image.open(path)
+    if img.mode == "P" and list(img.getpalette()[:len(PAL) * 3]) == flat_palette()[:len(PAL) * 3]:
+        return np.array(img, np.uint8)
+    rgba = np.array(img.convert("RGBA"))
+    out = np.zeros(rgba.shape[:2], np.uint8)
+    lut = {c: i for i, c in enumerate(PAL) if i}
+    bad = {}
+    for y in range(rgba.shape[0]):
+        for x in range(rgba.shape[1]):
+            r, g, b, a = rgba[y, x]
+            if a == 0:
+                continue
+            i = lut.get((int(r), int(g), int(b)))
+            if i is None or a != 255:
+                bad.setdefault((int(r), int(g), int(b), int(a)), (x, y))
+            else:
+                out[y, x] = i
+    if bad:
+        for c, (x, y) in list(bad.items())[:10]:
+            print(f"not in palette: rgba{c} first at {x},{y}")
+        raise SystemExit(f"{path}: {len(bad)} colours not in the palette")
+    return out
+
+
+def write_indexed(idx, path):
+    img = Image.fromarray(idx.astype(np.uint8), "P")
+    img.putpalette(flat_palette())
+    img.save(path, transparency=0, optimize=False)
+
+
+def to_rgba(idx):
+    pal = np.array([(*c, 255) for c in PAL], np.uint8)
+    out = pal[idx]
+    out[idx == 0] = 0
+    return out
+
+
+def parse_region(s, w, h):
+    if not s:
+        return 0, 0, w, h
+    x, y, rw, rh = (int(v) for v in s.split(","))
+    return x, y, min(rw, w - x), min(rh, h - y)
+
+
+# ---- txt / png ----------------------------------------------------------------------
+def legend_lines(used=None):
+    lines = []
+    for name, letter, hs, *_ in RAMPS:
+        if used is not None and name not in used:
+            continue
+        lines.append(f"# {letter}0..{letter}{len(hs) - 1} {name}")
+    return lines
+
+
+def to_text(idx, full_size, region):
+    x, y, w, h = region
+    sub = idx[y:y + h, x:x + w]
+    used = {RAMP_OF[i] for i in np.unique(sub) if i}
+    head = [f"# px size={full_size[0]}x{full_size[1]} region={x},{y},{w},{h}",
+            "# .. transparent; letter = ramp, digit = step (0 darkest, the outline tone)"]
+    head += legend_lines(used)
+    cols = "".join(f"{(x + c) % 100:02d}" for c in range(w))
+    head.append(f"#    {cols}")
+    rows = [f"{y + r:3d} " + "".join(TOKENS[i] for i in sub[r]) for r in range(h)]
+    return "\n".join(head + rows) + "\n"
+
+
+def from_text(text):
+    """Returns (index array, full size or None, region or None)."""
+    size = region = None
+    rows = []
+    for line in text.splitlines():
+        if line.startswith("#"):
+            m = re.search(r"size=(\d+)x(\d+)", line)
+            if m:
+                size = (int(m.group(1)), int(m.group(2)))
+            m = re.search(r"region=(\d+),(\d+),(\d+),(\d+)", line)
+            if m:
+                region = tuple(int(m.group(i)) for i in range(1, 5))
+            continue
+        if not line.strip():
+            continue
+        body = re.sub(r"^\s*\d+ ", "", line.rstrip())  # optional row number
+        if len(body) % 2:
+            raise SystemExit(f"odd row length: {line!r}")
+        row = []
+        for k in range(0, len(body), 2):
+            t = body[k:k + 2]
+            if t not in TOKEN_INDEX:
+                raise SystemExit(f"unknown token {t!r} in row {len(rows)}")
+            row.append(TOKEN_INDEX[t])
+        rows.append(row)
+    widths = {len(r) for r in rows}
+    if len(widths) != 1:
+        raise SystemExit(f"rows differ in width: {sorted(widths)}")
+    return np.array(rows, np.uint8), size, region
+
+
+def cmd_txt(a):
+    idx = read_indexed(a.png)
+    h, w = idx.shape
+    sys.stdout.write(to_text(idx, (w, h), parse_region(a.region, w, h)))
+
+
+def cmd_png(a):
+    with open(a.txt) as f:
+        sub, size, region = from_text(f.read())
+    h, w = sub.shape
+    if region and size and (region[2], region[3]) != size and os.path.exists(a.png):
+        idx = read_indexed(a.png)  # a region view patches into the existing image
+        x, y = region[:2]
+        idx[y:y + h, x:x + w] = sub
+        write_indexed(idx, a.png)
+        print(f"patched {w}x{h} at {x},{y} into {a.png}")
+    else:
+        write_indexed(sub, a.png)
+        print(f"wrote {a.png} ({w}x{h})")
+
+
+def cmd_selftest(a):
+    import tempfile
+    rng = np.random.default_rng(1)
+    idx = rng.integers(0, len(PAL), (37, 23)).astype(np.uint8)
+    with tempfile.TemporaryDirectory() as d:
+        p, t = os.path.join(d, "a.png"), os.path.join(d, "a.txt")
+        write_indexed(idx, p)
+        with open(t, "w") as f:
+            f.write(to_text(read_indexed(p), (23, 37), (0, 0, 23, 37)))
+        os.remove(p)
+        cmd_png(argparse.Namespace(txt=t, png=p))
+        back = read_indexed(p)
+        assert np.array_equal(back, idx), "round trip changed pixels"
+        # region patch round trip
+        with open(t, "w") as f:
+            f.write(to_text(back, (23, 37), (3, 4, 5, 6)))
+        cmd_png(argparse.Namespace(txt=t, png=p))
+        assert np.array_equal(read_indexed(p), idx), "region patch changed pixels"
+        # RGBA input maps back to the same indices
+        Image.fromarray(to_rgba(idx), "RGBA").save(p)
+        assert np.array_equal(read_indexed(p), idx), "RGBA read changed pixels"
+    print(f"selftest ok: {len(PAL)} palette entries, txt/png round trip byte identical")
+
+
+# ---- lint ---------------------------------------------------------------------------
+def boundary_violations(idx):
+    h, w = idx.shape
+    pad = np.zeros((h + 2, w + 2), np.int32)
+    pad[1:-1, 1:-1] = idx
+    ramp_id = np.array([-1] + [[r[0] for r in RAMPS].index(RAMP_OF[i])
+                               for i in range(1, len(PAL))])
+    rid = ramp_id[pad]
+    centre = rid[1:-1, 1:-1]
+    edge_t = np.zeros((h, w), bool)
+    edge_o = np.zeros((h, w), bool)
+    for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+        n = rid[1 + dy:h + 1 + dy, 1 + dx:w + 1 + dx]
+        edge_t |= n == -1
+        edge_o |= (n != -1) & (n != centre)
+    steps = np.array([99] + STEP_OF[1:])[idx]
+    opaque = idx > 0
+    vt = opaque & edge_t & (steps > 1)
+    vo = opaque & edge_o & ~edge_t & (steps > 1)
+    return vt, vo, opaque & (edge_t | edge_o)
+
+
+def stats(idx_or_rgb, mask=None):
+    """Value and saturation of opaque (or masked) pixels, as fractions 0..1."""
+    if idx_or_rgb.ndim == 2:
+        sel = idx_or_rgb[(idx_or_rgb > 0) if mask is None else mask]
+        hsv = np.array([HSV[i] for i in sel])
+    else:
+        px = idx_or_rgb.reshape(-1, 3) if mask is None else idx_or_rgb[mask]
+        hsv = np.array([colorsys.rgb_to_hsv(*(c / 255)) for c in px])
+    return hsv[:, 1], hsv[:, 2]
+
+
+def cmd_lint(a):
+    idx = read_indexed(a.png)  # exits on colours not in the palette
+    opaque = idx > 0
+    n = int(opaque.sum())
+    print(f"{a.png}: {idx.shape[1]}x{idx.shape[0]}, {n} opaque pixels, all in palette")
+    used = np.bincount(idx[opaque], minlength=len(PAL))
+    for name, letter, hs, *_ in RAMPS:
+        counts = [used[INDEX_OF[(name, s)]] for s in range(len(hs))]
+        if sum(counts):
+            parts = " ".join(f"{letter}{s}:{c / n:4.0%}" for s, c in enumerate(counts))
+            print(f"  {name:6s} {sum(counts) / n:4.0%}  {parts}")
+    s, v = stats(idx)
+    print(f"  dark (value < 42) {np.mean(v < 0.42):.0%}, bright (value > 78) "
+          f"{np.mean(v > 0.78):.0%}, saturation > 70: {np.mean(s > 0.70):.0%}")
+    vt, vo, edge = boundary_violations(idx)
+    print(f"  outline: {int(edge.sum())} edge pixels; {int(vt.sum())} on transparency and "
+          f"{int(vo.sum())} against another ramp are not step 0 or 1")
+    if a.show:
+        ys, xs = np.nonzero(vt | vo)
+        print("  violations:", " ".join(f"{x},{y}" for x, y in list(zip(xs, ys))[:60]))
+    if a.strict and (vt.sum() or vo.sum()):
+        raise SystemExit(1)
+
+
+# ---- render / compare ---------------------------------------------------------------
+def background(spec, w, h):
+    name, _, step = spec.partition(":")
+    i = INDEX_OF[(name, int(step) if step else 3)]
+    return np.full((h, w, 4), (*PAL[i], 255), np.uint8)
+
+
+def composite(idx, bg):
+    rgba = to_rgba(idx)
+    if bg:
+        base = background(bg, idx.shape[1], idx.shape[0])
+        base[idx > 0] = rgba[idx > 0]
+        return base
+    return rgba
+
+
+def zoom(arr, z):
+    img = Image.fromarray(arr)
+    return img.resize((img.width * z, img.height * z), Image.NEAREST)
+
+
+def cmd_render(a):
+    idx = read_indexed(a.png)
+    out = a.out or os.path.splitext(a.png)[0] + f"-{a.zoom}x.png"
+    zoom(composite(idx, a.bg), a.zoom).save(out)
+    print(f"wrote {out}")
+
+
+def hist(x, bins=5):
+    c, _ = np.histogram(x, bins=bins, range=(0, 1))
+    return c / max(1, len(x))
+
+
+def cmd_compare(a):
+    out = os.path.abspath(a.out or os.path.join(
+        SHOTS, "compare-" + os.path.splitext(os.path.basename(a.png))[0] + ".png"))
+    if not out.startswith(SHOTS + os.sep):
+        raise SystemExit(f"compare writes only under {SHOTS} (it holds reference pixels)")
+    idx = read_indexed(a.png)
+    ref = np.array(Image.open(a.ref).convert("RGB"))
+    z = a.zoom
+    ours = zoom(composite(idx, a.bg), z).convert("RGB")
+    refz = zoom(ref, z)
+    W = refz.width + ours.width + 30
+    img = Image.new("RGB", (W, max(refz.height, ours.height) + 24), (40, 36, 44))
+    ImageDraw.Draw(img).text((10, 4), "reference (study only) | ours", fill="white")
+    img.paste(refz, (10, 18))
+    img.paste(ours, (20 + refz.width, 18))
+    img.save(out)
+    print(f"wrote {out}")
+    # Stats: our opaque pixels; on the reference the same positions when sizes match.
+    mask = idx > 0
+    rmask = mask if ref.shape[:2] == idx.shape else None
+    s1, v1 = stats(idx)
+    s2, v2 = stats(ref, rmask)
+    print("pixels: ours opaque" + (", ref at the same positions" if rmask is not None
+                                  else ", ref whole image"))
+    print(f"{'bin':10s} {'value ours':>10s} {'value ref':>10s} {'sat ours':>10s} {'sat ref':>10s}")
+    for k, (a1, a2, b1, b2) in enumerate(zip(hist(v1), hist(v2), hist(s1), hist(s2))):
+        print(f"{k * 20:3d}-{k * 20 + 20:<6d} {a1:10.0%} {a2:10.0%} {b1:10.0%} {b2:10.0%}")
+
+
+# ---- stamp --------------------------------------------------------------------------
+def shifted(st, shift):
+    if not shift:
+        return st
+    out = st.copy()
+    for i in np.unique(st):
+        if i:
+            r, s = RAMP_OF[i], STEP_OF[i]
+            top = max(k for (rr, k) in INDEX_OF if rr == r)
+            out[st == i] = INDEX_OF[(r, min(top, max(0, s + shift)))]
+    return out
+
+
+def paste(target, st, x, y):
+    h, w = target.shape
+    for dy in range(st.shape[0]):
+        for dx in range(st.shape[1]):
+            if st[dy, dx] and 0 <= x + dx < w and 0 <= y + dy < h:
+                target[y + dy, x + dx] = st[dy, dx]
+
+
+def cmd_stamp(a):
+    target = read_indexed(a.target)
+    if a.list:  # lines: stamp.png x y [shift]; '#' comments; paths relative to the list
+        base = os.path.dirname(os.path.abspath(a.list))
+        cache, n = {}, 0
+        with open(a.list) as f:
+            for line in f:
+                line = line.split("#")[0].split()
+                if not line:
+                    continue
+                p = os.path.join(base, line[0])
+                if p not in cache:
+                    cache[p] = read_indexed(p)
+                paste(target, shifted(cache[p], int(line[3]) if len(line) > 3 else 0),
+                      int(line[1]), int(line[2]))
+                n += 1
+        print(f"stamped {n} times into {a.target}")
+    else:
+        paste(target, shifted(read_indexed(a.stamp), a.shift), a.x, a.y)
+        print(f"stamped {a.stamp} at {a.x},{a.y} into {a.target}")
+    write_indexed(target, a.target)
+
+
+def cmd_outline(a):
+    """Sets every opaque pixel touching transparency to step 0 of its own ramp."""
+    idx = read_indexed(a.png)
+    vt, _, _ = boundary_violations(idx)
+    if a.all:  # also step 1 pixels on the edge
+        h, w = idx.shape
+        pad = np.pad(idx, 1)
+        edge = np.zeros_like(idx, bool)
+        for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+            edge |= pad[1 + dy:h + 1 + dy, 1 + dx:w + 1 + dx] == 0
+        vt = edge & (idx > 0)
+    ys, xs = np.nonzero(vt)
+    for y, x in zip(ys, xs):
+        if a.ramp is None or RAMP_OF[idx[y, x]] == a.ramp:
+            idx[y, x] = INDEX_OF[(RAMP_OF[idx[y, x]], 0)]
+    write_indexed(idx, a.png)
+    print(f"outlined {len(ys)} pixels in {a.png}")
+
+
+def cmd_new(a):
+    write_indexed(np.zeros((a.h, a.w), np.uint8), a.png)
+    print(f"wrote empty {a.w}x{a.h} {a.png}")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    sub = p.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("txt", help="print an image as a text grid")
+    s.add_argument("png")
+    s.add_argument("--region", help="x,y,w,h")
+    s.set_defaults(f=cmd_txt)
+    s = sub.add_parser("png", help="write a text grid back to an indexed PNG "
+                       "(a region view patches into the existing PNG)")
+    s.add_argument("txt")
+    s.add_argument("png")
+    s.set_defaults(f=cmd_png)
+    s = sub.add_parser("selftest", help="check the txt/png round trip")
+    s.set_defaults(f=cmd_selftest)
+    s = sub.add_parser("lint", help="palette, ramp shares, dark and bright share, outline")
+    s.add_argument("png")
+    s.add_argument("--show", action="store_true", help="list outline violation positions")
+    s.add_argument("--strict", action="store_true", help="exit 1 on outline violations")
+    s.set_defaults(f=cmd_lint)
+    s = sub.add_parser("render", help="zoomed PNG, optionally on a flat ramp tone")
+    s.add_argument("png")
+    s.add_argument("--zoom", type=int, default=4)
+    s.add_argument("--bg", help="ramp[:step], e.g. grass or grass:2 (default step 3)")
+    s.add_argument("--out")
+    s.set_defaults(f=cmd_render)
+    s = sub.add_parser("compare", help="side by side with a reference, plus stats")
+    s.add_argument("png")
+    s.add_argument("ref")
+    s.add_argument("--zoom", type=int, default=4)
+    s.add_argument("--bg", default="grass")
+    s.add_argument("--out", help="must be under docs/reference/stardew/screenshots/")
+    s.set_defaults(f=cmd_compare)
+    s = sub.add_parser("stamp", help="paste a stamp (index 0 skipped); or --list a file")
+    s.add_argument("stamp", nargs="?")
+    s.add_argument("target")
+    s.add_argument("x", type=int, nargs="?", default=0)
+    s.add_argument("y", type=int, nargs="?", default=0)
+    s.add_argument("--shift", type=int, default=0, help="move every pixel N steps on its ramp")
+    s.add_argument("--list", help="placement file: stamp.png x y [shift] per line")
+    s.set_defaults(f=cmd_stamp)
+    s = sub.add_parser("outline", help="set edge pixels (touching transparency) to step 0")
+    s.add_argument("png")
+    s.add_argument("--ramp", help="only this ramp, e.g. leaf")
+    s.add_argument("--all", action="store_true", help="also step 1 edge pixels")
+    s.set_defaults(f=cmd_outline)
+    s = sub.add_parser("new", help="write an empty (transparent) indexed PNG")
+    s.add_argument("png")
+    s.add_argument("w", type=int)
+    s.add_argument("h", type=int)
+    s.set_defaults(f=cmd_new)
+    a = p.parse_args()
+    if a.cmd == "stamp" and a.list and a.stamp and not a.target:
+        a.target = a.stamp
+    a.f(a)
+
+
+if __name__ == "__main__":
+    main()

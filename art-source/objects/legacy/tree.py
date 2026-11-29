@@ -1,3 +1,4 @@
+# Legacy: this script only seeded art-source/objects/tree.png; the PNG is the source now.
 # Style object study (note 99, rule 11): a leafy tree drawn from hand-authored pixel
 # stamps, not procedural noise. Every pixel is original; the palette comes from the
 # rule-built ramps (ramp() copied from make_basics.py), never from the reference.
