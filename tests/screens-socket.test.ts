@@ -116,7 +116,7 @@ describe("guest screens, group 1, over real sockets", () => {
       await ask(ann, { kind: "ship", id: "parsnip", n: 3 }),
     ).toBeUndefined();
     expect(g.bin.each()[0]?.by).toBe(ann.id);
-    expect(copy.bin.each()[0]?.by).toBe(ann.id);
+    await until(() => copy.bin.each()[0]?.by === ann.id);
     await ask(ann, { kind: "close" });
 
     // A chest: one at a time, moves judged by the host, the copy follows.
