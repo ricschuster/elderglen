@@ -97,3 +97,18 @@ Columns: 8
 250 193 160	paint 5
  39 219  57	emerald 0
  90 247  84	emerald 1
+  4  36  28	turf 0
+  8  66  45	turf 1
+ 14  97  50	turf 2
+ 27 133  37	turf 3
+ 54 163  26	turf 4
+100 196  35	turf 5
+160 227  73	turf 6
+201 245 113	turf 7
+191 117  27	earth 0
+207 133  31	earth 1
+ 66  27   8	wet 0
+ 97  46  12	wet 1
+112  59  16	wet 2
+122  66  17	wet 3
+138  80  22	wet 4

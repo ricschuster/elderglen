@@ -54,6 +54,21 @@ RAMPS = [
     # patch; the hue still sits a little yellower than the leaf mids (rule 1). Not an
     # outline ramp: its pixels stay inside the crown, never on the edge.
     ("emerald", "E", [126, 118], [82, 66], [86, 97]),
+    # Ground tiles (note 116). TURF: the grass ground's own eight step ramp, so the tone
+    # zones, the grass lip and cast shadows are plain step shifts (one down for shade, one
+    # up for sunlit, two down for a cast shadow) with headroom at both ends. GRASS has no
+    # step below 0 or above 5 and its bulk (50, 62) sits a touch under rule 4's 52 to 64.
+    # The swatch uses U2 to U5 (bulk U3 and U4 at 52 and 64, U5 the light tenth at 77).
+    # Hue bends from teal to yellow green (rule 1), saturation high to the darkest (rule 2).
+    ("turf", "U", [166, 158, 146, 126, 108, 96, 86, 80], [90, 88, 86, 80, 84, 82, 68, 54],
+     [14, 26, 38, 52, 64, 77, 89, 96]),
+    # EARTH: two near tones either side of DIRT 2 (value 78) for field earth's fine grain
+    # (rule 4: two or three tones about 0.02 to 0.04 apart in value). The path is one step
+    # lighter, on DIRT 3 and GRAIN, which already are its near tones.
+    ("earth", "Y", [33, 35], [86, 85], [75, 81]),
+    # WET: tilled soil watered, the SOIL hue darker, step for step (S0 to V0 and so on),
+    # so the wet bed is the dry pieces recoloured (note 115 decision 6).
+    ("wet", "V", [20, 24, 27, 28, 30], [88, 88, 86, 86, 84], [26, 38, 44, 48, 54]),
 ]
 
 # Entry 0 is a placeholder for transparency, so palette indices match the indexed PNGs
