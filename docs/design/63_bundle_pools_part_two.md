@@ -229,8 +229,29 @@ No em dashes. `{name}` is the player. The scene is short.
 >
 > Old Greencoat
 
-Left open: the exact camera shots, which villagers stand where (spots with the
-Hearthwell layout, note 77), and the hat each villager wears.
+Left open: which villagers stand where (spots with the Hearthwell layout, note
+77; the broken bridge is at (111,62)), the hat list per villager, and the lines of
+the two replies.
+
+### Owner answers 2026-11-29 (#603)
+
+- **Camera: pan, then hold.** The scene opens on the town square, pans east along
+  the road past the gathered villagers to the bridge, and holds there for the
+  speech and the letter. One move, so it reads like an arrival. (Stardew opens on
+  the whole town gathered, then moves inside for the speeches, saved Community
+  Center page.)
+- **Hats: one signature hat per villager.** Each villager gets a hat of their own,
+  worn in this scene and at the Hat Parade. Needs a hat list per villager
+  (placeholder art for now). Stardew has balloons and no hat theme (saved
+  Community Center page), so this is ours.
+- **The player gets two replies (Stardew).** At one point in the scene the player
+  picks one of two replies, and one or two lines after it differ. Stardew's
+  ceremony has a two-way choice at a tense moment (saved Community Center page);
+  ours stays warm, with no rival. Draft (assistant's placeholder): after Old
+  Greencoat's "people who have waited a long time for a visitor", the player says
+  either "I will go soon." (Greencoat: "Good. Pack something warm.") or "The
+  valley comes first." (Greencoat: "Spoken like a farmer. The road will wait.").
+  Either way he hands over the letter, and nothing else changes.
 
 ## Bundles 20, 24 and 26 (owner answers 2026-11-11)
 
