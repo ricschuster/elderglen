@@ -63,6 +63,11 @@ file names, the export script, the loader and how seasons and tints are kept.
 
 Still open: whether portraits stay pencil (note 15) or become pixel art. Owner asked
 whether a pencil drawing can be the base of a pixel portrait (2026-11-29).
+Test the same day (`art-source/witch-pixel-portrait-test/`, `compare.png`): the witch drawing,
+cropped to head and shoulders, shrunk to 64 by 64, each part sorted by material onto its own
+ramp, a tinted outline, then a hand pass on the face (eyes, mouth, blush). Shrinking and
+cutting the colours alone gives mud (`auto-steps-only.png`); the material ramps and the
+hand-drawn face are what make it read. Waits on the owner's look.
 
 ## Checks
 

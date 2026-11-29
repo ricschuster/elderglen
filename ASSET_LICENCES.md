@@ -19,6 +19,7 @@ content licence in `LICENSE-CONTENT.md` (CC BY-NC 4.0). The one exception is the
 | Menu screen frame                          | `src/scenes/art.ts`           | CC BY-NC 4.0 |
 | UI buttons and toolbar slots               | Plain shapes in scenes        | CC BY-NC 4.0 |
 | Witch test drawing (not used in game yet)  | `art-source/`, `public/art/`  | CC BY-NC 4.0 |
+| Witch pixel portrait test (not in game)    | `art-source/witch-pixel-portrait-test/` | CC BY-NC 4.0 |
 | Fonts                                      | The browser's monospace       | Not shipped  |
 | Audio: effects, ambient, placeholder music | `scripts/audio/` (synth)      | CC BY-NC 4.0 |
 | Audio: downloaded music                    | `docs/audio/LICENCES.md`      | CC0 per row  |
