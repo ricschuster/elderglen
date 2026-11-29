@@ -1,6 +1,6 @@
 # 115 Sprite sheet pipeline
 
-Status: **draft** (2026-11-29). The owner chose image files seeded from the code art (note 99,
+Status: **settled in outline** (2026-11-29; details still open, see the end). The owner chose image files seeded from the code art (note 99,
 2026-11-29). This note designs how that works: where the files live, how they are laid out
 and named, how today's code art becomes the first sheets, how the game loads them, and how
 the code painters retire. It changes no rule, number or map layout. Open questions are at
@@ -100,19 +100,19 @@ facings and a four frame walk.
   (palette indexed edits, looking at each result as an image), so no editor is required. The
   owner may open any sheet in any PNG editor to look or touch up. Aseprite stays optional; it
   has a command line mode Claude could drive if layered working files are ever wanted.
-- **The land: under discussion.** See below.
+- **The land: autotile sheets with a detail layer** (owner chose, after discussing
+  consistency). The ground and walls come from autotile sheets picked by the map painter (the
+  twelve ids and ADR 0014 stay), so every edge looks the same on every map and a fixed piece
+  fixes everywhere; a few variant pieces picked at random break up open ground. Buildings,
+  trees, rocks and fences are whole sprites (note 99). A sparing, hand-placed detail layer
+  adds one-off touches where a map needs character (the square, festival spots). Not Stardew,
+  which places every tile by hand (saved page Modding:Maps). Left to design: the piece set
+  per ground type (16 or 47), and how the detail layer is stored in the map files.
 
-## Open questions for the owner
+## Still open
 
-1. The editor. Recommended: Aseprite (paid, or free to build from source); LibreSprite is a
-   free fork with fewer features. Any editor that saves PNG works with this layout. Stardew:
-   drawn by its solo developer in a general image editor, from memory, not checked.
-2. The land. Recommended: autotile sheets picked by the existing map painter, keeping the
-   twelve ids and ADR 0014. Stardew: each map is tiles placed by hand from tile sheets (PNG
-   images) in a map editor such as Tiled (saved page Modding:Maps); for us that means redoing
-   every map in Tiled with real tilesets.
-3. People. Recommended: move to the note 15 body (16 by 32, four facings, walk frames) as part
-   of this work. Stardew: each villager's sheet is frames of exactly 16 by 32 with movement
-   frames, and portraits are 64 by 64 frames, one per emotion (saved page Modding:NPC data).
-4. Who draws. Recommended: Claude improves sheets family by family with the owner's review,
-   and a hired pixel artist is an option later for people and portraits.
+- The piece set per ground type: 16 pieces (corners only) or 47 (every edge and corner case).
+- How the detail layer sits in the map files (a Tiled layer with its own small tileset is the
+  likely fit with ADR 0014).
+- The sheet list and cell names per family, made by the export script.
+- Portraits: pencil or pixel, after the owner's look at the witch test (note 99).
