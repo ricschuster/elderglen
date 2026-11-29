@@ -1,0 +1,8 @@
+# Tree round 7: leaves stamped over the hand drawn limbs (objects/tree-wood.png), so the
+# limbs rise into the foliage and vanish rather than end as lines. Use with
+# --mass ../objects/tree-mass.png.
+leaf-k.png 10 45
+leaf-g.png 14 50
+leaf-k.png 39 44
+leaf-g.png 36 49 -1
+leaf-k.png 25 47

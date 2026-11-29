@@ -217,12 +217,18 @@ def cmd_selftest(a):
 
 
 # ---- lint ---------------------------------------------------------------------------
-def boundary_violations(idx):
+def boundary_violations(idx, groups=()):
+    """Edge pixels that are not step 0 or 1. groups: lists of ramp names that count as one
+    material (leaf and emerald), so a seam between them is not an edge."""
     h, w = idx.shape
     pad = np.zeros((h + 2, w + 2), np.int32)
     pad[1:-1, 1:-1] = idx
-    ramp_id = np.array([-1] + [[r[0] for r in RAMPS].index(RAMP_OF[i])
-                               for i in range(1, len(PAL))])
+    names = [r[0] for r in RAMPS]
+    alias = {n: n for n in names}
+    for g in groups:
+        for n in g:
+            alias[n] = g[0]
+    ramp_id = np.array([-1] + [names.index(alias[RAMP_OF[i]]) for i in range(1, len(PAL))])
     rid = ramp_id[pad]
     centre = rid[1:-1, 1:-1]
     edge_t = np.zeros((h, w), bool)
@@ -263,7 +269,12 @@ def cmd_lint(a):
     s, v = stats(idx)
     print(f"  dark (value < 42) {np.mean(v < 0.42):.0%}, bright (value > 78) "
           f"{np.mean(v > 0.78):.0%}, saturation > 70: {np.mean(s > 0.70):.0%}")
-    vt, vo, edge = boundary_violations(idx)
+    groups = [g.split(",") for g in (a.group or [])]
+    for g in groups:
+        bad = [n for n in g if n not in LETTER]
+        if bad:
+            raise SystemExit(f"unknown ramp in --group: {', '.join(bad)}")
+    vt, vo, edge = boundary_violations(idx, groups)
     print(f"  outline: {int(edge.sum())} edge pixels; {int(vt.sum())} on transparency and "
           f"{int(vo.sum())} against another ramp are not step 0 or 1")
     if a.show:
@@ -354,6 +365,24 @@ def shifted(st, shift, floor=0):
     return out
 
 
+def shifted_set(st, shift, floor=0):
+    """Moves a stamp's steps up or down its ramp as one set (tree round 7): the shift is
+    clamped so the stamp's darkest pixel stays at or above floor (unless it already sat
+    below it) and its lightest at or below the ramp top, so the lit edge, the body and the
+    dark edge keep their distinct steps instead of collapsing onto one tone."""
+    if not shift:
+        return st
+    out = st.copy()
+    for r in {RAMP_OF[i] for i in np.unique(st) if i}:
+        ids = [i for i in np.unique(st) if i and RAMP_OF[i] == r]
+        lo, hi = min(STEP_OF[i] for i in ids), max(STEP_OF[i] for i in ids)
+        top = max(k for (rr, k) in INDEX_OF if rr == r)
+        eff = max(min(shift, top - hi), min(0, floor - lo))
+        for i in ids:
+            out[st == i] = INDEX_OF[(r, min(top, max(0, STEP_OF[i] + eff)))]
+    return out
+
+
 def paste(target, st, x, y, clip=None):
     """Index 0 is skipped; with clip (a mass map), so is every pixel whose mass zone is
     transparent or on another ramp (roof stamps stay on the roof, planks on the wall)."""
@@ -371,6 +400,10 @@ def paste(target, st, x, y, clip=None):
 # goes below step 1 (so the gaps stay a step above the outline) except in the deep shadow
 # (zone 0 or 1), where the highlights go and the gaps merge into the darkest tone.
 MASS_SHIFT = [(-4, 0), (-4, 0), (-2, 1), (-1, 1), (-1, 1), (0, 1), (1, 1)]
+# Stamps placed by their centre (leaves) move as a set, see shifted_set: (shift, floor,
+# merge). Only the deep shadow (zone 0 or 1) merges the tones (old per pixel clamp).
+MASS_SET = [(-4, 0, True), (-4, 0, True), (-2, 0, False), (-1, 1, False), (-1, 1, False),
+            (0, 1, False), (1, 1, False)]
 
 
 def paste_zoned(target, st, x, y, mass, shift, clip):
@@ -392,7 +425,14 @@ def mass_shift(mass, st, x, y):
     cx, cy = x + st.shape[1] // 2, y + st.shape[0] // 2
     if not (0 <= cy < mass.shape[0] and 0 <= cx < mass.shape[1]) or not mass[cy, cx]:
         return None
-    return MASS_SHIFT[min(6, STEP_OF[mass[cy, cx]])]
+    return MASS_SET[min(6, STEP_OF[mass[cy, cx]])]
+
+
+def zoned(st, shift, m):
+    """A stamp moved by its zone m = (shift, floor, merge) plus its own shift."""
+    if m[2]:
+        return shifted(st, shift + m[0], m[1])
+    return shifted_set(st, shift + m[0], m[1])
 
 
 def cmd_stamp(a):
@@ -420,26 +460,23 @@ def cmd_stamp(a):
                 for j in range(ny):
                     for i in range(nx):
                         x, y = x0 + i * dx, y0 + j * dy
-                        shift, floor = base_shift, 0
+                        m = (0, 0, True)
                         if mass is not None:
                             m = mass_shift(mass, cache[p], x, y)
                             if m is None:  # the mass map is also the silhouette
                                 continue
-                            shift, floor = shift + m[0], m[1]
                         if a.pixel:  # each pixel takes the zone under it
                             paste_zoned(target, cache[p], x, y, mass, base_shift, clip)
                         else:
-                            paste(target, shifted(cache[p], shift, floor), x, y, clip)
+                            paste(target, zoned(cache[p], base_shift, m), x, y, clip)
                         n += 1
         print(f"stamped {n} times into {a.target}")
     else:
         st = read_indexed(a.stamp)
-        shift, floor = a.shift, 0
+        m = (0, 0, True)
         if mass is not None:
-            m = mass_shift(mass, st, a.x, a.y)
-            if m is not None:
-                shift, floor = shift + m[0], m[1]
-        paste(target, shifted(st, shift, floor), a.x, a.y, clip)
+            m = mass_shift(mass, st, a.x, a.y) or m
+        paste(target, zoned(st, a.shift, m), a.x, a.y, clip)
         print(f"stamped {a.stamp} at {a.x},{a.y} into {a.target}")
     write_indexed(target, a.target)
 
@@ -461,6 +498,37 @@ def cmd_outline(a):
             idx[y, x] = INDEX_OF[(RAMP_OF[idx[y, x]], 0)]
     write_indexed(idx, a.png)
     print(f"outlined {len(ys)} pixels in {a.png}")
+
+
+def cmd_recolour(a):
+    """Maps tokens to other tokens (L6=E1,L5=E0), optionally only inside a region and only
+    where a mass map shows one of the given zones."""
+    idx = read_indexed(a.png)
+    h, w = idx.shape
+    pairs = {}
+    for item in a.map.split(","):
+        src, _, dst = item.partition("=")
+        if src not in TOKEN_INDEX or dst not in TOKEN_INDEX or "." in src + dst:
+            raise SystemExit(f"bad mapping {item!r}: use tokens such as L6=E1")
+        pairs[TOKEN_INDEX[src]] = TOKEN_INDEX[dst]
+    sel = np.zeros((h, w), bool)
+    x, y, rw, rh = parse_region(a.region, w, h)
+    sel[y:y + rh, x:x + rw] = True
+    if a.mass:
+        mass = read_indexed(a.mass)
+        if a.zone:
+            zones = [TOKEN_INDEX[t] for t in a.zone.split(",")]
+            sel &= np.isin(mass, zones)
+        else:
+            sel &= mass > 0
+    out = idx.copy()
+    n = 0
+    for src, dst in pairs.items():
+        hit = sel & (idx == src)
+        out[hit] = dst
+        n += int(hit.sum())
+    write_indexed(out, a.png)
+    print(f"recoloured {n} pixels in {a.png}")
 
 
 def cmd_new(a):
@@ -486,6 +554,8 @@ def main():
     s.add_argument("png")
     s.add_argument("--show", action="store_true", help="list outline violation positions")
     s.add_argument("--strict", action="store_true", help="exit 1 on outline violations")
+    s.add_argument("--group", action="append", help="ramps that are one material for the "
+                   "outline check, e.g. leaf,emerald (repeatable)")
     s.set_defaults(f=cmd_lint)
     s = sub.add_parser("render", help="zoomed PNG, optionally on a flat ramp tone")
     s.add_argument("png")
@@ -521,6 +591,14 @@ def main():
     s.add_argument("--ramp", help="only this ramp, e.g. leaf")
     s.add_argument("--all", action="store_true", help="also step 1 edge pixels")
     s.set_defaults(f=cmd_outline)
+    s = sub.add_parser("recolour", help="map steps to other steps (L6=E1,L5=E0) in a "
+                       "region or mass zone")
+    s.add_argument("png")
+    s.add_argument("map", help="comma separated token pairs, e.g. L6=E1,L5=E0")
+    s.add_argument("--region", help="x,y,w,h (default the whole image)")
+    s.add_argument("--mass", help="mass map PNG: only where it is opaque, or in --zone")
+    s.add_argument("--zone", help="with --mass: zone tokens, e.g. L6,L5")
+    s.set_defaults(f=cmd_recolour)
     s = sub.add_parser("new", help="write an empty (transparent) indexed PNG")
     s.add_argument("png")
     s.add_argument("w", type=int)
