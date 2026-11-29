@@ -29,7 +29,8 @@ Headless run 2026-11-21, `playtest:sweep` with `KIND=festival` (11 runs, 70 s) p
 - pass (owner, browser, 2026-11-29, #876 build): Hat Parade by hand. The whole map is shut before 12:00, villagers are already in place at opening, the clock stops while inside, talking to Cuthbert starts the march (the clock runs 14:00 to its end), and leaving asks "Leave the Hat Parade?".
 - pass (owner, browser, 2026-11-29): Seedswap Fair in the Forest, the same as the Hat Parade. Found: leaving let the player walk on to wherever they were going; Stardew sends them home. Fixed: leaving puts each player at their own door on the farm (note 14, SC-227).
 - todo: leaving any festival lands at the farmhouse door (a guest at their cabin door), the hunt and the ice judging send you home a moment after the result, and a guest's own Feast letter with two players.
-- todo: a festival held in place (Seedswap, Hat Parade, Lamplight, Frostday, Cake Day, Midwinter) joins and stops the clock the moment you step onto its map once open; leaving that map by any exit asks "Leave the X?".
+- pass (owner, browser, 2026-11-29): Seedswap Fair joins and stops the clock on entering the Forest once open, and leaving the Forest asks "Leave the Seedswap Fair?" (note 82 decision 11).
+- todo: the same map-entry join for the other festivals held in place (Hat Parade, Lamplight, Frostday, Cake Day, Midwinter).
 - owner: festival looks and feel with the crowd walking (art is placeholder), and the Stardew festival rows still open.
 
 ## Mines and combat
