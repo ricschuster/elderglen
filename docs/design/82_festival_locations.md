@@ -41,7 +41,11 @@ Hearthwell south green: only the Harvest Showing is on the green now.
     festival map as built (note 66); the walk before it costs normal time. The
     way home still asks first. The note 66 built behaviour (the farm sign sends
     the player to the green or hedge) changes to a plain exit walk when the
-    Hearthwell variants are built.
+    Hearthwell variants are built. **Joining a festival held in place (owner,
+    2026-11-29, Stardew):** stepping onto the map it is held on while it is open
+    joins it, and the clock stops from there, not from its clearing or street.
+    Leaving that map asks first. The Night Market, an evening festival that does
+    not take over the day, is not joined this way.
 12. **Festival areas are shut before the festival opens (owner, 2026-11-11, a
     side point).** On a festival day the festival's place cannot be entered
     before its opening time, as in Stardew (saved Egg Festival page: entering

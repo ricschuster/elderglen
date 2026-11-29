@@ -383,8 +383,10 @@ export function festivalGateHolds(day: number): string[] {
 /**
  * Walking into a festival held in place (note 82: the Forest clearing and lake,
  * the Beach, the Hearthwell street and square, the hall). The festival has no
- * map of its own, so it is joined the moment the player stands in its place
- * while it is open. Returns the festival when this step newly joined it.
+ * map of its own, so it is joined the moment the player stands anywhere on the
+ * map it is held on while it is open (owner 2026-11-29, Stardew: the festival,
+ * and its stopped clock, start on entering the map). Returns the festival when
+ * this step newly joined it.
  */
 export function walkIntoPlace(
   g: GameState,
@@ -397,7 +399,7 @@ export function walkIntoPlace(
   const f = festivalDayToday(day);
   if (!f || festivalMapFor(f, dateOf(day).year)) return undefined;
   const p = festivalPlace(f, hallRestored, dateOf(day).year);
-  if (p.map !== mapId || !inZone(p.zone, x, y)) return undefined;
+  if (p.map !== mapId) return undefined;
   if (g.festivalsJoined.includes(joinKey(f, day))) return undefined;
   return enterFestival(g);
 }

@@ -26,7 +26,6 @@ import {
   festivalDayToday,
   festivalMapFor,
   festivalPlace,
-  inZone,
   leaveFestival,
   type Festival,
 } from "./festivals";
@@ -418,16 +417,12 @@ export class RoomFestival {
     at: Standing | undefined,
   ): string | undefined {
     const year = dateOf(this.g.day.clock.day).year;
-    // A festival held in place is entered by standing in its place. A festival with its own map is entered
+    // A festival held in place is entered by standing on the map it is held on (owner 2026-11-29, Stardew). A festival with its own map is entered
     // through its gate, which the scene walks the player through once this is accepted (no position check).
     if (at && !festivalMapFor(f, year)) {
       const p = festivalPlace(f, hallRestored(this.g.hall), year);
       const t = this.tileOf(at);
-      if (
-        resolveMapId(at.map, this.g.farmType) !== p.map ||
-        !t ||
-        !inZone(p.zone, t.x, t.y)
-      )
+      if (resolveMapId(at.map, this.g.farmType) !== p.map || !t)
         return "Walk into the festival to go in.";
     }
     const problem = gate.entered.has(by)
