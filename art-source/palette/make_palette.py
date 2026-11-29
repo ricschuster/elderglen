@@ -40,6 +40,11 @@ RAMPS = [
      [36, 42, 52, 62, 74, 86, 95, 99]),
     # PAINT: the painted door and shutters, a softer red (lower saturation in the light).
     ("paint", "A", [346, 354, 2, 8, 14, 22], [90, 82, 70, 60, 50, 36], [36, 52, 70, 82, 92, 98]),
+    # EMERALD: two cool bright steps for the tree crown's light cap (tree round 6), so the
+    # cap reads emerald rather than lime. They replace leaf 5 and 6 in the cap by hand
+    # patch; the hue still sits a little yellower than the leaf mids (rule 1). Not an
+    # outline ramp: its pixels stay inside the crown, never on the edge.
+    ("emerald", "E", [126, 118], [82, 66], [86, 97]),
 ]
 
 # Entry 0 is a placeholder for transparency, so palette indices match the indexed PNGs
