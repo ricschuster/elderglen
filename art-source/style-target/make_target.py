@@ -1,8 +1,18 @@
 # Style target mock-up (note 99): one farm start corner and one villager, painted from a
 # draft palette, rendered twice: A outline all round (Stardew, from memory), B outline one
 # step lighter on the lit top and left. Run: python3 make_target.py (writes PNGs here).
+import colorsys
+import os
+import sys
+
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+
+# Test strip switches (2026-11-29, after v7): VARIANT=A|B|C renders one variant and stops.
+# hue: outline in a dark shade of the thing's own colour; warm: warm shadows and highlights;
+# tufts: grass and dirt drawn as clean tufts, not scattered pixels; round: rounded volume.
+VAR = os.environ.get("VARIANT", "")
+FLAGS = {"A": set(), "B": {"hue"}, "C": {"hue", "warm", "tufts", "round"}}.get(VAR, set())
 
 T = 16
 GW, GH = 20, 12
@@ -16,15 +26,15 @@ def hx(s):
 
 # Draft palette. Each ramp: tone 0 (darkest, cool) .. 4 (lightest, warm).
 LAND = {  # ring 1 land palette: would be swapped per ring or region
-    "grass": ["#123a2e", "#1e6634", "#3a962e", "#68be30", "#b2e44c"],
-    "leaf": ["#0f2a28", "#1c5232", "#2f8030", "#58ae34", "#a2dc4a"],
+    "grass": ["#123a2e", "#22702e", "#44a01c", "#70c425", "#b6e64a"],
+    "leaf": ["#10302a", "#1e5e30", "#349030", "#62bc30", "#b0e650"],
     "soil": ["#2a1620", "#46282a", "#663e30", "#8a5a3a", "#ae7c4c"],
     "path": ["#5e3426", "#9c5e2e", "#cc8a38", "#e8b04e", "#fad888"],
-    "wood": ["#3a2128", "#6a3e2e", "#9a6236", "#c88a48", "#ecc06c"],
+    "wood": ["#3e1e24", "#74402a", "#a86630", "#d89040", "#f6c464"],
     "stone": ["#2d2e45", "#4b4f66", "#767c8a", "#a8aeb2", "#e2e4d6"],
-    "roof": ["#3a1a2a", "#7a2e30", "#b44a34", "#e0703e", "#ffa45c"],
+    "roof": ["#4a1426", "#8c2a2c", "#c84432", "#ee7040", "#ffaa5e"],
     "water": ["#1c2d58", "#294e86", "#3a78b2", "#64b0d8", "#b4e6f0"],
-    "plaster": ["#58484c", "#8a786c", "#bcaa8e", "#e2d2ac", "#fff4d4"],
+    "plaster": ["#5e4044", "#9a7462", "#d0aa7c", "#f2d29a", "#fff4d0"],
 }
 CORE = {  # shared in every ring: people, cloth, accents
     "skin": ["#4a2a2e", "#8a4e44", "#c27a5e", "#e6a682", "#f7d0aa"],
@@ -34,6 +44,14 @@ CORE = {  # shared in every ring: people, cloth, accents
     "gold": ["#5a3a1e", "#9a6a22", "#d8a432", "#f2d24c", "#fff2a6"],
     "red": ["#4a1a2a", "#8a2630", "#c63c36", "#e66a48", "#f6a070"],
 }
+if "warm" in FLAGS:  # shadows stay warm (no teal or blue in the dark tones), highlights golden
+    LAND.update({
+        "grass": ["#1c4626", "#2c7424", "#4ca21a", "#7cc422", "#c2e64a"],
+        "leaf": ["#173a24", "#24642a", "#3c962a", "#6cc02c", "#bce64c"],
+        "stone": ["#3a2c34", "#625458", "#928682", "#c0b8a8", "#f0e8d2"],
+        "soil": ["#2e1418", "#4c2626", "#6c3e2c", "#905a36", "#b67e48"],
+    })
+    CORE.update({"cloth": ["#2a2448", "#3e4072", "#5866a6", "#7c94c8", "#b2c8e4"]})
 RAMPS = {k: [hx(c) for c in v] for k, v in {**LAND, **CORE}.items()}
 NAMES = list(RAMPS)
 MID = {n: i for i, n in enumerate(NAMES)}
@@ -43,9 +61,19 @@ INK = {"warm": hx("#26121c"), "cool": hx("#121a2e"), "green": hx("#0e221c")}
 FAM = {n: "green" if n in ("grass", "leaf") else "cool" if n in ("stone", "water", "cloth") else "warm" for n in NAMES}
 
 
+def hue_ink(n):
+    r, g, b = [c / 255 for c in RAMPS[n][1]]
+    h, s_, v = colorsys.rgb_to_hsv(r, g, b)
+    r, g, b = colorsys.hsv_to_rgb(h, min(1, s_ * 1.2 + 0.15), max(0.22, v * 0.72))
+    return (round(r * 255), round(g * 255), round(b * 255))
+
+
+HUEINK = {n: hue_ink(n) for n in NAMES}
+
+
 def col(n, t):
     if t < 0:
-        return INK[FAM[n]]
+        return HUEINK[n] if "hue" in FLAGS else INK[FAM[n]]
     return RAMPS[n][min(4, t)]
 
 
@@ -144,28 +172,62 @@ def put_px(x, y, n, t):
 # v5: the ground is textured all over, low in contrast (screenshots, 2026-11-29). Grass is a
 # field of small blade marks on three zones: shade, mid, sun.
 zn = vnoise(36)
-zone = np.where(zn < 0.2, 1, np.where(zn > 0.62, 3, 2))
+# v7: zone borders are dithered (a jittered noise picks each pixel's zone), so the zones read
+# as soft light and shade, not blotches; less shade overall
+zj = zn + (rng.random((PH, PW)) - 0.5) * 0.06
+if "tufts" in FLAGS:
+    zj = zn  # the tufts themselves break the zone border
+zone = np.where(zj < 0.17, 1, np.where(zj > 0.6, 3, 2))
 for t in (1, 2, 3):
     paint(zone == t, "grass", t)
-for gy in range(0, PH + 2, 3):
-    for gx in range(0, PW + 2, 3):
-        x = gx + int(rng.integers(0, 3)) + (1 if (gy // 3) % 2 else 0)
-        y = gy + int(rng.integers(0, 3))
-        if not (0 <= x < PW and 0 <= y < PH):
-            continue
-        b = int(zone[y, x])
-        r = rng.random()
-        if r < 0.55:  # a V of two blades
-            put_px(x - 1, y - 1, "grass", b + 1)
-            put_px(x + 1, y - 1, "grass", b + 1)
-            put_px(x, y, "grass", b + 1)
-            put_px(x, y + 1, "grass", b - 1)
-        elif r < 0.85:  # one blade
-            put_px(x, y - 1, "grass", b + 1 + (rng.random() < 0.15))
-            put_px(x, y, "grass", b + 1)
-            put_px(x, y + 1, "grass", b - 1)
-        else:  # a dark gap
-            put_px(x, y, "grass", max(0, b - 1))
+# A drawn tuft: a fan of blades. U lit blade (base+1), T tip (base+2), D shade (base-1).
+TUFT = [
+    "....T....",
+    "..T.U..T.",
+    "..U.U..U.",
+    "T.U.UU.U.",
+    "U.UUUU.UU",
+    "UUUDUUUDU",
+    ".DD.DDD..",
+]
+if "tufts" in FLAGS:
+    r2 = np.random.default_rng(5)  # own stream, so the rest of the scene stays put
+    for row, gy in enumerate(range(-6, PH + 6, 6)):
+        for gx in range(-9 + 4 * (row % 2), PW + 9, 9):
+            if r2.random() < 0.3:
+                continue
+            x0, y0 = gx + int(r2.integers(-1, 2)), gy + int(r2.integers(-1, 2))
+            ax, ay = min(PW - 1, max(0, x0 + 4)), min(PH - 1, max(0, y0 + 6))
+            b = int(zone[ay, ax])
+            flip = r2.random() < 0.5
+            for ty, line in enumerate(TUFT):
+                for tx, ch in enumerate(line):
+                    if ch == ".":
+                        continue
+                    if ch == "D" and b < 2:
+                        continue  # no dark marks in the shade zone
+                    t = {"U": b + 1, "T": min(4, b + 2), "D": b - 1}[ch]
+                    put_px(x0 + (8 - tx if flip else tx), y0 + ty, "grass", t)
+else:
+    for gy in range(0, PH + 2, 3):
+        for gx in range(0, PW + 2, 3):
+            x = gx + int(rng.integers(0, 3)) + (1 if (gy // 3) % 2 else 0)
+            y = gy + int(rng.integers(0, 3))
+            if not (0 <= x < PW and 0 <= y < PH):
+                continue
+            b = int(zone[y, x])
+            r = rng.random()
+            if r < 0.55:  # a V of two blades
+                put_px(x - 1, y - 1, "grass", b + 1)
+                put_px(x + 1, y - 1, "grass", b + 1)
+                put_px(x, y, "grass", b + 1)
+                put_px(x, y + 1, "grass", b - 1)
+            elif r < 0.85:  # one blade
+                put_px(x, y - 1, "grass", b + 1 + (rng.random() < 0.15))
+                put_px(x, y, "grass", b + 1)
+                put_px(x, y + 1, "grass", b - 1)
+            else:  # a dark gap
+                put_px(x, y, "grass", max(0, b - 1))
 grassy = ~dilate(path | cells_mask(MAP, "S") | water, 3)
 for _ in range(22):  # flowers in small groups
     x, y = rng.integers(8, PW - 8), rng.integers(8, PH - 8)
@@ -182,10 +244,16 @@ for _ in range(22):  # flowers in small groups
 # path: speckle all over, dents, pebbles; no edge line
 paint(path, "path", 3)
 r = rng.random((PH, PW))
-paint(path & (r < 0.06), "path", 2)
-paint(path & (r > 0.975), "path", 4)
-pr = shift(path & (r < 0.06), 1, 0) & path & (rng.random((PH, PW)) < 0.5)
-paint(pr, "path", 2)
+r_b = rng.random((PH, PW))
+if "tufts" in FLAGS:  # calm dirt: rare short strokes, no single pixel speckle
+    dash = path & (r < 0.012)
+    paint(dash | (shift(dash, 1, 0) & path), "path", 2)
+    paint(shift(dash, 0, 1) & path & ~dash, "path", 4)
+else:
+    paint(path & (r < 0.06), "path", 2)
+    paint(path & (r > 0.975), "path", 4)
+    pr = shift(path & (r < 0.06), 1, 0) & path & (r_b < 0.5)
+    paint(pr, "path", 2)
 inner_path = erode(path, 3)
 for _ in range(10):  # hoof and foot dents: a dark arc over a lit one
     x, y = rng.integers(2, PW - 6), rng.integers(2, PH - 5)
@@ -216,6 +284,14 @@ for _ in range(26):  # pebbles in small groups
 # the tips), poke up from grass below, and a pixel in from the sides
 gr = ~path
 for y, x in zip(*np.nonzero(path & shift(gr, 0, 1))):
+    if "round" in FLAGS:  # a thick raised lip: blades hang 2 to 4 px, a 2 px shadow under
+        L = int(rng.choice([2, 2, 3, 3, 4]))
+        for i in range(L):
+            put_px(x, y + i, "grass", 1 if i == 0 else 2 if i < L - 1 else 3)
+        for k in (0, 1):
+            if y + L + k < PH and path[y + L + k, x]:
+                put_px(x, y + L + k, "path", 2)
+        continue
     L = int(rng.choice([0, 1, 1, 2, 2, 3]))
     for i in range(L):
         put_px(x, y + i, "grass", 2 if i < L - 1 else 3)
@@ -398,69 +474,108 @@ def blit(s, x0, y0, style):
 
 
 # --- villager, front view, 16 by 32 (note 15 body)
+# v7: a head wider than the body with hair volume (crown, bangs, side locks), a face with
+# whites, brows and a mouth, arms apart from the torso, hands, and a hair clip
 VILL = [
     "................",
     ".....hhhhhh.....",
-    "....hkkhhhhh....",
-    "...hkkhhhhhhH...",
-    "..hkkhhhhhhhhH..",
-    "..hkhhhhhhhhhH..",
-    "..hhhHdHHdHHhH..",
-    "..hhdlssssSdhH..",
-    "..hHlsessesSHH..",
-    "..hHlsessesSHH..",
-    "..hHscsssscSHH..",
-    "..hhSssmmssShh..",
-    "..hhdSSssSSdhh..",
-    "..hhhdSSSSdhhh..",
-    "..hhBnbaabnBhh..",
-    "..hBbbaaaabbBh..",
-    "..BbbbaaaabbBB..",
+    "...hhkkkhhhhh...",
+    "..hkkkhhhhhhhH..",
+    ".hkkhhhhhhhhffH.",
+    ".hkhhhhhhhhhhfH.",
+    ".hhhdhhdhhhdhHH.",
+    ".hhdllsdsdssdHH.",
+    ".hHdlssssssSdHH.",
+    ".hHlsrrsssrrSHH.",
+    ".hHlsEesssEeSHH.",
+    ".hHlsEesssEeSHH.",
+    ".hHhcsssmmsScHh.",
+    "..hHhdSSSSdhHh..",
+    "..hhHhdSSdhHhh..",
+    "..hhnbbaabbBhh..",
+    "..hnbbaaaabbBB..",
+    "..nbDbaaaabDBB..",
+    "..nbDbaaaabDBB..",
+    "..bbDggggggDBB..",
     "..bbDbaaaabDBB..",
-    "..bbDbaAaabDBB..",
-    "..lsDbaAaabDSS..",
-    "..ssDbaAaabDSS..",
-    "...DbbaAaabbD...",
-    "...bbbaAaabbB...",
-    "...bbbaAaabbB...",
-    "..bbbbaAaabbBB..",
-    "..bbbbaAAabbBB..",
+    "..lsDbaaaabDSS..",
+    "..ssDbaaaabDSm..",
+    "...DbbaaaabbD...",
+    "...bbbaaaabbB...",
+    "..nbbbaAaabbBB..",
+    "..bbbbaaaabbBB..",
     "..bbbbbbbbbbBB..",
     "..DBBBBBBBBBBD..",
     "....wwW..wwW....",
     "....wwW..wwW....",
-    "....WWW..WWW....",
+    "...wWWW..WWWW...",
+]
+VILL_SIDE = [  # facing right
     "................",
+    ".....hhhhhh.....",
+    "...hhkkkhhhh....",
+    "..hkkkhhhhhhh...",
+    ".hkkhhhhhhhhhh..",
+    "..kffhhhhhhhh...",
+    "..hhfhhhhdhhd...",
+    "..Hhhhhhdssdl...",
+    "..HhhhhHdlssss..",
+    "..HhhhhHslsrrs..",
+    "..HhhhhHsssEes..",
+    "..HHhhhHSssEess.",
+    "..HHhhHdSsscss..",
+    "..hHdHHdSsssm...",
+    "..hhHHHHdSSS....",
+    "..hhHHhdSSd.....",
+    "..hHHBnbbbaa....",
+    "...hBbnbbbaa....",
+    "...BbnbbbbaA....",
+    "...BbnDbbbaA....",
+    "...Bgggggggg....",
+    "...BbnDbbbaa....",
+    "...BbDlsbbaa....",
+    "...BbbSSbbaaa...",
+    "...BBbbbbbaaa...",
+    "...BBbbbbbbaa...",
+    "..BBbbbbbbbaa...",
+    "..BBbbbbbbbbb...",
+    "..DBBBBBBBBBD...",
+    ".....wWwwW......",
+    ".....wWwwW......",
+    ".....WWwwwW.....",
 ]
 KEY = {
     "h": ("hair", 3), "H": ("hair", 2), "k": ("hair", 4), "d": ("hair", 1), "e": ("hair", -1),
+    "r": ("hair", 1), "E": ("plaster", 4), "f": ("pink", 3),
     "s": ("skin", 3), "S": ("skin", 2), "l": ("skin", 4), "m": ("skin", 1), "c": ("pink", 3),
-    "b": ("red", 2), "B": ("red", 1), "n": ("red", 3), "D": ("red", 0),
+    "b": ("red", 2), "B": ("red", 1), "n": ("red", 3), "D": ("red", 0), "g": ("gold", 3),
     "a": ("plaster", 4), "A": ("plaster", 2), "w": ("wood", 2), "W": ("wood", 1),
 }
 assert len(VILL) == 32 and all(len(r) == 16 for r in VILL), [len(r) for r in VILL]
+assert len(VILL_SIDE) == 32 and all(len(r) == 16 for r in VILL_SIDE), [len(r) for r in VILL_SIDE]
 
 
-def villager():
+def from_rows(rows):
     s = Spr(16, 32)
-    for y, row in enumerate(VILL):
+    for y, row in enumerate(rows):
         for x, ch in enumerate(row):
             if ch in KEY:
                 s.put(x, y, *KEY[ch])
-    for x, y in [(6, 2), (7, 2), (8, 3), (9, 3), (10, 4), (3, 9), (3, 10), (3, 11)]:
-        s.put(x, y, "hair", 4)  # shine band across the crown, lit strand on the left
-    for x, y in [(7, 22), (8, 22), (7, 23)]:
+    return s
+
+
+def villager():
+    s = from_rows(VILL)
+    s.put(12, 4, "pink", 4)  # clip highlight
+    s.put(7, 19, "gold", 4)  # buckle
+    for x, y in [(7, 24), (8, 24)]:
         s.put(x, y, "plaster", 2)  # apron pocket
-    for x in range(4, 12):  # gold belt over the apron
-        if s.m[17, x] >= 0:
-            s.put(x, 17, "gold", 3 if x < 8 else 2)
-    s.put(7, 17, "gold", 4)
-    for x, y in [(5, 2), (4, 3), (4, 4), (5, 4), (11, 2), (12, 3)]:
-        s.put(x, y, "hair", 4)  # wider shine
-    for y in range(6, 14):  # shaded right side of the hair
-        s.put(12, y, "hair", 1)
-    s.put(6, 7, "skin", 4)  # lit brow
-    s.put(10, 11, "pink", 2)  # blush on the shaded cheek
+    return s
+
+
+def villager_side():
+    s = from_rows(VILL_SIDE)
+    s.put(4, 5, "pink", 4)
     return s
 
 
@@ -521,7 +636,7 @@ def villager_tall():
     return s
 
 
-def foliage(s, m, n, cx, cy, R, Ry=None, ragged=0.35):
+def foliage(s, m, n, cx, cy, R, Ry=None, ragged=0.35, lift=True):
     """v5 leaves: a dark body under small pointed leaf shapes, each lit at the top left,
     shaded by one big sphere; ragged leaf tips on the outline."""
     h, w = m.shape
@@ -534,7 +649,7 @@ def foliage(s, m, n, cx, cy, R, Ry=None, ragged=0.35):
     sh = nx * L[0] + ny * L[1] + nz * L[2]
     base = np.where(sh < 0.12, 1, np.where(sh < 0.45, 2, np.where(sh < 0.74, 3, 4)))
     s.m[m] = MID[n]
-    s.t[m] = np.maximum(0, base[m] - 1)
+    s.t[m] = np.maximum(1, base[m]) if lift else np.maximum(0, base[m] - 1)  # v7: lift
     for y in range(-2, h, 4):
         for x in range(-3, w, 4):
             x_ = x + int(rng.integers(0, 2)) + (2 if (y // 4) % 2 else 0)
@@ -547,7 +662,7 @@ def foliage(s, m, n, cx, cy, R, Ry=None, ragged=0.35):
                 X, Y = x_ + dx, y_ + dy
                 if 0 <= X < w and 0 <= Y < h and m[Y, X]:
                     s.t[Y, X] = min(4, max(0, t))
-    deep = m & (base == 1) & (s.t <= 0) & (rng.random((h, w)) < 0.3)
+    deep = m & (base == 1) & (s.t <= 1) & (rng.random((h, w)) < 0.12)
     s.t[deep] = -1
     return m
 
@@ -639,7 +754,41 @@ def bin_box():
     return s
 
 
+def fence_round(n):
+    """Round log posts with a cut top, rails shaded where they pass behind a post."""
+    s = Spr(n * T + 4, 22)
+    for ry in (6, 13):
+        s.rect(0, ry, n * T + 4, ry + 4, "wood", 3)
+        s.rect(0, ry, n * T + 4, ry + 1, "wood", 4)
+        s.rect(0, ry + 2, n * T + 4, ry + 3, "wood", 2)
+        s.rect(0, ry + 3, n * T + 4, ry + 4, "wood", 1)
+        for x in range(4, n * T, 7):
+            s.put(x, ry + 1, "wood", 3)
+            s.put(x + 1, ry + 2, "wood", 1)
+    for i in range(n + 1):
+        x = i * T - 3 if i else 0
+        for ry in (6, 13):  # the post's shadow on the rail to its right
+            s.rect(x + 7, ry, x + 9, ry + 4, "wood", 1)
+            s.rect(x + 7, ry + 3, x + 9, ry + 4, "wood", 0)
+        for y in range(3, 22):
+            for k, t in enumerate([2, 4, 4, 3, 3, 2, 1]):
+                if (y * 2 + k * 3 + i) % 11 == 0 and 0 < k < 6:
+                    t = max(1, t - 1)  # bark marks
+                s.put(x + k, y, "wood", t)
+        for k, t in [(1, 3), (2, 4), (3, 4), (4, 3), (5, 3)]:  # cut end, a ring in the middle
+            s.put(x + k, 1, "wood", t)
+        for k, t in [(0, 3), (1, 4), (2, 3), (3, 2), (4, 3), (5, 3), (6, 2)]:
+            s.put(x + k, 2, "wood", t)
+        for k, t in [(1, 3), (2, 3), (3, 3), (4, 2), (5, 2)]:
+            s.put(x + k, 3, "wood", t)
+        for k in range(7):
+            s.put(x + k, 4, "wood", 1 if k else 2)
+    return s
+
+
 def fence(n):
+    if "round" in FLAGS:
+        return fence_round(n)
     s = Spr(n * T + 2, 22)
     for ry in (6, 13):
         s.rect(0, ry, n * T + 2, ry + 4, "wood", 3)
@@ -667,6 +816,10 @@ def house():
     WR = 108
     # wall: plaster with inked timber
     s.rect(0, 34, WR, 64, "plaster", 3)
+    s.rect(WR, 34, WR + 10, 64, "plaster", 1)  # v7: side wall in shade for depth
+    s.rect(WR, 34, WR + 10, 40, "plaster", 0)
+    for y in range(42, 64, 4):
+        s.rect(WR, y, WR + 10, y + 1, "plaster", 0)
     for _ in range(30):
         x, y = rng.integers(2, WR - 4), rng.integers(42, 62)
         s.put(x, y, "plaster", 4)
@@ -747,20 +900,19 @@ def house():
         k = (34 - y) / 34
         xb = int(104 - 16 * k)
         xo = int(120 - 22 * k)
-        r = y // 5
+        r = y // 6
+        yy_ = y % 6
         for x in range(0, xo):
             side = x >= xb
             sx = x if not side else x - xb
-            seam = (sx + r * 4) % 8
-            t = 3
-            if y % 5 == 4:
-                t = 0
-            elif seam == 0:
-                t = 0
-            elif seam == 1:
-                t = 4
-            elif y % 5 == 3:
-                t = 2
+            k_ = (sx + r * 5) % 10  # v7: chunky shingles 10 by 6, each shaded top to bottom
+            t = [3, 3, 2, 2, 1, 0][yy_]
+            if k_ == 0 or (yy_ >= 3 and k_ in (1, 9)):
+                t = 0  # gap and rounded lower corners
+            elif yy_ <= 1 and k_ in (1, 2, 3):
+                t = 4  # lit top left of each shingle
+            elif k_ == 9:
+                t = max(0, t - 1)
             if side:
                 t = max(0, t - 1) if t else 0
             s.put(x, y, "roof", t)
@@ -772,7 +924,7 @@ def house():
         s.put(x + 5, 1, "roof", 0)
     s.rect(0, 33, 120, 36, "wood", 1)  # fascia
     s.rect(0, 33, 120, 34, "wood", 2)
-    for _ in range(10):  # moss on the shingles
+    for _ in range(5):  # moss on the shingles
         x, y = rng.integers(2, 96), rng.integers(6, 28)
         for dx, dy, t in [(0, 0, 3), (1, 0, 3), (2, 0, 2), (1, -1, 4), (0, 1, 1), (1, 1, 2)]:
             if s.m[y + dy, x + dx] >= 0:
@@ -781,18 +933,21 @@ def house():
 
 
 def tall_grass():
-    s = Spr(16, 14)
+    # v7: bolder, 2 pixel blades in a clump that leans, dark at the root, bright tips
+    s = Spr(18, 16)
     s.outline = False
-    for x in range(1, 15):
-        h = int(rng.integers(6, 13))
-        lean = rng.choice([-1, 0, 1])
+    for x in range(1, 16, 2):
+        h = int(rng.integers(7, 15)) - abs(x - 8) // 3
+        lean = int(rng.choice([-1, 0, 1])) if x != 8 else 0
+        lean = -1 if x < 5 else 1 if x > 11 else lean
         for i in range(h):
-            y = 13 - i
-            xx_ = x + (lean if i > h * 0.6 else 0)
-            t = 0 if i < 2 else 1 if i < h * 0.4 else 2 if i < h * 0.7 else 3
-            if i == h - 1 and rng.random() < 0.5:
-                t = 4
-            s.put(xx_, y, "grass", t)
+            y = 15 - i
+            off = lean * (1 if i > h * 0.5 else 0) + lean * (1 if i > h * 0.85 else 0)
+            # each blade: a lit left pixel and a dark right pixel, so it stands off the lawn
+            t = 0 if i < 1 else 1 if i < 3 else 3 if i < h * 0.6 else 4
+            s.put(x + off, y, "grass", t)
+            if i < h - 1:
+                s.put(x + off + 1, y, "grass", 0)
     return s
 
 
@@ -855,10 +1010,16 @@ def barrel():
         for x in range(1 - bulge, 13 + bulge):
             t = 4 if x < 3 else 3 if x < 8 else 2 if x < 11 else 1
             s.put(x, y, "wood", t)
+    for y in range(4, 17):  # v7: inked stave seams
+        for x in (4, 9):
+            s.put(x, y, "wood", -1 if 6 <= y <= 12 else 1)
     for y in (5, 13):
         s.rect(0, y, 14, y + 1, "stone", 2)
-    s.rect(1, 1, 13, 3, "wood", 1)
-    s.rect(2, 1, 12, 2, "wood", 2)
+        s.rect(0, y, 3, y + 1, "stone", 4)
+        s.rect(11, y, 14, y + 1, "stone", 1)
+    s.rect(1, 1, 13, 4, "wood", 1)
+    s.rect(2, 1, 12, 2, "wood", 3)
+    s.rect(3, 2, 11, 3, "wood", 2)
     return s
 
 
@@ -984,9 +1145,48 @@ def root_crop(stage):
     return s
 
 
+def detail_layer():
+    """v7: hand placed ground detail (note 115 detail layer): clover, small stones in grass,
+    fallen leaves, worn earth by the bin, a few seed heads. Coordinates are picked by hand."""
+    def clover(x, y):
+        for dx, dy, t in [(0, 0, 3), (1, 0, 4), (-1, 1, 3), (0, 1, 2), (1, 1, 3), (0, 2, 1), (2, 1, 2)]:
+            put_px(x + dx, y + dy, "leaf", t)
+
+    def pebble(x, y):
+        for dx, dy, n, t in [(0, 0, "stone", 4), (1, 0, "stone", 3), (2, 0, "stone", 3), (0, 1, "stone", 3),
+                             (1, 1, "stone", 2), (2, 1, "stone", 1), (-1, 1, "stone", -1), (3, 1, "stone", -1),
+                             (0, 2, "grass", 0), (1, 2, "grass", 0), (2, 2, "grass", 1)]:
+            put_px(x + dx, y + dy, n, t)
+
+    def leaf(x, y, n="gold"):
+        for dx, dy, t in [(0, 0, 4), (1, 0, 3), (1, 1, 2), (2, 1, 3), (2, 2, 1)]:
+            put_px(x + dx, y + dy, n, t)
+
+    def seed(x, y):
+        for dx, dy, t in [(0, 0, 4), (-1, -1, 4), (1, -1, 4), (0, -2, 4)]:
+            put_px(x + dx, y + dy, "plaster", t)
+        put_px(x, y + 1, "grass", 1)
+        put_px(x, y + 2, "grass", 1)
+
+    for x, y in [(150, 120), (204, 88), (300, 26), (62, 186), (228, 140), (134, 168), (176, 20)]:
+        clover(x, y)
+    for x, y in [(266, 104), (190, 158), (40, 98), (240, 64), (312, 86)]:
+        pebble(x, y)
+    for x, y, n in [(254, 90, "gold"), (300, 70, "red"), (262, 78, "gold"), (244, 100, "red")]:
+        leaf(x, y, n)  # under the tree
+    for x, y in [(212, 20), (166, 104), (98, 182), (232, 112), (24, 104)]:
+        seed(x, y)
+    # worn earth where people step off the plaza by the bin: path tones speckled into the grass
+    r = rng.random((PH, PW))
+    worn = ((xx - 140) ** 2 / 90 + (yy - 60) ** 2 / 20 <= 1) & ~path & (r < 0.55)
+    paint(worn, "path", 2)
+    paint(worn & (r < 0.15), "path", 3)
+
+
 def scene(style):
     global img
     img = ground.copy()
+    detail_layer()
     # shadows first (down and right of each standing thing)
     shadow(17 * T + 12, 5 * T, 26, 8)  # tree: a big soft pool
     shadow(15 * T + 10, 6 * T - 2, 8, 3)  # rock
@@ -1007,6 +1207,8 @@ def scene(style):
     items.append((174, rock(), 7 * T + 1, 10 * T + 4))
     items.append((94, bush(), 18 * T + 14, 5 * T))
     items.append((96, villager(), 7 * T, 4 * T))
+    shadow(5 * T + 7, 6 * T + 1, 5, 2)  # v7: a second facing, talking to the first
+    items.append((97, villager_side(), 5 * T, 4 * T + 2))
     for gx, gy in [(11, 2), (14, 4), (16, 6), (10, 9), (8, 11), (19, 1), (12, 5), (2, 6), (17, 4), (9, 8)]:
         items.append((gy * T + 13, tall_grass(), gx * T, gy * T))
     shadow(2 * T + 10, 5 * T - 1, 7, 2)  # barrel
@@ -1038,7 +1240,10 @@ def scene(style):
 
 A = scene("A")
 B = A
-A.resize((PW * 4, PH * 4), Image.NEAREST).save("target-v6-4x.png")
+if VAR:  # test strip run: write the 1x picture and stop
+    A.save(sys.argv[1] if len(sys.argv) > 1 else f"strip-{VAR}-1x.png")
+    sys.exit(0)
+A.resize((PW * 4, PH * 4), Image.NEAREST).save("target-v7-4x.png")
 
 # ---------------------------------------------------------------- sheets
 font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
@@ -1046,13 +1251,13 @@ small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16
 BG = (236, 224, 196)
 TXT = (40, 30, 40)
 Z = 3
-A.save("target-v6-1x.png")
+A.save("target-v7-1x.png")
 pad = 20
 
 # close-ups at 6x: villager, tree, rock, bin, crops, A over B
 Zc = 6
 crops_box = (16, 104, 112, 176)
-boxes = [("villager", (7 * T - 2, 4 * T - 2, 8 * T + 2, 6 * T + 1)),
+boxes = [("villagers", (5 * T - 2, 4 * T - 2, 8 * T + 2, 6 * T + 4)),
          ("tree", (17 * T - 20, 8, 17 * T + 36, 82)),
          ("rock", (15 * T - 2, 5 * T + 2, 16 * T + 4, 6 * T + 2)),
          ("bin", (7 * T - 2, 3 * T - 1, 8 * T + 2, 4 * T + 1)),
@@ -1061,7 +1266,7 @@ wsum = sum((b[2] - b[0]) * Zc for _, b in boxes) + pad * (len(boxes) + 1)
 hmax = max((b[3] - b[1]) * Zc for _, b in boxes)
 cu = Image.new("RGB", (wsum, hmax + 40 + pad * 2), BG)
 d = ImageDraw.Draw(cu)
-for r, (im, lab) in enumerate([(A, "v6")]):
+for r, (im, lab) in enumerate([(A, "v7")]):
     x = pad
     y = pad + r * (hmax + 40 + pad)
     d.text((pad, y), lab, font=font, fill=TXT)
@@ -1070,7 +1275,7 @@ for r, (im, lab) in enumerate([(A, "v6")]):
         cu.paste(part.resize((part.width * Zc, part.height * Zc), Image.NEAREST), (x, y + 34))
         d.text((x + 30, y + 4), name, font=small, fill=TXT)
         x += part.width * Zc + pad
-cu.save("target-v6-closeups.png")
+cu.save("target-v7-closeups.png")
 
 # palette swatches: land (per ring) and core (shared)
 sw = 34
@@ -1090,5 +1295,5 @@ for title, group in rows:
     y += 8
 pal.save("palette-draft.png")
 used = {tuple(int(v) for v in p) for im in (A,) for p in np.asarray(im).reshape(-1, 3)}
-stray = [c for c in used if c not in LOOKUP and c not in INK.values()]
+stray = [c for c in used if c not in LOOKUP and c not in INK.values() and c not in HUEINK.values()]
 print("sizes", cu.size, pal.size, "colours used", len(used), "stray", len(stray))

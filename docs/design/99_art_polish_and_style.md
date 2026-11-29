@@ -75,7 +75,7 @@ A scripted mock-up sets the look before any sheet is drawn: a farm start of 20 b
 tiles with a cottage corner, bin, plaza and a 45 degree path, tilled soil with crops at
 four stages, fence, tree, rocks, bush, pond with dock and reeds, small props, and one
 villager on the note 15 body (`art-source/style-target/make_target.py`, output
-`target-v2-3x.png` to `target-v6-4x.png`, `palette-draft.png`). Decided so far (owner):
+`target-v2-3x.png` to `target-v7-4x.png`, `palette-draft.png`). Decided so far (owner):
 
 - **Outline: dark all round** (Stardew, from memory). The darkest tone of the thing's own
   ramp on every edge. A softer outline, one tone lighter on the lit top and left, was
@@ -137,6 +137,37 @@ Version 6 (`target-v6-4x.png`, `target-v6-closeups.png`, owner asked for one mor
 fixes three gaps left in version 5: a livelier villager (red dress, white apron, gold belt,
 wider hair shine, shaded hair side, blush), a pond edge that curves free of the tile grid,
 and crops that fill their tile and stand taller (20 by 26).
+
+Version 7 (`target-v7-4x.png`, `target-v7-closeups.png`, 2026-11-29, not locked) takes the
+gaps left in version 6, from a second look at the screenshots (observed look only):
+
+1. **People.** The head is wider than the body, with hair volume (crown shine, bangs, side
+   locks over the shoulders), eye whites, brows, a mouth and a hair clip; the arms stand
+   apart from the torso, with hands. A second facing (side, facing right) shows the turn.
+2. **Buildings more saturated and deeper.** Warmer plaster, roof and wood ramps; chunky
+   shingles 10 by 6, each shaded top to bottom with a lit top left and rounded lower
+   corners; a shaded side wall under the hip roof.
+3. **Grass zones dither into each other** at their borders instead of meeting in blotches,
+   and the grass mid tone is a little more yellow.
+4. **Lighter canopy.** The leaf body sits one tone lighter, with fewer dark specks; dark is
+   kept for the gaps between clumps.
+5. **Bolder tall grass and props.** Tall grass is a leaning clump of 2 pixel blades, each with
+   a lit and a dark side and bright tips; the barrel has inked staves and lit hoops.
+6. **Hand placed ground detail** (the note 115 detail layer): clover, small stones in the
+   grass, fallen leaves under the tree, seed heads, and worn earth where people step off
+   the plaza.
+
+Seen but not applied, for the owner: the screenshots' building outlines are a dark wine red
+rather than near black, and much of the farm in them is bare golden dirt with grass in
+patches; the target keeps the settled ink and a grassier farm.
+
+After version 7 the owner said Stardew still looks friendlier, more put together and warmer,
+and agreed four causes fit: outline colour (a dark shade of the thing's own colour, not near
+black), drawn texture (tufts in clean pixel groups, not scattered pixels), rounded volume,
+and warm light (the most important). A test strip (`make_strip.py`, `target-strip.png`)
+showed them three ways. The owner's verdict: some of the basics are the issue. Next: write
+down the construction rules the screenshots show (description only, ADR 0002), rebuild a
+small original tile set from them, then version 8.
 
 ## Checks
 
