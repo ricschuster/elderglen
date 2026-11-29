@@ -344,8 +344,8 @@ const MEAL_ORDER = ["fried-egg", "baked-potato", "garden-salad"];
 /** The far pots (river, lakes, sea) are visited every this many played days. */
 const POT_ROUND_DAYS = 3;
 
-/** The villager whose recipe the Cook's bundle waits on: the innkeeper, who teaches a dish at five hearts. */
-const FRIEND = "hattie";
+/** The villagers whose letters teach a Cook's dish at five hearts: the innkeeper (custard), then Odette (market pie). */
+const FRIENDS = ["hattie", "odette"];
 
 /** The metal a slot that takes any bar is filled with: the cheapest. */
 const PREFERRED: Record<string, string> = { "any-bar": "copper-bar" };
@@ -1647,7 +1647,8 @@ class Bot {
       g.inventory.count("plain-bait") < 10 &&
       !g.tackle.rig(held ?? best?.id ?? "").bait;
     const needPots =
-      this.potsWanted() > g.inventory.count(POT_ITEM) + this.placedPots();
+      this.potsWanted() > g.inventory.count(POT_ITEM) + this.placedPots() &&
+      g.money > 300 + POT_PRICE;
     // Pots eat a bait a night each.
     const needPotBait =
       this.potsWanted() > 0 && g.inventory.count("plain-bait") < 12;
@@ -1823,6 +1824,8 @@ class Bot {
   /** The farm pond pots are tended each day; the pots on the river and the lakes every few days (`potRounds`). */
   private tendPots(): void {
     if (this.lateNight || this.potsWanted() === 0) return;
+    // Pots and their bait are bought at the fisher's hut, even on a day with no cast (trace 2026-11-29: runs that never fished never set a pot).
+    this.stockTackle();
     this.walker.go("farm");
     this.tendPotsHere();
     if (this.daysPlayed % POT_ROUND_DAYS === 0) this.potRounds();
@@ -1943,24 +1946,32 @@ class Bot {
     for (const e of [...g.mail.pending()]) openLetter(g, e.id);
   }
 
-  /** Call on the innkeeper: a talk a day and a liked gift now and then, for the recipe she sends at five hearts. */
+  /**
+   * Call on the villagers who send a Cook's dish by letter at five hearts: a talk a day and a liked gift
+   * now and then. Hattie first (the custard), then Odette (the market pie), until three of the Cook's
+   * dishes are known. Odette is called on at the inn counter too, a simplification of the sim (her
+   * daily round is not modelled).
+   */
   private socialize(): void {
     const g = this.g;
     if (!this.p.plansWholeHall || this.lateNight) return;
     if (!this.dueFor(this.p.socialEvery)) return;
     if (g.hall.complete("cooks") || this.cookDishesKnown() >= 3) return;
+    const friends = FRIENDS.filter((f) => g.friendship.hearts(f) < 5);
+    if (friends.length === 0) return;
     if (!this.walker.goToService("inn", "counter")) return;
-    g.friendship.talk(FRIEND, this.day);
-    if (g.friendship.canGift(FRIEND, this.day)) {
+    for (const friend of friends) {
+      g.friendship.talk(friend, this.day);
+      if (!g.friendship.canGift(friend, this.day)) continue;
       const taste = { love: 2, like: 1 } as Record<string, number>;
       let best: { id: string; rank: number } | undefined;
       for (const s of this.stacks()) {
         const base = splitQuality(s.id).base;
         if (s.count <= this.owedOf(base) || base.endsWith("-seed")) continue;
-        const rank = taste[tasteOf(FRIEND, base)] ?? 0;
+        const rank = taste[tasteOf(friend, base)] ?? 0;
         if (rank > 0 && (!best || rank > best.rank)) best = { id: s.id, rank };
       }
-      if (best && g.friendship.gift(FRIEND, best.id, this.day).ok)
+      if (best && g.friendship.gift(friend, best.id, this.day).ok)
         g.inventory.remove(best.id);
     }
     this.walker.go("farm");
