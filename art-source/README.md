@@ -14,11 +14,74 @@ into an object; `render --bg` and `compare` add a flat background. Scripts in
 reference images (ADR 0002). Entry 0 is a placeholder for transparency, so palette
 indices line up with the PNGs. Step 0 of each ramp is its darkest tone and the outline.
 
+The palette is **append only**: indices are the contract between the PNGs, Aseprite and px.
+`make_palette.py` checks every existing entry against `palette/elderglen.lock` (index,
+name, colour) and refuses to write if one would change; add new ramps at the end of
+`RAMPS`. `--allow-change` writes anyway and prints what changed (every PNG using a changed
+index then changes colour, so run `px check-all` after). `px lint` compares a PNG's own
+embedded palette to the .gpl by index and fails on drift, naming the first mismatches. A
+file written before later ramps were appended only warns ("older palette"): its entries
+match, the new ones are black padding; `px repalette <png>` refreshes it, indices unchanged.
+
+`palette/materials.txt` lists material groups for the outline check, one per line
+(`leaf,emerald`; the building parts). Ramps in a group are one material, so a seam between
+them is not an edge. `lint` and `check-all` read it by default; `--group` adds a group,
+`--no-materials` ignores the file.
+
 ## Opening in LibreSprite or Aseprite
 
 Open the PNG directly: it is indexed and carries the palette. To load the palette on its
 own, use the palette menu, Load Palette, and pick `palette/elderglen.gpl`. Keep the
 sprite in Indexed colour mode and transparent colour index 0; save as PNG.
+
+### Source format: PNG (recommended) or .aseprite
+
+px does not read `.aseprite` files (a binary format; reading it would need a parser
+of our own). **Recommended: the indexed PNG stays the source** that is committed, linted
+and exported; px, `git diff` and every editor read it. When a picture needs layers (a
+hand pass over the crown on its own layer, say), keep `<name>.aseprite` beside the PNG as
+the working file and write the PNG from it after each session:
+`python3 tools/export_sheets.py --flatten objects/<name>.aseprite` (visible layers merged,
+palette checked). The export script uses the PNG when both exist and warns when the
+`.aseprite` is newer; an `.aseprite` with no PNG beside it is exported directly. Claude
+edits only the PNG; if Claude changes a PNG that has a working file, the owner redoes that
+change in the layers or drops the working file.
+
+## Who does what
+
+- **Claude builds the structure in px:** silhouette, mass map, palette ramps, stamps and
+  stamp lists, hard surfaces (planks, shingles, rake edges, beams), and the first fill.
+- **The owner or an artist does the organic hand pass in Aseprite:** break the regular
+  leaf grids, bend trunks and limbs, make edges irregular, anything that should look drawn
+  rather than placed. Keep Indexed mode and transparent index 0; save as PNG (or as
+  `.aseprite` plus `--flatten`, see above).
+- **Claude reads the result back** (`px txt`, `render`), lints it (`px check-all`), and
+  exports the sheets.
+
+## Checks and export
+
+- `python3 tools/px.py check-all` lints every PNG under `objects/` and `stamps/` (zoomed
+  renders such as `tree-4x.png` and `objects/legacy/` skipped) and the .gpl against the
+  lock. Exit 1 on any palette fault; `--strict` also fails on outline violations, which are
+  otherwise listed as counts (a hand pass may leave some on purpose).
+- `python3 tools/export_sheets.py` packs the objects into `build/objects.png` with headless
+  Aseprite (`aseprite -b`; the window never opens). `build/` is git ignored: it is staging;
+  the game will read sheets from `art/<family>/` (note 115) once the loader exists.
+  - **Sheet:** a grid of fixed cells, 16 to a row, left to right, each picture bottom
+    centre in its cell (note 115). The cell is the largest picture rounded up to 16
+    (`--cell WxH` to fix it), no trim, no packing, so a cell's place never moves.
+  - **Names:** the frame name is the source file name without extension (`tree.png` is
+    `tree`). Note 115 makes names the game's texture keys, so a picture that goes into the
+    game is named after its key. Sources are every `objects/*.png` except renders (`-4x`)
+    and working layers (`-mass`, `-wood`); or name files: `--sheet demo a.aseprite b.png`.
+  - **Outputs:** `<sheet>.png` (indexed, the shared palette kept, checked by index),
+    `<sheet>.json` (the note 115 name file, `{ "cell": [w, h], "names": [...] }`) and
+    `<sheet>.atlas.json` (Aseprite's JSON array data, which Phaser loads with
+    `this.load.atlas(key, "<sheet>.png", "<sheet>.atlas.json")`; `--format hash` for the
+    hash layout).
+  - `tools/sheet.lua` is the Aseprite script that builds the frames: it refuses a source
+    that is not indexed, has a transparent index other than 0, more than one frame, or a
+    palette that drifts.
 
 ## Form first: silhouette, mass map, then stamps
 
@@ -44,10 +107,14 @@ through `txt` and `png`.
    into the existing PNG; a full view writes a new one. Round trip is byte identical
    (`python3 tools/px.py selftest`).
 4. Stamp: `python3 tools/px.py stamp stamps/leaf-a.png objects/tree.png 20 14 --shift -1`,
-   or many at once with `--list stamps/crown-r4.list` (lines: `stamp x y [shift]`).
+   or many at once with `--list stamps/crown-r4.list`. List lines: `stamp x y [shift]`;
+   `stamp x y shift nx dx ny dy` repeats on a grid; `stamp x y shift step n dx dy` places
+   n in a line, each dx,dy on from the last (the house rake edge: `rake.png 0 52 0 step 14
+   4 -4`).
    `outline objects/tree.png --ramp leaf` sets edge pixels to step 0.
-5. Check: `python3 tools/px.py lint objects/tree.png` (palette, share per ramp and step,
-   dark and bright share, outline violations; `--show` lists them).
+5. Check: `python3 tools/px.py lint objects/tree.png` (embedded palette by index, share
+   per ramp and step, dark and bright share, outline violations; `--show` lists them).
+   `check-all` does every file.
 6. Compare: `python3 tools/px.py compare objects/tree.png docs/reference/stardew/screenshots/ref/ref-tree.png`
    writes the side by side only under the git ignored `docs/reference/stardew/screenshots/`
    and prints value and saturation histograms. Never commit that picture. `--region x,y,w,h

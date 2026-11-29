@@ -26,6 +26,8 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 GPL = os.path.join(ROOT, "art-source", "palette", "elderglen.gpl")
+LOCK = os.path.join(ROOT, "art-source", "palette", "elderglen.lock")
+MATERIALS = os.path.join(ROOT, "art-source", "palette", "materials.txt")
 SHOTS = os.path.join(ROOT, "docs", "reference", "stardew", "screenshots")
 sys.path.insert(0, os.path.join(ROOT, "art-source", "palette"))
 from make_palette import RAMPS  # noqa: E402  (letters per ramp)
@@ -213,7 +215,18 @@ def cmd_selftest(a):
         # RGBA input maps back to the same indices
         Image.fromarray(to_rgba(idx), "RGBA").save(p)
         assert np.array_equal(read_indexed(p), idx), "RGBA read changed pixels"
-    print(f"selftest ok: {len(PAL)} palette entries, txt/png round trip byte identical")
+        # list placements: a grid and a diagonal step line
+        lst = os.path.join(d, "a.list")
+        with open(lst, "w") as f:
+            f.write("s.png 1 2 0 2 3 2 5  # grid\ns.png 0 9 1 step 3 4 -4\n")
+        got = [(x, y, sh) for _, x, y, sh in placements(lst)]
+        assert got == [(1, 2, 0), (4, 2, 0), (1, 7, 0), (4, 7, 0),
+                       (0, 9, 1), (4, 5, 1), (8, 1, 1)], f"placements {got}"
+        assert palette_drift(p)  # the RGBA file is not indexed
+        write_indexed(idx, p)
+        assert not palette_drift(p), "fresh file drifts"
+    print(f"selftest ok: {len(PAL)} palette entries, txt/png round trip byte identical, "
+          "list placements and palette drift checked")
 
 
 # ---- lint ---------------------------------------------------------------------------
@@ -255,32 +268,156 @@ def stats(idx_or_rgb, mask=None):
     return hsv[:, 1], hsv[:, 2]
 
 
-def cmd_lint(a):
-    idx = read_indexed(a.png)  # exits on colours not in the palette
+def palette_drift(path):
+    """Faults of a PNG's embedded palette against the .gpl, compared by index: not
+    indexed, a used index past the palette, or an entry whose colour differs. Index 0 is
+    transparency, so its colour is not compared."""
+    img = Image.open(path)
+    if img.mode != "P":
+        return [f"not indexed (mode {img.mode}): source PNGs keep the palette"]
+    emb = img.getpalette() or []
+    emb = [tuple(emb[k:k + 3]) for k in range(0, len(emb), 3)]
+    faults = []
+    used = np.unique(np.array(img))
+    if used.max() >= len(PAL):
+        faults.append(f"uses index {int(used.max())}, past the {len(PAL)} palette entries")
+    # An older file stops early: its entries past the palette it was written with are
+    # black padding. That is safe while unused (append only), so lint only warns, but
+    # Aseprite would offer black there. `px repalette` refreshes it with the indices unchanged.
+    end = len(emb)
+    while end > 1 and emb[end - 1] == (0, 0, 0):
+        end -= 1
+    for i in range(1, len(PAL)):
+        if i >= end:
+            if i in used:
+                faults.append(f"index {i} ({NAMES[i]}) used but missing from the embedded palette")
+        elif emb[i] != PAL[i]:
+            faults.append(f"index {i} is rgb{emb[i]}, the palette has {NAMES[i]} rgb{PAL[i]}")
+    if end < len(PAL):
+        faults.append(f"older palette: entries {end} to {len(PAL) - 1} ({NAMES[end]} on) are "
+                      f"missing; run `px repalette {os.path.basename(path)}`")
+    return faults
+
+
+def cmd_repalette(a):
+    """Rewrites PNGs with the current embedded palette, indices unchanged. Refuses a file
+    whose existing entries differ in colour (that is real drift, not an older palette)."""
+    for path in a.png:
+        real = [f for f in palette_drift(path) if not f.startswith("older palette")]
+        if real:
+            raise SystemExit(f"{path}: not refreshed, real drift: {real[0]}")
+        write_indexed(np.array(Image.open(path)), path)
+        print(f"repaletted {path}")
+
+
+def load_materials():
+    """Material groups from palette/materials.txt: one comma separated group per line."""
+    if not os.path.exists(MATERIALS):
+        return []
+    with open(MATERIALS) as f:
+        return [ln.split("#")[0].strip().replace(" ", "").split(",") for ln in f
+                if ln.split("#")[0].strip()]
+
+
+def lock_drift():
+    """Entries of elderglen.gpl that differ from elderglen.lock (append only check)."""
+    if not os.path.exists(LOCK):
+        return ["palette/elderglen.lock is missing: run palette/make_palette.py"]
+    faults = []
+    with open(LOCK) as f:
+        for line in f:
+            if not line.strip() or line.startswith("#"):
+                continue
+            i, name, col = line.rstrip("\n").split("\t")
+            i = int(i)
+            if i >= len(PAL):
+                faults.append(f"lock entry {i} {name} is missing from the .gpl")
+            elif (NAMES[i], "#%02x%02x%02x" % PAL[i]) != (name, col):
+                faults.append(f"gpl entry {i} is {NAMES[i]} #%02x%02x%02x, the lock has "
+                              f"{name} {col}" % PAL[i])
+    return faults
+
+
+def lint(path, groups=(), show=False, quiet=False):
+    """Prints the lint of one PNG; returns (palette faults, outline violation count)."""
+    say = (lambda *_: None) if quiet else print
+    faults = palette_drift(path)
+    warn = [f for f in faults if f.startswith("older palette")]
+    faults = [f for f in faults if f not in warn]
+    for f in warn:  # append only: the entries it has match by index, so a warning
+        print(f"{path}: warning: {f}")
+    if faults:
+        print(f"{path}: palette drift against elderglen.gpl, by index:")
+        for f in faults[:8]:
+            print(f"  {f}")
+        if len(faults) > 8:
+            print(f"  ... and {len(faults) - 8} more")
+        return faults, 0
+    idx = read_indexed(path)
     opaque = idx > 0
     n = int(opaque.sum())
-    print(f"{a.png}: {idx.shape[1]}x{idx.shape[0]}, {n} opaque pixels, all in palette")
+    say(f"{path}: {idx.shape[1]}x{idx.shape[0]}, {n} opaque pixels, palette matches by index")
     used = np.bincount(idx[opaque], minlength=len(PAL))
     for name, letter, hs, *_ in RAMPS:
         counts = [used[INDEX_OF[(name, s)]] for s in range(len(hs))]
         if sum(counts):
             parts = " ".join(f"{letter}{s}:{c / n:4.0%}" for s, c in enumerate(counts))
-            print(f"  {name:6s} {sum(counts) / n:4.0%}  {parts}")
-    s, v = stats(idx)
-    print(f"  dark (value < 42) {np.mean(v < 0.42):.0%}, bright (value > 78) "
-          f"{np.mean(v > 0.78):.0%}, saturation > 70: {np.mean(s > 0.70):.0%}")
-    groups = [g.split(",") for g in (a.group or [])]
+            say(f"  {name:6s} {sum(counts) / n:4.0%}  {parts}")
+    if n:
+        s, v = stats(idx)
+        say(f"  dark (value < 42) {np.mean(v < 0.42):.0%}, bright (value > 78) "
+            f"{np.mean(v > 0.78):.0%}, saturation > 70: {np.mean(s > 0.70):.0%}")
+    vt, vo, edge = boundary_violations(idx, groups)
+    say(f"  outline: {int(edge.sum())} edge pixels; {int(vt.sum())} on transparency and "
+        f"{int(vo.sum())} against another material are not step 0 or 1")
+    if show:
+        ys, xs = np.nonzero(vt | vo)
+        print("  violations:", " ".join(f"{x},{y}" for x, y in list(zip(xs, ys))[:60]))
+    return [], int(vt.sum() + vo.sum())
+
+
+def lint_groups(a):
+    groups = ([] if a.no_materials else load_materials()) + [g.split(",") for g in (a.group or [])]
     for g in groups:
         bad = [n for n in g if n not in LETTER]
         if bad:
-            raise SystemExit(f"unknown ramp in --group: {', '.join(bad)}")
-    vt, vo, edge = boundary_violations(idx, groups)
-    print(f"  outline: {int(edge.sum())} edge pixels; {int(vt.sum())} on transparency and "
-          f"{int(vo.sum())} against another ramp are not step 0 or 1")
-    if a.show:
-        ys, xs = np.nonzero(vt | vo)
-        print("  violations:", " ".join(f"{x},{y}" for x, y in list(zip(xs, ys))[:60]))
-    if a.strict and (vt.sum() or vo.sum()):
+            raise SystemExit(f"unknown ramp in a material group: {', '.join(bad)}")
+    return groups
+
+
+def cmd_lint(a):
+    faults, nv = lint(a.png, lint_groups(a), a.show)
+    if faults or (a.strict and nv):
+        raise SystemExit(1)
+
+
+def is_render(path):
+    """Zoomed renders (tree-4x.png) are views, not sources."""
+    return re.search(r"-\d+x\.png$", path) is not None
+
+
+def cmd_check_all(a):
+    """Lints every source PNG under objects/ and stamps/ (renders and objects/legacy/
+    skipped) and the .gpl against the lock; exit 1 on any palette fault, or with
+    --strict on any outline violation."""
+    groups = lint_groups(a)
+    bad = 0
+    for f in lock_drift():
+        print(f"palette: {f}")
+        bad += 1
+    files = []
+    for sub in ("objects", "stamps"):
+        d = os.path.join(ROOT, "art-source", sub)
+        files += sorted(os.path.join(d, n) for n in os.listdir(d)
+                        if n.endswith(".png") and not is_render(n))
+    for path in files:
+        rel = os.path.relpath(path, ROOT)
+        faults, nv = lint(path, groups, quiet=True)
+        status = "FAIL palette" if faults else ("FAIL outline" if a.strict and nv else "ok")
+        bad += status != "ok"
+        print(f"{status:12s} {rel}" + (f"  ({nv} outline violations)" if nv else ""))
+    print(f"check-all: {len(files)} PNGs, {bad} failing")
+    if bad:
         raise SystemExit(1)
 
 
@@ -435,41 +572,61 @@ def zoned(st, shift, m):
     return shifted_set(st, shift + m[0], m[1])
 
 
+def placements(list_path):
+    """(stamp path, x, y, shift) for every placement in a list file. Lines:
+        stamp.png x y [shift]                    one placement
+        stamp.png x y shift nx dx ny dy          an nx by ny grid, dx and dy apart, rows
+                                                 top to bottom (planks, shingle courses)
+        stamp.png x y shift step n dx dy         n placements in a line, each dx,dy on
+                                                 from the last (diagonals: a rake edge)
+    '#' starts a comment; stamp paths are relative to the list file."""
+    base = os.path.dirname(os.path.abspath(list_path))
+    out = []
+    with open(list_path) as f:
+        for k, line in enumerate(f, 1):
+            w = line.split("#")[0].split()
+            if not w:
+                continue
+            p = os.path.join(base, w[0])
+            try:
+                x0, y0 = int(w[1]), int(w[2])
+                shift = int(w[3]) if len(w) > 3 else 0
+                if len(w) > 4 and w[4] == "step":
+                    n, dx, dy = (int(v) for v in w[5:8])
+                    if len(w) != 8:
+                        raise ValueError
+                    out += [(p, x0 + i * dx, y0 + i * dy, shift) for i in range(n)]
+                    continue
+                if len(w) not in (3, 4, 8):
+                    raise ValueError
+                nx, dx, ny, dy = (int(v) for v in w[4:8]) if len(w) == 8 else (1, 0, 1, 0)
+            except (ValueError, IndexError):
+                raise SystemExit(f"{list_path}:{k}: bad line {line.strip()!r}; see px stamp -h")
+            out += [(p, x0 + i * dx, y0 + j * dy, shift) for j in range(ny) for i in range(nx)]
+    return out
+
+
 def cmd_stamp(a):
     target = read_indexed(a.target)
     mass = read_indexed(a.mass) if a.mass else None
     clip = mass if a.clip else None
     if a.clip and mass is None:
         raise SystemExit("--clip needs --mass")
-    if a.list:  # lines: stamp.png x y [shift [nx dx ny dy]]; '#' comments; paths relative
-        # to the list. The optional repeat places an nx by ny grid, dx and dy apart, in
-        # rows top to bottom (hard surfaces: planks, shingle courses).
-        base = os.path.dirname(os.path.abspath(a.list))
+    if a.list:
         cache, n = {}, 0
-        with open(a.list) as f:
-            for line in f:
-                line = line.split("#")[0].split()
-                if not line:
+        for p, x, y, base_shift in placements(a.list):
+            if p not in cache:
+                cache[p] = read_indexed(p)
+            m = (0, 0, True)
+            if mass is not None:
+                m = mass_shift(mass, cache[p], x, y)
+                if m is None:  # the mass map is also the silhouette
                     continue
-                p = os.path.join(base, line[0])
-                if p not in cache:
-                    cache[p] = read_indexed(p)
-                x0, y0 = int(line[1]), int(line[2])
-                base_shift = int(line[3]) if len(line) > 3 else 0
-                nx, dx, ny, dy = (int(v) for v in line[4:8]) if len(line) > 7 else (1, 0, 1, 0)
-                for j in range(ny):
-                    for i in range(nx):
-                        x, y = x0 + i * dx, y0 + j * dy
-                        m = (0, 0, True)
-                        if mass is not None:
-                            m = mass_shift(mass, cache[p], x, y)
-                            if m is None:  # the mass map is also the silhouette
-                                continue
-                        if a.pixel:  # each pixel takes the zone under it
-                            paste_zoned(target, cache[p], x, y, mass, base_shift, clip)
-                        else:
-                            paste(target, zoned(cache[p], base_shift, m), x, y, clip)
-                        n += 1
+            if a.pixel:  # each pixel takes the zone under it
+                paste_zoned(target, cache[p], x, y, mass, base_shift, clip)
+            else:
+                paste(target, zoned(cache[p], base_shift, m), x, y, clip)
+            n += 1
         print(f"stamped {n} times into {a.target}")
     else:
         st = read_indexed(a.stamp)
@@ -553,10 +710,22 @@ def main():
     s = sub.add_parser("lint", help="palette, ramp shares, dark and bright share, outline")
     s.add_argument("png")
     s.add_argument("--show", action="store_true", help="list outline violation positions")
-    s.add_argument("--strict", action="store_true", help="exit 1 on outline violations")
+    s.add_argument("--strict", action="store_true", help="exit 1 on outline violations "
+                   "(palette drift always exits 1)")
     s.add_argument("--group", action="append", help="ramps that are one material for the "
-                   "outline check, e.g. leaf,emerald (repeatable)")
+                   "outline check, e.g. leaf,emerald (repeatable; adds to palette/materials.txt)")
+    s.add_argument("--no-materials", action="store_true", help="ignore palette/materials.txt")
     s.set_defaults(f=cmd_lint)
+    s = sub.add_parser("repalette", help="rewrite PNGs with the current palette (indices "
+                       "unchanged); fixes an older palette, refuses real drift")
+    s.add_argument("png", nargs="+")
+    s.set_defaults(f=cmd_repalette)
+    s = sub.add_parser("check-all", help="lint every PNG under objects/ and stamps/ and the "
+                       "palette lock; exit 1 on a palette fault")
+    s.add_argument("--strict", action="store_true", help="also fail on outline violations")
+    s.add_argument("--group", action="append", help="extra material group (repeatable)")
+    s.add_argument("--no-materials", action="store_true", help="ignore palette/materials.txt")
+    s.set_defaults(f=cmd_check_all)
     s = sub.add_parser("render", help="zoomed PNG, optionally on a flat ramp tone")
     s.add_argument("png")
     s.add_argument("--zoom", type=int, default=4)
@@ -577,8 +746,9 @@ def main():
     s.add_argument("x", type=int, nargs="?", default=0)
     s.add_argument("y", type=int, nargs="?", default=0)
     s.add_argument("--shift", type=int, default=0, help="move every pixel N steps on its ramp")
-    s.add_argument("--list", help="placement file: stamp.png x y [shift [nx dx ny dy]] per "
-                   "line (the four extra columns repeat the stamp on a grid)")
+    s.add_argument("--list", help="placement file, one per line: stamp.png x y [shift]; "
+                   "append 'nx dx ny dy' for a grid or 'step n dx dy' for n placements "
+                   "each dx,dy on (diagonals)")
     s.add_argument("--pixel", action="store_true", help="with --mass and --list: shift each "
                    "pixel by the zone under it, not the stamp centre (shade bands on walls)")
     s.add_argument("--clip", action="store_true", help="with --mass: also drop stamp pixels "

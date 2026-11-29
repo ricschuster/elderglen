@@ -36,3 +36,6 @@ docs/wiki-internal/
 .layout-drafts/
 dist-electron/
 __pycache__/
+
+# Staged sprite sheets from art-source/tools/export_sheets.py (the game reads art/, note 115)
+art-source/build/

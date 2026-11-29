@@ -3,7 +3,7 @@
 # then px outline objects/house.png --ramp shingle, then house-parts.list
 # (--pixel lets shade bands cross tall planks; --clip keeps planks on the siding zones
 # and shingles on the shingle zones).
-# Columns: stamp x y [shift [nx dx ny dy]].
+# Columns: stamp x y [shift [nx dx ny dy]], or stamp x y shift step n dx dy (a line).
 # Siding, upper floor: two plank shapes alternating, the second a row lower so joints vary.
 plank-a.png 21 5 0 8 10 4 8
 plank-b.png 26 1 0 8 10 5 8
@@ -21,20 +21,8 @@ shingle-a.png -4 11 0 9 8 1 0
 shingle-b.png 0 6 0 9 8 1 0
 shingle-a.png -4 1 0 9 8 1 0
 shingle-b.png 0 -4 0 9 8 1 0
-rake.png 0 52
-rake.png 4 48
-rake.png 8 44
-rake.png 12 40
-rake.png 16 36
-rake.png 20 32
-rake.png 24 28
-rake.png 28 24
-rake.png 32 20
-rake.png 36 16
-rake.png 40 12
-rake.png 44 8
-rake.png 48 4
-rake.png 52 0
+# The rake edge: 14 placements up the 45 degree line, each 4 right and 4 up.
+rake.png 0 52 0 step 14 4 -4
 # Gable end boards, the beam and the top eave over the shingles.
 board-h.png 0 14 0 1 0 6 5
 beam.png 11 36 0 11 8 1 0
