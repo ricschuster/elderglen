@@ -49,12 +49,18 @@ change in the layers or drops the working file.
 
 ## Who does what
 
-- **Claude builds the structure in px:** silhouette, mass map, palette ramps, stamps and
+Three passes, decided 2026-11-29 after the tree rounds (ADR 0018):
+
+- **Structure pass (Claude, px):** silhouette, mass map, palette ramps, stamps and
   stamp lists, hard surfaces (planks, shingles, rake edges, beams), and the first fill.
-- **The owner or an artist does the organic hand pass in Aseprite:** break the regular
-  leaf grids, bend trunks and limbs, make edges irregular, anything that should look drawn
-  rather than placed. Keep Indexed mode and transparent index 0; save as PNG (or as
-  `.aseprite` plus `--flatten`, see above).
+  Reliable: the house came out close in one round.
+- **Shape pass (Claude, a separate sub-agent, px):** irregular outlines, bent trunks and
+  limbs, joins, merging lumps, judged crop by crop at 8x. It works at shape level only:
+  when the tree's agent hand pass tried to shape single leaves, they became speckle.
+- **Leaf-level hand pass (the owner or an artist, Aseprite):** single leaf shapes,
+  highlight rhythm, bark detail, anything that should look drawn rather than placed. Keep
+  Indexed mode and transparent index 0; save as PNG (or as `.aseprite` plus `--flatten`,
+  see above). Optional: an object is usable without it.
 - **Claude reads the result back** (`px txt`, `render`), lints it (`px check-all`), and
   exports the sheets.
 
