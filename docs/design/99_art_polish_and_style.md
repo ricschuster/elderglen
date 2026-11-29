@@ -75,7 +75,7 @@ A scripted mock-up sets the look before any sheet is drawn: a farm start of 20 b
 tiles with a cottage corner, bin, plaza and a 45 degree path, tilled soil with crops at
 four stages, fence, tree, rocks, bush, pond with dock and reeds, small props, and one
 villager on the note 15 body (`art-source/style-target/make_target.py`, output
-`target-v2-3x.png`, `target-closeups.png`, `palette-draft.png`). Decided so far (owner):
+`target-v2-3x.png` to `target-v4-4x.png`, `palette-draft.png`). Decided so far (owner):
 
 - **Outline: dark all round** (Stardew, from memory). The darkest tone of the thing's own
   ramp on every edge. A softer outline, one tone lighter on the lit top and left, was
@@ -109,7 +109,10 @@ version 3 applies them (observed look only, nothing copied):
    tall grass clumps (no outline, dark at the root, light at the tips).
 6. **Strong cast shadows**, two tones down in the middle, one at the rim.
 
-The target is judged at 4x, the zoom of that screenshot.
+The target is judged at 4x, the zoom of that screenshot. Version 4 adds trees of hard
+edged leaf clumps with inked gaps between them, bigger crops with leaf ovals, tile seams
+and rim stones on tilled soil, and stones along the pond bank (`target-v4-4x.png`,
+`target-v4-closeups.png`). The villager stays 16 by 32 (owner, note 15).
 
 ## Checks
 

@@ -226,10 +226,19 @@ for _ in range(90):
 fur = soil & ((yy % T == 5) | (yy % T == 12))
 paint(fur, "soil", 0)
 paint(shift(fur, 0, -1) & soil & ~fur, "soil", 3)
+paint(soil & (xx % T == 0) & (yy % T > 2) & (yy % T < 14), "soil", 1)
 paint(soil & ~shift(soil, 0, 1), "soil", 0)
+paint(soil & ~shift(soil, 0, 2) & shift(soil, 0, 1), "soil", 1)
 paint(soil & ~shift(soil, 1, 0), "soil", 1)
 paint(soil & ~shift(soil, 0, -1), "soil", 3)
-paint(dilate(soil, 1) & ~soil, "grass", 1)
+paint(dilate(soil, 1) & ~soil, "grass", 0)
+for _ in range(12):
+    ys_, xs_ = np.nonzero(dilate(soil, 2) & ~dilate(soil, 1))
+    i = rng.integers(len(ys_))
+    y, x = ys_[i], xs_[i]
+    img[y, x:x + 3] = col("stone", 3)
+    img[y, x] = col("stone", 4)
+    img[y + 1, x:x + 3] = col("stone", 1)
 
 # water: earth bank, darker band near the edge, ripples and glints, foam on the lit side
 bank = dilate(water, 2) & ~water
@@ -248,6 +257,15 @@ for _ in range(45):
         img[y, x:x + L] = col("water", 3)
         if rng.random() < 0.3:
             img[y - 1, x + 1] = col("water", 4)
+bank_ring = bank & ~shift(water, 0, -2)
+ys_, xs_ = np.nonzero(bank_ring)
+for _ in range(14):
+    i = rng.integers(len(ys_))
+    y, x = ys_[i], xs_[i]
+    for dx, dy, t in [(0, 0, 4), (1, 0, 3), (2, 0, 3), (-1, 1, 3), (0, 1, 3), (1, 1, 2), (2, 1, 2), (3, 1, 1),
+                      (-1, 2, 1), (0, 2, 1), (1, 2, 1), (2, 2, 1)]:
+        if 0 <= x + dx < PW and 0 <= y + dy < PH:
+            img[y + dy, x + dx] = col("stone", t)
 # lily pad
 lx, ly = 290, 172
 m = ((xx - lx) ** 2 + ((yy - ly) * 1.5) ** 2 <= 20) & ~((xx > lx) & (np.abs(yy - ly) <= 0))
@@ -387,9 +405,9 @@ VILL = [
     "................",
 ]
 KEY = {
-    "h": ("hair", 3), "H": ("hair", 2), "k": ("hair", 4), "d": ("hair", 1), "e": ("hair", 0),
+    "h": ("hair", 3), "H": ("hair", 2), "k": ("hair", 4), "d": ("hair", 1), "e": ("hair", -1),
     "s": ("skin", 3), "S": ("skin", 2), "l": ("skin", 4), "m": ("skin", 1), "c": ("pink", 3),
-    "b": ("cloth", 3), "B": ("cloth", 2), "n": ("cloth", 4), "D": ("cloth", 1),
+    "b": ("cloth", 3), "B": ("cloth", 2), "n": ("cloth", 4), "D": ("cloth", 0),
     "a": ("plaster", 4), "A": ("plaster", 3), "w": ("wood", 2), "W": ("wood", 1),
 }
 assert len(VILL) == 32 and all(len(r) == 16 for r in VILL), [len(r) for r in VILL]
@@ -478,29 +496,46 @@ def tree():
             if (y * 3 + x) % 7 == 0:
                 t = max(1, t - 1)
             s.put(x, y, "wood", t)
-    for ox, oy, r in [(0, 12, 15), (-13, 22, 12), (13, 22, 12), (-7, 31, 12), (8, 32, 12), (0, 24, 13)]:
-        before = s.m == MID["leaf"]
-        ball(s, cx + ox, oy, r, "leaf")
-        mine = (np.hypot(np.arange(56)[None, :] + 0.5 - cx - ox, np.arange(72)[:, None] + 0.5 - oy) <= r)
-        under = before & ~mine & (shift(mine, 0, 1) | shift(mine, 1, 1) | shift(mine, 0, 2))
-        s.t[under] = 0
-    for _ in range(34):  # leaf clumps: small arcs that break the smooth balls
-        x, y = rng.integers(6, 50), rng.integers(2, 42)
-        if s.m[y, x] != MID["leaf"]:
-            continue
-        t = s.t[y, x]
-        for dx in range(-2, 3):
-            if s.m[y, x + dx] == MID["leaf"]:
-                s.put(x + dx, y, "leaf", min(4, t + 1))
-        for dx in range(-3, 4):
-            if y + 1 < 72 and s.m[y + 1, x + dx] == MID["leaf"]:
-                s.put(x + dx, y + 1, "leaf", max(1, t - 1))
-    # leaf flecks on lit parts
-    for _ in range(40):
-        x, y = rng.integers(4, 52), rng.integers(0, 44)
-        if s.m[y, x] == MID["leaf"] and s.t[y, x] == 3:
-            s.put(x, y, "leaf", 4)
-            s.put(x + 1, y + 1, "leaf", 2)
+    gy_, gx_ = np.mgrid[0:72, 0:56]
+    L = np.array([-0.55, -0.65, 0.52])
+    L /= np.linalg.norm(L)
+    clumps = [(0, 9, 13), (-14, 17, 11), (14, 16, 11), (-8, 27, 12), (9, 28, 12), (0, 19, 12), (-17, 31, 8), (17, 30, 8)]
+    for ox, oy, r in clumps:
+        ccx, ccy = cx + ox, oy
+        m = np.hypot(gx_ + 0.5 - ccx, gy_ + 0.5 - ccy) <= r * 0.86
+        bumps = []
+        for a_ in np.linspace(0, 2 * np.pi, 8, endpoint=False) + rng.random():
+            bx, by = ccx + np.cos(a_) * r * 0.72, ccy + np.sin(a_) * r * 0.72
+            m |= np.hypot(gx_ + 0.5 - bx, gy_ + 0.5 - by) <= r * 0.34
+            bumps.append((bx, by, a_))
+        behind = (s.m == MID["leaf"]) & ~m
+        R = r * 1.15
+        nx, ny = (gx_ + 0.5 - ccx) / R, (gy_ + 0.5 - ccy) / R
+        nz = np.sqrt(np.clip(1 - nx * nx - ny * ny, 0, 1))
+        sh = nx * L[0] + ny * L[1] + nz * L[2]
+        tone = np.where(sh < 0.2, 1, np.where(sh < 0.55, 2, np.where(sh < 0.82, 3, 4)))
+        s.m[m] = MID["leaf"]
+        s.t[m] = tone[m]
+        for bx, by, a_ in bumps:  # each bump: lit crescent up-left, dark crescent down-right
+            for y in range(int(by - 4), int(by + 5)):
+                for x in range(int(bx - 4), int(bx + 5)):
+                    if not (0 <= x < 56 and 0 <= y < 72) or not m[y, x]:
+                        continue
+                    d = np.hypot(x + 0.5 - bx, y + 0.5 - by)
+                    if r * 0.22 <= d <= r * 0.34:
+                        if (x - bx) + (y - by) < -1:
+                            s.t[y, x] = min(4, s.t[y, x] + 1)
+                        elif (x - bx) + (y - by) > 1.5:
+                            s.t[y, x] = max(0, s.t[y, x] - 1)
+        gap = behind & (shift(m, 0, 1) | shift(m, 1, 0) | shift(m, 1, 1))
+        s.t[gap] = -1
+        gap2 = behind & ~gap & (shift(m, 0, 2) | shift(m, 2, 1))
+        s.t[gap2] = 0
+    for x, y in [(cx - 6, 33), (cx + 4, 21), (cx - 15, 24)]:  # holes where sky shows through
+        if s.m[y, x] == MID["leaf"]:
+            s.t[y, x] = -1
+            s.t[y, x + 1] = -1
+            s.t[y + 1, x] = 0
     return s
 
 
@@ -699,33 +734,53 @@ def tall_grass():
     return s
 
 
+def leaf_oval(s, cx, cy, rx, ry, n="leaf", vein=True):
+    for y in range(int(cy - ry - 1), int(cy + ry + 2)):
+        for x in range(int(cx - rx - 1), int(cx + rx + 2)):
+            dx, dy = (x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry
+            if dx * dx + dy * dy <= 1:
+                t = 4 if dx + dy < -0.7 else 3 if dx + dy < 0.1 else 2 if dx + dy < 0.8 else 1
+                s.put(x, y, n, t)
+    if vein:
+        for i in range(-int(rx) + 1, int(rx)):
+            s.put(int(cx) + i, int(cy) + (1 if abs(i) > rx / 2 else 0), n, 1)
+
+
 def crop(stage, kind="leafy"):
-    s = Spr(16, 20)
+    s = Spr(18, 22)
     if stage == 0:
-        for x, y in [(6, 15), (10, 14)]:
+        for x, y in [(6, 17), (11, 16)]:
             s.put(x, y, "soil", 4)
             s.put(x + 1, y, "soil", 3)
+            s.put(x, y + 1, "soil", 1)
     elif stage == 1:
-        s.put(8, 15, "leaf", 2)
-        s.put(8, 14, "leaf", 2)
-        for x, y, t in [(6, 12, 3), (7, 13, 3), (9, 13, 4), (10, 12, 4), (5, 12, 3), (11, 12, 4)]:
-            s.put(x, y, "leaf", t)
+        s.rect(9, 14, 10, 18, "leaf", 2)
+        leaf_oval(s, 6.5, 13.5, 3, 1.8, vein=False)
+        leaf_oval(s, 12.5, 12.5, 3, 1.8, vein=False)
     elif stage == 2:
-        for ox, oy, r in [(5, 12, 3.5), (11, 12, 3.5), (8, 10, 4)]:
-            ball(s, ox, oy, r, "leaf")
-        s.rect(8, 13, 9, 16, "leaf", 2)
+        s.rect(9, 12, 10, 18, "leaf", 2)
+        leaf_oval(s, 5, 13, 4, 2.4, vein=False)
+        leaf_oval(s, 14, 12, 4, 2.4, vein=False)
+        leaf_oval(s, 9.5, 9, 3, 3.6, vein=False)
+    elif kind == "leafy":
+        leaf_oval(s, 4, 14, 4.5, 3)
+        leaf_oval(s, 14, 14, 4.5, 3)
+        leaf_oval(s, 5, 9, 4, 3.2)
+        leaf_oval(s, 13, 9, 4, 3.2)
+        ball(s, 9, 12, 5.5, "grass")
+        for x, y in [(7, 9), (9, 8), (11, 10)]:
+            s.put(x, y, "grass", 4)
+        s.put(9, 14, "grass", 1)
+        s.put(10, 15, "grass", 1)
     else:
-        if kind == "leafy":
-            for ox, oy, r in [(4, 12, 4), (12, 12, 4)]:
-                ball(s, ox, oy, r, "leaf")
-            ball(s, 8, 11, 5, "grass", hi=True)
-        else:
-            s.rect(11, 1, 13, 16, "wood", 3)
-            s.rect(12, 1, 13, 16, "wood", 2)
-            for ox, oy, r in [(7, 6, 4), (6, 12, 4), (10, 9, 4)]:
-                ball(s, ox, oy, r, "leaf")
-            for ox, oy in [(5, 9), (9, 13), (8, 5)]:
-                ball(s, ox, oy, 2.2, "red")
+        s.rect(13, 0, 15, 20, "wood", 3)
+        s.rect(14, 0, 15, 20, "wood", 1)
+        s.rect(13, 0, 15, 1, "wood", 4)
+        for cx_, cy_, rx, ry in [(7, 4, 4, 3), (5, 10, 4.5, 3), (10, 8, 4, 3), (7, 15, 5, 3)]:
+            leaf_oval(s, cx_, cy_, rx, ry)
+        for ox, oy in [(4, 7), (9, 12), (7, 2), (11, 16)]:
+            ball(s, ox, oy, 2.8, "red")
+            s.put(ox - 1, oy - 2, "leaf", 2)
     return s
 
 
@@ -849,14 +904,18 @@ def ivy(h):
 
 
 def root_crop(stage):
-    s = Spr(16, 20)
     if stage < 3:
         return crop(stage)
-    for x, y, t in [(5, 6, 3), (6, 5, 4), (7, 7, 3), (10, 6, 3), (9, 5, 4), (8, 4, 4), (8, 6, 3),
-                    (4, 8, 2), (11, 8, 2), (6, 8, 3), (9, 8, 3), (7, 9, 2), (8, 9, 2)]:
-        s.put(x, y, "leaf", t)
-    ball(s, 8, 13, 4, "pink", ry=3.4)
-    s.rect(7, 16, 9, 18, "pink", 1)
+    s = Spr(18, 22)
+    for cx_, cy_, rx, ry in [(5, 6, 3, 4.5), (9, 4, 2.6, 4.5), (13, 6, 3, 4.5)]:
+        leaf_oval(s, cx_, cy_, rx, ry)
+    for x, y in [(7, 10), (8, 10), (10, 10), (9, 11)]:
+        s.put(x, y, "pink", 1)
+    ball(s, 9, 15, 5, "pink", ry=4.2)
+    s.put(7, 13, "plaster", 4)
+    s.rect(8, 19, 10, 21, "pink", 1)
+    for x in (4, 5, 13, 14):
+        s.put(x, 18, "soil", 3)
     return s
 
 
@@ -864,7 +923,7 @@ def scene(style):
     global img
     img = ground.copy()
     # shadows first (down and right of each standing thing)
-    shadow(17 * T + 10, 4 * T - 1, 20, 5)  # tree
+    shadow(17 * T + 10, 5 * T - 1, 20, 5)  # tree
     shadow(15 * T + 10, 6 * T - 2, 8, 3)  # rock
     shadow(19 * T + 9, 6 * T - 2, 9, 3)  # bush
     shadow(7 * T + 9, 4 * T - 1, 8, 2.5)  # bin
@@ -878,16 +937,14 @@ def scene(style):
     items.append((63, fence(5), 9 * T, 3 * T - 6))
     for i in range(6):
         shadow(9 * T + i * T + 4, 4 * T - 1, 5, 2)
-    items.append((64, tree(), 17 * T - 20, -8))
+    items.append((80, tree(), 17 * T - 20, 8))
     items.append((94, rock(), 15 * T, 5 * T + 4))
     items.append((174, rock(), 7 * T + 1, 10 * T + 4))
     items.append((94, bush(), 18 * T + 14, 5 * T))
     items.append((96, villager(), 7 * T, 4 * T))
-    items.append((96, villager_tall(), 5 * T + 2, 6 * T - 40))
     for gx, gy in [(11, 2), (14, 4), (16, 6), (10, 9), (8, 11), (19, 1), (12, 5), (2, 6), (17, 4), (9, 8)]:
         items.append((gy * T + 13, tall_grass(), gx * T, gy * T))
     shadow(2 * T + 10, 5 * T - 1, 7, 2)  # barrel
-    shadow(5 * T + 12, 6 * T - 1, 8, 2)  # tall villager
     items.append((65, chimney(), 84, -6))
     items.append((65, ivy(26), 100, 32))
     items.append((65, ivy(20), 40, 38))
@@ -908,7 +965,7 @@ def scene(style):
                 continue
             kind = "leafy" if cx <= 2 else "root" if cx <= 4 else "stake"
             spr = root_crop(st) if kind == "root" else crop(st, kind)
-            items.append((ry * T + 15, spr, cx * T, ry * T - 4))
+            items.append((ry * T + 15, spr, cx * T - 1, ry * T - 6))
     for _, s, x, y in sorted(items, key=lambda i: i[0]):
         blit(s, x, y, style)
     return Image.fromarray(img.copy())
@@ -916,8 +973,8 @@ def scene(style):
 
 A = scene("A")
 B = scene("B")
-V = 3
-A.resize((PW * 4, PH * 4), Image.NEAREST).save("target-v3-4x.png")
+V = 4
+A.resize((PW * 4, PH * 4), Image.NEAREST).save("target-v4-4x.png")
 
 # ---------------------------------------------------------------- sheets
 font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
@@ -942,8 +999,8 @@ sheet.save("target-compare.png")
 # close-ups at 6x: villager, tree, rock, bin, crops, A over B
 Zc = 6
 crops_box = (16, 104, 112, 176)
-boxes = [("villagers 20x40 | 16x32", (5 * T, 3 * T + 6, 8 * T + 2, 6 * T + 1)),
-         ("tree", (17 * T - 20, 0, 17 * T + 36, 66)),
+boxes = [("villager", (7 * T - 2, 4 * T - 2, 8 * T + 2, 6 * T + 1)),
+         ("tree", (17 * T - 20, 8, 17 * T + 36, 82)),
          ("rock", (15 * T - 2, 5 * T + 2, 16 * T + 4, 6 * T + 2)),
          ("bin", (7 * T - 2, 3 * T - 1, 8 * T + 2, 4 * T + 1)),
          ("crops", crops_box)]

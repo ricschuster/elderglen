@@ -34,7 +34,9 @@ character does not scale.
      the player's layered world sprite (decision 2) scaled up, so it always matches their
      hair, clothes and hat (default, not asked; SC-229).
 2. **World characters share one sprite body.** The player and villagers are
-   built from one body template, 16 by 32 pixels, four directions (down,
+   built from one body template, 16 by 32 pixels (size confirmed by the owner on
+   2026-11-29 after seeing 16 by 32 and 20 by 40 side by side in the style target,
+   note 99; Stardew's size from memory), four directions (down,
    right, up, left) and four walk frames each. Characters differ by layers on
    top, not by new full sheets.
 3. **Left is the right-facing row, mirrored.** Only three rows are drawn.
@@ -121,8 +123,6 @@ issue 133 needs: body, one hair style and a few hats.
 
 - Who draws the final pixel body: the owner, a commissioned artist, or an
   asset pack? An asset pack needs a licence check first (`ASSET_LICENCES.md`).
-- Is 16 by 32 enough for the style the art pass wants? Taller or wider frames
-  change every layer, so decide before drawing.
 - Do child or tall villagers need a different body? If yes, they get their own
   shared template.
 - Frame and portrait sizes are Stardew's, recalled from memory and not checked
