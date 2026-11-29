@@ -161,6 +161,14 @@ Seen but not applied, for the owner: the screenshots' building outlines are a da
 rather than near black, and much of the farm in them is bare golden dirt with grass in
 patches; the target keeps the settled ink and a grassier farm.
 
+After version 7 the owner said Stardew still looks friendlier, more put together and warmer,
+and agreed four causes fit: outline colour (a dark shade of the thing's own colour, not near
+black), drawn texture (tufts in clean pixel groups, not scattered pixels), rounded volume,
+and warm light (the most important). A test strip (`make_strip.py`, `target-strip.png`)
+showed them three ways. The owner's verdict: some of the basics are the issue. Next: write
+down the construction rules the screenshots show (description only, ADR 0002), rebuild a
+small original tile set from them, then version 8.
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and
