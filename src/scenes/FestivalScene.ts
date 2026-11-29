@@ -51,6 +51,8 @@ export interface FestivalData {
   panel?: "showing" | "counter";
   /** The display table's service, to take its lock in a session (one table for the farm, note 111). */
   ref?: ScreenRef;
+  /** Where "leave" takes the player: a festival held in place lets them walk out through the exit they chose. */
+  goto?: { map: string; entry: string };
 }
 
 export class FestivalScene extends Phaser.Scene {
@@ -59,6 +61,7 @@ export class FestivalScene extends Phaser.Scene {
   private mode: NonNullable<FestivalData["mode"]> = "ask";
   private only: FestivalData["panel"];
   private ref: ScreenRef | undefined;
+  private goto: FestivalData["goto"];
   private message!: Phaser.GameObjects.Text;
 
   constructor() {
@@ -71,6 +74,7 @@ export class FestivalScene extends Phaser.Scene {
     this.mode = data?.mode ?? "ask";
     this.only = data?.panel;
     this.ref = data?.ref;
+    this.goto = data?.goto;
   }
 
   create(): void {
@@ -145,9 +149,9 @@ export class FestivalScene extends Phaser.Scene {
     if (net)
       return festivalAsk(net, { kind: "festival-leave" }, (why) => {
         if (why !== undefined) return this.say(why);
-        this.close(false);
+        this.close(false, this.goto);
       });
-    this.close(true, { map: "farm", entry: FESTIVAL_RETURN });
+    this.close(true, this.goto ?? { map: "farm", entry: FESTIVAL_RETURN });
   }
 
   private enter(): void {

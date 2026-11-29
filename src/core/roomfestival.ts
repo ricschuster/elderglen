@@ -59,6 +59,7 @@ import {
   PIER_LINES,
 } from "./marketpier";
 import { finishParade, joinParade, PARADE_FESTIVAL } from "./parade";
+import { paradeRunning, startParade } from "./festivalclock";
 import { LOCAL_PLAYER, savePlayer, type PlayerId } from "./players";
 import type { FestivalView, Intent } from "./protocol";
 import type { Notice } from "./room";
@@ -109,6 +110,7 @@ export const FESTIVAL_KINDS: ReadonlySet<string> = new Set([
   "showing-set",
   "showing-judge",
   "showing-collect",
+  "parade-start",
   "parade-join",
   "parade-done",
   "lantern-buy",
@@ -156,17 +158,14 @@ export class RoomFestival {
     return this.gate;
   }
 
-  /** True while the clock stands still: the festival is on and has its own map (as in single player). */
+  /**
+   * True while the clock stands still: the festival is on (every festival but the Night Market, which has no
+   * gate), except while the Hat Parade march runs (note 111, owner 2026-11-29).
+   */
   clockHeld(): boolean {
     const gate = this.current();
     const f = festivalDayToday(this.g.day.clock.day);
-    return (
-      !!gate &&
-      !!f &&
-      gate.ahead &&
-      !gate.ended &&
-      festivalMapFor(f, dateOf(this.g.day.clock.day).year) !== undefined
-    );
+    return !!gate && !!f && gate.ahead && !gate.ended && !paradeRunning(this.g);
   }
 
   takeNotices(): Notice[] {
@@ -338,6 +337,8 @@ export class RoomFestival {
       case "showing-judge":
       case "showing-collect":
         return this.showing(by, f, intent);
+      case "parade-start":
+        return this.paradeStart(by, f);
       case "parade-join":
         return this.paradeJoin(by, f, intent);
       case "parade-done":
@@ -698,6 +699,16 @@ export class RoomFestival {
   }
 
   // ---- the parade and the feast
+
+  /** Any player inside can start the march by talking to the organiser (the clock goes to two and runs for it). */
+  private paradeStart(by: PlayerId, f: Festival): string | undefined {
+    if (f.id !== PARADE_FESTIVAL) return "There is no march today.";
+    const r = startParade(this.g);
+    if (!r.ok) return r.line;
+    this.line(by, r.line);
+    this.afterGate();
+    return undefined;
+  }
 
   private paradeJoin(
     by: PlayerId,

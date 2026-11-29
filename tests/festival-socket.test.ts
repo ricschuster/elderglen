@@ -7,6 +7,7 @@ import { maps } from "../src/content/maps";
 import { DAYS_PER_SEASON, SEASONS } from "../src/core/calendar";
 import { LOCAL_PLAYER } from "../src/core/players";
 import type { FestivalView, ServerMsg } from "../src/core/protocol";
+import { PARADE_RUN_END } from "../src/core/festivalclock";
 import { festivalLayout, RIVALS } from "../src/core/festivalroutes";
 import { FESTIVALS } from "../src/core/festivals";
 import { packetTiles } from "../src/core/seedhunt";
@@ -131,6 +132,26 @@ describe("festival gate, shared display and leaving, over real sockets", () => {
     await until(() => viewOf(ann)?.ended === true);
     expect(world.festival.clockHeld()).toBe(false);
     expect(g.day.clock.minutes).toBe(22 * 60);
+  });
+
+  it("holds the clock at a festival held in place, and any player starts the march by talking to the organiser", async () => {
+    const { g, world, ann, bo, hostStand, hostDo } = await room("hat-parade");
+    await stand(ann, "hearthwell", 70, 60);
+    await stand(bo, "hearthwell", 71, 60);
+    hostStand("hearthwell", 72, 60);
+    expect(await ask(ann, { kind: "festival-enter" })).toBeUndefined();
+    expect(world.festival.clockHeld()).toBe(false);
+    expect(await ask(bo, { kind: "festival-enter" })).toBeUndefined();
+    expect(hostDo({ kind: "festival-enter" })).toBeUndefined();
+    await until(() => viewOf(ann)?.ahead === true);
+    expect(world.festival.clockHeld()).toBe(true);
+    // Bo starts the march: the clock goes to two and runs while it does.
+    expect(await ask(bo, { kind: "parade-start" })).toBeUndefined();
+    expect(g.day.clock.minutes).toBe(14 * 60);
+    expect(world.festival.clockHeld()).toBe(false);
+    expect(await ask(ann, { kind: "parade-start" })).toMatch(/under way/);
+    g.day.clock.minutes = PARADE_RUN_END;
+    expect(world.festival.clockHeld()).toBe(true);
   });
 
   it("a dropped guest does not hold the festival up", async () => {

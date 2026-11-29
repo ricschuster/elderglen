@@ -140,6 +140,18 @@ rewards, held by `GameRoomWorld.festival`), `seedhunt.ts`, `icefishing.ts`, `cak
 - **Guests get their own Feast letter.** Each player receives the Feast letter, so guest mail for letters made at
   run time is needed.
 
+**Built 2026-11-29 (clock at festivals held in place).** `src/core/festivalclock.ts`: the clock stands still from the moment
+a player is in a festival held in place until it ends (single player: `inPlaceClockHeld`, joined and on the place's map; session:
+`RoomFestival.clockHeld` is now true for every gated festival). Cuthbert is the organiser of every festival (notes 82 and 105
+name him at each), `ORGANISER`. Talking to him at the Hat Parade starts the march (`startParade`, intent `parade-start`, any
+player inside): the clock goes to 14:00 and runs until `PARADE_RUN_END` (the last marcher home plus 10 minutes), then stands
+still again. The hunt and the ice judging are started by talking to him as before. Choices made, for the owner: (1) the march
+runs on the world clock rather than a second timer, so the villagers' paths and the join window are unchanged; (2) walking out
+of the place asks "Leave the ...?" first (`askLeavePlace`, the same screen as the way home), since there is no exit sign, and
+in a session it sends `festival-leave`; (3) the Hat Parade does not end the festival by itself; (4) the Frostday short-count
+rule "loses from 17:00" can no longer trigger with the clock stopped. Tests: `tests/festivalclock.test.ts`,
+`tests/festival-socket.test.ts`. Run only headless.
+
 Not done or loose ends, for the owner:
 
 - **Friendship was one pool for the farm** (now per player, built 2026-11-25, handoff item 7; the lines below are stale). Each player's parade, lantern
