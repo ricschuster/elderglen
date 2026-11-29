@@ -131,8 +131,12 @@ rewards, held by `GameRoomWorld.festival`), `seedhunt.ts`, `icefishing.ts`, `cak
 
 - **The clock stops at every festival (Stardew).** Rule 1 stands for the festivals held in place too, not only the
   green and the hedge. The build so far keeps the clock running there because the Hat Parade march and the stalls
-  run on it, so they need their own timer first. Open: how the march and the stall hours run with the clock
-  stopped (design before build). The Night Market stays exempt.
+  run on it. **Decided (owner, 2026-11-29, Stardew):** with the clock stopped, a festival's main event (the Hat
+  Parade march, and any other timed main event held in place) starts when a player talks to the festival's
+  organiser, as the green and the hedge already do with the clock frozen. Stalls and counters are open the whole
+  time the festival is on, with no stall hours. The Night Market stays exempt and keeps its clock.
+- **Keys from before the gate: accepted.** A player who held the key before the gate existed walks out and in once
+  on the first hosted day of an old save. No fix.
 - **Guests get their own Feast letter.** Each player receives the Feast letter, so guest mail for letters made at
   run time is needed.
 
