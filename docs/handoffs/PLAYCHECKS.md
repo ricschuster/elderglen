@@ -31,7 +31,8 @@ Headless run 2026-11-21, `playtest:sweep` with `KIND=festival` (11 runs, 70 s) p
 - todo: leaving any festival lands at the farmhouse door (a guest at their cabin door), the hunt and the ice judging send you home a moment after the result, and a guest's own Feast letter with two players.
 - pass (owner, browser, 2026-11-29): Seedswap Fair joins and stops the clock on entering the Forest once open, and leaving the Forest asks "Leave the Seedswap Fair?" (note 82 decision 11).
 - pass (owner, browser, 2026-11-29): Hat Parade joins on entering Hearthwell, the same.
-- todo: the same map-entry join for Lamplight, Frostday, Cake Day and Midwinter.
+- pass (owner, browser, 2026-11-29): Cake Day joins on entering Hearthwell, the clock stops, leaving asks, and the cake table takes a dish (given from the console: the stage and debug menu give no dish).
+- todo: the same map-entry join for Lamplight, Frostday and Midwinter.
 - owner: festival looks and feel with the crowd walking (art is placeholder), and the Stardew festival rows still open.
 
 ## Mines and combat
