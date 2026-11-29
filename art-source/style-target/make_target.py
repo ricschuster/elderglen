@@ -1,8 +1,18 @@
 # Style target mock-up (note 99): one farm start corner and one villager, painted from a
 # draft palette, rendered twice: A outline all round (Stardew, from memory), B outline one
 # step lighter on the lit top and left. Run: python3 make_target.py (writes PNGs here).
+import colorsys
+import os
+import sys
+
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+
+# Test strip switches (2026-11-29, after v7): VARIANT=A|B|C renders one variant and stops.
+# hue: outline in a dark shade of the thing's own colour; warm: warm shadows and highlights;
+# tufts: grass and dirt drawn as clean tufts, not scattered pixels; round: rounded volume.
+VAR = os.environ.get("VARIANT", "")
+FLAGS = {"A": set(), "B": {"hue"}, "C": {"hue", "warm", "tufts", "round"}}.get(VAR, set())
 
 T = 16
 GW, GH = 20, 12
@@ -34,6 +44,14 @@ CORE = {  # shared in every ring: people, cloth, accents
     "gold": ["#5a3a1e", "#9a6a22", "#d8a432", "#f2d24c", "#fff2a6"],
     "red": ["#4a1a2a", "#8a2630", "#c63c36", "#e66a48", "#f6a070"],
 }
+if "warm" in FLAGS:  # shadows stay warm (no teal or blue in the dark tones), highlights golden
+    LAND.update({
+        "grass": ["#1c4626", "#2c7424", "#4ca21a", "#7cc422", "#c2e64a"],
+        "leaf": ["#173a24", "#24642a", "#3c962a", "#6cc02c", "#bce64c"],
+        "stone": ["#3a2c34", "#625458", "#928682", "#c0b8a8", "#f0e8d2"],
+        "soil": ["#2e1418", "#4c2626", "#6c3e2c", "#905a36", "#b67e48"],
+    })
+    CORE.update({"cloth": ["#2a2448", "#3e4072", "#5866a6", "#7c94c8", "#b2c8e4"]})
 RAMPS = {k: [hx(c) for c in v] for k, v in {**LAND, **CORE}.items()}
 NAMES = list(RAMPS)
 MID = {n: i for i, n in enumerate(NAMES)}
@@ -43,9 +61,19 @@ INK = {"warm": hx("#26121c"), "cool": hx("#121a2e"), "green": hx("#0e221c")}
 FAM = {n: "green" if n in ("grass", "leaf") else "cool" if n in ("stone", "water", "cloth") else "warm" for n in NAMES}
 
 
+def hue_ink(n):
+    r, g, b = [c / 255 for c in RAMPS[n][1]]
+    h, s_, v = colorsys.rgb_to_hsv(r, g, b)
+    r, g, b = colorsys.hsv_to_rgb(h, min(1, s_ * 1.2 + 0.15), max(0.22, v * 0.72))
+    return (round(r * 255), round(g * 255), round(b * 255))
+
+
+HUEINK = {n: hue_ink(n) for n in NAMES}
+
+
 def col(n, t):
     if t < 0:
-        return INK[FAM[n]]
+        return HUEINK[n] if "hue" in FLAGS else INK[FAM[n]]
     return RAMPS[n][min(4, t)]
 
 
@@ -147,28 +175,59 @@ zn = vnoise(36)
 # v7: zone borders are dithered (a jittered noise picks each pixel's zone), so the zones read
 # as soft light and shade, not blotches; less shade overall
 zj = zn + (rng.random((PH, PW)) - 0.5) * 0.06
+if "tufts" in FLAGS:
+    zj = zn  # the tufts themselves break the zone border
 zone = np.where(zj < 0.17, 1, np.where(zj > 0.6, 3, 2))
 for t in (1, 2, 3):
     paint(zone == t, "grass", t)
-for gy in range(0, PH + 2, 3):
-    for gx in range(0, PW + 2, 3):
-        x = gx + int(rng.integers(0, 3)) + (1 if (gy // 3) % 2 else 0)
-        y = gy + int(rng.integers(0, 3))
-        if not (0 <= x < PW and 0 <= y < PH):
-            continue
-        b = int(zone[y, x])
-        r = rng.random()
-        if r < 0.55:  # a V of two blades
-            put_px(x - 1, y - 1, "grass", b + 1)
-            put_px(x + 1, y - 1, "grass", b + 1)
-            put_px(x, y, "grass", b + 1)
-            put_px(x, y + 1, "grass", b - 1)
-        elif r < 0.85:  # one blade
-            put_px(x, y - 1, "grass", b + 1 + (rng.random() < 0.15))
-            put_px(x, y, "grass", b + 1)
-            put_px(x, y + 1, "grass", b - 1)
-        else:  # a dark gap
-            put_px(x, y, "grass", max(0, b - 1))
+# A drawn tuft: a fan of blades. U lit blade (base+1), T tip (base+2), D shade (base-1).
+TUFT = [
+    "....T....",
+    "..T.U..T.",
+    "..U.U..U.",
+    "T.U.UU.U.",
+    "U.UUUU.UU",
+    "UUUDUUUDU",
+    ".DD.DDD..",
+]
+if "tufts" in FLAGS:
+    r2 = np.random.default_rng(5)  # own stream, so the rest of the scene stays put
+    for row, gy in enumerate(range(-6, PH + 6, 6)):
+        for gx in range(-9 + 4 * (row % 2), PW + 9, 9):
+            if r2.random() < 0.3:
+                continue
+            x0, y0 = gx + int(r2.integers(-1, 2)), gy + int(r2.integers(-1, 2))
+            ax, ay = min(PW - 1, max(0, x0 + 4)), min(PH - 1, max(0, y0 + 6))
+            b = int(zone[ay, ax])
+            flip = r2.random() < 0.5
+            for ty, line in enumerate(TUFT):
+                for tx, ch in enumerate(line):
+                    if ch == ".":
+                        continue
+                    if ch == "D" and b < 2:
+                        continue  # no dark marks in the shade zone
+                    t = {"U": b + 1, "T": min(4, b + 2), "D": b - 1}[ch]
+                    put_px(x0 + (8 - tx if flip else tx), y0 + ty, "grass", t)
+else:
+    for gy in range(0, PH + 2, 3):
+        for gx in range(0, PW + 2, 3):
+            x = gx + int(rng.integers(0, 3)) + (1 if (gy // 3) % 2 else 0)
+            y = gy + int(rng.integers(0, 3))
+            if not (0 <= x < PW and 0 <= y < PH):
+                continue
+            b = int(zone[y, x])
+            r = rng.random()
+            if r < 0.55:  # a V of two blades
+                put_px(x - 1, y - 1, "grass", b + 1)
+                put_px(x + 1, y - 1, "grass", b + 1)
+                put_px(x, y, "grass", b + 1)
+                put_px(x, y + 1, "grass", b - 1)
+            elif r < 0.85:  # one blade
+                put_px(x, y - 1, "grass", b + 1 + (rng.random() < 0.15))
+                put_px(x, y, "grass", b + 1)
+                put_px(x, y + 1, "grass", b - 1)
+            else:  # a dark gap
+                put_px(x, y, "grass", max(0, b - 1))
 grassy = ~dilate(path | cells_mask(MAP, "S") | water, 3)
 for _ in range(22):  # flowers in small groups
     x, y = rng.integers(8, PW - 8), rng.integers(8, PH - 8)
@@ -185,10 +244,16 @@ for _ in range(22):  # flowers in small groups
 # path: speckle all over, dents, pebbles; no edge line
 paint(path, "path", 3)
 r = rng.random((PH, PW))
-paint(path & (r < 0.06), "path", 2)
-paint(path & (r > 0.975), "path", 4)
-pr = shift(path & (r < 0.06), 1, 0) & path & (rng.random((PH, PW)) < 0.5)
-paint(pr, "path", 2)
+r_b = rng.random((PH, PW))
+if "tufts" in FLAGS:  # calm dirt: rare short strokes, no single pixel speckle
+    dash = path & (r < 0.012)
+    paint(dash | (shift(dash, 1, 0) & path), "path", 2)
+    paint(shift(dash, 0, 1) & path & ~dash, "path", 4)
+else:
+    paint(path & (r < 0.06), "path", 2)
+    paint(path & (r > 0.975), "path", 4)
+    pr = shift(path & (r < 0.06), 1, 0) & path & (r_b < 0.5)
+    paint(pr, "path", 2)
 inner_path = erode(path, 3)
 for _ in range(10):  # hoof and foot dents: a dark arc over a lit one
     x, y = rng.integers(2, PW - 6), rng.integers(2, PH - 5)
@@ -219,6 +284,14 @@ for _ in range(26):  # pebbles in small groups
 # the tips), poke up from grass below, and a pixel in from the sides
 gr = ~path
 for y, x in zip(*np.nonzero(path & shift(gr, 0, 1))):
+    if "round" in FLAGS:  # a thick raised lip: blades hang 2 to 4 px, a 2 px shadow under
+        L = int(rng.choice([2, 2, 3, 3, 4]))
+        for i in range(L):
+            put_px(x, y + i, "grass", 1 if i == 0 else 2 if i < L - 1 else 3)
+        for k in (0, 1):
+            if y + L + k < PH and path[y + L + k, x]:
+                put_px(x, y + L + k, "path", 2)
+        continue
     L = int(rng.choice([0, 1, 1, 2, 2, 3]))
     for i in range(L):
         put_px(x, y + i, "grass", 2 if i < L - 1 else 3)
@@ -681,7 +754,41 @@ def bin_box():
     return s
 
 
+def fence_round(n):
+    """Round log posts with a cut top, rails shaded where they pass behind a post."""
+    s = Spr(n * T + 4, 22)
+    for ry in (6, 13):
+        s.rect(0, ry, n * T + 4, ry + 4, "wood", 3)
+        s.rect(0, ry, n * T + 4, ry + 1, "wood", 4)
+        s.rect(0, ry + 2, n * T + 4, ry + 3, "wood", 2)
+        s.rect(0, ry + 3, n * T + 4, ry + 4, "wood", 1)
+        for x in range(4, n * T, 7):
+            s.put(x, ry + 1, "wood", 3)
+            s.put(x + 1, ry + 2, "wood", 1)
+    for i in range(n + 1):
+        x = i * T - 3 if i else 0
+        for ry in (6, 13):  # the post's shadow on the rail to its right
+            s.rect(x + 7, ry, x + 9, ry + 4, "wood", 1)
+            s.rect(x + 7, ry + 3, x + 9, ry + 4, "wood", 0)
+        for y in range(3, 22):
+            for k, t in enumerate([2, 4, 4, 3, 3, 2, 1]):
+                if (y * 2 + k * 3 + i) % 11 == 0 and 0 < k < 6:
+                    t = max(1, t - 1)  # bark marks
+                s.put(x + k, y, "wood", t)
+        for k, t in [(1, 3), (2, 4), (3, 4), (4, 3), (5, 3)]:  # cut end, a ring in the middle
+            s.put(x + k, 1, "wood", t)
+        for k, t in [(0, 3), (1, 4), (2, 3), (3, 2), (4, 3), (5, 3), (6, 2)]:
+            s.put(x + k, 2, "wood", t)
+        for k, t in [(1, 3), (2, 3), (3, 3), (4, 2), (5, 2)]:
+            s.put(x + k, 3, "wood", t)
+        for k in range(7):
+            s.put(x + k, 4, "wood", 1 if k else 2)
+    return s
+
+
 def fence(n):
+    if "round" in FLAGS:
+        return fence_round(n)
     s = Spr(n * T + 2, 22)
     for ry in (6, 13):
         s.rect(0, ry, n * T + 2, ry + 4, "wood", 3)
@@ -1133,6 +1240,9 @@ def scene(style):
 
 A = scene("A")
 B = A
+if VAR:  # test strip run: write the 1x picture and stop
+    A.save(sys.argv[1] if len(sys.argv) > 1 else f"strip-{VAR}-1x.png")
+    sys.exit(0)
 A.resize((PW * 4, PH * 4), Image.NEAREST).save("target-v7-4x.png")
 
 # ---------------------------------------------------------------- sheets
@@ -1185,5 +1295,5 @@ for title, group in rows:
     y += 8
 pal.save("palette-draft.png")
 used = {tuple(int(v) for v in p) for im in (A,) for p in np.asarray(im).reshape(-1, 3)}
-stray = [c for c in used if c not in LOOKUP and c not in INK.values()]
+stray = [c for c in used if c not in LOOKUP and c not in INK.values() and c not in HUEINK.values()]
 print("sizes", cu.size, pal.size, "colours used", len(used), "stray", len(stray))
