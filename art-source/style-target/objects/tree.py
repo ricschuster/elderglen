@@ -6,7 +6,6 @@
 # pixels and must never be committed).
 import colorsys
 import os
-from collections import deque
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -26,216 +25,180 @@ def ramp(hs, ss, vs):
 
 
 # Rule 1 (hue bends to yellow in light, teal or red in shade), rule 2 (saturation high to
-# the darkest tone). Index 0 is the darkest and doubles as the outline (rule 3).
+# the darkest tone). Index 0 is the darkest and doubles as the outline (rule 3). The
+# darkest leaf tone is lifted off near black (value 18, not 12).
 GRASS = ramp([158, 146, 124, 106, 96, 88], [88, 86, 76, 84, 82, 70], [24, 36, 50, 62, 75, 87])
-LEAF = ramp([160, 152, 142, 132, 122, 110, 94], [92, 90, 88, 86, 86, 84, 80],
-            [12, 22, 34, 50, 68, 88, 99])
-BARK = ramp([352, 8, 18, 26, 32, 38, 44], [86, 82, 92, 94, 92, 88, 74],
-            [18, 26, 36, 50, 64, 78, 90])
+LEAF = ramp([162, 154, 144, 132, 120, 106, 92], [90, 90, 88, 86, 86, 84, 78],
+            [18, 27, 37, 50, 66, 84, 97])
+BARK = ramp([356, 10, 20, 27, 32, 37, 42], [84, 86, 90, 90, 88, 84, 72],
+            [22, 33, 46, 60, 74, 86, 94])
 
 # ---- stamps -------------------------------------------------------------------------
-# Leaves: digits are steps down from the leaf's top tone, '.' is clear. Each leaf is a
-# pointed shield: a lit tip at the top left, a middle body, a dark V underneath that the
-# next row's leaves half cover (rule 11). Four shapes, two leaning each way.
+# One leaf: a rounded shield 6 px wide. Digits are steps down from the leaf's top tone:
+# 0 the lit top left edge, 1 the body, 2 the shaded lower right, 3 the underside that
+# tucks under the lit tops of the next row. Two widths, same light logic.
 LEAVES = [
-    [".00..",
-     "00113",
-     "0112.",
-     ".123.",
-     "..3.."],
-    ["..00.",
-     "31100",
-     ".2110",
-     ".321.",
-     "..3.."],
-    ["..0..",
-     ".001.",
-     "00113",
-     ".123.",
-     "..3.."],
+    [".0000.",
+     "001111",
+     "011112",
+     ".1223.",
+     "..33.."],
     [".000..",
-     "001113",
-     ".0122.",
-     "..23..",
-     "..3..."],
+     "00111.",
+     "011112",
+     ".1223.",
+     "..33.."],
 ]
 
-# Canopy layout: one character per leaf on a staggered lattice (5 px across, 4 px down,
-# odd rows shifted 2 px). The digit is the leaf's top tone in LEAF; '.' is no leaf, 'x'
-# is a hole in the leaves where the dark body and a limb show through. The light comes
-# from the top left: lit and middle leaves alternate in the upper crown so each leaf
-# reads on its own, the lower third sinks into the shadow mass.
+# Crown layout: one character per leaf on a regular staggered grid (5 px across, 4 px
+# down, odd rows shifted 3 px right, which lays the rows like scales). The digit is the
+# leaf's top tone in LEAF; '.' is no leaf, 'x' a hole where a limb shows. The tones step
+# down row by row from the top left (light) to the bottom right (shade), so the light
+# reads from the layout, not from scattered spots. The outline of the egg shape (widest a
+# little above the middle) comes from the leaf tips themselves.
 LAYOUT = [
-    "...646....",
-    "..64646...",
-    ".6465656..",
-    ".46464645.",
-    "6465656454",
-    "5646464545",
-    "4565454x43",
-    "5454545434",
-    "45x4343434",
-    "343x434343",
-    ".434x34343",
-    ".3x4343x3.",
-    "..343x34..",
-    "...3.x.3..",
+    "....665....",
+    "..656554...",
+    "..6565544..",
+    ".65655454..",
+    ".656545443.",
+    ".55454343..",
+    ".545434343.",
+    ".45434x33..",
+    ".434343332.",
+    ".3x343232..",
+    "..3432x32..",
+    "..3232x2...",
+    "...32322...",
+    "....22.....",
 ]
-LX0, LY0 = 2, 4          # lattice origin
-LEAF_SHAPE = [[(c * 3 + r * 2 + (r // 2)) % 4 for c in range(10)] for r in range(15)]
-JITTER = [[((c * 5 + r * 3) % 3) - 1 for c in range(10)] for r in range(15)]  # -1, 0, 1 px
+LX0, LY0 = 1, 4
+SHAPE = [[(c + 2 * r) % 3 == 0 and 1 or 0 for c in range(11)] for r in range(14)]
+JITTER = [[(0, 1, 0, 0, -1)[(c * 2 + r * 3) % 5] for c in range(11)] for r in range(14)]
 
-# Trunk and roots: digits index BARK, '.' is clear. Dark rim on both sides, a lit band
-# just left of centre (rule 8), a few dark grain streaks, and a fork whose limbs climb
-# into the lower crown. Top row sits at y = TRUNK_Y.
+# Trunk and roots: digits index BARK, '.' is clear. Dark rims on both sides, a lit band
+# left of centre, two darker vertical grain lines (rule 8). The fork climbs into the
+# crown; the roots flare wide onto the grass. Top row sits at y = TRUNK_Y.
 TRUNK = [
-    ".10.........01..",
-    ".120.......021..",
-    "..120.....0210..",
-    "..0230...02310..",
-    "...02310023410..",
-    "...01234334520..",
-    "....01234543210.",
-    "....0134543210..",
-    ".....01345320...",
-    ".....01345320...",
-    ".....01245320...",
-    ".....01345420...",
-    ".....01355320...",
-    ".....01345320...",
-    ".....01245310...",
-    ".....01345320...",
-    ".....01355320...",
-    ".....01345420...",
-    ".....01345320...",
-    ".....01245320...",
-    "....001345321...",
-    "....0123453210..",
-    "...01234553210..",
-    "...012345543210.",
-    "..0122345543321.",
-    ".012233455443210",
-    "0123.03455430210",
-    "0110..0110...010",
+    "......10..........01......",
+    "......120........021......",
+    ".......120......0210......",
+    ".......0230....02310......",
+    "........02310.024310......",
+    "........0124543543210.....",
+    ".........01245343210......",
+    ".........01245343210......",
+    ".........01245243210......",
+    ".........01255343210......",
+    ".........01245343210......",
+    ".........01245343210......",
+    ".........01245243210......",
+    ".........01255343210......",
+    ".........01245343210......",
+    ".........01245343210......",
+    ".........01245243210......",
+    ".........01255343210......",
+    ".........01245343210......",
+    "........001245343210......",
+    "........0112453432100.....",
+    ".......01224553432110.....",
+    "......0122455534322100....",
+    ".....012234555443322110...",
+    "...0112234455544332211100.",
+    "..011223345554443322211110",
+    ".0112233.0455440.3322.1110",
+    "0111220...01110...0221.010",
+    ".000......0000.....00...0.",
 ]
-TRUNK_X, TRUNK_Y = 19, 60
+TRUNK_X, TRUNK_Y = 13, 58
 
-# Limbs seen through the leaf holes: (x, y) start, direction, length. Lit top pixel,
-# dark underside.
-LIMBS = [((26, 60), (-1, -1), 13), ((32, 60), (1, -1), 10), ((19, 49), (-1, -1), 6),
-         ((14, 46), (0, -1), 5)]
+# Limbs glimpsed through the leaf holes: start, direction, length.
+LIMBS = [((20, 57), (-1, -1), 12), ((32, 57), (1, -1), 9)]
 
-
-def grass_tile():
-    """A 16 by 16 grass tile (rule 4): fine noise, bulk in the low middle tones."""
-    r = np.random.default_rng(11)
-    t = np.zeros((16, 16, 3), np.uint8)
-    for y in range(16):
-        for x in range(16):
-            q = r.random()
-            k = 3 if q < 0.46 else 2 if q < 0.80 else 4 if q < 0.92 else 1
-            t[y, x] = GRASS[k]
-    for _ in range(14):  # short blades: lit tip over a darker root
-        x, y = int(r.integers(0, 16)), int(r.integers(0, 14))
-        t[y, x] = GRASS[5 if r.random() < 0.2 else 4]
-        t[y + 1, x] = GRASS[2]
-    return t
+# Grass: one flat tone with a few hand-placed blade marks (x, y, height).
+BLADES = [(4, 6, 3), (13, 2, 2), (47, 3, 3), (55, 11, 2), (8, 20, 2), (52, 26, 3),
+          (3, 38, 2), (56, 44, 2), (6, 66, 3), (51, 64, 2), (44, 74, 3), (9, 79, 2),
+          (55, 84, 3), (37, 90, 2), (15, 89, 3), (31, 70, 2), (26, 0, 2), (39, 14, 2)]
 
 
-def shade_grass(img, cx, cy, rx, ry):
-    """Rule 6: the cast shadow steps the grass down its own ramp (two in the core,
-    one on a dithered rim)."""
-    lut = {c: i for i, c in enumerate(GRASS)}
+def draw_grass(img):
+    img[:, :] = GRASS[3]
+    # Soft cast shadow (rule 6): one step darker, a dithered rim.
     for y in range(H):
         for x in range(W):
-            e = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2
-            steps = 2 if e < 0.55 else 1 if e < 1.0 and (x + y) % 2 == 0 else 0
-            i = lut.get(tuple(int(v) for v in img[y, x]))
-            if steps and i is not None:
-                img[y, x] = GRASS[max(0, i - steps)]
+            e = ((x - 28) / 22) ** 2 + ((y - 83) / 7) ** 2
+            if e < 0.7 or (e < 1.0 and (x + y) % 2 == 0):
+                img[y, x] = GRASS[2]
+    for x, y, n in BLADES:
+        base = 2 if tuple(img[y, x]) == GRASS[2] else 3
+        for k in range(n):
+            if y + k < H:
+                img[y + k, x] = GRASS[base + 1] if k == 0 else GRASS[base - 1]
 
 
 def fill_holes(mask):
     out = np.zeros_like(mask)
-    q = deque((x, y) for x in range(W) for y in (0, H - 1))
-    q.extend((x, y) for y in range(H) for x in (0, W - 1))
-    while q:
-        x, y = q.popleft()
+    stack = [(x, y) for x in range(W) for y in (0, H - 1)] + \
+            [(x, y) for y in range(H) for x in (0, W - 1)]
+    while stack:
+        x, y = stack.pop()
         if 0 <= x < W and 0 <= y < H and not out[y, x] and not mask[y, x]:
             out[y, x] = True
-            q.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
+            stack += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
     return ~out
 
 
 def leaf_cells():
     for r, row in enumerate(LAYOUT):
         for c, ch in enumerate(row):
-            if ch == ".":
-                continue
-            x = LX0 + c * 5 + (2 if r % 2 else 0)
-            y = LY0 + r * 4 + JITTER[r][c]
-            yield r, c, ch, x, y
+            if ch != ".":
+                yield r, c, ch, LX0 + c * 5 + (3 if r % 2 else 0), LY0 + r * 4 + JITTER[r][c]
+
+
+def stamp_pixels(st, x, y):
+    for dy, line in enumerate(st):
+        for dx, p in enumerate(line):
+            if p != "." and 0 <= x + dx < W and 0 <= y + dy < H:
+                yield x + dx, y + dy, int(p)
 
 
 def draw():
-    img = np.tile(grass_tile(), (H // 16 + 1, W // 16 + 1, 1))[:H, :W].copy()
-    shade_grass(img, 28, 84, 20, 6)
+    img = np.zeros((H, W, 3), np.uint8)
+    draw_grass(img)
 
-    # Canopy footprint: the union of every cell's stamp, holes included, then filled.
     mask = np.zeros((H, W), bool)
     for r, c, ch, x, y in leaf_cells():
-        st = LEAVES[LEAF_SHAPE[r][c]]
-        for dy, line in enumerate(st):
-            for dx, p in enumerate(line):
-                if p != "." and 0 <= x + dx < W and 0 <= y + dy < H:
-                    mask[y + dy, x + dx] = True
+        for px, py, _ in stamp_pixels(LEAVES[SHAPE[r][c]], x, y):
+            mask[py, px] = True
     mask = fill_holes(mask)
 
-    # Trunk first; the crown covers its fork.
-    for dy, line in enumerate(TRUNK):
+    for dy, line in enumerate(TRUNK):  # trunk first; the crown covers its fork
         for dx, p in enumerate(line):
             if p != ".":
                 img[TRUNK_Y + dy, TRUNK_X + dx] = BARK[int(p)]
 
-    # Dark body under the leaves, so holes read as shadow, not grass.
-    img[mask] = LEAF[1]
+    img[mask] = LEAF[1]  # body under the leaves: holes read as shade, not grass
     for (x, y), (ddx, ddy), n in LIMBS:
         for k in range(n):
             px, py = x + ddx * k, y + ddy * k
             if mask[py, px]:
                 img[py, px] = BARK[2]
-                if mask[py + 1, px]:
-                    img[py + 1, px] = BARK[0]
+                img[py + 1, px] = BARK[0]
 
-    # Leaves top to bottom: each covers the dark V of the row above.
-    for r, c, ch, x, y in leaf_cells():
+    for r, c, ch, x, y in leaf_cells():  # top to bottom, each row over the last
         if ch == "x":
             continue
         T = int(ch)
-        st = LEAVES[LEAF_SHAPE[r][c]]
-        for dy, line in enumerate(st):
-            for dx, p in enumerate(line):
-                px, py = x + dx, y + dy
-                if p != "." and 0 <= px < W and 0 <= py < H:
-                    # '3' is the dark gap under a leaf: always the two darkest tones.
-                    # Shadow-side leaves keep a narrower body step so they still read on the
-                    # dark body.
-                    if p == "3":
-                        tone = 2 if T >= 6 else 1 if T >= 4 else 0
-                    elif p == "2" and T <= 4:
-                        tone = T - 1
-                    else:
-                        tone = max(0, T - int(p))
-                    img[py, px] = LEAF[tone]
+        for px, py, d in stamp_pixels(LEAVES[SHAPE[r][c]], x, y):
+            img[py, px] = LEAF[max(0, T - d)]
 
-    # Rim (rule 3): the darkest leaf tone on the outermost ring of the crown.
-    inner = mask.copy()
+    inner = mask.copy()  # rim: darkest leaf tone on the outer ring (rule 3)
     inner[1:] &= mask[:-1]
     inner[:-1] &= mask[1:]
     inner[:, 1:] &= mask[:, :-1]
     inner[:, :-1] &= mask[:, 1:]
     img[mask & ~inner] = LEAF[0]
-    return img
+    return img, mask
 
 
 def big(a, z):
@@ -243,7 +206,7 @@ def big(a, z):
 
 
 if __name__ == "__main__":
-    a = draw()
+    a, mask = draw()
     Image.fromarray(a).save(os.path.join(HERE, "tree-1x.png"))
     big(a, 4).save(os.path.join(HERE, "tree-4x.png"))
     if os.path.exists(REF):  # study only, git ignored
@@ -254,7 +217,5 @@ if __name__ == "__main__":
         out.paste(ref.resize((W * z, H * z), Image.NEAREST), (10, 18))
         out.paste(big(a, z), (20 + W * z, 18))
         out.save(os.path.join(SHOTS, "compare-tree.png"))
-    canopy = [colorsys.rgb_to_hsv(*(v / 255 for v in p))[2] for p in a[4:66, 2:56].reshape(-1, 3)
-              if p[1] > p[0]]
-    v = np.array(canopy)
-    print(f"canopy-ish greens: under v42 {np.mean(v < 0.42):.0%}, over v78 {np.mean(v > 0.78):.0%}")
+    v = np.array([colorsys.rgb_to_hsv(*(c / 255 for c in p))[2] for p in a[mask]])
+    print(f"crown: under v42 {np.mean(v < 0.42):.0%}, over v78 {np.mean(v > 0.78):.0%}")
