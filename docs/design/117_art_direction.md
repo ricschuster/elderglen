@@ -118,13 +118,30 @@ beside version 9); review crops in `art-source/build/review/` (git ignored), wit
   and its light speckle even. The cup and ring mark reads a little like an eye. The roof's
   slate grey sits close to the stone and the fence.
 
+## Version 10 (built 2026-11-30)
+
+`art-source/style-target/make_target_v10.py` (a copy of version 9's builder) adds the field
+boundaries (P6, P7), structure pass only, on existing ramps: a drystone wall
+(`objects/drystone-wall*.png`, 16 by 24, two middle pieces and two ends: flat fieldstones in
+irregular courses, a cock and hen coping of upright stones, moss and lichen) takes cols 11
+to 14 of the fence's row, the fence keeping posts 9 and 10 and running into the wall's end;
+a laid hawthorn hedgerow (`objects/hedgerow*.png`, 16 by 32, two middle pieces and two
+ends, mass maps beside them, laid stems at the foot, a few blossoms) runs along row 1 from
+col 13, behind the old tree. Outputs `target-v10-1x.png`, `target-v10-4x.png`,
+`target-v10-closeups.png`, `target-v9-v10-4x.png`; review crops `build/review/v10-*`. Weak
+spots: the wall is dark heavy (the gap tone is about 40 percent of its pixels) and its
+coping slabs are blocky; the lichen dots read as yellow speckle; the hedge's leaf lattice
+and blossoms repeat every 16 px and its top edge is a little spiky; no corner or up and down
+pieces for either yet; both want a shape pass (sub-agent).
+
 ## Next (version 10 and on)
 
 1. **The cottage:** a new house in the direction: fieldstone or cob walls, a thatch or stone
    slate roof, a deep set door and small windows. Owner to choose the roof: thatch (warmer,
    the most cottage-like; tongues do not read as thatch, so new stamps) or stone slate (as
    version 9).
-2. **Boundaries:** a drystone wall and a hedgerow beside or instead of the fence.
+2. **Boundaries:** a drystone wall and a hedgerow beside or instead of the fence (structure
+   pass built in version 10; shape pass and corner pieces left).
 3. **Age:** the old tree as a broad oak, and a ruin fragment (a mossy arch or wall end).
 4. **The grass:** a shape pass on the swatch for clumps and wildflowers in the `home` light.
 5. **Shape pass** (sub-agent) on the standing stone.

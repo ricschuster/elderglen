@@ -67,6 +67,19 @@ flowers), `mushrooms` (roof caps, linen stems) and `dock` (siding, two tiles wid
 Seeded once by `objects/legacy/props-seed.py`; note 99 gives each one's size and anchor.
 Version 9 (note 117) adds `standing-stone` (16 by 32, stone with leaf lichen and moss, a cup
 and ring mark; anchor bottom centre (8, 31); drawn through px, structure pass only).
+Version 10 (note 117, "Next" item 2) adds the field boundaries, seeded once by
+`objects/legacy/boundary-seed.py` (refuses to write over the PNGs without `--force`),
+structure pass only, existing ramps, periodic on 16 px with shared seam columns (x 14, 15,
+0, 1), so the middle pieces join in any order and the ends join any middle piece:
+`drystone-wall`, `drystone-wall-v2`, `drystone-wall-end-l`, `drystone-wall-end-r` (16 by 24,
+anchor bottom centre (8, 23) as the fence; stone, flat fieldstones in irregular courses,
+cock and hen coping, leaf moss in the foot's chinks and on some coping tops, leaf lichen
+dots; the left end starts at x 3 and the right ends at x 12, each a pixel in above row 16) and `hedgerow`,
+`hedgerow-v2`, `hedgerow-end-l`, `hedgerow-end-r` (16 by 32, anchor bottom centre (8, 31);
+a laid hedge one tile deep: leaf, from the bush's stamps on the mass maps `hedgerow*-mass`,
+laid stems on bark at the foot, hawthorn blossom on linen; material group
+`leaf,bark,linen`). The middle pieces' left and right columns join the next piece, so
+`lint` counts them as outline violations on purpose.
 
 ## Opening in LibreSprite or Aseprite
 

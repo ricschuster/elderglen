@@ -31,3 +31,6 @@ wet,crop
 wet,leaf
 # The grass ground (grass ramp): pieces drawn on turf, recoloured to meadow step for step.
 turf,meadow
+# Boundaries (style target v10): the hedgerow's leaves, laid stems and hawthorn blossom.
+# The drystone wall is stone with leaf moss and lichen (the rock's group above).
+leaf,bark,linen
