@@ -314,6 +314,23 @@ Built so far for version 8:
   pass by Claude. Weak spots: the side view's back of the head is a heavy hair mass, its
   arm is a short strip, and the face's shaded right side (skin 3) reads a little dull; the
   clip is hidden in the side view (it sits on her left).
+- **Fence and crops** (2026-11-29): moved from the basics panels onto the palette's `post`
+  (`P`) and `crop` (`C`) ramps, no ramp appended. `art-source/objects/fence-post.png` and
+  `fence-post-v2.png` (the chip and knot on the other side, to break the repeat) and
+  `fence-rail.png`, all 16 by 24 and tile aligned: the post (8 px wide, rule 8's band, a
+  cut top lit on its left) stands on x 4 to 11 of its tile, its foot on the bottom row; a
+  rail piece joins two posts side by side at the left tile's x + 8, drawn under the posts.
+  A run's end is a post with no rail on that side, so no end piece is needed.
+  `crop-0.png` to `crop-3.png`, 16 by 24, bottom row on the tile's bottom row, root at
+  x 7, y 20: sown soil (three mounds on the `soil` ramp), a sprout with two round seed
+  leaves, a young five blade fan and the grown fan on a stem (rule 14). The tilled bed under
+  them is the note 116 tilled pieces; cast shadows are the scene's (rule 6). Structure pass
+  seeded once by `objects/legacy/fence-seed.py` and `crop-seed.py`, then a shape pass and
+  a light hand pass by Claude. Weak spots: the `post` ramp is dark and dull beside the
+  version 7 fence (rule 2's weathered wood exception, as in the basics panel); the seed
+  mounds barely show on tilled soil; there is one crop (the teal kale of rule 14), so
+  version 7's root and staked crops have no picture yet (each needs its own ramp); no
+  pieces for a fence running up and down the map.
 
 ## Checks
 
