@@ -14,6 +14,17 @@ into an object; `render --bg` and `compare` add a flat background. Scripts in
 reference images (ADR 0002). Entry 0 is a placeholder for transparency, so palette
 indices line up with the PNGs. Step 0 of each ramp is its darkest tone and the outline.
 
+**Core ramps** (note 99: the shared core, the same in every ring, for people, cloth and
+accents) have lower case letters; land ramps are upper case. Built so far (style target v8;
+first user `objects/villager.png` and `villager-side.png`):
+
+| Ramp | Letter | Entries | Use |
+| --- | --- | --- | --- |
+| `skin` | `s` | 120 to 125 | faces and hands; `s0` the outline, `s5` the lit cheek |
+| `hair` | `h` | 126 to 131 | chestnut hair; `h0` outline and pupils, `h5` the shine |
+| `cloth` | `c` | 132 to 137 | dyed cloth (the villager's rose red dress) |
+| `linen` | `n` | 138 to 142 | undyed cloth: apron, collar, eye whites |
+
 The palette is **append only**: indices are the contract between the PNGs, Aseprite and px.
 `make_palette.py` checks every existing entry against `palette/elderglen.lock` (index,
 name, colour) and refuses to write if one would change; add new ramps at the end of
@@ -24,9 +35,23 @@ file written before later ramps were appended only warns ("older palette"): its 
 match, the new ones are black padding; `px repalette <png>` refreshes it, indices unchanged.
 
 `palette/materials.txt` lists material groups for the outline check, one per line
-(`leaf,emerald`; the building parts). Ramps in a group are one material, so a seam between
-them is not an edge. `lint` and `check-all` read it by default; `--group` adds a group,
+(`leaf,emerald`; the building parts; a person, `skin,hair,cloth,linen`; the props' parts).
+Ramps in a group are one material, so a seam between them is not an edge. A ramp may sit
+in more than one group: two ramps are one material when some group holds both (stone is
+one with leaf for moss on a rock and one with siding for a barrel's hoops, but leaf and
+siding stay apart). `lint` and `check-all` read it by default; `--group` adds a group,
 `--no-materials` ignores the file.
+
+Objects drawn so far (style target v8, note 99 "Built so far for version 8"): the tree,
+the cottage (`house`, 118 by 74, seeded by `objects/legacy/house-seed.py`), the villager (front and side), the fence (`fence-post`, `fence-post-v2`,
+`fence-rail` on `post`) and one crop at four stages (`crop-0` to `crop-3` on `crop`, the
+sown stage on `soil`). Fence and crop pieces are 16 by 24 and tile aligned; note 99 gives
+their anchors. The other props, on existing ramps: `rock` (stone, moss on leaf), `bush`
+(leaf, rose berries on cloth; mass map `bush-mass`, leaves from `stamps/bush.list`), `bin`
+and `barrel` (siding wood, stone iron, a dirt gold hasp), `stump` and `twig` (bark),
+`tall-grass` (grass), `pot-rose` and `pot-gold` (roof terracotta, leaf, cloth or dirt
+flowers), `mushrooms` (roof caps, linen stems) and `dock` (siding, two tiles wide).
+Seeded once by `objects/legacy/props-seed.py`; note 99 gives each one's size and anchor.
 
 ## Opening in LibreSprite or Aseprite
 
@@ -192,6 +217,13 @@ pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
   fringe. Seeded once by `terrain/legacy/water-seed.py` (one distance field, lumps and
   stones periodic on 16 px, so seams join), then hand edited. The 25 pieces, two extra
   versions of each straight edge, diagonal `-v2`, `full` to `full-v6`. Map letter `~`.
+  **Field ground (pond fix):** with the rules' `field.water` block, `px dualgrid` no
+  longer draws water by pieces: the water cells are drawn as grass, then the pond is
+  painted per pixel over every ground (`field_mask`, `field_paint`): a free outline from
+  the blurred cell map plus world noise, a lumpy bank outside it, an ink rim, a pebble
+  shelf, dotted foam, dotted diagonal glints and lily pads (`stamps/water-lily*.png`)
+  scattered by hash. Tune it in the rules, not in the pieces; the pieces are the fallback.
+  Reeds are a prop, `objects/reeds.png`.
 - **`terrain/dualgrid-rules.json`** holds the rules as data, for px and later the game's
   painter: `corner_bits` (tl 8, tr 4, bl 2, br 1), `pieces` (corner mask to piece name),
   `diagonal` (`min_run` 3; per mask the diagonal cell and the 45 degree `along` step; for

@@ -233,6 +233,41 @@ like the grounds, still water only (animation is decided later). Sources and com
   surface. Its outline still follows the cell steps where the 45 degree rule does not
   apply; corners round by 1 to 3 px. No palette step appended.
 
+### Pond fix: water as a field ground (2026-11-29)
+
+Owner on version 8: the pond outline (a bit ragged) and the reflection look of version 7
+were better. So water is now a **field ground** (rules `field.water`, px `field_mask` and
+`field_paint`): drawn per pixel from the cell map instead of by pieces, after every piece
+ground. The water pieces stay in the sheet as the fallback for a painter without the field
+rule.
+
+- **Outline.** The water cells first take the grounds of the `under` letter (grass), then
+  the outline is the water cells as one pixel per map pixel, a box blur of radius 9 (a
+  straight edge stays on the cell line, corners round to a tile or so), plus smooth world
+  noise (octaves 1.5, 0.6 and 0.25 tiles, amplitude 0.42, seeded by the map id and the
+  ground), cut at 0.5. The edge wanders about 4 to 6 px off the cell line, with small
+  notches from the finest octave, and never repeats.
+- **Bands,** by steps in and out from the outline: a bank of rounded earth lumps 3 to 5 px
+  wide outside it (Voronoi cells, dirt 1 to 4 lit top left, dirt 1 face over the water, a
+  turf two steps down contact line beyond), none on path cells so a path meets the water;
+  inside, the ink rim (X0 on top and left edges, X1 elsewhere, X1 one more row under a top
+  edge), a shelf of lit pebbles 4 to 7 px wide (X4 body, X5 lit, X3 shade, X2 crevices, a
+  few X6 glints), then a dotted X7 foam line. Band widths breathe by noise.
+- **Surface:** X3 with dotted diagonal lines, version 7's look: pixels on x + 2y mod 9,
+  X4 where a glint noise is high, X2 on an offset line where it is low, a few X5. A deep
+  zone (X2 past a depth) is supported but left out: on this pond it read as a dark block.
+- **Decor:** lily pads (three stamps, mirrored too) scattered at most one per 30 px square
+  by hash, only in water at least 9 px deep, each with an X2 shadow down and right.
+- **Reeds** are a standing prop (`objects/reeds.png`, 14 by 22, grass stems and blades,
+  bark cattails), placed by the scene on the first water row under the clump.
+- **The game painter** must learn the field rule: once per map, draw the field into a
+  texture with the same blur, noise, hashes and salts (all spelled out in the rules
+  `field.about`), and redraw only when a water cell changes. No palette step appended.
+- **Weak spots:** the outline is wavy and round where version 7's had straight runs and
+  sharp dents; the shelf reads as blue cobbles, busier than version 7's grey pebbles; the
+  lily pads are small; the reeds' stems are 1 px dark lines that get lost on dark grass;
+  the pond under the field is still all one depth.
+
 ## Order of work
 
 1. Palette: check the grass, dirt and soil ramps against rules 1, 2, 4 and 13; append the

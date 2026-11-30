@@ -238,12 +238,17 @@ def boundary_violations(idx, groups=()):
     h, w = idx.shape
     pad = np.zeros((h + 2, w + 2), np.int32)
     pad[1:-1, 1:-1] = idx
+    # Two ramps are one material when some group holds both. A ramp may sit in more than
+    # one group (stone with leaf for moss on a rock, stone with siding for a barrel's hoops)
+    # without joining those groups to each other.
     names = [r[0] for r in RAMPS]
-    alias = {n: n for n in names}
+    same = np.eye(len(names) + 1, dtype=bool)
     for g in groups:
-        for n in g:
-            alias[n] = g[0]
-    ramp_id = np.array([-1] + [names.index(alias[RAMP_OF[i]]) for i in range(1, len(PAL))])
+        ids = [names.index(n) for n in g]
+        for a in ids:
+            for b in ids:
+                same[a, b] = True
+    ramp_id = np.array([-1] + [names.index(RAMP_OF[i]) for i in range(1, len(PAL))])
     rid = ramp_id[pad]
     centre = rid[1:-1, 1:-1]
     edge_t = np.zeros((h, w), bool)
@@ -251,7 +256,7 @@ def boundary_violations(idx, groups=()):
     for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
         n = rid[1 + dy:h + 1 + dy, 1 + dx:w + 1 + dx]
         edge_t |= n == -1
-        edge_o |= (n != -1) & (n != centre)
+        edge_o |= (n != -1) & ~same[n, centre]
     steps = np.array([99] + STEP_OF[1:])[idx]
     opaque = idx > 0
     vt = opaque & edge_t & (steps > 1)
@@ -1130,6 +1135,216 @@ def zone_masks(rows, rules, map_id):
     return out
 
 
+# ---- terrain: field grounds (the pond's free outline, note 116 "Water") --------------
+def _box_blur(a, r):
+    """Mean over a (2r+1) square, edges replicated (off the map copies the nearest cell)."""
+    p = np.pad(a, r, mode="edge").astype(np.float64)
+    c = np.cumsum(np.cumsum(np.pad(p, ((1, 0), (1, 0))), 0), 1)
+    k = 2 * r + 1
+    return (c[k:, k:] - c[:-k, k:] - c[k:, :-k] + c[:-k, :-k]) / (k * k)
+
+
+def _depth(m, cap=64):
+    """Steps from outside a mask, 1 on its rim (octagonal: 4 and 8 neighbour erosions in
+    turn); pixels off the image count as the edge pixel (replicated)."""
+    d = np.zeros(m.shape, np.int32)
+    cur = m.copy()
+    for k in range(1, cap + 1):
+        d[cur] = k
+        p = np.pad(cur, 1, mode="edge")
+        nxt = cur & p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
+        if k % 2 == 0:
+            nxt &= p[:-2, :-2] & p[:-2, 2:] & p[2:, :-2] & p[2:, 2:]
+        if not nxt.any():
+            break
+        cur = nxt
+    return d
+
+
+def _voronoi(h, w, spacing, salt, sx=1.0):
+    """Cells of points jittered one per spacing square (hash of the square, world pixel
+    coordinates): per pixel (dx, dy) to the nearest point and the gap between the nearest
+    and second nearest distance (small on a cell border). sx stretches cells sideways."""
+    yy, xx = np.mgrid[0:h, 0:w]
+    gx, gy = xx // spacing, yy // spacing
+    best = np.full((h, w), 1e9)
+    second = np.full((h, w), 1e9)
+    bdx, bdy = np.zeros((h, w)), np.zeros((h, w))
+    for oy in (-1, 0, 1):
+        for ox in (-1, 0, 1):
+            cx, cy = gx + ox, gy + oy
+            hv = hash_grid(cx, cy, salt)
+            jx = (hv & np.uint64(0xFFFF)).astype(np.float64) / 65535
+            jy = ((hv >> np.uint64(16)) & np.uint64(0xFFFF)).astype(np.float64) / 65535
+            px_ = (cx + 0.15 + 0.7 * jx) * spacing
+            py_ = (cy + 0.15 + 0.7 * jy) * spacing
+            dx, dy = (xx + 0.5 - px_) / sx, yy + 0.5 - py_
+            dist = np.hypot(dx, dy)
+            closer = dist < best
+            second = np.where(closer, best, np.minimum(second, dist))
+            bdx, bdy = np.where(closer, dx, bdx), np.where(closer, dy, bdy)
+            best = np.where(closer, dist, best)
+    return bdx, bdy, second - best
+
+
+def field_mask(rows, ground, spec, letters, map_id):
+    """The free outline of a field ground: the cell map of that ground as one pixel per
+    map pixel, a box blur of radius `blur` (a straight edge stays on the cell line, a
+    corner rounds), plus smooth world noise (zone_noise octaves, seeded by the map id and
+    the ground) times `amp`, then cut at 0.5."""
+    h, w = len(rows), len(rows[0])
+    cells = np.array([[ground in letters.get(rows[cy][cx], []) for cx in range(w)]
+                      for cy in range(h)], np.float64)
+    cov = _box_blur(np.kron(cells, np.ones((CELL, CELL))), spec.get("blur", 8))
+    nz = spec.get("noise", {})
+    if nz:
+        n = zone_noise(w, h, f"{map_id}:{ground}", nz["octaves"], res=CELL)
+        n = n / sum(wt for _, wt in nz["octaves"]) - 0.5
+        cov = cov + n * 2 * nz.get("amp", 0.2)
+    return cov > 0.5
+
+
+def _width_map(shape_wh, map_id, key, lo, hi):
+    """Per pixel band width from lo to hi by smooth noise (the bands breathe)."""
+    w, h = shape_wh
+    n = zone_noise(w // CELL, h // CELL, f"{map_id}:{key}", [[1.0, 1.0], [0.4, 0.4]], CELL)
+    n = (n - n.min()) / max(1e-9, n.max() - n.min())
+    return lo + np.round(n * (hi - lo)).astype(np.int32)
+
+
+def field_paint(img, rows, ground, spec, letters, map_id, stamp_dir=None):
+    """Draw a field ground over img in place (after every piece ground): bank lumps just
+    outside its free outline, then from the outline in an ink rim, a shelf of lit pebbles,
+    a dotted foam line, the surface with dotted diagonal glint lines, a deep zone, and
+    decor stamps scattered on a jittered grid. Every tone is a palette token in spec; all
+    hashes and noise are world pixel coordinates, so a painter can draw the same pixels.
+    Returns the field mask."""
+    T_ = TOKEN_INDEX
+    h, w = img.shape
+    yy, xx = np.mgrid[0:h, 0:w]
+    salt = string_salt(f"{map_id}:{ground}")
+    m = field_mask(rows, ground, spec, letters, map_id)
+    if not m.any():
+        return m
+    d_in = _depth(m)
+    d_out = _depth(~m)
+    cell_letter = np.array([[rows[min(len(rows) - 1, y // CELL)][min(len(rows[0]) - 1, x // CELL)]
+                             for x in range(w)] for y in range(h)])
+
+    # bank: rounded lumps lit top left, a dark face just above the water, a contact line
+    bk = spec.get("bank")
+    if bk:
+        bw = _width_map((w, h), map_id, ground + ":bank", *bk["width"])
+        no = np.isin(cell_letter, bk.get("none_on", []))
+        bank = (~m) & (d_out <= bw) & ~no
+        ldx, ldy, gap = _voronoi(h, w, bk["spacing"], salt + 11, sx=bk.get("stretch", 1.3))
+        s = -ldx * 0.55 - ldy * 0.65
+        tones = [T_[t] for t in bk["tones"]]  # dark to light
+        cuts = bk.get("cuts", [-1.6, 0.0, 1.6])
+        lvl = np.digitize(s, cuts)
+        lvl = np.where(gap < bk.get("crevice", 0.9), 0, lvl)
+        img[bank] = np.array(tones)[lvl][bank]
+        below = np.zeros_like(m)
+        below[:-1] = m[1:]
+        img[bank & below] = T_[bk["face"]]
+        if "contact" in bk:
+            lut = step_lut(bk["contact"])
+            c = (~m) & (d_out == bw + 1) & ~no
+            img[c] = lut[img[c]]
+
+    # surface: base, deep zone, dotted diagonal glints (x + 2y on a period, noise gated)
+    sf = spec["surface"]
+    img[m] = T_[sf["base"]]
+    n1 = zone_noise(w // CELL, h // CELL, f"{map_id}:{ground}:glint", sf["noise"], CELL)
+    n1 = n1 / sum(wt for _, wt in sf["noise"])
+    dp = spec.get("deep")
+    if dp:
+        nd = zone_noise(w // CELL, h // CELL, f"{map_id}:{ground}:deep", [[2.0, 1.0], [0.5, 0.3]],
+                        CELL) / 1.3
+        t = (BAYER4[yy % 4, xx % 4] + 0.5) / 16
+        deep = m & (d_in + nd * dp.get("wobble", 8) + (t - 0.5) * dp.get("dither", 4) > dp["from"])
+        img[deep] = T_[dp["base"]]
+    else:
+        deep = np.zeros_like(m)
+    per = sf["period"]
+    line = (xx + 2 * yy) % per
+    for ln in sf["lines"]:
+        on = m & (line == ln["phase"] % per)
+        if "above" in ln:
+            on &= n1 > ln["above"]
+        if "below" in ln:
+            on &= n1 < ln["below"]
+        if "every" in ln:
+            on &= (hash_grid(xx, yy, salt + 7) % np.uint64(ln["every"])) == 0
+        tone = np.where(deep, T_[ln.get("deep", ln["tone"])], T_[ln["tone"]])
+        img[on] = tone[on]
+
+    # rim: ink, then the shelf of lit pebbles, then the dotted foam line
+    sh = spec.get("shelf")
+    sw = _width_map((w, h), map_id, ground + ":shelf", *sh["width"]) if sh else 0
+    if sh:
+        shelf = m & (d_in >= 2) & (d_in <= 1 + sw)
+        ldx, ldy, gap = _voronoi(h, w, sh["spacing"], salt + 23, sx=sh.get("stretch", 1.2))
+        s = -ldx * 0.55 - ldy * 0.65
+        tn = sh["tones"]
+        tone = np.where(s > sh.get("lit", 0.8), T_[tn["lit"]], T_[tn["body"]])
+        tone = np.where(s < sh.get("shade", -1.4), T_[tn["shade"]], tone)
+        tone = np.where(gap < sh.get("crevice", 0.8), T_[tn["crevice"]], tone)
+        glint = (s > sh.get("glint", 2.0)) & (
+            hash_grid(xx // 2, yy // 2, salt + 5) % np.uint64(3) == 0)
+        tone = np.where(glint, T_[tn["glint"]], tone)
+        img[shelf] = tone[shelf]
+        fm = spec.get("foam")
+        if fm:
+            foam = m & (d_in == 2 + sw) & ((xx + yy) % fm.get("every", 3) != 0)
+            img[foam] = T_[fm["tone"]]
+    ink = spec.get("ink")
+    if ink:
+        rim = m & (d_in == 1)
+        above = np.ones_like(m)
+        above[1:] = m[:-1]
+        left = np.ones_like(m)
+        left[:, 1:] = m[:, :-1]
+        img[rim] = T_[ink["other"]]
+        img[rim & ~(above & left)] = T_[ink["top"]]
+        if "shadow" in ink:  # the bank's own shadow one more row down on the top edges
+            top2 = np.zeros_like(m)
+            top2[1:] = rim[:-1] & ~above[:-1]
+            img[top2 & m & (d_in == 2)] = T_[ink["shadow"]]
+
+    # decor: one stamp at most per jittered grid square, wholly in deep enough water
+    if stamp_dir and spec.get("decor"):
+        dc = spec["decor"]
+        sp = dc["spacing"]
+        stamps = []
+        for name in dc["stamps"]:
+            st = read_indexed(os.path.join(stamp_dir, name))
+            stamps.append(st)
+            if dc.get("flip"):
+                stamps.append(st[:, ::-1])
+        for gy in range(-1, h // sp + 1):
+            for gx in range(-1, w // sp + 1):
+                hv = int(hash_grid(gx, gy, salt + 31))
+                if (hv & 0xFF) / 255 > dc.get("chance", 0.5):
+                    continue
+                st = stamps[(hv >> 8) % len(stamps)]
+                sh_, sw_ = st.shape
+                x0 = gx * sp + ((hv >> 16) & 0xFF) * max(1, sp - sw_) // 256
+                y0 = gy * sp + ((hv >> 24) & 0xFF) * max(1, sp - sh_) // 256
+                if x0 < 0 or y0 < 0 or x0 + sw_ + 1 > w or y0 + sh_ + 1 > h:
+                    continue
+                if (d_in[y0:y0 + sh_ + 1, x0:x0 + sw_ + 1] < dc.get("min_depth", 8)).any():
+                    continue
+                if "shadow" in dc:
+                    sm = np.zeros((sh_ + 1, sw_ + 1), bool)
+                    sm[1:, 1:] = st > 0
+                    reg = img[y0:y0 + sh_ + 1, x0:x0 + sw_ + 1]
+                    reg[sm] = T_[dc["shadow"]]
+                reg = img[y0:y0 + sh_, x0:x0 + sw_]
+                reg[st > 0] = st[st > 0]
+    return m
+
+
 def dualgrid(rows, sheets, rules, order, shades=None, map_id="map"):
     """Index image of a ground map: the base type's full piece at every spot, then each
     type in order, piece by corner mask, half a tile up and left (one extra row and
@@ -1144,6 +1359,13 @@ def dualgrid(rows, sheets, rules, order, shades=None, map_id="map"):
     zones = rules.get("zones", {})
     zmasks = zone_masks(rows, rules, map_id) if any(
         g in zones.get("types", {}) for g in order) else {}
+    # Field grounds (rules field) are not drawn by pieces: their cells first take the
+    # `under` letter's grounds, then the field is painted over everything (field_paint).
+    fields = [g for g in order if g in rules.get("field", {})]
+    field_rows = rows
+    for g in fields:
+        under = rules["field"][g].get("under", ".")
+        rows = ["".join(under if g in letters.get(c, []) else c for c in r) for r in rows]
     shades = shades or {}
     down = step_lut(rules.get("lip", {}).get("step_down", {}))
     img = np.zeros((h * CELL, w * CELL), np.uint8)
@@ -1159,6 +1381,8 @@ def dualgrid(rows, sheets, rules, order, shades=None, map_id="map"):
                         img[ty, tx] = lut[img[ty, tx]] if recolour else lut[cell[dy, dx]]
 
     for ground in order:
+        if ground in fields:
+            continue
         zone = zones.get("types", {}).get(ground)
         if zone is not None:  # a per pixel recolour of what is beneath, on its ramp only
             if ground in zmasks:
@@ -1203,6 +1427,9 @@ def dualgrid(rows, sheets, rules, order, shades=None, map_id="map"):
                     put(shade[name], x, y, down, recolour=True)
         for name, x, y in placed:
             put(cells[name], x, y, lut)
+    for g in fields:
+        field_paint(img, field_rows, g, rules["field"][g], letters, map_id,
+                    os.path.join(ROOT, "art-source", "stamps"))
     return img, [f"{k} ({n} spots)" for k, n in warn.items()]
 
 
@@ -1397,6 +1624,17 @@ def terrain_selftest(d):
               for g_ in ("earth", "path")}
     _, warns = dualgrid(read_map(mp), sheets, rules, rules["order"])
     assert any("no sheet for grass" in w_ for w_ in warns), warns
+    # field ground: the pond's free outline is not the cell grid, the same per map id,
+    # and a straight edge stays near its cell line
+    if "water" in rules.get("field", {}):
+        fs = rules["field"]["water"]
+        rows_ = ["gggggggg"] * 2 + ["gg~~~~gg"] * 4 + ["gggggggg"] * 2
+        m1 = field_mask(rows_, "water", fs, rules["letters"], "selftest")
+        m2 = field_mask(rows_, "water", fs, rules["letters"], "selftest")
+        grid = np.kron(np.array([[c == "~" for c in r] for r in rows_]), np.ones((16, 16), bool))
+        assert (m1 == m2).all(), "field outline not stable"
+        assert (m1 != grid).sum() > 100, "field outline follows the grid"
+        assert m1[64, 64] and not m1[8, 8], "field outline lost the pond"
     # compose: a turf mask pixel off step 4 shifts the swatch pixel (the bed's soft edge)
     soil = [INDEX_OF[("soil", k)] for k in range(5)]
     sw2 = np.full((16, 16), soil[2], np.uint8)
@@ -1463,7 +1701,7 @@ def terrain_selftest(d):
     assert img2[zy, zx] == INDEX_OF[("turf", 2)], "shade steps grass down"
     assert img2[40, 40] == INDEX_OF[("dirt", 2)], "a zone leaves other ramps alone"
     return ("wrap, compose (masks, shade, stamps, variants, step shifts) and dualgrid "
-            "(corner and diagonal rules, lip, tone zones)")
+            "(corner and diagonal rules, lip, tone zones, field outline)")
 
 
 def cmd_new(a):

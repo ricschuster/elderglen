@@ -7,3 +7,15 @@ leaf,emerald
 # A building front: siding, shingle, trim, glass and paint are parts of one object whose
 # inner part lines are drawn by its stamps; the silhouette edge is still checked.
 siding,shingle,trim,glass,paint,wall,roof
+# A person: skin, hair, cloth and linen are parts of one figure; inner part lines (hair
+# against face, sleeve against arm) are drawn by hand; the silhouette edge is still checked.
+skin,hair,cloth,linen
+# Props (style target v8). A ramp may sit in more than one group; two ramps are one
+# material when a group holds both. Moss on a rock; wood with its iron hoops, band and gold
+# latch (barrel, bin); a potted plant (terracotta, leaves, flowers); a mushroom (cap, stem).
+stone,leaf
+siding,stone,dirt
+roof,leaf,cloth,dirt
+roof,linen
+# The cottage (house fix): stone chimney and lantern, ivy and window box leaves on the wall.
+siding,shingle,trim,glass,paint,stone,leaf

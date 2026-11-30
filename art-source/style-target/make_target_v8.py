@@ -1,0 +1,290 @@
+# Style target version 8 (note 99, "Version 8 plan"): the same 20 by 12 tile farm corner as
+# version 7 (make_target.py), built from the real pictures instead of drawn in code. The
+# ground is a map of ground letters painted by the dual grid painter (px dualgrid, rules in
+# terrain/dualgrid-rules.json: tone zones, the shade lip, diagonal.strip); the objects are
+# the indexed PNGs in objects/, placed at version 7's spots and sorted by their feet; cast
+# shadows step the ground under them down its own ramp (rule 6, the lip table). Every pixel
+# is a palette index (palette/elderglen.gpl).
+#
+# Run from anywhere: python3 art-source/style-target/make_target_v8.py
+# Writes target-v8-1x.png (indexed), target-v8-4x.png, target-v8-closeups.png and
+# target-v7-v8-4x.png beside this script, and review crops (4x and 8x) to the git ignored
+# art-source/build/review/.
+import os
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+A = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(A, "tools"))
+import px  # noqa: E402
+
+T = 16
+OBJ = os.path.join(A, "objects")
+TER = os.path.join(A, "terrain")
+REVIEW = os.path.join(A, "build", "review")
+
+# ---------------------------------------------------------------- ground map
+# Letters as in dualgrid-rules.json: g grass, e field earth, p path, t tilled soil, w wet
+# tilled soil, ~ water. Version 7's MAP, cell for cell: the house block (cols 0 to 6, rows 0
+# to 3) stands on grass; the plaza (cols 2 to 8, rows 4 and 5) is field earth; a path cell
+# links it to the beds (5, 6) and a one tile 45 degree path runs from the plaza corner
+# (9, 6) to the dock (14, 9); the beds (cols 1 to 6, rows 7 to 10) sit in a ring of field
+# earth with a watered patch; the pond fills the bottom right, the dock cells are water.
+MAP = [
+    "gggggggggggggggggggg",
+    "gggggggggggggggggggg",
+    "gggggggggggggggggggg",
+    "gggggggggggggggggggg",
+    "ggeeeeeeeggggggggggg",
+    "ggeeeeeeeggggggggggg",
+    "gggggpgggpgggggggggg",
+    "etttttteggpggggggggg",
+    "ettttttegggpgg~~~~~~",
+    "ettttwweggggpp~~~~~~",
+    "ettttwweggggg~~~~~~~",
+    "eeeeeeeegggg~~~~~~~~",
+]
+GW, GH = 20, 12
+assert len(MAP) == GH and all(len(r) == GW for r in MAP), [len(r) for r in MAP]
+PW, PH = GW * T, GH * T
+
+RULES = px.load_rules()
+
+
+def sheet(name):
+    return px.sheet_cells(*px.read_sheet(os.path.join(TER, name)))
+
+
+sheets = {
+    "earth": sheet("earth-spring.png"),
+    "path": sheet("path-spring.png"),
+    "tilled": sheet("tilled-spring.png"),
+    "wet": sheet("tilled-spring.png"),
+    "water": sheet("water-spring.png"),
+    "grass": sheet("grass-spring.png"),
+}
+shades = {"grass": sheet("grass-shade-spring.png")}
+ground, warns = px.dualgrid(MAP, sheets, RULES, RULES["order"], shades, map_id="target-v8")
+for w in warns:
+    print("warning:", w)
+
+# ---------------------------------------------------------------- cast shadows (rule 6)
+# One step down each ground's own ramp, by the lip table (field earth to S4, path track to
+# Y0), plus water one step down; two steps in the middle, one at a dithered rim.
+spec = dict(RULES["lip"]["step_down"])
+spec["water"] = {"shift": -1}
+DOWN = px.step_lut(spec)
+yy, xx = np.mgrid[0:PH, 0:PW]
+shade_steps = np.zeros((PH, PW), np.int8)
+
+
+def shadow(cx, cy, rx, ry, steps=2):
+    """An ellipse of cast shadow; overlapping shadows keep the deeper step, not the sum."""
+    e = ((xx + 0.5 - cx) / rx) ** 2 + ((yy + 0.5 - cy) / ry) ** 2
+    mid = e < 0.55
+    rim = (e < 1) & ~mid & ((xx + yy) % 2 == 0)
+    np.maximum(shade_steps, np.where(mid, steps, np.where(rim, steps - 1, 0)).astype(np.int8),
+               out=shade_steps)
+
+
+def band(x0, x1, y0, y1, steps):
+    np.maximum(shade_steps, np.where((xx >= x0) & (xx < x1) & (yy >= y0) & (yy < y1),
+                                     steps, 0).astype(np.int8), out=shade_steps)
+
+
+# ---------------------------------------------------------------- objects
+
+
+def load(name):
+    return px.read_indexed(os.path.join(OBJ, name + ".png"))
+
+
+def feet_row(spr):
+    return int(np.nonzero(spr.any(axis=1))[0].max())
+
+
+flat = []  # (sprite, x, y): lie on the ground, drawn first in this order
+items = []  # (feet y, tie, sprite, x, y): standing things, sorted by feet
+
+
+def stand(name_or_spr, x0, y0, tie=0):
+    spr = load(name_or_spr) if isinstance(name_or_spr, str) else name_or_spr
+    items.append((y0 + feet_row(spr), tie, spr, x0, y0))
+
+
+def at_anchor(name, tx, ty, ax, ay, dx=0):
+    """Bottom centre anchor (ax, ay) of the picture on tile (tx, ty)'s bottom centre."""
+    stand(name, tx * T + 8 - ax + dx, (ty + 1) * T - 1 - ay)
+
+
+# Cottage (118 by 74): top left at (0, 0), the deck front on row 4's top, the door over
+# col 4 and its steps on the plaza, as version 7's house. A shade band under the deck.
+HX, HY = 0, 0
+stand("house", HX, HY)
+band(HX + 2, HX + 116, 67, 70, 2)
+band(HX + 2, HX + 116, 70, 72, 1)
+
+# Tree (60 by 92): trunk foot (x 23 to 32, row 91) on (17, 5), a big soft pool down and right.
+TRX, TRY = 17 * T + 8 - 28, 6 * T - 8 - 92
+stand("tree", TRX, TRY)
+shadow(17 * T + 14, 6 * T - 10, 24, 7)
+
+# Bin (7, 3), barrel (2, 4), pots (3, 4), stump (12, 1), mushrooms (18, 3).
+at_anchor("bin", 7, 3, 8, 17, dx=6)  # dx 6: clear of the cottage eave
+shadow(7 * T + 10, 4 * T - 1, 8, 2.5)
+at_anchor("barrel", 2, 4, 7, 19)
+shadow(2 * T + 10, 5 * T - 1, 7, 2)
+at_anchor("pot-rose", 3, 4, 5, 13, dx=-6)  # shifted left, clear of the steps
+at_anchor("pot-gold", 3, 4, 5, 13, dx=3)
+shadow(3 * T + 10, 5 * T - 1, 9, 1.8)
+at_anchor("stump", 12, 1, 9, 13)
+shadow(12 * T + 10, 2 * T - 1, 9, 2.5)
+at_anchor("mushrooms", 18, 3, 6, 8, dx=4)
+shadow(18 * T + 14, 4 * T - 1, 5, 1.5, 1)
+
+# Rocks (15, 5) and (7, 10), bush (19, 5).
+at_anchor("rock", 15, 5, 9, 13)
+shadow(15 * T + 10, 6 * T - 2, 9, 3)
+at_anchor("rock", 7, 10, 9, 13)
+shadow(7 * T + 10, 11 * T - 2, 9, 3)
+at_anchor("bush", 19, 5, 10, 16)
+shadow(19 * T + 10, 6 * T - 1, 11, 3.5)
+
+# Fence: posts on cols 9 to 14 of row 3, feet on the bottom row, rails between them.
+posts = [load("fence-post"), load("fence-post-v2")]
+rail = load("fence-rail")
+for c in range(9, 15):
+    x0, y0 = c * T, 4 * T - 24
+    shadow(x0 + 10, 4 * T - 1, 4, 1.6)
+    if c < 14:
+        shadow(x0 + 16, 4 * T - 3, 7, 1.2, 1)
+        stand(rail, x0 + 8, y0, tie=0)
+    stand(posts[(c * 7 // 3) % 2], x0, y0, tie=1)
+
+# Villagers: front at (7, 4) and side (facing right, toward her) at (5, 4), as version 7.
+stand("villager", 7 * T, 4 * T)
+shadow(7 * T + 9, 6 * T - 1, 6, 2)
+stand("villager-side", 5 * T, 4 * T + 2)
+shadow(5 * T + 9, 6 * T + 1, 5, 2)
+
+# Tall grass on version 7's ten tiles, tile aligned.
+for gx, gy in [(11, 2), (14, 4), (16, 6), (10, 9), (8, 11), (19, 1), (12, 5), (2, 6), (17, 4),
+               (9, 8)]:
+    stand("tall-grass", gx * T, gy * T)
+
+# Crops on the beds: stage by row as version 7 (rows 7 to 10, stages 0 to 3), two gaps.
+crops = [load(f"crop-{s}") for s in range(4)]
+for cx in range(1, 7):
+    for st, ry in [(0, 7), (1, 8), (2, 9), (3, 10)]:
+        if (cx, ry) in [(3, 8), (6, 9)]:
+            continue
+        x0, y0 = cx * T, (ry + 1) * T - 24
+        if st:
+            shadow(x0 + 9, y0 + 21, 3 + st, 1.3, 1)
+        stand(crops[st], x0, y0)
+
+# Reeds on the pond's bank (near version 7's (13, 7) and (18, 7), plus one on the left
+# shore): each clump's base sits on the first water row under its centre column, found from
+# the water's free outline (px field_mask, the same as the ground painter draws).
+POND = px.field_mask(MAP, "water", RULES["field"]["water"], RULES["letters"], "target-v8")
+for rx, ty in [(14 * T + 2, 7), (18 * T + 6, 7), (12 * T + 1, 9)]:
+    col = POND[ty * T:, rx + 7]
+    wy = ty * T + int(np.argmax(col))
+    stand("reeds", rx, wy - 20)  # the tuft's bottom row one pixel into the water
+
+# Flat: twigs (centre on the tile centre) and the dock (top left on cell (14, 9)).
+twig = load("twig")
+for wx, wy in [(15, 2), (8, 7), (17, 6)]:  # (14, 2) in v7; one tile right, off the fence post tops
+    flat.append((twig, wx * T + 8 - 6, wy * T + 8 - 3))
+dock = load("dock")
+flat.append((dock, 14 * T, 9 * T))
+band(14 * T + 2, 16 * T + 2, 9 * T + 16, 9 * T + 20, 1)  # under the deck, on the water
+
+# ---------------------------------------------------------------- compose
+
+
+def blit(img, spr, x0, y0):
+    h, w = spr.shape
+    ys, xs = slice(max(0, y0), min(PH, y0 + h)), slice(max(0, x0), min(PW, x0 + w))
+    part = spr[ys.start - y0:ys.stop - y0, xs.start - x0:xs.stop - x0]
+    region = img[ys, xs]
+    region[part > 0] = part[part > 0]
+
+
+def build():
+    img = ground.copy()
+    for _ in range(int(shade_steps.max())):
+        m = shade_steps > _
+        img[m] = DOWN[img[m]]
+    for spr, x0, y0 in flat:
+        blit(img, spr, x0, y0)
+    for _, _, spr, x0, y0 in sorted(items, key=lambda i: (i[0], i[1])):
+        blit(img, spr, x0, y0)
+    return img
+
+
+scene = build()
+px.write_indexed(scene, os.path.join(HERE, "target-v8-1x.png"))
+v8 = Image.fromarray(px.to_rgba(scene)).convert("RGB")
+v8.resize((PW * 4, PH * 4), Image.NEAREST).save(os.path.join(HERE, "target-v8-4x.png"))
+
+# ---------------------------------------------------------------- close ups (as version 7)
+font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22)
+small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16)
+BG, TXT, pad, Zc = (236, 224, 196), (40, 30, 40), 20, 6
+boxes = [("villagers", (5 * T - 2, 4 * T - 2, 8 * T + 2, 6 * T + 4)),
+         ("tree", (TRX + 2, 0, TRX + 58, 6 * T)),
+         ("rock", (15 * T - 2, 5 * T + 2, 16 * T + 4, 6 * T + 2)),
+         ("bin", (7 * T - 2, 3 * T - 1, 8 * T + 2, 4 * T + 1)),
+         ("crops", (8, 6 * T + 8, 8 * T, 11 * T + 8))]
+wsum = sum((b[2] - b[0]) * Zc for _, b in boxes) + pad * (len(boxes) + 1)
+hmax = max((b[3] - b[1]) * Zc for _, b in boxes)
+cu = Image.new("RGB", (wsum, hmax + 40 + pad * 2), BG)
+d = ImageDraw.Draw(cu)
+d.text((pad, pad), "v8", font=font, fill=TXT)
+x = pad
+for name, b in boxes:
+    part = v8.crop(b)
+    cu.paste(part.resize((part.width * Zc, part.height * Zc), Image.NEAREST), (x, pad + 34))
+    d.text((x + 30, pad + 4), name, font=small, fill=TXT)
+    x += part.width * Zc + pad
+cu.save(os.path.join(HERE, "target-v8-closeups.png"))
+
+# ---------------------------------------------------------------- v7 beside v8 (4x)
+v7_path = os.path.join(HERE, "target-v7-4x.png")
+v7 = Image.open(v7_path).convert("RGB")
+v84 = v8.resize((PW * 4, PH * 4), Image.NEAREST)
+sbs = Image.new("RGB", (PW * 8 + pad * 3, PH * 4 + 40 + pad), BG)
+d = ImageDraw.Draw(sbs)
+d.text((pad, 8), "v7 (drawn in code)", font=font, fill=TXT)
+d.text((pad * 2 + PW * 4, 8), "v8 (indexed PNGs, dual grid ground)", font=font, fill=TXT)
+sbs.paste(v7, (pad, 40))
+sbs.paste(v84, (pad * 2 + PW * 4, 40))
+sbs.save(os.path.join(HERE, "target-v7-v8-4x.png"))
+
+# ---------------------------------------------------------------- review crops (git ignored)
+os.makedirs(REVIEW, exist_ok=True)
+regions = {  # 1x boxes, written at 4x side by side (v7 left, v8 right)
+    "house": (0, 0, 8 * T, 6 * T),
+    "tree": (14 * T, 0, 20 * T, 7 * T),
+    "beds": (0, 6 * T, 9 * T, 12 * T),
+    "pond": (11 * T, 7 * T, 20 * T, 12 * T),
+    "fence": (8 * T, 0, 16 * T, 5 * T),
+}
+v71 = v7.resize((PW, PH), Image.NEAREST)
+for name, b in regions.items():
+    a7, a8 = v71.crop(b), v8.crop(b)
+    w, h = a7.width * 4, a7.height * 4
+    out = Image.new("RGB", (w * 2 + 12, h), (40, 36, 44))
+    out.paste(a7.resize((w, h), Image.NEAREST), (0, 0))
+    out.paste(a8.resize((w, h), Image.NEAREST), (w + 12, 0))
+    out.save(os.path.join(REVIEW, f"v8-scene-{name}-v7-vs-v8-4x.png"))
+for name, b in {"villagers": boxes[0][1], "dock": (13 * T, 8 * T, 17 * T, 11 * T)}.items():
+    part = v8.crop(b)
+    part.resize((part.width * 8, part.height * 8), Image.NEAREST).save(
+        os.path.join(REVIEW, f"v8-scene-{name}-8x.png"))
+print("wrote target-v8-1x.png, target-v8-4x.png, target-v8-closeups.png, target-v7-v8-4x.png;",
+      "review crops in build/review/")

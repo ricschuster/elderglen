@@ -82,7 +82,8 @@ A scripted mock-up sets the look before any sheet is drawn: a farm start of 20 b
 tiles with a cottage corner, bin, plaza and a 45 degree path, tilled soil with crops at
 four stages, fence, tree, rocks, bush, pond with dock and reeds, small props, and one
 villager on the note 15 body (`art-source/style-target/make_target.py`, output
-`target-v2-3x.png` to `target-v7-4x.png`, `palette-draft.png`). Decided so far (owner):
+`target-v2-3x.png` to `target-v7-4x.png`, `palette-draft.png`; retired after version 8,
+which `make_target_v8.py` builds from the indexed PNGs). Decided so far (owner):
 
 - **Outline: dark all round** (Stardew, from memory). The darkest tone of the thing's own
   ramp on every edge. A softer outline, one tone lighter on the lit top and left, was
@@ -292,6 +293,115 @@ Parts and where they come from:
 Order: water ramp and pieces; core ramps and villager; fence and crops moved over; the other
 props; then the scene script, `target-v8-4x.png` and close ups, and the owner looks. Each
 picture follows ADR 0018's passes; the optional hand pass stays the owner's.
+
+Built so far for version 8:
+
+- **Water** (2026-11-29): the `water` ramp (entries 112 to 119) and the spring pond pieces
+  (note 116).
+- **Core ramps** (2026-11-29): `skin` (`s`, entries 120 to 125), `hair` (`h`, 126 to 131,
+  chestnut), `cloth` (`c`, 132 to 137, a rose red apart from the house reds) and `linen`
+  (`n`, 138 to 142, undyed cloth and eye whites, its shade a dusty rose). Lower case
+  letters mark the shared core; land ramps stay upper case. Each follows rules 1 to 3:
+  hue toward yellow in the light and wine red in the shade, saturation high to step 0,
+  step 0 the outline. Skin runs a little less saturated in the mids (a face at saturation
+  80 reads orange). The person is one material group in `palette/materials.txt`.
+- **Villager** (2026-11-29): `art-source/objects/villager.png` (front) and
+  `villager-side.png` (facing right), 16 by 32, only on the core ramps (the belt is hair
+  4 and 5, the blush and hair clip cloth 4 and 5, the shoes hair 0 to 2). Version 7's
+  proportions kept (head wider than the body, arms apart, apron, belt); new are the
+  outline in each part's own step 0 instead of near black ink, fuller hair at the cheeks
+  with locks tapering over the shoulders, puffed sleeves and a lit cheek. Structure pass
+  seeded once by `objects/legacy/villager-seed.py`, then a shape pass and a light hand
+  pass by Claude. Weak spots: the side view's back of the head is a heavy hair mass, its
+  arm is a short strip, and the face's shaded right side (skin 3) reads a little dull; the
+  clip is hidden in the side view (it sits on her left).
+- **Fence and crops** (2026-11-29): moved from the basics panels onto the palette's `post`
+  (`P`) and `crop` (`C`) ramps, no ramp appended. `art-source/objects/fence-post.png` and
+  `fence-post-v2.png` (the chip and knot on the other side, to break the repeat) and
+  `fence-rail.png`, all 16 by 24 and tile aligned: the post (8 px wide, rule 8's band, a
+  cut top lit on its left) stands on x 4 to 11 of its tile, its foot on the bottom row; a
+  rail piece joins two posts side by side at the left tile's x + 8, drawn under the posts.
+  A run's end is a post with no rail on that side, so no end piece is needed.
+  `crop-0.png` to `crop-3.png`, 16 by 24, bottom row on the tile's bottom row, root at
+  x 7, y 20: sown soil (three mounds on the `soil` ramp), a sprout with two round seed
+  leaves, a young five blade fan and the grown fan on a stem (rule 14). The tilled bed under
+  them is the note 116 tilled pieces; cast shadows are the scene's (rule 6). Structure pass
+  seeded once by `objects/legacy/fence-seed.py` and `crop-seed.py`, then a shape pass and
+  a light hand pass by Claude. Weak spots: the `post` ramp is dark and dull beside the
+  version 7 fence (rule 2's weathered wood exception, as in the basics panel); the seed
+  mounds barely show on tilled soil; there is one crop (the teal kale of rule 14), so
+  version 7's root and staked crops have no picture yet (each needs its own ramp); no
+  pieces for a fence running up and down the map.
+- **Other props** (2026-11-29): redrawn from version 7's props on existing ramps, no ramp
+  appended. Every prop has an outline in its own ramp's step 0; round things are lit in a
+  band (rule 8). Part seams (moss on stone, iron hoops on wood, flowers in leaves, cap on
+  stem) are material groups in `palette/materials.txt`; `px lint` now lets a ramp sit in
+  more than one group. Structure pass seeded once by `objects/legacy/props-seed.py` (the
+  bush by its mass map `bush-mass.png` and `stamps/bush.list`), then a shape pass and a
+  light hand pass by Claude. All in `art-source/objects/`. Standing props stand on their
+  tile's bottom centre at the anchor below (x the half width, y the lowest opaque row)
+  and sort by that row; flat props lie on the ground.
+
+  | Prop | Size | Anchor | Ramps | Version 7 spot (tile) |
+  | --- | --- | --- | --- | --- |
+  | `rock` | 18 by 14 | bottom centre (9, 13) | stone, leaf moss | (15, 5) and (7, 10) |
+  | `bush` | 20 by 18 | bottom centre (10, 16) | leaf, cloth berries | (19, 5) |
+  | `bin` | 16 by 18 | bottom centre (8, 17), body x 1 to 14 | siding, stone, dirt | (7, 3) |
+  | `barrel` | 14 by 20 | bottom centre (7, 19) | siding, stone | (2, 4) |
+  | `stump` | 18 by 14 | bottom centre (9, 13) | bark | (12, 1) |
+  | `tall-grass` | 16 by 16 | tile aligned, bottom row on the tile's | grass | ten tiles, as version 7 |
+  | `pot-rose`, `pot-gold` | 10 by 14 | bottom centre (5, 13) | roof, leaf, cloth or dirt | pair at (3, 4) |
+  | `mushrooms` | 12 by 9 | bottom centre (6, 8) | roof, linen | (18, 3) |
+  | `twig` | 12 by 6 | flat, centre (6, 3) | bark | (14, 2), (8, 7), (17, 6) |
+  | `dock` | 32 by 20 | flat, top left on the left dock cell | siding | cells (14, 9) and (15, 9) |
+
+  The dock's deck is rows 0 to 15 (its front edge rows 14 and 15); the two posts, rows 16
+  to 19, hang into the water row below, drawn over the water pieces and under standing
+  things. Weak spots: the rock is a warm grey (the `stone` ramp's low saturation, rule 2's
+  exception) where version 7's was blue grey, and its moss is a plain cap; the bush's
+  leaves are the tree's stamps at a smaller scale, so it reads a little busy and its right
+  side was patched by hand; the stump's ring pattern is lopsided; the bin's iron band is
+  flat grey; the dock is plain planks; the twig and mushrooms are tiny and read only up
+  close. Not drawn: version 7's lantern, ivy and chimney (house parts, left to the house)
+  and the reeds (the water round's reed stamp).
+- **Version 8 built** (2026-11-29): `art-source/style-target/make_target_v8.py` places the
+  pictures above in version 7's farm corner and writes `target-v8-1x.png` (indexed, on the
+  palette), `target-v8-4x.png`, `target-v8-closeups.png` (6x, as version 7's) and
+  `target-v7-v8-4x.png` (the two scenes side by side). The ground is a 20 by 12 map of
+  ground letters (`~` the pond) through the `dualgrid` painter with the rules table (tone
+  zones, the lip, `diagonal.strip`); the plaza and a ring round the beds are field earth, the
+  45 degree run to the dock is path, the beds are tilled with a watered patch. Objects stand
+  at version 7's spots (the anchors above), sorted by their feet; flat things (twigs, the
+  dock) go first. Cast shadows send the ground one step down its own ramp by the lip table
+  (water one step too), two steps in the middle and one at a dithered rim (rule 6). One spot
+  moved: the twig at (14, 2) went to (15, 2), off the fence post tops. Seen in the scene:
+  the frame is far warmer and more saturated than version 7 (93 percent of pixels over
+  saturation 70, against 47); the house is a facade crop (cut at its right edge, no full
+  roof, no deck or steps), the pond outline steps with the tile grid, the sown crop row
+  barely shows, the fence is dark and dull, and the grass shade zones read as dark blotches
+  in open grass. `make_target.py` and its draft palette (`palette-draft.png`) are retired,
+  kept for history; version 7's pictures stay for comparison.
+- **Owner verdict on version 8** (2026-11-29): everything is an improvement on version 7
+  except the pond: "The pond outline (a bit ragged) and sort of reflection look from v7 is
+  better than what v8 has." The owner chose a fix round before deciding the lock.
+- **Pond fix** (2026-11-29): water is now a field ground (note 116, "Pond fix"): a free
+  outline off the tile grid from a blurred cell map plus world noise, a lumpy earth bank
+  with a dark grass contact line, an ink rim, a visible shelf of lit pebbles with dotted
+  foam, version 7's dotted diagonal glint lines on the `water` ramp, lily pads scattered by
+  hash (two new stamps, `stamps/water-lily-2.png` and `-3.png`, mirrored as well) and
+  reeds again (`objects/reeds.png`, three clumps on the bank). No palette entry appended.
+  Review crop: `art-source/build/review/pond-fix-4x.png` (version 7, version 8 before, the
+  fix; git ignored). Against version 7 the outline is rounder and wavier (version 7 had
+  straight runs with sharp dents) and the shelf is busier and bluer.
+- **House fix** (2026-11-29, structure pass only): `objects/house.png` is now a whole
+  cottage, 118 by 74, top left at scene (0, 0): hip roof with rake boards, ridge cap and
+  eave board (shingle), stone chimney, siding wall with corner trims, a shuttered window, a
+  window box, the door over col 4 with a lantern, a plank deck (front on row 4's top) and two
+  steps onto the plaza, ivy on the left corner. No palette entry appended; one material
+  group added (stone and leaf with the house parts). Seeded by
+  `objects/legacy/house-seed.py`; the old facade crop is `objects/legacy/house-front.png`.
+  The bin moved 6 px right and the pots 2 to 3 px left, clear of the eave and steps. Shape
+  and hand passes still to do.
 
 ## Checks
 
