@@ -14,7 +14,10 @@
 # item 4) needs no change here: the grass swatch's shape pass (tufts, seeded once by
 # terrain/legacy/grass-tuft-seed.py) comes in through the pieces, and the wildflower clumps
 # (stamps/flowers-*.png) through px dualgrid's decor layer (rules `decor`); this builder only
-# adds the v10-grass-* review crops. Version 9's notes follow.
+# adds the v10-grass-* review crops. The growable oak round (note 117 "Next" item 3) stands
+# the growable oak's grown stage, objects/oak.png (seeded once by
+# objects/legacy/oak-grown-seed.py), in the open grass between the arch and the pond, with
+# v10-tree-oak-* review crops. Version 9's notes follow.
 #
 # Style target version 9 (note 117, the art direction): version 8's scene and pictures (a copy
 # of make_target_v8.py, which stays as the record of version 8) in the home valley's pastoral
@@ -166,6 +169,15 @@ stand("oak-landmark", OKX, OKY)
 shadow(OAK_AX + 6, OAK_AY - 1, 44, 8, 1)
 shadow(OAK_AX + 4, OAK_AY, 22, 5)
 
+# Growable oak, grown stage (growable oak round, 48 by 72, anchor bottom centre of the trunk
+# base (24, 71)): an ordinary field tree in the open grass between the arch and the pond, its
+# trunk base on cell (13, 8) (GOX, GOY), its crown under the drystone wall and clear of the
+# landmark oak's. A soft pool under the crown, deeper by the trunk.
+GOX, GOY = 213, 137
+stand("oak", GOX - 24, GOY - 71)
+shadow(GOX + 4, GOY, 20, 4.5, 1)
+shadow(GOX + 2, GOY, 9, 2.5)
+
 # Bin (7, 3), barrel (2, 4), pots (3, 4), stump (12, 1), mushrooms (18, 3).
 at_anchor("bin", 7, 3, 8, 17, dx=6)  # dx 6: clear of the cottage eave
 shadow(7 * T + 10, 4 * T - 1, 8, 2.5)
@@ -243,7 +255,8 @@ shadow(5 * T + 9, 6 * T + 1, 5, 2)
 
 # Tall grass on version 7's ten tiles, tile aligned.
 # Version 10: (19, 1) dropped (under the hedgerow).
-for gx, gy in [(11, 2), (14, 4), (16, 6), (10, 9), (8, 11), (12, 5), (2, 6), (17, 4), (9, 8)]:
+# Growable oak round: (12, 5) dropped (under the oak's crown).
+for gx, gy in [(11, 2), (14, 4), (16, 6), (10, 9), (8, 11), (2, 6), (17, 4), (9, 8)]:
     stand("tall-grass", gx * T, gy * T)
 
 # Crops on the beds: stage by row as version 7 (rows 7 to 10, stages 0 to 3), two gaps.
@@ -269,7 +282,8 @@ for cx in range(1, 7):
 # shore): each clump's base sits on the first water row under its centre column, found from
 # the water's free outline (px field_mask, the same as the ground painter draws).
 POND = px.field_mask(MAP, "water", RULES["field"]["water"], RULES["letters"], "target-v8")
-for rx, ty in [(14 * T + 2, 7), (18 * T + 6, 7), (12 * T + 1, 9)]:
+# Growable oak round: the first clump moved from 14 * T + 2 to 15 * T + 4, off the oak's trunk.
+for rx, ty in [(15 * T + 4, 7), (18 * T + 6, 7), (12 * T + 1, 9)]:
     col = POND[ty * T:, rx + 7]
     wy = ty * T + int(np.argmax(col))
     stand("reeds", rx, wy - 20)  # the tuft's bottom row one pixel into the water
@@ -326,7 +340,8 @@ boxes = [("villagers", (5 * T - 2, 4 * T - 2, 8 * T + 2, 6 * T + 4)),
          ("wall", (10 * T, 2 * T, 15 * T, 4 * T + 3)),
          ("hedge", (12 * T, 0, 17 * T, 2 * T + 3)),
          ("cottage", (0, 0, 118, 72)),
-         ("arch", (ARCH_X - 6, ARCH_Y - 2, ARCH_X + 62, 128 + 4))]
+         ("arch", (ARCH_X - 6, ARCH_Y - 2, ARCH_X + 62, 128 + 4)),
+         ("oak (grown)", (GOX - 28, GOY - 74, GOX + 28, GOY + 4))]
 wsum = sum((b[2] - b[0]) * Zc for _, b in boxes) + pad * (len(boxes) + 1)
 hmax = max((b[3] - b[1]) * Zc for _, b in boxes)
 cu = Image.new("RGB", (wsum, hmax + 40 + pad * 2), BG)
@@ -347,7 +362,7 @@ v104 = v10.resize((PW * 4, PH * 4), Image.NEAREST)
 sbs = Image.new("RGB", (PW * 8 + pad * 3, PH * 4 + 40 + pad), BG)
 d = ImageDraw.Draw(sbs)
 d.text((pad, 8), "v9 (fence, home palette)", font=font, fill=TXT)
-d.text((pad * 2 + PW * 4, 8), "v10 (cottage, wall, hedgerow, oak, arch, grass)", font=font, fill=TXT)
+d.text((pad * 2 + PW * 4, 8), "v10 (cottage, wall, hedgerow, oaks, arch, grass)", font=font, fill=TXT)
 sbs.paste(prev, (pad, 40))
 sbs.paste(v104, (pad * 2 + PW * 4, 40))
 sbs.save(os.path.join(HERE, "target-v9-v10-4x.png"))
@@ -444,5 +459,23 @@ for name, b, z in (("open-8x", (11 * T, 5 * T, 15 * T, 8 * T), 8),
     out.paste(a8.resize((w, h), Image.NEAREST), (0, 0))
     out.paste(a9.resize((w, h), Image.NEAREST), (w + 12, 0))
     out.save(os.path.join(REVIEW, f"v10-grass-{name}-v9-vs-v10.png"))
+# The growable oak (grown stage): alone at 8x, in the scene at 4x, and at 4x beside the
+# landmark oak and the old common tree (feet on one line, on the home grass tone).
+go = load("oak")
+a = on_grass(go)
+a.resize((a.width * 8, a.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v10-tree-oak-8x.png"))
+part = v10.crop((GOX - 56, GOY - 84, GOX + 56, GOY + 12))
+part.resize((part.width * 4, part.height * 4), Image.NEAREST).save(
+    os.path.join(REVIEW, "v10-tree-oak-scene-4x.png"))
+trio = [tree, go, oak]
+hh = max(s_.shape[0] for s_ in trio)
+g = np.zeros((hh, sum(s_.shape[1] for s_ in trio) + 24), np.uint8)
+x = 0
+for s_ in trio:
+    g[hh - s_.shape[0]:, x:x + s_.shape[1]] = s_
+    x += s_.shape[1] + 12
+b = on_grass(g)
+b.resize((b.width * 4, b.height * 4), Image.NEAREST).save(
+    os.path.join(REVIEW, "v10-tree-oak-vs-landmark-tree-4x.png"))
 print("wrote target-v10-1x.png, target-v10-4x.png, target-v10-closeups.png, target-v9-v10-4x.png;",
       "review crops in build/review/")

@@ -119,6 +119,21 @@ tops), the mass map `oak-landmark-mass` (seven lit clumps along the limbs, each 
 with a lumpy rim, shade pockets cast under the clumps in front, sky gaps where the limbs
 show), then the crown from `stamps/oak-landmark.list` (body fill, then the new lobed clump
 stamps `oak-a`, `oak-b`, `oak-c` on a jittered 6 px lattice) and the outline.
+Version 10's growable oak round (note 117, "Next" item 3) adds `oak` (48 by 72, anchor
+bottom centre of the trunk base (24, 71), a one tile base), the grown stage of the home
+valley's growable oak (the growth stages are still to come), structure pass only, on `bark`
+and `leaf`. Seeded once by `objects/legacy/oak-grown-seed.py` (refuses to write over the PNG
+without `--force`; `--out` writes a trial with its layers beside it), by the landmark oak's
+method: the wood layer `oak-wood` (a stout trunk leaning a little left with shallow fissures
+and a short root flare, three limbs forking low under the crown, a twig, a little moss at
+the foot), the mass map `oak-mass` (eight clumps in a broad rounded crown, each a lit dome,
+shade pockets under the clumps in front, three small gaps low in the crown where the limbs
+show), then the crown from `stamps/oak.list` with new lobed stamps `oak-d`, `oak-e`,
+`oak-f` (two or three round lobes split by a notch into a dark pocket). **Relative stamps:**
+unlike `px stamp`, the seed reads these stamps as steps relative to the mass zone (step 3
+keeps the zone, 4 and 5 lift it one and two steps, 2 and 1 drop it), so they carve lobes
+into the clump domes instead of laying an even texture over them; the PNGs hold those steps
+on the leaf ramp. A shape or hand pass edits `oak.png` directly.
 Version 10's arch round (note 117, "Next" item 3) adds `arch` (40 by 48, anchor bottom
 centre (20, 47)), a broken gateway older than the village, and `arch-block` (12 by 8, anchor
 bottom centre (6, 7), the fallen voussoir, a flat prop), structure pass only, on `stone`,

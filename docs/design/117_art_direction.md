@@ -200,6 +200,35 @@ the trunk's fissures read as parallel stripes; the stag head is a straight stick
 fork; the moss on the limbs reads a little like grass bits; the hollow is a plain oval and
 the root tips are sharp. All for a shape pass (sub-agent).
 
+**The growable oak, grown stage** ("Next" item 3, structure pass, built 2026-11-30):
+`objects/oak.png` (48 by 72, anchor bottom centre of the trunk base (24, 71), a one tile
+base, inside note 99's 48 by 80), the home valley's growable oak as a normal map tree, the
+landmark oak's species but young. Seeded once by `objects/legacy/oak-grown-seed.py` by the
+landmark oak's method (wood layer `oak-wood.png`, mass map `oak-mass.png`, crown from
+`stamps/oak.list`), on `bark` and `leaf`. A stout straight-ish trunk leaning a little left,
+shallow fissures, a short root flare; three limbs forking low under the crown and a twig, a
+few showing through gaps at the crown's foot; a rounded broad crown about 46 wide and 46
+tall (wider than an ash or birch would be) of eight clumps, each a lit dome with shade
+pockets under the clumps in front. New lobed stamps `oak-d`, `oak-e`, `oak-f` (two or three
+round lobes split by a notch into a dark pocket), applied as steps relative to the mass
+zone, not as fixed tones, so they carve lobes into the domes; this answers the landmark
+oak's weak spot (its stamps made an even scale texture). In the scene it stands in the open
+grass between the arch and the pond, trunk base at (213, 137), the crown under the drystone
+wall and clear of the landmark oak's; the tall grass on (12, 5) went (under the crown) and
+the pond's first reed clump moved one tile right, off the trunk. Review:
+`build/review/v10-tree-oak-8x.png` (alone), `v10-tree-oak-scene-4x.png`,
+`v10-tree-oak-vs-landmark-tree-4x.png` (beside the common tree and the landmark oak). One
+fix round: the first try's crown was a step lighter and yellower than the landmark oak's
+and sat a little hard on the arch and the path, so the zones went down half a step and the
+tree moved right and up. It reads as an oak: broad, rounded, clumpy, lower and wider than
+the common tree's tall egg, with a stouter trunk, and kin to the landmark oak by colour and
+clump domes, but young (no hollow, burr, buttresses or stag head, a closed crown). Weak
+spots: the limbs are a near symmetric Y of smooth tubes, and the lean barely shows; the
+crown's rim is a regular cauliflower edge like the landmark oak's; the outline round the
+small low gaps makes a few dark rings and short lines in the crown's foot; the lit lobe
+tops are a touch brighter than the landmark oak's; the relative stamps are only in this
+seed, px has no relative stamp mode. Shape pass (sub-agent) and the growth stages left.
+
 **The gateway arch** ("Next" item 3, structure pass, built 2026-11-30): `objects/arch.png`
 (40 by 48, anchor bottom centre (20, 47)) and `objects/arch-block.png` (12 by 8, anchor
 (6, 7), the fallen voussoir, flat), seeded once by `objects/legacy/arch-seed.py`, on the
@@ -278,7 +307,9 @@ pixels (tufts and lichen on the rim) are off step 0 on purpose.
    pass built in version 10; shape pass and corner pieces left).
 3. **Age:** a landmark oak (scenery), the growable oak, beech, ash and birch, and a mossy
    gateway arch. The landmark oak's and the arch's structure passes are built in version 10
-   (shape passes left); the growable trees are left.
+   (shape passes left); of the growable trees the oak's grown stage is built (structure
+   pass); its growth stages (seed, sprout, sapling, bush), its shape pass and the beech,
+   ash and birch are left.
 4. **The grass:** a shape pass on the swatch for clumps and sparse wildflower clumps in the
    `home` light. Built in version 10 (tufts, the `bloom` ramp, flower clumps by the rules'
    `decor` hash); left: the edge pieces' tips, flowers under cast shadows, a second swatch
