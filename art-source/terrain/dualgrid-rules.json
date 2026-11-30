@@ -1,6 +1,11 @@
 {
   "about": "Dual grid ground rules (notes 115 and 116), read by px dualgrid and later by the game's terrain painter. A piece sits on a map cell corner (spot x,y with 0 <= x <= width, 0 <= y <= height), half a tile up and left of cell x,y; its four corners are cells (x-1,y-1) tl, (x,y-1) tr, (x-1,y) bl, (x,y) br. Cells off the map copy the nearest map cell.",
-  "corner_bits": { "tl": 8, "tr": 4, "bl": 2, "br": 1 },
+  "corner_bits": {
+    "tl": 8,
+    "tr": 4,
+    "bl": 2,
+    "br": 1
+  },
   "pieces": {
     "1": "corner-br",
     "2": "corner-bl",
@@ -21,15 +26,53 @@
   "diagonal": {
     "about": "A diagonal-capable piece uses its diagonal cell when the same corner mask repeats in a run of min_run or more spots along its 45 degree line (counted both ways, the spot itself included), unless the guard holds. A join whose run lies on the crossing line instead (another ground type's diagonal join through this spot) draws the across pair, the two diagonal outer corners that are the exact complement of that band. Guard: a corner (outer, or inner, which is the other ground type's outer corner, so both types at a spot agree) with a straight edge piece on an axis neighbour spot whose next spot the same way is the same straight piece stays round (a plaza corner). Masks equal exactly when their complements do, so every rule gives the same answer for both ground types meeting at a spot. Fallback: a missing diagonal cell uses the plain piece.",
     "min_run": 3,
+    "offset": {
+      "about": "Diagonal cell geometry per ground type (px diagonal_shape, used when the masks are made; the painter only draws the pieces). Outer corners grow by offset pixel diagonals, inner corners and joins are the complement of the other side with the opposite offset. Grass is drawn over path, tilled soil and water, so it gives up 3 diagonals and they take 3: a 45 degree path is 22 px wide along a row, about 15.6 px across, close to a straight path's 16, where offset 0 gave 11.3 (the area of the stepped cells).",
+      "grass": -3,
+      "path": 3,
+      "tilled": 3,
+      "water": 3
+    },
+    "strip": {
+      "about": "A one tile diagonal strip of a ground (a cell of it with none beside it, one diagonally) is a sliver at the ground's own offset (grass -3: 10 px along a row, 7 across). Where a diagonal outer corner, or a join drawn on its own run, has only strip cells of that ground at its corners, a ground listed here draws the cell name plus suffix instead, cut at this offset (falling back to the plain diagonal cell if the sheet lacks it). Grass -1: the strip is 14 px along a row, about 10 across, and the path beside it gives up 2 px on that side only; a single 45 degree path keeps its width, since its grass cells are not strips.",
+      "suffix": "-strip",
+      "offset": {
+        "grass": -1
+      }
+    },
     "pieces": {
-      "1": { "name": "diag-corner-br", "along": [1, -1] },
-      "2": { "name": "diag-corner-bl", "along": [1, 1] },
-      "4": { "name": "diag-corner-tr", "along": [1, 1] },
-      "8": { "name": "diag-corner-tl", "along": [1, -1] },
-      "7": { "name": "diag-inner-tl", "along": [1, -1] },
-      "11": { "name": "diag-inner-tr", "along": [1, 1] },
-      "13": { "name": "diag-inner-bl", "along": [1, 1] },
-      "14": { "name": "diag-inner-br", "along": [1, -1] },
+      "1": {
+        "name": "diag-corner-br",
+        "along": [1, -1]
+      },
+      "2": {
+        "name": "diag-corner-bl",
+        "along": [1, 1]
+      },
+      "4": {
+        "name": "diag-corner-tr",
+        "along": [1, 1]
+      },
+      "8": {
+        "name": "diag-corner-tl",
+        "along": [1, -1]
+      },
+      "7": {
+        "name": "diag-inner-tl",
+        "along": [1, -1]
+      },
+      "11": {
+        "name": "diag-inner-tr",
+        "along": [1, 1]
+      },
+      "13": {
+        "name": "diag-inner-bl",
+        "along": [1, 1]
+      },
+      "14": {
+        "name": "diag-inner-br",
+        "along": [1, -1]
+      },
       "6": {
         "name": "diag-join-trbl",
         "along": [1, -1],
@@ -48,11 +91,22 @@
     }
   },
   "variants": {
-    "about": "When the sheet holds name-v2, name-v3 (and so on), each spot picks among name and its variants by k = hash(x, y, salt) mod count. salt = Java string hash of the ground type (s = s * 31 + char code, mod 2^32). hash: h = (x * 374761393 + y * 668265263 + salt) mod 2^32; h = ((h xor (h >> 13)) * 1274126177) mod 2^32; h = h xor (h >> 16).",
-    "suffixes": ["", "-v2", "-v3", "-v4"]
+    "about": "When the sheet holds name-v2, name-v3 (and so on), each spot picks among name and its variants by k = hash(x, y, salt) mod count. salt = Java string hash of the ground type (s = s * 31 + char code, mod 2^32). hash: h = (x * 374761393 + y * 668265263 + salt) mod 2^32; h = ((h xor (h >> 13)) * 1274126177) mod 2^32; h = h xor (h >> 16). With checker_from or more options, a spot with x + y even picks among the 1st, 3rd, 5th (and so on) options only and an odd spot among the 2nd, 4th and so on, so spots side by side (left, right, above, below) never share a variant: k = hash mod (that half's count).",
+    "suffixes": ["", "-v2", "-v3", "-v4", "-v5", "-v6", "-v7", "-v8"],
+    "checker_from": 4
   },
   "base": "earth",
-  "order": ["earth", "path", "tilled", "wet", "grass"],
+  "order": [
+    "earth",
+    "path",
+    "tilled",
+    "wet",
+    "water",
+    "grass",
+    "shade",
+    "sunlit"
+  ],
+  "order_about": "Water (the pond, note 116) is drawn over field earth, path and tilled soil, so its bank covers their ragged edges, and under grass, so the grass fringe and its lip hang over the bank. The bank, ink line, foam and shelf are inside the water pieces (one layer).",
   "letters": {
     "about": "Map letter to the ground types of that cell (besides the base, which is under every cell). Unknown letters get the base only.",
     "g": ["grass"],
@@ -60,13 +114,67 @@
     "T": ["grass"],
     "e": [],
     ".": [],
-    "~": [],
+    "~": ["water"],
     "p": ["path"],
     "t": ["tilled"],
     "w": ["tilled", "wet"]
   },
   "recolour": {
     "about": "Per ground type, ramp to ramp step for step, applied when drawing that type: the wet bed is the tilled pieces recoloured (note 115 decision 6).",
-    "wet": { "soil": "wet" }
+    "wet": {
+      "soil": "wet"
+    }
+  },
+  "lip": {
+    "about": "A ground type with a shade sheet (grass: terrain-grass-shade-spring, note 116) first sends what is already drawn under its shade pixels one step down, then is drawn on top (rule 5's lip; later rule 6's cast shadows use the same table). step_down per ramp: shift moves along the ramp (clamped); to sends every step to one token, for the near tone ramps that have no darker step of their own; map overrides single tokens. The lip should read as one soft tone under the fringe on every ground (shape pass, 2026-11-29): field earth's bulk D2 and its Y grain go to S4 (about 6 value down, a touch less saturated) instead of D1 (18 down and redder, a hard line), and the path's track tones to Y0 (10 down) instead of D2 (nearly its own tone).",
+    "step_down": {
+      "turf": {
+        "shift": -1
+      },
+      "dirt": {
+        "shift": -1,
+        "map": {
+          "D2": "S4"
+        }
+      },
+      "grain": {
+        "shift": -1
+      },
+      "soil": {
+        "shift": -1
+      },
+      "wet": {
+        "shift": -1
+      },
+      "earth": {
+        "to": "S4"
+      },
+      "track": {
+        "to": "Y0"
+      }
+    }
+  },
+  "zones": {
+    "about": "Grass tone zones (note 116), per pixel. Smooth value noise at each pixel centre in tile units ((px + 0.5) / 16), seeded by the map id (string hash as in variants): per octave [size in tiles, weight] a lattice of hashed values (the variants hash, salt + 977 * octave) smoothstep blended, then summed; the small octaves notch the edges so patches read organic, not tile shaped. Over the pixels of the map's own cells with the `on` type, pixels under the `below` quantile are shade and over the `above` quantile sunlit. Near the threshold, over `dither` of the quantile range centred on it, a 4 by 4 ordered dither (Bayer, by map pixel) blends the zone in: the soft edge. A zone is a recolour of what is beneath, its ramp moved by shift (only that ramp changes, so zones show on grass alone).",
+    "on": "grass",
+    "octaves": [
+      [8, 1.0],
+      [4, 0.35],
+      [1, 0.1],
+      [0.5, 0.05]
+    ],
+    "dither": 0.06,
+    "types": {
+      "shade": {
+        "below": 0.25,
+        "ramp": "turf",
+        "shift": -1
+      },
+      "sunlit": {
+        "above": 0.9,
+        "ramp": "turf",
+        "shift": 1
+      }
+    }
   }
 }

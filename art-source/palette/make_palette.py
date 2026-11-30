@@ -73,6 +73,15 @@ RAMPS = [
     # 78 and DIRT 3 is 91, and no dirt tone sits between; mixing the two speckles or seams.
     # J1 is the bulk, J0 and J2 its fine grain (rule 4: about 0.03 apart), warm hue 34 to 37.
     ("track", "J", [34, 35, 37], [86, 85, 84], [82, 85, 88]),
+    # WATER (style target v8, note 99): the pond. Rule 1's water track runs hue 228 in the
+    # shade to 204 in the light; it is stretched a little either side (236 to 184) so deep
+    # water reads ink blue and the shallows over the stone shelf lean cyan. Saturation stays
+    # high down to the deepest tone (rule 2). Steps: X0 deepest and the edge ink against the
+    # bank, X1 to X2 deep water, X3 to X4 the open surface (bulk), X5 shallows over the
+    # shelf, X6 ripple light, X7 foam (only the top drops saturation, as rule 2 allows).
+    # Letter X because W is wall.
+    ("water", "X", [236, 230, 222, 214, 206, 198, 190, 184], [90, 88, 86, 80, 74, 62, 42, 18],
+     [26, 38, 52, 64, 76, 86, 94, 99]),
 ]
 
 # Entry 0 is a placeholder for transparency, so palette indices match the indexed PNGs

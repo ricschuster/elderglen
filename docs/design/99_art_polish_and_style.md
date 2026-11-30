@@ -258,6 +258,41 @@ writes the reference beside ours to `screenshots/basics-compare.png` when the gi
 Left for the target: the fence, path and wall already match closely; the tree is near (its
 leaves are a touch less distinct); windows want chunkier frames.
 
+### Version 8 plan (owner answers 2026-11-29)
+
+Version 8 is built from the real pictures, not drawn in code: a new script places indexed
+PNGs on the shared palette (`palette/elderglen.gpl`) in the same 20 by 12 farm corner as
+version 7, so the two compare directly. `make_target.py` and its draft palette are then
+retired (kept for history). Owner answers:
+
+- **Ground: grassy with dirt areas**, as version 7. Field earth shows at the plaza, the path
+  and around the beds; the ground is the note 116 pieces through the `dualgrid` painter, with
+  tone zones, the shade lip under the grass fringe and cast shadows one step down each
+  ground's own ramp (rule 6).
+- **Villager: append core ramps and redraw.** Skin, hair and cloth ramps (the shared core)
+  are appended to the palette by rules 1 to 3, and the 16 by 32 villager, front and side, is
+  redrawn on them.
+- **Water: a water round inside version 8.** A water ramp is appended, and the pond gets
+  pieces with the version 5 look (diagonal ripples, a submerged stone shelf with a foam
+  line, a raised bank of rounded lumps), so every main surface is shown.
+- **Lock: not decided.** Version 8 is for the owner to look at; whether and what to lock
+  (rules and palette only, or the pictures too) is asked after it.
+
+Parts and where they come from:
+
+| Part | Source for version 8 |
+| --- | --- |
+| Grass, field earth, path, tilled soil | Note 116 pieces (step 4) |
+| Tree, house front | `objects/tree.png` (round 9), `objects/house.png` |
+| Fence, crops | The basics panels moved to PNGs (`post`, `crop` ramps) |
+| Rock, bush, bin, barrel, stump, tall grass, small props | Redrawn on the palette: structure pass, then shape pass |
+| Villager | Redrawn on the new core ramps |
+| Pond, dock, reeds | The water round |
+
+Order: water ramp and pieces; core ramps and villager; fence and crops moved over; the other
+props; then the scene script, `target-v8-4x.png` and close ups, and the owner looks. Each
+picture follows ADR 0018's passes; the optional hand pass stays the owner's.
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and

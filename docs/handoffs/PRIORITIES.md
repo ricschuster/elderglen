@@ -16,10 +16,10 @@ order: the style target (note 99; v7 **not locked**; rules 1 to 14 from the basi
 then the note 115 build order. The workflow is settled (ADR 0018, `art-source/README.md`):
 indexed PNGs, append-only palette, the `px` tool, Aseprite built from source, three passes
 (structure, shape, optional leaf-level hand pass). Test objects: tree round 9 and the house
-front. Ground tiles (note 116, settled 2026-11-29): spring swatches for grass, field earth,
-path and tilled soil drawn (round 3), px `wrap`, `compose`, `dualgrid` built. Next: masks and
-pieces, the preview field with grass tone zones, then v8 from the rules and the lock
-(handoff 2026-11-29f).
+front. Ground tiles (note 116): spring pieces for grass, field earth, path and tilled soil built
+with shape and hand passes (owner: good for now, revisit after v8). Version 8 plan settled
+(note 99): water round built (ramp X, pond pieces); next the core ramps and villager, then
+fence, crops, props and the v8 scene; the lock is asked after (handoff 2026-11-29g).
 
 ## NOW: finish M3b (agreed 2026-11-12)
 

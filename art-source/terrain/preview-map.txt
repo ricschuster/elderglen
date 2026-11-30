@@ -1,20 +1,32 @@
 # Dual grid preview field (note 116, preview step). One letter per map cell, letters as in
 # dualgrid-rules.json: g grass, p path, e field earth, t tilled soil, w watered tilled soil.
-# Straight runs (top and left), a plaza with a hole, a 45 degree path, a lone path cell, a
-# lone earth cell, and a tilled bed with a watered patch on field earth.
-gggggggggggggggggggggggg
-gggpppppppppppppggggpggg
-gggpgggggggggggpgggggggg
-gggpggpppppgggggpggggggg
-gggpggpppppggggggpgggggg
-gggpggppgppgggggggpggggg
-gggpggpppppggggggggpgggg
-gggpggpppppgggggggggpggg
-gggpgggegggggggggggggpgg
-gggpggggggggggggggggggpg
-gggeeeeeeeeeeeeggggggggp
-gggeetttttttteeggggggggg
-gggeettwwwttteeggggggggg
-gggeettwwwtttteggggggggg
-gggeetttttttteeggggggggg
-gggeeeeeeeeeeeeggggggggg
+# Straight runs (top and left), a plaza with a hole, a 45 degree path each way, a lone path
+# cell, a lone earth cell, a tilled bed with a watered patch on field earth, and open grass
+# (right and bottom) for the tone zones. Two parallel 45 degree paths each way leave a one tile diagonal strip of grass
+# between them (rules diagonal.strip).
+# A pond (~, water) bottom right: a rounded outline with 45 degree runs, a one tile
+# inlet to the left, its right corner touching a straight path, the rest in grass.
+gggggggggggggggggggggggggggggggg
+gggpppppppppppppggggpggggggggggg
+gggpgggggggggggpgpgggggggggggggg
+gggpggpppppgggggpgpggggggggggggg
+gggpggpppppggggggpgpgggggggggggg
+gggpggppgppgggggggpgpggggggggggg
+gggpggpppppggggggggpgpgggggggggg
+gggpggpppppgggggggggpgpggggggggg
+gggpgggegggggggggggggpgpgggggggg
+gggpggggggggggggggggggpgpggggggg
+gggeeeeeeeeeeeeggggggggpgpgggggg
+gggeetttttttteegggggggggpggggggg
+gggeettwwwttteeggggggggggpgggggg
+gggeettwwwttttegggggggggggpggggg
+gggeetttttttteeggggggggggggpgggg
+gggeeeeeeeeeeeegggggggggggggpggg
+ggggggggggggggpgpgggg~~~~gggpggg
+gggggggggggggpgpgggg~~~~~~~gpggg
+ggggggggggggpgpgggg~~~~~~~~~pggg
+gggggggggggpgpggggg~~~~~~~~~pggg
+ggggggggggpgpggg~~~~~~~~~~ggpggg
+gggggggggpggggggggg~~~~~~gggpggg
+ggggggggpggggggggggg~~~~ggggpggg
+gggggggpggggggggggggggggggggpggg

@@ -1,6 +1,7 @@
 # 116 Ground tiles: grass, field earth, path, tilled soil
 
-Status: **settled** (2026-11-29, owner answers in session). Nothing is built. This note
+Status: **settled** (2026-11-29, owner answers in session). Steps 1 to 3 and the masks,
+pieces and preview of step 4 are built (see "Built so far"); the shape pass is next. This note
 designs the first autotile sheets, the third art kind after objects and buildings (ADR
 0018). It builds on note 115 (dual grid, 16 plus 10 diagonal pieces per ground type per
 season, edge variants, a fixed draw order, the detail layer) and on note 99's style
@@ -36,8 +37,7 @@ map layout; the twelve map tile ids stay (ADR 0014).
 - **Ground for each map id.** Grass (1), flowers (2) and tree (6) cells are grass ground;
   the flowers and the tree stay the painter's own props on top. Path (3) is path; earth (5)
   is field earth. Every outdoor cell gets a field earth `full` piece first, so no gap ever
-  shows under the dual grid's edge pieces. Water (4) keeps today's placeholder until its
-  round.
+  shows under the dual grid's edge pieces. Water (4) is the pond (see "Water", below).
 - **Draw order, bottom to top:** field earth, path, tilled soil dry, tilled soil wet, grass,
   grass tone zones. Grass is on top so its blade fringe hangs 1 to 3 px over whatever dirt
   is beside it (rule 5). Tilled soil sits on field earth only (the soil layer, note 67).
@@ -51,7 +51,7 @@ map layout; the twelve map tile ids stay (ADR 0014).
 - **Tone zones.** A smooth value noise per map, its features about 6 to 10 tiles across,
   seeded by map id. Corners below a low threshold are shade (about a quarter of the grass),
   above a high one are sunlit (about a tenth, rule 4's light tenth). A zone is drawn only
-  on grass and with its own dithered edge masks (16 shapes, no diagonals), as a recolour of
+  on grass, picked per pixel with a dithered edge (shape pass, below), as a recolour of
   the grass beneath one step down or up its ramp. If the grass ramp lacks a step at either
   end, a step is appended to the palette (append-only, ADR 0018).
 - **Tilled soil is drawn live.** The soil layer changes as the player hoes and waters, so
@@ -107,6 +107,131 @@ build order step 3).
 - `compose`: swatch, mask and stamp list to a piece sheet.
 - `dualgrid`: a small text map of ground letters to a preview image, sharing its corner
   rule and the diagonal rule with the game's painter code (one table, tested both sides).
+
+## Built so far (step 4, 2026-11-29)
+
+Owner, 2026-11-29, after the hand pass: good for now, not fully happy; revisit after style
+target v8, when the pieces sit in the full scene.
+
+Masks, pieces and preview, by a sub-agent; sources and commands in `art-source/README.md`
+(Terrain). Defaults chosen in the build, not asked:
+
+- **Diagonal geometry.** Diagonal cells cut at 45 degrees through pixel centres (an outer
+  corner is a right triangle with 8 px legs), each inner corner the exact complement of
+  the outer corner of the same name and each join the complement of its across pair, so a
+  45 degree path is a clean staircase about 0.7 tiles wide (the same area as the stepped
+  cells).
+- **Fringe.** Blade tips grow from edge pixels whose hash is a local maximum (about one
+  edge pixel in three), 1 to 3 px, upright where they can, one longer on a 45 degree edge
+  so they clear the step. Some tip ends take a lit stamp.
+- **Lip.** The shade mask is the dirt within 2 px of the grass and beside each tip. One
+  step down is a per ramp table (`lip.step_down` in the rules): dirt, soil, wet and turf
+  move one step; field earth (no darker step of its own) drops to dirt 1 and path to dirt 2.
+  No palette step appended.
+- **Tilled edge.** The outer ring of the bed two steps up the soil ramp, the next ring one
+  (mask pixels `U6` and `U5`, a compose step shift), so the bed lightens into the dirt.
+- **Tone zones.** Value noise of two octaves (8 tiles weight 1, 4 tiles weight 0.35) at
+  cell centres, seeded by the map file name; the shade and sunlit cells are the grass
+  cells under the 25th and over the 90th percentile of the map's own grass, so the shares
+  are exact. Edges dithered over 4 px (a quarter, a half, three quarters). Turf one step
+  down or up; the swatch's U2 to U5 leaves room both ways, so no palette step appended.
+- **Variants.** Two extra versions of each straight edge (another fringe or wear seed and
+  other stamps); grass `full` to `full-v4`, path and earth to `full-v3`.
+
+Shape pass (step 4, 2026-11-29, a separate sub-agent; supersedes the matching points
+above):
+
+- **Tone zones per pixel.** The cell zones read as blocks on the tile grid. Zones are now
+  picked per pixel from the same noise plus two small octaves (1 and 0.5 tiles) that
+  notch the edges, against the shares' quantiles over the grass pixels, with a 4 by 4
+  ordered dither over 6 percent of the range around each cut. The zone mask sheet is
+  gone. The sunlit step (U plus one) was judged fine at this share.
+- **Open grass.** The swatch keeps blade groups off its 16 px window edges, so aligned
+  `full` windows showed a lattice of quiet rows. Grass `full` goes to `full-v8` (path and
+  earth to `full-v4`), every `full` variant's window moved off the grid by a hashed 0 to
+  15 px (read wrapping), and with 4 or more variants spots side by side pick from
+  alternate halves (rules `variants.checker_from`), so neighbours never match.
+- **Wider diagonals.** Diagonal cells now come from `px diagonal_shape` with an offset per
+  ground (rules `diagonal.offset`): grass gives up 3 pixel diagonals, path and tilled soil
+  take them, so a 45 degree path is about 15.6 px across (22 along a row) instead of
+  11.3. Inner corners and joins stay the exact complement of the other side, now with
+  the opposite offset. The corner cuts are 8 and 7 px legs (corner-tr `d <= -9`,
+  corner-br `s >= 24`): the first cut left a 0 or 2 px step at every piece seam, now
+  every 45 degree edge steps 1 px a row (selftest renders both diagonals and both blob
+  sides at offsets 0, 3 and -3).
+- **Lip.** Field earth's bulk is dirt 2, which stepped to dirt 1 (18 value down, redder):
+  a hard line. `step_down` takes a per token `map`; field earth (D2 and its Y grain) now
+  goes to S4 and path (track) to Y0, both about one soft tone down. No palette step.
+- **Diagonal fringe.** Staircase pixels grow tips more often (over 0.25 and beating their
+  two staircase neighbours), 3 or 4 px so they clear the step, the part past the notch
+  one step lighter (mask `U5`). Every diagonal cell has a `-v2`.
+- **Bed crumbs.** Tilled straight edges to `-v5`, crumbs on about one ring pixel in 12.
+
+No mask had been edited by hand yet, so the shape pass changed `legacy/mask-seed.py` and
+reseeded the masks and stamp lists; from here on they are edited by hand again.
+
+Hand pass (step 4, 2026-11-29, a sub-agent; masks and swatches edited as sources, the
+seed script not rerun):
+
+- **Diagonal fringe.** The side of the top left to bottom right diagonal that faces up
+  and right had few tips that showed, and every 45 degree edge read as a saw blade. Every
+  grass diagonal cell and its `-v2` was redrawn: tips in loose groups of one to three, two
+  or three staircase steps apart, gaps of two or three steps, 2 to 5 px long (now and
+  then a stub), some leaning; the part past the notch one step lighter, about half the
+  ends with a lit tip stamp. Both sides of both diagonals have the same density.
+- **Path and field earth.** Same ramps as before, but field earth is flatter (no stones
+  but three small ones, its grain leans to the darker earth tone) and the path lighter
+  and worn: soft dithered patches one step up its track ramp, short J0 scuffs and 16
+  clear pebbles kept off the 16 px window lines. No palette step appended.
+- **Diagonal strip of grass.** A one tile diagonal strip of grass between two 45 degree
+  paths was 7 px across. New rule `diagonal.strip`: a diagonal outer corner or own-run
+  join whose grass cells are all strip cells (no grass cell beside them, one diagonally)
+  draws a `-strip` cell cut at offset -1 (14 px along a row, about 10 across); the path
+  beside it gives up 2 px on that side, a single diagonal path keeps its width. Six
+  strip cells in the grass mask, a case each way in the preview, a px selftest case.
+- **Seams of open grass.** Blade groups cut by the off-grid `full` windows, with two
+  thirds or less inside the piece, are faded into the ground in the `full` masks (18
+  stubs); groups mostly inside stay.
+
+## Water (style target v8, 2026-11-29)
+
+The water round of the version 8 plan (note 99), by a sub-agent: spring pond pieces built
+like the grounds, still water only (animation is decided later). Sources and commands in
+`art-source/README.md` (Terrain). Defaults chosen in the build, not asked:
+
+- **Swatch.** `water-spring-swatch.png`: X3 surface, X4 sheen lenses (two to four stacked
+  short dashes) and short shallow diagonal ripples (an X5 tail, an X6 head), all kept off
+  the 16 px window lines. Smooth X3 and X4 zones were tried first and failed the any
+  window seam test (a flat surface has almost no interior contrast, so any mismatched
+  edge is a seam); larger depth zones are a follow-up.
+- **One layer.** The bank, the X0 ink line, the dotted X7 foam and the stone shelf are
+  painted into the water mask, not a separate layer: the bank sits inside the water
+  cells' own half, so the grass drawn on top hangs its fringe and lip over it (rule 5),
+  and one corner rule serves the whole edge. A separate bank layer would need its own
+  corner logic and would sit over the grass fringe. Mask pixels on the water, stone, dirt
+  and earth ramps are drawn as themselves (`px compose --literal`); `U4` is open water
+  from the swatch as in every mask.
+- **Bands.** From the land in: a bank of rounded earth lumps about 2 to 4 px (dirt 1 to 3
+  and earth 1, lit top left, a darker face over the ink), the X0 ink, then about 3 px of
+  shelf (X5 over Voronoi stones, X4 crevices on their lower sides, an X6 glint top left),
+  its first row dotted with X7 foam in 2 by 2 blocks. All of it fits in the 8 px half of
+  the water cell, since a `full` piece has no edge. Every band is a level of one distance
+  field (distance to land, capped by 8 minus the distance to the water at least 8 px from
+  land, which rounds the outer corners), and the lumps and stones are cells of point sets
+  periodic on 16 px, so every seam joins. A one tile inlet is bank and shelf with a sliver
+  of open water.
+- **Draw order:** field earth, path, tilled soil, wet, water, grass. Water covers the
+  ragged edges of the dirt grounds and lies under the grass fringe; diagonal offset +3
+  like path and tilled soil. Map letter `~` is water.
+- **Pieces.** The 15 shapes plus `full`, the 10 diagonals, two extra versions of each
+  straight edge (a bank lump stamp, a reed base), a `-v2` of each diagonal, `full` to
+  `full-v6` (one with a lily pad and bud, two with an extra ripple). The masks were seeded
+  by `terrain/legacy/water-seed.py`; a hand pass on the shelf rim followed, so the PNGs are
+  the source from here.
+- **How it reads.** At 4x the pond reads as water in a grass field: a thin lumpy earth
+  bank under the grass tips, a dark ink edge, a pale shelf and foam ring, a calm blue
+  surface. Its outline still follows the cell steps where the 45 degree rule does not
+  apply; corners round by 1 to 3 px. No palette step appended.
 
 ## Order of work
 

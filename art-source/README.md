@@ -133,7 +133,8 @@ through `txt` and `png`.
 Ground autotiles (note 116, dual grid and piece names from note 115) live in `terrain/`.
 Ground ramps: `turf` (grass ground, swatch on U2 to U5, zones and shadows by step
 shifts), `dirt` 2 plus `earth` (field earth grain), `dirt` 3 plus `grain` (path), `soil`
-(tilled) and `wet` (watered, the soil pieces recoloured step for step).
+(tilled), `wet` (watered, the soil pieces recoloured step for step) and `water` (the
+pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
 
 - `px wrap <swatch.png> [--tile 16] [--out preview.png] [--zoom 4]`: seam contrast of the
   swatch's own wrap edges and of the worst pairing of any 16 px window's right (bottom)
@@ -148,24 +149,62 @@ shifts), `dirt` 2 plus `earth` (field earth grain), `dirt` 3 plus `grain` (path)
   it `U4`) is ground. Each cell takes the swatch pixels under its ground from a 16 by 16
   swatch window picked by a stable hash of the cell's base name, each `-v2`, `-v3` one
   window on, so variants differ. The name file is copied beside `out.png`; `--shade-out`
-  writes the step 0 pixels as the shade sheet (`terrain-grass-shade-spring`). Stamp list
+  writes the step 0 pixels as the shade sheet (`terrain-grass-shade-spring`). A ground
+  pixel on the turf ramp off step 4 also shifts the swatch pixel by its step minus 4 (`U5`
+  one up, `U6` two up, `U3` one down): the tilled bed's two step edge. `--literal
+  water,stone,dirt,earth` draws mask pixels on those ramps as themselves, step 0 included
+  (the pond's bank, ink, foam and shelf are painted in the water mask). Stamp list
   lines are `px stamp` list lines led by the cell name, coordinates in that cell, stamps
   clipped to the cell: `edge-top: tip.png 3 7 0` (grids and `step` lines work too).
 - `px dualgrid <map.txt> <out.png> --sheet <type>=<pieces.png> ... [--order
-  earth,path,tilled,wet,grass] [--zoom 4]`: a text map, one letter per cell (`#` lines are
+  earth,path,tilled,wet,water,grass] [--zoom 4]`: a text map, one letter per cell (`#` lines are
   comments), to a preview. Pieces sit on cell corners, half a tile up and left, one extra
   row and column; the base (`earth`) `full` goes under every cell, then each type in
   order, piece by which corners are that type, with the diagonal rule and `-v2`/`-v3`
   variants by a stable hash per spot. A missing diagonal cell falls back to the plain
-  piece; a missing plain cell is skipped with a warning. `terrain/preview-map.txt` is the
-  test field.
+  piece; a missing plain cell is skipped with a warning. `--shade grass=<shade.png>`
+  first sends what is drawn under each grass piece's shade cell one step down (the lip,
+  rules `lip.step_down`). The zone types (`shade`, `sunlit`, rules `zones`) are pixels
+  picked by noise seeded by `--map-id` (default the map file name), with an ordered
+  dither at the edge, drawn as a turf recolour (no sheet).
+  `terrain/preview-map.txt` is the test field.
+- **Spring pieces (note 116 step 4).** Sources per ground: `<ground>-spring-swatch.png`,
+  `<ground>-spring-mask.png` (plus name file) and `<ground>-spring-stamps.list` (lit blade
+  tips, path pebbles, bed crumbs; stamps in `stamps/`). The masks were seeded once by
+  `terrain/legacy/mask-seed.py` and are edited by hand from now on (the shape pass).
+  `sh terrain/build-spring.sh` (from `art-source/`) composes `<ground>-spring.png` and
+  `grass-shade-spring.png` and writes `terrain/preview-4x.png`. Grass has 25 pieces, two
+  extra versions of each straight edge, a `-v2` of each diagonal and `full` to `full-v8`;
+  path the same with `full-v4`; tilled the 25 plus edge versions to `-v5` and diagonal
+  `-v2` (wet is the tilled sheet recoloured); earth `full` to `full-v4`. Compose moves a
+  `full` variant's window off the 16 px grid (hashed, wrapping) so open ground shows no
+  lattice. Diagonal cells come from `px diagonal_shape` with the ground's
+  `diagonal.offset` (grass -3, path and tilled +3: 45 degree paths about a tile wide).
+  Grass also has six `-strip` cells (outer corners and joins at offset -1, rules
+  `diagonal.strip`) for a one tile diagonal strip of grass. The diagonal fringe and the
+  `full` seam fades are hand edits in the mask (note 116, hand pass); field earth is the
+  flat dirt, the path the lighter worn one with pebbles.
+- **Water (style target v8).** `water-spring-swatch.png`, `water-spring-mask.png` (plus
+  name file) and `water-spring-stamps.list` (bank lump, reed base, lily pad and bud,
+  ripple; stamps in `stamps/`), composed with `--literal water,stone,dirt,earth` into
+  `water-spring.png`. One layer: the bank of lit earth lumps, the X0 ink line, the dotted
+  X7 foam and the X5 stone shelf sit in the water cells' own 8 px half, under the grass
+  fringe. Seeded once by `terrain/legacy/water-seed.py` (one distance field, lumps and
+  stones periodic on 16 px, so seams join), then hand edited. The 25 pieces, two extra
+  versions of each straight edge, diagonal `-v2`, `full` to `full-v6`. Map letter `~`.
 - **`terrain/dualgrid-rules.json`** holds the rules as data, for px and later the game's
   painter: `corner_bits` (tl 8, tr 4, bl 2, br 1), `pieces` (corner mask to piece name),
   `diagonal` (`min_run` 3; per mask the diagonal cell and the 45 degree `along` step; for
   joins the `across` pair drawn when another type's diagonal join crosses the spot;
   `guard`: corners that stay round beside a straight edge of 2), `variants` (suffixes and
-  the hash, spelled out), `base`, `order`, `letters` (map letter to ground types; `w` is
-  tilled and wet) and `recolour` (`wet`: soil to wet, step for step). The rules are
+  the hash, spelled out), `base`, `order`, `letters` (map letter to ground types; `~` is water, `w` is
+  tilled and wet), `recolour` (`wet`: soil to wet, step for step), `lip` (the one step
+  down per ramp, with a per token `map`; field earth goes to S4 and path to Y0) and
+  `zones` (noise octaves, the dither band, the shade and sunlit quantiles and their turf
+  shifts), and `diagonal.strip` (strip cells: suffix and offset per ground).
+  `variants.checker_from` (4): with that many versions, spots side by side pick
+  from alternate halves so neighbours never match. `diagonal.offset` sets the diagonal
+  cell geometry per ground (used when making masks). The rules are
   symmetric: both ground types meeting at a spot pick matching shapes, so the type drawn on
   top never undoes the diagonal or the guard of the one below.
 
