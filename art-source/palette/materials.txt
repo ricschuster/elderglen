@@ -29,3 +29,5 @@ soil,leaf
 # Crops leftovers: the watered sown ridge (crop-0-wet, root-0-wet), wet soil with the tip.
 wet,crop
 wet,leaf
+# The grass ground (grass ramp): pieces drawn on turf, recoloured to meadow step for step.
+turf,meadow

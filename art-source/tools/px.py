@@ -1645,7 +1645,7 @@ def terrain_selftest(d):
     gcs.update({n_ + suf: diagonal_shape(n_, so, uu, vv) for n_ in gcs
                 if n_.startswith("diag-corner-") or n_.startswith("diag-join-")})
     gcs = {k_: v_.astype(np.uint8) * INDEX_OF[("turf", 4)] for k_, v_ in gcs.items()}
-    glift = recolour_lut(rules.get("recolour", {}).get("grass"))  # the grass base lift
+    glift = recolour_lut(rules.get("recolour", {}).get("grass"))  # the grass recolour (turf to meadow)
     for flip in (False, True):
         for k_, (strip_, want_) in {"strip": (True, 16 + 2 * so),
                                     "path": (False, 16 - 2 * off["grass"])}.items():
@@ -1744,6 +1744,10 @@ def terrain_selftest(d):
         assert g.sum() > 0.25 * gpx.sum(), "mix pattern should clump"
     assert recolour_lut({"turf": {"shift": 1}})[INDEX_OF[("turf", 3)]] == \
         INDEX_OF[("turf", 4)], "a recolour shift moves the ramp's own steps"
+    assert recolour_lut({"turf": "meadow"})[INDEX_OF[("turf", 6)]] == \
+        INDEX_OF[("meadow", 6)], "a ramp to ramp recolour keeps the step"
+    for zt in rules["zones"]["types"].values():  # zones shift the ramp grass is drawn on
+        assert RAMP_OF[glift[INDEX_OF[("turf", 3)]]] == zt["ramp"], (zt, "grass recolour")
     assert not (zm["shade"] & zm["sunlit"]).any()
     cells = gpx.reshape(10, 16, 20, 16).mean(axis=(1, 3))
     assert ((cells > 0.05) & (cells < 0.95)).sum() >= 8, "zone edges cut through cells"
@@ -1763,8 +1767,9 @@ def terrain_selftest(d):
     assert img[17, 24] == TOKEN_INDEX["S4"] and img[18, 24] == INDEX_OF[("dirt", 2)], \
         "the lip goes one step down under the grass edge"
     assert img[4, 4] == glift[INDEX_OF[("turf", 3)]] and not warns, warns
+    zramp = rules["zones"]["types"]["shade"]["ramp"]  # the ramp the grass is drawn on
     zr = dict(rules, zones=dict(rules["zones"], types={"shade": {"below": 0.9, "ramp":
-                                "turf", "shift": -1}}))
+                                zramp, "shift": -1}}))
     img2, _ = dualgrid(rows2, {"earth": {"full": ecell}, "grass": gcells}, zr,
                        ["earth", "grass", "shade"], {"grass": shade}, "m")
     zy, zx = np.argwhere(zone_masks(rows2, zr, "m")["shade"][:8])[0]

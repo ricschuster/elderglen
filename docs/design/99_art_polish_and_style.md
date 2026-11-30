@@ -652,6 +652,37 @@ Built so far for version 8:
 
   **Dock moved (2026-11-30).** Since the pond fix the bank outline and a pixel of water sat between the path's end and the deck, so the dock moved 4 px left (top left x 220, y 144): the deck covers the outline and the path runs onto it, the posts stay in the water; map letters unchanged. Review: `art-source/build/review/dock-fix-4x.png`.
 
+  **Grass ramp (2026-11-30).** The leftover of the grass leftovers: open grass stayed 8 to
+  9 degrees cooler than version 7's, because turf's U4 is a bluer green and turf has no
+  step between U4 and U5. The owner approved a warmer grass ramp, appended (no existing
+  entry changed): `meadow`, letter `I` (the last free upper case letter), entries 159 to
+  166, eight steps, each about a turf step one up and 6 to 10 degrees warmer. I0 `#084227`
+  (H 152, S 88, V 26); I1 `#106323` (134, 84, 39), the bank contact; I2 `#208a19` (116,
+  82, 54), the shade; I3 `#4fa81e` (99, 82, 66), the base; I4 `#7cc72c` (89, 78, 78), the
+  sunlit patches; I5 `#aae04c` (82, 66, 88) and I6 `#d1f274` (76, 52, 95), the blade
+  lights; I7 `#e9fa96` (70, 40, 98), headroom for sunlit on a light. Rule 1: hue bends
+  from 152 to 70 toward yellow in the light; rule 2: saturation 78 or more up to I4.
+  Rules in `terrain/dualgrid-rules.json`: `recolour.grass` is now `{"turf": "meadow"}`,
+  step for step (the swatch's U2 to U6 land on I2 to I6, base I3; the leftovers fix's
+  shift form stays in px); both zones shift `meadow` (shade I2, sunlit I4); the bank
+  `contact` shifts `meadow` two steps down (turf kept beside it); `lip.step_down` gains
+  `meadow` one step down, so cast shadows step the grass down too. No source PNG changed;
+  `palette/materials.txt` gets a `turf,meadow` group. Measured as before (green pixels,
+  1x, x 160 to 320, y 0 to 120, tree left out): version 7 H 101, S 78, V 67; version 8
+  before H 109, S 83, V 64; after H 101, S 81, V 66. The bank contact line, the path and
+  field earth lips, the shade clumps and the tall grass still read; the tree crown, darker
+  and cooler, now stands off the ground more clearly. Object renders (`px render --bg
+  grass`) use the old `grass` ramp and were not changed. House, pond, fence, crops and
+  props untouched. The game painter does not read the palette or the rules table yet
+  (nothing in `src/` reads them); when it does, it must load the palette with entries 159
+  to 166, recolour grass pieces turf to meadow step for step and shift zones, bank contact
+  and cast shadows on `meadow`. Review: `art-source/build/review/grass-ramp-4x.png`
+  (version 7, before and after on two crops at 4x with the numbers, the whole scene before
+  and after at 2x, turf and meadow swatches; git ignored). Still weak: the tall grass
+  (old `grass` ramp, hue 88 to 158) now reads cooler and darker than the ground; the I4
+  sunlit patches and I5 blade tips lean lime at 4x; 11 more PNGs warn "older palette"
+  until `px repalette`.
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and

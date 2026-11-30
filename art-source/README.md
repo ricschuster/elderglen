@@ -36,7 +36,8 @@ match, the new ones are black padding; `px repalette <png>` refreshes it, indice
 
 `palette/materials.txt` lists material groups for the outline check, one per line
 (`leaf,emerald`; the building parts; a person, `skin,hair,cloth,linen`; the props' parts;
-the crops, `leaf,root`, `soil,crop`, `soil,leaf`, `wet,crop` and `wet,leaf`).
+the crops, `leaf,root`, `soil,crop`, `soil,leaf`, `wet,crop` and `wet,leaf`; the grass
+ground, `turf,meadow`).
 Ramps in a group are one material, so a seam between them is not an edge. A ramp may sit
 in more than one group: two ramps are one material when some group holds both (stone is
 one with leaf for moss on a rock and one with siding for a barrel's hoops; the cottage's
@@ -162,8 +163,10 @@ through `txt` and `png`.
 ## Terrain
 
 Ground autotiles (note 116, dual grid and piece names from note 115) live in `terrain/`.
-Ground ramps: `turf` (grass ground, swatch on U2 to U5, drawn one step up by the rules'
-`recolour.grass` shift, so base U4; zones and shadows by step shifts), `dirt` 2 plus `earth` (field earth grain), `dirt` 3 plus `grain` (path), `soil`
+Ground ramps: `turf` (grass ground sources, swatch on U2 to U5) and `meadow` (letter `I`,
+entries 159 to 166, appended in the grass ramp fix: the rules' `recolour.grass` draws the
+grass pieces turf to meadow step for step, U2 to U6 as I2 to I6, base I3; zones, the bank
+contact and shadows shift meadow steps), `dirt` 2 plus `earth` (field earth grain), `dirt` 3 plus `grain` (path), `soil`
 (tilled), `wet` (watered, the soil pieces recoloured step for step) and `water` (the
 pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
 
@@ -197,7 +200,8 @@ pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
   first sends what is drawn under each grass piece's shade cell one step down (the lip,
   rules `lip.step_down`). The zone types (`shade`, `sunlit`, rules `zones`) are pixels
   picked by noise seeded by `--map-id` (default the map file name), with an ordered
-  dither at the edge, drawn as a turf recolour (no sheet).
+  dither at the edge, drawn as a step shift on the `meadow` ramp the grass is recoloured to
+  (no sheet).
   `terrain/preview-map.txt` is the test field.
 - **Spring pieces (note 116 step 4).** Sources per ground: `<ground>-spring-swatch.png`,
   `<ground>-spring-mask.png` (plus name file) and `<ground>-spring-stamps.list` (lit blade
@@ -238,9 +242,9 @@ pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
   joins the `across` pair drawn when another type's diagonal join crosses the spot;
   `guard`: corners that stay round beside a straight edge of 2), `variants` (suffixes and
   the hash, spelled out), `base`, `order`, `letters` (map letter to ground types; `~` is water, `w` is
-  tilled and wet), `recolour` (`wet`: soil to wet, step for step), `lip` (the one step
+  tilled and wet), `recolour` (`wet`: soil to wet, `grass`: turf to meadow, step for step), `lip` (the one step
   down per ramp, with a per token `map`; field earth goes to S4 and path to Y0) and
-  `zones` (noise octaves, the dither band, the shade and sunlit quantiles and their turf
+  `zones` (noise octaves, the dither band, the shade and sunlit quantiles and their meadow
   shifts), and `diagonal.strip` (strip cells: suffix and offset per ground).
   `variants.checker_from` (4): with that many versions, spots side by side pick
   from alternate halves so neighbours never match. `diagonal.offset` sets the diagonal

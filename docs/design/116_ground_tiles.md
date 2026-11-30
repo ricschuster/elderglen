@@ -74,7 +74,8 @@ map layout; the twelve map tile ids stay (ADR 0014).
   the swatch uses U2 to U5 so zones and shadows have a step either side), `earth` (Y, two
   near tones for the field earth grain), `wet` (V, the soil hue darker, step for step, the
   wet recolour), and `track` (J, three tones between dirt 2 and 3, the path, swatch round 2,
-  indices 109 to 111). The older `grass` ramp stays for the objects that use it.
+  indices 109 to 111). The older `grass` ramp stays for the objects that use it. The grass
+  pieces are drawn recoloured to `meadow` (I, indices 159 to 166, grass ramp 2026-11-30).
 
 ## How the pieces are made (ADR 0018 passes)
 
@@ -249,7 +250,7 @@ rule.
   notches from the finest octave, and never repeats.
 - **Bands,** by steps in and out from the outline: a bank of rounded earth lumps 3 to 5 px
   wide outside it (Voronoi cells, dirt 1 to 4 lit top left, dirt 1 face over the water, a
-  turf two steps down contact line beyond), none on path cells so a path meets the water;
+  grass two steps down contact line beyond, on `meadow` since the grass ramp), none on path cells so a path meets the water;
   inside, the ink rim (X0 on top and left edges, X1 elsewhere, X1 one more row under a top
   edge), then the shallows (below; they replaced a shelf of lit blue pebbles with a dotted
   X7 foam line). Band widths breathe by noise.
@@ -299,6 +300,18 @@ Sunlit `above` 0.9 to 0.75 (a quarter of the grass one step up, U5). A new
 0.35, cut at the share's quantile) picks the pixels a `mix` keeps, so the half step shade
 is ragged clumps, not a checkerboard. After: H 110, S 83, V 63. The game painter, when it
 learns ground and zones, applies the recolour shift and the mix pattern the same way.
+
+### Grass ramp (2026-11-30)
+
+The lift left open grass 9 degrees cooler than version 7's (U4 is a bluer green, and turf
+has no step between U4 and U5). A new ramp `meadow` (letter I, entries 159 to 166) was
+appended: eight steps, each about a turf step one up and warmer, base I3 at hue 99, value
+66. The grass pieces stay on turf and are recoloured `{"turf": "meadow"}` step for step
+(U2 to U6 drawn as I2 to I6); the zones (shade I2, sunlit I4), the bank contact (two steps
+down) and the lip and cast shadow table (one step down) now act on `meadow`. After: H 101,
+S 81, V 66 (version 7 H 101, S 78, V 67). The game painter, when it learns ground and
+zones, recolours grass to meadow and shifts on meadow the same way. Details and hex values
+in note 99, "Grass ramp (2026-11-30)".
 
 ## Order of work
 

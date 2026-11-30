@@ -130,6 +130,9 @@
         "face": "D1",
         "none_on": ["p"],
         "contact": {
+          "meadow": {
+            "shift": -2
+          },
           "turf": {
             "shift": -2
           }
@@ -218,20 +221,21 @@
     "w": ["tilled", "wet"]
   },
   "recolour": {
-    "about": "Per ground type, ramp to ramp step for step, applied when drawing that type: the wet bed is the tilled pieces recoloured (note 115 decision 6). A value {\"shift\": n} moves that ramp's own steps instead: the grass pieces are lifted one turf step (swatch U2 to U5 drawn as U3 to U6, base U4; grass leftovers, 2026-11-30), so open grass reads warm and light like version 7's while the sources keep their steps.",
+    "about": "Per ground type, ramp to ramp step for step, applied when drawing that type: the wet bed is the tilled pieces recoloured (note 115 decision 6). A value {\"shift\": n} moves that ramp's own steps instead. The grass pieces are drawn on turf and recoloured to meadow step for step (grass ramp, 2026-11-30): the swatch's U2 to U6 land on I2 to I6, base I3 (hue 99, value 66), so open grass reads warm like version 7's; the sources keep their turf steps. Before it, the grass leftovers fix lifted them one turf step ({\"turf\": {\"shift\": 1}}, base U4), but U4 was a bluer green with no step between it and U5.",
     "wet": {
       "soil": "wet"
     },
     "grass": {
-      "turf": {
-        "shift": 1
-      }
+      "turf": "meadow"
     }
   },
   "lip": {
     "about": "A ground type with a shade sheet (grass: terrain-grass-shade-spring, note 116) first sends what is already drawn under its shade pixels one step down, then is drawn on top (rule 5's lip; later rule 6's cast shadows use the same table). step_down per ramp: shift moves along the ramp (clamped); to sends every step to one token, for the near tone ramps that have no darker step of their own; map overrides single tokens. The lip should read as one soft tone under the fringe on every ground (shape pass, 2026-11-29): field earth's bulk D2 and its Y grain go to S4 (about 6 value down, a touch less saturated) instead of D1 (18 down and redder, a hard line), and the path's track tones to Y0 (10 down) instead of D2 (nearly its own tone).",
     "step_down": {
       "turf": {
+        "shift": -1
+      },
+      "meadow": {
         "shift": -1
       },
       "dirt": {
@@ -258,7 +262,7 @@
     }
   },
   "zones": {
-    "about": "Grass tone zones (note 116), per pixel. Smooth value noise at each pixel centre in tile units ((px + 0.5) / 16), seeded by the map id (string hash as in variants): per octave [size in tiles, weight] a lattice of hashed values (the variants hash, salt + 977 * octave) smoothstep blended, then summed; the small octaves notch the edges so patches read organic, not tile shaped. Over the pixels of the map's own cells with the `on` type, pixels under the `below` quantile are shade and over the `above` quantile sunlit. Near the threshold, over `dither` of the quantile range centred on it, a 4 by 4 ordered dither (Bayer, by map pixel) blends the zone in: the soft edge. A zone is a recolour of what is beneath, its ramp moved by shift (only that ramp changes, so zones show on grass alone). An optional `mix` keeps only that share of the zone pixels, a part step: the shade went from a quarter of the grass at a full step (dark blotches in version 8) to 0.14 at mix 0.5. Which pixels: with `mix_pattern`, value noise at its own octaves (sizes in tiles, seeded by map id + ':mix', normalised by the weights) plus jitter times (hash - 0.5) per pixel (the variants hash at world pixel x, y, salt = string hash of map id + ':mix' + 13), kept under its `mix` quantile over the `on` pixels, so the kept pixels clump in ragged groups (grass leftovers, 2026-11-30: the 2 by 2 checker read as a screen tone at 4x); without it the Bayer dither (0.5 a checkerboard). Sunlit `above` 0.9 to 0.75 in the same fix, so the lit patches (one step up, U5 over the U4 base) carry the variation as in version 7.",
+    "about": "Grass tone zones (note 116), per pixel. Smooth value noise at each pixel centre in tile units ((px + 0.5) / 16), seeded by the map id (string hash as in variants): per octave [size in tiles, weight] a lattice of hashed values (the variants hash, salt + 977 * octave) smoothstep blended, then summed; the small octaves notch the edges so patches read organic, not tile shaped. Over the pixels of the map's own cells with the `on` type, pixels under the `below` quantile are shade and over the `above` quantile sunlit. Near the threshold, over `dither` of the quantile range centred on it, a 4 by 4 ordered dither (Bayer, by map pixel) blends the zone in: the soft edge. A zone is a recolour of what is beneath, its ramp moved by shift (only that ramp changes, so zones show on grass alone). An optional `mix` keeps only that share of the zone pixels, a part step: the shade went from a quarter of the grass at a full step (dark blotches in version 8) to 0.14 at mix 0.5. Which pixels: with `mix_pattern`, value noise at its own octaves (sizes in tiles, seeded by map id + ':mix', normalised by the weights) plus jitter times (hash - 0.5) per pixel (the variants hash at world pixel x, y, salt = string hash of map id + ':mix' + 13), kept under its `mix` quantile over the `on` pixels, so the kept pixels clump in ragged groups (grass leftovers, 2026-11-30: the 2 by 2 checker read as a screen tone at 4x); without it the Bayer dither (0.5 a checkerboard). Sunlit `above` 0.9 to 0.75 in the same fix, so the lit patches (one step up) carry the variation as in version 7. Since the grass ramp (2026-11-30) the zones shift the meadow ramp, which the grass is recoloured to: shade I2 and sunlit I4 over the I3 base.",
     "on": "grass",
     "octaves": [
       [8, 1.0],
@@ -278,12 +282,12 @@
       "shade": {
         "below": 0.14,
         "mix": 0.5,
-        "ramp": "turf",
+        "ramp": "meadow",
         "shift": -1
       },
       "sunlit": {
         "above": 0.75,
-        "ramp": "turf",
+        "ramp": "meadow",
         "shift": 1
       }
     }

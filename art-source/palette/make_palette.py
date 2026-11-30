@@ -121,6 +121,18 @@ RAMPS = [
     # darkest pebble (rarely used), O1 dark pebbles, O2 the bottom far from shore, O3 the
     # bottom near shore, O4 a pale pebble or sand at the edge. Letter O (shoal; free).
     ("shoal", "O", [222, 214, 206, 200, 194], [46, 36, 28, 22, 18], [36, 50, 62, 73, 84]),
+    # MEADOW (grass ramp, 2026-11-30): the grass ground's warmer ramp. The grass pieces are
+    # drawn on TURF and recoloured to MEADOW step for step (rules `recolour.grass`), so the
+    # swatch's U2 to U6 land on I2 to I6, base I3. TURF's U4 was a bluer green (hue 108) with
+    # no step between it and U5 (96, value 77), so open grass read cooler than version 7's
+    # (mean hue 110 against 101). Each step is about a TURF step one up, 6 to 10 degrees
+    # warmer: I3 the base at hue 99, value 66; I2 the shade (one down), I1 the bank contact
+    # (two down from the base), I4 the sunlit patches (one up), I5 and I6 the blade lights.
+    # Rule 1: hue bends from 152 in the shade to 70 in the light; rule 2: saturation 78 or
+    # more from the darkest step to I4, only the blade lights and the top drop. Letter I:
+    # the last free upper case letter (land ramps are upper case).
+    ("meadow", "I", [152, 134, 116, 99, 89, 82, 76, 70], [88, 84, 82, 82, 78, 66, 52, 40],
+     [26, 39, 54, 66, 78, 88, 95, 98]),
 ]
 
 # Entry 0 is a placeholder for transparency, so palette indices match the indexed PNGs
