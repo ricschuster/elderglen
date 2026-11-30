@@ -187,6 +187,15 @@ for cx in range(1, 7):
             shadow(x0 + 9, y0 + 21, 3 + st, 1.3, 1)
         stand(crops[st], x0, y0)
 
+# Reeds on the pond's bank (near version 7's (13, 7) and (18, 7), plus one on the left
+# shore): each clump's base sits on the first water row under its centre column, found from
+# the water's free outline (px field_mask, the same as the ground painter draws).
+POND = px.field_mask(MAP, "water", RULES["field"]["water"], RULES["letters"], "target-v8")
+for rx, ty in [(14 * T + 2, 7), (18 * T + 6, 7), (12 * T + 1, 9)]:
+    col = POND[ty * T:, rx + 7]
+    wy = ty * T + int(np.argmax(col))
+    stand("reeds", rx, wy - 20)  # the tuft's bottom row one pixel into the water
+
 # Flat: twigs (centre on the tile centre) and the dock (top left on cell (14, 9)).
 twig = load("twig")
 for wx, wy in [(15, 2), (8, 7), (17, 6)]:  # (14, 2) in v7; one tile right, off the fence post tops
