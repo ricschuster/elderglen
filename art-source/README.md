@@ -14,6 +14,12 @@ into an object; `render --bg` and `compare` add a flat background. Scripts in
 reference images (ADR 0002). Entry 0 is a placeholder for transparency, so palette
 indices line up with the PNGs. Step 0 of each ramp is its darkest tone and the outline.
 
+**Palette variants** (note 117, ADR 0019): a region's palette is the same entries at the
+same indices with the land ramps recoloured, listed in `VARIANTS` in `make_palette.py` and
+written to `palette/elderglen-<variant>.gpl` (built: `home`, the home valley). Draw on the
+shared palette as always; `python3 tools/px.py render <png> --palette home` shows a picture
+in a variant. Variants are drafts and not in the lock; the core ramps are never overridden.
+
 **Core ramps** (note 99: the shared core, the same in every ring, for people, cloth and
 accents) have lower case letters; land ramps are upper case. Built so far (style target v8;
 first user `objects/villager.png` and `villager-side.png`):
@@ -59,6 +65,8 @@ and `barrel` (siding wood, stone iron, a dirt gold hasp), `stump` and `twig` (ba
 `tall-grass` (meadow, recoloured from grass), `reeds` (meadow stems, recoloured from grass, bark cattail heads), `pot-rose` and `pot-gold` (roof terracotta, leaf, cloth or dirt
 flowers), `mushrooms` (roof caps, linen stems) and `dock` (siding, two tiles wide).
 Seeded once by `objects/legacy/props-seed.py`; note 99 gives each one's size and anchor.
+Version 9 (note 117) adds `standing-stone` (16 by 32, stone with leaf lichen and moss, a cup
+and ring mark; anchor bottom centre (8, 31); drawn through px, structure pass only).
 
 ## Opening in LibreSprite or Aseprite
 

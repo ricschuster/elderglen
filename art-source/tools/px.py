@@ -103,8 +103,23 @@ def write_indexed(idx, path):
     img.save(path, transparency=0, optimize=False)
 
 
-def to_rgba(idx):
-    pal = np.array([(*c, 255) for c in PAL], np.uint8)
+def variant_palette(name):
+    """Colours of palette variant `name` (palette/elderglen-<name>.gpl, note 117): the same
+    entries at the same indices as the shared palette, the land ramps recoloured."""
+    path = os.path.join(os.path.dirname(GPL), f"elderglen-{name}.gpl")
+    cols = []
+    with open(path) as f:
+        for line in f:
+            m = re.match(r"\s*(\d+)\s+(\d+)\s+(\d+)\s+(.*)$", line)
+            if m:
+                cols.append(tuple(int(m.group(i)) for i in (1, 2, 3)))
+    if len(cols) != len(PAL):
+        raise SystemExit(f"{path}: {len(cols)} entries, the palette has {len(PAL)}; rerun make_palette.py")
+    return cols
+
+
+def to_rgba(idx, pal=None):
+    pal = np.array([(*c, 255) for c in (pal or PAL)], np.uint8)
     out = pal[idx]
     out[idx == 0] = 0
     return out
@@ -440,10 +455,12 @@ def background(spec, w, h):
     return np.full((h, w, 4), (*PAL[i], 255), np.uint8)
 
 
-def composite(idx, bg):
-    rgba = to_rgba(idx)
+def composite(idx, bg, pal=None):
+    rgba = to_rgba(idx, pal)
     if bg:
         base = background(bg, idx.shape[1], idx.shape[0])
+        if pal:
+            base[:, :, :3] = pal[INDEX_OF[(bg.partition(":")[0], int(bg.partition(":")[2] or 3))]]
         base[idx > 0] = rgba[idx > 0]
         return base
     return rgba
@@ -457,7 +474,8 @@ def zoom(arr, z):
 def cmd_render(a):
     idx = read_indexed(a.png)
     out = a.out or os.path.splitext(a.png)[0] + f"-{a.zoom}x.png"
-    zoom(composite(idx, a.bg), a.zoom).save(out)
+    pal = variant_palette(a.palette) if a.palette else None
+    zoom(composite(idx, a.bg, pal), a.zoom).save(out)
     print(f"wrote {out}")
 
 
@@ -1822,6 +1840,7 @@ def main():
     s.add_argument("--zoom", type=int, default=4)
     s.add_argument("--bg", help="ramp[:step], e.g. grass or grass:2 (default step 3)")
     s.add_argument("--out")
+    s.add_argument("--palette", help="a palette variant, e.g. home (palette/elderglen-home.gpl)")
     s.set_defaults(f=cmd_render)
     s = sub.add_parser("compare", help="side by side with a reference, plus stats")
     s.add_argument("png")
