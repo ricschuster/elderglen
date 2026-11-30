@@ -7,10 +7,15 @@
 # passes are reproducible: shingle courses of rounded tongues with a staggered rhythm, lit
 # and shaded hip faces, a warm fieldstone chimney with a cap, deck boards with seams and a
 # lantern glow, steps with lit treads and shaded risers, ivy in leaf clusters, a bigger
-# lantern, and a last pass that sets any edge pixel off step 0 or 1 to step 0. Run:
-#   python3 objects/legacy/house-seed.py objects/house.png
-# The hand pass edits the PNG through `px txt` and `px png` (or Aseprite); from then on the
-# PNG is the source and is not rewritten from here.
+# lantern, and a last pass that sets any edge pixel off step 0 or 1 to step 0. The hand
+# pass's systematic fixes (2026-11-30, the sections marked "Hand pass") were made here too:
+# lifted roof tones, hip courses along the rake, a fieldstone map for the chimney, glass
+# gradients and glints, a window sill, a redrawn door, a lantern bracket, thinned ivy.
+#
+# FROZEN (2026-11-30): objects/house.png is now the source and carries hand edits made
+# with `px txt` / `px png` after this script's last run. DO NOT rerun this script over
+# objects/house.png; it would erase them. To try a change here, write to another path:
+#   python3 objects/legacy/house-seed.py /tmp/house-test.png
 import os
 import sys
 
@@ -103,12 +108,12 @@ for y in range(RIDGE, EAVE_TOP):
 # from the eave, each course staggered 4 px, the top row in the shade of the course above,
 # the down slope tip lit 2 px deep, wine joints. A tile now and then sits a step darker or
 # lighter (hash) so the rhythm is not a stripe pattern.
-TONGUE = [
-    ["F1", "F1", "F1", "F1", "F1", "F1", "F1", "F0"],
-    ["F3", "F3", "F2", "F3", "F3", "F2", "F2", "F0"],
-    ["F3", "F4", "F3", "F3", "F3", "F2", "F2", "F0"],
-    ["F4", "F5", "F5", "F5", "F4", "F4", "F3", "F0"],
-    ["F1", "F4", "F6", "F5", "F5", "F4", "F1", "F1"],
+TONGUE = [  # hand pass: lifted a step toward version 7's terracotta, a lit band, softer tip
+    ["F2", "F2", "F2", "F2", "F2", "F2", "F2", "F0"],
+    ["F4", "F5", "F5", "F4", "F4", "F4", "F3", "F0"],
+    ["F5", "F5", "F5", "F5", "F5", "F4", "F3", "F0"],
+    ["F5", "F6", "F6", "F6", "F5", "F5", "F4", "F0"],
+    ["F1", "F5", "F6", "F5", "F5", "F4", "F2", "F1"],
 ]
 front = roof.copy()
 hipL = np.zeros((H, W), bool)
@@ -137,9 +142,27 @@ def course_fill(mask, stagger, light):
 
 
 course_fill(front, 0, 0)
-course_fill(hipL, 2, 2)  # the lit hip (light from the top left)
-course_fill(hipR, 6, -1)  # the shaded hip
-shift(hipR & (img != c("F0")), -1)
+
+
+def hip_fill(mask, side):
+    """Hand pass: the hips get their own courses, running parallel to their own eave (the
+    45 degree rake), 4 px bands foreshortened, the tip on the down slope side lit, the up
+    slope pixel in the next course's shade, joints every 5 px staggered per band."""
+    lit = ["F6", "F6", "F5", "F4"] if side < 0 else ["F5", "F4", "F4", "F3"]
+    joint = "F4" if side < 0 else "F2"
+    for y, x in zip(*np.nonzero(mask)):
+        u = (x - left_edge(y)) if side < 0 else (right_edge(y) - x)
+        band, p = divmod(u - 3, 4)
+        if u < 3:
+            continue
+        t = lit[p]
+        if (y + band * 3) % 5 == 0 and p > 0:
+            t = joint
+        put(x, y, t)
+
+
+hip_fill(hipL, -1)  # the lit hip (light from the top left)
+hip_fill(hipR, 1)  # the shaded hip
 # The top course sits under the ridge cap's shade.
 shift(roof & (yy <= RIDGE + 1), -1)
 # Edge boards up both ends (the hips' side eaves, seen edge on): lit left, shaded right.
@@ -189,31 +212,58 @@ CX0, CX1, CY1 = 76, 87, 21
 for y in range(4, CY1 + 1):
     for x in range(CX0, CX1 + 1):
         put(x, y, "K0" if x in (CX0, CX1) or y == CY1 else "D0")
-row, y = 0, 5
-while y + 1 < CY1:
-    x = CX0 + 1 - (row % 2) * 2
-    bi = 0
-    while x < CX1:
-        wdt = 3 + int(h01(row, bi, 7) * 3)
-        warm = h01(row, bi, 9) > 0.55
-        for bx in range(max(x, CX0 + 1), min(x + wdt - 1, CX1)):
-            for by in (0, 1):
-                shade = bx >= CX1 - 3
-                if by == 0 and bx == max(x, CX0 + 1):
-                    t = "D4" if not shade else "K3"
-                elif warm:
-                    t = ("D4" if by == 0 else "K4") if not shade else ("K3" if by == 0 else "K2")
-                else:
-                    t = ("K4" if by == 0 else "K3") if not shade else ("K2" if by == 0 else "K1")
-                put(bx, y + by, t)
-        x += wdt
-        bi += 1
-    row += 1
-    y += 3
-for y in range(4, CY1):  # mortar on the shade side one step darker
-    for x in range(CX1 - 3, CX1):
-        if img[y, x] == c("D0"):
+# Hand pass: fieldstone instead of courses. A hand drawn map of stones (one letter a stone,
+# '.' mortar) of varied size and height with rounded outlines; each stone lit on its top,
+# shaded on its foot and right side, the right three columns a step darker, a sand glint
+# on the warm ones, grey mortar (stone 1) in uneven gaps.
+STONE_MAP = [
+    ".aaaa.bbb.",
+    "aaaaa.bbbb",
+    "aaaa.bbbbb",
+    ".aa.c.bbb.",
+    "...ccc...d",
+    "ee.ccc.ddd",
+    "eee.cc.ddd",
+    "eeee..f.dd",
+    "eee..ffff.",
+    ".e.g.ffff.",
+    "..ggg.ff.h",
+    ".gggg...hh",
+    ".ggg.ii.hh",
+    "j...iiii..",
+    "jjj.iiii.k",
+    "jjjj.ii.kk",
+    ".jj.ll..kk",
+]
+glinted = set()
+for ry, line in enumerate(STONE_MAP):
+    assert len(line) == CX1 - CX0 - 1
+    for rx, ch in enumerate(line):
+        x, y = CX0 + 1 + rx, 4 + ry
+        if ch == ".":
             put(x, y, "K1")
+            continue
+
+        def same(dx, dy):
+            yy_, xx_ = ry + dy, rx + dx
+            return 0 <= yy_ < len(STONE_MAP) and 0 <= xx_ < len(line) and STONE_MAP[yy_][xx_] == ch
+
+        si = ord(ch) - 97
+        if not same(0, -1):
+            s_ = 4
+        elif not same(0, 1) or not same(1, 0):
+            s_ = 2
+        else:
+            s_ = 3
+        if h01(si, 4) < 0.3:
+            s_ = max(1, s_ - 1)
+        if x >= CX1 - 3:
+            s_ = max(1, s_ - 1)
+        t = f"K{s_}"
+        if h01(si, 9) > 0.5 and not same(0, -1) and x < CX1 - 3 and ch not in glinted:
+            t = "D4"
+            glinted.add(ch)
+        put(x, y, t)
 # Cap: rows 0 to 3, one wider each side, lit top with a dark flue, front face, a shade line.
 for x in range(CX0 - 1, CX1 + 2):
     put(x, 0, "K0")
@@ -254,6 +304,27 @@ stamp("shutter", 14, 34)
 stamp("window", 20, 34)
 stamp("shutter", 43, 34)
 stamp("window", 86, 34)
+# Hand pass: glass with a sky gradient (light at the top under the head's shade row, darker
+# low), two diagonal glints rising to the right in every pane; a lit sill on the left
+# window and its shade on the siding below.
+PANE_TOP = ["Q0Q0Q0Q0Q0Q0Q0", "Q2Q2Q2Q3Q2Q2Q1", "Q2Q2Q3Q2Q1Q3Q1", "Q1Q3Q1Q1Q3Q1Q1",
+            "Q1Q1Q1Q1Q1Q1Q0"]
+PANE_LOW = ["Q0Q0Q0Q0Q0Q0Q0", "Q2Q2Q1Q3Q1Q1Q1", "Q1Q1Q3Q1Q1Q1Q0", "Q0Q1Q1Q1Q0Q0Q0"]
+for wx in (20, 86):
+    for px0, mirror in ((wx + 6, False), (wx + 14, True)):
+        for rows, py0 in ((PANE_TOP, 38), (PANE_LOW, 44)):
+            for dy, row in enumerate(rows):
+                for dx in range(7):
+                    sx = 6 - dx if mirror and dy > 0 else dx
+                    x, y = px0 + dx, py0 + dy
+                    if img[y, x] and px.RAMP_OF[img[y, x]] == "glass":
+                        img[y, x] = c(row[2 * sx:2 * sx + 2])
+hline(23, 41, 49, "F6")
+hline(22, 42, 50, "F4")
+put(22, 49, "T0")
+put(42, 49, "T0")
+shift(wall & (yy == 52) & (xx >= 21) & (xx <= 43), -2)
+shift(wall & (yy == 53) & (xx >= 22) & (xx <= 42), -1)
 
 # Door 16 by 24 (the door stamp without its middle rail) in a trim frame.
 door = px.read_indexed(os.path.join(A, "stamps", "door.png"))
@@ -268,6 +339,58 @@ for y in range(WY0, WY1 + 1):
     put(DX + 16, y, "F3")
     put(DX + 17, y, "T0")
 hline(DX - 2, DX + 17, WY0, "T0")
+# Hand pass: the door redrawn with depth. Stiles and rails (lit left and top edges, shaded
+# right and bottom), a glazed upper light and two sunk lower panels (shaded where the
+# frame overhangs them at the top and left, lit at the bottom and right), the lintel's and
+# left jamb's shade across the door's top and left, a brass knob with a lit top.
+DOOR = [
+    "A2A2A2A2A2A2A2A2A2A2A2A2A2A1",
+    "A2A4A4A4A4A4A4A4A4A4A4A4A3A1",
+    "A2A3A1A1A1A1A1A1A1A1A1A1A3A1",
+    "A2A3A1GGGGGGGGGGGGGGGGA4A3A1",
+    "A2A3A1GGGGGGGGGGGGGGGGA4A3A1",
+    "A2A3A1GGGGGGGGGGGGGGGGA4A3A1",
+    "A2A3A1GGGGGGGGGGGGGGGGA4A3A1",
+    "A2A3A1GGGGGGGGGGGGGGGGA4A3A1",
+    "A2A3A1GGGGGGGGGGGGGGGGA4A3A1",
+    "A2A3A1GGGGGGGGGGGGGGGGA4A3A1",
+    "A2A3A4A4A4A4A4A4A4A4A4A4A3A1",
+    "A2A4A4A4A4A4A4A4A4A4A4A4A3A1",
+    "A2A3A3A3A3A3A3A3A3A3A3A3A3A1",
+    "A2A3A1A1A1A1A3A4A1A1A1A1A3A1",
+    "A2A3A1A2A2A3A3A4A1A2A2A3A3A1",
+    "A2A3A1A2A3A4A3A4A1A2A3A4A3A1",
+    "A2A3A1A2A3A4A3A4A1A2A3A4A3A1",
+    "A2A3A1A2A3A4A3A4A1A2A3A4A3A1",
+    "A2A3A1A2A3A4A3A4A1A2A3A4A3A1",
+    "A2A3A1A3A4A4A3A4A1A3A4A4A3A1",
+    "A2A3A4A4A4A4A3A4A4A4A4A4A3A1",
+    "A2A4A4A4A4A4A4A4A4A4A4A4A3A1",
+    "A2A3A3A3A3A3A3A3A3A3A3A3A3A1",
+]
+GLASS = ["Q0Q0Q0Q0Q0Q0Q0Q0", "Q2Q2Q2Q2Q3Q2Q2Q1", "Q2Q2Q2Q3Q2Q3Q1Q1", "Q2Q2Q3Q2Q3Q1Q1Q1",
+         "Q1Q3Q1Q3Q1Q1Q1Q1", "Q1Q1Q1Q1Q1Q1Q1Q0", "Q0Q1Q1Q1Q1Q1Q0Q0"]
+for dy, row in enumerate(DOOR):
+    toks = []
+    i = 0
+    while i < len(row):
+        if row[i] == "G":
+            toks.append(None)
+            i += 2
+        else:
+            toks.append(row[i:i + 2])
+            i += 2
+    gx = 0
+    for dx, t in enumerate(toks):
+        x, y = DX + 1 + dx, DY + 1 + dy
+        if t is None:
+            g = GLASS[dy - 3]
+            t = g[2 * gx:2 * gx + 2]
+            gx += 1
+        put(x, y, t)
+for (x, y, t) in [(DX + 13, 45, "H7"), (DX + 14, 45, "H5"), (DX + 13, 46, "H4"),
+                  (DX + 14, 46, "H1")]:
+    put(x, y, t)
 
 # Lantern (shape pass: bigger, left of the door, 7 by 11 on a bracket from the door frame),
 # a two step glow on the siding and a soft pool on the deck.
@@ -275,10 +398,17 @@ LX, LY = 51, 36  # top left of the lantern
 glow = wall & np.isin(img, [c(f"H{s}") for s in range(8)])
 shift(glow & (np.hypot(xx - (LX + 3), (yy - (LY + 5)) * 0.9) < 8.5), 1)
 shift(glow & (np.hypot(xx - (LX + 3), (yy - (LY + 5)) * 0.9) < 4.5), 1)
-for x in range(LX + 3, DX - 1):
+# Hand pass: the bracket is a wall plate on the door frame (lit face, rivet ends), an arm
+# with a lit top, a curl up at its tip and a diagonal brace under it.
+for x in range(LX + 3, DX - 2):
     put(x, LY - 1, "K0")
-put(DX - 3, LY - 2, "K0")
-put(LX + 3, LY, "K0")
+for x in range(LX + 4, DX - 3):
+    put(x, LY - 2, "K3")
+for (x, y, t) in [(DX - 3, LY - 3, "K0"), (DX - 3, LY - 2, "K4"), (DX - 3, LY - 1, "K3"),
+                  (DX - 3, LY, "K2"), (DX - 3, LY + 1, "K0"),
+                  (LX + 3, LY - 2, "K0"), (LX + 2, LY - 3, "K0"), (LX + 1, LY - 2, "K0"),
+                  (LX + 3, LY, "K0"), (DX - 5, LY, "K0"), (DX - 4, LY + 1, "K0")]:
+    put(x, y, t)
 LANTERN = [
     "....K0K0K0....",
     "..K0K3K2K1K0..",
@@ -380,7 +510,7 @@ for y in range(64, 69):
 # cluster, lit at the top, shaded below), gaps of siding between clusters.
 vine = [(7, 55), (7, 53), (8, 51), (8, 49), (7, 47), (7, 45), (8, 43), (9, 41), (9, 39),
         (8, 37), (8, 35), (9, 33), (10, 32), (12, 32), (14, 33), (16, 32), (18, 32), (20, 33),
-        (23, 32), (26, 33)]
+        (23, 32), (26, 33), (27, 34), (28, 36)]
 for (x0, y0), (x1, y1) in zip(vine, vine[1:]):
     n = max(abs(x1 - x0), abs(y1 - y0))
     for t in range(n + 1):
@@ -389,8 +519,12 @@ LEAF_A = ["L4L3..", "L3L3L2", "..L2L1"]
 LEAF_B = ["..L3L4", "L2L3L3", "L1L2.."]
 CLUSTER = [(-3, -3, 2, "A"), (1, -3, 1, "B"), (-4, 0, 0, "A"), (2, 0, 0, "B"), (-1, 2, -1, "A")]
 SMALL = [(-2, -3, 1, "B"), (1, -1, 0, "A"), (-3, 1, -1, "B")]
-spots = [(8, 53, CLUSTER), (7, 46, SMALL), (9, 41, CLUSTER), (9, 35, SMALL), (14, 33, CLUSTER),
-         (21, 32, SMALL), (26, 34, SMALL)]
+ONE_A = [(0, 0, 0, "A")]
+ONE_B = [(0, 0, 0, "B")]
+# Hand pass: thinned, one full cluster where the vine turns under the eave, small clusters
+# and single leaves below and along, siding showing between, a drooping tip at the end.
+spots = [(8, 53, SMALL), (6, 48, ONE_A), (9, 41, SMALL), (7, 37, ONE_A), (13, 33, CLUSTER),
+         (19, 31, ONE_B), (22, 33, ONE_A), (27, 35, ONE_B)]
 for cx, cy, leaves in spots:
     for ox, oy, d, kind in leaves:
         for dy, row in enumerate(LEAF_A if kind == "A" else LEAF_B):
@@ -411,5 +545,7 @@ for y, x in zip(*np.nonzero(edge)):
     if px.STEP_OF[i] > 1:
         img[y, x] = I[(px.RAMP_OF[i], 0)]
 
-px.write_indexed(img, sys.argv[1] if len(sys.argv) > 1 else os.path.join(A, "objects", "house.png"))
-print("wrote", sys.argv[1] if len(sys.argv) > 1 else "objects/house.png")
+if len(sys.argv) < 2 or os.path.abspath(sys.argv[1]) == os.path.join(A, "objects", "house.png"):
+    sys.exit("frozen: objects/house.png has hand edits; give another output path")
+px.write_indexed(img, sys.argv[1])
+print("wrote", sys.argv[1])

@@ -424,6 +424,35 @@ Built so far for version 8:
   regular 2 px courses read closer to brick than fieldstone; the ivy is still crowded at
   the corner; the lantern bracket is plain; windows and door are untouched.
 
+  **House hand pass (2026-11-30).** Same size and anchor. Systematic fixes went into
+  `objects/legacy/house-seed.py` (sections marked "Hand pass"), it was rerun once, then the
+  PNG was patched with `px txt` / `px png`. **From now on `objects/house.png` is the
+  source**: the seed is frozen (its header says so and it refuses to write over
+  `objects/house.png`; give it another path to experiment). Roof: the tongue lifted about
+  a step toward version 7's terracotta (body on shingle 4 and 5, a lit shingle 6 band, a
+  shingle 2 shade row instead of 1), the tip a 2 px lit band instead of a single bright
+  pixel, so tiles read as rounded tongues, not dots. Hips: their own courses, 4 px bands
+  running parallel to the 45 degree rake, lit on the down slope side, joints every 5 px
+  staggered per band; the left hip lit, the right a step or two darker. Chimney: a hand
+  drawn stone map (one letter a stone) of varied, rounded fieldstones, lit tops, shaded
+  feet and right sides, grey mortar (stone 1) in uneven gaps, a sand glint on some stones;
+  no courses. Ivy: one full cluster where the vine turns under the eave, small clusters and
+  single leaves below and along, a drooping tip; the siding shows between. Lantern: a wall
+  plate on the door frame, an arm with a lit top, a curl at its tip and a diagonal brace.
+  Windows: a sky gradient in the glass (the head's shade row, lighter above, darker low),
+  two diagonal glints per pane (mirrored on the right pane), a lit sill on the left window
+  with a two step shade on the siding under it. Door: redrawn with stiles and rails, a
+  glazed upper light, two sunk lower panels (shaded top and left, lit bottom and right),
+  the lintel's and jamb's shade across its top and left, a brass knob on the siding ramp
+  (the material group). Cleanup: one trim pixel inside the ivy fixed by hand; `px lint`
+  shows 0 outline violations. No palette entry or material group added. Review:
+  `art-source/build/review/house-fix-4x.png` (version 7, structure, shape, hand pass; git
+  ignored). Still weak: tongues still read a little blocky (full height joints, rounding
+  only at the bottom corners); the right hip's diagonal texture is busy at 4x; the chimney
+  is dimmer and greyer than the cottage's warmth and could use a warmer cap; ivy leaves sit
+  dark against the eave shade; deck and steps were not touched in this pass. These are
+  follow-ups for a later hand pass (owner or artist, Aseprite).
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and
