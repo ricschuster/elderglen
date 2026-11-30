@@ -238,12 +238,17 @@ def boundary_violations(idx, groups=()):
     h, w = idx.shape
     pad = np.zeros((h + 2, w + 2), np.int32)
     pad[1:-1, 1:-1] = idx
+    # Two ramps are one material when some group holds both. A ramp may sit in more than
+    # one group (stone with leaf for moss on a rock, stone with siding for a barrel's hoops)
+    # without joining those groups to each other.
     names = [r[0] for r in RAMPS]
-    alias = {n: n for n in names}
+    same = np.eye(len(names) + 1, dtype=bool)
     for g in groups:
-        for n in g:
-            alias[n] = g[0]
-    ramp_id = np.array([-1] + [names.index(alias[RAMP_OF[i]]) for i in range(1, len(PAL))])
+        ids = [names.index(n) for n in g]
+        for a in ids:
+            for b in ids:
+                same[a, b] = True
+    ramp_id = np.array([-1] + [names.index(RAMP_OF[i]) for i in range(1, len(PAL))])
     rid = ramp_id[pad]
     centre = rid[1:-1, 1:-1]
     edge_t = np.zeros((h, w), bool)
@@ -251,7 +256,7 @@ def boundary_violations(idx, groups=()):
     for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
         n = rid[1 + dy:h + 1 + dy, 1 + dx:w + 1 + dx]
         edge_t |= n == -1
-        edge_o |= (n != -1) & (n != centre)
+        edge_o |= (n != -1) & ~same[n, centre]
     steps = np.array([99] + STEP_OF[1:])[idx]
     opaque = idx > 0
     vt = opaque & edge_t & (steps > 1)
