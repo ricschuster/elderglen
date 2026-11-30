@@ -561,6 +561,30 @@ Built so far for version 8:
   it reads a little brown and busy (stones would need redrawing larger to fix that); the
   lifted ivy under the eave is now lighter than the leaves below it.
 
+  **Fence leftovers (2026-11-30).** The leftovers of the fence fix, edited on
+  `objects/fence-post.png`, `fence-post-v2.png` and `fence-rail.png` in place (the seed
+  stays frozen) by a one-off patch kept as a record, `objects/legacy/fence-leftovers-patch.py`
+  (it refuses to run over the patched PNGs). Same sizes, anchors and `timber` ramp; no
+  palette entry or material group added. Posts: the lit side rim is gone (that column two
+  steps up, the next three one step up), so the outline stays on the silhouette and the
+  shade side keeps one M1 rim and an M2 column; the band just off centre is now M4, the
+  knot and chip lifted with their columns. M1 falls from 27 to 15 percent of a post's
+  pixels, M3 and M4 rise from 11 to 42 percent; M0 stays at 31 percent, because every M0
+  left is silhouette (an 8 px post with a one pixel outline) or a knot, and the outline
+  rule keeps it at step 0. This bends rule 8 toward version 7: a dark rim on the shade
+  side only. Cut top: the top face is M4 across, the row under it a step darker than the
+  body, so the cut edge reads. Rail: in the 8 px that show between two posts the two even
+  vertical grain marks and the two lit nail dots are replaced by a small knot on the upper
+  rail, horizontal streaks of different length and place on each rail, and a single dark
+  nail on the lower rail. `px lint` shows 0 outline violations. `-4x` previews redrawn on
+  turf 4; the target rerun. Review: `art-source/build/review/fence-weak-fix-4x.png`
+  (version 7, before, after, same crop at 4x; the three pieces before and after at 8x; git
+  ignored). The posts now read light and flat like version 7's. Still weak: every bay
+  shows the same rail, so the knot and nail repeat along the fence (a second rail piece
+  would break it); the full length M4 band is a little mechanical at 4x; the timber is
+  tan where version 7's fence is orange, and the posts stand taller and pointier; no
+  pieces for a fence running up and down the map.
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and
