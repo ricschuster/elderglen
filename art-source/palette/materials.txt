@@ -26,3 +26,6 @@ siding,shingle,trim,glass,paint,stone,leaf
 leaf,root
 soil,crop
 soil,leaf
+# Crops leftovers: the watered sown ridge (crop-0-wet, root-0-wet), wet soil with the tip.
+wet,crop
+wet,leaf

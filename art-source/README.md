@@ -36,7 +36,7 @@ match, the new ones are black padding; `px repalette <png>` refreshes it, indice
 
 `palette/materials.txt` lists material groups for the outline check, one per line
 (`leaf,emerald`; the building parts; a person, `skin,hair,cloth,linen`; the props' parts;
-the crops, `leaf,root`, `soil,crop` and `soil,leaf`).
+the crops, `leaf,root`, `soil,crop`, `soil,leaf`, `wet,crop` and `wet,leaf`).
 Ramps in a group are one material, so a seam between them is not an edge. A ramp may sit
 in more than one group: two ramps are one material when some group holds both (stone is
 one with leaf for moss on a rock and one with siding for a barrel's hoops; the cottage's
@@ -49,7 +49,9 @@ the cottage (`house`, 118 by 74, seeded by `objects/legacy/house-seed.py` with i
 `fence-rail` on `timber`, letter `M`, appended in the fence fix; `post` is no longer used) and two crops at four stages: the kale (`crop-0` to `crop-3` on `crop`) and the root crop,
 a beet (`root-0` to `root-3`: leaves on `leaf`, stems, midribs and the shoulder on `root`,
 letter `Z`, appended in the crops fix; seeded by `objects/legacy/root-seed.py`). Each
-sown stage is two `soil` mounds with the crop's green tip. Fence and crop pieces are 16 by 24 and tile aligned; note 99 gives
+sown stage is a low `soil` ridge with two small sprouts in the crop's green; `crop-0-wet`
+and `root-0-wet` are the same on watered soil (`wet`), for stage 0 on a watered tile
+(crops leftovers, `objects/legacy/crops-leftovers-patch.py`). Fence and crop pieces are 16 by 24 and tile aligned; note 99 gives
 their anchors. The other props, on existing ramps: `rock` (stone, moss on leaf), `bush`
 (leaf, rose berries on cloth; mass map `bush-mass`, leaves from `stamps/bush.list`), `bin`
 and `barrel` (siding wood, stone iron, a dirt gold hasp), `stump` and `twig` (bark),

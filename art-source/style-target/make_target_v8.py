@@ -177,18 +177,22 @@ for gx, gy in [(11, 2), (14, 4), (16, 6), (10, 9), (8, 11), (19, 1), (12, 5), (2
 
 # Crops on the beds: stage by row as version 7 (rows 7 to 10, stages 0 to 3), two gaps.
 # Two beds side by side (crops fix): the kale on cols 1 to 3, the root crop (beet) on
-# cols 4 to 6, its last two rows on the watered patch.
+# cols 4 to 6, its last two rows on the watered patch. Stage 0 on a watered cell takes the
+# `-wet` picture (crops leftovers: the sown ridge is soil, recoloured like the bed).
 kale = [load(f"crop-{s}") for s in range(4)]
 beet = [load(f"root-{s}") for s in range(4)]
+sown_wet = {"crop": load("crop-0-wet"), "root": load("root-0-wet")}
 for cx in range(1, 7):
-    crops = kale if cx <= 3 else beet
+    kind = "crop" if cx <= 3 else "root"
+    crops = kale if kind == "crop" else beet
     for st, ry in [(0, 7), (1, 8), (2, 9), (3, 10)]:
         if (cx, ry) in [(3, 8), (6, 9)]:
             continue
         x0, y0 = cx * T, (ry + 1) * T - 24
         if st:
             shadow(x0 + 9, y0 + 21, 3 + st, 1.3, 1)
-        stand(crops[st], x0, y0)
+        spr = sown_wet[kind] if st == 0 and MAP[ry][cx] == "w" else crops[st]
+        stand(spr, x0, y0)
 
 # Reeds on the pond's bank (near version 7's (13, 7) and (18, 7), plus one on the left
 # shore): each clump's base sits on the first water row under its centre column, found from

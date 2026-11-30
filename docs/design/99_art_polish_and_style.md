@@ -585,6 +585,42 @@ Built so far for version 8:
   tan where version 7's fence is orange, and the posts stand taller and pointier; no
   pieces for a fence running up and down the map.
 
+  **Crops leftovers (2026-11-30).** The four leftovers of the crops fix, edited on
+  `objects/crop-0.png` and `root-0.png` to `root-3.png` in place (the seeds stay frozen) by
+  a one-off patch kept as a record, `objects/legacy/crops-leftovers-patch.py` (it refuses
+  to run once no beet leaf is on L5). Same sizes and anchors (root at x 7, y 20, feet on
+  row 21); no palette entry added. Beet leaves: capped at L4, so the lit edge is L4 over an
+  L3 body with L2 shade and no lime step stands beside the kale's teal (the emerald step
+  was considered and left out: as bright and saturated as L5, only a little less
+  yellow). Grown beet (`root-3`): the tuft redrawn as five separate leaves, a tall centre
+  leaf with its violet midrib, two fanned mid leaves and two low side leaves, with
+  transparent notches between the tips and one pixel L0 gaps where a front leaf covers a
+  back one; the side leaves carry an L2 crease and short Z2 stems at the base, so the
+  violet stays on the centre and the root. The root and its hand edited shoulder are
+  unchanged. Sown row (stage 0, both kinds): the two mounds became one low ridge across
+  the tile (lit S4 top, S3 body, S0 foot) with two three pixel sprouts, two leaf tips over
+  a stem, at x 4 and 12, so beds side by side carry the ridge on as a line and the
+  sprouts every 8 px; kale on C4 to C2, beet on L4 to L2. Watered soil: new pictures
+  `crop-0-wet.png` and `root-0-wet.png`, the stage 0 pictures with the soil recoloured to
+  `wet` step for step, which `make_target_v8.py` uses for stage 0 on a watered cell (map
+  letter `w`). Chosen over relative tones: the dry bed is S2 and the wet bed V2 (value 60
+  against 44), so a fixed ridge top light enough to read on the dry bed is a dry heap on
+  the wet one, and a dark enough one vanishes on the dry bed; the watered bed is already
+  the dry bed recoloured (note 115 decision 6), and the game can swap the picture with
+  the tile's watered state as it swaps the ground. Material groups `wet,crop` and
+  `wet,leaf` added. No stage 0 stands on the watered patch in the target, so the wet
+  pictures show only in the review strips. `px lint` shows 0 violations against another
+  material (the sprouts and ridge top, which have no outline at this size, and a few
+  stem pixels touch transparency off step 0, on purpose). `-4x` previews redrawn on soil
+  2 (the wet ones on wet 2); the target rerun. Review:
+  `art-source/build/review/crops-weak-fix-4x.png` (version 7 beds, before, after at 4x
+  and 1x; both kinds' stage strips before and after at 8x on dry and wet soil; git
+  ignored). Still weak: the grown beet's tuft is now open but a little stiff, a tall
+  centre leaf over symmetric pairs, and darker than the kale at 1x; the side leaves are
+  thin, three pixels across; stage 1 and 2 beet leaves keep their L4 lit tops, still the
+  most saturated green on the beds; the ridges of beds side by side leave a 2 px gap at
+  each tile edge; no staked crop yet.
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and
