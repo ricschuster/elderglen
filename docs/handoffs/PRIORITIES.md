@@ -11,17 +11,13 @@ handoffs hold that. Full history to 2026-11-11 is in the archive.
 ## FOCUS NOW: art (owner, 2026-11-29)
 
 The owner picks the art up next, ahead of the M3b list. Note 115 (sprite sheet pipeline) is
-settled: joints, detail layer, sheet names, portraits pixel from pencil (note 15). Open, in
-order: the style target (note 99; v7 **not locked**; rules 1 to 14 from the basics study),
-then the note 115 build order. The workflow is settled (ADR 0018, `art-source/README.md`):
-indexed PNGs, append-only palette, the `px` tool, Aseprite built from source, three passes
-(structure, shape, optional leaf-level hand pass). Test objects: tree round 9 and the house
-front. Ground tiles (note 116): spring pieces for grass, field earth, path and tilled soil built
-with shape and hand passes (owner: good for now, revisit after v8). Version 8 plan settled
-(note 99). **v8 built 2026-11-29** (core ramps, villager, fence, crops, props, scene); owner:
-all better than v7 except the pond (fixed: free outline, glints, reeds). Fix round before the
-lock: house structure pass done, left lighter grass shade, warmer fence, a second crop kind; then the owner
-looks again and the lock is asked (handoff 2026-11-29h).
+settled. Workflow settled (ADR 0018, `art-source/README.md`): indexed PNGs, append-only
+palette, the `px` tool, three passes (structure, shape, hand). Ground tiles in note 116.
+**Style target v8** (note 99) built 2026-11-29; fix rounds done 2026-11-30 (house shape and
+hand passes, grass zones, warmer `meadow` grass ramp, `timber` fence, beet crop, v7-like pond
+shallows, dock on the path). **Next: the lock question** (rules and palette only,
+recommended, or the pictures too; options explained, owner to choose next session), then the
+note 115 build order (handoff 2026-11-30).
 
 ## NOW: finish M3b (agreed 2026-11-12)
 
