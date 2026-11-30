@@ -120,13 +120,12 @@ def at_anchor(name, tx, ty, ax, ay, dx=0):
     stand(name, tx * T + 8 - ax + dx, (ty + 1) * T - 1 - ay)
 
 
-# House front (96 by 72): over the house block, its bottom row on row 3's bottom, as version
-# 7's house. A shade band under its foot and down its right side.
-HX, HY = 4, -8
+# Cottage (118 by 74): top left at (0, 0), the deck front on row 4's top, the door over
+# col 4 and its steps on the plaza, as version 7's house. A shade band under the deck.
+HX, HY = 0, 0
 stand("house", HX, HY)
-band(HX + 2, HX + 99, 64, 67, 2)
-band(HX + 2, HX + 99, 67, 69, 1)
-band(HX + 96, HX + 99, 8, 64, 1)
+band(HX + 2, HX + 116, 67, 70, 2)
+band(HX + 2, HX + 116, 70, 72, 1)
 
 # Tree (60 by 92): trunk foot (x 23 to 32, row 91) on (17, 5), a big soft pool down and right.
 TRX, TRY = 17 * T + 8 - 28, 6 * T - 8 - 92
@@ -134,12 +133,12 @@ stand("tree", TRX, TRY)
 shadow(17 * T + 14, 6 * T - 10, 24, 7)
 
 # Bin (7, 3), barrel (2, 4), pots (3, 4), stump (12, 1), mushrooms (18, 3).
-at_anchor("bin", 7, 3, 8, 17)
+at_anchor("bin", 7, 3, 8, 17, dx=6)  # dx 6: clear of the cottage eave
 shadow(7 * T + 10, 4 * T - 1, 8, 2.5)
 at_anchor("barrel", 2, 4, 7, 19)
 shadow(2 * T + 10, 5 * T - 1, 7, 2)
-at_anchor("pot-rose", 3, 4, 5, 13, dx=-4)
-at_anchor("pot-gold", 3, 4, 5, 13, dx=6)
+at_anchor("pot-rose", 3, 4, 5, 13, dx=-6)  # shifted left, clear of the steps
+at_anchor("pot-gold", 3, 4, 5, 13, dx=3)
 shadow(3 * T + 10, 5 * T - 1, 9, 1.8)
 at_anchor("stump", 12, 1, 9, 13)
 shadow(12 * T + 10, 2 * T - 1, 9, 2.5)
