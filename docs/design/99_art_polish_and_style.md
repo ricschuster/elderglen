@@ -331,6 +331,38 @@ Built so far for version 8:
   mounds barely show on tilled soil; there is one crop (the teal kale of rule 14), so
   version 7's root and staked crops have no picture yet (each needs its own ramp); no
   pieces for a fence running up and down the map.
+- **Other props** (2026-11-29): redrawn from version 7's props on existing ramps, no ramp
+  appended. Every prop has an outline in its own ramp's step 0; round things are lit in a
+  band (rule 8). Part seams (moss on stone, iron hoops on wood, flowers in leaves, cap on
+  stem) are material groups in `palette/materials.txt`; `px lint` now lets a ramp sit in
+  more than one group. Structure pass seeded once by `objects/legacy/props-seed.py` (the
+  bush by its mass map `bush-mass.png` and `stamps/bush.list`), then a shape pass and a
+  light hand pass by Claude. All in `art-source/objects/`. Standing props stand on their
+  tile's bottom centre at the anchor below (x the half width, y the lowest opaque row)
+  and sort by that row; flat props lie on the ground.
+
+  | Prop | Size | Anchor | Ramps | Version 7 spot (tile) |
+  | --- | --- | --- | --- | --- |
+  | `rock` | 18 by 14 | bottom centre (9, 13) | stone, leaf moss | (15, 5) and (7, 10) |
+  | `bush` | 20 by 18 | bottom centre (10, 16) | leaf, cloth berries | (19, 5) |
+  | `bin` | 16 by 18 | bottom centre (8, 17), body x 1 to 14 | siding, stone, dirt | (7, 3) |
+  | `barrel` | 14 by 20 | bottom centre (7, 19) | siding, stone | (2, 4) |
+  | `stump` | 18 by 14 | bottom centre (9, 13) | bark | (12, 1) |
+  | `tall-grass` | 16 by 16 | tile aligned, bottom row on the tile's | grass | ten tiles, as version 7 |
+  | `pot-rose`, `pot-gold` | 10 by 14 | bottom centre (5, 13) | roof, leaf, cloth or dirt | pair at (3, 4) |
+  | `mushrooms` | 12 by 9 | bottom centre (6, 8) | roof, linen | (18, 3) |
+  | `twig` | 12 by 6 | flat, centre (6, 3) | bark | (14, 2), (8, 7), (17, 6) |
+  | `dock` | 32 by 20 | flat, top left on the left dock cell | siding | cells (14, 9) and (15, 9) |
+
+  The dock's deck is rows 0 to 15 (its front edge rows 14 and 15); the two posts, rows 16
+  to 19, hang into the water row below, drawn over the water pieces and under standing
+  things. Weak spots: the rock is a warm grey (the `stone` ramp's low saturation, rule 2's
+  exception) where version 7's was blue grey, and its moss is a plain cap; the bush's
+  leaves are the tree's stamps at a smaller scale, so it reads a little busy and its right
+  side was patched by hand; the stump's ring pattern is lopsided; the bin's iron band is
+  flat grey; the dock is plain planks; the twig and mushrooms are tiny and read only up
+  close. Not drawn: version 7's lantern, ivy and chimney (house parts, left to the house)
+  and the reeds (the water round's reed stamp).
 
 ## Checks
 
