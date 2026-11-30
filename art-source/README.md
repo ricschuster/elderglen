@@ -31,6 +31,15 @@ first user `objects/villager.png` and `villager-side.png`):
 | `cloth` | `c` | 132 to 137 | dyed cloth (the villager's rose red dress) |
 | `linen` | `n` | 138 to 142 | undyed cloth: apron, collar, eye whites |
 
+Upper case letters ran out at `meadow` (`I`). Land ramps appended after it take lower case
+letters too, so a lower case letter alone no longer marks a core ramp: the core ramps are
+the four above. Land ramps appended since (each with a `home` variant):
+
+| Ramp | Letter | Entries | Use |
+| --- | --- | --- | --- |
+| `thatch` | `t` | 167 to 174 | the cottage's straw roof: `t0` outline, `t2` course shade, `t4` and `t5` the body, `t6` and `t7` the ridge and eave lip |
+| `limewash` | `w` | 175 to 181 | the cottage's cob walls: `w0` outline, `w1` and `w2` the eave shadow and reveals (cool lilac grey), `w5` the cream body |
+
 The palette is **append only**: indices are the contract between the PNGs, Aseprite and px.
 `make_palette.py` checks every existing entry against `palette/elderglen.lock` (index,
 name, colour) and refuses to write if one would change; add new ramps at the end of
@@ -80,6 +89,21 @@ a laid hedge one tile deep: leaf, from the bush's stamps on the mass maps `hedge
 laid stems on bark at the foot, hawthorn blossom on linen; material group
 `leaf,bark,linen`). The middle pieces' left and right columns join the next piece, so
 `lint` counts them as outline violations on purpose.
+Version 10's cottage round (note 117, "Next" item 1) adds `cottage` (118 by 70, anchor
+bottom centre (59, 69); top left at scene (0, 0), the wall's foot on row 65, the door over
+col 4), the house of the new direction, structure pass only. Seeded once by
+`objects/legacy/cottage-seed.py` (refuses to write over the PNG without `--force`; `--out`
+writes a trial). A rounded hip thatch roof on `thatch` (courses following the eave, straw
+strokes fanning out on the hips, a thick eave lip of butt ends lifting in an eyebrow over the
+door, a ridge with a scalloped edge and bark liggers, leaf moss), limewashed cob walls on
+`limewash` (battered sides, soft bulges, rounded corners, a deep lilac eave shadow, a worn
+ochre foot on `dirt`), two small deep set windows (dark head and left reveal, oak frame,
+glass, a lit sill), a deep set oak plank door (siding) under an oak lintel with iron strap
+hinges ending in a leaf and a ring pull (stone), a stone doorstep, a fieldstone chimney with
+a thatch apron, a climbing rose (leaf, bark, cloth). Stamps `straw-a`, `straw-b` and
+`thatch-butt` (placements the seed used in `stamps/cottage-thatch.list`). Material group
+`thatch,limewash,dirt,siding,glass,stone,leaf,cloth,bark`. `house.png` stays as version 8's
+record.
 
 ## Opening in LibreSprite or Aseprite
 

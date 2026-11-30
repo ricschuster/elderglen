@@ -133,6 +133,19 @@ RAMPS = [
     # the last free upper case letter (land ramps are upper case).
     ("meadow", "I", [152, 134, 116, 99, 89, 82, 76, 70], [88, 84, 82, 82, 78, 66, 52, 40],
      [26, 39, 54, 66, 78, 88, 95, 98]),
+    # THATCH and LIMEWASH (cottage, style target v10, note 117 owner answers): the new
+    # cottage's straw roof and its limewashed cob walls (P6). Upper case letters ran out at
+    # MEADOW's I, so land ramps from here take lower case letters (thatch t, limewash w);
+    # the core ramps stay the four named ones (s, h, c, n), not every lower case letter.
+    # THATCH: straw gold, eight steps for the courses, the eave's butt ends and the ridge;
+    # rule 1, hue bends from a brown wine shade (8) to pale straw (52). Its home variant is
+    # muted (P1: a roof is land).
+    ("thatch", "t", [8, 18, 26, 32, 37, 41, 46, 52], [78, 78, 76, 72, 66, 58, 46, 32],
+     [24, 36, 48, 60, 72, 83, 92, 98]),
+    # LIMEWASH: cream walls; the shade steps lean cool lilac grey (rule 1 for a white, as
+    # LINEN), the light steps warm cream. The worn ochre foot is DIRT (the material group).
+    ("limewash", "w", [262, 280, 300, 30, 38, 44, 50], [26, 20, 14, 16, 20, 18, 12],
+     [34, 48, 62, 76, 87, 94, 99]),
 ]
 
 # Palette variants (note 117, regional palettes): the same entries at the same indices, with
@@ -176,6 +189,13 @@ VARIANTS = {
                  [18, 30, 42, 54, 70, 84]),
         "root": ([276, 286, 298, 310, 322, 334], [66, 64, 60, 52, 42, 30],
                  [22, 32, 44, 56, 70, 82]),
+        # The cottage (v10): straw thatch weathered to a muted gold (P1, saturation 36 to 50
+        # in the mids), its shade a cool brown; cream limewash a step under the ground's top
+        # (P5), its shade a cool lilac grey (P4).
+        "thatch": ([340, 4, 20, 30, 36, 40, 44, 48], [34, 38, 44, 48, 48, 44, 38, 30],
+                   [17, 26, 36, 47, 58, 69, 79, 87]),
+        "limewash": ([250, 262, 280, 32, 38, 42, 46], [22, 18, 12, 18, 20, 17, 12],
+                     [30, 44, 58, 71, 81, 88, 93]),
     },
 }
 

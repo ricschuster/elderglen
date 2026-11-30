@@ -3,7 +3,9 @@
 # direction (P6, P7): a drystone wall takes over most of the fence's row (the fence keeps
 # two posts and runs into the wall's end), and a laid hawthorn hedgerow runs along the top
 # right behind the old tree. Pieces: objects/drystone-wall*.png and hedgerow*.png (seeded
-# once by objects/legacy/boundary-seed.py). Version 9's notes follow.
+# once by objects/legacy/boundary-seed.py). The cottage round (note 117 "Next" item 1) swaps
+# version 8's wooden house for the new cottage, objects/cottage.png (thatch on limewashed
+# cob, seeded once by objects/legacy/cottage-seed.py). Version 9's notes follow.
 #
 # Style target version 9 (note 117, the art direction): version 8's scene and pictures (a copy
 # of make_target_v8.py, which stays as the record of version 8) in the home valley's pastoral
@@ -134,12 +136,13 @@ def at_anchor(name, tx, ty, ax, ay, dx=0):
     stand(name, tx * T + 8 - ax + dx, (ty + 1) * T - 1 - ay)
 
 
-# Cottage (118 by 74): top left at (0, 0), the deck front on row 4's top, the door over
-# col 4 and its steps on the plaza, as version 7's house. A shade band under the deck.
+# Cottage (version 10, 118 by 70, anchor bottom centre (59, 69)): top left at (0, 0), the
+# wall's foot on row 65 (row 4's top, where the house's deck front was), the door over col
+# 4 and its doorstep on the plaza. A shade band along the foot, deeper under the eave side.
 HX, HY = 0, 0
-stand("house", HX, HY)
-band(HX + 2, HX + 116, 67, 70, 2)
-band(HX + 2, HX + 116, 70, 72, 1)
+stand("cottage", HX, HY)
+band(HX + 5, HX + 113, 66, 68, 2)
+band(HX + 6, HX + 114, 68, 70, 1)
 
 # Tree (60 by 92): trunk foot (x 23 to 32, row 91) on (17, 5), a big soft pool down and right.
 TRX, TRY = 17 * T + 8 - 28, 6 * T - 8 - 92
@@ -292,7 +295,8 @@ boxes = [("villagers", (5 * T - 2, 4 * T - 2, 8 * T + 2, 6 * T + 4)),
          ("bin", (7 * T - 2, 3 * T - 1, 8 * T + 2, 4 * T + 1)),
          ("crops", (8, 6 * T + 8, 8 * T, 11 * T + 8)),
          ("wall", (10 * T, 2 * T, 15 * T, 4 * T + 3)),
-         ("hedge", (12 * T, 0, 17 * T, 2 * T + 3))]
+         ("hedge", (12 * T, 0, 17 * T, 2 * T + 3)),
+         ("cottage", (0, 0, 118, 72))]
 wsum = sum((b[2] - b[0]) * Zc for _, b in boxes) + pad * (len(boxes) + 1)
 hmax = max((b[3] - b[1]) * Zc for _, b in boxes)
 cu = Image.new("RGB", (wsum, hmax + 40 + pad * 2), BG)
@@ -313,7 +317,7 @@ v104 = v10.resize((PW * 4, PH * 4), Image.NEAREST)
 sbs = Image.new("RGB", (PW * 8 + pad * 3, PH * 4 + 40 + pad), BG)
 d = ImageDraw.Draw(sbs)
 d.text((pad, 8), "v9 (fence, home palette)", font=font, fill=TXT)
-d.text((pad * 2 + PW * 4, 8), "v10 (drystone wall and hedgerow)", font=font, fill=TXT)
+d.text((pad * 2 + PW * 4, 8), "v10 (cottage, drystone wall, hedgerow)", font=font, fill=TXT)
 sbs.paste(prev, (pad, 40))
 sbs.paste(v104, (pad * 2 + PW * 4, 40))
 sbs.save(os.path.join(HERE, "target-v9-v10-4x.png"))
@@ -324,6 +328,7 @@ regions = {  # 1x boxes, written at 4x side by side (v9 left, v10 right)
     "boundaries": (8 * T, 0, 20 * T, 5 * T),
     "tree": (14 * T, 0, 20 * T, 7 * T),
 }
+regions_cottage = {"cottage": (0, 0, 9 * T, 6 * T)}  # written as v10-cottage-*
 prev1 = prev.resize((PW, PH), Image.NEAREST)
 for name, b in regions.items():
     a8, a9 = prev1.crop(b), v10.crop(b)
@@ -332,6 +337,19 @@ for name, b in regions.items():
     out.paste(a8.resize((w, h), Image.NEAREST), (0, 0))
     out.paste(a9.resize((w, h), Image.NEAREST), (w + 12, 0))
     out.save(os.path.join(REVIEW, f"v10-scene-{name}-v9-vs-v10-4x.png"))
+for name, b in regions_cottage.items():
+    a8, a9 = prev1.crop(b), v10.crop(b)
+    w, h = a8.width * 4, a8.height * 4
+    out = Image.new("RGB", (w * 2 + 12, h), (40, 36, 44))
+    out.paste(a8.resize((w, h), Image.NEAREST), (0, 0))
+    out.paste(a9.resize((w, h), Image.NEAREST), (w + 12, 0))
+    out.save(os.path.join(REVIEW, f"v10-{name}-v9-vs-v10-4x.png"))
+cot = Image.fromarray(px.to_rgba(load("cottage"), HOME))  # the cottage alone, 8x
+cot.resize((cot.width * 8, cot.height * 8), Image.NEAREST).save(
+    os.path.join(REVIEW, "v10-cottage-8x.png"))
+part = v10.crop((0, 0, 9 * T, 6 * T))  # in the scene, 8x
+part.resize((part.width * 8, part.height * 8), Image.NEAREST).save(
+    os.path.join(REVIEW, "v10-cottage-scene-8x.png"))
 for name, b in {"wall": boxes[5][1], "hedge": boxes[6][1]}.items():
     part = v10.crop(b)
     part.resize((part.width * 8, part.height * 8), Image.NEAREST).save(

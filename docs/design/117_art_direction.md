@@ -147,10 +147,32 @@ coping slabs are blocky; the lichen dots read as yellow speckle; the hedge's lea
 and blossoms repeat every 16 px and its top edge is a little spiky; no corner or up and down
 pieces for either yet; both want a shape pass (sub-agent).
 
+**The cottage** ("Next" item 1, structure pass, built 2026-11-30): `objects/cottage.png`
+(118 by 70, anchor bottom centre (59, 69), top left at scene (0, 0)) replaces version 8's
+wooden house in the scene; `house.png` stays as the record. Seeded once by
+`objects/legacy/cottage-seed.py`. Two land ramps appended, `thatch` (letter `t`, entries 167
+to 174, straw gold; home variant muted to saturation 36 to 50 in the mids) and `limewash`
+(`w`, 175 to 181, cream with a cool lilac grey shade); upper case letters had run out, so land
+ramps now take lower case letters too and the core ramps are the four named ones. A rounded
+hip thatch roof (courses following the eave, straw strokes fanning out on the hips, a thick
+eave lip of butt ends that lifts in an eyebrow over the door and casts a deep shadow, a ridge
+with a scalloped edge held by two hazel liggers, a little moss on the shaded side), cob walls
+with battered sides, soft bulges and rounded corners, worn to ochre at the foot, two small
+deep set windows, a deep set oak plank door with iron strap hinges ending in a leaf and a
+ring pull (no centred knob, P8), a stone doorstep, a fieldstone chimney, a climbing rose.
+Review: `build/review/v10-cottage-8x.png` (alone), `v10-cottage-scene-8x.png`,
+`v10-cottage-v9-vs-v10-4x.png`. At game zoom it reads as a thatched cob cottage, not a
+shingle or hay roof. Weak spots: the thatch's course lines read as even horizontal stripes
+at 1x and 2x, a little busy; the ridge is subtle and its ends do not curl down into the hips;
+the chimney is a small grey block, plainer than the roof; the walls are flat cream with little
+to look at besides the rose, and the cottage is lower than the house; the right wall's eave
+shadow is a strong lilac. All for a shape pass (sub-agent).
+
 ## Next (version 10 and on)
 
 1. **The cottage:** a new house in the direction: limewashed cob walls, a thatch roof, a deep
-   set door and small windows (owner answers above).
+   set door and small windows (owner answers above). Structure pass built in version 10;
+   shape pass left.
 2. **Boundaries:** a drystone wall and a hedgerow beside or instead of the fence (structure
    pass built in version 10; shape pass and corner pieces left).
 3. **Age:** a broad oak (the first of oak, beech, ash and birch), and a mossy arch.

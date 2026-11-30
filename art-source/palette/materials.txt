@@ -34,3 +34,7 @@ turf,meadow
 # Boundaries (style target v10): the hedgerow's leaves, laid stems and hawthorn blossom.
 # The drystone wall is stone with leaf moss and lichen (the rock's group above).
 leaf,bark,linen
+# The cottage (style target v10): thatch roof with its ridge liggers (bark) and moss (leaf),
+# limewash walls worn to an ochre foot (dirt), oak lintel, door and window frames (siding),
+# glass, iron hinges, ring, chimney and doorstep (stone), the climbing rose (leaf, cloth).
+thatch,limewash,dirt,siding,glass,stone,leaf,cloth,bark
