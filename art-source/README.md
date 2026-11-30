@@ -224,9 +224,11 @@ pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
   **Field ground (pond fix):** with the rules' `field.water` block, `px dualgrid` no
   longer draws water by pieces: the water cells are drawn as grass, then the pond is
   painted per pixel over every ground (`field_mask`, `field_paint`): a free outline from
-  the blurred cell map plus world noise, a lumpy bank outside it, an ink rim, a pebble
-  shelf, dotted foam, dotted diagonal glints and lily pads (`stamps/water-lily*.png`)
-  scattered by hash. Tune it in the rules, not in the pieces; the pieces are the fallback.
+  the blurred cell map plus world noise, a lumpy bank outside it, an ink rim, the
+  shallows (the bottom seen through clear water: muted stones on the `shoal` ramp, letter
+  `O`, entries 154 to 158, appended in the shallows fix, with water between them, thinning
+  out to a broken X6 drop off line), dotted diagonal glints and lily pads
+  (`stamps/water-lily*.png`) scattered by hash. Tune it in the rules, not in the pieces; the pieces are the fallback.
   Reeds are a prop, `objects/reeds.png`.
 - **`terrain/dualgrid-rules.json`** holds the rules as data, for px and later the game's
   painter: `corner_bits` (tl 8, tr 4, bl 2, br 1), `pieces` (corner mask to piece name),

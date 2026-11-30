@@ -108,7 +108,7 @@
   ],
   "order_about": "Water (the pond, note 116) is a field ground (see field): its cells are drawn as grass first, then the pond is painted over every piece ground with a free outline. Without a field rule water falls back to its pieces, drawn over field earth, path and tilled soil and under grass, the bank, ink line, foam and shelf inside the water pieces (one layer).",
   "field": {
-    "about": "Field grounds (note 116, Water): drawn per pixel from the cell map instead of by pieces, so the outline is free of the 16 px grid (px field_mask and field_paint). The cells first take the grounds of the `under` letter. Outline: the ground's cells as one pixel per map pixel, a box blur of radius `blur` (edges replicated off the map; a straight edge stays on the cell line, corners round), plus value noise (as zones, seeded by the map id + ':' + ground) normalised to -0.5..0.5 times 2 * amp, cut at 0.5. Depth: steps in from the outline (1 on the rim, 4 and 8 neighbour erosions in turn), likewise out for the bank. Band widths breathe between their two numbers by noise (key map id:ground:bank or :shelf, octaves 1 and 0.4 tiles). Lumps and pebbles are Voronoi cells of one point per `spacing` square (point jitter from the variants hash of the square), shaded by the light (-0.55 x, -0.65 y from the point) with a crevice where the nearest two points are almost equally far. Surface lines: pixels with (x + 2y) mod period = phase, gated by glint noise (above or below) or a pixel hash (every), a deep tone inside the deep zone (an optional `deep` block: from, a depth in pixels, plus wobble times smooth noise and an ordered dither of `dither` px, base tone; tried on the v8 pond and left out, it read as a dark block). Decor: at most one stamp per spacing square (hash: low byte chance, next bits the stamp, then the x and y jitter), only where all its pixels are min_depth deep, with a shadow tone one pixel down and right. Hash salts: s = string hash of map id + ':' + ground; bank cells s + 11, shelf cells s + 23, shelf glints s + 5 (on 2 by 2 blocks, one in three, where the light is over `glint`), line pixels s + 7, decor s + 31. Ink: the rim pixel is `top` where the pixel above or to the left is land, else `other`; `shadow` is the next row down under a top rim. Foam: the row just inside the shelf, every `every`th pixel along x + y left out. All in world pixel coordinates, so the game painter can draw the same pixels once per map and keep them as a texture.",
+    "about": "Field grounds (note 116, Water): drawn per pixel from the cell map instead of by pieces, so the outline is free of the 16 px grid (px field_mask and field_paint). The cells first take the grounds of the `under` letter. Outline: the ground's cells as one pixel per map pixel, a box blur of radius `blur` (edges replicated off the map; a straight edge stays on the cell line, corners round), plus value noise (as zones, seeded by the map id + ':' + ground) normalised to -0.5..0.5 times 2 * amp, cut at 0.5. Depth: steps in from the outline (1 on the rim, 4 and 8 neighbour erosions in turn), likewise out for the bank. Band widths breathe between their two numbers by noise (key map id:ground:bank or :shelf, octaves 1 and 0.4 tiles). Lumps and pebbles are Voronoi cells of one point per `spacing` square (point jitter from the variants hash of the square), shaded by the light (-0.55 x, -0.65 y from the point) with a crevice where the nearest two points are almost equally far. Surface lines: pixels with (x + 2y) mod period = phase, gated by glint noise (above or below) or a pixel hash (every), a deep tone inside the deep zone (an optional `deep` block: from, a depth in pixels, plus wobble times smooth noise and an ordered dither of `dither` px, base tone; tried on the v8 pond and left out, it read as a dark block). Decor: at most one stamp per spacing square (hash: low byte chance, next bits the stamp, then the x and y jitter), only where all its pixels are min_depth deep, with a shadow tone one pixel down and right. Hash salts: s = string hash of map id + ':' + ground; bank cells s + 11, shelf cells s + 23, shelf glints s + 5 (on 2 by 2 blocks, one in three, where the light is over `glint`), line pixels s + 7, decor s + 31. Ink: the rim pixel is `top` where the pixel above or to the left is land, else `other`; `shadow` is the next row down under a top rim. Foam: the row just inside the shelf, every `every`th pixel along x + y left out. All in world pixel coordinates, so the game painter can draw the same pixels once per map and keep them as a texture. Shallows (shallows fix, 2026-11-30; replaces the shelf and foam, whose keys px still reads): the bottom seen through clear water, pixels with depth 2 to 1 + width (width breathes, key map id:ground:shallows). t = (depth - 2) / width. Stones are Voronoi cells (cells salt s + 23, `spacing`, `stretch`); each cell's hash (hash of its point's square, salt s + 29) gives pick = h mod 100 and vis = ((h >> 8) mod 100) / 100. A pixel shows the bottom where vis < min(max, (1 - t) * solid) and the gap to the next cell is at least `gap` (water shows between stones); else it stays water. Tone: `near` where t < near, else `far`; `dark` where pick < dark; `pale` where pick >= 100 - light; `lit` where the light (-0.55 x, -0.65 y) is over `lit` on a stone that is not dark. Surface lines draw over the shallows only when `over_shallows`. Edge: the drop off, depth 2 + width, every pixel but each `every`th along x + y.",
     "water": {
       "under": "g",
       "blur": 9,
@@ -140,25 +140,28 @@
         "other": "X1",
         "shadow": "X1"
       },
-      "shelf": {
-        "width": [4, 7],
-        "spacing": 4,
-        "stretch": 1.2,
+      "shallows": {
+        "width": [5, 9],
+        "spacing": 3,
+        "stretch": 1.4,
+        "gap": 0.5,
+        "solid": 1.7,
+        "max": 0.9,
+        "near": 0.3,
         "tones": {
-          "crevice": "X2",
-          "shade": "X3",
-          "body": "X4",
-          "lit": "X5",
-          "glint": "X6"
+          "near": "O3",
+          "far": "O2",
+          "dark": "O1",
+          "pale": "O3",
+          "lit": "O4"
         },
-        "lit": 0.8,
-        "shade": -1.4,
-        "crevice": 0.6,
-        "glint": 2.0
-      },
-      "foam": {
-        "tone": "X7",
-        "every": 3
+        "dark": 30,
+        "light": 15,
+        "lit": 1.2,
+        "edge": {
+          "tone": "X6",
+          "every": 3
+        }
       },
       "surface": {
         "base": "X3",
@@ -169,9 +172,27 @@
         ],
         "period": 9,
         "lines": [
-          { "phase": 0, "above": 0.45, "tone": "X4", "deep": "X3" },
-          { "phase": 4, "below": 0.38, "tone": "X2", "deep": "X1" },
-          { "phase": 0, "above": 0.66, "every": 3, "tone": "X5", "deep": "X4" }
+          {
+            "phase": 0,
+            "above": 0.45,
+            "tone": "X4",
+            "deep": "X3",
+            "over_shallows": true
+          },
+          {
+            "phase": 4,
+            "below": 0.38,
+            "tone": "X2",
+            "deep": "X1"
+          },
+          {
+            "phase": 0,
+            "above": 0.66,
+            "every": 3,
+            "tone": "X5",
+            "deep": "X4",
+            "over_shallows": true
+          }
         ]
       },
       "decor": {

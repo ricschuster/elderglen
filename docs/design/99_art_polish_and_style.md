@@ -520,6 +520,26 @@ Built so far for version 8:
   few dark gaps between them; on watered soil the mounds are lighter than the bed, so
   they read as dry heaps; at 1x the stage 0 tips are single specks; no staked crop yet.
 
+  **Shallows fix (2026-11-30).** Owner: version 7's water close to shore looked like
+  seeing the bottom; version 8's was unclear (the rest of version 8's water stays). Version
+  7 built its shelf as mid grey stones (a dark grey and a pale grey for some) mixed about
+  half and half with the water tone, clumped rather than outlined, thinning out with
+  distance from the bank, edged on the water side by a broken pale cyan line. Version 8's
+  shelf was lit blue pebbles with dark crevices and a dotted foam row, all on the saturated
+  water ramp, so it read as blue cobbles. Now the shelf and foam are gone and a shallows
+  band (note 116, "Shallows") does what version 7 did: muted stones on a new ramp `shoal`,
+  letter `O`, entries 154 to 158 (grey cyan, saturation 18 to 46, hue 222 to 194), whole
+  Voronoi stones shown or hidden by hash with a cover that falls with depth, water between
+  them, a broken X6 drop off line, glints over the top. Bank, ink, open water, glints, lily
+  pads and reeds unchanged. Review: `art-source/build/review/shallows-fix-4x.png` (version
+  7, version 8 before, after, same crop at 4x; version 7 and after shore at 8x; git
+  ignored). It reads as seeing the bottom again. Still weak: version 8's open water is
+  deeper and more saturated than version 7's, so the grey stones contrast harder and look
+  a little laid on; the stones keep one tone set across the band instead of sinking into
+  the blue with depth (they only thin out); the 3 px cells look slightly square at 8x; the
+  drop off line is an even dash. The game painter's water field rule (not built yet) takes
+  the shallows block instead of the shelf and foam when it is built.
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and

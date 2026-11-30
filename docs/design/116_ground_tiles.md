@@ -251,8 +251,17 @@ rule.
   wide outside it (Voronoi cells, dirt 1 to 4 lit top left, dirt 1 face over the water, a
   turf two steps down contact line beyond), none on path cells so a path meets the water;
   inside, the ink rim (X0 on top and left edges, X1 elsewhere, X1 one more row under a top
-  edge), a shelf of lit pebbles 4 to 7 px wide (X4 body, X5 lit, X3 shade, X2 crevices, a
-  few X6 glints), then a dotted X7 foam line. Band widths breathe by noise.
+  edge), then the shallows (below; they replaced a shelf of lit blue pebbles with a dotted
+  X7 foam line). Band widths breathe by noise.
+- **Shallows** (shallows fix, 2026-11-30): the owner liked version 7's water near the
+  shore ("I can see the bottom"); version 8's shelf read as blue cobbles. Now a band 5 to 9
+  px wide in from the ink shows the bottom through clear water, as version 7 did: muted
+  grey cyan stones on a new `shoal` ramp (O3 near the rim, O2 further out, O1 dark and O3
+  pale stones, an O4 lit pixel top left), each stone a Voronoi cell (3 px spacing) shown
+  whole or not by its hash against a cover that falls with depth (to 0.9 at the rim), so
+  the bottom thins out in clumps into the open water, with water pixels between stones and
+  no outlines. A broken X6 line marks the drop off at the band's outer edge, and the light
+  glint lines run over the shallows (the surface on top of the bottom).
 - **Surface:** X3 with dotted diagonal lines, version 7's look: pixels on x + 2y mod 9,
   X4 where a glint noise is high, X2 on an offset line where it is low, a few X5. A deep
   zone (X2 past a depth) is supported but left out: on this pond it read as a dark block.
@@ -260,12 +269,13 @@ rule.
   by hash, only in water at least 9 px deep, each with an X2 shadow down and right.
 - **Reeds** are a standing prop (`objects/reeds.png`, 14 by 22, grass stems and blades,
   bark cattails), placed by the scene on the first water row under the clump.
-- **The game painter** must learn the field rule: once per map, draw the field into a
+- **The game painter** (not built yet) must learn the field rule, shallows included: once per map, draw the field into a
   texture with the same blur, noise, hashes and salts (all spelled out in the rules
-  `field.about`), and redraw only when a water cell changes. No palette step appended.
+  `field.about`), and redraw only when a water cell changes. The pond fix appended no
+  palette step; the shallows fix appended `shoal` (letter O, entries 154 to 158).
 - **Weak spots:** the outline is wavy and round where version 7's had straight runs and
-  sharp dents; the shelf reads as blue cobbles, busier than version 7's grey pebbles; the
-  lily pads are small; the reeds' stems are 1 px dark lines that get lost on dark grass;
+  sharp dents; the shallows' grey stones stand out harder against version 8's deeper
+  blue than version 7's did on its lighter water; the lily pads are small; the reeds' stems are 1 px dark lines that get lost on dark grass;
   the pond under the field is still all one depth.
 
 ### Grass shade fix (2026-11-30)

@@ -1270,10 +1270,46 @@ def field_paint(img, rows, ground, spec, letters, map_id, stamp_dir=None):
         img[deep] = T_[dp["base"]]
     else:
         deep = np.zeros_like(m)
+
+    # shallows: the bottom seen through clear water (version 7's look), a band in from the
+    # rim of muted stones with water between them, thinning out into the open water: each
+    # stone (a Voronoi cell) shows whole or not by its hash against a cover that falls with
+    # depth, so the bottom breaks up in clumps, not a checker; no outlines, only tone
+    shal = np.zeros_like(m)
+    sl = spec.get("shallows")
+    if sl:
+        slw = _width_map((w, h), map_id, ground + ":shallows", *sl["width"])
+        shal = m & (d_in >= 2) & (d_in <= 1 + slw)
+        t = (d_in - 2) / np.maximum(1, slw)  # 0 at the rim, toward 1 at the open water
+        sp_, sx_ = sl["spacing"], sl.get("stretch", 1.3)
+        ldx, ldy, gap = _voronoi(h, w, sp_, salt + 23, sx=sx_)
+        cx_ = np.floor((xx + 0.5 - ldx * sx_) / sp_)  # the stone's own square
+        cy_ = np.floor((yy + 0.5 - ldy) / sp_)
+        hv = hash_grid(cx_, cy_, salt + 29)
+        pick = hv % np.uint64(100)  # dark, pale or plain stone
+        vis = ((hv >> np.uint64(8)) % np.uint64(100)).astype(np.float64) / 100
+        cover = np.clip((1 - t) * sl.get("solid", 1.4), 0, sl.get("max", 0.85))
+        bottom = shal & (vis < cover) & (gap >= sl.get("gap", 0.5))
+        st = sl["tones"]
+        tone = np.where(t < sl.get("near", 0.25), T_[st["near"]], T_[st["far"]])
+        tone = np.where(pick < sl.get("dark", 30), T_[st["dark"]], tone)
+        tone = np.where(pick >= 100 - sl.get("light", 15), T_[st["pale"]], tone)
+        # a lit top left pixel or two on each stone, the water's light on the bottom
+        s_ = -ldx * 0.55 - ldy * 0.65
+        tone = np.where((s_ > sl.get("lit", 1.2)) & (pick >= sl.get("dark", 30)),
+                        T_[st["lit"]], tone)
+        img[bottom] = tone[bottom]
+        fe = sl.get("edge")  # the drop off: a broken light line just past the band
+        if fe:
+            edge = m & (d_in == 2 + slw) & ((xx + yy) % fe.get("every", 3) != 0)
+            img[edge] = T_[fe["tone"]]
+
     per = sf["period"]
     line = (xx + 2 * yy) % per
     for ln in sf["lines"]:
         on = m & (line == ln["phase"] % per)
+        if not ln.get("over_shallows"):
+            on &= ~shal
         if "above" in ln:
             on &= n1 > ln["above"]
         if "below" in ln:

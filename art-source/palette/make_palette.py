@@ -112,6 +112,15 @@ RAMPS = [
     # SHINGLE, PAINT: hue 344 to 48), the pot flowers and CLOTH (332 to 18, coral lit) and
     # LINEN's dusty lilac shade (saturation 18 to 40): violet in the mids, hue 298 to 322.
     ("root", "Z", [276, 286, 298, 310, 322, 334], [80, 78, 72, 62, 50, 34], [24, 36, 50, 64, 80, 92]),
+    # SHOAL (shallows fix, 2026-11-30): the pond bottom seen through clear shallow water,
+    # sand and pebbles tinted by the water. No water step works: they are all saturated
+    # blue (74 to 90 in the mids), so a shelf on them read as blue cobbles, not a bottom.
+    # A muted grey cyan, lighter than the open water's X3 in the light steps: saturation 18
+    # to 46 (rule 2's exception for a thing seen through a tinted layer), hue 222 in the
+    # shade to 194 in the light, so it leans toward the water's own light end. O0 the
+    # darkest pebble (rarely used), O1 dark pebbles, O2 the bottom far from shore, O3 the
+    # bottom near shore, O4 a pale pebble or sand at the edge. Letter O (shoal; free).
+    ("shoal", "O", [222, 214, 206, 200, 194], [46, 36, 28, 22, 18], [36, 50, 62, 73, 84]),
 ]
 
 # Entry 0 is a placeholder for transparency, so palette indices match the indexed PNGs
