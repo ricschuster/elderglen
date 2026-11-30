@@ -393,6 +393,15 @@ Built so far for version 8:
   Review crop: `art-source/build/review/pond-fix-4x.png` (version 7, version 8 before, the
   fix; git ignored). Against version 7 the outline is rounder and wavier (version 7 had
   straight runs with sharp dents) and the shelf is busier and bluer.
+- **House fix** (2026-11-29, structure pass only): `objects/house.png` is now a whole
+  cottage, 118 by 74, top left at scene (0, 0): hip roof with rake boards, ridge cap and
+  eave board (shingle), stone chimney, siding wall with corner trims, a shuttered window, a
+  window box, the door over col 4 with a lantern, a plank deck (front on row 4's top) and two
+  steps onto the plaza, ivy on the left corner. No palette entry appended; one material
+  group added (stone and leaf with the house parts). Seeded by
+  `objects/legacy/house-seed.py`; the old facade crop is `objects/legacy/house-front.png`.
+  The bin moved 6 px right and the pots 2 to 3 px left, clear of the eave and steps. Shape
+  and hand passes still to do.
 
 ## Checks
 

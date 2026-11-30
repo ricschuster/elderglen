@@ -43,7 +43,7 @@ siding stay apart). `lint` and `check-all` read it by default; `--group` adds a 
 `--no-materials` ignores the file.
 
 Objects drawn so far (style target v8, note 99 "Built so far for version 8"): the tree,
-the house front, the villager (front and side), the fence (`fence-post`, `fence-post-v2`,
+the cottage (`house`, 118 by 74, seeded by `objects/legacy/house-seed.py`), the villager (front and side), the fence (`fence-post`, `fence-post-v2`,
 `fence-rail` on `post`) and one crop at four stages (`crop-0` to `crop-3` on `crop`, the
 sown stage on `soil`). Fence and crop pieces are 16 by 24 and tile aligned; note 99 gives
 their anchors. The other props, on existing ramps: `rock` (stone, moss on leaf), `bush`
