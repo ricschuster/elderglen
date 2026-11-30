@@ -191,6 +191,25 @@ the chimney is a small grey block, plainer than the roof; the walls are flat cre
 to look at besides the rose, and the cottage is lower than the house; the right wall's eave
 shadow is a strong lilac. All for a shape pass (sub-agent).
 
+**Cottage shape pass** (2026-11-30, sub-agent; the PNG rewritten by a one off copy of the
+frozen seed, same size and anchor): the thatch has three soft course lines instead of five,
+each sagging a little between the hips, lifting along the rounded hips and with the
+eyebrow, broken in long runs, a lit belly above each, quiet straw tone between (dither only
+near the middle of a step, about a third of the straw strokes); darker weathered patches in
+the lower courses and lighter, newer straw toward the ridge. The ridge is a step lighter and
+stronger, its scalloped edge darker over a two row shadow, and its ends curl down the hips,
+tapering, the liggers following into the curl. The chimney is a battered fieldstone stack
+(hand laid stones, half warm ochre and half grey, on a dark cob mortar), 4 rows longer (it rises from lower on the front slope) up to
+a thick overhanging capping stone and a clay pot. The walls show the limewash
+worn thin to ochre cob at both corners and a soft drip stain under each sill; the right
+wall's eave shadow is a step softer (no bench: too crowded by the door). Review:
+`build/review/v10-shape-cottage-before-after-8x.png`, `-roof-before-after-8x.png`,
+`-walls-before-after-8x.png`, `-before-after-1x-2x.png`, `-scene-4x.png`. Left: the chimney
+rises only about 5 rows above the ridge (more height needs a taller picture, which the
+scene would clip at its top edge) and its pot is a small stub; the drip stains are faint at
+1x; the cob patches read a little as round spots; a few dithered patches remain in the
+thatch's mids; `stamps/cottage-thatch.list` still records the seed's straw placements.
+
 **The landmark oak** ("Next" item 3, structure pass, built 2026-11-30):
 `objects/oak-landmark.png` (96 by 88, anchor bottom centre of the trunk base (48, 87)), map
 scenery, not plantable. Seeded once by `objects/legacy/oak-seed.py` by the common tree's
