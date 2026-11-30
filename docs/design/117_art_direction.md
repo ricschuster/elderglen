@@ -316,6 +316,27 @@ skirt; the crown's skirt touches the beet column on the left and its top the arc
 foot (the scene has no clear 3 by 5 tile spot left). Shape pass (sub-agent) and the growth
 stages left.
 
+**Beech shape pass** (2026-11-30, sub-agent; the PNG and its `-mass` and `-wood` layers
+rewritten by a one off copy of the frozen seed, same size and anchor, the stamps and
+`beech.list` unchanged): the crown is now one high dome of four large soft masses, each
+rounded under the upper left light, with thirteen flat sprays of uneven widths and offsets
+layered inside them instead of nineteen in even tiers; the top rounds up (a narrower cap
+spray), and the low sprays sweep out past the dome and hang at their tips, so the skirt is
+the widest, softest part. A spray's lit top edge and dark underside are strong near the
+outline and fade inward, and the stamps' lit steps are cut back in the shaded inside, so the
+rims carry the texture and the middle is calm. Limbs: the up sweeping limbs are longer and
+show their smooth grey in two sky gaps that open wider toward their tops (lit left side, an
+outline on the shaded right only); the low limbs are thinner, shaded arcs that rise from
+the bole under the skirt and droop into its hanging ends, keeping their lit top (so `lint`
+counts 44 edge pixels that are not outline, on purpose). The scene spot is unchanged (the
+skirt reaches the beets no more than before). Review:
+`build/review/v10-shape-beech-before-after-8x.png`, `-scene-before-after-4x.png`,
+`-lineup-4x.png`. Left: the crown's middle is a little plain and dark now (the calm inside
+went far); the two limb gaps read a little as a pair of eyes at lineup size; the left and
+right edges still run near straight down the canvas sides for a stretch; the hanging skirt
+tips are blocky; the sprays inside the masses are faint, so the layering reads mostly at
+the rims.
+
 **The growable ash, grown stage** ("Next" item 3, structure pass, built 2026-11-30):
 `objects/ash.png` (48 by 80, anchor bottom centre of the trunk base (24, 79), a one tile
 base, inside note 99's 48 by 80), seeded once by `objects/legacy/ash-seed.py` by the
