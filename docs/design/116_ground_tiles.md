@@ -74,7 +74,8 @@ map layout; the twelve map tile ids stay (ADR 0014).
   the swatch uses U2 to U5 so zones and shadows have a step either side), `earth` (Y, two
   near tones for the field earth grain), `wet` (V, the soil hue darker, step for step, the
   wet recolour), and `track` (J, three tones between dirt 2 and 3, the path, swatch round 2,
-  indices 109 to 111). The older `grass` ramp stays for the objects that use it.
+  indices 109 to 111). The older `grass` ramp stays for the objects that use it. The grass
+  pieces are drawn recoloured to `meadow` (I, indices 159 to 166, grass ramp 2026-11-30).
 
 ## How the pieces are made (ADR 0018 passes)
 
@@ -249,10 +250,19 @@ rule.
   notches from the finest octave, and never repeats.
 - **Bands,** by steps in and out from the outline: a bank of rounded earth lumps 3 to 5 px
   wide outside it (Voronoi cells, dirt 1 to 4 lit top left, dirt 1 face over the water, a
-  turf two steps down contact line beyond), none on path cells so a path meets the water;
+  grass two steps down contact line beyond, on `meadow` since the grass ramp), none on path cells so a path meets the water;
   inside, the ink rim (X0 on top and left edges, X1 elsewhere, X1 one more row under a top
-  edge), a shelf of lit pebbles 4 to 7 px wide (X4 body, X5 lit, X3 shade, X2 crevices, a
-  few X6 glints), then a dotted X7 foam line. Band widths breathe by noise.
+  edge), then the shallows (below; they replaced a shelf of lit blue pebbles with a dotted
+  X7 foam line). Band widths breathe by noise.
+- **Shallows** (shallows fix, 2026-11-30): the owner liked version 7's water near the
+  shore ("I can see the bottom"); version 8's shelf read as blue cobbles. Now a band 5 to 9
+  px wide in from the ink shows the bottom through clear water, as version 7 did: muted
+  grey cyan stones on a new `shoal` ramp (O3 near the rim, O2 further out, O1 dark and O3
+  pale stones, an O4 lit pixel top left), each stone a Voronoi cell (3 px spacing) shown
+  whole or not by its hash against a cover that falls with depth (to 0.9 at the rim), so
+  the bottom thins out in clumps into the open water, with water pixels between stones and
+  no outlines. A broken X6 line marks the drop off at the band's outer edge, and the light
+  glint lines run over the shallows (the surface on top of the bottom).
 - **Surface:** X3 with dotted diagonal lines, version 7's look: pixels on x + 2y mod 9,
   X4 where a glint noise is high, X2 on an offset line where it is low, a few X5. A deep
   zone (X2 past a depth) is supported but left out: on this pond it read as a dark block.
@@ -260,13 +270,48 @@ rule.
   by hash, only in water at least 9 px deep, each with an X2 shadow down and right.
 - **Reeds** are a standing prop (`objects/reeds.png`, 14 by 22, grass stems and blades,
   bark cattails), placed by the scene on the first water row under the clump.
-- **The game painter** must learn the field rule: once per map, draw the field into a
+- **The game painter** (not built yet) must learn the field rule, shallows included: once per map, draw the field into a
   texture with the same blur, noise, hashes and salts (all spelled out in the rules
-  `field.about`), and redraw only when a water cell changes. No palette step appended.
+  `field.about`), and redraw only when a water cell changes. The pond fix appended no
+  palette step; the shallows fix appended `shoal` (letter O, entries 154 to 158).
 - **Weak spots:** the outline is wavy and round where version 7's had straight runs and
-  sharp dents; the shelf reads as blue cobbles, busier than version 7's grey pebbles; the
-  lily pads are small; the reeds' stems are 1 px dark lines that get lost on dark grass;
+  sharp dents; the shallows' grey stones stand out harder against version 8's deeper
+  blue than version 7's did on its lighter water; the lily pads are small; the reeds' stems are 1 px dark lines that get lost on dark grass;
   the pond under the field is still all one depth.
+
+### Grass shade fix (2026-11-30)
+
+The version 8 shade zones (a quarter of the grass, one full step) read as dark blotches.
+Shade is now rarer and a half step: `below` 0.25 to 0.14, and a new optional zone field
+`mix` (0.5) keeps only that share of the zone's pixels by the zone's own 4 by 4 Bayer
+dither, a checkerboard of the two turf steps. About 7 percent of grass pixels change
+instead of 25. Sunlit is unchanged. The game painter, when it learns tone zones, takes
+`mix` the same way. Still weak: the checkerboard reads mechanical at 4x; the sunlit zones
+barely show.
+
+### Grass leftovers (2026-11-30)
+
+Open grass was darker and cooler than version 7's (mean H 126, S 81, V 51 against H
+101, S 79, V 67). The grass pieces are now drawn one turf step up through the rules'
+`recolour` table (`grass: {turf: {shift: 1}}`, a new shift form beside ramp to ramp), so
+the swatch's U2 to U5 lands on U3 to U6 with base U4; the sources keep their steps.
+Sunlit `above` 0.9 to 0.75 (a quarter of the grass one step up, U5). A new
+`zones.mix_pattern` (value noise at 0.25 and 0.125 tiles plus a per pixel hash jitter of
+0.35, cut at the share's quantile) picks the pixels a `mix` keeps, so the half step shade
+is ragged clumps, not a checkerboard. After: H 110, S 83, V 63. The game painter, when it
+learns ground and zones, applies the recolour shift and the mix pattern the same way.
+
+### Grass ramp (2026-11-30)
+
+The lift left open grass 9 degrees cooler than version 7's (U4 is a bluer green, and turf
+has no step between U4 and U5). A new ramp `meadow` (letter I, entries 159 to 166) was
+appended: eight steps, each about a turf step one up and warmer, base I3 at hue 99, value
+66. The grass pieces stay on turf and are recoloured `{"turf": "meadow"}` step for step
+(U2 to U6 drawn as I2 to I6); the zones (shade I2, sunlit I4), the bank contact (two steps
+down) and the lip and cast shadow table (one step down) now act on `meadow`. After: H 101,
+S 81, V 66 (version 7 H 101, S 78, V 67). The game painter, when it learns ground and
+zones, recolours grass to meadow and shifts on meadow the same way. Details and hex values
+in note 99, "Grass ramp (2026-11-30)".
 
 ## Order of work
 

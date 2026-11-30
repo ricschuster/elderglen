@@ -108,7 +108,7 @@
   ],
   "order_about": "Water (the pond, note 116) is a field ground (see field): its cells are drawn as grass first, then the pond is painted over every piece ground with a free outline. Without a field rule water falls back to its pieces, drawn over field earth, path and tilled soil and under grass, the bank, ink line, foam and shelf inside the water pieces (one layer).",
   "field": {
-    "about": "Field grounds (note 116, Water): drawn per pixel from the cell map instead of by pieces, so the outline is free of the 16 px grid (px field_mask and field_paint). The cells first take the grounds of the `under` letter. Outline: the ground's cells as one pixel per map pixel, a box blur of radius `blur` (edges replicated off the map; a straight edge stays on the cell line, corners round), plus value noise (as zones, seeded by the map id + ':' + ground) normalised to -0.5..0.5 times 2 * amp, cut at 0.5. Depth: steps in from the outline (1 on the rim, 4 and 8 neighbour erosions in turn), likewise out for the bank. Band widths breathe between their two numbers by noise (key map id:ground:bank or :shelf, octaves 1 and 0.4 tiles). Lumps and pebbles are Voronoi cells of one point per `spacing` square (point jitter from the variants hash of the square), shaded by the light (-0.55 x, -0.65 y from the point) with a crevice where the nearest two points are almost equally far. Surface lines: pixels with (x + 2y) mod period = phase, gated by glint noise (above or below) or a pixel hash (every), a deep tone inside the deep zone (an optional `deep` block: from, a depth in pixels, plus wobble times smooth noise and an ordered dither of `dither` px, base tone; tried on the v8 pond and left out, it read as a dark block). Decor: at most one stamp per spacing square (hash: low byte chance, next bits the stamp, then the x and y jitter), only where all its pixels are min_depth deep, with a shadow tone one pixel down and right. Hash salts: s = string hash of map id + ':' + ground; bank cells s + 11, shelf cells s + 23, shelf glints s + 5 (on 2 by 2 blocks, one in three, where the light is over `glint`), line pixels s + 7, decor s + 31. Ink: the rim pixel is `top` where the pixel above or to the left is land, else `other`; `shadow` is the next row down under a top rim. Foam: the row just inside the shelf, every `every`th pixel along x + y left out. All in world pixel coordinates, so the game painter can draw the same pixels once per map and keep them as a texture.",
+    "about": "Field grounds (note 116, Water): drawn per pixel from the cell map instead of by pieces, so the outline is free of the 16 px grid (px field_mask and field_paint). The cells first take the grounds of the `under` letter. Outline: the ground's cells as one pixel per map pixel, a box blur of radius `blur` (edges replicated off the map; a straight edge stays on the cell line, corners round), plus value noise (as zones, seeded by the map id + ':' + ground) normalised to -0.5..0.5 times 2 * amp, cut at 0.5. Depth: steps in from the outline (1 on the rim, 4 and 8 neighbour erosions in turn), likewise out for the bank. Band widths breathe between their two numbers by noise (key map id:ground:bank or :shelf, octaves 1 and 0.4 tiles). Lumps and pebbles are Voronoi cells of one point per `spacing` square (point jitter from the variants hash of the square), shaded by the light (-0.55 x, -0.65 y from the point) with a crevice where the nearest two points are almost equally far. Surface lines: pixels with (x + 2y) mod period = phase, gated by glint noise (above or below) or a pixel hash (every), a deep tone inside the deep zone (an optional `deep` block: from, a depth in pixels, plus wobble times smooth noise and an ordered dither of `dither` px, base tone; tried on the v8 pond and left out, it read as a dark block). Decor: at most one stamp per spacing square (hash: low byte chance, next bits the stamp, then the x and y jitter), only where all its pixels are min_depth deep, with a shadow tone one pixel down and right. Hash salts: s = string hash of map id + ':' + ground; bank cells s + 11, shelf cells s + 23, shelf glints s + 5 (on 2 by 2 blocks, one in three, where the light is over `glint`), line pixels s + 7, decor s + 31. Ink: the rim pixel is `top` where the pixel above or to the left is land, else `other`; `shadow` is the next row down under a top rim. Foam: the row just inside the shelf, every `every`th pixel along x + y left out. All in world pixel coordinates, so the game painter can draw the same pixels once per map and keep them as a texture. Shallows (shallows fix, 2026-11-30; replaces the shelf and foam, whose keys px still reads): the bottom seen through clear water, pixels with depth 2 to 1 + width (width breathes, key map id:ground:shallows). t = (depth - 2) / width. Stones are Voronoi cells (cells salt s + 23, `spacing`, `stretch`); each cell's hash (hash of its point's square, salt s + 29) gives pick = h mod 100 and vis = ((h >> 8) mod 100) / 100. A pixel shows the bottom where vis < min(max, (1 - t) * solid) and the gap to the next cell is at least `gap` (water shows between stones); else it stays water. Tone: `near` where t < near, else `far`; `dark` where pick < dark; `pale` where pick >= 100 - light; `lit` where the light (-0.55 x, -0.65 y) is over `lit` on a stone that is not dark. Surface lines draw over the shallows only when `over_shallows`. Edge: the drop off, depth 2 + width, every pixel but each `every`th along x + y.",
     "water": {
       "under": "g",
       "blur": 9,
@@ -130,6 +130,9 @@
         "face": "D1",
         "none_on": ["p"],
         "contact": {
+          "meadow": {
+            "shift": -2
+          },
           "turf": {
             "shift": -2
           }
@@ -140,25 +143,28 @@
         "other": "X1",
         "shadow": "X1"
       },
-      "shelf": {
-        "width": [4, 7],
-        "spacing": 4,
-        "stretch": 1.2,
+      "shallows": {
+        "width": [5, 9],
+        "spacing": 3,
+        "stretch": 1.4,
+        "gap": 0.5,
+        "solid": 1.7,
+        "max": 0.9,
+        "near": 0.3,
         "tones": {
-          "crevice": "X2",
-          "shade": "X3",
-          "body": "X4",
-          "lit": "X5",
-          "glint": "X6"
+          "near": "O3",
+          "far": "O2",
+          "dark": "O1",
+          "pale": "O3",
+          "lit": "O4"
         },
-        "lit": 0.8,
-        "shade": -1.4,
-        "crevice": 0.6,
-        "glint": 2.0
-      },
-      "foam": {
-        "tone": "X7",
-        "every": 3
+        "dark": 30,
+        "light": 15,
+        "lit": 1.2,
+        "edge": {
+          "tone": "X6",
+          "every": 3
+        }
       },
       "surface": {
         "base": "X3",
@@ -169,9 +175,27 @@
         ],
         "period": 9,
         "lines": [
-          { "phase": 0, "above": 0.45, "tone": "X4", "deep": "X3" },
-          { "phase": 4, "below": 0.38, "tone": "X2", "deep": "X1" },
-          { "phase": 0, "above": 0.66, "every": 3, "tone": "X5", "deep": "X4" }
+          {
+            "phase": 0,
+            "above": 0.45,
+            "tone": "X4",
+            "deep": "X3",
+            "over_shallows": true
+          },
+          {
+            "phase": 4,
+            "below": 0.38,
+            "tone": "X2",
+            "deep": "X1"
+          },
+          {
+            "phase": 0,
+            "above": 0.66,
+            "every": 3,
+            "tone": "X5",
+            "deep": "X4",
+            "over_shallows": true
+          }
         ]
       },
       "decor": {
@@ -197,15 +221,21 @@
     "w": ["tilled", "wet"]
   },
   "recolour": {
-    "about": "Per ground type, ramp to ramp step for step, applied when drawing that type: the wet bed is the tilled pieces recoloured (note 115 decision 6).",
+    "about": "Per ground type, ramp to ramp step for step, applied when drawing that type: the wet bed is the tilled pieces recoloured (note 115 decision 6). A value {\"shift\": n} moves that ramp's own steps instead. The grass pieces are drawn on turf and recoloured to meadow step for step (grass ramp, 2026-11-30): the swatch's U2 to U6 land on I2 to I6, base I3 (hue 99, value 66), so open grass reads warm like version 7's; the sources keep their turf steps. Before it, the grass leftovers fix lifted them one turf step ({\"turf\": {\"shift\": 1}}, base U4), but U4 was a bluer green with no step between it and U5.",
     "wet": {
       "soil": "wet"
+    },
+    "grass": {
+      "turf": "meadow"
     }
   },
   "lip": {
     "about": "A ground type with a shade sheet (grass: terrain-grass-shade-spring, note 116) first sends what is already drawn under its shade pixels one step down, then is drawn on top (rule 5's lip; later rule 6's cast shadows use the same table). step_down per ramp: shift moves along the ramp (clamped); to sends every step to one token, for the near tone ramps that have no darker step of their own; map overrides single tokens. The lip should read as one soft tone under the fringe on every ground (shape pass, 2026-11-29): field earth's bulk D2 and its Y grain go to S4 (about 6 value down, a touch less saturated) instead of D1 (18 down and redder, a hard line), and the path's track tones to Y0 (10 down) instead of D2 (nearly its own tone).",
     "step_down": {
       "turf": {
+        "shift": -1
+      },
+      "meadow": {
         "shift": -1
       },
       "dirt": {
@@ -232,7 +262,7 @@
     }
   },
   "zones": {
-    "about": "Grass tone zones (note 116), per pixel. Smooth value noise at each pixel centre in tile units ((px + 0.5) / 16), seeded by the map id (string hash as in variants): per octave [size in tiles, weight] a lattice of hashed values (the variants hash, salt + 977 * octave) smoothstep blended, then summed; the small octaves notch the edges so patches read organic, not tile shaped. Over the pixels of the map's own cells with the `on` type, pixels under the `below` quantile are shade and over the `above` quantile sunlit. Near the threshold, over `dither` of the quantile range centred on it, a 4 by 4 ordered dither (Bayer, by map pixel) blends the zone in: the soft edge. A zone is a recolour of what is beneath, its ramp moved by shift (only that ramp changes, so zones show on grass alone).",
+    "about": "Grass tone zones (note 116), per pixel. Smooth value noise at each pixel centre in tile units ((px + 0.5) / 16), seeded by the map id (string hash as in variants): per octave [size in tiles, weight] a lattice of hashed values (the variants hash, salt + 977 * octave) smoothstep blended, then summed; the small octaves notch the edges so patches read organic, not tile shaped. Over the pixels of the map's own cells with the `on` type, pixels under the `below` quantile are shade and over the `above` quantile sunlit. Near the threshold, over `dither` of the quantile range centred on it, a 4 by 4 ordered dither (Bayer, by map pixel) blends the zone in: the soft edge. A zone is a recolour of what is beneath, its ramp moved by shift (only that ramp changes, so zones show on grass alone). An optional `mix` keeps only that share of the zone pixels, a part step: the shade went from a quarter of the grass at a full step (dark blotches in version 8) to 0.14 at mix 0.5. Which pixels: with `mix_pattern`, value noise at its own octaves (sizes in tiles, seeded by map id + ':mix', normalised by the weights) plus jitter times (hash - 0.5) per pixel (the variants hash at world pixel x, y, salt = string hash of map id + ':mix' + 13), kept under its `mix` quantile over the `on` pixels, so the kept pixels clump in ragged groups (grass leftovers, 2026-11-30: the 2 by 2 checker read as a screen tone at 4x); without it the Bayer dither (0.5 a checkerboard). Sunlit `above` 0.9 to 0.75 in the same fix, so the lit patches (one step up) carry the variation as in version 7. Since the grass ramp (2026-11-30) the zones shift the meadow ramp, which the grass is recoloured to: shade I2 and sunlit I4 over the I3 base.",
     "on": "grass",
     "octaves": [
       [8, 1.0],
@@ -241,15 +271,23 @@
       [0.5, 0.05]
     ],
     "dither": 0.06,
+    "mix_pattern": {
+      "octaves": [
+        [0.25, 1.0],
+        [0.125, 0.5]
+      ],
+      "jitter": 0.35
+    },
     "types": {
       "shade": {
-        "below": 0.25,
-        "ramp": "turf",
+        "below": 0.14,
+        "mix": 0.5,
+        "ramp": "meadow",
         "shift": -1
       },
       "sunlit": {
-        "above": 0.9,
-        "ramp": "turf",
+        "above": 0.75,
+        "ramp": "meadow",
         "shift": 1
       }
     }

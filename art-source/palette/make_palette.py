@@ -97,6 +97,42 @@ RAMPS = [
     # LINEN: undyed cloth (apron, collar, eye whites); a near white, its shade a dusty rose
     # lilac (rule 1 for a white: away from yellow in the shade), its top warm cream.
     ("linen", "n", [322, 338, 352, 24, 40], [40, 28, 18, 12, 8], [44, 62, 80, 92, 99]),
+    # TIMBER (fence fix, 2026-11-30): sunlit weathered fence wood, replacing POST on the
+    # fence (POST stays for history; append only). Step for step with POST (M0 the outline,
+    # M1 the rims, M2 the body, M3 the lit band, M4 the cut top), so the fence PNGs were
+    # remapped P to M. Honey tan in the light, warm brown in the shade, M0 a warm deep
+    # brown (value 30, not near black). Rule 1: hue 12 to 43. Rule 2's weathered wood
+    # exception keeps it at saturation 46 to 74, below SIDING (84 to 88 in the mids) and
+    # BARK (86 to 90), so fence, cottage and stump read as three materials.
+    ("timber", "M", [12, 20, 30, 37, 43], [74, 68, 66, 60, 46], [30, 48, 68, 82, 94]),
+    # ROOT (crops fix, 2026-11-30): the second crop kind's root, a violet beet whose shoulder
+    # shows above the soil at the last stage, and its leaf stems. Rule 1: hue 276 in the shade
+    # bends toward red and yellow, 334 in the light; rule 2: saturation 80 down at the
+    # darkest step, only the top drops to 34. It stays apart from the house reds (SIDING,
+    # SHINGLE, PAINT: hue 344 to 48), the pot flowers and CLOTH (332 to 18, coral lit) and
+    # LINEN's dusty lilac shade (saturation 18 to 40): violet in the mids, hue 298 to 322.
+    ("root", "Z", [276, 286, 298, 310, 322, 334], [80, 78, 72, 62, 50, 34], [24, 36, 50, 64, 80, 92]),
+    # SHOAL (shallows fix, 2026-11-30): the pond bottom seen through clear shallow water,
+    # sand and pebbles tinted by the water. No water step works: they are all saturated
+    # blue (74 to 90 in the mids), so a shelf on them read as blue cobbles, not a bottom.
+    # A muted grey cyan, lighter than the open water's X3 in the light steps: saturation 18
+    # to 46 (rule 2's exception for a thing seen through a tinted layer), hue 222 in the
+    # shade to 194 in the light, so it leans toward the water's own light end. O0 the
+    # darkest pebble (rarely used), O1 dark pebbles, O2 the bottom far from shore, O3 the
+    # bottom near shore, O4 a pale pebble or sand at the edge. Letter O (shoal; free).
+    ("shoal", "O", [222, 214, 206, 200, 194], [46, 36, 28, 22, 18], [36, 50, 62, 73, 84]),
+    # MEADOW (grass ramp, 2026-11-30): the grass ground's warmer ramp. The grass pieces are
+    # drawn on TURF and recoloured to MEADOW step for step (rules `recolour.grass`), so the
+    # swatch's U2 to U6 land on I2 to I6, base I3. TURF's U4 was a bluer green (hue 108) with
+    # no step between it and U5 (96, value 77), so open grass read cooler than version 7's
+    # (mean hue 110 against 101). Each step is about a TURF step one up, 6 to 10 degrees
+    # warmer: I3 the base at hue 99, value 66; I2 the shade (one down), I1 the bank contact
+    # (two down from the base), I4 the sunlit patches (one up), I5 and I6 the blade lights.
+    # Rule 1: hue bends from 152 in the shade to 70 in the light; rule 2: saturation 78 or
+    # more from the darkest step to I4, only the blade lights and the top drop. Letter I:
+    # the last free upper case letter (land ramps are upper case).
+    ("meadow", "I", [152, 134, 116, 99, 89, 82, 76, 70], [88, 84, 82, 82, 78, 66, 52, 40],
+     [26, 39, 54, 66, 78, 88, 95, 98]),
 ]
 
 # Entry 0 is a placeholder for transparency, so palette indices match the indexed PNGs

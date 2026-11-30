@@ -3,7 +3,8 @@
 # onto the shared palette's `crop` ramp (rule 14: a fan of pointed blades, outline in the
 # darkest tone, a 1 px stem, lit tips; the crop's own ramp, teal). Run once
 # (python3 objects/legacy/crop-seed.py <out dir>, then px png per stage); the PNGs are the
-# source from then on and are not rewritten from here.
+# source from then on and are not rewritten from here. crop-0.png was redrawn in the crops
+# fix (2026-11-30): two mounds with a dark foot and a teal tip, from root-seed.py's sown().
 #
 # Each stage is 16 by 24 and tile aligned: the bottom row is the tile's bottom row, the
 # plant's root at x 7, y 20 (tile y 12). Stage 0 is sown soil (seed mounds on the `soil`

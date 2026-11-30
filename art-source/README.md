@@ -35,21 +35,28 @@ file written before later ramps were appended only warns ("older palette"): its 
 match, the new ones are black padding; `px repalette <png>` refreshes it, indices unchanged.
 
 `palette/materials.txt` lists material groups for the outline check, one per line
-(`leaf,emerald`; the building parts; a person, `skin,hair,cloth,linen`; the props' parts).
+(`leaf,emerald`; the building parts; a person, `skin,hair,cloth,linen`; the props' parts;
+the crops, `leaf,root`, `soil,crop`, `soil,leaf`, `wet,crop` and `wet,leaf`; the grass
+ground, `turf,meadow`).
 Ramps in a group are one material, so a seam between them is not an edge. A ramp may sit
 in more than one group: two ramps are one material when some group holds both (stone is
-one with leaf for moss on a rock and one with siding for a barrel's hoops, but leaf and
-siding stay apart). `lint` and `check-all` read it by default; `--group` adds a group,
+one with leaf for moss on a rock and one with siding for a barrel's hoops; the cottage's
+group holds siding, shingle, trim, glass, paint, stone and leaf together, so its chimney,
+lantern, ivy and window box leaves are inner parts, not edges). `lint` and `check-all` read it by default; `--group` adds a group,
 `--no-materials` ignores the file.
 
 Objects drawn so far (style target v8, note 99 "Built so far for version 8"): the tree,
-the cottage (`house`, 118 by 74, seeded by `objects/legacy/house-seed.py`), the villager (front and side), the fence (`fence-post`, `fence-post-v2`,
-`fence-rail` on `post`) and one crop at four stages (`crop-0` to `crop-3` on `crop`, the
-sown stage on `soil`). Fence and crop pieces are 16 by 24 and tile aligned; note 99 gives
+the cottage (`house`, 118 by 74, seeded by `objects/legacy/house-seed.py` with its structure, shape and hand pass fixes; since the hand pass (2026-11-30) the PNG is the source and carries hand edits, so the seed is frozen and refuses to write over it), the villager (front and side), the fence (`fence-post`, `fence-post-v2`,
+`fence-rail` on `timber`, letter `M`, appended in the fence fix; `post` is no longer used) and two crops at four stages: the kale (`crop-0` to `crop-3` on `crop`) and the root crop,
+a beet (`root-0` to `root-3`: leaves on `leaf`, stems, midribs and the shoulder on `root`,
+letter `Z`, appended in the crops fix; seeded by `objects/legacy/root-seed.py`). Each
+sown stage is a low `soil` ridge with two small sprouts in the crop's green; `crop-0-wet`
+and `root-0-wet` are the same on watered soil (`wet`), for stage 0 on a watered tile
+(crops leftovers, `objects/legacy/crops-leftovers-patch.py`). Fence and crop pieces are 16 by 24 and tile aligned; note 99 gives
 their anchors. The other props, on existing ramps: `rock` (stone, moss on leaf), `bush`
 (leaf, rose berries on cloth; mass map `bush-mass`, leaves from `stamps/bush.list`), `bin`
 and `barrel` (siding wood, stone iron, a dirt gold hasp), `stump` and `twig` (bark),
-`tall-grass` (grass), `pot-rose` and `pot-gold` (roof terracotta, leaf, cloth or dirt
+`tall-grass` (meadow, recoloured from grass), `reeds` (meadow stems, recoloured from grass, bark cattail heads), `pot-rose` and `pot-gold` (roof terracotta, leaf, cloth or dirt
 flowers), `mushrooms` (roof caps, linen stems) and `dock` (siding, two tiles wide).
 Seeded once by `objects/legacy/props-seed.py`; note 99 gives each one's size and anchor.
 
@@ -156,8 +163,10 @@ through `txt` and `png`.
 ## Terrain
 
 Ground autotiles (note 116, dual grid and piece names from note 115) live in `terrain/`.
-Ground ramps: `turf` (grass ground, swatch on U2 to U5, zones and shadows by step
-shifts), `dirt` 2 plus `earth` (field earth grain), `dirt` 3 plus `grain` (path), `soil`
+Ground ramps: `turf` (grass ground sources, swatch on U2 to U5) and `meadow` (letter `I`,
+entries 159 to 166, appended in the grass ramp fix: the rules' `recolour.grass` draws the
+grass pieces turf to meadow step for step, U2 to U6 as I2 to I6, base I3; zones, the bank
+contact and shadows shift meadow steps), `dirt` 2 plus `earth` (field earth grain), `dirt` 3 plus `grain` (path), `soil`
 (tilled), `wet` (watered, the soil pieces recoloured step for step) and `water` (the
 pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
 
@@ -191,7 +200,8 @@ pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
   first sends what is drawn under each grass piece's shade cell one step down (the lip,
   rules `lip.step_down`). The zone types (`shade`, `sunlit`, rules `zones`) are pixels
   picked by noise seeded by `--map-id` (default the map file name), with an ordered
-  dither at the edge, drawn as a turf recolour (no sheet).
+  dither at the edge, drawn as a step shift on the `meadow` ramp the grass is recoloured to
+  (no sheet).
   `terrain/preview-map.txt` is the test field.
 - **Spring pieces (note 116 step 4).** Sources per ground: `<ground>-spring-swatch.png`,
   `<ground>-spring-mask.png` (plus name file) and `<ground>-spring-stamps.list` (lit blade
@@ -220,9 +230,11 @@ pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
   **Field ground (pond fix):** with the rules' `field.water` block, `px dualgrid` no
   longer draws water by pieces: the water cells are drawn as grass, then the pond is
   painted per pixel over every ground (`field_mask`, `field_paint`): a free outline from
-  the blurred cell map plus world noise, a lumpy bank outside it, an ink rim, a pebble
-  shelf, dotted foam, dotted diagonal glints and lily pads (`stamps/water-lily*.png`)
-  scattered by hash. Tune it in the rules, not in the pieces; the pieces are the fallback.
+  the blurred cell map plus world noise, a lumpy bank outside it, an ink rim, the
+  shallows (the bottom seen through clear water: muted stones on the `shoal` ramp, letter
+  `O`, entries 154 to 158, appended in the shallows fix, with water between them, thinning
+  out to a broken X6 drop off line), dotted diagonal glints and lily pads
+  (`stamps/water-lily*.png`) scattered by hash. Tune it in the rules, not in the pieces; the pieces are the fallback.
   Reeds are a prop, `objects/reeds.png`.
 - **`terrain/dualgrid-rules.json`** holds the rules as data, for px and later the game's
   painter: `corner_bits` (tl 8, tr 4, bl 2, br 1), `pieces` (corner mask to piece name),
@@ -230,9 +242,9 @@ pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
   joins the `across` pair drawn when another type's diagonal join crosses the spot;
   `guard`: corners that stay round beside a straight edge of 2), `variants` (suffixes and
   the hash, spelled out), `base`, `order`, `letters` (map letter to ground types; `~` is water, `w` is
-  tilled and wet), `recolour` (`wet`: soil to wet, step for step), `lip` (the one step
+  tilled and wet), `recolour` (`wet`: soil to wet, `grass`: turf to meadow, step for step), `lip` (the one step
   down per ramp, with a per token `map`; field earth goes to S4 and path to Y0) and
-  `zones` (noise octaves, the dither band, the shade and sunlit quantiles and their turf
+  `zones` (noise octaves, the dither band, the shade and sunlit quantiles and their meadow
   shifts), and `diagonal.strip` (strip cells: suffix and offset per ground).
   `variants.checker_from` (4): with that many versions, spots side by side pick
   from alternate halves so neighbours never match. `diagonal.offset` sets the diagonal

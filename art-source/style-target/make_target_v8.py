@@ -176,15 +176,23 @@ for gx, gy in [(11, 2), (14, 4), (16, 6), (10, 9), (8, 11), (19, 1), (12, 5), (2
     stand("tall-grass", gx * T, gy * T)
 
 # Crops on the beds: stage by row as version 7 (rows 7 to 10, stages 0 to 3), two gaps.
-crops = [load(f"crop-{s}") for s in range(4)]
+# Two beds side by side (crops fix): the kale on cols 1 to 3, the root crop (beet) on
+# cols 4 to 6, its last two rows on the watered patch. Stage 0 on a watered cell takes the
+# `-wet` picture (crops leftovers: the sown ridge is soil, recoloured like the bed).
+kale = [load(f"crop-{s}") for s in range(4)]
+beet = [load(f"root-{s}") for s in range(4)]
+sown_wet = {"crop": load("crop-0-wet"), "root": load("root-0-wet")}
 for cx in range(1, 7):
+    kind = "crop" if cx <= 3 else "root"
+    crops = kale if kind == "crop" else beet
     for st, ry in [(0, 7), (1, 8), (2, 9), (3, 10)]:
         if (cx, ry) in [(3, 8), (6, 9)]:
             continue
         x0, y0 = cx * T, (ry + 1) * T - 24
         if st:
             shadow(x0 + 9, y0 + 21, 3 + st, 1.3, 1)
-        stand(crops[st], x0, y0)
+        spr = sown_wet[kind] if st == 0 and MAP[ry][cx] == "w" else crops[st]
+        stand(spr, x0, y0)
 
 # Reeds on the pond's bank (near version 7's (13, 7) and (18, 7), plus one on the left
 # shore): each clump's base sits on the first water row under its centre column, found from
@@ -195,13 +203,15 @@ for rx, ty in [(14 * T + 2, 7), (18 * T + 6, 7), (12 * T + 1, 9)]:
     wy = ty * T + int(np.argmax(col))
     stand("reeds", rx, wy - 20)  # the tuft's bottom row one pixel into the water
 
-# Flat: twigs (centre on the tile centre) and the dock (top left on cell (14, 9)).
+# Flat: twigs (centre on the tile centre) and the dock (top left 4 pixels left of cell
+# (14, 9), so its deck covers the bank outline and meets the path's end).
 twig = load("twig")
 for wx, wy in [(15, 2), (8, 7), (17, 6)]:  # (14, 2) in v7; one tile right, off the fence post tops
     flat.append((twig, wx * T + 8 - 6, wy * T + 8 - 3))
 dock = load("dock")
-flat.append((dock, 14 * T, 9 * T))
-band(14 * T + 2, 16 * T + 2, 9 * T + 16, 9 * T + 20, 1)  # under the deck, on the water
+DOCK_X = 14 * T - 4
+flat.append((dock, DOCK_X, 9 * T))
+band(DOCK_X + 2, DOCK_X + 2 * T + 2, 9 * T + 16, 9 * T + 20, 1)  # under the deck, on the water
 
 # ---------------------------------------------------------------- compose
 

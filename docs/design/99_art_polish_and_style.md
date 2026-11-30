@@ -353,7 +353,7 @@ Built so far for version 8:
   | `pot-rose`, `pot-gold` | 10 by 14 | bottom centre (5, 13) | roof, leaf, cloth or dirt | pair at (3, 4) |
   | `mushrooms` | 12 by 9 | bottom centre (6, 8) | roof, linen | (18, 3) |
   | `twig` | 12 by 6 | flat, centre (6, 3) | bark | (14, 2), (8, 7), (17, 6) |
-  | `dock` | 32 by 20 | flat, top left on the left dock cell | siding | cells (14, 9) and (15, 9) |
+  | `dock` | 32 by 20 | flat, top left on the left dock cell | siding | cells (14, 9) and (15, 9), 4 px left (top left x 220, y 144) |
 
   The dock's deck is rows 0 to 15 (its front edge rows 14 and 15); the two posts, rows 16
   to 19, hang into the water row below, drawn over the water pieces and under standing
@@ -400,8 +400,314 @@ Built so far for version 8:
   steps onto the plaza, ivy on the left corner. No palette entry appended; one material
   group added (stone and leaf with the house parts). Seeded by
   `objects/legacy/house-seed.py`; the old facade crop is `objects/legacy/house-front.png`.
-  The bin moved 6 px right and the pots 2 to 3 px left, clear of the eave and steps. Shape
-  and hand passes still to do.
+  The bin moved 6 px right and the pots 2 to 3 px left, clear of the eave and steps.
+
+  **House shape pass (2026-11-30).** Built into `objects/legacy/house-seed.py` (rerun it
+  until the hand pass starts; the PNG is the source after that), same size and anchor.
+  Shingles are courses of rounded 8 by 5 tongues staggered 4 px, a shade row under each
+  course, the tip lit 2 px deep, a tile a step darker or lighter now and then by hash. Hip
+  faces left and right of a hip cap line: the left hip two steps lighter, the right one a
+  step darker, the edge boards lit left and shaded right; ridge cap joints, its right end
+  in shade. Warm fieldstone chimney: blocks of varied width, stone bodies with a pale sand
+  (`D4`) lit corner, some sand faced, dark rust mortar (`D0`, stone 1 on the shade side),
+  the right three columns shaded, a cap slab with a lit top and a dark flue, a shade row at
+  its foot. Deck boards with lit top edges, staggered end joints with nail heads, grain
+  streaks and a lantern light pool. Steps with a lit tread, a bright nosing, a shaded
+  riser, lit left and shaded right ends. Ivy in clusters of 3 by 3 pointed leaves, lit
+  tips, siding showing between. The lantern is bigger (7 by 11), left of the door on a
+  bracket, with a two step glow on the siding. A last pass sets any silhouette pixel off
+  step 0 or 1 to step 0 (the 6 stray ivy pixels). No palette entry or material group
+  added. Review: `art-source/build/review/house-fix-4x.png` (version 7, the structure
+  pass, the shape pass; git ignored). Still weak, for the hand pass: the roof is darker
+  and redder than version 7's terracotta and the tongue tips read a little as spots; the
+  hip faces carry the front's horizontal courses instead of their own; the chimney's
+  regular 2 px courses read closer to brick than fieldstone; the ivy is still crowded at
+  the corner; the lantern bracket is plain; windows and door are untouched.
+
+  **House hand pass (2026-11-30).** Same size and anchor. Systematic fixes went into
+  `objects/legacy/house-seed.py` (sections marked "Hand pass"), it was rerun once, then the
+  PNG was patched with `px txt` / `px png`. **From now on `objects/house.png` is the
+  source**: the seed is frozen (its header says so and it refuses to write over
+  `objects/house.png`; give it another path to experiment). Roof: the tongue lifted about
+  a step toward version 7's terracotta (body on shingle 4 and 5, a lit shingle 6 band, a
+  shingle 2 shade row instead of 1), the tip a 2 px lit band instead of a single bright
+  pixel, so tiles read as rounded tongues, not dots. Hips: their own courses, 4 px bands
+  running parallel to the 45 degree rake, lit on the down slope side, joints every 5 px
+  staggered per band; the left hip lit, the right a step or two darker. Chimney: a hand
+  drawn stone map (one letter a stone) of varied, rounded fieldstones, lit tops, shaded
+  feet and right sides, grey mortar (stone 1) in uneven gaps, a sand glint on some stones;
+  no courses. Ivy: one full cluster where the vine turns under the eave, small clusters and
+  single leaves below and along, a drooping tip; the siding shows between. Lantern: a wall
+  plate on the door frame, an arm with a lit top, a curl at its tip and a diagonal brace.
+  Windows: a sky gradient in the glass (the head's shade row, lighter above, darker low),
+  two diagonal glints per pane (mirrored on the right pane), a lit sill on the left window
+  with a two step shade on the siding under it. Door: redrawn with stiles and rails, a
+  glazed upper light, two sunk lower panels (shaded top and left, lit bottom and right),
+  the lintel's and jamb's shade across its top and left, a brass knob on the siding ramp
+  (the material group). Cleanup: one trim pixel inside the ivy fixed by hand; `px lint`
+  shows 0 outline violations. No palette entry or material group added. Review:
+  `art-source/build/review/house-fix-4x.png` (version 7, structure, shape, hand pass; git
+  ignored). Still weak: tongues still read a little blocky (full height joints, rounding
+  only at the bottom corners); the right hip's diagonal texture is busy at 4x; the chimney
+  is dimmer and greyer than the cottage's warmth and could use a warmer cap; ivy leaves sit
+  dark against the eave shade; deck and steps were not touched in this pass. These are
+  follow-ups for a later hand pass (owner or artist, Aseprite).
+
+  **Grass shade fix (2026-11-30).** The shade zones read as dark blotches in open grass:
+  a quarter of the grass one full turf step down, in patches several tiles across. Rules
+  `zones.types.shade`: `below` 0.25 to 0.14 (rarer and smaller patches) and a new `mix`
+  0.5 (px `zone_masks`: only that share of the zone's pixels, by the same Bayer dither, so
+  a checkerboard of the two turf steps, a half step). Shade now covers about 7 percent of
+  the grass pixels instead of 25; sunlit (above 0.9, one step up) and the dither band are
+  unchanged. No palette entry added; house, pond, fence and crops untouched. The game
+  painter does not read the rules table yet, so the game is not affected. Review:
+  `art-source/build/review/grass-fix-4x.png` (version 7, version 8 before, after; same
+  crop; git ignored). Still weak: at 4x the checkerboard reads as a mechanical screen tone
+  (fine at 1x); the grass base is still darker and cooler than version 7's, whose
+  variation came from warm lit patches more than shade; the sunlit zones barely show.
+
+  **Fence fix (2026-11-30).** The fence read dark and dull beside version 7's (the `post`
+  ramp: value 24 to 66, saturation 42 to 68). A new ramp `timber`, letter `M`, entries 143
+  to 147, appended at the end of `palette/make_palette.py` (append only; `post` is kept but
+  no longer used): M0 `#4c1f14` (hue 12, saturation 74, value 30), M1 `#7a4327` (20, 68,
+  48), M2 `#ad743b` (30, 66, 68), M3 `#d1a154` (37, 60, 82), M4 `#f0d081` (43, 46, 94).
+  Sunlit weathered wood: honey tan in the light, warm brown in the shade, the outline a warm
+  deep brown, not near black (rule 3); hue swings 31 degrees toward yellow in the light
+  (rule 1); saturation 46 to 74 (rule 2's weathered wood exception), below `siding` and
+  `bark` (84 to 90 in the mids), so fence, cottage and stump stay three materials. No
+  material group (posts and rails are one ramp). The ramp is step for step with `post`, so
+  `fence-post.png`, `fence-post-v2.png` and `fence-rail.png` keep their shape and hand pass
+  and were remapped P to M (the seed was not rerun: the PNGs carry hand edits); their `-4x`
+  previews redrawn on turf 4. The game does not read the palette, so it is not affected.
+  Review: `art-source/build/review/fence-fix-4x.png` (version 7, version 8 before, after;
+  same crop; ramp swatches of `post`, `timber`, `siding` and `bark`; git ignored). Still
+  weak: about a third of each post's pixels are M0 and another quarter M1 (the outline
+  plus dark rims both sides of rule 8's band), so it reads heavier than version 7's lighter, flatter posts; the rail's grain
+  marks and nail dots are regular; the lit band could carry a little more highlight at the
+  cut top; no pieces for a fence running up and down the map.
+
+  **Crops fix (2026-11-30).** The sown row (stage 0) barely showed on tilled soil and there
+  was only one crop kind. A second kind, a root crop (a beet), chosen over a staked crop
+  because it stays low inside its tile: a stake and fruit stand taller than the kale and
+  would crowd the row above in the four row beds, while the beet's coloured shoulder adds a
+  ground level accent, as version 7's root crop did. `art-source/objects/root-0.png` to
+  `root-3.png`, 16 by 24, anchors as `crop-0` to `crop-3` (root at x 7, y 20): two sown
+  mounds with a leaf green tip, a sprout with two round leaves on a violet stem, three
+  young oval leaves with violet midribs, and the grown tuft of five leaves over the violet
+  shoulder of the root. Leaves on `leaf` (greener and yellower than the kale's teal
+  `crop`), so the two kinds read apart at a glance. Seeded once by
+  `objects/legacy/root-seed.py`, then a hand edit of the shoulder (rounder dome). New
+  ramp `root`, letter `Z`, entries 148 to 153, appended at the end of
+  `palette/make_palette.py`: Z0 `#2a0c3d` (hue 276, saturation 80, value 24), Z1
+  `#4b145c` (286, 78, 36), Z2 `#7c2480` (298, 72, 50), Z3 `#a33e92` (310, 62, 64), Z4
+  `#cc66a7` (322, 50, 80), Z5 `#eb9bbd` (334, 34, 92). Violet in the mids, bending toward
+  red in the light (rule 1), saturation high to the darkest step (rule 2); it stays apart
+  from the house reds (`siding`, `shingle`, `paint`, hue 344 to 48), the pot flowers and
+  `cloth` (332 to 18, lit coral) and `linen`'s low saturation lilac. Material groups
+  `leaf,root`, `soil,crop` and `soil,leaf` added. Stage 0: `crop-0.png` redrawn (the
+  seed was not rerun; stages 1 to 3 untouched): two mounds, each with a lit top, an S0
+  foot that reads as its shadow on the S2 bed, and a 2 px tip in the crop's own colour
+  (teal for the kale, leaf green for the beet), so the sown row reads at 1x on dry and on
+  watered soil. Placement: two beds side by side in the same tilled block, the kale on
+  cols 1 to 3 and the beet on cols 4 to 6, stage by row as before (rows 7 to 10), the
+  same two gaps; the beet's last two rows stand on the watered patch. No other object
+  moved. The game does not read the palette, so it is not affected. Review:
+  `art-source/build/review/crops-fix-4x.png` (version 7 beds, version 8 before, after at
+  4x and 1x; both kinds' stage strips at 8x on dry and wet soil; ramp swatch of `root`
+  beside `cloth`, `linen`, `siding`, `shingle`, `paint`, `leaf` and `crop`; git
+  ignored). Still weak: the beet's lit leaf tops (L5) read lime and loud beside the
+  kale, close to the tree cap problem; its grown leaves merge into one round mass with
+  few dark gaps between them; on watered soil the mounds are lighter than the bed, so
+  they read as dry heaps; at 1x the stage 0 tips are single specks; no staked crop yet.
+
+  **Shallows fix (2026-11-30).** Owner: version 7's water close to shore looked like
+  seeing the bottom; version 8's was unclear (the rest of version 8's water stays). Version
+  7 built its shelf as mid grey stones (a dark grey and a pale grey for some) mixed about
+  half and half with the water tone, clumped rather than outlined, thinning out with
+  distance from the bank, edged on the water side by a broken pale cyan line. Version 8's
+  shelf was lit blue pebbles with dark crevices and a dotted foam row, all on the saturated
+  water ramp, so it read as blue cobbles. Now the shelf and foam are gone and a shallows
+  band (note 116, "Shallows") does what version 7 did: muted stones on a new ramp `shoal`,
+  letter `O`, entries 154 to 158 (grey cyan, saturation 18 to 46, hue 222 to 194), whole
+  Voronoi stones shown or hidden by hash with a cover that falls with depth, water between
+  them, a broken X6 drop off line, glints over the top. Bank, ink, open water, glints, lily
+  pads and reeds unchanged. Review: `art-source/build/review/shallows-fix-4x.png` (version
+  7, version 8 before, after, same crop at 4x; version 7 and after shore at 8x; git
+  ignored). It reads as seeing the bottom again. Still weak: version 8's open water is
+  deeper and more saturated than version 7's, so the grey stones contrast harder and look
+  a little laid on; the stones keep one tone set across the band instead of sinking into
+  the blue with depth (they only thin out); the 3 px cells look slightly square at 8x; the
+  drop off line is an even dash. The game painter's water field rule (not built yet) takes
+  the shallows block instead of the shelf and foam when it is built.
+
+  **House leftovers (2026-11-30).** The four leftovers of the house hand pass, edited on
+  `objects/house.png` in place (the seed stays frozen) by a one-off patch kept as a record,
+  `objects/legacy/house-leftovers-patch.py` (it refuses to run over the patched PNG). Same
+  size, anchor and palette; no palette entry or material group added. Roof: the front
+  tongues have short joints, a dark notch only at the bottom that fades up over three rows
+  and is gone in the shade row, softer rounded bottoms (corners two steps down, the tip lit
+  in the middle), and the shade row a step darker under the lip and notch of the course
+  above; each tile keeps its hash variation and the ridge and chimney shades. Right hip:
+  calmer bands (shingle 4 and 3 instead of 5 to 3), joints every 9 px instead of 5 and at
+  shingle 2 only two pixels long, still a step under the front. Chimney: warm dark rust
+  mortar (dirt 0) instead of grey stone 1, sand (dirt 4) lit tops on most stones, stone
+  bodies and feet a step lighter off the shaded right columns, a cap with a sand top and a
+  sand to stone 4 front face. Ivy: leaves and vine under the eave (rows 31 to 37) lifted a
+  step, lit tips unchanged. `px lint` shows 0 outline violations. Review:
+  `art-source/build/review/house-weak-fix-4x.png` (version 7, before, after at 4x; roof,
+  right hip, chimney and ivy before and after at 8x; git ignored). Still weak: the tongues
+  read rounder but still as an even grid of bright scales, busier and redder than version
+  7's flatter terracotta; the warm mortar covers about 40 percent of the chimney, so at 4x
+  it reads a little brown and busy (stones would need redrawing larger to fix that); the
+  lifted ivy under the eave is now lighter than the leaves below it.
+
+  **Fence leftovers (2026-11-30).** The leftovers of the fence fix, edited on
+  `objects/fence-post.png`, `fence-post-v2.png` and `fence-rail.png` in place (the seed
+  stays frozen) by a one-off patch kept as a record, `objects/legacy/fence-leftovers-patch.py`
+  (it refuses to run over the patched PNGs). Same sizes, anchors and `timber` ramp; no
+  palette entry or material group added. Posts: the lit side rim is gone (that column two
+  steps up, the next three one step up), so the outline stays on the silhouette and the
+  shade side keeps one M1 rim and an M2 column; the band just off centre is now M4, the
+  knot and chip lifted with their columns. M1 falls from 27 to 15 percent of a post's
+  pixels, M3 and M4 rise from 11 to 42 percent; M0 stays at 31 percent, because every M0
+  left is silhouette (an 8 px post with a one pixel outline) or a knot, and the outline
+  rule keeps it at step 0. This bends rule 8 toward version 7: a dark rim on the shade
+  side only. Cut top: the top face is M4 across, the row under it a step darker than the
+  body, so the cut edge reads. Rail: in the 8 px that show between two posts the two even
+  vertical grain marks and the two lit nail dots are replaced by a small knot on the upper
+  rail, horizontal streaks of different length and place on each rail, and a single dark
+  nail on the lower rail. `px lint` shows 0 outline violations. `-4x` previews redrawn on
+  turf 4; the target rerun. Review: `art-source/build/review/fence-weak-fix-4x.png`
+  (version 7, before, after, same crop at 4x; the three pieces before and after at 8x; git
+  ignored). The posts now read light and flat like version 7's. Still weak: every bay
+  shows the same rail, so the knot and nail repeat along the fence (a second rail piece
+  would break it); the full length M4 band is a little mechanical at 4x; the timber is
+  tan where version 7's fence is orange, and the posts stand taller and pointier; no
+  pieces for a fence running up and down the map.
+
+  **Crops leftovers (2026-11-30).** The four leftovers of the crops fix, edited on
+  `objects/crop-0.png` and `root-0.png` to `root-3.png` in place (the seeds stay frozen) by
+  a one-off patch kept as a record, `objects/legacy/crops-leftovers-patch.py` (it refuses
+  to run once no beet leaf is on L5). Same sizes and anchors (root at x 7, y 20, feet on
+  row 21); no palette entry added. Beet leaves: capped at L4, so the lit edge is L4 over an
+  L3 body with L2 shade and no lime step stands beside the kale's teal (the emerald step
+  was considered and left out: as bright and saturated as L5, only a little less
+  yellow). Grown beet (`root-3`): the tuft redrawn as five separate leaves, a tall centre
+  leaf with its violet midrib, two fanned mid leaves and two low side leaves, with
+  transparent notches between the tips and one pixel L0 gaps where a front leaf covers a
+  back one; the side leaves carry an L2 crease and short Z2 stems at the base, so the
+  violet stays on the centre and the root. The root and its hand edited shoulder are
+  unchanged. Sown row (stage 0, both kinds): the two mounds became one low ridge across
+  the tile (lit S4 top, S3 body, S0 foot) with two three pixel sprouts, two leaf tips over
+  a stem, at x 4 and 12, so beds side by side carry the ridge on as a line and the
+  sprouts every 8 px; kale on C4 to C2, beet on L4 to L2. Watered soil: new pictures
+  `crop-0-wet.png` and `root-0-wet.png`, the stage 0 pictures with the soil recoloured to
+  `wet` step for step, which `make_target_v8.py` uses for stage 0 on a watered cell (map
+  letter `w`). Chosen over relative tones: the dry bed is S2 and the wet bed V2 (value 60
+  against 44), so a fixed ridge top light enough to read on the dry bed is a dry heap on
+  the wet one, and a dark enough one vanishes on the dry bed; the watered bed is already
+  the dry bed recoloured (note 115 decision 6), and the game can swap the picture with
+  the tile's watered state as it swaps the ground. Material groups `wet,crop` and
+  `wet,leaf` added. No stage 0 stands on the watered patch in the target, so the wet
+  pictures show only in the review strips. `px lint` shows 0 violations against another
+  material (the sprouts and ridge top, which have no outline at this size, and a few
+  stem pixels touch transparency off step 0, on purpose). `-4x` previews redrawn on soil
+  2 (the wet ones on wet 2); the target rerun. Review:
+  `art-source/build/review/crops-weak-fix-4x.png` (version 7 beds, before, after at 4x
+  and 1x; both kinds' stage strips before and after at 8x on dry and wet soil; git
+  ignored). Still weak: the grown beet's tuft is now open but a little stiff, a tall
+  centre leaf over symmetric pairs, and darker than the kale at 1x; the side leaves are
+  thin, three pixels across; stage 1 and 2 beet leaves keep their L4 lit tops, still the
+  most saturated green on the beds; the ridges of beds side by side leave a 2 px gap at
+  each tile edge; no staked crop yet.
+
+  **Grass leftovers (2026-11-30).** The leftovers of the grass shade fix: the version 8
+  grass was darker and cooler than version 7's, the half step shade read as a screen tone
+  at 4x, and the sunlit zones barely showed. Measured as the mean hue, saturation and
+  value of the green pixels in the open grass right of the path (1x, x 160 to 320, y 0
+  to 120, the tree left out): version 7 H 101, S 79, V 67; version 8 before H 126, S 81,
+  V 51; after H 110, S 83, V 63. Three rule changes in `terrain/dualgrid-rules.json`, no
+  palette entry added, no source PNG changed: (1) base lift, `recolour.grass` is now
+  `{"turf": {"shift": 1}}` (px `recolour_lut` takes a shift as well as a ramp), so the
+  grass pieces (swatch U2 to U5, base U3) are drawn one turf step up, base U4 (hue 108,
+  value 64), blade lights U6 (hue 86); (2) sunlit `above` 0.9 to 0.75, a quarter of the
+  grass one step up (U5, hue 96, value 77), so the warm lit patches carry the variation
+  as in version 7; the shade (0.14, `mix` 0.5) now sits at the old base U3; (3) a new
+  `zones.mix_pattern` (octaves 0.25 and 0.125 tiles, `jitter` 0.35): the pixels a `mix`
+  keeps are picked by small value noise plus a per pixel hash jitter, cut at the share's
+  quantile, so the shade is ragged clumps of 1 to 4 px instead of a 2 by 2 checker. The
+  bank (its turf contact goes two steps down, now to U2), the path and field earth lips
+  and the tall grass still read against the lighter grass. px selftest derives the sunlit
+  share from the rules and checks the pattern clumps; `terrain/preview-4x.png` and the
+  target rerun. The game painter does not read the rules table yet (nothing in `src/`
+  reads it), so the game is not affected; when it does, it takes the grass lift and the
+  mix pattern from the table. House, pond, fence, crops and props untouched. Review:
+  `art-source/build/review/grass-warm-fix-4x.png` (version 7, before and after on the
+  same crop at 4x with the numbers, the whole scene before and after at 2x; git
+  ignored). Still weak: the hue is 9 degrees cooler than version 7's, since U4 is a bluer
+  green than version 7's base and the turf ramp has no step between U4 and U5 (appending
+  one would break the ramp's order; a warmer turf ramp is a palette decision); the tall
+  grass and tree crown now read darker than the ground (as in version 7); the shade
+  clumps are sparse at 7 percent and read as texture more than patches.
+
+  **Dock moved (2026-11-30).** Since the pond fix the bank outline and a pixel of water sat between the path's end and the deck, so the dock moved 4 px left (top left x 220, y 144): the deck covers the outline and the path runs onto it, the posts stay in the water; map letters unchanged. Review: `art-source/build/review/dock-fix-4x.png`.
+
+  **Grass ramp (2026-11-30).** The leftover of the grass leftovers: open grass stayed 8 to
+  9 degrees cooler than version 7's, because turf's U4 is a bluer green and turf has no
+  step between U4 and U5. The owner approved a warmer grass ramp, appended (no existing
+  entry changed): `meadow`, letter `I` (the last free upper case letter), entries 159 to
+  166, eight steps, each about a turf step one up and 6 to 10 degrees warmer. I0 `#084227`
+  (H 152, S 88, V 26); I1 `#106323` (134, 84, 39), the bank contact; I2 `#208a19` (116,
+  82, 54), the shade; I3 `#4fa81e` (99, 82, 66), the base; I4 `#7cc72c` (89, 78, 78), the
+  sunlit patches; I5 `#aae04c` (82, 66, 88) and I6 `#d1f274` (76, 52, 95), the blade
+  lights; I7 `#e9fa96` (70, 40, 98), headroom for sunlit on a light. Rule 1: hue bends
+  from 152 to 70 toward yellow in the light; rule 2: saturation 78 or more up to I4.
+  Rules in `terrain/dualgrid-rules.json`: `recolour.grass` is now `{"turf": "meadow"}`,
+  step for step (the swatch's U2 to U6 land on I2 to I6, base I3; the leftovers fix's
+  shift form stays in px); both zones shift `meadow` (shade I2, sunlit I4); the bank
+  `contact` shifts `meadow` two steps down (turf kept beside it); `lip.step_down` gains
+  `meadow` one step down, so cast shadows step the grass down too. No source PNG changed;
+  `palette/materials.txt` gets a `turf,meadow` group. Measured as before (green pixels,
+  1x, x 160 to 320, y 0 to 120, tree left out): version 7 H 101, S 78, V 67; version 8
+  before H 109, S 83, V 64; after H 101, S 81, V 66. The bank contact line, the path and
+  field earth lips, the shade clumps and the tall grass still read; the tree crown, darker
+  and cooler, now stands off the ground more clearly. Object renders (`px render --bg
+  grass`) use the old `grass` ramp and were not changed. House, pond, fence, crops and
+  props untouched. The game painter does not read the palette or the rules table yet
+  (nothing in `src/` reads them); when it does, it must load the palette with entries 159
+  to 166, recolour grass pieces turf to meadow step for step and shift zones, bank contact
+  and cast shadows on `meadow`. Review: `art-source/build/review/grass-ramp-4x.png`
+  (version 7, before and after on two crops at 4x with the numbers, the whole scene before
+  and after at 2x, turf and meadow swatches; git ignored). Still weak: the tall grass
+  (old `grass` ramp, hue 88 to 158) now reads cooler and darker than the ground; the I4
+  sunlit patches and I5 blade tips lean lime at 4x; 11 more PNGs warn "older palette"
+  until `px repalette`.
+
+  **Tall grass on meadow (2026-11-30).** The owner approved moving the tall grass onto the
+  `meadow` ramp. `objects/tall-grass.png` was repaletted (indices unchanged) and recoloured
+  step for step, G0 to G5 as I0 to I5 (`px recolour`), shape and hand edits kept: the
+  outline I0, the dark root I1 and I2, the blade body I3 (the ground base, held apart by
+  the outline), the lit blades I4 and the tips I5. So the tufts are darker than the open
+  grass at the foot and lit at the tips, as version 7's, and share the ground's hue. The
+  -4x preview is rendered on `meadow:3` now (was `turf:4`, the old ground base). No
+  palette entry changed; the `turf,meadow` group covers lint. Still on the old `grass`
+  ramp: `objects/reeds.png` (with bark, at the pond edge; moved to meadow later, see "Reeds on meadow"). Review:
+  `art-source/build/review/tall-grass-meadow-4x.png` (version 7, before and after on the
+  fence crop at 4x, the piece before and after at 8x; git ignored). Still weak: the blade
+  body is the ground base tone, so tufts read by outline and tips rather than by mass.
+
+  **Reeds on meadow (2026-11-30).** The owner approved moving the reeds onto `meadow` too.
+  `objects/reeds.png` was repaletted (indices unchanged) and its grass pixels recoloured
+  step for step, G0 to G5 as I0 to I5 (`px recolour`), the same mapping as the tall grass;
+  the bark cattail heads, the shape and hand edits are untouched. The stems are mostly
+  I1 (was G1), one pixel wide without an outline: I1 is a touch lighter and warmer than
+  G1, so the stems still read dark against the I3 ground and the bank, and the lit base
+  (I3, I4) does not go lime; a lighter stem mapping was not needed. No palette entry
+  changed and no materials group was needed (lint clean). The piece has no -4x preview.
+  Review: `art-source/build/review/reeds-meadow-4x.png` (version 7, before and after on
+  the pond bank crop at 4x, the piece before and after at 8x on `meadow:3`; git ignored).
+  Still weak: the change is small at 1x; the stems are thin dark lines where version 7's
+  were near black, and the cattail heads (bark) are now the only warm accent at the bank.
 
 ## Checks
 
