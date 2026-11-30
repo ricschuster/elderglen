@@ -229,6 +229,36 @@ small low gaps makes a few dark rings and short lines in the crown's foot; the l
 tops are a touch brighter than the landmark oak's; the relative stamps are only in this
 seed, px has no relative stamp mode. Shape pass (sub-agent) and the growth stages left.
 
+**The growable beech, grown stage** ("Next" item 3, structure pass, built 2026-11-30):
+`objects/beech.png` (48 by 80, anchor bottom centre of the trunk base (24, 79), a one tile
+base, inside note 99's 48 by 80), seeded once by `objects/legacy/beech-seed.py` by the
+growable oak's method (wood layer `beech-wood.png`, mass map `beech-mass.png`, crown from
+`stamps/beech.list` with new flat spray stamps `beech-a`, `beech-b`, `beech-c` read as
+relative steps). One land ramp appended, `silver` (letter `v`, entries 185 to 190; home
+variant a cool blue grey shade, a faintly olive mid, a pale warm top at value 80): `bark` is
+brown and `stone` is the rocks' and the arch's warm grey, so the beech's bark has its own.
+A tall straight smooth bole, no fissures, a few short wrinkles under the limbs (elephant
+skin), a little root flare; limbs sweep up then out, the low ones droop at the tips. The
+crown is a high dome about 46 wide and 55 tall (the tree is 79 tall, against the oak's 72 by
+46): flat topped sprays in horizontal tiers, each lit along its top edge against the dark
+underside of the tier above, the tier ends drooping more toward the skirt; a fresher green
+than the oak (lit tops on `L5` and `L6`, P3 still). In the scene it stands at the bottom in
+the grass between the beds and the path, trunk base at (133, 191), its crown's top just
+under the arch's left foot; the rock on (7, 10) moved to (1, 5), the tall grass on (8, 11) to
+(10, 11) and the one on (9, 8) went (it muddled the crown's edge). Review:
+`build/review/v10-tree-beech-8x.png` (alone), `v10-tree-beech-scene-4x.png`,
+`v10-tree-beech-vs-oaks-4x.png` (beside the growable and landmark oaks, feet on one line).
+One fix round: the first try's crown was closed and dark, the limbs' sweep hidden, and the
+pale bark dithered like a birch's; two sky gaps now show the limbs between the tiers, the
+lit edges went up a step and the bark lost its dither. It reads as a beech beside the oaks:
+taller than broad, a smooth grey trunk, layered sprays, not clumps. Weak spots: the tiers are
+regular and stack like scalloped shelves, so the sides hint at a conifer at a glance; the
+dome's top is a little flat; the stamps' texture is near even across the tiers; the limbs
+show only as short stubs in two gaps and the low drooping limbs as dark ticks under the
+skirt; the crown's skirt touches the beet column on the left and its top the arch's left
+foot (the scene has no clear 3 by 5 tile spot left). Shape pass (sub-agent) and the growth
+stages left.
+
 **The gateway arch** ("Next" item 3, structure pass, built 2026-11-30): `objects/arch.png`
 (40 by 48, anchor bottom centre (20, 47)) and `objects/arch-block.png` (12 by 8, anchor
 (6, 7), the fallen voussoir, flat), seeded once by `objects/legacy/arch-seed.py`, on the
@@ -308,8 +338,8 @@ pixels (tufts and lichen on the rim) are off step 0 on purpose.
 3. **Age:** a landmark oak (scenery), the growable oak, beech, ash and birch, and a mossy
    gateway arch. The landmark oak's and the arch's structure passes are built in version 10
    (shape passes left); of the growable trees the oak's grown stage is built (structure
-   pass); its growth stages (seed, sprout, sapling, bush), its shape pass and the beech,
-   ash and birch are left.
+   pass), and so is the beech's (structure pass, the `silver` bark ramp); their growth stages
+   (seed, sprout, sapling, bush), their shape passes and the ash and birch are left.
 4. **The grass:** a shape pass on the swatch for clumps and sparse wildflower clumps in the
    `home` light. Built in version 10 (tufts, the `bloom` ramp, flower clumps by the rules'
    `decor` hash); left: the edge pieces' tips, flowers under cast shadows, a second swatch

@@ -40,6 +40,7 @@ the core ones in the table above (`bloom` appended last, core, no variant). Land
 | --- | --- | --- | --- |
 | `thatch` | `t` | 167 to 174 | the cottage's straw roof: `t0` outline, `t2` course shade, `t4` and `t5` the body, `t6` and `t7` the ridge and eave lip |
 | `limewash` | `w` | 175 to 181 | the cottage's cob walls: `w0` outline, `w1` and `w2` the eave shadow and reveals (cool lilac grey), `w5` the cream body |
+| `silver` | `v` | 185 to 190 | the beech's smooth silver grey bark (growable beech, v10): `v0` outline, `v1` and `v2` the cool blue grey shade, `v3` the faintly olive mid, `v4` the lit side |
 
 The palette is **append only**: indices are the contract between the PNGs, Aseprite and px.
 `make_palette.py` checks every existing entry against `palette/elderglen.lock` (index,
@@ -134,6 +135,19 @@ unlike `px stamp`, the seed reads these stamps as steps relative to the mass zon
 keeps the zone, 4 and 5 lift it one and two steps, 2 and 1 drop it), so they carve lobes
 into the clump domes instead of laying an even texture over them; the PNGs hold those steps
 on the leaf ramp. A shape or hand pass edits `oak.png` directly.
+Version 10's growable beech round (note 117, "Next" item 3) adds `beech` (48 by 80, anchor
+bottom centre of the trunk base (24, 79), a one tile base), the grown stage of the home
+valley's growable beech (growth stages still to come), structure pass only, on the new
+`silver` ramp (bark) and `leaf` (material group `silver,leaf`). Seeded once by
+`objects/legacy/beech-seed.py` (refuses to write over the PNG without `--force`; `--out`
+writes a trial with its layers beside it), by the growable oak's method: the wood layer
+`beech-wood` (a tall straight smooth bole with no fissures, a few short elephant skin
+wrinkles, a little root flare of three toes, three limbs sweeping up then out, two low limbs
+drooping at the tips), the mass map `beech-mass` (a high dome, taller than broad: flat topped
+sprays in horizontal tiers over a dark core, each lower spray in front with a lit top edge
+against the dark underside of the one above, the ends drooping more in the low tiers, a few
+sky gaps where the limbs show), then the crown from `stamps/beech.list` with the flat spray
+stamps `beech-a`, `beech-b`, `beech-c` read as relative steps, as the growable oak's.
 Version 10's arch round (note 117, "Next" item 3) adds `arch` (40 by 48, anchor bottom
 centre (20, 47)), a broken gateway older than the village, and `arch-block` (12 by 8, anchor
 bottom centre (6, 7), the fallen voussoir, a flat prop), structure pass only, on `stone`,

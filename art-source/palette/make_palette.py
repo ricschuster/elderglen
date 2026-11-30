@@ -152,6 +152,13 @@ RAMPS = [
     # muted in `home`. Three steps, buttercup yellow: y0 the warm shade under a petal, y1
     # the body, y2 the lit petal (hue bends to pale lemon, rule 1). Letter y (yellow).
     ("bloom", "y", [30, 44, 52], [80, 82, 60], [62, 90, 99]),
+    # SILVER (growable beech, style target v10, note 117 "Next" item 3): the beech's smooth
+    # pale silver grey bark (elephant skin), apart from the brown fissured BARK of the oaks
+    # and from STONE's warm grey (rocks, walls, the arch). A land ramp, letter v. Rule 1 for
+    # a grey: the shade steps lean cool blue grey, the mids a faint olive (lichen and the
+    # green cast of beech bark), the light a pale warm grey.
+    ("silver", "v", [222, 212, 196, 96, 70, 52], [30, 22, 14, 10, 9, 8],
+     [26, 40, 56, 71, 85, 94]),
 ]
 
 # Palette variants (note 117, regional palettes): the same entries at the same indices, with
@@ -202,6 +209,10 @@ VARIANTS = {
                    [17, 26, 36, 47, 58, 69, 79, 87]),
         "limewash": ([250, 262, 280, 32, 38, 42, 46], [22, 18, 12, 18, 20, 17, 12],
                      [30, 44, 58, 71, 81, 88, 93]),
+        # The growable beech (v10): silver grey bark a touch lighter and cooler than the
+        # home stone (P4: cool shade, not grey mud), its top a step under the ground's (P5).
+        "silver": ([222, 214, 198, 100, 72, 54], [26, 18, 12, 9, 8, 8],
+                   [18, 30, 44, 58, 70, 80]),
     },
 }
 

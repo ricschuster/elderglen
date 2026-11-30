@@ -17,7 +17,10 @@
 # adds the v10-grass-* review crops. The growable oak round (note 117 "Next" item 3) stands
 # the growable oak's grown stage, objects/oak.png (seeded once by
 # objects/legacy/oak-grown-seed.py), in the open grass between the arch and the pond, with
-# v10-tree-oak-* review crops. Version 9's notes follow.
+# v10-tree-oak-* review crops. The growable beech round (note 117 "Next" item 3) stands the
+# growable beech's grown stage, objects/beech.png (seeded once by objects/legacy/beech-seed.py),
+# in the grass at the bottom between the beds and the path, with v10-tree-beech-* review
+# crops. Version 9's notes follow.
 #
 # Style target version 9 (note 117, the art direction): version 8's scene and pictures (a copy
 # of make_target_v8.py, which stays as the record of version 8) in the home valley's pastoral
@@ -178,6 +181,17 @@ stand("oak", GOX - 24, GOY - 71)
 shadow(GOX + 4, GOY, 20, 4.5, 1)
 shadow(GOX + 2, GOY, 9, 2.5)
 
+# Growable beech, grown stage (growable beech round, 48 by 80, anchor bottom centre of the
+# trunk base (24, 79)): a field tree in the open grass at the bottom, between the beds and
+# the path to the pond, its trunk base on the scene's bottom row in cell (8, 11) (GBX, GBY);
+# its crown's top stands just under the arch's left foot, clear of the oaks and the beds. The
+# rock on (7, 10) moved to (1, 5), the tall grass on (8, 11) to (10, 11) and the one on (9, 8)
+# dropped, out from under it. A narrow soft pool under the tall crown.
+GBX, GBY = 133, 191
+stand("beech", GBX - 24, GBY - 79)
+shadow(GBX + 4, GBY, 16, 3.5, 1)
+shadow(GBX + 2, GBY, 7, 2)
+
 # Bin (7, 3), barrel (2, 4), pots (3, 4), stump (12, 1), mushrooms (18, 3).
 at_anchor("bin", 7, 3, 8, 17, dx=6)  # dx 6: clear of the cottage eave
 shadow(7 * T + 10, 4 * T - 1, 8, 2.5)
@@ -195,11 +209,11 @@ shadow(18 * T + 9, 6 * T - 1, 5, 1.5, 1)
 at_anchor("standing-stone", 10, 1, 8, 31)
 shadow(10 * T + 12, 2 * T - 2, 8, 2.5)
 
-# Rocks (15, 5) and (7, 10), bush (19, 5).
+# Rocks (15, 5) and (1, 5), bush (19, 5).
 at_anchor("rock", 15, 5, 9, 13)
 shadow(15 * T + 10, 6 * T - 2, 9, 3)
-at_anchor("rock", 7, 10, 9, 13)
-shadow(7 * T + 10, 11 * T - 2, 9, 3)
+at_anchor("rock", 1, 5, 9, 13)  # growable beech round: from (7, 10), under the beech's crown
+shadow(1 * T + 10, 6 * T - 2, 9, 3)
 at_anchor("bush", 19, 5, 10, 16)
 shadow(19 * T + 10, 6 * T - 1, 11, 3.5)
 
@@ -256,7 +270,9 @@ shadow(5 * T + 9, 6 * T + 1, 5, 2)
 # Tall grass on version 7's ten tiles, tile aligned.
 # Version 10: (19, 1) dropped (under the hedgerow).
 # Growable oak round: (12, 5) dropped (under the oak's crown).
-for gx, gy in [(11, 2), (14, 4), (16, 6), (10, 9), (8, 11), (2, 6), (17, 4), (9, 8)]:
+# Growable beech round: (8, 11) moved to (10, 11), off the beech's trunk; (9, 8) dropped (it
+# muddled the beech crown's right edge).
+for gx, gy in [(11, 2), (14, 4), (16, 6), (10, 9), (10, 11), (2, 6), (17, 4)]:
     stand("tall-grass", gx * T, gy * T)
 
 # Crops on the beds: stage by row as version 7 (rows 7 to 10, stages 0 to 3), two gaps.
@@ -341,7 +357,8 @@ boxes = [("villagers", (5 * T - 2, 4 * T - 2, 8 * T + 2, 6 * T + 4)),
          ("hedge", (12 * T, 0, 17 * T, 2 * T + 3)),
          ("cottage", (0, 0, 118, 72)),
          ("arch", (ARCH_X - 6, ARCH_Y - 2, ARCH_X + 62, 128 + 4)),
-         ("oak (grown)", (GOX - 28, GOY - 74, GOX + 28, GOY + 4))]
+         ("oak (grown)", (GOX - 28, GOY - 74, GOX + 28, GOY + 4)),
+         ("beech", (GBX - 28, GBY - 82, GBX + 28, PH))]
 wsum = sum((b[2] - b[0]) * Zc for _, b in boxes) + pad * (len(boxes) + 1)
 hmax = max((b[3] - b[1]) * Zc for _, b in boxes)
 cu = Image.new("RGB", (wsum, hmax + 40 + pad * 2), BG)
@@ -477,5 +494,23 @@ for s_ in trio:
 b = on_grass(g)
 b.resize((b.width * 4, b.height * 4), Image.NEAREST).save(
     os.path.join(REVIEW, "v10-tree-oak-vs-landmark-tree-4x.png"))
+# The growable beech (grown stage): alone at 8x, in the scene at 4x, and at 4x beside the
+# growable oak and the landmark oak (feet on one line, on the home grass tone).
+gb = load("beech")
+a = on_grass(gb)
+a.resize((a.width * 8, a.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v10-tree-beech-8x.png"))
+part = v10.crop((GBX - 60, GBY - 100, GBX + 60, PH))
+part.resize((part.width * 4, part.height * 4), Image.NEAREST).save(
+    os.path.join(REVIEW, "v10-tree-beech-scene-4x.png"))
+trio = [gb, go, oak]
+hh = max(s_.shape[0] for s_ in trio)
+g = np.zeros((hh, sum(s_.shape[1] for s_ in trio) + 24), np.uint8)
+x = 0
+for s_ in trio:
+    g[hh - s_.shape[0]:, x:x + s_.shape[1]] = s_
+    x += s_.shape[1] + 12
+b = on_grass(g)
+b.resize((b.width * 4, b.height * 4), Image.NEAREST).save(
+    os.path.join(REVIEW, "v10-tree-beech-vs-oaks-4x.png"))
 print("wrote target-v10-1x.png, target-v10-4x.png, target-v10-closeups.png, target-v9-v10-4x.png;",
       "review crops in build/review/")

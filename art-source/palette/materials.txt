@@ -41,3 +41,6 @@ thatch,limewash,dirt,siding,glass,stone,leaf,cloth,bark
 # The mossy gateway arch (style target v10): stone with ivy and moss (leaf) and grass tufts at
 # its feet (meadow).
 stone,leaf,meadow
+# The growable beech (style target v10): silver bark with its crown (leaf) over the limbs and
+# a little moss at the foot.
+silver,leaf
