@@ -223,6 +223,31 @@ plain notch; the ivy is a column of dots rather than trailing growth; the spiral
 are too small to read at 1x; the fallen block is close to the rocks in tone. All for a shape
 pass (sub-agent).
 
+**The grass** ("Next" item 4, shape pass, built 2026-11-30): the grass swatch
+(`terrain/grass-spring-swatch.png`) reseeded once by `terrain/legacy/grass-tuft-seed.py`:
+soft tufts in loose groups of 2 to 4, each a ragged ellipse 7 to 11 px wide with a lit dome
+on its sunny top left (broken into upright strokes at the edge), a broken cool contact
+shadow under its bottom right and the lit blade tips clustered on the sunny rim (one U6, so
+I6 in the scene, the golden top), with calm open patches between the groups. Seamless:
+`px wrap` worst ratio 0.63 (each tuft inside one 16 px window; compose moves the `full`
+windows off the grid). Wildflowers: one core ramp appended, `bloom` (letter `y`, entries 182
+to 184, buttercup yellow; no existing step fitted, `hair` 5 is ochre and the old pot gold is
+land); six clump stamps `stamps/flowers-*.png` (daisies on `linen` with a `y1` eye,
+buttercups on `bloom`, one mixed, a rare pink on `cloth`, 2 to 5 flowers each with a meadow
+stem shade). They are placed by hash as a decor layer, not in the pieces: the rules' new
+`decor` block (one clump at most per 28 px square, kept at chance 0.6, anywhere in the
+square, only 5 px or more inside the grass), drawn by `px dualgrid` after the ground, so
+preview and scene share it and the game's painter can draw the same pixels. In the scene
+that is 26 clumps on 153 grass cells, about one per six tiles (some under objects). Review: `build/review/v10-grass-open-8x-v9-vs-v10.png`,
+`v10-grass-field-4x-v9-vs-v10.png`. At 3x and 4x the open grass reads as a tufted meadow
+in warm light, the light gathered in tufts instead of an even speckle, and no lattice shows;
+the flowers read as small white and yellow clumps, sparse, not confetti. Weak spots: at 8x
+some lit domes end in short horizontal bars and the tufts read more as soft mottling than
+as grass; the swatch has 12 tuft groups in 64 px, so a large open field may show its
+repeat; the edge pieces keep version 9's evenly spread `tip-a` lit tips; cast shadows do not
+darken the flowers (the lip table steps land ramps only); the yellow is the brightest
+accent in the field, a touch loud next to the olive grass; no blue flower yet.
+
 ## Next (version 10 and on)
 
 1. **The cottage:** a new house in the direction: limewashed cob walls, a thatch roof, a deep
@@ -234,7 +259,9 @@ pass (sub-agent).
    gateway arch. The landmark oak's and the arch's structure passes are built in version 10
    (shape passes left); the growable trees are left.
 4. **The grass:** a shape pass on the swatch for clumps and sparse wildflower clumps in the
-   `home` light.
+   `home` light. Built in version 10 (tufts, the `bloom` ramp, flower clumps by the rules'
+   `decor` hash); left: the edge pieces' tips, flowers under cast shadows, a second swatch
+   or more tuft groups for large fields.
 5. **Shape pass** (sub-agent) on the standing stone: an offset spiral for the cup and ring.
 6. **Fences:** a wattle hurdle beside the split rail.
 7. **The game:** the note 115 loader must pick a sheet's palette variant by region; nothing

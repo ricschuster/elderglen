@@ -182,3 +182,6 @@
 179	limewash 4	#deceb1
 180	limewash 5	#f0e4c5
 181	limewash 6	#fcf7de
+182	bloom 0	#9e5f20
+183	bloom 1	#e6b329
+184	bloom 2	#fce865

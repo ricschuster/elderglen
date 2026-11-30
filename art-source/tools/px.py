@@ -1509,7 +1509,49 @@ def dualgrid(rows, sheets, rules, order, shades=None, map_id="map"):
     for g in fields:
         field_paint(img, field_rows, g, rules["field"][g], letters, map_id,
                     os.path.join(ROOT, "art-source", "stamps"))
+    for g, spec in rules.get("decor", {}).items():
+        if isinstance(spec, dict) and g in order:
+            decor_paint(img, field_rows, g, spec, letters, map_id,
+                        os.path.join(ROOT, "art-source", "stamps"))
     return img, [f"{k} ({n} spots)" for k, n in warn.items()]
+
+
+def decor_paint(img, rows, ground, spec, letters, map_id, stamp_dir):
+    """Scatter decor stamps (wildflower clumps) over a piece ground in place, after every
+    ground is drawn: one stamp at most per `spacing` square of world pixels, kept with
+    `chance` by the square's hash (salt: string hash of map id + ':' + ground + ':decor'),
+    the stamp picked by weight, flipped by a hash bit if `flip`, placed anywhere in the
+    square, and only where every pixel of it lies at least `min_depth` pixels inside that
+    ground's cells (off edges, paths and water). Stamps are final tones (drawn after the
+    recolour and the zones), so a painter draws the same pixels from the same hashes."""
+    h, w = img.shape
+    salt = string_salt(f"{map_id}:{ground}:decor")
+    cells = np.array([[ground in letters.get(c, []) for c in r] for r in rows], bool)
+    depth = _depth(np.kron(cells, np.ones((CELL, CELL), bool)))
+    stamps, weights = [], []
+    for name, wt in spec["stamps"].items():
+        st = read_indexed(os.path.join(stamp_dir, name))
+        stamps.append(st)
+        weights.append(wt)
+    cum = np.cumsum(weights) / sum(weights)
+    sp = spec["spacing"]
+    for gy in range(h // sp + 1):
+        for gx in range(w // sp + 1):
+            hv = int(hash_grid(gx, gy, salt))
+            if (hv & 0xFF) / 255 > spec.get("chance", 0.5):
+                continue
+            st = stamps[int(np.searchsorted(cum, ((hv >> 8) & 0xFF) / 256, side="right"))]
+            if spec.get("flip") and hv >> 31 & 1:
+                st = st[:, ::-1]
+            sh_, sw_ = st.shape
+            x0 = gx * sp + ((hv >> 16) & 0xFF) * sp // 256
+            y0 = gy * sp + ((hv >> 24) & 0x7F) * sp // 128
+            if x0 + sw_ > w or y0 + sh_ > h:
+                continue
+            if (depth[y0:y0 + sh_, x0:x0 + sw_] < spec.get("min_depth", 6)).any():
+                continue
+            reg = img[y0:y0 + sh_, x0:x0 + sw_]
+            reg[st > 0] = st[st > 0]
 
 
 def cmd_dualgrid(a):

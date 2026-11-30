@@ -146,6 +146,12 @@ RAMPS = [
     # LINEN), the light steps warm cream. The worn ochre foot is DIRT (the material group).
     ("limewash", "w", [262, 280, 300, 30, 38, 44, 50], [26, 20, 14, 16, 20, 18, 12],
      [34, 48, 62, 76, 87, 94, 99]),
+    # BLOOM (grass round, style target v10, note 117 owner answers): the yellow of the
+    # wildflowers in the grass, a core ramp (life saturated, P1; never in a variant). No
+    # existing step fits: HAIR 5 is ochre (hue 36) and DIRT 4, the old pot gold, is land and
+    # muted in `home`. Three steps, buttercup yellow: y0 the warm shade under a petal, y1
+    # the body, y2 the lit petal (hue bends to pale lemon, rule 1). Letter y (yellow).
+    ("bloom", "y", [30, 44, 52], [80, 82, 60], [62, 90, 99]),
 ]
 
 # Palette variants (note 117, regional palettes): the same entries at the same indices, with

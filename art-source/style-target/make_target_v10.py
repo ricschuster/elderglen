@@ -10,7 +10,11 @@
 # (seeded once by objects/legacy/oak-seed.py), its crown over the hedgerow's end. The arch round
 # (note 117 "Next" item 3) stands a broken gateway arch, objects/arch.png (seeded once by
 # objects/legacy/arch-seed.py), over the diagonal path where it leaves the farm for the pond,
-# its fallen block (arch-block.png) in the grass beside it. Version 9's notes follow.
+# its fallen block (arch-block.png) in the grass beside it. The grass round (note 117 "Next"
+# item 4) needs no change here: the grass swatch's shape pass (tufts, seeded once by
+# terrain/legacy/grass-tuft-seed.py) comes in through the pieces, and the wildflower clumps
+# (stamps/flowers-*.png) through px dualgrid's decor layer (rules `decor`); this builder only
+# adds the v10-grass-* review crops. Version 9's notes follow.
 #
 # Style target version 9 (note 117, the art direction): version 8's scene and pictures (a copy
 # of make_target_v8.py, which stays as the record of version 8) in the home valley's pastoral
@@ -343,7 +347,7 @@ v104 = v10.resize((PW * 4, PH * 4), Image.NEAREST)
 sbs = Image.new("RGB", (PW * 8 + pad * 3, PH * 4 + 40 + pad), BG)
 d = ImageDraw.Draw(sbs)
 d.text((pad, 8), "v9 (fence, home palette)", font=font, fill=TXT)
-d.text((pad * 2 + PW * 4, 8), "v10 (cottage, wall, hedgerow, oak, arch)", font=font, fill=TXT)
+d.text((pad * 2 + PW * 4, 8), "v10 (cottage, wall, hedgerow, oak, arch, grass)", font=font, fill=TXT)
 sbs.paste(prev, (pad, 40))
 sbs.paste(v104, (pad * 2 + PW * 4, 40))
 sbs.save(os.path.join(HERE, "target-v9-v10-4x.png"))
@@ -431,5 +435,14 @@ both = Image.fromarray(np.concatenate([frames[0], np.full((frames[0].shape[0], 2
                                        frames[1]], axis=1))
 both.resize((both.width * 8, both.height * 8), Image.NEAREST).save(
     os.path.join(REVIEW, "v10-arch-villager-8x.png"))
+# The grass round: open grass at 8x and the field at 4x, v9 left, v10 right.
+for name, b, z in (("open-8x", (11 * T, 5 * T, 15 * T, 8 * T), 8),
+                   ("field-4x", (8 * T, 0, 20 * T, 9 * T), 4)):
+    a8, a9 = prev1.crop(b), v10.crop(b)
+    w, h = a8.width * z, a8.height * z
+    out = Image.new("RGB", (w * 2 + 12, h), (40, 36, 44))
+    out.paste(a8.resize((w, h), Image.NEAREST), (0, 0))
+    out.paste(a9.resize((w, h), Image.NEAREST), (w + 12, 0))
+    out.save(os.path.join(REVIEW, f"v10-grass-{name}-v9-vs-v10.png"))
 print("wrote target-v10-1x.png, target-v10-4x.png, target-v10-closeups.png, target-v9-v10-4x.png;",
       "review crops in build/review/")

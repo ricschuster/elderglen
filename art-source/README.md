@@ -29,11 +29,12 @@ first user `objects/villager.png` and `villager-side.png`):
 | `skin` | `s` | 120 to 125 | faces and hands; `s0` the outline, `s5` the lit cheek |
 | `hair` | `h` | 126 to 131 | chestnut hair; `h0` outline and pupils, `h5` the shine |
 | `cloth` | `c` | 132 to 137 | dyed cloth (the villager's rose red dress) |
-| `linen` | `n` | 138 to 142 | undyed cloth: apron, collar, eye whites |
+| `linen` | `n` | 138 to 142 | undyed cloth: apron, collar, eye whites; the white wildflowers |
+| `bloom` | `y` | 182 to 184 | buttercup yellow of the wildflowers (grass round, v10): `y0` the warm shade, `y1` the body, `y2` the lit petal |
 
 Upper case letters ran out at `meadow` (`I`). Land ramps appended after it take lower case
 letters too, so a lower case letter alone no longer marks a core ramp: the core ramps are
-the four above. Land ramps appended since (each with a `home` variant):
+the core ones in the table above (`bloom` appended last, core, no variant). Land ramps appended since (each with a `home` variant):
 
 | Ramp | Letter | Entries | Use |
 | --- | --- | --- | --- |
@@ -305,6 +306,26 @@ pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
   `O`, entries 154 to 158, appended in the shallows fix, with water between them, thinning
   out to a broken X6 drop off line), dotted diagonal glints and lily pads
   (`stamps/water-lily*.png`) scattered by hash. Tune it in the rules, not in the pieces; the pieces are the fallback.
+- **Grass (style target v10, grass round).** The grass swatch is a field of soft tufts in
+  loose groups, seeded once by `terrain/legacy/grass-tuft-seed.py` (round 3's even blade
+  groups, `swatch-seed.py`, stay as the record): each tuft a ragged ellipse 7 to 11 px wide
+  with a lit dome (U4, broken into upright strokes at its edge) on the sunny top left, a
+  broken cool contact shadow (U2) under its bottom right, and the lit blade tips (U5, one
+  U6) clustered on the sunny rim; calm open patches (U3, sparse U2 grain, a few dull U4
+  blades) between the groups. Each tuft sits inside one 16 px window off its edge rows and
+  columns, so window pairings stay calm (`px wrap` ratio 0.6). The edge pieces keep their
+  `tip-a` stamps.
+- **Decor (wildflowers).** The rules' `decor` block scatters stamps over a piece ground after
+  everything is drawn (`px dualgrid`, `decor_paint`): one stamp at most per `spacing` square
+  of world pixels (28), kept by the square's hash with `chance` (0.6), stamp by weight,
+  flipped and placed anywhere in the square by hash bits, dropped unless every pixel lies
+  `min_depth` (5) pixels inside the ground's cells. The rules spell out the hash so the game's
+  painter draws the same clumps as a decor layer under the objects. Grass stamps:
+  `stamps/flowers-white-a.png` and `-b` (daisies: a five pixel plus with a `y1` eye, lower
+  petals `n3`, single `n4` heads), `flowers-yellow-a` and `-b` (buttercups: two `y2` petals
+  over `y1` and `y0`), `flowers-mixed`, `flowers-pink` (rare, cloth `c5` and `c4`), each 2 to
+  5 flowers with a meadow `I2` stem shade under each head. They are final tones (core
+  ramps, life saturated, P1), so the zones and the recolour leave them alone.
   Reeds are a prop, `objects/reeds.png`.
 - **`terrain/dualgrid-rules.json`** holds the rules as data, for px and later the game's
   painter: `corner_bits` (tl 8, tr 4, bl 2, br 1), `pieces` (corner mask to piece name),
