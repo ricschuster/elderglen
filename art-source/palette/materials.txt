@@ -17,3 +17,5 @@ stone,leaf
 siding,stone,dirt
 roof,leaf,cloth,dirt
 roof,linen
+# The cottage (house fix): stone chimney and lantern, ivy and window box leaves on the wall.
+siding,shingle,trim,glass,paint,stone,leaf
