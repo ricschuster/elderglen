@@ -21,7 +21,7 @@ screen, the title screen, light and weather.
   shaded. Standing things cast a short soft shadow on the ground, down and to the right.
 - **Colour.** Each material has a ramp of four or five tones. Shade by shifting hue as
   well as value: shadows lean cool (toward blue and purple), lights lean warm (toward
-  yellow). Saturated, warm and friendly, never grey mud. No pure black: the darkest
+  yellow). Warm and friendly, never grey mud; land muted and life saturated (note 117, P1). No pure black: the darkest
   outline is a deep tone of the thing itself.
 - **Outline.** Figures, animals, creatures, objects and item pictures carry a one pixel
   dark outline, tinted to the thing (dark brown for skin and wood, dark green for leaves).
@@ -276,8 +276,13 @@ retired (kept for history). Owner answers:
 - **Water: a water round inside version 8.** A water ramp is appended, and the pond gets
   pieces with the version 5 look (diagonal ripples, a submerged stone shelf with a foam
   line, a raised bank of rounded lumps), so every main surface is shown.
-- **Lock: not decided.** Version 8 is for the owner to look at; whether and what to lock
-  (rules and palette only, or the pictures too) is asked after it.
+- **Lock: decided 2026-11-30 (owner): the workflow only.** Versions 1 to 8 proved the
+  workflow (ADR 0018), which is locked. Rules 1 to 14 stay in use but are not locked; the
+  version 8 pictures are a workflow proof. The owner set the art direction the same day, an
+  old world pastoral with a palette per region (note 117, ADR 0019): its rules P1 to P8
+  replace the colour rules here where they differ (rule 2's high saturation to the darkest
+  tone, rule 10's warm frame, the version 3 "more saturation" item). Style target version 9
+  is in note 117.
 
 Parts and where they come from:
 

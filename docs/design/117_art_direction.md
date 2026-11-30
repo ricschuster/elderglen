@@ -1,0 +1,132 @@
+# 117 Art direction: an old world pastoral, a palette per region
+
+Status: **settled direction** (owner, 2026-11-30, in session). Style target version 9 is the
+first draft in this direction (built 2026-11-30, see "Version 9"). This note sets what the
+game should look like. Note 99 keeps how the art is made (the workflow, now locked) and the
+construction rules, and the brief sets the setting (`00_project_brief.md`, ADR 0003). ADR
+0019 records the decision.
+
+## Owner decisions (2026-11-30)
+
+1. **The look: the world of The Lord of the Rings, as an old world pastoral.** The owner wants
+   the game to look very much like that world. Of the three options shown (a pastoral look
+   made earthier; the misty, painterly look of the film art; keeping version 8's Stardew-like
+   look (Stardew)), the owner chose the first: keep the cosy, readable warmth, pull the colours
+   toward earth tones, and carry the age of the world in materials and shapes.
+2. **A palette per region.** The home valley is the pastoral heart; every later region shifts
+   its land palette (see "Regional palettes"). This builds on note 99's "shared core, a land
+   palette per ring".
+3. **Lock the workflow only.** Style targets 1 to 8 proved the workflow (ADR 0018: indexed
+   PNGs, the append-only palette, px, the three passes), and it is locked. Construction rules
+   1 to 14 (note 99) stay in use but are not locked; the colour rules are replaced below. The
+   version 8 pictures are a workflow proof, not finished art.
+
+## Where the look comes from
+
+The feel and the genre, not the content (ADR 0003). We study what Tolkien drew on, not the
+books' or films' own designs:
+
+- **The English and northern European countryside:** rolling fields, hedgerows, drystone
+  walls, old oaks and beeches, mill streams, stone bridges, Cotswold and Pennine villages.
+- **Anglo-Saxon and Norse crafts:** timber halls, carved posts, interlace and knotwork,
+  wool and linen, iron and bronze fittings.
+- **The Arts and Crafts movement:** leaf and flower patterns, honest materials, hand made
+  things.
+- **English landscape painting and old book illustration:** golden light, deep shade
+  under trees, a sky that feels wide.
+
+**Not used:** names, maps, scripts (no Tengwar, no Cirth), heraldry or designs from the
+books, the films (Weta, Alan Lee, John Howe) or the games. No round green door with a
+centred brass knob, nothing a fan would point at as a copy. Film stills and concept art may
+be looked at to talk about mood, never sampled, traced or kept in the repo (the same rule as
+Stardew pixels, ADR 0002).
+
+## Rules for the look (P1 to P8)
+
+These replace note 99's colour rules where they differ (rule 2's "saturation stays high to
+the darkest tone", rule 10's warm frame share and the version 3 to 5 "more saturation"
+items). Rules 1 (light bends warm, shade bends cool) and 3 (the outline is the material's
+own darkest step) hold.
+
+- **P1. Land muted, life saturated.** Land ramps (grass, earth, wood, stone, water, roofs)
+  sit at saturation about 35 to 60 in the mids and lower in stone. People, cloth, flowers,
+  berries, items and effects keep the core ramps' saturation, so they read first.
+- **P2. Earth is umber and ochre, not orange.** Path and field earth hue 28 to 40,
+  saturation 35 to 55, the path's top near value 70, not 97.
+- **P3. Greens are olive and sage.** Grass and leaves bend from blue green in the shade to
+  yellow olive in the light; the open grass base about hue 96, saturation 55, value 56.
+- **P4. Light is golden, shade is cool, and nothing is grey mud.** Shade steps lean
+  blue green or violet at saturation 45 to 60, never flat grey; lights lean yellow.
+- **P5. A lower key.** The ground's lightest step sits near value 90; objects keep a step of
+  headroom above the ground, so a sunlit roof or stone still pops.
+- **P6. Vernacular materials.** Fieldstone and limestone, stone slate and thatch, cob and
+  limewash, weathered oak, wattle, drystone walls, hedgerows, iron and bronze.
+- **P7. The world is old.** Every outdoor map shows age: moss and lichen, worn edges and
+  steps, big old trees, standing stones, ruins older than the village, overgrown roads. In
+  ring 1 this stays gentle (the brief: the shadow is not shown in ring 1).
+- **P8. Ornament of our own.** Carving, signs, cloth borders and metalwork use interlace,
+  spirals, cup and ring marks and leaf scrolls, drawn our own way. Lettering on signs is
+  our own pixel font.
+
+## Regional palettes
+
+**How:** a region's palette is a **variant** of the shared palette: the same entries at the
+same indices, with the land ramps recoloured (`palette/make_palette.py`, `VARIANTS`, written to
+`palette/elderglen-<variant>.gpl`). The core ramps (lower case letters: skin, hair, cloth,
+linen) are never overridden, so a person looks the same everywhere. A picture is drawn once on
+the shared indices; a region's sheets are rendered or exported with its variant. This keeps
+the palette under 256 entries (a full set of new ramps per region would not fit: the
+version 9 land ramps alone are about 120 entries) and keeps the index contract append only.
+Variants are drafts and are not in the lock. A picture that must look the same in every
+region uses core ramps only.
+
+Planned variants (draft; each is designed when its region is drawn):
+
+| Variant | Region | Feel |
+| --- | --- | --- |
+| `home` (built) | Ring 1, the home valley and Hearthwell | Olive and sage grass, umber earth, honey oak, stone slate, slate blue water |
+| `mines` | Ring 1, the Mines | Deep cool stone, warm lamp gold, ore and gem accents |
+| `haven` | Ring 2, the woodland haven | Silver green leaves, pale stone, cool twilight light |
+| `pass` | Ring 2, the mountain pass | Slate and snow, dark pine, bronze and forge fire |
+| `marsh` | Ring 2, the river marsh | Grey green water, reed gold, peat brown |
+| `coast` | Ring 2, the coast or lake | Pale sand, grey sea, salt bleached wood |
+| `dark` | Ring 3, the dark lands | Ash, ember, dead grass; the shadow made visible |
+| `city` | Ring 3, the white stone city | White and pale gold stone, blue banners |
+
+Open question for the owner: **seasons as variants too?** The same mechanism could give
+spring, summer, fall and winter palettes for the home valley (`home-fall` and so on), instead
+of drawing season sheets as recolours. Shapes that change by season (snow on roofs, bare
+trees) still need their own pictures.
+
+## Version 9 (built 2026-11-30)
+
+`art-source/style-target/make_target_v9.py` builds version 8's scene with the `home` variant
+and one new object. Outputs beside it: `target-v9-1x.png` (indexed, the home palette
+embedded), `target-v9-4x.png`, `target-v9-closeups.png` and `target-v8-v9-4x.png` (version 8
+beside version 9); review crops in `art-source/build/review/` (git ignored), with
+`standing-stone-10x.png` and the two palette tries `v9-colour-try1-4x.png` and
+`v9-colour-try2-4x.png`.
+
+- **Palette `home`:** 22 land ramps recoloured (P1 to P5). Grass base hue 96, saturation 55,
+  value 56; path saturation 43, value 65; walls weathered honey oak; the red shingle roof is
+  now a grey green stone slate; door and shutters oxblood; fence silver oak; water slate
+  blue. Core ramps unchanged, so the villagers' rose red now leads the eye (P1).
+- **Standing stone** (`objects/standing-stone.png`, 16 by 32, stone with lichen and moss on
+  leaf, a cup and ring mark; structure pass only): on tile (10, 1), above the fence (P7, P8).
+- **Weak spots:** the cottage is still version 8's red wood house, recoloured; its shape
+  (plank walls, a porch deck) does not read as old world. The open grass is a little flat
+  and its light speckle even. The cup and ring mark reads a little like an eye. The roof's
+  slate grey sits close to the stone and the fence.
+
+## Next (version 10 and on)
+
+1. **The cottage:** a new house in the direction: fieldstone or cob walls, a thatch or stone
+   slate roof, a deep set door and small windows. Owner to choose the roof: thatch (warmer,
+   the most cottage-like; tongues do not read as thatch, so new stamps) or stone slate (as
+   version 9).
+2. **Boundaries:** a drystone wall and a hedgerow beside or instead of the fence.
+3. **Age:** the old tree as a broad oak, and a ruin fragment (a mossy arch or wall end).
+4. **The grass:** a shape pass on the swatch for clumps and wildflowers in the `home` light.
+5. **Shape pass** (sub-agent) on the standing stone.
+6. **The game:** the note 115 loader must pick a sheet's palette variant by region; nothing
+   in `src/` reads the palette yet.

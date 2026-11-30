@@ -10,14 +10,14 @@ handoffs hold that. Full history to 2026-11-11 is in the archive.
 
 ## FOCUS NOW: art (owner, 2026-11-29)
 
-The owner picks the art up next, ahead of the M3b list. Note 115 (sprite sheet pipeline) is
-settled. Workflow settled (ADR 0018, `art-source/README.md`): indexed PNGs, append-only
-palette, the `px` tool, three passes (structure, shape, hand). Ground tiles in note 116.
-**Style target v8** (note 99) built 2026-11-29; fix rounds done 2026-11-30 (house shape and
-hand passes, grass zones, warmer `meadow` grass ramp, `timber` fence, beet crop, v7-like pond
-shallows, dock on the path). **Next: the lock question** (rules and palette only,
-recommended, or the pictures too; options explained, owner to choose next session), then the
-note 115 build order (handoff 2026-11-30).
+The owner picks the art up next, ahead of the M3b list. Workflow locked 2026-11-30 (ADR 0018,
+`art-source/README.md`); note 115 (sprite sheet pipeline) settled; ground tiles in note 116.
+**Art direction set 2026-11-30** (note 117, ADR 0019): an old world pastoral in the spirit of
+The Lord of the Rings, land muted and life saturated, a palette per region as palette
+variants. **Style target v9** built (v8's scene in the `home` palette plus a standing stone).
+**Next:** the owner looks at v9 and picks the cottage roof (thatch or stone slate), then v10
+rounds (cottage, drystone wall and hedgerow, old oak, ruin, grass), then the note 115 build
+order (handoff 2026-11-30b).
 
 ## NOW: finish M3b (agreed 2026-11-12)
 
