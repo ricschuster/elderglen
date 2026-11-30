@@ -696,6 +696,19 @@ Built so far for version 8:
   fence crop at 4x, the piece before and after at 8x; git ignored). Still weak: the blade
   body is the ground base tone, so tufts read by outline and tips rather than by mass.
 
+  **Reeds on meadow (2026-11-30).** The owner approved moving the reeds onto `meadow` too.
+  `objects/reeds.png` was repaletted (indices unchanged) and its grass pixels recoloured
+  step for step, G0 to G5 as I0 to I5 (`px recolour`), the same mapping as the tall grass;
+  the bark cattail heads, the shape and hand edits are untouched. The stems are mostly
+  I1 (was G1), one pixel wide without an outline: I1 is a touch lighter and warmer than
+  G1, so the stems still read dark against the I3 ground and the bank, and the lit base
+  (I3, I4) does not go lime; a lighter stem mapping was not needed. No palette entry
+  changed and no materials group was needed (lint clean). The piece has no -4x preview.
+  Review: `art-source/build/review/reeds-meadow-4x.png` (version 7, before and after on
+  the pond bank crop at 4x, the piece before and after at 8x on `meadow:3`; git ignored).
+  Still weak: the change is small at 1x; the stems are thin dark lines where version 7's
+  were near black, and the cattail heads (bark) are now the only warm accent at the bank.
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and
