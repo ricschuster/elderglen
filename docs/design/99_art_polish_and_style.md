@@ -381,6 +381,18 @@ Built so far for version 8:
   barely shows, the fence is dark and dull, and the grass shade zones read as dark blotches
   in open grass. `make_target.py` and its draft palette (`palette-draft.png`) are retired,
   kept for history; version 7's pictures stay for comparison.
+- **Owner verdict on version 8** (2026-11-29): everything is an improvement on version 7
+  except the pond: "The pond outline (a bit ragged) and sort of reflection look from v7 is
+  better than what v8 has." The owner chose a fix round before deciding the lock.
+- **Pond fix** (2026-11-29): water is now a field ground (note 116, "Pond fix"): a free
+  outline off the tile grid from a blurred cell map plus world noise, a lumpy earth bank
+  with a dark grass contact line, an ink rim, a visible shelf of lit pebbles with dotted
+  foam, version 7's dotted diagonal glint lines on the `water` ramp, lily pads scattered by
+  hash (two new stamps, `stamps/water-lily-2.png` and `-3.png`, mirrored as well) and
+  reeds again (`objects/reeds.png`, three clumps on the bank). No palette entry appended.
+  Review crop: `art-source/build/review/pond-fix-4x.png` (version 7, version 8 before, the
+  fix; git ignored). Against version 7 the outline is rounder and wavier (version 7 had
+  straight runs with sharp dents) and the shelf is busier and bluer.
 
 ## Checks
 

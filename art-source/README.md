@@ -217,6 +217,13 @@ pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
   fringe. Seeded once by `terrain/legacy/water-seed.py` (one distance field, lumps and
   stones periodic on 16 px, so seams join), then hand edited. The 25 pieces, two extra
   versions of each straight edge, diagonal `-v2`, `full` to `full-v6`. Map letter `~`.
+  **Field ground (pond fix):** with the rules' `field.water` block, `px dualgrid` no
+  longer draws water by pieces: the water cells are drawn as grass, then the pond is
+  painted per pixel over every ground (`field_mask`, `field_paint`): a free outline from
+  the blurred cell map plus world noise, a lumpy bank outside it, an ink rim, a pebble
+  shelf, dotted foam, dotted diagonal glints and lily pads (`stamps/water-lily*.png`)
+  scattered by hash. Tune it in the rules, not in the pieces; the pieces are the fallback.
+  Reeds are a prop, `objects/reeds.png`.
 - **`terrain/dualgrid-rules.json`** holds the rules as data, for px and later the game's
   painter: `corner_bits` (tl 8, tr 4, bl 2, br 1), `pieces` (corner mask to piece name),
   `diagonal` (`min_run` 3; per mask the diagonal cell and the 45 degree `along` step; for
