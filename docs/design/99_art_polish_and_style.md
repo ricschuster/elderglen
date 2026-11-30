@@ -453,6 +453,19 @@ Built so far for version 8:
   dark against the eave shade; deck and steps were not touched in this pass. These are
   follow-ups for a later hand pass (owner or artist, Aseprite).
 
+  **Grass shade fix (2026-11-30).** The shade zones read as dark blotches in open grass:
+  a quarter of the grass one full turf step down, in patches several tiles across. Rules
+  `zones.types.shade`: `below` 0.25 to 0.14 (rarer and smaller patches) and a new `mix`
+  0.5 (px `zone_masks`: only that share of the zone's pixels, by the same Bayer dither, so
+  a checkerboard of the two turf steps, a half step). Shade now covers about 7 percent of
+  the grass pixels instead of 25; sunlit (above 0.9, one step up) and the dither band are
+  unchanged. No palette entry added; house, pond, fence and crops untouched. The game
+  painter does not read the rules table yet, so the game is not affected. Review:
+  `art-source/build/review/grass-fix-4x.png` (version 7, version 8 before, after; same
+  crop; git ignored). Still weak: at 4x the checkerboard reads as a mechanical screen tone
+  (fine at 1x); the grass base is still darker and cooler than version 7's, whose
+  variation came from warm lit patches more than shade; the sunlit zones barely show.
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and

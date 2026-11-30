@@ -1111,7 +1111,9 @@ def zone_masks(rows, rules, map_id):
     """{zone type: bool array, one per map pixel}: per pixel noise against the shade
     (below) or sunlit (above) quantile of the noise over the pixels of the map's own `on`
     cells, so the shares hold. Near the threshold an ordered 4 by 4 dither (map pixel
-    coordinates) blends in over `dither` of the quantile range, the zone's soft edge."""
+    coordinates) blends in over `dither` of the quantile range, the zone's soft edge. An
+    optional `mix` (0 to 1) keeps only that share of the zone's pixels by the same dither
+    (0.5 a checkerboard), so the zone reads as a part step."""
     z = rules.get("zones")
     if not z:
         return {}
@@ -1132,6 +1134,8 @@ def zone_masks(rows, rules, map_id):
         lo, hi = np.quantile(vals, [max(0, q - band), min(1, q + band)])
         cut = lo + t * (hi - lo)
         out[name] = n < cut if "below" in ty else n > lo + (1 - t) * (hi - lo)
+        if "mix" in ty:  # a part step: only that share of the zone's pixels, by the dither
+            out[name] &= t < ty["mix"]
     return out
 
 
@@ -1672,7 +1676,9 @@ def terrain_selftest(d):
     zmap = ["g" * 20] * 10 + ["p" * 20] * 2
     zm = zone_masks(zmap, rules, "farm")
     gpx = zm["shade"][:160]
-    assert 0.22 <= gpx.mean() <= 0.28 and 0.07 <= zm["sunlit"][:160].mean() <= 0.13, \
+    st = rules["zones"]["types"]["shade"]
+    want = st["below"] * st.get("mix", 1.0)  # the share, thinned by a part step mix
+    assert abs(gpx.mean() - want) <= 0.03 and 0.07 <= zm["sunlit"][:160].mean() <= 0.13, \
         (gpx.mean(), zm["sunlit"][:160].mean())
     assert not (zm["shade"] & zm["sunlit"]).any()
     cells = gpx.reshape(10, 16, 20, 16).mean(axis=(1, 3))

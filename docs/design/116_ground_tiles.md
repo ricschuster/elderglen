@@ -268,6 +268,16 @@ rule.
   lily pads are small; the reeds' stems are 1 px dark lines that get lost on dark grass;
   the pond under the field is still all one depth.
 
+### Grass shade fix (2026-11-30)
+
+The version 8 shade zones (a quarter of the grass, one full step) read as dark blotches.
+Shade is now rarer and a half step: `below` 0.25 to 0.14, and a new optional zone field
+`mix` (0.5) keeps only that share of the zone's pixels by the zone's own 4 by 4 Bayer
+dither, a checkerboard of the two turf steps. About 7 percent of grass pixels change
+instead of 25. Sunlit is unchanged. The game painter, when it learns tone zones, takes
+`mix` the same way. Still weak: the checkerboard reads mechanical at 4x; the sunlit zones
+barely show.
+
 ## Order of work
 
 1. Palette: check the grass, dirt and soil ramps against rules 1, 2, 4 and 13; append the

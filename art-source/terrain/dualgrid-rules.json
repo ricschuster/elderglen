@@ -232,7 +232,7 @@
     }
   },
   "zones": {
-    "about": "Grass tone zones (note 116), per pixel. Smooth value noise at each pixel centre in tile units ((px + 0.5) / 16), seeded by the map id (string hash as in variants): per octave [size in tiles, weight] a lattice of hashed values (the variants hash, salt + 977 * octave) smoothstep blended, then summed; the small octaves notch the edges so patches read organic, not tile shaped. Over the pixels of the map's own cells with the `on` type, pixels under the `below` quantile are shade and over the `above` quantile sunlit. Near the threshold, over `dither` of the quantile range centred on it, a 4 by 4 ordered dither (Bayer, by map pixel) blends the zone in: the soft edge. A zone is a recolour of what is beneath, its ramp moved by shift (only that ramp changes, so zones show on grass alone).",
+    "about": "Grass tone zones (note 116), per pixel. Smooth value noise at each pixel centre in tile units ((px + 0.5) / 16), seeded by the map id (string hash as in variants): per octave [size in tiles, weight] a lattice of hashed values (the variants hash, salt + 977 * octave) smoothstep blended, then summed; the small octaves notch the edges so patches read organic, not tile shaped. Over the pixels of the map's own cells with the `on` type, pixels under the `below` quantile are shade and over the `above` quantile sunlit. Near the threshold, over `dither` of the quantile range centred on it, a 4 by 4 ordered dither (Bayer, by map pixel) blends the zone in: the soft edge. A zone is a recolour of what is beneath, its ramp moved by shift (only that ramp changes, so zones show on grass alone). An optional `mix` keeps only that share of the zone pixels by the same Bayer dither (0.5 a checkerboard), a part step: the shade went from a quarter of the grass at a full step (dark blotches in version 8) to 0.14 at mix 0.5.",
     "on": "grass",
     "octaves": [
       [8, 1.0],
@@ -243,7 +243,8 @@
     "dither": 0.06,
     "types": {
       "shade": {
-        "below": 0.25,
+        "below": 0.14,
+        "mix": 0.5,
         "ramp": "turf",
         "shift": -1
       },
