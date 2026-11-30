@@ -288,6 +288,18 @@ instead of 25. Sunlit is unchanged. The game painter, when it learns tone zones,
 `mix` the same way. Still weak: the checkerboard reads mechanical at 4x; the sunlit zones
 barely show.
 
+### Grass leftovers (2026-11-30)
+
+Open grass was darker and cooler than version 7's (mean H 126, S 81, V 51 against H
+101, S 79, V 67). The grass pieces are now drawn one turf step up through the rules'
+`recolour` table (`grass: {turf: {shift: 1}}`, a new shift form beside ramp to ramp), so
+the swatch's U2 to U5 lands on U3 to U6 with base U4; the sources keep their steps.
+Sunlit `above` 0.9 to 0.75 (a quarter of the grass one step up, U5). A new
+`zones.mix_pattern` (value noise at 0.25 and 0.125 tiles plus a per pixel hash jitter of
+0.35, cut at the share's quantile) picks the pixels a `mix` keeps, so the half step shade
+is ragged clumps, not a checkerboard. After: H 110, S 83, V 63. The game painter, when it
+learns ground and zones, applies the recolour shift and the mix pattern the same way.
+
 ## Order of work
 
 1. Palette: check the grass, dirt and soil ramps against rules 1, 2, 4 and 13; append the

@@ -1045,9 +1045,13 @@ def read_map(path):
 
 
 def recolour_lut(spec):
-    """Index map for a {ramp: ramp} recolour, step for step (clamped to the target)."""
+    """Index map for a {ramp: ramp} recolour, step for step (clamped to the target). A
+    value {"shift": n} instead moves that ramp's own steps by n (clamped), as step_lut."""
     lut = np.arange(len(PAL), dtype=np.uint8)
     for src, dst in (spec or {}).items():
+        if isinstance(dst, dict):
+            lut = step_lut({src: dst})[lut]
+            continue
         top = max(k for (r, k) in INDEX_OF if r == dst)
         for i in range(1, len(PAL)):
             if RAMP_OF[i] == src:
@@ -1112,8 +1116,8 @@ def zone_masks(rows, rules, map_id):
     (below) or sunlit (above) quantile of the noise over the pixels of the map's own `on`
     cells, so the shares hold. Near the threshold an ordered 4 by 4 dither (map pixel
     coordinates) blends in over `dither` of the quantile range, the zone's soft edge. An
-    optional `mix` (0 to 1) keeps only that share of the zone's pixels by the same dither
-    (0.5 a checkerboard), so the zone reads as a part step."""
+    optional `mix` (0 to 1) keeps only that share of the zone's pixels (mix_mask), so the
+    zone reads as a part step."""
     z = rules.get("zones")
     if not z:
         return {}
@@ -1134,9 +1138,26 @@ def zone_masks(rows, rules, map_id):
         lo, hi = np.quantile(vals, [max(0, q - band), min(1, q + band)])
         cut = lo + t * (hi - lo)
         out[name] = n < cut if "below" in ty else n > lo + (1 - t) * (hi - lo)
-        if "mix" in ty:  # a part step: only that share of the zone's pixels, by the dither
-            out[name] &= t < ty["mix"]
+        if "mix" in ty:  # a part step: only that share of the zone's pixels
+            out[name] &= mix_mask(n.shape, map_id, z.get("mix_pattern"), on, ty["mix"], t)
     return out
+
+
+def mix_mask(shape, map_id, pat, on, share, bayer):
+    """Pixels kept by a zone's `mix`: without a pattern the Bayer dither (0.5 a
+    checkerboard); with zones.mix_pattern a clustered pattern, small value noise (its own
+    octaves, seeded by map id + ':mix') plus a per pixel hash jitter (salt + 13, times
+    `jitter`, centred), cut at its `share` quantile over the `on` pixels, so the share
+    holds but the kept pixels clump in ragged 1 to 4 px groups instead of a screen tone."""
+    if not pat:
+        return bayer < share
+    h, w = shape
+    p = zone_noise(w // CELL, h // CELL, map_id + ":mix", pat["octaves"], res=CELL)
+    p = p / sum(wt for _, wt in pat["octaves"])
+    yy, xx = np.mgrid[0:h, 0:w]
+    salt = (string_salt(map_id + ":mix") + 13) & 0xFFFFFFFF
+    p = p + pat.get("jitter", 0.0) * (hash_grid(xx, yy, salt) / 0xFFFFFFFF - 0.5)
+    return p < np.quantile(p[on], share)
 
 
 # ---- terrain: field grounds (the pond's free outline, note 116 "Water") --------------
@@ -1624,6 +1645,7 @@ def terrain_selftest(d):
     gcs.update({n_ + suf: diagonal_shape(n_, so, uu, vv) for n_ in gcs
                 if n_.startswith("diag-corner-") or n_.startswith("diag-join-")})
     gcs = {k_: v_.astype(np.uint8) * INDEX_OF[("turf", 4)] for k_, v_ in gcs.items()}
+    glift = recolour_lut(rules.get("recolour", {}).get("grass"))  # the grass base lift
     for flip in (False, True):
         for k_, (strip_, want_) in {"strip": (True, 16 + 2 * so),
                                     "path": (False, 16 - 2 * off["grass"])}.items():
@@ -1635,7 +1657,7 @@ def terrain_selftest(d):
                 for x in range(nn)) for y in range(nn)]
             im_, _ = dualgrid(m_, {"earth": {"full": np.ones((16, 16), np.uint8)},
                                    "grass": gcs}, rules, ["earth", "grass"])
-            sub = im_[56:-56, 40:-40] == INDEX_OF[("turf", 4)]
+            sub = im_[56:-56, 40:-40] == glift[INDEX_OF[("turf", 4)]]
             for r_ in range(sub.shape[0]):
                 runs = np.flatnonzero(np.diff(sub[r_].astype(int)))
                 assert want_ in np.diff(runs).tolist(), (k_, flip, r_, runs, want_)
@@ -1714,8 +1736,14 @@ def terrain_selftest(d):
     gpx = zm["shade"][:160]
     st = rules["zones"]["types"]["shade"]
     want = st["below"] * st.get("mix", 1.0)  # the share, thinned by a part step mix
-    assert abs(gpx.mean() - want) <= 0.03 and 0.07 <= zm["sunlit"][:160].mean() <= 0.13, \
-        (gpx.mean(), zm["sunlit"][:160].mean())
+    want_sun = 1 - rules["zones"]["types"]["sunlit"]["above"]
+    assert abs(gpx.mean() - want) <= 0.03 and abs(zm["sunlit"][:160].mean() - want_sun) <= \
+        0.03, (gpx.mean(), zm["sunlit"][:160].mean())
+    if "mix_pattern" in rules["zones"]:  # clumped, not a checkerboard: a kept pixel often
+        g = gpx[:, :-1] & gpx[:, 1:]      # has a kept neighbour beside it
+        assert g.sum() > 0.25 * gpx.sum(), "mix pattern should clump"
+    assert recolour_lut({"turf": {"shift": 1}})[INDEX_OF[("turf", 3)]] == \
+        INDEX_OF[("turf", 4)], "a recolour shift moves the ramp's own steps"
     assert not (zm["shade"] & zm["sunlit"]).any()
     cells = gpx.reshape(10, 16, 20, 16).mean(axis=(1, 3))
     assert ((cells > 0.05) & (cells < 0.95)).sum() >= 8, "zone edges cut through cells"
@@ -1734,13 +1762,13 @@ def terrain_selftest(d):
                           rules, ["earth", "grass"], {"grass": shade})
     assert img[17, 24] == TOKEN_INDEX["S4"] and img[18, 24] == INDEX_OF[("dirt", 2)], \
         "the lip goes one step down under the grass edge"
-    assert img[4, 4] == INDEX_OF[("turf", 3)] and not warns, warns
+    assert img[4, 4] == glift[INDEX_OF[("turf", 3)]] and not warns, warns
     zr = dict(rules, zones=dict(rules["zones"], types={"shade": {"below": 0.9, "ramp":
                                 "turf", "shift": -1}}))
     img2, _ = dualgrid(rows2, {"earth": {"full": ecell}, "grass": gcells}, zr,
                        ["earth", "grass", "shade"], {"grass": shade}, "m")
     zy, zx = np.argwhere(zone_masks(rows2, zr, "m")["shade"][:8])[0]
-    assert img2[zy, zx] == INDEX_OF[("turf", 2)], "shade steps grass down"
+    assert img2[zy, zx] == glift[INDEX_OF[("turf", 2)]], "shade steps grass down"
     assert img2[40, 40] == INDEX_OF[("dirt", 2)], "a zone leaves other ramps alone"
     return ("wrap, compose (masks, shade, stamps, variants, step shifts) and dualgrid "
             "(corner and diagonal rules, lip, tone zones, field outline)")

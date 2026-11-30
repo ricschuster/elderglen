@@ -621,6 +621,35 @@ Built so far for version 8:
   most saturated green on the beds; the ridges of beds side by side leave a 2 px gap at
   each tile edge; no staked crop yet.
 
+  **Grass leftovers (2026-11-30).** The leftovers of the grass shade fix: the version 8
+  grass was darker and cooler than version 7's, the half step shade read as a screen tone
+  at 4x, and the sunlit zones barely showed. Measured as the mean hue, saturation and
+  value of the green pixels in the open grass right of the path (1x, x 160 to 320, y 0
+  to 120, the tree left out): version 7 H 101, S 79, V 67; version 8 before H 126, S 81,
+  V 51; after H 110, S 83, V 63. Three rule changes in `terrain/dualgrid-rules.json`, no
+  palette entry added, no source PNG changed: (1) base lift, `recolour.grass` is now
+  `{"turf": {"shift": 1}}` (px `recolour_lut` takes a shift as well as a ramp), so the
+  grass pieces (swatch U2 to U5, base U3) are drawn one turf step up, base U4 (hue 108,
+  value 64), blade lights U6 (hue 86); (2) sunlit `above` 0.9 to 0.75, a quarter of the
+  grass one step up (U5, hue 96, value 77), so the warm lit patches carry the variation
+  as in version 7; the shade (0.14, `mix` 0.5) now sits at the old base U3; (3) a new
+  `zones.mix_pattern` (octaves 0.25 and 0.125 tiles, `jitter` 0.35): the pixels a `mix`
+  keeps are picked by small value noise plus a per pixel hash jitter, cut at the share's
+  quantile, so the shade is ragged clumps of 1 to 4 px instead of a 2 by 2 checker. The
+  bank (its turf contact goes two steps down, now to U2), the path and field earth lips
+  and the tall grass still read against the lighter grass. px selftest derives the sunlit
+  share from the rules and checks the pattern clumps; `terrain/preview-4x.png` and the
+  target rerun. The game painter does not read the rules table yet (nothing in `src/`
+  reads it), so the game is not affected; when it does, it takes the grass lift and the
+  mix pattern from the table. House, pond, fence, crops and props untouched. Review:
+  `art-source/build/review/grass-warm-fix-4x.png` (version 7, before and after on the
+  same crop at 4x with the numbers, the whole scene before and after at 2x; git
+  ignored). Still weak: the hue is 9 degrees cooler than version 7's, since U4 is a bluer
+  green than version 7's base and the turf ramp has no step between U4 and U5 (appending
+  one would break the ramp's order; a warmer turf ramp is a palette decision); the tall
+  grass and tree crown now read darker than the ground (as in version 7); the shade
+  clumps are sparse at 7 percent and read as texture more than patches.
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and

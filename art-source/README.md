@@ -162,8 +162,8 @@ through `txt` and `png`.
 ## Terrain
 
 Ground autotiles (note 116, dual grid and piece names from note 115) live in `terrain/`.
-Ground ramps: `turf` (grass ground, swatch on U2 to U5, zones and shadows by step
-shifts), `dirt` 2 plus `earth` (field earth grain), `dirt` 3 plus `grain` (path), `soil`
+Ground ramps: `turf` (grass ground, swatch on U2 to U5, drawn one step up by the rules'
+`recolour.grass` shift, so base U4; zones and shadows by step shifts), `dirt` 2 plus `earth` (field earth grain), `dirt` 3 plus `grain` (path), `soil`
 (tilled), `wet` (watered, the soil pieces recoloured step for step) and `water` (the
 pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
 
