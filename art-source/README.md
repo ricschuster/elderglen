@@ -104,6 +104,18 @@ a thatch apron, a climbing rose (leaf, bark, cloth). Stamps `straw-a`, `straw-b`
 `thatch-butt` (placements the seed used in `stamps/cottage-thatch.list`). Material group
 `thatch,limewash,dirt,siding,glass,stone,leaf,cloth,bark`. `house.png` stays as version 8's
 record.
+Version 10's landmark oak round (note 117, "Next" item 3) adds `oak-landmark` (96 by 88,
+anchor bottom centre of the trunk base (48, 87)), map scenery, not plantable (one or two per
+map), structure pass only, on `bark` and `leaf` (the hedgerow's `leaf,bark` group covers the
+moss). Seeded once by `objects/legacy/oak-seed.py` (refuses to write over the PNG without
+`--force`; `--out` writes a trial with its layers beside it), by the tree's method: the wood
+layer `oak-landmark-wood` (a short thick trunk with a crown shade band, deep fissures along
+each part, a hollow, a burr, four buttress roots, two heavy level limbs dipping then lifting,
+three upper limbs, a pale dead stag head limb, leaf moss on the shaded side and the limbs'
+tops), the mass map `oak-landmark-mass` (seven lit clumps along the limbs, each its own dome
+with a lumpy rim, shade pockets cast under the clumps in front, sky gaps where the limbs
+show), then the crown from `stamps/oak-landmark.list` (body fill, then the new lobed clump
+stamps `oak-a`, `oak-b`, `oak-c` on a jittered 6 px lattice) and the outline.
 
 ## Opening in LibreSprite or Aseprite
 

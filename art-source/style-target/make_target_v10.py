@@ -5,7 +5,10 @@
 # right behind the old tree. Pieces: objects/drystone-wall*.png and hedgerow*.png (seeded
 # once by objects/legacy/boundary-seed.py). The cottage round (note 117 "Next" item 1) swaps
 # version 8's wooden house for the new cottage, objects/cottage.png (thatch on limewashed
-# cob, seeded once by objects/legacy/cottage-seed.py). Version 9's notes follow.
+# cob, seeded once by objects/legacy/cottage-seed.py). The landmark oak round (note 117 "Next"
+# item 3) swaps the common tree on the right for a very old oak, objects/oak-landmark.png
+# (seeded once by objects/legacy/oak-seed.py), its crown over the hedgerow's end. Version 9's
+# notes follow.
 #
 # Style target version 9 (note 117, the art direction): version 8's scene and pictures (a copy
 # of make_target_v8.py, which stays as the record of version 8) in the home valley's pastoral
@@ -144,10 +147,18 @@ stand("cottage", HX, HY)
 band(HX + 5, HX + 113, 66, 68, 2)
 band(HX + 6, HX + 114, 68, 70, 1)
 
-# Tree (60 by 92): trunk foot (x 23 to 32, row 91) on (17, 5), a big soft pool down and right.
-TRX, TRY = 17 * T + 8 - 28, 6 * T - 8 - 92
-stand("tree", TRX, TRY)
-shadow(17 * T + 14, 6 * T - 10, 24, 7)
+# Tree (60 by 92), version 9's trunk foot on (17, 5): replaced in the landmark oak round by
+# the landmark oak (below), on the same spot.
+
+# Landmark oak (96 by 88, anchor bottom centre of the trunk base (48, 87)): the trunk's base
+# on (280, 90), the common tree's spot, the crown's right end running off the edge by 8 px
+# and its left end over the drystone wall's end; the hedgerow runs behind it. A broad soft
+# pool under the crown, deeper near the trunk.
+OAK_AX, OAK_AY = 280, 90
+OKX, OKY = OAK_AX - 48, OAK_AY - 87
+stand("oak-landmark", OKX, OKY)
+shadow(OAK_AX + 6, OAK_AY - 1, 44, 8, 1)
+shadow(OAK_AX + 4, OAK_AY, 22, 5)
 
 # Bin (7, 3), barrel (2, 4), pots (3, 4), stump (12, 1), mushrooms (18, 3).
 at_anchor("bin", 7, 3, 8, 17, dx=6)  # dx 6: clear of the cottage eave
@@ -159,8 +170,8 @@ at_anchor("pot-gold", 3, 4, 5, 13, dx=3)
 shadow(3 * T + 10, 5 * T - 1, 9, 1.8)
 at_anchor("stump", 12, 1, 9, 13)
 shadow(12 * T + 10, 2 * T - 1, 9, 2.5)
-at_anchor("mushrooms", 18, 3, 6, 8, dx=4)
-shadow(18 * T + 14, 4 * T - 1, 5, 1.5, 1)
+at_anchor("mushrooms", 18, 5, 6, 8, dx=-1)  # landmark oak round: from (18, 3), now among the roots
+shadow(18 * T + 9, 6 * T - 1, 5, 1.5, 1)
 
 # Standing stone (version 9, note 117): on (10, 1), above the fence, foot on the tile's bottom.
 at_anchor("standing-stone", 10, 1, 8, 31)
@@ -199,12 +210,14 @@ band(lo + 2, hi + 2, 4 * T + 1, 4 * T + 2, 1)
 # Hedgerow (version 10): 16 by 32 pieces on cols 13 to 19 of row 1 (anchor bottom centre
 # (8, 31)), the left end beside the stump, running off the right edge behind the tree. A
 # shade band under its foot, deeper in the middle.
-HEDGE = ["hedgerow-end-l", "hedgerow", "hedgerow-v2", "hedgerow", "hedgerow-v2", "hedgerow",
-         "hedgerow-v2"]
+# Landmark oak round: the hedge now stops at col 15 with its right end, running into the
+# oak's crown (a hedgerow oak), so the crown's top stands against the grass, not the hedge
+# (the same leaf ramp, it merged).
+HEDGE = ["hedgerow-end-l", "hedgerow", "hedgerow-end-r"]
 for i, name in enumerate(HEDGE):
     at_anchor(name, 13 + i, 1, 8, 31)
-band(13 * T + 3, PW, 2 * T, 2 * T + 2, 2)
-band(13 * T + 4, PW, 2 * T + 2, 2 * T + 3, 1)
+band(13 * T + 3, 15 * T + 13, 2 * T, 2 * T + 2, 2)
+band(13 * T + 4, 15 * T + 12, 2 * T + 2, 2 * T + 3, 1)
 
 # Villagers: front at (7, 4) and side (facing right, toward her) at (5, 4), as version 7.
 stand("villager", 7 * T, 4 * T)
@@ -290,7 +303,7 @@ font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16)
 BG, TXT, pad, Zc = (236, 224, 196), (40, 30, 40), 20, 6
 boxes = [("villagers", (5 * T - 2, 4 * T - 2, 8 * T + 2, 6 * T + 4)),
-         ("tree", (TRX + 2, 0, TRX + 58, 6 * T)),
+         ("oak", (OKX, 0, PW, OAK_AY + 3)),
          ("rock", (15 * T - 2, 5 * T + 2, 16 * T + 4, 6 * T + 2)),
          ("bin", (7 * T - 2, 3 * T - 1, 8 * T + 2, 4 * T + 1)),
          ("crops", (8, 6 * T + 8, 8 * T, 11 * T + 8)),
@@ -317,7 +330,7 @@ v104 = v10.resize((PW * 4, PH * 4), Image.NEAREST)
 sbs = Image.new("RGB", (PW * 8 + pad * 3, PH * 4 + 40 + pad), BG)
 d = ImageDraw.Draw(sbs)
 d.text((pad, 8), "v9 (fence, home palette)", font=font, fill=TXT)
-d.text((pad * 2 + PW * 4, 8), "v10 (cottage, drystone wall, hedgerow)", font=font, fill=TXT)
+d.text((pad * 2 + PW * 4, 8), "v10 (cottage, drystone wall, hedgerow, landmark oak)", font=font, fill=TXT)
 sbs.paste(prev, (pad, 40))
 sbs.paste(v104, (pad * 2 + PW * 4, 40))
 sbs.save(os.path.join(HERE, "target-v9-v10-4x.png"))
@@ -354,5 +367,29 @@ for name, b in {"wall": boxes[5][1], "hedge": boxes[6][1]}.items():
     part = v10.crop(b)
     part.resize((part.width * 8, part.height * 8), Image.NEAREST).save(
         os.path.join(REVIEW, f"v10-scene-{name}-8x.png"))
+# The landmark oak: alone at 8x, in the scene at 4x, beside the common tree at 4x (both on
+# the home grass tone, feet on one line).
+oak = load("oak-landmark")
+GR = px.INDEX_OF[("meadow", 3)]
+
+
+def on_grass(spr, pad_=4):
+    g = np.full((spr.shape[0] + pad_ * 2, spr.shape[1] + pad_ * 2), GR, np.uint8)
+    g[pad_:-pad_, pad_:-pad_][spr > 0] = spr[spr > 0]
+    return Image.fromarray(px.to_rgba(g, HOME)).convert("RGB")
+
+
+a = on_grass(oak)
+a.resize((a.width * 8, a.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v10-oak-8x.png"))
+part = v10.crop((12 * T, 0, PW, 7 * T))
+part.resize((part.width * 4, part.height * 4), Image.NEAREST).save(
+    os.path.join(REVIEW, "v10-oak-scene-4x.png"))
+tree = load("tree")
+hh = max(oak.shape[0], tree.shape[0])
+pair = np.zeros((hh, oak.shape[1] + tree.shape[1] + 12), np.uint8)
+pair[hh - tree.shape[0]:, :tree.shape[1]] = tree
+pair[hh - oak.shape[0]:, tree.shape[1] + 12:] = oak
+b = on_grass(pair)
+b.resize((b.width * 4, b.height * 4), Image.NEAREST).save(os.path.join(REVIEW, "v10-oak-vs-tree-4x.png"))
 print("wrote target-v10-1x.png, target-v10-4x.png, target-v10-closeups.png, target-v9-v10-4x.png;",
       "review crops in build/review/")

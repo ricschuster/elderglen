@@ -175,6 +175,31 @@ the chimney is a small grey block, plainer than the roof; the walls are flat cre
 to look at besides the rose, and the cottage is lower than the house; the right wall's eave
 shadow is a strong lilac. All for a shape pass (sub-agent).
 
+**The landmark oak** ("Next" item 3, structure pass, built 2026-11-30):
+`objects/oak-landmark.png` (96 by 88, anchor bottom centre of the trunk base (48, 87)), map
+scenery, not plantable. Seeded once by `objects/legacy/oak-seed.py` by the common tree's
+method (wood layer `oak-landmark-wood.png`, mass map `oak-landmark-mass.png`, the crown
+stamped from `stamps/oak-landmark.list` with new lobed clump stamps `oak-a`, `oak-b`,
+`oak-c`, then the outline), on the existing `bark` and `leaf` ramps. A short thick trunk
+with deep fissures, a hollow, a burr and moss on its shaded side; four buttress roots with
+ground between them; two heavy limbs running out nearly level, dipping then lifting, moss on
+their tops; three upper limbs; a pale dead stag head limb out of the crown's top right. The
+crown is about 92 px wide and 56 tall, seven clumps along the limbs, each a lit dome with
+shade pockets cast under the clumps in front, the limb ends hanging low, sky gaps between
+the limb masses. In the scene it takes the common tree's spot (trunk base at (280, 90), the
+crown's right end 8 px off the edge, its left end over the drystone wall's end, mushrooms
+moved among its roots); the hedgerow now stops at col 15 with its right end running into the
+crown (a hedgerow oak), because the crown merged with the hedge behind it (one leaf ramp).
+Review: `build/review/v10-oak-8x.png` (alone), `v10-oak-scene-4x.png`,
+`v10-oak-vs-tree-4x.png` (beside the common tree). It reads as an old spreading oak, broader
+than tall, clearly older and grander than the common tree, not a ball or a lollipop. Weak
+spots: the leaf texture at stamp scale is still close to the common tree's even scales (the
+clumpy read comes from the mass domes, not the stamps); the clump rims are a regular
+cauliflower edge; the limbs are smooth tubes with an even taper and no collar at the joints;
+the trunk's fissures read as parallel stripes; the stag head is a straight stick with one
+fork; the moss on the limbs reads a little like grass bits; the hollow is a plain oval and
+the root tips are sharp. All for a shape pass (sub-agent).
+
 ## Next (version 10 and on)
 
 1. **The cottage:** a new house in the direction: limewashed cob walls, a thatch roof, a deep
@@ -183,7 +208,8 @@ shadow is a strong lilac. All for a shape pass (sub-agent).
 2. **Boundaries:** a drystone wall and a hedgerow beside or instead of the fence (structure
    pass built in version 10; shape pass and corner pieces left).
 3. **Age:** a landmark oak (scenery), the growable oak, beech, ash and birch, and a mossy
-   gateway arch.
+   gateway arch. The landmark oak's structure pass is built in version 10 (shape pass left);
+   the growable trees and the arch are left.
 4. **The grass:** a shape pass on the swatch for clumps and sparse wildflower clumps in the
    `home` light.
 5. **Shape pass** (sub-agent) on the standing stone: an offset spiral for the cup and ring.
