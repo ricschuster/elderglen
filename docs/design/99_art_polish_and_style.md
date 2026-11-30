@@ -400,8 +400,29 @@ Built so far for version 8:
   steps onto the plaza, ivy on the left corner. No palette entry appended; one material
   group added (stone and leaf with the house parts). Seeded by
   `objects/legacy/house-seed.py`; the old facade crop is `objects/legacy/house-front.png`.
-  The bin moved 6 px right and the pots 2 to 3 px left, clear of the eave and steps. Shape
-  and hand passes still to do.
+  The bin moved 6 px right and the pots 2 to 3 px left, clear of the eave and steps.
+
+  **House shape pass (2026-11-30).** Built into `objects/legacy/house-seed.py` (rerun it
+  until the hand pass starts; the PNG is the source after that), same size and anchor.
+  Shingles are courses of rounded 8 by 5 tongues staggered 4 px, a shade row under each
+  course, the tip lit 2 px deep, a tile a step darker or lighter now and then by hash. Hip
+  faces left and right of a hip cap line: the left hip two steps lighter, the right one a
+  step darker, the edge boards lit left and shaded right; ridge cap joints, its right end
+  in shade. Warm fieldstone chimney: blocks of varied width, stone bodies with a pale sand
+  (`D4`) lit corner, some sand faced, dark rust mortar (`D0`, stone 1 on the shade side),
+  the right three columns shaded, a cap slab with a lit top and a dark flue, a shade row at
+  its foot. Deck boards with lit top edges, staggered end joints with nail heads, grain
+  streaks and a lantern light pool. Steps with a lit tread, a bright nosing, a shaded
+  riser, lit left and shaded right ends. Ivy in clusters of 3 by 3 pointed leaves, lit
+  tips, siding showing between. The lantern is bigger (7 by 11), left of the door on a
+  bracket, with a two step glow on the siding. A last pass sets any silhouette pixel off
+  step 0 or 1 to step 0 (the 6 stray ivy pixels). No palette entry or material group
+  added. Review: `art-source/build/review/house-fix-4x.png` (version 7, the structure
+  pass, the shape pass; git ignored). Still weak, for the hand pass: the roof is darker
+  and redder than version 7's terracotta and the tongue tips read a little as spots; the
+  hip faces carry the front's horizontal courses instead of their own; the chimney's
+  regular 2 px courses read closer to brick than fieldstone; the ivy is still crowded at
+  the corner; the lantern bracket is plain; windows and door are untouched.
 
 ## Checks
 

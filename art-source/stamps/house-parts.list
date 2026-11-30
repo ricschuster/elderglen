@@ -1,4 +1,6 @@
-# House front, parts on top (no mass): px stamp --list stamps/house-parts.list objects/house.png
+# The old house front (now objects/legacy/house-front.png; the cottage, objects/house.png,
+# is seeded by objects/legacy/house-seed.py instead). Parts on top (no mass):
+# px stamp --list stamps/house-parts.list objects/legacy/house-front.png
 window.png 62 11
 window.png 90 11
 shutter.png 30 47

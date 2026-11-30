@@ -1,6 +1,8 @@
-# House front, hard surfaces. Use: cp objects/house-mass.png objects/house.png, then
-# px stamp --list stamps/house-surface.list objects/house.png --mass objects/house-mass.png --clip --pixel
-# then px outline objects/house.png --ramp shingle, then house-parts.list
+# The old house front (now objects/legacy/house-front.png; the cottage, objects/house.png,
+# is seeded by objects/legacy/house-seed.py instead), hard surfaces. Use:
+# cp objects/legacy/house-front-mass.png objects/legacy/house-front.png, then
+# px stamp --list stamps/house-surface.list objects/legacy/house-front.png --mass objects/legacy/house-front-mass.png --clip --pixel
+# then px outline objects/legacy/house-front.png --ramp shingle, then house-parts.list
 # (--pixel lets shade bands cross tall planks; --clip keeps planks on the siding zones
 # and shingles on the shingle zones).
 # Columns: stamp x y [shift [nx dx ny dy]], or stamp x y shift step n dx dy (a line).

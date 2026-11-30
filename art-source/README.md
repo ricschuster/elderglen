@@ -38,12 +38,13 @@ match, the new ones are black padding; `px repalette <png>` refreshes it, indice
 (`leaf,emerald`; the building parts; a person, `skin,hair,cloth,linen`; the props' parts).
 Ramps in a group are one material, so a seam between them is not an edge. A ramp may sit
 in more than one group: two ramps are one material when some group holds both (stone is
-one with leaf for moss on a rock and one with siding for a barrel's hoops, but leaf and
-siding stay apart). `lint` and `check-all` read it by default; `--group` adds a group,
+one with leaf for moss on a rock and one with siding for a barrel's hoops; the cottage's
+group holds siding, shingle, trim, glass, paint, stone and leaf together, so its chimney,
+lantern, ivy and window box leaves are inner parts, not edges). `lint` and `check-all` read it by default; `--group` adds a group,
 `--no-materials` ignores the file.
 
 Objects drawn so far (style target v8, note 99 "Built so far for version 8"): the tree,
-the cottage (`house`, 118 by 74, seeded by `objects/legacy/house-seed.py`), the villager (front and side), the fence (`fence-post`, `fence-post-v2`,
+the cottage (`house`, 118 by 74, seeded by `objects/legacy/house-seed.py` with its structure and shape passes), the villager (front and side), the fence (`fence-post`, `fence-post-v2`,
 `fence-rail` on `post`) and one crop at four stages (`crop-0` to `crop-3` on `crop`, the
 sown stage on `soil`). Fence and crop pieces are 16 by 24 and tile aligned; note 99 gives
 their anchors. The other props, on existing ramps: `rock` (stone, moss on leaf), `bush`
