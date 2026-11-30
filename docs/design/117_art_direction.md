@@ -200,6 +200,29 @@ the trunk's fissures read as parallel stripes; the stag head is a straight stick
 fork; the moss on the limbs reads a little like grass bits; the hollow is a plain oval and
 the root tips are sharp. All for a shape pass (sub-agent).
 
+**The gateway arch** ("Next" item 3, structure pass, built 2026-11-30): `objects/arch.png`
+(40 by 48, anchor bottom centre (20, 47)) and `objects/arch-block.png` (12 by 8, anchor
+(6, 7), the fallen voussoir, flat), seeded once by `objects/legacy/arch-seed.py`, on the
+existing `stone`, `leaf` and `meadow` ramps. Dressed masonry, not drystone: two piers of big
+squared blocks in courses, a round ring of wedge voussoirs with radial joints and a keystone
+standing a row proud (a worn cup mark), a worn spiral on the left pier's long block (P8). The
+left pier runs on above the ring as a broken stub with a jagged top (the tall side); the right
+side broke off at the haunch in a jagged slope down to the right pier; ivy climbs the left
+pier and trails over the ring with a strand hanging into the opening, moss on the broken tops
+and in the foot joints, grass tufts at both feet. The opening is 18 px wide with 34 px under
+the crown. One sprite sorted by its feet (no split: drawn face on with no depth, the feet sort
+is right on both sides, an always on top span would cover a figure in front; the README has
+the rule). In the scene the opening stands over the diagonal path at cell (10, 7), where the
+path leaves the farm for the pond, the block in the grass to its right. Review:
+`build/review/v10-arch-8x.png` (alone with the block), `v10-arch-scene-4x.png`,
+`v10-arch-villager-8x.png` (the villager a few rows behind, then in front). It reads as an old
+broken gateway on a path, not a live doorway, a horseshoe or a tombstone. Weak spots: the
+opening is tight (a person nearly fills it, about the owner's 2 by 3 tiles); the voussoir
+joints are faint and the ring reads as a smooth band at 1x; the left stub and ring meet in a
+plain notch; the ivy is a column of dots rather than trailing growth; the spiral and cup mark
+are too small to read at 1x; the fallen block is close to the rocks in tone. All for a shape
+pass (sub-agent).
+
 ## Next (version 10 and on)
 
 1. **The cottage:** a new house in the direction: limewashed cob walls, a thatch roof, a deep
@@ -208,8 +231,8 @@ the root tips are sharp. All for a shape pass (sub-agent).
 2. **Boundaries:** a drystone wall and a hedgerow beside or instead of the fence (structure
    pass built in version 10; shape pass and corner pieces left).
 3. **Age:** a landmark oak (scenery), the growable oak, beech, ash and birch, and a mossy
-   gateway arch. The landmark oak's structure pass is built in version 10 (shape pass left);
-   the growable trees and the arch are left.
+   gateway arch. The landmark oak's and the arch's structure passes are built in version 10
+   (shape passes left); the growable trees are left.
 4. **The grass:** a shape pass on the swatch for clumps and sparse wildflower clumps in the
    `home` light.
 5. **Shape pass** (sub-agent) on the standing stone: an offset spiral for the cup and ring.

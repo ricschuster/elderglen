@@ -7,8 +7,10 @@
 # version 8's wooden house for the new cottage, objects/cottage.png (thatch on limewashed
 # cob, seeded once by objects/legacy/cottage-seed.py). The landmark oak round (note 117 "Next"
 # item 3) swaps the common tree on the right for a very old oak, objects/oak-landmark.png
-# (seeded once by objects/legacy/oak-seed.py), its crown over the hedgerow's end. Version 9's
-# notes follow.
+# (seeded once by objects/legacy/oak-seed.py), its crown over the hedgerow's end. The arch round
+# (note 117 "Next" item 3) stands a broken gateway arch, objects/arch.png (seeded once by
+# objects/legacy/arch-seed.py), over the diagonal path where it leaves the farm for the pond,
+# its fallen block (arch-block.png) in the grass beside it. Version 9's notes follow.
 #
 # Style target version 9 (note 117, the art direction): version 8's scene and pictures (a copy
 # of make_target_v8.py, which stays as the record of version 8) in the home valley's pastoral
@@ -219,6 +221,16 @@ for i, name in enumerate(HEDGE):
 band(13 * T + 3, 15 * T + 13, 2 * T, 2 * T + 2, 2)
 band(13 * T + 4, 15 * T + 12, 2 * T + 2, 2 * T + 3, 1)
 
+# Gateway arch (arch round, 40 by 48, anchor bottom centre (20, 47)): one sprite sorted by
+# its feet, the opening over the diagonal path at cell (10, 7), where the path leaves the farm
+# for the pond. The fallen block (12 by 8, a flat prop) lies in the grass right of it.
+ARCH_X, ARCH_Y = 144, 127 - 47
+stand("arch", ARCH_X, ARCH_Y)
+shadow(ARCH_X + 7, 127, 7, 1.8)
+shadow(ARCH_X + 35, 127, 7, 1.8)
+flat.append((load("arch-block"), ARCH_X + 46, 121))
+shadow(ARCH_X + 52, 128, 6, 1.5, 1)
+
 # Villagers: front at (7, 4) and side (facing right, toward her) at (5, 4), as version 7.
 stand("villager", 7 * T, 4 * T)
 shadow(7 * T + 9, 6 * T - 1, 6, 2)
@@ -309,7 +321,8 @@ boxes = [("villagers", (5 * T - 2, 4 * T - 2, 8 * T + 2, 6 * T + 4)),
          ("crops", (8, 6 * T + 8, 8 * T, 11 * T + 8)),
          ("wall", (10 * T, 2 * T, 15 * T, 4 * T + 3)),
          ("hedge", (12 * T, 0, 17 * T, 2 * T + 3)),
-         ("cottage", (0, 0, 118, 72))]
+         ("cottage", (0, 0, 118, 72)),
+         ("arch", (ARCH_X - 6, ARCH_Y - 2, ARCH_X + 62, 128 + 4))]
 wsum = sum((b[2] - b[0]) * Zc for _, b in boxes) + pad * (len(boxes) + 1)
 hmax = max((b[3] - b[1]) * Zc for _, b in boxes)
 cu = Image.new("RGB", (wsum, hmax + 40 + pad * 2), BG)
@@ -330,7 +343,7 @@ v104 = v10.resize((PW * 4, PH * 4), Image.NEAREST)
 sbs = Image.new("RGB", (PW * 8 + pad * 3, PH * 4 + 40 + pad), BG)
 d = ImageDraw.Draw(sbs)
 d.text((pad, 8), "v9 (fence, home palette)", font=font, fill=TXT)
-d.text((pad * 2 + PW * 4, 8), "v10 (cottage, drystone wall, hedgerow, landmark oak)", font=font, fill=TXT)
+d.text((pad * 2 + PW * 4, 8), "v10 (cottage, wall, hedgerow, oak, arch)", font=font, fill=TXT)
 sbs.paste(prev, (pad, 40))
 sbs.paste(v104, (pad * 2 + PW * 4, 40))
 sbs.save(os.path.join(HERE, "target-v9-v10-4x.png"))
@@ -391,5 +404,32 @@ pair[hh - tree.shape[0]:, :tree.shape[1]] = tree
 pair[hh - oak.shape[0]:, tree.shape[1] + 12:] = oak
 b = on_grass(pair)
 b.resize((b.width * 4, b.height * 4), Image.NEAREST).save(os.path.join(REVIEW, "v10-oak-vs-tree-4x.png"))
+# The arch: alone at 8x (with its block), in the scene at 4x, and the villager under it at
+# 8x (two frames: her feet a row behind the arch's feet, drawn first, and a row in front,
+# drawn after: the span covers her head only when she is behind it).
+arch, blk = load("arch"), load("arch-block")
+pair = np.zeros((48, 40 + 4 + 12), np.uint8)
+pair[:, :40] = arch
+pair[40:, 44:][blk > 0] = blk[blk > 0]
+a = on_grass(pair)
+a.resize((a.width * 8, a.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v10-arch-8x.png"))
+part = v10.crop((ARCH_X - 32, ARCH_Y - 16, ARCH_X + 80, 128 + 32))
+part.resize((part.width * 4, part.height * 4), Image.NEAREST).save(
+    os.path.join(REVIEW, "v10-arch-scene-4x.png"))
+vil = load("villager")
+frames = []
+for behind in (True, False):
+    g = np.zeros((64, 48), np.uint8)
+    vy = 8 + 47 - 31 + (-4 if behind else 6)  # her feet 4 rows behind, or 6 in front
+    layers = [(vil, 12, vy), (arch, 4, 8)] if behind else [(arch, 4, 8), (vil, 12, vy)]
+    for spr, x0, y0 in layers:
+        h, w = spr.shape
+        sub = g[y0:y0 + h, x0:x0 + w]
+        sub[spr[:sub.shape[0]] > 0] = spr[:sub.shape[0]][spr[:sub.shape[0]] > 0]
+    frames.append(np.asarray(on_grass(g)))
+both = Image.fromarray(np.concatenate([frames[0], np.full((frames[0].shape[0], 2, 3), 40, np.uint8),
+                                       frames[1]], axis=1))
+both.resize((both.width * 8, both.height * 8), Image.NEAREST).save(
+    os.path.join(REVIEW, "v10-arch-villager-8x.png"))
 print("wrote target-v10-1x.png, target-v10-4x.png, target-v10-closeups.png, target-v9-v10-4x.png;",
       "review crops in build/review/")

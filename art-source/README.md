@@ -116,6 +116,19 @@ tops), the mass map `oak-landmark-mass` (seven lit clumps along the limbs, each 
 with a lumpy rim, shade pockets cast under the clumps in front, sky gaps where the limbs
 show), then the crown from `stamps/oak-landmark.list` (body fill, then the new lobed clump
 stamps `oak-a`, `oak-b`, `oak-c` on a jittered 6 px lattice) and the outline.
+Version 10's arch round (note 117, "Next" item 3) adds `arch` (40 by 48, anchor bottom
+centre (20, 47)), a broken gateway older than the village, and `arch-block` (12 by 8, anchor
+bottom centre (6, 7), the fallen voussoir, a flat prop), structure pass only, on `stone`,
+`leaf` (ivy, moss) and `meadow` (tufts at the feet; material group `stone,leaf,meadow`).
+Seeded once by `objects/legacy/arch-seed.py` (refuses to write over the PNGs without
+`--force`; `--out` writes a trial): dressed piers of squared blocks in courses, a round ring
+of wedge voussoirs and a keystone with a cup mark, a worn spiral on the left pier; the left
+pier runs on as a broken stub, the right side broke off at the haunch. **No split:** the
+arch is one sprite sorted by its feet line. It is drawn face on with no depth, so a figure
+north of that line is drawn first (the span covers her head) and one south of it after (she
+covers the span); an always on top overlay would wrongly cover a figure standing in front.
+The game gives it two blocking boxes, one per pier foot, and none in the opening (note 115:
+what blocks or sorts stays a whole sprite).
 
 ## Opening in LibreSprite or Aseprite
 
