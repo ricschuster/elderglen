@@ -691,7 +691,7 @@ Built so far for version 8:
   grass at the foot and lit at the tips, as version 7's, and share the ground's hue. The
   -4x preview is rendered on `meadow:3` now (was `turf:4`, the old ground base). No
   palette entry changed; the `turf,meadow` group covers lint. Still on the old `grass`
-  ramp: `objects/reeds.png` (with bark, at the pond edge; not changed). Review:
+  ramp: `objects/reeds.png` (with bark, at the pond edge; moved to meadow later, see "Reeds on meadow"). Review:
   `art-source/build/review/tall-grass-meadow-4x.png` (version 7, before and after on the
   fence crop at 4x, the piece before and after at 8x; git ignored). Still weak: the blade
   body is the ground base tone, so tufts read by outline and tips rather than by mass.
