@@ -15,7 +15,8 @@ reference images (ADR 0002). Entry 0 is a placeholder for transparency, so palet
 indices line up with the PNGs. Step 0 of each ramp is its darkest tone and the outline.
 
 **Core ramps** (note 99: the shared core, the same in every ring, for people, cloth and
-accents) have lower case letters; land ramps are upper case. Built so far (style target v8):
+accents) have lower case letters; land ramps are upper case. Built so far (style target v8;
+first user `objects/villager.png` and `villager-side.png`):
 
 | Ramp | Letter | Entries | Use |
 | --- | --- | --- | --- |
@@ -34,7 +35,7 @@ file written before later ramps were appended only warns ("older palette"): its 
 match, the new ones are black padding; `px repalette <png>` refreshes it, indices unchanged.
 
 `palette/materials.txt` lists material groups for the outline check, one per line
-(`leaf,emerald`; the building parts). Ramps in a group are one material, so a seam between
+(`leaf,emerald`; the building parts; a person, `skin,hair,cloth,linen`). Ramps in a group are one material, so a seam between
 them is not an edge. `lint` and `check-all` read it by default; `--group` adds a group,
 `--no-materials` ignores the file.
 

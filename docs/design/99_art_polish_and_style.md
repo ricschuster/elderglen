@@ -293,6 +293,28 @@ Order: water ramp and pieces; core ramps and villager; fence and crops moved ove
 props; then the scene script, `target-v8-4x.png` and close ups, and the owner looks. Each
 picture follows ADR 0018's passes; the optional hand pass stays the owner's.
 
+Built so far for version 8:
+
+- **Water** (2026-11-29): the `water` ramp (entries 112 to 119) and the spring pond pieces
+  (note 116).
+- **Core ramps** (2026-11-29): `skin` (`s`, entries 120 to 125), `hair` (`h`, 126 to 131,
+  chestnut), `cloth` (`c`, 132 to 137, a rose red apart from the house reds) and `linen`
+  (`n`, 138 to 142, undyed cloth and eye whites, its shade a dusty rose). Lower case
+  letters mark the shared core; land ramps stay upper case. Each follows rules 1 to 3:
+  hue toward yellow in the light and wine red in the shade, saturation high to step 0,
+  step 0 the outline. Skin runs a little less saturated in the mids (a face at saturation
+  80 reads orange). The person is one material group in `palette/materials.txt`.
+- **Villager** (2026-11-29): `art-source/objects/villager.png` (front) and
+  `villager-side.png` (facing right), 16 by 32, only on the core ramps (the belt is hair
+  4 and 5, the blush and hair clip cloth 4 and 5, the shoes hair 0 to 2). Version 7's
+  proportions kept (head wider than the body, arms apart, apron, belt); new are the
+  outline in each part's own step 0 instead of near black ink, fuller hair at the cheeks
+  with locks tapering over the shoulders, puffed sleeves and a lit cheek. Structure pass
+  seeded once by `objects/legacy/villager-seed.py`, then a shape pass and a light hand
+  pass by Claude. Weak spots: the side view's back of the head is a heavy hair mass, its
+  arm is a short strip, and the face's shaded right side (skin 3) reads a little dull; the
+  clip is hidden in the side view (it sits on her left).
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and
