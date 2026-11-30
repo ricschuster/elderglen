@@ -103,8 +103,15 @@ fallen leaves, the hedge's autumn haws.
 - **The cottage:** a thatch roof (straw gold, a thick rounded eave and ridge; new stamps)
   on limewashed cob walls (cream, rounded corners, a worn ochre foot).
 - **The ruin:** a mossy arch first (free standing, broken, ivy and grass).
-- **Trees:** several species, the broad oak first. The home valley set is oak, beech, ash
-  and birch; a conifer waits for the `pass` region.
+- **Trees:** the home valley's growable wild trees become oak, beech, ash and birch, in
+  place of the game's oak, maple, pine and mahogany (`tapper.json`); a conifer waits for the
+  `pass` region. The rules side (tapper goods, seeds, names) needs its own design note
+  before it is built; the art draws the new set. Separately, maps get one or two **landmark
+  oaks** as scenery: not plantable, about 5 tiles wide, very old (P7).
+- **The arch:** a broken gateway about 2 by 3 tiles that the player walks under, one side
+  taller where it broke off, ivy and grass at its foot.
+- **Thatch through the seasons:** one straw colour all year; the season variants change the
+  light, and winter snow is shape art.
 - **Grass:** sparse wildflower clumps (white and yellow, core ramps, placed by hash).
 - **Fences:** the silver oak split rail stays the cheap player fence, with a woven wattle
   hurdle as a craftable variant. Drystone walls and hedgerows are map boundaries for now.
@@ -175,7 +182,8 @@ shadow is a strong lilac. All for a shape pass (sub-agent).
    shape pass left.
 2. **Boundaries:** a drystone wall and a hedgerow beside or instead of the fence (structure
    pass built in version 10; shape pass and corner pieces left).
-3. **Age:** a broad oak (the first of oak, beech, ash and birch), and a mossy arch.
+3. **Age:** a landmark oak (scenery), the growable oak, beech, ash and birch, and a mossy
+   gateway arch.
 4. **The grass:** a shape pass on the swatch for clumps and sparse wildflower clumps in the
    `home` light.
 5. **Shape pass** (sub-agent) on the standing stone: an offset spiral for the cup and ring.
