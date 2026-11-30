@@ -82,6 +82,21 @@ RAMPS = [
     # Letter X because W is wall.
     ("water", "X", [236, 230, 222, 214, 206, 198, 190, 184], [90, 88, 86, 80, 74, 62, 42, 18],
      [26, 38, 52, 64, 76, 86, 94, 99]),
+    # Core ramps (style target v8, note 99): the shared core, the same in every ring, so a
+    # person looks the same everywhere. Lower case letters mark the core ramps (the land
+    # ramps are upper case). Rule 1: each bends toward yellow in the light and toward wine
+    # red in the shade; rule 2: saturation stays high to the darkest step; rule 3: step 0 is
+    # the outline. SKIN: warm peach; it runs a little less saturated in the mids than wood
+    # (a face at saturation 80 reads orange), the outline a saturated dark wine brown.
+    ("skin", "s", [350, 4, 12, 18, 24, 30], [74, 66, 58, 48, 38, 26], [30, 48, 66, 82, 93, 99]),
+    # HAIR: chestnut to auburn (the villager's), shine near gold, shade to aubergine.
+    ("hair", "h", [336, 350, 6, 16, 26, 36], [78, 84, 84, 80, 74, 60], [20, 32, 46, 62, 78, 91]),
+    # CLOTH: the dyed cloth of a dress or shirt, a rose red apart from the house reds (cooler
+    # in the shade, hue 332), lit toward coral.
+    ("cloth", "c", [332, 342, 350, 358, 8, 18], [86, 86, 82, 76, 66, 50], [28, 42, 58, 74, 88, 97]),
+    # LINEN: undyed cloth (apron, collar, eye whites); a near white, its shade a dusty rose
+    # lilac (rule 1 for a white: away from yellow in the shade), its top warm cream.
+    ("linen", "n", [322, 338, 352, 24, 40], [40, 28, 18, 12, 8], [44, 62, 80, 92, 99]),
 ]
 
 # Entry 0 is a placeholder for transparency, so palette indices match the indexed PNGs

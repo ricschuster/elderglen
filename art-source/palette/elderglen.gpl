@@ -123,3 +123,26 @@ Columns: 8
  83 179 219	water 5
 139 223 240	water 6
 207 249 252	water 7
+ 76  20  29	skin 0
+122  47  42	skin 1
+168  90  71	skin 2
+209 139 109	skin 3
+237 183 147	skin 4
+252 220 187	skin 5
+ 51  11  27	hair 0
+ 82  13  24	hair 1
+117  29  19	hair 2
+158  65  32	hair 3
+199 115  52	hair 4
+232 176  93	hair 5
+ 71  10  39	cloth 0
+107  15  43	cloth 1
+148  27  47	cloth 2
+189  45  50	cloth 3
+224  96  76	cloth 4
+247 161 124	cloth 5
+112  67  96	linen 0
+158 114 130	linen 1
+204 167 172	linen 2
+235 218 206	linen 3
+252 246 232	linen 4

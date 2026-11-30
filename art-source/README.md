@@ -14,6 +14,16 @@ into an object; `render --bg` and `compare` add a flat background. Scripts in
 reference images (ADR 0002). Entry 0 is a placeholder for transparency, so palette
 indices line up with the PNGs. Step 0 of each ramp is its darkest tone and the outline.
 
+**Core ramps** (note 99: the shared core, the same in every ring, for people, cloth and
+accents) have lower case letters; land ramps are upper case. Built so far (style target v8):
+
+| Ramp | Letter | Entries | Use |
+| --- | --- | --- | --- |
+| `skin` | `s` | 120 to 125 | faces and hands; `s0` the outline, `s5` the lit cheek |
+| `hair` | `h` | 126 to 131 | chestnut hair; `h0` outline and pupils, `h5` the shine |
+| `cloth` | `c` | 132 to 137 | dyed cloth (the villager's rose red dress) |
+| `linen` | `n` | 138 to 142 | undyed cloth: apron, collar, eye whites |
+
 The palette is **append only**: indices are the contract between the PNGs, Aseprite and px.
 `make_palette.py` checks every existing entry against `palette/elderglen.lock` (index,
 name, colour) and refuses to write if one would change; add new ramps at the end of
