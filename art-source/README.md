@@ -86,8 +86,8 @@ structure pass only, existing ramps, periodic on 16 px with shared seam columns 
 0, 1), so the middle pieces join in any order and the ends join any middle piece:
 `drystone-wall`, `drystone-wall-v2`, `drystone-wall-end-l`, `drystone-wall-end-r` (16 by 24,
 anchor bottom centre (8, 23) as the fence; stone, flat fieldstones in irregular courses,
-cock and hen coping, leaf moss in the foot's chinks and on some coping tops, leaf lichen
-dots; the left end starts at x 3 and the right ends at x 12, each a pixel in above row 16) and `hedgerow`,
+cock and hen coping, leaf moss in the foot's chinks and on some coping tops, lichen
+patches on light meadow steps (group `stone,leaf,meadow`; shape pass 2026-11-30); the left end starts at x 3 and the right ends at x 12, each a pixel in above row 16) and `hedgerow`,
 `hedgerow-v2`, `hedgerow-end-l`, `hedgerow-end-r` (16 by 32, anchor bottom centre (8, 31);
 a laid hedge one tile deep: leaf, from the bush's stamps on the mass maps `hedgerow*-mass`,
 laid stems on bark at the foot, hawthorn blossom on linen; material group

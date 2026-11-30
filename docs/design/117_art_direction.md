@@ -154,6 +154,22 @@ coping slabs are blocky; the lichen dots read as yellow speckle; the hedge's lea
 and blossoms repeat every 16 px and its top edge is a little spiky; no corner or up and down
 pieces for either yet; both want a shape pass (sub-agent).
 
+**Wall and hedgerow shape pass** (2026-11-30, sub-agent, PNGs edited by a one off script;
+the seed stays frozen): the wall's joints are now a shadow step (stone 1 under a stone, 2 in
+the upright joints), stone 0 only in a few deep gaps and the foot (stone 0 from about 40 to
+7 percent of pixels); the coping is a band of tilted cock and hen uprights of varied width
+and height with notched tops; the lichen dots became two or three soft patches per piece
+on light meadow steps. The hedge's top is rounded lumps with a shallow crease between them
+and one sprig on each middle piece; `hedgerow-v2` has its body shifted 6 px, another top
+profile and other blossom spots, so a run no longer repeats every 16 px; the foot hatch is
+gone, a dark shaded base with three uneven laid stems per piece in its place; mass maps
+follow the new silhouette. Seams (x 14, 15, 0, 1) still join in any order. Review:
+`build/review/v10-shape-boundaries-before-after-8x.png`, `-drystone-wall-run-8x.png`,
+`-hedgerow-run-8x.png`, `-scene-4x.png`. Left: the wall's lichen still reads a little
+yellow green at 4x and the few stone 0 gaps read as dots; the courses repeat every 32 px
+in a long run (only two middle pieces); the hedge's middle body is still the stamped leaf
+lattice (a leaf level pass); the laid stems are faint at 1x; no corner or up and down pieces.
+
 **The cottage** ("Next" item 1, structure pass, built 2026-11-30): `objects/cottage.png`
 (118 by 70, anchor bottom centre (59, 69), top left at scene (0, 0)) replaces version 8's
 wooden house in the scene; `house.png` stays as the record. Seeded once by

@@ -424,6 +424,19 @@ for name, b in {"wall": boxes[5][1], "hedge": boxes[6][1]}.items():
     part = v10.crop(b)
     part.resize((part.width * 8, part.height * 8), Image.NEAREST).save(
         os.path.join(REVIEW, f"v10-scene-{name}-8x.png"))
+# Wall and hedgerow shape pass: a run of each (end, mid, v2, mid, v2, end) on the home grass
+# at 8x, to check the seams join in any order, and the boundaries in the scene at 4x.
+RUN = ["end-l", "", "v2", "", "v2", "end-r"]
+for kind in ("drystone-wall", "hedgerow"):
+    run = np.concatenate([load(kind + ("-" + p if p else "")) for p in RUN], axis=1)
+    g = np.full((run.shape[0] + 8, run.shape[1] + 8), px.INDEX_OF[("meadow", 3)], np.uint8)
+    g[4:-4, 4:-4][run > 0] = run[run > 0]
+    a = Image.fromarray(px.to_rgba(g, HOME)).convert("RGB")
+    a.resize((a.width * 8, a.height * 8), Image.NEAREST).save(
+        os.path.join(REVIEW, f"v10-shape-boundaries-{kind}-run-8x.png"))
+part = v10.crop(regions["boundaries"])
+part.resize((part.width * 4, part.height * 4), Image.NEAREST).save(
+    os.path.join(REVIEW, "v10-shape-boundaries-scene-4x.png"))
 # The landmark oak: alone at 8x, in the scene at 4x, beside the common tree at 4x (both on
 # the home grass tone, feet on one line).
 oak = load("oak-landmark")
