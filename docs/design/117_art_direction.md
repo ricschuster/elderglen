@@ -93,10 +93,23 @@ Planned variants (draft; each is designed when its region is drawn):
 | `dark` | Ring 3, the dark lands | Ash, ember, dead grass; the shadow made visible |
 | `city` | Ring 3, the white stone city | White and pale gold stone, blue banners |
 
-Open question for the owner: **seasons as variants too?** The same mechanism could give
-spring, summer, fall and winter palettes for the home valley (`home-fall` and so on), instead
-of drawing season sheets as recolours. Shapes that change by season (snow on roofs, bare
-trees) still need their own pictures.
+**Seasons are variants too** (owner, 2026-11-30): spring, summer, fall and winter for the
+home valley are palette variants (`home-fall` and so on) that recolour grass, leaves and
+light. Only shapes that change by season get their own pictures: snow on roofs, bare trees,
+fallen leaves, the hedge's autumn haws.
+
+## Owner answers for version 10 (2026-11-30)
+
+- **The cottage:** a thatch roof (straw gold, a thick rounded eave and ridge; new stamps)
+  on limewashed cob walls (cream, rounded corners, a worn ochre foot).
+- **The ruin:** a mossy arch first (free standing, broken, ivy and grass).
+- **Trees:** several species, the broad oak first. The home valley set is oak, beech, ash
+  and birch; a conifer waits for the `pass` region.
+- **Grass:** sparse wildflower clumps (white and yellow, core ramps, placed by hash).
+- **Fences:** the silver oak split rail stays the cheap player fence, with a woven wattle
+  hurdle as a craftable variant. Drystone walls and hedgerows are map boundaries for now.
+- **The standing stone:** its shape pass swaps the cup and ring mark (it reads like an eye)
+  for a small offset spiral partly under lichen.
 
 ## Version 9 (built 2026-11-30)
 
@@ -136,14 +149,14 @@ pieces for either yet; both want a shape pass (sub-agent).
 
 ## Next (version 10 and on)
 
-1. **The cottage:** a new house in the direction: fieldstone or cob walls, a thatch or stone
-   slate roof, a deep set door and small windows. Owner to choose the roof: thatch (warmer,
-   the most cottage-like; tongues do not read as thatch, so new stamps) or stone slate (as
-   version 9).
+1. **The cottage:** a new house in the direction: limewashed cob walls, a thatch roof, a deep
+   set door and small windows (owner answers above).
 2. **Boundaries:** a drystone wall and a hedgerow beside or instead of the fence (structure
    pass built in version 10; shape pass and corner pieces left).
-3. **Age:** the old tree as a broad oak, and a ruin fragment (a mossy arch or wall end).
-4. **The grass:** a shape pass on the swatch for clumps and wildflowers in the `home` light.
-5. **Shape pass** (sub-agent) on the standing stone.
-6. **The game:** the note 115 loader must pick a sheet's palette variant by region; nothing
+3. **Age:** a broad oak (the first of oak, beech, ash and birch), and a mossy arch.
+4. **The grass:** a shape pass on the swatch for clumps and sparse wildflower clumps in the
+   `home` light.
+5. **Shape pass** (sub-agent) on the standing stone: an offset spiral for the cup and ring.
+6. **Fences:** a wattle hurdle beside the split rail.
+7. **The game:** the note 115 loader must pick a sheet's palette variant by region; nothing
    in `src/` reads the palette yet.
