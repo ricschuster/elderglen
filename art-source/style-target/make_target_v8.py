@@ -176,8 +176,12 @@ for gx, gy in [(11, 2), (14, 4), (16, 6), (10, 9), (8, 11), (19, 1), (12, 5), (2
     stand("tall-grass", gx * T, gy * T)
 
 # Crops on the beds: stage by row as version 7 (rows 7 to 10, stages 0 to 3), two gaps.
-crops = [load(f"crop-{s}") for s in range(4)]
+# Two beds side by side (crops fix): the kale on cols 1 to 3, the root crop (beet) on
+# cols 4 to 6, its last two rows on the watered patch.
+kale = [load(f"crop-{s}") for s in range(4)]
+beet = [load(f"root-{s}") for s in range(4)]
 for cx in range(1, 7):
+    crops = kale if cx <= 3 else beet
     for st, ry in [(0, 7), (1, 8), (2, 9), (3, 10)]:
         if (cx, ry) in [(3, 8), (6, 9)]:
             continue

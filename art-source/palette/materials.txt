@@ -21,3 +21,8 @@ roof,linen
 siding,shingle,trim,glass,paint,stone,leaf
 # The fence (fence fix): timber alone, posts and rails one ramp, so no group; it stays apart
 # from siding and bark on purpose (fence, cottage and stump are three materials).
+# Crops (crops fix): the root crop's leaves with its violet stems, midribs and shoulder; a
+# sown mound with the crop's tip showing (soil with the kale's crop ramp or the beet's leaf).
+leaf,root
+soil,crop
+soil,leaf

@@ -105,6 +105,13 @@ RAMPS = [
     # exception keeps it at saturation 46 to 74, below SIDING (84 to 88 in the mids) and
     # BARK (86 to 90), so fence, cottage and stump read as three materials.
     ("timber", "M", [12, 20, 30, 37, 43], [74, 68, 66, 60, 46], [30, 48, 68, 82, 94]),
+    # ROOT (crops fix, 2026-11-30): the second crop kind's root, a violet beet whose shoulder
+    # shows above the soil at the last stage, and its leaf stems. Rule 1: hue 276 in the shade
+    # bends toward red and yellow, 334 in the light; rule 2: saturation 80 down at the
+    # darkest step, only the top drops to 34. It stays apart from the house reds (SIDING,
+    # SHINGLE, PAINT: hue 344 to 48), the pot flowers and CLOTH (332 to 18, coral lit) and
+    # LINEN's dusty lilac shade (saturation 18 to 40): violet in the mids, hue 298 to 322.
+    ("root", "Z", [276, 286, 298, 310, 322, 334], [80, 78, 72, 62, 50, 34], [24, 36, 50, 64, 80, 92]),
 ]
 
 # Entry 0 is a placeholder for transparency, so palette indices match the indexed PNGs

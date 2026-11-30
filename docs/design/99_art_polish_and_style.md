@@ -486,6 +486,40 @@ Built so far for version 8:
   marks and nail dots are regular; the lit band could carry a little more highlight at the
   cut top; no pieces for a fence running up and down the map.
 
+  **Crops fix (2026-11-30).** The sown row (stage 0) barely showed on tilled soil and there
+  was only one crop kind. A second kind, a root crop (a beet), chosen over a staked crop
+  because it stays low inside its tile: a stake and fruit stand taller than the kale and
+  would crowd the row above in the four row beds, while the beet's coloured shoulder adds a
+  ground level accent, as version 7's root crop did. `art-source/objects/root-0.png` to
+  `root-3.png`, 16 by 24, anchors as `crop-0` to `crop-3` (root at x 7, y 20): two sown
+  mounds with a leaf green tip, a sprout with two round leaves on a violet stem, three
+  young oval leaves with violet midribs, and the grown tuft of five leaves over the violet
+  shoulder of the root. Leaves on `leaf` (greener and yellower than the kale's teal
+  `crop`), so the two kinds read apart at a glance. Seeded once by
+  `objects/legacy/root-seed.py`, then a hand edit of the shoulder (rounder dome). New
+  ramp `root`, letter `Z`, entries 148 to 153, appended at the end of
+  `palette/make_palette.py`: Z0 `#2a0c3d` (hue 276, saturation 80, value 24), Z1
+  `#4b145c` (286, 78, 36), Z2 `#7c2480` (298, 72, 50), Z3 `#a33e92` (310, 62, 64), Z4
+  `#cc66a7` (322, 50, 80), Z5 `#eb9bbd` (334, 34, 92). Violet in the mids, bending toward
+  red in the light (rule 1), saturation high to the darkest step (rule 2); it stays apart
+  from the house reds (`siding`, `shingle`, `paint`, hue 344 to 48), the pot flowers and
+  `cloth` (332 to 18, lit coral) and `linen`'s low saturation lilac. Material groups
+  `leaf,root`, `soil,crop` and `soil,leaf` added. Stage 0: `crop-0.png` redrawn (the
+  seed was not rerun; stages 1 to 3 untouched): two mounds, each with a lit top, an S0
+  foot that reads as its shadow on the S2 bed, and a 2 px tip in the crop's own colour
+  (teal for the kale, leaf green for the beet), so the sown row reads at 1x on dry and on
+  watered soil. Placement: two beds side by side in the same tilled block, the kale on
+  cols 1 to 3 and the beet on cols 4 to 6, stage by row as before (rows 7 to 10), the
+  same two gaps; the beet's last two rows stand on the watered patch. No other object
+  moved. The game does not read the palette, so it is not affected. Review:
+  `art-source/build/review/crops-fix-4x.png` (version 7 beds, version 8 before, after at
+  4x and 1x; both kinds' stage strips at 8x on dry and wet soil; ramp swatch of `root`
+  beside `cloth`, `linen`, `siding`, `shingle`, `paint`, `leaf` and `crop`; git
+  ignored). Still weak: the beet's lit leaf tops (L5) read lime and loud beside the
+  kale, close to the tree cap problem; its grown leaves merge into one round mass with
+  few dark gaps between them; on watered soil the mounds are lighter than the bed, so
+  they read as dry heaps; at 1x the stage 0 tips are single specks; no staked crop yet.
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and
