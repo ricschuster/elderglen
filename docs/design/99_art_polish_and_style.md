@@ -683,6 +683,19 @@ Built so far for version 8:
   sunlit patches and I5 blade tips lean lime at 4x; 11 more PNGs warn "older palette"
   until `px repalette`.
 
+  **Tall grass on meadow (2026-11-30).** The owner approved moving the tall grass onto the
+  `meadow` ramp. `objects/tall-grass.png` was repaletted (indices unchanged) and recoloured
+  step for step, G0 to G5 as I0 to I5 (`px recolour`), shape and hand edits kept: the
+  outline I0, the dark root I1 and I2, the blade body I3 (the ground base, held apart by
+  the outline), the lit blades I4 and the tips I5. So the tufts are darker than the open
+  grass at the foot and lit at the tips, as version 7's, and share the ground's hue. The
+  -4x preview is rendered on `meadow:3` now (was `turf:4`, the old ground base). No
+  palette entry changed; the `turf,meadow` group covers lint. Still on the old `grass`
+  ramp: `objects/reeds.png` (with bark, at the pond edge; not changed). Review:
+  `art-source/build/review/tall-grass-meadow-4x.png` (version 7, before and after on the
+  fence crop at 4x, the piece before and after at 8x; git ignored). Still weak: the blade
+  body is the ground base tone, so tufts read by outline and tips rather than by mass.
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and

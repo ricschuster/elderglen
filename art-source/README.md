@@ -56,7 +56,7 @@ and `root-0-wet` are the same on watered soil (`wet`), for stage 0 on a watered 
 their anchors. The other props, on existing ramps: `rock` (stone, moss on leaf), `bush`
 (leaf, rose berries on cloth; mass map `bush-mass`, leaves from `stamps/bush.list`), `bin`
 and `barrel` (siding wood, stone iron, a dirt gold hasp), `stump` and `twig` (bark),
-`tall-grass` (grass), `pot-rose` and `pot-gold` (roof terracotta, leaf, cloth or dirt
+`tall-grass` (meadow, recoloured from grass), `pot-rose` and `pot-gold` (roof terracotta, leaf, cloth or dirt
 flowers), `mushrooms` (roof caps, linen stems) and `dock` (siding, two tiles wide).
 Seeded once by `objects/legacy/props-seed.py`; note 99 gives each one's size and anchor.
 
