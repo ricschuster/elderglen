@@ -106,7 +106,76 @@
     "shade",
     "sunlit"
   ],
-  "order_about": "Water (the pond, note 116) is drawn over field earth, path and tilled soil, so its bank covers their ragged edges, and under grass, so the grass fringe and its lip hang over the bank. The bank, ink line, foam and shelf are inside the water pieces (one layer).",
+  "order_about": "Water (the pond, note 116) is a field ground (see field): its cells are drawn as grass first, then the pond is painted over every piece ground with a free outline. Without a field rule water falls back to its pieces, drawn over field earth, path and tilled soil and under grass, the bank, ink line, foam and shelf inside the water pieces (one layer).",
+  "field": {
+    "about": "Field grounds (note 116, Water): drawn per pixel from the cell map instead of by pieces, so the outline is free of the 16 px grid (px field_mask and field_paint). The cells first take the grounds of the `under` letter. Outline: the ground's cells as one pixel per map pixel, a box blur of radius `blur` (edges replicated off the map; a straight edge stays on the cell line, corners round), plus value noise (as zones, seeded by the map id + ':' + ground) normalised to -0.5..0.5 times 2 * amp, cut at 0.5. Depth: steps in from the outline (1 on the rim, 4 and 8 neighbour erosions in turn), likewise out for the bank. Band widths breathe between their two numbers by noise (key map id:ground:bank or :shelf, octaves 1 and 0.4 tiles). Lumps and pebbles are Voronoi cells of one point per `spacing` square (point jitter from the variants hash of the square), shaded by the light (-0.55 x, -0.65 y from the point) with a crevice where the nearest two points are almost equally far. Surface lines: pixels with (x + 2y) mod period = phase, gated by glint noise (above or below) or a pixel hash (every), a deep tone inside the deep zone (an optional `deep` block: from, a depth in pixels, plus wobble times smooth noise and an ordered dither of `dither` px, base tone; tried on the v8 pond and left out, it read as a dark block). Decor: at most one stamp per spacing square (hash: low byte chance, next bits the stamp, then the x and y jitter), only where all its pixels are min_depth deep, with a shadow tone one pixel down and right. Hash salts: s = string hash of map id + ':' + ground; bank cells s + 11, shelf cells s + 23, shelf glints s + 5 (on 2 by 2 blocks, one in three, where the light is over `glint`), line pixels s + 7, decor s + 31. Ink: the rim pixel is `top` where the pixel above or to the left is land, else `other`; `shadow` is the next row down under a top rim. Foam: the row just inside the shelf, every `every`th pixel along x + y left out. All in world pixel coordinates, so the game painter can draw the same pixels once per map and keep them as a texture.",
+    "water": {
+      "under": "g",
+      "blur": 9,
+      "noise": {
+        "octaves": [[1.5, 1.0], [0.6, 0.8], [0.25, 0.45]],
+        "amp": 0.42
+      },
+      "bank": {
+        "width": [3, 5],
+        "spacing": 5,
+        "stretch": 1.3,
+        "tones": ["D1", "D2", "D3", "D4"],
+        "cuts": [-1.6, 0.0, 1.6],
+        "crevice": 0.9,
+        "face": "D1",
+        "none_on": ["p"],
+        "contact": {
+          "turf": {
+            "shift": -2
+          }
+        }
+      },
+      "ink": {
+        "top": "X0",
+        "other": "X1",
+        "shadow": "X1"
+      },
+      "shelf": {
+        "width": [4, 7],
+        "spacing": 4,
+        "stretch": 1.2,
+        "tones": {
+          "crevice": "X2",
+          "shade": "X3",
+          "body": "X4",
+          "lit": "X5",
+          "glint": "X6"
+        },
+        "lit": 0.8,
+        "shade": -1.4,
+        "crevice": 0.6,
+        "glint": 2.0
+      },
+      "foam": {
+        "tone": "X7",
+        "every": 3
+      },
+      "surface": {
+        "base": "X3",
+        "noise": [[2.0, 1.0], [0.75, 0.6], [0.3, 0.3]],
+        "period": 9,
+        "lines": [
+          { "phase": 0, "above": 0.45, "tone": "X4", "deep": "X3" },
+          { "phase": 4, "below": 0.38, "tone": "X2", "deep": "X1" },
+          { "phase": 0, "above": 0.66, "every": 3, "tone": "X5", "deep": "X4" }
+        ]
+      },
+      "decor": {
+        "spacing": 30,
+        "chance": 0.7,
+        "stamps": ["water-lily.png", "water-lily-2.png", "water-lily-3.png"],
+        "flip": true,
+        "min_depth": 9,
+        "shadow": "X2"
+      }
+    }
+  },
   "letters": {
     "about": "Map letter to the ground types of that cell (besides the base, which is under every cell). Unknown letters get the base only.",
     "g": ["grass"],
