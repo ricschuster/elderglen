@@ -97,6 +97,14 @@ RAMPS = [
     # LINEN: undyed cloth (apron, collar, eye whites); a near white, its shade a dusty rose
     # lilac (rule 1 for a white: away from yellow in the shade), its top warm cream.
     ("linen", "n", [322, 338, 352, 24, 40], [40, 28, 18, 12, 8], [44, 62, 80, 92, 99]),
+    # TIMBER (fence fix, 2026-11-30): sunlit weathered fence wood, replacing POST on the
+    # fence (POST stays for history; append only). Step for step with POST (M0 the outline,
+    # M1 the rims, M2 the body, M3 the lit band, M4 the cut top), so the fence PNGs were
+    # remapped P to M. Honey tan in the light, warm brown in the shade, M0 a warm deep
+    # brown (value 30, not near black). Rule 1: hue 12 to 43. Rule 2's weathered wood
+    # exception keeps it at saturation 46 to 74, below SIDING (84 to 88 in the mids) and
+    # BARK (86 to 90), so fence, cottage and stump read as three materials.
+    ("timber", "M", [12, 20, 30, 37, 43], [74, 68, 66, 60, 46], [30, 48, 68, 82, 94]),
 ]
 
 # Entry 0 is a placeholder for transparency, so palette indices match the indexed PNGs

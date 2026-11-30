@@ -19,3 +19,5 @@ roof,leaf,cloth,dirt
 roof,linen
 # The cottage (house fix): stone chimney and lantern, ivy and window box leaves on the wall.
 siding,shingle,trim,glass,paint,stone,leaf
+# The fence (fence fix): timber alone, posts and rails one ramp, so no group; it stays apart
+# from siding and bark on purpose (fence, cottage and stump are three materials).

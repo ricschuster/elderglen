@@ -466,6 +466,26 @@ Built so far for version 8:
   (fine at 1x); the grass base is still darker and cooler than version 7's, whose
   variation came from warm lit patches more than shade; the sunlit zones barely show.
 
+  **Fence fix (2026-11-30).** The fence read dark and dull beside version 7's (the `post`
+  ramp: value 24 to 66, saturation 42 to 68). A new ramp `timber`, letter `M`, entries 143
+  to 147, appended at the end of `palette/make_palette.py` (append only; `post` is kept but
+  no longer used): M0 `#4c1f14` (hue 12, saturation 74, value 30), M1 `#7a4327` (20, 68,
+  48), M2 `#ad743b` (30, 66, 68), M3 `#d1a154` (37, 60, 82), M4 `#f0d081` (43, 46, 94).
+  Sunlit weathered wood: honey tan in the light, warm brown in the shade, the outline a warm
+  deep brown, not near black (rule 3); hue swings 31 degrees toward yellow in the light
+  (rule 1); saturation 46 to 74 (rule 2's weathered wood exception), below `siding` and
+  `bark` (84 to 90 in the mids), so fence, cottage and stump stay three materials. No
+  material group (posts and rails are one ramp). The ramp is step for step with `post`, so
+  `fence-post.png`, `fence-post-v2.png` and `fence-rail.png` keep their shape and hand pass
+  and were remapped P to M (the seed was not rerun: the PNGs carry hand edits); their `-4x`
+  previews redrawn on turf 4. The game does not read the palette, so it is not affected.
+  Review: `art-source/build/review/fence-fix-4x.png` (version 7, version 8 before, after;
+  same crop; ramp swatches of `post`, `timber`, `siding` and `bark`; git ignored). Still
+  weak: about a third of each post's pixels are M0 and another quarter M1 (the outline
+  plus dark rims both sides of rule 8's band), so it reads heavier than version 7's lighter, flatter posts; the rail's grain
+  marks and nail dots are regular; the lit band could carry a little more highlight at the
+  cut top; no pieces for a fence running up and down the map.
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and

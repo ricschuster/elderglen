@@ -45,7 +45,7 @@ lantern, ivy and window box leaves are inner parts, not edges). `lint` and `chec
 
 Objects drawn so far (style target v8, note 99 "Built so far for version 8"): the tree,
 the cottage (`house`, 118 by 74, seeded by `objects/legacy/house-seed.py` with its structure, shape and hand pass fixes; since the hand pass (2026-11-30) the PNG is the source and carries hand edits, so the seed is frozen and refuses to write over it), the villager (front and side), the fence (`fence-post`, `fence-post-v2`,
-`fence-rail` on `post`) and one crop at four stages (`crop-0` to `crop-3` on `crop`, the
+`fence-rail` on `timber`, letter `M`, appended in the fence fix; `post` is no longer used) and one crop at four stages (`crop-0` to `crop-3` on `crop`, the
 sown stage on `soil`). Fence and crop pieces are 16 by 24 and tile aligned; note 99 gives
 their anchors. The other props, on existing ramps: `rock` (stone, moss on leaf), `bush`
 (leaf, rose berries on cloth; mass map `bush-mass`, leaves from `stamps/bush.list`), `bin`
