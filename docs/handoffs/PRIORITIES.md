@@ -18,8 +18,10 @@ indexed PNGs, append-only palette, the `px` tool, Aseprite built from source, th
 (structure, shape, optional leaf-level hand pass). Test objects: tree round 9 and the house
 front. Ground tiles (note 116): spring pieces for grass, field earth, path and tilled soil built
 with shape and hand passes (owner: good for now, revisit after v8). Version 8 plan settled
-(note 99): water round built (ramp X, pond pieces); next the core ramps and villager, then
-fence, crops, props and the v8 scene; the lock is asked after (handoff 2026-11-29g).
+(note 99). **v8 built 2026-11-29** (core ramps, villager, fence, crops, props, scene); owner:
+all better than v7 except the pond (fixed: free outline, glints, reeds). Fix round before the
+lock: house structure pass done, left lighter grass shade, warmer fence, a second crop kind; then the owner
+looks again and the lock is asked (handoff 2026-11-29h).
 
 ## NOW: finish M3b (agreed 2026-11-12)
 
