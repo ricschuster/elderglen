@@ -82,7 +82,8 @@ A scripted mock-up sets the look before any sheet is drawn: a farm start of 20 b
 tiles with a cottage corner, bin, plaza and a 45 degree path, tilled soil with crops at
 four stages, fence, tree, rocks, bush, pond with dock and reeds, small props, and one
 villager on the note 15 body (`art-source/style-target/make_target.py`, output
-`target-v2-3x.png` to `target-v7-4x.png`, `palette-draft.png`). Decided so far (owner):
+`target-v2-3x.png` to `target-v7-4x.png`, `palette-draft.png`; retired after version 8,
+which `make_target_v8.py` builds from the indexed PNGs). Decided so far (owner):
 
 - **Outline: dark all round** (Stardew, from memory). The darkest tone of the thing's own
   ramp on every edge. A softer outline, one tone lighter on the lit top and left, was
@@ -363,6 +364,23 @@ Built so far for version 8:
   flat grey; the dock is plain planks; the twig and mushrooms are tiny and read only up
   close. Not drawn: version 7's lantern, ivy and chimney (house parts, left to the house)
   and the reeds (the water round's reed stamp).
+- **Version 8 built** (2026-11-29): `art-source/style-target/make_target_v8.py` places the
+  pictures above in version 7's farm corner and writes `target-v8-1x.png` (indexed, on the
+  palette), `target-v8-4x.png`, `target-v8-closeups.png` (6x, as version 7's) and
+  `target-v7-v8-4x.png` (the two scenes side by side). The ground is a 20 by 12 map of
+  ground letters (`~` the pond) through the `dualgrid` painter with the rules table (tone
+  zones, the lip, `diagonal.strip`); the plaza and a ring round the beds are field earth, the
+  45 degree run to the dock is path, the beds are tilled with a watered patch. Objects stand
+  at version 7's spots (the anchors above), sorted by their feet; flat things (twigs, the
+  dock) go first. Cast shadows send the ground one step down its own ramp by the lip table
+  (water one step too), two steps in the middle and one at a dithered rim (rule 6). One spot
+  moved: the twig at (14, 2) went to (15, 2), off the fence post tops. Seen in the scene:
+  the frame is far warmer and more saturated than version 7 (93 percent of pixels over
+  saturation 70, against 47); the house is a facade crop (cut at its right edge, no full
+  roof, no deck or steps), the pond outline steps with the tile grid, the sown crop row
+  barely shows, the fence is dark and dull, and the grass shade zones read as dark blotches
+  in open grass. `make_target.py` and its draft palette (`palette-draft.png`) are retired,
+  kept for history; version 7's pictures stay for comparison.
 
 ## Checks
 
