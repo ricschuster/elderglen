@@ -20,7 +20,11 @@
 # v10-tree-oak-* review crops. The growable beech round (note 117 "Next" item 3) stands the
 # growable beech's grown stage, objects/beech.png (seeded once by objects/legacy/beech-seed.py),
 # in the grass at the bottom between the beds and the path, with v10-tree-beech-* review
-# crops. Version 9's notes follow.
+# crops. The growable ash round (note 117 "Next" item 3) does not place the ash's grown stage,
+# objects/ash.png (seeded once by objects/legacy/ash-seed.py), in the scene (it is full);
+# instead target-v10-trees-4x.png lines up the trees, feet on one line on the home grass: the
+# old common tree, the growable oak, beech and ash, and the landmark oak, each labelled, and
+# the review crop v10-tree-ash-8x.png shows the ash alone. Version 9's notes follow.
 #
 # Style target version 9 (note 117, the art direction): version 8's scene and pictures (a copy
 # of make_target_v8.py, which stays as the record of version 8) in the home valley's pastoral
@@ -38,7 +42,8 @@
 #
 # Run from anywhere: python3 art-source/style-target/make_target_v10.py
 # Writes target-v10-1x.png (indexed, the home palette embedded), target-v10-4x.png,
-# target-v10-closeups.png and target-v9-v10-4x.png beside this script, and review crops
+# target-v10-closeups.png, target-v9-v10-4x.png and target-v10-trees-4x.png beside this
+# script, and review crops
 # (v10-*, 4x and 8x) to the git ignored art-source/build/review/.
 import os
 import sys
@@ -512,5 +517,31 @@ for s_ in trio:
 b = on_grass(g)
 b.resize((b.width * 4, b.height * 4), Image.NEAREST).save(
     os.path.join(REVIEW, "v10-tree-beech-vs-oaks-4x.png"))
-print("wrote target-v10-1x.png, target-v10-4x.png, target-v10-closeups.png, target-v9-v10-4x.png;",
+# The growable ash (grown stage): alone at 8x (not in the scene, which is full).
+ga = load("ash")
+a = on_grass(ga)
+a.resize((a.width * 8, a.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v10-tree-ash-8x.png"))
+# The tree lineup (4x): the old common tree, the growable oak, beech and ash, and the landmark
+# oak, feet on one line on the home grass tone, each labelled under its feet.
+lineup = [("common tree (v8)", tree), ("oak", go), ("beech", gb), ("ash", ga),
+          ("landmark oak", oak)]
+gap, Z4 = 16, 4
+hh = max(s_.shape[0] for _, s_ in lineup)
+g = np.zeros((hh, sum(s_.shape[1] for _, s_ in lineup) + gap * (len(lineup) - 1)), np.uint8)
+x, mids = 0, []
+for _, s_ in lineup:
+    g[hh - s_.shape[0]:, x:x + s_.shape[1]] = s_
+    mids.append(x + 8 + s_.shape[1] // 2)  # its centre at 1x, past on_grass's 8 px pad
+    x += s_.shape[1] + gap
+b = on_grass(g, 8)
+b = b.resize((b.width * Z4, b.height * Z4), Image.NEAREST)
+lu = Image.new("RGB", (b.width, b.height + 36), BG)
+lu.paste(b, (0, 0))
+d = ImageDraw.Draw(lu)
+for (name, _), m in zip(lineup, mids):
+    tw = d.textlength(name, font=small)
+    d.text((m * Z4 - tw / 2, b.height + 8), name, font=small, fill=TXT)
+lu.save(os.path.join(HERE, "target-v10-trees-4x.png"))
+print("wrote target-v10-1x.png, target-v10-4x.png, target-v10-closeups.png, target-v9-v10-4x.png,",
+      "target-v10-trees-4x.png;",
       "review crops in build/review/")

@@ -148,6 +148,23 @@ sprays in horizontal tiers over a dark core, each lower spray in front with a li
 against the dark underside of the one above, the ends drooping more in the low tiers, a few
 sky gaps where the limbs show), then the crown from `stamps/beech.list` with the flat spray
 stamps `beech-a`, `beech-b`, `beech-c` read as relative steps, as the growable oak's.
+Version 10's growable ash round (note 117, "Next" item 3) adds `ash` (48 by 80, anchor
+bottom centre of the trunk base (24, 79), a one tile base), the grown stage of the home
+valley's growable ash (growth stages still to come), structure pass only, on `stone` (bark:
+its warm grey reads as the ash's pale grey brown, a step darker than the beech's `silver`,
+so no new ramp) and `leaf` (the existing group `stone,leaf`). Seeded once by
+`objects/legacy/ash-seed.py` (refuses to write over the PNG without `--force`; `--out`
+writes a trial with its layers beside it), by the growable oak's method: the wood layer
+`ash-wood` (a tall straight bole with a fine diamond net of fissures on its lower part, two
+wavy lines crossing on the axis and short outer fissures, a small root flare; limbs that
+leave steeply, run out a little and turn up at the tips, a candelabra, and a side shoot),
+the mass map `ash-mass` (seven loose masses at the limb ends, each a small core with thin
+drooping fronds radiating from it, so the rims fringe and sky shows between the masses
+where the limbs show; zones a step lighter than the beech's), then the crown from
+`stamps/ash.list` with the pinnate frond stamps `ash-a`, `ash-b` (drooping right and left,
+away from the crown's middle) and `ash-c` (a hanging tip), read as relative steps. Not in
+the scene (it is full): `style-target/target-v10-trees-4x.png` lines up the common tree,
+the growable oak, beech and ash and the landmark oak, feet on one line.
 Version 10's arch round (note 117, "Next" item 3) adds `arch` (40 by 48, anchor bottom
 centre (20, 47)), a broken gateway older than the village, and `arch-block` (12 by 8, anchor
 bottom centre (6, 7), the fallen voussoir, a flat prop), structure pass only, on `stone`,

@@ -259,6 +259,36 @@ skirt; the crown's skirt touches the beet column on the left and its top the arc
 foot (the scene has no clear 3 by 5 tile spot left). Shape pass (sub-agent) and the growth
 stages left.
 
+**The growable ash, grown stage** ("Next" item 3, structure pass, built 2026-11-30):
+`objects/ash.png` (48 by 80, anchor bottom centre of the trunk base (24, 79), a one tile
+base, inside note 99's 48 by 80), seeded once by `objects/legacy/ash-seed.py` by the
+growable oak's method (wood layer `ash-wood.png`, mass map `ash-mass.png`, crown from
+`stamps/ash.list` with new pinnate frond stamps `ash-a`, `ash-b`, `ash-c` read as relative
+steps). No ramp appended: the bark is on `stone`, whose warm grey reads as the ash's pale
+grey brown and sits a step darker and browner than the beech's `silver` (group `stone,leaf`
+already exists). A tall straight bole clear of leaves for its lower 30 px, a fine diamond
+net of fissures on its lower part (two wavy lines crossing on the axis, short outer
+fissures, no speckle), a small root flare; limbs leave steeply, run out a little and turn up
+at their tips (a candelabra), with a side shoot. The crown is seven loose masses at the limb
+ends (48 wide and 48 tall, the tree 79 tall), each a small core with thin drooping fronds
+radiating from it, so the rims fringe and sky shows between the masses, the limbs showing
+in the gaps; the zones sit a step lighter than the beech's. **Not in the scene** (it is
+full): `make_target_v10.py` now also writes `style-target/target-v10-trees-4x.png`, a
+labelled lineup on the home grass with feet on one line (the old common tree, the growable
+oak, the beech, the ash, the landmark oak); the other v10 outputs rebuild unchanged. Review:
+`build/review/v10-tree-ash-8x.png` (alone). One fix round: the first try's crown was small
+and low beside the beech and its bark close to the beech's pale silver, so two loose masses
+went on at the top (the crown is fuller and taller, its lower half still open) and the bark
+went down a step. In the lineup it reads as an ash: the tallest bole, an open crown of
+separate leaf masses with the upturned limbs between them, a fringed rim, no dome, clumps
+or tiers. Weak spots: each mass still has a solid body and reads more as a fringed puff
+than as pinnate leaves; the fringe is the outline tone, so the rims read dark and a little
+spiky; the green is lighter but not greyer (the `leaf` ramp has no grey olive step; a home
+variant shift or a small ramp could give it); the limbs' upturned tips hide inside the masses,
+so the candelabra shows mainly in the lower limbs; the diamond net is regular and reads a
+little like a lattice at 8x; the root flare is a plain triangle. Shape pass (sub-agent) and
+the growth stages left.
+
 **The gateway arch** ("Next" item 3, structure pass, built 2026-11-30): `objects/arch.png`
 (40 by 48, anchor bottom centre (20, 47)) and `objects/arch-block.png` (12 by 8, anchor
 (6, 7), the fallen voussoir, flat), seeded once by `objects/legacy/arch-seed.py`, on the
@@ -338,8 +368,9 @@ pixels (tufts and lichen on the rim) are off step 0 on purpose.
 3. **Age:** a landmark oak (scenery), the growable oak, beech, ash and birch, and a mossy
    gateway arch. The landmark oak's and the arch's structure passes are built in version 10
    (shape passes left); of the growable trees the oak's grown stage is built (structure
-   pass), and so is the beech's (structure pass, the `silver` bark ramp); their growth stages
-   (seed, sprout, sapling, bush), their shape passes and the ash and birch are left.
+   pass), and so are the beech's (structure pass, the `silver` bark ramp) and the ash's
+   (structure pass, on `stone`; a labelled tree lineup, `target-v10-trees-4x.png`); their
+   growth stages (seed, sprout, sapling, bush), their shape passes and the birch are left.
 4. **The grass:** a shape pass on the swatch for clumps and sparse wildflower clumps in the
    `home` light. Built in version 10 (tufts, the `bloom` ramp, flower clumps by the rules'
    `decor` hash); left: the edge pieces' tips, flowers under cast shadows, a second swatch
