@@ -24,7 +24,10 @@
 # objects/ash.png (seeded once by objects/legacy/ash-seed.py), in the scene (it is full);
 # instead target-v10-trees-4x.png lines up the trees, feet on one line on the home grass: the
 # old common tree, the growable oak, beech and ash, and the landmark oak, each labelled, and
-# the review crop v10-tree-ash-8x.png shows the ash alone. Version 9's notes follow.
+# the review crop v10-tree-ash-8x.png shows the ash alone. The growable birch round adds the
+# birch's grown stage, objects/birch.png (seeded once by objects/legacy/birch-seed.py), to the
+# lineup between the ash and the landmark oak, and the review crop v10-tree-birch-8x.png; it
+# is not in the scene either. Version 9's notes follow.
 #
 # Style target version 9 (note 117, the art direction): version 8's scene and pictures (a copy
 # of make_target_v8.py, which stays as the record of version 8) in the home valley's pastoral
@@ -521,9 +524,13 @@ b.resize((b.width * 4, b.height * 4), Image.NEAREST).save(
 ga = load("ash")
 a = on_grass(ga)
 a.resize((a.width * 8, a.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v10-tree-ash-8x.png"))
-# The tree lineup (4x): the old common tree, the growable oak, beech and ash, and the landmark
-# oak, feet on one line on the home grass tone, each labelled under its feet.
-lineup = [("common tree (v8)", tree), ("oak", go), ("beech", gb), ("ash", ga),
+# The growable birch (grown stage): alone at 8x (not in the scene, which is full).
+gbi = load("birch")
+a = on_grass(gbi)
+a.resize((a.width * 8, a.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v10-tree-birch-8x.png"))
+# The tree lineup (4x): the old common tree, the growable oak, beech, ash and birch, and the
+# landmark oak, feet on one line on the home grass tone, each labelled under its feet.
+lineup = [("common tree (v8)", tree), ("oak", go), ("beech", gb), ("ash", ga), ("birch", gbi),
           ("landmark oak", oak)]
 gap, Z4 = 16, 4
 hh = max(s_.shape[0] for _, s_ in lineup)

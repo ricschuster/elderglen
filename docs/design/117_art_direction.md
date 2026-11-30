@@ -289,6 +289,37 @@ so the candelabra shows mainly in the lower limbs; the diamond net is regular an
 little like a lattice at 8x; the root flare is a plain triangle. Shape pass (sub-agent) and
 the growth stages left.
 
+**The growable birch, grown stage** ("Next" item 3, structure pass, built 2026-11-30):
+`objects/birch.png` (36 by 80, anchor bottom centre of the trunk base (18, 79), a one tile
+base, inside note 99's 48 by 80), seeded once by `objects/legacy/birch-seed.py` by the
+growable oak's method (wood layer `birch-wood.png`, mass map `birch-mass.png`, crown from
+`stamps/birch.list` with new small leaf dab stamps `birch-a`, `birch-b`, `birch-c` read as
+relative steps). No ramp appended: the white bark is on `limewash`, whose cream lit steps
+and cool lilac grey shade read as birch white (the lit side on `w4` and `w5`, a step under
+the objects' top, P5; the palest trunk of the set), and the cottage's material group
+already holds `limewash` with `leaf`. A slim main stem leaning a little left with a slimmer
+second stem out of its foot; short dark horizontal lenticel dashes on `w1` and `w0` (a row
+hash, every two or three rows), dark rough patches at the foot. The crown is the narrowest
+of the set (36 wide, the full sprite width, against 46 to 48; 58 tall): a soft oval, widest a little below its
+middle, with a fringe of fine branchlets that arch out past the rim and hang, longer on the
+skirt, so its lower edge weeps; three small sky gaps beside the limbs; the lightest and
+yellowest canopy (zones half a step over the ash's, many lit dabs on `L5` and `L6`). Not in
+the scene (it is full): it stands in `target-v10-trees-4x.png` between the ash and the
+landmark oak; the other v10 outputs rebuild unchanged. Review:
+`build/review/v10-tree-birch-8x.png` (alone). One fix round: the first try's one pixel sky
+holes took the outline and read as dark specks, its branchlets fell inside the body and did
+not show, and its lenticels were too rare to read; the gaps became three larger ones beside
+the limbs (the rest dark pockets), the branchlets now arch out and hang, and the lenticels
+are placed by row. In the lineup it reads as a birch: slim, the white trunk with dark dashes
+the clearest mark, a light yellow green crown with a weeping skirt, apart from the ash's
+grey trunk and separate masses and the beech's dark tiers. Weak spots: the hanging
+branchlets take the outline tone, so the skirt is a net of dark loops at 8x (busy, a little
+scraggly) rather than fine falling tips; the crown's upper half is a plain lumpy oval, the
+weeping shows only below the middle; the trunk is short under the crown (about 25 px clear)
+and its white is a small share of the sprite; the dark foot patches are blotches, not
+fissured bark; the second stem merges with the main one under the crown; the twig limbs
+hardly show. Shape pass (sub-agent) and the growth stages left.
+
 **The gateway arch** ("Next" item 3, structure pass, built 2026-11-30): `objects/arch.png`
 (40 by 48, anchor bottom centre (20, 47)) and `objects/arch-block.png` (12 by 8, anchor
 (6, 7), the fallen voussoir, flat), seeded once by `objects/legacy/arch-seed.py`, on the
@@ -368,9 +399,10 @@ pixels (tufts and lichen on the rim) are off step 0 on purpose.
 3. **Age:** a landmark oak (scenery), the growable oak, beech, ash and birch, and a mossy
    gateway arch. The landmark oak's and the arch's structure passes are built in version 10
    (shape passes left); of the growable trees the oak's grown stage is built (structure
-   pass), and so are the beech's (structure pass, the `silver` bark ramp) and the ash's
-   (structure pass, on `stone`; a labelled tree lineup, `target-v10-trees-4x.png`); their
-   growth stages (seed, sprout, sapling, bush), their shape passes and the birch are left.
+   pass), and so are the beech's (structure pass, the `silver` bark ramp), the ash's
+   (structure pass, on `stone`; a labelled tree lineup, `target-v10-trees-4x.png`) and the
+   birch's (structure pass, white bark on `limewash`): all four grown stages are built. Left:
+   their growth stages (seed, sprout, sapling, bush) and their shape passes.
 4. **The grass:** a shape pass on the swatch for clumps and sparse wildflower clumps in the
    `home` light. Built in version 10 (tufts, the `bloom` ramp, flower clumps by the rules'
    `decor` hash); left: the edge pieces' tips, flowers under cast shadows, a second swatch

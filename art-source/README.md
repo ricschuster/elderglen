@@ -39,7 +39,7 @@ the core ones in the table above (`bloom` appended last, core, no variant). Land
 | Ramp | Letter | Entries | Use |
 | --- | --- | --- | --- |
 | `thatch` | `t` | 167 to 174 | the cottage's straw roof: `t0` outline, `t2` course shade, `t4` and `t5` the body, `t6` and `t7` the ridge and eave lip |
-| `limewash` | `w` | 175 to 181 | the cottage's cob walls: `w0` outline, `w1` and `w2` the eave shadow and reveals (cool lilac grey), `w5` the cream body |
+| `limewash` | `w` | 175 to 181 | the cottage's cob walls: `w0` outline, `w1` and `w2` the eave shadow and reveals (cool lilac grey), `w5` the cream body; also the birch's white bark (`w4` and `w5`, lenticels `w0` and `w1`) |
 | `silver` | `v` | 185 to 190 | the beech's smooth silver grey bark (growable beech, v10): `v0` outline, `v1` and `v2` the cool blue grey shade, `v3` the faintly olive mid, `v4` the lit side |
 
 The palette is **append only**: indices are the contract between the PNGs, Aseprite and px.
@@ -165,6 +165,23 @@ where the limbs show; zones a step lighter than the beech's), then the crown fro
 away from the crown's middle) and `ash-c` (a hanging tip), read as relative steps. Not in
 the scene (it is full): `style-target/target-v10-trees-4x.png` lines up the common tree,
 the growable oak, beech and ash and the landmark oak, feet on one line.
+Version 10's growable birch round (note 117, "Next" item 3) adds `birch` (36 by 80, anchor
+bottom centre of the trunk base (18, 79), a one tile base), the grown stage of the home
+valley's growable birch (growth stages still to come), structure pass only, on `limewash`
+(the white bark: cream lit side, cool lilac grey shade, its darkest steps the lenticels and
+the rough foot; no new ramp) and `leaf` (the cottage's group already holds `limewash,leaf`).
+Seeded once by `objects/legacy/birch-seed.py` (refuses to write over the PNG without
+`--force`; `--out` writes a trial with its layers beside it), by the growable oak's method:
+the wood layer `birch-wood` (a slim main stem leaning a little left, its leader running up to
+the crown's point, a slimmer second stem out of the foot to the right, short dark twig limbs
+arching over; white bark on `w4` and `w5`, a step under the objects' top `w6`, short dark
+horizontal lenticel dashes on `w1` and `w0` by a row hash, dark rough patches at the foot),
+the mass map `birch-mass` (a narrow soft oval crown, widest a little below its middle, a
+fringe of fine branchlets arching out past the rim and hanging, denser and longer on the
+skirt, three sky gaps beside the limbs, dark pockets inside; zones half a step over the
+ash's), then the crown from `stamps/birch.list` with small leaf dab stamps `birch-a`,
+`birch-b`, `birch-c` read as relative steps. Not in the scene; it stands between the ash and
+the landmark oak in `style-target/target-v10-trees-4x.png`.
 Version 10's arch round (note 117, "Next" item 3) adds `arch` (40 by 48, anchor bottom
 centre (20, 47)), a broken gateway older than the village, and `arch-block` (12 by 8, anchor
 bottom centre (6, 7), the fallen voussoir, a flat prop), structure pass only, on `stone`,
