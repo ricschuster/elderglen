@@ -353,7 +353,7 @@ Built so far for version 8:
   | `pot-rose`, `pot-gold` | 10 by 14 | bottom centre (5, 13) | roof, leaf, cloth or dirt | pair at (3, 4) |
   | `mushrooms` | 12 by 9 | bottom centre (6, 8) | roof, linen | (18, 3) |
   | `twig` | 12 by 6 | flat, centre (6, 3) | bark | (14, 2), (8, 7), (17, 6) |
-  | `dock` | 32 by 20 | flat, top left on the left dock cell | siding | cells (14, 9) and (15, 9) |
+  | `dock` | 32 by 20 | flat, top left on the left dock cell | siding | cells (14, 9) and (15, 9), 4 px left (top left x 220, y 144) |
 
   The dock's deck is rows 0 to 15 (its front edge rows 14 and 15); the two posts, rows 16
   to 19, hang into the water row below, drawn over the water pieces and under standing
@@ -649,6 +649,8 @@ Built so far for version 8:
   one would break the ramp's order; a warmer turf ramp is a palette decision); the tall
   grass and tree crown now read darker than the ground (as in version 7); the shade
   clumps are sparse at 7 percent and read as texture more than patches.
+
+  **Dock moved (2026-11-30).** Since the pond fix the bank outline and a pixel of water sat between the path's end and the deck, so the dock moved 4 px left (top left x 220, y 144): the deck covers the outline and the path runs onto it, the posts stay in the water; map letters unchanged. Review: `art-source/build/review/dock-fix-4x.png`.
 
 ## Checks
 

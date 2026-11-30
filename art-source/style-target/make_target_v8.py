@@ -203,13 +203,15 @@ for rx, ty in [(14 * T + 2, 7), (18 * T + 6, 7), (12 * T + 1, 9)]:
     wy = ty * T + int(np.argmax(col))
     stand("reeds", rx, wy - 20)  # the tuft's bottom row one pixel into the water
 
-# Flat: twigs (centre on the tile centre) and the dock (top left on cell (14, 9)).
+# Flat: twigs (centre on the tile centre) and the dock (top left 4 pixels left of cell
+# (14, 9), so its deck covers the bank outline and meets the path's end).
 twig = load("twig")
 for wx, wy in [(15, 2), (8, 7), (17, 6)]:  # (14, 2) in v7; one tile right, off the fence post tops
     flat.append((twig, wx * T + 8 - 6, wy * T + 8 - 3))
 dock = load("dock")
-flat.append((dock, 14 * T, 9 * T))
-band(14 * T + 2, 16 * T + 2, 9 * T + 16, 9 * T + 20, 1)  # under the deck, on the water
+DOCK_X = 14 * T - 4
+flat.append((dock, DOCK_X, 9 * T))
+band(DOCK_X + 2, DOCK_X + 2 * T + 2, 9 * T + 16, 9 * T + 20, 1)  # under the deck, on the water
 
 # ---------------------------------------------------------------- compose
 
