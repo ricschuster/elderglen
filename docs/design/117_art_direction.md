@@ -264,6 +264,28 @@ small low gaps makes a few dark rings and short lines in the crown's foot; the l
 tops are a touch brighter than the landmark oak's; the relative stamps are only in this
 seed, px has no relative stamp mode. Shape pass (sub-agent) and the growth stages left.
 
+**Oak shape pass** (2026-11-30, sub-agent; both PNGs and their `-mass` and `-wood` layers
+rewritten by one off copies of the frozen seeds, same sizes and anchors, the stamp lists
+unchanged): the limbs are polylines now, so they kink at elbows and where a branch was lost
+(a snapped stub under each heavy limb of the landmark oak), thin in steps and swell into a
+collar at the trunk; the growable oak's Y is broken (the left limb leaves low and runs out
+long with an elbow, the right one higher, shorter and steeper, the leader follows the
+trunk's lean, which is stronger, then bends back). Crown rims: each clump's lobes vary (a
+few big, some small, a flat run or two, one pushed out, small hanging lobes underneath).
+Landmark trunk: hand placed wandering fissures that fork and join, deeper, each with a
+lit lip, ridges rounded between them, no ordered dither on the bark; the hollow is a torn
+opening with a tear up to the right and a lit lower and left lip; the root tips are round
+and run on under the ground line; the stag head bends and has a second fork; the moss is
+soft patches hugging the limb and root tops with a dark green top edge. Growable oak: the
+two tiny crown gaps that outlined into dark rings are gone (enclosed gaps of 6 px or less
+are filled), and the lit tops are a step down (L6 from 6 to 2 percent). Review:
+`build/review/v10-shape-oaks-landmark-before-after-8x.png`, `-landmark-trunk-before-after-8x.png`,
+`-growable-before-after-8x.png`, `-lineup-4x.png`. Left: the rims still read as lumpy domes
+at 4x (better varied, not yet drawn); the landmark trunk's top, where the limbs join, is a
+broad plain area; the inner limbs show less through the closed crown middle; the moss's
+top row reads a little as a green stripe at 8x; the growable oak's right limb is only a
+short elbow under the crown.
+
 **The growable beech, grown stage** ("Next" item 3, structure pass, built 2026-11-30):
 `objects/beech.png` (48 by 80, anchor bottom centre of the trunk base (24, 79), a one tile
 base, inside note 99's 48 by 80), seeded once by `objects/legacy/beech-seed.py` by the
