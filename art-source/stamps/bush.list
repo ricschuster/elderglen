@@ -1,0 +1,31 @@
+# Bush (style target v8): leaves on a staggered lattice, rows 3 px apart, bottom
+# to top so each leaf covers the dark lower edge of the one above (rule 11).
+# Use with --mass ../objects/bush-mass.png.
+leaf-g.png -1 14
+leaf-h.png 2 13
+leaf-k.png 7 13
+leaf-g.png 10 14
+leaf-h.png 15 13
+leaf-k.png 18 13
+leaf-h.png 1 10
+leaf-k.png 5 10
+leaf-g.png 9 11
+leaf-h.png 13 10
+leaf-k.png 17 10
+leaf-k.png -1 7
+leaf-g.png 4 8
+leaf-h.png 7 7
+leaf-k.png 12 7
+leaf-g.png 15 8
+leaf-h.png 20 7
+leaf-g.png 1 5
+leaf-h.png 4 4
+leaf-k.png 9 4
+leaf-g.png 12 5
+leaf-h.png 17 4
+leaf-h.png -1 1
+leaf-k.png 3 1
+leaf-g.png 7 2
+leaf-h.png 11 1
+leaf-k.png 15 1
+leaf-g.png 19 2
