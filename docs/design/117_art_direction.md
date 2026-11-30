@@ -248,6 +248,27 @@ repeat; the edge pieces keep version 9's evenly spread `tip-a` lit tips; cast sh
 darken the flowers (the lip table steps land ramps only); the yellow is the brightest
 accent in the field, a touch loud next to the olive grass; no blue flower yet.
 
+**The standing stone** ("Next" item 5, shape pass, built 2026-11-30):
+`objects/standing-stone.png` (16 by 32, anchor bottom centre (8, 31), same spot) redrawn
+through px. The cup and ring mark is gone (it read like an eye); in its place a small offset
+spiral, 6 px across, in the upper left of the face: a groove on `K1` with a lit `K4` lower
+lip, about one and a quarter turns with an open inner end, its outer turn's lower left half
+under a lichen patch. The silhouette leans a little to the right with a sheared, broken top
+(a lit top plane falling to the left, a break line under it), a waist dent on the left and a
+notch on the right, a wider foot. Three flaked facets with a lit edge and a shadow under it
+(top right under the break, a ledge over the right notch, a chip low on the face). Lichen in
+three soft patches on the light `meadow` steps (`I5` to `I7`, pale yellow green; the
+`stone,leaf,meadow` group covers it): over the spiral, on the top plane, low on the lit
+left. Moss (`L1` to `L3`) on the shaded right edge and round the foot; grass tufts (`I2` to
+`I5`) in three clumps over the foot. Review: `build/review/v10-stone-8x-v9-vs-v10.png`,
+`v10-stone-4x.png`, `v10-stone-scene-4x-v9-vs-v10.png`, `v10-stone-scene-8x.png`. One fix
+round: the first try's flake scar sat level with the spiral and the pair hinted at a face, so
+it moved up under the top break. It reads as an old weathered stone with a worn carving, not
+an eye, a face, a gravestone or a tooth. Weak spots: at 1x the spiral is a small grey swirl,
+legible only as "something carved"; the lichen's light steps are the grass's light tips, so
+the foot patch and the tufts merge a little; the facets are short straight lines; 18 edge
+pixels (tufts and lichen on the rim) are off step 0 on purpose.
+
 ## Next (version 10 and on)
 
 1. **The cottage:** a new house in the direction: limewashed cob walls, a thatch roof, a deep
@@ -263,6 +284,7 @@ accent in the field, a touch loud next to the olive grass; no blue flower yet.
    `decor` hash); left: the edge pieces' tips, flowers under cast shadows, a second swatch
    or more tuft groups for large fields.
 5. **Shape pass** (sub-agent) on the standing stone: an offset spiral for the cup and ring.
+   Built in version 10 (spiral under lichen, leaning broken top, facets, tufts at the foot).
 6. **Fences:** a wattle hurdle beside the split rail.
 7. **The game:** the note 115 loader must pick a sheet's palette variant by region; nothing
    in `src/` reads the palette yet.

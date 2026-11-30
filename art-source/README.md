@@ -75,8 +75,10 @@ and `barrel` (siding wood, stone iron, a dirt gold hasp), `stump` and `twig` (ba
 `tall-grass` (meadow, recoloured from grass), `reeds` (meadow stems, recoloured from grass, bark cattail heads), `pot-rose` and `pot-gold` (roof terracotta, leaf, cloth or dirt
 flowers), `mushrooms` (roof caps, linen stems) and `dock` (siding, two tiles wide).
 Seeded once by `objects/legacy/props-seed.py`; note 99 gives each one's size and anchor.
-Version 9 (note 117) adds `standing-stone` (16 by 32, stone with leaf lichen and moss, a cup
-and ring mark; anchor bottom centre (8, 31); drawn through px, structure pass only).
+Version 9 (note 117) adds `standing-stone` (16 by 32, anchor bottom centre (8, 31); drawn
+through px). Version 10's shape pass swapped its cup and ring mark for a small offset spiral
+under lichen and gave it a leaning broken top, flaked facets, lichen patches on the light
+`meadow` steps, leaf moss and meadow tufts at the foot (group `stone,leaf,meadow`).
 Version 10 (note 117, "Next" item 2) adds the field boundaries, seeded once by
 `objects/legacy/boundary-seed.py` (refuses to write over the PNGs without `--force`),
 structure pass only, existing ramps, periodic on 16 px with shared seam columns (x 14, 15,
