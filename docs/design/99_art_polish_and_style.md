@@ -540,6 +540,27 @@ Built so far for version 8:
   drop off line is an even dash. The game painter's water field rule (not built yet) takes
   the shallows block instead of the shelf and foam when it is built.
 
+  **House leftovers (2026-11-30).** The four leftovers of the house hand pass, edited on
+  `objects/house.png` in place (the seed stays frozen) by a one-off patch kept as a record,
+  `objects/legacy/house-leftovers-patch.py` (it refuses to run over the patched PNG). Same
+  size, anchor and palette; no palette entry or material group added. Roof: the front
+  tongues have short joints, a dark notch only at the bottom that fades up over three rows
+  and is gone in the shade row, softer rounded bottoms (corners two steps down, the tip lit
+  in the middle), and the shade row a step darker under the lip and notch of the course
+  above; each tile keeps its hash variation and the ridge and chimney shades. Right hip:
+  calmer bands (shingle 4 and 3 instead of 5 to 3), joints every 9 px instead of 5 and at
+  shingle 2 only two pixels long, still a step under the front. Chimney: warm dark rust
+  mortar (dirt 0) instead of grey stone 1, sand (dirt 4) lit tops on most stones, stone
+  bodies and feet a step lighter off the shaded right columns, a cap with a sand top and a
+  sand to stone 4 front face. Ivy: leaves and vine under the eave (rows 31 to 37) lifted a
+  step, lit tips unchanged. `px lint` shows 0 outline violations. Review:
+  `art-source/build/review/house-weak-fix-4x.png` (version 7, before, after at 4x; roof,
+  right hip, chimney and ivy before and after at 8x; git ignored). Still weak: the tongues
+  read rounder but still as an even grid of bright scales, busier and redder than version
+  7's flatter terracotta; the warm mortar covers about 40 percent of the chimney, so at 4x
+  it reads a little brown and busy (stones would need redrawing larger to fix that); the
+  lifted ivy under the eave is now lighter than the leaves below it.
+
 ## Checks
 
 `npm run check` as always. Look with `node scripts/playtest/artsheet.mjs` (sheets and
