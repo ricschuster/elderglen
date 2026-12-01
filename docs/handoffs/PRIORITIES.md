@@ -8,7 +8,16 @@ or issue for detail. Move finished items and built-status detail to
 `PRIORITIES_ARCHIVE.md` in the same pull request. Do not keep a session log here; the
 handoffs hold that. Full history to 2026-11-11 is in the archive.
 
-## FOCUS NOW: art (owner, 2026-11-29)
+## FOCUS NOW: first glimpse (owner, 2026-12-01)
+
+Get the version 10 art into the running game on the farm in spring (note 119): the sheet
+loader (note 115 step 1), sheets exported from `art-source/`, trees by kind with canopy fade,
+edge woods as thinned tall sprites, dual grid ground and live tilled soil, the cottage as the
+farmhouse, then the owner's look on desktop and tablet. Everything else stays placeholder.
+The art drawing items below wait until it is done; the owner rated the v10 set good for now
+and expects a later art pass, maybe by an artist.
+
+## Art (owner, 2026-11-29; waits for the first glimpse)
 
 The owner picks the art up next, ahead of the M3b list. Workflow locked 2026-11-30 (ADR 0018,
 `art-source/README.md`); note 115 (sprite sheet pipeline) settled; ground tiles in note 116.

@@ -1,0 +1,94 @@
+# 119. First glimpse: the new art in the running game
+
+Status: owner decisions 2026-12-01. The current focus (PRIORITIES.md, "FOCUS NOW"). Building.
+
+## Goal
+
+See the version 10 art in the game itself, at real zoom on desktop and tablets, before more
+art is drawn. One place and one season: **the farm in spring**. Everything else (items,
+crops, people, animals, interiors, other maps, other seasons) keeps the code-painted
+placeholders. The final art may get another pass later, perhaps by a hired artist; the
+pipeline built here is what lets that happen, since art then lives in PNG sheets and not code.
+
+This is note 115's order of work, cut down to what the farm in spring needs, plus the
+build parts of notes 116 (ground) and 118 (trees by kind).
+
+## Decisions (owner, 2026-12-01)
+
+1. **Priority.** The first glimpse comes ahead of more drawing (growth stages, arch, corner
+   pieces wait).
+2. **Edge woods as thinned tall sprites.** The farm's 379 flat edge-wood tiles (tile id 6 in
+   the `objects` layer) become big tree sprites, one per few tiles, staggered and mixed by
+   kind, sorted by depth so the player can walk behind them. A dark woodland floor fills under
+   them. Collision stays as the map has it. (Stardew's map-edge woods are, as far as known and
+   unchecked, tileset art with canopy tiles on a front layer.)
+3. **The farmhouse is the thatched cottage**, one building sprite over the house footprint
+   (as Stardew's farmhouse is one sprite). The collision layer is adjusted to the cottage's
+   base and door. House tiers above the first keep the placeholder for now.
+4. **Trees fade when the player is behind them** (Stardew does, from memory, not checked): the
+   canopy drops to about 40% opacity while the player's feet are inside the canopy's area
+   and above the trunk base.
+
+## Defaults (not asked)
+
+- **Files** as note 115: sheets under `art/` at the repo root with a JSON name file each,
+  served by Vite, read by a loader before the code painters. Glimpse sheets are exported from
+  `art-source/` (indexed PNGs) as RGBA on the `home` palette variant by a script
+  (`scripts/art/`), rerun whenever a source PNG changes. Note 115's export of the painted
+  placeholders into sheets (its step 2) is not needed for the glimpse and waits.
+- **Spring only.** New art shows only in spring; summer, fall and winter fall back to the
+  placeholders until their variants are drawn.
+- **Trees by kind** (note 118): `oak` draws the oak, `pine` the Scots pine, `maple` the birch
+  and `mahogany` the yew. Kind ids and saves do not change (note 118's id question stays open).
+  Only the grown stage is new; seed, sprout, sapling and bush stay placeholders until drawn.
+  Stumps stay placeholders. Collision stays one tile at the trunk.
+- **Tapper and ready marks** on a tree move up to sit on the trunk, not at the foot.
+- **Ground** (note 116): grass, path and field earth on the farm pick pieces from the dual
+  grid sheets (`art-source/terrain/`, `dualgrid-rules.json`) instead of the placeholder stamp.
+  Tilled soil, dry and wet, is drawn live as its own dual grid layer, as note 116 plans.
+  Water keeps its placeholder unless it fits in the same pass.
+- **Walls, hedgerows, fences and the arch** wait: the farm map has no tile ids for them
+  (everything is wall or roof), so they need map work first. A later step.
+- **Placement detail is a debug-visible choice**, so the owner can compare: a Debug toggle
+  switches the glimpse art off to show the placeholders.
+
+## What the code has today (survey 2026-12-01)
+
+- All ~1,000 pictures are canvas textures from `makeArt` (`src/scenes/art.ts`), run from
+  `FarmScene.create()`. No scene preloads files; there is no boot scene. Painters call
+  `textures.createCanvas`, which returns null on an existing key, so painters need a guard
+  before sheets can register the same keys first.
+- Trees: `tree` markers in the Tiled `markers` layer, state in `src/core/trees.ts`, drawn by
+  `drawWorld` (`src/scenes/farm-draw.ts`) with origin (0.5, 1) and depth by foot y, so tall
+  sprites and walking behind already work. One texture for every kind (`treeKey`).
+- Ground: `drawMapArt` (`src/scenes/mapart.ts`) paints each tile layer into one canvas;
+  `terrainPass` only stamps placeholder tiles. Tilled soil is per tile `soil-dry` and
+  `soil-wet` images (`drawSoil`).
+- Buildings: wall and roof placeholder tiles stamped into the `objects` canvas
+  (`art-structures.ts`); collision from the Tiled `collision` layer. Anything stamped into a
+  map canvas cannot be walked behind.
+- 16 px tiles, default zoom 2, `pixelArt: true`.
+
+## Order of work
+
+One task at a time, each by one sub-agent, checked before the next starts.
+
+1. **Loader.** A boot scene that preloads sheets from `art/` and registers named cells under
+   texture keys; a guard so the code painters skip keys a sheet gave; the name file checks
+   (note 115 decision 10); a Debug, Art list of keys and their source. Nothing changes on
+   screen.
+2. **Export.** `scripts/art/` script: `art-source/` PNGs to `art/` sheets and name files
+   (trees, cottage, spring ground pieces), on the `home` variant. First sheets committed.
+3. **Trees.** Keys by kind and season for the grown stage, the drawing change in
+   `drawWorld`, the canopy fade, the tapper and ready marks on the trunk.
+4. **Edge woods.** Tile id 6 on the farm becomes depth-sorted tree sprites on a thinned,
+   staggered grid with a woodland floor under them.
+5. **Ground.** The dual grid picker for grass, path and earth on the farm in spring, then
+   tilled soil, dry and wet, as a live dual grid layer.
+6. **Cottage.** The farmhouse as one sprite; the collision layer fitted to it.
+7. **Look.** Desktop and tablet screenshots in `art-source/build/review/` for the owner;
+   playtests still pass; weak spots written up.
+
+## Built
+
+(Filled in as steps land.)
