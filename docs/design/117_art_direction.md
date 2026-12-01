@@ -411,7 +411,21 @@ Review: `build/review/v10-shape-ash-crown-before-after-8x.png`,
 beech's weight and still reads open. Left: the side masses now touch the canvas edges, so
 the crown has straight vertical sides for about 25 rows (a wider canvas or masses pulled in
 a pixel or two); the lower side masses are dark and busy at 8x; frond legibility and the
-root flare are still the separate later passes.
+root flare are still the separate later passes. Silhouette fix (2026-11-30, sub-agent): the
+crown no longer reads as a box. The side masses moved in 2 to 4 px (a little larger, so the
+weight stays) and the crown is clipped to an irregular, slightly oval envelope whose radius
+wobbles with angle and with a per row noise of its own on each side, so the side edges step
+in and out, unevenly left vs right, with no straight run of more than about 3 rows, and sit
+1 to 3 px off the canvas edges. The top rises in two uneven bumps (a lower left one, a
+higher right one) with a dip over the leader, whose mass dropped 2 px and shrank a little,
+so limb-u shows through the upper crown again. The two leafy side shoots end 2 px further in
+under the pulled in tufts. Leaf drawing, bark and root flare are unchanged. Review:
+`build/review/v10-shape-ash-silhouette-before-after-8x.png`,
+`v10-shape-ash-silhouette-lineup-4x.png` (before above, after below). Left: the crown is
+now about a tenth lighter in leaf pixels than after the crown fix and reads a touch
+lighter than the beech; the upper crown is denser than the lower one (fewer sky gaps up
+there); the lower side masses are still dark and busy at 8x; frond legibility and the root
+flare are still the separate later passes.
 Review: `build/review/v10-shape-ash-limbs-before-after-8x.png`,
 `v10-shape-ash-limbs-lineup-4x.png` (before above, after below). Left: the two tufts are
 small and a little flat bottomed at 4x, and the low limbs now run near parallel to the
