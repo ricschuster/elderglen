@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""export_glimpse: the first glimpse sheets (note 119 step 2) from art-source/ into art/.
+
+Reads the indexed source PNGs in art-source/ and writes RGBA sheets with their note 115
+name files into art/, rendered on the `home` palette variant
+(art-source/palette/elderglen-home.gpl), the same way `px render --palette home` does
+(px.read_indexed, px.variant_palette, px.to_rgba). Rerunnable and deterministic: the same
+sources always give byte identical files. `npm run art:export` runs it and then Prettier
+over the name files.
+
+Sheets (keys carry the season, so no key is in two sheets):
+
+  art/trees/trees-spring.png      tree-<kind>-grown-spring, 48 by 80 cells, each picture
+                                  bottom centre, the trunk base anchor at (24, 79)
+  art/buildings/buildings-spring  building-cottage-spring, one 118 by 70 cell
+  art/ground/ground-<g>-spring    ground-<g>-spring-<piece>, 16 by 16 cells, in the
+                                  source sheet's order (dual grid pieces 1 to 15 first)
+
+The grass pieces are recoloured turf to meadow and the wet bed is the tilled pieces
+recoloured soil to wet (dualgrid-rules.json `recolour`), so the sheets hold final tones.
+The grass shade sheet is a mask: opaque black where the lip sends the ground beneath one
+step down (rules `lip`).
+"""
+import json
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+SRC = os.path.join(ROOT, "art-source")
+OUT = os.path.join(ROOT, "art")
+sys.path.insert(0, os.path.join(SRC, "tools"))
+import px  # noqa: E402  (art-source/tools/px.py: palette, reading, recolour tables)
+
+VARIANT = "home"
+COLUMNS = 16  # note 115: 16 cells to a row
+
+# Trees, grown stage, spring (note 119: oak, pine; maple draws the birch, mahogany the yew).
+# Source anchors (art-source/README.md): the bottom centre of the trunk base.
+TREES = [
+    ("tree-oak-grown-spring", "objects/oak.png", (24, 71)),
+    ("tree-birch-grown-spring", "objects/birch.png", (18, 79)),
+    ("tree-pine-grown-spring", "objects/pine.png", (24, 79)),
+    ("tree-yew-grown-spring", "objects/yew.png", (24, 63)),
+]
+BUILDINGS = [("building-cottage-spring", "objects/cottage.png", (59, 69))]
+
+# Ground sheets: (ground, source sheet, recolour ground in the rules or None).
+GROUNDS = [
+    ("grass", "terrain/grass-spring.png", "grass"),
+    ("path", "terrain/path-spring.png", None),
+    ("earth", "terrain/earth-spring.png", None),
+    ("tilled", "terrain/tilled-spring.png", None),
+    ("wet", "terrain/tilled-spring.png", "wet"),
+    ("water", "terrain/water-spring.png", None),
+]
+SHADE = ("grass-shade", "terrain/grass-shade-spring.png")
+
+
+def pack(cells, cell):
+    """Index cells (each at most cell size) into one sheet, 16 to a row, each picture
+    bottom centre in its cell. Returns the sheet and each picture's offset in its cell."""
+    cw, ch = cell
+    cols = min(COLUMNS, len(cells))
+    rows = -(-len(cells) // cols)
+    sheet = np.zeros((rows * ch, cols * cw), np.uint8)
+    offsets = []
+    for k, c in enumerate(cells):
+        h, w = c.shape
+        if w > cw or h > ch:
+            raise SystemExit(f"a {w} by {h} picture does not fit a {cw} by {ch} cell")
+        ox, oy = (cw - w) // 2, ch - h
+        x, y = (k % cols) * cw + ox, (k // cols) * ch + oy
+        sheet[y:y + h, x:x + w] = c
+        offsets.append((ox, oy))
+    return sheet, offsets
+
+
+def write(family, name, rgba, cell, names, anchors=None):
+    d = os.path.join(OUT, family)
+    os.makedirs(d, exist_ok=True)
+    png = os.path.join(d, name + ".png")
+    Image.fromarray(rgba, "RGBA").save(png, optimize=False)
+    meta = {"cell": list(cell), "names": names}
+    if anchors:
+        meta["anchors"] = anchors
+    with open(os.path.join(d, name + ".json"), "w") as f:
+        json.dump(meta, f, indent=2)
+        f.write("\n")
+    print(f"wrote art/{family}/{name}.png ({len(names)} keys)")
+
+
+def objects(family, name, items, pal):
+    """One sheet of objects with a common cell (the largest picture), anchors moved
+    into cell coordinates."""
+    pics = [px.read_indexed(os.path.join(SRC, p)) for _, p, _ in items]
+    cell = (max(p.shape[1] for p in pics), max(p.shape[0] for p in pics))
+    sheet, offsets = pack(pics, cell)
+    anchors = {key: [ax + ox, ay + oy]
+               for (key, _, (ax, ay)), (ox, oy) in zip(items, offsets)}
+    write(family, name, px.to_rgba(sheet, pal), cell, [k for k, _, _ in items], anchors)
+
+
+def ground(g, src, recolour, rules, pal):
+    idx, cell, names = px.read_sheet(os.path.join(SRC, src))
+    if recolour:
+        idx = px.recolour_lut(rules["recolour"][recolour])[idx]
+    cells = px.sheet_cells(idx, cell, names)
+    sheet, _ = pack([cells[n] for n in names], cell)
+    write("ground", f"ground-{g}-spring", px.to_rgba(sheet, pal), cell,
+          [f"ground-{g}-spring-{n}" for n in names])
+
+
+def shade(g, src):
+    idx, cell, names = px.read_sheet(os.path.join(SRC, src))
+    cells = px.sheet_cells(idx, cell, names)
+    sheet, _ = pack([cells[n] for n in names], cell)
+    rgba = np.zeros((*sheet.shape, 4), np.uint8)
+    rgba[sheet > 0] = (0, 0, 0, 255)
+    write("ground", f"ground-{g}-spring", rgba, cell,
+          [f"ground-{g}-spring-{n}" for n in names])
+
+
+def main():
+    pal = px.variant_palette(VARIANT)
+    rules = px.load_rules()
+    objects("trees", "trees-spring", TREES, pal)
+    objects("buildings", "buildings-spring", BUILDINGS, pal)
+    for g, src, rec in GROUNDS:
+        ground(g, src, rec, rules, pal)
+    shade(*SHADE)
+
+
+if __name__ == "__main__":
+    main()

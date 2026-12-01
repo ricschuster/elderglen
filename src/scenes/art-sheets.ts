@@ -42,6 +42,14 @@ export interface Sheet {
 /** Which source gave each texture key: a sheet's name, or `painter`. */
 export const artSources = new ArtSources();
 
+/** Foot points from the name files' `anchors`, by texture key, in the cell's pixels. */
+const anchors = new Map<string, [number, number]>();
+
+/** A sheet key's anchor (a trunk base, a wall's foot centre), if its name file gives one. */
+export function artAnchor(key: string): [number, number] | undefined {
+  return anchors.get(key);
+}
+
 /** Debug toggle (note 119): skip the sheets so the placeholders show. Read at boot. */
 const GLIMPSE_OFF_KEY = "elderglen-debug-glimpse-art-off";
 
@@ -115,6 +123,8 @@ export function registerSheets(scene: Phaser.Scene, sheets: Sheet[]): void {
       t.getContext().drawImage(img, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
       t.refresh();
       artSources.record(key, s.name);
+      const a = s.file.anchors?.[key];
+      if (a) anchors.set(key, a);
     });
     // The cells are copies, so the whole sheet is not kept.
     textures.remove(loaded);

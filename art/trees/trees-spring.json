@@ -1,0 +1,15 @@
+{
+  "cell": [48, 80],
+  "names": [
+    "tree-oak-grown-spring",
+    "tree-birch-grown-spring",
+    "tree-pine-grown-spring",
+    "tree-yew-grown-spring"
+  ],
+  "anchors": {
+    "tree-oak-grown-spring": [24, 79],
+    "tree-birch-grown-spring": [24, 79],
+    "tree-pine-grown-spring": [24, 79],
+    "tree-yew-grown-spring": [24, 79]
+  }
+}

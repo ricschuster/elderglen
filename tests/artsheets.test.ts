@@ -57,6 +57,27 @@ describe("checkSheet", () => {
     ]);
     expect(isNameFile({ cell: [16, 0], names: ["a"] })).toBe(false);
   });
+
+  it("checks anchors: shape, a named key, inside the cell", () => {
+    const f = { cell: [48, 80], names: ["a"], anchors: { a: [24, 79] } };
+    expect(checkSheet("s", f, { width: 48, height: 80 })).toEqual([]);
+    expect(isNameFile({ ...f, anchors: { a: [24] } })).toBe(false);
+    expect(isNameFile({ ...f, anchors: [[24, 79]] })).toBe(false);
+    expect(
+      checkSheet(
+        "s",
+        { ...f, anchors: { b: [1, 1] } },
+        { width: 48, height: 80 },
+      ),
+    ).toEqual(["s: anchor for unnamed key b"]);
+    expect(
+      checkSheet(
+        "s",
+        { ...f, anchors: { a: [48, 79] } },
+        { width: 48, height: 80 },
+      ),
+    ).toEqual(["s: anchor of a lies outside its cell"]);
+  });
 });
 
 describe("sheets helpers", () => {

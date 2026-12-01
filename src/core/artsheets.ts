@@ -4,13 +4,20 @@
  * checks run in unit tests and in the loader alike.
  *
  * A name file is `{ "cell": [w, h], "names": [...] }`. Its names are full
- * texture keys, in cell order, filled left to right along the rows.
+ * texture keys, in cell order, filled left to right along the rows. An
+ * optional `"anchors": { key: [x, y] }` gives a picture's foot point (a
+ * trunk base, a wall's foot centre) in its cell's pixels, for art whose foot
+ * is not the cell's bottom centre or that the game places by it.
  */
 
 export interface NameFile {
   cell: [number, number];
   names: string[];
+  anchors?: Record<string, [number, number]>;
 }
+
+const isPoint = (p: unknown): boolean =>
+  Array.isArray(p) && p.length === 2 && p.every((n) => Number.isInteger(n));
 
 /** Where a texture key came from: a sheet's name, or a code painter. */
 export const PAINTER = "painter";
@@ -31,7 +38,12 @@ export function isNameFile(value: unknown): value is NameFile {
     cell.length === 2 &&
     cell.every((n) => Number.isInteger(n) && (n as number) > 0) &&
     Array.isArray(v.names) &&
-    v.names.every((n) => typeof n === "string" && n.length > 0)
+    v.names.every((n) => typeof n === "string" && n.length > 0) &&
+    (v.anchors === undefined ||
+      (typeof v.anchors === "object" &&
+        v.anchors !== null &&
+        !Array.isArray(v.anchors) &&
+        Object.values(v.anchors).every(isPoint)))
   );
 }
 
@@ -55,6 +67,11 @@ export function checkSheet(
     seen.add(key);
   }
   const [cw, ch] = file.cell;
+  for (const [key, [x, y]] of Object.entries(file.anchors ?? {})) {
+    if (!seen.has(key)) problems.push(`${name}: anchor for unnamed key ${key}`);
+    else if (x < 0 || y < 0 || x >= cw || y >= ch)
+      problems.push(`${name}: anchor of ${key} lies outside its cell`);
+  }
   const { width, height } = size;
   if (width % cw !== 0 || height % ch !== 0) {
     problems.push(

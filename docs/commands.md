@@ -21,6 +21,10 @@ Node 22 and npm. Gates run in CI and a non-zero exit blocks a merge.
   (git-ignored, adds build status and draft text; open `index.html` from disk). `npm run items:export`
   refreshes `src/content/item-table.json` after an item changes. `npm run wiki:images` re-renders item
   pictures (needs `npm run dev`).
+- `npm run art:export`: the first glimpse sheets (note 119 step 2): `scripts/art/export_glimpse.py`
+  (Python 3, Pillow, numpy; reuses `art-source/tools/px.py`) reads the indexed PNGs in `art-source/`
+  and writes RGBA sheets and name files into `art/` on the `home` palette variant, then Prettier
+  formats the name files. Deterministic; rerun after a source PNG changes and commit `art/`.
 - Interior drafts: `python3 docs/design/drafts/interiors-draft/gen.py` (from that folder;
   Python 3 and Pillow). Design material, not a gate.
 - `npm run playtest -- <expert|intermediate|casual>`, other `playtest:*` scripts: manual
