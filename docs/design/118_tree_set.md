@@ -9,7 +9,7 @@ replaces the rules side of note 117's "Trees" answer, which drew oak, beech, ash
 - **Four working trees in ring 1**, the same count as now (note 36):
 
   | New tree | Takes the place of | Tapper good | Notes |
-  |---|---|---|---|
+  | --- | --- | --- | --- |
   | oak | oak | oak resin (as now) | Unchanged: the farm's tree, the Acorn. |
   | birch | maple | birch syrup (maple syrup's role, the sweetener) | Real birch syrup is thinner and a little tangy. |
   | Scots pine | pine | pine tar (as now) | An old world pine: orange-red upper trunk, a flat uneven crown that grows windswept with age. Not a cone. |
