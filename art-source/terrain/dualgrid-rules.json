@@ -291,5 +291,22 @@
         "shift": 1
       }
     }
+  },
+  "decor": {
+    "about": "Decor stamps scattered over a piece ground after every ground is drawn (grass round, style target v10, note 117 owner answer: sparse wildflower clumps, white and yellow, core ramps, placed by hash). Per ground: world pixels are cut into `spacing` squares; square (gx, gy) takes hv = the variants hash of (gx, gy) with salt = string hash of map id + ':' + ground + ':decor'. Kept when (hv & 255) / 255 <= `chance`; the stamp is the first whose cumulative weight share exceeds ((hv >> 8) & 255) / 256 (weights as listed); mirrored when `flip` and bit 31 of hv is set; its top left at gx * spacing + ((hv >> 16) & 255) * spacing // 256, gy * spacing + ((hv >> 24) & 127) * spacing // 128. Dropped when it runs off the map or any of its pixels lies under `min_depth` pixels inside the ground's own cells (octagonal distance, px _depth), so clumps keep off edges, paths and water. Stamps are final tones (core ramps linen, bloom and cloth, a meadow I2 stem shade), drawn over the recolour and the zones. The game's painter does the same: per spacing square, the same hash, stamp and offset, as a decor layer over the ground (or baked into a chunk), under every object.",
+    "grass": {
+      "spacing": 28,
+      "chance": 0.6,
+      "min_depth": 5,
+      "flip": true,
+      "stamps": {
+        "flowers-white-a.png": 3,
+        "flowers-white-b.png": 2,
+        "flowers-yellow-a.png": 3,
+        "flowers-yellow-b.png": 2,
+        "flowers-mixed.png": 2,
+        "flowers-pink.png": 1
+      }
+    }
   }
 }

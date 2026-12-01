@@ -29,7 +29,18 @@ first user `objects/villager.png` and `villager-side.png`):
 | `skin` | `s` | 120 to 125 | faces and hands; `s0` the outline, `s5` the lit cheek |
 | `hair` | `h` | 126 to 131 | chestnut hair; `h0` outline and pupils, `h5` the shine |
 | `cloth` | `c` | 132 to 137 | dyed cloth (the villager's rose red dress) |
-| `linen` | `n` | 138 to 142 | undyed cloth: apron, collar, eye whites |
+| `linen` | `n` | 138 to 142 | undyed cloth: apron, collar, eye whites; the white wildflowers |
+| `bloom` | `y` | 182 to 184 | buttercup yellow of the wildflowers (grass round, v10): `y0` the warm shade, `y1` the body, `y2` the lit petal |
+
+Upper case letters ran out at `meadow` (`I`). Land ramps appended after it take lower case
+letters too, so a lower case letter alone no longer marks a core ramp: the core ramps are
+the core ones in the table above (`bloom` appended last, core, no variant). Land ramps appended since (each with a `home` variant):
+
+| Ramp | Letter | Entries | Use |
+| --- | --- | --- | --- |
+| `thatch` | `t` | 167 to 174 | the cottage's straw roof: `t0` outline, `t2` course shade, `t4` and `t5` the body, `t6` and `t7` the ridge and eave lip |
+| `limewash` | `w` | 175 to 181 | the cottage's cob walls: `w0` outline, `w1` and `w2` the eave shadow and reveals (cool lilac grey), `w5` the cream body; also the birch's white bark (`w4` and `w5`, lenticels `w0` and `w1`) |
+| `silver` | `v` | 185 to 190 | the beech's smooth silver grey bark (growable beech, v10): `v0` outline, `v1` and `v2` the cool blue grey shade, `v3` the faintly olive mid, `v4` the lit side |
 
 The palette is **append only**: indices are the contract between the PNGs, Aseprite and px.
 `make_palette.py` checks every existing entry against `palette/elderglen.lock` (index,
@@ -65,8 +76,125 @@ and `barrel` (siding wood, stone iron, a dirt gold hasp), `stump` and `twig` (ba
 `tall-grass` (meadow, recoloured from grass), `reeds` (meadow stems, recoloured from grass, bark cattail heads), `pot-rose` and `pot-gold` (roof terracotta, leaf, cloth or dirt
 flowers), `mushrooms` (roof caps, linen stems) and `dock` (siding, two tiles wide).
 Seeded once by `objects/legacy/props-seed.py`; note 99 gives each one's size and anchor.
-Version 9 (note 117) adds `standing-stone` (16 by 32, stone with leaf lichen and moss, a cup
-and ring mark; anchor bottom centre (8, 31); drawn through px, structure pass only).
+Version 9 (note 117) adds `standing-stone` (16 by 32, anchor bottom centre (8, 31); drawn
+through px). Version 10's shape pass swapped its cup and ring mark for a small offset spiral
+under lichen and gave it a leaning broken top, flaked facets, lichen patches on the light
+`meadow` steps, leaf moss and meadow tufts at the foot (group `stone,leaf,meadow`).
+Version 10 (note 117, "Next" item 2) adds the field boundaries, seeded once by
+`objects/legacy/boundary-seed.py` (refuses to write over the PNGs without `--force`),
+structure pass only, existing ramps, periodic on 16 px with shared seam columns (x 14, 15,
+0, 1), so the middle pieces join in any order and the ends join any middle piece:
+`drystone-wall`, `drystone-wall-v2`, `drystone-wall-end-l`, `drystone-wall-end-r` (16 by 24,
+anchor bottom centre (8, 23) as the fence; stone, flat fieldstones in irregular courses,
+cock and hen coping, leaf moss in the foot's chinks and on some coping tops, lichen
+patches on light meadow steps (group `stone,leaf,meadow`; shape pass 2026-11-30); the left end starts at x 3 and the right ends at x 12, each a pixel in above row 16) and `hedgerow`,
+`hedgerow-v2`, `hedgerow-end-l`, `hedgerow-end-r` (16 by 32, anchor bottom centre (8, 31);
+a laid hedge one tile deep: leaf, from the bush's stamps on the mass maps `hedgerow*-mass`,
+laid stems on bark at the foot, hawthorn blossom on linen; material group
+`leaf,bark,linen`). The middle pieces' left and right columns join the next piece, so
+`lint` counts them as outline violations on purpose.
+Version 10's cottage round (note 117, "Next" item 1) adds `cottage` (118 by 70, anchor
+bottom centre (59, 69); top left at scene (0, 0), the wall's foot on row 65, the door over
+col 4), the house of the new direction, structure pass only. Seeded once by
+`objects/legacy/cottage-seed.py` (refuses to write over the PNG without `--force`; `--out`
+writes a trial). A rounded hip thatch roof on `thatch` (courses following the eave, straw
+strokes fanning out on the hips, a thick eave lip of butt ends lifting in an eyebrow over the
+door, a ridge with a scalloped edge and bark liggers, leaf moss), limewashed cob walls on
+`limewash` (battered sides, soft bulges, rounded corners, a deep lilac eave shadow, a worn
+ochre foot on `dirt`), two small deep set windows (dark head and left reveal, oak frame,
+glass, a lit sill), a deep set oak plank door (siding) under an oak lintel with iron strap
+hinges ending in a leaf and a ring pull (stone), a stone doorstep, a fieldstone chimney with
+a thatch apron, a climbing rose (leaf, bark, cloth). Stamps `straw-a`, `straw-b` and
+`thatch-butt` (placements the seed used in `stamps/cottage-thatch.list`). Material group
+`thatch,limewash,dirt,siding,glass,stone,leaf,cloth,bark`. `house.png` stays as version 8's
+record.
+Version 10's landmark oak round (note 117, "Next" item 3) adds `oak-landmark` (96 by 88,
+anchor bottom centre of the trunk base (48, 87)), map scenery, not plantable (one or two per
+map), structure pass only, on `bark` and `leaf` (the hedgerow's `leaf,bark` group covers the
+moss). Seeded once by `objects/legacy/oak-seed.py` (refuses to write over the PNG without
+`--force`; `--out` writes a trial with its layers beside it), by the tree's method: the wood
+layer `oak-landmark-wood` (a short thick trunk with a crown shade band, deep fissures along
+each part, a hollow, a burr, four buttress roots, two heavy level limbs dipping then lifting,
+three upper limbs, a pale dead stag head limb, leaf moss on the shaded side and the limbs'
+tops), the mass map `oak-landmark-mass` (seven lit clumps along the limbs, each its own dome
+with a lumpy rim, shade pockets cast under the clumps in front, sky gaps where the limbs
+show), then the crown from `stamps/oak-landmark.list` (body fill, then the new lobed clump
+stamps `oak-a`, `oak-b`, `oak-c` on a jittered 6 px lattice) and the outline.
+Version 10's growable oak round (note 117, "Next" item 3) adds `oak` (48 by 72, anchor
+bottom centre of the trunk base (24, 71), a one tile base), the grown stage of the home
+valley's growable oak (the growth stages are still to come), structure pass only, on `bark`
+and `leaf`. Seeded once by `objects/legacy/oak-grown-seed.py` (refuses to write over the PNG
+without `--force`; `--out` writes a trial with its layers beside it), by the landmark oak's
+method: the wood layer `oak-wood` (a stout trunk leaning a little left with shallow fissures
+and a short root flare, three limbs forking low under the crown, a twig, a little moss at
+the foot), the mass map `oak-mass` (eight clumps in a broad rounded crown, each a lit dome,
+shade pockets under the clumps in front, three small gaps low in the crown where the limbs
+show), then the crown from `stamps/oak.list` with new lobed stamps `oak-d`, `oak-e`,
+`oak-f` (two or three round lobes split by a notch into a dark pocket). **Relative stamps:**
+unlike `px stamp`, the seed reads these stamps as steps relative to the mass zone (step 3
+keeps the zone, 4 and 5 lift it one and two steps, 2 and 1 drop it), so they carve lobes
+into the clump domes instead of laying an even texture over them; the PNGs hold those steps
+on the leaf ramp. A shape or hand pass edits `oak.png` directly.
+Version 10's growable beech round (note 117, "Next" item 3) adds `beech` (48 by 80, anchor
+bottom centre of the trunk base (24, 79), a one tile base), the grown stage of the home
+valley's growable beech (growth stages still to come), structure pass only, on the new
+`silver` ramp (bark) and `leaf` (material group `silver,leaf`). Seeded once by
+`objects/legacy/beech-seed.py` (refuses to write over the PNG without `--force`; `--out`
+writes a trial with its layers beside it), by the growable oak's method: the wood layer
+`beech-wood` (a tall straight smooth bole with no fissures, a few short elephant skin
+wrinkles, a little root flare of three toes, three limbs sweeping up then out, two low limbs
+drooping at the tips), the mass map `beech-mass` (a high dome, taller than broad: flat topped
+sprays in horizontal tiers over a dark core, each lower spray in front with a lit top edge
+against the dark underside of the one above, the ends drooping more in the low tiers, a few
+sky gaps where the limbs show), then the crown from `stamps/beech.list` with the flat spray
+stamps `beech-a`, `beech-b`, `beech-c` read as relative steps, as the growable oak's.
+Version 10's growable ash round (note 117, "Next" item 3) adds `ash` (48 by 80, anchor
+bottom centre of the trunk base (24, 79), a one tile base), the grown stage of the home
+valley's growable ash (growth stages still to come), structure pass only, on `stone` (bark:
+its warm grey reads as the ash's pale grey brown, a step darker than the beech's `silver`,
+so no new ramp) and `leaf` (the existing group `stone,leaf`). Seeded once by
+`objects/legacy/ash-seed.py` (refuses to write over the PNG without `--force`; `--out`
+writes a trial with its layers beside it), by the growable oak's method: the wood layer
+`ash-wood` (a tall straight bole with a fine diamond net of fissures on its lower part, two
+wavy lines crossing on the axis and short outer fissures, a small root flare; limbs that
+leave steeply, run out a little and turn up at the tips, a candelabra, and a side shoot),
+the mass map `ash-mass` (seven loose masses at the limb ends, each a small core with thin
+drooping fronds radiating from it, so the rims fringe and sky shows between the masses
+where the limbs show; zones a step lighter than the beech's), then the crown from
+`stamps/ash.list` with the pinnate frond stamps `ash-a`, `ash-b` (drooping right and left,
+away from the crown's middle) and `ash-c` (a hanging tip), read as relative steps. Not in
+the scene (it is full): `style-target/target-v10-trees-4x.png` lines up the common tree,
+the growable oak, beech and ash and the landmark oak, feet on one line.
+Version 10's growable birch round (note 117, "Next" item 3) adds `birch` (36 by 80, anchor
+bottom centre of the trunk base (18, 79), a one tile base), the grown stage of the home
+valley's growable birch (growth stages still to come), structure pass only, on `limewash`
+(the white bark: cream lit side, cool lilac grey shade, its darkest steps the lenticels and
+the rough foot; no new ramp) and `leaf` (the cottage's group already holds `limewash,leaf`).
+Seeded once by `objects/legacy/birch-seed.py` (refuses to write over the PNG without
+`--force`; `--out` writes a trial with its layers beside it), by the growable oak's method:
+the wood layer `birch-wood` (a slim main stem leaning a little left, its leader running up to
+the crown's point, a slimmer second stem out of the foot to the right, short dark twig limbs
+arching over; white bark on `w4` and `w5`, a step under the objects' top `w6`, short dark
+horizontal lenticel dashes on `w1` and `w0` by a row hash, dark rough patches at the foot),
+the mass map `birch-mass` (a narrow soft oval crown, widest a little below its middle, a
+fringe of fine branchlets arching out past the rim and hanging, denser and longer on the
+skirt, three sky gaps beside the limbs, dark pockets inside; zones half a step over the
+ash's), then the crown from `stamps/birch.list` with small leaf dab stamps `birch-a`,
+`birch-b`, `birch-c` read as relative steps. Not in the scene; it stands between the ash and
+the landmark oak in `style-target/target-v10-trees-4x.png`.
+Version 10's arch round (note 117, "Next" item 3) adds `arch` (40 by 48, anchor bottom
+centre (20, 47)), a broken gateway older than the village, and `arch-block` (12 by 8, anchor
+bottom centre (6, 7), the fallen voussoir, a flat prop), structure pass only, on `stone`,
+`leaf` (ivy, moss) and `meadow` (tufts at the feet; material group `stone,leaf,meadow`).
+Seeded once by `objects/legacy/arch-seed.py` (refuses to write over the PNGs without
+`--force`; `--out` writes a trial): dressed piers of squared blocks in courses, a round ring
+of wedge voussoirs and a keystone with a cup mark, a worn spiral on the left pier; the left
+pier runs on as a broken stub, the right side broke off at the haunch. **No split:** the
+arch is one sprite sorted by its feet line. It is drawn face on with no depth, so a figure
+north of that line is drawn first (the span covers her head) and one south of it after (she
+covers the span); an always on top overlay would wrongly cover a figure standing in front.
+The game gives it two blocking boxes, one per pier foot, and none in the opening (note 115:
+what blocks or sorts stays a whole sprite).
 
 ## Opening in LibreSprite or Aseprite
 
@@ -243,6 +371,26 @@ pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
   `O`, entries 154 to 158, appended in the shallows fix, with water between them, thinning
   out to a broken X6 drop off line), dotted diagonal glints and lily pads
   (`stamps/water-lily*.png`) scattered by hash. Tune it in the rules, not in the pieces; the pieces are the fallback.
+- **Grass (style target v10, grass round).** The grass swatch is a field of soft tufts in
+  loose groups, seeded once by `terrain/legacy/grass-tuft-seed.py` (round 3's even blade
+  groups, `swatch-seed.py`, stay as the record): each tuft a ragged ellipse 7 to 11 px wide
+  with a lit dome (U4, broken into upright strokes at its edge) on the sunny top left, a
+  broken cool contact shadow (U2) under its bottom right, and the lit blade tips (U5, one
+  U6) clustered on the sunny rim; calm open patches (U3, sparse U2 grain, a few dull U4
+  blades) between the groups. Each tuft sits inside one 16 px window off its edge rows and
+  columns, so window pairings stay calm (`px wrap` ratio 0.6). The edge pieces keep their
+  `tip-a` stamps.
+- **Decor (wildflowers).** The rules' `decor` block scatters stamps over a piece ground after
+  everything is drawn (`px dualgrid`, `decor_paint`): one stamp at most per `spacing` square
+  of world pixels (28), kept by the square's hash with `chance` (0.6), stamp by weight,
+  flipped and placed anywhere in the square by hash bits, dropped unless every pixel lies
+  `min_depth` (5) pixels inside the ground's cells. The rules spell out the hash so the game's
+  painter draws the same clumps as a decor layer under the objects. Grass stamps:
+  `stamps/flowers-white-a.png` and `-b` (daisies: a five pixel plus with a `y1` eye, lower
+  petals `n3`, single `n4` heads), `flowers-yellow-a` and `-b` (buttercups: two `y2` petals
+  over `y1` and `y0`), `flowers-mixed`, `flowers-pink` (rare, cloth `c5` and `c4`), each 2 to
+  5 flowers with a meadow `I2` stem shade under each head. They are final tones (core
+  ramps, life saturated, P1), so the zones and the recolour leave them alone.
   Reeds are a prop, `objects/reeds.png`.
 - **`terrain/dualgrid-rules.json`** holds the rules as data, for px and later the game's
   painter: `corner_bits` (tl 8, tr 4, bl 2, br 1), `pieces` (corner mask to piece name),

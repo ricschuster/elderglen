@@ -100,6 +100,9 @@ Slice 1 asks for these amounts.
 
 ## Mahogany (decided 2026-11-10, reopened by the owner)
 
+Note 118 (2026-11-30) replaces Mahogany with the yew and maple with the birch, and the
+pine becomes a Scots pine; the rules below carry over.
+
 The earlier "Mahogany stays off the map for now" (2026-11-08) is replaced. Facts
 are from the saved Trees, Hardwood and Secret Woods pages. Numbers marked
 placeholder are ours to tune (note 07).
