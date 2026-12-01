@@ -445,6 +445,20 @@ fronds read as single combs, the rest as lit speckle where fronds cross; the rim
 most of its dark outline, so the crown edge is soft (feathery, but a little fuzzy against
 the grass); the lit steps may be a touch bright on the top masses; the root flare is still
 the separate later pass.
+Rim fix (2026-11-30, sub-agent): the fronds at the crown rim take the outline again, the
+same as the bodies (`L0` on the shaded lower right and underside, `L1` on the lit upper
+left), so the edge is a clear dark rim like the other trees'; only a lone frond tip on the
+lit or upper side keeps its own step (28 such edge pixels, down from 46). The lit leaflets
+no longer sit on every second px: they come in pairs (two on, one off) along the rachis,
+mostly at step 5 on a step 4 to 5 rachis, the px between two leaflets keeps the body's value
+instead of the dark halo, and the brightest step is kept for the upper left tips of the top
+masses, so the lit fronds read as short runs, not a checkerboard of pale speckle. The
+fronds reach a touch further past the bodies, so leaf pixels hold (1319 to 1325);
+silhouette, sky gaps, limbs, bark and root flare unchanged. Review:
+`build/review/v10-shape-ash-rim-before-after-8x.png`, `v10-shape-ash-rim-lineup-4x.png`
+(before above, after below). Left: the crown reads a little darker and less lit than
+before; at 8x the top left mass still shows a few diagonal crossings where fronds overlap;
+the root flare is still the separate later pass.
 Review: `build/review/v10-shape-ash-limbs-before-after-8x.png`,
 `v10-shape-ash-limbs-lineup-4x.png` (before above, after below). Left: the two tufts are
 small and a little flat bottomed at 4x, and the low limbs now run near parallel to the
