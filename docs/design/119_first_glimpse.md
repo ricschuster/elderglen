@@ -192,3 +192,21 @@ One task at a time, each by one sub-agent, checked before the next starts.
   saved weed, so no version change; a save loads its own weed and twig lists, and one with
   no `weeds` or `twigs` field now loads with none instead of the new game's (so no
   existing save gains weeds).
+- **Step 6, ground, part A (grass, path, field earth).** On a farm map in spring, when the
+  sheets gave every piece family, `terrainPass` paints the ground layer from the dual grid
+  sheets instead of stamping tile ids 1, 2, 3 and 5. The picker is `placeGround` in
+  `src/core/dualgrid.ts`, a port of `px dualgrid`'s choice (corner mask, the 45 degree run
+  and corner guard, joins' across pairs, the strip rule, variants by the rules' hash with
+  the checker), reading `art-source/terrain/dualgrid-rules.json` itself; a test checks it
+  places the same pieces as px on `preview-map.txt` (fixture from
+  `scripts/art/dualgrid_fixture.py`). Order: a field earth `full` piece on every spot,
+  the path, the lip, the water placeholder, then the grass (flowers cells are grass
+  ground). The lip: RGBA cannot step a ramp, so `npm run art:export` adds pre-coloured
+  sheets, `ground-earth-lip-spring` and `ground-path-lip-spring` (the pieces through the
+  rules' `lip.step_down`); the painter draws them in the same places on a scratch canvas,
+  keeps only the pixels under the grass shade pieces, and lays that under the grass. No
+  runtime colour tint. Other maps, other seasons and "Glimpse art off" keep the stamps.
+  Not yet: the grass tone zones and the wildflower decor (both per pixel in px), so open
+  grass is the `full` variants only and the flowers tiles show plain grass; the water
+  keeps its square placeholder, with the grass fringe over its edge and no lip on it.
+  Tilled soil is part B.

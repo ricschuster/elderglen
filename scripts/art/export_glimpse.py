@@ -19,7 +19,10 @@ Sheets (keys carry the season, so no key is in two sheets):
 The grass pieces are recoloured turf to meadow and the wet bed is the tilled pieces
 recoloured soil to wet (dualgrid-rules.json `recolour`), so the sheets hold final tones.
 The grass shade sheet is a mask: opaque black where the lip sends the ground beneath one
-step down (rules `lip`).
+step down (rules `lip`). RGBA cannot step a palette ramp, so the lip comes pre-coloured:
+`ground-<g>-lip-spring` (field earth and path) holds the same pieces under keys
+`ground-<g>-lip-spring-<piece>`, every pixel one step down by the rules `lip.step_down`
+table. The painter draws them through the shade mask, under the grass (note 119 step 6).
 """
 import json
 import os
@@ -57,6 +60,8 @@ GROUNDS = [
     ("water", "terrain/water-spring.png", None),
 ]
 SHADE = ("grass-shade", "terrain/grass-shade-spring.png")
+# The grounds the grass lip falls on, exported once more one step down (rules lip).
+LIPS = [("earth", "terrain/earth-spring.png"), ("path", "terrain/path-spring.png")]
 
 
 def pack(cells, cell):
@@ -113,6 +118,15 @@ def ground(g, src, recolour, rules, pal):
           [f"ground-{g}-spring-{n}" for n in names])
 
 
+def lip(g, src, rules, pal):
+    idx, cell, names = px.read_sheet(os.path.join(SRC, src))
+    idx = px.step_lut(rules["lip"]["step_down"])[idx]
+    cells = px.sheet_cells(idx, cell, names)
+    sheet, _ = pack([cells[n] for n in names], cell)
+    write("ground", f"ground-{g}-lip-spring", px.to_rgba(sheet, pal), cell,
+          [f"ground-{g}-lip-spring-{n}" for n in names])
+
+
 def shade(g, src):
     idx, cell, names = px.read_sheet(os.path.join(SRC, src))
     cells = px.sheet_cells(idx, cell, names)
@@ -131,6 +145,8 @@ def main():
     for g, src, rec in GROUNDS:
         ground(g, src, rec, rules, pal)
     shade(*SHADE)
+    for g, src in LIPS:
+        lip(g, src, rules, pal)
 
 
 if __name__ == "__main__":

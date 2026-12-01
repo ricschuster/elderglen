@@ -55,7 +55,7 @@ for (const name of want) {
       if (a.day !== undefined) s.day.clock.day = a.day;
       if (a.season)
         s.day.clock.day =
-          ["spring", "summer", "fall", "winter"].indexOf(a.season) * 28;
+          ["spring", "summer", "fall", "winter"].indexOf(a.season) * 28 + 1;
       const an = s.animals;
       if (a.built === "1") {
         an.coopBuilt = an.barnBuilt = an.stableBuilt = an.silo = true;
