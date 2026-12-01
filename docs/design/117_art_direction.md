@@ -367,6 +367,32 @@ so the candelabra shows mainly in the lower limbs; the diamond net is regular an
 little like a lattice at 8x; the root flare is a plain triangle. Shape pass (sub-agent) and
 the growth stages left.
 
+**Ash shape pass** (2026-11-30, sub-agent; the PNG and its `-mass` and `-wood` layers
+rewritten by a one off copy of the frozen seed, same size and anchor, the stamps and
+`ash.list` unchanged): each crown mass is now built of separate pinnate leaves instead of a
+solid core with fronds: a few long rachises per mass, arching out and drooping at the tip,
+with paired leaflets every 2 px (the upper ones a step lit, the lower ones a step down), drawn
+back to front over a small dark core, each front leaf casting a one pixel shade on the
+leaves behind it; so the mass is a bunch of leaflet combs with sky and dark depth between
+them. The `ash.list` stamps now add only their dark notches (the leaflets carry the lit
+steps). Rims: the outline is `L0` only on the shaded lower right, `L1` on the lit upper left,
+and a lone leaflet tip keeps a mid green, so the fringe is leaflets, not dark spikes (`lint`
+counts 46 edge pixels that are not outline, on purpose). The masses sit about 4 px above
+the limb tips, so the upturned candelabra ends of all four side limbs show below them; the
+zones went up half a step after the first try came out darker than the beech. Bark: the
+cosine net is gone; three walkers climb the lower bole, running diagonally a few rows and
+turning at random, so the fissures cross at uneven heights, break off and fade upward, with
+a faint lit lip right of each. Root flare: the bole swells only in its last 5 px (concave),
+and three humped roots of uneven length (a long left buttress, a shorter right one, a small
+lit front root) run on under the ground line, the low rows filled solid so it reads as one
+foot. Review: `build/review/v10-shape-ash-before-after-8x.png`, `v10-shape-ash-lineup-4x.png`.
+In the lineup it is the airiest crown, the only one with leaflet texture and a visible
+candelabra. Left: the crown reads as leafy scatter more than distinct fronds at 8x (the
+leaves overlap too much to show single combs); the two low limbs are long bare arcs and look
+a little wiry at 4x; the foot is now a rounded mound, a little bell shaped; the green is
+still not greyer (no ramp added); the masses' bottom edges are flat in places where the
+droop is clipped by the next mass.
+
 **The growable birch, grown stage** ("Next" item 3, structure pass, built 2026-11-30):
 `objects/birch.png` (36 by 80, anchor bottom centre of the trunk base (18, 79), a one tile
 base, inside note 99's 48 by 80), seeded once by `objects/legacy/birch-seed.py` by the
