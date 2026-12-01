@@ -459,6 +459,19 @@ silhouette, sky gaps, limbs, bark and root flare unchanged. Review:
 (before above, after below). Left: the crown reads a little darker and less lit than
 before; at 8x the top left mass still shows a few diagonal crossings where fronds overlap;
 the root flare is still the separate later pass.
+Roots fix (2026-11-30, sub-agent): the foot read as a plain symmetric bell, a lamp base.
+It is now drawn by hand over the generated bole (rows 72 to 79): the bole swells a px over
+its last four rows (concave, not a cone), then three roots of uneven size break out: a long
+low left buttress with a flat lit top whose round tip noses into the ground 10 px left of
+the anchor, a small lit front root and a short steep right root reaching 7 px right. A
+shaded hollow runs between each pair and opens into a ground notch at the foot (two rows
+deep on the left, one on the right); each root is lit upper left and shaded lower right,
+the outline matches the trunk's and a fissure runs down into the left hollow. The foot is
+18 px wide (was 16 px of bell) and the anchor and one tile base are unchanged; crown,
+limbs and upper trunk unchanged. Review: `build/review/v10-shape-ash-roots-before-after-8x.png`,
+`v10-shape-ash-roots-lineup-4x.png` (before above, after below). Left: the right root and
+its hollow are small and read mostly at 8x; the foot is hand drawn, so a later change to
+the trunk's width or fissures needs the grid redrawn to match.
 Review: `build/review/v10-shape-ash-limbs-before-after-8x.png`,
 `v10-shape-ash-limbs-lineup-4x.png` (before above, after below). Left: the two tufts are
 small and a little flat bottomed at 4x, and the low limbs now run near parallel to the
