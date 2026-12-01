@@ -60,6 +60,9 @@ const bigMap = (): FarmMap => {
 /** A game with a bee house at (10, 10) and a flower crop in the ground at (x, y). */
 function withBees(flowers: [string, number, number][] = []) {
   const g = newGame();
+  // This map is not the farm's: drop the farm's day 1 weeds and twigs.
+  g.weeds.clear();
+  g.twigs.load([]);
   const map = bigMap();
   g.inventory.add("bee-house");
   expect(placeMachine(g, map, 10, 10, "bee-house").ok).toBe(true);

@@ -41,6 +41,7 @@ describe("seasonal debris", () => {
     const map = soilMap();
     const g = newGame();
     g.rocks.load([]);
+    g.twigs.load([]);
     sleepTo(g, 28, map);
     expect(g.rocks.count).toBe(0);
     expect(g.twigs.count).toBe(0);

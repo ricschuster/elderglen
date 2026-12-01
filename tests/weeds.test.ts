@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { clearWeed, plant, plantTree, till } from "../src/core/actions";
 import { DAYS_PER_SEASON } from "../src/core/calendar";
 import { seedId } from "../src/core/items";
+import { maps } from "../src/content/maps";
 import { FarmMap, type TiledMapJson } from "../src/core/map";
 import { deserialize, newGame, serialize } from "../src/core/save";
 import { sleep } from "../src/core/sleep";
@@ -49,6 +50,7 @@ describe("weeds", () => {
   it("scatter 20 on day 1 of a new season, and not on other days", () => {
     const map = soilMap();
     const g = newGame();
+    g.weeds.clear();
     sleepTo(g, 2, map);
     expect(g.weeds.count).toBe(0);
     // Day 1 of summer comes after one season of nights.
@@ -76,6 +78,7 @@ describe("weeds", () => {
   it("do not spread or appear on an ordinary day when the roll is high", () => {
     const map = soilMap();
     const g = newGame();
+    g.weeds.clear();
     g.weeds.add(3, 3);
     sleep(g, noSpots, () => 0.99, map);
     expect(g.weeds.count).toBe(1);
@@ -119,6 +122,7 @@ describe("weeds", () => {
   it("never grow onto a planted crop", () => {
     const map = soilMap();
     const g = newGame();
+    g.weeds.clear();
     g.inventory.add(seedId("parsnip"), 1);
     till(g, 2, 0);
     plant(g, 2, 0, seedId("parsnip"));
@@ -209,5 +213,82 @@ describe("saving weeds", () => {
     const old = JSON.parse(serialize(g));
     delete old.weeds;
     expect(deserialize(JSON.stringify(old))?.weeds.count).toBe(0);
+  });
+});
+
+describe("the farm's day 1 weeds and twigs (note 119, decision 7)", () => {
+  const farmMap = maps.get("farm");
+
+  it("a new Standard farm starts with its marker weeds and twigs", () => {
+    const g = newGame();
+    expect(farmMap.litter.weeds.length).toBeGreaterThan(0);
+    expect(g.weeds.count).toBe(farmMap.litter.weeds.length);
+    expect(g.twigs.count).toBe(farmMap.litter.twigs.length);
+    for (const s of farmMap.litter.weeds)
+      expect(g.weeds.at(s.x, s.y)).toBe(true);
+    for (const s of farmMap.litter.twigs)
+      expect(g.twigs.at(s.x, s.y)).toBe(true);
+    expect([...g.weeds.each()].every((w) => w.native === true)).toBe(true);
+  });
+
+  it("keep clear of the pond stage spot, and of every tree and rock", () => {
+    const g = newGame();
+    for (const s of [...farmMap.litter.weeds, ...farmMap.litter.twigs]) {
+      const onPond = s.x >= 50 && s.x <= 54 && s.y >= 18 && s.y <= 23;
+      expect(onPond, `${s.x},${s.y}`).toBe(false);
+      expect(g.trees.at(s.x, s.y), `${s.x},${s.y}`).toBeUndefined();
+      expect(g.rocks.at(s.x, s.y), `${s.x},${s.y}`).toBeUndefined();
+    }
+  });
+
+  it("never spread, while a weed that came later does", () => {
+    const w = new Weeds();
+    w.add(1, 0, true);
+    w.add(5, 0);
+    // The roll always spreads; every tile is free.
+    w.endDay(
+      "spring",
+      5,
+      "rainy",
+      () => 0,
+      () => true,
+      () => [],
+    );
+    expect(w.count).toBe(3);
+    const spread = [...w.each()].filter((x) => x.x !== 1 && x.x !== 5);
+    expect(spread).toHaveLength(1);
+    expect(spread[0]!.native).toBeUndefined();
+    expect(Math.abs(spread[0]!.x - 5) + Math.abs(spread[0]!.y)).toBe(1);
+  });
+
+  it("stay put night after night on a new farm, with no new weeds", () => {
+    const g = newGame();
+    const before = g.weeds.count;
+    // Rolls of 0 would spread every weed that can spread.
+    for (let n = 0; n < 5; n++) sleep(g, noSpots, () => 0, farmMap);
+    expect(g.weeds.count).toBe(before);
+  });
+
+  it("keep their mark through a save, and an old save gains none", () => {
+    const g = newGame();
+    g.weeds.add(0, 0);
+    const back = deserialize(serialize(g))!;
+    expect(back.weeds.count).toBe(g.weeds.count);
+    expect([...back.weeds.each()].filter((w) => !w.native)).toEqual([
+      { x: 0, y: 0 },
+    ]);
+    // A save from before weeds and twigs had fields keeps none.
+    const old = JSON.parse(serialize(g));
+    delete old.weeds;
+    delete old.twigs;
+    const loaded = deserialize(JSON.stringify(old))!;
+    expect(loaded.weeds.count).toBe(0);
+    expect(loaded.twigs.count).toBe(0);
+    // A save with empty lists stays empty.
+    old.weeds = [];
+    old.twigs = [];
+    const empty = deserialize(JSON.stringify(old))!;
+    expect(empty.weeds.count).toBe(0);
+    expect(empty.twigs.count).toBe(0);
   });
 });
