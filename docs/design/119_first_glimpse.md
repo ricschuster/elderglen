@@ -101,3 +101,14 @@ One task at a time, each by one sub-agent, checked before the next starts.
   touches; each frame looks up only the feet's tile and sets alpha 0.4 on the trees the
   feet are inside, 1 on the rest (instant, local player only). The tapper and ready mark
   rise 6 px up the trunk of a big tree. Collision and depth unchanged.
+- **Step 4, edge woods.** On a farm map in spring, when the sheets gave the tree and grass
+  keys, `terrainPass` no longer stamps tile id 6. It paints a woodland floor (a grass
+  `full` piece per cell, multiplied by a dark green) and adds tree sprites from
+  `pickWoodTrees` (`src/core/edgewoods.ts`): wood cells beside open ground first, each kept
+  unless a kept tree is under 2 cells away, then inner cells kept outside a 2 by 3
+  ellipse, both in an order shuffled by the cell's hash, so it is the same on every run and
+  in every season. Kinds weigh oak 4, birch 3, pine 2, yew 1; half are mirrored; trunks
+  move up to 4 px across and up inside their cell. The farm gets 83 trees on its 379 cells.
+  Each sorts by the line 4 px above its foot, and fades like a grown tree (a second
+  `CanopyFade` in `FarmScene`, filled when the map is drawn, not on each redraw).
+  Collision unchanged. Other maps, other seasons and "Glimpse art off" keep the old tiles.

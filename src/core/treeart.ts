@@ -25,7 +25,11 @@ export const treeArtOf = (kind: TreeKind | undefined): TreeArt =>
 export const grownTreeKey = (
   kind: TreeKind | undefined,
   season: Season,
-): string => `tree-${treeArtOf(kind)}-grown-${season}`;
+): string => grownArtKey(treeArtOf(kind), season);
+
+/** The sheet key of a grown drawn tree in this season (the edge woods pick by drawing, not kind). */
+export const grownArtKey = (art: TreeArt, season: Season): string =>
+  `tree-${art}-grown-${season}`;
 
 /**
  * A big tree's canopy area in world pixels: the sprite's box above the trunk base

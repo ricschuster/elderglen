@@ -111,6 +111,7 @@ import { START, baseMapId, safeSpawn } from "../core/maps";
 import { HAT_KEY } from "./art-people";
 import { DEPTH, sortDepth } from "./depth";
 import { CanopyFade } from "./canopy";
+import { WOOD_CANOPY_DATA } from "./art-terrain";
 import {
   WalkState,
   syncVillagers as syncVillagerSprites,
@@ -421,6 +422,8 @@ export class FarmScene extends Phaser.Scene {
   sprites: Phaser.GameObjects.Image[] = [];
   /** The big tree sprites among `sprites` that fade with the player behind them (note 119). */
   canopies = new CanopyFade();
+  /** The edge wood trees the map art drew, which fade the same way; kept until the map is redrawn (note 119 step 4). */
+  woodCanopies = new CanopyFade();
   ground!: Phaser.GameObjects.Graphics;
   /** The light layer: glow rings of placed lights and the worn ring (note 89). */
   private glow!: Phaser.GameObjects.Graphics;
@@ -663,6 +666,13 @@ export class FarmScene extends Phaser.Scene {
     this.ground = this.add.graphics().setDepth(DEPTH.decal);
     this.sprites = [];
     this.canopies.clear();
+    this.woodCanopies.clear();
+    for (const drawn of painted)
+      for (const o of drawn.objects) {
+        const anchorY = o.data?.get(WOOD_CANOPY_DATA) as number | undefined;
+        if (anchorY !== undefined && o instanceof Phaser.GameObjects.Image)
+          this.woodCanopies.add(o, anchorY, ts);
+      }
     this.wash = this.add.graphics().setDepth(DEPTH.decal + 1);
     world.push(this.ground, this.wash);
     // A floor made in dangerous mode takes a red tint over the ground (placeholder).
@@ -1198,6 +1208,7 @@ export class FarmScene extends Phaser.Scene {
       .setDepth(depth);
     this.hat.setDepth(depth);
     this.canopies.update(this.pos.x, this.pos.y, ts);
+    this.woodCanopies.update(this.pos.x, this.pos.y, ts);
     this.drawHat();
     this.syncNet();
     // Until intents exist a guest can only walk and look (note 53).
