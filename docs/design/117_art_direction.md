@@ -397,7 +397,21 @@ each leaves the trunk almost flat with a thick base (radius 2.3 and 2.1, taperin
 0.6, so the base swells into the bole), bends up at an elbow about 12 px out and climbs in
 a straight upturned run that ends inside the low mass above it, so the candelabra reads as
 an elbow, not a hoop, and no limb hangs bare in the air. A short side shoot off each elbow
-carries a small leaf tuft (two small masses added); crown, bark and root flare unchanged.
+carries a small leaf tuft (two small masses added); crown, bark and root flare unchanged. Crown fix (2026-11-30, sub-agent): in the lineup the crown read thin and underfed
+beside the oak and beech, so the masses grew (the top and side masses about a tenth, the low
+ones and the low tufts by a third), each mass has a slightly larger dark core and three
+longer hanging leaves on its underside (so mass bottoms droop in a ragged fringe instead of
+ending flat), and two small new masses sit over the middles of the two upper side limbs, so
+the lower crown where four limbs meet the bole is calmer (the limbs' bases and the low
+elbows still show). The leaf drawing method, bark, limbs and root flare are unchanged. A
+first try with larger masses closed into a dome; the fix round pulled them apart again, so
+sky shows between the top, the sides and the centre and the limbs show in those gaps.
+Review: `build/review/v10-shape-ash-crown-before-after-8x.png`,
+`v10-shape-ash-crown-lineup-4x.png` (before above, after below). It now carries about the
+beech's weight and still reads open. Left: the side masses now touch the canvas edges, so
+the crown has straight vertical sides for about 25 rows (a wider canvas or masses pulled in
+a pixel or two); the lower side masses are dark and busy at 8x; frond legibility and the
+root flare are still the separate later passes.
 Review: `build/review/v10-shape-ash-limbs-before-after-8x.png`,
 `v10-shape-ash-limbs-lineup-4x.png` (before above, after below). Left: the two tufts are
 small and a little flat bottomed at 4x, and the low limbs now run near parallel to the
