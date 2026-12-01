@@ -108,6 +108,8 @@ fallen leaves, the hedge's autumn haws.
   `pass` region. The rules side (tapper goods, seeds, names) needs its own design note
   before it is built; the art draws the new set. Separately, maps get one or two **landmark
   oaks** as scenery: not plantable, about 5 tiles wide, very old (P7).
+  **Superseded for the rules by note 118 (2026-11-30):** ring 1's trees are oak, birch,
+  Scots pine and yew; beech and ash are kept for ring 2.
 - **The arch:** a broken gateway about 2 by 3 tiles that the player walks under, one side
   taller where it broke off, ivy and grass at its foot.
 - **Thatch through the seasons:** one straw colour all year; the season variants change the

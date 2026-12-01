@@ -18,6 +18,8 @@ variants. **Version 10 rounds built 2026-11-30** (handoff 2026-11-30c): cottage,
 hedgerow, landmark oak, arch, grass, four growable trees, with shape passes on all but the
 birch and the arch. **Next:** the owner looks at the v10 targets, then the birch and arch
 shape passes, the ash green call, growth stages, then the note 115 build order.
+**Tree set settled 2026-11-30** (note 118): ring 1 is oak, birch, Scots pine, yew; beech and
+ash wait for ring 2. Art left: Scots pine and yew.
 
 ## NOW: finish M3b (agreed 2026-11-12)
 
