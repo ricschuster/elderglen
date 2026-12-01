@@ -539,6 +539,77 @@ streaks inside the crown are regular (every other column); the foot is so slim t
 fissures read mainly as a dark base with a few cracks; the upper limb gaps are small and
 the left limb shows only faintly at lineup size.
 
+**The Scots pine, grown stage** (note 118, structure pass, built 2026-12-01):
+`objects/pine.png` (48 by 80, anchor bottom centre of the trunk base (24, 79), a one tile
+base), seeded once by `objects/legacy/pine-seed.py` by the birch's method (wood layer
+`pine-wood.png`, mass map `pine-mass.png`, crown from `stamps/pine.list` with needle brush
+stamps `pine-a`, `pine-b`, `pine-c` read as relative steps). New ramp `needle` (letter `e`,
+entries 191 to 197, with a `home` variant): conifer foliage, a cool blue green apart from the
+broadleaf `leaf`, shared with the yew. The bole's foot is grey brown plated `bark` that breaks
+up over twelve rows into the thin orange red of `roof` (the fox red stem and limbs), with two
+dead stubs; the crown is only the top half, flat uneven pads in three tiers at the ends of
+near level limbs, each a lit top over a dark flat underside, the upper pads casting shade on
+the lower, sky between the tiers, the top flattened and pushed right (windswept). Two fix
+rounds: the first try's pads were thin lenses with a comb of bristles (a bonsai) and its limbs
+all outline; the pads became lobed cushions with rare tufts and the limbs thicker; then the
+plated foot changed to orange in one hard line and the bole was 3 px inside its outline, so the
+blend widened and the bole thickened. Weak spots: at lineup size it is a little slight beside
+the oak and birch (thin bole, small pads); the pads are soft cushions with an even speckle;
+the thin limbs are mostly outline; the bark change still reads as a band. Shape pass
+(sub-agent) and the growth stages left.
+
+**Scots pine shape pass** (2026-12-01, sub-agent; the PNG and its `-mass` and `-wood` layers
+rewritten by a one off copy of the frozen seed, same size and anchor, the stamps and
+`pine.list` unchanged but no longer used by the copy): the bole is sturdier (about 9 px, a wider
+root flare); the crown is six pads and one behind the leader, each about 10 px tall and of
+varied size, the top plate streaming right from x 12 to 45, left and right pads at different
+heights so sky shows between the tiers. Each pad is built of tufts: a flat top cut by notches
+into 2 to 5 px tufts lit on `e5` and `e6`, a cleft on each tuft's shaded side, a flat dark
+underside (two rows of `e1` and `e2` over the outline), and outer ends that taper and break off
+into a separate brush tuft on a twig; the even speckle is gone. Limbs are kinked polylines
+about 4 px wide, so the orange red shows, and the leader shows between the top plate and the
+middle right pad. Bark: grey plates 3 px wide and 4 to 7 px tall with wandering fissures and lit
+lips turn orange one by one at random heights, rising about 8 px higher on the shaded right;
+two dead stubs kept. `lint`: no edge pixel off the outline. Review:
+`build/review/v10-shape-pine-before-after-8x.png`, `v10-shape-pine-lineup-4x.png`. Left: the
+crown is lighter than the oak's at 4x; the gaps between the tiers are thin on the left, where
+the top left back pad nearly bridges to the middle tier; the 2 px tufts on the top edges are a
+little regular (crenellations, little ears); `e4` is only 4 percent, so the light tops step
+abruptly to the mid; the far left of the bark change still reads a little as a line.
+
+**The yew, grown stage** (note 118, structure pass, built 2026-12-01): `objects/yew.png`
+(48 by 64, anchor bottom centre of the trunk base (24, 63), a one tile base, the squattest of
+the set), seeded once by `objects/legacy/yew-seed.py` (wood layer `yew-wood.png`, mass map
+`yew-mass.png`, crown from `stamps/yew.list` with flat spray stamps `yew-a`, `yew-b`, `yew-c`
+read as relative steps). A short thick fluted bole of fused stems in dark `bark` with wine red
+flakes (`roof` 1 and 2); a broad dense dome of lobes, the darkest crown of the set (`needle`
+1 to 3, lit spray tips on 4), a skirt that sweeps down low at the sides and a narrow dark arch
+over the bole; seven single red arils (`cloth` 4) on the lit side. Material group
+`bark,roof,needle,cloth`. Two fix rounds: the first try read as a teal oak (too light, a long
+bare trunk, the arils as dashes); the crown went a step darker, the skirt down to y 52, the
+arch narrower and the arils single pixels; then the skirt hung loose under a sky line, and
+joining lobes went in. Weak spots: the crown is an even speckle with no spray structure; the
+silhouette is a near regular rounded box; two small sky notches where the skirt meets the
+crown; the arils are always on (a season question for later). Shape pass (sub-agent) and the
+growth stages left.
+
+**Yew shape pass** (2026-12-01, sub-agent; the PNG and its `-mass` and `-wood` layers
+rewritten by a one off copy of the frozen seed, same size and anchor, the stamps and
+`yew.list` unchanged): the stamp speckle became flat drooping sprays in staggered rows, a
+shingled rhythm down the dome, each spray a lit top edge (`e4`, a little `e5` upper left, `e3`
+on the shaded right) over a dark underside, each lower row in front, deep `e1` and `e0` pockets
+between them. The silhouette is a lopsided dome, higher on the left with a lower flatter right
+shoulder, the sides stepping in between spray ends, a ragged hem of hanging tips, the skirt to
+about y 52 to 55; the sky notches are filled. Bole about 12 px wide: four rounded flutes, two
+deep seams between the fused stems, a buttress larger on the left, the red flakes four vertical
+peeled strips, deep shade under the arch. Seven single arils. `lint`: no edge pixel off the
+outline. Review: `build/review/v10-shape-yew-before-after-8x.png`, `v10-shape-yew-lineup-4x.png`.
+In the lineup it is clearly the darkest and densest tree, apart from the oak and the pine. Left:
+it lost the structure pass's broad low dome: the crown is about 44 wide by 53 tall and reads a
+little like a haystack; the right hem trails down as a dark `e0` drip; the scale rhythm is even
+and the sprays alike in size; the arch's inner edges are plain diagonals; the flutes are fairly
+straight stripes; `yew-mass.png` now holds the finished shading, not coarse zones.
+
 **The gateway arch** ("Next" item 3, structure pass, built 2026-11-30): `objects/arch.png`
 (40 by 48, anchor bottom centre (20, 47)) and `objects/arch-block.png` (12 by 8, anchor
 (6, 7), the fallen voussoir, flat), seeded once by `objects/legacy/arch-seed.py`, on the
@@ -623,7 +694,9 @@ pixels (tufts and lichen on the rim) are off step 0 on purpose.
    birch's (structure pass, white bark on `limewash`): all four grown stages are built. Shape
    passes built for the landmark oak, the growable oak, the beech and the ash (the ash with
    six follow up fixes: limbs, crown fullness, silhouette, fronds, rim, roots) and the
-   birch (hanging sprays, two white stems). Left: the arch's shape pass, the growth stages
+   birch (hanging sprays, two white stems). Ring 1's tree set (note 118) adds the Scots pine
+   and the yew (structure and shape passes built 2026-12-01, the `needle` ramp). Left: the
+   arch's shape pass, the growth stages
    (seed, sprout, sapling, bush), and a greyer ash green (needs a ramp or a `home` variant shift, an owner call).
 4. **The grass:** a shape pass on the swatch for clumps and sparse wildflower clumps in the
    `home` light. Built in version 10 (tufts, the `bloom` ramp, flower clumps by the rules'
