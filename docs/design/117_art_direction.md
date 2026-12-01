@@ -108,6 +108,8 @@ fallen leaves, the hedge's autumn haws.
   `pass` region. The rules side (tapper goods, seeds, names) needs its own design note
   before it is built; the art draws the new set. Separately, maps get one or two **landmark
   oaks** as scenery: not plantable, about 5 tiles wide, very old (P7).
+  **Superseded for the rules by note 118 (2026-11-30):** ring 1's trees are oak, birch,
+  Scots pine and yew; beech and ash are kept for ring 2.
 - **The arch:** a broken gateway about 2 by 3 tiles that the player walks under, one side
   taller where it broke off, ivy and grass at its foot.
 - **Thatch through the seasons:** one straw colour all year; the season variants change the
@@ -508,6 +510,35 @@ and its white is a small share of the sprite; the dark foot patches are blotches
 fissured bark; the second stem merges with the main one under the crown; the twig limbs
 hardly show. Shape pass (sub-agent) and the growth stages left.
 
+**Birch shape pass** (2026-11-30, sub-agent; the PNG and its `-mass` and `-wood` layers
+rewritten by a one off copy of the frozen seed, same size and anchor, the stamps and
+`birch.list` unchanged): the crown is no longer one oval with a fringe but ten hanging
+sprays at the limb ends, each a small lit cap that widens into a curtain and breaks into
+fine strands at its ragged lower edge, every other column, falling near straight down. They
+are drawn bottom up, so the upper sprays hang over the lower ones and cast a one pixel shade
+on them (a cascade layered down, the weeping now from the top); the low sprays are the
+widest, so the outline steps out as it falls, and the top is uneven (the right upper spray
+sits higher than the left). A strand lightens toward its tip (`L1` at the root, `L2`, `L3` at
+the tip, the grass being near `L4`), with a lone side leaf now and then, so the skirt is fine
+falling tips, not dark loops; small sky holes inside the crown became dark pockets. Trunk:
+the crown's lower middle is open, so the main stem reads white from the foot up to about
+y 23 (the skirt's tips end at y 51, 28 px clear at the sides) and white is 29
+percent of the sprite (15 before); the second stem is wider, leans further out and stands
+apart from the main one by a sky gap from the foot up into the crown, with its top showing
+white in a small gap on the right; a second gap on the left shows a grey white limb, and the
+two low limbs show under the sprays (limbs now `w3` and `w4`, not dark twigs). Lenticels are
+sparser on the slim upper stem and always leave a white pixel in the row. Foot: vertical
+fissures rise from the ground line, wander a pixel, break up and fade (`w0`, `w1`, then `w2`)
+into the white, the lowest rows dark. `lint` counts 84 edge pixels that are not outline, on
+purpose: 79 strand tips and side leaves, 5 lit limb tops. Review:
+`build/review/v10-shape-birch-before-after-8x.png`, `v10-shape-birch-lineup-4x.png`. In the
+lineup it reads as a birch: two white stems, the lightest crown, weeping tips all round.
+Left: the crown is smaller and sparser than before and looks a little underfed beside the
+ash; the big lit caps on the left read as soft puffs more than leaf sprays; the curtain
+streaks inside the crown are regular (every other column); the foot is so slim that the
+fissures read mainly as a dark base with a few cracks; the upper limb gaps are small and
+the left limb shows only faintly at lineup size.
+
 **The gateway arch** ("Next" item 3, structure pass, built 2026-11-30): `objects/arch.png`
 (40 by 48, anchor bottom centre (20, 47)) and `objects/arch-block.png` (12 by 8, anchor
 (6, 7), the fallen voussoir, flat), seeded once by `objects/legacy/arch-seed.py`, on the
@@ -591,9 +622,9 @@ pixels (tufts and lichen on the rim) are off step 0 on purpose.
    (structure pass, on `stone`; a labelled tree lineup, `target-v10-trees-4x.png`) and the
    birch's (structure pass, white bark on `limewash`): all four grown stages are built. Shape
    passes built for the landmark oak, the growable oak, the beech and the ash (the ash with
-   six follow up fixes: limbs, crown fullness, silhouette, fronds, rim, roots). Left: the
-   birch's and the arch's shape passes, the growth stages (seed, sprout, sapling, bush), and a
-   greyer ash green (needs a ramp or a `home` variant shift, an owner call).
+   six follow up fixes: limbs, crown fullness, silhouette, fronds, rim, roots) and the
+   birch (hanging sprays, two white stems). Left: the arch's shape pass, the growth stages
+   (seed, sprout, sapling, bush), and a greyer ash green (needs a ramp or a `home` variant shift, an owner call).
 4. **The grass:** a shape pass on the swatch for clumps and sparse wildflower clumps in the
    `home` light. Built in version 10 (tufts, the `bloom` ramp, flower clumps by the rules'
    `decor` hash); left: the edge pieces' tips, flowers under cast shadows, a second swatch
