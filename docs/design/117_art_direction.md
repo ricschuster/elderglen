@@ -391,7 +391,17 @@ candelabra. Left: the crown reads as leafy scatter more than distinct fronds at 
 leaves overlap too much to show single combs); the two low limbs are long bare arcs and look
 a little wiry at 4x; the foot is now a rounded mound, a little bell shaped; the green is
 still not greyer (no ramp added); the masses' bottom edges are flat in places where the
-droop is clipped by the next mass.
+droop is clipped by the next mass. Limbs fix (2026-11-30, sub-agent): the two low limbs are no longer
+single quadratic arcs but kinked polylines (one Chaikin pass, so the elbows stay stiff):
+each leaves the trunk almost flat with a thick base (radius 2.3 and 2.1, tapering fast to
+0.6, so the base swells into the bole), bends up at an elbow about 12 px out and climbs in
+a straight upturned run that ends inside the low mass above it, so the candelabra reads as
+an elbow, not a hoop, and no limb hangs bare in the air. A short side shoot off each elbow
+carries a small leaf tuft (two small masses added); crown, bark and root flare unchanged.
+Review: `build/review/v10-shape-ash-limbs-before-after-8x.png`,
+`v10-shape-ash-limbs-lineup-4x.png` (before above, after below). Left: the two tufts are
+small and a little flat bottomed at 4x, and the low limbs now run near parallel to the
+upper side limbs, so the lower crown reads a little busy where four limbs meet the bole.
 
 **The growable birch, grown stage** ("Next" item 3, structure pass, built 2026-11-30):
 `objects/birch.png` (36 by 80, anchor bottom centre of the trunk base (18, 79), a one tile
