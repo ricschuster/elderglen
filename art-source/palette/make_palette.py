@@ -159,6 +159,14 @@ RAMPS = [
     # green cast of beech bark), the light a pale warm grey.
     ("silver", "v", [222, 212, 196, 96, 70, 52], [30, 22, 14, 10, 9, 8],
      [26, 40, 56, 71, 85, 94]),
+    # NEEDLE (Scots pine and yew, style target v10, note 118): conifer foliage, a cool blue
+    # green apart from LEAF's broadleaf greens. The yew sits on the dark steps (e0 to e3,
+    # near black green, lit tips on e4), the Scots pine on the mids and lights (its glaucous
+    # blue green crown, lit pad tops on e5 and e6). Rule 1: the hue bends from a deep teal
+    # shade to a pale sage light; saturation falls in the light (the bloom on pine needles).
+    # A land ramp, letter e (evergreen).
+    ("needle", "e", [192, 184, 176, 166, 156, 146, 132], [78, 72, 64, 56, 48, 40, 32],
+     [14, 23, 34, 46, 58, 70, 82]),
 ]
 
 # Palette variants (note 117, regional palettes): the same entries at the same indices, with
@@ -213,6 +221,10 @@ VARIANTS = {
         # home stone (P4: cool shade, not grey mud), its top a step under the ground's (P5).
         "silver": ([222, 214, 198, 100, 72, 54], [26, 18, 12, 9, 8, 8],
                    [18, 30, 44, 58, 70, 80]),
+        # The conifers (v10, note 118): needle greens muted as the home leaf (P1), the shade
+        # a cool dark teal (P4), the lit pad tops a dusty sage a step under the ground's top.
+        "needle": ([196, 186, 176, 164, 152, 140, 124], [50, 46, 42, 38, 34, 30, 26],
+                   [12, 19, 28, 38, 49, 60, 70]),
     },
 }
 

@@ -44,3 +44,7 @@ stone,leaf,meadow
 # The growable beech (style target v10): silver bark with its crown (leaf) over the limbs and
 # a little moss at the foot.
 silver,leaf
+# The conifers (style target v10, note 118): the Scots pine's grey brown plated foot (bark)
+# turning orange red up the stem (roof) under its needle crown; the yew's dark fluted bark
+# (bark) with red flakes (roof) under its needle crown, red arils (cloth).
+bark,roof,needle,cloth
