@@ -108,7 +108,8 @@ describe("the guest's cabin, over real sockets", () => {
     const bo = await join("Bo");
     expect(ann.c.start).toEqual({ map: "house@p2", x: 40, y: 31 });
     expect(bo.c.start).toEqual({ map: "house@p3", x: 40, y: 31 });
-    // The cabin book rode in with the farm.
+    // The cabin book rode in with the farm; Bo's cabin reaches Ann by broadcast, so wait for it.
+    await until(() => (ann.copy.cabins?.cabins.length ?? 0) >= 2);
     expect(ann.copy.cabins?.cabins.map((c) => c.ownerKey)).toEqual([
       "p2",
       "p3",
