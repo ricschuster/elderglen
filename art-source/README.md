@@ -41,6 +41,7 @@ the core ones in the table above (`bloom` appended last, core, no variant). Land
 | `thatch` | `t` | 167 to 174 | the cottage's straw roof: `t0` outline, `t2` course shade, `t4` and `t5` the body, `t6` and `t7` the ridge and eave lip |
 | `limewash` | `w` | 175 to 181 | the cottage's cob walls: `w0` outline, `w1` and `w2` the eave shadow and reveals (cool lilac grey), `w5` the cream body; also the birch's white bark (`w4` and `w5`, lenticels `w0` and `w1`) |
 | `silver` | `v` | 185 to 190 | the beech's smooth silver grey bark (growable beech, v10): `v0` outline, `v1` and `v2` the cool blue grey shade, `v3` the faintly olive mid, `v4` the lit side |
+| `needle` | `e` | 191 to 197 | conifer foliage (Scots pine and yew, v10, note 118): a cool blue green apart from `leaf`; the yew on `e1` to `e3` (lit tips `e4`), the pine on `e2` to `e6` (lit pad tops `e5`, `e6`) |
 
 The palette is **append only**: indices are the contract between the PNGs, Aseprite and px.
 `make_palette.py` checks every existing entry against `palette/elderglen.lock` (index,
@@ -182,6 +183,32 @@ skirt, three sky gaps beside the limbs, dark pockets inside; zones half a step o
 ash's), then the crown from `stamps/birch.list` with small leaf dab stamps `birch-a`,
 `birch-b`, `birch-c` read as relative steps. Not in the scene; it stands between the ash and
 the landmark oak in `style-target/target-v10-trees-4x.png`.
+Version 10's Scots pine round (note 118, ring 1's tree set) adds `pine` (48 by 80, anchor
+bottom centre of the trunk base (24, 79), a one tile base), the grown stage of the home
+valley's Scots pine (pine tar; it takes the game's pine's place), structure pass only, on
+`bark` (the grey brown plated foot), `roof` (the thin orange red bark of the upper stem and
+limbs) and the new `needle` ramp (material group `bark,roof,needle,cloth`). Seeded once by
+`objects/legacy/pine-seed.py` (refuses to write over the PNG without `--force`; `--out`
+writes a trial with its layers beside it), by the birch's method: the wood layer `pine-wood`
+(a long bole with a kink under the crown, the plated foot breaking up into orange red over a
+twelve row blend, two dead stubs, near level limbs that dip and turn up under each pad), the
+mass map `pine-mass` (flat uneven pads in three tiers, each two or three lobes with a lit top
+and a dark flat underside, painted bottom up so each upper pad casts a shade on the one below,
+the flat top pushed right, windswept; sky between the tiers), then the crown from
+`stamps/pine.list` with the needle brush stamps `pine-a`, `pine-b`, `pine-c` read as relative
+steps.
+Version 10's yew round (note 118) adds `yew` (48 by 64, anchor bottom centre of the trunk
+base (24, 63), a one tile base), the grown stage of the yew (mahogany's place and rules),
+structure pass only, on `bark` (fluted dark brown), `roof` (wine red flakes where the outer
+bark peeled), `needle` (the darkest crown of the set) and `cloth` (a few single red arils, the
+life accent). Seeded once by `objects/legacy/yew-seed.py` (same `--force` and `--out`), by
+the same method: the wood layer `yew-wood` (a short thick bole of fused stems, flutes at the
+foot, vertical ridges and grooves that wander with height, three stems leaning out into the
+crown), the mass map `yew-mass` (a broad dense dome of overlapping lobes painted back to
+front with a dark rim under each, a skirt that sweeps down low at the sides, a narrow dark arch
+over the bole), then the crown from `stamps/yew.list` with the flat spray stamps `yew-a`,
+`yew-b`, `yew-c` read as relative steps. Both stand in `style-target/target-v10-trees-4x.png`,
+which now lines up ring 1's four trees, then the ring 2 beech and ash and the landmark oak.
 Version 10's arch round (note 117, "Next" item 3) adds `arch` (40 by 48, anchor bottom
 centre (20, 47)), a broken gateway older than the village, and `arch-block` (12 by 8, anchor
 bottom centre (6, 7), the fallen voussoir, a flat prop), structure pass only, on `stone`,

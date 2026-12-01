@@ -40,9 +40,10 @@ replaces the rules side of note 117's "Trees" answer, which drew oak, beech, ash
 
 ## Art left for ring 1
 
-- **Scots pine** and **yew**, grown stages: a structure pass and a shape pass each
-  (note 117's method), then the growth stages for all four (seed, sprout, sapling, bush).
-- The birch's and oak's grown stages are built (note 117).
+- The grown stages of all four are built (note 117): oak, birch, and since 2026-12-01 the
+  Scots pine (`objects/pine.png`) and the yew (`objects/yew.png`), each with a structure and
+  a shape pass, on the new `needle` ramp.
+- Left: the growth stages for all four (seed, sprout, sapling, bush).
 
 ## Build left
 

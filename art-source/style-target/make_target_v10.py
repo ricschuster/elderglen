@@ -541,10 +541,18 @@ a.resize((a.width * 8, a.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "
 gbi = load("birch")
 a = on_grass(gbi)
 a.resize((a.width * 8, a.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v10-tree-birch-8x.png"))
-# The tree lineup (4x): the old common tree, the growable oak, beech, ash and birch, and the
-# landmark oak, feet on one line on the home grass tone, each labelled under its feet.
-lineup = [("common tree (v8)", tree), ("oak", go), ("beech", gb), ("ash", ga), ("birch", gbi),
-          ("landmark oak", oak)]
+# The Scots pine and the yew (grown stages, note 118): alone at 8x (not in the scene).
+gpi = load("pine")
+a = on_grass(gpi)
+a.resize((a.width * 8, a.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v10-tree-pine-8x.png"))
+gyw = load("yew")
+a = on_grass(gyw)
+a.resize((a.width * 8, a.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v10-tree-yew-8x.png"))
+# The tree lineup (4x): the old common tree, ring 1's four working trees (oak, birch, Scots
+# pine, yew; note 118), the ring 2 beech and ash, and the landmark oak, feet on one line on
+# the home grass tone, each labelled under its feet.
+lineup = [("common tree (v8)", tree), ("oak", go), ("birch", gbi), ("Scots pine", gpi),
+          ("yew", gyw), ("beech (ring 2)", gb), ("ash (ring 2)", ga), ("landmark oak", oak)]
 gap, Z4 = 16, 4
 hh = max(s_.shape[0] for _, s_ in lineup)
 g = np.zeros((hh, sum(s_.shape[1] for _, s_ in lineup) + gap * (len(lineup) - 1)), np.uint8)
