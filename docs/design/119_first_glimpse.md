@@ -33,6 +33,13 @@ build parts of notes 116 (ground) and 118 (trees by kind).
    only in `docs/reference/stardew/screenshots/farm-day1/`, git-ignored). See "Zoned day 1
    farm" below.
 
+6. **No wild yews** (owner, 2026-12-01; as Stardew): the farm starts with oak, birch and pine
+   only. A yew grows on the farm only when the player plants a yew seed (note 36 stands). The
+   edge woods, which cannot be chopped, still show yews for looks.
+7. **A new farm starts with its weeds and twigs** (owner, 2026-12-01; as Stardew): the marker
+   weeds and twigs appear on day 1. Weeds that came with the farm do not spread; weeds that
+   grow later follow the nightly spread rule as now.
+
 ## Zoned day 1 farm
 
 What the reference shows (Stardew standard farm, year 1 day 1): the farm is laid out in zones,
