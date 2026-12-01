@@ -1,7 +1,9 @@
 // DRAFT ONLY, DO NOT RUN AGAIN (ADR 0014). A one-off rewrite of the Standard farm's
-// starting clutter (note 119, decision 5, "Zoned day 1 farm"). It was run once on
-// 2026-12-01; the committed src/content/maps/farm.json is the source from then on,
-// and a re-run would replace any hand edits to the clutter markers made since.
+// starting clutter (note 119, decision 5, "Zoned day 1 farm"). It was run on
+// 2026-12-01, and run again the same day with an irregular stone field, a jittered
+// pine stand with clearings (note 119, step 5 follow-up); the committed
+// src/content/maps/farm.json is the source from then on, and a re-run would replace
+// any hand edits to the clutter markers made since.
 //
 // It removes every `tree`, `stump`, `rock`, `twig` and `weed` marker and places new
 // ones by zone: a conifer stand, broadleaf groves near the house, a stone field,
@@ -109,23 +111,23 @@ const usable = (x, y) => {
 };
 
 // ---- zones: smooth value noise bends each ellipse's edge
-const CELL = 5;
 const lattice = new Map();
-const corner = (cx, cy) => {
-  const k = `${cx},${cy}`;
+const corner = (cx, cy, cell) => {
+  const k = `${cell}:${cx},${cy}`;
   if (!lattice.has(k)) lattice.set(k, rnd() * 2 - 1);
   return lattice.get(k);
 };
-const noise = (x, y) => {
-  const fx = x / CELL;
-  const fy = y / CELL;
+const noise = (x, y, cell = 5) => {
+  const corner_ = (cx, cy) => corner(cx, cy, cell);
+  const fx = x / cell;
+  const fy = y / cell;
   const x0 = Math.floor(fx);
   const y0 = Math.floor(fy);
   const sx = (fx - x0) ** 2 * (3 - 2 * (fx - x0));
   const sy = (fy - y0) ** 2 * (3 - 2 * (fy - y0));
-  const a = corner(x0, y0) + (corner(x0 + 1, y0) - corner(x0, y0)) * sx;
+  const a = corner_(x0, y0) + (corner_(x0 + 1, y0) - corner_(x0, y0)) * sx;
   const b =
-    corner(x0, y0 + 1) + (corner(x0 + 1, y0 + 1) - corner(x0, y0 + 1)) * sx;
+    corner_(x0, y0 + 1) + (corner_(x0 + 1, y0 + 1) - corner_(x0, y0 + 1)) * sx;
   return a + (b - a) * sy;
 };
 const blob =
@@ -135,8 +137,9 @@ const blob =
     1 + wobble * noise(x + cx * 7, y + cy * 3);
 
 // Order matters: the first zone that holds a tile owns it.
+const STONE = { cx: 64, cy: 50, rx: 10, ry: 7 };
 const ZONES = [
-  ["stone", [blob(64, 50, 10, 7)]],
+  ["stone", [blob(STONE.cx, STONE.cy, STONE.rx, STONE.ry)]],
   ["conifer", [blob(12, 40, 10, 15), blob(20, 55, 7, 5)]],
   [
     "grove",
@@ -219,20 +222,40 @@ const free = (t) => !taken.has(idx(t.x, t.y));
 
 // Grown trees: in the stand and groves on a staggered grid 2 apart (each row moves
 // over by one), with some points left out and some nudged a tile; elsewhere scattered.
+// The pine stand's rows each get their own random shift and its points are nudged
+// across and up or down as well, so no row lines up; a few small clearings stay
+// free of grown trees.
 const onGrid = (t) => t.y % 2 === 0 && (t.x + t.y / 2) % 2 === 0;
-const placeGrown = (zone, n, grid) => {
+const rowShift = new Map();
+const onJitterGrid = (t) => {
+  if (t.y % 2 !== 0) return false;
+  if (!rowShift.has(t.y)) rowShift.set(t.y, rnd() < 0.5 ? 0 : 1);
+  return (t.x + rowShift.get(t.y)) % 2 === 0;
+};
+const clearings = shuffle([...(byZone.conifer ?? [])])
+  .slice(0, 4)
+  .map((t) => ({ x: t.x, y: t.y, r: 1.5 + rnd() }));
+const inClearing = (x, y) =>
+  clearings.some((c) => (x - c.x) ** 2 + (y - c.y) ** 2 <= c.r * c.r);
+const zoneTile = (x, y, zone) =>
+  tiles.find((u) => u.x === x && u.y === y && u.zone === zone);
+const placeGrown = (zone, n, grid, jitter = false) => {
   const pool = shuffle([...(byZone[zone] ?? [])]);
   let placed = 0;
   for (const t of pool) {
     if (placed >= n) break;
-    if (grid && !onGrid(t)) continue;
+    if (grid && !(jitter ? onJitterGrid(t) : onGrid(t))) continue;
     if (skipThin(t)) continue;
     let { x, y } = t;
-    if (grid && rnd() < 0.35) {
+    if (grid && rnd() < (jitter ? 0.5 : 0.35)) {
       const nx = x + (rnd() < 0.5 ? -1 : 1);
-      const nt = tiles.find((u) => u.x === nx && u.y === y && u.zone === zone);
-      if (nt) x = nx;
+      if (zoneTile(nx, y, zone)) x = nx;
     }
+    if (jitter && rnd() < 0.4) {
+      const ny = y + (rnd() < 0.5 ? -1 : 1);
+      if (zoneTile(x, ny, zone)) y = ny;
+    }
+    if (zone === "conifer" && inClearing(x, y)) continue;
     if (!usable(x, y) || taken.has(idx(x, y)) || grownNear(x, y)) continue;
     add("tree", x, y, [prop("stage", 5), prop("kind", pickKind(KINDS[zone]))]);
     grown.add(idx(x, y));
@@ -261,7 +284,10 @@ const plain = (type) => (t) => add(type, t.x, t.y);
 const counts = {};
 const tally = (k, n) => (counts[k] = (counts[k] ?? 0) + n);
 
-tally("grown", placeGrown("conifer", 70, true));
+// The stand: the jittered grid first, then any free tile, until it has its 70.
+tally("grown", placeGrown("conifer", 70, true, true));
+tally("grown", placeGrown("conifer", 70 - counts.grown, false));
+const standGrown = counts.grown;
 tally("grown", placeGrown("grove", 52, true));
 tally("grown", placeGrown("stone", 4, false));
 tally("grown", placeGrown("meadow", 4, false));
@@ -283,11 +309,24 @@ for (const [z, n] of [
 ])
   tally("stump", placeSome(z, n, plain("stump")));
 
-// The stone field: stones on most tiles. Elsewhere a few.
-tally(
-  "rock",
-  placeSome("stone", 1e9, plain("rock"), () => rnd() < 0.8),
-);
+// The stone field: as many stones as when each tile had a 4 in 5 chance, but in
+// clumps and gaps: a tile's weight falls off from the middle and a finer noise
+// lifts or drops it, and tiles are drawn by weight (key r^(1/w)), so the middle is
+// thick, the edge ragged and open patches show. Elsewhere a few.
+{
+  const pool = (byZone.stone ?? []).filter(free).filter((t) => !thin(t.x, t.y));
+  const n = Math.round(pool.length * 0.8);
+  const weight = (t) => {
+    const d =
+      ((t.x - STONE.cx) / STONE.rx) ** 2 + ((t.y - STONE.cy) / STONE.ry) ** 2;
+    const w = 1 - 0.8 * Math.min(d, 1.4) + 1.5 * noise(t.x, t.y, 2);
+    return Math.max(w, 0.02);
+  };
+  const keyed = pool.map((t) => ({ t, k: rnd() ** (1 / weight(t)) }));
+  keyed.sort((a, b) => b.k - a.k);
+  for (const { t } of keyed.slice(0, n)) add("rock", t.x, t.y);
+  tally("rock", n);
+}
 const restRocks = 350 - counts.rock;
 for (const [z, share] of [
   ["open", 0.6],
@@ -348,6 +387,8 @@ markersLayer.objects = [...kept, ...out];
 map.nextobjectid = nextId;
 writeFileSync(OUT, JSON.stringify(map, null, 2) + "\n");
 console.log({
+  standGrown,
+  clearings,
   usable: tiles.length,
   zoneSizes,
   counts,

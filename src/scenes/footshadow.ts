@@ -9,13 +9,15 @@ import { artAnchor } from "./art-sheets";
  */
 export type ShadowSize = "tree" | "stump";
 
-const SIZES: Record<ShadowSize, { w: number; h: number }> = {
-  tree: { w: 40, h: 16 },
-  stump: { w: 24, h: 8 },
+/** Size and the two alphas of each shadow; a stump's is a little darker, to show under its smaller oval. */
+const SIZES: Record<
+  ShadowSize,
+  { w: number; h: number; rim: number; core: number }
+> = {
+  tree: { w: 40, h: 16, rim: 0.16, core: 0.3 },
+  stump: { w: 28, h: 10, rim: 0.22, core: 0.4 },
 };
 const SHADE = "20, 30, 24";
-const RIM_ALPHA = 0.16;
-const CORE_ALPHA = 0.3;
 /** How far below the trunk base the oval's centre sits, in pixels. */
 export const SHADOW_DROP = 2;
 
@@ -23,7 +25,7 @@ export const SHADOW_DROP = 2;
 export function footShadowKey(scene: Phaser.Scene, size: ShadowSize): string {
   const key = `foot-shadow-${size}`;
   if (scene.textures.exists(key)) return key;
-  const { w, h } = SIZES[size];
+  const { w, h, rim, core: coreAlpha } = SIZES[size];
   const canvas = scene.textures.createCanvas(key, w, h);
   if (!canvas) return key;
   const ctx = canvas.getContext();
@@ -33,7 +35,7 @@ export function footShadowKey(scene: Phaser.Scene, size: ShadowSize): string {
     for (let x = 0; x < w; x++) {
       if (!inside(x, y, w / 2, h / 2)) continue;
       const core = inside(x, y, w * 0.34, h * 0.32);
-      ctx.fillStyle = `rgba(${SHADE}, ${core ? CORE_ALPHA : RIM_ALPHA})`;
+      ctx.fillStyle = `rgba(${SHADE}, ${core ? coreAlpha : rim})`;
       ctx.fillRect(x, y, 1, 1);
     }
   canvas.refresh();

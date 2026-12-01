@@ -171,13 +171,24 @@ One task at a time, each by one sub-agent, checked before the next starts.
   greenhouse, the building sites, the pond stage's spot and water banks. Counts: 160 grown
   trees (82 pine, 42 birch, 36 oak), 70 young, 60 stumps, 350 rocks, 300 weeds, 450 twigs.
   Grown trees never touch (8 directions); stand and groves sit on a staggered grid 2 apart,
-  some points dropped or nudged a tile. No yew: `mahogany` is player planted only (note 36,
-  it gives Hardwood) and the map contract rejects it, so the owner decides whether wild yews
-  may stand on the farm. The weed and twig markers are written but a new farm does not read
-  them yet (`newGame` starts the farm with no weeds or twigs; only area maps seed theirs), so
-  meadows show no weeds on day 1 until that is decided. Saves are unaffected: the markers
-  seed only a new game's trees and rocks. Foot shadows (`src/scenes/footshadow.ts`): one
-  texture per size, made on first use, an oval with two stepped alphas (40 by 16 px for a
-  tree, 24 by 8 for a stump), at decal depth, centred 2 px under the trunk base (the sheet
-  anchor); drawn under grown glimpse trees, under the edge-wood sprites, and, in spring with
-  the glimpse art on, under stumps.
+  some points dropped or nudged a tile. No yew (decision 6): `mahogany` is player planted
+  only (note 36) and the map contract rejects it. Foot shadows (`src/scenes/footshadow.ts`):
+  one texture per size, made on first use, an oval with two stepped alphas, at decal depth,
+  centred 2 px under the trunk base (the sheet anchor); drawn under grown glimpse trees,
+  under the edge-wood sprites, and, in spring with the glimpse art on, under stumps.
+  Follow-up the same day: the script was run again (same seed). The stone field keeps its
+  count (4 in 5 of its tiles) but draws tiles by weight (key r^(1/w)): the weight falls
+  off from the field's middle and a finer noise (2 tile cells) lifts or drops it, so the
+  middle is thick, the edge ragged and open patches show. The pine stand's rows each take
+  a random shift and its points are nudged across (1 in 2) and up or down (2 in 5), so no
+  row lines up; four small clearings (radius 1.5 to 2.5) take no grown tree, and any
+  shortfall from the grid fills from free stand tiles, so the stand keeps its 70. Counts
+  unchanged (now 91 grown pine, 35 oak, 34 birch). Stump shadows are 28 by 10 px and darker
+  (alphas 0.22 and 0.4; trees keep 40 by 16, 0.16 and 0.3). Decision 7 is built: `newGame`
+  adds the farm map's weed and twig markers, the weeds marked `native: true`
+  (`src/core/weeds.ts`); a native weed is skipped by the nightly spread, and weeds that
+  appear later (spread, day 1 scatter) carry no mark and spread as before. Area maps are
+  unchanged (their marker weeds still spread). Saves: the mark is an optional field on a
+  saved weed, so no version change; a save loads its own weed and twig lists, and one with
+  no `weeds` or `twigs` field now loads with none instead of the new game's (so no
+  existing save gains weeds).
