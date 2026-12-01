@@ -572,6 +572,12 @@ Full rules in `36_gathering_trees_sap_fiber.md`.
   regrowth 20 percent a night (all as Stardew).
 - Ours, placeholder: 20 weeds on day 1 of spring, summer and fall, capped by
   free tillable tiles; weed spread 10 percent a night (rain 20, summer 15).
+- Standard farm day 1 clutter (note 119, zoned 2026-12-01, ours, placeholders): 160
+  grown trees (82 pine, 42 birch as `maple`, 36 oak), 70 young (stages 3 and 4), 60 large
+  stumps, 350 rocks (most in the stone field), 300 weed and 450 twig markers: 1,390 of
+  the 2,986 soil tiles the clutter may use (about 46 percent). The weed and twig markers
+  are not yet seeded on a new farm (only area maps read them). Was 250 trees, 45 stumps,
+  200 rocks, 150 weeds, 400 twigs.
 - Tree growth is Stardew's: 20 percent a night per stage, stage 4 twice as
   long, none in winter, fertilizer 5 days.
 - Sell prices (2026-10-31, Stardew's, from the saved Foraging and Fiber pages):

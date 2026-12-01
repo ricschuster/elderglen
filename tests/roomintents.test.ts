@@ -238,7 +238,7 @@ describe("farm intents", () => {
     expect(
       w.apply("p2", { kind: "plant", x: 1, y: 1, seed: "parsnip-seed" }),
     ).toBe("no seeds");
-    expect(w.apply("p2", { kind: "water", x: 9, y: 9 })).toBe(
+    expect(w.apply("p2", { kind: "water", x: 7, y: 7 })).toBe(
       "nothing to water",
     );
     const soil = farmMapOf(w.g).tillableTiles()[0]!;
