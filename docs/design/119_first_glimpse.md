@@ -154,3 +154,23 @@ One task at a time, each by one sub-agent, checked before the next starts.
   Each sorts by the line 4 px above its foot, and fades like a grown tree (a second
   `CanopyFade` in `FarmScene`, filled when the map is drawn, not on each redraw).
   Collision unchanged. Other maps, other seasons and "Glimpse art off" keep the old tiles.
+- **Step 5, zoned farm.** `scripts/drafts/zone-farm-markers.mjs` (one-off, seed 11905, run
+  once) rewrote the Standard farm's `tree`, `stump`, `rock`, `twig` and `weed` markers in
+  `farm.json`; every other marker is kept. Zones are noise-bent ellipses: a conifer stand down
+  the west side and a smaller one by the south edge, broadleaf groves north of the greenhouse,
+  north-west of the house and mid-farm, a stone field in the south-east, meadow patches, open
+  ground elsewhere; the farmyard south of the house stays a third as dense, as before. Clutter
+  goes only on soil tiles clear of doors, exits, services, forage, the house yard, the
+  greenhouse, the building sites, the pond stage's spot and water banks. Counts: 160 grown
+  trees (82 pine, 42 birch, 36 oak), 70 young, 60 stumps, 350 rocks, 300 weeds, 450 twigs.
+  Grown trees never touch (8 directions); stand and groves sit on a staggered grid 2 apart,
+  some points dropped or nudged a tile. No yew: `mahogany` is player planted only (note 36,
+  it gives Hardwood) and the map contract rejects it, so the owner decides whether wild yews
+  may stand on the farm. The weed and twig markers are written but a new farm does not read
+  them yet (`newGame` starts the farm with no weeds or twigs; only area maps seed theirs), so
+  meadows show no weeds on day 1 until that is decided. Saves are unaffected: the markers
+  seed only a new game's trees and rocks. Foot shadows (`src/scenes/footshadow.ts`): one
+  texture per size, made on first use, an oval with two stepped alphas (40 by 16 px for a
+  tree, 24 by 8 for a stump), at decal depth, centred 2 px under the trunk base (the sheet
+  anchor); drawn under grown glimpse trees, under the edge-wood sprites, and, in spring with
+  the glimpse art on, under stumps.

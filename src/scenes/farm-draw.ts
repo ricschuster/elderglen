@@ -39,6 +39,12 @@ import { tapReady } from "../core/tapper";
 import { dateOf } from "../core/calendar";
 import { MATURE_STAGE, type Tree } from "../core/trees";
 import { grownTreeKey } from "../core/treeart";
+import {
+  footShadowKey,
+  SHADOW_DROP,
+  trunkBase,
+  type ShadowSize,
+} from "./footshadow";
 import { artAnchor } from "./art-sheets";
 import { absoluteMinutes } from "../core/furnace";
 import { jobDone } from "../core/machines";
@@ -191,6 +197,17 @@ function bigTreeKey(farm: FarmScene, t: Tree): string | undefined {
   return farm.textures.exists(key) ? key : undefined;
 }
 
+/** Pixels from a tile's bottom edge up to a placeholder stump's base. */
+const STUMP_BASE_UP = 0;
+
+/** Whether foot shadows draw: the glimpse art is on (spring, and a sheet gave the grown tree). */
+function glimpseShadows(farm: FarmScene): boolean {
+  const season = dateOf(farm.state.day.clock.day).season;
+  return (
+    season === "spring" && farm.textures.exists(grownTreeKey(undefined, season))
+  );
+}
+
 /** Fish ponds (note 93): the pit while dug, then the water with its fish swimming in it. Placeholder art. */
 export function drawPonds(
   farm: FarmScene,
@@ -296,13 +313,26 @@ export function drawWorld(
     if (jobDone(farm.state, m)) put(m.x, m.y, MACHINE_READY_KEY);
   }
   const ts = farm.map.tileSize;
+  const shadows = glimpseShadows(farm);
+  const shadow = (x: number, y: number, size: ShadowSize) => {
+    const image = farm.add
+      .image(x, y + SHADOW_DROP, footShadowKey(farm, size))
+      .setDepth(DEPTH.decal);
+    farm.uiCamera.ignore(image);
+    farm.sprites.push(image);
+  };
   for (const t of farm.state.trees.each()) {
     const big = bigTreeKey(farm, t);
     if (big) {
       const image = put(t.x, t.y, big);
       farm.canopies.add(image, artAnchor(big)?.[1] ?? image.height - 1, ts);
-    } else
+      const base = trunkBase(image, big);
+      shadow(base.x, base.y, "tree");
+    } else {
       put(t.x, t.y, treeKey(t.stage, t.stump, t.large, t.regrow !== undefined));
+      if (shadows && (t.stump || t.large))
+        shadow((t.x + 0.5) * ts, (t.y + 1) * ts - STUMP_BASE_UP, "stump");
+    }
     // On a big tree the tapper and its mark sit up the trunk, below the canopy.
     const lift = big ? TRUNK_TAP_LIFT : 0;
     if (t.tap)

@@ -2,7 +2,8 @@ import { isFarmMap } from "../core/farmtypes";
 import { pickWoodTrees, WOOD_KIND_WEIGHTS } from "../core/edgewoods";
 import { grownArtKey } from "../core/treeart";
 import { artAnchor } from "./art-sheets";
-import { sortDepth } from "./depth";
+import { DEPTH, sortDepth } from "./depth";
+import { footShadowKey, SHADOW_DROP, trunkBase } from "./footshadow";
 import {
   TILE,
   stampPlaceholder,
@@ -81,15 +82,20 @@ function paintWoods(env: MapArtEnv): boolean {
     const footY = (t.y + 1) * ts + t.dy;
     const anchorY =
       artAnchor(key)?.[1] ?? textures.get(key).source[0]!.height - 1;
+    const tree = env.scene.add
+      .image(footX, footY, key)
+      .setOrigin(0.5, 1)
+      .setFlipX(t.flip)
+      // The same line the figures and the fade use: 4 px above the foot.
+      .setDepth(sortDepth(footY - 4))
+      .setData(WOOD_CANOPY_DATA, anchorY);
+    const base = trunkBase(tree, key);
     env.add(
       env.scene.add
-        .image(footX, footY, key)
-        .setOrigin(0.5, 1)
-        .setFlipX(t.flip)
-        // The same line the figures and the fade use: 4 px above the foot.
-        .setDepth(sortDepth(footY - 4))
-        .setData(WOOD_CANOPY_DATA, anchorY),
+        .image(base.x, base.y + SHADOW_DROP, footShadowKey(env.scene, "tree"))
+        .setDepth(DEPTH.decal),
     );
+    env.add(tree);
   }
   return true;
 }
