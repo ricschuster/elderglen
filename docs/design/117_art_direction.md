@@ -580,17 +580,20 @@ pixels (tufts and lichen on the rim) are off step 0 on purpose.
 ## Next (version 10 and on)
 
 1. **The cottage:** a new house in the direction: limewashed cob walls, a thatch roof, a deep
-   set door and small windows (owner answers above). Structure pass built in version 10;
-   shape pass left.
+   set door and small windows (owner answers above). Structure and shape passes built in
+   version 10.
 2. **Boundaries:** a drystone wall and a hedgerow beside or instead of the fence (structure
-   pass built in version 10; shape pass and corner pieces left).
+   and shape passes built in version 10; corner pieces left).
 3. **Age:** a landmark oak (scenery), the growable oak, beech, ash and birch, and a mossy
    gateway arch. The landmark oak's and the arch's structure passes are built in version 10
    (shape passes left); of the growable trees the oak's grown stage is built (structure
    pass), and so are the beech's (structure pass, the `silver` bark ramp), the ash's
    (structure pass, on `stone`; a labelled tree lineup, `target-v10-trees-4x.png`) and the
-   birch's (structure pass, white bark on `limewash`): all four grown stages are built. Left:
-   their growth stages (seed, sprout, sapling, bush) and their shape passes.
+   birch's (structure pass, white bark on `limewash`): all four grown stages are built. Shape
+   passes built for the landmark oak, the growable oak, the beech and the ash (the ash with
+   six follow up fixes: limbs, crown fullness, silhouette, fronds, rim, roots). Left: the
+   birch's and the arch's shape passes, the growth stages (seed, sprout, sapling, bush), and a
+   greyer ash green (needs a ramp or a `home` variant shift, an owner call).
 4. **The grass:** a shape pass on the swatch for clumps and sparse wildflower clumps in the
    `home` light. Built in version 10 (tufts, the `bloom` ramp, flower clumps by the rules'
    `decor` hash); left: the edge pieces' tips, flowers under cast shadows, a second swatch
