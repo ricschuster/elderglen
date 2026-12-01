@@ -579,7 +579,7 @@ export class FarmScene extends Phaser.Scene {
   }
 
   create(): void {
-    if (!this.textures.exists(PLAYER_KEY)) makePlaceholderTextures(this);
+    makePlaceholderTextures(this);
 
     const problems = maps.problems();
     if (problems.length > 0) console.warn("Map problems:", problems.join("; "));

@@ -1,4 +1,5 @@
 import type Phaser from "phaser";
+import { paintCanvas } from "./art-sheets";
 import { SHAPES as FISH_SHAPES, colourOf, darken } from "./art-fish";
 import { ROE_SHAPE, mix } from "./art-shell";
 
@@ -880,7 +881,7 @@ function paintRows(
   colour: (ch: string) => string | undefined,
 ) {
   const top = Math.floor((SIZE - rows.length) / 2) + 1;
-  const t = scene.textures.createCanvas(key, SIZE, SIZE)!;
+  const t = paintCanvas(scene, key, SIZE, SIZE);
   const c = t.getContext();
   c.fillStyle = "#00000030";
   c.fillRect(3, SIZE - 2, 10, 1);

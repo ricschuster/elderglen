@@ -25,6 +25,7 @@ import { ARTIFACTS } from "../core/artifacts";
 import { categoryOf } from "../core/artisan";
 import { MACHINES, machineById } from "../core/processing";
 import Phaser from "phaser";
+import { paintCanvas } from "./art-sheets";
 import { paintAnimals } from "./art-animals";
 import { paintCropStage, paintSeedPacket } from "./art-crops";
 import { paintCreatures } from "./art-creatures";
@@ -316,11 +317,7 @@ const TILE_PAINTERS: ((c: Ctx, ox: number) => void)[] = [
 ];
 
 export function paintTiles(scene: Phaser.Scene, key: string): void {
-  const tiles = scene.textures.createCanvas(
-    key,
-    SIZE * TILE_PAINTERS.length,
-    SIZE,
-  )!;
+  const tiles = paintCanvas(scene, key, SIZE * TILE_PAINTERS.length, SIZE);
   const c = tiles.getContext();
   TILE_PAINTERS.forEach((paint, i) => paint(c, i * SIZE));
   tiles.refresh();
@@ -331,7 +328,7 @@ export function paintTiles(scene: Phaser.Scene, key: string): void {
 export const soilKey = (wet: boolean) => (wet ? "soil-wet" : "soil-dry");
 
 function paintSoil(scene: Phaser.Scene, wet: boolean): void {
-  const t = scene.textures.createCanvas(soilKey(wet), SIZE, SIZE)!;
+  const t = paintCanvas(scene, soilKey(wet), SIZE, SIZE);
   const c = t.getContext();
   const [base, furrow, ridge, dot] = wet
     ? ["#4e3722", "#3c2a19", "#5c4128", "#6a4d31"]
@@ -366,7 +363,7 @@ export const UI_FRAME_EDGE = 8;
 export function paintUiFrame(scene: Phaser.Scene): void {
   if (scene.textures.exists(UI_FRAME_KEY)) return;
   const size = UI_FRAME_EDGE * 2 + 8;
-  const t = scene.textures.createCanvas(UI_FRAME_KEY, size, size)!;
+  const t = paintCanvas(scene, UI_FRAME_KEY, size, size);
   const c = t.getContext();
   px(c, "#5a3d1e", 0, 0, size, size); // wood rim
   px(c, "#8a5c2a", 1, 1, size - 2, size - 2);
@@ -438,7 +435,7 @@ export function stageOf(fraction: number, ripe: boolean): number {
 function paintCrop(scene: Phaser.Scene, id: string): void {
   const pal = CROP_COLOURS[id] ?? FALLBACK;
   for (let stage = 0; stage < CROP_STAGES; stage++) {
-    const t = scene.textures.createCanvas(cropKey(id, stage), SIZE, SIZE)!;
+    const t = paintCanvas(scene, cropKey(id, stage), SIZE, SIZE);
     paintCropStage(t.getContext(), id, stage, pal.fruit);
     t.refresh();
   }
@@ -1083,7 +1080,7 @@ const FORAGE_PAINTERS: Record<string, (c: Ctx) => void> = {
 export const forageKey = (id: string) => `forage-${id}`;
 
 function paintForage(scene: Phaser.Scene, id: string): void {
-  const t = scene.textures.createCanvas(forageKey(id), SIZE, SIZE)!;
+  const t = paintCanvas(scene, forageKey(id), SIZE, SIZE);
   const c = t.getContext();
   const paint = FORAGE_PAINTERS[id] ?? SHORE_PAINTERS[id];
   if (paint) paint(c);
@@ -1121,7 +1118,7 @@ function paintToolIcons(scene: Phaser.Scene): void {
 
 function paintSeedIcon(scene: Phaser.Scene, cropId: string): void {
   const pal = CROP_COLOURS[cropId] ?? FALLBACK;
-  const t = scene.textures.createCanvas(`icon-${seedId(cropId)}`, SIZE, SIZE)!;
+  const t = paintCanvas(scene, `icon-${seedId(cropId)}`, SIZE, SIZE);
   paintSeedPacket(t.getContext(), cropId, pal.fruit);
   t.refresh();
 }
@@ -1171,7 +1168,7 @@ export const treeKey = (
 
 function paintTrees(scene: Phaser.Scene): void {
   const draw = (key: string, paint: (c: Ctx) => void) => {
-    const t = scene.textures.createCanvas(key, SIZE, SIZE)!;
+    const t = paintCanvas(scene, key, SIZE, SIZE);
     paint(t.getContext());
     t.refresh();
   };
@@ -1618,7 +1615,7 @@ const METAL: Record<string, string> = {
 
 function paintFruitTrees(scene: Phaser.Scene): void {
   const draw = (key: string, paint: (c: Ctx) => void) => {
-    const t = scene.textures.createCanvas(key, SIZE, SIZE)!;
+    const t = paintCanvas(scene, key, SIZE, SIZE);
     paint(t.getContext());
     t.refresh();
   };
@@ -1773,9 +1770,9 @@ const pondInside = (x: number, y: number, inset: number): boolean => {
 /** A pond of still water with a stone and earth bank, and a pit with stakes while it is dug. */
 function paintPond(scene: Phaser.Scene): void {
   const rand = rng(93);
-  const water = scene.textures.createCanvas(POND_KEY, POND_PX, POND_PX)!;
+  const water = paintCanvas(scene, POND_KEY, POND_PX, POND_PX);
   const c = water.getContext();
-  const pit = scene.textures.createCanvas(POND_PIT_KEY, POND_PX, POND_PX)!;
+  const pit = paintCanvas(scene, POND_PIT_KEY, POND_PX, POND_PX);
   const q = pit.getContext();
   for (let y = 0; y < POND_PX; y++)
     for (let x = 0; x < POND_PX; x++) {
@@ -1819,7 +1816,7 @@ function paintPond(scene: Phaser.Scene): void {
 
 /** A terracotta pot with soil in it. Placeholder art. */
 function paintGardenPot(scene: Phaser.Scene): void {
-  const t = scene.textures.createCanvas(GARDEN_POT_KEY, SIZE, SIZE)!;
+  const t = paintCanvas(scene, GARDEN_POT_KEY, SIZE, SIZE);
   const c = t.getContext();
   px(c, "#3a2a1a", 3, 9, 10, 2);
   px(c, "#b8602c", 4, 10, 8, 5);
@@ -1831,7 +1828,7 @@ function paintGardenPot(scene: Phaser.Scene): void {
 
 /** A wicker pot with a float. Placeholder art. */
 function paintPot(scene: Phaser.Scene): void {
-  const t = scene.textures.createCanvas(POT_KEY, SIZE, SIZE)!;
+  const t = paintCanvas(scene, POT_KEY, SIZE, SIZE);
   const c = t.getContext();
   // ripples where the pot meets the water
   px(c, "#8fc4f0aa", 2, 13, 12, 1);
@@ -1851,7 +1848,7 @@ function paintPot(scene: Phaser.Scene): void {
   px(c, "#f4f0e0", 7, 3, 2, 1);
   px(c, "#ff9a84", 7, 1);
   t.refresh();
-  const r = scene.textures.createCanvas(POT_READY_KEY, SIZE, SIZE)!;
+  const r = paintCanvas(scene, POT_READY_KEY, SIZE, SIZE);
   const rc = r.getContext();
   px(rc, "#8a6a10", 10, 0, 6, 6);
   px(rc, "#ffe070", 11, 1, 4, 4);
@@ -1862,7 +1859,7 @@ function paintPot(scene: Phaser.Scene): void {
 /** Furniture: a plain shape per piece, in the piece's colour. Placeholders. */
 function paintFurniture(scene: Phaser.Scene): void {
   for (const f of FURNITURE) {
-    const t = scene.textures.createCanvas(furnitureKey(f.id), SIZE, SIZE)!;
+    const t = paintCanvas(scene, furnitureKey(f.id), SIZE, SIZE);
     const c = t.getContext();
     if (f.rug) {
       px(c, f.color, 1, 3, 14, 10);
@@ -1897,7 +1894,7 @@ function paintFurniture(scene: Phaser.Scene): void {
 /** Wallpaper and flooring icons: a swatch in the covering's colour. Placeholders. */
 function paintDecor(scene: Phaser.Scene): void {
   for (const d of DECOR) {
-    const t = scene.textures.createCanvas(`decor-${d.id}`, SIZE, SIZE)!;
+    const t = paintCanvas(scene, `decor-${d.id}`, SIZE, SIZE);
     const c = t.getContext();
     px(c, "#00000055", 1, 1, 14, 14);
     px(c, d.color, 2, 2, 12, 12);
@@ -1931,7 +1928,7 @@ function paintDecor(scene: Phaser.Scene): void {
 /** Chests: a lidded box, wood or stone, a little wider when big. Placeholders. */
 function paintChests(scene: Phaser.Scene): void {
   for (const ch of CHESTS) {
-    const t = scene.textures.createCanvas(chestKey(ch.id), SIZE, SIZE)!;
+    const t = paintCanvas(scene, chestKey(ch.id), SIZE, SIZE);
     const c = t.getContext();
     const stone = ch.id.includes("stone");
     const big = ch.id.startsWith("big");
@@ -1988,7 +1985,7 @@ function paintOpenChest(
   stone: boolean,
   big: boolean,
 ): void {
-  const t = scene.textures.createCanvas(chestOpenKey(id), SIZE, SIZE)!;
+  const t = paintCanvas(scene, chestOpenKey(id), SIZE, SIZE);
   const c = t.getContext();
   const body = stone ? "#8a8a90" : "#8a5a2a";
   const lid = stone ? "#b4b4ba" : "#b4803c";
@@ -2023,7 +2020,7 @@ function paintFarmDecor(scene: Phaser.Scene): void {
   };
   for (const id of farmDecorIds()) {
     const [body, trim] = colours[id] ?? ["#a08060", "#604830"];
-    const t = scene.textures.createCanvas(farmDecorKey(id), SIZE, SIZE)!;
+    const t = paintCanvas(scene, farmDecorKey(id), SIZE, SIZE);
     const c = t.getContext();
     groundShadow(c, 8, 15, 14);
     px(c, "#2a1e16", 0, 2, 16, 13);
@@ -2049,7 +2046,7 @@ const FORGE_GOODS = [LIFE_ELIXIR, MINERS_TREAT, OIL_OF_GARLIC];
  */
 function paintForgeGoods(scene: Phaser.Scene): void {
   const draw = (id: string, paint: (c: Ctx) => void) => {
-    const t = scene.textures.createCanvas(forgeKey(id), SIZE, SIZE)!;
+    const t = paintCanvas(scene, forgeKey(id), SIZE, SIZE);
     paint(t.getContext());
     t.refresh();
   };
@@ -2123,7 +2120,7 @@ function paintForgeGoods(scene: Phaser.Scene): void {
 /** Torch, campfire and the two braziers. Placeholders: the glow itself is drawn by the scene. */
 function paintLights(scene: Phaser.Scene): void {
   const draw = (id: string, paint: (c: Ctx) => void) => {
-    const t = scene.textures.createCanvas(lightKey(id), SIZE, SIZE)!;
+    const t = paintCanvas(scene, lightKey(id), SIZE, SIZE);
     paint(t.getContext());
     t.refresh();
   };
@@ -2215,7 +2212,7 @@ function paintLights(scene: Phaser.Scene): void {
 
 function paintMineArt(scene: Phaser.Scene): void {
   const draw = (key: string, paint: (c: Ctx) => void) => {
-    const t = scene.textures.createCanvas(key, SIZE, SIZE)!;
+    const t = paintCanvas(scene, key, SIZE, SIZE);
     paint(t.getContext());
     t.refresh();
   };

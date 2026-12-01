@@ -1,4 +1,5 @@
 import type Phaser from "phaser";
+import { paintCanvas } from "./art-sheets";
 
 /**
  * Painted 16x16 tool icons (note 103, decision 5). Each tool is a small character
@@ -155,7 +156,7 @@ export function paintToolIcons(
     for (let tier = 0; tier < tiers; tier++) {
       const key = toolTierKey(base, tier);
       if (scene.textures.exists(key)) continue;
-      const t = scene.textures.createCanvas(key, SIZE, SIZE)!;
+      const t = paintCanvas(scene, key, SIZE, SIZE);
       paintTool(t.getContext(), tool, tier);
       t.refresh();
     }

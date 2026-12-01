@@ -1,0 +1,168 @@
+import type Phaser from "phaser";
+import {
+  ArtSources,
+  cellRect,
+  checkSheet,
+  crossSheetDuplicates,
+  isNameFile,
+  type NameFile,
+  PAINTER,
+  sheetName,
+} from "../core/artsheets";
+import { DEBUG_TOOLS } from "../core/debugtools";
+
+/**
+ * The art sheets under `art/` at the repo root (note 115, note 119 step 1).
+ *
+ * How they are served: `import.meta.glob` over `/art/`. The PNGs come in as
+ * `?url`, so Vite serves them from the folder in dev (save a PNG, reload the
+ * page) and copies them, hashed, into the build; they are loaded by Phaser's
+ * loader in the boot scene. The name files are small, so they are bundled
+ * into the code as JSON and need no second request. This is simpler than a
+ * second `publicDir` or a copy step (the existing `public/` stays as it is),
+ * and a glob that matches nothing gives empty objects, so with no sheets the
+ * game runs unchanged.
+ */
+const pngs = import.meta.glob<string>("/art/**/*.png", {
+  query: "?url",
+  import: "default",
+  eager: true,
+});
+const names = import.meta.glob<unknown>("/art/**/*.json", {
+  import: "default",
+  eager: true,
+});
+
+export interface Sheet {
+  name: string;
+  url: string;
+  file: NameFile;
+}
+
+/** Which source gave each texture key: a sheet's name, or `painter`. */
+export const artSources = new ArtSources();
+
+/** Debug toggle (note 119): skip the sheets so the placeholders show. Read at boot. */
+const GLIMPSE_OFF_KEY = "elderglen-debug-glimpse-art-off";
+
+// Plain localStorage, not `storage.ts`, so the painters that import this file
+// stay light for the unit tests that load them.
+export function glimpseArtOff(): boolean {
+  try {
+    return DEBUG_TOOLS && localStorage.getItem(GLIMPSE_OFF_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function setGlimpseArtOff(off: boolean): void {
+  try {
+    if (off) localStorage.setItem(GLIMPSE_OFF_KEY, "1");
+    else localStorage.removeItem(GLIMPSE_OFF_KEY);
+  } catch {
+    // Private windows can refuse a write; the toggle then does nothing.
+  }
+}
+
+/** Every sheet with both a PNG and a good name file; the rest are warned about. */
+export function artSheets(): Sheet[] {
+  const sheets: Sheet[] = [];
+  for (const [path, url] of Object.entries(pngs)) {
+    const jsonPath = path.replace(/\.png$/i, ".json");
+    const file = names[jsonPath];
+    if (!isNameFile(file)) {
+      console.warn(`art: ${path} has no good name file ${jsonPath}, skipped`);
+      continue;
+    }
+    sheets.push({ name: sheetName(path), url, file });
+  }
+  for (const p of crossSheetDuplicates(sheets)) console.warn(`art: ${p}`);
+  return sheets;
+}
+
+/** The loader key of a sheet's picture. */
+export const sheetTextureKey = (s: Sheet) => `art-sheet-${s.name}`;
+
+/**
+ * Cut each loaded sheet into one canvas texture per named cell, under the key
+ * the game asks for, so a sheet cell is the same kind of texture a painter
+ * makes. A sheet that fails its checks is skipped whole; a key an earlier
+ * sheet gave is kept. The pictures render crisp because the game has
+ * `pixelArt` on, which makes every texture filter nearest.
+ */
+export function registerSheets(scene: Phaser.Scene, sheets: Sheet[]): void {
+  const textures = scene.textures;
+  for (const s of sheets) {
+    const loaded = sheetTextureKey(s);
+    if (!textures.exists(loaded)) {
+      console.warn(`art: ${s.name} did not load, skipped`);
+      continue;
+    }
+    const img = textures.get(loaded).getSourceImage() as CanvasImageSource & {
+      width: number;
+      height: number;
+    };
+    const problems = checkSheet(s.name, s.file, img);
+    if (problems.length > 0) {
+      for (const p of problems) console.warn(`art: ${p}`);
+      textures.remove(loaded);
+      continue;
+    }
+    s.file.names.forEach((key, i) => {
+      if (textures.exists(key)) return;
+      const r = cellRect(i, s.file.cell, img.width);
+      const t = textures.createCanvas(key, r.w, r.h)!;
+      t.getContext().drawImage(img, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
+      t.refresh();
+      artSources.record(key, s.name);
+    });
+    // The cells are copies, so the whole sheet is not kept.
+    textures.remove(loaded);
+  }
+}
+
+/** What a painter draws into: a canvas texture, or a scratch one that is thrown away. */
+export interface PaintTarget {
+  getContext(): CanvasRenderingContext2D;
+  refresh(): unknown;
+  add(
+    name: string,
+    sourceIndex: number,
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+  ): unknown;
+}
+
+/**
+ * The one guard for the code painters (note 115 decision 4): a fresh canvas
+ * texture for `key`, or, when the key already exists (a sheet gave it, or it
+ * was painted before), a scratch canvas that is never registered, so the
+ * painter runs as before and its picture is dropped. Phaser's own
+ * `createCanvas` returns null on an existing key.
+ */
+export function paintCanvas(
+  scene: Phaser.Scene,
+  key: string,
+  width: number,
+  height: number,
+): PaintTarget {
+  if (scene.textures.exists(key)) {
+    if (artSources.fromSheet(key)) artSources.noteOverride(key);
+    return scratch(width, height);
+  }
+  const t = scene.textures.createCanvas(key, width, height)!;
+  artSources.record(key, PAINTER);
+  return t;
+}
+
+let scratchCanvas: HTMLCanvasElement | undefined;
+
+function scratch(width: number, height: number): PaintTarget {
+  scratchCanvas ??= document.createElement("canvas");
+  scratchCanvas.width = width;
+  scratchCanvas.height = height;
+  const c = scratchCanvas.getContext("2d")!;
+  return { getContext: () => c, refresh: () => {}, add: () => {} };
+}

@@ -1,0 +1,140 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  ArtSources,
+  cellRect,
+  checkSheet,
+  crossSheetDuplicates,
+  isNameFile,
+  PAINTER,
+  sheetName,
+} from "../src/core/artsheets";
+
+/** Width and height from a PNG's header (IHDR follows the 8 byte signature). */
+function pngSize(path: string): { width: number; height: number } {
+  const b = readFileSync(path);
+  return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
+}
+
+function walk(dir: string): string[] {
+  return readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    return statSync(p).isDirectory() ? walk(p) : [p];
+  });
+}
+
+const file = (n: number, cell: [number, number] = [16, 16]) => ({
+  cell,
+  names: Array.from({ length: n }, (_, i) => `key-${i}`),
+});
+
+describe("checkSheet", () => {
+  it("passes a sheet whose last row is part filled", () => {
+    expect(checkSheet("s", file(18), { width: 256, height: 32 })).toEqual([]);
+    expect(checkSheet("s", file(3), { width: 48, height: 16 })).toEqual([]);
+  });
+
+  it("fails a duplicate name", () => {
+    const f = { cell: [16, 16], names: ["a", "b", "a"] };
+    expect(checkSheet("s", f, { width: 48, height: 16 })).toEqual([
+      "s: duplicate name a",
+    ]);
+  });
+
+  it("fails a size that is not whole cells", () => {
+    expect(checkSheet("s", file(2), { width: 40, height: 16 })).toHaveLength(1);
+  });
+
+  it("fails too many names or a whole empty row", () => {
+    expect(checkSheet("s", file(5), { width: 64, height: 16 })).toHaveLength(1);
+    expect(checkSheet("s", file(4), { width: 64, height: 32 })).toHaveLength(1);
+  });
+
+  it("fails a bad name file shape", () => {
+    expect(checkSheet("s", { names: [] }, { width: 16, height: 16 })).toEqual([
+      's: name file must be { "cell": [w, h], "names": [...] }',
+    ]);
+    expect(isNameFile({ cell: [16, 0], names: ["a"] })).toBe(false);
+  });
+});
+
+describe("sheets helpers", () => {
+  it("names a sheet from its path", () => {
+    expect(sheetName("/art/nature/nature-spring.png")).toBe("nature-spring");
+    expect(sheetName("art/items/items-fish.json")).toBe("items-fish");
+  });
+
+  it("finds keys named by two sheets", () => {
+    const a = { name: "a", file: { cell: [16, 16], names: ["x", "y"] } };
+    const b = { name: "b", file: { cell: [16, 16], names: ["y"] } };
+    expect(
+      crossSheetDuplicates([a, b] as Parameters<
+        typeof crossSheetDuplicates
+      >[0]),
+    ).toEqual(["y is named by a and b"]);
+  });
+
+  it("places cells left to right along the rows", () => {
+    expect(cellRect(0, [16, 16], 256)).toEqual({ x: 0, y: 0, w: 16, h: 16 });
+    expect(cellRect(17, [16, 32], 256)).toEqual({ x: 16, y: 32, w: 16, h: 32 });
+  });
+
+  it("counts keys by source and lists sheet keys", () => {
+    const s = new ArtSources();
+    s.record("tree-oak", "nature-spring");
+    s.record("tree-pine", "nature-spring");
+    s.record("icon-egg", PAINTER);
+    s.noteOverride("tree-oak");
+    expect(s.counts()).toEqual([
+      { source: "nature-spring", count: 2 },
+      { source: PAINTER, count: 1 },
+    ]);
+    expect(s.sheetKeys()).toEqual([
+      { key: "tree-oak", sheet: "nature-spring", painterToo: true },
+      { key: "tree-pine", sheet: "nature-spring", painterToo: false },
+    ]);
+    expect(s.fromSheet("icon-egg")).toBe(false);
+  });
+});
+
+/**
+ * Every committed sheet (note 115 decision 10). "A name the game never asks
+ * for" is not checked here: the keys are built at run time by the painters
+ * and the scene code, so there is no list to test against. The Debug, Art
+ * list marks sheet keys no painter makes ("sheet only") instead.
+ */
+describe("art/ sheets", () => {
+  const files = walk(join(__dirname, "..", "art"));
+  const pngs = files.filter((f) => f.endsWith(".png"));
+
+  it("each PNG has a good name file that matches its size", () => {
+    const problems = pngs.flatMap((png) => {
+      const json = png.replace(/\.png$/, ".json");
+      if (!files.includes(json)) return [`${png}: no name file`];
+      return checkSheet(
+        sheetName(png),
+        JSON.parse(readFileSync(json, "utf8")),
+        pngSize(png),
+      );
+    });
+    expect(problems).toEqual([]);
+  });
+
+  it("no key is named by two sheets", () => {
+    const sheets = pngs.map((png) => ({
+      name: sheetName(png),
+      file: JSON.parse(readFileSync(png.replace(/\.png$/, ".json"), "utf8")),
+    }));
+    expect(
+      crossSheetDuplicates(sheets.filter((s) => isNameFile(s.file))),
+    ).toEqual([]);
+  });
+
+  it("each name file has its PNG", () => {
+    const orphans = files
+      .filter((f) => f.endsWith(".json"))
+      .filter((f) => !files.includes(f.replace(/\.json$/, ".png")));
+    expect(orphans).toEqual([]);
+  });
+});

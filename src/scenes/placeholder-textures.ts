@@ -10,6 +10,15 @@ export const TILES_KEY = "placeholder-tiles";
 export const TILESET_NAME = "placeholder";
 export const PLAYER_KEY = "player";
 
+const painted = new WeakSet<Phaser.Game>();
+
+/**
+ * Run the code painters once per game. Keys a sheet already gave (the boot
+ * scene loads `art/` first) are skipped by `paintCanvas`, so this no longer
+ * tests for the player key: a sheet may give that one.
+ */
 export function makePlaceholderTextures(scene: Phaser.Scene): void {
+  if (painted.has(scene.game)) return;
+  painted.add(scene.game);
   makeArt(scene, TILES_KEY, PLAYER_KEY);
 }
