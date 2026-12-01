@@ -426,6 +426,25 @@ now about a tenth lighter in leaf pixels than after the crown fix and reads a to
 lighter than the beech; the upper crown is denser than the lower one (fewer sky gaps up
 there); the lower side masses are still dark and busy at 8x; frond legibility and the root
 flare are still the separate later passes.
+Fronds fix (2026-11-30, sub-agent): each mass is now a calm shaded body (steps 2 to 3,
+lit upper left, darker lower right, a small dark core) with a few clear pinnate fronds over
+it, drawn in whole px runs the way a pixel artist would (a short rise on top fronds, a flat
+run outward, a diagonal down, a hanging tip and a terminal leaflet): a lit rachis with
+paired leaflets on every second px, the upper ones one px and lit, the lower ones hanging
+two px as a fringe under flat runs. Only the fronds facing out of the crown are drawn (the
+inner ones merge into the body), each casts a dark one px halo on the body round it, so the
+lit comb stands on a darker body, and a frond against the sky keeps its own steps (lit
+spine and leaflets at 5, the fringe at 2 or 3, never the grass's own mid green) with no
+outline. The bodies grew a little, so leaf pixels rose about 5% (1251 to 1319, now near the
+beech) with the silhouette, sky gaps and limbs kept; the lower side masses are calm dark
+clumps. Bark and root flare unchanged. Review:
+`build/review/v10-shape-ash-fronds-before-after-8x.png`,
+`v10-shape-ash-fronds-lineup-4x.png` (before above, after below). At 4x it reads as dark
+clumps with lit feathery fronds, the airiest crown in the lineup. Left: at 8x only some
+fronds read as single combs, the rest as lit speckle where fronds cross; the rim has lost
+most of its dark outline, so the crown edge is soft (feathery, but a little fuzzy against
+the grass); the lit steps may be a touch bright on the top masses; the root flare is still
+the separate later pass.
 Review: `build/review/v10-shape-ash-limbs-before-after-8x.png`,
 `v10-shape-ash-limbs-lineup-4x.png` (before above, after below). Left: the two tufts are
 small and a little flat bottomed at 4x, and the low limbs now run near parallel to the
