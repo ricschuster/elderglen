@@ -1,4 +1,5 @@
 import type Phaser from "phaser";
+import { paintCanvas } from "./art-sheets";
 import { roeSpeciesOf } from "../core/pondspecies";
 import { PRIZE_MELON } from "../core/showing";
 import { FISH_LOOKS, colourOf, darken } from "./art-fish";
@@ -205,7 +206,7 @@ function paintMap(
   colour: (ch: string) => string | undefined,
   top: number,
 ) {
-  const t = scene.textures.createCanvas(key, SIZE, SIZE)!;
+  const t = paintCanvas(scene, key, SIZE, SIZE);
   const c = t.getContext();
   c.fillStyle = "#00000030";
   c.fillRect(3, SIZE - 2, 10, 1);

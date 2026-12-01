@@ -1,0 +1,194 @@
+# 119. First glimpse: the new art in the running game
+
+Status: owner decisions 2026-12-01. The current focus (PRIORITIES.md, "FOCUS NOW"). Building.
+
+## Goal
+
+See the version 10 art in the game itself, at real zoom on desktop and tablets, before more
+art is drawn. One place and one season: **the farm in spring**. Everything else (items,
+crops, people, animals, interiors, other maps, other seasons) keeps the code-painted
+placeholders. The final art may get another pass later, perhaps by a hired artist; the
+pipeline built here is what lets that happen, since art then lives in PNG sheets and not code.
+
+This is note 115's order of work, cut down to what the farm in spring needs, plus the
+build parts of notes 116 (ground) and 118 (trees by kind).
+
+## Decisions (owner, 2026-12-01)
+
+1. **Priority.** The first glimpse comes ahead of more drawing (growth stages, arch, corner
+   pieces wait).
+2. **Edge woods as thinned tall sprites.** The farm's 379 flat edge-wood tiles (tile id 6 in
+   the `objects` layer) become big tree sprites, one per few tiles, staggered and mixed by
+   kind, sorted by depth so the player can walk behind them. A dark woodland floor fills under
+   them. Collision stays as the map has it. (Stardew's map-edge woods are, as far as known and
+   unchecked, tileset art with canopy tiles on a front layer.)
+3. **The farmhouse is the thatched cottage**, one building sprite over the house footprint
+   (as Stardew's farmhouse is one sprite). The collision layer is adjusted to the cottage's
+   base and door. House tiers above the first keep the placeholder for now.
+4. **Trees fade when the player is behind them** (Stardew does, from memory, not checked): the
+   canopy drops to about 40% opacity while the player's feet are inside the canopy's area
+   and above the trunk base.
+
+5. **A zoned day 1 farm** (owner, 2026-12-01, from six Stardew day 1 screenshots kept as study
+   only in `docs/reference/stardew/screenshots/farm-day1/`, git-ignored). See "Zoned day 1
+   farm" below.
+
+6. **No wild yews** (owner, 2026-12-01; as Stardew): the farm starts with oak, birch and pine
+   only. A yew grows on the farm only when the player plants a yew seed (note 36 stands). The
+   edge woods, which cannot be chopped, still show yews for looks.
+7. **A new farm starts with its weeds and twigs** (owner, 2026-12-01; as Stardew): the marker
+   weeds and twigs appear on day 1. Weeds that came with the farm do not spread; weeds that
+   grow later follow the nightly spread rule as now.
+
+## Zoned day 1 farm
+
+What the reference shows (Stardew standard farm, year 1 day 1): the farm is laid out in zones,
+and density depends on the zone. A stone field (small stones on most tiles, 2 by 2 boulders,
+almost no trees); a pine stand (almost all conifers, trunks about 2 tiles apart and staggered,
+big stumps and fallen logs between); broadleaf groves near the buildings (staggered about 2
+tiles apart, canopies overlapping, trunks still showing); meadow patches (big blocks of tall
+flowering grass); weeds, twigs and small stones on about every other tile everywhere; a few
+saplings. No two grown trees stand on neighbouring tiles. Every tree and stump has a soft foot
+shadow. Tree height matches ours (about 3 by 5 tiles); their player is 16 by 32, ours still
+16 by 16 (note 15 fixes that, the trees do not shrink).
+
+Ours today (standard farm, 3,448 farmable tiles): 250 trees (200 grown, 50 young), 45 stumps,
+200 rocks, 400 twigs, 150 weeds, about 30% of tiles; no tree has a `kind`, so all draw as oak.
+
+For the first glimpse (placeholder numbers, `07_tuning_numbers.md` gets them when built):
+
+- **Zones** on `farm.json`: a conifer stand (Scots pine and yew, pine about 3 to 1), broadleaf
+  groves near the house (oak and birch, now and then a pine), a stone field (dense rocks, a
+  few trees), meadow patches (weed clusters on the flowery grass ground), and open ground with
+  scattered debris. Zones are irregular blobs, not rectangles, and leave the house yard, the
+  paths, the pond banks and every door, exit and service tile clear.
+- **Kind from the zone**, written as a `kind` property on each `tree` marker (`oak`, `maple`
+  for birch, `pine`, `mahogany` for yew, note 118 ids).
+- **Spacing:** no two grown trees on neighbouring tiles (8 directions); groves staggered about
+  2 tiles apart; young trees may stand closer.
+- **Counts** about: 160 grown trees, 70 young (stages 3 and 4), 60 stumps, 350 rocks, 300
+  weeds, 450 twigs: about 40% of tiles. The wood stays about the same (fewer grown trees,
+  more young ones and stumps); clearing takes longer, as day 1 should.
+- **Foot shadows:** a soft dark oval under each big tree and stump, at decal depth, drawn
+  only with the glimpse art.
+- **How:** a one-off seeded script rewrites the markers in `farm.json` (committed maps are the
+  source, ADR 0014; the script goes in `scripts/drafts/` like `gen-farm-map.mjs`). Tests, the
+  sim and the playtests are checked for reliance on the old counts or positions. The Woodland
+  farm and Forest farmstead keep their markers for now.
+
+## Defaults (not asked)
+
+- **Files** as note 115: sheets under `art/` at the repo root with a JSON name file each,
+  served by Vite, read by a loader before the code painters. Glimpse sheets are exported from
+  `art-source/` (indexed PNGs) as RGBA on the `home` palette variant by a script
+  (`scripts/art/`), rerun whenever a source PNG changes. Note 115's export of the painted
+  placeholders into sheets (its step 2) is not needed for the glimpse and waits.
+- **Spring only.** New art shows only in spring; summer, fall and winter fall back to the
+  placeholders until their variants are drawn.
+- **Trees by kind** (note 118): `oak` draws the oak, `pine` the Scots pine, `maple` the birch
+  and `mahogany` the yew. Kind ids and saves do not change (note 118's id question stays open).
+  Only the grown stage is new; seed, sprout, sapling and bush stay placeholders until drawn.
+  Stumps stay placeholders. Collision stays one tile at the trunk.
+- **Tapper and ready marks** on a tree move up to sit on the trunk, not at the foot.
+- **Ground** (note 116): grass, path and field earth on the farm pick pieces from the dual
+  grid sheets (`art-source/terrain/`, `dualgrid-rules.json`) instead of the placeholder stamp.
+  Tilled soil, dry and wet, is drawn live as its own dual grid layer, as note 116 plans.
+  Water keeps its placeholder unless it fits in the same pass.
+- **Walls, hedgerows, fences and the arch** wait: the farm map has no tile ids for them
+  (everything is wall or roof), so they need map work first. A later step.
+- **Placement detail is a debug-visible choice**, so the owner can compare: a Debug toggle
+  switches the glimpse art off to show the placeholders.
+
+## What the code has today (survey 2026-12-01)
+
+- All ~1,000 pictures are canvas textures from `makeArt` (`src/scenes/art.ts`), run from
+  `FarmScene.create()`. No scene preloads files; there is no boot scene. Painters call
+  `textures.createCanvas`, which returns null on an existing key, so painters need a guard
+  before sheets can register the same keys first.
+- Trees: `tree` markers in the Tiled `markers` layer, state in `src/core/trees.ts`, drawn by
+  `drawWorld` (`src/scenes/farm-draw.ts`) with origin (0.5, 1) and depth by foot y, so tall
+  sprites and walking behind already work. One texture for every kind (`treeKey`).
+- Ground: `drawMapArt` (`src/scenes/mapart.ts`) paints each tile layer into one canvas;
+  `terrainPass` only stamps placeholder tiles. Tilled soil is per tile `soil-dry` and
+  `soil-wet` images (`drawSoil`).
+- Buildings: wall and roof placeholder tiles stamped into the `objects` canvas
+  (`art-structures.ts`); collision from the Tiled `collision` layer. Anything stamped into a
+  map canvas cannot be walked behind.
+- 16 px tiles, default zoom 2, `pixelArt: true`.
+
+## Order of work
+
+One task at a time, each by one sub-agent, checked before the next starts.
+
+1. **Loader.** A boot scene that preloads sheets from `art/` and registers named cells under
+   texture keys; a guard so the code painters skip keys a sheet gave; the name file checks
+   (note 115 decision 10); a Debug, Art list of keys and their source. Nothing changes on
+   screen.
+2. **Export.** `scripts/art/` script: `art-source/` PNGs to `art/` sheets and name files
+   (trees, cottage, spring ground pieces), on the `home` variant. First sheets committed.
+3. **Trees.** Keys by kind and season for the grown stage, the drawing change in
+   `drawWorld`, the canopy fade, the tapper and ready marks on the trunk.
+4. **Edge woods.** Tile id 6 on the farm becomes depth-sorted tree sprites on a thinned,
+   staggered grid with a woodland floor under them.
+5. **Zoned farm.** The marker rewrite, kinds by zone, the spacing rule and foot shadows
+   (decision 5).
+6. **Ground.** The dual grid picker for grass, path and earth on the farm in spring, then
+   tilled soil, dry and wet, as a live dual grid layer.
+7. **Cottage.** The farmhouse as one sprite; the collision layer fitted to it.
+8. **Look.** Desktop and tablet screenshots in `art-source/build/review/` for the owner;
+   playtests still pass; weak spots written up.
+
+## Built
+
+(Filled in as steps land.)
+
+- **Step 3, trees.** `drawWorld` draws a mature standing tree in spring with
+  `tree-<art>-grown-spring` when a sheet gave the key (`grownTreeKey` and `treeArtOf` in
+  `src/core/treeart.ts`: oak, maple to birch, pine, mahogany to yew, no kind is oak); every
+  other case keeps the placeholder. The fade (`src/scenes/canopy.ts`): each big tree's area
+  above its trunk base (or the depth line, 4 px up, if higher) is listed under the tiles it
+  touches; each frame looks up only the feet's tile and sets alpha 0.4 on the trees the
+  feet are inside, 1 on the rest (instant, local player only). The tapper and ready mark
+  rise 6 px up the trunk of a big tree. Collision and depth unchanged.
+- **Step 4, edge woods.** On a farm map in spring, when the sheets gave the tree and grass
+  keys, `terrainPass` no longer stamps tile id 6. It paints a woodland floor (a grass
+  `full` piece per cell, multiplied by a dark green) and adds tree sprites from
+  `pickWoodTrees` (`src/core/edgewoods.ts`): wood cells beside open ground first, each kept
+  unless a kept tree is under 2 cells away, then inner cells kept outside a 2 by 3
+  ellipse, both in an order shuffled by the cell's hash, so it is the same on every run and
+  in every season. Kinds weigh oak 4, birch 3, pine 2, yew 1; half are mirrored; trunks
+  move up to 4 px across and up inside their cell. The farm gets 83 trees on its 379 cells.
+  Each sorts by the line 4 px above its foot, and fades like a grown tree (a second
+  `CanopyFade` in `FarmScene`, filled when the map is drawn, not on each redraw).
+  Collision unchanged. Other maps, other seasons and "Glimpse art off" keep the old tiles.
+- **Step 5, zoned farm.** `scripts/drafts/zone-farm-markers.mjs` (one-off, seed 11905, run
+  once) rewrote the Standard farm's `tree`, `stump`, `rock`, `twig` and `weed` markers in
+  `farm.json`; every other marker is kept. Zones are noise-bent ellipses: a conifer stand down
+  the west side and a smaller one by the south edge, broadleaf groves north of the greenhouse,
+  north-west of the house and mid-farm, a stone field in the south-east, meadow patches, open
+  ground elsewhere; the farmyard south of the house stays a third as dense, as before. Clutter
+  goes only on soil tiles clear of doors, exits, services, forage, the house yard, the
+  greenhouse, the building sites, the pond stage's spot and water banks. Counts: 160 grown
+  trees (82 pine, 42 birch, 36 oak), 70 young, 60 stumps, 350 rocks, 300 weeds, 450 twigs.
+  Grown trees never touch (8 directions); stand and groves sit on a staggered grid 2 apart,
+  some points dropped or nudged a tile. No yew (decision 6): `mahogany` is player planted
+  only (note 36) and the map contract rejects it. Foot shadows (`src/scenes/footshadow.ts`):
+  one texture per size, made on first use, an oval with two stepped alphas, at decal depth,
+  centred 2 px under the trunk base (the sheet anchor); drawn under grown glimpse trees,
+  under the edge-wood sprites, and, in spring with the glimpse art on, under stumps.
+  Follow-up the same day: the script was run again (same seed). The stone field keeps its
+  count (4 in 5 of its tiles) but draws tiles by weight (key r^(1/w)): the weight falls
+  off from the field's middle and a finer noise (2 tile cells) lifts or drops it, so the
+  middle is thick, the edge ragged and open patches show. The pine stand's rows each take
+  a random shift and its points are nudged across (1 in 2) and up or down (2 in 5), so no
+  row lines up; four small clearings (radius 1.5 to 2.5) take no grown tree, and any
+  shortfall from the grid fills from free stand tiles, so the stand keeps its 70. Counts
+  unchanged (now 91 grown pine, 35 oak, 34 birch). Stump shadows are 28 by 10 px and darker
+  (alphas 0.22 and 0.4; trees keep 40 by 16, 0.16 and 0.3). Decision 7 is built: `newGame`
+  adds the farm map's weed and twig markers, the weeds marked `native: true`
+  (`src/core/weeds.ts`); a native weed is skipped by the nightly spread, and weeds that
+  appear later (spread, day 1 scatter) carry no mark and spread as before. Area maps are
+  unchanged (their marker weeds still spread). Saves: the mark is an optional field on a
+  saved weed, so no version change; a save loads its own weed and twig lists, and one with
+  no `weeds` or `twigs` field now loads with none instead of the new game's (so no
+  existing save gains weeds).

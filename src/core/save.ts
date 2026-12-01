@@ -379,6 +379,9 @@ export function newGame(
     players: Players;
     playerMarriage: PlayerMarriageBook;
   };
+  // The farm's day 1 weeds and twigs (note 119, decision 7). Its weeds never spread.
+  for (const s of farmMap.litter.weeds) world.weeds.add(s.x, s.y, true);
+  for (const s of farmMap.litter.twigs) world.twigs.add(s.x, s.y);
   // Accessors, not a spread: a spread would copy the values and cut the link.
   Object.defineProperties(
     world,
@@ -1051,9 +1054,11 @@ export function deserialize(text: string): GameState | undefined {
   g.skills.load(skills as ReturnType<Skills["save"]>);
   if (Array.isArray(raw.trees)) g.trees.load(validTrees(raw.trees));
   if (Array.isArray(raw.ground)) g.ground.load(validPiles(raw.ground));
-  if (Array.isArray(raw.weeds)) g.weeds.load(validWeeds(raw.weeds));
+  // A save with no weeds or twigs field keeps none: the farm's day 1 weeds and
+  // twigs (note 119, decision 7) belong to a new game only.
+  g.weeds.load(Array.isArray(raw.weeds) ? validWeeds(raw.weeds) : []);
   if (Array.isArray(raw.grass)) g.grass.load(validWeeds(raw.grass));
-  if (Array.isArray(raw.twigs)) g.twigs.load(validTwigs(raw.twigs));
+  g.twigs.load(Array.isArray(raw.twigs) ? validTwigs(raw.twigs) : []);
   // An area missing from the save keeps its starting world.
   if (isObject(raw.areas))
     for (const [id, a] of Object.entries(raw.areas)) {

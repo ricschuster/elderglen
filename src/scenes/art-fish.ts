@@ -1,4 +1,5 @@
 import type Phaser from "phaser";
+import { paintCanvas } from "./art-sheets";
 
 /**
  * Painted 16x16 item pictures for the fish (note 99, "Fish pictures"). There are
@@ -401,7 +402,7 @@ export function colourOf(
 export function paintFish(scene: Phaser.Scene): void {
   for (const [id, k] of Object.entries(FISH_LOOKS)) {
     const rows = SHAPES[k.shape];
-    const t = scene.textures.createCanvas(fishKey(id), SIZE, SIZE)!;
+    const t = paintCanvas(scene, fishKey(id), SIZE, SIZE);
     const c = t.getContext();
     const y0 = Math.floor((SIZE - rows.length) / 2) + 1;
     c.fillStyle = "#00000030";

@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { DEBUG_TOOLS } from "./core/debugtools";
 import { BedScene } from "./scenes/BedScene";
+import { BootScene } from "./scenes/BootScene";
 import { BinScene } from "./scenes/BinScene";
 import { EndScene } from "./scenes/EndScene";
 import { HeartEventScene } from "./scenes/HeartEventScene";
@@ -89,6 +90,8 @@ const game = new Phaser.Game({
     height: "100%",
   },
   scene: [
+    // Loads the art sheets, then starts the next scene in this list.
+    BootScene,
     ...first,
     TitleScene,
     FarmChoiceScene,

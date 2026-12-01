@@ -1,4 +1,5 @@
 import type Phaser from "phaser";
+import { paintCanvas } from "./art-sheets";
 
 /**
  * Painted 16x16 sprites for the mine creatures. Each is a small character
@@ -327,7 +328,7 @@ export function creatureKey(kind: string): string {
 }
 
 function paintOne(scene: Phaser.Scene, kind: string, s: Sprite): void {
-  const t = scene.textures.createCanvas(creatureKey(kind), SIZE, SIZE)!;
+  const t = paintCanvas(scene, creatureKey(kind), SIZE, SIZE);
   const c = t.getContext();
   const width = Math.max(...s.rows.map((r) => r.length));
   const x0 = Math.floor((SIZE - width) / 2);

@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { paintCanvas } from "./art-sheets";
 
 /** Painted pixel-art farm animals and the horse, drawn in code like art.ts. */
 
@@ -26,7 +27,7 @@ function paintGrid(scene: Phaser.Scene, key: string, g: Grid): void {
   const h = g.rows.length;
   const w = Math.max(...g.rows.map((r) => r.length));
   const at = (x: number, y: number) => (g.rows[y] ?? "").charAt(x) || ".";
-  const t = scene.textures.createCanvas(key, w + 2, h + 2)!;
+  const t = paintCanvas(scene, key, w + 2, h + 2);
   const c = t.getContext();
   const put = (colour: string, x: number, y: number) => {
     c.fillStyle = colour;

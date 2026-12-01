@@ -26,6 +26,11 @@ export const MIXED_SEED = "mixed-seed";
 export interface Weed {
   x: number;
   y: number;
+  /**
+   * True for a weed that came with the farm on day 1 (note 119, decision 7): it
+   * never spreads. Absent on every weed that appeared later, and in older saves.
+   */
+  native?: true;
 }
 
 /** The farm's weeds. */
@@ -37,7 +42,14 @@ export class Weeds {
   }
 
   load(saved: Weed[]): void {
-    this.weeds = new Map(saved.map((w) => [tileKey(w.x, w.y), { ...w }]));
+    this.weeds = new Map(
+      saved.map((w) => [
+        tileKey(w.x, w.y),
+        w.native === true
+          ? { x: w.x, y: w.y, native: true }
+          : { x: w.x, y: w.y },
+      ]),
+    );
   }
 
   *each(): Generator<Weed> {
@@ -52,10 +64,13 @@ export class Weeds {
     return this.weeds.size;
   }
 
-  /** Put a weed on a tile. Returns false if one is already there. */
-  add(x: number, y: number): boolean {
+  /**
+   * Put a weed on a tile. Returns false if one is already there. `native` marks
+   * a weed the farm starts with, which never spreads.
+   */
+  add(x: number, y: number, native = false): boolean {
     if (this.at(x, y)) return false;
-    this.weeds.set(tileKey(x, y), { x, y });
+    this.weeds.set(tileKey(x, y), native ? { x, y, native: true } : { x, y });
     return true;
   }
 
@@ -71,8 +86,8 @@ export class Weeds {
 
   /**
    * Overnight, for the new day. Winter day 1 clears everything. Otherwise
-   * every weed may spread to one free tile next to it (rain and summer make
-   * that likelier), then day 1 of spring, summer and fall scatters
+   * every weed that did not come with the farm may spread to one free tile
+   * next to it (rain and summer make that likelier), then day 1 of spring, summer and fall scatters
    * `DAY_ONE_WEEDS` more, capped by the free tiles. `free` says whether a
    * tile can take a weed; a weed already there is never free.
    */
@@ -96,6 +111,7 @@ export class Weeds {
     const open = (x: number, y: number) => !this.at(x, y) && free(x, y);
     // A weed that spread tonight does not spread again tonight.
     for (const w of [...this.weeds.values()]) {
+      if (w.native) continue;
       if (random() >= chance) continue;
       const near = [
         { x: w.x + 1, y: w.y },

@@ -132,11 +132,16 @@ describe("guest copies follow the host's result", () => {
               fm.isTillable(x + i, y) &&
               !g.trees.at(x + i, y) &&
               !g.rocks.at(x + i, y) &&
+              !g.weeds.at(x + i, y) &&
+              !g.twigs.at(x + i, y) &&
               !g.farm.plotAt(x + i, y),
           )
         )
           row = { x, y };
     expect(row).toBeDefined();
+    // Ann gets the farm on joining and again when Bo joins, Bo once: wait for all three
+    // (a bigger farm, with its day 1 weeds and twigs, can still be on its way).
+    await until(() => farms() === 3, 3000);
     const sentFarms = farms();
     const day = g.day.clock.day;
     const sameAsHost = async (what: string) => {

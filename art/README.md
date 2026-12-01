@@ -1,0 +1,62 @@
+# art
+
+The game's picture sheets (note 115, `docs/design/115_sprite_sheet_pipeline.md`;
+first used by note 119, `docs/design/119_first_glimpse.md`).
+
+- One folder per family: `art/<family>/<family>-<kind>[-<season>].png`.
+- Beside each PNG sits a name file with the same name, `.json`:
+  `{ "cell": [16, 16], "names": ["icon-carp", ...] }`. The names are the full
+  texture keys the game asks for, in cell order, 16 cells to a row, filled left
+  to right. Pictures smaller than the cell sit bottom centre.
+- Optional `"anchors": { "<key>": [x, y] }` in a name file: a picture's foot
+  point (trunk base, wall foot centre) in its cell's pixels; checked to name a
+  key and lie inside the cell; read in the game with `artAnchor(key)`
+  (`src/scenes/art-sheets.ts`).
+- The boot scene loads every sheet and registers each named cell under its key
+  before the code painters run; a painter skips a key a sheet gave.
+- `tests/artsheets.test.ts` checks every name file: no duplicate names, and the
+  PNG size must match the cell count.
+- Debug menu, Art: the count of keys by source and the keys from sheets.
+  Debug, "Glimpse art off" skips the sheets so the placeholders show (reload
+  to apply).
+
+## Export (note 119 step 2)
+
+`npm run art:export` (`scripts/art/export_glimpse.py`) writes the sheets below
+from the indexed sources in `art-source/`, rendered on the `home` palette
+variant, as RGBA. Do not edit these PNGs by hand: edit the source and rerun.
+Seasonal keys carry the season, so a key is never in two sheets. All keys here
+are new; no painter makes them.
+
+| Sheet | Cell | Keys | Source |
+| --- | --- | --- | --- |
+| `trees/trees-spring` | 48 by 80 | `tree-oak-grown-spring`, `tree-birch-grown-spring`, `tree-pine-grown-spring`, `tree-yew-grown-spring` | `objects/oak.png`, `birch.png`, `pine.png`, `yew.png` |
+| `buildings/buildings-spring` | 118 by 70 | `building-cottage-spring` | `objects/cottage.png` |
+| `ground/ground-<g>-spring` | 16 by 16 | `ground-<g>-spring-<piece>` for `g` in `grass` (56), `path` (46), `earth` (4), `tilled` (51), `wet` (51), `water` (48) | `terrain/<g>-spring.png` (wet: the tilled pieces) |
+| `ground/ground-grass-shade-spring` | 16 by 16 | `ground-grass-shade-spring-<piece>` (56) | `terrain/grass-shade-spring.png` |
+
+**Trees and cottage.** Trees share one 48 by 80 cell, each picture bottom
+centre, so every trunk base anchor (oak (24, 71), birch (18, 79), pine and yew
+from the sources) lands on the cell's bottom centre pixel (24, 79): drawing
+with origin (0.5, 1) puts the trunk base on the foot point. The cottage's
+anchor is (59, 69), its bottom centre. Both are in the name files' `anchors`.
+
+**Ground pieces.** `<piece>` is the piece name in the source sheet, kept in its
+order. The first 15 are the dual grid pieces by corner mask (`pieces` in
+`art-source/terrain/dualgrid-rules.json`; bits tl 8, tr 4, bl 2, br 1, a bit
+set where that corner cell has the ground): 1 `corner-br`, 2 `corner-bl`,
+3 `edge-bottom`, 4 `corner-tr`, 5 `edge-right`, 6 `join-trbl`, 7 `inner-tl`,
+8 `corner-tl`, 9 `join-tlbr`, 10 `edge-left`, 11 `inner-tr`, 12 `edge-top`,
+13 `inner-bl`, 14 `inner-br`, 15 `full` (mask m is cell m minus 1). Then the
+diagonal cells `diag-<piece>` (rules `diagonal.pieces`), variants
+`<piece>-v2` and on (rules `variants`), and for grass the `diag-*-strip` cells.
+Earth (the base under every cell) has only `full` and three variants. A piece
+sits on a cell corner, half a tile up and left of the cell (px `dualgrid`).
+
+The draw time recolours are baked in: grass is turf recoloured to meadow, and
+wet is tilled recoloured soil to wet (rules `recolour`); draw order is earth,
+path, tilled, wet, water, grass. The grass shade sheet is a mask (opaque black
+pixels): before grass is drawn, the ground under its pixels goes one step down
+(rules `lip`), which the game has to approximate (a dark tint, say) since RGBA
+has no palette steps. The grass tone zones, wildflower decor and the pond's
+free outline are per world pixel (px `dualgrid`), not pieces, so not in sheets.

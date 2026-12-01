@@ -15,6 +15,7 @@ import { stageList } from "../core/stages";
 import { allItems, ITEM_GROUPS } from "../core/items";
 import { QUALITIES, withQuality, type Quality } from "../core/quality";
 import { frame, Menu, type Row } from "./panel";
+import { artSources, glimpseArtOff, setGlimpseArtOff } from "./art-sheets";
 import { STATE_KEY } from "./state";
 
 /**
@@ -35,6 +36,8 @@ export class DebugScene extends Phaser.Scene {
   /** The item group open in the picker, or undefined on the group list. */
   private group: string | undefined;
   private quality: Quality = "normal";
+  /** The Art list is open (note 119): the keys that came from sheets. */
+  private artList = false;
 
   constructor() {
     super("debug");
@@ -47,6 +50,7 @@ export class DebugScene extends Phaser.Scene {
     this.stageGroup = undefined;
     this.group = undefined;
     this.quality = "normal";
+    this.artList = false;
   }
 
   create(): void {
@@ -72,6 +76,12 @@ export class DebugScene extends Phaser.Scene {
 
   /** Esc: leave the item picker, or close the menu from the top list. */
   private back(): void {
+    if (this.artList) {
+      this.artList = false;
+      this.menu.cursor = 0;
+      this.say("");
+      return;
+    }
     if (this.stages) {
       if (this.stageGroup !== undefined) this.stageGroup = undefined;
       else this.stages = false;
@@ -106,11 +116,13 @@ export class DebugScene extends Phaser.Scene {
     const g = this.state;
     this.money.setText(`Money ${g.money}g`);
     this.menu.setRows(
-      this.stages
-        ? this.stageRows()
-        : this.picker
-          ? this.pickerRows()
-          : this.toolRows(),
+      this.artList
+        ? this.artRows()
+        : this.stages
+          ? this.stageRows()
+          : this.picker
+            ? this.pickerRows()
+            : this.toolRows(),
     );
   }
 
@@ -176,6 +188,21 @@ export class DebugScene extends Phaser.Scene {
               this.menu.cursor = 0;
               this.message.setText("");
               this.refresh();
+            },
+          },
+        ],
+      },
+      this.artRow(),
+      {
+        label: "Glimpse art off",
+        detail: `${glimpseArtOff() ? "set, placeholders show" : "not set, sheets load"} (reload to apply)`,
+        buttons: [
+          {
+            text: glimpseArtOff() ? "Clear" : "Set",
+            toggle: true,
+            run: () => {
+              setGlimpseArtOff(!glimpseArtOff());
+              this.say("Reload the page to apply.");
             },
           },
         ],
@@ -274,6 +301,36 @@ export class DebugScene extends Phaser.Scene {
         ],
       },
     ];
+  }
+
+  /** Art sources (note 119): the count of texture keys by sheet and painter. */
+  private artRow(): Row {
+    const counts = artSources.counts();
+    return {
+      label: "Art",
+      detail:
+        counts.map((c) => `${c.source} ${c.count}`).join(", ") || "none yet",
+      buttons: [
+        {
+          text: "Sheet keys",
+          enabled: artSources.sheetKeys().length > 0,
+          run: () => {
+            this.artList = true;
+            this.menu.cursor = 0;
+            this.say("");
+          },
+        },
+      ],
+    };
+  }
+
+  /** Every key a sheet gave; "sheet only" marks keys no painter makes. */
+  private artRows(): Row[] {
+    return artSources.sheetKeys().map((k) => ({
+      label: k.key,
+      detail: `${k.sheet}${k.painterToo ? "" : ", sheet only"}`,
+      buttons: [],
+    }));
   }
 
   /** A top level row that hands out one plain item in big steps (wood and stone build most things). */

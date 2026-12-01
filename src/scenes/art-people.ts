@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { artSources, paintCanvas } from "./art-sheets";
 
 /**
  * Painted 16x16 people: the villagers, the player and the worn-hat shape.
@@ -384,8 +385,10 @@ export function paintPerson(
   key: string,
   look: PersonLook,
 ): void {
-  if (scene.textures.exists(key)) scene.textures.remove(key);
-  const t = scene.textures.createCanvas(key, SIZE, SIZE)!;
+  // A repaint replaces a painted person, but never a sheet's picture.
+  if (scene.textures.exists(key) && !artSources.fromSheet(key))
+    scene.textures.remove(key);
+  const t = paintCanvas(scene, key, SIZE, SIZE);
   const c = t.getContext();
   const g = personGrid(look);
   const filled = (x: number, y: number) =>
@@ -431,8 +434,9 @@ const HAT_COLOURS: Record<string, string> = {
 };
 
 function paintHat(scene: Phaser.Scene): void {
-  if (scene.textures.exists(HAT_KEY)) scene.textures.remove(HAT_KEY);
-  const t = scene.textures.createCanvas(HAT_KEY, 12, HAT_ROWS.length)!;
+  if (scene.textures.exists(HAT_KEY) && !artSources.fromSheet(HAT_KEY))
+    scene.textures.remove(HAT_KEY);
+  const t = paintCanvas(scene, HAT_KEY, 12, HAT_ROWS.length);
   const c = t.getContext();
   HAT_ROWS.forEach((row, y) =>
     [...row].forEach((ch, x) => {
