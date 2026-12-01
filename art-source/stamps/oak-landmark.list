@@ -1,0 +1,544 @@
+# Landmark oak crown (oak-seed.py): body fill, then lobed clumps on a jittered 6 px
+# lattice, bottom to top. Use with --mass ../objects/oak-landmark-mass.png.
+# Columns: stamp x y [shift] (px stamp --list).
+body.png -2 0
+body.png 3 0
+body.png 8 0
+body.png 13 0
+body.png 18 0
+body.png 23 0
+body.png 28 0
+body.png 33 0
+body.png 38 0
+body.png 43 0
+body.png 48 0
+body.png 53 0
+body.png 58 0
+body.png 63 0
+body.png 68 0
+body.png 73 0
+body.png 78 0
+body.png 83 0
+body.png 88 0
+body.png 93 0
+body.png 1 4
+body.png 6 4
+body.png 11 4
+body.png 16 4
+body.png 21 4
+body.png 26 4
+body.png 31 4
+body.png 36 4
+body.png 41 4
+body.png 46 4
+body.png 51 4
+body.png 56 4
+body.png 61 4
+body.png 66 4
+body.png 71 4
+body.png 76 4
+body.png 81 4
+body.png 86 4
+body.png 91 4
+body.png -2 8
+body.png 3 8
+body.png 8 8
+body.png 13 8
+body.png 18 8
+body.png 23 8
+body.png 28 8
+body.png 33 8
+body.png 38 8
+body.png 43 8
+body.png 48 8
+body.png 53 8
+body.png 58 8
+body.png 63 8
+body.png 68 8
+body.png 73 8
+body.png 78 8
+body.png 83 8
+body.png 88 8
+body.png 93 8
+body.png 1 12
+body.png 6 12
+body.png 11 12
+body.png 16 12
+body.png 21 12
+body.png 26 12
+body.png 31 12
+body.png 36 12
+body.png 41 12
+body.png 46 12
+body.png 51 12
+body.png 56 12
+body.png 61 12
+body.png 66 12
+body.png 71 12
+body.png 76 12
+body.png 81 12
+body.png 86 12
+body.png 91 12
+body.png -2 16
+body.png 3 16
+body.png 8 16
+body.png 13 16
+body.png 18 16
+body.png 23 16
+body.png 28 16
+body.png 33 16
+body.png 38 16
+body.png 43 16
+body.png 48 16
+body.png 53 16
+body.png 58 16
+body.png 63 16
+body.png 68 16
+body.png 73 16
+body.png 78 16
+body.png 83 16
+body.png 88 16
+body.png 93 16
+body.png 1 20
+body.png 6 20
+body.png 11 20
+body.png 16 20
+body.png 21 20
+body.png 26 20
+body.png 31 20
+body.png 36 20
+body.png 41 20
+body.png 46 20
+body.png 51 20
+body.png 56 20
+body.png 61 20
+body.png 66 20
+body.png 71 20
+body.png 76 20
+body.png 81 20
+body.png 86 20
+body.png 91 20
+body.png -2 24
+body.png 3 24
+body.png 8 24
+body.png 13 24
+body.png 18 24
+body.png 23 24
+body.png 28 24
+body.png 33 24
+body.png 38 24
+body.png 43 24
+body.png 48 24
+body.png 53 24
+body.png 58 24
+body.png 63 24
+body.png 68 24
+body.png 73 24
+body.png 78 24
+body.png 83 24
+body.png 88 24
+body.png 93 24
+body.png 1 28
+body.png 6 28
+body.png 11 28
+body.png 16 28
+body.png 21 28
+body.png 26 28
+body.png 31 28
+body.png 36 28
+body.png 41 28
+body.png 46 28
+body.png 51 28
+body.png 56 28
+body.png 61 28
+body.png 66 28
+body.png 71 28
+body.png 76 28
+body.png 81 28
+body.png 86 28
+body.png 91 28
+body.png -2 32
+body.png 3 32
+body.png 8 32
+body.png 13 32
+body.png 18 32
+body.png 23 32
+body.png 28 32
+body.png 33 32
+body.png 38 32
+body.png 43 32
+body.png 48 32
+body.png 53 32
+body.png 58 32
+body.png 63 32
+body.png 68 32
+body.png 73 32
+body.png 78 32
+body.png 83 32
+body.png 88 32
+body.png 93 32
+body.png 1 36
+body.png 6 36
+body.png 11 36
+body.png 16 36
+body.png 21 36
+body.png 26 36
+body.png 31 36
+body.png 36 36
+body.png 41 36
+body.png 46 36
+body.png 51 36
+body.png 56 36
+body.png 61 36
+body.png 66 36
+body.png 71 36
+body.png 76 36
+body.png 81 36
+body.png 86 36
+body.png 91 36
+body.png -2 40
+body.png 3 40
+body.png 8 40
+body.png 13 40
+body.png 18 40
+body.png 23 40
+body.png 28 40
+body.png 33 40
+body.png 38 40
+body.png 43 40
+body.png 48 40
+body.png 53 40
+body.png 58 40
+body.png 63 40
+body.png 68 40
+body.png 73 40
+body.png 78 40
+body.png 83 40
+body.png 88 40
+body.png 93 40
+body.png 1 44
+body.png 6 44
+body.png 11 44
+body.png 16 44
+body.png 21 44
+body.png 26 44
+body.png 31 44
+body.png 36 44
+body.png 41 44
+body.png 46 44
+body.png 51 44
+body.png 56 44
+body.png 61 44
+body.png 66 44
+body.png 71 44
+body.png 76 44
+body.png 81 44
+body.png 86 44
+body.png 91 44
+body.png -2 48
+body.png 3 48
+body.png 8 48
+body.png 13 48
+body.png 18 48
+body.png 23 48
+body.png 28 48
+body.png 33 48
+body.png 38 48
+body.png 43 48
+body.png 48 48
+body.png 53 48
+body.png 58 48
+body.png 63 48
+body.png 68 48
+body.png 73 48
+body.png 78 48
+body.png 83 48
+body.png 88 48
+body.png 93 48
+body.png 1 52
+body.png 6 52
+body.png 11 52
+body.png 16 52
+body.png 21 52
+body.png 26 52
+body.png 31 52
+body.png 36 52
+body.png 41 52
+body.png 46 52
+body.png 51 52
+body.png 56 52
+body.png 61 52
+body.png 66 52
+body.png 71 52
+body.png 76 52
+body.png 81 52
+body.png 86 52
+body.png 91 52
+body.png -2 56
+body.png 3 56
+body.png 8 56
+body.png 13 56
+body.png 18 56
+body.png 23 56
+body.png 28 56
+body.png 33 56
+body.png 38 56
+body.png 43 56
+body.png 48 56
+body.png 53 56
+body.png 58 56
+body.png 63 56
+body.png 68 56
+body.png 73 56
+body.png 78 56
+body.png 83 56
+body.png 88 56
+body.png 93 56
+oak-a.png -2 57 1
+oak-c.png 2 56 1
+oak-a.png 10 56 0
+oak-c.png 14 57 0
+oak-a.png 22 56 0
+oak-a.png 27 56 0
+oak-b.png 33 55 0
+oak-a.png 38 55 0
+oak-a.png 45 56 0
+oak-c.png 51 57 0
+oak-a.png 57 57 0
+oak-b.png 63 55 0
+oak-c.png 70 56 0
+oak-b.png 75 56 0
+oak-b.png 81 57 -1
+oak-a.png 88 57 0
+oak-c.png 94 57 1
+oak-b.png -1 51 -1
+oak-c.png 5 52 0
+oak-a.png 13 51 1
+oak-a.png 17 51 0
+oak-a.png 24 53 0
+oak-a.png 31 52 0
+oak-c.png 35 51 0
+oak-a.png 43 52 0
+oak-a.png 49 53 0
+oak-b.png 53 53 0
+oak-a.png 60 51 0
+oak-c.png 66 52 0
+oak-a.png 71 52 0
+oak-a.png 77 53 1
+oak-b.png 83 53 1
+oak-b.png 90 52 0
+oak-b.png -3 47 0
+oak-a.png 4 47 1
+oak-b.png 8 48 0
+oak-a.png 16 48 1
+oak-a.png 21 49 0
+oak-a.png 27 48 0
+oak-a.png 32 47 1
+oak-b.png 40 47 -1
+oak-a.png 45 47 -1
+oak-c.png 51 48 -1
+oak-b.png 57 48 1
+oak-a.png 62 48 1
+oak-c.png 69 49 0
+oak-b.png 74 47 1
+oak-a.png 80 49 1
+oak-a.png 88 49 1
+oak-b.png 94 48 0
+oak-b.png 1 45 0
+oak-b.png 5 44 -1
+oak-a.png 12 44 0
+oak-b.png 17 43 0
+oak-b.png 25 43 0
+oak-c.png 29 44 1
+oak-a.png 37 44 0
+oak-b.png 41 44 -1
+oak-b.png 47 44 1
+oak-b.png 53 43 -1
+oak-b.png 59 44 -1
+oak-c.png 66 43 0
+oak-a.png 71 45 0
+oak-c.png 79 44 0
+oak-a.png 85 43 0
+oak-b.png 89 43 0
+oak-c.png -2 41 0
+oak-a.png 4 39 -1
+oak-b.png 9 41 0
+oak-a.png 15 39 0
+oak-c.png 21 40 0
+oak-a.png 26 40 0
+oak-a.png 32 39 0
+oak-a.png 40 41 0
+oak-a.png 46 40 0
+oak-b.png 51 41 0
+oak-c.png 58 41 0
+oak-b.png 62 40 0
+oak-a.png 69 39 0
+oak-a.png 75 41 1
+oak-a.png 82 40 0
+oak-a.png 86 40 0
+oak-a.png 94 40 0
+oak-c.png 0 36 1
+oak-b.png 5 37 1
+oak-a.png 13 35 1
+oak-a.png 17 37 0
+oak-a.png 23 37 0
+oak-a.png 30 37 0
+oak-a.png 37 35 1
+oak-a.png 41 36 0
+oak-a.png 47 37 1
+oak-a.png 53 35 1
+oak-b.png 59 36 0
+oak-b.png 67 37 0
+oak-a.png 72 36 1
+oak-a.png 77 36 1
+oak-b.png 85 35 0
+oak-a.png 90 37 0
+oak-c.png -2 33 0
+oak-b.png 4 33 0
+oak-b.png 10 31 0
+oak-b.png 15 33 1
+oak-c.png 21 32 -1
+oak-c.png 28 33 0
+oak-a.png 33 32 0
+oak-a.png 40 32 0
+oak-b.png 44 31 1
+oak-b.png 50 33 0
+oak-c.png 56 33 1
+oak-a.png 62 33 0
+oak-c.png 69 32 0
+oak-b.png 74 32 1
+oak-c.png 80 32 0
+oak-a.png 88 33 0
+oak-b.png 92 33 -1
+oak-c.png -1 27 0
+oak-a.png 6 27 -1
+oak-c.png 12 29 -1
+oak-c.png 18 28 0
+oak-b.png 23 27 0
+oak-a.png 29 29 0
+oak-a.png 36 28 0
+oak-c.png 41 28 -1
+oak-a.png 49 29 0
+oak-b.png 53 29 0
+oak-c.png 60 27 1
+oak-b.png 66 28 0
+oak-b.png 72 28 0
+oak-a.png 78 27 1
+oak-a.png 83 29 1
+oak-a.png 89 28 -1
+oak-b.png -4 24 0
+oak-b.png 3 25 0
+oak-c.png 9 23 0
+oak-a.png 15 25 0
+oak-c.png 21 25 1
+oak-a.png 26 25 0
+oak-b.png 32 25 1
+oak-b.png 38 23 0
+oak-a.png 44 23 0
+oak-c.png 51 23 -1
+oak-a.png 57 23 0
+oak-a.png 63 24 0
+oak-a.png 69 25 1
+oak-b.png 76 25 1
+oak-a.png 82 23 -1
+oak-a.png 88 24 0
+oak-a.png 94 23 1
+oak-c.png -1 21 0
+oak-b.png 5 21 1
+oak-c.png 12 19 1
+oak-b.png 17 20 0
+oak-a.png 24 21 1
+oak-c.png 29 21 0
+oak-a.png 35 19 1
+oak-b.png 43 20 -1
+oak-c.png 49 20 0
+oak-c.png 53 21 -1
+oak-a.png 61 20 0
+oak-a.png 65 19 -1
+oak-c.png 71 20 1
+oak-b.png 79 20 0
+oak-b.png 84 19 1
+oak-c.png 90 19 0
+oak-b.png -3 15 -1
+oak-a.png 2 17 0
+oak-a.png 8 16 0
+oak-b.png 16 15 1
+oak-c.png 22 17 0
+oak-c.png 28 17 0
+oak-a.png 32 15 0
+oak-a.png 40 17 1
+oak-a.png 46 17 1
+oak-c.png 51 17 0
+oak-a.png 56 17 0
+oak-b.png 62 15 1
+oak-b.png 69 15 0
+oak-a.png 74 15 0
+oak-b.png 81 15 1
+oak-a.png 87 16 0
+oak-a.png 92 17 1
+oak-a.png 0 13 0
+oak-a.png 7 11 1
+oak-b.png 11 13 0
+oak-a.png 19 13 0
+oak-a.png 24 12 0
+oak-c.png 29 13 0
+oak-a.png 37 12 1
+oak-a.png 41 12 0
+oak-a.png 48 13 0
+oak-c.png 54 12 0
+oak-c.png 60 11 0
+oak-b.png 65 12 0
+oak-b.png 73 11 1
+oak-a.png 79 13 0
+oak-c.png 83 12 1
+oak-c.png 89 11 -1
+oak-b.png -4 8 -1
+oak-a.png 4 8 0
+oak-a.png 8 7 0
+oak-b.png 14 7 1
+oak-a.png 20 8 0
+oak-a.png 27 8 1
+oak-a.png 33 7 0
+oak-a.png 39 7 0
+oak-b.png 44 9 1
+oak-c.png 50 7 0
+oak-b.png 56 9 1
+oak-c.png 64 8 0
+oak-a.png 69 9 0
+oak-a.png 76 8 0
+oak-b.png 81 9 0
+oak-a.png 88 8 0
+oak-b.png 94 8 0
+oak-b.png -1 4 0
+oak-a.png 6 3 0
+oak-a.png 13 3 1
+oak-a.png 19 3 -1
+oak-c.png 23 5 0
+oak-b.png 29 4 1
+oak-a.png 36 3 1
+oak-a.png 42 3 0
+oak-a.png 47 5 0
+oak-b.png 53 3 1
+oak-a.png 59 4 -1
+oak-b.png 65 4 0
+oak-c.png 73 4 -1
+oak-a.png 78 5 1
+oak-a.png 85 4 1
+oak-a.png 90 5 0
+oak-a.png -4 -1 0
+oak-a.png 4 0 -1
+oak-c.png 9 -1 1
+oak-c.png 14 -1 0
+oak-b.png 20 1 1
+oak-b.png 28 0 0
+oak-a.png 33 -1 -1
+oak-a.png 39 -1 0
+oak-b.png 45 1 0
+oak-a.png 52 1 1
+oak-a.png 57 0 -1
+oak-a.png 63 -1 0
+oak-a.png 70 -1 0
+oak-a.png 74 -1 0
+oak-a.png 82 -1 1
+oak-a.png 87 -1 0
+oak-c.png 92 1 -1

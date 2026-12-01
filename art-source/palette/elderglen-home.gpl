@@ -170,3 +170,27 @@ Columns: 8
 167 194 105	meadow 5
 202 217 130	meadow 6
 232 235 160	meadow 7
+ 43  29  34	thatch 0
+ 66  43  41	thatch 1
+ 92  65  51	thatch 2
+120  91  62	thatch 3
+148 120  77	thatch 4
+176 150  99	thatch 5
+201 181 125	thatch 6
+222 209 155	thatch 7
+ 62  60  76	limewash 0
+ 99  92 112	limewash 1
+142 130 148	limewash 2
+181 166 148	limewash 3
+207 191 165	limewash 4
+224 213 186	limewash 5
+237 231 209	limewash 6
+158  95  32	bloom 0
+230 179  41	bloom 1
+252 232 101	bloom 2
+ 34  38  46	silver 0
+ 63  69  76	silver 1
+ 99 108 112	silver 2
+139 148 135	silver 3
+176 178 164	silver 4
+204 202 188	silver 5
