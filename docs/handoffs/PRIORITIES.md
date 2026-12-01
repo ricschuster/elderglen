@@ -15,7 +15,10 @@ loader (note 115 step 1), sheets exported from `art-source/`, trees by kind with
 edge woods as thinned tall sprites, dual grid ground and live tilled soil, the cottage as the
 farmhouse, then the owner's look on desktop and tablet. Everything else stays placeholder.
 The art drawing items below wait until it is done; the owner rated the v10 set good for now
-and expects a later art pass, maybe by an artist.
+and expects a later art pass, maybe by an artist. **Built 2026-12-01** (handoff 2026-12-01b):
+steps 1 to 5 (loader, export, trees, edge woods, zoned day 1 farm with day 1 weeds and twigs).
+**Next:** check the expert playtest failure and the casual sim money drop, then step 6
+(ground), step 7 (cottage), step 8 (owner's look).
 
 ## Art (owner, 2026-11-29; waits for the first glimpse)
 
