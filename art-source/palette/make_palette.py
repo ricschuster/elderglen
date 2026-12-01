@@ -133,6 +133,32 @@ RAMPS = [
     # the last free upper case letter (land ramps are upper case).
     ("meadow", "I", [152, 134, 116, 99, 89, 82, 76, 70], [88, 84, 82, 82, 78, 66, 52, 40],
      [26, 39, 54, 66, 78, 88, 95, 98]),
+    # THATCH and LIMEWASH (cottage, style target v10, note 117 owner answers): the new
+    # cottage's straw roof and its limewashed cob walls (P6). Upper case letters ran out at
+    # MEADOW's I, so land ramps from here take lower case letters (thatch t, limewash w);
+    # the core ramps stay the four named ones (s, h, c, n), not every lower case letter.
+    # THATCH: straw gold, eight steps for the courses, the eave's butt ends and the ridge;
+    # rule 1, hue bends from a brown wine shade (8) to pale straw (52). Its home variant is
+    # muted (P1: a roof is land).
+    ("thatch", "t", [8, 18, 26, 32, 37, 41, 46, 52], [78, 78, 76, 72, 66, 58, 46, 32],
+     [24, 36, 48, 60, 72, 83, 92, 98]),
+    # LIMEWASH: cream walls; the shade steps lean cool lilac grey (rule 1 for a white, as
+    # LINEN), the light steps warm cream. The worn ochre foot is DIRT (the material group).
+    ("limewash", "w", [262, 280, 300, 30, 38, 44, 50], [26, 20, 14, 16, 20, 18, 12],
+     [34, 48, 62, 76, 87, 94, 99]),
+    # BLOOM (grass round, style target v10, note 117 owner answers): the yellow of the
+    # wildflowers in the grass, a core ramp (life saturated, P1; never in a variant). No
+    # existing step fits: HAIR 5 is ochre (hue 36) and DIRT 4, the old pot gold, is land and
+    # muted in `home`. Three steps, buttercup yellow: y0 the warm shade under a petal, y1
+    # the body, y2 the lit petal (hue bends to pale lemon, rule 1). Letter y (yellow).
+    ("bloom", "y", [30, 44, 52], [80, 82, 60], [62, 90, 99]),
+    # SILVER (growable beech, style target v10, note 117 "Next" item 3): the beech's smooth
+    # pale silver grey bark (elephant skin), apart from the brown fissured BARK of the oaks
+    # and from STONE's warm grey (rocks, walls, the arch). A land ramp, letter v. Rule 1 for
+    # a grey: the shade steps lean cool blue grey, the mids a faint olive (lichen and the
+    # green cast of beech bark), the light a pale warm grey.
+    ("silver", "v", [222, 212, 196, 96, 70, 52], [30, 22, 14, 10, 9, 8],
+     [26, 40, 56, 71, 85, 94]),
 ]
 
 # Palette variants (note 117, regional palettes): the same entries at the same indices, with
@@ -176,6 +202,17 @@ VARIANTS = {
                  [18, 30, 42, 54, 70, 84]),
         "root": ([276, 286, 298, 310, 322, 334], [66, 64, 60, 52, 42, 30],
                  [22, 32, 44, 56, 70, 82]),
+        # The cottage (v10): straw thatch weathered to a muted gold (P1, saturation 36 to 50
+        # in the mids), its shade a cool brown; cream limewash a step under the ground's top
+        # (P5), its shade a cool lilac grey (P4).
+        "thatch": ([340, 4, 20, 30, 36, 40, 44, 48], [34, 38, 44, 48, 48, 44, 38, 30],
+                   [17, 26, 36, 47, 58, 69, 79, 87]),
+        "limewash": ([250, 262, 280, 32, 38, 42, 46], [22, 18, 12, 18, 20, 17, 12],
+                     [30, 44, 58, 71, 81, 88, 93]),
+        # The growable beech (v10): silver grey bark a touch lighter and cooler than the
+        # home stone (P4: cool shade, not grey mud), its top a step under the ground's (P5).
+        "silver": ([222, 214, 198, 100, 72, 54], [26, 18, 12, 9, 8, 8],
+                   [18, 30, 44, 58, 70, 80]),
     },
 }
 

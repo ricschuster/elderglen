@@ -14,10 +14,13 @@ The owner picks the art up next, ahead of the M3b list. Workflow locked 2026-11-
 `art-source/README.md`); note 115 (sprite sheet pipeline) settled; ground tiles in note 116.
 **Art direction set 2026-11-30** (note 117, ADR 0019): an old world pastoral in the spirit of
 The Lord of the Rings, land muted and life saturated, a palette per region as palette
-variants. **Style target v9** built (v8's scene in the `home` palette plus a standing stone).
-**Next:** the owner looks at v9 and picks the cottage roof (thatch or stone slate), then v10
-rounds (cottage, drystone wall and hedgerow, old oak, ruin, grass), then the note 115 build
-order (handoff 2026-11-30b).
+variants. **Version 10 rounds built 2026-11-30** (handoff 2026-11-30c): cottage, wall and
+hedgerow, landmark oak, arch, grass, four growable trees, with shape passes on all but
+the arch (birch shape pass 2026-11-30d). **Next:** the Scots pine and yew (structure and
+shape passes), the arch shape pass, the owner's look at the v10 targets, growth stages, then
+the note 115 build order.
+**Tree set settled 2026-11-30** (note 118): ring 1 is oak, birch, Scots pine, yew; beech and
+ash wait for ring 2. Art left: Scots pine and yew.
 
 ## NOW: finish M3b (agreed 2026-11-12)
 

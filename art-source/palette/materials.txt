@@ -31,3 +31,16 @@ wet,crop
 wet,leaf
 # The grass ground (grass ramp): pieces drawn on turf, recoloured to meadow step for step.
 turf,meadow
+# Boundaries (style target v10): the hedgerow's leaves, laid stems and hawthorn blossom.
+# The drystone wall is stone with leaf moss and lichen (the rock's group above).
+leaf,bark,linen
+# The cottage (style target v10): thatch roof with its ridge liggers (bark) and moss (leaf),
+# limewash walls worn to an ochre foot (dirt), oak lintel, door and window frames (siding),
+# glass, iron hinges, ring, chimney and doorstep (stone), the climbing rose (leaf, cloth).
+thatch,limewash,dirt,siding,glass,stone,leaf,cloth,bark
+# The mossy gateway arch (style target v10): stone with ivy and moss (leaf) and grass tufts at
+# its feet (meadow).
+stone,leaf,meadow
+# The growable beech (style target v10): silver bark with its crown (leaf) over the limbs and
+# a little moss at the foot.
+silver,leaf
