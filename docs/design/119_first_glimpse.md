@@ -29,6 +29,46 @@ build parts of notes 116 (ground) and 118 (trees by kind).
    canopy drops to about 40% opacity while the player's feet are inside the canopy's area
    and above the trunk base.
 
+5. **A zoned day 1 farm** (owner, 2026-12-01, from six Stardew day 1 screenshots kept as study
+   only in `docs/reference/stardew/screenshots/farm-day1/`, git-ignored). See "Zoned day 1
+   farm" below.
+
+## Zoned day 1 farm
+
+What the reference shows (Stardew standard farm, year 1 day 1): the farm is laid out in zones,
+and density depends on the zone. A stone field (small stones on most tiles, 2 by 2 boulders,
+almost no trees); a pine stand (almost all conifers, trunks about 2 tiles apart and staggered,
+big stumps and fallen logs between); broadleaf groves near the buildings (staggered about 2
+tiles apart, canopies overlapping, trunks still showing); meadow patches (big blocks of tall
+flowering grass); weeds, twigs and small stones on about every other tile everywhere; a few
+saplings. No two grown trees stand on neighbouring tiles. Every tree and stump has a soft foot
+shadow. Tree height matches ours (about 3 by 5 tiles); their player is 16 by 32, ours still
+16 by 16 (note 15 fixes that, the trees do not shrink).
+
+Ours today (standard farm, 3,448 farmable tiles): 250 trees (200 grown, 50 young), 45 stumps,
+200 rocks, 400 twigs, 150 weeds, about 30% of tiles; no tree has a `kind`, so all draw as oak.
+
+For the first glimpse (placeholder numbers, `07_tuning_numbers.md` gets them when built):
+
+- **Zones** on `farm.json`: a conifer stand (Scots pine and yew, pine about 3 to 1), broadleaf
+  groves near the house (oak and birch, now and then a pine), a stone field (dense rocks, a
+  few trees), meadow patches (weed clusters on the flowery grass ground), and open ground with
+  scattered debris. Zones are irregular blobs, not rectangles, and leave the house yard, the
+  paths, the pond banks and every door, exit and service tile clear.
+- **Kind from the zone**, written as a `kind` property on each `tree` marker (`oak`, `maple`
+  for birch, `pine`, `mahogany` for yew, note 118 ids).
+- **Spacing:** no two grown trees on neighbouring tiles (8 directions); groves staggered about
+  2 tiles apart; young trees may stand closer.
+- **Counts** about: 160 grown trees, 70 young (stages 3 and 4), 60 stumps, 350 rocks, 300
+  weeds, 450 twigs: about 40% of tiles. The wood stays about the same (fewer grown trees,
+  more young ones and stumps); clearing takes longer, as day 1 should.
+- **Foot shadows:** a soft dark oval under each big tree and stump, at decal depth, drawn
+  only with the glimpse art.
+- **How:** a one-off seeded script rewrites the markers in `farm.json` (committed maps are the
+  source, ADR 0014; the script goes in `scripts/drafts/` like `gen-farm-map.mjs`). Tests, the
+  sim and the playtests are checked for reliance on the old counts or positions. The Woodland
+  farm and Forest farmstead keep their markers for now.
+
 ## Defaults (not asked)
 
 - **Files** as note 115: sheets under `art/` at the repo root with a JSON name file each,
@@ -83,10 +123,12 @@ One task at a time, each by one sub-agent, checked before the next starts.
    `drawWorld`, the canopy fade, the tapper and ready marks on the trunk.
 4. **Edge woods.** Tile id 6 on the farm becomes depth-sorted tree sprites on a thinned,
    staggered grid with a woodland floor under them.
-5. **Ground.** The dual grid picker for grass, path and earth on the farm in spring, then
+5. **Zoned farm.** The marker rewrite, kinds by zone, the spacing rule and foot shadows
+   (decision 5).
+6. **Ground.** The dual grid picker for grass, path and earth on the farm in spring, then
    tilled soil, dry and wet, as a live dual grid layer.
-6. **Cottage.** The farmhouse as one sprite; the collision layer fitted to it.
-7. **Look.** Desktop and tablet screenshots in `art-source/build/review/` for the owner;
+7. **Cottage.** The farmhouse as one sprite; the collision layer fitted to it.
+8. **Look.** Desktop and tablet screenshots in `art-source/build/review/` for the owner;
    playtests still pass; weak spots written up.
 
 ## Built
