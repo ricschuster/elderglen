@@ -110,6 +110,7 @@ import { mapFiles, maps } from "../content/maps";
 import { START, baseMapId, safeSpawn } from "../core/maps";
 import { HAT_KEY } from "./art-people";
 import { DEPTH, sortDepth } from "./depth";
+import { CanopyFade } from "./canopy";
 import {
   WalkState,
   syncVillagers as syncVillagerSprites,
@@ -418,6 +419,8 @@ export class FarmScene extends Phaser.Scene {
   labelTags: { o: Phaser.GameObjects.Text; x: number; y: number }[] = [];
   /** The pictures of things on the map, redrawn by `drawGround`. */
   sprites: Phaser.GameObjects.Image[] = [];
+  /** The big tree sprites among `sprites` that fade with the player behind them (note 119). */
+  canopies = new CanopyFade();
   ground!: Phaser.GameObjects.Graphics;
   /** The light layer: glow rings of placed lights and the worn ring (note 89). */
   private glow!: Phaser.GameObjects.Graphics;
@@ -659,6 +662,7 @@ export class FarmScene extends Phaser.Scene {
     // Plots and forage sit on the tiles, under the player.
     this.ground = this.add.graphics().setDepth(DEPTH.decal);
     this.sprites = [];
+    this.canopies.clear();
     this.wash = this.add.graphics().setDepth(DEPTH.decal + 1);
     world.push(this.ground, this.wash);
     // A floor made in dangerous mode takes a red tint over the ground (placeholder).
@@ -1193,6 +1197,7 @@ export class FarmScene extends Phaser.Scene {
       .setPosition(this.pos.x, this.pos.y - (riding ? RIDER_LIFT : 0))
       .setDepth(depth);
     this.hat.setDepth(depth);
+    this.canopies.update(this.pos.x, this.pos.y, ts);
     this.drawHat();
     this.syncNet();
     // Until intents exist a guest can only walk and look (note 53).

@@ -36,6 +36,10 @@ import {
   type CabinStyle,
 } from "../core/cabins";
 import { tapReady } from "../core/tapper";
+import { dateOf } from "../core/calendar";
+import { MATURE_STAGE, type Tree } from "../core/trees";
+import { grownTreeKey } from "../core/treeart";
+import { artAnchor } from "./art-sheets";
 import { absoluteMinutes } from "../core/furnace";
 import { jobDone } from "../core/machines";
 import { CASK, caskDone } from "../core/cask";
@@ -97,6 +101,7 @@ export function drawGround(farm: FarmScene): void {
   farm.ground.clear();
   for (const image of farm.sprites) image.destroy();
   farm.sprites = [];
+  farm.canopies.clear();
   const ts = farm.map.tileSize;
   // A picture stands on its tile: a taller or wider one rises and spreads from the
   // tile's bottom centre, and sorts with the figures by that row (note 99).
@@ -166,6 +171,24 @@ export function drawGround(farm: FarmScene): void {
   if (farm.map.hasSoil) drawSoil(farm, put);
   drawWorld(farm, put);
   drawPonds(farm, put);
+  // Fade at once a canopy the player already stands behind, so a redraw never flickers.
+  farm.canopies.update(farm.pos.x, farm.pos.y, ts);
+}
+
+/** Pixels the tapper and its ready mark rise up a big tree's trunk from the foot (note 119). */
+const TRUNK_TAP_LIFT = 6;
+
+/**
+ * The sheet key for a grown tree of the glimpse art (note 119 step 3): a mature
+ * standing tree in spring whose key a sheet gave. Otherwise undefined, and the
+ * placeholder draws (other seasons, stages and stumps, or "Glimpse art off").
+ */
+function bigTreeKey(farm: FarmScene, t: Tree): string | undefined {
+  if (t.stage !== MATURE_STAGE || t.stump || t.large) return undefined;
+  const season = dateOf(farm.state.day.clock.day).season;
+  if (season !== "spring") return undefined;
+  const key = grownTreeKey(t.kind, season);
+  return farm.textures.exists(key) ? key : undefined;
 }
 
 /** Fish ponds (note 93): the pit while dug, then the water with its fish swimming in it. Placeholder art. */
@@ -272,11 +295,23 @@ export function drawWorld(
     put(m.x, m.y, machineKey(m.id));
     if (jobDone(farm.state, m)) put(m.x, m.y, MACHINE_READY_KEY);
   }
+  const ts = farm.map.tileSize;
   for (const t of farm.state.trees.each()) {
-    put(t.x, t.y, treeKey(t.stage, t.stump, t.large, t.regrow !== undefined));
+    const big = bigTreeKey(farm, t);
+    if (big) {
+      const image = put(t.x, t.y, big);
+      farm.canopies.add(image, artAnchor(big)?.[1] ?? image.height - 1, ts);
+    } else
+      put(t.x, t.y, treeKey(t.stage, t.stump, t.large, t.regrow !== undefined));
+    // On a big tree the tapper and its mark sit up the trunk, below the canopy.
+    const lift = big ? TRUNK_TAP_LIFT : 0;
     if (t.tap)
-      put(t.x, t.y, t.tap.heavy ? "tapper-on-tree-heavy" : "tapper-on-tree");
-    if (tapReady(farm.state, t)) put(t.x, t.y, MACHINE_READY_KEY);
+      put(
+        t.x,
+        t.y,
+        t.tap.heavy ? "tapper-on-tree-heavy" : "tapper-on-tree",
+      ).y -= lift;
+    if (tapReady(farm.state, t)) put(t.x, t.y, MACHINE_READY_KEY).y -= lift;
   }
   for (const p of farm.state.ground.each()) {
     const key = iconKey(p.id);

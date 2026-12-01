@@ -92,3 +92,12 @@ One task at a time, each by one sub-agent, checked before the next starts.
 ## Built
 
 (Filled in as steps land.)
+
+- **Step 3, trees.** `drawWorld` draws a mature standing tree in spring with
+  `tree-<art>-grown-spring` when a sheet gave the key (`grownTreeKey` and `treeArtOf` in
+  `src/core/treeart.ts`: oak, maple to birch, pine, mahogany to yew, no kind is oak); every
+  other case keeps the placeholder. The fade (`src/scenes/canopy.ts`): each big tree's area
+  above its trunk base (or the depth line, 4 px up, if higher) is listed under the tiles it
+  touches; each frame looks up only the feet's tile and sets alpha 0.4 on the trees the
+  feet are inside, 1 on the rest (instant, local player only). The tapper and ready mark
+  rise 6 px up the trunk of a big tree. Collision and depth unchanged.
