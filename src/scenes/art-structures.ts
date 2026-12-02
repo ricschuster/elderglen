@@ -5,6 +5,7 @@ import {
   houseOf,
   placeCottage,
 } from "../core/cottage";
+import { paintCliff } from "./art-cliff";
 import { artAnchor } from "./art-sheets";
 import { FADE_ALONE_DATA, WOOD_CANOPY_DATA } from "./art-terrain";
 import { sortDepth } from "./depth";
@@ -22,12 +23,13 @@ const IDS = [TILE.wall, TILE.roof, TILE.door, TILE.bed, TILE.scroll, TILE.bin];
  * What is built under the sky: house fronts, roofs, doors, stone walls, cliffs, bridges
  * and the bin (note 99). It paints only outdoor maps; `art-interiors.ts` paints the rest.
  * For now it stamps the old one picture tiles, except the farmhouse when `cottageDraws`
- * (note 119 step 7).
+ * (note 119 step 7) and the farm's north edge band as a rock cliff (step 11.2).
  */
 export const structuresPass: MapArtPass = {
   paint(env) {
     if (!env.outdoors) return;
     const skip = paintCottage(env);
+    for (const cell of paintCliff(env)) skip.add(cell);
     if (skip.size === 0) {
       stampPlaceholder(env, TILES_KEY, IDS);
       return;

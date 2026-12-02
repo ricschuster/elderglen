@@ -289,13 +289,13 @@ export const WOOD_SHADOW_DATA = "woodCanopyShadow";
 export const FADE_ALONE_DATA = "fadeAlone";
 
 /** The grass pieces the woodland floor is made of, darkened. */
-const FLOOR_KEYS = [
+export const FLOOR_KEYS = [
   "ground-grass-spring-full",
   ...[2, 3, 4, 5, 6, 7, 8].map((v) => `ground-grass-spring-full-v${v}`),
 ];
 
 /** How dark the woodland floor is: a multiply over the grass (deep green shade). */
-const FLOOR_SHADE = "rgb(92, 104, 96)";
+export const FLOOR_SHADE = "rgb(92, 104, 96)";
 
 /**
  * The farm's edge woods (tile id 6) as big depth sorted tree sprites on a thinned,
