@@ -26,6 +26,10 @@
 // Step 11.2 (north edge): LOOK_NORTH=1 shoots the cliff west, middle and at the cave,
 // where it meets the side woods on both sides, the Forest gap, and the player standing in
 // front of the cave (LOOK_TAG=look-north-after LOOK_NORTH=1).
+// Step 11.3 (walls, fence, hedgerows): LOOK_WALLS=1 shoots the yard's gate, the north
+// fence, both yard corners, the player behind the south wall, and last the hedgerows by
+// the south exit with the camera lifted clear of the toolbar (LOOK_TAG=look-walls-after
+// LOOK_WALLS=1; the before shots with the boundary sheet moved aside).
 //   node scripts/playtest/look-grass.mjs
 import { writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
@@ -38,6 +42,7 @@ const stumps = process.env.LOOK_STUMPS === "1";
 const glimpse = process.env.LOOK_GLIMPSE === "1";
 const greenhouse = process.env.LOOK_GREENHOUSE === "1";
 const north = process.env.LOOK_NORTH === "1";
+const walls = process.env.LOOK_WALLS === "1";
 const OFF_KEY = "elderglen-debug-glimpse-art-off";
 const off = process.env.GLIMPSE_OFF === "1";
 const TAG = process.env.LOOK_TAG ?? "look-grass";
@@ -138,75 +143,83 @@ await farm((g, f) => f.scene.restart({ map: "farm" }));
 await sleepMs(1500);
 const SPOTS = off
   ? [["off-yard", 62, 16]]
-  : north
+  : walls
     ? [
-        ["west", 12, 6],
-        ["mid", 26, 6],
-        ["cave", 38, 7],
-        ["cave-front", 38, 4],
-        ["gap", 46, 6],
-        ["corner-west", 3, 6],
-        ["corner-east", 76, 6],
+        ["gate", 62, 15],
+        ["fence", 62, 5],
+        ["corner-west", 55, 13],
+        ["corner-east", 70, 13],
+        ["behind", 58, 11],
       ]
-    : greenhouse
+    : north
       ? [
-          ["ruin", 27, 16],
-          ["ruin-behind", 27, 9],
+          ["west", 12, 6],
+          ["mid", 26, 6],
+          ["cave", 38, 7],
+          ["cave-front", 38, 4],
+          ["gap", 46, 6],
+          ["corner-west", 3, 6],
+          ["corner-east", 76, 6],
         ]
-      : glimpse
+      : greenhouse
         ? [
-            ["yard", 62, 16],
-            ["mid", 38, 32],
-            ["stone-field", 63, 50],
-            ["pines", 11, 43],
-            ["pond-small", 73, 26],
-            ["pond-big", 37, 62],
-            ["woods-south", 50, 63],
-            ["woods-east", 78, 40],
-            ["north-greenhouse", 30, 14],
-            ["north-cave", 38, 5],
-            ["beds", 68, 27],
+            ["ruin", 27, 16],
+            ["ruin-behind", 27, 9],
           ]
-        : stumps
+        : glimpse
           ? [
-              ["stand", 11, 41],
-              ["east", 48, 41],
-              ["behind", 48, 43],
-              ["front", 49, 46],
+              ["yard", 62, 16],
+              ["mid", 38, 32],
+              ["stone-field", 63, 50],
+              ["pines", 11, 43],
+              ["pond-small", 73, 26],
+              ["pond-big", 37, 62],
+              ["woods-south", 50, 63],
+              ["woods-east", 78, 40],
+              ["north-greenhouse", 30, 14],
+              ["north-cave", 38, 5],
+              ["beds", 68, 27],
             ]
-          : rocks
+          : stumps
             ? [
-                ["stone-field", 63, 50],
-                ["meadow", 40, 25],
-                ["yard", 62, 16],
+                ["stand", 11, 41],
+                ["east", 48, 41],
+                ["behind", 48, 43],
+                ["front", 49, 46],
               ]
-            : pines
+            : rocks
               ? [
-                  ["pines-north", 12, 33],
-                  ["pines-mid", 11, 43],
-                  ["pines-south", 18, 55],
+                  ["stone-field", 63, 50],
+                  ["meadow", 40, 25],
+                  ["yard", 62, 16],
                 ]
-              : ponds
+              : pines
                 ? [
-                    ["pond-small", 73, 26],
-                    ["pond-big", 37, 62],
+                    ["pines-north", 12, 33],
+                    ["pines-mid", 11, 43],
+                    ["pines-south", 18, 55],
                   ]
-                : soil
+                : ponds
                   ? [
-                      ["earth", 62, 47],
-                      ["grass", 68, 24],
+                      ["pond-small", 73, 26],
+                      ["pond-big", 37, 62],
                     ]
-                  : [
-                      ["1-yard", 62, 16],
-                      ["2-beds-grass", 68, 27],
-                      ["3-beds-edge", 46, 22],
-                      ["4-mid", 38, 32],
-                      ["5-west", 10, 40],
-                      ["6-stone-field", 63, 50],
-                      ["7-north", 36, 10],
-                      ["8-south-pond", 20, 52],
-                      ["9-meadow", 64, 8],
-                    ];
+                  : soil
+                    ? [
+                        ["earth", 62, 47],
+                        ["grass", 68, 24],
+                      ]
+                    : [
+                        ["1-yard", 62, 16],
+                        ["2-beds-grass", 68, 27],
+                        ["3-beds-edge", 46, 22],
+                        ["4-mid", 38, 32],
+                        ["5-west", 10, 40],
+                        ["6-stone-field", 63, 50],
+                        ["7-north", 36, 10],
+                        ["8-south-pond", 20, 52],
+                        ["9-meadow", 64, 8],
+                      ];
 async function shoot(spots) {
   for (const [tag, x, y] of spots) {
     await farm(
@@ -228,6 +241,28 @@ async function shoot(spots) {
   }
 }
 await shoot(SPOTS);
+if (walls) {
+  // The hedgerows by the south exit: the camera lifted so row 64 clears the toolbar.
+  await farm((g, f) => {
+    f.pos.x = (46 + 0.5) * 16;
+    f.pos.y = 62 * 16 - 2;
+  });
+  await sleepMs(500);
+  await farm((g, f) => {
+    const c = f.cameras.main;
+    c.stopFollow();
+    c.removeBounds();
+    c.scrollY += 40;
+  });
+  await sleepMs(500);
+  await p.screenshot({ path: `${OUT}/shots/${TAG}-hedge.png` });
+  const wv = await farm((g, f) => {
+    const c = f.cameras.main;
+    return { x: c.worldView.x, y: c.worldView.y, zoom: c.zoom };
+  });
+  writeFileSync(`${OUT}/shots/${TAG}-hedge.json`, JSON.stringify(wv));
+  log("hedge: shot");
+}
 if (greenhouse) {
   // The Larder done, as greenhouse-smoke repairs it; the farm redraws the repaired house.
   await farm((g, f, s) => {
