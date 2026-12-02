@@ -1,0 +1,33 @@
+{
+  "cell": [32, 28],
+  "names": [
+    "rock-stone-spring-a",
+    "rock-stone-spring-b",
+    "rock-stone-spring-c",
+    "rock-stone-spring-d",
+    "rock-boulder-spring-a",
+    "rock-boulder-spring-b",
+    "weed-spring-a",
+    "weed-spring-b",
+    "weed-spring-c",
+    "weed-spring-d",
+    "stump-felled-spring",
+    "stump-large-spring",
+    "log-hollow-spring"
+  ],
+  "anchors": {
+    "rock-stone-spring-a": [15, 27],
+    "rock-stone-spring-b": [15, 27],
+    "rock-stone-spring-c": [15, 27],
+    "rock-stone-spring-d": [16, 27],
+    "rock-boulder-spring-a": [16, 27],
+    "rock-boulder-spring-b": [16, 27],
+    "weed-spring-a": [16, 27],
+    "weed-spring-b": [15, 27],
+    "weed-spring-c": [15, 27],
+    "weed-spring-d": [15, 27],
+    "stump-felled-spring": [16, 27],
+    "stump-large-spring": [16, 27],
+    "log-hollow-spring": [16, 27]
+  }
+}

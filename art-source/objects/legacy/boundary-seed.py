@@ -6,6 +6,8 @@
 #   hedgerow.png, hedgerow-v2.png                  16 by 32, tile in a row, any order
 #   hedgerow-end-l.png, hedgerow-end-r.png         the hedge's two ends
 #   hedgerow-mass.png (and -v2, -end-l, -end-r masses)  the mass maps the leaves took
+#   drystone-wall-side.png, drystone-wall-side-v2.png  16 by 16, the wall running north
+#                                  and south (note 119 step 11.3; written by --side)
 # Run once from the repo root: python3 art-source/objects/legacy/boundary-seed.py
 # It refuses to write over existing PNGs (they are the source once drawn) unless --force.
 #
@@ -355,7 +357,79 @@ def hedge(seed, ends=None):
     return img, mass
 
 
+# ---------------------------------------------------------------- the wall's side run
+# (note 119 step 11.3) The wall running north and south, seen from above: a strip of
+# coping slabs at x 4 to 11 inside a dark outline at x 3 and 12, 16 tall and periodic on
+# 16 px (one seam slab across the top and the foot, the same in every piece), so pieces
+# stack in any order. Each slab is lit on its top row and left column, dark on its right
+# and foot; some slabs are split in two; moss on a few edges, a lichen dot or two. The
+# strip sits over the end pieces' coping (x 4 to 11), so a run turns into a row's end.
+SIDE_LO, SIDE_HI = 4, 12  # stones at x 4..11, outline at x 3 and 12
+
+
+def side(seed):
+    rng = random.Random(seed)
+    img = np.zeros((W, W), np.uint8)
+    img[:, SIDE_LO - 1:SIDE_HI + 1] = K(0)
+    img[:, SIDE_LO:SIDE_HI] = K(1)  # the chinks between slabs: one step up from the outline
+    seam = random.Random(SEAM + 2)
+    a, b = seam.randint(1, 2), seam.randint(1, 2)
+    slabs = [(-a, b)]  # rows -a..b-1, its gap row b
+    y = b + 1
+    end = W - a
+    while y < end:
+        n = rng.randint(2, 4)
+        if end - (y + n) < 2:
+            n = end - y
+        slabs.append((y, y + n))
+        y += n + 1
+    for si, (y0, y1) in enumerate(slabs):
+        r = rng if si else random.Random(SEAM + 3)
+        # end on upright slabs: one across, or two or three side by side, each its own width
+        cuts = sorted(r.sample(range(SIDE_LO + 3, SIDE_HI - 3), r.choice([0, 0, 1])))
+        edges = [SIDE_LO] + cuts + [SIDE_HI]
+        for x0, x1 in zip(edges, edges[1:]):
+            if x0 in cuts:
+                x0 += 1  # the gap column between slabs
+            t0 = y0 + (1 if r.random() < 0.3 and y1 - y0 >= 3 else 0)
+            tone = r.choice([2, 2, 3])
+            for yy in range(t0, y1):
+                for xx in range(x0, x1):
+                    st = tone
+                    if yy == t0 and xx < x1 - 1:
+                        st = min(4, tone + 1)
+                    elif yy == y1 - 1 or xx == x1 - 1:
+                        st = 1
+                    img[yy % W, xx] = K(st)
+            if x1 - x0 >= 3 and y1 - t0 >= 3:
+                for cx, cy in ((x1 - 1, t0), (x0, y1 - 1)):
+                    img[cy % W, cx] = K(1)
+    # a ragged outline: some rows' outer stones a pixel in (seam rows left alone)
+    for yy in range(2, W - 2):
+        if rng.random() < 0.3:
+            img[yy, SIDE_LO - 1] = 0
+            img[yy, SIDE_LO] = K(0)
+        if rng.random() < 0.3:
+            img[yy, SIDE_HI] = 0
+            img[yy, SIDE_HI - 1] = K(0)
+    for _ in range(3):  # moss in the chinks and on the edges
+        yy = rng.randint(0, W - 1)
+        xx = rng.randint(SIDE_LO, SIDE_HI - 1)
+        for dy, dx, s_ in ((0, 0, 2), (1, 0, 1), (0, 1, 1)):
+            Y, X = (yy + dy) % W, xx + dx
+            if X < SIDE_HI and img[Y, X] != 0:
+                img[Y, X] = L(s_)
+    for _ in range(2):  # pale lichen
+        yy, xx = rng.randint(0, W - 1), rng.randint(SIDE_LO + 1, SIDE_HI - 2)
+        if px.RAMP_OF[img[yy, xx]] == "stone" and px.STEP_OF[img[yy, xx]] >= 2:
+            img[yy, xx] = K(4)
+    return img
+
 if __name__ == "__main__":
+    if "--side" in sys.argv:  # step 11.3: the side run only
+        save(side(51), "drystone-wall-side")
+        save(side(53), "drystone-wall-side-v2")
+        sys.exit(0)
     save(wall(11), "drystone-wall")
     save(wall(23), "drystone-wall-v2")
     save(wall(37, "l"), "drystone-wall-end-l")

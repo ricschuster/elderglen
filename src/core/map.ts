@@ -1,6 +1,7 @@
 import type { Spot } from "./forage";
 import { ROCK_KINDS, type RockKind } from "./rocks";
 import { tileKey } from "./tilekey";
+import { treeTiles } from "./trees";
 
 /**
  * The part of a Tiled JSON map the game reads. The contract is documented in
@@ -216,6 +217,11 @@ export interface GateRect {
 /** A rock the map places: plain stone unless it names another kind (the Quarry's ore nodes). */
 export interface RockSpot extends Spot {
   kind?: RockKind;
+  /**
+   * Drawn as a boulder in the glimpse art (Tiled property `boulder`, true; note 119
+   * step 10.6). Look only: the rules see a plain rock of its kind on one tile.
+   */
+  boulder?: boolean;
 }
 
 /** A named rectangle of tiles, such as one room of the hall. */
@@ -610,7 +616,11 @@ export class FarmMap {
         else if (cls === "forage") forageSpots.push(spot);
         else if (cls === "rock") {
           const kind = text(o, "kind") as RockKind | undefined;
-          rocks.push(kind ? { ...spot, kind } : spot);
+          rocks.push({
+            ...spot,
+            ...(kind ? { kind } : {}),
+            ...(flag(o, "boulder") ? { boulder: true } : {}),
+          });
         } else if (cls === "weed") litter.weeds.push(spot);
         else if (cls === "twig") litter.twigs.push(spot);
         else if (cls === "tree")
@@ -953,9 +963,12 @@ export class FarmMap {
   }
 
   /** Tiles that the starting trees block, so the layout is checked with them. */
+  /** Tiles a tree stands on; a large stump stands on its 2 by 2 block. */
   private treeTiles(): Set<string> {
     return new Set(
-      this.trees.filter((t) => t.stage > 1).map((t) => tileKey(t.x, t.y)),
+      this.trees
+        .filter((t) => t.stage > 1)
+        .flatMap((t) => treeTiles(t).map((p) => tileKey(p.x, p.y))),
     );
   }
 

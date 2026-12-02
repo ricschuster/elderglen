@@ -13,6 +13,39 @@ Sheets (keys carry the season, so no key is in two sheets):
   art/trees/trees-spring.png      tree-<kind>-grown-spring, 48 by 80 cells, each picture
                                   bottom centre, the trunk base anchor at (24, 79)
   art/buildings/buildings-spring  building-cottage-spring, one 118 by 70 cell
+  art/buildings/greenhouse-spring building-greenhouse-ruin-spring and
+                                  building-greenhouse-spring (note 119 step 11.1), 96 by
+                                  76 cells, anchored at the bottom centre; a sheet of
+                                  their own so the cottage's cell and anchor stay as they are
+  art/objects/objects-spring      rock-stone-spring-<a..d>, rock-boulder-spring-<a, b>
+                                  and weed-spring-<a..d> (step 10.6), stump-felled-spring,
+                                  stump-large-spring and log-hollow-spring (step 10.7),
+                                  32 by 28 cells, each picture bottom centre, anchored
+                                  there
+  art/objects/cliff-spring        cliff-spring-<a..d>, -foot, -end-l, -end-r (16 by 52) and
+                                  cliff-spring-cave (32 by 52), the north edge's rock
+                                  face (note 119 step 11.2), each picture bottom centre,
+                                  anchored there; a sheet of its own (tall cells)
+  art/objects/boundary-spring     boundary-spring-wall-<a, b, end-l, end-r> (16 by 24),
+                                  -wall-side-<a, b> (16 by 16), -post-<a, b> and -rail
+                                  (16 by 24), -hedge-<a, b, end-l, end-r> (16 by 32): the
+                                  yard wall, the north fence and the hedgerows (note 119
+                                  step 11.3), each bottom centre, anchored there; a sheet
+                                  of its own
+  art/objects/crops-spring        crop-spring-<leaf, root>-<0, 0-wet, 1, 2, 3> (16 by 24):
+                                  the generic crop stages, the leaf set and the root set
+                                  (note 119 step 11.4), and bin-spring (16 by 18), the
+                                  shipping bin, each bottom centre, anchored there; then
+                                  crop-spring-<leaf, root>-3-tint, the ripe stage's tint
+                                  mask: opaque where the ripe picture is on the `root`
+                                  ramp (the root set: its root, rows 17 and below, not
+                                  the stems), red channel the ramp step times 51, so the
+                                  game swaps in the crop's own colour step by step and
+                                  the leaves and outlines stay as drawn; a sheet of its own
+  art/objects/lilies-spring       lily-spring-<a..e> (note 119 step 11.5): the pond's lily
+                                  pads, a large, a medium and a small pad, a large pad
+                                  with a flower and a medium one with a bud, anchored at
+                                  the leaf's middle; a sheet of its own
   art/ground/ground-<g>-spring    ground-<g>-spring-<piece>, 16 by 16 cells, in the
                                   source sheet's order (dual grid pieces 1 to 15 first)
 
@@ -64,6 +97,66 @@ TREES = [
     ("tree-yew-grown-spring", "objects/yew.png", (24, 63)),
 ]
 BUILDINGS = [("building-cottage-spring", "objects/cottage.png", (59, 69))]
+# The greenhouse (step 11.1): the day 1 ruin and the house the Larder reward repairs.
+GREENHOUSE = [
+    ("building-greenhouse-ruin-spring", "objects/greenhouse-ruin.png", (48, 75)),
+    ("building-greenhouse-spring", "objects/greenhouse.png", (48, 75)),
+]
+# Field clutter (note 119 step 10.6): small stones, boulders (look only, a stone rock all
+# the same) and weeds, each anchored at its bottom centre; the painter picks one per tile.
+CLUTTER = [
+    ("rock-stone-spring-a", "objects/stone-a.png"),
+    ("rock-stone-spring-b", "objects/stone-b.png"),
+    ("rock-stone-spring-c", "objects/stone-c.png"),
+    ("rock-stone-spring-d", "objects/stone-d.png"),
+    ("rock-boulder-spring-a", "objects/rock.png"),
+    ("rock-boulder-spring-b", "objects/boulder.png"),
+    ("weed-spring-a", "objects/weed-a.png"),
+    ("weed-spring-b", "objects/weed-b.png"),
+    ("weed-spring-c", "objects/weed-c.png"),
+    ("weed-spring-d", "objects/weed-d.png"),
+    # Wood clutter (step 10.7): the stump a felled tree leaves (1 tile), and the large
+    # stump and the hollow log, each one picture over its 2 by 2 block.
+    ("stump-felled-spring", "objects/stump-felled.png"),
+    ("stump-large-spring", "objects/stump-large.png"),
+    ("log-hollow-spring", "objects/log-hollow.png"),
+]
+# The north edge (step 11.2): the rock face pieces along the band, the ends by the
+# Forest gap, the foot above the side woods and the cave's mouth.
+CLIFF = [
+    (f"cliff-spring-{n}", f"objects/cliff-{n}.png")
+    for n in ("a", "b", "c", "d", "foot", "end-l", "end-r", "cave")
+]
+# The yard wall, the north fence and the hedgerows (step 11.3).
+BOUNDARY = [
+    ("boundary-spring-wall-a", "objects/drystone-wall.png"),
+    ("boundary-spring-wall-b", "objects/drystone-wall-v2.png"),
+    ("boundary-spring-wall-end-l", "objects/drystone-wall-end-l.png"),
+    ("boundary-spring-wall-end-r", "objects/drystone-wall-end-r.png"),
+    ("boundary-spring-wall-side-a", "objects/drystone-wall-side.png"),
+    ("boundary-spring-wall-side-b", "objects/drystone-wall-side-v2.png"),
+    ("boundary-spring-post-a", "objects/fence-post.png"),
+    ("boundary-spring-post-b", "objects/fence-post-v2.png"),
+    ("boundary-spring-rail", "objects/fence-rail.png"),
+    ("boundary-spring-hedge-a", "objects/hedgerow.png"),
+    ("boundary-spring-hedge-b", "objects/hedgerow-v2.png"),
+    ("boundary-spring-hedge-end-l", "objects/hedgerow-end-l.png"),
+    ("boundary-spring-hedge-end-r", "objects/hedgerow-end-r.png"),
+]
+# The generic crop stages and the shipping bin (step 11.4). Stage 3 of the leaf set is
+# crop-3-ripe.png (crop-3 with fruits on the root ramp, crop-ripe-seed.py).
+CROPS = [
+    (f"crop-spring-{kind}-{stage}", f"objects/{src}-{stage}.png")
+    for kind, src in (("leaf", "crop"), ("root", "root"))
+    for stage in ("0", "0-wet", "1", "2", "3")
+]
+CROPS = [(k, p.replace("crop-3.png", "crop-3-ripe.png")) for k, p in CROPS]
+CROPS.append(("bin-spring", "objects/bin.png"))
+# The lily pads (step 11.5), placed in clusters on open water by src/core/lilypads.ts.
+LILIES = [(f"lily-spring-{n}", f"objects/lily-{n}.png") for n in "abcde"]
+# Ripe pictures whose root ramp pixels take the crop's colour: (kind, first tinted row).
+# The root set's stems are on the root ramp too; only its root, from row 17, is tinted.
+TINTS = [("leaf", 0), ("root", 17)]
 
 # Ground sheets: (ground, source sheet, recolour ground in the rules or None).
 GROUNDS = [
@@ -130,6 +223,41 @@ def objects(family, name, items, pal):
     anchors = {key: [ax + ox, ay + oy]
                for (key, _, (ax, ay)), (ox, oy) in zip(items, offsets)}
     write(family, name, px.to_rgba(sheet, pal), cell, [k for k, _, _ in items], anchors)
+
+
+def crops(pal):
+    """The crop stages and the bin, then each ripe picture's tint mask (step 11.4)."""
+    pics = [px.read_indexed(os.path.join(SRC, p)) for _, p in CROPS]
+    by_key = dict(zip((k for k, _ in CROPS), pics))
+    root = np.array([px.RAMP_OF[i] == "root" for i in range(len(px.NAMES))])
+    step = np.array([px.STEP_OF[i] or 0 for i in range(len(px.NAMES))])
+    masks = []
+    for kind, top in TINTS:
+        idx = by_key[f"crop-spring-{kind}-3"]
+        tint = root[idx]
+        tint[:top] = False
+        if not tint.any():
+            raise SystemExit(f"crops: the {kind} ripe picture has no root ramp pixels")
+        masks.append((f"crop-spring-{kind}-3-tint", tint, step[idx]))
+    cells = pics + [m.astype(np.uint8) for _, m, _ in masks]
+    cell = (max(c.shape[1] for c in cells), max(c.shape[0] for c in cells))
+    sheet, offsets = pack(cells, cell)
+    rgba = px.to_rgba(sheet, pal)
+    cols = min(COLUMNS, len(cells))
+    for k, ((_, tint, st), (ox, oy)) in enumerate(zip(masks, offsets[len(pics):])):
+        n = len(pics) + k
+        x, y = (n % cols) * cell[0] + ox, (n // cols) * cell[1] + oy
+        h, w = tint.shape
+        out = np.zeros((h, w, 4), np.uint8)
+        out[tint] = np.stack([st[tint] * 51, 0 * st[tint], 0 * st[tint],
+                              0 * st[tint] + 255], axis=1)
+        rgba[y:y + h, x:x + w] = out
+    names = [k for k, _ in CROPS] + [k for k, _, _ in masks]
+    anchors = {}
+    for key, c, (ox, oy) in zip(names, cells, offsets):
+        h, w = c.shape
+        anchors[key] = [w // 2 + ox, h - 1 + oy]
+    write("objects", "crops-spring", rgba, cell, names, anchors)
 
 
 def ground(g, src, recolour, rules, pal):
@@ -207,6 +335,29 @@ def main():
     rules = px.load_rules()
     objects("trees", "trees-spring", TREES, pal)
     objects("buildings", "buildings-spring", BUILDINGS, pal)
+    objects("buildings", "greenhouse-spring", GREENHOUSE, pal)
+    clutter = []
+    for key, src in CLUTTER:
+        h, w = px.read_indexed(os.path.join(SRC, src)).shape
+        clutter.append((key, src, (w // 2, h - 1)))
+    objects("objects", "objects-spring", clutter, pal)
+    cliff = []
+    for key, src in CLIFF:
+        h, w = px.read_indexed(os.path.join(SRC, src)).shape
+        cliff.append((key, src, (w // 2, h - 1)))
+    objects("objects", "cliff-spring", cliff, pal)
+    boundary = []
+    for key, src in BOUNDARY:
+        h, w = px.read_indexed(os.path.join(SRC, src)).shape
+        boundary.append((key, src, (w // 2, h - 1)))
+    objects("objects", "boundary-spring", boundary, pal)
+    crops(pal)
+    lilies = []
+    for key, src in LILIES:
+        h, w = px.read_indexed(os.path.join(SRC, src)).shape
+        # The leaf's middle: the picture less its one row of water shade.
+        lilies.append((key, src, (w // 2, (h - 1) // 2)))
+    objects("objects", "lilies-spring", lilies, pal)
     for g, src, rec in GROUNDS:
         ground(g, src, rec, rules, pal)
     shade(*SHADE)

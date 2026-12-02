@@ -38,10 +38,12 @@ The full suite and the bot playtests run once per pull request, not once per sub
   - `npm run format:check`, `npm run lint`, `npm run typecheck`;
   - `npx markdownlint-cli <changed .md files>` when it edits docs (CI's repo-hygiene job
     runs it; `npm run check` does not);
-  - `npx vitest related <changed files> --run --maxWorkers=4`, plus any new tests;
+  - only the test files for the item: its new tests and the few existing test files the
+    brief names, `npx vitest run <files> --maxWorkers=4`. Not `vitest related`: a change to
+    a shared file such as `src/core/map.ts` or a map JSON pulls in nearly the whole suite;
   - the item's look run (review images in `art-source/build/review/`).
 - **Sub-agent, only when the item changes rules or map markers:** one targeted playtest,
-  which the brief names. No full suite, no build, no sims.
+  which the brief names. No full suite, no build, no sims, not even a short one.
 - **Claude, before the pull request:**
   - the full `npx vitest run --maxWorkers=4` and `npm run build`;
   - smoke, farmstead, pond and a short expert run (`MAX_DAY=3`), about three at a time in

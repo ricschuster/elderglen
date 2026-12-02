@@ -19,6 +19,7 @@ import { FISH_POND, POND_FISH_SPOTS, pondLook } from "../core/pond";
 import { fertilizerById } from "../core/fertilizer";
 import Phaser from "phaser";
 import { animalKey } from "./art-animals";
+import { cropLook, cropLooks } from "./art-cropstages";
 import { areaOf } from "../core/areas";
 import { stageOf as fruitStageOf } from "../core/fruittrees";
 import { teaStageOf } from "../core/teabush";
@@ -41,6 +42,14 @@ import { dateOf } from "../core/calendar";
 import { MATURE_STAGE, type Tree } from "../core/trees";
 import { grownTreeKey } from "../core/treeart";
 import {
+  clutterOffset,
+  logLookKey,
+  stoneLookKey,
+  stumpLookKey,
+  weedLookKey,
+} from "../core/clutterlook";
+import { tileKey } from "../core/tilekey";
+import {
   footShadowKey,
   SHADOW_DROP,
   trunkBase,
@@ -57,7 +66,9 @@ import { LIGHTNING_ROD } from "../core/lightning";
 import { decorTiles, isFarmDecor } from "../core/farmdecor";
 import { CAVE_MAP, caveDehydratorDone } from "../core/cave";
 import {
+  GREENHOUSE_FADE_ROW,
   GREENHOUSE_FOOTPRINT,
+  greenhouseLookKey,
   greenhouseRepaired,
   greenhouseSite,
 } from "../core/greenhouse";
@@ -123,7 +134,22 @@ export function drawGround(farm: FarmScene): void {
     farm.sprites.push(image);
     return image;
   };
-  for (const r of farm.rocks()?.each() ?? []) put(r.x, r.y, ROCK_KEYS[r.kind]);
+  const looks = clutterLooks(farm);
+  const boulders = looks
+    ? new Set(
+        farm.map.rocks.filter((r) => r.boulder).map((r) => tileKey(r.x, r.y)),
+      )
+    : undefined;
+  for (const r of farm.rocks()?.each() ?? []) {
+    if (!looks || r.kind !== "stone") {
+      put(r.x, r.y, ROCK_KEYS[r.kind]);
+      continue;
+    }
+    const boulder = boulders?.has(tileKey(r.x, r.y)) ?? false;
+    const image = put(r.x, r.y, stoneLookKey(r.x, r.y, boulder, looks));
+    // A boulder fills its tile; a small stone sits a little off its tile's middle.
+    if (!boulder) nudge(image, r.x, r.y);
+  }
   if (farm.floor !== undefined) {
     const up = farm.map.exits.find((e) => e.id === "up");
     if (up) put(up.x, up.y, LADDER_KEY).setAlpha(0.6).setDepth(DEPTH.decal);
@@ -180,8 +206,57 @@ export function drawGround(farm: FarmScene): void {
   if (farm.map.hasSoil) drawSoil(farm, put);
   drawWorld(farm, put);
   drawPonds(farm, put);
+  const house = greenhouseLook(farm);
+  if (house) {
+    // One picture over the 6 by 4 footprint, sorted by its bottom row like a large stump,
+    // fading on its own like the cottage while the feet are behind its roof.
+    const at = greenhouseSite(farm.state);
+    const { w, h } = GREENHOUSE_FOOTPRINT;
+    const image = put(at.x, at.y + h - 1, house);
+    image.x = (at.x + w / 2) * ts;
+    farm.canopies.add(image, GREENHOUSE_FADE_ROW, ts, { alone: true });
+  }
   // Fade at once a canopy the player already stands behind, so a redraw never flickers.
   farm.canopies.update(farm.pos.x, farm.pos.y, ts);
+}
+
+/**
+ * The season whose field stone and weed pictures draw (note 119 step 10.6): on a farm
+ * map in spring, when a sheet gave them. Otherwise undefined and the placeholders draw
+ * (other maps and seasons, or "Glimpse art off").
+ */
+function clutterLooks(farm: FarmScene): string | undefined {
+  if (!isFarmMap(farm.mapId)) return undefined;
+  const season = dateOf(farm.state.day.clock.day).season;
+  if (season !== "spring") return undefined;
+  return farm.textures.exists(stoneLookKey(0, 0, false, season)) &&
+    farm.textures.exists(weedLookKey(0, 0, season))
+    ? season
+    : undefined;
+}
+
+/**
+ * The season whose stump and log pictures draw (note 119 step 10.7): on a farm map in
+ * spring, when a sheet gave all three. Otherwise undefined and the placeholders draw.
+ */
+function woodLooks(farm: FarmScene): string | undefined {
+  if (!isFarmMap(farm.mapId)) return undefined;
+  const season = dateOf(farm.state.day.clock.day).season;
+  if (season !== "spring") return undefined;
+  return [
+    stumpLookKey(false, season),
+    stumpLookKey(true, season),
+    logLookKey(season),
+  ].every((k) => farm.textures.exists(k))
+    ? season
+    : undefined;
+}
+
+/** Move a clutter picture by its tile's stable look offset (look only). */
+function nudge(image: Phaser.GameObjects.Image, x: number, y: number): void {
+  const { dx, dy } = clutterOffset(x, y);
+  image.x += dx;
+  image.y += dy;
 }
 
 /** Pixels the tapper and its ready mark rise up a big tree's trunk from the foot (note 119). */
@@ -254,6 +329,8 @@ export function drawSoil(
       wet: plot.wateredToday,
     })),
   );
+  // The generic crop stages (note 119 step 11.4) on the spring farm, else the painted ones.
+  const looks = cropLooks(farm);
   for (const { x, y, plot } of soil.each()) {
     if (!beds) put(x, y, soilKey(plot.wateredToday)).setDepth(DEPTH.decal);
     const fert = fertilizerById(plot.fertilizer);
@@ -262,7 +339,13 @@ export function drawSoil(
     const def = crop && cropById(crop.id);
     if (!crop || !def) continue;
     const stage = stageOf(crop.daysGrown / def.growDays, soil.isRipe(x, y));
-    put(x, y, cropKey(crop.id, stage));
+    put(
+      x,
+      y,
+      looks
+        ? cropLook(farm, crop.id, stage, plot.wateredToday, looks)
+        : cropKey(crop.id, stage),
+    );
   }
   // Each map shows its own sprinklers and fruit trees.
   const here = farm.store;
@@ -282,6 +365,7 @@ export function drawGardenPots(
   farm: FarmScene,
   put: (x: number, y: number, key: string) => Phaser.GameObjects.Image,
 ): void {
+  const looks = cropLooks(farm);
   for (const p of potsOf(farm.state, farm.map)) {
     put(p.x, p.y, GARDEN_POT_KEY);
     const look = potLook(p);
@@ -289,12 +373,17 @@ export function drawGardenPots(
       put(p.x, p.y, fruitTreeKey(teaStageOf(look.age) * 2)).setTint(0x7fd66a);
     else if (look?.kind === "crop") {
       const def = cropById(look.id);
-      if (def)
+      if (def) {
+        const stage = stageOf(look.daysGrown / def.growDays, look.ripe);
+        // The generic pictures from the sprout on: the sown stage is a bed's mounds.
         put(
           p.x,
           p.y,
-          cropKey(look.id, stageOf(look.daysGrown / def.growDays, look.ripe)),
+          looks && stage > 0
+            ? cropLook(farm, look.id, stage, false, looks)
+            : cropKey(look.id, stage),
         );
+      }
     }
   }
 }
@@ -317,8 +406,18 @@ export function drawWorld(
   if (farm.outdoorSoil && areaOf(farm.state) === undefined)
     for (const t of farm.state.grass.each())
       put(t.x, t.y, GRASS_KEY).setDepth(DEPTH.decal);
-  for (const w of farm.state.weeds.each())
-    put(w.x, w.y, WEED_KEY).setDepth(DEPTH.decal);
+  const looks = clutterLooks(farm);
+  for (const w of farm.state.weeds.each()) {
+    if (!looks) {
+      put(w.x, w.y, WEED_KEY).setDepth(DEPTH.decal);
+      continue;
+    }
+    nudge(
+      put(w.x, w.y, weedLookKey(w.x, w.y, looks)).setDepth(DEPTH.decal),
+      w.x,
+      w.y,
+    );
+  }
   for (const t of farm.state.twigs.each())
     put(t.x, t.y, TWIG_KEY).setDepth(DEPTH.decal);
   for (const m of farm.state.machines.each()) {
@@ -335,6 +434,7 @@ export function drawWorld(
     farm.sprites.push(image);
     return image;
   };
+  const wood = woodLooks(farm);
   for (const t of farm.state.trees.each()) {
     const big = bigTreeKey(farm, t);
     if (big) {
@@ -343,6 +443,16 @@ export function drawWorld(
       farm.canopies.add(image, artAnchor(big)?.[1] ?? image.height - 1, ts, {
         shadow: shadow(base.x, base.y, "tree"),
       });
+    } else if (wood && t.stump && t.regrow === undefined) {
+      const key = stumpLookKey(!!t.large, wood);
+      if (t.large) {
+        // One picture over the 2 by 2 block, sorted by its bottom row.
+        put(t.x, t.y + 1, key).x += ts / 2;
+        if (shadows) shadow((t.x + 1) * ts, (t.y + 2) * ts - 3, "tree");
+      } else {
+        put(t.x, t.y, key);
+        if (shadows) shadow((t.x + 0.5) * ts, (t.y + 1) * ts - 1, "stump");
+      }
     } else {
       put(t.x, t.y, treeKey(t.stage, t.stump, t.large, t.regrow !== undefined));
       if (shadows && (t.stump || t.large))
@@ -359,10 +469,26 @@ export function drawWorld(
     if (tapReady(farm.state, t)) put(t.x, t.y, MACHINE_READY_KEY).y -= lift;
   }
   // A farm's massive logs have no art layer (the Forest's log is a tile layer that
-  // its flag hides), so each tile draws a placeholder until it is chopped.
-  if (isFarmMap(farm.mapId))
-    for (const l of farm.map.logs)
-      if (!logCleared(farm.state, l)) put(l.x, l.y, LOG_KEY);
+  // its flag hides). With the glimpse art each log draws one picture over its 2 by 2
+  // block (its tiles share a flag); else each tile draws a placeholder. Until chopped.
+  if (isFarmMap(farm.mapId)) {
+    const blocks = new Map<string, { x: number; y: number }>();
+    for (const l of farm.map.logs) {
+      if (logCleared(farm.state, l)) continue;
+      if (!wood) {
+        put(l.x, l.y, LOG_KEY);
+        continue;
+      }
+      const b = blocks.get(l.flag);
+      if (!b || l.y < b.y || (l.y === b.y && l.x < b.x))
+        blocks.set(l.flag, { x: l.x, y: l.y });
+    }
+    if (wood)
+      for (const b of blocks.values()) {
+        put(b.x, b.y + 1, logLookKey(wood)).x += ts / 2;
+        if (shadows) shadow((b.x + 1) * ts, (b.y + 2) * ts - 3, "tree");
+      }
+  }
   for (const p of farm.state.ground.each()) {
     const key = iconKey(p.id);
     if (key) put(p.x, p.y, key);
@@ -652,12 +778,25 @@ export function drawFarmBuilding(
 }
 
 /**
+ * The greenhouse picture key (note 119 step 11.1): on a farm map in spring, when a sheet
+ * gave it, the ruin before the Larder reward and the repaired house after. Otherwise
+ * undefined, and `drawGreenhouse` draws the placeholder (other seasons, "Glimpse art off").
+ */
+function greenhouseLook(farm: FarmScene): string | undefined {
+  if (!isFarmMap(farm.mapId)) return undefined;
+  const season = dateOf(farm.state.day.clock.day).season;
+  if (season !== "spring") return undefined;
+  const key = greenhouseLookKey(greenhouseRepaired(farm.state), season);
+  return farm.textures.exists(key) ? key : undefined;
+}
+
+/**
  * The greenhouse on the farm, where it stands (note 60): a vine-grown ruin
  * with scaffold poles until the Larder is done, then a glass house. It is
  * drawn here, not in the map, so it can be moved. Placeholder art.
  */
 export function drawGreenhouse(farm: FarmScene): void {
-  if (!isFarmMap(farm.mapId)) return;
+  if (!isFarmMap(farm.mapId) || greenhouseLook(farm)) return;
   const ts = farm.map.tileSize;
   const at = greenhouseSite(farm.state);
   const { w, h, doorX } = GREENHOUSE_FOOTPRINT;

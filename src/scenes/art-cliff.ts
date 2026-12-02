@@ -1,0 +1,87 @@
+import { WOOD_KIND_WEIGHTS } from "../core/edgewoods";
+import { isFarmMap } from "../core/farmtypes";
+import { CLIFF_PIECES, cliffKey, northCliff } from "../core/northcliff";
+import { grownArtKey } from "../core/treeart";
+import { artAnchor } from "./art-sheets";
+import { FLOOR_KEYS, FLOOR_SHADE } from "./art-terrain";
+import { TILE, type MapArtEnv } from "./mapart";
+
+/**
+ * The farm's north edge as a rock cliff (note 119 step 11.2): on a farm map in spring,
+ * when the sheets gave every cliff piece, the woodland floor and the woods' trees, the
+ * band of wall and door tiles down from the top row draws a woodland floor, a rock face
+ * with a grass lip standing on the band's foot (`northCliff` picks the pieces), the cave's
+ * mouth over its door tiles, and the edge woods behind the lip, their canopies peeking
+ * over it. Returns the cells it
+ * drew, so the placeholder is not stamped there; empty when the placeholder stays. Look
+ * only: collision and the cave's door are the map's, as before.
+ */
+export function paintCliff(env: MapArtEnv): Set<string> {
+  const done = new Set<string>();
+  if (!isFarmMap(env.mapId) || env.season !== "spring") return done;
+  const textures = env.scene.textures;
+  const pieceKeys = CLIFF_PIECES.map((p) => cliffKey(p, env.season));
+  const treeKeys = WOOD_KIND_WEIGHTS.map(([k]) => grownArtKey(k, env.season));
+  if (
+    ![...pieceKeys, ...treeKeys, ...FLOOR_KEYS].every((k) => textures.exists(k))
+  )
+    return done;
+  const isBand = (x: number, y: number) => {
+    const id = env.tile(x, y);
+    return id === TILE.wall || id === TILE.door;
+  };
+  const cliff = northCliff(
+    env.width,
+    isBand,
+    (x, y) => env.tile(x, y) === TILE.door,
+    (x, y) => env.tile(x, y) === TILE.tree,
+    env.rand,
+  );
+  const { ctx, ts } = env;
+  // The woodland floor over the whole band, shaded as the edge woods' (step 4).
+  for (let x = 0; x < env.width; x++)
+    for (let y = 0; y < cliff.depth[x]!; y++) {
+      done.add(`${x},${y}`);
+      const key =
+        FLOOR_KEYS[Math.floor(env.rand(x, y, 66) * FLOOR_KEYS.length)]!;
+      const source = textures.get(key).getSourceImage() as CanvasImageSource;
+      ctx.drawImage(source, x * ts, y * ts, ts, ts);
+    }
+  if (done.size === 0) return done;
+  ctx.save();
+  ctx.globalCompositeOperation = "multiply";
+  ctx.fillStyle = FLOOR_SHADE;
+  for (let x = 0; x < env.width; x++)
+    if (cliff.depth[x]! > 0) ctx.fillRect(x * ts, 0, ts, cliff.depth[x]! * ts);
+  ctx.restore();
+  // The edge woods above, on the canvas before the face: each trunk stands behind the
+  // rock, so only the canopy peeks over the lip (the player never walks up there).
+  for (const t of cliff.trees) {
+    const key = grownArtKey(t.kind, env.season);
+    const source = textures.get(key).getSourceImage() as HTMLCanvasElement;
+    const footX = (t.x + 0.5) * ts + t.dx;
+    const footY = cliff.depth[t.x]! * ts - t.rise;
+    const x0 = Math.round(footX - source.width / 2);
+    const y0 = footY - source.height;
+    if (!t.flip) ctx.drawImage(source, x0, y0);
+    else {
+      ctx.save();
+      ctx.translate(x0 + source.width, y0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(source, 0, 0);
+      ctx.restore();
+    }
+  }
+  // The face, each piece on the band's foot, centred on the columns it covers.
+  for (const p of cliff.pieces) {
+    const key = cliffKey(p.piece, env.season);
+    const source = textures.get(key).getSourceImage() as HTMLCanvasElement;
+    const [ax, ay] = artAnchor(key) ?? [
+      Math.floor(source.width / 2),
+      source.height - 1,
+    ];
+    const cx = (p.x + p.span / 2) * ts;
+    ctx.drawImage(source, Math.round(cx - ax), p.rows * ts - 1 - ay);
+  }
+  return done;
+}

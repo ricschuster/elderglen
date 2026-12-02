@@ -194,6 +194,58 @@ One sub-agent per item, in this order:
    2 by 2 (the next axe up, steel, `LOG_TIER`). Rules exist; this is art and placement.
 8. **Look sheet** of the result, desktop, and the tablet if one answers adb.
 
+## Step 11: more of the farm in the new art (owner, 2026-12-02)
+
+Added by the owner after step 10, from the remaining weak spots and the drawn art the
+game does not use yet. Built after step 10, one sub-agent per item. Rulings for each item
+are written in below as the owner gives them; an item does not start before its rulings.
+
+1. **Greenhouse.** The green block placeholder gets real art (new drawing). Ruled 2026-12-02:
+   a **timber framed glasshouse on a low drystone wall**, matching the cottage and walls. Two
+   pictures: the day 1 ruin (wall footings, a broken frame, ivy, empty panes) and the house
+   repaired in place by the Larder reward (note 31, note 55), whole frame and glass.
+2. **North edge.** The flat placeholder stone band at the top of the farm gets real art. Ruled
+   2026-12-02 (as Stardew, from memory, not checked): a **rock cliff face with a grass lip and
+   the edge woods above it**, as note 55's raised cliff line; the farm cave is an opening in
+   the rock face.
+3. **Walls, hedgerows and fences** from the drawn sources in `art-source/objects/`
+   (drystone wall, hedgerow, fence post and rail) along the farm's edges and the yard. Ruled
+   2026-12-02: a **drystone wall around the house yard** with a gap where the path leaves, a
+   **fence on the house's north side** (note 55), and **hedgerows on the open stretches of the
+   farm edge** between the woods. Look only: they draw on tiles that already block; no new
+   blocked tiles.
+4. **Shipping bin and crop stages** from the drawn sources (bin, crop and root stages). Ruled
+   2026-12-02: **generic stages for every crop**, the leaf set or the root set, with the ripe
+   stage tinted by the crop's colour. Own art per crop (as Stardew) comes later in the note
+   115 order.
+5. **Ponds, second pass:** outlines that do not read as a cross or an octagon, and lily
+   pads that do not read as dots.
+6. **Meadows and lawns:** wildflowers in denser meadow patches instead of on all grass;
+   sunlit lawns less pale at zoom 1. Ruled 2026-12-02: **seeded meadow patches**, irregular
+   and denser towards their middle, mostly at the edges, by the ponds and under the trees,
+   a few in open grass; plain grass elsewhere with a rare stray flower.
+7. **Movement:** grass and bushes rustle when walked through, leaves shake when the player
+   brushes a tree, water shimmers. Ruled 2026-12-02, all look only, likely two work
+   packages:
+   - **Touch** (as Stardew, from memory, not checked): weeds, tall grass and bushes rustle
+     when walked through; a tree shakes when the player walks under or chops it.
+   - **Water shimmer:** slow glints on the ponds; lily pads bob.
+   - **Wind sway** (ours): a gentle idle sway on canopies and grass tufts, in gusts.
+   - **Butterflies and birds:** a few butterflies over the meadows; birds land and fly
+     off when the player comes near.
+8. **Small fixes** (owner, 2026-12-02, from the step 10.8 look), after items 1 to 7:
+   - **Weeds, boulders, twigs:** lighten `weed-c`; boulders clearly bigger than stones; 3 or
+     4 twig pictures in place of the placeholder.
+   - **Wet and dry soil contrast:** wet beds a clearer step darker than dry, so watering
+     reads under crops at zoom 2.
+   - **Mailbox art** next to the cottage.
+   - **Deeper edge woods:** the side woods show as more than a thin strip, and the south
+     row is no longer under the toolbar (camera limits or map width).
+
+The busy open farm (step 10.8 weak spot 3) stays as it is (owner, 2026-12-02; as Stardew,
+from memory, not checked: debris from edge to edge on day 1, and clearing it is part of the
+start).
+
 ## Built
 
 (Filled in as steps land.)
@@ -555,3 +607,450 @@ One sub-agent per item, in this order:
     pieces, a stump one tile with three bare tiles beside it) until item 7.
   - A few old pines just outside the stand's ellipses keep the step 5 spacing.
   - Wood is 10 percent down; the stand gives more Hardwood, but only with better axes.
+- **Step 10.6, rocks and weeds (2026-12-02).** Ten new pictures, structure pass, seeded
+  once by `art-source/objects/legacy/clutter-seed.py` (the props seed's lit ball and a
+  pointed leaf shape; the PNGs are the source from then on): four small stones
+  (`stone-a` to `stone-d`, 11 to 14 by 8 to 10, stone with a little leaf moss: plain,
+  flat with a back lump, tall with a mossy crown, a stone with a pebble), a second
+  boulder (`boulder`, 22 by 17, three lumps, a crack and moss) beside the old `rock`
+  (18 by 14, now the first boulder), and four weeds on the dark leaf steps 0 to 4 (the
+  grass sits on meadow 3 to 5, so they read darker): `weed-a` a dock rosette, `weed-b`
+  a thistle with a cloth bud, `weed-c` a clump of coarse blades with a bark seed head,
+  `weed-d` a creeping bindweed with linen flowers. `npm run art:export` writes them to
+  `art/objects/objects-spring` (`rock-stone-spring-a` to `-d`, `rock-boulder-spring-a`
+  and `-b`, `weed-spring-a` to `-d`; 22 by 17 cells, each anchored at its bottom
+  centre). Drawing (`src/scenes/farm-draw.ts`): on a farm map in spring, when the sheet
+  gave the keys, a stone rock draws one of the four stones and a weed one of the four
+  weeds, picked by `variantHash` of its tile (`stoneLookKey` and `weedLookKey`,
+  `src/core/clutterlook.ts`), moved by a stable offset of the same hash: up to 2 px
+  across either way and up to 2 px up (never down, so it stands on its own tile). A
+  rock whose map marker has `boulder: true` (a new optional `RockSpot` field, read from
+  the Tiled property) draws one of the two boulders, by hash, centred with no offset.
+  Look only: the rules still see one plain stone or weed on one blocked tile, the save
+  is unchanged (the flag is read from the map, not the rock), and a boulder breaks and
+  gives stone like any stone. Other rock kinds, other maps and seasons, and "Glimpse
+  art off" keep the placeholders. `scripts/drafts/stone-field.mjs` (one-off, seed
+  11912, run once) took the 162 rocks off the stone field (step 5's ellipse, a little
+  larger) and laid 100 back in 6 clumps (dart thrown, radius 2 to 3.2, tiles drawn by
+  their squared clump weight with a low floor, so a few loose stones lie between and
+  open patches show), 11 of them boulders (the stone nearest each clump's middle, then
+  the most crowded, never two side by side); the other 62 went to free open tiles east
+  of x 27 (the pine stand), in twos and threes. New stones avoid the spare tiles of large
+  stumps' 2 by 2 blocks. Counts: rocks 350 to 350, the field 162 to 100, boulders 0 to
+  11. Tests: `tests/clutterlook.test.ts` (the same picture and offset every time, every
+  picture used, the offset's bounds, the field counts, the boulders, a boulder is a
+  plain stone in a new game). Review: `art-source/build/review/look-rocks-sheet.png`
+  (git-ignored): the stone field, a weed meadow and the yard before and after, and 2x
+  crops of the field and the meadow, from `LOOK_ROCKS=1 LOOK_TAG=look-rocks-after node
+  scripts/playtest/look-grass.mjs` (the before shots with the previous map, painter and
+  no `art/objects/`). The farmstead playtest passes (no findings). Weak spots:
+  - The boulders are only half again as big as a stone; at zoom 1 they read as large
+    stones rather than as Stardew's 2 by 2 boulders.
+  - The moved stones sit on open ground all over the east farm, a few by the path
+    south of the yard.
+  - `weed-c` (dark blades) is near black green; the thistle reads lumpy at 1x.
+  - Twigs are still the one placeholder picture on whole tiles.
+- **Step 10.7, stumps and the log (2026-12-02).** Three new pictures, structure pass,
+  seeded once by `art-source/objects/legacy/stumps-seed.py` (the props seed's canvas, all
+  on `bark` with a little `leaf` moss; the PNGs are the source from then on):
+  `stump-felled` (16 by 14, a short cut trunk with a ringed top, a splinter left standing
+  at the back and two root flares), `stump-large` (32 by 28, a wide trunk with a broad
+  ringed top, a crack, bark grooves, four roots over the ground and moss) and `log-hollow`
+  (32 by 24, a fallen trunk lying across, its open end showing the dark hollow inside a
+  ring of cut wood, a branch stub and moss along its back). `npm run art:export` adds them
+  to `art/objects/objects-spring` as `stump-felled-spring`, `stump-large-spring` and
+  `log-hollow-spring` (the sheet's cell grows from 22 by 17 to 32 by 28; every picture
+  stays bottom centre). Drawing (`src/scenes/farm-draw.ts`, keys from `stumpLookKey` and
+  `logLookKey` in `src/core/clutterlook.ts`): on a farm map in spring, when the sheet gave
+  all three, a felled tree's stump draws `stump-felled` on its tile, a standing large
+  stump draws `stump-large` as one picture over its 2 by 2 block and each log (its four
+  tiles share a flag) one `log-hollow` over its block, both centred on the block's
+  bottom edge and sorted by its bottom row, so the player stands behind them from above
+  and in front of them from below; each has a foot shadow (the tree's oval under the big
+  ones). A regrowing large stump, other maps and seasons, and "Glimpse art off" keep the
+  placeholders. Rules: a large stump now stands on a 2 by 2 block from its marker's tile
+  (the top left), as Stardew's, on every map. `Trees.at` gives the stump for any of its
+  four tiles, so it blocks all four (`blocks`), any of the four takes the axe (one stump,
+  copper axe, 2 Hardwood as before), `remove` from any tile clears it and frees all four,
+  and nothing can be planted on them. `FarmMap`'s tree tiles (reachability, forage under
+  a tree) and the creature spawn check (`mapcreatures.ts`) read the block too (`treeTiles`
+  in `src/core/trees.ts`). The save is unchanged (a stump is still saved at its own tile),
+  so old saves load with no migration: their stumps keep their old places and now block
+  their blocks (where an old save has clutter on a spare tile, both stand there). The bots:
+  the sim walker (`tileBlocked`, through `trees.blocks`) and the playtest bots' live
+  blocked tiles (`farmBlocked`) see the whole block; the playtest bots' fallback from the
+  map markers (`scripts/playtest/lib.mjs`) now marks a stump's four tiles too.
+  `scripts/drafts/large-stumps.mjs` (one-off, seed 11913, run once) moved each large stump
+  whose block was not free to the nearest free block (four usable tiles as step 5 and the
+  pine stand: off paths, exits, services, entries, forage, the yard, building sites and
+  pond banks, no other marker on them, and a ring of 1 tile clear of other stumps and
+  logs): 20 of 42 on the Standard farm (18 had a rock, twig, weed, tree or another stump
+  on a spare tile, 2 had a tile the step 5 rules do not allow; none moved more than
+  about 6 tiles) and 5 of 6 on the Woodland farm (one beside the Forest entry, two against
+  a wall or the map's edge). The Secret Woods' six were free already. Counts on the
+  Standard farm, before and after: large stumps 42, logs 6 (24 tiles), trees 218, rocks
+  350, weeds 300, twigs 450, all unchanged; Woodland 6 large stumps and 46 trees. Tests:
+  `tests/largestumps.test.ts` (the block blocks four tiles and no more, a seed is refused
+  on it, a chop from each of the four tiles clears it and frees all four, the copper axe
+  from any tile, a save round trip and an old save's stump, the farm's counts, and every
+  large stump on the two farms and the Secret Woods on a free block); one room intents
+  test probed an empty tile that is now inside a block and moved one tile. Review:
+  `art-source/build/review/look-stumps-sheet.png` (git-ignored): the pine stand and the
+  east farm before and after, a 2x crop of the east stumps, the player behind and in
+  front of a large stump, and the stand's logs and stumps, from `LOOK_STUMPS=1
+  LOOK_TAG=look-stumps-after node scripts/playtest/look-grass.mjs` (the before shots from
+  a worktree of the commit before). The farmstead playtest passes (no findings). Weak
+  spots:
+  - Structure pass only: the bark is grooves on a band, the rings faint at 1x; the felled
+    stump reads as a small large stump, told apart mainly by size and its splinter.
+  - The log is drawn level; Stardew's lies a little skewed and sits lower in its block.
+  - The Woodland farm's stumps draw the new art too, its map being a farm map; its
+    layout is still the old 40 by 30 one.
+  - The new game screen's farm preview (`FarmChoiceScene`) still dots a large stump as
+    one tile.
+  - An old save keeps its stumps where they were, so a few of its blocks may hold a rock
+    or twig on a spare tile until it is cleared.
+- **Step 10.8, look (2026-12-02).** Look only; no code, rule, map or art changed. The look
+  script got a `LOOK_GLIMPSE=1` set: the step 8 views, crops in the south bed (parsnip,
+  potato, cauliflower, green bean and kale, one per row, older to the east; the west half
+  watered) and a last zoomed out overview of the whole farm (the camera unbounded and fit
+  to the window, about zoom 0.77). Desktop: a new game on Spring 1 at 10:00, 1280 by 800
+  at zoom 2, name tags and the hint panel showing, from `LOOK_GLIMPSE=1
+  LOOK_TAG=look-glimpse node scripts/playtest/look-grass.mjs` (0 console errors, so no
+  separate smoke run). Sheet: `art-source/build/review/look-glimpse-sheet.png`
+  (git-ignored, 1920 by 1704, 12 labelled views at half size): yard and cottage, mid
+  farm, stone field, pine stand, small pond, large pond, edge woods south and east, north
+  edge with the greenhouse, north edge with the cave, the beds, the overview. Full size
+  frames: `playtest-out/shots/look-glimpse-*.png`. Tablet: an SM-T500 (2000 by 1200)
+  answered adb; its debug build (2026-11-21) was older than this branch, so a fresh debug
+  APK went on; new game in slot 16, the player walked by `farmWalk`. Sheet:
+  `art-source/build/review/look-glimpse-tablet.png` (git-ignored): yard, stone field,
+  mid farm, pine stand, small pond and a 1:1 crop of the yard. The tablet draws the
+  same as the desktop; no tablet only fault seen. Weak spots, ranked (those step 11 plans
+  are marked):
+  - The greenhouse is the green block placeholder (step 11.1).
+  - The north edge is the flat placeholder stone band, the cave a door in it (step 11.2).
+  - The open farm is busy: large stumps, trees and weed tufts stand evenly over the whole
+    of it, so the overview has no open stretch that reads as ready to farm, and the stone
+    field reads as more stumps than stones. Not planned.
+  - The ponds read as a cross (small) and an octagon (large), with dotted lily pads
+    (step 11.5).
+  - The farm edges and the yard have no walls, hedgerows or fences (step 11.3).
+  - Wildflowers lie on all grass alike and the sunlit zones read as pale lawns (step 11.6).
+  - The crops and the shipping bin are placeholders (step 11.4); the mailbox is a
+    placeholder too. Not planned.
+  - Earth patch edges are stepped runs of whole tiles; on the tablet's 1:1 crop they read
+    blocky. Kept by the owner for now (step 10); not planned.
+  - The edge woods show only as a thin strip at the map edge, the south row under the
+    toolbar; the overview shows how little woods frame the farm. Not planned.
+  - Weeds are near black on grass in clumps (`weed-c`); boulders read as large stones.
+    Not planned.
+  - Twigs are the one placeholder picture on whole tiles. Not planned.
+  - Wet and dry beds differ by a small step (bed bulk about (74, 51, 34) wet to
+    (87, 56, 38) dry); under crops at zoom 2 the two halves are hard to tell apart. Not
+    planned.
+  - The stills show no motion: no rustle, sway or water shimmer (step 11.7).
+  - Name tags and the hint panel cover parts of the view at zoom 2 (UI, not art). Not
+    planned.
+- **Step 11.1, greenhouse (2026-12-02).** Two new pictures, structure pass, seeded once by
+  `art-source/objects/legacy/greenhouse-seed.py` (the PNGs are the source from then on),
+  each 96 by 76: the 6 by 4 tile footprint (96 by 64) and 12 rows of roof above it,
+  anchored at the bottom centre, the door in the third tile of the bottom row as before.
+  `greenhouse-ruin` is the day 1 ruin: drystone footings all round (the front wall broken,
+  a breach with rubble spilled in front, the back wall's face and the side walls' tops), a
+  broken honey oak frame (posts snapped at different heights, the ridge beam broken and
+  hanging, a slipped rafter, a broken eave plate), ivy up the west corner, along the eave
+  and over the east wall and the back wall, a few shards in the empty panes and weeds on
+  the floor; the floor is left clear, so the farm's own ground shows inside.
+  `greenhouse` is the house repaired in place: the same drystone wall whole under an oak
+  sill, a glazed front with a transom rail and crops seen through the lower panes, the
+  glazed door with a wooden lower panel, a pitched glass roof with glazing bars, a ridge
+  board with two finials and the back slope behind it. The wall is the drystone wall's
+  stone with its lichen, the frame the cottage's honey oak (`siding`), the panes `glass`.
+  `npm run art:export` writes them to a sheet of their own,
+  `art/buildings/greenhouse-spring` (`building-greenhouse-ruin-spring`,
+  `building-greenhouse-spring`, 96 by 76 cells), so the cottage's cell and anchor do not
+  change. Drawing (`src/scenes/farm-draw.ts`, key from `greenhouseLookKey` in
+  `src/core/greenhouse.ts`): on a farm map in spring, when the sheet gave the key,
+  `drawGround` draws the ruin before the Larder is done and the repaired house after
+  (`greenhouseRepaired`) as one picture over the footprint wherever the greenhouse stands
+  (it can be moved), sorted by its bottom row like a large stump, so the player on the door
+  tile draws in front. It fades on its own like the cottage (alpha 0.4) while the feet are
+  behind it: the fade area ends at the top of the door's tile row (`GREENHOUSE_FADE_ROW`,
+  picture row 60), so only feet north of the house fade it. `drawGreenhouse` then skips
+  the placeholder. Other seasons, "Glimpse art off", the moving preview at the carpenter
+  and the greenhouse's inside keep what they had. Collision is unchanged: the picture's
+  base is the footprint, so its 23 blocked tiles and the open door tile stay as they are;
+  no rule changed and no test was added. Review:
+  `art-source/build/review/look-greenhouse-sheet.png` (git-ignored): the ruin and the
+  repaired house with the player south of the door and just north of the roof (faded),
+  and 2x crops of the ruin, the repaired house and the faded ruin, from
+  `LOOK_GREENHOUSE=1 LOOK_TAG=look-greenhouse node scripts/playtest/look-grass.mjs` (the
+  repair as `greenhouse-smoke.mjs` does it; 0 console errors). Weak spots:
+  - The repaired roof's front slope is drawn as a tall flat face of glass, so at zoom 1
+    the house reads a little like a glazed wall twice its height rather than a low
+    pitched roof; no gable end shows.
+  - The ruin's frame is thin dark lines over field earth; at zoom 1 it reads as a pen of
+    posts more than as a glasshouse, and the ivy is sparse.
+  - The fade starts as soon as the feet touch the 12 rows above the footprint, so a player
+    standing just north of the house fades it though only the feet are covered (as the
+    cottage).
+  - The house stands on the rectangular earth patch the map has under the old site; its
+    stepped edge shows round the walls.
+  - The name tag covers the door at zoom 2 (UI, not art).
+- **Step 11.2, north edge (2026-12-02).** Eight new pictures, structure pass, seeded once
+  by `art-source/objects/legacy/cliff-seed.py` (the PNGs are the source from then on), each
+  52 rows tall and anchored at the bottom centre: rows 0 to 9 a grass lip on `meadow` (tufts
+  on top, a ragged overhang), rows 8 to 51 the rock face on `stone`, irregular tall masses
+  (an anisotropic power diagram whose seeds on the piece edges are shared, so any piece
+  tiles beside any other), each lit on its top and left, a dark crack under and right of
+  it, darker towards the foot. `cliff-a` (plain), `cliff-b` (a crack), `cliff-c` (a mossy
+  ledge with a fern), `cliff-d` (roots on `bark` hanging from the lip), `cliff-foot` (ferns
+  and leaf litter, over the side woods), `cliff-end-l` and `cliff-end-r` (the face begins
+  and ends: a rounded corner, lit on the left and shaded on the right, the lip curling
+  down, rubble at the foot), all 16 wide, and `cliff-cave` (32 wide: a rough arch of rocks
+  framing a dark opening with a worn `dirt` floor, moss and a fern over it). `npm run
+  art:export` writes them to a sheet of their own, `art/objects/cliff-spring`
+  (`cliff-spring-<piece>`, 32 by 52 cells); the other sheets are unchanged. Drawing
+  (`src/scenes/art-cliff.ts`, picks from `northCliff` in `src/core/northcliff.ts`): on a
+  farm map in spring, when the sheet, the woodland floor and the woods' trees loaded, the
+  structures pass finds the band (each column's run of wall and door tiles down from the
+  top row: rows 0 to 3, open at the Forest gap, x 44 to 48) and paints it instead of the
+  placeholder: the step 4 woodland floor over the whole band, then edge wood trees about
+  one every two columns (kinds by the step 4 weights, mirrored at random, kept two columns
+  clear of the gap), drawn into the layer's canvas with their trunks 22 to 29 px over the
+  band's foot, so the face hides the trunks and only the canopies peek over the lip, then
+  one face piece per column standing on the band's foot: `end-r` and `end-l` beside the
+  gap, `foot` where side woods start under the band (x 0, 1, 78, 79), the cave's mouth
+  centred over its two door tiles (38 and 39, row 3), and otherwise a variant by the
+  column's hash (plain 9, crack 4, ledge 3, roots 4). The band has nothing above it on the
+  map, so the woods are look only and drawn on the canvas, not as sorted sprites (no
+  fade; the player never walks up there). Other maps and seasons and "Glimpse art off"
+  keep the placeholder. Collision, the map and the cave are unchanged: the band blocks
+  where it blocked, the door tiles stay open and `to_cave` and its entry are where they
+  were. Tests: `tests/northcliff.test.ts` (the farm's band, one piece per band column and
+  none in the gap, the cave over its two door tiles, the ends and the foot, the woods'
+  spacing and height, an empty map). Review: `art-source/build/review/look-north-sheet.png`
+  (git-ignored): before and after of the cliff west, middle and at the cave, the player in
+  front of the cave, the Forest gap, the two corners with the side woods, and a 2x crop of
+  the cave and the gap's end, from `LOOK_NORTH=1 LOOK_TAG=look-north-after node
+  scripts/playtest/look-grass.mjs` (the before shots with the cliff sheet moved aside;
+  0 console errors). Weak spots:
+  - Structure pass only: the masses are evenly sized and lit, so at zoom 1 the face still
+    reads a little like a rubble wall more than a weathered cliff; no strata or larger
+    outcrops break the run, and the face is the same 44 rows tall all along.
+  - The camera stops at the map's top, so only the lower canopies of the woods show, as a
+    thin strip; the cliff is the top 64 px of the view at zoom 2.
+  - The face pieces have no outline on transparency where the lip's tufts meet the floor
+    (`px lint` warns); on the dark floor it does not show.
+  - The cave mouth sits half a tile east of the entry tile (38, 4), as the door tiles are
+    38 and 39; the player in front stands under its left half. The name tag covers the
+    arch at zoom 2 (UI, not art).
+  - At the side corners the face runs off the map's edge and the side woods' first trees
+    stand in front of its foot; there is no turn of the cliff down the side.
+- **Step 11.3, walls, hedgerows and fences (2026-12-02).** The drawn sources in
+  `art-source/objects/` (drystone wall and its ends, fence post and rail, hedgerow and its
+  ends) and two new pictures, `drystone-wall-side` and `-side-v2` (16 by 16, the wall
+  running north and south seen from above: coping slabs at x 4 to 11 in a dark outline,
+  periodic on 16 px), seeded once by `boundary-seed.py --side` (the PNGs are the source
+  from then on). `npm run art:export` writes all thirteen to a sheet of their own,
+  `art/objects/boundary-spring` (`boundary-spring-<wall-a, wall-b, wall-end-l, wall-end-r,
+  wall-side-a, wall-side-b, post-a, post-b, rail, hedge-a, hedge-b, hedge-end-l,
+  hedge-end-r>`, 16 by 32 cells, bottom centre); the other sheets are unchanged. Placing
+  (`farmBoundaries` in `src/core/boundaries.ts`, pure) and drawing
+  (`src/scenes/art-boundaries.ts`, called at the end of the structures pass) on the
+  standard farm in spring when the sheet loaded:
+  - **Yard wall:** from the house's footprint, two columns west of it (x 56) and three
+    east (x 69), from the cliff's foot (row 4) to the row under the door (row 12). The
+    south row has end pieces at both corners and either side of a three tile gate over
+    the door's path (x 61 to 63); the side runs come down behind the corner ends. Depth
+    sorted by row, so a player north of the south wall is behind it. **None of these
+    tiles block today, so the wall has no collision:** it stands on walkable grass, and
+    the player can walk through it anywhere (the brief's fallback; making it solid is a
+    map change for the owner).
+  - **North fence:** posts on the band's foot row (row 3, cliff tiles that already block)
+    from x 57 to 68, the rails running on to the two side walls' tops, drawn on the canvas
+    after the cliff and only when the cliff drew. The spouse corner (x 70, 71) stays
+    outside the yard, unfenced (note 85).
+  - **Hedgerows:** the farm's edge has no open stretch between the woods: every edge
+    cell is woods, the cliff, or an exit (Forest, the river delta, Hearthwell). So the
+    hedges stand on the woods' inner row each side of the south exit's gap (row 63, x 40
+    to 43 and 49 to 52, wood tiles that already block), up to four cells, an end piece at
+    each end, depth sorted with the edge trees.
+  Map, collision and rules are unchanged. Tests: `tests/boundaries.test.ts` (the yard's
+  rectangle and gate, the south row's ends, the side runs, the fence on blocked band
+  tiles with its rails, the hedges on blocked wood tiles beside the gap, no yard without
+  a house or a band). Review: `art-source/build/review/look-walls-sheet.png`
+  (git-ignored): before and after of the gate, the fence, both corners, the player behind
+  the south wall and the hedges by the south exit (camera lifted clear of the toolbar),
+  with 2x crops of the fence meeting the west wall, the gate and the hedges, from
+  `LOOK_WALLS=1 LOOK_TAG=look-walls-after node scripts/playtest/look-grass.mjs` (the before
+  shots with the boundary sheet moved aside; 0 console errors). Weak spots:
+  - The yard wall does not block: the player walks through it where a wall is drawn. A
+    solid wall needs its tiles blocked in the map (rows 4 to 12 at x 56 and 69, and row
+    12 outside the gate), which this step was not allowed to do.
+  - The south wall stands right against the house's front (row 12, the house's foot is
+    row 11), so the yard in front of the door is one row deep and the bin and the mailbox
+    are outside it on the road; the gate reads as a gap more than a gateway (no posts).
+  - The side runs are a structure pass: a narrow strip of slabs that reads as a kerb at
+    zoom 1 more than a wall of the south row's height; no corner piece, the side run just
+    goes behind the end piece.
+  - The fence stands at the cliff's foot, so it reads as a fence against the rock rather
+    than one closing a strip of grass behind the house.
+  - Hedges only by the south exit, which sits under the toolbar at the camera's normal
+    limits, so in play they barely show; the east exit's flanks would need upright hedge
+    pieces. Real open stretches need the owner to open the woods in the map.
+  - Other farm maps, other seasons and "Glimpse art off" draw none of it.
+- **Step 11.4, shipping bin and crop stages (2026-12-02).** Generic stages for every crop,
+  as ruled: the drawn sources in `art-source/objects/` (`crop-0`, `crop-0-wet`, `crop-1`,
+  `crop-2` for the leaf set, `root-0` to `root-3` and `root-0-wet` for the root set, and
+  `bin`), plus one new picture, `crop-3-ripe` (seeded once by
+  `art-source/objects/legacy/crop-ripe-seed.py`): `crop-3` with five round fruits among
+  the blades, drawn on the `root` ramp, as the leaf set's ripe stage; `crop-3` alone has
+  nothing to tint. `npm run art:export` writes them to a sheet of their own,
+  `art/objects/crops-spring` (`crop-spring-<leaf, root>-<0, 0-wet, 1, 2, 3>`,
+  `bin-spring`, 16 by 24 cells, bottom centre), and with them each ripe picture's tint
+  mask, `crop-spring-<leaf, root>-3-tint`: opaque where the ripe picture is on the `root`
+  ramp (for the root set only its root, rows 17 down, not the violet stems), the red
+  channel the ramp step times 51. The other sheets are byte identical.
+  - **Which set** (`src/core/croplook.ts`, pure): the crop data has no root flag, so a
+    short list, `ROOT_CROPS` (parsnip, potato, radish, garlic, sweet potato, beet), draws
+    the root set and every other crop, flowers and wheat included, the leaf set.
+  - **Stages:** the game's four (`stageOf`: sown, sprout, growing, ripe) map one to one
+    on the four drawn ones. The sown stage draws its `-wet` picture on watered soil, as
+    its mounds are the bed's own soil and a dry mound on a wet bed would show.
+  - **Ripe tint:** each crop's colour is `RIPE_COLOURS` in `croplook.ts`, the fruit colour
+    of its placeholder picture (`CROP_COLOURS` in `art.ts`, and the painters in
+    `art-crops.ts` for the nine it lacks). `ripeRamp` builds six steps round it, mixed
+    towards a near black for the rim and towards a warm white for the glint. The first
+    time a ripe crop draws, `src/scenes/art-cropstages.ts` copies the set's ripe picture
+    into a texture of its own (`crop-spring-ripe-<id>`) and swaps every masked pixel for
+    the same step of the crop's ramp. Chosen over a Phaser tint (it multiplies the whole
+    picture, so leaves and outline would take the colour) and over baking 27 tinted
+    pictures at export (the colours would live in Python as well as the game): only the
+    fruit or root changes, the outlines stay dark, and a new crop needs one colour.
+  - **Bin:** the structures pass draws `bin-spring` as a depth sorted picture on each bin
+    tile of a farm map in spring and leaves the placeholder tile unstamped there.
+  Drawing (`drawSoil` and `drawGardenPots` in `src/scenes/farm-draw.ts`): on a farm map's
+  outdoor beds in spring when the sheet gave every stage and both masks (`cropLooks`).
+  Garden pots use the generic pictures from the sprout on and keep the painted seed mound
+  when sown, as the drawn mounds are a bed's. The greenhouse's inside, other maps and
+  seasons and "Glimpse art off" keep the painted crops and the placeholder bin. Look
+  only: no rule, map or collision changed. Tests: `tests/croplook.test.ts` (every crop has
+  a set and a colour, the stage keys and the wet sown stage, the ramp's order and middle,
+  the mask's steps). Review: `art-source/build/review/look-crops-sheet.png`
+  (git-ignored): before and after of a bed of nine crops (tomato, cauliflower, corn,
+  pumpkin, tulip above parsnip, potato, beet, radish), the four stages dry and then
+  watered, and of the bin by the yard, with 2x crops of the bed and the bin, from
+  `LOOK_CROPS=1 LOOK_TAG=look-crops-after node scripts/playtest/look-grass.mjs` (the
+  before shots with the crops sheet moved aside; 0 console errors). Weak spots:
+  - Every leaf crop reads as the same teal plant with coloured bobbles, so ripe tomato,
+    pumpkin and tulip differ only in colour and corn or wheat do not read as tall stalks;
+    the painted placeholders had more character per crop (own art per crop later).
+  - The ripe fruits are 2 by 2: at zoom 1 they read as dots, and pale colours
+    (cauliflower, garlic, parsnip) show little against the teal.
+  - The root set's stems stay violet for every root crop, a beet's colouring on a
+    parsnip or a potato; only the root takes the crop's colour.
+  - The pictures are 24 rows tall, so in a dense bed a ripe root is half hidden by the
+    leaves of the row in front.
+  - The sprout to growing steps are small at the leaf set's stage 1 (two leaves), and the
+    sown stage's mounds are faint on wet soil.
+  - The bin's "Shipping Bin" name tag sits over the yard wall at zoom 2 (UI, not art);
+    the bin has no shadow or lid state when goods are in it.
+- **Step 11.5, ponds, second pass (2026-12-02).** Outlines that do not read as a cross or
+  an octagon, and lily pads that do not read as dots, as ruled.
+  - **Outlines:** `scripts/drafts/farm-ponds-2.mjs` (one-off, run once on the step 10.4
+    map) reshapes both ponds, with step 10.4's rules kept (water only on grass or old
+    water with nothing on it, not beside earth or path, clear of every marker and the ring
+    round an entry, exit, service or zone; every water tile in a 2 by 2 block, no holes;
+    farmland stays 3,448, the tillable tiles a pond takes given back from its freed ones).
+    The large pond is seeded (seed 11): a polar outline over an ellipse of the old
+    proportions, bent by harmonics k = 1 (a fat end and a narrow end), 2 and 3 (lobes and
+    a bay) and a little k = 4, grown to the old area. Now 140 tiles in 29..44 by 49..61
+    (was 140 in 29..44 by 48..60): a north west lobe, a bay in the north shore, an east
+    shoulder and a narrowing south end; it now reaches row 61, one row of grass above the
+    south woods. The small pond is drawn by hand (`HAND` in the script): about 180 seeded
+    outlines were tried and scored by the dual grid's own piece choice; at 30 tiles none
+    read as more than a cross, a flag or a pentagon. It is a bean wider to the east with
+    a two tile bay in its south shore and a narrow tongue under the east lobe, 30 tiles in
+    69..76 by 19..24 (was 69..75 by 19..24), taking 5 tillable tiles and giving 5 back.
+    No marker moved: the fish pond stages (`farm-pond-product`, `farm-pond-quest`) use a
+    built fish pond at 50,18, away from both, and fishing faces any water tile.
+  - **Lily pads:** five new pictures, seeded once by
+    `art-source/objects/legacy/lily-seed.py` on the leaf ramp: a notched round leaf seen
+    from a little above (rim, shaded half, lit upper left, glint, a vein, a water shade
+    row under it), large, medium and small, a large one with a flower (linen petals, a
+    bloom middle) and a medium one with a bud. `npm run art:export` writes them to a sheet
+    of their own, `art/objects/lilies-spring` (`lily-spring-<a..e>`, anchored at the
+    leaf's middle); the other sheets are byte identical. `src/core/lilypads.ts` (pure)
+    places them: a cluster on a deep tile (water on all eight sides) where the variant
+    hash picks one in 7, at least 4 tiles from the next; a pond with deep water and no
+    cluster gets one on its deep tile nearest its middle; two to four pads per cluster at
+    small offsets, each on deep water, the first never the smallest, neighbours never the
+    same picture, at most one flowering pad. The ground painter (`paintGround` in
+    `src/scenes/art-terrain.ts`) draws them over the water and, when the lily sheet is
+    there, leaves out the water sheet's `full-v3` (the old lily stamp). Today: 11 pads in
+    4 clusters on the large pond, 1 on the small one.
+  Tests: `tests/lilypads.test.ts` (same pads every time, only on deep water, a few
+  clusters, a small pond gets one, none without deep water, draw order, both farm ponds).
+  Pond playtest (`scripts/playtest/pond.mjs`): no findings. Review:
+  `art-source/build/review/look-ponds2-sheet.png` (git-ignored): both ponds whole at zoom 1
+  and a 2x crop of pads on the large pond, before and after, from
+  `LOOK_PONDS2=1 LOOK_TAG=look-ponds2-after node scripts/playtest/look-grass.mjs` (the
+  before shots with the step 10.4 map; 0 console errors). Weak spots:
+  - The outlines are still made of square steps and short dual grid diagonals, so at zoom 1
+    both ponds read as blocky rather than curved; a free curve needs the painter change
+    noted at step 10.4 (px's field rule).
+  - The small pond's cluster lost its second pad (its offset fell off the three deep
+    tiles), so it shows one lone pad; trying the mirrored offset would keep two.
+  - The large pond's north bay is a square notch, and its south end now runs to one row
+    above the woods, so the bank there sits right under the tree line.
+  - Pads are still look only (no bob, step 11.7) and some clusters sit near the middle of
+    the pond only; none hug a shore, as real lilies tend to.
+- **Step 11.6, meadows and lawns (2026-12-02).** Seeded meadow patches and softer sunlit
+  lawns, as ruled. A game layer over the px port: `grasstones.ts` still draws what px
+  draws and its pins hold unchanged (only `mixMask` is now exported); the new pure module
+  `src/core/meadows.ts` works on its output.
+  - **Patches** (`meadowPatches`): seeded by the map id. One patch per 210 grass tiles,
+    split 40% edge (grass within 2 tiles of the edge woods, a wall, the cliff or the map
+    edge), 20% pond (within 2 of water), 27% tree (within 1 of a tree marker) and 13%
+    open grass (the rest, off the farmland where there is any); each a grass cell of its
+    kind picked by the seeded generator, radius 3 to 5.5 tiles, kept apart from the
+    others. On the standard farm: 16 patches (7 edge, 3 pond, 4 tree, 2 open) over 526
+    of the 3,335 open grass tiles (16%).
+  - **Density** (`meadowDensity`): per tile, 1 at a patch's middle falling straight to 0
+    at its rim, the rim bent in and out by 30% by a smooth noise so a patch is irregular;
+    0 off the grass (paths, earth, water, the woods, walls); times 0.6 on farmland, so
+    the fuller meadows sit off the field.
+  - **Flowers** (`meadowDecor`): px's clumps (`grassDecor`) kept inside a patch and
+    outside one with a 6% chance, the rare stray; then the meadow's own clumps on an 8 px
+    grid, kept with 1.5 times the density (capped at 1), picked, flipped and placed as px
+    does (salt map id + ':meadow'), at least px's 5 px inside the grass, overlapping
+    another clump by at most 2 px. Drawn top to bottom. On the farm: 744 clumps, 711 in
+    the meadows and 33 strays (px alone placed 584 over all grass).
+  - **Lawns** (`softenSunlit`): of px's sunlit pixels only a clumped 45% stay (the mix
+    pattern, seeded by map id + ':lawn'), a part step up as the shade is a part step
+    down; the shade is untouched. The live soil layer's fringe uses the same zones.
+  The painter (`paintGrassTones` in `src/scenes/art-terrain.ts`) reads the meadow map
+  from the farm (`meadowMapOf`: the objects layer's woods and walls, the water, the tree
+  markers, the soil flag). Tilled beds cover the ground as before, so a bed hoed in a
+  meadow hides its flowers. Look only: no rule, map or collision changed. Tests:
+  `tests/meadows.test.ts` (same patches every time, the kinds' split, density 0 off the
+  grass and highest in the middle, a meadow share of 10 to 35%, strays rare, the clumps
+  on grass and denser in the middle than at the rim, the sunlit share kept and the shade
+  as px). Review: `art-source/build/review/look-meadows-sheet.png` (git-ignored), before
+  and after: a meadow by the west edge, on the large pond's north shore, in the pine
+  stand, in open grass, plain grass with a stray, and a sunlit lawn mid-farm at zoom 1,
+  from `LOOK_MEADOWS=1 LOOK_TAG=look-meadows-after node scripts/playtest/look-grass.mjs`
+  (the before shots with the previous painter checked out; 0 console errors). Weak spots:
+  - The meadows are white and yellow dots of the same six stamps as before, only
+    gathered; a meadow has no taller grass or tone of its own, so at zoom 1 it reads as
+    speckle rather than a flowery patch.
+  - Picks are by kind only: "open" landed one patch in the north west corner by the
+    cliff and one by the large pond's west shore, and the tree patches are mostly in the
+    pine stand, so the scattered field trees have none.
+  - A patch's rim is soft (density falls to 0), so the outline reads as a thinning, not
+    an edge; with few patches some views show no meadow at all.
+  - Flowers still sit under clutter and stumps alike, and the debris trees on farmland
+    count as trees, so a patch can sit on land the player clears and tills.
+  - The woods floor and the faded tree picture still take no zones (as at step 10.2).

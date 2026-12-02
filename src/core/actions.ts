@@ -490,7 +490,7 @@ export function chop(
     if (days > 0) {
       t.regrow = days;
       t.hits = 0;
-    } else g.trees.remove(x, y);
+    } else g.trees.remove(t.x, t.y);
   } else if (!t.stump && t.stage === MATURE_STAGE) {
     // A tapper on a felled tree comes back to the player, with any good ready.
     if (t.tap) {
@@ -503,7 +503,7 @@ export function chop(
     }
     t.stump = true;
     t.hits = 0;
-  } else g.trees.remove(x, y);
+  } else g.trees.remove(t.x, t.y);
   return plan.xp > 0
     ? award(g, "foraging", plan.xp, plan.goods[0]?.[0])
     : { ok: true, item: plan.goods[0]?.[0] };

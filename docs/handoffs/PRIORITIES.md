@@ -11,11 +11,9 @@ handoffs hold that. Full history to 2026-11-11 is in the archive.
 ## FOCUS NOW: first glimpse (owner, 2026-12-01)
 
 Get the version 10 art into the running game on the farm in spring (note 119); everything else
-stays placeholder, and the art items below wait. **Built 2026-12-01:** steps 1 to 8 (loader,
-export, trees, edge woods, zoned farm, ground, tilled soil, cottage, look set).
-**Built 2026-12-02** (handoff 2026-12-02): step 9 more grass and step 10 items 1 to 5
-(canopy fade, grass tones, soil and earth colour, ponds, pine stand). **Next:** step 10
-items 6 to 8 (rocks and weeds, stumps and the log as Stardew, the look on desktop and tablet).
+stays placeholder, and the art items below wait. Built 2026-12-01 and 2026-12-02: steps 1 to
+10 and 11.1 to 11.6 (handoffs 2026-12-02 and 2026-12-02b). **Next:** step 11.7 movement, then
+11.8 small fixes; the owner's call on a solid yard wall.
 
 ## Art (owner, 2026-11-29; waits for the first glimpse)
 

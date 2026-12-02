@@ -11,13 +11,67 @@
 // south bank of each (LOOK_TAG=look-ponds-after LOOK_PONDS=1).
 // Step 10.5 (pine stand): LOOK_PINES=1 shoots only three views of the west pine stand
 // (LOOK_TAG=look-pines-after LOOK_PINES=1).
+// Step 10.6 (rocks and weeds): LOOK_ROCKS=1 shoots only the stone field, a weed meadow
+// and the yard (LOOK_TAG=look-rocks-after LOOK_ROCKS=1).
+// Step 10.7 (stumps and the log): LOOK_STUMPS=1 fells two trees east of the stand so
+// their stumps show, then shoots the stand's logs and large stumps, the east stumps,
+// and the player just behind and just in front of a large stump
+// (LOOK_TAG=look-stumps-after LOOK_STUMPS=1).
+// Step 10.8 (look sheet): LOOK_GLIMPSE=1 shoots the step 8 set of views, crops at mixed
+// stages in the south bed, and a last zoomed out overview of the whole farm
+// (LOOK_TAG=look-glimpse LOOK_GLIMPSE=1).
+// Step 11.1 (greenhouse): LOOK_GREENHOUSE=1 shoots the ruin with the player in front of
+// it and behind its roof, then completes the Larder (as greenhouse-smoke does) and shoots
+// the repaired house the same two ways (LOOK_TAG=look-greenhouse LOOK_GREENHOUSE=1).
+// Step 11.2 (north edge): LOOK_NORTH=1 shoots the cliff west, middle and at the cave,
+// where it meets the side woods on both sides, the Forest gap, and the player standing in
+// front of the cave (LOOK_TAG=look-north-after LOOK_NORTH=1).
+// Step 11.3 (walls, fence, hedgerows): LOOK_WALLS=1 shoots the yard's gate, the north
+// fence, both yard corners, the player behind the south wall, and last the hedgerows by
+// the south exit with the camera lifted clear of the toolbar (LOOK_TAG=look-walls-after
+// LOOK_WALLS=1; the before shots with the boundary sheet moved aside).
+// Step 11.4 (crop stages and the bin): LOOK_CROPS=1 clears a bed south west of the yard
+// (x 56 to 63, y 19 to 27) and plants a crop per row, leaf crops above root crops, the
+// four stages from west to east dry (x 56 to 59) and again watered (x 60 to 63), then
+// shoots the bed, a closer view of it with the player beside it, and the bin by the
+// yard (LOOK_TAG=look-crops-after LOOK_CROPS=1; the before shots with the crops sheet
+// moved aside).
+// Step 11.5 (ponds, second pass): LOOK_PONDS2=1 shoots the two ponds at zoom 2 with the
+// player on the south bank (as LOOK_PONDS), then each pond whole at zoom 1 centred on it,
+// `-z1-pond-small` and `-z1-pond-big` (LOOK_TAG=look-ponds2-after LOOK_PONDS2=1; the
+// before shots with the previous map and painter checked out).
+// Step 11.6 (meadows and lawns): LOOK_MEADOWS=1 shoots a meadow by the west edge, by the
+// large pond, under the pine stand, one in open grass and plain grass, at zoom 2, then a
+// sunlit lawn whole at zoom 1, `-z1-lawn` (LOOK_TAG=look-meadows-after LOOK_MEADOWS=1; the
+// before shots with the previous painter checked out).
 //   node scripts/playtest/look-grass.mjs
 import { writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
 
 const soil = process.env.LOOK_SOIL === "1";
-const ponds = process.env.LOOK_PONDS === "1";
+const ponds2 = process.env.LOOK_PONDS2 === "1";
+const ponds = process.env.LOOK_PONDS === "1" || ponds2;
 const pines = process.env.LOOK_PINES === "1";
+const rocks = process.env.LOOK_ROCKS === "1";
+const stumps = process.env.LOOK_STUMPS === "1";
+const glimpse = process.env.LOOK_GLIMPSE === "1";
+const greenhouse = process.env.LOOK_GREENHOUSE === "1";
+const north = process.env.LOOK_NORTH === "1";
+const walls = process.env.LOOK_WALLS === "1";
+const cropBed = process.env.LOOK_CROPS === "1";
+const meadows = process.env.LOOK_MEADOWS === "1";
+// LOOK_CROPS: a crop per row, leaf set first, then the root set.
+const BED_CROPS = [
+  "tomato",
+  "cauliflower",
+  "corn",
+  "pumpkin",
+  "tulip",
+  "parsnip",
+  "potato",
+  "beet",
+  "radish",
+];
 const OFF_KEY = "elderglen-debug-glimpse-art-off";
 const off = process.env.GLIMPSE_OFF === "1";
 const TAG = process.env.LOOK_TAG ?? "look-grass";
@@ -79,6 +133,17 @@ await farm(
       if (pl && t.x < 68) pl.wateredToday = true;
       if (pl && t.x >= 45 && t.x <= 48)
         s.farm.plant(t.x, t.y, "parsnip", "spring");
+      // LOOK_GLIMPSE: a crop per row in the south bed, older to the east.
+      if (pl && a.crops && t.y >= 25 && t.x >= 65 && t.x <= 71) {
+        const id = a.crops[t.y - 25];
+        if (s.farm.plant(t.x, t.y, id, "spring") && pl.crop)
+          pl.crop.daysGrown = (t.x - 65) * 2;
+      }
+    }
+    // Two felled trees east of the stand (LOOK_STUMPS), so the 1 tile stump shows.
+    for (const t of a.felled) {
+      const tree = s.trees?.at(t.x, t.y);
+      if (tree && !tree.large) tree.stump = true;
     }
     for (const t of a.earthBeds) {
       if (s.trees?.at(t.x, t.y)?.stump) s.trees.remove(t.x, t.y);
@@ -89,56 +154,253 @@ await farm(
       if (pl && t.x >= 63) pl.wateredToday = true;
     }
   },
-  { beds, earthBeds },
-);
-await farm((g, f) => f.scene.restart({ map: "farm" }));
-await sleepMs(1500);
-const SPOTS = off
-  ? [["off-yard", 62, 16]]
-  : pines
-    ? [
-        ["pines-north", 12, 33],
-        ["pines-mid", 11, 43],
-        ["pines-south", 18, 55],
-      ]
-    : ponds
+  {
+    beds,
+    earthBeds,
+    crops: glimpse
+      ? ["parsnip", "potato", "cauliflower", "green-bean", "kale"]
+      : undefined,
+    felled: stumps
       ? [
-          ["pond-small", 73, 26],
-          ["pond-big", 37, 62],
+          { x: 50, y: 42 },
+          { x: 48, y: 42 },
         ]
-      : soil
-        ? [
-            ["earth", 62, 47],
-            ["grass", 68, 24],
-          ]
-        : [
-            ["1-yard", 62, 16],
-            ["2-beds-grass", 68, 27],
-            ["3-beds-edge", 46, 22],
-            ["4-mid", 38, 32],
-            ["5-west", 10, 40],
-            ["6-stone-field", 63, 50],
-            ["7-north", 36, 10],
-            ["8-south-pond", 20, 52],
-            ["9-meadow", 64, 8],
-          ];
-for (const [tag, x, y] of SPOTS) {
+      : [],
+  },
+);
+if (cropBed)
   await farm(
     (g, f, s, a) => {
-      f.pos.x = (a.x + 0.5) * 16;
-      f.pos.y = (a.y + 1) * 16 - 2;
+      for (let r = 0; r < a.ids.length; r++)
+        for (let k = 0; k < 8; k++) {
+          const x = 56 + k;
+          const y = 19 + r;
+          if (s.trees?.at(x, y)) s.trees.remove(x, y);
+          for (const key of ["rocks", "weeds", "twigs", "forage", "grass"])
+            s[key]?.remove?.(x, y);
+          s.farm.till(x, y);
+          const pl = s.farm.plotAt(x, y);
+          if (!pl) continue;
+          pl.wateredToday = k >= 4;
+          const id = a.ids[r];
+          if (!s.farm.plant(x, y, id, a.seasons[r])) continue;
+          const stage = k % 4;
+          pl.crop.daysGrown = Math.round(a.grow[r] * [0, 0.4, 0.75, 1][stage]);
+        }
     },
-    { x, y },
+    {
+      ids: BED_CROPS,
+      ...(await p.evaluate(async (ids) => {
+        const data = await (await fetch("/src/content/crops.json")).json();
+        const by = Object.fromEntries(data.map((c) => [c.id, c]));
+        return {
+          seasons: ids.map((id) => by[id].seasons[0]),
+          grow: ids.map((id) => by[id].growDays),
+        };
+      }, BED_CROPS)),
+    },
   );
+await farm((g, f) => f.scene.restart({ map: "farm" }));
+await sleepMs(1500);
+const SPOTS = meadows
+  ? [
+      ["edge", 5, 21],
+      ["pond", 35, 47],
+      ["trees", 8, 47],
+      ["open", 28, 59],
+      ["plain", 56, 30],
+    ]
+  : off
+    ? [["off-yard", 62, 16]]
+    : cropBed
+      ? [
+          ["bed", 60, 24],
+          ["bed-near", 64, 23],
+          ["bin", 66, 15],
+        ]
+      : walls
+        ? [
+            ["gate", 62, 15],
+            ["fence", 62, 5],
+            ["corner-west", 55, 13],
+            ["corner-east", 70, 13],
+            ["behind", 58, 11],
+          ]
+        : north
+          ? [
+              ["west", 12, 6],
+              ["mid", 26, 6],
+              ["cave", 38, 7],
+              ["cave-front", 38, 4],
+              ["gap", 46, 6],
+              ["corner-west", 3, 6],
+              ["corner-east", 76, 6],
+            ]
+          : greenhouse
+            ? [
+                ["ruin", 27, 16],
+                ["ruin-behind", 27, 9],
+              ]
+            : glimpse
+              ? [
+                  ["yard", 62, 16],
+                  ["mid", 38, 32],
+                  ["stone-field", 63, 50],
+                  ["pines", 11, 43],
+                  ["pond-small", 73, 26],
+                  ["pond-big", 37, 62],
+                  ["woods-south", 50, 63],
+                  ["woods-east", 78, 40],
+                  ["north-greenhouse", 30, 14],
+                  ["north-cave", 38, 5],
+                  ["beds", 68, 27],
+                ]
+              : stumps
+                ? [
+                    ["stand", 11, 41],
+                    ["east", 48, 41],
+                    ["behind", 48, 43],
+                    ["front", 49, 46],
+                  ]
+                : rocks
+                  ? [
+                      ["stone-field", 63, 50],
+                      ["meadow", 40, 25],
+                      ["yard", 62, 16],
+                    ]
+                  : pines
+                    ? [
+                        ["pines-north", 12, 33],
+                        ["pines-mid", 11, 43],
+                        ["pines-south", 18, 55],
+                      ]
+                    : ponds
+                      ? [
+                          ["pond-small", 73, 26],
+                          ["pond-big", 37, 62],
+                        ]
+                      : soil
+                        ? [
+                            ["earth", 62, 47],
+                            ["grass", 68, 24],
+                          ]
+                        : [
+                            ["1-yard", 62, 16],
+                            ["2-beds-grass", 68, 27],
+                            ["3-beds-edge", 46, 22],
+                            ["4-mid", 38, 32],
+                            ["5-west", 10, 40],
+                            ["6-stone-field", 63, 50],
+                            ["7-north", 36, 10],
+                            ["8-south-pond", 20, 52],
+                            ["9-meadow", 64, 8],
+                          ];
+async function shoot(spots) {
+  for (const [tag, x, y] of spots) {
+    await farm(
+      (g, f, s, a) => {
+        f.pos.x = (a.x + 0.5) * 16;
+        f.pos.y = (a.y + 1) * 16 - 2;
+      },
+      { x, y },
+    );
+    await sleepMs(500);
+    await p.screenshot({ path: `${OUT}/shots/${TAG}-${tag}.png` });
+    // Where the shot sits in the world, so a sheet script can crop by tile.
+    const view = await farm((g, f) => {
+      const c = f.cameras.main;
+      return { x: c.worldView.x, y: c.worldView.y, zoom: c.zoom };
+    });
+    writeFileSync(`${OUT}/shots/${TAG}-${tag}.json`, JSON.stringify(view));
+    log(`${tag}: shot`);
+  }
+}
+await shoot(SPOTS);
+const ZOOM1 = meadows
+  ? [["z1-lawn", 46, 30]]
+  : [
+      ["z1-pond-small", 73, 22],
+      ["z1-pond-big", 37, 55],
+    ];
+if (ponds2 || meadows)
+  for (const [tag, x, y] of ZOOM1) {
+    // The pond whole at zoom 1, the camera centred on it (the HUD stays on top).
+    const view = await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        c.stopFollow();
+        c.removeBounds();
+        c.setZoom(1);
+        c.centerOn((a.x + 0.5) * 16, (a.y + 0.5) * 16);
+        return {
+          x: (a.x + 0.5) * 16 - c.width / 2,
+          y: (a.y + 0.5) * 16 - c.height / 2,
+          zoom: 1,
+        };
+      },
+      { x, y },
+    );
+    await sleepMs(800);
+    await p.screenshot({ path: `${OUT}/shots/${TAG}-${tag}.png` });
+    writeFileSync(`${OUT}/shots/${TAG}-${tag}.json`, JSON.stringify(view));
+    log(`${tag}: shot`);
+  }
+if (walls) {
+  // The hedgerows by the south exit: the camera lifted so row 64 clears the toolbar.
+  await farm((g, f) => {
+    f.pos.x = (46 + 0.5) * 16;
+    f.pos.y = 62 * 16 - 2;
+  });
   await sleepMs(500);
-  await p.screenshot({ path: `${OUT}/shots/${TAG}-${tag}.png` });
-  // Where the shot sits in the world, so a sheet script can crop by tile.
-  const view = await farm((g, f) => {
+  await farm((g, f) => {
+    const c = f.cameras.main;
+    c.stopFollow();
+    c.removeBounds();
+    c.scrollY += 40;
+  });
+  await sleepMs(500);
+  await p.screenshot({ path: `${OUT}/shots/${TAG}-hedge.png` });
+  const wv = await farm((g, f) => {
     const c = f.cameras.main;
     return { x: c.worldView.x, y: c.worldView.y, zoom: c.zoom };
   });
-  writeFileSync(`${OUT}/shots/${TAG}-${tag}.json`, JSON.stringify(view));
-  log(`${tag}: shot`);
+  writeFileSync(`${OUT}/shots/${TAG}-hedge.json`, JSON.stringify(wv));
+  log("hedge: shot");
+}
+if (greenhouse) {
+  // The Larder done, as greenhouse-smoke repairs it; the farm redraws the repaired house.
+  await farm((g, f, s) => {
+    s.hall.roomComplete = (id) => id === "larder";
+    f.render();
+  });
+  await sleepMs(500);
+  await shoot([
+    ["repaired", 27, 16],
+    ["repaired-behind", 27, 9],
+  ]);
+}
+if (glimpse) {
+  // The whole farm, zoomed out to fit the window; the HUD stays on top.
+  const view = await farm((g, f) => {
+    const c = f.cameras.main;
+    const w = f.map.width * 16;
+    const h = f.map.height * 16;
+    c.stopFollow();
+    c.removeBounds();
+    const zoom = Math.min(c.width / w, c.height / h);
+    c.setZoom(zoom);
+    c.centerOn(w / 2, h / 2);
+    // worldView updates on the next render, so work the corner out here.
+    return {
+      x: w / 2 - c.width / zoom / 2,
+      y: h / 2 - c.height / zoom / 2,
+      zoom,
+    };
+  });
+  await sleepMs(800);
+  await p.screenshot({ path: `${OUT}/shots/${TAG}-overview.png` });
+  writeFileSync(`${OUT}/shots/${TAG}-overview.json`, JSON.stringify(view));
+  log("overview: shot");
 }
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
 if (errs.length) log(`console errors:\n  ${errs.join("\n  ")}`);

@@ -43,6 +43,29 @@ export const swingsToFell = (tier: number) => Math.max(10 - 2 * tier, 2);
 /** Swings to remove a stump at an axe tier: 5, 4, 3, 2, 1. As Stardew's Axe page. */
 export const swingsToUproot = (tier: number) => Math.max(5 - tier, 1);
 
+/** A large stump's block is this many tiles a side, its own tile the top left. As Stardew. */
+export const LARGE_STUMP_SIZE = 2;
+/** The offsets of a large stump's other three tiles from its own. */
+const LARGE_STUMP_SPARE: readonly (readonly [number, number])[] = [
+  [1, 0],
+  [0, 1],
+  [1, 1],
+];
+
+/** Every tile a tree stands on: a large stump's 2 by 2 block, else its own tile. */
+export function treeTiles(t: {
+  x: number;
+  y: number;
+  large?: boolean;
+}): { x: number; y: number }[] {
+  return [
+    { x: t.x, y: t.y },
+    ...(t.large
+      ? LARGE_STUMP_SPARE.map(([dx, dy]) => ({ x: t.x + dx, y: t.y + dy }))
+      : []),
+  ];
+}
+
 export interface Tree {
   x: number;
   y: number;
@@ -120,8 +143,19 @@ export class Trees {
     this.trees = new Map(saved.map((t) => [tileKey(t.x, t.y), { ...t }]));
   }
 
+  /**
+   * The tree on a tile. A large stump stands on a 2 by 2 block from its own
+   * (top left) tile, as Stardew's, so its other three tiles give it too (note
+   * 119 step 10.7).
+   */
   at(x: number, y: number): Tree | undefined {
-    return this.trees.get(tileKey(x, y));
+    const own = this.trees.get(tileKey(x, y));
+    if (own) return own;
+    for (const [dx, dy] of LARGE_STUMP_SPARE) {
+      const t = this.trees.get(tileKey(x - dx, y - dy));
+      if (t?.large) return t;
+    }
+    return undefined;
   }
 
   *each(): Generator<Tree> {
@@ -156,8 +190,10 @@ export class Trees {
     return true;
   }
 
+  /** Remove the tree on a tile; any tile of a large stump's block removes it. */
   remove(x: number, y: number): void {
-    this.trees.delete(tileKey(x, y));
+    const t = this.at(x, y);
+    if (t) this.trees.delete(tileKey(t.x, t.y));
   }
 
   private matureNeighbour(t: Tree): boolean {

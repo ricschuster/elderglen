@@ -2,6 +2,7 @@ import spawnData from "../content/creature-spawns.json";
 import { newCreature, type Creature, type DropDef } from "./creatures";
 import type { FarmMap } from "./map";
 import type { Vec } from "./movement";
+import { treeTiles } from "./trees";
 
 /**
  * Creatures placed by map rather than by mine band (`docs/design/73_secret_woods.md`,
@@ -55,7 +56,8 @@ export function creatureTileOk(
   if (!table.regions.some((r) => inRect(r, x, y))) return false;
   if (table.avoid.some((r) => inRect(r, x, y))) return false;
   if (map.isBlocked(x, y) || map.isWater(x, y)) return false;
-  if (map.trees.some((t) => t.x === x && t.y === y)) return false;
+  if (map.trees.some((t) => treeTiles(t).some((p) => p.x === x && p.y === y)))
+    return false;
   if (map.rocks.some((r) => r.x === x && r.y === y)) return false;
   const m = table.pondMargin;
   for (let dy = -m; dy <= m; dy++)

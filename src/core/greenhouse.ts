@@ -71,3 +71,17 @@ export function greenhouseBlocks(
   if (x === s.x + doorX && y === s.y + h - 1) return false;
   return x >= s.x && x < s.x + w && y >= s.y && y < s.y + h;
 }
+
+/**
+ * The greenhouse picture (note 119 step 11.1): the ruin until the Larder is done, then the
+ * repaired house, one picture over the footprint, anchored at its bottom centre.
+ */
+export const greenhouseLookKey = (repaired: boolean, season: string): string =>
+  `building-greenhouse${repaired ? "" : "-ruin"}-${season}`;
+
+/**
+ * The picture row (from its top, 76 rows) where the greenhouse's fade area ends: the top
+ * of the door's tile row. Feet above it (behind the roof) fade the house; the player on
+ * the door tile does not.
+ */
+export const GREENHOUSE_FADE_ROW = 60;

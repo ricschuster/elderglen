@@ -1,0 +1,100 @@
+import { describe, expect, it } from "vitest";
+import {
+  BOULDER_LOOKS,
+  clutterOffset,
+  OFFSET_ACROSS,
+  OFFSET_UP,
+  STONE_LOOKS,
+  stoneLookKey,
+  WEED_LOOKS,
+  weedLookKey,
+} from "../src/core/clutterlook";
+import { maps } from "../src/content/maps";
+import { newGame } from "../src/core/save";
+
+// Note 119 step 10.6: field stones and weeds draw one of a few pictures, chosen by a
+// stable hash of the tile, with a small look-only offset; the stone field is clumped
+// and some of its stones are marked as boulders.
+
+const tiles: [number, number][] = [];
+for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) tiles.push([x, y]);
+
+describe("clutter looks", () => {
+  it("picks the same picture and offset for a tile every time", () => {
+    for (const [x, y] of tiles.slice(0, 200)) {
+      expect(stoneLookKey(x, y, false, "spring")).toBe(
+        stoneLookKey(x, y, false, "spring"),
+      );
+      expect(weedLookKey(x, y, "spring")).toBe(weedLookKey(x, y, "spring"));
+      expect(clutterOffset(x, y)).toEqual(clutterOffset(x, y));
+    }
+  });
+
+  it("uses every picture, from the sheet's names", () => {
+    const stones = new Set(
+      tiles.map(([x, y]) => stoneLookKey(x, y, false, "spring")),
+    );
+    const boulders = new Set(
+      tiles.map(([x, y]) => stoneLookKey(x, y, true, "spring")),
+    );
+    const weeds = new Set(tiles.map(([x, y]) => weedLookKey(x, y, "spring")));
+    expect([...stones].sort()).toEqual(
+      STONE_LOOKS.map((l) => `rock-stone-spring-${l}`),
+    );
+    expect([...boulders].sort()).toEqual(
+      BOULDER_LOOKS.map((l) => `rock-boulder-spring-${l}`),
+    );
+    expect([...weeds].sort()).toEqual(
+      WEED_LOOKS.map((l) => `weed-spring-${l}`),
+    );
+  });
+
+  it("keeps the offset small, whole pixels, never below the tile", () => {
+    const seen = new Set<string>();
+    for (const [x, y] of tiles) {
+      const { dx, dy } = clutterOffset(x, y);
+      expect(Number.isInteger(dx) && Number.isInteger(dy)).toBe(true);
+      expect(Math.abs(dx)).toBeLessThanOrEqual(OFFSET_ACROSS);
+      expect(dy).toBeLessThanOrEqual(0);
+      expect(-dy).toBeLessThanOrEqual(OFFSET_UP);
+      seen.add(`${dx},${dy}`);
+    }
+    expect(seen.size).toBe((2 * OFFSET_ACROSS + 1) * (OFFSET_UP + 1));
+  });
+});
+
+describe("the Standard farm's stone field", () => {
+  const map = maps.get("farm");
+  const inField = (x: number, y: number) =>
+    ((x - 64) / 10) ** 2 + ((y - 50) / 7) ** 2 < 1.35;
+
+  it("keeps the farm's stones and thins the field (162 to 100)", () => {
+    expect(map.rocks).toHaveLength(350);
+    expect(map.rocks.filter((r) => inField(r.x, r.y))).toHaveLength(100);
+  });
+
+  it("marks 11 boulders in the field, none side by side", () => {
+    const boulders = map.rocks.filter((r) => r.boulder);
+    expect(boulders).toHaveLength(11);
+    for (const b of boulders) {
+      expect(inField(b.x, b.y)).toBe(true);
+      for (const o of boulders)
+        if (o !== b)
+          expect(
+            Math.max(Math.abs(o.x - b.x), Math.abs(o.y - b.y)),
+          ).toBeGreaterThan(1);
+    }
+  });
+
+  it("gives a boulder the rules of a plain stone on one tile", () => {
+    const g = newGame();
+    expect(g.rocks.count).toBe(350);
+    const b = map.rocks.find((r) => r.boulder)!;
+    expect(g.rocks.at(b.x, b.y)).toEqual({
+      x: b.x,
+      y: b.y,
+      kind: "stone",
+      hits: 0,
+    });
+  });
+});
