@@ -1,0 +1,33 @@
+{
+  "cell": [16, 32],
+  "names": [
+    "boundary-spring-wall-a",
+    "boundary-spring-wall-b",
+    "boundary-spring-wall-end-l",
+    "boundary-spring-wall-end-r",
+    "boundary-spring-wall-side-a",
+    "boundary-spring-wall-side-b",
+    "boundary-spring-post-a",
+    "boundary-spring-post-b",
+    "boundary-spring-rail",
+    "boundary-spring-hedge-a",
+    "boundary-spring-hedge-b",
+    "boundary-spring-hedge-end-l",
+    "boundary-spring-hedge-end-r"
+  ],
+  "anchors": {
+    "boundary-spring-wall-a": [8, 31],
+    "boundary-spring-wall-b": [8, 31],
+    "boundary-spring-wall-end-l": [8, 31],
+    "boundary-spring-wall-end-r": [8, 31],
+    "boundary-spring-wall-side-a": [8, 31],
+    "boundary-spring-wall-side-b": [8, 31],
+    "boundary-spring-post-a": [8, 31],
+    "boundary-spring-post-b": [8, 31],
+    "boundary-spring-rail": [8, 31],
+    "boundary-spring-hedge-a": [8, 31],
+    "boundary-spring-hedge-b": [8, 31],
+    "boundary-spring-hedge-end-l": [8, 31],
+    "boundary-spring-hedge-end-r": [8, 31]
+  }
+}

@@ -26,6 +26,12 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   cliff-spring-cave (32 by 52), the north edge's rock
                                   face (note 119 step 11.2), each picture bottom centre,
                                   anchored there; a sheet of its own (tall cells)
+  art/objects/boundary-spring     boundary-spring-wall-<a, b, end-l, end-r> (16 by 24),
+                                  -wall-side-<a, b> (16 by 16), -post-<a, b> and -rail
+                                  (16 by 24), -hedge-<a, b, end-l, end-r> (16 by 32): the
+                                  yard wall, the north fence and the hedgerows (note 119
+                                  step 11.3), each bottom centre, anchored there; a sheet
+                                  of its own
   art/ground/ground-<g>-spring    ground-<g>-spring-<piece>, 16 by 16 cells, in the
                                   source sheet's order (dual grid pieces 1 to 15 first)
 
@@ -106,6 +112,22 @@ CLUTTER = [
 CLIFF = [
     (f"cliff-spring-{n}", f"objects/cliff-{n}.png")
     for n in ("a", "b", "c", "d", "foot", "end-l", "end-r", "cave")
+]
+# The yard wall, the north fence and the hedgerows (step 11.3).
+BOUNDARY = [
+    ("boundary-spring-wall-a", "objects/drystone-wall.png"),
+    ("boundary-spring-wall-b", "objects/drystone-wall-v2.png"),
+    ("boundary-spring-wall-end-l", "objects/drystone-wall-end-l.png"),
+    ("boundary-spring-wall-end-r", "objects/drystone-wall-end-r.png"),
+    ("boundary-spring-wall-side-a", "objects/drystone-wall-side.png"),
+    ("boundary-spring-wall-side-b", "objects/drystone-wall-side-v2.png"),
+    ("boundary-spring-post-a", "objects/fence-post.png"),
+    ("boundary-spring-post-b", "objects/fence-post-v2.png"),
+    ("boundary-spring-rail", "objects/fence-rail.png"),
+    ("boundary-spring-hedge-a", "objects/hedgerow.png"),
+    ("boundary-spring-hedge-b", "objects/hedgerow-v2.png"),
+    ("boundary-spring-hedge-end-l", "objects/hedgerow-end-l.png"),
+    ("boundary-spring-hedge-end-r", "objects/hedgerow-end-r.png"),
 ]
 
 # Ground sheets: (ground, source sheet, recolour ground in the rules or None).
@@ -261,6 +283,11 @@ def main():
         h, w = px.read_indexed(os.path.join(SRC, src)).shape
         cliff.append((key, src, (w // 2, h - 1)))
     objects("objects", "cliff-spring", cliff, pal)
+    boundary = []
+    for key, src in BOUNDARY:
+        h, w = px.read_indexed(os.path.join(SRC, src)).shape
+        boundary.append((key, src, (w // 2, h - 1)))
+    objects("objects", "boundary-spring", boundary, pal)
     for g, src, rec in GROUNDS:
         ground(g, src, rec, rules, pal)
     shade(*SHADE)
