@@ -5,7 +5,7 @@ import {
   type PlacedPiece,
   type Spot,
 } from "../core/dualgrid";
-import { SoilBeds, type BedPlot } from "../core/soilbeds";
+import { grassBesideBeds, SoilBeds, type BedPlot } from "../core/soilbeds";
 import { DEPTH } from "./depth";
 import { mapCanvas } from "./mapart";
 
@@ -34,7 +34,9 @@ export interface GrassOver {
  * canvas (pieces sit on spots, a tile apart), so a spot is cleared and drawn again on its
  * own: the dry bed, the wet bed over it, then, where grass meets the bed, the soil one
  * step down under the grass shade mask (the lip) and the grass pieces again on top, so
- * the fringe hangs over the bed as it does over field earth.
+ * the fringe hangs over the bed as it does over field earth. A bed hoed on grass (note
+ * 119 step 9) takes its cells out of the grass, so the fringe rings it; when the bed is
+ * cleared the spot is cleared and the painted ground, grass or earth, shows again.
  */
 export class SoilLayer {
   private readonly beds: SoilBeds;
@@ -89,7 +91,11 @@ export class SoilLayer {
       group(placeGroundAt(width, height, has, ground, cells, spots), width);
     const dry = at(tilled, "tilled", pieces.tilled);
     const damp = at(wet, "wet", pieces.wet);
-    const grass = at(this.grass.has, "grass", this.grass.grass);
+    const grass = at(
+      grassBesideBeds(this.grass.has, beds),
+      "grass",
+      this.grass.grass,
+    );
     for (const s of spots) {
       const k = s.y * (width + 1) + s.x;
       const left = s.x * ts - ts / 2;
