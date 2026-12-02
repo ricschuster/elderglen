@@ -698,3 +698,45 @@ are written in below as the owner gives them; an item does not start before its 
     one tile.
   - An old save keeps its stumps where they were, so a few of its blocks may hold a rock
     or twig on a spare tile until it is cleared.
+- **Step 10.8, look (2026-12-02).** Look only; no code, rule, map or art changed. The look
+  script got a `LOOK_GLIMPSE=1` set: the step 8 views, crops in the south bed (parsnip,
+  potato, cauliflower, green bean and kale, one per row, older to the east; the west half
+  watered) and a last zoomed out overview of the whole farm (the camera unbounded and fit
+  to the window, about zoom 0.77). Desktop: a new game on Spring 1 at 10:00, 1280 by 800
+  at zoom 2, name tags and the hint panel showing, from `LOOK_GLIMPSE=1
+  LOOK_TAG=look-glimpse node scripts/playtest/look-grass.mjs` (0 console errors, so no
+  separate smoke run). Sheet: `art-source/build/review/look-glimpse-sheet.png`
+  (git-ignored, 1920 by 1704, 12 labelled views at half size): yard and cottage, mid
+  farm, stone field, pine stand, small pond, large pond, edge woods south and east, north
+  edge with the greenhouse, north edge with the cave, the beds, the overview. Full size
+  frames: `playtest-out/shots/look-glimpse-*.png`. Tablet: an SM-T500 (2000 by 1200)
+  answered adb; its debug build (2026-11-21) was older than this branch, so a fresh debug
+  APK went on; new game in slot 16, the player walked by `farmWalk`. Sheet:
+  `art-source/build/review/look-glimpse-tablet.png` (git-ignored): yard, stone field,
+  mid farm, pine stand, small pond and a 1:1 crop of the yard. The tablet draws the
+  same as the desktop; no tablet only fault seen. Weak spots, ranked (those step 11 plans
+  are marked):
+  - The greenhouse is the green block placeholder (step 11.1).
+  - The north edge is the flat placeholder stone band, the cave a door in it (step 11.2).
+  - The open farm is busy: large stumps, trees and weed tufts stand evenly over the whole
+    of it, so the overview has no open stretch that reads as ready to farm, and the stone
+    field reads as more stumps than stones. Not planned.
+  - The ponds read as a cross (small) and an octagon (large), with dotted lily pads
+    (step 11.5).
+  - The farm edges and the yard have no walls, hedgerows or fences (step 11.3).
+  - Wildflowers lie on all grass alike and the sunlit zones read as pale lawns (step 11.6).
+  - The crops and the shipping bin are placeholders (step 11.4); the mailbox is a
+    placeholder too. Not planned.
+  - Earth patch edges are stepped runs of whole tiles; on the tablet's 1:1 crop they read
+    blocky. Kept by the owner for now (step 10); not planned.
+  - The edge woods show only as a thin strip at the map edge, the south row under the
+    toolbar; the overview shows how little woods frame the farm. Not planned.
+  - Weeds are near black on grass in clumps (`weed-c`); boulders read as large stones.
+    Not planned.
+  - Twigs are the one placeholder picture on whole tiles. Not planned.
+  - Wet and dry beds differ by a small step (bed bulk about (74, 51, 34) wet to
+    (87, 56, 38) dry); under crops at zoom 2 the two halves are hard to tell apart. Not
+    planned.
+  - The stills show no motion: no rustle, sway or water shimmer (step 11.7).
+  - Name tags and the hint panel cover parts of the view at zoom 2 (UI, not art). Not
+    planned.
