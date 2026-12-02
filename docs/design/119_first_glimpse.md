@@ -434,3 +434,43 @@ One sub-agent per item, in this order:
   - Flowers sit under clutter and trees alike, and a bed hoed over a clump hides it (the
     soil layer covers it); clearing the bed shows it again.
   - The edge woods floor and the faded tree picture take no zones.
+- **Step 10.3, dry soil and earth colour (2026-12-02).** The v10 preview
+  (`art-source/style-target/target-v10-1x.png`) already used the same `home` colours as
+  the game (field earth dirt 2 at (143, 109, 74), dry bed soil 2 at (102, 71, 49)), pixel
+  for pixel; it read lighter because its earth is a small plaza beside dark beds. So the
+  earth is lifted past it, about 6 in value and a touch warmer, still muted (P1), and the
+  bed made smooth and set apart from it. Home palette (`make_palette.py` `VARIANTS`, RGB,
+  old to new):
+  - Field earth: dirt 2 (143, 109, 74) to (158, 123, 82) (HSV 30, 48, 56 to 32, 48, 62);
+    its grain earth 0 (135, 102, 72) to (150, 116, 80), earth 1 (150, 117, 81) to (166,
+    131, 90). Dirt 0, 1, 3 and 4 unchanged.
+  - Path, lifted to stay half a step over the earth: track 0 to 2 (158, 126, 89), (166,
+    134, 94), (173, 143, 101) to (173, 141, 101), (181, 149, 107), (189, 159, 113); its
+    pebbles' grain 0 to 2 (176, 150, 109), (184, 159, 118), (189, 162, 121) to (191, 165,
+    122), (199, 174, 131), (204, 176, 135). The path's lip (earth 0) moves with them,
+    still about 12 in value under the path.
+  - Dry soil, a touch browner: soil 2 (the bulk) (102, 71, 49) to (102, 68, 46), soil 3
+    (the rim) (110, 79, 55) to (112, 79, 54), soil 1 (87, 56, 39) to (87, 56, 38), soil 0
+    (61, 38, 28) to (61, 37, 27). Soil 4 is now only the field earth's lip under the
+    grass (rules `lip`: earth to S4) and lifts with the earth, (125, 94, 67) to (140,
+    106, 76). Wet soil unchanged (bulk wet 2 (74, 51, 34)).
+  Bed shape (`art-source/terrain/`): the tilled mask's rim is one pixel of `U5` (soil
+  3) instead of `U6` then `U5` (soil 4 then 3, a light band that brought the bed's edge
+  close to the earth), and the straight pieces' outer corners are cut round by a 2 px
+  step; diagonal pieces keep their shape, their rim one step softer. The swatch's soil 0
+  specks became soil 2, and the crumb stamps along the rim went (the stamp list is
+  empty), so the bed is smooth with no specks or crumbs. The wet bed is the same pieces
+  recoloured, so it has the same rounded edge. Contrast in value (HSV): earth 62, dry bed
+  40, wet bed 29. `npm run art:export` re-exported the earth, path, tilled and wet sheets
+  and their lips, the water sheet (its bank uses dirt 2) and the cottage (its worn foot
+  uses dirt 2, now matching the earth). The meadow ramp, the zones and the decor sheets
+  are unchanged. No test fixture changed. Review: `art-source/build/review/look-soil-sheet.png`
+  (git-ignored), before and after: a dry and a wet bed side by side on field earth (the
+  stone field, clutter cleared round it) and on grass, and 2x crops, from
+  `LOOK_SOIL=1 LOOK_TAG=look-soil-after node scripts/playtest/look-grass.mjs` (the
+  before shots with the previous `art/` checked out). Gates and the smoke playtest pass
+  (0 console errors). Weak spots:
+  - The earth patches now read lighter against the grass; the cottage's foot and the
+    pond bank lift with them. Owner look on the whole farm.
+  - The rim (soil 3) is close to the bed's bulk, so the soft edge is mostly the rounded
+    corners and the grass fringe; a stronger rim would bring back the light band.
