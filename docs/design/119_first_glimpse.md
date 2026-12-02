@@ -233,6 +233,18 @@ are written in below as the owner gives them; an item does not start before its 
    - **Wind sway** (ours): a gentle idle sway on canopies and grass tufts, in gusts.
    - **Butterflies and birds:** a few butterflies over the meadows; birds land and fly
      off when the player comes near.
+8. **Small fixes** (owner, 2026-12-02, from the step 10.8 look), after items 1 to 7:
+   - **Weeds, boulders, twigs:** lighten `weed-c`; boulders clearly bigger than stones; 3 or
+     4 twig pictures in place of the placeholder.
+   - **Wet and dry soil contrast:** wet beds a clearer step darker than dry, so watering
+     reads under crops at zoom 2.
+   - **Mailbox art** next to the cottage.
+   - **Deeper edge woods:** the side woods show as more than a thin strip, and the south
+     row is no longer under the toolbar (camera limits or map width).
+
+The busy open farm (step 10.8 weak spot 3) stays as it is (owner, 2026-12-02; as Stardew,
+from memory, not checked: debris from edge to edge on day 1, and clearing it is part of the
+start).
 
 ## Built
 
