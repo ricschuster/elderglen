@@ -331,14 +331,16 @@ export function drawWorld(
       .setDepth(DEPTH.decal);
     farm.uiCamera.ignore(image);
     farm.sprites.push(image);
+    return image;
   };
   for (const t of farm.state.trees.each()) {
     const big = bigTreeKey(farm, t);
     if (big) {
       const image = put(t.x, t.y, big);
-      farm.canopies.add(image, artAnchor(big)?.[1] ?? image.height - 1, ts);
       const base = trunkBase(image, big);
-      shadow(base.x, base.y, "tree");
+      farm.canopies.add(image, artAnchor(big)?.[1] ?? image.height - 1, ts, {
+        shadow: shadow(base.x, base.y, "tree"),
+      });
     } else {
       put(t.x, t.y, treeKey(t.stage, t.stump, t.large, t.regrow !== undefined));
       if (shadows && (t.stump || t.large))

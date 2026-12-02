@@ -6,7 +6,7 @@ import {
   placeCottage,
 } from "../core/cottage";
 import { artAnchor } from "./art-sheets";
-import { WOOD_CANOPY_DATA } from "./art-terrain";
+import { FADE_ALONE_DATA, WOOD_CANOPY_DATA } from "./art-terrain";
 import { sortDepth } from "./depth";
 import {
   TILE,
@@ -74,7 +74,9 @@ function paintCottage(env: MapArtEnv): Set<string> {
       .setOrigin(0.5, 1)
       .setDepth(sortDepth(at.depthY))
       // The player behind the cottage sees through it, as behind a big tree.
-      .setData(WOOD_CANOPY_DATA, at.fadeRow),
+      .setData(WOOD_CANOPY_DATA, at.fadeRow)
+      // It fades on its own, as before, not in one picture with the trees.
+      .setData(FADE_ALONE_DATA, true),
   );
   return house.cells;
 }

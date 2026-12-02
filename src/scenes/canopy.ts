@@ -4,6 +4,7 @@ import {
   canopyRect,
   type CanopyRect,
   canopyTiles,
+  fadedTone,
 } from "../core/treeart";
 import { tileKey } from "../core/tilekey";
 
@@ -13,25 +14,146 @@ export const CANOPY_FADE_ALPHA = 0.4;
 /** Pixels above a sprite's bottom where "behind" starts: the line `tileDepth` sorts by. */
 const DEPTH_LINE_UP = 4;
 
+/** Half the player's body width in pixels: a tree whose area overlaps the body covers the player. */
+const FIGURE_HALF_WIDTH = 5;
+
 interface Canopy {
   image: Phaser.GameObjects.Image;
   rect: CanopyRect;
+  /** Faded on its own by its alpha and only when the feet are inside it (the cottage). */
+  alone: boolean;
+  /** The foot shadow under it, faded with it. */
+  shadow?: Phaser.GameObjects.Image;
+}
+
+/**
+ * The texture key of `key`'s faded copy (`fadedTone` on every pixel), made on first use
+ * from the picture's canvas. Falls back to `key` if the picture has no canvas.
+ */
+function fadedKey(scene: Phaser.Scene, key: string): string {
+  const out = `${key}-faded`;
+  if (scene.textures.exists(out)) return out;
+  const src = scene.textures.get(key).getSourceImage();
+  if (!(src instanceof HTMLCanvasElement) && !(src instanceof HTMLImageElement))
+    return key;
+  const canvas = scene.textures.createCanvas(out, src.width, src.height);
+  if (!canvas) return key;
+  const ctx = canvas.getContext();
+  ctx.drawImage(src, 0, 0);
+  const data = ctx.getImageData(0, 0, src.width, src.height);
+  const px = data.data;
+  for (let i = 0; i < px.length; i += 4) {
+    if (px[i + 3] === 0) continue;
+    const [r, g, b] = fadedTone(px[i]!, px[i + 1]!, px[i + 2]!);
+    px[i] = r;
+    px[i + 1] = g;
+    px[i + 2] = b;
+  }
+  ctx.putImageData(data, 0, 0);
+  canvas.refresh();
+  return out;
+}
+
+/**
+ * The faded trees drawn as one see-through picture (note 119 step 10). Each faded tree
+ * at alpha 0.4 on its own lets the tree behind show through it where two canopies
+ * overlap, so the overlap stacks two layers of dark leaves and trunk over the ground
+ * and reads grey and muddy. Here the faded trees are stamped opaque, back to front,
+ * into one render texture, and only that texture is see-through, so every faded tree
+ * fades by the same amount and an overlap shows just the front tree's leaves. Each is
+ * stamped as its `fadedTone` copy, lifted toward a light leaf green, so the see-through
+ * trees read light green rather than their dark shade greying the ground.
+ */
+export class FadeLayer {
+  private rt?: Phaser.GameObjects.RenderTexture;
+  private bySource = new Map<object, Canopy[]>();
+  private shown: Canopy[] = [];
+
+  /**
+   * `make` builds the render texture in the scene the trees are in (and keeps it off
+   * any interface camera); it is called again if the scene was restarted.
+   */
+  constructor(private readonly make: () => Phaser.GameObjects.RenderTexture) {}
+
+  /** Set the faded trees one `CanopyFade` gives, and redraw the picture. */
+  set(source: object, faded: Canopy[]): void {
+    this.bySource.set(source, faded);
+    this.redraw();
+  }
+
+  private redraw(): void {
+    const all = [...this.bySource.values()].flat();
+    for (const c of this.shown)
+      if (!all.includes(c) && c.image.active) {
+        c.image.setAlpha(1);
+        c.shadow?.setAlpha(1);
+      }
+    this.shown = all;
+    if (all.length === 0) {
+      this.rt?.setVisible(false);
+      return;
+    }
+    let left = Infinity;
+    let top = Infinity;
+    let right = -Infinity;
+    let bottom = -Infinity;
+    for (const { image } of all) {
+      const x = image.x - image.displayWidth * image.originX;
+      const y = image.y - image.displayHeight * image.originY;
+      left = Math.min(left, Math.floor(x));
+      top = Math.min(top, Math.floor(y));
+      right = Math.max(right, Math.ceil(x + image.displayWidth));
+      bottom = Math.max(bottom, Math.ceil(y + image.displayHeight));
+    }
+    if (!this.rt?.active) this.rt = this.make().setOrigin(0, 0);
+    const rt = this.rt;
+    const w = right - left;
+    const h = bottom - top;
+    if (rt.width !== w || rt.height !== h) rt.resize(w, h);
+    const sorted = [...all].sort((a, b) => a.image.depth - b.image.depth);
+    rt.clear();
+    for (const { image } of sorted)
+      rt.stamp(
+        fadedKey(rt.scene, image.texture.key),
+        undefined,
+        image.x - left,
+        image.y - top,
+        {
+          originX: image.originX,
+          originY: image.originY,
+          scaleX: image.flipX ? -1 : 1,
+        },
+      );
+    rt.render();
+    rt.setPosition(left, top)
+      .setDepth(sorted[sorted.length - 1]!.image.depth)
+      .setAlpha(CANOPY_FADE_ALPHA)
+      .setVisible(true);
+    for (const c of all) {
+      c.image.setAlpha(0);
+      c.shadow?.setAlpha(CANOPY_FADE_ALPHA);
+    }
+  }
 }
 
 /**
  * The big tree sprites that fade when the player's feet are behind them (note 119
  * decision 4). Each canopy is listed under every tile its area touches, so a frame
- * looks up only the canopies over the feet's tile, not every tree on the map. The
- * alpha changes only when the set behind changes.
+ * looks up only the canopies over the tiles under the player, not every tree on the
+ * map. The faded trees go to a shared `FadeLayer`, which draws them as one picture;
+ * a canopy added `alone` (the cottage) keeps fading by its own alpha.
  */
 export class CanopyFade {
   private byTile = new Map<string, Canopy[]>();
   private faded = new Set<Canopy>();
 
+  constructor(private readonly layer?: FadeLayer) {}
+
   /** Forget every canopy: the sprites are about to be destroyed and redrawn. */
   clear(): void {
     this.byTile.clear();
     this.faded.clear();
+    this.layer?.set(this, []);
   }
 
   /**
@@ -43,11 +165,17 @@ export class CanopyFade {
     image: Phaser.GameObjects.Image,
     anchorY: number,
     tileSize: number,
+    opts: { alone?: boolean; shadow?: Phaser.GameObjects.Image } = {},
   ): void {
     const h = image.height;
     const baseUp = Math.max(h - anchorY, DEPTH_LINE_UP);
     const rect = canopyRect(image.x, image.y, image.width, h, baseUp);
-    const canopy = { image, rect };
+    const canopy: Canopy = {
+      image,
+      rect,
+      alone: opts.alone === true || !this.layer,
+      shadow: opts.shadow,
+    };
     for (const [x, y] of canopyTiles(rect, tileSize)) {
       const key = tileKey(x, y);
       const list = this.byTile.get(key);
@@ -56,17 +184,32 @@ export class CanopyFade {
     }
   }
 
-  /** Fade the canopies the feet at (`x`, `y`) are behind and restore the rest. */
+  /** Fade the canopies that cover the feet at (`x`, `y`) and restore the rest. */
   update(x: number, y: number, tileSize: number): void {
-    const near =
-      this.byTile.get(
-        tileKey(Math.floor(x / tileSize), Math.floor(y / tileSize)),
-      ) ?? [];
+    const ty = Math.floor(y / tileSize);
     const now = new Set<Canopy>();
-    for (const c of near) if (behindCanopy(c.rect, x, y)) now.add(c);
-    for (const c of this.faded) if (!now.has(c)) c.image.setAlpha(1);
+    for (const dx of [-FIGURE_HALF_WIDTH, 0, FIGURE_HALF_WIDTH])
+      for (const c of this.byTile.get(
+        tileKey(Math.floor((x + dx) / tileSize), ty),
+      ) ?? [])
+        if (behindCanopy(c.rect, x, y, c.alone ? 0 : FIGURE_HALF_WIDTH))
+          now.add(c);
+    let changed = now.size !== this.faded.size;
+    for (const c of this.faded)
+      if (!now.has(c)) {
+        changed = true;
+        if (c.alone) c.image.setAlpha(1);
+      }
     for (const c of now)
-      if (!this.faded.has(c)) c.image.setAlpha(CANOPY_FADE_ALPHA);
+      if (!this.faded.has(c)) {
+        changed = true;
+        if (c.alone) c.image.setAlpha(CANOPY_FADE_ALPHA);
+      }
     this.faded = now;
+    if (changed && this.layer)
+      this.layer.set(
+        this,
+        [...now].filter((c) => !c.alone),
+      );
   }
 }

@@ -154,6 +154,10 @@ function paintGround(env: MapArtEnv): boolean {
 
 /** The game object data key a wood tree carries: its trunk base row, for the canopy fade. */
 export const WOOD_CANOPY_DATA = "woodCanopyAnchorY";
+/** The game object data key of a wood tree's foot shadow, which fades with it. */
+export const WOOD_SHADOW_DATA = "woodCanopyShadow";
+/** Set on a sprite that fades by its own alpha, not with the trees (the cottage). */
+export const FADE_ALONE_DATA = "fadeAlone";
 
 /** The grass pieces the woodland floor is made of, darkened. */
 const FLOOR_KEYS = [
@@ -210,11 +214,11 @@ function paintWoods(env: MapArtEnv): boolean {
       .setDepth(sortDepth(footY - 4))
       .setData(WOOD_CANOPY_DATA, anchorY);
     const base = trunkBase(tree, key);
-    env.add(
-      env.scene.add
-        .image(base.x, base.y + SHADOW_DROP, footShadowKey(env.scene, "tree"))
-        .setDepth(DEPTH.decal),
-    );
+    const shadow = env.scene.add
+      .image(base.x, base.y + SHADOW_DROP, footShadowKey(env.scene, "tree"))
+      .setDepth(DEPTH.decal);
+    tree.setData(WOOD_SHADOW_DATA, shadow);
+    env.add(shadow);
     env.add(tree);
   }
   return true;
