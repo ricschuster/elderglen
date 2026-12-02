@@ -13,6 +13,10 @@
 // (LOOK_TAG=look-pines-after LOOK_PINES=1).
 // Step 10.6 (rocks and weeds): LOOK_ROCKS=1 shoots only the stone field, a weed meadow
 // and the yard (LOOK_TAG=look-rocks-after LOOK_ROCKS=1).
+// Step 10.7 (stumps and the log): LOOK_STUMPS=1 fells two trees east of the stand so
+// their stumps show, then shoots the stand's logs and large stumps, the east stumps,
+// and the player just behind and just in front of a large stump
+// (LOOK_TAG=look-stumps-after LOOK_STUMPS=1).
 //   node scripts/playtest/look-grass.mjs
 import { writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
@@ -21,6 +25,7 @@ const soil = process.env.LOOK_SOIL === "1";
 const ponds = process.env.LOOK_PONDS === "1";
 const pines = process.env.LOOK_PINES === "1";
 const rocks = process.env.LOOK_ROCKS === "1";
+const stumps = process.env.LOOK_STUMPS === "1";
 const OFF_KEY = "elderglen-debug-glimpse-art-off";
 const off = process.env.GLIMPSE_OFF === "1";
 const TAG = process.env.LOOK_TAG ?? "look-grass";
@@ -83,6 +88,11 @@ await farm(
       if (pl && t.x >= 45 && t.x <= 48)
         s.farm.plant(t.x, t.y, "parsnip", "spring");
     }
+    // Two felled trees east of the stand (LOOK_STUMPS), so the 1 tile stump shows.
+    for (const t of a.felled) {
+      const tree = s.trees?.at(t.x, t.y);
+      if (tree && !tree.large) tree.stump = true;
+    }
     for (const t of a.earthBeds) {
       if (s.trees?.at(t.x, t.y)?.stump) s.trees.remove(t.x, t.y);
       for (const k of ["rocks", "weeds", "twigs"]) s[k]?.remove?.(t.x, t.y);
@@ -92,45 +102,61 @@ await farm(
       if (pl && t.x >= 63) pl.wateredToday = true;
     }
   },
-  { beds, earthBeds },
+  {
+    beds,
+    earthBeds,
+    felled: stumps
+      ? [
+          { x: 50, y: 42 },
+          { x: 48, y: 42 },
+        ]
+      : [],
+  },
 );
 await farm((g, f) => f.scene.restart({ map: "farm" }));
 await sleepMs(1500);
 const SPOTS = off
   ? [["off-yard", 62, 16]]
-  : rocks
+  : stumps
     ? [
-        ["stone-field", 63, 50],
-        ["meadow", 40, 25],
-        ["yard", 62, 16],
+        ["stand", 11, 41],
+        ["east", 48, 41],
+        ["behind", 48, 43],
+        ["front", 49, 46],
       ]
-    : pines
+    : rocks
       ? [
-          ["pines-north", 12, 33],
-          ["pines-mid", 11, 43],
-          ["pines-south", 18, 55],
+          ["stone-field", 63, 50],
+          ["meadow", 40, 25],
+          ["yard", 62, 16],
         ]
-      : ponds
+      : pines
         ? [
-            ["pond-small", 73, 26],
-            ["pond-big", 37, 62],
+            ["pines-north", 12, 33],
+            ["pines-mid", 11, 43],
+            ["pines-south", 18, 55],
           ]
-        : soil
+        : ponds
           ? [
-              ["earth", 62, 47],
-              ["grass", 68, 24],
+              ["pond-small", 73, 26],
+              ["pond-big", 37, 62],
             ]
-          : [
-              ["1-yard", 62, 16],
-              ["2-beds-grass", 68, 27],
-              ["3-beds-edge", 46, 22],
-              ["4-mid", 38, 32],
-              ["5-west", 10, 40],
-              ["6-stone-field", 63, 50],
-              ["7-north", 36, 10],
-              ["8-south-pond", 20, 52],
-              ["9-meadow", 64, 8],
-            ];
+          : soil
+            ? [
+                ["earth", 62, 47],
+                ["grass", 68, 24],
+              ]
+            : [
+                ["1-yard", 62, 16],
+                ["2-beds-grass", 68, 27],
+                ["3-beds-edge", 46, 22],
+                ["4-mid", 38, 32],
+                ["5-west", 10, 40],
+                ["6-stone-field", 63, 50],
+                ["7-north", 36, 10],
+                ["8-south-pond", 20, 52],
+                ["9-meadow", 64, 8],
+              ];
 for (const [tag, x, y] of SPOTS) {
   await farm(
     (g, f, s, a) => {
