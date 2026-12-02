@@ -40,6 +40,8 @@ import { logCleared } from "../core/logs";
 import { dateOf } from "../core/calendar";
 import { MATURE_STAGE, type Tree } from "../core/trees";
 import { grownTreeKey } from "../core/treeart";
+import { clutterOffset, stoneLookKey, weedLookKey } from "../core/clutterlook";
+import { tileKey } from "../core/tilekey";
 import {
   footShadowKey,
   SHADOW_DROP,
@@ -123,7 +125,22 @@ export function drawGround(farm: FarmScene): void {
     farm.sprites.push(image);
     return image;
   };
-  for (const r of farm.rocks()?.each() ?? []) put(r.x, r.y, ROCK_KEYS[r.kind]);
+  const looks = clutterLooks(farm);
+  const boulders = looks
+    ? new Set(
+        farm.map.rocks.filter((r) => r.boulder).map((r) => tileKey(r.x, r.y)),
+      )
+    : undefined;
+  for (const r of farm.rocks()?.each() ?? []) {
+    if (!looks || r.kind !== "stone") {
+      put(r.x, r.y, ROCK_KEYS[r.kind]);
+      continue;
+    }
+    const boulder = boulders?.has(tileKey(r.x, r.y)) ?? false;
+    const image = put(r.x, r.y, stoneLookKey(r.x, r.y, boulder, looks));
+    // A boulder fills its tile; a small stone sits a little off its tile's middle.
+    if (!boulder) nudge(image, r.x, r.y);
+  }
   if (farm.floor !== undefined) {
     const up = farm.map.exits.find((e) => e.id === "up");
     if (up) put(up.x, up.y, LADDER_KEY).setAlpha(0.6).setDepth(DEPTH.decal);
@@ -182,6 +199,28 @@ export function drawGround(farm: FarmScene): void {
   drawPonds(farm, put);
   // Fade at once a canopy the player already stands behind, so a redraw never flickers.
   farm.canopies.update(farm.pos.x, farm.pos.y, ts);
+}
+
+/**
+ * The season whose field stone and weed pictures draw (note 119 step 10.6): on a farm
+ * map in spring, when a sheet gave them. Otherwise undefined and the placeholders draw
+ * (other maps and seasons, or "Glimpse art off").
+ */
+function clutterLooks(farm: FarmScene): string | undefined {
+  if (!isFarmMap(farm.mapId)) return undefined;
+  const season = dateOf(farm.state.day.clock.day).season;
+  if (season !== "spring") return undefined;
+  return farm.textures.exists(stoneLookKey(0, 0, false, season)) &&
+    farm.textures.exists(weedLookKey(0, 0, season))
+    ? season
+    : undefined;
+}
+
+/** Move a clutter picture by its tile's stable look offset (look only). */
+function nudge(image: Phaser.GameObjects.Image, x: number, y: number): void {
+  const { dx, dy } = clutterOffset(x, y);
+  image.x += dx;
+  image.y += dy;
 }
 
 /** Pixels the tapper and its ready mark rise up a big tree's trunk from the foot (note 119). */
@@ -317,8 +356,18 @@ export function drawWorld(
   if (farm.outdoorSoil && areaOf(farm.state) === undefined)
     for (const t of farm.state.grass.each())
       put(t.x, t.y, GRASS_KEY).setDepth(DEPTH.decal);
-  for (const w of farm.state.weeds.each())
-    put(w.x, w.y, WEED_KEY).setDepth(DEPTH.decal);
+  const looks = clutterLooks(farm);
+  for (const w of farm.state.weeds.each()) {
+    if (!looks) {
+      put(w.x, w.y, WEED_KEY).setDepth(DEPTH.decal);
+      continue;
+    }
+    nudge(
+      put(w.x, w.y, weedLookKey(w.x, w.y, looks)).setDepth(DEPTH.decal),
+      w.x,
+      w.y,
+    );
+  }
   for (const t of farm.state.twigs.each())
     put(t.x, t.y, TWIG_KEY).setDepth(DEPTH.decal);
   for (const m of farm.state.machines.each()) {

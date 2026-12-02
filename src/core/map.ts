@@ -216,6 +216,11 @@ export interface GateRect {
 /** A rock the map places: plain stone unless it names another kind (the Quarry's ore nodes). */
 export interface RockSpot extends Spot {
   kind?: RockKind;
+  /**
+   * Drawn as a boulder in the glimpse art (Tiled property `boulder`, true; note 119
+   * step 10.6). Look only: the rules see a plain rock of its kind on one tile.
+   */
+  boulder?: boolean;
 }
 
 /** A named rectangle of tiles, such as one room of the hall. */
@@ -610,7 +615,11 @@ export class FarmMap {
         else if (cls === "forage") forageSpots.push(spot);
         else if (cls === "rock") {
           const kind = text(o, "kind") as RockKind | undefined;
-          rocks.push(kind ? { ...spot, kind } : spot);
+          rocks.push({
+            ...spot,
+            ...(kind ? { kind } : {}),
+            ...(flag(o, "boulder") ? { boulder: true } : {}),
+          });
         } else if (cls === "weed") litter.weeds.push(spot);
         else if (cls === "twig") litter.twigs.push(spot);
         else if (cls === "tree")
