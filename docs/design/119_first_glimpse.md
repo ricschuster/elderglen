@@ -140,9 +140,30 @@ One task at a time, each by one sub-agent, checked before the next starts.
 
 ## Open rulings
 
-- **More grass** (owner, 2026-12-01, after the step 8 look): the day 1 farm is mostly grass,
-  with less bare earth than Stardew; some dirt stays, in irregular shapes. To design next
-  session.
+- None. More grass was ruled 2026-12-01 and designed 2026-12-02 (step 9 below).
+
+## Step 9: more grass (owner, 2026-12-01 and 2026-12-02)
+
+The step 8 look showed a brown dirt lot. The owner ruled for a farm that is mostly grass,
+with less bare earth than Stardew and some dirt kept in irregular shapes. Decided 2026-12-02:
+
+- **Grass tills.** Whether a tile is farmable no longer depends on what it shows. Every
+  tile that is tillable today stays tillable (about 3,448 on the standard farm), whether it
+  draws as grass or earth; hoeing grass makes soil there. Grass that is not farmable today
+  (edges, the house yard) stays not farmable. Tillable is a map flag apart from the ground
+  look, so the sim, playtests and tuning keep the same farmland.
+- **Earth stays in worn places**, about 15 to 20% of the farm: irregular patches around the
+  house yard and door, along the paths, through the stone field, under debris clusters, and
+  a few scattered blobs. Everything else farmable draws as grass.
+- **Shapes from a seeded script.** A one-off seeded script in `scripts/drafts/` (like
+  `zone-farm-markers.mjs`) grows noise blobs from those anchors and writes the ground look
+  into `farm.json` (committed maps are the source, ADR 0014). No rectangles; no single tile
+  specks; a patch is at least a few tiles across so the dual grid lips read. Rerun it to
+  tweak; a hand fix in Tiled is allowed after.
+- **Decayed soil goes back to the map ground**: grass where the map has grass, earth where
+  it has earth. No regrowth system.
+- Not in this step: grass tone zones and wildflowers, the earth colour (palette variant),
+  ponds, rocks, stumps, canopies, the cottage fade. Those are the weak spots after it.
 
 ## Built
 
