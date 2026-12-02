@@ -1,0 +1,63 @@
+import { describe, expect, it } from "vitest";
+import { COTTAGE_ART, houseFootprint, placeCottage } from "../src/core/cottage";
+import { maps } from "../src/content/maps";
+import farm from "../src/content/maps/farm.json";
+import { tileKey } from "../src/core/tilekey";
+
+const TS = 16;
+const objects = farm.layers.find((l) => l.name === "objects")!.data!;
+const tileAt = (x: number, y: number) =>
+  x < 0 || y < 0 || x >= farm.width || y >= farm.height
+    ? 0
+    : objects[y * farm.width + x]!;
+const map = maps.get("farm");
+const exit = map.exits.find((e) => e.id === "house")!;
+const door = { x: exit.x, y: exit.y };
+const at = placeCottage(door, TS, COTTAGE_ART, [59, 69]);
+
+describe("the cottage farmhouse (note 119 step 7)", () => {
+  it("stands its door on the house door tile", () => {
+    expect(door).toEqual({ x: 62, y: 11 });
+    // The door's centre column lands on the tile's centre.
+    expect(at.left + COTTAGE_ART.doorX).toBe(door.x * TS + TS / 2);
+    // The doorstep's bottom row is the door tile's bottom row.
+    expect(at.y).toBe((door.y + 1) * TS);
+    expect(at.top).toBe(at.y - COTTAGE_ART.height);
+    expect(at.x).toBe(at.left + COTTAGE_ART.width / 2);
+  });
+
+  it("sorts a figure on the door tile in front and one behind the roof behind", () => {
+    const feet = (y: number) => (y + 1) * TS - 2;
+    expect(feet(door.y)).toBeGreaterThan(at.depthY);
+    expect(feet(door.y - 3)).toBeLessThan(at.depthY);
+    expect(at.depthY - at.top).toBe(at.fadeRow);
+  });
+
+  it("covers the placeholder house: walls, roof and door, not the yard", () => {
+    const cells = houseFootprint(tileAt, door, [7, 8, 9]);
+    expect(cells.size).toBe(9 * 5);
+    expect(cells.has("62,11")).toBe(true);
+    expect(cells.has("62,12")).toBe(false);
+    expect(houseFootprint(tileAt, { x: 62, y: 12 }, [7, 8, 9]).size).toBe(0);
+  });
+
+  it("blocks the walls' base and keeps the door, the way out and the back walkable", () => {
+    // Every tile the walls stand on (picture rows 41 to 65, columns 5 to 112) is blocked.
+    const x0 = Math.floor((at.left + 5) / TS);
+    const x1 = Math.floor((at.left + 112) / TS);
+    const y0 = Math.floor((at.top + 41) / TS);
+    const y1 = Math.floor((at.top + COTTAGE_ART.baseRow) / TS);
+    for (let y = y0; y <= y1; y++)
+      for (let x = x0; x <= x1; x++)
+        if (x !== door.x || y !== door.y)
+          expect(map.isBlocked(x, y), `${x},${y}`).toBe(true);
+    expect(map.isBlocked(door.x, door.y)).toBe(false);
+    const out = map.entry("from_house")!;
+    expect(map.isBlocked(out.x, out.y)).toBe(false);
+    // The upper roof can be walked behind, from the yard.
+    const reach = map.reachable(out);
+    expect(reach.has(tileKey(door.x, door.y))).toBe(true);
+    expect(reach.has(tileKey(door.x, door.y - 3))).toBe(true);
+    expect(reach.has(tileKey(x1 + 1, door.y))).toBe(true);
+  });
+});

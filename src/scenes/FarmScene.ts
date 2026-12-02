@@ -648,6 +648,7 @@ export class FarmScene extends Phaser.Scene {
         outdoors: json.layers.some((layer) => layer.name === "objects"),
         floor: this.floor,
         season: dateOf(day).season,
+        houseTier: this.state.houseTier,
       },
       MAP_PASSES,
     );

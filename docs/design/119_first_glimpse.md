@@ -230,3 +230,18 @@ One task at a time, each by one sub-agent, checked before the next starts.
   the listed spots; in the browser, the layer drawn change by change matched one drawn
   whole, byte for byte. The greenhouse, other maps, other seasons and "Glimpse art off"
   keep the per tile pictures.
+- **Step 7, cottage.** On the Standard farm (`COTTAGE_MAPS`, `src/core/cottage.ts`) at the
+  first house tier, when a sheet gave `building-cottage-<season>` (spring only so far),
+  `structuresPass` (`src/scenes/art-structures.ts`) draws the cottage as one image and no
+  longer stamps the house's wall, roof and door tiles (`houseFootprint`: those tiles joined
+  to the `house` exit). `placeCottage` stands the door's centre column (picture x 71) over
+  the door tile's centre and the doorstep's bottom row (the sheet anchor, row 69) on the
+  tile's bottom row; it sorts by the walls' bottom edge (picture row 65, world y 188), so
+  the player on the door tile draws in front and one behind the roof draws behind. It
+  fades like an edge-wood tree (alpha 0.4) while the feet are behind it. Collision in
+  `farm.json`: the house block was rows 7 to 11, columns 58 to 66 (door 62,11 open); now
+  rows 9 to 11, columns 58 to 65, the door still open, so rows 7 and 8 behind the roof and
+  column 66 beside it are walkable. The door, `from_house` and the yard path are unchanged.
+  Other farm types, house tiers above the first, other seasons and "Glimpse art off" keep
+  the placeholder tiles; on the Standard farm the new collision holds there too, so the
+  player can walk over the placeholder house's top two rows.

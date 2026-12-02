@@ -397,6 +397,7 @@ export class HeartEventScene extends Phaser.Scene {
         ),
         outdoors: json.layers.some((l) => l.name === "objects"),
         season: dateOf(day).season,
+        houseTier: this.state.houseTier,
       },
       MAP_PASSES,
     );
