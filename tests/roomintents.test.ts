@@ -189,7 +189,7 @@ describe("farm intents", () => {
     expect(w.apply("p2", { kind: "axe", x: 5, y: 5 })).toBe(
       "needs a better axe",
     );
-    expect(w.apply("p2", { kind: "axe", x: 6, y: 6 })).toBe("nothing to chop");
+    expect(w.apply("p2", { kind: "axe", x: 7, y: 7 })).toBe("nothing to chop");
   });
 
   it("pickaxe breaks a rock for the guest: the drop and mining experience are theirs", () => {
