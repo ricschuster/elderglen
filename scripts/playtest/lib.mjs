@@ -55,6 +55,17 @@ const MAPS = Object.fromEntries(
           (o.properties?.find((p) => p.name === "stage")?.value ?? 5) > 1
         )
           trees.add(`${Math.floor(o.x / 16)},${Math.floor(o.y / 16)}`);
+        // A large stump stands on a 2 by 2 block from its marker's tile (note 119 step 10.7).
+        else if ((o.class ?? o.type) === "stump")
+          for (const [dx, dy] of [
+            [0, 0],
+            [1, 0],
+            [0, 1],
+            [1, 1],
+          ])
+            trees.add(
+              `${Math.floor(o.x / 16) + dx},${Math.floor(o.y / 16) + dy}`,
+            );
     // The bot plays at tier 0. On a map that grows (a layer named `-tN`), a
     // cell with no tier 0 ground is black void, so it counts as blocked.
     const col = [...map.layers.find((l) => l.name === "collision").data];

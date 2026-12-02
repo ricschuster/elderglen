@@ -1,6 +1,7 @@
 import type { Spot } from "./forage";
 import { ROCK_KINDS, type RockKind } from "./rocks";
 import { tileKey } from "./tilekey";
+import { treeTiles } from "./trees";
 
 /**
  * The part of a Tiled JSON map the game reads. The contract is documented in
@@ -962,9 +963,12 @@ export class FarmMap {
   }
 
   /** Tiles that the starting trees block, so the layout is checked with them. */
+  /** Tiles a tree stands on; a large stump stands on its 2 by 2 block. */
   private treeTiles(): Set<string> {
     return new Set(
-      this.trees.filter((t) => t.stage > 1).map((t) => tileKey(t.x, t.y)),
+      this.trees
+        .filter((t) => t.stage > 1)
+        .flatMap((t) => treeTiles(t).map((p) => tileKey(p.x, p.y))),
     );
   }
 
