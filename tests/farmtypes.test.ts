@@ -61,11 +61,30 @@ describe("farm type data", () => {
     expect(maps.get("farm-woodland").forageSpots.length).toBeGreaterThan(
       maps.get("farm").forageSpots.length,
     );
-    expect(maps.get("farm").trees.filter((t) => t.large)).toHaveLength(60);
+    expect(maps.get("farm").trees.filter((t) => t.large)).toHaveLength(42);
     expect(maps.get("farm-woodland").trees.filter((t) => t.large)).toHaveLength(
       6,
     );
   });
+});
+
+// Note 119 step 10.5: the pine stand's massive logs are 2 by 2, four log tiles
+// sharing one flag, so one chop clears the whole log.
+it("gives Standard's pine stand 2 by 2 logs, one flag each", () => {
+  const logs = maps.get("farm").logs;
+  const flags = new Set(logs.map((l) => l.flag));
+  expect(flags.size).toBe(6);
+  for (const flag of flags) {
+    const tiles = logs.filter((l) => l.flag === flag);
+    const x = Math.min(...tiles.map((l) => l.x));
+    const y = Math.min(...tiles.map((l) => l.y));
+    expect(tiles.map((l) => `${l.x - x},${l.y - y}`).sort()).toEqual([
+      "0,0",
+      "0,1",
+      "1,0",
+      "1,1",
+    ]);
+  }
 });
 
 describe("a new game by farm type", () => {

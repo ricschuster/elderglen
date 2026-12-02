@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 11,
-  "nextobjectid": 3877,
+  "nextobjectid": 3992,
   "properties": [
     {
       "name": "waterKind",
@@ -2175,1616 +2175,6 @@
           ]
         },
         {
-          "id": 2487,
-          "name": "tree",
-          "type": "tree",
-          "x": 192,
-          "y": 848,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2488,
-          "name": "tree",
-          "type": "tree",
-          "x": 256,
-          "y": 768,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2489,
-          "name": "tree",
-          "type": "tree",
-          "x": 208,
-          "y": 640,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2490,
-          "name": "tree",
-          "type": "tree",
-          "x": 96,
-          "y": 672,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2491,
-          "name": "tree",
-          "type": "tree",
-          "x": 224,
-          "y": 544,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2492,
-          "name": "tree",
-          "type": "tree",
-          "x": 224,
-          "y": 864,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2493,
-          "name": "tree",
-          "type": "tree",
-          "x": 160,
-          "y": 672,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2494,
-          "name": "tree",
-          "type": "tree",
-          "x": 208,
-          "y": 416,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2495,
-          "name": "tree",
-          "type": "tree",
-          "x": 288,
-          "y": 720,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2496,
-          "name": "tree",
-          "type": "tree",
-          "x": 288,
-          "y": 544,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2497,
-          "name": "tree",
-          "type": "tree",
-          "x": 128,
-          "y": 832,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2498,
-          "name": "tree",
-          "type": "tree",
-          "x": 320,
-          "y": 896,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2499,
-          "name": "tree",
-          "type": "tree",
-          "x": 144,
-          "y": 800,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2500,
-          "name": "tree",
-          "type": "tree",
-          "x": 176,
-          "y": 480,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2501,
-          "name": "tree",
-          "type": "tree",
-          "x": 288,
-          "y": 816,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2502,
-          "name": "tree",
-          "type": "tree",
-          "x": 176,
-          "y": 448,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2503,
-          "name": "tree",
-          "type": "tree",
-          "x": 240,
-          "y": 464,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2504,
-          "name": "tree",
-          "type": "tree",
-          "x": 160,
-          "y": 592,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2505,
-          "name": "tree",
-          "type": "tree",
-          "x": 224,
-          "y": 736,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2506,
-          "name": "tree",
-          "type": "tree",
-          "x": 96,
-          "y": 640,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2507,
-          "name": "tree",
-          "type": "tree",
-          "x": 160,
-          "y": 544,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2508,
-          "name": "tree",
-          "type": "tree",
-          "x": 128,
-          "y": 864,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2509,
-          "name": "tree",
-          "type": "tree",
-          "x": 336,
-          "y": 736,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2510,
-          "name": "tree",
-          "type": "tree",
-          "x": 80,
-          "y": 592,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2511,
-          "name": "tree",
-          "type": "tree",
-          "x": 144,
-          "y": 640,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2512,
-          "name": "tree",
-          "type": "tree",
-          "x": 384,
-          "y": 848,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2513,
-          "name": "tree",
-          "type": "tree",
-          "x": 288,
-          "y": 496,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2514,
-          "name": "tree",
-          "type": "tree",
-          "x": 384,
-          "y": 816,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2515,
-          "name": "tree",
-          "type": "tree",
-          "x": 192,
-          "y": 896,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2516,
-          "name": "tree",
-          "type": "tree",
-          "x": 256,
-          "y": 512,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2517,
-          "name": "tree",
-          "type": "tree",
-          "x": 256,
-          "y": 800,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2518,
-          "name": "tree",
-          "type": "tree",
-          "x": 224,
-          "y": 592,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2519,
-          "name": "tree",
-          "type": "tree",
-          "x": 240,
-          "y": 640,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2520,
-          "name": "tree",
-          "type": "tree",
-          "x": 208,
-          "y": 480,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2521,
-          "name": "tree",
-          "type": "tree",
-          "x": 272,
-          "y": 944,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2522,
-          "name": "tree",
-          "type": "tree",
-          "x": 176,
-          "y": 784,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2523,
-          "name": "tree",
-          "type": "tree",
-          "x": 256,
-          "y": 672,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2524,
-          "name": "tree",
-          "type": "tree",
-          "x": 128,
-          "y": 704,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2525,
-          "name": "tree",
-          "type": "tree",
-          "x": 144,
-          "y": 768,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2526,
-          "name": "tree",
-          "type": "tree",
-          "x": 176,
-          "y": 512,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2527,
-          "name": "tree",
-          "type": "tree",
-          "x": 208,
-          "y": 512,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2528,
-          "name": "tree",
-          "type": "tree",
-          "x": 288,
-          "y": 768,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2529,
-          "name": "tree",
-          "type": "tree",
-          "x": 240,
-          "y": 704,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2530,
-          "name": "tree",
-          "type": "tree",
-          "x": 240,
-          "y": 896,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2531,
-          "name": "tree",
-          "type": "tree",
-          "x": 256,
-          "y": 592,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2532,
-          "name": "tree",
-          "type": "tree",
-          "x": 64,
-          "y": 560,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2533,
-          "name": "tree",
-          "type": "tree",
-          "x": 272,
-          "y": 640,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2534,
-          "name": "tree",
-          "type": "tree",
-          "x": 224,
-          "y": 832,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2535,
-          "name": "tree",
-          "type": "tree",
-          "x": 304,
-          "y": 928,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2536,
-          "name": "tree",
-          "type": "tree",
-          "x": 336,
-          "y": 672,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2537,
-          "name": "tree",
-          "type": "tree",
-          "x": 192,
-          "y": 752,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2538,
-          "name": "tree",
-          "type": "tree",
-          "x": 112,
-          "y": 512,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2539,
-          "name": "tree",
-          "type": "tree",
-          "x": 320,
-          "y": 576,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2540,
-          "name": "tree",
-          "type": "tree",
-          "x": 304,
-          "y": 864,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2541,
-          "name": "tree",
-          "type": "tree",
-          "x": 240,
-          "y": 928,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2542,
-          "name": "tree",
-          "type": "tree",
-          "x": 336,
-          "y": 704,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2543,
-          "name": "tree",
-          "type": "tree",
-          "x": 384,
-          "y": 880,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2544,
-          "name": "tree",
-          "type": "tree",
-          "x": 80,
-          "y": 704,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2545,
-          "name": "tree",
-          "type": "tree",
-          "x": 176,
-          "y": 416,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2546,
-          "name": "tree",
-          "type": "tree",
-          "x": 288,
-          "y": 448,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2547,
-          "name": "tree",
-          "type": "tree",
-          "x": 208,
-          "y": 800,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2548,
-          "name": "tree",
-          "type": "tree",
-          "x": 112,
-          "y": 544,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2549,
-          "name": "tree",
-          "type": "tree",
-          "x": 304,
-          "y": 672,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2550,
-          "name": "tree",
-          "type": "tree",
-          "x": 208,
-          "y": 704,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2551,
-          "name": "tree",
-          "type": "tree",
-          "x": 256,
-          "y": 848,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2552,
-          "name": "tree",
-          "type": "tree",
-          "x": 304,
-          "y": 608,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2553,
-          "name": "tree",
-          "type": "tree",
-          "x": 288,
-          "y": 896,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2554,
-          "name": "tree",
-          "type": "tree",
-          "x": 320,
-          "y": 768,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2555,
-          "name": "tree",
-          "type": "tree",
-          "x": 288,
-          "y": 576,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2556,
-          "name": "tree",
-          "type": "tree",
-          "x": 352,
-          "y": 880,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 5
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
           "id": 2557,
           "name": "tree",
           "type": "tree",
@@ -5855,420 +4245,6 @@
           ]
         },
         {
-          "id": 2647,
-          "name": "tree",
-          "type": "tree",
-          "x": 224,
-          "y": 624,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 4
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2648,
-          "name": "tree",
-          "type": "tree",
-          "x": 240,
-          "y": 576,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 4
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2649,
-          "name": "tree",
-          "type": "tree",
-          "x": 144,
-          "y": 592,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 4
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2650,
-          "name": "tree",
-          "type": "tree",
-          "x": 64,
-          "y": 528,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 4
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2651,
-          "name": "tree",
-          "type": "tree",
-          "x": 64,
-          "y": 640,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 3
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2652,
-          "name": "tree",
-          "type": "tree",
-          "x": 80,
-          "y": 560,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 3
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2653,
-          "name": "tree",
-          "type": "tree",
-          "x": 352,
-          "y": 848,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 4
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2654,
-          "name": "tree",
-          "type": "tree",
-          "x": 288,
-          "y": 528,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 3
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2655,
-          "name": "tree",
-          "type": "tree",
-          "x": 224,
-          "y": 672,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 3
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2656,
-          "name": "tree",
-          "type": "tree",
-          "x": 320,
-          "y": 752,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 4
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2657,
-          "name": "tree",
-          "type": "tree",
-          "x": 240,
-          "y": 592,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 3
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2658,
-          "name": "tree",
-          "type": "tree",
-          "x": 48,
-          "y": 624,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 3
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2659,
-          "name": "tree",
-          "type": "tree",
-          "x": 224,
-          "y": 608,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 4
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2660,
-          "name": "tree",
-          "type": "tree",
-          "x": 128,
-          "y": 672,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 4
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2661,
-          "name": "tree",
-          "type": "tree",
-          "x": 256,
-          "y": 688,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 3
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2662,
-          "name": "tree",
-          "type": "tree",
-          "x": 80,
-          "y": 512,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 4
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2663,
-          "name": "tree",
-          "type": "tree",
-          "x": 224,
-          "y": 416,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 4
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
-          "id": 2664,
-          "name": "tree",
-          "type": "tree",
-          "x": 176,
-          "y": 736,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 3
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
           "id": 2665,
           "name": "tree",
           "type": "tree",
@@ -7235,29 +5211,6 @@
           ]
         },
         {
-          "id": 2707,
-          "name": "tree",
-          "type": "tree",
-          "x": 208,
-          "y": 896,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "stage",
-              "type": "int",
-              "value": 3
-            },
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "pine"
-            }
-          ]
-        },
-        {
           "id": 2708,
           "name": "tree",
           "type": "tree",
@@ -7463,336 +5416,6 @@
               "value": "maple"
             }
           ]
-        },
-        {
-          "id": 2717,
-          "name": "stump",
-          "type": "stump",
-          "x": 304,
-          "y": 848,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2718,
-          "name": "stump",
-          "type": "stump",
-          "x": 320,
-          "y": 624,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2719,
-          "name": "stump",
-          "type": "stump",
-          "x": 256,
-          "y": 816,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2720,
-          "name": "stump",
-          "type": "stump",
-          "x": 224,
-          "y": 688,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2721,
-          "name": "stump",
-          "type": "stump",
-          "x": 288,
-          "y": 640,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2722,
-          "name": "stump",
-          "type": "stump",
-          "x": 144,
-          "y": 480,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2723,
-          "name": "stump",
-          "type": "stump",
-          "x": 256,
-          "y": 736,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2724,
-          "name": "stump",
-          "type": "stump",
-          "x": 224,
-          "y": 848,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2725,
-          "name": "stump",
-          "type": "stump",
-          "x": 288,
-          "y": 880,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2726,
-          "name": "stump",
-          "type": "stump",
-          "x": 272,
-          "y": 864,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2727,
-          "name": "stump",
-          "type": "stump",
-          "x": 272,
-          "y": 672,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2728,
-          "name": "stump",
-          "type": "stump",
-          "x": 272,
-          "y": 688,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2729,
-          "name": "stump",
-          "type": "stump",
-          "x": 320,
-          "y": 816,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2730,
-          "name": "stump",
-          "type": "stump",
-          "x": 112,
-          "y": 752,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2731,
-          "name": "stump",
-          "type": "stump",
-          "x": 192,
-          "y": 608,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2732,
-          "name": "stump",
-          "type": "stump",
-          "x": 320,
-          "y": 912,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2733,
-          "name": "stump",
-          "type": "stump",
-          "x": 176,
-          "y": 624,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2734,
-          "name": "stump",
-          "type": "stump",
-          "x": 272,
-          "y": 816,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2735,
-          "name": "stump",
-          "type": "stump",
-          "x": 224,
-          "y": 464,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2736,
-          "name": "stump",
-          "type": "stump",
-          "x": 96,
-          "y": 608,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2737,
-          "name": "stump",
-          "type": "stump",
-          "x": 224,
-          "y": 784,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2738,
-          "name": "stump",
-          "type": "stump",
-          "x": 208,
-          "y": 496,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2739,
-          "name": "stump",
-          "type": "stump",
-          "x": 352,
-          "y": 832,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2740,
-          "name": "stump",
-          "type": "stump",
-          "x": 192,
-          "y": 880,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2741,
-          "name": "stump",
-          "type": "stump",
-          "x": 192,
-          "y": 480,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2742,
-          "name": "stump",
-          "type": "stump",
-          "x": 272,
-          "y": 512,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2743,
-          "name": "stump",
-          "type": "stump",
-          "x": 128,
-          "y": 576,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2744,
-          "name": "stump",
-          "type": "stump",
-          "x": 144,
-          "y": 528,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2745,
-          "name": "stump",
-          "type": "stump",
-          "x": 176,
-          "y": 688,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2746,
-          "name": "stump",
-          "type": "stump",
-          "x": 192,
-          "y": 672,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
         },
         {
           "id": 2747,
@@ -8015,17 +5638,6 @@
           "visible": true
         },
         {
-          "id": 2767,
-          "name": "stump",
-          "type": "stump",
-          "x": 144,
-          "y": 416,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
           "id": 2768,
           "name": "stump",
           "type": "stump",
@@ -8075,17 +5687,6 @@
           "type": "stump",
           "x": 448,
           "y": 736,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 2773,
-          "name": "stump",
-          "type": "stump",
-          "x": 48,
-          "y": 512,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -10801,8 +8402,8 @@
           "id": 3020,
           "name": "rock",
           "type": "rock",
-          "x": 160,
-          "y": 400,
+          "x": 320,
+          "y": 608,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -11241,8 +8842,8 @@
           "id": 3060,
           "name": "rock",
           "type": "rock",
-          "x": 336,
-          "y": 880,
+          "x": 64,
+          "y": 624,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -11274,8 +8875,8 @@
           "id": 3063,
           "name": "rock",
           "type": "rock",
-          "x": 80,
-          "y": 768,
+          "x": 64,
+          "y": 512,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -11307,8 +8908,8 @@
           "id": 3066,
           "name": "rock",
           "type": "rock",
-          "x": 128,
-          "y": 784,
+          "x": 192,
+          "y": 688,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -11406,8 +9007,8 @@
           "id": 3075,
           "name": "rock",
           "type": "rock",
-          "x": 224,
-          "y": 656,
+          "x": 288,
+          "y": 432,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -11450,7 +9051,7 @@
           "id": 3079,
           "name": "rock",
           "type": "rock",
-          "x": 144,
+          "x": 208,
           "y": 464,
           "width": 0,
           "height": 0,
@@ -11549,8 +9150,8 @@
           "id": 3088,
           "name": "rock",
           "type": "rock",
-          "x": 240,
-          "y": 864,
+          "x": 256,
+          "y": 720,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -15300,8 +12901,8 @@
           "id": 3429,
           "name": "twig",
           "type": "twig",
-          "x": 96,
-          "y": 704,
+          "x": 272,
+          "y": 512,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -15399,8 +13000,8 @@
           "id": 3438,
           "name": "twig",
           "type": "twig",
-          "x": 304,
-          "y": 688,
+          "x": 96,
+          "y": 672,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -15509,8 +13110,8 @@
           "id": 3448,
           "name": "twig",
           "type": "twig",
-          "x": 160,
-          "y": 688,
+          "x": 352,
+          "y": 640,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -15630,8 +13231,8 @@
           "id": 3459,
           "name": "twig",
           "type": "twig",
-          "x": 320,
-          "y": 736,
+          "x": 352,
+          "y": 592,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -15806,8 +13407,8 @@
           "id": 3475,
           "name": "twig",
           "type": "twig",
-          "x": 256,
-          "y": 880,
+          "x": 128,
+          "y": 848,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -15817,7 +13418,7 @@
           "id": 3476,
           "name": "twig",
           "type": "twig",
-          "x": 112,
+          "x": 336,
           "y": 688,
           "width": 0,
           "height": 0,
@@ -15861,8 +13462,8 @@
           "id": 3480,
           "name": "twig",
           "type": "twig",
-          "x": 144,
-          "y": 688,
+          "x": 224,
+          "y": 768,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -16004,8 +13605,8 @@
           "id": 3493,
           "name": "twig",
           "type": "twig",
-          "x": 208,
-          "y": 656,
+          "x": 352,
+          "y": 848,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -16015,8 +13616,8 @@
           "id": 3494,
           "name": "twig",
           "type": "twig",
-          "x": 208,
-          "y": 880,
+          "x": 176,
+          "y": 416,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -16301,8 +13902,8 @@
           "id": 3520,
           "name": "twig",
           "type": "twig",
-          "x": 112,
-          "y": 704,
+          "x": 288,
+          "y": 544,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -16312,8 +13913,8 @@
           "id": 3521,
           "name": "twig",
           "type": "twig",
-          "x": 272,
-          "y": 624,
+          "x": 240,
+          "y": 832,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -16334,8 +13935,8 @@
           "id": 3523,
           "name": "twig",
           "type": "twig",
-          "x": 272,
-          "y": 576,
+          "x": 224,
+          "y": 896,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -16345,8 +13946,8 @@
           "id": 3524,
           "name": "twig",
           "type": "twig",
-          "x": 240,
-          "y": 752,
+          "x": 192,
+          "y": 464,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -16389,8 +13990,8 @@
           "id": 3528,
           "name": "twig",
           "type": "twig",
-          "x": 304,
-          "y": 752,
+          "x": 64,
+          "y": 656,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -16466,8 +14067,8 @@
           "id": 3535,
           "name": "twig",
           "type": "twig",
-          "x": 208,
-          "y": 528,
+          "x": 80,
+          "y": 448,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -16499,8 +14100,8 @@
           "id": 3538,
           "name": "twig",
           "type": "twig",
-          "x": 112,
-          "y": 640,
+          "x": 192,
+          "y": 752,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -16598,8 +14199,8 @@
           "id": 3547,
           "name": "twig",
           "type": "twig",
-          "x": 208,
-          "y": 784,
+          "x": 64,
+          "y": 528,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -16653,8 +14254,8 @@
           "id": 3552,
           "name": "twig",
           "type": "twig",
-          "x": 112,
-          "y": 624,
+          "x": 48,
+          "y": 736,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -17500,8 +15101,8 @@
           "id": 3629,
           "name": "twig",
           "type": "twig",
-          "x": 144,
-          "y": 400,
+          "x": 176,
+          "y": 384,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -18094,8 +15695,8 @@
           "id": 3683,
           "name": "twig",
           "type": "twig",
-          "x": 48,
-          "y": 688,
+          "x": 80,
+          "y": 512,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -20223,6 +17824,2363 @@
           "height": 0,
           "rotation": 0,
           "visible": true
+        },
+        {
+          "id": 3877,
+          "name": "tree",
+          "type": "tree",
+          "x": 272,
+          "y": 608,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3878,
+          "name": "tree",
+          "type": "tree",
+          "x": 96,
+          "y": 800,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3879,
+          "name": "tree",
+          "type": "tree",
+          "x": 224,
+          "y": 912,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3880,
+          "name": "tree",
+          "type": "tree",
+          "x": 176,
+          "y": 432,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3881,
+          "name": "tree",
+          "type": "tree",
+          "x": 224,
+          "y": 832,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3882,
+          "name": "tree",
+          "type": "tree",
+          "x": 320,
+          "y": 800,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3883,
+          "name": "tree",
+          "type": "tree",
+          "x": 160,
+          "y": 768,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3884,
+          "name": "tree",
+          "type": "tree",
+          "x": 272,
+          "y": 848,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3885,
+          "name": "tree",
+          "type": "tree",
+          "x": 48,
+          "y": 640,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3886,
+          "name": "tree",
+          "type": "tree",
+          "x": 192,
+          "y": 656,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3887,
+          "name": "tree",
+          "type": "tree",
+          "x": 208,
+          "y": 512,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3888,
+          "name": "tree",
+          "type": "tree",
+          "x": 320,
+          "y": 592,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3889,
+          "name": "tree",
+          "type": "tree",
+          "x": 128,
+          "y": 832,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3890,
+          "name": "tree",
+          "type": "tree",
+          "x": 336,
+          "y": 912,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3891,
+          "name": "tree",
+          "type": "tree",
+          "x": 208,
+          "y": 400,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3892,
+          "name": "tree",
+          "type": "tree",
+          "x": 112,
+          "y": 720,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3893,
+          "name": "tree",
+          "type": "tree",
+          "x": 320,
+          "y": 720,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3894,
+          "name": "tree",
+          "type": "tree",
+          "x": 224,
+          "y": 624,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3895,
+          "name": "tree",
+          "type": "tree",
+          "x": 240,
+          "y": 768,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3896,
+          "name": "tree",
+          "type": "tree",
+          "x": 288,
+          "y": 528,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3897,
+          "name": "tree",
+          "type": "tree",
+          "x": 144,
+          "y": 544,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3898,
+          "name": "tree",
+          "type": "tree",
+          "x": 224,
+          "y": 576,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3899,
+          "name": "tree",
+          "type": "tree",
+          "x": 160,
+          "y": 592,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3900,
+          "name": "tree",
+          "type": "tree",
+          "x": 48,
+          "y": 592,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3901,
+          "name": "tree",
+          "type": "tree",
+          "x": 144,
+          "y": 480,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3902,
+          "name": "tree",
+          "type": "tree",
+          "x": 128,
+          "y": 672,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3903,
+          "name": "tree",
+          "type": "tree",
+          "x": 304,
+          "y": 960,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3904,
+          "name": "tree",
+          "type": "tree",
+          "x": 160,
+          "y": 704,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3905,
+          "name": "tree",
+          "type": "tree",
+          "x": 112,
+          "y": 448,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3906,
+          "name": "tree",
+          "type": "tree",
+          "x": 240,
+          "y": 688,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3907,
+          "name": "tree",
+          "type": "tree",
+          "x": 288,
+          "y": 464,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3908,
+          "name": "tree",
+          "type": "tree",
+          "x": 48,
+          "y": 720,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3909,
+          "name": "tree",
+          "type": "tree",
+          "x": 352,
+          "y": 560,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3910,
+          "name": "tree",
+          "type": "tree",
+          "x": 320,
+          "y": 864,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3911,
+          "name": "tree",
+          "type": "tree",
+          "x": 96,
+          "y": 640,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3912,
+          "name": "tree",
+          "type": "tree",
+          "x": 112,
+          "y": 512,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3913,
+          "name": "tree",
+          "type": "tree",
+          "x": 400,
+          "y": 864,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3914,
+          "name": "tree",
+          "type": "tree",
+          "x": 48,
+          "y": 544,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3915,
+          "name": "tree",
+          "type": "tree",
+          "x": 320,
+          "y": 656,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3916,
+          "name": "tree",
+          "type": "tree",
+          "x": 96,
+          "y": 576,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3917,
+          "name": "tree",
+          "type": "tree",
+          "x": 208,
+          "y": 736,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3918,
+          "name": "tree",
+          "type": "tree",
+          "x": 192,
+          "y": 800,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3919,
+          "name": "tree",
+          "type": "tree",
+          "x": 240,
+          "y": 464,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3920,
+          "name": "tree",
+          "type": "tree",
+          "x": 48,
+          "y": 768,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3921,
+          "name": "tree",
+          "type": "tree",
+          "x": 352,
+          "y": 832,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3922,
+          "name": "tree",
+          "type": "tree",
+          "x": 272,
+          "y": 736,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3923,
+          "name": "tree",
+          "type": "tree",
+          "x": 256,
+          "y": 944,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3924,
+          "name": "tree",
+          "type": "tree",
+          "x": 416,
+          "y": 928,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3925,
+          "name": "tree",
+          "type": "tree",
+          "x": 64,
+          "y": 496,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3926,
+          "name": "tree",
+          "type": "tree",
+          "x": 192,
+          "y": 864,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3927,
+          "name": "tree",
+          "type": "tree",
+          "x": 288,
+          "y": 896,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3928,
+          "name": "log",
+          "type": "log",
+          "x": 112,
+          "y": 784,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-1"
+            }
+          ]
+        },
+        {
+          "id": 3929,
+          "name": "log",
+          "type": "log",
+          "x": 128,
+          "y": 784,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-1"
+            }
+          ]
+        },
+        {
+          "id": 3930,
+          "name": "log",
+          "type": "log",
+          "x": 112,
+          "y": 800,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-1"
+            }
+          ]
+        },
+        {
+          "id": 3931,
+          "name": "log",
+          "type": "log",
+          "x": 128,
+          "y": 800,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-1"
+            }
+          ]
+        },
+        {
+          "id": 3932,
+          "name": "log",
+          "type": "log",
+          "x": 96,
+          "y": 688,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-2"
+            }
+          ]
+        },
+        {
+          "id": 3933,
+          "name": "log",
+          "type": "log",
+          "x": 112,
+          "y": 688,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-2"
+            }
+          ]
+        },
+        {
+          "id": 3934,
+          "name": "log",
+          "type": "log",
+          "x": 96,
+          "y": 704,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-2"
+            }
+          ]
+        },
+        {
+          "id": 3935,
+          "name": "log",
+          "type": "log",
+          "x": 112,
+          "y": 704,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-2"
+            }
+          ]
+        },
+        {
+          "id": 3936,
+          "name": "log",
+          "type": "log",
+          "x": 272,
+          "y": 624,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-3"
+            }
+          ]
+        },
+        {
+          "id": 3937,
+          "name": "log",
+          "type": "log",
+          "x": 288,
+          "y": 624,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-3"
+            }
+          ]
+        },
+        {
+          "id": 3938,
+          "name": "log",
+          "type": "log",
+          "x": 272,
+          "y": 640,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-3"
+            }
+          ]
+        },
+        {
+          "id": 3939,
+          "name": "log",
+          "type": "log",
+          "x": 288,
+          "y": 640,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-3"
+            }
+          ]
+        },
+        {
+          "id": 3940,
+          "name": "log",
+          "type": "log",
+          "x": 192,
+          "y": 880,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-4"
+            }
+          ]
+        },
+        {
+          "id": 3941,
+          "name": "log",
+          "type": "log",
+          "x": 208,
+          "y": 880,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-4"
+            }
+          ]
+        },
+        {
+          "id": 3942,
+          "name": "log",
+          "type": "log",
+          "x": 192,
+          "y": 896,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-4"
+            }
+          ]
+        },
+        {
+          "id": 3943,
+          "name": "log",
+          "type": "log",
+          "x": 208,
+          "y": 896,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-4"
+            }
+          ]
+        },
+        {
+          "id": 3944,
+          "name": "log",
+          "type": "log",
+          "x": 208,
+          "y": 528,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-5"
+            }
+          ]
+        },
+        {
+          "id": 3945,
+          "name": "log",
+          "type": "log",
+          "x": 224,
+          "y": 528,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-5"
+            }
+          ]
+        },
+        {
+          "id": 3946,
+          "name": "log",
+          "type": "log",
+          "x": 208,
+          "y": 544,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-5"
+            }
+          ]
+        },
+        {
+          "id": 3947,
+          "name": "log",
+          "type": "log",
+          "x": 224,
+          "y": 544,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-5"
+            }
+          ]
+        },
+        {
+          "id": 3948,
+          "name": "log",
+          "type": "log",
+          "x": 112,
+          "y": 624,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-6"
+            }
+          ]
+        },
+        {
+          "id": 3949,
+          "name": "log",
+          "type": "log",
+          "x": 128,
+          "y": 624,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-6"
+            }
+          ]
+        },
+        {
+          "id": 3950,
+          "name": "log",
+          "type": "log",
+          "x": 112,
+          "y": 640,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-6"
+            }
+          ]
+        },
+        {
+          "id": 3951,
+          "name": "log",
+          "type": "log",
+          "x": 128,
+          "y": 640,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "flag",
+              "type": "string",
+              "value": "farm-log-6"
+            }
+          ]
+        },
+        {
+          "id": 3952,
+          "name": "stump",
+          "type": "stump",
+          "x": 64,
+          "y": 768,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 3953,
+          "name": "stump",
+          "type": "stump",
+          "x": 144,
+          "y": 400,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 3954,
+          "name": "stump",
+          "type": "stump",
+          "x": 144,
+          "y": 672,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 3955,
+          "name": "stump",
+          "type": "stump",
+          "x": 304,
+          "y": 672,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 3956,
+          "name": "stump",
+          "type": "stump",
+          "x": 48,
+          "y": 688,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 3957,
+          "name": "stump",
+          "type": "stump",
+          "x": 144,
+          "y": 512,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 3958,
+          "name": "stump",
+          "type": "stump",
+          "x": 272,
+          "y": 576,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 3959,
+          "name": "stump",
+          "type": "stump",
+          "x": 208,
+          "y": 784,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 3960,
+          "name": "stump",
+          "type": "stump",
+          "x": 336,
+          "y": 864,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 3961,
+          "name": "stump",
+          "type": "stump",
+          "x": 144,
+          "y": 448,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 3962,
+          "name": "stump",
+          "type": "stump",
+          "x": 240,
+          "y": 864,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 3963,
+          "name": "stump",
+          "type": "stump",
+          "x": 240,
+          "y": 736,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 3964,
+          "name": "stump",
+          "type": "stump",
+          "x": 304,
+          "y": 736,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 3965,
+          "name": "stump",
+          "type": "stump",
+          "x": 208,
+          "y": 640,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 3966,
+          "name": "tree",
+          "type": "tree",
+          "x": 192,
+          "y": 640,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3967,
+          "name": "tree",
+          "type": "tree",
+          "x": 192,
+          "y": 512,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3968,
+          "name": "tree",
+          "type": "tree",
+          "x": 224,
+          "y": 400,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3969,
+          "name": "tree",
+          "type": "tree",
+          "x": 80,
+          "y": 704,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 3
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3970,
+          "name": "tree",
+          "type": "tree",
+          "x": 80,
+          "y": 576,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3971,
+          "name": "tree",
+          "type": "tree",
+          "x": 336,
+          "y": 832,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3972,
+          "name": "tree",
+          "type": "tree",
+          "x": 304,
+          "y": 816,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3973,
+          "name": "tree",
+          "type": "tree",
+          "x": 160,
+          "y": 736,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3974,
+          "name": "tree",
+          "type": "tree",
+          "x": 176,
+          "y": 448,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3975,
+          "name": "tree",
+          "type": "tree",
+          "x": 320,
+          "y": 640,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 3
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3976,
+          "name": "tree",
+          "type": "tree",
+          "x": 416,
+          "y": 864,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3977,
+          "name": "tree",
+          "type": "tree",
+          "x": 224,
+          "y": 736,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3978,
+          "name": "tree",
+          "type": "tree",
+          "x": 256,
+          "y": 512,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3979,
+          "name": "tree",
+          "type": "tree",
+          "x": 336,
+          "y": 624,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 3
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3980,
+          "name": "tree",
+          "type": "tree",
+          "x": 288,
+          "y": 880,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3981,
+          "name": "tree",
+          "type": "tree",
+          "x": 176,
+          "y": 624,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 3
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3982,
+          "name": "tree",
+          "type": "tree",
+          "x": 336,
+          "y": 752,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3983,
+          "name": "tree",
+          "type": "tree",
+          "x": 112,
+          "y": 544,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3984,
+          "name": "tree",
+          "type": "tree",
+          "x": 192,
+          "y": 448,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3985,
+          "name": "tree",
+          "type": "tree",
+          "x": 224,
+          "y": 592,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3986,
+          "name": "tree",
+          "type": "tree",
+          "x": 304,
+          "y": 720,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3987,
+          "name": "tree",
+          "type": "tree",
+          "x": 304,
+          "y": 608,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3988,
+          "name": "tree",
+          "type": "tree",
+          "x": 240,
+          "y": 528,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 3
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3989,
+          "name": "tree",
+          "type": "tree",
+          "x": 272,
+          "y": 864,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3990,
+          "name": "tree",
+          "type": "tree",
+          "x": 128,
+          "y": 576,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 3991,
+          "name": "tree",
+          "type": "tree",
+          "x": 160,
+          "y": 560,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
         }
       ]
     },
