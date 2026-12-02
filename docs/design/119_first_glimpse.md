@@ -901,3 +901,59 @@ start).
     limits, so in play they barely show; the east exit's flanks would need upright hedge
     pieces. Real open stretches need the owner to open the woods in the map.
   - Other farm maps, other seasons and "Glimpse art off" draw none of it.
+- **Step 11.4, shipping bin and crop stages (2026-12-02).** Generic stages for every crop,
+  as ruled: the drawn sources in `art-source/objects/` (`crop-0`, `crop-0-wet`, `crop-1`,
+  `crop-2` for the leaf set, `root-0` to `root-3` and `root-0-wet` for the root set, and
+  `bin`), plus one new picture, `crop-3-ripe` (seeded once by
+  `art-source/objects/legacy/crop-ripe-seed.py`): `crop-3` with five round fruits among
+  the blades, drawn on the `root` ramp, as the leaf set's ripe stage; `crop-3` alone has
+  nothing to tint. `npm run art:export` writes them to a sheet of their own,
+  `art/objects/crops-spring` (`crop-spring-<leaf, root>-<0, 0-wet, 1, 2, 3>`,
+  `bin-spring`, 16 by 24 cells, bottom centre), and with them each ripe picture's tint
+  mask, `crop-spring-<leaf, root>-3-tint`: opaque where the ripe picture is on the `root`
+  ramp (for the root set only its root, rows 17 down, not the violet stems), the red
+  channel the ramp step times 51. The other sheets are byte identical.
+  - **Which set** (`src/core/croplook.ts`, pure): the crop data has no root flag, so a
+    short list, `ROOT_CROPS` (parsnip, potato, radish, garlic, sweet potato, beet), draws
+    the root set and every other crop, flowers and wheat included, the leaf set.
+  - **Stages:** the game's four (`stageOf`: sown, sprout, growing, ripe) map one to one
+    on the four drawn ones. The sown stage draws its `-wet` picture on watered soil, as
+    its mounds are the bed's own soil and a dry mound on a wet bed would show.
+  - **Ripe tint:** each crop's colour is `RIPE_COLOURS` in `croplook.ts`, the fruit colour
+    of its placeholder picture (`CROP_COLOURS` in `art.ts`, and the painters in
+    `art-crops.ts` for the nine it lacks). `ripeRamp` builds six steps round it, mixed
+    towards a near black for the rim and towards a warm white for the glint. The first
+    time a ripe crop draws, `src/scenes/art-cropstages.ts` copies the set's ripe picture
+    into a texture of its own (`crop-spring-ripe-<id>`) and swaps every masked pixel for
+    the same step of the crop's ramp. Chosen over a Phaser tint (it multiplies the whole
+    picture, so leaves and outline would take the colour) and over baking 27 tinted
+    pictures at export (the colours would live in Python as well as the game): only the
+    fruit or root changes, the outlines stay dark, and a new crop needs one colour.
+  - **Bin:** the structures pass draws `bin-spring` as a depth sorted picture on each bin
+    tile of a farm map in spring and leaves the placeholder tile unstamped there.
+  Drawing (`drawSoil` and `drawGardenPots` in `src/scenes/farm-draw.ts`): on a farm map's
+  outdoor beds in spring when the sheet gave every stage and both masks (`cropLooks`).
+  Garden pots use the generic pictures from the sprout on and keep the painted seed mound
+  when sown, as the drawn mounds are a bed's. The greenhouse's inside, other maps and
+  seasons and "Glimpse art off" keep the painted crops and the placeholder bin. Look
+  only: no rule, map or collision changed. Tests: `tests/croplook.test.ts` (every crop has
+  a set and a colour, the stage keys and the wet sown stage, the ramp's order and middle,
+  the mask's steps). Review: `art-source/build/review/look-crops-sheet.png`
+  (git-ignored): before and after of a bed of nine crops (tomato, cauliflower, corn,
+  pumpkin, tulip above parsnip, potato, beet, radish), the four stages dry and then
+  watered, and of the bin by the yard, with 2x crops of the bed and the bin, from
+  `LOOK_CROPS=1 LOOK_TAG=look-crops-after node scripts/playtest/look-grass.mjs` (the
+  before shots with the crops sheet moved aside; 0 console errors). Weak spots:
+  - Every leaf crop reads as the same teal plant with coloured bobbles, so ripe tomato,
+    pumpkin and tulip differ only in colour and corn or wheat do not read as tall stalks;
+    the painted placeholders had more character per crop (own art per crop later).
+  - The ripe fruits are 2 by 2: at zoom 1 they read as dots, and pale colours
+    (cauliflower, garlic, parsnip) show little against the teal.
+  - The root set's stems stay violet for every root crop, a beet's colouring on a
+    parsnip or a potato; only the root takes the crop's colour.
+  - The pictures are 24 rows tall, so in a dense bed a ripe root is half hidden by the
+    leaves of the row in front.
+  - The sprout to growing steps are small at the leaf set's stage 1 (two leaves), and the
+    sown stage's mounds are faint on wet soil.
+  - The bin's "Shipping Bin" name tag sits over the yard wall at zoom 2 (UI, not art);
+    the bin has no shadow or lid state when goods are in it.
