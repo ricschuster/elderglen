@@ -165,6 +165,35 @@ with less bare earth than Stardew and some dirt kept in irregular shapes. Decide
 - Not in this step: grass tone zones and wildflowers, the earth colour (palette variant),
   ponds, rocks, stumps, canopies, the cottage fade. Those are the weak spots after it.
 
+## Step 10: weak spots (owner, 2026-12-02)
+
+Ruled after the step 9 look, from the owner's Stardew screenshots where noted. Patch
+shapes are good for now (stepped edges and uneven path wear stay on the weak spot list).
+One sub-agent per item, in this order:
+
+1. **Canopy fade, as Stardew.** Every tree whose canopy covers the player fades as a whole,
+   all by the same amount, so two overlapping trees both fade (owner screenshot). Fix the
+   grey, muddy look where faded canopies overlap. **The cottage stays as it is**: it fades
+   like a tree when the player is behind it, as Stardew fades the farmhouse.
+2. **Grass tone zones and wildflowers** in the in-game painter, as px and note 116 already
+   draw them.
+3. **Dry soil and earth colour.** Field earth lifts to the lighter, warmer tone of the v10
+   preview (home variant). Dry tilled soil is a clear step darker and browner than field
+   earth, smooth with no furrows and a soft rounded edge; wet soil darker again (owner
+   screenshot of Stardew soil).
+4. **Ponds** get rounded, irregular outlines in the dual grid with a bank lip; the script
+   reshapes the water tiles in `farm.json` and keeps the fishing spots.
+5. **Pine stand, as Stardew:** almost all conifers, trunks about 2 tiles apart and staggered,
+   with large stumps and fallen logs between.
+6. **Rocks and weeds:** 4 to 6 stone pictures and 3 or 4 weed pictures, with a small random
+   offset inside the tile; weeds dark enough to read on grass. The stone field gets fewer,
+   clumpier stones and some boulders. Rocks and debris still block the player on their tile
+   (owner); the offset is look only.
+7. **Stumps and the log, as Stardew** (owner screenshots): three kinds. A 1-tile stump left by
+   a felled tree; a large solid 2 by 2 stump (copper axe, `LARGE_STUMP_TIER`); a hollow log,
+   2 by 2 (the next axe up, steel, `LOG_TIER`). Rules exist; this is art and placement.
+8. **Look sheet** of the result, desktop, and the tablet if one answers adb.
+
 ## Built
 
 (Filled in as steps land.)
