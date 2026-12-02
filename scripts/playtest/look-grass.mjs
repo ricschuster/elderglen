@@ -7,10 +7,14 @@
 // Step 10.3 (dry soil and earth colour): LOOK_SOIL=1 also clears and hoes a bed on the
 // stone field's earth patch, its west half dry and its east half watered, and shoots only
 // the soil spots (LOOK_TAG=look-soil-after LOOK_SOIL=1 gives look-soil-after-*.png).
+// Step 10.4 (ponds): LOOK_PONDS=1 shoots only the two farm ponds, the player on the
+// south bank of each (LOOK_TAG=look-ponds-after LOOK_PONDS=1).
 //   node scripts/playtest/look-grass.mjs
+import { writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
 
 const soil = process.env.LOOK_SOIL === "1";
+const ponds = process.env.LOOK_PONDS === "1";
 const OFF_KEY = "elderglen-debug-glimpse-art-off";
 const off = process.env.GLIMPSE_OFF === "1";
 const TAG = process.env.LOOK_TAG ?? "look-grass";
@@ -88,22 +92,27 @@ await farm((g, f) => f.scene.restart({ map: "farm" }));
 await sleepMs(1500);
 const SPOTS = off
   ? [["off-yard", 62, 16]]
-  : soil
+  : ponds
     ? [
-        ["earth", 62, 47],
-        ["grass", 68, 24],
+        ["pond-small", 73, 26],
+        ["pond-big", 37, 62],
       ]
-    : [
-        ["1-yard", 62, 16],
-        ["2-beds-grass", 68, 27],
-        ["3-beds-edge", 46, 22],
-        ["4-mid", 38, 32],
-        ["5-west", 10, 40],
-        ["6-stone-field", 63, 50],
-        ["7-north", 36, 10],
-        ["8-south-pond", 20, 52],
-        ["9-meadow", 64, 8],
-      ];
+    : soil
+      ? [
+          ["earth", 62, 47],
+          ["grass", 68, 24],
+        ]
+      : [
+          ["1-yard", 62, 16],
+          ["2-beds-grass", 68, 27],
+          ["3-beds-edge", 46, 22],
+          ["4-mid", 38, 32],
+          ["5-west", 10, 40],
+          ["6-stone-field", 63, 50],
+          ["7-north", 36, 10],
+          ["8-south-pond", 20, 52],
+          ["9-meadow", 64, 8],
+        ];
 for (const [tag, x, y] of SPOTS) {
   await farm(
     (g, f, s, a) => {
@@ -114,6 +123,12 @@ for (const [tag, x, y] of SPOTS) {
   );
   await sleepMs(500);
   await p.screenshot({ path: `${OUT}/shots/${TAG}-${tag}.png` });
+  // Where the shot sits in the world, so a sheet script can crop by tile.
+  const view = await farm((g, f) => {
+    const c = f.cameras.main;
+    return { x: c.worldView.x, y: c.worldView.y, zoom: c.zoom };
+  });
+  writeFileSync(`${OUT}/shots/${TAG}-${tag}.json`, JSON.stringify(view));
   log(`${tag}: shot`);
 }
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
