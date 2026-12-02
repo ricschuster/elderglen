@@ -1,0 +1,33 @@
+{
+  "cell": [16, 24],
+  "names": [
+    "crop-spring-leaf-0",
+    "crop-spring-leaf-0-wet",
+    "crop-spring-leaf-1",
+    "crop-spring-leaf-2",
+    "crop-spring-leaf-3",
+    "crop-spring-root-0",
+    "crop-spring-root-0-wet",
+    "crop-spring-root-1",
+    "crop-spring-root-2",
+    "crop-spring-root-3",
+    "bin-spring",
+    "crop-spring-leaf-3-tint",
+    "crop-spring-root-3-tint"
+  ],
+  "anchors": {
+    "crop-spring-leaf-0": [8, 23],
+    "crop-spring-leaf-0-wet": [8, 23],
+    "crop-spring-leaf-1": [8, 23],
+    "crop-spring-leaf-2": [8, 23],
+    "crop-spring-leaf-3": [8, 23],
+    "crop-spring-root-0": [8, 23],
+    "crop-spring-root-0-wet": [8, 23],
+    "crop-spring-root-1": [8, 23],
+    "crop-spring-root-2": [8, 23],
+    "crop-spring-root-3": [8, 23],
+    "bin-spring": [8, 23],
+    "crop-spring-leaf-3-tint": [8, 23],
+    "crop-spring-root-3-tint": [8, 23]
+  }
+}
