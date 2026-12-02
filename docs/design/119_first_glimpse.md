@@ -200,17 +200,39 @@ Added by the owner after step 10, from the remaining weak spots and the drawn ar
 game does not use yet. Built after step 10, one sub-agent per item. Rulings for each item
 are written in below as the owner gives them; an item does not start before its rulings.
 
-1. **Greenhouse.** The green block placeholder gets real art (new drawing).
-2. **North edge.** The flat placeholder stone band at the top of the farm gets real art.
+1. **Greenhouse.** The green block placeholder gets real art (new drawing). Ruled 2026-12-02:
+   a **timber framed glasshouse on a low drystone wall**, matching the cottage and walls. Two
+   pictures: the day 1 ruin (wall footings, a broken frame, ivy, empty panes) and the house
+   repaired in place by the Larder reward (note 31, note 55), whole frame and glass.
+2. **North edge.** The flat placeholder stone band at the top of the farm gets real art. Ruled
+   2026-12-02 (as Stardew, from memory, not checked): a **rock cliff face with a grass lip and
+   the edge woods above it**, as note 55's raised cliff line; the farm cave is an opening in
+   the rock face.
 3. **Walls, hedgerows and fences** from the drawn sources in `art-source/objects/`
-   (drystone wall, hedgerow, fence post and rail) along the farm's edges and the yard.
-4. **Shipping bin and crop stages** from the drawn sources (bin, crop and root stages).
+   (drystone wall, hedgerow, fence post and rail) along the farm's edges and the yard. Ruled
+   2026-12-02: a **drystone wall around the house yard** with a gap where the path leaves, a
+   **fence on the house's north side** (note 55), and **hedgerows on the open stretches of the
+   farm edge** between the woods. Look only: they draw on tiles that already block; no new
+   blocked tiles.
+4. **Shipping bin and crop stages** from the drawn sources (bin, crop and root stages). Ruled
+   2026-12-02: **generic stages for every crop**, the leaf set or the root set, with the ripe
+   stage tinted by the crop's colour. Own art per crop (as Stardew) comes later in the note
+   115 order.
 5. **Ponds, second pass:** outlines that do not read as a cross or an octagon, and lily
    pads that do not read as dots.
 6. **Meadows and lawns:** wildflowers in denser meadow patches instead of on all grass;
-   sunlit lawns less pale at zoom 1.
+   sunlit lawns less pale at zoom 1. Ruled 2026-12-02: **seeded meadow patches**, irregular
+   and denser towards their middle, mostly at the edges, by the ponds and under the trees,
+   a few in open grass; plain grass elsewhere with a rare stray flower.
 7. **Movement:** grass and bushes rustle when walked through, leaves shake when the player
-   brushes a tree, water shimmers.
+   brushes a tree, water shimmers. Ruled 2026-12-02, all look only, likely two work
+   packages:
+   - **Touch** (as Stardew, from memory, not checked): weeds, tall grass and bushes rustle
+     when walked through; a tree shakes when the player walks under or chops it.
+   - **Water shimmer:** slow glints on the ponds; lily pads bob.
+   - **Wind sway** (ours): a gentle idle sway on canopies and grass tufts, in gusts.
+   - **Butterflies and birds:** a few butterflies over the meadows; birds land and fly
+     off when the player comes near.
 
 ## Built
 
