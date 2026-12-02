@@ -5,6 +5,7 @@ import {
   houseOf,
   placeCottage,
 } from "../core/cottage";
+import { paintBoundaries } from "./art-boundaries";
 import { paintCliff } from "./art-cliff";
 import { artAnchor } from "./art-sheets";
 import { FADE_ALONE_DATA, WOOD_CANOPY_DATA } from "./art-terrain";
@@ -23,39 +24,44 @@ const IDS = [TILE.wall, TILE.roof, TILE.door, TILE.bed, TILE.scroll, TILE.bin];
  * What is built under the sky: house fronts, roofs, doors, stone walls, cliffs, bridges
  * and the bin (note 99). It paints only outdoor maps; `art-interiors.ts` paints the rest.
  * For now it stamps the old one picture tiles, except the farmhouse when `cottageDraws`
- * (note 119 step 7) and the farm's north edge band as a rock cliff (step 11.2).
+ * (note 119 step 7) and the farm's north edge band as a rock cliff (step 11.2). Then
+ * the yard wall, the north fence and the hedgerows over it all (step 11.3).
  */
 export const structuresPass: MapArtPass = {
   paint(env) {
     if (!env.outdoors) return;
     const skip = paintCottage(env);
-    for (const cell of paintCliff(env)) skip.add(cell);
-    if (skip.size === 0) {
-      stampPlaceholder(env, TILES_KEY, IDS);
-      return;
-    }
-    const tiles = env.scene.textures.get(TILES_KEY).getSourceImage() as
-      HTMLCanvasElement | HTMLImageElement;
-    const { ts } = env;
-    for (let y = 0; y < env.height; y++)
-      for (let x = 0; x < env.width; x++) {
-        const id = env.tile(x, y);
-        if (!IDS.includes(id as (typeof IDS)[number])) continue;
-        if (skip.has(`${x},${y}`)) continue;
-        env.ctx.drawImage(
-          tiles,
-          (id - 1) * ts,
-          0,
-          ts,
-          ts,
-          x * ts,
-          y * ts,
-          ts,
-          ts,
-        );
-      }
+    const cliff = paintCliff(env);
+    for (const cell of cliff) skip.add(cell);
+    if (skip.size === 0) stampPlaceholder(env, TILES_KEY, IDS);
+    else stampRest(env, skip);
+    paintBoundaries(env, cliff.size > 0);
   },
 };
+
+/** Stamp the old one picture tiles everywhere but the cells in `skip`. */
+function stampRest(env: MapArtEnv, skip: Set<string>): void {
+  const tiles = env.scene.textures.get(TILES_KEY).getSourceImage() as
+    HTMLCanvasElement | HTMLImageElement;
+  const { ts } = env;
+  for (let y = 0; y < env.height; y++)
+    for (let x = 0; x < env.width; x++) {
+      const id = env.tile(x, y);
+      if (!IDS.includes(id as (typeof IDS)[number])) continue;
+      if (skip.has(`${x},${y}`)) continue;
+      env.ctx.drawImage(
+        tiles,
+        (id - 1) * ts,
+        0,
+        ts,
+        ts,
+        x * ts,
+        y * ts,
+        ts,
+        ts,
+      );
+    }
+}
 
 /**
  * Draw the cottage as one depth sorted sprite over the house footprint, and return the
