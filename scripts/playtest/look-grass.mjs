@@ -40,6 +40,10 @@
 // player on the south bank (as LOOK_PONDS), then each pond whole at zoom 1 centred on it,
 // `-z1-pond-small` and `-z1-pond-big` (LOOK_TAG=look-ponds2-after LOOK_PONDS2=1; the
 // before shots with the previous map and painter checked out).
+// Step 11.6 (meadows and lawns): LOOK_MEADOWS=1 shoots a meadow by the west edge, by the
+// large pond, under the pine stand, one in open grass and plain grass, at zoom 2, then a
+// sunlit lawn whole at zoom 1, `-z1-lawn` (LOOK_TAG=look-meadows-after LOOK_MEADOWS=1; the
+// before shots with the previous painter checked out).
 //   node scripts/playtest/look-grass.mjs
 import { writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
@@ -55,6 +59,7 @@ const greenhouse = process.env.LOOK_GREENHOUSE === "1";
 const north = process.env.LOOK_NORTH === "1";
 const walls = process.env.LOOK_WALLS === "1";
 const cropBed = process.env.LOOK_CROPS === "1";
+const meadows = process.env.LOOK_MEADOWS === "1";
 // LOOK_CROPS: a crop per row, leaf set first, then the root set.
 const BED_CROPS = [
   "tomato",
@@ -197,91 +202,99 @@ if (cropBed)
   );
 await farm((g, f) => f.scene.restart({ map: "farm" }));
 await sleepMs(1500);
-const SPOTS = off
-  ? [["off-yard", 62, 16]]
-  : cropBed
-    ? [
-        ["bed", 60, 24],
-        ["bed-near", 64, 23],
-        ["bin", 66, 15],
-      ]
-    : walls
+const SPOTS = meadows
+  ? [
+      ["edge", 5, 21],
+      ["pond", 35, 47],
+      ["trees", 8, 47],
+      ["open", 28, 59],
+      ["plain", 56, 30],
+    ]
+  : off
+    ? [["off-yard", 62, 16]]
+    : cropBed
       ? [
-          ["gate", 62, 15],
-          ["fence", 62, 5],
-          ["corner-west", 55, 13],
-          ["corner-east", 70, 13],
-          ["behind", 58, 11],
+          ["bed", 60, 24],
+          ["bed-near", 64, 23],
+          ["bin", 66, 15],
         ]
-      : north
+      : walls
         ? [
-            ["west", 12, 6],
-            ["mid", 26, 6],
-            ["cave", 38, 7],
-            ["cave-front", 38, 4],
-            ["gap", 46, 6],
-            ["corner-west", 3, 6],
-            ["corner-east", 76, 6],
+            ["gate", 62, 15],
+            ["fence", 62, 5],
+            ["corner-west", 55, 13],
+            ["corner-east", 70, 13],
+            ["behind", 58, 11],
           ]
-        : greenhouse
+        : north
           ? [
-              ["ruin", 27, 16],
-              ["ruin-behind", 27, 9],
+              ["west", 12, 6],
+              ["mid", 26, 6],
+              ["cave", 38, 7],
+              ["cave-front", 38, 4],
+              ["gap", 46, 6],
+              ["corner-west", 3, 6],
+              ["corner-east", 76, 6],
             ]
-          : glimpse
+          : greenhouse
             ? [
-                ["yard", 62, 16],
-                ["mid", 38, 32],
-                ["stone-field", 63, 50],
-                ["pines", 11, 43],
-                ["pond-small", 73, 26],
-                ["pond-big", 37, 62],
-                ["woods-south", 50, 63],
-                ["woods-east", 78, 40],
-                ["north-greenhouse", 30, 14],
-                ["north-cave", 38, 5],
-                ["beds", 68, 27],
+                ["ruin", 27, 16],
+                ["ruin-behind", 27, 9],
               ]
-            : stumps
+            : glimpse
               ? [
-                  ["stand", 11, 41],
-                  ["east", 48, 41],
-                  ["behind", 48, 43],
-                  ["front", 49, 46],
+                  ["yard", 62, 16],
+                  ["mid", 38, 32],
+                  ["stone-field", 63, 50],
+                  ["pines", 11, 43],
+                  ["pond-small", 73, 26],
+                  ["pond-big", 37, 62],
+                  ["woods-south", 50, 63],
+                  ["woods-east", 78, 40],
+                  ["north-greenhouse", 30, 14],
+                  ["north-cave", 38, 5],
+                  ["beds", 68, 27],
                 ]
-              : rocks
+              : stumps
                 ? [
-                    ["stone-field", 63, 50],
-                    ["meadow", 40, 25],
-                    ["yard", 62, 16],
+                    ["stand", 11, 41],
+                    ["east", 48, 41],
+                    ["behind", 48, 43],
+                    ["front", 49, 46],
                   ]
-                : pines
+                : rocks
                   ? [
-                      ["pines-north", 12, 33],
-                      ["pines-mid", 11, 43],
-                      ["pines-south", 18, 55],
+                      ["stone-field", 63, 50],
+                      ["meadow", 40, 25],
+                      ["yard", 62, 16],
                     ]
-                  : ponds
+                  : pines
                     ? [
-                        ["pond-small", 73, 26],
-                        ["pond-big", 37, 62],
+                        ["pines-north", 12, 33],
+                        ["pines-mid", 11, 43],
+                        ["pines-south", 18, 55],
                       ]
-                    : soil
+                    : ponds
                       ? [
-                          ["earth", 62, 47],
-                          ["grass", 68, 24],
+                          ["pond-small", 73, 26],
+                          ["pond-big", 37, 62],
                         ]
-                      : [
-                          ["1-yard", 62, 16],
-                          ["2-beds-grass", 68, 27],
-                          ["3-beds-edge", 46, 22],
-                          ["4-mid", 38, 32],
-                          ["5-west", 10, 40],
-                          ["6-stone-field", 63, 50],
-                          ["7-north", 36, 10],
-                          ["8-south-pond", 20, 52],
-                          ["9-meadow", 64, 8],
-                        ];
+                      : soil
+                        ? [
+                            ["earth", 62, 47],
+                            ["grass", 68, 24],
+                          ]
+                        : [
+                            ["1-yard", 62, 16],
+                            ["2-beds-grass", 68, 27],
+                            ["3-beds-edge", 46, 22],
+                            ["4-mid", 38, 32],
+                            ["5-west", 10, 40],
+                            ["6-stone-field", 63, 50],
+                            ["7-north", 36, 10],
+                            ["8-south-pond", 20, 52],
+                            ["9-meadow", 64, 8],
+                          ];
 async function shoot(spots) {
   for (const [tag, x, y] of spots) {
     await farm(
@@ -303,11 +316,14 @@ async function shoot(spots) {
   }
 }
 await shoot(SPOTS);
-if (ponds2)
-  for (const [tag, x, y] of [
-    ["z1-pond-small", 73, 22],
-    ["z1-pond-big", 37, 55],
-  ]) {
+const ZOOM1 = meadows
+  ? [["z1-lawn", 46, 30]]
+  : [
+      ["z1-pond-small", 73, 22],
+      ["z1-pond-big", 37, 55],
+    ];
+if (ponds2 || meadows)
+  for (const [tag, x, y] of ZOOM1) {
     // The pond whole at zoom 1, the camera centred on it (the HUD stays on top).
     const view = await farm(
       (g, f, s, a) => {
