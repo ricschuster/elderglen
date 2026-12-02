@@ -573,3 +573,46 @@ are written in below as the owner gives them; an item does not start before its 
     pieces, a stump one tile with three bare tiles beside it) until item 7.
   - A few old pines just outside the stand's ellipses keep the step 5 spacing.
   - Wood is 10 percent down; the stand gives more Hardwood, but only with better axes.
+- **Step 10.6, rocks and weeds (2026-12-02).** Ten new pictures, structure pass, seeded
+  once by `art-source/objects/legacy/clutter-seed.py` (the props seed's lit ball and a
+  pointed leaf shape; the PNGs are the source from then on): four small stones
+  (`stone-a` to `stone-d`, 11 to 14 by 8 to 10, stone with a little leaf moss: plain,
+  flat with a back lump, tall with a mossy crown, a stone with a pebble), a second
+  boulder (`boulder`, 22 by 17, three lumps, a crack and moss) beside the old `rock`
+  (18 by 14, now the first boulder), and four weeds on the dark leaf steps 0 to 4 (the
+  grass sits on meadow 3 to 5, so they read darker): `weed-a` a dock rosette, `weed-b`
+  a thistle with a cloth bud, `weed-c` a clump of coarse blades with a bark seed head,
+  `weed-d` a creeping bindweed with linen flowers. `npm run art:export` writes them to
+  `art/objects/objects-spring` (`rock-stone-spring-a` to `-d`, `rock-boulder-spring-a`
+  and `-b`, `weed-spring-a` to `-d`; 22 by 17 cells, each anchored at its bottom
+  centre). Drawing (`src/scenes/farm-draw.ts`): on a farm map in spring, when the sheet
+  gave the keys, a stone rock draws one of the four stones and a weed one of the four
+  weeds, picked by `variantHash` of its tile (`stoneLookKey` and `weedLookKey`,
+  `src/core/clutterlook.ts`), moved by a stable offset of the same hash: up to 2 px
+  across either way and up to 2 px up (never down, so it stands on its own tile). A
+  rock whose map marker has `boulder: true` (a new optional `RockSpot` field, read from
+  the Tiled property) draws one of the two boulders, by hash, centred with no offset.
+  Look only: the rules still see one plain stone or weed on one blocked tile, the save
+  is unchanged (the flag is read from the map, not the rock), and a boulder breaks and
+  gives stone like any stone. Other rock kinds, other maps and seasons, and "Glimpse
+  art off" keep the placeholders. `scripts/drafts/stone-field.mjs` (one-off, seed
+  11912, run once) took the 162 rocks off the stone field (step 5's ellipse, a little
+  larger) and laid 100 back in 6 clumps (dart thrown, radius 2 to 3.2, tiles drawn by
+  their squared clump weight with a low floor, so a few loose stones lie between and
+  open patches show), 11 of them boulders (the stone nearest each clump's middle, then
+  the most crowded, never two side by side); the other 62 went to free open tiles east
+  of x 27 (the pine stand), in twos and threes. New stones avoid the spare tiles of large
+  stumps' 2 by 2 blocks. Counts: rocks 350 to 350, the field 162 to 100, boulders 0 to
+  11. Tests: `tests/clutterlook.test.ts` (the same picture and offset every time, every
+  picture used, the offset's bounds, the field counts, the boulders, a boulder is a
+  plain stone in a new game). Review: `art-source/build/review/look-rocks-sheet.png`
+  (git-ignored): the stone field, a weed meadow and the yard before and after, and 2x
+  crops of the field and the meadow, from `LOOK_ROCKS=1 LOOK_TAG=look-rocks-after node
+  scripts/playtest/look-grass.mjs` (the before shots with the previous map, painter and
+  no `art/objects/`). The farmstead playtest passes (no findings). Weak spots:
+  - The boulders are only half again as big as a stone; at zoom 1 they read as large
+    stones rather than as Stardew's 2 by 2 boulders.
+  - The moved stones sit on open ground all over the east farm, a few by the path
+    south of the yard.
+  - `weed-c` (dark blades) is near black green; the thistle reads lumpy at 1x.
+  - Twigs are still the one placeholder picture on whole tiles.
