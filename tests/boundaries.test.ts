@@ -68,7 +68,9 @@ describe("farm boundaries (note 119 step 11.3)", () => {
     expect(posts.map((p) => p.cx - 0.5)).toEqual(
       Array.from({ length: 12 }, (_, i) => 57 + i),
     );
-    expect(kind("rail")).toHaveLength(11);
+    expect(kind("rail").map((p) => p.cx)).toEqual(
+      Array.from({ length: 13 }, (_, i) => 57 + i),
+    );
     for (const p of [...posts, ...kind("rail")]) {
       expect(p.row).toBe(3);
       expect(p.sorted).toBe(false);

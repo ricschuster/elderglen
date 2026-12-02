@@ -10,7 +10,7 @@ import type { CellRand } from "./edgewoods";
  *   either side of the door's path; each side ends in an end piece there and at the
  *   corners, where the side runs (seen from above) come down behind them.
  * - **The north fence:** posts and rails on the band's foot row (the cliff), across the
- *   yard between the two side walls: tiles that already block.
+ *   yard, the rails running on to the two side walls: tiles that already block.
  * - **The hedgerows:** on the woods' inner row on each side of a gap in the bottom edge
  *   (an exit), up to `HEDGE_RUN` cells, only where the cell is wood and the cell north of
  *   it is not: tiles that already block.
@@ -129,9 +129,10 @@ export function farmBoundaries(
     const row = north - 1;
     const posts: number[] = [];
     for (let x = west + 1; x < east; x++) if (isBand(x, row)) posts.push(x);
-    for (let i = 0; i + 1 < posts.length; i++)
-      if (posts[i + 1] === posts[i]! + 1)
-        pieces.push({ art: "rail", cx: posts[i]! + 1, row, sorted: false });
+    // Rails from post to post, and from the end posts on to the side walls' tops.
+    for (let x = west; x < east; x++)
+      if (isBand(x, row) && isBand(x + 1, row))
+        pieces.push({ art: "rail", cx: x + 1, row, sorted: false });
     for (const x of posts)
       pieces.push({
         art: rand(x, row, SALT.post) < 0.6 ? "post-a" : "post-b",
