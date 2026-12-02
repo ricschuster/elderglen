@@ -65,7 +65,9 @@ import { LIGHTNING_ROD } from "../core/lightning";
 import { decorTiles, isFarmDecor } from "../core/farmdecor";
 import { CAVE_MAP, caveDehydratorDone } from "../core/cave";
 import {
+  GREENHOUSE_FADE_ROW,
   GREENHOUSE_FOOTPRINT,
+  greenhouseLookKey,
   greenhouseRepaired,
   greenhouseSite,
 } from "../core/greenhouse";
@@ -203,6 +205,16 @@ export function drawGround(farm: FarmScene): void {
   if (farm.map.hasSoil) drawSoil(farm, put);
   drawWorld(farm, put);
   drawPonds(farm, put);
+  const house = greenhouseLook(farm);
+  if (house) {
+    // One picture over the 6 by 4 footprint, sorted by its bottom row like a large stump,
+    // fading on its own like the cottage while the feet are behind its roof.
+    const at = greenhouseSite(farm.state);
+    const { w, h } = GREENHOUSE_FOOTPRINT;
+    const image = put(at.x, at.y + h - 1, house);
+    image.x = (at.x + w / 2) * ts;
+    farm.canopies.add(image, GREENHOUSE_FADE_ROW, ts, { alone: true });
+  }
   // Fade at once a canopy the player already stands behind, so a redraw never flickers.
   farm.canopies.update(farm.pos.x, farm.pos.y, ts);
 }
@@ -751,12 +763,25 @@ export function drawFarmBuilding(
 }
 
 /**
+ * The greenhouse picture key (note 119 step 11.1): on a farm map in spring, when a sheet
+ * gave it, the ruin before the Larder reward and the repaired house after. Otherwise
+ * undefined, and `drawGreenhouse` draws the placeholder (other seasons, "Glimpse art off").
+ */
+function greenhouseLook(farm: FarmScene): string | undefined {
+  if (!isFarmMap(farm.mapId)) return undefined;
+  const season = dateOf(farm.state.day.clock.day).season;
+  if (season !== "spring") return undefined;
+  const key = greenhouseLookKey(greenhouseRepaired(farm.state), season);
+  return farm.textures.exists(key) ? key : undefined;
+}
+
+/**
  * The greenhouse on the farm, where it stands (note 60): a vine-grown ruin
  * with scaffold poles until the Larder is done, then a glass house. It is
  * drawn here, not in the map, so it can be moved. Placeholder art.
  */
 export function drawGreenhouse(farm: FarmScene): void {
-  if (!isFarmMap(farm.mapId)) return;
+  if (!isFarmMap(farm.mapId) || greenhouseLook(farm)) return;
   const ts = farm.map.tileSize;
   const at = greenhouseSite(farm.state);
   const { w, h, doorX } = GREENHOUSE_FOOTPRINT;
