@@ -194,6 +194,24 @@ One sub-agent per item, in this order:
    2 by 2 (the next axe up, steel, `LOG_TIER`). Rules exist; this is art and placement.
 8. **Look sheet** of the result, desktop, and the tablet if one answers adb.
 
+## Step 11: more of the farm in the new art (owner, 2026-12-02)
+
+Added by the owner after step 10, from the remaining weak spots and the drawn art the
+game does not use yet. Built after step 10, one sub-agent per item. Rulings for each item
+are written in below as the owner gives them; an item does not start before its rulings.
+
+1. **Greenhouse.** The green block placeholder gets real art (new drawing).
+2. **North edge.** The flat placeholder stone band at the top of the farm gets real art.
+3. **Walls, hedgerows and fences** from the drawn sources in `art-source/objects/`
+   (drystone wall, hedgerow, fence post and rail) along the farm's edges and the yard.
+4. **Shipping bin and crop stages** from the drawn sources (bin, crop and root stages).
+5. **Ponds, second pass:** outlines that do not read as a cross or an octagon, and lily
+   pads that do not read as dots.
+6. **Meadows and lawns:** wildflowers in denser meadow patches instead of on all grass;
+   sunlit lawns less pale at zoom 1.
+7. **Movement:** grass and bushes rustle when walked through, leaves shake when the player
+   brushes a tree, water shimmers.
+
 ## Built
 
 (Filled in as steps land.)
