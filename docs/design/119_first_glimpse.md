@@ -638,3 +638,63 @@ are written in below as the owner gives them; an item does not start before its 
     south of the yard.
   - `weed-c` (dark blades) is near black green; the thistle reads lumpy at 1x.
   - Twigs are still the one placeholder picture on whole tiles.
+- **Step 10.7, stumps and the log (2026-12-02).** Three new pictures, structure pass,
+  seeded once by `art-source/objects/legacy/stumps-seed.py` (the props seed's canvas, all
+  on `bark` with a little `leaf` moss; the PNGs are the source from then on):
+  `stump-felled` (16 by 14, a short cut trunk with a ringed top, a splinter left standing
+  at the back and two root flares), `stump-large` (32 by 28, a wide trunk with a broad
+  ringed top, a crack, bark grooves, four roots over the ground and moss) and `log-hollow`
+  (32 by 24, a fallen trunk lying across, its open end showing the dark hollow inside a
+  ring of cut wood, a branch stub and moss along its back). `npm run art:export` adds them
+  to `art/objects/objects-spring` as `stump-felled-spring`, `stump-large-spring` and
+  `log-hollow-spring` (the sheet's cell grows from 22 by 17 to 32 by 28; every picture
+  stays bottom centre). Drawing (`src/scenes/farm-draw.ts`, keys from `stumpLookKey` and
+  `logLookKey` in `src/core/clutterlook.ts`): on a farm map in spring, when the sheet gave
+  all three, a felled tree's stump draws `stump-felled` on its tile, a standing large
+  stump draws `stump-large` as one picture over its 2 by 2 block and each log (its four
+  tiles share a flag) one `log-hollow` over its block, both centred on the block's
+  bottom edge and sorted by its bottom row, so the player stands behind them from above
+  and in front of them from below; each has a foot shadow (the tree's oval under the big
+  ones). A regrowing large stump, other maps and seasons, and "Glimpse art off" keep the
+  placeholders. Rules: a large stump now stands on a 2 by 2 block from its marker's tile
+  (the top left), as Stardew's, on every map. `Trees.at` gives the stump for any of its
+  four tiles, so it blocks all four (`blocks`), any of the four takes the axe (one stump,
+  copper axe, 2 Hardwood as before), `remove` from any tile clears it and frees all four,
+  and nothing can be planted on them. `FarmMap`'s tree tiles (reachability, forage under
+  a tree) and the creature spawn check (`mapcreatures.ts`) read the block too (`treeTiles`
+  in `src/core/trees.ts`). The save is unchanged (a stump is still saved at its own tile),
+  so old saves load with no migration: their stumps keep their old places and now block
+  their blocks (where an old save has clutter on a spare tile, both stand there). The bots:
+  the sim walker (`tileBlocked`, through `trees.blocks`) and the playtest bots' live
+  blocked tiles (`farmBlocked`) see the whole block; the playtest bots' fallback from the
+  map markers (`scripts/playtest/lib.mjs`) now marks a stump's four tiles too.
+  `scripts/drafts/large-stumps.mjs` (one-off, seed 11913, run once) moved each large stump
+  whose block was not free to the nearest free block (four usable tiles as step 5 and the
+  pine stand: off paths, exits, services, entries, forage, the yard, building sites and
+  pond banks, no other marker on them, and a ring of 1 tile clear of other stumps and
+  logs): 20 of 42 on the Standard farm (18 had a rock, twig, weed, tree or another stump
+  on a spare tile, 2 had a tile the step 5 rules do not allow; none moved more than
+  about 6 tiles) and 5 of 6 on the Woodland farm (one beside the Forest entry, two against
+  a wall or the map's edge). The Secret Woods' six were free already. Counts on the
+  Standard farm, before and after: large stumps 42, logs 6 (24 tiles), trees 218, rocks
+  350, weeds 300, twigs 450, all unchanged; Woodland 6 large stumps and 46 trees. Tests:
+  `tests/largestumps.test.ts` (the block blocks four tiles and no more, a seed is refused
+  on it, a chop from each of the four tiles clears it and frees all four, the copper axe
+  from any tile, a save round trip and an old save's stump, the farm's counts, and every
+  large stump on the two farms and the Secret Woods on a free block); one room intents
+  test probed an empty tile that is now inside a block and moved one tile. Review:
+  `art-source/build/review/look-stumps-sheet.png` (git-ignored): the pine stand and the
+  east farm before and after, a 2x crop of the east stumps, the player behind and in
+  front of a large stump, and the stand's logs and stumps, from `LOOK_STUMPS=1
+  LOOK_TAG=look-stumps-after node scripts/playtest/look-grass.mjs` (the before shots from
+  a worktree of the commit before). The farmstead playtest passes (no findings). Weak
+  spots:
+  - Structure pass only: the bark is grooves on a band, the rings faint at 1x; the felled
+    stump reads as a small large stump, told apart mainly by size and its splinter.
+  - The log is drawn level; Stardew's lies a little skewed and sits lower in its block.
+  - The Woodland farm's stumps draw the new art too, its map being a farm map; its
+    layout is still the old 40 by 30 one.
+  - The new game screen's farm preview (`FarmChoiceScene`) still dots a large stump as
+    one tile.
+  - An old save keeps its stumps where they were, so a few of its blocks may hold a rock
+    or twig on a spare tile until it is cleared.
