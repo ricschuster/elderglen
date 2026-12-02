@@ -22,6 +22,10 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   stump-large-spring and log-hollow-spring (step 10.7),
                                   32 by 28 cells, each picture bottom centre, anchored
                                   there
+  art/objects/cliff-spring        cliff-spring-<a..d>, -foot, -end-l, -end-r (16 by 52) and
+                                  cliff-spring-cave (32 by 52), the north edge's rock
+                                  face (note 119 step 11.2), each picture bottom centre,
+                                  anchored there; a sheet of its own (tall cells)
   art/ground/ground-<g>-spring    ground-<g>-spring-<piece>, 16 by 16 cells, in the
                                   source sheet's order (dual grid pieces 1 to 15 first)
 
@@ -96,6 +100,12 @@ CLUTTER = [
     ("stump-felled-spring", "objects/stump-felled.png"),
     ("stump-large-spring", "objects/stump-large.png"),
     ("log-hollow-spring", "objects/log-hollow.png"),
+]
+# The north edge (step 11.2): the rock face pieces along the band, the ends by the
+# Forest gap, the foot above the side woods and the cave's mouth.
+CLIFF = [
+    (f"cliff-spring-{n}", f"objects/cliff-{n}.png")
+    for n in ("a", "b", "c", "d", "foot", "end-l", "end-r", "cave")
 ]
 
 # Ground sheets: (ground, source sheet, recolour ground in the rules or None).
@@ -246,6 +256,11 @@ def main():
         h, w = px.read_indexed(os.path.join(SRC, src)).shape
         clutter.append((key, src, (w // 2, h - 1)))
     objects("objects", "objects-spring", clutter, pal)
+    cliff = []
+    for key, src in CLIFF:
+        h, w = px.read_indexed(os.path.join(SRC, src)).shape
+        cliff.append((key, src, (w // 2, h - 1)))
+    objects("objects", "cliff-spring", cliff, pal)
     for g, src, rec in GROUNDS:
         ground(g, src, rec, rules, pal)
     shade(*SHADE)

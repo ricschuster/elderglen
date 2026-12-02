@@ -1,0 +1,23 @@
+{
+  "cell": [32, 52],
+  "names": [
+    "cliff-spring-a",
+    "cliff-spring-b",
+    "cliff-spring-c",
+    "cliff-spring-d",
+    "cliff-spring-foot",
+    "cliff-spring-end-l",
+    "cliff-spring-end-r",
+    "cliff-spring-cave"
+  ],
+  "anchors": {
+    "cliff-spring-a": [16, 51],
+    "cliff-spring-b": [16, 51],
+    "cliff-spring-c": [16, 51],
+    "cliff-spring-d": [16, 51],
+    "cliff-spring-foot": [16, 51],
+    "cliff-spring-end-l": [16, 51],
+    "cliff-spring-end-r": [16, 51],
+    "cliff-spring-cave": [16, 51]
+  }
+}
