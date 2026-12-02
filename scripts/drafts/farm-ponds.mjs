@@ -4,9 +4,11 @@
 // current shapes (so run it once). The same seed on the same map gives the same ponds.
 //
 // Each pond (a 4-connected group of water tiles, ground id 4) was a rectangle. It becomes
-// a rounded, irregular blob of about the same area round the same middle: an ellipse
-// with the rectangle's proportions whose radius wobbles with three seeded harmonics, cut
-// at the scale that lands nearest the old area. Then the shape is cleaned: every water
+// a rounded, irregular blob of about the same area round the same middle: an octagon
+// with the rectangle's proportions (half the way to a square), each facet pushed in or
+// out at random, and on a larger pond four smaller octagon lobes on its rim; only axis
+// and 45 degree facets, so the dual grid's diagonal pieces round the outline. All grown
+// together to the scale that lands nearest the old area. Then the shape is cleaned: every water
 // tile sits in a 2 by 2 block of water (so the dual grid bank reads, no one tile inlets),
 // holes are filled and only the largest group stays.
 //
@@ -188,23 +190,54 @@ function clean(water) {
   return water;
 }
 
-/** A blob round (cx, cy) with half sizes (rx, ry) times scale, wobbled by `wob`. */
-function blob(cx, cy, rx, ry, scale, wob) {
+/**
+ * True when (px, py) lies in an octagon round (cx, cy): half sizes hx and hy along the
+ * axes, the corners cut on 45 degree lines at `cut` times hx + hy, each of the eight
+ * facets pushed in or out by its own factor in `f`. Only axis and 45 degree facets, so
+ * the tile outline is straight runs and one to one stairs, which the dual grid draws as
+ * its diagonal pieces (a run of 3 or more spots): the pond reads round, not stepped.
+ */
+function inOctagon(px, py, o) {
+  const dx = px - o.cx;
+  const dy = py - o.cy;
+  const d = o.cut * (o.hx + o.hy);
+  const f = o.f;
+  return (
+    dx <= o.hx * f[0] &&
+    -dx <= o.hx * f[1] &&
+    dy <= o.hy * f[2] &&
+    -dy <= o.hy * f[3] &&
+    dx + dy <= d * f[4] &&
+    dx - dy <= d * f[5] &&
+    -dx + dy <= d * f[6] &&
+    -dx - dy <= d * f[7]
+  );
+}
+
+/** The pond's octagons (a body and its lobes) at a scale and shift, as tiles; then cleaned. */
+function blob(parts, scale, sx = 0, sy = 0) {
   const water = new Uint8Array(W * H);
+  const scaled = parts.map((o) => ({
+    ...o,
+    hx: o.hx * scale,
+    hy: o.hy * scale,
+    cx: o.cx0 + (o.cx - o.cx0) * scale + sx,
+    cy: o.cy0 + (o.cy - o.cy0) * scale + sy,
+  }));
   for (let y = 0; y < H; y++)
     for (let x = 0; x < W; x++) {
       if (!allowed(x, y)) continue;
-      const dx = (x + 0.5 - cx) / (rx * scale);
-      const dy = (y + 0.5 - cy) / (ry * scale);
-      const a = Math.atan2(dy, dx);
-      let r = 1;
-      for (const h of wob) r += h.amp * Math.cos(h.k * a + h.phase);
-      if (Math.hypot(dx, dy) <= r) water[idx(x, y)] = 1;
+      if (scaled.some((o) => inOctagon(x + 0.5, y + 0.5, o)))
+        water[idx(x, y)] = 1;
     }
   return clean(water);
 }
 
-/** True when every corner tile of the shape's bounding box is dry (not a rectangle). */
+/**
+ * True when each corner of the shape's bounding box is cut by at least a two step stair:
+ * the corner tile and the tile next to it each way are dry. A one tile notch reads as a
+ * cross, and the dual grid draws a 45 degree piece only on a run of 3 spots.
+ */
 function rounded(water) {
   const xs = [];
   const ys = [];
@@ -220,12 +253,30 @@ function rounded(water) {
     Math.max(...ys),
   ];
   return [
-    [ax, ay],
-    [bx, ay],
-    [ax, by],
-    [bx, by],
-  ].every(([x, y]) => !water[idx(x, y)]);
+    [ax, ay, 1, 1],
+    [bx, ay, -1, 1],
+    [ax, by, 1, -1],
+    [bx, by, -1, -1],
+  ].every(
+    ([x, y, ix, iy]) =>
+      !water[idx(x, y)] && !water[idx(x + ix, y)] && !water[idx(x, y + iy)],
+  );
 }
+
+/** Shifts of the pond's middle to try, in tiles, nearest first. */
+const SHIFTS = [
+  [0, 0],
+  [-0.5, 0],
+  [0.5, 0],
+  [0, 0.5],
+  [0, -0.5],
+  [-0.5, 0.5],
+  [0.5, 0.5],
+  [-1, 0.5],
+  [0, 1],
+  [-1, 1],
+  [1, 1],
+];
 
 const report = [];
 for (const pond of ponds) {
@@ -238,27 +289,73 @@ for (const pond of ponds) {
   const cx = (x0 + x1 + 1) / 2;
   const cy = (y0 + y1 + 1) / 2;
   const area = pond.length;
-  // Rounder than the rectangle: half the way from its proportions to a circle.
-  const rx = ((x1 - x0 + 1) / 2) * 0.5 + Math.sqrt(area / Math.PI) * 0.5;
-  const ry = ((y1 - y0 + 1) / 2) * 0.5 + Math.sqrt(area / Math.PI) * 0.5;
-  // A small pond wobbles less: at a few tiles across, a harmonic is a whole tile lump.
-  const calm = Math.min(1, area / 100);
-  const wob = [
-    { k: 2, amp: (0.08 + rnd() * 0.06) * calm, phase: rnd() * Math.PI * 2 },
-    { k: 3, amp: (0.07 + rnd() * 0.06) * calm, phase: rnd() * Math.PI * 2 },
-    { k: 5, amp: (0.03 + rnd() * 0.03) * calm, phase: rnd() * Math.PI * 2 },
-  ];
+  const mine = new Uint8Array(W * H);
+  for (const i of pond) mine[i] = 1;
+  const hx = (x1 - x0 + 1) / 2;
+  const hy = (y1 - y0 + 1) / 2;
+  const facets = () => Array.from({ length: 8 }, () => 0.86 + rnd() * 0.28);
+  // The body: the rectangle's proportions, half the way to a square.
+  const r = Math.sqrt(area) / 2;
+  const body = {
+    cx,
+    cy,
+    cx0: cx,
+    cy0: cy,
+    hx: (hx + r) / 2,
+    hy: (hy + r) / 2,
+    cut: 0.6 + rnd() * 0.06,
+    f: facets(),
+  };
+  // A small pond is a plain octagon, a touch wider than tall: pushed facets there make
+  // one tile nubs, which read as a cross. The seeded numbers are still drawn, so the
+  // larger ponds after it keep their shapes.
+  if (area <= 60) {
+    body.f = body.f.map(() => 1);
+    body.cut = 0.6;
+    body.hx = Math.max(body.hx, body.hy) * 1.15;
+  }
+  const parts = [body];
+  // A pond of more than about 60 tiles gets four lobes round its rim, each a small
+  // octagon half out of the body, so the outline breaks into short straight and
+  // diagonal runs of different lengths; a smaller pond is all body (a lobe there would
+  // be a tile or two).
+  if (area > 60) {
+    const turn = rnd() * Math.PI * 2;
+    for (let k = 0; k < 4; k++) {
+      const a = turn + (k * Math.PI) / 2 + (rnd() - 0.5) * 0.9;
+      const lx = cx + Math.cos(a) * body.hx * 0.78;
+      const ly = cy + Math.sin(a) * body.hy * 0.78;
+      parts.push({
+        cx: lx,
+        cy: ly,
+        cx0: cx,
+        cy0: cy,
+        hx: body.hx * (0.3 + rnd() * 0.15),
+        hy: body.hy * (0.3 + rnd() * 0.15),
+        cut: 0.55 + rnd() * 0.1,
+        f: facets(),
+      });
+    }
+  }
   let best;
   for (const till of [false, true]) {
     mayTill = till;
     best = undefined;
-    for (let s = 0.7; s <= 1.6; s += 0.01) {
-      const w = blob(cx, cy, rx, ry, s, wob);
-      const n = w.reduce((a, b) => a + b, 0);
-      if (!rounded(w)) continue;
-      if (!best || Math.abs(n - area) < Math.abs(best.n - area))
-        best = { w, n, s };
-    }
+    // The pond may slide a tile or so when its own place is too tight to round.
+    for (const [sx, sy] of SHIFTS)
+      for (let s = 0.7; s <= 1.6; s += 0.01) {
+        const w = blob(parts, s, sx, sy);
+        const n = w.reduce((a, b) => a + b, 0);
+        if (!rounded(w)) continue;
+        // Farmland must balance: no more tillable tiles taken than old water freed.
+        let give = 0;
+        for (let i = 0; i < W * H; i++)
+          if (w[i] && soil[i]) give++;
+          else if (!w[i] && mine[i]) give--;
+        if (give > 0) continue;
+        if (!best || Math.abs(n - area) < Math.abs(best.n - area))
+          best = { w, n, s, sx, sy };
+      }
     if (best && Math.abs(best.n - area) <= area * 0.08) break;
   }
   if (!best) throw new Error(`pond at ${x0},${y0}: no rounded shape fits`);
@@ -301,6 +398,7 @@ for (const pond of ponds) {
     was: `${x1 - x0 + 1} by ${y1 - y0 + 1} at ${x0},${y0}, ${area} tiles`,
     now: `${best.n} tiles in ${Math.min(...nx)}..${Math.max(...nx)}, ${Math.min(...ny)}..${Math.max(...ny)}`,
     scale: best.s.toFixed(2),
+    shift: [best.sx, best.sy],
     tillableTaken: taken,
   });
 }
