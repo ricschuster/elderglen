@@ -24,7 +24,18 @@ export interface GrassOver {
   shade: ReadonlySet<string>;
   grassPrefix: string;
   shadePrefix: string;
+  /** The ground's grass tone zones (note 119 step 10.2), laid on the fringe alike. */
+  tones?: GrassToner;
 }
+
+/** Recolours a rectangle (map pixels) of a map sized canvas by the grass tone zones. */
+export type GrassToner = (
+  ctx: CanvasRenderingContext2D,
+  left: number,
+  top: number,
+  w: number,
+  h: number,
+) => void;
 
 /**
  * Tilled soil, dry and wet, as a live dual grid layer (note 116, note 119 step 6 part B):
@@ -122,6 +133,7 @@ export class SoilLayer {
       sc.globalCompositeOperation = "source-over";
       ctx.drawImage(sc.canvas, left, top);
       this.draw(ctx, g, this.grass.grassPrefix, left, top);
+      this.grass.tones?.(ctx, left, top, ts, ts);
     }
   }
 

@@ -7,13 +7,16 @@
  * texture keys, in cell order, filled left to right along the rows. An
  * optional `"anchors": { key: [x, y] }` gives a picture's foot point (a
  * trunk base, a wall's foot centre) in its cell's pixels, for art whose foot
- * is not the cell's bottom centre or that the game places by it.
+ * is not the cell's bottom centre or that the game places by it. An optional
+ * `"sizes": { key: [w, h] }` gives a picture smaller than its cell, at the cell's
+ * top left: its texture is cut to that size (small decor stamps of mixed sizes).
  */
 
 export interface NameFile {
   cell: [number, number];
   names: string[];
   anchors?: Record<string, [number, number]>;
+  sizes?: Record<string, [number, number]>;
 }
 
 const isPoint = (p: unknown): boolean =>
@@ -43,7 +46,12 @@ export function isNameFile(value: unknown): value is NameFile {
       (typeof v.anchors === "object" &&
         v.anchors !== null &&
         !Array.isArray(v.anchors) &&
-        Object.values(v.anchors).every(isPoint)))
+        Object.values(v.anchors).every(isPoint))) &&
+    (v.sizes === undefined ||
+      (typeof v.sizes === "object" &&
+        v.sizes !== null &&
+        !Array.isArray(v.sizes) &&
+        Object.values(v.sizes).every(isPoint)))
   );
 }
 
@@ -71,6 +79,11 @@ export function checkSheet(
     if (!seen.has(key)) problems.push(`${name}: anchor for unnamed key ${key}`);
     else if (x < 0 || y < 0 || x >= cw || y >= ch)
       problems.push(`${name}: anchor of ${key} lies outside its cell`);
+  }
+  for (const [key, [w, h]] of Object.entries(file.sizes ?? {})) {
+    if (!seen.has(key)) problems.push(`${name}: size for unnamed key ${key}`);
+    else if (w < 1 || h < 1 || w > cw || h > ch)
+      problems.push(`${name}: size of ${key} does not fit its cell`);
   }
   const { width, height } = size;
   if (width % cw !== 0 || height % ch !== 0) {

@@ -1,0 +1,19 @@
+{
+  "cell": [8, 7],
+  "names": [
+    "ground-decor-spring-flowers-white-a",
+    "ground-decor-spring-flowers-white-b",
+    "ground-decor-spring-flowers-yellow-a",
+    "ground-decor-spring-flowers-yellow-b",
+    "ground-decor-spring-flowers-mixed",
+    "ground-decor-spring-flowers-pink"
+  ],
+  "sizes": {
+    "ground-decor-spring-flowers-white-a": [8, 6],
+    "ground-decor-spring-flowers-white-b": [7, 6],
+    "ground-decor-spring-flowers-yellow-a": [7, 6],
+    "ground-decor-spring-flowers-yellow-b": [6, 6],
+    "ground-decor-spring-flowers-mixed": [8, 7],
+    "ground-decor-spring-flowers-pink": [5, 4]
+  }
+}

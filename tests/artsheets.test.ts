@@ -78,6 +78,19 @@ describe("checkSheet", () => {
       ),
     ).toEqual(["s: anchor of a lies outside its cell"]);
   });
+
+  it("checks sizes: shape, a named key, no bigger than the cell", () => {
+    const f = { cell: [8, 7], names: ["a"], sizes: { a: [5, 4] } };
+    const size = { width: 8, height: 7 };
+    expect(checkSheet("s", f, size)).toEqual([]);
+    expect(isNameFile({ ...f, sizes: { a: [5] } })).toBe(false);
+    expect(checkSheet("s", { ...f, sizes: { b: [5, 4] } }, size)).toEqual([
+      "s: size for unnamed key b",
+    ]);
+    expect(checkSheet("s", { ...f, sizes: { a: [9, 4] } }, size)).toEqual([
+      "s: size of a does not fit its cell",
+    ]);
+  });
 });
 
 describe("sheets helpers", () => {

@@ -1,6 +1,13 @@
 import { placeGround, type PlacedPiece } from "../core/dualgrid";
 import { isFarmMap } from "../core/farmtypes";
 import { pickWoodTrees, WOOD_KIND_WEIGHTS } from "../core/edgewoods";
+import {
+  GRASS_DECOR_STAMPS,
+  grassDecor,
+  grassZones,
+  ZONE_NONE,
+  ZONE_SHADE,
+} from "../core/grasstones";
 import { grownArtKey } from "../core/treeart";
 import { artAnchor } from "./art-sheets";
 import { DEPTH, sortDepth } from "./depth";
@@ -12,7 +19,12 @@ import {
   type MapArtPass,
 } from "./mapart";
 import { TILES_KEY } from "./placeholder-textures";
-import { setSoilLayer, SOIL_SHEETS, SoilLayer } from "./soil-layer";
+import {
+  setSoilLayer,
+  SOIL_SHEETS,
+  SoilLayer,
+  type GrassToner,
+} from "./soil-layer";
 
 /**
  * The land under the sky: grass, flowers, paths, water, bare earth and the trees drawn
@@ -129,6 +141,7 @@ function paintGround(env: MapArtEnv): boolean {
 
   stampPlaceholder(env, TILES_KEY, [TILE.water]);
   draw(env.ctx, grass, GROUND_SHEETS.grass);
+  const tones = paintGrassTones(env, isGrass);
 
   // Tilled soil, dry and wet, is drawn live over this ground (part B), when its sheets
   // are there; `drawSoil` then syncs it instead of placing per tile soil pictures.
@@ -145,11 +158,107 @@ function paintGround(env: MapArtEnv): boolean {
       shade: pieces.shade,
       grassPrefix: GROUND_SHEETS.grass,
       shadePrefix: GROUND_SHEETS.shade,
+      tones,
     });
     env.add(layer.image);
     setSoilLayer(env.scene, layer);
   }
   return true;
+}
+
+/** The zone ramp's steps (base, one step down, one step up), one pixel row each. */
+const ZONE_KEYS = [
+  "ground-zones-spring-base",
+  "ground-zones-spring-shade",
+  "ground-zones-spring-sunlit",
+] as const;
+
+/** The grass decor stamps' keys, in the rules' order. */
+const DECOR_KEYS = GRASS_DECOR_STAMPS.map(
+  (f) => "ground-decor-spring-" + f.replace(/\.png$/, ""),
+);
+
+/** A texture's pixels, read through a scratch canvas. */
+function texturePixels(env: MapArtEnv, key: string): ImageData {
+  const source = env.scene.textures.get(key).getSourceImage() as
+    HTMLCanvasElement | HTMLImageElement;
+  const c = document.createElement("canvas");
+  c.width = source.width;
+  c.height = source.height;
+  const cx = c.getContext("2d")!;
+  cx.drawImage(source, 0, 0);
+  return cx.getImageData(0, 0, c.width, c.height);
+}
+
+/**
+ * Grass tone zones and wildflowers (note 116, note 119 step 10.2), baked into the ground
+ * once, after the grass: every pixel `grassZones` marks shade or sunlit that is a colour
+ * of the zone ramp moves one step down or up it (the exported `ground-zones-spring`
+ * rows, so other colours, the lip, path and water, stay), then the wildflower clumps from
+ * `grassDecor` are drawn over it, final tones. The same pixels as `px dualgrid` for the
+ * same map id. Skipped piece by piece when the sheets lack it. Returns the zone
+ * recolour, so the live soil layer tones the grass fringe it lays over its beds alike.
+ */
+function paintGrassTones(
+  env: MapArtEnv,
+  isGrass: (x: number, y: number) => boolean,
+): GrassToner | undefined {
+  const { ctx, width, height, ts } = env;
+  const textures = env.scene.textures;
+  let toner: GrassToner | undefined;
+  if (ZONE_KEYS.every((k) => textures.exists(k))) {
+    const [base, shade, sunlit] = ZONE_KEYS.map((k) => texturePixels(env, k));
+    const lut = new Map<number, [number, number]>();
+    for (let i = 0; i < base!.width; i++) {
+      const rgb = (d: ImageData) =>
+        (d.data[i * 4]! << 16) | (d.data[i * 4 + 1]! << 8) | d.data[i * 4 + 2]!;
+      lut.set(rgb(base!), [rgb(shade!), rgb(sunlit!)]);
+    }
+    const zones = grassZones(width, height, isGrass, env.mapId);
+    const mapW = width * ts;
+    const mapH = height * ts;
+    // Recolour a rectangle of a map sized canvas by the zones under it.
+    toner = (c, left, top, w, h) => {
+      const x0 = Math.max(0, left);
+      const y0 = Math.max(0, top);
+      const x1 = Math.min(mapW, left + w);
+      const y1 = Math.min(mapH, top + h);
+      if (x1 <= x0 || y1 <= y0) return;
+      const img = c.getImageData(x0, y0, x1 - x0, y1 - y0);
+      const d = img.data;
+      for (let y = y0; y < y1; y++)
+        for (let x = x0; x < x1; x++) {
+          const z = zones[y * mapW + x]!;
+          const i = ((y - y0) * (x1 - x0) + (x - x0)) * 4;
+          if (z === ZONE_NONE || d[i + 3] !== 255) continue;
+          const to = lut.get((d[i]! << 16) | (d[i + 1]! << 8) | d[i + 2]!);
+          if (!to) continue;
+          const col = to[z === ZONE_SHADE ? 0 : 1];
+          d[i] = col >> 16;
+          d[i + 1] = (col >> 8) & 255;
+          d[i + 2] = col & 255;
+        }
+      c.putImageData(img, x0, y0);
+    };
+    toner(ctx, 0, 0, mapW, mapH);
+  }
+  if (!DECOR_KEYS.every((k) => textures.exists(k))) return toner;
+  const stamps = DECOR_KEYS.map(
+    (k) => textures.get(k).getSourceImage() as HTMLCanvasElement,
+  );
+  for (const p of grassDecor(width, height, isGrass, env.mapId, stamps)) {
+    const st = stamps[p.stamp]!;
+    if (!p.flip) {
+      ctx.drawImage(st, p.x, p.y);
+      continue;
+    }
+    ctx.save();
+    ctx.translate(p.x + st.width, p.y);
+    ctx.scale(-1, 1);
+    ctx.drawImage(st, 0, 0);
+    ctx.restore();
+  }
+  return toner;
 }
 
 /** The game object data key a wood tree carries: its trunk base row, for the canopy fade. */

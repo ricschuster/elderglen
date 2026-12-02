@@ -2,11 +2,14 @@
 // 1280 by 800 window at zoom 2, with tilled beds hoed by a dev hook on grass and across
 // an earth edge, and the same farm with the glimpse art off. Needs `npm run dev`.
 // Output: playtest-out/shots/look-grass-*.png (full size; tile them, do not read them).
+// Step 10.2 (grass tones and wildflowers) adds a meadow of flowers tiles; LOOK_TAG
+// renames the shots (LOOK_TAG=look-tones gives look-tones-*.png).
 //   node scripts/playtest/look-grass.mjs
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
 
 const OFF_KEY = "elderglen-debug-glimpse-art-off";
 const off = process.env.GLIMPSE_OFF === "1";
+const TAG = process.env.LOOK_TAG ?? "look-grass";
 const { b, p, errs } = await launch({
   fresh: true,
   context: { viewport: { width: 1280, height: 800 } },
@@ -75,6 +78,7 @@ const SPOTS = off
       ["6-stone-field", 63, 50],
       ["7-north", 36, 10],
       ["8-south-pond", 20, 52],
+      ["9-meadow", 64, 8],
     ];
 for (const [tag, x, y] of SPOTS) {
   await farm(
@@ -85,7 +89,7 @@ for (const [tag, x, y] of SPOTS) {
     { x, y },
   );
   await sleepMs(500);
-  await p.screenshot({ path: `${OUT}/shots/look-grass-${tag}.png` });
+  await p.screenshot({ path: `${OUT}/shots/${TAG}-${tag}.png` });
   log(`${tag}: shot`);
 }
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
