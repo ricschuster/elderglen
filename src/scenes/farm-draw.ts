@@ -40,7 +40,13 @@ import { logCleared } from "../core/logs";
 import { dateOf } from "../core/calendar";
 import { MATURE_STAGE, type Tree } from "../core/trees";
 import { grownTreeKey } from "../core/treeart";
-import { clutterOffset, stoneLookKey, weedLookKey } from "../core/clutterlook";
+import {
+  clutterOffset,
+  logLookKey,
+  stoneLookKey,
+  stumpLookKey,
+  weedLookKey,
+} from "../core/clutterlook";
 import { tileKey } from "../core/tilekey";
 import {
   footShadowKey,
@@ -216,6 +222,23 @@ function clutterLooks(farm: FarmScene): string | undefined {
     : undefined;
 }
 
+/**
+ * The season whose stump and log pictures draw (note 119 step 10.7): on a farm map in
+ * spring, when a sheet gave all three. Otherwise undefined and the placeholders draw.
+ */
+function woodLooks(farm: FarmScene): string | undefined {
+  if (!isFarmMap(farm.mapId)) return undefined;
+  const season = dateOf(farm.state.day.clock.day).season;
+  if (season !== "spring") return undefined;
+  return [
+    stumpLookKey(false, season),
+    stumpLookKey(true, season),
+    logLookKey(season),
+  ].every((k) => farm.textures.exists(k))
+    ? season
+    : undefined;
+}
+
 /** Move a clutter picture by its tile's stable look offset (look only). */
 function nudge(image: Phaser.GameObjects.Image, x: number, y: number): void {
   const { dx, dy } = clutterOffset(x, y);
@@ -384,6 +407,7 @@ export function drawWorld(
     farm.sprites.push(image);
     return image;
   };
+  const wood = woodLooks(farm);
   for (const t of farm.state.trees.each()) {
     const big = bigTreeKey(farm, t);
     if (big) {
@@ -392,6 +416,16 @@ export function drawWorld(
       farm.canopies.add(image, artAnchor(big)?.[1] ?? image.height - 1, ts, {
         shadow: shadow(base.x, base.y, "tree"),
       });
+    } else if (wood && t.stump && t.regrow === undefined) {
+      const key = stumpLookKey(!!t.large, wood);
+      if (t.large) {
+        // One picture over the 2 by 2 block, sorted by its bottom row.
+        put(t.x, t.y + 1, key).x += ts / 2;
+        if (shadows) shadow((t.x + 1) * ts, (t.y + 2) * ts - 3, "tree");
+      } else {
+        put(t.x, t.y, key);
+        if (shadows) shadow((t.x + 0.5) * ts, (t.y + 1) * ts - 1, "stump");
+      }
     } else {
       put(t.x, t.y, treeKey(t.stage, t.stump, t.large, t.regrow !== undefined));
       if (shadows && (t.stump || t.large))
@@ -408,10 +442,26 @@ export function drawWorld(
     if (tapReady(farm.state, t)) put(t.x, t.y, MACHINE_READY_KEY).y -= lift;
   }
   // A farm's massive logs have no art layer (the Forest's log is a tile layer that
-  // its flag hides), so each tile draws a placeholder until it is chopped.
-  if (isFarmMap(farm.mapId))
-    for (const l of farm.map.logs)
-      if (!logCleared(farm.state, l)) put(l.x, l.y, LOG_KEY);
+  // its flag hides). With the glimpse art each log draws one picture over its 2 by 2
+  // block (its tiles share a flag); else each tile draws a placeholder. Until chopped.
+  if (isFarmMap(farm.mapId)) {
+    const blocks = new Map<string, { x: number; y: number }>();
+    for (const l of farm.map.logs) {
+      if (logCleared(farm.state, l)) continue;
+      if (!wood) {
+        put(l.x, l.y, LOG_KEY);
+        continue;
+      }
+      const b = blocks.get(l.flag);
+      if (!b || l.y < b.y || (l.y === b.y && l.x < b.x))
+        blocks.set(l.flag, { x: l.x, y: l.y });
+    }
+    if (wood)
+      for (const b of blocks.values()) {
+        put(b.x, b.y + 1, logLookKey(wood)).x += ts / 2;
+        if (shadows) shadow((b.x + 1) * ts, (b.y + 2) * ts - 3, "tree");
+      }
+  }
   for (const p of farm.state.ground.each()) {
     const key = iconKey(p.id);
     if (key) put(p.x, p.y, key);

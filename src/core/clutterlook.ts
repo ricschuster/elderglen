@@ -56,3 +56,16 @@ export function clutterOffset(
     dy: -(variantHash(x, y, SALT_Y) % (OFFSET_UP + 1)),
   };
 }
+
+/**
+ * The sheet key of a stump's picture (note 119 step 10.7): the stump a felled tree
+ * leaves on its tile, or a large stump over its 2 by 2 block.
+ */
+export function stumpLookKey(large: boolean, season: string): string {
+  return large ? `stump-large-${season}` : `stump-felled-${season}`;
+}
+
+/** The sheet key of a farm's hollow log, one picture over its 2 by 2 block. */
+export function logLookKey(season: string): string {
+  return `log-hollow-${season}`;
+}
