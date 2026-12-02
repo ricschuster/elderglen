@@ -401,3 +401,36 @@ One sub-agent per item, in this order:
   after (the "before" copies the old fade with a dev hook), behind two overlapping grove
   trees and behind one tree, from `scripts/playtest/look-fade.mjs`. Faded trees over earth
   or path still read beige rather than green, as anything see-through over brown does.
+- **Step 10.2, grass tones and wildflowers (2026-12-02).** On the farm in spring with the
+  glimpse art on, the ground painter now draws the grass tone zones and the wildflower
+  decor as `px dualgrid` does, baked once into the ground canvas when the map is painted
+  (`paintGrassTones` in `src/scenes/art-terrain.ts`), never per frame. The picking is
+  `src/core/grasstones.ts`, a port of px's `zone_noise`, `zone_masks`, `mix_mask`,
+  `_depth` and `decor_paint`, reading the rules' `zones` and `decor` blocks; seeded by the
+  map id, so a map paints the same on every run. `tests/grasstones.test.ts` checks the
+  noise, the shade and sunlit pixel counts and the clump list against px's numbers on a
+  small map. Zones: per pixel value noise, shade under the 14th percentile of the grass
+  pixels (half kept by the clumped mix pattern), sunlit over the 75th, a 4 by 4 dither at
+  each cut; a zone pixel moves one step down or up the meadow ramp. RGBA cannot step a
+  ramp, so `npm run art:export` writes `ground-zones-spring` (the meadow ramp as three
+  one pixel rows: base, one step down, one step up) and the painter swaps a base colour
+  for the same pixel of the other row; other colours (the lip, path, water) stay. The live
+  soil layer tones the grass fringe it lays over a bed by the same zones, so a bed in a
+  sunlit patch has no dark ring. Wildflowers: the export writes `ground-decor-spring` (the
+  six `flowers-*` stamps; a new optional `sizes` field in the name file cuts each to its
+  own size), placed per 28 px square by px's hash, chance, weights, flip and offset, at
+  least 5 px inside the grass. As in px, they go on all grass ground, not only the map's
+  flowers tiles (px reads flowers cells as plain grass), about one clump per 5 tiles of
+  open grass. Review: `art-source/build/review/look-tones-sheet.png` (git-ignored): open
+  grass before (step 9) and after, the west with flowers, beds over a grass to earth
+  edge, the north, and a 2x crop (shade, sunlit, flowers, a bed's fringe), from
+  `LOOK_TAG=look-tones node scripts/playtest/look-grass.mjs` (a meadow spot added).
+  Gates and the smoke playtest pass (0 console errors). Weak spots:
+  - The flowers tiles get nothing of their own: the scatter covers all grass alike, so
+    the map's flowers cells no longer mark anything. A meadow rule (denser clumps on and
+    around flowers cells) would be a px and rules change first.
+  - The sunlit zones are a quarter of the grass at a full step; at zoom 1 the larger
+    ones read as pale lawns between darker grass. Owner look.
+  - Flowers sit under clutter and trees alike, and a bed hoed over a clump hides it (the
+    soil layer covers it); clearing the bed shows it again.
+  - The edge woods floor and the faded tree picture take no zones.
