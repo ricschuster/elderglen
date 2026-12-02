@@ -13,6 +13,9 @@ Sheets (keys carry the season, so no key is in two sheets):
   art/trees/trees-spring.png      tree-<kind>-grown-spring, 48 by 80 cells, each picture
                                   bottom centre, the trunk base anchor at (24, 79)
   art/buildings/buildings-spring  building-cottage-spring, one 118 by 70 cell
+  art/objects/objects-spring      rock-stone-spring-<a..d>, rock-boulder-spring-<a, b>
+                                  and weed-spring-<a..d> (step 10.6), 22 by 17 cells,
+                                  each picture bottom centre, anchored there
   art/ground/ground-<g>-spring    ground-<g>-spring-<piece>, 16 by 16 cells, in the
                                   source sheet's order (dual grid pieces 1 to 15 first)
 
@@ -64,6 +67,20 @@ TREES = [
     ("tree-yew-grown-spring", "objects/yew.png", (24, 63)),
 ]
 BUILDINGS = [("building-cottage-spring", "objects/cottage.png", (59, 69))]
+# Field clutter (note 119 step 10.6): small stones, boulders (look only, a stone rock all
+# the same) and weeds, each anchored at its bottom centre; the painter picks one per tile.
+CLUTTER = [
+    ("rock-stone-spring-a", "objects/stone-a.png"),
+    ("rock-stone-spring-b", "objects/stone-b.png"),
+    ("rock-stone-spring-c", "objects/stone-c.png"),
+    ("rock-stone-spring-d", "objects/stone-d.png"),
+    ("rock-boulder-spring-a", "objects/rock.png"),
+    ("rock-boulder-spring-b", "objects/boulder.png"),
+    ("weed-spring-a", "objects/weed-a.png"),
+    ("weed-spring-b", "objects/weed-b.png"),
+    ("weed-spring-c", "objects/weed-c.png"),
+    ("weed-spring-d", "objects/weed-d.png"),
+]
 
 # Ground sheets: (ground, source sheet, recolour ground in the rules or None).
 GROUNDS = [
@@ -207,6 +224,11 @@ def main():
     rules = px.load_rules()
     objects("trees", "trees-spring", TREES, pal)
     objects("buildings", "buildings-spring", BUILDINGS, pal)
+    clutter = []
+    for key, src in CLUTTER:
+        h, w = px.read_indexed(os.path.join(SRC, src)).shape
+        clutter.append((key, src, (w // 2, h - 1)))
+    objects("objects", "objects-spring", clutter, pal)
     for g, src, rec in GROUNDS:
         ground(g, src, rec, rules, pal)
     shade(*SHADE)
