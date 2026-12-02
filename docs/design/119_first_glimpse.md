@@ -515,3 +515,43 @@ One sub-agent per item, in this order:
     the pond reads dotted.
   - The pond water is darker and greener than the bright placeholder, and the bank is a
     thin line of lumps; owner look.
+- **Step 10.5, pine stand (2026-12-02).** `scripts/drafts/pine-stand.mjs` (one-off, seed
+  11911, run once) re-spaced the west pine stand of `farm.json`. The stand is the two
+  ellipses the step 5 zones were bent from (no noise, a little larger), west of x 27, 549
+  usable tiles; in it every pine (grown and young) and every `stump` marker was removed,
+  and every other marker kept (rocks, twigs and weeds a new log or stump covered moved to
+  a free stand tile, 27 of them, so their counts are kept). Grown pines go back by dart
+  throwing with a spacing judged for our 3 tile crowns: no other grown tree in the same
+  or the next row (dy 0 or 1) within 2 tiles across, none two rows away within 1 across,
+  so trunks stagger about 2 to 3 tiles apart, every trunk shows below the crown in front
+  of it and ground shows between crowns; the 8 direction rule holds. Then 6 massive logs
+  and 14 large stumps, each on a free 2 by 2 block of usable stand tiles (off paths,
+  exits, services, the yard and the pond banks, as step 5) with a free ring of 1 tile
+  from the other blocks, and 26 young pines (stages 3 and 4). A log is four `log` markers
+  sharing one world flag (`farm-log-1` to `farm-log-6`), as the Forest's log is two: it
+  blocks its whole block, and one chop with a steel axe clears it and gives 8 Hardwood
+  once. A large stump is one `stump` marker on its block's top left tile (a `stump`
+  marker on a farm map is a large stump, copper axe, 2 Hardwood; the same was true of
+  the 60 from step 5), its other three tiles kept clear for the 2 by 2 art of item 7; the
+  rules still block only its own tile. `drawWorld` draws a placeholder piece of bark on
+  each standing log tile of a farm map (`LOG_KEY` in `src/scenes/art.ts`; the Forest's
+  log is a tile layer and draws itself); item 7 draws both.
+  Counts, whole farm, before to after: grown trees 160 to 141 (pine 91 to 72, oak 35,
+  birch 34), young 70 to 77 (stage 4: 35 to 46), large stumps 60 to 42, logs 0 to 6 (24
+  tiles); rocks 350, weeds 300 and twigs 450 unchanged. In the stand: grown 70 to 51,
+  young 19 to 26, large stumps 32 to 14, logs 0 to 6. Wood at foraging level 0 (a grown
+  tree 12 and its stump 6.5 on average, a stage 4 young tree 4): 3,100 to 2,793 (10
+  percent less); Hardwood (large stump 2, log 8): 120 to 132; the two together 3,220 to
+  2,925 (9 percent less). `tests/farmtypes.test.ts` counts 42 large stumps and checks the
+  logs are 2 by 2 with one flag each. The sim and playtest bots needed no change: the sim
+  bot's walker reads logs as blocked (`tileBlocked`), skips a large stump it cannot chop
+  and never chops a log; the playtest bots' plot rows are far from the stand. A short
+  sim (expert, 5 runs to day 28) ran clean; its money is noisy run to run in either
+  direction (median 10,173 before, 1,714 after, single runs 1,239 to 18,398). Review:
+  `art-source/build/review/look-pines-sheet.png` (git-ignored): three views of the stand
+  before and after, from `LOOK_PINES=1 LOOK_TAG=look-pines-after node
+  scripts/playtest/look-grass.mjs`. Weak spots:
+  - The log and large stump placeholders are 1 tile pictures (a log is four bark
+    pieces, a stump one tile with three bare tiles beside it) until item 7.
+  - A few old pines just outside the stand's ellipses keep the step 5 spacing.
+  - Wood is 10 percent down; the stand gives more Hardwood, but only with better axes.
