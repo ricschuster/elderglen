@@ -752,3 +752,49 @@ start).
   - The stills show no motion: no rustle, sway or water shimmer (step 11.7).
   - Name tags and the hint panel cover parts of the view at zoom 2 (UI, not art). Not
     planned.
+- **Step 11.1, greenhouse (2026-12-02).** Two new pictures, structure pass, seeded once by
+  `art-source/objects/legacy/greenhouse-seed.py` (the PNGs are the source from then on),
+  each 96 by 76: the 6 by 4 tile footprint (96 by 64) and 12 rows of roof above it,
+  anchored at the bottom centre, the door in the third tile of the bottom row as before.
+  `greenhouse-ruin` is the day 1 ruin: drystone footings all round (the front wall broken,
+  a breach with rubble spilled in front, the back wall's face and the side walls' tops), a
+  broken honey oak frame (posts snapped at different heights, the ridge beam broken and
+  hanging, a slipped rafter, a broken eave plate), ivy up the west corner, along the eave
+  and over the east wall and the back wall, a few shards in the empty panes and weeds on
+  the floor; the floor is left clear, so the farm's own ground shows inside.
+  `greenhouse` is the house repaired in place: the same drystone wall whole under an oak
+  sill, a glazed front with a transom rail and crops seen through the lower panes, the
+  glazed door with a wooden lower panel, a pitched glass roof with glazing bars, a ridge
+  board with two finials and the back slope behind it. The wall is the drystone wall's
+  stone with its lichen, the frame the cottage's honey oak (`siding`), the panes `glass`.
+  `npm run art:export` writes them to a sheet of their own,
+  `art/buildings/greenhouse-spring` (`building-greenhouse-ruin-spring`,
+  `building-greenhouse-spring`, 96 by 76 cells), so the cottage's cell and anchor do not
+  change. Drawing (`src/scenes/farm-draw.ts`, key from `greenhouseLookKey` in
+  `src/core/greenhouse.ts`): on a farm map in spring, when the sheet gave the key,
+  `drawGround` draws the ruin before the Larder is done and the repaired house after
+  (`greenhouseRepaired`) as one picture over the footprint wherever the greenhouse stands
+  (it can be moved), sorted by its bottom row like a large stump, so the player on the door
+  tile draws in front. It fades on its own like the cottage (alpha 0.4) while the feet are
+  behind it: the fade area ends at the top of the door's tile row (`GREENHOUSE_FADE_ROW`,
+  picture row 60), so only feet north of the house fade it. `drawGreenhouse` then skips
+  the placeholder. Other seasons, "Glimpse art off", the moving preview at the carpenter
+  and the greenhouse's inside keep what they had. Collision is unchanged: the picture's
+  base is the footprint, so its 23 blocked tiles and the open door tile stay as they are;
+  no rule changed and no test was added. Review:
+  `art-source/build/review/look-greenhouse-sheet.png` (git-ignored): the ruin and the
+  repaired house with the player south of the door and just north of the roof (faded),
+  and 2x crops of the ruin, the repaired house and the faded ruin, from
+  `LOOK_GREENHOUSE=1 LOOK_TAG=look-greenhouse node scripts/playtest/look-grass.mjs` (the
+  repair as `greenhouse-smoke.mjs` does it; 0 console errors). Weak spots:
+  - The repaired roof's front slope is drawn as a tall flat face of glass, so at zoom 1
+    the house reads a little like a glazed wall twice its height rather than a low
+    pitched roof; no gable end shows.
+  - The ruin's frame is thin dark lines over field earth; at zoom 1 it reads as a pen of
+    posts more than as a glasshouse, and the ivy is sparse.
+  - The fade starts as soon as the feet touch the 12 rows above the footprint, so a player
+    standing just north of the house fades it though only the feet are covered (as the
+    cottage).
+  - The house stands on the rectangular earth patch the map has under the old site; its
+    stepped edge shows round the walls.
+  - The name tag covers the door at zoom 2 (UI, not art).
