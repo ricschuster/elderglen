@@ -13,6 +13,10 @@ Sheets (keys carry the season, so no key is in two sheets):
   art/trees/trees-spring.png      tree-<kind>-grown-spring, 48 by 80 cells, each picture
                                   bottom centre, the trunk base anchor at (24, 79)
   art/buildings/buildings-spring  building-cottage-spring, one 118 by 70 cell
+  art/buildings/greenhouse-spring building-greenhouse-ruin-spring and
+                                  building-greenhouse-spring (note 119 step 11.1), 96 by
+                                  76 cells, anchored at the bottom centre; a sheet of
+                                  their own so the cottage's cell and anchor stay as they are
   art/objects/objects-spring      rock-stone-spring-<a..d>, rock-boulder-spring-<a, b>
                                   and weed-spring-<a..d> (step 10.6), stump-felled-spring,
                                   stump-large-spring and log-hollow-spring (step 10.7),
@@ -69,6 +73,11 @@ TREES = [
     ("tree-yew-grown-spring", "objects/yew.png", (24, 63)),
 ]
 BUILDINGS = [("building-cottage-spring", "objects/cottage.png", (59, 69))]
+# The greenhouse (step 11.1): the day 1 ruin and the house the Larder reward repairs.
+GREENHOUSE = [
+    ("building-greenhouse-ruin-spring", "objects/greenhouse-ruin.png", (48, 75)),
+    ("building-greenhouse-spring", "objects/greenhouse.png", (48, 75)),
+]
 # Field clutter (note 119 step 10.6): small stones, boulders (look only, a stone rock all
 # the same) and weeds, each anchored at its bottom centre; the painter picks one per tile.
 CLUTTER = [
@@ -231,6 +240,7 @@ def main():
     rules = px.load_rules()
     objects("trees", "trees-spring", TREES, pal)
     objects("buildings", "buildings-spring", BUILDINGS, pal)
+    objects("buildings", "greenhouse-spring", GREENHOUSE, pal)
     clutter = []
     for key, src in CLUTTER:
         h, w = px.read_indexed(os.path.join(SRC, src)).shape
