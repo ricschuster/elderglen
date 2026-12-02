@@ -4,9 +4,13 @@
 // Output: playtest-out/shots/look-grass-*.png (full size; tile them, do not read them).
 // Step 10.2 (grass tones and wildflowers) adds a meadow of flowers tiles; LOOK_TAG
 // renames the shots (LOOK_TAG=look-tones gives look-tones-*.png).
+// Step 10.3 (dry soil and earth colour): LOOK_SOIL=1 also clears and hoes a bed on the
+// stone field's earth patch, its west half dry and its east half watered, and shoots only
+// the soil spots (LOOK_TAG=look-soil-after LOOK_SOIL=1 gives look-soil-after-*.png).
 //   node scripts/playtest/look-grass.mjs
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
 
+const soil = process.env.LOOK_SOIL === "1";
 const OFF_KEY = "elderglen-debug-glimpse-art-off";
 const off = process.env.GLIMPSE_OFF === "1";
 const TAG = process.env.LOOK_TAG ?? "look-grass";
@@ -52,6 +56,13 @@ for (let y = 25; y <= 29; y++)
       beds.push({ x, y });
 for (let y = 20; y <= 24; y++)
   for (let x = 43; x <= 50; x++) beds.push({ x, y });
+// The earth bed (LOOK_SOIL): dry at x 59 to 62, watered at x 63 to 66, the clutter
+// cleared two tiles round it so field earth shows on every side.
+const earthBeds = [];
+if (soil)
+  for (let y = 46; y <= 53; y++)
+    for (let x = 57; x <= 68; x++)
+      earthBeds.push({ x, y, bed: y >= 48 && y <= 51 && x >= 59 && x <= 66 });
 await farm(
   (g, f, s, a) => {
     s.day.clock.minutes = 600;
@@ -62,24 +73,37 @@ await farm(
       if (pl && t.x >= 45 && t.x <= 48)
         s.farm.plant(t.x, t.y, "parsnip", "spring");
     }
+    for (const t of a.earthBeds) {
+      if (s.trees?.at(t.x, t.y)?.stump) s.trees.remove(t.x, t.y);
+      for (const k of ["rocks", "weeds", "twigs"]) s[k]?.remove?.(t.x, t.y);
+      if (!t.bed) continue;
+      s.farm.till(t.x, t.y);
+      const pl = s.farm.plotAt(t.x, t.y);
+      if (pl && t.x >= 63) pl.wateredToday = true;
+    }
   },
-  { beds },
+  { beds, earthBeds },
 );
 await farm((g, f) => f.scene.restart({ map: "farm" }));
 await sleepMs(1500);
 const SPOTS = off
   ? [["off-yard", 62, 16]]
-  : [
-      ["1-yard", 62, 16],
-      ["2-beds-grass", 68, 27],
-      ["3-beds-edge", 46, 22],
-      ["4-mid", 38, 32],
-      ["5-west", 10, 40],
-      ["6-stone-field", 63, 50],
-      ["7-north", 36, 10],
-      ["8-south-pond", 20, 52],
-      ["9-meadow", 64, 8],
-    ];
+  : soil
+    ? [
+        ["earth", 62, 47],
+        ["grass", 68, 24],
+      ]
+    : [
+        ["1-yard", 62, 16],
+        ["2-beds-grass", 68, 27],
+        ["3-beds-edge", 46, 22],
+        ["4-mid", 38, 32],
+        ["5-west", 10, 40],
+        ["6-stone-field", 63, 50],
+        ["7-north", 36, 10],
+        ["8-south-pond", 20, 52],
+        ["9-meadow", 64, 8],
+      ];
 for (const [tag, x, y] of SPOTS) {
   await farm(
     (g, f, s, a) => {
