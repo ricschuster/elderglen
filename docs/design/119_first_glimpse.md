@@ -848,3 +848,56 @@ start).
     arch at zoom 2 (UI, not art).
   - At the side corners the face runs off the map's edge and the side woods' first trees
     stand in front of its foot; there is no turn of the cliff down the side.
+- **Step 11.3, walls, hedgerows and fences (2026-12-02).** The drawn sources in
+  `art-source/objects/` (drystone wall and its ends, fence post and rail, hedgerow and its
+  ends) and two new pictures, `drystone-wall-side` and `-side-v2` (16 by 16, the wall
+  running north and south seen from above: coping slabs at x 4 to 11 in a dark outline,
+  periodic on 16 px), seeded once by `boundary-seed.py --side` (the PNGs are the source
+  from then on). `npm run art:export` writes all thirteen to a sheet of their own,
+  `art/objects/boundary-spring` (`boundary-spring-<wall-a, wall-b, wall-end-l, wall-end-r,
+  wall-side-a, wall-side-b, post-a, post-b, rail, hedge-a, hedge-b, hedge-end-l,
+  hedge-end-r>`, 16 by 32 cells, bottom centre); the other sheets are unchanged. Placing
+  (`farmBoundaries` in `src/core/boundaries.ts`, pure) and drawing
+  (`src/scenes/art-boundaries.ts`, called at the end of the structures pass) on the
+  standard farm in spring when the sheet loaded:
+  - **Yard wall:** from the house's footprint, two columns west of it (x 56) and three
+    east (x 69), from the cliff's foot (row 4) to the row under the door (row 12). The
+    south row has end pieces at both corners and either side of a three tile gate over
+    the door's path (x 61 to 63); the side runs come down behind the corner ends. Depth
+    sorted by row, so a player north of the south wall is behind it. **None of these
+    tiles block today, so the wall has no collision:** it stands on walkable grass, and
+    the player can walk through it anywhere (the brief's fallback; making it solid is a
+    map change for the owner).
+  - **North fence:** posts on the band's foot row (row 3, cliff tiles that already block)
+    from x 57 to 68, the rails running on to the two side walls' tops, drawn on the canvas
+    after the cliff and only when the cliff drew. The spouse corner (x 70, 71) stays
+    outside the yard, unfenced (note 85).
+  - **Hedgerows:** the farm's edge has no open stretch between the woods: every edge
+    cell is woods, the cliff, or an exit (Forest, the river delta, Hearthwell). So the
+    hedges stand on the woods' inner row each side of the south exit's gap (row 63, x 40
+    to 43 and 49 to 52, wood tiles that already block), up to four cells, an end piece at
+    each end, depth sorted with the edge trees.
+  Map, collision and rules are unchanged. Tests: `tests/boundaries.test.ts` (the yard's
+  rectangle and gate, the south row's ends, the side runs, the fence on blocked band
+  tiles with its rails, the hedges on blocked wood tiles beside the gap, no yard without
+  a house or a band). Review: `art-source/build/review/look-walls-sheet.png`
+  (git-ignored): before and after of the gate, the fence, both corners, the player behind
+  the south wall and the hedges by the south exit (camera lifted clear of the toolbar),
+  with 2x crops of the fence meeting the west wall, the gate and the hedges, from
+  `LOOK_WALLS=1 LOOK_TAG=look-walls-after node scripts/playtest/look-grass.mjs` (the before
+  shots with the boundary sheet moved aside; 0 console errors). Weak spots:
+  - The yard wall does not block: the player walks through it where a wall is drawn. A
+    solid wall needs its tiles blocked in the map (rows 4 to 12 at x 56 and 69, and row
+    12 outside the gate), which this step was not allowed to do.
+  - The south wall stands right against the house's front (row 12, the house's foot is
+    row 11), so the yard in front of the door is one row deep and the bin and the mailbox
+    are outside it on the road; the gate reads as a gap more than a gateway (no posts).
+  - The side runs are a structure pass: a narrow strip of slabs that reads as a kerb at
+    zoom 1 more than a wall of the south row's height; no corner piece, the side run just
+    goes behind the end piece.
+  - The fence stands at the cliff's foot, so it reads as a fence against the rock rather
+    than one closing a strip of grass behind the house.
+  - Hedges only by the south exit, which sits under the toolbar at the camera's normal
+    limits, so in play they barely show; the east exit's flanks would need upright hedge
+    pieces. Real open stretches need the owner to open the woods in the map.
+  - Other farm maps, other seasons and "Glimpse art off" draw none of it.
