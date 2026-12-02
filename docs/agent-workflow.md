@@ -36,6 +36,8 @@ The full suite and the bot playtests run once per pull request, not once per sub
 
 - **Sub-agent, every item:**
   - `npm run format:check`, `npm run lint`, `npm run typecheck`;
+  - `npx markdownlint-cli <changed .md files>` when it edits docs (CI's repo-hygiene job
+    runs it; `npm run check` does not);
   - `npx vitest related <changed files> --run --maxWorkers=4`, plus any new tests;
   - the item's look run (review images in `art-source/build/review/`).
 - **Sub-agent, only when the item changes rules or map markers:** one targeted playtest,
@@ -53,6 +55,7 @@ CI runs the gates again on the pull request.
 ## Brief checklist
 
 Every sub-agent brief:
+
 - tells it to read `CLAUDE.md` first;
 - names the note section and the owner's rulings, which it must not change;
 - lists the deliverables;
@@ -77,5 +80,6 @@ reports.
 The output file does not change while the agent waits on a long foreground command, so a
 playtest or sim under `timeout` also sets the watchdog off. When it fires, Claude checks
 what the agent is running (`ps`, with elapsed time) and the latest commits:
+
 - a live command under `timeout` is fine; Claude waits, without restarting the watchdog;
 - a dead or hung job is stopped.

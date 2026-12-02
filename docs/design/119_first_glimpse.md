@@ -454,8 +454,8 @@ One sub-agent per item, in this order:
     (61, 38, 28) to (61, 37, 27). Soil 4 is now only the field earth's lip under the
     grass (rules `lip`: earth to S4) and lifts with the earth, (125, 94, 67) to (140,
     106, 76). Wet soil unchanged (bulk wet 2 (74, 51, 34)).
-  Bed shape (`art-source/terrain/`): the tilled mask's rim is one pixel of `U5` (soil
-  3) instead of `U6` then `U5` (soil 4 then 3, a light band that brought the bed's edge
+  Bed shape (`art-source/terrain/`): the tilled mask's rim is one pixel of `U5`
+  (soil 3) instead of `U6` then `U5` (soil 4 then 3, a light band that brought the bed's edge
   close to the earth), and the straight pieces' outer corners are cut round by a 2 px
   step; diagonal pieces keep their shape, their rim one step softer. The swatch's soil 0
   specks became soil 2, and the crumb stamps along the rim went (the stamp list is
