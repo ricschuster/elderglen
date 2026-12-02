@@ -578,6 +578,10 @@ Full rules in `36_gathering_trees_sap_fiber.md`.
   the 2,986 soil tiles the clutter may use (about 46 percent). The weed and twig markers
   are not yet seeded on a new farm (only area maps read them). Was 250 trees, 45 stumps,
   200 rocks, 150 weeds, 400 twigs.
+- Standard farm ground look (note 119 step 9, 2026-12-02, ours, placeholder): field earth
+  on 885 of the 5,200 map tiles (17 percent, target 15 to 20), 779 of them on the 3,448
+  tillable tiles; the other 2,669 tillable tiles draw as grass. Patches at least 8 tiles,
+  every earth tile in a 2 by 2 block of earth. Was 3,448 earth (66 percent).
 - Tree growth is Stardew's: 20 percent a night per stage, stage 4 twice as
   long, none in winter, fertilizer 5 days.
 - Sell prices (2026-10-31, Stardew's, from the saved Foraging and Fiber pages):

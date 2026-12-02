@@ -1,0 +1,94 @@
+// Look shots for note 119 step 9 (more grass): a new game on Spring 1 at 10:00 in a
+// 1280 by 800 window at zoom 2, with tilled beds hoed by a dev hook on grass and across
+// an earth edge, and the same farm with the glimpse art off. Needs `npm run dev`.
+// Output: playtest-out/shots/look-grass-*.png (full size; tile them, do not read them).
+//   node scripts/playtest/look-grass.mjs
+import { launch, log, sleepMs, OUT } from "./lib.mjs";
+
+const OFF_KEY = "elderglen-debug-glimpse-art-off";
+const off = process.env.GLIMPSE_OFF === "1";
+const { b, p, errs } = await launch({
+  fresh: true,
+  context: { viewport: { width: 1280, height: 800 } },
+});
+await p.evaluate(
+  ([k, v]) => (v ? localStorage.setItem(k, "1") : localStorage.removeItem(k)),
+  [OFF_KEY, off],
+);
+if (off) {
+  await p.reload();
+  await sleepMs(1500);
+}
+const farm = (fn, arg) =>
+  p.evaluate(
+    ([src, arg]) => {
+      const g = window.__game;
+      const f = g.scene.getScene("farm");
+      return new Function("g", "f", "s", "arg", src)(
+        g,
+        f,
+        g.registry.get("state"),
+        arg,
+      );
+    },
+    [`return (${fn.toString()})(g, f, s, arg)`, arg],
+  );
+for (let i = 0; i < 40; i++) {
+  const ok = await p.evaluate(() =>
+    window.__game?.scene.getScenes(true).some((s) => s.scene.key === "farm"),
+  );
+  if (ok) break;
+  await p.keyboard.press("Enter");
+  await sleepMs(300);
+}
+// Beds: one blob on open grass south of the yard, one across the earth edge mid-farm.
+const beds = [];
+for (let y = 25; y <= 29; y++)
+  for (let x = 64; x <= 72; x++)
+    if (!((y === 25 || y === 29) && (x === 64 || x === 72)))
+      beds.push({ x, y });
+for (let y = 20; y <= 24; y++)
+  for (let x = 43; x <= 50; x++) beds.push({ x, y });
+await farm(
+  (g, f, s, a) => {
+    s.day.clock.minutes = 600;
+    for (const t of a.beds) {
+      s.farm.till(t.x, t.y);
+      const pl = s.farm.plotAt(t.x, t.y);
+      if (pl && t.x < 68) pl.wateredToday = true;
+      if (pl && t.x >= 45 && t.x <= 48)
+        s.farm.plant(t.x, t.y, "parsnip", "spring");
+    }
+  },
+  { beds },
+);
+await farm((g, f) => f.scene.restart({ map: "farm" }));
+await sleepMs(1500);
+const SPOTS = off
+  ? [["off-yard", 62, 16]]
+  : [
+      ["1-yard", 62, 16],
+      ["2-beds-grass", 68, 27],
+      ["3-beds-edge", 46, 22],
+      ["4-mid", 38, 32],
+      ["5-west", 10, 40],
+      ["6-stone-field", 63, 50],
+      ["7-north", 36, 10],
+      ["8-south-pond", 20, 52],
+    ];
+for (const [tag, x, y] of SPOTS) {
+  await farm(
+    (g, f, s, a) => {
+      f.pos.x = (a.x + 0.5) * 16;
+      f.pos.y = (a.y + 1) * 16 - 2;
+    },
+    { x, y },
+  );
+  await sleepMs(500);
+  await p.screenshot({ path: `${OUT}/shots/look-grass-${tag}.png` });
+  log(`${tag}: shot`);
+}
+await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
+if (errs.length) log(`console errors:\n  ${errs.join("\n  ")}`);
+else log("console errors: 0");
+await b.close();

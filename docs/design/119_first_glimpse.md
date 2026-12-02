@@ -313,3 +313,42 @@ with less bare earth than Stardew and some dirt kept in irregular shapes. Decide
     shadow stays at full strength (`-12`).
   - New: the greenhouse is still its green block placeholder, and the north edge is the
     flat placeholder stone band (top of `-1`), both next to v10 art.
+- **Step 9, more grass (2026-12-02).** What tills was already its own map flag: the
+  `soil` layer of `farm.json` (`FarmMap.isTillable`), which matched the field earth
+  tiles (id 5) one for one but was never read from the ground. So no rules code changed:
+  the farmland is the same 3,448 tiles, and saves need nothing. Only the look moved.
+  `scripts/drafts/farm-ground-look.mjs` (one-off, seed 11909, run once) rewrote the
+  `ground` layer's earth and grass: anchors at the door and yard (four), every fourth
+  path tile at random (about half kept), the stone field (three), the seven densest
+  debris clusters outside it and six scattered blobs; each a noise-bent ellipse whose
+  strength falls off from its middle, a smooth noise added, cut at the threshold that
+  lands on 17%. Then the shapes are cleaned: every earth tile sits in a 2 by 2 block of
+  earth, every grass tile in a 2 by 2 block of not earth, and earth patches or grass holes
+  under 8 tiles go. Earth never goes on water or its banks, paths, walls, the edge woods
+  or collision tiles; flowers tiles stay flowers where they stay grass. Result: earth on
+  885 of 5,200 tiles (17%, was 3,448, 66%), in 18 patches of 8 to 241 tiles; of the
+  3,448 tillable tiles, 779 draw as earth and 2,669 as grass. Some earth lies on
+  untillable yard and path-side tiles (it is look only). The live soil layer
+  (`soil-layer.ts`) now lays the grass fringe with `grassBesideBeds`
+  (`src/core/soilbeds.ts`): the map's grass less the tilled cells, so a bed hoed on grass
+  shows with the fringe round it as on earth; a cleared or decayed bed clears its spots and
+  the painted map ground, grass or earth, shows again. "Glimpse art off" stamps the
+  placeholder grass and the pale placeholder earth by the same map, with the per tile
+  soil pictures over them. Tests: `tests/farmground.test.ts` (farmland 3,448, tilling by
+  the soil flag, the earth share and no specks, hoeing a grass tile, `grassBesideBeds`).
+  Look: `node scripts/playtest/look-grass.mjs` (`GLIMPSE_OFF=1` for the placeholder
+  shot); review sheet `art-source/build/review/look-grass-sheet.png` (git-ignored):
+  yard, beds on grass (watered west half, parsnips), beds over an earth edge, mid-farm,
+  west, the stone field, north, the south pond, a 2x crop of the grass beds, and the yard
+  with the glimpse art off. Name tags and the hint panel show in these shots. Playtests,
+  all pass: smoke (no findings, 0 console errors), farmstead (no findings), expert to
+  day 3 (no findings, 0 console errors); the look run had 0 console errors. Weak spots:
+  - The earth patches follow the tile grid closely; their edges are stepped runs of
+    whole tiles, softened only by the dual grid lip, so larger patches read a little
+    blocky at zoom 1.
+  - Path anchors are picked at random, so the north exit's path has worn edges and the
+    south exit's has none.
+  - Clutter (weeds, rocks, twigs) sits the same on grass and earth; the green weed tufts
+    have less contrast on grass than on earth.
+  - Open grass is now most of the screen, so its flatness (no tone zones, no wildflowers,
+    an older weak spot) shows more.
