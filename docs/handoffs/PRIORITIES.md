@@ -10,16 +10,12 @@ handoffs hold that. Full history to 2026-11-11 is in the archive.
 
 ## FOCUS NOW: first glimpse (owner, 2026-12-01)
 
-Get the version 10 art into the running game on the farm in spring (note 119): the sheet
-loader (note 115 step 1), sheets exported from `art-source/`, trees by kind with canopy fade,
-edge woods as thinned tall sprites, dual grid ground and live tilled soil, the cottage as the
-farmhouse, then the owner's look on desktop and tablet. Everything else stays placeholder.
-The art drawing items below wait until it is done; the owner rated the v10 set good for now
-and expects a later art pass, maybe by an artist. **Built 2026-12-01** (handoffs 2026-12-01b and c):
-steps 1 to 8 (loader, export, trees, edge woods, zoned farm, dual grid ground, live tilled
-soil, the cottage, the look set). The expert failure and casual money drop were bot bugs.
-**Next:** owner ruled 2026-12-01 for much more grass, with some dirt in irregular
-patches; design and build that, then the other note 119 weak spots and the tablet look.
+Get the version 10 art into the running game on the farm in spring (note 119); everything else
+stays placeholder, and the art items below wait. **Built 2026-12-01:** steps 1 to 8 (loader,
+export, trees, edge woods, zoned farm, ground, tilled soil, cottage, look set).
+**Built 2026-12-02** (handoff 2026-12-02): step 9 more grass and step 10 items 1 to 5
+(canopy fade, grass tones, soil and earth colour, ponds, pine stand). **Next:** step 10
+items 6 to 8 (rocks and weeds, stumps and the log as Stardew, the look on desktop and tablet).
 
 ## Art (owner, 2026-11-29; waits for the first glimpse)
 
