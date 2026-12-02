@@ -1,6 +1,7 @@
 import { placeGround, type PlacedPiece } from "../core/dualgrid";
 import { isFarmMap } from "../core/farmtypes";
 import { pickWoodTrees, WOOD_KIND_WEIGHTS } from "../core/edgewoods";
+import { lilyPads } from "../core/lilypads";
 import {
   GRASS_DECOR_STAMPS,
   grassDecor,
@@ -65,6 +66,32 @@ const WATER_SHEETS = {
   waterLip: "ground-water-lip-spring-",
 } as const;
 
+/** The drawn lily pads (step 11.5), in `lilyPads`' picture order. */
+const LILY_KEYS = ["a", "b", "c", "d", "e"].map((n) => `lily-spring-${n}`);
+/** The water sheet's open water variant that carries the old lily stamp. */
+const LILY_VARIANT = "full-v3";
+
+/** The lily pads in their clusters on open water, each on its leaf's middle. */
+function drawLilies(
+  env: MapArtEnv,
+  isWater: (x: number, y: number) => boolean,
+): void {
+  for (const pad of lilyPads(
+    env.width,
+    env.height,
+    env.ts,
+    isWater,
+    LILY_KEYS.length,
+  )) {
+    const key = LILY_KEYS[pad.picture]!;
+    const [ax, ay] = artAnchor(key) ?? [0, 0];
+    const source = env.scene.textures
+      .get(key)
+      .getSourceImage() as CanvasImageSource;
+    env.ctx.drawImage(source, pad.x - ax, pad.y - ay);
+  }
+}
+
 /** A sheet's piece names (the key without its prefix). */
 function sheetPieces(env: MapArtEnv, prefix: string): Set<string> {
   const out = new Set<string>();
@@ -116,6 +143,11 @@ function paintGround(env: MapArtEnv): boolean {
     ]),
   ) as Record<keyof typeof WATER_SHEETS, Set<string>>;
   const isWater = (x: number, y: number) => env.tile(x, y) === TILE.water;
+  // With the drawn lily pads (step 11.5) the water's own lily variant is left out, so
+  // the pads come only in their clusters.
+  const lilies = LILY_KEYS.filter((k) => env.scene.textures.exists(k));
+  if (lilies.length === LILY_KEYS.length)
+    for (const set of Object.values(waterPieces)) set.delete(LILY_VARIANT);
   const water = waterPieces.water.has("full")
     ? placeGround(width, height, isWater, "water", waterPieces.water)
     : undefined;
@@ -137,8 +169,10 @@ function paintGround(env: MapArtEnv): boolean {
   };
   draw(env.ctx, earth, GROUND_SHEETS.earth);
   draw(env.ctx, path, GROUND_SHEETS.path);
-  if (water) draw(env.ctx, water, WATER_SHEETS.water);
-  else stampPlaceholder(env, TILES_KEY, [TILE.water]);
+  if (water) {
+    draw(env.ctx, water, WATER_SHEETS.water);
+    if (lilies.length === LILY_KEYS.length) drawLilies(env, isWater);
+  } else stampPlaceholder(env, TILES_KEY, [TILE.water]);
 
   // The lip (rules `lip`): what lies under the grass shade mask, one step down. RGBA
   // cannot step a ramp, so the export gives the earth and path pre-coloured a step down;
