@@ -9,7 +9,8 @@ import { paintBoundaries } from "./art-boundaries";
 import { paintCliff } from "./art-cliff";
 import { artAnchor } from "./art-sheets";
 import { FADE_ALONE_DATA, WOOD_CANOPY_DATA } from "./art-terrain";
-import { sortDepth } from "./depth";
+import { sortDepth, tileDepth } from "./depth";
+import { isFarmMap } from "../core/farmtypes";
 import {
   TILE,
   stampPlaceholder,
@@ -25,7 +26,8 @@ const IDS = [TILE.wall, TILE.roof, TILE.door, TILE.bed, TILE.scroll, TILE.bin];
  * and the bin (note 99). It paints only outdoor maps; `art-interiors.ts` paints the rest.
  * For now it stamps the old one picture tiles, except the farmhouse when `cottageDraws`
  * (note 119 step 7) and the farm's north edge band as a rock cliff (step 11.2). Then
- * the yard wall, the north fence and the hedgerows over it all (step 11.3).
+ * the yard wall, the north fence and the hedgerows over it all (step 11.3), and the
+ * shipping bin as its drawn picture on the spring farm (step 11.4).
  */
 export const structuresPass: MapArtPass = {
   paint(env) {
@@ -33,6 +35,7 @@ export const structuresPass: MapArtPass = {
     const skip = paintCottage(env);
     const cliff = paintCliff(env);
     for (const cell of cliff) skip.add(cell);
+    for (const cell of paintBin(env)) skip.add(cell);
     if (skip.size === 0) stampPlaceholder(env, TILES_KEY, IDS);
     else stampRest(env, skip);
     paintBoundaries(env, cliff.size > 0);
@@ -87,4 +90,29 @@ function paintCottage(env: MapArtEnv): Set<string> {
       .setData(FADE_ALONE_DATA, true),
   );
   return house.cells;
+}
+
+/**
+ * The shipping bin's drawn picture (note 119 step 11.4) on a farm map in spring, when
+ * the crops sheet gave it: a depth sorted picture standing on each bin tile, whose
+ * cells are returned so they are not stamped. Look only: the tile blocks as before.
+ */
+function paintBin(env: MapArtEnv): string[] {
+  const key = `bin-${env.season}`;
+  if (!isFarmMap(env.mapId) || env.season !== "spring") return [];
+  if (!env.scene.textures.exists(key)) return [];
+  const cells: string[] = [];
+  const { ts } = env;
+  for (let y = 0; y < env.height; y++)
+    for (let x = 0; x < env.width; x++) {
+      if (env.tile(x, y) !== TILE.bin) continue;
+      env.add(
+        env.scene.add
+          .image((x + 0.5) * ts, (y + 1) * ts, key)
+          .setOrigin(0.5, 1)
+          .setDepth(tileDepth(y, ts)),
+      );
+      cells.push(`${x},${y}`);
+    }
+  return cells;
 }

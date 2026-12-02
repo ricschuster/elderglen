@@ -19,6 +19,7 @@ import { FISH_POND, POND_FISH_SPOTS, pondLook } from "../core/pond";
 import { fertilizerById } from "../core/fertilizer";
 import Phaser from "phaser";
 import { animalKey } from "./art-animals";
+import { cropLook, cropLooks } from "./art-cropstages";
 import { areaOf } from "../core/areas";
 import { stageOf as fruitStageOf } from "../core/fruittrees";
 import { teaStageOf } from "../core/teabush";
@@ -328,6 +329,8 @@ export function drawSoil(
       wet: plot.wateredToday,
     })),
   );
+  // The generic crop stages (note 119 step 11.4) on the spring farm, else the painted ones.
+  const looks = cropLooks(farm);
   for (const { x, y, plot } of soil.each()) {
     if (!beds) put(x, y, soilKey(plot.wateredToday)).setDepth(DEPTH.decal);
     const fert = fertilizerById(plot.fertilizer);
@@ -336,7 +339,13 @@ export function drawSoil(
     const def = crop && cropById(crop.id);
     if (!crop || !def) continue;
     const stage = stageOf(crop.daysGrown / def.growDays, soil.isRipe(x, y));
-    put(x, y, cropKey(crop.id, stage));
+    put(
+      x,
+      y,
+      looks
+        ? cropLook(farm, crop.id, stage, plot.wateredToday, looks)
+        : cropKey(crop.id, stage),
+    );
   }
   // Each map shows its own sprinklers and fruit trees.
   const here = farm.store;
@@ -356,6 +365,7 @@ export function drawGardenPots(
   farm: FarmScene,
   put: (x: number, y: number, key: string) => Phaser.GameObjects.Image,
 ): void {
+  const looks = cropLooks(farm);
   for (const p of potsOf(farm.state, farm.map)) {
     put(p.x, p.y, GARDEN_POT_KEY);
     const look = potLook(p);
@@ -363,12 +373,17 @@ export function drawGardenPots(
       put(p.x, p.y, fruitTreeKey(teaStageOf(look.age) * 2)).setTint(0x7fd66a);
     else if (look?.kind === "crop") {
       const def = cropById(look.id);
-      if (def)
+      if (def) {
+        const stage = stageOf(look.daysGrown / def.growDays, look.ripe);
+        // The generic pictures from the sprout on: the sown stage is a bed's mounds.
         put(
           p.x,
           p.y,
-          cropKey(look.id, stageOf(look.daysGrown / def.growDays, look.ripe)),
+          looks && stage > 0
+            ? cropLook(farm, look.id, stage, false, looks)
+            : cropKey(look.id, stage),
         );
+      }
     }
   }
 }
