@@ -798,3 +798,53 @@ start).
   - The house stands on the rectangular earth patch the map has under the old site; its
     stepped edge shows round the walls.
   - The name tag covers the door at zoom 2 (UI, not art).
+- **Step 11.2, north edge (2026-12-02).** Eight new pictures, structure pass, seeded once
+  by `art-source/objects/legacy/cliff-seed.py` (the PNGs are the source from then on), each
+  52 rows tall and anchored at the bottom centre: rows 0 to 9 a grass lip on `meadow` (tufts
+  on top, a ragged overhang), rows 8 to 51 the rock face on `stone`, irregular tall masses
+  (an anisotropic power diagram whose seeds on the piece edges are shared, so any piece
+  tiles beside any other), each lit on its top and left, a dark crack under and right of
+  it, darker towards the foot. `cliff-a` (plain), `cliff-b` (a crack), `cliff-c` (a mossy
+  ledge with a fern), `cliff-d` (roots on `bark` hanging from the lip), `cliff-foot` (ferns
+  and leaf litter, over the side woods), `cliff-end-l` and `cliff-end-r` (the face begins
+  and ends: a rounded corner, lit on the left and shaded on the right, the lip curling
+  down, rubble at the foot), all 16 wide, and `cliff-cave` (32 wide: a rough arch of rocks
+  framing a dark opening with a worn `dirt` floor, moss and a fern over it). `npm run
+  art:export` writes them to a sheet of their own, `art/objects/cliff-spring`
+  (`cliff-spring-<piece>`, 32 by 52 cells); the other sheets are unchanged. Drawing
+  (`src/scenes/art-cliff.ts`, picks from `northCliff` in `src/core/northcliff.ts`): on a
+  farm map in spring, when the sheet, the woodland floor and the woods' trees loaded, the
+  structures pass finds the band (each column's run of wall and door tiles down from the
+  top row: rows 0 to 3, open at the Forest gap, x 44 to 48) and paints it instead of the
+  placeholder: the step 4 woodland floor over the whole band, then edge wood trees about
+  one every two columns (kinds by the step 4 weights, mirrored at random, kept two columns
+  clear of the gap), drawn into the layer's canvas with their trunks 22 to 29 px over the
+  band's foot, so the face hides the trunks and only the canopies peek over the lip, then
+  one face piece per column standing on the band's foot: `end-r` and `end-l` beside the
+  gap, `foot` where side woods start under the band (x 0, 1, 78, 79), the cave's mouth
+  centred over its two door tiles (38 and 39, row 3), and otherwise a variant by the
+  column's hash (plain 9, crack 4, ledge 3, roots 4). The band has nothing above it on the
+  map, so the woods are look only and drawn on the canvas, not as sorted sprites (no
+  fade; the player never walks up there). Other maps and seasons and "Glimpse art off"
+  keep the placeholder. Collision, the map and the cave are unchanged: the band blocks
+  where it blocked, the door tiles stay open and `to_cave` and its entry are where they
+  were. Tests: `tests/northcliff.test.ts` (the farm's band, one piece per band column and
+  none in the gap, the cave over its two door tiles, the ends and the foot, the woods'
+  spacing and height, an empty map). Review: `art-source/build/review/look-north-sheet.png`
+  (git-ignored): before and after of the cliff west, middle and at the cave, the player in
+  front of the cave, the Forest gap, the two corners with the side woods, and a 2x crop of
+  the cave and the gap's end, from `LOOK_NORTH=1 LOOK_TAG=look-north-after node
+  scripts/playtest/look-grass.mjs` (the before shots with the cliff sheet moved aside;
+  0 console errors). Weak spots:
+  - Structure pass only: the masses are evenly sized and lit, so at zoom 1 the face still
+    reads a little like a rubble wall more than a weathered cliff; no strata or larger
+    outcrops break the run, and the face is the same 44 rows tall all along.
+  - The camera stops at the map's top, so only the lower canopies of the woods show, as a
+    thin strip; the cliff is the top 64 px of the view at zoom 2.
+  - The face pieces have no outline on transparency where the lip's tufts meet the floor
+    (`px lint` warns); on the dark floor it does not show.
+  - The cave mouth sits half a tile east of the entry tile (38, 4), as the door tiles are
+    38 and 39; the player in front stands under its left half. The name tag covers the
+    arch at zoom 2 (UI, not art).
+  - At the side corners the face runs off the map's edge and the side woods' first trees
+    stand in front of its foot; there is no turn of the cliff down the side.
