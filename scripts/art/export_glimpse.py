@@ -20,10 +20,12 @@ The grass pieces are recoloured turf to meadow and the wet bed is the tilled pie
 recoloured soil to wet (dualgrid-rules.json `recolour`), so the sheets hold final tones.
 The grass shade sheet is a mask: opaque black where the lip sends the ground beneath one
 step down (rules `lip`). RGBA cannot step a palette ramp, so the lip comes pre-coloured:
-`ground-<g>-lip-spring` (field earth, path, tilled and wet soil) holds the same pieces under keys
+`ground-<g>-lip-spring` (field earth, path, tilled and wet soil, and the water pieces,
+whose earth bank steps down while the water ramps have no step) holds the same pieces under keys
 `ground-<g>-lip-spring-<piece>`, every pixel one step down by the rules `lip.step_down`
 table. The painter draws them through the shade mask, under the grass (note 119 step 6;
-the tilled and wet lips where the live soil layer meets grass, part B).
+the tilled and wet lips where the live soil layer meets grass, part B; the water lip
+where the pond bank meets grass, step 10.4).
 
 Grass tone zones and wildflowers (note 119 step 10.2):
 
@@ -80,6 +82,7 @@ LIPS = [
     ("path", "terrain/path-spring.png", None),
     ("tilled", "terrain/tilled-spring.png", None),
     ("wet", "terrain/tilled-spring.png", "wet"),
+    ("water", "terrain/water-spring.png", None),
 ]
 
 

@@ -59,6 +59,12 @@ const GROUND_SHEETS = {
   pathLip: "ground-path-lip-spring-",
 } as const;
 
+/** The pond's dual grid sheets (note 119 step 10.4): the water pieces and their lip. */
+const WATER_SHEETS = {
+  water: "ground-water-spring-",
+  waterLip: "ground-water-lip-spring-",
+} as const;
+
 /** A sheet's piece names (the key without its prefix). */
 function sheetPieces(env: MapArtEnv, prefix: string): Set<string> {
   const out = new Set<string>();
@@ -70,10 +76,12 @@ function sheetPieces(env: MapArtEnv, prefix: string): Set<string> {
 /**
  * Grass, path and field earth from the dual grid sheets (notes 116 and 119 step 6): on
  * the layer that holds them, on a farm map in spring, when the sheets gave every piece
- * family. Bottom to top: a field earth piece on every spot, the path pieces, the lip
- * (the earth and path one step down, from the pre-coloured lip sheets, kept only under
- * the grass shade mask), the water placeholder, then the grass. Flowers cells are grass
- * ground. Returns false (and paints nothing) otherwise, so the placeholders are stamped.
+ * family. Bottom to top: a field earth piece on every spot, the path pieces, the water
+ * pieces (the pond with its earth bank, step 10.4; the square placeholder when the water
+ * sheet is missing), the lip (the earth, path and water bank one step down, from the
+ * pre-coloured lip sheets, kept only under the grass shade mask), then the grass.
+ * Flowers cells are grass ground. Returns false (and paints nothing) otherwise, so the
+ * placeholders are stamped.
  */
 function paintGround(env: MapArtEnv): boolean {
   if (!isFarmMap(env.mapId) || env.season !== "spring") return false;
@@ -101,6 +109,16 @@ function paintGround(env: MapArtEnv): boolean {
   const earth = placeGround(width, height, () => true, "earth", pieces.earth);
   const path = placeGround(width, height, isPath, "path", pieces.path);
   const grass = placeGround(width, height, isGrass, "grass", pieces.grass);
+  const waterPieces = Object.fromEntries(
+    Object.entries(WATER_SHEETS).map(([k, prefix]) => [
+      k,
+      sheetPieces(env, prefix),
+    ]),
+  ) as Record<keyof typeof WATER_SHEETS, Set<string>>;
+  const isWater = (x: number, y: number) => env.tile(x, y) === TILE.water;
+  const water = waterPieces.water.has("full")
+    ? placeGround(width, height, isWater, "water", waterPieces.water)
+    : undefined;
 
   const textures = env.scene.textures;
   const draw = (
@@ -119,6 +137,8 @@ function paintGround(env: MapArtEnv): boolean {
   };
   draw(env.ctx, earth, GROUND_SHEETS.earth);
   draw(env.ctx, path, GROUND_SHEETS.path);
+  if (water) draw(env.ctx, water, WATER_SHEETS.water);
+  else stampPlaceholder(env, TILES_KEY, [TILE.water]);
 
   // The lip (rules `lip`): what lies under the grass shade mask, one step down. RGBA
   // cannot step a ramp, so the export gives the earth and path pre-coloured a step down;
@@ -130,6 +150,7 @@ function paintGround(env: MapArtEnv): boolean {
   lctx.imageSmoothingEnabled = false;
   draw(lctx, earth, GROUND_SHEETS.earthLip, pieces.earthLip);
   draw(lctx, path, GROUND_SHEETS.pathLip, pieces.pathLip);
+  if (water) draw(lctx, water, WATER_SHEETS.waterLip, waterPieces.waterLip);
   const mask = document.createElement("canvas");
   mask.width = lip.width;
   mask.height = lip.height;
@@ -139,7 +160,6 @@ function paintGround(env: MapArtEnv): boolean {
   lctx.drawImage(mask, 0, 0);
   env.ctx.drawImage(lip, 0, 0);
 
-  stampPlaceholder(env, TILES_KEY, [TILE.water]);
   draw(env.ctx, grass, GROUND_SHEETS.grass);
   const tones = paintGrassTones(env, isGrass);
 
