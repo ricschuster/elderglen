@@ -76,6 +76,9 @@ android, knip, size): `docs/commands.md`.
 - Conventional Commits (for example `feat: ...`, `fix: ...`, `chore: ...`,
   `docs: ...`).
 - No em dashes in code, comments, docs, commit messages, or user-facing text.
+- Build work goes through sub-agents, one work package at a time, with Claude
+  coordinating; checks are tiered (fast per agent, full once per pull request). Read
+  `docs/agent-workflow.md` before starting the first sub-agent of a session.
 - Significant technical or design decisions get an ADR in `docs/decisions/`.
 - Design notes live in `docs/design/`; session handoffs in `docs/handoffs/`.
 - Keep changes small and focused; update docs when behaviour or design changes.
