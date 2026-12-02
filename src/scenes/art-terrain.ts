@@ -4,11 +4,17 @@ import { pickWoodTrees, WOOD_KIND_WEIGHTS } from "../core/edgewoods";
 import { lilyPads } from "../core/lilypads";
 import {
   GRASS_DECOR_STAMPS,
-  grassDecor,
   grassZones,
   ZONE_NONE,
   ZONE_SHADE,
 } from "../core/grasstones";
+import {
+  meadowDecor,
+  meadowDensity,
+  meadowPatches,
+  softenSunlit,
+  type MeadowMap,
+} from "../core/meadows";
 import { grownArtKey } from "../core/treeart";
 import { artAnchor } from "./art-sheets";
 import { DEPTH, sortDepth } from "./depth";
@@ -249,8 +255,9 @@ function texturePixels(env: MapArtEnv, key: string): ImageData {
  * once, after the grass: every pixel `grassZones` marks shade or sunlit that is a colour
  * of the zone ramp moves one step down or up it (the exported `ground-zones-spring`
  * rows, so other colours, the lip, path and water, stay), then the wildflower clumps from
- * `grassDecor` are drawn over it, final tones. The same pixels as `px dualgrid` for the
- * same map id. Skipped piece by piece when the sheets lack it. Returns the zone
+ * `meadowDecor` are drawn over it, final tones (step 11.6: px's clumps thinned to the
+ * meadow patches, with the meadows' own; px's sunlit zones thinned by `softenSunlit`).
+ * Before those two, the same pixels as `px dualgrid` for the same map id. Skipped piece by piece when the sheets lack it. Returns the zone
  * recolour, so the live soil layer tones the grass fringe it lays over its beds alike.
  */
 function paintGrassTones(
@@ -268,7 +275,13 @@ function paintGrassTones(
         (d.data[i * 4]! << 16) | (d.data[i * 4 + 1]! << 8) | d.data[i * 4 + 2]!;
       lut.set(rgb(base!), [rgb(shade!), rgb(sunlit!)]);
     }
-    const zones = grassZones(width, height, isGrass, env.mapId);
+    const zones = softenSunlit(
+      grassZones(width, height, isGrass, env.mapId),
+      width,
+      height,
+      isGrass,
+      env.mapId,
+    );
     const mapW = width * ts;
     const mapH = height * ts;
     // Recolour a rectangle of a map sized canvas by the zones under it.
@@ -300,7 +313,13 @@ function paintGrassTones(
   const stamps = DECOR_KEYS.map(
     (k) => textures.get(k).getSourceImage() as HTMLCanvasElement,
   );
-  for (const p of grassDecor(width, height, isGrass, env.mapId, stamps)) {
+  const meadow = meadowMapOf(env, isGrass);
+  const density = meadowDensity(
+    meadow,
+    meadowPatches(meadow, env.mapId),
+    env.mapId,
+  );
+  for (const p of meadowDecor(meadow, env.mapId, stamps, density)) {
     const st = stamps[p.stamp]!;
     if (!p.flip) {
       ctx.drawImage(st, p.x, p.y);
@@ -313,6 +332,39 @@ function paintGrassTones(
     ctx.restore();
   }
   return toner;
+}
+
+/**
+ * What the meadows are seeded from (note 119 step 11.6), read from the map: the edge
+ * woods and walls of the objects layer, the water, the tree markers and the soil flag.
+ */
+function meadowMapOf(
+  env: MapArtEnv,
+  isGrass: (x: number, y: number) => boolean,
+): MeadowMap {
+  const layer = (name: string) => env.json.layers.find((l) => l.name === name);
+  const objects = layer("objects");
+  const soil = layer("soil");
+  const trees = (layer("markers")?.objects ?? [])
+    .filter((o) => (o.class ?? o.type) === "tree")
+    .map((o) => ({
+      x: Math.floor(o.x / env.ts),
+      y: Math.floor(o.y / env.ts),
+    }));
+  const object = (x: number, y: number) =>
+    objects ? env.tile(x, y, objects) : 0;
+  return {
+    width: env.width,
+    height: env.height,
+    grass: (x, y) => isGrass(x, y) && object(x, y) === 0,
+    edge: (x, y) => {
+      const id = object(x, y);
+      return id === TILE.tree || id === TILE.wall;
+    },
+    water: (x, y) => env.tile(x, y) === TILE.water,
+    trees,
+    farmland: soil ? (x, y) => env.tile(x, y, soil) !== 0 : undefined,
+  };
 }
 
 /** The game object data key a wood tree carries: its trunk base row, for the canopy fade. */
