@@ -18,8 +18,8 @@ The art drawing items below wait until it is done; the owner rated the v10 set g
 and expects a later art pass, maybe by an artist. **Built 2026-12-01** (handoffs 2026-12-01b and c):
 steps 1 to 8 (loader, export, trees, edge woods, zoned farm, dual grid ground, live tilled
 soil, the cottage, the look set). The expert failure and casual money drop were bot bugs.
-**Next:** the owner's look at `look-desktop-sheet.png` and rulings on the note 119 weak
-spots (field earth amount and colour first), then the tablet look.
+**Next:** owner ruled 2026-12-01 for much more grass, with some dirt in irregular
+patches; design and build that, then the other note 119 weak spots and the tablet look.
 
 ## Art (owner, 2026-11-29; waits for the first glimpse)
 

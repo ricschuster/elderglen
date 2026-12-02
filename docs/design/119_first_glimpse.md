@@ -138,6 +138,12 @@ One task at a time, each by one sub-agent, checked before the next starts.
 8. **Look.** Desktop and tablet screenshots in `art-source/build/review/` for the owner;
    playtests still pass; weak spots written up.
 
+## Open rulings
+
+- **More grass** (owner, 2026-12-01, after the step 8 look): the day 1 farm is mostly grass,
+  with less bare earth than Stardew; some dirt stays, in irregular shapes. To design next
+  session.
+
 ## Built
 
 (Filled in as steps land.)
