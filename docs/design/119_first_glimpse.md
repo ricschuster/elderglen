@@ -474,3 +474,44 @@ One sub-agent per item, in this order:
     pond bank lift with them. Owner look on the whole farm.
   - The rim (soil 3) is close to the bed's bulk, so the soft edge is mostly the rounded
     corners and the grass fringe; a stronger rim would bring back the light band.
+- **Step 10.4, ponds (2026-12-02).** `scripts/drafts/farm-ponds.mjs` (one-off, seed
+  11910, run once) reshaped the two water rectangles of `farm.json` into octagon blobs of
+  the same area: each facet pushed in or out at random, and on the large pond four small
+  octagon lobes on the rim. Only axis and 45 degree facets, because the dual grid draws
+  its diagonal water pieces only on a one to one stair of 3 or more spots; an ellipse
+  gave stepped 2 to 3 tile stairs that read as a staircase. Cleaned so every water tile
+  sits in a 2 by 2 block, no holes, one group. Water goes only on grass (or old water)
+  with nothing on it, not beside earth or path (so the bank sits in grass), and a tile
+  clear of every entry, exit, service and zone. Areas: the south pond, 14 by 10 at 30,49
+  (140 tiles), is now 140 tiles in 29..44 by 48..60, all on its untillable bank ring; the
+  small pond by the festival entry, 6 by 5 at 70,19 (30 tiles), is now a 7 by 6 octagon
+  of 30 tiles in 69..75 by 19..24, moved half a tile west and south to clear the
+  festival entry. It takes 5 tillable tiles and its 5 freed corners become tillable, so
+  farmland stays 3,448. Water tiles are ground 4 and collision 1 with every other tile
+  layer 0, as before; freed tiles are grass with no collision. Nothing relied on the
+  rectangles: `FarmMap.isWater` and `waterKindAt` are per tile and the farm has no
+  `water` zones (its kind is the map default, `farm-pond`), fishing faces any water tile,
+  the can fills at any water tile, critters avoid water by tile, the sim bot finds shore
+  tiles by search, and the pond playtest uses a built fish pond at 50,18. Drawing: on the
+  farm in spring with the glimpse art on, `paintGround` draws the water from the
+  existing dual grid water sheet (note 116's pieces: earth bank lumps, ink line, shelf
+  and foam, reed and bank lump edge variants, lily pad and ripple variants) through
+  `placeGround`, after the path and before the lip, instead of the square placeholder.
+  `npm run art:export` now also writes `ground-water-lip-spring` (the water pieces with
+  the bank one step down; the water ramps have no step), drawn into the lip under the
+  grass shade, so the grass fringe and its lip hang over the bank as over field earth;
+  the grass tones and flowers lie on the grass to the bank. Still water, no animation
+  (the placeholder had none). "Glimpse art off", other maps and seasons keep the
+  placeholder. No source art changed. Review: `art-source/build/review/look-ponds-sheet.png`
+  (git-ignored): each pond before and after, and 2x crops of a bank, from
+  `LOOK_PONDS=1 LOOK_TAG=look-ponds-after node scripts/playtest/look-grass.mjs` (the
+  before shots with the previous map and painter checked out). Weak spots:
+  - The small pond is too small for a 3 step stair, so each cut corner gets one diagonal
+    piece between square ones; at zoom 1 it reads as a rounded cross.
+  - The large pond's outline is long straight and 45 degree runs, an irregular octagon
+    rather than a free curve; px's field rule (note 116, blur and noise per pixel) would
+    free it, a painter change for later.
+  - Lily pads are one of the six open water variants, so about one tile in six has one;
+    the pond reads dotted.
+  - The pond water is darker and greener than the bright placeholder, and the bank is a
+    thin line of lumps; owner look.
