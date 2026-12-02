@@ -238,10 +238,12 @@ One task at a time, each by one sub-agent, checked before the next starts.
   the door tile's centre and the doorstep's bottom row (the sheet anchor, row 69) on the
   tile's bottom row; it sorts by the walls' bottom edge (picture row 65, world y 188), so
   the player on the door tile draws in front and one behind the roof draws behind. It
-  fades like an edge-wood tree (alpha 0.4) while the feet are behind it. Collision in
-  `farm.json`: the house block was rows 7 to 11, columns 58 to 66 (door 62,11 open); now
-  rows 9 to 11, columns 58 to 65, the door still open, so rows 7 and 8 behind the roof and
-  column 66 beside it are walkable. The door, `from_house` and the yard path are unchanged.
-  Other farm types, house tiers above the first, other seasons and "Glimpse art off" keep
-  the placeholder tiles; on the Standard farm the new collision holds there too, so the
-  player can walk over the placeholder house's top two rows.
+  fades like an edge-wood tree (alpha 0.4) while the feet are behind it. Collision matches
+  what is drawn: `farm.json` keeps the placeholder house's block (rows 7 to 11, columns 58
+  to 66, the door 62,11 open), and `cottageDraws` (the same decision the map art asks)
+  makes `FarmScene` open `cottageOpenTiles` with `FarmMap.withOpen`: the footprint tiles
+  the cottage's solid part (picture rows 22 to 69, the lower roof, walls and step) does
+  not touch, so rows 7 and 8 behind the roof and column 66 beside it. The door,
+  `from_house` and the yard path are unchanged. Other farm types, house tiers above the
+  first, other seasons and "Glimpse art off" keep the placeholder tiles and the whole block.
+  Rules code that reads the map file directly (the sim, the playtest bot) sees the whole block.

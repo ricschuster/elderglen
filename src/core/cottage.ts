@@ -1,3 +1,5 @@
+import type { TiledMapJson } from "./map";
+
 /**
  * The farmhouse as the thatched cottage (note 119 decision 3 and step 7): one building
  * sprite over the house footprint, sorted with the figures, so the player walks behind
@@ -11,23 +13,44 @@ export const COTTAGE_MAPS: readonly string[] = ["farm"];
 export const cottageKey = (season: string): string =>
   `building-cottage-${season}`;
 
+/** The placeholder tile ids a house is stamped from: wall, roof and door. */
+export const HOUSE_TILE_IDS: readonly number[] = [7, 8, 9];
+
 /**
  * Where things are in the cottage picture (118 by 70, `art/buildings`), in its pixels:
- * the door's centre column (the doorstep runs 60 to 82) and the bottom row of the walls,
- * the line a figure must be below to stand in front.
+ * the door's centre column (the doorstep runs 60 to 82), the bottom row of the walls,
+ * the line a figure must be below to stand in front, and the solid part, the lower
+ * roof, the walls and the step, whose tiles stay blocked. The upper roof is walked behind.
  */
-export const COTTAGE_ART = {
+export const COTTAGE_ART: CottageArt = {
   width: 118,
   height: 70,
   doorX: 71,
   baseRow: 65,
-} as const;
+  solid: { x: 2, y: 22, w: 114, h: 48 },
+};
 
 export interface CottageArt {
   width: number;
   height: number;
   doorX: number;
   baseRow: number;
+  solid: { x: number; y: number; w: number; h: number };
+}
+
+/**
+ * Whether the cottage sprite draws instead of the placeholder house: on a cottage map,
+ * at the first house tier, when a sheet gave the season's cottage. The map art and the
+ * collision both ask this, so what blocks matches what is drawn.
+ */
+export function cottageDraws(o: {
+  mapId: string;
+  houseTier: number | undefined;
+  hasSheet: boolean;
+}): boolean {
+  return (
+    COTTAGE_MAPS.includes(o.mapId) && (o.houseTier ?? 0) === 0 && o.hasSheet
+  );
 }
 
 /** Where the cottage goes, for an image drawn with origin (0.5, 1). */
@@ -100,4 +123,52 @@ export function houseFootprint(
     }
   }
   return seen;
+}
+
+/** The house door (the map's `house` exit) and the placeholder cells joined to it. */
+export function houseOf(
+  json: TiledMapJson,
+): { door: { x: number; y: number }; cells: Set<string> } | undefined {
+  const ts = json.tilewidth;
+  const exit = json.layers
+    .flatMap((l) => l.objects ?? [])
+    .find((o) => o.name === "house");
+  const objects = json.layers.find((l) => l.name === "objects")?.data;
+  if (!exit || !objects) return undefined;
+  const door = { x: Math.floor(exit.x / ts), y: Math.floor(exit.y / ts) };
+  const tileAt = (x: number, y: number) =>
+    x < 0 || y < 0 || x >= json.width || y >= json.height
+      ? 0
+      : (objects[y * json.width + x] ?? 0);
+  const cells = houseFootprint(tileAt, door, HOUSE_TILE_IDS);
+  return cells.size > 0 ? { door, cells } : undefined;
+}
+
+/**
+ * The tiles of the house footprint the cottage leaves open: those its solid part does
+ * not touch (the upper roof's rows, and a column it does not reach). The map's
+ * collision keeps the placeholder's whole block; the scene opens these only when the
+ * cottage draws.
+ */
+export function cottageOpenTiles(
+  json: TiledMapJson,
+  art: CottageArt = COTTAGE_ART,
+  anchor?: readonly [number, number],
+): { x: number; y: number }[] {
+  const house = houseOf(json);
+  if (!house) return [];
+  const ts = json.tilewidth;
+  const at = placeCottage(house.door, ts, art, anchor);
+  const sx0 = at.left + art.solid.x;
+  const sy0 = at.top + art.solid.y;
+  const sx1 = sx0 + art.solid.w;
+  const sy1 = sy0 + art.solid.h;
+  const out: { x: number; y: number }[] = [];
+  for (const key of house.cells) {
+    const [x, y] = key.split(",").map(Number) as [number, number];
+    const touches =
+      x * ts < sx1 && (x + 1) * ts > sx0 && y * ts < sy1 && (y + 1) * ts > sy0;
+    if (!touches) out.push({ x, y });
+  }
+  return out.sort((a, b) => a.y - b.y || a.x - b.x);
 }

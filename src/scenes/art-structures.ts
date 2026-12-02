@@ -1,8 +1,8 @@
 import {
   COTTAGE_ART,
-  COTTAGE_MAPS,
+  cottageDraws,
   cottageKey,
-  houseFootprint,
+  houseOf,
   placeCottage,
 } from "../core/cottage";
 import { artAnchor } from "./art-sheets";
@@ -21,8 +21,8 @@ const IDS = [TILE.wall, TILE.roof, TILE.door, TILE.bed, TILE.scroll, TILE.bin];
 /**
  * What is built under the sky: house fronts, roofs, doors, stone walls, cliffs, bridges
  * and the bin (note 99). It paints only outdoor maps; `art-interiors.ts` paints the rest.
- * For now it stamps the old one picture tiles, except the farmhouse on the Standard farm
- * at the first house tier, when a sheet gave the season's cottage (note 119 step 7).
+ * For now it stamps the old one picture tiles, except the farmhouse when `cottageDraws`
+ * (note 119 step 7).
  */
 export const structuresPass: MapArtPass = {
   paint(env) {
@@ -55,34 +55,19 @@ export const structuresPass: MapArtPass = {
   },
 };
 
-/** The house door cell: the map's `house` exit. */
-function houseDoor(env: MapArtEnv): { x: number; y: number } | undefined {
-  for (const layer of env.json.layers)
-    for (const o of layer.objects ?? [])
-      if (o.name === "house")
-        return { x: Math.floor(o.x / env.ts), y: Math.floor(o.y / env.ts) };
-  return undefined;
-}
-
 /**
  * Draw the cottage as one depth sorted sprite over the house footprint, and return the
  * footprint's cells so they are not stamped. Empty when the placeholder stays.
  */
 function paintCottage(env: MapArtEnv): Set<string> {
   const none = new Set<string>();
-  if (!COTTAGE_MAPS.includes(env.mapId) || (env.houseTier ?? 0) > 0)
-    return none;
   const key = cottageKey(env.season);
-  if (!env.scene.textures.exists(key)) return none;
-  const door = houseDoor(env);
-  if (!door) return none;
-  const cells = houseFootprint((x, y) => env.tile(x, y), door, [
-    TILE.wall,
-    TILE.roof,
-    TILE.door,
-  ]);
-  if (cells.size === 0) return none;
-  const at = placeCottage(door, env.ts, COTTAGE_ART, artAnchor(key));
+  const hasSheet = env.scene.textures.exists(key);
+  if (!cottageDraws({ mapId: env.mapId, houseTier: env.houseTier, hasSheet }))
+    return none;
+  const house = houseOf(env.json);
+  if (!house) return none;
+  const at = placeCottage(house.door, env.ts, COTTAGE_ART, artAnchor(key));
   env.add(
     env.scene.add
       .image(at.x, at.y, key)
@@ -91,5 +76,5 @@ function paintCottage(env: MapArtEnv): Set<string> {
       // The player behind the cottage sees through it, as behind a big tree.
       .setData(WOOD_CANOPY_DATA, at.fadeRow),
   );
-  return cells;
+  return house.cells;
 }
