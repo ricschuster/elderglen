@@ -20,9 +20,10 @@ The grass pieces are recoloured turf to meadow and the wet bed is the tilled pie
 recoloured soil to wet (dualgrid-rules.json `recolour`), so the sheets hold final tones.
 The grass shade sheet is a mask: opaque black where the lip sends the ground beneath one
 step down (rules `lip`). RGBA cannot step a palette ramp, so the lip comes pre-coloured:
-`ground-<g>-lip-spring` (field earth and path) holds the same pieces under keys
+`ground-<g>-lip-spring` (field earth, path, tilled and wet soil) holds the same pieces under keys
 `ground-<g>-lip-spring-<piece>`, every pixel one step down by the rules `lip.step_down`
-table. The painter draws them through the shade mask, under the grass (note 119 step 6).
+table. The painter draws them through the shade mask, under the grass (note 119 step 6;
+the tilled and wet lips where the live soil layer meets grass, part B).
 """
 import json
 import os
@@ -60,8 +61,14 @@ GROUNDS = [
     ("water", "terrain/water-spring.png", None),
 ]
 SHADE = ("grass-shade", "terrain/grass-shade-spring.png")
-# The grounds the grass lip falls on, exported once more one step down (rules lip).
-LIPS = [("earth", "terrain/earth-spring.png"), ("path", "terrain/path-spring.png")]
+# The grounds the grass lip falls on, exported once more one step down (rules lip):
+# (ground, source sheet, recolour ground in the rules or None).
+LIPS = [
+    ("earth", "terrain/earth-spring.png", None),
+    ("path", "terrain/path-spring.png", None),
+    ("tilled", "terrain/tilled-spring.png", None),
+    ("wet", "terrain/tilled-spring.png", "wet"),
+]
 
 
 def pack(cells, cell):
@@ -118,8 +125,10 @@ def ground(g, src, recolour, rules, pal):
           [f"ground-{g}-spring-{n}" for n in names])
 
 
-def lip(g, src, rules, pal):
+def lip(g, src, recolour, rules, pal):
     idx, cell, names = px.read_sheet(os.path.join(SRC, src))
+    if recolour:
+        idx = px.recolour_lut(rules["recolour"][recolour])[idx]
     idx = px.step_lut(rules["lip"]["step_down"])[idx]
     cells = px.sheet_cells(idx, cell, names)
     sheet, _ = pack([cells[n] for n in names], cell)
@@ -145,8 +154,8 @@ def main():
     for g, src, rec in GROUNDS:
         ground(g, src, rec, rules, pal)
     shade(*SHADE)
-    for g, src in LIPS:
-        lip(g, src, rules, pal)
+    for g, src, rec in LIPS:
+        lip(g, src, rec, rules, pal)
 
 
 if __name__ == "__main__":

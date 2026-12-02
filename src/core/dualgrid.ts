@@ -200,34 +200,98 @@ export function placeGround(
   ground: string,
   cells: ReadonlySet<string>,
 ): PlacedPiece[] {
+  const spots: Spot[] = [];
+  for (let y = 0; y <= height; y++)
+    for (let x = 0; x <= width; x++) spots.push({ x, y });
+  return placeGroundAt(width, height, has, ground, cells, spots);
+}
+
+/** A spot of the dual grid (a map cell corner), 0 <= x <= width, 0 <= y <= height. */
+export interface Spot {
+  x: number;
+  y: number;
+}
+
+/**
+ * The pieces of one ground on the given spots only, in their order: the same choice as
+ * `placeGround` makes for those spots, so a live layer can redraw just the spots around
+ * a change (`spotsNear`).
+ */
+export function placeGroundAt(
+  width: number,
+  height: number,
+  has: HasGround,
+  ground: string,
+  cells: ReadonlySet<string>,
+  spots: Iterable<Spot>,
+): PlacedPiece[] {
   const clamp = (v: number, n: number) => Math.min(n - 1, Math.max(0, v));
   const hasAt: HasGround = (x, y) => has(clamp(x, width), clamp(y, height));
   const suffix = DIAGONAL.strip.suffix;
   const out: PlacedPiece[] = [];
-  for (let y = 0; y <= height; y++)
-    for (let x = 0; x <= width; x++) {
-      const got = choosePiece(hasAt, x, y);
-      if (!got) continue;
-      let names: (string | null)[] = stripNames(
-        got.names,
-        hasAt,
-        x,
-        y,
-        ground,
-      ).map(
-        (n) =>
-          pickVariant(cells, n, x, y, ground) ??
-          (n.endsWith(suffix)
-            ? pickVariant(cells, n.slice(0, -suffix.length), x, y, ground)
-            : null),
-      );
-      if (
-        names.includes(null) &&
-        !(got.names.length === 1 && got.names[0] === got.plain)
-      )
-        names = [pickVariant(cells, got.plain, x, y, ground)];
-      if (names.includes(null)) continue;
-      for (const name of names as string[]) out.push({ name, x, y });
-    }
+  for (const { x, y } of spots) {
+    const got = choosePiece(hasAt, x, y);
+    if (!got) continue;
+    let names: (string | null)[] = stripNames(
+      got.names,
+      hasAt,
+      x,
+      y,
+      ground,
+    ).map(
+      (n) =>
+        pickVariant(cells, n, x, y, ground) ??
+        (n.endsWith(suffix)
+          ? pickVariant(cells, n.slice(0, -suffix.length), x, y, ground)
+          : null),
+    );
+    if (
+      names.includes(null) &&
+      !(got.names.length === 1 && got.names[0] === got.plain)
+    )
+      names = [pickVariant(cells, got.plain, x, y, ground)];
+    if (names.includes(null)) continue;
+    for (const name of names as string[]) out.push({ name, x, y });
+  }
   return out;
+}
+
+/**
+ * How far, in spots, a spot's choice looks at other spots' corner masks: the 45 degree
+ * run needs `min_run - 1` spots each way, the corner guard `min_straight_run` along an
+ * axis, and the strip rule the cells next to its corners (1).
+ */
+export const SPOT_REACH = Math.max(
+  DIAGONAL.min_run - 1,
+  DIAGONAL.guard.min_straight_run,
+  1,
+);
+
+/**
+ * The spots whose pieces can change when the given map cells change, each once, in rows:
+ * every spot within `SPOT_REACH` of the four spots around a changed cell, kept on the map
+ * (0 to width, 0 to height). A cell's own spots are (x, y) to (x + 1, y + 1).
+ */
+export function spotsNear(
+  changed: Iterable<Spot>,
+  width: number,
+  height: number,
+): Spot[] {
+  const seen = new Set<number>();
+  const row = width + 1;
+  for (const c of changed)
+    for (
+      let y = Math.max(0, c.y - SPOT_REACH);
+      y <= Math.min(height, c.y + 1 + SPOT_REACH);
+      y++
+    )
+      for (
+        let x = Math.max(0, c.x - SPOT_REACH);
+        x <= Math.min(width, c.x + 1 + SPOT_REACH);
+        x++
+      )
+        seen.add(y * row + x);
+  return [...seen]
+    .sort((a, b) => a - b)
+    .map((i) => ({ x: i % row, y: Math.floor(i / row) }));
 }

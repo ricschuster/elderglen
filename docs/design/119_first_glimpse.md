@@ -210,3 +210,23 @@ One task at a time, each by one sub-agent, checked before the next starts.
   grass is the `full` variants only and the flowers tiles show plain grass; the water
   keeps its square placeholder, with the grass fringe over its edge and no lip on it.
   Tilled soil is part B.
+- **Step 6, part B (tilled soil, dry and wet).** On the same farm in spring, when the
+  ground of part A was painted and the soil sheets are there, tilled soil is a live dual
+  grid layer (`SoilLayer`, `src/scenes/soil-layer.ts`): one map sized canvas over the
+  painted ground, under the plots' fertilizer and crops; `drawSoil` syncs it instead of
+  placing the per tile `soil-dry` and `soil-wet` pictures. `SoilBeds`
+  (`src/core/soilbeds.ts`) keeps the soil it last drew, cell by cell (none, dry, wet); on
+  each redraw it compares the plots and lists only the spots around the cells that
+  changed (`spotsNear` in `dualgrid.ts`: every spot within `SPOT_REACH`, 2, of the
+  cell's four spots, how far the 45 degree run, the corner guard and the strip rule
+  look), and `placeGroundAt` picks the pieces for those spots alone. Each spot owns one
+  16 px square of the canvas, so it is cleared and drawn again on its own: the dry bed
+  (every tilled cell), the wet bed over it (watered cells, so a watered patch gets its
+  own soft edge), and where grass meets the bed, the soil one step down under the grass
+  shade mask and the grass pieces again, so the fringe hangs over the bed as over field
+  earth. `npm run art:export` adds `ground-tilled-lip-spring` and `ground-wet-lip-spring`
+  for that lip. Hoeing, watering, harvesting and the night's drying or reverting all go
+  through the same compare. A test edits random beds and checks no piece changes outside
+  the listed spots; in the browser, the layer drawn change by change matched one drawn
+  whole, byte for byte. The greenhouse, other maps, other seasons and "Glimpse art off"
+  keep the per tile pictures.

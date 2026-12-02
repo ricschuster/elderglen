@@ -12,15 +12,19 @@ import {
   type MapArtPass,
 } from "./mapart";
 import { TILES_KEY } from "./placeholder-textures";
+import { setSoilLayer, SOIL_SHEETS, SoilLayer } from "./soil-layer";
 
 /**
  * The land under the sky: grass, flowers, paths, water, bare earth and the trees drawn
  * in the map (note 99). It paints only outdoor maps. For now it stamps the old one
  * picture tiles, except on a farm map in spring: the edge woods (note 119 step 4) and the
- * grass, path and field earth from the dual grid sheets (note 119 step 6).
+ * grass, path and field earth from the dual grid sheets (note 119 step 6), with the
+ * live tilled soil layer over them (`soil-layer.ts`, step 6 part B).
  */
 export const terrainPass: MapArtPass = {
   paint(env) {
+    // A new map: the live soil layer is the old map's until this map's ground makes one.
+    if (env.index === 0) setSoilLayer(env.scene, undefined);
     if (!env.outdoors) return;
     const woods = paintWoods(env);
     const ground = paintGround(env);
@@ -125,6 +129,26 @@ function paintGround(env: MapArtEnv): boolean {
 
   stampPlaceholder(env, TILES_KEY, [TILE.water]);
   draw(env.ctx, grass, GROUND_SHEETS.grass);
+
+  // Tilled soil, dry and wet, is drawn live over this ground (part B), when its sheets
+  // are there; `drawSoil` then syncs it instead of placing per tile soil pictures.
+  const soil = Object.fromEntries(
+    Object.entries(SOIL_SHEETS).map(([k, prefix]) => [
+      k,
+      sheetPieces(env, prefix),
+    ]),
+  ) as Record<keyof typeof SOIL_SHEETS, Set<string>>;
+  if (SoilLayer.ready(soil)) {
+    const layer = new SoilLayer(env.scene, width, height, ts, soil, {
+      has: isGrass,
+      grass: pieces.grass,
+      shade: pieces.shade,
+      grassPrefix: GROUND_SHEETS.grass,
+      shadePrefix: GROUND_SHEETS.shade,
+    });
+    env.add(layer.image);
+    setSoilLayer(env.scene, layer);
+  }
   return true;
 }
 
