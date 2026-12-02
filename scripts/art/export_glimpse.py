@@ -14,8 +14,10 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   bottom centre, the trunk base anchor at (24, 79)
   art/buildings/buildings-spring  building-cottage-spring, one 118 by 70 cell
   art/objects/objects-spring      rock-stone-spring-<a..d>, rock-boulder-spring-<a, b>
-                                  and weed-spring-<a..d> (step 10.6), 22 by 17 cells,
-                                  each picture bottom centre, anchored there
+                                  and weed-spring-<a..d> (step 10.6), stump-felled-spring,
+                                  stump-large-spring and log-hollow-spring (step 10.7),
+                                  32 by 28 cells, each picture bottom centre, anchored
+                                  there
   art/ground/ground-<g>-spring    ground-<g>-spring-<piece>, 16 by 16 cells, in the
                                   source sheet's order (dual grid pieces 1 to 15 first)
 
@@ -80,6 +82,11 @@ CLUTTER = [
     ("weed-spring-b", "objects/weed-b.png"),
     ("weed-spring-c", "objects/weed-c.png"),
     ("weed-spring-d", "objects/weed-d.png"),
+    # Wood clutter (step 10.7): the stump a felled tree leaves (1 tile), and the large
+    # stump and the hollow log, each one picture over its 2 by 2 block.
+    ("stump-felled-spring", "objects/stump-felled.png"),
+    ("stump-large-spring", "objects/stump-large.png"),
+    ("log-hollow-spring", "objects/log-hollow.png"),
 ]
 
 # Ground sheets: (ground, source sheet, recolour ground in the rules or None).
