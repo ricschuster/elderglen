@@ -110,9 +110,10 @@ def rock(c, salt):
         for x in range(w):
             i = cell[y, x]
             k = ident[i] + (0 if sd[i][2] else salt * 31)
-            base = 2 + (1 if h2(k, 7, 5) < 0.35 else 0) - (1 if h2(k, 8, 6) < 0.15 else 0)
-            if y > 38:
-                base -= 1 if h2(x, y, salt + 9) < (y - 38) / 14 else 0
+            base = 2 + (1 if h2(k, 7, 5) < 0.15 else 0) - (1 if h2(k, 8, 6) < 0.3 else 0)
+            if y > 30:
+                base -= 1 if h2(x, y, salt + 9) < (y - 30) / 20 else 0
+            base = max(1, base)
             s = base
             up = cell[y - 1, x] if y > ROCK_TOP else i
             left = cell[y, x - 1] if x > 0 else i
@@ -150,7 +151,7 @@ def lip(c, salt, x0=0, x1=None):
         top = 2 + int(h2(x, 0, salt + 10) * 3)
         if h2(x, 1, salt + 11) < 0.22:
             top -= 2        # a tuft
-        bottom = ROCK_TOP + 1 + int(h2(x, 2, salt + 12) * 3)
+        bottom = ROCK_TOP + 1 + int(h2(x // 3, 2, salt + 12) * 3) + int(h2(x, 2, salt + 15) * 2)
         for y in range(max(0, top), bottom + 1):
             if y == top:
                 s = 6
