@@ -160,7 +160,7 @@ export function grassZones(
  * noise (seeded by map id + ':mix', normalised by its weights) plus a per pixel hash
  * jitter, kept under its `share` quantile over the grass pixels, so they clump.
  */
-function mixMask(
+export function mixMask(
   width: number,
   height: number,
   mapId: string,
