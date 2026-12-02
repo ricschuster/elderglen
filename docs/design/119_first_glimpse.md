@@ -1007,3 +1007,50 @@ start).
     above the woods, so the bank there sits right under the tree line.
   - Pads are still look only (no bob, step 11.7) and some clusters sit near the middle of
     the pond only; none hug a shore, as real lilies tend to.
+- **Step 11.6, meadows and lawns (2026-12-02).** Seeded meadow patches and softer sunlit
+  lawns, as ruled. A game layer over the px port: `grasstones.ts` still draws what px
+  draws and its pins hold unchanged (only `mixMask` is now exported); the new pure module
+  `src/core/meadows.ts` works on its output.
+  - **Patches** (`meadowPatches`): seeded by the map id. One patch per 210 grass tiles,
+    split 40% edge (grass within 2 tiles of the edge woods, a wall, the cliff or the map
+    edge), 20% pond (within 2 of water), 27% tree (within 1 of a tree marker) and 13%
+    open grass (the rest, off the farmland where there is any); each a grass cell of its
+    kind picked by the seeded generator, radius 3 to 5.5 tiles, kept apart from the
+    others. On the standard farm: 16 patches (7 edge, 3 pond, 4 tree, 2 open) over 526
+    of the 3,335 open grass tiles (16%).
+  - **Density** (`meadowDensity`): per tile, 1 at a patch's middle falling straight to 0
+    at its rim, the rim bent in and out by 30% by a smooth noise so a patch is irregular;
+    0 off the grass (paths, earth, water, the woods, walls); times 0.6 on farmland, so
+    the fuller meadows sit off the field.
+  - **Flowers** (`meadowDecor`): px's clumps (`grassDecor`) kept inside a patch and
+    outside one with a 6% chance, the rare stray; then the meadow's own clumps on an 8 px
+    grid, kept with 1.5 times the density (capped at 1), picked, flipped and placed as px
+    does (salt map id + ':meadow'), at least px's 5 px inside the grass, overlapping
+    another clump by at most 2 px. Drawn top to bottom. On the farm: 744 clumps, 711 in
+    the meadows and 33 strays (px alone placed 584 over all grass).
+  - **Lawns** (`softenSunlit`): of px's sunlit pixels only a clumped 45% stay (the mix
+    pattern, seeded by map id + ':lawn'), a part step up as the shade is a part step
+    down; the shade is untouched. The live soil layer's fringe uses the same zones.
+  The painter (`paintGrassTones` in `src/scenes/art-terrain.ts`) reads the meadow map
+  from the farm (`meadowMapOf`: the objects layer's woods and walls, the water, the tree
+  markers, the soil flag). Tilled beds cover the ground as before, so a bed hoed in a
+  meadow hides its flowers. Look only: no rule, map or collision changed. Tests:
+  `tests/meadows.test.ts` (same patches every time, the kinds' split, density 0 off the
+  grass and highest in the middle, a meadow share of 10 to 35%, strays rare, the clumps
+  on grass and denser in the middle than at the rim, the sunlit share kept and the shade
+  as px). Review: `art-source/build/review/look-meadows-sheet.png` (git-ignored), before
+  and after: a meadow by the west edge, on the large pond's north shore, in the pine
+  stand, in open grass, plain grass with a stray, and a sunlit lawn mid-farm at zoom 1,
+  from `LOOK_MEADOWS=1 LOOK_TAG=look-meadows-after node scripts/playtest/look-grass.mjs`
+  (the before shots with the previous painter checked out; 0 console errors). Weak spots:
+  - The meadows are white and yellow dots of the same six stamps as before, only
+    gathered; a meadow has no taller grass or tone of its own, so at zoom 1 it reads as
+    speckle rather than a flowery patch.
+  - Picks are by kind only: "open" landed one patch in the north west corner by the
+    cliff and one by the large pond's west shore, and the tree patches are mostly in the
+    pine stand, so the scattered field trees have none.
+  - A patch's rim is soft (density falls to 0), so the outline reads as a thinning, not
+    an edge; with few patches some views show no meadow at all.
+  - Flowers still sit under clutter and stumps alike, and the debris trees on farmland
+    count as trees, so a patch can sit on land the player clears and tills.
+  - The woods floor and the faded tree picture still take no zones (as at step 10.2).
