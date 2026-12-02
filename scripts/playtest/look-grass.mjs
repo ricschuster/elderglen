@@ -17,6 +17,9 @@
 // their stumps show, then shoots the stand's logs and large stumps, the east stumps,
 // and the player just behind and just in front of a large stump
 // (LOOK_TAG=look-stumps-after LOOK_STUMPS=1).
+// Step 10.8 (look sheet): LOOK_GLIMPSE=1 shoots the step 8 set of views, crops at mixed
+// stages in the south bed, and a last zoomed out overview of the whole farm
+// (LOOK_TAG=look-glimpse LOOK_GLIMPSE=1).
 //   node scripts/playtest/look-grass.mjs
 import { writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
@@ -26,6 +29,7 @@ const ponds = process.env.LOOK_PONDS === "1";
 const pines = process.env.LOOK_PINES === "1";
 const rocks = process.env.LOOK_ROCKS === "1";
 const stumps = process.env.LOOK_STUMPS === "1";
+const glimpse = process.env.LOOK_GLIMPSE === "1";
 const OFF_KEY = "elderglen-debug-glimpse-art-off";
 const off = process.env.GLIMPSE_OFF === "1";
 const TAG = process.env.LOOK_TAG ?? "look-grass";
@@ -87,6 +91,12 @@ await farm(
       if (pl && t.x < 68) pl.wateredToday = true;
       if (pl && t.x >= 45 && t.x <= 48)
         s.farm.plant(t.x, t.y, "parsnip", "spring");
+      // LOOK_GLIMPSE: a crop per row in the south bed, older to the east.
+      if (pl && a.crops && t.y >= 25 && t.x >= 65 && t.x <= 71) {
+        const id = a.crops[t.y - 25];
+        if (s.farm.plant(t.x, t.y, id, "spring") && pl.crop)
+          pl.crop.daysGrown = (t.x - 65) * 2;
+      }
     }
     // Two felled trees east of the stand (LOOK_STUMPS), so the 1 tile stump shows.
     for (const t of a.felled) {
@@ -105,6 +115,9 @@ await farm(
   {
     beds,
     earthBeds,
+    crops: glimpse
+      ? ["parsnip", "potato", "cauliflower", "green-bean", "kale"]
+      : undefined,
     felled: stumps
       ? [
           { x: 50, y: 42 },
@@ -117,46 +130,60 @@ await farm((g, f) => f.scene.restart({ map: "farm" }));
 await sleepMs(1500);
 const SPOTS = off
   ? [["off-yard", 62, 16]]
-  : stumps
+  : glimpse
     ? [
-        ["stand", 11, 41],
-        ["east", 48, 41],
-        ["behind", 48, 43],
-        ["front", 49, 46],
+        ["yard", 62, 16],
+        ["mid", 38, 32],
+        ["stone-field", 63, 50],
+        ["pines", 11, 43],
+        ["pond-small", 73, 26],
+        ["pond-big", 37, 62],
+        ["woods-south", 50, 63],
+        ["woods-east", 78, 40],
+        ["north-greenhouse", 30, 14],
+        ["north-cave", 38, 5],
+        ["beds", 68, 27],
       ]
-    : rocks
+    : stumps
       ? [
-          ["stone-field", 63, 50],
-          ["meadow", 40, 25],
-          ["yard", 62, 16],
+          ["stand", 11, 41],
+          ["east", 48, 41],
+          ["behind", 48, 43],
+          ["front", 49, 46],
         ]
-      : pines
+      : rocks
         ? [
-            ["pines-north", 12, 33],
-            ["pines-mid", 11, 43],
-            ["pines-south", 18, 55],
+            ["stone-field", 63, 50],
+            ["meadow", 40, 25],
+            ["yard", 62, 16],
           ]
-        : ponds
+        : pines
           ? [
-              ["pond-small", 73, 26],
-              ["pond-big", 37, 62],
+              ["pines-north", 12, 33],
+              ["pines-mid", 11, 43],
+              ["pines-south", 18, 55],
             ]
-          : soil
+          : ponds
             ? [
-                ["earth", 62, 47],
-                ["grass", 68, 24],
+                ["pond-small", 73, 26],
+                ["pond-big", 37, 62],
               ]
-            : [
-                ["1-yard", 62, 16],
-                ["2-beds-grass", 68, 27],
-                ["3-beds-edge", 46, 22],
-                ["4-mid", 38, 32],
-                ["5-west", 10, 40],
-                ["6-stone-field", 63, 50],
-                ["7-north", 36, 10],
-                ["8-south-pond", 20, 52],
-                ["9-meadow", 64, 8],
-              ];
+            : soil
+              ? [
+                  ["earth", 62, 47],
+                  ["grass", 68, 24],
+                ]
+              : [
+                  ["1-yard", 62, 16],
+                  ["2-beds-grass", 68, 27],
+                  ["3-beds-edge", 46, 22],
+                  ["4-mid", 38, 32],
+                  ["5-west", 10, 40],
+                  ["6-stone-field", 63, 50],
+                  ["7-north", 36, 10],
+                  ["8-south-pond", 20, 52],
+                  ["9-meadow", 64, 8],
+                ];
 for (const [tag, x, y] of SPOTS) {
   await farm(
     (g, f, s, a) => {
@@ -174,6 +201,29 @@ for (const [tag, x, y] of SPOTS) {
   });
   writeFileSync(`${OUT}/shots/${TAG}-${tag}.json`, JSON.stringify(view));
   log(`${tag}: shot`);
+}
+if (glimpse) {
+  // The whole farm, zoomed out to fit the window; the HUD stays on top.
+  const view = await farm((g, f) => {
+    const c = f.cameras.main;
+    const w = f.map.width * 16;
+    const h = f.map.height * 16;
+    c.stopFollow();
+    c.removeBounds();
+    const zoom = Math.min(c.width / w, c.height / h);
+    c.setZoom(zoom);
+    c.centerOn(w / 2, h / 2);
+    // worldView updates on the next render, so work the corner out here.
+    return {
+      x: w / 2 - c.width / zoom / 2,
+      y: h / 2 - c.height / zoom / 2,
+      zoom,
+    };
+  });
+  await sleepMs(800);
+  await p.screenshot({ path: `${OUT}/shots/${TAG}-overview.png` });
+  writeFileSync(`${OUT}/shots/${TAG}-overview.json`, JSON.stringify(view));
+  log("overview: shot");
 }
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
 if (errs.length) log(`console errors:\n  ${errs.join("\n  ")}`);
