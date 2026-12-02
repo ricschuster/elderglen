@@ -36,12 +36,17 @@
 // shoots the bed, a closer view of it with the player beside it, and the bin by the
 // yard (LOOK_TAG=look-crops-after LOOK_CROPS=1; the before shots with the crops sheet
 // moved aside).
+// Step 11.5 (ponds, second pass): LOOK_PONDS2=1 shoots the two ponds at zoom 2 with the
+// player on the south bank (as LOOK_PONDS), then each pond whole at zoom 1 centred on it,
+// `-z1-pond-small` and `-z1-pond-big` (LOOK_TAG=look-ponds2-after LOOK_PONDS2=1; the
+// before shots with the previous map and painter checked out).
 //   node scripts/playtest/look-grass.mjs
 import { writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
 
 const soil = process.env.LOOK_SOIL === "1";
-const ponds = process.env.LOOK_PONDS === "1";
+const ponds2 = process.env.LOOK_PONDS2 === "1";
+const ponds = process.env.LOOK_PONDS === "1" || ponds2;
 const pines = process.env.LOOK_PINES === "1";
 const rocks = process.env.LOOK_ROCKS === "1";
 const stumps = process.env.LOOK_STUMPS === "1";
@@ -298,6 +303,32 @@ async function shoot(spots) {
   }
 }
 await shoot(SPOTS);
+if (ponds2)
+  for (const [tag, x, y] of [
+    ["z1-pond-small", 73, 22],
+    ["z1-pond-big", 37, 55],
+  ]) {
+    // The pond whole at zoom 1, the camera centred on it (the HUD stays on top).
+    const view = await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        c.stopFollow();
+        c.removeBounds();
+        c.setZoom(1);
+        c.centerOn((a.x + 0.5) * 16, (a.y + 0.5) * 16);
+        return {
+          x: (a.x + 0.5) * 16 - c.width / 2,
+          y: (a.y + 0.5) * 16 - c.height / 2,
+          zoom: 1,
+        };
+      },
+      { x, y },
+    );
+    await sleepMs(800);
+    await p.screenshot({ path: `${OUT}/shots/${TAG}-${tag}.png` });
+    writeFileSync(`${OUT}/shots/${TAG}-${tag}.json`, JSON.stringify(view));
+    log(`${tag}: shot`);
+  }
 if (walls) {
   // The hedgerows by the south exit: the camera lifted so row 64 clears the toolbar.
   await farm((g, f) => {
