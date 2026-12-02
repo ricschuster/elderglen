@@ -60,9 +60,22 @@ export const canopyRect = (
   bottom: footY - baseUp,
 });
 
-/** Whether feet at (`x`, `y`) are behind the canopy: inside its area, above the trunk base row. */
-export const behindCanopy = (r: CanopyRect, x: number, y: number): boolean =>
-  x >= r.left && x < r.right && y >= r.top && y < r.bottom;
+/**
+ * Whether the canopy covers a figure whose feet are at (`x`, `y`): the feet are above
+ * the trunk base row and below the top, and the figure's body, `halfWidth` px either
+ * side of the feet, overlaps the area across. With `halfWidth` 0 only the feet count.
+ * Every canopy that covers the player fades, all by the same amount (note 119 step 10).
+ */
+export const behindCanopy = (
+  r: CanopyRect,
+  x: number,
+  y: number,
+  halfWidth = 0,
+): boolean =>
+  x + halfWidth >= r.left &&
+  x - halfWidth < r.right &&
+  y >= r.top &&
+  y < r.bottom;
 
 /** The tiles (`tileSize` px) the area touches, as [x, y] pairs, so a lookup by the feet's tile finds it. */
 export function canopyTiles(
@@ -77,4 +90,23 @@ export function canopyTiles(
   for (let y = y0; y <= y1; y++)
     for (let x = x0; x <= x1; x++) out.push([x, y]);
   return out;
+}
+
+/** The light leaf green a faded canopy's colours move toward (note 119 step 10). */
+export const FADE_TONE: readonly [number, number, number] = [196, 228, 150];
+/** How far toward `FADE_TONE` each colour moves, 0 to 1. */
+export const FADE_TONE_MIX = 0.4;
+
+/**
+ * The colour a canopy pixel takes while the tree is faded (note 119 step 10): moved
+ * part way toward a light leaf green, so the see-through tree reads light green over
+ * any ground instead of its dark outlines and shade greying the ground under it.
+ */
+export function fadedTone(
+  r: number,
+  g: number,
+  b: number,
+): [number, number, number] {
+  const mix = (c: number, t: number) => Math.round(c + (t - c) * FADE_TONE_MIX);
+  return [mix(r, FADE_TONE[0]), mix(g, FADE_TONE[1]), mix(b, FADE_TONE[2])];
 }

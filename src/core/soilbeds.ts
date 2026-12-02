@@ -4,7 +4,7 @@
  * update says which spots changed: the spots around each cell that was hoed, watered,
  * dried or cleared (`spotsNear`), not the whole map. Free of Phaser and the DOM.
  */
-import { spotsNear, type Spot } from "./dualgrid";
+import { spotsNear, type HasGround, type Spot } from "./dualgrid";
 
 /** A cell's soil: none, tilled and dry, or tilled and watered. */
 export const SOIL = { none: 0, dry: 1, wet: 2 } as const;
@@ -73,4 +73,13 @@ export class SoilBeds {
     this.cells = next;
     return changed.length ? spotsNear(changed, this.width, this.height) : [];
   }
+}
+
+/**
+ * The grass that hangs over the beds (note 119 step 9): the map's grass, less the cells
+ * that are tilled. Grass tills, so a bed may lie on a grass cell; the fringe is laid round
+ * the bed and not over it. Once the bed is gone the cell is grass again, as the map has it.
+ */
+export function grassBesideBeds(grass: HasGround, beds: SoilBeds): HasGround {
+  return (x, y) => grass(x, y) && !beds.tilled(x, y);
 }

@@ -1,0 +1,85 @@
+# Agent workflow
+
+How Claude works through a list of build items with sub-agents. Set by the owner on
+2026-12-02. `CLAUDE.md` points here; read it before starting the first sub-agent of a
+session.
+
+## Shape
+
+- **Claude coordinates; sub-agents build.**
+  - Claude settles the design with the owner and writes the rulings into the design note.
+  - Claude briefs one sub-agent per work package and checks its result: the report and
+    the review image.
+  - Claude does the handoff and the pull request.
+- **One sub-agent at a time, one work package each.** The next one starts only after
+  Claude has checked the last one.
+- **One branch and one pull request per session** (`CLAUDE.md` working rules). Sub-agents
+  commit on that branch, one commit per logical step, and never push or open a pull
+  request.
+
+## Sizing a work package
+
+- **About 150k tokens per sub-agent.** This is a sizing target, not a hard cap, because an
+  agent cannot see its own count.
+- One item with a clear finish line, and the files it should read named in the brief.
+- **Time box:** about 45 to 60 minutes and at most one rerun of a failing check. If the
+  work grows past the item, the agent stops, commits what works and lists the rest as
+  follow-ups.
+- **Final report** under about 40 lines: what changed, check results with exact pass and
+  fail, the review image path, and judgement calls.
+- Claude notes each agent's token use. If packages keep running over, Claude makes them
+  smaller.
+
+## Checks, in tiers
+
+The full suite and the bot playtests run once per pull request, not once per sub-agent.
+
+- **Sub-agent, every item:**
+  - `npm run format:check`, `npm run lint`, `npm run typecheck`;
+  - `npx markdownlint-cli <changed .md files>` when it edits docs (CI's repo-hygiene job
+    runs it; `npm run check` does not);
+  - `npx vitest related <changed files> --run --maxWorkers=4`, plus any new tests;
+  - the item's look run (review images in `art-source/build/review/`).
+- **Sub-agent, only when the item changes rules or map markers:** one targeted playtest,
+  which the brief names. No full suite, no build, no sims.
+- **Claude, before the pull request:**
+  - the full `npx vitest run --maxWorkers=4` and `npm run build`;
+  - smoke, farmstead, pond and a short expert run (`MAX_DAY=3`), about three at a time in
+    the background, not a big parallel sweep (the machine has frozen under heavy load);
+  - one fix commit per failure; the commit per step history shows which item caused it.
+- **Overnight or after the pull request:** the full 84 day expert playtest and sim sweeps,
+  in the background. Their results go into the next handoff.
+
+CI runs the gates again on the pull request.
+
+## Brief checklist
+
+Every sub-agent brief:
+
+- tells it to read `CLAUDE.md` first;
+- names the note section and the owner's rulings, which it must not change;
+- lists the deliverables;
+- names its checks from the tiers above, and the targeted playtest if one is needed;
+- gives the review image path;
+- says what to add under Built in the note;
+- names the branch, says to commit per step with the attribution lines, and not to push
+  or open a pull request;
+- says to wrap every long command in `timeout` and to leave no background job it does not
+  wait on;
+- says to reuse a running dev server on port 5173 and not kill it;
+- gives the time box and the token target;
+- says to leave untracked files it did not make alone;
+- says never to commit Stardew pixels (ADR 0002).
+
+## Watching agents
+
+When a sub-agent starts, Claude runs a background watchdog. It fires if the agent's
+output file has not changed for about 25 minutes. Claude stops the watchdog when the agent
+reports.
+
+The output file does not change while the agent waits on a long foreground command, so a
+playtest or sim under `timeout` also sets the watchdog off. When it fires, Claude checks
+what the agent is running (`ps`, with elapsed time) and the latest commits:
+
+- a live command under `timeout` is fine; Claude waits, without restarting the watchdog;
+- a dead or hung job is stopped.

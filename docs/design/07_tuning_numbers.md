@@ -578,6 +578,16 @@ Full rules in `36_gathering_trees_sap_fiber.md`.
   the 2,986 soil tiles the clutter may use (about 46 percent). The weed and twig markers
   are not yet seeded on a new farm (only area maps read them). Was 250 trees, 45 stumps,
   200 rocks, 150 weeds, 400 twigs.
+- Standard farm pine stand (note 119 step 10.5, 2026-12-02, ours, placeholders): the
+  stand thinned to 51 grown pines (trunks staggered, none within 2 tiles across in the
+  same or next row, none within 1 across two rows away), 26 young pines, 14 large stumps
+  and 6 massive logs, each 2 by 2 (a log is 4 `log` tiles with one flag, steel axe, 8
+  Hardwood). The farm now has 141 grown trees (72 pine), 77 young, 42 large stumps and 6
+  logs. Day 1 wood at foraging level 0: 2,793 (was 3,100), Hardwood 132 (was 120).
+- Standard farm ground look (note 119 step 9, 2026-12-02, ours, placeholder): field earth
+  on 885 of the 5,200 map tiles (17 percent, target 15 to 20), 779 of them on the 3,448
+  tillable tiles; the other 2,669 tillable tiles draw as grass. Patches at least 8 tiles,
+  every earth tile in a 2 by 2 block of earth. Was 3,448 earth (66 percent).
 - Tree growth is Stardew's: 20 percent a night per stage, stage 4 twice as
   long, none in winter, fertilizer 5 days.
 - Sell prices (2026-10-31, Stardew's, from the saved Foraging and Fiber pages):

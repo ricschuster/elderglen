@@ -3,6 +3,8 @@ import {
   behindCanopy,
   canopyRect,
   canopyTiles,
+  FADE_TONE,
+  fadedTone,
   grownTreeKey,
   treeArtOf,
 } from "../src/core/treeart";
@@ -37,10 +39,32 @@ describe("canopy area", () => {
     expect(behindCanopy(r, 192, 150)).toBe(false);
     expect(behindCanopy(r, 168, 95)).toBe(false);
   });
+  it("counts a body beside the area as covered when it overlaps", () => {
+    expect(behindCanopy(r, 140, 150, 5)).toBe(true);
+    expect(behindCanopy(r, 196, 150, 5)).toBe(true);
+    expect(behindCanopy(r, 138, 150, 5)).toBe(false);
+    expect(behindCanopy(r, 197, 150, 5)).toBe(false);
+    expect(behindCanopy(r, 168, 176, 5)).toBe(false);
+  });
   it("lists the tiles it touches", () => {
     const tiles = canopyTiles(r, 16);
     expect(tiles).toHaveLength(15);
     expect(tiles[0]).toEqual([9, 6]);
     expect(tiles[14]).toEqual([11, 10]);
+  });
+});
+
+describe("faded canopy tone (note 119 step 10)", () => {
+  it("lifts a dark outline toward light green", () => {
+    const [r, g, b] = fadedTone(20, 40, 24);
+    expect(g).toBeGreaterThan(r);
+    expect(g).toBeGreaterThan(b);
+    expect(r + g + b).toBeGreaterThan(20 + 40 + 24 + 150);
+  });
+  it("keeps the fade tone itself", () => {
+    expect(fadedTone(...FADE_TONE)).toEqual([...FADE_TONE]);
+  });
+  it("keeps the order of light and dark", () => {
+    expect(fadedTone(60, 90, 50)[1]).toBeLessThan(fadedTone(120, 160, 90)[1]);
   });
 });

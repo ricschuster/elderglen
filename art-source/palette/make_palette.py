@@ -182,11 +182,21 @@ VARIANTS = {
     "home": {
         "meadow": ([160, 140, 118, 96, 86, 78, 70, 62], [55, 55, 54, 55, 52, 46, 40, 32],
                    [22, 33, 45, 56, 66, 76, 85, 92]),
-        "dirt": ([18, 24, 30, 34, 40], [55, 52, 48, 44, 30], [30, 42, 56, 66, 76]),
-        "earth": ([29, 31], [47, 46], [53, 59]),
-        "track": ([32, 33, 35], [44, 43, 42], [62, 65, 68]),
-        "grain": ([37, 38, 36], [38, 36, 36], [69, 72, 74]),
-        "soil": ([18, 22, 25, 26, 28], [55, 55, 52, 50, 46], [24, 34, 40, 43, 49]),
+        # Field earth (note 119 step 10.3, owner 2026-12-02): dirt 2 and the earth grain
+        # lifted about 6 in value and a touch warmer (hue 30 to 32), still muted (P1);
+        # dirt 0, 1, 3 and 4 kept. Was dirt 2 (30, 48, 56), earth (29, 31) (47, 46) (53, 59).
+        "dirt": ([18, 24, 32, 34, 40], [55, 52, 48, 44, 30], [30, 42, 62, 66, 76]),
+        "earth": ([31, 33], [47, 46], [59, 65]),
+        # The path stays half a step over the lifted field earth, its pebbles over the
+        # path (step 10.3; was track (32, 33, 35) (44, 43, 42) (62, 65, 68), grain
+        # (37, 38, 36) (38, 36, 36) (69, 72, 74)).
+        "track": ([33, 34, 36], [42, 41, 40], [68, 71, 74]),
+        "grain": ([37, 38, 36], [36, 34, 34], [75, 78, 80]),
+        # Dry tilled soil a clear step darker and browner than the field earth (step 10.3):
+        # bulk soil 2 at value 40, soil 3 the soft rim; soil 4 is only the field earth's
+        # lip under the grass now, lifted with the earth to stay about 6 under it.
+        # Was (18, 22, 25, 26, 28) (55, 55, 52, 50, 46) (24, 34, 40, 43, 49).
+        "soil": ([18, 22, 24, 26, 28], [56, 56, 55, 52, 46], [24, 34, 40, 44, 55]),
         "wet": ([18, 22, 25, 26, 28], [58, 56, 54, 52, 50], [17, 25, 29, 32, 36]),
         "leaf": ([170, 158, 140, 118, 100, 86, 74], [60, 62, 60, 58, 56, 52, 44],
                  [14, 22, 32, 43, 55, 68, 80]),

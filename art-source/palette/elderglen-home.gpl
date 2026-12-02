@@ -12,12 +12,12 @@ Columns: 8
 149 222  67	grass 5
  76  47  34	dirt 0
 107  74  51	dirt 1
-143 109  74	dirt 2
+158 123  82	dirt 2
 168 136  94	dirt 3
 194 174 136	dirt 4
-176 150 109	grain 0
-184 159 118	grain 1
-189 162 121	grain 2
+191 165 122	grain 0
+199 174 131	grain 1
+204 176 135	grain 2
  14  36  32	leaf 0
  21  56  43	leaf 1
  33  82  49	leaf 2
@@ -52,11 +52,11 @@ Columns: 8
 116 131 153	glass 1
 159 176 189	glass 2
 197 213 219	glass 3
- 61  38  28	soil 0
- 87  56  39	soil 1
-102  71  49	soil 2
-110  79  55	soil 3
-125  94  67	soil 4
+ 61  37  27	soil 0
+ 87  56  38	soil 1
+102  68  46	soil 2
+112  79  54	soil 3
+140 106  76	soil 4
  61  38  35	post 0
  87  49  35	post 1
 105  74  50	post 2
@@ -105,16 +105,16 @@ Columns: 8
 100 196  35	turf 5
 160 227  73	turf 6
 201 245 113	turf 7
-135 102  72	earth 0
-150 117  81	earth 1
+150 116  80	earth 0
+166 131  90	earth 1
  43  26  18	wet 0
  64  41  28	wet 1
  74  51  34	wet 2
  82  58  39	wet 3
  92  67  46	wet 4
-158 126  89	track 0
-166 134  94	track 1
-173 143 101	track 2
+173 141 101	track 0
+181 149 107	track 1
+189 159 113	track 2
  16  25  41	water 0
  27  44  61	water 1
  42  72  87	water 2

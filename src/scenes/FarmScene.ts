@@ -117,8 +117,12 @@ import {
   cottageKey,
   cottageOpenTiles,
 } from "../core/cottage";
-import { CanopyFade } from "./canopy";
-import { WOOD_CANOPY_DATA } from "./art-terrain";
+import { CanopyFade, FadeLayer } from "./canopy";
+import {
+  FADE_ALONE_DATA,
+  WOOD_CANOPY_DATA,
+  WOOD_SHADOW_DATA,
+} from "./art-terrain";
 import {
   WalkState,
   syncVillagers as syncVillagerSprites,
@@ -428,9 +432,15 @@ export class FarmScene extends Phaser.Scene {
   /** The pictures of things on the map, redrawn by `drawGround`. */
   sprites: Phaser.GameObjects.Image[] = [];
   /** The big tree sprites among `sprites` that fade with the player behind them (note 119). */
-  canopies = new CanopyFade();
+  /** The faded trees of both lists below, drawn as one see-through picture (note 119 step 10). */
+  private fadeLayer = new FadeLayer(() => {
+    const rt = this.add.renderTexture(0, 0, 1, 1);
+    this.uiCamera.ignore(rt);
+    return rt;
+  });
+  canopies = new CanopyFade(this.fadeLayer);
   /** The edge wood trees the map art drew, which fade the same way; kept until the map is redrawn (note 119 step 4). */
-  woodCanopies = new CanopyFade();
+  woodCanopies = new CanopyFade(this.fadeLayer);
   ground!: Phaser.GameObjects.Graphics;
   /** The light layer: glow rings of placed lights and the worn ring (note 89). */
   private glow!: Phaser.GameObjects.Graphics;
@@ -691,7 +701,11 @@ export class FarmScene extends Phaser.Scene {
       for (const o of drawn.objects) {
         const anchorY = o.data?.get(WOOD_CANOPY_DATA) as number | undefined;
         if (anchorY !== undefined && o instanceof Phaser.GameObjects.Image)
-          this.woodCanopies.add(o, anchorY, ts);
+          this.woodCanopies.add(o, anchorY, ts, {
+            alone: o.data?.get(FADE_ALONE_DATA) === true,
+            shadow: o.data?.get(WOOD_SHADOW_DATA) as
+              Phaser.GameObjects.Image | undefined,
+          });
       }
     this.wash = this.add.graphics().setDepth(DEPTH.decal + 1);
     world.push(this.ground, this.wash);

@@ -119,6 +119,8 @@ export function registerSheets(scene: Phaser.Scene, sheets: Sheet[]): void {
     s.file.names.forEach((key, i) => {
       if (textures.exists(key)) return;
       const r = cellRect(i, s.file.cell, img.width);
+      const size = s.file.sizes?.[key];
+      if (size) [r.w, r.h] = size;
       const t = textures.createCanvas(key, r.w, r.h)!;
       t.getContext().drawImage(img, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
       t.refresh();

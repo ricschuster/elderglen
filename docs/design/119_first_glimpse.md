@@ -140,9 +140,59 @@ One task at a time, each by one sub-agent, checked before the next starts.
 
 ## Open rulings
 
-- **More grass** (owner, 2026-12-01, after the step 8 look): the day 1 farm is mostly grass,
-  with less bare earth than Stardew; some dirt stays, in irregular shapes. To design next
-  session.
+- None. More grass was ruled 2026-12-01 and designed 2026-12-02 (step 9 below).
+
+## Step 9: more grass (owner, 2026-12-01 and 2026-12-02)
+
+The step 8 look showed a brown dirt lot. The owner ruled for a farm that is mostly grass,
+with less bare earth than Stardew and some dirt kept in irregular shapes. Decided 2026-12-02:
+
+- **Grass tills.** Whether a tile is farmable no longer depends on what it shows. Every
+  tile that is tillable today stays tillable (about 3,448 on the standard farm), whether it
+  draws as grass or earth; hoeing grass makes soil there. Grass that is not farmable today
+  (edges, the house yard) stays not farmable. Tillable is a map flag apart from the ground
+  look, so the sim, playtests and tuning keep the same farmland.
+- **Earth stays in worn places**, about 15 to 20% of the farm: irregular patches around the
+  house yard and door, along the paths, through the stone field, under debris clusters, and
+  a few scattered blobs. Everything else farmable draws as grass.
+- **Shapes from a seeded script.** A one-off seeded script in `scripts/drafts/` (like
+  `zone-farm-markers.mjs`) grows noise blobs from those anchors and writes the ground look
+  into `farm.json` (committed maps are the source, ADR 0014). No rectangles; no single tile
+  specks; a patch is at least a few tiles across so the dual grid lips read. Rerun it to
+  tweak; a hand fix in Tiled is allowed after.
+- **Decayed soil goes back to the map ground**: grass where the map has grass, earth where
+  it has earth. No regrowth system.
+- Not in this step: grass tone zones and wildflowers, the earth colour (palette variant),
+  ponds, rocks, stumps, canopies, the cottage fade. Those are the weak spots after it.
+
+## Step 10: weak spots (owner, 2026-12-02)
+
+Ruled after the step 9 look, from the owner's Stardew screenshots where noted. Patch
+shapes are good for now (stepped edges and uneven path wear stay on the weak spot list).
+One sub-agent per item, in this order:
+
+1. **Canopy fade, as Stardew.** Every tree whose canopy covers the player fades as a whole,
+   all by the same amount, so two overlapping trees both fade (owner screenshot). Fix the
+   grey, muddy look where faded canopies overlap. **The cottage stays as it is**: it fades
+   like a tree when the player is behind it, as Stardew fades the farmhouse.
+2. **Grass tone zones and wildflowers** in the in-game painter, as px and note 116 already
+   draw them.
+3. **Dry soil and earth colour.** Field earth lifts to the lighter, warmer tone of the v10
+   preview (home variant). Dry tilled soil is a clear step darker and browner than field
+   earth, smooth with no furrows and a soft rounded edge; wet soil darker again (owner
+   screenshot of Stardew soil).
+4. **Ponds** get rounded, irregular outlines in the dual grid with a bank lip; the script
+   reshapes the water tiles in `farm.json` and keeps the fishing spots.
+5. **Pine stand, as Stardew:** almost all conifers, trunks about 2 tiles apart and staggered,
+   with large stumps and fallen logs between.
+6. **Rocks and weeds:** 4 to 6 stone pictures and 3 or 4 weed pictures, with a small random
+   offset inside the tile; weeds dark enough to read on grass. The stone field gets fewer,
+   clumpier stones and some boulders. Rocks and debris still block the player on their tile
+   (owner); the offset is look only.
+7. **Stumps and the log, as Stardew** (owner screenshots): three kinds. A 1-tile stump left by
+   a felled tree; a large solid 2 by 2 stump (copper axe, `LARGE_STUMP_TIER`); a hollow log,
+   2 by 2 (the next axe up, steel, `LOG_TIER`). Rules exist; this is art and placement.
+8. **Look sheet** of the result, desktop, and the tablet if one answers adb.
 
 ## Built
 
@@ -292,3 +342,216 @@ One task at a time, each by one sub-agent, checked before the next starts.
     shadow stays at full strength (`-12`).
   - New: the greenhouse is still its green block placeholder, and the north edge is the
     flat placeholder stone band (top of `-1`), both next to v10 art.
+- **Step 9, more grass (2026-12-02).** What tills was already its own map flag: the
+  `soil` layer of `farm.json` (`FarmMap.isTillable`), which matched the field earth
+  tiles (id 5) one for one but was never read from the ground. So no rules code changed:
+  the farmland is the same 3,448 tiles, and saves need nothing. Only the look moved.
+  `scripts/drafts/farm-ground-look.mjs` (one-off, seed 11909, run once) rewrote the
+  `ground` layer's earth and grass: anchors at the door and yard (four), every fourth
+  path tile at random (about half kept), the stone field (three), the seven densest
+  debris clusters outside it and six scattered blobs; each a noise-bent ellipse whose
+  strength falls off from its middle, a smooth noise added, cut at the threshold that
+  lands on 17%. Then the shapes are cleaned: every earth tile sits in a 2 by 2 block of
+  earth, every grass tile in a 2 by 2 block of not earth, and earth patches or grass holes
+  under 8 tiles go. Earth never goes on water or its banks, paths, walls, the edge woods
+  or collision tiles; flowers tiles stay flowers where they stay grass. Result: earth on
+  885 of 5,200 tiles (17%, was 3,448, 66%), in 18 patches of 8 to 241 tiles; of the
+  3,448 tillable tiles, 779 draw as earth and 2,669 as grass. Some earth lies on
+  untillable yard and path-side tiles (it is look only). The live soil layer
+  (`soil-layer.ts`) now lays the grass fringe with `grassBesideBeds`
+  (`src/core/soilbeds.ts`): the map's grass less the tilled cells, so a bed hoed on grass
+  shows with the fringe round it as on earth; a cleared or decayed bed clears its spots and
+  the painted map ground, grass or earth, shows again. "Glimpse art off" stamps the
+  placeholder grass and the pale placeholder earth by the same map, with the per tile
+  soil pictures over them. Tests: `tests/farmground.test.ts` (farmland 3,448, tilling by
+  the soil flag, the earth share and no specks, hoeing a grass tile, `grassBesideBeds`).
+  Look: `node scripts/playtest/look-grass.mjs` (`GLIMPSE_OFF=1` for the placeholder
+  shot); review sheet `art-source/build/review/look-grass-sheet.png` (git-ignored):
+  yard, beds on grass (watered west half, parsnips), beds over an earth edge, mid-farm,
+  west, the stone field, north, the south pond, a 2x crop of the grass beds, and the yard
+  with the glimpse art off. Name tags and the hint panel show in these shots. Playtests,
+  all pass: smoke (no findings, 0 console errors), farmstead (no findings), expert to
+  day 3 (no findings, 0 console errors); the look run had 0 console errors. Weak spots:
+  - The earth patches follow the tile grid closely; their edges are stepped runs of
+    whole tiles, softened only by the dual grid lip, so larger patches read a little
+    blocky at zoom 1.
+  - Path anchors are picked at random, so the north exit's path has worn edges and the
+    south exit's has none.
+  - Clutter (weeds, rocks, twigs) sits the same on grass and earth; the green weed tufts
+    have less contrast on grass than on earth.
+  - Open grass is now most of the screen, so its flatness (no tone zones, no wildflowers,
+    an older weak spot) shows more.
+- **Step 10.1, canopy fade (2026-12-02).** What was wrong: each faded tree was its own
+  sprite at alpha 0.4, so where two faded canopies overlapped the back tree's dark leaves
+  and trunk showed through the front one, two see-through layers stacked over the ground;
+  the canopies' dark outlines and shade at 0.4 also greyed the ground under them (most of
+  all the pines over earth), and the foot shadow stayed at full strength under the
+  see-through crown, a dark smear. What changed (`src/scenes/canopy.ts`): `FarmScene` has
+  one `FadeLayer` that both tree lists (`canopies`, `woodCanopies`) feed. The faded trees
+  are hidden and stamped opaque, back to front by depth, into one render texture at the
+  front tree's depth, and only that picture is at alpha 0.4, so every faded tree fades by
+  the same amount and an overlap shows just the front tree's leaves. Each tree is stamped
+  as a faded copy (made once per picture) whose colours move 40% toward a light leaf
+  green (`fadedTone` in `src/core/treeart.ts`, tested), so the faded trees read light
+  green, not grey. A faded tree's foot shadow fades to 0.4 with it. Which trees fade: every
+  tree whose area covers the player's body (`behindCanopy` with a 5 px half width either
+  side of the feet; before, only the feet point counted), feet still above the trunk base.
+  The cottage is marked to fade on its own (`FADE_ALONE_DATA`), by its own alpha and the
+  feet point, as before. Review: `art-source/build/review/look-fade-sheet.png`, before and
+  after (the "before" copies the old fade with a dev hook), behind two overlapping grove
+  trees and behind one tree, from `scripts/playtest/look-fade.mjs`. Faded trees over earth
+  or path still read beige rather than green, as anything see-through over brown does.
+- **Step 10.2, grass tones and wildflowers (2026-12-02).** On the farm in spring with the
+  glimpse art on, the ground painter now draws the grass tone zones and the wildflower
+  decor as `px dualgrid` does, baked once into the ground canvas when the map is painted
+  (`paintGrassTones` in `src/scenes/art-terrain.ts`), never per frame. The picking is
+  `src/core/grasstones.ts`, a port of px's `zone_noise`, `zone_masks`, `mix_mask`,
+  `_depth` and `decor_paint`, reading the rules' `zones` and `decor` blocks; seeded by the
+  map id, so a map paints the same on every run. `tests/grasstones.test.ts` checks the
+  noise, the shade and sunlit pixel counts and the clump list against px's numbers on a
+  small map. Zones: per pixel value noise, shade under the 14th percentile of the grass
+  pixels (half kept by the clumped mix pattern), sunlit over the 75th, a 4 by 4 dither at
+  each cut; a zone pixel moves one step down or up the meadow ramp. RGBA cannot step a
+  ramp, so `npm run art:export` writes `ground-zones-spring` (the meadow ramp as three
+  one pixel rows: base, one step down, one step up) and the painter swaps a base colour
+  for the same pixel of the other row; other colours (the lip, path, water) stay. The live
+  soil layer tones the grass fringe it lays over a bed by the same zones, so a bed in a
+  sunlit patch has no dark ring. Wildflowers: the export writes `ground-decor-spring` (the
+  six `flowers-*` stamps; a new optional `sizes` field in the name file cuts each to its
+  own size), placed per 28 px square by px's hash, chance, weights, flip and offset, at
+  least 5 px inside the grass. As in px, they go on all grass ground, not only the map's
+  flowers tiles (px reads flowers cells as plain grass), about one clump per 5 tiles of
+  open grass. Review: `art-source/build/review/look-tones-sheet.png` (git-ignored): open
+  grass before (step 9) and after, the west with flowers, beds over a grass to earth
+  edge, the north, and a 2x crop (shade, sunlit, flowers, a bed's fringe), from
+  `LOOK_TAG=look-tones node scripts/playtest/look-grass.mjs` (a meadow spot added).
+  Gates and the smoke playtest pass (0 console errors). Weak spots:
+  - The flowers tiles get nothing of their own: the scatter covers all grass alike, so
+    the map's flowers cells no longer mark anything. A meadow rule (denser clumps on and
+    around flowers cells) would be a px and rules change first.
+  - The sunlit zones are a quarter of the grass at a full step; at zoom 1 the larger
+    ones read as pale lawns between darker grass. Owner look.
+  - Flowers sit under clutter and trees alike, and a bed hoed over a clump hides it (the
+    soil layer covers it); clearing the bed shows it again.
+  - The edge woods floor and the faded tree picture take no zones.
+- **Step 10.3, dry soil and earth colour (2026-12-02).** The v10 preview
+  (`art-source/style-target/target-v10-1x.png`) already used the same `home` colours as
+  the game (field earth dirt 2 at (143, 109, 74), dry bed soil 2 at (102, 71, 49)), pixel
+  for pixel; it read lighter because its earth is a small plaza beside dark beds. So the
+  earth is lifted past it, about 6 in value and a touch warmer, still muted (P1), and the
+  bed made smooth and set apart from it. Home palette (`make_palette.py` `VARIANTS`, RGB,
+  old to new):
+  - Field earth: dirt 2 (143, 109, 74) to (158, 123, 82) (HSV 30, 48, 56 to 32, 48, 62);
+    its grain earth 0 (135, 102, 72) to (150, 116, 80), earth 1 (150, 117, 81) to (166,
+    131, 90). Dirt 0, 1, 3 and 4 unchanged.
+  - Path, lifted to stay half a step over the earth: track 0 to 2 (158, 126, 89), (166,
+    134, 94), (173, 143, 101) to (173, 141, 101), (181, 149, 107), (189, 159, 113); its
+    pebbles' grain 0 to 2 (176, 150, 109), (184, 159, 118), (189, 162, 121) to (191, 165,
+    122), (199, 174, 131), (204, 176, 135). The path's lip (earth 0) moves with them,
+    still about 12 in value under the path.
+  - Dry soil, a touch browner: soil 2 (the bulk) (102, 71, 49) to (102, 68, 46), soil 3
+    (the rim) (110, 79, 55) to (112, 79, 54), soil 1 (87, 56, 39) to (87, 56, 38), soil 0
+    (61, 38, 28) to (61, 37, 27). Soil 4 is now only the field earth's lip under the
+    grass (rules `lip`: earth to S4) and lifts with the earth, (125, 94, 67) to (140,
+    106, 76). Wet soil unchanged (bulk wet 2 (74, 51, 34)).
+  Bed shape (`art-source/terrain/`): the tilled mask's rim is one pixel of `U5`
+  (soil 3) instead of `U6` then `U5` (soil 4 then 3, a light band that brought the bed's edge
+  close to the earth), and the straight pieces' outer corners are cut round by a 2 px
+  step; diagonal pieces keep their shape, their rim one step softer. The swatch's soil 0
+  specks became soil 2, and the crumb stamps along the rim went (the stamp list is
+  empty), so the bed is smooth with no specks or crumbs. The wet bed is the same pieces
+  recoloured, so it has the same rounded edge. Contrast in value (HSV): earth 62, dry bed
+  40, wet bed 29. `npm run art:export` re-exported the earth, path, tilled and wet sheets
+  and their lips, the water sheet (its bank uses dirt 2) and the cottage (its worn foot
+  uses dirt 2, now matching the earth). The meadow ramp, the zones and the decor sheets
+  are unchanged. No test fixture changed. Review: `art-source/build/review/look-soil-sheet.png`
+  (git-ignored), before and after: a dry and a wet bed side by side on field earth (the
+  stone field, clutter cleared round it) and on grass, and 2x crops, from
+  `LOOK_SOIL=1 LOOK_TAG=look-soil-after node scripts/playtest/look-grass.mjs` (the
+  before shots with the previous `art/` checked out). Gates and the smoke playtest pass
+  (0 console errors). Weak spots:
+  - The earth patches now read lighter against the grass; the cottage's foot and the
+    pond bank lift with them. Owner look on the whole farm.
+  - The rim (soil 3) is close to the bed's bulk, so the soft edge is mostly the rounded
+    corners and the grass fringe; a stronger rim would bring back the light band.
+- **Step 10.4, ponds (2026-12-02).** `scripts/drafts/farm-ponds.mjs` (one-off, seed
+  11910, run once) reshaped the two water rectangles of `farm.json` into octagon blobs of
+  the same area: each facet pushed in or out at random, and on the large pond four small
+  octagon lobes on the rim. Only axis and 45 degree facets, because the dual grid draws
+  its diagonal water pieces only on a one to one stair of 3 or more spots; an ellipse
+  gave stepped 2 to 3 tile stairs that read as a staircase. Cleaned so every water tile
+  sits in a 2 by 2 block, no holes, one group. Water goes only on grass (or old water)
+  with nothing on it, not beside earth or path (so the bank sits in grass), and a tile
+  clear of every entry, exit, service and zone. Areas: the south pond, 14 by 10 at 30,49
+  (140 tiles), is now 140 tiles in 29..44 by 48..60, all on its untillable bank ring; the
+  small pond by the festival entry, 6 by 5 at 70,19 (30 tiles), is now a 7 by 6 octagon
+  of 30 tiles in 69..75 by 19..24, moved half a tile west and south to clear the
+  festival entry. It takes 5 tillable tiles and its 5 freed corners become tillable, so
+  farmland stays 3,448. Water tiles are ground 4 and collision 1 with every other tile
+  layer 0, as before; freed tiles are grass with no collision. Nothing relied on the
+  rectangles: `FarmMap.isWater` and `waterKindAt` are per tile and the farm has no
+  `water` zones (its kind is the map default, `farm-pond`), fishing faces any water tile,
+  the can fills at any water tile, critters avoid water by tile, the sim bot finds shore
+  tiles by search, and the pond playtest uses a built fish pond at 50,18. Drawing: on the
+  farm in spring with the glimpse art on, `paintGround` draws the water from the
+  existing dual grid water sheet (note 116's pieces: earth bank lumps, ink line, shelf
+  and foam, reed and bank lump edge variants, lily pad and ripple variants) through
+  `placeGround`, after the path and before the lip, instead of the square placeholder.
+  `npm run art:export` now also writes `ground-water-lip-spring` (the water pieces with
+  the bank one step down; the water ramps have no step), drawn into the lip under the
+  grass shade, so the grass fringe and its lip hang over the bank as over field earth;
+  the grass tones and flowers lie on the grass to the bank. Still water, no animation
+  (the placeholder had none). "Glimpse art off", other maps and seasons keep the
+  placeholder. No source art changed. Review: `art-source/build/review/look-ponds-sheet.png`
+  (git-ignored): each pond before and after, and 2x crops of a bank, from
+  `LOOK_PONDS=1 LOOK_TAG=look-ponds-after node scripts/playtest/look-grass.mjs` (the
+  before shots with the previous map and painter checked out). Weak spots:
+  - The small pond is too small for a 3 step stair, so each cut corner gets one diagonal
+    piece between square ones; at zoom 1 it reads as a rounded cross.
+  - The large pond's outline is long straight and 45 degree runs, an irregular octagon
+    rather than a free curve; px's field rule (note 116, blur and noise per pixel) would
+    free it, a painter change for later.
+  - Lily pads are one of the six open water variants, so about one tile in six has one;
+    the pond reads dotted.
+  - The pond water is darker and greener than the bright placeholder, and the bank is a
+    thin line of lumps; owner look.
+- **Step 10.5, pine stand (2026-12-02).** `scripts/drafts/pine-stand.mjs` (one-off, seed
+  11911, run once) re-spaced the west pine stand of `farm.json`. The stand is the two
+  ellipses the step 5 zones were bent from (no noise, a little larger), west of x 27, 549
+  usable tiles; in it every pine (grown and young) and every `stump` marker was removed,
+  and every other marker kept (rocks, twigs and weeds a new log or stump covered moved to
+  a free stand tile, 27 of them, so their counts are kept). Grown pines go back by dart
+  throwing with a spacing judged for our 3 tile crowns: no other grown tree in the same
+  or the next row (dy 0 or 1) within 2 tiles across, none two rows away within 1 across,
+  so trunks stagger about 2 to 3 tiles apart, every trunk shows below the crown in front
+  of it and ground shows between crowns; the 8 direction rule holds. Then 6 massive logs
+  and 14 large stumps, each on a free 2 by 2 block of usable stand tiles (off paths,
+  exits, services, the yard and the pond banks, as step 5) with a free ring of 1 tile
+  from the other blocks, and 26 young pines (stages 3 and 4). A log is four `log` markers
+  sharing one world flag (`farm-log-1` to `farm-log-6`), as the Forest's log is two: it
+  blocks its whole block, and one chop with a steel axe clears it and gives 8 Hardwood
+  once. A large stump is one `stump` marker on its block's top left tile (a `stump`
+  marker on a farm map is a large stump, copper axe, 2 Hardwood; the same was true of
+  the 60 from step 5), its other three tiles kept clear for the 2 by 2 art of item 7; the
+  rules still block only its own tile. `drawWorld` draws a placeholder piece of bark on
+  each standing log tile of a farm map (`LOG_KEY` in `src/scenes/art.ts`; the Forest's
+  log is a tile layer and draws itself); item 7 draws both.
+  Counts, whole farm, before to after: grown trees 160 to 141 (pine 91 to 72, oak 35,
+  birch 34), young 70 to 77 (stage 4: 35 to 46), large stumps 60 to 42, logs 0 to 6 (24
+  tiles); rocks 350, weeds 300 and twigs 450 unchanged. In the stand: grown 70 to 51,
+  young 19 to 26, large stumps 32 to 14, logs 0 to 6. Wood at foraging level 0 (a grown
+  tree 12 and its stump 6.5 on average, a stage 4 young tree 4): 3,100 to 2,793 (10
+  percent less); Hardwood (large stump 2, log 8): 120 to 132; the two together 3,220 to
+  2,925 (9 percent less). `tests/farmtypes.test.ts` counts 42 large stumps and checks the
+  logs are 2 by 2 with one flag each. The sim and playtest bots needed no change: the sim
+  bot's walker reads logs as blocked (`tileBlocked`), skips a large stump it cannot chop
+  and never chops a log; the playtest bots' plot rows are far from the stand. A short
+  sim (expert, 5 runs to day 28) ran clean; its money is noisy run to run in either
+  direction (median 10,173 before, 1,714 after, single runs 1,239 to 18,398). Review:
+  `art-source/build/review/look-pines-sheet.png` (git-ignored): three views of the stand
+  before and after, from `LOOK_PINES=1 LOOK_TAG=look-pines-after node
+  scripts/playtest/look-grass.mjs`. Weak spots:
+  - The log and large stump placeholders are 1 tile pictures (a log is four bark
+    pieces, a stump one tile with three bare tiles beside it) until item 7.
+  - A few old pines just outside the stand's ellipses keep the step 5 spacing.
+  - Wood is 10 percent down; the stand gives more Hardwood, but only with better axes.

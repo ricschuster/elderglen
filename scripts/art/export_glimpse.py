@@ -20,10 +20,24 @@ The grass pieces are recoloured turf to meadow and the wet bed is the tilled pie
 recoloured soil to wet (dualgrid-rules.json `recolour`), so the sheets hold final tones.
 The grass shade sheet is a mask: opaque black where the lip sends the ground beneath one
 step down (rules `lip`). RGBA cannot step a palette ramp, so the lip comes pre-coloured:
-`ground-<g>-lip-spring` (field earth, path, tilled and wet soil) holds the same pieces under keys
+`ground-<g>-lip-spring` (field earth, path, tilled and wet soil, and the water pieces,
+whose earth bank steps down while the water ramps have no step) holds the same pieces under keys
 `ground-<g>-lip-spring-<piece>`, every pixel one step down by the rules `lip.step_down`
 table. The painter draws them through the shade mask, under the grass (note 119 step 6;
-the tilled and wet lips where the live soil layer meets grass, part B).
+the tilled and wet lips where the live soil layer meets grass, part B; the water lip
+where the pond bank meets grass, step 10.4).
+
+Grass tone zones and wildflowers (note 119 step 10.2):
+
+  art/ground/ground-zones-spring  ground-zones-spring-base, -shade and -sunlit, each one
+                                  row of the zone ramp (rules zones, `meadow`) step by
+                                  step: base, one step down, one step up (clamped). The
+                                  painter recolours a base colour to the same pixel of
+                                  the shade or sunlit row, as px's zone `step_lut`.
+  art/ground/ground-decor-spring  ground-decor-spring-<stamp>, the rules' grass decor
+                                  stamps (art-source/stamps/flowers-*.png), final tones,
+                                  each at its cell's top left with its own size in the
+                                  name file's `sizes`.
 """
 import json
 import os
@@ -68,6 +82,7 @@ LIPS = [
     ("path", "terrain/path-spring.png", None),
     ("tilled", "terrain/tilled-spring.png", None),
     ("wet", "terrain/tilled-spring.png", "wet"),
+    ("water", "terrain/water-spring.png", None),
 ]
 
 
@@ -90,7 +105,7 @@ def pack(cells, cell):
     return sheet, offsets
 
 
-def write(family, name, rgba, cell, names, anchors=None):
+def write(family, name, rgba, cell, names, anchors=None, sizes=None):
     d = os.path.join(OUT, family)
     os.makedirs(d, exist_ok=True)
     png = os.path.join(d, name + ".png")
@@ -98,6 +113,8 @@ def write(family, name, rgba, cell, names, anchors=None):
     meta = {"cell": list(cell), "names": names}
     if anchors:
         meta["anchors"] = anchors
+    if sizes:
+        meta["sizes"] = sizes
     with open(os.path.join(d, name + ".json"), "w") as f:
         json.dump(meta, f, indent=2)
         f.write("\n")
@@ -146,6 +163,45 @@ def shade(g, src):
           [f"ground-{g}-spring-{n}" for n in names])
 
 
+def zones(rules, pal):
+    """The zone ramp's steps, base and one step down and up, as three one pixel rows."""
+    z = rules["zones"]["types"]
+    ramp = z["shade"]["ramp"]
+    if z["sunlit"]["ramp"] != ramp:
+        raise SystemExit("zones: shade and sunlit must shift the same ramp")
+    steps = sorted(i for (r, _), i in px.INDEX_OF.items() if r == ramp)
+    steps.sort(key=lambda i: px.STEP_OF[i])
+    base = np.array([steps], np.uint8)
+    rows = [base]
+    for ty in ("shade", "sunlit"):
+        rows.append(px.step_lut({ramp: {"shift": z[ty]["shift"]}})[base])
+    rgb = [tuple(pal[i]) for i in steps]
+    others = {tuple(pal[i]) for i in range(1, len(pal)) if i not in steps}
+    if len(set(rgb)) != len(rgb) or others & set(rgb):
+        raise SystemExit(f"zones: the {ramp} ramp's colours must be unique in the palette")
+    sheet = np.concatenate(rows, axis=0)
+    names = [f"ground-zones-spring-{n}" for n in ("base", "shade", "sunlit")]
+    write("ground", "ground-zones-spring", px.to_rgba(sheet, pal), (len(steps), 1), names)
+
+
+def decor(rules, pal):
+    """The grass decor stamps, each at the top left of a cell as big as the largest."""
+    files = list(rules["decor"]["grass"]["stamps"])
+    pics = [px.read_indexed(os.path.join(SRC, "stamps", f)) for f in files]
+    cw, ch = max(p.shape[1] for p in pics), max(p.shape[0] for p in pics)
+    sheet = np.zeros((ch, cw * len(pics)), np.uint8)
+    names, sizes = [], {}
+    for k, (f, p) in enumerate(zip(files, pics)):
+        key = "ground-decor-spring-" + os.path.splitext(f)[0]
+        sheet[:p.shape[0], k * cw:k * cw + p.shape[1]] = p
+        names.append(key)
+        sizes[key] = [p.shape[1], p.shape[0]]
+    if len(pics) > COLUMNS:
+        raise SystemExit("decor: more stamps than one sheet row")
+    write("ground", "ground-decor-spring", px.to_rgba(sheet, pal), (cw, ch), names,
+          sizes=sizes)
+
+
 def main():
     pal = px.variant_palette(VARIANT)
     rules = px.load_rules()
@@ -156,6 +212,8 @@ def main():
     shade(*SHADE)
     for g, src, rec in LIPS:
         lip(g, src, rec, rules, pal)
+    zones(rules, pal)
+    decor(rules, pal)
 
 
 if __name__ == "__main__":

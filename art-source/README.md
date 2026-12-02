@@ -368,7 +368,8 @@ pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
   `terrain/preview-map.txt` is the test field.
 - **Spring pieces (note 116 step 4).** Sources per ground: `<ground>-spring-swatch.png`,
   `<ground>-spring-mask.png` (plus name file) and `<ground>-spring-stamps.list` (lit blade
-  tips, path pebbles, bed crumbs; stamps in `stamps/`). The masks were seeded once by
+  tips, path pebbles; the tilled list is empty since note 119 step 10.3; stamps in
+  `stamps/`). The masks were seeded once by
   `terrain/legacy/mask-seed.py` and are edited by hand from now on (the shape pass).
   `sh terrain/build-spring.sh` (from `art-source/`) composes `<ground>-spring.png` and
   `grass-shade-spring.png` and writes `terrain/preview-4x.png`. Grass has 25 pieces, two
@@ -381,7 +382,10 @@ pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
   Grass also has six `-strip` cells (outer corners and joins at offset -1, rules
   `diagonal.strip`) for a one tile diagonal strip of grass. The diagonal fringe and the
   `full` seam fades are hand edits in the mask (note 116, hand pass); field earth is the
-  flat dirt, the path the lighter worn one with pebbles.
+  flat dirt, the path the lighter worn one with pebbles. The tilled bed (note 119 step
+  10.3) is smooth: a swatch of soil 1 to 3 with no soil 0 specks, a one pixel `U5` rim
+  (soil 3, a soft step toward the earth) and outer corners cut round by 2 px in the
+  straight pieces.
 - **Water (style target v8).** `water-spring-swatch.png`, `water-spring-mask.png` (plus
   name file) and `water-spring-stamps.list` (bank lump, reed base, lily pad and bud,
   ripple; stamps in `stamps/`), composed with `--literal water,stone,dirt,earth` into

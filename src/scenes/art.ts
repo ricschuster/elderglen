@@ -1152,6 +1152,9 @@ export const sprinklerKey = (id: string) => `sprinkler-${id}`;
 /** Small marks over fertilized soil, one per line, so the bed shows what it holds. */
 export const fertKey = (line: string) => `fert-${line}`;
 
+/** One tile of a farm's massive log (placeholder, `drawWorld`). */
+export const LOG_KEY = "log-farm";
+
 export const treeKey = (
   stage: number,
   stump: boolean,
@@ -1326,6 +1329,16 @@ function paintTrees(scene: Phaser.Scene): void {
     px(c, "#c9a470", 5, 5, 6, 1);
     px(c, "#a8844f", 7, 5, 2, 1);
     px(c, "#a8844f", 1, 6, 14, 1);
+  });
+  // One tile of a farm's massive log (note 119 step 10.5), a placeholder until note
+  // 119 step 10 item 7 draws the 2 by 2 hollow log: bark with a ring at each end.
+  draw(LOG_KEY, (c) => {
+    px(c, "#2e1e0e", 0, 3, 16, 12);
+    px(c, "#5a3e22", 0, 4, 16, 10);
+    px(c, "#7a5832", 0, 5, 16, 2);
+    px(c, "#3e2a16", 0, 11, 16, 2);
+    px(c, "#3e2a16", 3, 8, 6, 1);
+    px(c, "#3e2a16", 9, 9, 5, 1);
   });
   draw("stump-cut", (c) => {
     px(c, "#2e1e0e", 2, 9, 12, 7);

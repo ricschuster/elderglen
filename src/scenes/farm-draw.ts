@@ -36,6 +36,7 @@ import {
   type CabinStyle,
 } from "../core/cabins";
 import { tapReady } from "../core/tapper";
+import { logCleared } from "../core/logs";
 import { dateOf } from "../core/calendar";
 import { MATURE_STAGE, type Tree } from "../core/trees";
 import { grownTreeKey } from "../core/treeart";
@@ -87,6 +88,7 @@ import {
   soilKey,
   stageOf,
   treeKey,
+  LOG_KEY,
   TWIG_KEY,
   GRASS_KEY,
   WEED_KEY,
@@ -331,14 +333,16 @@ export function drawWorld(
       .setDepth(DEPTH.decal);
     farm.uiCamera.ignore(image);
     farm.sprites.push(image);
+    return image;
   };
   for (const t of farm.state.trees.each()) {
     const big = bigTreeKey(farm, t);
     if (big) {
       const image = put(t.x, t.y, big);
-      farm.canopies.add(image, artAnchor(big)?.[1] ?? image.height - 1, ts);
       const base = trunkBase(image, big);
-      shadow(base.x, base.y, "tree");
+      farm.canopies.add(image, artAnchor(big)?.[1] ?? image.height - 1, ts, {
+        shadow: shadow(base.x, base.y, "tree"),
+      });
     } else {
       put(t.x, t.y, treeKey(t.stage, t.stump, t.large, t.regrow !== undefined));
       if (shadows && (t.stump || t.large))
@@ -354,6 +358,11 @@ export function drawWorld(
       ).y -= lift;
     if (tapReady(farm.state, t)) put(t.x, t.y, MACHINE_READY_KEY).y -= lift;
   }
+  // A farm's massive logs have no art layer (the Forest's log is a tile layer that
+  // its flag hides), so each tile draws a placeholder until it is chopped.
+  if (isFarmMap(farm.mapId))
+    for (const l of farm.map.logs)
+      if (!logCleared(farm.state, l)) put(l.x, l.y, LOG_KEY);
   for (const p of farm.state.ground.each()) {
     const key = iconKey(p.id);
     if (key) put(p.x, p.y, key);
