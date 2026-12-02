@@ -381,3 +381,23 @@ One sub-agent per item, in this order:
     have less contrast on grass than on earth.
   - Open grass is now most of the screen, so its flatness (no tone zones, no wildflowers,
     an older weak spot) shows more.
+- **Step 10.1, canopy fade (2026-12-02).** What was wrong: each faded tree was its own
+  sprite at alpha 0.4, so where two faded canopies overlapped the back tree's dark leaves
+  and trunk showed through the front one, two see-through layers stacked over the ground;
+  the canopies' dark outlines and shade at 0.4 also greyed the ground under them (most of
+  all the pines over earth), and the foot shadow stayed at full strength under the
+  see-through crown, a dark smear. What changed (`src/scenes/canopy.ts`): `FarmScene` has
+  one `FadeLayer` that both tree lists (`canopies`, `woodCanopies`) feed. The faded trees
+  are hidden and stamped opaque, back to front by depth, into one render texture at the
+  front tree's depth, and only that picture is at alpha 0.4, so every faded tree fades by
+  the same amount and an overlap shows just the front tree's leaves. Each tree is stamped
+  as a faded copy (made once per picture) whose colours move 40% toward a light leaf
+  green (`fadedTone` in `src/core/treeart.ts`, tested), so the faded trees read light
+  green, not grey. A faded tree's foot shadow fades to 0.4 with it. Which trees fade: every
+  tree whose area covers the player's body (`behindCanopy` with a 5 px half width either
+  side of the feet; before, only the feet point counted), feet still above the trunk base.
+  The cottage is marked to fade on its own (`FADE_ALONE_DATA`), by its own alpha and the
+  feet point, as before. Review: `art-source/build/review/look-fade-sheet.png`, before and
+  after (the "before" copies the old fade with a dev hook), behind two overlapping grove
+  trees and behind one tree, from `scripts/playtest/look-fade.mjs`. Faded trees over earth
+  or path still read beige rather than green, as anything see-through over brown does.
