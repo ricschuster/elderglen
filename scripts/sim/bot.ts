@@ -4,6 +4,7 @@
 import { maps } from "../../src/content/maps";
 import { dateOf, DAYS_PER_SEASON } from "../../src/core/calendar";
 import {
+  clearTwig,
   clearWeed,
   harvest,
   isClear,
@@ -2146,6 +2147,9 @@ class Bot {
         this.act(spot, () =>
           clearWeed(this.g, spot.x, spot.y, "hoe", this.random),
         );
+      // A twig goes the same way, one swing of the hoe for a wood (`clearTwig`).
+      if (this.g.twigs.at(spot.x, spot.y))
+        this.act(spot, () => clearTwig(this.g, spot.x, spot.y, "hoe", map));
       if (!this.g.farm.plotAt(spot.x, spot.y)?.tilled)
         this.act(spot, () => till(this.g, spot.x, spot.y, this.random));
       this.act(spot, () => plant(this.g, spot.x, spot.y, seedId(crop)));
@@ -2188,7 +2192,7 @@ class Bot {
     for (let y = 0; y < map.height; y++)
       for (let x = 0; x < map.width; x++) {
         if (!map.isTillable(x, y) || this.g.trees.at(x, y)) continue;
-        // A weed on the tile is cut before planting (`plantWanted`), so it only costs a swing.
+        // A weed or twig on the tile is cleared before planting (`plantWanted`), so it only costs a swing.
         if (this.g.farm.plotAt(x, y)?.crop || this.g.sprinklers.at(x, y))
           continue;
         if (this.nearYoungTree(x, y)) continue;

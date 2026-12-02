@@ -109,7 +109,14 @@ import { reasonText } from "../core/tools";
 import { mapFiles, maps } from "../content/maps";
 import { START, baseMapId, safeSpawn } from "../core/maps";
 import { HAT_KEY } from "./art-people";
+import { artAnchor } from "./art-sheets";
 import { DEPTH, sortDepth } from "./depth";
+import {
+  COTTAGE_ART,
+  cottageDraws,
+  cottageKey,
+  cottageOpenTiles,
+} from "../core/cottage";
 import { CanopyFade } from "./canopy";
 import { WOOD_CANOPY_DATA } from "./art-terrain";
 import {
@@ -630,6 +637,18 @@ export class FarmScene extends Phaser.Scene {
       this.map = mapWithDoors(this.state, this.map, id);
       // Guests' cabins stand on the farm, each with a door to its owner's home (note 110).
       this.map = mapWithCabins(this.state, this.map);
+      // The cottage frees its upper roof's rows; the placeholder house keeps its block.
+      const sheet = cottageKey(dateOf(day).season);
+      if (
+        cottageDraws({
+          mapId: id,
+          houseTier: this.state.houseTier,
+          hasSheet: this.textures.exists(sheet),
+        })
+      )
+        this.map = this.map.withOpen(
+          cottageOpenTiles(json, COTTAGE_ART, artAnchor(sheet)),
+        );
     }
     if (isHouseMap(id)) carryFurniture(this.state, this.map, id);
     if (this.floor !== undefined)
@@ -648,6 +667,7 @@ export class FarmScene extends Phaser.Scene {
         outdoors: json.layers.some((layer) => layer.name === "objects"),
         floor: this.floor,
         season: dateOf(day).season,
+        houseTier: this.state.houseTier,
       },
       MAP_PASSES,
     );

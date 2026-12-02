@@ -36,6 +36,31 @@ async function until(cond: () => boolean, ms = 4000) {
   }
 }
 
+type Game = ReturnType<typeof newGame>;
+
+/**
+ * Change a guest's record on the host only, then wait for the host's `player` record to bring
+ * the change to the guest's copy. Writing the copy directly races a record already in flight,
+ * which would land after the write and wipe it.
+ */
+async function onHost(
+  g: Game,
+  copy: Game,
+  id: string,
+  change: (p: ReturnType<Game["players"]["get"]>) => void,
+) {
+  change(g.players.get(id));
+  const same = () => {
+    const a = g.players.get(id);
+    const b = copy.players.get(id);
+    return (
+      a.money === b.money &&
+      JSON.stringify(a.inventory.save()) === JSON.stringify(b.inventory.save())
+    );
+  };
+  await until(same);
+}
+
 const service = (map: string, kind: string) =>
   maps.get(map).services.find((s) => s.kind === kind)!;
 
@@ -103,8 +128,7 @@ describe("guest screens, group 1, over real sockets", () => {
 
     // The shipping bin: the line belongs to the shipper and shows on the guest's copy.
     const bin = service(FARM, "bin");
-    for (const w of [g, copy])
-      w.players.get(ann.id).inventory.add("parsnip", 3);
+    await onHost(g, copy, ann.id, (p) => p.inventory.add("parsnip", 3));
     await stand(ann, FARM, bin.x, bin.y + 1);
     expect(
       await ask(ann, {
@@ -131,7 +155,7 @@ describe("guest screens, group 1, over real sockets", () => {
     expect(
       await ask(bo, { kind: "open", screen: { kind: "chest", ...chest } }),
     ).toBe(LOCKED_LINE);
-    for (const w of [g, copy]) w.players.get(ann.id).inventory.add("turnip", 5);
+    await onHost(g, copy, ann.id, (p) => p.inventory.add("turnip", 5));
     const slot = g.players
       .get(ann.id)
       .inventory.save()
@@ -186,13 +210,12 @@ describe("guest screens, group 2 (making), over real sockets", () => {
     const copy = deserialize(ann.farm)!;
     copy.players.localId = ann.id;
     ann.onMessage = (m) => applyServerMsg(copy, m);
-    for (const w of [g, copy]) {
-      const inv = w.players.get(ann.id).inventory;
+    await onHost(g, copy, ann.id, ({ inventory: inv }) => {
       inv.add("wood", 50);
       inv.add("egg", 1);
       inv.add("copper-ore", 5);
       inv.add("coal", 1);
-    }
+    });
     g.players.get(bo.id).inventory.add("parsnip", 5);
 
     // Crafting with no bench: the pack alone, no screen.
@@ -287,7 +310,7 @@ describe("guest screens, group 3, over real sockets", () => {
     const copy = deserialize(ann.farm)!;
     copy.players.localId = ann.id;
     ann.onMessage = (m) => applyServerMsg(copy, m);
-    for (const w of [g, copy]) w.players.get(ann.id).money = 2000;
+    await onHost(g, copy, ann.id, (p) => (p.money = 2000));
 
     // Buy a young chicken at the keeper: Ann's purse pays, it joins the shared coop on every copy.
     const keeper = service("forest-farmstead", "keeper");
@@ -394,8 +417,9 @@ describe("guest screens, group 4, over real sockets", () => {
     copy.players.localId = ann.id;
     ann.onMessage = (m) => applyServerMsg(copy, m);
     const goods = ["daffodil", "leek", "dandelion", "horseradish"];
-    for (const w of [g, copy])
-      for (const id of goods) w.players.get(ann.id).inventory.add(id);
+    await onHost(g, copy, ann.id, (p) => {
+      for (const id of goods) p.inventory.add(id);
+    });
 
     // The Foragers' Shelf scroll: Ann hands four goods in, the fourth finishes the bundle.
     const scroll = maps
@@ -455,8 +479,9 @@ describe("guest screens, group 4, over real sockets", () => {
     expect(await ask(bo, { kind: "request-accept", id: q.id })).toBe(
       "That request is gone.",
     );
-    for (const w of [g, copy])
-      w.players.get(ann.id).inventory.add(q.want.item, q.want.count);
+    await onHost(g, copy, ann.id, (p) =>
+      p.inventory.add(q.want.item, q.want.count),
+    );
     const was = g.players.get(bo.id).money;
     expect(
       await ask(ann, { kind: "request-turnin", id: q.id }),

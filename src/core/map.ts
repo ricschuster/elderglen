@@ -782,6 +782,41 @@ export class FarmMap {
   }
 
   /**
+   * A copy of this map with some blocked tiles opened (the cottage's upper roof, note 119
+   * step 7). Their soil is left as it was.
+   */
+  withOpen(tiles: readonly Spot[]): FarmMap {
+    if (tiles.length === 0) return this;
+    const blocked = [...this.blocked];
+    for (const t of tiles)
+      if (this.inside(t.x, t.y)) blocked[t.y * this.width + t.x] = false;
+    return new FarmMap(
+      this.width,
+      this.height,
+      this.tileSize,
+      blocked,
+      this.soil,
+      this.entries,
+      this.exits,
+      this.forageSpots,
+      this.services,
+      this.regions,
+      this.trees,
+      this.paths,
+      this.rocks,
+      this.tier,
+      this.bounds,
+      this.water,
+      this.indoors,
+      this.waterZones,
+      this.logs,
+      this.traits,
+      this.litter,
+      this.gates,
+    );
+  }
+
+  /**
    * A copy of this map with a building's footprint walled off and made
    * untillable, except its door tile. The greenhouse is the farm's one building
    * that is not in the map data, so it can be moved

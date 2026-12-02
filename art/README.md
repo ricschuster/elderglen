@@ -34,6 +34,7 @@ are new; no painter makes them.
 | `buildings/buildings-spring` | 118 by 70 | `building-cottage-spring` | `objects/cottage.png` |
 | `ground/ground-<g>-spring` | 16 by 16 | `ground-<g>-spring-<piece>` for `g` in `grass` (56), `path` (46), `earth` (4), `tilled` (51), `wet` (51), `water` (48) | `terrain/<g>-spring.png` (wet: the tilled pieces) |
 | `ground/ground-grass-shade-spring` | 16 by 16 | `ground-grass-shade-spring-<piece>` (56) | `terrain/grass-shade-spring.png` |
+| `ground/ground-<g>-lip-spring` | 16 by 16 | `ground-<g>-lip-spring-<piece>` for `g` in `earth` (4), `path` (46) | `terrain/<g>-spring.png`, one step down (rules `lip.step_down`) |
 
 **Trees and cottage.** Trees share one 48 by 80 cell, each picture bottom
 centre, so every trunk base anchor (oak (24, 71), birch (18, 79), pine and yew
@@ -57,6 +58,8 @@ The draw time recolours are baked in: grass is turf recoloured to meadow, and
 wet is tilled recoloured soil to wet (rules `recolour`); draw order is earth,
 path, tilled, wet, water, grass. The grass shade sheet is a mask (opaque black
 pixels): before grass is drawn, the ground under its pixels goes one step down
-(rules `lip`), which the game has to approximate (a dark tint, say) since RGBA
-has no palette steps. The grass tone zones, wildflower decor and the pond's
+(rules `lip`). RGBA has no palette steps, so the export gives the grounds the
+lip falls on pre-coloured a step down (`ground-earth-lip-spring`,
+`ground-path-lip-spring`); the game draws them through the shade mask
+(`src/scenes/art-terrain.ts`, note 119 step 6). The grass tone zones, wildflower decor and the pond's
 free outline are per world pixel (px `dualgrid`), not pieces, so not in sheets.

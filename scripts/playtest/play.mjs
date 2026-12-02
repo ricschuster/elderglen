@@ -355,10 +355,14 @@ async function visitHall() {
       const before = await bot.snap();
       await menuTo("hall", "bundleMenu", bi);
       await bot.key("ArrowRight", 40);
-      const ids = [];
-      for (const sl of before.inv)
-        if (sl && !ids.includes(sl.id)) ids.push(sl.id);
-      await menuTo("hall", "packMenu", ids.indexOf(id));
+      // Find the good's row by its label: the hall lists the backpack without
+      // tools, so an index counted over the whole backpack is off by the tools.
+      const label = `${await itemName(id)}  x`;
+      const row = (await menuLabels("hall", "packMenu")).findIndex((l) =>
+        l.startsWith(label),
+      );
+      if (row < 0) throw new Error(`no row for ${id} in hall.packMenu`);
+      await menuTo("hall", "packMenu", row);
       if (first) await bot.shot(`hall-d${before.day}`);
       first = false;
       await bot.key("Enter", 120);
@@ -597,7 +601,15 @@ async function tillPlantWater(forgetWater = false) {
         finding("ran out of energy while tilling");
         break;
       }
-      await bot.useAt(w.x, w.y, { x: w.x, y: 12 });
+      // A weed or twig on the cell (a new farm has them, note 119) takes the
+      // first swing of the hoe, as it does for a player; the next one digs.
+      for (let swing = 0; swing < 3; swing++) {
+        await bot.useAt(w.x, w.y, { x: w.x, y: 12 });
+        const dug = (await bot.snap()).plots.some(
+          (p) => p.x === w.x && p.y === w.y,
+        );
+        if (dug) break;
+      }
     }
     s = await bot.snap();
     const missing = toTill.filter(
@@ -854,6 +866,16 @@ async function main() {
         const c = await bot.snap();
         if (c.scenes.length === 1 && c.scenes[0] === "farm") break;
         await bot.key("Escape", 300);
+      }
+      // Sleeping does not move the farmer, so an error off the farm (in the
+      // hall, say) would leave every later day walking farm tiles on the wrong
+      // map ("no path" every day). Put the farmer back by the house door.
+      if ((await bot.refreshMap()) !== "farm") {
+        log("back to the farm after the error");
+        await page.evaluate(() =>
+          window.farmState({ map: "farm", entry: "from_house" }),
+        );
+        await page.waitForTimeout(800);
       }
     }
     s = await bot.snap();

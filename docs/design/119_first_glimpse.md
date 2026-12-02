@@ -138,6 +138,12 @@ One task at a time, each by one sub-agent, checked before the next starts.
 8. **Look.** Desktop and tablet screenshots in `art-source/build/review/` for the owner;
    playtests still pass; weak spots written up.
 
+## Open rulings
+
+- **More grass** (owner, 2026-12-01, after the step 8 look): the day 1 farm is mostly grass,
+  with less bare earth than Stardew; some dirt stays, in irregular shapes. To design next
+  session.
+
 ## Built
 
 (Filled in as steps land.)
@@ -192,3 +198,97 @@ One task at a time, each by one sub-agent, checked before the next starts.
   saved weed, so no version change; a save loads its own weed and twig lists, and one with
   no `weeds` or `twigs` field now loads with none instead of the new game's (so no
   existing save gains weeds).
+- **Step 6, ground, part A (grass, path, field earth).** On a farm map in spring, when the
+  sheets gave every piece family, `terrainPass` paints the ground layer from the dual grid
+  sheets instead of stamping tile ids 1, 2, 3 and 5. The picker is `placeGround` in
+  `src/core/dualgrid.ts`, a port of `px dualgrid`'s choice (corner mask, the 45 degree run
+  and corner guard, joins' across pairs, the strip rule, variants by the rules' hash with
+  the checker), reading `art-source/terrain/dualgrid-rules.json` itself; a test checks it
+  places the same pieces as px on `preview-map.txt` (fixture from
+  `scripts/art/dualgrid_fixture.py`). Order: a field earth `full` piece on every spot,
+  the path, the lip, the water placeholder, then the grass (flowers cells are grass
+  ground). The lip: RGBA cannot step a ramp, so `npm run art:export` adds pre-coloured
+  sheets, `ground-earth-lip-spring` and `ground-path-lip-spring` (the pieces through the
+  rules' `lip.step_down`); the painter draws them in the same places on a scratch canvas,
+  keeps only the pixels under the grass shade pieces, and lays that under the grass. No
+  runtime colour tint. Other maps, other seasons and "Glimpse art off" keep the stamps.
+  Not yet: the grass tone zones and the wildflower decor (both per pixel in px), so open
+  grass is the `full` variants only and the flowers tiles show plain grass; the water
+  keeps its square placeholder, with the grass fringe over its edge and no lip on it.
+  Tilled soil is part B.
+- **Step 6, part B (tilled soil, dry and wet).** On the same farm in spring, when the
+  ground of part A was painted and the soil sheets are there, tilled soil is a live dual
+  grid layer (`SoilLayer`, `src/scenes/soil-layer.ts`): one map sized canvas over the
+  painted ground, under the plots' fertilizer and crops; `drawSoil` syncs it instead of
+  placing the per tile `soil-dry` and `soil-wet` pictures. `SoilBeds`
+  (`src/core/soilbeds.ts`) keeps the soil it last drew, cell by cell (none, dry, wet); on
+  each redraw it compares the plots and lists only the spots around the cells that
+  changed (`spotsNear` in `dualgrid.ts`: every spot within `SPOT_REACH`, 2, of the
+  cell's four spots, how far the 45 degree run, the corner guard and the strip rule
+  look), and `placeGroundAt` picks the pieces for those spots alone. Each spot owns one
+  16 px square of the canvas, so it is cleared and drawn again on its own: the dry bed
+  (every tilled cell), the wet bed over it (watered cells, so a watered patch gets its
+  own soft edge), and where grass meets the bed, the soil one step down under the grass
+  shade mask and the grass pieces again, so the fringe hangs over the bed as over field
+  earth. `npm run art:export` adds `ground-tilled-lip-spring` and `ground-wet-lip-spring`
+  for that lip. Hoeing, watering, harvesting and the night's drying or reverting all go
+  through the same compare. A test edits random beds and checks no piece changes outside
+  the listed spots; in the browser, the layer drawn change by change matched one drawn
+  whole, byte for byte. The greenhouse, other maps, other seasons and "Glimpse art off"
+  keep the per tile pictures.
+- **Step 7, cottage.** On the Standard farm (`COTTAGE_MAPS`, `src/core/cottage.ts`) at the
+  first house tier, when a sheet gave `building-cottage-<season>` (spring only so far),
+  `structuresPass` (`src/scenes/art-structures.ts`) draws the cottage as one image and no
+  longer stamps the house's wall, roof and door tiles (`houseFootprint`: those tiles joined
+  to the `house` exit). `placeCottage` stands the door's centre column (picture x 71) over
+  the door tile's centre and the doorstep's bottom row (the sheet anchor, row 69) on the
+  tile's bottom row; it sorts by the walls' bottom edge (picture row 65, world y 188), so
+  the player on the door tile draws in front and one behind the roof draws behind. It
+  fades like an edge-wood tree (alpha 0.4) while the feet are behind it. Collision matches
+  what is drawn: `farm.json` keeps the placeholder house's block (rows 7 to 11, columns 58
+  to 66, the door 62,11 open), and `cottageDraws` (the same decision the map art asks)
+  makes `FarmScene` open `cottageOpenTiles` with `FarmMap.withOpen`: the footprint tiles
+  the cottage's solid part (picture rows 22 to 69, the lower roof, walls and step) does
+  not touch, so rows 7 and 8 behind the roof and column 66 beside it. The door,
+  `from_house` and the yard path are unchanged. Other farm types, house tiers above the
+  first, other seasons and "Glimpse art off" keep the placeholder tiles and the whole block.
+  Rules code that reads the map file directly (the sim, the playtest bot) sees the whole block.
+- **Step 8, look (2026-12-01).** Review set in `art-source/build/review/` (git-ignored). Open
+  `look-desktop-sheet.png` first: 13 tiles, a new game on Spring 1 at 10:00 in a 1280 by 800
+  window (the desktop app's size) at zoom 2, with the name tags, the hint panel and the tile
+  cursor hidden for the shots (the owner sees the tags in play). Full size:
+  `look-desktop-1-yard` (cottage, yard, the small pond), `-2-soil` (a dev-hook patch of 44
+  tilled tiles south of the yard, the west part watered, parsnip, potato, cauliflower, bean
+  and kale at mixed stages), `-3-grove-fade` (player behind a birch in the mid-farm grove),
+  `-4-edge-woods-south`, `-5-edge-woods-east`, `-6-stone-field`, `-7-meadow`, `-8-pond`,
+  `-9-pine-stand`, and 2x close-ups `-10-cottage-2x`, `-11-soil-2x`, `-12-grove-fade-2x`,
+  `-13-stone-clutter-2x`. No tablet answered adb, so there is no tablet set. Playtests, all
+  pass: smoke (no findings, 0 console errors), farmstead, pond, save (passes alone; run
+  beside four others it once timed out waiting for the Import file chooser), expert to day 5
+  (no findings, 0 console errors) and casual to day 3 (0 console errors; one bot finding:
+  it could not face 17,11 because a step 5 twig at 17,12 holds the tile it wants to stand
+  on, so that tile stays undug, a bot pathing gap and not a game fault). Weak spots, open
+  ones from earlier steps first:
+  - The field earth is darker than the preview, and it covers about two thirds of the farm
+    (3,448 of 5,200 tiles), so the open farm reads as a brown dirt lot with grass only in the
+    yard, on the pond banks and in a few strips.
+  - Grass is flat: no tone zones, no wildflowers (the flowers tiles show plain grass).
+  - Ponds are square placeholders inside a one tile ring of grass, so each reads as a framed
+    rectangle on the earth (`-1`, `-8`).
+  - Rocks are one picture on whole tiles; the stone field's middle reads as a grid of grey
+    eggs in straight rows (`-6`, `-13`).
+  - Meadow weeds are one tuft picture per tile, a regular dotted pattern across the earth
+    (`-7`).
+  - The pine stand is dense, a near solid block of crowns (`-9`).
+  - Side edge woods are 2 tiles deep; the camera stops at the map edge, so the woods only
+    ever show as a thin strip, and the south row sits under the toolbar (`-4`, `-5`).
+  - The cottage fades to 0.4 like a tree when the player is behind it.
+  - The 16 by 16 player makes the trees look tall.
+  - New: dry tilled soil is close in tone to the field earth around it; only the wet bed
+    stands out (`-11`).
+  - New: stumps are still the placeholder brown boxes and read as crates, most in the stone
+    field (`-13`); young trees are still small placeholders beside the v10 trees.
+  - New: a faded canopy reads grey and muddy where it overlaps the next tree, and its foot
+    shadow stays at full strength (`-12`).
+  - New: the greenhouse is still its green block placeholder, and the north edge is the
+    flat placeholder stone band (top of `-1`), both next to v10 art.

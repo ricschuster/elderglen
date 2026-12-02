@@ -36,6 +36,8 @@ export interface MapArtOptions {
   /** The mine floor number, on a mine floor. */
   floor?: number;
   season: Season;
+  /** The farmhouse's tier (0 the first), for the farm's house art; 0 when not given. */
+  houseTier?: number;
 }
 
 /** What a pass sees while it paints one layer. */

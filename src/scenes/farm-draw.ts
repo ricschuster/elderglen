@@ -46,6 +46,7 @@ import {
   type ShadowSize,
 } from "./footshadow";
 import { artAnchor } from "./art-sheets";
+import { soilLayerOf } from "./soil-layer";
 import { absoluteMinutes } from "../core/furnace";
 import { jobDone } from "../core/machines";
 import { CASK, caskDone } from "../core/cask";
@@ -241,8 +242,18 @@ export function drawSoil(
   put: (x: number, y: number, key: string) => Phaser.GameObjects.Image,
 ): void {
   const soil = farm.map.indoors ? farm.state.greenhouse : farm.state.farm;
+  // On the spring farm with the glimpse art, the soil is a live dual grid layer that
+  // redraws only around what changed (note 119 step 6 part B); elsewhere one picture a tile.
+  const beds = farm.map.indoors ? undefined : soilLayerOf(farm);
+  beds?.sync(
+    [...soil.each()].map(({ x, y, plot }) => ({
+      x,
+      y,
+      wet: plot.wateredToday,
+    })),
+  );
   for (const { x, y, plot } of soil.each()) {
-    put(x, y, soilKey(plot.wateredToday)).setDepth(DEPTH.decal);
+    if (!beds) put(x, y, soilKey(plot.wateredToday)).setDepth(DEPTH.decal);
     const fert = fertilizerById(plot.fertilizer);
     if (fert) put(x, y, fertKey(fert.line)).setDepth(DEPTH.decal);
     const crop = plot.crop;
