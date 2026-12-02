@@ -8,7 +8,7 @@
 // (k = 1 gives a fat end and a narrow end, k = 2 and 3 give lobes and a bay), each with
 // its own seeded size and turn, over an ellipse with the pond's proportions. The outline
 // is then grown to the scale that lands nearest the old area (within 10%). The k = 1
-// term and the odd harmonics break every 4 and 8 fold symmetry; a shape is refused when
+// term and the odd harmonics break every 4 and 8 fold symmetry; a shape is reported when
 // it matches itself turned a quarter or mirrored too closely, or when it has a straight
 // 45 degree run of more than 4 steps.
 //

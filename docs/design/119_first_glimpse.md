@@ -957,3 +957,53 @@ start).
     sown stage's mounds are faint on wet soil.
   - The bin's "Shipping Bin" name tag sits over the yard wall at zoom 2 (UI, not art);
     the bin has no shadow or lid state when goods are in it.
+- **Step 11.5, ponds, second pass (2026-12-02).** Outlines that do not read as a cross or
+  an octagon, and lily pads that do not read as dots, as ruled.
+  - **Outlines:** `scripts/drafts/farm-ponds-2.mjs` (one-off, run once on the step 10.4
+    map) reshapes both ponds, with step 10.4's rules kept (water only on grass or old
+    water with nothing on it, not beside earth or path, clear of every marker and the ring
+    round an entry, exit, service or zone; every water tile in a 2 by 2 block, no holes;
+    farmland stays 3,448, the tillable tiles a pond takes given back from its freed ones).
+    The large pond is seeded (seed 11): a polar outline over an ellipse of the old
+    proportions, bent by harmonics k = 1 (a fat end and a narrow end), 2 and 3 (lobes and
+    a bay) and a little k = 4, grown to the old area. Now 140 tiles in 29..44 by 49..61
+    (was 140 in 29..44 by 48..60): a north west lobe, a bay in the north shore, an east
+    shoulder and a narrowing south end; it now reaches row 61, one row of grass above the
+    south woods. The small pond is drawn by hand (`HAND` in the script): about 180 seeded
+    outlines were tried and scored by the dual grid's own piece choice; at 30 tiles none
+    read as more than a cross, a flag or a pentagon. It is a bean wider to the east with
+    a two tile bay in its south shore and a narrow tongue under the east lobe, 30 tiles in
+    69..76 by 19..24 (was 69..75 by 19..24), taking 5 tillable tiles and giving 5 back.
+    No marker moved: the fish pond stages (`farm-pond-product`, `farm-pond-quest`) use a
+    built fish pond at 50,18, away from both, and fishing faces any water tile.
+  - **Lily pads:** five new pictures, seeded once by
+    `art-source/objects/legacy/lily-seed.py` on the leaf ramp: a notched round leaf seen
+    from a little above (rim, shaded half, lit upper left, glint, a vein, a water shade
+    row under it), large, medium and small, a large one with a flower (linen petals, a
+    bloom middle) and a medium one with a bud. `npm run art:export` writes them to a sheet
+    of their own, `art/objects/lilies-spring` (`lily-spring-<a..e>`, anchored at the
+    leaf's middle); the other sheets are byte identical. `src/core/lilypads.ts` (pure)
+    places them: a cluster on a deep tile (water on all eight sides) where the variant
+    hash picks one in 7, at least 4 tiles from the next; a pond with deep water and no
+    cluster gets one on its deep tile nearest its middle; two to four pads per cluster at
+    small offsets, each on deep water, the first never the smallest, neighbours never the
+    same picture, at most one flowering pad. The ground painter (`paintGround` in
+    `src/scenes/art-terrain.ts`) draws them over the water and, when the lily sheet is
+    there, leaves out the water sheet's `full-v3` (the old lily stamp). Today: 11 pads in
+    4 clusters on the large pond, 1 on the small one.
+  Tests: `tests/lilypads.test.ts` (same pads every time, only on deep water, a few
+  clusters, a small pond gets one, none without deep water, draw order, both farm ponds).
+  Pond playtest (`scripts/playtest/pond.mjs`): no findings. Review:
+  `art-source/build/review/look-ponds2-sheet.png` (git-ignored): both ponds whole at zoom 1
+  and a 2x crop of pads on the large pond, before and after, from
+  `LOOK_PONDS2=1 LOOK_TAG=look-ponds2-after node scripts/playtest/look-grass.mjs` (the
+  before shots with the step 10.4 map; 0 console errors). Weak spots:
+  - The outlines are still made of square steps and short dual grid diagonals, so at zoom 1
+    both ponds read as blocky rather than curved; a free curve needs the painter change
+    noted at step 10.4 (px's field rule).
+  - The small pond's cluster lost its second pad (its offset fell off the three deep
+    tiles), so it shows one lone pad; trying the mirrored offset would keep two.
+  - The large pond's north bay is a square notch, and its south end now runs to one row
+    above the woods, so the bank there sits right under the tree line.
+  - Pads are still look only (no bob, step 11.7) and some clusters sit near the middle of
+    the pond only; none hug a shore, as real lilies tend to.
