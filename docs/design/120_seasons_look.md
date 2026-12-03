@@ -202,13 +202,16 @@ colour) reads too red in fall.
   - Picture: `art-source/objects/oak-winter.png` (48 by 72, anchor 24, 71, as the oak),
     seeded by `objects/oak-winter-seed.py`: the drawn limbs of `oak-wood.png` kept,
     branches grown from their ends into the oak's crown outline (space colonisation, rim
-    points so the twigs reach the outline), so the bare tree keeps the broad low crown.
-    Bark ramp only: main limbs two pixels lit left (B4 over B2), twigs B3 to B2, tips B1
-    for a dark lacy fringe; about 20 dead leaves on the `leaf` ramp hang on, sparse.
-  - Gust: the mass map is the thin twigs and the leaves, so only the outer twigs bend;
-    the wood layer is the rest (the limbs stay still, no doubled limbs under the bend).
-  - Judgement calls: generated, not hand drawn, as a first pass; some twig ends read as
-    short stubs, left for a hand polish through `px txt`. No outline on the twigs (the
+    points so the twigs reach the outline), then a second, finer growth (many points,
+    densest at the rim) so 1 px twigs branch on into a lacy dome filling the leafy oak's
+    outline. A twig leaves its branch at 50 degrees at most, so no square spurs. Bark ramp
+    only: main limbs two pixels lit left (B4 over B2), twigs B3 to B2, tips B1 for a dark
+    lacy fringe, and a faint haze of single B3 to B5 pixels between the twigs so the
+    crown has mass at 1x. 22 dead leaf pixels on the `leaf` ramp hang on, sparse.
+  - Gust: the mass map is the thin twigs, the haze and the leaves, so only the outer
+    twigs bend; the wood layer is the rest (the limbs stay still, no doubled limbs).
+  - Judgement calls: generated, not hand drawn; one polish pass after review (the first
+    pass read as a dead tree: too sparse, square stubs). No outline on the twigs (the
     drawn limbs have none either).
   - Review: `art-source/build/review/bare-oak.png` (git-ignored): spring oak, dead leaf
     oak, bare oak at 4x on snow, and a winter crop of the farm woods in game.
