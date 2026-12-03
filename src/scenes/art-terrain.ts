@@ -45,6 +45,8 @@ import {
   type AmbientSources,
   ensureAmbientTextures,
   setAmbientSources,
+  addPerchPicture,
+  resetPerchPictures,
 } from "./ambient";
 import { artAnchor } from "./art-sheets";
 import { DEPTH, sortDepth } from "./depth";
@@ -77,6 +79,7 @@ export const terrainPass: MapArtPass = {
     if (env.index === 0) {
       setSoilLayer(env.scene, undefined);
       setAmbientSources(env.scene, undefined);
+      resetPerchPictures(env.scene);
       margins.delete(env.scene);
     }
     if (!env.outdoors) return;
@@ -354,13 +357,16 @@ function paintGround(env: MapArtEnv): boolean {
     glints,
     flowers: flowerHeads,
     patches: meadowPatches(meadow, env.mapId),
-    perches: perchSpots(
-      width,
-      height,
-      ts,
-      (x, y) => meadow.grass(x, y) && !meadow.farmland?.(x, y),
-      seed,
-    ),
+    perchOf: (extras) =>
+      perchSpots(
+        width,
+        height,
+        ts,
+        (x, y) => meadow.grass(x, y) && !meadow.farmland?.(x, y),
+        seed,
+        undefined,
+        extras,
+      ),
   });
   return true;
 }
@@ -608,6 +614,14 @@ function addWoodTree(env: MapArtEnv, t: WoodTree): void {
     // The same line the figures and the fade use: 4 px above the foot.
     .setDepth(sortDepth(footY - 4))
     .setData(WOOD_CANOPY_DATA, anchorY);
+  // A bird may perch on the crown's top edge (note 119 step 12.18).
+  addPerchPicture(env.scene, key, {
+    kind: "tree",
+    footX,
+    footY,
+    flip: t.flip,
+    sortY: footY - 4,
+  });
   const base = trunkBase(tree, key);
   const shadow = env.scene.add
     .image(base.x, base.y + SHADOW_DROP, footShadowKey(env.scene, "tree"))

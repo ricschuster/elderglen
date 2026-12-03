@@ -13,7 +13,12 @@ import {
   type PatchLike,
   WindField,
   chunkSway,
+  perchExtras,
+  type Perch,
+  type PerchExtras,
+  type PerchPicture,
 } from "../core/ambient";
+import { artAnchor } from "./art-sheets";
 import { DEPTH, sortDepth } from "./depth";
 
 /**
@@ -45,9 +50,13 @@ export interface AmbientSources {
     x: number;
     chunk: { x: number; y: number };
   }[];
-  /** The meadow patches (tiles) and the bird perches (map pixels). */
+  /** The meadow patches (tiles). */
   patches: PatchLike[];
-  perches: { x: number; y: number }[];
+  /**
+   * The bird perches (map pixels): the open grass ones, and those on the pictures the
+   * passes offered (`addPerchPicture`), made when the birds are.
+   */
+  perchOf: (extras: PerchExtras) => Perch[];
 }
 
 const sources = new WeakMap<Phaser.Scene, AmbientSources>();
@@ -70,12 +79,6 @@ export function setAmbientSources(
 const C = {
   water6: "#97c2bb",
   water7: "#c5e0d7",
-  bark0: "#291418",
-  bark2: "#57382d",
-  bark4: "#8f7256",
-  wall4: "#f5a845",
-  wall5: "#ffd470",
-  stone4: "#c2bfae",
 } as const;
 
 /** Pixel pictures, a row a string: `.` clear, a letter a colour of `C`. */
@@ -85,41 +88,9 @@ const PICTURES: Record<
 > = {
   "ambient-glint-1": { rows: ["w"], ink: { w: C.water7 } },
   "ambient-glint-2": { rows: ["sws"], ink: { s: C.water6, w: C.water7 } },
-  "ambient-fly-a-0": {
-    rows: ["yy.yy", "yybyy", ".y.y."],
-    ink: { y: C.wall5, b: C.bark2 },
-  },
-  "ambient-fly-a-1": {
-    rows: [".y.y.", "..b..", "....."],
-    ink: { y: C.wall5, b: C.bark2 },
-  },
-  "ambient-fly-b-0": {
-    rows: ["ww.ww", "wwbww", ".w.w."],
-    ink: { w: C.stone4, b: C.bark2 },
-  },
-  "ambient-fly-b-1": {
-    rows: [".w.w.", "..b..", "....."],
-    ink: { w: C.stone4, b: C.bark2 },
-  },
-  "ambient-bird-sit": {
-    rows: ["...dk", ".dddo", "llddd", "..d.."],
-    ink: { d: C.bark2, l: C.bark4, k: C.bark0, o: C.wall4 },
-  },
-  "ambient-bird-peck": {
-    rows: [".....", ".ddd.", "llddk", "..d.o"],
-    ink: { d: C.bark2, l: C.bark4, k: C.bark0, o: C.wall4 },
-  },
-  "ambient-bird-up": {
-    rows: ["l.....l", ".lddkl.", "...d..."],
-    ink: { d: C.bark2, l: C.bark4, k: C.bark0 },
-  },
-  "ambient-bird-down": {
-    rows: [".......", ".lddkl.", "l..d..l"],
-    ink: { d: C.bark2, l: C.bark4, k: C.bark0 },
-  },
 };
 
-/** Make the placeholder pictures once (drawn in code, a few pixels each). */
+/** Make the glint pictures once (drawn in code, a few pixels each). */
 export function ensureAmbientTextures(scene: Phaser.Scene): void {
   for (const [key, { rows, ink }] of Object.entries(PICTURES)) {
     if (scene.textures.exists(key)) continue;
@@ -139,18 +110,80 @@ export function ensureAmbientTextures(scene: Phaser.Scene): void {
   }
 }
 
-/** Whole pixel origin: the middle column (left of middle for an even width), the bottom row. */
-function footOrigin(image: Phaser.GameObjects.Image): Phaser.GameObjects.Image {
-  const w = image.frame.width;
-  return image.setOrigin(Math.floor(w / 2) / w, 1);
+/**
+ * The origin of a sheet picture on its foot point (the name file's anchor): whole pixels,
+ * so a mirrored picture stays on the same pixels (the sheet's cells have odd widths).
+ */
+function footOrigin(
+  image: Phaser.GameObjects.Image,
+  key: string,
+): Phaser.GameObjects.Image {
+  const { width, height } = image.frame;
+  const [ax, ay] = artAnchor(key) ?? [Math.floor(width / 2), height - 1];
+  return image.setOrigin(ax / width, (ay + 1) / height);
 }
 
+/** The drawn songbird and butterflies (note 119 step 12.18), keys of `art/objects/ambient-spring`. */
 const BIRD_KEYS: Record<BirdFrame, string> = {
-  sit: "ambient-bird-sit",
-  peck: "ambient-bird-peck",
-  up: "ambient-bird-up",
-  down: "ambient-bird-down",
+  sit: "bird-spring-sit",
+  peck: "bird-spring-peck",
+  up: "bird-spring-up",
+  down: "bird-spring-down",
 };
+/** The butterflies' colours by index: blue and red-brown read over a yellow meadow, cream last. */
+const FLY_COLOURS = ["blue", "red", "blue", "red", "cream"] as const;
+const flyKey = (index: number, frame: 0 | 1): string =>
+  `butterfly-spring-${FLY_COLOURS[index % FLY_COLOURS.length]}-${frame === 0 ? "open" : "closed"}`;
+
+/**
+ * The first opaque row of each column of a picture (-1 for an empty column), read from
+ * its texture: where a bird's feet can stand on its top edge. Cached by key.
+ */
+const topsCache = new Map<string, number[]>();
+export function pictureTops(scene: Phaser.Scene, key: string): number[] {
+  const hit = topsCache.get(key);
+  if (hit) return hit;
+  const src = scene.textures.get(key).getSourceImage() as HTMLCanvasElement;
+  const { width, height } = src;
+  const data = src.getContext("2d")!.getImageData(0, 0, width, height).data;
+  const tops: number[] = [];
+  for (let x = 0; x < width; x++) {
+    let top = -1;
+    for (let y = 0; y < height && top < 0; y++)
+      if ((data[(y * width + x) * 4 + 3] ?? 0) > 0) top = y;
+    tops.push(top);
+  }
+  topsCache.set(key, tops);
+  return tops;
+}
+
+/**
+ * The pictures standing on the map that birds perch on (tree crowns, fence posts,
+ * hedgerows, the cottage roof), added by the passes that draw them and read when the
+ * birds are made. Reset when a map starts painting (`resetPerchPictures`).
+ */
+const perchPictures = new WeakMap<Phaser.Scene, PerchPicture[]>();
+
+export function resetPerchPictures(scene: Phaser.Scene): void {
+  perchPictures.set(scene, []);
+}
+
+/** Offer a drawn picture to the birds: its sheet key, where its bottom middle stands, and how it sorts. */
+export function addPerchPicture(
+  scene: Phaser.Scene,
+  key: string,
+  pic: Pick<PerchPicture, "kind" | "footX" | "footY" | "flip" | "sortY">,
+): void {
+  const frame = scene.textures.get(key).getSourceImage() as HTMLCanvasElement;
+  const list = perchPictures.get(scene) ?? [];
+  list.push({
+    ...pic,
+    width: frame.width,
+    height: frame.height,
+    tops: pictureTops(scene, key),
+  });
+  perchPictures.set(scene, list);
+}
 
 /** Animates one map's ambient sprites. Each frame only what changed is set. */
 export class Ambient {
@@ -207,15 +240,18 @@ export class Ambient {
    */
   private spawn(scene: Phaser.Scene, src: AmbientSources): void {
     ensureAmbientTextures(scene);
+    // Without the ambient sheet (no glimpse art) there is nothing to draw.
+    if (!scene.textures.exists(BIRD_KEYS.sit)) return;
     this.flies = butterflies(src.patches, src.seed).map((b) => {
-      const image = scene.add
-        .image(0, 0, `ambient-fly-${b.index % 2 ? "b" : "a"}-0`)
-        .setVisible(false);
-      footOrigin(image);
+      const image = scene.add.image(0, 0, flyKey(b.index, 0)).setVisible(false);
       this.adopt(image);
       return { b, image };
     });
-    this.birds = new Birds(src.perches, src.ts, src.seed);
+    this.birds = new Birds(
+      src.perchOf(perchExtras(perchPictures.get(scene) ?? [])),
+      src.ts,
+      src.seed,
+    );
     for (let i = 0; i < this.birds.size; i++) {
       const image = scene.add.image(0, 0, BIRD_KEYS.sit).setVisible(false);
       this.adopt(image);
@@ -263,9 +299,8 @@ export class Ambient {
       image.setVisible(fliesOut);
       if (!fliesOut) continue;
       const at = butterflyAt(b, src.ts, src.seed, t);
-      footOrigin(
-        image.setTexture(`ambient-fly-${b.index % 2 ? "b" : "a"}-${at.frame}`),
-      )
+      const key = flyKey(b.index, at.frame);
+      footOrigin(image.setTexture(key), key)
         .setPosition(at.x, at.y)
         .setFlipX(at.left)
         .setDepth(sortDepth(at.y + 14));
@@ -278,10 +313,15 @@ export class Ambient {
       image.setVisible(out && v.visible);
       if (!out || !v.visible) return;
       const flying = v.mode === "fleeing" || v.mode === "landing";
-      footOrigin(image.setTexture(BIRD_KEYS[v.frame]))
+      const key = BIRD_KEYS[v.frame];
+      // Flying birds draw over the canopies. A bird perched on a tree, fence, hedge or
+      // the roof draws just over that object (its sort line), a grass one by its feet.
+      const perched =
+        v.sortY === undefined ? sortDepth(v.y) : sortDepth(v.sortY) + 0.01;
+      footOrigin(image.setTexture(key), key)
         .setPosition(v.x, v.y)
         .setFlipX(v.left)
-        .setDepth(flying ? DEPTH.above + 1 : sortDepth(v.y));
+        .setDepth(flying ? DEPTH.above + 1 : perched);
     });
   }
 }

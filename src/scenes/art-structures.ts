@@ -5,6 +5,7 @@ import {
   houseOf,
   placeCottage,
 } from "../core/cottage";
+import { addPerchPicture } from "./ambient";
 import { paintBoundaries } from "./art-boundaries";
 import { paintCliff } from "./art-cliff";
 import { artAnchor } from "./art-sheets";
@@ -89,6 +90,13 @@ function paintCottage(env: MapArtEnv): Set<string> {
       // It fades on its own, as before, not in one picture with the trees.
       .setData(FADE_ALONE_DATA, true),
   );
+  // A bird may perch on the roof ridge and chimney (note 119 step 12.18).
+  addPerchPicture(env.scene, key, {
+    kind: "roof",
+    footX: at.x,
+    footY: at.y,
+    sortY: at.depthY,
+  });
   return house.cells;
 }
 

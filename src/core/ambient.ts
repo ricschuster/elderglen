@@ -558,7 +558,10 @@ export function perchSpots(
   };
   for (const kind of ["tree", "fence", "hedge", "roof"] as const) {
     const found = (extras[kind] ?? [])
-      .filter((p) => p.y >= PERCH.top)
+      .filter(
+        (p) =>
+          p.y >= PERCH.top && p.y < height * ts && p.x >= 0 && p.x < width * ts,
+      )
       .map((p) => ({ p, k: hash01(seed, p.x, p.y, 52) }))
       .sort((a, b) => a.k - b.k);
     for (const { p } of found) {
