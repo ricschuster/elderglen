@@ -112,7 +112,7 @@ describe("the large stumps on the maps", () => {
   it("keeps the farm's counts", () => {
     expect(counts("farm")).toEqual({
       large: 42,
-      trees: 218,
+      trees: 228,
       rocks: 350,
       weeds: 300,
       twigs: 450,

@@ -1628,7 +1628,7 @@ Farm, spring, glimpse art on (while `soilLayerOf` has the live soil layer).
     gap tiles are still wood and still block.
   - **12.10:** `scripts/drafts/edge-trees.mjs` (one-off, seed 12010, run once) added 10 grown
     tree markers on usable tiles of the edge strips (west x 3 to 8, east x 71 to 76, five a
-    side): oak 7,18, 4,28, 74,48, 8,57; maple 71,27, 6,23, 73,41; pine 4,52, 75,36, 71,57.
+    side): oak 7,18, 4,28, 74,48, 8,57; maple 71,27, 6,23, 72,39 (moved from 73,41, which sat in the large stump block at 72,40); pine 4,52, 75,36, 71,57.
     Off paths, exits, services, the yard, the pond banks and the gaps' front four columns;
     the step 10.5 spacing rule holds against every grown tree and the new ones stand at least
     5 tiles apart. Marker kinds are oak, maple and pine (the birches are woods art only).
