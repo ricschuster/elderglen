@@ -214,3 +214,17 @@ unchanged). `SIM_ORCHARD_RESERVE` sets the gold kept back after the tree
 - Not resolved: a few seeds finish Woodland late (day 120 or later) when the
   bot runs Artisan Goods, which looks like the fiber timing (weeds stop in
   winter) and not the tree.
+
+## Money check after the first glimpse map (2026-12-02)
+
+`npm run sim -- expert 20 28` on `main` at d135dc1d. Money at the end of season 1: median 2,526
+(20 runs). A 5 run check on 2026-12-01 gave 10,173 on the old map and 1,714 on the new one, so the
+drop holds with 20 runs: under half the old figure. Other results looked normal: pass-outs median 0,
+day ends median 12:01 am (latest 1:13 am), spring foraging day 2 (19 of 20), woodland day 7 (19 of
+20), spring crops day 21 (12 of 20), withered crops median 15, no sprinklers.
+
+The cause is not known yet. The sim printed only the median money held, not the spread or the money
+by source, so lower income and higher spending could not be told apart. The browser playtest bot had
+4,333 at the end of spring on the same build (a different bot). Next: the sim prints the spread and
+the money by source, then a 20 run rerun, then a tuning question to the owner if it holds. No
+retuning without the owner.

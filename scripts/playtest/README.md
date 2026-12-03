@@ -204,6 +204,28 @@ Found 2026-11-14 (priorities item 6b):
   seconds) walls the bot in on four sides and checks it gets out. The original 22,43 case was not
   reproduced (it needs an intermediate run past day 31), the static map has free tiles around it.
 
+## Run of 2026-12-02 (84 days, expert, 4x)
+
+`SPEED=4 SEED=11905 MAX_DAY=84 npm run playtest -- expert` on `main` at d135dc1d (first glimpse art
+on the spring farm). 236.5 minutes, every day played, 0 pass-outs, final money 10,648 (4,333 at the
+end of spring), skills farming 1,190 and foraging 826. No bundle finished; 9 were part filled.
+105 findings, all read as bot gaps, none as game bugs:
+
+| Kind | Count | Reading |
+| --- | --- | --- |
+| Script error: no "Potato seeds" or "Parsnip seeds" row in the shop (days 57 to 79) | 20 | `seasonOf` in `play.mjs` knew only spring and summer (from the two season M2 build). On fall 1 the bot's own count went back to "spring 1" while the game said fall, so it asked for spring seeds and planted nothing all fall. The main reason no bundle finished. |
+| Could not face a tile after 4 turns | 53 | The bot stops one tile past its stand tile at 4x and faces the wrong tile. Mostly the plot at 14..20, 11..13 on days 1 to 5. Old 4x weakness. |
+| Script error: could not reach a tile | 4 | Same cause, days 2 to 5. The 2026-11-01 run had 67. |
+| Forage not collected, empty message or "You are not tired." | 8 | Follows a failed face; the use key hit something else. |
+| Backpack full on forage or harvest | 13 | Summer and fall: the bot does not sell or stash before its pack fills. |
+| Day 1: shop did not open | 1 | Not looked into. |
+| Day 6: door map mismatch, then "select 0 got 8" | 2 | Also seen 2026-11-10b. Not looked into. |
+| Day 10: store shut for the Hat Parade, then no path to 1,61 | 2 | The bot stayed on the farm and walked to the Hearthwell exit tile as if it were in the village. A festival day gap in the bot. |
+
+Fixed after this run: the season count (four seasons, a fall crop plan) and selling or stashing
+before the pack fills. Left as known bot weaknesses: the 4x overshoot and the one-off errors. If the
+overshoot keeps hiding things, slow the bot only for the last tile of a walk.
+
 ## Smoke test
 
 `node scripts/playtest/smoke.mjs` (about 60 seconds) opens the newer scenes in a
