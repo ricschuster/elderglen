@@ -1,0 +1,27 @@
+{
+  "cell": [11, 10],
+  "names": [
+    "bird-spring-sit",
+    "bird-spring-peck",
+    "bird-spring-up",
+    "bird-spring-down",
+    "butterfly-spring-blue-open",
+    "butterfly-spring-blue-closed",
+    "butterfly-spring-red-open",
+    "butterfly-spring-red-closed",
+    "butterfly-spring-cream-open",
+    "butterfly-spring-cream-closed"
+  ],
+  "anchors": {
+    "bird-spring-sit": [5, 9],
+    "bird-spring-peck": [5, 9],
+    "bird-spring-up": [5, 9],
+    "bird-spring-down": [5, 9],
+    "butterfly-spring-blue-open": [5, 9],
+    "butterfly-spring-blue-closed": [5, 9],
+    "butterfly-spring-red-open": [5, 9],
+    "butterfly-spring-red-closed": [5, 9],
+    "butterfly-spring-cream-open": [5, 9],
+    "butterfly-spring-cream-closed": [5, 9]
+  }
+}

@@ -63,6 +63,12 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   pads, a large, a medium and a small pad, a large pad
                                   with a flower and a medium one with a bud, anchored at
                                   the leaf's middle; a sheet of its own
+  art/objects/ambient-spring      bird-spring-<sit|peck|up|down> and butterfly-spring-<blue|
+                                  red|cream>-<open|closed> (note 119 step 12.18): the
+                                  songbird and the butterflies, 11 by 10 cells (odd widths,
+                                  so a mirrored picture stays on its pixels), each bottom
+                                  centre, anchored there (the bird's feet, the butterfly's
+                                  tail); a sheet of its own
   art/ground/ground-<g>-spring    ground-<g>-spring-<piece>, 16 by 16 cells, in the
                                   source sheet's order (dual grid pieces 1 to 15 first)
 
@@ -199,6 +205,14 @@ CROPS = [(k, p.replace("crop-3.png", "crop-3-ripe.png")) for k, p in CROPS]
 CROPS.append(("bin-spring", "objects/bin.png"))
 # The lily pads (step 11.5), placed in clusters on open water by src/core/lilypads.ts.
 LILIES = [(f"lily-spring-{n}", f"objects/lily-{n}.png") for n in "abcde"]
+# The songbird and the butterflies (step 12.18), drawn on the shared palette.
+AMBIENT = [
+    (f"bird-spring-{f}", f"objects/bird-{f}.png") for f in ("sit", "peck", "up", "down")
+] + [
+    (f"butterfly-spring-{c}-{w}", f"objects/butterfly-{c}-{w}.png")
+    for c in ("blue", "red", "cream")
+    for w in ("open", "closed")
+]
 # Ripe pictures whose root ramp pixels take the crop's colour: (kind, first tinted row).
 # The root set's stems are on the root ramp too; only its root, from row 17, is tinted.
 TINTS = [("leaf", 0), ("root", 17), ("corn", 0), ("grain", 0)]
@@ -463,6 +477,11 @@ def main():
         # The leaf's middle: the picture less its one row of water shade.
         lilies.append((key, src, (w // 2, (h - 1) // 2)))
     objects("objects", "lilies-spring", lilies, pal)
+    ambient = []
+    for key, src in AMBIENT:
+        h, w = px.read_indexed(os.path.join(SRC, src)).shape
+        ambient.append((key, src, (w // 2, h - 1)))
+    objects("objects", "ambient-spring", ambient, pal)
     for g, src, rec in GROUNDS:
         ground(g, src, rec, rules, pal)
     shade(*SHADE)

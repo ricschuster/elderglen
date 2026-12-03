@@ -38,6 +38,7 @@ are new; no painter makes them.
 | `ground/ground-grass-shade-spring` | 16 by 16 | `ground-grass-shade-spring-<piece>` (56) | `terrain/grass-shade-spring.png` |
 | `ground/ground-<g>-lip-spring` | 16 by 16 | `ground-<g>-lip-spring-<piece>` for `g` in `earth` (4), `path` (46) | `terrain/<g>-spring.png`, one step down (rules `lip.step_down`) |
 | `ground/ground-meadow-spring` | 7 by 9 | `ground-meadow-spring-<stamp>` (11): the meadows' tufts and own flowers (note 119 step 12.1), each its own size in `sizes` | `stamps/tuft-*.png`, `flowers-*.png` (`terrain/meadow-stamps.json`) |
+| `objects/ambient-spring` | 11 by 10 | `bird-spring-<sit, peck, up, down>` (4) and `butterfly-spring-<blue, red, cream>-<open, closed>` (6): the songbird and the butterflies (note 119 step 12.18), odd widths so a mirrored picture stays on its pixels, each bottom centre, anchored there | `objects/bird-<frame>.png`, `objects/butterfly-<colour>-<wings>.png` |
 
 **Trees and cottage.** Trees share one 48 by 80 cell, each picture bottom
 centre, so every trunk base anchor (oak (24, 71), birch (18, 79), pine and yew
