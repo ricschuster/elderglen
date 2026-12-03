@@ -114,6 +114,9 @@
 // branches, the bin, a boulder, and each stump kind and the log with their shadows, then
 // the boulder, a felled stump and the bin's neighbour stump cleared (the shadow goes with
 // it), and writes art-source/build/review/look-debris-sheet.png (git-ignored).
+// Step 12.14 (path edging): LOOK_PATHEDGE=1 shoots no spots; on a frozen clock it crops at
+// zoom 2 the east road's west end and its bend, and the north and south exit paths, and
+// writes art-source/build/review/look-pathedge-sheet.png (git-ignored).
 //   node scripts/playtest/look-grass.mjs
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
@@ -141,6 +144,7 @@ const saplings = process.env.LOOK_SAPLINGS === "1";
 const trees2 = process.env.LOOK_TREES2 === "1";
 const cottage = process.env.LOOK_COTTAGE === "1";
 const debris = process.env.LOOK_DEBRIS === "1";
+const pathedge = process.env.LOOK_PATHEDGE === "1";
 // LOOK_SAPLINGS: the block's rows (kinds) and columns (stages, then a stump).
 const SAPLING_KINDS = ["oak", "maple", "pine", "mahogany"];
 const SAPLING_XS = [52, 54, 56, 58, 60];
@@ -534,6 +538,7 @@ if (nameTags) await tagsSheet();
 if (trees2) await trees2Sheet();
 if (cottage) await cottageSheet();
 if (debris) await debrisSheet();
+if (pathedge) await pathEdgeSheet();
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
 if (errs.length) log(`console errors:\n  ${errs.join("\n  ")}`);
 else log("console errors: 0");
@@ -1601,6 +1606,61 @@ async function cottageSheet() {
     1,
   );
   log("cottage: art-source/build/review/look-cottage-sheet.png");
+}
+
+/**
+ * LOOK_PATHEDGE (note 119 step 12.14): zoom 2 crops, on a frozen clock, of the farm's paths
+ * where they meet the grass: the east road's west end and its bend, and the north and
+ * south exit paths.
+ */
+async function pathEdgeSheet() {
+  await farm((g, f, s) => {
+    s.day.clock.minutes = 600;
+    f.pos.x = 30 * 16;
+    f.pos.y = 34 * 16;
+  });
+  await sleepMs(400);
+  const shotAt = async (tx, ty, w, h) => {
+    const zoom = await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        c.stopFollow();
+        c.removeBounds();
+        c.centerOn(a.cx, a.cy);
+        if (f.touch) f.touch.frozenAt = 0;
+        if (f.ambient) f.ambient.frozenAt = 0;
+        return c.zoom;
+      },
+      { cx: tx * 16, cy: ty * 16 },
+    );
+    await sleepMs(220);
+    const clip = {
+      x: Math.round(640 - (w * zoom) / 2),
+      y: Math.round(400 - (h * zoom) / 2),
+      width: w * zoom,
+      height: h * zoom,
+    };
+    return (await p.screenshot({ clip })).toString("base64");
+  };
+  const rows = [
+    ["east road, west end", [await shotAt(64, 13.5, 150, 90)]],
+    ["east road, bend", [await shotAt(76, 14, 150, 110)]],
+    [
+      "exit paths",
+      [await shotAt(46.5, 3, 110, 110), await shotAt(46.5, 62.5, 110, 110)],
+    ],
+  ];
+  await farm((g, f) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+  });
+  await writeSheet(
+    rows,
+    [],
+    "art-source/build/review/look-pathedge-sheet.png",
+    1,
+  );
+  log("pathedge: art-source/build/review/look-pathedge-sheet.png");
 }
 
 /**

@@ -1,4 +1,5 @@
 import { placeGround, type PlacedPiece } from "../core/dualgrid";
+import { pathEdge, WEAR_BARE, WEAR_FLECK, type Pebble } from "../core/pathedge";
 import { pondShapes } from "../core/pondshape";
 import { paintPondEdges } from "./pond-edge";
 import { isFarmMap } from "../core/farmtypes";
@@ -325,6 +326,7 @@ function paintGround(env: MapArtEnv): boolean {
   }
   flowerHeads = [];
   const tones = paintGrassTones(env, isGrass);
+  paintPathEdges(env, isWater, path, grass, pieces);
 
   // Tilled soil, dry and wet, is drawn live over this ground (part B), when its sheets
   // are there; `drawSoil` then syncs it instead of placing per tile soil pictures.
@@ -421,6 +423,96 @@ function texturePixels(env: MapArtEnv, key: string): ImageData {
  * Before those two, the same pixels as `px dualgrid` for the same map id. Skipped piece by piece when the sheets lack it. Returns the zone
  * recolour, so the live soil layer tones the grass fringe it lays over its beds alike.
  */
+/** The stone ramp (note 119 step 12.14): a pebble's lit top, body and shaded foot. */
+const PEBBLE_TONES = ["#a3967c", "#80715c", "#5c4e40"] as const;
+
+/** The most common opaque colours of a piece's picture, most common first. */
+function commonColours(env: MapArtEnv, key: string, n: number): string[] {
+  const d = texturePixels(env, key).data;
+  const tally = new Map<number, number>();
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] !== 255) continue;
+    const c = (d[i]! << 16) | (d[i + 1]! << 8) | d[i + 2]!;
+    tally.set(c, (tally.get(c) ?? 0) + 1);
+  }
+  return [...tally]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, n)
+    .map(([c]) => "#" + c.toString(16).padStart(6, "0"));
+}
+
+/**
+ * Path edging (note 119 step 12.14): a ragged worn band on the grass beside the path and
+ * a sparse scatter of pebbles on and just beside its edge, painted into the ground after
+ * the grass tones so they do not recolour it. The path pixels showing and the grass
+ * pixels come from the placed pieces on scratch canvases (so the diagonals count), the
+ * wear's tones from the path's own pieces, the pebbles from the stone ramp. Water and its
+ * neighbouring tiles are left alone. Whole pixels only.
+ */
+function paintPathEdges(
+  env: MapArtEnv,
+  isWater: (x: number, y: number) => boolean,
+  path: readonly PlacedPiece[],
+  grass: readonly PlacedPiece[],
+  pieces: Record<keyof typeof GROUND_SHEETS, Set<string>>,
+): void {
+  if (!path.length) return;
+  const { width, height, ts } = env;
+  const w = width * ts;
+  const h = height * ts;
+  const alphaOf = (placed: readonly PlacedPiece[], prefix: string) => {
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const cx = c.getContext("2d")!;
+    for (const p of placed) {
+      const source = env.scene.textures
+        .get(prefix + p.name)
+        .getSourceImage() as CanvasImageSource;
+      cx.drawImage(source, p.x * ts - ts / 2, p.y * ts - ts / 2);
+    }
+    const d = cx.getImageData(0, 0, w, h).data;
+    const m = new Uint8Array(w * h);
+    for (let i = 0; i < m.length; i++) m[i] = d[i * 4 + 3]! > 0 ? 1 : 0;
+    return m;
+  };
+  const grassPx = alphaOf(grass, GROUND_SHEETS.grass);
+  const pathPx = alphaOf(path, GROUND_SHEETS.path);
+  for (let i = 0; i < pathPx.length; i++) if (grassPx[i]) pathPx[i] = 0;
+  const wet = (x: number, y: number) => {
+    for (let dy = -1; dy <= 1; dy++)
+      for (let dx = -1; dx <= 1; dx++) if (isWater(x + dx, y + dy)) return true;
+    return false;
+  };
+  const edge = pathEdge(width, height, env.mapId, pathPx, grassPx, wet);
+  const bulk = commonColours(env, GROUND_SHEETS.path + "full", 2);
+  const lip = pieces.pathLip.has("full")
+    ? commonColours(env, GROUND_SHEETS.pathLip + "full", 1)
+    : [];
+  const tone = [
+    bulk[0] ?? "#c77d1c",
+    bulk[1] ?? bulk[0] ?? "#995115",
+    lip[0] ?? bulk[1] ?? "#995115",
+  ];
+  const ctx = env.ctx;
+  for (const p of edge.wear) {
+    ctx.fillStyle =
+      tone[p.kind === WEAR_BARE || p.kind === WEAR_FLECK ? p.kind : 2]!;
+    ctx.fillRect(p.x, p.y, 1, 1);
+  }
+  const stone = (b: Pebble) => {
+    ctx.fillStyle = PEBBLE_TONES[1];
+    ctx.fillRect(b.x, b.y, b.w, b.h);
+    ctx.fillStyle = PEBBLE_TONES[0];
+    ctx.fillRect(b.x, b.y, 1, 1);
+    if (b.h > 1) {
+      ctx.fillStyle = PEBBLE_TONES[2];
+      ctx.fillRect(b.x, b.y + b.h - 1, b.w, 1);
+    }
+  };
+  for (const b of edge.pebbles) stone(b);
+}
+
 function paintGrassTones(
   env: MapArtEnv,
   isGrass: (x: number, y: number) => boolean,
