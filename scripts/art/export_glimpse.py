@@ -20,6 +20,8 @@ Sheets (keys carry the season, so no key is in two sheets):
   art/objects/objects-spring      rock-stone-spring-<a..d>, rock-boulder-spring-<a, b>
                                   and weed-spring-<a..d> (step 10.6), stump-felled-spring,
                                   stump-large-spring and log-hollow-spring (step 10.7),
+                                  twig-spring-<a..d>, mailbox-spring and
+                                  mailbox-spring-flag (step 11.8a; the boulders redrawn),
                                   32 by 28 cells, each picture bottom centre, anchored
                                   there
   art/objects/cliff-spring        cliff-spring-<a..d>, -foot, -end-l, -end-r (16 by 52) and
@@ -110,8 +112,10 @@ CLUTTER = [
     ("rock-stone-spring-b", "objects/stone-b.png"),
     ("rock-stone-spring-c", "objects/stone-c.png"),
     ("rock-stone-spring-d", "objects/stone-d.png"),
-    ("rock-boulder-spring-a", "objects/rock.png"),
-    ("rock-boulder-spring-b", "objects/boulder.png"),
+    # The boulders redrawn bigger at step 11.8a (fixes-seed.py); rock.png and boulder.png
+    # were the step 10.6 pair.
+    ("rock-boulder-spring-a", "objects/boulder-big-a.png"),
+    ("rock-boulder-spring-b", "objects/boulder-big-b.png"),
     ("weed-spring-a", "objects/weed-a.png"),
     ("weed-spring-b", "objects/weed-b.png"),
     ("weed-spring-c", "objects/weed-c.png"),
@@ -121,6 +125,14 @@ CLUTTER = [
     ("stump-felled-spring", "objects/stump-felled.png"),
     ("stump-large-spring", "objects/stump-large.png"),
     ("log-hollow-spring", "objects/log-hollow.png"),
+    # Step 11.8a: four twigs in place of the painted placeholder, and the farm mailbox,
+    # flag down and flag up (fixes-seed.py).
+    ("twig-spring-a", "objects/twig-a.png"),
+    ("twig-spring-b", "objects/twig-b.png"),
+    ("twig-spring-c", "objects/twig-c.png"),
+    ("twig-spring-d", "objects/twig-d.png"),
+    ("mailbox-spring", "objects/mailbox.png"),
+    ("mailbox-spring-flag", "objects/mailbox-flag.png"),
 ]
 # The north edge (step 11.2): the rock face pieces along the band, the ends by the
 # Forest gap, the foot above the side woods and the cave's mouth.
