@@ -125,6 +125,65 @@ export class WindField {
   }
 }
 
+// ---------------------------------------------------------------- meadow flowers
+
+/**
+ * The meadow flowers' sway (note 119 step 12.23): the baked tufts and wildflowers are
+ * drawn into square chunks of `size` map pixels instead of the ground, each picture into
+ * the chunk under its foot (bottom middle), with `pad` pixels of room for an overhang, and
+ * split in two: the `feet` bottom rows stay, the rest is the head layer, which shifts by
+ * the wind's grass lean at the chunk's middle (`WindField.sway`, at most 1 px, 0 in the
+ * calm). A few dozen chunk images move, not thousands of sprites.
+ */
+export const MEADOW_SWAY = { size: 64, pad: 12, feet: 2 } as const;
+
+/** A picture placed on the map: top left and size, in map pixels. */
+export interface PlacedPicture {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/** One chunk: its top left in map pixels and the indices of the pictures it draws. */
+export interface SwayChunk {
+  x: number;
+  y: number;
+  items: number[];
+}
+
+/** The pictures grouped into chunks by their foot, in the pictures' order; only chunks with any. */
+export function swayChunks(
+  pics: readonly PlacedPicture[],
+  size: number = MEADOW_SWAY.size,
+): SwayChunk[] {
+  const by = new Map<string, SwayChunk>();
+  pics.forEach((p, i) => {
+    const cx = Math.floor((p.x + Math.floor(p.width / 2)) / size);
+    const cy = Math.floor((p.y + p.height - 1) / size);
+    const key = `${cx},${cy}`;
+    let c = by.get(key);
+    if (!c) by.set(key, (c = { x: cx * size, y: cy * size, items: [] }));
+    c.items.push(i);
+  });
+  return [...by.values()];
+}
+
+/** Rows of a picture that stay put (its stem feet): `feet`, or 1 for a short picture. */
+export function swayFeet(height: number): number {
+  return height <= 4 ? 1 : MEADOW_SWAY.feet;
+}
+
+/** The head layer's offset of a chunk at `t`: the grass lean at its middle, whole px. */
+export function chunkSway(
+  wind: WindField,
+  t: number,
+  c: { x: number; y: number },
+  size: number = MEADOW_SWAY.size,
+): number {
+  return wind.sway(t, c.x + size / 2, c.y + size / 2, "grass");
+}
+
 // ---------------------------------------------------------------- water
 
 /** Is the map cell (x, y) water. */

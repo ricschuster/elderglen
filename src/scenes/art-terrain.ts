@@ -11,7 +11,14 @@ import {
   type WoodTree,
 } from "../core/edgewoods";
 import { lilyPads } from "../core/lilypads";
-import { glintSpots, perchSpots, seedOf } from "../core/ambient";
+import {
+  glintSpots,
+  MEADOW_SWAY,
+  perchSpots,
+  seedOf,
+  swayChunks,
+  swayFeet,
+} from "../core/ambient";
 import {
   GRASS_DECOR_STAMPS,
   grassZones,
@@ -263,6 +270,7 @@ function paintGround(env: MapArtEnv): boolean {
   env.ctx.drawImage(lip, 0, 0);
 
   draw(env.ctx, grass, GROUND_SHEETS.grass);
+  flowerHeads = [];
   const tones = paintGrassTones(env, isGrass);
 
   // Tilled soil, dry and wet, is drawn live over this ground (part B), when its sheets
@@ -294,6 +302,7 @@ function paintGround(env: MapArtEnv): boolean {
     ts,
     pads,
     glints,
+    flowers: flowerHeads,
     patches: meadowPatches(meadow, env.mapId),
     perches: perchSpots(
       width,
@@ -441,19 +450,64 @@ function paintGrassTones(
       st: flowers[p.stamp]!,
     })),
   ].sort((a, b) => a.p.y + a.st.height - (b.p.y + b.st.height));
-  for (const { p, st } of stamps) {
-    if (!p.flip) {
-      ctx.drawImage(st, p.x, p.y);
-      continue;
+  // Step 12.23: not baked into the ground but drawn into chunks, each split into the
+  // feet that stay and the heads that sway in a gust (`Ambient`, `MEADOW_SWAY`).
+  const { size, pad } = MEADOW_SWAY;
+  const depth = DEPTH.map + env.index * 0.01;
+  const heads: AmbientSources["flowers"] = [];
+  const chunks = swayChunks(
+    stamps.map(({ p, st }) => ({
+      x: p.x,
+      y: p.y,
+      width: st.width,
+      height: st.height,
+    })),
+  );
+  for (const c of chunks) {
+    const layers = [0, 1].map(() => {
+      const tex = mapCanvas(env.scene, size + 2 * pad, size + 2 * pad);
+      const cx = tex.getContext();
+      cx.imageSmoothingEnabled = false;
+      return { tex, cx };
+    });
+    for (const i of c.items) {
+      const { p, st } = stamps[i]!;
+      const feet = swayFeet(st.height);
+      const x = p.x - c.x + pad;
+      const y = p.y - c.y + pad;
+      // Heads: every row above the feet; feet: the bottom rows.
+      const parts: [CanvasRenderingContext2D, number, number][] = [
+        [layers[1]!.cx, 0, st.height - feet],
+        [layers[0]!.cx, st.height - feet, feet],
+      ];
+      for (const [cx, sy, sh] of parts) {
+        if (sh <= 0) continue;
+        cx.save();
+        if (p.flip) {
+          cx.translate(x + st.width, 0);
+          cx.scale(-1, 1);
+          cx.drawImage(st, 0, sy, st.width, sh, 0, y + sy, st.width, sh);
+        } else cx.drawImage(st, 0, sy, st.width, sh, x, y + sy, st.width, sh);
+        cx.restore();
+      }
     }
-    ctx.save();
-    ctx.translate(p.x + st.width, p.y);
-    ctx.scale(-1, 1);
-    ctx.drawImage(st, 0, 0);
-    ctx.restore();
+    layers.forEach(({ tex }, k) => {
+      tex.refresh();
+      const image = env.add(
+        env.scene.add
+          .image(c.x - pad, c.y - pad, tex.key)
+          .setOrigin(0, 0)
+          .setDepth(depth + 0.001 * (k + 1)),
+      );
+      if (k === 1) heads.push({ image, x: c.x - pad, chunk: c });
+    });
   }
+  flowerHeads = heads;
   return toner;
 }
+
+/** The last painted map's meadow flower heads (step 12.23), for the ambient sources. */
+let flowerHeads: AmbientSources["flowers"] = [];
 
 /**
  * What the meadows are seeded from (note 119 step 11.6), read from the map: the edge

@@ -1401,7 +1401,83 @@ async function meadowsSheet() {
   log("meadows: art-source/build/review/look-meadows2-sheet.png");
 }
 
-/** Filled in by step 12.23 (flower sway): frame strips of a meadow through a gust. */
+/**
+ * Step 12.23 (flower sway): a zoom 2 crop of the pond meadow on a frozen clock, in the
+ * calm and through a gust (frames round the moment the gust's middle passes it), shown
+ * at 2x, as one sheet row; logs the head chunks and how many lean at the peak.
+ */
 async function meadowGustStrip() {
-  return undefined;
+  const cx = 35.5 * 16;
+  const cy = 48.5 * 16;
+  const plan = await farm(
+    (g, f, s, a) => {
+      const wind = f.ambient?.windField();
+      if (!wind) return undefined;
+      const gust = wind.gust(1);
+      let best = gust.start;
+      let top = 0;
+      for (let t = gust.start; t < gust.start + gust.travel; t += 10) {
+        const v = Math.abs(wind.strength(t, a.cx, a.cy));
+        if (v > top) {
+          top = v;
+          best = t;
+        }
+      }
+      return { start: gust.start, peak: Math.round(best) };
+    },
+    { cx, cy },
+  );
+  if (!plan) {
+    log("meadows: no wind here");
+    return undefined;
+  }
+  const frames = [
+    ["calm", plan.start - 500],
+    ["-400", plan.peak - 400],
+    ["-200", plan.peak - 200],
+    ["peak", plan.peak],
+    ["+200", plan.peak + 200],
+    ["+400", plan.peak + 400],
+  ];
+  const w = 120;
+  const h = 72;
+  const shots = [];
+  let leaning = 0;
+  let chunks = 0;
+  for (const [, t] of frames) {
+    const n = await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        c.setZoom(2);
+        c.centerOn(a.cx, a.cy);
+        f.touch.frozenAt = a.t;
+        f.ambient.frozenAt = a.t;
+        return 0;
+      },
+      { cx, cy, t },
+    );
+    void n;
+    await sleepMs(300);
+    const lean = await farm((g, f) => {
+      const src = f.ambient?.src;
+      const heads = src?.flowers ?? [];
+      return {
+        chunks: heads.length,
+        leaning: heads.filter((h) => h.image.x !== h.x).length,
+      };
+    });
+    chunks = lean.chunks;
+    leaning = Math.max(leaning, lean.leaning);
+    const clip = { x: 640 - w, y: 400 - h, width: 2 * w, height: 2 * h };
+    shots.push((await p.screenshot({ clip })).toString("base64"));
+  }
+  log(`meadows: ${chunks} flower head chunks, at most ${leaning} leaning`);
+  return [
+    [
+      "gust, pond z2",
+      shots,
+      frames.map(([l]) => (l === "calm" ? "calm" : `${l} ms`)),
+      2,
+    ],
+  ];
 }

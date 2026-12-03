@@ -12,6 +12,7 @@ import {
   padBob,
   type PatchLike,
   WindField,
+  chunkSway,
 } from "../core/ambient";
 import { DEPTH, sortDepth } from "./depth";
 
@@ -35,6 +36,15 @@ export interface AmbientSources {
   pads: { image: Phaser.GameObjects.Image; y: number }[];
   /** The glint sprites (hidden at rest) and their spots. */
   glints: { image: Phaser.GameObjects.Image; glint: Glint }[];
+  /**
+   * The meadow flowers' head layers (step 12.23), one per chunk, at rest at `x`: they
+   * shift by the wind's grass lean as a gust passes.
+   */
+  flowers: {
+    image: Phaser.GameObjects.Image;
+    x: number;
+    chunk: { x: number; y: number };
+  }[];
   /** The meadow patches (tiles) and the bird perches (map pixels). */
   patches: PatchLike[];
   perches: { x: number; y: number }[];
@@ -151,6 +161,7 @@ export class Ambient {
   private birdImages: Phaser.GameObjects.Image[] = [];
   private padState: number[] = [];
   private glintState: number[] = [];
+  private flowerState: number[] = [];
   /** The scene to make the butterflies and birds in, until they are made. */
   private pending?: Phaser.Scene;
   /** For look scripts: when set, the clock the motion reads, in place of the scene's. */
@@ -186,6 +197,7 @@ export class Ambient {
       : undefined;
     this.padState = src ? src.pads.map(() => 0) : [];
     this.glintState = src ? src.glints.map(() => 0) : [];
+    this.flowerState = src ? src.flowers.map(() => 0) : [];
     this.pending = src ? scene : undefined;
   }
 
@@ -236,6 +248,16 @@ export class Ambient {
           .setTexture(`ambient-glint-${f}`)
           .setX(g.glint.x + (f === 1 ? 1 : 0));
     });
+    // The meadow flowers sway in a gust (step 12.23); in the calm only a chunk still
+    // leaning is set back.
+    const wind = this.wind;
+    if (wind && (wind.live(t) || this.flowerState.some((v) => v !== 0)))
+      src.flowers.forEach((f, i) => {
+        const dx = chunkSway(wind, t, f.chunk);
+        if (dx === this.flowerState[i] || !f.image.active) return;
+        this.flowerState[i] = dx;
+        f.image.setX(f.x + dx);
+      });
     const fliesOut = butterfliesOut(minutes);
     for (const { b, image } of this.flies) {
       image.setVisible(fliesOut);

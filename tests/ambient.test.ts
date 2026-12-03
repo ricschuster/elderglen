@@ -4,6 +4,10 @@ import {
   Birds,
   BUTTERFLY,
   butterflies,
+  chunkSway,
+  MEADOW_SWAY,
+  swayChunks,
+  swayFeet,
   butterfliesOut,
   butterflyAt,
   glintFrame,
@@ -261,5 +265,51 @@ describe("birds", () => {
       return out.join("|");
     };
     expect(run()).toBe(run());
+  });
+});
+
+describe("meadow flower sway (note 119 step 12.23)", () => {
+  const wind = new WindField(SEED, W * TS, H * TS);
+  const pics = Array.from({ length: 60 }, (_, i) => ({
+    x: (i * 37) % (W * TS - 8),
+    y: (i * 53) % (H * TS - 9),
+    width: 4 + (i % 4),
+    height: 4 + (i % 6),
+  }));
+
+  it("puts every picture in one chunk, the chunk under its foot, within the pad", () => {
+    const chunks = swayChunks(pics);
+    const seen = chunks.flatMap((c) => c.items).sort((a, b) => a - b);
+    expect(seen).toEqual(pics.map((_, i) => i));
+    const { size, pad } = MEADOW_SWAY;
+    for (const c of chunks)
+      for (const i of c.items) {
+        const p = pics[i]!;
+        expect(p.x - c.x).toBeGreaterThanOrEqual(-pad);
+        expect(p.x + p.width - c.x).toBeLessThanOrEqual(size + pad);
+        expect(p.y - c.y).toBeGreaterThanOrEqual(-pad);
+        expect(p.y + p.height - c.y).toBeLessThanOrEqual(size + pad);
+      }
+    // Far fewer chunks than pictures on a dense meadow.
+    expect(chunks.length).toBeLessThan(pics.length);
+  });
+
+  it("keeps the stem feet still and the heads lean at most 1 px, only in a gust", () => {
+    expect(swayFeet(3)).toBe(1);
+    expect(swayFeet(8)).toBe(MEADOW_SWAY.feet);
+    const c = { x: 128, y: 64 };
+    const g = wind.gust(1);
+    expect(chunkSway(wind, g.start - 10, c)).toBe(0);
+    let moved = 0;
+    for (let t = g.start; t < g.start + g.travel; t += 25) {
+      const dx = chunkSway(wind, t, c);
+      expect(Number.isInteger(dx)).toBe(true);
+      expect(Math.abs(dx)).toBeLessThanOrEqual(WIND.amp.grass);
+      if (dx) {
+        moved++;
+        expect(Math.sign(dx)).toBe(g.dir);
+      }
+    }
+    expect(moved).toBeGreaterThan(0);
   });
 });
