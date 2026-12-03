@@ -39,7 +39,7 @@ import {
 import { tapReady } from "../core/tapper";
 import { logCleared } from "../core/logs";
 import { dateOf } from "../core/calendar";
-import { MATURE_STAGE, type Tree } from "../core/trees";
+import { MATURE_STAGE, SEED_STAGE, type Tree } from "../core/trees";
 import { grownTreeKey } from "../core/treeart";
 import {
   clutterOffset,
@@ -112,6 +112,7 @@ import {
 import { LEVER_KIND } from "../core/danger";
 import { afterLastSeat } from "../core/yeartwo";
 import type { FarmScene } from "./FarmScene";
+import type { TouchMotion } from "./touch";
 
 // Drawing methods of the farm scene, moved out of FarmScene.ts (note 106, step 5).
 // Each takes the scene as its first argument.
@@ -121,6 +122,7 @@ export function drawGround(farm: FarmScene): void {
   farm.ground.clear();
   for (const image of farm.sprites) image.destroy();
   farm.sprites = [];
+  farm.touch.prune();
   farm.canopies.clear();
   const ts = farm.map.tileSize;
   // A picture stands on its tile: a taller or wider one rises and spreads from the
@@ -275,6 +277,14 @@ function bigTreeKey(farm: FarmScene, t: Tree): string | undefined {
   return farm.textures.exists(key) ? key : undefined;
 }
 
+/**
+ * The touch motion (note 119 step 11.7a), on a farm map with the glimpse art on (spring);
+ * undefined elsewhere, and nothing rustles.
+ */
+function touchOf(farm: FarmScene): TouchMotion | undefined {
+  return isFarmMap(farm.mapId) && glimpseShadows(farm) ? farm.touch : undefined;
+}
+
 /** Pixels from a tile's bottom edge up to a placeholder stump's base. */
 const STUMP_BASE_UP = 0;
 
@@ -355,8 +365,13 @@ export function drawSoil(
     if (t.fruit > 0) put(t.x, t.y, fruitOnTreeKey(t.id));
   }
   // Placeholder art: the fruit tree sprites, tinted green (note 97).
+  const touch = farm.map.indoors ? undefined : touchOf(farm);
   for (const b of here.teaBushes.each())
-    put(b.x, b.y, fruitTreeKey(teaStageOf(b.age) * 2)).setTint(0x7fd66a);
+    touch?.register(
+      `b:${tileKey(b.x, b.y)}`,
+      put(b.x, b.y, fruitTreeKey(teaStageOf(b.age) * 2)).setTint(0x7fd66a),
+      "bush",
+    );
   drawGardenPots(farm, put);
 }
 
@@ -403,20 +418,23 @@ export function drawWorld(
   for (const { x, y, id } of farm.state.forage.each()) put(x, y, forageKey(id));
   for (const s of farm.state.spots.each())
     put(s.x, s.y, SPOT_KEY).setDepth(DEPTH.decal);
+  const touch = touchOf(farm);
   if (farm.outdoorSoil && areaOf(farm.state) === undefined)
     for (const t of farm.state.grass.each())
-      put(t.x, t.y, GRASS_KEY).setDepth(DEPTH.decal);
+      touch?.register(
+        `g:${tileKey(t.x, t.y)}`,
+        put(t.x, t.y, GRASS_KEY).setDepth(DEPTH.decal),
+        "rustle",
+      );
   const looks = clutterLooks(farm);
   for (const w of farm.state.weeds.each()) {
-    if (!looks) {
-      put(w.x, w.y, WEED_KEY).setDepth(DEPTH.decal);
-      continue;
-    }
-    nudge(
-      put(w.x, w.y, weedLookKey(w.x, w.y, looks)).setDepth(DEPTH.decal),
+    const image = put(
       w.x,
       w.y,
-    );
+      looks ? weedLookKey(w.x, w.y, looks) : WEED_KEY,
+    ).setDepth(DEPTH.decal);
+    if (looks) nudge(image, w.x, w.y);
+    touch?.register(`w:${tileKey(w.x, w.y)}`, image, "rustle");
   }
   for (const t of farm.state.twigs.each())
     put(t.x, t.y, TWIG_KEY).setDepth(DEPTH.decal);
@@ -440,6 +458,7 @@ export function drawWorld(
     if (big) {
       const image = put(t.x, t.y, big);
       const base = trunkBase(image, big);
+      touch?.register(`t:${tileKey(t.x, t.y)}`, image, "tree", base);
       farm.canopies.add(image, artAnchor(big)?.[1] ?? image.height - 1, ts, {
         shadow: shadow(base.x, base.y, "tree"),
       });
@@ -454,7 +473,18 @@ export function drawWorld(
         if (shadows) shadow((t.x + 0.5) * ts, (t.y + 1) * ts - 1, "stump");
       }
     } else {
-      put(t.x, t.y, treeKey(t.stage, t.stump, t.large, t.regrow !== undefined));
+      const image = put(
+        t.x,
+        t.y,
+        treeKey(t.stage, t.stump, t.large, t.regrow !== undefined),
+      );
+      // A young tree rustles like a bush; a grown placeholder shakes when chopped.
+      if (!t.stump && t.regrow === undefined && t.stage > SEED_STAGE)
+        touch?.register(
+          `t:${tileKey(t.x, t.y)}`,
+          image,
+          t.stage < MATURE_STAGE ? "bush" : "tree",
+        );
       if (shadows && (t.stump || t.large))
         shadow((t.x + 0.5) * ts, (t.y + 1) * ts - STUMP_BASE_UP, "stump");
     }

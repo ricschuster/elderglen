@@ -118,6 +118,9 @@ import {
   cottageOpenTiles,
 } from "../core/cottage";
 import { CanopyFade, FadeLayer } from "./canopy";
+import { TOUCH_KEY_DATA, TouchMotion } from "./touch";
+import { trunkBase } from "./footshadow";
+import { tileKey } from "../core/tilekey";
 import {
   FADE_ALONE_DATA,
   WOOD_CANOPY_DATA,
@@ -441,6 +444,8 @@ export class FarmScene extends Phaser.Scene {
   canopies = new CanopyFade(this.fadeLayer);
   /** The edge wood trees the map art drew, which fade the same way; kept until the map is redrawn (note 119 step 4). */
   woodCanopies = new CanopyFade(this.fadeLayer);
+  /** Weeds, grass and bushes rustle and trees shake when touched (note 119 step 11.7a, look only). */
+  touch = new TouchMotion(() => this.fadeLayer.refresh());
   ground!: Phaser.GameObjects.Graphics;
   /** The light layer: glow rings of placed lights and the worn ring (note 89). */
   private glow!: Phaser.GameObjects.Graphics;
@@ -697,15 +702,26 @@ export class FarmScene extends Phaser.Scene {
     this.sprites = [];
     this.canopies.clear();
     this.woodCanopies.clear();
+    this.touch.prune();
     for (const drawn of painted)
       for (const o of drawn.objects) {
         const anchorY = o.data?.get(WOOD_CANOPY_DATA) as number | undefined;
-        if (anchorY !== undefined && o instanceof Phaser.GameObjects.Image)
+        if (anchorY !== undefined && o instanceof Phaser.GameObjects.Image) {
+          const alone = o.data?.get(FADE_ALONE_DATA) === true;
           this.woodCanopies.add(o, anchorY, ts, {
-            alone: o.data?.get(FADE_ALONE_DATA) === true,
+            alone,
             shadow: o.data?.get(WOOD_SHADOW_DATA) as
               Phaser.GameObjects.Image | undefined,
           });
+          // An edge wood tree shakes when the player walks under it (not the cottage).
+          if (!alone)
+            this.touch.register(
+              `wood:${o.x},${o.y}`,
+              o,
+              "tree",
+              trunkBase(o, o.texture.key),
+            );
+        }
       }
     this.wash = this.add.graphics().setDepth(DEPTH.decal + 1);
     world.push(this.ground, this.wash);
@@ -1243,6 +1259,7 @@ export class FarmScene extends Phaser.Scene {
     this.hat.setDepth(depth);
     this.canopies.update(this.pos.x, this.pos.y, ts);
     this.woodCanopies.update(this.pos.x, this.pos.y, ts);
+    this.touchUpdate(v);
     this.drawHat();
     this.syncNet();
     // Until intents exist a guest can only walk and look (note 53).
@@ -1662,6 +1679,32 @@ export class FarmScene extends Phaser.Scene {
     if (this.heldMs < REPEAT_MS) return;
     this.heldMs = 0;
     this.use();
+  }
+
+  /**
+   * The touch motion this frame (note 119 step 11.7a): the weed or tall grass under the
+   * feet, the bush walked into (the faced tile while moving towards it) and the trees
+   * stood under start their wobble on entry; then the live wobbles move.
+   */
+  private touchUpdate(v: Vec): void {
+    const ts = this.map.tileSize;
+    const here = tileOf(this.pos, PLAYER, ts);
+    const at = tileKey(here.x, here.y);
+    const keys = [`w:${at}`, `g:${at}`];
+    if (v.x !== 0 || v.y !== 0) {
+      const ahead = facingTile(this.pos, PLAYER, this.facing, ts);
+      const k = tileKey(ahead.x, ahead.y);
+      for (const key of [`t:${k}`, `b:${k}`])
+        if (this.touch.kindOf(key) === "bush") keys.push(key);
+    }
+    for (const image of this.fadeLayer.covering()) {
+      const key = image.getData(TOUCH_KEY_DATA) as string | undefined;
+      if (key) keys.push(key);
+    }
+    const dir = v.x < 0 || (v.x === 0 && this.facing === "left") ? -1 : 1;
+    const now = this.time.now;
+    this.touch.touch(keys, now, dir);
+    this.touch.update(now);
   }
 
   /** The door on the faced tile, or the one under the player. */
@@ -2541,11 +2584,21 @@ export class FarmScene extends Phaser.Scene {
           audio.sfx("bomb.fuse");
         }
         return this.report(intent.result);
-      case "tool":
+      case "tool": {
         if (intent.cue) audio.sfx(intent.cue);
+        const aim = this.aimTile();
         this.report(intent.result, true);
+        // A chop hit shakes the tree (note 119 step 11.7a); a felled one is no longer drawn.
+        const held = heldAt(this.state, this.selected);
+        if (held.kind === "tool" && held.tool === "axe") {
+          const k = tileKey(aim.x, aim.y);
+          const dir = this.facing === "left" ? -1 : 1;
+          this.touch.poke(`t:${k}`, this.time.now, dir);
+          this.touch.poke(`b:${k}`, this.time.now, dir);
+        }
         // Chopping the massive log raises a world flag: open its exit, drop its art.
         this.refreshHolds();
+      }
     }
   }
 
