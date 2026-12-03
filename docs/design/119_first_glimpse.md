@@ -241,10 +241,49 @@ are written in below as the owner gives them; an item does not start before its 
    - **Mailbox art** next to the cottage.
    - **Deeper edge woods:** the side woods show as more than a thin strip, and the south
      row is no longer under the toolbar (camera limits or map width).
+   - **No yard wall** (owner, 2026-12-02): remove the drystone wall around the house yard
+     (step 11.3) completely, with its gate gap. The farm is not blocked by things; walls
+     and arches belong in other parts of the game. The fence behind the house and the
+     hedgerows by the south exit stay.
 
 The busy open farm (step 10.8 weak spot 3) stays as it is (owner, 2026-12-02; as Stardew,
 from memory, not checked: debris from edge to edge on day 1, and clearing it is part of the
 start).
+
+## Step 12: second passes and more of the farm (owner, 2026-12-02)
+
+Proposed by Claude after step 11 and approved by the owner on 2026-12-02, with the build
+order 12.5, 12.1, 12.2, 12.3, 12.9 first, then the rest top to bottom. Built after step 11,
+one sub-agent per item. Look only unless an item says otherwise. Numbers are the order the
+items were listed in, not the build order.
+
+1. **Meadows, second pass:** taller grass tufts and a tone of their own inside a patch, so
+   a meadow reads as a flowery patch at zoom 1, not speckle; a few new flower stamps.
+2. **Crop stages, second pass:** a stalk set for corn and wheat beside the leaf and root
+   sets; a dark outline on pale ripe fruit so it shows on the plant.
+3. **Pond edges at zoom 1:** outlines without visible steps; no lone lily pad on the small
+   pond.
+4. **Cliff face:** bigger rock faces and strata lines, so the north cliff does not read as a
+   rubble wall.
+5. **Name tags at zoom 2:** the bin's and the cave's tags no longer cover the art (moved,
+   or shown only when the player is near).
+6. **Solid yard wall:** dropped. The owner ruled no yard wall at all (step 11.8).
+7. **Arch:** the shape pass only. There is no place for the arch on the farm; it goes to
+   other parts of the game.
+8. **Hedgerow stretches:** short open gaps in the edge woods on the map, so hedgerows stand
+   on open edge. A map change; hedgerows stay look only on tiles that already block.
+9. **Tree growth stages:** seed, sprout, sapling and bush art for oak, birch, Scots pine and
+   yew; stump art, so a felled tree stays in the new art.
+10. **Grown trees back:** a few grown trees on the farm edges to restore some of the wood
+    lost at step 10.5 (3,100 to 2,793). The amount is open; not in the way on the farm.
+11. **Summer variant:** the spring farm sheets recoloured as the summer palette variant
+    (ADR 0019, seasons as variants), before any new summer drawings.
+12. **South exit ground:** the first tiles past the farm's south exit in the new ground.
+13. **Debris variety:** pebble clusters and fallen branches among the stones and twigs.
+14. **Path edging:** worn edges and stray pebbles where the path meets the grass.
+15. **Cottage details:** chimney smoke, a lit window at dusk, a water butt and a woodpile.
+16. **Tilled soil wear:** footprints and clod scatter when the player hoes.
+17. **Object shadows:** soft shadows under boulders, stumps and the bin.
 
 ## Built
 
