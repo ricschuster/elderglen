@@ -61,6 +61,10 @@ describe("farm type data", () => {
     expect(maps.get("farm-woodland").forageSpots.length).toBeGreaterThan(
       maps.get("farm").forageSpots.length,
     );
+    // Grown trees: 141 after the pine stand (step 10.5) plus 10 back on the edges (12.10).
+    expect(
+      maps.get("farm").trees.filter((t) => !t.large && t.stage === 5),
+    ).toHaveLength(151);
     expect(maps.get("farm").trees.filter((t) => t.large)).toHaveLength(42);
     expect(maps.get("farm-woodland").trees.filter((t) => t.large)).toHaveLength(
       6,

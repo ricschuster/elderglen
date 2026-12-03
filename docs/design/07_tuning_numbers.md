@@ -584,6 +584,9 @@ Full rules in `36_gathering_trees_sap_fiber.md`.
   and 6 massive logs, each 2 by 2 (a log is 4 `log` tiles with one flag, steel axe, 8
   Hardwood). The farm now has 141 grown trees (72 pine), 77 young, 42 large stumps and 6
   logs. Day 1 wood at foraging level 0: 2,793 (was 3,100), Hardwood 132 (was 120).
+  Step 12.10 put 10 grown trees back on the farm edges (4 oak, 3 maple, 3 pine): 151 grown
+  (75 pine), day 1 wood 2,978 (10 at 18.5 each; the owner's ruling guessed near 2,920,
+  which is about 7 trees), Hardwood unchanged.
 - Standard farm ground look (note 119 step 9, 2026-12-02, ours, placeholder): field earth
   on 885 of the 5,200 map tiles (17 percent, target 15 to 20), 779 of them on the 3,448
   tillable tiles; the other 2,669 tillable tiles draw as grass. Patches at least 8 tiles,

@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 11,
-  "nextobjectid": 4154,
+  "nextobjectid": 4164,
   "properties": [
     {
       "name": "waterKind",
@@ -20258,6 +20258,236 @@
           "height": 0,
           "rotation": 0,
           "visible": true
+        },
+        {
+          "id": 4154,
+          "name": "tree",
+          "type": "tree",
+          "x": 112,
+          "y": 288,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "oak"
+            }
+          ]
+        },
+        {
+          "id": 4155,
+          "name": "tree",
+          "type": "tree",
+          "x": 1136,
+          "y": 432,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "maple"
+            }
+          ]
+        },
+        {
+          "id": 4156,
+          "name": "tree",
+          "type": "tree",
+          "x": 64,
+          "y": 832,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 4157,
+          "name": "tree",
+          "type": "tree",
+          "x": 1184,
+          "y": 768,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "oak"
+            }
+          ]
+        },
+        {
+          "id": 4158,
+          "name": "tree",
+          "type": "tree",
+          "x": 96,
+          "y": 368,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "maple"
+            }
+          ]
+        },
+        {
+          "id": 4159,
+          "name": "tree",
+          "type": "tree",
+          "x": 1200,
+          "y": 576,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
+        },
+        {
+          "id": 4160,
+          "name": "tree",
+          "type": "tree",
+          "x": 128,
+          "y": 912,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "oak"
+            }
+          ]
+        },
+        {
+          "id": 4161,
+          "name": "tree",
+          "type": "tree",
+          "x": 1168,
+          "y": 656,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "maple"
+            }
+          ]
+        },
+        {
+          "id": 4162,
+          "name": "tree",
+          "type": "tree",
+          "x": 64,
+          "y": 448,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "oak"
+            }
+          ]
+        },
+        {
+          "id": 4163,
+          "name": "tree",
+          "type": "tree",
+          "x": 1136,
+          "y": 912,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "stage",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "pine"
+            }
+          ]
         }
       ]
     },
