@@ -2849,17 +2849,30 @@ async function soilWearSheet() {
     await sleepMs(60);
     walkRow.push(await shotAt(o.ox + 0.5, o.oy + 2, 160, 80));
   }
-  // The hoed tile, shot whole at each age and again bare; the crop is cut round what
-  // differs, so it does not depend on where the camera stands.
+  // The hoed tile: the camera is centred on it (crop from its world position and the
+  // camera's view), then each age is set on the effect owner and shot 60 ms on, so the
+  // ages are backdated by that much.
   const hoeRow = [];
-  const full = async () => (await p.screenshot()).toString("base64");
   await farm((g, f) => {
     f.wearOf().clear();
     if (f.touch) f.touch.frozenAt = 0;
     if (f.ambient) f.ambient.frozenAt = 0;
   });
-  await sleepMs(300);
-  const bare = await full();
+  const hx = o.ox + 1,
+    hy = o.oy + 1;
+  const SETTLE = 60;
+  await shotAt(hx + 0.5, hy + 0.5, 48, 48); // centres the camera on the tile
+  const view = await farm((g, f) => {
+    const c = f.cameras.main;
+    return { x: c.worldView.x, y: c.worldView.y, zoom: c.zoom };
+  });
+  const box = 48;
+  const hoeClip = {
+    x: Math.round(((hx + 0.5) * 16 - box / 2 - view.x) * view.zoom),
+    y: Math.round(((hy + 0.5) * 16 - box / 2 - view.y) * view.zoom),
+    width: box * view.zoom,
+    height: box * view.zoom,
+  };
   for (const age of [0, 200, 600, 2000]) {
     await farm(
       (g, f, s, a) => {
@@ -2868,58 +2881,10 @@ async function soilWearSheet() {
         w.hoe(a.x, a.y, 1000);
         w.thrown[0].at = f.time.now - a.age;
       },
-      { age, x: o.ox + 1, y: o.oy + 1 },
+      { age: Math.max(0, age - SETTLE), x: hx, y: hy },
     );
-    const shot = await full();
-    hoeRow.push(
-      await p.evaluate(
-        async ({ bare, shot, box }) => {
-          const load = (b64) =>
-            new Promise((ok) => {
-              const im = new Image();
-              im.onload = () => ok(im);
-              im.src = `data:image/png;base64,${b64}`;
-            });
-          const draw = (im) => {
-            const c = document.createElement("canvas");
-            c.width = im.width;
-            c.height = im.height;
-            const ctx = c.getContext("2d");
-            ctx.drawImage(im, 0, 0);
-            return [c, ctx.getImageData(0, 0, c.width, c.height)];
-          };
-          const [, a] = draw(await load(bare));
-          const [full, b] = draw(await load(shot));
-          let x0 = 1e9,
-            y0 = 1e9,
-            x1 = -1,
-            y1 = -1;
-          for (let i = 0; i < a.data.length; i += 4)
-            if (
-              a.data[i] !== b.data[i] ||
-              a.data[i + 1] !== b.data[i + 1] ||
-              a.data[i + 2] !== b.data[i + 2]
-            ) {
-              const x = (i / 4) % a.width,
-                y = Math.floor(i / 4 / a.width);
-              x0 = Math.min(x0, x);
-              x1 = Math.max(x1, x);
-              y0 = Math.min(y0, y);
-              y1 = Math.max(y1, y);
-            }
-          const out = document.createElement("canvas");
-          out.width = box;
-          out.height = box;
-          const cx = x1 < 0 ? 0 : Math.round((x0 + x1) / 2) - box / 2;
-          const cy = x1 < 0 ? 0 : Math.round((y0 + y1) / 2) - box / 2;
-          out
-            .getContext("2d")
-            .drawImage(full, cx, cy, box, box, 0, 0, box, box);
-          return out.toDataURL("image/png").split(",")[1];
-        },
-        { bare, shot, box: 128 },
-      ),
-    );
+    await sleepMs(SETTLE);
+    hoeRow.push((await p.screenshot({ clip: hoeClip })).toString("base64"));
   }
   await farm((g, f) => {
     f.wearOf()?.clear();

@@ -167,7 +167,11 @@ export class SoilWear {
       for (const c of t.clods) {
         const at = clodAt(c, now - t.at);
         if (!at) continue;
-        g.fillStyle(c.dark ? dry.dark : dry.lit, at.alpha);
+        // A step off the sheet's own tones, or the clods vanish into the bed they sit on.
+        g.fillStyle(
+          c.dark ? darker(dry.dark, 0.55) : darker(dry.lit, 1.5),
+          at.alpha,
+        );
         g.fillRect(
           t.tx * this.ts + at.x,
           t.ty * this.ts + at.y,

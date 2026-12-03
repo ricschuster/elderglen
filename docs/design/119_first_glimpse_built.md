@@ -1607,3 +1607,9 @@ Farm, spring, glimpse art on (while `soilLayerOf` has the live soil layer).
   scripts/playtest/look-grass.mjs` writes `look-soilwear-sheet.png` (git-ignored).
 - Weak spots: the sheet's hoe row did not show the clods (camera crops kept missing the
   tile; a separate screenshot showed them over grass); prints are faint on the wet bed.
+- 2026-12-03 follow-up: the clods were invisible over the bed because they were drawn in
+  the sheet's exact dark and lit colours, the same as the bed under them (they showed only
+  over grass). They now take a step off (dark x0.55, lit x1.5). The look sheet's hoe row
+  crops round the hoed tile from its world position and the camera's view (no diff crop),
+  and shows the clods at 0, 200 and 600 ms on a tilled spring bed; gone by 2000 ms. No rule,
+  map or save change.
