@@ -31,6 +31,8 @@ const OFFSETS: readonly (readonly [number, number])[] = [
   [-1, 10],
   [10, -7],
 ];
+/** The same offsets mirrored, tried after them when one fell off the deep water. */
+const MIRRORED = OFFSETS.map(([x, y]) => [-x, -y] as const);
 const SALT = 0x11a5;
 
 /** The water's 4-connected groups (the ponds), each a list of its tiles. */
@@ -103,7 +105,8 @@ export function lilyPads(
       centres.push([x, y]);
     }
   // A pond the hash gave no cluster (a small one) gets one on its deep tile nearest its
-  // middle, so every pond with open water has a few pads.
+  // middle, so a pond with open water has a few pads (a cluster that finds fewer than
+  // two spots is dropped below).
   for (const pond of waterGroups(width, height, inMap)) {
     const deep = pond.filter(([x, y]) => deepWater(inMap, x, y));
     if (!deep.length) continue;
@@ -123,8 +126,13 @@ export function lilyPads(
     const flowerAt =
       pictures > plain && (h >>> 4) % 2 === 0 ? (h >>> 5) % n : -1;
     let last = -1;
-    for (let k = 0; k < n; k++) {
-      const [ox, oy] = OFFSETS[k]!;
+    // A cluster takes the first offsets that land on deep water, mirrored ones after
+    // the plain ones, up to `n`; fewer than two and the cluster is left out, so a pond
+    // never shows a lone pad (step 12.3).
+    const cluster: LilyPad[] = [];
+    for (const [ox, oy] of [...OFFSETS, ...MIRRORED]) {
+      const k = cluster.length;
+      if (k >= n) break;
       // A pad off its tile must land on deep water too, so it never touches the bank.
       const tx = x + Math.floor((ts / 2 + ox) / ts);
       const ty = y + Math.floor((ts / 2 + oy) / ts);
@@ -140,8 +148,13 @@ export function lilyPads(
       // Two pads side by side never share a picture.
       if (picture === last && k !== flowerAt) picture = (picture + 1) % plain;
       last = picture;
-      pads.push({ x: x * ts + ts / 2 + ox, y: y * ts + ts / 2 + oy, picture });
+      cluster.push({
+        x: x * ts + ts / 2 + ox,
+        y: y * ts + ts / 2 + oy,
+        picture,
+      });
     }
+    if (cluster.length >= 2) pads.push(...cluster);
   }
   return pads.sort((a, b) => a.y - b.y || a.x - b.x);
 }

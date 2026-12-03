@@ -61,4 +61,29 @@ describe("lily pads (note 119 step 11.5)", () => {
     expect(pads.some((p) => p.x < 50 * TS)).toBe(true);
     expect(pads.some((p) => p.x > 60 * TS)).toBe(true);
   });
+
+  it("never leave a lone pad: every cluster has at least two", () => {
+    const map = maps.get("farm")!;
+    const water = (x: number, y: number) => map.isWater(x, y);
+    const pads = lilyPads(map.width, map.height, TS, water, 5);
+    // Pads of a cluster sit within a tile and a half of each other; a lone pad has no
+    // neighbour that close.
+    for (const p of pads)
+      expect(
+        pads.some(
+          (q) => q !== p && Math.hypot(q.x - p.x, q.y - p.y) < TS * 1.5,
+        ),
+      ).toBe(true);
+    // The small pond by the festival entry keeps a cluster of two to four pads.
+    const small = pads.filter((p) => p.x > 60 * TS);
+    expect(small.length).toBeGreaterThanOrEqual(2);
+    expect(small.length).toBeLessThanOrEqual(4);
+  });
+
+  it("give even a pond with one deep tile two pads or none", () => {
+    // A 3 by 3 pond has a single deep tile; the offsets that fall off it are swapped
+    // for their mirrors, so the cluster holds two or more pads, never one.
+    const pads = lilyPads(10, 10, TS, pond(3, 3, 5, 5), 5);
+    expect(pads.length === 0 || pads.length >= 2).toBe(true);
+  });
 });
