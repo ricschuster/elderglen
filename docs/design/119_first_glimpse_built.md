@@ -1350,3 +1350,42 @@ same shape: what was built, numbers, tests, the review image and its command, we
   - The young trees draw on any map in spring, as the grown tree does; the stumps only on
     farm maps (step 10.7's rule).
   - The regrowing large stump (`stump-cut`) and every other season stay placeholders.
+- **Step 12.4, cliff face, and 12.21, cliff seam and path ends (2026-12-02).** Look only:
+  no rule, map, collision or save changed; the cliff keeps its height (52 rows), footprint,
+  the cave mouth and the Forest gap.
+  - **12.4, the face:** `art-source/objects/legacy/cliff-seed.py`'s `rock` is redrawn and
+    the eight pieces re-seeded with `--force` (the lip, ends, cave frame, roots, ledge and
+    crack code are as before). The face is now four bedded layers whose joints sit on the
+    same rows in every piece (18, 31 and 40) and wobble with a period of 16 columns, so the
+    strata run unbroken across the cliff and across any two pieces. Each layer has a lit top
+    edge, a shaded underside and a dark joint, a tone of its own, and at most one or two
+    vertical fractures per piece (a block is 12 columns or more, usually running on through
+    the next piece), plus a dashed thin bedding line in some layers and sparse grain. About a
+    third as many shapes as the 11.2 masses. `npm run art:export` rewrote only
+    `art/objects/cliff-spring.png`; `px check-all` passes (232 PNGs, 0 failing).
+  - **12.21a, the seam:** the cliff painter's canopies were drawn on the band's canvas, cut
+    at row 0, so a straight line showed against the margin's woods above. Each tree that
+    reaches above row 0 now also gets a sprite of the same picture (same position, same
+    mirror) under the map layers (`src/scenes/art-cliff.ts`); the band's opaque floor hides
+    the rest, so only the part above row 0 shows and joins the margin woods with no band.
+  - **12.21b, path ends:** `paintMargin` (`src/scenes/art-terrain.ts`) no longer lays the
+    full path piece on the open margin cells. It places the farm's own path dual grid
+    pieces over the map grown by the margin (`placeGround`), so the path's sides and end are
+    rounded and ragged against the woodland floor. `pastPathEnd` and `PATH_END_ROWS`
+    (`src/core/edgewoods.ts`) make the last two rows of each margin side wood, so each path
+    stops two cells short of the drawn edge and the woods (with trees, as `marginWoodTrees`
+    gets the same rule) close in. Tests: `tests/edgewoods.test.ts` (2 new: the paths lose
+    their last two rows and nothing else changes; trees stable with path ends).
+  - **Review:** `art-source/build/review/look-cliff-sheet.png` (git-ignored), before and
+    after: the cliff at zoom 1 (west and east), the cave and the Forest gap at zoom 2, the
+    cliff top seam at the top scroll limit (zoom 2 and 1), the east road end and the south
+    exit, from `LOOK_CLIFF=1 LOOK_TAG=look-cliff-after LOOK_BEFORE=look-cliff-before node
+    scripts/playtest/look-grass.mjs` (the before run with the cliff sheet and sources
+    stashed; 0 console errors).
+  Weak spots:
+  - The new face is lighter and greyer than the old one, so it stands out more against the
+    dark woods; the strata also read a little like masonry where fractures of neighbouring
+    layers fall near each other. A tone pass could darken it a step.
+  - The Forest gap's top is covered by canopies of the margin trees beside it, so its end
+    is hidden rather than shown as an edge; the south exit's end lies below what the
+    camera shows (12 rows deep, 4 shown), so only the east road's end is seen as a cap.

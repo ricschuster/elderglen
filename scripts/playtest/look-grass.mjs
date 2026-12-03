@@ -71,6 +71,12 @@
 // playtest-out/shots/<LOOK_TAG>-fix-<name>.png. With LOOK_BEFORE=<tag> it also writes
 // art-source/build/review/look-fixes-sheet.png, that tag's crops beside this run's (the
 // before run against a server of the commit before: BASE_URL=http://localhost:5174/).
+// Step 12.4 and 12.21 (cliff face, seam, path ends): LOOK_CLIFF=1 shoots no spots; on a
+// frozen clock it crops 640 px wide of the window at the north edge at zoom 1, the cave
+// and the Forest gap at zoom 2, the cliff top at the top scroll limit, and each path exit
+// (east road, south exit, Forest gap) at its scroll limit, to playtest-out/shots/
+// <LOOK_TAG>-cliff-<name>.png. With LOOK_BEFORE=<tag> it writes art-source/build/review/
+// look-cliff-sheet.png, that tag's crops beside this run's.
 // Step 11.8b (deeper edge woods): LOOK_EDGES=1 shoots no spots; on a frozen clock it
 // stands the player at the west edge, the east edge and road, the south row, the south
 // exit and under the cliff, so the camera sits at its extreme scroll, at zoom 2 (1280
@@ -112,6 +118,7 @@ const touch = process.env.LOOK_TOUCH === "1";
 const ambient = process.env.LOOK_AMBIENT === "1";
 const fixes = process.env.LOOK_FIXES === "1";
 const edges = process.env.LOOK_EDGES === "1";
+const cliff = process.env.LOOK_CLIFF === "1";
 const nameTags = process.env.LOOK_TAGS === "1";
 const saplings = process.env.LOOK_SAPLINGS === "1";
 // LOOK_SAPLINGS: the block's rows (kinds) and columns (stages, then a stump).
@@ -284,7 +291,7 @@ if (saplings)
 await farm((g, f) => f.scene.restart({ map: "farm" }));
 await sleepMs(1500);
 const SPOTS =
-  touch || ambient || fixes || edges || nameTags || saplings
+  touch || ambient || fixes || edges || cliff || nameTags || saplings
     ? []
     : meadows
       ? [
@@ -494,6 +501,7 @@ if (touch) await touchSheet();
 if (ambient) await ambientSheet();
 if (fixes) await fixesSheet();
 if (edges) await edgesSheet();
+if (cliff) await cliffSheet();
 if (nameTags) await tagsSheet();
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
 if (errs.length) log(`console errors:\n  ${errs.join("\n  ")}`);
@@ -1271,6 +1279,96 @@ async function edgesSheet() {
     0.5,
   );
   log("edges: art-source/build/review/look-edges-sheet.png");
+}
+
+/**
+ * LOOK_CLIFF (note 119 steps 12.4 and 12.21): crops of the window at the cliff and the
+ * path exits, on a frozen clock, the player a tile inside the edge so the camera sits at
+ * its limit. Each spot is [name, zoom id, tile x, tile y, clip anchor, label]; the clip is
+ * 640 by 320 px of the window, anchored top, bottom, right or centre.
+ */
+async function cliffSheet() {
+  const spots = [
+    ["north-mid", "z1", 24, 4, "top", "cliff, zoom 1"],
+    ["north-wide", "z1", 62, 4, "top", "cliff east, zoom 1"],
+    ["cave", "z2", 38.5, 5, "top", "cave, zoom 2"],
+    ["gap", "z2", 46, 4, "top", "Forest gap, zoom 2"],
+    ["top-seam", "z2", 20, 4, "top", "cliff top seam, zoom 2"],
+    ["top-seam-z1", "z1", 30, 4, "top", "cliff top seam, zoom 1"],
+    ["east-road", "z2", 77, 14, "right", "east road end, zoom 2"],
+    ["south-exit", "z2", 46, 62, "bottom", "south exit end, zoom 2"],
+  ];
+  const zooms = { z2: [1280, 800, 100], z1: [640, 400, 75] };
+  const BEFORE = process.env.LOOK_BEFORE;
+  const rows = [];
+  let cur = "";
+  for (const [name, z, x, y, anchor, label] of spots) {
+    if (cur !== z) {
+      cur = z;
+      const [w, h, percent] = zooms[z];
+      await p.setViewportSize({ width: w, height: h });
+      await sleepMs(600);
+      await farm(
+        (g, f, s, a) => {
+          g.registry.set("worldZoom", a.percent);
+          f.layoutView();
+        },
+        { percent },
+      );
+    }
+    await farm(
+      (g, f, s, a) => {
+        s.day.clock.minutes = 600;
+        f.pos.x = (a.x + 0.5) * 16;
+        f.pos.y = (a.y + 1) * 16 - 2;
+        if (f.touch) f.touch.frozenAt = 1000;
+        if (f.ambient) f.ambient.frozenAt = 1000;
+      },
+      { x, y },
+    );
+    await sleepMs(700);
+    const [w, h] = zooms[z];
+    const cw = Math.min(640, w);
+    const ch = Math.min(320, h);
+    const clip = {
+      x: anchor === "right" ? w - cw : Math.round((w - cw) / 2),
+      y:
+        anchor === "bottom"
+          ? h - ch
+          : anchor === "top"
+            ? 0
+            : Math.round((h - ch) / 2),
+      width: cw,
+      height: ch,
+    };
+    const file = `${OUT}/shots/${TAG}-cliff-${name}.png`;
+    await p.screenshot({ path: file, clip });
+    log(`cliff: ${name}`);
+    const shot = readFileSync(file).toString("base64");
+    const prev = BEFORE && `${OUT}/shots/${BEFORE}-cliff-${name}.png`;
+    if (prev && existsSync(prev))
+      rows.push([
+        label,
+        [readFileSync(prev).toString("base64"), shot],
+        undefined,
+        1,
+      ]);
+    else rows.push([label, [shot], undefined, 1]);
+  }
+  await farm((g, f) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+    g.registry.set("worldZoom", 100);
+  });
+  await p.setViewportSize({ width: 1280, height: 800 });
+  if (!BEFORE) return;
+  await writeSheet(
+    rows,
+    ["before", "after"],
+    "art-source/build/review/look-cliff-sheet.png",
+    1,
+  );
+  log("cliff: art-source/build/review/look-cliff-sheet.png");
 }
 
 /**
