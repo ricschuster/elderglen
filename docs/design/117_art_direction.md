@@ -96,7 +96,9 @@ Planned variants (draft; each is designed when its region is drawn):
 **Seasons are variants too** (owner, 2026-11-30): spring, summer, fall and winter for the
 home valley are palette variants (`home-fall` and so on) that recolour grass, leaves and
 light. Only shapes that change by season get their own pictures: snow on roofs, bare trees,
-fallen leaves, the hedge's autumn haws.
+fallen leaves, the hedge's autumn haws. Widened 2026-12-03 by note 120 (how the seasons
+look): a season may get its own pictures, Stardew style; the season colours and the first
+pictures are set there.
 
 ## Owner answers for version 10 (2026-11-30)
 
