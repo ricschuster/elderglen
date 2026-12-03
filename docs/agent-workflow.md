@@ -17,6 +17,20 @@ session.
   commit on that branch, one commit per logical step, and never push or open a pull
   request.
 
+## Model and effort (owner, 2026-12-02)
+
+- **Effort:** every sub-agent runs at medium effort.
+- **Sonnet** for well-specified packages: the files, rulings and finish line are in the brief,
+  and the work follows an existing pattern (small art items, a look tweak that copies an
+  earlier step, a camera or layout change already worked out on another map).
+- **Opus** for packages that need art judgement across the whole look (a new season, a full
+  set of growth stages), renderer or engine debugging, or a design call the brief cannot pin
+  down.
+- **The coordinator** checks every Sonnet package's review sheet as strictly as an Opus one.
+  If a Sonnet package needs a rerun for a miss Opus would likely have caught, the next
+  package of that kind goes to Opus.
+- The brief or the coordinator's note on each package names the model chosen.
+
 ## Sizing a work package
 
 - **About 150k tokens per sub-agent.** This is a sizing target, not a hard cap, because an
