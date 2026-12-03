@@ -1677,3 +1677,43 @@ Farm, spring, glimpse art on (while `soilLayerOf` has the live soil layer).
     under the lifted row also shows beside the bar, where the bar is narrower than the
     window (the farm fills it with woods); the patch's scratch canvas reads pixels back
     (a browser warning about `willReadFrequently` in the console).
+- **Step 12.11, the summer variant (2026-12-03).** Rulings: item 11 (the spring farm
+  sheets recoloured as the summer palette variant, no new drawings) and the owner's
+  2026-12-03 ruling (deep green, dry and warm, high summer on an English pasture: fuller,
+  darker trees and hedges, grass warmer and slightly yellowed, straw in the meadows and on
+  dry paths; not brighter). Thatch, stone, cob, water, wood, earth, soil and crops stay as
+  `home`.
+  - Palette: `home-summer` in `art-source/palette/make_palette.py` (`home` with six land
+    ramps overridden), written as `elderglen-home-summer.gpl`. Before (`home`) to after:
+    - meadow (the grass ground and its zones): 19382e 265435 377335 608f40 82a851 a7c269
+      cad982 e8eba0 to 19382c 255432 3f7332 6f8f3f 9ca84d c2b969 d9c682 ebd5a0 (same
+      values; hue 96 to 84 at the base, the sunlit and light steps to straw, hue 68 to 43).
+    - leaf (trees, hedges, lilies): 0e2420 15382b 215231 306e2e 588c3e 86ad53 b7cc72 to
+      0c1f1b 113025 1a472b 266128 447d33 6e9c46 9bb861 (values 2 to 8 lower, a touch
+      fuller); emerald 8ebd66 c1db8c to 75a858 a4c77b.
+    - needle (pine, yew): 0f1b1f 1a2e30 294745 3c6157 527d69 6b997a 84b287 to 0d181c
+      17292b 24403e 365950 49735f 5f8c6e 77a67a.
+    - track (the path): ad8d65 b5956b bd9f71 to b2986b baa172 c2ab7a; grain (its pebbles)
+      bfa57a c7ae83 ccb087 to c4af82 ccb88b d1bb90, still over the path.
+  - Export: `scripts/art/export_glimpse.py` writes every sheet once per season (`SEASONS`:
+    spring on `home`, summer on `home-summer`), the summer sheets the same layout with
+    `summer` in place of `spring` in each sheet name and key (`write` renames). Earth,
+    tilled, wet, shade mask and ambient sheets come out pixel identical to spring.
+  - Game: `src/core/artseason.ts` (`hasGlimpseArt`, `glimpseKey`, `glimpseKeys`,
+    `glimpseSheets`) replaces every `season !== "spring"` gate (`art-terrain.ts`,
+    `art-cliff.ts`, `art-boundaries.ts`, `art-structures.ts`, `art-cropstages.ts`,
+    `farm-draw.ts`) and maps the spring key constants (ground, water, lilies, zones,
+    decor, meadow, woodland floor, water butt, woodpile) to the season's. Keys already
+    built from the season (trees, crops, clutter, cottage, cliff, boundaries) need
+    nothing. The soil layer takes the season's sheet prefixes and the soil wear reads
+    its colours from them. The sheets load by the existing glob, so no loader change.
+  - Tests: `tests/artseason.test.ts` (5). Review: `art-source/build/review/
+    look-summer-sheet.png` (git-ignored), spring and summer side by side, from
+    `LOOK_SUMMER=1 LOOK_TAG=look-summer node scripts/playtest/look-grass.mjs` (it moves
+    the clock 28 days on by debug state and restarts the farm scene).
+  - Weak spots: the sunlit grass patches (meadow 4) now read as straw blotches over the
+    whole lawn, not only in the meadows, since the zones and the meadow tone share the
+    ramp; the woodland floor's multiply (`FLOOR_SHADE`) and the cliff are unchanged, so
+    the wood floor reads a little greener than the summer lawn; the ambient keys stay on
+    spring (the sheets are identical); the placeholder maps around the farm stay spring
+    coloured; fall and winter still fall back to the placeholders.

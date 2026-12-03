@@ -83,8 +83,9 @@ For the first glimpse (placeholder numbers, `07_tuning_numbers.md` gets them whe
   `art-source/` (indexed PNGs) as RGBA on the `home` palette variant by a script
   (`scripts/art/`), rerun whenever a source PNG changes. Note 115's export of the painted
   placeholders into sheets (its step 2) is not needed for the glimpse and waits.
-- **Spring only.** New art shows only in spring; summer, fall and winter fall back to the
-  placeholders until their variants are drawn.
+- **Spring and summer.** New art shows in spring and in summer (step 12.11: the spring
+  pictures recoloured on the `home-summer` palette variant); fall and winter fall back to
+  the placeholders until their variants are made.
 - **Trees by kind** (note 118): `oak` draws the oak, `pine` the Scots pine, `maple` the birch
   and `mahogany` the yew. Kind ids and saves do not change (note 118's id question stays open).
   Only the grown stage is new; seed, sprout, sapling and bush stay placeholders until drawn.
