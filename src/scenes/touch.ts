@@ -1,5 +1,7 @@
 import type Phaser from "phaser";
 import {
+  type Band,
+  bendBands,
   combinedOffset,
   splitRow,
   swayKindOf,
@@ -7,6 +9,7 @@ import {
   TouchTracker,
   Wobbles,
 } from "../core/touchmotion";
+import { treePartKeys } from "../core/treeart";
 
 /**
  * The wind (note 119 step 11.7b): whether a gust blows at a time, and the lean in whole
@@ -25,41 +28,83 @@ export interface View {
   height: number;
 }
 
-/** The first row with paint of each picture, by texture and frame, read once. */
-const paintTops = new Map<string, number>();
+/** The first and last rows with paint of each picture, by texture and frame, read once. */
+const paintRows = new Map<string, [number, number]>();
 
-/** The first row of `image`'s frame with a pixel not fully clear (0 if it cannot be read). */
-function firstPaintedRow(image: Phaser.GameObjects.Image): number {
-  const id = `${image.texture.key}:${String(image.frame.name)}`;
-  const known = paintTops.get(id);
+/**
+ * The first and last rows of a texture frame with a pixel not fully clear (the whole
+ * frame if it cannot be read).
+ */
+function paintedRows(
+  texture: Phaser.Textures.Texture,
+  frame: Phaser.Textures.Frame,
+): [number, number] {
+  const id = `${texture.key}:${String(frame.name)}`;
+  const known = paintRows.get(id);
   if (known !== undefined) return known;
-  let top = 0;
-  const src = image.texture.getSourceImage();
-  const f = image.frame;
+  let rows: [number, number] = [0, frame.cutHeight - 1];
+  const src = texture.getSourceImage();
   if (src instanceof HTMLCanvasElement || src instanceof HTMLImageElement) {
     const c = document.createElement("canvas");
-    c.width = f.cutWidth;
-    c.height = f.cutHeight;
+    c.width = frame.cutWidth;
+    c.height = frame.cutHeight;
     const ctx = c.getContext("2d");
     if (ctx) {
-      ctx.drawImage(src, -f.cutX, -f.cutY);
+      ctx.drawImage(src, -frame.cutX, -frame.cutY);
       const px = ctx.getImageData(0, 0, c.width, c.height).data;
       const first = px.findIndex((v, i) => i % 4 === 3 && v > 0);
-      top = first < 0 ? 0 : Math.floor(first / 4 / c.width);
+      let last = -1;
+      for (let i = px.length - 1; i >= 0; i -= 4)
+        if (px[i]! > 0) {
+          last = (i - 3) / 4;
+          break;
+        }
+      if (first >= 0)
+        rows = [Math.floor(first / 4 / c.width), Math.floor(last / c.width)];
     }
   }
-  paintTops.set(id, top);
-  return top;
+  paintRows.set(id, rows);
+  return rows;
+}
+
+/**
+ * One piece of a split sprite, for the fade layer to stamp: rows `from` to `to - 1` of
+ * texture `key`, moved `dx` whole pixels sideways from where the sprite stands.
+ */
+export interface Part {
+  key: string;
+  from: number;
+  to: number;
+  dx: number;
 }
 
 /** The game object data key a touchable sprite carries: its touch key (note 119 step 11.7a). */
 export const TOUCH_KEY_DATA = "touchKey";
 
+/**
+ * How a sprite bends (note 119 step 12.19): the texture its still part draws (a grown
+ * tree's trunk picture, or its own picture cropped to the rows under the bend), the
+ * texture its bands come from (the tree's crown picture, or its own), and the rows the
+ * bend runs over, the last of which stays put.
+ */
+interface Bend {
+  rest: string;
+  still: string;
+  moving: string;
+  top: number;
+  bottom: number;
+  /** The tree's two pictures: the still part is whole and every band is drawn. */
+  parts: boolean;
+}
+
 interface Entry {
   image: Phaser.GameObjects.Image;
   kind: TouchKind;
-  /** While it moves: the copy that draws the top part, the image cropped to the bottom. */
-  top?: Phaser.GameObjects.Image;
+  /** While it moves: how it bends, and the copies that draw its moving bands. */
+  bend?: Bend;
+  bands: Phaser.GameObjects.Image[];
+  /** The rows each band copy draws now, and its offset. */
+  layout: Band[];
   /** The top part's offset now (whole pixels), while split. */
   dx?: number;
 }
@@ -105,7 +150,7 @@ export class TouchMotion {
     image.setData(TOUCH_KEY_DATA, key);
     const old = this.entries.get(key);
     if (old && old.image !== image) this.rest(old);
-    this.entries.set(key, { image, kind });
+    this.entries.set(key, { image, kind, bands: [], layout: [] });
   }
 
   /** Forget the sprites that were destroyed (a redraw or a new map). */
@@ -147,10 +192,12 @@ export class TouchMotion {
    * Move the top parts of the live wobbles plus the wind's lean on the sprites in `view`,
    * and set the ones back at rest whole again.
    */
-  update(now: number, view?: View): void {
+  update(now: number, view?: View): Phaser.GameObjects.Image[] {
+    const changed: Phaser.GameObjects.Image[] = [];
     const t = this.frozenAt ?? now;
     const gust = this.wind?.live(t) ?? false;
-    if (this.wobbles.size === 0 && !gust && this.splitKeys.size === 0) return;
+    if (this.wobbles.size === 0 && !gust && this.splitKeys.size === 0)
+      return changed;
     const { moving, ended } =
       this.wobbles.size > 0 ? this.wobbles.step(t) : { moving: [], ended: [] };
     const want = new Map<string, number>(moving);
@@ -169,7 +216,7 @@ export class TouchMotion {
         if (lean !== 0 || want.has(key))
           want.set(key, combinedOffset(want.get(key) ?? 0, lean));
       }
-    for (const key of ended) if (!want.has(key)) this.restKey(key);
+    for (const key of ended) if (!want.has(key)) this.restKey(key, changed);
     for (const [key, dx] of want) {
       const e = this.entries.get(key);
       if (!e?.image.active) {
@@ -177,52 +224,145 @@ export class TouchMotion {
         continue;
       }
       if (dx === 0 && !this.wobbles.has(key)) {
-        this.restKey(key);
+        this.restKey(key, changed);
         continue;
       }
-      const top = e.top ?? this.split(e, key);
-      if (e.dx !== dx) top.setPosition(e.image.x + dx, e.image.y);
-      e.dx = dx;
-      top.setAlpha(e.image.alpha).setVisible(e.image.visible);
+      if (!e.bend) this.split(e, key);
+      if (e.dx !== dx) {
+        this.layout(e, dx);
+        changed.push(e.image);
+      }
+      for (const band of e.bands)
+        band.setAlpha(e.image.alpha).setVisible(e.image.visible);
     }
     // Split last frame but neither wobbling nor leaning now: whole again.
     for (const key of [...this.splitKeys])
-      if (!want.has(key)) this.restKey(key);
+      if (!want.has(key)) this.restKey(key, changed);
+    return changed;
   }
 
-  private restKey(key: string): void {
+  /**
+   * The pieces `image` draws as now, top part bent, or undefined while it is one whole
+   * picture: for the fade layer, which stamps a faded tree's pieces where they are.
+   */
+  partsOf(image: Phaser.GameObjects.Image): Part[] | undefined {
+    const key = image.getData(TOUCH_KEY_DATA) as string | undefined;
+    const e = key === undefined ? undefined : this.entries.get(key);
+    if (!e?.bend || e.image !== image) return undefined;
+    const h = image.frame.height;
+    const still = e.bend.parts
+      ? 0
+      : (e.layout.find((b) => b.dx === 0)?.from ?? e.bend.bottom);
+    return [
+      { key: e.bend.still, from: still, to: h, dx: 0 },
+      ...e.layout
+        .filter((b) => e.bend?.parts || b.dx !== 0)
+        .map((b) => ({ key: e.bend!.moving, ...b })),
+    ];
+  }
+
+  private restKey(key: string, changed?: Phaser.GameObjects.Image[]): void {
     const e = this.entries.get(key);
+    if (e?.bend) changed?.push(e.image);
     if (e) this.rest(e);
     this.splitKeys.delete(key);
   }
 
-  /** Crop the image to its bottom rows and make the copy that draws its top rows. */
-  private split(e: Entry, key: string): Phaser.GameObjects.Image {
+  /**
+   * Start drawing the sprite in pieces (note 119 step 12.19). A grown tree with its two
+   * pictures in the sheets draws its trunk picture whole and its crown in bands over it;
+   * any other sprite draws its own picture cropped to the rows under the bend, and its
+   * rows above in bands.
+   */
+  private split(e: Entry, key: string): void {
     const { image } = e;
-    const w = image.frame.width;
-    const h = image.frame.height;
-    const row = splitRow(e.kind, h, firstPaintedRow(image));
-    const top = image.scene.add
-      .image(image.x, image.y, image.texture.key, image.frame.name)
-      .setOrigin(image.originX, image.originY)
-      .setFlipX(image.flipX)
-      .setDepth(image.depth)
-      .setCrop(0, 0, w, row);
-    if (image.isTinted) top.setTint(image.tintTopLeft);
-    this.adopt(top);
-    image.setCrop(0, row, w, h - row);
-    e.top = top;
+    const rest = image.texture.key;
+    const textures = image.scene.textures;
+    const parts = treePartKeys(rest);
+    let bend: Bend;
+    if (
+      e.kind === "tree" &&
+      textures.exists(parts.trunk) &&
+      textures.exists(parts.crown)
+    ) {
+      const crown = textures.get(parts.crown);
+      const [top, last] = paintedRows(crown, crown.get());
+      bend = {
+        rest,
+        still: parts.trunk,
+        moving: parts.crown,
+        top,
+        bottom: last + 1,
+        parts: true,
+      };
+      image.setTexture(parts.trunk);
+    } else {
+      const h = image.frame.height;
+      const [top] = paintedRows(image.texture, image.frame);
+      bend = {
+        rest,
+        still: rest,
+        moving: rest,
+        top,
+        bottom: Math.min(splitRow(e.kind, h, top) + 1, h),
+        parts: false,
+      };
+    }
+    e.bend = bend;
     e.dx = undefined;
     this.splitKeys.add(key);
-    return top;
+  }
+
+  /** Lay the pieces out for an offset of `dx` whole pixels at the top. */
+  private layout(e: Entry, dx: number): void {
+    const { image, bend } = e;
+    if (!bend) return;
+    const w = image.frame.width;
+    const h = image.frame.height;
+    const bands = bendBands(bend.top, bend.bottom, dx);
+    // The crown's empty rows above and below the bend go with its end bands.
+    bands[0]!.from = 0;
+    if (bend.parts) bands[bands.length - 1]!.to = h;
+    const drawn = bend.parts ? bands : bands.filter((b) => b.dx !== 0);
+    if (!bend.parts)
+      image.setCrop(
+        0,
+        bands.find((b) => b.dx === 0)?.from ?? bend.bottom,
+        w,
+        h,
+      );
+    while (e.bands.length < drawn.length) {
+      const copy = image.scene.add
+        .image(image.x, image.y, bend.moving)
+        .setOrigin(image.originX, image.originY)
+        .setFlipX(image.flipX)
+        .setDepth(image.depth);
+      if (image.isTinted) copy.setTint(image.tintTopLeft);
+      this.adopt(copy);
+      e.bands.push(copy);
+    }
+    while (e.bands.length > drawn.length) e.bands.pop()!.destroy();
+    drawn.forEach((b, i) =>
+      e.bands[i]!.setCrop(0, b.from, w, b.to - b.from).setPosition(
+        image.x + b.dx,
+        image.y,
+      ),
+    );
+    e.layout = bands;
+    e.dx = dx;
   }
 
   /** Back to one whole picture. */
   private rest(e: Entry): void {
-    if (!e.top) return;
-    e.top.destroy();
-    e.top = undefined;
+    if (!e.bend) return;
+    for (const band of e.bands) band.destroy();
+    e.bands = [];
+    e.layout = [];
     e.dx = undefined;
-    if (e.image.active) e.image.setCrop();
+    if (e.image.active) {
+      if (e.image.texture.key !== e.bend.rest) e.image.setTexture(e.bend.rest);
+      e.image.setCrop();
+    }
+    e.bend = undefined;
   }
 }

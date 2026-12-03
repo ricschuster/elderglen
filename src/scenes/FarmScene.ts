@@ -465,11 +465,15 @@ export class FarmScene extends Phaser.Scene {
   sprites: Phaser.GameObjects.Image[] = [];
   /** The big tree sprites among `sprites` that fade with the player behind them (note 119). */
   /** The faded trees of both lists below, drawn as one see-through picture (note 119 step 10). */
-  private fadeLayer = new FadeLayer(() => {
-    const rt = this.add.renderTexture(0, 0, 1, 1);
-    this.uiCamera.ignore(rt);
-    return rt;
-  });
+  private fadeLayer = new FadeLayer(
+    () => {
+      const rt = this.add.renderTexture(0, 0, 1, 1);
+      this.uiCamera.ignore(rt);
+      return rt;
+    },
+    // A faded tree's bending crown (note 119 step 12.19).
+    (image) => this.touch.partsOf(image),
+  );
   canopies = new CanopyFade(this.fadeLayer);
   /** The edge wood trees the map art drew, which fade the same way; kept until the map is redrawn (note 119 step 4). */
   woodCanopies = new CanopyFade(this.fadeLayer);
@@ -1735,7 +1739,7 @@ export class FarmScene extends Phaser.Scene {
     const dir = v.x < 0 || (v.x === 0 && this.facing === "left") ? -1 : 1;
     const now = this.time.now;
     this.touch.touch(keys, now, dir);
-    this.touch.update(now, this.cameras.main.worldView);
+    this.fadeLayer.refresh(this.touch.update(now, this.cameras.main.worldView));
     this.ambient.update(
       now,
       this.state.day.clock.minutes,

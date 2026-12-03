@@ -151,3 +151,41 @@ export function combinedOffset(wobble: number, sway: number): number {
 export function swayKindOf(kind: TouchKind): "tree" | "grass" {
   return kind === "tree" ? "tree" : "grass";
 }
+
+/** One run of rows that moves by the same whole pixels: rows `from` to `to - 1`. */
+export interface Band {
+  from: number;
+  to: number;
+  dx: number;
+}
+
+/**
+ * How the bend spreads up a top part (note 119 step 12.19): a row's share of the full
+ * offset is its height share above the base to this power. Under 1 the bend bows out,
+ * so most of a canopy moves and only its lowest rows stay with the trunk.
+ */
+export const BEND_POWER = 0.7;
+
+/**
+ * A top part bent by `offset` whole pixels instead of slid as one block (note 119 step
+ * 12.19): rows `top` to `bottom - 1` in runs of equal offset, the top row moving the
+ * full `offset`, the bottom row (where it meets the trunk or the foot) 0, each row in
+ * between its share (`BEND_POWER`) rounded. Adjacent runs differ by one pixel, so the
+ * outline steps rather than tears. Empty when there are no rows.
+ */
+export function bendBands(top: number, bottom: number, offset: number): Band[] {
+  const bands: Band[] = [];
+  if (bottom <= top) return bands;
+  const span = Math.max(1, bottom - 1 - top);
+  const mag = Math.abs(offset);
+  const sign = offset < 0 ? -1 : 1;
+  for (let y = top; y < bottom; y++) {
+    const share = (bottom - 1 - y) / span;
+    const v = Math.round(mag * share ** BEND_POWER);
+    const dx = v === 0 ? 0 : sign * v;
+    const last = bands[bands.length - 1];
+    if (last && last.dx === dx) last.to = y + 1;
+    else bands.push({ from: y, to: y + 1, dx });
+  }
+  return bands;
+}

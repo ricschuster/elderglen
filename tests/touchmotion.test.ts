@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  bendBands,
+  MAX_OFFSET,
   splitRow,
   TouchTracker,
   WOBBLES,
@@ -127,5 +129,45 @@ describe("Wobbles", () => {
     w.start("b:2,2", "bush", 0);
     w.drop("b:2,2");
     expect(w.size).toBe(0);
+  });
+});
+
+describe("bendBands (note 119 step 12.19)", () => {
+  it("covers every row once, top to bottom", () => {
+    for (const off of [-3, -2, -1, 0, 1, 2, 3]) {
+      const bands = bendBands(10, 58, off);
+      expect(bands[0]!.from).toBe(10);
+      expect(bands[bands.length - 1]!.to).toBe(58);
+      for (let i = 1; i < bands.length; i++)
+        expect(bands[i]!.from).toBe(bands[i - 1]!.to);
+    }
+  });
+
+  it("moves the top row the full offset and keeps the bottom row still", () => {
+    for (let off = -MAX_OFFSET; off <= MAX_OFFSET; off++) {
+      const bands = bendBands(0, 40, off);
+      expect(bands[0]!.dx).toBe(off);
+      expect(bands[bands.length - 1]!.dx).toBe(0);
+    }
+  });
+
+  it("bends in whole pixel steps of one, never more, towards the base", () => {
+    const bands = bendBands(4, 52, 3);
+    expect(bands.map((b) => b.dx)).toEqual([3, 2, 1, 0]);
+    const left = bendBands(4, 52, -2);
+    expect(left.map((b) => b.dx)).toEqual([-2, -1, 0]);
+  });
+
+  it("is one still band at rest", () => {
+    expect(bendBands(0, 30, 0)).toEqual([{ from: 0, to: 30, dx: 0 }]);
+  });
+
+  it("moves most of a canopy: the still base is its lowest part", () => {
+    const [top, still] = [bendBands(0, 50, 1)[0]!, bendBands(0, 50, 1)[1]!];
+    expect(top.to - top.from).toBeGreaterThan(still.to - still.from);
+  });
+
+  it("gives nothing for no rows", () => {
+    expect(bendBands(5, 5, 2)).toEqual([]);
   });
 });
