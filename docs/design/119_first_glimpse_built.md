@@ -1286,3 +1286,67 @@ same shape: what was built, numbers, tests, the review image and its command, we
   - The south end of the large pond still runs under the tree line (as at step 11.5).
   - Rounding is a look only: an owner who wants the shapes themselves bolder (a real
     bay, a narrow channel) still needs a map change.
+- **Step 12.9, tree growth stages and stumps (2026-12-02).** The young stages of the four
+  growable trees and the stump a felled birch, pine or yew leaves, in the glimpse art.
+  Look only: no rule, map, collision or save changed.
+  - **Stages.** The rules keep five stages (`src/core/trees.ts`: 1 a seed in the ground, 2
+    and 3 seedlings, 4 a young tree, 5 grown); the four looks map one to one onto 1 to 4:
+    seed, sprout, sapling, bush (`YOUNG_LOOKS`, `youngLookOf` and `youngTreeKey` in
+    `src/core/treeart.ts`, keys `tree-<art>-<look>-spring`, the art by kind as step 3).
+  - **Art.** Structure pass, seeded once by `art-source/objects/legacy/young-trees-seed.py`
+    (the PNGs are the source from then on): `objects/young-<art>-<look>.png`, 16 pictures.
+    Seeds (12 by 8 to 10) and sprouts (12 to 13 by 12 to 13) sit within their tile, a soil
+    mound under each; saplings (16 to 18 by 22 to 26) and bushes (22 to 28 by 32 to 40)
+    rise toward the grown tree (48 by 64 to 80). The crowns are built as the grown trees'
+    are, small: a mass map of light over a union of lobes, then the grown tree's own leaf
+    stamps (`stamps/oak-*`, `birch-*`, `pine-*`, `yew-*`) on a jittered lattice moved by
+    their zone, then the outline. Each species carries its grown tree: the oak an acorn,
+    two lobed leaves, then a stout `bark` stem under broad lobed clumps; the birch a pale
+    catkin, then a slim white `limewash` stem with dark marks (outlined on its shaded side
+    only, so it stays white) under a light airy crown whose edge hangs in strands; the pine
+    a cone, a seedling starburst of needles, then an orange `roof` stem with near level
+    limbs out to flat `needle` pads, lit on top and dark beneath, sky between them; the yew
+    a red aril, flat dark sprays, then a short red brown stem under a dense dark mass with
+    a few red arils. Stumps: `stump-felled.png` (step 10.7) stays the oak's, and
+    `stump-felled-birch` (white bark with dark marks, pale top), `-pine` (fox red bark over
+    grey plates at the foot) and `-yew` (red brown bark, a darker heart) are drawn on its
+    shape, 16 by 14 (`felledStumpKey`). `stump-large` and the log already covered the large
+    stump; the regrowing (chopped) large stump keeps its placeholder.
+  - **Sheets.** `npm run art:export` writes `art/trees/young-spring` (28 by 40 cells, each
+    picture bottom centre; a sheet of its own so the grown trees' cell stays) and adds the
+    three stumps to `art/objects/objects-spring` as `stump-felled-<art>-spring`.
+    `art/README.md` lists the new sheet.
+  - **Drawing** (`src/scenes/farm-draw.ts`). In spring, when a sheet gave the key, a
+    standing young tree draws its look on its tile (`youngLookKey`, the same terms as the
+    grown tree, which also draws on any map); from the sprout on it registers with the
+    touch motion as a bush, so it rustles when walked into as the placeholder did
+    (step 11.7a; the split counts from the first painted row, so the taller pictures need
+    nothing new); the sapling and the bush get the stump's foot shadow; the bush, taller
+    than the figures, is listed with the canopy fade like a grown tree, so it fades over
+    the player behind it (and rustles when it does). A felled tree's stump draws its own
+    kind's picture, the oak's if the key is missing. Other seasons and "Glimpse art off"
+    keep the placeholders.
+  Tests: `tests/treeart.test.ts` (4 new: stages 1 to 4 to the four looks and none for 5 or
+  0; young keys by drawn tree; the oak's stump is the first drawn one and the others their
+  own; every spring key is in the sheets). Review:
+  `art-source/build/review/look-saplings-sheet.png` (git-ignored): a block south west of
+  the yard, a row per kind (oak, birch from maple, pine, yew from mahogany), stages 1 to 4
+  west to east and a felled stump last, before and after at zoom 2 (shown at 2x) and zoom
+  1, then each bush's rustle at 0, 80, 160 and 240 ms on a frozen clock, from
+  `LOOK_SAPLINGS=1 LOOK_BEFORE=<tag> LOOK_TAG=look-saplings-after node
+  scripts/playtest/look-grass.mjs` (the before shots with `src/` stashed; 0 console
+  errors). The run logs the key drawn on each tile (all 20 as planned) and the rustle
+  opacity check: pine and yew cover 100% in every frame; the oak (96%) and birch (85% at
+  160 ms) are logged, not judged, as their lit leaves are within the helper's colour step
+  of the grass (no holes in the strips). Weak spots:
+  - Structure pass only: the seeds are a few pixels on a mound (the birch's catkin reads
+    as a small twig), and the birch stump, its left edge left white, reads a little soft
+    on the path.
+  - The bush rustle is the straight cut split of step 11.7a: on the oak and birch the cut
+    falls inside the crown, so its upper part slides over the lower.
+  - The bush's fade uses the whole picture above its foot (no anchor), so the player
+    fades it from up to two tiles behind; the sapling does not fade and can hide a few
+    rows of the player's legs.
+  - The young trees draw on any map in spring, as the grown tree does; the stumps only on
+    farm maps (step 10.7's rule).
+  - The regrowing large stump (`stump-cut`) and every other season stay placeholders.
