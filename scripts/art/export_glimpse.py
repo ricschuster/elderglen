@@ -31,7 +31,7 @@ Sheets (keys carry the season, so no key is in two sheets):
   art/objects/objects-spring      rock-stone-spring-<a..d>, rock-boulder-spring-<a, b>
                                   and weed-spring-<a..d> (step 10.6), stump-felled-spring,
                                   stump-large-spring and log-hollow-spring (step 10.7),
-                                  twig-spring-<a..d>, mailbox-spring and
+                                  twig-spring-<a..d>, twig-spring-branch-<a..c>, rock-stone-spring-pebbles-<a..c>, mailbox-spring and
                                   mailbox-spring-flag (step 11.8a; the boulders redrawn),
                                   stump-felled-<birch|pine|yew>-spring (step 12.9; the
                                   oak's stump is stump-felled-spring), water-butt-spring
@@ -150,6 +150,10 @@ CLUTTER = [
     ("rock-stone-spring-b", "objects/stone-b.png"),
     ("rock-stone-spring-c", "objects/stone-c.png"),
     ("rock-stone-spring-d", "objects/stone-d.png"),
+    # Step 12.13: pebble clusters (more looks of a small stone), debris-seed.py.
+    ("rock-stone-spring-pebbles-a", "objects/pebbles-a.png"),
+    ("rock-stone-spring-pebbles-b", "objects/pebbles-b.png"),
+    ("rock-stone-spring-pebbles-c", "objects/pebbles-c.png"),
     # The boulders redrawn bigger at step 11.8a (fixes-seed.py); rock.png and boulder.png
     # were the step 10.6 pair.
     ("rock-boulder-spring-a", "objects/boulder-big-a.png"),
@@ -169,6 +173,10 @@ CLUTTER = [
     ("twig-spring-b", "objects/twig-b.png"),
     ("twig-spring-c", "objects/twig-c.png"),
     ("twig-spring-d", "objects/twig-d.png"),
+    # Step 12.13: fallen branches (more looks of a twig), debris-seed.py.
+    ("twig-spring-branch-a", "objects/branch-a.png"),
+    ("twig-spring-branch-b", "objects/branch-b.png"),
+    ("twig-spring-branch-c", "objects/branch-c.png"),
     ("mailbox-spring", "objects/mailbox.png"),
     ("mailbox-spring-flag", "objects/mailbox-flag.png"),
     # Step 12.15: the water butt and the woodpile by the cottage (cottage-details-seed.py).
