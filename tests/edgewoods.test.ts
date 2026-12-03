@@ -4,6 +4,8 @@ import {
   marginCells,
   marginSource,
   marginWoodTrees,
+  PATH_END_ROWS,
+  pastPathEnd,
   pickWoodTrees,
   WOOD_MARGIN,
   woodKind,
@@ -150,5 +152,35 @@ describe("woods past the farm edge (note 119 step 11.8b)", () => {
       for (const b of margin)
         if (a !== b)
           expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(2);
+  });
+
+  it("ends the paths short of the drawn edge, the woods closing in (step 12.21)", () => {
+    const ended = marginCells(farm.width, farm.height, m, solid, PATH_END_ROWS);
+    const open = ended.filter((c) => !c.wood);
+    // Each path loses its last two rows: 5 columns over the top and under the bottom,
+    // 5 rows of the east road.
+    const ns = open.filter((c) => c.y < 0 || c.y >= farm.height);
+    const east = open.filter((c) => c.x >= farm.width);
+    expect(ns.length).toBe(5 * (m.top + m.bottom - 2 * PATH_END_ROWS));
+    expect(east.length).toBe(5 * (m.right - PATH_END_ROWS));
+    expect(Math.min(...ns.map((c) => c.y))).toBe(-m.top + PATH_END_ROWS);
+    expect(Math.max(...ns.map((c) => c.y))).toBe(
+      farm.height + m.bottom - 1 - PATH_END_ROWS,
+    );
+    // No cell turns from wood to open, and the map's own cells are never past the end.
+    for (const c of ended)
+      if (!c.wood)
+        expect(cells.find((o) => o.x === c.x && o.y === c.y)!.wood).toBe(false);
+    expect(pastPathEnd(0, 0, farm.width, farm.height, m)).toBe(false);
+    expect(pastPathEnd(-m.left, 5, farm.width, farm.height, m)).toBe(true);
+    expect(pastPathEnd(-1, 5, farm.width, farm.height, m)).toBe(false);
+  });
+
+  it("keeps trees off nothing new on the map and stable with path ends", () => {
+    const a = marginWoodTrees(farm.width, farm.height, m, solid, rand, 4, 2);
+    const b = marginWoodTrees(farm.width, farm.height, m, solid, rand, 4, 2);
+    expect(a).toEqual(b);
+    for (const t of a)
+      expect(inMargin(t.x, t.y, farm.width, farm.height, m)).toBe(true);
   });
 });

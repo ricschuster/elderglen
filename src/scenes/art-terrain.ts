@@ -7,6 +7,7 @@ import {
   marginCells,
   marginSource,
   marginWoodTrees,
+  PATH_END_ROWS,
   pickWoodTrees,
   WOOD_KIND_WEIGHTS,
   WOOD_MARGIN,
@@ -652,7 +653,7 @@ function paintMargin(env: MapArtEnv): void {
   const ctx = texture.getContext();
   ctx.imageSmoothingEnabled = false;
   ctx.translate(m.left * ts, m.top * ts);
-  const cells = marginCells(width, height, m, solid);
+  const cells = marginCells(width, height, m, solid, PATH_END_ROWS);
   const draw = (key: string, x: number, y: number) => {
     const source = textures.get(key).getSourceImage() as CanvasImageSource;
     ctx.drawImage(source, x * ts, y * ts, ts, ts);
@@ -664,19 +665,41 @@ function paintMargin(env: MapArtEnv): void {
       draw(floorKey(c.x, c.y), c.x, c.y);
       continue;
     }
-    const src = marginSource(c.x, c.y, width, height);
-    const path = `${GROUND_SHEETS.path}full`;
-    const ground =
-      env.under(src.x, src.y) === TILE.path && textures.exists(path)
-        ? path
-        : FLOOR_KEYS[0]!;
-    draw(ground, c.x, c.y);
+    draw(FLOOR_KEYS[0]!, c.x, c.y);
   }
   ctx.save();
   ctx.globalCompositeOperation = "multiply";
   ctx.fillStyle = FLOOR_SHADE;
   for (const c of cells) if (c.wood) ctx.fillRect(c.x * ts, c.y * ts, ts, ts);
   ctx.restore();
+  // The paths leaving the map, as the farm's own ground draws them: dual grid pieces over
+  // the open cells, so a path's sides and its end in the woods are rounded and ragged, not
+  // cut square (step 12.21). The open cells are the grass, unshaded, under them.
+  const pathSet = sheetPieces(env, GROUND_SHEETS.path);
+  if (pathSet.has("full")) {
+    const gw = width + m.left + m.right;
+    const gh = height + m.top + m.bottom;
+    const openAt = new Map(cells.map((c) => [`${c.x},${c.y}`, !c.wood]));
+    const isPathAt = (gx: number, gy: number) => {
+      const x = gx - m.left;
+      const y = gy - m.top;
+      if (x >= 0 && y >= 0 && x < width && y < height)
+        return env.under(x, y) === TILE.path;
+      if (!openAt.get(`${x},${y}`)) return false;
+      const src = marginSource(x, y, width, height);
+      return env.under(src.x, src.y) === TILE.path;
+    };
+    for (const p of placeGround(gw, gh, isPathAt, "path", pathSet)) {
+      const source = textures
+        .get(GROUND_SHEETS.path + p.name)
+        .getSourceImage() as CanvasImageSource;
+      ctx.drawImage(
+        source,
+        (p.x - m.left) * ts - ts / 2,
+        (p.y - m.top) * ts - ts / 2,
+      );
+    }
+  }
   texture.refresh();
   env.add(
     scene.add
@@ -684,7 +707,15 @@ function paintMargin(env: MapArtEnv): void {
       .setOrigin(0)
       .setDepth(DEPTH.map - 1),
   );
-  for (const t of marginWoodTrees(width, height, m, solid, env.rand)) {
+  for (const t of marginWoodTrees(
+    width,
+    height,
+    m,
+    solid,
+    env.rand,
+    4,
+    PATH_END_ROWS,
+  )) {
     if (t.y >= 0) {
       addWoodTree(env, t);
       continue;
