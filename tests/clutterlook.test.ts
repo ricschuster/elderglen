@@ -4,11 +4,15 @@ import {
   clutterOffset,
   OFFSET_ACROSS,
   OFFSET_UP,
+  mailboxLookKey,
   STONE_LOOKS,
   stoneLookKey,
+  TWIG_LOOKS,
+  twigLookKey,
   WEED_LOOKS,
   weedLookKey,
 } from "../src/core/clutterlook";
+import objectSheet from "../art/objects/objects-spring.json";
 import { maps } from "../src/content/maps";
 import { newGame } from "../src/core/save";
 
@@ -47,6 +51,29 @@ describe("clutter looks", () => {
     expect([...weeds].sort()).toEqual(
       WEED_LOOKS.map((l) => `weed-spring-${l}`),
     );
+  });
+
+  it("picks a twig picture by tile (step 11.8a): stable, every one used, not following the weed", () => {
+    const twigs = tiles.map(([x, y]) => twigLookKey(x, y, "spring"));
+    expect(twigs).toEqual(tiles.map(([x, y]) => twigLookKey(x, y, "spring")));
+    expect([...new Set(twigs)].sort()).toEqual(
+      TWIG_LOOKS.map((l) => `twig-spring-${l}`),
+    );
+    const same = tiles.filter(
+      ([x, y]) =>
+        twigLookKey(x, y, "s").slice(-1) === weedLookKey(x, y, "s").slice(-1),
+    ).length;
+    expect(same / tiles.length).toBeLessThan(0.4);
+  });
+
+  it("finds every picture key in the exported objects sheet", () => {
+    const names = new Set(objectSheet.names);
+    for (const [x, y] of tiles.slice(0, 100)) {
+      expect(names.has(twigLookKey(x, y, "spring"))).toBe(true);
+      expect(names.has(stoneLookKey(x, y, true, "spring"))).toBe(true);
+    }
+    expect(names.has(mailboxLookKey(false, "spring"))).toBe(true);
+    expect(names.has(mailboxLookKey(true, "spring"))).toBe(true);
   });
 
   it("keeps the offset small, whole pixels, never below the tile", () => {

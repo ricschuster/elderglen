@@ -45,6 +45,8 @@ import {
   clutterOffset,
   logLookKey,
   stoneLookKey,
+  twigLookKey,
+  mailboxLookKey,
   stumpLookKey,
   weedLookKey,
 } from "../core/clutterlook";
@@ -149,7 +151,8 @@ export function drawGround(farm: FarmScene): void {
     }
     const boulder = boulders?.has(tileKey(r.x, r.y)) ?? false;
     const image = put(r.x, r.y, stoneLookKey(r.x, r.y, boulder, looks));
-    // A boulder fills its tile; a small stone sits a little off its tile's middle.
+    // A boulder (26 by 21 since step 11.8a) stands centred on its tile and spills a little
+    // onto its neighbours; a small stone sits a little off its tile's middle.
     if (!boulder) nudge(image, r.x, r.y);
   }
   if (farm.floor !== undefined) {
@@ -436,8 +439,17 @@ export function drawWorld(
     if (looks) nudge(image, w.x, w.y);
     touch?.register(`w:${tileKey(w.x, w.y)}`, image, "rustle");
   }
-  for (const t of farm.state.twigs.each())
-    put(t.x, t.y, TWIG_KEY).setDepth(DEPTH.decal);
+  // Twigs draw one of four pictures by tile, nudged as stones and weeds (step 11.8a).
+  const twigs =
+    looks && farm.textures.exists(twigLookKey(0, 0, looks)) ? looks : undefined;
+  for (const t of farm.state.twigs.each()) {
+    const image = put(
+      t.x,
+      t.y,
+      twigs ? twigLookKey(t.x, t.y, twigs) : TWIG_KEY,
+    ).setDepth(DEPTH.decal);
+    if (twigs) nudge(image, t.x, t.y);
+  }
   for (const m of farm.state.machines.each()) {
     put(m.x, m.y, machineKey(m.id));
     if (jobDone(farm.state, m)) put(m.x, m.y, MACHINE_READY_KEY);
@@ -701,12 +713,27 @@ export function drawMailbox(farm: FarmScene): void {
   const ts = farm.map.tileSize;
   const x = spot.x * ts;
   const y = spot.y * ts;
+  // The farm's own mailbox is the host's, whoever is looking.
+  const flagUp = farm.state.players.get(LOCAL_PLAYER).mail.flagUp;
+  // The drawn timber post box (note 119 step 11.8a) where the clutter art draws; it
+  // stands on its tile like a prop, sorted with the figures. Look only: the service
+  // tile and its collision are as before.
+  const looks = clutterLooks(farm);
+  const key = looks && mailboxLookKey(flagUp, looks);
+  if (key && farm.textures.exists(key)) {
+    const image = farm.add
+      .image(x + ts / 2, y + ts, key)
+      .setOrigin(0.5, 1)
+      .setDepth(tileDepth(spot.y, ts));
+    farm.uiCamera.ignore(image);
+    farm.sprites.push(image);
+    return;
+  }
   const g = farm.wash;
   g.fillStyle(0x6f4a22, 1).fillRect(x + 7, y + 8, 2, ts - 8);
   g.fillStyle(0x3f6f9a, 1).fillRect(x + 3, y + 3, 10, 6);
   g.fillStyle(0x2a4a6a, 1).fillRect(x + 3, y + 3, 10, 1);
-  // The farm's own mailbox is the host's, whoever is looking.
-  if (farm.state.players.get(LOCAL_PLAYER).mail.flagUp)
+  if (flagUp)
     g.fillStyle(0xd8483a, 1)
       .fillRect(x + 12, y - 1, 2, 6)
       .fillRect(x + 12, y - 1, 4, 2);

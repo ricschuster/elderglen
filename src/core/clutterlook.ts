@@ -11,6 +11,8 @@ import { variantHash } from "./dualgrid";
 export const STONE_LOOKS = ["a", "b", "c", "d"] as const;
 export const BOULDER_LOOKS = ["a", "b"] as const;
 export const WEED_LOOKS = ["a", "b", "c", "d"] as const;
+/** Twig pictures (note 119 step 11.8a), in place of the one painted placeholder. */
+export const TWIG_LOOKS = ["a", "b", "c", "d"] as const;
 
 /** Salts, so the picture and the offset of one tile do not follow each other. */
 const SALT_PICK = 0x51c7;
@@ -39,6 +41,16 @@ export function stoneLookKey(
 /** The sheet key of the weed on a tile. */
 export function weedLookKey(x: number, y: number, season: string): string {
   return `weed-${season}-${pick(WEED_LOOKS, x, y, 3)}`;
+}
+
+/** The sheet key of the twig on a tile (step 11.8a). */
+export function twigLookKey(x: number, y: number, season: string): string {
+  return `twig-${season}-${pick(TWIG_LOOKS, x, y, 4)}`;
+}
+
+/** The sheet key of the farm mailbox's picture (step 11.8a), its flag up while mail waits. */
+export function mailboxLookKey(flagUp: boolean, season: string): string {
+  return flagUp ? `mailbox-${season}-flag` : `mailbox-${season}`;
 }
 
 /**
