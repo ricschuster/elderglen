@@ -22,6 +22,11 @@ session.
 - **About 150k tokens per sub-agent.** This is a sizing target, not a hard cap, because an
   agent cannot see its own count.
 - One item with a clear finish line, and the files it should read named in the brief.
+- **Pair small related items** in one package so the agent pays its reading cost (about
+  30k to 50k tokens) once; keep large items alone, since an overrun or rerun costs most.
+- **Keep briefs' reading narrow:** name note sections and line ranges, not whole notes. Long
+  built logs live in their own file (for example `119_first_glimpse_built.md`); the agent reads
+  only the entries the brief names.
 - **Time box:** about 45 to 60 minutes and at most one rerun of a failing check. If the
   work grows past the item, the agent stops, commits what works and lists the rest as
   follow-ups.
