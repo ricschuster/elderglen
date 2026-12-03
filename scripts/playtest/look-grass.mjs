@@ -60,6 +60,13 @@
 // playtest-out/shots/<LOOK_TAG>-fix-<name>.png. With LOOK_BEFORE=<tag> it also writes
 // art-source/build/review/look-fixes-sheet.png, that tag's crops beside this run's (the
 // before run against a server of the commit before: BASE_URL=http://localhost:5174/).
+// Step 11.8b (deeper edge woods): LOOK_EDGES=1 shoots no spots; on a frozen clock it
+// stands the player at the west edge, the east edge and road, the south row, the south
+// exit and under the cliff, so the camera sits at its extreme scroll, at zoom 2 (1280
+// by 800, 100%) and zoom 1 (640 by 400 at 75%), whole window shots with the toolbar, to
+// playtest-out/shots/<LOOK_TAG>-edge-<name>.png, and logs the camera's view and bounds.
+// With LOOK_BEFORE=<tag> it writes art-source/build/review/look-edges-sheet.png, that
+// tag's shots beside this run's (the before run on the code before the change).
 //   node scripts/playtest/look-grass.mjs
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
@@ -79,6 +86,7 @@ const meadows = process.env.LOOK_MEADOWS === "1";
 const touch = process.env.LOOK_TOUCH === "1";
 const ambient = process.env.LOOK_AMBIENT === "1";
 const fixes = process.env.LOOK_FIXES === "1";
+const edges = process.env.LOOK_EDGES === "1";
 // LOOK_CROPS: a crop per row, leaf set first, then the root set.
 const BED_CROPS = [
   "tomato",
@@ -222,7 +230,7 @@ if (cropBed || fixes)
 await farm((g, f) => f.scene.restart({ map: "farm" }));
 await sleepMs(1500);
 const SPOTS =
-  touch || ambient || fixes
+  touch || ambient || fixes || edges
     ? []
     : meadows
       ? [
@@ -427,6 +435,7 @@ if (glimpse) {
 if (touch) await touchSheet();
 if (ambient) await ambientSheet();
 if (fixes) await fixesSheet();
+if (edges) await edgesSheet();
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
 if (errs.length) log(`console errors:\n  ${errs.join("\n  ")}`);
 else log("console errors: 0");
@@ -660,11 +669,16 @@ async function writeSheet(rows, header, path, K = 2) {
       const GAP = 8;
       const TOP = 20;
       const SUB = 14;
-      const cellW = K * Math.max(...imgs.flat().map((i) => i.width));
+      // A row may carry its own scale (its fourth entry) in place of K.
+      const kOf = (ri) => rows[ri][3] ?? K;
+      const cellW = Math.max(
+        ...imgs.flatMap((r, ri) => r.map((i) => kOf(ri) * i.width)),
+      );
       const cols = Math.max(...imgs.map((r) => r.length));
       const heights = imgs.map(
         (r, ri) =>
-          K * Math.max(...r.map((i) => i.height)) + (rows[ri][2] ? SUB : 0),
+          kOf(ri) * Math.max(...r.map((i) => i.height)) +
+          (rows[ri][2] ? SUB : 0),
       );
       const c = document.createElement("canvas");
       c.width = LABEL + cols * (cellW + GAP);
@@ -693,8 +707,8 @@ async function writeSheet(rows, header, path, K = 2) {
             im,
             LABEL + i * (cellW + GAP),
             y0,
-            K * im.width,
-            K * im.height,
+            kOf(ri) * im.width,
+            kOf(ri) * im.height,
           ),
         );
         y += heights[ri] + GAP;
@@ -1104,4 +1118,98 @@ async function fixesSheet() {
     1,
   );
   log("fixes: art-source/build/review/look-fixes-sheet.png");
+}
+
+/**
+ * LOOK_EDGES (note 119 step 11.8b): the camera at its extreme scroll by each farm edge,
+ * at zoom 2 and zoom 1, whole window shots with the toolbar. The player stands one tile
+ * inside the walkable edge and the camera follows as in play (its own bounds). With
+ * LOOK_BEFORE, the before run's shots and these side by side in look-edges-sheet.png.
+ */
+async function edgesSheet() {
+  const spots = [
+    ["west", 2, 34, "west edge"],
+    ["east", 77, 34, "east edge"],
+    ["road", 77, 14, "east road"],
+    ["south", 20, 62, "south row"],
+    ["exit", 46, 62, "south exit"],
+    ["north", 20, 4, "under the cliff"],
+  ];
+  const zooms = [
+    ["z2", 1280, 800, 100, 0.5],
+    ["z1", 640, 400, 75, 1],
+  ];
+  const BEFORE = process.env.LOOK_BEFORE;
+  const rows = [];
+  for (const [z, w, h, percent, k] of zooms) {
+    await p.setViewportSize({ width: w, height: h });
+    await sleepMs(600);
+    await farm(
+      (g, f, s, a) => {
+        g.registry.set("worldZoom", a.percent);
+        f.layoutView();
+      },
+      { percent },
+    );
+    for (const [name, x, y, label] of spots) {
+      const view = await farm(
+        (g, f, s, a) => {
+          s.day.clock.minutes = 600;
+          f.pos.x = (a.x + 0.5) * 16;
+          f.pos.y = (a.y + 1) * 16 - 2;
+          if (f.touch) f.touch.frozenAt = 1000;
+          if (f.ambient) f.ambient.frozenAt = 1000;
+        },
+        { x, y },
+      );
+      await sleepMs(700);
+      const cam = await farm((g, f) => {
+        const c = f.cameras.main;
+        const v = c.worldView;
+        const r = (n) => Math.round(n);
+        return {
+          zoom: c.zoom,
+          view: [r(v.x), r(v.y), r(v.width), r(v.height)],
+          bounds: [
+            r(c._bounds.x),
+            r(c._bounds.y),
+            r(c._bounds.width),
+            r(c._bounds.height),
+          ],
+        };
+      });
+      void view;
+      const file = `${OUT}/shots/${TAG}-edge-${z}-${name}.png`;
+      await p.screenshot({ path: file });
+      writeFileSync(file.replace(/png$/, "json"), JSON.stringify(cam));
+      log(
+        `edges: ${z} ${name} zoom ${cam.zoom} view ${cam.view} bounds ${cam.bounds}`,
+      );
+      const shot = readFileSync(file).toString("base64");
+      const prev = BEFORE && `${OUT}/shots/${BEFORE}-edge-${z}-${name}.png`;
+      const tag = `${label}, zoom ${z.slice(1)}`;
+      if (prev && existsSync(prev))
+        rows.push([
+          tag,
+          [readFileSync(prev).toString("base64"), shot],
+          undefined,
+          k,
+        ]);
+      else rows.push([tag, [shot], undefined, k]);
+    }
+  }
+  await farm((g, f) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+    g.registry.set("worldZoom", 100);
+  });
+  await p.setViewportSize({ width: 1280, height: 800 });
+  if (!BEFORE) return;
+  await writeSheet(
+    rows,
+    ["before", "after"],
+    "art-source/build/review/look-edges-sheet.png",
+    0.5,
+  );
+  log("edges: art-source/build/review/look-edges-sheet.png");
 }
