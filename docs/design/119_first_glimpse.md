@@ -1294,3 +1294,67 @@ items were listed in, not the build order.
   - The wet beds are now near the dark leaf steps, so dark leaf crops (kale, the leaf
     set's sprout) lose a little edge on watered soil; the dry and wet sides still split
     clearly.
+- **Step 11.8b, deeper edge woods (2026-12-02).** Part B of item 8, as ruled: the side
+  woods show as more than a thin strip, and the south row is no longer under the toolbar.
+  Look and camera only: no rule, map, collision or save changed; the farmland count is
+  untouched (no map edit). Only on a farm map in spring with the glimpse art on; other
+  maps, seasons and "Glimpse art off" keep the camera and art they had.
+  - **Why (found):** the farm map is 80 by 65 tiles (1280 by 1040 px). Its edge woods
+    (tile id 6) are 2 columns deep at each side (x 0, 1 and 78, 79, rows 4 to 64) and 2
+    rows deep at the south (rows 63, 64, open at the exit, x 44 to 48); the cliff band is
+    rows 0 to 3. `layoutView` (`src/scenes/FarmScene.ts`) set the camera bounds with
+    `cameraBounds` (`src/core/view.ts`) to the map's built rect, so at its extreme
+    scroll the camera stopped at the map edge: 2 tiles of woods at the sides, the cliff
+    band's top cut at row 0 (the band's own canopies cut with it). The desktop toolbar
+    covers `slot + 8` HUD units at the window's foot: big slots at UI 100% are 72 px, so
+    at zoom 2 (1280 by 800, as the look scripts) 36 world px, 2.25 tiles, covered the
+    two south wood rows and part of the last walkable row (62); at zoom 1 (640 by 400
+    at 75%, small slots) 52 world px, 3.25 tiles, so row 62 sat fully under the bar
+    (before: camera bounds 0, 0, 1280, 1040 at both). On touch (the SM-T500) the toolbar
+    is the column down the left and the camera is already set beside it (`insetLeft`),
+    so nothing sits under it at the foot; the tablet was not emulated (by the code).
+  - **Fix:** woods drawn past the map edge and a camera let into them.
+    `WOOD_MARGIN` (`src/core/edgewoods.ts`) is 6 cells at each side, 3 over the cliff and
+    12 under the south woods. `marginCells` gives each margin cell the border cell it
+    continues (`marginSource`, the nearest map cell): wood where that cell is wood or
+    wall, otherwise open; on the farm the open ones are the Forest gap over the top, the
+    south exit below (x 44 to 48) and the road east to the Village Green (rows 12 to 16).
+    `marginWoodTrees` runs `pickWoodTrees` on the map grown by the margin, the map's
+    solid cells counting as wood, so the margin beside the woods and the cliff is inner
+    wood (no second edge line at the seam), and keeps only the trees in the margin.
+    `paintMargin` (`src/scenes/art-terrain.ts`, from `paintWoods`) paints one canvas
+    under the map layers: the step 4 woodland floor, shaded, on the wood cells and the
+    full path piece on the open ones; side and south trees are depth sorted sprites as
+    the edge woods (they fade and shake the same); the trees over the cliff are drawn
+    under the map layers, moved down by the margin's depth, so the band hides their
+    trunks and only their canopies rise over its top. It records the margin on the
+    scene (`woodMarginOf`). `layoutView` then grows the bounds by `marginPad`
+    (`view.ts`): the drawn sides and top, and at the bottom `SOUTH_VIEW_ROWS` (4) rows
+    plus the toolbar's height in world px (`barInsetH(slot)` times the UI scale over the
+    zoom, 0 on touch), never past the 12 drawn rows, by `padRect`. After: bounds -96,
+    -48, 1472, 1188 at zoom 2 and 1472, 1204 at zoom 1: 8 tiles of woods at a side at
+    the extreme scroll, 3 rows of canopies over the cliff, and the south woods (6 rows
+    with the margin) above the bar. Shared code: `cameraBounds` is unchanged and
+    `marginPad` applies only where a margin was drawn, so other maps and the heart event
+    stage keep their camera. The player cannot walk past the map edge: collision and
+    exits are as before, and nothing new stands inside the farm.
+  Tests: `tests/edgewoods.test.ts` (5 new: every margin cell once and none on the map,
+  wood beside woods and cliff and open at the three paths, the source cell, trees only on
+  margin wood cells and stable, two cells apart) and `tests/view.test.ts` (4 new:
+  `padRect`, `barInsetH`, the farm's bounds at zoom 2, the pad stopping at the drawn
+  rows under a tall bar). Review: `art-source/build/review/look-edges-sheet.png`
+  (git-ignored), before and after whole window shots with the toolbar at zoom 2 (shown
+  at half size) and zoom 1, the player at the west edge, the east edge, the east road,
+  the south row, the south exit and under the cliff, from `LOOK_EDGES=1
+  LOOK_TAG=look-edges-after LOOK_BEFORE=look-edges-before node
+  scripts/playtest/look-grass.mjs` (the before run with `src/` stashed on the same dev
+  server; 0 console errors). Weak spots:
+  - Over the cliff the band's own canopies are still cut at row 0 (its canvas starts
+    there), so a straight line shows where they meet the margin's canopies; letting the
+    cliff painter draw its woods into the margin canvas would remove it.
+  - The paths into the margin are the full path piece with straight sides, no dual grid
+    edge pieces, so they end square against the woodland floor.
+  - At a zoom out wider than the map plus its margin (the overview, about zoom 0.77)
+    black still shows past the drawn woods.
+  - Other outdoor maps keep the toolbar over their south row; the bar room is only given
+    where woods are drawn past the edge.
