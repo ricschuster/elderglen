@@ -34,7 +34,9 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   twig-spring-<a..d>, mailbox-spring and
                                   mailbox-spring-flag (step 11.8a; the boulders redrawn),
                                   stump-felled-<birch|pine|yew>-spring (step 12.9; the
-                                  oak's stump is stump-felled-spring),
+                                  oak's stump is stump-felled-spring), water-butt-spring
+                                  and woodpile-spring (step 12.15; the mailbox is now 19
+                                  wide, step 12.20),
                                   32 by 28 cells, each picture bottom centre, anchored
                                   there
   art/objects/cliff-spring        cliff-spring-<a..d>, -foot, -end-l, -end-r (16 by 52) and
@@ -68,7 +70,9 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   songbird and the butterflies, 11 by 10 cells (odd widths,
                                   so a mirrored picture stays on its pixels), each bottom
                                   centre, anchored there (the bird's feet, the butterfly's
-                                  tail); a sheet of its own
+                                  tail), smoke-spring-<a..c> (the chimney's puffs) and
+                                  cottage-lit-spring (a window's lit panes, anchored at its
+                                  top left pixel; step 12.15); a sheet of its own
   art/ground/ground-<g>-spring    ground-<g>-spring-<piece>, 16 by 16 cells, in the
                                   source sheet's order (dual grid pieces 1 to 15 first)
 
@@ -167,6 +171,9 @@ CLUTTER = [
     ("twig-spring-d", "objects/twig-d.png"),
     ("mailbox-spring", "objects/mailbox.png"),
     ("mailbox-spring-flag", "objects/mailbox-flag.png"),
+    # Step 12.15: the water butt and the woodpile by the cottage (cottage-details-seed.py).
+    ("water-butt-spring", "objects/water-butt.png"),
+    ("woodpile-spring", "objects/woodpile.png"),
     # Step 12.9: the stump a felled birch, pine or yew leaves (young-trees-seed.py).
     ("stump-felled-birch-spring", "objects/stump-felled-birch.png"),
     ("stump-felled-pine-spring", "objects/stump-felled-pine.png"),
@@ -212,7 +219,10 @@ AMBIENT = [
     (f"butterfly-spring-{c}-{w}", f"objects/butterfly-{c}-{w}.png")
     for c in ("blue", "red", "cream")
     for w in ("open", "closed")
-]
+] + [
+    # The chimney smoke puffs and one window's lit panes (step 12.15, cottage-details-seed.py).
+    (f"smoke-spring-{n}", f"objects/smoke-{n}.png") for n in "abc"
+] + [("cottage-lit-spring", "objects/cottage-lit.png")]
 # Ripe pictures whose root ramp pixels take the crop's colour: (kind, first tinted row).
 # The root set's stems are on the root ramp too; only its root, from row 17, is tinted.
 TINTS = [("leaf", 0), ("root", 17), ("corn", 0), ("grain", 0)]
@@ -480,7 +490,8 @@ def main():
     ambient = []
     for key, src in AMBIENT:
         h, w = px.read_indexed(os.path.join(SRC, src)).shape
-        ambient.append((key, src, (w // 2, h - 1)))
+        # The lit panes anchor at their top left pixel, the rest at the bottom centre.
+        ambient.append((key, src, (0, 0) if key == "cottage-lit-spring" else (w // 2, h - 1)))
     objects("objects", "ambient-spring", ambient, pal)
     for g, src, rec in GROUNDS:
         ground(g, src, rec, rules, pal)

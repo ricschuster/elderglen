@@ -20,6 +20,8 @@
     "twig-spring-d",
     "mailbox-spring",
     "mailbox-spring-flag",
+    "water-butt-spring",
+    "woodpile-spring",
     "stump-felled-birch-spring",
     "stump-felled-pine-spring",
     "stump-felled-yew-spring"
@@ -44,6 +46,8 @@
     "twig-spring-d": [15, 27],
     "mailbox-spring": [15, 27],
     "mailbox-spring-flag": [15, 27],
+    "water-butt-spring": [15, 27],
+    "woodpile-spring": [16, 27],
     "stump-felled-birch-spring": [16, 27],
     "stump-felled-pine-spring": [16, 27],
     "stump-felled-yew-spring": [16, 27]

@@ -10,7 +10,11 @@
     "butterfly-spring-red-open",
     "butterfly-spring-red-closed",
     "butterfly-spring-cream-open",
-    "butterfly-spring-cream-closed"
+    "butterfly-spring-cream-closed",
+    "smoke-spring-a",
+    "smoke-spring-b",
+    "smoke-spring-c",
+    "cottage-lit-spring"
   ],
   "anchors": {
     "bird-spring-sit": [5, 9],
@@ -22,6 +26,10 @@
     "butterfly-spring-red-open": [5, 9],
     "butterfly-spring-red-closed": [5, 9],
     "butterfly-spring-cream-open": [5, 9],
-    "butterfly-spring-cream-closed": [5, 9]
+    "butterfly-spring-cream-closed": [5, 9],
+    "smoke-spring-a": [5, 9],
+    "smoke-spring-b": [5, 9],
+    "smoke-spring-c": [5, 9],
+    "cottage-lit-spring": [1, 6]
   }
 }
