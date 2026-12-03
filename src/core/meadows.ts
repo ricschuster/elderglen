@@ -8,6 +8,10 @@
  *   inside, more towards each patch's middle.
  * - **Lawns:** `softenSunlit` keeps only a clumped share of px's sunlit pixels, so a sunlit
  *   patch is a part step up and reads less pale at zoom 1.
+ * - **Second pass (step 12.1):** a patch has a ground tone of its own (`meadowZones`, the
+ *   zone `ZONE_MEADOW`), taller grass tufts (`meadowTufts`) and more kinds of flower
+ *   (`MEADOW_FLOWERS`, art-source/terrain/meadow-stamps.json), so it reads as a flowery
+ *   patch at zoom 1 rather than speckle.
  *
  * Look only. Free of Phaser and the DOM; the same map gives the same meadows every run.
  */
@@ -24,9 +28,24 @@ import {
 } from "./grasstones";
 import { seeded } from "./rng";
 import decorRules from "../../art-source/terrain/dualgrid-rules.json";
+import meadowStamps from "../../art-source/terrain/meadow-stamps.json";
 
 /** Pixels to a tile edge. */
 const CELL = 16;
+
+/**
+ * The flower stamps the meadow's own clumps pick from (file names, art-source/stamps/), in
+ * the order of the sizes `meadowDecor` takes: the rules' six first (px's clumps index
+ * them), then the meadows' own (step 12.1).
+ */
+export const MEADOW_FLOWERS: readonly string[] = Object.keys(
+  meadowStamps.flowers,
+);
+/** The taller grass tufts (step 12.1), in the order of the sizes `meadowTufts` takes. */
+export const MEADOW_TUFTS: readonly string[] = Object.keys(meadowStamps.tufts);
+
+/** The meadow's own ground tone (step 12.1): a zone value after px's shade and sunlit. */
+export const ZONE_MEADOW = 3;
 
 /** What the meadows are seeded from: the map's grass and what lies round it. */
 export interface MeadowMap {
@@ -74,6 +93,17 @@ export const MEADOW = {
   overlap: 2,
   /** Share of px's sunlit pixels a lawn keeps. */
   sunlitKeep: 0.45,
+  /**
+   * The ground tone (step 12.1): a grass pixel takes it when its density (between tile
+   * middles) times `toneGain` beats a ragged noise, 0..1, so the middle is solid, the rim
+   * ragged, and the patch has an outline rather than a thinning.
+   */
+  toneGain: 2.4,
+  /** The tufts: a square grid of this many pixels, kept by density times `tuftChance`. */
+  tuftSpacing: 5,
+  tuftChance: 1.1,
+  /** Pixels a tuft keeps inside the grass. */
+  tuftDepth: 3,
 } as const;
 
 /** Which kind a grass cell is a candidate for: the first that fits, open last. */
@@ -216,10 +246,10 @@ function densityAt(
  * The wildflower clumps with meadows: px's clumps (`grassDecor`) kept inside a patch, and
  * outside one only with the `stray` chance; then the meadow's own clumps, one per
  * `spacing` square kept with `chance` times the density, at most 1 (so more towards the middle),
- * picked and placed as px picks (weights, flip, offset by the hash, salt map id +
- * ':meadow'), at least px's `min_depth` inside the grass and overlapping another clump by at most
+ * picked and placed as px picks (the weights of `MEADOW_FLOWERS`, flip, offset by the
+ * hash, salt map id + ':meadow'), at least px's `min_depth` inside the grass and overlapping another clump by at most
  * `overlap` pixels.
- * Sorted top to bottom, the draw order.
+ * Sorted top to bottom, the draw order. `sizes` are the stamps' of `MEADOW_FLOWERS`.
  */
 export function meadowDecor(
   map: MeadowMap,
@@ -245,7 +275,8 @@ export function meadowDecor(
     h,
     spec.min_depth,
   );
-  const weights = Object.values(spec.stamps);
+  // Only the stamps there are sizes for (the rules' six alone when the meadows' own are missing).
+  const weights = Object.values(meadowStamps.flowers).slice(0, sizes.length);
   const sum = weights.reduce((a, b) => a + b, 0);
   let acc = 0;
   const cum = weights.map((wt) => (acc += wt) / sum);
@@ -311,4 +342,132 @@ export function softenSunlit(
   for (let i = 0; i < out.length; i++)
     if (out[i] === ZONE_SUNLIT && !mix[i]) out[i] = ZONE_NONE;
   return out;
+}
+
+/** The density at a pixel: the tiles' densities blended between their middles. */
+function pixelDensity(
+  density: Float32Array,
+  width: number,
+  height: number,
+  px: number,
+  py: number,
+): number {
+  const u = (px + 0.5) / CELL - 0.5;
+  const v = (py + 0.5) / CELL - 0.5;
+  const ix = Math.floor(u);
+  const iy = Math.floor(v);
+  const tx = u - ix;
+  const ty = v - iy;
+  const at = (x: number, y: number) =>
+    density[
+      Math.min(height - 1, Math.max(0, y)) * width +
+        Math.min(width - 1, Math.max(0, x))
+    ]!;
+  const top = at(ix, iy) * (1 - tx) + at(ix + 1, iy) * tx;
+  const bot = at(ix, iy + 1) * (1 - tx) + at(ix + 1, iy + 1) * tx;
+  return top * (1 - ty) + bot * ty;
+}
+
+/**
+ * The meadow's own ground tone (step 12.1): a copy of the zones with `ZONE_MEADOW` on the
+ * grass pixels of the patches (over px's shade or sunlit there). A pixel takes it when its
+ * blended density times `toneGain` beats a ragged noise (smooth value noise at half and a
+ * fifth of a tile, plus a per pixel jitter, seeded by map id + ':meadow-tone'), so a
+ * patch is solid in its middle and ragged at its rim.
+ */
+export function meadowZones(
+  zones: Uint8Array,
+  map: MeadowMap,
+  density: Float32Array,
+  mapId: string,
+): Uint8Array {
+  const { width, height } = map;
+  const w = width * CELL;
+  const on = cellPixels(width, height, map.grass);
+  const salt = stringSalt(`${mapId}:meadow-tone`);
+  const out = zones.slice();
+  for (let ty = 0; ty < height; ty++)
+    for (let tx = 0; tx < width; tx++) {
+      // Only tiles near a patch can take the tone.
+      let near = false;
+      for (let dy = -1; dy <= 1 && !near; dy++)
+        for (let dx = -1; dx <= 1 && !near; dx++) {
+          const x = tx + dx;
+          const y = ty + dy;
+          if (x >= 0 && y >= 0 && x < width && y < height)
+            near = density[y * width + x]! > 0;
+        }
+      if (!near) continue;
+      for (let py = ty * CELL; py < (ty + 1) * CELL; py++)
+        for (let px = tx * CELL; px < (tx + 1) * CELL; px++) {
+          const i = py * w + px;
+          if (!on[i]) continue;
+          const d = pixelDensity(density, width, height, px, py);
+          if (d <= 0) continue;
+          const n =
+            0.6 * tileNoise(px / CELL, py / CELL, 0.5, salt) +
+            0.25 * tileNoise(px / CELL, py / CELL, 0.2, salt + 5) +
+            0.15 * (variantHash(px, py, salt + 11) / 0xffffffff);
+          if (d * MEADOW.toneGain > n) out[i] = ZONE_MEADOW;
+        }
+    }
+  return out;
+}
+
+/**
+ * The meadow's taller grass tufts (step 12.1): one per `tuftSpacing` square kept with
+ * `tuftChance` times the density under it (at most 1), so more towards a patch's middle;
+ * the stamp by the weights of `MEADOW_TUFTS`, mirrored by the hash, at least `tuftDepth`
+ * pixels inside the grass (salt map id + ':meadow-tuft'). No tuft outside a patch.
+ * Sorted top to bottom. `sizes` are the stamps' of `MEADOW_TUFTS`.
+ */
+export function meadowTufts(
+  map: MeadowMap,
+  mapId: string,
+  sizes: readonly { width: number; height: number }[],
+  density: Float32Array,
+): PlacedDecor[] {
+  const { width, height } = map;
+  if (!sizes.length) return [];
+  const w = width * CELL;
+  const h = height * CELL;
+  const deep = deepPixels(
+    cellPixels(width, height, map.grass),
+    w,
+    h,
+    MEADOW.tuftDepth,
+  );
+  const weights = Object.values(meadowStamps.tufts);
+  const sum = weights.reduce((a, b) => a + b, 0);
+  let acc = 0;
+  const cum = weights.map((wt) => (acc += wt) / sum);
+  const salt = stringSalt(`${mapId}:meadow-tuft`);
+  const sp = MEADOW.tuftSpacing;
+  const out: PlacedDecor[] = [];
+  for (let gy = 0; gy < Math.ceil(h / sp); gy++)
+    for (let gx = 0; gx < Math.ceil(w / sp); gx++) {
+      const hv = variantHash(gx, gy, salt);
+      const r = ((hv >>> 8) & 0xff) / 256;
+      let stamp = cum.findIndex((c) => c > r);
+      if (stamp < 0) stamp = cum.length - 1;
+      const size = sizes[stamp]!;
+      const x0 = gx * sp + Math.floor((((hv >>> 16) & 0xff) * sp) / 256);
+      const y0 = gy * sp + Math.floor((((hv >>> 24) & 0x7f) * sp) / 128);
+      if (x0 + size.width > w || y0 + size.height > h) continue;
+      const d = densityAt(
+        density,
+        width,
+        { stamp, x: x0, y: y0, flip: false },
+        size,
+      );
+      if (d <= 0) continue;
+      if ((hv & 0xff) / 255 >= Math.min(1, MEADOW.tuftChance * d)) continue;
+      let ok = true;
+      for (let y = y0; y < y0 + size.height && ok; y++)
+        for (let x = x0; x < x0 + size.width && ok; x++)
+          ok = deep[y * w + x] === 1;
+      if (!ok) continue;
+      out.push({ stamp, x: x0, y: y0, flip: hv >>> 31 === 1 });
+    }
+  return out.sort((a, b) => a.y - b.y || a.x - b.x);
 }

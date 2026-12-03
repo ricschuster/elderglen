@@ -1,0 +1,103 @@
+/**
+ * Which place name tags show, and where (note 119 step 12.5; owner, 2026-12-02: drop
+ * object tags, keep exits). Plain rules, so the scene stays thin and a test can check
+ * them.
+ *
+ * Where the new glimpse art draws (a farm map in spring, glimpse art on), the art names
+ * the objects drawn in it, so their tags (the bin, the mailbox, the cottage door, the
+ * greenhouse, the cave mouth) are hidden; placeholder objects keep theirs. Exit tags (an exit at the map's edge, the
+ * festival's way in and out) stay, fading in only while the player is near, an edge
+ * exit's tag on its path in the middle of the exit, clear of art. Elsewhere (other
+ * maps, other seasons, "Glimpse art off") every tag shows as before.
+ */
+
+/** A tag shows while the player's feet are this many tiles or fewer from the object. */
+export const TAG_NEAR = 3;
+/** How long a full fade in or out takes, in milliseconds. */
+export const TAG_FADE_MS = 200;
+
+/** A rectangle in tiles: a service is its one tile, an exit its trigger area. */
+export interface TileRect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/**
+ * How far a point (in tiles, fractional) is from a rectangle of tiles: the larger
+ * of the gaps across and down (0 inside), so the near zone is a square ring.
+ */
+export function tileGap(p: { x: number; y: number }, r: TileRect): number {
+  const dx = Math.max(r.x - p.x, 0, p.x - (r.x + r.w));
+  const dy = Math.max(r.y - p.y, 0, p.y - (r.y + r.h));
+  return Math.max(dx, dy);
+}
+
+/** Whether an exit's area touches the map's border (a path off the map). */
+export function isEdgeExit(r: TileRect, mapW: number, mapH: number): boolean {
+  return r.x <= 0 || r.y <= 0 || r.x + r.w >= mapW || r.y + r.h >= mapH;
+}
+
+/** Services that are a way somewhere rather than an object: exit tags, not object tags. */
+const WAY_SERVICES = new Set(["festival", "festival-leave"]);
+
+export const isWayService = (kind: string): boolean => WAY_SERVICES.has(kind);
+
+/**
+ * The objects drawn with the new glimpse art, whose tags hide under it: doors by exit
+ * id, counters by service kind. A later step that draws new art for an object adds it
+ * here in one line. Not listed, so still placeholders with their tags: the shrine
+ * (note 83), the furnace, the coop and barn blocks (note 23), the cart, guest cabins.
+ */
+const GLIMPSE_ART = new Set([
+  "exit:house", // the cottage (step 7)
+  "exit:greenhouse", // the greenhouse ruin and repair (step 11.1)
+  "exit:cave", // the cave mouth in the cliff (step 11.2)
+  "service:bin", // the shipping bin (step 11.4)
+  "service:mailbox", // the post box (step 11.8a)
+]);
+
+/** Whether a door (`exit`, by id) or counter (`service`, by kind) has glimpse art. */
+export const hasGlimpseArt = (what: "exit" | "service", key: string): boolean =>
+  GLIMPSE_ART.has(`${what}:${key}`);
+
+/** How a tag shows: always on, faded in near the player, or hidden. */
+export type TagMode = "always" | "near" | "hidden";
+
+/**
+ * The rule: under the glimpse art an exit tag shows when near and the tag of an object
+ * drawn in the new art hides; a placeholder object keeps its tag, as everywhere else.
+ */
+export const tagMode = (
+  glimpse: boolean,
+  exitTag: boolean,
+  drawn: boolean,
+): TagMode =>
+  !glimpse ? "always" : exitTag ? "near" : drawn ? "hidden" : "always";
+
+/**
+ * Where an edge exit's tag goes, as its bottom centre in tiles: the middle of the
+ * exit's area, so on the path at the map's edge, with the tag's height (in tiles)
+ * centred on it.
+ */
+export function edgeTagAnchor(
+  r: TileRect,
+  tagH: number,
+): { x: number; y: number } {
+  return { x: r.x + r.w / 2, y: r.y + r.h / 2 + tagH / 2 };
+}
+
+/** Whether a tag should be showing, its mode and the feet's gap (tiles) to its object. */
+export const tagWanted = (mode: TagMode, gap: number): boolean =>
+  mode === "always" || (mode === "near" && gap <= TAG_NEAR);
+
+/** One frame of a fade: alpha moves toward 1 (wanted) or 0 by `dtMs` of the fade. */
+export function fadeAlpha(
+  alpha: number,
+  wanted: boolean,
+  dtMs: number,
+): number {
+  const step = Math.max(0, dtMs) / TAG_FADE_MS;
+  return wanted ? Math.min(1, alpha + step) : Math.max(0, alpha - step);
+}

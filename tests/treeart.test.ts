@@ -5,9 +5,19 @@ import {
   canopyTiles,
   FADE_TONE,
   fadedTone,
+  felledStumpKey,
   grownTreeKey,
   treeArtOf,
+  treePartKeys,
+  youngLookOf,
+  youngTreeKey,
 } from "../src/core/treeart";
+import youngSheet from "../art/trees/young-spring.json";
+import treesSheet from "../art/trees/trees-spring.json";
+import partsSheet from "../art/trees/trees-parts-spring.json";
+import objectsSheet from "../art/objects/objects-spring.json";
+import { MATURE_STAGE, SEED_STAGE, YOUNG_STAGE } from "../src/core/trees";
+import type { TreeKind } from "../src/core/map";
 
 describe("tree art by kind (note 119 step 3)", () => {
   it("maps each kind to its drawn tree", () => {
@@ -20,6 +30,62 @@ describe("tree art by kind (note 119 step 3)", () => {
     expect(treeArtOf(undefined)).toBe("oak");
     expect(grownTreeKey(undefined, "spring")).toBe("tree-oak-grown-spring");
     expect(grownTreeKey("maple", "summer")).toBe("tree-birch-grown-summer");
+  });
+});
+
+describe("young trees and stumps by kind (note 119 step 12.9)", () => {
+  const kinds: (TreeKind | undefined)[] = [
+    "oak",
+    "maple",
+    "pine",
+    "mahogany",
+    undefined,
+  ];
+  it("maps the rules' stages 1 to 4 onto seed, sprout, sapling and bush", () => {
+    expect(youngLookOf(SEED_STAGE)).toBe("seed");
+    expect(youngLookOf(2)).toBe("sprout");
+    expect(youngLookOf(3)).toBe("sapling");
+    expect(youngLookOf(YOUNG_STAGE)).toBe("bush");
+    expect(youngLookOf(MATURE_STAGE)).toBeUndefined();
+    expect(youngLookOf(0)).toBeUndefined();
+  });
+  it("names a young tree by its drawn tree, and none when grown", () => {
+    expect(youngTreeKey("maple", 2, "spring")).toBe("tree-birch-sprout-spring");
+    expect(youngTreeKey(undefined, 1, "spring")).toBe("tree-oak-seed-spring");
+    expect(youngTreeKey("pine", MATURE_STAGE, "spring")).toBeUndefined();
+  });
+  it("gives the oak the first drawn stump and the others their own", () => {
+    expect(felledStumpKey("oak", "spring")).toBe("stump-felled-spring");
+    expect(felledStumpKey(undefined, "spring")).toBe("stump-felled-spring");
+    expect(felledStumpKey("mahogany", "spring")).toBe(
+      "stump-felled-yew-spring",
+    );
+  });
+  it("finds every spring key in the sheets", () => {
+    for (const kind of kinds) {
+      for (let stage = SEED_STAGE; stage < MATURE_STAGE; stage++)
+        expect(youngSheet.names).toContain(youngTreeKey(kind, stage, "spring"));
+      expect(objectsSheet.names).toContain(felledStumpKey(kind, "spring"));
+    }
+  });
+});
+
+describe("trees as two pictures (note 119 step 12.19)", () => {
+  it("names a trunk and a crown for a grown key", () => {
+    expect(treePartKeys("tree-oak-grown-spring")).toEqual({
+      trunk: "tree-oak-grown-spring-trunk",
+      crown: "tree-oak-grown-spring-crown",
+    });
+  });
+  it("gives every grown tree both parts, in its cell and on its anchor", () => {
+    expect(partsSheet.cell).toEqual(treesSheet.cell);
+    for (const key of treesSheet.names) {
+      const { trunk, crown } = treePartKeys(key);
+      const anchors = partsSheet.anchors as Record<string, number[]>;
+      const own = (treesSheet.anchors as Record<string, number[]>)[key];
+      expect(anchors[trunk]).toEqual(own);
+      expect(anchors[crown]).toEqual(own);
+    }
   });
 });
 

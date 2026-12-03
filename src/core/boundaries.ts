@@ -1,28 +1,21 @@
 import type { CellRand } from "./edgewoods";
 
 /**
- * The farm's walls, fence and hedgerows (note 119 step 11.3): which picture stands
- * where. Look only and pure: no Phaser here, no rule reads it, and nothing here blocks.
+ * The farm's fence and hedgerows (note 119 step 11.3): which picture stands where. Look
+ * only and pure: no Phaser here, no rule reads it, and nothing here blocks.
  *
- * - **The yard wall:** a drystone wall round the house yard, from the house's footprint:
- *   `YARD_WEST` columns west of it, `YARD_EAST` east of it, its south side on the row under
- *   the door, the north side the cliff. The south side has a gate `GATE_HALF` columns
- *   either side of the door's path; each side ends in an end piece there and at the
- *   corners, where the side runs (seen from above) come down behind them.
- * - **The north fence:** posts and rails on the band's foot row (the cliff), across the
- *   yard, the rails running on to the two side walls: tiles that already block.
+ * - **The north fence:** posts and rails on the band's foot row (the cliff) behind the
+ *   house, from `FENCE_WEST` columns west of the house's footprint to `FENCE_EAST` east of
+ *   it, ending in a post at each end: tiles that already block.
  * - **The hedgerows:** on the woods' inner row on each side of a gap in the bottom edge
  *   (an exit), up to `HEDGE_RUN` cells, only where the cell is wood and the cell north of
  *   it is not: tiles that already block.
+ *
+ * Step 11.3's drystone wall round the house yard was removed at step 11.8a (owner,
+ * 2026-12-02: the farm is not blocked by things); its pictures stay in the sheet.
  */
 
 export type BoundaryArt =
-  | "wall-a"
-  | "wall-b"
-  | "wall-end-l"
-  | "wall-end-r"
-  | "wall-side-a"
-  | "wall-side-b"
   | "post-a"
   | "post-b"
   | "rail"
@@ -32,12 +25,6 @@ export type BoundaryArt =
   | "hedge-end-r";
 
 export const BOUNDARY_ART: readonly BoundaryArt[] = [
-  "wall-a",
-  "wall-b",
-  "wall-end-l",
-  "wall-end-r",
-  "wall-side-a",
-  "wall-side-b",
   "post-a",
   "post-b",
   "rail",
@@ -52,16 +39,14 @@ export function boundaryKey(art: BoundaryArt, season: string): string {
   return `boundary-${season}-${art}`;
 }
 
-/** Columns between the house's footprint and the yard's side walls. */
-export const YARD_WEST = 2;
-export const YARD_EAST = 3;
-/** Columns either side of the door's column the gate leaves open. */
-export const GATE_HALF = 1;
+/** Columns between the house's footprint and the fence's end posts. */
+export const FENCE_WEST = 1;
+export const FENCE_EAST = 2;
 /** The most cells a hedgerow runs from an exit's side. */
 export const HEDGE_RUN = 4;
 
 /** Salts for the separate draws. */
-const SALT = { wall: 81, side: 82, post: 83, hedge: 84 } as const;
+const SALT = { post: 83, hedge: 84 } as const;
 
 export interface PlacedBoundary {
   art: BoundaryArt;
@@ -73,16 +58,15 @@ export interface PlacedBoundary {
   sorted: boolean;
 }
 
-export interface YardRect {
+/** The fence's end posts' columns and its row. */
+export interface FenceSpan {
   west: number;
   east: number;
-  north: number;
-  south: number;
-  gate: readonly [number, number];
+  row: number;
 }
 
 export interface Boundaries {
-  yard: YardRect | undefined;
+  fence: FenceSpan | undefined;
   pieces: PlacedBoundary[];
 }
 
@@ -105,31 +89,12 @@ export function farmBoundaries(
   rand: CellRand,
 ): Boundaries {
   const pieces: PlacedBoundary[] = [];
-  const yard = house ? yardOf(width, height, house, isBand) : undefined;
-  if (yard) {
-    const { west, east, north, south, gate } = yard;
-    // The side runs, behind the south row's ends.
-    for (const x of [west, east])
-      for (let y = north; y < south; y++)
-        pieces.push({
-          art: rand(x, y, SALT.side) < 0.5 ? "wall-side-a" : "wall-side-b",
-          cx: x + 0.5,
-          row: y,
-          sorted: true,
-        });
-    for (let x = west; x <= east; x++) {
-      if (x >= gate[0] && x <= gate[1]) continue;
-      let art: BoundaryArt;
-      if (x === west || x === gate[1] + 1) art = "wall-end-l";
-      else if (x === east || x === gate[0] - 1) art = "wall-end-r";
-      else art = rand(x, south, SALT.wall) < 2 / 3 ? "wall-a" : "wall-b";
-      pieces.push({ art, cx: x + 0.5, row: south, sorted: true });
-    }
-    // The fence on the band's foot row, between the side walls.
-    const row = north - 1;
+  const fence = house ? fenceOf(width, height, house, isBand) : undefined;
+  if (fence) {
+    const { west, east, row } = fence;
     const posts: number[] = [];
-    for (let x = west + 1; x < east; x++) if (isBand(x, row)) posts.push(x);
-    // Rails from post to post, and from the end posts on to the side walls' tops.
+    for (let x = west; x <= east; x++) if (isBand(x, row)) posts.push(x);
+    // Rails from post to post.
     for (let x = west; x < east; x++)
       if (isBand(x, row) && isBand(x + 1, row))
         pieces.push({ art: "rail", cx: x + 1, row, sorted: false });
@@ -142,15 +107,16 @@ export function farmBoundaries(
       });
   }
   pieces.push(...hedgerows(width, height, isWood, rand));
-  return { yard, pieces };
+  return { fence, pieces };
 }
 
-function yardOf(
+/** The fence behind the house: on the band's foot row over the house's columns. */
+function fenceOf(
   width: number,
   height: number,
   house: HouseCells,
   isBand: (x: number, y: number) => boolean,
-): YardRect | undefined {
+): FenceSpan | undefined {
   let minX = Infinity;
   let maxX = -Infinity;
   for (const cell of house.cells) {
@@ -159,23 +125,18 @@ function yardOf(
     maxX = Math.max(maxX, x);
   }
   if (!Number.isFinite(minX)) return undefined;
-  const west = minX - YARD_WEST;
-  const east = maxX + YARD_EAST;
-  const south = house.door.y + 1;
-  if (west < 0 || east >= width || south >= height) return undefined;
-  // The yard runs north to the band's foot (the cliff); no band, no yard.
+  const west = minX - FENCE_WEST;
+  const east = maxX + FENCE_EAST;
+  if (west < 0 || east >= width) return undefined;
+  // The band's foot: the lowest band row over the span; no band, no fence.
   let north = 0;
   for (let x = west; x <= east; x++) {
     let d = 0;
     while (d < height && isBand(x, d)) d++;
     north = Math.max(north, d);
   }
-  if (north === 0 || north >= south) return undefined;
-  const gate: [number, number] = [
-    house.door.x - GATE_HALF,
-    house.door.x + GATE_HALF,
-  ];
-  return { west, east, north, south, gate };
+  if (north === 0 || north > house.door.y) return undefined;
+  return { west, east, row: north - 1 };
 }
 
 /** Hedgerows on the woods' inner row each side of every gap in the bottom edge. */

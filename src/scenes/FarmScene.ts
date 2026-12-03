@@ -118,10 +118,15 @@ import {
   cottageOpenTiles,
 } from "../core/cottage";
 import { CanopyFade, FadeLayer } from "./canopy";
+import { TOUCH_KEY_DATA, TouchMotion } from "./touch";
+import { Ambient, ambientSourcesOf } from "./ambient";
+import { tileKey } from "../core/tilekey";
+import { SOUTH_VIEW_ROWS } from "../core/edgewoods";
 import {
   FADE_ALONE_DATA,
   WOOD_CANOPY_DATA,
   WOOD_SHADOW_DATA,
+  woodMarginOf,
 } from "./art-terrain";
 import {
   WalkState,
@@ -172,10 +177,25 @@ import {
 } from "../core/roomrewards";
 import {
   exitLabel,
+  type LabelTag,
+  mergeGroups,
   mergeTags,
   serviceLabel,
   stackOffsets,
+  TAG_H,
 } from "../core/labels";
+import {
+  edgeTagAnchor,
+  fadeAlpha,
+  hasGlimpseArt,
+  isEdgeExit,
+  isWayService,
+  tagMode,
+  type TagMode,
+  tagWanted,
+  tileGap,
+  type TileRect,
+} from "../core/nametags";
 import { festivalPropBlocks } from "../core/festivalprops";
 import {
   facingFrom,
@@ -255,12 +275,15 @@ import { Hud } from "./hud";
 import { PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
 import { UI_SIZE_KEY, WORLD_ZOOM_KEY } from "./panel";
 import {
+  barInsetH,
   cameraBounds,
   cornerScroll,
   hudScale,
   hudSlot,
   SLOT_SMALL,
   hudContentW,
+  marginPad,
+  padRect,
   pinchPercent,
   stepPercent,
   worldZoom,
@@ -308,6 +331,7 @@ import {
   drawShrine,
   drawCabins,
   drawMailbox,
+  glimpseArtOn,
   drawRequestMark,
   drawGreenhouse,
   drawCoop,
@@ -428,19 +452,35 @@ export class FarmScene extends Phaser.Scene {
   private glowLights: Glow[] = [];
   private labelView = "";
   private hatTint = { id: "", color: 0 };
-  labelTags: { o: Phaser.GameObjects.Text; x: number; y: number }[] = [];
+  labelTags: {
+    o: Phaser.GameObjects.Text;
+    x: number;
+    y: number;
+    /** The object's tiles, for the near rule. */
+    rect: TileRect;
+    /** Always on, faded in near the player, or hidden (`core/nametags.ts`). */
+    mode: TagMode;
+  }[] = [];
   /** The pictures of things on the map, redrawn by `drawGround`. */
   sprites: Phaser.GameObjects.Image[] = [];
   /** The big tree sprites among `sprites` that fade with the player behind them (note 119). */
   /** The faded trees of both lists below, drawn as one see-through picture (note 119 step 10). */
-  private fadeLayer = new FadeLayer(() => {
-    const rt = this.add.renderTexture(0, 0, 1, 1);
-    this.uiCamera.ignore(rt);
-    return rt;
-  });
+  private fadeLayer = new FadeLayer(
+    () => {
+      const rt = this.add.renderTexture(0, 0, 1, 1);
+      this.uiCamera.ignore(rt);
+      return rt;
+    },
+    // A faded tree's bending crown (note 119 step 12.19).
+    (image) => this.touch.partsOf(image),
+  );
   canopies = new CanopyFade(this.fadeLayer);
   /** The edge wood trees the map art drew, which fade the same way; kept until the map is redrawn (note 119 step 4). */
   woodCanopies = new CanopyFade(this.fadeLayer);
+  /** Weeds, grass and bushes rustle and trees shake when touched (note 119 step 11.7a, look only). */
+  touch = new TouchMotion((image) => this.uiCamera.ignore(image));
+  /** Water glints, bobbing pads, butterflies and birds (note 119 step 11.7b, look only). */
+  ambient = new Ambient((image) => this.uiCamera.ignore(image));
   ground!: Phaser.GameObjects.Graphics;
   /** The light layer: glow rings of placed lights and the worn ring (note 89). */
   private glow!: Phaser.GameObjects.Graphics;
@@ -697,16 +737,25 @@ export class FarmScene extends Phaser.Scene {
     this.sprites = [];
     this.canopies.clear();
     this.woodCanopies.clear();
+    this.touch.prune();
     for (const drawn of painted)
       for (const o of drawn.objects) {
         const anchorY = o.data?.get(WOOD_CANOPY_DATA) as number | undefined;
-        if (anchorY !== undefined && o instanceof Phaser.GameObjects.Image)
+        if (anchorY !== undefined && o instanceof Phaser.GameObjects.Image) {
+          const alone = o.data?.get(FADE_ALONE_DATA) === true;
           this.woodCanopies.add(o, anchorY, ts, {
-            alone: o.data?.get(FADE_ALONE_DATA) === true,
+            alone,
             shadow: o.data?.get(WOOD_SHADOW_DATA) as
               Phaser.GameObjects.Image | undefined,
           });
+          // An edge wood tree shakes when the player walks under it (not the cottage).
+          if (!alone) this.touch.register(`wood:${o.x},${o.y}`, o, "tree");
+        }
       }
+    // The ambient movement and the wind (step 11.7b): only where the ground painter left
+    // its sources (a farm map in spring with the glimpse art on).
+    this.ambient.load(this, ambientSourcesOf(this));
+    this.touch.setWind(this.ambient.windField());
     this.wash = this.add.graphics().setDepth(DEPTH.decal + 1);
     world.push(this.ground, this.wash);
     // A floor made in dangerous mode takes a red tint over the ground (placeholder).
@@ -1134,6 +1183,7 @@ export class FarmScene extends Phaser.Scene {
 
   update(_time: number, delta: number): void {
     this.clampLabels();
+    this.fadeLabels(delta);
     drawTracker(this);
     // Cap the step so a stalled frame cannot throw the player across the map.
     const dt = Math.min(delta, 50) / 1000;
@@ -1243,6 +1293,7 @@ export class FarmScene extends Phaser.Scene {
     this.hat.setDepth(depth);
     this.canopies.update(this.pos.x, this.pos.y, ts);
     this.woodCanopies.update(this.pos.x, this.pos.y, ts);
+    this.touchUpdate(v);
     this.drawHat();
     this.syncNet();
     // Until intents exist a guest can only walk and look (note 53).
@@ -1664,6 +1715,39 @@ export class FarmScene extends Phaser.Scene {
     this.use();
   }
 
+  /**
+   * The touch motion this frame (note 119 step 11.7a): the weed or tall grass under the
+   * feet, the bush walked into (the faced tile while moving towards it) and the trees
+   * stood under start their wobble on entry; then the live wobbles move, with the wind's
+   * sway added (step 11.7b), and the ambient water, butterflies and birds.
+   */
+  private touchUpdate(v: Vec): void {
+    const ts = this.map.tileSize;
+    const here = tileOf(this.pos, PLAYER, ts);
+    const at = tileKey(here.x, here.y);
+    const keys = [`w:${at}`, `g:${at}`];
+    if (v.x !== 0 || v.y !== 0) {
+      const ahead = facingTile(this.pos, PLAYER, this.facing, ts);
+      const k = tileKey(ahead.x, ahead.y);
+      for (const key of [`t:${k}`, `b:${k}`])
+        if (this.touch.kindOf(key) === "bush") keys.push(key);
+    }
+    for (const image of this.fadeLayer.covering()) {
+      const key = image.getData(TOUCH_KEY_DATA) as string | undefined;
+      if (key) keys.push(key);
+    }
+    const dir = v.x < 0 || (v.x === 0 && this.facing === "left") ? -1 : 1;
+    const now = this.time.now;
+    this.touch.touch(keys, now, dir);
+    this.fadeLayer.refresh(this.touch.update(now, this.cameras.main.worldView));
+    this.ambient.update(
+      now,
+      this.state.day.clock.minutes,
+      this.pos.x,
+      this.pos.y,
+    );
+  }
+
   /** The door on the faced tile, or the one under the player. */
   private exitAtAim(): Exit | undefined {
     const front = this.aimTile();
@@ -1906,15 +1990,28 @@ export class FarmScene extends Phaser.Scene {
     const inset = Math.round(this.hud.insetLeft(scale));
     const viewW = width - inset;
     const zoom = worldZoom(zoomPercent, viewW, height);
-    // The camera stops at the built rooms; unbuilt space stays black.
+    // The camera stops at the built rooms; unbuilt space stays black. Where woods are
+    // drawn past the map edge (the farm in spring, note 119 step 11.8b) it may show
+    // them, and lift the south row clear of the desktop toolbar.
     const built = this.map.bounds;
+    let world = {
+      x: built.x * ts,
+      y: built.y * ts,
+      w: built.w * ts,
+      h: built.h * ts,
+    };
+    const margin = woodMarginOf(this);
+    if (margin) {
+      const bar = touchProfile ? 0 : (barInsetH(slot) * scale) / zoom;
+      world = padRect(world, marginPad(margin, ts, bar, SOUTH_VIEW_ROWS));
+    }
     const b = cameraBounds(
-      built.w * ts,
-      built.h * ts,
+      world.w,
+      world.h,
       viewW / zoom,
       height / zoom,
-      built.x * ts,
-      built.y * ts,
+      world.x,
+      world.y,
     );
     this.cameras.main
       .setPosition(inset, 0)
@@ -2541,11 +2638,21 @@ export class FarmScene extends Phaser.Scene {
           audio.sfx("bomb.fuse");
         }
         return this.report(intent.result);
-      case "tool":
+      case "tool": {
         if (intent.cue) audio.sfx(intent.cue);
+        const aim = this.aimTile();
         this.report(intent.result, true);
+        // A chop hit shakes the tree (note 119 step 11.7a); a felled one is no longer drawn.
+        const held = heldAt(this.state, this.selected);
+        if (held.kind === "tool" && held.tool === "axe") {
+          const k = tileKey(aim.x, aim.y);
+          const dir = this.facing === "left" ? -1 : 1;
+          this.touch.poke(`t:${k}`, this.time.now, dir);
+          this.touch.poke(`b:${k}`, this.time.now, dir);
+        }
         // Chopping the massive log raises a world flag: open its exit, drop its art.
         this.refreshHolds();
+      }
     }
   }
 
@@ -3199,10 +3306,19 @@ export class FarmScene extends Phaser.Scene {
   /**
    * Placeholder name tags over the doors and counters, so the owner can tell
    * what is what until the art pass (#58). Names come from `core/labels.ts`.
+   * Under the glimpse art (note 119 step 12.5, `core/nametags.ts`) the tags of
+   * objects drawn in it are hidden and the exit tags fade in near the player, an edge exit's
+   * tag on its path; hidden tags stay in the scene at alpha 0, so probes that
+   * read the scene's texts still find them. Elsewhere every tag shows as before.
    */
   private drawLabels(): Phaser.GameObjects.Text[] {
     const ts = this.map.tileSize;
-    const tags: { x: number; y: number; text: string }[] = [];
+    const glimpse = glimpseArtOn(this);
+    const tags: (LabelTag & {
+      rect: TileRect;
+      exit: boolean;
+      drawn: boolean;
+    })[] = [];
     for (const e of this.map.exits) {
       // The coop and barn doors have nothing behind them until built.
       if (
@@ -3211,24 +3327,56 @@ export class FarmScene extends Phaser.Scene {
       )
         continue;
       const text = this.cabinLabel(e.id) ?? exitLabel(e.id);
-      if (text) tags.push({ x: e.x + e.w / 2, y: e.y, text });
+      if (!text) continue;
+      const rect = { x: e.x, y: e.y, w: e.w, h: e.h };
+      const exit = isEdgeExit(rect, this.map.width, this.map.height);
+      const at =
+        glimpse && exit
+          ? edgeTagAnchor(rect, TAG_H / ts)
+          : { x: e.x + e.w / 2, y: e.y };
+      tags.push({
+        x: at.x * ts,
+        y: at.y * ts,
+        text,
+        rect,
+        exit,
+        drawn: hasGlimpseArt("exit", e.id),
+      });
     }
     for (const s of this.map.services) {
       // The furnace is only there once the smith has given it.
       if (s.kind === "furnace" && !this.state.furnace.gifted) continue;
       const text = this.cabinLabel(s.id) ?? serviceLabel(s.kind, s.id);
-      if (text) tags.push({ x: s.x + 0.5, y: s.y, text });
+      if (!text) continue;
+      const rect = { x: s.x, y: s.y, w: 1, h: 1 };
+      tags.push({
+        x: (s.x + 0.5) * ts,
+        y: s.y * ts,
+        text,
+        rect,
+        exit: isWayService(s.kind),
+        drawn: hasGlimpseArt("service", s.kind),
+      });
     }
     this.labelTags = [];
     this.labelView = "";
     // One tag per object (a two tile stall or desk has two service tiles), and
     // tags that would overlap are stacked upward so each stays readable.
-    const merged = mergeTags(
-      tags.map((t) => ({ x: t.x * ts, y: t.y * ts - 2, text: t.text })),
-      ts * 2,
-    );
+    const placed = tags.map((t) => ({ ...t, y: t.y - 2 }));
+    const groups = mergeGroups(placed, ts * 2);
+    const merged = mergeTags(placed, ts * 2);
     const offsets = stackOffsets(merged);
     return merged.map((t, i) => {
+      const group = groups[i]!.map((k) => tags[k]!);
+      const x0 = Math.min(...group.map((g) => g.rect.x));
+      const y0 = Math.min(...group.map((g) => g.rect.y));
+      const x1 = Math.max(...group.map((g) => g.rect.x + g.rect.w));
+      const y1 = Math.max(...group.map((g) => g.rect.y + g.rect.h));
+      const mode = tagMode(
+        glimpse,
+        group.some((g) => g.exit),
+        group.every((g) => g.drawn),
+      );
       const label = this.add
         .text(t.x, t.y + offsets[i]!, t.text, {
           fontSize: "8px",
@@ -3237,10 +3385,30 @@ export class FarmScene extends Phaser.Scene {
           padding: { x: 2, y: 1 },
         })
         .setOrigin(0.5, 1)
-        .setDepth(900);
-      this.labelTags.push({ o: label, x: t.x, y: label.y });
+        .setDepth(900)
+        .setAlpha(mode === "always" ? 1 : 0);
+      this.labelTags.push({
+        o: label,
+        x: t.x,
+        y: label.y,
+        rect: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 },
+        mode,
+      });
       return label;
     });
+  }
+
+  /** Fade the exit tags under the glimpse art in near the player and out again. */
+  private fadeLabels(deltaMs: number): void {
+    if (this.labelTags.length === 0) return;
+    const ts = this.map.tileSize;
+    const feet = { x: this.pos.x / ts, y: this.pos.y / ts };
+    for (const t of this.labelTags) {
+      if (t.mode === "always") continue;
+      const want = tagWanted(t.mode, tileGap(feet, t.rect));
+      const a = fadeAlpha(t.o.alpha, want, deltaMs);
+      if (a !== t.o.alpha) t.o.setAlpha(a);
+    }
   }
 
   /**

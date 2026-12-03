@@ -39,12 +39,19 @@ import {
 import { tapReady } from "../core/tapper";
 import { logCleared } from "../core/logs";
 import { dateOf } from "../core/calendar";
-import { MATURE_STAGE, type Tree } from "../core/trees";
-import { grownTreeKey } from "../core/treeart";
+import {
+  MATURE_STAGE,
+  SEED_STAGE,
+  type Tree,
+  YOUNG_STAGE,
+} from "../core/trees";
+import { felledStumpKey, grownTreeKey, youngTreeKey } from "../core/treeart";
 import {
   clutterOffset,
   logLookKey,
   stoneLookKey,
+  twigLookKey,
+  mailboxLookKey,
   stumpLookKey,
   weedLookKey,
 } from "../core/clutterlook";
@@ -112,6 +119,7 @@ import {
 import { LEVER_KIND } from "../core/danger";
 import { afterLastSeat } from "../core/yeartwo";
 import type { FarmScene } from "./FarmScene";
+import type { TouchMotion } from "./touch";
 
 // Drawing methods of the farm scene, moved out of FarmScene.ts (note 106, step 5).
 // Each takes the scene as its first argument.
@@ -121,6 +129,7 @@ export function drawGround(farm: FarmScene): void {
   farm.ground.clear();
   for (const image of farm.sprites) image.destroy();
   farm.sprites = [];
+  farm.touch.prune();
   farm.canopies.clear();
   const ts = farm.map.tileSize;
   // A picture stands on its tile: a taller or wider one rises and spreads from the
@@ -147,7 +156,8 @@ export function drawGround(farm: FarmScene): void {
     }
     const boulder = boulders?.has(tileKey(r.x, r.y)) ?? false;
     const image = put(r.x, r.y, stoneLookKey(r.x, r.y, boulder, looks));
-    // A boulder fills its tile; a small stone sits a little off its tile's middle.
+    // A boulder (26 by 21 since step 11.8a) stands centred on its tile and spills a little
+    // onto its neighbours; a small stone sits a little off its tile's middle.
     if (!boulder) nudge(image, r.x, r.y);
   }
   if (farm.floor !== undefined) {
@@ -236,6 +246,13 @@ function clutterLooks(farm: FarmScene): string | undefined {
 }
 
 /**
+ * Whether the new glimpse art draws here (a farm map in spring with the sheets loaded,
+ * glimpse art on), the rule the clutter pictures use. Name tags follow it (step 12.5).
+ */
+export const glimpseArtOn = (farm: FarmScene): boolean =>
+  clutterLooks(farm) !== undefined;
+
+/**
  * The season whose stump and log pictures draw (note 119 step 10.7): on a farm map in
  * spring, when a sheet gave all three. Otherwise undefined and the placeholders draw.
  */
@@ -274,6 +291,30 @@ function bigTreeKey(farm: FarmScene, t: Tree): string | undefined {
   const key = grownTreeKey(t.kind, season);
   return farm.textures.exists(key) ? key : undefined;
 }
+
+/**
+ * The sheet key for a young tree of the glimpse art (note 119 step 12.9): a seed,
+ * seedling or young tree standing in spring whose key a sheet gave, on the same
+ * terms as the grown tree. Otherwise undefined, and the placeholder draws.
+ */
+function youngLookKey(farm: FarmScene, t: Tree): string | undefined {
+  if (t.stump || t.large) return undefined;
+  const season = dateOf(farm.state.day.clock.day).season;
+  if (season !== "spring") return undefined;
+  const key = youngTreeKey(t.kind, t.stage, season);
+  return key && farm.textures.exists(key) ? key : undefined;
+}
+
+/**
+ * The touch motion (note 119 step 11.7a), on a farm map with the glimpse art on (spring);
+ * undefined elsewhere, and nothing rustles.
+ */
+function touchOf(farm: FarmScene): TouchMotion | undefined {
+  return isFarmMap(farm.mapId) && glimpseShadows(farm) ? farm.touch : undefined;
+}
+
+/** The rules' stage drawn as a sapling (step 12.9); from it on a young tree has a foot shadow. */
+const SAPLING_STAGE = 3;
 
 /** Pixels from a tile's bottom edge up to a placeholder stump's base. */
 const STUMP_BASE_UP = 0;
@@ -355,8 +396,13 @@ export function drawSoil(
     if (t.fruit > 0) put(t.x, t.y, fruitOnTreeKey(t.id));
   }
   // Placeholder art: the fruit tree sprites, tinted green (note 97).
+  const touch = farm.map.indoors ? undefined : touchOf(farm);
   for (const b of here.teaBushes.each())
-    put(b.x, b.y, fruitTreeKey(teaStageOf(b.age) * 2)).setTint(0x7fd66a);
+    touch?.register(
+      `b:${tileKey(b.x, b.y)}`,
+      put(b.x, b.y, fruitTreeKey(teaStageOf(b.age) * 2)).setTint(0x7fd66a),
+      "bush",
+    );
   drawGardenPots(farm, put);
 }
 
@@ -403,23 +449,35 @@ export function drawWorld(
   for (const { x, y, id } of farm.state.forage.each()) put(x, y, forageKey(id));
   for (const s of farm.state.spots.each())
     put(s.x, s.y, SPOT_KEY).setDepth(DEPTH.decal);
+  const touch = touchOf(farm);
   if (farm.outdoorSoil && areaOf(farm.state) === undefined)
     for (const t of farm.state.grass.each())
-      put(t.x, t.y, GRASS_KEY).setDepth(DEPTH.decal);
+      touch?.register(
+        `g:${tileKey(t.x, t.y)}`,
+        put(t.x, t.y, GRASS_KEY).setDepth(DEPTH.decal),
+        "rustle",
+      );
   const looks = clutterLooks(farm);
   for (const w of farm.state.weeds.each()) {
-    if (!looks) {
-      put(w.x, w.y, WEED_KEY).setDepth(DEPTH.decal);
-      continue;
-    }
-    nudge(
-      put(w.x, w.y, weedLookKey(w.x, w.y, looks)).setDepth(DEPTH.decal),
+    const image = put(
       w.x,
       w.y,
-    );
+      looks ? weedLookKey(w.x, w.y, looks) : WEED_KEY,
+    ).setDepth(DEPTH.decal);
+    if (looks) nudge(image, w.x, w.y);
+    touch?.register(`w:${tileKey(w.x, w.y)}`, image, "rustle");
   }
-  for (const t of farm.state.twigs.each())
-    put(t.x, t.y, TWIG_KEY).setDepth(DEPTH.decal);
+  // Twigs draw one of four pictures by tile, nudged as stones and weeds (step 11.8a).
+  const twigs =
+    looks && farm.textures.exists(twigLookKey(0, 0, looks)) ? looks : undefined;
+  for (const t of farm.state.twigs.each()) {
+    const image = put(
+      t.x,
+      t.y,
+      twigs ? twigLookKey(t.x, t.y, twigs) : TWIG_KEY,
+    ).setDepth(DEPTH.decal);
+    if (twigs) nudge(image, t.x, t.y);
+  }
   for (const m of farm.state.machines.each()) {
     put(m.x, m.y, machineKey(m.id));
     if (jobDone(farm.state, m)) put(m.x, m.y, MACHINE_READY_KEY);
@@ -437,14 +495,19 @@ export function drawWorld(
   const wood = woodLooks(farm);
   for (const t of farm.state.trees.each()) {
     const big = bigTreeKey(farm, t);
+    const young = big ? undefined : youngLookKey(farm, t);
     if (big) {
       const image = put(t.x, t.y, big);
       const base = trunkBase(image, big);
+      touch?.register(`t:${tileKey(t.x, t.y)}`, image, "tree");
       farm.canopies.add(image, artAnchor(big)?.[1] ?? image.height - 1, ts, {
         shadow: shadow(base.x, base.y, "tree"),
       });
     } else if (wood && t.stump && t.regrow === undefined) {
-      const key = stumpLookKey(!!t.large, wood);
+      // A felled tree leaves its own kind's stump (step 12.9), the oak's if none is drawn.
+      const own = t.large ? undefined : felledStumpKey(t.kind, wood);
+      const key =
+        own && farm.textures.exists(own) ? own : stumpLookKey(!!t.large, wood);
       if (t.large) {
         // One picture over the 2 by 2 block, sorted by its bottom row.
         put(t.x, t.y + 1, key).x += ts / 2;
@@ -453,8 +516,32 @@ export function drawWorld(
         put(t.x, t.y, key);
         if (shadows) shadow((t.x + 0.5) * ts, (t.y + 1) * ts - 1, "stump");
       }
+    } else if (young) {
+      // A drawn young tree (step 12.9): a seed or sprout within its tile, a sapling and
+      // a bush rising toward the grown tree. From the sprout on it rustles like a bush;
+      // a bush, taller than the figures, fades over the player like a grown tree.
+      const image = put(t.x, t.y, young);
+      if (t.stage > SEED_STAGE)
+        touch?.register(`t:${tileKey(t.x, t.y)}`, image, "bush");
+      const foot =
+        shadows && t.stage >= SAPLING_STAGE
+          ? shadow((t.x + 0.5) * ts, (t.y + 1) * ts - 1, "stump")
+          : undefined;
+      if (t.stage === YOUNG_STAGE)
+        farm.canopies.add(image, image.height - 1, ts, { shadow: foot });
     } else {
-      put(t.x, t.y, treeKey(t.stage, t.stump, t.large, t.regrow !== undefined));
+      const image = put(
+        t.x,
+        t.y,
+        treeKey(t.stage, t.stump, t.large, t.regrow !== undefined),
+      );
+      // A young tree rustles like a bush; a grown placeholder shakes when chopped.
+      if (!t.stump && t.regrow === undefined && t.stage > SEED_STAGE)
+        touch?.register(
+          `t:${tileKey(t.x, t.y)}`,
+          image,
+          t.stage < MATURE_STAGE ? "bush" : "tree",
+        );
       if (shadows && (t.stump || t.large))
         shadow((t.x + 0.5) * ts, (t.y + 1) * ts - STUMP_BASE_UP, "stump");
     }
@@ -671,12 +758,27 @@ export function drawMailbox(farm: FarmScene): void {
   const ts = farm.map.tileSize;
   const x = spot.x * ts;
   const y = spot.y * ts;
+  // The farm's own mailbox is the host's, whoever is looking.
+  const flagUp = farm.state.players.get(LOCAL_PLAYER).mail.flagUp;
+  // The drawn timber post box (note 119 step 11.8a) where the clutter art draws; it
+  // stands on its tile like a prop, sorted with the figures. Look only: the service
+  // tile and its collision are as before.
+  const looks = clutterLooks(farm);
+  const key = looks && mailboxLookKey(flagUp, looks);
+  if (key && farm.textures.exists(key)) {
+    const image = farm.add
+      .image(x + ts / 2, y + ts, key)
+      .setOrigin(0.5, 1)
+      .setDepth(tileDepth(spot.y, ts));
+    farm.uiCamera.ignore(image);
+    farm.sprites.push(image);
+    return;
+  }
   const g = farm.wash;
   g.fillStyle(0x6f4a22, 1).fillRect(x + 7, y + 8, 2, ts - 8);
   g.fillStyle(0x3f6f9a, 1).fillRect(x + 3, y + 3, 10, 6);
   g.fillStyle(0x2a4a6a, 1).fillRect(x + 3, y + 3, 10, 1);
-  // The farm's own mailbox is the host's, whoever is looking.
-  if (farm.state.players.get(LOCAL_PLAYER).mail.flagUp)
+  if (flagUp)
     g.fillStyle(0xd8483a, 1)
       .fillRect(x + 12, y - 1, 2, 6)
       .fillRect(x + 12, y - 1, 4, 2);

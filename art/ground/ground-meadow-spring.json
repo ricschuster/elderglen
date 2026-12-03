@@ -1,0 +1,29 @@
+{
+  "cell": [7, 9],
+  "names": [
+    "ground-meadow-spring-tuft-a",
+    "ground-meadow-spring-tuft-b",
+    "ground-meadow-spring-tuft-c",
+    "ground-meadow-spring-tuft-d",
+    "ground-meadow-spring-flowers-poppy",
+    "ground-meadow-spring-flowers-clover",
+    "ground-meadow-spring-flowers-daisy",
+    "ground-meadow-spring-flowers-umbel",
+    "ground-meadow-spring-flowers-buttercup",
+    "ground-meadow-spring-flowers-speedwell",
+    "ground-meadow-spring-flowers-hawkweed"
+  ],
+  "sizes": {
+    "ground-meadow-spring-tuft-a": [5, 6],
+    "ground-meadow-spring-tuft-b": [7, 8],
+    "ground-meadow-spring-tuft-c": [4, 5],
+    "ground-meadow-spring-tuft-d": [6, 6],
+    "ground-meadow-spring-flowers-poppy": [7, 6],
+    "ground-meadow-spring-flowers-clover": [5, 5],
+    "ground-meadow-spring-flowers-daisy": [5, 6],
+    "ground-meadow-spring-flowers-umbel": [7, 9],
+    "ground-meadow-spring-flowers-buttercup": [5, 8],
+    "ground-meadow-spring-flowers-speedwell": [6, 4],
+    "ground-meadow-spring-flowers-hawkweed": [5, 5]
+  }
+}

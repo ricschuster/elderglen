@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  barInsetH,
   baseZoom,
   cameraBounds,
   clampPercent,
@@ -8,7 +9,9 @@ import {
   hudSlot,
   hudContentW,
   barWidth,
+  marginPad,
   menuZoom,
+  padRect,
   pinchPercent,
   stepPercent,
   worldZoom,
@@ -118,6 +121,42 @@ describe("camera bounds", () => {
     expect(b.x + b.w / 2).toBe(144 + 88);
     expect(b.y + b.h / 2).toBe(32 + 80);
     expect(b.w).toBe(480);
+  });
+});
+
+describe("camera past the farm edge (note 119 step 11.8b)", () => {
+  const farm = { x: 0, y: 0, w: 80 * 16, h: 65 * 16 };
+  const drawn = { left: 6, right: 6, top: 3, bottom: 12 };
+
+  it("grows a rect by a pad on each side", () => {
+    expect(
+      padRect(farm, { left: 96, right: 96, top: 48, bottom: 100 }),
+    ).toEqual({ x: -96, y: -48, w: 1280 + 192, h: 1040 + 148 });
+  });
+
+  it("measures the desktop toolbar from the window's foot", () => {
+    expect(barInsetH(64)).toBe(72);
+    expect(barInsetH(44)).toBe(52);
+  });
+
+  it("lets the camera show the drawn sides and top, and the south rows over the bar", () => {
+    // Zoom 2, big slots at UI 100%: 72 window px, 36 world px.
+    const pad = marginPad(drawn, 16, 72 / 2, 4);
+    expect(pad).toEqual({ left: 96, right: 96, top: 48, bottom: 64 + 36 });
+    const r = padRect(farm, pad);
+    const b = cameraBounds(r.w, r.h, 640, 400, r.x, r.y);
+    // At the bottom scroll the view's foot is the map's plus 4 rows plus the bar, so the
+    // south row (64) ends 4 rows and the bar's height above the window's foot.
+    expect(b.y + b.h).toBe(1040 + 64 + 36);
+    expect(b.x).toBe(-96);
+    expect(b.y).toBe(-48);
+  });
+
+  it("never lets the camera past the drawn woods under a tall bar", () => {
+    // UI 150% at zoom 0.75: 108 px over 0.75 is 144 world px; 4 rows plus that is 208,
+    // more than 12 drawn rows (192), so it stops at the drawn edge.
+    expect(marginPad(drawn, 16, 144, 4).bottom).toBe(192);
+    expect(marginPad(drawn, 16, -5, 4).bottom).toBe(64);
   });
 });
 

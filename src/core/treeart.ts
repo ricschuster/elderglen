@@ -32,6 +32,58 @@ export const grownArtKey = (art: TreeArt, season: Season): string =>
   `tree-${art}-grown-${season}`;
 
 /**
+ * The two pictures a grown tree's sheet key is also drawn as (note 119 step 12.19), as
+ * `art/trees/trees-parts-spring` names them: its trunk, which stays still, and its
+ * crown, which bends over it in a shake or a gust.
+ */
+export const treePartKeys = (
+  key: string,
+): { trunk: string; crown: string } => ({
+  trunk: `${key}-trunk`,
+  crown: `${key}-crown`,
+});
+
+/**
+ * The four looks of a young tree (note 119 step 12.9), by the rules' stage
+ * (`src/core/trees.ts`): stage 1 a seed in the ground, 2 and 3 seedlings (drawn as
+ * a sprout and a sapling), 4 a young tree (drawn as a bush).
+ */
+export const YOUNG_LOOKS = ["seed", "sprout", "sapling", "bush"] as const;
+export type YoungLook = (typeof YOUNG_LOOKS)[number];
+
+/** The look of a young tree at a stage, or undefined for a grown tree (5) or a bad stage. */
+export const youngLookOf = (stage: number): YoungLook | undefined =>
+  YOUNG_LOOKS[stage - 1];
+
+/**
+ * The sheet key of a young tree of this kind at this stage in this season, as
+ * `art/trees/young-spring` names it; undefined for a grown tree.
+ */
+export function youngTreeKey(
+  kind: TreeKind | undefined,
+  stage: number,
+  season: Season,
+): string | undefined {
+  const look = youngLookOf(stage);
+  return look ? `tree-${treeArtOf(kind)}-${look}-${season}` : undefined;
+}
+
+/**
+ * The sheet key of the stump a felled tree of this kind leaves (note 119 steps 10.7
+ * and 12.9): the oak's is the first drawn stump, `stump-felled-<season>`; the birch,
+ * pine and yew have their own.
+ */
+export function felledStumpKey(
+  kind: TreeKind | undefined,
+  season: string,
+): string {
+  const art = treeArtOf(kind);
+  return art === "oak"
+    ? `stump-felled-${season}`
+    : `stump-felled-${art}-${season}`;
+}
+
+/**
  * A big tree's canopy area in world pixels: the sprite's box above the trunk base
  * row. `bottom` is the trunk base row, not inside the area.
  */

@@ -197,7 +197,10 @@ VARIANTS = {
         # lip under the grass now, lifted with the earth to stay about 6 under it.
         # Was (18, 22, 25, 26, 28) (55, 55, 52, 50, 46) (24, 34, 40, 43, 49).
         "soil": ([18, 22, 24, 26, 28], [56, 56, 55, 52, 46], [24, 34, 40, 44, 55]),
-        "wet": ([18, 22, 25, 26, 28], [58, 56, 54, 52, 50], [17, 25, 29, 32, 36]),
+        # Wet beds a clearer step darker than dry (step 11.8a, owner 2026-12-02), so
+        # watering reads under crops at zoom 2: bulk wet 2 at value 22 against dry soil 2
+        # at 40 (was 29), a touch more saturated. Was (58, 56, 54, 52, 50) (17, 25, 29, 32, 36).
+        "wet": ([18, 22, 25, 26, 28], [60, 60, 58, 56, 54], [12, 18, 22, 25, 29]),
         "leaf": ([170, 158, 140, 118, 100, 86, 74], [60, 62, 60, 58, 56, 52, 44],
                  [14, 22, 32, 43, 55, 68, 80]),
         "emerald": ([92, 80], [46, 36], [74, 86]),

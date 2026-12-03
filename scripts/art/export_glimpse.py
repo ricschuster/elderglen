@@ -12,6 +12,17 @@ Sheets (keys carry the season, so no key is in two sheets):
 
   art/trees/trees-spring.png      tree-<kind>-grown-spring, 48 by 80 cells, each picture
                                   bottom centre, the trunk base anchor at (24, 79)
+  art/trees/trees-parts-spring    tree-<kind>-grown-spring-trunk and -crown (note 119
+                                  step 12.19): each grown tree as two pictures in the
+                                  trees' 48 by 80 cell and anchor, the crown the full
+                                  picture where its mass map is painted, the trunk the
+                                  rest with the wood layer filled in under the crown (seen
+                                  only when the crown bends); the two over each other are
+                                  the full picture, pixel for pixel
+  art/trees/young-spring.png      tree-<kind>-<seed|sprout|sapling|bush>-spring (note 119
+                                  step 12.9): the young stages 1 to 4 of the four trees,
+                                  28 by 40 cells, each picture bottom centre, anchored there;
+                                  a sheet of its own so the grown trees' cell stays as it is
   art/buildings/buildings-spring  building-cottage-spring, one 118 by 70 cell
   art/buildings/greenhouse-spring building-greenhouse-ruin-spring and
                                   building-greenhouse-spring (note 119 step 11.1), 96 by
@@ -20,6 +31,10 @@ Sheets (keys carry the season, so no key is in two sheets):
   art/objects/objects-spring      rock-stone-spring-<a..d>, rock-boulder-spring-<a, b>
                                   and weed-spring-<a..d> (step 10.6), stump-felled-spring,
                                   stump-large-spring and log-hollow-spring (step 10.7),
+                                  twig-spring-<a..d>, mailbox-spring and
+                                  mailbox-spring-flag (step 11.8a; the boulders redrawn),
+                                  stump-felled-<birch|pine|yew>-spring (step 12.9; the
+                                  oak's stump is stump-felled-spring),
                                   32 by 28 cells, each picture bottom centre, anchored
                                   there
   art/objects/cliff-spring        cliff-spring-<a..d>, -foot, -end-l, -end-r (16 by 52) and
@@ -30,13 +45,15 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   -wall-side-<a, b> (16 by 16), -post-<a, b> and -rail
                                   (16 by 24), -hedge-<a, b, end-l, end-r> (16 by 32): the
                                   yard wall, the north fence and the hedgerows (note 119
-                                  step 11.3), each bottom centre, anchored there; a sheet
-                                  of its own
-  art/objects/crops-spring        crop-spring-<leaf, root>-<0, 0-wet, 1, 2, 3> (16 by 24):
-                                  the generic crop stages, the leaf set and the root set
-                                  (note 119 step 11.4), and bin-spring (16 by 18), the
+                                  step 11.3; the wall pictures unused since the yard wall
+                                  went at step 11.8a), each bottom centre, anchored there;
+                                  a sheet of its own
+  art/objects/crops-spring        crop-spring-<leaf, root, corn, grain>-<0, 0-wet, 1, 2, 3>
+                                  (16 by 24): the generic crop stages, the leaf set and
+                                  the root set (note 119 step 11.4), the corn and grain
+                                  stalk sets (step 12.2), and bin-spring (16 by 18), the
                                   shipping bin, each bottom centre, anchored there; then
-                                  crop-spring-<leaf, root>-3-tint, the ripe stage's tint
+                                  crop-spring-<set>-3-tint, the ripe stage's tint
                                   mask: opaque where the ripe picture is on the `root`
                                   ramp (the root set: its root, rows 17 and below, not
                                   the stems), red channel the ramp step times 51, so the
@@ -62,15 +79,20 @@ where the pond bank meets grass, step 10.4).
 
 Grass tone zones and wildflowers (note 119 step 10.2):
 
-  art/ground/ground-zones-spring  ground-zones-spring-base, -shade and -sunlit, each one
-                                  row of the zone ramp (rules zones, `meadow`) step by
-                                  step: base, one step down, one step up (clamped). The
-                                  painter recolours a base colour to the same pixel of
-                                  the shade or sunlit row, as px's zone `step_lut`.
+  art/ground/ground-zones-spring  ground-zones-spring-base, -shade, -sunlit and -meadow,
+                                  each one row of the zone ramp (rules zones, `meadow`)
+                                  step by step: base, one step down, one step up, and
+                                  the meadow tone (art-source/terrain/meadow-stamps.json
+                                  `tone`, step 12.1), clamped. The painter recolours a
+                                  base colour to the same pixel of the shade, sunlit or
+                                  meadow row, as px's zone `step_lut`.
   art/ground/ground-decor-spring  ground-decor-spring-<stamp>, the rules' grass decor
                                   stamps (art-source/stamps/flowers-*.png), final tones,
                                   each at its cell's top left with its own size in the
                                   name file's `sizes`.
+  art/ground/ground-meadow-spring ground-meadow-spring-<stamp> (step 12.1): the meadows'
+                                  tufts and the flowers the rules' decor lacks
+                                  (meadow-stamps.json), cut the same way.
 """
 import json
 import os
@@ -86,6 +108,8 @@ sys.path.insert(0, os.path.join(SRC, "tools"))
 import px  # noqa: E402  (art-source/tools/px.py: palette, reading, recolour tables)
 
 VARIANT = "home"
+with open(os.path.join(SRC, "terrain", "meadow-stamps.json")) as _f:
+    MEADOW = json.load(_f)
 COLUMNS = 16  # note 115: 16 cells to a row
 
 # Trees, grown stage, spring (note 119: oak, pine; maple draws the birch, mahogany the yew).
@@ -95,6 +119,13 @@ TREES = [
     ("tree-birch-grown-spring", "objects/birch.png", (18, 79)),
     ("tree-pine-grown-spring", "objects/pine.png", (24, 79)),
     ("tree-yew-grown-spring", "objects/yew.png", (24, 63)),
+]
+# Young trees (step 12.9): the rules' stages 1 to 4 drawn as seed, sprout, sapling and bush
+# (young-trees-seed.py), anchored at the bottom centre.
+YOUNG = [
+    (f"tree-{art}-{look}-spring", f"objects/young-{art}-{look}.png")
+    for art in ("oak", "birch", "pine", "yew")
+    for look in ("seed", "sprout", "sapling", "bush")
 ]
 BUILDINGS = [("building-cottage-spring", "objects/cottage.png", (59, 69))]
 # The greenhouse (step 11.1): the day 1 ruin and the house the Larder reward repairs.
@@ -109,8 +140,10 @@ CLUTTER = [
     ("rock-stone-spring-b", "objects/stone-b.png"),
     ("rock-stone-spring-c", "objects/stone-c.png"),
     ("rock-stone-spring-d", "objects/stone-d.png"),
-    ("rock-boulder-spring-a", "objects/rock.png"),
-    ("rock-boulder-spring-b", "objects/boulder.png"),
+    # The boulders redrawn bigger at step 11.8a (fixes-seed.py); rock.png and boulder.png
+    # were the step 10.6 pair.
+    ("rock-boulder-spring-a", "objects/boulder-big-a.png"),
+    ("rock-boulder-spring-b", "objects/boulder-big-b.png"),
     ("weed-spring-a", "objects/weed-a.png"),
     ("weed-spring-b", "objects/weed-b.png"),
     ("weed-spring-c", "objects/weed-c.png"),
@@ -120,6 +153,18 @@ CLUTTER = [
     ("stump-felled-spring", "objects/stump-felled.png"),
     ("stump-large-spring", "objects/stump-large.png"),
     ("log-hollow-spring", "objects/log-hollow.png"),
+    # Step 11.8a: four twigs in place of the painted placeholder, and the farm mailbox,
+    # flag down and flag up (fixes-seed.py).
+    ("twig-spring-a", "objects/twig-a.png"),
+    ("twig-spring-b", "objects/twig-b.png"),
+    ("twig-spring-c", "objects/twig-c.png"),
+    ("twig-spring-d", "objects/twig-d.png"),
+    ("mailbox-spring", "objects/mailbox.png"),
+    ("mailbox-spring-flag", "objects/mailbox-flag.png"),
+    # Step 12.9: the stump a felled birch, pine or yew leaves (young-trees-seed.py).
+    ("stump-felled-birch-spring", "objects/stump-felled-birch.png"),
+    ("stump-felled-pine-spring", "objects/stump-felled-pine.png"),
+    ("stump-felled-yew-spring", "objects/stump-felled-yew.png"),
 ]
 # The north edge (step 11.2): the rock face pieces along the band, the ends by the
 # Forest gap, the foot above the side woods and the cave's mouth.
@@ -147,7 +192,7 @@ BOUNDARY = [
 # crop-3-ripe.png (crop-3 with fruits on the root ramp, crop-ripe-seed.py).
 CROPS = [
     (f"crop-spring-{kind}-{stage}", f"objects/{src}-{stage}.png")
-    for kind, src in (("leaf", "crop"), ("root", "root"))
+    for kind, src in (("leaf", "crop"), ("root", "root"), ("corn", "corn"), ("grain", "grain"))
     for stage in ("0", "0-wet", "1", "2", "3")
 ]
 CROPS = [(k, p.replace("crop-3.png", "crop-3-ripe.png")) for k, p in CROPS]
@@ -156,7 +201,7 @@ CROPS.append(("bin-spring", "objects/bin.png"))
 LILIES = [(f"lily-spring-{n}", f"objects/lily-{n}.png") for n in "abcde"]
 # Ripe pictures whose root ramp pixels take the crop's colour: (kind, first tinted row).
 # The root set's stems are on the root ramp too; only its root, from row 17, is tinted.
-TINTS = [("leaf", 0), ("root", 17)]
+TINTS = [("leaf", 0), ("root", 17), ("corn", 0), ("grain", 0)]
 
 # Ground sheets: (ground, source sheet, recolour ground in the rules or None).
 GROUNDS = [
@@ -223,6 +268,38 @@ def objects(family, name, items, pal):
     anchors = {key: [ax + ox, ay + oy]
                for (key, _, (ax, ay)), (ox, oy) in zip(items, offsets)}
     write(family, name, px.to_rgba(sheet, pal), cell, [k for k, _, _ in items], anchors)
+
+
+def tree_parts(pal):
+    """Each grown tree as a trunk and a crown picture (note 119 step 12.19), so a shake or
+    a gust bends the crown over a still trunk. The crown is the full picture where the
+    tree's mass map (`<tree>-mass.png`) is painted; the trunk is the full picture
+    elsewhere, and under the crown the wood layer (`<tree>-wood.png`), so a bent crown
+    shows its limbs, not a hole. Refuses to write if the two over each other are not the
+    full picture."""
+    items, pics = [], []
+    for key, src, anchor in TREES:
+        full = px.read_indexed(os.path.join(SRC, src))
+        stem = os.path.splitext(src)[0]
+        wood = px.read_indexed(os.path.join(SRC, stem + "-wood.png"))
+        mass = px.read_indexed(os.path.join(SRC, stem + "-mass.png"))
+        if not (full.shape == wood.shape == mass.shape):
+            raise SystemExit(f"tree parts: {src} and its layers differ in size")
+        crown_mask = (mass > 0) & (full > 0)
+        crown = np.where(crown_mask, full, 0).astype(np.uint8)
+        trunk = np.where(mass > 0, np.where(full > 0, wood, 0), full).astype(np.uint8)
+        back = np.where(crown > 0, crown, trunk)
+        if not np.array_equal(back, full):
+            raise SystemExit(f"tree parts: {src} trunk and crown do not make the picture")
+        for part, pic in (("trunk", trunk), ("crown", crown)):
+            items.append((f"{key}-{part}", anchor))
+            pics.append(pic)
+    cell = (max(p.shape[1] for p in pics), max(p.shape[0] for p in pics))
+    sheet, offsets = pack(pics, cell)
+    anchors = {key: [ax + ox, ay + oy]
+               for (key, (ax, ay)), (ox, oy) in zip(items, offsets)}
+    write("trees", "trees-parts-spring", px.to_rgba(sheet, pal), cell,
+          [k for k, _ in items], anchors)
 
 
 def crops(pal):
@@ -307,8 +384,10 @@ def zones(rules, pal):
     others = {tuple(pal[i]) for i in range(1, len(pal)) if i not in steps}
     if len(set(rgb)) != len(rgb) or others & set(rgb):
         raise SystemExit(f"zones: the {ramp} ramp's colours must be unique in the palette")
+    # The meadow's own tone (note 119 step 12.1): the same ramp moved by its own shift.
+    rows.append(px.step_lut({ramp: {"shift": MEADOW["tone"]["shift"]}})[base])
     sheet = np.concatenate(rows, axis=0)
-    names = [f"ground-zones-spring-{n}" for n in ("base", "shade", "sunlit")]
+    names = [f"ground-zones-spring-{n}" for n in ("base", "shade", "sunlit", "meadow")]
     write("ground", "ground-zones-spring", px.to_rgba(sheet, pal), (len(steps), 1), names)
 
 
@@ -330,10 +409,36 @@ def decor(rules, pal):
           sizes=sizes)
 
 
+def meadow(rules, pal):
+    """The meadows' own stamps (note 119 step 12.1): the tufts and the flowers the rules'
+    decor does not have, each at the top left of a cell as big as the largest."""
+    have = set(rules["decor"]["grass"]["stamps"])
+    files = list(MEADOW["tufts"]) + [f for f in MEADOW["flowers"] if f not in have]
+    pics = [px.read_indexed(os.path.join(SRC, "stamps", f)) for f in files]
+    cw, ch = max(p.shape[1] for p in pics), max(p.shape[0] for p in pics)
+    sheet = np.zeros((ch, cw * len(pics)), np.uint8)
+    names, sizes = [], {}
+    for k, (f, p) in enumerate(zip(files, pics)):
+        key = "ground-meadow-spring-" + os.path.splitext(f)[0]
+        sheet[:p.shape[0], k * cw:k * cw + p.shape[1]] = p
+        names.append(key)
+        sizes[key] = [p.shape[1], p.shape[0]]
+    if len(pics) > COLUMNS:
+        raise SystemExit("meadow: more stamps than one sheet row")
+    write("ground", "ground-meadow-spring", px.to_rgba(sheet, pal), (cw, ch), names,
+          sizes=sizes)
+
+
 def main():
     pal = px.variant_palette(VARIANT)
     rules = px.load_rules()
     objects("trees", "trees-spring", TREES, pal)
+    tree_parts(pal)
+    young = []
+    for key, src in YOUNG:
+        h, w = px.read_indexed(os.path.join(SRC, src)).shape
+        young.append((key, src, (w // 2, h - 1)))
+    objects("trees", "young-spring", young, pal)
     objects("buildings", "buildings-spring", BUILDINGS, pal)
     objects("buildings", "greenhouse-spring", GREENHOUSE, pal)
     clutter = []
@@ -365,6 +470,7 @@ def main():
         lip(g, src, rec, rules, pal)
     zones(rules, pal)
     decor(rules, pal)
+    meadow(rules, pal)
 
 
 if __name__ == "__main__":

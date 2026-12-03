@@ -7,6 +7,8 @@ import {
   fadedTone,
 } from "../core/treeart";
 import { tileKey } from "../core/tilekey";
+import { MAX_OFFSET } from "../core/touchmotion";
+import type { Part } from "./touch";
 
 /** How see-through a big tree's canopy is while the player stands behind it (note 119 decision 4). */
 export const CANOPY_FADE_ALPHA = 0.4;
@@ -55,6 +57,25 @@ function fadedKey(scene: Phaser.Scene, key: string): string {
 }
 
 /**
+ * The frame of texture `key` that holds rows `from` to `to - 1` across its whole width,
+ * added on first use: a bent tree's band, stamped on its own.
+ */
+function rowsFrame(
+  scene: Phaser.Scene,
+  key: string,
+  from: number,
+  to: number,
+): string {
+  const name = `rows-${from}-${to}`;
+  const texture = scene.textures.get(key);
+  if (!texture.has(name)) {
+    const base = texture.get();
+    texture.add(name, 0, base.cutX, base.cutY + from, base.cutWidth, to - from);
+  }
+  return name;
+}
+
+/**
  * The faded trees drawn as one see-through picture (note 119 step 10). Each faded tree
  * at alpha 0.4 on its own lets the tree behind show through it where two canopies
  * overlap, so the overlap stacks two layers of dark leaves and trunk over the ground
@@ -73,12 +94,32 @@ export class FadeLayer {
    * `make` builds the render texture in the scene the trees are in (and keeps it off
    * any interface camera); it is called again if the scene was restarted.
    */
-  constructor(private readonly make: () => Phaser.GameObjects.RenderTexture) {}
+  /**
+   * `parts` gives the pieces a tree draws as while its crown bends (note 119 step
+   * 12.19), or undefined while it is whole, so a faded tree shows its shake and sway.
+   */
+  constructor(
+    private readonly make: () => Phaser.GameObjects.RenderTexture,
+    private readonly parts: (
+      image: Phaser.GameObjects.Image,
+    ) => readonly Part[] | undefined = () => undefined,
+  ) {}
+
+  /** Redraw the picture if any of `images` (trees whose pieces moved) is faded now. */
+  refresh(images: readonly Phaser.GameObjects.Image[]): void {
+    if (images.length === 0 || this.shown.length === 0) return;
+    if (this.shown.some((c) => images.includes(c.image))) this.redraw();
+  }
 
   /** Set the faded trees one `CanopyFade` gives, and redraw the picture. */
   set(source: object, faded: Canopy[]): void {
     this.bySource.set(source, faded);
     this.redraw();
+  }
+
+  /** The canopies faded now: the trees the player stands under. */
+  covering(): readonly Canopy["image"][] {
+    return this.shown.map((c) => c.image);
   }
 
   private redraw(): void {
@@ -100,9 +141,10 @@ export class FadeLayer {
     for (const { image } of all) {
       const x = image.x - image.displayWidth * image.originX;
       const y = image.y - image.displayHeight * image.originY;
-      left = Math.min(left, Math.floor(x));
+      // A bending crown reaches up to MAX_OFFSET px past the picture's sides.
+      left = Math.min(left, Math.floor(x) - MAX_OFFSET);
       top = Math.min(top, Math.floor(y));
-      right = Math.max(right, Math.ceil(x + image.displayWidth));
+      right = Math.max(right, Math.ceil(x + image.displayWidth) + MAX_OFFSET);
       bottom = Math.max(bottom, Math.ceil(y + image.displayHeight));
     }
     if (!this.rt?.active) this.rt = this.make().setOrigin(0, 0);
@@ -112,18 +154,42 @@ export class FadeLayer {
     if (rt.width !== w || rt.height !== h) rt.resize(w, h);
     const sorted = [...all].sort((a, b) => a.image.depth - b.image.depth);
     rt.clear();
-    for (const { image } of sorted)
-      rt.stamp(
-        fadedKey(rt.scene, image.texture.key),
-        undefined,
-        image.x - left,
-        image.y - top,
-        {
-          originX: image.originX,
-          originY: image.originY,
-          scaleX: image.flipX ? -1 : 1,
-        },
-      );
+    for (const { image } of sorted) {
+      const pieces = this.parts(image);
+      if (!pieces) {
+        rt.stamp(
+          fadedKey(rt.scene, image.texture.key),
+          undefined,
+          image.x - left,
+          image.y - top,
+          {
+            originX: image.originX,
+            originY: image.originY,
+            scaleX: image.flipX ? -1 : 1,
+          },
+        );
+        continue;
+      }
+      // A bent tree: each piece stamped where it draws, its rows' middle on the
+      // picture's centre line, so a flipped tree flips about the same line.
+      const cx = image.x - image.displayWidth * (image.originX - 0.5) - left;
+      const y0 = image.y - image.displayHeight * image.originY - top;
+      for (const p of pieces) {
+        if (p.to <= p.from) continue;
+        const faded = fadedKey(rt.scene, p.key);
+        rt.stamp(
+          faded,
+          rowsFrame(rt.scene, faded, p.from, p.to),
+          cx + p.dx,
+          y0 + p.from,
+          {
+            originX: 0.5,
+            originY: 0,
+            scaleX: image.flipX ? -1 : 1,
+          },
+        );
+      }
+    }
     rt.render();
     rt.setPosition(left, top)
       .setDepth(sorted[sorted.length - 1]!.image.depth)

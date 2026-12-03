@@ -91,45 +91,76 @@ def seeds(w, salt):
     return out
 
 
+# Step 12.4 second pass: long natural beds, not a tiled wall. Every piece has the same
+# layer tones and joint rows at its two edges (the joint is flat there), so any piece
+# joins any other; between the edges a joint drifts by up to 2 px in one broad hump (its
+# sign, size and length differ piece by piece, so nothing repeats on a 16 column beat),
+# and it thins out or vanishes along stretches. Layers differ in thickness. Planes are
+# flat tone with sparse grain; only the overhanging layers get a lit top edge and a
+# darker underside; fractures are rare, irregular in place and length.
+LAYER_JOINTS = [16, 29, 37]     # rows of the joints between the four layers
+LAYER_BASE = [2, 1, 2, 1]       # flat tone of each layer (stone steps; lit edges add one)
+OVERHANG = [False, True, False, True]   # layers that jut: lit top edge, dark underside
+
+
+def joint_y(k, x, w, salt):
+    """Row of joint k at column x of a piece w wide: flat at both edges, one hump between."""
+    amp = (-2, -1, -1, 0, 0, 1, 1, 2)[int(h2(k, 0, salt + 90) * 8)]
+    t = x / (w - 1)
+    centre = 0.3 + h2(k, 1, salt + 91) * 0.4
+    d = (t - centre) / (centre if t < centre else 1 - centre)
+    return LAYER_JOINTS[k] + int(round(amp * max(0.0, 1 - d * d)))
+
+
 def rock(c, salt):
-    """The rock face: irregular masses, tall and narrow like split stone (an anisotropic power diagram), each a facet with a
-    lit top left rim and a shaded bottom right, dark cracks between, lighter high up."""
     w = c.w
-    sd = seeds(w, salt)
-    cell = np.zeros((H, w), np.int32)
+    nl = len(LAYER_JOINTS)
+    joints = [[joint_y(k, x, w, salt) for x in range(w)] for k in range(nl)]
+    # which stretches of each joint are drawn: long runs, with gaps where it thins out
+    shown = []
+    for k in range(nl):
+        row, x = [], 0
+        on = h2(k, 2, salt + 92) < 0.8
+        while x < w:
+            run = 4 + int(h2(k, x, salt + 93) * 10)
+            row += [on] * run
+            x += run
+            on = not on if h2(k, x, salt + 94) < 0.55 else True
+        shown.append(row[:w])
+    # fractures: rare, off the edges, crossing one layer or two
+    cuts = []
+    for k in range(nl):
+        if h2(k, 5, salt + 95) < 0.3:
+            x = 5 + int(h2(k, 6, salt + 96) * (w - 10))
+            cuts.append((x, k, 1 + (h2(k, 7, salt + 97) < 0.35 and k < nl - 1)))
+
+    def layer_of(x, y):
+        k = 0
+        while k < nl and y > joints[k][x]:
+            k += 1
+        return k
+
     for y in range(ROCK_TOP, H):
         for x in range(w):
-            best, bi = 1e9, 0
-            for i, (sx, sy, pw, _) in enumerate(sd):
-                d = (x + 0.5 - sx) ** 2 * 1.5 + (y - sy) ** 2 * 0.4 - pw
-                if d < best:
-                    best, bi = d, i
-            cell[y, x] = bi
-    ident = [k for (_, _, _, k) in sd]
-    for y in range(ROCK_TOP, H):
-        for x in range(w):
-            i = cell[y, x]
-            k = ident[i] + (0 if sd[i][2] else salt * 31)
-            base = 2 + (1 if h2(k, 7, 5) < 0.15 else 0) - (1 if h2(k, 8, 6) < 0.3 else 0)
-            if y > 30:
-                base -= 1 if h2(x, y, salt + 9) < (y - 30) / 20 else 0
-            base = max(1, base)
+            k = layer_of(x, y)
+            top = ROCK_TOP if k == 0 else joints[k - 1][x] + 1
+            bot = H - 1 if k == nl else joints[k][x]
+            base = LAYER_BASE[k]
             s = base
-            up = cell[y - 1, x] if y > ROCK_TOP else i
-            left = cell[y, x - 1] if x > 0 else i
-            down = cell[y + 1, x] if y < H - 1 else i
-            right = cell[y, x + 1] if x < w - 1 else i
-            if up != i or left != i:
-                s = base + 1
-            elif y > ROCK_TOP + 1 and cell[y - 2, x] != i:
-                s = base + (1 if h2(x, y, salt + 2) < 0.5 else 0)
-            if right != i:
-                s = base - 1
-            if down != i:
-                s = 0
-            if s == base and h2(x, y // 3, salt + 3) < 0.16:
-                s = base - 1    # short vertical streaks: the rock's grain
-            c.put(x, y, "stone", s)
+            if OVERHANG[k] and y == top:
+                s = base + 1                    # the jutting layer's lit top edge
+            if y >= bot - (2 if OVERHANG[k] else 0) and y <= bot:
+                s = max(1, base - 1)            # a darker underside
+            if y == bot and k < nl:
+                s = 0 if shown[k][x] else max(1, base - 1)
+            for cx, ck, span in cuts:
+                if ck <= k < ck + span and x == cx and y < bot:
+                    s = 0
+                elif ck <= k < ck + span and x == cx - 1 and y > top and y < bot:
+                    s = max(s, base)
+            if s == base and h2(x // 2, y, salt + 98) < 0.075:
+                s = base + (1 if h2(x, y, salt + 99) < 0.4 else -1)
+            c.put(x, y, "stone", max(0, s))
     # the shadow under the lip
     for x in range(w):
         for y in range(ROCK_TOP, ROCK_TOP + 4):

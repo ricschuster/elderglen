@@ -17,11 +17,29 @@ session.
   commit on that branch, one commit per logical step, and never push or open a pull
   request.
 
+## Model and effort (owner, 2026-12-02)
+
+- **Effort:** every sub-agent runs at medium effort.
+- **Sonnet is the default** (owner: stay with Sonnet as much as possible). Write the brief
+  tight enough that Sonnet can do it: files, rulings, line ranges and the finish line.
+- **Opus only by exception**, when a package clearly needs it: art judgement across the whole
+  look (a new season, a full set of growth stages), renderer or engine debugging, or a design
+  call the brief cannot pin down. Say why in the package note.
+- **The coordinator** checks every Sonnet package's review sheet as strictly as an Opus one.
+  If a Sonnet package needs a rerun for a miss Opus would likely have caught, the next
+  package of that kind goes to Opus.
+- The brief or the coordinator's note on each package names the model chosen.
+
 ## Sizing a work package
 
 - **About 150k tokens per sub-agent.** This is a sizing target, not a hard cap, because an
   agent cannot see its own count.
 - One item with a clear finish line, and the files it should read named in the brief.
+- **Pair small related items** in one package so the agent pays its reading cost (about
+  30k to 50k tokens) once; keep large items alone, since an overrun or rerun costs most.
+- **Keep briefs' reading narrow:** name note sections and line ranges, not whole notes. Long
+  built logs live in their own file (for example `119_first_glimpse_built.md`); the agent reads
+  only the entries the brief names.
 - **Time box:** about 45 to 60 minutes and at most one rerun of a failing check. If the
   work grows past the item, the agent stops, commits what works and lists the rest as
   follow-ups.

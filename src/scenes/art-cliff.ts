@@ -3,6 +3,7 @@ import { isFarmMap } from "../core/farmtypes";
 import { CLIFF_PIECES, cliffKey, northCliff } from "../core/northcliff";
 import { grownArtKey } from "../core/treeart";
 import { artAnchor } from "./art-sheets";
+import { DEPTH } from "./depth";
 import { FLOOR_KEYS, FLOOR_SHADE } from "./art-terrain";
 import { TILE, type MapArtEnv } from "./mapart";
 
@@ -71,6 +72,17 @@ export function paintCliff(env: MapArtEnv): Set<string> {
       ctx.drawImage(source, 0, 0);
       ctx.restore();
     }
+    // The canvas starts at the map's top, so a canopy is cut at row 0: the same picture as
+    // a sprite under the map layers shows the part above it, joining the margin's woods
+    // with no seam (the band's opaque floor hides the rest of it; step 12.21).
+    if (y0 < 0)
+      env.add(
+        env.scene.add
+          .image(x0, y0, key)
+          .setOrigin(0)
+          .setFlipX(t.flip)
+          .setDepth(DEPTH.map - 0.5 + 0.05),
+      );
   }
   // The face, each piece on the band's foot, centred on the columns it covers.
   for (const p of cliff.pieces) {

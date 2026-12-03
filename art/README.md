@@ -31,10 +31,13 @@ are new; no painter makes them.
 | Sheet | Cell | Keys | Source |
 | --- | --- | --- | --- |
 | `trees/trees-spring` | 48 by 80 | `tree-oak-grown-spring`, `tree-birch-grown-spring`, `tree-pine-grown-spring`, `tree-yew-grown-spring` | `objects/oak.png`, `birch.png`, `pine.png`, `yew.png` |
+| `trees/trees-parts-spring` | 48 by 80 | `tree-<kind>-grown-spring-trunk` and `-crown` for `kind` in `oak`, `birch`, `pine`, `yew` (8): each grown tree as two pictures in the trees' cell and anchor (note 119 step 12.19), the crown the full picture where the mass map is painted, the trunk the rest with the wood layer under the crown; over each other they are the full picture | `objects/<kind>.png` with `<kind>-wood.png` and `<kind>-mass.png` |
+| `trees/young-spring` | 28 by 40 | `tree-<kind>-<look>-spring` for `kind` in `oak`, `birch`, `pine`, `yew` and `look` in `seed`, `sprout`, `sapling`, `bush` (16): the young stages 1 to 4 (note 119 step 12.9), each bottom centre, anchored there | `objects/young-<kind>-<look>.png` |
 | `buildings/buildings-spring` | 118 by 70 | `building-cottage-spring` | `objects/cottage.png` |
 | `ground/ground-<g>-spring` | 16 by 16 | `ground-<g>-spring-<piece>` for `g` in `grass` (56), `path` (46), `earth` (4), `tilled` (51), `wet` (51), `water` (48) | `terrain/<g>-spring.png` (wet: the tilled pieces) |
 | `ground/ground-grass-shade-spring` | 16 by 16 | `ground-grass-shade-spring-<piece>` (56) | `terrain/grass-shade-spring.png` |
 | `ground/ground-<g>-lip-spring` | 16 by 16 | `ground-<g>-lip-spring-<piece>` for `g` in `earth` (4), `path` (46) | `terrain/<g>-spring.png`, one step down (rules `lip.step_down`) |
+| `ground/ground-meadow-spring` | 7 by 9 | `ground-meadow-spring-<stamp>` (11): the meadows' tufts and own flowers (note 119 step 12.1), each its own size in `sizes` | `stamps/tuft-*.png`, `flowers-*.png` (`terrain/meadow-stamps.json`) |
 
 **Trees and cottage.** Trees share one 48 by 80 cell, each picture bottom
 centre, so every trunk base anchor (oak (24, 71), birch (18, 79), pine and yew

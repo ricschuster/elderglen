@@ -113,3 +113,144 @@ export function pickWoodTrees(
     dy: -Math.round(rand(x, y, SALT.dy) * jitter),
   }));
 }
+
+/**
+ * The drawn woods past the farm's map edge (note 119 step 11.8b), in cells: look only, so
+ * the side woods read as more than a two cell strip when the camera is let past the map.
+ * The player cannot walk there; the camera shows the margin (`padRect`, `view.ts`).
+ */
+export interface Margin {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+/**
+ * The farm's drawn margin: deep at the sides, a few rows over the cliff, and deep under
+ * the south woods so the room the camera leaves under the toolbar is woods, not black.
+ */
+export const WOOD_MARGIN: Margin = { left: 6, right: 6, top: 3, bottom: 12 };
+
+/** Rows of the south margin the camera shows above the toolbar's room. */
+export const SOUTH_VIEW_ROWS = 4;
+
+/** The map cell a margin cell continues: the nearest cell on the map's border. */
+export function marginSource(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+): { x: number; y: number } {
+  return {
+    x: Math.min(width - 1, Math.max(0, x)),
+    y: Math.min(height - 1, Math.max(0, y)),
+  };
+}
+
+/** Whether a cell is off the map but inside the margin round it. */
+export function inMargin(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  m: Margin,
+): boolean {
+  const onMap = x >= 0 && y >= 0 && x < width && y < height;
+  return (
+    !onMap &&
+    x >= -m.left &&
+    y >= -m.top &&
+    x < width + m.right &&
+    y < height + m.bottom
+  );
+}
+
+/** Rows at the outer edge of the margin where a path has ended and the woods close in. */
+export const PATH_END_ROWS = 2;
+
+/**
+ * Whether a margin cell lies in the last `rows` cells of the margin on its side: a path
+ * leaving the map stops short of the drawn edge, so it ends in the dual grid's rounded
+ * pieces against woods instead of running square off the picture (step 12.21).
+ */
+export function pastPathEnd(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  m: Margin,
+  rows = PATH_END_ROWS,
+): boolean {
+  return (
+    (x < 0 && -x > m.left - rows) ||
+    (x >= width && x - width + 1 > m.right - rows) ||
+    (y < 0 && -y > m.top - rows) ||
+    (y >= height && y - height + 1 > m.bottom - rows)
+  );
+}
+
+/**
+ * The margin cells, in map coordinates (negative or past the size), each either wood (it
+ * continues a border cell that `solid` says is wood, wall or cliff) or open (it continues
+ * the ground of an open border cell, such as a path leaving the map). Top to bottom, then
+ * left to right. With `pathRows` above 0 the last rows of the margin are wood everywhere
+ * (`pastPathEnd`), so an open cell there is a path's dead end in the woods.
+ */
+export function marginCells(
+  width: number,
+  height: number,
+  m: Margin,
+  solid: (x: number, y: number) => boolean,
+  pathRows = 0,
+): { x: number; y: number; wood: boolean }[] {
+  const out: { x: number; y: number; wood: boolean }[] = [];
+  for (let y = -m.top; y < height + m.bottom; y++)
+    for (let x = -m.left; x < width + m.right; x++) {
+      if (!inMargin(x, y, width, height, m)) continue;
+      const s = marginSource(x, y, width, height);
+      out.push({
+        x,
+        y,
+        wood:
+          solid(s.x, s.y) ||
+          (pathRows > 0 && pastPathEnd(x, y, width, height, m, pathRows)),
+      });
+    }
+  return out;
+}
+
+/**
+ * The trees for the margin's wood cells, in map coordinates, by `pickWoodTrees` run on
+ * the map grown by the margin. Solid cells on the map count as wood there, so the margin
+ * beside the map's own woods or cliff is inner wood (no second edge line at the seam),
+ * and only margin cells beside an open border cell (a path leaving) are lined. The trees
+ * the run would put on the map are dropped: the map keeps its own.
+ */
+export function marginWoodTrees(
+  width: number,
+  height: number,
+  m: Margin,
+  solid: (x: number, y: number) => boolean,
+  rand: CellRand,
+  jitter = 4,
+  pathRows = 0,
+): WoodTree[] {
+  const w = width + m.left + m.right;
+  const h = height + m.top + m.bottom;
+  const isWood = (ex: number, ey: number) => {
+    const x = ex - m.left;
+    const y = ey - m.top;
+    if (x >= 0 && y >= 0 && x < width && y < height) return solid(x, y);
+    const s = marginSource(x, y, width, height);
+    return (
+      solid(s.x, s.y) ||
+      (pathRows > 0 && pastPathEnd(x, y, width, height, m, pathRows))
+    );
+  };
+  const shifted: CellRand = (ex, ey, salt) =>
+    rand(ex - m.left, ey - m.top, salt);
+  return pickWoodTrees(w, h, isWood, shifted, jitter)
+    .map((t) => ({ ...t, x: t.x - m.left, y: t.y - m.top }))
+    .filter((t) => inMargin(t.x, t.y, width, height, m));
+}

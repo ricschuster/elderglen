@@ -96,6 +96,13 @@ export const SLOT_BIG = 64;
 const BAR_SLOTS = 12;
 const BAR_GAP = 4;
 const BAR_MARGINS = 16;
+/** HUD units between the desktop toolbar's slots and the window's bottom edge. */
+export const BAR_MARGIN = 8;
+
+/** HUD units the desktop toolbar covers at the bottom of the window, for a slot size. */
+export function barInsetH(slot: number): number {
+  return slot + BAR_MARGIN;
+}
 
 /** The toolbar's width in HUD units for a slot size. */
 export function barWidth(slot: number): number {
@@ -169,6 +176,49 @@ export function cameraBounds(
     y: builtY + Math.min(0, (builtH - viewH) / 2),
     w: Math.max(builtW, viewW),
     h: Math.max(builtH, viewH),
+  };
+}
+
+/** Room past each edge of a rect, in the rect's units. */
+export interface Pad {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+/**
+ * A rect grown by a pad on each side (note 119 step 11.8b): the farm's built part plus
+ * the drawn woods past its edge and room under the toolbar, so `cameraBounds` lets the
+ * camera show the margin and lift the south row clear of the bar.
+ */
+export function padRect(r: Rect, pad: Pad): Rect {
+  return {
+    x: r.x - pad.left,
+    y: r.y - pad.top,
+    w: r.w + pad.left + pad.right,
+    h: r.h + pad.top + pad.bottom,
+  };
+}
+
+/**
+ * How far the camera may go past the map (note 119 step 11.8b), in world pixels, for
+ * woods drawn `drawn` cells deep past each edge (tile size `ts`): all of the drawn sides
+ * and top, and at the bottom `southRows` rows of woods plus `bar` pixels for the toolbar
+ * over the window's foot, so the south row can scroll clear of it. Never past the drawn
+ * woods, so no black shows under a tall toolbar at a low zoom.
+ */
+export function marginPad(
+  drawn: Pad,
+  ts: number,
+  bar: number,
+  southRows: number,
+): Pad {
+  return {
+    left: drawn.left * ts,
+    right: drawn.right * ts,
+    top: drawn.top * ts,
+    bottom: Math.min(drawn.bottom * ts, southRows * ts + Math.max(0, bar)),
   };
 }
 
