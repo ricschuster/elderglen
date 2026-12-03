@@ -182,9 +182,24 @@ const widthOf = (text: string): number => text.length * CHAR_W + TAG_PAD;
  * midway. Order is kept.
  */
 export function mergeTags(tags: LabelTag[], near: number): LabelTag[] {
-  const out: LabelTag[] = [];
-  const count: number[] = [];
-  for (const t of tags) {
+  return mergeGroups(tags, near).map((g) => {
+    const n = g.length;
+    return {
+      x: g.reduce((a, i) => a + tags[i]!.x, 0) / n,
+      y: g.reduce((a, i) => a + tags[i]!.y, 0) / n,
+      text: tags[g[0]!]!.text,
+    };
+  });
+}
+
+/**
+ * The groups `mergeTags` makes, as indexes into `tags`, in the same order, so a
+ * caller can carry its own data (a tag's object area) through the merge.
+ */
+export function mergeGroups(tags: LabelTag[], near: number): number[][] {
+  const out: { x: number; y: number; text: string }[] = [];
+  const groups: number[][] = [];
+  tags.forEach((t, ti) => {
     const i = out.findIndex(
       (o) =>
         o.text === t.text &&
@@ -193,15 +208,15 @@ export function mergeTags(tags: LabelTag[], near: number): LabelTag[] {
     );
     if (i < 0) {
       out.push({ ...t });
-      count.push(1);
+      groups.push([ti]);
     } else {
-      const n = count[i]!;
+      const n = groups[i]!.length;
       out[i]!.x = (out[i]!.x * n + t.x) / (n + 1);
       out[i]!.y = (out[i]!.y * n + t.y) / (n + 1);
-      count[i] = n + 1;
+      groups[i]!.push(ti);
     }
-  }
-  return out;
+  });
+  return groups;
 }
 
 /**
