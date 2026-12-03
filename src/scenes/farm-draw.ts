@@ -241,6 +241,13 @@ function clutterLooks(farm: FarmScene): string | undefined {
 }
 
 /**
+ * Whether the new glimpse art draws here (a farm map in spring with the sheets loaded,
+ * glimpse art on), the rule the clutter pictures use. Name tags follow it (step 12.5).
+ */
+export const glimpseArtOn = (farm: FarmScene): boolean =>
+  clutterLooks(farm) !== undefined;
+
+/**
  * The season whose stump and log pictures draw (note 119 step 10.7): on a farm map in
  * spring, when a sheet gave all three. Otherwise undefined and the placeholders draw.
  */

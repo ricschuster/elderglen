@@ -177,10 +177,24 @@ import {
 } from "../core/roomrewards";
 import {
   exitLabel,
+  type LabelTag,
+  mergeGroups,
   mergeTags,
   serviceLabel,
   stackOffsets,
+  TAG_H,
 } from "../core/labels";
+import {
+  edgeTagAnchor,
+  fadeAlpha,
+  isEdgeExit,
+  isWayService,
+  tagMode,
+  type TagMode,
+  tagWanted,
+  tileGap,
+  type TileRect,
+} from "../core/nametags";
 import { festivalPropBlocks } from "../core/festivalprops";
 import {
   facingFrom,
@@ -316,6 +330,7 @@ import {
   drawShrine,
   drawCabins,
   drawMailbox,
+  glimpseArtOn,
   drawRequestMark,
   drawGreenhouse,
   drawCoop,
@@ -436,7 +451,15 @@ export class FarmScene extends Phaser.Scene {
   private glowLights: Glow[] = [];
   private labelView = "";
   private hatTint = { id: "", color: 0 };
-  labelTags: { o: Phaser.GameObjects.Text; x: number; y: number }[] = [];
+  labelTags: {
+    o: Phaser.GameObjects.Text;
+    x: number;
+    y: number;
+    /** The object's tiles, for the near rule. */
+    rect: TileRect;
+    /** Always on, faded in near the player, or hidden (`core/nametags.ts`). */
+    mode: TagMode;
+  }[] = [];
   /** The pictures of things on the map, redrawn by `drawGround`. */
   sprites: Phaser.GameObjects.Image[] = [];
   /** The big tree sprites among `sprites` that fade with the player behind them (note 119). */
@@ -1155,6 +1178,7 @@ export class FarmScene extends Phaser.Scene {
 
   update(_time: number, delta: number): void {
     this.clampLabels();
+    this.fadeLabels(delta);
     drawTracker(this);
     // Cap the step so a stalled frame cannot throw the player across the map.
     const dt = Math.min(delta, 50) / 1000;
@@ -3277,10 +3301,15 @@ export class FarmScene extends Phaser.Scene {
   /**
    * Placeholder name tags over the doors and counters, so the owner can tell
    * what is what until the art pass (#58). Names come from `core/labels.ts`.
+   * Under the glimpse art (note 119 step 12.5, `core/nametags.ts`) the object
+   * tags are hidden and the exit tags fade in near the player, an edge exit's
+   * tag on its path; hidden tags stay in the scene at alpha 0, so probes that
+   * read the scene's texts still find them. Elsewhere every tag shows as before.
    */
   private drawLabels(): Phaser.GameObjects.Text[] {
     const ts = this.map.tileSize;
-    const tags: { x: number; y: number; text: string }[] = [];
+    const glimpse = glimpseArtOn(this);
+    const tags: (LabelTag & { rect: TileRect; exit: boolean })[] = [];
     for (const e of this.map.exits) {
       // The coop and barn doors have nothing behind them until built.
       if (
@@ -3289,24 +3318,47 @@ export class FarmScene extends Phaser.Scene {
       )
         continue;
       const text = this.cabinLabel(e.id) ?? exitLabel(e.id);
-      if (text) tags.push({ x: e.x + e.w / 2, y: e.y, text });
+      if (!text) continue;
+      const rect = { x: e.x, y: e.y, w: e.w, h: e.h };
+      const exit = isEdgeExit(rect, this.map.width, this.map.height);
+      const at =
+        glimpse && exit
+          ? edgeTagAnchor(rect, TAG_H / ts)
+          : { x: e.x + e.w / 2, y: e.y };
+      tags.push({ x: at.x * ts, y: at.y * ts, text, rect, exit });
     }
     for (const s of this.map.services) {
       // The furnace is only there once the smith has given it.
       if (s.kind === "furnace" && !this.state.furnace.gifted) continue;
       const text = this.cabinLabel(s.id) ?? serviceLabel(s.kind, s.id);
-      if (text) tags.push({ x: s.x + 0.5, y: s.y, text });
+      if (!text) continue;
+      const rect = { x: s.x, y: s.y, w: 1, h: 1 };
+      tags.push({
+        x: (s.x + 0.5) * ts,
+        y: s.y * ts,
+        text,
+        rect,
+        exit: isWayService(s.kind),
+      });
     }
     this.labelTags = [];
     this.labelView = "";
     // One tag per object (a two tile stall or desk has two service tiles), and
     // tags that would overlap are stacked upward so each stays readable.
-    const merged = mergeTags(
-      tags.map((t) => ({ x: t.x * ts, y: t.y * ts - 2, text: t.text })),
-      ts * 2,
-    );
+    const placed = tags.map((t) => ({ ...t, y: t.y - 2 }));
+    const groups = mergeGroups(placed, ts * 2);
+    const merged = mergeTags(placed, ts * 2);
     const offsets = stackOffsets(merged);
     return merged.map((t, i) => {
+      const group = groups[i]!.map((k) => tags[k]!);
+      const x0 = Math.min(...group.map((g) => g.rect.x));
+      const y0 = Math.min(...group.map((g) => g.rect.y));
+      const x1 = Math.max(...group.map((g) => g.rect.x + g.rect.w));
+      const y1 = Math.max(...group.map((g) => g.rect.y + g.rect.h));
+      const mode = tagMode(
+        glimpse,
+        group.some((g) => g.exit),
+      );
       const label = this.add
         .text(t.x, t.y + offsets[i]!, t.text, {
           fontSize: "8px",
@@ -3315,10 +3367,30 @@ export class FarmScene extends Phaser.Scene {
           padding: { x: 2, y: 1 },
         })
         .setOrigin(0.5, 1)
-        .setDepth(900);
-      this.labelTags.push({ o: label, x: t.x, y: label.y });
+        .setDepth(900)
+        .setAlpha(mode === "always" ? 1 : 0);
+      this.labelTags.push({
+        o: label,
+        x: t.x,
+        y: label.y,
+        rect: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 },
+        mode,
+      });
       return label;
     });
+  }
+
+  /** Fade the exit tags under the glimpse art in near the player and out again. */
+  private fadeLabels(deltaMs: number): void {
+    if (this.labelTags.length === 0) return;
+    const ts = this.map.tileSize;
+    const feet = { x: this.pos.x / ts, y: this.pos.y / ts };
+    for (const t of this.labelTags) {
+      if (t.mode === "always") continue;
+      const want = tagWanted(t.mode, tileGap(feet, t.rect));
+      const a = fadeAlpha(t.o.alpha, want, deltaMs);
+      if (a !== t.o.alpha) t.o.setAlpha(a);
+    }
   }
 
   /**
