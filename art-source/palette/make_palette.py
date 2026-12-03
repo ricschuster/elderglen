@@ -167,6 +167,17 @@ RAMPS = [
     # A land ramp, letter e (evergreen).
     ("needle", "e", [192, 184, 176, 166, 156, 146, 132], [78, 72, 64, 56, 48, 40, 32],
      [14, 23, 34, 46, 58, 70, 82]),
+    # LAWN (note 120 decision 2 and ruling 5, package 1): the mown lawn's own ramp, split
+    # from MEADOW. The grass ground pieces (recoloured TURF to LAWN, rules `recolour.grass`)
+    # and the zone rows base, shade and sunlit move onto it, so a season can turn the
+    # meadows and path edges to straw (MEADOW) while the lawn stays green. Same eight steps
+    # as MEADOW, so it starts identical in `home` and `home-summer` (the next package sets
+    # the seasons' own colours); the variants repeat MEADOW's colours here on purpose. The
+    # base entry below is MEADOW's with each hue 1 degree off only so that px.py's RGB to
+    # index mapping stays unique (the base palette is not drawn with: every sheet takes a
+    # variant). A land ramp, letter l (lawn).
+    ("lawn", "l", [153, 135, 117, 100, 90, 83, 77, 71], [88, 84, 82, 82, 78, 66, 52, 40],
+     [26, 39, 54, 66, 78, 88, 95, 98]),
 ]
 
 # Palette variants (note 117, regional palettes): the same entries at the same indices, with
@@ -182,6 +193,9 @@ VARIANTS = {
     "home": {
         "meadow": ([160, 140, 118, 96, 86, 78, 70, 62], [55, 55, 54, 55, 52, 46, 40, 32],
                    [22, 33, 45, 56, 66, 76, 85, 92]),
+        # Lawn starts as meadow (note 120 package 1); the next package sets its own colours.
+        "lawn": ([160, 140, 118, 96, 86, 78, 70, 62], [55, 55, 54, 55, 52, 46, 40, 32],
+                 [22, 33, 45, 56, 66, 76, 85, 92]),
         # Field earth (note 119 step 10.3, owner 2026-12-02): dirt 2 and the earth grain
         # lifted about 6 in value and a touch warmer (hue 30 to 32), still muted (P1);
         # dirt 0, 1, 3 and 4 kept. Was dirt 2 (30, 48, 56), earth (29, 31) (47, 46) (53, 59).
@@ -250,6 +264,9 @@ VARIANTS["home-summer"] = dict(
     VARIANTS["home"],
     meadow=([156, 136, 108, 84, 68, 54, 47, 43], [56, 56, 56, 56, 54, 46, 40, 32],
             [22, 33, 45, 56, 66, 76, 85, 92]),
+    # Lawn starts as meadow (note 120 package 1); the next package sets its own colours.
+    lawn=([156, 136, 108, 84, 68, 54, 47, 43], [56, 56, 56, 56, 54, 46, 40, 32],
+          [22, 33, 45, 56, 66, 76, 85, 92]),
     leaf=([170, 158, 142, 122, 106, 92, 80], [62, 64, 63, 61, 59, 55, 47],
           [12, 19, 28, 38, 49, 61, 72]),
     emerald=([98, 88], [48, 38], [66, 78]),
@@ -355,6 +372,8 @@ def main():
     for vname in VARIANTS:
         ents = list(variant_entries(vname))
         cols = [c for c, _ in ents[1:]]
+        # lawn repeats meadow's colours on purpose until it gets its own (note 120)
+        cols = [c for c, n in ents[1:] if not n.startswith("lawn ")]
         if len(set(cols)) != len(cols):
             sys.exit(f"variant {vname}: two entries share a colour")
         vl = ["GIMP Palette", f"Name: Elderglen {vname}", "Columns: 8",

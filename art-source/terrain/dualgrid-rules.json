@@ -133,6 +133,9 @@
           "meadow": {
             "shift": -2
           },
+          "lawn": {
+            "shift": -2
+          },
           "turf": {
             "shift": -2
           }
@@ -221,12 +224,12 @@
     "w": ["tilled", "wet"]
   },
   "recolour": {
-    "about": "Per ground type, ramp to ramp step for step, applied when drawing that type: the wet bed is the tilled pieces recoloured (note 115 decision 6). A value {\"shift\": n} moves that ramp's own steps instead. The grass pieces are drawn on turf and recoloured to meadow step for step (grass ramp, 2026-11-30): the swatch's U2 to U6 land on I2 to I6, base I3 (hue 99, value 66), so open grass reads warm like version 7's; the sources keep their turf steps. Before it, the grass leftovers fix lifted them one turf step ({\"turf\": {\"shift\": 1}}, base U4), but U4 was a bluer green with no step between it and U5.",
+    "about": "Per ground type, ramp to ramp step for step, applied when drawing that type: the wet bed is the tilled pieces recoloured (note 115 decision 6). A value {\"shift\": n} moves that ramp's own steps instead. The grass pieces are drawn on turf and recoloured to lawn step for step (note 120 package 1: lawn, a copy of meadow's steps, split from the meadows' ramp; grass ramp, 2026-11-30): the swatch's U2 to U6 land on I2 to I6, base I3 (hue 99, value 66), so open grass reads warm like version 7's; the sources keep their turf steps. Before it, the grass leftovers fix lifted them one turf step ({\"turf\": {\"shift\": 1}}, base U4), but U4 was a bluer green with no step between it and U5.",
     "wet": {
       "soil": "wet"
     },
     "grass": {
-      "turf": "meadow"
+      "turf": "lawn"
     }
   },
   "lip": {
@@ -236,6 +239,9 @@
         "shift": -1
       },
       "meadow": {
+        "shift": -1
+      },
+      "lawn": {
         "shift": -1
       },
       "dirt": {
@@ -282,12 +288,12 @@
       "shade": {
         "below": 0.14,
         "mix": 0.5,
-        "ramp": "meadow",
+        "ramp": "lawn",
         "shift": -1
       },
       "sunlit": {
         "above": 0.75,
-        "ramp": "meadow",
+        "ramp": "lawn",
         "shift": 1
       }
     }

@@ -80,8 +80,9 @@ Sheets (keys carry the season, so no key is in two sheets):
   art/ground/ground-<g>-spring    ground-<g>-spring-<piece>, 16 by 16 cells, in the
                                   source sheet's order (dual grid pieces 1 to 15 first)
 
-The grass pieces are recoloured turf to meadow and the wet bed is the tilled pieces
-recoloured soil to wet (dualgrid-rules.json `recolour`), so the sheets hold final tones.
+The grass pieces are recoloured turf to lawn (note 120 package 1: `lawn`, split from
+`meadow`, which keeps the meadow tone, the meadow stamps and the path edging) and
+the wet bed is the tilled pieces recoloured soil to wet (dualgrid-rules.json `recolour`), so the sheets hold final tones.
 The grass shade sheet is a mask: opaque black where the lip sends the ground beneath one
 step down (rules `lip`). RGBA cannot step a palette ramp, so the lip comes pre-coloured:
 `ground-<g>-lip-spring` (field earth, path, tilled and wet soil, and the water pieces,
@@ -94,7 +95,7 @@ where the pond bank meets grass, step 10.4).
 Grass tone zones and wildflowers (note 119 step 10.2):
 
   art/ground/ground-zones-spring  ground-zones-spring-base, -shade, -sunlit and -meadow,
-                                  each one row of the zone ramp (rules zones, `meadow`)
+                                  each one row of the zone ramp (rules zones, `lawn`; the meadow row is on `meadow`)
                                   step by step: base, one step down, one step up, and
                                   the meadow tone (art-source/terrain/meadow-stamps.json
                                   `tone`, step 12.1), clamped. The painter recolours a
@@ -428,11 +429,16 @@ def zones(rules, pal):
     for ty in ("shade", "sunlit"):
         rows.append(px.step_lut({ramp: {"shift": z[ty]["shift"]}})[base])
     rgb = [tuple(pal[i]) for i in steps]
-    others = {tuple(pal[i]) for i in range(1, len(pal)) if i not in steps}
+    # `meadow` may share lawn's colours (note 120 package 1: lawn starts as a copy).
+    skip = set(steps) | {i for (r, _), i in px.INDEX_OF.items() if r == "meadow"}
+    others = {tuple(pal[i]) for i in range(1, len(pal)) if i not in skip}
     if len(set(rgb)) != len(rgb) or others & set(rgb):
         raise SystemExit(f"zones: the {ramp} ramp's colours must be unique in the palette")
     # The meadow's own tone (note 119 step 12.1): the same ramp moved by its own shift.
-    rows.append(px.step_lut({ramp: {"shift": MEADOW["tone"]["shift"]}})[base])
+    msteps = sorted((i for (r, _), i in px.INDEX_OF.items() if r == "meadow"),
+                    key=lambda i: px.STEP_OF[i])
+    mbase = np.array([msteps], np.uint8)
+    rows.append(px.step_lut({"meadow": {"shift": MEADOW["tone"]["shift"]}})[mbase])
     sheet = np.concatenate(rows, axis=0)
     names = [f"ground-zones-spring-{n}" for n in ("base", "shade", "sunlit", "meadow")]
     write("ground", "ground-zones-spring", px.to_rgba(sheet, pal), (len(steps), 1), names)
