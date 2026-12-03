@@ -84,6 +84,13 @@
 // the object), and one zoom 1 view of the bin and mailbox, to
 // playtest-out/shots/<LOOK_TAG>-tag-<name>-<far|near>.png. With LOOK_BEFORE=<tag> it
 // writes art-source/build/review/look-tags-sheet.png, that tag's crops beside this run's.
+// Step 12.9 (tree growth stages and stumps): LOOK_SAPLINGS=1 clears a block south west of
+// the yard (x 51 to 62, y 17 to 30) and plants a row per tree kind (oak, birch from maple,
+// pine, yew from mahogany), the stages 1 to 4 from west to east and a felled tree's stump
+// last, then crops the block on a frozen clock at zoom 2 and zoom 1
+// (`<LOOK_TAG>-saplings-z<zoom>.png`); with LOOK_BEFORE=<tag> it writes art-source/build/
+// review/look-saplings-sheet.png, that tag's crops beside this run's (the before run with
+// src/ stashed).
 //   node scripts/playtest/look-grass.mjs
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
@@ -106,6 +113,11 @@ const ambient = process.env.LOOK_AMBIENT === "1";
 const fixes = process.env.LOOK_FIXES === "1";
 const edges = process.env.LOOK_EDGES === "1";
 const nameTags = process.env.LOOK_TAGS === "1";
+const saplings = process.env.LOOK_SAPLINGS === "1";
+// LOOK_SAPLINGS: the block's rows (kinds) and columns (stages, then a stump).
+const SAPLING_KINDS = ["oak", "maple", "pine", "mahogany"];
+const SAPLING_XS = [52, 54, 56, 58, 60];
+const SAPLING_YS = [20, 23, 26, 29];
 // LOOK_CROPS: a crop per row, the leaf and stalk crops first, then the root set.
 // Since step 12.2: tomato (leaf), cauliflower (pale), corn, wheat, pumpkin, then the
 // roots parsnip (pale), garlic (pale), beet and potato.
@@ -248,10 +260,31 @@ if (cropBed || fixes)
       }, BED_CROPS)),
     },
   );
+if (saplings)
+  await farm(
+    (g, f, s, a) => {
+      for (let y = 17; y <= 30; y++)
+        for (let x = 51; x <= 62; x++) {
+          if (s.trees?.at(x, y)) s.trees.remove(x, y);
+          for (const key of ["rocks", "weeds", "twigs", "forage", "grass"])
+            s[key]?.remove?.(x, y);
+        }
+      a.kinds.forEach((kind, r) =>
+        a.xs.forEach((x, k) => {
+          const y = a.ys[r];
+          s.trees.add(x, y, Math.min(k + 1, 5));
+          const t = s.trees.at(x, y);
+          t.kind = kind;
+          if (k === 4) t.stump = true;
+        }),
+      );
+    },
+    { kinds: SAPLING_KINDS, xs: SAPLING_XS, ys: SAPLING_YS },
+  );
 await farm((g, f) => f.scene.restart({ map: "farm" }));
 await sleepMs(1500);
 const SPOTS =
-  touch || ambient || fixes || edges || nameTags
+  touch || ambient || fixes || edges || nameTags || saplings
     ? []
     : meadows
       ? [
@@ -455,6 +488,7 @@ if (glimpse) {
 }
 if (ponds3) await pondsSheet();
 if (cropBed) await cropsSheet();
+if (saplings) await saplingsSheet();
 if (meadows) await meadowsSheet();
 if (touch) await touchSheet();
 if (ambient) await ambientSheet();
@@ -1637,4 +1671,221 @@ async function cropsSheet() {
     2,
   );
   log("crops: art-source/build/review/look-crops2-sheet.png");
+}
+
+/**
+ * LOOK_SAPLINGS (note 119 step 12.9): the block of young trees (a row per kind, the
+ * stages 1 to 4 west to east, then a felled tree's stump) on a frozen clock at zoom 2 and
+ * zoom 1, to playtest-out/shots/<LOOK_TAG>-saplings-<name>.png. Checks the young trees
+ * and stumps cover the ground as drawn (`coverShares`, every frame the same picture).
+ * With LOOK_BEFORE, the before run's crops and these side by side in
+ * look-saplings-sheet.png (each shown at 2x).
+ */
+async function saplingsSheet() {
+  const T = 1000;
+  await farm((g, f, s) => {
+    s.day.clock.minutes = 600;
+    f.pos.x = 62 * 16;
+    f.pos.y = 10 * 16;
+  });
+  await sleepMs(400);
+  const BEFORE = process.env.LOOK_BEFORE;
+  const VIEWS = [
+    ["z2", 2, 56.5, 25, 192, 216, "block, zoom 2"],
+    ["z1", 1, 56.5, 25, 192, 216, "block, zoom 1"],
+  ];
+  const rows = [];
+  for (const [name, zoom, x, y, w, h, label] of VIEWS) {
+    await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        c.stopFollow();
+        c.removeBounds();
+        c.setZoom(a.zoom);
+        c.centerOn(a.x * 16, a.y * 16);
+        if (f.touch) f.touch.frozenAt = a.t;
+        if (f.ambient) f.ambient.frozenAt = a.t;
+      },
+      { x, y, zoom, t: T },
+    );
+    await sleepMs(300);
+    const clip = {
+      x: Math.round(640 - (w * zoom) / 2),
+      y: Math.round(400 - (h * zoom) / 2),
+      width: w * zoom,
+      height: h * zoom,
+    };
+    const shot = (await p.screenshot({ clip })).toString("base64");
+    writeFileSync(
+      `${OUT}/shots/${TAG}-saplings-${name}.png`,
+      Buffer.from(shot, "base64"),
+    );
+    const prev = BEFORE && `${OUT}/shots/${BEFORE}-saplings-${name}.png`;
+    if (prev && existsSync(prev))
+      rows.push([label, [readFileSync(prev).toString("base64"), shot]]);
+    else rows.push([label, [shot]]);
+    log(`saplings: ${name}`);
+  }
+  // What the scene drew for each young tree and stump (the texture key per tile).
+  const keys = await farm(
+    (g, f, s, a) => {
+      const out = [];
+      for (const y of a.ys)
+        for (const x of a.xs) {
+          const im = f.sprites.find(
+            (i) =>
+              Math.floor(i.x / 16) === x &&
+              Math.round(i.y) === (y + 1) * 16 &&
+              i.texture?.key?.match(/tree|stump/),
+          );
+          out.push(`${x},${y}: ${im?.texture.key ?? "-"}`);
+        }
+      return out;
+    },
+    { xs: SAPLING_XS, ys: SAPLING_YS },
+  );
+  log(`saplings drawn: ${keys.join("; ")}`);
+  // Each bush (stage 4) rustles as the touch code moves it: frames on the frozen clock at
+  // zoom 2, cropped round it, and the opacity check of the touch sheet (step 11.7a).
+  const FRAMES = [0, 80, 160, 240];
+  const BASE = 100000;
+  await farm(
+    (g, f, s, a) => {
+      const c = f.cameras.main;
+      c.setZoom(2);
+      c.centerOn(a.x * 16, a.y * 16);
+    },
+    { x: 56.5, y: 25 },
+  );
+  await sleepMs(300);
+  const rustle = [];
+  const bgs = new Map();
+  const frames = new Map();
+  for (const [r, y] of SAPLING_YS.entries()) {
+    const x = SAPLING_XS[3];
+    const key = `t:${x},${y}`;
+    const kind = await farm((g, f, s, a) => f.touch.kindOf(a) ?? "none", key);
+    await farm(
+      (g, f, s, a) => {
+        f.touch.frozenAt = a.base;
+        f.touch.poke(a.key, 0, 1);
+      },
+      { key, base: BASE },
+    );
+    const shots = [];
+    let clip;
+    for (const ms of FRAMES) {
+      const view = await farm(
+        (g, f, s, a) => {
+          f.touch.frozenAt = a.t;
+          const c = f.cameras.main;
+          return { x: c.worldView.x, y: c.worldView.y, zoom: c.zoom };
+        },
+        { t: BASE + ms },
+      );
+      await sleepMs(150);
+      clip = {
+        x: Math.round(((x + 0.5) * 16 - 18 - view.x) * view.zoom),
+        y: Math.round(((y + 1) * 16 + 4 - 46 - view.y) * view.zoom),
+        width: 36 * view.zoom,
+        height: 46 * view.zoom,
+      };
+      shots.push((await p.screenshot({ clip })).toString("base64"));
+    }
+    // Hidden: every sprite drawn for the tile (a redraw may have replaced the entry's).
+    const hide = (on) =>
+      farm(
+        (g, f, s, a) => {
+          f.touch.entries.get(a.key)?.image.setVisible(a.on);
+          for (const im of f.sprites)
+            if (
+              Math.floor(im.x / 16) === a.x &&
+              Math.round(im.y) === (a.y + 1) * 16 &&
+              im.texture?.key?.startsWith("tree-")
+            )
+              im.setVisible(a.on);
+        },
+        { key, x, y, on },
+      );
+    // A redraw (the clock's tick) between the hide and the shot shows the tree again:
+    // retry while the hidden shot still matches the rest frame.
+    let bg = shots[0];
+    for (let k = 0; k < 4 && bg === shots[0]; k++) {
+      await hide(false);
+      await sleepMs(200);
+      bg = (await p.screenshot({ clip })).toString("base64");
+    }
+    bgs.set(shots, bg);
+    await hide(true);
+    await farm((g, f) => {
+      f.touch.frozenAt = undefined;
+    });
+    await sleepMs(300);
+    // The frames side by side in one picture, so the strip fits the sheet's cells.
+    const strip = await p.evaluate(async (shots) => {
+      const ims = await Promise.all(
+        shots.map(async (b64) => {
+          const im = new Image();
+          im.src = `data:image/png;base64,${b64}`;
+          await im.decode();
+          return im;
+        }),
+      );
+      const c = document.createElement("canvas");
+      c.width = ims.reduce((w, im) => w + im.width + 4, 0);
+      c.height = ims[0].height;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#202020";
+      ctx.fillRect(0, 0, c.width, c.height);
+      let x = 0;
+      for (const im of ims) {
+        ctx.drawImage(im, x, 0);
+        x += im.width + 4;
+      }
+      return c.toDataURL("image/png").split(",")[1];
+    }, shots);
+    writeFileSync(
+      `${OUT}/shots/${TAG}-saplings-rustle-${r}.png`,
+      Buffer.from(strip, "base64"),
+    );
+    rustle.push([
+      `${SAPLING_KINDS[r]} bush (${kind})`,
+      [strip],
+      [`rustle ${FRAMES.join(", ")} ms`],
+    ]);
+    frames.set(strip, shots);
+  }
+  const cover = await coverShares(
+    rustle.map(([name, [strip]]) => {
+      const shots = frames.get(strip);
+      return [name, shots, bgs.get(shots)];
+    }),
+  );
+  // The dark crowns (pine, yew) must cover 97% in every frame, as the touch sheet's. The
+  // oak's and birch's lit leaves are within the helper's colour step of the grass, so a
+  // leaf slid 2 px over a lit patch counts as ground: their shares are logged, not judged
+  // (look at the strips).
+  let opaque = true;
+  for (const [k, [name, shares]] of cover.entries()) {
+    const judged = ["pine", "mahogany"].includes(SAPLING_KINDS[k]);
+    log(
+      `saplings: ${name} cover ${shares.map((v) => v.toFixed(3)).join(" ")}${judged ? "" : " (not judged)"}`,
+    );
+    if (judged && Math.min(...shares) < 0.97) opaque = false;
+  }
+  log(`saplings: rustle opacity check ${opaque ? "pass" : "FAIL"}`);
+  if (!opaque) errs.push("saplings: a rustling young tree drew with holes");
+  await farm((g, f) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+    f.cameras.main.setZoom(2);
+  });
+  if (!BEFORE) return;
+  await writeSheet(
+    [...rows, ...rustle],
+    ["before", "after"],
+    "art-source/build/review/look-saplings-sheet.png",
+    2,
+  );
+  log("saplings: art-source/build/review/look-saplings-sheet.png");
 }
