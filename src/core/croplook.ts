@@ -1,11 +1,18 @@
 /**
- * The generic crop pictures (note 119 step 11.4): every crop draws the leaf set or the
- * root set, four stages each, and its ripe stage takes the crop's own colour. Own art
- * per crop comes later (note 115 order). Pure: the scene turns these into textures.
+ * The generic crop pictures (note 119 steps 11.4 and 12.2): every crop draws the leaf,
+ * root, corn or grain set, four stages each, and its ripe stage takes the crop's own
+ * colour. Own art per crop comes later (note 115 order). Pure: the scene turns these
+ * into textures.
  */
 
-/** The two drawn sets: a fan of blades with fruit when ripe, or a root under leaves. */
-export type CropSet = "leaf" | "root";
+/**
+ * The drawn sets: a fan of blades with fruit when ripe, a root under leaves, and the two
+ * stalk sets, a tall corn stalk with cobs and thin stems with seed heads.
+ */
+export type CropSet = "leaf" | "root" | "corn" | "grain";
+
+/** Every set, in the order the crops sheet lists them. */
+export const CROP_SETS: readonly CropSet[] = ["leaf", "root", "corn", "grain"];
 
 /** Pictures per set: sown, sprout, growing, ripe (the game's `stageOf` stages). */
 export const CROP_LOOK_STAGES = 4;
@@ -25,6 +32,12 @@ export const ROOT_CROPS: readonly string[] = [
   "sweet-potato",
   "beet",
 ];
+
+/** Tall crops with a stalk of their own: the corn set (broad blades, cobs). */
+export const CORN_CROPS: readonly string[] = ["corn"];
+
+/** Tall grains: the grain set (thin stems, seed heads). */
+export const GRAIN_CROPS: readonly string[] = ["wheat"];
 
 /**
  * Each crop's ripe colour: the fruit colour of its placeholder picture (the scene's
@@ -64,7 +77,13 @@ export const RIPE_COLOURS: Readonly<Record<string, string>> = {
 export const RIPE_FALLBACK = "#e0c040";
 
 export const cropSetOf = (id: string): CropSet =>
-  ROOT_CROPS.includes(id) ? "root" : "leaf";
+  ROOT_CROPS.includes(id)
+    ? "root"
+    : CORN_CROPS.includes(id)
+      ? "corn"
+      : GRAIN_CROPS.includes(id)
+        ? "grain"
+        : "leaf";
 
 /** The sheet key of a set's stage; stage 0 has a watered picture. */
 export function cropStageKey(
@@ -121,15 +140,41 @@ const STEP_MIX: readonly [number, number][] = [
 const DARK: [number, number, number] = [20, 10, 24];
 const LIGHT: [number, number, number] = [255, 250, 230];
 
+/** The lightness (0 to 1, Rec. 601 weights) of an RGB colour. */
+export const lightnessOf = (c: readonly number[]): number =>
+  (0.299 * c[0]! + 0.587 * c[1]! + 0.114 * c[2]!) / 255;
+
+/** From this lightness a colour counts as pale, and its rim is darkened further. */
+const PALE_FROM = 0.55;
+/** Lightness at which the pale rim is as dark as it goes. */
+const PALE_FULL = 0.85;
+
+/**
+ * How pale a colour is, 0 (mid or dark) to 1 (white): the share of the way from
+ * `PALE_FROM` to `PALE_FULL`. It deepens the two darkest steps, so any pale crop colour
+ * keeps a dark outline against the leaves, not only a hand list of crops.
+ */
+export function paleness(c: readonly number[]): number {
+  const t = (lightnessOf(c) - PALE_FROM) / (PALE_FULL - PALE_FROM);
+  return Math.max(0, Math.min(1, t));
+}
+
 /**
  * The tint ramp for a crop, darkest first, as RGB triples: the ripe pictures' root
  * ramp is swapped for it step by step, so the shape's shading and its dark rim stay.
+ * A pale colour (cauliflower, garlic, parsnip) gets a darker rim and shade, so its
+ * outline reads against the plant.
  */
 export function ripeRamp(id: string): [number, number, number][] {
   const base = rgb(RIPE_COLOURS[id] ?? RIPE_FALLBACK);
-  return STEP_MIX.map(([dir, t]) =>
-    dir < 0 ? mix(base, DARK, t) : dir > 0 ? mix(base, LIGHT, t) : base,
-  );
+  const pale = paleness(base);
+  return STEP_MIX.map(([dir, t], step) => {
+    if (dir > 0) return mix(base, LIGHT, t);
+    if (dir === 0) return base;
+    // The rim (step 0) goes to near black, the shade (step 1) part of the way.
+    const deeper = step === 0 ? 0.26 : step === 1 ? 0.2 : 0;
+    return mix(base, DARK, Math.min(0.98, t + deeper * pale));
+  });
 }
 
 /** The ramp step a mask pixel's red channel stands for (the export writes step * 51). */

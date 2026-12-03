@@ -1,6 +1,7 @@
 import type Phaser from "phaser";
 import {
   CROP_LOOK_STAGES,
+  CROP_SETS,
   cropLookKey,
   cropSetOf,
   cropStageKey,
@@ -8,17 +9,14 @@ import {
   ripeCropKey,
   ripeRamp,
   tintStepOf,
-  type CropSet,
 } from "../core/croplook";
 import { dateOf } from "../core/calendar";
 import { isFarmMap } from "../core/farmtypes";
 import type { FarmScene } from "./FarmScene";
 
-const SETS: readonly CropSet[] = ["leaf", "root"];
-
 /**
- * The season whose generic crop pictures draw (note 119 step 11.4): on a farm map's
- * outdoor beds in spring, when the crops sheet gave every stage and both tint masks.
+ * The season whose generic crop pictures draw (note 119 steps 11.4 and 12.2): on a farm map's
+ * outdoor beds in spring, when the crops sheet gave every stage and every tint mask.
  * Otherwise undefined and the painted placeholders draw (the greenhouse, other maps
  * and seasons, or "Glimpse art off").
  */
@@ -27,7 +25,7 @@ export function cropLooks(farm: FarmScene): string | undefined {
   const season = dateOf(farm.state.day.clock.day).season;
   if (season !== "spring") return undefined;
   const t = farm.textures;
-  for (const set of SETS) {
+  for (const set of CROP_SETS) {
     if (!t.exists(cropTintKey(set, season))) return undefined;
     for (let s = 0; s < CROP_LOOK_STAGES; s++)
       if (!t.exists(cropStageKey(set, s, false, season))) return undefined;
