@@ -1745,6 +1745,12 @@ export class FarmScene extends Phaser.Scene {
       this.state.day.clock.minutes,
       this.pos.x,
       this.pos.y,
+      this.outdoorSoil
+        ? darkness(
+            dateOf(this.state.day.clock.day).season,
+            this.state.day.clock.minutes,
+          )
+        : 0,
     );
   }
 

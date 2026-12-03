@@ -1,16 +1,18 @@
 import {
   COTTAGE_ART,
+  COTTAGE_DETAILS,
   cottageDraws,
   cottageKey,
   houseOf,
   placeCottage,
 } from "../core/cottage";
-import { addPerchPicture } from "./ambient";
+import { addPerchPicture, footOrigin, setCottageDetails } from "./ambient";
 import { paintBoundaries } from "./art-boundaries";
 import { paintCliff } from "./art-cliff";
 import { artAnchor } from "./art-sheets";
 import { FADE_ALONE_DATA, WOOD_CANOPY_DATA } from "./art-terrain";
 import { sortDepth, tileDepth } from "./depth";
+import { footShadow } from "./shadows";
 import { isFarmMap } from "../core/farmtypes";
 import {
   TILE,
@@ -97,7 +99,48 @@ function paintCottage(env: MapArtEnv): Set<string> {
     footY: at.y,
     sortY: at.depthY,
   });
+  paintCottageDetails(env, at);
   return house.cells;
+}
+
+/**
+ * The cottage's details (note 119 step 12.15), on the spring farm when the objects sheet
+ * gave them: a water butt under a downpipe at the left corner and a woodpile at the right
+ * end, each with a soft shadow, and the chimney and window spots the ambient movement
+ * smokes and lights (`Ambient`). Look only: both stand against the walls on tiles the
+ * cottage's solid part already blocks, so no tile changes.
+ */
+function paintCottageDetails(
+  env: MapArtEnv,
+  at: ReturnType<typeof placeCottage>,
+): void {
+  const d = COTTAGE_DETAILS;
+  const stand = (
+    key: string,
+    spot: { x: number; feetY: number; w: number },
+    foot: number,
+  ) => {
+    if (!env.scene.textures.exists(key)) return;
+    const feet = at.top + spot.feetY;
+    env.add(footShadow(env.scene, at.left + spot.x + spot.w / 2, feet, foot));
+    // The sheet's foot point is the picture's bottom middle pixel; stand it on a whole pixel.
+    const image = env.scene.add.image(
+      at.left + spot.x + Math.floor(spot.w / 2),
+      feet,
+      key,
+    );
+    env.add(footOrigin(image, key).setDepth(sortDepth(feet)));
+  };
+  stand("water-butt-spring", d.butt, 13);
+  stand("woodpile-spring", d.woodpile, 18);
+  setCottageDetails(env.scene, {
+    smoke: { x: at.left + d.smoke.x, y: at.top + d.smoke.y },
+    windows: d.windows.map((w) => ({ x: at.left + w.x, y: at.top + w.y })),
+    spill: d.windows.map((w) => ({
+      x: at.left + w.x + 4,
+      y: at.top + COTTAGE_ART.baseRow + 4,
+    })),
+  });
 }
 
 /**

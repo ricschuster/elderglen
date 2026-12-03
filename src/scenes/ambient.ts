@@ -18,6 +18,7 @@ import {
   type PerchExtras,
   type PerchPicture,
 } from "../core/ambient";
+import { smokeAmount, smokePuff, SMOKE, windowGlow } from "../core/cottagelook";
 import { artAnchor } from "./art-sheets";
 import { DEPTH, sortDepth } from "./depth";
 
@@ -90,8 +91,34 @@ const PICTURES: Record<
   "ambient-glint-2": { rows: ["sws"], ink: { s: C.water6, w: C.water7 } },
 };
 
+/** The warm spill of a lit window on the ground (step 12.15): three soft ellipses, drawn in code. */
+const SPILL = { key: "cottage-spill", w: 44, h: 16 } as const;
+
+function ensureSpill(scene: Phaser.Scene): void {
+  if (scene.textures.exists(SPILL.key)) return;
+  const tex = scene.textures.createCanvas(SPILL.key, SPILL.w, SPILL.h);
+  if (!tex) return;
+  const ctx = tex.getContext();
+  ctx.fillStyle = "rgba(255, 210, 122, 0.07)";
+  for (let i = 1; i <= 3; i++) {
+    ctx.beginPath();
+    ctx.ellipse(
+      SPILL.w / 2,
+      SPILL.h / 2,
+      (SPILL.w / 2) * (i / 3),
+      (SPILL.h / 2) * (i / 3),
+      0,
+      0,
+      Math.PI * 2,
+    );
+    ctx.fill();
+  }
+  tex.refresh();
+}
+
 /** Make the glint pictures once (drawn in code, a few pixels each). */
 export function ensureAmbientTextures(scene: Phaser.Scene): void {
+  ensureSpill(scene);
   for (const [key, { rows, ink }] of Object.entries(PICTURES)) {
     if (scene.textures.exists(key)) continue;
     const w = Math.max(...rows.map((r) => r.length));
@@ -114,7 +141,7 @@ export function ensureAmbientTextures(scene: Phaser.Scene): void {
  * The origin of a sheet picture on its foot point (the name file's anchor): whole pixels,
  * so a mirrored picture stays on the same pixels (the sheet's cells have odd widths).
  */
-function footOrigin(
+export function footOrigin(
   image: Phaser.GameObjects.Image,
   key: string,
 ): Phaser.GameObjects.Image {
@@ -122,6 +149,26 @@ function footOrigin(
   const [ax, ay] = artAnchor(key) ?? [Math.floor(width / 2), height - 1];
   return image.setOrigin(ax / width, (ay + 1) / height);
 }
+
+/**
+ * The origin of a sheet picture on its top left pixel (the name file's anchor), for a
+ * picture placed by its corner, such as the lit panes over a window.
+ */
+function cornerOrigin(
+  image: Phaser.GameObjects.Image,
+  key: string,
+): Phaser.GameObjects.Image {
+  const { width, height } = image.frame;
+  const [ax, ay] = artAnchor(key) ?? [0, 0];
+  return image.setOrigin(ax / width, ay / height);
+}
+
+const SMOKE_KEYS = [
+  "smoke-spring-a",
+  "smoke-spring-b",
+  "smoke-spring-c",
+] as const;
+const LIT_KEY = "cottage-lit-spring";
 
 /** The drawn songbird and butterflies (note 119 step 12.18), keys of `art/objects/ambient-spring`. */
 const BIRD_KEYS: Record<BirdFrame, string> = {
@@ -166,6 +213,27 @@ const perchPictures = new WeakMap<Phaser.Scene, PerchPicture[]>();
 
 export function resetPerchPictures(scene: Phaser.Scene): void {
   perchPictures.set(scene, []);
+  cottageDetails.delete(scene);
+}
+
+/**
+ * Where the cottage's chimney and windows are on this map (world pixels), left by the
+ * structure pass when the cottage draws (note 119 step 12.15) and read when the ambient
+ * sprites are made: the smoke's start, the top left of each window's lit panes, and the
+ * ground under each window for the warm spill.
+ */
+export interface CottageDetails {
+  smoke: { x: number; y: number };
+  windows: { x: number; y: number }[];
+  spill: { x: number; y: number }[];
+}
+const cottageDetails = new WeakMap<Phaser.Scene, CottageDetails>();
+
+export function setCottageDetails(
+  scene: Phaser.Scene,
+  details: CottageDetails,
+): void {
+  cottageDetails.set(scene, details);
 }
 
 /** Offer a drawn picture to the birds: its sheet key, where its bottom middle stands, and how it sorts. */
@@ -195,6 +263,12 @@ export class Ambient {
   private padState: number[] = [];
   private glintState: number[] = [];
   private flowerState: number[] = [];
+  /** The chimney's smoke puffs, the lit panes, the warm spill under them (step 12.15). */
+  private smoke: Phaser.GameObjects.Image[] = [];
+  private smokeAt?: { x: number; y: number };
+  private lit: Phaser.GameObjects.Image[] = [];
+  private spill: Phaser.GameObjects.Image[] = [];
+  private glowState = -1;
   /** The scene to make the butterflies and birds in, until they are made. */
   private pending?: Phaser.Scene;
   /** For look scripts: when set, the clock the motion reads, in place of the scene's. */
@@ -221,6 +295,12 @@ export class Ambient {
   load(scene: Phaser.Scene, src: AmbientSources | undefined): void {
     for (const f of this.flies) f.image.destroy();
     for (const im of this.birdImages) im.destroy();
+    for (const im of [...this.smoke, ...this.lit, ...this.spill]) im.destroy();
+    this.smoke = [];
+    this.lit = [];
+    this.spill = [];
+    this.smokeAt = undefined;
+    this.glowState = -1;
     this.flies = [];
     this.birdImages = [];
     this.birds = undefined;
@@ -242,6 +322,7 @@ export class Ambient {
     ensureAmbientTextures(scene);
     // Without the ambient sheet (no glimpse art) there is nothing to draw.
     if (!scene.textures.exists(BIRD_KEYS.sit)) return;
+    this.spawnCottage(scene);
     this.flies = butterflies(src.patches, src.seed).map((b) => {
       const image = scene.add.image(0, 0, flyKey(b.index, 0)).setVisible(false);
       this.adopt(image);
@@ -259,8 +340,75 @@ export class Ambient {
     }
   }
 
-  /** Move everything to `now`; `minutes` is the day clock, (px, py) the player's feet. */
-  update(now: number, minutes: number, px: number, py: number): void {
+  /**
+   * The chimney's puffs and the lit windows, where the structure pass left a cottage
+   * (step 12.15) and the sheet has the pictures. The panes and spill draw over the dusk
+   * wash so they read as light; the smoke over the roof, under the wash.
+   */
+  private spawnCottage(scene: Phaser.Scene): void {
+    const at = cottageDetails.get(scene);
+    if (!at || !scene.textures.exists(LIT_KEY)) return;
+    this.smokeAt = at.smoke;
+    for (let i = 0; i < SMOKE.puffs; i++) {
+      const image = scene.add
+        .image(0, 0, SMOKE_KEYS[0])
+        .setVisible(false)
+        .setDepth(DEPTH.above - 1);
+      this.adopt(image);
+      this.smoke.push(image);
+    }
+    for (const w of at.windows) {
+      const image = cornerOrigin(scene.add.image(w.x, w.y, LIT_KEY), LIT_KEY)
+        .setVisible(false)
+        .setAlpha(0)
+        .setDepth(DEPTH.glow + 1);
+      this.adopt(image);
+      this.lit.push(image);
+    }
+    for (const g of at.spill) {
+      const image = scene.add
+        .image(g.x, g.y, SPILL.key)
+        .setVisible(false)
+        .setAlpha(0)
+        .setDepth(DEPTH.glow + 0.5);
+      this.adopt(image);
+      this.spill.push(image);
+    }
+  }
+
+  /** Move the smoke to `t`: a few puffs, thinned by the hour, leaning with a gust. */
+  private stepSmoke(t: number, minutes: number, seed: number): void {
+    const at = this.smokeAt;
+    if (!at) return;
+    const amount = smokeAmount(minutes);
+    const gust = this.wind ? this.wind.strength(t, at.x, at.y) : 0;
+    this.smoke.forEach((image, i) => {
+      const p = amount > 0 ? smokePuff(seed, i, t, gust) : undefined;
+      const alpha = p ? p.alpha * amount : 0;
+      image.setVisible(alpha > 0.01);
+      if (!p || alpha <= 0.01) return;
+      const key = SMOKE_KEYS[p.frame];
+      if (image.texture.key !== key) image.setTexture(key);
+      footOrigin(image, key)
+        .setPosition(at.x + p.x, at.y + p.y)
+        .setAlpha(alpha);
+    });
+  }
+
+  /** Light the windows with the dusk: set only when the glow's step changes. */
+  private stepWindows(dark: number): void {
+    const glow = windowGlow(dark);
+    if (glow === this.glowState) return;
+    this.glowState = glow;
+    for (const image of [...this.lit, ...this.spill])
+      image.setVisible(glow > 0).setAlpha(glow);
+  }
+
+  /**
+   * Move everything to `now`; `minutes` is the day clock, (px, py) the player's feet and
+   * `dark` the outdoor darkness (0 day to 1 night, the dusk wash's own value).
+   */
+  update(now: number, minutes: number, px: number, py: number, dark = 0): void {
     const src = this.src;
     if (!src) return;
     if (this.pending) {
@@ -268,6 +416,8 @@ export class Ambient {
       this.pending = undefined;
     }
     const t = this.frozenAt ?? now;
+    this.stepSmoke(t, minutes, src.seed);
+    this.stepWindows(dark);
     src.pads.forEach((p, i) => {
       const dy = padBob(src.seed, i, t);
       if (dy === this.padState[i] || !p.image.active) return;

@@ -27,6 +27,7 @@ import { potLook, potsOf } from "../core/gardenpot";
 import { festivalDayToday, isFestivalMap } from "../core/festivals";
 import { cropById } from "../core/crops";
 import { DEPTH, tileDepth } from "./depth";
+import { footShadow } from "./shadows";
 import { FARM_STORE } from "../core/mapstore";
 import { isFarmMap } from "../core/farmtypes";
 import { LOCAL_PLAYER } from "../core/players";
@@ -766,6 +767,11 @@ export function drawMailbox(farm: FarmScene): void {
   const looks = clutterLooks(farm);
   const key = looks && mailboxLookKey(flagUp, looks);
   if (key && farm.textures.exists(key)) {
+    // A soft shadow under the post, so it stands by the cottage and not like the bin
+    // (step 12.20; the picture's post is its middle, a pixel left of the tile's).
+    const shadow = footShadow(farm, x + ts / 2 - 1, y + ts, 10);
+    farm.uiCamera.ignore(shadow);
+    farm.sprites.push(shadow);
     const image = farm.add
       .image(x + ts / 2, y + ts, key)
       .setOrigin(0.5, 1)
