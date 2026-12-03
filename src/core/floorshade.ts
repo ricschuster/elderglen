@@ -11,7 +11,7 @@ export const FLOOR_SHADES: Readonly<Record<Season, string>> = {
   spring: "rgb(92, 104, 96)",
   summer: "rgb(92, 104, 96)",
   fall: "rgb(104, 104, 108)",
-  winter: "rgb(150, 160, 204)",
+  winter: "rgb(172, 180, 212)",
 };
 
 /** The multiply colour of the woodland floor in `season`. */

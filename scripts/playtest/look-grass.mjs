@@ -1660,6 +1660,18 @@ async function summerSheet() {
     ["small pond", 73, 25, 2, 240, 176],
     ["yard, zoom 1", 62, 18, 1, 560, 340],
   ];
+  // Note 120 package 3 (LOOK_P3=1 with LOOK_SEASONS=1): the woodland floor, the cliff,
+  // a meadow and the yard, to seasons-p3.png.
+  const p3 = process.env.LOOK_P3 === "1";
+  if (p3)
+    VIEWS.splice(
+      0,
+      VIEWS.length,
+      ["west woods", 3, 30, 2, 200, 200],
+      ["cliff", 24, 6, 2, 320, 200],
+      ["meadow, west edge", 8, 21, 2, 320, 200],
+      ["yard and cottage", 62, 12, 2, 320, 200],
+    );
   const shots = [];
   const seasons = allSeasons
     ? ["spring", "summer", "fall", "winter"]
@@ -1716,7 +1728,7 @@ async function summerSheet() {
   );
   const rows = VIEWS.map(([label], i) => [label, shots.map((r) => r[i])]);
   const out = allSeasons
-    ? "art-source/build/review/seasons-p2.png"
+    ? `art-source/build/review/seasons-${p3 ? "p3" : "p2"}.png`
     : "art-source/build/review/look-summer-sheet.png";
   await writeSheet(rows, seasons, out, 1);
   log(`summer: ${out}`);

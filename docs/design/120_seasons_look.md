@@ -174,3 +174,22 @@ colour) reads too red in fall.
     views (yard, a meadow, the hedge gap, beds, south bed, pond, yard at zoom 1) in the four
     seasons side by side, from `LOOK_SEASONS=1 node scripts/playtest/look-grass.mjs` (it
     closes the orders board a season's first morning may open).
+- Package 3, season floor, cliff and ambient (2026-12-03): the woodland floor multiply is
+  per season, `src/core/floorshade.ts` (`floorShade(season)`, unit test
+  `tests/floorshade.test.ts`), used by the edge woods and the cliff's top band. Spring and
+  summer `rgb(92, 104, 96)` (summer kept); fall `rgb(104, 104, 108)` (near neutral, so the
+  tawny pasture goes dark brown, not olive or red); winter `rgb(172, 180, 212)` (lilac blue
+  shade over the snow; a first try at `rgb(150, 160, 204)` read too saturated blue).
+  - Cliff: `art-cliff.ts` already draws the season's pieces (`cliffKey(p, env.season)`) and
+    the stone stays as is; the four season look shot showed nothing wrong, so only its floor
+    band took the new shade.
+  - Ambient: `AmbientSources` gained `season`; the bird, smoke and lit pane keys go through
+    `glimpseKey` for it (the sheets `ambient-<season>` already load with the others). The
+    ambient already ran in all four seasons (the ground painter sets sources whenever the
+    glimpse art draws). Judgement call: butterflies in spring and summer only (none in fall
+    or winter); the bird and the chimney smoke in all seasons.
+  - Winter wildflowers: the meadow flower stamps are skipped in winter in the ground
+    painter (the grass tufts stay); weed objects untouched (gameplay).
+  - Look script: `LOOK_SEASONS=1 LOOK_P3=1 node scripts/playtest/look-grass.mjs` shoots west
+    woods, cliff, meadow and yard.
+  - Review: `art-source/build/review/seasons-p3.png` (git-ignored).
