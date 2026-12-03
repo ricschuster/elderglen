@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   barInsetH,
+  barRoom,
   baseZoom,
   cameraBounds,
   clampPercent,
@@ -213,5 +214,23 @@ describe("hudSlot (note 102)", () => {
         hudContentW(slot) * hudScale(100, false, w, hudContentW(slot)),
       ).toBeLessThanOrEqual(w + 1e-6);
     }
+  });
+});
+
+describe("barRoom (note 119 step 12.22)", () => {
+  it("gives only the bar's height at the foot of an outdoor map", () => {
+    expect(barRoom(36)).toEqual({ left: 0, right: 0, top: 0, bottom: 36 });
+  });
+
+  it("lets a 1280 by 1040 map scroll its last row clear of a 72 px bar at zoom 2", () => {
+    const bar = (barInsetH(64) * 1) / 2;
+    const world = padRect({ x: 0, y: 0, w: 1280, h: 1040 }, barRoom(bar));
+    const b = cameraBounds(world.w, world.h, 640, 400, world.x, world.y);
+    expect(b.y + b.h).toBe(1040 + 36);
+  });
+
+  it("gives none on touch, where the bar is 0", () => {
+    expect(barRoom(0).bottom).toBe(0);
+    expect(barRoom(-4).bottom).toBe(0);
   });
 });

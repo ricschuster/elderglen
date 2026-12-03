@@ -278,6 +278,7 @@ import { PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
 import { UI_SIZE_KEY, WORLD_ZOOM_KEY } from "./panel";
 import {
   barInsetH,
+  barRoom,
   cameraBounds,
   cornerScroll,
   hudScale,
@@ -2052,6 +2053,9 @@ export class FarmScene extends Phaser.Scene {
     if (margin) {
       const bar = touchProfile ? 0 : (barInsetH(slot) * scale) / zoom;
       world = padRect(world, marginPad(margin, ts, bar, SOUTH_VIEW_ROWS));
+    } else if (this.outdoorWorld && !touchProfile) {
+      // Step 12.22: no woods drawn, so the bar's height of black under the south row.
+      world = padRect(world, barRoom((barInsetH(slot) * scale) / zoom));
     }
     const b = cameraBounds(
       world.w,
