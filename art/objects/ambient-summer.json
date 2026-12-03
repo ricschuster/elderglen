@@ -1,0 +1,35 @@
+{
+  "cell": [11, 10],
+  "names": [
+    "bird-summer-sit",
+    "bird-summer-peck",
+    "bird-summer-up",
+    "bird-summer-down",
+    "butterfly-summer-blue-open",
+    "butterfly-summer-blue-closed",
+    "butterfly-summer-red-open",
+    "butterfly-summer-red-closed",
+    "butterfly-summer-cream-open",
+    "butterfly-summer-cream-closed",
+    "smoke-summer-a",
+    "smoke-summer-b",
+    "smoke-summer-c",
+    "cottage-lit-summer"
+  ],
+  "anchors": {
+    "bird-summer-sit": [5, 9],
+    "bird-summer-peck": [5, 9],
+    "bird-summer-up": [5, 9],
+    "bird-summer-down": [5, 9],
+    "butterfly-summer-blue-open": [5, 9],
+    "butterfly-summer-blue-closed": [5, 9],
+    "butterfly-summer-red-open": [5, 9],
+    "butterfly-summer-red-closed": [5, 9],
+    "butterfly-summer-cream-open": [5, 9],
+    "butterfly-summer-cream-closed": [5, 9],
+    "smoke-summer-a": [5, 9],
+    "smoke-summer-b": [5, 9],
+    "smoke-summer-c": [5, 9],
+    "cottage-lit-summer": [1, 6]
+  }
+}

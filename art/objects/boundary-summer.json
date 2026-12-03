@@ -1,0 +1,33 @@
+{
+  "cell": [16, 32],
+  "names": [
+    "boundary-summer-wall-a",
+    "boundary-summer-wall-b",
+    "boundary-summer-wall-end-l",
+    "boundary-summer-wall-end-r",
+    "boundary-summer-wall-side-a",
+    "boundary-summer-wall-side-b",
+    "boundary-summer-post-a",
+    "boundary-summer-post-b",
+    "boundary-summer-rail",
+    "boundary-summer-hedge-a",
+    "boundary-summer-hedge-b",
+    "boundary-summer-hedge-end-l",
+    "boundary-summer-hedge-end-r"
+  ],
+  "anchors": {
+    "boundary-summer-wall-a": [8, 31],
+    "boundary-summer-wall-b": [8, 31],
+    "boundary-summer-wall-end-l": [8, 31],
+    "boundary-summer-wall-end-r": [8, 31],
+    "boundary-summer-wall-side-a": [8, 31],
+    "boundary-summer-wall-side-b": [8, 31],
+    "boundary-summer-post-a": [8, 31],
+    "boundary-summer-post-b": [8, 31],
+    "boundary-summer-rail": [8, 31],
+    "boundary-summer-hedge-a": [8, 31],
+    "boundary-summer-hedge-b": [8, 31],
+    "boundary-summer-hedge-end-l": [8, 31],
+    "boundary-summer-hedge-end-r": [8, 31]
+  }
+}

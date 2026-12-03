@@ -4,7 +4,11 @@
 Reads the indexed source PNGs in art-source/ and writes RGBA sheets with their note 115
 name files into art/, rendered on the `home` palette variant
 (art-source/palette/elderglen-home.gpl), the same way `px render --palette home` does
-(px.read_indexed, px.variant_palette, px.to_rgba). Rerunnable and deterministic: the same
+(px.read_indexed, px.variant_palette, px.to_rgba). Each sheet is written once per season in
+SEASONS: spring on `home`, summer on `home-summer` (note 119 step 12.11: the spring
+pictures recoloured, ADR 0019 seasons as variants). The tables below name the spring keys;
+the summer sheets have the same layout, `summer` in place of `spring` in every sheet name
+and key (art/trees/trees-summer.png, tree-oak-grown-summer, and so on). Rerunnable and deterministic: the same
 sources always give byte identical files. `npm run art:export` runs it and then Prettier
 over the name files.
 
@@ -117,7 +121,14 @@ OUT = os.path.join(ROOT, "art")
 sys.path.insert(0, os.path.join(SRC, "tools"))
 import px  # noqa: E402  (art-source/tools/px.py: palette, reading, recolour tables)
 
-VARIANT = "home"
+# Season, palette variant: every sheet is written once per season (step 12.11).
+SEASONS = [("spring", "home"), ("summer", "home-summer")]
+SEASON = "spring"  # the season being written; write() renames the spring keys to it
+
+
+def seasoned(key):
+    """A spring sheet name or key renamed to the season being written."""
+    return key if SEASON == "spring" else key.replace("spring", SEASON, 1)
 with open(os.path.join(SRC, "terrain", "meadow-stamps.json")) as _f:
     MEADOW = json.load(_f)
 COLUMNS = 16  # note 115: 16 cells to a row
@@ -276,6 +287,10 @@ def pack(cells, cell):
 
 
 def write(family, name, rgba, cell, names, anchors=None, sizes=None):
+    name = seasoned(name)
+    names = [seasoned(n) for n in names]
+    anchors = anchors and {seasoned(k): v for k, v in anchors.items()}
+    sizes = sizes and {seasoned(k): v for k, v in sizes.items()}
     d = os.path.join(OUT, family)
     os.makedirs(d, exist_ok=True)
     png = os.path.join(d, name + ".png")
@@ -462,7 +477,12 @@ def meadow(rules, pal):
 
 
 def main():
-    pal = px.variant_palette(VARIANT)
+    global SEASON
+    for SEASON, variant in SEASONS:
+        export(px.variant_palette(variant))
+
+
+def export(pal):
     rules = px.load_rules()
     objects("trees", "trees-spring", TREES, pal)
     tree_parts(pal)
