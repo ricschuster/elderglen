@@ -1,0 +1,39 @@
+{
+  "cell": [28, 40],
+  "names": [
+    "tree-oak-seed-spring",
+    "tree-oak-sprout-spring",
+    "tree-oak-sapling-spring",
+    "tree-oak-bush-spring",
+    "tree-birch-seed-spring",
+    "tree-birch-sprout-spring",
+    "tree-birch-sapling-spring",
+    "tree-birch-bush-spring",
+    "tree-pine-seed-spring",
+    "tree-pine-sprout-spring",
+    "tree-pine-sapling-spring",
+    "tree-pine-bush-spring",
+    "tree-yew-seed-spring",
+    "tree-yew-sprout-spring",
+    "tree-yew-sapling-spring",
+    "tree-yew-bush-spring"
+  ],
+  "anchors": {
+    "tree-oak-seed-spring": [14, 39],
+    "tree-oak-sprout-spring": [13, 39],
+    "tree-oak-sapling-spring": [14, 39],
+    "tree-oak-bush-spring": [14, 39],
+    "tree-birch-seed-spring": [14, 39],
+    "tree-birch-sprout-spring": [14, 39],
+    "tree-birch-sapling-spring": [14, 39],
+    "tree-birch-bush-spring": [14, 39],
+    "tree-pine-seed-spring": [14, 39],
+    "tree-pine-sprout-spring": [13, 39],
+    "tree-pine-sapling-spring": [14, 39],
+    "tree-pine-bush-spring": [14, 39],
+    "tree-yew-seed-spring": [14, 39],
+    "tree-yew-sprout-spring": [13, 39],
+    "tree-yew-sapling-spring": [14, 39],
+    "tree-yew-bush-spring": [14, 39]
+  }
+}

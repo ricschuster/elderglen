@@ -12,6 +12,10 @@ Sheets (keys carry the season, so no key is in two sheets):
 
   art/trees/trees-spring.png      tree-<kind>-grown-spring, 48 by 80 cells, each picture
                                   bottom centre, the trunk base anchor at (24, 79)
+  art/trees/young-spring.png      tree-<kind>-<seed|sprout|sapling|bush>-spring (note 119
+                                  step 12.9): the young stages 1 to 4 of the four trees,
+                                  28 by 40 cells, each picture bottom centre, anchored there;
+                                  a sheet of its own so the grown trees' cell stays as it is
   art/buildings/buildings-spring  building-cottage-spring, one 118 by 70 cell
   art/buildings/greenhouse-spring building-greenhouse-ruin-spring and
                                   building-greenhouse-spring (note 119 step 11.1), 96 by
@@ -22,6 +26,8 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   stump-large-spring and log-hollow-spring (step 10.7),
                                   twig-spring-<a..d>, mailbox-spring and
                                   mailbox-spring-flag (step 11.8a; the boulders redrawn),
+                                  stump-felled-<birch|pine|yew>-spring (step 12.9; the
+                                  oak's stump is stump-felled-spring),
                                   32 by 28 cells, each picture bottom centre, anchored
                                   there
   art/objects/cliff-spring        cliff-spring-<a..d>, -foot, -end-l, -end-r (16 by 52) and
@@ -107,6 +113,13 @@ TREES = [
     ("tree-pine-grown-spring", "objects/pine.png", (24, 79)),
     ("tree-yew-grown-spring", "objects/yew.png", (24, 63)),
 ]
+# Young trees (step 12.9): the rules' stages 1 to 4 drawn as seed, sprout, sapling and bush
+# (young-trees-seed.py), anchored at the bottom centre.
+YOUNG = [
+    (f"tree-{art}-{look}-spring", f"objects/young-{art}-{look}.png")
+    for art in ("oak", "birch", "pine", "yew")
+    for look in ("seed", "sprout", "sapling", "bush")
+]
 BUILDINGS = [("building-cottage-spring", "objects/cottage.png", (59, 69))]
 # The greenhouse (step 11.1): the day 1 ruin and the house the Larder reward repairs.
 GREENHOUSE = [
@@ -141,6 +154,10 @@ CLUTTER = [
     ("twig-spring-d", "objects/twig-d.png"),
     ("mailbox-spring", "objects/mailbox.png"),
     ("mailbox-spring-flag", "objects/mailbox-flag.png"),
+    # Step 12.9: the stump a felled birch, pine or yew leaves (young-trees-seed.py).
+    ("stump-felled-birch-spring", "objects/stump-felled-birch.png"),
+    ("stump-felled-pine-spring", "objects/stump-felled-pine.png"),
+    ("stump-felled-yew-spring", "objects/stump-felled-yew.png"),
 ]
 # The north edge (step 11.2): the rock face pieces along the band, the ends by the
 # Forest gap, the foot above the side woods and the cave's mouth.
@@ -377,6 +394,11 @@ def main():
     pal = px.variant_palette(VARIANT)
     rules = px.load_rules()
     objects("trees", "trees-spring", TREES, pal)
+    young = []
+    for key, src in YOUNG:
+        h, w = px.read_indexed(os.path.join(SRC, src)).shape
+        young.append((key, src, (w // 2, h - 1)))
+    objects("trees", "young-spring", young, pal)
     objects("buildings", "buildings-spring", BUILDINGS, pal)
     objects("buildings", "greenhouse-spring", GREENHOUSE, pal)
     clutter = []
