@@ -2,6 +2,7 @@ import { placeGround, type PlacedPiece } from "../core/dualgrid";
 import { isFarmMap } from "../core/farmtypes";
 import { pickWoodTrees, WOOD_KIND_WEIGHTS } from "../core/edgewoods";
 import { lilyPads } from "../core/lilypads";
+import { glintSpots, perchSpots, seedOf } from "../core/ambient";
 import {
   GRASS_DECOR_STAMPS,
   grassZones,
@@ -16,6 +17,11 @@ import {
   type MeadowMap,
 } from "../core/meadows";
 import { grownArtKey } from "../core/treeart";
+import {
+  type AmbientSources,
+  ensureAmbientTextures,
+  setAmbientSources,
+} from "./ambient";
 import { artAnchor } from "./art-sheets";
 import { DEPTH, sortDepth } from "./depth";
 import { footShadowKey, SHADOW_DROP, trunkBase } from "./footshadow";
@@ -43,7 +49,10 @@ import {
 export const terrainPass: MapArtPass = {
   paint(env) {
     // A new map: the live soil layer is the old map's until this map's ground makes one.
-    if (env.index === 0) setSoilLayer(env.scene, undefined);
+    if (env.index === 0) {
+      setSoilLayer(env.scene, undefined);
+      setAmbientSources(env.scene, undefined);
+    }
     if (!env.outdoors) return;
     const woods = paintWoods(env);
     const ground = paintGround(env);
@@ -77,25 +86,58 @@ const LILY_KEYS = ["a", "b", "c", "d", "e"].map((n) => `lily-spring-${n}`);
 /** The water sheet's open water variant that carries the old lily stamp. */
 const LILY_VARIANT = "full-v3";
 
-/** The lily pads in their clusters on open water, each on its leaf's middle. */
+/**
+ * The lily pads in their clusters on open water, each on its leaf's middle: sprites just
+ * over the ground layer, so they can bob (note 119 step 11.7b). Returns them at rest.
+ */
 function drawLilies(
   env: MapArtEnv,
   isWater: (x: number, y: number) => boolean,
-): void {
-  for (const pad of lilyPads(
-    env.width,
-    env.height,
-    env.ts,
-    isWater,
-    LILY_KEYS.length,
-  )) {
-    const key = LILY_KEYS[pad.picture]!;
-    const [ax, ay] = artAnchor(key) ?? [0, 0];
-    const source = env.scene.textures
-      .get(key)
-      .getSourceImage() as CanvasImageSource;
-    env.ctx.drawImage(source, pad.x - ax, pad.y - ay);
-  }
+): AmbientSources["pads"] {
+  const depth = DEPTH.map + env.index * 0.01 + 0.006;
+  return lilyPads(env.width, env.height, env.ts, isWater, LILY_KEYS.length).map(
+    (pad) => {
+      const key = LILY_KEYS[pad.picture]!;
+      const [ax, ay] = artAnchor(key) ?? [0, 0];
+      const image = env.add(
+        env.scene.add
+          .image(pad.x - ax, pad.y - ay, key)
+          .setOrigin(0, 0)
+          .setDepth(depth),
+      );
+      return { image, y: pad.y - ay };
+    },
+  );
+}
+
+/**
+ * The water's glint sprites (step 11.7b), hidden until `Ambient` shows them, just under
+ * the pads.
+ */
+function drawGlints(
+  env: MapArtEnv,
+  isWater: (x: number, y: number) => boolean,
+  seed: number,
+  pads: AmbientSources["pads"],
+): AmbientSources["glints"] {
+  ensureAmbientTextures(env.scene);
+  const depth = DEPTH.map + env.index * 0.01 + 0.003;
+  const middles = pads.map((p) => ({
+    x: p.image.x + p.image.width / 2,
+    y: p.y + p.image.height / 2,
+  }));
+  return glintSpots(env.width, env.height, env.ts, isWater, seed, middles).map(
+    (glint) => ({
+      glint,
+      image: env.add(
+        env.scene.add
+          .image(glint.x, glint.y, "ambient-glint-2")
+          .setOrigin(0, 0)
+          .setDepth(depth)
+          .setVisible(false),
+      ),
+    }),
+  );
 }
 
 /** A sheet's piece names (the key without its prefix). */
@@ -175,9 +217,13 @@ function paintGround(env: MapArtEnv): boolean {
   };
   draw(env.ctx, earth, GROUND_SHEETS.earth);
   draw(env.ctx, path, GROUND_SHEETS.path);
+  const seed = seedOf(env.mapId);
+  let pads: AmbientSources["pads"] = [];
+  let glints: AmbientSources["glints"] = [];
   if (water) {
     draw(env.ctx, water, WATER_SHEETS.water);
-    if (lilies.length === LILY_KEYS.length) drawLilies(env, isWater);
+    if (lilies.length === LILY_KEYS.length) pads = drawLilies(env, isWater);
+    glints = drawGlints(env, isWater, seed, pads);
   } else stampPlaceholder(env, TILES_KEY, [TILE.water]);
 
   // The lip (rules `lip`): what lies under the grass shade mask, one step down. RGBA
@@ -223,6 +269,24 @@ function paintGround(env: MapArtEnv): boolean {
     env.add(layer.image);
     setSoilLayer(env.scene, layer);
   }
+  // What the ambient movement needs (step 11.7b): the pads, glints, meadows and perches.
+  const meadow = meadowMapOf(env, isGrass);
+  setAmbientSources(env.scene, {
+    seed,
+    width: width * ts,
+    height: height * ts,
+    ts,
+    pads,
+    glints,
+    patches: meadowPatches(meadow, env.mapId),
+    perches: perchSpots(
+      width,
+      height,
+      ts,
+      (x, y) => meadow.grass(x, y) && !meadow.farmland?.(x, y),
+      seed,
+    ),
+  });
   return true;
 }
 

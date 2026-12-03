@@ -134,3 +134,20 @@ export class Wobbles {
     this.live.delete(key);
   }
 }
+
+/** A touch wobble plus the wind's sway (step 11.7b) never moves a top part further. */
+export const MAX_OFFSET = 3;
+
+/**
+ * The top part's offset with the wind's sway added to the touch wobble, in whole pixels,
+ * at most `MAX_OFFSET` either way: the two add rather than one replacing the other.
+ */
+export function combinedOffset(wobble: number, sway: number): number {
+  const v = Math.max(-MAX_OFFSET, Math.min(MAX_OFFSET, wobble + sway));
+  return v === 0 ? 0 : v;
+}
+
+/** What the wind sways a touch kind as: a tree's canopy, or a weed, tuft or bush. */
+export function swayKindOf(kind: TouchKind): "tree" | "grass" {
+  return kind === "tree" ? "tree" : "grass";
+}
