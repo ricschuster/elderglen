@@ -1394,3 +1394,67 @@ same shape: what was built, numbers, tests, the review image and its command, we
   - The Forest gap's top is covered by canopies of the margin trees beside it, so its end
     is hidden rather than shown as an edge; the south exit's end lies below what the
     camera shows (12 rows deep, 4 shown), so only the east road's end is seen as a cap.
+- **Step 12.19, trees as two pictures (2026-12-02).** Item 19: a shake or a gust bends a
+  tree's canopy over a still trunk instead of sliding the top 60% as one block, and a tree
+  faded over the player shows its motion. Look only: no rule, map, collision or save
+  changed; nothing turns (step 11.7a), every offset is whole pixels.
+  - **Art.** `npm run art:export` adds `art/trees/trees-parts-spring` (`tree_parts` in
+    `scripts/art/export_glimpse.py`): `tree-<kind>-grown-spring-trunk` and `-crown` for the
+    oak, birch, pine and yew, in the grown trees' 48 by 80 cell and anchor. The crown is the
+    full picture where the tree's mass map (`<kind>-mass.png`) is painted; the trunk is the
+    full picture elsewhere and the wood layer (`<kind>-wood.png`) under the crown, so a
+    bent crown shows its limbs, not a hole. The export refuses to write unless the two over
+    each other are the full picture, pixel for pixel. No source PNG changed.
+    `art/README.md` lists the sheet; `treePartKeys` in `src/core/treeart.ts` names the keys.
+  - **Bend** (`bendBands` in `src/core/touchmotion.ts`): the moving rows split into runs of
+    equal offset, the top row the full offset, the bottom row (where the crown meets the
+    trunk, or a weed's tips its foot) 0, each row between its height share to the power
+    `BEND_POWER` (0.7, so most of a canopy moves and only its lowest rows stay), rounded.
+    Neighbouring runs differ by one pixel, so a 2 px swing is three bands (2, 1, 0) and the
+    3 px cap four. The curves, timings, the 3 px cap and `combinedOffset` are unchanged.
+  - **Scene** (`src/scenes/touch.ts`). A sprite still draws as one picture at rest; only
+    while its offset is not 0 (or it wobbles) is it split. A grown tree with both parts in
+    the sheets switches its image to the trunk picture and draws its crown as one cropped
+    copy per band (rows above and below the crown go with the end bands); any other sprite
+    (weeds, tall grass, the 12.9 bush and the placeholders) crops its own picture to the
+    rows under the bend and draws the moving bands as copies, the old straight cut's
+    replacement. The band copies are pooled and re-cropped only when the whole pixel offset
+    changes; at rest the image gets its own picture back and the copies go.
+  - **Fade** (`src/scenes/canopy.ts`). `TouchMotion.partsOf` gives a split tree's pieces
+    (texture, rows, offset); the fade layer stamps a faded tree's pieces where they draw
+    (a rows frame added once on each faded copy) instead of the whole picture, and
+    `update` returns the trees whose pieces changed, so `FarmScene` redraws the fade layer
+    only when one of those is faded. The layer's bounds widen by the 3 px cap.
+  - **Cost.** In the review's gust at zoom 2 over the farm's densest stand: 44 sprites split
+    (of 886 registered), drawn as 107 pieces (the old cut: 43 split, 86 pieces); one
+    `update` 0.067 ms with the lean holding and 0.214 ms when every call changes it (the
+    old cut: 0.044 and 0.141 ms). Nothing is split in the calm, and only sprites in the
+    camera view lean, as before.
+  Tests: `tests/touchmotion.test.ts` (6 new: the bands cover every row once; top row the
+  full offset and bottom row still, both ways; steps of one pixel; one still band at rest;
+  most of the rows move at 1 px; nothing for no rows), `tests/treeart.test.ts` (2 new: the
+  part keys; every grown tree has both parts in its cell and on its anchor). Review:
+  `art-source/build/review/look-trees2-sheet.png` (git-ignored), before and after on a
+  frozen clock, zoom 2 crops shown at twice their size: a chop shake (0 to 310 ms) and a
+  gust (the calm, then each change of the lean) on an oak, a birch, a pine and a yew (the
+  farm has no yew, so an edge wood one in a clump), the oak's shake faded over the player,
+  the player in front of the shaking oak's trunk (after only), and the densest stand at
+  zoom 1 still and at a 2 px lean, from `LOOK_TREES2=1 LOOK_TAG=look-trees2-after
+  LOOK_BEFORE=look-trees2-before node scripts/playtest/look-grass.mjs` (the before run with
+  `src/` stashed; 0 console errors). The cover check passes for the oak (97.9% at least),
+  pine (99.5%) and yew (99.8%); the birch (96.9%) is logged, not judged, as in step 12.9
+  (its lit leaves sit within the helper's colour step of the grass; no holes in the
+  strips). The step 11.7a touch look still passes (weed 100%, bush 97.9%, chop 98.2%).
+  Weak spots:
+  - The pine's pads move off its still limbs: at 2 px the top pad's join to the leader
+    shows a step. The oak, birch and yew read as a bend.
+  - A faded tree's motion is there but faint: the fade picture is at alpha 0.4 and light
+    green, so a 1 or 2 px bend is hard to see under the player.
+  - The 12.9 bush, weeds and tall grass bend from their own picture (no crown layer), so a
+    bush's stem bends with its leaves above the still band.
+  - The landmark oak has wood and mass layers but no sheet key, so it has no parts; the
+    placeholder trees, other seasons and "Glimpse art off" keep the old pictures (the
+    placeholders bend by the generic bands).
+  - The band copies sort by the tree's depth and draw after it; anything else at exactly
+    that depth (another tree on the same row) may draw between the trunk and its crown
+    while it bends.
