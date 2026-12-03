@@ -12,8 +12,9 @@ handoffs hold that. Full history to 2026-11-11 is in the archive.
 
 Get the version 10 art into the running game on the farm in spring (note 119); everything else
 stays placeholder, and the art items below wait. Built 2026-12-01 and 2026-12-02: steps 1 to
-10 and 11.1 to 11.6 (handoffs 2026-12-02 and 2026-12-02b). **Next:** step 11.7 movement, then
-11.8 small fixes; the owner's call on a solid yard wall.
+11, and step 12 items 1 to 5, 9, 19, 21 and 23 (handoff 2026-12-02c; built log in
+`119_first_glimpse_built.md`). **Next:** the sim money check and 84 day playtest (handoff),
+then the step 12 build order in note 119, starting with 12.18 bird and butterfly art.
 
 ## Art (owner, 2026-11-29; waits for the first glimpse)
 
@@ -24,7 +25,8 @@ The Lord of the Rings, land muted and life saturated, a palette per region as pa
 variants. **Version 10 rounds built 2026-11-30** (handoff 2026-11-30c): cottage, wall and
 hedgerow, landmark oak, arch, grass, four growable trees, with shape passes on all but
 the arch (birch shape pass 2026-11-30d). **Next:** the arch shape pass, the owner's look at the v10 targets (now with the Scots pine
-and yew), growth stages for the four ring 1 trees, then the note 115 build order.
+and yew), then the note 115 build order. Growth stages for the four ring 1 trees built
+2026-12-02 (note 119 step 12.9).
 **Tree set settled 2026-11-30** (note 118): ring 1 is oak, birch, Scots pine, yew; beech and
 ash wait for ring 2. Scots pine and yew grown stages built 2026-12-01 (structure and shape
 passes, the `needle` ramp; handoff 2026-12-01).
