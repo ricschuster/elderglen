@@ -23,8 +23,9 @@ const HAND = 8;
 const FIRST_SLOT = 0;
 const MAX_DAY = Number(process.env.MAX_DAY ?? 84);
 
-const seasonOf = (d) =>
-  Math.floor((d - 1) / 28) % 2 === 0 ? "spring" : "summer";
+// Four seasons of 28 days, the ids the game and crops.json use; the year wraps.
+const SEASONS = ["spring", "summer", "fall", "winter"];
+const seasonOf = (d) => SEASONS[Math.floor((d - 1) / 28) % 4];
 const dos = (d) => ((d - 1) % 28) + 1;
 
 // ---- farm layout: two rows of 11 plots either side of an aisle at y=12.
@@ -49,6 +50,13 @@ const PROFILE = {
       ...sl(B.slice(2, 4), "tomato"),
       ...sl(A.slice(0, 6), "radish"),
     ],
+    // Pumpkin, eggplant, sweet potato and beet are autumn crops bundle items (4 needed).
+    fall: [
+      ...sl(B.slice(0, 3), "pumpkin"),
+      ...sl(B.slice(3, 6), "sweet-potato"),
+      ...sl(B.slice(6, 9), "eggplant"),
+      ...sl(A.slice(0, 6), "beet"),
+    ],
     play: 1,
     forage: 1,
     hallEvery: 1,
@@ -69,6 +77,12 @@ const PROFILE = {
       ...sl(B.slice(0, 2), "melon", 2),
       ...sl(B.slice(2, 4), "tomato", 3),
       ...sl(A.slice(0, 6), "radish", 2),
+    ],
+    fall: [
+      ...sl(B.slice(0, 2), "pumpkin", 2),
+      ...sl(B.slice(2, 4), "sweet-potato", 2),
+      ...sl(B.slice(4, 6), "eggplant", 3),
+      ...sl(A.slice(0, 4), "beet", 2),
     ],
     play: 1,
     forage: 0.6,
@@ -91,6 +105,12 @@ const PROFILE = {
       ...sl(A.slice(0, 4), "radish", 3),
       ...sl(B.slice(0, 1), "melon", 5),
       ...sl(B.slice(1, 3), "tomato", 7),
+    ],
+    fall: [
+      ...sl(B.slice(0, 1), "pumpkin", 3),
+      ...sl(B.slice(1, 2), "sweet-potato", 4),
+      ...sl(B.slice(2, 3), "eggplant", 6),
+      ...sl(A.slice(0, 3), "beet", 5),
     ],
     play: 0.75,
     forage: 0.35,
@@ -117,6 +137,10 @@ const PRIORITY = [
   "tomato",
   "radish",
   "parsnip",
+  "pumpkin",
+  "sweet-potato",
+  "eggplant",
+  "beet",
 ];
 const plantable = (crop, day) =>
   dos(day) + cropDef[crop].growDays <= 27 && dos(day) <= PROFILE.replantUntil;
@@ -167,7 +191,7 @@ async function mapFreeCells() {
   );
 }
 function wanted(s) {
-  const slots = PROFILE[seasonOf(s.day)];
+  const slots = PROFILE[seasonOf(s.day)] ?? [];
   const out = [];
   for (const t of slots) {
     const sl = { ...t, ...(cellMap.get(`${t.x},${t.y}`) ?? {}) };
@@ -709,6 +733,18 @@ async function sleepNight(prev) {
   return s;
 }
 
+/**
+ * Keep room in the pack: with fewer than 4 free slots, go and sell what no open
+ * bundle needs (visitShop keeps bundle goods, seeds and tools) before the harvest
+ * or the forage sweep fills it. Once a call; a closed shop leaves it as it is.
+ */
+async function makeRoom(day) {
+  const s = await bot.snap();
+  const free = s.inv.filter((sl) => !sl).length;
+  if (free >= 4 || day === 1) return;
+  log(`pack has ${free} free slots: selling before the next pick-up`);
+  await visitShop(day);
+}
 async function shopNeeded(day) {
   const s = await bot.snap();
   const def = seedDeficit(s);
@@ -843,9 +879,12 @@ async function main() {
       await reloadAndContinue();
     }
     try {
+      await makeRoom(s.day);
       await harvestRipe();
-      if (chance(PROFILE.forage))
+      if (chance(PROFILE.forage)) {
+        await makeRoom(s.day);
         await forageSweep(PERSONA === "casual" ? 3 : 99);
+      }
       if (s.day % PROFILE.hallEvery === 0) await visitHall();
       if (
         s.day % PROFILE.shopEvery === 0 ||

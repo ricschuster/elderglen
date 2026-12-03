@@ -13,8 +13,10 @@ handoffs hold that. Full history to 2026-11-11 is in the archive.
 Get the version 10 art into the running game on the farm in spring (note 119); everything else
 stays placeholder, and the art items below wait. Built 2026-12-01 and 2026-12-02: steps 1 to
 11, and step 12 items 1 to 5, 9, 19, 21 and 23 (handoff 2026-12-02c; built log in
-`119_first_glimpse_built.md`). **Next:** the sim money check and 84 day playtest (handoff),
-then the step 12 build order in note 119, starting with 12.18 bird and butterfly art.
+`119_first_glimpse_built.md`). The sim money check and 84 day playtest ran 2026-12-02 (findings
+in note 98 and `scripts/playtest/README.md`; bot fixes and sim money lines built 2026-12-03, not
+yet run). **Next (owner, 2026-12-03):** back to art, the step 12 build order in note 119, starting
+with 12.18 bird and butterfly art. The sim money rerun and the 84 day rerun go in the background.
 
 ## Art (owner, 2026-11-29; waits for the first glimpse)
 

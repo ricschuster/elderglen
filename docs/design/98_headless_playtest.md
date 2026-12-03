@@ -214,3 +214,26 @@ unchanged). `SIM_ORCHARD_RESERVE` sets the gold kept back after the tree
 - Not resolved: a few seeds finish Woodland late (day 120 or later) when the
   bot runs Artisan Goods, which looks like the fiber timing (weeds stop in
   winter) and not the tree.
+
+## Money check after the first glimpse map (2026-12-02)
+
+`npm run sim -- expert 20 28` on `main` at d135dc1d. Money at the end of season 1: median 2,526
+(20 runs). A 5 run check on 2026-12-01 gave 10,173 on the old map and 1,714 on the new one, so the
+drop holds with 20 runs: under half the old figure. Other results looked normal: pass-outs median 0,
+day ends median 12:01 am (latest 1:13 am), spring foraging day 2 (19 of 20), woodland day 7 (19 of
+20), spring crops day 21 (12 of 20), withered crops median 15, no sprinklers.
+
+The cause is not known yet. The sim printed only the median money held, not the spread or the money
+by source, so lower income and higher spending could not be told apart. The browser playtest bot had
+4,333 at the end of spring on the same build (a different bot).
+
+The sim now prints, per season end, the money as median, range and quartiles, then per season the
+median income by source and spending by sink (and the total), an "unaccounted" check line (start +
+income - spending - end, should be 0) and the detail of the "other" bucket. Income is the shipping
+bin's nightly payment by item category: crops (with fruit), forage, gathered (wood, fiber, sap, stone),
+fish, animal, artisan, mining (with creature drops), dishes, other. Spending is booked by item bought
+(seeds, saplings, sprinklers and machines, fishing gear, ore and coal) or by the bot task that spent it
+(animals, buildings and upgrades, pass-out loss), the rest in other. The per run records are
+`incomeBySeason` and `spendBySeason` in `RunResult`. Next: a 20 run rerun with the new
+lines (not done yet), then a tuning question to the owner if the drop holds. No retuning without
+the owner.
