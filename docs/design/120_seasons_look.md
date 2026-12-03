@@ -241,3 +241,16 @@ colour) reads too red in fall.
     dark tangle with vertical stems) read as an earth bank, so the second follows the leafy
     form per lobe. Snow on hedge tops is in keeping with ruling 9.
   - Review: `art-source/build/review/bare-hedge.png` and `bare-hedge-game.png` (git-ignored).
+- Package 7, snow on the pine and yew (2026-12-03): the fourth winter picture (ruling 9).
+  - Pictures: `art-source/objects/pine-winter.png` (48 by 80) and `yew-winter.png` (48 by
+    64), anchors as the originals, with `-wood` (the original's) and `-mass` siblings, seeded
+    by `objects/conifer-winter-seed.py` from the spring pictures. The needle pads stay as
+    drawn; each pad top (a chain of top pixels, its upper envelope, so snow bridges the
+    notches between clumps) carries a lawn ramp cap: lawn 7 on top, lawn 5, a lawn 3 shade,
+    1 to 3 px, thickest mid pad, 1 px on clump flanks, and a dark needle line under it. The
+    thickest middles rise 1 px above the pad; cap ends and lone spikes keep the outline.
+    Lower pads carry less. The mass map gains the snow pixels added above the pads.
+  - Judgement calls: generated; the yew, one rounded crown, gets a cap on its dome only (no
+    snow flecks inside, they read as noise). Only the winter tree sheets changed in `art/`.
+  - Review: `art-source/build/review/snow-conifers.png` and `snow-conifers-game.png`
+    (git-ignored).
