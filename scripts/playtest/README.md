@@ -225,6 +225,9 @@ end of spring), skills farming 1,190 and foraging 826. No bundle finished; 9 wer
 Fixed after this run: the season count (four seasons, a fall crop plan) and selling or stashing
 before the pack fills. Left as known bot weaknesses: the 4x overshoot and the one-off errors. If the
 overshoot keeps hiding things, slow the bot only for the last tile of a walk.
+The season now comes from the day (four seasons of 28 days, wrapping by year, the ids of
+`crops.json`); winter has no crop plan and plants nothing.
+Before a harvest or forage sweep the bot
 
 ## Smoke test
 
