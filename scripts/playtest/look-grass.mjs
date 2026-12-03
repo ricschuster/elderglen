@@ -109,6 +109,11 @@
 // the water butt, the woodpile, the mailbox beside the bin flag down and flag up, and the
 // cottage at 19:30, 20:30 and 22:00 (windows lit), and writes
 // art-source/build/review/look-cottage-sheet.png (git-ignored).
+// Step 12.13 and 12.17 (debris variety, object shadows): LOOK_DEBRIS=1 shoots no spots; on
+// a frozen clock it crops at zoom 2 the stone field, a stretch of edge wood with twigs and
+// branches, the bin, a boulder, and each stump kind and the log with their shadows, then
+// the boulder, a felled stump and the bin's neighbour stump cleared (the shadow goes with
+// it), and writes art-source/build/review/look-debris-sheet.png (git-ignored).
 //   node scripts/playtest/look-grass.mjs
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
@@ -135,6 +140,7 @@ const nameTags = process.env.LOOK_TAGS === "1";
 const saplings = process.env.LOOK_SAPLINGS === "1";
 const trees2 = process.env.LOOK_TREES2 === "1";
 const cottage = process.env.LOOK_COTTAGE === "1";
+const debris = process.env.LOOK_DEBRIS === "1";
 // LOOK_SAPLINGS: the block's rows (kinds) and columns (stages, then a stump).
 const SAPLING_KINDS = ["oak", "maple", "pine", "mahogany"];
 const SAPLING_XS = [52, 54, 56, 58, 60];
@@ -527,6 +533,7 @@ if (cliff) await cliffSheet();
 if (nameTags) await tagsSheet();
 if (trees2) await trees2Sheet();
 if (cottage) await cottageSheet();
+if (debris) await debrisSheet();
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
 if (errs.length) log(`console errors:\n  ${errs.join("\n  ")}`);
 else log("console errors: 0");
@@ -1289,6 +1296,162 @@ async function fixesSheet() {
     1,
   );
   log("fixes: art-source/build/review/look-fixes-sheet.png");
+}
+
+/**
+ * LOOK_DEBRIS (note 119 step 12.13 and 12.17): zoom 2 crops of the debris pictures and the
+ * object shadows, found by the textures the farm drew. Clears one boulder and one stump
+ * through the rules and redraws, to show the shadow goes with the thing.
+ */
+async function debrisSheet() {
+  await farm((g, f, s) => {
+    s.day.clock.minutes = 600;
+    f.pos.x = 30 * 16;
+    f.pos.y = 34 * 16;
+    // Fell three mature trees of different kinds, so each kind's stump draws.
+    const seen = new Set();
+    for (const t of s.trees.each())
+      if (
+        t.stage === 5 &&
+        !t.large &&
+        !t.stump &&
+        !seen.has(t.kind) &&
+        seen.size < 3
+      ) {
+        seen.add(t.kind);
+        t.stump = true;
+      }
+    f.render();
+  });
+  await sleepMs(400);
+  const spots = await farm((g, f) => {
+    const imgs = [...new Set([...f.sprites, ...f.children.list])].filter(
+      (i) => i.active && i.texture && i.x !== undefined,
+    );
+    const keyOf = (i) => i.texture.key;
+    const pick = (re, n = 1, skip = 0) =>
+      imgs
+        .filter((i) => re.test(keyOf(i)))
+        .sort((a, b) => a.y - b.y || a.x - b.x)
+        .slice(skip, skip + n)
+        .map((i) => ({ x: i.x, y: i.y, key: keyOf(i) }));
+    const near = (a, list, r) =>
+      list.filter((b) => Math.hypot(a.x - b.x, a.y - b.y) < r).length;
+    const stones = imgs.filter((i) => /^rock-stone/.test(keyOf(i)));
+    const peb = imgs.filter((i) => /pebbles/.test(keyOf(i)));
+    const twigs = imgs.filter((i) => /^twig-/.test(keyOf(i)));
+    const br = imgs.filter((i) => /branch/.test(keyOf(i)));
+    const trees = imgs.filter((i) =>
+      /tree|oak|pine|birch|ash|beech|yew/.test(keyOf(i)),
+    );
+    // The densest stone spot, and the branch with most trees around it.
+    const field = [...stones].sort(
+      (a, b) => near(b, stones, 60) - near(a, stones, 60),
+    )[0];
+    const wood = [...br].sort(
+      (a, b) => near(b, trees, 60) - near(a, trees, 60),
+    )[0];
+    const count = (list) => list.length;
+    return {
+      field: field && { x: field.x, y: field.y },
+      wood: wood && { x: wood.x, y: wood.y },
+      counts: {
+        stones: count(stones),
+        pebbles: count(peb),
+        twigs: count(twigs),
+        branches: count(br),
+      },
+      bin: pick(/^bin-/),
+      boulder: [...pick(/^rock-boulder.*-a$/), ...pick(/^rock-boulder.*-b$/)],
+      felled: pick(/^stump-felled/, 3),
+      large: pick(/^stump-large/),
+      log: pick(/^log-hollow/),
+      shadows: imgs.filter((i) => /^shadow-/.test(keyOf(i))).length,
+    };
+  });
+  log(`debris: ${JSON.stringify(spots)}`);
+  const shotAt = async (cx, cy, w, h) => {
+    const zoom = await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        c.stopFollow();
+        c.removeBounds();
+        c.centerOn(a.cx, a.cy);
+        if (f.touch) f.touch.frozenAt = 0;
+        return c.zoom;
+      },
+      { cx, cy },
+    );
+    await sleepMs(220);
+    const clip = {
+      x: Math.round(640 - (w * zoom) / 2),
+      y: Math.round(400 - (h * zoom) / 2),
+      width: w * zoom,
+      height: h * zoom,
+    };
+    return (await p.screenshot({ clip })).toString("base64");
+  };
+  const one = (list) => list && list[0];
+  const rows = [];
+  if (spots.field)
+    rows.push([
+      "stone field",
+      [await shotAt(spots.field.x, spots.field.y - 6, 150, 100)],
+      ["field"],
+      1,
+    ]);
+  if (spots.wood)
+    rows.push([
+      "edge wood",
+      [await shotAt(spots.wood.x, spots.wood.y - 6, 150, 100)],
+      ["twigs and branches"],
+      1,
+    ]);
+  const things = [
+    ["bin", one(spots.bin)],
+    ["boulder a", spots.boulder[0]],
+    ["boulder b", spots.boulder[1]],
+    ...spots.felled.map((v, k) => [`felled stump ${k + 1}`, v]),
+    ["large stump", one(spots.large)],
+    ["hollow log", one(spots.log)],
+  ].filter(([, v]) => v);
+  const before = [];
+  for (const [, v] of things) before.push(await shotAt(v.x, v.y - 8, 56, 48));
+  rows.push(["with shadows", before, things.map(([l]) => l), 2]);
+  // Clear the first boulder and the felled stump through the rules, and redraw.
+  const gone = await farm(
+    (g, f, s, a) => {
+      const done = [];
+      for (const t of a) {
+        const x = Math.floor(t.x / 16);
+        const y = Math.floor((t.y - 1) / 16);
+        if (t.kind === "rock") done.push(f.rocks().remove(x, y));
+        else done.push(!!s.trees.at(x, y) && (s.trees.remove(x, y), true));
+      }
+      f.render();
+      return done;
+    },
+    [
+      spots.boulder[0] && { ...spots.boulder[0], kind: "rock" },
+      spots.felled[0] && { ...spots.felled[0], kind: "tree" },
+    ].filter(Boolean),
+  );
+  log(`debris: cleared ${JSON.stringify(gone)}`);
+  const after = [];
+  for (const [label, v] of things)
+    if (label === "boulder a" || label === "felled stump 1")
+      after.push(await shotAt(v.x, v.y - 8, 56, 48));
+  rows.push(["after clearing", after, ["boulder a", "felled stump 1"], 2]);
+  await farm((g, f) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+  });
+  await writeSheet(
+    rows,
+    [],
+    "art-source/build/review/look-debris-sheet.png",
+    1,
+  );
+  log("debris: art-source/build/review/look-debris-sheet.png");
 }
 
 /**

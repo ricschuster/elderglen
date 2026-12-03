@@ -39,7 +39,7 @@ describe("object shadows", () => {
   });
 
   it("keeps every foot narrower than its picture's cell, shadow a little wider", () => {
-    const [cw] = objectSheet.cell;
+    const cw = objectSheet.cell[0] ?? 0;
     for (const k of [
       "rock-boulder-spring-a",
       "stump-large-spring",

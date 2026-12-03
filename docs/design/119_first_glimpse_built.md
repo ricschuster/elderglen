@@ -1527,3 +1527,35 @@ same shape: what was built, numbers, tests, the review image and its command, we
   - The flag is 3 px wide at most (the picture's room): a red speck at zoom 1.
   - The spill is a drawn ellipse, not a stamp, and lies over the doorstep too.
   - The downpipe ends at the butt's rim; it does not run up to the eaves.
+- **Step 12.13, debris variety, and 12.17, object shadows (2026-12-03).** As ruled. Look
+  only: no rule, collision, save or map change, no new marker or item kind; nothing turns,
+  offsets are whole pixels; spring farm with the glimpse art on only.
+  - **Pebble clusters:** `pebbles-a..c` (14 by 8, 12 by 7, 16 by 8), three to six pebbles of
+    3 to 6 px on `stone` lit from the upper left, a little `leaf` moss; outlined from 5 by 4
+    px up, smaller ones only a dark underside. Keys `rock-stone-spring-pebbles-a..c`.
+    `stoneLookKey` (`src/core/clutterlook.ts`) takes a `crowded` flag: a small stone rolls a
+    cluster on its own salt, 12 in 60 in the open and 21 in 60 where five or more of the
+    map's stones stand within 2 tiles (the stone field). A tile that keeps a stone keeps the
+    picture it had. On the farm 85 of 339 stones draw a cluster.
+  - **Fallen branches:** `branch-a..c` (18 by 9, 16 by 8, 20 by 10), a forked limb of 14 to
+    20 px on `bark` (lit top, body, dark underside) with thin side twigs and a leaf or two.
+    Keys `twig-spring-branch-a..c`. `twigLookKey` takes a `wooded` flag (a map tree within
+    2 tiles): 18 in 60 in the open, 27 in 60 near trees. 192 of 450 twigs draw a branch.
+    Both flags read the map's own `rocks` and `trees` lists, so clearing a neighbour never
+    changes a picture.
+  - **Shadows (12.17):** `objectShadowWidth(key)` (`src/core/shadow.ts`) gives the foot width
+    by sheet key: boulder a 20, b 18, felled stumps 14, large stump 26, hollow log 26, bin
+    14; small stones, pebbles, twigs, branches and weeds none. `objectShadow` in
+    `farm-draw.ts` and `paintBin` in `art-structures.ts` draw `footShadow` for them, so
+    they leave with the thing. The stump and log shadows now use `footShadow` too: the
+    old `footshadow.ts` ovals (28 by 10 and 40 by 16) stay only under the placeholder
+    stumps and the young trees.
+  - Sources: `art-source/objects/legacy/debris-seed.py`; `npm run art:export` adds six keys
+    to `objects-spring`.
+  Tests: `tests/clutterlook.test.ts` (new looks used, shares, stable, old keys kept) and
+  `tests/objectshadow.test.ts` (3: which keys get a shadow and the foot widths). Review:
+  `art-source/build/review/look-debris-sheet.png` and `debris-4x.png` (git-ignored), from
+  `LOOK_DEBRIS=1 node scripts/playtest/look-grass.mjs`; 0 console errors. Weak spots:
+  - The shadows are faint on grass (alpha 0.14); they read best on soil.
+  - The small pebbles are blocky at 3 px; the branches' bark is bright beside the twigs.
+  - The sheet's felled stump crops sit under canopies; the farm has few bare stumps.
