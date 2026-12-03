@@ -1582,3 +1582,28 @@ Look only: no rule, map, collision or save change. Farm, spring, glimpse art on.
 - Weak spots: the farm has path tiles only on the east road and the two exit strips (the
   yard has none), so those are the crops; no before shot; pebbles are small and few at
   zoom 1; the margin paths (`paintMargin`) are not edged.
+
+## Step 12.16, tilled soil wear (2026-12-03)
+
+Owner ruling: "Tilled soil wear: footprints and clod scatter when the player hoes." Look
+only: no rule, map, collision or save change; the marks are passing effects, never saved.
+Farm, spring, glimpse art on (while `soilLayerOf` has the live soil layer).
+
+- **Rules:** `src/core/soilwear.ts`, pure and seeded by tile and time. A hoe throws 4 to 7
+  clods (1 to 3 px) from the tile centre in a 260 ms arc (lift 3 to 8 px); they land within
+  3 px of the tile and fade over the last 700 ms of a 1.5 to 3 s life. Prints: one every 6 px
+  walked on a tilled tile, feet alternating 2 px to either side of the line, 2 by 2 px
+  walking up or down and 3 by 2 sideways, firm for a third of a 6 to 10 s life, then fading.
+  Cap 40 live prints, oldest dropped.
+- **Scene:** `src/scenes/soilwear.ts` (`SoilWear`, one Graphics, depth `DEPTH.decal - 0.25`:
+  over the soil layer, under crops and the player). Colours are read from the tilled sheet's
+  own most common colours: clods take its dark and lit (a step off, with the other tone on a
+  corner pixel of 2 and 3 px ones); prints take the dry or wet sheet's dark, one tone down.
+  Hooks in `FarmScene`: `stepSound` (walk, every frame moved), the `"tool"` action intent
+  when the cue is `tool.hoe` and it worked (the host's till), and `touchUpdate` (draw).
+- Not done: a guest's till (the `"till"` intent in `guestUse`) throws no clods, and the
+  guest's own steps leave no prints; only the local player's feet leave prints.
+- Tests: `tests/soilwear.test.ts` (5). Review: `LOOK_SOILWEAR=1 node
+  scripts/playtest/look-grass.mjs` writes `look-soilwear-sheet.png` (git-ignored).
+- Weak spots: the sheet's hoe row did not show the clods (camera crops kept missing the
+  tile; a separate screenshot showed them over grass); prints are faint on the wet bed.

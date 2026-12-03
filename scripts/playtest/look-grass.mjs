@@ -114,6 +114,9 @@
 // branches, the bin, a boulder, and each stump kind and the log with their shadows, then
 // the boulder, a felled stump and the bin's neighbour stump cleared (the shadow goes with
 // it), and writes art-source/build/review/look-debris-sheet.png (git-ignored).
+// Step 12.16 (tilled soil wear): LOOK_SOILWEAR=1 crops at zoom 2 a tile just hoed at 0, 200,
+// 600 and 2000 ms, and prints across a dry and a wet bed just after a walk and 5 s later,
+// and writes art-source/build/review/look-soilwear-sheet.png (git-ignored).
 // Step 12.14 (path edging): LOOK_PATHEDGE=1 shoots no spots; on a frozen clock it crops at
 // zoom 2 the east road's west end and its bend, and the north and south exit paths, and
 // writes art-source/build/review/look-pathedge-sheet.png (git-ignored).
@@ -145,6 +148,7 @@ const trees2 = process.env.LOOK_TREES2 === "1";
 const cottage = process.env.LOOK_COTTAGE === "1";
 const debris = process.env.LOOK_DEBRIS === "1";
 const pathedge = process.env.LOOK_PATHEDGE === "1";
+const soilwear = process.env.LOOK_SOILWEAR === "1";
 // LOOK_SAPLINGS: the block's rows (kinds) and columns (stages, then a stump).
 const SAPLING_KINDS = ["oak", "maple", "pine", "mahogany"];
 const SAPLING_XS = [52, 54, 56, 58, 60];
@@ -539,6 +543,7 @@ if (trees2) await trees2Sheet();
 if (cottage) await cottageSheet();
 if (debris) await debrisSheet();
 if (pathedge) await pathEdgeSheet();
+if (soilwear) await soilWearSheet();
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
 if (errs.length) log(`console errors:\n  ${errs.join("\n  ")}`);
 else log("console errors: 0");
@@ -2772,4 +2777,163 @@ async function trees2Sheet() {
   }
   await writeSheet(sheet, [], "art-source/build/review/look-trees2-sheet.png");
   log("trees2: art-source/build/review/look-trees2-sheet.png");
+}
+
+/**
+ * LOOK_SOILWEAR (note 119 step 12.16): the clods of a fresh hoe at four ages, and the prints
+ * of a walk over the dry and the wet bed, just made and 5 s on. The ages are set on the
+ * effect owner (backdated), the rest is the scene's own draw.
+ */
+async function soilWearSheet() {
+  // A fresh patch of 9 by 4 tiles north of where the player stands: dry on the east, wet
+  // on the west, tilled here so the look does not depend on the other beds.
+  const o = await farm((g, f, s) => {
+    s.day.clock.minutes = 600;
+    f.pos.x = 70 * 16;
+    f.pos.y = 31 * 16;
+    const ox = Math.floor(f.pos.x / 16);
+    const oy = Math.floor(f.pos.y / 16) - 5;
+    for (let y = oy; y < oy + 4; y++)
+      for (let x = ox - 4; x <= ox + 4; x++) {
+        s.farm.till(x, y);
+        const pl = s.farm.plotAt(x, y);
+        if (pl && x < ox) pl.wateredToday = true;
+      }
+    return { ox, oy };
+  });
+  await sleepMs(2500);
+  // The camera follows the player, so the crop is read off its view: the world rect
+  // (tx, ty, w, h in px) at the camera's own zoom.
+  const shotAt = async (tx, ty, w, h) => {
+    await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        c.stopFollow();
+        c.removeBounds();
+        c.centerOn(a.cx, a.cy);
+      },
+      { cx: tx * 16, cy: ty * 16 },
+    );
+    await sleepMs(150);
+    const v = await farm((g, f) => {
+      const c = f.cameras.main;
+      return { x: c.worldView.x, y: c.worldView.y, zoom: c.zoom };
+    });
+    const clip = {
+      x: Math.round((tx * 16 - w / 2 - v.x) * v.zoom),
+      y: Math.round((ty * 16 - h / 2 - v.y) * v.zoom),
+      width: w * v.zoom,
+      height: h * v.zoom,
+    };
+    return (await p.screenshot({ clip })).toString("base64");
+  };
+  const walkRow = [];
+  for (const after of [0, 5000]) {
+    await farm(
+      (g, f, s, a) => {
+        const w = f.wearOf();
+        w.clear();
+        const now = f.time.now - a.after;
+        // Along a dry row (east, going out), a wet row (west, coming back) and down the middle.
+        const L = 16;
+        for (let x = (a.ox + 1) * L; x < (a.ox + 5) * L; x += 6)
+          w.walk(6, x, (a.oy + 1) * L + 10, 1, 0, true, now);
+        for (let x = a.ox * L - 2; x > (a.ox - 4) * L; x -= 6)
+          w.walk(6, x, (a.oy + 2) * L + 10, -1, 0, true, now);
+        for (let y = a.oy * L + 4; y < (a.oy + 4) * L; y += 6)
+          w.walk(6, (a.ox + 3) * L + 8, y, 0, 1, true, now);
+        w.prints.forEach((q) => (q.born = now));
+      },
+      { after, ox: o.ox, oy: o.oy },
+    );
+    await sleepMs(60);
+    walkRow.push(await shotAt(o.ox + 0.5, o.oy + 2, 160, 80));
+  }
+  // The hoed tile, shot whole at each age and again bare; the crop is cut round what
+  // differs, so it does not depend on where the camera stands.
+  const hoeRow = [];
+  const full = async () => (await p.screenshot()).toString("base64");
+  await farm((g, f) => {
+    f.wearOf().clear();
+    if (f.touch) f.touch.frozenAt = 0;
+    if (f.ambient) f.ambient.frozenAt = 0;
+  });
+  await sleepMs(300);
+  const bare = await full();
+  for (const age of [0, 200, 600, 2000]) {
+    await farm(
+      (g, f, s, a) => {
+        const w = f.wearOf();
+        w.clear();
+        w.hoe(a.x, a.y, 1000);
+        w.thrown[0].at = f.time.now - a.age;
+      },
+      { age, x: o.ox + 1, y: o.oy + 1 },
+    );
+    const shot = await full();
+    hoeRow.push(
+      await p.evaluate(
+        async ({ bare, shot, box }) => {
+          const load = (b64) =>
+            new Promise((ok) => {
+              const im = new Image();
+              im.onload = () => ok(im);
+              im.src = `data:image/png;base64,${b64}`;
+            });
+          const draw = (im) => {
+            const c = document.createElement("canvas");
+            c.width = im.width;
+            c.height = im.height;
+            const ctx = c.getContext("2d");
+            ctx.drawImage(im, 0, 0);
+            return [c, ctx.getImageData(0, 0, c.width, c.height)];
+          };
+          const [, a] = draw(await load(bare));
+          const [full, b] = draw(await load(shot));
+          let x0 = 1e9,
+            y0 = 1e9,
+            x1 = -1,
+            y1 = -1;
+          for (let i = 0; i < a.data.length; i += 4)
+            if (
+              a.data[i] !== b.data[i] ||
+              a.data[i + 1] !== b.data[i + 1] ||
+              a.data[i + 2] !== b.data[i + 2]
+            ) {
+              const x = (i / 4) % a.width,
+                y = Math.floor(i / 4 / a.width);
+              x0 = Math.min(x0, x);
+              x1 = Math.max(x1, x);
+              y0 = Math.min(y0, y);
+              y1 = Math.max(y1, y);
+            }
+          const out = document.createElement("canvas");
+          out.width = box;
+          out.height = box;
+          const cx = x1 < 0 ? 0 : Math.round((x0 + x1) / 2) - box / 2;
+          const cy = x1 < 0 ? 0 : Math.round((y0 + y1) / 2) - box / 2;
+          out
+            .getContext("2d")
+            .drawImage(full, cx, cy, box, box, 0, 0, box, box);
+          return out.toDataURL("image/png").split(",")[1];
+        },
+        { bare, shot, box: 128 },
+      ),
+    );
+  }
+  await farm((g, f) => {
+    f.wearOf()?.clear();
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+  });
+  await writeSheet(
+    [
+      ["hoed: 0, 200, 600, 2000 ms", hoeRow, undefined, 1],
+      ["walk: just now, 5 s on", walkRow, undefined, 1],
+    ],
+    [],
+    "art-source/build/review/look-soilwear-sheet.png",
+    1,
+  );
+  log("soilwear: art-source/build/review/look-soilwear-sheet.png");
 }

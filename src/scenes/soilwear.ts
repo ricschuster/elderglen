@@ -37,8 +37,8 @@ function rampOf(scene: Phaser.Scene, prefix: string): Ramp {
     const d = ctx.getImageData(0, 0, c.width, c.height).data;
     const count = new Map<number, number>();
     for (let i = 0; i < d.length; i += 4) {
-      if (d[i + 3] < 255) continue;
-      const k = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2];
+      if (d[i + 3]! < 255) continue;
+      const k = (d[i]! << 16) | (d[i + 1]! << 8) | d[i + 2]!;
       count.set(k, (count.get(k) ?? 0) + 1);
     }
     const lum = (k: number) =>
@@ -49,17 +49,17 @@ function rampOf(scene: Phaser.Scene, prefix: string): Ramp {
       .map((e) => e[0]);
     if (top.length < 2) return FALLBACK;
     top.sort((a, b) => lum(a) - lum(b));
-    return { dark: top[0], lit: top[top.length - 1] };
+    return { dark: top[0]!, lit: top[top.length - 1]! };
   } catch {
     return FALLBACK;
   }
 }
 
-/** One tone darker: each channel scaled down. */
-const darker = (k: number, f: number): number =>
-  (Math.round((k >> 16) * f) << 16) |
-  (Math.round(((k >> 8) & 255) * f) << 8) |
-  Math.round((k & 255) * f);
+/** The colour with each channel scaled by `f` (under 1 darker, over 1 lighter). */
+const darker = (k: number, f: number): number => {
+  const ch = (v: number) => Math.min(255, Math.round(v * f));
+  return (ch(k >> 16) << 16) | (ch((k >> 8) & 255) << 8) | ch(k & 255);
+};
 
 interface Thrown {
   tx: number;
@@ -141,7 +141,7 @@ export class SoilWear {
   }
 
   /** Is the tile at world pixel (x, y) wet: the prints take their colour from it. */
-  private tint = (_x: number, _y: number): boolean => false;
+  private tint: (x: number, y: number) => boolean = () => false;
   setWetness(f: (x: number, y: number) => boolean): void {
     this.tint = f;
   }
@@ -160,7 +160,7 @@ export class SoilWear {
     this.drawn = true;
     for (const p of this.prints) {
       const isWet = this.tint(p.x + 1, p.y + 1);
-      g.fillStyle(darker((isWet ? wet : dry).dark, 0.8), printAlpha(p, now));
+      g.fillStyle(darker((isWet ? wet : dry).dark, 0.75), printAlpha(p, now));
       g.fillRect(p.x, p.y, p.w, p.h);
     }
     for (const t of this.thrown) {
