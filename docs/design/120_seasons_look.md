@@ -215,3 +215,13 @@ colour) reads too red in fall.
     drawn limbs have none either).
   - Review: `art-source/build/review/bare-oak.png` (git-ignored): spring oak, dead leaf
     oak, bare oak at 4x on snow, and a winter crop of the farm woods in game.
+- Package 5, bare winter birch (2026-12-03): the second winter picture (ruling 9).
+  - Picture: `art-source/objects/birch-winter.png` (36 by 80, the anchor of `birch.png`) with
+    `-wood` and `-mass`, seeded by `objects/birch-winter-seed.py`, the oak's method adapted:
+    the white trunk and drawn limbs stay as drawn; fine 1 px twigs grow from the limb ends
+    into the leafy birch's crown outline, with a downward pull so the tips droop (silver
+    birch). Twigs leave at 50 degrees at most; bark ramp only (B3 to B2, tips B1) and a
+    faint haze of single pixels. No dead leaves.
+  - Gust: the mass map is the twigs and the haze; the wood layer is the rest.
+  - Judgement calls: generated; one fill pass after review (the first was too sparse).
+  - Review: `art-source/build/review/bare-birch.png` and `bare-birch-game.png` (git-ignored).
