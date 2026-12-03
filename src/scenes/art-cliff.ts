@@ -5,7 +5,8 @@ import { CLIFF_PIECES, cliffKey, northCliff } from "../core/northcliff";
 import { grownArtKey } from "../core/treeart";
 import { artAnchor } from "./art-sheets";
 import { DEPTH } from "./depth";
-import { FLOOR_KEYS, FLOOR_SHADE } from "./art-terrain";
+import { floorShade } from "../core/floorshade";
+import { FLOOR_KEYS } from "./art-terrain";
 import { TILE, type MapArtEnv } from "./mapart";
 
 /**
@@ -56,7 +57,7 @@ export function paintCliff(env: MapArtEnv): Set<string> {
   if (done.size === 0) return done;
   ctx.save();
   ctx.globalCompositeOperation = "multiply";
-  ctx.fillStyle = FLOOR_SHADE;
+  ctx.fillStyle = floorShade(env.season);
   for (let x = 0; x < env.width; x++)
     if (cliff.depth[x]! > 0) ctx.fillRect(x * ts, 0, ts, cliff.depth[x]! * ts);
   ctx.restore();

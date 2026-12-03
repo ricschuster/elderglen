@@ -4,6 +4,7 @@ import {
   glimpseSheets,
   hasGlimpseArt,
 } from "../core/artseason";
+import { floorShade } from "../core/floorshade";
 import { placeGround, type PlacedPiece } from "../core/dualgrid";
 import { pathEdge, WEAR_BARE, WEAR_FLECK, type Pebble } from "../core/pathedge";
 import { pondShapes } from "../core/pondshape";
@@ -398,6 +399,7 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
   const meadow = meadowMapOf(env, isGrass);
   setAmbientSources(env.scene, {
     seed,
+    season: env.season,
     width: width * ts,
     height: height * ts,
     ts,
@@ -720,10 +722,13 @@ function paintGrassTones(
       p,
       st: tufts[p.stamp]!,
     })),
-    ...meadowDecor(meadow, env.mapId, flowers, density).map((p) => ({
-      p,
-      st: flowers[p.stamp]!,
-    })),
+    // No wildflowers on the winter snow (note 120 package 3); the tufts stay.
+    ...(env.season === "winter"
+      ? []
+      : meadowDecor(meadow, env.mapId, flowers, density).map((p) => ({
+          p,
+          st: flowers[p.stamp]!,
+        }))),
   ].sort((a, b) => a.p.y + a.st.height - (b.p.y + b.st.height));
   // Step 12.23: not baked into the ground but drawn into chunks, each split into the
   // feet that stay and the heads that sway in a gust (`Ambient`, `MEADOW_SWAY`).
@@ -905,7 +910,7 @@ function paintMargin(env: MapArtEnv): void {
   }
   ctx.save();
   ctx.globalCompositeOperation = "multiply";
-  ctx.fillStyle = FLOOR_SHADE;
+  ctx.fillStyle = floorShade(env.season);
   for (const c of cells) if (c.wood) ctx.fillRect(c.x * ts, c.y * ts, ts, ts);
   ctx.restore();
   // The paths leaving the map, as the farm's own ground draws them: dual grid pieces over
@@ -988,9 +993,7 @@ export const FLOOR_KEYS = [
   "ground-grass-spring-full",
   ...[2, 3, 4, 5, 6, 7, 8].map((v) => `ground-grass-spring-full-v${v}`),
 ];
-
-/** How dark the woodland floor is: a multiply over the grass (deep green shade). */
-export const FLOOR_SHADE = "rgb(92, 104, 96)";
+// How dark the woodland floor is: a multiply over the grass, by season (`core/floorshade`).
 
 /** Whether a cell lies in a hedge gap of the standard farm (step 12.8): no tree stands. */
 function openGap(env: MapArtEnv, x: number, y: number): boolean {
@@ -1031,7 +1034,7 @@ function paintWoods(env: MapArtEnv): boolean {
   if (!any) return true;
   ctx.save();
   ctx.globalCompositeOperation = "multiply";
-  ctx.fillStyle = FLOOR_SHADE;
+  ctx.fillStyle = floorShade(env.season);
   for (let y = 0; y < env.height; y++)
     for (let x = 0; x < env.width; x++)
       if (isWood(x, y)) ctx.fillRect(x * ts, y * ts, ts, ts);
