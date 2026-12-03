@@ -1359,16 +1359,23 @@ items were listed in, not the build order.
   - Other outdoor maps keep the toolbar over their south row; the bar room is only given
     where woods are drawn past the edge.
 - **Step 12.5, name tags (2026-12-02).** Item 5, as ruled (owner, 2026-12-02: drop
-  object tags, keep exits): where the new art draws, it names the objects, so their tags
-  no longer cover it. Look only: no rule, map, collision or save changed. Only on a farm
+  object tags, keep exits; then only where the new art is drawn): where the new art
+  draws, it names its objects, so their tags no longer cover it. Look only: no rule, map, collision or save changed. Only on a farm
   map in spring with the glimpse art on (`glimpseArtOn`, `src/scenes/farm-draw.ts`, the
   rule the clutter pictures use); other maps, seasons and "Glimpse art off" keep every
   tag where and as it was.
-  - **Object tags hidden:** door and counter tags inside the map (House, Mailbox,
-    Shipping Bin, Greenhouse, Farm Cave, Ancestors' Shrine, Furnace, Cart, Coop, Barn)
-    are made at alpha 0 and stay so. They stay in the scene because probes read the
-    scene's texts (`play.mjs`, `save.mjs`, `touch.mjs`, `scripts/wiki/shots.mjs`); none
-    reads these tags by name.
+  - **Drawn object tags hidden:** a door or counter drawn in the new art keeps no tag
+    (coordinator fix the same day: drop tags only where the new art is drawn). The list
+    is `GLIMPSE_ART` in `src/core/nametags.ts` (`hasGlimpseArt`), one line per object so
+    a later art step moves an object over in one line: the House (cottage, step 7), the
+    Greenhouse (step 11.1), the Farm Cave (step 11.2), the Shipping Bin (step 11.4) and
+    the Mailbox (step 11.8a). Their tags are made at alpha 0 and stay in the scene,
+    because probes read the scene's texts (`play.mjs`, `save.mjs`, `touch.mjs`,
+    `scripts/wiki/shots.mjs`); none reads these tags by name.
+  - **Placeholder object tags stay:** objects still drawn as placeholders keep their tag,
+    look and place as before: the Ancestors' Shrine (grey block and posts, note 83), the
+    Furnace (iron block), the Coop and Barn (blocks, note 23), the Cart and guests'
+    cabins (checked in `farm-draw.ts`: none has glimpse art).
   - **Exit tags near only:** an exit whose area touches the map's border (`isEdgeExit`:
     Forest, Hearthwell, River delta on the farm) and the festival's ways (`festival`,
     `festival-leave`: Village Green) fade in over 200 ms while the feet are 3 tiles or
@@ -1380,8 +1387,8 @@ items were listed in, not the build order.
     alike: no hover rule.
   - `mergeTags` (`src/core/labels.ts`) now uses `mergeGroups`, the same groups as
     indexes, so a merged tag knows the tiles of every object it names.
-  Tests: `tests/nametags.test.ts` (8: the mode per map and tag, the near distance, the
-  gap, edge exits, the festival's ways, the edge anchor, the fade, `mergeGroups`), and
+  Tests: `tests/nametags.test.ts` (9: the mode per map and tag, the glimpse art list,
+  the near distance, the gap, edge exits, the festival's ways, the edge anchor, the fade, `mergeGroups`), and
   `tests/labels.test.ts` unchanged and passing. Review:
   `art-source/build/review/look-tags-sheet.png` (git-ignored), zoom 2 crops shown at 1x
   and one zoom 1 crop at 2x: before, after with the player far, after with the player
@@ -1390,8 +1397,8 @@ items were listed in, not the build order.
   LOOK_TAG=look-tags-after LOOK_BEFORE=look-tags-before node
   scripts/playtest/look-grass.mjs` (the before run with `src/` stashed on the same dev
   server; 0 console errors). Weak spots:
-  - With the object tags gone, the Cart, Furnace, Coop and Barn have no name on the farm
-    until they have art of their own (which of them have glimpse art was not checked).
+  - The shrine's two tags (its five tiles merge into two) still stack over its stands,
+    as before; they go when the shrine gets its art and joins `GLIMPSE_ART`.
   - The Hearthwell exit's area is 5 rows (12 to 16) and the road only 2 (13, 14), so its
     tag in the middle of the area sits on the road's south half, by the woods.
   - The River delta tag sits on row 64, the last row; it shows over the drawn margin's

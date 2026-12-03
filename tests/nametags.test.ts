@@ -3,6 +3,7 @@ import { mergeGroups, mergeTags } from "../src/core/labels";
 import {
   edgeTagAnchor,
   fadeAlpha,
+  hasGlimpseArt,
   isEdgeExit,
   isWayService,
   TAG_FADE_MS,
@@ -13,12 +14,28 @@ import {
 } from "../src/core/nametags";
 
 describe("name tags (note 119 step 12.5)", () => {
-  it("hides object tags and fades exit tags only under the glimpse art", () => {
-    expect(tagMode(true, false)).toBe("hidden");
-    expect(tagMode(true, true)).toBe("near");
+  it("hides only drawn object tags and fades exit tags under the glimpse art", () => {
+    expect(tagMode(true, false, true)).toBe("hidden");
+    expect(tagMode(true, false, false)).toBe("always");
+    expect(tagMode(true, true, false)).toBe("near");
+    expect(tagMode(true, true, true)).toBe("near");
     // Other maps, seasons and "Glimpse art off": every tag as before.
-    expect(tagMode(false, false)).toBe("always");
-    expect(tagMode(false, true)).toBe("always");
+    expect(tagMode(false, false, true)).toBe("always");
+    expect(tagMode(false, true, false)).toBe("always");
+  });
+
+  it("lists the objects drawn with glimpse art", () => {
+    for (const id of ["house", "greenhouse", "cave"])
+      expect(hasGlimpseArt("exit", id)).toBe(true);
+    for (const kind of ["bin", "mailbox"])
+      expect(hasGlimpseArt("service", kind)).toBe(true);
+    // Placeholders keep their tags.
+    for (const kind of ["shrine", "furnace", "cart"])
+      expect(hasGlimpseArt("service", kind)).toBe(false);
+    for (const id of ["coop", "barn", "forest", "hearthwell"])
+      expect(hasGlimpseArt("exit", id)).toBe(false);
+    // Kinds and ids do not cross: a "bin" exit is not the bin.
+    expect(hasGlimpseArt("exit", "bin")).toBe(false);
   });
 
   it("shows a near tag within TAG_NEAR tiles, never a hidden one", () => {

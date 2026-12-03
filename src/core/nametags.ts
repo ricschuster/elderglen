@@ -4,8 +4,8 @@
  * them.
  *
  * Where the new glimpse art draws (a farm map in spring, glimpse art on), the art names
- * the objects and buildings, so their tags (the bin, the mailbox, the cottage door,
- * the cave mouth, the shrine) are hidden. Exit tags (an exit at the map's edge, the
+ * the objects drawn in it, so their tags (the bin, the mailbox, the cottage door, the
+ * greenhouse, the cave mouth) are hidden; placeholder objects keep theirs. Exit tags (an exit at the map's edge, the
  * festival's way in and out) stay, fading in only while the player is near, an edge
  * exit's tag on its path in the middle of the exit, clear of art. Elsewhere (other
  * maps, other seasons, "Glimpse art off") every tag shows as before.
@@ -44,12 +44,37 @@ const WAY_SERVICES = new Set(["festival", "festival-leave"]);
 
 export const isWayService = (kind: string): boolean => WAY_SERVICES.has(kind);
 
+/**
+ * The objects drawn with the new glimpse art, whose tags hide under it: doors by exit
+ * id, counters by service kind. A later step that draws new art for an object adds it
+ * here in one line. Not listed, so still placeholders with their tags: the shrine
+ * (note 83), the furnace, the coop and barn blocks (note 23), the cart, guest cabins.
+ */
+const GLIMPSE_ART = new Set([
+  "exit:house", // the cottage (step 7)
+  "exit:greenhouse", // the greenhouse ruin and repair (step 11.1)
+  "exit:cave", // the cave mouth in the cliff (step 11.2)
+  "service:bin", // the shipping bin (step 11.4)
+  "service:mailbox", // the post box (step 11.8a)
+]);
+
+/** Whether a door (`exit`, by id) or counter (`service`, by kind) has glimpse art. */
+export const hasGlimpseArt = (what: "exit" | "service", key: string): boolean =>
+  GLIMPSE_ART.has(`${what}:${key}`);
+
 /** How a tag shows: always on, faded in near the player, or hidden. */
 export type TagMode = "always" | "near" | "hidden";
 
-/** The rule: under the glimpse art an object tag hides and an exit tag shows when near. */
-export const tagMode = (glimpse: boolean, exitTag: boolean): TagMode =>
-  !glimpse ? "always" : exitTag ? "near" : "hidden";
+/**
+ * The rule: under the glimpse art an exit tag shows when near and the tag of an object
+ * drawn in the new art hides; a placeholder object keeps its tag, as everywhere else.
+ */
+export const tagMode = (
+  glimpse: boolean,
+  exitTag: boolean,
+  drawn: boolean,
+): TagMode =>
+  !glimpse ? "always" : exitTag ? "near" : drawn ? "hidden" : "always";
 
 /**
  * Where an edge exit's tag goes, as its bottom centre in tiles: the middle of the

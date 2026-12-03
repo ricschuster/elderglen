@@ -187,6 +187,7 @@ import {
 import {
   edgeTagAnchor,
   fadeAlpha,
+  hasGlimpseArt,
   isEdgeExit,
   isWayService,
   tagMode,
@@ -3301,15 +3302,19 @@ export class FarmScene extends Phaser.Scene {
   /**
    * Placeholder name tags over the doors and counters, so the owner can tell
    * what is what until the art pass (#58). Names come from `core/labels.ts`.
-   * Under the glimpse art (note 119 step 12.5, `core/nametags.ts`) the object
-   * tags are hidden and the exit tags fade in near the player, an edge exit's
+   * Under the glimpse art (note 119 step 12.5, `core/nametags.ts`) the tags of
+   * objects drawn in it are hidden and the exit tags fade in near the player, an edge exit's
    * tag on its path; hidden tags stay in the scene at alpha 0, so probes that
    * read the scene's texts still find them. Elsewhere every tag shows as before.
    */
   private drawLabels(): Phaser.GameObjects.Text[] {
     const ts = this.map.tileSize;
     const glimpse = glimpseArtOn(this);
-    const tags: (LabelTag & { rect: TileRect; exit: boolean })[] = [];
+    const tags: (LabelTag & {
+      rect: TileRect;
+      exit: boolean;
+      drawn: boolean;
+    })[] = [];
     for (const e of this.map.exits) {
       // The coop and barn doors have nothing behind them until built.
       if (
@@ -3325,7 +3330,14 @@ export class FarmScene extends Phaser.Scene {
         glimpse && exit
           ? edgeTagAnchor(rect, TAG_H / ts)
           : { x: e.x + e.w / 2, y: e.y };
-      tags.push({ x: at.x * ts, y: at.y * ts, text, rect, exit });
+      tags.push({
+        x: at.x * ts,
+        y: at.y * ts,
+        text,
+        rect,
+        exit,
+        drawn: hasGlimpseArt("exit", e.id),
+      });
     }
     for (const s of this.map.services) {
       // The furnace is only there once the smith has given it.
@@ -3339,6 +3351,7 @@ export class FarmScene extends Phaser.Scene {
         text,
         rect,
         exit: isWayService(s.kind),
+        drawn: hasGlimpseArt("service", s.kind),
       });
     }
     this.labelTags = [];
@@ -3358,6 +3371,7 @@ export class FarmScene extends Phaser.Scene {
       const mode = tagMode(
         glimpse,
         group.some((g) => g.exit),
+        group.every((g) => g.drawn),
       );
       const label = this.add
         .text(t.x, t.y + offsets[i]!, t.text, {
