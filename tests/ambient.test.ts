@@ -13,7 +13,10 @@ import {
   glintFrame,
   glintSpots,
   padBob,
+  perchExtras,
+  PERCH,
   perchSpots,
+  type PerchPicture,
   seedOf,
   WIND,
   WindField,
@@ -265,6 +268,113 @@ describe("birds", () => {
       return out.join("|");
     };
     expect(run()).toBe(run());
+  });
+});
+
+describe("perches on trees, fences, hedges and the roof (note 119 step 12.18)", () => {
+  const ok = (x: number, y: number) => !isWater(x, y);
+  // A round crown, a post, a hedge and a roof with a flat ridge and a chimney.
+  const crown = Array.from({ length: 48 }, (_, c) =>
+    Math.round(4 + ((c - 24) * (c - 24)) / 40),
+  );
+  const pic = (
+    kind: PerchPicture["kind"],
+    footX: number,
+    footY: number,
+    tops: number[],
+    height: number,
+    flip = false,
+  ): PerchPicture => ({
+    kind,
+    footX,
+    footY,
+    width: tops.length,
+    height,
+    flip,
+    tops,
+    sortY: footY - 4,
+  });
+  const pics: PerchPicture[] = [
+    pic("tree", 100, 300, crown, 80),
+    pic("tree", 400, 330, crown, 80, true),
+    pic("tree", 700, 330, crown, 80),
+    pic("fence", 200, 120, [0, 0, 1, 0, 0, 2], 24),
+    pic("fence", 300, 120, [0, 0, 1, 0, 0, 2], 24),
+    pic("hedge", 500, 200, [2, 1, 1, 1, 2, 3], 32),
+    pic("roof", 600, 160, [6, 4, 4, 4, 4, 4, 0, 0, 4, 4, 4, 4, 6], 70),
+    pic("roof", 640, 160, [6, 4, 4, 4, 4, 4, 0, 0, 4, 4, 4, 4, 6], 70),
+  ];
+  const extras = perchExtras(pics);
+  const perches = perchSpots(W, H, TS, ok, SEED, 10, extras);
+
+  it("include tree, fence, hedge and roof perches beside the grass ones", () => {
+    const kinds = new Set(perches.map((p) => p.kind));
+    for (const k of ["grass", "tree", "fence", "hedge", "roof"] as const)
+      expect(kinds.has(k)).toBe(true);
+    // The first birds sit on a mix.
+    expect(new Set(perches.slice(0, 4).map((p) => p.kind)).size).toBe(4);
+  });
+
+  it("sit on a picture's top edge, whole pixels, above the map's top, capped and spaced", () => {
+    for (const p of perches) {
+      expect(Number.isInteger(p.x) || p.kind === "grass").toBe(true);
+      if (p.kind === "grass") continue;
+      expect(Number.isInteger(p.y)).toBe(true);
+      expect(p.y).toBeGreaterThanOrEqual(PERCH.top);
+      expect(p.sortY).toBeDefined();
+    }
+    for (const k of ["tree", "fence", "hedge", "roof"] as const) {
+      const of = perches.filter((p) => p.kind === k);
+      expect(of.length).toBeLessThanOrEqual(PERCH.cap[k]);
+      for (const a of of)
+        for (const b of of)
+          if (a !== b)
+            expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(
+              PERCH.spacing[k],
+            );
+    }
+    // A tree perch is near its crown's top (rows 4 to 6 of an 80 row picture).
+    const t = perches.find((p) => p.kind === "tree")!;
+    expect(t.y).toBeGreaterThanOrEqual(300 - 80);
+    expect(t.y).toBeLessThanOrEqual(330 - 80 + 8);
+  });
+
+  it("are seeded and the same every time, and a flip mirrors the crown", () => {
+    expect(perchSpots(W, H, TS, ok, SEED, 10, extras)).toEqual(perches);
+    const a = perchExtras([pic("tree", 100, 300, [9, 5, 5, 8, 9, 9], 80)]);
+    const b = perchExtras([
+      pic("tree", 100, 300, [9, 5, 5, 8, 9, 9], 80, true),
+    ]);
+    // Width 6 on foot 100: columns 0 to 5 at x 97 to 102, mirrored x to 199 - x.
+    const xs = (e: typeof a) => e.tree!.map((p) => p.x).sort((m, n) => m - n);
+    expect(xs(b)).toEqual(
+      xs(a)
+        .map((x) => 199 - x)
+        .reverse(),
+    );
+    expect(perchSpots(W, H, TS, ok, SEED + 1, 10, extras)).not.toEqual(perches);
+  });
+
+  it("birds on an object just sit, never two on one perch, and land on any free one", () => {
+    const birds = new Birds(perches, TS, SEED);
+    const seen = new Set<string>();
+    for (let t = 0; t < 120000; t += 100) {
+      // The player wanders across the map, so the birds flee and land again.
+      const px = 8 * TS + ((t / 25) % (W * TS - 16 * TS));
+      const views = birds.step(t, px, 12 * TS);
+      const on = views.filter((v) => v.mode === "perched");
+      for (const v of on) {
+        seen.add(v.kind);
+        if (v.kind !== "grass") {
+          expect(v.frame).toBe("sit");
+          expect(v.sortY).toBeDefined();
+        }
+      }
+      const spots = on.map((v) => `${v.x},${v.y}`);
+      expect(new Set(spots).size).toBe(spots.length);
+    }
+    // Over two minutes they land on kinds beyond the open grass.
+    expect(seen.size).toBeGreaterThan(1);
   });
 });
 
