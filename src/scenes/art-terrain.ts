@@ -1,4 +1,6 @@
 import { placeGround, type PlacedPiece } from "../core/dualgrid";
+import { pondShapes } from "../core/pondshape";
+import { paintPondEdges } from "./pond-edge";
 import { isFarmMap } from "../core/farmtypes";
 import {
   type Margin,
@@ -222,6 +224,15 @@ function paintGround(env: MapArtEnv): boolean {
   const water = waterPieces.water.has("full")
     ? placeGround(width, height, isWater, "water", waterPieces.water)
     : undefined;
+  // The ponds' smoothed outlines (step 12.3), when the water sheet has its edge piece:
+  // the tile stepped water and lip pieces are then not drawn for the pond, and the
+  // outline is laid over the finished ground below.
+  const edgeKey = WATER_SHEETS.water + "edge-bottom";
+  const shapes =
+    water && waterPieces.water.has("edge-bottom")
+      ? pondShapes(width, height, ts, isWater)
+      : [];
+  const smooth = shapes.length > 0;
 
   const textures = env.scene.textures;
   const draw = (
@@ -244,7 +255,7 @@ function paintGround(env: MapArtEnv): boolean {
   let pads: AmbientSources["pads"] = [];
   let glints: AmbientSources["glints"] = [];
   if (water) {
-    draw(env.ctx, water, WATER_SHEETS.water);
+    if (!smooth) draw(env.ctx, water, WATER_SHEETS.water);
     if (lilies.length === LILY_KEYS.length) pads = drawLilies(env, isWater);
     glints = drawGlints(env, isWater, seed, pads);
   } else stampPlaceholder(env, TILES_KEY, [TILE.water]);
@@ -259,7 +270,8 @@ function paintGround(env: MapArtEnv): boolean {
   lctx.imageSmoothingEnabled = false;
   draw(lctx, earth, GROUND_SHEETS.earthLip, pieces.earthLip);
   draw(lctx, path, GROUND_SHEETS.pathLip, pieces.pathLip);
-  if (water) draw(lctx, water, WATER_SHEETS.waterLip, waterPieces.waterLip);
+  if (water && !smooth)
+    draw(lctx, water, WATER_SHEETS.waterLip, waterPieces.waterLip);
   const mask = document.createElement("canvas");
   mask.width = lip.width;
   mask.height = lip.height;
@@ -270,6 +282,43 @@ function paintGround(env: MapArtEnv): boolean {
   env.ctx.drawImage(lip, 0, 0);
 
   draw(env.ctx, grass, GROUND_SHEETS.grass);
+  if (smooth) {
+    // Open water and unbroken grass over the ponds' neighbourhood, for the outline to
+    // pick from; water a tile wider than the pond so the full pieces cover its box.
+    const near = (x: number, y: number) => {
+      for (let dy = -1; dy <= 1; dy++)
+        for (let dx = -1; dx <= 1; dx++)
+          if (isWater(x + dx, y + dy)) return true;
+      return false;
+    };
+    const wide = placeGround(width, height, near, "water", waterPieces.water);
+    const lawn = placeGround(
+      width,
+      height,
+      (x, y) => isGrass(x, y) || isWater(x, y),
+      "grass",
+      pieces.grass,
+    );
+    const layer =
+      (placed: readonly PlacedPiece[], prefix: string) =>
+      (c: CanvasRenderingContext2D, x0: number, y0: number) => {
+        for (const p of placed) {
+          const source = textures
+            .get(prefix + p.name)
+            .getSourceImage() as CanvasImageSource;
+          c.drawImage(source, p.x * ts - ts / 2 - x0, p.y * ts - ts / 2 - y0);
+        }
+      };
+    paintPondEdges(
+      env.ctx,
+      ts,
+      shapes,
+      isWater,
+      texturePixels(env, edgeKey),
+      layer(wide, WATER_SHEETS.water),
+      layer(lawn, GROUND_SHEETS.grass),
+    );
+  }
   flowerHeads = [];
   const tones = paintGrassTones(env, isGrass);
 
