@@ -7,11 +7,11 @@ import {
 } from "../src/core/artseason";
 
 describe("glimpse art seasons (note 119 step 12.11)", () => {
-  it("draws in spring and summer, not fall or winter", () => {
+  it("draws in all four seasons (note 120 package 2)", () => {
     expect(hasGlimpseArt("spring")).toBe(true);
     expect(hasGlimpseArt("summer")).toBe(true);
-    expect(hasGlimpseArt("fall")).toBe(false);
-    expect(hasGlimpseArt("winter")).toBe(false);
+    expect(hasGlimpseArt("fall")).toBe(true);
+    expect(hasGlimpseArt("winter")).toBe(true);
   });
 
   it("keeps spring keys as they are", () => {
@@ -29,6 +29,12 @@ describe("glimpse art seasons (note 119 step 12.11)", () => {
     );
     expect(glimpseKey("lily-spring-a", "summer")).toBe("lily-summer-a");
     expect(glimpseKey("woodpile-spring", "summer")).toBe("woodpile-summer");
+    expect(glimpseKey("ground-grass-spring-full", "fall")).toBe(
+      "ground-grass-fall-full",
+    );
+    expect(glimpseKey("tree-oak-grown-spring", "winter")).toBe(
+      "tree-oak-grown-winter",
+    );
   });
 
   it("maps only the first whole season word", () => {

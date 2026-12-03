@@ -1,14 +1,20 @@
 /**
- * Which seasons the glimpse art draws in (note 119 step 12.11): spring, and summer as
- * the spring pictures recoloured on the `home-summer` palette variant (ADR 0019, seasons
- * as variants). Fall and winter fall back to the placeholders. The sheets' keys carry
+ * Which seasons the glimpse art draws in (note 119 step 12.11, note 120 package 2): all
+ * four, spring on the `home` palette variant and summer, fall and winter as the spring
+ * pictures recoloured on `home-summer`, `home-fall` and `home-winter` (ADR 0019, seasons
+ * as variants). The sheets' keys carry
  * the season (`ground-grass-spring-full`, `ground-grass-summer-full`), so code that names
  * a spring key maps it to the season's with `glimpseKey`. Pure, no Phaser.
  */
 import type { Season } from "./calendar";
 
 /** The seasons that have glimpse art sheets. */
-export const GLIMPSE_SEASONS: readonly Season[] = ["spring", "summer"];
+export const GLIMPSE_SEASONS: readonly Season[] = [
+  "spring",
+  "summer",
+  "fall",
+  "winter",
+];
 
 /** Whether the glimpse art draws in `season` (its sheets exist for it). */
 export function hasGlimpseArt(season: Season): boolean {

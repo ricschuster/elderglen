@@ -135,6 +135,8 @@
 // with crops and the small pond, and the yard at zoom 1, first in spring, then with the
 // clock moved 28 days on into summer (debug state), and writes
 // art-source/build/review/look-summer-sheet.png, spring and summer side by side (git-ignored).
+// Note 120 package 2: LOOK_SEASONS=1 shoots the same views in all four seasons (the clock
+// moved 28 days on per season) and writes art-source/build/review/seasons-p2.png.
 //   node scripts/playtest/look-grass.mjs
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
@@ -167,6 +169,7 @@ const pathedge = process.env.LOOK_PATHEDGE === "1";
 const hedges = process.env.LOOK_HEDGES === "1";
 const soilwear = process.env.LOOK_SOILWEAR === "1";
 const summer = process.env.LOOK_SUMMER === "1";
+const allSeasons = process.env.LOOK_SEASONS === "1";
 // LOOK_SAPLINGS: the block's rows (kinds) and columns (stages, then a stump).
 const SAPLING_KINDS = ["oak", "maple", "pine", "mahogany"];
 const SAPLING_XS = [52, 54, 56, 58, 60];
@@ -339,6 +342,7 @@ await sleepMs(1500);
 const SPOTS =
   touch ||
   summer ||
+  allSeasons ||
   hedges ||
   ambient ||
   fixes ||
@@ -567,7 +571,7 @@ if (debris) await debrisSheet();
 if (pathedge) await pathEdgeSheet();
 if (hedges) await hedgesSheet();
 if (soilwear) await soilWearSheet();
-if (summer) await summerSheet();
+if (summer || allSeasons) await summerSheet();
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
 if (errs.length) log(`console errors:\n  ${errs.join("\n  ")}`);
 else log("console errors: 0");
@@ -1657,8 +1661,11 @@ async function summerSheet() {
     ["yard, zoom 1", 62, 18, 1, 560, 340],
   ];
   const shots = [];
-  for (const season of ["spring", "summer"]) {
-    if (season === "summer") {
+  const seasons = allSeasons
+    ? ["spring", "summer", "fall", "winter"]
+    : ["spring", "summer"];
+  for (const season of seasons) {
+    if (season !== "spring") {
       await farm((g, f, s) => {
         s.day.clock.day += 28;
       });
@@ -1666,6 +1673,8 @@ async function summerSheet() {
       await sleepMs(1500);
     }
     await farm((g, f, s) => {
+      // a season's first morning may open the orders board; close it for the shot
+      if (g.scene.isActive("orders")) g.scene.stop("orders");
       s.day.clock.minutes = 600;
       f.pos.x = 30 * 16;
       f.pos.y = 40 * 16;
@@ -1696,20 +1705,21 @@ async function summerSheet() {
     shots.push(row);
     log(`summer: ${season} shot`);
   }
-  await farm((g, f, s) => {
-    s.day.clock.day -= 28;
-    if (f.touch) f.touch.frozenAt = undefined;
-    if (f.ambient) f.ambient.frozenAt = undefined;
-    f.cameras.main.setZoom(2);
-  });
-  const rows = VIEWS.map(([label], i) => [label, [shots[0][i], shots[1][i]]]);
-  await writeSheet(
-    rows,
-    ["spring", "summer"],
-    "art-source/build/review/look-summer-sheet.png",
-    1,
+  await farm(
+    (g, f, s, a) => {
+      s.day.clock.day -= a.back;
+      if (f.touch) f.touch.frozenAt = undefined;
+      if (f.ambient) f.ambient.frozenAt = undefined;
+      f.cameras.main.setZoom(2);
+    },
+    { back: 28 * (seasons.length - 1) },
   );
-  log("summer: art-source/build/review/look-summer-sheet.png");
+  const rows = VIEWS.map(([label], i) => [label, shots.map((r) => r[i])]);
+  const out = allSeasons
+    ? "art-source/build/review/seasons-p2.png"
+    : "art-source/build/review/look-summer-sheet.png";
+  await writeSheet(rows, seasons, out, 1);
+  log(`summer: ${out}`);
 }
 
 async function hedgesSheet() {
