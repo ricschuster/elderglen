@@ -22,7 +22,7 @@ import {
   type WoodTree,
 } from "../core/edgewoods";
 import { inHedgeGap } from "../core/boundaries";
-import { lilyPads } from "../core/lilypads";
+import { lilyPads, padsFloat } from "../core/lilypads";
 import {
   glintSpots,
   MEADOW_SWAY,
@@ -279,7 +279,8 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
   if (water) {
     if (!smooth)
       draw(env.ctx, water, glimpseSheets(WATER_SHEETS, env.season).water);
-    if (lilies.length === LILY_KEYS.length) pads = drawLilies(env, isWater);
+    if (lilies.length === LILY_KEYS.length && padsFloat(env.season))
+      pads = drawLilies(env, isWater);
     glints = drawGlints(env, isWater, seed, pads);
   } else stampPlaceholder(env, TILES_KEY, [TILE.water]);
 

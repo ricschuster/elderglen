@@ -20,6 +20,9 @@ export interface LilyPad {
   picture: number;
 }
 
+/** Pads float in every season but winter: the pond is frozen then (note 120 package 9). */
+export const padsFloat = (season: string): boolean => season !== "winter";
+
 /** About one cluster in this many deep tiles, before the spacing thins them. */
 export const CLUSTER_ODDS = 7;
 /** Clusters keep at least this many tiles apart (both ways). */
