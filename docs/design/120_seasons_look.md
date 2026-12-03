@@ -268,3 +268,19 @@ colour) reads too red in fall.
   - Judgement calls: generated; the hedge pieces are untouched. Only the winter buildings and
     boundary sheets changed in `art/`.
   - Review: `art-source/build/review/snow-caps.png` and `snow-caps-game.png` (git-ignored).
+
+- Package 9, pond ice (2026-12-03): the sixth winter picture (ruling 9).
+  - Picture: the winter water sibling `art-source/terrain/water-spring-winter.png` (and its
+    names file), seeded by `terrain/water-winter-seed.py` from `water-spring.png`. In each
+    dual grid piece a band of ice 2 or 3 px wide lies past the bank's dark outline (the edge
+    pieces hold only 4 px of water there, and must still meet open water), wavy on the open
+    side, water 6 body with a water 7 rim and a few water 5 cracks; the open middle stays
+    water 3. Floes (3 by 2 px) sit in open water in full-v4 to full-v6. The wave is zero at
+    each piece's ends and the distance to the bank is taken on the edge padded piece, so
+    pieces still join (checked on every pair that joined in spring). The lip sheet reads the
+    same source and was re-exported.
+  - Lily pads: none in winter (`padsFloat` in `src/core/lilypads.ts`, used in
+    `art-terrain.ts`); the spring sheet's lily stamp pixels are painted over in the sibling.
+  - Judgement calls: generated; floes only in the full variants, since the edge pieces have
+    no water past the band. Only the winter water ground and lip sheets changed in `art/`.
+  - Review: `art-source/build/review/pond-ice.png` and `pond-ice-game.png` (git-ignored).
