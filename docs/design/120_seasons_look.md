@@ -228,14 +228,16 @@ colour) reads too red in fall.
 - Package 6, bare winter hedge (2026-12-03): the third winter picture (ruling 9).
   - Pictures: `art-source/objects/hedgerow-winter.png`, `hedgerow-v2-winter.png`,
     `hedgerow-end-l-winter.png` and `hedgerow-end-r-winter.png` (16 by 32, the silhouette
-    of the leafy pieces), seeded by `objects/hedgerow-winter-seed.py`. A laid hawthorn hedge
-    as a solid wall: the whole outline filled with a dark bark tangle (B0, some B1), lighter
-    twig strokes (B2, B3) crossing it, a ragged top with B4 tips and a faint B5 haze, pale
-    stems in the dark base, and a few dead leaves (leaf ramp, sparse).
+    of the leafy pieces), seeded by `objects/hedgerow-winter-seed.py`. The leafy hedge's
+    form is kept: its outline on bark B0, rounded lobes and end corners, light-top and
+    dark-base shading (each leaf step maps to a bark step). Twig strokes carry the lit
+    grey-brown (B3, B4, leaf 4 and 5) on each lobe's upper side; gaps and base are dark
+    (B0, B1). A 1 to 2 px snow dusting (lawn ramp) on the lobe tops; three dead leaves.
   - Seams: the twig field is one strip with period 32 columns (a is columns 0 to 15, b is 16
     to 31), so a-b-a-b tiles unbroken; the left end takes 16 to 31, the right end 0 to 15.
   - Mass: the game does not read the `hedgerow-mass` layers (only trees have gust layers),
     so there are no `-mass` siblings. Only `boundary-winter.png` changed in `art/`.
-  - Judgement calls: generated; one tone pass after review (the first was too light and
-    noisy, the second is darker with longer twigs).
+  - Judgement calls: generated; rebuilt once after review: the first version (a uniform
+    dark tangle with vertical stems) read as an earth bank, so the second follows the leafy
+    form per lobe. Snow on hedge tops is in keeping with ruling 9.
   - Review: `art-source/build/review/bare-hedge.png` and `bare-hedge-game.png` (git-ignored).
