@@ -30,8 +30,9 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   -wall-side-<a, b> (16 by 16), -post-<a, b> and -rail
                                   (16 by 24), -hedge-<a, b, end-l, end-r> (16 by 32): the
                                   yard wall, the north fence and the hedgerows (note 119
-                                  step 11.3), each bottom centre, anchored there; a sheet
-                                  of its own
+                                  step 11.3; the wall pictures unused since the yard wall
+                                  went at step 11.8a), each bottom centre, anchored there;
+                                  a sheet of its own
   art/objects/crops-spring        crop-spring-<leaf, root>-<0, 0-wet, 1, 2, 3> (16 by 24):
                                   the generic crop stages, the leaf set and the root set
                                   (note 119 step 11.4), and bin-spring (16 by 18), the

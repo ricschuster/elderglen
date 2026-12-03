@@ -4,15 +4,15 @@ import { artAnchor } from "./art-sheets";
 import { tileDepth } from "./depth";
 import { TILE, type MapArtEnv } from "./mapart";
 
-/** The map the yard, fence and hedgerows are placed for (the standard farm). */
+/** The map the fence and hedgerows are placed for (the standard farm). */
 const BOUNDARY_MAP = "farm";
 
 /**
- * The yard wall, the north fence and the hedgerows (note 119 step 11.3): on the standard
- * farm in spring, when the sheet gave every picture, `farmBoundaries` places them. The
- * wall and the hedges stand as depth sorted pictures; the fence is drawn on the canvas
- * at the cliff's foot, and only when the cliff drew (`cliffDrawn`). Look only: nothing
- * here blocks, the map and its collision are as they were.
+ * The north fence and the hedgerows (note 119 step 11.3; the yard wall went at step
+ * 11.8a): on the standard farm in spring, when the sheet gave every picture,
+ * `farmBoundaries` places them. The hedges stand as depth sorted pictures; the fence is
+ * drawn on the canvas at the cliff's foot, and only when the cliff drew (`cliffDrawn`).
+ * Look only: nothing here blocks, the map and its collision are as they were.
  */
 export function paintBoundaries(env: MapArtEnv, cliffDrawn: boolean): void {
   if (env.mapId !== BOUNDARY_MAP || env.season !== "spring") return;

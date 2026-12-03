@@ -26,50 +26,23 @@ const house = houseOf(farm as unknown as TiledMapJson);
 const b = farmBoundaries(farm.width, farm.height, house, isBand, isWood, rand);
 const kind = (k: string) => b.pieces.filter((p) => p.art.startsWith(k));
 
-describe("farm boundaries (note 119 step 11.3)", () => {
-  it("puts the yard round the house, from the cliff to the row under the door", () => {
+describe("farm boundaries (note 119 step 11.3, the yard wall gone at 11.8a)", () => {
+  it("places no yard wall: only the fence and the hedgerows", () => {
     expect(house?.door).toEqual({ x: 62, y: 11 });
-    expect(b.yard).toEqual({
-      west: 56,
-      east: 69,
-      north: 4,
-      south: 12,
-      gate: [61, 63],
-    });
+    for (const p of b.pieces) expect(p.art).toMatch(/^(post-|rail|hedge-)/);
+    // Nothing stands on the walkable yard rows between the cliff and the hedges.
+    for (const p of b.pieces) expect(p.row === 3 || p.row === 63).toBe(true);
   });
 
-  it("runs the south wall from corner to corner, open at the gate", () => {
-    const south = kind("wall-")
-      .filter((p) => !p.art.startsWith("wall-side"))
-      .map((p) => [p.cx - 0.5, p.art] as const);
-    const xs = south.map(([x]) => x);
-    for (let x = 56; x <= 69; x++)
-      expect(xs.includes(x)).toBe(x < 61 || x > 63);
-    const art = new Map(south);
-    expect(art.get(56)).toBe("wall-end-l");
-    expect(art.get(60)).toBe("wall-end-r");
-    expect(art.get(64)).toBe("wall-end-l");
-    expect(art.get(69)).toBe("wall-end-r");
-    for (const p of kind("wall-")) expect(p.sorted).toBe(true);
-  });
-
-  it("runs both side walls from the cliff's foot down to the south row", () => {
-    const sides = kind("wall-side");
-    expect(sides).toHaveLength(2 * 8);
-    for (const p of sides) {
-      expect([56.5, 69.5]).toContain(p.cx);
-      expect(p.row).toBeGreaterThanOrEqual(4);
-      expect(p.row).toBeLessThan(12);
-    }
-  });
-
-  it("stands the fence on the cliff's foot row, which already blocks", () => {
+  it("stands the fence behind the house on the cliff's foot row, which already blocks", () => {
+    expect(b.fence).toEqual({ west: 57, east: 68, row: 3 });
     const posts = kind("post");
     expect(posts.map((p) => p.cx - 0.5)).toEqual(
       Array.from({ length: 12 }, (_, i) => 57 + i),
     );
+    // Rails only between posts: the fence ends in a post at each end.
     expect(kind("rail").map((p) => p.cx)).toEqual(
-      Array.from({ length: 13 }, (_, i) => 57 + i),
+      Array.from({ length: 11 }, (_, i) => 58 + i),
     );
     for (const p of [...posts, ...kind("rail")]) {
       expect(p.row).toBe(3);
@@ -95,9 +68,9 @@ describe("farm boundaries (note 119 step 11.3)", () => {
     expect(art.get(52)).toBe("hedge-end-r");
   });
 
-  it("draws no yard without a house or a cliff, and nothing on an empty map", () => {
+  it("draws no fence without a house or a cliff, and nothing on an empty map", () => {
     expect(
-      farmBoundaries(10, 10, undefined, isBand, isWood, rand).yard,
+      farmBoundaries(10, 10, undefined, isBand, isWood, rand).fence,
     ).toBeUndefined();
     const none = farmBoundaries(
       10,
@@ -107,7 +80,7 @@ describe("farm boundaries (note 119 step 11.3)", () => {
       () => false,
       rand,
     );
-    expect(none.yard).toBeUndefined();
+    expect(none.fence).toBeUndefined();
     expect(none.pieces).toEqual([]);
   });
 });
