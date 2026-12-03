@@ -1054,3 +1054,55 @@ start).
   - Flowers still sit under clutter and stumps alike, and the debris trees on farmland
     count as trees, so a patch can sit on land the player clears and tills.
   - The woods floor and the faded tree picture still take no zones (as at step 10.2).
+- **Step 11.7a, touch (2026-12-02).** Part A of item 7, as ruled: weeds, tall grass and
+  bushes rustle when the player walks through or into them, and a tree shakes when the
+  player walks under it or chops it. Look only: no rule, map, collision or save changed.
+  - **Curve** (`wobbleAngle` in the new pure module `src/core/touchmotion.ts`): an angle
+    about the sprite's base, a sine under an envelope `(1 - t / length) ^ 1.5`, so it
+    starts at rest, decays and meets the rest pose at its end. It leans first the way the
+    player walks (left or right). Numbers (placeholders): weeds and tall grass 350 ms, 12
+    degrees, 5 swings a second (a 16 px weed's tip moves about 3 px); bushes 350 ms, 7
+    degrees, 5 a second; trees 500 ms, 1.6 degrees, 4 a second (an 80 px tree's crown
+    about 2 px).
+  - **Pivot** (`pivotShift`): a big tree turns about its trunk base (`trunkBase`, the
+    sheet's anchor), the sprite's origin moved so that point stays put; a weed or bush
+    turns about its foot (origin 0.5, 1).
+  - **Trigger** (`TouchTracker`): fed each frame with the keys the player touches, it
+    fires only on entry, so standing still does not retrigger and stepping off and back
+    on does. Touched keys: the weed or tall grass on the feet tile; a bush (a young tree
+    at stage 2 to 4, or a tea bush) on the faced tile while walking towards it (bushes
+    block, so the player brushes them); every tree whose canopy is faded over the
+    player (the fade lookup of `src/scenes/canopy.ts`, the farm's trees and the edge
+    woods). A chop hit with the axe starts the tree's (or tea bush's) shake directly.
+  - **Scene** (`src/scenes/touch.ts`, `TouchMotion`): sprites register by a stable key
+    (`w:x,y`, `g:x,y`, `t:x,y`, `b:x,y`, `wood:x,y`) in `drawWorld`, `drawSoil` and the
+    map load, so a wobble carries on over a redraw; each frame only the sprites with a
+    live wobble are moved (`Wobbles.step`), and a finished one is set back to rest. A
+    faded tree that shakes redraws the shared fade picture (`FadeLayer.refresh`, which now
+    stamps the sprite's rotation, with 4 px of room for the tilt). The hook is one angle
+    per sprite, so the later wind sway can add its own. Only on a farm map with the
+    glimpse art on (spring); other seasons, maps and "Glimpse art off" are unchanged.
+    Local player only. The game has no reduced motion option, so none is read.
+  Tests: `tests/touchmotion.test.ts` (11: the curve starts at 0, moves, ends at its length
+  and stays under its envelope, near 0 at the end; leans with the walk; tip travel in
+  pixels; the trunk base stays put while the tree turns; entry only, and again after
+  stepping off; wobbles end once and then cost nothing; a retouch restarts). Review:
+  `art-source/build/review/look-touch-sheet.png` (git-ignored), frames at 0, 80, 160,
+  240 and 320 ms on a frozen clock (`touch.frozenAt`) of a weed rustle, a young tree
+  rustle, a chop shake and the shake of a tree faded over the player, zoom 2 crops shown
+  at twice their size, from `LOOK_TOUCH=1 LOOK_TAG=look-touch node
+  scripts/playtest/look-grass.mjs`; it also checks the real triggers (feet on a weed,
+  feet under a big tree, both fire; 0 console errors). Weak spots:
+  - The whole picture turns, trunk included: the trunk base stays put but the trunk
+    tilts with the crown (1.6 degrees, under a pixel at the trunk), not the canopy alone.
+    A canopy only shake needs the trunk and crown as two pictures.
+  - Turning pixel art samples it: at the weed's widest swing (about 5 degrees) its
+    outline breaks into stray pixels for a frame or two at zoom 2.
+  - The bush is the young tree placeholder and the tea bush is a tinted fruit tree; no
+    bush art is drawn yet. Hedgerows (step 11.3) do not rustle.
+  - The farm's tall grass (the scythe's grass tiles) is still the placeholder mark; it
+    rustles, but it is not in the review sheet.
+  - A faded tree's shake is hard to see at the fade's 0.4 alpha.
+  - In the first look run two frames of the chop row showed the tree see-through; it did
+    not come back in two reruns, so it is likely a leftover fade of the trigger check,
+    but it was not pinned down.
