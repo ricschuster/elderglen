@@ -1,3 +1,4 @@
+import { hasGlimpseArt } from "../core/artseason";
 import { BOUNDARY_ART, boundaryKey, farmBoundaries } from "../core/boundaries";
 import { houseOf } from "../core/cottage";
 import { addPerchPicture } from "./ambient";
@@ -16,7 +17,7 @@ const BOUNDARY_MAP = "farm";
  * Look only: nothing here blocks, the map and its collision are as they were.
  */
 export function paintBoundaries(env: MapArtEnv, cliffDrawn: boolean): void {
-  if (env.mapId !== BOUNDARY_MAP || env.season !== "spring") return;
+  if (env.mapId !== BOUNDARY_MAP || !hasGlimpseArt(env.season)) return;
   if (env.layer.name !== "objects") return;
   const textures = env.scene.textures;
   if (!BOUNDARY_ART.every((a) => textures.exists(boundaryKey(a, env.season))))

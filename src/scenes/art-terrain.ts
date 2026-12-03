@@ -1,3 +1,9 @@
+import {
+  glimpseKey,
+  glimpseKeys,
+  glimpseSheets,
+  hasGlimpseArt,
+} from "../core/artseason";
 import { placeGround, type PlacedPiece } from "../core/dualgrid";
 import { pathEdge, WEAR_BARE, WEAR_FLECK, type Pebble } from "../core/pathedge";
 import { pondShapes } from "../core/pondshape";
@@ -136,7 +142,7 @@ function drawLilies(
   const depth = DEPTH.map + env.index * 0.01 + 0.006;
   return lilyPads(env.width, env.height, env.ts, isWater, LILY_KEYS.length).map(
     (pad) => {
-      const key = LILY_KEYS[pad.picture]!;
+      const key = glimpseKey(LILY_KEYS[pad.picture]!, env.season);
       const [ax, ay] = artAnchor(key) ?? [0, 0];
       const image = env.add(
         env.scene.add
@@ -198,7 +204,7 @@ function sheetPieces(env: MapArtEnv, prefix: string): Set<string> {
  * placeholders are stamped.
  */
 function paintGround(env: MapArtEnv, patch = false): boolean {
-  if (env.season !== "spring" || (!patch && !isFarmMap(env.mapId)))
+  if (!hasGlimpseArt(env.season) || (!patch && !isFarmMap(env.mapId)))
     return false;
   const { width, height, ts } = env;
   let any = false;
@@ -209,10 +215,9 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
     }
   if (!any) return false;
   const pieces = Object.fromEntries(
-    Object.entries(GROUND_SHEETS).map(([k, prefix]) => [
-      k,
-      sheetPieces(env, prefix),
-    ]),
+    Object.entries(glimpseSheets(GROUND_SHEETS, env.season)).map(
+      ([k, prefix]) => [k, sheetPieces(env, prefix)],
+    ),
   ) as Record<keyof typeof GROUND_SHEETS, Set<string>>;
   if (!Object.values(pieces).every((p) => p.has("full"))) return false;
 
@@ -225,15 +230,16 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
   const path = placeGround(width, height, isPath, "path", pieces.path);
   const grass = placeGround(width, height, isGrass, "grass", pieces.grass);
   const waterPieces = Object.fromEntries(
-    Object.entries(WATER_SHEETS).map(([k, prefix]) => [
-      k,
-      sheetPieces(env, prefix),
-    ]),
+    Object.entries(glimpseSheets(WATER_SHEETS, env.season)).map(
+      ([k, prefix]) => [k, sheetPieces(env, prefix)],
+    ),
   ) as Record<keyof typeof WATER_SHEETS, Set<string>>;
   const isWater = (x: number, y: number) => env.tile(x, y) === TILE.water;
   // With the drawn lily pads (step 11.5) the water's own lily variant is left out, so
   // the pads come only in their clusters.
-  const lilies = LILY_KEYS.filter((k) => env.scene.textures.exists(k));
+  const lilies = glimpseKeys(LILY_KEYS, env.season).filter((k) =>
+    env.scene.textures.exists(k),
+  );
   if (lilies.length === LILY_KEYS.length)
     for (const set of Object.values(waterPieces)) set.delete(LILY_VARIANT);
   const water = waterPieces.water.has("full")
@@ -242,7 +248,7 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
   // The ponds' smoothed outlines (step 12.3), when the water sheet has its edge piece:
   // the tile stepped water and lip pieces are then not drawn for the pond, and the
   // outline is laid over the finished ground below.
-  const edgeKey = WATER_SHEETS.water + "edge-bottom";
+  const edgeKey = glimpseSheets(WATER_SHEETS, env.season).water + "edge-bottom";
   const shapes =
     water && waterPieces.water.has("edge-bottom")
       ? pondShapes(width, height, ts, isWater)
@@ -264,13 +270,14 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
       ctx.drawImage(source, p.x * ts - ts / 2, p.y * ts - ts / 2);
     }
   };
-  draw(env.ctx, earth, GROUND_SHEETS.earth);
-  draw(env.ctx, path, GROUND_SHEETS.path);
+  draw(env.ctx, earth, glimpseSheets(GROUND_SHEETS, env.season).earth);
+  draw(env.ctx, path, glimpseSheets(GROUND_SHEETS, env.season).path);
   const seed = seedOf(env.mapId);
   let pads: AmbientSources["pads"] = [];
   let glints: AmbientSources["glints"] = [];
   if (water) {
-    if (!smooth) draw(env.ctx, water, WATER_SHEETS.water);
+    if (!smooth)
+      draw(env.ctx, water, glimpseSheets(WATER_SHEETS, env.season).water);
     if (lilies.length === LILY_KEYS.length) pads = drawLilies(env, isWater);
     glints = drawGlints(env, isWater, seed, pads);
   } else stampPlaceholder(env, TILES_KEY, [TILE.water]);
@@ -283,20 +290,40 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
   lip.height = height * ts;
   const lctx = lip.getContext("2d")!;
   lctx.imageSmoothingEnabled = false;
-  draw(lctx, earth, GROUND_SHEETS.earthLip, pieces.earthLip);
-  draw(lctx, path, GROUND_SHEETS.pathLip, pieces.pathLip);
+  draw(
+    lctx,
+    earth,
+    glimpseSheets(GROUND_SHEETS, env.season).earthLip,
+    pieces.earthLip,
+  );
+  draw(
+    lctx,
+    path,
+    glimpseSheets(GROUND_SHEETS, env.season).pathLip,
+    pieces.pathLip,
+  );
   if (water && !smooth)
-    draw(lctx, water, WATER_SHEETS.waterLip, waterPieces.waterLip);
+    draw(
+      lctx,
+      water,
+      glimpseSheets(WATER_SHEETS, env.season).waterLip,
+      waterPieces.waterLip,
+    );
   const mask = document.createElement("canvas");
   mask.width = lip.width;
   mask.height = lip.height;
   const mctx = mask.getContext("2d")!;
-  draw(mctx, grass, GROUND_SHEETS.shade, pieces.shade);
+  draw(
+    mctx,
+    grass,
+    glimpseSheets(GROUND_SHEETS, env.season).shade,
+    pieces.shade,
+  );
   lctx.globalCompositeOperation = "destination-in";
   lctx.drawImage(mask, 0, 0);
   env.ctx.drawImage(lip, 0, 0);
 
-  draw(env.ctx, grass, GROUND_SHEETS.grass);
+  draw(env.ctx, grass, glimpseSheets(GROUND_SHEETS, env.season).grass);
   if (smooth) {
     // Open water and unbroken grass over the ponds' neighbourhood, for the outline to
     // pick from; water a tile wider than the pond so the full pieces cover its box.
@@ -330,8 +357,8 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
       shapes,
       isWater,
       texturePixels(env, edgeKey),
-      layer(wide, WATER_SHEETS.water),
-      layer(lawn, GROUND_SHEETS.grass),
+      layer(wide, glimpseSheets(WATER_SHEETS, env.season).water),
+      layer(lawn, glimpseSheets(GROUND_SHEETS, env.season).grass),
     );
   }
   if (!patch) flowerHeads = [];
@@ -343,20 +370,27 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
   // Tilled soil, dry and wet, is drawn live over this ground (part B), when its sheets
   // are there; `drawSoil` then syncs it instead of placing per tile soil pictures.
   const soil = Object.fromEntries(
-    Object.entries(SOIL_SHEETS).map(([k, prefix]) => [
-      k,
-      sheetPieces(env, prefix),
-    ]),
+    Object.entries(glimpseSheets(SOIL_SHEETS, env.season)).map(
+      ([k, prefix]) => [k, sheetPieces(env, prefix)],
+    ),
   ) as Record<keyof typeof SOIL_SHEETS, Set<string>>;
   if (SoilLayer.ready(soil)) {
-    const layer = new SoilLayer(env.scene, width, height, ts, soil, {
-      has: isGrass,
-      grass: pieces.grass,
-      shade: pieces.shade,
-      grassPrefix: GROUND_SHEETS.grass,
-      shadePrefix: GROUND_SHEETS.shade,
-      tones,
-    });
+    const layer = new SoilLayer(
+      env.scene,
+      width,
+      height,
+      ts,
+      soil,
+      glimpseSheets(SOIL_SHEETS, env.season),
+      {
+        has: isGrass,
+        grass: pieces.grass,
+        shade: pieces.shade,
+        grassPrefix: glimpseSheets(GROUND_SHEETS, env.season).grass,
+        shadePrefix: glimpseSheets(GROUND_SHEETS, env.season).shade,
+        tones,
+      },
+    );
     env.add(layer.image);
     setSoilLayer(env.scene, layer);
   }
@@ -393,7 +427,7 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
  * fades out in a dither. Spring and the sheets only; else the placeholders stay.
  */
 function paintSouthExit(env: MapArtEnv): void {
-  if (env.mapId !== SOUTH_EXIT_MAP || env.season !== "spring") return;
+  if (env.mapId !== SOUTH_EXIT_MAP || !hasGlimpseArt(env.season)) return;
   const entry = env.json.layers
     .flatMap((l) => l.objects ?? [])
     .find((o) => o.name === SOUTH_EXIT_ENTRY);
@@ -544,8 +578,11 @@ function paintPathEdges(
     for (let i = 0; i < m.length; i++) m[i] = d[i * 4 + 3]! > 0 ? 1 : 0;
     return m;
   };
-  const grassPx = alphaOf(grass, GROUND_SHEETS.grass);
-  const pathPx = alphaOf(path, GROUND_SHEETS.path);
+  const grassPx = alphaOf(
+    grass,
+    glimpseSheets(GROUND_SHEETS, env.season).grass,
+  );
+  const pathPx = alphaOf(path, glimpseSheets(GROUND_SHEETS, env.season).path);
   for (let i = 0; i < pathPx.length; i++) if (grassPx[i]) pathPx[i] = 0;
   const wet = (x: number, y: number) => {
     for (let dy = -1; dy <= 1; dy++)
@@ -553,9 +590,17 @@ function paintPathEdges(
     return false;
   };
   const edge = pathEdge(width, height, env.mapId, pathPx, grassPx, wet);
-  const bulk = commonColours(env, GROUND_SHEETS.path + "full", 2);
+  const bulk = commonColours(
+    env,
+    glimpseSheets(GROUND_SHEETS, env.season).path + "full",
+    2,
+  );
   const lip = pieces.pathLip.has("full")
-    ? commonColours(env, GROUND_SHEETS.pathLip + "full", 1)
+    ? commonColours(
+        env,
+        glimpseSheets(GROUND_SHEETS, env.season).pathLip + "full",
+        1,
+      )
     : [];
   const tone = [
     bulk[0] ?? "#c77d1c",
@@ -595,10 +640,12 @@ function paintGrassTones(
     meadowPatches(meadow, env.mapId),
     env.mapId,
   );
-  if (ZONE_KEYS.every((k) => textures.exists(k))) {
-    const [base, shade, sunlit] = ZONE_KEYS.map((k) => texturePixels(env, k));
-    const tone = textures.exists(MEADOW_TONE_KEY)
-      ? texturePixels(env, MEADOW_TONE_KEY)
+  if (glimpseKeys(ZONE_KEYS, env.season).every((k) => textures.exists(k))) {
+    const [base, shade, sunlit] = glimpseKeys(ZONE_KEYS, env.season).map((k) =>
+      texturePixels(env, k),
+    );
+    const tone = textures.exists(glimpseKey(MEADOW_TONE_KEY, env.season))
+      ? texturePixels(env, glimpseKey(MEADOW_TONE_KEY, env.season))
       : undefined;
     const lut = new Map<number, [number, number, number]>();
     for (let i = 0; i < base!.width; i++) {
@@ -647,16 +694,27 @@ function paintGrassTones(
     };
     toner(ctx, 0, 0, mapW, mapH);
   }
-  if (patch || !DECOR_KEYS.every((k) => textures.exists(k))) return toner;
+  if (
+    patch ||
+    !glimpseKeys(DECOR_KEYS, env.season).every((k) => textures.exists(k))
+  )
+    return toner;
   const source = (k: string) =>
     textures.get(k).getSourceImage() as HTMLCanvasElement;
   // Step 12.1: the meadows' own flowers and tufts when their sheet is there, else the
   // rules' six alone (the meadow clumps then pick among those).
   const full =
-    MEADOW_FLOWER_KEYS.every((k) => textures.exists(k)) &&
-    MEADOW_TUFT_KEYS.every((k) => textures.exists(k));
-  const flowers = (full ? MEADOW_FLOWER_KEYS : DECOR_KEYS).map(source);
-  const tufts = full ? MEADOW_TUFT_KEYS.map(source) : [];
+    glimpseKeys(MEADOW_FLOWER_KEYS, env.season).every((k) =>
+      textures.exists(k),
+    ) &&
+    glimpseKeys(MEADOW_TUFT_KEYS, env.season).every((k) => textures.exists(k));
+  const flowers = glimpseKeys(
+    full ? MEADOW_FLOWER_KEYS : DECOR_KEYS,
+    env.season,
+  ).map(source);
+  const tufts = full
+    ? glimpseKeys(MEADOW_TUFT_KEYS, env.season).map(source)
+    : [];
   const stamps = [
     ...meadowTufts(meadow, env.mapId, tufts, density).map((p) => ({
       p,
@@ -834,13 +892,16 @@ function paintMargin(env: MapArtEnv): void {
     ctx.drawImage(source, x * ts, y * ts, ts, ts);
   };
   const floorKey = (x: number, y: number) =>
-    FLOOR_KEYS[Math.floor(env.rand(x, y, 66) * FLOOR_KEYS.length)]!;
+    glimpseKey(
+      FLOOR_KEYS[Math.floor(env.rand(x, y, 66) * FLOOR_KEYS.length)]!,
+      env.season,
+    );
   for (const c of cells) {
     if (c.wood) {
       draw(floorKey(c.x, c.y), c.x, c.y);
       continue;
     }
-    draw(FLOOR_KEYS[0]!, c.x, c.y);
+    draw(glimpseKey(FLOOR_KEYS[0]!, env.season), c.x, c.y);
   }
   ctx.save();
   ctx.globalCompositeOperation = "multiply";
@@ -850,7 +911,10 @@ function paintMargin(env: MapArtEnv): void {
   // The paths leaving the map, as the farm's own ground draws them: dual grid pieces over
   // the open cells, so a path's sides and its end in the woods are rounded and ragged, not
   // cut square (step 12.21). The open cells are the grass, unshaded, under them.
-  const pathSet = sheetPieces(env, GROUND_SHEETS.path);
+  const pathSet = sheetPieces(
+    env,
+    glimpseSheets(GROUND_SHEETS, env.season).path,
+  );
   if (pathSet.has("full")) {
     const gw = width + m.left + m.right;
     const gh = height + m.top + m.bottom;
@@ -866,7 +930,7 @@ function paintMargin(env: MapArtEnv): void {
     };
     for (const p of placeGround(gw, gh, isPathAt, "path", pathSet)) {
       const source = textures
-        .get(GROUND_SHEETS.path + p.name)
+        .get(glimpseSheets(GROUND_SHEETS, env.season).path + p.name)
         .getSourceImage() as CanvasImageSource;
       ctx.drawImage(
         source,
@@ -940,10 +1004,15 @@ function openGap(env: MapArtEnv, x: number, y: number): boolean {
  * returns false, and the placeholder trees are stamped as before.
  */
 function paintWoods(env: MapArtEnv): boolean {
-  if (!isFarmMap(env.mapId) || env.season !== "spring") return false;
+  if (!isFarmMap(env.mapId) || !hasGlimpseArt(env.season)) return false;
   const textures = env.scene.textures;
   const keys = WOOD_KIND_WEIGHTS.map(([k]) => grownArtKey(k, env.season));
-  if (![...keys, ...FLOOR_KEYS].every((k) => textures.exists(k))) return false;
+  if (
+    ![...keys, ...glimpseKeys(FLOOR_KEYS, env.season)].every((k) =>
+      textures.exists(k),
+    )
+  )
+    return false;
   const { ctx, ts } = env;
   const isWood = (x: number, y: number) => env.tile(x, y) === TILE.tree;
   // The floor: one grass piece per wood cell, then the whole wood shaded at once.
@@ -952,8 +1021,10 @@ function paintWoods(env: MapArtEnv): boolean {
     for (let x = 0; x < env.width; x++) {
       if (!isWood(x, y)) continue;
       any = true;
-      const key =
-        FLOOR_KEYS[Math.floor(env.rand(x, y, 66) * FLOOR_KEYS.length)]!;
+      const key = glimpseKey(
+        FLOOR_KEYS[Math.floor(env.rand(x, y, 66) * FLOOR_KEYS.length)]!,
+        env.season,
+      );
       const source = textures.get(key).getSourceImage() as CanvasImageSource;
       ctx.drawImage(source, x * ts, y * ts, ts, ts);
     }

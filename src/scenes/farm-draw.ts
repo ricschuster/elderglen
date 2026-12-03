@@ -1,3 +1,4 @@
+import { hasGlimpseArt } from "../core/artseason";
 import {
   BARN_FOOTPRINT,
   BARN_MAP,
@@ -289,7 +290,7 @@ function countNear(
 function clutterLooks(farm: FarmScene): string | undefined {
   if (!isFarmMap(farm.mapId)) return undefined;
   const season = dateOf(farm.state.day.clock.day).season;
-  if (season !== "spring") return undefined;
+  if (!hasGlimpseArt(season)) return undefined;
   return farm.textures.exists(stoneLookKey(0, 0, false, season)) &&
     farm.textures.exists(weedLookKey(0, 0, season))
     ? season
@@ -310,7 +311,7 @@ export const glimpseArtOn = (farm: FarmScene): boolean =>
 function woodLooks(farm: FarmScene): string | undefined {
   if (!isFarmMap(farm.mapId)) return undefined;
   const season = dateOf(farm.state.day.clock.day).season;
-  if (season !== "spring") return undefined;
+  if (!hasGlimpseArt(season)) return undefined;
   return [
     stumpLookKey(false, season),
     stumpLookKey(true, season),
@@ -338,7 +339,7 @@ const TRUNK_TAP_LIFT = 6;
 function bigTreeKey(farm: FarmScene, t: Tree): string | undefined {
   if (t.stage !== MATURE_STAGE || t.stump || t.large) return undefined;
   const season = dateOf(farm.state.day.clock.day).season;
-  if (season !== "spring") return undefined;
+  if (!hasGlimpseArt(season)) return undefined;
   const key = grownTreeKey(t.kind, season);
   return farm.textures.exists(key) ? key : undefined;
 }
@@ -351,7 +352,7 @@ function bigTreeKey(farm: FarmScene, t: Tree): string | undefined {
 function youngLookKey(farm: FarmScene, t: Tree): string | undefined {
   if (t.stump || t.large) return undefined;
   const season = dateOf(farm.state.day.clock.day).season;
-  if (season !== "spring") return undefined;
+  if (!hasGlimpseArt(season)) return undefined;
   const key = youngTreeKey(t.kind, t.stage, season);
   return key && farm.textures.exists(key) ? key : undefined;
 }
@@ -374,7 +375,8 @@ const STUMP_BASE_UP = 0;
 function glimpseShadows(farm: FarmScene): boolean {
   const season = dateOf(farm.state.day.clock.day).season;
   return (
-    season === "spring" && farm.textures.exists(grownTreeKey(undefined, season))
+    hasGlimpseArt(season) &&
+    farm.textures.exists(grownTreeKey(undefined, season))
   );
 }
 
@@ -949,7 +951,7 @@ export function drawFarmBuilding(
 function greenhouseLook(farm: FarmScene): string | undefined {
   if (!isFarmMap(farm.mapId)) return undefined;
   const season = dateOf(farm.state.day.clock.day).season;
-  if (season !== "spring") return undefined;
+  if (!hasGlimpseArt(season)) return undefined;
   const key = greenhouseLookKey(greenhouseRepaired(farm.state), season);
   return farm.textures.exists(key) ? key : undefined;
 }

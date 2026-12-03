@@ -130,6 +130,11 @@
 // Step 12.14 (path edging): LOOK_PATHEDGE=1 shoots no spots; on a frozen clock it crops at
 // zoom 2 the east road's west end and its bend, and the north and south exit paths, and
 // writes art-source/build/review/look-pathedge-sheet.png (git-ignored).
+// Step 12.11 (summer variant): LOOK_SUMMER=1 shoots no spots; on a frozen clock it crops
+// at zoom 2 the yard and cottage, a meadow, the west hedge gap (rows 20 to 25), the beds
+// with crops and the small pond, and the yard at zoom 1, first in spring, then with the
+// clock moved 28 days on into summer (debug state), and writes
+// art-source/build/review/look-summer-sheet.png, spring and summer side by side (git-ignored).
 //   node scripts/playtest/look-grass.mjs
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
@@ -161,6 +166,7 @@ const debris = process.env.LOOK_DEBRIS === "1";
 const pathedge = process.env.LOOK_PATHEDGE === "1";
 const hedges = process.env.LOOK_HEDGES === "1";
 const soilwear = process.env.LOOK_SOILWEAR === "1";
+const summer = process.env.LOOK_SUMMER === "1";
 // LOOK_SAPLINGS: the block's rows (kinds) and columns (stages, then a stump).
 const SAPLING_KINDS = ["oak", "maple", "pine", "mahogany"];
 const SAPLING_XS = [52, 54, 56, 58, 60];
@@ -332,6 +338,7 @@ await farm((g, f) => f.scene.restart({ map: "farm" }));
 await sleepMs(1500);
 const SPOTS =
   touch ||
+  summer ||
   hedges ||
   ambient ||
   fixes ||
@@ -560,6 +567,7 @@ if (debris) await debrisSheet();
 if (pathedge) await pathEdgeSheet();
 if (hedges) await hedgesSheet();
 if (soilwear) await soilWearSheet();
+if (summer) await summerSheet();
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
 if (errs.length) log(`console errors:\n  ${errs.join("\n  ")}`);
 else log("console errors: 0");
@@ -1634,6 +1642,76 @@ async function cottageSheet() {
  * where they meet the grass: the east road's west end and its bend, and the north and
  * south exit paths.
  */
+/**
+ * LOOK_SUMMER (note 119 step 12.11): the same views in spring and in summer (the clock
+ * moved 28 days on, the farm scene restarted so the summer sheets paint), side by side.
+ */
+async function summerSheet() {
+  const VIEWS = [
+    ["yard and cottage", 62, 12, 2, 320, 200],
+    ["meadow, west edge", 8, 21, 2, 320, 200],
+    ["hedge gap, west rows 20 to 25", 4.5, 23, 2, 200, 176],
+    ["beds with crops", 47, 23, 2, 320, 200],
+    ["south bed", 68, 27, 2, 240, 136],
+    ["small pond", 73, 25, 2, 240, 176],
+    ["yard, zoom 1", 62, 18, 1, 560, 340],
+  ];
+  const shots = [];
+  for (const season of ["spring", "summer"]) {
+    if (season === "summer") {
+      await farm((g, f, s) => {
+        s.day.clock.day += 28;
+      });
+      await farm((g, f) => f.scene.restart({ map: "farm" }));
+      await sleepMs(1500);
+    }
+    await farm((g, f, s) => {
+      s.day.clock.minutes = 600;
+      f.pos.x = 30 * 16;
+      f.pos.y = 40 * 16;
+    });
+    const row = [];
+    for (const [, x, y, zoom, w, h] of VIEWS) {
+      await farm(
+        (g, f, s, a) => {
+          const c = f.cameras.main;
+          c.stopFollow();
+          c.removeBounds();
+          c.setZoom(a.zoom);
+          c.centerOn(a.x * 16, a.y * 16);
+          if (f.touch) f.touch.frozenAt = 0;
+          if (f.ambient) f.ambient.frozenAt = 0;
+        },
+        { x, y, zoom },
+      );
+      await sleepMs(300);
+      const clip = {
+        x: Math.round(640 - (w * zoom) / 2),
+        y: Math.round(400 - (h * zoom) / 2),
+        width: w * zoom,
+        height: h * zoom,
+      };
+      row.push((await p.screenshot({ clip })).toString("base64"));
+    }
+    shots.push(row);
+    log(`summer: ${season} shot`);
+  }
+  await farm((g, f, s) => {
+    s.day.clock.day -= 28;
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+    f.cameras.main.setZoom(2);
+  });
+  const rows = VIEWS.map(([label], i) => [label, [shots[0][i], shots[1][i]]]);
+  await writeSheet(
+    rows,
+    ["spring", "summer"],
+    "art-source/build/review/look-summer-sheet.png",
+    1,
+  );
+  log("summer: art-source/build/review/look-summer-sheet.png");
+}
+
 async function hedgesSheet() {
   const map = JSON.parse(readFileSync("src/content/maps/farm.json", "utf8"));
   const gaps = [

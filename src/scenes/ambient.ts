@@ -163,6 +163,8 @@ function cornerOrigin(
   return image.setOrigin(ax / width, ay / height);
 }
 
+// Spring keys in summer too (note 119 step 12.11): the summer ambient sheet is the same
+// pixels (no land ramp in it), so these need no season mapping until it differs.
 const SMOKE_KEYS = [
   "smoke-spring-a",
   "smoke-spring-b",

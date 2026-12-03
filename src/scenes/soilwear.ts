@@ -10,7 +10,7 @@ import {
   type Print,
 } from "../core/soilwear";
 import { DEPTH } from "./depth";
-import { SOIL_SHEETS } from "./soil-layer";
+import { SOIL_SHEETS, soilLayerOf } from "./soil-layer";
 
 /** The ramp colours of one soil sheet: its darkest, then lit, of the colours that fill it. */
 interface Ramp {
@@ -78,7 +78,7 @@ export class SoilWear {
   private readonly gfx: Phaser.GameObjects.Graphics;
   private thrown: Thrown[] = [];
   private prints: Print[] = [];
-  private ramp?: { dry: Ramp; wet: Ramp };
+  private ramp?: { prefix: string; dry: Ramp; wet: Ramp };
   private walked = 0;
   private steps = 0;
   private drawn = false;
@@ -97,10 +97,15 @@ export class SoilWear {
   }
 
   private colours() {
-    return (this.ramp ??= {
-      dry: rampOf(this.scene, SOIL_SHEETS.tilled),
-      wet: rampOf(this.scene, SOIL_SHEETS.wet),
-    });
+    // The live soil layer's sheets: the season's (step 12.11), so the colours follow it.
+    const sheets = soilLayerOf(this.scene)?.sheets ?? SOIL_SHEETS;
+    if (this.ramp?.prefix !== sheets.tilled)
+      this.ramp = {
+        prefix: sheets.tilled,
+        dry: rampOf(this.scene, sheets.tilled),
+        wet: rampOf(this.scene, sheets.wet),
+      };
+    return this.ramp;
   }
 
   /** The hoe broke tile (tx, ty) at `now`. */

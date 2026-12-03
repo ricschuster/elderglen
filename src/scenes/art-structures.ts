@@ -1,3 +1,4 @@
+import { glimpseKey, hasGlimpseArt } from "../core/artseason";
 import {
   COTTAGE_ART,
   COTTAGE_DETAILS,
@@ -132,8 +133,8 @@ function paintCottageDetails(
     );
     env.add(footOrigin(image, key).setDepth(sortDepth(feet)));
   };
-  stand("water-butt-spring", d.butt, 13);
-  stand("woodpile-spring", d.woodpile, 18);
+  stand(glimpseKey("water-butt-spring", env.season), d.butt, 13);
+  stand(glimpseKey("woodpile-spring", env.season), d.woodpile, 18);
   setCottageDetails(env.scene, {
     smoke: { x: at.left + d.smoke.x, y: at.top + d.smoke.y },
     windows: d.windows.map((w) => ({ x: at.left + w.x, y: at.top + w.y })),
@@ -151,7 +152,7 @@ function paintCottageDetails(
  */
 function paintBin(env: MapArtEnv): string[] {
   const key = `bin-${env.season}`;
-  if (!isFarmMap(env.mapId) || env.season !== "spring") return [];
+  if (!isFarmMap(env.mapId) || !hasGlimpseArt(env.season)) return [];
   if (!env.scene.textures.exists(key)) return [];
   const cells: string[] = [];
   const { ts } = env;

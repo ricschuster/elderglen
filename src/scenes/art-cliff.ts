@@ -1,3 +1,4 @@
+import { glimpseKey, glimpseKeys, hasGlimpseArt } from "../core/artseason";
 import { WOOD_KIND_WEIGHTS } from "../core/edgewoods";
 import { isFarmMap } from "../core/farmtypes";
 import { CLIFF_PIECES, cliffKey, northCliff } from "../core/northcliff";
@@ -19,12 +20,14 @@ import { TILE, type MapArtEnv } from "./mapart";
  */
 export function paintCliff(env: MapArtEnv): Set<string> {
   const done = new Set<string>();
-  if (!isFarmMap(env.mapId) || env.season !== "spring") return done;
+  if (!isFarmMap(env.mapId) || !hasGlimpseArt(env.season)) return done;
   const textures = env.scene.textures;
   const pieceKeys = CLIFF_PIECES.map((p) => cliffKey(p, env.season));
   const treeKeys = WOOD_KIND_WEIGHTS.map(([k]) => grownArtKey(k, env.season));
   if (
-    ![...pieceKeys, ...treeKeys, ...FLOOR_KEYS].every((k) => textures.exists(k))
+    ![...pieceKeys, ...treeKeys, ...glimpseKeys(FLOOR_KEYS, env.season)].every(
+      (k) => textures.exists(k),
+    )
   )
     return done;
   const isBand = (x: number, y: number) => {
@@ -43,8 +46,10 @@ export function paintCliff(env: MapArtEnv): Set<string> {
   for (let x = 0; x < env.width; x++)
     for (let y = 0; y < cliff.depth[x]!; y++) {
       done.add(`${x},${y}`);
-      const key =
-        FLOOR_KEYS[Math.floor(env.rand(x, y, 66) * FLOOR_KEYS.length)]!;
+      const key = glimpseKey(
+        FLOOR_KEYS[Math.floor(env.rand(x, y, 66) * FLOOR_KEYS.length)]!,
+        env.season,
+      );
       const source = textures.get(key).getSourceImage() as CanvasImageSource;
       ctx.drawImage(source, x * ts, y * ts, ts, ts);
     }
