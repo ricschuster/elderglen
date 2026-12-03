@@ -1155,3 +1155,80 @@ items were listed in, not the build order.
     rustles, but it is not in the review sheet.
   - The turn's holes were not pinned down inside Phaser; any later sway that turns a
     sprite should be checked in the world, not alone.
+- **Step 11.7b, ambient movement (2026-12-02).** Part B of item 7, as ruled: water
+  shimmer, wind sway in gusts, butterflies and birds. Look only: no rule, map, collision or
+  save changed; birds and butterflies have no items, do not block and cannot be clicked.
+  Only on a farm map in spring with the glimpse art on (the ground painter leaves the
+  sources only there); other seasons, maps and "Glimpse art off" are unchanged. Pure rules
+  in the new module `src/core/ambient.ts`, seeded by the map id, every one a function of a
+  clock in ms; nothing turns, every offset is whole pixels.
+  - **Water:** the lily pads are now sprites just over the ground layer instead of pixels
+    in its canvas (`drawLilies` in `src/scenes/art-terrain.ts`), so they can move. Each
+    bobs a pixel up for half of a slow 3 to 4.5 s period, its own phase (`padBob`).
+    Glints (`glintSpots`, `glintFrame`): on open water tiles (water on all four sides), a
+    seeded one in 4, at a seeded pixel, kept 8 px clear of a pad's middle; each shows for
+    450 to 850 ms of a 2.6 to 5.2 s period, a single pixel rising, a 3 px streak (`water 6`,
+    `water 7`) for the middle half, a pixel falling. Today: 27 glints and 12 pads.
+  - **Wind** (`WindField`): a gust is a band 80 px either side of its front, slanted 0.35 px
+    of x per px of y, crossing the whole farm at 170 px a second, west to east or east to
+    west (seeded per gust); the calm between two gusts is 7 to 21 s (on the farm a gust
+    takes about 10 s to cross the map, about 5 s to cross a zoom 2 screen). In the band a
+    canopy leans the gust's way up to 2 px and a weed, tall grass or bush 1 px, a smooth
+    bump with a small flutter, rounded. It shares 11.7a's hook: `TouchMotion.update` adds
+    the lean to any wobble on the same split sprite (`combinedOffset`, capped at 3 px
+    either way), so a touch during a gust adds rather than fights. Cost: in the calm with
+    no wobble `update` returns at once; in a gust it loops the registered sprites (641 on
+    the farm on day 1) but only those in the camera view (plus a margin) are leaned, a
+    sprite is split only while its offset is not 0, and its top part moves only when the
+    whole pixel value changes. At most 39 to 42 sprites were split at once in the look.
+    "Grass tufts" here are the registered weeds and tall grass; the wildflower clumps and
+    grass tones are baked into the ground canvas and do not sway.
+  - **Butterflies** (`butterflies`, `butterflyAt`): 5 a farm, one each over a seeded
+    meadow patch (`src/core/meadows.ts`), pond and open patches first, then tree patches,
+    edge patches last (the woods and canopies hide a butterfly). Each wanders on two slow
+    sines each way (5 to 11 s) under 60% of its patch's radius, with a 1 px flutter and a
+    two frame flap (110 to 150 ms). Out from 07:00 to 18:00. Placeholder art drawn in code
+    (`src/scenes/ambient.ts`): 5 by 3 px, yellow (`wall 5`) or pale (`stone 4`).
+  - **Birds** (`Birds`, `perchSpots`): 4 birds on 10 seeded perches (open grass off the
+    farmland, at least 4 tiles apart). A perched bird pecks now and then; when the player
+    comes within 3 tiles it flies away from the player and up the screen at 160 px a
+    second for 3 s (off a zoom 2 screen), stays away 8 to 16 s (seeded), then lands over
+    1.8 s on a free perch at least 6 tiles from the player (tries again in 2 s if none);
+    a landing bird the player walks up to flees again. Out from 06:00 to 20:00. Flying
+    birds draw over the canopies. Placeholder art drawn in code: a 5 by 4 px sitting and
+    pecking bird and a 7 by 3 px two frame flight (`bark` ramp, a `wall 4` beak).
+  - **Scene:** `Ambient` (`src/scenes/ambient.ts`) is loaded on each map load with the
+    painter's sources and stepped each frame from `touchUpdate`; it sets a sprite only
+    when its frame or offset changes. The butterflies and birds are made on its first
+    update (at map load the interface camera they must stay off does not exist yet). Look
+    scripts freeze its clock with `ambient.frozenAt`, the wind with `touch.frozenAt`.
+  Tests: `tests/ambient.test.ts` (16: the wind the same every time, whole pixels, at most
+  2 and 1, calm spells of at least 7 s and nothing moving in them, a gust reaching the
+  west before the east, the combined offset capped; glints only on open water, none
+  without water or on a pad, slow and mostly off; pads bob 1 px on their own phases;
+  butterflies a few, inside their meadow, flapping, by day only; perches seeded and
+  allowed; birds sit while the player is far, flee away and up, leave, come back to a
+  perch at least 6 tiles off, never two on one perch; the same clock and path give the
+  same birds). Review: `art-source/build/review/look-ambient-sheet.png` (git-ignored),
+  zoom 2 crops shown at twice their size on a frozen clock: a pond at 0 to 3000 ms, a lone
+  oak and a weed in the calm and at each change of their lean through a gust, a butterfly
+  over its meadow at 0 to 2000 ms, and a bird perched, 100, 400 and 900 ms after the player
+  walks up, gone, landing and landed, from `LOOK_AMBIENT=1 LOOK_TAG=look-ambient node
+  scripts/playtest/look-grass.mjs`. It checks the swaying oak and weed stay opaque as the
+  touch check does (oak 97.5 to 100% in every frame, weed 100%) and that the bird flees
+  and lands again (0 console errors). The opacity check hides the sprite on every frame
+  for its background shot, since a world redraw on a clock tick makes a new sprite.
+  Weak spots:
+  - The butterflies and the bird are a few pixels: at zoom 2 a bird reads as a speck and a
+    yellow butterfly is lost in a yellow meadow. Drawn art (note 115 order) would fix both.
+  - Butterflies are sorted by a ground point under them, so one over a tree patch still
+    slips under a canopy at times; birds perch only on open grass, never on a tree, a
+    fence or the cottage.
+  - The sway is 11.7a's straight cut: at 2 px the canopy slides over the trunk at the
+    cut row (cover dips to 97.5%), a slide, not a bend. A faded tree does not sway.
+  - The wildflowers and the woods floor do not sway (baked into the ground canvas); only
+    the registered weeds, tall grass, bushes and trees do.
+  - Glints and pads draw just over the ground layer, so a pad near a bank could cover a
+    lip pixel; today all pads sit on deep water.
+  - The day hours are fixed (butterflies 07:00 to 18:00, birds 06:00 to 20:00) and do not
+    follow weather (no rain check) or season, as only spring has the art.
