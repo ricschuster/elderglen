@@ -18,13 +18,13 @@ Columns: 8
 196 175 130	grain 0
 204 184 139	grain 1
 209 187 144	grain 2
- 12  31  27	leaf 0
- 17  48  37	leaf 1
- 26  71  43	leaf 2
- 38  97  40	leaf 3
- 68 125  51	leaf 4
-110 156  70	leaf 5
-155 184  97	leaf 6
+ 14  36  34	leaf 0
+ 20  56  47	leaf 1
+ 31  82  53	leaf 2
+ 44 110  48	leaf 3
+ 78 140  59	leaf 4
+123 173  80	leaf 5
+173 204 110	leaf 6
  41  20  24	bark 0
  61  33  31	bark 1
  87  56  45	bark 2
@@ -95,8 +95,8 @@ Columns: 8
 128  81  71	paint 3
 153 110  95	paint 4
 178 146 125	paint 5
-117 168  88	emerald 0
-164 199 123	emerald 1
+131 189  98	emerald 0
+183 219 136	emerald 1
   4  36  28	turf 0
   8  66  45	turf 1
  14  97  50	turf 2
@@ -115,14 +115,14 @@ Columns: 8
 178 152 107	track 0
 186 161 114	track 1
 194 171 122	track 2
- 16  25  41	water 0
- 27  44  61	water 1
- 42  72  87	water 2
- 61 102 112	water 3
- 83 132 138	water 4
-111 163 163	water 5
-151 194 187	water 6
-197 224 215	water 7
+ 17  30  43	water 0
+ 28  51  64	water 1
+ 43  80  89	water 2
+ 62 110 115	water 3
+ 84 140 139	water 4
+113 166 160	water 5
+153 196 184	water 6
+200 227 215	water 7
  76  20  29	skin 0
 122  47  42	skin 1
 168  90  71	skin 2
@@ -157,19 +157,19 @@ Columns: 8
 143  69 130	root 3
 178 104 151	root 4
 209 146 174	root 5
- 47  59  71	shoal 0
- 70  88  97	shoal 1
- 95 118 122	shoal 2
-121 147 148	shoal 3
-149 173 171	shoal 4
- 25  56  44	meadow 0
- 37  84  50	meadow 1
- 63 115  50	meadow 2
-111 143  63	meadow 3
-156 168  77	meadow 4
-194 185 105	meadow 5
-217 198 130	meadow 6
-235 213 160	meadow 7
+ 49  64  74	shoal 0
+ 72  93  99	shoal 1
+ 97 123 125	shoal 2
+123 150 149	shoal 3
+151 176 171	shoal 4
+ 33  66  40	meadow 0
+ 68  97  48	meadow 1
+133 130  66	meadow 2
+161 148  84	meadow 3
+186 167 104	meadow 4
+209 188 130	meadow 5
+227 205 154	meadow 6
+240 219 177	meadow 7
  43  29  34	thatch 0
  66  43  41	thatch 1
  92  65  51	thatch 2
@@ -194,18 +194,18 @@ Columns: 8
 139 148 135	silver 3
 176 178 164	silver 4
 204 202 188	silver 5
- 13  24  28	needle 0
- 23  41  43	needle 1
- 36  64  62	needle 2
- 54  89  80	needle 3
- 73 115  95	needle 4
- 95 140 110	needle 5
-119 166 122	needle 6
- 25  56  44	lawn 0
- 37  84  50	lawn 1
- 63 115  50	lawn 2
-111 143  63	lawn 3
-156 168  77	lawn 4
-194 185 105	lawn 5
-217 198 130	lawn 6
-235 213 160	lawn 7
+ 15  25  31	needle 0
+ 25  45  48	needle 1
+ 40  71  71	needle 2
+ 58  97  89	needle 3
+ 80 125 107	needle 4
+104 153 124	needle 5
+129 178 135	needle 6
+ 29  66  45	lawn 0
+ 45  97  48	lawn 1
+ 86 128  61	lawn 2
+140 156  78	lawn 3
+170 181  98	lawn 4
+199 204 122	lawn 5
+224 224 148	lawn 6
+240 235 173	lawn 7
