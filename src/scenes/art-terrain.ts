@@ -1,6 +1,15 @@
 import { placeGround, type PlacedPiece } from "../core/dualgrid";
 import { isFarmMap } from "../core/farmtypes";
-import { pickWoodTrees, WOOD_KIND_WEIGHTS } from "../core/edgewoods";
+import {
+  type Margin,
+  marginCells,
+  marginSource,
+  marginWoodTrees,
+  pickWoodTrees,
+  WOOD_KIND_WEIGHTS,
+  WOOD_MARGIN,
+  type WoodTree,
+} from "../core/edgewoods";
 import { lilyPads } from "../core/lilypads";
 import { glintSpots, perchSpots, seedOf } from "../core/ambient";
 import {
@@ -26,6 +35,7 @@ import { artAnchor } from "./art-sheets";
 import { DEPTH, sortDepth } from "./depth";
 import { footShadowKey, SHADOW_DROP, trunkBase } from "./footshadow";
 import {
+  mapCanvas,
   TILE,
   stampPlaceholder,
   type MapArtEnv,
@@ -52,6 +62,7 @@ export const terrainPass: MapArtPass = {
     if (env.index === 0) {
       setSoilLayer(env.scene, undefined);
       setAmbientSources(env.scene, undefined);
+      margins.delete(env.scene);
     }
     if (!env.outdoors) return;
     const woods = paintWoods(env);
@@ -431,6 +442,120 @@ function meadowMapOf(
   };
 }
 
+/** One edge wood tree as a depth sorted sprite with its foot shadow, fading as the woods. */
+function addWoodTree(env: MapArtEnv, t: WoodTree): void {
+  const { ts } = env;
+  const textures = env.scene.textures;
+  const key = grownArtKey(t.kind, env.season);
+  const footX = (t.x + 0.5) * ts + t.dx;
+  const footY = (t.y + 1) * ts + t.dy;
+  const anchorY =
+    artAnchor(key)?.[1] ?? textures.get(key).source[0]!.height - 1;
+  const tree = env.scene.add
+    .image(footX, footY, key)
+    .setOrigin(0.5, 1)
+    .setFlipX(t.flip)
+    // The same line the figures and the fade use: 4 px above the foot.
+    .setDepth(sortDepth(footY - 4))
+    .setData(WOOD_CANOPY_DATA, anchorY);
+  const base = trunkBase(tree, key);
+  const shadow = env.scene.add
+    .image(base.x, base.y + SHADOW_DROP, footShadowKey(env.scene, "tree"))
+    .setDepth(DEPTH.decal);
+  tree.setData(WOOD_SHADOW_DATA, shadow);
+  env.add(shadow);
+  env.add(tree);
+}
+
+/** The margin drawn past each farm's edge, by scene, while its map is on screen. */
+const margins = new WeakMap<Phaser.Scene, Margin>();
+
+/**
+ * The woods drawn past the map's edge on this scene (note 119 step 11.8b), in cells, or
+ * undefined when none were drawn (other maps and seasons, glimpse art off). The camera
+ * lets itself past the map edge by this much.
+ */
+export function woodMarginOf(scene: Phaser.Scene): Margin | undefined {
+  return margins.get(scene);
+}
+
+/**
+ * The farm's woods past the map edge (note 119 step 11.8b), look only: a canvas under the
+ * map layers with the woodland floor on the margin's wood cells and the ground continued
+ * on its open ones (the paths leaving the map), and trees on the wood cells by
+ * `marginWoodTrees`. Side and south trees are sorted sprites as the edge woods (they fade
+ * and shake the same); the trees over the cliff sit under the map layers with their
+ * trunks behind the band, so only their canopies show above it. Collision and the map are unchanged: nobody walks there.
+ */
+function paintMargin(env: MapArtEnv): void {
+  const m = WOOD_MARGIN;
+  const { ts, width, height, scene } = env;
+  const textures = scene.textures;
+  const solid = (x: number, y: number) => {
+    const id = env.tile(x, y);
+    return id === TILE.tree || id === TILE.wall;
+  };
+  const texture = mapCanvas(
+    scene,
+    (width + m.left + m.right) * ts,
+    (height + m.top + m.bottom) * ts,
+  );
+  const ctx = texture.getContext();
+  ctx.imageSmoothingEnabled = false;
+  ctx.translate(m.left * ts, m.top * ts);
+  const cells = marginCells(width, height, m, solid);
+  const draw = (key: string, x: number, y: number) => {
+    const source = textures.get(key).getSourceImage() as CanvasImageSource;
+    ctx.drawImage(source, x * ts, y * ts, ts, ts);
+  };
+  const floorKey = (x: number, y: number) =>
+    FLOOR_KEYS[Math.floor(env.rand(x, y, 66) * FLOOR_KEYS.length)]!;
+  for (const c of cells) {
+    if (c.wood) {
+      draw(floorKey(c.x, c.y), c.x, c.y);
+      continue;
+    }
+    const src = marginSource(c.x, c.y, width, height);
+    const path = `${GROUND_SHEETS.path}full`;
+    const ground =
+      env.under(src.x, src.y) === TILE.path && textures.exists(path)
+        ? path
+        : FLOOR_KEYS[0]!;
+    draw(ground, c.x, c.y);
+  }
+  ctx.save();
+  ctx.globalCompositeOperation = "multiply";
+  ctx.fillStyle = FLOOR_SHADE;
+  for (const c of cells) if (c.wood) ctx.fillRect(c.x * ts, c.y * ts, ts, ts);
+  ctx.restore();
+  texture.refresh();
+  env.add(
+    scene.add
+      .image(-m.left * ts, -m.top * ts, texture)
+      .setOrigin(0)
+      .setDepth(DEPTH.map - 1),
+  );
+  for (const t of marginWoodTrees(width, height, m, solid, env.rand)) {
+    if (t.y >= 0) {
+      addWoodTree(env, t);
+      continue;
+    }
+    // Over the cliff: moved down by the margin's depth so the trunks stand behind the
+    // band (under the map layers, whose woodland floor hides them) and only the canopies
+    // rise over its top edge, as the band's own woods peek over the lip. No fade (the
+    // player is never up there).
+    const key = grownArtKey(t.kind, env.season);
+    env.add(
+      scene.add
+        .image((t.x + 0.5) * ts + t.dx, (t.y + 1 + m.top) * ts + t.dy, key)
+        .setOrigin(0.5, 1)
+        .setFlipX(t.flip)
+        .setDepth(DEPTH.map - 0.5 + (t.y + m.top) * 0.01),
+    );
+  }
+  margins.set(scene, m);
+}
+
 /** The game object data key a wood tree carries: its trunk base row, for the canopy fade. */
 export const WOOD_CANOPY_DATA = "woodCanopyAnchorY";
 /** The game object data key of a wood tree's foot shadow, which fades with it. */
@@ -479,26 +604,8 @@ function paintWoods(env: MapArtEnv): boolean {
     for (let x = 0; x < env.width; x++)
       if (isWood(x, y)) ctx.fillRect(x * ts, y * ts, ts, ts);
   ctx.restore();
-  for (const t of pickWoodTrees(env.width, env.height, isWood, env.rand)) {
-    const key = grownArtKey(t.kind, env.season);
-    const footX = (t.x + 0.5) * ts + t.dx;
-    const footY = (t.y + 1) * ts + t.dy;
-    const anchorY =
-      artAnchor(key)?.[1] ?? textures.get(key).source[0]!.height - 1;
-    const tree = env.scene.add
-      .image(footX, footY, key)
-      .setOrigin(0.5, 1)
-      .setFlipX(t.flip)
-      // The same line the figures and the fade use: 4 px above the foot.
-      .setDepth(sortDepth(footY - 4))
-      .setData(WOOD_CANOPY_DATA, anchorY);
-    const base = trunkBase(tree, key);
-    const shadow = env.scene.add
-      .image(base.x, base.y + SHADOW_DROP, footShadowKey(env.scene, "tree"))
-      .setDepth(DEPTH.decal);
-    tree.setData(WOOD_SHADOW_DATA, shadow);
-    env.add(shadow);
-    env.add(tree);
-  }
+  for (const t of pickWoodTrees(env.width, env.height, isWood, env.rand))
+    addWoodTree(env, t);
+  paintMargin(env);
   return true;
 }
