@@ -67,6 +67,12 @@
 // playtest-out/shots/<LOOK_TAG>-edge-<name>.png, and logs the camera's view and bounds.
 // With LOOK_BEFORE=<tag> it writes art-source/build/review/look-edges-sheet.png, that
 // tag's shots beside this run's (the before run on the code before the change).
+// Step 12.5 (name tags): LOOK_TAGS=1 shoots no spots; on a frozen clock it crops zoom 2
+// views of the bin and mailbox, the cottage door, the cave, the shrine, the greenhouse,
+// the east road's exit, the south exit and the Forest exit, each with the player far (out of the crop) and near (beside
+// the object), and one zoom 1 view of the bin and mailbox, to
+// playtest-out/shots/<LOOK_TAG>-tag-<name>-<far|near>.png. With LOOK_BEFORE=<tag> it
+// writes art-source/build/review/look-tags-sheet.png, that tag's crops beside this run's.
 //   node scripts/playtest/look-grass.mjs
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
@@ -87,6 +93,7 @@ const touch = process.env.LOOK_TOUCH === "1";
 const ambient = process.env.LOOK_AMBIENT === "1";
 const fixes = process.env.LOOK_FIXES === "1";
 const edges = process.env.LOOK_EDGES === "1";
+const nameTags = process.env.LOOK_TAGS === "1";
 // LOOK_CROPS: a crop per row, leaf set first, then the root set.
 const BED_CROPS = [
   "tomato",
@@ -230,7 +237,7 @@ if (cropBed || fixes)
 await farm((g, f) => f.scene.restart({ map: "farm" }));
 await sleepMs(1500);
 const SPOTS =
-  touch || ambient || fixes || edges
+  touch || ambient || fixes || edges || nameTags
     ? []
     : meadows
       ? [
@@ -436,6 +443,7 @@ if (touch) await touchSheet();
 if (ambient) await ambientSheet();
 if (fixes) await fixesSheet();
 if (edges) await edgesSheet();
+if (nameTags) await tagsSheet();
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
 if (errs.length) log(`console errors:\n  ${errs.join("\n  ")}`);
 else log("console errors: 0");
@@ -1212,4 +1220,104 @@ async function edgesSheet() {
     0.5,
   );
   log("edges: art-source/build/review/look-edges-sheet.png");
+}
+
+/**
+ * LOOK_TAGS (note 119 step 12.5): crops of each named object with the player far and
+ * near, at zoom 2 and one at zoom 1, on a frozen clock. The camera is centred on the
+ * subject; the far player stands 12 tiles below it, the near one a tile or two from
+ * it. With LOOK_BEFORE, the before run's near crop beside this run's far and near.
+ */
+async function tagsSheet() {
+  // name, crop centre (tile), crop size (world px), near tile, label
+  const subjects = [
+    ["bin", [67, 13], [144, 96], [67, 15], "bin, mailbox"],
+    ["door", [62, 10], [160, 112], [62, 13], "cottage door"],
+    ["cave", [39, 3], [160, 96], [39, 5], "cave"],
+    ["shrine", [7, 5], [160, 96], [7, 8], "shrine"],
+    ["greenhouse", [26, 11], [176, 128], [26, 14], "greenhouse"],
+    ["exit", [76, 14], [160, 112], [77, 14], "east road exit"],
+    ["south", [46, 62], [160, 112], [46, 62], "south exit"],
+    ["forest", [46, 2], [160, 112], [46, 3], "Forest exit"],
+  ];
+  const zooms = [
+    ["z2", 1280, 800, 100, 1],
+    ["z1", 640, 400, 75, 2],
+  ];
+  const BEFORE = process.env.LOOK_BEFORE;
+  const rows = [];
+  for (const [z, vw, vh, percent, k] of zooms) {
+    await p.setViewportSize({ width: vw, height: vh });
+    await sleepMs(600);
+    await farm(
+      (g, f, s, a) => {
+        g.registry.set("worldZoom", a.percent);
+        f.layoutView();
+      },
+      { percent },
+    );
+    for (const [name, [cx, cy], [w, h], [nx, ny], label] of subjects) {
+      if (z === "z1" && name !== "bin") continue;
+      const shots = [];
+      for (const [who, px, py] of [
+        ["far", cx, cy + 12],
+        ["near", nx, ny],
+      ]) {
+        const zoom = await farm(
+          (g, f, s, a) => {
+            s.day.clock.minutes = 600;
+            f.pos.x = (a.px + 0.5) * 16;
+            f.pos.y = (a.py + 1) * 16 - 2;
+            const c = f.cameras.main;
+            c.stopFollow();
+            c.removeBounds();
+            // At zoom 1 the subject sits lower in the window, clear of the key hints.
+            c.centerOn((a.cx + 0.5) * 16, (a.cy + 0.5) * 16 - a.lift / c.zoom);
+            if (f.touch) f.touch.frozenAt = 1000;
+            if (f.ambient) f.ambient.frozenAt = 1000;
+            return c.zoom;
+          },
+          { px, py, cx, cy, lift: z === "z1" ? vh * 0.2 : 0 },
+        );
+        // Long enough for a tag's fade (about 200 ms) to finish.
+        await sleepMs(700);
+        const clip = {
+          x: Math.round(vw / 2 - (w * zoom) / 2),
+          y: Math.round(vh * (z === "z1" ? 0.7 : 0.5) - (h * zoom) / 2),
+          width: Math.round(w * zoom),
+          height: Math.round(h * zoom),
+        };
+        const file = `${OUT}/shots/${TAG}-tag-${z}-${name}-${who}.png`;
+        await p.screenshot({ path: file, clip });
+        shots.push(file);
+        const prev =
+          BEFORE && `${OUT}/shots/${BEFORE}-tag-${z}-${name}-${who}.png`;
+        if (prev && existsSync(prev)) shots.push(prev);
+      }
+      // Columns: before (near), after far, after near.
+      const b64 = (f) => readFileSync(f).toString("base64");
+      const cells =
+        shots.length === 4
+          ? [shots[3], shots[0], shots[2]].map(b64)
+          : shots.map(b64);
+      rows.push([`${label}, zoom ${z.slice(1)}`, cells, undefined, k]);
+      log(`tags: ${z} ${name}`);
+    }
+  }
+  await farm((g, f) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+    g.registry.set("worldZoom", 100);
+    f.cameras.main.startFollow(f.player, true);
+    f.layoutView();
+  });
+  await p.setViewportSize({ width: 1280, height: 800 });
+  if (!BEFORE) return;
+  await writeSheet(
+    rows,
+    ["before", "after far", "after near"],
+    "art-source/build/review/look-tags-sheet.png",
+    1,
+  );
+  log("tags: art-source/build/review/look-tags-sheet.png");
 }
