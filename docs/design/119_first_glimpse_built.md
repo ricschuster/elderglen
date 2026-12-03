@@ -1559,3 +1559,26 @@ same shape: what was built, numbers, tests, the review image and its command, we
   - The shadows are faint on grass (alpha 0.14); they read best on soil.
   - The small pebbles are blocky at 3 px; the branches' bark is bright beside the twigs.
   - The sheet's felled stump crops sit under canopies; the farm has few bare stumps.
+
+### Step 12.14, path edging (2026-12-03)
+
+Owner ruling: "Path edging: worn edges and stray pebbles where the path meets the grass."
+Look only: no rule, map, collision or save change. Farm, spring, glimpse art on.
+
+- **Rules:** `src/core/pathedge.ts` (`pathEdge`, pure, seeded by map id and tile) takes the
+  path pixels still showing and the grass pixels, so the dual grid diagonals count. Grass
+  within 3 px of the path wears: chance 0.6, 0.25 and 0.08 at 1, 2 and 3 px, times a per
+  tile amount (0.5 to 1.5); 1 tile in 8 stays bare. Kinds: path bulk, a fleck, and a soft
+  step (the path lip tone) at 2 to 3 px. Pebbles: 45 in 100 edge tiles, one (30 in 100 two),
+  1 to 3 px wide, 1 to 2 high, on grass within 2 px of the path or path within 2 px of grass.
+- **Painter:** `paintPathEdges` in `art-terrain.ts` runs after the grass tones, so they do
+  not recolour it. Masks come from the placed path and grass pieces on scratch canvases; wear
+  tones are the path piece's two most common colours and the path lip's; pebbles use the
+  `stone` ramp (lit corner, body, shaded foot). Tiles within 1 of water are skipped; field
+  earth is never next to the path pixels, so it is untouched.
+- Tests: `tests/pathedge.test.ts` (6: deterministic, per map, reach, sparse, pebble size and
+  place, water and bare map). Review: `art-source/build/review/look-pathedge-sheet.png`
+  (git-ignored) from `LOOK_PATHEDGE=1 node scripts/playtest/look-grass.mjs`; 0 console errors.
+- Weak spots: the farm has path tiles only on the east road and the two exit strips (the
+  yard has none), so those are the crops; no before shot; pebbles are small and few at
+  zoom 1; the margin paths (`paintMargin`) are not edged.
