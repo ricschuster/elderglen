@@ -1,0 +1,23 @@
+{
+  "cell": [48, 80],
+  "names": [
+    "tree-oak-grown-summer-trunk",
+    "tree-oak-grown-summer-crown",
+    "tree-birch-grown-summer-trunk",
+    "tree-birch-grown-summer-crown",
+    "tree-pine-grown-summer-trunk",
+    "tree-pine-grown-summer-crown",
+    "tree-yew-grown-summer-trunk",
+    "tree-yew-grown-summer-crown"
+  ],
+  "anchors": {
+    "tree-oak-grown-summer-trunk": [24, 79],
+    "tree-oak-grown-summer-crown": [24, 79],
+    "tree-birch-grown-summer-trunk": [24, 79],
+    "tree-birch-grown-summer-crown": [24, 79],
+    "tree-pine-grown-summer-trunk": [24, 79],
+    "tree-pine-grown-summer-crown": [24, 79],
+    "tree-yew-grown-summer-trunk": [24, 79],
+    "tree-yew-grown-summer-crown": [24, 79]
+  }
+}

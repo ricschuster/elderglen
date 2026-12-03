@@ -1,3 +1,4 @@
+import { hasGlimpseArt } from "../core/artseason";
 import {
   BARN_FOOTPRINT,
   BARN_MAP,
@@ -27,6 +28,8 @@ import { potLook, potsOf } from "../core/gardenpot";
 import { festivalDayToday, isFestivalMap } from "../core/festivals";
 import { cropById } from "../core/crops";
 import { DEPTH, tileDepth } from "./depth";
+import { footShadow } from "./shadows";
+import { objectShadowWidth } from "../core/shadow";
 import { FARM_STORE } from "../core/mapstore";
 import { isFarmMap } from "../core/farmtypes";
 import { LOCAL_PLAYER } from "../core/players";
@@ -144,6 +147,11 @@ export function drawGround(farm: FarmScene): void {
     return image;
   };
   const looks = clutterLooks(farm);
+  // Where the map's stones stand close, small stones draw pebble clusters more often
+  // (step 12.13); read from the map's own list, so clearing a stone changes no neighbour.
+  const stoneTiles = new Set(farm.map.rocks.map((r) => tileKey(r.x, r.y)));
+  const crowded = (x: number, y: number) =>
+    countNear(stoneTiles, x, y, STONE_CROWD_RADIUS) >= STONE_CROWD;
   const boulders = looks
     ? new Set(
         farm.map.rocks.filter((r) => r.boulder).map((r) => tileKey(r.x, r.y)),
@@ -155,10 +163,16 @@ export function drawGround(farm: FarmScene): void {
       continue;
     }
     const boulder = boulders?.has(tileKey(r.x, r.y)) ?? false;
-    const image = put(r.x, r.y, stoneLookKey(r.x, r.y, boulder, looks));
+    const image = put(
+      r.x,
+      r.y,
+      stoneLookKey(r.x, r.y, boulder, looks, crowded(r.x, r.y)),
+    );
     // A boulder (26 by 21 since step 11.8a) stands centred on its tile and spills a little
     // onto its neighbours; a small stone sits a little off its tile's middle.
     if (!boulder) nudge(image, r.x, r.y);
+    else
+      objectShadow(farm, image.texture.key, (r.x + 0.5) * ts, (r.y + 1) * ts);
   }
   if (farm.floor !== undefined) {
     const up = farm.map.exits.find((e) => e.id === "up");
@@ -231,6 +245,44 @@ export function drawGround(farm: FarmScene): void {
 }
 
 /**
+ * A soft shadow under a boulder, stump, log or bin (step 12.17), when its picture has one:
+ * `cx` the world x of its foot's middle, `bottom` the world y of its bottom edge. It is
+ * adopted like the picture (off the interface camera, gone when the map redraws).
+ */
+export function objectShadow(
+  farm: FarmScene,
+  key: string,
+  cx: number,
+  bottom: number,
+): void {
+  const width = objectShadowWidth(key);
+  if (width === undefined) return;
+  const image = footShadow(farm, cx, bottom - 1, width);
+  farm.uiCamera.ignore(image);
+  farm.sprites.push(image);
+}
+
+/** How many tiles round a stone count as "close", and how many stones make a crowd (step 12.13). */
+const STONE_CROWD_RADIUS = 2;
+const STONE_CROWD = 5;
+/** How near a tree makes a twig "wooded", in tiles. */
+const TREE_NEAR_RADIUS = 2;
+
+/** How many of `tiles` lie within `r` tiles of (x, y), the tile itself left out. */
+function countNear(
+  tiles: Set<string>,
+  x: number,
+  y: number,
+  r: number,
+): number {
+  let n = 0;
+  for (let dy = -r; dy <= r; dy++)
+    for (let dx = -r; dx <= r; dx++)
+      if ((dx || dy) && tiles.has(tileKey(x + dx, y + dy))) n++;
+  return n;
+}
+
+/**
  * The season whose field stone and weed pictures draw (note 119 step 10.6): on a farm
  * map in spring, when a sheet gave them. Otherwise undefined and the placeholders draw
  * (other maps and seasons, or "Glimpse art off").
@@ -238,7 +290,7 @@ export function drawGround(farm: FarmScene): void {
 function clutterLooks(farm: FarmScene): string | undefined {
   if (!isFarmMap(farm.mapId)) return undefined;
   const season = dateOf(farm.state.day.clock.day).season;
-  if (season !== "spring") return undefined;
+  if (!hasGlimpseArt(season)) return undefined;
   return farm.textures.exists(stoneLookKey(0, 0, false, season)) &&
     farm.textures.exists(weedLookKey(0, 0, season))
     ? season
@@ -259,7 +311,7 @@ export const glimpseArtOn = (farm: FarmScene): boolean =>
 function woodLooks(farm: FarmScene): string | undefined {
   if (!isFarmMap(farm.mapId)) return undefined;
   const season = dateOf(farm.state.day.clock.day).season;
-  if (season !== "spring") return undefined;
+  if (!hasGlimpseArt(season)) return undefined;
   return [
     stumpLookKey(false, season),
     stumpLookKey(true, season),
@@ -287,7 +339,7 @@ const TRUNK_TAP_LIFT = 6;
 function bigTreeKey(farm: FarmScene, t: Tree): string | undefined {
   if (t.stage !== MATURE_STAGE || t.stump || t.large) return undefined;
   const season = dateOf(farm.state.day.clock.day).season;
-  if (season !== "spring") return undefined;
+  if (!hasGlimpseArt(season)) return undefined;
   const key = grownTreeKey(t.kind, season);
   return farm.textures.exists(key) ? key : undefined;
 }
@@ -300,7 +352,7 @@ function bigTreeKey(farm: FarmScene, t: Tree): string | undefined {
 function youngLookKey(farm: FarmScene, t: Tree): string | undefined {
   if (t.stump || t.large) return undefined;
   const season = dateOf(farm.state.day.clock.day).season;
-  if (season !== "spring") return undefined;
+  if (!hasGlimpseArt(season)) return undefined;
   const key = youngTreeKey(t.kind, t.stage, season);
   return key && farm.textures.exists(key) ? key : undefined;
 }
@@ -323,7 +375,8 @@ const STUMP_BASE_UP = 0;
 function glimpseShadows(farm: FarmScene): boolean {
   const season = dateOf(farm.state.day.clock.day).season;
   return (
-    season === "spring" && farm.textures.exists(grownTreeKey(undefined, season))
+    hasGlimpseArt(season) &&
+    farm.textures.exists(grownTreeKey(undefined, season))
   );
 }
 
@@ -470,11 +523,17 @@ export function drawWorld(
   // Twigs draw one of four pictures by tile, nudged as stones and weeds (step 11.8a).
   const twigs =
     looks && farm.textures.exists(twigLookKey(0, 0, looks)) ? looks : undefined;
+  // A twig near the map's trees may draw a fallen branch (step 12.13); the map's own list.
+  const treeTiles = twigs
+    ? new Set(farm.map.trees.map((t) => tileKey(t.x, t.y)))
+    : undefined;
   for (const t of farm.state.twigs.each()) {
+    const wooded =
+      !!treeTiles && countNear(treeTiles, t.x, t.y, TREE_NEAR_RADIUS) > 0;
     const image = put(
       t.x,
       t.y,
-      twigs ? twigLookKey(t.x, t.y, twigs) : TWIG_KEY,
+      twigs ? twigLookKey(t.x, t.y, twigs, wooded) : TWIG_KEY,
     ).setDepth(DEPTH.decal);
     if (twigs) nudge(image, t.x, t.y);
   }
@@ -511,10 +570,10 @@ export function drawWorld(
       if (t.large) {
         // One picture over the 2 by 2 block, sorted by its bottom row.
         put(t.x, t.y + 1, key).x += ts / 2;
-        if (shadows) shadow((t.x + 1) * ts, (t.y + 2) * ts - 3, "tree");
+        objectShadow(farm, key, (t.x + 1) * ts, (t.y + 2) * ts);
       } else {
         put(t.x, t.y, key);
-        if (shadows) shadow((t.x + 0.5) * ts, (t.y + 1) * ts - 1, "stump");
+        objectShadow(farm, key, (t.x + 0.5) * ts, (t.y + 1) * ts);
       }
     } else if (young) {
       // A drawn young tree (step 12.9): a seed or sprout within its tile, a sapling and
@@ -573,7 +632,7 @@ export function drawWorld(
     if (wood)
       for (const b of blocks.values()) {
         put(b.x, b.y + 1, logLookKey(wood)).x += ts / 2;
-        if (shadows) shadow((b.x + 1) * ts, (b.y + 2) * ts - 3, "tree");
+        objectShadow(farm, logLookKey(wood), (b.x + 1) * ts, (b.y + 2) * ts);
       }
   }
   for (const p of farm.state.ground.each()) {
@@ -766,6 +825,11 @@ export function drawMailbox(farm: FarmScene): void {
   const looks = clutterLooks(farm);
   const key = looks && mailboxLookKey(flagUp, looks);
   if (key && farm.textures.exists(key)) {
+    // A soft shadow under the post, so it stands by the cottage and not like the bin
+    // (step 12.20; the picture's post is its middle, a pixel left of the tile's).
+    const shadow = footShadow(farm, x + ts / 2 - 1, y + ts, 10);
+    farm.uiCamera.ignore(shadow);
+    farm.sprites.push(shadow);
     const image = farm.add
       .image(x + ts / 2, y + ts, key)
       .setOrigin(0.5, 1)
@@ -887,7 +951,7 @@ export function drawFarmBuilding(
 function greenhouseLook(farm: FarmScene): string | undefined {
   if (!isFarmMap(farm.mapId)) return undefined;
   const season = dateOf(farm.state.day.clock.day).season;
-  if (season !== "spring") return undefined;
+  if (!hasGlimpseArt(season)) return undefined;
   const key = greenhouseLookKey(greenhouseRepaired(farm.state), season);
   return farm.textures.exists(key) ? key : undefined;
 }

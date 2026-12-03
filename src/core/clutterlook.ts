@@ -14,10 +14,21 @@ export const WEED_LOOKS = ["a", "b", "c", "d"] as const;
 /** Twig pictures (note 119 step 11.8a), in place of the one painted placeholder. */
 export const TWIG_LOOKS = ["a", "b", "c", "d"] as const;
 
+/** Pebble cluster pictures (step 12.13), more looks of a small stone. */
+export const PEBBLE_LOOKS = ["pebbles-a", "pebbles-b", "pebbles-c"] as const;
+/** Fallen branch pictures (step 12.13), more looks of a twig. */
+export const BRANCH_LOOKS = ["branch-a", "branch-b", "branch-c"] as const;
+
+/** Share of small stones drawn as a pebble cluster: in the open, and among many stones (in sixtieths). */
+export const PEBBLE_SHARE = { open: 12, crowded: 21 } as const;
+/** Share of twigs drawn as a fallen branch: in the open, and near trees (in sixtieths). */
+export const BRANCH_SHARE = { open: 18, wooded: 27 } as const;
+
 /** Salts, so the picture and the offset of one tile do not follow each other. */
 const SALT_PICK = 0x51c7;
 const SALT_X = 0x0ff5;
 const SALT_Y = 0x7e11;
+const SALT_MIX = 0x3a9d;
 
 /** The furthest a picture moves across (either way) and up from its tile's bottom centre, in pixels. */
 export const OFFSET_ACROSS = 2;
@@ -26,15 +37,27 @@ export const OFFSET_UP = 2;
 const pick = <T>(list: readonly T[], x: number, y: number, salt: number): T =>
   list[variantHash(x, y, SALT_PICK + salt) % list.length] as T;
 
-/** The sheet key of the stone on a tile: a boulder picture where the map marks one. */
+/** Whether a tile's own roll (0 to 59, from its hash) falls inside `share` sixtieths. */
+const rolls = (x: number, y: number, share: number, salt: number): boolean =>
+  variantHash(x, y, SALT_MIX + salt) % 60 < share;
+
+/**
+ * The sheet key of the stone on a tile: a boulder picture where the map marks one, else a
+ * small stone, or a pebble cluster on some tiles (step 12.13), more of them where
+ * `crowded` (many stones near). The mix has its own roll, so a tile that keeps a stone
+ * keeps the stone picture it had.
+ */
 export function stoneLookKey(
   x: number,
   y: number,
   boulder: boolean,
   season: string,
+  crowded = false,
 ): string {
-  return boulder
-    ? `rock-boulder-${season}-${pick(BOULDER_LOOKS, x, y, 1)}`
+  if (boulder) return `rock-boulder-${season}-${pick(BOULDER_LOOKS, x, y, 1)}`;
+  const share = crowded ? PEBBLE_SHARE.crowded : PEBBLE_SHARE.open;
+  return rolls(x, y, share, 1)
+    ? `rock-stone-${season}-${pick(PEBBLE_LOOKS, x, y, 5)}`
     : `rock-stone-${season}-${pick(STONE_LOOKS, x, y, 2)}`;
 }
 
@@ -43,9 +66,20 @@ export function weedLookKey(x: number, y: number, season: string): string {
   return `weed-${season}-${pick(WEED_LOOKS, x, y, 3)}`;
 }
 
-/** The sheet key of the twig on a tile (step 11.8a). */
-export function twigLookKey(x: number, y: number, season: string): string {
-  return `twig-${season}-${pick(TWIG_LOOKS, x, y, 4)}`;
+/**
+ * The sheet key of the twig on a tile (step 11.8a), or a fallen branch on some tiles
+ * (step 12.13), more of them where `wooded` (trees near).
+ */
+export function twigLookKey(
+  x: number,
+  y: number,
+  season: string,
+  wooded = false,
+): string {
+  const share = wooded ? BRANCH_SHARE.wooded : BRANCH_SHARE.open;
+  return rolls(x, y, share, 2)
+    ? `twig-${season}-${pick(BRANCH_LOOKS, x, y, 6)}`
+    : `twig-${season}-${pick(TWIG_LOOKS, x, y, 4)}`;
 }
 
 /** The sheet key of the farm mailbox's picture (step 11.8a), its flag up while mail waits. */

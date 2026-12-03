@@ -83,8 +83,9 @@ For the first glimpse (placeholder numbers, `07_tuning_numbers.md` gets them whe
   `art-source/` (indexed PNGs) as RGBA on the `home` palette variant by a script
   (`scripts/art/`), rerun whenever a source PNG changes. Note 115's export of the painted
   placeholders into sheets (its step 2) is not needed for the glimpse and waits.
-- **Spring only.** New art shows only in spring; summer, fall and winter fall back to the
-  placeholders until their variants are drawn.
+- **Spring and summer.** New art shows in spring and in summer (step 12.11: the spring
+  pictures recoloured on the `home-summer` palette variant); fall and winter fall back to
+  the placeholders until their variants are made.
 - **Trees by kind** (note 118): `oak` draws the oak, `pine` the Scots pine, `maple` the birch
   and `mahogany` the yew. Kind ids and saves do not change (note 118's id question stays open).
   Only the grown stage is new; seed, sprout, sapling and bush stay placeholders until drawn.
@@ -319,6 +320,20 @@ tags until their art lands (`GLIMPSE_ART` in `src/core/nametags.ts`).
     farm does since 11.8b.
 23. **Meadow flower sway:** the wildflowers on their own layer so they can sway in a gust
     (11.7b).
+
+Rulings for 12.8 and 12.10 (owner, 2026-12-03):
+
+- **12.8:** 3 or 4 open gaps in the edge woods, each 4 to 6 tiles long, on the west and east
+  edges, away from the exits and the cave. Collision stays: each gap still blocks, with a
+  hedgerow standing in it.
+- **12.10:** about 10 grown trees back on the farm edges (about half the wood lost at step
+  10.5, day 1 wood near 2,920), out of the way of the open farm.
+
+Ruling for 12.11 (owner, 2026-12-03): summer is **deep green, dry and warm**: fuller, darker
+greens on trees and hedges; the grass a warmer, slightly yellowed green; straw tones in the
+meadows and on dry paths (high summer on an English pasture). Not Stardew's brighter, more
+saturated summer. Ruling for 12.12 (owner, 2026-12-03): the delta patch stays as built (paler
+than the placeholder around it) until the whole delta is drawn.
 
 ## Built
 

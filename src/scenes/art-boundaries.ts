@@ -1,5 +1,7 @@
+import { hasGlimpseArt } from "../core/artseason";
 import { BOUNDARY_ART, boundaryKey, farmBoundaries } from "../core/boundaries";
 import { houseOf } from "../core/cottage";
+import { addPerchPicture } from "./ambient";
 import { artAnchor } from "./art-sheets";
 import { tileDepth } from "./depth";
 import { TILE, type MapArtEnv } from "./mapart";
@@ -15,7 +17,7 @@ const BOUNDARY_MAP = "farm";
  * Look only: nothing here blocks, the map and its collision are as they were.
  */
 export function paintBoundaries(env: MapArtEnv, cliffDrawn: boolean): void {
-  if (env.mapId !== BOUNDARY_MAP || env.season !== "spring") return;
+  if (env.mapId !== BOUNDARY_MAP || !hasGlimpseArt(env.season)) return;
   if (env.layer.name !== "objects") return;
   const textures = env.scene.textures;
   if (!BOUNDARY_ART.every((a) => textures.exists(boundaryKey(a, env.season))))
@@ -37,16 +39,29 @@ export function paintBoundaries(env: MapArtEnv, cliffDrawn: boolean): void {
       source.height - 1,
     ];
     const footY = (p.row + 1) * ts;
+    const left = Math.round(p.cx * ts - ax);
+    // Birds perch on the posts and the hedges' top edges (note 119 step 12.18); the
+    // flat rails are left alone.
+    const perch = (kind: "fence" | "hedge", sortY: number) =>
+      addPerchPicture(env.scene, key, {
+        kind,
+        footX: left + Math.floor(source.width / 2),
+        footY: footY - 1 - ay + source.height,
+        sortY,
+      });
     if (!p.sorted) {
-      if (cliffDrawn)
-        env.ctx.drawImage(source, Math.round(p.cx * ts - ax), footY - 1 - ay);
+      if (cliffDrawn) {
+        env.ctx.drawImage(source, left, footY - 1 - ay);
+        if (p.art.startsWith("post")) perch("fence", footY);
+      }
       continue;
     }
     env.add(
       env.scene.add
-        .image(Math.round(p.cx * ts - ax), footY - 1 - ay, key)
+        .image(left, footY - 1 - ay, key)
         .setOrigin(0, 0)
         .setDepth(tileDepth(p.row, ts)),
     );
+    perch("hedge", footY - 4);
   }
 }

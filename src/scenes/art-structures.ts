@@ -1,16 +1,21 @@
+import { glimpseKey, hasGlimpseArt } from "../core/artseason";
 import {
   COTTAGE_ART,
+  COTTAGE_DETAILS,
   cottageDraws,
   cottageKey,
   houseOf,
   placeCottage,
 } from "../core/cottage";
+import { addPerchPicture, footOrigin, setCottageDetails } from "./ambient";
 import { paintBoundaries } from "./art-boundaries";
 import { paintCliff } from "./art-cliff";
 import { artAnchor } from "./art-sheets";
 import { FADE_ALONE_DATA, WOOD_CANOPY_DATA } from "./art-terrain";
 import { sortDepth, tileDepth } from "./depth";
+import { footShadow } from "./shadows";
 import { isFarmMap } from "../core/farmtypes";
+import { objectShadowWidth } from "../core/shadow";
 import {
   TILE,
   stampPlaceholder,
@@ -89,7 +94,55 @@ function paintCottage(env: MapArtEnv): Set<string> {
       // It fades on its own, as before, not in one picture with the trees.
       .setData(FADE_ALONE_DATA, true),
   );
+  // A bird may perch on the roof ridge and chimney (note 119 step 12.18).
+  addPerchPicture(env.scene, key, {
+    kind: "roof",
+    footX: at.x,
+    footY: at.y,
+    sortY: at.depthY,
+  });
+  paintCottageDetails(env, at);
   return house.cells;
+}
+
+/**
+ * The cottage's details (note 119 step 12.15), on the spring farm when the objects sheet
+ * gave them: a water butt under a downpipe at the left corner and a woodpile at the right
+ * end, each with a soft shadow, and the chimney and window spots the ambient movement
+ * smokes and lights (`Ambient`). Look only: both stand against the walls on tiles the
+ * cottage's solid part already blocks, so no tile changes.
+ */
+function paintCottageDetails(
+  env: MapArtEnv,
+  at: ReturnType<typeof placeCottage>,
+): void {
+  const d = COTTAGE_DETAILS;
+  const stand = (
+    key: string,
+    spot: { x: number; feetY: number; w: number },
+    foot: number,
+  ) => {
+    if (!env.scene.textures.exists(key)) return;
+    const feet = at.top + spot.feetY;
+    env.add(footShadow(env.scene, at.left + spot.x + spot.w / 2, feet, foot));
+    // The sheet's foot point is the picture's bottom middle pixel; stand it on a whole pixel.
+    const image = env.scene.add.image(
+      at.left + spot.x + Math.floor(spot.w / 2),
+      feet,
+      key,
+    );
+    env.add(footOrigin(image, key).setDepth(sortDepth(feet)));
+  };
+  stand(glimpseKey("water-butt-spring", env.season), d.butt, 13);
+  stand(glimpseKey("woodpile-spring", env.season), d.woodpile, 18);
+  setCottageDetails(env.scene, {
+    smoke: { x: at.left + d.smoke.x, y: at.top + d.smoke.y },
+    windows: d.windows.map((w) => ({ x: at.left + w.x, y: at.top + w.y })),
+    spill: d.windows.map((w) => ({
+      x: at.left + w.x + 4,
+      y: at.top + COTTAGE_ART.baseRow + 4,
+    })),
+  });
 }
 
 /**
@@ -99,7 +152,7 @@ function paintCottage(env: MapArtEnv): Set<string> {
  */
 function paintBin(env: MapArtEnv): string[] {
   const key = `bin-${env.season}`;
-  if (!isFarmMap(env.mapId) || env.season !== "spring") return [];
+  if (!isFarmMap(env.mapId) || !hasGlimpseArt(env.season)) return [];
   if (!env.scene.textures.exists(key)) return [];
   const cells: string[] = [];
   const { ts } = env;
@@ -112,6 +165,9 @@ function paintBin(env: MapArtEnv): string[] {
           .setOrigin(0.5, 1)
           .setDepth(tileDepth(y, ts)),
       );
+      const foot = objectShadowWidth(key);
+      if (foot !== undefined)
+        env.add(footShadow(env.scene, (x + 0.5) * ts, (y + 1) * ts - 1, foot));
       cells.push(`${x},${y}`);
     }
   return cells;

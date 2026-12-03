@@ -1,3 +1,4 @@
+import { hasGlimpseArt } from "../core/artseason";
 import type Phaser from "phaser";
 import {
   CROP_LOOK_STAGES,
@@ -23,7 +24,7 @@ import type { FarmScene } from "./FarmScene";
 export function cropLooks(farm: FarmScene): string | undefined {
   if (!isFarmMap(farm.mapId) || farm.map.indoors) return undefined;
   const season = dateOf(farm.state.day.clock.day).season;
-  if (season !== "spring") return undefined;
+  if (!hasGlimpseArt(season)) return undefined;
   const t = farm.textures;
   for (const set of CROP_SETS) {
     if (!t.exists(cropTintKey(set, season))) return undefined;

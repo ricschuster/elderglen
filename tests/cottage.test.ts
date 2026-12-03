@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   COTTAGE_ART,
+  COTTAGE_DETAILS,
   cottageDraws,
   cottageOpenTiles,
   houseFootprint,
@@ -94,5 +95,32 @@ describe("the cottage farmhouse (note 119 step 7)", () => {
     expect(reach.has(tileKey(x1 + 1, door.y))).toBe(true);
     // The map itself is unchanged.
     expect(map.isBlocked(door.x, door.y - 3)).toBe(true);
+  });
+
+  it("stands the water butt and the woodpile only on tiles the cottage blocks (step 12.15)", () => {
+    const open = cottageOpenTiles(farm as TiledMapJson, COTTAGE_ART, [59, 69]);
+    const cottage = map.withOpen(open);
+    for (const d of [COTTAGE_DETAILS.butt, COTTAGE_DETAILS.woodpile]) {
+      const x0 = Math.floor((at.left + d.x) / TS);
+      const x1 = Math.floor((at.left + d.x + d.w - 1) / TS);
+      const y0 = Math.floor((at.top + d.feetY - d.h) / TS);
+      const y1 = Math.floor((at.top + d.feetY - 1) / TS);
+      for (let y = y0; y <= y1; y++)
+        for (let x = x0; x <= x1; x++) {
+          expect(cottage.isBlocked(x, y), `${x},${y}`).toBe(true);
+          expect(x === door.x && y === door.y).toBe(false);
+        }
+    }
+    // Clear of the doorstep (picture columns 60 to 82) and the mailbox tile.
+    expect(COTTAGE_DETAILS.butt.x + COTTAGE_DETAILS.butt.w).toBeLessThan(60);
+    expect(COTTAGE_DETAILS.woodpile.x).toBeGreaterThan(82);
+    const mail = maps.get("farm").services.find((s) => s.kind === "mailbox")!;
+    expect(cottage.isBlocked(mail.x, mail.y)).toBe(false);
+    // Their feet sort in front of the cottage's walls, behind a figure below the step.
+    for (const d of [COTTAGE_DETAILS.butt, COTTAGE_DETAILS.woodpile])
+      expect(at.top + d.feetY).toBeGreaterThan(at.depthY);
+    expect(at.top + COTTAGE_DETAILS.butt.feetY).toBeLessThanOrEqual(
+      (door.y + 1) * TS,
+    );
   });
 });

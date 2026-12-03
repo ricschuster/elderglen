@@ -223,6 +223,15 @@ export function marginPad(
 }
 
 /**
+ * Room for the desktop toolbar under an outdoor map with no woods drawn past its edge
+ * (note 119 step 12.22): `bar` world pixels at the bottom, so the last row scrolls clear
+ * of it. None on touch, where the bar is a column beside the map (`bar` 0).
+ */
+export function barRoom(bar: number): Pad {
+  return { left: 0, right: 0, top: 0, bottom: Math.max(0, bar) };
+}
+
+/**
  * The scroll that puts a zoomed camera's top left corner at world (0, 0), so a
  * HUD can lay out in a window of (w / zoom) by (h / zoom) units from the edges.
  */

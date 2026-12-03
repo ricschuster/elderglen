@@ -13,7 +13,13 @@ import {
   type PatchLike,
   WindField,
   chunkSway,
+  perchExtras,
+  type Perch,
+  type PerchExtras,
+  type PerchPicture,
 } from "../core/ambient";
+import { smokeAmount, smokePuff, SMOKE, windowGlow } from "../core/cottagelook";
+import { artAnchor } from "./art-sheets";
 import { DEPTH, sortDepth } from "./depth";
 
 /**
@@ -45,9 +51,13 @@ export interface AmbientSources {
     x: number;
     chunk: { x: number; y: number };
   }[];
-  /** The meadow patches (tiles) and the bird perches (map pixels). */
+  /** The meadow patches (tiles). */
   patches: PatchLike[];
-  perches: { x: number; y: number }[];
+  /**
+   * The bird perches (map pixels): the open grass ones, and those on the pictures the
+   * passes offered (`addPerchPicture`), made when the birds are.
+   */
+  perchOf: (extras: PerchExtras) => Perch[];
 }
 
 const sources = new WeakMap<Phaser.Scene, AmbientSources>();
@@ -70,12 +80,6 @@ export function setAmbientSources(
 const C = {
   water6: "#97c2bb",
   water7: "#c5e0d7",
-  bark0: "#291418",
-  bark2: "#57382d",
-  bark4: "#8f7256",
-  wall4: "#f5a845",
-  wall5: "#ffd470",
-  stone4: "#c2bfae",
 } as const;
 
 /** Pixel pictures, a row a string: `.` clear, a letter a colour of `C`. */
@@ -85,42 +89,36 @@ const PICTURES: Record<
 > = {
   "ambient-glint-1": { rows: ["w"], ink: { w: C.water7 } },
   "ambient-glint-2": { rows: ["sws"], ink: { s: C.water6, w: C.water7 } },
-  "ambient-fly-a-0": {
-    rows: ["yy.yy", "yybyy", ".y.y."],
-    ink: { y: C.wall5, b: C.bark2 },
-  },
-  "ambient-fly-a-1": {
-    rows: [".y.y.", "..b..", "....."],
-    ink: { y: C.wall5, b: C.bark2 },
-  },
-  "ambient-fly-b-0": {
-    rows: ["ww.ww", "wwbww", ".w.w."],
-    ink: { w: C.stone4, b: C.bark2 },
-  },
-  "ambient-fly-b-1": {
-    rows: [".w.w.", "..b..", "....."],
-    ink: { w: C.stone4, b: C.bark2 },
-  },
-  "ambient-bird-sit": {
-    rows: ["...dk", ".dddo", "llddd", "..d.."],
-    ink: { d: C.bark2, l: C.bark4, k: C.bark0, o: C.wall4 },
-  },
-  "ambient-bird-peck": {
-    rows: [".....", ".ddd.", "llddk", "..d.o"],
-    ink: { d: C.bark2, l: C.bark4, k: C.bark0, o: C.wall4 },
-  },
-  "ambient-bird-up": {
-    rows: ["l.....l", ".lddkl.", "...d..."],
-    ink: { d: C.bark2, l: C.bark4, k: C.bark0 },
-  },
-  "ambient-bird-down": {
-    rows: [".......", ".lddkl.", "l..d..l"],
-    ink: { d: C.bark2, l: C.bark4, k: C.bark0 },
-  },
 };
 
-/** Make the placeholder pictures once (drawn in code, a few pixels each). */
+/** The warm spill of a lit window on the ground (step 12.15): three soft ellipses, drawn in code. */
+const SPILL = { key: "cottage-spill", w: 44, h: 16 } as const;
+
+function ensureSpill(scene: Phaser.Scene): void {
+  if (scene.textures.exists(SPILL.key)) return;
+  const tex = scene.textures.createCanvas(SPILL.key, SPILL.w, SPILL.h);
+  if (!tex) return;
+  const ctx = tex.getContext();
+  ctx.fillStyle = "rgba(255, 210, 122, 0.07)";
+  for (let i = 1; i <= 3; i++) {
+    ctx.beginPath();
+    ctx.ellipse(
+      SPILL.w / 2,
+      SPILL.h / 2,
+      (SPILL.w / 2) * (i / 3),
+      (SPILL.h / 2) * (i / 3),
+      0,
+      0,
+      Math.PI * 2,
+    );
+    ctx.fill();
+  }
+  tex.refresh();
+}
+
+/** Make the glint pictures once (drawn in code, a few pixels each). */
 export function ensureAmbientTextures(scene: Phaser.Scene): void {
+  ensureSpill(scene);
   for (const [key, { rows, ink }] of Object.entries(PICTURES)) {
     if (scene.textures.exists(key)) continue;
     const w = Math.max(...rows.map((r) => r.length));
@@ -139,18 +137,123 @@ export function ensureAmbientTextures(scene: Phaser.Scene): void {
   }
 }
 
-/** Whole pixel origin: the middle column (left of middle for an even width), the bottom row. */
-function footOrigin(image: Phaser.GameObjects.Image): Phaser.GameObjects.Image {
-  const w = image.frame.width;
-  return image.setOrigin(Math.floor(w / 2) / w, 1);
+/**
+ * The origin of a sheet picture on its foot point (the name file's anchor): whole pixels,
+ * so a mirrored picture stays on the same pixels (the sheet's cells have odd widths).
+ */
+export function footOrigin(
+  image: Phaser.GameObjects.Image,
+  key: string,
+): Phaser.GameObjects.Image {
+  const { width, height } = image.frame;
+  const [ax, ay] = artAnchor(key) ?? [Math.floor(width / 2), height - 1];
+  return image.setOrigin(ax / width, (ay + 1) / height);
 }
 
+/**
+ * The origin of a sheet picture on its top left pixel (the name file's anchor), for a
+ * picture placed by its corner, such as the lit panes over a window.
+ */
+function cornerOrigin(
+  image: Phaser.GameObjects.Image,
+  key: string,
+): Phaser.GameObjects.Image {
+  const { width, height } = image.frame;
+  const [ax, ay] = artAnchor(key) ?? [0, 0];
+  return image.setOrigin(ax / width, ay / height);
+}
+
+// Spring keys in summer too (note 119 step 12.11): the summer ambient sheet is the same
+// pixels (no land ramp in it), so these need no season mapping until it differs.
+const SMOKE_KEYS = [
+  "smoke-spring-a",
+  "smoke-spring-b",
+  "smoke-spring-c",
+] as const;
+const LIT_KEY = "cottage-lit-spring";
+
+/** The drawn songbird and butterflies (note 119 step 12.18), keys of `art/objects/ambient-spring`. */
 const BIRD_KEYS: Record<BirdFrame, string> = {
-  sit: "ambient-bird-sit",
-  peck: "ambient-bird-peck",
-  up: "ambient-bird-up",
-  down: "ambient-bird-down",
+  sit: "bird-spring-sit",
+  peck: "bird-spring-peck",
+  up: "bird-spring-up",
+  down: "bird-spring-down",
 };
+/** The butterflies' colours by index: blue and red-brown read over a yellow meadow, cream last. */
+const FLY_COLOURS = ["blue", "red", "blue", "red", "cream"] as const;
+const flyKey = (index: number, frame: 0 | 1): string =>
+  `butterfly-spring-${FLY_COLOURS[index % FLY_COLOURS.length]}-${frame === 0 ? "open" : "closed"}`;
+
+/**
+ * The first opaque row of each column of a picture (-1 for an empty column), read from
+ * its texture: where a bird's feet can stand on its top edge. Cached by key.
+ */
+const topsCache = new Map<string, number[]>();
+export function pictureTops(scene: Phaser.Scene, key: string): number[] {
+  const hit = topsCache.get(key);
+  if (hit) return hit;
+  const src = scene.textures.get(key).getSourceImage() as HTMLCanvasElement;
+  const { width, height } = src;
+  const data = src.getContext("2d")!.getImageData(0, 0, width, height).data;
+  const tops: number[] = [];
+  for (let x = 0; x < width; x++) {
+    let top = -1;
+    for (let y = 0; y < height && top < 0; y++)
+      if ((data[(y * width + x) * 4 + 3] ?? 0) > 0) top = y;
+    tops.push(top);
+  }
+  topsCache.set(key, tops);
+  return tops;
+}
+
+/**
+ * The pictures standing on the map that birds perch on (tree crowns, fence posts,
+ * hedgerows, the cottage roof), added by the passes that draw them and read when the
+ * birds are made. Reset when a map starts painting (`resetPerchPictures`).
+ */
+const perchPictures = new WeakMap<Phaser.Scene, PerchPicture[]>();
+
+export function resetPerchPictures(scene: Phaser.Scene): void {
+  perchPictures.set(scene, []);
+  cottageDetails.delete(scene);
+}
+
+/**
+ * Where the cottage's chimney and windows are on this map (world pixels), left by the
+ * structure pass when the cottage draws (note 119 step 12.15) and read when the ambient
+ * sprites are made: the smoke's start, the top left of each window's lit panes, and the
+ * ground under each window for the warm spill.
+ */
+export interface CottageDetails {
+  smoke: { x: number; y: number };
+  windows: { x: number; y: number }[];
+  spill: { x: number; y: number }[];
+}
+const cottageDetails = new WeakMap<Phaser.Scene, CottageDetails>();
+
+export function setCottageDetails(
+  scene: Phaser.Scene,
+  details: CottageDetails,
+): void {
+  cottageDetails.set(scene, details);
+}
+
+/** Offer a drawn picture to the birds: its sheet key, where its bottom middle stands, and how it sorts. */
+export function addPerchPicture(
+  scene: Phaser.Scene,
+  key: string,
+  pic: Pick<PerchPicture, "kind" | "footX" | "footY" | "flip" | "sortY">,
+): void {
+  const frame = scene.textures.get(key).getSourceImage() as HTMLCanvasElement;
+  const list = perchPictures.get(scene) ?? [];
+  list.push({
+    ...pic,
+    width: frame.width,
+    height: frame.height,
+    tops: pictureTops(scene, key),
+  });
+  perchPictures.set(scene, list);
+}
 
 /** Animates one map's ambient sprites. Each frame only what changed is set. */
 export class Ambient {
@@ -162,6 +265,12 @@ export class Ambient {
   private padState: number[] = [];
   private glintState: number[] = [];
   private flowerState: number[] = [];
+  /** The chimney's smoke puffs, the lit panes, the warm spill under them (step 12.15). */
+  private smoke: Phaser.GameObjects.Image[] = [];
+  private smokeAt?: { x: number; y: number };
+  private lit: Phaser.GameObjects.Image[] = [];
+  private spill: Phaser.GameObjects.Image[] = [];
+  private glowState = -1;
   /** The scene to make the butterflies and birds in, until they are made. */
   private pending?: Phaser.Scene;
   /** For look scripts: when set, the clock the motion reads, in place of the scene's. */
@@ -188,6 +297,12 @@ export class Ambient {
   load(scene: Phaser.Scene, src: AmbientSources | undefined): void {
     for (const f of this.flies) f.image.destroy();
     for (const im of this.birdImages) im.destroy();
+    for (const im of [...this.smoke, ...this.lit, ...this.spill]) im.destroy();
+    this.smoke = [];
+    this.lit = [];
+    this.spill = [];
+    this.smokeAt = undefined;
+    this.glowState = -1;
     this.flies = [];
     this.birdImages = [];
     this.birds = undefined;
@@ -207,15 +322,19 @@ export class Ambient {
    */
   private spawn(scene: Phaser.Scene, src: AmbientSources): void {
     ensureAmbientTextures(scene);
+    // Without the ambient sheet (no glimpse art) there is nothing to draw.
+    if (!scene.textures.exists(BIRD_KEYS.sit)) return;
+    this.spawnCottage(scene);
     this.flies = butterflies(src.patches, src.seed).map((b) => {
-      const image = scene.add
-        .image(0, 0, `ambient-fly-${b.index % 2 ? "b" : "a"}-0`)
-        .setVisible(false);
-      footOrigin(image);
+      const image = scene.add.image(0, 0, flyKey(b.index, 0)).setVisible(false);
       this.adopt(image);
       return { b, image };
     });
-    this.birds = new Birds(src.perches, src.ts, src.seed);
+    this.birds = new Birds(
+      src.perchOf(perchExtras(perchPictures.get(scene) ?? [])),
+      src.ts,
+      src.seed,
+    );
     for (let i = 0; i < this.birds.size; i++) {
       const image = scene.add.image(0, 0, BIRD_KEYS.sit).setVisible(false);
       this.adopt(image);
@@ -223,8 +342,75 @@ export class Ambient {
     }
   }
 
-  /** Move everything to `now`; `minutes` is the day clock, (px, py) the player's feet. */
-  update(now: number, minutes: number, px: number, py: number): void {
+  /**
+   * The chimney's puffs and the lit windows, where the structure pass left a cottage
+   * (step 12.15) and the sheet has the pictures. The panes and spill draw over the dusk
+   * wash so they read as light; the smoke over the roof, under the wash.
+   */
+  private spawnCottage(scene: Phaser.Scene): void {
+    const at = cottageDetails.get(scene);
+    if (!at || !scene.textures.exists(LIT_KEY)) return;
+    this.smokeAt = at.smoke;
+    for (let i = 0; i < SMOKE.puffs; i++) {
+      const image = scene.add
+        .image(0, 0, SMOKE_KEYS[0])
+        .setVisible(false)
+        .setDepth(DEPTH.above - 1);
+      this.adopt(image);
+      this.smoke.push(image);
+    }
+    for (const w of at.windows) {
+      const image = cornerOrigin(scene.add.image(w.x, w.y, LIT_KEY), LIT_KEY)
+        .setVisible(false)
+        .setAlpha(0)
+        .setDepth(DEPTH.glow + 1);
+      this.adopt(image);
+      this.lit.push(image);
+    }
+    for (const g of at.spill) {
+      const image = scene.add
+        .image(g.x, g.y, SPILL.key)
+        .setVisible(false)
+        .setAlpha(0)
+        .setDepth(DEPTH.glow + 0.5);
+      this.adopt(image);
+      this.spill.push(image);
+    }
+  }
+
+  /** Move the smoke to `t`: a few puffs, thinned by the hour, leaning with a gust. */
+  private stepSmoke(t: number, minutes: number, seed: number): void {
+    const at = this.smokeAt;
+    if (!at) return;
+    const amount = smokeAmount(minutes);
+    const gust = this.wind ? this.wind.strength(t, at.x, at.y) : 0;
+    this.smoke.forEach((image, i) => {
+      const p = amount > 0 ? smokePuff(seed, i, t, gust) : undefined;
+      const alpha = p ? p.alpha * amount : 0;
+      image.setVisible(alpha > 0.01);
+      if (!p || alpha <= 0.01) return;
+      const key = SMOKE_KEYS[p.frame];
+      if (image.texture.key !== key) image.setTexture(key);
+      footOrigin(image, key)
+        .setPosition(at.x + p.x, at.y + p.y)
+        .setAlpha(alpha);
+    });
+  }
+
+  /** Light the windows with the dusk: set only when the glow's step changes. */
+  private stepWindows(dark: number): void {
+    const glow = windowGlow(dark);
+    if (glow === this.glowState) return;
+    this.glowState = glow;
+    for (const image of [...this.lit, ...this.spill])
+      image.setVisible(glow > 0).setAlpha(glow);
+  }
+
+  /**
+   * Move everything to `now`; `minutes` is the day clock, (px, py) the player's feet and
+   * `dark` the outdoor darkness (0 day to 1 night, the dusk wash's own value).
+   */
+  update(now: number, minutes: number, px: number, py: number, dark = 0): void {
     const src = this.src;
     if (!src) return;
     if (this.pending) {
@@ -232,6 +418,8 @@ export class Ambient {
       this.pending = undefined;
     }
     const t = this.frozenAt ?? now;
+    this.stepSmoke(t, minutes, src.seed);
+    this.stepWindows(dark);
     src.pads.forEach((p, i) => {
       const dy = padBob(src.seed, i, t);
       if (dy === this.padState[i] || !p.image.active) return;
@@ -263,9 +451,8 @@ export class Ambient {
       image.setVisible(fliesOut);
       if (!fliesOut) continue;
       const at = butterflyAt(b, src.ts, src.seed, t);
-      footOrigin(
-        image.setTexture(`ambient-fly-${b.index % 2 ? "b" : "a"}-${at.frame}`),
-      )
+      const key = flyKey(b.index, at.frame);
+      footOrigin(image.setTexture(key), key)
         .setPosition(at.x, at.y)
         .setFlipX(at.left)
         .setDepth(sortDepth(at.y + 14));
@@ -278,10 +465,15 @@ export class Ambient {
       image.setVisible(out && v.visible);
       if (!out || !v.visible) return;
       const flying = v.mode === "fleeing" || v.mode === "landing";
-      footOrigin(image.setTexture(BIRD_KEYS[v.frame]))
+      const key = BIRD_KEYS[v.frame];
+      // Flying birds draw over the canopies. A bird perched on a tree, fence, hedge or
+      // the roof draws just over that object (its sort line), a grass one by its feet.
+      const perched =
+        v.sortY === undefined ? sortDepth(v.y) : sortDepth(v.sortY) + 0.01;
+      footOrigin(image.setTexture(key), key)
         .setPosition(v.x, v.y)
         .setFlipX(v.left)
-        .setDepth(flying ? DEPTH.above + 1 : sortDepth(v.y));
+        .setDepth(flying ? DEPTH.above + 1 : perched);
     });
   }
 }

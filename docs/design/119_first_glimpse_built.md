@@ -1458,3 +1458,267 @@ same shape: what was built, numbers, tests, the review image and its command, we
   - The band copies sort by the tree's depth and draw after it; anything else at exactly
     that depth (another tree on the same row) may draw between the trunk and its crown
     while it bends.
+- **Step 12.18, bird and butterfly art (2026-12-03).** Item 18 of step 12, as ruled: drawn
+  sprites in place of the code drawn placeholders, and birds that also perch on trees,
+  fences and the cottage. Look only: no rule, collision, save or map change; nothing
+  turns, every offset is whole pixels; the flee, stay away and land rules are as 11.7b.
+  - **Art:** `objects/bird-<sit|peck|up|down>.png` (11 by 8 to 10: a robin shaped songbird,
+    muted `bark` body, `linen` belly, one saturated `cloth` 4 breast, a `wall` 4 beak, dark
+    outline) and `objects/butterfly-<blue|red|cream>-<open|closed>.png` (7 by 6 open, 5 by
+    6 closed, dark outline and body so they read over flowers: blue on `water`, red on
+    `cloth` with a `wall` 5 spot, cream on `linen`). Exported as `art/objects/ambient-spring`
+    (11 by 10 cells, odd widths so a flip stays on its pixels, anchored at the bottom
+    centre; `export_glimpse.py`, `art/README.md`). Facing is `flipX`. Butterflies by index:
+    blue, red, blue, red, cream (the cream one last). Without the sheet nothing spawns.
+  - **Perches** (`PerchPicture`, `pictureTopPerches`, `perchExtras`, `perchSpots` in
+    `src/core/ambient.ts`): each drawn picture offers the columns whose top is within 2 rows
+    (roof 4) of its highest point, read from its texture (`pictureTops`), feet one row into
+    the edge. Passes offer them: edge wood crowns (`addWoodTree`), fence posts and hedges
+    (`art-boundaries.ts`), the cottage (`art-structures.ts`). Seeded, capped (tree 4, fence
+    2, hedge 2, roof 2) and spaced; the list mixes kinds so the first four birds sit on
+    grass, tree, roof and fence. Farm: 10 grass, 4 tree, 2 fence, 2 hedge, 2 roof.
+  - **Depth, pecking:** a bird on an object draws just over that object's sort line (feet
+    line of the tree, fence foot row, hedge, cottage walls) so the crown or roof never hides
+    it; flying birds stay over the canopies. Only grass birds peck; on a crown, post or
+    roof a bird just sits.
+  Tests: `tests/ambient.test.ts` (22, six new: tree, fence, hedge and roof kinds present, a
+  mix up front, whole pixels, capped and spaced, seeded, flip mirrors, never two on one
+  perch over two minutes with a wandering player, no peck off grass). Review:
+  `art-source/build/review/look-ambient-sheet.png` (butterfly colours, the four perched
+  birds, flight frames, flee and landing) and `birds-butterflies-4x.png` (git-ignored); 0
+  console errors.
+  Weak spots:
+  - The flight is a one wing silhouette, two frames; it reads as a flapping bird at zoom 2
+    but is not a true wing pair. A third (glide) frame would help.
+  - Butterflies are small (7 px): a blue one in a thick flower patch is still easy to lose.
+  - Crown perches use the edge woods only; the felled or grown farm trees are live and
+    not offered. A bird stays solid when a wood tree fades over the player.
+- **Step 12.15, cottage details, and 12.20, mailbox shadow and flag (2026-12-03).** As
+  ruled. Look only: no rule, collision, save or map change; nothing turns, offsets are
+  whole pixels; spring farm with the glimpse art on only.
+  - **Smoke** (`src/core/cottagelook.ts`): five puffs in a 4.2 s cycle, each rising 30 px
+    through three pictures (`smoke-spring-a..c`, a `linen` core in a `silver` rim) and
+    fading (alpha 0.75 at most). In a gust (`WindField.strength` at the chimney) a puff
+    drifts the gust's way up to 7 px, more the higher it is. Hours 06:00 to midnight, 30
+    minutes of thinning each end: the fire is laid at dawn, when the day starts, and burns
+    down by bedtime. `Ambient` steps it.
+  - **Lit windows:** `cottage-lit-spring` (8 by 4, `bloom` panes) over both windows' glass
+    at depth 1002 (over the dusk wash), with a faint code drawn warm spill under each.
+    `windowGlow(darkness)` is 0 up to darkness 0.1 (19:09), full at 0.6 (19:54), in
+    sixteenths, from the same `darkness` the wash uses.
+  - **Butt and woodpile:** `water-butt` (15 by 19, `siding` barrel, `stone` hoops, a
+    downpipe) at the left corner, `woodpile` (18 by 12) at the right end, feet on picture
+    row 67, sorted in front of the walls, on tiles already blocked (58,10 to 59,11 and 64,10
+    to 65,11): no tile changed. `COTTAGE_DETAILS` holds the spots; a test checks them.
+  - **Mailbox:** redrawn 19 by 22 (box and post 2 px right) with a bright `cloth` red flag
+    (3 by 5 up on its arm, 2 by 4 down), not the muted `paint`.
+  - **Shadows:** `shadowShape` (`src/core/shadow.ts`) and `footShadow(scene, cx, footY,
+    footWidth)` (`src/scenes/shadows.ts`): a flat ellipse 4 px wider than the foot, two
+    bands of one dark tone (alpha 0.14 and 0.12), centred on the foot line, depth 5.5 (over
+    soil, under standing things). Under the mailbox, butt and woodpile; 12.17 reuses it.
+  - Sources: `art-source/objects/legacy/cottage-details-seed.py`; `npm run art:export` adds
+    keys to `objects-spring` and `ambient-spring`.
+  Tests: `tests/cottagelook.test.ts` (12: smoke seeded, whole pixels, rises, grows, fades,
+  drifts with a gust, off out of hours; glow 0 by day, rising, full at night; shadow shape)
+  and one in `tests/cottage.test.ts`. Review: `art-source/build/review/look-cottage-sheet.png`
+  and `cottage-details-4x.png` (git-ignored), from `LOOK_COTTAGE=1 node
+  scripts/playtest/look-grass.mjs`; 0 console errors. Weak spots:
+  - The smoke is faint over bright grass and reads best on the dark thatch; it ignores rain.
+  - The flag is 3 px wide at most (the picture's room): a red speck at zoom 1.
+  - The spill is a drawn ellipse, not a stamp, and lies over the doorstep too.
+  - The downpipe ends at the butt's rim; it does not run up to the eaves.
+- **Step 12.13, debris variety, and 12.17, object shadows (2026-12-03).** As ruled. Look
+  only: no rule, collision, save or map change, no new marker or item kind; nothing turns,
+  offsets are whole pixels; spring farm with the glimpse art on only.
+  - **Pebble clusters:** `pebbles-a..c` (14 by 8, 12 by 7, 16 by 8), three to six pebbles of
+    3 to 6 px on `stone` lit from the upper left, a little `leaf` moss; outlined from 5 by 4
+    px up, smaller ones only a dark underside. Keys `rock-stone-spring-pebbles-a..c`.
+    `stoneLookKey` (`src/core/clutterlook.ts`) takes a `crowded` flag: a small stone rolls a
+    cluster on its own salt, 12 in 60 in the open and 21 in 60 where five or more of the
+    map's stones stand within 2 tiles (the stone field). A tile that keeps a stone keeps the
+    picture it had. On the farm 85 of 339 stones draw a cluster.
+  - **Fallen branches:** `branch-a..c` (18 by 9, 16 by 8, 20 by 10), a forked limb of 14 to
+    20 px on `bark` (lit top, body, dark underside) with thin side twigs and a leaf or two.
+    Keys `twig-spring-branch-a..c`. `twigLookKey` takes a `wooded` flag (a map tree within
+    2 tiles): 18 in 60 in the open, 27 in 60 near trees. 192 of 450 twigs draw a branch.
+    Both flags read the map's own `rocks` and `trees` lists, so clearing a neighbour never
+    changes a picture.
+  - **Shadows (12.17):** `objectShadowWidth(key)` (`src/core/shadow.ts`) gives the foot width
+    by sheet key: boulder a 20, b 18, felled stumps 14, large stump 26, hollow log 26, bin
+    14; small stones, pebbles, twigs, branches and weeds none. `objectShadow` in
+    `farm-draw.ts` and `paintBin` in `art-structures.ts` draw `footShadow` for them, so
+    they leave with the thing. The stump and log shadows now use `footShadow` too: the
+    old `footshadow.ts` ovals (28 by 10 and 40 by 16) stay only under the placeholder
+    stumps and the young trees.
+  - Sources: `art-source/objects/legacy/debris-seed.py`; `npm run art:export` adds six keys
+    to `objects-spring`.
+  Tests: `tests/clutterlook.test.ts` (new looks used, shares, stable, old keys kept) and
+  `tests/objectshadow.test.ts` (3: which keys get a shadow and the foot widths). Review:
+  `art-source/build/review/look-debris-sheet.png` and `debris-4x.png` (git-ignored), from
+  `LOOK_DEBRIS=1 node scripts/playtest/look-grass.mjs`; 0 console errors. Weak spots:
+  - The shadows are faint on grass (alpha 0.14); they read best on soil.
+  - The small pebbles are blocky at 3 px; the branches' bark is bright beside the twigs.
+  - The sheet's felled stump crops sit under canopies; the farm has few bare stumps.
+
+### Step 12.14, path edging (2026-12-03)
+
+Owner ruling: "Path edging: worn edges and stray pebbles where the path meets the grass."
+Look only: no rule, map, collision or save change. Farm, spring, glimpse art on.
+
+- **Rules:** `src/core/pathedge.ts` (`pathEdge`, pure, seeded by map id and tile) takes the
+  path pixels still showing and the grass pixels, so the dual grid diagonals count. Grass
+  within 3 px of the path wears: chance 0.6, 0.25 and 0.08 at 1, 2 and 3 px, times a per
+  tile amount (0.5 to 1.5); 1 tile in 8 stays bare. Kinds: path bulk, a fleck, and a soft
+  step (the path lip tone) at 2 to 3 px. Pebbles: 45 in 100 edge tiles, one (30 in 100 two),
+  1 to 3 px wide, 1 to 2 high, on grass within 2 px of the path or path within 2 px of grass.
+- **Painter:** `paintPathEdges` in `art-terrain.ts` runs after the grass tones, so they do
+  not recolour it. Masks come from the placed path and grass pieces on scratch canvases; wear
+  tones are the path piece's two most common colours and the path lip's; pebbles use the
+  `stone` ramp (lit corner, body, shaded foot). Tiles within 1 of water are skipped; field
+  earth is never next to the path pixels, so it is untouched.
+- Tests: `tests/pathedge.test.ts` (6: deterministic, per map, reach, sparse, pebble size and
+  place, water and bare map). Review: `art-source/build/review/look-pathedge-sheet.png`
+  (git-ignored) from `LOOK_PATHEDGE=1 node scripts/playtest/look-grass.mjs`; 0 console errors.
+- Weak spots: the farm has path tiles only on the east road and the two exit strips (the
+  yard has none), so those are the crops; no before shot; pebbles are small and few at
+  zoom 1; the margin paths (`paintMargin`) are not edged.
+
+## Step 12.16, tilled soil wear (2026-12-03)
+
+Owner ruling: "Tilled soil wear: footprints and clod scatter when the player hoes." Look
+only: no rule, map, collision or save change; the marks are passing effects, never saved.
+Farm, spring, glimpse art on (while `soilLayerOf` has the live soil layer).
+
+- **Rules:** `src/core/soilwear.ts`, pure and seeded by tile and time. A hoe throws 4 to 7
+  clods (1 to 3 px) from the tile centre in a 260 ms arc (lift 3 to 8 px); they land within
+  3 px of the tile and fade over the last 700 ms of a 1.5 to 3 s life. Prints: one every 6 px
+  walked on a tilled tile, feet alternating 2 px to either side of the line, 2 by 2 px
+  walking up or down and 3 by 2 sideways, firm for a third of a 6 to 10 s life, then fading.
+  Cap 40 live prints, oldest dropped.
+- **Scene:** `src/scenes/soilwear.ts` (`SoilWear`, one Graphics, depth `DEPTH.decal - 0.25`:
+  over the soil layer, under crops and the player). Colours are read from the tilled sheet's
+  own most common colours: clods take its dark and lit (a step off, with the other tone on a
+  corner pixel of 2 and 3 px ones); prints take the dry or wet sheet's dark, one tone down.
+  Hooks in `FarmScene`: `stepSound` (walk, every frame moved), the `"tool"` action intent
+  when the cue is `tool.hoe` and it worked (the host's till), and `touchUpdate` (draw).
+- Not done: a guest's till (the `"till"` intent in `guestUse`) throws no clods, and the
+  guest's own steps leave no prints; only the local player's feet leave prints.
+- Tests: `tests/soilwear.test.ts` (5). Review: `LOOK_SOILWEAR=1 node
+  scripts/playtest/look-grass.mjs` writes `look-soilwear-sheet.png` (git-ignored).
+- Weak spots: the sheet's hoe row did not show the clods (camera crops kept missing the
+  tile; a separate screenshot showed them over grass); prints are faint on the wet bed.
+- 2026-12-03 follow-up: the clods were invisible over the bed because they were drawn in
+  the sheet's exact dark and lit colours, the same as the bed under them (they showed only
+  over grass). They now take a step off (dark x0.55, lit x1.5). The look sheet's hoe row
+  crops round the hoed tile from its world position and the camera's view (no diff crop),
+  and shows the clods at 0, 200 and 600 ms on a tilled spring bed; gone by 2000 ms. No rule,
+  map or save change.
+- **Steps 12.8 and 12.10, hedgerow gaps and grown trees back (2026-12-03).** Rulings: note
+  119, "Rulings for 12.8 and 12.10".
+  - **12.8:** `HEDGE_GAPS` in `src/core/boundaries.ts` (data, not map markers, because it only
+    picks which picture stands on wood that already blocks; the map and its collision are
+    unchanged): west rows 20 to 25 and 46 to 50, east rows 25 to 29 and 40 to 44 (6, 5, 5
+    and 5 rows), clear of the Forest and delta exits (x 44 to 48), Hearthwell (rows 12 to
+    16), the cave and the cliff; the east ones face the yard's side. `inHedgeGap` is true on
+    the gap's two wood columns and the two margin columns behind them; `paintWoods` and the
+    margin pass in `src/scenes/art-terrain.ts` skip every tree sprite there (standard farm
+    only), so the dark woodland floor shows behind. `farmBoundaries` puts a hedgerow down
+    the inner column (west x 1, east x 78), one picture a row, `hedge-end-l` on the top row
+    and `hedge-end-r` on the bottom, `hedge-a` or `hedge-b` between, depth sorted. The
+    gap tiles are still wood and still block.
+  - **12.10:** `scripts/drafts/edge-trees.mjs` (one-off, seed 12010, run once) added 10 grown
+    tree markers on usable tiles of the edge strips (west x 3 to 8, east x 71 to 76, five a
+    side): oak 7,18, 4,28, 74,48, 8,57; maple 71,27, 6,23, 72,39 (moved from 73,41, which sat in the large stump block at 72,40); pine 4,52, 75,36, 71,57.
+    Off paths, exits, services, the yard, the pond banks and the gaps' front four columns;
+    the step 10.5 spacing rule holds against every grown tree and the new ones stand at least
+    5 tiles apart. Marker kinds are oak, maple and pine (the birches are woods art only).
+  - **Counts, before to after:** grown trees 141 to 151 (pine 72 to 75, oak 35 to 39, maple
+    34 to 37), day 1 wood at foraging level 0 2,793 to 2,978 (the ruling's 2,920 is about 7
+    trees; 10 follows its tree count), Hardwood 132 unchanged. Tests:
+    `tests/boundaries.test.ts` (gap count and size, blocked wood, hedge run with ends, tree
+    free cells) and `tests/farmtypes.test.ts` (151 grown). Review:
+    `LOOK_HEDGES=1 node scripts/playtest/look-grass.mjs` writes
+    `art-source/build/review/look-hedgerows-sheet.png` (git-ignored): each gap at zoom 2 with
+    the player near it, and the 10 new trees.
+  - **Weak spots:** the hedge pictures run east to west, so down a side they stack as a
+    column of rounded lengths (reads as a leafy wall on the east, subtle against the dark
+    floor and birches on the west); a vertical hedge art set would read better. The west
+    hedges sit beside trees of the pine stand and the birches past each gap's ends. The gap
+    is only 2 tiles of wood deep, so it reads as a hedge in front of dark margin floor more
+    than an open stretch.
+- **Steps 12.12 and 12.22, south exit ground and the toolbar on other maps (2026-12-03).**
+  Look and camera only: no rule, collision, marker or save changed. Spring.
+  - **12.12 (rule: the first tiles past the south exit in the new ground).** The farm's
+    south exit (`delta`, x 44, row 64) leads to the `delta` map's `from_farm` entry (tile
+    13, 3). Only the farm had the dual grid ground (`paintGround` is gated to farm maps),
+    so on the delta a patch is drawn: `paintSouthExit` (`src/scenes/art-terrain.ts`) runs
+    the farm's ground painter on a scratch canvas with the delta's tiles read as grass
+    and path (water and the rest read as grass; no soil layer, ambient sources or decor
+    sprites are made), then copies it over the placeholder ground where `exitKeeps`
+    (`src/core/southexit.ts`) says: solid inside 0.7 of an ellipse (9 tiles across, 8
+    down) about the arrival, then a dither in 2 by 2 pixel blocks out to nothing, so the
+    patch ends in a soft edge, not a square. The existing path column keeps its edges.
+    A mask over a region was chosen over a per map gate on the whole map because the rest
+    of the delta (marsh, sea, lagoon, dock) has no art yet and must keep its placeholders.
+  - **12.22 (rule: the south row of other outdoor maps clears the toolbar).** In
+    `layoutView` (`FarmScene.ts`), on desktop and an outdoor world map with no drawn
+    margin, `barRoom` (`src/core/view.ts`) pads the camera bounds at the foot by the
+    toolbar's height in world px (the farm's formula, `barInsetH(slot)` times the UI
+    scale over the zoom). Touch is 0 as before, interiors are not outdoor worlds, the
+    farm keeps `marginPad`. Bounds after: delta 1600 by 1156 (was 1120) at zoom 2.
+  - Tests: `tests/southexit.test.ts` (mask solid, empty, fading, stable, box) and
+    `tests/view.test.ts` (3 new for `barRoom`). Review:
+    `art-source/build/review/look-southexit-sheet.png` (git-ignored), before and after,
+    from `LOOK_SOUTHEXIT=1 LOOK_TAG=look-sx-after LOOK_BEFORE=look-sx-before node
+    scripts/playtest/look-grass.mjs`.
+  - Weak spots: the patch reads lighter than the placeholder around it (its meadow
+    tones), so the fade shows as a pale cloud in the spring grass until more of the
+    delta is drawn; trees on the top rows are still the placeholder ones; the black
+    under the lifted row also shows beside the bar, where the bar is narrower than the
+    window (the farm fills it with woods); the patch's scratch canvas reads pixels back
+    (a browser warning about `willReadFrequently` in the console).
+- **Step 12.11, the summer variant (2026-12-03).** Rulings: item 11 (the spring farm
+  sheets recoloured as the summer palette variant, no new drawings) and the owner's
+  2026-12-03 ruling (deep green, dry and warm, high summer on an English pasture: fuller,
+  darker trees and hedges, grass warmer and slightly yellowed, straw in the meadows and on
+  dry paths; not brighter). Thatch, stone, cob, water, wood, earth, soil and crops stay as
+  `home`.
+  - Palette: `home-summer` in `art-source/palette/make_palette.py` (`home` with six land
+    ramps overridden), written as `elderglen-home-summer.gpl`. Before (`home`) to after:
+    - meadow (the grass ground and its zones): 19382e 265435 377335 608f40 82a851 a7c269
+      cad982 e8eba0 to 19382c 255432 3f7332 6f8f3f 9ca84d c2b969 d9c682 ebd5a0 (same
+      values; hue 96 to 84 at the base, the sunlit and light steps to straw, hue 68 to 43).
+    - leaf (trees, hedges, lilies): 0e2420 15382b 215231 306e2e 588c3e 86ad53 b7cc72 to
+      0c1f1b 113025 1a472b 266128 447d33 6e9c46 9bb861 (values 2 to 8 lower, a touch
+      fuller); emerald 8ebd66 c1db8c to 75a858 a4c77b.
+    - needle (pine, yew): 0f1b1f 1a2e30 294745 3c6157 527d69 6b997a 84b287 to 0d181c
+      17292b 24403e 365950 49735f 5f8c6e 77a67a.
+    - track (the path): ad8d65 b5956b bd9f71 to b2986b baa172 c2ab7a; grain (its pebbles)
+      bfa57a c7ae83 ccb087 to c4af82 ccb88b d1bb90, still over the path.
+  - Export: `scripts/art/export_glimpse.py` writes every sheet once per season (`SEASONS`:
+    spring on `home`, summer on `home-summer`), the summer sheets the same layout with
+    `summer` in place of `spring` in each sheet name and key (`write` renames). Earth,
+    tilled, wet, shade mask and ambient sheets come out pixel identical to spring.
+  - Game: `src/core/artseason.ts` (`hasGlimpseArt`, `glimpseKey`, `glimpseKeys`,
+    `glimpseSheets`) replaces every `season !== "spring"` gate (`art-terrain.ts`,
+    `art-cliff.ts`, `art-boundaries.ts`, `art-structures.ts`, `art-cropstages.ts`,
+    `farm-draw.ts`) and maps the spring key constants (ground, water, lilies, zones,
+    decor, meadow, woodland floor, water butt, woodpile) to the season's. Keys already
+    built from the season (trees, crops, clutter, cottage, cliff, boundaries) need
+    nothing. The soil layer takes the season's sheet prefixes and the soil wear reads
+    its colours from them. The sheets load by the existing glob, so no loader change.
+  - Tests: `tests/artseason.test.ts` (5). Review: `art-source/build/review/
+    look-summer-sheet.png` (git-ignored), spring and summer side by side, from
+    `LOOK_SUMMER=1 LOOK_TAG=look-summer node scripts/playtest/look-grass.mjs` (it moves
+    the clock 28 days on by debug state and restarts the farm scene).
+  - Weak spots: the sunlit grass patches (meadow 4) now read as straw blotches over the
+    whole lawn, not only in the meadows, since the zones and the meadow tone share the
+    ramp; the woodland floor's multiply (`FLOOR_SHADE`) and the cliff are unchanged, so
+    the wood floor reads a little greener than the summer lawn; the ambient keys stay on
+    spring (the sheets are identical); the placeholder maps around the farm stay spring
+    coloured; fall and winter still fall back to the placeholders.
+
+- **Step 12.7, arch shape pass (2026-12-03):** the arch source art got its shape pass
+  (wider opening, clearer joints, broken join, trailing ivy, readable spiral, dressed fallen
+  block); not placed on the farm and not exported, per the owner. See the "Arch shape pass"
+  entry in note 117.

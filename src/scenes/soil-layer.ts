@@ -63,6 +63,8 @@ export class SoilLayer {
     private readonly height: number,
     private readonly ts: number,
     private readonly pieces: Record<keyof typeof SOIL_SHEETS, Set<string>>,
+    /** The season's sheet prefixes (`SOIL_SHEETS` mapped by `glimpseSheets`, step 12.11). */
+    readonly sheets: Record<keyof typeof SOIL_SHEETS, string>,
     private readonly grass: GrassOver,
   ) {
     this.beds = new SoilBeds(width, height);
@@ -115,8 +117,8 @@ export class SoilLayer {
       const d = dry.get(k);
       if (!d) continue; // no soil at this spot: the painted ground shows
       const w = damp.get(k);
-      this.draw(ctx, d, SOIL_SHEETS.tilled, left, top);
-      if (w) this.draw(ctx, w, SOIL_SHEETS.wet, left, top);
+      this.draw(ctx, d, this.sheets.tilled, left, top);
+      if (w) this.draw(ctx, w, this.sheets.wet, left, top);
       const g = grass.get(k);
       if (!g) continue;
       // The lip: the soil one step down, kept only under the grass shade pieces.
@@ -125,8 +127,8 @@ export class SoilLayer {
       sc.globalCompositeOperation = "source-over";
       sc.clearRect(0, 0, ts, ts);
       mk.clearRect(0, 0, ts, ts);
-      this.draw(sc, d, SOIL_SHEETS.tilledLip, 0, 0, pieces.tilledLip);
-      if (w) this.draw(sc, w, SOIL_SHEETS.wetLip, 0, 0, pieces.wetLip);
+      this.draw(sc, d, this.sheets.tilledLip, 0, 0, pieces.tilledLip);
+      if (w) this.draw(sc, w, this.sheets.wetLip, 0, 0, pieces.wetLip);
       this.draw(mk, g, this.grass.shadePrefix, 0, 0, this.grass.shade);
       sc.globalCompositeOperation = "destination-in";
       sc.drawImage(mk.canvas, 0, 0);

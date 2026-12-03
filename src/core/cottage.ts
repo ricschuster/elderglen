@@ -30,6 +30,24 @@ export const COTTAGE_ART: CottageArt = {
   solid: { x: 2, y: 22, w: 114, h: 48 },
 };
 
+/**
+ * What stands on or by the cottage picture (note 119 step 12.15), in its pixels: the
+ * chimney pot's top middle (where the smoke starts, one row above the pot's top), the top
+ * left of each window's lit panes (8 by 4), and the water butt and the woodpile, each by
+ * its left edge, its size, and `feetY`, the picture row just under its feet. Both stand
+ * against the walls on tiles the cottage's solid part already blocks (a test checks), so
+ * no tile changes: they are look only.
+ */
+export const COTTAGE_DETAILS = {
+  smoke: { x: 82, y: 1 },
+  windows: [
+    { x: 23, y: 50 },
+    { x: 93, y: 50 },
+  ],
+  butt: { x: 3, feetY: 68, w: 15, h: 19 },
+  woodpile: { x: 104, feetY: 68, w: 18, h: 12 },
+} as const;
+
 export interface CottageArt {
   width: number;
   height: number;

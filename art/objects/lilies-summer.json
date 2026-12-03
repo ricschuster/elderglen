@@ -1,0 +1,17 @@
+{
+  "cell": [14, 11],
+  "names": [
+    "lily-summer-a",
+    "lily-summer-b",
+    "lily-summer-c",
+    "lily-summer-d",
+    "lily-summer-e"
+  ],
+  "anchors": {
+    "lily-summer-a": [7, 5],
+    "lily-summer-b": [6, 6],
+    "lily-summer-c": [7, 7],
+    "lily-summer-d": [7, 5],
+    "lily-summer-e": [6, 6]
+  }
+}

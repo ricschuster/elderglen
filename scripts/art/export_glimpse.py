@@ -4,7 +4,11 @@
 Reads the indexed source PNGs in art-source/ and writes RGBA sheets with their note 115
 name files into art/, rendered on the `home` palette variant
 (art-source/palette/elderglen-home.gpl), the same way `px render --palette home` does
-(px.read_indexed, px.variant_palette, px.to_rgba). Rerunnable and deterministic: the same
+(px.read_indexed, px.variant_palette, px.to_rgba). Each sheet is written once per season in
+SEASONS: spring on `home`, summer on `home-summer` (note 119 step 12.11: the spring
+pictures recoloured, ADR 0019 seasons as variants). The tables below name the spring keys;
+the summer sheets have the same layout, `summer` in place of `spring` in every sheet name
+and key (art/trees/trees-summer.png, tree-oak-grown-summer, and so on). Rerunnable and deterministic: the same
 sources always give byte identical files. `npm run art:export` runs it and then Prettier
 over the name files.
 
@@ -31,10 +35,12 @@ Sheets (keys carry the season, so no key is in two sheets):
   art/objects/objects-spring      rock-stone-spring-<a..d>, rock-boulder-spring-<a, b>
                                   and weed-spring-<a..d> (step 10.6), stump-felled-spring,
                                   stump-large-spring and log-hollow-spring (step 10.7),
-                                  twig-spring-<a..d>, mailbox-spring and
+                                  twig-spring-<a..d>, twig-spring-branch-<a..c>, rock-stone-spring-pebbles-<a..c>, mailbox-spring and
                                   mailbox-spring-flag (step 11.8a; the boulders redrawn),
                                   stump-felled-<birch|pine|yew>-spring (step 12.9; the
-                                  oak's stump is stump-felled-spring),
+                                  oak's stump is stump-felled-spring), water-butt-spring
+                                  and woodpile-spring (step 12.15; the mailbox is now 19
+                                  wide, step 12.20),
                                   32 by 28 cells, each picture bottom centre, anchored
                                   there
   art/objects/cliff-spring        cliff-spring-<a..d>, -foot, -end-l, -end-r (16 by 52) and
@@ -63,6 +69,14 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   pads, a large, a medium and a small pad, a large pad
                                   with a flower and a medium one with a bud, anchored at
                                   the leaf's middle; a sheet of its own
+  art/objects/ambient-spring      bird-spring-<sit|peck|up|down> and butterfly-spring-<blue|
+                                  red|cream>-<open|closed> (note 119 step 12.18): the
+                                  songbird and the butterflies, 11 by 10 cells (odd widths,
+                                  so a mirrored picture stays on its pixels), each bottom
+                                  centre, anchored there (the bird's feet, the butterfly's
+                                  tail), smoke-spring-<a..c> (the chimney's puffs) and
+                                  cottage-lit-spring (a window's lit panes, anchored at its
+                                  top left pixel; step 12.15); a sheet of its own
   art/ground/ground-<g>-spring    ground-<g>-spring-<piece>, 16 by 16 cells, in the
                                   source sheet's order (dual grid pieces 1 to 15 first)
 
@@ -107,7 +121,14 @@ OUT = os.path.join(ROOT, "art")
 sys.path.insert(0, os.path.join(SRC, "tools"))
 import px  # noqa: E402  (art-source/tools/px.py: palette, reading, recolour tables)
 
-VARIANT = "home"
+# Season, palette variant: every sheet is written once per season (step 12.11).
+SEASONS = [("spring", "home"), ("summer", "home-summer")]
+SEASON = "spring"  # the season being written; write() renames the spring keys to it
+
+
+def seasoned(key):
+    """A spring sheet name or key renamed to the season being written."""
+    return key if SEASON == "spring" else key.replace("spring", SEASON, 1)
 with open(os.path.join(SRC, "terrain", "meadow-stamps.json")) as _f:
     MEADOW = json.load(_f)
 COLUMNS = 16  # note 115: 16 cells to a row
@@ -140,6 +161,10 @@ CLUTTER = [
     ("rock-stone-spring-b", "objects/stone-b.png"),
     ("rock-stone-spring-c", "objects/stone-c.png"),
     ("rock-stone-spring-d", "objects/stone-d.png"),
+    # Step 12.13: pebble clusters (more looks of a small stone), debris-seed.py.
+    ("rock-stone-spring-pebbles-a", "objects/pebbles-a.png"),
+    ("rock-stone-spring-pebbles-b", "objects/pebbles-b.png"),
+    ("rock-stone-spring-pebbles-c", "objects/pebbles-c.png"),
     # The boulders redrawn bigger at step 11.8a (fixes-seed.py); rock.png and boulder.png
     # were the step 10.6 pair.
     ("rock-boulder-spring-a", "objects/boulder-big-a.png"),
@@ -159,8 +184,15 @@ CLUTTER = [
     ("twig-spring-b", "objects/twig-b.png"),
     ("twig-spring-c", "objects/twig-c.png"),
     ("twig-spring-d", "objects/twig-d.png"),
+    # Step 12.13: fallen branches (more looks of a twig), debris-seed.py.
+    ("twig-spring-branch-a", "objects/branch-a.png"),
+    ("twig-spring-branch-b", "objects/branch-b.png"),
+    ("twig-spring-branch-c", "objects/branch-c.png"),
     ("mailbox-spring", "objects/mailbox.png"),
     ("mailbox-spring-flag", "objects/mailbox-flag.png"),
+    # Step 12.15: the water butt and the woodpile by the cottage (cottage-details-seed.py).
+    ("water-butt-spring", "objects/water-butt.png"),
+    ("woodpile-spring", "objects/woodpile.png"),
     # Step 12.9: the stump a felled birch, pine or yew leaves (young-trees-seed.py).
     ("stump-felled-birch-spring", "objects/stump-felled-birch.png"),
     ("stump-felled-pine-spring", "objects/stump-felled-pine.png"),
@@ -199,6 +231,17 @@ CROPS = [(k, p.replace("crop-3.png", "crop-3-ripe.png")) for k, p in CROPS]
 CROPS.append(("bin-spring", "objects/bin.png"))
 # The lily pads (step 11.5), placed in clusters on open water by src/core/lilypads.ts.
 LILIES = [(f"lily-spring-{n}", f"objects/lily-{n}.png") for n in "abcde"]
+# The songbird and the butterflies (step 12.18), drawn on the shared palette.
+AMBIENT = [
+    (f"bird-spring-{f}", f"objects/bird-{f}.png") for f in ("sit", "peck", "up", "down")
+] + [
+    (f"butterfly-spring-{c}-{w}", f"objects/butterfly-{c}-{w}.png")
+    for c in ("blue", "red", "cream")
+    for w in ("open", "closed")
+] + [
+    # The chimney smoke puffs and one window's lit panes (step 12.15, cottage-details-seed.py).
+    (f"smoke-spring-{n}", f"objects/smoke-{n}.png") for n in "abc"
+] + [("cottage-lit-spring", "objects/cottage-lit.png")]
 # Ripe pictures whose root ramp pixels take the crop's colour: (kind, first tinted row).
 # The root set's stems are on the root ramp too; only its root, from row 17, is tinted.
 TINTS = [("leaf", 0), ("root", 17), ("corn", 0), ("grain", 0)]
@@ -244,6 +287,10 @@ def pack(cells, cell):
 
 
 def write(family, name, rgba, cell, names, anchors=None, sizes=None):
+    name = seasoned(name)
+    names = [seasoned(n) for n in names]
+    anchors = anchors and {seasoned(k): v for k, v in anchors.items()}
+    sizes = sizes and {seasoned(k): v for k, v in sizes.items()}
     d = os.path.join(OUT, family)
     os.makedirs(d, exist_ok=True)
     png = os.path.join(d, name + ".png")
@@ -430,7 +477,12 @@ def meadow(rules, pal):
 
 
 def main():
-    pal = px.variant_palette(VARIANT)
+    global SEASON
+    for SEASON, variant in SEASONS:
+        export(px.variant_palette(variant))
+
+
+def export(pal):
     rules = px.load_rules()
     objects("trees", "trees-spring", TREES, pal)
     tree_parts(pal)
@@ -463,6 +515,12 @@ def main():
         # The leaf's middle: the picture less its one row of water shade.
         lilies.append((key, src, (w // 2, (h - 1) // 2)))
     objects("objects", "lilies-spring", lilies, pal)
+    ambient = []
+    for key, src in AMBIENT:
+        h, w = px.read_indexed(os.path.join(SRC, src)).shape
+        # The lit panes anchor at their top left pixel, the rest at the bottom centre.
+        ambient.append((key, src, (0, 0) if key == "cottage-lit-spring" else (w // 2, h - 1)))
+    objects("objects", "ambient-spring", ambient, pal)
     for g, src, rec in GROUNDS:
         ground(g, src, rec, rules, pal)
     shade(*SHADE)

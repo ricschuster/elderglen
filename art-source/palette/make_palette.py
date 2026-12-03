@@ -240,6 +240,24 @@ VARIANTS = {
                    [12, 19, 28, 38, 49, 60, 70]),
     },
 }
+# HOME-SUMMER (note 119 step 12.11, owner 2026-12-03): the home valley in high summer on an
+# English pasture, the same pictures recoloured (ADR 0019, seasons as variants). Deep green,
+# dry and warm, not brighter: leaf, emerald and needle a few values darker and a touch
+# fuller; the grass ground warmer and slightly yellowed, its light steps (the meadows' tone
+# and the sunlit grass) turning to straw; the dry path and its pebbles toward straw. Every
+# other ramp (thatch, stone, cob, water, wood, earth, soil, crops) is home's.
+VARIANTS["home-summer"] = dict(
+    VARIANTS["home"],
+    meadow=([156, 136, 108, 84, 68, 54, 47, 43], [56, 56, 56, 56, 54, 46, 40, 32],
+            [22, 33, 45, 56, 66, 76, 85, 92]),
+    leaf=([170, 158, 142, 122, 106, 92, 80], [62, 64, 63, 61, 59, 55, 47],
+          [12, 19, 28, 38, 49, 61, 72]),
+    emerald=([98, 88], [48, 38], [66, 78]),
+    needle=([196, 186, 176, 164, 152, 140, 124], [52, 48, 44, 40, 36, 32, 28],
+            [11, 17, 25, 35, 45, 55, 65]),
+    track=([38, 39, 41], [40, 39, 37], [70, 73, 76]),
+    grain=([41, 42, 40], [34, 32, 31], [77, 80, 82]),
+)
 
 
 def variant_entries(name):

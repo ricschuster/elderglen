@@ -395,6 +395,10 @@ export interface BirdView {
   left: boolean;
   visible: boolean;
   mode: BirdMode;
+  /** The kind of perch it sits on, or flies to (a bird that is away keeps its last). */
+  kind: PerchKind;
+  /** The perch's object's sort line (world y), when it sits on an object. */
+  sortY?: number;
 }
 
 interface Bird {
@@ -417,9 +421,106 @@ export function birdsOut(minutes: number): boolean {
   return minutes >= BIRD.hours[0] && minutes < BIRD.hours[1];
 }
 
+/** What a bird perches on (note 119 step 12.18). */
+export type PerchKind = "grass" | "tree" | "fence" | "hedge" | "roof";
+
+/** A perch: the bird's feet in map pixels, and what it is on. */
+export interface PerchLike {
+  x: number;
+  y: number;
+  kind?: PerchKind;
+  /** For a perch on an object: the world y the object sorts by (the bird draws just over it). */
+  sortY?: number;
+}
+
+export type Perch = PerchLike & { kind: PerchKind };
+
 /**
- * Seeded perch spots: `count` cells where `ok` holds (grass with nothing on it), at least
- * 4 tiles apart, each a map pixel at the cell's foot middle.
+ * A picture standing on the map that a bird can perch on the top edge of: a tree crown, a
+ * fence post, a hedgerow, the cottage roof. `tops` is, for each picture column, the first
+ * opaque row (-1 for an empty column), read from the picture.
+ */
+export interface PerchPicture {
+  kind: Exclude<PerchKind, "grass">;
+  /** World x of the picture's bottom middle and world y of its bottom edge. */
+  footX: number;
+  footY: number;
+  width: number;
+  height: number;
+  flip?: boolean;
+  tops: readonly number[];
+  /** The world y the picture sorts by (a bird on it draws just over that). */
+  sortY: number;
+}
+
+/** Placeholder numbers for the perches on objects. */
+export const PERCH = {
+  /** Columns whose top is within this many rows of the picture's highest point. */
+  slack: { tree: 2, fence: 2, hedge: 2, roof: 4 } as Readonly<
+    Record<Exclude<PerchKind, "grass">, number>
+  >,
+  /** The most perches of each kind on a map, and their least spacing (px). */
+  cap: { tree: 4, fence: 2, hedge: 2, roof: 2 } as Readonly<
+    Record<Exclude<PerchKind, "grass">, number>
+  >,
+  spacing: { tree: 48, fence: 48, hedge: 48, roof: 24 } as Readonly<
+    Record<Exclude<PerchKind, "grass">, number>
+  >,
+  /** The feet sink this many rows into the edge so the legs are hidden, not floating. */
+  sink: 1,
+  /** A perch must be this far inside the map's top edge (px). */
+  top: 6,
+} as const;
+
+/**
+ * The perch points of one picture: every column near its highest point, as the point
+ * on its top edge where the feet stand (whole pixels, the flip honoured). Pure.
+ */
+export function pictureTopPerches(p: PerchPicture): Perch[] {
+  const hi = Math.min(...p.tops.filter((t) => t >= 0));
+  if (!Number.isFinite(hi)) return [];
+  const left = p.footX - Math.floor(p.width / 2);
+  const out: Perch[] = [];
+  p.tops.forEach((t, c) => {
+    if (t < 0 || t > hi + PERCH.slack[p.kind]) return;
+    const col = p.flip ? p.width - 1 - c : c;
+    out.push({
+      x: left + col,
+      y: p.footY - p.height + t + PERCH.sink,
+      kind: p.kind,
+      sortY: p.sortY,
+    });
+  });
+  return out;
+}
+
+/** The perch points the pictures on a map offer, by kind (see `pictureTopPerches`). */
+export type PerchExtras = Partial<Record<Exclude<PerchKind, "grass">, Perch[]>>;
+
+/** The perch points of many pictures, one list a kind. */
+export function perchExtras(pics: readonly PerchPicture[]): PerchExtras {
+  const out: PerchExtras = {};
+  for (const p of pics) (out[p.kind] ??= []).push(...pictureTopPerches(p));
+  return out;
+}
+
+/** The order the kinds come in, so the first birds sit on a mix of perches. */
+const PERCH_ORDER: readonly PerchKind[] = [
+  "grass",
+  "tree",
+  "roof",
+  "fence",
+  "grass",
+  "hedge",
+  "tree",
+];
+
+/**
+ * Seeded perch spots: `count` open grass cells where `ok` holds (grass with nothing on
+ * it), at least 4 tiles apart, each a map pixel at the cell's foot middle; and, from the
+ * pictures standing on the map (`extras`, see `perchExtras`), a few on tree crowns, fence
+ * posts, hedgerows and the cottage roof (note 119 step 12.18), seeded, each kind spaced
+ * and capped (`PERCH`). The list mixes the kinds, so the first birds sit on different ones.
  */
 export function perchSpots(
   width: number,
@@ -428,20 +529,70 @@ export function perchSpots(
   ok: IsCell,
   seed: number,
   count = 10,
-): { x: number; y: number }[] {
+  extras: PerchExtras = {},
+): Perch[] {
   const cells: { x: number; y: number; k: number }[] = [];
   for (let y = 1; y < height - 1; y++)
     for (let x = 1; x < width - 1; x++)
       if (ok(x, y)) cells.push({ x, y, k: hash01(seed, x, y, 51) });
   cells.sort((a, b) => a.k - b.k);
-  const out: { x: number; y: number }[] = [];
+  const grass: { x: number; y: number }[] = [];
   for (const c of cells) {
-    if (out.length >= count) break;
-    if (out.some((o) => Math.max(Math.abs(o.x - c.x), Math.abs(o.y - c.y)) < 4))
+    if (grass.length >= count) break;
+    if (
+      grass.some((o) => Math.max(Math.abs(o.x - c.x), Math.abs(o.y - c.y)) < 4)
+    )
       continue;
-    out.push({ x: c.x, y: c.y });
+    grass.push({ x: c.x, y: c.y });
   }
-  return out.map((c) => ({ x: (c.x + 0.5) * ts, y: (c.y + 1) * ts - 3 }));
+  const lists: Record<PerchKind, Perch[]> = {
+    grass: grass.map((c) => ({
+      x: (c.x + 0.5) * ts,
+      y: (c.y + 1) * ts - 3,
+      kind: "grass" as const,
+    })),
+    tree: [],
+    fence: [],
+    hedge: [],
+    roof: [],
+  };
+  for (const kind of ["tree", "fence", "hedge", "roof"] as const) {
+    const found = (extras[kind] ?? [])
+      .filter(
+        (p) =>
+          p.y >= PERCH.top && p.y < height * ts && p.x >= 0 && p.x < width * ts,
+      )
+      .map((p) => ({ p, k: hash01(seed, p.x, p.y, 52) }))
+      .sort((a, b) => a.k - b.k);
+    for (const { p } of found) {
+      if (lists[kind].length >= PERCH.cap[kind]) break;
+      if (
+        lists[kind].some(
+          (o) => Math.hypot(o.x - p.x, o.y - p.y) < PERCH.spacing[kind],
+        )
+      )
+        continue;
+      lists[kind].push(p);
+    }
+  }
+  const out: Perch[] = [];
+  const next: Record<PerchKind, number> = {
+    grass: 0,
+    tree: 0,
+    fence: 0,
+    hedge: 0,
+    roof: 0,
+  };
+  for (let more = true; more;) {
+    more = false;
+    for (const kind of PERCH_ORDER) {
+      const p = lists[kind][next[kind]++];
+      if (!p) continue;
+      out.push(p);
+      more = true;
+    }
+  }
+  return out;
 }
 
 /**
@@ -454,7 +605,7 @@ export class Birds {
   private birds: Bird[];
 
   constructor(
-    readonly perches: readonly { x: number; y: number }[],
+    readonly perches: readonly PerchLike[],
     readonly ts: number,
     readonly seed: number,
     count: number = BIRD.count,
@@ -571,7 +722,11 @@ export class Birds {
     if (b.mode === "away") return this.out(b, "up", false, false);
     // Perched: a short peck now and then, the way it faces seeded per perch.
     const slot = Math.floor(now / 700);
-    const peck = hash01(this.seed, i, slot, 64) < 0.3;
+    // Only on grass: a bird on a crown, a roof or a fence just sits (a peck there would
+    // read as a bird hammering the tree).
+    const peck =
+      (this.perches[b.perch]?.kind ?? "grass") === "grass" &&
+      hash01(this.seed, i, slot, 64) < 0.3;
     return this.out(
       b,
       peck ? "peck" : "sit",
@@ -586,6 +741,7 @@ export class Birds {
     left: boolean,
     visible: boolean,
   ): BirdView {
+    const perch = this.perches[b.perch];
     return {
       x: Math.round(b.x),
       y: Math.round(b.y),
@@ -593,6 +749,8 @@ export class Birds {
       left,
       visible,
       mode: b.mode,
+      kind: perch?.kind ?? "grass",
+      sortY: perch?.sortY,
     };
   }
 }

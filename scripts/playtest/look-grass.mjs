@@ -84,6 +84,12 @@
 // playtest-out/shots/<LOOK_TAG>-edge-<name>.png, and logs the camera's view and bounds.
 // With LOOK_BEFORE=<tag> it writes art-source/build/review/look-edges-sheet.png, that
 // tag's shots beside this run's (the before run on the code before the change).
+// Steps 12.12 and 12.22 (south exit ground, toolbar room): LOOK_SOUTHEXIT=1 shoots no spots;
+// on a frozen clock it stands the player on the delta's from_farm arrival at zoom 2 and
+// zoom 1, then at the lowest row of the delta and of the forest at zoom 2, whole window
+// shots with the toolbar, to playtest-out/shots/<LOOK_TAG>-sx-<name>.png. With
+// LOOK_BEFORE=<tag> it writes art-source/build/review/look-southexit-sheet.png, that
+// tag's shots beside this run's.
 // Step 12.5 (name tags): LOOK_TAGS=1 shoots no spots; on a frozen clock it crops zoom 2
 // views of the bin and mailbox, the cottage door, the cave, the shrine, the greenhouse,
 // the east road's exit, the south exit and the Forest exit, each with the player far (out of the crop) and near (beside
@@ -104,6 +110,31 @@
 // tree stays opaque. With LOOK_BEFORE=<tag> it writes art-source/build/review/
 // look-trees2-sheet.png, that tag's rows over this run's (the before run with src/
 // stashed).
+// Step 12.15 and 12.20 (cottage details, mailbox shadow and flag): LOOK_COTTAGE=1 shoots no
+// spots; on a frozen clock it crops at zoom 2 the chimney's smoke over 3 s and in a gust,
+// the water butt, the woodpile, the mailbox beside the bin flag down and flag up, and the
+// cottage at 19:30, 20:30 and 22:00 (windows lit), and writes
+// art-source/build/review/look-cottage-sheet.png (git-ignored).
+// Step 12.13 and 12.17 (debris variety, object shadows): LOOK_DEBRIS=1 shoots no spots; on
+// a frozen clock it crops at zoom 2 the stone field, a stretch of edge wood with twigs and
+// branches, the bin, a boulder, and each stump kind and the log with their shadows, then
+// the boulder, a felled stump and the bin's neighbour stump cleared (the shadow goes with
+// it), and writes art-source/build/review/look-debris-sheet.png (git-ignored).
+// Step 12.16 (tilled soil wear): LOOK_SOILWEAR=1 crops at zoom 2 a tile just hoed at 0, 200,
+// 600 and 2000 ms, and prints across a dry and a wet bed just after a walk and 5 s later,
+// and writes art-source/build/review/look-soilwear-sheet.png (git-ignored).
+// Steps 12.8 and 12.10 (hedge gaps, grown trees back): LOOK_HEDGES=1 shoots no spots; on a
+// frozen clock it crops at zoom 2 each hedge gap with the player standing near it and the
+// ten new edge trees, and writes art-source/build/review/look-hedgerows-sheet.png
+// (git-ignored).
+// Step 12.14 (path edging): LOOK_PATHEDGE=1 shoots no spots; on a frozen clock it crops at
+// zoom 2 the east road's west end and its bend, and the north and south exit paths, and
+// writes art-source/build/review/look-pathedge-sheet.png (git-ignored).
+// Step 12.11 (summer variant): LOOK_SUMMER=1 shoots no spots; on a frozen clock it crops
+// at zoom 2 the yard and cottage, a meadow, the west hedge gap (rows 20 to 25), the beds
+// with crops and the small pond, and the yard at zoom 1, first in spring, then with the
+// clock moved 28 days on into summer (debug state), and writes
+// art-source/build/review/look-summer-sheet.png, spring and summer side by side (git-ignored).
 //   node scripts/playtest/look-grass.mjs
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
@@ -125,10 +156,17 @@ const touch = process.env.LOOK_TOUCH === "1";
 const ambient = process.env.LOOK_AMBIENT === "1";
 const fixes = process.env.LOOK_FIXES === "1";
 const edges = process.env.LOOK_EDGES === "1";
+const southExit = process.env.LOOK_SOUTHEXIT === "1";
 const cliff = process.env.LOOK_CLIFF === "1";
 const nameTags = process.env.LOOK_TAGS === "1";
 const saplings = process.env.LOOK_SAPLINGS === "1";
 const trees2 = process.env.LOOK_TREES2 === "1";
+const cottage = process.env.LOOK_COTTAGE === "1";
+const debris = process.env.LOOK_DEBRIS === "1";
+const pathedge = process.env.LOOK_PATHEDGE === "1";
+const hedges = process.env.LOOK_HEDGES === "1";
+const soilwear = process.env.LOOK_SOILWEAR === "1";
+const summer = process.env.LOOK_SUMMER === "1";
 // LOOK_SAPLINGS: the block's rows (kinds) and columns (stages, then a stump).
 const SAPLING_KINDS = ["oak", "maple", "pine", "mahogany"];
 const SAPLING_XS = [52, 54, 56, 58, 60];
@@ -299,7 +337,18 @@ if (saplings)
 await farm((g, f) => f.scene.restart({ map: "farm" }));
 await sleepMs(1500);
 const SPOTS =
-  touch || ambient || fixes || edges || cliff || nameTags || saplings || trees2
+  touch ||
+  summer ||
+  hedges ||
+  ambient ||
+  fixes ||
+  edges ||
+  southExit ||
+  cliff ||
+  nameTags ||
+  saplings ||
+  trees2 ||
+  cottage
     ? []
     : meadows
       ? [
@@ -509,9 +558,16 @@ if (touch) await touchSheet();
 if (ambient) await ambientSheet();
 if (fixes) await fixesSheet();
 if (edges) await edgesSheet();
+if (southExit) await southExitSheet();
 if (cliff) await cliffSheet();
 if (nameTags) await tagsSheet();
 if (trees2) await trees2Sheet();
+if (cottage) await cottageSheet();
+if (debris) await debrisSheet();
+if (pathedge) await pathEdgeSheet();
+if (hedges) await hedgesSheet();
+if (soilwear) await soilWearSheet();
+if (summer) await summerSheet();
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
 if (errs.length) log(`console errors:\n  ${errs.join("\n  ")}`);
 else log("console errors: 0");
@@ -898,7 +954,11 @@ async function ambientSheet() {
         times: times(weed[1].image.x, weed[1].image.y, "grass"),
       },
       flies: f.ambient.flies.map(({ b }) => b.patch),
-      perches: src.perches,
+      perches: (f.ambient.birds?.perches ?? []).map((q) => ({
+        x: q.x,
+        y: q.y,
+        kind: q.kind,
+      })),
       glints: src.glints.length,
       pads: src.pads.length,
       entries: entries.length,
@@ -906,7 +966,7 @@ async function ambientSheet() {
   });
   if (!info) throw new Error("ambient: no ambient sources on the farm");
   log(
-    `ambient: ${info.glints} glints, ${info.pads} pads, ${info.flies.length} butterflies, ${info.perches.length} perches, ${info.entries} touch sprites`,
+    `ambient: ${info.glints} glints, ${info.pads} pads, ${info.flies.length} butterflies, ${info.perches.length} perches (${["grass", "tree", "fence", "hedge", "roof"].map((k) => `${k} ${info.perches.filter((q) => q.kind === k).length}`).join(", ")}), ${info.entries} touch sprites`,
   );
   const rows = [];
   const bgs = new Map();
@@ -1009,6 +1069,66 @@ async function ambientSheet() {
     for (const ms of FT) shots.push(await shotAt(cx, cy, 128, 96, BASE + ms));
     rows.push(["butterfly", shots, FT.map((ms) => `${ms} ms`)]);
   }
+  // 3b. Each butterfly colour, wings open and closed, over its meadow.
+  {
+    const cols = [];
+    const labels = [];
+    for (const i of [0, 1, 4]) {
+      const seen = await farm(
+        (g, f, s, a) => {
+          const fly = f.ambient.flies[a.i];
+          if (!fly) return undefined;
+          const out = {};
+          for (let t = a.t0; t < a.t0 + 800; t += 10) {
+            f.ambient.frozenAt = t;
+            f.touch.frozenAt = t;
+            f.ambient.update(0, s.day.clock.minutes, f.pos.x, f.pos.y);
+            const w = fly.image.texture.key.endsWith("open")
+              ? "open"
+              : "closed";
+            if (!out[w])
+              out[w] = {
+                t,
+                x: fly.image.x,
+                y: fly.image.y,
+                key: fly.image.texture.key,
+              };
+          }
+          return out;
+        },
+        { i, t0: BASE + 3000 },
+      );
+      if (!seen) continue;
+      for (const w of ["open", "closed"]) {
+        if (!seen[w]) continue;
+        await placePlayer(seen[w].x, seen[w].y + 140);
+        cols.push(await shotAt(seen[w].x, seen[w].y, 48, 36, seen[w].t));
+        labels.push(seen[w].key.replace("butterfly-spring-", ""));
+      }
+    }
+    log(`ambient: butterfly colours shown ${labels.join(", ")}`);
+    rows.push(["butterflies", cols, labels, 3]);
+  }
+  // 3c. The first four birds on their perches (grass, tree, roof, fence), player far.
+  {
+    const cols = [];
+    const labels = [];
+    const n = Math.min(4, info.perches.length);
+    for (let i = 0; i < n; i++) {
+      const q = info.perches[i];
+      await placePlayer(q.x, q.y + 160);
+      const t = BASE + 20000;
+      await farm((g, f, s, a) => {
+        f.ambient.frozenAt = a;
+        f.touch.frozenAt = a;
+        f.ambient.update(0, s.day.clock.minutes, f.pos.x, f.pos.y);
+      }, t);
+      cols.push(await shotAt(q.x, q.y - 14, 64, 48, t));
+      labels.push(q.kind);
+    }
+    log(`ambient: perched birds on ${labels.join(", ")}`);
+    rows.push(["perched", cols, labels, 3]);
+  }
   // 4. A bird: perched, the player walks up, it flies off, later lands again.
   // The bird whose perch is nearest the map's middle, so the crops stay on the map.
   const birdCount = Math.min(4, info.perches.length);
@@ -1037,6 +1157,22 @@ async function ambientSheet() {
     await stepTo(B + ms);
     shots.push(await shotAt(bird.x, bird.y - 30, 128, 80, B + ms));
     labels.push(`player near, +${ms} ms`);
+  }
+  // The flight frames: crops that follow the bird, one flap frame each.
+  {
+    const cols = [];
+    const labels = [];
+    for (const ms of [100, 190, 280, 370, 460]) {
+      await stepTo(B + ms);
+      const at = await farm((g, f, s, a) => {
+        const im = f.ambient.birdImages[a];
+        return { x: im.x, y: im.y, key: im.texture.key };
+      }, bi);
+      cols.push(await shotAt(at.x, at.y - 4, 48, 36, B + ms));
+      labels.push(at.key.replace("bird-spring-", "fly "));
+    }
+    rows.push(["flight", cols, labels, 3]);
+    await stepTo(B + 900);
   }
   await stepTo(B + 3200);
   shots.push(await shotAt(bird.x, bird.y - 30, 128, 80, B + 3200));
@@ -1197,6 +1333,529 @@ async function fixesSheet() {
 }
 
 /**
+ * LOOK_DEBRIS (note 119 step 12.13 and 12.17): zoom 2 crops of the debris pictures and the
+ * object shadows, found by the textures the farm drew. Clears one boulder and one stump
+ * through the rules and redraws, to show the shadow goes with the thing.
+ */
+async function debrisSheet() {
+  await farm((g, f, s) => {
+    s.day.clock.minutes = 600;
+    f.pos.x = 30 * 16;
+    f.pos.y = 34 * 16;
+    // Fell three mature trees of different kinds, so each kind's stump draws.
+    const seen = new Set();
+    for (const t of s.trees.each())
+      if (
+        t.stage === 5 &&
+        !t.large &&
+        !t.stump &&
+        !seen.has(t.kind) &&
+        seen.size < 3
+      ) {
+        seen.add(t.kind);
+        t.stump = true;
+      }
+    f.render();
+  });
+  await sleepMs(400);
+  const spots = await farm((g, f) => {
+    const imgs = [...new Set([...f.sprites, ...f.children.list])].filter(
+      (i) => i.active && i.texture && i.x !== undefined,
+    );
+    const keyOf = (i) => i.texture.key;
+    const pick = (re, n = 1, skip = 0) =>
+      imgs
+        .filter((i) => re.test(keyOf(i)))
+        .sort((a, b) => a.y - b.y || a.x - b.x)
+        .slice(skip, skip + n)
+        .map((i) => ({ x: i.x, y: i.y, key: keyOf(i) }));
+    const near = (a, list, r) =>
+      list.filter((b) => Math.hypot(a.x - b.x, a.y - b.y) < r).length;
+    const stones = imgs.filter((i) => /^rock-stone/.test(keyOf(i)));
+    const peb = imgs.filter((i) => /pebbles/.test(keyOf(i)));
+    const twigs = imgs.filter((i) => /^twig-/.test(keyOf(i)));
+    const br = imgs.filter((i) => /branch/.test(keyOf(i)));
+    const trees = imgs.filter((i) =>
+      /tree|oak|pine|birch|ash|beech|yew/.test(keyOf(i)),
+    );
+    // The densest stone spot, and the branch with most trees around it.
+    const field = [...stones].sort(
+      (a, b) => near(b, stones, 60) - near(a, stones, 60),
+    )[0];
+    const wood = [...br].sort(
+      (a, b) => near(b, trees, 60) - near(a, trees, 60),
+    )[0];
+    const count = (list) => list.length;
+    return {
+      field: field && { x: field.x, y: field.y },
+      wood: wood && { x: wood.x, y: wood.y },
+      counts: {
+        stones: count(stones),
+        pebbles: count(peb),
+        twigs: count(twigs),
+        branches: count(br),
+      },
+      bin: pick(/^bin-/),
+      boulder: [...pick(/^rock-boulder.*-a$/), ...pick(/^rock-boulder.*-b$/)],
+      felled: pick(/^stump-felled/, 3),
+      large: pick(/^stump-large/),
+      log: pick(/^log-hollow/),
+      shadows: imgs.filter((i) => /^shadow-/.test(keyOf(i))).length,
+    };
+  });
+  log(`debris: ${JSON.stringify(spots)}`);
+  const shotAt = async (cx, cy, w, h) => {
+    const zoom = await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        c.stopFollow();
+        c.removeBounds();
+        c.centerOn(a.cx, a.cy);
+        if (f.touch) f.touch.frozenAt = 0;
+        return c.zoom;
+      },
+      { cx, cy },
+    );
+    await sleepMs(220);
+    const clip = {
+      x: Math.round(640 - (w * zoom) / 2),
+      y: Math.round(400 - (h * zoom) / 2),
+      width: w * zoom,
+      height: h * zoom,
+    };
+    return (await p.screenshot({ clip })).toString("base64");
+  };
+  const one = (list) => list && list[0];
+  const rows = [];
+  if (spots.field)
+    rows.push([
+      "stone field",
+      [await shotAt(spots.field.x, spots.field.y - 6, 150, 100)],
+      ["field"],
+      1,
+    ]);
+  if (spots.wood)
+    rows.push([
+      "edge wood",
+      [await shotAt(spots.wood.x, spots.wood.y - 6, 150, 100)],
+      ["twigs and branches"],
+      1,
+    ]);
+  const things = [
+    ["bin", one(spots.bin)],
+    ["boulder a", spots.boulder[0]],
+    ["boulder b", spots.boulder[1]],
+    ...spots.felled.map((v, k) => [`felled stump ${k + 1}`, v]),
+    ["large stump", one(spots.large)],
+    ["hollow log", one(spots.log)],
+  ].filter(([, v]) => v);
+  const before = [];
+  for (const [, v] of things) before.push(await shotAt(v.x, v.y - 8, 56, 48));
+  rows.push(["with shadows", before, things.map(([l]) => l), 2]);
+  // Clear the first boulder and the felled stump through the rules, and redraw.
+  const gone = await farm(
+    (g, f, s, a) => {
+      const done = [];
+      for (const t of a) {
+        const x = Math.floor(t.x / 16);
+        const y = Math.floor((t.y - 1) / 16);
+        if (t.kind === "rock") done.push(f.rocks().remove(x, y));
+        else done.push(!!s.trees.at(x, y) && (s.trees.remove(x, y), true));
+      }
+      f.render();
+      return done;
+    },
+    [
+      spots.boulder[0] && { ...spots.boulder[0], kind: "rock" },
+      spots.felled[0] && { ...spots.felled[0], kind: "tree" },
+    ].filter(Boolean),
+  );
+  log(`debris: cleared ${JSON.stringify(gone)}`);
+  const after = [];
+  for (const [label, v] of things)
+    if (label === "boulder a" || label === "felled stump 1")
+      after.push(await shotAt(v.x, v.y - 8, 56, 48));
+  rows.push(["after clearing", after, ["boulder a", "felled stump 1"], 2]);
+  await farm((g, f) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+  });
+  await writeSheet(
+    rows,
+    [],
+    "art-source/build/review/look-debris-sheet.png",
+    1,
+  );
+  log("debris: art-source/build/review/look-debris-sheet.png");
+}
+
+/**
+ * LOOK_COTTAGE (note 119 step 12.15 and 12.20): zoom 2 crops of the cottage's details on
+ * a frozen clock, the player out of the way: the chimney's smoke every 600 ms over 3 s and
+ * while a gust passes it, the water butt and the woodpile by day, the mailbox by the bin
+ * with its flag down and up, and the cottage at 19:30, 20:30 and 22:00. Checks the
+ * windows are dark by day and lit at night by reading the cottage's lit pane sprites.
+ */
+async function cottageSheet() {
+  await farm((g, f, s) => {
+    s.day.clock.minutes = 600;
+    f.pos.x = 30 * 16;
+    f.pos.y = 34 * 16;
+  });
+  await sleepMs(400);
+  const info = await farm((g, f) => {
+    const wind = f.ambient.wind;
+    const at = f.ambient.smokeAt;
+    if (!wind || !at) return undefined;
+    // A moment a gust blows hard at the chimney, and the way it blows.
+    let gust;
+    for (let t = 0; t < 4 * wind.cycle && !gust; t += 100)
+      if (Math.abs(wind.strength(t, at.x, at.y)) > 0.9) gust = t;
+    const mail = f.map.services.find((m) => m.kind === "mailbox");
+    return {
+      at,
+      gust,
+      dir: gust === undefined ? 0 : Math.sign(wind.strength(gust, at.x, at.y)),
+      mail: mail && { x: (mail.x + 0.5) * 16, y: mail.y * 16 + 4 },
+      lit: f.ambient.lit.length,
+    };
+  });
+  if (!info) {
+    log("cottage: no ambient sources or no cottage drawn");
+    return;
+  }
+  log(
+    `cottage: smoke at ${info.at.x},${info.at.y}, gust at ${info.gust} (${info.dir}), ${info.lit} lit windows`,
+  );
+  const shotAt = async (cx, cy, w, h, t) => {
+    const zoom = await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        c.stopFollow();
+        c.removeBounds();
+        c.centerOn(a.cx, a.cy);
+        if (f.touch) f.touch.frozenAt = a.t;
+        if (f.ambient) f.ambient.frozenAt = a.t;
+        return c.zoom;
+      },
+      { cx, cy, t },
+    );
+    await sleepMs(220);
+    const clip = {
+      x: Math.round(640 - (w * zoom) / 2),
+      y: Math.round(400 - (h * zoom) / 2),
+      width: w * zoom,
+      height: h * zoom,
+    };
+    return (await p.screenshot({ clip })).toString("base64");
+  };
+  const save = (name, shot) =>
+    writeFileSync(
+      `${OUT}/shots/${TAG}-cottage-${name}.png`,
+      Buffer.from(shot, "base64"),
+    );
+  const rows = [];
+  const sx = info.at.x;
+  const sy = info.at.y + 24;
+  const calm = [];
+  for (let k = 0; k < 6; k++) calm.push(await shotAt(sx, sy, 72, 96, k * 600));
+  rows.push(["smoke, calm", calm, calm.map((_, k) => `${k * 600} ms`)]);
+  if (info.gust !== undefined) {
+    const blow = [];
+    for (let k = 0; k < 6; k++)
+      blow.push(await shotAt(sx, sy, 72, 96, info.gust + k * 400));
+    rows.push([
+      `smoke, gust ${info.dir > 0 ? "east" : "west"}`,
+      blow,
+      blow.map((_, k) => `+${k * 400} ms`),
+    ]);
+  }
+  const L = 929;
+  const T = 122;
+  const day = [
+    await shotAt(L + 10, T + 56, 40, 40, 0),
+    await shotAt(L + 108, T + 58, 40, 40, 0),
+  ];
+  rows.push(["butt, pile", day, ["butt", "woodpile"], 3]);
+  const mailShots = [];
+  const mailClose = [];
+  for (const up of [false, true]) {
+    await farm(
+      (g, f, s, a) => {
+        const mail = s.players.get("p1").mail;
+        mail.load([]);
+        if (a.up) {
+          mail.queue("look-cottage", 0);
+          mail.deliver(1);
+        }
+        f.render();
+      },
+      { up },
+    );
+    mailShots.push(await shotAt(info.mail.x - 22, info.mail.y - 2, 112, 72, 0));
+    mailClose.push(await shotAt(info.mail.x, info.mail.y - 2, 32, 32, 0));
+  }
+  await farm((g, f, s) => {
+    s.players.get("p1").mail.load([]);
+    f.render();
+  });
+  rows.push(["mailbox, bin", mailShots, ["flag down", "flag up"]]);
+  rows.push(["mailbox close", mailClose, ["flag down", "flag up"], 3]);
+  const dusk = [];
+  for (const [label, minutes] of [
+    ["10:00", 600],
+    ["19:30", 1170],
+    ["20:30", 1230],
+    ["22:00", 1320],
+  ]) {
+    await farm(
+      (g, f, s, a) => {
+        s.day.clock.minutes = a.minutes;
+      },
+      { minutes },
+    );
+    await sleepMs(300);
+    const lit = await farm((g, f) =>
+      f.ambient.lit.map((i) => [i.visible, Math.round(i.alpha * 100) / 100]),
+    );
+    log(`cottage: ${label} lit panes ${JSON.stringify(lit)}`);
+    const shot = await shotAt(L + 59, T + 50, 130, 90, 0);
+    save(`dusk-${minutes}`, shot);
+    dusk.push(shot);
+  }
+  rows.push(["cottage dusk", dusk, ["10:00", "19:30", "20:30", "22:00"]]);
+  await farm((g, f, s) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+    s.day.clock.minutes = 600;
+  });
+  await writeSheet(
+    rows,
+    [],
+    "art-source/build/review/look-cottage-sheet.png",
+    1,
+  );
+  log("cottage: art-source/build/review/look-cottage-sheet.png");
+}
+
+/**
+ * LOOK_PATHEDGE (note 119 step 12.14): zoom 2 crops, on a frozen clock, of the farm's paths
+ * where they meet the grass: the east road's west end and its bend, and the north and
+ * south exit paths.
+ */
+/**
+ * LOOK_SUMMER (note 119 step 12.11): the same views in spring and in summer (the clock
+ * moved 28 days on, the farm scene restarted so the summer sheets paint), side by side.
+ */
+async function summerSheet() {
+  const VIEWS = [
+    ["yard and cottage", 62, 12, 2, 320, 200],
+    ["meadow, west edge", 8, 21, 2, 320, 200],
+    ["hedge gap, west rows 20 to 25", 4.5, 23, 2, 200, 176],
+    ["beds with crops", 47, 23, 2, 320, 200],
+    ["south bed", 68, 27, 2, 240, 136],
+    ["small pond", 73, 25, 2, 240, 176],
+    ["yard, zoom 1", 62, 18, 1, 560, 340],
+  ];
+  const shots = [];
+  for (const season of ["spring", "summer"]) {
+    if (season === "summer") {
+      await farm((g, f, s) => {
+        s.day.clock.day += 28;
+      });
+      await farm((g, f) => f.scene.restart({ map: "farm" }));
+      await sleepMs(1500);
+    }
+    await farm((g, f, s) => {
+      s.day.clock.minutes = 600;
+      f.pos.x = 30 * 16;
+      f.pos.y = 40 * 16;
+    });
+    const row = [];
+    for (const [, x, y, zoom, w, h] of VIEWS) {
+      await farm(
+        (g, f, s, a) => {
+          const c = f.cameras.main;
+          c.stopFollow();
+          c.removeBounds();
+          c.setZoom(a.zoom);
+          c.centerOn(a.x * 16, a.y * 16);
+          if (f.touch) f.touch.frozenAt = 0;
+          if (f.ambient) f.ambient.frozenAt = 0;
+        },
+        { x, y, zoom },
+      );
+      await sleepMs(300);
+      const clip = {
+        x: Math.round(640 - (w * zoom) / 2),
+        y: Math.round(400 - (h * zoom) / 2),
+        width: w * zoom,
+        height: h * zoom,
+      };
+      row.push((await p.screenshot({ clip })).toString("base64"));
+    }
+    shots.push(row);
+    log(`summer: ${season} shot`);
+  }
+  await farm((g, f, s) => {
+    s.day.clock.day -= 28;
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+    f.cameras.main.setZoom(2);
+  });
+  const rows = VIEWS.map(([label], i) => [label, [shots[0][i], shots[1][i]]]);
+  await writeSheet(
+    rows,
+    ["spring", "summer"],
+    "art-source/build/review/look-summer-sheet.png",
+    1,
+  );
+  log("summer: art-source/build/review/look-summer-sheet.png");
+}
+
+async function hedgesSheet() {
+  const map = JSON.parse(readFileSync("src/content/maps/farm.json", "utf8"));
+  const gaps = [
+    ["west", 20, 25],
+    ["west", 46, 50],
+    ["east", 25, 29],
+    ["east", 40, 44],
+  ];
+  const first = map.nextobjectid - 10;
+  const trees = map.layers
+    .find((l) => l.name === "markers")
+    .objects.filter((o) => o.type === "tree" && o.id >= first)
+    .map((o) => ({
+      x: o.x / 16,
+      y: o.y / 16,
+      kind: o.properties.find((q) => q.name === "kind").value,
+    }));
+  await farm((g, f, s) => {
+    s.day.clock.minutes = 600;
+  });
+  const shotAt = async (tx, ty, w, h, px, py) => {
+    const zoom = await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        f.pos.x = a.px * 16 + 8;
+        f.pos.y = a.py * 16 + 8;
+        c.stopFollow();
+        c.removeBounds();
+        c.centerOn(a.cx, a.cy);
+        if (f.touch) f.touch.frozenAt = 0;
+        if (f.ambient) f.ambient.frozenAt = 0;
+        return c.zoom;
+      },
+      { cx: tx * 16, cy: ty * 16, px, py },
+    );
+    await sleepMs(300);
+    const clip = {
+      x: Math.round(640 - (w * zoom) / 2),
+      y: Math.round(400 - (h * zoom) / 2),
+      width: w * zoom,
+      height: h * zoom,
+    };
+    return (await p.screenshot({ clip })).toString("base64");
+  };
+  const rows = [];
+  for (const [side, y0, y1] of gaps) {
+    const mid = (y0 + y1) / 2 + 0.5;
+    const cx = side === "west" ? 4.5 : 75.5;
+    const px = side === "west" ? 5 : 74;
+    rows.push([
+      `${side} gap, rows ${y0} to ${y1}`,
+      [
+        await shotAt(
+          cx,
+          mid,
+          200,
+          (y1 - y0 + 1) * 16 + 80,
+          px,
+          Math.floor(mid),
+        ),
+      ],
+    ]);
+  }
+  const crops = [];
+  for (const t of trees)
+    crops.push(
+      await shotAt(
+        t.x + 0.5,
+        t.y - 1,
+        80,
+        100,
+        t.x + (t.x < 40 ? 3 : -3),
+        t.y + 1,
+      ),
+    );
+  rows.push([
+    `new trees (${trees.map((t) => t.kind).join(", ")})`,
+    crops.slice(0, 5),
+  ]);
+  rows.push(["", crops.slice(5)]);
+  await farm((g, f) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+  });
+  await writeSheet(
+    rows,
+    [],
+    "art-source/build/review/look-hedgerows-sheet.png",
+    1,
+  );
+  log("hedges: art-source/build/review/look-hedgerows-sheet.png");
+}
+
+async function pathEdgeSheet() {
+  await farm((g, f, s) => {
+    s.day.clock.minutes = 600;
+    f.pos.x = 30 * 16;
+    f.pos.y = 34 * 16;
+  });
+  await sleepMs(400);
+  const shotAt = async (tx, ty, w, h) => {
+    const zoom = await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        c.stopFollow();
+        c.removeBounds();
+        c.centerOn(a.cx, a.cy);
+        if (f.touch) f.touch.frozenAt = 0;
+        if (f.ambient) f.ambient.frozenAt = 0;
+        return c.zoom;
+      },
+      { cx: tx * 16, cy: ty * 16 },
+    );
+    await sleepMs(220);
+    const clip = {
+      x: Math.round(640 - (w * zoom) / 2),
+      y: Math.round(400 - (h * zoom) / 2),
+      width: w * zoom,
+      height: h * zoom,
+    };
+    return (await p.screenshot({ clip })).toString("base64");
+  };
+  const rows = [
+    ["east road, west end", [await shotAt(64, 13.5, 150, 90)]],
+    ["east road, bend", [await shotAt(76, 14, 150, 110)]],
+    [
+      "exit paths",
+      [await shotAt(46.5, 3, 110, 110), await shotAt(46.5, 62.5, 110, 110)],
+    ],
+  ];
+  await farm((g, f) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+  });
+  await writeSheet(
+    rows,
+    [],
+    "art-source/build/review/look-pathedge-sheet.png",
+    1,
+  );
+  log("pathedge: art-source/build/review/look-pathedge-sheet.png");
+}
+
+/**
  * LOOK_EDGES (note 119 step 11.8b): the camera at its extreme scroll by each farm edge,
  * at zoom 2 and zoom 1, whole window shots with the toolbar. The player stands one tile
  * inside the walkable edge and the camera follows as in play (its own bounds). With
@@ -1288,6 +1947,93 @@ async function edgesSheet() {
     0.5,
   );
   log("edges: art-source/build/review/look-edges-sheet.png");
+}
+
+/**
+ * LOOK_SOUTHEXIT (note 119 steps 12.12 and 12.22): the delta's arrival at zoom 2 and 1,
+ * and the lowest scroll of the delta and the forest at zoom 2, whole window shots.
+ */
+async function southExitSheet() {
+  const spots = [
+    ["arrive-z2", "delta", 13, 3, 1280, 800, 100, "arrival, zoom 2"],
+    ["arrive-z1", "delta", 13, 3, 640, 400, 75, "arrival, zoom 1"],
+    ["delta-low", "delta", 20, 67, 1280, 800, 100, "delta south row"],
+    ["forest-low", "forest", 20, 117, 1280, 800, 100, "forest south row"],
+  ];
+  const BEFORE = process.env.LOOK_BEFORE;
+  const rows = [];
+  let at = "";
+  for (const [name, map, x, y, w, h, percent, label] of spots) {
+    await p.setViewportSize({ width: w, height: h });
+    await sleepMs(600);
+    if (at !== map) {
+      await farm(
+        (g, f, s, a) => f.scene.restart({ map: a.map, entry: a.entry }),
+        {
+          map,
+          entry: map === "delta" ? "from_farm" : undefined,
+        },
+      );
+      await sleepMs(2000);
+      at = map;
+    }
+    await farm(
+      (g, f, s, a) => {
+        g.registry.set("worldZoom", a.percent);
+        f.layoutView();
+        s.day.clock.minutes = 600;
+        f.pos.x = (a.x + 0.5) * 16;
+        f.pos.y = (a.y + 1) * 16 - 2;
+        if (f.touch) f.touch.frozenAt = 1000;
+        if (f.ambient) f.ambient.frozenAt = 1000;
+      },
+      { percent, x, y },
+    );
+    await sleepMs(900);
+    const cam = await farm((g, f) => {
+      const c = f.cameras.main;
+      const v = c.worldView;
+      const r = (n) => Math.round(n);
+      return {
+        view: [r(v.x), r(v.y), r(v.width), r(v.height)],
+        bounds: [
+          r(c._bounds.x),
+          r(c._bounds.y),
+          r(c._bounds.width),
+          r(c._bounds.height),
+        ],
+      };
+    });
+    const file = `${OUT}/shots/${TAG}-sx-${name}.png`;
+    await p.screenshot({ path: file });
+    log(`southexit: ${name} view ${cam.view} bounds ${cam.bounds}`);
+    const shot = readFileSync(file).toString("base64");
+    const prev = BEFORE && `${OUT}/shots/${BEFORE}-sx-${name}.png`;
+    const k = w > 700 ? 0.5 : 1;
+    rows.push([
+      label,
+      prev && existsSync(prev)
+        ? [readFileSync(prev).toString("base64"), shot]
+        : [shot],
+      undefined,
+      k,
+    ]);
+  }
+  await farm((g, f) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+    g.registry.set("worldZoom", 100);
+    f.scene.restart({ map: "farm" });
+  });
+  await p.setViewportSize({ width: 1280, height: 800 });
+  if (!BEFORE) return;
+  await writeSheet(
+    rows,
+    ["before", "after"],
+    "art-source/build/review/look-southexit-sheet.png",
+    0.5,
+  );
+  log("southexit: art-source/build/review/look-southexit-sheet.png");
 }
 
 /**
@@ -2305,4 +3051,128 @@ async function trees2Sheet() {
   }
   await writeSheet(sheet, [], "art-source/build/review/look-trees2-sheet.png");
   log("trees2: art-source/build/review/look-trees2-sheet.png");
+}
+
+/**
+ * LOOK_SOILWEAR (note 119 step 12.16): the clods of a fresh hoe at four ages, and the prints
+ * of a walk over the dry and the wet bed, just made and 5 s on. The ages are set on the
+ * effect owner (backdated), the rest is the scene's own draw.
+ */
+async function soilWearSheet() {
+  // A fresh patch of 9 by 4 tiles north of where the player stands: dry on the east, wet
+  // on the west, tilled here so the look does not depend on the other beds.
+  const o = await farm((g, f, s) => {
+    s.day.clock.minutes = 600;
+    f.pos.x = 70 * 16;
+    f.pos.y = 31 * 16;
+    const ox = Math.floor(f.pos.x / 16);
+    const oy = Math.floor(f.pos.y / 16) - 5;
+    for (let y = oy; y < oy + 4; y++)
+      for (let x = ox - 4; x <= ox + 4; x++) {
+        s.farm.till(x, y);
+        const pl = s.farm.plotAt(x, y);
+        if (pl && x < ox) pl.wateredToday = true;
+      }
+    return { ox, oy };
+  });
+  await sleepMs(2500);
+  // The camera follows the player, so the crop is read off its view: the world rect
+  // (tx, ty, w, h in px) at the camera's own zoom.
+  const shotAt = async (tx, ty, w, h) => {
+    await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        c.stopFollow();
+        c.removeBounds();
+        c.centerOn(a.cx, a.cy);
+      },
+      { cx: tx * 16, cy: ty * 16 },
+    );
+    await sleepMs(150);
+    const v = await farm((g, f) => {
+      const c = f.cameras.main;
+      return { x: c.worldView.x, y: c.worldView.y, zoom: c.zoom };
+    });
+    const clip = {
+      x: Math.round((tx * 16 - w / 2 - v.x) * v.zoom),
+      y: Math.round((ty * 16 - h / 2 - v.y) * v.zoom),
+      width: w * v.zoom,
+      height: h * v.zoom,
+    };
+    return (await p.screenshot({ clip })).toString("base64");
+  };
+  const walkRow = [];
+  for (const after of [0, 5000]) {
+    await farm(
+      (g, f, s, a) => {
+        const w = f.wearOf();
+        w.clear();
+        const now = f.time.now - a.after;
+        // Along a dry row (east, going out), a wet row (west, coming back) and down the middle.
+        const L = 16;
+        for (let x = (a.ox + 1) * L; x < (a.ox + 5) * L; x += 6)
+          w.walk(6, x, (a.oy + 1) * L + 10, 1, 0, true, now);
+        for (let x = a.ox * L - 2; x > (a.ox - 4) * L; x -= 6)
+          w.walk(6, x, (a.oy + 2) * L + 10, -1, 0, true, now);
+        for (let y = a.oy * L + 4; y < (a.oy + 4) * L; y += 6)
+          w.walk(6, (a.ox + 3) * L + 8, y, 0, 1, true, now);
+        w.prints.forEach((q) => (q.born = now));
+      },
+      { after, ox: o.ox, oy: o.oy },
+    );
+    await sleepMs(60);
+    walkRow.push(await shotAt(o.ox + 0.5, o.oy + 2, 160, 80));
+  }
+  // The hoed tile: the camera is centred on it (crop from its world position and the
+  // camera's view), then each age is set on the effect owner and shot 60 ms on, so the
+  // ages are backdated by that much.
+  const hoeRow = [];
+  await farm((g, f) => {
+    f.wearOf().clear();
+    if (f.touch) f.touch.frozenAt = 0;
+    if (f.ambient) f.ambient.frozenAt = 0;
+  });
+  const hx = o.ox + 1,
+    hy = o.oy + 1;
+  const SETTLE = 60;
+  await shotAt(hx + 0.5, hy + 0.5, 48, 48); // centres the camera on the tile
+  const view = await farm((g, f) => {
+    const c = f.cameras.main;
+    return { x: c.worldView.x, y: c.worldView.y, zoom: c.zoom };
+  });
+  const box = 48;
+  const hoeClip = {
+    x: Math.round(((hx + 0.5) * 16 - box / 2 - view.x) * view.zoom),
+    y: Math.round(((hy + 0.5) * 16 - box / 2 - view.y) * view.zoom),
+    width: box * view.zoom,
+    height: box * view.zoom,
+  };
+  for (const age of [0, 200, 600, 2000]) {
+    await farm(
+      (g, f, s, a) => {
+        const w = f.wearOf();
+        w.clear();
+        w.hoe(a.x, a.y, 1000);
+        w.thrown[0].at = f.time.now - a.age;
+      },
+      { age: Math.max(0, age - SETTLE), x: hx, y: hy },
+    );
+    await sleepMs(SETTLE);
+    hoeRow.push((await p.screenshot({ clip: hoeClip })).toString("base64"));
+  }
+  await farm((g, f) => {
+    f.wearOf()?.clear();
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+  });
+  await writeSheet(
+    [
+      ["hoed: 0, 200, 600, 2000 ms", hoeRow, undefined, 1],
+      ["walk: just now, 5 s on", walkRow, undefined, 1],
+    ],
+    [],
+    "art-source/build/review/look-soilwear-sheet.png",
+    1,
+  );
+  log("soilwear: art-source/build/review/look-soilwear-sheet.png");
 }

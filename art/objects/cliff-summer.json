@@ -1,0 +1,23 @@
+{
+  "cell": [32, 52],
+  "names": [
+    "cliff-summer-a",
+    "cliff-summer-b",
+    "cliff-summer-c",
+    "cliff-summer-d",
+    "cliff-summer-foot",
+    "cliff-summer-end-l",
+    "cliff-summer-end-r",
+    "cliff-summer-cave"
+  ],
+  "anchors": {
+    "cliff-summer-a": [16, 51],
+    "cliff-summer-b": [16, 51],
+    "cliff-summer-c": [16, 51],
+    "cliff-summer-d": [16, 51],
+    "cliff-summer-foot": [16, 51],
+    "cliff-summer-end-l": [16, 51],
+    "cliff-summer-end-r": [16, 51],
+    "cliff-summer-cave": [16, 51]
+  }
+}
