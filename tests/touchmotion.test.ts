@@ -1,24 +1,25 @@
 import { describe, expect, it } from "vitest";
 import {
-  pivotShift,
+  splitRow,
   TouchTracker,
   WOBBLES,
   Wobbles,
-  wobbleAngle,
+  wobbleOffset,
+  wobblePixels,
   type TouchKind,
 } from "../src/core/touchmotion";
 
 const KINDS: TouchKind[] = ["rustle", "bush", "tree"];
 
-describe("wobbleAngle", () => {
+describe("wobbleOffset", () => {
   it("starts at rest, moves, and ends at its length", () => {
     for (const kind of KINDS) {
       const { ms } = WOBBLES[kind];
-      expect(wobbleAngle(kind, 0)).toBe(0);
-      expect(Math.abs(wobbleAngle(kind, ms * 0.2)!)).toBeGreaterThan(0.1);
-      expect(wobbleAngle(kind, ms)).toBeUndefined();
-      expect(wobbleAngle(kind, ms + 1)).toBeUndefined();
-      expect(wobbleAngle(kind, -1)).toBeUndefined();
+      expect(wobbleOffset(kind, 0)).toBe(0);
+      expect(Math.abs(wobbleOffset(kind, ms * 0.2)!)).toBeGreaterThan(0.1);
+      expect(wobbleOffset(kind, ms)).toBeUndefined();
+      expect(wobbleOffset(kind, ms + 1)).toBeUndefined();
+      expect(wobbleOffset(kind, -1)).toBeUndefined();
     }
   });
 
@@ -27,52 +28,52 @@ describe("wobbleAngle", () => {
       const { ms, amp } = WOBBLES[kind];
       for (let t = 0; t < ms; t += 5) {
         const envelope = amp * (1 - t / ms) ** 1.5;
-        expect(Math.abs(wobbleAngle(kind, t)!)).toBeLessThanOrEqual(
+        expect(Math.abs(wobbleOffset(kind, t)!)).toBeLessThanOrEqual(
           envelope + 1e-9,
         );
       }
-      expect(Math.abs(wobbleAngle(kind, ms - 1)!)).toBeLessThan(amp * 0.01);
+      expect(Math.abs(wobbleOffset(kind, ms - 1)!)).toBeLessThan(amp * 0.01);
     }
   });
 
   it("leans first towards the walk direction", () => {
-    expect(wobbleAngle("rustle", 30, 1)!).toBeGreaterThan(0);
-    expect(wobbleAngle("rustle", 30, -1)!).toBeLessThan(0);
+    expect(wobbleOffset("rustle", 30, 1)!).toBeGreaterThan(0);
+    expect(wobbleOffset("rustle", 30, -1)!).toBeLessThan(0);
   });
 
-  it("keeps the numbers small: a few px at the tip, the tree shake longer", () => {
-    // A 16 px weed's tip and an 80 px tree's crown move a few pixels at most.
-    const tip = (h: number, deg: number) => h * Math.sin((deg * Math.PI) / 180);
-    expect(tip(16, WOBBLES.rustle.amp)).toBeLessThan(4);
-    expect(tip(80, WOBBLES.tree.amp)).toBeLessThan(3);
+  it("moves whole pixels, a few at most, and the tree shake lasts longer", () => {
+    for (const kind of KINDS)
+      for (let t = 0; t < WOBBLES[kind].ms; t += 7) {
+        const px = wobblePixels(kind, t, 1);
+        expect(Number.isInteger(px)).toBe(true);
+        expect(Math.abs(px)).toBeLessThanOrEqual(2);
+      }
+    expect(wobblePixels("tree", WOBBLES.tree.ms)).toBe(0);
     expect(WOBBLES.tree.ms).toBeGreaterThan(WOBBLES.rustle.ms);
   });
 });
 
-describe("pivotShift", () => {
-  const turn = (p: { x: number; y: number }, deg: number) => {
-    const r = (deg * Math.PI) / 180;
-    return {
-      x: p.x * Math.cos(r) - p.y * Math.sin(r),
-      y: p.x * Math.sin(r) + p.y * Math.cos(r),
-    };
-  };
-
-  it("keeps a tree's trunk base where it was while the picture turns", () => {
-    const base = { x: 3, y: -1 }; // the trunk base, off the picture's foot
-    for (const deg of [-1.6, 0.7, 1.6, 12]) {
-      const { dx, dy } = pivotShift(base, deg);
-      const after = turn(base, deg);
-      expect(after.x + dx).toBeCloseTo(base.x, 9);
-      expect(after.y + dy).toBeCloseTo(base.y, 9);
-    }
+describe("splitRow", () => {
+  it("keeps a tree's trunk base in the part that stays put", () => {
+    // An 80 px tree with its trunk base on row 79 (the sheet's anchor).
+    const row = splitRow("tree", 80);
+    expect(row).toBe(48);
+    expect(79).toBeGreaterThanOrEqual(row);
   });
 
-  it("moves nothing for a pivot at the origin or no turn", () => {
-    expect(pivotShift({ x: 0, y: 0 }, 10)).toEqual({ dx: 0, dy: 0 });
-    const { dx, dy } = pivotShift({ x: 5, y: -7 }, 0);
-    expect(dx).toBeCloseTo(0, 12);
-    expect(dy).toBeCloseTo(0, 12);
+  it("counts from the first painted row", () => {
+    // A 28 px weed frame painted from row 19: rows 19 to 23 move, 24 to 27 stay.
+    expect(splitRow("rustle", 28, 19)).toBe(24);
+    expect(splitRow("rustle", 28, 27)).toBe(27);
+  });
+
+  it("leaves at least one row in each part", () => {
+    for (const kind of KINDS)
+      for (const h of [2, 3, 16, 80]) {
+        const row = splitRow(kind, h);
+        expect(row).toBeGreaterThanOrEqual(1);
+        expect(row).toBeLessThanOrEqual(h - 1);
+      }
   });
 });
 

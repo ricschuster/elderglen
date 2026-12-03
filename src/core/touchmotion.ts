@@ -2,40 +2,46 @@
  * Touch motion (note 119 step 11.7, part A): weeds, tall grass and bushes rustle when the
  * player walks through or into them, and a tree shakes when the player walks under it or
  * chops it. Look only: pure rules for the motion curve and the trigger, free of Phaser and
- * the DOM. The scene turns a sample into a sprite's angle about its base.
+ * the DOM.
  *
- * The motion is an angle in degrees about a pivot (the base of a weed or bush, the trunk
- * base of a tree), so the base stays put and the top moves most. A later idle wind sway
- * can add its own angle to the same hook.
+ * The motion is a sideways offset in whole pixels of a sprite's top part (a tree's
+ * canopy, a weed's tips) over its bottom part, which stays put, so a tree's trunk base
+ * never moves. It is not a turn: turned pixel art samples badly, and a turned sprite drew
+ * with holes in the depth sorted world (Phaser 4.2.1, the step 11.7a fix). A later idle
+ * wind sway can add its own offset to the same hook.
  */
 
 /** What is touched: a weed or tall grass, a bush (young tree, tea bush), or a grown tree. */
 export type TouchKind = "rustle" | "bush" | "tree";
 
-/** One damped wobble: how long it lasts, its first swing in degrees, and its swings a second. */
+/**
+ * One damped wobble: how long it lasts, its first swing in pixels, its swings a second,
+ * and where the moving top part ends, as a share of the sprite's height from its top.
+ */
 export interface WobbleSpec {
   ms: number;
   amp: number;
   hz: number;
+  split: number;
 }
 
 /**
- * Placeholder numbers (note 119 step 11.7a). A 16 px weed at 12 degrees moves its tip
- * about 3 px; a bush at 7 degrees about 2 to 3 px; an 80 px tree at 1.6 degrees moves
- * its crown about 2 px.
+ * Placeholder numbers (note 119 step 11.7a): 2 px swings, rounded to whole pixels; a
+ * tree's canopy (its top 60%) over its trunk, a weed's or bush's top 60% (of its painted
+ * rows) over its foot.
  */
 export const WOBBLES: Readonly<Record<TouchKind, WobbleSpec>> = {
-  rustle: { ms: 350, amp: 12, hz: 5 },
-  bush: { ms: 350, amp: 7, hz: 5 },
-  tree: { ms: 500, amp: 1.6, hz: 4 },
+  rustle: { ms: 350, amp: 2, hz: 5, split: 0.6 },
+  bush: { ms: 350, amp: 2, hz: 5, split: 0.6 },
+  tree: { ms: 500, amp: 2, hz: 4, split: 0.6 },
 };
 
 /**
- * The angle in degrees `t` ms after a touch, leaning first towards `dir` (+1 right, -1
- * left), or undefined once the wobble is over (and before it starts). A sine under an
- * envelope that falls to 0 at the end, so the last frame meets the rest pose.
+ * The top part's offset in pixels `t` ms after a touch, swinging first towards `dir` (+1
+ * right, -1 left), or undefined once the wobble is over (and before it starts). A sine
+ * under an envelope that falls to 0 at the end, so the last frame meets the rest pose.
  */
-export function wobbleAngle(
+export function wobbleOffset(
   kind: TouchKind,
   t: number,
   dir: 1 | -1 = 1,
@@ -46,22 +52,25 @@ export function wobbleAngle(
   return dir * amp * envelope * Math.sin((2 * Math.PI * hz * t) / 1000);
 }
 
+/** `wobbleOffset` in whole pixels, as the sprite draws it (0 when over). */
+export function wobblePixels(kind: TouchKind, t: number, dir: 1 | -1 = 1) {
+  return Math.round(wobbleOffset(kind, t, dir) ?? 0);
+}
+
 /**
- * How far to move a sprite's origin so that `pivot` (its offset from the origin, in
- * pixels, y down) stays put while the sprite turns by `angle` degrees about its origin.
- * Phaser turns clockwise for a positive angle with y down.
+ * The first row of a `height` px sprite that stays put: rows above it move. `top` is the
+ * picture's first row with paint (a weed's frame is mostly empty air above it), so the
+ * share counts from there. At least one painted row moves and the bottom row stays.
  */
-export function pivotShift(
-  pivot: { x: number; y: number },
-  angle: number,
-): { dx: number; dy: number } {
-  const r = (angle * Math.PI) / 180;
-  const c = Math.cos(r);
-  const s = Math.sin(r);
-  return {
-    dx: pivot.x - (pivot.x * c - pivot.y * s),
-    dy: pivot.y - (pivot.x * s + pivot.y * c),
-  };
+export function splitRow(kind: TouchKind, height: number, top = 0): number {
+  const from = Math.min(Math.max(top, 0), height - 1);
+  return Math.min(
+    Math.max(
+      from + Math.round((height - from) * WOBBLES[kind].split),
+      from + 1,
+    ),
+    height - 1,
+  );
 }
 
 /**
@@ -104,18 +113,18 @@ export class Wobbles {
   }
 
   /**
-   * The angle of every live wobble at `now`, and the keys whose wobble just ended (to
-   * set back to rest). Ended wobbles are dropped.
+   * The top part's offset (whole pixels) of every live wobble at `now`, and the keys
+   * whose wobble just ended (to set back to rest). Ended wobbles are dropped.
    */
   step(now: number): { moving: [string, number][]; ended: string[] } {
     const moving: [string, number][] = [];
     const ended: string[] = [];
     for (const [key, w] of this.live) {
-      const a = wobbleAngle(w.kind, now - w.start, w.dir);
-      if (a === undefined) {
+      const t = now - w.start;
+      if (wobbleOffset(w.kind, t, w.dir) === undefined) {
         this.live.delete(key);
         ended.push(key);
-      } else moving.push([key, a]);
+      } else moving.push([key, wobblePixels(w.kind, t, w.dir)]);
     }
     return { moving, ended };
   }

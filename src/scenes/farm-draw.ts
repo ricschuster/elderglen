@@ -458,7 +458,7 @@ export function drawWorld(
     if (big) {
       const image = put(t.x, t.y, big);
       const base = trunkBase(image, big);
-      touch?.register(`t:${tileKey(t.x, t.y)}`, image, "tree", base);
+      touch?.register(`t:${tileKey(t.x, t.y)}`, image, "tree");
       farm.canopies.add(image, artAnchor(big)?.[1] ?? image.height - 1, ts, {
         shadow: shadow(base.x, base.y, "tree"),
       });

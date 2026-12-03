@@ -1057,16 +1057,19 @@ start).
 - **Step 11.7a, touch (2026-12-02).** Part A of item 7, as ruled: weeds, tall grass and
   bushes rustle when the player walks through or into them, and a tree shakes when the
   player walks under it or chops it. Look only: no rule, map, collision or save changed.
-  - **Curve** (`wobbleAngle` in the new pure module `src/core/touchmotion.ts`): an angle
-    about the sprite's base, a sine under an envelope `(1 - t / length) ^ 1.5`, so it
-    starts at rest, decays and meets the rest pose at its end. It leans first the way the
-    player walks (left or right). Numbers (placeholders): weeds and tall grass 350 ms, 12
-    degrees, 5 swings a second (a 16 px weed's tip moves about 3 px); bushes 350 ms, 7
-    degrees, 5 a second; trees 500 ms, 1.6 degrees, 4 a second (an 80 px tree's crown
-    about 2 px).
-  - **Pivot** (`pivotShift`): a big tree turns about its trunk base (`trunkBase`, the
-    sheet's anchor), the sprite's origin moved so that point stays put; a weed or bush
-    turns about its foot (origin 0.5, 1).
+  - **Curve** (`wobbleOffset` in the new pure module `src/core/touchmotion.ts`): a
+    sideways offset of the sprite's top part, a sine under an envelope
+    `(1 - t / length) ^ 1.5`, so it starts at rest, decays and meets the rest pose at its
+    end, drawn in whole pixels (`wobblePixels`). It swings first the way the player walks
+    (left or right). Numbers (placeholders): 2 px swings; weeds, tall grass and bushes
+    350 ms, 5 swings a second; trees 500 ms, 4 a second. Rounded, a swing shows as 1 or 2
+    px for about the first half of it.
+  - **Split** (`splitRow`): while it wobbles a sprite draws in two parts, its bottom rows
+    staying put and its top rows moving: a tree's top 60% (the canopy) over its trunk, so the
+    trunk base never moves; a weed's or bush's top 60% of its painted rows (counted from
+    its first painted row, as a weed's frame is mostly air) over its foot. In the scene
+    the image is cropped to the bottom part and a cropped copy draws the top part; both
+    go back to one whole picture when the wobble ends.
   - **Trigger** (`TouchTracker`): fed each frame with the keys the player touches, it
     fires only on entry, so standing still does not retrigger and stepping off and back
     on does. Touched keys: the weed or tall grass on the feet tile; a bush (a young tree
@@ -1077,32 +1080,39 @@ start).
   - **Scene** (`src/scenes/touch.ts`, `TouchMotion`): sprites register by a stable key
     (`w:x,y`, `g:x,y`, `t:x,y`, `b:x,y`, `wood:x,y`) in `drawWorld`, `drawSoil` and the
     map load, so a wobble carries on over a redraw; each frame only the sprites with a
-    live wobble are moved (`Wobbles.step`), and a finished one is set back to rest. A
-    faded tree that shakes redraws the shared fade picture (`FadeLayer.refresh`, which now
-    stamps the sprite's rotation, with 4 px of room for the tilt). The hook is one angle
-    per sprite, so the later wind sway can add its own. Only on a farm map with the
+    live wobble are moved (`Wobbles.step`), and a finished one is set back to rest. The
+    hook is one offset per sprite, so the later wind sway can add its own. Only on a farm map with the
     glimpse art on (spring); other seasons, maps and "Glimpse art off" are unchanged.
     Local player only. The game has no reduced motion option, so none is read.
-  Tests: `tests/touchmotion.test.ts` (11: the curve starts at 0, moves, ends at its length
-  and stays under its envelope, near 0 at the end; leans with the walk; tip travel in
-  pixels; the trunk base stays put while the tree turns; entry only, and again after
+  Tests: `tests/touchmotion.test.ts` (12: the curve starts at 0, moves, ends at its length
+  and stays under its envelope, near 0 at the end; swings with the walk; whole pixels, 2
+  at most; the trunk base row stays in the part that does not move; the split counts
+  from the first painted row and leaves a row in each part; entry only, and again after
   stepping off; wobbles end once and then cost nothing; a retouch restarts). Review:
   `art-source/build/review/look-touch-sheet.png` (git-ignored), frames at 0, 80, 160,
   240 and 320 ms on a frozen clock (`touch.frozenAt`) of a weed rustle, a young tree
   rustle, a chop shake and the shake of a tree faded over the player, zoom 2 crops shown
   at twice their size, from `LOOK_TOUCH=1 LOOK_TAG=look-touch node
   scripts/playtest/look-grass.mjs`; it also checks the real triggers (feet on a weed,
-  feet under a big tree, both fire; 0 console errors). Weak spots:
-  - The whole picture turns, trunk included: the trunk base stays put but the trunk
-    tilts with the crown (1.6 degrees, under a pixel at the trunk), not the canopy alone.
-    A canopy only shake needs the trunk and crown as two pictures.
-  - Turning pixel art samples it: at the weed's widest swing (about 5 degrees) its
-    outline breaks into stray pixels for a frame or two at zoom 2.
+  feet under a big tree, both fire) and that the weed, bush and chopped tree stay opaque in
+  every frame: of the sprite's inside at rest (where it covers the ground, 4 screen px in
+  from its sides), each frame must cover at least 97% (weed and bush 100%, the tree 98%);
+  a miss counts as a console error (0 console errors).
+  - **Fix after review (2026-12-02).** The first build turned the whole sprite about its
+    base. In the depth sorted world a turned tree drew with holes (the canopy partly gone,
+    the stones and trees behind showing through, at 80 and 160 ms in the chop row), while
+    the same turned picture drew whole on its own at the top depth. A plain `setAngle` on a
+    world tree, with no touch or fade code, showed it too, so the cause is likely in the
+    renderer (Phaser 4.2.1), not in the fade layer. The split in whole pixels replaced the
+    turn, and the fade layer's redraw for a shaking tree went with it. Weak spots:
+  - The split is a straight cut: at a 2 px swing the canopy slides over the trunk at the
+    cut row and a stray pixel or a step can show there; the motion reads as a slide, not
+    a bend.
+  - A faded tree (the player under it) does not visibly shake: the fade picture is
+    stamped from the whole texture and is not redrawn for the shake.
   - The bush is the young tree placeholder and the tea bush is a tinted fruit tree; no
     bush art is drawn yet. Hedgerows (step 11.3) do not rustle.
   - The farm's tall grass (the scythe's grass tiles) is still the placeholder mark; it
     rustles, but it is not in the review sheet.
-  - A faded tree's shake is hard to see at the fade's 0.4 alpha.
-  - In the first look run two frames of the chop row showed the tree see-through; it did
-    not come back in two reruns, so it is likely a leftover fade of the trigger check,
-    but it was not pinned down.
+  - The turn's holes were not pinned down inside Phaser; any later sway that turns a
+    sprite should be checked in the world, not alone.

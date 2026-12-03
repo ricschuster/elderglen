@@ -119,7 +119,6 @@ import {
 } from "../core/cottage";
 import { CanopyFade, FadeLayer } from "./canopy";
 import { TOUCH_KEY_DATA, TouchMotion } from "./touch";
-import { trunkBase } from "./footshadow";
 import { tileKey } from "../core/tilekey";
 import {
   FADE_ALONE_DATA,
@@ -445,7 +444,7 @@ export class FarmScene extends Phaser.Scene {
   /** The edge wood trees the map art drew, which fade the same way; kept until the map is redrawn (note 119 step 4). */
   woodCanopies = new CanopyFade(this.fadeLayer);
   /** Weeds, grass and bushes rustle and trees shake when touched (note 119 step 11.7a, look only). */
-  touch = new TouchMotion(() => this.fadeLayer.refresh());
+  touch = new TouchMotion((image) => this.uiCamera.ignore(image));
   ground!: Phaser.GameObjects.Graphics;
   /** The light layer: glow rings of placed lights and the worn ring (note 89). */
   private glow!: Phaser.GameObjects.Graphics;
@@ -714,13 +713,7 @@ export class FarmScene extends Phaser.Scene {
               Phaser.GameObjects.Image | undefined,
           });
           // An edge wood tree shakes when the player walks under it (not the cottage).
-          if (!alone)
-            this.touch.register(
-              `wood:${o.x},${o.y}`,
-              o,
-              "tree",
-              trunkBase(o, o.texture.key),
-            );
+          if (!alone) this.touch.register(`wood:${o.x},${o.y}`, o, "tree");
         }
       }
     this.wash = this.add.graphics().setDepth(DEPTH.decal + 1);

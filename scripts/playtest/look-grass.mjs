@@ -437,7 +437,10 @@ async function touchSheet() {
       .map((k) => k.slice(2).split(",").map(Number))
       .find(([x, y]) => x > 20 && x < 70 && y > 18 && y < 55 && free(x + 2, y));
     const tree = entries
-      .filter(([k, e]) => k.startsWith("t:") && e.kind === "tree" && e.pivot)
+      .filter(
+        ([k, e]) =>
+          k.startsWith("t:") && e.image.texture.key.includes("-grown-"),
+      )
       .map(([k]) => k.slice(2).split(",").map(Number))
       .find(([x, y]) => free(x, y + 1) && free(x, y + 2) && free(x + 1, y + 1));
     const bush = weed && [weed[0] + 2, weed[1]];
@@ -486,6 +489,7 @@ async function touchSheet() {
       { key, base: BASE, poke },
     );
     const shots = [];
+    let clip;
     for (const ms of FRAMES) {
       const view = await farm(
         (g, f, s, a) => {
@@ -498,7 +502,7 @@ async function touchSheet() {
       await sleepMs(150);
       const cx = (tile[0] + 0.5) * 16;
       const by = (tile[1] + 1) * 16;
-      const clip = {
+      clip = {
         x: Math.round((cx - w / 2 - view.x) * view.zoom),
         y: Math.round((by + 6 - h - view.y) * view.zoom),
         width: w * view.zoom,
@@ -506,12 +510,22 @@ async function touchSheet() {
       };
       shots.push((await p.screenshot({ clip })).toString("base64"));
     }
+    // The same crop with the sprite hidden (its top part follows), for the opacity check.
+    await farm((g, f, s, a) => {
+      f.touch.entries.get(a).image.setVisible(false);
+    }, key);
+    await sleepMs(150);
+    bgs.set(shots, (await p.screenshot({ clip })).toString("base64"));
+    await farm((g, f, s, a) => {
+      f.touch.entries.get(a).image.setVisible(true);
+    }, key);
     await farm((g, f) => {
       f.touch.frozenAt = undefined;
     });
     await sleepMs(300);
     return shots;
   };
+  const bgs = new Map();
   const [wx, wy] = pick.weed;
   const [tx, ty] = pick.tree;
   const rows = [
@@ -534,6 +548,65 @@ async function touchSheet() {
     "under, faded",
     await row(`t:${tx},${ty}`, pick.tree, 64, 92, [tx, ty - 1], false),
   ]);
+  // Opacity check (the step 11.7a fix): of the sprite's inside at rest (frame 0 differs
+  // from the hidden shot there and 4 screen px to each side), each frame must still cover
+  // nearly all; a sprite drawn with holes or see-through shows the ground there instead.
+  const cover = await p.evaluate(
+    async (rows) => {
+      let w = 0;
+      const pixels = async (b64) => {
+        const im = new Image();
+        im.src = `data:image/png;base64,${b64}`;
+        await im.decode();
+        const c = document.createElement("canvas");
+        c.width = im.width;
+        c.height = im.height;
+        w = im.width;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(im, 0, 0);
+        return ctx.getImageData(0, 0, im.width, im.height).data;
+      };
+      const differs = (a, b, i) =>
+        Math.abs(a[i] - b[i]) +
+          Math.abs(a[i + 1] - b[i + 1]) +
+          Math.abs(a[i + 2] - b[i + 2]) >
+        24;
+      const out = [];
+      for (const [name, shots, bg] of rows) {
+        const back = await pixels(bg);
+        const frames = await Promise.all(shots.map(pixels));
+        // 4 screen px is a 2 px swing at zoom 2, so a swing alone never uncovers it.
+        const at = (i) => differs(frames[0], back, i);
+        const mask = [];
+        for (let i = 0; i < back.length; i += 4) {
+          const x = (i / 4) % w;
+          if (x < 4 || x >= w - 4) continue;
+          let inside = true;
+          for (let d = -4; d <= 4 && inside; d++) inside = at(i + d * 4);
+          if (inside) mask.push(i);
+        }
+        out.push([
+          `${name} (${mask.length} px)`,
+          frames.map((f) =>
+            mask.length
+              ? mask.filter((i) => differs(f, back, i)).length / mask.length
+              : 0,
+          ),
+        ]);
+      }
+      return out;
+    },
+    rows.slice(0, 3).map(([name, shots]) => [name, shots, bgs.get(shots)]),
+  );
+  let opaque = true;
+  for (const [name, shares] of cover) {
+    const low = Math.min(...shares);
+    log(`touch: ${name} cover ${shares.map((v) => v.toFixed(3)).join(" ")}`);
+    if (low < 0.97) opaque = false;
+  }
+  log(`touch: opacity check ${opaque ? "pass" : "FAIL"}`);
+  if (!opaque)
+    errs.push("touch: a touched sprite drew see-through or with holes");
   const png = await p.evaluate(
     async ({ rows, frames }) => {
       const load = (b64) =>

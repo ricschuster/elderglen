@@ -17,9 +17,6 @@ const DEPTH_LINE_UP = 4;
 /** Half the player's body width in pixels: a tree whose area overlaps the body covers the player. */
 const FIGURE_HALF_WIDTH = 5;
 
-/** Pixels of room round the faded picture, so a shaking tree's tilt is not cut off. */
-const FADE_MARGIN = 4;
-
 interface Canopy {
   image: Phaser.GameObjects.Image;
   rect: CanopyRect;
@@ -84,11 +81,6 @@ export class FadeLayer {
     this.redraw();
   }
 
-  /** Redraw the picture as it is: a faded tree moved (it shakes, note 119 step 11.7a). */
-  refresh(): void {
-    if (this.shown.length > 0) this.redraw();
-  }
-
   /** The canopies faded now: the trees the player stands under. */
   covering(): readonly Canopy["image"][] {
     return this.shown.map((c) => c.image);
@@ -113,13 +105,10 @@ export class FadeLayer {
     for (const { image } of all) {
       const x = image.x - image.displayWidth * image.originX;
       const y = image.y - image.displayHeight * image.originY;
-      left = Math.min(left, Math.floor(x) - FADE_MARGIN);
-      top = Math.min(top, Math.floor(y) - FADE_MARGIN);
-      right = Math.max(right, Math.ceil(x + image.displayWidth) + FADE_MARGIN);
-      bottom = Math.max(
-        bottom,
-        Math.ceil(y + image.displayHeight) + FADE_MARGIN,
-      );
+      left = Math.min(left, Math.floor(x));
+      top = Math.min(top, Math.floor(y));
+      right = Math.max(right, Math.ceil(x + image.displayWidth));
+      bottom = Math.max(bottom, Math.ceil(y + image.displayHeight));
     }
     if (!this.rt?.active) this.rt = this.make().setOrigin(0, 0);
     const rt = this.rt;
@@ -138,7 +127,6 @@ export class FadeLayer {
           originX: image.originX,
           originY: image.originY,
           scaleX: image.flipX ? -1 : 1,
-          rotation: image.rotation,
         },
       );
     rt.render();
