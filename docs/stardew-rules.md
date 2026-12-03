@@ -25,3 +25,26 @@ checks row, or using the saved wiki pages or the Guidebook.
   `pdftotext -layout -f <page> -l <page>`, check table numbers against the page image,
   flag conflicts with the wiki, cite by printed page, never quote. Do not build an
   extraction pipeline.
+
+## Season screenshot method (2026-12-03)
+
+Used to measure how Stardew's look changes by season (first for note 117 seasons). Reuse it
+for any "same place, different state" study (time of day, weather).
+
+1. Owner picks a well played save (2026-12-03: `Seppal_355928575`, spring 17, year 4). Saves
+   are in `~/.config/StardewValley/Saves/<name>/`: the save file has the folder's name, plus
+   `SaveGameInfo`. Back the folder up first (`cp -r` to `~/stardew-backup-<name>`).
+2. Eight spots, the same tile each season, 3x zoom, same window size (2050 by 1210), a sunny
+   morning before 5 pm: `yard`, `trees`, `grass`, `path`, `town`, `farm_ground`,
+   `water_edge`, `woods_floor`. Saved as `<Season>_<spot>.png` in the git-ignored
+   `docs/reference/stardew/screenshots/seasons/`.
+3. Change the season by editing the copy with the game closed: `<currentSeason>` (spring,
+   summer, fall, winter) in the save file and `<seasonForSaveGame>` (0 to 3) in both files,
+   for example
+   `sed -i 's|<currentSeason>spring</currentSeason>|<currentSeason>summer</currentSeason>|; s|<seasonForSaveGame>0</seasonForSaveGame>|<seasonForSaveGame>1</seasonForSaveGame>|' <name> SaveGameInfo`.
+   Load, shoot, quit without sleeping. Restore the backup at the end. Editing our own save
+   file is not reverse engineering (ADR 0002); never touch the game's files.
+4. Measure with `python3 scripts/art/season_shift.py`: hue, saturation and value per colour
+   group and a green hue histogram per spot and season, plus side by side sheets in
+   `art-source/build/review/season-<spot>.png`. Use only the size and direction of the
+   shift; never sample colours into a palette.
