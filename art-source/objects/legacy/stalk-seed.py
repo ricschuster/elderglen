@@ -104,10 +104,10 @@ def corn(stage):
         c.put(7, top - 1, "N1")
         c.put(8, top - 1, "N1")
         # cobs: husk below, tinted body above, on the stalk's two sides
-        for cx, cy, side in ((9, 11, 1), (4, 13, -1)):
-            husk = {(cx + dx, cy + dy): (3 if dx == 0 else 2) for dx in (0, 1) for dy in (2, 3, 4)}
+        for cx, cy, side in ((9, 11, 1), (3, 13, -1)):
+            husk = {(cx + dx, cy + dy): (3 if dx == 0 else 2) for dx in (0, 1, 2) for dy in (2, 3, 4)}
             husk[(cx + (1 if side > 0 else 0), cy + 5)] = 3
-            body = {(cx + dx, cy + dy): s for dx in (0, 1) for dy, s in ((0, 5), (1, 4), (2, 3))
+            body = {(cx + dx, cy + dy): s for dx in (0, 1, 2) for dy, s in ((0, 5), (1, 4), (2, 3))
                     for s in [s - dx]}
             c.part(husk, "L")
             c.part(body, "Z")

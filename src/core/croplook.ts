@@ -151,7 +151,7 @@ const PALE_FULL = 0.85;
 
 /**
  * How pale a colour is, 0 (mid or dark) to 1 (white): the share of the way from
- * `PALE_FROM` to `PALE_FULL`. It deepens the two darkest steps, so any pale crop colour
+ * `PALE_FROM` to `PALE_FULL`. It deepens the rim step only, so any pale crop colour
  * keeps a dark outline against the leaves, not only a hand list of crops.
  */
 export function paleness(c: readonly number[]): number {
@@ -162,8 +162,8 @@ export function paleness(c: readonly number[]): number {
 /**
  * The tint ramp for a crop, darkest first, as RGB triples: the ripe pictures' root
  * ramp is swapped for it step by step, so the shape's shading and its dark rim stay.
- * A pale colour (cauliflower, garlic, parsnip) gets a darker rim and shade, so its
- * outline reads against the plant.
+ * A pale colour (cauliflower, garlic, parsnip) gets a darker rim, capped at a mid dark
+ * (the body stays pale), so its outline reads against the plant.
  */
 export function ripeRamp(id: string): [number, number, number][] {
   const base = rgb(RIPE_COLOURS[id] ?? RIPE_FALLBACK);
@@ -171,9 +171,9 @@ export function ripeRamp(id: string): [number, number, number][] {
   return STEP_MIX.map(([dir, t], step) => {
     if (dir > 0) return mix(base, LIGHT, t);
     if (dir === 0) return base;
-    // The rim (step 0) goes to near black, the shade (step 1) part of the way.
-    const deeper = step === 0 ? 0.26 : step === 1 ? 0.2 : 0;
-    return mix(base, DARK, Math.min(0.98, t + deeper * pale));
+    // Only the rim (step 0) deepens, to a mid dark, never near black: the body stays pale.
+    const deeper = step === 0 ? 0.1 : 0;
+    return mix(base, DARK, t + deeper * pale);
   });
 }
 

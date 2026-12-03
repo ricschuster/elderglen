@@ -103,10 +103,15 @@ describe("generic crop looks (note 119 step 11.4)", () => {
     expect(pale.map((c) => c.id)).toEqual(
       expect.arrayContaining(["cauliflower", "garlic", "parsnip"]),
     );
-    for (const c of pale) expect(rim(c.id), c.id).toBeLessThan(0.16);
+    for (const c of pale) {
+      expect(rim(c.id), c.id).toBeLessThan(0.3);
+      // Mid dark, not near black, and the body steps stay pale.
+      expect(rim(c.id), c.id).toBeGreaterThan(0.1);
+      expect(lightnessOf(ripeRamp(c.id)[2]!), c.id).toBeGreaterThan(0.4);
+    }
     // ... a long way under the colour, and the rim is never lighter than a darker
     // crop's.
-    expect(base("cauliflower") - rim("cauliflower")).toBeGreaterThan(0.7);
+    expect(base("cauliflower") - rim("cauliflower")).toBeGreaterThan(0.5);
     for (const c of ALL_CROPS) expect(rim(c.id), c.id).toBeLessThan(base(c.id));
     // A dark colour is left as it was, and the ramp still rises step by step.
     expect(paleness(ripeRamp("eggplant")[3]!)).toBe(0);

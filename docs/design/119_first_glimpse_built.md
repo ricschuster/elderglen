@@ -1207,16 +1207,17 @@ same shape: what was built, numbers, tests, the review image and its command, we
     pictures draw. `scripts/art/export_glimpse.py` writes the two sets and `TINTS` gains
     them (both tinted from row 0).
   - **Pale outline:** `ripeRamp` now measures how pale a colour is (`paleness`, from
-    lightness 0.55 to 0.85) and deepens the two darkest steps by up to 0.26 and 0.2 of
-    the way to the near black, so any pale colour (cauliflower, garlic, parsnip, melon,
-    hops) gets a near black rim, with no list; a darker colour is left exactly as it was
-    (tomato's ramp unchanged). The leaf set's ripe fruits had a rim on the lower and right
-    sides only, so `stalk-seed.py` also patches `crop-3-ripe.png` with the step 0 rim on
-    the top and left of each fruit: the rim now closes round every fruit, and in
-    cauliflower it is a black outline against the teal.
+    lightness 0.55 to 0.85) and deepens the rim step only, by up to 0.1 more of the way to
+    the near black (a mid dark, not near black; a first try that also darkened the shade
+    to near black made cauliflower read as black and white dice and was softened). Any
+    pale colour (cauliflower, garlic, parsnip, melon, hops) gets it, with no list; the
+    body steps stay pale and a darker colour is left exactly as it was (tomato's ramp
+    unchanged). The leaf set's ripe fruits had a rim on the lower and right sides only,
+    so `stalk-seed.py` also patches `crop-3-ripe.png` with the step 0 rim on the top and
+    left of each fruit. Corn's cobs are 3 wide.
   Tests: `tests/croplook.test.ts` (7, two new: corn and wheat pick the stalk sets with
-  their keys and no crop on two lists; every pale crop's rim is near black, the rim is
-  under every colour, tomato's and eggplant's ramps are as before). Review:
+  their keys and no crop on two lists; every pale crop's rim is mid dark with pale body
+  steps, the rim is under every colour, tomato's and eggplant's ramps are as before). Review:
   `art-source/build/review/look-crops2-sheet.png` (git-ignored): before and after of a
   bed of nine crops (tomato, cauliflower, corn, wheat, pumpkin above parsnip, garlic,
   beet, potato), four stages dry and watered, at zoom 2 and zoom 1 and the two ripe
@@ -1228,8 +1229,8 @@ same shape: what was built, numbers, tests, the review image and its command, we
     hidden by the next plant in a dense bed.
   - Ripe wheat is pale (straw stems, cream heads) and reads washed out on dry soil; the
     heads are 2 wide, so at zoom 1 they are a cream smudge, not an ear.
-  - Corn's cobs are 2 by 3 pixels of tint and small against the stalk; its stage 2 and
-    the leaf set's stage 2 are alike at zoom 1.
+  - Corn's cobs are 3 by 3 pixels of tint and still small against the stalk; its stage 2
+    and the leaf set's stage 2 are alike at zoom 1.
   - The wheat's first two stages are thin one pixel lines with no outline, so they are
     low contrast on wet soil.
   - Item 3 of the brief (a neutral green stem for root crops other than beet) is not
