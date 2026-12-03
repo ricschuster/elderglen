@@ -1613,3 +1613,36 @@ Farm, spring, glimpse art on (while `soilLayerOf` has the live soil layer).
   crops round the hoed tile from its world position and the camera's view (no diff crop),
   and shows the clods at 0, 200 and 600 ms on a tilled spring bed; gone by 2000 ms. No rule,
   map or save change.
+- **Steps 12.8 and 12.10, hedgerow gaps and grown trees back (2026-12-03).** Rulings: note
+  119, "Rulings for 12.8 and 12.10".
+  - **12.8:** `HEDGE_GAPS` in `src/core/boundaries.ts` (data, not map markers, because it only
+    picks which picture stands on wood that already blocks; the map and its collision are
+    unchanged): west rows 20 to 25 and 46 to 50, east rows 25 to 29 and 40 to 44 (6, 5, 5
+    and 5 rows), clear of the Forest and delta exits (x 44 to 48), Hearthwell (rows 12 to
+    16), the cave and the cliff; the east ones face the yard's side. `inHedgeGap` is true on
+    the gap's two wood columns and the two margin columns behind them; `paintWoods` and the
+    margin pass in `src/scenes/art-terrain.ts` skip every tree sprite there (standard farm
+    only), so the dark woodland floor shows behind. `farmBoundaries` puts a hedgerow down
+    the inner column (west x 1, east x 78), one picture a row, `hedge-end-l` on the top row
+    and `hedge-end-r` on the bottom, `hedge-a` or `hedge-b` between, depth sorted. The
+    gap tiles are still wood and still block.
+  - **12.10:** `scripts/drafts/edge-trees.mjs` (one-off, seed 12010, run once) added 10 grown
+    tree markers on usable tiles of the edge strips (west x 3 to 8, east x 71 to 76, five a
+    side): oak 7,18, 4,28, 74,48, 8,57; maple 71,27, 6,23, 73,41; pine 4,52, 75,36, 71,57.
+    Off paths, exits, services, the yard, the pond banks and the gaps' front four columns;
+    the step 10.5 spacing rule holds against every grown tree and the new ones stand at least
+    5 tiles apart. Marker kinds are oak, maple and pine (the birches are woods art only).
+  - **Counts, before to after:** grown trees 141 to 151 (pine 72 to 75, oak 35 to 39, maple
+    34 to 37), day 1 wood at foraging level 0 2,793 to 2,978 (the ruling's 2,920 is about 7
+    trees; 10 follows its tree count), Hardwood 132 unchanged. Tests:
+    `tests/boundaries.test.ts` (gap count and size, blocked wood, hedge run with ends, tree
+    free cells) and `tests/farmtypes.test.ts` (151 grown). Review:
+    `LOOK_HEDGES=1 node scripts/playtest/look-grass.mjs` writes
+    `art-source/build/review/look-hedgerows-sheet.png` (git-ignored): each gap at zoom 2 with
+    the player near it, and the 10 new trees.
+  - **Weak spots:** the hedge pictures run east to west, so down a side they stack as a
+    column of rounded lengths (reads as a leafy wall on the east, subtle against the dark
+    floor and birches on the west); a vertical hedge art set would read better. The west
+    hedges sit beside trees of the pine stand and the birches past each gap's ends. The gap
+    is only 2 tiles of wood deep, so it reads as a hedge in front of dark margin floor more
+    than an open stretch.

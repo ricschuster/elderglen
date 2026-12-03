@@ -117,6 +117,10 @@
 // Step 12.16 (tilled soil wear): LOOK_SOILWEAR=1 crops at zoom 2 a tile just hoed at 0, 200,
 // 600 and 2000 ms, and prints across a dry and a wet bed just after a walk and 5 s later,
 // and writes art-source/build/review/look-soilwear-sheet.png (git-ignored).
+// Steps 12.8 and 12.10 (hedge gaps, grown trees back): LOOK_HEDGES=1 shoots no spots; on a
+// frozen clock it crops at zoom 2 each hedge gap with the player standing near it and the
+// ten new edge trees, and writes art-source/build/review/look-hedgerows-sheet.png
+// (git-ignored).
 // Step 12.14 (path edging): LOOK_PATHEDGE=1 shoots no spots; on a frozen clock it crops at
 // zoom 2 the east road's west end and its bend, and the north and south exit paths, and
 // writes art-source/build/review/look-pathedge-sheet.png (git-ignored).
@@ -148,6 +152,7 @@ const trees2 = process.env.LOOK_TREES2 === "1";
 const cottage = process.env.LOOK_COTTAGE === "1";
 const debris = process.env.LOOK_DEBRIS === "1";
 const pathedge = process.env.LOOK_PATHEDGE === "1";
+const hedges = process.env.LOOK_HEDGES === "1";
 const soilwear = process.env.LOOK_SOILWEAR === "1";
 // LOOK_SAPLINGS: the block's rows (kinds) and columns (stages, then a stump).
 const SAPLING_KINDS = ["oak", "maple", "pine", "mahogany"];
@@ -320,6 +325,7 @@ await farm((g, f) => f.scene.restart({ map: "farm" }));
 await sleepMs(1500);
 const SPOTS =
   touch ||
+  hedges ||
   ambient ||
   fixes ||
   edges ||
@@ -543,6 +549,7 @@ if (trees2) await trees2Sheet();
 if (cottage) await cottageSheet();
 if (debris) await debrisSheet();
 if (pathedge) await pathEdgeSheet();
+if (hedges) await hedgesSheet();
 if (soilwear) await soilWearSheet();
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
 if (errs.length) log(`console errors:\n  ${errs.join("\n  ")}`);
@@ -1618,6 +1625,99 @@ async function cottageSheet() {
  * where they meet the grass: the east road's west end and its bend, and the north and
  * south exit paths.
  */
+async function hedgesSheet() {
+  const map = JSON.parse(readFileSync("src/content/maps/farm.json", "utf8"));
+  const gaps = [
+    ["west", 20, 25],
+    ["west", 46, 50],
+    ["east", 25, 29],
+    ["east", 40, 44],
+  ];
+  const first = map.nextobjectid - 10;
+  const trees = map.layers
+    .find((l) => l.name === "markers")
+    .objects.filter((o) => o.type === "tree" && o.id >= first)
+    .map((o) => ({
+      x: o.x / 16,
+      y: o.y / 16,
+      kind: o.properties.find((q) => q.name === "kind").value,
+    }));
+  await farm((g, f, s) => {
+    s.day.clock.minutes = 600;
+  });
+  const shotAt = async (tx, ty, w, h, px, py) => {
+    const zoom = await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        f.pos.x = a.px * 16 + 8;
+        f.pos.y = a.py * 16 + 8;
+        c.stopFollow();
+        c.removeBounds();
+        c.centerOn(a.cx, a.cy);
+        if (f.touch) f.touch.frozenAt = 0;
+        if (f.ambient) f.ambient.frozenAt = 0;
+        return c.zoom;
+      },
+      { cx: tx * 16, cy: ty * 16, px, py },
+    );
+    await sleepMs(300);
+    const clip = {
+      x: Math.round(640 - (w * zoom) / 2),
+      y: Math.round(400 - (h * zoom) / 2),
+      width: w * zoom,
+      height: h * zoom,
+    };
+    return (await p.screenshot({ clip })).toString("base64");
+  };
+  const rows = [];
+  for (const [side, y0, y1] of gaps) {
+    const mid = (y0 + y1) / 2 + 0.5;
+    const cx = side === "west" ? 4.5 : 75.5;
+    const px = side === "west" ? 5 : 74;
+    rows.push([
+      `${side} gap, rows ${y0} to ${y1}`,
+      [
+        await shotAt(
+          cx,
+          mid,
+          200,
+          (y1 - y0 + 1) * 16 + 80,
+          px,
+          Math.floor(mid),
+        ),
+      ],
+    ]);
+  }
+  const crops = [];
+  for (const t of trees)
+    crops.push(
+      await shotAt(
+        t.x + 0.5,
+        t.y - 1,
+        80,
+        100,
+        t.x + (t.x < 40 ? 3 : -3),
+        t.y + 1,
+      ),
+    );
+  rows.push([
+    `new trees (${trees.map((t) => t.kind).join(", ")})`,
+    crops.slice(0, 5),
+  ]);
+  rows.push(["", crops.slice(5)]);
+  await farm((g, f) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+  });
+  await writeSheet(
+    rows,
+    [],
+    "art-source/build/review/look-hedgerows-sheet.png",
+    1,
+  );
+  log("hedges: art-source/build/review/look-hedgerows-sheet.png");
+}
+
 async function pathEdgeSheet() {
   await farm((g, f, s) => {
     s.day.clock.minutes = 600;

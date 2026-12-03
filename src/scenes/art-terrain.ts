@@ -14,6 +14,7 @@ import {
   WOOD_MARGIN,
   type WoodTree,
 } from "../core/edgewoods";
+import { inHedgeGap } from "../core/boundaries";
 import { lilyPads } from "../core/lilypads";
 import {
   glintSpots,
@@ -822,6 +823,7 @@ function paintMargin(env: MapArtEnv): void {
     4,
     PATH_END_ROWS,
   )) {
+    if (openGap(env, t.x, t.y)) continue;
     if (t.y >= 0) {
       addWoodTree(env, t);
       continue;
@@ -858,6 +860,11 @@ export const FLOOR_KEYS = [
 /** How dark the woodland floor is: a multiply over the grass (deep green shade). */
 export const FLOOR_SHADE = "rgb(92, 104, 96)";
 
+/** Whether a cell lies in a hedge gap of the standard farm (step 12.8): no tree stands. */
+function openGap(env: MapArtEnv, x: number, y: number): boolean {
+  return env.mapId === "farm" && inHedgeGap(x, y, env.width);
+}
+
 /**
  * The farm's edge woods (tile id 6) as big depth sorted tree sprites on a thinned,
  * staggered set of cells (`pickWoodTrees`), over a dark woodland floor. Only on a farm
@@ -891,7 +898,7 @@ function paintWoods(env: MapArtEnv): boolean {
       if (isWood(x, y)) ctx.fillRect(x * ts, y * ts, ts, ts);
   ctx.restore();
   for (const t of pickWoodTrees(env.width, env.height, isWood, env.rand))
-    addWoodTree(env, t);
+    if (!openGap(env, t.x, t.y)) addWoodTree(env, t);
   paintMargin(env);
   return true;
 }

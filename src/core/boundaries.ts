@@ -11,6 +11,10 @@ import type { CellRand } from "./edgewoods";
  *   (an exit), up to `HEDGE_RUN` cells, only where the cell is wood and the cell north of
  *   it is not: tiles that already block.
  *
+ * - **The hedge gaps (step 12.8):** `HEDGE_GAPS`, a few stretches of the west and east edge
+ *   woods where no tree stands (`inHedgeGap`) and a hedgerow runs down the inner column
+ *   instead, an end piece at each end. The tiles stay wood and still block.
+ *
  * Step 11.3's drystone wall round the house yard was removed at step 11.8a (owner,
  * 2026-12-02: the farm is not blocked by things); its pictures stay in the sheet.
  */
@@ -44,6 +48,48 @@ export const FENCE_WEST = 1;
 export const FENCE_EAST = 2;
 /** The most cells a hedgerow runs from an exit's side. */
 export const HEDGE_RUN = 4;
+
+/**
+ * The open gaps in the standard farm's edge woods (note 119 step 12.8, owner ruling
+ * 2026-12-03): a side and an inclusive range of rows, 4 to 6 rows each. Kept as data here
+ * (not map markers) because they only choose which picture stands on wood tiles that
+ * already block: the map, its collision and its rules are untouched. They sit away from
+ * the exits (Forest and delta at x 44 to 48, Hearthwell east at rows 12 to 16), the
+ * cave and the cliff, and on the sides the yard faces.
+ */
+export interface HedgeGap {
+  side: "west" | "east";
+  y0: number;
+  y1: number;
+}
+export const HEDGE_GAPS: readonly HedgeGap[] = [
+  { side: "west", y0: 20, y1: 25 },
+  { side: "west", y0: 46, y1: 50 },
+  { side: "east", y0: 25, y1: 29 },
+  { side: "east", y0: 40, y1: 44 },
+];
+
+/** Columns of the edge woods on each side of the standard farm (2 wide). */
+const WOOD_COLS = 2;
+
+/**
+ * Whether a cell, in map coordinates, is in a gap or the margin woods drawn straight
+ * behind it (`WOOD_COLS` past the map's edge): no tree sprite stands there, so ground
+ * shows behind the hedge.
+ */
+export function inHedgeGap(
+  x: number,
+  y: number,
+  width: number,
+  gaps: readonly HedgeGap[] = HEDGE_GAPS,
+): boolean {
+  return gaps.some((g) => {
+    if (y < g.y0 || y > g.y1) return false;
+    return g.side === "west"
+      ? x >= -WOOD_COLS && x < WOOD_COLS
+      : x >= width - WOOD_COLS && x < width + WOOD_COLS;
+  });
+}
 
 /** Salts for the separate draws. */
 const SALT = { post: 83, hedge: 84 } as const;
@@ -107,6 +153,7 @@ export function farmBoundaries(
       });
   }
   pieces.push(...hedgerows(width, height, isWood, rand));
+  pieces.push(...gapHedges(width, isWood, rand));
   return { fence, pieces };
 }
 
@@ -137,6 +184,31 @@ function fenceOf(
   }
   if (north === 0 || north > house.door.y) return undefined;
   return { west, east, row: north - 1 };
+}
+
+/**
+ * A hedgerow down the inner column of each gap (west x 1, east x width - 2), top to bottom,
+ * an end piece at each end, only on wood cells. The pictures run east to west, so on a
+ * side they stack as a column of rounded lengths, each one a row, depth sorted.
+ */
+function gapHedges(
+  width: number,
+  isWood: (x: number, y: number) => boolean,
+  rand: CellRand,
+): PlacedBoundary[] {
+  const out: PlacedBoundary[] = [];
+  for (const g of HEDGE_GAPS) {
+    const col = g.side === "west" ? WOOD_COLS - 1 : width - WOOD_COLS;
+    for (let y = g.y0; y <= g.y1; y++) {
+      if (!isWood(col, y)) continue;
+      let art: BoundaryArt;
+      if (y === g.y0) art = "hedge-end-l";
+      else if (y === g.y1) art = "hedge-end-r";
+      else art = rand(col, y, SALT.hedge) < 0.5 ? "hedge-a" : "hedge-b";
+      out.push({ art, cx: col + 0.5, row: y, sorted: true });
+    }
+  }
+  return out;
 }
 
 /** Hedgerows on the woods' inner row each side of every gap in the bottom edge. */
