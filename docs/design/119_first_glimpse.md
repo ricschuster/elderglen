@@ -320,6 +320,14 @@ tags until their art lands (`GLIMPSE_ART` in `src/core/nametags.ts`).
 23. **Meadow flower sway:** the wildflowers on their own layer so they can sway in a gust
     (11.7b).
 
+Rulings for 12.8 and 12.10 (owner, 2026-12-03):
+
+- **12.8:** 3 or 4 open gaps in the edge woods, each 4 to 6 tiles long, on the west and east
+  edges, away from the exits and the cave. Collision stays: each gap still blocks, with a
+  hedgerow standing in it.
+- **12.10:** about 10 grown trees back on the farm edges (about half the wood lost at step
+  10.5, day 1 wood near 2,920), out of the way of the open farm.
+
 ## Built
 
 The built log is in `119_first_glimpse_built.md` (split 2026-12-02). Build agents read only
