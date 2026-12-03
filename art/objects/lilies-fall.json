@@ -1,0 +1,17 @@
+{
+  "cell": [14, 11],
+  "names": [
+    "lily-fall-a",
+    "lily-fall-b",
+    "lily-fall-c",
+    "lily-fall-d",
+    "lily-fall-e"
+  ],
+  "anchors": {
+    "lily-fall-a": [7, 5],
+    "lily-fall-b": [6, 6],
+    "lily-fall-c": [7, 7],
+    "lily-fall-d": [7, 5],
+    "lily-fall-e": [6, 6]
+  }
+}

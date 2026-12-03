@@ -1,0 +1,33 @@
+{
+  "cell": [16, 32],
+  "names": [
+    "boundary-fall-wall-a",
+    "boundary-fall-wall-b",
+    "boundary-fall-wall-end-l",
+    "boundary-fall-wall-end-r",
+    "boundary-fall-wall-side-a",
+    "boundary-fall-wall-side-b",
+    "boundary-fall-post-a",
+    "boundary-fall-post-b",
+    "boundary-fall-rail",
+    "boundary-fall-hedge-a",
+    "boundary-fall-hedge-b",
+    "boundary-fall-hedge-end-l",
+    "boundary-fall-hedge-end-r"
+  ],
+  "anchors": {
+    "boundary-fall-wall-a": [8, 31],
+    "boundary-fall-wall-b": [8, 31],
+    "boundary-fall-wall-end-l": [8, 31],
+    "boundary-fall-wall-end-r": [8, 31],
+    "boundary-fall-wall-side-a": [8, 31],
+    "boundary-fall-wall-side-b": [8, 31],
+    "boundary-fall-post-a": [8, 31],
+    "boundary-fall-post-b": [8, 31],
+    "boundary-fall-rail": [8, 31],
+    "boundary-fall-hedge-a": [8, 31],
+    "boundary-fall-hedge-b": [8, 31],
+    "boundary-fall-hedge-end-l": [8, 31],
+    "boundary-fall-hedge-end-r": [8, 31]
+  }
+}

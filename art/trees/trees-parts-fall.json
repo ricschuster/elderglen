@@ -1,0 +1,23 @@
+{
+  "cell": [48, 80],
+  "names": [
+    "tree-oak-grown-fall-trunk",
+    "tree-oak-grown-fall-crown",
+    "tree-birch-grown-fall-trunk",
+    "tree-birch-grown-fall-crown",
+    "tree-pine-grown-fall-trunk",
+    "tree-pine-grown-fall-crown",
+    "tree-yew-grown-fall-trunk",
+    "tree-yew-grown-fall-crown"
+  ],
+  "anchors": {
+    "tree-oak-grown-fall-trunk": [24, 79],
+    "tree-oak-grown-fall-crown": [24, 79],
+    "tree-birch-grown-fall-trunk": [24, 79],
+    "tree-birch-grown-fall-crown": [24, 79],
+    "tree-pine-grown-fall-trunk": [24, 79],
+    "tree-pine-grown-fall-crown": [24, 79],
+    "tree-yew-grown-fall-trunk": [24, 79],
+    "tree-yew-grown-fall-crown": [24, 79]
+  }
+}

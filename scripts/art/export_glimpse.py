@@ -5,10 +5,11 @@ Reads the indexed source PNGs in art-source/ and writes RGBA sheets with their n
 name files into art/, rendered on the `home` palette variant
 (art-source/palette/elderglen-home.gpl), the same way `px render --palette home` does
 (px.read_indexed, px.variant_palette, px.to_rgba). Each sheet is written once per season in
-SEASONS: spring on `home`, summer on `home-summer` (note 119 step 12.11: the spring
-pictures recoloured, ADR 0019 seasons as variants). The tables below name the spring keys;
-the summer sheets have the same layout, `summer` in place of `spring` in every sheet name
-and key (art/trees/trees-summer.png, tree-oak-grown-summer, and so on). Rerunnable and deterministic: the same
+SEASONS: spring on `home`, summer on `home-summer`, fall on `home-fall`, winter on
+`home-winter` (note 119 step 12.11, note 120 package 2: the spring pictures recoloured,
+ADR 0019 seasons as variants). The tables below name the spring keys; the other seasons'
+sheets have the same layout, the season in place of `spring` in every sheet name and key
+(art/trees/trees-summer.png, tree-oak-grown-fall, and so on). Rerunnable and deterministic: the same
 sources always give byte identical files. `npm run art:export` runs it and then Prettier
 over the name files.
 
@@ -122,8 +123,10 @@ OUT = os.path.join(ROOT, "art")
 sys.path.insert(0, os.path.join(SRC, "tools"))
 import px  # noqa: E402  (art-source/tools/px.py: palette, reading, recolour tables)
 
-# Season, palette variant: every sheet is written once per season (step 12.11).
-SEASONS = [("spring", "home"), ("summer", "home-summer")]
+# Season, palette variant: every sheet is written once per season (step 12.11; fall and
+# winter since note 120 package 2).
+SEASONS = [("spring", "home"), ("summer", "home-summer"), ("fall", "home-fall"),
+           ("winter", "home-winter")]
 SEASON = "spring"  # the season being written; write() renames the spring keys to it
 
 

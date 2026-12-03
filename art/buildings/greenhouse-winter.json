@@ -1,0 +1,8 @@
+{
+  "cell": [96, 76],
+  "names": ["building-greenhouse-ruin-winter", "building-greenhouse-winter"],
+  "anchors": {
+    "building-greenhouse-ruin-winter": [48, 75],
+    "building-greenhouse-winter": [48, 75]
+  }
+}
