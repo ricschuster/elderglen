@@ -104,6 +104,11 @@
 // tree stays opaque. With LOOK_BEFORE=<tag> it writes art-source/build/review/
 // look-trees2-sheet.png, that tag's rows over this run's (the before run with src/
 // stashed).
+// Step 12.15 and 12.20 (cottage details, mailbox shadow and flag): LOOK_COTTAGE=1 shoots no
+// spots; on a frozen clock it crops at zoom 2 the chimney's smoke over 3 s and in a gust,
+// the water butt, the woodpile, the mailbox beside the bin flag down and flag up, and the
+// cottage at 19:30, 20:30 and 22:00 (windows lit), and writes
+// art-source/build/review/look-cottage-sheet.png (git-ignored).
 //   node scripts/playtest/look-grass.mjs
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
@@ -129,6 +134,7 @@ const cliff = process.env.LOOK_CLIFF === "1";
 const nameTags = process.env.LOOK_TAGS === "1";
 const saplings = process.env.LOOK_SAPLINGS === "1";
 const trees2 = process.env.LOOK_TREES2 === "1";
+const cottage = process.env.LOOK_COTTAGE === "1";
 // LOOK_SAPLINGS: the block's rows (kinds) and columns (stages, then a stump).
 const SAPLING_KINDS = ["oak", "maple", "pine", "mahogany"];
 const SAPLING_XS = [52, 54, 56, 58, 60];
@@ -299,7 +305,15 @@ if (saplings)
 await farm((g, f) => f.scene.restart({ map: "farm" }));
 await sleepMs(1500);
 const SPOTS =
-  touch || ambient || fixes || edges || cliff || nameTags || saplings || trees2
+  touch ||
+  ambient ||
+  fixes ||
+  edges ||
+  cliff ||
+  nameTags ||
+  saplings ||
+  trees2 ||
+  cottage
     ? []
     : meadows
       ? [
@@ -512,6 +526,7 @@ if (edges) await edgesSheet();
 if (cliff) await cliffSheet();
 if (nameTags) await tagsSheet();
 if (trees2) await trees2Sheet();
+if (cottage) await cottageSheet();
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
 if (errs.length) log(`console errors:\n  ${errs.join("\n  ")}`);
 else log("console errors: 0");
@@ -1274,6 +1289,155 @@ async function fixesSheet() {
     1,
   );
   log("fixes: art-source/build/review/look-fixes-sheet.png");
+}
+
+/**
+ * LOOK_COTTAGE (note 119 step 12.15 and 12.20): zoom 2 crops of the cottage's details on
+ * a frozen clock, the player out of the way: the chimney's smoke every 600 ms over 3 s and
+ * while a gust passes it, the water butt and the woodpile by day, the mailbox by the bin
+ * with its flag down and up, and the cottage at 19:30, 20:30 and 22:00. Checks the
+ * windows are dark by day and lit at night by reading the cottage's lit pane sprites.
+ */
+async function cottageSheet() {
+  await farm((g, f, s) => {
+    s.day.clock.minutes = 600;
+    f.pos.x = 30 * 16;
+    f.pos.y = 34 * 16;
+  });
+  await sleepMs(400);
+  const info = await farm((g, f) => {
+    const wind = f.ambient.wind;
+    const at = f.ambient.smokeAt;
+    if (!wind || !at) return undefined;
+    // A moment a gust blows hard at the chimney, and the way it blows.
+    let gust;
+    for (let t = 0; t < 4 * wind.cycle && !gust; t += 100)
+      if (Math.abs(wind.strength(t, at.x, at.y)) > 0.9) gust = t;
+    const mail = f.map.services.find((m) => m.kind === "mailbox");
+    return {
+      at,
+      gust,
+      dir: gust === undefined ? 0 : Math.sign(wind.strength(gust, at.x, at.y)),
+      mail: mail && { x: (mail.x + 0.5) * 16, y: mail.y * 16 + 4 },
+      lit: f.ambient.lit.length,
+    };
+  });
+  if (!info) {
+    log("cottage: no ambient sources or no cottage drawn");
+    return;
+  }
+  log(
+    `cottage: smoke at ${info.at.x},${info.at.y}, gust at ${info.gust} (${info.dir}), ${info.lit} lit windows`,
+  );
+  const shotAt = async (cx, cy, w, h, t) => {
+    const zoom = await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        c.stopFollow();
+        c.removeBounds();
+        c.centerOn(a.cx, a.cy);
+        if (f.touch) f.touch.frozenAt = a.t;
+        if (f.ambient) f.ambient.frozenAt = a.t;
+        return c.zoom;
+      },
+      { cx, cy, t },
+    );
+    await sleepMs(220);
+    const clip = {
+      x: Math.round(640 - (w * zoom) / 2),
+      y: Math.round(400 - (h * zoom) / 2),
+      width: w * zoom,
+      height: h * zoom,
+    };
+    return (await p.screenshot({ clip })).toString("base64");
+  };
+  const save = (name, shot) =>
+    writeFileSync(
+      `${OUT}/shots/${TAG}-cottage-${name}.png`,
+      Buffer.from(shot, "base64"),
+    );
+  const rows = [];
+  const sx = info.at.x;
+  const sy = info.at.y + 24;
+  const calm = [];
+  for (let k = 0; k < 6; k++) calm.push(await shotAt(sx, sy, 72, 96, k * 600));
+  rows.push(["smoke, calm", calm, calm.map((_, k) => `${k * 600} ms`)]);
+  if (info.gust !== undefined) {
+    const blow = [];
+    for (let k = 0; k < 6; k++)
+      blow.push(await shotAt(sx, sy, 72, 96, info.gust + k * 400));
+    rows.push([
+      `smoke, gust ${info.dir > 0 ? "east" : "west"}`,
+      blow,
+      blow.map((_, k) => `+${k * 400} ms`),
+    ]);
+  }
+  const L = 929;
+  const T = 122;
+  const day = [
+    await shotAt(L + 10, T + 56, 40, 40, 0),
+    await shotAt(L + 108, T + 58, 40, 40, 0),
+  ];
+  rows.push(["butt, pile", day, ["butt", "woodpile"], 3]);
+  const mailShots = [];
+  const mailClose = [];
+  for (const up of [false, true]) {
+    await farm(
+      (g, f, s, a) => {
+        const mail = s.players.get("p1").mail;
+        mail.load([]);
+        if (a.up) {
+          mail.queue("look-cottage", 0);
+          mail.deliver(1);
+        }
+        f.render();
+      },
+      { up },
+    );
+    mailShots.push(await shotAt(info.mail.x - 22, info.mail.y - 2, 112, 72, 0));
+    mailClose.push(await shotAt(info.mail.x, info.mail.y - 2, 32, 32, 0));
+  }
+  await farm((g, f, s) => {
+    s.players.get("p1").mail.load([]);
+    f.render();
+  });
+  rows.push(["mailbox, bin", mailShots, ["flag down", "flag up"]]);
+  rows.push(["mailbox close", mailClose, ["flag down", "flag up"], 3]);
+  const dusk = [];
+  for (const [label, minutes] of [
+    ["10:00", 600],
+    ["19:30", 1170],
+    ["20:30", 1230],
+    ["22:00", 1320],
+  ]) {
+    await farm(
+      (g, f, s, a) => {
+        s.day.clock.minutes = a.minutes;
+      },
+      { minutes },
+    );
+    await sleepMs(300);
+    const lit = await farm((g, f) =>
+      f.ambient.lit.map((i) => [i.visible, Math.round(i.alpha * 100) / 100]),
+    );
+    log(`cottage: ${label} lit panes ${JSON.stringify(lit)}`);
+    const shot = await shotAt(L + 59, T + 50, 130, 90, 0);
+    save(`dusk-${minutes}`, shot);
+    dusk.push(shot);
+  }
+  rows.push(["cottage dusk", dusk, ["10:00", "19:30", "20:30", "22:00"]]);
+  await farm((g, f, s) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+    s.day.clock.minutes = 600;
+  });
+  await writeSheet(
+    rows,
+    [],
+    "art-source/build/review/look-cottage-sheet.png",
+    1,
+  );
+  log("cottage: art-source/build/review/look-cottage-sheet.png");
 }
 
 /**

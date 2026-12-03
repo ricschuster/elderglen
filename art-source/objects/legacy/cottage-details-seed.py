@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "tools"))
 import numpy as np  # noqa: E402
 import px  # noqa: E402
 
-LETTER = {"H": "siding", "K": "stone", "X": "water", "B": "bark", "M": "timber",
+LETTER = {"n": "linen", "H": "siding", "K": "stone", "X": "water", "B": "bark", "M": "timber",
           "c": "cloth", "y": "bloom", "v": "silver", "A": "paint"}
 
 
@@ -130,15 +130,19 @@ def woodpile():
 
 
 def smoke():
-    """Three soft puffs on the cool silver grey: a lit core, a shaded rim, no outline."""
-    for name, w, h in (("smoke-a", 5, 5), ("smoke-b", 7, 6), ("smoke-c", 9, 8)):
+    """Three soft puffs, a pale `linen` core in a cool `silver` grey rim, no outline."""
+    for name, w, h in (("smoke-a", 6, 5), ("smoke-b", 8, 7), ("smoke-c", 11, 9)):
         c = Canvas(w, h)
         cx, cy = (w - 1) / 2, (h - 1) / 2 + 0.2
         for y in range(h):
             for x in range(w):
                 d = ((x - cx) / (w / 2)) ** 2 + ((y - cy) / (h / 2)) ** 2
-                if d <= 0.78:
-                    c.put(x, y, "v", 4 if d < 0.34 and x <= cx + 1 else 3)
+                if d <= 0.8:
+                    core = d < 0.4 and x <= cx + 1
+                    if core:
+                        c.put(x, y, "n", 3)
+                    else:
+                        c.put(x, y, "v", 4 if d < 0.62 else 3)
         c.save(name)
 
 
@@ -159,6 +163,8 @@ def mailbox():
     """The mailbox 19 by 22: the old box and post moved right by 2, a bright `cloth` flag."""
     for name, up in (("mailbox", False), ("mailbox-flag", True)):
         old = px.read_indexed(os.path.join(ROOT, name + ".png"))
+        if old.shape[1] == 19:
+            continue  # already redrawn
         a = np.zeros((22, 19), np.uint8)
         # drop the old paint flag (A ramp) and shift the rest right by 2
         flag = {px.INDEX_OF[("paint", s)] for s in range(6)}

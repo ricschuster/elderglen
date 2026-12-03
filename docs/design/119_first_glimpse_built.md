@@ -1493,3 +1493,37 @@ same shape: what was built, numbers, tests, the review image and its command, we
   - Butterflies are small (7 px): a blue one in a thick flower patch is still easy to lose.
   - Crown perches use the edge woods only; the felled or grown farm trees are live and
     not offered. A bird stays solid when a wood tree fades over the player.
+- **Step 12.15, cottage details, and 12.20, mailbox shadow and flag (2026-12-03).** As
+  ruled. Look only: no rule, collision, save or map change; nothing turns, offsets are
+  whole pixels; spring farm with the glimpse art on only.
+  - **Smoke** (`src/core/cottagelook.ts`): five puffs in a 4.2 s cycle, each rising 30 px
+    through three pictures (`smoke-spring-a..c`, a `linen` core in a `silver` rim) and
+    fading (alpha 0.75 at most). In a gust (`WindField.strength` at the chimney) a puff
+    drifts the gust's way up to 7 px, more the higher it is. Hours 06:00 to midnight, 30
+    minutes of thinning each end: the fire is laid at dawn, when the day starts, and burns
+    down by bedtime. `Ambient` steps it.
+  - **Lit windows:** `cottage-lit-spring` (8 by 4, `bloom` panes) over both windows' glass
+    at depth 1002 (over the dusk wash), with a faint code drawn warm spill under each.
+    `windowGlow(darkness)` is 0 up to darkness 0.1 (19:09), full at 0.6 (19:54), in
+    sixteenths, from the same `darkness` the wash uses.
+  - **Butt and woodpile:** `water-butt` (15 by 19, `siding` barrel, `stone` hoops, a
+    downpipe) at the left corner, `woodpile` (18 by 12) at the right end, feet on picture
+    row 67, sorted in front of the walls, on tiles already blocked (58,10 to 59,11 and 64,10
+    to 65,11): no tile changed. `COTTAGE_DETAILS` holds the spots; a test checks them.
+  - **Mailbox:** redrawn 19 by 22 (box and post 2 px right) with a bright `cloth` red flag
+    (3 by 5 up on its arm, 2 by 4 down), not the muted `paint`.
+  - **Shadows:** `shadowShape` (`src/core/shadow.ts`) and `footShadow(scene, cx, footY,
+    footWidth)` (`src/scenes/shadows.ts`): a flat ellipse 4 px wider than the foot, two
+    bands of one dark tone (alpha 0.14 and 0.12), centred on the foot line, depth 5.5 (over
+    soil, under standing things). Under the mailbox, butt and woodpile; 12.17 reuses it.
+  - Sources: `art-source/objects/legacy/cottage-details-seed.py`; `npm run art:export` adds
+    keys to `objects-spring` and `ambient-spring`.
+  Tests: `tests/cottagelook.test.ts` (12: smoke seeded, whole pixels, rises, grows, fades,
+  drifts with a gust, off out of hours; glow 0 by day, rising, full at night; shadow shape)
+  and one in `tests/cottage.test.ts`. Review: `art-source/build/review/look-cottage-sheet.png`
+  and `cottage-details-4x.png` (git-ignored), from `LOOK_COTTAGE=1 node
+  scripts/playtest/look-grass.mjs`; 0 console errors. Weak spots:
+  - The smoke is faint over bright grass and reads best on the dark thatch; it ignores rain.
+  - The flag is 3 px wide at most (the picture's room): a red speck at zoom 1.
+  - The spill is a drawn ellipse, not a stamp, and lies over the doorstep too.
+  - The downpipe ends at the butt's rim; it does not run up to the eaves.

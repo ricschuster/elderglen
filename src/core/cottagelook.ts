@@ -21,7 +21,7 @@ export const SMOKE = {
   riseMs: 4200,
   rise: 30,
   wind: 7,
-  maxAlpha: 0.62,
+  maxAlpha: 0.75,
   hours: [6 * 60, 24 * 60] as const,
   fadeMin: 30,
 } as const;
