@@ -44,8 +44,13 @@
 // large pond, under the pine stand, one in open grass and plain grass, at zoom 2, then a
 // sunlit lawn whole at zoom 1, `-z1-lawn` (LOOK_TAG=look-meadows-after LOOK_MEADOWS=1; the
 // before shots with the previous painter checked out).
+// Step 11.7a (touch): LOOK_TOUCH=1 shoots no spots; it checks the real triggers (feet on
+// a weed, feet under a big tree) and then, on a clock frozen by `touch.frozenAt`, crops
+// frames at 0, 80, 160, 240 and 320 ms of a weed rustle, a young tree (bush) rustle, a
+// chop shake and a shake with the tree faded over the player, and writes them as one
+// sheet, art-source/build/review/look-touch-sheet.png (zoom 2 crops shown at 2x).
 //   node scripts/playtest/look-grass.mjs
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
 
 const soil = process.env.LOOK_SOIL === "1";
@@ -60,6 +65,7 @@ const north = process.env.LOOK_NORTH === "1";
 const walls = process.env.LOOK_WALLS === "1";
 const cropBed = process.env.LOOK_CROPS === "1";
 const meadows = process.env.LOOK_MEADOWS === "1";
+const touch = process.env.LOOK_TOUCH === "1";
 // LOOK_CROPS: a crop per row, leaf set first, then the root set.
 const BED_CROPS = [
   "tomato",
@@ -202,99 +208,101 @@ if (cropBed)
   );
 await farm((g, f) => f.scene.restart({ map: "farm" }));
 await sleepMs(1500);
-const SPOTS = meadows
-  ? [
-      ["edge", 5, 21],
-      ["pond", 35, 47],
-      ["trees", 8, 47],
-      ["open", 28, 59],
-      ["plain", 56, 30],
-    ]
-  : off
-    ? [["off-yard", 62, 16]]
-    : cropBed
-      ? [
-          ["bed", 60, 24],
-          ["bed-near", 64, 23],
-          ["bin", 66, 15],
-        ]
-      : walls
+const SPOTS = touch
+  ? []
+  : meadows
+    ? [
+        ["edge", 5, 21],
+        ["pond", 35, 47],
+        ["trees", 8, 47],
+        ["open", 28, 59],
+        ["plain", 56, 30],
+      ]
+    : off
+      ? [["off-yard", 62, 16]]
+      : cropBed
         ? [
-            ["gate", 62, 15],
-            ["fence", 62, 5],
-            ["corner-west", 55, 13],
-            ["corner-east", 70, 13],
-            ["behind", 58, 11],
+            ["bed", 60, 24],
+            ["bed-near", 64, 23],
+            ["bin", 66, 15],
           ]
-        : north
+        : walls
           ? [
-              ["west", 12, 6],
-              ["mid", 26, 6],
-              ["cave", 38, 7],
-              ["cave-front", 38, 4],
-              ["gap", 46, 6],
-              ["corner-west", 3, 6],
-              ["corner-east", 76, 6],
+              ["gate", 62, 15],
+              ["fence", 62, 5],
+              ["corner-west", 55, 13],
+              ["corner-east", 70, 13],
+              ["behind", 58, 11],
             ]
-          : greenhouse
+          : north
             ? [
-                ["ruin", 27, 16],
-                ["ruin-behind", 27, 9],
+                ["west", 12, 6],
+                ["mid", 26, 6],
+                ["cave", 38, 7],
+                ["cave-front", 38, 4],
+                ["gap", 46, 6],
+                ["corner-west", 3, 6],
+                ["corner-east", 76, 6],
               ]
-            : glimpse
+            : greenhouse
               ? [
-                  ["yard", 62, 16],
-                  ["mid", 38, 32],
-                  ["stone-field", 63, 50],
-                  ["pines", 11, 43],
-                  ["pond-small", 73, 26],
-                  ["pond-big", 37, 62],
-                  ["woods-south", 50, 63],
-                  ["woods-east", 78, 40],
-                  ["north-greenhouse", 30, 14],
-                  ["north-cave", 38, 5],
-                  ["beds", 68, 27],
+                  ["ruin", 27, 16],
+                  ["ruin-behind", 27, 9],
                 ]
-              : stumps
+              : glimpse
                 ? [
-                    ["stand", 11, 41],
-                    ["east", 48, 41],
-                    ["behind", 48, 43],
-                    ["front", 49, 46],
+                    ["yard", 62, 16],
+                    ["mid", 38, 32],
+                    ["stone-field", 63, 50],
+                    ["pines", 11, 43],
+                    ["pond-small", 73, 26],
+                    ["pond-big", 37, 62],
+                    ["woods-south", 50, 63],
+                    ["woods-east", 78, 40],
+                    ["north-greenhouse", 30, 14],
+                    ["north-cave", 38, 5],
+                    ["beds", 68, 27],
                   ]
-                : rocks
+                : stumps
                   ? [
-                      ["stone-field", 63, 50],
-                      ["meadow", 40, 25],
-                      ["yard", 62, 16],
+                      ["stand", 11, 41],
+                      ["east", 48, 41],
+                      ["behind", 48, 43],
+                      ["front", 49, 46],
                     ]
-                  : pines
+                  : rocks
                     ? [
-                        ["pines-north", 12, 33],
-                        ["pines-mid", 11, 43],
-                        ["pines-south", 18, 55],
+                        ["stone-field", 63, 50],
+                        ["meadow", 40, 25],
+                        ["yard", 62, 16],
                       ]
-                    : ponds
+                    : pines
                       ? [
-                          ["pond-small", 73, 26],
-                          ["pond-big", 37, 62],
+                          ["pines-north", 12, 33],
+                          ["pines-mid", 11, 43],
+                          ["pines-south", 18, 55],
                         ]
-                      : soil
+                      : ponds
                         ? [
-                            ["earth", 62, 47],
-                            ["grass", 68, 24],
+                            ["pond-small", 73, 26],
+                            ["pond-big", 37, 62],
                           ]
-                        : [
-                            ["1-yard", 62, 16],
-                            ["2-beds-grass", 68, 27],
-                            ["3-beds-edge", 46, 22],
-                            ["4-mid", 38, 32],
-                            ["5-west", 10, 40],
-                            ["6-stone-field", 63, 50],
-                            ["7-north", 36, 10],
-                            ["8-south-pond", 20, 52],
-                            ["9-meadow", 64, 8],
-                          ];
+                        : soil
+                          ? [
+                              ["earth", 62, 47],
+                              ["grass", 68, 24],
+                            ]
+                          : [
+                              ["1-yard", 62, 16],
+                              ["2-beds-grass", 68, 27],
+                              ["3-beds-edge", 46, 22],
+                              ["4-mid", 38, 32],
+                              ["5-west", 10, 40],
+                              ["6-stone-field", 63, 50],
+                              ["7-north", 36, 10],
+                              ["8-south-pond", 20, 52],
+                              ["9-meadow", 64, 8],
+                            ];
 async function shoot(spots) {
   for (const [tag, x, y] of spots) {
     await farm(
@@ -402,7 +410,183 @@ if (glimpse) {
   writeFileSync(`${OUT}/shots/${TAG}-overview.json`, JSON.stringify(view));
   log("overview: shot");
 }
+if (touch) await touchSheet();
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
 if (errs.length) log(`console errors:\n  ${errs.join("\n  ")}`);
 else log("console errors: 0");
 await b.close();
+
+/**
+ * LOOK_TOUCH: frames of each wobble on a frozen clock, cropped round the sprite, as one
+ * sheet. Rows: weed rustle, bush rustle, chop shake, shake under the faded tree.
+ */
+async function touchSheet() {
+  const FRAMES = [0, 80, 160, 240, 320];
+  const BASE = 100000;
+  // Pick a weed, a big tree with room round it, and plant a young tree beside the weed.
+  const pick = await farm((g, f, s) => {
+    const entries = [...f.touch.entries.entries()];
+    const free = (x, y) =>
+      !s.trees.at(x, y) &&
+      !s.weeds.at?.(x, y) &&
+      !f.rocks()?.at(x, y) &&
+      !f.tileBlocked(x, y);
+    const weed = entries
+      .map(([k]) => k)
+      .filter((k) => k.startsWith("w:"))
+      .map((k) => k.slice(2).split(",").map(Number))
+      .find(([x, y]) => x > 20 && x < 70 && y > 18 && y < 55 && free(x + 2, y));
+    const tree = entries
+      .filter(([k, e]) => k.startsWith("t:") && e.kind === "tree" && e.pivot)
+      .map(([k]) => k.slice(2).split(",").map(Number))
+      .find(([x, y]) => free(x, y + 1) && free(x, y + 2) && free(x + 1, y + 1));
+    const bush = weed && [weed[0] + 2, weed[1]];
+    if (bush) {
+      s.trees.add(bush[0], bush[1], 3);
+      f.render();
+    }
+    return { weed, tree, bush };
+  });
+  log(`touch: picked ${JSON.stringify(pick)}`);
+  if (!pick.weed || !pick.tree) throw new Error("touch: nothing to shoot");
+  const at = async (x, y) => {
+    await farm(
+      (g, f, s, a) => {
+        f.pos.x = (a.x + 0.5) * 16;
+        f.pos.y = (a.y + 1) * 16 - 2;
+      },
+      { x, y },
+    );
+    await sleepMs(300);
+  };
+  // Real triggers: feet on the weed, then feet under the big tree.
+  await at(pick.weed[0], pick.weed[1] + 3);
+  await at(pick.weed[0], pick.weed[1]);
+  const weedHit = await farm(
+    (g, f, s, a) => f.touch.moving(a),
+    `w:${pick.weed[0]},${pick.weed[1]}`,
+  );
+  await at(pick.tree[0], pick.tree[1] + 4);
+  await at(pick.tree[0], pick.tree[1] - 1);
+  const treeHit = await farm(
+    (g, f, s, a) => f.touch.moving(a),
+    `t:${pick.tree[0]},${pick.tree[1]}`,
+  );
+  log(`touch: weed fired ${weedHit}, tree under fired ${treeHit}`);
+  await sleepMs(700);
+  // One row: freeze the clock, start the wobble, shoot each frame cropped round the tile.
+  const row = async (key, tile, w, h, standAt, poke = true) => {
+    await at(standAt[0], standAt[1]);
+    await sleepMs(400);
+    await farm(
+      (g, f, s, a) => {
+        f.touch.frozenAt = a.base;
+        if (a.poke) f.touch.poke(a.key, 0, 1);
+      },
+      { key, base: BASE, poke },
+    );
+    const shots = [];
+    for (const ms of FRAMES) {
+      const view = await farm(
+        (g, f, s, a) => {
+          f.touch.frozenAt = a.t;
+          const c = f.cameras.main;
+          return { x: c.worldView.x, y: c.worldView.y, zoom: c.zoom };
+        },
+        { t: BASE + ms },
+      );
+      await sleepMs(150);
+      const cx = (tile[0] + 0.5) * 16;
+      const by = (tile[1] + 1) * 16;
+      const clip = {
+        x: Math.round((cx - w / 2 - view.x) * view.zoom),
+        y: Math.round((by + 6 - h - view.y) * view.zoom),
+        width: w * view.zoom,
+        height: h * view.zoom,
+      };
+      shots.push((await p.screenshot({ clip })).toString("base64"));
+    }
+    await farm((g, f) => {
+      f.touch.frozenAt = undefined;
+    });
+    await sleepMs(300);
+    return shots;
+  };
+  const [wx, wy] = pick.weed;
+  const [tx, ty] = pick.tree;
+  const rows = [
+    [
+      "weed rustle",
+      await row(`w:${wx},${wy}`, pick.weed, 32, 28, [wx, wy + 3]),
+    ],
+    [
+      "bush rustle",
+      await row(`t:${wx + 2},${wy}`, pick.bush, 32, 36, [wx + 2, wy + 3]),
+    ],
+    ["chop shake", await row(`t:${tx},${ty}`, pick.tree, 64, 92, [tx, ty + 3])],
+  ];
+  // Under the tree: walk out and back in on the frozen clock, so the real trigger starts it.
+  await at(tx, ty + 4);
+  await farm((g, f, s, a) => {
+    f.touch.frozenAt = a;
+  }, BASE);
+  rows.push([
+    "under, faded",
+    await row(`t:${tx},${ty}`, pick.tree, 64, 92, [tx, ty - 1], false),
+  ]);
+  const png = await p.evaluate(
+    async ({ rows, frames }) => {
+      const load = (b64) =>
+        new Promise((ok) => {
+          const im = new Image();
+          im.onload = () => ok(im);
+          im.src = `data:image/png;base64,${b64}`;
+        });
+      const imgs = [];
+      for (const [, shots] of rows)
+        imgs.push(await Promise.all(shots.map(load)));
+      // Each zoom 2 crop is shown at twice its size, pixels kept square.
+      const K = 2;
+      const LABEL = 110;
+      const GAP = 8;
+      const TOP = 20;
+      const cellW = K * Math.max(...imgs.flat().map((i) => i.width));
+      const heights = imgs.map((r) => K * Math.max(...r.map((i) => i.height)));
+      const c = document.createElement("canvas");
+      c.width = LABEL + frames.length * (cellW + GAP);
+      c.height = TOP + heights.reduce((a, b) => a + b + GAP, 0);
+      const ctx = c.getContext("2d");
+      ctx.imageSmoothingEnabled = false;
+      ctx.fillStyle = "#202020";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = "#e0e0e0";
+      ctx.font = "12px sans-serif";
+      frames.forEach((ms, i) =>
+        ctx.fillText(`${ms} ms`, LABEL + i * (cellW + GAP), 14),
+      );
+      let y = TOP;
+      imgs.forEach((r, ri) => {
+        ctx.fillStyle = "#e0e0e0";
+        ctx.fillText(rows[ri][0], 6, y + 16);
+        r.forEach((im, i) =>
+          ctx.drawImage(
+            im,
+            LABEL + i * (cellW + GAP),
+            y,
+            K * im.width,
+            K * im.height,
+          ),
+        );
+        y += heights[ri] + GAP;
+      });
+      return c.toDataURL("image/png").split(",")[1];
+    },
+    { rows, frames: FRAMES },
+  );
+  mkdirSync("art-source/build/review", { recursive: true });
+  writeFileSync(
+    "art-source/build/review/look-touch-sheet.png",
+    Buffer.from(png, "base64"),
+  );
+  log("touch: art-source/build/review/look-touch-sheet.png");
+}
