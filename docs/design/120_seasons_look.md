@@ -193,3 +193,22 @@ colour) reads too red in fall.
   - Look script: `LOOK_SEASONS=1 LOOK_P3=1 node scripts/playtest/look-grass.mjs` shoots west
     woods, cliff, meadow and yard.
   - Review: `art-source/build/review/seasons-p3.png` (git-ignored).
+- Package 4, bare winter oak (2026-12-03): the first winter picture (ruling 9).
+  - Mechanism: `scripts/art/export_glimpse.py` reads every source through `source()`; a
+    source `X.png` with a sibling `X-<season>.png` gives that season's sheets the sibling,
+    the other seasons keep `X.png` recoloured. A tree's sibling brings its own gust layers
+    (`X-<season>-wood.png`, `X-<season>-mass.png`). Later pictures are new files only;
+    spring, summer and fall sheets stayed byte identical.
+  - Picture: `art-source/objects/oak-winter.png` (48 by 72, anchor 24, 71, as the oak),
+    seeded by `objects/oak-winter-seed.py`: the drawn limbs of `oak-wood.png` kept,
+    branches grown from their ends into the oak's crown outline (space colonisation, rim
+    points so the twigs reach the outline), so the bare tree keeps the broad low crown.
+    Bark ramp only: main limbs two pixels lit left (B4 over B2), twigs B3 to B2, tips B1
+    for a dark lacy fringe; about 20 dead leaves on the `leaf` ramp hang on, sparse.
+  - Gust: the mass map is the thin twigs and the leaves, so only the outer twigs bend;
+    the wood layer is the rest (the limbs stay still, no doubled limbs under the bend).
+  - Judgement calls: generated, not hand drawn, as a first pass; some twig ends read as
+    short stubs, left for a hand polish through `px txt`. No outline on the twigs (the
+    drawn limbs have none either).
+  - Review: `art-source/build/review/bare-oak.png` (git-ignored): spring oak, dead leaf
+    oak, bare oak at 4x on snow, and a winter crop of the farm woods in game.
