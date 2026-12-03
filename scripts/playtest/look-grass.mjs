@@ -45,6 +45,10 @@
 // player on the south bank (as LOOK_PONDS), then each pond whole at zoom 1 centred on it,
 // `-z1-pond-small` and `-z1-pond-big` (LOOK_TAG=look-ponds2-after LOOK_PONDS2=1; the
 // before shots with the previous map and painter checked out).
+// Step 12.3 (pond edges): LOOK_PONDS3=1 crops each pond whole at zoom 1 and a bank at zoom 2 on
+// a frozen clock (`<LOOK_TAG>-pond3-<name>.png`); with LOOK_BEFORE=<tag> it writes
+// art-source/build/review/look-ponds3-sheet.png, that tag's crops beside this run's (the
+// before run with src/ checked out from the commit before).
 // Step 11.6 (meadows and lawns): LOOK_MEADOWS=1 shoots a meadow by the west edge, by the
 // large pond, under the pine stand, one in open grass and plain grass, at zoom 2, then a
 // sunlit lawn whole at zoom 1, `-z1-lawn` (LOOK_TAG=look-meadows-after LOOK_MEADOWS=1; the
@@ -86,6 +90,7 @@ import { launch, log, sleepMs, OUT } from "./lib.mjs";
 
 const soil = process.env.LOOK_SOIL === "1";
 const ponds2 = process.env.LOOK_PONDS2 === "1";
+const ponds3 = process.env.LOOK_PONDS3 === "1";
 const ponds = process.env.LOOK_PONDS === "1" || ponds2;
 const pines = process.env.LOOK_PINES === "1";
 const rocks = process.env.LOOK_ROCKS === "1";
@@ -448,6 +453,7 @@ if (glimpse) {
   writeFileSync(`${OUT}/shots/${TAG}-overview.json`, JSON.stringify(view));
   log("overview: shot");
 }
+if (ponds3) await pondsSheet();
 if (cropBed) await cropsSheet();
 if (meadows) await meadowsSheet();
 if (touch) await touchSheet();
@@ -1407,6 +1413,80 @@ async function meadowsSheet() {
     1,
   );
   log("meadows: art-source/build/review/look-meadows2-sheet.png");
+}
+
+/**
+ * Step 12.3 (pond edges): each pond whole at zoom 1 and a bank at zoom 2, cropped round the
+ * subject on a frozen clock, to playtest-out/shots/<LOOK_TAG>-pond3-<name>.png. With
+ * LOOK_BEFORE, the before run's crops and these side by side in look-ponds3-sheet.png (the
+ * zoom 1 rows shown at 2x, the zoom 2 rows as shot).
+ */
+async function pondsSheet() {
+  const VIEWS = [
+    ["small", 72.5, 21.5, 1, 176, 128, "small pond z1"],
+    ["big", 37, 55.5, 1, 336, 288, "large pond z1"],
+    ["small-bank", 70, 22.5, 2, 160, 112, "small bank z2"],
+    ["big-bank", 31, 51, 2, 160, 112, "large bank z2"],
+  ];
+  const T = 1000;
+  await farm((g, f, s) => {
+    s.day.clock.minutes = 600;
+    f.pos.x = 62 * 16;
+    f.pos.y = 10 * 16;
+  });
+  await sleepMs(400);
+  const BEFORE = process.env.LOOK_BEFORE;
+  const rows = [];
+  for (const [name, x, y, zoom, w, h, label] of VIEWS) {
+    await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        c.stopFollow();
+        c.removeBounds();
+        c.setZoom(a.zoom);
+        c.centerOn(a.x * 16, a.y * 16);
+        if (f.touch) f.touch.frozenAt = a.t;
+        if (f.ambient) f.ambient.frozenAt = a.t;
+      },
+      { x, y, zoom, t: T },
+    );
+    await sleepMs(300);
+    const clip = {
+      x: Math.round(640 - (w * zoom) / 2),
+      y: Math.round(400 - (h * zoom) / 2),
+      width: w * zoom,
+      height: h * zoom,
+    };
+    const shot = (await p.screenshot({ clip })).toString("base64");
+    writeFileSync(
+      `${OUT}/shots/${TAG}-pond3-${name}.png`,
+      Buffer.from(shot, "base64"),
+    );
+    const prev = BEFORE && `${OUT}/shots/${BEFORE}-pond3-${name}.png`;
+    const k = zoom === 1 ? 2 : 1;
+    if (prev && existsSync(prev))
+      rows.push([
+        label,
+        [readFileSync(prev).toString("base64"), shot],
+        null,
+        k,
+      ]);
+    else rows.push([label, [shot], null, k]);
+    log(`ponds3: ${name}`);
+  }
+  await farm((g, f) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+    f.cameras.main.setZoom(2);
+  });
+  if (!BEFORE) return;
+  await writeSheet(
+    rows,
+    ["before", "after"],
+    "art-source/build/review/look-ponds3-sheet.png",
+    1,
+  );
+  log("ponds3: art-source/build/review/look-ponds3-sheet.png");
 }
 
 /**

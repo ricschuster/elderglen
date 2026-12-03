@@ -1235,3 +1235,54 @@ same shape: what was built, numbers, tests, the review image and its command, we
     low contrast on wet soil.
   - Item 3 of the brief (a neutral green stem for root crops other than beet) is not
     done: the root set's stems are still violet for every root crop.
+- **Step 12.3, pond edges (2026-12-02).** Item 3 of step 12: outlines without visible steps
+  at zoom 1, and no lone lily pad on the small pond. Look only; no map, rule, collision or
+  save changed, so the water tiles, fishing and the can are as before, and the pond area
+  is as at step 11.5.
+  - **Outline:** the dual grid can only step a pond edge in whole tiles with 45 degree runs
+    of 3 or more, so the step 11.5 outlines (2 to 3 tile steps) read as a staircase. No
+    map change was needed: `src/core/pondshape.ts` (pure) smooths each pond's tile mask at
+    pixel level. A pond's tiles are blown up to pixels, blurred by two passes of a box
+    filter 29 px wide (radius 14) and cut at 0.46, so a straight edge stays on the tile
+    edge and every stair corner rounds into a curve; the cut sits a little under a half so
+    the small lobes shrink less. It also gives each pixel its depth inside the outline
+    (chamfer distance, capped at 9) and its distance outside (capped at 4). Area stays
+    as it was (the pixels inside the outline over the tile area: 101% for the large pond,
+    99.6% for the small one), though a lobe tip loses up to 6 px and a bay gains it.
+    `src/scenes/pond-edge.ts` lays the outline over the finished ground in
+    `paintGround`: inside it the bank, ink line, foam and shelf are the rows of the water
+    sheet's `edge-bottom` piece (row 8 at the outline down to row 15), one row for each
+    pixel of depth, the column picked along a diagonal so the dither does not run in lines;
+    deeper pixels take the open water pieces (placed a tile wider than the pond so they
+    cover its box); outside the outline and over any pond tile, unbroken grass pieces. The
+    bank's outer rows are softened: a hash gives the grass 3 pixels in 12 of the first row
+    and 1 in 12 of the second, a ragged outer bank. The tile stepped water and lip pieces
+    are no longer drawn for a pond (the sheets still supply the colours; no source art or
+    export changed). "Glimpse art off", other maps and seasons are unchanged.
+  - **Lily pads:** in `src/core/lilypads.ts` a cluster now tries its four offsets and then
+    their mirrors, taking the first that land on deep water, up to its two to four; one
+    with fewer than two is left out. The small pond's cluster, which lost its second pad at
+    step 11.5, now holds 4 (two overlap in the zoom 1 look); the large pond's 11 pads in 4 clusters and their bob (step
+    11.7b, the pads are sprites placed by the same function) are unchanged.
+  Tests: `tests/pondshape.test.ts` (one shape for each pond, a straight edge on the tile
+  edge, a square corner rounded, a 2 by 1 stair with no jump over 2 px, depth and distance
+  values, both farm ponds keeping 85 to 115% of their area), and in `tests/lilypads.test.ts`
+  no lone pad on the farm and a cluster of 2 to 4 on the small pond. Review:
+  `art-source/build/review/look-ponds3-sheet.png` (git-ignored): both ponds whole at zoom 1
+  (shown at 2x) and a bank of each at zoom 2, before and after, from
+  `LOOK_PONDS3=1 LOOK_BEFORE=<tag> LOOK_TAG=look-ponds3-a node scripts/playtest/look-grass.mjs`
+  on a frozen clock (the before shots with `src/` stashed; 0 console errors). Weak spots:
+  - The outline is now a soft blob; both ponds lost their sharp bay and tongue (the small
+    pond's tongue is a rounded lobe, the large pond's north bay a shallow dip), and the
+    outline no longer follows the tile edge exactly (up to about 6 px at a lobe tip), so a
+    shore pad or the bobber could sit a few px off the drawn water. Pads stay on deep
+    tiles, clear of the bank.
+  - The bank is an even 3 px band with only the ragged outer row for lumps; the sheet's
+    bank lump and reed variants (`edge-*-v2`, `-v3`) are no longer used on the farm ponds,
+    and the water lip's step down under the grass shade is gone, so the bank has no grass
+    overhang shadow.
+  - The outline is computed for every pond on each map load (two ponds, a few ms); it
+    still ends in a hard line at the map edge for a pond that touched it, none does.
+  - The south end of the large pond still runs under the tree line (as at step 11.5).
+  - Rounding is a look only: an owner who wants the shapes themselves bolder (a real
+    bay, a narrow channel) still needs a map change.
