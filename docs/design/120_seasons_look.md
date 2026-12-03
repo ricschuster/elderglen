@@ -1,6 +1,6 @@
 # 120. How the seasons look
 
-Status: draft 2026-12-03, design session with the owner. Not built. It reopens note 119 step
+Status: settled 2026-12-03, design session with the owner. Not built. It reopens note 119 step
 12.11 (the summer variant) and widens note 117's "Seasons are variants too" (2026-11-30) to
 all four seasons. Open questions at the end.
 
@@ -99,15 +99,19 @@ colour) reads too red in fall.
   sheet. The ambient keys, the woodland floor multiply and the cliff take the season too.
 - Seasons swap at the morning of day 1 (as now); no gradual change inside a season.
 
-## Open questions
+## Rulings on the open questions (owner, 2026-12-03)
 
-1. Build order: summer first (it is what the owner sees now), or all four seasons' colours
-   first and the pictures after?
-2. Fall colour: tawny and russet pasture (proposal, muted old world) or Stardew's strong
-   rust orange?
-3. Winter: snow all season, or snow that comes and goes by weather (Stardew: from memory,
-   unchecked, snow lies all winter)?
-4. Spring blossom: on an existing tree, or a new blossom tree (blackthorn or wild cherry)
-   that needs a note 118 change?
-5. How many new pictures per season for the first pass: the minimum (winter's bare trees
-   and snow caps, the meadow grass), or the full lists above?
+5. **Build order: all four seasons' colours first, then the pictures.** First the
+   `home-summer` redo, `home-fall`, `home-winter` and the lawn split from the meadows, so
+   every season shows the new art (as the mockup); then the pictures, season by season.
+6. **Fall is tawny and russet**, the muted old world fall of the mockup, not Stardew's
+   strong rust orange.
+7. **Snow lies all winter** (as Stardew, from memory, unchecked; not a rule we copy, so no
+   checks row). One winter look, no weather rules.
+8. **Spring blossom on the hedgerows only** (hawthorn) and as flecks in the grass. No new
+   blossom tree; note 118 unchanged.
+9. **First pass of pictures: the must-haves only**, what colour cannot show: winter's bare
+   oak, birch and hedge; snow caps on the pine and yew pads, the thatch, fence and wall tops;
+   pond ice; then spring hawthorn blossom, summer seed head grass and fall leaf litter. The
+   rest of the lists above (bluebells, poppies, ox-eye daisies, bracken, haws and rosehips,
+   trodden snow) comes later.
