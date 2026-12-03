@@ -32,6 +32,18 @@ export const grownArtKey = (art: TreeArt, season: Season): string =>
   `tree-${art}-grown-${season}`;
 
 /**
+ * The two pictures a grown tree's sheet key is also drawn as (note 119 step 12.19), as
+ * `art/trees/trees-parts-spring` names them: its trunk, which stays still, and its
+ * crown, which bends over it in a shake or a gust.
+ */
+export const treePartKeys = (
+  key: string,
+): { trunk: string; crown: string } => ({
+  trunk: `${key}-trunk`,
+  crown: `${key}-crown`,
+});
+
+/**
  * The four looks of a young tree (note 119 step 12.9), by the rules' stage
  * (`src/core/trees.ts`): stage 1 a seed in the ground, 2 and 3 seedlings (drawn as
  * a sprout and a sapling), 4 a young tree (drawn as a bush).

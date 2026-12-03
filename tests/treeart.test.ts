@@ -8,10 +8,13 @@ import {
   felledStumpKey,
   grownTreeKey,
   treeArtOf,
+  treePartKeys,
   youngLookOf,
   youngTreeKey,
 } from "../src/core/treeart";
 import youngSheet from "../art/trees/young-spring.json";
+import treesSheet from "../art/trees/trees-spring.json";
+import partsSheet from "../art/trees/trees-parts-spring.json";
 import objectsSheet from "../art/objects/objects-spring.json";
 import { MATURE_STAGE, SEED_STAGE, YOUNG_STAGE } from "../src/core/trees";
 import type { TreeKind } from "../src/core/map";
@@ -63,6 +66,25 @@ describe("young trees and stumps by kind (note 119 step 12.9)", () => {
       for (let stage = SEED_STAGE; stage < MATURE_STAGE; stage++)
         expect(youngSheet.names).toContain(youngTreeKey(kind, stage, "spring"));
       expect(objectsSheet.names).toContain(felledStumpKey(kind, "spring"));
+    }
+  });
+});
+
+describe("trees as two pictures (note 119 step 12.19)", () => {
+  it("names a trunk and a crown for a grown key", () => {
+    expect(treePartKeys("tree-oak-grown-spring")).toEqual({
+      trunk: "tree-oak-grown-spring-trunk",
+      crown: "tree-oak-grown-spring-crown",
+    });
+  });
+  it("gives every grown tree both parts, in its cell and on its anchor", () => {
+    expect(partsSheet.cell).toEqual(treesSheet.cell);
+    for (const key of treesSheet.names) {
+      const { trunk, crown } = treePartKeys(key);
+      const anchors = partsSheet.anchors as Record<string, number[]>;
+      const own = (treesSheet.anchors as Record<string, number[]>)[key];
+      expect(anchors[trunk]).toEqual(own);
+      expect(anchors[crown]).toEqual(own);
     }
   });
 });

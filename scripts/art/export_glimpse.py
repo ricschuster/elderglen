@@ -12,6 +12,13 @@ Sheets (keys carry the season, so no key is in two sheets):
 
   art/trees/trees-spring.png      tree-<kind>-grown-spring, 48 by 80 cells, each picture
                                   bottom centre, the trunk base anchor at (24, 79)
+  art/trees/trees-parts-spring    tree-<kind>-grown-spring-trunk and -crown (note 119
+                                  step 12.19): each grown tree as two pictures in the
+                                  trees' 48 by 80 cell and anchor, the crown the full
+                                  picture where its mass map is painted, the trunk the
+                                  rest with the wood layer filled in under the crown (seen
+                                  only when the crown bends); the two over each other are
+                                  the full picture, pixel for pixel
   art/trees/young-spring.png      tree-<kind>-<seed|sprout|sapling|bush>-spring (note 119
                                   step 12.9): the young stages 1 to 4 of the four trees,
                                   28 by 40 cells, each picture bottom centre, anchored there;
@@ -263,6 +270,38 @@ def objects(family, name, items, pal):
     write(family, name, px.to_rgba(sheet, pal), cell, [k for k, _, _ in items], anchors)
 
 
+def tree_parts(pal):
+    """Each grown tree as a trunk and a crown picture (note 119 step 12.19), so a shake or
+    a gust bends the crown over a still trunk. The crown is the full picture where the
+    tree's mass map (`<tree>-mass.png`) is painted; the trunk is the full picture
+    elsewhere, and under the crown the wood layer (`<tree>-wood.png`), so a bent crown
+    shows its limbs, not a hole. Refuses to write if the two over each other are not the
+    full picture."""
+    items, pics = [], []
+    for key, src, anchor in TREES:
+        full = px.read_indexed(os.path.join(SRC, src))
+        stem = os.path.splitext(src)[0]
+        wood = px.read_indexed(os.path.join(SRC, stem + "-wood.png"))
+        mass = px.read_indexed(os.path.join(SRC, stem + "-mass.png"))
+        if not (full.shape == wood.shape == mass.shape):
+            raise SystemExit(f"tree parts: {src} and its layers differ in size")
+        crown_mask = (mass > 0) & (full > 0)
+        crown = np.where(crown_mask, full, 0).astype(np.uint8)
+        trunk = np.where(mass > 0, np.where(full > 0, wood, 0), full).astype(np.uint8)
+        back = np.where(crown > 0, crown, trunk)
+        if not np.array_equal(back, full):
+            raise SystemExit(f"tree parts: {src} trunk and crown do not make the picture")
+        for part, pic in (("trunk", trunk), ("crown", crown)):
+            items.append((f"{key}-{part}", anchor))
+            pics.append(pic)
+    cell = (max(p.shape[1] for p in pics), max(p.shape[0] for p in pics))
+    sheet, offsets = pack(pics, cell)
+    anchors = {key: [ax + ox, ay + oy]
+               for (key, (ax, ay)), (ox, oy) in zip(items, offsets)}
+    write("trees", "trees-parts-spring", px.to_rgba(sheet, pal), cell,
+          [k for k, _ in items], anchors)
+
+
 def crops(pal):
     """The crop stages and the bin, then each ripe picture's tint mask (step 11.4)."""
     pics = [px.read_indexed(os.path.join(SRC, p)) for _, p in CROPS]
@@ -394,6 +433,7 @@ def main():
     pal = px.variant_palette(VARIANT)
     rules = px.load_rules()
     objects("trees", "trees-spring", TREES, pal)
+    tree_parts(pal)
     young = []
     for key, src in YOUNG:
         h, w = px.read_indexed(os.path.join(SRC, src)).shape
