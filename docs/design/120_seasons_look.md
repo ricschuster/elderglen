@@ -56,7 +56,7 @@ pictures. A colour only mockup of the proposal (git-ignored):
 it shows no new pictures, and its shaded wood floor (the floor multiply, not a palette
 colour) reads too red in fall.
 
-**Spring** (as built, plus pictures)
+### Spring (as built, plus pictures)
 
 - Colours: `home`, unchanged.
 - Pictures: hawthorn blossom (white) on the hedgerows; blossom on one or two wild trees
@@ -64,7 +64,7 @@ colour) reads too red in fall.
   flecks in the grass (daisy, speedwell, bluebell under the woods); fresh pale leaf tips on
   the hedges.
 
-**Summer**
+### Summer
 
 - Colours: lawn hue about 25 to 30 degrees warmer and about 5 values lighter; meadows and
   path edges straw; trees, hedges and needles a touch cooler, same values as spring; water a
@@ -72,7 +72,7 @@ colour) reads too red in fall.
 - Pictures: tall meadow grass with seed heads; poppies and ox-eye daisies in the meadows;
   bracken in the woods floor; the hedge in full dark leaf.
 
-**Fall**
+### Fall
 
 - Colours, old world not orange (note 117, land muted): the pasture tawny and russet, a
   step yellower than the earth so grass and bare earth still part; the earth a little redder
@@ -81,7 +81,7 @@ colour) reads too red in fall.
 - Pictures: fallen leaves under broadleaf trees and on paths; haws and rosehips on the
   hedges (red dots, already named in note 117); bracken gone rust.
 
-**Winter**
+### Winter
 
 - Colours: snow over grass, earth and paths, a cool blue white with lilac blue shade (P4);
   needles dark teal; water dark, iced at the edges; stone, bark and wood unchanged.
@@ -101,16 +101,16 @@ colour) reads too red in fall.
 
 ## Rulings on the open questions (owner, 2026-12-03)
 
-5. **Build order: all four seasons' colours first, then the pictures.** First the
+- Ruling 5: **Build order: all four seasons' colours first, then the pictures.** First the
    `home-summer` redo, `home-fall`, `home-winter` and the lawn split from the meadows, so
    every season shows the new art (as the mockup); then the pictures, season by season.
-6. **Fall is tawny and russet**, the muted old world fall of the mockup, not Stardew's
+- Ruling 6: **Fall is tawny and russet**, the muted old world fall of the mockup, not Stardew's
    strong rust orange.
-7. **Snow lies all winter** (as Stardew, from memory, unchecked; not a rule we copy, so no
+- Ruling 7: **Snow lies all winter** (as Stardew, from memory, unchecked; not a rule we copy, so no
    checks row). One winter look, no weather rules.
-8. **Spring blossom on the hedgerows only** (hawthorn) and as flecks in the grass. No new
+- Ruling 8: **Spring blossom on the hedgerows only** (hawthorn) and as flecks in the grass. No new
    blossom tree; note 118 unchanged.
-9. **First pass of pictures: the must-haves only**, what colour cannot show: winter's bare
+- Ruling 9: **First pass of pictures: the must-haves only**, what colour cannot show: winter's bare
    oak, birch and hedge; snow caps on the pine and yew pads, the thatch, fence and wall tops;
    pond ice; then spring hawthorn blossom, summer seed head grass and fall leaf litter. The
    rest of the lists above (bluebells, poppies, ox-eye daisies, bracken, haws and rosehips,
