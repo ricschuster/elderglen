@@ -32,21 +32,41 @@ session.
 
 ## Sizing a work package
 
-- **About 150k tokens per sub-agent.** This is a sizing target, not a hard cap, because an
-  agent cannot see its own count.
-- One item with a clear finish line, and the files it should read named in the brief.
-- **Pair small related items** in one package so the agent pays its reading cost (about
-  30k to 50k tokens) once; keep large items alone, since an overrun or rerun costs most.
+- **About 100k tokens of context at the end, one item per package** (owner, 2026-12-03). Cost
+  grows with steps times context, faster than the package: every step re-reads the whole
+  context, and cache reads were 55% of agent cost over three weeks of transcripts. Two 90k
+  agents cost less than one 180k agent, even with the reading cost paid twice. An agent cannot
+  see its own count, so this is a sizing target, not a hard cap.
+- **Pair items only when they touch the same few files** (one reading cost covers both).
+  Otherwise one item per package.
 - **Keep briefs' reading narrow:** name note sections and line ranges, not whole notes. Long
   built logs live in their own file (for example `119_first_glimpse_built.md`); the agent reads
   only the entries the brief names.
-- **Time box:** about 45 to 60 minutes and at most one rerun of a failing check. If the
+- **Few, big steps** (owner, 2026-12-03). The brief tells the agent to read the named code
+  in one call, plan all its edits, then make them in two or three calls, and to look and fix
+  at most twice. No exploring by many small greps or `sed` reads; the brief names the
+  functions and line ranges it needs, so the agent does not have to search.
+- **Short tool output.** Run checks so they print only their result (for example
+  `npx vitest run <files> --maxWorkers=4 --reporter=dot 2>&1 | tail -15`, lint and typecheck
+  piped through `tail`); look scripts print one summary line. Large output stays in the
+  context and is read again at every later step.
+- **Time box:** about 45 minutes and at most one rerun of a failing check. If the
   work grows past the item, the agent stops, commits what works and lists the rest as
   follow-ups.
 - **Final report** under about 40 lines: what changed, check results with exact pass and
   fail, the review image path, and judgement calls.
 - Claude notes each agent's token use. If packages keep running over, Claude makes them
   smaller.
+
+## Keeping the coordinator lean (owner, 2026-12-03)
+
+The main session was 40% of all tokens over three weeks; long ones (200 to 330 steps) cost
+as much as their agents.
+
+- Claude crops review images to the part it must judge instead of reading whole sheets.
+- Short messages to the owner; no repeated status.
+- A fresh session after about four to six packages: the handoff (or a short note in the
+  branch) carries the state, and the next session starts from it.
 
 ## Checks, in tiers
 
