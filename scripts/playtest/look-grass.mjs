@@ -84,6 +84,12 @@
 // playtest-out/shots/<LOOK_TAG>-edge-<name>.png, and logs the camera's view and bounds.
 // With LOOK_BEFORE=<tag> it writes art-source/build/review/look-edges-sheet.png, that
 // tag's shots beside this run's (the before run on the code before the change).
+// Steps 12.12 and 12.22 (south exit ground, toolbar room): LOOK_SOUTHEXIT=1 shoots no spots;
+// on a frozen clock it stands the player on the delta's from_farm arrival at zoom 2 and
+// zoom 1, then at the lowest row of the delta and of the forest at zoom 2, whole window
+// shots with the toolbar, to playtest-out/shots/<LOOK_TAG>-sx-<name>.png. With
+// LOOK_BEFORE=<tag> it writes art-source/build/review/look-southexit-sheet.png, that
+// tag's shots beside this run's.
 // Step 12.5 (name tags): LOOK_TAGS=1 shoots no spots; on a frozen clock it crops zoom 2
 // views of the bin and mailbox, the cottage door, the cave, the shrine, the greenhouse,
 // the east road's exit, the south exit and the Forest exit, each with the player far (out of the crop) and near (beside
@@ -145,6 +151,7 @@ const touch = process.env.LOOK_TOUCH === "1";
 const ambient = process.env.LOOK_AMBIENT === "1";
 const fixes = process.env.LOOK_FIXES === "1";
 const edges = process.env.LOOK_EDGES === "1";
+const southExit = process.env.LOOK_SOUTHEXIT === "1";
 const cliff = process.env.LOOK_CLIFF === "1";
 const nameTags = process.env.LOOK_TAGS === "1";
 const saplings = process.env.LOOK_SAPLINGS === "1";
@@ -329,6 +336,7 @@ const SPOTS =
   ambient ||
   fixes ||
   edges ||
+  southExit ||
   cliff ||
   nameTags ||
   saplings ||
@@ -543,6 +551,7 @@ if (touch) await touchSheet();
 if (ambient) await ambientSheet();
 if (fixes) await fixesSheet();
 if (edges) await edgesSheet();
+if (southExit) await southExitSheet();
 if (cliff) await cliffSheet();
 if (nameTags) await tagsSheet();
 if (trees2) await trees2Sheet();
@@ -1860,6 +1869,93 @@ async function edgesSheet() {
     0.5,
   );
   log("edges: art-source/build/review/look-edges-sheet.png");
+}
+
+/**
+ * LOOK_SOUTHEXIT (note 119 steps 12.12 and 12.22): the delta's arrival at zoom 2 and 1,
+ * and the lowest scroll of the delta and the forest at zoom 2, whole window shots.
+ */
+async function southExitSheet() {
+  const spots = [
+    ["arrive-z2", "delta", 13, 3, 1280, 800, 100, "arrival, zoom 2"],
+    ["arrive-z1", "delta", 13, 3, 640, 400, 75, "arrival, zoom 1"],
+    ["delta-low", "delta", 20, 67, 1280, 800, 100, "delta south row"],
+    ["forest-low", "forest", 20, 117, 1280, 800, 100, "forest south row"],
+  ];
+  const BEFORE = process.env.LOOK_BEFORE;
+  const rows = [];
+  let at = "";
+  for (const [name, map, x, y, w, h, percent, label] of spots) {
+    await p.setViewportSize({ width: w, height: h });
+    await sleepMs(600);
+    if (at !== map) {
+      await farm(
+        (g, f, s, a) => f.scene.restart({ map: a.map, entry: a.entry }),
+        {
+          map,
+          entry: map === "delta" ? "from_farm" : undefined,
+        },
+      );
+      await sleepMs(2000);
+      at = map;
+    }
+    await farm(
+      (g, f, s, a) => {
+        g.registry.set("worldZoom", a.percent);
+        f.layoutView();
+        s.day.clock.minutes = 600;
+        f.pos.x = (a.x + 0.5) * 16;
+        f.pos.y = (a.y + 1) * 16 - 2;
+        if (f.touch) f.touch.frozenAt = 1000;
+        if (f.ambient) f.ambient.frozenAt = 1000;
+      },
+      { percent, x, y },
+    );
+    await sleepMs(900);
+    const cam = await farm((g, f) => {
+      const c = f.cameras.main;
+      const v = c.worldView;
+      const r = (n) => Math.round(n);
+      return {
+        view: [r(v.x), r(v.y), r(v.width), r(v.height)],
+        bounds: [
+          r(c._bounds.x),
+          r(c._bounds.y),
+          r(c._bounds.width),
+          r(c._bounds.height),
+        ],
+      };
+    });
+    const file = `${OUT}/shots/${TAG}-sx-${name}.png`;
+    await p.screenshot({ path: file });
+    log(`southexit: ${name} view ${cam.view} bounds ${cam.bounds}`);
+    const shot = readFileSync(file).toString("base64");
+    const prev = BEFORE && `${OUT}/shots/${BEFORE}-sx-${name}.png`;
+    const k = w > 700 ? 0.5 : 1;
+    rows.push([
+      label,
+      prev && existsSync(prev)
+        ? [readFileSync(prev).toString("base64"), shot]
+        : [shot],
+      undefined,
+      k,
+    ]);
+  }
+  await farm((g, f) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+    g.registry.set("worldZoom", 100);
+    f.scene.restart({ map: "farm" });
+  });
+  await p.setViewportSize({ width: 1280, height: 800 });
+  if (!BEFORE) return;
+  await writeSheet(
+    rows,
+    ["before", "after"],
+    "art-source/build/review/look-southexit-sheet.png",
+    0.5,
+  );
+  log("southexit: art-source/build/review/look-southexit-sheet.png");
 }
 
 /**

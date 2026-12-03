@@ -1646,3 +1646,34 @@ Farm, spring, glimpse art on (while `soilLayerOf` has the live soil layer).
     hedges sit beside trees of the pine stand and the birches past each gap's ends. The gap
     is only 2 tiles of wood deep, so it reads as a hedge in front of dark margin floor more
     than an open stretch.
+- **Steps 12.12 and 12.22, south exit ground and the toolbar on other maps (2026-12-03).**
+  Look and camera only: no rule, collision, marker or save changed. Spring.
+  - **12.12 (rule: the first tiles past the south exit in the new ground).** The farm's
+    south exit (`delta`, x 44, row 64) leads to the `delta` map's `from_farm` entry (tile
+    13, 3). Only the farm had the dual grid ground (`paintGround` is gated to farm maps),
+    so on the delta a patch is drawn: `paintSouthExit` (`src/scenes/art-terrain.ts`) runs
+    the farm's ground painter on a scratch canvas with the delta's tiles read as grass
+    and path (water and the rest read as grass; no soil layer, ambient sources or decor
+    sprites are made), then copies it over the placeholder ground where `exitKeeps`
+    (`src/core/southexit.ts`) says: solid inside 0.7 of an ellipse (9 tiles across, 8
+    down) about the arrival, then a dither in 2 by 2 pixel blocks out to nothing, so the
+    patch ends in a soft edge, not a square. The existing path column keeps its edges.
+    A mask over a region was chosen over a per map gate on the whole map because the rest
+    of the delta (marsh, sea, lagoon, dock) has no art yet and must keep its placeholders.
+  - **12.22 (rule: the south row of other outdoor maps clears the toolbar).** In
+    `layoutView` (`FarmScene.ts`), on desktop and an outdoor world map with no drawn
+    margin, `barRoom` (`src/core/view.ts`) pads the camera bounds at the foot by the
+    toolbar's height in world px (the farm's formula, `barInsetH(slot)` times the UI
+    scale over the zoom). Touch is 0 as before, interiors are not outdoor worlds, the
+    farm keeps `marginPad`. Bounds after: delta 1600 by 1156 (was 1120) at zoom 2.
+  - Tests: `tests/southexit.test.ts` (mask solid, empty, fading, stable, box) and
+    `tests/view.test.ts` (3 new for `barRoom`). Review:
+    `art-source/build/review/look-southexit-sheet.png` (git-ignored), before and after,
+    from `LOOK_SOUTHEXIT=1 LOOK_TAG=look-sx-after LOOK_BEFORE=look-sx-before node
+    scripts/playtest/look-grass.mjs`.
+  - Weak spots: the patch reads lighter than the placeholder around it (its meadow
+    tones), so the fade shows as a pale cloud in the spring grass until more of the
+    delta is drawn; trees on the top rows are still the placeholder ones; the black
+    under the lifted row also shows beside the bar, where the bar is narrower than the
+    window (the farm fills it with woods); the patch's scratch canvas reads pixels back
+    (a browser warning about `willReadFrequently` in the console).

@@ -52,6 +52,12 @@ import {
 } from "./ambient";
 import { artAnchor } from "./art-sheets";
 import { DEPTH, sortDepth } from "./depth";
+import {
+  exitBox,
+  exitKeeps,
+  SOUTH_EXIT_ENTRY,
+  SOUTH_EXIT_MAP,
+} from "../core/southexit";
 import { footShadowKey, SHADOW_DROP, trunkBase } from "./footshadow";
 import {
   mapCanvas,
@@ -93,6 +99,8 @@ export const terrainPass: MapArtPass = {
         : [TILE.grass, TILE.flowers, TILE.path, TILE.water, TILE.earth]),
       ...(woods ? [] : [TILE.tree]),
     ]);
+    // Over the placeholders: the new ground past the farm's south exit (step 12.22).
+    if (!ground) paintSouthExit(env);
   },
 };
 
@@ -189,8 +197,9 @@ function sheetPieces(env: MapArtEnv, prefix: string): Set<string> {
  * Flowers cells are grass ground. Returns false (and paints nothing) otherwise, so the
  * placeholders are stamped.
  */
-function paintGround(env: MapArtEnv): boolean {
-  if (!isFarmMap(env.mapId) || env.season !== "spring") return false;
+function paintGround(env: MapArtEnv, patch = false): boolean {
+  if (env.season !== "spring" || (!patch && !isFarmMap(env.mapId)))
+    return false;
   const { width, height, ts } = env;
   let any = false;
   for (let y = 0; y < height && !any; y++)
@@ -325,9 +334,11 @@ function paintGround(env: MapArtEnv): boolean {
       layer(lawn, GROUND_SHEETS.grass),
     );
   }
-  flowerHeads = [];
-  const tones = paintGrassTones(env, isGrass);
+  if (!patch) flowerHeads = [];
+  const tones = paintGrassTones(env, isGrass, patch);
   paintPathEdges(env, isWater, path, grass, pieces);
+  // A patch is only the look: no soil layer and no ambient movement.
+  if (patch) return true;
 
   // Tilled soil, dry and wet, is drawn live over this ground (part B), when its sheets
   // are there; `drawSoil` then syncs it instead of placing per tile soil pictures.
@@ -372,6 +383,62 @@ function paintGround(env: MapArtEnv): boolean {
       ),
   });
   return true;
+}
+
+/**
+ * The new ground past the farm's south exit (note 119 step 12.12), on the delta map's
+ * arrival: the ground a farm map gets, painted on a scratch canvas for a box about the
+ * `from_farm` entry (water and anything but grass and path read as grass, so no pond or
+ * soil is made), then copied over the placeholders where `exitKeeps` says, so the patch
+ * fades out in a dither. Spring and the sheets only; else the placeholders stay.
+ */
+function paintSouthExit(env: MapArtEnv): void {
+  if (env.mapId !== SOUTH_EXIT_MAP || env.season !== "spring") return;
+  const entry = env.json.layers
+    .flatMap((l) => l.objects ?? [])
+    .find((o) => o.name === SOUTH_EXIT_ENTRY);
+  if (!entry) return;
+  const { width, height, ts } = env;
+  const ax = Math.floor(entry.x / ts);
+  const ay = Math.floor(entry.y / ts);
+  const box = exitBox(ax, ay, width, height);
+  let any = false;
+  for (let y = box.y0; y <= box.y1 && !any; y++)
+    for (let x = box.x0; x <= box.x1 && !any; x++) {
+      const id = env.tile(x, y);
+      any = id === TILE.grass || id === TILE.flowers || id === TILE.path;
+    }
+  if (!any) return;
+  const scratch = document.createElement("canvas");
+  scratch.width = width * ts;
+  scratch.height = height * ts;
+  const sctx = scratch.getContext("2d")!;
+  sctx.imageSmoothingEnabled = false;
+  const sub: MapArtEnv = {
+    ...env,
+    ctx: sctx,
+    tile: (x, y, layer) => {
+      const id = env.tile(x, y, layer);
+      if (layer !== undefined) return id;
+      return id === TILE.path ? id : id === TILE.flowers ? id : TILE.grass;
+    },
+  };
+  if (!paintGround(sub, true)) return;
+  const out = env.ctx;
+  const px0 = box.x0 * ts;
+  const py0 = box.y0 * ts;
+  const w = (box.x1 + 1) * ts - px0;
+  const h = (box.y1 + 1) * ts - py0;
+  const src = sctx.getImageData(px0, py0, w, h);
+  const dst = out.getImageData(px0, py0, w, h);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      if (!exitKeeps(ax, ay, px0 + x, py0 + y, ts)) continue;
+      const i = (y * w + x) * 4;
+      if (src.data[i + 3] === 0) continue;
+      for (let k = 0; k < 4; k++) dst.data[i + k] = src.data[i + k]!;
+    }
+  out.putImageData(dst, px0, py0);
 }
 
 /** The zone ramp's steps (base, one step down, one step up), one pixel row each. */
@@ -517,6 +584,7 @@ function paintPathEdges(
 function paintGrassTones(
   env: MapArtEnv,
   isGrass: (x: number, y: number) => boolean,
+  patch = false,
 ): GrassToner | undefined {
   const { ctx, width, height, ts } = env;
   const textures = env.scene.textures;
@@ -579,7 +647,7 @@ function paintGrassTones(
     };
     toner(ctx, 0, 0, mapW, mapH);
   }
-  if (!DECOR_KEYS.every((k) => textures.exists(k))) return toner;
+  if (patch || !DECOR_KEYS.every((k) => textures.exists(k))) return toner;
   const source = (k: string) =>
     textures.get(k).getSourceImage() as HTMLCanvasElement;
   // Step 12.1: the meadows' own flowers and tufts when their sheet is there, else the
