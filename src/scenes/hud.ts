@@ -4,7 +4,7 @@ import { DEBUG_TOOLS } from "../core/debugtools";
 import { hasButtons } from "../core/controlschemes";
 import { heldAt, rowOf, TOOLBAR_SIZE, type Held } from "../core/toolbar";
 import { SLOT_COUNT } from "../core/inventory";
-import { barWidth, COL_PAD, SLOT_BIG } from "../core/view";
+import { BAR_MARGIN, barWidth, COL_PAD, SLOT_BIG } from "../core/view";
 import { iconKey as itemIcon, TOOL_ICONS, toolTierKey } from "./art";
 import { QUALITY_TINT, splitQuality } from "../core/quality";
 import { itemById } from "../core/items";
@@ -28,7 +28,6 @@ const GAP = 4;
 // anchor when the real window size is known (`layout`).
 const BASE_W = 960;
 const BASE_H = 540;
-const BAR_MARGIN = 8;
 /** Touch: the toolbar is a column down the left edge, with the map drawn beside it. */
 const COL_X = COL_PAD;
 const COL_TOP = COL_PAD;

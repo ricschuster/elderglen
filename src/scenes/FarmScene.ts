@@ -121,10 +121,12 @@ import { CanopyFade, FadeLayer } from "./canopy";
 import { TOUCH_KEY_DATA, TouchMotion } from "./touch";
 import { Ambient, ambientSourcesOf } from "./ambient";
 import { tileKey } from "../core/tilekey";
+import { SOUTH_VIEW_ROWS } from "../core/edgewoods";
 import {
   FADE_ALONE_DATA,
   WOOD_CANOPY_DATA,
   WOOD_SHADOW_DATA,
+  woodMarginOf,
 } from "./art-terrain";
 import {
   WalkState,
@@ -258,12 +260,15 @@ import { Hud } from "./hud";
 import { PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
 import { UI_SIZE_KEY, WORLD_ZOOM_KEY } from "./panel";
 import {
+  barInsetH,
   cameraBounds,
   cornerScroll,
   hudScale,
   hudSlot,
   SLOT_SMALL,
   hudContentW,
+  marginPad,
+  padRect,
   pinchPercent,
   stepPercent,
   worldZoom,
@@ -1956,15 +1961,28 @@ export class FarmScene extends Phaser.Scene {
     const inset = Math.round(this.hud.insetLeft(scale));
     const viewW = width - inset;
     const zoom = worldZoom(zoomPercent, viewW, height);
-    // The camera stops at the built rooms; unbuilt space stays black.
+    // The camera stops at the built rooms; unbuilt space stays black. Where woods are
+    // drawn past the map edge (the farm in spring, note 119 step 11.8b) it may show
+    // them, and lift the south row clear of the desktop toolbar.
     const built = this.map.bounds;
+    let world = {
+      x: built.x * ts,
+      y: built.y * ts,
+      w: built.w * ts,
+      h: built.h * ts,
+    };
+    const margin = woodMarginOf(this);
+    if (margin) {
+      const bar = touchProfile ? 0 : (barInsetH(slot) * scale) / zoom;
+      world = padRect(world, marginPad(margin, ts, bar, SOUTH_VIEW_ROWS));
+    }
     const b = cameraBounds(
-      built.w * ts,
-      built.h * ts,
+      world.w,
+      world.h,
       viewW / zoom,
       height / zoom,
-      built.x * ts,
-      built.y * ts,
+      world.x,
+      world.y,
     );
     this.cameras.main
       .setPosition(inset, 0)
