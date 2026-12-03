@@ -54,8 +54,14 @@
 // through a gust, a butterfly over its meadow, and a bird before, while and after the
 // player walks up, checks the swaying tree stays opaque (as LOOK_TOUCH) and that the bird
 // flees and lands again, and writes art-source/build/review/look-ambient-sheet.png.
+// Step 11.8a (small fixes): LOOK_FIXES=1 shoots no spots; it hoes the LOOK_CROPS bed
+// (dry west half, watered east half) and, on a frozen clock, crops zoom 2 views of the
+// yard, a weed-c among weeds, a boulder among stones, twigs, the bed and the mailbox to
+// playtest-out/shots/<LOOK_TAG>-fix-<name>.png. With LOOK_BEFORE=<tag> it also writes
+// art-source/build/review/look-fixes-sheet.png, that tag's crops beside this run's (the
+// before run against a server of the commit before: BASE_URL=http://localhost:5174/).
 //   node scripts/playtest/look-grass.mjs
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
 
 const soil = process.env.LOOK_SOIL === "1";
@@ -72,6 +78,7 @@ const cropBed = process.env.LOOK_CROPS === "1";
 const meadows = process.env.LOOK_MEADOWS === "1";
 const touch = process.env.LOOK_TOUCH === "1";
 const ambient = process.env.LOOK_AMBIENT === "1";
+const fixes = process.env.LOOK_FIXES === "1";
 // LOOK_CROPS: a crop per row, leaf set first, then the root set.
 const BED_CROPS = [
   "tomato",
@@ -180,7 +187,7 @@ await farm(
       : [],
   },
 );
-if (cropBed)
+if (cropBed || fixes)
   await farm(
     (g, f, s, a) => {
       for (let r = 0; r < a.ids.length; r++)
@@ -215,7 +222,7 @@ if (cropBed)
 await farm((g, f) => f.scene.restart({ map: "farm" }));
 await sleepMs(1500);
 const SPOTS =
-  touch || ambient
+  touch || ambient || fixes
     ? []
     : meadows
       ? [
@@ -419,6 +426,7 @@ if (glimpse) {
 }
 if (touch) await touchSheet();
 if (ambient) await ambientSheet();
+if (fixes) await fixesSheet();
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
 if (errs.length) log(`console errors:\n  ${errs.join("\n  ")}`);
 else log("console errors: 0");
@@ -636,9 +644,9 @@ async function coverShares(rows) {
  * shown at twice its size. `header` labels the columns; a row with its own labels shows
  * them over its cells instead.
  */
-async function writeSheet(rows, header, path) {
+async function writeSheet(rows, header, path, K = 2) {
   const png = await p.evaluate(
-    async ({ rows, header }) => {
+    async ({ rows, header, K }) => {
       const load = (b64) =>
         new Promise((ok) => {
           const im = new Image();
@@ -648,7 +656,6 @@ async function writeSheet(rows, header, path) {
       const imgs = [];
       for (const [, shots] of rows)
         imgs.push(await Promise.all(shots.map(load)));
-      const K = 2;
       const LABEL = 110;
       const GAP = 8;
       const TOP = 20;
@@ -694,7 +701,7 @@ async function writeSheet(rows, header, path) {
       });
       return c.toDataURL("image/png").split(",")[1];
     },
-    { rows, header },
+    { rows, header, K },
   );
   mkdirSync("art-source/build/review", { recursive: true });
   writeFileSync(path, Buffer.from(png, "base64"));
@@ -983,4 +990,118 @@ async function ambientSheet() {
   });
   await writeSheet(rows, [], "art-source/build/review/look-ambient-sheet.png");
   log("ambient: art-source/build/review/look-ambient-sheet.png");
+}
+
+/**
+ * LOOK_FIXES (note 119 step 11.8a): zoom 2 crops of each small fix on a frozen clock,
+ * the camera centred on the subject and the player out of the way. With LOOK_BEFORE, the
+ * before run's crops and these side by side in look-fixes-sheet.png (shown at 1x).
+ */
+async function fixesSheet() {
+  await farm((g, f, s) => {
+    s.day.clock.minutes = 600;
+    f.pos.x = 30 * 16;
+    f.pos.y = 34 * 16;
+  });
+  await sleepMs(400);
+  // The subjects found on the live sprites: a weed-c with weeds round it, a boulder
+  // with stones round it, the most twigs in a view; else a fixed tile.
+  const at = await farm((g, f, s) => {
+    const imgs = f.sprites.filter((i) => i.active);
+    const key = (i) => i.texture.key;
+    const near = (a, list, r) =>
+      list.filter((b) => Math.hypot(a.x - b.x, a.y - b.y) < r).length;
+    const best = (cands, list, r) =>
+      cands.sort((a, b) => near(b, list, r) - near(a, list, r))[0];
+    const weeds = imgs.filter((i) => key(i).startsWith("weed"));
+    const weedC =
+      best(
+        weeds.filter((i) => key(i).endsWith("-c")),
+        weeds,
+        48,
+      ) ?? weeds[0];
+    const stones = imgs.filter((i) => key(i).startsWith("rock-stone"));
+    const boulder = best(
+      imgs.filter((i) => key(i).startsWith("rock-boulder")),
+      stones,
+      40,
+    );
+    // Twigs in the open (no tree within 3 tiles), from the tiles, not the nudged
+    // sprites, so the before and after runs pick the same twig.
+    const tile = (t) => ({ x: (t.x + 0.5) * 16, y: (t.y + 1) * 16 });
+    const twigTiles = [...s.twigs.each()].map(tile);
+    const trees = [...s.trees.each()].map(tile);
+    const open = twigTiles.filter((t) => near(t, trees, 48) === 0);
+    const twig = best(open.length ? open : twigTiles, twigTiles, 56);
+    const mail = f.map.services.find((m) => m.kind === "mailbox");
+    const pt = (i, dy = -8) =>
+      i && { x: Math.round(i.x), y: Math.round(i.y + dy) };
+    return {
+      weed: pt(weedC),
+      boulder: pt(boulder, -12),
+      twig: pt(twig),
+      mail: mail && { x: (mail.x + 0.5) * 16, y: mail.y * 16 + 4 },
+    };
+  });
+  const T = 1000;
+  const shotAt = async (cx, cy, w, h) => {
+    const zoom = await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        c.stopFollow();
+        c.removeBounds();
+        c.centerOn(a.cx, a.cy);
+        if (f.touch) f.touch.frozenAt = a.t;
+        if (f.ambient) f.ambient.frozenAt = a.t;
+        return c.zoom;
+      },
+      { cx, cy, t: T },
+    );
+    await sleepMs(250);
+    const clip = {
+      x: Math.round(640 - (w * zoom) / 2),
+      y: Math.round(400 - (h * zoom) / 2),
+      width: w * zoom,
+      height: h * zoom,
+    };
+    return (await p.screenshot({ clip })).toString("base64");
+  };
+  const subjects = [
+    ["yard", 62.5 * 16, 8.5 * 16, 288, 176, "yard, no wall"],
+    ["weeds", at.weed?.x, at.weed?.y, 144, 96, "weeds, c mid"],
+    ["boulder", at.boulder?.x, at.boulder?.y, 144, 96, "boulder, stones"],
+    ["twigs", at.twig?.x, at.twig?.y, 144, 96, "twigs"],
+    ["soil", 60 * 16, 21.5 * 16, 160, 112, "bed dry | wet"],
+    ["mailbox", at.mail?.x - 24, at.mail?.y, 144, 96, "mailbox, bin"],
+  ];
+  const BEFORE = process.env.LOOK_BEFORE;
+  const rows = [];
+  for (const [name, x, y, w, h, label] of subjects) {
+    if (x === undefined || Number.isNaN(x)) {
+      log(`fixes: no ${name} found`);
+      continue;
+    }
+    const shot = await shotAt(x, y, w, h);
+    writeFileSync(
+      `${OUT}/shots/${TAG}-fix-${name}.png`,
+      Buffer.from(shot, "base64"),
+    );
+    const prev = BEFORE && `${OUT}/shots/${BEFORE}-fix-${name}.png`;
+    if (prev && existsSync(prev))
+      rows.push([label, [readFileSync(prev).toString("base64"), shot]]);
+    else rows.push([label, [shot]]);
+    log(`fixes: ${name} at ${Math.round(x)}, ${Math.round(y)}`);
+  }
+  await farm((g, f) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+  });
+  if (!BEFORE) return;
+  await writeSheet(
+    rows,
+    ["before", "after"],
+    "art-source/build/review/look-fixes-sheet.png",
+    1,
+  );
+  log("fixes: art-source/build/review/look-fixes-sheet.png");
 }
