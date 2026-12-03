@@ -295,14 +295,14 @@ describe("perches on trees, fences, hedges and the roof (note 119 step 12.18)", 
     sortY: footY - 4,
   });
   const pics: PerchPicture[] = [
-    pic("tree", 100, 300, crown, 80),
+    pic("tree", 60, 300, crown, 80),
     pic("tree", 400, 330, crown, 80, true),
-    pic("tree", 700, 330, crown, 80),
+    pic("tree", 250, 330, crown, 80),
     pic("fence", 200, 120, [0, 0, 1, 0, 0, 2], 24),
     pic("fence", 300, 120, [0, 0, 1, 0, 0, 2], 24),
-    pic("hedge", 500, 200, [2, 1, 1, 1, 2, 3], 32),
-    pic("roof", 600, 160, [6, 4, 4, 4, 4, 4, 0, 0, 4, 4, 4, 4, 6], 70),
-    pic("roof", 640, 160, [6, 4, 4, 4, 4, 4, 0, 0, 4, 4, 4, 4, 6], 70),
+    pic("hedge", 450, 200, [2, 1, 1, 1, 2, 3], 32),
+    pic("roof", 140, 160, [6, 4, 4, 4, 4, 4, 0, 0, 4, 4, 4, 4, 6], 70),
+    pic("roof", 180, 160, [6, 4, 4, 4, 4, 4, 0, 0, 4, 4, 4, 4, 6], 70),
   ];
   const extras = perchExtras(pics);
   const perches = perchSpots(W, H, TS, ok, SEED, 10, extras);

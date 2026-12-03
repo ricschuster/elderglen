@@ -898,7 +898,11 @@ async function ambientSheet() {
         times: times(weed[1].image.x, weed[1].image.y, "grass"),
       },
       flies: f.ambient.flies.map(({ b }) => b.patch),
-      perches: src.perches,
+      perches: (f.ambient.birds?.perches ?? []).map((q) => ({
+        x: q.x,
+        y: q.y,
+        kind: q.kind,
+      })),
       glints: src.glints.length,
       pads: src.pads.length,
       entries: entries.length,
@@ -906,7 +910,7 @@ async function ambientSheet() {
   });
   if (!info) throw new Error("ambient: no ambient sources on the farm");
   log(
-    `ambient: ${info.glints} glints, ${info.pads} pads, ${info.flies.length} butterflies, ${info.perches.length} perches, ${info.entries} touch sprites`,
+    `ambient: ${info.glints} glints, ${info.pads} pads, ${info.flies.length} butterflies, ${info.perches.length} perches (${["grass", "tree", "fence", "hedge", "roof"].map((k) => `${k} ${info.perches.filter((q) => q.kind === k).length}`).join(", ")}), ${info.entries} touch sprites`,
   );
   const rows = [];
   const bgs = new Map();
@@ -1009,6 +1013,66 @@ async function ambientSheet() {
     for (const ms of FT) shots.push(await shotAt(cx, cy, 128, 96, BASE + ms));
     rows.push(["butterfly", shots, FT.map((ms) => `${ms} ms`)]);
   }
+  // 3b. Each butterfly colour, wings open and closed, over its meadow.
+  {
+    const cols = [];
+    const labels = [];
+    for (const i of [0, 1, 4]) {
+      const seen = await farm(
+        (g, f, s, a) => {
+          const fly = f.ambient.flies[a.i];
+          if (!fly) return undefined;
+          const out = {};
+          for (let t = a.t0; t < a.t0 + 800; t += 10) {
+            f.ambient.frozenAt = t;
+            f.touch.frozenAt = t;
+            f.ambient.update(0, s.day.clock.minutes, f.pos.x, f.pos.y);
+            const w = fly.image.texture.key.endsWith("open")
+              ? "open"
+              : "closed";
+            if (!out[w])
+              out[w] = {
+                t,
+                x: fly.image.x,
+                y: fly.image.y,
+                key: fly.image.texture.key,
+              };
+          }
+          return out;
+        },
+        { i, t0: BASE + 3000 },
+      );
+      if (!seen) continue;
+      for (const w of ["open", "closed"]) {
+        if (!seen[w]) continue;
+        await placePlayer(seen[w].x, seen[w].y + 140);
+        cols.push(await shotAt(seen[w].x, seen[w].y, 48, 36, seen[w].t));
+        labels.push(seen[w].key.replace("butterfly-spring-", ""));
+      }
+    }
+    log(`ambient: butterfly colours shown ${labels.join(", ")}`);
+    rows.push(["butterflies", cols, labels, 3]);
+  }
+  // 3c. The first four birds on their perches (grass, tree, roof, fence), player far.
+  {
+    const cols = [];
+    const labels = [];
+    const n = Math.min(4, info.perches.length);
+    for (let i = 0; i < n; i++) {
+      const q = info.perches[i];
+      await placePlayer(q.x, q.y + 160);
+      const t = BASE + 20000;
+      await farm((g, f, s, a) => {
+        f.ambient.frozenAt = a;
+        f.touch.frozenAt = a;
+        f.ambient.update(0, s.day.clock.minutes, f.pos.x, f.pos.y);
+      }, t);
+      cols.push(await shotAt(q.x, q.y - 14, 64, 48, t));
+      labels.push(q.kind);
+    }
+    log(`ambient: perched birds on ${labels.join(", ")}`);
+    rows.push(["perched", cols, labels, 3]);
+  }
   // 4. A bird: perched, the player walks up, it flies off, later lands again.
   // The bird whose perch is nearest the map's middle, so the crops stay on the map.
   const birdCount = Math.min(4, info.perches.length);
@@ -1037,6 +1101,22 @@ async function ambientSheet() {
     await stepTo(B + ms);
     shots.push(await shotAt(bird.x, bird.y - 30, 128, 80, B + ms));
     labels.push(`player near, +${ms} ms`);
+  }
+  // The flight frames: crops that follow the bird, one flap frame each.
+  {
+    const cols = [];
+    const labels = [];
+    for (const ms of [100, 190, 280, 370, 460]) {
+      await stepTo(B + ms);
+      const at = await farm((g, f, s, a) => {
+        const im = f.ambient.birdImages[a];
+        return { x: im.x, y: im.y, key: im.texture.key };
+      }, bi);
+      cols.push(await shotAt(at.x, at.y - 4, 48, 36, B + ms));
+      labels.push(at.key.replace("bird-spring-", "fly "));
+    }
+    rows.push(["flight", cols, labels, 3]);
+    await stepTo(B + 900);
   }
   await stepTo(B + 3200);
   shots.push(await shotAt(bird.x, bird.y - 30, 128, 80, B + 3200));

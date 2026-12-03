@@ -1458,3 +1458,38 @@ same shape: what was built, numbers, tests, the review image and its command, we
   - The band copies sort by the tree's depth and draw after it; anything else at exactly
     that depth (another tree on the same row) may draw between the trunk and its crown
     while it bends.
+- **Step 12.18, bird and butterfly art (2026-12-03).** Item 18 of step 12, as ruled: drawn
+  sprites in place of the code drawn placeholders, and birds that also perch on trees,
+  fences and the cottage. Look only: no rule, collision, save or map change; nothing
+  turns, every offset is whole pixels; the flee, stay away and land rules are as 11.7b.
+  - **Art:** `objects/bird-<sit|peck|up|down>.png` (11 by 8 to 10: a robin shaped songbird,
+    muted `bark` body, `linen` belly, one saturated `cloth` 4 breast, a `wall` 4 beak, dark
+    outline) and `objects/butterfly-<blue|red|cream>-<open|closed>.png` (7 by 6 open, 5 by
+    6 closed, dark outline and body so they read over flowers: blue on `water`, red on
+    `cloth` with a `wall` 5 spot, cream on `linen`). Exported as `art/objects/ambient-spring`
+    (11 by 10 cells, odd widths so a flip stays on its pixels, anchored at the bottom
+    centre; `export_glimpse.py`, `art/README.md`). Facing is `flipX`. Butterflies by index:
+    blue, red, blue, red, cream (the cream one last). Without the sheet nothing spawns.
+  - **Perches** (`PerchPicture`, `pictureTopPerches`, `perchExtras`, `perchSpots` in
+    `src/core/ambient.ts`): each drawn picture offers the columns whose top is within 2 rows
+    (roof 4) of its highest point, read from its texture (`pictureTops`), feet one row into
+    the edge. Passes offer them: edge wood crowns (`addWoodTree`), fence posts and hedges
+    (`art-boundaries.ts`), the cottage (`art-structures.ts`). Seeded, capped (tree 4, fence
+    2, hedge 2, roof 2) and spaced; the list mixes kinds so the first four birds sit on
+    grass, tree, roof and fence. Farm: 10 grass, 4 tree, 2 fence, 2 hedge, 2 roof.
+  - **Depth, pecking:** a bird on an object draws just over that object's sort line (feet
+    line of the tree, fence foot row, hedge, cottage walls) so the crown or roof never hides
+    it; flying birds stay over the canopies. Only grass birds peck; on a crown, post or
+    roof a bird just sits.
+  Tests: `tests/ambient.test.ts` (22, six new: tree, fence, hedge and roof kinds present, a
+  mix up front, whole pixels, capped and spaced, seeded, flip mirrors, never two on one
+  perch over two minutes with a wandering player, no peck off grass). Review:
+  `art-source/build/review/look-ambient-sheet.png` (butterfly colours, the four perched
+  birds, flight frames, flee and landing) and `birds-butterflies-4x.png` (git-ignored); 0
+  console errors.
+  Weak spots:
+  - The flight is a one wing silhouette, two frames; it reads as a flapping bird at zoom 2
+    but is not a true wing pair. A third (glide) frame would help.
+  - Butterflies are small (7 px): a blue one in a thick flower patch is still easy to lose.
+  - Crown perches use the edge woods only; the felled or grown farm trees are live and
+    not offered. A bird stays solid when a wood tree fades over the player.
