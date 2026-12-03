@@ -1,0 +1,27 @@
+{
+  "about": "The meadows' own stamps (note 119 step 12.1), a game layer over px's grass decor (dualgrid-rules.json `decor`, which stays as px draws it). `flowers`: the stamps and weights the meadow's own clumps pick from, the rules' six first in the rules' order (px's clumps index them), then the new ones. `tufts`: taller grass tufts on the meadow ramp, drawn under the flowers, more towards a patch's middle. `npm run art:export` writes the tufts and the flowers the rules do not have to art/ground/ground-meadow-spring. `tone`: the meadow's own ground tone, the zone ramp moved by `shift` (a fourth row, `ground-zones-spring-meadow`): taller grass shades its own floor, so a patch reads as a mass at zoom 1.",
+  "flowers": {
+    "flowers-white-a.png": 3,
+    "flowers-white-b.png": 2,
+    "flowers-yellow-a.png": 3,
+    "flowers-yellow-b.png": 2,
+    "flowers-mixed.png": 2,
+    "flowers-pink.png": 1,
+    "flowers-poppy.png": 2,
+    "flowers-clover.png": 2,
+    "flowers-daisy.png": 2,
+    "flowers-umbel.png": 2,
+    "flowers-buttercup.png": 2,
+    "flowers-speedwell.png": 2,
+    "flowers-hawkweed.png": 1
+  },
+  "tufts": {
+    "tuft-a.png": 3,
+    "tuft-b.png": 2,
+    "tuft-c.png": 3,
+    "tuft-d.png": 2
+  },
+  "tone": {
+    "shift": -1
+  }
+}

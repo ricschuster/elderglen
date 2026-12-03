@@ -19,10 +19,15 @@ import {
   ZONE_SHADE,
 } from "../core/grasstones";
 import {
+  MEADOW_FLOWERS,
+  MEADOW_TUFTS,
   meadowDecor,
   meadowDensity,
   meadowPatches,
+  meadowTufts,
+  meadowZones,
   softenSunlit,
+  ZONE_MEADOW,
   type MeadowMap,
 } from "../core/meadows";
 import { grownArtKey } from "../core/treeart";
@@ -307,10 +312,26 @@ const ZONE_KEYS = [
   "ground-zones-spring-shade",
   "ground-zones-spring-sunlit",
 ] as const;
+/** The meadow's own tone (step 12.1), a fourth row of the same sheet. */
+const MEADOW_TONE_KEY = "ground-zones-spring-meadow";
 
 /** The grass decor stamps' keys, in the rules' order. */
 const DECOR_KEYS = GRASS_DECOR_STAMPS.map(
   (f) => "ground-decor-spring-" + f.replace(/\.png$/, ""),
+);
+/**
+ * The meadow flowers' keys (step 12.1), in `MEADOW_FLOWERS` order: the rules' six from
+ * the decor sheet, the meadows' own from `ground-meadow-spring`.
+ */
+const MEADOW_FLOWER_KEYS = MEADOW_FLOWERS.map((f) => {
+  const name = f.replace(/\.png$/, "");
+  return GRASS_DECOR_STAMPS.includes(f)
+    ? "ground-decor-spring-" + name
+    : "ground-meadow-spring-" + name;
+});
+/** The meadow tufts' keys (step 12.1), in `MEADOW_TUFTS` order. */
+const MEADOW_TUFT_KEYS = MEADOW_TUFTS.map(
+  (f) => "ground-meadow-spring-" + f.replace(/\.png$/, ""),
 );
 
 /** A texture's pixels, read through a scratch canvas. */
@@ -342,23 +363,39 @@ function paintGrassTones(
   const { ctx, width, height, ts } = env;
   const textures = env.scene.textures;
   let toner: GrassToner | undefined;
+  const meadow = meadowMapOf(env, isGrass);
+  const density = meadowDensity(
+    meadow,
+    meadowPatches(meadow, env.mapId),
+    env.mapId,
+  );
   if (ZONE_KEYS.every((k) => textures.exists(k))) {
     const [base, shade, sunlit] = ZONE_KEYS.map((k) => texturePixels(env, k));
-    const lut = new Map<number, [number, number]>();
+    const tone = textures.exists(MEADOW_TONE_KEY)
+      ? texturePixels(env, MEADOW_TONE_KEY)
+      : undefined;
+    const lut = new Map<number, [number, number, number]>();
     for (let i = 0; i < base!.width; i++) {
       const rgb = (d: ImageData) =>
         (d.data[i * 4]! << 16) | (d.data[i * 4 + 1]! << 8) | d.data[i * 4 + 2]!;
-      lut.set(rgb(base!), [rgb(shade!), rgb(sunlit!)]);
+      lut.set(rgb(base!), [
+        rgb(shade!),
+        rgb(sunlit!),
+        tone ? rgb(tone) : rgb(base!),
+      ]);
     }
-    const zones = softenSunlit(
+    let zones = softenSunlit(
       grassZones(width, height, isGrass, env.mapId),
       width,
       height,
       isGrass,
       env.mapId,
     );
+    if (tone) zones = meadowZones(zones, meadow, density, env.mapId);
     const mapW = width * ts;
     const mapH = height * ts;
+    const slot = (z: number) =>
+      z === ZONE_SHADE ? 0 : z === ZONE_MEADOW ? 2 : 1;
     // Recolour a rectangle of a map sized canvas by the zones under it.
     toner = (c, left, top, w, h) => {
       const x0 = Math.max(0, left);
@@ -375,7 +412,7 @@ function paintGrassTones(
           if (z === ZONE_NONE || d[i + 3] !== 255) continue;
           const to = lut.get((d[i]! << 16) | (d[i + 1]! << 8) | d[i + 2]!);
           if (!to) continue;
-          const col = to[z === ZONE_SHADE ? 0 : 1];
+          const col = to[slot(z)];
           d[i] = col >> 16;
           d[i + 1] = (col >> 8) & 255;
           d[i + 2] = col & 255;
@@ -385,17 +422,26 @@ function paintGrassTones(
     toner(ctx, 0, 0, mapW, mapH);
   }
   if (!DECOR_KEYS.every((k) => textures.exists(k))) return toner;
-  const stamps = DECOR_KEYS.map(
-    (k) => textures.get(k).getSourceImage() as HTMLCanvasElement,
-  );
-  const meadow = meadowMapOf(env, isGrass);
-  const density = meadowDensity(
-    meadow,
-    meadowPatches(meadow, env.mapId),
-    env.mapId,
-  );
-  for (const p of meadowDecor(meadow, env.mapId, stamps, density)) {
-    const st = stamps[p.stamp]!;
+  const source = (k: string) =>
+    textures.get(k).getSourceImage() as HTMLCanvasElement;
+  // Step 12.1: the meadows' own flowers and tufts when their sheet is there, else the
+  // rules' six alone (the meadow clumps then pick among those).
+  const full =
+    MEADOW_FLOWER_KEYS.every((k) => textures.exists(k)) &&
+    MEADOW_TUFT_KEYS.every((k) => textures.exists(k));
+  const flowers = (full ? MEADOW_FLOWER_KEYS : DECOR_KEYS).map(source);
+  const tufts = full ? MEADOW_TUFT_KEYS.map(source) : [];
+  const stamps = [
+    ...meadowTufts(meadow, env.mapId, tufts, density).map((p) => ({
+      p,
+      st: tufts[p.stamp]!,
+    })),
+    ...meadowDecor(meadow, env.mapId, flowers, density).map((p) => ({
+      p,
+      st: flowers[p.stamp]!,
+    })),
+  ].sort((a, b) => a.p.y + a.st.height - (b.p.y + b.st.height));
+  for (const { p, st } of stamps) {
     if (!p.flip) {
       ctx.drawImage(st, p.x, p.y);
       continue;

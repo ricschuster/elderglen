@@ -65,15 +65,20 @@ where the pond bank meets grass, step 10.4).
 
 Grass tone zones and wildflowers (note 119 step 10.2):
 
-  art/ground/ground-zones-spring  ground-zones-spring-base, -shade and -sunlit, each one
-                                  row of the zone ramp (rules zones, `meadow`) step by
-                                  step: base, one step down, one step up (clamped). The
-                                  painter recolours a base colour to the same pixel of
-                                  the shade or sunlit row, as px's zone `step_lut`.
+  art/ground/ground-zones-spring  ground-zones-spring-base, -shade, -sunlit and -meadow,
+                                  each one row of the zone ramp (rules zones, `meadow`)
+                                  step by step: base, one step down, one step up, and
+                                  the meadow tone (art-source/terrain/meadow-stamps.json
+                                  `tone`, step 12.1), clamped. The painter recolours a
+                                  base colour to the same pixel of the shade, sunlit or
+                                  meadow row, as px's zone `step_lut`.
   art/ground/ground-decor-spring  ground-decor-spring-<stamp>, the rules' grass decor
                                   stamps (art-source/stamps/flowers-*.png), final tones,
                                   each at its cell's top left with its own size in the
                                   name file's `sizes`.
+  art/ground/ground-meadow-spring ground-meadow-spring-<stamp> (step 12.1): the meadows'
+                                  tufts and the flowers the rules' decor lacks
+                                  (meadow-stamps.json), cut the same way.
 """
 import json
 import os
@@ -89,6 +94,8 @@ sys.path.insert(0, os.path.join(SRC, "tools"))
 import px  # noqa: E402  (art-source/tools/px.py: palette, reading, recolour tables)
 
 VARIANT = "home"
+with open(os.path.join(SRC, "terrain", "meadow-stamps.json")) as _f:
+    MEADOW = json.load(_f)
 COLUMNS = 16  # note 115: 16 cells to a row
 
 # Trees, grown stage, spring (note 119: oak, pine; maple draws the birch, mahogany the yew).
@@ -320,8 +327,10 @@ def zones(rules, pal):
     others = {tuple(pal[i]) for i in range(1, len(pal)) if i not in steps}
     if len(set(rgb)) != len(rgb) or others & set(rgb):
         raise SystemExit(f"zones: the {ramp} ramp's colours must be unique in the palette")
+    # The meadow's own tone (note 119 step 12.1): the same ramp moved by its own shift.
+    rows.append(px.step_lut({ramp: {"shift": MEADOW["tone"]["shift"]}})[base])
     sheet = np.concatenate(rows, axis=0)
-    names = [f"ground-zones-spring-{n}" for n in ("base", "shade", "sunlit")]
+    names = [f"ground-zones-spring-{n}" for n in ("base", "shade", "sunlit", "meadow")]
     write("ground", "ground-zones-spring", px.to_rgba(sheet, pal), (len(steps), 1), names)
 
 
@@ -340,6 +349,26 @@ def decor(rules, pal):
     if len(pics) > COLUMNS:
         raise SystemExit("decor: more stamps than one sheet row")
     write("ground", "ground-decor-spring", px.to_rgba(sheet, pal), (cw, ch), names,
+          sizes=sizes)
+
+
+def meadow(rules, pal):
+    """The meadows' own stamps (note 119 step 12.1): the tufts and the flowers the rules'
+    decor does not have, each at the top left of a cell as big as the largest."""
+    have = set(rules["decor"]["grass"]["stamps"])
+    files = list(MEADOW["tufts"]) + [f for f in MEADOW["flowers"] if f not in have]
+    pics = [px.read_indexed(os.path.join(SRC, "stamps", f)) for f in files]
+    cw, ch = max(p.shape[1] for p in pics), max(p.shape[0] for p in pics)
+    sheet = np.zeros((ch, cw * len(pics)), np.uint8)
+    names, sizes = [], {}
+    for k, (f, p) in enumerate(zip(files, pics)):
+        key = "ground-meadow-spring-" + os.path.splitext(f)[0]
+        sheet[:p.shape[0], k * cw:k * cw + p.shape[1]] = p
+        names.append(key)
+        sizes[key] = [p.shape[1], p.shape[0]]
+    if len(pics) > COLUMNS:
+        raise SystemExit("meadow: more stamps than one sheet row")
+    write("ground", "ground-meadow-spring", px.to_rgba(sheet, pal), (cw, ch), names,
           sizes=sizes)
 
 
@@ -378,6 +407,7 @@ def main():
         lip(g, src, rec, rules, pal)
     zones(rules, pal)
     decor(rules, pal)
+    meadow(rules, pal)
 
 
 if __name__ == "__main__":

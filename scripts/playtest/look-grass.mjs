@@ -43,7 +43,9 @@
 // Step 11.6 (meadows and lawns): LOOK_MEADOWS=1 shoots a meadow by the west edge, by the
 // large pond, under the pine stand, one in open grass and plain grass, at zoom 2, then a
 // sunlit lawn whole at zoom 1, `-z1-lawn` (LOOK_TAG=look-meadows-after LOOK_MEADOWS=1; the
-// before shots with the previous painter checked out).
+// before shots with the previous painter checked out). Since step 12.1 (meadows, second
+// pass) it also crops the five views at zoom 2 and zoom 1 on a frozen clock; with
+// LOOK_BEFORE=<tag> it writes art-source/build/review/look-meadows2-sheet.png.
 // Step 11.7a (touch): LOOK_TOUCH=1 shoots no spots; it checks the real triggers (feet on
 // a weed, feet under a big tree) and then, on a clock frozen by `touch.frozenAt`, crops
 // frames at 0, 80, 160, 240 and 320 ms of a weed rustle, a young tree (bush) rustle, a
@@ -439,6 +441,7 @@ if (glimpse) {
   writeFileSync(`${OUT}/shots/${TAG}-overview.json`, JSON.stringify(view));
   log("overview: shot");
 }
+if (meadows) await meadowsSheet();
 if (touch) await touchSheet();
 if (ambient) await ambientSheet();
 if (fixes) await fixesSheet();
@@ -1320,4 +1323,85 @@ async function tagsSheet() {
     1,
   );
   log("tags: art-source/build/review/look-tags-sheet.png");
+}
+
+/**
+ * LOOK_MEADOWS (note 119 step 12.1): the same five meadow views as step 11.6 (west edge,
+ * the large pond's north shore, the pine stand, open grass, plain grass with a stray),
+ * each centred on its tile at zoom 2 and zoom 1 on a frozen clock, the player out of
+ * the way, to playtest-out/shots/<LOOK_TAG>-meadow-<name>-z<zoom>.png. With LOOK_BEFORE,
+ * the before run's crops and these side by side in look-meadows2-sheet.png (1x).
+ */
+async function meadowsSheet() {
+  const VIEWS = [
+    ["edge", 5, 21, "west edge"],
+    ["pond", 35, 47, "pond north"],
+    ["trees", 8, 47, "pine stand"],
+    ["open", 28, 59, "open grass"],
+    ["plain", 56, 30, "plain, stray"],
+  ];
+  const T = 1000;
+  await farm((g, f, s) => {
+    s.day.clock.minutes = 600;
+    f.pos.x = 62 * 16;
+    f.pos.y = 10 * 16;
+  });
+  await sleepMs(400);
+  const BEFORE = process.env.LOOK_BEFORE;
+  const rows = [];
+  for (const zoom of [1, 2]) {
+    const w = zoom === 2 ? 320 : 560;
+    const h = zoom === 2 ? 200 : 340;
+    for (const [name, x, y, label] of VIEWS) {
+      await farm(
+        (g, f, s, a) => {
+          const c = f.cameras.main;
+          c.stopFollow();
+          c.removeBounds();
+          c.setZoom(a.zoom);
+          c.centerOn((a.x + 0.5) * 16, (a.y + 0.5) * 16);
+          if (f.touch) f.touch.frozenAt = a.t;
+          if (f.ambient) f.ambient.frozenAt = a.t;
+        },
+        { x, y, zoom, t: T },
+      );
+      await sleepMs(300);
+      const clip = {
+        x: Math.round(640 - (w * zoom) / 2),
+        y: Math.round(400 - (h * zoom) / 2),
+        width: w * zoom,
+        height: h * zoom,
+      };
+      const shot = (await p.screenshot({ clip })).toString("base64");
+      const file = `${TAG}-meadow-${name}-z${zoom}`;
+      writeFileSync(`${OUT}/shots/${file}.png`, Buffer.from(shot, "base64"));
+      const prev =
+        BEFORE && `${OUT}/shots/${BEFORE}-meadow-${name}-z${zoom}.png`;
+      const tag = `${label} z${zoom}`;
+      if (prev && existsSync(prev))
+        rows.push([tag, [readFileSync(prev).toString("base64"), shot]]);
+      else rows.push([tag, [shot]]);
+      log(`meadows: ${name} z${zoom}`);
+    }
+  }
+  const strip = await meadowGustStrip();
+  if (strip) rows.push(...strip);
+  await farm((g, f) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+    f.cameras.main.setZoom(2);
+  });
+  if (!BEFORE) return;
+  await writeSheet(
+    rows,
+    ["before", "after"],
+    "art-source/build/review/look-meadows2-sheet.png",
+    1,
+  );
+  log("meadows: art-source/build/review/look-meadows2-sheet.png");
+}
+
+/** Filled in by step 12.23 (flower sway): frame strips of a meadow through a gust. */
+async function meadowGustStrip() {
+  return undefined;
 }
