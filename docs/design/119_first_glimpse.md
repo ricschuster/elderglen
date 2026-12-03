@@ -940,6 +940,7 @@ items were listed in, not the build order.
     limits, so in play they barely show; the east exit's flanks would need upright hedge
     pieces. Real open stretches need the owner to open the woods in the map.
   - Other farm maps, other seasons and "Glimpse art off" draw none of it.
+  - The yard wall was removed at step 11.8a (owner: no yard wall); the fence and hedges stay.
 - **Step 11.4, shipping bin and crop stages (2026-12-02).** Generic stages for every crop,
   as ruled: the drawn sources in `art-source/objects/` (`crop-0`, `crop-0-wet`, `crop-1`,
   `crop-2` for the leaf set, `root-0` to `root-3` and `root-0-wet` for the root set, and
@@ -1232,3 +1233,64 @@ items were listed in, not the build order.
     lip pixel; today all pads sit on deep water.
   - The day hours are fixed (butterflies 07:00 to 18:00, birds 06:00 to 20:00) and do not
     follow weather (no rain check) or season, as only spring has the art.
+- **Step 11.8a, small fixes (2026-12-02).** Part A of item 8, as ruled: no yard wall,
+  weeds, boulders, twigs, wet and dry soil, and the mailbox. Look only: no rule, map,
+  collision or save changed (the wall had no collision). Only on a farm map in spring with
+  the glimpse art on; other seasons, maps and "Glimpse art off" keep the placeholders.
+  - **No yard wall:** `farmBoundaries` (`src/core/boundaries.ts`) no longer places the
+    wall, its side runs or the gate; the wall keys left `BoundaryArt`, and `Boundaries.yard`
+    became `fence` (`FenceSpan`, the end posts' columns and the row). The fence behind the
+    house keeps its 12 posts on the cliff's foot row (x 57 to 68, row 3, from one column
+    west of the house's footprint to two east), now ending in a post at each end: 11 rails
+    between posts instead of 13 running on to the side walls. The hedgerows by the south
+    exit are unchanged. The wall pictures stay in `art/objects/boundary-spring`.
+  - **Weeds:** `weed-c`'s blade fill moves two `leaf` steps up (L1, L2 to L3, L4) and its
+    lone strands from the outline tone to L2 (outline share 59 to 43%), so it sits with the
+    dock, thistle and bindweed.
+  - **Boulders:** two new pictures, `boulder-big-a` (26 by 21) and `boulder-big-b` (27 by
+    21), replace `rock` and `boulder` (18 by 14, 22 by 17) under the same keys
+    (`rock-boulder-spring-a`, `-b`): about twice a stone's width (11 to 14). Not the full
+    2 by 2 (32 px) the brief asked for: a boulder is still one stone tile in the rules
+    (step 10.6; only large stumps went 2 by 2 at 10.7), and on the farm its 11 boulders
+    have 17 stones beside them and 9 above, which a 32 px picture would hide. At 26 by 21
+    it spills about 5 px onto each neighbour.
+  - **Twigs:** four new pictures, `twig-a` (a stick with a fork), `-b` (two crossed),
+    `-c` (a bent stick with a dry leaf) and `-d` (a bundle of three), 11 to 13 by 7 to 10,
+    on `bark` lit steps 4 to 6 with a step 1 underside and no outline (a two pixel stick
+    outlined was all outline). `twigLookKey` (`src/core/clutterlook.ts`) picks one by
+    `variantHash` of the tile, its own salt, and the painter nudges it as stones and weeds.
+  - **Wet and dry soil:** the `home` variant's `wet` ramp drops to values 12, 18, 22, 25,
+    29 (was 17, 25, 29, 32, 36), saturation 54 to 60: the bulk wet step 2 at 22 against
+    dry soil 2 at 40 (was 29). Re-exported: the wet ground, its lip and the wet sown stages
+    (`crop-0-wet`, `root-0-wet`). The palette lock is unchanged (variants are drafts).
+  - **Mailbox:** two new pictures, `mailbox` and `mailbox-flag` (15 by 22): a timber post
+    box on a post on `siding` as the bin and the cottage's boards, a `stone` iron band, a
+    dark slot, and a `paint` flag down by the box or up on its arm while mail waits.
+    `drawMailbox` draws it as a depth sorted sprite on the mailbox tile (68, 13), bottom
+    centre (`mailboxLookKey`); the service, its tile and the guests' cabin mailboxes are
+    as before.
+  - All new sources were seeded once by `art-source/objects/legacy/fixes-seed.py` (the
+    PNGs are the source from then on); `npm run art:export` adds `twig-spring-<a..d>`,
+    `mailbox-spring` and `mailbox-spring-flag` to `art/objects/objects-spring` (19 keys,
+    the 32 by 28 cell unchanged).
+  Tests: `tests/boundaries.test.ts` (4: no wall pieces and nothing on the yard's rows, the
+  fence's span, posts and rails on blocked cliff tiles, the hedges, no fence without a
+  house or cliff) and `tests/clutterlook.test.ts` (8, two new: a twig picture stable and
+  every one used, not following the weed's; every twig, boulder and mailbox key in the
+  exported sheet's names). Review: `art-source/build/review/look-fixes-sheet.png`
+  (git-ignored), zoom 2 crops shown at 1x, before and after: the yard, weeds round a
+  `weed-c`, a boulder among stones, twigs in the open, a bed of nine crops dry (west) and
+  watered (east), and the mailbox by the bin, from `LOOK_FIXES=1 LOOK_TAG=look-fixes-after
+  LOOK_BEFORE=look-fixes-before node scripts/playtest/look-grass.mjs` (the before run
+  with `BASE_URL` on a second dev server of the commit before; 0 console errors). Weak
+  spots:
+  - The boulders spill onto the stones round them, so a stone beside one is partly
+    covered; a real 2 by 2 boulder needs a rule and map change (four blocked tiles).
+  - Structure pass only: the twigs are small at zoom 1, `twig-d` reads as stripes more
+    than a bundle, and the boulder lumps share one ball shading.
+  - The mailbox's flag is on the muted `paint` ramp and reads as a dull red even when up;
+    no name plate and no shadow. Its tile is two rows below the house's foot, so it reads
+    by the bin on the road more than at the cottage.
+  - The wet beds are now near the dark leaf steps, so dark leaf crops (kale, the leaf
+    set's sprout) lose a little edge on watered soil; the dry and wet sides still split
+    clearly.
