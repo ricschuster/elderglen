@@ -115,3 +115,16 @@ colour) reads too red in fall.
    pond ice; then spring hawthorn blossom, summer seed head grass and fall leaf litter. The
    rest of the lists above (bluebells, poppies, ox-eye daisies, bracken, haws and rosehips,
    trodden snow) comes later.
+
+## Built
+
+- Package 1, lawn split (2026-12-03): a new land ramp `lawn` (letter `l`, palette
+  indices 198 to 205, appended after `needle`) in `art-source/palette/make_palette.py`,
+  with the same colours as `meadow` in `home` and `home-summer` for now (the base entry is
+  one degree off in hue only, so px.py's RGB to index mapping stays unique). Moved onto
+  `lawn`: the grass ground pieces (rules `recolour.grass`, turf to lawn), the zone rows
+  base, shade and sunlit (rules `zones`), and the lip and contact steps for it. Still on
+  `meadow`: the meadow tone row (`ground-zones-<season>-meadow`, now stepped on the
+  `meadow` ramp itself), the meadow stamps. The path edging draws on no ramp of its own,
+  so nothing moved there (the rules' bank contact and lip steps gained a `lawn` key beside `meadow`). Spring and summer re-export to the same pixels. The next
+  package sets the seasons' own `lawn` and `meadow` colours.
