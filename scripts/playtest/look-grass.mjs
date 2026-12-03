@@ -97,6 +97,13 @@
 // (`<LOOK_TAG>-saplings-z<zoom>.png`); with LOOK_BEFORE=<tag> it writes art-source/build/
 // review/look-saplings-sheet.png, that tag's crops beside this run's (the before run with
 // src/ stashed).
+// Step 12.19 (trees as two pictures): LOOK_TREES2=1 shoots no spots; on a frozen clock it
+// crops a chop shake and a gust on an oak, a birch, a pine and a yew at zoom 2, a tree
+// faded over the player shaking, and a stand at zoom 1 still and in a gust, to
+// playtest-out/shots/<LOOK_TAG>-trees2-<row>-<n>.png, and checks each shaking or swaying
+// tree stays opaque. With LOOK_BEFORE=<tag> it writes art-source/build/review/
+// look-trees2-sheet.png, that tag's rows over this run's (the before run with src/
+// stashed).
 //   node scripts/playtest/look-grass.mjs
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
@@ -121,6 +128,7 @@ const edges = process.env.LOOK_EDGES === "1";
 const cliff = process.env.LOOK_CLIFF === "1";
 const nameTags = process.env.LOOK_TAGS === "1";
 const saplings = process.env.LOOK_SAPLINGS === "1";
+const trees2 = process.env.LOOK_TREES2 === "1";
 // LOOK_SAPLINGS: the block's rows (kinds) and columns (stages, then a stump).
 const SAPLING_KINDS = ["oak", "maple", "pine", "mahogany"];
 const SAPLING_XS = [52, 54, 56, 58, 60];
@@ -291,7 +299,7 @@ if (saplings)
 await farm((g, f) => f.scene.restart({ map: "farm" }));
 await sleepMs(1500);
 const SPOTS =
-  touch || ambient || fixes || edges || cliff || nameTags || saplings
+  touch || ambient || fixes || edges || cliff || nameTags || saplings || trees2
     ? []
     : meadows
       ? [
@@ -503,6 +511,7 @@ if (fixes) await fixesSheet();
 if (edges) await edgesSheet();
 if (cliff) await cliffSheet();
 if (nameTags) await tagsSheet();
+if (trees2) await trees2Sheet();
 await p.evaluate((k) => localStorage.removeItem(k), OFF_KEY);
 if (errs.length) log(`console errors:\n  ${errs.join("\n  ")}`);
 else log("console errors: 0");
@@ -1986,4 +1995,314 @@ async function saplingsSheet() {
     2,
   );
   log("saplings: art-source/build/review/look-saplings-sheet.png");
+}
+
+/**
+ * LOOK_TREES2 (note 119 step 12.19): a grown tree of each drawing (oak, birch, pine, yew)
+ * shaken by a chop and leaned by a gust on a frozen clock (`touch.frozenAt`), zoom 2
+ * crops round the tree; the shake of a tree faded over the player; a stand at zoom 1
+ * still and at a gust's lean. Each shaking or swaying tree's cover is checked as the
+ * step 11.7a check does. With LOOK_BEFORE, the before run's rows over this run's.
+ */
+async function trees2Sheet() {
+  const BEFORE = process.env.LOOK_BEFORE;
+  const SHAKE = [0, 30, 60, 95, 160, 190, 230, 310];
+  await farm((g, f, s) => {
+    s.day.clock.minutes = 600;
+  });
+  // A lone tree of each drawing (no other tree sprite near), and its first gust's leans.
+  const info = await farm((g, f) => {
+    const wind = f.ambient.wind;
+    const entries = [...f.touch.entries.entries()].filter(
+      ([k]) => k.startsWith("t:") || k.startsWith("wood:"),
+    );
+    const near = (e, k, dx, dy) =>
+      entries.filter(
+        ([k2, e2]) =>
+          k2 !== k &&
+          Math.abs(e2.image.x - e.image.x) < dx &&
+          Math.abs(e2.image.y - e.image.y) < dy,
+      ).length;
+    const times = (x, y) => {
+      for (let n = 0; n < 6; n++) {
+        const gs = wind.gust(n);
+        const out = [];
+        let last = 0;
+        for (let t = gs.start; t < gs.start + gs.travel; t += 10) {
+          const v = wind.sway(t, x, y, "tree");
+          if (v !== last) out.push([t, v]);
+          last = v;
+        }
+        if (out.length) return { calm: gs.start - 1000, changes: out };
+      }
+      return undefined;
+    };
+    const pick = (art) => {
+      // On the map, clear of its edges, so the crop shows no void past the margin.
+      const mw = f.map.width * 16;
+      const mh = f.map.height * 16;
+      const all = entries.filter(
+        ([, e]) =>
+          e.image.texture.key.startsWith(`tree-${art}-grown-`) &&
+          e.image.x > 48 &&
+          e.image.x < mw - 48 &&
+          e.image.y > 112 &&
+          e.image.y < mh - 16,
+      );
+      const best = all
+        .map(([k, e]) => [k, e, near(e, k, 56, 80) * 100 + near(e, k, 96, 120)])
+        .sort((a, b) => a[2] - b[2])[0];
+      if (!best) return undefined;
+      const [k, e] = best;
+      return {
+        key: k,
+        x: e.image.x,
+        y: e.image.y,
+        h: e.image.height,
+        times: times(e.image.x, e.image.y),
+      };
+    };
+    // The stand: the farm tree with the most trees round it.
+    const crowd = entries
+      .filter(([k]) => k.startsWith("t:"))
+      .map(([k, e]) => [k, e, near(e, k, 96, 96)])
+      .sort((a, b) => b[2] - a[2])[0];
+    return {
+      stand: crowd && {
+        key: crowd[0],
+        x: crowd[1].image.x,
+        y: crowd[1].image.y,
+        times: times(crowd[1].image.x, crowd[1].image.y),
+      },
+      trees: Object.fromEntries(
+        ["oak", "birch", "pine", "yew"].map((a) => [a, pick(a)]),
+      ),
+      count: entries.length,
+    };
+  });
+  log(
+    `trees2: ${info.count} trees registered; picked ${JSON.stringify(
+      Object.fromEntries(
+        Object.entries(info.trees).map(([a, t]) => [a, t && t.key]),
+      ),
+    )}`,
+  );
+  const shotAt = async (cx, cy, w, h, t, zoomTo) => {
+    const zoom = await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        c.stopFollow();
+        c.removeBounds();
+        if (a.zoomTo) c.setZoom(a.zoomTo);
+        c.centerOn(a.cx, a.cy);
+        f.touch.frozenAt = a.t;
+        f.ambient.frozenAt = a.t;
+        return c.zoom;
+      },
+      { cx, cy, t, zoomTo },
+    );
+    await sleepMs(150);
+    const { width, height } = p.viewportSize();
+    const clip = {
+      x: Math.round(width / 2 - (w * zoom) / 2),
+      y: Math.round(height / 2 - (h * zoom) / 2),
+      width: w * zoom,
+      height: h * zoom,
+    };
+    return (await p.screenshot({ clip })).toString("base64");
+  };
+  const placePlayer = (x, y) =>
+    farm(
+      (g, f, s, a) => {
+        f.pos.x = a.x;
+        f.pos.y = a.y;
+      },
+      { x, y },
+    );
+  // Hide one tree on every frame (a world redraw makes a new sprite), for the cover check.
+  const hide = (key) =>
+    farm((g, f, s, a) => {
+      window.__hideKey = a;
+      if (!window.__hider) {
+        window.__hider = () => {
+          const e = window.__hideKey && f.touch.entries.get(window.__hideKey);
+          if (e) e.image.setVisible(false);
+        };
+        f.events.on("postupdate", window.__hider);
+      }
+      if (!a) {
+        f.events.off("postupdate", window.__hider);
+        window.__hider = undefined;
+        for (const e of f.touch.entries.values())
+          if (e.image.active) e.image.setVisible(true);
+      }
+    }, key);
+  const rows = [];
+  const covers = [];
+  const W = 64;
+  const H = 92;
+  for (const art of ["oak", "birch", "pine", "yew"]) {
+    const t = info.trees[art];
+    if (!t?.times) {
+      log(`trees2: no ${art} (or no gust over it)`);
+      continue;
+    }
+    const cy = t.y - H / 2 + 6;
+    await placePlayer(t.x, t.y + 120);
+    await sleepMs(300);
+    const calm = t.times.calm;
+    // The chop shake: poked at the calm time, frames after it.
+    await farm(
+      (g, f, s, a) => {
+        f.touch.frozenAt = a.t;
+        f.touch.poke(a.key, 0, 1);
+      },
+      { key: t.key, t: calm },
+    );
+    const shake = [];
+    for (const ms of SHAKE) shake.push(await shotAt(t.x, cy, W, H, calm + ms));
+    rows.push([`${art} chop`, shake, SHAKE.map((ms) => `${ms} ms`)]);
+    // The gust: the calm, then each change of the lean.
+    const changes = t.times.changes.slice(0, 6);
+    const gust = [await shotAt(t.x, cy, W, H, calm - 600)];
+    for (const [ms] of changes)
+      gust.push(await shotAt(t.x, cy, W, H, ms + 0.5));
+    rows.push([
+      `${art} gust`,
+      gust,
+      ["calm", ...changes.map(([ms, v]) => `+${ms - calm} ms, ${v} px`)],
+    ]);
+    await hide(t.key);
+    await sleepMs(300);
+    const bg = await shotAt(t.x, cy, W, H, calm - 600);
+    await hide(undefined);
+    covers.push([`${art} chop`, shake, bg], [`${art} gust`, gust, bg]);
+  }
+  // A tree faded over the player, shaking: walk out and back in on the frozen clock.
+  const ft = info.trees.oak;
+  if (ft?.times) {
+    const calm = ft.times.calm;
+    const cy = ft.y - H / 2 + 6;
+    await farm((g, f, s, a) => {
+      f.touch.frozenAt = a;
+    }, calm);
+    await placePlayer(ft.x, ft.y + 60);
+    await sleepMs(300);
+    await placePlayer(ft.x + 4, ft.y - 14);
+    await sleepMs(400);
+    const faded = [];
+    for (const ms of SHAKE) faded.push(await shotAt(ft.x, cy, W, H, calm + ms));
+    rows.push(["oak faded", faded, SHAKE.map((ms) => `${ms} ms`)]);
+  }
+  // The player just in front of a shaking trunk: the crown's bands sort as the tree.
+  if (ft?.times) {
+    const calm = ft.times.calm;
+    const cy = ft.y - H / 2 + 6;
+    await placePlayer(ft.x + 4, ft.y + 6);
+    await sleepMs(300);
+    await farm(
+      (g, f, s, a) => {
+        f.touch.frozenAt = a.t;
+        f.touch.poke(a.key, 0, -1);
+      },
+      { key: ft.key, t: calm },
+    );
+    const front = [];
+    for (const ms of [0, 60, 190])
+      front.push(await shotAt(ft.x, cy + 10, W, H + 20, calm + ms));
+    rows.push(["oak, player in front", front, ["0 ms", "60 ms", "190 ms"]]);
+  }
+  // A stand at zoom 1 (frames shown at 2x): still, then at the gust's strongest lean.
+  const st = info.stand;
+  if (st?.times) {
+    await placePlayer(st.x, st.y + 150);
+    await sleepMs(400);
+    const strongest = [...st.times.changes].sort(
+      (a, b) => Math.abs(b[1]) - Math.abs(a[1]),
+    )[0];
+    const stand = [
+      await shotAt(st.x, st.y - 40, 240, 150, st.times.calm - 600, 1),
+      await shotAt(st.x, st.y - 40, 240, 150, strongest[0] + 0.5, 1),
+    ];
+    rows.push(["stand, zoom 1", stand, ["still", `gust, ${strongest[1]} px`]]);
+    await farm((g, f) => f.layoutView());
+    await sleepMs(400);
+    // Cost at zoom 2 over the stand in a gust: sprites split and pieces drawn, and the
+    // time of one update steady (the lean holds) and churning (each call a new lean).
+    const cost = await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        c.centerOn(a.x, a.y);
+        const view = c.worldView;
+        const tm = f.touch;
+        const time = (ts) => {
+          const t0 = performance.now();
+          for (let i = 0; i < 200; i++) {
+            tm.frozenAt = ts[i % ts.length];
+            tm.update(0, view);
+          }
+          return (performance.now() - t0) / 200;
+        };
+        const steady = time([a.t]);
+        const split = tm.splitKeys.size;
+        let pieces = 0;
+        for (const e of tm.entries.values())
+          pieces += e.bend ? 1 + e.bands.length : e.top ? 2 : 0;
+        const churn = time(a.ts);
+        return { steady, churn, split, pieces, sprites: tm.entries.size };
+      },
+      {
+        x: st.x,
+        y: st.y,
+        t: strongest[0] + 0.5,
+        ts: st.times.changes.map(([t]) => t + 0.5),
+      },
+    );
+    log(
+      `trees2: gust cost at zoom 2: ${cost.split} sprites split (of ${cost.sprites}), ${cost.pieces} pieces drawn; update ${cost.steady.toFixed(3)} ms steady, ${cost.churn.toFixed(3)} ms churning`,
+    );
+  }
+  const peak = await farm((g, f) => f.touch.splitKeys.size);
+  await farm((g, f) => {
+    f.touch.frozenAt = undefined;
+    f.ambient.frozenAt = undefined;
+  });
+  log(`trees2: ${peak} sprites split at the last frame`);
+  const cover = await coverShares(covers);
+  let opaque = true;
+  for (const [name, shares] of cover) {
+    log(`trees2: ${name} cover ${shares.map((v) => v.toFixed(3)).join(" ")}`);
+    // The birch is logged, not judged (as step 12.9): its lit leaves are within the
+    // helper's colour step of the grass, so a moved strand reads as uncovered.
+    if (!name.startsWith("birch") && Math.min(...shares) < 0.97) opaque = false;
+  }
+  log(`trees2: opacity check ${opaque ? "pass" : "FAIL"}`);
+  if (!opaque)
+    errs.push("trees2: a moving tree drew see-through or with holes");
+  // Save every row's frames, then pair them with the before run's.
+  const slug = (name) => name.replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
+  for (const [name, shots] of rows)
+    shots.forEach((b64, i) =>
+      writeFileSync(
+        `${OUT}/shots/${TAG}-trees2-${slug(name)}-${i}.png`,
+        Buffer.from(b64, "base64"),
+      ),
+    );
+  if (!BEFORE) return;
+  const sheet = [];
+  for (const [name, shots, labels, k] of rows) {
+    const prev = shots.map(
+      (_, i) => `${OUT}/shots/${BEFORE}-trees2-${slug(name)}-${i}.png`,
+    );
+    if (prev.every((f) => existsSync(f)))
+      sheet.push([
+        `${name}, before`,
+        prev.map((f) => readFileSync(f).toString("base64")),
+        labels,
+        k,
+      ]);
+    sheet.push([`${name}, after`, shots, labels, k]);
+  }
+  await writeSheet(sheet, [], "art-source/build/review/look-trees2-sheet.png");
+  log("trees2: art-source/build/review/look-trees2-sheet.png");
 }
