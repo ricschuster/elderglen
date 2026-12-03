@@ -1353,16 +1353,19 @@ same shape: what was built, numbers, tests, the review image and its command, we
 - **Step 12.4, cliff face, and 12.21, cliff seam and path ends (2026-12-02).** Look only:
   no rule, map, collision or save changed; the cliff keeps its height (52 rows), footprint,
   the cave mouth and the Forest gap.
-  - **12.4, the face:** `art-source/objects/legacy/cliff-seed.py`'s `rock` is redrawn and
-    the eight pieces re-seeded with `--force` (the lip, ends, cave frame, roots, ledge and
-    crack code are as before). The face is now four bedded layers whose joints sit on the
-    same rows in every piece (18, 31 and 40) and wobble with a period of 16 columns, so the
-    strata run unbroken across the cliff and across any two pieces. Each layer has a lit top
-    edge, a shaded underside and a dark joint, a tone of its own, and at most one or two
-    vertical fractures per piece (a block is 12 columns or more, usually running on through
-    the next piece), plus a dashed thin bedding line in some layers and sparse grain. About a
-    third as many shapes as the 11.2 masses. `npm run art:export` rewrote only
-    `art/objects/cliff-spring.png`; `px check-all` passes (232 PNGs, 0 failing).
+  - **12.4, the face (second pass, after review):** the first redraw read as a tiled
+    masonry wall (a 16 column zigzag of joints, same-size light blocks), so `rock` in
+    `art-source/objects/legacy/cliff-seed.py` was redrawn again and the eight pieces
+    re-seeded with `--force` (lip, ends, cave frame, roots, ledge and crack code as
+    before). The face is four beds of different thickness (joints at rows 16, 29 and 37);
+    every piece has the same layer tones and flat joint rows at both edges, so any piece
+    joins any other, and between the edges a joint drifts by up to 2 px in one broad hump
+    (sign, size and place differ per piece, no 16 column beat) and thins out or vanishes
+    along stretches. Layers are flat tones (steps 1 and 2, warm brown-grey, close to the old
+    face's value) with sparse grain; only the two overhanging beds have a lit top edge and
+    a darker underside; vertical fractures are rare (about one piece in three has one, over
+    one bed or two). `npm run art:export` rewrote only `art/objects/cliff-spring.png`;
+    `px check-all` passes (232 PNGs, 0 failing).
   - **12.21a, the seam:** the cliff painter's canopies were drawn on the band's canvas, cut
     at row 0, so a straight line showed against the margin's woods above. Each tree that
     reaches above row 0 now also gets a sprite of the same picture (same position, same
@@ -1383,9 +1386,11 @@ same shape: what was built, numbers, tests, the review image and its command, we
     scripts/playtest/look-grass.mjs` (the before run with the cliff sheet and sources
     stashed; 0 console errors).
   Weak spots:
-  - The new face is lighter and greyer than the old one, so it stands out more against the
-    dark woods; the strata also read a little like masonry where fractures of neighbouring
-    layers fall near each other. A tone pass could darken it a step.
+  - The face is now flat in tone: planes read big, but the sparse grain and few fractures
+    make a plain stretch a little empty at zoom 1; a few outcrops or stains would help.
+  - The drift is at most 2 px within a 16 column piece, so beds look nearly straight over
+    long runs, and the shared bed tones mean a rhythm of the lit bed repeats every few
+    pieces (four variants).
   - The Forest gap's top is covered by canopies of the margin trees beside it, so its end
     is hidden rather than shown as an edge; the south exit's end lies below what the
     camera shows (12 rows deep, 4 shown), so only the east road's end is seen as a cap.

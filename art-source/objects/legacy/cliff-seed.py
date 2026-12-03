@@ -91,35 +91,48 @@ def seeds(w, salt):
     return out
 
 
-# Step 12.4 redraw: the face is read as bedded strata, not a heap of stones. The layer
-# joints are the same rows on every piece and wobble with a period of 16 columns, so the
-# lines run unbroken across the cliff and across any two pieces side by side; each layer
-# is cut into a few big blocks by rare vertical fractures (at most two per piece), each
-# block a plane lit on its top edge and shaded under, one tone apart from its neighbours.
-LAYER_JOINTS = [18, 31, 40]     # the rows of the joints between the four layers
+# Step 12.4 second pass: long natural beds, not a tiled wall. Every piece has the same
+# layer tones and joint rows at its two edges (the joint is flat there), so any piece
+# joins any other; between the edges a joint drifts by up to 2 px in one broad hump (its
+# sign, size and length differ piece by piece, so nothing repeats on a 16 column beat),
+# and it thins out or vanishes along stretches. Layers differ in thickness. Planes are
+# flat tone with sparse grain; only the overhanging layers get a lit top edge and a
+# darker underside; fractures are rare, irregular in place and length.
+LAYER_JOINTS = [16, 29, 37]     # rows of the joints between the four layers
+LAYER_BASE = [2, 1, 2, 1]       # flat tone of each layer (stone steps; lit edges add one)
+OVERHANG = [False, True, False, True]   # layers that jut: lit top edge, dark underside
 
 
-def joint_y(k, x):
-    """Row of layer joint k at column x: a gentle wave, periodic over 16 columns."""
-    ph = h2(k, 0, 90) * 6.283
-    w = np.sin(6.283 * x / 16 + ph) * 1.6 + np.sin(6.283 * 2 * x / 16 + ph * 2) * 0.8
-    return LAYER_JOINTS[k] + int(round(w))
+def joint_y(k, x, w, salt):
+    """Row of joint k at column x of a piece w wide: flat at both edges, one hump between."""
+    amp = (-2, -1, -1, 0, 0, 1, 1, 2)[int(h2(k, 0, salt + 90) * 8)]
+    t = x / (w - 1)
+    centre = 0.3 + h2(k, 1, salt + 91) * 0.4
+    d = (t - centre) / (centre if t < centre else 1 - centre)
+    return LAYER_JOINTS[k] + int(round(amp * max(0.0, 1 - d * d)))
 
 
 def rock(c, salt):
-    """The face: horizontal strata, big blocks, a lit top edge on each layer and a dark
-    joint under it, darker towards the foot, a few flecks of grain along the bedding."""
     w = c.w
     nl = len(LAYER_JOINTS)
-    joints = [[joint_y(k, x) for x in range(w)] for k in range(nl)]
+    joints = [[joint_y(k, x, w, salt) for x in range(w)] for k in range(nl)]
+    # which stretches of each joint are drawn: long runs, with gaps where it thins out
+    shown = []
+    for k in range(nl):
+        row, x = [], 0
+        on = h2(k, 2, salt + 92) < 0.8
+        while x < w:
+            run = 4 + int(h2(k, x, salt + 93) * 10)
+            row += [on] * run
+            x += run
+            on = not on if h2(k, x, salt + 94) < 0.55 else True
+        shown.append(row[:w])
+    # fractures: rare, off the edges, crossing one layer or two
     cuts = []
-    for k in range(nl + 1):
-        xs = []
-        for n in range(1 + (w // 16 > 1)):
-            x = 6 + int(h2(k, n, salt + 80) * (w - 12))
-            if all(abs(x - o) >= 8 for o in xs) and h2(k, n, salt + 81) < 0.45:
-                xs.append(x)
-        cuts.append(xs)
+    for k in range(nl):
+        if h2(k, 5, salt + 95) < 0.3:
+            x = 5 + int(h2(k, 6, salt + 96) * (w - 10))
+            cuts.append((x, k, 1 + (h2(k, 7, salt + 97) < 0.35 and k < nl - 1)))
 
     def layer_of(x, y):
         k = 0
@@ -132,41 +145,22 @@ def rock(c, salt):
             k = layer_of(x, y)
             top = ROCK_TOP if k == 0 else joints[k - 1][x] + 1
             bot = H - 1 if k == nl else joints[k][x]
-            blk = sum(1 for cx in cuts[k] if x > cx)
-            tone = h2(k * 7 + blk, salt, 91)
-            base = 2 + (1 if tone < 0.2 else 0) - (1 if tone > 0.75 else 0)
-            base += (1, 0, 1, 0)[k] if k < 4 else 0
-            if k >= 2:
-                base -= 1 if h2(k, 5, salt + 92) < 0.7 else 0
-            base = max(1, base)
+            base = LAYER_BASE[k]
             s = base
-            if y == top or (y == top + 1 and h2(x // 2, k, salt + 93) < 0.6):
-                s = base + 1                    # the lit top edge of the layer
-            if y >= bot - 1:
-                s = max(1, base - 1)            # the shaded underside
+            if OVERHANG[k] and y == top:
+                s = base + 1                    # the jutting layer's lit top edge
+            if y >= bot - (2 if OVERHANG[k] else 0) and y <= bot:
+                s = max(1, base - 1)            # a darker underside
             if y == bot and k < nl:
-                s = 0                           # the joint
-            for cx in cuts[k]:
-                if x == cx and y < bot:
-                    s = 0                       # the fracture
-                elif x == cx - 1 and y > top and y < bot - 1:
-                    s = base + 1                # light from the left: the left block's
-                elif x == cx + 1 and y > top and y < bot - 1:
-                    s = max(1, base - 1)        # edge is lit, the right one shaded
-            if s == base and h2(x // 3, y, salt + 94) < 0.1:
-                s = base + (1 if h2(x, y, salt + 95) < 0.5 else -1)
-            c.put(x, y, "stone", s)
-    # a thin bedding line inside some layers: dashed, wavy as the joints
-    for k in range(nl + 1):
-        if h2(k, 3, salt + 96) < 0.55:
-            top = ROCK_TOP if k == 0 else LAYER_JOINTS[k - 1]
-            bot = H - 1 if k == nl else LAYER_JOINTS[k]
-            mid = (top + bot) // 2 + int(h2(k, 4, salt + 97) * 3) - 1
-            for x in range(w):
-                if h2(x // 4, k, salt + 98) < 0.6:
-                    y = mid + int(round(np.sin(6.283 * x / 16 + k) * 0.8))
-                    if c.ramp_at(x, y) == "stone" and px.STEP_OF[c.a[y, x]] >= 2:
-                        c.put(x, y, "stone", 1)
+                s = 0 if shown[k][x] else max(1, base - 1)
+            for cx, ck, span in cuts:
+                if ck <= k < ck + span and x == cx and y < bot:
+                    s = 0
+                elif ck <= k < ck + span and x == cx - 1 and y > top and y < bot:
+                    s = max(s, base)
+            if s == base and h2(x // 2, y, salt + 98) < 0.075:
+                s = base + (1 if h2(x, y, salt + 99) < 0.4 else -1)
+            c.put(x, y, "stone", max(0, s))
     # the shadow under the lip
     for x in range(w):
         for y in range(ROCK_TOP, ROCK_TOP + 4):
