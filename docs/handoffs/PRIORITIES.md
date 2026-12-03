@@ -16,7 +16,8 @@ built log in `119_first_glimpse_built.md`): step 12 finished with the summer var
 in spring and summer), hedgerow gaps, 10 edge trees back, the delta arrival ground, toolbar room
 on all outdoor maps and the arch shape pass. **Next: the seasons (note 120, settled 2026-12-03)**: the owner found
 summer too close to spring; a Stardew season study set the four seasons' look. Build all
-four palette variants and the lawn split first, then the must-have pictures (bare trees,
+four palette variants and the lawn split first (**built 2026-12-03e**: all four seasons
+draw the new art; the owner's look), then the must-have pictures (bare trees,
 snow caps, pond ice, hawthorn blossom, seed heads, leaf litter). Other step 12 follow-ups are
 in handoff 2026-12-03c. The sim money check (old farm
 map side by side, note 98) and the 84 day playtest table are still to write up.
