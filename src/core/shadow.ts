@@ -59,3 +59,23 @@ export function shadowShape(footWidth: number): ShadowShape {
   }
   return { width, height, rows };
 }
+
+/**
+ * Which pictures stand on a soft shadow (step 12.17) and how wide their foot is, in pixels
+ * (a little under the picture's width, where it meets the ground). Boulders, every stump
+ * kind, the hollow log and the shipping bin; small stones, pebbles, twigs, branches and
+ * weeds have none (too busy and too small). Keyed by the sheet key.
+ */
+const OBJECT_FEET: [RegExp, number][] = [
+  [/^rock-boulder-.*-a$/, 20],
+  [/^rock-boulder-.*-b$/, 18],
+  [/^stump-felled/, 14],
+  [/^stump-large/, 26],
+  [/^log-hollow/, 26],
+  [/^bin-/, 14],
+];
+
+/** The foot width of the shadow under the picture `key`, or undefined when it has none. */
+export function objectShadowWidth(key: string): number | undefined {
+  return OBJECT_FEET.find(([re]) => re.test(key))?.[1];
+}

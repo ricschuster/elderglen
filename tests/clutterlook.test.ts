@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   BOULDER_LOOKS,
+  BRANCH_LOOKS,
+  PEBBLE_LOOKS,
   clutterOffset,
   OFFSET_ACROSS,
   OFFSET_UP,
@@ -43,7 +45,9 @@ describe("clutter looks", () => {
     );
     const weeds = new Set(tiles.map(([x, y]) => weedLookKey(x, y, "spring")));
     expect([...stones].sort()).toEqual(
-      STONE_LOOKS.map((l) => `rock-stone-spring-${l}`),
+      [...STONE_LOOKS, ...PEBBLE_LOOKS]
+        .map((l) => `rock-stone-spring-${l}`)
+        .sort(),
     );
     expect([...boulders].sort()).toEqual(
       BOULDER_LOOKS.map((l) => `rock-boulder-spring-${l}`),
@@ -57,7 +61,7 @@ describe("clutter looks", () => {
     const twigs = tiles.map(([x, y]) => twigLookKey(x, y, "spring"));
     expect(twigs).toEqual(tiles.map(([x, y]) => twigLookKey(x, y, "spring")));
     expect([...new Set(twigs)].sort()).toEqual(
-      TWIG_LOOKS.map((l) => `twig-spring-${l}`),
+      [...TWIG_LOOKS, ...BRANCH_LOOKS].map((l) => `twig-spring-${l}`).sort(),
     );
     const same = tiles.filter(
       ([x, y]) =>
@@ -66,8 +70,57 @@ describe("clutter looks", () => {
     expect(same / tiles.length).toBeLessThan(0.4);
   });
 
+  it("mixes pebble clusters into the small stones (step 12.13): old keys stay, more where crowded", () => {
+    const share = (crowded: boolean) =>
+      tiles.filter(([x, y]) =>
+        stoneLookKey(x, y, false, "spring", crowded).includes("pebbles"),
+      ).length / tiles.length;
+    expect(share(false)).toBeGreaterThan(0.15);
+    expect(share(false)).toBeLessThan(0.25);
+    expect(share(true)).toBeGreaterThan(0.3);
+    expect(share(true)).toBeLessThan(0.4);
+    // Stable per tile, every cluster used, and a tile that keeps a stone keeps its picture.
+    for (const [x, y] of tiles.slice(0, 200))
+      expect(stoneLookKey(x, y, false, "spring", true)).toBe(
+        stoneLookKey(x, y, false, "spring", true),
+      );
+    const kept = tiles.filter(
+      ([x, y]) => !stoneLookKey(x, y, false, "spring").includes("pebbles"),
+    );
+    expect(
+      new Set(kept.map(([x, y]) => stoneLookKey(x, y, false, "spring"))).size,
+    ).toBe(STONE_LOOKS.length);
+    // Open ground and crowded ground draw the same picture wherever both keep a stone.
+    for (const [x, y] of kept)
+      if (!stoneLookKey(x, y, false, "spring", true).includes("pebbles"))
+        expect(stoneLookKey(x, y, false, "spring", true)).toBe(
+          stoneLookKey(x, y, false, "spring"),
+        );
+    // Boulders never turn into pebbles.
+    expect(stoneLookKey(3, 4, true, "spring", true)).toMatch(/boulder/);
+  });
+
+  it("mixes fallen branches into the twigs (step 12.13): about a third near trees", () => {
+    const share = (wooded: boolean) =>
+      tiles.filter(([x, y]) =>
+        twigLookKey(x, y, "spring", wooded).includes("branch"),
+      ).length / tiles.length;
+    expect(share(false)).toBeGreaterThan(0.25);
+    expect(share(false)).toBeLessThan(0.35);
+    expect(share(true)).toBeGreaterThan(0.4);
+    expect(share(true)).toBeLessThan(0.5);
+    for (const [x, y] of tiles.slice(0, 200))
+      expect(twigLookKey(x, y, "spring", true)).toBe(
+        twigLookKey(x, y, "spring", true),
+      );
+  });
+
   it("finds every picture key in the exported objects sheet", () => {
     const names = new Set(objectSheet.names);
+    for (const l of PEBBLE_LOOKS)
+      expect(names.has(`rock-stone-spring-${l}`)).toBe(true);
+    for (const l of BRANCH_LOOKS)
+      expect(names.has(`twig-spring-${l}`)).toBe(true);
     for (const [x, y] of tiles.slice(0, 100)) {
       expect(names.has(twigLookKey(x, y, "spring"))).toBe(true);
       expect(names.has(stoneLookKey(x, y, true, "spring"))).toBe(true);

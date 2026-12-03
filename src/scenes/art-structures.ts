@@ -14,6 +14,7 @@ import { FADE_ALONE_DATA, WOOD_CANOPY_DATA } from "./art-terrain";
 import { sortDepth, tileDepth } from "./depth";
 import { footShadow } from "./shadows";
 import { isFarmMap } from "../core/farmtypes";
+import { objectShadowWidth } from "../core/shadow";
 import {
   TILE,
   stampPlaceholder,
@@ -163,6 +164,9 @@ function paintBin(env: MapArtEnv): string[] {
           .setOrigin(0.5, 1)
           .setDepth(tileDepth(y, ts)),
       );
+      const foot = objectShadowWidth(key);
+      if (foot !== undefined)
+        env.add(footShadow(env.scene, (x + 0.5) * ts, (y + 1) * ts - 1, foot));
       cells.push(`${x},${y}`);
     }
   return cells;
