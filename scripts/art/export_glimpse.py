@@ -35,11 +35,12 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   step 11.3; the wall pictures unused since the yard wall
                                   went at step 11.8a), each bottom centre, anchored there;
                                   a sheet of its own
-  art/objects/crops-spring        crop-spring-<leaf, root>-<0, 0-wet, 1, 2, 3> (16 by 24):
-                                  the generic crop stages, the leaf set and the root set
-                                  (note 119 step 11.4), and bin-spring (16 by 18), the
+  art/objects/crops-spring        crop-spring-<leaf, root, corn, grain>-<0, 0-wet, 1, 2, 3>
+                                  (16 by 24): the generic crop stages, the leaf set and
+                                  the root set (note 119 step 11.4), the corn and grain
+                                  stalk sets (step 12.2), and bin-spring (16 by 18), the
                                   shipping bin, each bottom centre, anchored there; then
-                                  crop-spring-<leaf, root>-3-tint, the ripe stage's tint
+                                  crop-spring-<set>-3-tint, the ripe stage's tint
                                   mask: opaque where the ripe picture is on the `root`
                                   ramp (the root set: its root, rows 17 and below, not
                                   the stems), red channel the ramp step times 51, so the
@@ -167,7 +168,7 @@ BOUNDARY = [
 # crop-3-ripe.png (crop-3 with fruits on the root ramp, crop-ripe-seed.py).
 CROPS = [
     (f"crop-spring-{kind}-{stage}", f"objects/{src}-{stage}.png")
-    for kind, src in (("leaf", "crop"), ("root", "root"))
+    for kind, src in (("leaf", "crop"), ("root", "root"), ("corn", "corn"), ("grain", "grain"))
     for stage in ("0", "0-wet", "1", "2", "3")
 ]
 CROPS = [(k, p.replace("crop-3.png", "crop-3-ripe.png")) for k, p in CROPS]
@@ -176,7 +177,7 @@ CROPS.append(("bin-spring", "objects/bin.png"))
 LILIES = [(f"lily-spring-{n}", f"objects/lily-{n}.png") for n in "abcde"]
 # Ripe pictures whose root ramp pixels take the crop's colour: (kind, first tinted row).
 # The root set's stems are on the root ramp too; only its root, from row 17, is tinted.
-TINTS = [("leaf", 0), ("root", 17)]
+TINTS = [("leaf", 0), ("root", 17), ("corn", 0), ("grain", 0)]
 
 # Ground sheets: (ground, source sheet, recolour ground in the rules or None).
 GROUNDS = [

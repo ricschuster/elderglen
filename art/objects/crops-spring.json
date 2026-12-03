@@ -11,9 +11,21 @@
     "crop-spring-root-1",
     "crop-spring-root-2",
     "crop-spring-root-3",
+    "crop-spring-corn-0",
+    "crop-spring-corn-0-wet",
+    "crop-spring-corn-1",
+    "crop-spring-corn-2",
+    "crop-spring-corn-3",
+    "crop-spring-grain-0",
+    "crop-spring-grain-0-wet",
+    "crop-spring-grain-1",
+    "crop-spring-grain-2",
+    "crop-spring-grain-3",
     "bin-spring",
     "crop-spring-leaf-3-tint",
-    "crop-spring-root-3-tint"
+    "crop-spring-root-3-tint",
+    "crop-spring-corn-3-tint",
+    "crop-spring-grain-3-tint"
   ],
   "anchors": {
     "crop-spring-leaf-0": [8, 23],
@@ -26,8 +38,20 @@
     "crop-spring-root-1": [8, 23],
     "crop-spring-root-2": [8, 23],
     "crop-spring-root-3": [8, 23],
+    "crop-spring-corn-0": [8, 23],
+    "crop-spring-corn-0-wet": [8, 23],
+    "crop-spring-corn-1": [8, 23],
+    "crop-spring-corn-2": [8, 23],
+    "crop-spring-corn-3": [8, 23],
+    "crop-spring-grain-0": [8, 23],
+    "crop-spring-grain-0-wet": [8, 23],
+    "crop-spring-grain-1": [8, 23],
+    "crop-spring-grain-2": [8, 23],
+    "crop-spring-grain-3": [8, 23],
     "bin-spring": [8, 23],
     "crop-spring-leaf-3-tint": [8, 23],
-    "crop-spring-root-3-tint": [8, 23]
+    "crop-spring-root-3-tint": [8, 23],
+    "crop-spring-corn-3-tint": [8, 23],
+    "crop-spring-grain-3-tint": [8, 23]
   }
 }
