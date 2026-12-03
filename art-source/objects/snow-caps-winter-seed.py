@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""snow-caps-winter-seed: snow on the thatch, fence and wall tops (note 120 ruling 9, package 8).
+
+Writes the winter siblings (same sizes and anchors) of objects/cottage.png, fence-post.png,
+fence-post-v2.png, fence-rail.png and the six drystone-wall pieces. Snow is on the lawn ramp
+(snow in home-winter; these pictures are winter only). Same method as conifer-winter-seed.py:
+lawn 7 on top, lawn 5, a lilac-blue lawn 3 shade, the drawn outline kept at cap ends and
+below the cap.
+
+Cottage: the main roof (rows 5 to 28) carries a blanket, lawn 7 over the ridge (the ridge
+rows are a clean white line, the outline above them kept), lawn 5 and lawn 3 toward the
+shadow (right) side and along the blanket's ragged lower edge. The lower tier has a broken
+lip of overhanging snow at the eaves with a dark thatch line under it, a few gaps where
+thatch shows, and a small cap on the porch roof; the chimney top gets a 2 px cap. Only thatch
+pixels (and the chimney top) change, so the walls, door and windows, and with them
+cottage-lit.png, are untouched. Fence: a 1 to 2 px cap on each post top, a 1 px snow line on
+each rail's top. Wall: a 1 to 3 px cap along the top stones, following the bumps; the edge
+columns get a 1 px cap so pieces tile; the side pieces (seen from above) get their lit stone
+pixels snowed, per pixel, so they tile too.
+
+Deterministic: a fixed seed. Rerun after changing the numbers, then `npm run art:export`.
+"""
+import os
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+import px  # noqa: E402
+
+rng = np.random.default_rng(1208)
+S = px.INDEX_OF[("lawn", 0)]
+T0 = px.INDEX_OF[("thatch", 0)]
+K0 = px.INDEX_OF[("stone", 0)]
+RAMP = np.array([px.RAMP_OF[i] or "" for i in range(len(px.NAMES))])
+STEP = np.array([int(px.NAMES[i].split()[-1]) if px.RAMP_OF[i] else 0 for i in range(len(px.NAMES))])
+
+
+def load(n):
+    return px.read_indexed(os.path.join(HERE, n + ".png")).astype(int)
+
+
+def save(a, n):
+    px.write_indexed(a.astype(np.uint8), os.path.join(HERE, n + "-winter.png"))
+
+
+def cottage():
+    a = load("cottage")
+    out = a.copy()
+    h, w = a.shape
+    thatch = (RAMP[a] == "thatch") & (STEP[a] > 0)
+    # the ragged lower edge of the blanket on the main roof
+    xs = np.arange(w)
+    edge = 27 + np.round(1.8 * np.sin(xs / 5.0) + 1.3 * np.sin(xs / 2.3 + 1) + rng.integers(-1, 2, w))
+    # the porch roof's small cap: thatch in the porch region down to 3 rows from its top
+    for y in range(5, 38):
+        for x in range(w):
+            if not thatch[y, x]:
+                continue
+            snow = False
+            if y <= edge[x] and not (y > 21 and rng.random() < 0.10 and y >= edge[x] - 3):
+                snow = True  # the main roof; a few notches in the lower edge
+            if snow:
+                s = a[y, x]
+                v = S + 7
+                right = x >= 78
+                low = y >= edge[x] - 1
+                if x >= 97 or (right and x >= 86 and (x + y) % 2 == 0):
+                    v = S + 5  # the shadow side: a dither, then solid
+                if low:
+                    v = S + 5 if not right else S + 3
+                elif STEP[s] <= 3 and rng.random() < 0.35:
+                    v = S + 5  # a thatch course shows faintly
+                if y in (5, 6):
+                    v = S + 7  # the ridge: a clean white line
+                out[y, x] = v
+    # the lip of overhanging snow at the eaves of the lower tier, broken, with thatch under it
+    x = 0
+    while x < w:
+        run = int(rng.integers(4, 10))
+        if rng.random() < 0.62:
+            for xx in range(x, min(w, x + run)):
+                tops = [yy for yy in range(34, 40) if thatch[yy, xx]]
+                if not tops:
+                    continue
+                bottom = max(tops)  # the last thatch row above the outline
+                d = 2 + (1 if run >= 7 and xx % 3 else 0)
+                for j in range(d):
+                    yy = bottom - d + j
+                    if thatch[yy, xx]:
+                        out[yy, xx] = S + 7 if j == 0 else S + 5
+                if thatch[bottom - d + d, xx]:
+                    out[bottom - d + d, xx] = px.INDEX_OF[("thatch", 1)]  # the shade line
+        x += run
+    # the porch roof: a small cap along its top rows
+    for xx in range(57, 100):
+        col = [yy for yy in range(28, 37) if thatch[yy, xx] and RAMP[a[yy - 1, xx]] != "thatch"]
+        for y0 in col:
+            if y0 < 30:
+                continue
+            out[y0, xx] = S + 7
+            if thatch[y0 + 1, xx] and rng.random() < 0.8:
+                out[y0 + 1, xx] = S + 5
+    # the chimney top
+    for xx in range(79, 85):
+        if a[0, xx] and a[2, xx]:
+            if xx in (80, 81, 82, 83):
+                out[0, xx], out[1, xx] = S + 7, S + 5
+    save(out, "cottage")
+    print("cottage", int((out != a).sum()), "px")
+
+
+def post(name):
+    a = load(name)
+    out = a.copy()
+    cols = [x for x in range(a.shape[1]) if a[0, x]]
+    mid = cols[len(cols) // 2]
+    out[0, mid] = S + 7
+    for x in cols:
+        out[1, x] = S + 7 if a[1, x] and a[1, x] != a[0, 0] and px.RAMP_OF[a[1, x]] else a[1, x]
+    for x in range(mid - 1, mid + 2):
+        out[2, x] = S + 5
+    save(out, name)
+    print(name, int((out != a).sum()), "px")
+
+
+def rail():
+    a = load("fence-rail")
+    out = a.copy()
+    for y in (5, 14):  # the outline row above each rail's lit top becomes the snow line
+        out[y, :] = S + 7
+    save(out, "fence-rail")
+    print("fence-rail", int((out != a).sum()), "px")
+
+
+def wall(name):
+    a = load(name)
+    out = a.copy()
+    h, w = a.shape
+    if name.startswith("drystone-wall-side"):  # from above: lit stone pixels snowed, per pixel
+        for y in range(h):
+            for x in range(w):
+                v = a[y, x]
+                if RAMP[v] == "stone" and STEP[v] >= 2 and (x * 7 + y * 13) % 10 < 8:
+                    out[y, x] = S + (7 if STEP[v] >= 3 else 5)
+        save(out, name)
+        print(name, int((out != a).sum()), "px")
+        return
+    top = [next((y for y in range(h) if a[y, x]), -1) for x in range(w)]
+    for x in range(w):
+        y = top[x]
+        if y < 1:
+            continue
+        nb = [top[xx] for xx in (x - 1, x + 1) if 0 <= xx < w and top[xx] >= 0]
+        edge = x in (0, w - 1)
+        steep = any(abs(n - y) >= 2 for n in nb)
+        d = 1 if edge or steep else 2 + (1 if (x * 5) % 7 < 2 else 0)
+        rows = [S + 7, S + 5, S + 3][:d]
+        for j, c in enumerate(rows):
+            out[y - 1 + j, x] = c
+        below = y - 1 + d
+        if RAMP[a[below, x]] == "stone" and STEP[a[below, x]] > 1:
+            out[below, x] = px.INDEX_OF[("stone", 1)]  # the dark line under the cap
+    save(out, name)
+    print(name, int((out != a).sum()), "px")
+
+
+cottage()
+for n in ("fence-post", "fence-post-v2"):
+    post(n)
+rail()
+for n in ("drystone-wall", "drystone-wall-v2", "drystone-wall-end-l", "drystone-wall-end-r",
+          "drystone-wall-side", "drystone-wall-side-v2"):
+    wall(n)

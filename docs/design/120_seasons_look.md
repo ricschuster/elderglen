@@ -254,3 +254,17 @@ colour) reads too red in fall.
     snow flecks inside, they read as noise). Only the winter tree sheets changed in `art/`.
   - Review: `art-source/build/review/snow-conifers.png` and `snow-conifers-game.png`
     (git-ignored).
+
+- Package 8, snow on the thatch, fence and wall tops (2026-12-03): the fifth winter picture (ruling 9).
+  - Pictures: winter siblings `cottage-winter.png`, `fence-post-winter.png`, `-v2`,
+    `fence-rail-winter.png` and the six `drystone-wall*-winter.png`, seeded by
+    `objects/snow-caps-winter-seed.py`. Cottage: a lawn ramp blanket on the main roof with a
+    ragged lower edge and a clean white ridge (outline above kept), shaded lawn 5 and lawn 3
+    toward the right (shadow) side; a broken lip of snow at the eaves over a dark thatch line,
+    a few gaps, small caps on the porch roof and chimney. Only thatch pixels change, so
+    `cottage-lit.png` still lines up. Posts 1 to 2 px caps, rails a 1 px line, walls a 1 to 3
+    px cap on the top stones (1 px at the edge columns so they tile; the side pieces snow
+    their lit stone pixels per pixel).
+  - Judgement calls: generated; the hedge pieces are untouched. Only the winter buildings and
+    boundary sheets changed in `art/`.
+  - Review: `art-source/build/review/snow-caps.png` and `snow-caps-game.png` (git-ignored).
