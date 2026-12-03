@@ -151,6 +151,8 @@ export class Ambient {
   private birdImages: Phaser.GameObjects.Image[] = [];
   private padState: number[] = [];
   private glintState: number[] = [];
+  /** The scene to make the butterflies and birds in, until they are made. */
+  private pending?: Phaser.Scene;
   /** For look scripts: when set, the clock the motion reads, in place of the scene's. */
   frozenAt?: number;
 
@@ -184,7 +186,14 @@ export class Ambient {
       : undefined;
     this.padState = src ? src.pads.map(() => 0) : [];
     this.glintState = src ? src.glints.map(() => 0) : [];
-    if (!src) return;
+    this.pending = src ? scene : undefined;
+  }
+
+  /**
+   * Make the butterflies and birds, on the first update after a load: at map load the
+   * interface camera that must ignore them may not exist yet.
+   */
+  private spawn(scene: Phaser.Scene, src: AmbientSources): void {
     ensureAmbientTextures(scene);
     this.flies = butterflies(src.patches, src.seed).map((b) => {
       const image = scene.add
@@ -206,6 +215,10 @@ export class Ambient {
   update(now: number, minutes: number, px: number, py: number): void {
     const src = this.src;
     if (!src) return;
+    if (this.pending) {
+      this.spawn(this.pending, src);
+      this.pending = undefined;
+    }
     const t = this.frozenAt ?? now;
     src.pads.forEach((p, i) => {
       const dy = padBob(src.seed, i, t);

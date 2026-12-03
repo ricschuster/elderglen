@@ -223,6 +223,7 @@ export function padBob(seed: number, index: number, t: number): 0 | -1 {
 
 /** A meadow patch (tiles), as `meadowPatches` gives them. */
 export interface PatchLike {
+  kind?: string;
   x: number;
   y: number;
   r: number;
@@ -244,13 +245,22 @@ export interface Butterfly {
   index: number;
 }
 
-/** A few butterflies, one each over seeded patches (none without patches). */
+/**
+ * A few butterflies, one each over seeded patches (none without patches). Pond and open
+ * patches come first, then tree patches, edge patches last: canopies and the edge woods
+ * hide a butterfly under them.
+ */
 export function butterflies(
   patches: readonly PatchLike[],
   seed: number,
 ): Butterfly[] {
   const order = patches
-    .map((p, i) => ({ p, k: hash01(seed, i, 0, 31) }))
+    .map((p, i) => ({
+      p,
+      k:
+        hash01(seed, i, 0, 31) +
+        (p.kind === "edge" ? 2 : p.kind === "tree" ? 1 : 0),
+    }))
     .sort((a, b) => a.k - b.k);
   return order
     .slice(0, BUTTERFLY.count)
