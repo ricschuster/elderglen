@@ -120,6 +120,8 @@ import {
 import { CanopyFade, FadeLayer } from "./canopy";
 import { TOUCH_KEY_DATA, TouchMotion } from "./touch";
 import { Ambient, ambientSourcesOf } from "./ambient";
+import { SoilWear } from "./soilwear";
+import { soilLayerOf } from "./soil-layer";
 import { tileKey } from "../core/tilekey";
 import { SOUTH_VIEW_ROWS } from "../core/edgewoods";
 import {
@@ -1339,9 +1341,48 @@ export class FarmScene extends Phaser.Scene {
   /** The distance walked since the last footstep sound, in pixels. */
   private stride = 0;
 
+  private soilWear?: SoilWear;
+
+  /** The soil wear effects (note 119 step 12.16), only while the glimpse soil layer is up. */
+  private wearOf(): SoilWear | undefined {
+    if (!soilLayerOf(this)) {
+      this.soilWear?.clear();
+      return undefined;
+    }
+    if (!this.soilWear?.alive) {
+      this.soilWear = new SoilWear(this, this.map.tileSize, (g) =>
+        this.uiCamera.ignore(g),
+      );
+      this.soilWear.setWetness(
+        (x, y) =>
+          !!this.state.farm.plotAt(
+            Math.floor(x / this.map.tileSize),
+            Math.floor(y / this.map.tileSize),
+          )?.wateredToday,
+      );
+    }
+    return this.soilWear;
+  }
+
   /** A footstep every few tiles of walking, by the surface under the feet (note 107). */
   private stepSound(moved: number): void {
     if (moved <= 0 || this.state.animals.mounted) return;
+    const wear = this.wearOf();
+    if (wear) {
+      const f = this.pos;
+      const here = tileOf(f, PLAYER, this.map.tileSize);
+      const dx = this.facing === "left" ? -1 : this.facing === "right" ? 1 : 0;
+      const dy = this.facing === "up" ? -1 : this.facing === "down" ? 1 : 0;
+      wear.walk(
+        moved,
+        f.x,
+        f.y,
+        dx,
+        dy,
+        !!this.state.farm.plotAt(here.x, here.y),
+        this.time.now,
+      );
+    }
     this.stride += moved;
     if (this.stride < STEP_PX) return;
     this.stride = 0;
@@ -1740,6 +1781,7 @@ export class FarmScene extends Phaser.Scene {
     const now = this.time.now;
     this.touch.touch(keys, now, dir);
     this.fadeLayer.refresh(this.touch.update(now, this.cameras.main.worldView));
+    this.wearOf()?.update(now);
     this.ambient.update(
       now,
       this.state.day.clock.minutes,
@@ -2647,6 +2689,8 @@ export class FarmScene extends Phaser.Scene {
       case "tool": {
         if (intent.cue) audio.sfx(intent.cue);
         const aim = this.aimTile();
+        if (intent.cue === "tool.hoe" && intent.result.ok)
+          this.wearOf()?.hoe(aim.x, aim.y, this.time.now);
         this.report(intent.result, true);
         // A chop hit shakes the tree (note 119 step 11.7a); a felled one is no longer drawn.
         const held = heldAt(this.state, this.selected);
