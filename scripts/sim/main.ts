@@ -5,6 +5,14 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { BUNDLES, LAST_ROOM } from "../../src/core/bundles";
 import { clockText } from "../../src/core/clock";
 import { playGame, UNPLAYED_BUNDLES, type RunResult } from "./bot";
+import {
+  collapse,
+  INCOME_BUCKETS,
+  quantile,
+  SINK_BUCKETS,
+  sumOf,
+  type Flows,
+} from "./money";
 import { PERSONAS } from "./personas";
 import { TIME } from "./world";
 
@@ -181,7 +189,59 @@ export async function main(args: string[]): Promise<void> {
       `  money at end of season ${season + 1}: ${
         money.length === 0
           ? "no run got there"
-          : `median ${median(money)}, ${money.length} runs`
+          : `median ${median(money)}, range ${Math.min(...money)} to ${Math.max(...money)}, quartiles ${quantile(money, 0.25)} to ${quantile(money, 0.75)}, ${money.length} runs`
+      }`,
+    );
+  }
+  // Money by source and sink, season by season: the median over runs of each bucket, and the
+  // total over all runs. Other buckets are folded into "other"; the detail follows on its own line.
+  const med = (rows: Flows[], keys: readonly string[]) =>
+    keys.map((k) => `${k} ${median(rows.map((f) => f[k] ?? 0))}`).join(", ");
+  for (const season of [0, 1, 2, 3, 4, 5]) {
+    const done = results.filter((r) => season < r.incomeBySeason.length);
+    if (done.length === 0) continue;
+    const inc = done.map((r) => collapse(r.incomeBySeason[season] as Flows));
+    const out = done.map((r) => collapse(r.spendBySeason[season] as Flows));
+    const label = `season ${season + 1} (${done.length} runs)`;
+    console.log(
+      `  income ${label}, median per run: ${med(inc, INCOME_BUCKETS)}; all: ${median(inc.map(sumOf))}`,
+    );
+    console.log(
+      `  spending ${label}, median per run: ${med(out, SINK_BUCKETS)}; all: ${median(out.map(sumOf))}`,
+    );
+    const total = (rows: Flows[]) => rows.reduce((n, f) => n + sumOf(f), 0);
+    // Unaccounted: start + income - spending - end, per run, should be 0.
+    const gap = done.map((r, i) => {
+      const start =
+        season === 0
+          ? r.startMoney
+          : (r.moneyAtSeasonEnd[season - 1] as number);
+      return (
+        start +
+        (inc[i] ? sumOf(inc[i] as Flows) : 0) -
+        sumOf(out[i] as Flows) -
+        (r.moneyAtSeasonEnd[season] as number)
+      );
+    });
+    console.log(
+      `  unaccounted ${label}: median ${median(gap)}, range ${Math.min(...gap)} to ${Math.max(...gap)}; totals over all runs: income ${total(inc)}, spending ${total(out)}`,
+    );
+    const detail = new Map<string, number>();
+    for (const r of done)
+      for (const [sign, f] of [
+        ["in ", r.incomeBySeason[season]],
+        ["out ", r.spendBySeason[season]],
+      ] as const)
+        for (const [k, v] of Object.entries(f as Flows))
+          if (k.startsWith("other ("))
+            detail.set(sign + k, (detail.get(sign + k) ?? 0) + v);
+    console.log(
+      `  other detail ${label}, total over runs: ${
+        [...detail]
+          .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
+          .slice(0, 6)
+          .map(([k, v]) => `${k} ${v}`)
+          .join(", ") || "none"
       }`,
     );
   }

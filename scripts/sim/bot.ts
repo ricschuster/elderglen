@@ -59,7 +59,14 @@ import {
   pendingChoice,
   sellMultiplier,
 } from "../../src/core/professions";
-import { buy, seedStock } from "../../src/core/shop";
+import { buy as shopBuy, seedStock } from "../../src/core/shop";
+import {
+  incomeBucket,
+  Ledger,
+  purchaseSink,
+  taskSink,
+  type Flows,
+} from "./money";
 import { nextBackpack, upgradeBackpack } from "../../src/core/upgrades";
 import { blocksGrowth, sleep } from "../../src/core/sleep";
 import { startGame, TOOLS } from "../../src/core/toolbar";
@@ -225,6 +232,23 @@ export const UNPLAYED_BUNDLES: readonly string[] = [
 const silverShare = (level: number) =>
   Math.max(0.1, 2 * ((0.2 * level) / 10 + 0.01));
 
+/** The ledger of the run in play, and gold its shop purchases took inside the current task. Runs are sequential. */
+let ledger: Ledger | undefined;
+let boughtInTask = 0;
+
+/** The shop's buy, with the price booked to a sink by item (money bookkeeping only). */
+function buy(...args: Parameters<typeof shopBuy>): ReturnType<typeof shopBuy> {
+  const wallet = args[1];
+  const before = wallet.money;
+  const ok = shopBuy(...args);
+  const paid = before - wallet.money;
+  if (ledger && paid > 0) {
+    ledger.pay(purchaseSink(args[2]), paid);
+    boughtInTask += paid;
+  }
+  return ok;
+}
+
 export interface RunResult {
   /** Day each bundle was finished, by bundle id. */
   bundleDays: Record<string, number>;
@@ -236,6 +260,12 @@ export interface RunResult {
   withered: number;
   /** Money at the end of each season's last day. */
   moneyAtSeasonEnd: number[];
+  /** Money at the start of the run. */
+  startMoney: number;
+  /** Gold in by source, one record per finished season (shipped goods by item category, "other" for the rest). */
+  incomeBySeason: Flows[];
+  /** Gold out by sink, one record per finished season. */
+  spendBySeason: Flows[];
   lastDay: number;
   /** Sprinklers standing on the farm at the end, and the day the first went down (0 for none). */
   sprinklers: number;
@@ -267,12 +297,17 @@ export function playGame(
   g.inventory.grow(g.inventory.size + TOOLS.length);
   g.forage.respawn(dateOf(1).season, maps.get(START.map).forageSpots, random);
   const bot = new Bot(g, persona, random);
+  ledger = bot.ledger = new Ledger();
+  boughtInTask = 0;
   const result: RunResult = {
     bundleDays: {},
     passOuts: 0,
     dayEnds: [],
     withered: 0,
     moneyAtSeasonEnd: [],
+    startMoney: g.money,
+    incomeBySeason: [],
+    spendBySeason: [],
     lastDay: 1,
     sprinklers: 0,
     firstSprinklerDay: 0,
@@ -299,10 +334,15 @@ export function playGame(
     const report = bot.endDay();
     if (report.passedOut) result.passOuts++;
     result.withered += report.withered;
-    if (dateOf(day).dayOfSeason === DAYS_PER_SEASON)
+    if (dateOf(day).dayOfSeason === DAYS_PER_SEASON) {
       result.moneyAtSeasonEnd.push(g.money);
+      const flows = bot.ledger.take();
+      result.incomeBySeason.push(flows.income);
+      result.spendBySeason.push(flows.spend);
+    }
     result.lastDay = day;
   }
+  ledger = undefined;
   return result;
 }
 
@@ -371,6 +411,8 @@ const HOLD = new Set<string>([
 ]);
 
 class Bot {
+  /** Gold in and out of the current season (money reporting only). */
+  ledger!: Ledger;
   /** Game minutes spent on each part of the day, over the whole run (a debugging aid for the sim). */
   readonly timeBy: Record<string, number> = {};
   /** Batches started in the furnace, by bar id (a debugging aid for the pacing trace). */
@@ -410,6 +452,8 @@ class Bot {
   /** Sleep: go to the bed, then let the core end the day. */
   endDay() {
     if (!this.g.day.over) this.walker.goToService("house", "bed");
+    const moneyBefore = this.g.money;
+    const binLines = this.g.bin.each().map((l) => ({ ...l }));
     const report = sleep(
       this.g,
       maps.get(START.map).forageSpots,
@@ -417,6 +461,16 @@ class Bot {
       maps.get(START.map),
     );
     this.walker.wake();
+    // The bin pays by item; a pass-out takes a share; anything else overnight is orders and the like.
+    let binTotal = 0;
+    for (const l of binLines) {
+      this.ledger.earn(incomeBucket(l.id), l.count * l.unit);
+      binTotal += l.count * l.unit;
+    }
+    this.ledger.pay("pass-out", report.moneyLost);
+    const rest = this.g.money - moneyBefore - binTotal + report.moneyLost;
+    if (rest < 0) this.ledger.pay("other (overnight)", -rest);
+    else this.ledger.earn("other (overnight)", rest);
     return report;
   }
 
@@ -430,7 +484,13 @@ class Bot {
     // Order follows what a player does: crops first, then the walk for goods.
     const t = (name: string, run: () => void) => {
       const from = this.g.day.clock.minutes;
+      const moneyFrom = this.g.money;
+      boughtInTask = 0;
       run();
+      // What the task did to the purse beyond shop purchases (already booked by item).
+      const rest = this.g.money - moneyFrom + boughtInTask;
+      if (rest < 0) this.ledger.pay(taskSink(name), -rest);
+      else this.ledger.earn(`other (${name})`, rest);
       this.timeBy[name] =
         (this.timeBy[name] ?? 0) + (this.g.day.clock.minutes - from);
     };

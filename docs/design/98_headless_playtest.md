@@ -225,6 +225,15 @@ day ends median 12:01 am (latest 1:13 am), spring foraging day 2 (19 of 20), woo
 
 The cause is not known yet. The sim printed only the median money held, not the spread or the money
 by source, so lower income and higher spending could not be told apart. The browser playtest bot had
-4,333 at the end of spring on the same build (a different bot). Next: the sim prints the spread and
-the money by source, then a 20 run rerun, then a tuning question to the owner if it holds. No
-retuning without the owner.
+4,333 at the end of spring on the same build (a different bot).
+
+The sim now prints, per season end, the money as median, range and quartiles, then per season the
+median income by source and spending by sink (and the total), an "unaccounted" check line (start +
+income - spending - end, should be 0) and the detail of the "other" bucket. Income is the shipping
+bin's nightly payment by item category: crops (with fruit), forage, gathered (wood, fiber, sap, stone),
+fish, animal, artisan, mining (with creature drops), dishes, other. Spending is booked by item bought
+(seeds, saplings, sprinklers and machines, fishing gear, ore and coal) or by the bot task that spent it
+(animals, buildings and upgrades, pass-out loss), the rest in other. The per run records are
+`incomeBySeason` and `spendBySeason` in `RunResult`. Next: a 20 run rerun with the new
+lines (not done yet), then a tuning question to the owner if the drop holds. No retuning without
+the owner.
