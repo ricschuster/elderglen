@@ -226,8 +226,8 @@ Fixed after this run: the season count (four seasons, a fall crop plan) and sell
 before the pack fills. Left as known bot weaknesses: the 4x overshoot and the one-off errors. If the
 overshoot keeps hiding things, slow the bot only for the last tile of a walk.
 The season now comes from the day (four seasons of 28 days, wrapping by year, the ids of
-`crops.json`); winter has no crop plan and plants nothing.
-Before a harvest or forage sweep the bot
+`crops.json`); winter has no crop plan and plants nothing. Before a harvest or forage sweep the bot
+checks its pack: under 4 free slots it makes a shop trip first and sells what no open bundle needs.
 
 ## Smoke test
 

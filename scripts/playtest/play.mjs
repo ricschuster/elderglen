@@ -733,6 +733,18 @@ async function sleepNight(prev) {
   return s;
 }
 
+/**
+ * Keep room in the pack: with fewer than 4 free slots, go and sell what no open
+ * bundle needs (visitShop keeps bundle goods, seeds and tools) before the harvest
+ * or the forage sweep fills it. Once a call; a closed shop leaves it as it is.
+ */
+async function makeRoom(day) {
+  const s = await bot.snap();
+  const free = s.inv.filter((sl) => !sl).length;
+  if (free >= 4 || day === 1) return;
+  log(`pack has ${free} free slots: selling before the next pick-up`);
+  await visitShop(day);
+}
 async function shopNeeded(day) {
   const s = await bot.snap();
   const def = seedDeficit(s);
@@ -867,9 +879,11 @@ async function main() {
       await reloadAndContinue();
     }
     try {
+      await makeRoom(s.day);
       await harvestRipe();
       if (chance(PROFILE.forage)) {
-          await forageSweep(PERSONA === "casual" ? 3 : 99);
+        await makeRoom(s.day);
+        await forageSweep(PERSONA === "casual" ? 3 : 99);
       }
       if (s.day % PROFILE.hallEvery === 0) await visitHall();
       if (
