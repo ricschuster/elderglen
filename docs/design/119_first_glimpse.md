@@ -328,6 +328,12 @@ Rulings for 12.8 and 12.10 (owner, 2026-12-03):
 - **12.10:** about 10 grown trees back on the farm edges (about half the wood lost at step
   10.5, day 1 wood near 2,920), out of the way of the open farm.
 
+Ruling for 12.11 (owner, 2026-12-03): summer is **deep green, dry and warm**: fuller, darker
+greens on trees and hedges; the grass a warmer, slightly yellowed green; straw tones in the
+meadows and on dry paths (high summer on an English pasture). Not Stardew's brighter, more
+saturated summer. Ruling for 12.12 (owner, 2026-12-03): the delta patch stays as built (paler
+than the placeholder around it) until the whole delta is drawn.
+
 ## Built
 
 The built log is in `119_first_glimpse_built.md` (split 2026-12-02). Build agents read only
