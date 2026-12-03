@@ -1,0 +1,23 @@
+{
+  "cell": [48, 80],
+  "names": [
+    "tree-oak-grown-winter-trunk",
+    "tree-oak-grown-winter-crown",
+    "tree-birch-grown-winter-trunk",
+    "tree-birch-grown-winter-crown",
+    "tree-pine-grown-winter-trunk",
+    "tree-pine-grown-winter-crown",
+    "tree-yew-grown-winter-trunk",
+    "tree-yew-grown-winter-crown"
+  ],
+  "anchors": {
+    "tree-oak-grown-winter-trunk": [24, 79],
+    "tree-oak-grown-winter-crown": [24, 79],
+    "tree-birch-grown-winter-trunk": [24, 79],
+    "tree-birch-grown-winter-crown": [24, 79],
+    "tree-pine-grown-winter-trunk": [24, 79],
+    "tree-pine-grown-winter-crown": [24, 79],
+    "tree-yew-grown-winter-trunk": [24, 79],
+    "tree-yew-grown-winter-crown": [24, 79]
+  }
+}

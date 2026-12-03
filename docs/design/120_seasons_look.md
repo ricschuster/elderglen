@@ -115,3 +115,81 @@ colour) reads too red in fall.
    pond ice; then spring hawthorn blossom, summer seed head grass and fall leaf litter. The
    rest of the lists above (bluebells, poppies, ox-eye daisies, bracken, haws and rosehips,
    trodden snow) comes later.
+
+## Built
+
+- Package 1, lawn split (2026-12-03): a new land ramp `lawn` (letter `l`, palette
+  indices 198 to 205, appended after `needle`) in `art-source/palette/make_palette.py`,
+  with the same colours as `meadow` in `home` and `home-summer` for now (the base entry is
+  one degree off in hue only, so px.py's RGB to index mapping stays unique). Moved onto
+  `lawn`: the grass ground pieces (rules `recolour.grass`, turf to lawn), the zone rows
+  base, shade and sunlit (rules `zones`), and the lip and contact steps for it. Still on
+  `meadow`: the meadow tone row (`ground-zones-<season>-meadow`, now stepped on the
+  `meadow` ramp itself), the meadow stamps. The path edging draws on no ramp of its own,
+  so nothing moved there (the rules' bank contact and lip steps gained a `lawn` key beside `meadow`). Spring and summer re-export to the same pixels. The next
+  package sets the seasons' own `lawn` and `meadow` colours.
+- Package 2, four season palettes (2026-12-03): `home-summer` redone and `home-fall` and
+  `home-winter` added in `art-source/palette/make_palette.py` (land ramps only, core ramps
+  never overridden); `scripts/art/export_glimpse.py` writes every sheet in all four seasons;
+  `src/core/artseason.ts` `GLIMPSE_SEASONS` holds all four, so no season falls back to the
+  placeholders (every gate goes through `hasGlimpseArt`). Hue, saturation, value per ramp,
+  in brief (the file has them in full):
+  - Spring: as built. `meadow` takes each hue 1 degree warmer (2 at step 1) than `lawn`, only
+    so every entry keeps its own colour, and package 1's shared colour exemption is gone.
+    Spring sheets that hold meadow steps re-export a hair off; nothing visible.
+  - Summer: `lawn` base hue 96 to 72, values about 5 up (base 61), saturation a few points
+    under spring's, sunlit steps hue 68 to 56 (warm green, not straw); `meadow` straw from
+    step 2 up (hue 58 to 40, saturation 50 to 26), so the meadow tone row and tufts read
+    straw while the lawn stays green; leaf, emerald, needle about 5 degrees cooler at
+    spring's values (12.11's darker trees gone); water about 8 degrees more cyan, a value
+    up; shoal with it; track and grain as 12.11.
+  - Fall: `lawn` tawny (base hue 40, saturation 46, value 58); `meadow` paler bleached tawny;
+    field earth redder and darker (dirt hue 10 to 32, bulk value 50; earth hue 23 to 25),
+    path and pebbles redder; soil 4 (the lip) to value 44 to stay under the earth; leaf
+    russet and brown (hue 350 to 44, saturation 44 to 64); emerald dull gold; needle a
+    little darker, the cool note; water and shoal greyer.
+  - Winter: `lawn`, `meadow`, dirt, earth, track and grain snow, blue white (hue 196 to 214
+    in the light) with lilac blue shade (hue up to 236), the dark lawn steps lifted to value
+    46 so the blade texture reads as a soft sparkle, not specks; meadow a touch lighter;
+    needle dark teal (values 10 to 60); water dark navy, light steps pale as ice; shoal
+    pale ice. Stone, bark, wood, thatch, limewash, soil and crops unchanged.
+  - Winter leaf choice: dry dead brown, dark and grey (leaf hue 10 to 40, saturation 24 to
+    36, values 14 to 68; emerald a dull tan), the oak and beech leaves that hang on
+    through winter. Frosted white (the mockup's) turned the canopies into white blobs on
+    the snow; dead brown reads as winter and keeps the trees standing out until the bare
+    trees (package 5).
+  - Judgement calls: fall's first try (the mockup's earth) left pasture and field earth the
+    same tawny, so the earth went darker and redder than the mockup and the pasture a step
+    lighter and yellower. Summer's first try read lime at the sunlit steps; saturation came
+    down 4 to 6 points there. Winter's first try showed the grass texture as dark specks.
+  - Limits: oak, birch and the hedges share `leaf`, so fall cannot make birch clear yellow
+    and oak russet by palette alone; birch reads paler and more golden only because it
+    sits on the lighter steps. Fall's tilled soil stays as spring (dark brown). Winter: the
+    wildflower clumps (core ramps) and the bright green weed tufts still show in the snow;
+    the path's edging still draws its brown line on the snow; path and lawn snow part only
+    by that line (trodden snow is a later picture).
+  - For package 3: the woodland floor multiply reads dark teal over the winter snow and
+    dark olive over the fall pasture, both well off; the cliff was not in these views.
+  - Review: `art-source/build/review/seasons-p2.png` (git-ignored), the seven step 12.11
+    views (yard, a meadow, the hedge gap, beds, south bed, pond, yard at zoom 1) in the four
+    seasons side by side, from `LOOK_SEASONS=1 node scripts/playtest/look-grass.mjs` (it
+    closes the orders board a season's first morning may open).
+- Package 3, season floor, cliff and ambient (2026-12-03): the woodland floor multiply is
+  per season, `src/core/floorshade.ts` (`floorShade(season)`, unit test
+  `tests/floorshade.test.ts`), used by the edge woods and the cliff's top band. Spring and
+  summer `rgb(92, 104, 96)` (summer kept); fall `rgb(104, 104, 108)` (near neutral, so the
+  tawny pasture goes dark brown, not olive or red); winter `rgb(172, 180, 212)` (lilac blue
+  shade over the snow; a first try at `rgb(150, 160, 204)` read too saturated blue).
+  - Cliff: `art-cliff.ts` already draws the season's pieces (`cliffKey(p, env.season)`) and
+    the stone stays as is; the four season look shot showed nothing wrong, so only its floor
+    band took the new shade.
+  - Ambient: `AmbientSources` gained `season`; the bird, smoke and lit pane keys go through
+    `glimpseKey` for it (the sheets `ambient-<season>` already load with the others). The
+    ambient already ran in all four seasons (the ground painter sets sources whenever the
+    glimpse art draws). Judgement call: butterflies in spring and summer only (none in fall
+    or winter); the bird and the chimney smoke in all seasons.
+  - Winter wildflowers: the meadow flower stamps are skipped in winter in the ground
+    painter (the grass tufts stay); weed objects untouched (gameplay).
+  - Look script: `LOOK_SEASONS=1 LOOK_P3=1 node scripts/playtest/look-grass.mjs` shoots west
+    woods, cliff, meadow and yard.
+  - Review: `art-source/build/review/seasons-p3.png` (git-ignored).

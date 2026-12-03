@@ -1,0 +1,39 @@
+{
+  "cell": [28, 40],
+  "names": [
+    "tree-oak-seed-winter",
+    "tree-oak-sprout-winter",
+    "tree-oak-sapling-winter",
+    "tree-oak-bush-winter",
+    "tree-birch-seed-winter",
+    "tree-birch-sprout-winter",
+    "tree-birch-sapling-winter",
+    "tree-birch-bush-winter",
+    "tree-pine-seed-winter",
+    "tree-pine-sprout-winter",
+    "tree-pine-sapling-winter",
+    "tree-pine-bush-winter",
+    "tree-yew-seed-winter",
+    "tree-yew-sprout-winter",
+    "tree-yew-sapling-winter",
+    "tree-yew-bush-winter"
+  ],
+  "anchors": {
+    "tree-oak-seed-winter": [14, 39],
+    "tree-oak-sprout-winter": [13, 39],
+    "tree-oak-sapling-winter": [14, 39],
+    "tree-oak-bush-winter": [14, 39],
+    "tree-birch-seed-winter": [14, 39],
+    "tree-birch-sprout-winter": [14, 39],
+    "tree-birch-sapling-winter": [14, 39],
+    "tree-birch-bush-winter": [14, 39],
+    "tree-pine-seed-winter": [14, 39],
+    "tree-pine-sprout-winter": [13, 39],
+    "tree-pine-sapling-winter": [14, 39],
+    "tree-pine-bush-winter": [14, 39],
+    "tree-yew-seed-winter": [14, 39],
+    "tree-yew-sprout-winter": [13, 39],
+    "tree-yew-sapling-winter": [14, 39],
+    "tree-yew-bush-winter": [14, 39]
+  }
+}

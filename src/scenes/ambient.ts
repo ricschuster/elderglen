@@ -19,6 +19,8 @@ import {
   type PerchPicture,
 } from "../core/ambient";
 import { smokeAmount, smokePuff, SMOKE, windowGlow } from "../core/cottagelook";
+import type { Season } from "../core/calendar";
+import { glimpseKey } from "../core/artseason";
 import { artAnchor } from "./art-sheets";
 import { DEPTH, sortDepth } from "./depth";
 
@@ -27,13 +29,15 @@ import { DEPTH, sortDepth } from "./depth";
  * butterflies over the meadows and birds that fly off when the player comes near. The
  * ground painter (`art-terrain.ts`) makes the pad and glint sprites and leaves what it
  * knows here (`setAmbientSources`); `Ambient` animates them and adds the butterflies and
- * birds. Only on a farm map in spring with the glimpse art on (the ground painter sets
+ * birds. Only on a farm map with the glimpse art on (all four seasons; no butterflies in fall or winter) (the ground painter sets
  * no sources elsewhere). The wind's sway goes through `TouchMotion` (`touch.ts`).
  */
 
 /** What the ground painter leaves for the ambient movement of one map. */
 export interface AmbientSources {
   seed: number;
+  /** The season the map is drawn in: picks the ambient sheet and whether butterflies fly. */
+  season: Season;
   /** Map size in pixels, and tile size. */
   width: number;
   height: number;
@@ -163,8 +167,7 @@ function cornerOrigin(
   return image.setOrigin(ax / width, ay / height);
 }
 
-// Spring keys in summer too (note 119 step 12.11): the summer ambient sheet is the same
-// pixels (no land ramp in it), so these need no season mapping until it differs.
+// Spring keys, mapped to the season's sheet with `glimpseKey` (note 120 package 3).
 const SMOKE_KEYS = [
   "smoke-spring-a",
   "smoke-spring-b",
@@ -181,8 +184,14 @@ const BIRD_KEYS: Record<BirdFrame, string> = {
 };
 /** The butterflies' colours by index: blue and red-brown read over a yellow meadow, cream last. */
 const FLY_COLOURS = ["blue", "red", "blue", "red", "cream"] as const;
-const flyKey = (index: number, frame: 0 | 1): string =>
-  `butterfly-spring-${FLY_COLOURS[index % FLY_COLOURS.length]}-${frame === 0 ? "open" : "closed"}`;
+const flyKey = (index: number, frame: 0 | 1, season: Season): string =>
+  glimpseKey(
+    `butterfly-spring-${FLY_COLOURS[index % FLY_COLOURS.length]}-${frame === 0 ? "open" : "closed"}`,
+    season,
+  );
+/** Butterflies fly in spring and summer only (note 120 package 3). */
+const hasButterflies = (season: Season): boolean =>
+  season === "spring" || season === "summer";
 
 /**
  * The first opaque row of each column of a picture (-1 for an empty column), read from
@@ -258,6 +267,7 @@ export function addPerchPicture(
 /** Animates one map's ambient sprites. Each frame only what changed is set. */
 export class Ambient {
   private src?: AmbientSources;
+  private season: Season = "spring";
   private wind?: WindField;
   private flies: { b: Butterfly; image: Phaser.GameObjects.Image }[] = [];
   private birds?: Birds;
@@ -283,6 +293,18 @@ export class Ambient {
     ) => void = () => {},
   ) {}
 
+  private birdKey(frame: BirdFrame): string {
+    return glimpseKey(BIRD_KEYS[frame], this.season);
+  }
+
+  private smokeKey(frame: 0 | 1 | 2): string {
+    return glimpseKey(SMOKE_KEYS[frame], this.season);
+  }
+
+  private litKey(): string {
+    return glimpseKey(LIT_KEY, this.season);
+  }
+
   /** The wind over this map, if the ambient movement is on here. */
   windField(): WindField | undefined {
     return this.wind;
@@ -307,6 +329,7 @@ export class Ambient {
     this.birdImages = [];
     this.birds = undefined;
     this.src = src;
+    this.season = src?.season ?? "spring";
     this.wind = src
       ? new WindField(src.seed, src.width, src.height)
       : undefined;
@@ -323,10 +346,13 @@ export class Ambient {
   private spawn(scene: Phaser.Scene, src: AmbientSources): void {
     ensureAmbientTextures(scene);
     // Without the ambient sheet (no glimpse art) there is nothing to draw.
-    if (!scene.textures.exists(BIRD_KEYS.sit)) return;
+    if (!scene.textures.exists(this.birdKey("sit"))) return;
     this.spawnCottage(scene);
-    this.flies = butterflies(src.patches, src.seed).map((b) => {
-      const image = scene.add.image(0, 0, flyKey(b.index, 0)).setVisible(false);
+    const patches = hasButterflies(this.season) ? src.patches : [];
+    this.flies = butterflies(patches, src.seed).map((b) => {
+      const image = scene.add
+        .image(0, 0, flyKey(b.index, 0, this.season))
+        .setVisible(false);
       this.adopt(image);
       return { b, image };
     });
@@ -336,7 +362,9 @@ export class Ambient {
       src.seed,
     );
     for (let i = 0; i < this.birds.size; i++) {
-      const image = scene.add.image(0, 0, BIRD_KEYS.sit).setVisible(false);
+      const image = scene.add
+        .image(0, 0, this.birdKey("sit"))
+        .setVisible(false);
       this.adopt(image);
       this.birdImages.push(image);
     }
@@ -349,18 +377,21 @@ export class Ambient {
    */
   private spawnCottage(scene: Phaser.Scene): void {
     const at = cottageDetails.get(scene);
-    if (!at || !scene.textures.exists(LIT_KEY)) return;
+    if (!at || !scene.textures.exists(this.litKey())) return;
     this.smokeAt = at.smoke;
     for (let i = 0; i < SMOKE.puffs; i++) {
       const image = scene.add
-        .image(0, 0, SMOKE_KEYS[0])
+        .image(0, 0, this.smokeKey(0))
         .setVisible(false)
         .setDepth(DEPTH.above - 1);
       this.adopt(image);
       this.smoke.push(image);
     }
     for (const w of at.windows) {
-      const image = cornerOrigin(scene.add.image(w.x, w.y, LIT_KEY), LIT_KEY)
+      const image = cornerOrigin(
+        scene.add.image(w.x, w.y, this.litKey()),
+        this.litKey(),
+      )
         .setVisible(false)
         .setAlpha(0)
         .setDepth(DEPTH.glow + 1);
@@ -389,7 +420,7 @@ export class Ambient {
       const alpha = p ? p.alpha * amount : 0;
       image.setVisible(alpha > 0.01);
       if (!p || alpha <= 0.01) return;
-      const key = SMOKE_KEYS[p.frame];
+      const key = this.smokeKey(p.frame);
       if (image.texture.key !== key) image.setTexture(key);
       footOrigin(image, key)
         .setPosition(at.x + p.x, at.y + p.y)
@@ -451,7 +482,7 @@ export class Ambient {
       image.setVisible(fliesOut);
       if (!fliesOut) continue;
       const at = butterflyAt(b, src.ts, src.seed, t);
-      const key = flyKey(b.index, at.frame);
+      const key = flyKey(b.index, at.frame, this.season);
       footOrigin(image.setTexture(key), key)
         .setPosition(at.x, at.y)
         .setFlipX(at.left)
@@ -465,7 +496,7 @@ export class Ambient {
       image.setVisible(out && v.visible);
       if (!out || !v.visible) return;
       const flying = v.mode === "fleeing" || v.mode === "landing";
-      const key = BIRD_KEYS[v.frame];
+      const key = this.birdKey(v.frame);
       // Flying birds draw over the canopies. A bird perched on a tree, fence, hedge or
       // the roof draws just over that object (its sort line), a grass one by its feet.
       const perched =

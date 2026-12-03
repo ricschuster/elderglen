@@ -1,0 +1,23 @@
+{
+  "cell": [32, 52],
+  "names": [
+    "cliff-winter-a",
+    "cliff-winter-b",
+    "cliff-winter-c",
+    "cliff-winter-d",
+    "cliff-winter-foot",
+    "cliff-winter-end-l",
+    "cliff-winter-end-r",
+    "cliff-winter-cave"
+  ],
+  "anchors": {
+    "cliff-winter-a": [16, 51],
+    "cliff-winter-b": [16, 51],
+    "cliff-winter-c": [16, 51],
+    "cliff-winter-d": [16, 51],
+    "cliff-winter-foot": [16, 51],
+    "cliff-winter-end-l": [16, 51],
+    "cliff-winter-end-r": [16, 51],
+    "cliff-winter-cave": [16, 51]
+  }
+}

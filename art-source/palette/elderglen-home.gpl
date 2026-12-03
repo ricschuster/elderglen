@@ -162,14 +162,14 @@ Columns: 8
  95 118 122	shoal 2
 121 147 148	shoal 3
 149 173 171	shoal 4
- 25  56  46	meadow 0
- 38  84  53	meadow 1
- 55 115  53	meadow 2
- 96 143  64	meadow 3
-130 168  81	meadow 4
-167 194 105	meadow 5
-202 217 130	meadow 6
-232 235 160	meadow 7
+ 25  56  45	meadow 0
+ 38  84  52	meadow 1
+ 56 115  53	meadow 2
+ 97 143  64	meadow 3
+132 168  81	meadow 4
+169 194 105	meadow 5
+204 217 130	meadow 6
+233 235 160	meadow 7
  43  29  34	thatch 0
  66  43  41	thatch 1
  92  65  51	thatch 2
@@ -201,3 +201,11 @@ Columns: 8
  82 125 105	needle 4
 107 153 122	needle 5
 132 178 135	needle 6
+ 25  56  46	lawn 0
+ 38  84  53	lawn 1
+ 55 115  53	lawn 2
+ 96 143  64	lawn 3
+130 168  81	lawn 4
+167 194 105	lawn 5
+202 217 130	lawn 6
+232 235 160	lawn 7

@@ -167,6 +167,16 @@ RAMPS = [
     # A land ramp, letter e (evergreen).
     ("needle", "e", [192, 184, 176, 166, 156, 146, 132], [78, 72, 64, 56, 48, 40, 32],
      [14, 23, 34, 46, 58, 70, 82]),
+    # LAWN (note 120 decision 2 and ruling 5, package 1): the mown lawn's own ramp, split
+    # from MEADOW. The grass ground pieces (recoloured TURF to LAWN, rules `recolour.grass`)
+    # and the zone rows base, shade and sunlit move onto it, so a season can turn the
+    # meadows and path edges to straw (MEADOW) while the lawn stays green. Same eight steps
+    # as MEADOW; each season variant gives the two their own colours (package 2). The
+    # base entry below is MEADOW's with each hue 1 degree off only so that px.py's RGB to
+    # index mapping stays unique (the base palette is not drawn with: every sheet takes a
+    # variant). A land ramp, letter l (lawn).
+    ("lawn", "l", [153, 135, 117, 100, 90, 83, 77, 71], [88, 84, 82, 82, 78, 66, 52, 40],
+     [26, 39, 54, 66, 78, 88, 95, 98]),
 ]
 
 # Palette variants (note 117, regional palettes): the same entries at the same indices, with
@@ -180,8 +190,13 @@ RAMPS = [
 # still bends warm (rule 1), shade bends cool, saturation low but not grey at the dark end.
 VARIANTS = {
     "home": {
-        "meadow": ([160, 140, 118, 96, 86, 78, 70, 62], [55, 55, 54, 55, 52, 46, 40, 32],
+        # Spring keeps its colours as built (note 120 decision 3): the lawn as the grass
+        # ground was; the meadows the same ramp with each hue 1 degree warmer (2 at I1), only so that
+        # every entry keeps a colour of its own (package 2).
+        "meadow": ([159, 138, 117, 95, 85, 77, 69, 61], [55, 55, 54, 55, 52, 46, 40, 32],
                    [22, 33, 45, 56, 66, 76, 85, 92]),
+        "lawn": ([160, 140, 118, 96, 86, 78, 70, 62], [55, 55, 54, 55, 52, 46, 40, 32],
+                 [22, 33, 45, 56, 66, 76, 85, 92]),
         # Field earth (note 119 step 10.3, owner 2026-12-02): dirt 2 and the earth grain
         # lifted about 6 in value and a touch warmer (hue 30 to 32), still muted (P1);
         # dirt 0, 1, 3 and 4 kept. Was dirt 2 (30, 48, 56), earth (29, 31) (47, 46) (53, 59).
@@ -240,25 +255,89 @@ VARIANTS = {
                    [12, 19, 28, 38, 49, 60, 70]),
     },
 }
-# HOME-SUMMER (note 119 step 12.11, owner 2026-12-03): the home valley in high summer on an
-# English pasture, the same pictures recoloured (ADR 0019, seasons as variants). Deep green,
-# dry and warm, not brighter: leaf, emerald and needle a few values darker and a touch
-# fuller; the grass ground warmer and slightly yellowed, its light steps (the meadows' tone
-# and the sunlit grass) turning to straw; the dry path and its pebbles toward straw. Every
-# other ramp (thatch, stone, cob, water, wood, earth, soil, crops) is home's.
+# HOME-SUMMER (note 120 decision 1, package 2, 2026-12-03; first built in note 119 step
+# 12.11): high summer on an English pasture, the same pictures recoloured (ADR 0019, seasons
+# as variants). Warm ground, deep trees: the lawn turns about 26 degrees toward yellow at its
+# base (hue 96 to 72) and about 5 values lighter, a warm sun-dried green, not lime (its
+# saturation a few points under spring's); its sunlit steps stay warm green (hue 68 and
+# up), not straw (decision 2). The meadows (the
+# meadow tone row, I2, and the tufts) turn straw from I2 up. Leaf, emerald and needle keep
+# spring's values and go about 5 degrees cooler, so the contrast is the gap between ground
+# and canopy (12.11's "trees darker" is gone). Water a touch more cyan; the dry path and
+# its pebbles toward straw (12.11). Every other ramp is home's.
 VARIANTS["home-summer"] = dict(
     VARIANTS["home"],
-    meadow=([156, 136, 108, 84, 68, 54, 47, 43], [56, 56, 56, 56, 54, 46, 40, 32],
-            [22, 33, 45, 56, 66, 76, 85, 92]),
-    leaf=([170, 158, 142, 122, 106, 92, 80], [62, 64, 63, 61, 59, 55, 47],
-          [12, 19, 28, 38, 49, 61, 72]),
-    emerald=([98, 88], [48, 38], [66, 78]),
-    needle=([196, 186, 176, 164, 152, 140, 124], [52, 48, 44, 40, 36, 32, 28],
-            [11, 17, 25, 35, 45, 55, 65]),
+    lawn=([146, 124, 98, 72, 68, 64, 60, 56], [56, 54, 52, 50, 46, 40, 34, 28],
+          [26, 38, 50, 61, 71, 80, 88, 94]),
+    meadow=([132, 96, 58, 50, 46, 44, 42, 40], [50, 50, 50, 48, 44, 38, 32, 26],
+            [26, 38, 52, 63, 73, 82, 89, 94]),
+    leaf=([176, 164, 146, 124, 106, 92, 80], [62, 64, 62, 60, 58, 54, 46],
+          [14, 22, 32, 43, 55, 68, 80]),
+    emerald=([98, 86], [48, 38], [74, 86]),
+    needle=([200, 190, 180, 168, 156, 144, 128], [52, 48, 44, 40, 36, 32, 28],
+            [12, 19, 28, 38, 49, 60, 70]),
+    water=([210, 202, 192, 185, 179, 173, 163, 153], [60, 56, 52, 46, 40, 32, 22, 12],
+           [17, 25, 35, 45, 55, 65, 77, 89]),
+    shoal=([204, 194, 184, 176, 168], [34, 28, 22, 18, 14], [29, 39, 49, 59, 69]),
     track=([38, 39, 41], [40, 39, 37], [70, 73, 76]),
     grain=([41, 42, 40], [34, 32, 31], [77, 80, 82]),
 )
-
+# HOME-FALL (note 120 ruling 6, package 2, 2026-12-03): the muted old world fall, tawny and
+# russet, not orange (note 117, land muted). The pasture (lawn) tawny, its base about 15
+# degrees yellower and a step lighter than the earth (hue 40 against 22 to 25) so grass and bare earth still part;
+# the meadows paler, bleached tawny. The field earth, path and pebbles a little redder and
+# darker (hue about 8 lower, values 6 to 12 down), the soil lip (soil 4) down with them.
+# Broadleaf (leaf, emerald: oak, birch, hedges, lilies) russet and brown; the needles a
+# little darker, the one cool note left; water greyer, its shoal with it.
+VARIANTS["home-fall"] = dict(
+    VARIANTS["home"],
+    lawn=([46, 42, 38, 40, 43, 46, 48, 50], [40, 42, 46, 46, 44, 40, 34, 28],
+          [22, 32, 46, 58, 67, 75, 83, 90]),
+    meadow=([40, 36, 34, 38, 42, 45, 47, 49], [38, 42, 44, 44, 40, 34, 28, 22],
+            [22, 32, 46, 58, 68, 77, 85, 92]),
+    dirt=([10, 16, 22, 26, 32], [58, 56, 54, 50, 36], [24, 35, 50, 56, 66]),
+    earth=([23, 25], [52, 50], [50, 56]),
+    track=([28, 29, 31], [44, 43, 42], [63, 66, 69]),
+    grain=([31, 32, 31], [38, 36, 36], [70, 73, 75]),
+    soil=([18, 22, 24, 26, 24], [56, 56, 55, 52, 50], [24, 34, 40, 44, 44]),
+    leaf=([350, 4, 12, 20, 28, 36, 44], [58, 62, 64, 62, 58, 52, 44],
+          [16, 24, 35, 46, 58, 70, 82]),
+    emerald=([44, 50], [52, 42], [82, 90]),
+    needle=([196, 186, 174, 160, 146, 132, 116], [50, 46, 42, 38, 34, 30, 26],
+            [11, 17, 26, 35, 45, 55, 65]),
+    water=([222, 216, 208, 202, 196, 190, 182, 174], [50, 46, 42, 36, 30, 24, 16, 8],
+           [16, 24, 34, 44, 54, 64, 75, 86]),
+    shoal=([214, 206, 198, 190, 184], [28, 22, 18, 14, 10], [28, 38, 48, 58, 68]),
+)
+# HOME-WINTER (note 120 ruling 7, package 2, 2026-12-03): snow lies all winter, one look.
+# Snow over the lawn, the meadows, the field earth, the path and its pebbles: a cool blue
+# white, its shade steps lilac blue (P4: hue up to 236, saturation 30 at the darkest),
+# the lit steps near white, the dark steps lifted (value 46 up) so the grass
+# pieces' blade texture stays a soft sparkle, not dark specks; the meadows a touch lighter (drifts) so the two still part.
+# Needles dark teal; water dark navy, its light steps pale as ice, the shoal pale ice at the
+# edges. Stone, bark, wood, thatch and cob unchanged (snow caps are pictures, ruling 9).
+# Broadleaf leaf and emerald, until the bare trees exist (package 5): dry dead brown,
+# dark and grey, the oak and beech leaves that hang on through winter, so the canopies read
+# as winter against the snow without turning to white blobs.
+VARIANTS["home-winter"] = dict(
+    VARIANTS["home"],
+    lawn=([236, 228, 220, 212, 206, 202, 200, 198], [26, 22, 18, 13, 10, 7, 4, 2],
+          [46, 56, 66, 76, 84, 90, 95, 98]),
+    meadow=([232, 224, 216, 210, 204, 200, 198, 196], [24, 20, 16, 12, 8, 6, 3, 1],
+            [48, 58, 69, 79, 87, 92, 96, 99]),
+    dirt=([226, 220, 214, 208, 204], [28, 22, 16, 12, 8], [36, 50, 66, 76, 86]),
+    earth=([210, 207], [13, 10], [81, 87]),
+    track=([214, 211, 208], [16, 13, 10], [74, 80, 86]),
+    grain=([208, 205, 203], [10, 8, 5], [85, 89, 93]),
+    leaf=([10, 18, 24, 28, 32, 36, 40], [30, 34, 36, 36, 34, 30, 24],
+          [14, 22, 30, 39, 48, 58, 68]),
+    emerald=([36, 40], [24, 18], [62, 72]),
+    needle=([200, 194, 186, 178, 170, 162, 152], [54, 50, 46, 42, 38, 34, 30],
+            [10, 16, 24, 33, 42, 51, 60]),
+    water=([228, 224, 220, 216, 212, 206, 200, 195], [62, 60, 56, 50, 40, 28, 14, 6],
+           [12, 18, 25, 32, 42, 56, 74, 92]),
+    shoal=([218, 212, 206, 204, 202], [24, 18, 12, 8, 4], [50, 62, 74, 83, 91]),
+)
 
 def variant_entries(name):
     """The variant's (colour, name) list: every entry, the overridden ramps recoloured."""

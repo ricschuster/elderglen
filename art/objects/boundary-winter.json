@@ -1,0 +1,33 @@
+{
+  "cell": [16, 32],
+  "names": [
+    "boundary-winter-wall-a",
+    "boundary-winter-wall-b",
+    "boundary-winter-wall-end-l",
+    "boundary-winter-wall-end-r",
+    "boundary-winter-wall-side-a",
+    "boundary-winter-wall-side-b",
+    "boundary-winter-post-a",
+    "boundary-winter-post-b",
+    "boundary-winter-rail",
+    "boundary-winter-hedge-a",
+    "boundary-winter-hedge-b",
+    "boundary-winter-hedge-end-l",
+    "boundary-winter-hedge-end-r"
+  ],
+  "anchors": {
+    "boundary-winter-wall-a": [8, 31],
+    "boundary-winter-wall-b": [8, 31],
+    "boundary-winter-wall-end-l": [8, 31],
+    "boundary-winter-wall-end-r": [8, 31],
+    "boundary-winter-wall-side-a": [8, 31],
+    "boundary-winter-wall-side-b": [8, 31],
+    "boundary-winter-post-a": [8, 31],
+    "boundary-winter-post-b": [8, 31],
+    "boundary-winter-rail": [8, 31],
+    "boundary-winter-hedge-a": [8, 31],
+    "boundary-winter-hedge-b": [8, 31],
+    "boundary-winter-hedge-end-l": [8, 31],
+    "boundary-winter-hedge-end-r": [8, 31]
+  }
+}

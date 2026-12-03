@@ -1,0 +1,29 @@
+{
+  "cell": [7, 9],
+  "names": [
+    "ground-meadow-winter-tuft-a",
+    "ground-meadow-winter-tuft-b",
+    "ground-meadow-winter-tuft-c",
+    "ground-meadow-winter-tuft-d",
+    "ground-meadow-winter-flowers-poppy",
+    "ground-meadow-winter-flowers-clover",
+    "ground-meadow-winter-flowers-daisy",
+    "ground-meadow-winter-flowers-umbel",
+    "ground-meadow-winter-flowers-buttercup",
+    "ground-meadow-winter-flowers-speedwell",
+    "ground-meadow-winter-flowers-hawkweed"
+  ],
+  "sizes": {
+    "ground-meadow-winter-tuft-a": [5, 6],
+    "ground-meadow-winter-tuft-b": [7, 8],
+    "ground-meadow-winter-tuft-c": [4, 5],
+    "ground-meadow-winter-tuft-d": [6, 6],
+    "ground-meadow-winter-flowers-poppy": [7, 6],
+    "ground-meadow-winter-flowers-clover": [5, 5],
+    "ground-meadow-winter-flowers-daisy": [5, 6],
+    "ground-meadow-winter-flowers-umbel": [7, 9],
+    "ground-meadow-winter-flowers-buttercup": [5, 8],
+    "ground-meadow-winter-flowers-speedwell": [6, 4],
+    "ground-meadow-winter-flowers-hawkweed": [5, 5]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "cell": [11, 10],
+  "names": [
+    "bird-fall-sit",
+    "bird-fall-peck",
+    "bird-fall-up",
+    "bird-fall-down",
+    "butterfly-fall-blue-open",
+    "butterfly-fall-blue-closed",
+    "butterfly-fall-red-open",
+    "butterfly-fall-red-closed",
+    "butterfly-fall-cream-open",
+    "butterfly-fall-cream-closed",
+    "smoke-fall-a",
+    "smoke-fall-b",
+    "smoke-fall-c",
+    "cottage-lit-fall"
+  ],
+  "anchors": {
+    "bird-fall-sit": [5, 9],
+    "bird-fall-peck": [5, 9],
+    "bird-fall-up": [5, 9],
+    "bird-fall-down": [5, 9],
+    "butterfly-fall-blue-open": [5, 9],
+    "butterfly-fall-blue-closed": [5, 9],
+    "butterfly-fall-red-open": [5, 9],
+    "butterfly-fall-red-closed": [5, 9],
+    "butterfly-fall-cream-open": [5, 9],
+    "butterfly-fall-cream-closed": [5, 9],
+    "smoke-fall-a": [5, 9],
+    "smoke-fall-b": [5, 9],
+    "smoke-fall-c": [5, 9],
+    "cottage-lit-fall": [1, 6]
+  }
+}
