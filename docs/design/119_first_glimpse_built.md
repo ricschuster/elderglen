@@ -1181,3 +1181,56 @@ same shape: what was built, numbers, tests, the review image and its command, we
   - Flowers and tufts still sit under clutter and stumps alike (as 11.6).
   - `flowers-speedwell` in pale `glass` reads grey at zoom 1; the palette has no
     saturated blue.
+- **Step 12.2, crop stages, second pass (2026-12-02).** Item 2 of step 12: two stalk sets
+  beside the leaf and root sets, and a dark outline on pale ripe fruit. Look only: no rule,
+  map or collision changed. Same scope as step 11.4 (a farm map's outdoor beds in spring,
+  glimpse art on).
+  - **Two stalk sets, not one:** corn and wheat share no shape (broad arching blades and
+    husked cobs against thin stems and seed heads), so the sheet gains a `corn` and a
+    `grain` set, `crop-spring-<corn, grain>-<0, 0-wet, 1, 2, 3>` plus their tint masks, in
+    `art/objects/crops-spring` (the other pictures and the 16 by 24 cell are unchanged).
+    Sources in `art-source/objects/`: `corn-0` to `corn-3`, `grain-0` to `grain-3` and the
+    two `-wet` sown pictures, seeded once by `art-source/objects/legacy/stalk-seed.py`
+    (the PNGs are the source from then on). Corn: a two pixel stalk with a straw tassel
+    and, ripe, two husked cobs whose kernels are on the `root` ramp (the tinted part), so
+    corn takes the crop's yellow; stage 1 a two blade tuft, stage 2 a stalk with four
+    blades. Grain: three thin stems, stage 1 three blade tips, stage 2 three stems with
+    narrow blades, ripe three seed heads on straw (`grain` ramp) stems, the heads on the
+    `root` ramp. The sown stage is the root set's ridge for corn (a leaf tip at x 4 and
+    12) and three small tips for grain, and its `-wet` picture is the dry one with `soil`
+    recoloured to `wet`, as at step 11.8a.
+  - **Which set** (`src/core/croplook.ts`): `CropSet` is now `leaf | root | corn | grain`;
+    `CORN_CROPS` (corn) and `GRAIN_CROPS` (wheat) sit beside `ROOT_CROPS`, and
+    `cropSetOf` picks by crop id as before. The crop data has no other tall grain
+    (sunflower and hops stay leaf). `CROP_SETS` lists the four, and `cropLooks`
+    (`src/scenes/art-cropstages.ts`) needs every set's stages and masks before the new
+    pictures draw. `scripts/art/export_glimpse.py` writes the two sets and `TINTS` gains
+    them (both tinted from row 0).
+  - **Pale outline:** `ripeRamp` now measures how pale a colour is (`paleness`, from
+    lightness 0.55 to 0.85) and deepens the two darkest steps by up to 0.26 and 0.2 of
+    the way to the near black, so any pale colour (cauliflower, garlic, parsnip, melon,
+    hops) gets a near black rim, with no list; a darker colour is left exactly as it was
+    (tomato's ramp unchanged). The leaf set's ripe fruits had a rim on the lower and right
+    sides only, so `stalk-seed.py` also patches `crop-3-ripe.png` with the step 0 rim on
+    the top and left of each fruit: the rim now closes round every fruit, and in
+    cauliflower it is a black outline against the teal.
+  Tests: `tests/croplook.test.ts` (7, two new: corn and wheat pick the stalk sets with
+  their keys and no crop on two lists; every pale crop's rim is near black, the rim is
+  under every colour, tomato's and eggplant's ramps are as before). Review:
+  `art-source/build/review/look-crops2-sheet.png` (git-ignored): before and after of a
+  bed of nine crops (tomato, cauliflower, corn, wheat, pumpkin above parsnip, garlic,
+  beet, potato), four stages dry and watered, at zoom 2 and zoom 1 and the two ripe
+  columns close, each shown at 2x, from `LOOK_CROPS=1 LOOK_TAG=look-crops2-after
+  LOOK_BEFORE=look-crops2-before node scripts/playtest/look-grass.mjs` (the before run
+  with `src/` and the crops sheet stashed; 0 console errors). Weak spots:
+  - The ripe columns still overlap: each picture is 24 rows on a 16 row tile, so the
+    corn's tassel and the wheat's heads sit over the row above and a stalk's blades are
+    hidden by the next plant in a dense bed.
+  - Ripe wheat is pale (straw stems, cream heads) and reads washed out on dry soil; the
+    heads are 2 wide, so at zoom 1 they are a cream smudge, not an ear.
+  - Corn's cobs are 2 by 3 pixels of tint and small against the stalk; its stage 2 and
+    the leaf set's stage 2 are alike at zoom 1.
+  - The wheat's first two stages are thin one pixel lines with no outline, so they are
+    low contrast on wet soil.
+  - Item 3 of the brief (a neutral green stem for root crops other than beet) is not
+    done: the root set's stems are still violet for every root crop.

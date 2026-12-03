@@ -36,6 +36,11 @@
 // shoots the bed, a closer view of it with the player beside it, and the bin by the
 // yard (LOOK_TAG=look-crops-after LOOK_CROPS=1; the before shots with the crops sheet
 // moved aside).
+// Step 12.2 (crop stages, second pass): LOOK_CROPS=1 also crops the bed on a frozen clock
+// at zoom 2 and zoom 1 (`<LOOK_TAG>-crops-z<zoom>.png`, and the ripe row close at zoom 2,
+// `-crops-ripe-dry` and `-wet`); with LOOK_BEFORE=<tag> it writes art-source/build/review/
+// look-crops2-sheet.png, that tag's crops beside this run's, each shown at 2x (the before
+// run with src/ and the crops sheet checked out from the commit before).
 // Step 11.5 (ponds, second pass): LOOK_PONDS2=1 shoots the two ponds at zoom 2 with the
 // player on the south bank (as LOOK_PONDS), then each pond whole at zoom 1 centred on it,
 // `-z1-pond-small` and `-z1-pond-big` (LOOK_TAG=look-ponds2-after LOOK_PONDS2=1; the
@@ -96,17 +101,19 @@ const ambient = process.env.LOOK_AMBIENT === "1";
 const fixes = process.env.LOOK_FIXES === "1";
 const edges = process.env.LOOK_EDGES === "1";
 const nameTags = process.env.LOOK_TAGS === "1";
-// LOOK_CROPS: a crop per row, leaf set first, then the root set.
+// LOOK_CROPS: a crop per row, the leaf and stalk crops first, then the root set.
+// Since step 12.2: tomato (leaf), cauliflower (pale), corn, wheat, pumpkin, then the
+// roots parsnip (pale), garlic (pale), beet and potato.
 const BED_CROPS = [
   "tomato",
   "cauliflower",
   "corn",
+  "wheat",
   "pumpkin",
-  "tulip",
   "parsnip",
-  "potato",
+  "garlic",
   "beet",
-  "radish",
+  "potato",
 ];
 const OFF_KEY = "elderglen-debug-glimpse-art-off";
 const off = process.env.GLIMPSE_OFF === "1";
@@ -441,6 +448,7 @@ if (glimpse) {
   writeFileSync(`${OUT}/shots/${TAG}-overview.json`, JSON.stringify(view));
   log("overview: shot");
 }
+if (cropBed) await cropsSheet();
 if (meadows) await meadowsSheet();
 if (touch) await touchSheet();
 if (ambient) await ambientSheet();
@@ -1480,4 +1488,73 @@ async function meadowGustStrip() {
       2,
     ],
   ];
+}
+
+/**
+ * LOOK_CROPS (note 119 step 12.2): the bed (x 56 to 63, y 19 to 27; dry west half,
+ * watered east half, the four stages from west to east in each) on a frozen clock at
+ * zoom 2 and zoom 1, and the ripe stage's two columns close at zoom 2, to
+ * playtest-out/shots/<LOOK_TAG>-crops-<name>.png. With LOOK_BEFORE, the before run's
+ * crops and these side by side in look-crops2-sheet.png (each shown at 2x).
+ */
+async function cropsSheet() {
+  const T = 1000;
+  await farm((g, f, s) => {
+    s.day.clock.minutes = 600;
+    f.pos.x = 62 * 16;
+    f.pos.y = 10 * 16;
+  });
+  await sleepMs(400);
+  const BEFORE = process.env.LOOK_BEFORE;
+  const VIEWS = [
+    ["z2", 2, 60, 22.9, 152, 172, "bed, zoom 2"],
+    ["z1", 1, 60, 22.9, 152, 172, "bed, zoom 1"],
+    ["ripe-dry", 2, 59.5, 22.9, 40, 172, "ripe column, dry"],
+    ["ripe-wet", 2, 63.5, 22.9, 40, 172, "ripe column, wet"],
+  ];
+  const rows = [];
+  for (const [name, zoom, x, y, w, h, label] of VIEWS) {
+    await farm(
+      (g, f, s, a) => {
+        const c = f.cameras.main;
+        c.stopFollow();
+        c.removeBounds();
+        c.setZoom(a.zoom);
+        c.centerOn(a.x * 16, a.y * 16);
+        if (f.touch) f.touch.frozenAt = a.t;
+        if (f.ambient) f.ambient.frozenAt = a.t;
+      },
+      { x, y, zoom, t: T },
+    );
+    await sleepMs(300);
+    const clip = {
+      x: Math.round(640 - (w * zoom) / 2),
+      y: Math.round(400 - (h * zoom) / 2),
+      width: w * zoom,
+      height: h * zoom,
+    };
+    const shot = (await p.screenshot({ clip })).toString("base64");
+    writeFileSync(
+      `${OUT}/shots/${TAG}-crops-${name}.png`,
+      Buffer.from(shot, "base64"),
+    );
+    const prev = BEFORE && `${OUT}/shots/${BEFORE}-crops-${name}.png`;
+    if (prev && existsSync(prev))
+      rows.push([label, [readFileSync(prev).toString("base64"), shot]]);
+    else rows.push([label, [shot]]);
+    log(`crops: ${name}`);
+  }
+  await farm((g, f) => {
+    if (f.touch) f.touch.frozenAt = undefined;
+    if (f.ambient) f.ambient.frozenAt = undefined;
+    f.cameras.main.setZoom(2);
+  });
+  if (!BEFORE) return;
+  await writeSheet(
+    rows,
+    ["before", "after"],
+    "art-source/build/review/look-crops2-sheet.png",
+    2,
+  );
+  log("crops: art-source/build/review/look-crops2-sheet.png");
 }
