@@ -1121,3 +1121,63 @@ same shape: what was built, numbers, tests, the review image and its command, we
     tag in the middle of the area sits on the road's south half, by the woods.
   - The River delta tag sits on row 64, the last row; it shows over the drawn margin's
     path below the toolbar room 11.8b made, but on touch it was not checked.
+- **Step 12.1, meadows, second pass, and 12.23, meadow flower sway (2026-12-02).** As
+  ruled: a patch has taller grass tufts, a ground tone of its own and more kinds of
+  flower, so a meadow reads as a flowery patch at zoom 1; and the flowers sway in a gust.
+  Look only: no rule, map, collision or save changed. 11.6's patch placement
+  (`meadowPatches`, `meadowDensity`) and the px port in `grasstones.ts` are unchanged
+  (its pins hold; px's clumps still pick among the rules' six stamps only).
+  - **New stamps** (indexed sources in `art-source/stamps/`, listed with their weights in
+    the new `art-source/terrain/meadow-stamps.json`, a game layer beside the rules'
+    `decor`): four tufts on the meadow ramp (`tuft-a` to `tuft-d`, 4 by 5 to 7 by 8, a
+    dark `I1` foot and `I4` to `I7` blade tips, `tuft-b` with a pale seed head) and seven
+    flowers (`flowers-poppy`, `cloth` with a dark eye; `-clover`, `root`; `-daisy`,
+    `linen` with a `bloom` eye; `-umbel`, a 7 by 9 white cow parsley head; `-buttercup`,
+    `bloom` on tall stems; `-speedwell`, pale `glass`; `-hawkweed`, `wall` orange),
+    3 by 4 to 7 by 9. `npm run art:export` writes them as `ground-meadow-spring` (11
+    keys, each its own size in `sizes`); the six old flowers stay in the decor sheet.
+  - **Tone** (`meadowZones`, zone `ZONE_MEADOW`): a grass pixel of a patch takes the
+    meadow tone when its density, blended between tile middles, times 2.4 beats a ragged
+    noise (value noise at half and a fifth of a tile plus a per pixel jitter, seeded by
+    map id + ':meadow-tone'), over any px shade or sunlit there. So the middle is solid,
+    the rim ragged, and a patch has an outline rather than 11.6's thinning. The tone is a
+    fourth row of `ground-zones-spring` (`-meadow`, the meadow ramp moved by
+    `meadow-stamps.json` `tone.shift`, today -1: taller grass shades its own floor); its
+    own row so it can be tuned apart from the shade. The live soil fringe tones alike.
+  - **Tufts** (`meadowTufts`): one per 5 px square kept with 1.1 times the density
+    (capped at 1), at least 3 px inside the grass, none outside a patch, mirrored by the
+    hash (salt map id + ':meadow-tuft').
+  - **Flowers:** the meadow's own clumps (`meadowDecor`) now pick from all 13 stamps
+    (`MEADOW_FLOWERS`, the rules' six first); with the meadow sheet missing they fall
+    back to the six. Tufts and flowers are drawn together, sorted by their foot.
+  - **Sway (12.23):** the tufts and flowers are no longer baked into the ground canvas.
+    They go into 64 px chunks (`swayChunks` in `src/core/ambient.ts`, each picture in the
+    chunk under its foot, a 12 px pad for overhangs), two canvases per chunk: the feet
+    (the bottom 2 rows of each picture, 1 for a picture 4 rows or less, `swayFeet`) and
+    the heads. Both sit just over the ground layer and under the soil layer, so a hoed
+    bed still covers them. `Ambient.update` shifts a chunk's head image by the wind's
+    grass lean at its middle (`chunkSway`, `WindField.sway`: 0 or 1 px, the gust's way),
+    only while a gust blows or a head still leans; nothing turns. On the farm: 104 head
+    chunks, at most 7 leaning at once in the look.
+  Tests: `tests/meadows.test.ts` (4 new: more than six flowers with the six first and
+  sizes varied, the meadow clumps using all 13 and px's only the six, the tone only on
+  grass near a patch, over 90% in a patch's middle and 10 to 75% at its rim, every other
+  pixel as px, and the tufts inside the patches, on grass, denser in the middle) and
+  `tests/ambient.test.ts` (2 new: every picture in one chunk within the pad, fewer chunks
+  than pictures; feet still, heads 0 in the calm and at most 1 px the gust's way).
+  Review: `art-source/build/review/look-meadows2-sheet.png` (git-ignored), before and
+  after at zoom 1 (560 by 340) and zoom 2 (320 by 200 world px) for 11.6's five views
+  (west edge, pond north shore, pine stand, open grass, plain grass with a stray), shown
+  at 1x, and a gust strip of the pond meadow at zoom 2 shown at 2x (calm, then 400 and
+  200 ms before, at, and 200 and 400 ms after the gust's middle), from `LOOK_MEADOWS=1
+  LOOK_TAG=look-meadows2-after LOOK_BEFORE=look-meadows2-before node
+  scripts/playtest/look-grass.mjs` (the before run on the code before the change, the
+  look script's new block already in; 0 console errors). Weak spots:
+  - The tone is one step down of the same ramp, so in shade under the pine stand and by
+    the edge woods a meadow reads as dark grass more than as a patch; the west edge and
+    pine stand views show little meadow at all, as at 11.6 (placement by kind).
+  - A whole chunk's heads move together, so a gust's 160 px band shows as 64 px blocks
+    shifting; the heads slide 1 px over still feet rather than bend.
+  - Flowers and tufts still sit under clutter and stumps alike (as 11.6).
+  - `flowers-speedwell` in pale `glass` reads grey at zoom 1; the palette has no
+    saturated blue.
