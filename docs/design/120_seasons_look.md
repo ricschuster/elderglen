@@ -225,3 +225,17 @@ colour) reads too red in fall.
   - Gust: the mass map is the twigs and the haze; the wood layer is the rest.
   - Judgement calls: generated; one fill pass after review (the first was too sparse).
   - Review: `art-source/build/review/bare-birch.png` and `bare-birch-game.png` (git-ignored).
+- Package 6, bare winter hedge (2026-12-03): the third winter picture (ruling 9).
+  - Pictures: `art-source/objects/hedgerow-winter.png`, `hedgerow-v2-winter.png`,
+    `hedgerow-end-l-winter.png` and `hedgerow-end-r-winter.png` (16 by 32, the silhouette
+    of the leafy pieces), seeded by `objects/hedgerow-winter-seed.py`. A laid hawthorn hedge
+    as a solid wall: the whole outline filled with a dark bark tangle (B0, some B1), lighter
+    twig strokes (B2, B3) crossing it, a ragged top with B4 tips and a faint B5 haze, pale
+    stems in the dark base, and a few dead leaves (leaf ramp, sparse).
+  - Seams: the twig field is one strip with period 32 columns (a is columns 0 to 15, b is 16
+    to 31), so a-b-a-b tiles unbroken; the left end takes 16 to 31, the right end 0 to 15.
+  - Mass: the game does not read the `hedgerow-mass` layers (only trees have gust layers),
+    so there are no `-mass` siblings. Only `boundary-winter.png` changed in `art/`.
+  - Judgement calls: generated; one tone pass after review (the first was too light and
+    noisy, the second is darker with longer twigs).
+  - Review: `art-source/build/review/bare-hedge.png` and `bare-hedge-game.png` (git-ignored).
