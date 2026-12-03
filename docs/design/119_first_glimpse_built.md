@@ -1717,3 +1717,8 @@ Farm, spring, glimpse art on (while `soilLayerOf` has the live soil layer).
     the wood floor reads a little greener than the summer lawn; the ambient keys stay on
     spring (the sheets are identical); the placeholder maps around the farm stay spring
     coloured; fall and winter still fall back to the placeholders.
+
+- **Step 12.7, arch shape pass (2026-12-03):** the arch source art got its shape pass
+  (wider opening, clearer joints, broken join, trailing ivy, readable spiral, dressed fallen
+  block); not placed on the farm and not exported, per the owner. See the "Arch shape pass"
+  entry in note 117.

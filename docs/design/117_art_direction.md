@@ -633,6 +633,21 @@ plain notch; the ivy is a column of dots rather than trailing growth; the spiral
 are too small to read at 1x; the fallen block is close to the rocks in tone. All for a shape
 pass (sub-agent).
 
+**Arch shape pass** (2026-12-03, sub-agent, note 119 step 12.7; `objects/arch.png` and
+`arch-block.png` rewritten by a one-off copy of the seed, `objects/legacy/arch-shape-pass.py`,
+same sizes, anchors and ramps; the arch stays off the farm, shape only, not in the export
+lists). Opening: 21 px wide (piers 10 px, ring radii 10.5 and 17.5), 36 px under the crown,
+so a 16 by 32 figure no longer fills it. Joints: each radial joint is a dark line with a
+shadow step on one side and a lit edge on the other, the ring's back has a two row lit band.
+Join: the left stub steps down in four stairs to the ring (a broken join, not a notch).
+Ivy: a stem up the pier's inner edge and along the ring's back with leaf clusters on
+alternate sides, a long strand and a short one hang into the opening. Spiral: 7 by 5 square
+spiral on a taller long block (clear of the ivy); the cup mark is a 2 by 2 pit with a lit
+lip. Block: dressed faces (lit margin, shaded flank, chiselled joint) and a moss top. Review:
+`build/review/v10-arch-shape-8x.png` (before and after) and `v10-arch-shape-1x2x.png`. Left:
+the right haunch is thin where it broke off, the strands read as leaf blobs at 1x, the cup
+mark is still tiny, and the leaf-level hand pass is open.
+
 **The grass** ("Next" item 4, shape pass, built 2026-11-30): the grass swatch
 (`terrain/grass-spring-swatch.png`) reseeded once by `terrain/legacy/grass-tuft-seed.py`:
 soft tufts in loose groups of 2 to 4, each a ragged ellipse 7 to 11 px wide with a lit dome
