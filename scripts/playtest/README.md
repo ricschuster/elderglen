@@ -229,6 +229,26 @@ The season now comes from the day (four seasons of 28 days, wrapping by year, th
 `crops.json`); winter has no crop plan and plants nothing. Before a harvest or forage sweep the bot
 checks its pack: under 4 free slots it makes a shop trip first and sells what no open bundle needs.
 
+## Run of 2026-12-03 (stopped at day 26, expert, 4x)
+
+`SPEED=4 SEED=11905 MAX_DAY=84 npm run playtest -- expert` on `main` at eb0b3ebb (the bot fixes
+above: four seasons, selling before the pack fills). Stopped by the owner at day 26 (spring 26)
+after 106 minutes, before a suspend; log `playtest-out/expert-84-2026-12-03.log` (git-ignored).
+Money 2,878 at day 26 (the 2026-12-02 run had 4,333 at the end of spring). Hall: spring foraging
+4, woodland 2, rare finds 1, spring crops 3, quality crops 1; no bundle finished. 82 findings:
+
+| Kind | Count | Reading |
+| --- | --- | --- |
+| Could not face a tile after 4 turns | 57 | The old 4x overshoot (as 2026-12-02). |
+| Forage not collected, empty message | 12 | Follows a failed face. |
+| Script error: could not reach 14,12 (days 1 to 7) | 5 | **New, costly:** on days 2 and 7 the bot's walk to the plot stalled (stuck at 45,31 and at 23,12, `hookWalk timed out` again and again) for about 15 minutes real, until it passed out at 2 am (findings "day after sleep is 3, expected 4" and "is 8, expected 9", 2 of them). Money stayed near 99 from day 3 to day 9. Not looked into; a path or blocked tile near the plot on the first glimpse farm, or the bot's walker. |
+| Day 10: door to Hearthwell shut for the Hat Parade | 1 | The festival day gap seen 2026-12-02. |
+| Day 26: browser closed | 1 | The owner's stop. |
+
+The pack fix works: the bot made 8 selling trips ("pack has N free slots") and no pack full
+finding came up. The four season fix was not reached (spring only). Next: find why the walk to
+14,12 stalls, then rerun the 84 days overnight.
+
 ## Smoke test
 
 `node scripts/playtest/smoke.mjs` (about 60 seconds) opens the newer scenes in a
