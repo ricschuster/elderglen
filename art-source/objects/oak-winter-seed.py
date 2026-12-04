@@ -7,9 +7,11 @@ branches grow from their upper parts into the oak's crown outline by space colon
 (points scattered in the crown, each pulling the nearest branch end towards it), so the
 twigs fill the same broad low crown and the bare tree reads as the same oak. Branch width
 and tone follow how much grows beyond them: the main limbs two pixels, lit on the left
-(B4, shade B2) as the drawn limbs; twigs one pixel, B3 to B2; the outer tips B1, a lacy
-dark fringe. A few dead leaves hang on (oak leaves do, note 120), on the leaf ramp, which
-`home-winter` makes dead brown.
+(B4, shade B2) as the drawn limbs; branches B3 to B2. Package 15 (note 120 W3) made the
+crown airy so close oaks read one by one on the snow: fewer fine twigs on B3 with B4 tips,
+stair corners and 2 px blobs tidied to one pixel lines, a sparse haze on B4 and B5, and a
+lawn ramp snow cap on the flat tops of the limbs. A few dead leaves hang on (oak leaves
+do, note 120), on the leaf ramp, which `home-winter` makes dead brown.
 
 Gust layers: the mass map is the twigs and the leaves (what bends in a gust); the wood
 layer is the picture without them (the limbs stay still). Deterministic: a fixed seed.
@@ -98,10 +100,10 @@ def grow(points, step, reach, kill, rounds, jitter):
 grow(points, 1.2, 16.0, 2.2, 200, 0.3)
 branches = len(nodes)
 fine = [np.array([xs[i], ys[i]], float) + rng.uniform(-0.4, 0.4, 2)
-        for i in rng.choice(len(xs), 500, replace=False)]
+        for i in rng.choice(len(xs), 260, replace=False)]
 fine += [np.array([rxs[i], rys[i]], float)
-         for i in rng.choice(len(rxs), min(len(rxs), 260), replace=False)]
-grow(fine, 1.0, 6.0, 1.3, 120, 0.35)
+         for i in rng.choice(len(rxs), min(len(rxs), 170), replace=False)]
+grow(fine, 1.0, 6.0, 1.8, 120, 0.35)
 
 # Pipe model on the branches only: a node's weight is how many branch nodes grow beyond
 # it (the fine twigs stay one pixel and do not thicken the limbs).
@@ -137,20 +139,69 @@ for k in range(seed, len(nodes)):
         if w >= 24:  # a main limb: two pixels, lit on the left
             put(x - 0.5, y, 4, False)
             put(x + 0.5, y, 2, False)
-        elif k >= branches:  # a fine twig
-            put(x, y, 1 if tip[k] else 2, True)
+        elif k >= branches:  # a fine twig, lighter towards the tip
+            put(x, y, 4 if tip[k] else 3, True)
         else:
             put(x, y, 3 if w >= 6 else 2, w < 6)
 
-# A faint haze of twigs between them: single pixels on a mid to light bark step, so the
-# crown has mass at 1x.
+# Tidy twig ends (package 15): one pixel lines, no L corners or 2 px blobs. A twig pixel
+# with a filled neighbour on one side and one above or below, and the opposite sides
+# empty, is a stair corner: drop it (its neighbours still touch diagonally). Then any
+# fully filled 2 by 2 block loses one twig pixel.
+def filled(x, y):
+    return 0 <= x < W and 0 <= y < H and pic[y, x] > 0
+
+
+for y in range(H):
+    for x in range(W):
+        if not twig[y, x] or pic[y, x] == 0:
+            continue
+        for dx, dy in [(1, 1), (1, -1), (-1, 1), (-1, -1)]:
+            if (filled(x + dx, y) and filled(x, y + dy) and not filled(x - dx, y)
+                    and not filled(x, y - dy)):
+                pic[y, x] = 0
+                twig[y, x] = False
+                break
+for y in range(H - 1):
+    for x in range(W - 1):
+        block = [(x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1)]
+        if all(pic[b] > 0 for b in [(v, u) for u, v in block]):
+            for u, v in block:
+                if twig[v, u]:
+                    pic[v, u] = 0
+                    twig[v, u] = False
+                    break
+
+# A faint haze of twigs between them: few single pixels on light bark steps, so the
+# crown has a little mass at 1x and the snow shows through.
 near = np.zeros_like(crown)
 for dy in range(-2, 3):
     for dx in range(-2, 3):
         near |= np.roll(np.roll(twig, dy, 0), dx, 1)
-haze = crown & near & (pic == 0) & (wood == 0) & (rng.random(crown.shape) < 0.16)
-pic[haze] = B + rng.choice([3, 4, 4, 5], haze.shape)[haze]
+haze = crown & near & (pic == 0) & (wood == 0) & (rng.random(crown.shape) < 0.05)
+pic[haze] = B + rng.choice([4, 5, 5], haze.shape)[haze]
 twig |= haze
+
+# Snow on the main limbs (package 15, the lawn ramp as the caps of packages 7 and 8): a
+# lawn 4 shade row on each flat run of limb top and lawn 7 above it mid run (lawn 7 alone
+# vanishes on the snow, as package 13 found), so the dark trunk and limbs stand apart from
+# the lighter twig crown. Only inside the crown's rows.
+LAWN = px.NAMES.index("lawn 0")
+limb = (pic > 0) & ~twig
+top_row = int(np.nonzero(crown.any(1))[0].max())
+snow = np.zeros_like(crown)
+for y in range(1, top_row):
+    for x in range(1, W - 1):
+        if limb[y, x] and (pic[y - 1, x] == 0 or twig[y - 1, x]):
+            sides = int(limb[y, x - 1]) + int(limb[y, x + 1])
+            if sides:
+                snow[y - 1, x] = True
+                pic[y - 1, x] = LAWN + 4
+                twig[y - 1, x] = False
+            if sides == 2 and y >= 2 and (pic[y - 2, x] == 0 or twig[y - 2, x]):
+                snow[y - 2, x] = True
+                pic[y - 2, x] = LAWN + 7
+                twig[y - 2, x] = False
 
 # A few dead leaves hang on near the twig tips: sparse, not a canopy.
 tips = [k for k in range(seed, len(nodes)) if tip[k]]
@@ -170,4 +221,4 @@ px.write_indexed(np.where(bends, 0, pic).astype(np.uint8),
 px.write_indexed(np.where(bends, L + 4, 0).astype(np.uint8),
                  os.path.join(HERE, "oak-winter-mass.png"))
 print(f"oak-winter: {len(nodes) - seed} branch nodes, {int(leaves.sum())} leaves, "
-      f"{int(bends.sum())} bending pixels")
+      f"{int(bends.sum())} bending pixels, {int(snow.sum())} snow pixels")
