@@ -843,13 +843,18 @@ function paintLitter(
       y: Math.floor(o.y / env.ts),
       art: treeArtOf(prop(o, "kind") as TreeKind | undefined),
     }));
+  const soil = env.json.layers.find((l) => l.name === "soil");
+  // Off the objects and the farmland (the soil layer is drawn over the farmland).
   const free = (x: number, y: number) =>
-    !objects || env.tile(x, y, objects) === 0;
+    (!objects || env.tile(x, y, objects) === 0) &&
+    (!soil || env.tile(x, y, soil) === 0);
   const placed = leafLitter(
     {
       width: env.width,
       height: env.height,
-      ground: (x, y) => (isGrass(x, y) || isPath(x, y)) && free(x, y),
+      ground: (x, y) =>
+        (isGrass(x, y) || isPath(x, y) || env.tile(x, y) === TILE.earth) &&
+        free(x, y),
       path: isPath,
       trees,
     },

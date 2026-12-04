@@ -308,3 +308,20 @@ colour) reads too red in fall.
     tuft's is; the placement grid and the grass check are unchanged. Only
     `art/ground/ground-meadow-summer.png` and `.json` changed in `art/`.
   - Review: `art-source/build/review/seed-heads.png` and `seed-heads-game.png` (git-ignored).
+- Package 12, fall leaf litter (2026-12-03): fallen leaves in fall (ruling 9).
+  - Pictures: `art-source/stamps/litter-a.png` to `litter-f.png`, drawn as letter grids by
+    `stamps/litter-seed.py`: single leaves of 1 to 2 px and drifts of 3 to 4 px on the
+    `leaf` ramp (russet and brown in `home-fall`), a darker `leaf` step under each for its
+    shadow; `litter-e` and `litter-f` are birch leaves on the light `leaf` and `emerald`
+    steps (dull gold). Exported for fall only, as `art/ground/ground-litter-fall`; no other
+    sheet changed.
+  - Placement: `leafLitter` in `src/core/litter.ts`, seeded by the map id, none but in fall.
+    One try per 5 px square, kept with a chance of 1 at an oak or birch trunk falling to 0 at
+    1.5 tiles (gold stamps under a birch), none under the pine or yew, and 2.5 percent on a
+    path tile; on grass, path and bare earth, off objects and the farmland. Even on all
+    sides: the wind blows both ways, so there is no downwind side.
+  - Drawing: baked into the ground after the path edges (`paintLitter` in `art-terrain.ts`),
+    under the meadow chunks, trees and objects; it does not sway. Trees come from the map's
+    tree markers (grown, stage 5), not the live farm state: a tree felled since keeps its
+    leaves on the ground, and one grown since drops none until the ground is next painted.
+  - Review: `art-source/build/review/leaf-litter.png` and `leaf-litter-game.png` (git-ignored).

@@ -34,19 +34,19 @@ const GOLD = [4, 5];
  * `overlap` pixels.
  */
 export const LITTER = {
-  spacing: 6,
+  spacing: 5,
   reach: 1.5,
-  falloff: 1.6,
-  tree: 0.95,
-  path: 0.06,
-  overlap: 1,
+  falloff: 1.2,
+  tree: 1,
+  path: 0.025,
+  overlap: 2,
 } as const;
 
 /** What the litter is seeded from. */
 export interface LitterMap {
   width: number;
   height: number;
-  /** Cells litter may lie on (grass and path, not water or objects). */
+  /** Cells litter may lie on (grass, path and bare earth; not water or objects). */
   ground: HasCell;
   path: HasCell;
   /** Grown trees' trunk tiles, with the drawn tree they are. */
