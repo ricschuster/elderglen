@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""bodies-review: review images of the ten bodies of note 121 (issue #1056 package 2d).
+"""bodies-review: review images of the ten bodies of note 121 (issue #1056 packages 2d and 2e).
 
 Reads the layer strips in art-source/people/bodies/ (10 down idle cells, order of
 bodies-seed.py) and the approved body in art-source/people/, and writes into
@@ -31,7 +31,7 @@ sys.path.insert(0, os.path.join(SRC, "tools"))
 import px  # noqa: E402
 
 OUT = os.path.join(SRC, "build", "review")
-W, H = 16, 32
+W, H = 16, 36
 ORDER = ["hair-short-back", "body", "boots", "trousers", "shirt", "hair-short-front"]
 RAMP = {"body": "skin", "boots": "wool", "trousers": "wool", "shirt": "cloth",
         "hair-short-front": "hair", "hair-short-back": "hair"}
@@ -73,7 +73,11 @@ def stack(cells, look=LOOK):
 def load():
     strips = {k: px.read_indexed(os.path.join(HERE, "bodies", f"{k}.png")) for k in ORDER}
     bodies = [{k: s[:, i * W:(i + 1) * W] for k, s in strips.items()} for i in range(10)]
-    approved = {k: px.read_indexed(os.path.join(HERE, f"{k}.png"))[0:H, 0:W] for k in ORDER}
+    approved = {}
+    for k in ORDER:  # the approved 16 by 32 cell, feet down in the 16 by 36 cell
+        a = np.zeros((H, W), np.uint8)
+        a[H - 32:] = px.read_indexed(os.path.join(HERE, f"{k}.png"))[0:32, 0:W]
+        approved[k] = a
     return approved, bodies
 
 
