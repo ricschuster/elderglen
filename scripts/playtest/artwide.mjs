@@ -1,7 +1,10 @@
 // Wide art shots: each place at the game's own zoom in a large window, to judge
 // how a whole screen reads. Needs `npm run dev`. Output: playtest-out/shots/wide-*.png.
-// PLACES=farm,house picks some; ZOOM=3 forces a camera zoom; AT=x,y moves the player.
+// PLACES=farm,house picks some; ZOOM=3 forces a camera zoom; AT=x,y moves the player and
+// centres the camera on that tile.
 // SPOTS=inn:22,62;store:22,31 shoots several tiles of each place (wide-<place>-<spot>.png).
+// The Orders Board notice (winter day 1) is marked read so it never covers a shot; NOTICE=1
+// leaves it to open.
 // BUILT=1 stands every farm building up (BUILT=site shows them as building sites);
 // SEASON=winter picks the season; FESTIVAL=<day index> sets the day.
 import { launch, log, sleepMs, OUT } from "./lib.mjs";
@@ -56,6 +59,7 @@ for (const name of want) {
       if (a.season)
         s.day.clock.day =
           ["spring", "summer", "fall", "winter"].indexOf(a.season) * 28 + 1;
+      if (a.quiet) s.orders.opened = true;
       const an = s.animals;
       if (a.built === "1") {
         an.coopBuilt = an.barnBuilt = an.stableBuilt = an.silo = true;
@@ -69,11 +73,20 @@ for (const name of want) {
     {
       built: process.env.BUILT,
       season: process.env.SEASON,
+      quiet: !process.env.NOTICE,
       day: process.env.FESTIVAL ? Number(process.env.FESTIVAL) : undefined,
     },
   );
   await farm((g, f, s, a) => f.scene.restart(a), data);
   await sleepMs(1200);
+  if (!process.env.NOTICE)
+    await farm((g, f) => {
+      // Safety net: close the board if it still opened.
+      if (g.scene.isActive("orders") || g.scene.isPaused("farm")) {
+        g.scene.stop("orders");
+        g.scene.resume("farm");
+      }
+    });
   const spots = process.env.SPOTS
     ? process.env.SPOTS.split(";").map((t) => {
         const [tag, at] = t.split(":");
@@ -94,6 +107,9 @@ for (const name of want) {
       await farm((g, f, s, a) => {
         f.pos.x = (a.x + 0.5) * 16;
         f.pos.y = (a.y + 1) * 16 - 2;
+        const cam = f.cameras.main;
+        cam.stopFollow();
+        cam.centerOn(f.pos.x, f.pos.y - 8);
       }, spot);
       await sleepMs(300);
     }

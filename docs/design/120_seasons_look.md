@@ -474,3 +474,7 @@ The owner's look at winter (and whether the hedge reads too pale) runs beside th
     gameplay are unchanged.
   - Review: `art-source/build/review/pond-ice-v2-game.png` (before left, after right; the big
     farm pond above, the small pond below) (git-ignored).
+- Package 19, artwide camera and popup (2026-12-03): `scripts/playtest/artwide.mjs` now centres
+  the camera on `AT=x,y` and on every `SPOTS=` tile (it stops following the player first).
+  The Orders Board notice is marked read before the scene restarts, so it no longer covers
+  winter day 1 shots; `NOTICE=1` leaves it to open. No change under `src/`.
