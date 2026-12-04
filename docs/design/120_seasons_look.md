@@ -499,3 +499,11 @@ The owner's look at winter (and whether the hedge reads too pale) runs beside th
     columns stay 1 px so pieces tile; steep columns are at most 1 px. The side pieces are
     unchanged. Spring to fall sheets unchanged.
   - Review: `art-source/build/review/w8-rose-walls.png` (git-ignored).
+- Package 22, spikier winter tall grass (2026-12-03): the winter clumps read as an open hand
+  (clump c worst: a few thick splayed fingers; a and b a fan of blobs).
+  - `tallgrass-seed.py` has a separate winter drawing: 14 to 17 one pixel blades from a tight base
+    (about 3 px), heights varied 5 to 15, straight leans with noise, and a pixel that would touch
+    a neighbour sideways above the base is skipped, so blades stay thin and tips are single pixels.
+    Same straw and tawny leaf steps, lone lawn snow pixel on tips, snow at the base. Seeds kept.
+  - Spring to fall clumps unchanged (no such flaw); only `objects-winter.png` changed in `art/`.
+  - Review: `art-source/build/review/tallgrass-winter-v2.png` (git-ignored).
