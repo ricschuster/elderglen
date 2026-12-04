@@ -43,6 +43,25 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
   `scripts/interiors/tmj-to-map.mjs`. Left: the owner's call on the `AISLE_EXCEPTIONS` lists, game code that reads
   `gate` (friendship doors), spouse route code (note 84), the cabin (M4).
 
+## Parked art polish (owner, 2026-12-04)
+
+Parked behind the biggest payoff art list (`PRIORITIES.md`). From note 120 and handoff
+2026-12-04b: young oak and birch winter redraw in the bold style plus shape pass; 36 conifer
+snow; 37 footprints; 38 small details; bracken; summer and spring flowers; spring leaf tips;
+shadow strength on grass (alpha 0.38) and square strip ends; hedge and chest shadows; winter
+stumps and logs on the grey bark ramp; frost tips on grass; one squared drift corner; drifts
+and shadows checked off the farm map. Code: `shadowShape` and `SHADOW` in `src/core/shadow.ts`
+are only used by tests.
+
+## Parked M4 and spouse build list (2026-11-29, not started)
+
+Guest `worldfx` drift (quests, achievements, guide, wallet); guest letters beyond the Feast
+letter; a guest's villager spouse in the cabin (spouse room, children, divorce chest, other
+players at the wedding); M4 leftovers (guest animals, guest shop by hand, guest pile pickup,
+camp chest, villager lock, which needs guest courtship); small fixes (pier gate tile, chest
+colour repaint, the pearl with one free slot); file saves before release. The spouse and M4
+items stop on design gaps.
+
 ## Leftovers and housekeeping
 
 - Slice 1 leftovers: #522 closed 2026-11-12 (art item moved to #335). Bundles: #181 (note 63; #201 closed).

@@ -516,3 +516,63 @@ M4 built headless 2026-11-18h (note 53). Two-tablet plus desktop check ran **202
 Designed 2026-11-24: notes 108 to 113 (#1014 to #1018). **Built 2026-11-24 (handoffs 2026-11-24b and c, headless):** #1014 guest screens (groups 1 to 5), #1015 guests off the farm (steps 1 to 4 plus the finishing pass: slayer screen, fishing bar, ice and pier, bombs), #1016 guest cabins, #1017 festivals with several players, guest copies follow the host's results (`worldfx`), note 106 step 8, Social player rows. Sim (#181): sprinklers, can refill, deterministic per seed; still no Last Seat in 168 days (note 16). **Left for the owner:** play all of it with two players (none was run in a browser), and the sim pacing options in note 16. **Build list next:** note 113 (after the M4 groups); loose ends in handoff 2026-11-25.
 
 Built 2026-11-25 (handoff 2026-11-25, headless): #1018 year two; sim trace (note 16); per-player guest settings, wardrobe, friendship and villager marriage; furniture, chests and machines in any house; cabin move and demolish with a lost and found box. Decided: Specialty Fish 4 of 4 and the Last Seat after all 26 (Stardew); note 114 odd requests (M5). **Later session:** sim bot only (river and lake pots, Cook's and Host's letters and tea), 20-run rerun.
+
+---
+
+## Moved 2026-12-04 (replaced by the biggest payoff art list)
+
+## FOCUS NOW: first glimpse (owner, 2026-12-01)
+
+Get the version 10 art into the running game on the farm (note 119); everything else stays
+placeholder, and the art items below wait. Steps 1 to 12 are built (2026-12-01 to 2026-12-03;
+built log in `119_first_glimpse_built.md`): step 12 finished with the summer variant (new art
+in spring and summer), hedgerow gaps, 10 edge trees back, the delta arrival ground, toolbar room
+on all outdoor maps and the arch shape pass. **Next: the seasons (note 120, settled 2026-12-03)**: the owner found
+summer too close to spring; a Stardew season study set the four seasons' look. Build all
+four palette variants and the lawn split first (**built 2026-12-03e**: all four seasons
+draw the new art; the owner's look), then the must-have pictures (bare trees,
+snow caps, pond ice, hawthorn blossom, seed heads, leaf litter; **all built 2026-12-03f**,
+note 120 packages 4 to 12; 2026-12-03f). The owner's look 2026-12-03: spring, summer and fall good, winter needed work;
+**winter pass built 2026-12-03g and 2026-12-03h**; the art pass 2 build list (note 120)
+has items 1 to 6 and 8 built (handoff 2026-12-03h). Owner's look 2026-12-04: fall good, winter
+still fake; **snow redo** (note 120, rulings 1 to 9: snow close to Stardew) packages 31 to 34
+built 2026-12-04 (colour, drifts, shadows, grass); owner: "much better". 35 and 35b (bold bare
+oak and birch, shape pass) and 33b (one translucent shadow in all seasons) built 2026-12-04b.
+**Next:** young oak and birch in the bold style (plus shape pass), 36 conifer snow, 37
+footprints, 38 small details; then bracken, summer and spring flowers, spring leaf tips. Every
+generated picture now gets a shape pass (`docs/agent-workflow.md`). Other step 12 follow-ups are
+in handoff 2026-12-03c. The sim money check (old farm
+map side by side, note 98) and the 84 day playtest table are still to write up.
+
+## Art (owner, 2026-11-29; waits for the first glimpse)
+
+The owner picks the art up next, ahead of the M3b list. Workflow locked 2026-11-30 (ADR 0018,
+`art-source/README.md`); note 115 (sprite sheet pipeline) settled; ground tiles in note 116.
+**Art direction set 2026-11-30** (note 117, ADR 0019): an old world pastoral in the spirit of
+The Lord of the Rings, land muted and life saturated, a palette per region as palette
+variants. **Version 10 rounds built 2026-11-30** (handoff 2026-11-30c): cottage, wall and
+hedgerow, landmark oak, arch, grass, four growable trees, with shape passes on all but
+the arch (birch shape pass 2026-11-30d). **Next:** the arch shape pass, the owner's look at the v10 targets (now with the Scots pine
+and yew), then the note 115 build order. Growth stages for the four ring 1 trees built
+2026-12-02 (note 119 step 12.9).
+**Tree set settled 2026-11-30** (note 118): ring 1 is oak, birch, Scots pine, yew; beech and
+ash wait for ring 2. Scots pine and yew grown stages built 2026-12-01 (structure and shape
+passes, the `needle` ramp; handoff 2026-12-01).
+
+## Moved 2026-12-04 (M3b built-and-waiting paragraphs, condensed in PRIORITIES.md)
+
+Decided 2026-11-18: shrine score 21, Diamond sources (floor 120 drop, Crystalarium copies, ponds, no fishing chest), Feast caps 300 and 100; multiplayer rulings for shrine, gallery, orders and player marriage are in note 53; note 12 now has the two-player wedding and divorce steps (drafted 2026-11-18, owner decided: the wedding plays after night 3 with no wait for the partner, the proposer's cabin is home, the filer pays the fee, divorce at the hall ledger (30,5)). Build with M4.
+
+M4 built headless 2026-11-18h (note 53). Two-tablet plus desktop check ran 2026-11-19f. Guest intents built: till, plant, water, bin, harvest, axe, pickaxe (2026-11-20). Marriage ran 2026-11-21: the spouse walks out, the token needs house tier 1; #991 wedding scene has no movement, #992 beds. **Built 2026-11-21k:** player rows on Social; steps 3 to 5 and #976 were already built (issues stale). **Next:** guest animals, guest shop by hand, spouse life, divorce and children by hand, villager lock (needs guest courtship), guest pile pickup and camp chest, player rows on top of Social, file saves before release. Layout page (slices 1 to 5) waits for the owner's look.
+
+Audio built 2026-11-21 (note 107, ADR 0017; handoff 2026-11-21g): effects, ambience, 18 music slots (6 synth placeholders), Options sliders. **Left: the owner listens** (`/audio.html` or the tablet), swaps tracks, tunes sounds.
+
+Built 2026-11-23 (handoff 2026-11-23, one PR): energy rules (note 07), level 10 professions for foraging, mining and combat, the Hearthsilver grade (crops, forage, fish, animal goods, casks), per-person beds with Maren's room and Marl's tent (#992), #1002 proof moves, the slayer wall list and reward shop at Maren's, rare gilded creatures and dangerous mode. All left for the owner's play; the lever timing was ruled 2026-11-24 (next day, note 109).
+
+Built 2026-11-21 (handoff 2026-11-21j): #991 wedding movement (player wedding only), #992 bed marks (nothing draws them yet), #977 injectable RNG in core. Left for the owner's look and play.
+
+Alongside: the wiki (#910, note 100; built for every category, every item has a picture; text cleared for crops, fish, forage, items, places and rooms; draft text left for bundles, recipes, people and five gem names; left: owner reads the draft text and clears flags, gift lists (`giftsDraft`), people prose with the voice sheets, hosting after M3d), Stardew checks rows (open: SC-188 only; the rest answered or closed as ours, on purpose, 2026-11-17). M4 hosting spike filed as #948.
+
+M4 built headless 2026-11-24 and 2026-11-25 (#1014 to #1018, detail in `PRIORITIES_ARCHIVE.md`); left the owner's two-player play and note 113 (#1024). Sim (#181) rerun 2026-11-29: Trap Catch works, the hall never finishes (note 16).
+
+2026-11-29 (handoff 2026-11-29): #876 festival rulings built and all six in-place festivals passed by hand. **Parked build list** (not started): guest `worldfx` drift (quests, achievements, guide, wallet); guest letters beyond the Feast letter; a guest's villager spouse in the cabin (spouse room, children, divorce chest, other players at the wedding); M4 leftovers (guest animals, guest pile pickup, camp chest, villager lock); small fixes (pier gate tile, chest colour repaint, the pearl with one free slot). The spouse and M4 items stop on design gaps.
