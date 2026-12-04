@@ -68,6 +68,21 @@ lip falls on pre-coloured a step down (`ground-earth-lip-spring`,
 (`src/scenes/art-terrain.ts`, note 119 step 6). The grass tone zones, wildflower decor and the pond's
 free outline are per world pixel (px `dualgrid`), not pieces, so not in sheets.
 
+## People (issue #1056 package 3)
+
+`art/people/people-<layer>.png`, one sheet per layer of the note 15 body, written by
+the same export once on the base palette (people use the core ramps, which no
+variant changes), not per season. Cells 16 by 32, 4 walk frames (columns 0 to 3)
+by the rows down, right and up; left is the right row mirrored at load. Keys
+`people-<layer>-<down|right|up>-<frame>` (12 a sheet), for the layers
+`hair-short-back` (empty for short hair), `body`, `boots`, `trousers`, `shirt`,
+`hair-short-front` and `hat`, stacked in that order. Each recolourable layer is
+drawn on one ramp, and its name file adds `"ramp"` (the letter) and `"tones"`
+(the ramp's colours for steps 0 to 5), so the game can map each step to a look
+colour's tone: body `s` (eye pixels fixed), hair `h`, shirt `c`, trousers and
+boots `o` (wool). The hat keeps its own colours. No game code uses them yet
+(package 4); the source is `art-source/people/<layer>.png`.
+
 ## Seeded sheets (note 115 step 2)
 
 A one-time export script (since deleted, see git history) ran the game headless with

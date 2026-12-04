@@ -9,7 +9,7 @@ leaf,emerald
 siding,shingle,trim,glass,paint,wall,roof
 # A person: skin, hair, cloth and linen are parts of one figure; inner part lines (hair
 # against face, sleeve against arm) are drawn by hand; the silhouette edge is still checked.
-skin,hair,cloth,linen
+skin,hair,cloth,linen,wool
 # Props (style target v8). A ramp may sit in more than one group; two ramps are one
 # material when a group holds both. Moss on a rock; wood with its iron hoops, band and gold
 # latch (barrel, bin); a potted plant (terracotta, leaves, flowers); a mushroom (cap, stem).

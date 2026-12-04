@@ -127,3 +127,24 @@ issue 133 needs: body, one hair style and a few hats.
   shared template.
 - Frame and portrait sizes are Stardew's, recalled from memory and not checked
   against the game.
+
+## Built
+
+2026-12-04 (issue #1056 package 3), structure pass only: the player's layers on the
+16 by 32 body, short hair, shirt, trousers and boots, in the version 10 style of
+`art-source/objects/villager.png`.
+
+- Sources: `art-source/people/<layer>.png`, indexed, 4 frames by the rows down, right
+  and up (64 by 96), seeded by `art-source/people/body-seed.py`; `review.py` there
+  writes the review images. Layers, back to front: `hair-short-back` (empty for short
+  hair), `body`, `boots`, `trousers`, `shirt`, `hair-short-front`, `hat` (one brimmed
+  straw hat for every worn hat).
+- Ramps: body on `skin` (eye white `linen 4`, pupil `hair 0`, fixed), brows and hair on
+  `hair`, shirt on `cloth`, trousers and boots on the new core ramp `wool` (`o`, a
+  neutral warm grey); the hat on `thatch` with a `cloth` band.
+- Walk: the upper body (head, hair, hat, shirt, arms, belt) drops a pixel on frames 1
+  and 3; in the side row the near hand shows through a hole in the shirt.
+- Sheets: `art/people/people-<layer>.png`, keys `people-<layer>-<down|right|up>-<frame>`;
+  recolourable layers carry `ramp` and `tones` in their name files. No game code uses
+  them yet (package 4). A shape pass follows; after it the PNGs are the source and the
+  seed is frozen.
