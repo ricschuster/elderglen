@@ -296,3 +296,14 @@ colour) reads too red in fall.
     cross the piece edges. `export_glimpse.py` `source()` already picks `-spring` siblings.
     Only `art/objects/boundary-spring.png` changed in `art/`.
   - Review: `art-source/build/review/hawthorn.png` and `hawthorn-game.png` (git-ignored).
+- Package 11, summer seed heads (2026-12-03): seed head grass in the summer meadows (ruling 9).
+  - Pictures: `art-source/stamps/tuft-a-summer.png` to `tuft-d-summer.png`, written by
+    `stamps/meadow-summer-seed.py` from the spring tufts, which stay the other seasons' art.
+    Each has 2 to 4 one pixel stems rising 3 to 5 px above its blades, some leaning, ending in
+    oat heads (2 by 3), foxtail heads (1 by 2) and nodding heads, on the `meadow` ramp (light
+    left, darker step on the shaded side). Flower stamps unchanged.
+  - Cells: the summer tufts are 2 to 5 px taller (grown upward, same width). The painter places
+    stamps at their top left, so a summer tuft's base sits that much lower than spring's for
+    the same hash; the placement grid and the grass check are unchanged. Only
+    `art/ground/ground-meadow-summer.png` and `.json` changed in `art/`.
+  - Review: `art-source/build/review/seed-heads.png` and `seed-heads-game.png` (git-ignored).
