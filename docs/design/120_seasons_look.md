@@ -284,3 +284,15 @@ colour) reads too red in fall.
   - Judgement calls: generated; floes only in the full variants, since the edge pieces have
     no water past the band. Only the winter water ground and lip sheets changed in `art/`.
   - Review: `art-source/build/review/pond-ice.png` and `pond-ice-game.png` (git-ignored).
+- Package 10, spring hawthorn blossom (2026-12-03): the hedgerow blossom (ruling 8, ruling 9).
+  - Pictures: `art-source/objects/hedgerow-spring.png`, `hedgerow-v2-spring.png`,
+    `hedgerow-end-l-spring.png` and `hedgerow-end-r-spring.png` (16 by 32), seeded by
+    `objects/hedgerow-spring-seed.py` from the leafy pieces, which stay the summer and fall art.
+    Clusters of 2 to 4 px in the linen ramp (core 4, cream 3, pale pink-white 2, shaded
+    underside 1), densest on the lit upper half of each lobe and thin below, about a third of
+    the lit leaf surface; a few fresh pale leaf tips (leaf 5, 6) on the top edge. The outline
+    (leaf 0) is never covered.
+  - Seams: one periodic 32 column strip as the winter hedge, so a-b-a-b tiles and clusters
+    cross the piece edges. `export_glimpse.py` `source()` already picks `-spring` siblings.
+    Only `art/objects/boundary-spring.png` changed in `art/`.
+  - Review: `art-source/build/review/hawthorn.png` and `hawthorn-game.png` (git-ignored).
