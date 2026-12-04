@@ -126,9 +126,8 @@ first. Packages 13 onward, one item each, as `docs/agent-workflow.md`.
 1. **W1, young trees bare in winter** (package 13): the sapling and bush stages of the oak
    and birch drop their leaves (twigs only, as the grown bare trees); the pine and yew young
    stages take a little snow. Seed and sprout stages stay. Opus: a full set of growth stages.
-2. **W2, weeds and the 12.9 bush in winter** (package 14): no bright green on the snow. The
-   weeds turn dry and straw brown with snow on top; the round bush goes bare or dark and
-   dusted, as the hedge. Sonnet.
+2. **W2, tall grass in winter** (package 14): no bright green on the snow. The farm's tall
+   grass gets real pictures in every season, straw with snow in winter. Weeds are fine. Sonnet.
 3. **W3, bare oak polish** (package 15): close together the bare oaks read as a dense grey
    brown tangle. Thinner, sparser twigs, a lighter crown haze and tidy twig ends, so each
    oak reads as one tree on the snow. Opus: art judgement on the most seen winter tree.
@@ -375,3 +374,17 @@ Not in this pass: trodden snow on the paths and the rest of ruling 9's later lis
     changed in `art/`.
   - Review: `art-source/build/review/young-winter.png` and `young-winter-game.png`
     (git-ignored).
+- Package 14, tall grass (2026-12-03): W2 of the winter pass.
+  - Pictures: `art-source/objects/tallgrass-a..c.png` (16 by 16, bottom centre anchor), a fan of
+    one pixel blades, taller and denser than a meadow tuft, on the meadow ramp so each season's
+    palette recolours them; `tallgrass-a..c-winter.png` on the leaf ramp's straw and tawny steps
+    (the meadow ramp is snow white in winter) with lawn snow on the bent tips and at the base.
+    All written by `objects/tallgrass-seed.py` (fixed seeds).
+  - Export and drawing: `grass-<season>-a..c` in the CLUTTER list; `grassLookKey` in
+    `src/core/clutterlook.ts` (same pick as the weeds) with a unit test; `farm-draw.ts` draws it
+    where `GRASS_KEY` was, by the `clutterLooks` season, falling back to `GRASS_KEY`. The touch
+    registration (`g:`, rustle) is unchanged.
+  - `art/`: only the four `objects-<season>` sheets changed.
+  - Judgement calls: two fixes after review (the first blades were a solid claw, then too pale
+    on the spring ground); no nudge offset on grass, unlike weeds.
+  - Review: `art-source/build/review/tallgrass.png` and `tallgrass-game.png` (git-ignored).

@@ -57,6 +57,7 @@ import {
   mailboxLookKey,
   stumpLookKey,
   weedLookKey,
+  grassLookKey,
 } from "../core/clutterlook";
 import { tileKey } from "../core/tilekey";
 import {
@@ -503,14 +504,18 @@ export function drawWorld(
   for (const s of farm.state.spots.each())
     put(s.x, s.y, SPOT_KEY).setDepth(DEPTH.decal);
   const touch = touchOf(farm);
-  if (farm.outdoorSoil && areaOf(farm.state) === undefined)
-    for (const t of farm.state.grass.each())
-      touch?.register(
-        `g:${tileKey(t.x, t.y)}`,
-        put(t.x, t.y, GRASS_KEY).setDepth(DEPTH.decal),
-        "rustle",
-      );
   const looks = clutterLooks(farm);
+  if (farm.outdoorSoil && areaOf(farm.state) === undefined)
+    for (const t of farm.state.grass.each()) {
+      const image = put(
+        t.x,
+        t.y,
+        looks && farm.textures.exists(grassLookKey(t.x, t.y, looks))
+          ? grassLookKey(t.x, t.y, looks)
+          : GRASS_KEY,
+      ).setDepth(DEPTH.decal);
+      touch?.register(`g:${tileKey(t.x, t.y)}`, image, "rustle");
+    }
   for (const w of farm.state.weeds.each()) {
     const image = put(
       w.x,

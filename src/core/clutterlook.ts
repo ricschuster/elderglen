@@ -11,6 +11,8 @@ import { variantHash } from "./dualgrid";
 export const STONE_LOOKS = ["a", "b", "c", "d"] as const;
 export const BOULDER_LOOKS = ["a", "b"] as const;
 export const WEED_LOOKS = ["a", "b", "c", "d"] as const;
+/** Tall grass pictures (note 120 W2). */
+export const GRASS_LOOKS = ["a", "b", "c"] as const;
 /** Twig pictures (note 119 step 11.8a), in place of the one painted placeholder. */
 export const TWIG_LOOKS = ["a", "b", "c", "d"] as const;
 
@@ -64,6 +66,11 @@ export function stoneLookKey(
 /** The sheet key of the weed on a tile. */
 export function weedLookKey(x: number, y: number, season: string): string {
   return `weed-${season}-${pick(WEED_LOOKS, x, y, 3)}`;
+}
+
+/** The sheet key of the tall grass on a tile (same pick as the weed, over three looks). */
+export function grassLookKey(x: number, y: number, season: string): string {
+  return `grass-${season}-${pick(GRASS_LOOKS, x, y, 3)}`;
 }
 
 /**

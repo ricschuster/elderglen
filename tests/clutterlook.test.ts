@@ -12,6 +12,8 @@ import {
   TWIG_LOOKS,
   twigLookKey,
   WEED_LOOKS,
+  GRASS_LOOKS,
+  grassLookKey,
   weedLookKey,
 } from "../src/core/clutterlook";
 import objectSheet from "../art/objects/objects-spring.json";
@@ -54,6 +56,14 @@ describe("clutter looks", () => {
     );
     expect([...weeds].sort()).toEqual(
       WEED_LOOKS.map((l) => `weed-spring-${l}`),
+    );
+  });
+
+  it("picks a tall grass picture by tile (note 120 W2): stable, every one used", () => {
+    const grass = tiles.map(([x, y]) => grassLookKey(x, y, "winter"));
+    expect(grass).toEqual(tiles.map(([x, y]) => grassLookKey(x, y, "winter")));
+    expect([...new Set(grass)].sort()).toEqual(
+      GRASS_LOOKS.map((l) => `grass-winter-${l}`),
     );
   });
 
