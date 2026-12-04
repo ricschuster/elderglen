@@ -19,14 +19,15 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    20 sheets under `art/`, their painters deleted. Next pipeline step is the land (note 115
    step 3) when the map art comes up.
 2. **The player on the note 15 body: built 2026-12-04** (#1056): layered 16 by 32 sheets in
-   `art/people/`, four facings, walk, hat on the body. Left: the owner's look
-   (`art-source/build/review/player-body.png`, `player-ingame.png`, `player-walk.gif`), then
-   the villagers on the same body (follow-up), clothes colours from the wardrobe.
+   `art/people/`, four facings, walk, hat on the body. Owner approved the look 2026-12-04;
+   the walk was loosened (package 2c) and a diagonal walk shows the side view. Left: the
+   villagers on the shared bodies (note 121), clothes colours from the wardrobe.
 2b. **New game screen** (owner, 2026-12-04, like Stardew's character creator): name, farm
     name, a favourite thing, the player's look (skin, hair, shirt, trousers, accessory, colour
     sliders, a random button), pet choice and the farm type (today's `farm-choice` screen)
-    on one screen with a live preview. Needs a design note first (with notes 10 and 15) and
-    the layered body from item 2.
+    on one screen with a live preview. **Design drafted 2026-12-04:** note 121 (five peoples,
+    female and male, own heights, a large set of look parts) and note 122 (pet: cat, dog,
+    fox, beaver). Next: settle note 121's Open, then the ten body frames as the first art.
 3. **Crops**: growth stages, seeds and harvest icons (the core loop, always in the toolbar).
 4. **UI**: toolbar, inventory, dialogue box, frame. Few pieces, seen constantly.
 5. **The village map in the new art** (second most visited place).
