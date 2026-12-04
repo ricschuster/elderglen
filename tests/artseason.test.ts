@@ -4,6 +4,7 @@ import {
   glimpseKeys,
   glimpseSheets,
   hasGlimpseArt,
+  snowCoversGround,
 } from "../src/core/artseason";
 
 describe("glimpse art seasons (note 119 step 12.11)", () => {
@@ -56,5 +57,12 @@ describe("glimpse art seasons (note 119 step 12.11)", () => {
         "summer",
       ),
     ).toEqual({ tilled: "ground-tilled-summer-", wet: "ground-wet-summer-" });
+  });
+
+  it("lays snow over all the ground in winter only (note 120 ruling 4)", () => {
+    expect(snowCoversGround("winter")).toBe(true);
+    expect(snowCoversGround("spring")).toBe(false);
+    expect(snowCoversGround("summer")).toBe(false);
+    expect(snowCoversGround("fall")).toBe(false);
   });
 });

@@ -172,6 +172,54 @@ open complaint), then ruling 9's later pictures season by season. One item a pac
 
 The owner's look at winter (and whether the hedge reads too pale) runs beside this list.
 
+## Snow redo (owner, 2026-12-04)
+
+The owner's look at fall and winter: fall good; winter still reads fake, not as snow. Why,
+side by side with the Stardew winter farm: the snow was a mid grey lavender, darker than
+the cottage walls; dark speckles all over read as gravel; it was flat, with no drifts or
+shadows; the paths showed as grey rugs with brown dotted rims. Four mockups (git-ignored,
+`art-source/build/review/snow-mock-1.png` to `-4.png`: muted warm white, near white cyan,
+the roof's white, the roof's mid tone) all read poorly. The owner: use what Stardew does,
+or close to it. The Stardew look below is from the owner's screenshots of 2026-12-04 and the
+season set (`docs/reference/stardew/screenshots/seasons/Winter_*.png`); our own pixels,
+never sampled ones (ADR 0002).
+
+Rulings:
+
+1. **Snow colour close to Stardew:** a pale cyan white base, near flat (no blade texture, no
+   dark specks), a few sparse pale blue dots. This overrides note 117's muted land for the
+   winter snow only. The `home-winter` land ramps (`lawn`, `meadow`, dirt, earth, track,
+   grain) carry it.
+2. **Two levels of snow:** the flat base, and raised drift fields in clean white with a wavy
+   rim: a 1 to 2 px blue line with a lighter inner band. Fields are large and irregular,
+   generated on open ground.
+3. **Soft shadows** under trees, bushes, buildings and big objects: lilac grey ovals with a
+   dithered edge.
+4. **Snow covers all:** paths and untilled earth vanish under the snow; no path edging line
+   in winter. Tilled soil still shows (Stardew, from the screenshots; unchecked tile by tile).
+5. **Footprints** show where the player walks and fade over time (Stardew, as the owner
+   recalls it; unchecked). Replaces build list item 7, trodden snow.
+6. **Winter grass:** dense dark teal tufts with pale frosted lilac tips, so grass breaks up
+   the bright snow (the owner likes that it keeps the snow from reading too bright). This
+   is Stardew's ordinary grass in winter (`Winter_grass.png` and `Winter_yard.png` show it;
+   Blue Grass is the deep saturated blue in the owner's 2026-12-04 farm shot, not this).
+   Replaces W2's straw blades. Placement does not change (owner, 2026-12-04): where grass
+   grows in fall, the same grass stays in winter, only its look changes. How much grass
+   shows is up to the player; Stardew's dense carpets come from a farm grown for fodder.
+7. **Bare trees redrawn bolder:** fewer, thicker branches reaching up, snow lining the top
+   of every branch, warm pink brown bark lit on one side; not the fine lacy twig haze of
+   packages 4, 5 and 13. Conifers carry heavy snow on every tier, not thin caps. From the
+   owner's 2026-12-04 screenshot of Stardew winter trees.
+8. **Small snow details:** footprint dents and small snow clumps on open snow.
+9. **Night on the outer rim** (bug): the dusk wash covered only the camera bounds, so the
+   edge tree rim past them stayed in daylight on a wide screen. Fixed in `FarmScene.ts`:
+   the wash covers the whole map and a margin.
+
+Build order, one package each (numbers go on from 31): snow colour and flat base with no
+path edging (31, Opus: the look of a whole season); drift fields (32); shadows (33); winter
+grass (34); bare oak and birch redraw (35, Opus); conifer snow (36); footprints (37); small
+details (38).
+
 ## Built
 
 - Package 1, lawn split (2026-12-03): a new land ramp `lawn` (letter `l`, palette
@@ -527,3 +575,49 @@ The owner's look at winter (and whether the hedge reads too pale) runs beside th
     edges, never on the outline; same periodic 32 column strip seam rule as package 10.
     `export_glimpse.py` `source()` already picks `-fall` siblings. Only `art/objects/boundary-fall.png` changed.
   - Review: `art-source/build/review/haws-rosehips.png` (git-ignored).
+- Package 31, snow colour and flat base, snow covers all (2026-12-04): rulings 1 and 4 of the snow redo.
+  - Colour (`make_palette.py`, `home-winter`, HSV): lawn 3, the base, 188/8/96 (a pale cyan white,
+    rgb 225 242 245, lighter than the limewash walls); lawn 2 192/10/94 (the tone zones' shade, a
+    breath bluer, so the zones stay near flat); lawn 1 200/16/90 (the pale sky blue dots); lawn 0
+    214/22/76 (soft shadow); lawn 4 to 7 toward white. Meadow the same snow, its floor tone
+    (meadow 2) a hair lighter; earth, track and grain the base snow; dirt (pond bank) soft blue steps.
+  - Flat base: a winter sibling `terrain/grass-spring-winter.png` (seeded by
+    `terrain/grass-winter-seed.py`): every turf pixel the base step, about one pixel in 150 a
+    lawn 1 dot (single or a pair), off the piece borders. Chosen over flattening the ramp alone,
+    so the ramp keeps real steps for the snow caps on trees, roofs and rocks.
+  - Snow covers all: `snowCoversGround` (`src/core/artseason.ts`); in winter `art-terrain.ts`
+    lays the snow pieces over path and field earth too and skips the path edging, so no path,
+    rim or lip shows. Tilled soil unchanged. Spring to fall sheets and code paths unchanged.
+  - Review: `art-source/build/review/snow-base.png` (git-ignored; before left, after right).
+- Package 32, snow drift fields (2026-12-04): ruling 2 of the snow redo (reworked once after review).
+  - Placement: `src/core/drifts.ts` `snowDrifts`, winter only, seeded by the map id. Two octaves of
+    value noise (64 px lobes, 10 px wobble) thresholded at the quantile giving 38 percent of the
+    open ground (`DRIFTS.cover`), kept 3 px from any non snow tile (water) so a field closes with a
+    rim on open ground, then two 3x3 majority passes for a smooth coastline. A field may run up to
+    an object (wall, trunk) without a rim. Drawn on grass, path and earth tiles off the objects
+    layer (`paintDrifts` in `art-terrain.ts`, after the litter, before trees and objects). The soil
+    layer is no longer excluded (it is the whole farmable area; tilled beds are live and draw over).
+  - Colours (HSV): outer rim 1 px mid blue 198/35/82 (outside the field), second rim px lighter blue
+    200/18/90 (the field's edge pixel), 1 px white band lawn 7, field lawn 6. No palette change.
+  - Package 32b: the straight edges came from the tile shaped dilation. Fields now stay 2 px off any
+    non drawn cell (objects included) and the noise is pulled down softly by a 16 px box blur of those
+    cells, so the edge near walls and water is a noise contour with its rim. Review: `snow-drifts.png`.
+- Package 33, winter shadows (2026-12-04): ruling 3 of the snow redo.
+  - Colour: opaque lilac grey rgb 158 158 194 (`WINTER_SHADOW`, `src/core/shadow.ts`), a 2 px checker band
+    at the rim. Spring to fall keep the old near black shadows; only winter takes the new path.
+  - Shape (pure, tested in `tests/winterShadow.test.ts`): trees and young trees get an oval 70 percent of
+    the crown's width and a third as high (`crownShadowSize`), drawn by `footShadowKey`; the cottage,
+    water butt, woodpile, bin, mailbox, stumps, boulders and logs get a base oval, foot width plus 8 px,
+    at most 10 px high (`baseShadowSize`, `footShadow`). Both draw through `ensureWinterOval`.
+  - Woods floor multiply winter `rgb(172, 180, 212)` to `rgb(205, 212, 235)`: shaded snow, no grey band.
+  - Review: `art-source/build/review/snow-shadows.png` (git-ignored). Hedges not found as a separate
+    drawn object in the shadow call sites, so not separately handled.
+- Package 34, winter grass teal with frost (2026-12-04): ruling 6 of the snow redo.
+  - Tall grass: `tallgrass-a..c-winter.png` redrawn by `objects/tallgrass-seed.py` (`draw_winter`): a
+    full rounded clump of packed one pixel blades, body dark to mid teal (`needle` 1 to 5, base
+    rows 1 and 2), the upper third frosted lilac (`lawn` 1 and 0, a lawn 3 tip pixel here and
+    there). Replaces the straw blades of packages 14 and 23. Spring, summer and fall untouched.
+  - Meadow tufts: new winter siblings `stamps/tuft-a..d-winter.png` (`stamps/tuft-winter-seed.py`),
+    same size and shape as the spring tufts, same teal and frost scheme, found by `source()`.
+  - No new colours: the needle and lawn ramps carry it. `ground-meadow-winter.png` and
+    `objects-winter.png` re-exported. Review sheet `art-source/build/review/winter-grass.png`.

@@ -5,8 +5,7 @@ Writes tallgrass-a..c.png (16 x 16, anchored at the bottom centre) and the winte
 tallgrass-a..c-winter.png. A clump of upright and leaning blades, one pixel wide, taller and
 denser than a meadow tuft. The spring pictures use the meadow ramp (so every season's land
 palette recolours them, as the tufts); in home-winter that ramp is snow white, so the winter
-siblings are drawn on the leaf ramp's straw and tawny steps instead, with a little snow
-(lawn ramp) on the bent tops and at the base.
+siblings (ruling 6, package 34) are dark teal tufts (needle ramp) with frosted lilac tips (lawn).
 
 Deterministic: fixed seeds. Rerun after changing the numbers, then `npm run art:export`.
 """
@@ -42,50 +41,49 @@ def blades(seed):
     return out
 
 
-def winter_blades(seed):
-    """Stiff dry straw: 13 to 16 thin blades from a tight base, spread by a straight lean, heights
-    varied (a few short stubs), so the tips fan out as single pixels rather than a hand."""
-    rng = random.Random(seed)
-    out = []
-    n = rng.randint(14, 17)
-    for i in range(n):
-        t = (i + 0.5) / n * 2 - 1
-        bx = CX + round(t * 1.6)
-        h = round(rng.uniform(5, 15.4) - abs(t) * 2)
-        lean = round(t * 3.5 + rng.uniform(-3, 3))
-        lean = max(1 - bx, min(14 - bx, lean))
-        out.append((bx, max(-6, min(6, lean)), max(5, min(15, h))))
-    return out
+N = lambda s: px.INDEX_OF[("needle", s)]
 
 
 def draw_winter(seed):
+    """Stardew's winter grass (note 120 ruling 6): a full rounded clump of many thin blades, body
+    dark to mid teal (needle ramp), each blade's upper third a pale frosted lilac (lawn 0 and 1,
+    a few lawn 3 highlights), a darker teal base. Blades are packed (neighbours may touch), a
+    dome envelope with ragged tips."""
+    rng = random.Random(seed)
     pic = np.zeros((H, W), np.uint8)
-    for bx, lean, h in sorted(winter_blades(seed), key=lambda b: b[2]):
+    blades = []
+    for x in range(2, 14):
+        t = (x - 7.5) / 6.0
+        top = round(14.5 * (1 - t * t) ** 0.6 + rng.uniform(-1.6, 1.0))
+        blades.append((x, max(5, min(15, top)), rng.choice((-1, 0, 0, 1))))
+    for _ in range(10):  # a second, leaning rank fills the gaps and roughens the outline
+        x = rng.randint(3, 12)
+        t = (x - 7.5) / 6.0
+        top = round(13 * (1 - t * t) ** 0.6 + rng.uniform(-2, 0.5))
+        blades.append((x, max(4, min(15, top)), rng.choice((-2, -1, 1, 2))))
+    for bx, h, lean in sorted(blades, key=lambda b: b[1]):
         for k in range(h):
-            f = k / (h - 1)
-            x = bx + round(lean * f)
+            f = k / max(1, h - 1)
+            x = bx + round(lean * f * f)
             y = H - 1 - k
             if not 0 <= x < W:
                 continue
-            # keep blades thin above the base: skip a pixel that would touch a neighbour sideways
-            if k >= 3 and (pic[y, x - 1] or pic[y, x + 1] if 0 < x < W - 1 else False):
-                continue
-            step = 4 if f < 0.45 else (5 if f < 0.85 else 6)
-            if (bx + k) % 4 == 0:
-                step -= 1
-            pic[y, x] = L(step)
-        tx, ty = bx + lean, H - h
-        if pic[ty, tx] and (abs(lean) >= 3 or h >= 13):
-            pic[ty, tx] = S(7)  # a lone pale pixel of snow on the tip
-            if abs(lean) >= 4 and ty + 1 < H and pic[ty + 1, tx] == 0:
-                pic[ty + 1, tx] = S(5)
-    for x in range(CX - 3, CX + 4):
+            if f < 0.2:
+                step = 2 if (x + k) % 2 else 1
+            elif f < 0.62:
+                step = (3, 4, 3, 5)[(x * 3 + k) % 4]
+            else:
+                step = None
+            if step is not None:
+                pic[y, x] = N(step)
+            else:  # the frosted upper third
+                pic[y, x] = S(1) if (x + k) % 3 else S(0)
+                if k == h - 1 and (x + h) % 2 == 0:
+                    pic[y, x] = S(3)
+    # a dark root line so the clump sits on the ground
+    for x in range(CX - 5, CX + 5):
         if pic[H - 1, x]:
-            pic[H - 1, x] = L(2) if x % 2 else S(6)
-        elif abs(x - CX) < 3:
-            pic[H - 1, x] = S(5)
-        if abs(x - CX) < 3 and pic[H - 2, x] == 0 and x % 3 == 0:
-            pic[H - 2, x] = S(7)
+            pic[H - 1, x] = N(1)
     return pic
 
 

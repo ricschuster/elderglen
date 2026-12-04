@@ -4,7 +4,9 @@ import {
   glimpseKeys,
   glimpseSheets,
   hasGlimpseArt,
+  snowCoversGround,
 } from "../core/artseason";
+import { DRIFT_HSV, hsvToRgb, snowDrifts } from "../core/drifts";
 import { floorShade } from "../core/floorshade";
 import { placeGround, type PlacedPiece } from "../core/dualgrid";
 import { pathEdge, WEAR_BARE, WEAR_FLECK, type Pebble } from "../core/pathedge";
@@ -240,7 +242,15 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
   };
   const earth = placeGround(width, height, () => true, "earth", pieces.earth);
   const path = placeGround(width, height, isPath, "path", pieces.path);
-  const grass = placeGround(width, height, isGrass, "grass", pieces.grass);
+  // Winter (note 120 ruling 4): snow covers all, so the snow (grass) pieces are laid over
+  // the path and the field earth too, and neither they nor their lips or edging show.
+  const snow = snowCoversGround(env.season);
+  const isGround = (x: number, y: number) => {
+    if (!snow) return isGrass(x, y);
+    const id = env.tile(x, y);
+    return isGrass(x, y) || id === TILE.path || id === TILE.earth;
+  };
+  const grass = placeGround(width, height, isGround, "grass", pieces.grass);
   const waterPieces = Object.fromEntries(
     Object.entries(glimpseSheets(WATER_SHEETS, env.season)).map(
       ([k, prefix]) => [k, sheetPieces(env, prefix)],
@@ -364,7 +374,7 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
     const lawn = placeGround(
       width,
       height,
-      (x, y) => isGrass(x, y) || isWater(x, y),
+      (x, y) => isGround(x, y) || isWater(x, y),
       "grass",
       pieces.grass,
     );
@@ -392,8 +402,9 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
     paintPondIce(env, shapes, texturePixels(env, edgeKey), seed);
   if (!patch) flowerHeads = [];
   const tones = paintGrassTones(env, isGrass, patch);
-  paintPathEdges(env, isWater, path, grass, pieces);
+  if (!snow) paintPathEdges(env, isWater, path, grass, pieces);
   paintLitter(env, isGrass, isPath);
+  paintDrifts(env, isGrass, isPath);
   // A patch is only the look: no soil layer and no ambient movement.
   if (patch) return true;
 
@@ -939,6 +950,47 @@ function paintLitter(
   }
 }
 
+/**
+ * Winter snow drifts (note 120 package 32), baked into the ground over the snow base, under
+ * the trees and objects: raised white fields with a wavy blue rim (`snowDrifts`). Off the
+ * objects and the water (only grass, path and earth tiles). Tilled beds are live farm state, drawn over the drifts.
+ */
+function paintDrifts(
+  env: MapArtEnv,
+  isGrass: (x: number, y: number) => boolean,
+  isPath: (x: number, y: number) => boolean,
+): void {
+  if (env.season !== "winter") return;
+  const objects = env.json.layers.find((l) => l.name === "objects");
+  const snowTile = (x: number, y: number) =>
+    isGrass(x, y) || isPath(x, y) || env.tile(x, y) === TILE.earth;
+  const codes = snowDrifts(
+    {
+      width: env.width,
+      height: env.height,
+      snow: snowTile,
+      ground: (x, y) =>
+        snowTile(x, y) && (!objects || env.tile(x, y, objects) === 0),
+    },
+    env.season,
+    env.mapId,
+  );
+  const w = env.width * env.ts;
+  const h = env.height * env.ts;
+  if (env.ts !== 16) return;
+  const img = env.ctx.getImageData(0, 0, w, h);
+  for (let i = 0; i < codes.length; i++) {
+    const hsv = DRIFT_HSV[codes[i]!];
+    if (!hsv) continue;
+    const [r, g, b] = hsvToRgb(...hsv);
+    img.data[i * 4] = r;
+    img.data[i * 4 + 1] = g;
+    img.data[i * 4 + 2] = b;
+    img.data[i * 4 + 3] = 255;
+  }
+  env.ctx.putImageData(img, 0, 0);
+}
+
 function meadowMapOf(
   env: MapArtEnv,
   isGrass: (x: number, y: number) => boolean,
@@ -994,7 +1046,11 @@ function addWoodTree(env: MapArtEnv, t: WoodTree): void {
   });
   const base = trunkBase(tree, key);
   const shadow = env.scene.add
-    .image(base.x, base.y + SHADOW_DROP, footShadowKey(env.scene, "tree"))
+    .image(
+      base.x,
+      base.y + SHADOW_DROP,
+      footShadowKey(env.scene, "tree", tree.displayWidth, env.season),
+    )
     .setDepth(DEPTH.decal);
   tree.setData(WOOD_SHADOW_DATA, shadow);
   env.add(shadow);

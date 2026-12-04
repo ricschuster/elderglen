@@ -871,13 +871,15 @@ export class FarmScene extends Phaser.Scene {
     this.walkers = new WalkState();
     this.villagerStamp = -1;
     this.syncVillagers(world);
-    const built = this.map.bounds;
+    // The whole map and a wide margin, not only the camera bounds: a wide screen
+    // shows the rim of edge trees past the bounds, and it must darken too.
+    const pad = 64;
     this.night = this.add
       .rectangle(
-        built.x * ts,
-        built.y * ts,
-        built.w * ts,
-        built.h * ts,
+        -pad * ts,
+        -pad * ts,
+        (this.map.width + 2 * pad) * ts,
+        (this.map.height + 2 * pad) * ts,
         0x0a1030,
       )
       .setOrigin(0)

@@ -10,14 +10,14 @@ Columns: 8
  56 158  25	grass 3
  97 191  34	grass 4
 149 222  67	grass 5
- 66  72  92	dirt 0
- 99 109 128	dirt 1
-141 153 168	dirt 2
-171 183 194	dirt 3
-202 212 219	dirt 4
-195 207 217	grain 0
-209 219 227	grain 1
-225 233 237	grain 2
+132 145 171	dirt 0
+159 174 194	dirt 1
+191 208 219	dirt 2
+213 230 235	dirt 3
+225 240 242	dirt 4
+197 219 230	grain 0
+220 238 242	grain 1
+235 246 247	grain 2
  36  27  25	leaf 0
  56  43  37	leaf 1
  76  60  49	leaf 2
@@ -105,16 +105,16 @@ Columns: 8
 100 196  35	turf 5
 160 227  73	turf 6
 201 245 113	turf 7
-180 193 207	earth 0
-200 212 222	earth 1
+223 241 245	earth 0
+228 242 245	earth 1
  31  18  12	wet 0
  46  28  18	wet 1
  56  37  24	wet 2
  64  44  28	wet 3
  74  53  34	wet 4
-159 172 189	track 0
-177 190 204	track 1
-197 209 219	track 2
+223 242 245	track 0
+223 239 242	track 1
+230 246 247	track 2
  12  15  31	water 0
  18  26  46	water 1
  28  40  64	water 2
@@ -162,14 +162,14 @@ Columns: 8
 166 179 189	shoal 2
 195 205 212	shoal 3
 223 229 232	shoal 4
- 93  97 122	meadow 0
-118 126 148	meadow 1
-148 159 176	meadow 2
-177 189 201	meadow 3
-204 215 222	meadow 4
-221 230 235	meadow 5
-237 243 245	meadow 6
-250 252 252	meadow 7
+159 178 199	meadow 0
+200 222 232	meadow 1
+233 245 247	meadow 2
+235 245 247	meadow 3
+237 250 250	meadow 4
+245 252 252	meadow 5
+245 251 252	meadow 6
+255 255 255	meadow 7
  43  29  34	thatch 0
  66  43  41	thatch 1
  92  65  51	thatch 2
@@ -201,11 +201,11 @@ Columns: 8
  66 107 100	needle 4
  86 130 117	needle 5
 107 153 132	needle 6
- 87  89 117	lawn 0
-111 118 143	lawn 1
-138 148 168	lawn 2
-169 180 194	lawn 3
-193 205 214	lawn 4
-213 224 230	lawn 5
-233 239 242	lawn 6
-245 248 250	lawn 7
+151 170 194	lawn 0
+193 217 230	lawn 1
+216 235 240	lawn 2
+225 242 245	lawn 3
+233 246 247	lawn 4
+240 249 250	lawn 5
+247 252 252	lawn 6
+252 255 255	lawn 7
