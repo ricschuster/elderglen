@@ -172,6 +172,51 @@ open complaint), then ruling 9's later pictures season by season. One item a pac
 
 The owner's look at winter (and whether the hedge reads too pale) runs beside this list.
 
+## Snow redo (owner, 2026-12-04)
+
+The owner's look at fall and winter: fall good; winter still reads fake, not as snow. Why,
+side by side with the Stardew winter farm: the snow was a mid grey lavender, darker than
+the cottage walls; dark speckles all over read as gravel; it was flat, with no drifts or
+shadows; the paths showed as grey rugs with brown dotted rims. Four mockups (git-ignored,
+`art-source/build/review/snow-mock-1.png` to `-4.png`: muted warm white, near white cyan,
+the roof's white, the roof's mid tone) all read poorly. The owner: use what Stardew does,
+or close to it. The Stardew look below is from the owner's screenshots of 2026-12-04 and the
+season set (`docs/reference/stardew/screenshots/seasons/Winter_*.png`); our own pixels,
+never sampled ones (ADR 0002).
+
+Rulings:
+
+1. **Snow colour close to Stardew:** a pale cyan white base, near flat (no blade texture, no
+   dark specks), a few sparse pale blue dots. This overrides note 117's muted land for the
+   winter snow only. The `home-winter` land ramps (`lawn`, `meadow`, dirt, earth, track,
+   grain) carry it.
+2. **Two levels of snow:** the flat base, and raised drift fields in clean white with a wavy
+   rim: a 1 to 2 px blue line with a lighter inner band. Fields are large and irregular,
+   generated on open ground.
+3. **Soft shadows** under trees, bushes, buildings and big objects: lilac grey ovals with a
+   dithered edge.
+4. **Snow covers all:** paths and untilled earth vanish under the snow; no path edging line
+   in winter. Tilled soil still shows (Stardew, from the screenshots; unchecked tile by tile).
+5. **Footprints** show where the player walks and fade over time (Stardew, as the owner
+   recalls it; unchecked). Replaces build list item 7, trodden snow.
+6. **Winter grass:** dense dark teal tufts with pale frosted lilac tips, so grass breaks up
+   the bright snow (the owner likes that it keeps the snow from reading too bright). The
+   look of `Winter_grass.png`; whether that is Stardew's ordinary grass or Blue Grass is
+   unchecked, and the look is what we take. Replaces W2's straw blades.
+7. **Bare trees redrawn bolder:** fewer, thicker branches reaching up, snow lining the top
+   of every branch, warm pink brown bark lit on one side; not the fine lacy twig haze of
+   packages 4, 5 and 13. Conifers carry heavy snow on every tier, not thin caps. From the
+   owner's 2026-12-04 screenshot of Stardew winter trees.
+8. **Small snow details:** footprint dents and small snow clumps on open snow.
+9. **Night on the outer rim** (bug): the dusk wash covered only the camera bounds, so the
+   edge tree rim past them stayed in daylight on a wide screen. Fixed in `FarmScene.ts`:
+   the wash covers the whole map and a margin.
+
+Build order, one package each (numbers go on from 31): snow colour and flat base with no
+path edging (31, Opus: the look of a whole season); drift fields (32); shadows (33); winter
+grass (34); bare oak and birch redraw (35, Opus); conifer snow (36); footprints (37); small
+details (38).
+
 ## Built
 
 - Package 1, lawn split (2026-12-03): a new land ramp `lawn` (letter `l`, palette
