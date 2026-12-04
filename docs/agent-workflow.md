@@ -17,6 +17,22 @@ session.
   commit on that branch, one commit per logical step, and never push or open a pull
   request.
 
+## Art: the shape pass is a standard step (owner, 2026-12-04)
+
+Every art package that draws a picture from a seed script is followed by a shape pass: a
+separate sub-agent edits the pixels with `px` and judges it crop by crop at 8x
+(`art-source/README.md`, "Who does what"). Claude decides when one is due, without asking:
+
+- **Always:** a new picture or a redrawn shape (trees, buildings, objects, creatures). The
+  shape pass runs before the owner's look. After it the PNG is the source and the seed is
+  frozen (it refuses to overwrite).
+- **Skip:** colour-only changes (palette variants, season recolours), patterns generated over
+  the map (drifts, shadows, ground fields) and one or two pixel fixes.
+- The leaf-level pass in Aseprite (ADR 0018) stays optional and the owner's.
+
+Plan the shape pass as its own package (`35b` after `35`). The generating package's brief
+says a shape pass follows, so it does not polish pixels itself.
+
 ## Model and effort (owner, 2026-12-02)
 
 - **Effort:** every sub-agent runs at medium effort.

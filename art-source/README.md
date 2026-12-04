@@ -252,6 +252,9 @@ Three passes, decided 2026-11-29 after the tree rounds (ADR 0018):
 - **Shape pass (Claude, a separate sub-agent, px):** irregular outlines, bent trunks and
   limbs, joins, merging lumps, judged crop by crop at 8x. It works at shape level only:
   when the tree's agent hand pass tried to shape single leaves, they became speckle.
+  Standard since 2026-12-04: every picture drawn by a seed script gets one before the
+  owner's look, as its own package; after it the PNG is the source and the seed is frozen
+  (`docs/agent-workflow.md`, "Art: the shape pass is a standard step").
 - **Leaf-level hand pass (the owner or an artist, Aseprite):** single leaf shapes,
   highlight rhythm, bark detail, anything that should look drawn rather than placed. Keep
   Indexed mode and transparent index 0; save as PNG (or as `.aseprite` plus `--flatten`,
