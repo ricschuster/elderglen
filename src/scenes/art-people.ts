@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { tone } from "../core/body";
 import { artSources, paintCanvas } from "./art-sheets";
 
 /**
@@ -185,18 +186,6 @@ export const PLAYER_LOOK: PersonLook = {
   style: "short",
   outfit: "shirt",
 };
-
-/** Mix a colour toward white (f > 0) or a dark plum (f < 0). */
-function tone(hex: string, f: number): string {
-  const n = parseInt(hex.slice(1), 16);
-  const to = f > 0 ? [255, 250, 235] : [26, 16, 32];
-  const a = Math.abs(f);
-  const mix = (v: number, i: number) => Math.round(v + (to[i]! - v) * a);
-  const r = mix((n >> 16) & 255, 0);
-  const g = mix((n >> 8) & 255, 1);
-  const b = mix(n & 255, 2);
-  return `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)}`;
-}
 
 interface Tones {
   lit: string;

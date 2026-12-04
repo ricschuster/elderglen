@@ -72,10 +72,21 @@ export function setGlimpseArtOff(off: boolean): void {
   }
 }
 
-/** Every sheet with both a PNG and a good name file; the rest are warned about. */
+/** The version 10 art folders the "glimpse art off" toggle skips (note 119). */
+const GLIMPSE_FOLDERS = ["trees", "buildings", "ground", "objects"];
+
+/**
+ * Every sheet with both a PNG and a good name file; the rest are warned about.
+ * With "glimpse art off" the version 10 folders are skipped, but the seeded
+ * sheets (note 115 step 2, the painters' pictures) still load: they are the
+ * placeholders now.
+ */
 export function artSheets(): Sheet[] {
   const sheets: Sheet[] = [];
+  const off = glimpseArtOff();
   for (const [path, url] of Object.entries(pngs)) {
+    if (off && GLIMPSE_FOLDERS.some((f) => path.startsWith(`/art/${f}/`)))
+      continue;
     const jsonPath = path.replace(/\.png$/i, ".json");
     const file = names[jsonPath];
     if (!isNameFile(file)) {

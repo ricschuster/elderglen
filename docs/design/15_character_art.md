@@ -127,3 +127,44 @@ issue 133 needs: body, one hair style and a few hats.
   shared template.
 - Frame and portrait sizes are Stardew's, recalled from memory and not checked
   against the game.
+
+## Built
+
+2026-12-04 (issue #1056 package 3), structure pass only: the player's layers on the
+16 by 32 body, short hair, shirt, trousers and boots, in the version 10 style of
+`art-source/objects/villager.png`.
+
+- Sources: `art-source/people/<layer>.png`, indexed, 4 frames by the rows down, right
+  and up (64 by 96), seeded by `art-source/people/body-seed.py`; `review.py` there
+  writes the review images. Layers, back to front: `hair-short-back` (empty for short
+  hair), `body`, `boots`, `trousers`, `shirt`, `hair-short-front`, `hat` (one brimmed
+  straw hat for every worn hat).
+- Ramps: body on `skin` (eye white `linen 4`, pupil `hair 0`, fixed), brows and hair on
+  `hair`, shirt on `cloth`, trousers and boots on the new core ramp `wool` (`o`, a
+  neutral warm grey); the hat on `thatch` with a `cloth` band.
+- Walk: the upper body (head, hair, hat, shirt, arms, belt) drops a pixel on frames 1
+  and 3; in the side row the near hand shows through a hole in the shirt.
+- Sheets: `art/people/people-<layer>.png`, keys `people-<layer>-<down|right|up>-<frame>`;
+  recolourable layers carry `ramp` and `tones` in their name files. No game code uses
+  them yet (package 4). A shape pass follows; after it the PNGs are the source and the
+  seed is frozen.
+
+2026-12-04 (issue #1056 package 3b), shape pass: the side head got a fringe that slopes
+down toward the face, a rounder back and a profile with brow, nose and chin; the side
+arm swings 2 pixels a step and has a two row shaped hand; the torso lost one plain row
+so the legs are one row longer (head height and feet row unchanged); the down view neck
+and mouth are lighter; the hat is one row shorter, so a little fringe shows under the
+brim. The PNGs are now the source and `body-seed.py` is frozen.
+
+2026-12-04 (issue #1056 package 4), hookup: `src/scenes/art-body.ts` composites the layer
+cells once, at the first farm scene, into the canvas texture `player-body` (16 frames of
+16 by 32, named `<dir>-<frame>`, left being the right cell mirrored) and the down idle
+frame into `player`. Each recolourable layer maps its six name-file tones to the same
+step of `lookTones` (`src/core/body.ts`, base at step 3 for cloth and hair, step 4 for
+skin) from `PLAYER_LOOK`; eye whites and pupils stay as drawn. The player's worn shirt
+and trousers do not yet colour the body (the old painter did not either). Frame 0 is idle
+and on the horse; walking cycles 0 1 2 3 at 130 ms. The origin is (0.5, 30/32), so the
+feet stay on the old world point. The hat is still its own sprite, now the
+`people-hat-<dir>-<frame>` cell on the same origin and position, tinted as before. Remote
+players pick a frame from their sent facing and from moving between updates. `paintPlayer`
+is gone; villagers still use the 16 by 16 `paintPerson` (moving them is a follow-up).

@@ -1,0 +1,19 @@
+{
+  "cell": [16, 32],
+  "names": [
+    "people-shirt-down-0",
+    "people-shirt-down-1",
+    "people-shirt-down-2",
+    "people-shirt-down-3",
+    "people-shirt-right-0",
+    "people-shirt-right-1",
+    "people-shirt-right-2",
+    "people-shirt-right-3",
+    "people-shirt-up-0",
+    "people-shirt-up-1",
+    "people-shirt-up-2",
+    "people-shirt-up-3"
+  ],
+  "ramp": "c",
+  "tones": ["#470a27", "#6b0f2b", "#941b2f", "#bd2d32", "#e0604c", "#f7a17c"]
+}

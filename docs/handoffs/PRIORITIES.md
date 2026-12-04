@@ -15,10 +15,13 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
 people are 16 by 16 with one frame, and items, crops, UI and every other map are the old
 painted placeholders (note 115 counts). The sheet pipeline (note 115) is not built.
 
-1. **Sheet pipeline**, note 115 order steps 1 and 2: loader with fallback, export script,
-   16 by 16 families read from PNG sheets. No change on screen; makes every later step cheap.
-2. **The player on the note 15 body**: 16 by 32, four facings, four frame walk. On screen all
-   the time; the villagers reuse the body. First sheet drawn through the pipeline.
+1. **Sheet pipeline: built 2026-12-04** (#1055, handoff 2026-12-04d): 963 keys seeded into
+   20 sheets under `art/`, their painters deleted. Next pipeline step is the land (note 115
+   step 3) when the map art comes up.
+2. **The player on the note 15 body: built 2026-12-04** (#1056): layered 16 by 32 sheets in
+   `art/people/`, four facings, walk, hat on the body. Left: the owner's look
+   (`art-source/build/review/player-body.png`, `player-ingame.png`, `player-walk.gif`), then
+   the villagers on the same body (follow-up), clothes colours from the wardrobe.
 2b. **New game screen** (owner, 2026-12-04, like Stardew's character creator): name, farm
     name, a favourite thing, the player's look (skin, hair, shirt, trousers, accessory, colour
     sliders, a random button), pet choice and the farm type (today's `farm-choice` screen)
@@ -29,7 +32,7 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
 5. **The village map in the new art** (second most visited place).
 6. **Other item icons, most seen first** (tools, forage, fish); the rest trickle.
 
-Items 1 and 2 together open the next session (#1055, #1056). The season polish is parked in
+Next build: item 2b's design note, or item 3 (crops). The season polish is parked in
 `PRIORITIES_LATER.md`; the owner's look at the bare trees and shadows can be one quick look.
 Every generated picture still gets a shape pass (`docs/agent-workflow.md`). First glimpse and
 seasons history (notes 119, 120) moved to `PRIORITIES_ARCHIVE.md` 2026-12-04.

@@ -1,0 +1,21 @@
+{
+  "cell": [16, 16],
+  "names": [
+    "creature-burrmouse",
+    "creature-cave-bat",
+    "creature-cinder-pup",
+    "creature-dustmoth",
+    "creature-frostnibbler",
+    "creature-generic",
+    "creature-gloop",
+    "creature-gloop-blue",
+    "creature-gloop-red",
+    "creature-icicle-hopper",
+    "creature-lanternmoth",
+    "creature-mossbeetle",
+    "creature-nabbler",
+    "creature-old-digger",
+    "creature-pebbleback",
+    "creature-rock-crab"
+  ]
+}

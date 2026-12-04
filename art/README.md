@@ -67,3 +67,59 @@ lip falls on pre-coloured a step down (`ground-earth-lip-spring`,
 `ground-path-lip-spring`); the game draws them through the shade mask
 (`src/scenes/art-terrain.ts`, note 119 step 6). The grass tone zones, wildflower decor and the pond's
 free outline are per world pixel (px `dualgrid`), not pieces, so not in sheets.
+
+## People (issue #1056 package 3)
+
+`art/people/people-<layer>.png`, one sheet per layer of the note 15 body, written by
+the same export once on the base palette (people use the core ramps, which no
+variant changes), not per season. Cells 16 by 32, 4 walk frames (columns 0 to 3)
+by the rows down, right and up; left is the right row mirrored at load. Keys
+`people-<layer>-<down|right|up>-<frame>` (12 a sheet), for the layers
+`hair-short-back` (empty for short hair), `body`, `boots`, `trousers`, `shirt`,
+`hair-short-front` and `hat`, stacked in that order. Each recolourable layer is
+drawn on one ramp, and its name file adds `"ramp"` (the letter) and `"tones"`
+(the ramp's colours for steps 0 to 5), so the game can map each step to a look
+colour's tone: body `s` (eye pixels fixed), hair `h`, shirt `c`, trousers and
+boots `o` (wool). The hat keeps its own colours. No game code uses them yet
+(package 4); the source is `art-source/people/<layer>.png`.
+
+The game composites these layers into the `player-body` texture (`src/scenes/art-body.ts`), recolouring each ramp to the player look, so a change to a people PNG shows after a reload.
+
+## Seeded sheets (note 115 step 2)
+
+A one-time export script (since deleted, see git history) ran the game headless with
+these folders' sheets blocked, read every 16 by 16 picture the code painters
+made and wrote the sheets below with their name files (963 keys, checked pixel
+for pixel against the painters before they were deleted). The sheets are now the
+source: edit the PNGs. A key whose size differs from its sheet's cell has its
+own sheet; nothing is padded. The painters for these keys are gone, so a new
+item or placed thing needs a cell and a name in these sheets. The Debug
+"Glimpse art off" toggle skips only the version 10 folders above, so these
+still load.
+
+| Sheet | Cell | Keys | Key families |
+| --- | --- | --- | --- |
+| `items/items-seeds` | 16 by 16 | 39 | seed packets, saplings, pine cone |
+| `items/items-tools` | 16 by 16 | 51 | tool tiers, tappers, rods, baits, lures, slings |
+| `items/items-fish` | 16 by 16 | 194 | fish, roe, shells, jellies |
+| `items/items-forage` | 16 by 16 | 7 | `icon-good-*` forage goods |
+| `items/items-minerals` | 16 by 16 | 69 | ores, bars, gems, geodes |
+| `items/items-artifacts` | 16 by 16 | 42 | `icon-<artifact>` |
+| `items/items-dishes` | 16 by 16 | 30 | cooked dishes, elixirs |
+| `items/items-artisan` | 16 by 16 | 43 | `icon-artisan-*` goods |
+| `items/items-wear` | 16 by 16 | 112 | rings, forged combos, boots |
+| `items/items-materials` | 16 by 16 | 24 | wood, fibre, fertilizers, hay, wax |
+| `items/items-misc` | 16 by 16 | 23 | the rest |
+| `crops/crops-stages` | 16 by 16 | 108 | `crop-<id>-<stage>` |
+| `placed/placed-machines` | 16 by 16 | 25 | `machine-*`, `tapper-*`, `sprinkler-*`, `shellfish-*`, `garden-pot-*` |
+| `placed/placed-furniture` | 16 by 16 | 68 | `furniture-*` |
+| `placed/placed-decor` | 16 by 16 | 37 | `farmdecor-*`, `decor-*`, `light-*`, `chest-*`, `fert-*`, `artifact-spot`, `mine-ladder` |
+| `placed/placed-ponds` | 80 by 80 | 2 | `fish-pond`, `fish-pond-pit` |
+| `nature/nature-forage` | 16 by 16 | 39 | `forage-*` |
+| `nature/nature-rocks` | 16 by 16 | 11 | rock and stone looks |
+| `nature/nature-plants` | 16 by 16 | 23 | `fruit-tree-*`, `weed`, `grass`, `twig`, `stump-*`, `log-*` that no version 10 sheet gives |
+| `creatures/creatures` | 16 by 16 | 16 | `creature-*` |
+
+Left on the painters: people, animals, the UI frame, soil, the placeholder tile
+strip, text labels, ground shadow strips, small ambient bits and the map
+canvases.

@@ -108,7 +108,8 @@ import { reasonText } from "../core/tools";
 
 import { mapFiles, maps } from "../content/maps";
 import { START, baseMapId, safeSpawn } from "../core/maps";
-import { HAT_KEY } from "./art-people";
+import { hatCell, PLAYER_BODY_KEY, PLAYER_ORIGIN_Y } from "./art-body";
+import { bodyFrame } from "../core/body";
 import { artAnchor } from "./art-sheets";
 import { DEPTH, sortDepth } from "./depth";
 import {
@@ -293,7 +294,7 @@ import {
   ZOOM_MAX,
   ZOOM_MIN,
 } from "../core/view";
-import { makePlaceholderTextures, PLAYER_KEY } from "./placeholder-textures";
+import { makePlaceholderTextures } from "./placeholder-textures";
 import { guestMayOpen } from "../core/menupages";
 import type { ScreenRef } from "../core/screens";
 import type { ShopStock } from "../core/shopoffers";
@@ -537,6 +538,9 @@ export class FarmScene extends Phaser.Scene {
   animalImages: Phaser.GameObjects.Image[] = [];
   pos: Vec = { x: 0, y: 0 };
   facing: Facing = "down";
+  /** Time spent walking, for the walk frame (note 15), and the frame shown. */
+  private walkMs = 0;
+  private bodyName = "down-0";
   heldMs = 0;
   /** Who aimed last: the cursor or the keys (note 46). Desktop only. */
   mouseAim = false;
@@ -796,9 +800,12 @@ export class FarmScene extends Phaser.Scene {
       .setVisible(false);
     world.push(this.steed);
     this.player = this.add
-      .image(this.pos.x, this.pos.y, PLAYER_KEY)
-      .setOrigin(0.5, 0.875);
-    this.hat = this.add.image(0, 0, HAT_KEY).setVisible(false);
+      .image(this.pos.x, this.pos.y, PLAYER_BODY_KEY, "down-0")
+      .setOrigin(0.5, PLAYER_ORIGIN_Y);
+    this.hat = this.add
+      .image(0, 0, "people-hat-down-0")
+      .setOrigin(0.5, PLAYER_ORIGIN_Y)
+      .setVisible(false);
     this.target = this.add
       .rectangle(0, 0, ts, ts)
       .setOrigin(0)
@@ -1176,6 +1183,7 @@ export class FarmScene extends Phaser.Scene {
         tile: tileOf(this.pos, PLAYER, this.map.tileSize),
         facing: this.facing,
         walking: this.tapPath.length > 0,
+        frame: this.bodyName,
         selected: this.selected,
         target: this.aimTile(),
         exit: this.exitAtAim(),
@@ -1292,6 +1300,12 @@ export class FarmScene extends Phaser.Scene {
       .setVisible(riding)
       .setPosition(this.pos.x, this.pos.y)
       .setDepth(depth);
+    const moved =
+      Math.hypot(this.pos.x - before.x, this.pos.y - before.y) > 0.01;
+    this.walkMs = moved ? this.walkMs + dt * 1000 : 0;
+    const frame = bodyFrame(this.facing, moved, this.walkMs, riding);
+    this.bodyName = frame.name;
+    if (this.player.frame.name !== frame.name) this.player.setFrame(frame.name);
     this.player
       .setPosition(this.pos.x, this.pos.y - (riding ? RIDER_LIFT : 0))
       .setDepth(depth);
@@ -2203,14 +2217,18 @@ export class FarmScene extends Phaser.Scene {
     const def = worn ? hatById(worn) : undefined;
     this.hat.setVisible(def !== undefined);
     if (!def) return;
-    const lift = this.state.animals.mounted ? RIDER_LIFT : 0;
-    const head = this.pos.y - lift - this.player.displayHeight * 0.875;
+    const f = bodyFrame(this.facing, false, 0, false);
+    const cell = hatCell(f.dir, Number(this.bodyName.split("-")[1] ?? 0));
+    if (this.hat.frame.texture.key !== cell.key) this.hat.setTexture(cell.key);
+    this.hat.setFlipX(cell.flip);
     if (this.hatTint.id !== def.id)
       this.hatTint = {
         id: def.id,
         color: Phaser.Display.Color.HexStringToColor(def.color).color,
       };
-    this.hat.setTint(this.hatTint.color).setPosition(this.pos.x, head + 1);
+    this.hat
+      .setTint(this.hatTint.color)
+      .setPosition(this.player.x, this.player.y);
   }
 
   /** The short scene that opens the Special Orders board (note 65). Shown once. */

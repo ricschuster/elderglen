@@ -31,6 +31,7 @@ first user `objects/villager.png` and `villager-side.png`):
 | `cloth` | `c` | 132 to 137 | dyed cloth (the villager's rose red dress) |
 | `linen` | `n` | 138 to 142 | undyed cloth: apron, collar, eye whites; the white wildflowers |
 | `bloom` | `y` | 182 to 184 | buttercup yellow of the wildflowers (grass round, v10): `y0` the warm shade, `y1` the body, `y2` the lit petal |
+| `wool` | `o` | 206 to 211 | trousers and boots of people (a neutral warm grey the game recolours step for step to a look colour); first user `people/` |
 
 Upper case letters ran out at `meadow` (`I`). Land ramps appended after it take lower case
 letters too, so a lower case letter alone no longer marks a core ramp: the core ramps are
@@ -241,6 +242,13 @@ palette checked). The export script uses the PNG when both exist and warns when 
 `.aseprite` is newer; an `.aseprite` with no PNG beside it is exported directly. Claude
 edits only the PNG; if Claude changes a PNG that has a working file, the owner redoes that
 change in the layers or drops the working file.
+
+People (issue #1056 package 3): `people/` holds the layers of the note 15 body
+(`body`, `boots`, `trousers`, `shirt`, `hair-short-front`, `hair-short-back`, `hat`), each
+64 by 96, 4 walk frames by the rows down, right and up, each recolourable layer on one
+core ramp. Seeded once by `people/body-seed.py` (refuses to write over the PNGs without
+`--force`); `people/review.py` writes `build/review/player-body.png` and
+`player-walk.gif`. A shape pass edits the PNGs directly.
 
 ## Who does what
 

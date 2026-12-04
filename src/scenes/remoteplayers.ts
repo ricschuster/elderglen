@@ -5,7 +5,8 @@ import Phaser from "phaser";
 import { RemoteInterpolator } from "../net/interp";
 import type { NetSession } from "../net/session";
 import { sortDepth } from "./depth";
-import { PLAYER_KEY } from "./placeholder-textures";
+import { PLAYER_BODY_KEY, PLAYER_ORIGIN_Y } from "./art-body";
+import { bodyFrame, dirFromIndex } from "../core/body";
 
 /** A tint per player slot, so the placeholder figures can be told apart. */
 const TINTS = [0xffffff, 0x9ec9ff, 0xffb3b3, 0xb8f0a8, 0xffe08a, 0xd9b3ff];
@@ -16,6 +17,10 @@ export const tintForSlot = (n: number): number => TINTS[n % TINTS.length]!;
 interface Figure {
   body: Phaser.GameObjects.Image;
   label: Phaser.GameObjects.Text;
+  lastX?: number;
+  lastY?: number;
+  walkMs: number;
+  lastAt: number;
 }
 
 export class RemotePlayerLayer {
@@ -43,21 +48,30 @@ export class RemotePlayerLayer {
       if (!f) {
         const n = Number(r.id.slice(1)) || 0;
         const body = this.scene.add
-          .image(r.x, r.y, PLAYER_KEY)
-          .setOrigin(0.5, 0.875)
+          .image(r.x, r.y, PLAYER_BODY_KEY, "down-0")
+          .setOrigin(0.5, PLAYER_ORIGIN_Y)
           .setTint(tintForSlot(n));
         const label = this.scene.add
           .text(r.x, r.y, r.name, { fontSize: "8px", color: "#ffffff" })
           .setOrigin(0.5, 1);
         this.ignoreInUi(body);
         this.ignoreInUi(label);
-        f = { body, label };
+        f = { body, label, walkMs: 0, lastAt: now };
         this.figures.set(r.id, f);
       }
       const depth = sortDepth(r.y);
+      // The wire carries a facing but no walking flag: moving is a changed position.
+      const moved =
+        f.lastX !== undefined && (f.lastX !== r.x || f.lastY !== r.y);
+      f.lastX = r.x;
+      f.lastY = r.y;
+      f.walkMs = moved ? f.walkMs + (now - f.lastAt) : 0;
+      f.lastAt = now;
+      const frame = bodyFrame(dirFromIndex(r.dir), moved, f.walkMs, false);
+      if (f.body.frame.name !== frame.name) f.body.setFrame(frame.name);
       f.body.setPosition(r.x, r.y).setDepth(depth);
       if (f.label.text !== r.name) f.label.setText(r.name);
-      f.label.setPosition(r.x, r.y - 22).setDepth(depth + 0.1);
+      f.label.setPosition(r.x, r.y - 34).setDepth(depth + 0.1);
     }
     for (const [id, f] of this.figures)
       if (!seen.has(id)) {
