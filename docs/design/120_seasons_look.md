@@ -203,7 +203,9 @@ Rulings:
    the bright snow (the owner likes that it keeps the snow from reading too bright). This
    is Stardew's ordinary grass in winter (`Winter_grass.png` and `Winter_yard.png` show it;
    Blue Grass is the deep saturated blue in the owner's 2026-12-04 farm shot, not this).
-   Replaces W2's straw blades.
+   Replaces W2's straw blades. Placement does not change (owner, 2026-12-04): where grass
+   grows in fall, the same grass stays in winter, only its look changes. How much grass
+   shows is up to the player; Stardew's dense carpets come from a farm grown for fodder.
 7. **Bare trees redrawn bolder:** fewer, thicker branches reaching up, snow lining the top
    of every branch, warm pink brown bark lit on one side; not the fine lacy twig haze of
    packages 4, 5 and 13. Conifers carry heavy snow on every tier, not thin caps. From the
