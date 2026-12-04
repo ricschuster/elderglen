@@ -20,6 +20,10 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+if len(sys.argv) < 2 or os.path.abspath(sys.argv[1]) == HERE:
+    sys.exit("frozen: objects/birch-winter.png has hand edits; give another output folder")
+OUT = sys.argv[1]
+os.makedirs(OUT, exist_ok=True)
 from bare_tree import Bare, px  # noqa: E402
 
 full = px.read_indexed(os.path.join(HERE, "birch.png"))
@@ -54,6 +58,6 @@ for x, y, a, n, forks in BRANCHES:
                 shrink=0.85)
 tree.tidy()
 snow, owner = tree.snow(2, 52)
-bends = tree.write("birch-winter", owner)
+bends = tree.write("birch-winter", owner, OUT)
 print(f"birch-winter: {int((tree.level >= 0).sum())} branch pixels, {int(snow.sum())} snow, "
       f"{bends} bending")

@@ -211,14 +211,14 @@ class Bare:
         owner = np.where(cap, own_cap, owner)
         return white | cap, owner
 
-    def write(self, name, snow_owner):
-        """Write name.png, name-wood.png and name-mass.png beside this module. Bending:
-        the last level branches and the snow on them."""
+    def write(self, name, snow_owner, out=HERE):
+        """Write name.png, name-wood.png and name-mass.png to out (beside this module by
+        default). Bending: the last level branches and the snow on them."""
         pic = self.pic
         bends = (pic > 0) & ((self.level >= self.last) | (snow_owner >= self.last))
-        px.write_indexed(pic, os.path.join(HERE, f"{name}.png"))
+        px.write_indexed(pic, os.path.join(out, f"{name}.png"))
         px.write_indexed(np.where(bends, 0, pic).astype(np.uint8),
-                         os.path.join(HERE, f"{name}-wood.png"))
+                         os.path.join(out, f"{name}-wood.png"))
         px.write_indexed(np.where(bends, L + 4, 0).astype(np.uint8),
-                         os.path.join(HERE, f"{name}-mass.png"))
+                         os.path.join(out, f"{name}-mass.png"))
         return int(bends.sum())

@@ -12,6 +12,12 @@ on (oak leaves do, note 120), on the leaf ramp, which `home-winter` makes dead b
 Gust layers: the mass map is the outer one pixel branches, their snow and the leaves; the
 wood layer is the rest. Deterministic: a fixed seed. Rerun after changing the numbers below,
 then `npm run art:export`.
+
+FROZEN (2026-12-04, note 120 package 35b): objects/oak-winter.png and its -wood and -mass
+layers are now the source. The shape pass redrew the branches by hand (thicker, fewer,
+snow on steep branches), so this script no longer makes them. DO NOT rerun it over them;
+it would erase the pass. To try a change, write to another folder:
+    python3 objects/oak-winter-seed.py /tmp/oak-test
 """
 import os
 import sys
@@ -20,6 +26,10 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+if len(sys.argv) < 2 or os.path.abspath(sys.argv[1]) == HERE:
+    sys.exit("frozen: objects/oak-winter.png has hand edits; give another output folder")
+OUT = sys.argv[1]
+os.makedirs(OUT, exist_ok=True)
 from bare_tree import L, Bare, bark_to_paint, px  # noqa: E402
 
 full = px.read_indexed(os.path.join(HERE, "oak.png"))
@@ -56,6 +66,6 @@ for i in rng.choice(len(ends), 3, replace=False):
     leaves[y + 1, x] = True
 tree.level[leaves] = tree.last
 
-bends = tree.write("oak-winter", owner)
+bends = tree.write("oak-winter", owner, OUT)
 print(f"oak-winter: {int((tree.level >= 0).sum())} branch pixels, {int(snow.sum())} snow, "
       f"{bends} bending")
