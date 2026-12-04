@@ -200,9 +200,10 @@ Rulings:
 5. **Footprints** show where the player walks and fade over time (Stardew, as the owner
    recalls it; unchecked). Replaces build list item 7, trodden snow.
 6. **Winter grass:** dense dark teal tufts with pale frosted lilac tips, so grass breaks up
-   the bright snow (the owner likes that it keeps the snow from reading too bright). The
-   look of `Winter_grass.png`; whether that is Stardew's ordinary grass or Blue Grass is
-   unchecked, and the look is what we take. Replaces W2's straw blades.
+   the bright snow (the owner likes that it keeps the snow from reading too bright). This
+   is Stardew's ordinary grass in winter (`Winter_grass.png` and `Winter_yard.png` show it;
+   Blue Grass is the deep saturated blue in the owner's 2026-12-04 farm shot, not this).
+   Replaces W2's straw blades.
 7. **Bare trees redrawn bolder:** fewer, thicker branches reaching up, snow lining the top
    of every branch, warm pink brown bark lit on one side; not the fine lacy twig haze of
    packages 4, 5 and 13. Conifers carry heavy snow on every tier, not thin caps. From the
