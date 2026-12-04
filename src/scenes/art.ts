@@ -36,9 +36,10 @@ import { fruitTreeById, treeOfSapling } from "../core/fruittrees";
 import { splitQuality } from "../core/quality";
 
 /**
- * All of the game's art, drawn in code at start up. Every picture here is
- * original work, so there are no art files and no third party licences (see
- * ASSET_LICENCES.md). Sprites are 16 by 16 pixels.
+ * The pictures still drawn in code at start up (people, animals, soil, the UI
+ * frame, the tile strip) and the icon key lookups. Items, crops, placed things,
+ * nature and creatures come from the sheets under `art/` (note 115); see
+ * ASSET_LICENCES.md. Sprites are 16 by 16 pixels.
  */
 export const SIZE = 16;
 

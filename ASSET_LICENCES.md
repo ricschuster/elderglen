@@ -1,8 +1,8 @@
 # Asset licences
 
-Almost every picture in the game is drawn in code at start up, in
-`src/scenes/art.ts` and its companions `art-people.ts`, `art-animals.ts`,
-`art-creatures.ts` and `art-crops.ts`. It is original work for this project and covered by the
+The game's pictures are PNG sheets under `art/` (note 115) and, for what no
+sheet covers yet, code painters in `src/scenes/art.ts` and its companions
+`art-people.ts` and `art-animals.ts`. It is all original work for this project and covered by the
 content licence in `LICENSE-CONTENT.md` (CC BY-NC 4.0). The one exception is the hand-drawn witch test
 (see the table).
 
