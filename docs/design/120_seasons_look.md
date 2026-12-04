@@ -356,3 +356,22 @@ Not in this pass: trodden snow on the paths and the rest of ruling 9's later lis
     tree markers (grown, stage 5), not the live farm state: a tree felled since keeps its
     leaves on the ground, and one grown since drops none until the ground is next painted.
   - Review: `art-source/build/review/leaf-litter.png` and `leaf-litter-game.png` (git-ignored).
+- Package 13, young trees in winter (2026-12-03): W1 of the winter pass.
+  - Pictures: winter siblings for the sapling and bush stages,
+    `art-source/objects/young-<tree>-<look>-winter.png` for the oak, birch, pine and yew, same
+    size and bottom centre anchor as the spring pictures. Seed and sprout stages unchanged.
+  - Method: seeded by `objects/young-trees-winter-seed.py`. Oak and birch as packages 4 and
+    5: the drawn trunk below the canopy stays; a leader and limbs grow from its top into the
+    leafy canopy's outline by space colonisation, then fine 1 px twigs fill it (50 degrees at
+    most off their branch), bark ramp B3 to B2, tips B1, a faint haze of single pixels. The
+    leader is lit on the left (two pixels on the bush); the birch's leader and limbs stay
+    white (limewash) and its twigs droop; the oak keeps two or three dead leaves. Pine and
+    yew as package 7 but thinner: lawn 7 in the sky above each pad top, a lilac shade on the
+    outline row (lawn 5 then lawn 3 on a thick middle), a dark needle line under it; the yew
+    takes snow on its dome only.
+  - Judgement calls: generated; one fix after review: the first conifer caps (lawn 7 on the
+    outline only) vanished on the snow, so the cap now carries a shaded row. Young trees have
+    no gust layers, so no `-wood` or `-mass` siblings. Only `art/trees/young-winter.png`
+    changed in `art/`.
+  - Review: `art-source/build/review/young-winter.png` and `young-winter-game.png`
+    (git-ignored).
