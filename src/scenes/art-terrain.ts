@@ -1,3 +1,4 @@
+import meadowSpring from "../../art/ground/ground-meadow-spring.json";
 import {
   glimpseKey,
   glimpseKeys,
@@ -44,6 +45,7 @@ import {
   meadowDensity,
   meadowPatches,
   meadowTufts,
+  tuftLift,
   meadowZones,
   softenSunlit,
   ZONE_MEADOW,
@@ -718,11 +720,17 @@ function paintGrassTones(
   const tufts = full
     ? glimpseKeys(MEADOW_TUFT_KEYS, env.season).map(source)
     : [];
+  const springSizes = meadowSpring.sizes as Record<string, number[]>;
   const stamps = [
-    ...meadowTufts(meadow, env.mapId, tufts, density).map((p) => ({
-      p,
-      st: tufts[p.stamp]!,
-    })),
+    ...meadowTufts(meadow, env.mapId, tufts, density).map((p) => {
+      const st = tufts[p.stamp]!;
+      // A summer tuft is taller than the spring one: keep its base where spring's is.
+      const lift = tuftLift(
+        springSizes[MEADOW_TUFT_KEYS[p.stamp]!]![1]!,
+        st.height,
+      );
+      return { p: { ...p, y: p.y - lift }, st };
+    }),
     // No wildflowers on the winter snow (note 120 package 3); the tufts stay.
     ...(env.season === "winter"
       ? []

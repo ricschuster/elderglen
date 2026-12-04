@@ -414,6 +414,11 @@ export function meadowZones(
   return out;
 }
 
+/** Rows a season's taller tuft stamp rises above the spring stamp it grew from (note 120
+ * package 11): draw it this far higher so its base stays where the spring tuft's is. */
+export const tuftLift = (springHeight: number, height: number): number =>
+  Math.max(0, height - springHeight);
+
 /**
  * The meadow's taller grass tufts (step 12.1): one per `tuftSpacing` square kept with
  * `tuftChance` times the density under it (at most 1), so more towards a patch's middle;

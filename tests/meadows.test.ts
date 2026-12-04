@@ -19,6 +19,7 @@ import {
   meadowZones,
   softenSunlit,
   ZONE_MEADOW,
+  tuftLift,
   type MeadowMap,
 } from "../src/core/meadows";
 import farmJson from "../src/content/maps/farm.json";
@@ -320,4 +321,9 @@ describe("meadows, second pass (note 119 step 12.1)", () => {
     });
     expect(mid / midTiles).toBeGreaterThan((rim / rimTiles) * 1.5);
   });
+});
+
+it("a taller summer tuft lifts by the rows it grew, never down", () => {
+  expect(tuftLift(6, 10)).toBe(4);
+  expect(tuftLift(6, 6)).toBe(0);
 });
