@@ -310,10 +310,14 @@ VARIANTS["home-fall"] = dict(
     shoal=([214, 206, 198, 190, 184], [28, 22, 18, 14, 10], [28, 38, 48, 58, 68]),
 )
 # HOME-WINTER (note 120 ruling 7, package 2, 2026-12-03): snow lies all winter, one look.
-# Snow over the lawn, the meadows, the field earth, the path and its pebbles: a cool blue
-# white, its shade steps lilac blue (P4: hue up to 236, saturation 30 at the darkest),
-# the lit steps near white, the dark steps lifted (value 46 up) so the grass
-# pieces' blade texture stays a soft sparkle, not dark specks; the meadows a touch lighter (drifts) so the two still part.
+# Snow redo (note 120 rulings 1 and 4, package 31, 2026-12-04): a pale cyan white base
+# (lawn 3, hue 188, value 96), the brightest ground on screen, lighter than the cob walls;
+# lawn 2 (the grass tones' shade zone) a breath bluer, so the zones stay near flat; lawn 1
+# the pale sky blue of the sparse dots (the flat winter grass sibling,
+# terrain/grass-spring-winter.png); lawn 0 a soft blue shadow; the steps above toward white
+# for snow caps. The meadows the same snow, their floor tone (meadow 2, the zone ramp's
+# base one step down) a hair lighter than the lawn (drifts are package 32); the field earth, path and pebbles (earth, track, grain) the base snow, so
+# anything of them that still shows vanishes; dirt (the pond bank) soft blue shade steps.
 # Needles dark teal; water dark navy, its light steps pale as ice, the shoal pale ice at the
 # edges. Stone, bark, wood, thatch and cob unchanged (snow caps are pictures, ruling 9).
 # Broadleaf leaf and emerald, until the bare trees exist (package 5): dry dead brown,
@@ -321,14 +325,14 @@ VARIANTS["home-fall"] = dict(
 # as winter against the snow without turning to white blobs.
 VARIANTS["home-winter"] = dict(
     VARIANTS["home"],
-    lawn=([236, 228, 220, 212, 206, 202, 200, 198], [26, 22, 18, 13, 10, 7, 4, 2],
-          [46, 56, 66, 76, 84, 90, 95, 98]),
-    meadow=([232, 224, 216, 210, 204, 200, 198, 196], [24, 20, 16, 12, 8, 6, 3, 1],
-            [48, 58, 69, 79, 87, 92, 96, 99]),
-    dirt=([226, 220, 214, 208, 204], [28, 22, 16, 12, 8], [36, 50, 66, 76, 86]),
-    earth=([210, 207], [13, 10], [81, 87]),
-    track=([214, 211, 208], [16, 13, 10], [74, 80, 86]),
-    grain=([208, 205, 203], [10, 8, 5], [85, 89, 93]),
+    lawn=([214, 200, 192, 188, 186, 184, 182, 180], [22, 16, 10, 8, 6, 4, 2, 1],
+          [76, 90, 94, 96, 97, 98, 99, 100]),
+    meadow=([212, 198, 188, 191, 180, 183, 190, 180], [20, 14, 6, 5, 5, 3, 3, 0],
+            [78, 91, 97, 97, 98, 99, 99, 100]),
+    dirt=([220, 214, 204, 194, 188], [23, 18, 13, 9, 7], [67, 76, 86, 92, 95]),
+    earth=([189, 190], [9, 7], [96, 96]),
+    track=([187, 189, 186], [9, 8, 7], [96, 95, 97]),
+    grain=([199, 191, 185], [14, 9, 5], [90, 95, 97]),
     leaf=([10, 18, 24, 28, 32, 36, 40], [30, 34, 36, 36, 34, 30, 24],
           [14, 22, 30, 39, 48, 58, 68]),
     emerald=([36, 40], [24, 18], [62, 72]),

@@ -4,6 +4,7 @@ import {
   glimpseKeys,
   glimpseSheets,
   hasGlimpseArt,
+  snowCoversGround,
 } from "../core/artseason";
 import { floorShade } from "../core/floorshade";
 import { placeGround, type PlacedPiece } from "../core/dualgrid";
@@ -240,7 +241,15 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
   };
   const earth = placeGround(width, height, () => true, "earth", pieces.earth);
   const path = placeGround(width, height, isPath, "path", pieces.path);
-  const grass = placeGround(width, height, isGrass, "grass", pieces.grass);
+  // Winter (note 120 ruling 4): snow covers all, so the snow (grass) pieces are laid over
+  // the path and the field earth too, and neither they nor their lips or edging show.
+  const snow = snowCoversGround(env.season);
+  const isGround = (x: number, y: number) => {
+    if (!snow) return isGrass(x, y);
+    const id = env.tile(x, y);
+    return isGrass(x, y) || id === TILE.path || id === TILE.earth;
+  };
+  const grass = placeGround(width, height, isGround, "grass", pieces.grass);
   const waterPieces = Object.fromEntries(
     Object.entries(glimpseSheets(WATER_SHEETS, env.season)).map(
       ([k, prefix]) => [k, sheetPieces(env, prefix)],
@@ -364,7 +373,7 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
     const lawn = placeGround(
       width,
       height,
-      (x, y) => isGrass(x, y) || isWater(x, y),
+      (x, y) => isGround(x, y) || isWater(x, y),
       "grass",
       pieces.grass,
     );
@@ -392,7 +401,7 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
     paintPondIce(env, shapes, texturePixels(env, edgeKey), seed);
   if (!patch) flowerHeads = [];
   const tones = paintGrassTones(env, isGrass, patch);
-  paintPathEdges(env, isWater, path, grass, pieces);
+  if (!snow) paintPathEdges(env, isWater, path, grass, pieces);
   paintLitter(env, isGrass, isPath);
   // A patch is only the look: no soil layer and no ambient movement.
   if (patch) return true;

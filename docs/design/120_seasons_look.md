@@ -573,3 +573,17 @@ details (38).
     edges, never on the outline; same periodic 32 column strip seam rule as package 10.
     `export_glimpse.py` `source()` already picks `-fall` siblings. Only `art/objects/boundary-fall.png` changed.
   - Review: `art-source/build/review/haws-rosehips.png` (git-ignored).
+- Package 31, snow colour and flat base, snow covers all (2026-12-04): rulings 1 and 4 of the snow redo.
+  - Colour (`make_palette.py`, `home-winter`, HSV): lawn 3, the base, 188/8/96 (a pale cyan white,
+    rgb 225 242 245, lighter than the limewash walls); lawn 2 192/10/94 (the tone zones' shade, a
+    breath bluer, so the zones stay near flat); lawn 1 200/16/90 (the pale sky blue dots); lawn 0
+    214/22/76 (soft shadow); lawn 4 to 7 toward white. Meadow the same snow, its floor tone
+    (meadow 2) a hair lighter; earth, track and grain the base snow; dirt (pond bank) soft blue steps.
+  - Flat base: a winter sibling `terrain/grass-spring-winter.png` (seeded by
+    `terrain/grass-winter-seed.py`): every turf pixel the base step, about one pixel in 150 a
+    lawn 1 dot (single or a pair), off the piece borders. Chosen over flattening the ramp alone,
+    so the ramp keeps real steps for the snow caps on trees, roofs and rocks.
+  - Snow covers all: `snowCoversGround` (`src/core/artseason.ts`); in winter `art-terrain.ts`
+    lays the snow pieces over path and field earth too and skips the path edging, so no path,
+    rim or lip shows. Tilled soil unchanged. Spring to fall sheets and code paths unchanged.
+  - Review: `art-source/build/review/snow-base.png` (git-ignored; before left, after right).

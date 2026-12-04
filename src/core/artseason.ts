@@ -54,3 +54,13 @@ export function glimpseSheets<T extends Record<string, string>>(
     out[k] = glimpseKey(sheets[k]!, season);
   return out;
 }
+
+/**
+ * Whether snow covers all the ground in `season` (note 120 ruling 4, package 31): in
+ * winter the path and the untilled field earth lie under the same snow as the lawn, so
+ * the ground is laid as grass pieces over them and no path edging or rim is drawn.
+ * Tilled soil, drawn live on top, still shows.
+ */
+export function snowCoversGround(season: Season): boolean {
+  return season === "winter";
+}
