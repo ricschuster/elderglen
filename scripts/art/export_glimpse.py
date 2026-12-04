@@ -193,6 +193,10 @@ CLUTTER = [
     ("weed-spring-b", "objects/weed-b.png"),
     ("weed-spring-c", "objects/weed-c.png"),
     ("weed-spring-d", "objects/weed-d.png"),
+    # Note 120 W2: tall grass pictures (tallgrass-seed.py), winter siblings by source().
+    ("grass-spring-a", "objects/tallgrass-a.png"),
+    ("grass-spring-b", "objects/tallgrass-b.png"),
+    ("grass-spring-c", "objects/tallgrass-c.png"),
     # Wood clutter (step 10.7): the stump a felled tree leaves (1 tile), and the large
     # stump and the hollow log, each one picture over its 2 by 2 block.
     ("stump-felled-spring", "objects/stump-felled.png"),

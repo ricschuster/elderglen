@@ -6,7 +6,7 @@ birch-wood.png and birch-mass.png. The white trunk and the drawn limbs of birch-
 stay as drawn; fine twigs grow from the limb ends into the leafy birch's crown outline by
 space colonisation, drooping at the tips (silver birch has thin pendulous twigs). A twig
 leaves its branch at 50 degrees at most, so no square stubs. Twigs are one pixel on the
-bark ramp (B3 to B2, tips B1) with a faint, airy haze of single pixels between them. No
+bark ramp (B3 with B2 now and then, tips B4) with a sparse haze of single pixels on B4 and B5. Package 16 (note 120 W9) made the crown airy as the oak's: half the growth points and a wider kill distance, lighter twigs (were B2 and B3 with B1 tips), stair corners and 2 px blobs tidied to one pixel lines, a haze a third as dense. No limb snow: the limbs are white limewash. No
 dead leaves: a birch drops them. Lighter and airier than the oak's dome.
 
 Gust layers: the mass map is the twigs and the haze (what bends); the wood layer is the
@@ -87,10 +87,10 @@ def grow(points, step, reach, kill, rounds, jitter):
 
 
 pts = [np.array([xs[i], ys[i]], float) + rng.uniform(-0.4, 0.4, 2)
-       for i in rng.choice(len(xs), 640, replace=False)]
+       for i in rng.choice(len(xs), 320, replace=False)]
 pts += [np.array([rxs[i], rys[i]], float)
-        for i in rng.choice(len(rxs), min(len(rxs), 260), replace=False)]
-grow(pts, 1.0, 12.0, 1.2, 220, 0.3)
+        for i in rng.choice(len(rxs), min(len(rxs), 130), replace=False)]
+grow(pts, 1.0, 12.0, 1.8, 220, 0.3)
 
 child = np.zeros(len(nodes), int)
 for k in range(seed, len(nodes)):
@@ -114,14 +114,42 @@ for k in range(seed, len(nodes)):
     n = int(np.ceil(np.hypot(*(b - a)) * 2)) + 1
     for t in np.linspace(0, 1, n):
         x, y = a + (b - a) * t
-        put(x, y, 1 if child[k] == 0 else 2 + int(rng.random() < 0.3))
+        put(x, y, 4 if child[k] == 0 else 3 - int(rng.random() < 0.3))
+
+# Tidy twig ends (as the oak, package 15): one pixel lines, no L corners or 2 px blobs. A twig pixel
+# with a filled neighbour on one side and one above or below, and the opposite sides
+# empty, is a stair corner: drop it (its neighbours still touch diagonally). Then any
+# fully filled 2 by 2 block loses one twig pixel.
+def filled(x, y):
+    return 0 <= x < W and 0 <= y < H and pic[y, x] > 0
+
+
+for y in range(H):
+    for x in range(W):
+        if not twig[y, x] or pic[y, x] == 0:
+            continue
+        for dx, dy in [(1, 1), (1, -1), (-1, 1), (-1, -1)]:
+            if (filled(x + dx, y) and filled(x, y + dy) and not filled(x - dx, y)
+                    and not filled(x, y - dy)):
+                pic[y, x] = 0
+                twig[y, x] = False
+                break
+for y in range(H - 1):
+    for x in range(W - 1):
+        block = [(x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1)]
+        if all(pic[b] > 0 for b in [(v, u) for u, v in block]):
+            for u, v in block:
+                if twig[v, u]:
+                    pic[v, u] = 0
+                    twig[v, u] = False
+                    break
 
 near = np.zeros_like(crown)
 for dy in range(-2, 3):
     for dx in range(-2, 3):
         near |= np.roll(np.roll(twig, dy, 0), dx, 1)
-haze = crown & near & (pic == 0) & (wood == 0) & (rng.random(crown.shape) < 0.17)
-pic[haze] = B + rng.choice([3, 4, 4, 5], haze.shape)[haze]
+haze = crown & near & (pic == 0) & (wood == 0) & (rng.random(crown.shape) < 0.06)
+pic[haze] = B + rng.choice([4, 5, 5], haze.shape)[haze]
 twig |= haze
 
 bends = twig & (pic > 0)

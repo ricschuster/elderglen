@@ -116,6 +116,36 @@ colour) reads too red in fall.
    rest of the lists above (bluebells, poppies, ox-eye daisies, bracken, haws and rosehips,
    trodden snow) comes later.
 
+## Winter pass (owner, 2026-12-03)
+
+The owner looked at all four seasons in game after packages 4 to 12: spring, summer and fall
+look good; winter still needs work. The owner asked for every known winter issue to be fixed
+and left the order to Claude. Sorted by how much each one shows on a winter screen, most
+first. Packages 13 onward, one item each, as `docs/agent-workflow.md`.
+
+1. **W1, young trees bare in winter** (package 13): the sapling and bush stages of the oak
+   and birch drop their leaves (twigs only, as the grown bare trees); the pine and yew young
+   stages take a little snow. Seed and sprout stages stay. Opus: a full set of growth stages.
+2. **W2, tall grass in winter** (package 14): no bright green on the snow. The farm's tall
+   grass gets real pictures in every season, straw with snow in winter. Weeds are fine. Sonnet.
+3. **W3, bare oak polish** (package 15): close together the bare oaks read as a dense grey
+   brown tangle. Thinner, sparser twigs, a lighter crown haze and tidy twig ends, so each
+   oak reads as one tree on the snow. Opus: art judgement on the most seen winter tree.
+4. **W4, winter hedge lighter** (package 16): the bare hedge reads as a dark brown mass;
+   lighter and greyer twigs, more snow showing through. Sonnet.
+5. **W5, wider pond ice** (package 17): the ice is a thin rim; a wider band of ice inside
+   the pond outline (`art-terrain.ts`), open dark water in the middle. Sonnet.
+6. **W6, Scots pine bark stays orange** (package 18): its upper bark goes grey in winter;
+   it keeps the orange (palette or picture, whichever is the cause). Sonnet.
+7. **W7, yew snow inside the crown** (package 19): snow caps on the inner pads too, not only
+   the dome top, as the pine. Sonnet.
+8. **W8, cottage rose and wall tops** (package 20): the climbing rose shows no flowers in
+   winter (bare stems); the wall top snow reads even, not patchy. Sonnet.
+9. **W9, bare birch polish** (package 21): tidy the chunky twig ends, as W3. Sonnet, or Opus
+   if W3 shows the method needs judgement.
+
+Not in this pass: trodden snow on the paths and the rest of ruling 9's later lists.
+
 ## Built
 
 - Package 1, lawn split (2026-12-03): a new land ramp `lawn` (letter `l`, palette
@@ -325,3 +355,96 @@ colour) reads too red in fall.
     tree markers (grown, stage 5), not the live farm state: a tree felled since keeps its
     leaves on the ground, and one grown since drops none until the ground is next painted.
   - Review: `art-source/build/review/leaf-litter.png` and `leaf-litter-game.png` (git-ignored).
+- Package 13, young trees in winter (2026-12-03): W1 of the winter pass.
+  - Pictures: winter siblings for the sapling and bush stages,
+    `art-source/objects/young-<tree>-<look>-winter.png` for the oak, birch, pine and yew, same
+    size and bottom centre anchor as the spring pictures. Seed and sprout stages unchanged.
+  - Method: seeded by `objects/young-trees-winter-seed.py`. Oak and birch as packages 4 and
+    5: the drawn trunk below the canopy stays; a leader and limbs grow from its top into the
+    leafy canopy's outline by space colonisation, then fine 1 px twigs fill it (50 degrees at
+    most off their branch), bark ramp B3 to B2, tips B1, a faint haze of single pixels. The
+    leader is lit on the left (two pixels on the bush); the birch's leader and limbs stay
+    white (limewash) and its twigs droop; the oak keeps two or three dead leaves. Pine and
+    yew as package 7 but thinner: lawn 7 in the sky above each pad top, a lilac shade on the
+    outline row (lawn 5 then lawn 3 on a thick middle), a dark needle line under it; the yew
+    takes snow on its dome only.
+  - Judgement calls: generated; one fix after review: the first conifer caps (lawn 7 on the
+    outline only) vanished on the snow, so the cap now carries a shaded row. Young trees have
+    no gust layers, so no `-wood` or `-mass` siblings. Only `art/trees/young-winter.png`
+    changed in `art/`.
+  - Review: `art-source/build/review/young-winter.png` and `young-winter-game.png`
+    (git-ignored).
+- Package 14, tall grass (2026-12-03): W2 of the winter pass.
+  - Pictures: `art-source/objects/tallgrass-a..c.png` (16 by 16, bottom centre anchor), a fan of
+    one pixel blades, taller and denser than a meadow tuft, on the meadow ramp so each season's
+    palette recolours them; `tallgrass-a..c-winter.png` on the leaf ramp's straw and tawny steps
+    (the meadow ramp is snow white in winter) with lawn snow on the bent tips and at the base.
+    All written by `objects/tallgrass-seed.py` (fixed seeds).
+  - Export and drawing: `grass-<season>-a..c` in the CLUTTER list; `grassLookKey` in
+    `src/core/clutterlook.ts` (same pick as the weeds) with a unit test; `farm-draw.ts` draws it
+    where `GRASS_KEY` was, by the `clutterLooks` season, falling back to `GRASS_KEY`. The touch
+    registration (`g:`, rustle) is unchanged.
+  - `art/`: only the four `objects-<season>` sheets changed.
+  - Judgement calls: two fixes after review (the first blades were a solid claw, then too pale
+    on the spring ground); no nudge offset on grass, unlike weeds.
+  - Review: `art-source/build/review/tallgrass.png` and `tallgrass-game.png` (git-ignored).
+- Package 15, bare oak polish (2026-12-03): W3 of the winter pass.
+  - Method (`objects/oak-winter-seed.py`): the fine growth has fewer points (260 and 170 at
+    the rim, from 500 and 260) and a wider kill distance, so fewer twigs; fine twigs B3 with
+    B4 tips (were B2 with a dark B1 fringe); stair corners and 2 by 2 blobs in the twigs
+    drop a pixel, so twig ends are one pixel lines; the haze is a third as dense, on B4 and
+    B5. Flat limb tops inside the crown carry snow: a lawn 4 row, lawn 7 above it mid run.
+    Limbs and trunk unchanged; the snow sits in the wood layer, the mass is the twigs, haze
+    and leaves as before. Canvas and anchor unchanged.
+  - `art/`: only `trees/trees-winter.png` and `trees/trees-parts-winter.png` changed.
+  - Judgement calls: one fix after review: the first snow (lawn 7 alone) vanished on the
+    snow ground, and the first thinning left the crown a little bare, so a few more twigs.
+  - Review: `art-source/build/review/bare-oak-v2.png` (old, new, wood, mass, three new oaks
+    overlapping, 4x on snow) and `bare-oak-v2-game.png` (farm woods before and after)
+    (git-ignored).
+
+- Package 16, bare birch polish (2026-12-03): W9 of the winter pass, moved up after W3.
+  - Method (`objects/birch-winter-seed.py`): as the oak's package 15. Half the growth points
+    (320 and 130 at the rim, from 640 and 260) and a kill distance of 1.8 (was 1.2); twigs B3
+    (sometimes B2) with B4 tips (were B2 and B3 with B1 tips); the oak's tidy pass (no stair
+    corners or 2 by 2 blobs, one pixel twigs still touching diagonally); a haze a third as
+    dense, on B4 and B5. No limb snow: the limbs are white limewash, snow would not separate
+    them. White bark, drooping twigs, canvas (36 by 80), anchor and the wood and mass layer
+    split unchanged.
+  - `art/`: only `trees/trees-winter.png` and `trees/trees-parts-winter.png` changed.
+  - Judgement calls: no rerun needed; the twigs stay a moderate step darker than the bark.
+  - Review: `art-source/build/review/bare-birch-v2.png` (old, new, three overlapping, 4x on
+    snow) and `bare-birch-v2-game.png` (farm woods before and after) (git-ignored).
+
+- Package 17, lighter winter hedge (2026-12-03): W4 of the winter pass.
+  - Method (`objects/hedgerow-winter-seed.py`): the lobes are open twig work, not a solid
+    fill. Twig strokes and a sparse fill (30 percent) use the cool grey-brown, leaf 3 to 5,
+    with the ground showing between them; the lobed outline is B2 and B3 with a few gaps; a
+    dense dark base band (B1, B2, the lowest five rows) and four 1 px stems (B1, B2) keep
+    the weight; no 2 by 2 blobs in the twigs (the oak's tidy idea); snow on the lobe tops
+    is 2 px deep on most lobes (was 1 to 2). About 70 percent of the old pixels remain, and
+    the old mass was B0 to B3 throughout.
+  - Seams: unchanged method (period 32 strip, all fields wrap), so a-b-a-b and the ends join.
+  - `art/`: only `objects/boundary-winter.png` changed.
+  - Judgement calls: one fix after review: the first version (a third of the fill, 2 px wide
+    stems) read as a ghostly fence with posts, so more fill, 1 px stems and a firmer
+    outline. The snow on top is faint on the blue shade ground; not raised further.
+  - Rerun (coordinator, one round): the first version read as a ghostly speckled column in
+    game, so the fill is 47 percent, the outline is firm B2 with almost no gaps, and the lobe
+    tops carry white (lawn 7) over a lawn 5 row, sometimes a lawn 4 under that.
+  - Review: `art-source/build/review/bare-hedge-v2.png` (first and rerun versions, a run of
+    five pieces, 4x) and `bare-hedge-v2-game.png` (east edge hedge, first version and rerun) (git-ignored).
+- Package 18, wider pond ice (2026-12-03): W5 of the winter pass.
+  - Built: `src/core/pondice.ts` (`pondIce`, pure, unit tested in `tests/pondice.test.ts`) turns
+    a pond's smoothed outline mask (`PondShape.inside`) into a wide ice shelf; `paintPondIce` in
+    `art-terrain.ts` bakes it over the water after the edge pieces, in winter only. `distance`
+    in `pondshape.ts` is now exported (uncapped use).
+  - Shelf: from 8 px inside the outline (past the edge piece's own ice rows) to about 17 px
+    (a tile from the bank), the inner edge wavy by two value noises (swing 7 px), rim of water
+    7 on the open side, body water 6 with pale flecks and 2 px water 5 cracks. Colours are read
+    from the edge piece's ice rows, so the shelf joins the band in the piece.
+  - Small ponds freeze over; a pond whose deepest point is 22 px or more from the bank keeps an
+    open core of 3 px. Glints are not drawn on water tiles that touch land in winter. Fish and
+    gameplay are unchanged.
+  - Review: `art-source/build/review/pond-ice-v2-game.png` (before left, after right; the big
+    farm pond above, the small pond below) (git-ignored).

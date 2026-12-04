@@ -111,7 +111,7 @@ function boxBlur(
  * Chamfer (3, 4) distance, in pixels, of each `want` pixel to the nearest pixel that is
  * not `want`, capped at `cap` when `want` is 1 (0 past it when `want` is 0); 0 for the others. Box edges count as `want`'s far side.
  */
-function distance(
+export function distance(
   inside: Uint8Array,
   w: number,
   h: number,

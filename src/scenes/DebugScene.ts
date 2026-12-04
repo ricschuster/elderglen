@@ -17,6 +17,8 @@ import { QUALITIES, withQuality, type Quality } from "../core/quality";
 import { frame, Menu, type Row } from "./panel";
 import { artSources, glimpseArtOff, setGlimpseArtOff } from "./art-sheets";
 import { STATE_KEY } from "./state";
+import { PAINTER } from "../core/artsheets";
+import { dateOf } from "../core/calendar";
 
 /**
  * The dev-only debug menu (`42_debug_menu.md`), drawn over the paused farm.
@@ -231,6 +233,28 @@ export class DebugScene extends Phaser.Scene {
         ],
       },
       {
+        label: "Season",
+        detail: `${dateOf(g.day.clock.day).season}; a jump sets day 1 at noon and reloads the map`,
+        buttons: (["spring", "summer", "fall", "winter"] as const).map(
+          (season, i) => ({
+            text: season.charAt(0).toUpperCase() + season.slice(1),
+            run: () => {
+              g.day.clock.day = i * 28 + 1;
+              g.day.clock.minutes = 12 * 60;
+              const farm = this.scene.get("farm") as unknown as {
+                mapId: string;
+                entryName: string;
+              };
+              this.scene.stop();
+              this.scene.get("farm").scene.restart({
+                map: farm.mapId,
+                entry: farm.entryName,
+              });
+            },
+          }),
+        ),
+      },
+      {
         label: "Weather today",
         detail: g.weather,
         buttons: [
@@ -308,8 +332,7 @@ export class DebugScene extends Phaser.Scene {
     const counts = artSources.counts();
     return {
       label: "Art",
-      detail:
-        counts.map((c) => `${c.source} ${c.count}`).join(", ") || "none yet",
+      detail: artSummary(counts),
       buttons: [
         {
           text: "Sheet keys",
@@ -469,4 +492,13 @@ export class DebugScene extends Phaser.Scene {
       !fertilizerById(id)
     );
   }
+}
+
+/** One short line for the Art row: sheets and their keys, then painter keys. */
+function artSummary(counts: { source: string; count: number }[]): string {
+  const sheets = counts.filter((c) => c.source !== PAINTER);
+  const keys = sheets.reduce((n, c) => n + c.count, 0);
+  const painter = counts.find((c) => c.source === PAINTER)?.count ?? 0;
+  if (!sheets.length && !painter) return "none yet";
+  return `${sheets.length} sheets, ${keys} sheet keys, painter ${painter}`;
 }
