@@ -517,3 +517,13 @@ The owner's look at winter (and whether the hedge reads too pale) runs beside th
   - Judgement calls: pebbles get a 1 px fleck on the top centre (barely visible); branches
     untouched; no object here has a lit or gust layer. Only `objects-winter.png` changed in `art/`.
   - Review: `art-source/build/review/snow-stumps-rocks.png` and `-game.png` (git-ignored).
+- Package 24, haws and rosehips (2026-12-03): the fall hedgerow berries (note 117, life saturated).
+  - Pictures: `art-source/objects/hedgerow-fall.png`, `hedgerow-v2-fall.png`,
+    `hedgerow-end-l-fall.png` and `hedgerow-end-r-fall.png` (16 by 32), seeded by
+    `objects/hedgerow-fall-seed.py` from the leafy pieces. Haws: dark red clusters of 1 to 3 px
+    (cloth 2, a cloth 3 top on some); rosehips: 2 px orange red ovals (cloth 4, cloth 5
+    highlight, cloth 2 base on some). Cloth is the saturated red ramp, not overridden by `home-fall`.
+  - About 14 berry px a piece (a tenth to a fifth of the spring blossom), more toward the outer
+    edges, never on the outline; same periodic 32 column strip seam rule as package 10.
+    `export_glimpse.py` `source()` already picks `-fall` siblings. Only `art/objects/boundary-fall.png` changed.
+  - Review: `art-source/build/review/haws-rosehips.png` (git-ignored).
