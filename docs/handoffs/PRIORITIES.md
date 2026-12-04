@@ -8,43 +8,27 @@ or issue for detail. Move finished items and built-status detail to
 `PRIORITIES_ARCHIVE.md` in the same pull request. Do not keep a session log here; the
 handoffs hold that. Full history to 2026-11-11 is in the archive.
 
-## FOCUS NOW: first glimpse (owner, 2026-12-01)
+## FOCUS NOW: biggest payoff art (owner, 2026-12-04)
 
-Get the version 10 art into the running game on the farm (note 119); everything else stays
-placeholder, and the art items below wait. Steps 1 to 12 are built (2026-12-01 to 2026-12-03;
-built log in `119_first_glimpse_built.md`): step 12 finished with the summer variant (new art
-in spring and summer), hedgerow gaps, 10 edge trees back, the delta arrival ground, toolbar room
-on all outdoor maps and the arch shape pass. **Next: the seasons (note 120, settled 2026-12-03)**: the owner found
-summer too close to spring; a Stardew season study set the four seasons' look. Build all
-four palette variants and the lawn split first (**built 2026-12-03e**: all four seasons
-draw the new art; the owner's look), then the must-have pictures (bare trees,
-snow caps, pond ice, hawthorn blossom, seed heads, leaf litter; **all built 2026-12-03f**,
-note 120 packages 4 to 12; 2026-12-03f). The owner's look 2026-12-03: spring, summer and fall good, winter needed work;
-**winter pass built 2026-12-03g and 2026-12-03h**; the art pass 2 build list (note 120)
-has items 1 to 6 and 8 built (handoff 2026-12-03h). Owner's look 2026-12-04: fall good, winter
-still fake; **snow redo** (note 120, rulings 1 to 9: snow close to Stardew) packages 31 to 34
-built 2026-12-04 (colour, drifts, shadows, grass); owner: "much better". 35 and 35b (bold bare
-oak and birch, shape pass) and 33b (one translucent shadow in all seasons) built 2026-12-04b.
-**Next:** young oak and birch in the bold style (plus shape pass), 36 conifer snow, 37
-footprints, 38 small details; then bracken, summer and spring flowers, spring leaf tips. Every
-generated picture now gets a shape pass (`docs/agent-workflow.md`). Other step 12 follow-ups are
-in handoff 2026-12-03c. The sim money check (old farm
-map side by side, note 98) and the 84 day playtest table are still to write up.
+The owner, 2026-12-04: the season polish went too far into the weeds. Next sessions are
+**builds only, biggest payoff first**, top to bottom. Today the farm has the version 10 art;
+people are 16 by 16 with one frame, and items, crops, UI and every other map are the old
+painted placeholders (note 115 counts). The sheet pipeline (note 115) is not built.
 
-## Art (owner, 2026-11-29; waits for the first glimpse)
+1. **Sheet pipeline**, note 115 order steps 1 and 2: loader with fallback, export script,
+   16 by 16 families read from PNG sheets. No change on screen; makes every later step cheap.
+2. **The player on the note 15 body**: 16 by 32, four facings, four frame walk. On screen all
+   the time; the villagers reuse the body. First sheet drawn through the pipeline.
+3. **Crops**: growth stages, seeds and harvest icons (the core loop, always in the toolbar).
+4. **UI**: toolbar, inventory, dialogue box, frame. Few pieces, seen constantly.
+5. **The village map in the new art** (second most visited place).
+6. **Other item icons, most seen first** (tools, forage, fish); the rest trickle.
 
-The owner picks the art up next, ahead of the M3b list. Workflow locked 2026-11-30 (ADR 0018,
-`art-source/README.md`); note 115 (sprite sheet pipeline) settled; ground tiles in note 116.
-**Art direction set 2026-11-30** (note 117, ADR 0019): an old world pastoral in the spirit of
-The Lord of the Rings, land muted and life saturated, a palette per region as palette
-variants. **Version 10 rounds built 2026-11-30** (handoff 2026-11-30c): cottage, wall and
-hedgerow, landmark oak, arch, grass, four growable trees, with shape passes on all but
-the arch (birch shape pass 2026-11-30d). **Next:** the arch shape pass, the owner's look at the v10 targets (now with the Scots pine
-and yew), then the note 115 build order. Growth stages for the four ring 1 trees built
-2026-12-02 (note 119 step 12.9).
-**Tree set settled 2026-11-30** (note 118): ring 1 is oak, birch, Scots pine, yew; beech and
-ash wait for ring 2. Scots pine and yew grown stages built 2026-12-01 (structure and shape
-passes, the `needle` ramp; handoff 2026-12-01).
+Steps 1 and 2 together open the next session. **Parked** (not worth it now): young oak and
+birch winter redraw, 36 conifer snow, 37 footprints, 38 small details, bracken, flowers, leaf
+tips, shadow tuning. The owner's look at the bare trees and shadows can be one quick look.
+Every generated picture still gets a shape pass (`docs/agent-workflow.md`). First glimpse and
+seasons history (notes 119, 120) moved to `PRIORITIES_ARCHIVE.md` 2026-12-04.
 
 ## NOW: finish M3b (agreed 2026-11-12)
 

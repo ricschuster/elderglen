@@ -516,3 +516,45 @@ M4 built headless 2026-11-18h (note 53). Two-tablet plus desktop check ran **202
 Designed 2026-11-24: notes 108 to 113 (#1014 to #1018). **Built 2026-11-24 (handoffs 2026-11-24b and c, headless):** #1014 guest screens (groups 1 to 5), #1015 guests off the farm (steps 1 to 4 plus the finishing pass: slayer screen, fishing bar, ice and pier, bombs), #1016 guest cabins, #1017 festivals with several players, guest copies follow the host's results (`worldfx`), note 106 step 8, Social player rows. Sim (#181): sprinklers, can refill, deterministic per seed; still no Last Seat in 168 days (note 16). **Left for the owner:** play all of it with two players (none was run in a browser), and the sim pacing options in note 16. **Build list next:** note 113 (after the M4 groups); loose ends in handoff 2026-11-25.
 
 Built 2026-11-25 (handoff 2026-11-25, headless): #1018 year two; sim trace (note 16); per-player guest settings, wardrobe, friendship and villager marriage; furniture, chests and machines in any house; cabin move and demolish with a lost and found box. Decided: Specialty Fish 4 of 4 and the Last Seat after all 26 (Stardew); note 114 odd requests (M5). **Later session:** sim bot only (river and lake pots, Cook's and Host's letters and tea), 20-run rerun.
+
+---
+
+## Moved 2026-12-04 (replaced by the biggest payoff art list)
+
+## FOCUS NOW: first glimpse (owner, 2026-12-01)
+
+Get the version 10 art into the running game on the farm (note 119); everything else stays
+placeholder, and the art items below wait. Steps 1 to 12 are built (2026-12-01 to 2026-12-03;
+built log in `119_first_glimpse_built.md`): step 12 finished with the summer variant (new art
+in spring and summer), hedgerow gaps, 10 edge trees back, the delta arrival ground, toolbar room
+on all outdoor maps and the arch shape pass. **Next: the seasons (note 120, settled 2026-12-03)**: the owner found
+summer too close to spring; a Stardew season study set the four seasons' look. Build all
+four palette variants and the lawn split first (**built 2026-12-03e**: all four seasons
+draw the new art; the owner's look), then the must-have pictures (bare trees,
+snow caps, pond ice, hawthorn blossom, seed heads, leaf litter; **all built 2026-12-03f**,
+note 120 packages 4 to 12; 2026-12-03f). The owner's look 2026-12-03: spring, summer and fall good, winter needed work;
+**winter pass built 2026-12-03g and 2026-12-03h**; the art pass 2 build list (note 120)
+has items 1 to 6 and 8 built (handoff 2026-12-03h). Owner's look 2026-12-04: fall good, winter
+still fake; **snow redo** (note 120, rulings 1 to 9: snow close to Stardew) packages 31 to 34
+built 2026-12-04 (colour, drifts, shadows, grass); owner: "much better". 35 and 35b (bold bare
+oak and birch, shape pass) and 33b (one translucent shadow in all seasons) built 2026-12-04b.
+**Next:** young oak and birch in the bold style (plus shape pass), 36 conifer snow, 37
+footprints, 38 small details; then bracken, summer and spring flowers, spring leaf tips. Every
+generated picture now gets a shape pass (`docs/agent-workflow.md`). Other step 12 follow-ups are
+in handoff 2026-12-03c. The sim money check (old farm
+map side by side, note 98) and the 84 day playtest table are still to write up.
+
+## Art (owner, 2026-11-29; waits for the first glimpse)
+
+The owner picks the art up next, ahead of the M3b list. Workflow locked 2026-11-30 (ADR 0018,
+`art-source/README.md`); note 115 (sprite sheet pipeline) settled; ground tiles in note 116.
+**Art direction set 2026-11-30** (note 117, ADR 0019): an old world pastoral in the spirit of
+The Lord of the Rings, land muted and life saturated, a palette per region as palette
+variants. **Version 10 rounds built 2026-11-30** (handoff 2026-11-30c): cottage, wall and
+hedgerow, landmark oak, arch, grass, four growable trees, with shape passes on all but
+the arch (birch shape pass 2026-11-30d). **Next:** the arch shape pass, the owner's look at the v10 targets (now with the Scots pine
+and yew), then the note 115 build order. Growth stages for the four ring 1 trees built
+2026-12-02 (note 119 step 12.9).
+**Tree set settled 2026-11-30** (note 118): ring 1 is oak, birch, Scots pine, yew; beech and
+ash wait for ring 2. Scots pine and yew grown stages built 2026-12-01 (structure and shape
+passes, the `needle` ramp; handoff 2026-12-01).
