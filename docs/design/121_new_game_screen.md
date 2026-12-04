@@ -49,9 +49,29 @@ they can:
   short and broad (dwarf). A shirt or trousers is drawn once per fit, so four drawings, not
   ten. Female and male bodies of a fit share clothes; where a shape must differ (a skirt), it is
   its own piece, not a per-sex copy.
-- **Proportions,** placeholder: middle as the current body; tall two rows longer in the legs
-  and one column slimmer; short three rows shorter in the legs and torso; short and broad as
-  short, one column wider each side. Settled by drawing the ten idle frames side by side first.
+- **Proportions,** first drawn 2026-12-04 (issue #1056 package 2d, a proportions study:
+  `art-source/people/bodies-seed.py` writes the ten down idle cells to
+  `art-source/people/bodies/`, `bodies-review.py` the review images). Rows of the 16 by 32
+  cell; the middle body is the approved human male, pixel for pixel; feet on rows 29 to 31
+  for all:
+
+  | Body | Head offset | Torso rows | Hip rows | Leg rows | Shoulders | Fit |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | human f, m | 0 | 6 (15 to 20) | 3 | 4 | 14 columns | middle |
+  | elf f, m | -1 | 5 (14 to 18) | 3 | 6 | 12 columns | tall |
+  | wizard f, m | 0 | 6 (15 to 20) | 3 | 4 | 14 columns | middle |
+  | halfling f, m | +3 | 5 (18 to 22) | 2 | 3 | 14 columns | short |
+  | dwarf f, m | +2 | 6 (17 to 22) | 2 | 3 | 16 columns | broad |
+
+  The elf is only one row taller: the short hair already starts on row 1, so a head offset
+  of -2 would cut the hair (and a hat) at the cell top; the elf's height comes from two
+  more leg rows and a shorter torso instead. The dwarf stands a row taller than the
+  halfling, with the human's long torso on short legs. Head marks in the body layer: elf
+  ears pointing up and out past the hair, a dwarf brow ridge and broader nose, a wizard's
+  longer nose (one pixel; below the neck the wizard is the human, as the shared middle
+  fit requires). Female and male of a fit share every row; the female body has sloped,
+  narrower shoulders (a three pixel trim a side of the fit's shirt, applied to any shirt),
+  lashes flicking up at the outer eye corners and a chin a pixel narrower a side.
 - **Villagers use the same ten bodies.** The Brimmers of Hearthwell are halflings, so most
   of the village moves to the short body when the villagers move onto the shared body (the
   follow-up of #1056).
@@ -173,4 +193,8 @@ Accessories (16), one at a time, on the shared head unless noted:
 ## Open
 
 - The owner's pick from the two lists above.
-- The skin tone lists per people (with the first body art).
+- The skin tone lists per people: drafted in `src/content/skin-tones.json` (8 a people,
+  data only), for the owner to judge on `bodies-skins.png`. Human and halfling run fair to
+  deep (halflings warmer and rosier); wizard as human plus an ash grey; elf cooler and
+  paler, fair to deep, plus a pale sage and a moon lilac; dwarf ruddy and earthy plus a
+  stone grey.
