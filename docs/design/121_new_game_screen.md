@@ -63,10 +63,10 @@ Each part is a layer on one ramp, recoloured by the game (note 15, #1056):
 
 | Part | First build | Colour |
 | --- | --- | --- |
-| People and body | 5 peoples by 2 | skin slider |
-| Hairstyles | 24 | hair hue, saturation and value sliders |
+| People and body | 5 peoples by 2 | skin tones per people (ruling 11) |
+| Hairstyles | 30 (draft list below) | hair hue, saturation and value sliders |
 | Eyes | 1 shape, coloured | eye colour slider |
-| Accessories | 12 (glasses, beards, freckles, earrings, a flower) | some take the hair colour, the rest fixed |
+| Accessories | 16 (draft list below) | some take the hair colour, the rest fixed |
 | Starting shirts | 12 | shirt sliders (note 96 dye sliders) |
 | Starting trousers and skirts | 6 | trouser sliders |
 | Boots | 4 | fixed |
@@ -98,10 +98,79 @@ screen without the farm name, farm type and pet.
 
 Nothing yet.
 
+## Rulings on the open items (owner, 2026-12-04)
+
+- **Ruling 10:** A mirror in the house reopens the look part of the creator, free, at any time. It
+  changes the body, hair, accessories, eyes and skin; not the people, the names or the farm.
+  Clothes and hats stay in the wardrobe (note 96).
+- **Ruling 11:** Skin is a list of tones per people, about 8 each, hand picked so every choice sits well
+  on the skin ramp; elves and dwarves get their own ranges. No free skin slider.
+- **Ruling 12:** Claude drafts the hairstyle and accessory lists, the owner picks (draft below). The
+  art draws the kept ones in packages.
+- **Ruling 13:** More lines (Stardew): a first-meeting line from every villager for each people (30
+  villagers by 5 peoples, 150 lines), and the favourite thing named in about 6 places (two
+  heart events, a festival, the spouse, the hall ceremony, a letter). Claude drafts them in a
+  writing package; the owner edits. Placeholder text until then.
+
+## Draft part lists (for the owner to strike and add)
+
+Hairstyles (30), all on the one shared head; "any" means no people leans to it:
+
+| Id | Style | Leans to |
+| --- | --- | --- |
+| short | short and tidy (today's) | any |
+| crop | very short crop | any |
+| messy | short and messy | any |
+| side-part | side part | human |
+| quiff | short with a quiff | human |
+| bowl | bowl cut | halfling |
+| curls-short | short curls | halfling |
+| curls-mop | a mop of curls | halfling |
+| bob | chin length bob | any |
+| bob-fringe | bob with a straight fringe | any |
+| shoulder | shoulder length, loose | any |
+| long | long and straight | elf |
+| long-wavy | long and wavy | any |
+| ponytail | high ponytail | any |
+| low-tail | low tail at the neck | wizard |
+| pigtails | two pigtails | halfling |
+| bun | top bun | any |
+| buns | two side buns | any |
+| braid | one long braid | elf |
+| braids-two | two braids | dwarf |
+| crown-braid | braid round the head | elf |
+| undercut | shaved sides, long top | human |
+| mohawk | a short crest | dwarf |
+| shaggy | shaggy to the jaw | wizard |
+| wild | big and wild | wizard |
+| swept | swept back | elf |
+| tufts | tufts over the ears | halfling |
+| bald | bald | any |
+| bald-ring | bald crown, ring of hair | wizard |
+| hooded | hair under a hood | wizard |
+
+Accessories (16), one at a time, on the shared head unless noted:
+
+| Id | Accessory | Colour |
+| --- | --- | --- |
+| none | nothing | |
+| freckles | freckles | fixed |
+| blush | rosy cheeks | fixed |
+| glasses-round | round glasses | fixed |
+| glasses-square | square glasses | fixed |
+| monocle | a monocle | fixed |
+| stubble | stubble | hair |
+| moustache | moustache | hair |
+| beard-short | short beard | hair |
+| beard-long | long beard to the chest (wizard) | hair |
+| beard-braided | braided beard (dwarf) | hair |
+| sideburns | sideburns | hair |
+| earring | an earring | fixed |
+| flower | a flower over the ear | fixed |
+| scar | a small scar | fixed |
+| eyepatch | an eyepatch | fixed |
+
 ## Open
 
-- Changing the look later. Stardew lets the player change it at a shrine in the wizard's
-  tower (from memory, not checked). Ours: a mirror in the house, the witch, or not at all.
-- The exact hairstyle and accessory lists, and the art order (a large set is many packages).
-- Who writes the people and favourite thing lines, and how many.
-- Whether skin colour is a free slider or a list of tones per people.
+- The owner's pick from the two lists above.
+- The skin tone lists per people (with the first body art).
