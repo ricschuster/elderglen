@@ -29,7 +29,8 @@ import {
   roeIconKey,
   shellKey,
 } from "./art-shell";
-import { PLAYER_LOOK, paintPeople, paintPerson } from "./art-people";
+import { paintPeople } from "./art-people";
+import { paintPlayerBody } from "./art-body";
 import { ALL_CROPS } from "../core/crops";
 import { FORAGE } from "../core/forage";
 import { fruitTreeById, treeOfSapling } from "../core/fruittrees";
@@ -347,12 +348,6 @@ export function paintUiFrame(scene: Phaser.Scene): void {
   t.refresh();
 }
 
-// ---- the player
-
-export function paintPlayer(scene: Phaser.Scene, key: string): void {
-  paintPerson(scene, key, PLAYER_LOOK);
-}
-
 // ---- crops
 
 /** Growth stages drawn per crop: seedling, sprout, leafy, ripe. */
@@ -531,7 +526,7 @@ export function makeArt(
   playerKey: string,
 ) {
   paintTiles(scene, tilesKey);
-  paintPlayer(scene, playerKey);
+  paintPlayerBody(scene, playerKey);
   paintPeople(scene);
   paintSoil(scene, false);
   paintSoil(scene, true);

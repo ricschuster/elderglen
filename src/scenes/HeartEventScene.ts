@@ -26,7 +26,8 @@ import { cameraBounds, worldZoom } from "../core/view";
 import { holdsOf } from "../core/worldflags";
 import { mapFiles, maps } from "../content/maps";
 import stages from "../content/heart-event-stages.json";
-import { HAT_KEY, villagerKey } from "./art-people";
+import { PLAYER_ORIGIN_Y } from "./art-body";
+import { villagerKey } from "./art-people";
 import { DEPTH, sortDepth } from "./depth";
 import { drawMapArtBeside } from "./mapart";
 import { MAP_PASSES } from "./map-passes";
@@ -492,7 +493,7 @@ export class HeartEventScene extends Phaser.Scene {
     const box = this.world(
       this.add
         .image(-100, -100, key)
-        .setOrigin(0.5, FEET)
+        .setOrigin(0.5, who === "player" ? PLAYER_ORIGIN_Y : FEET)
         .setScale(unit)
         .setVisible(false),
     );
@@ -512,7 +513,8 @@ export class HeartEventScene extends Phaser.Scene {
     if (def)
       a.hat = this.world(
         this.add
-          .image(-100, -100, HAT_KEY)
+          .image(-100, -100, "people-hat-down-0")
+          .setOrigin(0.5, PLAYER_ORIGIN_Y)
           .setScale(unit)
           .setTint(Phaser.Display.Color.HexStringToColor(def.color).color)
           .setVisible(false),
@@ -541,9 +543,9 @@ export class HeartEventScene extends Phaser.Scene {
   private follow(who: string): void {
     const a = this.actor(who);
     const unit = this.unit();
-    a.tag?.setPosition(a.box.x, a.box.y - 16 * unit);
-    // The hat sits on the head, like the farm scene's (row 0 is 14 rows above the feet).
-    a.hat?.setPosition(a.box.x, a.box.y - a.box.displayHeight * FEET + unit);
+    a.tag?.setPosition(a.box.x, a.box.y - (who === "player" ? 34 : 16) * unit);
+    // The player's hat is a full 16 by 32 cell on the same origin as the body.
+    a.hat?.setPosition(a.box.x, a.box.y);
     if (this.cam) {
       a.box.setDepth(sortDepth(a.baseY));
       a.hat?.setDepth(sortDepth(a.baseY) + 0.01);
