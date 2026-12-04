@@ -478,3 +478,14 @@ The owner's look at winter (and whether the hedge reads too pale) runs beside th
   the camera on `AT=x,y` and on every `SPOTS=` tile (it stops following the player first).
   The Orders Board notice is marked read before the scene restarts, so it no longer covers
   winter day 1 shots; `NOTICE=1` leaves it to open. No change under `src/`.
+- Package 20, pine bark and yew snow (2026-12-03): W6 and W7 in `objects/conifer-winter-seed.py`.
+  - W6 cause: no ramp or palette fault. The pine's limbs are on `roof` and `bark`, which
+    `home-winter` does not override, and the winter sheet's trunk and limb pixels are
+    identical in colour to spring (checked in `art/trees/trees-parts-*` and in game: 189,
+    136, 106). The only change was the old limb snow pass, 4 lilac dabs on the limbs, which
+    read as grey. Fix: that pass is removed, so the pine's bark is pure orange in winter.
+  - W7: the yew's inner pads, found as a light needle under a darker one (6 or more columns),
+    take a 1 px cap, 2 px mid-run on the longest edges; 20 percent of edges skipped, none
+    short, no flecks. Mass map unchanged (the caps sit on existing pixels). Spring to fall
+    sheets are unchanged; the winter tree sheets were re-exported.
+  - Review: `art-source/build/review/pine-yew-w6w7.png` (git-ignored).

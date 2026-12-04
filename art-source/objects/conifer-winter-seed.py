@@ -9,8 +9,9 @@ its tips, following the pad's top contour: the top row lightest (lawn 7), then l
 a lilac-blue shade (lawn 3) where the cap meets the needles. A thick cap rises 1 px above the
 pad (the snow is the silhouette there). Under the cap's lower edge the needles get a dark
 line (needle 1); each cap's end columns keep the drawn outline, so the cap does not
-dissolve into snowy ground. Lower pads carry less. Exposed tops of thick limbs (runs of 3 or
-more lit roof or bark pixels) get a pixel of snow here and there; the trunk sides none.
+dissolve into snowy ground. Lower pads carry less. The limbs and trunk get no snow pixels: the pine's bark
+stays its orange (W6, package 20; the earlier limb flecks read as grey). The yew's inner pads
+carry thin caps along their top edges (W7, package 20).
 
 A pad top is a needle pixel with sky (or the trunk behind) above it; tops in neighbouring
 columns within 3 rows chain into one contour, one cap. The cap follows the contour's upper
@@ -61,7 +62,7 @@ def chains(tops):
     return done + open_chains
 
 
-def cap(name, rows_full, rows_less):
+def cap(name, rows_full, rows_less, inner=False, inner_max=36):
     full = px.read_indexed(os.path.join(HERE, name + ".png")).astype(int)
     wood = px.read_indexed(os.path.join(HERE, name + "-wood.png"))
     mass = px.read_indexed(os.path.join(HERE, name + "-mass.png")).astype(int)
@@ -122,12 +123,26 @@ def cap(name, rows_full, rows_less):
             if d == 3 and dmap.get(x - 1) == 3 and dmap.get(x + 1) == 3 and not full[y - 1, x]:
                 out[y - 1, x], out[y, x], out[y + 1, x] = CAP[0], CAP[1], CAP[1]
                 mout[y - 1, x] = mass[top[x], x]
-    limb = np.isin(RAMP[full], ["roof", "bark"]) & ~(mass > 0)
-    for y in range(1, h - 1):  # a little snow on exposed thick limbs
-        for x in range(1, w - 1):
-            run = all(limb[y, xx] and empty[y - 1, xx] for xx in (x - 1, x, x + 1))
-            if run and limb[y + 1, x] and rng.random() < 0.6:
-                out[y, x] = S + 5
+    if inner:
+        # W7: the yew's inner pads. The crown is one mass; a pad's top edge inside it is a
+        # light needle (step 3 or more) under a darker one (step 2 or less). Thin caps follow
+        # those edges (1 px, 2 px mid-run on the longest edges); short edges get none, so no flecks.
+        lit = needle & (full >= N + 3)
+        dark = needle & (full <= N + 2) & (full > N)
+        itops = lit & np.vstack([np.zeros((1, w), bool), dark[:-1]])
+        itops[:7] = False
+        itops[inner_max:] = False
+        for chain in chains(itops):
+            if len(chain) < 6 or rng.random() < 0.2:
+                continue  # short edges none (flecks), and not every long edge: fewer than the pine
+            for i, (x, y) in enumerate(chain):
+                edge = min(i, len(chain) - 1 - i)
+                if edge == 0 or out[y, x] >= S or (out[y - 1, x] >= S and out[y - 1, x] <= S + 7):
+                    continue
+                d = 2 if (edge >= 2 and len(chain) >= 10 and rng.random() < 0.6) else 1
+                for j in range(d):
+                    if needle[y + j, x] and out[y + j, x] < S:
+                        out[y + j, x] = CAP[j]
     px.write_indexed(out.astype(np.uint8), os.path.join(HERE, name + "-winter.png"))
     px.write_indexed(wood, os.path.join(HERE, name + "-winter-wood.png"))
     px.write_indexed(mout.astype(np.uint8), os.path.join(HERE, name + "-winter-mass.png"))
@@ -135,4 +150,4 @@ def cap(name, rows_full, rows_less):
 
 
 cap("pine", 26, 34)
-cap("yew", 14, 34)
+cap("yew", 14, 34, inner=True)
