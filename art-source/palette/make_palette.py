@@ -177,6 +177,12 @@ RAMPS = [
     # variant). A land ramp, letter l (lawn).
     ("lawn", "l", [153, 135, 117, 100, 90, 83, 77, 71], [88, 84, 82, 82, 78, 66, 52, 40],
      [26, 39, 54, 66, 78, 88, 95, 98]),
+    # WOOL (the player on the note 15 body, issue #1056 package 3): a neutral warm grey
+    # core ramp for trousers and boots, which the game recolours step for step to a look's
+    # colour (note 115 decision 6), so it is drawn near grey and stays apart from HAIR and
+    # CLOTH. Rule 1: the shade leans plum, the light a warm putty. Core, never in a variant.
+    # Letter o.
+    ("wool", "o", [300, 330, 10, 24, 32, 40], [30, 26, 22, 20, 17, 16], [20, 32, 45, 58, 71, 84]),
 ]
 
 # Palette variants (note 117, regional palettes): the same entries at the same indices, with
