@@ -1,0 +1,238 @@
+# 121. The new game screen and the player's people
+
+Status: draft, design session with the owner 2026-12-04. Not built. It widens note 15 (one
+shared body) to a body per people and sex, note 10 (character look) to a full character
+creator, and moves the farm choice (note 32, `FarmChoiceScene`) onto the same screen. The
+pet is its own note, `122_pet.md`. Open questions at the end.
+
+## Why
+
+The owner, 2026-12-04 (priority item 2b): a new game should start on one screen like
+Stardew's character creator: name, farm name, a favourite thing, the player's look with colour
+sliders and a random button, the pet and the farm type, with a live preview. Today a new game
+goes from the title to the farm type cards and straight into the game; the player has one
+fixed look (`PLAYER_LOOK`) and the name "farmer".
+
+## Rulings (owner, 2026-12-04)
+
+1. **One screen** with a live preview holds the name, farm name, favourite thing, the look,
+   the pet and the farm type.
+2. **The player picks a people:** human, elf, wizard, halfling (Brimmer) or dwarf, the five
+   peoples of note 09. The witch is a wizard and the Dawn Carriers are an order, not a people.
+   A sixth people would be a new body frame later.
+3. **Two bodies per people, female and male.** Ten bodies in all.
+4. **Each people has its own height and build** inside the 16 by 32 cell (note 15 size; 16 by 36 since ruling 15):
+   halflings and dwarves shorter, dwarves broad, elves tall and slim, humans and wizards in
+   between.
+5. **The people is look only (Stardew):** no perks, no penalties. The farm type carries the
+   gameplay choice.
+6. **Villagers nod to the player's people in a few lines;** the story and the ring 2 reveals
+   (note 09) stay as written. An elf player, for example, hears that elves are rare in the
+   valley.
+7. **A large set of look parts from the start (Stardew):** many hairstyles and accessories,
+   not a small first set. Counts below are placeholders.
+8. **The favourite thing is named in a few villager lines (Stardew),** for example in a heart
+   event or a festival line, and saved with the game.
+9. **The pet choice is on this screen (Stardew);** the pet itself is designed in note 122.
+
+## The bodies (proposed, not asked)
+
+The art cost grows with every body a layer must be drawn for, so the bodies share as much as
+they can:
+
+- **One head for everyone.** All ten bodies use the same head size and position relative to
+  the shoulders, so hair, hats, eyes, beards and glasses are drawn once and fit every body.
+  Peoples differ below the neck, plus small head marks in the body layer (elf ears, a dwarf's
+  heavier brow). The head moves up or down with the body's height; each body has a head
+  offset, as note 15 already plans for hats ("a per-frame offset table").
+- **Five fits for clothes** (ruling 17): tall and slim (elf), middle (human), lean
+  (wizard), short (halfling), short and broad (dwarf). A shirt or trousers is drawn once per
+  fit, with a female mask (ruling 18), so five drawings and their masks, not ten. Where a
+  shape must differ (a skirt), it is its own piece, not a per-sex copy.
+- **Proportions,** redrawn 2026-12-04 on rulings 15 to 18 (issue #1056 package 2e, a
+  proportions study: `art-source/people/bodies-seed.py` writes the ten down idle cells to
+  `art-source/people/bodies/`, `bodies-review.py` the review images). Rows of the 16 by 36
+  cell; the middle body is the approved human male, pixel for pixel, 4 rows down; feet on
+  rows 33 to 35 for all. Head offset is against the human (negative is up); hands give the
+  skin column of the left hand, male and (female):
+
+  | Body | Head offset | Hair top | Torso rows | Hip rows | Leg rows | Shoulders | Hands | Fit |
+  | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+  | human f, m | 0 | 5 | 6 (19 to 24) | 3 | 4 | 14 columns | 2 (1) | middle |
+  | elf f, m | -3 | 2 | 6 (16 to 21) | 3 | 7 | 12 columns | 3 (2) | tall |
+  | wizard f, m | 0 | 5 | 6 (18 to 23) | 3 | 5 | 12 columns | 4 (3) | lean |
+  | halfling f, m | +3 | 8 | 5 (22 to 26) | 2 | 3 | 14 columns | 2 to 3 (1 to 2) | short |
+  | dwarf f, m | +3 | 8 | 6 (22 to 27) | 1 | 3 | 16 columns | 2 to 3 (1 to 2) | broad |
+
+  Heights, hair top to sole: elf 34 rows, human and wizard 31, halfling and dwarf 28. The
+  hat (one row over the hair) clears the elf's head with a row to spare.
+  The **wizard** stoops: the shoulder row sits level with the chin (the shirt tucks behind
+  it, so no neck shows), the torso narrows from 8 columns to 6 at the waist, the legs are
+  3 pixels wide and longer, and the sleeves run 2 rows past the hem, so the hands hang on
+  the thighs. The **halfling's** adult cues: the belly bows the torso out to the full 16
+  columns, lit in the middle, and hangs over the middle of the belt; hands 2 pixels wide;
+  boots 5 wide. The **dwarf** has square shoulders over the full 16 columns tapering in to
+  the hands, a longer torso, the same 2 pixel hands and 5 pixel boots. Head marks in the
+  body layer: elf ears pointing up and out past the hair, a dwarf brow ridge and broader
+  nose, a wizard's longer nose. The **female** body of each fit: sloped, narrower shoulders
+  (the shoulder row three pixels narrower a side), the last two arm rows and the hands a
+  pixel further out, the waist and hips a pixel wider a side, lashes at the outer eye
+  corners and a chin a pixel narrower a side. The hands sit over the clothes, which are
+  masked under them. Halflings and dwarves stand the same height: a shorter halfling would
+  lose the leg rows that keep it from reading as a child.
+- **Shape pass (2026-12-04, package 2e-b):** the PNGs are now hand-shaped and the seed is
+  frozen. The wizard gets a neck sliver (row 19) and narrow sloping shoulders instead of
+  pads; halfling and dwarf hands get a dark outline column against the trousers; female
+  sleeves step out over two rows, not one; the halfling's belly tapers to a round bottom;
+  the elf's legs stand a 2 pixel gap apart.
+- **Owner's look (2026-12-04): the bodies look good.** Approved as the proportions for all
+  ten bodies. Next: walk frames for the ten bodies, the clothes per fit, then the hookup to
+  16 by 36 in the game.
+- **Replaced:** the first study (package 2d) in the 16 by 32 cell: human 0, elf -1 (one row
+  taller), wizard the human below the neck, halfling +3, dwarf +2; four fits; female
+  shoulders only. Rulings 15 to 18 replaced it.
+- **Villagers use the same ten bodies.** The Brimmers of Hearthwell are halflings, so most
+  of the village moves to the short body when the villagers move onto the shared body (the
+  follow-up of #1056).
+- Same sheet layout as note 15: four walk frames, rows down, right and up, left mirrored.
+
+## The look parts (placeholder counts, note 07)
+
+Each part is a layer on one ramp, recoloured by the game (note 15, #1056):
+
+| Part | First build | Colour |
+| --- | --- | --- |
+| People and body | 5 peoples by 2 | skin tones per people (ruling 11) |
+| Hairstyles | 30 (draft list below) | hair hue, saturation and value sliders |
+| Eyes | 1 shape, coloured | eye colour slider |
+| Accessories | 16 (draft list below) | some take the hair colour, the rest fixed |
+| Starting shirts | 12 | shirt sliders (note 96 dye sliders) |
+| Starting trousers and skirts | 6 | trouser sliders |
+| Boots | 4 | fixed |
+
+Hats are not on this screen: they stay earned (note 10).
+
+The starting shirt and trousers become owned wardrobe pieces (note 96), so the player can dye
+or swap them later.
+
+## The screen (proposed, not asked)
+
+- **Left half:** the live preview, the player at 4x on a patch of grass, turning slowly
+  through the four facings, with the pet beside them. Tapping it turns it by hand.
+- **Right half, top to bottom:** name, farm name, favourite thing (text fields; on a tablet
+  they raise the on-screen keyboard); people (five buttons) and body (two); then one row per
+  look part with arrows and a number ("Hair 7 of 24") and its colour sliders; pet (note 122);
+  farm type (the cards of `FarmChoiceScene`, smaller, with the perk line).
+- **A random button** picks every look part and colour (not the names or the farm type).
+- **OK** starts the game once the name and farm name are filled; **Back** returns to the
+  title. Names: 1 to 12 characters, placeholder.
+- Works by touch on the tablets and by mouse; the keyboard can reach every row.
+- The player's look is saved as a record of part ids and colours (`people`, `body`, `hair`,
+  `accessory`, `shirt`, `pants`, `boots`, colours), composited once at load as today.
+
+**A guest in a two-player game** (note 53, "Look and name" is per player) sees the same
+screen without the farm name, farm type and pet.
+
+## Built
+
+Nothing yet.
+
+## Rulings on the open items (owner, 2026-12-04)
+
+- **Ruling 10:** A mirror in the house reopens the look part of the creator, free, at any time. It
+  changes the body, hair, accessories, eyes and skin; not the people, the names or the farm.
+  Clothes and hats stay in the wardrobe (note 96).
+- **Ruling 11:** Skin is a list of tones per people, about 8 each, hand picked so every choice sits well
+  on the skin ramp; elves and dwarves get their own ranges. No free skin slider.
+- **Ruling 12:** Claude drafts the hairstyle and accessory lists, the owner picks (draft below). The
+  art draws the kept ones in packages.
+- **Ruling 13:** More lines (Stardew): a first-meeting line from every villager for each people (30
+  villagers by 5 peoples, 150 lines), and the favourite thing named in about 6 places (two
+  heart events, a festival, the spouse, the hall ceremony, a letter). Claude drafts them in a
+  writing package; the owner edits. Placeholder text until then.
+
+- **Ruling 14:** The lists below are kept as drafted (owner, 2026-12-04). Accessories fill two
+  slots: one face item (freckles, rosy cheeks, glasses, monocle, earring, flower, scar,
+  eyepatch) and one facial hair (stubble, moustache, beards, sideburns), each may be none.
+
+## Body rulings after the first lineup (owner, 2026-12-04)
+
+The first lineup (`bodies-lineup.png`, package 2d) showed the shared head straining:
+
+- **Ruling 15:** The cell grows to **16 by 36** for every body sheet (four rows of headroom).
+  Elves stand about 3 rows above humans, and hats are not cut. The game anchors at the feet,
+  so the approved sheets only gain empty rows on top. This replaces note 15's 16 by 32.
+- **Ruling 16:** Halflings keep the shared head and get **adult cues on the body:** a stockier
+  build, a rounder belly, broader hands and feet, a slightly wider torso, so they do not read
+  as children.
+- **Ruling 17:** Wizards get **a lean fifth fit:** thinner, slightly stooped, long arms, their
+  own clothes fit. Five fits: tall (elf), middle (human), lean (wizard), short (halfling),
+  short and broad (dwarf).
+- **Ruling 18:** **A stronger female cue:** the hands move 1 pixel out on female bodies so the
+  hips widen a pixel, with the narrower shoulders. Clothes take a female mask per fit.
+
+## Part lists (kept, ruling 14)
+
+Hairstyles (30), all on the one shared head; "any" means no people leans to it:
+
+| Id | Style | Leans to |
+| --- | --- | --- |
+| short | short and tidy (today's) | any |
+| crop | very short crop | any |
+| messy | short and messy | any |
+| side-part | side part | human |
+| quiff | short with a quiff | human |
+| bowl | bowl cut | halfling |
+| curls-short | short curls | halfling |
+| curls-mop | a mop of curls | halfling |
+| bob | chin length bob | any |
+| bob-fringe | bob with a straight fringe | any |
+| shoulder | shoulder length, loose | any |
+| long | long and straight | elf |
+| long-wavy | long and wavy | any |
+| ponytail | high ponytail | any |
+| low-tail | low tail at the neck | wizard |
+| pigtails | two pigtails | halfling |
+| bun | top bun | any |
+| buns | two side buns | any |
+| braid | one long braid | elf |
+| braids-two | two braids | dwarf |
+| crown-braid | braid round the head | elf |
+| undercut | shaved sides, long top | human |
+| mohawk | a short crest | dwarf |
+| shaggy | shaggy to the jaw | wizard |
+| wild | big and wild | wizard |
+| swept | swept back | elf |
+| tufts | tufts over the ears | halfling |
+| bald | bald | any |
+| bald-ring | bald crown, ring of hair | wizard |
+| hooded | hair under a hood | wizard |
+
+Accessories (16), one face item plus one facial hair (ruling 14), on the shared head unless noted:
+
+| Id | Accessory | Colour |
+| --- | --- | --- |
+| none | nothing | |
+| freckles | freckles | fixed |
+| blush | rosy cheeks | fixed |
+| glasses-round | round glasses | fixed |
+| glasses-square | square glasses | fixed |
+| monocle | a monocle | fixed |
+| stubble | stubble | hair |
+| moustache | moustache | hair |
+| beard-short | short beard | hair |
+| beard-long | long beard to the chest (wizard) | hair |
+| beard-braided | braided beard (dwarf) | hair |
+| sideburns | sideburns | hair |
+| earring | an earring | fixed |
+| flower | a flower over the ear | fixed |
+| scar | a small scar | fixed |
+| eyepatch | an eyepatch | fixed |
+
+## Open
+
+- The skin tone lists per people: drafted in `src/content/skin-tones.json` (8 a people,
+  data only), for the owner to judge on `bodies-skins.png`. Human and halfling run fair to
+  deep (halflings warmer and rosier); wizard as human plus an ash grey; elf cooler and
+  paler, fair to deep, plus a pale sage and a moon lilac; dwarf ruddy and earthy plus a
+  stone grey.

@@ -7,6 +7,7 @@ import {
   recolourPixels,
   sheetCell,
   bodyFrame,
+  WALK_FRAME_MS,
   WALK_FRAMES,
 } from "../core/body";
 import { PLAYER_LOOK, type PersonLook } from "./art-people";
@@ -79,7 +80,7 @@ export function paintPlayerBody(
 
   DIRS.forEach((dir, row) => {
     for (let frame = 0; frame < WALK_FRAMES; frame++) {
-      const f = bodyFrame(dir, true, frame * 130, false);
+      const f = bodyFrame(dir, true, frame * WALK_FRAME_MS, false);
       const x = frame * BODY_W;
       const y = row * BODY_H;
       body.add(f.name, 0, x, y, BODY_W, BODY_H);

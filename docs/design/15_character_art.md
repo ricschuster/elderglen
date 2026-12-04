@@ -70,9 +70,14 @@ Draw order, back to front:
 ## Walk cycle
 
 - Frames 0 and 2 stand, frames 1 and 3 step. Idle uses frame 0.
-- About 130 ms a frame while moving, about 48 pixels a second.
+- 100 ms a frame while moving, at the player's 80 pixels a second: one step (two
+  frames) per 16 pixel tile. A slide-free stride would need far shorter frames, so the
+  feet slide a little by design.
 - Arms swing opposite to the feet in the front and back views. Legs scissor in
   the side view.
+- A diagonal walk shows the side view: an exact diagonal turns sideways (owner,
+  2026-12-04; Stardew from memory, not checked). Aiming at a diagonal tile still turns
+  vertically.
 
 ## What is saved
 
@@ -168,3 +173,12 @@ feet stay on the old world point. The hat is still its own sprite, now the
 `people-hat-<dir>-<frame>` cell on the same origin and position, tinted as before. Remote
 players pick a frame from their sent facing and from moving between updates. `paintPlayer`
 is gone; villagers still use the 16 by 16 `paintPerson` (moving them is a follow-up).
+
+2026-12-04 (issue #1056 package 2c), walk pass: the step frames 1 and 3 were redrawn so
+the cycle reads as four moments, not two. Down and up: the stepping foot lifts 2 pixels
+on a shorter leg while the other stays planted, and the hands swing 2 pixels each way
+against the body (4 pixels apart), the sleeve following. Side: a wider diagonal scissor
+with the trailing heel up, and the near arm swings 3 pixels forward or back with a
+slanted sleeve. Frames 0 and 2, the faces, hair and hat are unchanged. The frame time
+went from 130 to 100 ms (`WALK_FRAME_MS`, now also used by the sheet build in
+`art-body.ts`), one step per tile at 80 pixels a second.

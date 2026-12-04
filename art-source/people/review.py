@@ -11,7 +11,7 @@ art-source/build/review/:
                    column: the idle frame with the hat on; (b) the down idle
                    frame at 8x beside objects/villager.png at 8x; (c) each layer alone,
                    down idle, at 4x.
-  player-walk.gif  the four directions walking at 4x, 130 ms a frame.
+  player-walk.gif  the four directions walking at 4x, 100 ms a frame (WALK_FRAME_MS).
 
 The recolour here is a stand in for the game's (package 4): step `base` of the ramp
 takes the look colour, darker steps mix toward a dark plum and lighter ones toward a
@@ -143,7 +143,7 @@ def main():
             paste(fr, zoom(stack(layers, row, f, mir), 4), gap + i * (W * 4 + gap), gap)
         frames.append(Image.fromarray(fr, "RGBA").convert("RGB"))
     frames[0].save(os.path.join(OUT, "player-walk.gif"), save_all=True,
-                   append_images=frames[1:], duration=130, loop=0)
+                   append_images=frames[1:], duration=100, loop=0)
     print("wrote build/review/player-body.png and player-walk.gif")
 
 

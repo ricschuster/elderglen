@@ -43,10 +43,20 @@ export function stickVector(
   return { x: (dx / len) * strength, y: (dy / len) * strength };
 }
 
-/** Which way the player faces: the stronger axis of the move, else unchanged. */
-export function facingFrom(move: Vec, current: Facing): Facing {
+/**
+ * Which way the player faces: the stronger axis of the move, else unchanged.
+ * A tie (an exact diagonal) turns vertically, or sideways with `tie` "side".
+ */
+export function facingFrom(
+  move: Vec,
+  current: Facing,
+  tie: "vertical" | "side" = "vertical",
+): Facing {
   if (move.x === 0 && move.y === 0) return current;
-  if (Math.abs(move.x) > Math.abs(move.y)) return move.x > 0 ? "right" : "left";
+  const ax = Math.abs(move.x);
+  const ay = Math.abs(move.y);
+  if (ax > ay || (tie === "side" && ax === ay))
+    return move.x > 0 ? "right" : "left";
   return move.y > 0 ? "down" : "up";
 }
 
