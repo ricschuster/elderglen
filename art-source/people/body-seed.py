@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""body-seed: seeds the player's layers on the note 15 body (issue #1056 package 3).
+"""FROZEN: the PNGs in this folder carry the shape pass of 2026-12-04 (issue #1056, package
+3b: shaped side head and arm, longer legs, lower hat brim). They are the source now. Do
+not rerun this seed, not even with --force: it would erase that hand pass.
+
+body-seed: seeds the player's layers on the note 15 body (issue #1056 package 3).
 
 Writes one indexed PNG per layer into art-source/people/: 4 columns (walk frames 0 to 3)
 by 3 rows (down, right, up) of 16 by 32 cells, 64 by 96 pixels. Left is the right row

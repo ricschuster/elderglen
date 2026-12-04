@@ -148,3 +148,10 @@ issue 133 needs: body, one hair style and a few hats.
   recolourable layers carry `ramp` and `tones` in their name files. No game code uses
   them yet (package 4). A shape pass follows; after it the PNGs are the source and the
   seed is frozen.
+
+2026-12-04 (issue #1056 package 3b), shape pass: the side head got a fringe that slopes
+down toward the face, a rounder back and a profile with brow, nose and chin; the side
+arm swings 2 pixels a step and has a two row shaped hand; the torso lost one plain row
+so the legs are one row longer (head height and feet row unchanged); the down view neck
+and mouth are lighter; the hat is one row shorter, so a little fringe shows under the
+brim. The PNGs are now the source and `body-seed.py` is frozen.
