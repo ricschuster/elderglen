@@ -655,3 +655,37 @@ details (38).
     (git-ignored).
   - Follow-ups: the young oak and birch winter pictures (package 13) in the same bold style;
     stumps and logs on the paint ramp in winter, if the mismatch shows.
+- Package 35b, bare oak and birch shape pass (2026-12-04): the owner's look at package 35
+  ("better on the trees; a few branches still quite thin").
+  - What changed: the crown branches of `objects/oak-winter.png` and `birch-winter.png`
+    are redrawn as hand set lines over the kept drawn trunk and limbs, each line drawn row
+    by row (upright) or column by column (lying) at its own width, so a 2 px branch stays
+    2 px and no stamps pile into blobs. Oak: every branch is 2 px (paint 4 lit on the left
+    or top, paint 2) out to its last fork, tips 1 px and about 3 px long; the crowded left
+    side (eleven tips) is cut to five reaching up; the lower right branch is turned off the
+    right limb so the two no longer run side by side. Birch: the main side branches are 2 px
+    for their first half from the stem, tips 1 px; the branch that filled the crotch by the
+    trunk starts on the left limb instead, one that crossed the right stem is gone, and the
+    right stem's top stays a 1 px twig. Three dead leaves hang under oak tips.
+  - Branch snow: lawn 7 on the top of every branch step that is not upright, with the lawn 0
+    cap over limbs and flat runs as in package 35. On steep 2 px branches (less than 45
+    degrees off upright) the unlit bark pixel under the white turns white too and takes no
+    cap, so the snow sits on brown and reads at 1x instead of vanishing on the snow ground.
+  - Gust layers: wood plus mass still compose to the main pictures with nothing doubled
+    (checked pixel by pixel). The mass map is now the 1 px tips, their snow and the oak's
+    leaves; the 2 px parts sway with the wood.
+  - Freeze: the PNGs are now the source. `objects/oak-winter-seed.py` and
+    `birch-winter-seed.py` refuse to write over them (as the cottage seed does) and take an
+    output folder; given one they still make package 35's pictures. `bare_tree.py`'s
+    `write` takes that folder.
+  - `art/`: only `trees/trees-winter.png` and `trees/trees-parts-winter.png` changed.
+  - Judgement calls: re-stamping package 35's own branch walks at 2 px made dark knots where
+    forks start close, so the lines are set by hand along the same layout, with fewer tips.
+    `px check-all` shows outline counts for these pictures (oak 483, birch 475, against 476
+    and 446 before): the bare trees carry no dark outline by design. The young trees,
+    conifers, stumps and logs are untouched.
+  - Review: `art-source/build/review/bare-trees-v4.png` (per row: package 35, this pass,
+    wood, mass, three overlapping, 4x on snow) and `bare-trees-v4-game.png` (two winter farm
+    woods views, package 35 left, this pass right) (git-ignored).
+  - Follow-ups: the young oak and birch (package 13) in the same style; the owner's look at
+    1x on the tablets for the snow on steep branches.
