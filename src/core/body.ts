@@ -8,7 +8,11 @@ export type BodyDir = "down" | "right" | "up" | "left";
 
 /** Walk frames cycle 0 1 2 3; frame 0 is the idle pose. */
 export const WALK_FRAMES = 4;
-export const WALK_FRAME_MS = 130;
+/**
+ * 100 ms a frame: at the player's 80 px/s that is one step (two frames) per
+ * 16 px tile, the shortest stride that still reads as walking, not flicker.
+ */
+export const WALK_FRAME_MS = 100;
 
 /** Layers back to front. The hat is a separate sprite, so it is not here. */
 export const BODY_LAYERS = [

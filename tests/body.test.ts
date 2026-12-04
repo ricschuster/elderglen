@@ -6,6 +6,7 @@ import {
   recolourPixels,
   sheetCell,
   tone,
+  WALK_FRAME_MS,
 } from "../src/core/body";
 
 describe("bodyFrame", () => {
@@ -13,9 +14,10 @@ describe("bodyFrame", () => {
     expect(bodyFrame("up", false, 5000, false).name).toBe("up-0");
     expect(bodyFrame("left", true, 500, true).name).toBe("left-0");
   });
-  it("cycles 0 1 2 3 at 130 ms a frame while walking", () => {
+  it("cycles 0 1 2 3 at WALK_FRAME_MS a frame while walking", () => {
     const at = (ms: number) => bodyFrame("down", true, ms, false).frame;
-    expect([0, 129, 130, 260, 390, 520, 650].map(at)).toEqual([
+    const t = WALK_FRAME_MS;
+    expect([0, t - 1, t, 2 * t, 3 * t, 4 * t, 5 * t].map(at)).toEqual([
       0, 0, 1, 2, 3, 0, 1,
     ]);
   });
@@ -23,7 +25,9 @@ describe("bodyFrame", () => {
 
 describe("sheetCell", () => {
   it("mirrors the right cell for left", () => {
-    expect(sheetCell(bodyFrame("left", true, 130, false), "hat")).toEqual({
+    expect(
+      sheetCell(bodyFrame("left", true, WALK_FRAME_MS, false), "hat"),
+    ).toEqual({
       key: "people-hat-right-1",
       flip: true,
     });
