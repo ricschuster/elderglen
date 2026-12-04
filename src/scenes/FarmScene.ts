@@ -1228,7 +1228,8 @@ export class FarmScene extends Phaser.Scene {
     const v = marching ? { x: 0, y: 0 } : walking ? tapVector(this, dt) : stick;
     updateAttack(this, parts);
     if (!walking && (v.x !== 0 || v.y !== 0)) cancelTap(this);
-    this.facing = facingFrom(v, this.facing);
+    // A diagonal walk shows the side view (owner, 2026-12-04).
+    this.facing = facingFrom(v, this.facing, "side");
     if (v.x !== 0 || v.y !== 0) this.keyAim();
     const ts = this.map.tileSize;
     const before = { ...this.pos };

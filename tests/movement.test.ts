@@ -53,6 +53,9 @@ describe("facing", () => {
     expect(facingFrom({ x: 1, y: 0.2 }, "up")).toBe("right");
     expect(facingFrom({ x: -0.1, y: -1 }, "down")).toBe("up");
     expect(facingFrom({ x: 0, y: 0 }, "left")).toBe("left");
+    expect(facingFrom({ x: 1, y: 1 }, "up")).toBe("down");
+    expect(facingFrom({ x: 1, y: 1 }, "up", "side")).toBe("right");
+    expect(facingFrom({ x: -1, y: -1 }, "down", "side")).toBe("left");
   });
 
   it("finds the tile in front of the player", () => {

@@ -75,6 +75,9 @@ Draw order, back to front:
   feet slide a little by design.
 - Arms swing opposite to the feet in the front and back views. Legs scissor in
   the side view.
+- A diagonal walk shows the side view: an exact diagonal turns sideways (owner,
+  2026-12-04; Stardew from memory, not checked). Aiming at a diagonal tile still turns
+  vertically.
 
 ## What is saved
 
