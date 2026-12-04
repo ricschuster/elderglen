@@ -51,7 +51,9 @@ import {
   ZONE_MEADOW,
   type MeadowMap,
 } from "../core/meadows";
-import { grownArtKey } from "../core/treeart";
+import { grownArtKey, treeArtOf } from "../core/treeart";
+import { leafLitter, LITTER_STAMPS } from "../core/litter";
+import type { TreeKind } from "../core/map";
 import {
   type AmbientSources,
   ensureAmbientTextures,
@@ -368,6 +370,7 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
   if (!patch) flowerHeads = [];
   const tones = paintGrassTones(env, isGrass, patch);
   paintPathEdges(env, isWater, path, grass, pieces);
+  paintLitter(env, isGrass, isPath);
   // A patch is only the look: no soil layer and no ambient movement.
   if (patch) return true;
 
@@ -802,6 +805,73 @@ let flowerHeads: AmbientSources["flowers"] = [];
  * What the meadows are seeded from (note 119 step 11.6), read from the map: the edge
  * woods and walls of the objects layer, the water, the tree markers and the soil flag.
  */
+/** The fall leaf litter stamps' keys (note 120 package 12); a fall only sheet. */
+const LITTER_KEYS = LITTER_STAMPS.map((f) => "ground-litter-fall-" + f);
+
+/**
+ * Fall leaf litter (note 120 package 12), baked into the ground under the trees and
+ * objects; it does not sway. From the map's grown trees as authored (its tree markers):
+ * a tree felled since keeps its leaves on the ground (they fell before it), and one
+ * planted or grown since drops none until the ground is next painted from the map.
+ */
+function paintLitter(
+  env: MapArtEnv,
+  isGrass: (x: number, y: number) => boolean,
+  isPath: (x: number, y: number) => boolean,
+): void {
+  if (env.season !== "fall") return;
+  const textures = env.scene.textures;
+  if (!LITTER_KEYS.every((k) => textures.exists(k))) return;
+  const stamps = LITTER_KEYS.map(
+    (k) => textures.get(k).getSourceImage() as HTMLCanvasElement,
+  );
+  const objects = env.json.layers.find((l) => l.name === "objects");
+  const prop = (
+    o: { properties?: { name: string; value: unknown }[] },
+    n: string,
+  ) => o.properties?.find((p) => p.name === n)?.value;
+  const trees = (
+    env.json.layers.find((l) => l.name === "markers")?.objects ?? []
+  )
+    .filter(
+      (o) =>
+        (o.class ?? o.type) === "tree" &&
+        ((prop(o, "stage") as number | undefined) ?? 5) >= 5,
+    )
+    .map((o) => ({
+      x: Math.floor(o.x / env.ts),
+      y: Math.floor(o.y / env.ts),
+      art: treeArtOf(prop(o, "kind") as TreeKind | undefined),
+    }));
+  const free = (x: number, y: number) =>
+    !objects || env.tile(x, y, objects) === 0;
+  const placed = leafLitter(
+    {
+      width: env.width,
+      height: env.height,
+      ground: (x, y) => (isGrass(x, y) || isPath(x, y)) && free(x, y),
+      path: isPath,
+      trees,
+    },
+    env.season,
+    env.mapId,
+    stamps,
+  );
+  const ctx = env.ctx;
+  for (const p of placed) {
+    const st = stamps[p.stamp]!;
+    if (!p.flip) {
+      ctx.drawImage(st, p.x, p.y);
+      continue;
+    }
+    ctx.save();
+    ctx.translate(p.x + st.width, p.y);
+    ctx.scale(-1, 1);
+    ctx.drawImage(st, 0, 0);
+    ctx.restore();
+  }
+}
+
 function meadowMapOf(
   env: MapArtEnv,
   isGrass: (x: number, y: number) => boolean,

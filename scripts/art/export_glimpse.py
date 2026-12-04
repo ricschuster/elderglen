@@ -502,6 +502,27 @@ def meadow(rules, pal):
           sizes=sizes)
 
 
+# Fall leaf litter (note 120 package 12, stamps/litter-seed.py): fall only, so no other
+# season's sheets gain keys.
+LITTER = ["litter-a", "litter-b", "litter-c", "litter-d", "litter-e", "litter-f"]
+
+
+def litter(pal):
+    """The fall leaf litter stamps, each at the top left of a cell as big as the largest,
+    as art/ground/ground-litter-fall (keys ground-litter-fall-<stamp>)."""
+    pics = [px.read_indexed(source(os.path.join("stamps", f + ".png"))) for f in LITTER]
+    cw, ch = max(p.shape[1] for p in pics), max(p.shape[0] for p in pics)
+    sheet = np.zeros((ch, cw * len(pics)), np.uint8)
+    names, sizes = [], {}
+    for k, (f, p) in enumerate(zip(LITTER, pics)):
+        key = "ground-litter-fall-" + f
+        sheet[:p.shape[0], k * cw:k * cw + p.shape[1]] = p
+        names.append(key)
+        sizes[key] = [p.shape[1], p.shape[0]]
+    write("ground", "ground-litter-fall", px.to_rgba(sheet, pal), (cw, ch), names,
+          sizes=sizes)
+
+
 def main():
     global SEASON
     for SEASON, variant in SEASONS:
@@ -555,6 +576,8 @@ def export(pal):
     zones(rules, pal)
     decor(rules, pal)
     meadow(rules, pal)
+    if SEASON == "fall":
+        litter(pal)
 
 
 if __name__ == "__main__":

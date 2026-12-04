@@ -1,0 +1,19 @@
+{
+  "cell": [9, 5],
+  "names": [
+    "ground-litter-fall-litter-a",
+    "ground-litter-fall-litter-b",
+    "ground-litter-fall-litter-c",
+    "ground-litter-fall-litter-d",
+    "ground-litter-fall-litter-e",
+    "ground-litter-fall-litter-f"
+  ],
+  "sizes": {
+    "ground-litter-fall-litter-a": [7, 4],
+    "ground-litter-fall-litter-b": [9, 5],
+    "ground-litter-fall-litter-c": [4, 3],
+    "ground-litter-fall-litter-d": [8, 4],
+    "ground-litter-fall-litter-e": [6, 4],
+    "ground-litter-fall-litter-f": [8, 4]
+  }
+}
