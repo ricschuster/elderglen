@@ -610,3 +610,12 @@ details (38).
   - Woods floor multiply winter `rgb(172, 180, 212)` to `rgb(205, 212, 235)`: shaded snow, no grey band.
   - Review: `art-source/build/review/snow-shadows.png` (git-ignored). Hedges not found as a separate
     drawn object in the shadow call sites, so not separately handled.
+- Package 34, winter grass teal with frost (2026-12-04): ruling 6 of the snow redo.
+  - Tall grass: `tallgrass-a..c-winter.png` redrawn by `objects/tallgrass-seed.py` (`draw_winter`): a
+    full rounded clump of packed one pixel blades, body dark to mid teal (`needle` 1 to 5, base
+    rows 1 and 2), the upper third frosted lilac (`lawn` 1 and 0, a lawn 3 tip pixel here and
+    there). Replaces the straw blades of packages 14 and 23. Spring, summer and fall untouched.
+  - Meadow tufts: new winter siblings `stamps/tuft-a..d-winter.png` (`stamps/tuft-winter-seed.py`),
+    same size and shape as the spring tufts, same teal and frost scheme, found by `source()`.
+  - No new colours: the needle and lawn ramps carry it. `ground-meadow-winter.png` and
+    `objects-winter.png` re-exported. Review sheet `art-source/build/review/winter-grass.png`.
