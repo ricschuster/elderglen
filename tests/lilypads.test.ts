@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deepWater, lilyPads } from "../src/core/lilypads";
+import { deepWater, lilyPads, padsFloat } from "../src/core/lilypads";
 import { maps } from "../src/content/maps";
 
 const TS = 16;
@@ -10,6 +10,15 @@ const pond =
     x >= x0 && x <= x1 && y >= y0 && y <= y1;
 
 describe("lily pads (note 119 step 11.5)", () => {
+  it("do not float on the frozen pond in winter", () => {
+    expect(["spring", "summer", "fall", "winter"].map(padsFloat)).toEqual([
+      true,
+      true,
+      true,
+      false,
+    ]);
+  });
+
   it("are the same every time for the same water", () => {
     const water = pond(2, 2, 17, 14);
     expect(lilyPads(20, 18, TS, water, 5)).toEqual(

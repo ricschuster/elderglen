@@ -9,7 +9,14 @@ SEASONS: spring on `home`, summer on `home-summer`, fall on `home-fall`, winter 
 `home-winter` (note 119 step 12.11, note 120 package 2: the spring pictures recoloured,
 ADR 0019 seasons as variants). The tables below name the spring keys; the other seasons'
 sheets have the same layout, the season in place of `spring` in every sheet name and key
-(art/trees/trees-summer.png, tree-oak-grown-fall, and so on). Rerunnable and deterministic: the same
+(art/trees/trees-summer.png, tree-oak-grown-fall, and so on).
+
+Per-season pictures (note 120 package 4): every source is read through source(), so a
+source `X.png` with a sibling `X-<season>.png` (objects/oak-winter.png) gives that season's
+sheets the sibling instead; the other seasons keep the shared `X.png`, recoloured. A
+tree's sibling brings its own gust layers (oak-winter-wood.png, oak-winter-mass.png). A
+new season picture is only a new file; keys, cells and anchors stay those of `X.png`
+(the cell grows if the sibling is larger). Rerunnable and deterministic: the same
 sources always give byte identical files. `npm run art:export` runs it and then Prettier
 over the name files.
 
@@ -133,6 +140,15 @@ SEASON = "spring"  # the season being written; write() renames the spring keys t
 def seasoned(key):
     """A spring sheet name or key renamed to the season being written."""
     return key if SEASON == "spring" else key.replace("spring", SEASON, 1)
+
+
+def source(rel):
+    """The absolute path of the source picture `rel` (a path under art-source/) for the
+    season being written: its sibling `<name>-<season>.png` if there is one (note 120
+    package 4, objects/oak-winter.png), else the shared `rel`."""
+    stem, ext = os.path.splitext(rel)
+    own = os.path.join(SRC, f"{stem}-{SEASON}{ext}")
+    return own if os.path.exists(own) else os.path.join(SRC, rel)
 with open(os.path.join(SRC, "terrain", "meadow-stamps.json")) as _f:
     MEADOW = json.load(_f)
 COLUMNS = 16  # note 115: 16 cells to a row
@@ -313,7 +329,7 @@ def write(family, name, rgba, cell, names, anchors=None, sizes=None):
 def objects(family, name, items, pal):
     """One sheet of objects with a common cell (the largest picture), anchors moved
     into cell coordinates."""
-    pics = [px.read_indexed(os.path.join(SRC, p)) for _, p, _ in items]
+    pics = [px.read_indexed(source(p)) for _, p, _ in items]
     cell = (max(p.shape[1] for p in pics), max(p.shape[0] for p in pics))
     sheet, offsets = pack(pics, cell)
     anchors = {key: [ax + ox, ay + oy]
@@ -330,10 +346,11 @@ def tree_parts(pal):
     full picture."""
     items, pics = [], []
     for key, src, anchor in TREES:
-        full = px.read_indexed(os.path.join(SRC, src))
-        stem = os.path.splitext(src)[0]
-        wood = px.read_indexed(os.path.join(SRC, stem + "-wood.png"))
-        mass = px.read_indexed(os.path.join(SRC, stem + "-mass.png"))
+        path = source(src)  # a season's own picture brings its own layers
+        full = px.read_indexed(path)
+        stem = os.path.splitext(path)[0]
+        wood = px.read_indexed(stem + "-wood.png")
+        mass = px.read_indexed(stem + "-mass.png")
         if not (full.shape == wood.shape == mass.shape):
             raise SystemExit(f"tree parts: {src} and its layers differ in size")
         crown_mask = (mass > 0) & (full > 0)
@@ -355,7 +372,7 @@ def tree_parts(pal):
 
 def crops(pal):
     """The crop stages and the bin, then each ripe picture's tint mask (step 11.4)."""
-    pics = [px.read_indexed(os.path.join(SRC, p)) for _, p in CROPS]
+    pics = [px.read_indexed(source(p)) for _, p in CROPS]
     by_key = dict(zip((k for k, _ in CROPS), pics))
     root = np.array([px.RAMP_OF[i] == "root" for i in range(len(px.NAMES))])
     step = np.array([px.STEP_OF[i] or 0 for i in range(len(px.NAMES))])
@@ -389,7 +406,7 @@ def crops(pal):
 
 
 def ground(g, src, recolour, rules, pal):
-    idx, cell, names = px.read_sheet(os.path.join(SRC, src))
+    idx, cell, names = px.read_sheet(source(src))
     if recolour:
         idx = px.recolour_lut(rules["recolour"][recolour])[idx]
     cells = px.sheet_cells(idx, cell, names)
@@ -399,7 +416,7 @@ def ground(g, src, recolour, rules, pal):
 
 
 def lip(g, src, recolour, rules, pal):
-    idx, cell, names = px.read_sheet(os.path.join(SRC, src))
+    idx, cell, names = px.read_sheet(source(src))
     if recolour:
         idx = px.recolour_lut(rules["recolour"][recolour])[idx]
     idx = px.step_lut(rules["lip"]["step_down"])[idx]
@@ -410,7 +427,7 @@ def lip(g, src, recolour, rules, pal):
 
 
 def shade(g, src):
-    idx, cell, names = px.read_sheet(os.path.join(SRC, src))
+    idx, cell, names = px.read_sheet(source(src))
     cells = px.sheet_cells(idx, cell, names)
     sheet, _ = pack([cells[n] for n in names], cell)
     rgba = np.zeros((*sheet.shape, 4), np.uint8)
@@ -450,7 +467,7 @@ def zones(rules, pal):
 def decor(rules, pal):
     """The grass decor stamps, each at the top left of a cell as big as the largest."""
     files = list(rules["decor"]["grass"]["stamps"])
-    pics = [px.read_indexed(os.path.join(SRC, "stamps", f)) for f in files]
+    pics = [px.read_indexed(source(os.path.join("stamps", f))) for f in files]
     cw, ch = max(p.shape[1] for p in pics), max(p.shape[0] for p in pics)
     sheet = np.zeros((ch, cw * len(pics)), np.uint8)
     names, sizes = [], {}
@@ -470,7 +487,7 @@ def meadow(rules, pal):
     decor does not have, each at the top left of a cell as big as the largest."""
     have = set(rules["decor"]["grass"]["stamps"])
     files = list(MEADOW["tufts"]) + [f for f in MEADOW["flowers"] if f not in have]
-    pics = [px.read_indexed(os.path.join(SRC, "stamps", f)) for f in files]
+    pics = [px.read_indexed(source(os.path.join("stamps", f))) for f in files]
     cw, ch = max(p.shape[1] for p in pics), max(p.shape[0] for p in pics)
     sheet = np.zeros((ch, cw * len(pics)), np.uint8)
     names, sizes = [], {}
@@ -482,6 +499,27 @@ def meadow(rules, pal):
     if len(pics) > COLUMNS:
         raise SystemExit("meadow: more stamps than one sheet row")
     write("ground", "ground-meadow-spring", px.to_rgba(sheet, pal), (cw, ch), names,
+          sizes=sizes)
+
+
+# Fall leaf litter (note 120 package 12, stamps/litter-seed.py): fall only, so no other
+# season's sheets gain keys.
+LITTER = ["litter-a", "litter-b", "litter-c", "litter-d", "litter-e", "litter-f"]
+
+
+def litter(pal):
+    """The fall leaf litter stamps, each at the top left of a cell as big as the largest,
+    as art/ground/ground-litter-fall (keys ground-litter-fall-<stamp>)."""
+    pics = [px.read_indexed(source(os.path.join("stamps", f + ".png"))) for f in LITTER]
+    cw, ch = max(p.shape[1] for p in pics), max(p.shape[0] for p in pics)
+    sheet = np.zeros((ch, cw * len(pics)), np.uint8)
+    names, sizes = [], {}
+    for k, (f, p) in enumerate(zip(LITTER, pics)):
+        key = "ground-litter-fall-" + f
+        sheet[:p.shape[0], k * cw:k * cw + p.shape[1]] = p
+        names.append(key)
+        sizes[key] = [p.shape[1], p.shape[0]]
+    write("ground", "ground-litter-fall", px.to_rgba(sheet, pal), (cw, ch), names,
           sizes=sizes)
 
 
@@ -497,36 +535,36 @@ def export(pal):
     tree_parts(pal)
     young = []
     for key, src in YOUNG:
-        h, w = px.read_indexed(os.path.join(SRC, src)).shape
+        h, w = px.read_indexed(source(src)).shape
         young.append((key, src, (w // 2, h - 1)))
     objects("trees", "young-spring", young, pal)
     objects("buildings", "buildings-spring", BUILDINGS, pal)
     objects("buildings", "greenhouse-spring", GREENHOUSE, pal)
     clutter = []
     for key, src in CLUTTER:
-        h, w = px.read_indexed(os.path.join(SRC, src)).shape
+        h, w = px.read_indexed(source(src)).shape
         clutter.append((key, src, (w // 2, h - 1)))
     objects("objects", "objects-spring", clutter, pal)
     cliff = []
     for key, src in CLIFF:
-        h, w = px.read_indexed(os.path.join(SRC, src)).shape
+        h, w = px.read_indexed(source(src)).shape
         cliff.append((key, src, (w // 2, h - 1)))
     objects("objects", "cliff-spring", cliff, pal)
     boundary = []
     for key, src in BOUNDARY:
-        h, w = px.read_indexed(os.path.join(SRC, src)).shape
+        h, w = px.read_indexed(source(src)).shape
         boundary.append((key, src, (w // 2, h - 1)))
     objects("objects", "boundary-spring", boundary, pal)
     crops(pal)
     lilies = []
     for key, src in LILIES:
-        h, w = px.read_indexed(os.path.join(SRC, src)).shape
+        h, w = px.read_indexed(source(src)).shape
         # The leaf's middle: the picture less its one row of water shade.
         lilies.append((key, src, (w // 2, (h - 1) // 2)))
     objects("objects", "lilies-spring", lilies, pal)
     ambient = []
     for key, src in AMBIENT:
-        h, w = px.read_indexed(os.path.join(SRC, src)).shape
+        h, w = px.read_indexed(source(src)).shape
         # The lit panes anchor at their top left pixel, the rest at the bottom centre.
         ambient.append((key, src, (0, 0) if key == "cottage-lit-spring" else (w // 2, h - 1)))
     objects("objects", "ambient-spring", ambient, pal)
@@ -538,6 +576,8 @@ def export(pal):
     zones(rules, pal)
     decor(rules, pal)
     meadow(rules, pal)
+    if SEASON == "fall":
+        litter(pal)
 
 
 if __name__ == "__main__":

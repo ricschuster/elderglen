@@ -193,3 +193,135 @@ colour) reads too red in fall.
   - Look script: `LOOK_SEASONS=1 LOOK_P3=1 node scripts/playtest/look-grass.mjs` shoots west
     woods, cliff, meadow and yard.
   - Review: `art-source/build/review/seasons-p3.png` (git-ignored).
+- Package 4, bare winter oak (2026-12-03): the first winter picture (ruling 9).
+  - Mechanism: `scripts/art/export_glimpse.py` reads every source through `source()`; a
+    source `X.png` with a sibling `X-<season>.png` gives that season's sheets the sibling,
+    the other seasons keep `X.png` recoloured. A tree's sibling brings its own gust layers
+    (`X-<season>-wood.png`, `X-<season>-mass.png`). Later pictures are new files only;
+    spring, summer and fall sheets stayed byte identical.
+  - Picture: `art-source/objects/oak-winter.png` (48 by 72, anchor 24, 71, as the oak),
+    seeded by `objects/oak-winter-seed.py`: the drawn limbs of `oak-wood.png` kept,
+    branches grown from their ends into the oak's crown outline (space colonisation, rim
+    points so the twigs reach the outline), then a second, finer growth (many points,
+    densest at the rim) so 1 px twigs branch on into a lacy dome filling the leafy oak's
+    outline. A twig leaves its branch at 50 degrees at most, so no square spurs. Bark ramp
+    only: main limbs two pixels lit left (B4 over B2), twigs B3 to B2, tips B1 for a dark
+    lacy fringe, and a faint haze of single B3 to B5 pixels between the twigs so the
+    crown has mass at 1x. 22 dead leaf pixels on the `leaf` ramp hang on, sparse.
+  - Gust: the mass map is the thin twigs, the haze and the leaves, so only the outer
+    twigs bend; the wood layer is the rest (the limbs stay still, no doubled limbs).
+  - Judgement calls: generated, not hand drawn; one polish pass after review (the first
+    pass read as a dead tree: too sparse, square stubs). No outline on the twigs (the
+    drawn limbs have none either).
+  - Review: `art-source/build/review/bare-oak.png` (git-ignored): spring oak, dead leaf
+    oak, bare oak at 4x on snow, and a winter crop of the farm woods in game.
+- Package 5, bare winter birch (2026-12-03): the second winter picture (ruling 9).
+  - Picture: `art-source/objects/birch-winter.png` (36 by 80, the anchor of `birch.png`) with
+    `-wood` and `-mass`, seeded by `objects/birch-winter-seed.py`, the oak's method adapted:
+    the white trunk and drawn limbs stay as drawn; fine 1 px twigs grow from the limb ends
+    into the leafy birch's crown outline, with a downward pull so the tips droop (silver
+    birch). Twigs leave at 50 degrees at most; bark ramp only (B3 to B2, tips B1) and a
+    faint haze of single pixels. No dead leaves.
+  - Gust: the mass map is the twigs and the haze; the wood layer is the rest.
+  - Judgement calls: generated; one fill pass after review (the first was too sparse).
+  - Review: `art-source/build/review/bare-birch.png` and `bare-birch-game.png` (git-ignored).
+- Package 6, bare winter hedge (2026-12-03): the third winter picture (ruling 9).
+  - Pictures: `art-source/objects/hedgerow-winter.png`, `hedgerow-v2-winter.png`,
+    `hedgerow-end-l-winter.png` and `hedgerow-end-r-winter.png` (16 by 32, the silhouette
+    of the leafy pieces), seeded by `objects/hedgerow-winter-seed.py`. The leafy hedge's
+    form is kept: its outline on bark B0, rounded lobes and end corners, light-top and
+    dark-base shading (each leaf step maps to a bark step). Twig strokes carry the lit
+    grey-brown (B3, B4, leaf 4 and 5) on each lobe's upper side; gaps and base are dark
+    (B0, B1). A 1 to 2 px snow dusting (lawn ramp) on the lobe tops; three dead leaves.
+  - Seams: the twig field is one strip with period 32 columns (a is columns 0 to 15, b is 16
+    to 31), so a-b-a-b tiles unbroken; the left end takes 16 to 31, the right end 0 to 15.
+  - Mass: the game does not read the `hedgerow-mass` layers (only trees have gust layers),
+    so there are no `-mass` siblings. Only `boundary-winter.png` changed in `art/`.
+  - Judgement calls: generated; rebuilt once after review: the first version (a uniform
+    dark tangle with vertical stems) read as an earth bank, so the second follows the leafy
+    form per lobe. Snow on hedge tops is in keeping with ruling 9.
+  - Review: `art-source/build/review/bare-hedge.png` and `bare-hedge-game.png` (git-ignored).
+- Package 7, snow on the pine and yew (2026-12-03): the fourth winter picture (ruling 9).
+  - Pictures: `art-source/objects/pine-winter.png` (48 by 80) and `yew-winter.png` (48 by
+    64), anchors as the originals, with `-wood` (the original's) and `-mass` siblings, seeded
+    by `objects/conifer-winter-seed.py` from the spring pictures. The needle pads stay as
+    drawn; each pad top (a chain of top pixels, its upper envelope, so snow bridges the
+    notches between clumps) carries a lawn ramp cap: lawn 7 on top, lawn 5, a lawn 3 shade,
+    1 to 3 px, thickest mid pad, 1 px on clump flanks, and a dark needle line under it. The
+    thickest middles rise 1 px above the pad; cap ends and lone spikes keep the outline.
+    Lower pads carry less. The mass map gains the snow pixels added above the pads.
+  - Judgement calls: generated; the yew, one rounded crown, gets a cap on its dome only (no
+    snow flecks inside, they read as noise). Only the winter tree sheets changed in `art/`.
+  - Review: `art-source/build/review/snow-conifers.png` and `snow-conifers-game.png`
+    (git-ignored).
+
+- Package 8, snow on the thatch, fence and wall tops (2026-12-03): the fifth winter picture (ruling 9).
+  - Pictures: winter siblings `cottage-winter.png`, `fence-post-winter.png`, `-v2`,
+    `fence-rail-winter.png` and the six `drystone-wall*-winter.png`, seeded by
+    `objects/snow-caps-winter-seed.py`. Cottage: a lawn ramp blanket on the main roof with a
+    ragged lower edge and a clean white ridge (outline above kept), shaded lawn 5 and lawn 3
+    toward the right (shadow) side; a broken lip of snow at the eaves over a dark thatch line,
+    a few gaps, small caps on the porch roof and chimney. Only thatch pixels change, so
+    `cottage-lit.png` still lines up. Posts 1 to 2 px caps, rails a 1 px line, walls a 1 to 3
+    px cap on the top stones (1 px at the edge columns so they tile; the side pieces snow
+    their lit stone pixels per pixel).
+  - Judgement calls: generated; the hedge pieces are untouched. Only the winter buildings and
+    boundary sheets changed in `art/`.
+  - Review: `art-source/build/review/snow-caps.png` and `snow-caps-game.png` (git-ignored).
+
+- Package 9, pond ice (2026-12-03): the sixth winter picture (ruling 9).
+  - Picture: the winter water sibling `art-source/terrain/water-spring-winter.png` (and its
+    names file), seeded by `terrain/water-winter-seed.py` from `water-spring.png`. In each
+    dual grid piece a band of ice 2 or 3 px wide lies past the bank's dark outline (the edge
+    pieces hold only 4 px of water there, and must still meet open water), wavy on the open
+    side, water 6 body with a water 7 rim and a few water 5 cracks; the open middle stays
+    water 3. Floes (3 by 2 px) sit in open water in full-v4 to full-v6. The wave is zero at
+    each piece's ends and the distance to the bank is taken on the edge padded piece, so
+    pieces still join (checked on every pair that joined in spring). The lip sheet reads the
+    same source and was re-exported.
+  - Lily pads: none in winter (`padsFloat` in `src/core/lilypads.ts`, used in
+    `art-terrain.ts`); the spring sheet's lily stamp pixels are painted over in the sibling.
+  - Judgement calls: generated; floes only in the full variants, since the edge pieces have
+    no water past the band. Only the winter water ground and lip sheets changed in `art/`.
+  - Review: `art-source/build/review/pond-ice.png` and `pond-ice-game.png` (git-ignored).
+- Package 10, spring hawthorn blossom (2026-12-03): the hedgerow blossom (ruling 8, ruling 9).
+  - Pictures: `art-source/objects/hedgerow-spring.png`, `hedgerow-v2-spring.png`,
+    `hedgerow-end-l-spring.png` and `hedgerow-end-r-spring.png` (16 by 32), seeded by
+    `objects/hedgerow-spring-seed.py` from the leafy pieces, which stay the summer and fall art.
+    Clusters of 2 to 4 px in the linen ramp (core 4, cream 3, pale pink-white 2, shaded
+    underside 1), densest on the lit upper half of each lobe and thin below, about a third of
+    the lit leaf surface; a few fresh pale leaf tips (leaf 5, 6) on the top edge. The outline
+    (leaf 0) is never covered.
+  - Seams: one periodic 32 column strip as the winter hedge, so a-b-a-b tiles and clusters
+    cross the piece edges. `export_glimpse.py` `source()` already picks `-spring` siblings.
+    Only `art/objects/boundary-spring.png` changed in `art/`.
+  - Review: `art-source/build/review/hawthorn.png` and `hawthorn-game.png` (git-ignored).
+- Package 11, summer seed heads (2026-12-03): seed head grass in the summer meadows (ruling 9).
+  - Pictures: `art-source/stamps/tuft-a-summer.png` to `tuft-d-summer.png`, written by
+    `stamps/meadow-summer-seed.py` from the spring tufts, which stay the other seasons' art.
+    Each has 2 to 4 one pixel stems rising 3 to 5 px above its blades, some leaning, ending in
+    oat heads (2 by 3), foxtail heads (1 by 2) and nodding heads, on the `meadow` ramp (light
+    left, darker step on the shaded side). Flower stamps unchanged.
+  - Cells: the summer tufts are 2 to 5 px taller (grown upward, same width). Stamps are placed
+    by their top left, so the painter lifts a summer tuft by the rows it grew (`tuftLift` in
+    `src/core/meadows.ts`, applied in `art-terrain.ts`), and its base stays where the spring
+    tuft's is; the placement grid and the grass check are unchanged. Only
+    `art/ground/ground-meadow-summer.png` and `.json` changed in `art/`.
+  - Review: `art-source/build/review/seed-heads.png` and `seed-heads-game.png` (git-ignored).
+- Package 12, fall leaf litter (2026-12-03): fallen leaves in fall (ruling 9).
+  - Pictures: `art-source/stamps/litter-a.png` to `litter-f.png`, drawn as letter grids by
+    `stamps/litter-seed.py`: single leaves of 1 to 2 px and drifts of 3 to 4 px on the
+    `leaf` ramp (russet and brown in `home-fall`), a darker `leaf` step under each for its
+    shadow; `litter-e` and `litter-f` are birch leaves on the light `leaf` and `emerald`
+    steps (dull gold). Exported for fall only, as `art/ground/ground-litter-fall`; no other
+    sheet changed.
+  - Placement: `leafLitter` in `src/core/litter.ts`, seeded by the map id, none but in fall.
+    One try per 5 px square, kept with a chance of 1 at an oak or birch trunk falling to 0 at
+    1.5 tiles (gold stamps under a birch), none under the pine or yew, and 2.5 percent on a
+    path tile; on grass, path and bare earth, off objects and the farmland. Even on all
+    sides: the wind blows both ways, so there is no downwind side.
+  - Drawing: baked into the ground after the path edges (`paintLitter` in `art-terrain.ts`),
+    under the meadow chunks, trees and objects; it does not sway. Trees come from the map's
+    tree markers (grown, stage 5), not the live farm state: a tree felled since keeps its
+    leaves on the ground, and one grown since drops none until the ground is next painted.
+  - Review: `art-source/build/review/leaf-litter.png` and `leaf-litter-game.png` (git-ignored).

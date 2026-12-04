@@ -1,5 +1,5 @@
 {
-  "cell": [7, 9],
+  "cell": [7, 11],
   "names": [
     "ground-meadow-summer-tuft-a",
     "ground-meadow-summer-tuft-b",
@@ -14,10 +14,10 @@
     "ground-meadow-summer-flowers-hawkweed"
   ],
   "sizes": {
-    "ground-meadow-summer-tuft-a": [5, 6],
-    "ground-meadow-summer-tuft-b": [7, 8],
-    "ground-meadow-summer-tuft-c": [4, 5],
-    "ground-meadow-summer-tuft-d": [6, 6],
+    "ground-meadow-summer-tuft-a": [5, 8],
+    "ground-meadow-summer-tuft-b": [7, 11],
+    "ground-meadow-summer-tuft-c": [4, 9],
+    "ground-meadow-summer-tuft-d": [6, 10],
     "ground-meadow-summer-flowers-poppy": [7, 6],
     "ground-meadow-summer-flowers-clover": [5, 5],
     "ground-meadow-summer-flowers-daisy": [5, 6],
