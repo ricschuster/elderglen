@@ -132,7 +132,27 @@ Nothing yet.
   heart events, a festival, the spouse, the hall ceremony, a letter). Claude drafts them in a
   writing package; the owner edits. Placeholder text until then.
 
-## Draft part lists (for the owner to strike and add)
+- **Ruling 14:** The lists below are kept as drafted (owner, 2026-12-04). Accessories fill two
+  slots: one face item (freckles, rosy cheeks, glasses, monocle, earring, flower, scar,
+  eyepatch) and one facial hair (stubble, moustache, beards, sideburns), each may be none.
+
+## Body rulings after the first lineup (owner, 2026-12-04)
+
+The first lineup (`bodies-lineup.png`, package 2d) showed the shared head straining:
+
+- **Ruling 15:** The cell grows to **16 by 36** for every body sheet (four rows of headroom).
+  Elves stand about 3 rows above humans, and hats are not cut. The game anchors at the feet,
+  so the approved sheets only gain empty rows on top. This replaces note 15's 16 by 32.
+- **Ruling 16:** Halflings keep the shared head and get **adult cues on the body:** a stockier
+  build, a rounder belly, broader hands and feet, a slightly wider torso, so they do not read
+  as children.
+- **Ruling 17:** Wizards get **a lean fifth fit:** thinner, slightly stooped, long arms, their
+  own clothes fit. Five fits: tall (elf), middle (human), lean (wizard), short (halfling),
+  short and broad (dwarf).
+- **Ruling 18:** **A stronger female cue:** the hands move 1 pixel out on female bodies so the
+  hips widen a pixel, with the narrower shoulders. Clothes take a female mask per fit.
+
+## Part lists (kept, ruling 14)
 
 Hairstyles (30), all on the one shared head; "any" means no people leans to it:
 
@@ -169,7 +189,7 @@ Hairstyles (30), all on the one shared head; "any" means no people leans to it:
 | bald-ring | bald crown, ring of hair | wizard |
 | hooded | hair under a hood | wizard |
 
-Accessories (16), one at a time, on the shared head unless noted:
+Accessories (16), one face item plus one facial hair (ruling 14), on the shared head unless noted:
 
 | Id | Accessory | Colour |
 | --- | --- | --- |
@@ -192,7 +212,6 @@ Accessories (16), one at a time, on the shared head unless noted:
 
 ## Open
 
-- The owner's pick from the two lists above.
 - The skin tone lists per people: drafted in `src/content/skin-tones.json` (8 a people,
   data only), for the owner to judge on `bodies-skins.png`. Human and halfling run fair to
   deep (halflings warmer and rosier); wizard as human plus an ash grey; elf cooler and
