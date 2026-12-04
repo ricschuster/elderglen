@@ -434,3 +434,17 @@ Not in this pass: trodden snow on the paths and the rest of ruling 9's later lis
     tops carry white (lawn 7) over a lawn 5 row, sometimes a lawn 4 under that.
   - Review: `art-source/build/review/bare-hedge-v2.png` (first and rerun versions, a run of
     five pieces, 4x) and `bare-hedge-v2-game.png` (east edge hedge, first version and rerun) (git-ignored).
+- Package 18, wider pond ice (2026-12-03): W5 of the winter pass.
+  - Built: `src/core/pondice.ts` (`pondIce`, pure, unit tested in `tests/pondice.test.ts`) turns
+    a pond's smoothed outline mask (`PondShape.inside`) into a wide ice shelf; `paintPondIce` in
+    `art-terrain.ts` bakes it over the water after the edge pieces, in winter only. `distance`
+    in `pondshape.ts` is now exported (uncapped use).
+  - Shelf: from 8 px inside the outline (past the edge piece's own ice rows) to about 17 px
+    (a tile from the bank), the inner edge wavy by two value noises (swing 7 px), rim of water
+    7 on the open side, body water 6 with pale flecks and 2 px water 5 cracks. Colours are read
+    from the edge piece's ice rows, so the shelf joins the band in the piece.
+  - Small ponds freeze over; a pond whose deepest point is 22 px or more from the bank keeps an
+    open core of 3 px. Glints are not drawn on water tiles that touch land in winter. Fish and
+    gameplay are unchanged.
+  - Review: `art-source/build/review/pond-ice-v2-game.png` (before left, after right; the big
+    farm pond above, the small pond below) (git-ignored).

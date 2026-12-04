@@ -8,8 +8,15 @@ import {
 import { floorShade } from "../core/floorshade";
 import { placeGround, type PlacedPiece } from "../core/dualgrid";
 import { pathEdge, WEAR_BARE, WEAR_FLECK, type Pebble } from "../core/pathedge";
-import { pondShapes } from "../core/pondshape";
+import { pondShapes, type PondShape } from "../core/pondshape";
 import { paintPondEdges } from "./pond-edge";
+import {
+  ICE_BODY,
+  ICE_CRACK,
+  ICE_RIM,
+  ICE_SPECK,
+  pondIce,
+} from "../core/pondice";
 import { isFarmMap } from "../core/farmtypes";
 import {
   type Margin,
@@ -285,7 +292,21 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
       draw(env.ctx, water, glimpseSheets(WATER_SHEETS, env.season).water);
     if (lilies.length === LILY_KEYS.length && padsFloat(env.season))
       pads = drawLilies(env, isWater);
-    glints = drawGlints(env, isWater, seed, pads);
+    // Winter: no glints on the ice shelf, which lies on the water tiles next to land.
+    const shelf = (x: number, y: number) => {
+      for (let dy = -1; dy <= 1; dy++)
+        for (let dx = -1; dx <= 1; dx++)
+          if (!isWater(x + dx, y + dy)) return true;
+      return false;
+    };
+    glints = drawGlints(
+      env,
+      env.season === "winter"
+        ? (x, y) => isWater(x, y) && !shelf(x, y)
+        : isWater,
+      seed,
+      pads,
+    );
   } else stampPlaceholder(env, TILES_KEY, [TILE.water]);
 
   // The lip (rules `lip`): what lies under the grass shade mask, one step down. RGBA
@@ -367,6 +388,8 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
       layer(lawn, glimpseSheets(GROUND_SHEETS, env.season).grass),
     );
   }
+  if (smooth && env.season === "winter")
+    paintPondIce(env, shapes, texturePixels(env, edgeKey), seed);
   if (!patch) flowerHeads = [];
   const tones = paintGrassTones(env, isGrass, patch);
   paintPathEdges(env, isWater, path, grass, pieces);
@@ -807,6 +830,45 @@ let flowerHeads: AmbientSources["flowers"] = [];
  */
 /** The fall leaf litter stamps' keys (note 120 package 12); a fall only sheet. */
 const LITTER_KEYS = LITTER_STAMPS.map((f) => "ground-litter-fall-" + f);
+
+/**
+ * Winter pond ice (note 120 W5), baked over the water inside each pond's outline, after
+ * the edge pieces: the shelf `pondIce` lays, in the winter water ramp's own steps (water
+ * 6 body, 7 rim, 5 cracks), read from the left column of the edge piece's ice rows so
+ * the shelf joins the band in the piece.
+ */
+function paintPondIce(
+  env: MapArtEnv,
+  shapes: readonly PondShape[],
+  edge: ImageData,
+  seed: number,
+): void {
+  const at = (row: number) => {
+    const i = row * edge.width * 4;
+    return [edge.data[i]!, edge.data[i + 1]!, edge.data[i + 2]!];
+  };
+  // Rows 12, 13 and 14 of the edge piece: water 6, water 7 and water 5.
+  const colour = {
+    [ICE_BODY]: at(12),
+    [ICE_RIM]: at(13),
+    [ICE_CRACK]: at(14),
+    [ICE_SPECK]: at(13),
+  };
+  for (const shape of shapes) {
+    const { x0, y0, w, h } = shape;
+    const ice = pondIce(shape.inside, w, h, x0, y0, seed);
+    const out = env.ctx.getImageData(x0, y0, w, h);
+    for (let i = 0; i < w * h; i++) {
+      const c = colour[ice[i] as keyof typeof colour];
+      if (!c) continue;
+      out.data[i * 4] = c[0]!;
+      out.data[i * 4 + 1] = c[1]!;
+      out.data[i * 4 + 2] = c[2]!;
+      out.data[i * 4 + 3] = 255;
+    }
+    env.ctx.putImageData(out, x0, y0);
+  }
+}
 
 /**
  * Fall leaf litter (note 120 package 12), baked into the ground under the trees and
