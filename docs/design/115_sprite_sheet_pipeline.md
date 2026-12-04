@@ -53,7 +53,7 @@ facings and a four frame walk.
    then runs the code painters only for keys no sheet gave. A family moves when its sheet is
    committed; its painter is deleted once the sheet covers every key. The game never shows a
    missing picture during the move.
-5. **Seeding.** A one-time export script (`scripts/art/export-sheets.mjs`) runs the game in a
+5. **Seeding.** A one-time export script (`scripts/art/export-sheets.mjs`, deleted after step 2) ran the game in a
    headless browser, takes every painted canvas texture and writes the first sheets and their
    name files. After that the sheets are the source and the script is not run again over them
    (as with the map generators, ADR 0014).
@@ -214,3 +214,14 @@ strips, small ambient bits (303 keys, outside the 16 by 16 families) and the map
 at run time); no key had more than one frame or changed with season, since the trees that change by
 season are already in the version 10 sheets. The painters stay as the fallback until the next package
 deletes them, and "glimpse art off" now skips only the version 10 folders.
+
+Step 2, second half (2026-12-04): the painters for the 963 seeded keys are deleted, so those families
+read only from the sheets. `src/scenes/art*.ts` went from 8563 to 3449 lines: `art-crops.ts` (1296)
+is gone, `art.ts` 2516 to 539, `art-goods.ts` 915 to 147, `art-fish.ts` 420 to 63, `art-creatures.ts`
+359 to 17, `art-shell.ts` 255 to 32, `art-tools.ts` 164 to 13. The look tables (shapes, palettes) went
+with them; what stays is the key helpers and plain id sets (`FISH_IDS`, `SHELL_IDS`, `GOOD_IDS`) that
+`iconKey` uses, with a test that every id's key is in an item sheet's name file. Still painting, because
+the sheets do not give them: the tile strip, the player, the people, the animals, soil, the UI frame,
+and the map, ambient and shadow canvases. The export script and `npm run art:seed` are deleted with
+`--verify` (it needs the painters). Proof: the set of 3876 texture keys (random-id canvases aside) and
+every size after the farm scene starts was the same before and after.
