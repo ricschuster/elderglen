@@ -13,8 +13,8 @@ import {
  * The first scene (note 119 step 1): load the art sheets under `art/`,
  * register their named cells as textures, then go on to the next scene in
  * the list (the title, or a test scene). The code painters run later, from
- * the farm, and skip every key a sheet gave. With no sheets, or with the
- * Debug toggle "glimpse art off", it loads nothing.
+ * the farm, and skip every key a sheet gave. With no sheets it loads nothing;
+ * the Debug toggle "glimpse art off" skips only the version 10 folders.
  */
 export class BootScene extends Phaser.Scene {
   private sheets: Sheet[] = [];
@@ -24,7 +24,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   preload(): void {
-    this.sheets = glimpseArtOff() ? [] : artSheets();
+    this.sheets = artSheets();
     for (const s of this.sheets) this.load.image(sheetTextureKey(s), s.url);
   }
 

@@ -36,6 +36,7 @@
     "audio:ingest": "node scripts/audio/ingest.mjs",
     "size": "node scripts/size/report.mjs",
     "size:bundle": "node scripts/size/report.mjs --bundle",
+    "art:seed": "node scripts/art/export-sheets.mjs",
     "art:export": "python3 scripts/art/export_glimpse.py && prettier --write --log-level warn art",
     "playtest": "node scripts/playtest/play.mjs",
     "playtest:bundles": "SPEED=4 node scripts/playtest/bundles.mjs",
