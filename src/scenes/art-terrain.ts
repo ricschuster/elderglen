@@ -6,6 +6,7 @@ import {
   hasGlimpseArt,
   snowCoversGround,
 } from "../core/artseason";
+import { DRIFT_HSV, hsvToRgb, snowDrifts } from "../core/drifts";
 import { floorShade } from "../core/floorshade";
 import { placeGround, type PlacedPiece } from "../core/dualgrid";
 import { pathEdge, WEAR_BARE, WEAR_FLECK, type Pebble } from "../core/pathedge";
@@ -403,6 +404,7 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
   const tones = paintGrassTones(env, isGrass, patch);
   if (!snow) paintPathEdges(env, isWater, path, grass, pieces);
   paintLitter(env, isGrass, isPath);
+  paintDrifts(env, isGrass, isPath);
   // A patch is only the look: no soil layer and no ambient movement.
   if (patch) return true;
 
@@ -946,6 +948,47 @@ function paintLitter(
     ctx.drawImage(st, 0, 0);
     ctx.restore();
   }
+}
+
+/**
+ * Winter snow drifts (note 120 package 32), baked into the ground over the snow base, under
+ * the trees and objects: raised white fields with a wavy blue rim (`snowDrifts`). Off the
+ * objects, the farmland, and the water (only grass, path and earth tiles).
+ */
+function paintDrifts(
+  env: MapArtEnv,
+  isGrass: (x: number, y: number) => boolean,
+  isPath: (x: number, y: number) => boolean,
+): void {
+  if (env.season !== "winter") return;
+  const objects = env.json.layers.find((l) => l.name === "objects");
+  const soil = env.json.layers.find((l) => l.name === "soil");
+  const codes = snowDrifts(
+    {
+      width: env.width,
+      height: env.height,
+      ground: (x, y) =>
+        (isGrass(x, y) || isPath(x, y) || env.tile(x, y) === TILE.earth) &&
+        (!objects || env.tile(x, y, objects) === 0) &&
+        (!soil || env.tile(x, y, soil) === 0),
+    },
+    env.season,
+    env.mapId,
+  );
+  const w = env.width * env.ts;
+  const h = env.height * env.ts;
+  if (env.ts !== 16) return;
+  const img = env.ctx.getImageData(0, 0, w, h);
+  for (let i = 0; i < codes.length; i++) {
+    const hsv = DRIFT_HSV[codes[i]!];
+    if (!hsv) continue;
+    const [r, g, b] = hsvToRgb(...hsv);
+    img.data[i * 4] = r;
+    img.data[i * 4 + 1] = g;
+    img.data[i * 4 + 2] = b;
+    img.data[i * 4 + 3] = 255;
+  }
+  env.ctx.putImageData(img, 0, 0);
 }
 
 function meadowMapOf(
