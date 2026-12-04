@@ -27,7 +27,10 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
     sliders, a random button), pet choice and the farm type (today's `farm-choice` screen)
     on one screen with a live preview. **Design drafted 2026-12-04:** note 121 (five peoples,
     female and male, own heights, a large set of look parts) and note 122 (pet: cat, dog,
-    fox, beaver). Next: settle note 121's Open, then the ten body frames as the first art.
+    fox, beaver). Open items settled (rulings 10 to 18: mirror, skin tone lists, 30 hairstyles
+    and 16 accessories kept, 150 people lines, cell 16 by 36, five fits). The ten bodies'
+    idle study is approved (`art-source/people/bodies/`). Next: walk frames for the ten
+    bodies, clothes per fit, hookup to 16 by 36; the pet (note 122); the lines package.
 3. **Crops**: growth stages, seeds and harvest icons (the core loop, always in the toolbar).
 4. **UI**: toolbar, inventory, dialogue box, frame. Few pieces, seen constantly.
 5. **The village map in the new art** (second most visited place).

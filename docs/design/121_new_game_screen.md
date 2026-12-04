@@ -85,6 +85,9 @@ they can:
   pads; halfling and dwarf hands get a dark outline column against the trousers; female
   sleeves step out over two rows, not one; the halfling's belly tapers to a round bottom;
   the elf's legs stand a 2 pixel gap apart.
+- **Owner's look (2026-12-04): the bodies look good.** Approved as the proportions for all
+  ten bodies. Next: walk frames for the ten bodies, the clothes per fit, then the hookup to
+  16 by 36 in the game.
 - **Replaced:** the first study (package 2d) in the 16 by 32 cell: human 0, elf -1 (one row
   taller), wizard the human below the neck, halfling +3, dwarf +2; four fits; female
   shoulders only. Rulings 15 to 18 replaced it.
