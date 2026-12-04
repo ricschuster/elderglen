@@ -23,9 +23,11 @@ note 120 packages 4 to 12; 2026-12-03f). The owner's look 2026-12-03: spring, su
 **winter pass built 2026-12-03g and 2026-12-03h**; the art pass 2 build list (note 120)
 has items 1 to 6 and 8 built (handoff 2026-12-03h). Owner's look 2026-12-04: fall good, winter
 still fake; **snow redo** (note 120, rulings 1 to 9: snow close to Stardew) packages 31 to 34
-built 2026-12-04 (colour, drifts, shadows, grass). **Next:** 35 bare oak and birch redraw (Opus),
-36 conifer snow, 37 footprints, 38 small details; then bracken, summer and spring flowers, spring
-leaf tips. Other step 12 follow-ups are
+built 2026-12-04 (colour, drifts, shadows, grass); owner: "much better". 35 and 35b (bold bare
+oak and birch, shape pass) and 33b (one translucent shadow in all seasons) built 2026-12-04b.
+**Next:** young oak and birch in the bold style (plus shape pass), 36 conifer snow, 37
+footprints, 38 small details; then bracken, summer and spring flowers, spring leaf tips. Every
+generated picture now gets a shape pass (`docs/agent-workflow.md`). Other step 12 follow-ups are
 in handoff 2026-12-03c. The sim money check (old farm
 map side by side, note 98) and the 84 day playtest table are still to write up.
 
