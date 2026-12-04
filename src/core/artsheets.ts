@@ -10,6 +10,10 @@
  * is not the cell's bottom centre or that the game places by it. An optional
  * `"sizes": { key: [w, h] }` gives a picture smaller than its cell, at the cell's
  * top left: its texture is cut to that size (small decor stamps of mixed sizes).
+ * A recolourable people layer (`art/people/`, issue #1056) adds `"ramp"`, its
+ * palette ramp's letter, and `"tones"`, that ramp's six colours (`#rrggbb`) for
+ * steps 0 to 5, so the loader finds the ramp's pixels by colour and maps each
+ * step to a look colour's tone.
  */
 
 export interface NameFile {
@@ -17,7 +21,12 @@ export interface NameFile {
   names: string[];
   anchors?: Record<string, [number, number]>;
   sizes?: Record<string, [number, number]>;
+  ramp?: string;
+  tones?: string[];
 }
+
+const isHex = (c: unknown): boolean =>
+  typeof c === "string" && /^#[0-9a-f]{6}$/i.test(c);
 
 const isPoint = (p: unknown): boolean =>
   Array.isArray(p) && p.length === 2 && p.every((n) => Number.isInteger(n));
@@ -51,7 +60,14 @@ export function isNameFile(value: unknown): value is NameFile {
       (typeof v.sizes === "object" &&
         v.sizes !== null &&
         !Array.isArray(v.sizes) &&
-        Object.values(v.sizes).every(isPoint)))
+        Object.values(v.sizes).every(isPoint))) &&
+    (v.ramp === undefined ||
+      (typeof v.ramp === "string" && /^[A-Za-z]$/.test(v.ramp))) &&
+    (v.tones === undefined ||
+      (Array.isArray(v.tones) &&
+        v.tones.length === 6 &&
+        v.tones.every(isHex))) &&
+    (v.ramp === undefined) === (v.tones === undefined)
   );
 }
 

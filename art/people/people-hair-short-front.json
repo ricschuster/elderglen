@@ -1,0 +1,19 @@
+{
+  "cell": [16, 32],
+  "names": [
+    "people-hair-short-front-down-0",
+    "people-hair-short-front-down-1",
+    "people-hair-short-front-down-2",
+    "people-hair-short-front-down-3",
+    "people-hair-short-front-right-0",
+    "people-hair-short-front-right-1",
+    "people-hair-short-front-right-2",
+    "people-hair-short-front-right-3",
+    "people-hair-short-front-up-0",
+    "people-hair-short-front-up-1",
+    "people-hair-short-front-up-2",
+    "people-hair-short-front-up-3"
+  ],
+  "ramp": "h",
+  "tones": ["#330b1b", "#520d18", "#751d13", "#9e4120", "#c77334", "#e8b05d"]
+}

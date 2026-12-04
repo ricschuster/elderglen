@@ -79,6 +79,26 @@ describe("checkSheet", () => {
     ).toEqual(["s: anchor of a lies outside its cell"]);
   });
 
+  it("checks a people layer's ramp letter and six tones, both or neither", () => {
+    const f = { cell: [16, 32], names: ["a"] };
+    const tones = [
+      "#470a27",
+      "#6b0f2b",
+      "#941b2f",
+      "#bd2d32",
+      "#e0604c",
+      "#f7a17c",
+    ];
+    expect(isNameFile({ ...f, ramp: "c", tones })).toBe(true);
+    expect(isNameFile({ ...f, ramp: "c" })).toBe(false);
+    expect(isNameFile({ ...f, tones })).toBe(false);
+    expect(isNameFile({ ...f, ramp: "cc", tones })).toBe(false);
+    expect(isNameFile({ ...f, ramp: "c", tones: tones.slice(1) })).toBe(false);
+    expect(
+      isNameFile({ ...f, ramp: "c", tones: [...tones.slice(1), "red"] }),
+    ).toBe(false);
+  });
+
   it("checks sizes: shape, a named key, no bigger than the cell", () => {
     const f = { cell: [8, 7], names: ["a"], sizes: { a: [5, 4] } };
     const size = { width: 8, height: 7 };
