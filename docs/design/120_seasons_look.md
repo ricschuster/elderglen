@@ -146,6 +146,32 @@ first. Packages 13 onward, one item each, as `docs/agent-workflow.md`.
 
 Not in this pass: trodden snow on the paths and the rest of ruling 9's later lists.
 
+## Art pass 2 build list (owner, 2026-12-03)
+
+The owner asked for a build list and to keep building art. The winter leftovers first (the
+open complaint), then ruling 9's later pictures season by season. One item a package, as
+`docs/agent-workflow.md`; package numbers go on from 19.
+
+1. **Tool: `artwide.mjs` camera and popup** (package 19): `AT=` centres the camera on the
+   spot, and a flag closes the Orders Board notice on winter day 1, so agents stop making
+   temporary copies. Sonnet.
+2. **W6, Scots pine bark stays orange** (package 20). Sonnet.
+3. **W7, yew snow inside the crown** (package 21). Sonnet.
+4. **W8, cottage rose bare and patchy wall top snow** (package 22). Sonnet.
+5. **Winter tall grass clump spikier** (package 23): the clump that reads as an open hand
+   (`tallgrass-seed.py`). Sonnet.
+6. **Snow caps on stumps and boulders** (package 24, winter list). Sonnet.
+7. **Trodden snow on the paths** (package 25, winter list): a darker, greyer worn line along
+   the paths. Opus if it needs terrain judgement.
+8. **Haws and rosehips on the fall hedge** (package 26, fall list): red dots. Sonnet.
+9. **Bracken on the woods floor** (package 27): green in spring and summer, rust in fall,
+   gone in winter. Sonnet.
+10. **Poppies and ox-eye daisies in the summer meadows** (package 28). Sonnet.
+11. **Spring flecks: daisy, speedwell, bluebells under the woods** (package 29). Sonnet.
+12. **Fresh pale leaf tips on the spring hedges** (package 30). Sonnet.
+
+The owner's look at winter (and whether the hedge reads too pale) runs beside this list.
+
 ## Built
 
 - Package 1, lawn split (2026-12-03): a new land ramp `lawn` (letter `l`, palette
