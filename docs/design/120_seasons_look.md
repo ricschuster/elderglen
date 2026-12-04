@@ -621,3 +621,37 @@ details (38).
     same size and shape as the spring tufts, same teal and frost scheme, found by `source()`.
   - No new colours: the needle and lawn ramps carry it. `ground-meadow-winter.png` and
     `objects-winter.png` re-exported. Review sheet `art-source/build/review/winter-grass.png`.
+- Package 35, bare oak and birch redraw (2026-12-04): ruling 7 of the snow redo.
+  - Method: a shared module `objects/bare_tree.py` replaces the space colonisation and twig
+    haze of packages 4, 5, 15 and 16. Each branch walks from its start in half pixel steps,
+    bending a little (at most 16 degrees off its start), forks a share of the way to the crown
+    edge into two children turned towards the sky, and the last level runs on to the leafy
+    tree's crown outline, so the bare tree keeps its size. No fork closer than 3 px to the edge
+    (no stars of stubs); stair corners and 2 by 2 blobs in one pixel branches are tidied.
+  - Oak (`objects/oak-winter-seed.py`): the drawn trunk and limbs of `oak-wood.png` stay; six
+    hand set starts at the limb ends fork twice, 3 or 2 px tapering to 1 px tips. Three dead
+    leaves hang on. Birch (`objects/birch-winter-seed.py`): the white trunk and limbs stay;
+    16 hand set one pixel branches at the limb ends and along the stems (limb ends fork once),
+    the leafy crown's gaps filled row by row so the branches reach its outline; tips droop a
+    little. Canvas sizes, anchors and the gust split are unchanged: the mass map is the last
+    level of branches and their snow (and the oak's leaves), the wood layer the rest.
+  - Bark: the `paint` ramp, in `home-winter` a warm pink brown (paint 2 to 5, rgb 102 54 51 to
+    178 146 125), nearer the ruling than the grey brown bark ramp. The oak's drawn wood moves
+    onto it step for step; a limb is lit on the left (3 px: paint 4, 3, 2; 2 px: paint 4, 2), a
+    one pixel branch paint 2. No palette change.
+  - Snow: on every branch pixel more than 28 degrees off upright with sky above, lawn 7 on the
+    bark and a lawn 0 cap above it over limbs and flat runs (a diagonal one pixel branch takes
+    the white only, or it reads three pixels thick). The oak's flat limb tops take it too.
+  - `art/`: only `trees/trees-winter.png` and `trees/trees-parts-winter.png` changed.
+  - Judgement calls: two fixes after review. The first growth (more levels, forks at set
+    lengths) bunched into dark stars at the crown edge; forks now come a share of the way to
+    the edge, with one level fewer. The birch's generated side branches read as scattered
+    dashes and curled at the tips (the droop turned left branches upward), so its branches are
+    placed by hand and the droop turns each side down. The cap stays lawn 0: lawn 1 vanished
+    like lawn 7. Stumps, logs and young trees keep the bark ramp, so a felled bare oak's stump
+    is a greyer brown than its trunk.
+  - Review: `art-source/build/review/bare-trees-v3.png` (per row: old, new, wood, mass, three
+    overlapping, 4x on snow) and `bare-trees-v3-game.png` (two farm views before and after)
+    (git-ignored).
+  - Follow-ups: the young oak and birch winter pictures (package 13) in the same bold style;
+    stumps and logs on the paint ramp in winter, if the mismatch shows.
