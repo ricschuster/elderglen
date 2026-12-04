@@ -201,3 +201,16 @@ Nothing in this note. Portraits were settled 2026-11-29 as pixel art from the ow
 (note 15 decision 1); they go in `art/portraits/`, one sheet per person,
 `portraits-<person>.png`, 64 by 64 cells named `portrait-<person>-<expression>`
 (`portrait-hattie-neutral`), neutral first. Next: the style target (note 99).
+
+## Built
+
+Step 2, first half (2026-12-04): `scripts/art/export-sheets.mjs` (`npm run art:seed`) seeded 963 painted
+16 by 16 pictures into 20 sheets with name files: `items/` 634 keys in 11 kind sheets (artifacts 42,
+artisan 43, dishes 30, fish 194, forage 7, materials 24, minerals 69, misc 23, seeds 39, tools 51, wear
+112), `crops/crops-stages` 108, `placed/` machines 25, furniture 68, decor 37, ponds 2 (80 by 80),
+`nature/` forage 39, rocks 11, plants 23, `creatures/creatures` 16. `--verify` reports `963 keys, 0
+differ`. Left on the painters: people, animals, the UI frame, soil, the tile strip, text labels, shadow
+strips, small ambient bits (303 keys, outside the 16 by 16 families) and the map canvases (264, made
+at run time); no key had more than one frame or changed with season, since the trees that change by
+season are already in the version 10 sheets. The painters stay as the fallback until the next package
+deletes them, and "glimpse art off" now skips only the version 10 folders.

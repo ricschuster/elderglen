@@ -18,6 +18,11 @@ content licence in `LICENSE-CONTENT.md` (CC BY-NC 4.0). The one exception is the
 | Tilled and watered soil                    | `src/scenes/art.ts`           | CC BY-NC 4.0 |
 | Menu screen frame                          | `src/scenes/art.ts`           | CC BY-NC 4.0 |
 | UI buttons and toolbar slots               | Plain shapes in scenes        | CC BY-NC 4.0 |
+| Seeded item icon sheets                    | `art/items/`                  | CC BY-NC 4.0 |
+| Seeded crop stage sheet                    | `art/crops/`                  | CC BY-NC 4.0 |
+| Seeded placed object sheets                | `art/placed/`                 | CC BY-NC 4.0 |
+| Seeded nature sheets                       | `art/nature/`                 | CC BY-NC 4.0 |
+| Seeded creature sheet                      | `art/creatures/`              | CC BY-NC 4.0 |
 | Witch test drawing (not used in game yet)  | `art-source/`, `public/art/`  | CC BY-NC 4.0 |
 | Pixel portrait and autotile tests          | `art-source/` subfolders      | CC BY-NC 4.0 |
 | Fonts                                      | The browser's monospace       | Not shipped  |

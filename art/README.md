@@ -67,3 +67,43 @@ lip falls on pre-coloured a step down (`ground-earth-lip-spring`,
 `ground-path-lip-spring`); the game draws them through the shade mask
 (`src/scenes/art-terrain.ts`, note 119 step 6). The grass tone zones, wildflower decor and the pond's
 free outline are per world pixel (px `dualgrid`), not pieces, so not in sheets.
+
+## Seeded sheets (note 115 step 2)
+
+`npm run art:seed` (`scripts/art/export-sheets.mjs`) ran the game headless with
+these folders' sheets blocked, read every 16 by 16 picture the code painters
+made and wrote the sheets below with their name files (963 keys). It is one
+time: it refuses to overwrite a sheet that exists unless given `--force`, and
+the sheets are now the source (edit the PNGs). `npm run art:seed -- --verify`
+loads the game with and without the sheets and compares every seeded key's
+pixels and size (`963 keys, 0 differ`). A key whose size differs from its
+sheet's cell has its own sheet; nothing is padded. The painters are still in
+the code as the fallback until a later package deletes them. The Debug "Glimpse
+art off" toggle skips only the version 10 folders above, so these still load.
+
+| Sheet | Cell | Keys | Key families |
+| --- | --- | --- | --- |
+| `items/items-seeds` | 16 by 16 | 39 | seed packets, saplings, pine cone |
+| `items/items-tools` | 16 by 16 | 51 | tool tiers, tappers, rods, baits, lures, slings |
+| `items/items-fish` | 16 by 16 | 194 | fish, roe, shells, jellies |
+| `items/items-forage` | 16 by 16 | 7 | `icon-good-*` forage goods |
+| `items/items-minerals` | 16 by 16 | 69 | ores, bars, gems, geodes |
+| `items/items-artifacts` | 16 by 16 | 42 | `icon-<artifact>` |
+| `items/items-dishes` | 16 by 16 | 30 | cooked dishes, elixirs |
+| `items/items-artisan` | 16 by 16 | 43 | `icon-artisan-*` goods |
+| `items/items-wear` | 16 by 16 | 112 | rings, forged combos, boots |
+| `items/items-materials` | 16 by 16 | 24 | wood, fibre, fertilizers, hay, wax |
+| `items/items-misc` | 16 by 16 | 23 | the rest |
+| `crops/crops-stages` | 16 by 16 | 108 | `crop-<id>-<stage>` |
+| `placed/placed-machines` | 16 by 16 | 25 | `machine-*`, `tapper-*`, `sprinkler-*`, `shellfish-*`, `garden-pot-*` |
+| `placed/placed-furniture` | 16 by 16 | 68 | `furniture-*` |
+| `placed/placed-decor` | 16 by 16 | 37 | `farmdecor-*`, `decor-*`, `light-*`, `chest-*`, `fert-*`, `artifact-spot`, `mine-ladder` |
+| `placed/placed-ponds` | 80 by 80 | 2 | `fish-pond`, `fish-pond-pit` |
+| `nature/nature-forage` | 16 by 16 | 39 | `forage-*` |
+| `nature/nature-rocks` | 16 by 16 | 11 | rock and stone looks |
+| `nature/nature-plants` | 16 by 16 | 23 | `fruit-tree-*`, `weed`, `grass`, `twig`, `stump-*`, `log-*` that no version 10 sheet gives |
+| `creatures/creatures` | 16 by 16 | 16 | `creature-*` |
+
+Left on the painters: people, animals, the UI frame, soil, the placeholder tile
+strip, text labels, ground shadow strips, small ambient bits and the map
+canvases.
