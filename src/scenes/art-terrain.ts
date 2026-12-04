@@ -1049,7 +1049,7 @@ function addWoodTree(env: MapArtEnv, t: WoodTree): void {
     .image(
       base.x,
       base.y + SHADOW_DROP,
-      footShadowKey(env.scene, "tree", tree.displayWidth, env.season),
+      footShadowKey(env.scene, "tree", tree.displayWidth),
     )
     .setDepth(DEPTH.decal);
   tree.setData(WOOD_SHADOW_DATA, shadow);

@@ -621,3 +621,96 @@ details (38).
     same size and shape as the spring tufts, same teal and frost scheme, found by `source()`.
   - No new colours: the needle and lawn ramps carry it. `ground-meadow-winter.png` and
     `objects-winter.png` re-exported. Review sheet `art-source/build/review/winter-grass.png`.
+- Package 35, bare oak and birch redraw (2026-12-04): ruling 7 of the snow redo.
+  - Method: a shared module `objects/bare_tree.py` replaces the space colonisation and twig
+    haze of packages 4, 5, 15 and 16. Each branch walks from its start in half pixel steps,
+    bending a little (at most 16 degrees off its start), forks a share of the way to the crown
+    edge into two children turned towards the sky, and the last level runs on to the leafy
+    tree's crown outline, so the bare tree keeps its size. No fork closer than 3 px to the edge
+    (no stars of stubs); stair corners and 2 by 2 blobs in one pixel branches are tidied.
+  - Oak (`objects/oak-winter-seed.py`): the drawn trunk and limbs of `oak-wood.png` stay; six
+    hand set starts at the limb ends fork twice, 3 or 2 px tapering to 1 px tips. Three dead
+    leaves hang on. Birch (`objects/birch-winter-seed.py`): the white trunk and limbs stay;
+    16 hand set one pixel branches at the limb ends and along the stems (limb ends fork once),
+    the leafy crown's gaps filled row by row so the branches reach its outline; tips droop a
+    little. Canvas sizes, anchors and the gust split are unchanged: the mass map is the last
+    level of branches and their snow (and the oak's leaves), the wood layer the rest.
+  - Bark: the `paint` ramp, in `home-winter` a warm pink brown (paint 2 to 5, rgb 102 54 51 to
+    178 146 125), nearer the ruling than the grey brown bark ramp. The oak's drawn wood moves
+    onto it step for step; a limb is lit on the left (3 px: paint 4, 3, 2; 2 px: paint 4, 2), a
+    one pixel branch paint 2. No palette change.
+  - Snow: on every branch pixel more than 28 degrees off upright with sky above, lawn 7 on the
+    bark and a lawn 0 cap above it over limbs and flat runs (a diagonal one pixel branch takes
+    the white only, or it reads three pixels thick). The oak's flat limb tops take it too.
+  - `art/`: only `trees/trees-winter.png` and `trees/trees-parts-winter.png` changed.
+  - Judgement calls: two fixes after review. The first growth (more levels, forks at set
+    lengths) bunched into dark stars at the crown edge; forks now come a share of the way to
+    the edge, with one level fewer. The birch's generated side branches read as scattered
+    dashes and curled at the tips (the droop turned left branches upward), so its branches are
+    placed by hand and the droop turns each side down. The cap stays lawn 0: lawn 1 vanished
+    like lawn 7. Stumps, logs and young trees keep the bark ramp, so a felled bare oak's stump
+    is a greyer brown than its trunk.
+  - Review: `art-source/build/review/bare-trees-v3.png` (per row: old, new, wood, mass, three
+    overlapping, 4x on snow) and `bare-trees-v3-game.png` (two farm views before and after)
+    (git-ignored).
+  - Follow-ups: the young oak and birch winter pictures (package 13) in the same bold style;
+    stumps and logs on the paint ramp in winter, if the mismatch shows.
+- Package 35b, bare oak and birch shape pass (2026-12-04): the owner's look at package 35
+  ("better on the trees; a few branches still quite thin").
+  - What changed: the crown branches of `objects/oak-winter.png` and `birch-winter.png`
+    are redrawn as hand set lines over the kept drawn trunk and limbs, each line drawn row
+    by row (upright) or column by column (lying) at its own width, so a 2 px branch stays
+    2 px and no stamps pile into blobs. Oak: every branch is 2 px (paint 4 lit on the left
+    or top, paint 2) out to its last fork, tips 1 px and about 3 px long; the crowded left
+    side (eleven tips) is cut to five reaching up; the lower right branch is turned off the
+    right limb so the two no longer run side by side. Birch: the main side branches are 2 px
+    for their first half from the stem, tips 1 px; the branch that filled the crotch by the
+    trunk starts on the left limb instead, one that crossed the right stem is gone, and the
+    right stem's top stays a 1 px twig. Three dead leaves hang under oak tips.
+  - Branch snow: lawn 7 on the top of every branch step that is not upright, with the lawn 0
+    cap over limbs and flat runs as in package 35. On steep 2 px branches (less than 45
+    degrees off upright) the unlit bark pixel under the white turns white too and takes no
+    cap, so the snow sits on brown and reads at 1x instead of vanishing on the snow ground.
+  - Gust layers: wood plus mass still compose to the main pictures with nothing doubled
+    (checked pixel by pixel). The mass map is now the 1 px tips, their snow and the oak's
+    leaves; the 2 px parts sway with the wood.
+  - Freeze: the PNGs are now the source. `objects/oak-winter-seed.py` and
+    `birch-winter-seed.py` refuse to write over them (as the cottage seed does) and take an
+    output folder; given one they still make package 35's pictures. `bare_tree.py`'s
+    `write` takes that folder.
+  - `art/`: only `trees/trees-winter.png` and `trees/trees-parts-winter.png` changed.
+  - Judgement calls: re-stamping package 35's own branch walks at 2 px made dark knots where
+    forks start close, so the lines are set by hand along the same layout, with fewer tips.
+    `px check-all` shows outline counts for these pictures (oak 483, birch 475, against 476
+    and 446 before): the bare trees carry no dark outline by design. The young trees,
+    conifers, stumps and logs are untouched.
+  - Review: `art-source/build/review/bare-trees-v4.png` (per row: package 35, this pass,
+    wood, mass, three overlapping, 4x on snow) and `bare-trees-v4-game.png` (two winter farm
+    woods views, package 35 left, this pass right) (git-ignored).
+  - Follow-ups: the young oak and birch (package 13) in the same style; the owner's look at
+    1x on the tablets for the snow on steep branches.
+- Package 33b, winter shadow edge (2026-12-04): the owner's look at package 33 ("shadows still look a
+  bit coarse under the cottage and the trees"). The owner chose to match Stardew, then ruled one shadow
+  approach for all seasons (2026-12-04), as in Stardew from the screenshots.
+  - Observed (study only, nothing copied): Stardew's shadow is a translucent darkening of the ground
+    below, never a separate colour: blue grey on snow (about three quarters of the snow's brightness,
+    the snow's dots show through), dark green on grass, dark orange in fall. The edge is solid, one
+    tone, no dither. Under a tree it is a broad flat oval with a ragged, spiky rim, wider than the
+    trunk and lower than the crown. Under a building it is a strip along the wall, darkest at the wall,
+    fading out over about ten pixels, straight sides and rounded lower corners.
+  - Now: `GROUND_SHADOW` in `src/core/shadow.ts`, rgb 60 50 95 at alpha 0.38 (about rgb 148 176 193 over
+    pale snow, a darker green over grass), drawn the same in all four seasons. Trees and stumps:
+    `ovalShadowMask`, the package 33 oval with a deterministic ragged rim (16 spikes, 14 percent deep).
+    Buildings and objects: `stripShadowMask`, full to the foot line, then fading in eighths to nothing,
+    rounded lower corners; `baseShadowSize` is now foot plus 8 wide, 40 percent as high, 6 to 18 px.
+    The checker band and the lilac `rgb(158, 158, 194)` are gone. Spring to fall now use this too: the
+    old two band near black shadow is no longer drawn (`shadowShape` stays only for the sizing tests),
+    and the cottage shadow, winter only in package 33, draws in every season.
+  - Tests (`tests/winterShadow.test.ts`): colour over snow and over grass, oval is flat with a ragged
+    rim and repeats exactly, strip fades monotonically and has rounded corners.
+  - Review: `art-source/build/review/snow-shadows-v2.png` (git-ignored): cottage and a tree group, spring
+    and winter, before left, after right, 3x.
+  - Judgement calls: kept the ragged rim (Stardew's, solid, not dither); the grass shadow strength is a
+    first guess and wants the owner's eye in spring to fall.
+  - Follow-ups: hedges and the chest still have no shadow (no single call site, left alone); the
+    strip's ends are square-ish on very wide foot widths.

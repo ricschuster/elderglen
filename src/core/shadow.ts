@@ -81,69 +81,110 @@ export function objectShadowWidth(key: string): number | undefined {
 }
 
 /**
- * Winter shadows (note 120 package 33): on the pale snow the near black shadow vanishes, so
- * in winter a standing thing casts a lilac grey oval, opaque, with a dithered rim. Pure shape
- * and colour; the scenes draw it.
+ * Ground shadows, one look in every season (note 120 packages 33 and 33b). Stardew's shadow,
+ * from the owner's screenshots (study only, our own pixels): a translucent darkening of the
+ * ground below, so dark green on grass, dark orange on fall ground, lilac grey on snow,
+ * with a solid edge and no dither. Under a tree it is a broad oval with a ragged, spiky
+ * rim; under a building it is a strip along the wall, darkest at the wall and fading out,
+ * with rounded corners. Pure shape and colour; the scenes draw it.
  */
-export const WINTER_SHADOW = {
-  /** Lilac grey at full strength; reads softly on the base snow and the white drift fields. */
-  rgb: [158, 158, 194],
-  /** How wide the checker band at the edge is, in pixels. */
-  band: 2,
+export const GROUND_SHADOW = {
+  /** Dark violet blue; at `alpha` over pale snow it lands near rgb 148 176 193. */
+  rgb: [60, 50, 95],
+  /** Strength at the shadow's darkest, over the ground. */
+  alpha: 0.38,
   /** A tree's or bush's shadow, as a share of the crown's width, and its height as a share of that. */
   crownShare: 0.7,
   heightShare: 0.34,
+  /** How deep the ragged rim cuts in, as a share of the radius, and how many spikes ring it. */
+  spikeDepth: 0.14,
+  spikes: 16,
 } as const;
 
-/** Pixel value of a winter shadow mask: none, solid, or the checker band's opaque half. */
-export type ShadowCell = 0 | 1;
+/** Strength of a ground shadow pixel, 0 (none) to 1 (full `alpha`). */
+export type ShadowCell = number;
 
 export interface WinterShadow {
   width: number;
   height: number;
-  /** `rows[y][x]` is 1 where the pixel is drawn. */
+  /** `rows[y][x]` is the pixel's strength, 0 to 1. */
   rows: ShadowCell[][];
 }
 
-/** Size of the winter oval at a tree's or bush's base, from the crown width in pixels. */
+/** Size of the oval at a tree's or bush's base, from the crown width in pixels. */
 export function crownShadowSize(crownWidth: number): {
   width: number;
   height: number;
 } {
-  const width = Math.max(Math.round(crownWidth * WINTER_SHADOW.crownShare), 8);
+  const width = Math.max(Math.round(crownWidth * GROUND_SHADOW.crownShare), 8);
   return {
     width,
-    height: Math.max(Math.round(width * WINTER_SHADOW.heightShare), 4),
+    height: Math.max(Math.round(width * GROUND_SHADOW.heightShare), 4),
   };
 }
 
-/** Size of the winter oval along the base of a building or big object `footWidth` wide. */
+/**
+ * Size of the strip along the base of a building or big object `footWidth` wide.
+ * Centred on the foot line: the top half hides behind the thing, the bottom half fades out.
+ */
 export function baseShadowSize(footWidth: number): {
   width: number;
   height: number;
 } {
   const width = Math.max(Math.round(footWidth), 1) + 8;
-  return { width, height: Math.min(Math.max(Math.round(width * 0.3), 4), 10) };
+  return { width, height: Math.min(Math.max(Math.round(width * 0.4), 6), 18) };
+}
+
+/** A fixed little hash of an integer, 0 to 1, so the ragged rim is the same every time. */
+function wobble(n: number): number {
+  const v = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+  return v - Math.floor(v);
 }
 
 /**
- * An oval mask `width` by `height`: solid inside, then a `band` wide ring where every other
- * pixel is drawn (a 2 pixel checker), nothing outside.
+ * A tree's oval mask `width` by `height`: one flat strength inside, a ragged rim of
+ * spikes (a triangle wave round the angle with a little hashed variation), nothing outside.
  */
-export function winterShadowMask(width: number, height: number): WinterShadow {
+export function ovalShadowMask(width: number, height: number): WinterShadow {
   const rx = width / 2;
   const ry = height / 2;
-  const b = WINTER_SHADOW.band;
+  const { spikeDepth, spikes } = GROUND_SHADOW;
   const rows: ShadowCell[][] = [];
   for (let y = 0; y < height; y++) {
     const row: ShadowCell[] = [];
     for (let x = 0; x < width; x++) {
-      const dx = x + 0.5 - rx;
-      const dy = y + 0.5 - ry;
-      const outside = (dx / rx) ** 2 + (dy / ry) ** 2 > 1;
-      const solid =
-        (dx / Math.max(rx - b, 1)) ** 2 + (dy / Math.max(ry - b, 1)) ** 2 <= 1;
-      row.push(!outside && (solid || (x + y) % 2 === 0) ? 1 : 0);
+      const dx = (x + 0.5 - rx) / rx;
+      const dy = (y + 0.5 - ry) / ry;
+      const angle = Math.atan2(dy, dx) / (2 * Math.PI) + 0.5;
+      const t = angle * spikes;
+      const tooth = Math.abs(t - Math.floor(t) - 0.5) * 2;
+      const cut = spikeDepth * (0.6 * tooth + 0.4 * wobble(Math.floor(t)));
+      row.push(Math.hypot(dx, dy) <= 1 - cut ? 1 : 0);
+    }
+    rows.push(row);
+  }
+  return { width, height, rows };
+}
+
+/**
+ * A building's strip mask `width` by `height`: full strength down to the middle row (the
+ * foot line, where the wall hides it), then fading to nothing at the bottom, with the
+ * lower corners rounded.
+ */
+export function stripShadowMask(width: number, height: number): WinterShadow {
+  const half = height / 2;
+  const radius = Math.min(half, width / 4);
+  const rows: ShadowCell[][] = [];
+  for (let y = 0; y < height; y++) {
+    const fade = y + 0.5 <= half ? 1 : 1 - (y + 0.5 - half) / half;
+    // Horizontal inset of the rounded lower corners on this row.
+    const below = y + 0.5 - (height - radius);
+    const inset =
+      below > 0 ? radius - Math.sqrt(Math.max(radius ** 2 - below ** 2, 0)) : 0;
+    const row: ShadowCell[] = [];
+    for (let x = 0; x < width; x++) {
+      const inside = x + 0.5 >= inset && x + 0.5 <= width - inset;
+      row.push(inside ? Math.round(fade * 8) / 8 : 0);
     }
     rows.push(row);
   }

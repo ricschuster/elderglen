@@ -2,17 +2,32 @@ import { describe, expect, it } from "vitest";
 import {
   baseShadowSize,
   crownShadowSize,
-  WINTER_SHADOW,
-  winterShadowMask,
+  GROUND_SHADOW,
+  stripShadowMask,
+  ovalShadowMask,
 } from "../src/core/shadow";
 import { floorShade } from "../src/core/floorshade";
 
-describe("winter shadows", () => {
-  it("is lilac grey: blue above red and green, mid range", () => {
-    const [r, g, b] = WINTER_SHADOW.rgb;
-    expect(b).toBeGreaterThan(g);
-    expect(r).toBeGreaterThanOrEqual(150);
-    expect(b).toBeLessThanOrEqual(200);
+describe("ground shadows", () => {
+  it("is a translucent dark violet blue, lilac grey over the snow", () => {
+    const [r, g, b] = GROUND_SHADOW.rgb;
+    expect(b).toBeGreaterThan(r);
+    expect(GROUND_SHADOW.alpha).toBeGreaterThan(0.25);
+    expect(GROUND_SHADOW.alpha).toBeLessThan(0.55);
+    const snow = [199, 255, 255];
+    const over = [r, g, b].map(
+      (c, i) => c * GROUND_SHADOW.alpha + snow[i]! * (1 - GROUND_SHADOW.alpha),
+    );
+    expect(over[0]).toBeGreaterThan(140);
+    expect(over[0]).toBeLessThan(175);
+    // And it darkens grass without turning it blue.
+    const grass = [100, 160, 70];
+    const dark = [r, g, b].map(
+      (c, i) => c * GROUND_SHADOW.alpha + grass[i]! * (1 - GROUND_SHADOW.alpha),
+    );
+    expect(dark[1]).toBeGreaterThan(dark[2]!);
+    expect(dark[1]).toBeLessThan(grass[1]!);
+    expect(over[2]).toBeGreaterThan(over[0]!);
   });
   it("sizes a tree oval to 60 to 80 percent of the crown, a third as high", () => {
     const { width, height } = crownShadowSize(60);
@@ -23,12 +38,30 @@ describe("winter shadows", () => {
   it("is wider than the foot for a base shadow", () => {
     expect(baseShadowSize(20).width).toBeGreaterThan(20);
   });
-  it("has a solid middle, a checker band and an empty corner", () => {
-    const m = winterShadowMask(40, 14);
+  it("has a flat middle, a ragged rim and an empty corner, with no checker", () => {
+    const m = ovalShadowMask(40, 14);
     expect(m.rows[7]![20]).toBe(1);
     expect(m.rows[0]![0]).toBe(0);
-    const edge = m.rows[7]!.slice(0, 2);
-    expect(edge.reduce<number>((a, c) => a + c, 0)).toBe(1);
+    expect(new Set(m.rows.flat())).toEqual(new Set([0, 1]));
+    // The rim is not a clean oval: the row widths step unevenly.
+    const widths = m.rows.map((r) => r.reduce<number>((a, c) => a + c, 0));
+    expect(new Set(widths).size).toBeGreaterThan(4);
+  });
+  it("is the same every time", () => {
+    expect(ovalShadowMask(40, 14)).toEqual(ovalShadowMask(40, 14));
+  });
+  it("fades a building strip from the wall, with rounded lower corners", () => {
+    const { width, height } = baseShadowSize(60);
+    const m = stripShadowMask(width, height);
+    const mid = Math.floor(width / 2);
+    expect(m.rows[0]![mid]).toBe(1);
+    expect(m.rows[height - 1]![mid]).toBeLessThan(0.3);
+    const col = m.rows.map((r) => r[mid]!);
+    for (let y = 1; y < height; y++) {
+      expect(col[y]!).toBeLessThanOrEqual(col[y - 1]!);
+    }
+    expect(m.rows[0]![0]).toBe(1);
+    expect(m.rows[height - 2]![0]).toBe(0);
   });
   it("lightens the winter woods floor above the shadow tone", () => {
     const c = (floorShade("winter").match(/\d+/g) ?? []).map(Number);
