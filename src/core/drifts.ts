@@ -20,27 +20,29 @@ export const DRIFTS = {
   cover: 0.38,
   /** Lobe size: the big octave's lattice spacing. */
   big: 64,
-  /** Bay and lobe wobble on the rim: the small octave's spacing and weight. */
-  small: 18,
-  smallWeight: 0.22,
+  /** Bay wobble on the rim: the fine octave's spacing and weight. */
+  small: 10,
+  smallWeight: 0.16,
+  /** Pixels a field keeps from water and other non snow tiles, so it closes with a rim. */
+  shrink: 3,
 } as const;
 
 /** What a drift pixel is (0 none). */
 export const DRIFT_FIELD = 1;
 export const DRIFT_INNER = 2;
 export const DRIFT_RIM = 3;
-/** The rim's second pixel, on the up and left sides of a field. */
+/** The rim's lighter second pixel: the field's own edge pixel. */
 export const DRIFT_RIM2 = 4;
 
 /**
  * The `home-winter` lawn ramp's steps as HSV (art-source/palette/make_palette.py): the
- * field is lawn 6, the inner band lawn 7, the rim water 6 (a darker blue step) and its second pixel lawn 1.
+ * field is lawn 6, the inner band lawn 7, the rim a mid blue line outside the field and a lighter blue step just inside it.
  */
 export const DRIFT_HSV: Record<number, readonly [number, number, number]> = {
   [DRIFT_FIELD]: [182, 2, 99],
   [DRIFT_INNER]: [180, 1, 100],
-  [DRIFT_RIM]: [200, 14, 74],
-  [DRIFT_RIM2]: [200, 16, 90],
+  [DRIFT_RIM]: [198, 35, 82],
+  [DRIFT_RIM2]: [200, 18, 90],
 };
 
 export function hsvToRgb(
@@ -80,12 +82,18 @@ function valueNoise(x: number, y: number, step: number, salt: number): number {
 
 /**
  * The drift pixels of a `width` by `height` tile map in `season`, row by row, one code
- * per pixel (`DRIFT_*`), none but in winter. Drift is only drawn on `ground` cells (the
- * snow covered grass, path and earth, off buildings, soil and water); the field itself
- * runs on under them, so a rim is cut off where the ground ends rather than outlining it.
+ * per pixel (`DRIFT_*`), none but in winter. Drift is only drawn on `ground` cells (snow
+ * covered grass, path and earth, off buildings and objects). A field may run up to an
+ * object without a rim, but is kept `DRIFTS.shrink` px from any tile that is not `snow`
+ * (water and the like), so it closes with its wavy rim on open ground.
  */
 export function snowDrifts(
-  map: { width: number; height: number; ground: HasCell },
+  map: {
+    width: number;
+    height: number;
+    ground: HasCell;
+    snow: HasCell;
+  },
   season: Season,
   seed: string,
 ): Uint8Array {
@@ -98,6 +106,8 @@ export function snowDrifts(
   const norm = 1 + DRIFTS.smallWeight;
   const value = new Float32Array(w * h);
   const bins = new Uint32Array(1024);
+  const cellAt = (x: number, y: number) =>
+    [Math.floor(x / CELL), Math.floor(y / CELL)] as const;
   let open = 0;
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
@@ -106,7 +116,7 @@ export function snowDrifts(
           DRIFTS.smallWeight * valueNoise(x, y, DRIFTS.small, salt2)) /
         norm;
       value[y * w + x] = v;
-      if (map.ground(Math.floor(x / CELL), Math.floor(y / CELL))) {
+      if (map.ground(...cellAt(x, y))) {
         bins[Math.min(1023, Math.floor(v * 1024))]!++;
         open++;
       }
@@ -118,16 +128,69 @@ export function snowDrifts(
   const want = open * (1 - DRIFTS.cover);
   while (cut < 1023 && acc + bins[cut]! < want) acc += bins[cut++]!;
   const thr = (cut + 1) / 1024;
+  // Pixels within `shrink` of a non snow tile, found by a separable box dilation.
+  const near = new Uint8Array(w * h);
+  const bad = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++)
+      if (!map.snow(...cellAt(x, y))) bad[y * w + x] = 1;
+  const k = DRIFTS.shrink;
+  const tmp = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++)
+      for (let d = -k; d <= k; d++)
+        if (x + d >= 0 && x + d < w && bad[y * w + x + d]) {
+          tmp[y * w + x] = 1;
+          break;
+        }
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++)
+      for (let d = -k; d <= k; d++)
+        if (y + d >= 0 && y + d < h && tmp[(y + d) * w + x]) {
+          near[y * w + x] = 1;
+          break;
+        }
+  let f = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) f[i] = value[i]! >= thr && !near[i] ? 1 : 0;
+  // 3x3 majority passes: no single pixel stair steps or spurs. Off the map counts as snow
+  // of the same state as the edge pixel.
+  for (let pass = 0; pass < 2; pass++) {
+    const g = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        let n = 0;
+        for (let dy = -1; dy <= 1; dy++)
+          for (let dx = -1; dx <= 1; dx++) {
+            const xx = Math.min(w - 1, Math.max(0, x + dx));
+            const yy = Math.min(h - 1, Math.max(0, y + dy));
+            n += f[yy * w + xx]!;
+          }
+        g[y * w + x] = n >= 5 ? 1 : 0;
+      }
+    f = g;
+  }
   const inF = (x: number, y: number) =>
-    x >= 0 && y >= 0 && x < w && y < h && value[y * w + x]! >= thr;
+    x >= 0 && y >= 0 && x < w && y < h && f[y * w + x] === 1;
+  const edge = (x: number, y: number) =>
+    !inF(x - 1, y) || !inF(x + 1, y) || !inF(x, y - 1) || !inF(x, y + 1);
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
-      if (!map.ground(Math.floor(x / CELL), Math.floor(y / CELL))) continue;
+      if (!map.ground(...cellAt(x, y))) continue;
       const i = y * w + x;
       if (inF(x, y)) {
-        const edge =
-          !inF(x - 1, y) || !inF(x + 1, y) || !inF(x, y - 1) || !inF(x, y + 1);
-        out[i] = edge ? DRIFT_INNER : DRIFT_FIELD;
+        if (edge(x, y)) out[i] = DRIFT_RIM2;
+        else if (
+          !inF(x - 1, y - 1) ||
+          !inF(x + 1, y - 1) ||
+          !inF(x - 1, y + 1) ||
+          !inF(x + 1, y + 1) ||
+          edge(x - 1, y) ||
+          edge(x + 1, y) ||
+          edge(x, y - 1) ||
+          edge(x, y + 1)
+        )
+          out[i] = DRIFT_INNER;
+        else out[i] = DRIFT_FIELD;
       } else if (
         inF(x - 1, y) ||
         inF(x + 1, y) ||
@@ -135,8 +198,6 @@ export function snowDrifts(
         inF(x, y + 1)
       ) {
         out[i] = DRIFT_RIM;
-      } else if (inF(x + 2, y) || inF(x, y + 2)) {
-        out[i] = DRIFT_RIM2;
       }
     }
   return out;

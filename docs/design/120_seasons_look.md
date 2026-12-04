@@ -587,13 +587,15 @@ details (38).
     lays the snow pieces over path and field earth too and skips the path edging, so no path,
     rim or lip shows. Tilled soil unchanged. Spring to fall sheets and code paths unchanged.
   - Review: `art-source/build/review/snow-base.png` (git-ignored; before left, after right).
-- Package 32, snow drift fields (2026-12-04): ruling 2 of the snow redo.
+- Package 32, snow drift fields (2026-12-04): ruling 2 of the snow redo (reworked once after review).
   - Placement: `src/core/drifts.ts` `snowDrifts`, winter only, seeded by the map id. Two octaves of
-    value noise (64 px lobes, 18 px wobble) thresholded at the quantile that gives 38 percent of
-    the open ground (`DRIFTS.cover`), so the share is steady and the shapes are big and organic.
-    Drawn only on grass, path and earth tiles off objects and the soil layer (`paintDrifts` in
-    `art-terrain.ts`, after the litter, before trees and objects).
-  - Colours (`home-winter` ramps, HSV): field lawn 6 (182/2/99); inner band 1 px lawn 7; rim 1 px
-    water 6 (200/14/74), a second rim px lawn 1 (200/16/90) on the up and left sides.
-  - Follow-up: the soil layer covers the whole farm plot rectangle, so fields end in a straight
-    cut there; the rim could follow the beds instead. Review: `art-source/build/review/snow-drifts.png`.
+    value noise (64 px lobes, 10 px wobble) thresholded at the quantile giving 38 percent of the
+    open ground (`DRIFTS.cover`), kept 3 px from any non snow tile (water) so a field closes with a
+    rim on open ground, then two 3x3 majority passes for a smooth coastline. A field may run up to
+    an object (wall, trunk) without a rim. Drawn on grass, path and earth tiles off the objects
+    layer (`paintDrifts` in `art-terrain.ts`, after the litter, before trees and objects). The soil
+    layer is no longer excluded (it is the whole farmable area; tilled beds are live and draw over).
+  - Colours (HSV): outer rim 1 px mid blue 198/35/82 (outside the field), second rim px lighter blue
+    200/18/90 (the field's edge pixel), 1 px white band lawn 7, field lawn 6. No palette change.
+  - Follow-up: a few straight edges remain where object tiles cut the drawn ground. Review:
+    `art-source/build/review/snow-drifts.png`.

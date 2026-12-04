@@ -953,7 +953,7 @@ function paintLitter(
 /**
  * Winter snow drifts (note 120 package 32), baked into the ground over the snow base, under
  * the trees and objects: raised white fields with a wavy blue rim (`snowDrifts`). Off the
- * objects, the farmland, and the water (only grass, path and earth tiles).
+ * objects and the water (only grass, path and earth tiles). Tilled beds are live farm state, drawn over the drifts.
  */
 function paintDrifts(
   env: MapArtEnv,
@@ -962,15 +962,15 @@ function paintDrifts(
 ): void {
   if (env.season !== "winter") return;
   const objects = env.json.layers.find((l) => l.name === "objects");
-  const soil = env.json.layers.find((l) => l.name === "soil");
+  const snowTile = (x: number, y: number) =>
+    isGrass(x, y) || isPath(x, y) || env.tile(x, y) === TILE.earth;
   const codes = snowDrifts(
     {
       width: env.width,
       height: env.height,
+      snow: snowTile,
       ground: (x, y) =>
-        (isGrass(x, y) || isPath(x, y) || env.tile(x, y) === TILE.earth) &&
-        (!objects || env.tile(x, y, objects) === 0) &&
-        (!soil || env.tile(x, y, soil) === 0),
+        snowTile(x, y) && (!objects || env.tile(x, y, objects) === 0),
     },
     env.season,
     env.mapId,
