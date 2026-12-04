@@ -21,7 +21,7 @@ fixed look (`PLAYER_LOOK`) and the name "farmer".
    peoples of note 09. The witch is a wizard and the Dawn Carriers are an order, not a people.
    A sixth people would be a new body frame later.
 3. **Two bodies per people, female and male.** Ten bodies in all.
-4. **Each people has its own height and build** inside the 16 by 32 cell (note 15 size):
+4. **Each people has its own height and build** inside the 16 by 32 cell (note 15 size; 16 by 36 since ruling 15):
    halflings and dwarves shorter, dwarves broad, elves tall and slim, humans and wizards in
    between.
 5. **The people is look only (Stardew):** no perks, no penalties. The farm type carries the
@@ -45,33 +45,44 @@ they can:
   Peoples differ below the neck, plus small head marks in the body layer (elf ears, a dwarf's
   heavier brow). The head moves up or down with the body's height; each body has a head
   offset, as note 15 already plans for hats ("a per-frame offset table").
-- **Four fits for clothes:** tall and slim (elf), middle (human, wizard), short (halfling),
-  short and broad (dwarf). A shirt or trousers is drawn once per fit, so four drawings, not
-  ten. Female and male bodies of a fit share clothes; where a shape must differ (a skirt), it is
-  its own piece, not a per-sex copy.
-- **Proportions,** first drawn 2026-12-04 (issue #1056 package 2d, a proportions study:
-  `art-source/people/bodies-seed.py` writes the ten down idle cells to
-  `art-source/people/bodies/`, `bodies-review.py` the review images). Rows of the 16 by 32
-  cell; the middle body is the approved human male, pixel for pixel; feet on rows 29 to 31
-  for all:
+- **Five fits for clothes** (ruling 17): tall and slim (elf), middle (human), lean
+  (wizard), short (halfling), short and broad (dwarf). A shirt or trousers is drawn once per
+  fit, with a female mask (ruling 18), so five drawings and their masks, not ten. Where a
+  shape must differ (a skirt), it is its own piece, not a per-sex copy.
+- **Proportions,** redrawn 2026-12-04 on rulings 15 to 18 (issue #1056 package 2e, a
+  proportions study: `art-source/people/bodies-seed.py` writes the ten down idle cells to
+  `art-source/people/bodies/`, `bodies-review.py` the review images). Rows of the 16 by 36
+  cell; the middle body is the approved human male, pixel for pixel, 4 rows down; feet on
+  rows 33 to 35 for all. Head offset is against the human (negative is up); hands give the
+  skin column of the left hand, male and (female):
 
-  | Body | Head offset | Torso rows | Hip rows | Leg rows | Shoulders | Fit |
-  | --- | --- | --- | --- | --- | --- | --- |
-  | human f, m | 0 | 6 (15 to 20) | 3 | 4 | 14 columns | middle |
-  | elf f, m | -1 | 5 (14 to 18) | 3 | 6 | 12 columns | tall |
-  | wizard f, m | 0 | 6 (15 to 20) | 3 | 4 | 14 columns | middle |
-  | halfling f, m | +3 | 5 (18 to 22) | 2 | 3 | 14 columns | short |
-  | dwarf f, m | +2 | 6 (17 to 22) | 2 | 3 | 16 columns | broad |
+  | Body | Head offset | Hair top | Torso rows | Hip rows | Leg rows | Shoulders | Hands | Fit |
+  | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+  | human f, m | 0 | 5 | 6 (19 to 24) | 3 | 4 | 14 columns | 2 (1) | middle |
+  | elf f, m | -3 | 2 | 6 (16 to 21) | 3 | 7 | 12 columns | 3 (2) | tall |
+  | wizard f, m | 0 | 5 | 6 (18 to 23) | 3 | 5 | 12 columns | 4 (3) | lean |
+  | halfling f, m | +3 | 8 | 5 (22 to 26) | 2 | 3 | 14 columns | 2 to 3 (1 to 2) | short |
+  | dwarf f, m | +3 | 8 | 6 (22 to 27) | 1 | 3 | 16 columns | 2 to 3 (1 to 2) | broad |
 
-  The elf is only one row taller: the short hair already starts on row 1, so a head offset
-  of -2 would cut the hair (and a hat) at the cell top; the elf's height comes from two
-  more leg rows and a shorter torso instead. The dwarf stands a row taller than the
-  halfling, with the human's long torso on short legs. Head marks in the body layer: elf
-  ears pointing up and out past the hair, a dwarf brow ridge and broader nose, a wizard's
-  longer nose (one pixel; below the neck the wizard is the human, as the shared middle
-  fit requires). Female and male of a fit share every row; the female body has sloped,
-  narrower shoulders (a three pixel trim a side of the fit's shirt, applied to any shirt),
-  lashes flicking up at the outer eye corners and a chin a pixel narrower a side.
+  Heights, hair top to sole: elf 34 rows, human and wizard 31, halfling and dwarf 28. The
+  hat (one row over the hair) clears the elf's head with a row to spare.
+  The **wizard** stoops: the shoulder row sits level with the chin (the shirt tucks behind
+  it, so no neck shows), the torso narrows from 8 columns to 6 at the waist, the legs are
+  3 pixels wide and longer, and the sleeves run 2 rows past the hem, so the hands hang on
+  the thighs. The **halfling's** adult cues: the belly bows the torso out to the full 16
+  columns, lit in the middle, and hangs over the middle of the belt; hands 2 pixels wide;
+  boots 5 wide. The **dwarf** has square shoulders over the full 16 columns tapering in to
+  the hands, a longer torso, the same 2 pixel hands and 5 pixel boots. Head marks in the
+  body layer: elf ears pointing up and out past the hair, a dwarf brow ridge and broader
+  nose, a wizard's longer nose. The **female** body of each fit: sloped, narrower shoulders
+  (the shoulder row three pixels narrower a side), the last two arm rows and the hands a
+  pixel further out, the waist and hips a pixel wider a side, lashes at the outer eye
+  corners and a chin a pixel narrower a side. The hands sit over the clothes, which are
+  masked under them. Halflings and dwarves stand the same height: a shorter halfling would
+  lose the leg rows that keep it from reading as a child.
+- **Replaced:** the first study (package 2d) in the 16 by 32 cell: human 0, elf -1 (one row
+  taller), wizard the human below the neck, halfling +3, dwarf +2; four fits; female
+  shoulders only. Rulings 15 to 18 replaced it.
 - **Villagers use the same ten bodies.** The Brimmers of Hearthwell are halflings, so most
   of the village moves to the short body when the villagers move onto the shared body (the
   follow-up of #1056).
