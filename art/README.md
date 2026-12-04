@@ -83,6 +83,8 @@ colour's tone: body `s` (eye pixels fixed), hair `h`, shirt `c`, trousers and
 boots `o` (wool). The hat keeps its own colours. No game code uses them yet
 (package 4); the source is `art-source/people/<layer>.png`.
 
+The game composites these layers into the `player-body` texture (`src/scenes/art-body.ts`), recolouring each ramp to the player look, so a change to a people PNG shows after a reload.
+
 ## Seeded sheets (note 115 step 2)
 
 A one-time export script (since deleted, see git history) ran the game headless with

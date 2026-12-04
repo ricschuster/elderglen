@@ -155,3 +155,16 @@ arm swings 2 pixels a step and has a two row shaped hand; the torso lost one pla
 so the legs are one row longer (head height and feet row unchanged); the down view neck
 and mouth are lighter; the hat is one row shorter, so a little fringe shows under the
 brim. The PNGs are now the source and `body-seed.py` is frozen.
+
+2026-12-04 (issue #1056 package 4), hookup: `src/scenes/art-body.ts` composites the layer
+cells once, at the first farm scene, into the canvas texture `player-body` (16 frames of
+16 by 32, named `<dir>-<frame>`, left being the right cell mirrored) and the down idle
+frame into `player`. Each recolourable layer maps its six name-file tones to the same
+step of `lookTones` (`src/core/body.ts`, base at step 3 for cloth and hair, step 4 for
+skin) from `PLAYER_LOOK`; eye whites and pupils stay as drawn. The player's worn shirt
+and trousers do not yet colour the body (the old painter did not either). Frame 0 is idle
+and on the horse; walking cycles 0 1 2 3 at 130 ms. The origin is (0.5, 30/32), so the
+feet stay on the old world point. The hat is still its own sprite, now the
+`people-hat-<dir>-<frame>` cell on the same origin and position, tinted as before. Remote
+players pick a frame from their sent facing and from moving between updates. `paintPlayer`
+is gone; villagers still use the 16 by 16 `paintPerson` (moving them is a follow-up).
