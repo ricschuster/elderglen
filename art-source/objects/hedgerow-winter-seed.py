@@ -81,10 +81,10 @@ def piece(name, src, col0):
             elif on_stem:
                 out[y, x] = B + 1 + (y < bot - stem_h * (bot - top) + 3)  # B1, B2 at the tip
             elif edge[y, x]:
-                if not twig[y, sx] and keep[y, sx] > 0.88:
+                if not twig[y, sx] and keep[y, sx] > 0.97:
                     continue  # a gap in the outline: the snow ground shows
-                out[y, x] = B + 2 + (lum >= 4)
-            elif twig[y, sx] or keep[y, sx] < 0.3:
+                out[y, x] = B + 2  # the firm lobe outline
+            elif twig[y, sx] or keep[y, sx] < 0.47:
                 # lighter, greyer twigs: the cool grey-brown ramp (leaf 3 to 5) on the lit side
                 out[y, x] = L + 3 + (lum >= 4) + (lum >= 5 and noise[y, sx] < 0.5)
             # everything else stays empty: the ground shows between the twigs
@@ -97,13 +97,15 @@ def piece(name, src, col0):
     for x in range(16):  # snow on each lobe's top, 1 to 2 px
         sx = (col0 + x) % P
         ys = np.nonzero(leafy[:, x])[0]
-        if not len(ys) or snow[ys[0], sx] > 0.97:
+        if not len(ys):
             continue
         y0 = ys[0]
         if leafy[y0, x] - L >= 2 or leafy[y0 + 1, x] - L >= 2:
-            out[y0, x] = S + 5
-            if snow[y0, sx] < 0.75 and leafy[y0 + 1, x] > 0:
-                out[y0 + 1, x] = S + 4  # the snow sits 2 px deep on most lobe tops
+            out[y0, x] = S + 7  # white on top, a lawn 5 shade row under it (and a 4 sometimes)
+            if leafy[y0 + 1, x] > 0:
+                out[y0 + 1, x] = S + 5
+                if snow[y0, sx] < 0.4 and leafy[y0 + 2, x] > 0:
+                    out[y0 + 2, x] = S + 4
     for _ in range(3):  # a few dead leaves
         x, y = int(rng.integers(0, 16)), int(rng.integers(6, 22))
         if out[y, x] and out[y, x] < S:

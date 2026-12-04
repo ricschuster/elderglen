@@ -429,5 +429,8 @@ Not in this pass: trodden snow on the paths and the rest of ruling 9's later lis
   - Judgement calls: one fix after review: the first version (a third of the fill, 2 px wide
     stems) read as a ghostly fence with posts, so more fill, 1 px stems and a firmer
     outline. The snow on top is faint on the blue shade ground; not raised further.
-  - Review: `art-source/build/review/bare-hedge-v2.png` (old and new, a run of five pieces,
-    4x) and `bare-hedge-v2-game.png` (east edge hedge before and after) (git-ignored).
+  - Rerun (coordinator, one round): the first version read as a ghostly speckled column in
+    game, so the fill is 47 percent, the outline is firm B2 with almost no gaps, and the lobe
+    tops carry white (lawn 7) over a lawn 5 row, sometimes a lawn 4 under that.
+  - Review: `art-source/build/review/bare-hedge-v2.png` (first and rerun versions, a run of
+    five pieces, 4x) and `bare-hedge-v2-game.png` (east edge hedge, first version and rerun) (git-ignored).
