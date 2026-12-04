@@ -689,3 +689,28 @@ details (38).
     woods views, package 35 left, this pass right) (git-ignored).
   - Follow-ups: the young oak and birch (package 13) in the same style; the owner's look at
     1x on the tablets for the snow on steep branches.
+- Package 33b, winter shadow edge (2026-12-04): the owner's look at package 33 ("shadows still look a
+  bit coarse under the cottage and the trees"). The owner chose to match Stardew, then ruled one shadow
+  approach for all seasons (2026-12-04), as in Stardew from the screenshots.
+  - Observed (study only, nothing copied): Stardew's shadow is a translucent darkening of the ground
+    below, never a separate colour: blue grey on snow (about three quarters of the snow's brightness,
+    the snow's dots show through), dark green on grass, dark orange in fall. The edge is solid, one
+    tone, no dither. Under a tree it is a broad flat oval with a ragged, spiky rim, wider than the
+    trunk and lower than the crown. Under a building it is a strip along the wall, darkest at the wall,
+    fading out over about ten pixels, straight sides and rounded lower corners.
+  - Now: `GROUND_SHADOW` in `src/core/shadow.ts`, rgb 60 50 95 at alpha 0.38 (about rgb 148 176 193 over
+    pale snow, a darker green over grass), drawn the same in all four seasons. Trees and stumps:
+    `ovalShadowMask`, the package 33 oval with a deterministic ragged rim (16 spikes, 14 percent deep).
+    Buildings and objects: `stripShadowMask`, full to the foot line, then fading in eighths to nothing,
+    rounded lower corners; `baseShadowSize` is now foot plus 8 wide, 40 percent as high, 6 to 18 px.
+    The checker band and the lilac `rgb(158, 158, 194)` are gone. Spring to fall now use this too: the
+    old two band near black shadow is no longer drawn (`shadowShape` stays only for the sizing tests),
+    and the cottage shadow, winter only in package 33, draws in every season.
+  - Tests (`tests/winterShadow.test.ts`): colour over snow and over grass, oval is flat with a ragged
+    rim and repeats exactly, strip fades monotonically and has rounded corners.
+  - Review: `art-source/build/review/snow-shadows-v2.png` (git-ignored): cottage and a tree group, spring
+    and winter, before left, after right, 3x.
+  - Judgement calls: kept the ragged rim (Stardew's, solid, not dither); the grass shadow strength is a
+    first guess and wants the owner's eye in spring to fall.
+  - Follow-ups: hedges and the chest still have no shadow (no single call site, left alone); the
+    strip's ends are square-ish on very wide foot widths.

@@ -258,13 +258,7 @@ export function objectShadow(
 ): void {
   const width = objectShadowWidth(key);
   if (width === undefined) return;
-  const image = footShadow(
-    farm,
-    cx,
-    bottom - 1,
-    width,
-    dateOf(farm.state.day.clock.day).season,
-  );
+  const image = footShadow(farm, cx, bottom - 1, width);
   farm.uiCamera.ignore(image);
   farm.sprites.push(image);
 }
@@ -554,7 +548,6 @@ export function drawWorld(
   }
   const ts = farm.map.tileSize;
   const shadows = glimpseShadows(farm);
-  const season = dateOf(farm.state.day.clock.day).season;
   const shadow = (
     x: number,
     y: number,
@@ -562,7 +555,7 @@ export function drawWorld(
     crownWidth?: number,
   ) => {
     const image = farm.add
-      .image(x, y + SHADOW_DROP, footShadowKey(farm, size, crownWidth, season))
+      .image(x, y + SHADOW_DROP, footShadowKey(farm, size, crownWidth))
       .setDepth(DEPTH.decal);
     farm.uiCamera.ignore(image);
     farm.sprites.push(image);
@@ -849,13 +842,7 @@ export function drawMailbox(farm: FarmScene): void {
   if (key && farm.textures.exists(key)) {
     // A soft shadow under the post, so it stands by the cottage and not like the bin
     // (step 12.20; the picture's post is its middle, a pixel left of the tile's).
-    const shadow = footShadow(
-      farm,
-      x + ts / 2 - 1,
-      y + ts,
-      10,
-      dateOf(farm.state.day.clock.day).season,
-    );
+    const shadow = footShadow(farm, x + ts / 2 - 1, y + ts, 10);
     farm.uiCamera.ignore(shadow);
     farm.sprites.push(shadow);
     const image = farm.add
