@@ -55,8 +55,8 @@ Open, top to bottom:
 5. **#951: play M3b end to end** (live checklist `docs/handoffs/PLAYCHECKS.md`, run with `/playcheck <area>`; stage jumper, note 42). Done headless 2026-11-21: Marriage, Festivals, Mines and combat, Fishing, Bundles (30 of 30), Places and other systems (handoff 2026-11-21f), Heart events (150 of 150 on the real-map build, 2026-11-22, under the sweep cap; step 5 journal replay built, #1003 closed 2026-12-04; #1002 proof moves built 2026-11-23). Saves and device passed on the SM-T500 and the spouse-at-night probe passed (handoff 2026-11-21i). Farm ponds by hand passed 2026-11-22 (patch keys and stages `farm-pond-product`, `farm-pond-quest`). Tablet checks are text first (`scripts/playtest/probe.mjs`).
 
 **Built, waiting on the owner's play or look** (detail moved to `PRIORITIES_ARCHIVE.md`
-2026-12-04): M4 two-player play (notes 53, 108 to 112), marriage and the wedding (#991 built,
-#992 beds), audio (note 107: listen at `/audio.html`, swap tracks), the 2026-11-23 build
+2026-12-04): M4 two-player play (notes 53, 108 to 112), marriage and the wedding (#991 built, #992
+beds), audio (note 107: listen at `/audio.html`, swap tracks), the 2026-11-23 build
 (energy, level 10 professions, Hearthsilver, beds, slayer shop, gilded creatures), the
 layout page (slices 1 to 5). Open alongside: the wiki text (#910, note 100), SC-188, the
 hosting spike (#948), note 113 (#1024), the sim (#181: the hall never finishes, note 16).
