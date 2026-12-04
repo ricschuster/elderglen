@@ -1,0 +1,28 @@
+{
+  "cell": [16, 16],
+  "names": [
+    "fruit-on-apple",
+    "fruit-on-apricot",
+    "fruit-on-cherry",
+    "fruit-on-orange",
+    "fruit-on-peach",
+    "fruit-on-pomegranate",
+    "fruit-tree-0",
+    "fruit-tree-1",
+    "fruit-tree-2",
+    "fruit-tree-3",
+    "fruit-tree-4",
+    "grass",
+    "log-farm",
+    "stump-cut",
+    "stump-large",
+    "tree-1",
+    "tree-2",
+    "tree-3",
+    "tree-4",
+    "tree-5",
+    "tree-stump",
+    "twig",
+    "weed"
+  ]
+}
