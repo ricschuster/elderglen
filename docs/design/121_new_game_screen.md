@@ -80,6 +80,11 @@ they can:
   corners and a chin a pixel narrower a side. The hands sit over the clothes, which are
   masked under them. Halflings and dwarves stand the same height: a shorter halfling would
   lose the leg rows that keep it from reading as a child.
+- **Shape pass (2026-12-04, package 2e-b):** the PNGs are now hand-shaped and the seed is
+  frozen. The wizard gets a neck sliver (row 19) and narrow sloping shoulders instead of
+  pads; halfling and dwarf hands get a dark outline column against the trousers; female
+  sleeves step out over two rows, not one; the halfling's belly tapers to a round bottom;
+  the elf's legs stand a 2 pixel gap apart.
 - **Replaced:** the first study (package 2d) in the 16 by 32 cell: human 0, elf -1 (one row
   taller), wizard the human below the neck, halfling +3, dwarf +2; four fits; female
   shoulders only. Rulings 15 to 18 replaced it.

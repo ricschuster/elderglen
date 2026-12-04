@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""bodies-seed: the ten bodies of note 121, down idle, side by side (issue #1056 packages 2d, 2e).
+"""FROZEN: the PNGs in art-source/people/bodies/ carry the shape pass of 2026-12-04 (issue #1056,
+package 2e-b: wizard neck and sloped shoulders, hand outlines, smoothed female sleeves, the
+halfling belly, an elf leg gap). They are the source now. Do not rerun this seed, not even
+with --force: it would erase that hand pass.
+
+bodies-seed: the ten bodies of note 121, down idle, side by side (issue #1056 packages 2d, 2e).
 
 A proportions study, not game art yet. Writes one indexed PNG per layer into
 art-source/people/bodies/: 10 down idle cells of 16 by 36 (ruling 15) in a row (160 by 36),
