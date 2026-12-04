@@ -388,3 +388,17 @@ Not in this pass: trodden snow on the paths and the rest of ruling 9's later lis
   - Judgement calls: two fixes after review (the first blades were a solid claw, then too pale
     on the spring ground); no nudge offset on grass, unlike weeds.
   - Review: `art-source/build/review/tallgrass.png` and `tallgrass-game.png` (git-ignored).
+- Package 15, bare oak polish (2026-12-03): W3 of the winter pass.
+  - Method (`objects/oak-winter-seed.py`): the fine growth has fewer points (260 and 170 at
+    the rim, from 500 and 260) and a wider kill distance, so fewer twigs; fine twigs B3 with
+    B4 tips (were B2 with a dark B1 fringe); stair corners and 2 by 2 blobs in the twigs
+    drop a pixel, so twig ends are one pixel lines; the haze is a third as dense, on B4 and
+    B5. Flat limb tops inside the crown carry snow: a lawn 4 row, lawn 7 above it mid run.
+    Limbs and trunk unchanged; the snow sits in the wood layer, the mass is the twigs, haze
+    and leaves as before. Canvas and anchor unchanged.
+  - `art/`: only `trees/trees-winter.png` and `trees/trees-parts-winter.png` changed.
+  - Judgement calls: one fix after review: the first snow (lawn 7 alone) vanished on the
+    snow ground, and the first thinning left the crown a little bare, so a few more twigs.
+  - Review: `art-source/build/review/bare-oak-v2.png` (old, new, wood, mass, three new oaks
+    overlapping, 4x on snow) and `bare-oak-v2-game.png` (farm woods before and after)
+    (git-ignored).
