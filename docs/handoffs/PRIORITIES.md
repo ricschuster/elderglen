@@ -19,6 +19,11 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    16 by 16 families read from PNG sheets. No change on screen; makes every later step cheap.
 2. **The player on the note 15 body**: 16 by 32, four facings, four frame walk. On screen all
    the time; the villagers reuse the body. First sheet drawn through the pipeline.
+2b. **New game screen** (owner, 2026-12-04, like Stardew's character creator): name, farm
+    name, a favourite thing, the player's look (skin, hair, shirt, trousers, accessory, colour
+    sliders, a random button), pet choice and the farm type (today's `farm-choice` screen)
+    on one screen with a live preview. Needs a design note first (with notes 10 and 15) and
+    the layered body from item 2.
 3. **Crops**: growth stages, seeds and harvest icons (the core loop, always in the toolbar).
 4. **UI**: toolbar, inventory, dialogue box, frame. Few pieces, seen constantly.
 5. **The village map in the new art** (second most visited place).
