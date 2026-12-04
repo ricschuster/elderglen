@@ -146,6 +146,32 @@ first. Packages 13 onward, one item each, as `docs/agent-workflow.md`.
 
 Not in this pass: trodden snow on the paths and the rest of ruling 9's later lists.
 
+## Art pass 2 build list (owner, 2026-12-03)
+
+The owner asked for a build list and to keep building art. The winter leftovers first (the
+open complaint), then ruling 9's later pictures season by season. One item a package, as
+`docs/agent-workflow.md`; package numbers go on from 19.
+
+1. **Tool: `artwide.mjs` camera and popup** (package 19): `AT=` centres the camera on the
+   spot, and a flag closes the Orders Board notice on winter day 1, so agents stop making
+   temporary copies. Sonnet.
+2. **W6, Scots pine bark stays orange** (package 20). Sonnet.
+3. **W7, yew snow inside the crown** (package 21). Sonnet.
+4. **W8, cottage rose bare and patchy wall top snow** (package 22). Sonnet.
+5. **Winter tall grass clump spikier** (package 23): the clump that reads as an open hand
+   (`tallgrass-seed.py`). Sonnet.
+6. **Snow caps on stumps and boulders** (package 24, winter list). Sonnet.
+7. **Trodden snow on the paths** (package 25, winter list): a darker, greyer worn line along
+   the paths. Opus if it needs terrain judgement.
+8. **Haws and rosehips on the fall hedge** (package 26, fall list): red dots. Sonnet.
+9. **Bracken on the woods floor** (package 27): green in spring and summer, rust in fall,
+   gone in winter. Sonnet.
+10. **Poppies and ox-eye daisies in the summer meadows** (package 28). Sonnet.
+11. **Spring flecks: daisy, speedwell, bluebells under the woods** (package 29). Sonnet.
+12. **Fresh pale leaf tips on the spring hedges** (package 30). Sonnet.
+
+The owner's look at winter (and whether the hedge reads too pale) runs beside this list.
+
 ## Built
 
 - Package 1, lawn split (2026-12-03): a new land ramp `lawn` (letter `l`, palette
@@ -448,3 +474,56 @@ Not in this pass: trodden snow on the paths and the rest of ruling 9's later lis
     gameplay are unchanged.
   - Review: `art-source/build/review/pond-ice-v2-game.png` (before left, after right; the big
     farm pond above, the small pond below) (git-ignored).
+- Package 19, artwide camera and popup (2026-12-03): `scripts/playtest/artwide.mjs` now centres
+  the camera on `AT=x,y` and on every `SPOTS=` tile (it stops following the player first).
+  The Orders Board notice is marked read before the scene restarts, so it no longer covers
+  winter day 1 shots; `NOTICE=1` leaves it to open. No change under `src/`.
+- Package 20, pine bark and yew snow (2026-12-03): W6 and W7 in `objects/conifer-winter-seed.py`.
+  - W6 cause: no ramp or palette fault. The pine's limbs are on `roof` and `bark`, which
+    `home-winter` does not override, and the winter sheet's trunk and limb pixels are
+    identical in colour to spring (checked in `art/trees/trees-parts-*` and in game: 189,
+    136, 106). The only change was the old limb snow pass, 4 lilac dabs on the limbs, which
+    read as grey. Fix: that pass is removed, so the pine's bark is pure orange in winter.
+  - W7: the yew's inner pads, found as a light needle under a darker one (6 or more columns),
+    take a 1 px cap, 2 px mid-run on the longest edges; 20 percent of edges skipped, none
+    short, no flecks. Mass map unchanged (the caps sit on existing pixels). Spring to fall
+    sheets are unchanged; the winter tree sheets were re-exported.
+  - Review: `art-source/build/review/pine-yew-w6w7.png` (git-ignored).
+- Package 21, cottage rose and wall top snow (2026-12-03): W8, both parts, in
+  `objects/snow-caps-winter-seed.py`.
+  - Rose: the leaf and cloth pixels in the rose's box (x 38 to 56, y 43 to 64) take the wall
+    behind them; the drawn bark stems stay, a thin bark stem follows the rose's centre line,
+    a few twigs branch off, two dark hips. `cottage-lit.png` is a separate 4 by 8 lamp sprite,
+    so it is unaffected.
+  - Walls: the cap is 0 to 3 px from seeded smooth noise per piece, with bare stretches; edge
+    columns stay 1 px so pieces tile; steep columns are at most 1 px. The side pieces are
+    unchanged. Spring to fall sheets unchanged.
+  - Review: `art-source/build/review/w8-rose-walls.png` (git-ignored).
+- Package 22, spikier winter tall grass (2026-12-03): the winter clumps read as an open hand
+  (clump c worst: a few thick splayed fingers; a and b a fan of blobs).
+  - `tallgrass-seed.py` has a separate winter drawing: 14 to 17 one pixel blades from a tight base
+    (about 3 px), heights varied 5 to 15, straight leans with noise, and a pixel that would touch
+    a neighbour sideways above the base is skipped, so blades stay thin and tips are single pixels.
+    Same straw and tawny leaf steps, lone lawn snow pixel on tips, snow at the base. Seeds kept.
+  - Spring to fall clumps unchanged (no such flaw); only `objects-winter.png` changed in `art/`.
+  - Review: `art-source/build/review/tallgrass-winter-v2.png` (git-ignored).
+
+- Package 23, snow on stumps and boulders (2026-12-03): winter caps on the stumps and rocks (ruling 9).
+  - Pictures: winter siblings of `stump`, `stump-large`, the four `stump-felled*`, `log-hollow`,
+    `boulder`, `boulder-big-a`, `-b`, `rock`, `standing-stone` and `stone-a..d`, written by
+    `objects/snow-caps-winter-seed.py` (`rock_cap`). The top envelope (and a stump's cut face)
+    gets 1 to 3 rows of lawn 7, 5, 3 under the kept outline, thickest mid top, 1 px at the ends
+    and steep edges, ragged, one step darker on the right third.
+  - Judgement calls: pebbles get a 1 px fleck on the top centre (barely visible); branches
+    untouched; no object here has a lit or gust layer. Only `objects-winter.png` changed in `art/`.
+  - Review: `art-source/build/review/snow-stumps-rocks.png` and `-game.png` (git-ignored).
+- Package 24, haws and rosehips (2026-12-03): the fall hedgerow berries (note 117, life saturated).
+  - Pictures: `art-source/objects/hedgerow-fall.png`, `hedgerow-v2-fall.png`,
+    `hedgerow-end-l-fall.png` and `hedgerow-end-r-fall.png` (16 by 32), seeded by
+    `objects/hedgerow-fall-seed.py` from the leafy pieces. Haws: dark red clusters of 1 to 3 px
+    (cloth 2, a cloth 3 top on some); rosehips: 2 px orange red ovals (cloth 4, cloth 5
+    highlight, cloth 2 base on some). Cloth is the saturated red ramp, not overridden by `home-fall`.
+  - About 14 berry px a piece (a tenth to a fifth of the spring blossom), more toward the outer
+    edges, never on the outline; same periodic 32 column strip seam rule as package 10.
+    `export_glimpse.py` `source()` already picks `-fall` siblings. Only `art/objects/boundary-fall.png` changed.
+  - Review: `art-source/build/review/haws-rosehips.png` (git-ignored).

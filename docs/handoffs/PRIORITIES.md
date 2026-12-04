@@ -20,8 +20,9 @@ four palette variants and the lawn split first (**built 2026-12-03e**: all four 
 draw the new art; the owner's look), then the must-have pictures (bare trees,
 snow caps, pond ice, hawthorn blossom, seed heads, leaf litter; **all built 2026-12-03f**,
 note 120 packages 4 to 12; 2026-12-03f). The owner's look 2026-12-03: spring, summer and fall good, winter needed work;
-**winter pass W1 to W5 and W9 built 2026-12-03g** (note 120 "Winter pass"); left W6 to W8, a
-tall grass clump, and the owner's look at winter (handoff 2026-12-03g). Other step 12 follow-ups are
+**winter pass built 2026-12-03g and 2026-12-03h**; the art pass 2 build list (note 120)
+has items 1 to 6 and 8 built (handoff 2026-12-03h); left trodden snow, bracken, summer and
+spring flowers, spring leaf tips, and the owner's look at winter and fall. Other step 12 follow-ups are
 in handoff 2026-12-03c. The sim money check (old farm
 map side by side, note 98) and the 84 day playtest table are still to write up.
 
