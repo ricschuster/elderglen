@@ -489,3 +489,13 @@ The owner's look at winter (and whether the hedge reads too pale) runs beside th
     short, no flecks. Mass map unchanged (the caps sit on existing pixels). Spring to fall
     sheets are unchanged; the winter tree sheets were re-exported.
   - Review: `art-source/build/review/pine-yew-w6w7.png` (git-ignored).
+- Package 21, cottage rose and wall top snow (2026-12-03): W8, both parts, in
+  `objects/snow-caps-winter-seed.py`.
+  - Rose: the leaf and cloth pixels in the rose's box (x 38 to 56, y 43 to 64) take the wall
+    behind them; the drawn bark stems stay, a thin bark stem follows the rose's centre line,
+    a few twigs branch off, two dark hips. `cottage-lit.png` is a separate 4 by 8 lamp sprite,
+    so it is unaffected.
+  - Walls: the cap is 0 to 3 px from seeded smooth noise per piece, with bare stretches; edge
+    columns stay 1 px so pieces tile; steep columns are at most 1 px. The side pieces are
+    unchanged. Spring to fall sheets unchanged.
+  - Review: `art-source/build/review/w8-rose-walls.png` (git-ignored).
