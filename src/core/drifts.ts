@@ -24,7 +24,10 @@ export const DRIFTS = {
   small: 10,
   smallWeight: 0.16,
   /** Pixels a field keeps from water and other non snow tiles, so it closes with a rim. */
-  shrink: 3,
+  shrink: 2,
+  /** Soft pull of the noise down near them: radius px and weight, so the edge is wavy. */
+  pullRadius: 16,
+  pull: 0.5,
 } as const;
 
 /** What a drift pixel is (0 none). */
@@ -133,7 +136,8 @@ export function snowDrifts(
   const bad = new Uint8Array(w * h);
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++)
-      if (!map.snow(...cellAt(x, y))) bad[y * w + x] = 1;
+      if (!map.snow(...cellAt(x, y)) || !map.ground(...cellAt(x, y)))
+        bad[y * w + x] = 1;
   const k = DRIFTS.shrink;
   const tmp = new Uint8Array(w * h);
   for (let y = 0; y < h; y++)
@@ -150,8 +154,28 @@ export function snowDrifts(
           near[y * w + x] = 1;
           break;
         }
+  // A box blurred share of non snow pixels, pulling the noise down so the field's edge
+  // near them is a noise contour, not the straight edge of the tiles.
+  const R = DRIFTS.pullRadius;
+  const rowSum = new Float32Array(w * h);
+  const frac = new Float32Array(w * h);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      let n = 0;
+      for (let d = -R; d <= R; d++)
+        n += bad[y * w + Math.min(w - 1, Math.max(0, x + d))]!;
+      rowSum[y * w + x] = n / (2 * R + 1);
+    }
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      let n = 0;
+      for (let d = -R; d <= R; d++)
+        n += rowSum[Math.min(h - 1, Math.max(0, y + d)) * w + x]!;
+      frac[y * w + x] = n / (2 * R + 1);
+    }
   let f = new Uint8Array(w * h);
-  for (let i = 0; i < w * h; i++) f[i] = value[i]! >= thr && !near[i] ? 1 : 0;
+  for (let i = 0; i < w * h; i++)
+    f[i] = value[i]! - DRIFTS.pull * frac[i]! >= thr && !near[i] ? 1 : 0;
   // 3x3 majority passes: no single pixel stair steps or spurs. Off the map counts as snow
   // of the same state as the edge pixel.
   for (let pass = 0; pass < 2; pass++) {

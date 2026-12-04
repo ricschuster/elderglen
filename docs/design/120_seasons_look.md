@@ -597,5 +597,6 @@ details (38).
     layer is no longer excluded (it is the whole farmable area; tilled beds are live and draw over).
   - Colours (HSV): outer rim 1 px mid blue 198/35/82 (outside the field), second rim px lighter blue
     200/18/90 (the field's edge pixel), 1 px white band lawn 7, field lawn 6. No palette change.
-  - Follow-up: a few straight edges remain where object tiles cut the drawn ground. Review:
-    `art-source/build/review/snow-drifts.png`.
+  - Package 32b: the straight edges came from the tile shaped dilation. Fields now stay 2 px off any
+    non drawn cell (objects included) and the noise is pulled down softly by a 16 px box blur of those
+    cells, so the edge near walls and water is a noise contour with its rim. Review: `snow-drifts.png`.
