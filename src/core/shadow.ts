@@ -79,3 +79,73 @@ const OBJECT_FEET: [RegExp, number][] = [
 export function objectShadowWidth(key: string): number | undefined {
   return OBJECT_FEET.find(([re]) => re.test(key))?.[1];
 }
+
+/**
+ * Winter shadows (note 120 package 33): on the pale snow the near black shadow vanishes, so
+ * in winter a standing thing casts a lilac grey oval, opaque, with a dithered rim. Pure shape
+ * and colour; the scenes draw it.
+ */
+export const WINTER_SHADOW = {
+  /** Lilac grey at full strength; reads softly on the base snow and the white drift fields. */
+  rgb: [158, 158, 194],
+  /** How wide the checker band at the edge is, in pixels. */
+  band: 2,
+  /** A tree's or bush's shadow, as a share of the crown's width, and its height as a share of that. */
+  crownShare: 0.7,
+  heightShare: 0.34,
+} as const;
+
+/** Pixel value of a winter shadow mask: none, solid, or the checker band's opaque half. */
+export type ShadowCell = 0 | 1;
+
+export interface WinterShadow {
+  width: number;
+  height: number;
+  /** `rows[y][x]` is 1 where the pixel is drawn. */
+  rows: ShadowCell[][];
+}
+
+/** Size of the winter oval at a tree's or bush's base, from the crown width in pixels. */
+export function crownShadowSize(crownWidth: number): {
+  width: number;
+  height: number;
+} {
+  const width = Math.max(Math.round(crownWidth * WINTER_SHADOW.crownShare), 8);
+  return {
+    width,
+    height: Math.max(Math.round(width * WINTER_SHADOW.heightShare), 4),
+  };
+}
+
+/** Size of the winter oval along the base of a building or big object `footWidth` wide. */
+export function baseShadowSize(footWidth: number): {
+  width: number;
+  height: number;
+} {
+  const width = Math.max(Math.round(footWidth), 1) + 8;
+  return { width, height: Math.min(Math.max(Math.round(width * 0.3), 4), 10) };
+}
+
+/**
+ * An oval mask `width` by `height`: solid inside, then a `band` wide ring where every other
+ * pixel is drawn (a 2 pixel checker), nothing outside.
+ */
+export function winterShadowMask(width: number, height: number): WinterShadow {
+  const rx = width / 2;
+  const ry = height / 2;
+  const b = WINTER_SHADOW.band;
+  const rows: ShadowCell[][] = [];
+  for (let y = 0; y < height; y++) {
+    const row: ShadowCell[] = [];
+    for (let x = 0; x < width; x++) {
+      const dx = x + 0.5 - rx;
+      const dy = y + 0.5 - ry;
+      const outside = (dx / rx) ** 2 + (dy / ry) ** 2 > 1;
+      const solid =
+        (dx / Math.max(rx - b, 1)) ** 2 + (dy / Math.max(ry - b, 1)) ** 2 <= 1;
+      row.push(!outside && (solid || (x + y) % 2 === 0) ? 1 : 0);
+    }
+    rows.push(row);
+  }
+  return { width, height, rows };
+}

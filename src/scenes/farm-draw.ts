@@ -258,7 +258,13 @@ export function objectShadow(
 ): void {
   const width = objectShadowWidth(key);
   if (width === undefined) return;
-  const image = footShadow(farm, cx, bottom - 1, width);
+  const image = footShadow(
+    farm,
+    cx,
+    bottom - 1,
+    width,
+    dateOf(farm.state.day.clock.day).season,
+  );
   farm.uiCamera.ignore(image);
   farm.sprites.push(image);
 }
@@ -548,9 +554,15 @@ export function drawWorld(
   }
   const ts = farm.map.tileSize;
   const shadows = glimpseShadows(farm);
-  const shadow = (x: number, y: number, size: ShadowSize) => {
+  const season = dateOf(farm.state.day.clock.day).season;
+  const shadow = (
+    x: number,
+    y: number,
+    size: ShadowSize,
+    crownWidth?: number,
+  ) => {
     const image = farm.add
-      .image(x, y + SHADOW_DROP, footShadowKey(farm, size))
+      .image(x, y + SHADOW_DROP, footShadowKey(farm, size, crownWidth, season))
       .setDepth(DEPTH.decal);
     farm.uiCamera.ignore(image);
     farm.sprites.push(image);
@@ -565,7 +577,7 @@ export function drawWorld(
       const base = trunkBase(image, big);
       touch?.register(`t:${tileKey(t.x, t.y)}`, image, "tree");
       farm.canopies.add(image, artAnchor(big)?.[1] ?? image.height - 1, ts, {
-        shadow: shadow(base.x, base.y, "tree"),
+        shadow: shadow(base.x, base.y, "tree", image.displayWidth),
       });
     } else if (wood && t.stump && t.regrow === undefined) {
       // A felled tree leaves its own kind's stump (step 12.9), the oak's if none is drawn.
@@ -589,7 +601,12 @@ export function drawWorld(
         touch?.register(`t:${tileKey(t.x, t.y)}`, image, "bush");
       const foot =
         shadows && t.stage >= SAPLING_STAGE
-          ? shadow((t.x + 0.5) * ts, (t.y + 1) * ts - 1, "stump")
+          ? shadow(
+              (t.x + 0.5) * ts,
+              (t.y + 1) * ts - 1,
+              "stump",
+              image.displayWidth,
+            )
           : undefined;
       if (t.stage === YOUNG_STAGE)
         farm.canopies.add(image, image.height - 1, ts, { shadow: foot });
@@ -832,7 +849,13 @@ export function drawMailbox(farm: FarmScene): void {
   if (key && farm.textures.exists(key)) {
     // A soft shadow under the post, so it stands by the cottage and not like the bin
     // (step 12.20; the picture's post is its middle, a pixel left of the tile's).
-    const shadow = footShadow(farm, x + ts / 2 - 1, y + ts, 10);
+    const shadow = footShadow(
+      farm,
+      x + ts / 2 - 1,
+      y + ts,
+      10,
+      dateOf(farm.state.day.clock.day).season,
+    );
     farm.uiCamera.ignore(shadow);
     farm.sprites.push(shadow);
     const image = farm.add

@@ -1,5 +1,12 @@
 import type Phaser from "phaser";
-import { shadowShape, SHADOW } from "../core/shadow";
+import type { Season } from "../core/calendar";
+import {
+  baseShadowSize,
+  shadowShape,
+  SHADOW,
+  WINTER_SHADOW,
+  winterShadowMask,
+} from "../core/shadow";
 import { DEPTH } from "./depth";
 
 /**
@@ -35,6 +42,33 @@ export function ensureShadow(scene: Phaser.Scene, footWidth: number): string {
   return key;
 }
 
+/** Make the winter oval of `width` by `height` (lilac grey, dithered rim); returns its key. */
+export function ensureWinterOval(
+  scene: Phaser.Scene,
+  width: number,
+  height: number,
+): string {
+  const key = `shadow-winter-${width}x${height}`;
+  if (scene.textures.exists(key)) return key;
+  const mask = winterShadowMask(width, height);
+  const tex = scene.textures.createCanvas(key, width, height);
+  if (!tex) return key;
+  const ctx = tex.getContext();
+  ctx.fillStyle = `rgb(${WINTER_SHADOW.rgb.join(", ")})`;
+  mask.rows.forEach((row, y) =>
+    row.forEach((on, x) => {
+      if (on) ctx.fillRect(x, y, 1, 1);
+    }),
+  );
+  tex.refresh();
+  return key;
+}
+
+function ensureWinterShadow(scene: Phaser.Scene, footWidth: number): string {
+  const { width, height } = baseShadowSize(footWidth);
+  return ensureWinterOval(scene, width, height);
+}
+
 /**
  * A soft shadow under a thing: `cx` the world x of its foot's middle, `footY` the world y
  * of its foot line (its sort line), `footWidth` how wide the foot is. The ellipse is
@@ -48,7 +82,16 @@ export function footShadow(
   cx: number,
   footY: number,
   footWidth: number,
+  season?: Season,
 ): Phaser.GameObjects.Image {
+  if (season === "winter") {
+    const key = ensureWinterShadow(scene, footWidth);
+    const { width, height } = baseShadowSize(footWidth);
+    return scene.add
+      .image(Math.round(cx - width / 2), Math.round(footY - height / 2), key)
+      .setOrigin(0, 0)
+      .setDepth(DEPTH.decal + 0.5);
+  }
   const key = ensureShadow(scene, footWidth);
   const { width, height } = shadowShape(footWidth);
   return scene.add

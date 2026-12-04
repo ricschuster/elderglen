@@ -600,3 +600,13 @@ details (38).
   - Package 32b: the straight edges came from the tile shaped dilation. Fields now stay 2 px off any
     non drawn cell (objects included) and the noise is pulled down softly by a 16 px box blur of those
     cells, so the edge near walls and water is a noise contour with its rim. Review: `snow-drifts.png`.
+- Package 33, winter shadows (2026-12-04): ruling 3 of the snow redo.
+  - Colour: opaque lilac grey rgb 158 158 194 (`WINTER_SHADOW`, `src/core/shadow.ts`), a 2 px checker band
+    at the rim. Spring to fall keep the old near black shadows; only winter takes the new path.
+  - Shape (pure, tested in `tests/winterShadow.test.ts`): trees and young trees get an oval 70 percent of
+    the crown's width and a third as high (`crownShadowSize`), drawn by `footShadowKey`; the cottage,
+    water butt, woodpile, bin, mailbox, stumps, boulders and logs get a base oval, foot width plus 8 px,
+    at most 10 px high (`baseShadowSize`, `footShadow`). Both draw through `ensureWinterOval`.
+  - Woods floor multiply winter `rgb(172, 180, 212)` to `rgb(205, 212, 235)`: shaded snow, no grey band.
+  - Review: `art-source/build/review/snow-shadows.png` (git-ignored). Hedges not found as a separate
+    drawn object in the shadow call sites, so not separately handled.

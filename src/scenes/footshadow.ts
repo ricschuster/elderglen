@@ -1,5 +1,8 @@
 import type Phaser from "phaser";
+import type { Season } from "../core/calendar";
+import { crownShadowSize } from "../core/shadow";
 import { artAnchor } from "./art-sheets";
+import { ensureWinterOval } from "./shadows";
 
 /**
  * Foot shadows (note 119, decision 5): a soft dark oval on the ground under each big
@@ -22,7 +25,19 @@ const SHADE = "20, 30, 24";
 export const SHADOW_DROP = 2;
 
 /** The texture key of a foot shadow, made on first use. */
-export function footShadowKey(scene: Phaser.Scene, size: ShadowSize): string {
+export function footShadowKey(
+  scene: Phaser.Scene,
+  size: ShadowSize,
+  crownWidth?: number,
+  season?: Season,
+): string {
+  if (season === "winter") {
+    // Winter (note 120 package 33): a broad lilac oval about as wide as the crown.
+    const { width, height } = crownShadowSize(
+      crownWidth ?? (size === "tree" ? 48 : 20),
+    );
+    return ensureWinterOval(scene, width, height);
+  }
   const key = `foot-shadow-${size}`;
   if (scene.textures.exists(key)) return key;
   const { w, h, rim, core: coreAlpha } = SIZES[size];

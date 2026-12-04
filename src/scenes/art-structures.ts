@@ -84,6 +84,11 @@ function paintCottage(env: MapArtEnv): Set<string> {
   const house = houseOf(env.json);
   if (!house) return none;
   const at = placeCottage(house.door, env.ts, COTTAGE_ART, artAnchor(key));
+  // In winter the cottage casts a lilac shadow along its base (note 120 package 33).
+  if (env.season === "winter") {
+    const w = env.scene.textures.get(key).getSourceImage().width;
+    env.add(footShadow(env.scene, at.x, at.y - 1, w * 0.9, env.season));
+  }
   env.add(
     env.scene.add
       .image(at.x, at.y, key)
@@ -124,7 +129,15 @@ function paintCottageDetails(
   ) => {
     if (!env.scene.textures.exists(key)) return;
     const feet = at.top + spot.feetY;
-    env.add(footShadow(env.scene, at.left + spot.x + spot.w / 2, feet, foot));
+    env.add(
+      footShadow(
+        env.scene,
+        at.left + spot.x + spot.w / 2,
+        feet,
+        foot,
+        env.season,
+      ),
+    );
     // The sheet's foot point is the picture's bottom middle pixel; stand it on a whole pixel.
     const image = env.scene.add.image(
       at.left + spot.x + Math.floor(spot.w / 2),
@@ -167,7 +180,15 @@ function paintBin(env: MapArtEnv): string[] {
       );
       const foot = objectShadowWidth(key);
       if (foot !== undefined)
-        env.add(footShadow(env.scene, (x + 0.5) * ts, (y + 1) * ts - 1, foot));
+        env.add(
+          footShadow(
+            env.scene,
+            (x + 0.5) * ts,
+            (y + 1) * ts - 1,
+            foot,
+            env.season,
+          ),
+        );
       cells.push(`${x},${y}`);
     }
   return cells;
