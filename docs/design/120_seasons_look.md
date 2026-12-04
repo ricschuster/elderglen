@@ -402,3 +402,16 @@ Not in this pass: trodden snow on the paths and the rest of ruling 9's later lis
   - Review: `art-source/build/review/bare-oak-v2.png` (old, new, wood, mass, three new oaks
     overlapping, 4x on snow) and `bare-oak-v2-game.png` (farm woods before and after)
     (git-ignored).
+
+- Package 16, bare birch polish (2026-12-03): W9 of the winter pass, moved up after W3.
+  - Method (`objects/birch-winter-seed.py`): as the oak's package 15. Half the growth points
+    (320 and 130 at the rim, from 640 and 260) and a kill distance of 1.8 (was 1.2); twigs B3
+    (sometimes B2) with B4 tips (were B2 and B3 with B1 tips); the oak's tidy pass (no stair
+    corners or 2 by 2 blobs, one pixel twigs still touching diagonally); a haze a third as
+    dense, on B4 and B5. No limb snow: the limbs are white limewash, snow would not separate
+    them. White bark, drooping twigs, canvas (36 by 80), anchor and the wood and mass layer
+    split unchanged.
+  - `art/`: only `trees/trees-winter.png` and `trees/trees-parts-winter.png` changed.
+  - Judgement calls: no rerun needed; the twigs stay a moderate step darker than the bark.
+  - Review: `art-source/build/review/bare-birch-v2.png` (old, new, three overlapping, 4x on
+    snow) and `bare-birch-v2-game.png` (farm woods before and after) (git-ignored).
