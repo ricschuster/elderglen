@@ -507,3 +507,13 @@ The owner's look at winter (and whether the hedge reads too pale) runs beside th
     Same straw and tawny leaf steps, lone lawn snow pixel on tips, snow at the base. Seeds kept.
   - Spring to fall clumps unchanged (no such flaw); only `objects-winter.png` changed in `art/`.
   - Review: `art-source/build/review/tallgrass-winter-v2.png` (git-ignored).
+
+- Package 23, snow on stumps and boulders (2026-12-03): winter caps on the stumps and rocks (ruling 9).
+  - Pictures: winter siblings of `stump`, `stump-large`, the four `stump-felled*`, `log-hollow`,
+    `boulder`, `boulder-big-a`, `-b`, `rock`, `standing-stone` and `stone-a..d`, written by
+    `objects/snow-caps-winter-seed.py` (`rock_cap`). The top envelope (and a stump's cut face)
+    gets 1 to 3 rows of lawn 7, 5, 3 under the kept outline, thickest mid top, 1 px at the ends
+    and steep edges, ragged, one step darker on the right third.
+  - Judgement calls: pebbles get a 1 px fleck on the top centre (barely visible); branches
+    untouched; no object here has a lit or gust layer. Only `objects-winter.png` changed in `art/`.
+  - Review: `art-source/build/review/snow-stumps-rocks.png` and `-game.png` (git-ignored).

@@ -19,6 +19,13 @@ stretches; the edge
 columns get a 1 px cap so pieces tile; the side pieces (seen from above) get their lit stone
 pixels snowed, per pixel, so they tile too.
 
+Stumps and rocks (package 23): `rock_cap` snows the top envelope of each stump, log, boulder,
+rock and standing stone: the topmost row of each column is the drawn outline and stays, the 1 to
+3 rows under it become lawn 7, 5, 3 (thickest mid top, 1 px at the ends and on steep
+edges, a little ragged, one step darker on the right third). The stump's flat cut face is
+covered the same way, so its top rows read as snow with the rings showing lower. The small
+pebbles get a 1 px fleck on their top centre. No object here has a lit or gust layer.
+
 Deterministic: a fixed seed. Rerun after changing the numbers, then `npm run art:export`.
 """
 import os
@@ -228,6 +235,39 @@ def wall(name):
     print(name, int((out != a).sum()), "px")
 
 
+def rock_cap(name, thick=3, fleck=False):
+    a = load(name)
+    out = a.copy()
+    h, w = a.shape
+    top = [next((y for y in range(h) if a[y, x]), -1) for x in range(w)]
+    cols = [x for x in range(w) if top[x] >= 0]
+    x0, x1 = cols[0], cols[-1]
+    r = np.random.default_rng(1208 + sum(map(ord, name)))
+    for x in cols:
+        y = top[x]
+        t = (x - x0 + 0.5) / (x1 - x0 + 1)
+        nb = [top[xx] for xx in (x - 1, x + 1) if 0 <= xx < w and top[xx] >= 0]
+        steep = any(abs(n_ - y) >= 2 for n_ in nb)
+        if fleck:
+            d = 1 if abs(t - 0.5) < 0.2 else 0
+        else:
+            d = 1 + int(round((thick - 1) * np.sin(np.pi * t) + r.normal() * 0.5))
+            d = max(1, min(thick, d))
+            if steep or x in (x0, x1):
+                d = 1
+        for j in range(d):
+            if y + 1 + j >= h or not a[y + 1 + j, x]:
+                break
+            v = S + (7, 5, 3)[j]
+            if t > 0.66 and j > 0:
+                v = S + 3
+            elif t > 0.66:
+                v = S + 5 if x % 2 else S + 7
+            out[y + 1 + j, x] = v
+    save(out, name)
+    print(name, int((out != a).sum()), "px")
+
+
 cottage()
 for n in ("fence-post", "fence-post-v2"):
     post(n)
@@ -235,3 +275,9 @@ rail()
 for n in ("drystone-wall", "drystone-wall-v2", "drystone-wall-end-l", "drystone-wall-end-r",
           "drystone-wall-side", "drystone-wall-side-v2"):
     wall(n)
+for n, t in (("stump", 3), ("stump-large", 3), ("stump-felled", 3), ("stump-felled-birch", 3),
+             ("stump-felled-pine", 3), ("stump-felled-yew", 3), ("log-hollow", 3), ("boulder", 3),
+             ("boulder-big-a", 3), ("boulder-big-b", 3), ("rock", 3), ("standing-stone", 2)):
+    rock_cap(n, t)
+for n in ("stone-a", "stone-b", "stone-c", "stone-d"):
+    rock_cap(n, 1, fleck=True)
