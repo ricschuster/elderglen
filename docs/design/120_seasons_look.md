@@ -302,8 +302,9 @@ colour) reads too red in fall.
     Each has 2 to 4 one pixel stems rising 3 to 5 px above its blades, some leaning, ending in
     oat heads (2 by 3), foxtail heads (1 by 2) and nodding heads, on the `meadow` ramp (light
     left, darker step on the shaded side). Flower stamps unchanged.
-  - Cells: the summer tufts are 2 to 5 px taller (grown upward, same width). The painter places
-    stamps at their top left, so the painter lifts a summer tuft by the rows it grew (`tuftLift` in `src/core/meadows.ts`, applied in `art-terrain.ts`) and its base stays where the spring tuft's is, for
-    the same hash; the placement grid and the grass check are unchanged. Only
+  - Cells: the summer tufts are 2 to 5 px taller (grown upward, same width). Stamps are placed
+    by their top left, so the painter lifts a summer tuft by the rows it grew (`tuftLift` in
+    `src/core/meadows.ts`, applied in `art-terrain.ts`), and its base stays where the spring
+    tuft's is; the placement grid and the grass check are unchanged. Only
     `art/ground/ground-meadow-summer.png` and `.json` changed in `art/`.
   - Review: `art-source/build/review/seed-heads.png` and `seed-heads-game.png` (git-ignored).
