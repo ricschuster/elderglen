@@ -415,3 +415,19 @@ Not in this pass: trodden snow on the paths and the rest of ruling 9's later lis
   - Judgement calls: no rerun needed; the twigs stay a moderate step darker than the bark.
   - Review: `art-source/build/review/bare-birch-v2.png` (old, new, three overlapping, 4x on
     snow) and `bare-birch-v2-game.png` (farm woods before and after) (git-ignored).
+
+- Package 17, lighter winter hedge (2026-12-03): W4 of the winter pass.
+  - Method (`objects/hedgerow-winter-seed.py`): the lobes are open twig work, not a solid
+    fill. Twig strokes and a sparse fill (30 percent) use the cool grey-brown, leaf 3 to 5,
+    with the ground showing between them; the lobed outline is B2 and B3 with a few gaps; a
+    dense dark base band (B1, B2, the lowest five rows) and four 1 px stems (B1, B2) keep
+    the weight; no 2 by 2 blobs in the twigs (the oak's tidy idea); snow on the lobe tops
+    is 2 px deep on most lobes (was 1 to 2). About 70 percent of the old pixels remain, and
+    the old mass was B0 to B3 throughout.
+  - Seams: unchanged method (period 32 strip, all fields wrap), so a-b-a-b and the ends join.
+  - `art/`: only `objects/boundary-winter.png` changed.
+  - Judgement calls: one fix after review: the first version (a third of the fill, 2 px wide
+    stems) read as a ghostly fence with posts, so more fill, 1 px stems and a firmer
+    outline. The snow on top is faint on the blue shade ground; not raised further.
+  - Review: `art-source/build/review/bare-hedge-v2.png` (old and new, a run of five pieces,
+    4x) and `bare-hedge-v2-game.png` (east edge hedge before and after) (git-ignored).
