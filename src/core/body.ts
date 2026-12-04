@@ -1,0 +1,127 @@
+/**
+ * The layered player body (note 15): pure rules for which frame to show and
+ * how a layer's drawn ramp maps to a look colour. The compositing itself
+ * (canvas work) is in `src/scenes/art-body.ts`.
+ */
+
+export type BodyDir = "down" | "right" | "up" | "left";
+
+/** Walk frames cycle 0 1 2 3; frame 0 is the idle pose. */
+export const WALK_FRAMES = 4;
+export const WALK_FRAME_MS = 130;
+
+/** Layers back to front. The hat is a separate sprite, so it is not here. */
+export const BODY_LAYERS = [
+  "hair-short-back",
+  "body",
+  "boots",
+  "trousers",
+  "shirt",
+  "hair-short-front",
+] as const;
+export type BodyLayer = (typeof BODY_LAYERS)[number];
+
+/** Which look colour a layer takes. */
+export const LAYER_LOOK: Record<
+  BodyLayer,
+  "skin" | "hair" | "shirt" | "pants" | "boots"
+> = {
+  "hair-short-back": "hair",
+  body: "skin",
+  boots: "boots",
+  trousers: "pants",
+  shirt: "shirt",
+  "hair-short-front": "hair",
+};
+
+export interface BodyFrame {
+  /** The drawn direction: left is the right frame mirrored by the caller. */
+  dir: BodyDir;
+  frame: number;
+  /** The frame name in the `player-body` texture, `<dir>-<frame>`. */
+  name: string;
+}
+
+/**
+ * The frame to show. Still, or on the horse: the idle frame of the facing.
+ * Walking: frames 0 to 3 in turn, `walkMs` being the time spent walking.
+ */
+export function bodyFrame(
+  facing: BodyDir,
+  walking: boolean,
+  walkMs: number,
+  mounted: boolean,
+): BodyFrame {
+  const frame =
+    walking && !mounted
+      ? Math.floor(Math.max(0, walkMs) / WALK_FRAME_MS) % WALK_FRAMES
+      : 0;
+  return { dir: facing, frame, name: `${facing}-${frame}` };
+}
+
+/** The sheet cell for a frame: left uses the right cell, flipped. */
+export function sheetCell(
+  f: BodyFrame,
+  layer: string,
+): { key: string; flip: boolean } {
+  const dir = f.dir === "left" ? "right" : f.dir;
+  return { key: `people-${layer}-${dir}-${f.frame}`, flip: f.dir === "left" };
+}
+
+/** The wire direction (up, down, left, right as 0 to 3) as a facing. */
+export function dirFromIndex(i: number): BodyDir {
+  return (["up", "down", "left", "right"] as const)[i] ?? "down";
+}
+
+/** Mix a colour toward warm white (f > 0) or a dark plum (f < 0). */
+export function tone(hex: string, f: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  const to = f > 0 ? [255, 250, 235] : [26, 16, 32];
+  const a = Math.abs(f);
+  const mix = (v: number, i: number) => Math.round(v + (to[i]! - v) * a);
+  const r = mix((n >> 16) & 255, 0);
+  const g = mix((n >> 8) & 255, 1);
+  const b = mix(n & 255, 2);
+  return `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)}`;
+}
+
+/** Mix per ramp step 0 to 5; the skin's body tone sits a step higher (step 4). */
+export const RAMP_MIX = [-0.72, -0.45, -0.22, 0.0, 0.22, 0.42];
+export const SKIN_MIX = [-0.62, -0.42, -0.26, -0.12, 0.0, 0.2];
+
+/** The six tones of a look colour for a ramp (`s` is the skin ramp). */
+export function lookTones(base: string, ramp: string | undefined): string[] {
+  const mix = ramp === "s" ? SKIN_MIX : RAMP_MIX;
+  return mix.map((f) => tone(base, f));
+}
+
+const rgb = (hex: string): [number, number, number] => {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+
+/**
+ * Swap each `from` colour for the same step of `to`, in RGBA pixel data.
+ * Other pixels (eye whites, pupils) and alpha are left as drawn.
+ */
+export function recolourPixels(
+  data: Uint8ClampedArray,
+  from: string[],
+  to: string[],
+): void {
+  const src = from.map(rgb);
+  const dst = to.map(rgb);
+  for (let i = 0; i < data.length; i += 4) {
+    if (data[i + 3] === 0) continue;
+    for (let s = 0; s < src.length; s++) {
+      const c = src[s]!;
+      if (data[i] === c[0] && data[i + 1] === c[1] && data[i + 2] === c[2]) {
+        const d = dst[s]!;
+        data[i] = d[0];
+        data[i + 1] = d[1];
+        data[i + 2] = d[2];
+        break;
+      }
+    }
+  }
+}

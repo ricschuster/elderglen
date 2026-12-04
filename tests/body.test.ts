@@ -1,0 +1,53 @@
+import { describe, expect, it } from "vitest";
+import {
+  bodyFrame,
+  dirFromIndex,
+  lookTones,
+  recolourPixels,
+  sheetCell,
+  tone,
+} from "../src/core/body";
+
+describe("bodyFrame", () => {
+  it("is idle when still or mounted", () => {
+    expect(bodyFrame("up", false, 5000, false).name).toBe("up-0");
+    expect(bodyFrame("left", true, 500, true).name).toBe("left-0");
+  });
+  it("cycles 0 1 2 3 at 130 ms a frame while walking", () => {
+    const at = (ms: number) => bodyFrame("down", true, ms, false).frame;
+    expect([0, 129, 130, 260, 390, 520, 650].map(at)).toEqual([
+      0, 0, 1, 2, 3, 0, 1,
+    ]);
+  });
+});
+
+describe("sheetCell", () => {
+  it("mirrors the right cell for left", () => {
+    expect(sheetCell(bodyFrame("left", true, 130, false), "hat")).toEqual({
+      key: "people-hat-right-1",
+      flip: true,
+    });
+    expect(sheetCell(bodyFrame("up", false, 0, false), "shirt").flip).toBe(
+      false,
+    );
+  });
+  it("reads the wire direction", () => {
+    expect(dirFromIndex(2)).toBe("left");
+    expect(dirFromIndex(9)).toBe("down");
+  });
+});
+
+describe("recolour", () => {
+  it("puts the base colour at step 3 for cloth and step 4 for skin", () => {
+    expect(lookTones("#3f6fb8", "c")[3]).toBe("#3f6fb8");
+    expect(lookTones("#f0c8a0", "s")[4]).toBe("#f0c8a0");
+    expect(lookTones("#3f6fb8", "c")[0]).toBe(tone("#3f6fb8", -0.72));
+  });
+  it("maps only the ramp pixels", () => {
+    const from = ["#000001", "#000002"];
+    const to = ["#ff0000", "#00ff00"];
+    const d = new Uint8ClampedArray([0, 0, 2, 255, 9, 9, 9, 255, 0, 0, 1, 0]);
+    recolourPixels(d, from, to);
+    expect([...d]).toEqual([0, 255, 0, 255, 9, 9, 9, 255, 0, 0, 1, 0]);
+  });
+});
