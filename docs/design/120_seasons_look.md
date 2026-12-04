@@ -116,6 +116,37 @@ colour) reads too red in fall.
    rest of the lists above (bluebells, poppies, ox-eye daisies, bracken, haws and rosehips,
    trodden snow) comes later.
 
+## Winter pass (owner, 2026-12-03)
+
+The owner looked at all four seasons in game after packages 4 to 12: spring, summer and fall
+look good; winter still needs work. The owner asked for every known winter issue to be fixed
+and left the order to Claude. Sorted by how much each one shows on a winter screen, most
+first. Packages 13 onward, one item each, as `docs/agent-workflow.md`.
+
+1. **W1, young trees bare in winter** (package 13): the sapling and bush stages of the oak
+   and birch drop their leaves (twigs only, as the grown bare trees); the pine and yew young
+   stages take a little snow. Seed and sprout stages stay. Opus: a full set of growth stages.
+2. **W2, weeds and the 12.9 bush in winter** (package 14): no bright green on the snow. The
+   weeds turn dry and straw brown with snow on top; the round bush goes bare or dark and
+   dusted, as the hedge. Sonnet.
+3. **W3, bare oak polish** (package 15): close together the bare oaks read as a dense grey
+   brown tangle. Thinner, sparser twigs, a lighter crown haze and tidy twig ends, so each
+   oak reads as one tree on the snow. Opus: art judgement on the most seen winter tree.
+4. **W4, winter hedge lighter** (package 16): the bare hedge reads as a dark brown mass;
+   lighter and greyer twigs, more snow showing through. Sonnet.
+5. **W5, wider pond ice** (package 17): the ice is a thin rim; a wider band of ice inside
+   the pond outline (`art-terrain.ts`), open dark water in the middle. Sonnet.
+6. **W6, Scots pine bark stays orange** (package 18): its upper bark goes grey in winter;
+   it keeps the orange (palette or picture, whichever is the cause). Sonnet.
+7. **W7, yew snow inside the crown** (package 19): snow caps on the inner pads too, not only
+   the dome top, as the pine. Sonnet.
+8. **W8, cottage rose and wall tops** (package 20): the climbing rose shows no flowers in
+   winter (bare stems); the wall top snow reads even, not patchy. Sonnet.
+9. **W9, bare birch polish** (package 21): tidy the chunky twig ends, as W3. Sonnet, or Opus
+   if W3 shows the method needs judgement.
+
+Not in this pass: trodden snow on the paths and the rest of ruling 9's later lists.
+
 ## Built
 
 - Package 1, lawn split (2026-12-03): a new land ramp `lawn` (letter `l`, palette
