@@ -41,7 +41,7 @@ lists all the commands, including the tablet build and the playtests.
 - `art-source/`: pixel art sources and their scripts (`art-source/README.md`).
 - `electron/` and `android/`: the desktop and tablet wrappers.
 - `docs/`: design notes, decision records (`docs/decisions/`) and session handoffs.
-- `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`.
+- `CONTRIBUTING.md`, `SECURITY.md`.
 
 ## License
 
