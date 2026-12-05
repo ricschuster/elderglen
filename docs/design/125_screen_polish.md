@@ -402,6 +402,15 @@ left, after right.
 Follow-ups: the strays' chance (0.10, 0.04) is a first guess for the owner's look; the
 meadow patches themselves may sit on open grass by design (note 120).
 
+### Whole number default zoom built (2026-12-05)
+
+Answer 2 and rule S3: `baseZoom` in `src/core/view.ts` now gives the biggest whole number
+from 2 to 3 that still shows about 30 by 17 tiles (a fit within 2 percent under a whole
+number takes it, so 960 by 540 gets 2, a row short). A 1920 by 1080 window goes from 2 to 3,
+the key frame's zoom: about 40 by 22 tiles instead of 60 by 34. Windows too small for 2 keep
+their fit as before. The percent setting multiplies it as before (75 percent at 1080p is now
+2.25, uneven, accepted by answer 2). Tests in `tests/view.test.ts`.
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
