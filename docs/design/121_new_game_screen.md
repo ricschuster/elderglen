@@ -143,6 +143,12 @@ screen without the farm name, farm type and pet.
   is the shared back of the head on the body's head offset. The human male is the approved
   sheet, pixel for pixel. `walk-review.py` writes `walk-down-up-4x.png` and
   `walk-down-ten.gif`. The right row is empty: package 3b draws it, then 3c is the shape pass.
+- **Walk, right row (2026-12-04, issue #1056 package 3b):** `art-source/people/walk-side-seed.py`
+  fills the right row: the approved side walk resampled band by band onto each body, the stride
+  and heel lift scaled with leg length, and the fit's profile (the elf's ear tip and slim torso,
+  the wizard's stoop, long nose, hand on the thigh and 3 pixel legs, the halfling's belly over
+  the belt, the dwarf's deep chest and brow, broad hands and longer boots, the female lash, chin
+  and wider hand swing). `walk-review.py` adds `walk-right-4x.png` and `walk-right-ten.gif`.
 
 ## Rulings on the open items (owner, 2026-12-04)
 
