@@ -2,7 +2,16 @@ import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { MENU_H, MENU_W, menuZoom } from "../core/view";
 import { dragFirst, isDrag } from "../core/dragscroll";
-import { button, panel, STRIP_H, TEXT } from "./ui-kit";
+import {
+  button,
+  COLOR,
+  inset,
+  INK,
+  panel,
+  STRIP_H,
+  TEXT,
+  type UiButton,
+} from "./ui-kit";
 
 /**
  * A backdrop rectangle centred on the menu box and bigger than any window, so
@@ -102,7 +111,7 @@ export class Menu {
   cursor = 0;
   private rows: Row[] = [];
   private first = 0;
-  private readonly objects: Phaser.GameObjects.GameObject[] = [];
+  private readonly objects: { destroy(): void }[] = [];
   private readonly title: Phaser.GameObjects.Text;
   private readonly rowH: number;
   private readonly visible: number;
@@ -118,7 +127,7 @@ export class Menu {
     this.visible = opts.visible ?? 7;
     this.title = scene.add.text(opts.x, opts.y, opts.title, {
       ...TEXT.body,
-      color: "#ffe9a0",
+      color: INK.gold,
     });
     const input = scene.input;
     input.on("pointerdown", this.onDown, this);
@@ -269,24 +278,15 @@ export class Menu {
     const shown = this.rows.slice(this.first, this.first + this.visible);
     shown.forEach((row, i) => {
       // Buttons are as wide as their longest text, so short ones leave room.
-      const bw = Math.max(
+      const bwRaw = Math.max(
         52,
         ...row.buttons.map((b) => b.text.length * 8 + 18),
       );
+      const bw = Math.ceil(bwRaw / 4) * 4;
       const index = this.first + i;
       const ry = top + i * this.rowH;
       const on = this.focused && index === this.cursor;
-      const bg = this.scene.add
-        .rectangle(
-          x,
-          ry,
-          w,
-          this.rowH - 4,
-          on ? 0xf2d16b : 0x000000,
-          on ? 0.35 : 0.3,
-        )
-        .setOrigin(0)
-        .setInteractive();
+      const bg = inset(this.scene, x, ry, w, this.rowH - 4).setInteractive();
       // Tapping a row does its main action, so the whole row is the target.
       bg.on("pointerdown", (p: Phaser.Input.Pointer) =>
         this.tap(p, () => {
@@ -296,57 +296,57 @@ export class Menu {
           if (!this.opts.buttonsOnly) this.press(0);
         }),
       );
+      this.objects.push(bg);
+      // The cursor row wears a gold ring.
+      if (on)
+        this.objects.push(
+          this.scene.add
+            .rectangle(x, ry, w, this.rowH - 4, 0, 0)
+            .setOrigin(0)
+            .setStrokeStyle(4, COLOR.gold),
+        );
       const alpha = row.dim ? 0.45 : 1;
       const label = this.scene.add
-        .text(x + 8, ry + this.rowH / 2 - 2, row.label, {
-          ...TEXT.body,
-          color: "#ffffff",
-        })
+        .text(x + 12, ry + this.rowH / 2 - 2, row.label, TEXT.body)
         .setOrigin(0, 0.5)
         .setAlpha(alpha);
-      this.objects.push(bg, label);
+      this.objects.push(label);
       if (row.detail) {
-        const detailX = x + w - row.buttons.length * (bw + 4) - 8;
+        const detailX = x + w - row.buttons.length * (bw + 4) - 12;
         this.objects.push(
           this.scene.add
             .text(detailX, ry + this.rowH / 2 - 2, row.detail, {
-              ...TEXT.body,
-              color: "#d8e8c8",
+              ...TEXT.small,
               align: "right",
               // Wrap into the room between the label and the buttons, not over the label.
               wordWrap: {
-                width: Math.max(120, detailX - (x + 8 + label.width) - 24),
+                width: Math.max(120, detailX - (x + 12 + label.width) - 24),
               },
             })
             .setOrigin(1, 0.5)
             .setAlpha(alpha),
         );
       }
+      const bh = Math.floor((this.rowH - 6) / 4) * 4;
       row.buttons.forEach((b, n) => {
-        const bx = x + w - (row.buttons.length - n) * (bw + 4);
+        const bx = x + w - (row.buttons.length - n) * (bw + 4) - 4;
         const usable = b.enabled !== false && !row.dim;
-        const box = this.scene.add
-          .rectangle(bx, ry + 1, bw, this.rowH - 6, 0x3f7d3a, usable ? 1 : 0.3)
-          .setOrigin(0)
-          .setStrokeStyle(1, 0xffffff, usable ? 0.8 : 0.2);
-        if (usable) {
-          box.setInteractive({ useHandCursor: true });
-          box.on("pointerdown", (p: Phaser.Input.Pointer) =>
-            this.tap(p, () => {
-              this.cursor = index;
-              this.opts.onCursor?.(index);
-              b.run();
-            }),
-          );
-        }
-        const text = this.scene.add
-          .text(bx + bw / 2, ry + this.rowH / 2 - 2, b.text, {
-            ...TEXT.body,
-            color: "#ffffff",
-          })
-          .setOrigin(0.5)
-          .setAlpha(usable ? 1 : 0.4);
-        this.objects.push(box, text);
+        const made: UiButton = button(
+          this.scene,
+          bx,
+          ry + Math.round((this.rowH - 4 - bh) / 2),
+          bw,
+          bh,
+          b.text,
+          () => {
+            if (this.drag.moved) return;
+            this.cursor = index;
+            this.opts.onCursor?.(index);
+            b.run();
+          },
+          { disabled: !usable },
+        );
+        this.objects.push(made);
       });
     });
     if (this.rows.length > this.visible) {
@@ -354,7 +354,7 @@ export class Menu {
         x,
         top + this.visible * this.rowH,
         `${this.first + 1}-${this.first + shown.length} of ${this.rows.length}`,
-        { ...TEXT.body, color: "#ffffffaa" },
+        TEXT.small,
       );
       this.objects.push(more);
     }

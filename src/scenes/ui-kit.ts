@@ -272,6 +272,8 @@ export interface UiButton {
   label: Phaser.GameObjects.Text;
   setLabel(text: string): void;
   setDisabled(disabled: boolean): void;
+  /** Remove the button's pieces (for lists that redraw). */
+  destroy(): void;
 }
 
 /** A raised button: pressed while the pointer is down, the click fires on release over it. */
@@ -336,6 +338,11 @@ export function button(
       down = false;
       look();
     },
+    destroy() {
+      face.destroy();
+      text.destroy();
+      area.destroy();
+    },
   };
 }
 
@@ -348,6 +355,17 @@ export function tipBox(
   h: number,
 ): Phaser.GameObjects.NineSlice {
   return nine(scene, "ui-tooltip", x, y, w, h);
+}
+
+/** A small picture (heart, tick box) at `unit` HUD units per art pixel. */
+export function icon(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  key: string,
+  unit: number = UNIT,
+): Phaser.GameObjects.Image {
+  return scene.add.image(x, y, key).setOrigin(0).setScale(unit);
 }
 
 /** Resize a nine slice made by this kit to a size in units. */

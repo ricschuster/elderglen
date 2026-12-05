@@ -241,3 +241,26 @@ outline. `Tooltip`: `ui-tooltip` nine slice 236 wide, name and body in ink, the 
 darker versions of the old colours. Left for U4: the HUD's round and square buttons (Use,
 Action, Menu, Craft, Hats, Journal, Row, DBG), the can's water meter, the dial does not turn
 with the time, the Skills footer, and the weather and event icons.
+
+U4a built 2026-12-05: the menu tab pages on the kit. Social, Skills, Journal, Orders, Animals,
+Special and the placeholder tab page now use `panel`, `inset`, `button` and the ink styles; none
+writes a hex colour or draws a dark rectangle. Kit: `icon(scene, x, y, key, unit)` (a picture at
+whole units per art pixel) and `UiButton.destroy()` (lists that redraw). `Menu` in `panel.ts`
+moved onto the kit too, so every screen that lists rows (Orders, shops, hall, crafting and the
+rest) gets it at once: each row is an `inset` with a gold ring on the cursor row, buttons are kit
+buttons (width rounded to whole art pixels, height `rowH - 6` rounded down to 4 units), detail
+text is `small`. Social: hearts are `ui-heart-full`, `-empty` (up to the cap) and `-grey`
+(beyond it), 3 units per art pixel in rows (24 unit stride, 240 wide) and 4 on the detail page;
+gift and talk boxes are `ui-box-ticked` and `ui-box-open` at 3; rows are `inset` wells (an unmet
+row at 0.6 alpha), the list now sits inside the 40 unit border (x 44, 872 wide, 404 tall, bar at
+910), the host's build rule is a kit button, and the detail page is one inset with Back and
+Replay as buttons (Back at the right so it does not cover the portrait). Skills: the XP bars
+are an inset with a `COLOR.good` fill, rows 60 apart, and the footer paragraph stands in an
+inset ending at y 496. Journal: the section tabs are kit buttons at y 44 with a gold ring on
+the open one, the body is an inset (y 88 to 440), the hint line wraps at 740 and clears Close.
+Orders: the board is at x 48, 864 wide, rows 50, title at y 80 below the frame title, hint at 442;
+the intro's button is a kit button. Judgement calls: the portrait boxes in `addPortrait` are
+still a dark square with a gold stroke (art, not in this package); the Journal section ring is
+a stroked rectangle, not a drawn piece. Left: the dark portrait box, `frame()` unchanged (title
+44, money 54 hosted, message 466 all clear of the strip and border), Animals and Special were
+only seen empty and by direct launch (their tabs hide until there is content).

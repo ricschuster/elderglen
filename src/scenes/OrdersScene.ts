@@ -14,7 +14,7 @@ import { frame, Menu, type Row } from "./panel";
 import { itemById } from "../core/items";
 import { STATE_KEY } from "./state";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
-import { TEXT } from "./ui-kit";
+import { button, TEXT } from "./ui-kit";
 
 /**
  * The Special Orders board (note 65). The first time, a short scene opens it on
@@ -43,46 +43,32 @@ export class OrdersScene extends Phaser.Scene {
     const kb = this.input.keyboard;
     if (this.intro) {
       this.add
-        .text(480, 140, ORDERS_INTRO.join("\n\n"), {
+        .text(480, 100, ORDERS_INTRO.join("\n\n"), {
           ...TEXT.body,
-          color: "#ffffff",
           align: "center",
           wordWrap: { width: 760 },
         })
         .setOrigin(0.5, 0);
       this.add
-        .text(480, 500, "Enter: read the board   Esc: close", {
-          ...TEXT.body,
-          color: "#ffffffaa",
-        })
+        .text(480, 476, "Enter: read the board   Esc: close", TEXT.small)
         .setOrigin(0.5);
       const next = () => this.scene.restart({ intro: false });
-      this.add
-        .rectangle(480, 440, 240, 52, 0x3f7d3a, 1)
-        .setStrokeStyle(2, 0xffffff, 0.8)
-        .setInteractive({ useHandCursor: true })
-        .on("pointerdown", next);
-      this.add
-        .text(480, 440, "Read the board", {
-          ...TEXT.body,
-          color: "#ffffff",
-        })
-        .setOrigin(0.5);
+      button(this, 360, 408, 240, 52, "Read the board", next);
       kb?.once("keydown-ENTER", next);
       return;
     }
     this.add.text(
-      24,
-      500,
+      48,
+      442,
       "Arrows: move   Enter: take, drop or collect   Esc: close",
-      { ...TEXT.body, color: "#ffffffaa" },
+      TEXT.small,
     );
     this.menu = new Menu(this, {
-      x: 24,
-      y: 64,
-      w: 900,
+      x: 48,
+      y: 80,
+      w: 864,
       title: "Posted this week",
-      rowH: 58,
+      rowH: 50,
       visible: 6,
     });
     kb?.on("keydown-UP", () => this.menu?.move(-1));

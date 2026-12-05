@@ -16,11 +16,11 @@ import { weddingMark } from "../core/courtship";
 import type { GameState } from "../core/save";
 import { closeWindow, frame } from "./panel";
 import { STATE_KEY } from "./state";
-import { TEXT } from "./ui-kit";
+import { button, COLOR, inset, TEXT } from "./ui-kit";
 
 const VISIBLE = 13;
-const BODY_TOP = 76;
-const BODY_BOTTOM = 470;
+const BODY_TOP = 96;
+const BODY_BOTTOM = 440;
 const LINE_GAP = 6;
 /** Pixels of drag that move the list by one line. */
 const ROW_GUESS = 28;
@@ -39,7 +39,7 @@ export class JournalScene extends Phaser.Scene {
   private expanded = new Set<string>();
   private selected = 0;
   private tabs: {
-    box: Phaser.GameObjects.Rectangle;
+    ring: Phaser.GameObjects.Rectangle;
     key: JournalSection;
   }[] = [];
   private rows: { obj: Phaser.GameObjects.Text; line: JournalLine }[] = [];
@@ -69,21 +69,19 @@ export class JournalScene extends Phaser.Scene {
   create(): void {
     frame(this, "Journal", () => this.close());
     JOURNAL_SECTIONS.forEach((s, i) => {
-      const x = 240 + i * 130;
-      const box = this.add
-        .rectangle(x, 14, 122, 38, 0x2f4a35, 1)
+      const x = 240 + i * 132;
+      button(this, x, 44, 120, 36, s.label, () => this.show(s.key));
+      // The open section wears a gold ring.
+      const ring = this.add
+        .rectangle(x, 44, 120, 36, 0, 0)
         .setOrigin(0)
-        .setStrokeStyle(2, 0xffffff, 0.6)
-        .setInteractive({ useHandCursor: true });
-      box.on("pointerdown", () => this.show(s.key));
-      this.add
-        .text(x + 61, 33, s.label, { ...TEXT.body, color: "#ffffff" })
-        .setOrigin(0.5);
-      this.tabs.push({ box, key: s.key });
+        .setStrokeStyle(4, COLOR.gold);
+      this.tabs.push({ ring, key: s.key });
     });
-    this.more = this.add.text(40, 478, "", {
-      ...TEXT.body,
-      color: "#ffffffaa",
+    inset(this, 44, 88, 872, 352);
+    this.more = this.add.text(48, 450, "", {
+      ...TEXT.small,
+      wordWrap: { width: 740 },
     });
     const kb = this.input.keyboard;
     kb?.on("keydown-J", () => this.close());
@@ -134,9 +132,7 @@ export class JournalScene extends Phaser.Scene {
         section,
       ).map((text) => ({ text }));
     }
-    this.tabs.forEach((t) =>
-      t.box.setFillStyle(t.key === section ? 0xa0482e : 0x2f4a35, 1),
-    );
+    this.tabs.forEach((t) => t.ring.setVisible(t.key === section));
     this.draw();
   }
 
@@ -287,10 +283,9 @@ export class JournalScene extends Phaser.Scene {
     let y = BODY_TOP;
     for (let i = this.top; i < this.lines.length; i++) {
       const line = this.lines[i]!;
-      const obj = this.add.text(40, y, line.text, {
+      const obj = this.add.text(56, y, line.text, {
         ...TEXT.body,
-        color: "#ffffff",
-        wordWrap: { width: 880 },
+        wordWrap: { width: 848 },
       });
       if (y + obj.height > BODY_BOTTOM && this.rows.length > 0) {
         obj.destroy();
