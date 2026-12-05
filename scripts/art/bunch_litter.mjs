@@ -68,6 +68,17 @@ for (let y = 0; y < json.height; y++)
 for (let y = 4; y <= 12; y++)
   for (let x = 56; x <= 68; x++) grid.forbidden[y * w + x] = 1;
 
+// Service, exit and entry tiles hold no litter (the map's own check), and the open
+// ground the tea bush and building placement tests use (tests/teabush.test.ts,
+// tests/placement.test.ts) stays clear.
+for (const o of json.layers.find((l) => l.name === "markers").objects)
+  if (o.type === "service" || o.type === "exit" || o.type === "entry")
+    for (let y = o.y / 16; y < (o.y + (o.height || 16)) / 16; y++)
+      for (let x = o.x / 16; x < (o.x + (o.width || 16)) / 16; x++)
+        grid.forbidden[Math.floor(y) * w + Math.floor(x)] = 1;
+for (let y = 1; y <= 5; y++)
+  for (let x = 3; x <= 9; x++) grid.forbidden[y * w + x] = 1;
+
 const KINDS = { twig: "twig", weed: "weed", rock: "stone" };
 const markers = json.layers.find((l) => l.name === "markers").objects;
 const litter = markers.filter(

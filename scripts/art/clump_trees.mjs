@@ -56,7 +56,9 @@ for (const o of markers) {
   else if (o.type === "exit") ban(t.x - 2, t.y - 2, tw + 4, th + 4);
   else if (o.type === "entry") ban(t.x - 2, t.y - 2, 5, 5);
   else if (o.type === "service") ban(t.x - 1, t.y - 1, 3, 3);
-  else if (o.type === "forage" || o.type === "stump") ban(t.x, t.y, 1, 1);
+  else if (o.type === "forage") ban(t.x, t.y, 1, 1);
+  // A large stump holds a 2 by 2 block from its tile (tests/largestumps.test.ts).
+  else if (o.type === "stump") ban(t.x, t.y, 2, 2);
   else if (o.type === "log") ban(t.x, t.y, 1, 1);
   else if (
     o.type === "rock" &&
