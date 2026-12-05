@@ -319,3 +319,23 @@ Placement: a `panel` over the side (x 730 to 960) with the title, hint and kit C
 sell list only shows items the shop can buy (it dropped `tool:axe` and kept items, which `sell`
 refuses). Left: the Heart event and Placement were seen on the default farm only, the Lobby's host
 column only in its "cannot host" form; the no-camera Heart backdrop rectangle is still stage art.
+
+U5 built 2026-12-05: the dialogue box. `src/core/dialoguepages.ts` has `pages(text, charsPerLine,
+linesPerPage)` (word wrap, long words cut, `\n` kept, empty text one empty page) and `typed(page,
+elapsedMs, cps)`, tested in `tests/dialoguepages.test.ts`. `DialogueScene.ts` exports `DialogueBox`
+(the shared box: `panel(..., "dialogue")` at x 40, y 340, 880 by 184, text in `TEXT.body` ink, the
+`ui-initial` with the first letter in gold and two indented lines beside it on page 1, typing at
+40 characters a second by the wall clock, the portrait well on the right with the `ui-nameplate`
+under it holding the name in light ink) and the `dialogue` scene (launched over the paused farm with
+`{ name, text, portrait? }`; click, tap, Enter, Space or E finish the page then go on, the last page
+closes, Esc closes; a tap inside the first 200 ms is ignored so the one that opened it does not
+turn the page). The line width is measured once from the alphabet at the body style, with 5 percent
+spare. Routed: `meet()` in `FarmScene` (talk, gifts, courting gifts, with the heart text and shop
+note it already appended, and the lantern note) goes to the box with the villager's portrait; an
+empty line stays a HUD notice. The Heart event uses the same `DialogueBox` for speaker lines and the
+"You were given" line (the speaker's portrait if a villager; the player gets none), keeping its
+choice buttons over the covered box. Lobby: the Join button ran past the inset and panel border
+(x 862 to 952); it is now x 822, 84 wide, and the list wrap is 372. Left: spouse, pet, feast,
+shrine and ice-hunt lines still use the HUD message line (other paths than `meet()`); the portrait
+is still the sprite crop; the initial is the drawn piece with a gold letter laid over it, so a
+real illuminated letter set would replace it; the player's heart event lines have no portrait.
