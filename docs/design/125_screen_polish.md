@@ -117,10 +117,33 @@ and the screen still fail, because nobody owns the screen. Proposal:
    paths lightest, grass a step under the dirt), standing things darker with more contrast,
    lights muted and golden, and every step under value about 0.6 gains saturation as it
    darkens (up to about +0.45), greens bending to teal and warm materials to wine.
-2. **Zoom:** the owner wants percent zoom as in Stardew. The game already has it (75 to 200
-   percent, steps of 5, note 64). The open part is what to do about uneven pixels between
-   whole numbers; see S3.
+2. **Zoom: the cheap version (owner, 2026-12-05).** Percent zoom stays as it is (75 to 200
+   percent, steps of 5, note 64). The default zoom lands on a whole number for the window
+   (2 or 3); in-between steps the player picks keep slightly uneven pixels. No smoothing pass.
 3. **Key frames (B): agreed.** Every place's build starts from a key frame the owner approves.
+
+## Key frame 1: the farm yard (2026-12-05)
+
+The first key frame (B), asked for by the owner 2026-12-05. A target picture, approved by the
+owner before the build; not art that ships.
+
+- **Place and view:** the farm yard around the cottage, spring, 10:00, sunny, 3x zoom, window
+  2050 by 1210 (the Stardew study set's size), hints off. The HUD stays as today (gap 7 is a
+  later frame).
+- **Built from a real game frame** (`look-ground-split.mjs`), so every piece in it is our own
+  art; the changes are of placement, shape and tone, each one something the build can do.
+- **K1, colour:** version 3 (`mock_grade.py`, S7).
+- **K2, ground shapes:** the earth areas get wandering outlines from our own earth and grass
+  (no straight run over about four tiles, S5), with note 99 rule 5's fringe and lip. The path
+  from the door to the cart track reads as the main path.
+- **K3, detail bunched:** weeds, twigs, flowers and pebbles leave the open grass and gather
+  along path edges, the wall foot, the cottage corners and the pond rim (S4); open grass rests.
+- **K4, shadows:** everything standing has the soft ground shadow (S6): crate, sign, stones,
+  woodpile, the player.
+- **K5, fewer, bolder masses:** the airy tree stand reads as two or three clumps with deep
+  shade under them, not many separate thin trees.
+- **Deliverables:** `art-source/build/review/keyframe-farm-yard.png`, a grey copy, today's
+  frame beside it, and a list of each change with the system that would build it.
 
 ## Checks
 
