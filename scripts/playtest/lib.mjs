@@ -232,7 +232,9 @@ export async function launch({
   p.on("console", (m) => {
     if (m.type() === "error" || m.type() === "warning") {
       const t = m.text();
-      if (!/GL Driver Message|GPU stall/.test(t))
+      // Browser performance notes, not game errors. Chrome's willReadFrequently
+      // hint fires once a page for Phaser's canvas textures read back on load.
+      if (!/GL Driver Message|GPU stall|willReadFrequently/.test(t))
         errs.push(`${m.type()}: ${t}`);
     }
   });
