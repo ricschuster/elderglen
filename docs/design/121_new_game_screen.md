@@ -266,13 +266,31 @@ screen without the farm name, farm type and pet.
   the ten layered bodies instead of the old 16 by 16 painted variants. `src/core/villager-look.ts`
   resolves `villager-looks.json` (body, skin hex from the index, hairstyle, colours) and holds
   `villagerBody(raw)`, the one place the drawn body is chosen (child villagers draw the adult
-  body until the child bodies land). `art-body.ts` has one compositor, `paintBody`, for the
+  body until the child bodies land, see V2). `art-body.ts` has one compositor, `paintBody`, for the
   player and the villagers (hairstyle is a parameter); `paintVillagers` makes one texture
   `villager-<id>` per villager (16 frames `<dir>-<n>`). Only hair-short is eager at boot;
   the styles the villagers wear load on demand (`hairSheets` in `art-sheets.ts`, called by
   `BootScene`). Sprites in `farm-walkers.ts` face and walk by movement; portraits, heart events,
   the wedding and the pet arrival use the `down-0` frame. Outfits are unused (ruling 20).
   Review sheet: `scripts/villager-review.mjs` writes `art-source/build/review/villagers-bodies-4x.png`.
+- **Child bodies (2026-12-05, package V2):** `halfling-child-f` and `halfling-child-m`
+  (ruling 19), seeded by `art-source/people/child-seed.py` from the adult halfling sheets in
+  `art-source/people/walk/halfling-child-<f|m>/`, every layer (body, shirt, trousers, boots
+  and all 30 hairstyles) by one transform per cell, so they stay in register. Five rows
+  shorter than the adult halfling: two belly rows of the torso (adult rows 24 and 25, which
+  follow the walk bob), the belt row the belly hangs over (28), one leg row (31) and one boot
+  row (34) are cut, and the rest drops to the feet (soles still on rows 33 to 35). Below the
+  chin: torso 3 rows, belt and hands 2, legs 2, boots 2 (adult 5, 3, 3, 3). The down and up
+  rows lose a column each side of the middle from the shoulders to the belt, so the torso is
+  12 columns with the arms, no belly; the right row is unchanged. The shared head comes 5 rows
+  lower: hair top 13, 23 rows hair top to sole (adult 28), head offset +8 against the human
+  (the hat export uses it). Exported to `art/people/halfling-child-<f|m>/`. In the game the
+  child bodies are `CHILD_BODY_IDS` in `src/core/body.ts`, villager-only: not in `BODY_IDS`,
+  so `parseBodyId`, saves and the creator never give them; `villagerBody` returns
+  `childBodyOf(adult)` for `child: true` (a people without child bodies keeps the adult one).
+  Review: `art-source/people/child-review.py` writes `art-source/build/review/child-bodies-4x.png`.
+  Seed, not shaped: a shape pass package follows; rerun with `--hair` only after
+  `hair-derive.py`, once the body layers are shaped.
 
 ## Rulings on the open items (owner, 2026-12-04)
 
