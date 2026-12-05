@@ -178,6 +178,30 @@ screen without the farm name, farm type and pet.
   sole stays on the same world pixel. For testing the body comes from the URL parameter
   `?body=elf-f` (default `human-m`), read in `makeArt`; there is no save field yet, the creator
   screen will own that. Remote players show the local body until the wire carries one.
+- **Hairstyles 1 to 15 (2026-12-05, package H1):** `art-source/people/hair-seed.py` writes
+  `art-source/people/walk/<body>/hair-<id>-back.png` and `hair-<id>-front.png` for the 14 new
+  styles of the table (crop to low-tail; hair-short is untouched), the same sheet layout and
+  hair ramp as hair-short. Each style is drawn once on the human male's head as a silhouette
+  per row (front, back and a swinging tail), shaded by rule: outline at step 0 (step 1 where a
+  fringe meets the skin), a highlight at the upper left of the crown, a shadow down the right
+  and the bottom, and a texture (plain, strands, curls or waves); the back layer a step darker.
+  Frames 1 and 3 drop a row with the bob; a tail swings a pixel. The other nine bodies take a
+  translation per cell measured from hair-short (0 for human and wizard, -3 for elves, +3 for
+  halflings and dwarves, the same in every cell). The elf ear cut: where the elf body differs
+  from the same sex human body in the head rows, plus hair-short's own cut, removed from the
+  front layer in every row, so the ears poke through bobs and long hair. The seed asserts that
+  this reproduces every body's hair-short pixel for pixel. It never writes hair-short or a style
+  in `FROZEN`, and refuses existing files without `--force`; `--review` writes
+  `hair-1-15-4x.png` and `hair-1-15-walk.gif`. `npm run art:export` writes
+  `art/people/<body>/people-<body>-hair-<id>-back|front`; the boot globs in `art-sheets.ts` and
+  `art-body.ts` leave every hairstyle but hair-short out (`tests/art-hair-boot.test.ts`), so
+  the hair choice must load its sheets when it is wired. **For the shape pass (H1b):** the
+  curls are a regular dot grid, the messy tufts and the curl outlines are single pixels, the
+  long-wavy edge steps in two-row waves, the quiff's side view, the ponytail's side tail (3
+  columns, attached at the crown back) and its down-row peek at the right of the head, the
+  long styles' down row (front strands to the shoulders, a back layer 1 pixel outside the
+  human shoulders), long and long-wavy reaching the belt on halflings and dwarves in the up
+  row, and the elf ear holes in the side view of bobs. Empty back layers are written too.
 
 ## Rulings on the open items (owner, 2026-12-04)
 
