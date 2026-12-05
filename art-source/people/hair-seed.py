@@ -24,9 +24,10 @@ How a style is drawn (one head for everyone, note 121):
      for pixel (asserted), so the method reproduces the approved sheets.
   Hair that would leave the cell is an error, not clipped.
 
-Seed rule (art-source/README.md): a shape pass (package H1b) follows, then the PNGs are the
-source. Never writes hair-short (the approved style) or a style in FROZEN; refuses to write
-over existing PNGs without --force. --out writes elsewhere. --review writes the review
+Seed rule (art-source/README.md): FROZEN. The shape pass (package H1b) is done: the human
+male's PNGs are the source, edited with px, and hair-derive.py writes the nine other bodies
+from them. This seed never writes hair-short or a style in FROZEN (now every style), not
+even with --force; it stays for `measure` (used by hair-derive.py) and --review. --out writes elsewhere. --review writes the review
 images to art-source/build/review/ (hair-1-15-4x.png, hair-1-15-walk.gif) from the sheets.
 """
 import argparse
@@ -48,7 +49,9 @@ BODIES = [f"{p}-{s}" for p in PEOPLES for s in ("m", "f")]
 REF = "human-m"
 DOWN, RIGHT, UP = 0, 1, 2
 VIEWS = {"down": DOWN, "right": RIGHT, "up": UP}
-# Styles a shape pass has finished: never written again, not even with --force.
+# Styles a shape pass has finished: never written again, not even with --force. hair-short
+# is approved; the 14 styles of package H1 were shaped by hand in package H1b, after which
+# the human male's sheets are the source and hair-derive.py writes the other bodies.
 FROZEN = {"short"}
 BOB = [0, 1, 0, 1]
 # A tail's sideways swing per frame, by row (down, right, up).
@@ -737,6 +740,7 @@ STYLES = {
 """)),
 }
 ORDER = ["short"] + list(STYLES)
+FROZEN |= set(STYLES)  # shape pass done (H1b): the seed no longer writes any style
 
 
 def cells(a):

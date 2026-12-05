@@ -202,6 +202,23 @@ screen without the farm name, farm type and pet.
   long styles' down row (front strands to the shoulders, a back layer 1 pixel outside the
   human shoulders), long and long-wavy reaching the belt on halflings and dwarves in the up
   row, and the elf ear holes in the side view of bobs. Empty back layers are written too.
+- **Hairstyles 1 to 15, shape pass (2026-12-05, package H1b):** the 14 styles were shaped by
+  hand with px on the human male's sheets (`art-source/people/walk/human-m/hair-<id>-*.png`),
+  which are now the source; frames 1 to 3 of each row are the idle cell with the walk's bob
+  and the tail's swing, as before. What changed: curls-short and curls-mop are clumps with a
+  lumpy outline (no dot grid); messy has uneven, leaning tufts; the ponytail is pulled back
+  with a tie at the crown, hangs from it behind the head in the side view, falls down the back
+  of the head in the up row and peeks out at the right of the head from the front; the
+  quiff's side view rises and curls over the forehead with short sides; the long styles' down
+  row has shaded strands over the shoulders instead of dark two pixel stripes; long-wavy's up
+  row has wavy strands and a ragged end. `art-source/people/hair-derive.py` writes the nine
+  other bodies from the human male: the same per cell translation and elf ear cut as H1 (via
+  the seed's `measure`, which still asserts that it reproduces hair-short on every body), hair
+  touching the elf ear takes the outline tone so the ear sits cleanly in the hair, and the
+  per-body overrides in its `PATCHES`: long and long-wavy lose three rows from row 19 on
+  halflings and dwarves, so they end round the shoulder blades. Rerun it after any edit to
+  the human male's sheets. `hair-seed.py` is frozen: every style is in `FROZEN`, so it writes
+  nothing, not even with `--force`; `--review` still writes the review images.
 
 ## Rulings on the open items (owner, 2026-12-04)
 
