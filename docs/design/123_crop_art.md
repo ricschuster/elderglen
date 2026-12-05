@@ -134,3 +134,20 @@ number or map changes.
   leaves `root` from stage 4, a small head on stage 5). Left for the shape pass (C3b): the
   melon leaves still sit close as a low wall, the pepper and tomato fruit could hang more
   clearly, the outline warnings are the one pixel stems, runners, silk and flowers.
+- **C3b, the summer crops, shape pass (2026-12-05).** Judged crop by crop at 8x, shape level
+  only. Every stage 1 is a three leaf seedling (two side leaves and a small top leaf on a short
+  stem; the red cabbage on `sage`, the hop seedling in front of its pole); corn and wheat keep
+  their blades. Melon: rounded heart shaped leaves on short stalks at three heights with gaps
+  between them and a runner at the soil, no longer a band across the cell; the ripe melon and
+  the icon are round, light `crop` with darker stripes running pole to pole and a small stem
+  (no `sage` rind, no ribs), the ripe plant's leaves a step darker behind it; the young melon
+  on stage 5 is the same in small. Wheat: the icon is a sheaf, five grain heads fanning out,
+  stalks tied with a `cream` twine and cut ends below; the ripe clump keeps gaps between the
+  stems down to the foot. Radish: the ripe red shoulder is a large round root at the soil.
+  Tomato: the ripe fruit are outlined round tomatoes with a green calyx hanging at the edges of
+  the foliage; the stake shows between the leaves on stages 4, 5 and ripe. Hot pepper: the
+  ripe plant is the stage 4 bush with three long peppers hanging clear of it. Hops: the ripe
+  cones are paired pale cone shapes, no speckle. Corn and red cabbage: outline clean up only.
+  Stray light pixels on the outline went to step 1; the warnings left are deliberate (wheat
+  stems and the sheaf twine, corn silk and tassels, the melon, tomato and pepper flowers). The
+  PNGs are the source now: `crops-seed.py` refuses to write the eight summer crops too.
