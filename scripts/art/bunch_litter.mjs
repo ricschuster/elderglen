@@ -38,6 +38,31 @@ for (const layer of json.layers) {
   });
 }
 
+// Reserved ground: litter there stays put and none moves in. The coop, barn and
+// greenhouse sites with a tile round them, the pond stage spot (tests/weeds.test.ts),
+// zone markers (the spouse corner) and the Standard farm's stone field
+// (tests/clutterlook.test.ts): its rocks stay where they are.
+grid.keep = new Uint8Array(w * json.height);
+const reserve = (x0, y0, rw, rh) => {
+  for (let y = Math.max(0, y0); y < Math.min(json.height, y0 + rh); y++)
+    for (let x = Math.max(0, x0); x < Math.min(w, x0 + rw); x++)
+      grid.keep[y * w + x] = 1;
+};
+// Copied from COOP_SITES, BARN_SITES (src/core/animals.ts) and GREENHOUSE_SITE
+// (src/core/greenhouse.ts): those modules load the maps through Vite, so a plain
+// script cannot import them.
+reserve(52 - 1, 20 - 1, 6 + 2, 3 + 2); // coop, 6 by 3
+reserve(60 - 1, 20 - 1, 7 + 2, 4 + 2); // barn, 7 by 4
+reserve(24 - 1, 10 - 1, 6 + 2, 4 + 2); // greenhouse, 6 by 4
+reserve(50, 18, 5, 6);
+for (const o of json.layers.find((l) => l.name === "markers").objects)
+  if (o.type === "zone")
+    reserve(o.x / 16, o.y / 16, (o.width ?? 16) / 16, (o.height ?? 16) / 16);
+for (let y = 0; y < json.height; y++)
+  for (let x = 0; x < w; x++)
+    if (((x - 64) / 10) ** 2 + ((y - 50) / 7) ** 2 < 1.35)
+      grid.keep[y * w + x] = 1;
+
 const KINDS = { twig: "twig", weed: "weed", rock: "stone" };
 const markers = json.layers.find((l) => l.name === "markers").objects;
 const litter = markers.filter(

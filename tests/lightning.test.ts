@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { clearTiles } from "./helpers/clear";
 import { maps } from "../src/content/maps";
 import { RECIPES } from "../src/core/crafting";
 import {
@@ -18,7 +19,7 @@ import { mayPlaceOn } from "../src/core/placeables";
 import { deserialize, newGame, serialize } from "../src/core/save";
 
 const farm = maps.get(START.map);
-const [a, b] = farm.tillableTiles();
+const [a, b] = clearTiles(farm);
 
 function stormGame(rods: { x: number; y: number }[]) {
   const g = newGame();

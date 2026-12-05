@@ -17,6 +17,11 @@ export interface LitterGrid {
   feature: Uint8Array;
   /** 1 where litter may never lie: blocked, water, path, service, exit, entry, trees. */
   forbidden: Uint8Array;
+  /**
+   * Optional: 1 on reserved ground (building sites, stage spots, zones, a deliberate
+   * stone field). Pieces there stay where they are, and no piece moves in.
+   */
+  keep?: Uint8Array;
 }
 
 /** One piece of litter: a tile and its kind (twig, weed, stone). */
@@ -100,7 +105,9 @@ export function bunchLitter(
   const random = seeded(seed);
   const target = () =>
     CLUMP_MIN + Math.floor(random() * (CLUMP_MAX - CLUMP_MIN + 1));
-  const open = (i: number) => !forbidden[i] && (dist[i] as number) > 0;
+  const keep = grid.keep;
+  const open = (i: number) =>
+    !forbidden[i] && !keep?.[i] && (dist[i] as number) > 0;
   const taken = new Uint8Array(w * h);
   // Tiles within CLUMP_GAP - 1 of a clump's start: no new clump starts there.
   const crowded = new Uint8Array(w * h);
@@ -127,7 +134,8 @@ export function bunchLitter(
   out.forEach((t, n) => {
     const inside = t.x >= 0 && t.y >= 0 && t.x < w && t.y < h;
     const i = t.y * w + t.x;
-    (inside && open(i) && dist[i] === EDGE ? sitting : moving).push(n);
+    if (inside && keep?.[i]) taken[i] = 1;
+    else (inside && open(i) && dist[i] === EDGE ? sitting : moving).push(n);
   });
   // A piece already on an edge stays if it joins a clump near it, or starts one where no
   // clump is near; else it moves like the rest, so the edges keep calm stretches.

@@ -119,4 +119,15 @@ describe("litter bunched at edges (note 125 step 5a)", () => {
     expect(new Set(full.map((t) => t.y * W + t.x)).size).toBe(full.length);
     for (const t of full) expect(grid.forbidden[t.y * W + t.x]).toBe(0);
   });
+
+  it("leaves reserved ground as it was: its pieces stay, none move in", () => {
+    const keep = new Uint8Array(W * H);
+    for (let y = 1; y < 4; y++)
+      for (let x = 0; x < 12; x++) keep[y * W + x] = 1;
+    const kept = { ...grid, keep };
+    const inKeep = (t: LitterItem) => keep[t.y * W + t.x] === 1;
+    const before = items.filter(inKeep);
+    const after = bunchLitter(kept, items, 125);
+    expect(after.filter(inKeep)).toEqual(before);
+  });
 });
