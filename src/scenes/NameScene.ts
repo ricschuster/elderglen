@@ -4,8 +4,8 @@ import { NAME_MAX } from "../core/guards";
 import type { GameState } from "../core/save";
 import { DEFAULT_PET_NAMES, PET_NAME_MAX, adoptPet } from "../core/pet";
 import { STATE_KEY } from "./state";
-import { WINDOW_FILL } from "./panel";
-import { TEXT } from "./ui-kit";
+import { fullPanel } from "./panel";
+import { TEXT, button, inset } from "./ui-kit";
 
 const ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm'-"];
 const KEY_W = 64;
@@ -34,33 +34,24 @@ export class NameScene extends Phaser.Scene {
   }
 
   create(): void {
-    this.add
-      .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, 0x10201a, 0.92)
-      .setInteractive();
+    fullPanel(this);
     const g0 = this.registry.get(STATE_KEY) as GameState;
     const fallback = this.pet
       ? DEFAULT_PET_NAMES[g0.look.pet.kind]
       : DEFAULT_HORSE_NAME;
     this.add
-      .text(480, 50, this.pet ? "Name your pet" : "Name your horse", {
-        ...TEXT.title,
-        color: "#ffe9a0",
-      })
+      .text(480, 64, this.pet ? "Name your pet" : "Name your horse", TEXT.title)
       .setOrigin(0.5);
     this.add
       .text(
         480,
-        92,
+        104,
         `Up to ${this.pet ? PET_NAME_MAX : NAME_MAX} letters. Leave it empty for ${fallback}.`,
-        { ...TEXT.body, color: "#ffffffcc" },
+        TEXT.small,
       )
       .setOrigin(0.5);
-    this.add
-      .rectangle(480, 150, 440, 56, 0x1c2c24, 1)
-      .setStrokeStyle(2, 0xffffff, 0.8);
-    this.shown = this.add
-      .text(480, 150, "", { ...TEXT.title, color: "#ffffff" })
-      .setOrigin(0.5);
+    inset(this, 260, 150 - 28, 440, 56);
+    this.shown = this.add.text(480, 150, "", TEXT.title).setOrigin(0.5);
     ROWS.forEach((row, r) => {
       const w = row.length * (KEY_W + GAP) - GAP;
       [...row].forEach((ch, i) =>
@@ -69,15 +60,14 @@ export class NameScene extends Phaser.Scene {
           230 + r * (KEY_H + GAP),
           KEY_W,
           ch,
-          0x3a4a5a,
           () => this.press(ch),
         ),
       );
     });
     const y = 230 + 3 * (KEY_H + GAP);
-    this.key(260, y, 150, "Space", 0x3a4a5a, () => this.press(" "));
-    this.key(430, y, 150, "Delete", 0xa0482e, () => this.press("Backspace"));
-    this.key(640, y, 200, "Done", 0x3f7d3a, () => this.done());
+    this.key(260, y, 150, "Space", () => this.press(" "));
+    this.key(430, y, 150, "Delete", () => this.press("Backspace"), true);
+    this.key(640, y, 200, "Done", () => this.done());
     this.input.keyboard?.on("keydown", (e: KeyboardEvent) => {
       if (e.key === "Enter") return this.done();
       if (e.key === "Escape") {
@@ -95,17 +85,10 @@ export class NameScene extends Phaser.Scene {
     y: number,
     w: number,
     label: string,
-    color: number,
     run: () => void,
+    danger = false,
   ): void {
-    this.add
-      .rectangle(x, y, w, KEY_H, color, 1)
-      .setStrokeStyle(2, 0xffffff, 0.6)
-      .setInteractive({ useHandCursor: true })
-      .on("pointerdown", run);
-    this.add
-      .text(x, y, label, { ...TEXT.title, color: "#ffffff" })
-      .setOrigin(0.5);
+    button(this, x - w / 2, y - KEY_H / 2, w, KEY_H, label, run, { danger });
   }
 
   private press(key: string): void {

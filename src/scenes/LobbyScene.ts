@@ -34,7 +34,8 @@ import { GuestSession, setSession, startHostSession } from "../net/session";
 import { START } from "../core/maps";
 import { browserKv, loadDeviceSettings, useSlot } from "./storage";
 import { STATE_KEY } from "./state";
-import { TEXT, textAt } from "./ui-kit";
+import { fullPanel } from "./panel";
+import { TEXT, INK, button, inset, type UiButton } from "./ui-kit";
 
 const OUR_VERSION = PROTOCOL_VERSION;
 const LAST_HOST_KEY = "elderglen.lastHost";
@@ -103,27 +104,21 @@ export class LobbyScene extends Phaser.Scene {
 
   create(): void {
     const t = lobbyTransport;
-    this.add
-      .text(480, 34, "Play together", { ...TEXT.title, color: "#ffe9a0" })
-      .setOrigin(0.5);
+    fullPanel(this);
+    this.add.text(480, 62, "Play together", TEXT.title).setOrigin(0.5);
 
     // Host side.
-    this.add
-      .rectangle(240, 250, 430, 330, 0x1f2a22, 0.9)
-      .setStrokeStyle(2, 0xffffff, 0.35);
-    this.add
-      .text(240, 110, "Host a game", { ...TEXT.body, color: "#d8e8c8" })
-      .setOrigin(0.5);
+    inset(this, 44, 88, 412, 330);
+    this.add.text(250, 108, "Host a game", TEXT.body).setOrigin(0.5);
     this.hostText = this.add
       .text(
-        240,
+        250,
         t.canHost ? 350 : 200,
         t.canHost
           ? "Start a game others can join."
           : "A browser tab cannot host. Use the desktop or tablet app.",
         {
           ...TEXT.body,
-          color: "#ffffffcc",
           align: "center",
           wordWrap: { width: 380 },
         },
@@ -132,106 +127,76 @@ export class LobbyScene extends Phaser.Scene {
     if (t.canHost) {
       this.hostOptions = { ...DEFAULT_HOST_OPTIONS };
       this.choiceAt = 0;
-      this.button(240, 150, 330, 40, "", 0x3a4a5a, () => {
+      const choice = this.button(250, 150, 330, 40, "", () => {
         this.choiceAt = (this.choiceAt + 1) % hostChoices(browserKv).length;
         this.refreshChoice();
       });
-      this.choiceText = this.add
-        .text(240, 150, "", { ...TEXT.body, color: "#ffffff" })
-        .setOrigin(0.5);
-      this.button(240, 232, 330, 40, "", 0x3a4a5a, () => {
-        this.hostOptions.walletMode = nextWalletMode(
-          this.hostOptions.walletMode,
-        );
-        this.walletText.setText(walletModeLabel(this.hostOptions.walletMode));
-      });
-      this.walletText = this.add
-        .text(240, 232, walletModeLabel(this.hostOptions.walletMode), {
-          ...TEXT.body,
-          color: "#ffffff",
-        })
-        .setOrigin(0.5);
+      this.choiceText = choice.label;
+      const wallet = this.button(
+        250,
+        232,
+        330,
+        40,
+        walletModeLabel(this.hostOptions.walletMode),
+        () => {
+          this.hostOptions.walletMode = nextWalletMode(
+            this.hostOptions.walletMode,
+          );
+          this.walletText.setText(walletModeLabel(this.hostOptions.walletMode));
+        },
+      );
+      this.walletText = wallet.label;
       // After both texts exist: it reads the wallet text too.
       this.refreshChoice();
     }
     if (t.canHost)
-      this.button(
-        240,
-        290,
-        280,
-        52,
-        "Host this farm",
-        0x3f7d3a,
-        () => void this.host(),
-      );
+      this.button(250, 290, 280, 52, "Host this farm", () => void this.host());
 
     // Join side.
-    this.add
-      .rectangle(720, 250, 430, 330, 0x1f2a22, 0.9)
-      .setStrokeStyle(2, 0xffffff, 0.35);
-    this.add
-      .text(720, 110, "Join a game", { ...TEXT.body, color: "#d8e8c8" })
-      .setOrigin(0.5);
+    inset(this, 504, 88, 412, 330);
+    this.add.text(710, 108, "Join a game", TEXT.body).setOrigin(0.5);
     for (let i = 0; i < 3; i++)
       this.listText.push(
         this.add
-          .text(520, 140 + i * 36, "", { ...TEXT.body, color: "#ffffff" })
+          .text(520, 140 + i * 36, "", {
+            ...TEXT.body,
+            wordWrap: { width: 380 },
+          })
           .setOrigin(0, 0.5),
       );
-    this.add
-      .rectangle(660, 262, 300, 40, 0x1c2c24, 1)
-      .setStrokeStyle(2, 0xffffff, 0.8);
-    this.field = this.add
-      .text(520, 262, "", { ...TEXT.body, color: "#ffffff" })
-      .setOrigin(0, 0.5);
-    this.button(850, 262, 90, 40, "Join", 0x3f7d3a, () => void this.connect());
+    inset(this, 516, 242, 296, 40);
+    this.field = this.add.text(528, 262, "", TEXT.body).setOrigin(0, 0.5);
+    this.button(862, 262, 90, 40, "Join", () => void this.connect());
     KEYS.forEach((row, r) =>
       [...row].forEach((ch, i) =>
-        this.button(
-          535 + i * 41,
-          310 + r * 42,
-          38,
-          38,
-          ch,
-          0x3a4a5a,
-          () => this.press(ch),
-          16,
+        this.button(534 + i * 40, 310 + r * 42, 36, 36, ch, () =>
+          this.press(ch),
         ),
       ),
     );
     this.button(
-      578,
+      590,
       394,
       120,
-      38,
+      36,
       "Delete",
-      0xa0482e,
       () => this.press("Backspace"),
-      16,
+      true,
     );
-    this.button(
-      718,
-      394,
-      120,
-      38,
-      "Clear",
-      0x4a5a7a,
-      () => {
-        this.typed = "";
-        this.refresh();
-      },
-      16,
-    );
+    this.button(730, 394, 120, 36, "Clear", () => {
+      this.typed = "";
+      this.refresh();
+    });
 
     this.status = this.add
-      .text(480, 446, "", {
+      .text(480, 436, "", {
         ...TEXT.body,
-        color: "#ffe9a0",
+        color: INK.danger,
         align: "center",
-        wordWrap: { width: 880 },
+        wordWrap: { width: 840 },
       })
       .setOrigin(0.5);
-    this.button(480, 504, 200, 44, "Back", 0x4a5a7a, () => this.back(), 18);
+    this.button(480, 474, 200, 36, "Back", () => this.back());
 
     const kb = this.input.keyboard;
     kb?.on("keydown", (e: KeyboardEvent) => {
@@ -382,23 +347,16 @@ export class LobbyScene extends Phaser.Scene {
     this.scene.start("title");
   }
 
+  /** A kit button centred on (x, y). */
   private button(
     x: number,
     y: number,
     w: number,
     h: number,
     text: string,
-    color: number,
     run: () => void,
-    size = 20,
-  ): void {
-    this.add
-      .rectangle(x, y, w, h, color, 1)
-      .setStrokeStyle(2, 0xffffff, 0.8)
-      .setInteractive({ useHandCursor: true })
-      .on("pointerdown", run);
-    this.add
-      .text(x, y, text, { ...textAt(size), color: "#ffffff" })
-      .setOrigin(0.5);
+    danger = false,
+  ): UiButton {
+    return button(this, x - w / 2, y - h / 2, w, h, text, run, { danger });
   }
 }

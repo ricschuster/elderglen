@@ -28,13 +28,15 @@ import { PLAYER_BODY_KEY } from "./art-body";
 import { PLAYER_KEY } from "./placeholder-textures";
 import { nightSave } from "./storage";
 import { STATE_KEY } from "./state";
-import { TEXT } from "./ui-kit";
+import { fullPanel } from "./panel";
+import { COLOR, INK, TEXT, button, inset, type UiButton } from "./ui-kit";
 
 const DIRS = ["down", "right", "up", "left"] as const;
-const X0 = 500; // right half: label column
-const X1 = 612; // right half: controls
-const ROW_H = 27;
-const TOP = 50;
+const X0 = 468; // right half: label column
+const X1 = 566; // right half: controls
+const ROW_H = 28;
+const TOP = 56;
+const CHIP_H = 28;
 
 interface Row {
   y: number;
@@ -57,7 +59,9 @@ export class CreatorScene extends Phaser.Scene {
   private look: PlayerLook = DEFAULT_LOOK;
   private farm = 0;
   private rows: Row[] = [];
-  private buttons: Phaser.GameObjects.Rectangle[] = [];
+  /** The three buttons below: a gold ring for the keyboard cursor and the action. */
+  private buttons: { ring: Phaser.GameObjects.Rectangle; run: () => void }[] =
+    [];
   private focus = 0;
   private dir = 0;
   private turner?: Phaser.Time.TimerEvent;
@@ -65,8 +69,7 @@ export class CreatorScene extends Phaser.Scene {
   private pet?: Phaser.GameObjects.Rectangle;
   private petInitial?: Phaser.GameObjects.Text;
   private perk?: Phaser.GameObjects.Text;
-  private okBox?: Phaser.GameObjects.Rectangle;
-  private okText?: Phaser.GameObjects.Text;
+  private ok?: UiButton;
 
   constructor() {
     super("creator");
@@ -84,23 +87,29 @@ export class CreatorScene extends Phaser.Scene {
   }
 
   create(): void {
-    this.add.text(30, 14, "New game", { ...TEXT.title, color: "#ffe9a0" });
-    this.add
-      .rectangle(240, 270, 400, 400, 0x4e8f46, 1)
-      .setStrokeStyle(3, 0xffffff, 0.4);
+    fullPanel(this);
+    this.add.text(60, 50, "New game", TEXT.title);
+    inset(this, 56, 96, 384, 320);
+    // The preview ground is world art, a patch of meadow in the well.
+    this.add.rectangle(248, 256, 360, 296, 0x4e8f46, 1);
     paintLook(this, PLAYER_KEY, this.look);
     this.sprite = this.add
-      .image(220, 360, PLAYER_BODY_KEY, "down-0")
+      .image(210, 330, PLAYER_BODY_KEY, "down-0")
       .setOrigin(0.5, 1)
       .setScale(4)
       .setInteractive({ useHandCursor: true })
       .on("pointerdown", () => this.turn());
-    this.pet = this.add.rectangle(330, 340, 40, 40, 0xd9a05b, 1);
+    this.pet = this.add.rectangle(330, 310, 40, 40, 0xd9a05b, 1);
     this.petInitial = this.add
-      .text(330, 340, "C", { ...TEXT.body, color: "#000000" })
+      .text(330, 310, "C", { ...TEXT.body, color: INK.ink })
       .setOrigin(0.5);
     this.add
-      .text(240, 400, "Tap to turn", { ...TEXT.body, color: "#ffffffcc" })
+      .text(248, 388, "Tap to turn", {
+        ...TEXT.body,
+        color: INK.light,
+        stroke: INK.outline,
+        strokeThickness: 4,
+      })
       .setOrigin(0.5);
     this.turner = this.time.addEvent({
       delay: 1200,
@@ -193,19 +202,16 @@ export class CreatorScene extends Phaser.Scene {
       },
       100,
     );
-    this.perk = this.add.text(X1, TOP + n * ROW_H - 4, "", {
-      ...TEXT.body,
-      color: "#d8e8c8",
-      wordWrap: { width: 330 },
+    this.perk = this.add.text(60, 428, "", {
+      ...TEXT.small,
+      wordWrap: { width: 380 },
     });
 
-    this.button(560, 505, "Random", 0x6a5a8a, () =>
+    this.button(536, 476, "Random", () =>
       this.set(randomLook(this.look, Math.random)),
     );
-    const ok = this.button(720, 505, "OK", 0x3f7d3a, () => this.confirm());
-    this.okBox = ok.box;
-    this.okText = ok.label;
-    this.button(880, 505, "Back", 0x4a5a7a, () => this.back());
+    this.ok = this.button(680, 476, "OK", () => this.confirm());
+    this.button(824, 476, "Back", () => this.back());
 
     // The browser's own event, not Phaser's frame queue: fast typing queues several keys a frame.
     const onKey = (e: KeyboardEvent) => this.onKey(e);
@@ -242,27 +248,27 @@ export class CreatorScene extends Phaser.Scene {
     this.perk?.setText(FARM_TYPES[this.farm]?.perk ?? "");
     for (const r of this.rows) r.refresh();
     const ready = canStart(this.look);
-    this.okBox?.setFillStyle(ready ? 0x3f7d3a : 0x3a3a3a);
-    this.okText?.setAlpha(ready ? 1 : 0.5);
+    this.ok?.setDisabled(!ready);
     this.rows.forEach((r, i) =>
-      r.frame.setStrokeStyle(2, 0xffe9a0, i === this.focus ? 1 : 0),
+      r.frame.setStrokeStyle(2, COLOR.gold, i === this.focus ? 1 : 0),
     );
     this.buttons.forEach((b, i) =>
-      b.setStrokeStyle(
-        i + this.rows.length === this.focus ? 4 : 2,
-        i + this.rows.length === this.focus ? 0xffe9a0 : 0xffffff,
-        i + this.rows.length === this.focus ? 1 : 0.8,
+      b.ring.setStrokeStyle(
+        3,
+        COLOR.gold,
+        i + this.rows.length === this.focus ? 1 : 0,
       ),
     );
   }
 
   private rowFrame(y: number, label: string): Row["frame"] {
-    this.add.text(X0, y - 9, label, { ...TEXT.body, color: "#ffffff" });
+    if (this.rows.length === 0) inset(this, X0 - 12, 42, 452, 14 * ROW_H + 10);
+    this.add.text(X0, y - 9, label, TEXT.body);
     const index = this.rows.length;
     return this.add
-      .rectangle(X0 - 6, y - 12, 448, ROW_H - 2, 0xffffff, 0.05)
+      .rectangle(X0 - 6, y - 12, 436, ROW_H - 2, COLOR.gold, 0)
       .setOrigin(0, 0)
-      .setStrokeStyle(2, 0xffe9a0, 0)
+      .setStrokeStyle(2, COLOR.gold, 0)
       .setInteractive()
       .on("pointerdown", () => {
         this.focus = index;
@@ -277,7 +283,7 @@ export class CreatorScene extends Phaser.Scene {
     placeholder: string,
   ): void {
     const frame = this.rowFrame(y, label);
-    const text = this.add.text(X1, y - 9, "", { ...TEXT.body });
+    const text = this.add.text(X1, y - 9, "", TEXT.body);
     const index = this.rows.length;
     frame.on("pointerdown", (p: Phaser.Input.Pointer) => {
       // Touch: the browser's own prompt raises the on-screen keyboard.
@@ -307,7 +313,7 @@ export class CreatorScene extends Phaser.Scene {
         const on = this.focus === index;
         text
           .setText(v ? v + (on ? "|" : "") : on ? "|" : placeholder)
-          .setColor(v ? "#ffffff" : "#ffffff88");
+          .setColor(v ? INK.ink : INK.inkSoft);
       },
     });
   }
@@ -324,23 +330,30 @@ export class CreatorScene extends Phaser.Scene {
     const frame = this.rowFrame(y, label);
     const cells = items.map((it, i) => {
       const x = X1 + i * (w + 4);
-      const box = this.add
-        .rectangle(x, y - 10, w, ROW_H - 6, 0x2a3a2a, 1)
+      const choose = () => {
+        this.focus = this.rows.indexOf(row);
+        pick(i);
+      };
+      // Label chips are kit buttons; colour chips are data swatches with an ink edge.
+      const swatch = it.label
+        ? undefined
+        : this.add
+            .rectangle(x, y - 10, w, CHIP_H - 4, 0)
+            .setOrigin(0, 0)
+            .setStrokeStyle(2, COLOR.ink, 1)
+            .setInteractive({ useHandCursor: true })
+            .on("pointerdown", choose);
+      if (it.label) button(this, x, y - 12, w, CHIP_H, it.label, choose);
+      const ring = this.add
+        .rectangle(
+          x,
+          it.label ? y - 12 : y - 10,
+          w,
+          it.label ? CHIP_H : CHIP_H - 4,
+        )
         .setOrigin(0, 0)
-        .setInteractive({ useHandCursor: true })
-        .on("pointerdown", () => {
-          this.focus = this.rows.indexOf(row);
-          pick(i);
-        });
-      const t = it.label
-        ? this.add
-            .text(x + w / 2, y + 2, it.label, {
-              ...TEXT.small,
-              color: "#ffffff",
-            })
-            .setOrigin(0.5)
-        : undefined;
-      return { box, t, i };
+        .setStrokeStyle(3, COLOR.gold, 0);
+      return { swatch, ring, i };
     });
     const row: Row = {
       y,
@@ -355,12 +368,11 @@ export class CreatorScene extends Phaser.Scene {
         const sel = get();
         for (const c of cells) {
           const hex = colour?.(c.i);
-          if (hex)
-            c.box.setFillStyle(
+          if (hex && c.swatch)
+            c.swatch.setFillStyle(
               Phaser.Display.Color.HexStringToColor(hex).color,
             );
-          else c.box.setFillStyle(c.i === sel ? 0x4f7a4f : 0x2a3a2a);
-          c.box.setStrokeStyle(2, 0xffe9a0, c.i === sel ? 1 : 0);
+          c.ring.setStrokeStyle(3, COLOR.gold, c.i === sel ? 1 : 0);
         }
       },
     };
@@ -374,8 +386,9 @@ export class CreatorScene extends Phaser.Scene {
   ): void {
     const frame = this.rowFrame(y, label);
     const swatch = this.add
-      .rectangle(X1, y - 10, 24, ROW_H - 6, 0)
-      .setOrigin(0, 0);
+      .rectangle(X1, y - 10, 24, CHIP_H - 4, 0)
+      .setOrigin(0, 0)
+      .setStrokeStyle(2, COLOR.ink, 1);
     const g = this.add.graphics();
     const BAR_W = 88;
     const bars = [0, 1, 2].map((c) => ({ c, x: X1 + 34 + c * (BAR_W + 8) }));
@@ -398,7 +411,7 @@ export class CreatorScene extends Phaser.Scene {
     });
     for (const b of bars)
       this.add
-        .rectangle(b.x, y - 10, BAR_W, ROW_H - 6, 0, 0.001)
+        .rectangle(b.x, y - 10, BAR_W, CHIP_H - 4, 0, 0.001)
         .setOrigin(0, 0)
         .setInteractive({ useHandCursor: true })
         .on("pointerdown", (p: Phaser.Input.Pointer) => {
@@ -441,7 +454,12 @@ export class CreatorScene extends Phaser.Scene {
             g.fillRect(b.x + (k * BAR_W) / steps, y - 6, BAR_W / steps + 1, 14);
           }
           const f = b.c === 0 ? hsv.h / 360 : b.c === 1 ? hsv.s : hsv.v;
-          g.fillStyle(0xffffff, 1).fillRect(b.x + f * BAR_W - 2, y - 10, 4, 22);
+          g.fillStyle(COLOR.ink, 1).fillRect(
+            b.x + f * BAR_W - 2,
+            y - 10,
+            4,
+            CHIP_H,
+          );
         }
       },
     };
@@ -466,7 +484,7 @@ export class CreatorScene extends Phaser.Scene {
       this.focus = (this.focus - 1 + n) % n;
     } else if (this.focus >= this.rows.length) {
       if (e.key === "Enter" || e.key === " ")
-        this.buttons[this.focus - this.rows.length]?.emit("pointerdown");
+        this.buttons[this.focus - this.rows.length]?.run();
       else if (e.key === "ArrowLeft") this.focus = (this.focus - 1 + n) % n;
       else if (e.key === "ArrowRight") this.focus = (this.focus + 1) % n;
       else return;
@@ -509,22 +527,19 @@ export class CreatorScene extends Phaser.Scene {
     this.scene.start("farm");
   }
 
+  /** A kit button centred on (x, y), 128 by 36, with a ring for the keyboard cursor. */
   private button(
     x: number,
     y: number,
     text: string,
-    color: number,
     run: () => void,
-  ) {
-    const box = this.add
-      .rectangle(x, y, 140, 44, color, 1)
-      .setStrokeStyle(2, 0xffffff, 0.8)
-      .setInteractive({ useHandCursor: true })
-      .on("pointerdown", run);
-    this.buttons.push(box);
-    const label = this.add
-      .text(x, y, text, { ...TEXT.body, color: "#ffffff" })
-      .setOrigin(0.5);
-    return { box, label };
+  ): UiButton {
+    const b = button(this, x - 64, y - 18, 128, 36, text, run);
+    const ring = this.add
+      .rectangle(x - 68, y - 22, 136, 44)
+      .setOrigin(0, 0)
+      .setStrokeStyle(3, COLOR.gold, 0);
+    this.buttons.push({ ring, run });
+    return b;
   }
 }

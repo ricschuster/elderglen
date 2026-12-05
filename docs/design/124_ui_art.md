@@ -300,3 +300,22 @@ with colours from palette ramps (`ICON` in `hudpanel.ts`). Left: the stick tints
 are still hex (world overlay, not drawn buttons); the weather sun overlaps the date text; the hand
 covers some dial art; the small layout was seen at 6:00 only (the time set did not take there).
 `controls.mjs` shows two findings (rebound keys) that fail the same way without these changes.
+
+U4d built 2026-12-05: the full-screen scenes. Title, Lobby, Name, Creator, the Heart event's text
+box and Placement's side panel now use the kit; the stick tints in `controls.ts` come from `COLOR`
+and amber 3. Title, Lobby, Name and Creator stand on `fullPanel` with ink text, kit buttons and
+`inset` wells (title cards, the join field, the name field, the creator's row list); Delete and
+the creator's keyboard cursor use `danger` and a gold ring. The title had no picture behind it, so
+there was no backdrop to keep. Title and Lobby layouts moved inside the 40 unit border (cards 44 to
+916 wide, the footer buttons up to y 478, the lobby's panels 412 wide, key grid at a 40 pitch).
+Creator: the preview stays a meadow patch (world art) inside an `inset`; the rows share one inset,
+row pitch 28 (was 27), label chips are kit buttons 28 tall with a gold ring on the picked one,
+colour chips stay data swatches with an ink edge and a gold ring, OK is a kit button that disables.
+Heart event: the text box is `panel(..., "dialogue")` across the bottom (70, 340, 820 by 184),
+speaker in gold ink and the line in ink, answers are kit buttons; no typing or paging (U5). The
+Skip hint, emotes and the stage name tags keep light text with a dark outline (text on the world).
+Placement: a `panel` over the side (x 730 to 960) with the title, hint and kit Confirm and Cancel
+(Confirm disables when the spot is blocked); the ghost and tile tints are unchanged. Shop fix: the
+sell list only shows items the shop can buy (it dropped `tool:axe` and kept items, which `sell`
+refuses). Left: the Heart event and Placement were seen on the default farm only, the Lobby's host
+column only in its "cannot host" form; the no-camera Heart backdrop rectangle is still stage art.

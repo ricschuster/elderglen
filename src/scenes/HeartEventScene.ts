@@ -36,7 +36,7 @@ import { WINDOW_FILL, WORLD_ZOOM_KEY } from "./panel";
 import { takeEsc } from "./escape";
 import { STATE_KEY } from "./state";
 import { resumeSave } from "./storage";
-import { TEXT } from "./ui-kit";
+import { COLOR, INK, TEXT, button, panel } from "./ui-kit";
 
 export interface HeartEventData {
   id: string;
@@ -104,7 +104,7 @@ export class HeartEventScene extends Phaser.Scene {
   private releaseArt: (() => void) | undefined;
   private speaker!: Phaser.GameObjects.Text;
   private line!: Phaser.GameObjects.Text;
-  private box!: Phaser.GameObjects.Rectangle;
+  private box!: Phaser.GameObjects.Image;
   private fadeRect!: Phaser.GameObjects.Rectangle;
   private extra: Phaser.GameObjects.GameObject[] = [];
   private awaitTap: (() => void) | undefined;
@@ -150,26 +150,22 @@ export class HeartEventScene extends Phaser.Scene {
           270,
           WINDOW_FILL,
           WINDOW_FILL,
-          0x10201a,
+          COLOR.outline,
           this.cam ? 0 : 0.97,
         )
         .setInteractive(),
     );
     if (!this.cam) this.add.rectangle(480, 290, 760, 190, 0x6b4a2e, 1);
     this.box = this.ui(
-      this.add
-        .rectangle(480, 440, 800, 130, 0x000000, 0.7)
-        .setStrokeStyle(2, 0xffffff, 0.6)
-        .setVisible(false),
+      panel(this, 70, 340, 820, 184, "dialogue").setVisible(false),
     );
     this.speaker = this.ui(
-      this.add.text(100, 390, "", { ...TEXT.body, color: "#ffe9a0" }),
+      this.add.text(112, 384, "", { ...TEXT.body, color: INK.gold }),
     );
     this.line = this.ui(
-      this.add.text(100, 420, "", {
+      this.add.text(112, 414, "", {
         ...TEXT.body,
-        color: "#ffffff",
-        wordWrap: { width: 760 },
+        wordWrap: { width: 736 },
       }),
     );
     this.fadeRect = this.ui(
@@ -180,9 +176,9 @@ export class HeartEventScene extends Phaser.Scene {
     const skip = this.add
       .text(930, 14, "Skip (Esc)", {
         ...TEXT.body,
-        color: "#ffffff",
-        backgroundColor: "#00000088",
-        padding: { x: 6, y: 3 },
+        color: INK.light,
+        stroke: INK.outline,
+        strokeThickness: 4,
       })
       .setOrigin(1, 0)
       .setDepth(60)
@@ -283,7 +279,9 @@ export class HeartEventScene extends Phaser.Scene {
         const e = this.add
           .text(a.box.x, a.box.y - 18 * this.unit(), `(${c.emote})`, {
             ...TEXT.body,
-            color: "#ffe9a0",
+            color: INK.light,
+            stroke: INK.outline,
+            strokeThickness: 4,
           })
           .setOrigin(0.5)
           .setDepth(DEPTH.fx);
@@ -333,24 +331,21 @@ export class HeartEventScene extends Phaser.Scene {
       this.step();
     };
     c.answers.forEach((a, i) => {
-      const y = 380 + i * 44;
-      const b = this.add
-        .rectangle(480, y, 700, 38, 0x3f7d3a, 1)
-        .setStrokeStyle(2, 0xffffff, 0.8)
-        .setDepth(10)
-        .setInteractive({ useHandCursor: true })
-        .on("pointerdown", (...x: unknown[]) => {
-          (x[3] as Phaser.Types.Input.EventData).stopPropagation();
-          pick(i);
-        });
-      const t = this.add
-        .text(480, y, `${i + 1}. ${LINES[a.line] ?? a.line}`, {
-          ...TEXT.body,
-          color: "#ffffff",
-        })
-        .setOrigin(0.5)
-        .setDepth(11);
-      objs.push(this.ui(b), this.ui(t));
+      const y = 384 + i * 36;
+      const b = button(
+        this,
+        130,
+        y,
+        700,
+        32,
+        `${i + 1}. ${LINES[a.line] ?? a.line}`,
+        () => pick(i),
+      );
+      // A press must not also advance the scene behind the button.
+      b.hit.on("pointerdown", (...x: unknown[]) =>
+        (x[3] as Phaser.Types.Input.EventData).stopPropagation(),
+      );
+      for (const o of [b.face, b.hit, b.label]) objs.push(this.ui(o));
     });
     const keys = ["ONE", "TWO", "THREE"] as const;
     c.answers.slice(0, 3).forEach((_, i) =>
@@ -507,9 +502,9 @@ export class HeartEventScene extends Phaser.Scene {
       a.tag = this.add
         .text(-100, -100, actorName(who), {
           ...TEXT.small,
-          color: "#ffffff",
-          backgroundColor: "#000000aa",
-          padding: { x: 2, y: 1 },
+          color: INK.light,
+          stroke: INK.outline,
+          strokeThickness: 4,
         })
         .setOrigin(0.5, 1)
         .setVisible(false);

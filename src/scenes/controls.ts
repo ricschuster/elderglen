@@ -9,6 +9,10 @@ import {
 } from "../core/bindings";
 import { schemeById, type Parts, type StickLook } from "../core/controlschemes";
 import { keyVector, stickVector, type Vec } from "../core/movement";
+import { COLOR } from "./ui-kit";
+
+/** The aim stick tint: amber 3 of the palette. */
+const AIM_TINT = 0xe09243;
 
 /** What a profile can ask the scene to do (note 45, "One input seam"). */
 export interface Intents {
@@ -229,13 +233,13 @@ class TouchControls implements Controls {
       scene,
       (p) => p.x < size().width / 2 && (!tap || p.y > size().height * 0.45),
       ignore,
-      0xffffff,
+      COLOR.light,
     );
     this.aimPad = new StickPad(
       scene,
       (p) => p.x > size().width / 2 && p.y > size().height * 0.45,
       ignore,
-      0xffb040,
+      AIM_TINT,
     );
     this.aimPad.enabled = false;
     this.objects = [this.move.gfx, this.aimPad.gfx];
