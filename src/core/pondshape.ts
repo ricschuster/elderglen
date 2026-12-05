@@ -74,7 +74,7 @@ function groups(
 }
 
 /** One separable box blur pass of radius `r` over a w by h field, edges replicated. */
-function boxBlur(
+export function boxBlur(
   a: Float32Array,
   w: number,
   h: number,
