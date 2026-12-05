@@ -144,8 +144,8 @@ screen without the farm name, farm type and pet.
   (look only), OK (needs a name and farm name) and Back. Up, Down or Tab reach every row and
   the buttons. The record is `PlayerLook` in `src/core/look.ts`, saved as `look` (old saves
   load the default); the farm scene paints the player from it (`?body=` still overrides the
-  body). Not yet: hairstyles, accessories, garments, the eye colour on the sprite (only a
-  stored colour), the mirror (ruling 10) and the guest variant.
+  body). Not yet: hairstyles, accessories, garments, the mirror (ruling 10) and the guest
+  variant. The eye colour is drawn on the sprite since package A1 (the eye layer).
 - **Walk, down and up rows (2026-12-04, issue #1056 package 3a):**
   `art-source/people/walk-seed.py` writes one sheet per layer per body to
   `art-source/people/walk/<people>-<f|m>/` (64 by 108, rows down, right and up). It puts the
@@ -310,6 +310,42 @@ screen without the farm name, farm type and pet.
   Curls-mop and bob-fringe sit right unchanged. `child-seed.py` is frozen: it refuses without
   `--hair`, and `--hair` skips `FROZEN_HAIR` (the four children's styles). Review:
   `child-review.py` also writes `art-source/build/review/child-walk.gif`.
+- **Eyes and face items (2026-12-05, package A1):** the eye colour is drawn. The iris
+  moved out of every body sheet into its own layer, `art-source/people/walk/<body>/eyes.png`
+  (all twelve bodies, the children too; `eyes-split.py`, one time, `--check` verifies): an
+  iris pixel is a hair step 0 pixel beside a linen eye white, 2 a side from the front and 2
+  from the side, none from behind; the whites, the outline and the female side lash stay in
+  the body. The layer is on the hair ramp, upper pixel step 0 (pupil and lid shadow), lower
+  step 2 (the colour), exported as `people-<body>-eyes` (ramp `h`), drawn over the body and
+  recoloured to `eyes` for the player (`personLookOf`) and the villagers (`BodyColours.eyes`).
+  At the default `#3a5a8a` the old fixed pixels (51, 11, 27) become (35, 37, 62) above and
+  (51, 74, 115) below: the upper pixel stays near black, the lower one now reads blue. Pixel
+  for pixel was not kept on purpose: a step 0 iris looks black in every colour, so the choice
+  would not show. The nine face items (freckles, blush, glasses-round, glasses-square,
+  monocle, earring, flower, scar, eyepatch) are drawn once on the human male by
+  `acc-seed.py` (`walk/human-m/acc-<id>.png`, refuses without `--force`, `FROZEN` empty) as
+  structure only, and `acc-derive.py` writes the eleven other bodies: a translation per cell
+  from the eye rows (asserted equal to hair-short's for the ten adults; children +8), the elf
+  ear cut on the earring and the flower, and a check that no item piece floats off the head.
+  Layer order (`FACE_ITEMS` in `src/scenes/art-body.ts`, `bodyLayers(hair, item)`): freckles,
+  blush and scar under the hair front layer; glasses, monocle, eyepatch, earring and flower
+  over it. Colours, fixed: freckles amber 2, blush paint 4, scar paint 3, round glasses bark 1,
+  square glasses silver 1, monocle gold 2 with a gold 1 chain, earring gold 3 and 1, flower
+  root 5 and 4 round a bloom 1 heart, eyepatch wool 0 and 1. The one sided items (monocle,
+  eyepatch, flower, scar) sit on the wearer's right: the left of the screen from the front,
+  the side view, the right from behind; walking left they mirror to the other side. Up row:
+  only the earring, the flower and the eyepatch strap. Exported as
+  `art/people/<body>/people-<body>-acc-<id>`, left out of the boot globs
+  (`tests/art-face-items.test.ts`); the picker package loads and wires the choice. Review:
+  `acc-face-4x.png`, `eyes-4x.png`, `acc-face-walk.gif`, `eyes-game.png` (green eyes in the
+  game). **For the shape pass (A1b):** the square glasses read as a solid band (top and bottom
+  bars run across the bridge), the round glasses' two rings touch at the bridge; the scar is
+  two pixels and faint; the earring is a two pixel drop; the flower is a plus sign; the
+  eyepatch strap is a stepped one pixel line (front, side and back should meet round the
+  head); freckles are a regular pattern; the monocle chain ends at the jaw. Then freeze the
+  ids in `FROZEN` and rerun `acc-derive.py`. The other review scripts (`walk-review.py`,
+  `child-review.py`, `bodies-review.py`) do not stack the eye layer, so their images show no
+  iris; `hair-seed.py --review` does.
 
 ## Rulings on the open items (owner, 2026-12-04)
 
