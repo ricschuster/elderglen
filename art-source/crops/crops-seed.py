@@ -10,6 +10,10 @@ Package C3 adds the summer crops, structure pass (melon, tomato, radish, hot pep
 red cabbage, wheat, hops); with no --only it writes the crops that are not FROZEN. FROZEN
 too since their shape pass (C3b, 2026-12-05): the eight summer crops.
 
+Package C4 adds the fall crops, structure pass (pumpkin, eggplant, sweet potato, beet,
+cranberry, artichoke, ember berry), with the helpers seedling3 (the three leaf stage 1),
+berry and trumpet.
+
 Writes art-source/crops/ for each crop (C1: parsnip, potato, cauliflower, green bean, kale
 and garlic; C3: the summer crops):
 
@@ -48,7 +52,8 @@ FROZEN = {"parsnip", "potato", "cauliflower", "green-bean", "kale", "garlic",
           "melon", "tomato", "radish", "hot-pepper", "corn", "red-cabbage", "wheat", "hops"}
 STAGES = {"parsnip": 3, "potato": 4, "cauliflower": 5, "green-bean": 5, "kale": 4, "garlic": 3,
           "melon": 5, "tomato": 5, "radish": 4, "hot-pepper": 4, "corn": 5, "red-cabbage": 5,
-          "wheat": 3, "hops": 5}
+          "wheat": 3, "hops": 5, "pumpkin": 5, "eggplant": 4, "sweet-potato": 5, "beet": 4,
+          "cranberry": 4, "artichoke": 4, "ember-berry": 5}
 
 
 def I(ramp, step):
@@ -610,15 +615,373 @@ def hops(stage):
     return p.idx
 
 
+# ---- C4, the fall crops (structure pass) -----------------------------------------------------
+
+
+def seedling3(p, ramp="crop", w=1.5, spread=3.2, h=4.0, lo=1, hi=4, stem="crop", sstep=2):
+    """Stage 1 since C3b: two side leaves and a small top leaf on a short stem."""
+    p.line([(8, B), (8, B - 3)], stem, sstep)
+    p.leaf(7, B - 3, 7.5 - spread, B - h, w, ramp, lo, hi)
+    p.leaf(9, B - 3, 8.5 + spread, B - h + 0.5, w, ramp, lo, hi)
+    p.leaf(8, B - 3.5, 8, B - h - 2.5, w * 0.7, ramp, lo + 1, hi)
+
+
+def mask_at(p, pts):
+    m = np.zeros((p.h, p.w), bool)
+    for x, y in pts:
+        if 0 <= x < p.w and 0 <= y < p.h:
+            m[y, x] = True
+    return m
+
+
+def berry(p, x, y, ramp="fruit", body=3, hi=4, heart=None, oramp=None):
+    """A 2 by 2 berry with its outline, the top left pixel lit (heart: ramp, step)."""
+    m = mask_at(p, [(x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1)])
+    st = np.full(m.shape, body)
+    p.put(m, st, ramp, oramp=oramp)
+    p.dot(x, y, *(heart or (ramp, hi)))
+
+
+def trumpet(p, x, y, dx=1, ramp="gold"):
+    """A yellow trumpet flower: narrow at the stalk, open at the mouth (dx the way it faces)."""
+    p.leaf(x + 2.2 * dx, y - 1.6, x, y, 1.5, ramp, 3, 4, shape="cone", oramp="crop")
+    p.dot(int(x + 2 * dx), int(y - 2), ramp, 4)
+
+
+def pumpkin(stage):
+    p = Pic()
+    if stage == 1:
+        seedling3(p, w=1.8, spread=3.6, h=4.0)
+        return p.idx
+    n = 5 if stage == "ripe" else stage
+    # A sprawling vine: runners out to both sides, big round lobed leaves on stalks that
+    # stand above them, gaps between, tendril curls at the ends.
+    reach = {2: 3, 3: 5.5, 4: 7, 5: 7.5}[n]
+    p.line([(8 - reach, B), (5, B - 1), (11, B - 1), (8 + reach, B)], "crop", 2)
+    # (stalk foot x, leaf base x, y, tip x, y): each leaf leans out from its stalk.
+    leaves = {
+        2: [(7, 6, 25, 3, 22), (9, 10, 24, 13, 21.5)],
+        3: [(6, 5, 24, 1.5, 21), (10, 11, 23, 14.5, 20), (8, 8, 21, 8.5, 17)],
+        4: [(5, 4, 23, 0.5, 19.5), (11, 12, 22, 15.5, 18.5), (8, 7.5, 19, 7, 14.5),
+            (3, 2.5, 27, 0, 24.5), (13, 13.5, 27, 16, 24.5)],
+        5: [(5, 4, 22, 0.5, 18.5), (11, 12, 21, 15.5, 17.5), (8, 7.5, 18, 7, 13.5),
+            (3, 2.5, 27, 0, 24.5), (13, 13.5, 27, 16, 24.5)],
+    }[n]
+    w = {2: 2.3, 3: 2.7, 4: 2.9, 5: 3.0}[n]
+    for x0, bx, by, tx, ty in leaves:
+        p.line([(x0, B - 1), (bx, by)], "crop", 1)
+        p.leaf(bx, by, tx, ty, w, "crop", 1, 4 if stage != "ripe" else 3,
+               ruffle=0.35, freq=1.4, rib=4)
+    if n >= 4:  # tendril curls at the runner ends
+        for x, y in ((1, B - 2), (14, B - 2)):
+            p.dot(x, y, "crop", 3)
+    if stage == 5:
+        trumpet(p, 5, 27, 1)
+        trumpet(p, 11, 27, -1)
+        trumpet(p, 10, 16, 1)
+    if stage == "ripe":
+        # A big ribbed pumpkin at the foot: three lobes, each outlined, so the ribs show.
+        for cx, rx in ((5.0, 3.0), (11.0, 3.0)):
+            p.blob(cx, B - 2.6, rx, 3.0, "amber", 2, 3)
+        p.blob(8, B - 2.8, 3.0, 3.4, "amber", 2, 4)
+        p.line([(8, B - 6), (8, B - 7), (9, B - 8)], "crop", 1)
+        p.dot(7, B - 5, "amber", 4)
+    return p.idx
+
+
+def eggplant(stage):
+    p = Pic()
+    if stage == 1:
+        seedling3(p, w=1.6, spread=3.2, h=4.2, stem="root", sstep=3)
+        return p.idx
+    n = 4 if stage == "ripe" else stage
+    top = {2: 21, 3: 16, 4: 12}[n]
+    # An upright bush: a purple stem, broad soft leaves off short purple stalks.
+    p.line([(8, B), (8, top + 2)], "root", 2)
+    branches = {
+        2: [(25, -1, 5), (24, 1, 5), (22, 0, 3)],
+        3: [(26, -1, 6), (24, 1, 6), (20, -1, 5), (19, 1, 5), (18, 0, 3)],
+        4: [(26, -1, 6.5), (25, 1, 6.5), (21, -1, 6.5), (19, 1, 6), (16, -1, 5), (15, 1, 4.5),
+            (14, 0, 3)],
+    }[n]
+    for y, side, ln in branches:
+        tx, ty = 8 + side * ln, y - (2.0 if side else ln)
+        p.line([(8, y + 1), (8 + side * 1.5, y)], "root", 3)
+        p.leaf(8 + side * 1.5, y, tx, ty, 1.6 if side else 1.4, "crop", 1, 4, rib=4)
+    if n == 4 and stage != "ripe":  # violet flowers late
+        for fx, fy in ((4, 20), (12, 16), (10, 24)):
+            p.flower(fx, fy, "root", 5)
+    if stage == "ripe":
+        for x, y0, y1 in ((3.5, 20, 26), (12.5, 17, 23), (9.5, 23, 28.5)):
+            p.leaf(x, y1, x, y0 + 0.5, 1.9, "root", 1, 2, shape="cone")
+            p.dot(int(x) - 1, int(y0) + 2, "root", 4)  # the gloss
+            p.leaf(x, y0 - 0.5, x - 1.5, y0 + 1, 0.8, "crop", 2, 4)  # the calyx
+            p.leaf(x, y0 - 0.5, x + 1.5, y0 + 1, 0.8, "crop", 2, 4)
+    return p.idx
+
+
+def sweet_potato(stage):
+    p = Pic()
+    if stage == 1:
+        seedling3(p, w=1.5, spread=3.0, h=3.6, stem="root", sstep=3)
+        return p.idx
+    n = 5 if stage == "ripe" else stage
+    # A low trailing vine: purple runners hugging the ground, small heart shaped leaves on
+    # short stalks pointing up and out, never above row 19, gaps between.
+    reach = {2: 3.5, 3: 5, 4: 6, 5: 6.5}[n]
+    p.line([(8 - reach, B - 1), (6, B), (10, B), (8 + reach, B - 1)], "root", 2)
+    leaves = {
+        2: [(6, 4.5, 25), (10, 11.5, 24.5), (8, 8, 23.5)],
+        3: [(5, 3, 25.5), (11, 13, 25), (7, 6, 22.5), (9, 10.5, 22), (3, 1, 27.5)],
+        4: [(4, 2.5, 24.5), (12, 13.5, 24), (7, 6, 20.5), (9, 10.5, 21.5), (2, 1, 27.5),
+            (14, 15, 27.5)],
+        5: [(4, 2.5, 23.5), (12, 13.5, 23), (7, 5.5, 19.5), (9, 11, 20.5), (2, 1, 27),
+            (14, 15, 27), (8, 8.5, 24.5)],
+    }[n]
+    for x0, tx, ty in leaves:
+        p.line([(x0, B - 1), (tx, ty + 2)], "root", 3)
+        p.leaf(tx, ty + 2, tx + (tx - 8) * 0.12, ty - 1.6, 1.8, "crop", 2, 5, rib=None)
+        p.dot(int(tx), int(ty + 1), "crop", 2)  # the heart's notch
+    if stage == "ripe":
+        for x0, x1, y in ((1.5, 7, B - 0.4), (9, 14.5, B - 0.2), (5, 11, B + 0.6)):
+            p.leaf(x0, y, x1, y - 0.6, 1.5, "fruit", 2, 4, oramp="amber")
+            p.dot(int((x0 + x1) / 2) - 1, int(y) - 1, "amber", 4)
+    return p.idx
+
+
+def beet(stage):
+    p = Pic()
+    if stage == 1:
+        seedling3(p, w=1.5, spread=3.0, h=4.0, stem="cloth", sstep=3)
+        return p.idx
+    n = 4 if stage == "ripe" else stage
+    # A rosette of glossy smooth leaves on red stalks, red veins.
+    tips = {
+        2: [(4.5, 23), (8, 21), (11.5, 23)],
+        3: [(2.5, 22.5), (5, 18), (10.5, 17.5), (13.5, 22)],
+        4: [(1.5, 21.5), (4, 16), (8, 14), (12, 15.5), (14.5, 21)],
+    }[n]
+    for tx, ty in tips:
+        sx, sy = 8 + (tx - 8) * 0.35, B - 1 + (ty - B + 1) * 0.35
+        p.line([(8, B - 1), (sx, sy)], "cloth", 3)
+        p.leaf(sx, sy, tx, ty, 1.7 + 0.2 * n, "crop", 1, 5, ruffle=0.12, freq=1.2)
+        p.line([(sx, sy), (sx + (tx - sx) * 0.75, sy + (ty - sy) * 0.75)], "cloth", 3)
+    if stage == 4:
+        p.blob(8, B + 0.2, 2.2, 1.0, "cloth", 2, 3)
+    if stage == "ripe":
+        p.blob(8, B - 1.4, 3.4, 2.7, "cloth", 1, 3)
+        p.dot(6, B - 3, "cloth", 4)
+        p.dot(7, B - 3, "cloth", 4)
+        for tx, ty in ((5, 21.5), (11, 21.5)):
+            p.line([(8, B - 3), (tx + 1, ty + 2)], "cloth", 3)
+    return p.idx
+
+
+def cranberry(stage):
+    p = Pic()
+    if stage == 1:
+        seedling3(p, w=1.1, spread=2.6, h=3.4, lo=1, hi=4, stem="cream", sstep=1)
+        return p.idx
+    n = 4 if stage == "ripe" else stage
+    # A low dense shrub of tiny leaves on wiry woody twigs, a domed top with gaps.
+    twigs = {
+        2: [(4.5, 24), (8, 22.5), (11.5, 24)],
+        3: [(2.5, 24.5), (5, 21.5), (8, 20), (11, 21), (13.5, 24)],
+        4: [(1.5, 24.5), (3.5, 21), (6, 19), (9, 18.5), (12, 20), (14.5, 23.5), (8, 23)],
+    }[n]
+    for tx, ty in twigs:
+        p.line([(8, B), (tx, ty)], "cream", 1)
+    for tx, ty in twigs:
+        for f in (0.45, 0.75, 1.0):
+            x, y = 8 + (tx - 8) * f, B + (ty - B) * f
+            d = -1 if tx < 8 else 1
+            p.leaf(x, y, x + d * 1.6, y - 1.0, 0.7, "crop", 1, 3)
+            p.leaf(x, y, x - d * 0.6, y - 1.7, 0.7, "crop", 1, 3)
+    if stage == "ripe":
+        for x, y in ((2, 22), (5, 19), (9, 17), (12, 19), (13, 23), (4, 25), (7, 22), (10, 24)):
+            berry(p, x, y, "fruit", 3, 4)
+    return p.idx
+
+
+def artichoke(stage):
+    p = Pic()
+    if stage == 1:
+        seedling3(p, "sage", w=1.4, spread=3.0, h=4.2, lo=1, hi=4)
+        return p.idx
+    n = 4 if stage == "ripe" else stage
+    # Deeply cut silvery leaves arching from the base, a stout stem rising on the late stages.
+    tips = {
+        2: [(3.5, 23), (8, 20.5), (12.5, 22.5)],
+        3: [(1.5, 22.5), (4, 17.5), (11.5, 17), (14.5, 22)],
+        4: [(0.5, 21), (2.5, 15.5), (13.5, 15), (15.5, 20.5), (5.5, 18.5), (10.5, 18.5)],
+    }[n]
+    if n == 4:
+        p.line([(8, B), (8, 11)], "sage", 2)
+        p.line([(7, B), (7, 13)], "sage", 3)
+    for tx, ty in tips:
+        p.leaf(8, B - 1, tx, ty, 1.3 + 0.25 * n, "sage", 1, 4, ruffle=0.55, freq=1.7, rib=4)
+    if n == 4:
+        bud(p, 7.5, 10.5, 1 if stage != "ripe" else 2)
+    return p.idx
+
+
+def scaly(p, cx, y0, y1, w, rows):
+    """A scaly bud: an egg pointed at the top, rows of pointed bracts, purple tips."""
+    p.leaf(cx, y0, cx, y1, w, "crop", 2, 4)
+    for k, y in enumerate(rows):
+        half = w * 0.8 if k else w * 0.5
+        xs = [cx] if half < 1.5 else [cx - half / 2 - 0.5, cx + half / 2 + 0.5]
+        if half >= 3.2:
+            xs = [cx - 2.5, cx, cx + 2.5]
+        for x in xs:
+            x, y_ = int(x), int(y)
+            for ex, ey in ((-1, 1), (1, 1)):
+                p.dot(x + ex, y_ + ey, "crop", 1)
+            p.dot(x, y_, "root", 3)
+
+
+def bud(p, cx, base, size):
+    """The artichoke bud on its stem: small and green on stage 4, the full bud when ripe."""
+    if size == 1:
+        scaly(p, cx, base, base - 4, 1.8, [base - 2])
+    else:
+        scaly(p, cx, base + 0.5, base - 7.5, 3.4, [base - 5, base - 2.5])
+
+
+def ember_berry(stage):
+    p = Pic()
+    if stage == 1:
+        seedling3(p, w=1.3, spread=2.8, h=4.4, lo=1, hi=3, stem="root", sstep=1)
+        return p.idx
+    n = 5 if stage == "ripe" else stage
+    # A slender shrub: thin dark stems, narrow dark leaves held up and out.
+    top = {2: 22, 3: 18, 4: 13, 5: 9}[n]
+    stems = [(8, top)]
+    if n >= 3:
+        stems += [(4, top + 4), (12, top + 3)]
+    if n >= 4:
+        stems += [(2, top + 9), (14, top + 8)]
+    for tx, ty in stems:
+        p.line([(8, B), ((8 + tx) / 2, (B + ty) / 2 + 1), (tx, ty)], "root", 1)
+    for k, (tx, ty) in enumerate(stems):
+        for f in (0.35, 0.6, 0.85):
+            x, y = 8 + (tx - 8) * f, B + (ty - B) * f
+            if (y > B - 3):
+                continue
+            d = 1 if (k + int(f * 10)) % 2 else -1
+            p.leaf(x, y, x + d * 2.6, y - 1.6, 0.9, "crop", 1, 3)
+        p.leaf(tx, ty + 1, tx + (tx - 8) * 0.15, ty - 2, 0.8, "crop", 1, 3)
+    if stage == "ripe":
+        for x, y in ((3, 15), (11, 12), (7, 17), (13, 18), (5, 22), (9, 21), (1, 21)):
+            berry(p, x, y, "amber", 3, 4, heart=("gold", 4), oramp="fruit")
+        for x, y in ((6, 13), (14, 14), (2, 18)):
+            p.dot(x, y, "gold", 4)  # the ember sparks
+    return p.idx
+
+
+FALL = {"pumpkin": pumpkin, "eggplant": eggplant, "sweet-potato": sweet_potato, "beet": beet,
+        "cranberry": cranberry, "artichoke": artichoke, "ember-berry": ember_berry}
+
+
+def fall_icon(crop):
+    p = Pic(16, 16)
+    if crop == "pumpkin":
+        for cx in (4.5, 11.5):
+            p.blob(cx, 9.5, 3.6, 4.6, "amber", 2, 3)
+        p.blob(8, 9.3, 3.4, 5.2, "amber", 2, 4)
+        p.leaf(8, 4.5, 9.5, 1, 1.0, "crop", 1, 2, shape="blade")
+        p.leaf(9, 3, 13.5, 2.5, 1.4, "crop", 2, 4)
+        p.dot(6, 7, "amber", 4)
+    elif crop == "eggplant":
+        p.blob(6.5, 7, 2.4, 2.6, "root", 1, 3)
+        p.blob(9, 11, 4.2, 3.8, "root", 1, 3)
+        m = np.zeros((16, 16), bool)
+        m[6:9, 5:8] = True
+        p.idx[m & (p.idx == I("root", 0))] = I("root", 2)  # one body, no seam
+        p.dot(6, 9, "root", 4)
+        p.dot(7, 10, "root", 4)
+        p.leaf(6, 4.5, 3, 7, 1.2, "crop", 2, 4)
+        p.leaf(6, 4.5, 9, 6.5, 1.2, "crop", 2, 4)
+        p.line([(6, 4), (5, 1)], "crop", 2)
+    elif crop == "sweet-potato":
+        p.leaf(1.5, 12, 14.5, 5, 3.4, "fruit", 2, 4, oramp="amber")
+        for x, y in ((5, 9), (7, 8), (9, 7)):
+            p.dot(x, y, "amber", 4)
+        for x, y in ((6, 12), (10, 10)):
+            p.dot(x, y, "fruit", 2)
+        p.line([(14, 5), (15, 4)], "amber", 1)
+    elif crop == "beet":
+        p.blob(8, 10, 4.6, 4.2, "cloth", 1, 3)
+        p.line([(8, 14), (8, 15)], "cloth", 1)
+        p.dot(6, 8, "cloth", 4)
+        p.dot(6, 9, "cloth", 4)
+        for tx, ty in ((3.5, 1), (8, 0.5), (12.5, 1.5)):
+            p.leaf(8, 5.5, tx, ty, 1.3, "crop", 2, 5)
+        p.line([(8, 6), (8, 3)], "cloth", 3)
+    elif crop == "cranberry":
+        p.leaf(9, 2, 14, 3, 1.3, "crop", 2, 4)
+        p.line([(9, 2), (6, 5)], "cream", 1)
+        for x, y, r in ((5, 7.5, 2.6), (10.5, 8, 2.6), (7.5, 11.5, 2.7), (3.5, 12, 2.3),
+                        (12, 12.5, 2.3)):
+            p.blob(x, y, r, r * 0.95, "fruit", 2, 3)
+            p.dot(int(x - 1), int(y - 1), "fruit", 4)
+    elif crop == "artichoke":
+        p.line([(8, 15), (8, 13)], "sage", 2)
+        scaly(p, 8, 13.5, 0.5, 5.4, [3, 6, 9])
+        p.leaf(8, 13, 3, 12.5, 1.2, "sage", 2, 4)
+        p.leaf(8, 13, 13, 12.5, 1.2, "sage", 2, 4)
+    elif crop == "ember-berry":
+        p.leaf(7, 4, 2, 1.5, 1.4, "crop", 1, 3)
+        p.leaf(8, 4, 13.5, 2, 1.4, "crop", 1, 3)
+        p.line([(8, 4), (5, 8), (4, 11)], "root", 1)
+        p.line([(8, 4), (10, 8), (11, 11)], "root", 1)
+        for x, y, r in ((4.5, 9, 2.4), (10.5, 9.5, 2.4), (7.5, 12.5, 2.5), (8, 7, 2.0)):
+            p.blob(x, y, r, r, "amber", 2, 4, oramp="fruit")
+            p.dot(int(x - 0.5), int(y - 0.5), "gold", 4)
+        for x, y in ((1, 6), (14, 6), (13, 14)):
+            p.dot(x, y, "gold", 4)
+    return p.idx
+
+
+def fall_mini(crop):
+    p = Pic(7, 7)
+    if crop == "pumpkin":
+        p.blob(3.5, 4, 3.2, 2.5, "amber", 2, 4)
+        p.line([(3, 4), (3, 6)], "amber", 1)
+        p.dot(3, 0, "crop", 1)
+    elif crop == "eggplant":
+        p.leaf(4.2, 6.6, 2.5, 1.5, 2.0, "root", 1, 3, shape="cone")
+        p.dot(2, 0, "crop", 3)
+    elif crop == "sweet-potato":
+        p.leaf(0.5, 5, 6.5, 2, 1.8, "fruit", 2, 4, oramp="amber")
+    elif crop == "beet":
+        p.blob(3.5, 4.2, 2.6, 2.2, "cloth", 1, 3)
+        p.dot(3, 0, "crop", 4)
+    elif crop == "cranberry":
+        for x, y in ((1, 1), (4, 1), (2, 4)):
+            berry(p, x, y, "fruit", 3, 4)
+    elif crop == "artichoke":
+        p.leaf(3.5, 6.8, 3.5, 0.2, 2.6, "crop", 2, 4)
+        p.dot(3, 2, "root", 3)
+        p.dot(2, 4, "root", 3)
+        p.dot(4, 4, "root", 3)
+    elif crop == "ember-berry":
+        for x, y in ((1, 1), (4, 2), (2, 4)):
+            berry(p, x, y, "amber", 3, 4, heart=("gold", 4), oramp="fruit")
+    return p.idx
+
+
 DRAW = {"parsnip": parsnip, "potato": potato, "cauliflower": cauliflower,
         "green-bean": green_bean, "kale": kale, "garlic": garlic,
         "melon": melon, "tomato": tomato, "radish": radish, "hot-pepper": hot_pepper,
-        "corn": corn, "red-cabbage": red_cabbage, "wheat": wheat, "hops": hops}
+        "corn": corn, "red-cabbage": red_cabbage, "wheat": wheat, "hops": hops, **FALL}
 
 # ---- icons and minis -------------------------------------------------------------------------
 
 
 def icon(crop, size=16):
+    if crop in FALL:
+        return fall_icon(crop)
     s = size / 16
     p = Pic(size, size)
 
@@ -714,6 +1077,8 @@ def icon(crop, size=16):
 
 
 def mini(crop):
+    if crop in FALL:
+        return fall_mini(crop)
     p = Pic(7, 7)
     if crop == "parsnip":
         p.leaf(3, 2, 3.8, 6.6, 1.7, "cream", 2, 4, shape="cone")

@@ -286,6 +286,7 @@ CROPS.append(("bin-spring", "objects/bin.png"))
 CROP_GROUPS = {
     "spring": ["parsnip", "potato", "cauliflower", "green-bean", "kale", "garlic"],
     "summer": ["melon", "tomato", "radish", "hot-pepper", "corn", "red-cabbage", "wheat", "hops"],
+    "fall": ["pumpkin", "eggplant", "sweet-potato", "beet", "cranberry", "artichoke", "ember-berry"],
 }
 CROP_SHARED = {"spring": [("crop-sown", "objects/crop-0.png"),
                           ("crop-sown-wet", "objects/crop-0-wet.png")]}
