@@ -604,6 +604,49 @@ unchanged). New pixels sample the old interior, so the grain matches the old pad
 - **Review:** `art-source/build/review/crowns-shape.png` (T1 above, T2 below at 4x for
   birch, pine and pine winter; the group at 3x and 1x).
 
+### Step 6 T3 built (tree clumps)
+
+The farm's 228 free standing trees (the `tree` markers; the edge woods' wood cells keep
+theirs) now stand in clumps, and each clump has one shared shade pool.
+
+- **Rule** (`clumpTrees` and `clumpGroups` in `src/core/treeclumps.ts`, unit tested): trees
+  with the most neighbours start clumps of 2 to 4 (seeded size). A clump takes the nearest
+  trees within 9 tiles, a kind change costing 2.5 tiles (like with like first). Its anchor
+  is the member nearest the others and stays home if it can; the others take the nearest
+  free tile 1 to 2 tiles (Chebyshev) from a placed member. Clumps keep 3 tiles between
+  them, so open grass rests. A tree needs 2 free walkable orthogonal neighbours, and so
+  does each tree beside it. Leftovers join the nearest clump with room (within 14 tiles),
+  else pair up. Only places change, so the counts per kind (oak 60, birch 53, pine 115) are
+  kept.
+- **Map edit** (`scripts/art/clump_trees.mjs`, seed 1256, run once): never on non grass
+  ground, path, field earth, the cottage footprint and one tile ring, the coop, barn and
+  greenhouse sites with a ring, the pond and stage spot, zones, exits and entries with a 2
+  tile ring, services with a ring, forage, stumps, logs, boulders or the stone field. The
+  script checks from the house door that no tile reachable before is cut off, every tree
+  keeps a chopping tile, and every exit stays reachable; it throws otherwise. 84 litter
+  pieces under a new tree went to the nearest free tile (counts kept).
+- **Numbers:** 166 of 228 trees moved, mean 2.9 tiles, max 11.0; 80 clumps: 31 pairs, 30
+  threes, 19 fours; no single left. All 228 stand on grass (before, many stood on earth).
+- **Pools** (`clumpPool` in `src/core/woodsfloor.ts`, `woodsFloor` takes `clumps`): the
+  union of the members' ovals, joined along a spanning tree of the trunks (a capsule
+  between linked trunks), so one clump is one connected patch; a lone tree gets 0.7 of the
+  oval. Depth 0.66 at the centre (the woods are 0.8 at most), with the same dapple, light
+  patches and seeded blotch as the woods. `fieldClumps` in `art-terrain.ts` builds the
+  clumps from the markers (trunk at the tile's bottom middle), the painter still leaves
+  path, field earth and water out, so pools stay off them.
+- **Litter:** `bunch_litter.mjs` run again (counts kept: 450 twigs, 350 stones, 300 weeds;
+  97% touch an edge). Its reserved numbers had no cottage copy (the footprint comes from
+  the layers), but the cottage ring was open to litter, so the script now forbids the
+  footprint and its ring (x 56 to 68, y 4 to 12), as `tests/cottage.test.ts` wants.
+- **Checks:** format, lint, typecheck pass; vitest on the new and nearby tests (178) pass;
+  `farmstead.mjs` no findings. Look: `art-source/build/review/clumps-yard.png` (key frame
+  left, game right, 10:00) and `clumps-farm.png` (tree positions before and after).
+
+Follow-ups: pools under bare winter trees are full strength; the yard's north west stand
+reads as one big mass where three clumps meet at the gap of 3 (a larger gap would thin it);
+other farm layouts' trees are not clumped (only `farm.json`); the key frame is still the
+old art (step 6 last item).
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
