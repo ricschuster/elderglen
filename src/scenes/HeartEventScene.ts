@@ -26,7 +26,7 @@ import { cameraBounds, worldZoom } from "../core/view";
 import { holdsOf } from "../core/worldflags";
 import { mapFiles, maps } from "../content/maps";
 import stages from "../content/heart-event-stages.json";
-import { PLAYER_ORIGIN_Y } from "./art-body";
+import { hatCell, PLAYER_ORIGIN_Y, playerBody } from "./art-body";
 import { villagerKey } from "./art-people";
 import { DEPTH, sortDepth } from "./depth";
 import { drawMapArtBeside } from "./mapart";
@@ -513,7 +513,7 @@ export class HeartEventScene extends Phaser.Scene {
     if (def)
       a.hat = this.world(
         this.add
-          .image(-100, -100, "people-hat-down-0")
+          .image(-100, -100, hatCell("down", 0, playerBody()).key)
           .setOrigin(0.5, PLAYER_ORIGIN_Y)
           .setScale(unit)
           .setTint(Phaser.Display.Color.HexStringToColor(def.color).color)

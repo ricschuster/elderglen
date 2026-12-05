@@ -1,0 +1,19 @@
+{
+  "cell": [16, 36],
+  "names": [
+    "people-wizard-m-shirt-down-0",
+    "people-wizard-m-shirt-down-1",
+    "people-wizard-m-shirt-down-2",
+    "people-wizard-m-shirt-down-3",
+    "people-wizard-m-shirt-right-0",
+    "people-wizard-m-shirt-right-1",
+    "people-wizard-m-shirt-right-2",
+    "people-wizard-m-shirt-right-3",
+    "people-wizard-m-shirt-up-0",
+    "people-wizard-m-shirt-up-1",
+    "people-wizard-m-shirt-up-2",
+    "people-wizard-m-shirt-up-3"
+  ],
+  "ramp": "c",
+  "tones": ["#470a27", "#6b0f2b", "#941b2f", "#bd2d32", "#e0604c", "#f7a17c"]
+}

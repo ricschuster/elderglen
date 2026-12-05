@@ -108,7 +108,12 @@ import { reasonText } from "../core/tools";
 
 import { mapFiles, maps } from "../content/maps";
 import { START, baseMapId, safeSpawn } from "../core/maps";
-import { hatCell, PLAYER_BODY_KEY, PLAYER_ORIGIN_Y } from "./art-body";
+import {
+  hatCell,
+  PLAYER_BODY_KEY,
+  PLAYER_ORIGIN_Y,
+  playerBody,
+} from "./art-body";
 import { bodyFrame } from "../core/body";
 import { artAnchor } from "./art-sheets";
 import { DEPTH, sortDepth } from "./depth";
@@ -803,7 +808,7 @@ export class FarmScene extends Phaser.Scene {
       .image(this.pos.x, this.pos.y, PLAYER_BODY_KEY, "down-0")
       .setOrigin(0.5, PLAYER_ORIGIN_Y);
     this.hat = this.add
-      .image(0, 0, "people-hat-down-0")
+      .image(0, 0, hatCell("down", 0, playerBody()).key)
       .setOrigin(0.5, PLAYER_ORIGIN_Y)
       .setVisible(false);
     this.target = this.add
@@ -2219,7 +2224,11 @@ export class FarmScene extends Phaser.Scene {
     this.hat.setVisible(def !== undefined);
     if (!def) return;
     const f = bodyFrame(this.facing, false, 0, false);
-    const cell = hatCell(f.dir, Number(this.bodyName.split("-")[1] ?? 0));
+    const cell = hatCell(
+      f.dir,
+      Number(this.bodyName.split("-")[1] ?? 0),
+      playerBody(),
+    );
     if (this.hat.frame.texture.key !== cell.key) this.hat.setTexture(cell.key);
     this.hat.setFlipX(cell.flip);
     if (this.hatTint.id !== def.id)

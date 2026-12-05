@@ -1,0 +1,19 @@
+{
+  "cell": [16, 36],
+  "names": [
+    "people-elf-f-body-down-0",
+    "people-elf-f-body-down-1",
+    "people-elf-f-body-down-2",
+    "people-elf-f-body-down-3",
+    "people-elf-f-body-right-0",
+    "people-elf-f-body-right-1",
+    "people-elf-f-body-right-2",
+    "people-elf-f-body-right-3",
+    "people-elf-f-body-up-0",
+    "people-elf-f-body-up-1",
+    "people-elf-f-body-up-2",
+    "people-elf-f-body-up-3"
+  ],
+  "ramp": "s",
+  "tones": ["#4c141d", "#7a2f2a", "#a85a47", "#d18b6d", "#edb793", "#fcdcbb"]
+}

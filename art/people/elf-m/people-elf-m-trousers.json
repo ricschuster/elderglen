@@ -1,0 +1,19 @@
+{
+  "cell": [16, 36],
+  "names": [
+    "people-elf-m-trousers-down-0",
+    "people-elf-m-trousers-down-1",
+    "people-elf-m-trousers-down-2",
+    "people-elf-m-trousers-down-3",
+    "people-elf-m-trousers-right-0",
+    "people-elf-m-trousers-right-1",
+    "people-elf-m-trousers-right-2",
+    "people-elf-m-trousers-right-3",
+    "people-elf-m-trousers-up-0",
+    "people-elf-m-trousers-up-1",
+    "people-elf-m-trousers-up-2",
+    "people-elf-m-trousers-up-3"
+  ],
+  "ramp": "o",
+  "tones": ["#332433", "#523c47", "#735e5a", "#948276", "#b5a796", "#d6cbb4"]
+}

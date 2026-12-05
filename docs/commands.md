@@ -25,6 +25,8 @@ Node 22 and npm. Gates run in CI and a non-zero exit blocks a merge.
   (Python 3, Pillow, numpy; reuses `art-source/tools/px.py`) reads the indexed PNGs in `art-source/`
   and writes RGBA sheets and name files into `art/` on the `home` palette variant, then Prettier
   formats the name files. Deterministic; rerun after a source PNG changes and commit `art/`.
+- URL parameter `?body=<id>` (for example `http://localhost:5173/?body=elf-f`): paint the player with one of
+  the ten bodies (`human-m`, `human-f`, `elf-m`, ... `dwarf-f`; note 121). Unknown or absent gives `human-m`.
 - Interior drafts: `python3 docs/design/drafts/interiors-draft/gen.py` (from that folder;
   Python 3 and Pillow). Design material, not a gate.
 - `npm run playtest -- <expert|intermediate|casual>`, other `playtest:*` scripts: manual

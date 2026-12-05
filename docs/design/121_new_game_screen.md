@@ -135,7 +135,38 @@ screen without the farm name, farm type and pet.
 
 ## Built
 
-Nothing yet.
+- **Walk, down and up rows (2026-12-04, issue #1056 package 3a):**
+  `art-source/people/walk-seed.py` writes one sheet per layer per body to
+  `art-source/people/walk/<people>-<f|m>/` (64 by 108, rows down, right and up). It puts the
+  approved player walk (a one row bob, the lifted foot, the 4 pixel hand swing) on each
+  body's own shape: the elf lifts 3 rows, human and wizard 2, halfling and dwarf 1; the up row
+  is the shared back of the head on the body's head offset. The human male is the approved
+  sheet, pixel for pixel. `walk-review.py` writes `walk-down-up-4x.png` and
+  `walk-down-ten.gif`. The right row is empty: package 3b draws it, then 3c is the shape pass.
+- **Walk, right row (2026-12-04, issue #1056 package 3b):** `art-source/people/walk-side-seed.py`
+  fills the right row: the approved side walk resampled band by band onto each body, the stride
+  and heel lift scaled with leg length, and the fit's profile (the elf's ear tip and slim torso,
+  the wizard's stoop, long nose, hand on the thigh and 3 pixel legs, the halfling's belly over
+  the belt, the dwarf's deep chest and brow, broad hands and longer boots, the female lash, chin
+  and wider hand swing). `walk-review.py` adds `walk-right-4x.png` and `walk-right-ten.gif`.
+- **Walk, right row shape pass (2026-12-04, issue #1056 package 3c):** the right rows are
+  hand-shaped and `walk-side-seed.py` is frozen: the wizard stoops with a rounded upper back on
+  thin straight legs, the dwarf is barrel-chested with cuffs as broad as its hands, the elf's
+  pointed ear sits on the side of the head (it is cut into the elf's hair layer, so other hairs
+  need the same cut), the halfling's arm crosses over its belly, and lifted heels get a sole.
+- **Walk, down and up shape pass (2026-12-04, issue #1056 package 3d):** the wizard's lifted leg is
+  widened to sit straight over its boot beside the planted one, and the dwarf's hands are trimmed
+  clear of the boot tops; `walk-seed.py` is frozen, so the walk sheets are now the source.
+- **Hookup (2026-12-04, issue #1056 package 4):** the game reads the ten bodies at 16 by 36.
+  `npm run art:export` writes `art/people/<body>/people-<body>-<layer>` (layers as in the
+  source, plus `hat`: the one hat drawing padded 4 rows on top and moved by the head offset,
+  human and wizard 0, elf -3, halfling and dwarf +3). Keys are
+  `people-<body>-<layer>-<dir>-<frame>`; `sheetCell(frame, layer, body)` builds them, and
+  `BODY_IDS`, `DEFAULT_BODY` and `parseBodyId` are in `src/core/body.ts`. `BODY_H` is 36 and
+  `PLAYER_ORIGIN_Y` is 34/36: the old 30/32 plus the 4 rows the human sheet gained on top, so the
+  sole stays on the same world pixel. For testing the body comes from the URL parameter
+  `?body=elf-f` (default `human-m`), read in `makeArt`; there is no save field yet, the creator
+  screen will own that. Remote players show the local body until the wire carries one.
 
 ## Rulings on the open items (owner, 2026-12-04)
 

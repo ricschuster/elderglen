@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  BODY_IDS,
   bodyFrame,
+  DEFAULT_BODY,
+  parseBodyId,
   dirFromIndex,
   lookTones,
   recolourPixels,
@@ -28,9 +31,12 @@ describe("sheetCell", () => {
     expect(
       sheetCell(bodyFrame("left", true, WALK_FRAME_MS, false), "hat"),
     ).toEqual({
-      key: "people-hat-right-1",
+      key: "people-human-m-hat-right-1",
       flip: true,
     });
+    expect(
+      sheetCell(bodyFrame("up", false, 0, false), "shirt", "elf-f").key,
+    ).toBe("people-elf-f-shirt-up-0");
     expect(sheetCell(bodyFrame("up", false, 0, false), "shirt").flip).toBe(
       false,
     );
@@ -53,5 +59,19 @@ describe("recolour", () => {
     const d = new Uint8ClampedArray([0, 0, 2, 255, 9, 9, 9, 255, 0, 0, 1, 0]);
     recolourPixels(d, from, to);
     expect([...d]).toEqual([0, 255, 0, 255, 9, 9, 9, 255, 0, 0, 1, 0]);
+  });
+});
+
+describe("bodies", () => {
+  it("has ten ids, the default among them", () => {
+    expect(BODY_IDS).toHaveLength(10);
+    expect(new Set(BODY_IDS).size).toBe(10);
+    expect(BODY_IDS).toContain(DEFAULT_BODY);
+  });
+  it("parses a body id, or gives the default", () => {
+    expect(parseBodyId("dwarf-f")).toBe("dwarf-f");
+    expect(parseBodyId("orc-m")).toBe(DEFAULT_BODY);
+    expect(parseBodyId("")).toBe(DEFAULT_BODY);
+    expect(parseBodyId(null)).toBe(DEFAULT_BODY);
   });
 });
