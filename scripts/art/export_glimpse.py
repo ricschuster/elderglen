@@ -102,6 +102,19 @@ People (issue #1056 package 3), written once on the base palette, not per season
                                   and moved by the body's head offset). A recolourable
                                   layer's name file adds "ramp" and "tones" (steps 0 to 5).
 
+Crop art (note 123 ruling 7), written once on the `home` palette, not per season (the
+crops use CROP, ROOT, SOIL and WET, which the season variants leave as home's, and the
+core produce ramps, which no variant changes), one entry per group in CROP_GROUPS:
+
+  art/crops/stages-<group>        crop-<id>-g<k> (k from 1 to the crop's stage count),
+                                  crop-<id>-ripe, and in the spring sheet the shared
+                                  crop-sown and crop-sown-wet (objects/crop-0.png and
+                                  crop-0-wet.png): 16 by 32 cells, each picture bottom
+                                  centre, anchored at its bottom centre pixel; sources
+                                  art-source/crops/<id>-g<k>.png and <id>-ripe.png
+  art/items/items-crops           icon-<id>, 16 by 16 cells, the harvested produce, from
+                                  art-source/crops/icon-<id>.png (every group's crops)
+
 The grass pieces are recoloured turf to lawn (note 120 package 1: `lawn`, split from
 `meadow`, which keeps the meadow tone, the meadow stamps and the path edging) and
 the wet bed is the tilled pieces recoloured soil to wet (dualgrid-rules.json `recolour`), so the sheets hold final tones.
@@ -267,6 +280,15 @@ CROPS = [
 ]
 CROPS = [(k, p.replace("crop-3.png", "crop-3-ripe.png")) for k, p in CROPS]
 CROPS.append(("bin-spring", "objects/bin.png"))
+# The crop art (note 123): crop ids by group, one stages sheet each (art/crops/
+# stages-<group>.png); the summer, fall and flower groups add an entry when drawn. The
+# shared sown pictures go into the spring sheet.
+CROP_GROUPS = {
+    "spring": ["parsnip", "potato", "cauliflower", "green-bean", "kale", "garlic"],
+}
+CROP_SHARED = {"spring": [("crop-sown", "objects/crop-0.png"),
+                          ("crop-sown-wet", "objects/crop-0-wet.png")]}
+CROP_CELL = (16, 32)
 # The lily pads (step 11.5), placed in clusters on open water by src/core/lilypads.ts.
 LILIES = [(f"lily-spring-{n}", f"objects/lily-{n}.png") for n in "abcde"]
 # The songbird and the butterflies (step 12.18), drawn on the shared palette.
@@ -635,12 +657,47 @@ def pets():
               extra={"ramp": px.LETTER["wool"], "tones": tones})
 
 
+def crop_stages(crop):
+    """art-source/crops/<crop>-g<k>.png for k = 1, 2, ... while they exist."""
+    paths = []
+    while os.path.exists(os.path.join(SRC, "crops", f"{crop}-g{len(paths) + 1}.png")):
+        paths.append(f"crops/{crop}-g{len(paths) + 1}.png")
+    if not paths:
+        raise SystemExit(f"crop art: no art-source/crops/{crop}-g1.png")
+    return paths
+
+
+def crop_art():
+    """The crop art sheets (note 123): stages-<group> per group and items-crops, once, on
+    the `home` palette."""
+    global SEASON
+    SEASON = "spring"  # write() leaves the names alone
+    pal = px.variant_palette("home")
+    icons = []
+    for group, crops in CROP_GROUPS.items():
+        items = list(CROP_SHARED.get(group, []))
+        for c in crops:
+            items += [(f"crop-{c}-g{k}", p) for k, p in enumerate(crop_stages(c), 1)]
+            items.append((f"crop-{c}-ripe", f"crops/{c}-ripe.png"))
+            icons.append((f"icon-{c}", f"crops/icon-{c}.png"))
+        pics = [px.read_indexed(os.path.join(SRC, p)) for _, p in items]
+        sheet, offsets = pack(pics, CROP_CELL)
+        anchors = {k: [p.shape[1] // 2 + ox, p.shape[0] - 1 + oy]
+                   for (k, _), p, (ox, oy) in zip(items, pics, offsets)}
+        write("crops", f"stages-{group}", px.to_rgba(sheet, pal), CROP_CELL,
+              [k for k, _ in items], anchors)
+    pics = [px.read_indexed(os.path.join(SRC, p)) for _, p in icons]
+    sheet, _ = pack(pics, (16, 16))
+    write("items", "items-crops", px.to_rgba(sheet, pal), (16, 16), [k for k, _ in icons])
+
+
 def main():
     global SEASON
     for SEASON, variant in SEASONS:
         export(px.variant_palette(variant))
     people()
     pets()
+    crop_art()
 
 
 def export(pal):

@@ -65,4 +65,25 @@ number or map changes.
 
 ## Built
 
-Nothing yet.
+- **C1, the spring vegetables, structure pass (2026-12-05).** Six core produce ramps
+  appended to the palette (entries 212 to 241, five steps each, step 0 the outline, no
+  variant): `fruit` (`r`, red), `amber` (`a`, orange), `gold` (`g`, yellow), `cream` (`m`,
+  pale roots and tubers, the bean stake), `sage` (`k`, the second crop green, glaucous blue
+  green) and `azure` (`b`, blue flowers). Purple produce stays on `root`, white and pink
+  flowers on `linen` and `cloth`; 14 entries are left. Material groups pair `crop` (and
+  `sage`) with each produce ramp. Sources in `art-source/crops/`: `<id>-g<k>.png`,
+  `<id>-ripe.png` (16 by 32, foot on row 29 as the sown picture), `icon-<id>.png` (16 by
+  16) and `mini-<id>.png` (7 by 7) for parsnip, potato, cauliflower, green bean, kale and
+  garlic, written by `crops-seed.py` (refuses to overwrite without `--force`; frozen after
+  the shape pass, C1b); `crops-review.py` renders the review images. `npm run art:export`
+  writes `art/crops/stages-spring.png` (keys `crop-<id>-g<k>`, `crop-<id>-ripe`,
+  `crop-sown`, `crop-sown-wet`; cell 16 by 32, anchors bottom centre) and
+  `art/items/items-crops.png` (`icon-<id>`), from a `CROP_GROUPS` table in
+  `scripts/art/export_glimpse.py` that the later groups extend. No game code reads the
+  keys yet (the code package). Judgement calls: the sheets are written on the `home`
+  palette, not the bare base one, because `crop`, `root`, `soil` and `wet` have `home`
+  colours that every season variant keeps, so this is still one export for all seasons;
+  kale is dark curly `crop` with light midribs, the cauliflower `sage`, so the two leaf
+  crops part; the bean stake is on `cream` (core) rather than `timber`; the parsnip shows a
+  hint of its shoulder from its last growth stage; the potato flowers on its last stage
+  are `linen` with a `bloom` heart; ripe potatoes show their tubers at the foot.
