@@ -7,7 +7,12 @@ import {
   snowCoversGround,
 } from "../core/artseason";
 import { DRIFT_HSV, hsvToRgb, snowDrifts } from "../core/drifts";
-import { floorShade } from "../core/floorshade";
+import {
+  FLOOR_ALPHA,
+  woodPixels,
+  woodsFloor,
+  type FloorTree,
+} from "../core/woodsfloor";
 import { placeGround, type PlacedPiece } from "../core/dualgrid";
 import { pathEdge, WEAR_BARE, WEAR_FLECK, type Pebble } from "../core/pathedge";
 import { pondShapes, type PondShape } from "../core/pondshape";
@@ -82,7 +87,7 @@ import {
 } from "../core/southexit";
 import { footShadowKey, SHADOW_DROP, trunkBase } from "./footshadow";
 import { setShadowGround } from "./shadows";
-import type { GroundClass } from "../core/shadow";
+import { SHADOW_TINTS, type GroundClass } from "../core/shadow";
 import {
   mapCanvas,
   TILE,
@@ -134,6 +139,7 @@ export const terrainPass: MapArtPass = {
       setAmbientSources(env.scene, undefined);
       resetPerchPictures(env.scene);
       margins.delete(env.scene);
+      floors.delete(env.scene);
     }
     if (!env.outdoors) return;
     const woods = paintWoods(env);
@@ -146,6 +152,8 @@ export const terrainPass: MapArtPass = {
     ]);
     // Over the placeholders: the new ground past the farm's south exit (step 12.22).
     if (!ground) paintSouthExit(env);
+    // The woods floor over the finished ground and the wood cells (note 125 step 4).
+    if (woods || ground) shadeMapFloor(env);
   },
 };
 
@@ -1126,7 +1134,7 @@ export function woodMarginOf(scene: Phaser.Scene): Margin | undefined {
  * and shake the same); the trees over the cliff sit under the map layers with their
  * trunks behind the band, so only their canopies show above it. Collision and the map are unchanged: nobody walks there.
  */
-function paintMargin(env: MapArtEnv): void {
+function paintMargin(env: MapArtEnv, floor: FloorField): void {
   const m = WOOD_MARGIN;
   const { ts, width, height, scene } = env;
   const textures = scene.textures;
@@ -1159,11 +1167,6 @@ function paintMargin(env: MapArtEnv): void {
     }
     draw(glimpseKey(FLOOR_KEYS[0]!, env.season), c.x, c.y);
   }
-  ctx.save();
-  ctx.globalCompositeOperation = "multiply";
-  ctx.fillStyle = floorShade(env.season);
-  for (const c of cells) if (c.wood) ctx.fillRect(c.x * ts, c.y * ts, ts, ts);
-  ctx.restore();
   // The paths leaving the map, as the farm's own ground draws them: dual grid pieces over
   // the open cells, so a path's sides and its end in the woods are rounded and ragged, not
   // cut square (step 12.21). The open cells are the grass, unshaded, under them.
@@ -1195,6 +1198,15 @@ function paintMargin(env: MapArtEnv): void {
       );
     }
   }
+  // The woods floor on the margin's own pixels (the map's are shaded on the map canvas).
+  shadeWoodsFloor(
+    ctx,
+    floor,
+    0,
+    0,
+    env.season,
+    (x, y) => x >= 0 && y >= 0 && x < width * ts && y < height * ts,
+  );
   texture.refresh();
   env.add(
     scene.add
@@ -1269,7 +1281,7 @@ function paintWoods(env: MapArtEnv): boolean {
     return false;
   const { ctx, ts } = env;
   const isWood = (x: number, y: number) => env.tile(x, y) === TILE.tree;
-  // The floor: one grass piece per wood cell, then the whole wood shaded at once.
+  // The floor: one grass piece per wood cell, shaded with the field by `woodsFloor`.
   let any = false;
   for (let y = 0; y < env.height; y++)
     for (let x = 0; x < env.width; x++) {
@@ -1283,15 +1295,191 @@ function paintWoods(env: MapArtEnv): boolean {
       ctx.drawImage(source, x * ts, y * ts, ts, ts);
     }
   if (!any) return true;
-  ctx.save();
-  ctx.globalCompositeOperation = "multiply";
-  ctx.fillStyle = floorShade(env.season);
-  for (let y = 0; y < env.height; y++)
-    for (let x = 0; x < env.width; x++)
-      if (isWood(x, y)) ctx.fillRect(x * ts, y * ts, ts, ts);
-  ctx.restore();
   for (const t of pickWoodTrees(env.width, env.height, isWood, env.rand))
     if (!openGap(env, t.x, t.y)) addWoodTree(env, t);
-  paintMargin(env);
+  const floor = floorFieldOf(env);
+  if (floor) paintMargin(env, floor);
   return true;
+}
+
+/**
+ * The woods floor's strength (note 125 step 4, K6) over the map and its margin, in pixels
+ * of the margin canvas: the map starts at (`ox`, `oy`).
+ */
+interface FloorField {
+  field: Float32Array;
+  w: number;
+  h: number;
+  ox: number;
+  oy: number;
+}
+
+/** The woods floor of the map on screen, by scene: made once, read by every layer's pass. */
+const floors = new WeakMap<Phaser.Scene, FloorField>();
+
+/**
+ * The woods floor of this farm map (made on the first layer that asks), or undefined when
+ * the map has no edge woods or their art is missing. The trees are read from the
+ * `objects` layer, so the ground layer's pass and the woods' pass get the same floor.
+ */
+function floorFieldOf(env: MapArtEnv): FloorField | undefined {
+  const made = floors.get(env.scene);
+  if (made) return made;
+  if (!isFarmMap(env.mapId) || !hasGlimpseArt(env.season)) return undefined;
+  const objects = env.json.layers.find((l) => l.name === "objects");
+  if (!objects) return undefined;
+  const isWood = (x: number, y: number) =>
+    env.tile(x, y, objects) === TILE.tree;
+  const keys = WOOD_KIND_WEIGHTS.map(([k]) => grownArtKey(k, env.season));
+  if (!keys.every((k) => env.scene.textures.exists(k))) return undefined;
+  const mapTrees = pickWoodTrees(
+    env.width,
+    env.height,
+    isWood,
+    env.rand,
+  ).filter((t) => !openGap(env, t.x, t.y));
+  if (mapTrees.length === 0) return undefined;
+  const floor = woodsFloorField(env, isWood, mapTrees);
+  floors.set(env.scene, floor);
+  return floor;
+}
+
+/** Lay the woods floor on this layer's map canvas (the ground, or the wood cells' floor). */
+function shadeMapFloor(env: MapArtEnv): void {
+  const floor = floorFieldOf(env);
+  if (!floor) return;
+  const { ctx, ts } = env;
+  const ground = env.json.layers.find((l) => l.name === "ground");
+  // The canvas covers only the layer's used cells; its translate says where it starts.
+  const t = ctx.getTransform();
+  shadeWoodsFloor(
+    ctx,
+    floor,
+    floor.ox - t.e,
+    floor.oy - t.f,
+    env.season,
+    (x, y) =>
+      (ground
+        ? env.tile(Math.floor(x / ts), Math.floor(y / ts), ground)
+        : env.under(Math.floor(x / ts), Math.floor(y / ts))) === TILE.water,
+    ctx.canvas.width,
+    ctx.canvas.height,
+  );
+}
+
+function woodsFloorField(
+  env: MapArtEnv,
+  isWood: (x: number, y: number) => boolean,
+  mapTrees: WoodTree[],
+): FloorField {
+  const m = WOOD_MARGIN;
+  const { ts, width, height } = env;
+  const solid = (x: number, y: number) => {
+    const id = env.tile(x, y);
+    return id === TILE.tree || id === TILE.wall;
+  };
+  const woodAt = new Set(
+    marginCells(width, height, m, solid, PATH_END_ROWS)
+      .filter((c) => c.wood)
+      .map((c) => `${c.x},${c.y}`),
+  );
+  const gw = width + m.left + m.right;
+  const gh = height + m.top + m.bottom;
+  const mask = woodPixels(gw, gh, ts, (gx, gy) => {
+    const x = gx - m.left;
+    const y = gy - m.top;
+    if (x >= 0 && y >= 0 && x < width && y < height) return isWood(x, y);
+    return woodAt.has(`${x},${y}`);
+  });
+  // The margin's trees as `paintMargin` places them; the ones over the cliff stand on
+  // no visible floor.
+  const margin = marginWoodTrees(
+    width,
+    height,
+    m,
+    solid,
+    env.rand,
+    4,
+    PATH_END_ROWS,
+  ).filter((t) => t.y >= 0 && !openGap(env, t.x, t.y));
+  const ox = m.left * ts;
+  const oy = m.top * ts;
+  const trees = [...mapTrees, ...margin].map((t) =>
+    floorTreeOf(env, t, ox, oy),
+  );
+  return {
+    field: woodsFloor(
+      gw * ts,
+      gh * ts,
+      mask,
+      trees,
+      seedOf(env.mapId + ":woods"),
+    ),
+    w: gw * ts,
+    h: gh * ts,
+    ox,
+    oy,
+  };
+}
+
+/** A wood tree's trunk base and crown width for the floor, as `trunkBase` finds it. */
+function floorTreeOf(
+  env: MapArtEnv,
+  t: WoodTree,
+  ox: number,
+  oy: number,
+): FloorTree {
+  const { ts } = env;
+  const key = grownArtKey(t.kind, env.season);
+  const src = env.scene.textures.get(key).source[0]!;
+  const footX = (t.x + 0.5) * ts + t.dx;
+  const footY = (t.y + 1) * ts + t.dy;
+  const anchor = artAnchor(key);
+  let x = footX;
+  let y = footY - 1;
+  if (anchor) {
+    const ax = t.flip ? src.width - 1 - anchor[0] : anchor[0];
+    x = footX - src.width / 2 + ax + 0.5;
+    y = footY - src.height + anchor[1] + 0.5;
+  }
+  return { x: x + ox, y: y + oy, crown: src.width };
+}
+
+/**
+ * Lay the woods floor on a canvas whose (0, 0) is the field's (`left`, `top`): each pixel
+ * is multiplied toward the K8 tint of the ground it shows (teal on green grass, the dirt's red
+ * brown on earth and path, the violet blue on snow) by the floor's strength. `skip` (in
+ * map pixels) leaves water or another canvas's pixels alone.
+ */
+function shadeWoodsFloor(
+  ctx: CanvasRenderingContext2D,
+  floor: FloorField,
+  left: number,
+  top: number,
+  season: MapArtEnv["season"],
+  skip: (x: number, y: number) => boolean,
+  w = floor.w - left,
+  h = floor.h - top,
+): void {
+  const img = ctx.getImageData(0, 0, w, h);
+  const d = img.data;
+  const snow = snowCoversGround(season);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const fx = x + left;
+      const fy = y + top;
+      if (fx < 0 || fy < 0 || fx >= floor.w || fy >= floor.h) continue;
+      const s = floor.field[fy * floor.w + fx]!;
+      if (s === 0) continue;
+      const i = (y * w + x) * 4;
+      if (d[i + 3] !== 255 || skip(fx - floor.ox, fy - floor.oy)) continue;
+      const kind = snow ? "snow" : d[i + 1]! >= d[i]! ? "grass" : "dirt";
+      // A multiply by the tint at the floor's strength: the grass keeps its own grain
+      // and saturation, darkening toward the tint's hue.
+      const a = s * FLOOR_ALPHA[kind];
+      const rgb = SHADOW_TINTS[kind].rgb;
+      for (let c = 0; c < 3; c++)
+        d[i + c] = Math.round(d[i + c]! * (1 - a + (a * rgb[c]!) / 255));
+    }
+  ctx.putImageData(img, 0, 0);
 }

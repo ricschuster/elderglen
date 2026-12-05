@@ -30,7 +30,7 @@ export const WOODS_FLOOR = {
 } as const;
 
 /** The tint's strength at full floor strength, by the ground it falls on (K8 tints). */
-export const FLOOR_ALPHA = { grass: 0.78, dirt: 0.6, snow: 0.45 } as const;
+export const FLOOR_ALPHA = { grass: 0.85, dirt: 0.45, snow: 0.45 } as const;
 
 /** A tree over the floor: its trunk base in pixels and its crown width. */
 export interface FloorTree {
