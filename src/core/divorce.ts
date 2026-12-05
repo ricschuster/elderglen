@@ -126,7 +126,7 @@ export interface DivorceNews {
 /**
  * The morning a filed divorce takes effect. The marriage ends, the spouse cap
  * drops, the room and the route go (every one gates on `marriage.married`),
- * the wedding is cleared, `ex-<id>` is raised and the room's furniture goes to
+ * the wedding is cleared, the spouse joins the marriage's former spouses and the room's furniture goes to
  * the divorce chest. Friendship points are untouched. Returns undefined when
  * no divorce is filed.
  */

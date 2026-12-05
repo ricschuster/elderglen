@@ -155,10 +155,10 @@ await clearOverlays("the divorce morning");
 s = await st();
 expect("stage after divorce", s.stage, "none");
 const ex = await p.evaluate(
-  (id) => window.__game.registry.get("state").flags.includes(`ex-${id}`),
+  (id) => window.__game.registry.get("state").marriage.isEx(id),
   who,
 );
-expect("ex flag", ex, true);
+expect("former spouse", ex, true);
 await bot.shot("marriage-divorced");
 
 log("errors", JSON.stringify(errs));

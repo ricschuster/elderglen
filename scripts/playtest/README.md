@@ -54,7 +54,7 @@ errors. The game's weather and forage are random, so reruns differ.
    hall bundle over many seeds (the bot does not play Woodland, Artisan Goods or
    the Smith's, and "all played bundles" leaves them out) (default 100 runs to day 84). Runs are exactly
    repeatable: the seed is the run number. It needs no dev server and takes
-   about 1 s a run. The time model is in `scripts/sim/world.ts` (`TIME`). Compare
+   about 30 s a run to day 84 (2026-12-04), so 100 runs take most of an hour: pass fewer runs, or run the personas side by side. The time model is in `scripts/sim/world.ts` (`TIME`). Compare
    two builds by running the same personas on both.
 
 `npm run playtest:bundles` checks the M3b exit test "every hall bundle can be filled" in the real UI

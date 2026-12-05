@@ -56,6 +56,35 @@ interface Dist {
   d: Int32Array;
 }
 
+/** Breadth-first steps from `from` over the open tiles of a solid grid. */
+function floodFrom(
+  width: number,
+  height: number,
+  solid: Uint8Array,
+  from: Spot,
+): Dist {
+  const d = new Int32Array(width * height).fill(-1);
+  const queue = new Int32Array(width * height);
+  let tail = 0;
+  queue[tail++] = from.y * width + from.x;
+  d[queue[0] as number] = 0;
+  for (let i = 0; i < tail; i++) {
+    const at = queue[i] as number;
+    const x = at % width;
+    const y = (at - x) / width;
+    for (const [dx, dy] of STEPS) {
+      const nx = x + dx;
+      const ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+      const next = ny * width + nx;
+      if (d[next] !== -1 || solid[next] === 1) continue;
+      d[next] = (d[at] as number) + 1;
+      queue[tail++] = next;
+    }
+  }
+  return { width, height, d };
+}
+
 /** Steps to a tile, or undefined if it is off the map or unreachable. */
 function steps(dist: Dist, x: number, y: number): number | undefined {
   if (x < 0 || y < 0 || x >= dist.width || y >= dist.height) return undefined;
@@ -144,45 +173,46 @@ export class Walker {
 
   /** Four-way walking distances from `from`, -1 where it cannot be reached. */
   private distances(map: FarmMap, from: Spot): Dist {
-    // A map with no soil has no trees of ours to walk round, so its distances
-    // from a tile never change: keep them (the Forest is 14,400 tiles).
-    const memo = map.hasSoil ? undefined : this.dists.get(map);
-    const key = from.y * map.width + from.x;
-    const hit = memo?.get(key);
-    if (hit) return hit;
-    const d = this.floodFrom(map, from);
-    if (!map.hasSoil) {
-      const into = memo ?? new Map<number, Dist>();
-      into.set(key, d);
-      this.dists.set(map, into);
+    // Distances from a tile change only when the trees that block change (a map
+    // with no soil has none of ours), so keep them per map and tree signature.
+    const sig = map.hasSoil ? this.treeSig() : "";
+    let memo = this.dists.get(map);
+    if (!memo || memo.sig !== sig) {
+      memo = { sig, solid: this.solidGrid(map), byFrom: new Map() };
+      this.dists.set(map, memo);
     }
+    const key = from.y * map.width + from.x;
+    const hit = memo.byFrom.get(key);
+    if (hit) return hit;
+    const d = floodFrom(map.width, map.height, memo.solid, from);
+    memo.byFrom.set(key, d);
     return d;
   }
 
-  private readonly dists = new WeakMap<FarmMap, Map<number, Dist>>();
+  private readonly dists = new WeakMap<
+    FarmMap,
+    { sig: string; solid: Uint8Array; byFrom: Map<number, Dist> }
+  >();
 
-  private floodFrom(map: FarmMap, from: Spot): Dist {
+  /** The trees as far as blocking goes: changes when one is planted, grows, is felled or regrows. */
+  private treeSig(): string {
+    const parts: string[] = [];
+    for (const t of this.g.trees.each())
+      parts.push(
+        `${t.x},${t.y},${t.stage},${t.stump ? 1 : 0},${t.large ? 1 : 0},${t.regrow ?? ""}`,
+      );
+    return parts.join(";");
+  }
+
+  /** 1 on every tile the player cannot walk: the map's own blocks, and trees on a map with soil. */
+  private solidGrid(map: FarmMap): Uint8Array {
     const { width, height } = map;
-    const d = new Int32Array(width * height).fill(-1);
-    const solid = (x: number, y: number) =>
-      map.isBlocked(x, y) || (map.hasSoil && this.g.trees.blocks(x, y));
-    const queue = [from.y * width + from.x];
-    d[queue[0] as number] = 0;
-    for (let i = 0; i < queue.length; i++) {
-      const at = queue[i] as number;
-      const x = at % width;
-      const y = (at - x) / width;
-      for (const [dx, dy] of STEPS) {
-        const nx = x + dx;
-        const ny = y + dy;
-        if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
-        const next = ny * width + nx;
-        if (d[next] !== -1 || solid(nx, ny)) continue;
-        d[next] = (d[at] as number) + 1;
-        queue.push(next);
-      }
-    }
-    return { width, height, d };
+    const solid = new Uint8Array(width * height);
+    for (let y = 0; y < height; y++)
+      for (let x = 0; x < width; x++)
+        if (map.isBlocked(x, y) || (map.hasSoil && this.g.trees.blocks(x, y)))
+          solid[y * width + x] = 1;
+    return solid;
   }
 
   private walkMinutes(tiles: number): number {
