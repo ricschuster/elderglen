@@ -554,7 +554,9 @@ PEOPLE_RAMP = {"body": "skin", "boots": "wool", "trousers": "wool", "shirt": "cl
 # exported as people-<body>-hair-<id>-back|front. The game loads only hair-short at boot
 # (src/scenes/art-sheets.ts leaves the others out of its globs).
 HAIR_STYLES = ["crop", "messy", "side-part", "quiff", "bowl", "curls-short", "curls-mop", "bob",
-               "bob-fringe", "shoulder", "long", "long-wavy", "ponytail", "low-tail"]
+               "bob-fringe", "shoulder", "long", "long-wavy", "ponytail", "low-tail",
+               "pigtails", "bun", "buns", "braid", "braids-two", "crown-braid", "undercut",
+               "mohawk", "shaggy", "wild", "swept", "tufts", "bald", "bald-ring", "hooded"]
 HAIR_LAYERS = [f"hair-{h}-{side}" for h in HAIR_STYLES for side in ("back", "front")]
 PEOPLE_RAMP.update({k: "hair" for k in HAIR_LAYERS})
 PEOPLE_DIRS = ["down", "right", "up"]

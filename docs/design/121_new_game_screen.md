@@ -219,6 +219,27 @@ screen without the farm name, farm type and pet.
   halflings and dwarves, so they end round the shoulder blades. Rerun it after any edit to
   the human male's sheets. `hair-seed.py` is frozen: every style is in `FROZEN`, so it writes
   nothing, not even with `--force`; `--review` still writes the review images.
+- **Hairstyles 16 to 30 (2026-12-05, package H2):** pigtails, bun, buns, braid, braids-two,
+  crown-braid, undercut, mohawk, shaggy, wild, swept, tufts, bald, bald-ring and hooded are
+  seeded by `hair-seed.py` (same method as H1: span-built silhouettes on the human male's head,
+  shaded by rule) into `art-source/people/walk/human-m/hair-<id>-back|front.png` only, then
+  `hair-derive.py` writes the nine other bodies (its `PATCHES` also shorten braid and
+  braids-two by 3 rows from row 19 on halflings and dwarves). Every body's translation is
+  checked, so wild and shaggy stay inside the cell on elves. `HAIR_STYLES` in
+  `scripts/art/export_glimpse.py` has all 29 ids; boot still loads only hair-short. Swing: a
+  tail left on the head mass leaves its own tone underneath, and the seed asserts that no cell
+  has a hole in the head hair (rows to 18, columns 2 to 14) in any frame, so only the hanging
+  part moves (the ponytail and low-tail up rows still have the gap; H2b fixes them). The braid
+  tails use a `braid` texture (checker of dark and light); the crown braid and the braid over
+  the shoulder in the down row use explicit `B`/`D` tones. Bald is empty in both layers.
+  `--review` also writes `hair-16-30-4x.png` and `hair-16-30-walk.gif`.
+  **Hit list for H2b:** pigtails' down tails are thin 1 to 2 pixel strips that read faintly;
+  the braid texture is a plain checker with no tip; bun and buns are small blobs with no
+  outline against the head; the buns' side view bun merges into the head; crown-braid's side
+  band lacks a clear crown; the undercut and mohawk buzz is flat `B` with no outline or
+  highlight and hard edges; wild's curl texture is busy at 1x; the hooded cowl's last row
+  draws a line across the arms; bald-ring's crown edge and the elf ear holes in side views;
+  tufts' tuft shapes; swept's back layer at the ears. Then freeze the 15 in `FROZEN`.
 
 ## Rulings on the open items (owner, 2026-12-04)
 

@@ -54,6 +54,7 @@ VIEWS = {"down": DOWN, "right": RIGHT, "up": UP}
 # the human male's sheets are the source and hair-derive.py writes the other bodies.
 FROZEN = {"short"}
 BOB = [0, 1, 0, 1]
+HEAD_BOT = 18  # last row of the head mass (the up row's hair ends here)
 # A tail's sideways swing per frame, by row (down, right, up).
 SWING = {DOWN: [0, 1, 0, -1], RIGHT: [0, -1, 0, -1], UP: [0, -1, 0, 1]}
 
@@ -739,8 +740,192 @@ STYLES = {
 .......**.......
 """)),
 }
-ORDER = ["short"] + list(STYLES)
-FROZEN |= set(STYLES)  # shape pass done (H1b): the seed no longer writes any style
+OLD = list(STYLES)
+FROZEN |= set(OLD)  # shape pass done (H1b): the seed no longer writes these styles
+
+
+# Styles 16 to 30 (package H2) are built from spans instead of literal grids: the same
+# silhouettes (`#` front, `+` back, `*` swinging tail, `A` to `F` explicit front tones), but a
+# row is written as column spans, so the counting is done by the code.
+def L(*sp):
+    """A 16 wide row from spans (first column, last column[, character])."""
+    r = ["."] * W
+    for s in sp:
+        for x in range(s[0], s[1] + 1):
+            r[x] = s[2] if len(s) > 2 else "#"
+    return "".join(r)
+
+
+def ck(a, b, y):
+    """Spans of a braided band: a checker of dark `B` and light `D`, dark at both ends."""
+    return [(x, x, "B" if x in (a, b) or (x + y) % 2 else "D") for x in range(a, b + 1)]
+
+
+class Grid:
+    """Rows by line number; later rows overlay earlier ones."""
+
+    def __init__(self):
+        self.rows = {}
+
+    def put(self, y, line):
+        old = self.rows.get(y, "." * W)
+        self.rows[y] = "".join(n if n != "." else o for o, n in zip(old, line))
+        return self
+
+    def add(self, y0, lines):
+        for i, line in enumerate(lines):
+            self.put(y0 + i, line)
+        return self
+
+    def view(self):
+        top, bot = min(self.rows), max(self.rows)
+        return (top, "\n".join(self.rows.get(y, "." * W) for y in range(top, bot + 1)))
+
+
+D5, D6, D7 = L((4, 11)), L((3, 12)), L((2, 13))
+FR = [L((2, 5), (7, 8), (10, 13)), L((2, 3), (12, 13)), L((2, 2), (13, 13))]  # fringe, rows 11 to 13
+UPCAP = [D5, D6] + [D7] * 9 + [L((3, 12)), L((3, 12)), L((4, 11))]  # rows 5 to 18
+SIDE = [L((5, 10)), L((4, 11)), L((3, 12)), L((2, 13)), L((2, 14)), L((2, 14)), L((2, 13)),
+        L((2, 12)), L((2, 10)), L((2, 5)), L((2, 5)), L((3, 5)), L((4, 5))]  # rows 5 to 17
+
+
+def v(*parts):
+    """A view from (first row, lines) parts, overlaid in order."""
+    g = Grid()
+    for y0, lines in parts:
+        g.add(y0, lines)
+    return g.view()
+
+
+def rp(line, n):
+    return [line] * n
+
+
+NEW = {
+    "pigtails": dict(texture="plain", down=v(
+        (5, [D5, D6] + rp(D7, 4)),
+        (11, [L((1, 1, "*"), (14, 14, "*")), L((1, 1, "*"), (14, 14, "*"))]),
+        (12, [L((2, 5), (7, 8), (10, 13)), L((2, 4), (11, 13))]),
+        (14, rp(L((1, 2, "*"), (13, 14, "*")), 6) + [L((1, 1, "*"), (14, 14, "*"))])),
+        right=v((5, SIDE), (12, rp(L((3, 5, "*")), 8) + rp(L((3, 4, "*")), 2))),
+        up=v((5, UPCAP), (11, rp(L((1, 1, "*"), (14, 14, "*")), 3)),
+             (14, rp(L((1, 2, "*"), (13, 14, "*")), 6) + [L((1, 1, "*"), (14, 14, "*"))]))),
+    "bun": dict(texture="plain", down=v(
+        (3, [L((6, 9)), L((5, 10)), D5, D6, D7, D7, L((2, 6), (9, 13)), L((2, 5), (10, 13)),
+             L((2, 4), (11, 13)), L((2, 4), (11, 13)), L((2, 3), (12, 13))])),
+        right=v((3, [L((4, 8)), L((3, 9)), L((3, 10)), L((4, 11)), L((3, 12)), L((2, 13)),
+                     L((2, 12)), L((2, 11)), L((2, 10)), L((2, 8)), L((2, 6)), L((2, 5)),
+                     L((2, 5)), L((3, 5)), L((4, 5))])),
+        up=v((3, [L((6, 9)), L((5, 10))] + UPCAP))),
+    "buns": dict(texture="plain", down=v(
+        (5, [D5, D6] + rp(D7, 3)),
+        (6, [L((1, 3), (12, 14))]), (7, rp(L((0, 3), (12, 15)), 3)), (10, [L((1, 3), (12, 14))]),
+        (9, [L((2, 6), (9, 13)), L((2, 4), (11, 13)), L((2, 3), (12, 13)), L((2, 3), (12, 13)),
+             L((2, 2), (13, 13))])),
+        right=v((5, SIDE[:3] + [L((1, 13)), L((0, 12)), L((0, 11)), L((0, 10)), L((0, 8)),
+                                L((1, 6)), L((2, 4)), L((3, 4))])),
+        up=v((5, [D5, L((1, 14))] + [L((0, 15))] * 3 + [L((1, 14))] + [D7] * 5
+             + [L((3, 12)), L((3, 12)), L((4, 11))]))),
+    "braid": dict(texture="braid", down=v(
+        (5, [D5, D6] + rp(D7, 4) + FR),
+        *[(y, [L(*ck(13, 15, y))]) for y in range(14, 27)]),
+        right=v((5, SIDE), (13, rp(L((2, 4, "*")), 13) + rp(L((3, 3, "*")), 2))),
+        up=v((5, UPCAP), (12, rp(L((7, 9, "*")), 14) + rp(L((8, 8, "*")), 2)))),
+    "braids-two": dict(texture="braid", down=v(
+        (5, [D5, D6] + rp(D7, 4) + FR),
+        (12, rp(L((1, 3, "*"), (12, 14, "*")), 14) + [L((2, 2, "*"), (13, 13, "*"))])),
+        right=v((5, SIDE), (12, rp(L((3, 5, "*")), 14) + [L((4, 4, "*"))])),
+        up=v((5, UPCAP), (12, rp(L((2, 4, "*"), (11, 13, "*")), 14) + [L((3, 3, "*"), (12, 12, "*"))]))),
+    "crown-braid": dict(texture="plain", down=v(
+        (4, [L((5, 10)), L((4, 11)), L((3, 12))]),
+        *[(y, [L(*ck(2, 13, y))]) for y in (7, 8, 9)],
+        (10, rp(L((2, 3), (12, 13)), 3) + [L((2, 2), (13, 13))])),
+        right=v((4, [L((6, 9)), L((5, 10)), L((4, 11))]),
+                *[(y, [L(*ck(2, 14, y))]) for y in (7, 8, 9)],
+                (10, [L((2, 4)), L((2, 5)), L((2, 5)), L((2, 4))])),
+        up=v((4, [L((5, 10)), L((4, 11)), L((3, 12))]),
+             *[(y, [L(*ck(2, 13, y))]) for y in (7, 8, 9)],
+             (10, rp(D7, 6) + rp(L((3, 12)), 2) + [L((4, 11))]))),
+    "undercut": dict(texture="plain", down=v(
+        (4, [L((4, 10)), L((3, 12)), D7, D7]),
+        (8, [L((2, 3, "B"), (4, 11), (12, 13, "B")), L((2, 3, "B"), (4, 11), (12, 13, "B")),
+             L((2, 3, "B"), (4, 9), (12, 13, "B")), L((2, 3, "B"), (4, 5), (12, 13, "B")),
+             L((2, 2, "B"), (13, 13, "B"))])),
+        right=v((4, [L((5, 11)), L((3, 13)), L((3, 14)), L((3, 14)), L((3, 13)),
+                     L((2, 6, "B"), (7, 14)), L((2, 6, "B"), (7, 12)), L((2, 6, "B")),
+                     L((2, 5, "B")), L((2, 4, "B"))])),
+        up=v((4, [L((5, 10)), L((4, 11)), L((3, 12)), L((3, 12)), D7,
+                  L((2, 3, "B"), (4, 11), (12, 13, "B")), L((2, 3, "B"), (4, 11), (12, 13, "B")),
+                  L((2, 3, "B"), (4, 11), (12, 13, "B")), L((2, 3, "B"), (4, 11), (12, 13, "B")),
+                  L((2, 13, "B")), L((2, 13, "B")), L((2, 13, "B")), L((3, 12, "B")),
+                  L((3, 12, "B")), L((4, 11, "B"))]))),
+    "mohawk": dict(texture="plain", down=v(
+        (5, [L((4, 11, "B")), L((3, 12, "B"))] + rp(L((2, 13, "B")), 5)
+         + [L((2, 4, "B"), (11, 13, "B")), L((2, 3, "B"), (12, 13, "B")), L((2, 2, "B"), (13, 13, "B"))]),
+        (3, [L((7, 8)), L((6, 9))] + rp(L((6, 9)), 7) + [L((7, 8))])),
+        right=v((7, [L((3, 12, "B")), L((2, 13, "B")), L((2, 14, "B")), L((2, 14, "B")),
+                     L((2, 13, "B")), L((2, 11, "B")), L((2, 8, "B")), L((2, 4, "B")),
+                     L((2, 4, "B")), L((3, 4, "B"))]),
+                (3, [L((5, 11)), L((4, 12)), L((3, 13)), L((3, 13))])),
+        up=v((5, [L((4, 11, "B")), L((3, 12, "B"))] + rp(L((2, 13, "B")), 9)
+             + [L((3, 12, "B")), L((3, 12, "B")), L((4, 11, "B"))]),
+             (3, [L((7, 8)), L((6, 9))] + rp(L((6, 9)), 11) + [L((7, 8))]))),
+    "shaggy": dict(texture="strands", down=v(
+        (4, [L((5, 7), (9, 11)), L((3, 12)), L((2, 13)), L((1, 14)), L((1, 14)), L((1, 14)),
+             L((1, 14)), L((1, 6), (8, 9), (11, 14)), L((1, 4), (11, 14)), L((1, 3), (12, 14)),
+             L((1, 3), (12, 14)), L((1, 3), (12, 14)), L((1, 3), (12, 14)), L((1, 3), (13, 14)),
+             L((1, 2), (13, 13)), L((1, 2))])),
+        right=v((4, [L((5, 6), (8, 10)), L((4, 11)), L((3, 12)), L((2, 13)), L((1, 13)),
+                     L((1, 14)), L((1, 14)), L((1, 13)), L((1, 12)), L((1, 10)), L((1, 6)),
+                     L((1, 6)), L((1, 6)), L((1, 5)), L((2, 5)), L((2, 4))])),
+        up=v((4, [L((5, 6), (8, 10)), L((4, 11)), L((3, 12)), L((2, 13))] + rp(L((1, 14)), 9)
+             + [L((1, 13)), L((2, 13)), L((2, 6), (8, 12))]))),
+    "wild": dict(texture="curls", down=v(
+        (3, [L((2, 3), (6, 9), (12, 13)), L((1, 14))] + rp(L((0, 15)), 6)
+         + [L((0, 6), (8, 9), (11, 15)), L((0, 4), (11, 15)), L((0, 3), (12, 15)),
+            L((0, 2), (13, 15)), L((0, 1), (14, 15)), L((0, 1), (15, 15)), L((0, 0), (15, 15))])),
+        right=v((3, [L((3, 5), (8, 10), (12, 13)), L((2, 13)), L((1, 14))] + rp(L((0, 15)), 5)
+                 + [L((0, 14)), L((0, 12)), L((0, 10)), L((0, 5), (7, 7)), L((0, 4)),
+                    L((1, 5)), L((0, 3), (5, 5)), L((1, 3))])),
+        up=v((3, [L((2, 3), (6, 9), (12, 13)), L((1, 14))] + rp(L((0, 15)), 13)
+             + [L((1, 14)), L((0, 3), (5, 10), (12, 15)), L((1, 2), (7, 8), (13, 14))]))),
+    "swept": dict(texture="strands", down=v(
+        (5, [D5, D6, D7, D7, D7, L((2, 6), (9, 13)), L((2, 4), (11, 13)), L((2, 3), (12, 13)),
+             L((2, 3), (12, 13)), L((2, 2), (13, 13))]),
+        (14, rp(L((1, 2, "+"), (13, 14, "+")), 6))),
+        right=v((5, SIDE[:4] + [L((2, 13)), L((2, 12)), L((2, 11)), L((2, 10)), L((2, 8)),
+                                L((2, 6)), L((1, 5)), L((0, 5)), L((0, 4)), L((1, 3))])),
+        up=v((5, UPCAP[:11] + [L((2, 13)), L((2, 13)), L((3, 12)), L((3, 12)), L((4, 11)),
+                               L((5, 10)), L((6, 9))]))),
+    "tufts": dict(texture="plain", down=v(
+        (5, [D6 if False else L((5, 10)), L((4, 11)), L((3, 12)), L((3, 12)),
+             L((3, 5), (7, 8), (10, 12)), L((1, 3), (12, 14)), L((0, 3), (12, 15)),
+             L((0, 2), (13, 15)), L((0, 3), (12, 15)), L((1, 3), (12, 14)),
+             L((1, 2), (13, 14))])),
+        right=v((5, [L((5, 10)), L((4, 11)), L((3, 12)), L((3, 13)), L((3, 12)), L((3, 6)),
+                     L((2, 6)), L((2, 6)), L((2, 6)), L((3, 5)), L((3, 4))])),
+        up=v((5, [D5, D6, D7, D7, D7, L((1, 14)), L((0, 15)), L((0, 15)),
+                  L((0, 3), (5, 10), (12, 15)), L((1, 2), (13, 14)), L((1, 2), (13, 14))]))),
+    "bald": dict(texture="plain", down=(5, "." * W), right=(5, "." * W), up=(5, "." * W)),
+    "bald-ring": dict(texture="plain", down=v(
+        (9, [L((2, 3), (12, 13)), L((1, 3), (12, 14)), L((1, 3), (12, 14)), L((1, 3), (12, 14)),
+             L((1, 2), (13, 14)), L((1, 2), (13, 14)), L((1, 1), (14, 14))])),
+        right=v((9, [L((2, 4)), L((1, 5)), L((1, 5)), L((1, 5)), L((1, 5)), L((1, 5)), L((2, 5)),
+                     L((3, 5)), L((4, 5))])),
+        up=v((8, [L((3, 12)), L((2, 13)), L((2, 13))] + rp(L((1, 14)), 5)
+             + [L((2, 13)), L((3, 12)), L((4, 11))]))),
+    "hooded": dict(texture="plain", down=v(
+        (4, [L((5, 10)), L((3, 12)), L((2, 13)), L((1, 14)), L((1, 14)), L((1, 14)),
+             L((1, 3), (5, 6, "D"), (9, 10, "D"), (12, 14))] + rp(L((1, 3), (12, 14)), 9)
+        + [L((0, 4), (11, 15)), L((0, 15))])),
+        right=v((4, [L((4, 10)), L((3, 12)), L((2, 13)), L((1, 13)), L((1, 13)), L((1, 14)),
+                     L((1, 6), (8, 9, "D"))] + rp(L((1, 6)), 9) + [L((1, 8)), L((1, 9))])),
+        up=v((4, [L((5, 10)), L((3, 12)), L((2, 13))] + rp(L((1, 14)), 13)
+             + [L((1, 14)), L((0, 15))]))),
+}
+STYLES.update(NEW)  # H2: seeded, not frozen until its shape pass (H2b)
+ORDER = ["short"] + OLD
+ORDER2 = list(NEW)
 
 
 def cells(a):
@@ -806,6 +991,9 @@ def shade(g, kind, texture, ref_body):
         if ch in "ABCDEFabcdef":
             out[y, x] = "abcdef".index(ch.lower())
             continue
+        if texture == "braid" and kind in ("tail", "btail"):
+            out[y, x] = max(1, (1 if (x + y) % 2 == 0 else 3) - (kind == "btail"))
+            continue
         nbrs = [(y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)]
         outside = [(ny, nx) for ny, nx in nbrs
                    if not (0 <= ny < H and 0 <= nx < W) or not allm[ny, nx]]
@@ -852,9 +1040,24 @@ def draw(style, ref_body):
                 t = np.zeros((H, W), np.uint8)
                 mt = parts[tail] >= 0
                 t[mt] = np.array(HAIR)[parts[tail][mt]]
+                # Where the tail lies on the head mass it leaves its own tone underneath, so
+                # the head hair stays solid when the tail swings off it (only the hanging
+                # part moves).
+                under = np.zeros((H, W), bool)
+                under[:HEAD_BOT + 1, 2:15] = True
+                c = np.where((c == 0) & (t != 0) & under, t, c)
                 t = shift(t, 0, SWING[r][f], f"{style} {vname} tail frame {f}")
                 c = np.where(t != 0, t, c)
                 res[lay][(r, f)] = shift(c, BOB[f], 0, f"{style} {vname} frame {f}")
+    for lay in res:
+        for r in VIEWS.values():
+            idle = (res[lay][(r, 0)] != 0)
+            for f in range(1, 4):
+                a = idle[:HEAD_BOT + 1, 2:15]
+                b = np.roll(res[lay][(r, f)] != 0, -BOB[f], 0)[:HEAD_BOT + 1, 2:15]
+                if (a & ~b).any():
+                    raise SystemExit(f"{style} {lay} row {r} frame {f}: a hole in the head hair "
+                                     f"when the tail swings")
     return res
 
 
@@ -897,21 +1100,22 @@ def measure():
 
 
 def build():
+    """The sheets of the styles not yet frozen, on the human male only (hair-derive.py writes
+    the other nine bodies). Every body's translation is still checked, so a style that would
+    leave the cell on an elf, a halfling or a dwarf is an error."""
     ref_body = cells(layer("body", REF))
-    moves, ears = measure()
+    moves, _ = measure()
     out = {}
     for style in STYLES:
+        if style in FROZEN:
+            continue
         drawn = draw(style, ref_body)
         for body in BODIES:
             for lay in ("back", "front"):
-                cs = {}
                 for k, c in drawn[lay].items():
-                    dy, dx = moves[body][k]
-                    c = shift(c, dy, dx, f"{style} on {body} {k}")
-                    if lay == "front":
-                        c = np.where(ears[body][k], 0, c)
-                    cs[k] = c
-                out[(body, style, lay)] = sheet(cs)
+                    shift(c, *moves[body][k], f"{style} on {body} {k}")
+        for lay in ("back", "front"):
+            out[(REF, style, lay)] = sheet(drawn[lay])
     return out
 
 
@@ -956,22 +1160,27 @@ def figure(body, style, row, frame, root):
 
 
 def review(root):
+    review_set(root, ORDER, "hair-1-15", ["short", "messy", "bob-fringe", "long", "long-wavy",
+                                          "ponytail", "low-tail", "curls-mop"])
+    review_set(root, ORDER2, "hair-16-30", ["pigtails", "braids-two", "braid", "crown-braid",
+                                            "mohawk", "shaggy", "hooded", "wild"])
+
+
+def review_set(root, order, name, styles):
     os.makedirs(REVIEW, exist_ok=True)
     z, gap = 4, 2
     bg = np.array([214, 206, 184, 255], np.float32)
     cw = (3 * W + 2 * gap)  # down, right, up of one body
     cols = len(REVIEW_BODIES)
-    img = np.zeros((len(ORDER) * (H + gap), cols * (cw + 4 * gap), 4), np.float32) + bg
-    for i, style in enumerate(ORDER):
+    img = np.zeros((len(order) * (H + gap), cols * (cw + 4 * gap), 4), np.float32) + bg
+    for i, style in enumerate(order):
         for j, body in enumerate(REVIEW_BODIES):
             for v, row in enumerate((DOWN, RIGHT, UP)):
                 y, x = i * (H + gap), j * (cw + 4 * gap) + v * (W + gap)
                 c = figure(body, style, row, 0, root)
                 img[y:y + H, x:x + W] = over(img[y:y + H, x:x + W], c)
     big = np.kron(img, np.ones((z, z, 1))).astype(np.uint8)
-    Image.fromarray(big, "RGBA").save(os.path.join(REVIEW, "hair-1-15-4x.png"))
-    styles = ["short", "messy", "bob-fringe", "long", "long-wavy", "ponytail", "low-tail",
-              "curls-mop"]
+    Image.fromarray(big, "RGBA").save(os.path.join(REVIEW, f"{name}-4x.png"))
     frames = []
     for f in range(4):
         fr = np.zeros((2 * (H + gap), len(styles) * 2 * (W + gap), 4), np.float32) + bg
@@ -982,10 +1191,10 @@ def review(root):
                 fr[y:y + H, x:x + W] = over(fr[y:y + H, x:x + W], figure(body, style, row, f, root))
         frames.append(Image.fromarray(np.kron(fr, np.ones((z, z, 1))).astype(np.uint8), "RGBA")
                       .convert("RGB"))
-    frames[0].save(os.path.join(REVIEW, "hair-1-15-walk.gif"), save_all=True,
+    frames[0].save(os.path.join(REVIEW, f"{name}-walk.gif"), save_all=True,
                    append_images=frames[1:], duration=160, loop=0)
-    print(f"review: {REVIEW}/hair-1-15-4x.png ({big.shape[1]} by {big.shape[0]}), "
-          f"hair-1-15-walk.gif ({len(frames)} frames)")
+    print(f"review: {REVIEW}/{name}-4x.png ({big.shape[1]} by {big.shape[0]}), "
+          f"{name}-walk.gif ({len(frames)} frames)")
 
 
 def main():

@@ -38,6 +38,8 @@ SHORT_BODIES = ("halfling-m", "halfling-f", "dwarf-m", "dwarf-f")
 PATCHES = {
     "long": (19, 3),
     "long-wavy": (19, 3),
+    "braid": (19, 3),
+    "braids-two": (19, 3),
 }
 
 
