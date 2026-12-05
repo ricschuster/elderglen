@@ -18,9 +18,12 @@ box. The Social page and the witch test draw a crude portrait (the sprite's head
 
 ## Rulings (owner, 2026-12-05)
 
-1. **Oak and linen.** Panels are a weathered oak frame with bronze corner studs and small
-   interlace or leaf scroll corners (note 117, P8), around a warm undyed linen panel with
-   dark text. Light and easy to read. Stardew, from memory, uses a wooden frame around a
+1. **Oak, vellum and knotwork** (changed 2026-12-05 from oak and linen; the owner asked for a
+   Lord of the Rings leaning look). Panels are an old book bound in wood: an oak frame with a
+   thin knotwork band round every edge, gold leaf corner bosses, an aged vellum fill that
+   darkens towards the edges, dark ink text; the dialogue box has an illuminated initial. We
+   draw on Tolkien's own sources (insular manuscripts, knotwork, runes), never the films' or
+   books' lettering, fan fonts or art. Stardew, from memory, uses a wooden frame around a
    parchment panel (SC-236); ours is our own materials and ornament.
 2. **An open licence pixel font** (OFL, CC0 or CC BY), wide Latin coverage, crisp at whole
    number scales. Every screen switches at once. Our own font can come later for signs and
@@ -38,8 +41,8 @@ box. The Social page and the witch test draw a crude portrait (the sprite's head
 
   | Piece | States |
   | --- | --- |
-  | Panel (nine slice: oak frame, linen fill) | one |
-  | Inset (nine slice: a sunken linen well for lists and text) | one |
+  | Panel (nine slice: oak frame, vellum fill) | one |
+  | Inset (nine slice: a sunken vellum well for lists and text) | one |
   | Slot | empty, selected, hover |
   | Button (nine slice) | normal, pressed, disabled; a rust "danger" tint for Trash and Exit |
   | Tab | on, off |
@@ -57,7 +60,7 @@ box. The Social page and the witch test draw a crude portrait (the sprite's head
   does not divide, it moves to 48 (note 27's touch target still holds). The UI size setting
   (note 64) scales the lot; between whole steps the canvas filters nearest.
 - **7. Colours.** All UI colours come from the shared palette's core ramps (note 117):
-  oak from the wood ramp, linen from the cloth ramp, bronze studs, ink text near the
+  oak from the wood ramp, vellum from cream and wool, gold leaf bosses, ink text near the
   darkest step, a muted rust for danger, a sage for "on" states. The kit exports named
   colours (`ink`, `inkSoft`, `gold`, `danger`, `good`), and scenes stop writing hex.
 - **8. Text styles.** The kit has four styles on the one font: `title`, `body`, `small` and
@@ -101,7 +104,8 @@ Then the full checks and a playtest once for the pull request.
 ## Later
 
 Real portraits (note 15, SC-228) are their own art item; the box takes them when they come.
-Our own pixel font for signs and titles (P8). Screen layouts (note 49) are not redrawn here.
+A lettering revisit (owner, 2026-12-05: keep Jersey 10 for now): an uncial or insular
+manuscript lettering for titles, name plates and signs, open licence first, our own later (P8). Screen layouts (note 49) are not redrawn here.
 
 ## Built
 
