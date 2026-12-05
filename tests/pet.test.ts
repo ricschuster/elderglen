@@ -9,6 +9,7 @@ import {
   PET_MAX_FRIENDSHIP,
 } from "../src/core/pet";
 import { newGame } from "../src/core/save";
+import { FORAGE } from "../src/core/forage";
 
 function game(day = 3) {
   const g = newGame();
@@ -70,14 +71,11 @@ describe("petting", () => {
     expect(["clay", "wood", "hardwood"]).toContain(
       pickGift("beaver", "spring", Math.random),
     );
-    expect([
-      "leek",
-      "daffodil",
-      "dandelion",
-      "horseradish",
-      "spring-onion",
-      "salmonberry",
-    ]).toContain(pickGift("fox", "spring", Math.random));
+    const spring = FORAGE.filter((f) =>
+      f.seasons.includes("spring" as never),
+    ).map((f) => f.id);
+    for (let i = 0; i < 40; i++)
+      expect(spring).toContain(pickGift("fox", "spring", Math.random));
   });
 });
 

@@ -1,3 +1,4 @@
+import { adoptPet } from "./pet";
 import stageData from "../content/stages.json";
 import { dateOf } from "./calendar";
 import { farmMapOf } from "./farmtypes";
@@ -78,5 +79,7 @@ export function buildStage(
   respawnAreaForage(state, random);
   // The Orders Board intro would open over the first screen and swallow keys.
   state.orders.opened = true;
+  // Dilly's pet arrival (note 122) would stop a staged game the same way: the pet is home.
+  if (!state.pet.arrived) adoptPet(state, "");
   return { state, map, entry, problems };
 }
