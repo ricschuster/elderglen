@@ -418,6 +418,27 @@ const report = await p.evaluate(
       // Stones that land get the small shadow too (K4).
       if (/rock-stone-spring-[a-d]$/.test(key(o))) shadow(small, o.x, o.y - 1);
     });
+    // K6: a few of the spare items gather at the east wood edge (tufts, weeds, twigs).
+    const spare = move.filter((o) => !o.__v && !/rock-stone/.test(key(o)));
+    const woodEdge = [
+      [1238, 128],
+      [1240, 300],
+      [1236, 346],
+    ];
+    let edgeN = 0;
+    woodEdge.forEach(([ax, ay], a) => {
+      for (let j = 0; j < 3; j++) {
+        const o = spare[a * 3 + j];
+        if (!o) return;
+        const x = Math.round(ax + (rnd() - 0.5) * 16);
+        const y = Math.round(ay + (rnd() - 0.5) * 12);
+        if (hud(x, y)) continue;
+        o.x = x;
+        o.y = y;
+        o.__v = true;
+        edgeN++;
+      }
+    });
     // Kept stones get their shadow as well.
     let stoneShadows = 0;
     for (const o of keep)
@@ -436,6 +457,11 @@ const report = await p.evaluate(
       moved: movedN,
       hiddenDecor: move.length - movedN,
       anchors: anchors.length,
+      woodEdge: edgeN,
+      // tree feet in view, for the woods floor shade pools in keyframe_ground.py
+      trees: list
+        .filter((o) => o.__v && /^tree-/.test(key(o)) && inView(o, 40))
+        .map((o) => [Math.round(o.x), Math.round(o.y), key(o)]),
     };
   },
   { png: groundToday.toString("base64") },

@@ -190,7 +190,8 @@ def main():
     today = load(f"{d}/today.png")
     full3 = load(f"{d}/full.png")
     ground3 = load(f"{d}/ground.png")
-    view = json.load(open(f"{d}/compose.json"))["view"]
+    compose = json.load(open(f"{d}/compose.json"))
+    view = compose["view"]
     ox, oy = grid_offset(ground3)
     g = down(ground3, ox, oy)
     f = down(full3, ox, oy)
@@ -313,6 +314,34 @@ def main():
     # the patch settles a step darker than the path
     out[new & box & ~on_path] *= 0.9
 
+    # K6, the woods floor: the flat dark slab under the edge woods becomes our own grass,
+    # shaded into woodland with a dappled fringe 1 to 3 tiles wide, pools of shade under
+    # each tree and lighter patches between them.
+    slab = (hue >= 55) & (hue < 170) & (val < 0.32)
+    slab = blur(slab.astype(float), 3) > 0.5
+    lab, sizes = components(slab)
+    woods = slab & (sizes[lab] > 2000)
+    floor = woods & ~new & ~built & ~water
+    src = deep_grass & ~dilate(woods, 4) & ~speck
+    refill(out, floor, src, max_tiles=9)
+    sdw = dist(woods, 48) - dist(~woods, 48)  # > 0 outside the woods
+    e = sdw + 14 * noise(h, w, 30, 11) + 5 * noise(h, w, 9, 12)
+    shade = np.clip((8 - e) / 40, 0, 1)
+    shade *= 0.72 + 0.4 * noise(h, w, 6, 13)  # dapple
+    yy, xx = np.mgrid[0:h, 0:w]
+    pools = np.zeros((h, w))
+    for tx, ty, _ in compose.get("trees", []):
+        px_, py_ = tx - wx0, ty + 2 - wy0
+        pools = np.maximum(pools, 1 - ((xx - px_) / 20) ** 2 - ((yy - py_) / 9) ** 2)
+    pools = np.clip(pools, 0, 1) * (shade > 0.15)
+    light = np.clip(noise(h, w, 14, 14) - 0.35, 0, 1) * 1.5 * (1 - pools)
+    dark = np.clip(0.62 * shade + 0.3 * pools - 0.3 * light * shade, 0, 0.8)
+    dark = np.round(dark * 6) / 6  # a few steps, like a hand ramp
+    zone = (grass | woods) & ~new & ~built & ~water
+    dark *= zone
+    out *= 1 - dark[..., None] * np.array([1.1, 0.95, 0.75])
+    woods_zone = dilate(woods, 40)
+
     # The new ground into the full frame wherever the pixel is ground.
     same = (np.abs(full3 - ground3).sum(2) <= 0.02)
     same1 = same[oy : oy + 3 * h, ox : ox + 3 * w].reshape(h, 3, w, 3).all((1, 3))
@@ -337,6 +366,17 @@ def main():
     graded = mock_grade.grade(full_new, split)
     # ...then their own tone: a little darker with more contrast than today, hue kept.
     graded[built3] = np.clip((full_new[built3] - 0.5) * 1.25 + 0.46, 0, 1)
+    # K6: the woods floor is never darker than the deepest tree shade elsewhere (the west
+    # stand's standing pixels, 25th percentile of value: under the outlines, in the shade).
+    gv = mock_grade.rgb2hsv(graded)[..., 2]
+    stand = np.zeros(same.shape, bool)
+    stand[(140 - int(view[1])) * 3 : (300 - int(view[1])) * 3, (660 - int(view[0])) * 3 : (870 - int(view[0])) * 3] = True
+    ref = np.percentile(gv[stand & ~same], 25)
+    wz3 = np.zeros(same.shape, bool)
+    wz3[oy : oy + 3 * h, ox : ox + 3 * w] = woods_zone.repeat(3, 0).repeat(3, 1)
+    low = wz3 & same & ~built3 & (gv < ref)
+    graded[low] *= (ref / np.maximum(gv[low], 1e-3))[:, None]
+    print(f"woods floor: {int(woods.sum())} px, shade floor value {ref:.2f}, lifted {int(low.sum())} px")
     Image.fromarray((built * 255).astype(np.uint8)).save(f"{d}/built-1x.png")
 
     os.makedirs(REVIEW, exist_ok=True)
@@ -349,6 +389,10 @@ def main():
     ba.paste(t.resize(hw, Image.LANCZOS), (0, 0))
     ba.paste(img.resize(hw, Image.LANCZOS), (0, hw[1]))
     ba.save(f"{REVIEW}/keyframe-farm-yard-before-after.png")
+    east = Image.new("RGB", (450, 2 * t.height))
+    east.paste(t.crop((1600, 0, 2050, t.height)), (0, 0))
+    east.paste(img.crop((1600, 0, 2050, t.height)), (0, t.height))
+    east.save(f"{REVIEW}/keyframe-farm-yard-east.png")
     Image.fromarray((out * 255).astype(np.uint8)).save(f"{d}/ground-1x-new.png")
     print(f"grid offset {ox},{oy}; unfilled {int(left1.sum())}+{int(left2.sum())} px; "
           f"longest straight edge {longest_straight(dirt, grass)} px before, "
