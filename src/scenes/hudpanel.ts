@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import type { GameState } from "../core/save";
+import { DAY_START } from "../core/clock";
 import {
   barFraction,
   barLabel,
@@ -12,7 +13,16 @@ import {
   type EventIcon,
   type WeatherIcon,
 } from "../core/hudpanel";
-import { clockBox, INK, inset, resizeBox, TEXT, tipBox, UNIT } from "./ui-kit";
+import {
+  clockBox,
+  COLOR,
+  INK,
+  inset,
+  resizeBox,
+  TEXT,
+  tipBox,
+  UNIT,
+} from "./ui-kit";
 
 /** The clock panel (top right) and the energy and health bars (bottom right), note 102 and 124. */
 export const PANEL_W = 240;
@@ -30,6 +40,21 @@ const WELL_Y = 4;
 export const PANEL_BOTTOM = PANEL_TOP + CLOCK_H + 4 + GOLD_H;
 /** The panel's left edge in the base 960 wide layout, for buttons placed beside it. */
 export const PANEL_LEFT_BASE = 960 - MARGIN - PANEL_W;
+
+/**
+ * The weather and event icons' colours, from the palette ramps: gold 3 (sun, bolt), glass 3
+ * (cloud), azure 3 (rain), cream 4 (snow, poles, ribbons), cloth 3 (flag) and cloth 5 (gift).
+ */
+const ICON = {
+  sun: 0xe8cc5d,
+  cloud: 0xc5d5db,
+  rain: 0x6f9cd6,
+  white: COLOR.light,
+  flag: 0xbd2d32,
+  gift: 0xf7a17c,
+} as const;
+/** The dial's hand turns one step an hour, 6:00 to 2:00, from the left of the dome to the right. */
+const DIAL_STEPS = 20;
 
 interface Bar {
   frame: Phaser.GameObjects.NineSlice;
@@ -193,6 +218,7 @@ export class HudPanel {
     const x0 = this.panelX();
     const gx = this.gfx;
     gx.clear();
+    this.drawHand(gx, clock.minutes, x0 + 20, PANEL_TOP + (CLOCK_H - 48) / 2);
     // The weather and event icons sit right of the date and time, inside the clock box.
     const cy = PANEL_TOP + CLOCK_H / 2;
     drawWeather(gx, weatherIcon(g.weather), x0 + PANEL_W - 62, cy);
@@ -222,6 +248,40 @@ export class HudPanel {
     }
   }
 
+  /** An ink hand from the dial's base centre, one art pixel wide, moved a whole step an hour. */
+  private drawHand(
+    g: Phaser.GameObjects.Graphics,
+    minutes: number,
+    dx: number,
+    dy: number,
+  ): void {
+    const step = Math.min(
+      DIAL_STEPS,
+      Math.max(0, Math.floor((minutes - DAY_START) / 60)),
+    );
+    const a = Math.PI * (1 - step / DIAL_STEPS);
+    const cells: [number, number][] = [];
+    for (let r = 1; r <= 6; r++)
+      cells.push([
+        Math.round(8 + r * Math.cos(a) - 0.5),
+        Math.round(10 - r * Math.sin(a) - 0.5),
+      ]);
+    // A cream hand with an ink edge reads on both the day and the night half.
+    const draw = (colour: number, near: [number, number][]): void => {
+      g.fillStyle(colour, 1);
+      for (const [px, py] of cells)
+        for (const [ox, oy] of near)
+          g.fillRect(dx + (px + ox) * UNIT, dy + (py + oy) * UNIT, UNIT, UNIT);
+    };
+    draw(COLOR.ink, [
+      [-1, 0],
+      [1, 0],
+      [0, -1],
+      [0, 1],
+    ]);
+    draw(COLOR.light, [[0, 0]]);
+  }
+
   /** The fill is whole art pixels tall, from the well's floor up; low energy swaps the fill. */
   private bar(
     b: Bar,
@@ -245,7 +305,7 @@ export class HudPanel {
 }
 
 function cloud(g: Phaser.GameObjects.Graphics, x: number, y: number): void {
-  g.fillStyle(0xcfd6e0, 1);
+  g.fillStyle(ICON.cloud, 1);
   g.fillCircle(x - 6, y, 6);
   g.fillCircle(x + 2, y - 3, 7);
   g.fillCircle(x + 8, y, 5);
@@ -259,21 +319,21 @@ function drawWeather(
   y: number,
 ): void {
   if (w === "sun") {
-    g.fillStyle(0xffd860, 1).fillCircle(x, y, 8);
+    g.fillStyle(ICON.sun, 1).fillCircle(x, y, 8);
     return;
   }
   cloud(g, x, y - 4);
   if (w === "rain") {
-    g.lineStyle(2, 0x6aa8ff, 1);
+    g.lineStyle(2, ICON.rain, 1);
     for (const dx of [-6, 0, 6])
       g.lineBetween(x + dx, y + 5, x + dx - 2, y + 11);
   } else if (w === "storm") {
-    g.lineStyle(2, 0xffd860, 1);
+    g.lineStyle(2, ICON.sun, 1);
     g.lineBetween(x + 2, y + 3, x - 2, y + 8);
     g.lineBetween(x - 2, y + 8, x + 3, y + 8);
     g.lineBetween(x + 3, y + 8, x - 1, y + 13);
   } else {
-    g.fillStyle(0xffffff, 1);
+    g.fillStyle(ICON.white, 1);
     for (const dx of [-6, 0, 6]) g.fillCircle(x + dx, y + 8, 2);
   }
 }
@@ -285,8 +345,8 @@ function drawEvent(
   y: number,
 ): void {
   if (e === "festival") {
-    g.lineStyle(2, 0xffffff, 1).lineBetween(x - 6, y - 9, x - 6, y + 9);
-    g.fillStyle(0xe06060, 1).fillTriangle(
+    g.lineStyle(2, ICON.white, 1).lineBetween(x - 6, y - 9, x - 6, y + 9);
+    g.fillStyle(ICON.flag, 1).fillTriangle(
       x - 6,
       y - 9,
       x + 8,
@@ -295,8 +355,8 @@ function drawEvent(
       y + 1,
     );
   } else {
-    g.fillStyle(0xe8a0d0, 1).fillRect(x - 8, y - 4, 16, 12);
-    g.fillStyle(0xffffff, 1).fillRect(x - 1, y - 4, 2, 12);
-    g.fillStyle(0xffffff, 1).fillRect(x - 8, y, 16, 2);
+    g.fillStyle(ICON.gift, 1).fillRect(x - 8, y - 4, 16, 12);
+    g.fillStyle(ICON.white, 1).fillRect(x - 1, y - 4, 2, 12);
+    g.fillStyle(ICON.white, 1).fillRect(x - 8, y, 16, 2);
   }
 }

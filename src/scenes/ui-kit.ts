@@ -202,8 +202,9 @@ export function inset(
   y: number,
   w: number,
   h: number,
+  unit: number = UNIT,
 ): Phaser.GameObjects.NineSlice {
-  return nine(scene, "ui-inset", x, y, w, h);
+  return nine(scene, "ui-inset", x, y, w, h, unit);
 }
 
 /**
@@ -284,12 +285,16 @@ export function slot(
 }
 
 export interface UiButton {
+  /** The button's picture. */
+  face: Phaser.GameObjects.NineSlice;
   hit: Phaser.GameObjects.Rectangle;
   label: Phaser.GameObjects.Text;
   setLabel(text: string): void;
   setDisabled(disabled: boolean): void;
   /** Show or hide the button's pieces together. */
   setVisible(on: boolean): void;
+  /** Move the button's pieces together (the HUD re-anchors its buttons). */
+  move(x: number, y: number): void;
   /** Remove the button's pieces (for lists that redraw). */
   destroy(): void;
 }
@@ -328,7 +333,7 @@ export function button(
         : base;
     face.setTexture(key);
     text
-      .setY(y + h / 2 - 2 + (down && !disabled ? UNIT : 0))
+      .setY(face.y + h / 2 - 2 + (down && !disabled ? UNIT : 0))
       .setColor(disabled ? INK.inkSoft : opts.danger ? INK.light : INK.ink);
   };
   area.on("pointerdown", () => {
@@ -348,9 +353,15 @@ export function button(
   });
   look();
   return {
+    face,
     hit: area,
     label: text,
     setLabel: (s) => void text.setText(s),
+    move(nx, ny) {
+      face.setPosition(nx, ny);
+      area.setPosition(nx, ny);
+      text.setPosition(nx + w / 2, ny + h / 2 - 2);
+    },
     setDisabled(d) {
       disabled = d;
       down = false;

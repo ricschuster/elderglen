@@ -284,3 +284,19 @@ Close button no longer covers the last one; the Shrine and Summit stage shapes (
 table, hats) and the Fishing track, fish and chest are world art and keep their colours; the
 Shrine's night look is now a vellum page. Left: Wedding, Shrine, Summit, Festival and the Mail
 card were not opened in the browser (only typechecked), Fishing's fight view was not shot.
+
+U4c built 2026-12-05: the HUD buttons, the can meter and the turning dial, plus three layout slips
+from the U4b review. Part 1: `Menu` columns start no higher than y 82 (below the frame title) unless
+hosted, so header labels clear the title on Chest, Bin, Mailbox and Shop; Chest `TOP` is 80; the Shop
+key hint is at y 478, inside the border; the Fishing tip is at y 380 and wraps at 740. HUD: Use,
+Action, Menu, Craft, Hats, Journal, Row and DBG are kit `button()`s with ink labels. Use and Action
+are square kit buttons at the old circles' diameters (104 and 72, hit area the square), not round:
+the kit has no round piece. Menu-type buttons are 92 by 40 (was 90). Kit: `UiButton` gains `face`
+and `move()` (the HUD re-anchors them), and `inset()` takes a unit. The can meter is a 14 by 7 pixel
+`inset` well at the slot's scale with a `COLOR.good` fill in whole pixels (the old blue is gone).
+The dial: rotating the dome would clip and blur, so a one pixel cream hand with an ink edge turns
+from its base, one step an hour (20 steps, 6:00 to 2:00). Weather and event icons keep their shapes
+with colours from palette ramps (`ICON` in `hudpanel.ts`). Left: the stick tints in `controls.ts`
+are still hex (world overlay, not drawn buttons); the weather sun overlaps the date text; the hand
+covers some dial art; the small layout was seen at 6:00 only (the time set did not take there).
+`controls.mjs` shows two findings (rebound keys) that fail the same way without these changes.
