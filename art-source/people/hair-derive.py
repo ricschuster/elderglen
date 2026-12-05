@@ -43,6 +43,42 @@ PATCHES = {
 }
 
 
+# The hanging part of each swinging style, per view (0 down, 1 right, 2 up): the pixels of
+# the idle cell from row `r0` down and in columns `c0` to `c1`. Only this part swings in
+# frames 1 to 3 (hs.SWING); the rest is the head mass, which only bobs. `check_swing` asserts
+# that the human male's shaped sheets keep the head mass solid: no idle pixel outside the
+# tail (rows to hs.HEAD_BOT, columns 2 to 14) is empty in a later frame, after the bob.
+TAILS = {
+    "ponytail": {0: (6, 12, 15), 1: (14, 0, 5), 2: (17, 0, 15)},
+    "low-tail": {1: (16, 0, 5), 2: (17, 0, 15)},
+    "pigtails": {0: (17, 0, 15), 1: (16, 0, 6), 2: (18, 0, 15)},
+    "braid": {1: (14, 0, 5), 2: (19, 0, 15)},
+    "braids-two": {1: (14, 0, 6), 2: (19, 0, 15)},
+}
+
+
+def tail_mask(style, row):
+    m = np.zeros((H, W), bool)
+    if row in TAILS.get(style, {}):
+        r0, c0, c1 = TAILS[style][row]
+        m[r0:, c0:c1 + 1] = True
+    return m
+
+
+def check_swing(style, src):
+    for lay, cs in src.items():
+        for r in range(3):
+            head = np.zeros((H, W), bool)
+            head[:hs.HEAD_BOT + 1, 2:15] = True
+            idle = (cs[(r, 0)] != 0) & head & ~tail_mask(style, r)
+            for f in range(1, 4):
+                now = np.roll(cs[(r, f)] != 0, -hs.BOB[f], 0)
+                if (idle & ~now).any():
+                    ys, xs = np.nonzero(idle & ~now)
+                    raise SystemExit(f"{style} {lay} row {r} frame {f}: a hole in the head hair "
+                                     f"at row {ys[0]} column {xs[0]} (only the tail may swing)")
+
+
 def shorten(c, row, n):
     out = c.copy()
     out[row:H - n] = c[row + n:]
@@ -67,6 +103,7 @@ def derive():
     n = 0
     for style in STYLES:
         src = {lay: hs.cells(hs.layer(f"hair-{style}-{lay}", hs.REF)) for lay in ("back", "front")}
+        check_swing(style, src)
         for body in hs.BODIES:
             if body == hs.REF:
                 continue
