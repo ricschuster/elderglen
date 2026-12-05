@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""walk-side-seed: the right-facing walk row for the ten bodies of note 121 (issue #1056, 3b).
+"""FROZEN: the right rows (rows 36 to 71) of the sheets in art-source/people/walk/ carry the shape
+pass of 2026-12-04 (issue #1056, package 3c: the wizard's stoop and thin legs, the dwarf's barrel
+chest, the elf's ear on the head, the halfling's belly under the arm, broad cuffs, heel soles).
+They are the source now. Do not rerun this seed into walk/, not even with --force: it refuses.
+
+walk-side-seed: the right-facing walk row for the ten bodies of note 121 (issue #1056, 3b).
 
 Fills the right row (rows 36 to 71) of the sheets that walk-seed.py wrote into
 art-source/people/walk/<people>-<f|m>/; the down and up rows are read and written back
@@ -41,8 +46,8 @@ The human male's right row is the approved sheet, 4 empty rows on top, pixel for
   hands    as on the idle cells, the hands sit over the clothes (masked under them); where
            a hand moved off its template place the sleeve fills in.
 
-Seed rule (art-source/README.md): run once; refuses to write a right row that is not empty
-without --force; --out writes the whole sheets elsewhere (a trial). Never touches the down
+Seed rule (art-source/README.md): run once; now frozen, it refuses to write into walk/ at all;
+--out writes the whole sheets elsewhere (a trial). Never touches the down
 and up rows.
 """
 import argparse
@@ -294,17 +299,14 @@ def build(src):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--force", action="store_true", help="write over a right row not empty")
+    ap.add_argument("--force", action="store_true", help="ignored: the seed is frozen")
     ap.add_argument("--out", default=ws.OUT, help="folder to write to (a trial)")
     a = ap.parse_args()
     before = {n: {k: px.read_indexed(os.path.join(ws.OUT, n, f"{k}.png")) for k in LAYERS}
               for n in (f"{p}-{s}" for p, s in BODIES)}
-    if a.out == ws.OUT and not a.force:
-        for n, layers in before.items():
-            for k, s in layers.items():
-                if s[RIGHT * H:(RIGHT + 1) * H].any():
-                    sys.exit(f"{n}/{k}.png: the right row is drawn (the PNG is the source); "
-                             "--force to reseed")
+    if a.out == ws.OUT:
+        sys.exit("walk-side-seed is FROZEN: the right rows in walk/ carry the shape pass (3c) and "
+                 "are the source; it refuses even with --force (--out writes a trial elsewhere)")
     sheets = build(ws.OUT)
     n = 0
     for name, layers in sheets.items():
