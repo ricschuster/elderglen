@@ -297,6 +297,19 @@ The first lineup (`bodies-lineup.png`, package 2d) showed the shared head strain
 - **Ruling 18:** **A stronger female cue:** the hands move 1 pixel out on female bodies so the
   hips widen a pixel, with the narrower shoulders. Clothes take a female mask per fit.
 
+## Villager rulings (owner, 2026-12-05)
+
+- **Ruling 19:** The four children (Fitch, Pim, Wren, Toby, all halflings) get **child
+  bodies:** a halfling girl and boy, a few rows shorter than the adult halfling, with the
+  same walk rows and layers, then a shape pass. They take the shared hairstyles and colours.
+  Stardew draws its children as one-off shorter sprites.
+- **Ruling 20:** Until the garments package lands, villagers wear **the base shirt and
+  trousers in their own colours.** Each villager's intended garment (dress, apron, vest,
+  overalls) is kept in the data as `outfit` and used when the garments are built.
+- **Draft looks:** `src/content/villager-looks.json` holds each villager's body, skin tone
+  index, hairstyle, and hair, eye, shirt, trouser and boot colours. People and gender follow
+  note 20. Claude drafted them; the owner edits that file.
+
 ## Part lists (kept, ruling 14)
 
 Hairstyles (30), all on the one shared head; "any" means no people leans to it:
