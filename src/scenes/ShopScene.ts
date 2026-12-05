@@ -220,7 +220,9 @@ export class ShopScene extends Phaser.Scene {
     const ids: string[] = [];
     for (let i = 0; i < g.inventory.size; i++) {
       const slot = g.inventory.slot(i);
-      if (slot && !ids.includes(slot.id)) ids.push(slot.id);
+      // Only what the shop can buy: tools and kept items have no sell price (`sell` refuses them).
+      const def = slot && itemById(slot.id);
+      if (slot && def && !def.keep && !ids.includes(slot.id)) ids.push(slot.id);
     }
     const sellRows: Row[] = byName(ids).map((id) => {
       const def = itemById(id);
