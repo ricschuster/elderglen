@@ -24,11 +24,11 @@ How a style is drawn (one head for everyone, note 121):
      for pixel (asserted), so the method reproduces the approved sheets.
   Hair that would leave the cell is an error, not clipped.
 
-Seed rule (art-source/README.md): FROZEN. The shape pass (package H1b) is done: the human
+Seed rule (art-source/README.md): FROZEN. The shape passes (packages H1b and H2b) are done: the human
 male's PNGs are the source, edited with px, and hair-derive.py writes the nine other bodies
 from them. This seed never writes hair-short or a style in FROZEN (now every style), not
 even with --force; it stays for `measure` (used by hair-derive.py) and --review. --out writes elsewhere. --review writes the review
-images to art-source/build/review/ (hair-1-15-4x.png, hair-1-15-walk.gif) from the sheets.
+images to art-source/build/review/ (hair-1-15 and hair-16-30, 4x and walk gif) from the sheets.
 """
 import argparse
 import os
@@ -923,7 +923,8 @@ NEW = {
         up=v((4, [L((5, 10)), L((3, 12)), L((2, 13))] + rp(L((1, 14)), 13)
              + [L((1, 14)), L((0, 15))]))),
 }
-STYLES.update(NEW)  # H2: seeded, not frozen until its shape pass (H2b)
+STYLES.update(NEW)
+FROZEN |= set(NEW)  # shape pass done (H2b): the seed no longer writes these styles
 ORDER = ["short"] + OLD
 ORDER2 = list(NEW)
 

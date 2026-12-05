@@ -240,6 +240,28 @@ screen without the farm name, farm type and pet.
   highlight and hard edges; wild's curl texture is busy at 1x; the hooded cowl's last row
   draws a line across the arms; bald-ring's crown edge and the elf ear holes in side views;
   tufts' tuft shapes; swept's back layer at the ears. Then freeze the 15 in `FROZEN`.
+- **Hairstyles 16 to 30, shape pass (2026-12-05, package H2b):** the 15 styles were shaped
+  with px on the human male's sheets, which are now the source (`hair-derive.py` writes the
+  other nine bodies). Swing fix: frames 1 to 3 of every row are the idle cell with the walk's
+  bob, and only the hanging part swings; `TAILS` in `hair-derive.py` names that part per style
+  and view (rows from `r0` down, columns `c0` to `c1`). The ponytail and low-tail up rows no
+  longer leave a bald column or a hole at the neck. `hair-derive.py` checks the shaped sheets
+  of every swinging style (ponytail, low-tail, pigtails, braid, braids-two) before it writes:
+  no idle pixel of the head mass (rows to 18, columns 2 to 14, outside the tail) may be empty in
+  a later frame. What changed: pigtails are tied behind and below the ears and hang as 4 pixel
+  tails over the shoulders in the down row, with a centre parting from behind; braids are a
+  zigzag of lobes with an outline, a tie and a tuft at the tip (one over the right shoulder, two
+  over both); bun and buns have an outline and a dark seam where they meet the head, and the
+  side view bun sits clear at the back of the crown; crown-braid's band has outlines above and
+  below and a full crown above it; the undercut and mohawk buzz has an outline, a stipple, a
+  small highlight and a shadow next to the long hair; wild is clumps (as curls-mop) instead of a
+  checker; the hooded cowl ends on the shoulders instead of drawing a line across the arms;
+  tufts are more ragged; bald-ring's crown edge is a soft seam; swept's back layer at the ears
+  is a filled strip. The diagonal dark stripes on the back of the head (pigtails, bun, buns,
+  hooded, crown-braid, bald-ring) are gone; pigtails and buns have a real parting instead.
+  Not fixed: the dark marks on the elf's bald side view are the elf body's own ear outline over
+  the scalp (`walk/elf-*/body.png`, right row), not the hair, so they need a body fix. All 15
+  styles are in `FROZEN`.
 
 ## Rulings on the open items (owner, 2026-12-04)
 

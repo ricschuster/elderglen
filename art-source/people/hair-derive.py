@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""hair-derive: hairstyles 1 to 15 of note 121 on the nine other bodies, from the human male.
+"""hair-derive: hairstyles 1 to 30 of note 121 on the nine other bodies, from the human male.
 
-After the shape pass (package H1b) the human male's sheets are the source:
+After the shape passes (packages H1b and H2b) the human male's sheets are the source:
 art-source/people/walk/human-m/hair-<id>-back.png and hair-<id>-front.png, edited by hand
 with px. This script writes the same style on the nine other bodies, the way package H1
 seeded them (hair-seed.py, `measure`):
@@ -51,7 +51,7 @@ PATCHES = {
 TAILS = {
     "ponytail": {0: (6, 12, 15), 1: (14, 0, 5), 2: (17, 0, 15)},
     "low-tail": {1: (16, 0, 5), 2: (17, 0, 15)},
-    "pigtails": {0: (17, 0, 15), 1: (16, 0, 6), 2: (18, 0, 15)},
+    "pigtails": {1: (15, 0, 5), 2: (18, 0, 15)},
     "braid": {1: (14, 0, 5), 2: (19, 0, 15)},
     "braids-two": {1: (14, 0, 6), 2: (19, 0, 15)},
 }
