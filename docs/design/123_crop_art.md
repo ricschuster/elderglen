@@ -259,3 +259,12 @@ number or map changes.
   eggplant, dahlia), cloth (beet, tulip) and azure (cornflower). C6b shape passes the packet
   shape only, not the 27 composites, which are regenerated from it. Review images:
   `art-source/build/review/seeds-c6-1x.png` and `seeds-c6-4x.png`.
+- **C6b, the packet shape pass (2026-12-05).** Judged at 8x with `px`, shape level only.
+  `packet.png` now has a pinking-shear crimp (three paper teeth on rows 0 to 2, notches
+  between them, no row of dots, which read as a notepad's spiral), a lit crimp strip and a
+  fold shade, and rounded lower corners; the band rows (4, 5) and the mini window (x 4,
+  y 7) did not move. `packet-seed.py` is FROZEN and refuses to write even with `--force`.
+  Bands: parsnip and potato `amber`, garlic `cloth` (`PACKET_BAND`; `linen` came out as pale
+  as the tan). `mini-zinnia.png` is now a round bloom with a gold centre, and `icon-dahlia.png`
+  is lightened to the C5b ripe bloom (mostly `root` steps 5 and 4). Review images:
+  `art-source/build/review/seeds-c6b-1x.png` and `seeds-c6b-4x.png`.
