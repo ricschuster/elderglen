@@ -28,10 +28,10 @@ export const SPOUSE_PERK_HEARTS = 12.5;
 /** Most children a farm can have. */
 export const MAX_CHILDREN = 2;
 
-/** The world flag a divorce raises for a former spouse (note 84). */
+/** The world flag older saves raised for a former spouse (note 84); save loading moves it onto the marriage. */
 export const exFlag = (id: string): string => `ex-${id}`;
 
-/** The candidates the player has been divorced from, read from the `ex-<id>` flags. */
+/** The former spouses an older save kept as `ex-<id>` flags (read once, when the save loads). */
 export function exSpouses(g: { flags?: string[] }): string[] {
   return (g.flags ?? [])
     .filter((f) => f.startsWith("ex-"))
