@@ -163,10 +163,10 @@ export class FishingScene extends Phaser.Scene {
       color: INK.ink,
       wordWrap: { width: 480 },
     });
-    this.info = this.add.text(48, 400, "", {
+    this.info = this.add.text(48, 380, "", {
       ...TEXT.body,
       color: INK.inkSoft,
-      wordWrap: { width: 500 },
+      wordWrap: { width: 740 },
     });
     this.rigText = this.add.text(48, 250, "", {
       ...TEXT.body,

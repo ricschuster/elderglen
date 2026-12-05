@@ -89,7 +89,7 @@ export class ShopScene extends Phaser.Scene {
     this.message = message;
     this.add.text(
       48,
-      482,
+      478,
       "Arrows: move   Enter: buy 1 / sell 1   Space: buy 5 / sell all   Esc: close",
       { ...TEXT.body, color: INK.inkSoft },
     );

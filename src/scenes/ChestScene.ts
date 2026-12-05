@@ -43,7 +43,7 @@ type Side = "chest" | "pack";
 
 const COLS = 12;
 const LEFT = 48;
-const TOP = 70;
+const TOP = 80;
 const BOTTOM = 470;
 /** The slot picture's size: 16 art pixels at 3 units, the smaller layout's scale (note 124). */
 const SLOT_UNIT = 3;

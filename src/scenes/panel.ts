@@ -136,7 +136,14 @@ export class Menu {
   ) {
     // Lists stand inside the panel's 40 unit border (note 124 U4b): shift in from the edge, then narrow to fit.
     const x = Math.max(given.x, 44);
-    this.opts = { ...given, x, w: Math.min(given.w - (x - given.x), 916 - x) };
+    // A column label stands clear below the frame title (which ends near y 76), unless hosted.
+    const y = isHosted(scene) ? given.y : Math.max(given.y, 82);
+    this.opts = {
+      ...given,
+      x,
+      y,
+      w: Math.min(given.w - (x - given.x), 916 - x),
+    };
     const opts = this.opts;
     this.rowH = opts.rowH ?? 44;
     this.visible = opts.visible ?? 7;
