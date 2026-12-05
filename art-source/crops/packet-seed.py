@@ -1,6 +1,6 @@
 """The shared seed packet (note 123 ruling 3, package C6): art-source/crops/packet.png, 16 by 16,
-paper on the `cream` core ramp. Structure only; the shape pass (C6b) edits the PNG after this
-and the seed is then frozen. The export (scripts/art/export_glimpse.py, seed_packets) pastes a
+paper on the `cream` core ramp. Structure only; the shape pass (C6b, done) edited the PNG and the seed is FROZEN
+(it no longer writes, even with --force). The export (scripts/art/export_glimpse.py, seed_packets) pastes a
 colour band on rows 4 and 5 and the crop's 7 by 7 mini at x 4, y 7 (the window, rows 7 to 13).
 
     python3 art-source/crops/packet-seed.py [--force]
@@ -28,7 +28,7 @@ img[Y0 + 1, X0 + 1:X1] = c(3)             # fold shade
 img[Y0 + 2, X0 + 1:X1] = c(2)             # fold line
 img[Y0:Y0 + 1, :][:, [X0, X1]] = 0        # rounded corners
 if __name__ == "__main__":
-    if os.path.exists(OUT) and "--force" not in sys.argv:
-        sys.exit("packet.png exists; frozen after its shape pass (use --force)")
+    # FROZEN since the shape pass (C6b, 2026-12-05): packet.png is the source; no --force.
+    sys.exit("packet-seed is FROZEN: packet.png carries the shape pass (C6b) and is edited with px")
     px.write_indexed(img, OUT)
     print("wrote", OUT)

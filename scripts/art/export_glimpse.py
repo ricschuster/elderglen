@@ -698,7 +698,7 @@ def crop_art():
 # colour and the crop's 7 by 7 produce mini, composited into the crop seeds' cells of
 # art/items/items-seeds.png in place (that sheet is its own source, note 115). The band ramp is
 # the mini's dominant ramp (outline step 0 not counted), unless named here.
-PACKET_BAND = {"cauliflower": "sage"}
+PACKET_BAND = {"cauliflower": "sage", "parsnip": "amber", "potato": "amber", "garlic": "cloth"}
 PACKET_BAND_ROWS = (4, 5)  # steps 3 and 2 of the band ramp
 PACKET_MINI_AT = (4, 7)
 
