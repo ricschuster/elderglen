@@ -172,3 +172,26 @@ number or map changes.
   leaves); the sweet potato leaves are small domes; the artichoke leaves on stages 3 and 4
   form a wall; the outline warnings are the one pixel stems, veins and runners, the tuber's
   `amber` outline and the ember berries' `gold` hearts.
+- **C4b, the fall crops, shape pass (2026-12-05).** Judged crop by crop at 8x, shape level
+  only. The stage 1 seedlings of C4 already had three leaves and stay; stray light pixels on
+  the outline went to step 1 on every fall picture (the seedling stems, the old pumpkin and
+  eggplant stalks, the ember berry leaves at the cell edge). Pumpkin: stages 3 to ripe are
+  rounded two lobed leaves on short stalks at three heights, with gaps between them and a
+  runner at the soil, no longer a band across the cell; stage 5 has two `gold` trumpet
+  flowers; the ripe plant's leaves are a step darker behind a smaller pumpkin (three
+  outlined lobes, a light upper left on each) with a short stem. Sweet potato: stages 2 to
+  ripe are a low mound of small rounded heart leaves on a purple runner, more leaves each
+  stage; the ripe tubers at the soil are larger; the icon is a tapered tuber on a diagonal
+  with a root tail at both ends, the mini the same in small. Artichoke: stages 2 to ripe are
+  an open rosette of arching pointed `sage` blades (darker, a step lighter on the lit side)
+  with gaps between the tips, no pale wall; the stage 4 bud and the ripe head sit low on the
+  rosette as scaly egg shaped heads (rows of bracts, the ripe one with `root` tips), no
+  lollipop on a long stem; the icon is tiers of pointed bracts with `root` tips on a short
+  stem, the mini a small pointed head. Cranberry: the icon is three separate round glossy
+  berries and a leaf on a `cream` twig. Ember berry: stage 2 is a small shrub, three leaves
+  and a small one on the dark stem. Eggplant and beet: outline clean up only. The warnings
+  left are deliberate: the one pixel stems and runners (`root`, `cloth`), the beet's
+  `cloth` stalks and veins against the leaves, the sweet potato tubers' `amber` outline,
+  the pumpkin's `gold` flowers and the ember berries' `gold` hearts. `crops-review.py --tag
+  c4b` writes the review images. The PNGs are the source now: `crops-seed.py` refuses to
+  write the seven fall crops too.
