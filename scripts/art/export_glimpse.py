@@ -285,6 +285,7 @@ CROPS.append(("bin-spring", "objects/bin.png"))
 # shared sown pictures go into the spring sheet.
 CROP_GROUPS = {
     "spring": ["parsnip", "potato", "cauliflower", "green-bean", "kale", "garlic"],
+    "summer": ["melon", "tomato", "radish", "hot-pepper", "corn", "red-cabbage", "wheat", "hops"],
 }
 CROP_SHARED = {"spring": [("crop-sown", "objects/crop-0.png"),
                           ("crop-sown-wet", "objects/crop-0-wet.png")]}

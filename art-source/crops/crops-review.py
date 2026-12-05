@@ -5,7 +5,7 @@
   build/review/crops-<tag>-1x2x.png  the crops' ripe pictures and last stages, each in a
                                      3 by 2 bed, at 1x and 2x
 
-    python3 art-source/crops/crops-review.py [--tag c1] [crop ...]
+    python3 art-source/crops/crops-review.py [--tag c1|c3] [crop ...]   (c1 the spring crops, c3 the summer ones)
 """
 import argparse
 import os
@@ -20,6 +20,8 @@ sys.path.insert(0, os.path.join(SRC, "tools"))
 import px  # noqa: E402
 
 SPRING = ["parsnip", "potato", "cauliflower", "green-bean", "kale", "garlic"]
+SUMMER = ["melon", "tomato", "radish", "hot-pepper", "corn", "red-cabbage", "wheat", "hops"]
+GROUPS = {"c1": SPRING, "c3": SUMMER}
 PAL = px.variant_palette("home")
 
 
@@ -62,8 +64,9 @@ def zoom(a, z):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="c1")
-    ap.add_argument("crops", nargs="*", default=SPRING)
+    ap.add_argument("crops", nargs="*")
     a = ap.parse_args()
+    a.crops = a.crops or GROUPS.get(a.tag, SPRING)
     out = os.path.join(SRC, "build", "review")
     os.makedirs(out, exist_ok=True)
     cols = 2 + max(stages(c) for c in a.crops) + 2
@@ -81,12 +84,12 @@ def main():
     Image.fromarray(zoom(canvas, 4)).save(os.path.join(out, f"crops-{a.tag}-4x.png"))
     # The beds: 3 by 2 tiles each (a tile row left empty between, so the back row shows),
     # ripe on the left, last stage on the right.
-    bw, bh = 3 * 16, 3 * 16
+    bw, bh = 4 * 16, 3 * 16
     bed = soil(2 * bw + 48, bh + 48)
     for b, which in enumerate(("ripe", "last")):
-        for i, c in enumerate(a.crops[:6]):
+        for i, c in enumerate(a.crops[:8]):
             p = read(f"{c}-ripe") if which == "ripe" else read(f"{c}-g{stages(c)}")
-            tx, ty = 16 + b * (bw + 16) + (i % 3) * 16, 32 + (i // 3) * 32
+            tx, ty = 16 + b * (bw + 16) + (i % 4) * 16, 32 + (i // 4) * 32
             # The picture's foot row 29 sits two rows above the tile's bottom, as crop-0.
             paste(bed, p, tx, ty + 16 - p.shape[0])
     both = np.zeros((bed.shape[0] * 3, bed.shape[1] * 3, 3), np.uint8)
