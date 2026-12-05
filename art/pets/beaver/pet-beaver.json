@@ -1,0 +1,27 @@
+{
+  "cell": [16, 16],
+  "names": [
+    "pet-beaver-down-0",
+    "pet-beaver-down-1",
+    "pet-beaver-down-2",
+    "pet-beaver-down-3",
+    "pet-beaver-right-0",
+    "pet-beaver-right-1",
+    "pet-beaver-right-2",
+    "pet-beaver-right-3",
+    "pet-beaver-up-0",
+    "pet-beaver-up-1",
+    "pet-beaver-up-2",
+    "pet-beaver-up-3",
+    "pet-beaver-sit-down",
+    "pet-beaver-sit-right",
+    "pet-beaver-sleep-0",
+    "pet-beaver-empty",
+    "pet-beaver-sleep-1",
+    "pet-beaver-spare-0",
+    "pet-beaver-spare-1",
+    "pet-beaver-spare-2"
+  ],
+  "ramp": "o",
+  "tones": ["#332433", "#523c47", "#735e5a", "#948276", "#b5a796", "#d6cbb4"]
+}

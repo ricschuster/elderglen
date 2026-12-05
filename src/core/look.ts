@@ -2,6 +2,7 @@
  * The player's look and the choices of the new game screen (note 121, note 122 for the pet):
  * one saved record, plus the pure rules for loading, randomising and the OK gate.
  */
+import petCoats from "../content/pet-coats.json";
 import skinTones from "../content/skin-tones.json";
 import { BODY_IDS, type BodyId, DEFAULT_BODY, parseBodyId } from "./body";
 
@@ -9,13 +10,11 @@ export const PET_KINDS = ["cat", "dog", "fox", "beaver"] as const;
 export type PetKind = (typeof PET_KINDS)[number];
 export type PetCoat = 0 | 1 | 2;
 
-/** Placeholder coat colours, three per kind (note 122 ruling 1). */
-export const PET_COATS: Record<PetKind, readonly [string, string, string]> = {
-  cat: ["#d9a05b", "#4a4a52", "#e8e2d0"],
-  dog: ["#a8794a", "#2f2a28", "#d8c8a0"],
-  fox: ["#d4702a", "#8a8a92", "#f0e8d8"],
-  beaver: ["#7a5230", "#5a4636", "#a98a62"],
-};
+/** Coat colours, three per kind (note 122 ruling 1), from `src/content/pet-coats.json`. */
+export const PET_COATS = petCoats as unknown as Record<
+  PetKind,
+  readonly [string, string, string]
+>;
 
 /** The four fixed boot colours (note 121 look parts). */
 export const BOOT_COLOURS = ["#4a3a2a", "#2e2a28", "#7a4a2a", "#5a5a66"];

@@ -1,0 +1,27 @@
+{
+  "cell": [16, 16],
+  "names": [
+    "pet-fox-down-0",
+    "pet-fox-down-1",
+    "pet-fox-down-2",
+    "pet-fox-down-3",
+    "pet-fox-right-0",
+    "pet-fox-right-1",
+    "pet-fox-right-2",
+    "pet-fox-right-3",
+    "pet-fox-up-0",
+    "pet-fox-up-1",
+    "pet-fox-up-2",
+    "pet-fox-up-3",
+    "pet-fox-sit-down",
+    "pet-fox-sit-right",
+    "pet-fox-sleep-0",
+    "pet-fox-empty",
+    "pet-fox-sleep-1",
+    "pet-fox-spare-0",
+    "pet-fox-spare-1",
+    "pet-fox-spare-2"
+  ],
+  "ramp": "o",
+  "tones": ["#332433", "#523c47", "#735e5a", "#948276", "#b5a796", "#d6cbb4"]
+}

@@ -599,11 +599,35 @@ def people():
                   names, extra=extra)
 
 
+PET_KINDS = ["cat", "dog", "fox", "beaver"]
+PET_ROWS = [("down", 4), ("right", 4), ("up", 4)]
+
+
+def pets():
+    """art/pets/<kind>/pet-<kind>.png (16 by 16 cells, base palette, once): keys
+    pet-<kind>-<down|right|up>-<0..3> (left is right mirrored), pet-<kind>-sit-down,
+    -sit-right, -sleep-0, -sleep-1. The main fur is the wool ramp, recoloured to the coat
+    (steps 0 to 5 in the sheet's json); eyes, noses and the white parts are fixed."""
+    global SEASON
+    SEASON = "spring"
+    for kind in PET_KINDS:
+        idx = px.read_indexed(os.path.join(SRC, "pets", f"{kind}.png"))
+        if idx.shape != (80, 64):
+            raise SystemExit(f"pets/{kind}.png is {idx.shape[1]} by {idx.shape[0]}, not 64 by 80")
+        names = [f"pet-{kind}-{d}-{f}" for d, _ in PET_ROWS for f in range(4)]
+        names += [f"pet-{kind}-sit-down", f"pet-{kind}-sit-right", f"pet-{kind}-sleep-0",
+                  f"pet-{kind}-empty"] + [f"pet-{kind}-sleep-1"] + [f"pet-{kind}-spare-{i}" for i in range(3)]
+        tones = ["#%02x%02x%02x" % px.PAL[px.INDEX_OF[("wool", k)]] for k in range(6)]
+        write(f"pets/{kind}", f"pet-{kind}", px.to_rgba(idx), (16, 16), names,
+              extra={"ramp": px.LETTER["wool"], "tones": tones})
+
+
 def main():
     global SEASON
     for SEASON, variant in SEASONS:
         export(px.variant_palette(variant))
     people()
+    pets()
 
 
 def export(pal):
