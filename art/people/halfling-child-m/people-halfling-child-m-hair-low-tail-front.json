@@ -1,0 +1,19 @@
+{
+  "cell": [16, 36],
+  "names": [
+    "people-halfling-child-m-hair-low-tail-front-down-0",
+    "people-halfling-child-m-hair-low-tail-front-down-1",
+    "people-halfling-child-m-hair-low-tail-front-down-2",
+    "people-halfling-child-m-hair-low-tail-front-down-3",
+    "people-halfling-child-m-hair-low-tail-front-right-0",
+    "people-halfling-child-m-hair-low-tail-front-right-1",
+    "people-halfling-child-m-hair-low-tail-front-right-2",
+    "people-halfling-child-m-hair-low-tail-front-right-3",
+    "people-halfling-child-m-hair-low-tail-front-up-0",
+    "people-halfling-child-m-hair-low-tail-front-up-1",
+    "people-halfling-child-m-hair-low-tail-front-up-2",
+    "people-halfling-child-m-hair-low-tail-front-up-3"
+  ],
+  "ramp": "h",
+  "tones": ["#330b1b", "#520d18", "#751d13", "#9e4120", "#c77334", "#e8b05d"]
+}
