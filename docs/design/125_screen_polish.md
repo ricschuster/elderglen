@@ -553,6 +553,33 @@ chimney top (106, 1) right under the cliff fence at 3x, so it is easy to lose (l
 motion); the chimney now rises into the cliff band's depth, a visual check on other seasons;
 `cottage-lit` is the same in every season; the other farm layouts keep the placeholder house.
 
+### Step 6 T1 built (fuller crowns)
+
+Structure pass on the airy crowns (the tree masses ruling, part 1), drawn into the current
+PNGs (they carry earlier hand edits, so the frozen seeds were not rerun). A one off script
+grew each crown from overlapping noisy lobes lit from the upper left, with shade pockets
+under the front lobes, filled the new pixels with the tree's own zone steps and leaf
+stamps, kept the old drawn pixels inside, and outlined the new silhouette.
+
+- **Birch** (`birch.png`, still 36 by 80, anchor (18, 79)): a pointed top and two joined
+  lobes, the left one in front; the hanging strings are gone, the droop is a scalloped lower
+  edge of small rounds; the white stems show below the crown and in one small gap low in it.
+- **Pine** (`pine.png`, 48 by 80): the pads merge into one flat topped tiered mass, the
+  tiers marked by shade seams, not sky; the orange trunk shows below the crown and in one
+  narrow slit under the top tier.
+- **Pine winter:** `conifer-winter-seed.py` rerun on the new pine (its yew output is pixel
+  identical and was not committed); the snow caps follow the new tier tops.
+- **Layers:** the mass maps cover the new crowns; the wood layers are unchanged (the limbs
+  were already drawn under the crown). Birch winter is bare and untouched.
+- **K7 (raw palette values, canopy):** birch 0% under 0.18, 57% over 0.6 (was 60%); pine
+  under 0.18 down from 29% to 17% (outline share), over 0.6 13%.
+- **Review:** `art-source/build/review/crowns-compare.png` (before and after at 4x, the
+  group at 1x and 3x) and `crowns-ingame.png` (farm, 3x, 10:00).
+
+Follow-ups for the shape pass: the birch's lower scallops are even blobs and its side
+outlines smooth; the pine's right edge runs straight at the cell's edge and its tier seams
+are regular; the old pad textures and the new fill differ a little in grain.
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
