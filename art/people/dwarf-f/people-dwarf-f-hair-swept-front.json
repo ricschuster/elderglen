@@ -1,0 +1,19 @@
+{
+  "cell": [16, 36],
+  "names": [
+    "people-dwarf-f-hair-swept-front-down-0",
+    "people-dwarf-f-hair-swept-front-down-1",
+    "people-dwarf-f-hair-swept-front-down-2",
+    "people-dwarf-f-hair-swept-front-down-3",
+    "people-dwarf-f-hair-swept-front-right-0",
+    "people-dwarf-f-hair-swept-front-right-1",
+    "people-dwarf-f-hair-swept-front-right-2",
+    "people-dwarf-f-hair-swept-front-right-3",
+    "people-dwarf-f-hair-swept-front-up-0",
+    "people-dwarf-f-hair-swept-front-up-1",
+    "people-dwarf-f-hair-swept-front-up-2",
+    "people-dwarf-f-hair-swept-front-up-3"
+  ],
+  "ramp": "h",
+  "tones": ["#330b1b", "#520d18", "#751d13", "#9e4120", "#c77334", "#e8b05d"]
+}
