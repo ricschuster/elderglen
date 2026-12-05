@@ -195,3 +195,28 @@ number or map changes.
   the pumpkin's `gold` flowers and the ember berries' `gold` hearts. `crops-review.py --tag
   c4b` writes the review images. The PNGs are the source now: `crops-seed.py` refuses to
   write the seven fall crops too.
+- **C5, the flowers, structure pass (2026-12-05).** Tulip, cornflower, poppy, zinnia,
+  sunflower and dahlia in `art-source/crops/` (stages, ripe, `icon-<id>`, `mini-<id>`),
+  written by `crops-seed.py` (new helpers: `head`, a flower head whose edge is scalloped
+  into petals, and `cup`, the tulip's three outlined petals). `CROP_GROUPS` gains
+  `flowers`: `art/crops/stages-flowers.png` (31 keys) and six more icons in
+  `art/items/items-crops.png` (27 now); `hasCropArt` picks them up with no code change (the
+  sheets glob over `/art/`). `crops-review.py --tag c5` writes `crops-c5-4x.png` and
+  `crops-c5-1x2x.png`. No new ramp. Colours, one ramp each so the six part: tulip pale pink
+  on `linen` (steps 1 to 3), cornflower `azure`, poppy `fruit` with a dark `root` heart,
+  zinnia `amber` with a `gold` centre, sunflower `gold` petals round a brown `cream` disc,
+  dahlia `root` magenta. Every stage 1 is the three leaf seedling (`seedling3`). Judgement
+  calls: the tulip and cornflower foliage is `sage` (glaucous), the others `crop`, the
+  dahlia a step darker on bronze `root` stems; the last growth stage is the grown plant
+  with closed green buds, a pixel of the bloom colour at the tip (the tulip bud, the
+  poppy's nodding bud, the sunflower's closed head with a yellow rim); the sunflower uses
+  the cell height, a two pixel stalk with alternating heart leaves to a head on rows 1 to
+  10; the poppy keeps one nodding bud beside its two open cups when ripe; the icons are the
+  bloom face on (poppy, zinnia, sunflower, dahlia), the tulip cup on its stem with a leaf,
+  and two cornflower heads on stems. Left for the shape pass (C5b): the tulip cup reads as
+  a pale ball, it wants three pointed petal tips and a narrower waist (icon and mini too);
+  the zinnia's leaf pairs stack into a column, want fewer pairs and gaps; the dahlia's
+  stages 3 to 5 are a dense mound, want gaps between the leaves and a toothed edge; the
+  cornflower heads want a fringed rim and the stage 2 blades more spread; the sunflower
+  stage 4 bud is a flat cap; the minis (sunflower a ring, tulip a blob) want a clearer
+  bloom; the outline check (`crops-review.py` warnings) was not run in this pass.
