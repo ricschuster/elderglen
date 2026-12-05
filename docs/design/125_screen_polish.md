@@ -541,6 +541,7 @@ The tier 0 cottage is in the game. Look and rules, no tiers drawn.
   No tree, stump, log, forage, service or zone stood in the footprint or ring; the mailbox
   (68, 13), bin (66, 13) and furnace (60, 13) stay, and the main path, door entry and
   other sites are untouched.
+
 - **Tests:** `tests/cottage.test.ts` (new numbers; the solid rect covers exactly the
   blocked house tiles; door tile walkable from the path; nothing else in the footprint and
   ring), `tests/boundaries.test.ts` (fence 56 to 69).
