@@ -22,7 +22,14 @@ import type { GameState } from "../core/save";
 import { iconKey, toolTierKey } from "./art";
 import { frame } from "./panel";
 import { STATE_KEY } from "./state";
-import { TEXT, textAt } from "./ui-kit";
+import {
+  button,
+  inset,
+  slot,
+  TEXT,
+  type UiButton,
+  type UiSlot,
+} from "./ui-kit";
 
 const COLS = 12;
 const CELL = 64;
@@ -50,7 +57,7 @@ export class PackScene extends Phaser.Scene {
   private splitting = false;
   private trashAsked = false;
   private cells: {
-    box: Phaser.GameObjects.Rectangle;
+    slot: UiSlot;
     icon: Phaser.GameObjects.Image;
     count: Phaser.GameObjects.Text;
     back: Phaser.GameObjects.Rectangle;
@@ -61,9 +68,8 @@ export class PackScene extends Phaser.Scene {
   private note!: Phaser.GameObjects.Text;
   /** A message for the status line, shown once by the next refresh (then the line follows the stack again). */
   private flash: string | undefined;
-  private splitLabel!: Phaser.GameObjects.Text;
-  private trashLabel!: Phaser.GameObjects.Text;
-  private trashBox!: Phaser.GameObjects.Rectangle;
+  private splitBtn!: UiButton;
+  private trashBtn!: UiButton;
   private dragIcon!: Phaser.GameObjects.Image;
   /** A mouse press on a stack, not yet a drag until the pointer moves a few pixels. */
   private press: { slot: number; x: number; y: number } | undefined;
@@ -99,17 +105,14 @@ export class PackScene extends Phaser.Scene {
       LEFT,
       56,
       "The backpack. The tools are in it too: move them, but they cannot be trashed.",
-      { ...TEXT.body, color: "#ffffffcc" },
+      TEXT.small,
     );
     this.tooltip = new Tooltip(this);
     for (let i = 0; i < this.state.inventory.size; i++) {
       const x = LEFT + (i % COLS) * (CELL + GAP);
       const y = TOP + Math.floor(i / COLS) * (CELL + GAP);
-      const box = this.add
-        .rectangle(x, y, CELL, CELL, 0x000000, 0.5)
-        .setOrigin(0)
-        .setStrokeStyle(2, 0xffffff, 0.3)
-        .setInteractive({ useHandCursor: true });
+      const cell = slot(this, x, y);
+      const box = cell.hit;
       box.on("pointerdown", (p: Phaser.Input.Pointer) => this.down(i, p));
       this.tooltip.attach(
         box,
@@ -131,10 +134,7 @@ export class PackScene extends Phaser.Scene {
         .setDisplaySize(54, 54)
         .setVisible(false);
       const count = this.add
-        .text(x + CELL - 4, y + CELL - 3, "", {
-          ...TEXT.small,
-          color: "#ffffff",
-        })
+        .text(x + CELL - 6, y + CELL - 4, "", TEXT.number)
         .setOrigin(1, 1);
       const back = this.add
         .rectangle(x + 4, y + CELL - 8, CELL - 8, 4, 0x000000, 0.7)
@@ -144,24 +144,18 @@ export class PackScene extends Phaser.Scene {
         .rectangle(x + 4, y + CELL - 8, CELL - 8, 4, 0x4aa8ff)
         .setOrigin(0)
         .setVisible(false);
-      this.cells.push({ box, icon, count, back, fill });
+      this.cells.push({ slot: cell, icon, count, back, fill });
     }
 
     const rows = Math.ceil(this.state.inventory.size / COLS);
     const panelY = TOP + rows * (CELL + GAP) + 12;
     this.info = this.add.text(LEFT, panelY, "", {
       ...TEXT.body,
-      color: "#ffe9a0",
       lineSpacing: 6,
     });
     this.button(500, panelY, "Sort", () => this.sort());
-    this.splitLabel = this.button(604, panelY, "Split", () =>
-      this.toggleSplit(),
-    );
-    this.trashLabel = this.button(708, panelY, "Trash", () => this.trash());
-    this.trashBox = this.trashLabel.getData(
-      "box",
-    ) as Phaser.GameObjects.Rectangle;
+    this.splitBtn = this.button(604, panelY, "Split", () => this.toggleSplit());
+    this.trashBtn = this.button(708, panelY, "Trash", () => this.trash(), true);
     this.dragIcon = this.add
       .image(0, 0, "__DEFAULT")
       .setDisplaySize(54, 54)
@@ -170,29 +164,18 @@ export class PackScene extends Phaser.Scene {
       .setVisible(false);
     this.input.on("pointermove", (p: Phaser.Input.Pointer) => this.move(p));
     this.input.on("pointerup", (p: Phaser.Input.Pointer) => this.up(p));
-    this.splitLabel.setText("Split");
     this.button(812, panelY, "Wear", () => this.wear());
     this.equipmentStrip(panelY + 88);
-    this.button(
-      812,
-      panelY + 52,
-      "Projects",
-      () => {
-        this.scene.stop("menu");
-        this.scene.launch("journal", { section: "projects" });
-      },
-      15,
-    );
+    this.button(812, panelY + 52, "Projects", () => {
+      this.scene.stop("menu");
+      this.scene.launch("journal", { section: "projects" });
+    });
     // Wrapped inside the frame; a single line ran to the right edge.
     this.add.text(
       LEFT,
-      498,
+      410,
       "Tap a stack, then a slot to move or swap, or drag it to a slot or Trash. Wear, Split and Sort are the buttons.   Esc or E: close   Page Up, Page Down: tabs",
-      {
-        ...TEXT.small,
-        color: "#ffffffaa",
-        wordWrap: { width: 960 - 2 * LEFT },
-      },
+      { ...TEXT.small, wordWrap: { width: 960 - 2 * LEFT } },
     );
 
     const kb = this.input.keyboard;
@@ -206,17 +189,14 @@ export class PackScene extends Phaser.Scene {
 
   /** Two ring slots and the boots under the backpack (note 37). Tap a worn one to take it off. */
   private equipmentStrip(y: number): void {
-    this.add.text(LEFT, y, "Worn (tap to take off):", {
-      ...TEXT.body,
-      color: "#ffffffcc",
-    });
+    this.add.text(LEFT, y, "Worn (tap to take off):", TEXT.body);
     (["0", "1", "boots"] as const).forEach((k, n) => {
       const slot = k === "boots" ? "boots" : Number(k);
       const x = LEFT + 230 + n * 150;
+      inset(this, x, y - 6, 140, 40);
       const box = this.add
-        .rectangle(x, y - 6, 140, 40, 0x000000, 0.5)
+        .rectangle(x, y - 6, 140, 40, 0x000000, 0)
         .setOrigin(0)
-        .setStrokeStyle(2, 0xffffff, 0.4)
         .setInteractive({ useHandCursor: true });
       box.on("pointerdown", () => this.takeOffSlot(slot));
       const icon = this.add
@@ -224,7 +204,7 @@ export class PackScene extends Phaser.Scene {
         .setDisplaySize(28, 28)
         .setVisible(false);
       const label = this.add
-        .text(x + 38, y + 14, "", { ...TEXT.body, color: "#ffffff" })
+        .text(x + 38, y + 14, "", TEXT.body)
         .setOrigin(0, 0.5);
       this.worn.push({ slot, box, icon, label });
     });
@@ -262,21 +242,9 @@ export class PackScene extends Phaser.Scene {
     y: number,
     label: string,
     run: () => void,
-    fontSize = 18,
-  ): Phaser.GameObjects.Text {
-    const box = this.add
-      .rectangle(x, y, 94, 44, 0xa0482e, 1)
-      .setOrigin(0)
-      .setStrokeStyle(2, 0xffffff, 0.8)
-      .setInteractive({ useHandCursor: true })
-      .on("pointerdown", run);
-    return this.add
-      .text(x + 47, y + 22, label, {
-        ...textAt(fontSize),
-        color: "#ffffff",
-      })
-      .setOrigin(0.5)
-      .setData("box", box);
+    danger = false,
+  ): UiButton {
+    return button(this, x, y, 96, 44, label, run, { danger });
   }
 
   private moveCursor(by: number): void {
@@ -326,12 +294,12 @@ export class PackScene extends Phaser.Scene {
     this.trashAsked = this.trashAsked && this.selected === from;
     this.selected = undefined;
     this.splitting = false;
-    if (this.trashBox.getBounds().contains(p.worldX, p.worldY)) {
+    if (this.trashBtn.hit.getBounds().contains(p.worldX, p.worldY)) {
       this.trashSlotAt(from);
       return;
     }
     const to = this.cells.findIndex((c) =>
-      c.box.getBounds().contains(p.worldX, p.worldY),
+      c.slot.hit.getBounds().contains(p.worldX, p.worldY),
     );
     if (dropStack(this.state.inventory, from, to < 0 ? undefined : to)) {
       this.cursor = to;
@@ -413,8 +381,7 @@ export class PackScene extends Phaser.Scene {
       const stack = inv.slot(i);
       const picked = i === this.selected;
       const here = i === this.cursor;
-      c.box.setFillStyle(picked ? 0xf2d16b : 0x000000, picked ? 0.45 : 0.5);
-      c.box.setStrokeStyle(here ? 3 : 2, 0xffffff, here ? 1 : 0.3);
+      c.slot.set(picked ? "selected" : here ? "hover" : "empty");
       const toolId = stack ? toolOfId(splitQuality(stack.id).base) : undefined;
       const tier = toolId
         ? ((this.state.toolTiers as Record<string, number>)[toolId] ?? 0)
@@ -447,10 +414,9 @@ export class PackScene extends Phaser.Scene {
       w.icon.setVisible(key !== undefined);
       if (key) w.icon.setTexture(key).setDisplaySize(28, 28);
       const empty = w.slot === "boots" ? "Boots" : `Ring ${w.slot + 1}`;
-      w.label.setText(def?.name ?? empty).setAlpha(def ? 1 : 0.5);
+      w.label.setText(def?.name ?? empty).setAlpha(def ? 1 : 0.6);
     }
-    this.splitLabel.setText(this.splitting ? "Split: on" : "Split");
-    this.trashLabel.setText("Trash");
+    this.splitBtn.setLabel(this.splitting ? "Split: on" : "Split");
     const at = this.selected ?? this.cursor;
     const stack = inv.slot(at);
     if (this.flash !== undefined) {

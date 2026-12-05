@@ -10,6 +10,7 @@
  * is not the cell's bottom centre or that the game places by it. An optional
  * `"sizes": { key: [w, h] }` gives a picture smaller than its cell, at the cell's
  * top left: its texture is cut to that size (small decor stamps of mixed sizes).
+ * An optional `"slices": { key: [l, r, t, b] }` gives a picture's nine slice borders (the UI kit).
  * A recolourable people layer (`art/people/`, issue #1056) adds `"ramp"`, its
  * palette ramp's letter, and `"tones"`, that ramp's six colours (`#rrggbb`) for
  * steps 0 to 5, so the loader finds the ramp's pixels by colour and maps each
@@ -21,6 +22,7 @@ export interface NameFile {
   names: string[];
   anchors?: Record<string, [number, number]>;
   sizes?: Record<string, [number, number]>;
+  slices?: Record<string, [number, number, number, number]>;
   ramp?: string;
   tones?: string[];
 }
@@ -30,6 +32,12 @@ const isHex = (c: unknown): boolean =>
 
 const isPoint = (p: unknown): boolean =>
   Array.isArray(p) && p.length === 2 && p.every((n) => Number.isInteger(n));
+
+/** Nine slice borders as [left, right, top, bottom], in the picture's pixels. */
+export const isSlice = (p: unknown): boolean =>
+  Array.isArray(p) &&
+  p.length === 4 &&
+  p.every((n) => Number.isInteger(n) && (n as number) >= 0);
 
 /** Where a texture key came from: a sheet's name, or a code painter. */
 export const PAINTER = "painter";
@@ -61,6 +69,11 @@ export function isNameFile(value: unknown): value is NameFile {
         v.sizes !== null &&
         !Array.isArray(v.sizes) &&
         Object.values(v.sizes).every(isPoint))) &&
+    (v.slices === undefined ||
+      (typeof v.slices === "object" &&
+        v.slices !== null &&
+        !Array.isArray(v.slices) &&
+        Object.values(v.slices).every(isSlice))) &&
     (v.ramp === undefined ||
       (typeof v.ramp === "string" && /^[A-Za-z]$/.test(v.ramp))) &&
     (v.tones === undefined ||

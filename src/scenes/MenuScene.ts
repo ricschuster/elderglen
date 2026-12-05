@@ -5,7 +5,7 @@ import { isGuest } from "../net/session";
 import type { GameState } from "../core/save";
 import { escTaken } from "./escape";
 import { STATE_KEY } from "./state";
-import { TEXT } from "./ui-kit";
+import { closeButton, tab } from "./ui-kit";
 
 /** The tabs of the in-game menu, in Stardew's order (note 49). */
 export const MENU_TABS = [
@@ -46,7 +46,7 @@ export class MenuScene extends Phaser.Scene {
   private tab: MenuTab = "pack";
   /** The tabs shown: Animals and Special Items stay hidden until they have something (note 49). */
   private tabs: (typeof MENU_TABS)[number][] = [...MENU_TABS];
-  private boxes: Phaser.GameObjects.Rectangle[] = [];
+  private tabObjs: Phaser.GameObjects.GameObject[] = [];
 
   constructor() {
     super("menu");
@@ -56,7 +56,7 @@ export class MenuScene extends Phaser.Scene {
     this.tab = MENU_TABS.some((t) => t.key === data?.tab)
       ? (data!.tab as MenuTab)
       : "pack";
-    this.boxes = [];
+    this.tabObjs = [];
     const g = this.registry.get(STATE_KEY) as GameState | undefined;
     const hide = g ? hiddenTabs(g, isGuest()) : [];
     this.tabs = MENU_TABS.filter((t) => !hide.includes(t.key));
@@ -65,37 +65,8 @@ export class MenuScene extends Phaser.Scene {
   }
 
   create(): void {
-    const left = 8;
-    this.tabs.forEach((t, i) => {
-      const x = left + i * (TAB_W + TAB_GAP);
-      const box = this.add
-        .rectangle(x, 4, TAB_W, TAB_H, 0x2f4a35, 1)
-        .setOrigin(0)
-        .setStrokeStyle(2, 0xffffff, 0.6)
-        .setInteractive({ useHandCursor: true })
-        .setDepth(10);
-      box.on("pointerdown", () => this.show(t.key));
-      this.add
-        .text(x + TAB_W / 2, 4 + TAB_H / 2, t.label, {
-          ...TEXT.body,
-          color: "#ffffff",
-        })
-        .setOrigin(0.5)
-        .setDepth(11);
-      this.boxes.push(box);
-    });
-    // A touch screen has no Esc: a Close button ends the strip.
-    this.add
-      .rectangle(888, 4, 64, TAB_H, 0xa0482e, 1)
-      .setOrigin(0)
-      .setStrokeStyle(2, 0xffffff, 0.8)
-      .setInteractive({ useHandCursor: true })
-      .setDepth(10)
-      .on("pointerdown", () => this.close());
-    this.add
-      .text(920, 4 + TAB_H / 2, "X", { ...TEXT.body, color: "#ffffff" })
-      .setOrigin(0.5)
-      .setDepth(11);
+    // A touch screen has no Esc: a close button ends the strip.
+    closeButton(this, 872, 0, () => this.close());
     const kb = this.input.keyboard;
     kb?.on("keydown-ESC", () => {
       if (!escTaken(this)) this.close();
@@ -105,6 +76,27 @@ export class MenuScene extends Phaser.Scene {
     kb?.on("keydown-PAGE_DOWN", () => this.step(1));
     this.events.once("shutdown", () => this.scene.stop(this.tab));
     this.launchTab();
+  }
+
+  /** The strip: the current tab opens into the panel (bottom at 40, the panel's rim), the others sit lower. */
+  private drawTabs(): void {
+    this.tabObjs.forEach((o) => o.destroy());
+    this.tabObjs = [];
+    this.tabs.forEach((t, i) => {
+      const on = t.key === this.tab;
+      const x = 8 + i * (TAB_W + TAB_GAP);
+      const made = tab(
+        this,
+        x,
+        on ? 0 : 4,
+        TAB_W,
+        on ? TAB_H : TAB_H - 4,
+        t.label,
+        on,
+      );
+      made.hit.on("pointerdown", () => this.show(t.key));
+      this.tabObjs.push(made.hit, made.label);
+    });
   }
 
   private hooks(): TabHooks {
@@ -137,11 +129,7 @@ export class MenuScene extends Phaser.Scene {
     // put the tab above everything, then the strip above the tab.
     this.scene.bringToTop(this.tab);
     this.scene.bringToTop();
-    this.boxes.forEach((b, i) => {
-      const on = this.tabs[i]!.key === this.tab;
-      b.setFillStyle(on ? 0xa0482e : 0x2f4a35, 1);
-      b.setStrokeStyle(on ? 3 : 2, 0xffffff, on ? 1 : 0.6);
-    });
+    this.drawTabs();
   }
 
   private close(): void {

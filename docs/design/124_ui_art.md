@@ -186,3 +186,35 @@ clock, energy and the other pieces were looked at and left as they were. `ui-rev
 mock's first letter is bright vellum with an ink stroke, centred on the initial, and the name
 plate text is centred. Left for a leaf level pass: the twist's long straight runs between
 crossings (a curve would read more as a plait), the boss face detail, the initial's spandrels.
+
+U3a built 2026-12-05: the kit and the first three users. `src/scenes/ui-kit.ts` now has the
+named colours (`COLOR` for Phaser, `INK` for text): `ink` bark 1, `inkSoft` cream 1, `gold`
+gold 1, `danger` amber 1, `good` meadow 1 (all dark enough for vellum), `light` cream 4 and
+`outline` bark 0 (for text on the dark world). Pieces, in menu units at 4 units per art pixel:
+`panel(scene, x, y, w, h, kind?)` (panel or dialogue), `inset`, `slot(scene, x, y, state)`
+(returns `{ hit, set(state) }`, states empty, selected, hover; a pointer over it also shows
+hover), `button(scene, x, y, w, h, label, onClick, { danger?, disabled? })` (returns `{ hit,
+label, setLabel, setDisabled }`; pressed while down, the click fires on release over it),
+`tab(scene, x, y, w, h, label, on)` and `closeButton(scene, x, y, onClick)`. The loader now
+keeps each key's `slices` (`artSlice(key)` in `art-sheets.ts`, `slices` checked in
+`src/core/artsheets.ts`, test in `tests/artsheets.test.ts`). Panels and dialogue boxes are
+canvas textures composed at the needed art size and cached as `key@WxH`: corners, the four
+edge strips repeated whole, the flat middle tiled. Where the length does not hold whole 12
+pixel repeats, the leftover is clipped equally at both ends (the partial repeat sits next to
+each boss, whole repeats between), so on the 240 by 135 panel the partial repeats are 2 and 2 pixels
+wide on the top and bottom bands and 3 and 4 tall on the sides. Everything else is a Phaser nine slice at
+scale 4. Text styles now carry colour: `body`, `title` and `number` are `ink`, and `small` is
+20 px (the same as body) in `inkSoft`, so the difference is colour only and nothing is under
+20 px. `frame()` draws `panel()` over the whole box (the panel is the interactive backdrop),
+title and money in ink at y 44 and 48 clear of the top border, the message at x 48, and Close
+as a kit button at 808, 448 (it was in the border); `paintUiFrame` and the `ui-frame` key are
+gone. The menu strip uses `tab()`: the current tab is 0 to 40 tall so its last 3 rows land on
+the panel's rows 7 to 9, the others are 4 to 40 and sit lower; hit areas follow those boxes
+(a few units smaller than before); the X is `closeButton` at 872, 0. Pack: backpack cells are
+`slot()` (the keyboard cursor shows as hover), worn slots `inset()`, buttons `button()` at 96
+by 44 (Trash is danger, Projects now 20 px like the rest), stack counts `TEXT.number`, the
+hint footer moved up to y 410 (it sat in the bottom border). Left for U3b: the HUD. Left for
+U4: every other screen still draws dark rectangles, light text and its own buttons (the
+shop, skills, social, tooltip), and some run past the panel's 40 unit border, so the branch
+looks mixed until they move; the fixed positions of their titles and message line may want a
+look then.

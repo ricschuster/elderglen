@@ -1,9 +1,8 @@
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
-import { paintUiFrame, UI_FRAME_EDGE, UI_FRAME_KEY } from "./art";
 import { MENU_H, MENU_W, menuZoom } from "../core/view";
 import { dragFirst, isDrag } from "../core/dragscroll";
-import { TEXT } from "./ui-kit";
+import { button, panel, TEXT } from "./ui-kit";
 
 /**
  * A backdrop rectangle centred on the menu box and bigger than any window, so
@@ -379,7 +378,7 @@ export function closeWindow(scene: Phaser.Scene): void {
 }
 
 /**
- * The dim backdrop and close button every screen shares. As a menu tab it
+ * The panel and close button every screen shares. As a menu tab it
  * leaves the top strip to the tab bar, has no title or Close button of its
  * own, and lets the menu handle Esc.
  */
@@ -388,46 +387,17 @@ export function frame(
   title: string,
   onClose: () => void,
 ): { money: Phaser.GameObjects.Text; message: Phaser.GameObjects.Text } {
-  paintUiFrame(scene);
-  // The interactive backdrop blocks clicks to the scene behind. The frame
-  // image only draws the border over it.
-  scene.add
-    .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, 0x10201a, 1)
-    .setInteractive();
-  scene.add
-    .nineslice(
-      0,
-      0,
-      UI_FRAME_KEY,
-      undefined,
-      960,
-      540,
-      UI_FRAME_EDGE,
-      UI_FRAME_EDGE,
-      UI_FRAME_EDGE,
-      UI_FRAME_EDGE,
-    )
-    .setOrigin(0);
+  // The panel covers the whole box; it is also the interactive backdrop that
+  // blocks clicks to the scene behind.
+  panel(scene, 0, 0, 960, 540).setInteractive();
   const hosted = isHosted(scene);
-  if (!hosted)
-    scene.add.text(24, 16, title, { ...TEXT.title, color: "#ffffff" });
+  if (!hosted) scene.add.text(48, 44, title, TEXT.title);
   const money = scene.add
-    .text(720, hosted ? 54 : 22, "", { ...TEXT.body, color: "#ffe9a0" })
+    .text(720, hosted ? 54 : 48, "", TEXT.body)
     .setOrigin(0, 0);
-  const message = scene.add.text(24, 470, "", {
-    ...TEXT.body,
-    color: "#ffe9a0",
-  });
+  const message = scene.add.text(48, 466, "", TEXT.body);
   if (hosted) return { money, message };
-  const close = scene.add
-    .rectangle(836, 480, 100, 44, 0xa0482e, 1)
-    .setOrigin(0)
-    .setStrokeStyle(2, 0xffffff, 0.8)
-    .setInteractive({ useHandCursor: true });
-  close.on("pointerdown", onClose);
-  scene.add
-    .text(886, 502, "Close", { ...TEXT.body, color: "#ffffff" })
-    .setOrigin(0.5);
+  button(scene, 808, 448, 96, 44, "Close", onClose);
   scene.input.keyboard?.on("keydown-ESC", onClose);
   return { money, message };
 }
