@@ -17,17 +17,18 @@ export const cottageKey = (season: string): string =>
 export const HOUSE_TILE_IDS: readonly number[] = [7, 8, 9];
 
 /**
- * Where things are in the cottage picture (118 by 70, `art/buildings`), in its pixels:
- * the door's centre column (the doorstep runs 60 to 82), the bottom row of the walls,
+ * Where things are in the cottage picture (160 by 145, `art/buildings`, note 125 step 6;
+ * numbers from `art-source/objects/cottage2-spec.json`), in its pixels:
+ * the door's centre column (the doorstep runs 69 to 91), the bottom row of the walls,
  * the line a figure must be below to stand in front, and the solid part, the lower
  * roof, the walls and the step, whose tiles stay blocked. The upper roof is walked behind.
  */
 export const COTTAGE_ART: CottageArt = {
-  width: 118,
-  height: 70,
-  doorX: 71,
-  baseRow: 65,
-  solid: { x: 2, y: 22, w: 114, h: 48 },
+  width: 160,
+  height: 145,
+  doorX: 80,
+  baseRow: 140,
+  solid: { x: 2, y: 33, w: 156, h: 112 },
 };
 
 /**
@@ -39,13 +40,34 @@ export const COTTAGE_ART: CottageArt = {
  * no tile changes: they are look only.
  */
 export const COTTAGE_DETAILS = {
-  smoke: { x: 82, y: 1 },
+  smoke: { x: 106, y: 1 },
   windows: [
-    { x: 23, y: 50 },
-    { x: 93, y: 50 },
+    { x: 33, y: 114 },
+    { x: 113, y: 114 },
   ],
-  butt: { x: 3, feetY: 68, w: 15, h: 19 },
-  woodpile: { x: 104, feetY: 68, w: 18, h: 12 },
+  butt: { x: 6, feetY: 143, w: 15, h: 19 },
+  woodpile: { x: 136, feetY: 143, w: 18, h: 12 },
+} as const;
+
+/**
+ * Spots kept clean on the tier 0 picture for the later tiers' overlays (note 125 step 6
+ * rulings; rects in the picture's pixels, `tier` the house tier that draws there). Not
+ * drawn yet: the tier package reads these.
+ */
+export const COTTAGE_TIER_SPOTS = {
+  /** Tier 1: a second chimney left of the ridge, with its own smoke. */
+  secondChimney: { x: 46, y: 2, w: 11, h: 29, tier: 1, smoke: { x: 51, y: 1 } },
+  /** Tier 1: a window box under the right ground window's sill. */
+  windowBox: { x: 111, y: 126, w: 19, h: 6, tier: 1 },
+  /** Tier 2: the lit panes (15 by 7) of the two roof storey windows. */
+  dormers: [
+    { x: 33, y: 83, tier: 2 },
+    { x: 113, y: 83, tier: 2 },
+  ],
+  /** Tier 3: a cellar hatch at the wall foot between the left window and the door. */
+  cellarHatch: { x: 50, y: 130, w: 16, h: 10, tier: 3 },
+  /** Tier 3: a stone plinth along the wall foot. */
+  plinth: { x: 4, y: 134, w: 152, h: 7, tier: 3 },
 } as const;
 
 export interface CottageArt {

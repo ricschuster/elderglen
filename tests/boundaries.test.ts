@@ -36,14 +36,14 @@ describe("farm boundaries (note 119 step 11.3, the yard wall gone at 11.8a)", ()
   });
 
   it("stands the fence behind the house on the cliff's foot row, which already blocks", () => {
-    expect(b.fence).toEqual({ west: 57, east: 68, row: 3 });
+    expect(b.fence).toEqual({ west: 56, east: 69, row: 3 });
     const posts = kind("post");
     expect(posts.map((p) => p.cx - 0.5)).toEqual(
-      Array.from({ length: 12 }, (_, i) => 57 + i),
+      Array.from({ length: 14 }, (_, i) => 56 + i),
     );
     // Rails only between posts: the fence ends in a post at each end.
     expect(kind("rail").map((p) => p.cx)).toEqual(
-      Array.from({ length: 11 }, (_, i) => 58 + i),
+      Array.from({ length: 13 }, (_, i) => 57 + i),
     );
     for (const p of [...posts, ...kind("rail")]) {
       expect(p.row).toBe(3);
