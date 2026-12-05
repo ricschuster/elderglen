@@ -2,6 +2,7 @@ import { SLOT_COUNT, type Inventory } from "./inventory";
 import type { WalletMode } from "./players";
 import { seedId } from "./items";
 import { farmTypeById } from "./farmtypes";
+import type { PlayerLook } from "./look";
 import { maps } from "../content/maps";
 import { START_GRASS } from "./grass";
 import { grassFree } from "./sleep";
@@ -73,8 +74,9 @@ export function startGame(
   farmType?: string,
   random: () => number = Math.random,
   walletMode?: WalletMode,
+  look?: PlayerLook,
 ): GameState {
-  const g = newGame(farmType, walletMode);
+  const g = newGame(farmType, walletMode, look);
   giveStartKit(g.inventory, g.farmType);
   const map = maps.get(farmTypeById(g.farmType).map);
   g.grass.scatter(

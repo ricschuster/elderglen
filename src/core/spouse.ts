@@ -3,6 +3,7 @@ import { hostMarriage } from "./playerid";
 import { SPOUSE_PERK_HEARTS } from "./marriage";
 import { exVisitVillager } from "./exvisit";
 import { feedAll } from "./animals";
+import { fillBowl } from "./pet";
 import { dateOf } from "./calendar";
 import { absorbElderfruit, SOURCE_FLAGS } from "./elderfruit";
 import { festivalDayToday } from "./festivals";
@@ -312,6 +313,8 @@ export function spouseMorning(
   const id = spouseId(g);
   if (!id || g.day.clock.day <= g.marriage.weddingDay) return undefined;
   const fed = feedAll(g, undefined, false);
+  // The spouse fills the pet's water bowl on chore days (note 122).
+  fillBowl(g);
   return {
     watered: waterNearHouse(g, random),
     fed: fed.fed,

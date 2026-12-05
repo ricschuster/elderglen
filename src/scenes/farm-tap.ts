@@ -10,6 +10,7 @@ import { tapPick, tapUse } from "../core/tapuse";
 import { isTapperItem } from "../core/tapper";
 import { swapsOnTap } from "../core/chests";
 import { DEV_SPEED, PLAYER, SPEED } from "./farm-consts";
+import { petAtTile } from "./farm-pet";
 import type { FarmScene } from "./FarmScene";
 
 // Tap-to-move and tap input of the farm scene, moved out of FarmScene.ts
@@ -228,6 +229,7 @@ export function initTapInput(farm: FarmScene): void {
 /** True when a tap on the tile picks by hand: ripe crop, forage, fruit, or the horse. */
 export function tapHand(farm: FarmScene, tile: Vec): boolean {
   if (presentAt(farm.villagers, tile.x, tile.y)) return true;
+  if (petAtTile(farm, tile)) return true;
   if (tapPick(farm.state, farm.map, tile.x, tile.y)) return true;
   const spot = farm.horseSpot();
   return (

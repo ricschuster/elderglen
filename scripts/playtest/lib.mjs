@@ -525,7 +525,7 @@ export class Bot {
   async dismissModals() {
     for (let i = 0; i < 3; i++) {
       const open = await this.p.evaluate(() =>
-        ["greencoat", "cave-choice", "orders"].filter((k) =>
+        ["greencoat", "cave-choice", "orders", "name-horse"].filter((k) =>
           window.__game.scene.isActive(k),
         ),
       );

@@ -14,6 +14,7 @@ import { deserialize, newGame, serialize } from "../src/core/save";
 import { startGame } from "../src/core/toolbar";
 import { MIXED_SEED } from "../src/core/weeds";
 import { seedId } from "../src/core/items";
+import { DEFAULT_LOOK } from "../src/core/look";
 import { sleep } from "../src/core/sleep";
 import { sweep } from "./helpers/sweep";
 
@@ -92,6 +93,35 @@ it("gives Standard's pine stand 2 by 2 logs, one flag each", () => {
 });
 
 describe("a new game by farm type", () => {
+  it("saves the look and loads old saves with the default", () => {
+    const look = {
+      ...DEFAULT_LOOK,
+      name: "Ada",
+      farmName: "Glen",
+      body: "elf-f" as const,
+    };
+    const g = startGame("standard", Math.random, undefined, look);
+    const back = deserialize(serialize(g))!;
+    expect(back.look.name).toBe("Ada");
+    expect(back.look.body).toBe("elf-f");
+    const raw = JSON.parse(serialize(g));
+    delete raw.look;
+    expect(deserialize(JSON.stringify(raw))!.look).toEqual(DEFAULT_LOOK);
+  });
+
+  it("saves the pet and loads old saves with a fresh one", () => {
+    const g = startGame("standard", Math.random);
+    g.pet.arrived = true;
+    g.pet.name = "Pip";
+    g.pet.friendship = 340;
+    g.pet.bowlFull = true;
+    const back = deserialize(serialize(g))!;
+    expect(back.pet).toEqual(g.pet);
+    const raw = JSON.parse(serialize(g));
+    delete raw.pet;
+    expect(deserialize(JSON.stringify(raw))!.pet.arrived).toBe(false);
+  });
+
   it("is Standard unless told otherwise", () => {
     expect(newGame().farmType).toBe("standard");
     expect(startGame().inventory.count(seedId("parsnip"))).toBe(15);

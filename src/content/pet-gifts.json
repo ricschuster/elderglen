@@ -1,0 +1,19 @@
+{
+  "cat": [
+    { "item": "reedling", "weight": 3 },
+    { "item": "brookslip", "weight": 3 },
+    { "item": "feather", "weight": 2 }
+  ],
+  "dog": [
+    { "item": "clay", "weight": 4 },
+    { "item": "wood", "weight": 4 },
+    { "item": "stone", "weight": 4 },
+    { "item": "old-seed-packet", "weight": 1 }
+  ],
+  "fox": [{ "item": "@season-forage", "weight": 1 }],
+  "beaver": [
+    { "item": "wood", "weight": 4 },
+    { "item": "hardwood", "weight": 2 },
+    { "item": "clay", "weight": 3 }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "keeper": "dilly",
+  "lines": [
+    "Morning! I had a little one at the farmstead who needs a home.",
+    "They took to your look right away. Will you keep them?",
+    "Give them a name."
+  ],
+  "named": "{name}! That suits them. Look after each other.",
+  "petFirst": "{name} leans into your hand.",
+  "petAgain": "{name} has had plenty of fuss for one day."
+}

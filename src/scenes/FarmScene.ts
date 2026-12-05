@@ -277,7 +277,14 @@ import { greenhouseHolds } from "../core/greenhouse";
 import { houseHolds, houseSpouse, isHouseMap } from "../core/house";
 import { SELECTED_KEY, STATE_KEY } from "./state";
 import { placedChestTip } from "../core/itemtip";
-import {} from "./art";
+import { paintLook } from "./art";
+import { paintPet } from "./art-pet";
+import {
+  type PetActor,
+  maybeStartArrival,
+  petAction,
+  syncPet,
+} from "./farm-pet";
 import { pickupRadius } from "../core/ground";
 import { Hud } from "./hud";
 import { PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
@@ -299,7 +306,7 @@ import {
   ZOOM_MAX,
   ZOOM_MIN,
 } from "../core/view";
-import { makePlaceholderTextures } from "./placeholder-textures";
+import { makePlaceholderTextures, PLAYER_KEY } from "./placeholder-textures";
 import { guestMayOpen } from "../core/menupages";
 import type { ScreenRef } from "../core/screens";
 import type { ShopStock } from "../core/shopoffers";
@@ -538,6 +545,12 @@ export class FarmScene extends Phaser.Scene {
   burnDebt = 0;
   /** True while the naming dialog is open for the first ride. */
   private namingHorse = false;
+  /** The pet on this map, the arrival scene flag, its naming callback and where it starts (note 122). */
+  petActor?: PetActor;
+  petBowl?: Phaser.GameObjects.Image;
+  petScene = false;
+  petNaming?: { finish: () => void };
+  petStart?: { x: number; y: number };
   /** The horse under the rider while mounted (a placeholder block). */
   private steed!: Phaser.GameObjects.Image;
   animalImages: Phaser.GameObjects.Image[] = [];
@@ -598,6 +611,9 @@ export class FarmScene extends Phaser.Scene {
 
   init(data: Partial<SceneData>): void {
     this.state = this.registry.get(STATE_KEY) as GameState;
+    // The saved look (cached: a repaint only when the look differs from the last paint).
+    paintLook(this, PLAYER_KEY, this.state.look);
+    paintPet(this, this.state.look.pet);
     this.net = currentSession();
     // A new map load is a new entry: the next area test offers its event (note 62, point 6).
     this.eventTile = "";
@@ -632,6 +648,10 @@ export class FarmScene extends Phaser.Scene {
       (this.registry.get(SELECTED_KEY) as number | undefined) ?? 0;
     this.leaving = false;
     this.marching = false;
+    this.petActor = undefined;
+    this.petBowl = undefined;
+    this.petScene = false;
+    this.petNaming = undefined;
     this.ladderArmed = true;
     this.exitArmed = false;
     this.floor = mineFloorOf(this.mapId);
@@ -986,6 +1006,7 @@ export class FarmScene extends Phaser.Scene {
     });
 
     this.initZoomControl();
+    this.time.delayedCall(700, () => maybeStartArrival(this));
 
     // The mouse (note 46): moving the cursor hands it the aim, left-click uses
     // the held tool, right-click is Action. Touch pointers never count, and
@@ -1117,6 +1138,7 @@ export class FarmScene extends Phaser.Scene {
       // back, so wake at home.
       if (isAreaMap(this.mapId) && areaOf(this.state) === undefined)
         return this.travel("farm", "from_house");
+      if (this.petNaming) return this.petNaming.finish();
       if (this.namingHorse) {
         this.namingHorse = false;
         return this.getOn();
@@ -1217,13 +1239,14 @@ export class FarmScene extends Phaser.Scene {
     this.drawGlow();
     updateBombs(this, dt);
     this.syncVillagers(undefined, dt);
+    syncPet(this, dt);
     if (this.net) {
       pollFestivalNet(this);
       updateHuntView(this);
     } else updateHunt(this, dt);
     this.checkHeartEvent();
     this.checkWedding();
-    const marching = updateParade(this, dt);
+    const marching = updateParade(this, dt) || this.petScene;
     if (marching) cancelTap(this);
     const parts = updateParts(this);
     const stick = marching ? { x: 0, y: 0 } : this.controls.vector();
@@ -2690,7 +2713,7 @@ export class FarmScene extends Phaser.Scene {
 
   /** Use the held tool on the tile the player faces. Services are Action's. */
   use(): void {
-    if (this.leaving || this.marching) return;
+    if (this.leaving || this.marching || this.petScene) return;
     if (this.useDoor()) return;
     if (isGuest()) return this.guestUse();
     if (this.state.animals.mounted) {
@@ -2941,6 +2964,7 @@ export class FarmScene extends Phaser.Scene {
     const spot = this.horseSpot();
     if (spot && spot.x === front.x && spot.y === front.y) return this.getOn();
     if (this.meetVillager(front)) return;
+    if (petAction(this, front)) return;
     // A guest's mailbox is theirs: the host reads only the farm's own (note 110).
     const post = this.map.serviceAt(front.x, front.y);
     if (post?.kind === "mailbox" && cabinOwnerOfId(post.id) !== undefined) {

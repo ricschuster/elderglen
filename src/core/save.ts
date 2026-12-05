@@ -14,6 +14,7 @@ import {
   saveAnimals,
   type AnimalsState,
 } from "./animals";
+import { loadPet, newPet, savePet, type PetState } from "./pet";
 import { Day } from "./day";
 import { Farm } from "./farm";
 import { Trees, type Tree } from "./trees";
@@ -48,6 +49,7 @@ import { Shrine, type ShrineSave } from "./shrine";
 import { ShippingBin, type BinLine, type BinSave } from "./shipping";
 import { maps } from "../content/maps";
 import { DEFAULT_FARM_TYPE, farmTypeById } from "./farmtypes";
+import { DEFAULT_LOOK, parseLook, type PlayerLook } from "./look";
 import { ForageField, type ForageSave } from "./forage";
 import { ARTIFACT_AREAS, ArtifactSpots } from "./artifacts";
 import { homeWorld, newAreas, type World } from "./areas";
@@ -118,6 +120,8 @@ import { loadGuestFields, type BuildRule } from "./buildrule";
 export interface WorldState {
   /** The farm type id, chosen at a new game and never changed (`core/farmtypes.ts`). */
   farmType: string;
+  /** The look, names and pet chosen on the new game screen (`core/look.ts`, note 121). */
+  look: PlayerLook;
   day: Day;
   farm: Farm;
   /** Trees and stumps on the farm. */
@@ -207,6 +211,8 @@ export interface WorldState {
   houseRenos: string[];
   /** The coop, its animals and the hay silo (note 23). */
   animals: AnimalsState;
+  /** The one pet of the farm (note 122). */
+  pet: PetState;
   /** Today's weather. */
   weather: Weather;
   /** Tomorrow's weather, known a day ahead (the forecast). */
@@ -308,6 +314,7 @@ export const START_MONEY = 500;
 export function newGame(
   farmType: string = DEFAULT_FARM_TYPE,
   walletMode: WalletMode = "shared",
+  look: PlayerLook = DEFAULT_LOOK,
 ): GameState {
   const farmMap = maps.get(farmTypeById(farmType).map);
   const day = new Day();
@@ -316,6 +323,7 @@ export function newGame(
   const world = {
     players,
     farmType: farmTypeById(farmType).id,
+    look: parseLook(look),
     day,
     farm: new Farm(),
     greenhouse: new Farm(true),
@@ -346,6 +354,7 @@ export function newGame(
     houseBuild: undefined,
     houseRenos: [],
     animals: newAnimals(),
+    pet: newPet(),
     weather: "sunny",
     tomorrow: "sunny",
     endSeen: false,
@@ -402,6 +411,8 @@ interface SaveData {
   version: number;
   /** Absent in saves made before farm types: Standard. */
   farmType?: string;
+  /** Absent in older saves: the default look. */
+  look?: unknown;
   day: number;
   /** Can be negative while exhausted (note 07). */
   energy: number;
@@ -517,6 +528,8 @@ interface SaveData {
   houseRenos?: string[];
   /** Absent in saves made before animals. */
   animals?: AnimalsState;
+  /** Absent in saves made before the pet. */
+  pet?: unknown;
   weather: Weather;
   /** Absent in saves made before the forecast existed. */
   tomorrow?: Weather;
@@ -702,6 +715,7 @@ export function serialize(
   const data: SaveData = {
     version: SAVE_VERSION,
     farmType: g.farmType,
+    look: g.look,
     day: g.day.clock.day,
     energy: g.day.energy.current,
     ...(g.day.energy.wasExhausted ? { exhausted: true } : {}),
@@ -804,6 +818,7 @@ export function serialize(
     houseBuild: g.houseBuild ? { ...g.houseBuild } : undefined,
     houseRenos: [...g.houseRenos],
     animals: saveAnimals(g.animals),
+    pet: savePet(g.pet),
     weather: g.weather,
     tomorrow: g.tomorrow,
     endSeen: g.endSeen,
@@ -1032,6 +1047,8 @@ export function deserialize(text: string): GameState | undefined {
 
   const g = newGame(
     typeof raw.farmType === "string" ? raw.farmType : DEFAULT_FARM_TYPE,
+    "shared",
+    parseLook(raw.look),
   );
   if (isCount(raw.elderfruit)) {
     g.elderfruit = Math.min(raw.elderfruit, ELDERFRUIT_TOTAL);
@@ -1349,6 +1366,7 @@ export function deserialize(text: string): GameState | undefined {
       g.houseBuild = { tier, daysLeft };
   }
   g.animals = loadAnimals(raw.animals);
+  g.pet = loadPet(raw.pet);
   if (WEATHERS.includes(raw.tomorrow as Weather))
     g.tomorrow = raw.tomorrow as Weather;
   g.endSeen = raw.endSeen === true;

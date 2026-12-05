@@ -46,7 +46,7 @@ import {
 import { handOnMachine, loadMachine, placeMachine } from "./machines";
 import { machineById } from "./processing";
 import { isLiftTool, type Held } from "./toolbar";
-import { fillCan } from "./canwater";
+import { fillCan, spendCanWater } from "./canwater";
 import { toolAway } from "./upgrades";
 import {
   GARDEN_POT,
@@ -60,6 +60,8 @@ import {
   potInUse,
   waterPot,
 } from "./gardenpot";
+
+import { bowlTile, fillBowl } from "./pet";
 
 const fail = (reason: string): Outcome => ({ ok: false, reason });
 
@@ -105,6 +107,17 @@ export function useHeld(
   if (held.kind === "tool" && held.tool === "can" && map.isWater(x, y)) {
     fillCan(g);
     return { ok: true, note: "You fill the can." };
+  }
+  // The can on the pet's water bowl by the farmhouse door (note 122).
+  if (held.kind === "tool" && held.tool === "can" && g.pet.arrived) {
+    const bowl = bowlTile(map);
+    if (bowl && bowl.x === x && bowl.y === y) {
+      if (g.day.over) return fail("exhausted");
+      if (g.pet.bowlFull) return fail("the bowl is full");
+      if (!spendCanWater(g)) return fail("can empty");
+      fillBowl(g);
+      return { ok: true, note: `You fill ${g.pet.name}'s bowl.` };
+    }
   }
   const pot = useOnPot(g, map, held, x, y);
   if (pot) return pot;
