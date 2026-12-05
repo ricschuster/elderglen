@@ -151,3 +151,24 @@ number or map changes.
   Stray light pixels on the outline went to step 1; the warnings left are deliberate (wheat
   stems and the sheaf twine, corn silk and tassels, the melon, tomato and pepper flowers). The
   PNGs are the source now: `crops-seed.py` refuses to write the eight summer crops too.
+- **C4, the fall crops, structure pass (2026-12-05).** Pumpkin, eggplant, sweet potato, beet,
+  cranberry, artichoke and ember berry in `art-source/crops/` (stages, ripe, `icon-<id>`,
+  `mini-<id>`), written by `crops-seed.py` (new helpers: `seedling3`, the three leaf stage 1
+  of C3b, `berry`, a 2 by 2 outlined berry, `trumpet`, the pumpkin flower, and `scaly`, the
+  artichoke bud). `CROP_GROUPS` gains `fall`: `art/crops/stages-fall.png` (38 keys) and seven
+  more icons in `art/items/items-crops.png`. `crops-review.py --tag c4` writes
+  `crops-c4-4x.png` and `crops-c4-1x2x.png`. No new ramp. Judgement calls: the beet root and
+  its stalks and veins are on `cloth` (a deep crimson that no variant changes), so the beet
+  parts from the radish on `fruit`; the sweet potato tubers are `fruit` with an `amber`
+  outline and highlight (rosy orange), on purple `root` runners; the eggplant stems and
+  flowers are `root`, its flowers on the last stage (it regrows, so they show after picking);
+  the pumpkin is three outlined `amber` lobes so the ribs show, its vine has `gold` trumpet
+  flowers on stage 5; cranberry twigs are `cream` 1 under small dark leaves; the artichoke
+  leaves are `sage` with a light midrib, a small green bud on stage 4 and the full scaly bud
+  (green bracts, `root` tips) when ripe; the ember berry is a slender shrub on dark `root`
+  stems, its ripe berries `amber` with `gold` hearts and a `fruit` outline, three `gold`
+  spark pixels around them. Left for the shape pass (C4b): the pumpkin leaves read as spades
+  on visible stalks and still cover the cell on stages 4 and 5 (want rounder, lobed, lower
+  leaves); the sweet potato leaves are small domes; the artichoke leaves on stages 3 and 4
+  form a wall; the outline warnings are the one pixel stems, veins and runners, the tuber's
+  `amber` outline and the ember berries' `gold` hearts.
