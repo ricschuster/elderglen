@@ -84,21 +84,28 @@ and the screen still fail, because nobody owns the screen. Proposal:
   player is darker still. Check in grey.
 - **S2. Value range.** Each screen spans about value 0.15 to 0.95, with at least about a
   tenth of pixels above 0.8. Saturation may stay muted (note 117); the range may not.
-- **S3. One pixel size.** World zoom only at whole numbers; the HUD drawn at the same pixel
-  size as the world or a whole multiple; one pixel font in two sizes at most.
+- **S3. One pixel size.** The default world zoom lands on a whole number; percent zoom stays
+  (owner, 2026-12-05) and its in-between steps are smoothed or accepted (open). The HUD
+  drawn at the same pixel size as the world or a whole multiple; one pixel font in two
+  sizes at most.
 - **S4. Few big shapes.** A screen reads as a handful of large masses (a building, a stand
   of trees, a field) on calm ground; small decoration bunches at edges and paths.
 - **S5. Organic ground shapes.** Area edges wander off the tile grid in outline (the dual
   grid allows it); no straight runs longer than about four tiles unless built (a wall, a bed).
 - **S6. Everything standing casts a shadow**, the same soft shape and direction.
 
-## Open questions for the owner
+## Owner answers (2026-12-05)
 
-1. The value range: widen it inside note 117's muted palette (S1, S2), or go back toward
-   Stardew's saturation as well?
-2. Whole number zoom (S3): this changes the zoom setting and may change the default zoom on
-   desktop (2 now). Is a closer default view (3) wanted?
-3. Key frames (B): agreed as the start of each place's build?
+1. **Value range:** the owner likes the earthy look but will drop it if it does not work.
+   Mocks of both ways from one game frame (ground and objects recoloured apart, a filter
+   on a screenshot, not real art): `art-source/build/review/mock-sheet.png` (today, earthy
+   with a wide value range, Stardew-like saturation), `mock-sheet-values.png` in grey, and
+   full size `mock-today.png`, `mock-earthy.png`, `mock-stardew.png`. Measured: value spread
+   0.13 today, 0.21 in both mocks; light pixels 2% to 25%. Waiting on the owner's pick.
+2. **Zoom:** the owner wants percent zoom as in Stardew. The game already has it (75 to 200
+   percent, steps of 5, note 64). The open part is what to do about uneven pixels between
+   whole numbers; see S3.
+3. **Key frames (B): agreed.** Every place's build starts from a key frame the owner approves.
 
 ## Checks
 
