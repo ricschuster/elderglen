@@ -382,6 +382,26 @@ call, not made here). The other maps' starting litter is not bunched (the script
 farm only). Weeds that spread during the season (`weeds.endDay`) still pick tiles at
 random. The wildflower decor (`grassDecor`) is package 5b.
 
+### Step 5b built (2026-12-05)
+
+The wildflower clumps follow the same rule as the litter (K3, S4). In `meadowDecor`
+(`src/core/meadows.ts`) a px clump outside a meadow patch is now kept only within
+`MEADOW.strayReach` (2) tiles of an edge, with the chance of its distance (`strayEdge`: 0.10
+at 1, 0.04 at 2); open grass further out has none. An edge is any tile that is not open
+grass (path, wall, water, tree, building) or is field earth, measured with `edgeDistance`
+from `litterbunch.ts`, so there is no second edge finder. Clumps inside patches, the
+meadows' own clumps and the tufts (which never strayed) are unchanged; `grassDecor` and px
+are untouched. Seeded by map id as before. Tests in `tests/meadows.test.ts`: no stray
+beyond 2 tiles, all px clumps inside patches kept, same output per run.
+
+Screen check (C), the farm at 3x, before and after: identical to the printed digit
+(spread 0.20, over 0.8 8%, under 0.3 13%, saturation over 0.7 21%), as the strays are few.
+Review picture (git ignored): `art-source/build/review/flowers-edge-compare.png`, before
+left, after right.
+
+Follow-ups: the strays' chance (0.10, 0.04) is a first guess for the owner's look; the
+meadow patches themselves may sit on open grass by design (note 120).
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in

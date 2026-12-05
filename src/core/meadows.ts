@@ -26,6 +26,7 @@ import {
   type HasCell,
   type PlacedDecor,
 } from "./grasstones";
+import { edgeDistance } from "./litterbunch";
 import { seeded } from "./rng";
 import decorRules from "../../art-source/terrain/dualgrid-rules.json";
 import meadowStamps from "../../art-source/terrain/meadow-stamps.json";
@@ -86,6 +87,13 @@ export const MEADOW = {
   farmland: 0.6,
   /** A px clump outside every patch is kept with this chance: the rare stray flower. */
   stray: 0.06,
+  /**
+   * Note 125 step 5b: a stray clump stays only within `strayReach` tiles of an edge (a tile
+   * that is not open grass: path, wall, water, tree, building, field), kept with the chance
+   * of its distance, 1 then 2. Open grass further out has none.
+   */
+  strayReach: 2,
+  strayEdge: [0.1, 0.04],
   /** The meadow's own clumps: a square grid of this many pixels, kept by density times `chance`. */
   spacing: 8,
   chance: 1.5,
@@ -261,10 +269,26 @@ export function meadowDecor(
   const spec = decorRules.decor.grass;
   const strays = stringSalt(`${mapId}:meadow:stray`);
   const placed: PlacedDecor[] = [];
+  // Tiles from the nearest non-grass tile, by the litter rule's own `edgeDistance`.
+  const feature = new Uint8Array(width * height);
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++)
+      if (!grass(x, y) || map.farmland?.(x, y)) feature[y * width + x] = 1;
+  const edgeDist = edgeDistance({
+    width,
+    height,
+    feature,
+    forbidden: new Uint8Array(width * height),
+  });
   for (const d of grassDecor(width, height, grass, mapId, sizes)) {
-    const inPatch = densityAt(density, width, d, sizes[d.stamp]!) > 0;
-    const keep =
-      inPatch || variantHash(d.x, d.y, strays) / 0xffffffff < MEADOW.stray;
+    const s = sizes[d.stamp]!;
+    const inPatch = densityAt(density, width, d, s) > 0;
+    const tx = Math.floor((d.x + s.width / 2) / CELL);
+    const ty = Math.floor((d.y + s.height / 2) / CELL);
+    const dist = Math.max(1, edgeDist[ty * width + tx] ?? 255);
+    const chance =
+      dist <= MEADOW.strayReach ? (MEADOW.strayEdge[dist - 1] ?? 0) : 0;
+    const keep = inPatch || variantHash(d.x, d.y, strays) / 0xffffffff < chance;
     if (keep) placed.push(d);
   }
   const w = width * CELL;
