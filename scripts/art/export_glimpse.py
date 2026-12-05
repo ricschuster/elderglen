@@ -62,17 +62,9 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   step 11.3; the wall pictures unused since the yard wall
                                   went at step 11.8a), each bottom centre, anchored there;
                                   a sheet of its own
-  art/objects/crops-spring        crop-spring-<leaf, root, corn, grain>-<0, 0-wet, 1, 2, 3>
-                                  (16 by 24): the generic crop stages, the leaf set and
-                                  the root set (note 119 step 11.4), the corn and grain
-                                  stalk sets (step 12.2), and bin-spring (16 by 18), the
-                                  shipping bin, each bottom centre, anchored there; then
-                                  crop-spring-<set>-3-tint, the ripe stage's tint
-                                  mask: opaque where the ripe picture is on the `root`
-                                  ramp (the root set: its root, rows 17 and below, not
-                                  the stems), red channel the ramp step times 51, so the
-                                  game swaps in the crop's own colour step by step and
-                                  the leaves and outlines stay as drawn; a sheet of its own
+  art/objects/crops-spring        bin-spring (16 by 18), the shipping bin, bottom centre,
+                                  anchored there (the generic crop stages it once held
+                                  went with note 123 package C7); a sheet of its own
   art/objects/lilies-spring       lily-spring-<a..e> (note 119 step 11.5): the pond's lily
                                   pads, a large, a medium and a small pad, a large pad
                                   with a flower and a medium one with a bud, anchored at
@@ -271,15 +263,8 @@ BOUNDARY = [
     ("boundary-spring-hedge-end-l", "objects/hedgerow-end-l.png"),
     ("boundary-spring-hedge-end-r", "objects/hedgerow-end-r.png"),
 ]
-# The generic crop stages and the shipping bin (step 11.4). Stage 3 of the leaf set is
-# crop-3-ripe.png (crop-3 with fruits on the root ramp, crop-ripe-seed.py).
-CROPS = [
-    (f"crop-spring-{kind}-{stage}", f"objects/{src}-{stage}.png")
-    for kind, src in (("leaf", "crop"), ("root", "root"), ("corn", "corn"), ("grain", "grain"))
-    for stage in ("0", "0-wet", "1", "2", "3")
-]
-CROPS = [(k, p.replace("crop-3.png", "crop-3-ripe.png")) for k, p in CROPS]
-CROPS.append(("bin-spring", "objects/bin.png"))
+# The shipping bin (step 11.4); the crop art is exported by crop_art below.
+CROPS = [("bin-spring", "objects/bin.png")]
 # The crop art (note 123): crop ids by group, one stages sheet each (art/crops/
 # stages-<group>.png); the summer, fall and flower groups add an entry when drawn. The
 # shared sown pictures go into the spring sheet.
@@ -305,10 +290,6 @@ AMBIENT = [
     # The chimney smoke puffs and one window's lit panes (step 12.15, cottage-details-seed.py).
     (f"smoke-spring-{n}", f"objects/smoke-{n}.png") for n in "abc"
 ] + [("cottage-lit-spring", "objects/cottage-lit.png")]
-# Ripe pictures whose root ramp pixels take the crop's colour: (kind, first tinted row).
-# The root set's stems are on the root ramp too; only its root, from row 17, is tinted.
-TINTS = [("leaf", 0), ("root", 17), ("corn", 0), ("grain", 0)]
-
 # Ground sheets: (ground, source sheet, recolour ground in the rules or None).
 GROUNDS = [
     ("grass", "terrain/grass-spring.png", "grass"),
@@ -416,38 +397,16 @@ def tree_parts(pal):
 
 
 def crops(pal):
-    """The crop stages and the bin, then each ripe picture's tint mask (step 11.4)."""
+    """The shipping bin (step 11.4), a sheet of its own."""
     pics = [px.read_indexed(source(p)) for _, p in CROPS]
-    by_key = dict(zip((k for k, _ in CROPS), pics))
-    root = np.array([px.RAMP_OF[i] == "root" for i in range(len(px.NAMES))])
-    step = np.array([px.STEP_OF[i] or 0 for i in range(len(px.NAMES))])
-    masks = []
-    for kind, top in TINTS:
-        idx = by_key[f"crop-spring-{kind}-3"]
-        tint = root[idx]
-        tint[:top] = False
-        if not tint.any():
-            raise SystemExit(f"crops: the {kind} ripe picture has no root ramp pixels")
-        masks.append((f"crop-spring-{kind}-3-tint", tint, step[idx]))
-    cells = pics + [m.astype(np.uint8) for _, m, _ in masks]
-    cell = (max(c.shape[1] for c in cells), max(c.shape[0] for c in cells))
-    sheet, offsets = pack(cells, cell)
-    rgba = px.to_rgba(sheet, pal)
-    cols = min(COLUMNS, len(cells))
-    for k, ((_, tint, st), (ox, oy)) in enumerate(zip(masks, offsets[len(pics):])):
-        n = len(pics) + k
-        x, y = (n % cols) * cell[0] + ox, (n // cols) * cell[1] + oy
-        h, w = tint.shape
-        out = np.zeros((h, w, 4), np.uint8)
-        out[tint] = np.stack([st[tint] * 51, 0 * st[tint], 0 * st[tint],
-                              0 * st[tint] + 255], axis=1)
-        rgba[y:y + h, x:x + w] = out
-    names = [k for k, _ in CROPS] + [k for k, _, _ in masks]
+    cell = (max(c.shape[1] for c in pics), max(c.shape[0] for c in pics))
+    sheet, offsets = pack(pics, cell)
     anchors = {}
-    for key, c, (ox, oy) in zip(names, cells, offsets):
+    for (key, _), c, (ox, oy) in zip(CROPS, pics, offsets):
         h, w = c.shape
         anchors[key] = [w // 2 + ox, h - 1 + oy]
-    write("objects", "crops-spring", rgba, cell, names, anchors)
+    write("objects", "crops-spring", px.to_rgba(sheet, pal), cell,
+          [k for k, _ in CROPS], anchors)
 
 
 def ground(g, src, recolour, rules, pal):

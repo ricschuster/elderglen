@@ -268,3 +268,17 @@ number or map changes.
   as the tan). `mini-zinnia.png` is now a round bloom with a gold centre, and `icon-dahlia.png`
   is lightened to the C5b ripe bloom (mostly `root` steps 5 and 4). Review images:
   `art-source/build/review/seeds-c6b-1x.png` and `seeds-c6b-4x.png`.
+- **C7, the clean up (2026-12-05).** Retired: the generic crop sets (`src/core/croplook.ts`,
+  `src/scenes/art-cropstages.ts`, `tests/croplook.test.ts`, the `crop-spring-<set>-*` keys and
+  their tint masks and the export code for both), the placeholder `art/crops/crops-stages.png`
+  and `.json` (read only through `cropKey`), `cropKey`, `stageOf` and `CROP_STAGES` in `art.ts`,
+  and the generic and placeholder fallbacks in `farm-draw.ts` and `iconKey`. `hasCropArt` went
+  too: every crop has a sheet, so beds and pots always draw `cropArtKey` (a crop id with no
+  art would now show a missing texture, which is the right loud failure). The source PNGs of
+  the generic sets (`crop-1` to `crop-3`, `root-*`, `corn-*`, `grain-*`, their 4x reviews) were
+  deleted from `art-source/objects/`. Stayed: `crop-0.png` and `crop-0-wet.png` (the shared
+  sown picture's source, read by the C1 export), `root-0-wet.png` (still loaded by the old
+  `style-target` scripts), `legacy/*-seed.py`, and the `crops-<season>` sheets, which now
+  hold only `bin-spring` and its season variants (renaming the sheet would touch the bin's
+  loading for no gain). The season-key test in `artseason.test.ts` uses a lily key instead of
+  a crop key. `scripts/wiki/shots.mjs` draws only the new growth strip.
