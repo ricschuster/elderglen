@@ -1,4 +1,4 @@
-import { dateText } from "./calendar";
+import { dateOf, dateText, WEEKDAYS } from "./calendar";
 import { festivalToday } from "./festivals";
 import { isBirthday } from "./friendship";
 import { VILLAGERS } from "./villagers";
@@ -36,6 +36,11 @@ export function clockLines(
   time: string,
 ): { date: string; time: string } {
   return { date: dateText(day), time };
+}
+
+/** The date for the panel's date box, such as "Wed. 17": the season shows as an icon. */
+export function shortDate(day: number): string {
+  return `${WEEKDAYS[(day - 1) % WEEKDAYS.length]}. ${dateOf(day).dayOfSeason}`;
 }
 
 /** Gold with a unit, for its own box. */

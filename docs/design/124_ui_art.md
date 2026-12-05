@@ -339,3 +339,16 @@ choice buttons over the covered box. Lobby: the Join button ran past the inset a
 shrine and ice-hunt lines still use the HUD message line (other paths than `meet()`); the portrait
 is still the sprite crop; the initial is the drawn piece with a gold letter laid over it, so a
 real illuminated letter set would replace it; the player's heart event lines have no portrait.
+
+- **P1, HUD top right (2026-12-05).** Layout after Stardew's, our own pixels and look: one oak
+  frame (`ui-clock`, 300 by 168) with a tall dome dial left (`ui-dial-big`, 26 by 30 art pixels,
+  104 by 120 units, sun left, moon and stars right, hand drawn in code from the dome's base
+  centre, 10 art pixels long) and three stacked vellum insets right: date ("Wed. 17", new
+  `shortDate`), an icon row (weather, season, event) and time. Under it the money bar (`ui-clock`
+  at half scale, 300 by 68) with the new `ui-coin` (9 by 9) and the number in 40 px danger red,
+  without the old "g" unit. Date and time are 30 px (was 20). `PANEL_W` 300 (was 240),
+  `PANEL_BOTTOM` 248 (was 132), so the stacked buttons start lower. Pieces are drawn by
+  `art-source/ui/ui-hud-seed.py` (the U2 seed stays frozen) and added to the UI sheet; the shape
+  pass is still to come. Contrast, from `art-source/ui/ui-contrast.py` (WCAG, text on the face
+  it sits on): date and time ink on inset 9.45; money digits danger on clock face 5.31; tooltip
+  ink 9.06; small text (`inkSoft` on vellum) 3.69, under 4.5, left for the next package.

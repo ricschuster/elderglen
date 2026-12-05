@@ -29,7 +29,9 @@
     "ui-heart-empty",
     "ui-heart-grey",
     "ui-box-ticked",
-    "ui-box-open"
+    "ui-box-open",
+    "ui-dial-big",
+    "ui-coin"
   ],
   "sizes": {
     "ui-panel": [32, 32],
@@ -60,7 +62,9 @@
     "ui-heart-empty": [7, 6],
     "ui-heart-grey": [7, 6],
     "ui-box-ticked": [7, 7],
-    "ui-box-open": [7, 7]
+    "ui-box-open": [7, 7],
+    "ui-dial-big": [26, 30],
+    "ui-coin": [9, 9]
   },
   "slices": {
     "ui-panel": [10, 10, 10, 10],

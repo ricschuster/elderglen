@@ -1,14 +1,14 @@
 import Phaser from "phaser";
 import type { GameState } from "../core/save";
 import { DAY_START } from "../core/clock";
+import { dateOf, type Season } from "../core/calendar";
 import {
   barFraction,
   barLabel,
   barsInset,
-  clockLines,
   eventIcon,
-  goldText,
   healthBarShown,
+  shortDate,
   weatherIcon,
   type EventIcon,
   type WeatherIcon,
@@ -22,14 +22,26 @@ import {
   TEXT,
   tipBox,
   UNIT,
+  fontPx,
 } from "./ui-kit";
 
 /** The clock panel (top right) and the energy and health bars (bottom right), note 102 and 124. */
-export const PANEL_W = 240;
+export const PANEL_W = 300;
 const PANEL_TOP = 8;
 const MARGIN = 16;
-const CLOCK_H = 76;
-const GOLD_H = 44;
+/** The framed unit: oak border 24, then the dial (104 wide, 120 high) left of three boxes (note 124 P1). */
+const FRAME = 24;
+const CLOCK_H = 168;
+const DIAL_W = 104;
+const BOX_H = 38;
+const BOX_GAP = 3;
+const BOX_UNIT = 2;
+const GOLD_H = 68;
+const COLUMN_X = FRAME + DIAL_W + 10;
+const COLUMN_W = PANEL_W - FRAME - COLUMN_X;
+/** The panel's text: 30 px date and time, 40 px money, dark ink on the vellum faces. */
+const PANEL_TEXT = { ...fontPx(3), color: INK.ink };
+const MONEY_TEXT = { ...fontPx(4), color: INK.danger };
 const BAR_W = 40;
 const BAR_H = 112;
 const BAR_GAP = 8;
@@ -55,6 +67,16 @@ const ICON = {
 } as const;
 /** The dial's hand turns one step an hour, 6:00 to 2:00, from the left of the dome to the right. */
 const DIAL_STEPS = 20;
+/** The hand's pivot in the dial's art pixels (the dome's base centre) and its length. */
+const PIVOT: [number, number] = [13, 27];
+const HAND_LEN = 10;
+/** Season icon colours: spring leaf, summer leaf (the blossom is drawn gold), fall leaf, winter flake. */
+const SEASON_ICON: Record<Season, number> = {
+  spring: 0x67b05d,
+  summer: 0x3f8f4a,
+  fall: 0xd9822b,
+  winter: 0xdbe9f2,
+};
 
 interface Bar {
   frame: Phaser.GameObjects.NineSlice;
@@ -70,6 +92,8 @@ export class HudPanel {
   private readonly gfx: Phaser.GameObjects.Graphics;
   private readonly clockBg: Phaser.GameObjects.NineSlice;
   private readonly goldBg: Phaser.GameObjects.NineSlice;
+  private readonly boxes: Phaser.GameObjects.NineSlice[];
+  private readonly coin: Phaser.GameObjects.Image;
   private readonly dial: Phaser.GameObjects.Image;
   private readonly date: Phaser.GameObjects.Text;
   private readonly time: Phaser.GameObjects.Text;
@@ -96,12 +120,19 @@ export class HudPanel {
   ) {
     this.inset = barsInset(touch && stick, buttonRadius);
     this.clockBg = clockBox(scene, 0, 0, PANEL_W, CLOCK_H);
-    this.goldBg = inset(scene, 0, 0, PANEL_W, GOLD_H);
-    this.dial = scene.add.image(0, 0, "ui-dial").setOrigin(0).setScale(UNIT);
+    this.goldBg = clockBox(scene, 0, 0, PANEL_W, GOLD_H, BOX_UNIT);
+    this.boxes = [0, 1, 2].map(() =>
+      inset(scene, 0, 0, COLUMN_W, BOX_H, BOX_UNIT),
+    );
+    this.coin = scene.add.image(0, 0, "ui-coin").setOrigin(0).setScale(UNIT);
+    this.dial = scene.add
+      .image(0, 0, "ui-dial-big")
+      .setOrigin(0)
+      .setScale(UNIT);
     this.gfx = scene.add.graphics();
-    this.date = scene.add.text(0, 0, "", TEXT.body);
-    this.time = scene.add.text(0, 0, "", TEXT.body);
-    this.gold = scene.add.text(0, 0, "", { ...TEXT.body, color: INK.gold });
+    this.date = scene.add.text(0, 0, "", PANEL_TEXT).setOrigin(0.5);
+    this.time = scene.add.text(0, 0, "", PANEL_TEXT).setOrigin(0.5);
+    this.gold = scene.add.text(0, 0, "", MONEY_TEXT).setOrigin(0, 0.5);
     const tag = {
       ...TEXT.body,
       color: INK.light,
@@ -136,6 +167,8 @@ export class HudPanel {
     this.objects.push(
       this.clockBg,
       this.goldBg,
+      ...this.boxes,
+      this.coin,
       this.dial,
       this.gfx,
       this.date,
@@ -183,11 +216,17 @@ export class HudPanel {
     this.uh = uh;
     const x0 = this.panelX();
     this.clockBg.setPosition(x0, PANEL_TOP);
-    this.goldBg.setPosition(x0, PANEL_TOP + CLOCK_H + 4);
-    this.dial.setPosition(x0 + 20, PANEL_TOP + (CLOCK_H - 12 * UNIT) / 2);
-    this.date.setPosition(x0 + 96, PANEL_TOP + 14);
-    this.time.setPosition(x0 + 96, PANEL_TOP + 38);
-    this.gold.setPosition(x0 + 20, PANEL_TOP + CLOCK_H + 4 + 11);
+    const gy = PANEL_TOP + CLOCK_H + 4;
+    this.goldBg.setPosition(x0, gy);
+    this.dial.setPosition(x0 + FRAME, PANEL_TOP + FRAME);
+    this.boxes.forEach((b, i) =>
+      b.setPosition(x0 + COLUMN_X, PANEL_TOP + FRAME + i * (BOX_H + BOX_GAP)),
+    );
+    const cx = x0 + COLUMN_X + COLUMN_W / 2;
+    this.date.setPosition(cx, this.boxY(0) + BOX_H / 2);
+    this.time.setPosition(cx, this.boxY(2) + BOX_H / 2);
+    this.coin.setPosition(x0 + FRAME + 4, gy + (GOLD_H - 9 * UNIT) / 2);
+    this.gold.setPosition(x0 + FRAME + 9 * UNIT + 16, gy + GOLD_H / 2);
     const top = this.barTop();
     this.energyTag.setPosition(this.energyX() + BAR_W / 2, top + BAR_H + 2);
     this.healthTag.setPosition(this.healthX() + BAR_W / 2, top + BAR_H + 2);
@@ -197,6 +236,8 @@ export class HudPanel {
     this.healthBar.frame.setPosition(this.healthX(), top);
   }
 
+  private boxY = (i: number): number =>
+    PANEL_TOP + FRAME + i * (BOX_H + BOX_GAP);
   private panelX = (): number => this.uw - MARGIN - PANEL_W;
   private energyX = (): number => this.uw - MARGIN - this.inset - BAR_W;
   private healthX = (): number => this.energyX() - BAR_W - BAR_GAP;
@@ -204,10 +245,9 @@ export class HudPanel {
 
   update(g: GameState, canBeHurt: boolean): void {
     const { clock, energy } = g.day;
-    const lines = clockLines(clock.day, clock.format());
-    this.date.setText(lines.date);
-    this.time.setText(lines.time);
-    this.gold.setText(goldText(g.money));
+    this.date.setText(shortDate(clock.day));
+    this.time.setText(clock.format());
+    this.gold.setText(String(Math.floor(g.money)));
     const { health } = g.combat;
     const showHealth = healthBarShown(canBeHurt, health.current, health.max);
     this.healthTag.setVisible(showHealth);
@@ -218,12 +258,14 @@ export class HudPanel {
     const x0 = this.panelX();
     const gx = this.gfx;
     gx.clear();
-    this.drawHand(gx, clock.minutes, x0 + 20, PANEL_TOP + (CLOCK_H - 48) / 2);
-    // The weather and event icons sit right of the date and time, inside the clock box.
-    const cy = PANEL_TOP + CLOCK_H / 2;
-    drawWeather(gx, weatherIcon(g.weather), x0 + PANEL_W - 62, cy);
+    this.drawHand(gx, clock.minutes, x0 + FRAME, PANEL_TOP + FRAME);
+    // The icon row: weather, season and today's event, in the middle box.
+    const cy = this.boxY(1) + BOX_H / 2;
+    const ix = (i: number) => x0 + COLUMN_X + (COLUMN_W / 6) * (1 + 2 * i);
+    drawWeather(gx, weatherIcon(g.weather), ix(0), cy);
+    drawSeason(gx, dateOf(clock.day).season, ix(1), cy);
     const ev = eventIcon(clock.day);
-    if (ev) drawEvent(gx, ev, x0 + PANEL_W - 34, cy);
+    if (ev) drawEvent(gx, ev, ix(2), cy);
 
     const top = this.barTop();
     this.bar(this.energyBar, energy.current, energy.max, top, true);
@@ -261,10 +303,10 @@ export class HudPanel {
     );
     const a = Math.PI * (1 - step / DIAL_STEPS);
     const cells: [number, number][] = [];
-    for (let r = 1; r <= 6; r++)
+    for (let r = 1; r <= HAND_LEN; r++)
       cells.push([
-        Math.round(8 + r * Math.cos(a) - 0.5),
-        Math.round(10 - r * Math.sin(a) - 0.5),
+        Math.round(PIVOT[0] + r * Math.cos(a) - 0.5),
+        Math.round(PIVOT[1] - r * Math.sin(a) - 0.5),
       ]);
     // A cream hand with an ink edge reads on both the day and the night half.
     const draw = (colour: number, near: [number, number][]): void => {
@@ -336,6 +378,40 @@ function drawWeather(
     g.fillStyle(ICON.white, 1);
     for (const dx of [-6, 0, 6]) g.fillCircle(x + dx, y + 8, 2);
   }
+}
+
+function drawSeason(
+  g: Phaser.GameObjects.Graphics,
+  s: Season,
+  x: number,
+  y: number,
+): void {
+  const col = SEASON_ICON[s];
+  if (s === "winter") {
+    g.lineStyle(2, col, 1);
+    g.lineBetween(x - 9, y, x + 9, y);
+    g.lineBetween(x, y - 9, x, y + 9);
+    g.lineBetween(x - 6, y - 6, x + 6, y + 6);
+    g.lineBetween(x - 6, y + 6, x + 6, y - 6);
+    return;
+  }
+  // A leaf: a pointed oval on a stem, in the season's colour (a bud in spring, a blossom in summer).
+  if (s === "summer") {
+    g.fillStyle(0xe8cc5d, 1);
+    for (const [dx, dy] of [
+      [0, -6],
+      [6, 0],
+      [0, 6],
+      [-6, 0],
+    ] as const)
+      g.fillCircle(x + dx, y + dy, 4);
+    g.fillStyle(0xd9822b, 1).fillCircle(x, y, 4);
+    return;
+  }
+  g.fillStyle(col, 1);
+  g.fillTriangle(x - 10, y + 8, x + 2, y - 10, x + 10, y + 2);
+  g.fillTriangle(x - 10, y + 8, x + 10, y + 2, x + 2, y + 10);
+  g.lineStyle(2, COLOR.ink, 1).lineBetween(x - 10, y + 10, x - 2, y + 2);
 }
 
 function drawEvent(

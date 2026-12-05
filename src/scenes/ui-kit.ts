@@ -410,8 +410,9 @@ export function clockBox(
   y: number,
   w: number,
   h: number,
+  unit: number = UNIT,
 ): Phaser.GameObjects.NineSlice {
-  return nine(scene, "ui-clock", x, y, w, h);
+  return nine(scene, "ui-clock", x, y, w, h, unit);
 }
 
 /**
