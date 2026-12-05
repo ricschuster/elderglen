@@ -103,3 +103,17 @@ number or map changes.
   cauliflower and green bean. Outline warnings are down to the deliberate ones (potato and
   bean flowers against the leaves, garlic's yellowed tips). The PNGs are the source now:
   `crops-seed.py` refuses to write the six crops, even with `--force`.
+- **C2, the code (2026-12-05).** `stages` (3, 4 or 5, ruling 5) is in `crops.json` and typed in
+  `src/core/crops.ts`; `src/core/cropstage.ts` has `stagesFor` and `growthPicture(def,
+  daysGrown, ripe, regrown)` (tests in `tests/cropstage.test.ts`). `art.ts` gains `hasCropArt`
+  (the crop's `crop-<id>-ripe` came from a sheet) and `cropArtKey`; `farm-draw.ts` draws beds
+  and garden pots with them on every map, indoors and in every season (pots use `crop-sown`),
+  and a crop without its sheet keeps the old path (generic sets on the spring farm, else
+  placeholders). `iconKey` returns `icon-<id>` when a sheet gave it, else the placeholder, so
+  every icon call site and quality star is unchanged. `scripts/wiki/shots.mjs` builds the
+  growth strip from sown, stages and ripe for crops with the new keys (16 by 32 cells). The
+  regrow answer: the farm state cannot tell a crop picked before from a first growth
+  (picking sets `daysGrown` to `growDays - regrowDays`, a value a first growth passes too),
+  so `regrown` is always false at the call sites and ruling 4 is not yet shown. The eggplant
+  (grow 5, regrow 5) shows the sown picture right after picking; fixing it needs a saved
+  flag, a follow-up.
