@@ -87,3 +87,19 @@ number or map changes.
   crops part; the bean stake is on `cream` (core) rather than `timber`; the parsnip shows a
   hint of its shoulder from its last growth stage; the potato flowers on its last stage
   are `linen` with a `bloom` heart; ripe potatoes show their tubers at the foot.
+- **C1b, the spring vegetables, shape pass (2026-12-05).** Judged crop by crop at 8x, shape
+  level only. Every crop's stage 1 is now a clear seedling (two or three distinct leaves on a
+  short stem), a little bigger than the sown sprouts. Cauliflower: broad `sage` leaves
+  splaying from the centre with light midribs and visible tips, the inner and front leaves
+  on `crop` so the plant reads greener; stage 5 shows a pale green heart, the ripe curd sits
+  nested in the leaves with bumpy floret edges on top. Parsnip: low feathery fronds rising
+  in a fan, the cream shoulder at the soil on the last stage and ripe. Kale: open upright
+  curly leaves on stalks with light midribs and gaps between them, lighter overall. Potato:
+  a lower, lighter mound of rounder leaflets, flowers on the last stage, tubers at the foot
+  of the ripe. Green bean: heart shaped leaves with pointed tips, six slim light pods hanging
+  on the ripe plant. Garlic: shapes kept (stage 1 redrawn as three blades). Icons: parsnip
+  with a clean tip and root hairs, green bean as three slim curved pods, kale as three curly
+  leaves, cauliflower with green leaves, garlic with a clean outline; minis redrawn for kale,
+  cauliflower and green bean. Outline warnings are down to the deliberate ones (potato and
+  bean flowers against the leaves, garlic's yellowed tips). The PNGs are the source now:
+  `crops-seed.py` refuses to write the six crops, even with `--force`.
