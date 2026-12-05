@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """crops-seed: the crop art of note 123 (package C1, the spring vegetables), structure pass.
 
+FROZEN: the six spring crops (FROZEN: parsnip, potato, cauliflower, green bean, kale, garlic)
+carry the shape pass of 2026-12-05 (package C1b) and their PNGs are the source now; this seed
+refuses to write them, even with --force. It stays as the record of the structure pass and
+its primitives, for the later crop groups.
+
 Writes art-source/crops/ for parsnip, potato, cauliflower, green bean, kale and garlic:
 
   <id>-g<k>.png   16 by 32, growth stage k (1 to the crop's stage count, ruling 5); the last
@@ -17,8 +22,8 @@ top left as in the existing crop sources.
 
 Drawn from a few primitives, back to front: each part gets its own outline (its ramp's
 step 0, one pixel outside), painted over what lies behind, so overlapping leaves keep a
-contour between them. A shape pass (package C1b) follows; after it the PNGs are the
-source and this seed is frozen. It refuses to overwrite an existing PNG unless --force.
+contour between them. The shape pass (package C1b) edited the PNGs; it refuses to overwrite
+an existing PNG unless --force, and never writes a FROZEN crop.
 
     python3 art-source/crops/crops-seed.py [--force] [--only parsnip,kale]
 """
@@ -34,6 +39,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import px  # noqa: E402
 
 W, H = 16, 32
+FROZEN = {"parsnip", "potato", "cauliflower", "green-bean", "kale", "garlic"}
 STAGES = {"parsnip": 3, "potato": 4, "cauliflower": 5, "green-bean": 5, "kale": 4, "garlic": 3}
 
 
@@ -378,6 +384,10 @@ def main():
     ap.add_argument("--only", help="comma separated crop ids")
     a = ap.parse_args()
     crops = a.only.split(",") if a.only else list(STAGES)
+    frozen = [c for c in crops if c in FROZEN]
+    if frozen:
+        sys.exit(f"crops-seed is FROZEN for {', '.join(frozen)}: the PNGs carry the shape pass "
+                 "(C1b) and are the source; not written, --force does not apply")
     out = {}
     for c in crops:
         for k in range(1, STAGES[c] + 1):
