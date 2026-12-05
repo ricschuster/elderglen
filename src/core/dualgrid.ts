@@ -103,6 +103,18 @@ export function choosePiece(
   return { names: [d.name], plain };
 }
 
+/** The plain piece for spot (x, y), never a diagonal, or null for the empty piece. */
+export function plainPiece(
+  has: HasGround,
+  x: number,
+  y: number,
+): PieceChoice | null {
+  const b = cornerMask(has, x, y);
+  if (!b) return null;
+  const plain = pieceNames[b]!;
+  return { names: [plain], plain };
+}
+
 /** The cells of a ground that a diagonal outer corner or join covers, by its plain kind. */
 const STRIP_CELLS: Record<string, readonly (readonly [number, number])[]> = {
   "corner-tl": [[-1, -1]],
@@ -215,7 +227,9 @@ export interface Spot {
 /**
  * The pieces of one ground on the given spots only, in their order: the same choice as
  * `placeGround` makes for those spots, so a live layer can redraw just the spots around
- * a change (`spotsNear`).
+ * a change (`spotsNear`). With `straight`, no diagonal pieces: every spot takes its plain
+ * piece, so the edge keeps to the tile grid (the soil beds, where a diagonal would lay
+ * grass over half of a hoed tile and soil over half of an unhoed one).
  */
 export function placeGroundAt(
   width: number,
@@ -224,13 +238,14 @@ export function placeGroundAt(
   ground: string,
   cells: ReadonlySet<string>,
   spots: Iterable<Spot>,
+  straight = false,
 ): PlacedPiece[] {
   const clamp = (v: number, n: number) => Math.min(n - 1, Math.max(0, v));
   const hasAt: HasGround = (x, y) => has(clamp(x, width), clamp(y, height));
   const suffix = DIAGONAL.strip.suffix;
   const out: PlacedPiece[] = [];
   for (const { x, y } of spots) {
-    const got = choosePiece(hasAt, x, y);
+    const got = straight ? plainPiece(hasAt, x, y) : choosePiece(hasAt, x, y);
     if (!got) continue;
     let names: (string | null)[] = stripNames(
       got.names,

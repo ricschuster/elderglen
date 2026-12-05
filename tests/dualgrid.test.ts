@@ -4,6 +4,8 @@ import {
   cornerMask,
   pickVariant,
   placeGround,
+  placeGroundAt,
+  plainPiece,
   stringSalt,
   stripNames,
   variantHash,
@@ -107,5 +109,62 @@ describe("dual grid picker (notes 115, 116, 119 step 6)", () => {
       ).map((p) => [p.name, p.x, p.y]);
       expect(got).toEqual(want.placed);
     }
+  });
+
+  it("keeps a bed's staircase edge on the tile grid when straight", () => {
+    // A hoed bed whose lower left edge steps down one tile a row: by default the picker
+    // smooths it into a 45 degree line, laying grass over half of each hoed step tile
+    // (the owner's report, 2026-12-05). The soil layer asks for straight pieces.
+    const rows = [
+      "########",
+      "########",
+      ".#######",
+      "..######",
+      "...#####",
+      "....####",
+      ".....###",
+      "......##",
+    ];
+    const has = grid(rows);
+    const cells = new Set([
+      "corner-tl",
+      "corner-tr",
+      "corner-bl",
+      "corner-br",
+      "edge-top",
+      "edge-bottom",
+      "edge-left",
+      "edge-right",
+      "inner-tl",
+      "inner-tr",
+      "inner-bl",
+      "inner-br",
+      "join-tlbr",
+      "join-trbl",
+      "full",
+      "diag-corner-tl",
+      "diag-corner-tr",
+      "diag-corner-bl",
+      "diag-corner-br",
+      "diag-inner-tl",
+      "diag-inner-tr",
+      "diag-inner-bl",
+      "diag-inner-br",
+    ]);
+    const spots = [];
+    for (let y = 0; y <= 8; y++)
+      for (let x = 0; x <= 8; x++) spots.push({ x, y });
+    const smooth = placeGroundAt(8, 8, has, "tilled", cells, spots);
+    expect(smooth.some((p) => p.name.startsWith("diag-"))).toBe(true);
+    const straight = placeGroundAt(8, 8, has, "tilled", cells, spots, true);
+    expect(straight.some((p) => p.name.startsWith("diag-"))).toBe(false);
+    // Every spot takes the plain piece of its own four corners, so a hoed tile's four
+    // spots all hold its corner and the grass beside the bed (the complement) never
+    // reaches into it.
+    for (const p of straight)
+      expect(p.name).toBe(plainPiece(has, p.x, p.y)!.plain);
+    const grass: HasGround = (x, y) => !has(x, y);
+    for (const p of placeGroundAt(8, 8, grass, "grass", cells, spots, true))
+      expect(p.name).toBe(plainPiece(grass, p.x, p.y)!.plain);
   });
 });
