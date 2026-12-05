@@ -181,8 +181,12 @@ def tree_grade(img):
     hd = (h * 360) % 360
     green = (hd >= 60) & (hd < 190)
     warm = (hd < 60) | (hd >= 330)
-    s = np.clip(s + shade * 0.45 * (s > 0.08), 0, 1)
-    h[green] += shade[green] * 0.06
+    # Conifers and yews (base hue past about 140) bend only a little and stay green.
+    h0 = h.copy()
+    cool = hd > 140
+    s = np.clip(s + shade * np.where(cool, 0.2, 0.45) * (s > 0.08), 0, 1)
+    h[green] += (shade * np.where(cool, 0.015, 0.06))[green]
+    h[green] = np.minimum(h[green], np.maximum(160 / 360, h0[green]))
     h[warm] -= shade[warm] * 0.05
     s[v > 0.8] *= 0.9
     return mock_grade.hsv2rgb(np.stack([h, s, np.clip(v, 0, 1)], -1))
@@ -393,9 +397,24 @@ def main():
     vg = mock_grade.rgb2hsv(ground_new)[..., 2]
     k = np.clip((1 - vf / np.maximum(vg, 1e-3)) * 1.3, 0, 0.5)[..., None]
     pooled = ground_new * (1 - k * np.array([1.1, 0.95, 0.75]))
-    full_new[shad3] = pooled[shad3]
-    split[shad3] = pooled[shad3]
+    # On dirt the shadow steps down the dirt's own ramp after the grade (note 99 rule 6).
+    gh = mock_grade.rgb2hsv(ground_new)[..., 0] * 360
+    shad_dirt = shad3 & (gh > 15) & (gh < 55)
+    shad_g = shad3 & ~shad_dirt
+    full_new[shad_g] = pooled[shad_g]
+    split[shad_g] = pooled[shad_g]
+    full_new[shad_dirt] = ground_new[shad_dirt]
+    split[shad_dirt] = ground_new[shad_dirt]
     graded = mock_grade.grade(full_new, split)
+    # Shadow on dirt: two tones down, red-brown, at the centre; one at a dithered rim.
+    yy3, xx3 = np.mgrid[0 : same.shape[0], 0 : same.shape[1]]
+    cell = ((yy3 - oy) // 3 + (xx3 - ox) // 3) % 2 == 0
+    kk = k[..., 0]
+    tones = np.where(kk > 0.3, 2, np.where((kk > 0.12) | ((kk > 0.04) & cell), 1, 0))
+    step = np.array([0.8, 0.71, 0.66])
+    for t in (1, 2):
+        m = shad_dirt & (tones == t)
+        graded[m] = graded[m] * step**t
     std = graded.copy()  # the woods floor reference below reads this, as in round 3
     graded[tree3] = tree_grade(full_new[tree3][None])[0]
     # ...then their own tone: a little darker with more contrast than today, hue kept.
