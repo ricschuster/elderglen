@@ -1,5 +1,5 @@
 {
-  "cell": [11, 10],
+  "cell": [15, 10],
   "names": [
     "bird-fall-sit",
     "bird-fall-peck",
@@ -17,19 +17,19 @@
     "cottage-lit-fall"
   ],
   "anchors": {
-    "bird-fall-sit": [5, 9],
-    "bird-fall-peck": [5, 9],
-    "bird-fall-up": [5, 9],
-    "bird-fall-down": [5, 9],
-    "butterfly-fall-blue-open": [5, 9],
-    "butterfly-fall-blue-closed": [5, 9],
-    "butterfly-fall-red-open": [5, 9],
-    "butterfly-fall-red-closed": [5, 9],
-    "butterfly-fall-cream-open": [5, 9],
-    "butterfly-fall-cream-closed": [5, 9],
-    "smoke-fall-a": [5, 9],
-    "smoke-fall-b": [5, 9],
-    "smoke-fall-c": [5, 9],
-    "cottage-lit-fall": [1, 6]
+    "bird-fall-sit": [7, 9],
+    "bird-fall-peck": [7, 9],
+    "bird-fall-up": [7, 9],
+    "bird-fall-down": [7, 9],
+    "butterfly-fall-blue-open": [7, 9],
+    "butterfly-fall-blue-closed": [7, 9],
+    "butterfly-fall-red-open": [7, 9],
+    "butterfly-fall-red-closed": [7, 9],
+    "butterfly-fall-cream-open": [7, 9],
+    "butterfly-fall-cream-closed": [7, 9],
+    "smoke-fall-a": [7, 9],
+    "smoke-fall-b": [7, 9],
+    "smoke-fall-c": [7, 9],
+    "cottage-lit-fall": [0, 3]
   }
 }
