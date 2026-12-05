@@ -19,7 +19,7 @@ export const OTHER = 2;
 export type GroundKind = typeof GRASS | typeof EARTH | typeof OTHER;
 
 /** Blur radius in pixels (a box 2 * BLUR + 1 wide), applied twice. */
-export const BLUR = 6;
+export const BLUR = 8;
 /** The noise lattice in pixels, and how far it pushes the blurred field. */
 export const NOISE_CELL = 22;
 export const NOISE_AMP = 0.3;

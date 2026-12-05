@@ -12,6 +12,8 @@ import { placeGround, type PlacedPiece } from "../core/dualgrid";
 import { pathEdge, WEAR_BARE, WEAR_FLECK, type Pebble } from "../core/pathedge";
 import { pondShapes, type PondShape } from "../core/pondshape";
 import { paintPondEdges } from "./pond-edge";
+import { paintEarthEdges } from "./earth-edge";
+import { EARTH, GRASS, OTHER } from "../core/groundshape";
 import {
   ICE_BODY,
   ICE_CRACK,
@@ -361,6 +363,26 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
   env.ctx.drawImage(lip, 0, 0);
 
   draw(env.ctx, grass, glimpseSheets(GROUND_SHEETS, env.season).grass);
+  // Note 125 step 2: the field earth's wandering outline where it meets grass (not in
+  // winter, where the snow covers both).
+  if (!snow) {
+    const sheets = glimpseSheets(GROUND_SHEETS, env.season);
+    const lawn = placeGround(width, height, () => true, "grass", pieces.grass);
+    paintEarthEdges(
+      env.ctx,
+      width,
+      height,
+      ts,
+      (x, y) =>
+        isGrass(x, y) ? GRASS : env.tile(x, y) === TILE.earth ? EARTH : OTHER,
+      seedOf(env.mapId + ":earth"),
+      {
+        earth: (c) => draw(c, earth, sheets.earth),
+        earthLip: (c) => draw(c, earth, sheets.earthLip, pieces.earthLip),
+        grass: (c) => draw(c, lawn, sheets.grass),
+      },
+    );
+  }
   if (smooth) {
     // Open water and unbroken grass over the ponds' neighbourhood, for the outline to
     // pick from; water a tile wider than the pond so the full pieces cover its box.
