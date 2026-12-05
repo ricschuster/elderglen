@@ -6,6 +6,10 @@ and up idle frames and walk frame 1 of each, layers stacked and recoloured, 4x o
 labelled. Top line: adult halfling f and m in the player's look, then child f and m in the
 same look. Bottom line: the four children (Fitch, Pim, Wren, Toby) in their looks from
 src/content/villager-looks.json, on the child body with their hairstyle.
+
+Also writes child-walk.gif: the two child bodies (player look, hair-short) and the four
+children walking down, right and up side by side, 4x, 100 ms a frame (four frames a
+direction).
 """
 import importlib.util
 import json
@@ -72,6 +76,22 @@ def main():
     path = os.path.join(OUT, "child-bodies-4x.png")
     im.save(path)
     print(f"wrote {os.path.relpath(path, ROOT)} ({im.width} by {im.height})")
+    walk_gif(top[2:] + kids)
+
+
+def walk_gif(figs):
+    """The figures walking, a row of them, down then right then up, four frames each."""
+    lays = [(load(body, style), look) for _, body, style, look in figs]
+    frames = []
+    for r in range(3):
+        for f in range(4):
+            img = br.flat(H * Z + 8, len(lays) * (W * Z + 4) + 4, br.grass())
+            for i, (lay, look) in enumerate(lays):
+                br.paste(img, br.zoom(figure(lay, r, f, look), Z), 4 + i * (W * Z + 4), 4)
+            frames.append(Image.fromarray(img, "RGBA").convert("RGB"))
+    path = os.path.join(OUT, "child-walk.gif")
+    frames[0].save(path, save_all=True, append_images=frames[1:], duration=100, loop=0)
+    print(f"wrote {os.path.relpath(path, ROOT)} ({len(frames)} frames)")
 
 
 if __name__ == "__main__":

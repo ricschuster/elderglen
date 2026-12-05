@@ -291,6 +291,25 @@ screen without the farm name, farm type and pet.
   Review: `art-source/people/child-review.py` writes `art-source/build/review/child-bodies-4x.png`.
   Seed, not shaped: a shape pass package follows; rerun with `--hair` only after
   `hair-derive.py`, once the body layers are shaped.
+- **Child bodies shape pass (2026-12-05, package V2b):** the body layers in
+  `art-source/people/walk/halfling-child-<f|m>/` were redrawn below the chin by hand in every
+  cell and are the source now. Down and up: four shirt rows (shoulders, two chest rows, hem
+  with dark cuffs) instead of three and the belt row, so the torso reads as a small body, not a
+  strip; the hands sit at the hips (two rows, the cut belt row is gone), then two leg rows and
+  the two boot rows; feet still on rows 33 to 35, total height unchanged. Walk frames 1 and 3
+  have the same four shirt rows over the bobbing head, one hand high and one low, the hips row
+  over the lifted boot, no stray belt or trouser pixels between hand and hem. Right view: the
+  torso is 7 columns (adult width before), the arm a single sleeve with a dark cuff and the hand
+  at the hip; walking, the sleeve swings back (frame 1) or forward (frame 3) to the hand.
+  Girl and boy: the adult female cue (ruling 18, waist and hips) is dropped on children; the
+  girl keeps the female face and chin and has softer shoulders (the top shirt row 8 columns,
+  the boy's 10). Hair on the child sheets: tufts' side locks hug the temples and hang down
+  instead of sticking out at eye level (they read as pointy ears from the front), and from the
+  back they flare one column, not three; pigtails end on the shoulders (front and back) instead
+  of covering the arms to the hands, the swing in walk frames 1 and 3 is dropped for the bob.
+  Curls-mop and bob-fringe sit right unchanged. `child-seed.py` is frozen: it refuses without
+  `--hair`, and `--hair` skips `FROZEN_HAIR` (the four children's styles). Review:
+  `child-review.py` also writes `art-source/build/review/child-walk.gif`.
 
 ## Rulings on the open items (owner, 2026-12-04)
 
