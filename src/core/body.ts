@@ -30,6 +30,21 @@ export const BODY_IDS = [
 export type BodyId = (typeof BODY_IDS)[number];
 export const DEFAULT_BODY: BodyId = "human-m";
 
+/**
+ * The child bodies (note 121 ruling 19): villagers only, never offered by the creator or
+ * read from a save, so they are not in `BODY_IDS`. Only halflings have them so far.
+ */
+export const CHILD_BODY_IDS = ["halfling-child-m", "halfling-child-f"] as const;
+export type ChildBodyId = (typeof CHILD_BODY_IDS)[number];
+/** Any body a sheet is drawn for: the ten player bodies and the child bodies. */
+export type DrawnBodyId = BodyId | ChildBodyId;
+
+/** The child body of an adult body, if that people has one. */
+export function childBodyOf(body: BodyId): ChildBodyId | undefined {
+  const [people, sex] = body.split("-");
+  return CHILD_BODY_IDS.find((c) => c === `${people}-child-${sex}`);
+}
+
 /** A body id from text (a URL parameter, a save field); anything else gives the default. */
 export function parseBodyId(s: string | null | undefined): BodyId {
   return BODY_IDS.find((b) => b === s) ?? DEFAULT_BODY;
@@ -64,7 +79,7 @@ export function bodyFrame(
 export function sheetCell(
   f: BodyFrame,
   layer: string,
-  body: BodyId = DEFAULT_BODY,
+  body: DrawnBodyId = DEFAULT_BODY,
 ): { key: string; flip: boolean } {
   const dir = f.dir === "left" ? "right" : f.dir;
   return {

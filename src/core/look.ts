@@ -4,7 +4,13 @@
  */
 import petCoats from "../content/pet-coats.json";
 import skinTones from "../content/skin-tones.json";
-import { BODY_IDS, type BodyId, DEFAULT_BODY, parseBodyId } from "./body";
+import {
+  BODY_IDS,
+  type BodyId,
+  DEFAULT_BODY,
+  type DrawnBodyId,
+  parseBodyId,
+} from "./body";
 
 export const PET_KINDS = ["cat", "dog", "fox", "beaver"] as const;
 export type PetKind = (typeof PET_KINDS)[number];
@@ -59,10 +65,10 @@ export const PEOPLES: readonly People[] = [
   "dwarf",
 ];
 
-export function peopleOf(body: BodyId): People {
+export function peopleOf(body: DrawnBodyId): People {
   return body.split("-")[0] as People;
 }
-export function isFemale(body: BodyId): boolean {
+export function isFemale(body: DrawnBodyId): boolean {
   return body.endsWith("-f");
 }
 export function bodyOf(people: People, female: boolean): BodyId {
@@ -70,7 +76,7 @@ export function bodyOf(people: People, female: boolean): BodyId {
 }
 
 /** The eight skin tones of a body's people. */
-export function skinTonesFor(body: BodyId): readonly string[] {
+export function skinTonesFor(body: DrawnBodyId): readonly string[] {
   return (skinTones as Record<string, string[]>)[peopleOf(body)] ?? [];
 }
 

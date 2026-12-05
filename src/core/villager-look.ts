@@ -4,7 +4,7 @@
  * unit tested; the compositing is in `src/scenes/art-body.ts`.
  */
 import looksData from "../content/villager-looks.json";
-import { type BodyId, parseBodyId } from "./body";
+import { childBodyOf, type DrawnBodyId, parseBodyId } from "./body";
 import { skinTonesFor } from "./look";
 
 /** The colours the layered body takes. */
@@ -19,7 +19,7 @@ export interface BodyColours {
 export interface VillagerLook {
   id: string;
   /** The body drawn (see `villagerBody`). */
-  body: BodyId;
+  body: DrawnBodyId;
   /** Hairstyle id, as in `art/people/<body>/people-<body>-hair-<id>-*`. */
   hairStyle: string;
   eyes: string;
@@ -44,11 +44,15 @@ interface RawLook {
 const RAW = (looksData as unknown as { looks: Record<string, RawLook> }).looks;
 
 /**
- * The one place the drawn body is chosen. Child villagers draw the adult body of their
- * people for now; a later package gives them child bodies here.
+ * The one place the drawn body is chosen. Child villagers draw their people's child body
+ * (ruling 19); a people with none draws the adult body.
  */
-export function villagerBody(raw: { body: string; child?: boolean }): BodyId {
-  return parseBodyId(raw.body);
+export function villagerBody(raw: {
+  body: string;
+  child?: boolean;
+}): DrawnBodyId {
+  const adult = parseBodyId(raw.body);
+  return (raw.child === true && childBodyOf(adult)) || adult;
 }
 
 export function resolveVillagerLook(id: string, raw: RawLook): VillagerLook {
@@ -84,9 +88,9 @@ export function villagerLook(id: string): VillagerLook | undefined {
 }
 
 /** The body and hairstyle pairs the villagers wear (for loading the sheets). */
-export function villagerHairPairs(): { body: BodyId; style: string }[] {
+export function villagerHairPairs(): { body: DrawnBodyId; style: string }[] {
   const seen = new Set<string>();
-  const out: { body: BodyId; style: string }[] = [];
+  const out: { body: DrawnBodyId; style: string }[] = [];
   for (const l of villagerLooks()) {
     const k = `${l.body}/${l.hairStyle}`;
     if (seen.has(k)) continue;

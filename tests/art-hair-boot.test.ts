@@ -6,10 +6,11 @@ import { artSheets, hairSheets } from "../src/scenes/art-sheets";
 // on demand (`hairSheets`), and no other style is bundled into the boot set.
 describe("people hair sheets at boot", () => {
   it("loads hair-short for every body and no other hairstyle eagerly", () => {
+    // The ten player bodies and the two child bodies, back and front.
     const hair = artSheets()
       .map((s) => s.name)
       .filter((n) => n.startsWith("people-") && n.includes("-hair-"));
-    expect(hair.length).toBe(20);
+    expect(hair.length).toBe(24);
     expect(hair.every((n) => n.includes("-hair-short-"))).toBe(true);
   });
   it("finds a back and a front sheet for every villager style", async () => {

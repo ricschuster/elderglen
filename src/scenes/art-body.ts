@@ -7,6 +7,7 @@ import {
   bodyFrame,
   type BodyId,
   DEFAULT_BODY,
+  type DrawnBodyId,
   WALK_FRAME_MS,
   WALK_FRAMES,
 } from "../core/body";
@@ -25,7 +26,7 @@ export const BODY_H = 36;
 const DIRS: BodyDir[] = ["down", "right", "up", "left"];
 
 /** The hat cell for a body frame, and whether it is mirrored. */
-export function hatCell(dir: BodyDir, frame: number, body: BodyId) {
+export function hatCell(dir: BodyDir, frame: number, body: DrawnBodyId) {
   return sheetCell({ dir, frame, name: "" }, "hat", body);
 }
 
@@ -80,7 +81,7 @@ function layerColour(layer: string, look: BodyColours): string {
 export function paintBody(
   scene: Phaser.Scene,
   key: string,
-  bodyId: BodyId,
+  bodyId: DrawnBodyId,
   look: BodyColours,
   hairStyle: string = DEFAULT_HAIR_STYLE,
   singleKey?: string,
@@ -214,7 +215,7 @@ const jsons = {
 };
 for (const [path, file] of Object.entries(jsons)) {
   const layer = path
-    .replace(/^.*people-(?:[a-z]+)-[mf]-/, "")
+    .replace(/^.*people-[a-z]+(?:-child)?-[mf]-/, "")
     .replace(/\.json$/, "");
   if (file.ramp && file.tones?.length === 6)
     LAYER_META[layer] = { ramp: file.ramp, tones: file.tones };
