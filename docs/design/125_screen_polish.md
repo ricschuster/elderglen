@@ -187,6 +187,53 @@ and the grey copy.
 
 Then the whole number default zoom (answer 2), and key frame 2 (the village or the HUD).
 
+### Step 1 built (2026-12-05)
+
+The home ramps are graded by rule in `art-source/palette/make_palette.py` (`grade_v3`, one
+kind per ramp in `V3_KIND`); the drafts above it stay as they were, so the grade can be
+tuned in one place. Never from the mock's pixels.
+
+- **Lawn, meadow (grass):** value 0.12 + 0.84 v, saturation +5, hue 3.6 degrees yellower.
+- **Path (track), pebbles (grain):** lifted to the lightest ground (path bulk about 0.95).
+- **Field earth (dirt, earth):** lifted a step under the path (bulk about 0.78); dirt 0 and
+  1 keep their dark red brown steps for shade on dirt (K8).
+- **Soil, wet:** values kept, the rich shade only.
+- **Leaf, emerald, bark, silver (trees):** values kept, no step under 0.18 (K7).
+- **Needle (conifers):** a quarter of the hue bend, half the saturation, hue at most 176.
+- **Siding, shingle, trim, roof, timber, thatch, limewash (built):** (v - 0.5) x 1.2 + 0.46,
+  a little darker with more contrast. **Stone, door paint:** the same, half the bend.
+- **Every graded ramp:** under value 0.62 saturation climbs as the tone darkens (up to +45,
+  at most 96), greens bend toward teal (broadleaf at most hue 182), warm materials toward
+  wine; lights over 0.8 lose a tenth of their saturation.
+- Summer and fall take the same grade; winter keeps its snow ramps. Water, glass, crops,
+  roots and the core ramps are not graded. The UI kit renders on a frozen `home-ui`
+  variant (the ungraded ramps), so note 124's UI stays as approved.
+
+Screen check (C), the farm at 3x, 10:00, measured at 1x with the HUD cut off:
+
+| Measure | Before | After | Key frame 1 |
+| --- | --- | --- | --- |
+| Value spread | 0.16 | 0.20 | 0.20 |
+| Over value 0.8 | 3% | 8% | 14% |
+| Under value 0.3 | 11% | 15% | 14% |
+| Over saturation 0.7 | 0% | 20% | 25% |
+| Canopy under value 0.18 | 11% | 0% | |
+| Canopy over value 0.6 | 23% | 23% | |
+
+Per material the frame now matches the key frame (grass median value 0.59 against 0.57,
+field earth 0.78 against 0.79, path 0.95 against 0.96); the share over 0.8 stays low
+because our earth areas are larger than the key frame's (ground shapes are step 2).
+
+**Tool C:** `python3 scripts/art/screen_check.py <frame.png> --hud-cut 30 --hud-box 110,90`
+prints the line above and writes `<frame>-values.png`. `look-compare.mjs` now waits out
+the camera fade after a map switch; before, its frames were taken mid fade, about a third
+darker. Review picture (git ignored): `art-source/build/review/ramps-v3-compare.png`
+(key frame left, the game right) and its grey copy.
+
+Left for steps 2 to 6: ground shapes and the main path standing alone (2), shadows (3),
+the woods floor (4), detail bunched (5), tree masses (6). Also open: the season variants'
+own ramps get an owner look (summer, fall), winter's are not graded, and water is not graded.
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
