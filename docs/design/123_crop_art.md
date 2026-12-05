@@ -112,8 +112,6 @@ number or map changes.
   placeholders). `iconKey` returns `icon-<id>` when a sheet gave it, else the placeholder, so
   every icon call site and quality star is unchanged. `scripts/wiki/shots.mjs` builds the
   growth strip from sown, stages and ripe for crops with the new keys (16 by 32 cells). The
-  regrow answer: the farm state cannot tell a crop picked before from a first growth
-  (picking sets `daysGrown` to `growDays - regrowDays`, a value a first growth passes too),
-  so `regrown` is always false at the call sites and ruling 4 is not yet shown. The eggplant
-  (grow 5, regrow 5) shows the sown picture right after picking; fixing it needs a saved
-  flag, a follow-up.
+  regrow answer: a planted crop already counts its `harvests`, so `regrown` is
+  `harvests > 0` (beds, and pots through `potLook`); ruling 4 shows with no save change,
+  and the eggplant (grow 5, regrow 5) shows its last stage after picking, not the sown one.

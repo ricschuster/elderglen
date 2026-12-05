@@ -70,7 +70,13 @@ export const potsOf = (g: GameState, map: FarmMap): PlacedItem[] =>
 
 /** What to draw in a pot: a crop with its growth, a tea bush with its age, or nothing. */
 export type PotLook =
-  | { kind: "crop"; id: string; daysGrown: number; ripe: boolean }
+  | {
+      kind: "crop";
+      id: string;
+      daysGrown: number;
+      ripe: boolean;
+      regrown: boolean;
+    }
   | { kind: "tea"; age: number };
 
 export function potLook(p: PlacedItem): PotLook | undefined {
@@ -84,6 +90,7 @@ export function potLook(p: PlacedItem): PotLook | undefined {
     id: crop.id,
     daysGrown: crop.daysGrown,
     ripe: !!def && crop.daysGrown >= def.growDays,
+    regrown: crop.harvests > 0,
   };
 }
 

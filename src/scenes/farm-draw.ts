@@ -437,7 +437,12 @@ export function drawSoil(
     const def = crop && cropById(crop.id);
     if (!crop || !def) continue;
     if (hasCropArt(crop.id)) {
-      const pic = growthPicture(def, crop.daysGrown, soil.isRipe(x, y));
+      const pic = growthPicture(
+        def,
+        crop.daysGrown,
+        soil.isRipe(x, y),
+        crop.harvests > 0,
+      );
       put(x, y, cropArtKey(crop.id, pic, plot.wateredToday));
       continue;
     }
@@ -482,7 +487,7 @@ export function drawGardenPots(
     else if (look?.kind === "crop") {
       const def = cropById(look.id);
       if (def && hasCropArt(look.id)) {
-        const pic = growthPicture(def, look.daysGrown, look.ripe);
+        const pic = growthPicture(def, look.daysGrown, look.ripe, look.regrown);
         put(p.x, p.y, cropArtKey(look.id, pic, false));
       } else if (def) {
         const stage = stageOf(look.daysGrown / def.growDays, look.ripe);

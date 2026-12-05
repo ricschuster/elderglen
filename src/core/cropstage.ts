@@ -11,9 +11,7 @@ export const stagesFor = (growDays: number): 3 | 4 | 5 =>
 /**
  * The picture for a crop `daysGrown` days after sowing. Day 0 is the sown picture, then
  * stage `min(stages, 1 + floor(d * stages / growDays))`. A regrowing crop after its first
- * harvest (`regrown`) shows its last stage until ripe again. The farm state does not say
- * whether a crop was picked before (picking sets `daysGrown` to `growDays - regrowDays`,
- * which a first growth also passes through), so the callers pass `false`.
+ * harvest (`regrown`, the crop's `harvests` above 0) shows its last stage until ripe again.
  */
 export function growthPicture(
   def: Pick<CropDef, "growDays" | "stages">,
