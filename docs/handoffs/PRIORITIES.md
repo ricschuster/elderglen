@@ -41,11 +41,13 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
 3. **Crops: built 2026-12-05d** (note 123): all 27 crops' stages, icons and seed packets in
    the new art, shape passed; the generic sets retired. Left the owner's look.
 4. **UI: built 2026-12-05f** (note 124, handoff 2026-12-05f): oak, vellum and knotwork kit on
-   every screen, HUD, dialogue box with initial and portrait. Left the owner's look.
+   every screen, HUD, dialogue box with initial and portrait. Owner's first comments built
+   2026-12-05g (top right in Stardew's layout, contrast, can meter, tooltip, look at start,
+   stump, fade). Left: P1b shape pass of the top right, the owner's look.
 5. **The village map in the new art** (second most visited place).
 6. **Other item icons, most seen first** (tools, forage, fish); the rest trickle.
 
-Next build: the items 2 and 2b leftovers, starting with A1b (handoff 2026-12-05f). The season polish is parked in
+Next build: P1b (handoff 2026-12-05g), then the items 2 and 2b leftovers from A1b (handoff 2026-12-05f). The season polish is parked in
 `PRIORITIES_LATER.md`; the owner's look at the bare trees and shadows can be one quick look.
 Every generated picture still gets a shape pass (`docs/agent-workflow.md`). First glimpse and
 seasons history (notes 119, 120) moved to `PRIORITIES_ARCHIVE.md` 2026-12-04.
