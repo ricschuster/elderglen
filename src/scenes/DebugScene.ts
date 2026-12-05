@@ -19,6 +19,7 @@ import { artSources, glimpseArtOff, setGlimpseArtOff } from "./art-sheets";
 import { STATE_KEY } from "./state";
 import { PAINTER } from "../core/artsheets";
 import { dateOf } from "../core/calendar";
+import { TEXT, INK } from "./ui-kit";
 
 /**
  * The dev-only debug menu (`42_debug_menu.md`), drawn over the paused farm.
@@ -60,10 +61,10 @@ export class DebugScene extends Phaser.Scene {
     this.money = money;
     this.message = message;
     this.add.text(
-      24,
-      500,
+      48,
+      482,
       "Arrows: move   1-4: press button   Esc: back or close   (dev builds only)",
-      { fontSize: "13px", color: "#ffffffaa" },
+      { ...TEXT.body, color: INK.inkSoft },
     );
     this.menu = new Menu(this, { x: 24, y: 64, w: 912, title: "Tools" });
     this.menu.setFocus(true);

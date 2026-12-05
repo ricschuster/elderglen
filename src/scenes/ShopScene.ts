@@ -17,6 +17,7 @@ import {
 import { nextBackpack, upgradeBackpack } from "../core/upgrades";
 import { frame, Menu, TOUCH_ROW_H, type Row } from "./panel";
 import { STATE_KEY } from "./state";
+import { TEXT, INK } from "./ui-kit";
 
 /**
  * The shop screen, drawn over the farm. Buy seeds on the left, sell what the
@@ -87,10 +88,10 @@ export class ShopScene extends Phaser.Scene {
     this.money = money;
     this.message = message;
     this.add.text(
-      24,
-      500,
+      48,
+      478,
       "Arrows: move   Enter: buy 1 / sell 1   Space: buy 5 / sell all   Esc: close",
-      { fontSize: "13px", color: "#ffffffaa" },
+      { ...TEXT.body, color: INK.inkSoft },
     );
     this.buyMenu = new Menu(this, {
       x: 24,
@@ -99,7 +100,7 @@ export class ShopScene extends Phaser.Scene {
       title: "Buy",
       buttonsOnly: true,
       rowH: TOUCH_ROW_H,
-      visible: 7,
+      visible: 6,
     });
     this.sellMenu = new Menu(this, {
       x: 490,
@@ -108,7 +109,7 @@ export class ShopScene extends Phaser.Scene {
       title: "Sell",
       buttonsOnly: true,
       rowH: TOUCH_ROW_H,
-      visible: 7,
+      visible: 6,
     });
     const kb = this.input.keyboard;
     kb?.on("keydown-UP", () => this.active.move(-1));
@@ -219,7 +220,9 @@ export class ShopScene extends Phaser.Scene {
     const ids: string[] = [];
     for (let i = 0; i < g.inventory.size; i++) {
       const slot = g.inventory.slot(i);
-      if (slot && !ids.includes(slot.id)) ids.push(slot.id);
+      // Only what the shop can buy: tools and kept items have no sell price (`sell` refuses them).
+      const def = slot && itemById(slot.id);
+      if (slot && def && !def.keep && !ids.includes(slot.id)) ids.push(slot.id);
     }
     const sellRows: Row[] = byName(ids).map((id) => {
       const def = itemById(id);

@@ -59,6 +59,7 @@ import { hatById } from "../core/hats";
 import { DEV_SPEED, PLAYER } from "./farm-consts";
 import { TICK_MINUTES, TICK_MS } from "./farm-consts";
 import type { FarmScene } from "./FarmScene";
+import { TEXT } from "./ui-kit";
 
 // Festival activities and the parade of the farm scene, moved out of
 // FarmScene.ts (note 106, step 7). Each function takes the scene first.
@@ -336,7 +337,7 @@ export function updateHunt(farm: FarmScene, dt: number): void {
     farm.uiCamera.ignore(farm.huntGfx);
     const { width } = farm.scale.gameSize;
     farm.huntText = farm.add
-      .text(width / 2, 48, "", { fontSize: "18px", color: "#ffffff" })
+      .text(width / 2, 48, "", { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5, 0)
       .setScrollFactor(0)
       .setDepth(2000);

@@ -29,6 +29,7 @@ import { STATE_KEY } from "./state";
 import type { Intent } from "../core/protocol";
 import { dispatch } from "./guestlive";
 import { TILES_KEY, TILESET_NAME } from "./placeholder-textures";
+import { COLOR, INK, TEXT, button, panel, type UiButton } from "./ui-kit";
 
 /** What the screen places: a building, the fish pond (note 93), or a guest's cabin to move (note 110). */
 type Thing = Placeable | "pond" | "cabin";
@@ -88,7 +89,7 @@ export class PlacementScene extends Phaser.Scene {
   private gy = 0;
   private gfx!: Phaser.GameObjects.Graphics;
   private info!: Phaser.GameObjects.Text;
-  private confirmBox!: Phaser.GameObjects.Rectangle;
+  private confirmBox!: UiButton;
   private free = false;
 
   constructor() {
@@ -106,7 +107,9 @@ export class PlacementScene extends Phaser.Scene {
   create(): void {
     const map = maps.get(this.mapId);
     const json = mapFiles[this.mapId]!;
-    this.add.rectangle(480, 270, 20000, 20000, 0x10201a, 1).setInteractive();
+    this.add
+      .rectangle(480, 270, 20000, 20000, COLOR.outline, 1)
+      .setInteractive();
     if (!this.cache.tilemap.exists(this.mapId))
       this.cache.tilemap.add(this.mapId, {
         format: Phaser.Tilemaps.Formats.TILED_JSON,
@@ -121,29 +124,29 @@ export class PlacementScene extends Phaser.Scene {
     this.gfx = this.add.graphics().setScale(SCALE);
 
     const info = wordsOf(this.building);
-    this.add.text(PANEL_X, 16, this.mode === "order" ? "Place" : "Move", {
-      fontSize: "26px",
-      color: "#ffffff",
-    });
-    this.add.text(PANEL_X, 48, info.name, {
-      fontSize: "20px",
-      color: "#ffe9a0",
-    });
+    // The side panel: oak and vellum over the right of the screen, content inside its border.
+    panel(this, PANEL_X, 0, 960 - PANEL_X, 540).setInteractive();
+    const x = PANEL_X + 40;
+    const wrap = { wordWrap: { width: 960 - PANEL_X - 80 } };
+    this.add.text(x, 50, this.mode === "order" ? "Place" : "Move", TEXT.title);
+    this.add.text(x, 86, info.name, { ...TEXT.body, color: INK.gold, ...wrap });
     this.add.text(
-      PANEL_X,
-      84,
+      x,
+      118,
       "Drag, or click, to put it down.\nArrows nudge it.\nGreen means it fits.",
-      { fontSize: "13px", color: "#ffffffcc", wordWrap: { width: 210 } },
+      { ...TEXT.small, ...wrap },
     );
-    this.info = this.add.text(PANEL_X, 170, "", {
-      fontSize: "15px",
-      color: "#ffe9a0",
-      wordWrap: { width: 210 },
+    this.info = this.add.text(x, 290, "", {
+      ...TEXT.body,
+      color: INK.gold,
+      ...wrap,
     });
-    this.confirmBox = this.button(PANEL_X, 400, "Confirm", 0x3f7d4a, () =>
+    this.confirmBox = button(this, x, 392, 150, 40, "Confirm", () =>
       this.confirm(),
     );
-    this.button(PANEL_X, 460, "Cancel", 0xa0482e, () => this.finish(""));
+    button(this, x, 444, 150, 40, "Cancel", () => this.finish(""), {
+      danger: true,
+    });
 
     // Start where the building stands, or in the middle of the farm.
     const cabin = this.state.cabins?.cabins.find((c) => c.id === this.cabinId);
@@ -178,25 +181,6 @@ export class PlacementScene extends Phaser.Scene {
     kb?.on("keydown-ENTER", () => this.confirm());
     kb?.on("keydown-ESC", () => this.finish(""));
     this.redraw();
-  }
-
-  private button(
-    x: number,
-    y: number,
-    text: string,
-    colour: number,
-    run: () => void,
-  ): Phaser.GameObjects.Rectangle {
-    const box = this.add
-      .rectangle(x, y, 200, 48, colour, 1)
-      .setOrigin(0)
-      .setStrokeStyle(2, 0xffffff, 0.8)
-      .setInteractive({ useHandCursor: true });
-    box.on("pointerdown", run);
-    this.add
-      .text(x + 100, y + 24, text, { fontSize: "22px", color: "#ffffff" })
-      .setOrigin(0.5);
-    return box;
   }
 
   /** Put the ghost's centre under a pointer on the map. A mouse click on a free ghost confirms. */
@@ -383,7 +367,7 @@ export class PlacementScene extends Phaser.Scene {
           ? (pondWhy ?? "")
           : `Blocked: ${first.why}.${blockers.length > 1 ? ` And ${blockers.length - 1} more tile${blockers.length > 2 ? "s" : ""}.` : ""}`,
     );
-    this.confirmBox.setAlpha(this.free ? 1 : 0.35);
+    this.confirmBox.setDisabled(!this.free);
   }
 
   private drawBuilding(b: Placeable, x: number, y: number, a: number): void {

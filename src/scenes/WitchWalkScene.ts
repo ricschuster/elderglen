@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import { createControls, type Controls } from "./controls";
 import { loadDeviceSettings } from "./storage";
 import { type Dir, WITCH_KEY, paintWitch } from "./witch-art";
+import { TEXT } from "./ui-kit";
 
 /**
  * Throwaway test: the witch walking around a bare field, Stardew style. Open
@@ -37,7 +38,7 @@ export class WitchWalkScene extends Phaser.Scene {
         14,
         "Witch walk test: arrows / WASD, or drag on the left half",
         {
-          fontSize: "16px",
+          ...TEXT.body,
           color: "#ffffff",
         },
       )

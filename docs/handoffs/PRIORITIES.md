@@ -34,17 +34,18 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
     them at 16 by 36. **Built 2026-12-04h:** the creator screen (look saved in the save,
     `?body=` now a test override), the pet (rulings 4 to 7, rules, art with a shape pass,
     Dilly's arrival, bowl, petting, gifts). **Built 2026-12-05:** all 30 hairstyles on the
-    ten bodies, shape passed (owner: look great). Owner asked to finish items 2 and 2b; left,
-    in order (handoff 2026-12-05): accessories and eye layer, garments, the creator pickers,
+    ten bodies, shape passed (owner: look great). **Eye layer and face items seeded 2026-12-05f**
+    (A1). Left, in order (handoff 2026-12-05f): face items shape pass (A1b), facial hair (A2, A2b), garments, the creator pickers,
     mirror and guest variant, the lines package (ruling 13),
     creator follow-ups, the owner's look at the creator and the pets.
 3. **Crops: built 2026-12-05d** (note 123): all 27 crops' stages, icons and seed packets in
    the new art, shape passed; the generic sets retired. Left the owner's look.
-4. **UI**: toolbar, inventory, dialogue box, frame. Few pieces, seen constantly.
+4. **UI: built 2026-12-05f** (note 124, handoff 2026-12-05f): oak, vellum and knotwork kit on
+   every screen, HUD, dialogue box with initial and portrait. Left the owner's look.
 5. **The village map in the new art** (second most visited place).
 6. **Other item icons, most seen first** (tools, forage, fish); the rest trickle.
 
-Next build: the items 2 and 2b leftovers (handoff 2026-12-05d), then item 4. The season polish is parked in
+Next build: the items 2 and 2b leftovers, starting with A1b (handoff 2026-12-05f). The season polish is parked in
 `PRIORITIES_LATER.md`; the owner's look at the bare trees and shadows can be one quick look.
 Every generated picture still gets a shape pass (`docs/agent-workflow.md`). First glimpse and
 seasons history (notes 119, 120) moved to `PRIORITIES_ARCHIVE.md` 2026-12-04.

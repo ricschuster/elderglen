@@ -2,7 +2,8 @@ import Phaser from "phaser";
 import { itemById } from "../core/items";
 import type { SleepReport } from "../core/sleep";
 import { settlementSplitText } from "../core/settlementsplit";
-import { WINDOW_FILL } from "./panel";
+import { fullPanel } from "./panel";
+import { button, TEXT, INK } from "./ui-kit";
 
 /** Item lines shown before "and N more". */
 const SHOWN = 9;
@@ -25,54 +26,45 @@ export class ShippingScene extends Phaser.Scene {
 
   create(): void {
     const { lines, total } = this.report.shipped;
+    fullPanel(this);
     this.add
-      .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, 0x10201a, 0.96)
-      .setInteractive();
-    this.add
-      .text(480, 50, "Shipped", { fontSize: "34px", color: "#ffffff" })
+      .text(480, 68, "Shipped", { ...TEXT.title, color: INK.ink })
       .setOrigin(0.5);
     lines.slice(0, SHOWN).forEach((line, i) => {
       const y = 100 + i * 32;
       const name = itemById(line.id)?.name ?? line.id;
       this.add
         .text(250, y, `${name}  x${line.count}`, {
-          fontSize: "20px",
-          color: "#d8e8c8",
+          ...TEXT.body,
+          color: INK.ink,
         })
         .setOrigin(0, 0.5);
       this.add
         .text(710, y, `${line.count * line.unit}g`, {
-          fontSize: "20px",
-          color: "#ffe9a0",
+          ...TEXT.body,
+          color: INK.gold,
         })
         .setOrigin(1, 0.5);
     });
     if (lines.length > SHOWN)
       this.add
         .text(250, 100 + SHOWN * 32, `and ${lines.length - SHOWN} more`, {
-          fontSize: "16px",
-          color: "#ffffffaa",
+          ...TEXT.body,
+          color: INK.inkSoft,
         })
         .setOrigin(0, 0.5);
     this.add
-      .text(480, 420, `Total  ${total}g`, {
-        fontSize: "28px",
-        color: "#f2d16b",
+      .text(480, 416, `Total  ${total}g`, {
+        ...TEXT.title,
+        color: INK.gold,
       })
       .setOrigin(0.5);
     const split = settlementSplitText(this.report.shipped.byPlayer);
     if (split)
       this.add
-        .text(480, 450, split, { fontSize: "16px", color: "#d8e8c8" })
+        .text(480, 442, split, { ...TEXT.body, color: INK.ink })
         .setOrigin(0.5);
-    this.add
-      .rectangle(480, 478, 240, 48, 0x3f7d3a, 1)
-      .setStrokeStyle(2, 0xffffff, 0.8)
-      .setInteractive({ useHandCursor: true })
-      .on("pointerdown", () => this.next());
-    this.add
-      .text(480, 478, "Continue", { fontSize: "22px", color: "#ffffff" })
-      .setOrigin(0.5);
+    button(this, 360, 450, 240, 48, "Continue", () => this.next());
     this.input.keyboard?.on("keydown-ENTER", () => this.next());
   }
 

@@ -28,20 +28,33 @@ import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import type { Intent } from "../core/protocol";
 import { STATE_KEY } from "./state";
 import { Tooltip } from "./tooltip";
+import {
+  button,
+  COLOR,
+  slot,
+  tipBox,
+  TEXT,
+  INK,
+  type UiButton,
+  type UiSlot,
+} from "./ui-kit";
 
 type Side = "chest" | "pack";
 
 const COLS = 12;
-const LEFT = 24;
-const TOP = 70;
-const BOTTOM = 478;
+const LEFT = 48;
+const TOP = 80;
+const BOTTOM = 470;
+/** The slot picture's size: 16 art pixels at 3 units, the smaller layout's scale (note 124). */
+const SLOT_UNIT = 3;
+const SLOT = 16 * SLOT_UNIT;
 const GAP = 4;
-const PITCH = TOUCH_CELL + GAP;
+const PITCH = SLOT + GAP;
 const LONG_PRESS_MS = 450;
 const LABEL = 22;
 
 interface Cell {
-  box: Phaser.GameObjects.Rectangle;
+  box: UiSlot;
   icon: Phaser.GameObjects.Image;
   count: Phaser.GameObjects.Text;
 }
@@ -62,7 +75,7 @@ export class ChestScene extends Phaser.Scene {
   private selected: { side: Side; slot: number } | undefined;
   private cursor: { side: Side; slot: number } = { side: "chest", slot: 0 };
   private splitting = false;
-  private splitLabel!: Phaser.GameObjects.Text;
+  private splitLabel: UiButton | undefined;
   private press: { side: Side; slot: number; x: number; y: number } | undefined;
   private dragging: { side: Side; slot: number } | undefined;
   private dragIcon!: Phaser.GameObjects.Image;
@@ -70,7 +83,7 @@ export class ChestScene extends Phaser.Scene {
   private shown = 1;
   private offset = 0;
   private chestTop = 0;
-  private menu: Phaser.GameObjects.GameObject[] = [];
+  private menu: { destroy(): void }[] = [];
   /** A touch on the chest grid that may become a vertical swipe. */
   private swipe: { y: number; offset: number; active: boolean } | undefined;
   private pressTimer: Phaser.Time.TimerEvent | undefined;
@@ -132,11 +145,13 @@ export class ChestScene extends Phaser.Scene {
           : (chestById(this.chest.id)?.name ?? "Chest");
     const { message } = frame(this, name, () => this.close());
     this.note = message;
+    // The hint line owns the bottom; the notes stand on the title line, clear of the border.
+    message.setPosition(300, 48);
     this.tooltip = new Tooltip(this);
 
     this.chestName = name;
     const pitch = PITCH;
-    const cell = TOUCH_CELL;
+    const cell = SLOT;
     const chestRows = Math.ceil(this.chest.items.size / COLS);
     const packRows = Math.ceil(this.state.inventory.size / COLS);
     // Cells never shrink below a finger; a big chest scrolls instead.
@@ -152,7 +167,7 @@ export class ChestScene extends Phaser.Scene {
         LEFT,
         y,
         side === "chest" ? name : "Backpack",
-        { fontSize: "15px", color: "#ffffffcc" },
+        { ...TEXT.body, color: INK.inkSoft },
       );
       if (side === "chest") this.chestTitleTip(title);
       y += LABEL;
@@ -176,17 +191,16 @@ export class ChestScene extends Phaser.Scene {
       );
     }
     if (this.camp === undefined) {
-      this.button(bx, TOP + LABEL, "Add to existing stacks", () => this.fill());
+      this.button(bx, TOP + LABEL, "Add to stacks", () => this.fill());
       this.button(bx, TOP + LABEL + 52, "Organize", () => this.sort());
     }
-    this.splitLabel = this.button(bx, TOP + LABEL + 104, "Split", () => {
-      if (this.camp !== undefined) return;
-      this.splitting = !this.splitting;
-      this.say("");
-      this.refresh();
-    });
-    if (this.camp !== undefined) {
-      this.splitLabel.setVisible(false);
+    if (this.camp === undefined)
+      this.splitLabel = this.button(bx, TOP + LABEL + 104, "Split", () => {
+        this.splitting = !this.splitting;
+        this.say("");
+        this.refresh();
+      });
+    else {
       this.say(
         this.chest.items.slot(0)
           ? "Tap the gift to take it."
@@ -204,12 +218,12 @@ export class ChestScene extends Phaser.Scene {
     this.layoutChest();
     this.input.on("pointerup", (p: Phaser.Input.Pointer) => this.up(p));
 
-    // Wrapped to stop short of the Close button at the right edge.
+    // One line, short of the Close button at the right edge and above the panel border.
     this.add.text(
       LEFT,
-      492,
-      "Tap a stack, then a slot (or drag it).  Press and hold, or right-click: send one (Shift: half).  Split: half moves.  Space: send all.  Tab: other grid.  Esc: close",
-      { fontSize: "13px", color: "#ffffffaa", wordWrap: { width: 790 } },
+      474,
+      "Tap a stack, then a slot (or drag). Hold or right-click: send one (Shift: half). Space: send all. Tab: other grid.",
+      { ...TEXT.body, color: INK.inkSoft },
     );
     const kb = this.input.keyboard;
     kb?.on("keydown-LEFT", () => this.step(-1, 0));
@@ -240,7 +254,7 @@ export class ChestScene extends Phaser.Scene {
       swatches.forEach((r, n) =>
         r.setStrokeStyle(
           (this.chest.colour ?? 0) === n ? 3 : 1,
-          0xffffff,
+          (this.chest.colour ?? 0) === n ? COLOR.gold : COLOR.ink,
           (this.chest.colour ?? 0) === n ? 1 : 0.5,
         ),
       );
@@ -269,14 +283,12 @@ export class ChestScene extends Phaser.Scene {
     for (let i = 0; i < inv.size; i++) {
       const x = LEFT + (i % COLS) * pitch;
       const y = top + Math.floor(i / COLS) * pitch;
-      const box = this.add
-        .rectangle(x, y, cell, cell, 0x000000, 0.5)
-        .setOrigin(0)
-        .setStrokeStyle(2, 0xffffff, 0.3)
-        .setInteractive({ useHandCursor: true });
-      box.on("pointerdown", (p: Phaser.Input.Pointer) => this.down(side, i, p));
+      const box = slot(this, x, y, "empty", SLOT_UNIT);
+      box.hit.on("pointerdown", (p: Phaser.Input.Pointer) =>
+        this.down(side, i, p),
+      );
       this.tooltip.attach(
-        box,
+        box.hit,
         () => {
           const id = inv.slot(i)?.id;
           if (!id) return undefined;
@@ -297,8 +309,8 @@ export class ChestScene extends Phaser.Scene {
         .setVisible(false);
       const count = this.add
         .text(x + cell - 3, y + cell - 2, "", {
-          fontSize: "13px",
-          color: "#ffffff",
+          ...TEXT.body,
+          color: INK.ink,
         })
         .setOrigin(1, 1);
       this.cells[side].push({ box, icon, count });
@@ -310,21 +322,8 @@ export class ChestScene extends Phaser.Scene {
     y: number,
     label: string,
     run: () => void,
-  ): Phaser.GameObjects.Text {
-    this.add
-      .rectangle(x, y, 132, 44, 0xa0482e, 1)
-      .setOrigin(0)
-      .setStrokeStyle(2, 0xffffff, 0.8)
-      .setInteractive({ useHandCursor: true })
-      .on("pointerdown", run);
-    return this.add
-      .text(x + 66, y + 22, label, {
-        fontSize: label.length > 12 ? "13px" : "18px",
-        color: "#ffffff",
-        align: "center",
-        wordWrap: { width: 120 },
-      })
-      .setOrigin(0.5);
+  ): UiButton {
+    return button(this, x, y, 148, 44, label, run);
   }
 
   private say(text: string): void {
@@ -383,9 +382,10 @@ export class ChestScene extends Phaser.Scene {
       const on = inWindow(i, COLS, this.offset, this.shown);
       const x = LEFT + (i % COLS) * PITCH;
       const y = this.chestTop + (Math.floor(i / COLS) - this.offset) * PITCH;
-      c.box.setPosition(x, y).setVisible(on);
-      c.icon.setPosition(x + TOUCH_CELL / 2, y + TOUCH_CELL / 2 - 2);
-      c.count.setPosition(x + TOUCH_CELL - 3, y + TOUCH_CELL - 2);
+      c.box.move(x, y, SLOT_UNIT);
+      c.box.setVisible(on);
+      c.icon.setPosition(x + SLOT / 2, y + SLOT / 2 - 2);
+      c.count.setPosition(x + SLOT - 3, y + SLOT - 2);
       if (!on) {
         c.icon.setVisible(false);
         c.count.setVisible(false);
@@ -432,46 +432,25 @@ export class ChestScene extends Phaser.Scene {
     const h = acts.length * (TOUCH_CELL + 4) + 8;
     const x = Math.max(4, Math.min(960 - w - 4, px - w / 2));
     const y = Math.max(4, Math.min(540 - h - 4, py - h - 10));
-    const add = <T extends Phaser.GameObjects.GameObject>(o: T): T => {
+    const add = <T extends { destroy(): void }>(o: T): T => {
       this.menu.push(o);
       return o;
     };
     add(
       this.add
-        .rectangle(0, 0, 960, 540, 0x000000, 0.01)
+        .zone(0, 0, 960, 540)
         .setOrigin(0)
-        .setDepth(300)
         .setInteractive()
         .on("pointerdown", () => this.closeMenu()),
     );
-    add(
-      this.add
-        .rectangle(x, y, w, h, 0x201810, 0.95)
-        .setOrigin(0)
-        .setStrokeStyle(2, 0xffffff, 0.7)
-        .setDepth(301),
-    );
+    add(tipBox(this, x, y, w, h));
     acts.forEach((a, n) => {
       const by = y + 6 + n * (TOUCH_CELL + 4);
       add(
-        this.add
-          .rectangle(x + 6, by, w - 12, TOUCH_CELL, 0xa0482e, 1)
-          .setOrigin(0)
-          .setDepth(302)
-          .setInteractive()
-          .on("pointerdown", () => {
-            this.closeMenu();
-            this.sendSome(side, slot, a.most);
-          }),
-      );
-      add(
-        this.add
-          .text(x + w / 2, by + TOUCH_CELL / 2, a.label, {
-            fontSize: "16px",
-            color: "#ffffff",
-          })
-          .setOrigin(0.5)
-          .setDepth(303),
+        button(this, x + 6, by, w - 12, TOUCH_CELL, a.label, () => {
+          this.closeMenu();
+          this.sendSome(side, slot, a.most);
+        }),
       );
     });
   }
@@ -570,7 +549,9 @@ export class ChestScene extends Phaser.Scene {
     this.splitting = false;
     for (const side of ["chest", "pack"] as const) {
       const to = this.cells[side].findIndex(
-        (c) => c.box.visible && c.box.getBounds().contains(p.worldX, p.worldY),
+        (c) =>
+          c.box.hit.visible &&
+          c.box.hit.getBounds().contains(p.worldX, p.worldY),
       );
       if (to >= 0) {
         this.put(from, { side, slot: to }, false);
@@ -693,9 +674,8 @@ export class ChestScene extends Phaser.Scene {
         const stack = inv.slot(i);
         const picked = this.selected?.side === side && this.selected.slot === i;
         const here = this.cursor.side === side && this.cursor.slot === i;
-        if (side === "chest" && !c.box.visible) return;
-        c.box.setFillStyle(picked ? 0xf2d16b : 0x000000, picked ? 0.45 : 0.5);
-        c.box.setStrokeStyle(here ? 3 : 2, 0xffffff, here ? 1 : 0.3);
+        if (side === "chest" && !c.box.hit.visible) return;
+        c.box.set(picked ? "selected" : here ? "hover" : "empty");
         const toolId = stack
           ? toolOfId(splitQuality(stack.id).base)
           : undefined;
@@ -712,7 +692,7 @@ export class ChestScene extends Phaser.Scene {
         c.count.setText(stack && stack.count > 1 ? String(stack.count) : "");
       });
     }
-    this.splitLabel.setText(this.splitting ? "Split: on" : "Split");
+    this.splitLabel?.setLabel(this.splitting ? "Split: on" : "Split");
     if (this.splitting)
       this.say(
         this.selected

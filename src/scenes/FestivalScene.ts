@@ -27,13 +27,13 @@ import {
   showTokens,
 } from "../core/showing";
 import { clockText } from "../core/clock";
-import { frame, Menu } from "./panel";
+import { frame, fullPanel, Menu } from "./panel";
 import { STATE_KEY } from "./state";
 import { currentSession } from "../net/session";
 import type { ScreenRef } from "../core/screens";
 import { closeWhenDone, openShared } from "./guestlive";
 import { festivalAsk, festivalView } from "./farm-festival-net";
-import { WINDOW_FILL } from "./panel";
+import { button, TEXT, INK } from "./ui-kit";
 
 /**
  * Today's festival, drawn over the farm. As in Stardew, time stands still
@@ -101,31 +101,27 @@ export class FestivalScene extends Phaser.Scene {
         leaving
           ? `Leave the ${f.name}?\nIt will be ${clockText(f.ends)} when you are home, and you cannot come back.`
           : `Go to the ${f.name}?\nTime stops while you are there, and it is ${clockText(f.ends)} when you leave.`,
-        { fontSize: "22px", color: "#ffffff", align: "center" },
+        { ...TEXT.body, color: INK.ink, align: "center" },
       )
       .setOrigin(0.5);
     const go = () => (leaving ? this.goHome() : this.enter());
-    const yes = this.button(340, 330, leaving ? "Leave" : "Go", 0x3f7d3a, go);
-    const no = this.button(
-      620,
-      330,
-      leaving ? "Stay" : "Not now",
-      0xa0482e,
-      () => this.close(false),
+    const yes = this.button(340, 330, leaving ? "Leave" : "Go", false, go);
+    const no = this.button(620, 330, leaving ? "Stay" : "Not now", true, () =>
+      this.close(false),
     );
     this.input.keyboard?.on("keydown-ENTER", () => {
       if (!this.inside) go();
     });
     this.add
-      .text(480, 500, "Enter: yes   Esc: no", {
-        fontSize: "13px",
-        color: "#ffffffaa",
+      .text(480, 484, "Enter: yes   Esc: no", {
+        ...TEXT.body,
+        color: INK.inkSoft,
       })
       .setOrigin(0.5);
     this.asking = [yes, no].flat();
   }
 
-  private asking: Phaser.GameObjects.GameObject[] = [];
+  private asking: { destroy(): void }[] = [];
 
   private say(text: string): void {
     this.message?.setText(text);
@@ -167,19 +163,17 @@ export class FestivalScene extends Phaser.Scene {
       return this.close(false, { map: built, entry: "door" });
     this.inside = true;
     this.asking.forEach((o) => o.destroy());
-    this.add
-      .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, 0x10201a, 1)
-      .setInteractive();
-    this.add.text(24, 16, f.name, { fontSize: "30px", color: "#ffffff" });
-    this.add.text(24, 64, f.blurb, {
-      fontSize: "18px",
-      color: "#ffffff",
-      wordWrap: { width: 900 },
+    fullPanel(this);
+    this.add.text(48, 48, f.name, { ...TEXT.title, color: INK.ink });
+    this.add.text(48, 88, f.blurb, {
+      ...TEXT.body,
+      color: INK.ink,
+      wordWrap: { width: 824 },
     });
-    this.message = this.add.text(24, 424, "", {
-      fontSize: "18px",
-      color: "#ffe9a0",
-      wordWrap: { width: 700 },
+    this.message = this.add.text(48, 424, "", {
+      ...TEXT.body,
+      color: INK.gold,
+      wordWrap: { width: 640 },
     });
     const kb = this.input.keyboard;
     kb?.on("keydown-UP", () => this.arrow(0, -1));
@@ -199,10 +193,10 @@ export class FestivalScene extends Phaser.Scene {
       tabs.push({ text: "Counter", show: () => this.counterPanel(f) });
     tabs.forEach((t, i) =>
       this.button(
-        120 + i * 190,
+        140 + i * 190,
         150,
         t.text,
-        0x3f7d3a,
+        false,
         () => this.switchTo(t.show),
         170,
         36,
@@ -210,10 +204,10 @@ export class FestivalScene extends Phaser.Scene {
     );
     const panel = this.mode === "panel";
     this.button(
-      840,
-      490,
+      800,
+      470,
       panel ? "Done" : "Leave",
-      0xa0482e,
+      true,
       () => this.close(!panel),
       200,
       50,
@@ -222,7 +216,7 @@ export class FestivalScene extends Phaser.Scene {
     if (first) this.switchTo(first.show);
   }
 
-  private panel: Phaser.GameObjects.GameObject[] = [];
+  private panel: { destroy(): void }[] = [];
   private menu?: Menu;
   private onArrow?: (dx: number, dy: number) => void;
 
@@ -245,9 +239,9 @@ export class FestivalScene extends Phaser.Scene {
   private counterPanel(f: Festival): void {
     const unit = (e: CounterEntry) => (e.tokens ? " tokens" : "g");
     const menu = new Menu(this, {
-      x: 24,
+      x: 48,
       y: 196,
-      w: 700,
+      w: 640,
       title: "Counter",
       buttonsOnly: true,
     });
@@ -294,9 +288,9 @@ export class FestivalScene extends Phaser.Scene {
       }));
     menu.setRows(rows());
     if (f.activity === "showing") {
-      this.tokensText = this.add.text(740, 200, this.tokensLine(), {
-        fontSize: "16px",
-        color: "#ffe9a0",
+      this.tokensText = this.add.text(704, 200, this.tokensLine(), {
+        ...TEXT.body,
+        color: INK.gold,
       });
       this.panel.push(this.tokensText);
     }
@@ -317,15 +311,15 @@ export class FestivalScene extends Phaser.Scene {
           if (why !== undefined) this.say(why);
         });
     };
-    const summary = this.add.text(24, 196, "", {
-      fontSize: "16px",
-      color: "#ffe9a0",
+    const summary = this.add.text(48, 196, "", {
+      ...TEXT.body,
+      color: INK.gold,
     });
     this.panel.push(summary);
     const menu = new Menu(this, {
-      x: 24,
+      x: 48,
       y: 220,
-      w: 700,
+      w: 640,
       title: "Your goods",
       visible: 3,
     });
@@ -376,10 +370,10 @@ export class FestivalScene extends Phaser.Scene {
     menu.setRows(rows());
     this.panel.push(
       ...this.button(
-        840,
+        800,
         300,
         "Judge",
-        0x3f7d3a,
+        false,
         () => {
           if (net)
             return festivalAsk(net, { kind: "showing-judge" }, (why) => {
@@ -403,10 +397,10 @@ export class FestivalScene extends Phaser.Scene {
     if (net)
       this.panel.push(
         ...this.button(
-          840,
+          800,
           370,
           "Collect prize",
-          0x3f7d3a,
+          false,
           () =>
             festivalAsk(net, { kind: "showing-collect" }, (why) => {
               if (why !== undefined) return this.say(why);
@@ -420,9 +414,9 @@ export class FestivalScene extends Phaser.Scene {
 
   private sightsPanel(f: Festival): void {
     const menu = new Menu(this, {
-      x: 24,
+      x: 48,
       y: 196,
-      w: 700,
+      w: 640,
       title: "Look around",
     });
     this.menu = menu;
@@ -435,27 +429,17 @@ export class FestivalScene extends Phaser.Scene {
     );
   }
 
+  /** A kit button centred on (cx, cy); `danger` is the rust one for leaving. */
   private button(
-    x: number,
-    y: number,
+    cx: number,
+    cy: number,
     text: string,
-    color: number,
+    danger: boolean,
     run: () => void,
     w = 300,
     h = 60,
-  ): Phaser.GameObjects.GameObject[] {
-    const box = this.add
-      .rectangle(x, y, w, h, color, 1)
-      .setStrokeStyle(2, 0xffffff, 0.8)
-      .setInteractive({ useHandCursor: true })
-      .on("pointerdown", run);
-    const label = this.add
-      .text(x, y, text, {
-        fontSize: h < 50 ? "16px" : "22px",
-        color: "#ffffff",
-      })
-      .setOrigin(0.5);
-    return [box, label];
+  ): { destroy(): void }[] {
+    return [button(this, cx - w / 2, cy - h / 2, w, h, text, run, { danger })];
   }
 
   /** Close the screen. Leaving a festival you went to moves the clock on. */

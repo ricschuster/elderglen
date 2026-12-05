@@ -91,7 +91,7 @@ export function hudScale(
 }
 
 /** Toolbar slot sizes in HUD units (note 102): big on a wide desktop window. */
-export const SLOT_SMALL = 44;
+export const SLOT_SMALL = 48;
 export const SLOT_BIG = 64;
 const BAR_SLOTS = 12;
 const BAR_GAP = 4;
@@ -122,9 +122,9 @@ const MIN_BIG_COLUMN = 6;
 
 /**
  * The base slot size. Desktop: 64 on a window wide enough to show the whole
- * bar at the UI size set, otherwise 44. Touch: 64 as well (settled 2026-11-20,
+ * bar at the UI size set, otherwise 48. Touch: 64 as well (settled 2026-11-20,
  * the 44 slots were too small on tablets), unless the window is so short that
- * fewer than six big slots fit in the column, then 44.
+ * fewer than six big slots fit in the column, then 48.
  */
 export function hudSlot(
   percent: number,

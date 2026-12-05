@@ -3,6 +3,7 @@ import { GREENCOAT_LINES, hearGreencoat } from "../core/camp";
 import type { GameState } from "../core/save";
 import { frame } from "./panel";
 import { STATE_KEY } from "./state";
+import { TEXT, INK } from "./ui-kit";
 
 /**
  * Old Greencoat at the farm door on the morning the mines open (note 22). He
@@ -20,14 +21,14 @@ export class GreencoatScene extends Phaser.Scene {
     frame(this, "Old Greencoat", () => this.close());
     this.add
       .text(480, 150, GREENCOAT_LINES.join("\n\n"), {
-        fontSize: "20px",
-        color: "#ffffff",
+        ...TEXT.body,
+        color: INK.ink,
         align: "center",
         wordWrap: { width: 760 },
       })
       .setOrigin(0.5, 0);
     this.add
-      .text(480, 500, "Esc: close", { fontSize: "13px", color: "#ffffffaa" })
+      .text(480, 500, "Esc: close", { ...TEXT.body, color: INK.inkSoft })
       .setOrigin(0.5);
     this.input.keyboard?.on("keydown-ENTER", () => this.close());
   }

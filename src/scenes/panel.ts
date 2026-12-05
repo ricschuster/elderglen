@@ -1,14 +1,32 @@
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
-import { paintUiFrame, UI_FRAME_EDGE, UI_FRAME_KEY } from "./art";
 import { MENU_H, MENU_W, menuZoom } from "../core/view";
 import { dragFirst, isDrag } from "../core/dragscroll";
+import {
+  button,
+  COLOR,
+  inset,
+  INK,
+  panel,
+  STRIP_H,
+  TEXT,
+  type UiButton,
+} from "./ui-kit";
 
 /**
  * A backdrop rectangle centred on the menu box and bigger than any window, so
  * a dim or a block of taps covers the whole window and not only the box.
  */
 export const WINDOW_FILL = 20000;
+
+/**
+ * A whole-window panel for a small screen that has no frame (shipping, report, the bed and the
+ * like). It blocks taps behind it, like the panel `frame()` draws. Content stays inside the
+ * 40 unit border.
+ */
+export function fullPanel(scene: Phaser.Scene): Phaser.GameObjects.Image {
+  return panel(scene, 0, 0, 960, 540).setInteractive();
+}
 
 /** Registry key for the UI size percent (live copy of the setting). */
 export const UI_SIZE_KEY = "uiSize";
@@ -102,7 +120,7 @@ export class Menu {
   cursor = 0;
   private rows: Row[] = [];
   private first = 0;
-  private readonly objects: Phaser.GameObjects.GameObject[] = [];
+  private readonly objects: { destroy(): void }[] = [];
   private readonly title: Phaser.GameObjects.Text;
   private readonly rowH: number;
   private readonly visible: number;
@@ -110,15 +128,28 @@ export class Menu {
   /** A touch tap waits for the finger to lift, so a drag can scroll instead. */
   private armed: (() => void) | undefined;
 
+  private readonly opts: MenuOptions;
+
   constructor(
     private readonly scene: Phaser.Scene,
-    private readonly opts: MenuOptions,
+    given: MenuOptions,
   ) {
+    // Lists stand inside the panel's 40 unit border (note 124 U4b): shift in from the edge, then narrow to fit.
+    const x = Math.max(given.x, 44);
+    // A column label stands clear below the frame title (which ends near y 76), unless hosted.
+    const y = isHosted(scene) ? given.y : Math.max(given.y, 82);
+    this.opts = {
+      ...given,
+      x,
+      y,
+      w: Math.min(given.w - (x - given.x), 916 - x),
+    };
+    const opts = this.opts;
     this.rowH = opts.rowH ?? 44;
     this.visible = opts.visible ?? 7;
     this.title = scene.add.text(opts.x, opts.y, opts.title, {
-      fontSize: "22px",
-      color: "#ffe9a0",
+      ...TEXT.body,
+      color: INK.gold,
     });
     const input = scene.input;
     input.on("pointerdown", this.onDown, this);
@@ -269,24 +300,15 @@ export class Menu {
     const shown = this.rows.slice(this.first, this.first + this.visible);
     shown.forEach((row, i) => {
       // Buttons are as wide as their longest text, so short ones leave room.
-      const bw = Math.max(
+      const bwRaw = Math.max(
         52,
         ...row.buttons.map((b) => b.text.length * 8 + 18),
       );
+      const bw = Math.ceil(bwRaw / 4) * 4;
       const index = this.first + i;
       const ry = top + i * this.rowH;
       const on = this.focused && index === this.cursor;
-      const bg = this.scene.add
-        .rectangle(
-          x,
-          ry,
-          w,
-          this.rowH - 4,
-          on ? 0xf2d16b : 0x000000,
-          on ? 0.35 : 0.3,
-        )
-        .setOrigin(0)
-        .setInteractive();
+      const bg = inset(this.scene, x, ry, w, this.rowH - 4).setInteractive();
       // Tapping a row does its main action, so the whole row is the target.
       bg.on("pointerdown", (p: Phaser.Input.Pointer) =>
         this.tap(p, () => {
@@ -296,57 +318,57 @@ export class Menu {
           if (!this.opts.buttonsOnly) this.press(0);
         }),
       );
+      this.objects.push(bg);
+      // The cursor row wears a gold ring.
+      if (on)
+        this.objects.push(
+          this.scene.add
+            .rectangle(x, ry, w, this.rowH - 4, 0, 0)
+            .setOrigin(0)
+            .setStrokeStyle(4, COLOR.gold),
+        );
       const alpha = row.dim ? 0.45 : 1;
       const label = this.scene.add
-        .text(x + 8, ry + this.rowH / 2 - 2, row.label, {
-          fontSize: "17px",
-          color: "#ffffff",
-        })
+        .text(x + 12, ry + this.rowH / 2 - 2, row.label, TEXT.body)
         .setOrigin(0, 0.5)
         .setAlpha(alpha);
-      this.objects.push(bg, label);
+      this.objects.push(label);
       if (row.detail) {
-        const detailX = x + w - row.buttons.length * (bw + 4) - 8;
+        const detailX = x + w - row.buttons.length * (bw + 4) - 12;
         this.objects.push(
           this.scene.add
             .text(detailX, ry + this.rowH / 2 - 2, row.detail, {
-              fontSize: "14px",
-              color: "#d8e8c8",
+              ...TEXT.small,
               align: "right",
               // Wrap into the room between the label and the buttons, not over the label.
               wordWrap: {
-                width: Math.max(120, detailX - (x + 8 + label.width) - 24),
+                width: Math.max(120, detailX - (x + 12 + label.width) - 24),
               },
             })
             .setOrigin(1, 0.5)
             .setAlpha(alpha),
         );
       }
+      const bh = Math.floor((this.rowH - 6) / 4) * 4;
       row.buttons.forEach((b, n) => {
-        const bx = x + w - (row.buttons.length - n) * (bw + 4);
+        const bx = x + w - (row.buttons.length - n) * (bw + 4) - 4;
         const usable = b.enabled !== false && !row.dim;
-        const box = this.scene.add
-          .rectangle(bx, ry + 1, bw, this.rowH - 6, 0x3f7d3a, usable ? 1 : 0.3)
-          .setOrigin(0)
-          .setStrokeStyle(1, 0xffffff, usable ? 0.8 : 0.2);
-        if (usable) {
-          box.setInteractive({ useHandCursor: true });
-          box.on("pointerdown", (p: Phaser.Input.Pointer) =>
-            this.tap(p, () => {
-              this.cursor = index;
-              this.opts.onCursor?.(index);
-              b.run();
-            }),
-          );
-        }
-        const text = this.scene.add
-          .text(bx + bw / 2, ry + this.rowH / 2 - 2, b.text, {
-            fontSize: "14px",
-            color: "#ffffff",
-          })
-          .setOrigin(0.5)
-          .setAlpha(usable ? 1 : 0.4);
-        this.objects.push(box, text);
+        const made: UiButton = button(
+          this.scene,
+          bx,
+          ry + Math.round((this.rowH - 4 - bh) / 2),
+          bw,
+          bh,
+          b.text,
+          () => {
+            if (this.drag.moved) return;
+            this.cursor = index;
+            this.opts.onCursor?.(index);
+            b.run();
+          },
+          { disabled: !usable },
+        );
+        this.objects.push(made);
       });
     });
     if (this.rows.length > this.visible) {
@@ -354,7 +376,7 @@ export class Menu {
         x,
         top + this.visible * this.rowH,
         `${this.first + 1}-${this.first + shown.length} of ${this.rows.length}`,
-        { fontSize: "13px", color: "#ffffffaa" },
+        TEXT.small,
       );
       this.objects.push(more);
     }
@@ -378,7 +400,7 @@ export function closeWindow(scene: Phaser.Scene): void {
 }
 
 /**
- * The dim backdrop and close button every screen shares. As a menu tab it
+ * The panel and close button every screen shares. As a menu tab it
  * leaves the top strip to the tab bar, has no title or Close button of its
  * own, and lets the menu handle Esc.
  */
@@ -387,46 +409,19 @@ export function frame(
   title: string,
   onClose: () => void,
 ): { money: Phaser.GameObjects.Text; message: Phaser.GameObjects.Text } {
-  paintUiFrame(scene);
-  // The interactive backdrop blocks clicks to the scene behind. The frame
-  // image only draws the border over it.
-  scene.add
-    .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, 0x10201a, 1)
-    .setInteractive();
-  scene.add
-    .nineslice(
-      0,
-      0,
-      UI_FRAME_KEY,
-      undefined,
-      960,
-      540,
-      UI_FRAME_EDGE,
-      UI_FRAME_EDGE,
-      UI_FRAME_EDGE,
-      UI_FRAME_EDGE,
-    )
-    .setOrigin(0);
+  // The panel covers the whole box; it is also the interactive backdrop that
+  // blocks clicks to the scene behind.
   const hosted = isHosted(scene);
-  if (!hosted)
-    scene.add.text(24, 16, title, { fontSize: "30px", color: "#ffffff" });
+  // Hosted, the menu's tab strip stands above the panel.
+  const top = hosted ? STRIP_H : 0;
+  panel(scene, 0, top, 960, 540 - top).setInteractive();
+  if (!hosted) scene.add.text(48, 44, title, TEXT.title);
   const money = scene.add
-    .text(720, hosted ? 54 : 22, "", { fontSize: "22px", color: "#ffe9a0" })
+    .text(720, hosted ? 54 : 48, "", TEXT.body)
     .setOrigin(0, 0);
-  const message = scene.add.text(24, 470, "", {
-    fontSize: "18px",
-    color: "#ffe9a0",
-  });
+  const message = scene.add.text(48, 460, "", TEXT.body);
   if (hosted) return { money, message };
-  const close = scene.add
-    .rectangle(836, 480, 100, 44, 0xa0482e, 1)
-    .setOrigin(0)
-    .setStrokeStyle(2, 0xffffff, 0.8)
-    .setInteractive({ useHandCursor: true });
-  close.on("pointerdown", onClose);
-  scene.add
-    .text(886, 502, "Close", { fontSize: "20px", color: "#ffffff" })
-    .setOrigin(0.5);
+  button(scene, 808, 448, 96, 44, "Close", onClose);
   scene.input.keyboard?.on("keydown-ESC", onClose);
   return { money, message };
 }

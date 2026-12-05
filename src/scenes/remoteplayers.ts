@@ -7,6 +7,7 @@ import type { NetSession } from "../net/session";
 import { sortDepth } from "./depth";
 import { PLAYER_BODY_KEY, PLAYER_ORIGIN_Y } from "./art-body";
 import { bodyFrame, dirFromIndex } from "../core/body";
+import { TEXT } from "./ui-kit";
 
 /** A tint per player slot, so the placeholder figures can be told apart. */
 const TINTS = [0xffffff, 0x9ec9ff, 0xffb3b3, 0xb8f0a8, 0xffe08a, 0xd9b3ff];
@@ -52,7 +53,7 @@ export class RemotePlayerLayer {
           .setOrigin(0.5, PLAYER_ORIGIN_Y)
           .setTint(tintForSlot(n));
         const label = this.scene.add
-          .text(r.x, r.y, r.name, { fontSize: "8px", color: "#ffffff" })
+          .text(r.x, r.y, r.name, { ...TEXT.small, color: "#ffffff" })
           .setOrigin(0.5, 1);
         this.ignoreInUi(body);
         this.ignoreInUi(label);

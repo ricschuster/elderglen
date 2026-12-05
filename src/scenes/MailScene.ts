@@ -6,6 +6,7 @@ import { frame, Menu, TOUCH_ROW_H, type Row } from "./panel";
 import { STATE_KEY } from "./state";
 import { closeWhenDone } from "./guestlive";
 import { currentSession, GuestSession } from "../net/session";
+import { button, TEXT, INK } from "./ui-kit";
 
 /**
  * The mailbox reader (note 51). Using the mailbox opens the oldest waiting
@@ -18,7 +19,7 @@ export class MailScene extends Phaser.Scene {
   private state!: GameState;
   private menu!: Menu;
   private message!: Phaser.GameObjects.Text;
-  private card: Phaser.GameObjects.GameObject[] = [];
+  private card: { destroy(): void }[] = [];
   /** True when the visit began with a card, so closing it ends the visit. */
   private direct = false;
 
@@ -99,47 +100,31 @@ export class MailScene extends Phaser.Scene {
     this.clearCard();
     this.menu.setRows([]);
     this.card.push(
-      this.add.text(40, 100, l.title, { fontSize: "28px", color: "#ffe9a0" }),
-      this.add.text(40, 142, `From ${l.sender}`, {
-        fontSize: "18px",
-        color: "#ffffffaa",
+      this.add.text(48, 100, l.title, { ...TEXT.title, color: INK.gold }),
+      this.add.text(48, 142, `From ${l.sender}`, {
+        ...TEXT.body,
+        color: INK.inkSoft,
       }),
-      this.add.text(40, 184, l.body, {
-        fontSize: "20px",
-        color: "#d8e8c8",
+      this.add.text(48, 184, l.body, {
+        ...TEXT.body,
+        color: INK.ink,
         lineSpacing: 8,
-        wordWrap: { width: 840 },
+        wordWrap: { width: 824 },
       }),
     );
     const a = l.attachment;
     const gift = giftLines.join("   ");
     if (a || gift)
       this.card.push(
-        this.add.text(40, 380, gift ? `With it: ${gift}` : "", {
-          fontSize: "20px",
-          color: pending ? "#f2a08a" : "#f2d16b",
-          wordWrap: { width: 840 },
+        this.add.text(48, 380, gift ? `With it: ${gift}` : "", {
+          ...TEXT.body,
+          color: pending ? INK.danger : INK.gold,
+          wordWrap: { width: 824 },
         }),
       );
     this.card.push(
-      this.add
-        .rectangle(40, 430, 160, 48, 0x3f7d3a, 1)
-        .setOrigin(0)
-        .setStrokeStyle(2, 0xffffff, 0.8)
-        .setInteractive({ useHandCursor: true })
-        .on("pointerdown", () => this.done()),
-      this.add
-        .text(120, 454, "Done", { fontSize: "22px", color: "#ffffff" })
-        .setOrigin(0.5),
-      this.add
-        .rectangle(220, 430, 160, 48, 0x4a5f7a, 1)
-        .setOrigin(0)
-        .setStrokeStyle(2, 0xffffff, 0.8)
-        .setInteractive({ useHandCursor: true })
-        .on("pointerdown", () => this.list()),
-      this.add
-        .text(300, 454, "Letters", { fontSize: "22px", color: "#ffffff" })
-        .setOrigin(0.5),
+      button(this, 48, 424, 160, 48, "Done", () => this.done()),
+      button(this, 228, 424, 160, 48, "Letters", () => this.list()),
     );
     this.message.setText("");
   }

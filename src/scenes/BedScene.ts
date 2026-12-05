@@ -7,7 +7,8 @@ import { currentSession } from "../net/session";
 import type { FarmScene } from "./FarmScene";
 import { dispatch } from "./guestlive";
 import { STATE_KEY } from "./state";
-import { WINDOW_FILL } from "./panel";
+import { fullPanel } from "./panel";
+import { button, TEXT, INK } from "./ui-kit";
 
 /**
  * Asked when the player uses the bed: go to sleep now, or not. The farm is
@@ -19,26 +20,26 @@ export class BedScene extends Phaser.Scene {
   }
 
   create(): void {
+    fullPanel(this);
     this.add
-      .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, 0x10201a, 0.8)
-      .setInteractive();
-    this.add
-      .text(480, 200, "Go to sleep?", { fontSize: "36px", color: "#ffe9a0" })
+      .text(480, 200, "Go to sleep?", { ...TEXT.title, color: INK.gold })
       .setOrigin(0.5);
     this.add
       .text(480, 250, this.forecast(), {
-        fontSize: "18px",
-        color: "#ffffff",
+        ...TEXT.body,
+        color: INK.ink,
         align: "center",
       })
       .setOrigin(0.5);
-    this.button(340, 340, "Yes", 0x3f7d3a, () => this.close(true));
-    this.button(620, 340, "No", 0xa0482e, () => this.close(false));
+    button(this, 230, 310, 220, 60, "Yes", () => this.close(true));
+    button(this, 510, 310, 220, 60, "No", () => this.close(false), {
+      danger: true,
+    });
     this.moveBedButton();
     this.add
-      .text(480, 500, "Enter: yes   Esc: no", {
-        fontSize: "13px",
-        color: "#ffffffaa",
+      .text(480, 484, "Enter: yes   Esc: no", {
+        ...TEXT.body,
+        color: INK.inkSoft,
       })
       .setOrigin(0.5);
     const kb = this.input.keyboard;
@@ -57,9 +58,9 @@ export class BedScene extends Phaser.Scene {
     const at = farm.hereTile();
     if (homeOwnerOf(at.map) !== homeOwnerFor(g, g.players.localId)) return;
     const say = this.add
-      .text(480, 440, "", { fontSize: "16px", color: "#ffe9a0" })
+      .text(480, 440, "", { ...TEXT.body, color: INK.gold })
       .setOrigin(0.5);
-    this.button(480, 400, "Move my bed here", 0x4a5f7a, () => {
+    button(this, 370, 378, 220, 44, "Move my bed here", () => {
       const why = dispatch(g, { kind: "bed-move", ...at });
       say.setText(
         why === "sent" ? "Asked the host." : (why ?? "Your bed is here now."),
@@ -73,23 +74,6 @@ export class BedScene extends Phaser.Scene {
     const f = festivalToday(g.day.clock.day + 1);
     const festival = f ? `\nTomorrow is the ${f.name}.` : "";
     return `The day ends and the night passes.\nForecast for tomorrow: ${g.tomorrow === "stormy" ? "a thunderstorm" : g.tomorrow === "rainy" ? "rain" : g.tomorrow === "snowy" ? "snow" : "clear skies"}.${festival}`;
-  }
-
-  private button(
-    x: number,
-    y: number,
-    text: string,
-    color: number,
-    run: () => void,
-  ): void {
-    this.add
-      .rectangle(x, y, 220, 60, color, 1)
-      .setStrokeStyle(2, 0xffffff, 0.8)
-      .setInteractive({ useHandCursor: true })
-      .on("pointerdown", run);
-    this.add
-      .text(x, y, text, { fontSize: "24px", color: "#ffffff" })
-      .setOrigin(0.5);
   }
 
   private close(sleep: boolean): void {

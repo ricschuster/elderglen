@@ -8,6 +8,7 @@ import type { GameState } from "../core/save";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
+import { TEXT, INK } from "./ui-kit";
 
 /** Words for a span of game minutes, such as "2 h 30 min". */
 function span(minutes: number): string {
@@ -38,12 +39,12 @@ export class FurnaceScene extends Phaser.Scene {
     const { message } = frame(this, "Furnace", () => this.close());
     this.message = message;
     this.status = this.add.text(24, 430, "", {
-      fontSize: "16px",
-      color: "#ffffff",
+      ...TEXT.body,
+      color: INK.ink,
     });
     this.add.text(24, 500, "Arrows: move   Enter: choose   Esc: close", {
-      fontSize: "13px",
-      color: "#ffffffaa",
+      ...TEXT.body,
+      color: INK.inkSoft,
     });
     this.menu = new Menu(this, { x: 24, y: 64, w: 600, title: "Smelt" });
     const kb = this.input.keyboard;

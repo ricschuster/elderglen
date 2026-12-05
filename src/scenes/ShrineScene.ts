@@ -9,7 +9,8 @@ import type { ShrineBeat } from "../core/shrine";
 import type { GameState } from "../core/save";
 import { resumeSave } from "./storage";
 import { STATE_KEY } from "./state";
-import { WINDOW_FILL } from "./panel";
+import { fullPanel } from "./panel";
+import { TEXT, INK } from "./ui-kit";
 
 /**
  * The ancestors' evaluation (`docs/design/83_grandpa_shrine.md`, decisions 9
@@ -64,28 +65,26 @@ export class ShrineScene extends Phaser.Scene {
     if (this.mode === "first") {
       this.beats = firstSceneBeats(this.candles);
     }
+    fullPanel(this);
     this.add
-      .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, 0x0c140f, 0.97)
-      .setInteractive();
-    this.add
-      .text(480, 50, "The old tree", { fontSize: "30px", color: "#ffe9a0" })
+      .text(480, 68, "The old tree", { ...TEXT.title, color: INK.gold })
       .setOrigin(0.5);
     this.drawShrine();
     this.speakerText = this.add
-      .text(480, 330, "", { fontSize: "22px", color: "#ffe9a0" })
+      .text(480, 330, "", { ...TEXT.body, color: INK.gold })
       .setOrigin(0.5);
     this.lineText = this.add
       .text(480, 400, "", {
-        fontSize: "20px",
-        color: "#ffffff",
+        ...TEXT.body,
+        color: INK.ink,
         align: "center",
         wordWrap: { width: 720 },
       })
       .setOrigin(0.5);
     this.add
-      .text(480, 500, "Enter or tap: go on", {
-        fontSize: "14px",
-        color: "#ffffffaa",
+      .text(480, 484, "Enter or tap: go on", {
+        ...TEXT.body,
+        color: INK.inkSoft,
       })
       .setOrigin(0.5);
     this.input.keyboard?.on("keydown-ENTER", () => this.advance());

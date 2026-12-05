@@ -1,8 +1,23 @@
 import Phaser from "phaser";
-import { KIND_COLOURS, type ItemTip } from "../core/itemtip";
+import type { ItemTip } from "../core/itemtip";
+import { INK, resizeBox, TEXT, tipBox } from "./ui-kit";
 
-const PAD = 8;
-const WIDTH = 220;
+/** The box's art edge is 12 units; text sits a little inside it. */
+const PAD = 16;
+const PAD_Y = 14;
+const WIDTH = 236;
+/** Type line colours, dark enough to read on vellum. */
+const KIND_INK: Record<string, string> = {
+  Tool: "#2a5a80",
+  Seed: INK.good,
+  Food: INK.danger,
+  Item: INK.inkSoft,
+  Chest: INK.gold,
+  Friend: INK.gold,
+  Dating: "#a02850",
+  Engaged: "#a02850",
+  Spouse: "#a02850",
+};
 const LONG_PRESS_MS = 450;
 
 /**
@@ -13,7 +28,7 @@ const LONG_PRESS_MS = 450;
  */
 export class Tooltip {
   readonly objects: Phaser.GameObjects.GameObject[];
-  private readonly bg: Phaser.GameObjects.Rectangle;
+  private readonly bg: Phaser.GameObjects.NineSlice;
   private readonly name: Phaser.GameObjects.Text;
   private readonly kind: Phaser.GameObjects.Text;
   private readonly body: Phaser.GameObjects.Text;
@@ -22,16 +37,11 @@ export class Tooltip {
     private readonly scene: Phaser.Scene,
     depth = 1000,
   ) {
-    const font = { fontSize: "14px", color: "#ffffff" };
-    this.bg = scene.add
-      .rectangle(0, 0, WIDTH, 40, 0x000000, 0.75)
-      .setOrigin(0)
-      .setStrokeStyle(2, 0xffffff, 0.5);
-    this.name = scene.add.text(0, 0, "", { ...font, fontSize: "16px" });
-    this.kind = scene.add.text(0, 0, "", font);
+    this.bg = tipBox(scene, 0, 0, WIDTH, 40);
+    this.name = scene.add.text(0, 0, "", TEXT.body);
+    this.kind = scene.add.text(0, 0, "", TEXT.body);
     this.body = scene.add.text(0, 0, "", {
-      ...font,
-      color: "#ffffffdd",
+      ...TEXT.body,
       wordWrap: { width: WIDTH - 2 * PAD },
     });
     this.objects = [this.bg, this.name, this.kind, this.body];
@@ -52,22 +62,30 @@ export class Tooltip {
     bounds: { w: number; h: number },
   ): void {
     this.name.setText(tip.name);
-    this.kind.setText(tip.kind).setColor(KIND_COLOURS[tip.kind] ?? "#d8d8d8");
+    this.kind.setText(tip.kind).setColor(KIND_INK[tip.kind] ?? INK.inkSoft);
     this.body.setText(tip.text);
+    // Whole art pixels: the box is a multiple of 4 units each way.
     const h =
-      PAD * 3 + this.name.height + this.kind.height + this.body.height + 4;
-    this.bg.setSize(WIDTH, h);
+      Math.ceil(
+        (PAD_Y * 2 +
+          this.name.height +
+          this.kind.height +
+          this.body.height +
+          4) /
+          4,
+      ) * 4;
+    resizeBox(this.bg, WIDTH, h);
     let x = anchor.x + anchor.w / 2 - WIDTH / 2;
     let y = anchor.y - h - 6;
     if (y < 4) y = anchor.y + anchor.h + 6;
-    x = Math.max(4, Math.min(bounds.w - WIDTH - 4, x));
-    y = Math.max(4, Math.min(bounds.h - h - 4, y));
+    x = Math.round(Math.max(4, Math.min(bounds.w - WIDTH - 4, x)));
+    y = Math.round(Math.max(4, Math.min(bounds.h - h - 4, y)));
     this.bg.setPosition(x, y);
-    this.name.setPosition(x + PAD, y + PAD);
-    this.kind.setPosition(x + PAD, y + PAD + this.name.height);
+    this.name.setPosition(x + PAD, y + PAD_Y);
+    this.kind.setPosition(x + PAD, y + PAD_Y + this.name.height);
     this.body.setPosition(
       x + PAD,
-      y + PAD + this.name.height + this.kind.height + 4,
+      y + PAD_Y + this.name.height + this.kind.height + 4,
     );
     for (const o of this.objects)
       (o as Phaser.GameObjects.Text).setVisible(true);

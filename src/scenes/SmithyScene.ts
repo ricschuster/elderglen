@@ -17,6 +17,7 @@ import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
 import type { Intent } from "../core/protocol";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
+import { TEXT, INK } from "./ui-kit";
 
 /**
  * The Hearthwell smithy counter (notes 44, 69 and 77): tool upgrades, geode
@@ -44,12 +45,12 @@ export class SmithyScene extends Phaser.Scene {
     this.money = money;
     this.message = message;
     this.add.text(
-      24,
-      500,
+      48,
+      482,
       "Arrows: move   Enter: first button   Space: second   Esc: close",
       {
-        fontSize: "13px",
-        color: "#ffffffaa",
+        ...TEXT.body,
+        color: INK.inkSoft,
       },
     );
     this.menu = new Menu(this, {

@@ -58,6 +58,14 @@ describe("checkSheet", () => {
     expect(isNameFile({ cell: [16, 0], names: ["a"] })).toBe(false);
   });
 
+  it("checks slices: four whole borders", () => {
+    const f = { cell: [32, 32], names: ["a"], slices: { a: [10, 10, 10, 10] } };
+    expect(isNameFile(f)).toBe(true);
+    expect(isNameFile({ ...f, slices: { a: [10, 10, 10] } })).toBe(false);
+    expect(isNameFile({ ...f, slices: { a: [1, 1, -1, 1] } })).toBe(false);
+    expect(isNameFile({ ...f, slices: [[1, 1, 1, 1]] })).toBe(false);
+  });
+
   it("checks anchors: shape, a named key, inside the cell", () => {
     const f = { cell: [48, 80], names: ["a"], anchors: { a: [24, 79] } };
     expect(checkSheet("s", f, { width: 48, height: 80 })).toEqual([]);

@@ -20,6 +20,8 @@ import { setSession, startHostSession, takeLostNotice } from "../net/session";
 import { PROFILE_NAMES } from "./OptionsScene";
 import { browserKv, loadDeviceSettings, useSlot } from "./storage";
 import { STATE_KEY } from "./state";
+import { fullPanel } from "./panel";
+import { TEXT, INK, button, fontPx, inset, type UiButton } from "./ui-kit";
 
 /** The page of slot cards last shown, kept across scene restarts. */
 let titlePage: number | undefined;
@@ -53,81 +55,46 @@ export class TitleScene extends Phaser.Scene {
 
     const slots = allSlots(browserKv);
     const last = activeSlot(browserKv);
+    fullPanel(this);
     this.add
-      .text(480, 46, "Elderglen", { fontSize: "44px", color: "#ffe9a0" })
+      .text(480, 66, "Elderglen", { ...fontPx(4), color: INK.ink })
       .setOrigin(0.5);
     this.add
-      .text(480, 88, "A quiet farm in a valley.", {
-        fontSize: "16px",
-        color: "#ffffff",
-      })
+      .text(480, 100, "A quiet farm in a valley.", TEXT.small)
       .setOrigin(0.5);
     this.note = this.add
-      .text(480, 456, takeLostNotice() ?? "", {
-        fontSize: "16px",
-        color: "#ffe9a0",
+      .text(480, 414, takeLostNotice() ?? "", {
+        ...TEXT.body,
+        color: INK.danger,
       })
       .setOrigin(0.5);
 
-    this.button(
-      840,
-      46,
-      "Play together",
-      0x4a5a7a,
-      () => this.scene.start("lobby"),
-      200,
-      44,
-      18,
-    );
+    this.button(780, 66, "Play together", () => this.scene.start("lobby"), 200);
     const pages = Math.ceil(slots.length / PAGE_SIZE);
     const lastPage = Math.floor((last - 1) / PAGE_SIZE);
     const page = Math.min(pages - 1, Math.max(0, titlePage ?? lastPage));
     slots
       .slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
-      .forEach((info, i) => this.card(info, 142 + i * 64));
+      .forEach((info, i) => this.card(info, 142 + i * 56));
     if (pages > 1) {
       const go = (p: number) => {
         titlePage = p;
         this.scene.restart();
       };
-      if (page > 0)
-        this.button(
-          250,
-          496,
-          "Previous",
-          0x4a5a7a,
-          () => go(page - 1),
-          110,
-          40,
-          16,
-        );
+      if (page > 0) this.button(250, 478, "Previous", () => go(page - 1), 110);
       if (page < pages - 1)
-        this.button(
-          710,
-          496,
-          "Next",
-          0x4a5a7a,
-          () => go(page + 1),
-          110,
-          40,
-          16,
-        );
+        this.button(710, 478, "Next", () => go(page + 1), 110);
       this.add
-        .text(480, 470, `Page ${page + 1} of ${pages}`, {
-          fontSize: "12px",
-          color: "#ffffffaa",
-        })
+        .text(480, 430, `Page ${page + 1} of ${pages}`, TEXT.small)
         .setOrigin(0.5);
     }
 
     this.button(
       480,
-      496,
+      478,
       `Options (${PROFILE_NAMES[loadDeviceSettings().profile]})`,
-      0x4a5a7a,
       () => this.scene.start("options"),
       260,
-      40,
     );
     const resume = slots.find((i) => i.slot === last && i.status === "used");
     const first = resume ?? slots.find((i) => i.status === "used");
@@ -137,18 +104,18 @@ export class TitleScene extends Phaser.Scene {
     });
     kb?.on("keydown-O", () => this.scene.start("options"));
     this.add
-      .text(480, 526, first ? "Enter: continue   O: options" : "O: options", {
-        fontSize: "12px",
-        color: "#ffffffaa",
-      })
+      .text(
+        480,
+        446,
+        first ? "Enter: continue   O: options" : "O: options",
+        TEXT.small,
+      )
       .setOrigin(0.5);
   }
 
   /** One slot: what it holds, with Continue, Restart and Delete, or New game when empty. */
   private card(info: SlotInfo, y: number): void {
-    this.add
-      .rectangle(480, y, 920, 58, 0x1f2a22, 0.9)
-      .setStrokeStyle(2, 0xffffff, 0.35);
+    inset(this, 44, y - 26, 872, 52);
     let label = `Slot ${info.slot}: empty`;
     let second = "";
     if (info.status === "broken")
@@ -165,68 +132,54 @@ export class TitleScene extends Phaser.Scene {
       const note = slotNote(info.note);
       if (note) second = note;
     }
-    this.add
-      .text(40, second ? y - 10 : y, label, {
-        fontSize: "15px",
-        color: "#d8e8c8",
-      })
-      .setOrigin(0, 0.5);
+    this.add.text(60, second ? y - 10 : y, label, TEXT.body).setOrigin(0, 0.5);
     if (second)
       this.add
-        .text(40, y + 12, second, { fontSize: "12px", color: "#ffe9a0" })
+        .text(60, y + 12, second, { ...TEXT.small, color: INK.gold })
         .setOrigin(0, 0.5);
     if (info.status === "used")
       this.button(
-        600,
+        590,
         y,
         "Continue",
-        0x3f7d3a,
         () => this.play(info.slot, info.game),
         110,
-        40,
-        16,
       );
     if (info.status === "used" && makeNativePipe)
       this.button(
         490,
         y,
         "Host",
-        0x4a5a7a,
         () => void this.host(info.slot, info.game),
         90,
-        40,
-        16,
       );
     if (info.status === "used" && info.resume && info.night)
-      this.restartButton(info.slot, 745, y);
+      this.restartButton(info.slot, 722, y);
     if (info.status === "empty")
       this.button(
-        745,
+        722,
         y,
         "New game",
-        0x3f7d3a,
         () => {
           useSlot(info.slot);
           this.scene.start("creator");
         },
         130,
-        40,
-        16,
       );
-    if (info.status !== "empty") this.deleteButton(info.slot, 880, y);
+    if (info.status !== "empty") this.deleteButton(info.slot, 858, y);
   }
 
   /** Restart this day drops the day in progress for the morning. It asks twice. */
   private restartButton(slot: number, x: number, y: number): void {
     let asked = false;
-    this.add
-      .rectangle(x, y, 150, 40, 0x4a5a7a, 1)
-      .setStrokeStyle(2, 0xffffff, 0.8)
-      .setInteractive({ useHandCursor: true })
-      .on("pointerdown", () => {
+    const b = this.button(
+      x,
+      y,
+      "Restart this day",
+      () => {
         if (!asked) {
           asked = true;
-          label.setText("Sure?");
+          b.setLabel("Sure?");
           this.note.setText(
             `Restart this day in slot ${slot}? Today's progress is lost. Press Sure? to confirm.`,
           );
@@ -235,32 +188,31 @@ export class TitleScene extends Phaser.Scene {
         const night = restartDay(slotStores(browserKv, slot));
         if (night) this.play(slot, night);
         else this.scene.restart();
-      });
-    const label = this.add
-      .text(x, y, "Restart this day", { fontSize: "14px", color: "#ffffff" })
-      .setOrigin(0.5);
+      },
+      150,
+    );
   }
 
   /** Delete asks twice, so one stray tap cannot erase a save. */
   private deleteButton(slot: number, x: number, y: number): void {
     let asked = false;
-    this.add
-      .rectangle(x, y, 90, 40, 0xa0482e, 1)
-      .setStrokeStyle(2, 0xffffff, 0.8)
-      .setInteractive({ useHandCursor: true })
-      .on("pointerdown", () => {
+    const b = this.button(
+      x,
+      y,
+      "Delete",
+      () => {
         if (!asked) {
           asked = true;
-          label.setText("Sure?");
+          b.setLabel("Sure?");
           this.note.setText(`Delete slot ${slot}? Press Sure? to confirm.`);
           return;
         }
         deleteSlot(browserKv, slot);
         this.scene.restart();
-      });
-    const label = this.add
-      .text(x, y, "Delete", { fontSize: "16px", color: "#ffffff" })
-      .setOrigin(0.5);
+      },
+      90,
+      true,
+    );
   }
 
   private play(slot: number, state: GameState): void {
@@ -297,23 +249,17 @@ export class TitleScene extends Phaser.Scene {
     this.scene.start("farm", resumeAt(state));
   }
 
+  /** A kit button centred on (x, y), 36 tall. */
   private button(
     x: number,
     y: number,
     text: string,
-    color: number,
     run: () => void,
     width = 260,
-    height = 52,
-    size = 22,
-  ): void {
-    this.add
-      .rectangle(x, y, width, height, color, 1)
-      .setStrokeStyle(2, 0xffffff, 0.8)
-      .setInteractive({ useHandCursor: true })
-      .on("pointerdown", run);
-    this.add
-      .text(x, y, text, { fontSize: `${size}px`, color: "#ffffff" })
-      .setOrigin(0.5);
+    danger = false,
+  ): UiButton {
+    return button(this, x - width / 2, y - 18, width, 36, text, run, {
+      danger,
+    });
   }
 }

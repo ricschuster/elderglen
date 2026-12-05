@@ -9,7 +9,8 @@ import { engagedWith, marriageReportLines } from "../core/playermarriage";
 import { engagedReportLine } from "../core/courtship";
 import { currentSession, HostSession, playerNameOf } from "../net/session";
 import { STATE_KEY } from "./state";
-import { WINDOW_FILL } from "./panel";
+import { fullPanel } from "./panel";
+import { button, TEXT, INK } from "./ui-kit";
 
 /** The morning report, drawn over the paused farm after every night. */
 export class ReportScene extends Phaser.Scene {
@@ -71,28 +72,26 @@ export class ReportScene extends Phaser.Scene {
 
   create(): void {
     this.morningSounds();
-    this.add
-      .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, 0x10201a, 0.94)
-      .setInteractive();
+    fullPanel(this);
     // A guest's copy of the farm may not hold the new day yet: the night news carries it.
     const day = this.day ?? this.state.day.clock.day;
     const { season, dayOfSeason, year } = dateOf(day);
     this.add
-      .text(480, 80, `Day ${day}`, {
-        fontSize: "36px",
-        color: "#ffffff",
+      .text(480, 76, `Day ${day}`, {
+        ...TEXT.title,
+        color: INK.ink,
       })
       .setOrigin(0.5);
     this.add
       .text(480, 122, `Year ${year}, ${season} ${dayOfSeason}`, {
-        fontSize: "20px",
-        color: "#ffe9a0",
+        ...TEXT.body,
+        color: INK.gold,
       })
       .setOrigin(0.5);
     const notice = this.report ? seasonNotice(this.report) : undefined;
     if (notice) {
       this.add
-        .text(480, 180, notice, { fontSize: "26px", color: "#f2d16b" })
+        .text(480, 180, notice, { ...TEXT.title, color: INK.gold })
         .setOrigin(0.5);
     }
     this.add
@@ -104,26 +103,19 @@ export class ReportScene extends Phaser.Scene {
           : (this.guestLines ?? [])
         ).join("\n"),
         {
-          fontSize: "20px",
-          color: "#d8e8c8",
+          ...TEXT.body,
+          color: INK.ink,
           align: "center",
           lineSpacing: 10,
           wordWrap: { width: 760 },
         },
       )
       .setOrigin(0.5);
+    button(this, 360, 412, 240, 52, "Start the day", () => this.close());
     this.add
-      .rectangle(480, 440, 240, 52, 0x3f7d3a, 1)
-      .setStrokeStyle(2, 0xffffff, 0.8)
-      .setInteractive({ useHandCursor: true })
-      .on("pointerdown", () => this.close());
-    this.add
-      .text(480, 440, "Start the day", { fontSize: "22px", color: "#ffffff" })
-      .setOrigin(0.5);
-    this.add
-      .text(480, 500, "Enter: start the day", {
-        fontSize: "13px",
-        color: "#ffffffaa",
+      .text(480, 484, "Enter: start the day", {
+        ...TEXT.body,
+        color: INK.inkSoft,
       })
       .setOrigin(0.5);
     this.input.keyboard?.on("keydown-ENTER", () => this.close());

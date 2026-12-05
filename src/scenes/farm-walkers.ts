@@ -14,6 +14,7 @@ import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { sortDepth } from "./depth";
 import { DEV_SPEED, PLAYER, TICK_MINUTES, TICK_MS } from "./farm-consts";
 import type { FarmScene } from "./FarmScene";
+import { TEXT } from "./ui-kit";
 
 // The villager sprites and their walking (note 79 decisions 1, 9, 10, 11).
 // The schedule (`src/core/walkers.ts`) says where a person is at a game minute;
@@ -174,7 +175,7 @@ export function syncVillagers(
         .setOrigin(0.5, PLAYER_ORIGIN_Y);
       const tag = farm.add
         .text(0, 0, v.name, {
-          fontSize: "8px",
+          ...TEXT.small,
           color: "#ffffff",
           backgroundColor: "#000000aa",
           padding: { x: 2, y: 1 },

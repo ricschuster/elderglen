@@ -34,6 +34,7 @@ import { browserKv, browserSettingsStore, loadDeviceSettings } from "./storage";
 import { audio } from "../audio/engine";
 import { currentSession, GuestSession } from "../net/session";
 import credits from "../content/audio-credits.json";
+import { TEXT, INK } from "./ui-kit";
 
 export const PROFILE_NAMES: Record<Profile, string> = {
   desktop: "Desktop",
@@ -72,10 +73,10 @@ export class OptionsScene extends Phaser.Scene {
     this.message = message;
     this.say("");
     this.add.text(
-      24,
-      516,
+      48,
+      482,
       "Up and Down: move   Left and Right: smaller, larger or default   Enter: change a key   Esc: close",
-      { fontSize: "13px", color: "#ffffffaa" },
+      { ...TEXT.body, color: INK.inkSoft },
     );
     this.menu = new Menu(this, {
       x: 24,

@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import { portraitOrigin, PORTRAIT_CROP } from "../core/portrait";
 import { paintVillagers } from "./art-body";
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
+import { COLOR, portraitWell } from "./ui-kit";
 
 /**
  * A crude villager portrait (note 102): the head and shoulders of the
@@ -21,11 +22,12 @@ export function addPortrait(
   // Textures are global, but the farm scene may not have painted them yet.
   if (!scene.textures.exists(key)) paintVillagers(scene);
   scene.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
-  const bg = scene.add
-    .rectangle(x, y, boxPx, boxPx, met ? 0x2c3b34 : 0x262626)
-    .setOrigin(0)
-    .setStrokeStyle(2, met ? 0xffe9a0 : 0x666666, 0.9);
-  const o = portraitOrigin(x, y, boxPx);
+  // The well's frame is drawn at 2 units per art pixel in small boxes (list rows) and 4 in big ones,
+  // and the sprite crop fits the inside, so the frame never covers the face.
+  const unit = boxPx >= 80 ? 4 : 2;
+  const { well: bg, inner } = portraitWell(scene, x, y, boxPx, unit);
+  const edge = (boxPx - inner) / 2;
+  const o = portraitOrigin(x + edge, y + edge, inner);
   const img = scene.add
     .image(o.x, o.y, key, VILLAGER_IDLE_FRAME)
     .setOrigin(0)
@@ -36,6 +38,6 @@ export function addPortrait(
       PORTRAIT_CROP.w,
       PORTRAIT_CROP.h,
     );
-  if (!met) img.setTint(0x3c3c3c).setTintMode(Phaser.TintModes.FILL);
+  if (!met) img.setTint(COLOR.ink).setTintMode(Phaser.TintModes.FILL);
   return [bg, img];
 }

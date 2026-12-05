@@ -52,20 +52,47 @@ function cellImage(
 /** The default hairstyle of the player until the picker package. */
 export const DEFAULT_HAIR_STYLE = "short";
 
-/** Layers back to front for a hairstyle. The hat is a separate sprite. */
-export function bodyLayers(hairStyle: string): string[] {
+/** The eye colour when a look has none (the default look's). */
+export const DEFAULT_EYES = "#3a5a8a";
+
+/**
+ * The face items of note 121 (package A1): drawn under the hair front layer (on the skin)
+ * or over it (worn on top of the hair). Fixed colours, sheets `people-<body>-acc-<id>`, not
+ * loaded at boot: the picker package loads the chosen one and passes it to `bodyLayers`.
+ */
+export const FACE_ITEMS = {
+  freckles: "under",
+  blush: "under",
+  scar: "under",
+  "glasses-round": "over",
+  "glasses-square": "over",
+  monocle: "over",
+  earring: "over",
+  flower: "over",
+  eyepatch: "over",
+} as const;
+export type FaceItem = keyof typeof FACE_ITEMS;
+
+/** Layers back to front for a hairstyle (and a face item). The hat is a separate sprite. */
+export function bodyLayers(hairStyle: string, faceItem?: FaceItem): string[] {
+  const item = faceItem ? `acc-${faceItem}` : undefined;
+  const at = faceItem ? FACE_ITEMS[faceItem] : undefined;
   return [
     `hair-${hairStyle}-back`,
     "body",
+    "eyes",
     "boots",
     "trousers",
     "shirt",
+    ...(item && at === "under" ? [item] : []),
     `hair-${hairStyle}-front`,
+    ...(item && at === "over" ? [item] : []),
   ];
 }
 
 function layerColour(layer: string, look: BodyColours): string {
   if (layer.startsWith("hair-")) return look.hair;
+  if (layer === "eyes") return look.eyes ?? DEFAULT_EYES;
   if (layer === "body") return look.skin;
   if (layer === "boots") return look.boots;
   if (layer === "trousers") return look.pants;
@@ -95,6 +122,7 @@ export function paintBody(
     look.shirt,
     look.pants,
     look.boots,
+    look.eyes,
   ]);
   let cache = drawn.get(textures);
   if (!cache) drawn.set(textures, (cache = new Map()));
@@ -201,11 +229,15 @@ const LAYER_META: Record<
   string,
   { ramp: string; tones: string[] } | undefined
 > = {};
-// Hairstyles other than hair-short are left out here; the ones the villagers wear are
+// Hairstyles other than hair-short and the face items are left out here; the ones the villagers wear are
 // loaded by `loadVillagerHair` in art-sheets.ts and noted with `noteLayerMeta`.
 const jsons = {
   ...import.meta.glob<{ ramp?: string; tones?: string[] }>(
-    ["/art/people/*/people-*.json", "!/art/people/*/*-hair-*"],
+    [
+      "/art/people/*/people-*.json",
+      "!/art/people/*/*-hair-*",
+      "!/art/people/*/*-acc-*",
+    ],
     { import: "default", eager: true },
   ),
   ...import.meta.glob<{ ramp?: string; tones?: string[] }>(

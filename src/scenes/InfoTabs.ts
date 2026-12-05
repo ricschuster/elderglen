@@ -26,9 +26,10 @@ import { PLAYER_KEY } from "./placeholder-textures";
 import { tintForSlot } from "./remoteplayers";
 import { STATE_KEY } from "./state";
 import { Tooltip } from "./tooltip";
+import { button, COLOR, icon, INK, inset, TEXT } from "./ui-kit";
 
-const TITLE = { fontSize: "30px", color: "#ffe9a0" };
-const BODY = { fontSize: "20px", color: "#ffffff", lineSpacing: 8 };
+const TITLE = { ...TEXT.title, color: INK.gold };
+const BODY = { ...TEXT.body, lineSpacing: 8 };
 
 const RELATION_WORD: Record<Relationship, string> = {
   friend: "Friend",
@@ -60,12 +61,13 @@ const DIGITS = [
   "NINE",
 ];
 
+// Inside the panel's 40 unit border (x 40 to 920, bottom at 500).
 const LIST_TOP = 92;
-const LIST_H = 420;
+const LIST_H = 404;
 const ROW_H = 56;
-const LIST_X = 24;
-const LIST_W = 890;
-const BAR_X = 928;
+const LIST_X = 44;
+const LIST_W = 872;
+const BAR_X = 910;
 
 /**
  * The Social tab (note 49, 102): everyone in the roster in fixed order, with
@@ -76,7 +78,7 @@ const BAR_X = 928;
 export class SocialScene extends Phaser.Scene {
   private top = 0;
   private items: Phaser.GameObjects.GameObject[] = [];
-  private detail: Phaser.GameObjects.GameObject[] = [];
+  private detail: { destroy(): void }[] = [];
   /** The open person's event lines, for the number keys. */
   private detailEvents: ReplayLine[] = [];
   private bar!: Phaser.GameObjects.Rectangle;
@@ -126,7 +128,7 @@ export class SocialScene extends Phaser.Scene {
   create(): void {
     const g = this.registry.get(STATE_KEY) as GameState;
     frame(this, "Social", () => undefined);
-    this.add.text(24, 56, "Social", TITLE);
+    this.add.text(48, 56, "Social", TITLE);
     this.rows = socialRows(g);
     const net = currentSession();
     this.players = net
@@ -137,23 +139,25 @@ export class SocialScene extends Phaser.Scene {
     this.kids = childRows(g);
     // The host's setting for guests moving and taking down buildings (note 108 rule 9), on the players list.
     if (net instanceof HostSession) {
-      const label = this.add
-        .text(BAR_X - 24, 62, buildRuleLabel(buildRuleOf(g)), {
-          fontSize: "16px",
-          color: "#ffe9a0",
-          backgroundColor: "#00000066",
-          padding: { x: 8, y: 4 },
-        })
-        .setOrigin(1, 0)
-        .setInteractive({ useHandCursor: true });
-      label.on("pointerdown", () => {
-        const rule = nextBuildRule(buildRuleOf(g));
-        if (sendWorldIntent(net, { kind: "build-rule", rule }) === undefined)
-          label.setText(buildRuleLabel(rule));
-      });
+      const rule = button(
+        this,
+        908 - 400,
+        56,
+        400,
+        32,
+        buildRuleLabel(buildRuleOf(g)),
+        () => {
+          const next = nextBuildRule(buildRuleOf(g));
+          if (
+            sendWorldIntent(net, { kind: "build-rule", rule: next }) ===
+            undefined
+          )
+            rule.setLabel(buildRuleLabel(next));
+        },
+      );
     }
     this.bar = this.add
-      .rectangle(BAR_X, LIST_TOP, 6, 40, 0xffe9a0, 0.6)
+      .rectangle(BAR_X, LIST_TOP, 6, 40, COLOR.gold, 0.8)
       .setOrigin(0);
     const zone = this.add
       .zone(LIST_X, LIST_TOP, LIST_W, LIST_H)
@@ -289,21 +293,15 @@ export class SocialScene extends Phaser.Scene {
       if (y >= LIST_TOP && y + 20 <= LIST_TOP + LIST_H)
         add(
           this.add.text(LIST_X, y + 8, "Children", {
-            ...BODY,
-            fontSize: "20px",
-            color: "#ffe9a0",
+            ...TEXT.body,
+            color: INK.gold,
           }),
         );
       y += 40;
       for (const k of this.kids) {
         if (y >= LIST_TOP && y + 30 <= LIST_TOP + LIST_H) {
-          add(
-            this.add.text(LIST_X + 8, y + 4, k.name, {
-              fontSize: "18px",
-              color: "#ffffff",
-            }),
-          );
-          this.drawHearts(k.hearts, CHILD_MAX_HEARTS, 260, y + 4, add);
+          add(this.add.text(LIST_X + 8, y + 4, k.name, TEXT.body));
+          this.drawHearts(k.hearts, CHILD_MAX_HEARTS, 280, y + 4, add);
         }
         y += 36;
       }
@@ -317,21 +315,19 @@ export class SocialScene extends Phaser.Scene {
       (this.maxTop > 0 ? (this.top / this.maxTop) * (LIST_H - h) : 0);
   }
 
+  /** Ten hearts from the kit: full, empty up to the cap, grey beyond. `unit` is 3 in rows, 4 on the detail page. */
   private drawHearts(
     n: number,
     cap: number,
     x: number,
     y: number,
     add: <T extends Phaser.GameObjects.GameObject>(o: T) => T,
-    size = 18,
+    unit = 3,
   ): void {
     for (let h = 0; h < 10; h++) {
-      const color = h < n ? 0xe05a6a : h < cap ? 0x5a3a40 : 0x333333;
-      add(
-        this.add
-          .rectangle(x + h * (size + 3), y, size, size, color)
-          .setOrigin(0),
-      );
+      const key =
+        h < n ? "ui-heart-full" : h < cap ? "ui-heart-empty" : "ui-heart-grey";
+      add(icon(this, x + h * (7 * unit + unit), y, key, unit));
     }
   }
 
@@ -341,12 +337,7 @@ export class SocialScene extends Phaser.Scene {
     filled: boolean,
     add: <T extends Phaser.GameObjects.GameObject>(o: T) => T,
   ): void {
-    add(
-      this.add
-        .rectangle(x, y, 20, 20, filled ? 0x8fd18a : 0x000000, filled ? 1 : 0.4)
-        .setOrigin(0)
-        .setStrokeStyle(2, 0xffffff, 0.6),
-    );
+    add(icon(this, x, y, filled ? "ui-box-ticked" : "ui-box-open", 3));
   }
 
   private drawPlayerRow(
@@ -354,27 +345,18 @@ export class SocialScene extends Phaser.Scene {
     y: number,
     add: <T extends Phaser.GameObjects.GameObject>(o: T) => T,
   ): void {
-    add(
-      this.add
-        .rectangle(LIST_X, y + 2, LIST_W - 10, ROW_H - 6, 0x000000, 0.45)
-        .setOrigin(0),
-    );
+    add(inset(this, LIST_X, y + 2, LIST_W - 10, ROW_H - 6));
     const fig = this.add
       .image(LIST_X + 28, y + ROW_H - 8, PLAYER_KEY)
       .setOrigin(0.5, 1)
       .setTint(tintForSlot(r.slot));
     fig.setScale(Math.min(1, 44 / fig.height));
     add(fig);
-    add(
-      this.add.text(LIST_X + 64, y + 6, r.name, {
-        fontSize: "20px",
-        color: "#ffffff",
-      }),
-    );
+    add(this.add.text(LIST_X + 64, y + 6, r.name, TEXT.body));
     add(
       this.add.text(LIST_X + 64, y + 30, r.tag ?? "Player", {
-        fontSize: "14px",
-        color: "#ffe9a0",
+        ...TEXT.body,
+        color: INK.gold,
       }),
     );
   }
@@ -384,52 +366,28 @@ export class SocialScene extends Phaser.Scene {
     y: number,
     add: <T extends Phaser.GameObjects.GameObject>(o: T) => T,
   ): void {
-    add(
-      this.add
-        .rectangle(
-          LIST_X,
-          y + 2,
-          LIST_W - 10,
-          ROW_H - 6,
-          0x000000,
-          r.met ? 0.45 : 0.25,
-        )
-        .setOrigin(0),
-    );
+    const well = add(inset(this, LIST_X, y + 2, LIST_W - 10, ROW_H - 6));
+    if (!r.met) well.setAlpha(0.6);
     for (const o of addPortrait(this, r.id, LIST_X + 6, y + 6, 40, r.met))
       add(o);
-    const dim = r.met ? "#ffffff" : "#ffffff77";
     add(
-      this.add.text(LIST_X + 56, y + 6, r.name, {
-        fontSize: "20px",
-        color: dim,
-      }),
+      this.add.text(LIST_X + 56, y + 6, r.name, r.met ? TEXT.body : TEXT.small),
     );
     if (!r.met) return;
     add(
       this.add.text(LIST_X + 56, y + 30, RELATION_WORD[r.relationship], {
-        fontSize: "14px",
-        color: "#ffe9a0",
+        ...TEXT.body,
+        color: INK.gold,
       }),
     );
-    this.drawHearts(r.hearts, r.maxHearts, 250, y + 8, add, 20);
+    this.drawHearts(r.hearts, r.maxHearts, 270, y + 12, add);
     // Two gift boxes (none for a spouse) and one talk box.
     if (!r.spouse)
       for (let n = 0; n < r.weekGiftLimit; n++)
-        this.box(560 + n * 28, y + 14, n < r.weekGifts, add);
-    add(
-      this.add.text(560, y + 36, r.spouse ? "" : "gifts", {
-        fontSize: "11px",
-        color: "#ffffffaa",
-      }),
-    );
-    this.box(700, y + 14, r.talkedToday, add);
-    add(
-      this.add.text(700, y + 36, "talk", {
-        fontSize: "11px",
-        color: "#ffffffaa",
-      }),
-    );
+        this.box(560 + n * 28, y + 8, n < r.weekGifts, add);
+    add(this.add.text(560, y + 28, r.spouse ? "" : "gifts", TEXT.small));
+    this.box(700, y + 8, r.talkedToday, add);
+    add(this.add.text(700, y + 28, "talk", TEXT.small));
   }
 
   private openDetail(g: GameState, r: SocialRow): void {
@@ -439,12 +397,7 @@ export class SocialScene extends Phaser.Scene {
     };
     this.hideTip();
     this.setListVisible(false);
-    add(
-      this.add
-        .rectangle(LIST_X - 8, LIST_TOP - 8, 912, LIST_H + 16, 0x10201a, 1)
-        .setOrigin(0)
-        .setInteractive(),
-    );
+    add(inset(this, LIST_X, LIST_TOP, LIST_W, LIST_H).setInteractive());
     for (const o of addPortrait(
       this,
       r.id,
@@ -469,7 +422,7 @@ export class SocialScene extends Phaser.Scene {
       LIST_X + 160,
       LIST_TOP + 116,
       add,
-      24,
+      4,
     );
     const entries = giftLogRows(g, r.id);
     add(
@@ -480,21 +433,15 @@ export class SocialScene extends Phaser.Scene {
           ? "No gift tastes learned yet."
           : "Gift log\n" +
               entries.map((e) => `${TASTE_WORD[e.taste]} ${e.item}`).join("\n"),
-        { ...BODY, fontSize: "18px", wordWrap: { width: 440 } },
+        { ...BODY, wordWrap: { width: 440 } },
       ),
     );
     this.drawEvents(r, add);
-    const back = add(
-      this.add
-        .text(LIST_X + 16, LIST_TOP + 4, "< Back", {
-          fontSize: "20px",
-          color: "#ffe9a0",
-          backgroundColor: "#a0482e",
-          padding: { x: 12, y: 8 },
-        })
-        .setInteractive({ useHandCursor: true }),
+    this.detail.push(
+      button(this, LIST_X + LIST_W - 136, LIST_TOP + 8, 120, 40, "< Back", () =>
+        this.closeDetail(),
+      ),
     );
-    back.on("pointerdown", () => this.closeDetail());
   }
 
   /**
@@ -511,39 +458,22 @@ export class SocialScene extends Phaser.Scene {
     const x = LIST_X + 500;
     add(
       this.add.text(x, LIST_TOP + 150, "Events", {
-        ...BODY,
-        fontSize: "20px",
-        color: "#ffe9a0",
+        ...TEXT.body,
+        color: INK.gold,
       }),
     );
     lines.slice(0, 9).forEach((l, i) => {
       const y = LIST_TOP + 184 + i * 34;
       const heartsText = `${l.hearts} ${l.hearts === 1 ? "heart" : "hearts"}`;
       if (!l.seen) {
-        add(
-          this.add.text(x, y + 4, `${heartsText}: not seen yet`, {
-            fontSize: "18px",
-            color: "#ffffff66",
-          }),
-        );
+        add(this.add.text(x, y + 4, `${heartsText}: not seen yet`, TEXT.small));
         return;
       }
-      add(
-        this.add.text(x, y + 4, `${heartsText}: ${l.place}`, {
-          fontSize: "18px",
-          color: "#ffffff",
-        }),
-      );
-      add(
-        this.add
-          .text(x + 330, y, `Replay (${i + 1})`, {
-            fontSize: "16px",
-            color: "#ffffff",
-            backgroundColor: "#3f7d3a",
-            padding: { x: 8, y: 4 },
-          })
-          .setInteractive({ useHandCursor: true })
-          .on("pointerdown", () => this.replay(l.id)),
+      add(this.add.text(x, y + 4, `${heartsText}: ${l.place}`, TEXT.body));
+      this.detail.push(
+        button(this, x + 330, y, 108, 32, `Replay (${i + 1})`, () =>
+          this.replay(l.id),
+        ),
       );
     });
   }
@@ -575,20 +505,18 @@ export class AnimalsScene extends Phaser.Scene {
   create(): void {
     const g = this.registry.get(STATE_KEY) as GameState;
     frame(this, "Animals", () => undefined);
-    this.add.text(24, 90, "Animals", TITLE);
+    this.add.text(48, 62, "Animals", TITLE);
+    inset(this, 44, 106, 872, 352);
     animalRows(g).forEach((r, i) => {
-      const y = 134 + (i % 10) * 32;
-      const x = 24 + Math.floor(i / 10) * 460;
-      this.add.text(x, y, `${r.name} (${r.kind})`, {
-        fontSize: "18px",
-        color: "#ffffff",
-      });
+      const y = 118 + (i % 10) * 32;
+      const x = 60 + Math.floor(i / 10) * 440;
+      this.add.text(x, y, `${r.name} (${r.kind})`, TEXT.body);
       if (r.hearts === undefined) return;
       this.add.text(
-        x + 250,
+        x + 240,
         y,
         `${hearts(r.hearts, r.maxHearts ?? 5)}  ${r.petted ? "petted" : "not petted"}`,
-        { fontSize: "16px", color: r.petted ? "#8fd18a" : "#ffe9a0" },
+        { ...TEXT.body, color: r.petted ? INK.good : INK.gold },
       );
     });
   }
@@ -603,14 +531,14 @@ export class SpecialScene extends Phaser.Scene {
   create(): void {
     const g = this.registry.get(STATE_KEY) as GameState;
     frame(this, "Special Items", () => undefined);
-    this.add.text(24, 90, "Special Items", TITLE);
+    this.add.text(48, 62, "Special Items", TITLE);
+    inset(this, 44, 106, 872, 390);
     specialItems(g).forEach((s, i) => {
-      const y = 140 + i * 70;
-      this.add.text(24, y, s.name, { fontSize: "22px", color: "#ffe9a0" });
-      this.add.text(24, y + 30, s.text, {
-        fontSize: "17px",
-        color: "#ffffff",
-        wordWrap: { width: 880 },
+      const y = 118 + i * 70;
+      this.add.text(60, y, s.name, { ...TEXT.body, color: INK.gold });
+      this.add.text(60, y + 28, s.text, {
+        ...TEXT.body,
+        wordWrap: { width: 840 },
       });
     });
   }

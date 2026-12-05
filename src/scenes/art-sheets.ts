@@ -25,13 +25,17 @@ import { DEBUG_TOOLS } from "../core/debugtools";
  */
 // The people hairstyles other than hair-short (note 121, package H1) stay out of the
 // eager set: 280 sheets. The villagers' styles are loaded lazily (`villagerHairSheets`),
-// and the hair choice will load the one it needs the same way.
+// and the hair choice will load the one it needs the same way. The face items (package A1,
+// `people-<body>-acc-<id>`) stay out too, for the picker package to load the same way.
 const pngs = {
-  ...import.meta.glob<string>(["/art/**/*.png", "!/art/people/*/*-hair-*"], {
-    query: "?url",
-    import: "default",
-    eager: true,
-  }),
+  ...import.meta.glob<string>(
+    ["/art/**/*.png", "!/art/people/*/*-hair-*", "!/art/people/*/*-acc-*"],
+    {
+      query: "?url",
+      import: "default",
+      eager: true,
+    },
+  ),
   ...import.meta.glob<string>("/art/people/*/*-hair-short-*.png", {
     query: "?url",
     import: "default",
@@ -39,10 +43,13 @@ const pngs = {
   }),
 };
 const names = {
-  ...import.meta.glob<unknown>(["/art/**/*.json", "!/art/people/*/*-hair-*"], {
-    import: "default",
-    eager: true,
-  }),
+  ...import.meta.glob<unknown>(
+    ["/art/**/*.json", "!/art/people/*/*-hair-*", "!/art/people/*/*-acc-*"],
+    {
+      import: "default",
+      eager: true,
+    },
+  ),
   ...import.meta.glob<unknown>("/art/people/*/*-hair-short-*.json", {
     import: "default",
     eager: true,
@@ -94,6 +101,13 @@ export const artSources = new ArtSources();
 
 /** Foot points from the name files' `anchors`, by texture key, in the cell's pixels. */
 const anchors = new Map<string, [number, number]>();
+/** Nine slice borders [left, right, top, bottom] from the name files' `slices`, by texture key. */
+const slices = new Map<string, [number, number, number, number]>();
+
+/** A UI picture's nine slice borders, in its pixels. */
+export function artSlice(key: string): [number, number, number, number] {
+  return slices.get(key) ?? [0, 0, 0, 0];
+}
 
 /** A sheet key's anchor (a trunk base, a wall's foot centre), if its name file gives one. */
 export function artAnchor(key: string): [number, number] | undefined {
@@ -188,6 +202,8 @@ export function registerSheets(scene: Phaser.Scene, sheets: Sheet[]): void {
       artSources.record(key, s.name);
       const a = s.file.anchors?.[key];
       if (a) anchors.set(key, a);
+      const sl = s.file.slices?.[key];
+      if (sl) slices.set(key, sl);
     });
     // The cells are copies, so the whole sheet is not kept.
     textures.remove(loaded);

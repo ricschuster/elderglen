@@ -89,10 +89,13 @@ People (issue #1056 package 3), written once on the base palette, not per season
                                   art-source/people/walk/<body>/<layer>.png, for the ten
                                   bodies (human, elf, wizard, halfling, dwarf; m and f)
                                   and the halfling-child-m and -f villager bodies;
-                                  layers hair-short-back, body, boots, trousers, shirt,
+                                  layers hair-short-back, body, eyes (the iris, recoloured
+                                  to the eye colour), boots, trousers, shirt,
                                   hair-short-front, and hat (the one hat drawing padded
                                   and moved by the body's head offset). A recolourable
                                   layer's name file adds "ramp" and "tones" (steps 0 to 5).
+                                  Also hair-<id>-back|front per hairstyle and acc-<id> per
+                                  face item (fixed colours), both loaded on demand.
 
 Crop art (note 123 ruling 7), written once on the `home` palette, not per season (the
 crops use CROP, ROOT, SOIL and WET, which the season variants leave as home's, and the
@@ -106,6 +109,13 @@ core produce ramps, which no variant changes), one entry per group in CROP_GROUP
                                   art-source/crops/<id>-g<k>.png and <id>-ripe.png
   art/items/items-crops           icon-<id>, 16 by 16 cells, the harvested produce, from
                                   art-source/crops/icon-<id>.png (every group's crops)
+
+UI art (note 124, package U2), written once on the `home` palette:
+
+  art/ui/ui                       ui-panel, ui-slot, ui-button and the rest of UI below,
+                                  each at its cell's top left with its own size in the
+                                  name file's `sizes`; `slices` gives each nine slice's
+                                  border [left, right, top, bottom]; from art-source/ui/
 
 The grass pieces are recoloured turf to lawn (note 120 package 1: `lawn`, split from
 `meadow`, which keeps the meadow tone, the meadow stamps and the path edging) and
@@ -277,6 +287,23 @@ CROP_GROUPS = {
 CROP_SHARED = {"spring": [("crop-sown", "objects/crop-0.png"),
                           ("crop-sown-wet", "objects/crop-0-wet.png")]}
 CROP_CELL = (16, 32)
+# The UI pieces (note 124, package U2): key and nine slice border [left, right, top, bottom]
+# (None for a fixed picture), from art-source/ui/<key>.png, in sheet order.
+UI = [
+    ("ui-panel", [10, 10, 10, 10]), ("ui-inset", [3, 3, 3, 3]),
+    ("ui-slot", None), ("ui-slot-selected", None), ("ui-slot-hover", None),
+    ("ui-button", [3, 3, 3, 4]), ("ui-button-pressed", [3, 3, 3, 4]),
+    ("ui-button-disabled", [3, 3, 3, 4]), ("ui-button-danger", [3, 3, 3, 4]),
+    ("ui-button-danger-pressed", [3, 3, 3, 4]),
+    ("ui-tab-on", [4, 4, 4, 3]), ("ui-tab-off", [4, 4, 4, 2]),
+    ("ui-close", None), ("ui-close-pressed", None),
+    ("ui-tooltip", [3, 3, 3, 3]), ("ui-nameplate", [4, 4, 4, 4]),
+    ("ui-dialogue", [10, 10, 10, 10]), ("ui-portrait-well", [4, 4, 4, 4]),
+    ("ui-initial", None), ("ui-clock", [6, 6, 6, 6]), ("ui-dial", None),
+    ("ui-energy-frame", [3, 3, 4, 4]), ("ui-energy-fill", None), ("ui-energy-low", None),
+    ("ui-heart-full", None), ("ui-heart-empty", None), ("ui-heart-grey", None),
+    ("ui-box-ticked", None), ("ui-box-open", None),
+]
 # The lily pads (step 11.5), placed in clusters on open water by src/core/lilypads.ts.
 LILIES = [(f"lily-spring-{n}", f"objects/lily-{n}.png") for n in "abcde"]
 # The songbird and the butterflies (step 12.18), drawn on the shared palette.
@@ -534,8 +561,11 @@ PEOPLE_BODIES = [f"{p}-{s}" for p in ("human", "elf", "wizard", "halfling", "dwa
                  for s in ("m", "f")]
 # The villager-only child bodies (ruling 19, package V2, art-source/people/child-seed.py).
 PEOPLE_BODIES += ["halfling-child-m", "halfling-child-f"]
-PEOPLE_LAYERS = ["hair-short-back", "body", "boots", "trousers", "shirt", "hair-short-front"]
-PEOPLE_RAMP = {"body": "skin", "boots": "wool", "trousers": "wool", "shirt": "cloth",
+# eyes: the iris (package A1, art-source/people/eyes-split.py), on the hair ramp, recoloured
+# by the game to the eye colour.
+PEOPLE_LAYERS = ["hair-short-back", "body", "eyes", "boots", "trousers", "shirt",
+                 "hair-short-front"]
+PEOPLE_RAMP = {"body": "skin", "eyes": "hair", "boots": "wool", "trousers": "wool", "shirt": "cloth",
                "hair-short-front": "hair", "hair-short-back": "hair"}
 # The hairstyles of note 121 beyond hair-short (package H1, art-source/people/hair-seed.py):
 # exported as people-<body>-hair-<id>-back|front. The game loads only hair-short at boot
@@ -546,6 +576,13 @@ HAIR_STYLES = ["crop", "messy", "side-part", "quiff", "bowl", "curls-short", "cu
                "mohawk", "shaggy", "wild", "swept", "tufts", "bald", "bald-ring", "hooded"]
 HAIR_LAYERS = [f"hair-{h}-{side}" for h in HAIR_STYLES for side in ("back", "front")]
 PEOPLE_RAMP.update({k: "hair" for k in HAIR_LAYERS})
+# The face items of note 121 (package A1, art-source/people/acc-seed.py and acc-derive.py):
+# people-<body>-acc-<id>, fixed colours (no ramp), not loaded at boot. The game draws
+# freckles, blush and scar under the hair front layer and the rest over it (FACE_ITEMS in
+# src/scenes/art-body.ts).
+FACE_ITEMS = ["freckles", "blush", "glasses-round", "glasses-square", "monocle", "earring",
+              "flower", "scar", "eyepatch"]
+ACC_LAYERS = [f"acc-{a}" for a in FACE_ITEMS]
 PEOPLE_DIRS = ["down", "right", "up"]
 # Head offset against the human, in rows (note 121; negative is up). The one hat drawing
 # (16 by 32 cells, fitted to the human head) is padded 4 rows on top, then moved by it.
@@ -578,7 +615,7 @@ def people():
     global SEASON
     SEASON = "spring"  # no season in these names
     for body in PEOPLE_BODIES:
-        for layer in PEOPLE_LAYERS + ["hat"] + HAIR_LAYERS:
+        for layer in PEOPLE_LAYERS + ["hat"] + HAIR_LAYERS + ACC_LAYERS:
             if layer == "hat":
                 idx = people_hat(body)
             else:
@@ -653,6 +690,27 @@ def crop_art():
     write("items", "items-crops", px.to_rgba(sheet, pal), (16, 16), [k for k, _ in icons])
 
 
+def ui_art():
+    """art/ui/ui.png (note 124, package U2), once, on the `home` palette: every UI piece at
+    the top left of a cell as big as the largest, its own size in `sizes` and its nine
+    slice border in `slices` ([left, right, top, bottom]). The panel and dialogue edges
+    carry a knotwork band with a period of 6 pixels: tile the edges, do not stretch them."""
+    global SEASON
+    SEASON = "spring"
+    pal = px.variant_palette("home")
+    pics = [px.read_indexed(os.path.join(SRC, "ui", k + ".png")) for k, _ in UI]
+    cw, ch = max(p.shape[1] for p in pics), max(p.shape[0] for p in pics)
+    cols = min(COLUMNS, len(pics))
+    sheet = np.zeros((-(-len(pics) // cols) * ch, cols * cw), np.uint8)
+    sizes = {}
+    for i, ((k, _), p) in enumerate(zip(UI, pics)):
+        x, y = (i % cols) * cw, (i // cols) * ch
+        sheet[y:y + p.shape[0], x:x + p.shape[1]] = p
+        sizes[k] = [p.shape[1], p.shape[0]]
+    write("ui", "ui", px.to_rgba(sheet, pal), (cw, ch), [k for k, _ in UI], sizes=sizes,
+          extra={"slices": {k: v for k, v in UI if v}})
+
+
 # The seed packets (note 123 ruling 3, package C6): the shared packet, a band in the crop's
 # colour and the crop's 7 by 7 produce mini, composited into the crop seeds' cells of
 # art/items/items-seeds.png in place (that sheet is its own source, note 115). The band ramp is
@@ -709,6 +767,7 @@ def main():
     pets()
     crop_art()
     seed_packets()
+    ui_art()
 
 
 def export(pal):

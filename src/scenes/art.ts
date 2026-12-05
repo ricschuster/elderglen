@@ -318,39 +318,6 @@ function paintSoil(scene: Phaser.Scene, wet: boolean): void {
   t.refresh();
 }
 
-// ---- the frame menu screens and the toolbar sit in
-
-export const UI_FRAME_KEY = "ui-frame";
-/** Width of the frame's border in the texture, for a nine slice. */
-export const UI_FRAME_EDGE = 8;
-
-/** Safe to call twice: screens opened before the farm need the frame too. */
-export function paintUiFrame(scene: Phaser.Scene): void {
-  if (scene.textures.exists(UI_FRAME_KEY)) return;
-  const size = UI_FRAME_EDGE * 2 + 8;
-  const t = paintCanvas(scene, UI_FRAME_KEY, size, size);
-  const c = t.getContext();
-  px(c, "#5a3d1e", 0, 0, size, size); // wood rim
-  px(c, "#8a5c2a", 1, 1, size - 2, size - 2);
-  px(c, "#a8733a", 2, 2, size - 4, 1); // light edge on top and left
-  px(c, "#a8733a", 2, 2, 1, size - 4);
-  px(c, "#6b4a24", 2, size - 3, size - 4, 1); // shade on bottom and right
-  px(c, "#6b4a24", size - 3, 2, 1, size - 4);
-  px(c, "#f0c75e", 3, 3, 1, 1); // a brass stud in each corner
-  px(c, "#f0c75e", size - 4, 3, 1, 1);
-  px(c, "#f0c75e", 3, size - 4, 1, 1);
-  px(c, "#f0c75e", size - 4, size - 4, 1, 1);
-  px(
-    c,
-    "#10201a",
-    UI_FRAME_EDGE,
-    UI_FRAME_EDGE,
-    size - UI_FRAME_EDGE * 2,
-    size - UI_FRAME_EDGE * 2,
-  );
-  t.refresh();
-}
-
 // ---- crops
 
 /** The sheet key of a growth picture (note 123): sown (wet or dry), a stage, or the ripe plant. */
@@ -537,6 +504,7 @@ export function personLookOf(look: PlayerLook): PersonLook {
     shirt: look.shirt,
     pants: look.pants,
     boots: look.boots,
+    eyes: look.eyes,
   };
 }
 
@@ -555,7 +523,7 @@ export function paintLook(
 
 /**
  * Make the textures the sheets do not give (note 115 step 2): the tile strip, the player,
- * the people, the animals, the soil and the UI frame. Every other picture is read from `art/`.
+ * the people, the animals, the soil. Every other picture is read from `art/`.
  */
 export function makeArt(
   scene: Phaser.Scene,
@@ -568,6 +536,5 @@ export function makeArt(
   paintVillagers(scene);
   paintSoil(scene, false);
   paintSoil(scene, true);
-  paintUiFrame(scene);
   paintAnimals(scene);
 }

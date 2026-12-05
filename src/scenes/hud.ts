@@ -17,10 +17,27 @@ import { itemTip, type ItemTip } from "../core/itemtip";
 import { canFraction, canWaterLine } from "../core/canwater";
 import { Tooltip } from "./tooltip";
 import { toolAway, type Upgradable } from "../core/upgrades";
+import {
+  button as kitButton,
+  COLOR,
+  INK,
+  inset,
+  resizeBox,
+  slot as kitSlot,
+  TEXT,
+  tipBox,
+  type UiButton,
+  type UiSlot,
+} from "./ui-kit";
 
-/** Opaque, so rocks and crops behind an empty slot do not show through. */
-const SLOT_FILL = 0x16231b;
-const SLOT_FILL_ON = 0x6b5a2a;
+/** Text on the dark world: light with a one pixel dark outline (note 124 call 8). */
+const WORLD_TEXT = {
+  color: INK.light,
+  stroke: INK.outline,
+  strokeThickness: 2,
+} as const;
+/** The thin rim of the toolbar strip around the slots, in HUD units. */
+const RIM = 4;
 /** The slot the HUD is first drawn for; `layout` resizes it (note 102). */
 const SLOT = SLOT_BIG;
 const GAP = 4;
@@ -37,6 +54,17 @@ const COL_W_BIG = SLOT_BIG + 2 * COL_X;
 const DRAG_MIN = 6;
 const USE_R = 52;
 const EAT_R = 36;
+
+/** The pieces of a kit button, for lists of objects. */
+function parts(
+  b: UiButton,
+): (
+  | Phaser.GameObjects.NineSlice
+  | Phaser.GameObjects.Text
+  | Phaser.GameObjects.Rectangle
+)[] {
+  return [b.face, b.label, b.hit];
+}
 
 /** Short text for a slot, until the art pass gives items icons. */
 function caption(held: Held, g: GameState): string {
@@ -61,18 +89,19 @@ export class Hud {
   private readonly message: Phaser.GameObjects.Text;
   private readonly panel: HudPanel;
   private readonly hint: Phaser.GameObjects.Text;
-  private readonly hintBox: Phaser.GameObjects.Rectangle;
+  private readonly hintBox: Phaser.GameObjects.NineSlice;
+  private readonly strip: Phaser.GameObjects.NineSlice;
+  private readonly slotUis: UiSlot[] = [];
   private readonly slots: Phaser.GameObjects.Rectangle[] = [];
   private readonly captions: Phaser.GameObjects.Text[] = [];
-  /** The can's water bar under its icon: a dark track and a blue fill per slot (note 103). */
+  /** The can's water bar under its icon: an inset well and a fill per slot (note 103, 124). */
   private readonly meters: {
-    back: Phaser.GameObjects.Rectangle;
+    well: Phaser.GameObjects.NineSlice;
     fill: Phaser.GameObjects.Rectangle;
   }[] = [];
   private readonly icons: Phaser.GameObjects.Image[] = [];
   private readonly heldName: Phaser.GameObjects.Text;
-  private readonly rowButton: Phaser.GameObjects.Rectangle;
-  private readonly rowText: Phaser.GameObjects.Text;
+  private readonly rowButton: UiButton;
   private usePressed = false;
   private useParts: Phaser.GameObjects.GameObject[] = [];
   private actionParts: Phaser.GameObjects.GameObject[] = [];
@@ -125,18 +154,13 @@ export class Hud {
     this.touch = settings.profile === "touch";
     const ox = this.touch ? COL_W_BIG : 0;
     this.status = scene.add.text(16 + ox, 16, "", {
-      fontSize: "24px",
-      color: "#ffffff",
+      ...TEXT.title,
+      ...WORLD_TEXT,
     });
-    // The hint sits in a dark box so it reads over any ground.
-    this.hint = scene.add.text(24 + ox, 122, "", {
-      fontSize: "14px",
-      color: "#ffffff",
-    });
-    this.hintBox = scene.add
-      .rectangle(16 + ox, 116, 0, 0, 0x000000, 0.65)
-      .setOrigin(0)
-      .setStrokeStyle(1, 0xffffff, 0.3);
+    // The hint sits in a tooltip box so it reads over any ground.
+    this.hint = scene.add.text(32 + ox, 124, "", TEXT.body);
+    this.hintBox = tipBox(scene, 16 + ox, 112, 40, 40);
+    this.strip = inset(scene, 0, 0, 40, 40).setAlpha(0.85);
     this.hintBox.setDepth(0);
     this.hint.setDepth(1);
     // The hint is for a keyboard; touch has the stick and the buttons, and
@@ -145,8 +169,8 @@ export class Hud {
     this.hintsOn = settings.showHints && !this.touch;
     this.showHint();
     this.message = scene.add.text(16 + ox, 84, "", {
-      fontSize: "18px",
-      color: "#ffe9a0",
+      ...TEXT.body,
+      ...WORLD_TEXT,
     });
     // Clock panel, energy and health bars (note 102).
     this.panel = new HudPanel(
@@ -156,25 +180,28 @@ export class Hud {
       USE_R,
     );
     this.objects.push(...this.panel.objects);
-    this.objects.push(this.status, this.hintBox, this.hint, this.message);
+    this.objects.push(
+      this.strip,
+      this.status,
+      this.hintBox,
+      this.hint,
+      this.message,
+    );
     this.sideObjects = [this.status, this.hintBox, this.hint, this.message];
 
     const BAR_W = barWidth(SLOT);
     const BAR_Y = BASE_H - SLOT - BAR_MARGIN;
     const left = (BASE_W - BAR_W) / 2;
     this.heldName = scene.add
-      .text(BASE_W / 2, BAR_Y - 14, "", { fontSize: "16px", color: "#ffffff" })
+      .text(BASE_W / 2, BAR_Y - 14, "", { ...TEXT.body, ...WORLD_TEXT })
       .setOrigin(0.5, 1);
     this.objects.push(this.heldName);
     this.tooltip = new Tooltip(scene);
     this.objects.push(...this.tooltip.objects);
     for (let i = 0; i < TOOLBAR_SIZE; i++) {
       const x = left + i * (SLOT + GAP);
-      const box = scene.add
-        .rectangle(x, BAR_Y, SLOT, SLOT, SLOT_FILL, 1)
-        .setOrigin(0)
-        .setStrokeStyle(2, 0xffffff, 0.3)
-        .setInteractive({ useHandCursor: true });
+      const ui = kitSlot(scene, x, BAR_Y, "empty", SLOT / 16);
+      const box = ui.hit;
       if (this.touch) {
         // A tap selects; a drag along the column scrolls it.
         box.on("pointerdown", (p: Phaser.Input.Pointer) => {
@@ -187,16 +214,17 @@ export class Hud {
         });
         box.on("pointerupoutside", () => (this.drag = undefined));
       } else box.on("pointerdown", () => onSelect(this.indexOf(i)));
+      // Stack counts: the number style, light with a dark outline, in the slot's corner.
       const text = scene.add
-        .text(x + SLOT / 2, BAR_Y + SLOT - 2, "", {
-          fontSize: "10px",
-          color: "#ffffff",
-          align: "center",
+        .text(x + SLOT - 5, BAR_Y + SLOT - 3, "", {
+          ...TEXT.number,
+          ...WORLD_TEXT,
+          align: "right",
           wordWrap: { width: SLOT - 4 },
         })
-        .setOrigin(0.5, 1);
+        .setOrigin(1, 1);
       const icon = scene.add
-        .image(x + SLOT / 2, BAR_Y + 15, TOOL_ICONS.hoe)
+        .image(x + SLOT / 2, BAR_Y + SLOT / 2, TOOL_ICONS.hoe)
         .setVisible(false);
       this.tooltip.attach(
         box,
@@ -216,18 +244,17 @@ export class Hud {
         () => ({ w: this.uw, h: this.uh }),
       );
       this.slots.push(box);
+      this.slotUis.push(ui);
       this.captions.push(text);
       this.icons.push(icon);
-      const back = scene.add
-        .rectangle(x, BAR_Y, SLOT - 8, 4, 0x000000, 0.7)
-        .setOrigin(0)
-        .setVisible(false);
+      // The well is 14 by 7 art pixels at the slot's scale, set in `update`.
+      const well = inset(scene, x, BAR_Y, 56, 28).setVisible(false);
       const fill = scene.add
-        .rectangle(x, BAR_Y, SLOT - 8, 4, 0x4aa8ff)
+        .rectangle(x, BAR_Y, 4, 4, COLOR.good)
         .setOrigin(0)
         .setVisible(false);
-      this.meters.push({ back, fill });
-      this.objects.push(box, icon, text, back, fill);
+      this.meters.push({ well, fill });
+      this.objects.push(ui.img, box, icon, text, well, fill);
     }
 
     if (this.touch)
@@ -242,175 +269,114 @@ export class Hud {
     // On touch the Row button sits at the foot of the column, beside it.
     const rowX = this.touch ? COL_W_BIG + 8 : left;
     const rowY = this.touch ? BASE_H - 48 : BAR_Y - 46;
-    this.rowButton = scene.add
-      .rectangle(rowX, rowY, 90, 40, 0x000000, 0.5)
-      .setOrigin(0)
-      .setStrokeStyle(2, 0xffffff, 0.5)
-      .setInteractive({ useHandCursor: true })
-      .on("pointerdown", onRow);
-    this.rowText = scene.add
-      .text(rowX + 45, rowY + 20, "Row", {
-        fontSize: "16px",
-        color: "#ffffff",
-      })
-      .setOrigin(0.5);
-    this.objects.push(this.rowButton, this.rowText);
+    this.rowButton = kitButton(scene, rowX, rowY, 92, 40, "Row", onRow);
+    this.rowButton.hit.on("pointerdown", onRow);
+    this.objects.push(...parts(this.rowButton));
 
-    const use = scene.add
-      .circle(BASE_W - USE_R - 24, BAR_Y - USE_R - 16, USE_R, 0xf2d16b, 0.45)
-      .setStrokeStyle(3, 0xffffff, 0.7)
-      .setInteractive({ useHandCursor: true });
-    use.on("pointerdown", () => {
+    // Use and Action are kit buttons, square at the circles' diameter (the touch targets of
+    // note 27 keep their size); the hold repeat and the actions ride the pointer down.
+    const ux = BASE_W - USE_R - 24;
+    const uy = BAR_Y - USE_R - 16;
+    const use = kitButton(
+      scene,
+      ux - USE_R,
+      uy - USE_R,
+      2 * USE_R,
+      2 * USE_R,
+      "Use",
+      () => {},
+    );
+    use.hit.on("pointerdown", () => {
       this.usePressed = true;
       onUse();
     });
     // Holding the button repeats the swing (`43_wood_source.md`).
     for (const up of ["pointerup", "pointerout", "pointerupoutside"])
-      use.on(up, () => (this.usePressed = false));
-    const useText = scene.add
-      .text(use.x, use.y, "Use", { fontSize: "22px", color: "#ffffff" })
-      .setOrigin(0.5);
-    const eat = scene.add
-      .circle(use.x, use.y - USE_R - 44, EAT_R, 0x8fd18a, 0.45)
-      .setStrokeStyle(3, 0xffffff, 0.7)
-      .setInteractive({ useHandCursor: true });
-    eat.on("pointerdown", onAction);
-    const eatText = scene.add
-      .text(eat.x, eat.y, "Action", { fontSize: "16px", color: "#ffffff" })
-      .setOrigin(0.5);
-    const skills = scene.add
-      .rectangle(BASE_W - 16 - 90, 16, 90, 40, 0x000000, 0.5)
-      .setOrigin(0)
-      .setStrokeStyle(2, 0xffffff, 0.5)
-      .setInteractive({ useHandCursor: true });
-    skills.on("pointerdown", onSkills);
-    const skillsText = scene.add
-      .text(skills.x + 45, 36, "Menu", { fontSize: "18px", color: "#ffffff" })
-      .setOrigin(0.5);
-    const craft = scene.add
-      .rectangle(skills.x - 96, 16, 90, 40, 0x000000, 0.5)
-      .setOrigin(0)
-      .setStrokeStyle(2, 0xffffff, 0.5)
-      .setInteractive({ useHandCursor: true });
-    craft.on("pointerdown", onCraft);
-    const craftText = scene.add
-      .text(craft.x + 45, 36, "Craft", { fontSize: "18px", color: "#ffffff" })
-      .setOrigin(0.5);
-    const hats = scene.add
-      .rectangle(craft.x - 96, 16, 90, 40, 0x000000, 0.5)
-      .setOrigin(0)
-      .setStrokeStyle(2, 0xffffff, 0.5)
-      .setInteractive({ useHandCursor: true });
-    hats.on("pointerdown", onHats);
-    const hatsText = scene.add
-      .text(hats.x + 45, 36, "Hats", { fontSize: "18px", color: "#ffffff" })
-      .setOrigin(0.5);
-    const journal = scene.add
-      .rectangle(hats.x - 96, 16, 90, 40, 0x000000, 0.5)
-      .setOrigin(0)
-      .setStrokeStyle(2, 0xffffff, 0.5)
-      .setInteractive({ useHandCursor: true });
-    journal.on("pointerdown", onJournal);
-    const journalText = scene.add
-      .text(journal.x + 45, 36, "Journal", {
-        fontSize: "18px",
-        color: "#ffffff",
-      })
-      .setOrigin(0.5);
+      use.hit.on(up, () => (this.usePressed = false));
+    const eat = kitButton(
+      scene,
+      ux - EAT_R,
+      uy - USE_R - 44 - EAT_R,
+      2 * EAT_R,
+      2 * EAT_R,
+      "Action",
+      () => {},
+    );
+    eat.hit.on("pointerdown", onAction);
+    const skills = this.hudButton(
+      scene,
+      BASE_W - 16 - 92,
+      16,
+      "Menu",
+      onSkills,
+    );
+    const craft = this.hudButton(
+      scene,
+      skills.hit.x - 96,
+      16,
+      "Craft",
+      onCraft,
+    );
+    const hats = this.hudButton(scene, craft.hit.x - 96, 16, "Hats", onHats);
+    const journal = this.hudButton(
+      scene,
+      hats.hit.x - 96,
+      16,
+      "Journal",
+      onJournal,
+    );
     if (this.touch) {
       // Menu and Journal stack under the clock panel; Craft and Hats sit beside it.
-      const put = (
-        r: Phaser.GameObjects.Rectangle,
-        t: Phaser.GameObjects.Text,
-        x: number,
-        y: number,
-      ) => {
-        r.setPosition(x, y);
-        t.setPosition(x + 45, y + 20);
-      };
       const colX = PANEL_LEFT_BASE + 86;
-      put(skills, skillsText, colX, PANEL_BOTTOM + 52);
-      put(journal, journalText, colX, PANEL_BOTTOM + 8);
-      put(craft, craftText, PANEL_LEFT_BASE - 96, 16);
-      put(hats, hatsText, PANEL_LEFT_BASE - 192, 16);
+      skills.move(colX, PANEL_BOTTOM + 52);
+      journal.move(colX, PANEL_BOTTOM + 8);
+      craft.move(PANEL_LEFT_BASE - 96, 16);
+      hats.move(PANEL_LEFT_BASE - 192, 16);
     }
-    this.objects.push(
-      journal,
-      journalText,
-      use,
-      useText,
-      eat,
-      eatText,
-      skills,
-      skillsText,
-      craft,
-      craftText,
-      hats,
-      hatsText,
-    );
+    const topRight = [skills, craft, hats, journal].flatMap(parts);
+    this.objects.push(...parts(use), ...parts(eat), ...topRight);
     if (this.touch) {
       // The column is placed from the top in `update`; only these ride the foot.
       this.heldName.setOrigin(0, 1).setPosition(COL_W_BIG + 8, BASE_H - 56);
-      this.pin("l", "b", [this.heldName, this.rowButton, this.rowText]);
+      this.pin("l", "b", [this.heldName, ...parts(this.rowButton)]);
     }
-    this.pin("r", "b", [use, useText, eat, eatText]);
-    this.pin("r", "t", [
-      skills,
-      skillsText,
-      craft,
-      craftText,
-      hats,
-      hatsText,
-      journal,
-      journalText,
-    ]);
+    this.pin("r", "b", [...parts(use), ...parts(eat)]);
+    this.pin("r", "t", topRight);
     // Which buttons show depends on the scheme and, for the weapon schemes, on
     // the held item (note 27). Tap-to-move has none: a tap uses the held tool
     // and every Action job has a tap target.
-    this.useParts = [use, useText];
-    this.actionParts = [eat, eatText];
-    this.useLabel = useText;
+    this.useParts = parts(use);
+    this.actionParts = parts(eat);
+    this.useLabel = use.label;
     this.setButtons(false, false, false);
     if (!this.touch)
-      for (const o of [
-        use,
-        useText,
-        eat,
-        eatText,
-        skills,
-        skillsText,
-        craft,
-        craftText,
-        hats,
-        hatsText,
-        journal,
-        journalText,
-      ])
+      for (const o of [...parts(use), ...parts(eat), ...topRight])
         o.setVisible(false).disableInteractive();
     // Dev builds only: the debug menu's touch button (`42_debug_menu.md`).
     if (onDebug && this.touch && DEBUG_TOOLS) {
-      const dbg = scene.add
-        .rectangle(
-          skills.x,
-          this.touch ? PANEL_BOTTOM + 96 : 64,
-          90,
-          40,
-          0x000000,
-          0.5,
-        )
-        .setOrigin(0)
-        .setStrokeStyle(2, 0xffffff, 0.5)
-        .setInteractive({ useHandCursor: true });
-      dbg.on("pointerdown", onDebug);
-      const dbgText = scene.add
-        .text(dbg.x + 45, dbg.y + 20, "DBG", {
-          fontSize: "18px",
-          color: "#ffffff",
-        })
-        .setOrigin(0.5);
-      this.objects.push(dbg, dbgText);
-      this.pin("r", "t", [dbg, dbgText]);
+      const dbg = this.hudButton(
+        scene,
+        skills.hit.x,
+        PANEL_BOTTOM + 96,
+        "DBG",
+        onDebug,
+      );
+      this.objects.push(...parts(dbg));
+      this.pin("r", "t", parts(dbg));
     }
+  }
+
+  /** A 92 by 40 kit button that acts on the pointer down, like the old HUD buttons. */
+  private hudButton(
+    scene: Phaser.Scene,
+    x: number,
+    y: number,
+    label: string,
+    run: () => void,
+  ): UiButton {
+    const b = kitButton(scene, x, y, 92, 40, label, () => {});
+    b.hit.on("pointerdown", run);
+    return b;
   }
 
   /** Anchor objects to the horizontal centre or right, and top or bottom. */
@@ -463,18 +429,17 @@ export class Hud {
     const left = (this.uw - barWidth(s)) / 2;
     const barY = this.uh - s - BAR_MARGIN;
     this.heldName.setPosition(this.uw / 2, barY - 14);
-    this.rowButton.setPosition(left, barY - 46);
-    this.rowText.setPosition(left + 45, barY - 26);
-    this.slots.forEach((box, i) => {
+    this.rowButton.move(left, barY - 46);
+    this.strip.setPosition(left - RIM, barY - RIM);
+    resizeBox(this.strip, barWidth(s) + 2 * RIM, s + 2 * RIM);
+    this.slotUis.forEach((ui, i) => {
       const x = left + i * (s + GAP);
-      box.setPosition(x, barY).setSize(s, s);
-      this.captions[i]!.setPosition(x + s / 2, barY + s - 2).setWordWrapWidth(
+      ui.move(x, barY, s / 16);
+      this.captions[i]!.setPosition(x + s - 5, barY + s - 3).setWordWrapWidth(
         s - 4,
       );
-      this.icons[i]!.setPosition(
-        x + s / 2,
-        barY + Math.round(s * 0.4),
-      ).setDisplaySize(Math.round(s * 0.76), Math.round(s * 0.76));
+      const d = Math.round(s * 0.75);
+      this.icons[i]!.setPosition(x + s / 2, barY + s / 2).setDisplaySize(d, d);
     });
   }
 
@@ -497,7 +462,7 @@ export class Hud {
     const on = this.hintsOn;
     this.hint.setVisible(on);
     this.hintBox.setVisible(on);
-    this.hintBox.setSize(this.hint.width + 16, this.hint.height + 12);
+    resizeBox(this.hintBox, this.hint.width + 32, this.hint.height + 24);
   }
 
   /** Screen pixels the toolbar column takes from the left edge: touch only. */
@@ -599,7 +564,6 @@ export class Hud {
     this.row = rowOf(selected);
     const multiRow = g.inventory.size > SLOT_COUNT;
     this.rowButton.setVisible(multiRow && this.touch);
-    this.rowText.setVisible(multiRow && this.touch);
     // Tools are ordinary pack stacks, so every row shows the same twelve slots.
     const order: number[] = [];
     for (let i = 0; i < this.slots.length; i++) order.push(i);
@@ -617,7 +581,17 @@ export class Hud {
       const most = Math.max(0, order.length - this.visibleCount);
       this.scrollTop = Math.min(most, Math.max(0, this.scrollTop));
     }
+    if (this.touch) {
+      const n = Math.min(this.visibleCount, order.length);
+      this.strip.setPosition(COL_X - RIM, COL_TOP - RIM);
+      resizeBox(
+        this.strip,
+        this.slot + 2 * RIM,
+        n * this.step() - GAP + 2 * RIM,
+      );
+    }
     this.slots.forEach((box, i) => {
+      const ui = this.slotUis[i]!;
       const index = this.indexOf(i);
       let shown = true;
       if (this.touch) {
@@ -625,19 +599,17 @@ export class Hud {
         shown = shown && k >= 0 && k < this.visibleCount;
         const y = COL_TOP + k * this.step();
         const sl = this.slot;
-        box.setPosition(COL_X, y).setSize(sl, sl);
-        this.icons[i]!.setPosition(COL_X + sl / 2, y + Math.round(sl * 0.4));
+        ui.move(COL_X, y, sl / 16);
+        this.icons[i]!.setPosition(COL_X + sl / 2, y + sl / 2);
         this.captions[i]!.setPosition(
-          COL_X + sl / 2,
-          y + sl - 2,
+          COL_X + sl - 5,
+          y + sl - 3,
         ).setWordWrapWidth(sl - 4);
       }
-      box.setVisible(shown);
+      ui.setVisible(shown);
       this.icons[i]!.setVisible(shown);
       this.captions[i]!.setVisible(shown);
-      const on = index === selected;
-      box.setStrokeStyle(on ? 3 : 2, 0xffffff, on ? 1 : 0.3);
-      box.setFillStyle(on ? SLOT_FILL_ON : SLOT_FILL, 1);
+      ui.set(index === selected ? "selected" : "empty");
       const held = heldAt(g, index);
       const iconKey =
         held.kind === "tool"
@@ -652,7 +624,7 @@ export class Hud {
       icon.setVisible(shown && iconKey !== undefined);
       if (iconKey) {
         icon.setTexture(iconKey);
-        const d = Math.round(this.slot * 0.76);
+        const d = Math.round(this.slot * 0.75);
         icon.setDisplaySize(d, d);
       }
       const quality =
@@ -663,15 +635,18 @@ export class Hud {
       const frac =
         held.kind === "tool" && held.tool === "can" ? canFraction(g) : -1;
       const showMeter = shown && frac >= 0;
-      const mw = box.width - 8;
-      m.back
+      // A 14 by 7 pixel well low in the slot; the fill is whole pixels of its inner 11 by 4.
+      const u = box.width / 16;
+      m.well
         .setVisible(showMeter)
-        .setPosition(box.x + 4, box.y + box.height - 8);
-      m.back.setSize(mw, 4);
+        .setScale(u)
+        .setSize(14, 7)
+        .setPosition(box.x + u, box.y + 8 * u);
+      const px = Math.round(11 * frac);
       m.fill
-        .setVisible(showMeter && frac > 0)
-        .setPosition(box.x + 4, box.y + box.height - 8);
-      m.fill.setSize(Math.max(1, Math.round(mw * frac)), 4);
+        .setVisible(showMeter && px > 0)
+        .setPosition(box.x + 2 * u, box.y + 10 * u)
+        .setSize(px * u, 4 * u);
     });
   }
 }

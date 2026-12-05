@@ -48,6 +48,7 @@ import {
   type IceFishing,
 } from "../core/icefishing";
 
+import { villagerById } from "../core/villagers";
 import { meet, presentAt, talkTarget, type Present } from "../core/townfolk";
 
 import type { GameState } from "../core/save";
@@ -408,6 +409,7 @@ import {
 } from "./farm-combat";
 import { RemotePlayerLayer } from "./remoteplayers";
 import { installDebugHooks, type DebugContext } from "./farm-debug";
+import { TEXT } from "./ui-kit";
 
 /** How far the rider is drawn above the ground, so the horse shows under them. */
 const RIDER_LIFT = 6;
@@ -1661,12 +1663,19 @@ export class FarmScene extends Phaser.Scene {
         id: who.id,
         ...(heldItem ? { held: heldItem } : {}),
       });
-    this.message = r.message;
+    this.message = "";
     if (r.consumed) audio.sfx(r.taste === "love" ? "gift.loved" : "gift.give");
     if (r.kiss) audio.sfx("heart.up");
     if (lanternOn(this.state, this.mapId, hall, who.id))
       this.message +=
         " A lantern hangs over this seat: hold a gift and give it.";
+    // Spoken lines go to the dialogue box (note 124 U5); an empty line stays a HUD notice.
+    if (r.message)
+      this.speak(
+        who.id,
+        r.message + (this.message ? ` ${this.message.trim()}` : ""),
+      );
+    else this.message = this.message.trim();
     if (r.kiss)
       floatText(
         this,
@@ -1677,6 +1686,17 @@ export class FarmScene extends Phaser.Scene {
       );
     this.render();
     return true;
+  }
+
+  /** Open the dialogue box over the paused farm with a villager's line. */
+  private speak(id: string, text: string): void {
+    this.message = "";
+    this.scene.launch("dialogue", {
+      name: villagerById(id)?.name ?? "",
+      text,
+      portrait: villagerById(id) ? id : undefined,
+    });
+    this.scene.pause();
   }
 
   /** A click turns the farmer toward the aim, on click only (note 46). */
@@ -3487,7 +3507,7 @@ export class FarmScene extends Phaser.Scene {
       );
       const label = this.add
         .text(t.x, t.y + offsets[i]!, t.text, {
-          fontSize: "8px",
+          ...TEXT.small,
           color: "#ffffff",
           backgroundColor: "#000000aa",
           padding: { x: 2, y: 1 },
@@ -3598,7 +3618,7 @@ export class FarmScene extends Phaser.Scene {
           .setDepth(DEPTH.decal + 1),
         this.add
           .text(x + (p.w * ts) / 2, y + (p.h * ts) / 2, p.name, {
-            fontSize: "6px",
+            ...TEXT.small,
             color: "#ffffff",
             wordWrap: { width: p.w * ts },
             align: "center",

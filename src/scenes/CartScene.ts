@@ -7,6 +7,7 @@ import {
 import type { GameState } from "../core/save";
 import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
+import { TEXT, INK } from "./ui-kit";
 
 /**
  * The cart screen (note 16, the Hearth room's reward). Free: pick a stop and
@@ -30,8 +31,8 @@ export class CartScene extends Phaser.Scene {
     const { message } = frame(this, "The cart", () => this.close());
     message.setText("Where to? The ride is free.");
     this.add.text(24, 500, "Arrows: move   Enter: ride   Esc: close", {
-      fontSize: "13px",
-      color: "#ffffffaa",
+      ...TEXT.body,
+      color: INK.inkSoft,
     });
     this.menu = new Menu(this, {
       x: 24,

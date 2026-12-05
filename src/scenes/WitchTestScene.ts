@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { TEXT } from "./ui-kit";
 
 /**
  * Throwaway test: the hand-drawn witch at Stardew-like sizes. Open the game
@@ -38,7 +39,7 @@ export class WitchTestScene extends Phaser.Scene {
         330,
         160,
         "Hello! This is a test.\nHow do I look in the\ndialogue box?",
-        { fontSize: "20px", color: "#ffffff", wordWrap: { width: 230 } },
+        { ...TEXT.body, color: "#ffffff", wordWrap: { width: 230 } },
       )
       .setOrigin(0, 0);
     text(180, 410, "portrait 64x64, at 4x", "14px");
