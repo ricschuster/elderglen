@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""pet-seed: the four pet sheets of note 122 (art bullet), a first seed for a shape pass.
+"""FROZEN: art-source/pets/<kind>.png carry the shape pass of 2026-12-04 (note 122): the cat's
+round head, ears and raised tail, the beaver's hump and paddle tail, the up views, the step
+paws, sit and sleep poses. The PNGs are the source now. This seed refuses to run at all, not
+even with --force or --out; the code below is kept only as a record of the first seed.
+
+pet-seed: the four pet sheets of note 122 (art bullet), a first seed for a shape pass.
 
 Writes art-source/pets/<kind>.png for cat, dog, fox and beaver: indexed on the shared
 palette, index 0 transparent, 4 columns by 5 rows of 16 by 16 cells:
@@ -14,7 +19,7 @@ eyes and noses (hair 0), the white parts (linen: the fox's chest, muzzle and tai
 beaver's teeth).
 
 Seed rule (art-source/README.md): run once; the shape pass follows and then the PNGs are the
-source and this seed is frozen. Refuses to overwrite without --force.
+source and this seed is frozen (done 2026-12-04, see the top).
 """
 import argparse
 import os
@@ -278,6 +283,9 @@ def sheet(kind):
 
 
 def main():
+    # Frozen after the shape pass: never reseed, the PNGs are hand shaped and are the source.
+    sys.exit("pet-seed is FROZEN: art-source/pets/*.png carry the shape pass and are the source; "
+             "it refuses to run, even with --force or --out")
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--out", default=HERE)
