@@ -5,7 +5,7 @@
   build/review/crops-<tag>-1x2x.png  the crops' ripe pictures and last stages, each in a
                                      3 by 2 bed, at 1x and 2x
 
-    python3 art-source/crops/crops-review.py [--tag c1|c3|c4] [crop ...]   (c1 spring, c3 summer, c4 fall)
+    python3 art-source/crops/crops-review.py [--tag c1|c3|c4|c4b] [crop ...]   (c1 spring, c3 summer, c4 and c4b fall)
 """
 import argparse
 import os
@@ -22,7 +22,7 @@ import px  # noqa: E402
 SPRING = ["parsnip", "potato", "cauliflower", "green-bean", "kale", "garlic"]
 SUMMER = ["melon", "tomato", "radish", "hot-pepper", "corn", "red-cabbage", "wheat", "hops"]
 FALL = ["pumpkin", "eggplant", "sweet-potato", "beet", "cranberry", "artichoke", "ember-berry"]
-GROUPS = {"c1": SPRING, "c3": SUMMER, "c4": FALL}
+GROUPS = {"c1": SPRING, "c3": SUMMER, "c4": FALL, "c4b": FALL}
 PAL = px.variant_palette("home")
 
 
