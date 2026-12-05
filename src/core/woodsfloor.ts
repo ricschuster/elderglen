@@ -9,7 +9,7 @@
 
 export const WOODS_FLOOR = {
   /** The fringe's reach into the field, in pixels, before the dapple: 1 to 3 tiles. */
-  fringeMin: 24,
+  fringeMin: 28,
   fringeMax: 48,
   /** Lattice of the noise that sets the fringe's reach along the boundary, in pixels. */
   reachCell: 40,

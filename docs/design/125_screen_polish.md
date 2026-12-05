@@ -311,7 +311,7 @@ fill cut on the tile grid. Visual only; no rules or map markers changed.
   over the map and its margin. Deep on the wood cells; a pool under each wood tree,
   centred on its trunk base, half the crown wide and a little under half as tall, joining
   where trees stand close; lighter patches in the gaps (value noise, 14 px lattice); a
-  dapple (7 px lattice); and a fringe into the field whose reach wanders from 24 to 48 px
+  dapple (7 px lattice); and a fringe into the field whose reach wanders from 28 to 48 px
   along the boundary (40 px lattice), seeded per map. Six steps; between two a seeded blotch (3 px
   lattice) picks the step, so no regular checker shows. Tests: stable per seed, every row's fringe reaches 1 to 3 tiles, no straight run over
   four tiles, pools deeper than the woods around them, more than one step under the woods.
