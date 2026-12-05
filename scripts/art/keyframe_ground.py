@@ -37,6 +37,11 @@ TILE = 16
 REVIEW = os.path.join(os.path.dirname(__file__), "../../art-source/build/review")
 # The main path in world pixels: the door step, then east to the cart track.
 MAIN_PATH = [(986, 190, 1016, 236), (986, 209, 1330, 238)]
+# The big earth patch south of the main path (round 2: half its area, cut off by grass).
+PATCH_BOX = [(860, 196, 985, 390), (985, 238, 1165, 390)]
+STRIP = 8
+# The farm's north wall and its fence, down to the wall foot, in world pixels.
+WALL = (785, 0, 1240, 64)  # grass strip between the main path and the patch, in 1x px
 
 
 def load(p):
@@ -135,6 +140,38 @@ def refill(img, need, source_ok, max_tiles=4):
     return left
 
 
+def components(m):
+    """Label 4 connected regions of m; returns the label array and each label's size."""
+    from collections import deque
+
+    lab = np.zeros(m.shape, np.int32)
+    sizes = [0]
+    h, w = m.shape
+    for y0, x0 in zip(*np.nonzero(m)):
+        if lab[y0, x0]:
+            continue
+        n = len(sizes)
+        lab[y0, x0] = n
+        q = deque([(y0, x0)])
+        size = 0
+        while q:
+            y, x = q.popleft()
+            size += 1
+            for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= yy < h and 0 <= xx < w and m[yy, xx] and not lab[yy, xx]:
+                    lab[yy, xx] = n
+                    q.append((yy, xx))
+        sizes.append(size)
+    return lab, np.array(sizes)
+
+
+def rect_mask(h, w, wx0, wy0, rects):
+    m = np.zeros((h, w), bool)
+    for x0, y0, x1, y1 in rects:
+        m[max(0, int(y0 - wy0)) : max(0, int(y1 - wy0)), max(0, int(x0 - wx0)) : max(0, int(x1 - wx0))] = True
+    return m
+
+
 def longest_straight(mask, grass):
     """Longest straight run, in px, of the dirt and grass outline along a row or a column."""
     best = 0
@@ -172,15 +209,22 @@ def main():
     dirt = ~dilate(~dilate(dirt, 2), 2)  # close small gaps
     big = blur(dirt.astype(float), 6) > 0.25
     dirt &= big
-    grass = ~dirt & (blur(grass_px.astype(float), 2) > 0.5)
+    # Built ground features (the wall, its fence, the brick patch) stay out of K2 and out of
+    # the ground lift: grey stone clumps closed over the fence between them, plus small
+    # isolated dirt hued blobs.
+    lowsat = (sat < 0.22) & ~water & (val > 0.12)
+    built = blur(lowsat.astype(float), 2) > 0.5
+    built = ~dilate(~dilate(built, 4), 4)
+    lab, sizes = components(built)
+    built = (sizes[lab] >= 80) & built
+    lab, sizes = components(dirt)
+    blobs = dirt & (sizes[lab] < 400)
+    built |= dilate(blobs, 2) | rect_mask(h, w, wx0, wy0, [WALL])
+    dirt &= ~built
+    grass = ~dirt & ~built & (blur(grass_px.astype(float), 2) > 0.5)
 
-    path = np.zeros((h, w), bool)
-    for x0, y0, x1, y1 in MAIN_PATH:
-        path[
-            max(0, int(y0 - wy0)) : max(0, int(y1 - wy0)),
-            max(0, int(x0 - wx0)) : max(0, int(x1 - wx0)),
-        ] = True
-    path &= dilate(dirt, 3)
+    path = rect_mask(h, w, wx0, wy0, MAIN_PATH) & dilate(dirt, 3)
+    box = rect_mask(h, w, wx0, wy0, PATCH_BOX)
 
     # Wandering outline: a rounded signed distance plus smooth noise of two sizes.
     sd = dist(dirt) - dist(~dirt)  # > 0 outside the dirt
@@ -188,19 +232,36 @@ def main():
     n = 9.0 * noise(h, w, 40, 1) + 3.0 * noise(h, w, 12, 2) + 1.0 * noise(h, w, 5, 4)
     new = (sd + n) < 0.5
     new |= path & (dist(~path) > 2)  # the main path's core is never eaten
+    # The patch: the main path keeps a wandering rim of its own, a grass strip parts the
+    # patch from it, and the patch is eaten back to about half its area.
+    pn = 2.0 * noise(h, w, 16, 7) + 0.8 * noise(h, w, 5, 8)
+    sdp = blur(dist(path) - dist(~path), 1.5) + pn  # > 0 outside the path
+    on_path = sdp < 0.5
+    patch0 = dirt & box & ~on_path
+    area0 = patch0.sum()
+    # a softer field than the other edges, so the smaller patch stays one rounded shape
+    sdb = blur(dist(dirt & box & ~on_path, 24) - dist(~(dirt & box & ~on_path), 24), 7)
+    for k in np.arange(0, 30, 0.5):
+        patch = (sdb + 0.6 * n + k < 0.5) & box & (sdp >= STRIP)
+        if patch.sum() <= 0.5 * area0:
+            break
+    new = np.where(box, (on_path & dilate(dirt, 3)) | patch, new)
     # Only reshape where earth meets grass; walls, water and stone keep their edges.
-    can = (grass | dirt) & ~dilate(water, 2)
+    can = (grass | dirt) & ~dilate(water, 2) & ~built
     new = np.where(can, new, dirt)
     new = ~dilate(~dilate(new, 2), 2)  # no small notches or grass islands
     new = dilate(~dilate(~new, 2), 2)  # no small dirt islands
     new = np.where(can, new, dirt)
 
     out = g.copy()
-    deep_dirt = dirt & (dist(~dirt) > 3) & ~path
+    deep_dirt = dirt & (dist(~dirt) > 3)
     deep_grass = grass & (dist(dirt) > 4) & ~water
     # The old outline's baked rim (lip and tips) goes too, on both sides of it.
     rim = can & (dist(dirt, 5) <= 3) & (dist(~dirt, 5) <= 3)
     left1 = refill(out, new & (~dirt | rim), deep_dirt)
+    if os.environ.get("KF_DEBUG"):
+        ys, xs = np.nonzero(left1)
+        print("unfilled dirt bbox (world)", xs.min() + wx0, ys.min() + wy0, xs.max() + wx0, ys.max() + wy0)
     left2 = refill(out, ~new & can & (dirt | rim), deep_grass)
 
     # Open grass rests: specks (flowers, pale or odd hued pixels) far from every edge.
@@ -247,8 +308,10 @@ def main():
     # The main path reads lightest: lift it, settle the other earth a little.
     # A soft weight with a wandering rim, so no seam shows where the path meets other earth.
     wgt = np.clip(blur(path.astype(float), 5) * 1.6 + 0.25 * noise(h, w, 14, 6) - 0.3, 0, 1)
-    wgt = (wgt * new)[..., None]
+    wgt = (wgt * new * ~(box & ~on_path))[..., None]
     out = np.clip(out * (0.97 + 0.11 * wgt) + 0.015 * wgt, 0, 1)
+    # the patch settles a step darker than the path
+    out[new & box & ~on_path] *= 0.9
 
     # The new ground into the full frame wherever the pixel is ground.
     same = (np.abs(full3 - ground3).sum(2) <= 0.02)
@@ -266,7 +329,15 @@ def main():
     ground_new = up3(out, ground3)
     ground_new[~same] = ground3[~same]
     full_new[~same] = full3[~same]
-    graded = mock_grade.grade(full_new, ground_new)
+    # Built features grade as standing things: mark them different in the ground frame.
+    built3 = np.zeros(same.shape, bool)
+    built3[oy : oy + 3 * h, ox : ox + 3 * w] = built.repeat(3, 0).repeat(3, 1)
+    split = ground_new.copy()
+    split[built3] = 1 - full_new[built3]
+    graded = mock_grade.grade(full_new, split)
+    # ...then their own tone: a little darker with more contrast than today, hue kept.
+    graded[built3] = np.clip((full_new[built3] - 0.5) * 1.25 + 0.46, 0, 1)
+    Image.fromarray((built * 255).astype(np.uint8)).save(f"{d}/built-1x.png")
 
     os.makedirs(REVIEW, exist_ok=True)
     img = Image.fromarray((np.clip(graded, 0, 1) * 255).astype(np.uint8))
