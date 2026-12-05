@@ -20,6 +20,8 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    (earthy, rich shade), key frame 1 (farm yard) approved. Build order in note 125: colour
    ramps, ground shapes, shadows, woods floor, detail clumps, tree masses; then the whole
    number default zoom. Every place's build starts from an approved key frame.
+   **Steps 1 to 4 built 2026-12-05i** (ramps, ground shapes, shadows, woods floor); left
+   step 5 (detail bunched), the whole number default zoom, the owner's look, then step 6.
 1. **Sheet pipeline: built 2026-12-04** (#1055, handoff 2026-12-04d): 963 keys seeded into
    20 sheets under `art/`, their painters deleted. Next pipeline step is the land (note 115
    step 3) when the map art comes up.
@@ -52,7 +54,7 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
 5. **The village map in the new art** (second most visited place).
 6. **Other item icons, most seen first** (tools, forage, fish); the rest trickle.
 
-Next build: note 125 step 1 (colour ramps), checked against key frame 1. The expert bot
+Next build: note 125 step 5 (detail bunched, K3), checked against key frame 1. The expert bot
 stall and P1b (handoff 2026-12-05g) wait behind it. The season polish is parked in
 `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
