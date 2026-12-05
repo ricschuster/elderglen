@@ -201,6 +201,26 @@ and the grey copy.
    is about the ground footprint, the picture is taller. Today the cottage sprite draws at
    tier 0 only (`src/core/cottage.ts`), so the tiers' looks come with this job.
 
+### Step 6 rulings (2026-12-05)
+
+- **Tree masses: fuller crowns and clumps (owner, 2026-12-05).** Two parts. (1) The airy
+  crowns become solid masses: the birch (drawn for `maple`, 53 on the farm) and the pine
+  (115) lose their see-through gaps and wisps; the oak and yew are already solid and stay.
+  (2) The farm's free standing trees move into groups of 2 to 4 with overlapping crowns
+  and one deep shade pool under each group (the step 4 woods floor pool, extended to the
+  field's groups). The tree count stays, so the wood supply does not change. Considered:
+  fuller crowns with single trees (the Stardew study shot `Spring_trees`: trees stand
+  singly, solid crowns, darker grass patches and round bushes), and bigger, fewer trees
+  (changes the wood supply).
+- **Cottage tiers (Claude, from note 41's rooms):** one outline; each tier adds detail on
+  top: tier 1 (kitchen) a second chimney with smoke and a window box, tier 2 (spare room
+  and nursery) lit dormer windows in the roof storey, tier 3 (cellar) a cellar hatch at
+  the wall foot and a stone plinth. Drawn as overlays on the tier 0 picture, so the
+  outline cannot drift.
+- **Order:** the cottage first (the art, its shape pass, then the map footprint and the
+  yard moved), then the trees (crowns, their shape pass, then the clumps placed around
+  the new footprint and the litter bunched again), then key frame 1 updated with both.
+
 Then the whole number default zoom (answer 2), and key frame 2 (the village or the HUD).
 
 ### Step 1 built (2026-12-05)
@@ -433,6 +453,199 @@ number takes it, so 960 by 540 gets 2, a row short). A 1920 by 1080 window goes 
 the key frame's zoom: about 40 by 22 tiles instead of 60 by 34. Windows too small for 2 keep
 their fit as before. The percent setting multiplies it as before (75 percent at 1080p is now
 2.25, uneven, accepted by answer 2). Tests in `tests/view.test.ts`.
+
+### Step 6 C1 built (cottage art)
+
+The tier 0 cottage redrawn (K9), structure pass: `art-source/objects/cottage.png` and
+`cottage-winter.png`, 160 by 145 (10 tiles wide, the old one was 118 by 70), seeded by
+`objects/legacy/cottage2-seed.py` with the first cottage's methods, stamps and ramps
+(placements in `stamps/cottage2-thatch.list`). Storey choice: a roof storey under a big
+rounded hip thatch, lit by two eyebrow dormers (the cob wall rises into the thatch and the
+eave sweeps up over each upper window), so it reads as two floors and stays a cottage. The
+door is centred (column 80, a tile edge at 10 tiles wide), two ground windows under the two
+dormers, one fieldstone chimney right of the ridge, the climbing rose right of the door.
+Winter: a blanket on the upper roof, a broken lip along the eaves and brows, a chimney cap,
+the rose bare. The game's numbers (door, panes, smoke, solid part 156 by 112, butt and
+woodpile feet) and the tier spots (second chimney left of the ridge, window box under the
+right ground window, the dormers' panes, cellar hatch left of the door, plinth along the
+foot) are in `art-source/objects/cottage2-spec.json`. Review:
+`art-source/build/review/cottage2-compare.png`. Follow-ups: the shape pass (the thatch
+courses still read as stripes, the wall mottle dithers); then `COTTAGE_ART` and
+`COTTAGE_DETAILS` from the spec, the export and the farm footprint (the door on a tile
+edge needs the picture placed half a tile off, or the map's door spans two tiles);
+`cottage-lit.png` placed on the new panes.
+
+### Step 6 C2 built (cottage shape pass)
+
+The shape pass on `art-source/objects/cottage.png` and `cottage-winter.png` (px, shape level
+only, judged at 8x; two look-and-fix rounds). `objects/legacy/cottage2-seed.py` is now
+frozen: the PNGs are the source. Size, outline, anchor, solid rect, smoke and the other tier
+spots are unchanged.
+
+- **Thatch:** recoloured on the same `thatch` ramp with a lit upper face, a lighter left and
+  darker right, hips and lower roof falling away to the dark steps, soft lumps, irregular
+  broken courses (varying spacing, wavy, in runs, not full width stripes) and a short
+  vertical straw tone. The ridge cap keeps its scallops and only darkens at its flanks. A
+  deep shadow line sits under the eave lip and the eyebrows (outline, two dark rows, then
+  the lip's lit edge), and the wall shadow under it is a row or two deeper.
+- **Windows:** 19 wide, 12 tall with a sill (about 15 with it), ground floor and dormers, a
+  frame ring, a cross, 15 by 7 of glass. Left windows at x 31, right at x 111; ground floor
+  top row 111 (level with the door lintel), dormers top row 80.
+- **Wall foot:** the orange stripe is a broken mud splash band on the `dirt` ramp, uneven
+  top edge (chunky 5 px steps plus a wander), limewash worn through in patches, and a few
+  spatter pixels above it.
+- **Door:** unchanged (opening 114 to 140 with the lintel is already 30 tall).
+- **Winter:** the same changes carried over; snow pixels untouched, the thatch under it
+  shifted by the same steps.
+
+Spec changes (`cottage2-spec.json`): windows (lit panes 8 by 4) to (36, 115) and (116, 115);
+dormer panes to (36, 84) and (116, 84); `windowBox` y 124 to 126 (the sill now ends at row
+125; x 111, w 19 now matches the window exactly). The cellar hatch and plinth spots hold.
+
+Follow-ups: the thatch courses are subtle at 3x (a stronger rhythm is a leaf-level pass);
+the plinth overlay (tier 3) sits on the new band at rows 134 to 140; the wiring still waits
+(`COTTAGE_ART`, `COTTAGE_DETAILS`, export, footprint, `cottage-lit.png` on the new panes).
+Review: `art-source/build/review/cottage2-shape.png` (C1, C2, winter at 2x).
+
+### Step 6 C3 built (cottage on the map)
+
+The tier 0 cottage is in the game. Look and rules, no tiers drawn.
+
+- **Export:** the `buildings-<season>` sheets hold the 160 by 145 cell, anchor (80, 144)
+  (`BUILDINGS` in `scripts/art/export_glimpse.py`). `cottage-lit.png` is redrawn 15 by 7 to
+  fit the new glass (four lit panes, the cross left open); the ambient sheets' cell grew
+  from 11 by 10 to 15 by 10 (birds and smoke keep their odd widths). Spec window and
+  dormer spots now name the glass's top left: (33, 114), (113, 114) and (33, 83), (113, 83).
+- **Code:** `COTTAGE_ART` and `COTTAGE_DETAILS` from the spec; new `COTTAGE_TIER_SPOTS`
+  (second chimney, window box, dormer panes, cellar hatch, plinth) in `src/core/cottage.ts`
+  for the tier package. The lit window spill centres on the 15 wide glass (`+ 7`). The door
+  rule is unchanged, so the picture sits half a tile off the grid (left edge at 57.5 tiles).
+- **Map** (`scripts/art/cottage_footprint.mjs`, run once): the house grows from 9 by 5 tiles
+  (x 58 to 66, y 7 to 11) to 11 by 7 (x 57 to 67, y 5 to 11), which is exactly what the solid
+  rect touches as placed, so `cottageOpenTiles` opens nothing. Objects: roof 8 for rows 5 to
+  7, wall 7, door 9 at (62, 11); `collision` blocks all but the door. The spouse layers hold
+  no house tiles. The fence behind the house follows the house (x 56 to 69, tests updated).
+  Moved (nearest free grass tile outside the footprint and its one tile ring, counts kept):
+
+| Piece | From | To |
+| --- | --- | --- |
+| rock | 57,9 | 55,9 |
+| rock | 57,8 | 55,8 |
+| twig | 57,7 | 55,7 |
+| weed | 62,6 | 55,6 |
+| weed | 67,5 | 73,5 |
+| weed | 63,12 | 61,13 |
+| twig | 58,12 | 56,13 |
+| weed | 68,12 | 68,15 |
+
+  No tree, stump, log, forage, service or zone stood in the footprint or ring; the mailbox
+  (68, 13), bin (66, 13) and furnace (60, 13) stay, and the main path, door entry and
+  other sites are untouched.
+
+- **Tests:** `tests/cottage.test.ts` (new numbers; the solid rect covers exactly the
+  blocked house tiles; door tile walkable from the path; nothing else in the footprint and
+  ring), `tests/boundaries.test.ts` (fence 56 to 69).
+- **Checks:** format, lint, typecheck, the full vitest run and `farmstead.mjs` pass. Look
+  run: `art-source/build/review/cottage2-ingame.png` (3x, 10:00) and `cottage2-night.png`
+  (lit windows, spill, chimney).
+
+Follow-ups: the tier overlays (spots are in `COTTAGE_TIER_SPOTS`); the smoke starts at the
+chimney top (106, 1) right under the cliff fence at 3x, so it is easy to lose (look at it in
+motion); the chimney now rises into the cliff band's depth, a visual check on other seasons;
+`cottage-lit` is the same in every season; the other farm layouts keep the placeholder house.
+
+### Step 6 T1 built (fuller crowns)
+
+Structure pass on the airy crowns (the tree masses ruling, part 1), drawn into the current
+PNGs (they carry earlier hand edits, so the frozen seeds were not rerun). A one off script
+grew each crown from overlapping noisy lobes lit from the upper left, with shade pockets
+under the front lobes, filled the new pixels with the tree's own zone steps and leaf
+stamps, kept the old drawn pixels inside, and outlined the new silhouette.
+
+- **Birch** (`birch.png`, still 36 by 80, anchor (18, 79)): a pointed top and two joined
+  lobes, the left one in front; the hanging strings are gone, the droop is a scalloped lower
+  edge of small rounds; the white stems show below the crown and in one small gap low in it.
+- **Pine** (`pine.png`, 48 by 80): the pads merge into one flat topped tiered mass, the
+  tiers marked by shade seams, not sky; the orange trunk shows below the crown and in one
+  narrow slit under the top tier.
+- **Pine winter:** `conifer-winter-seed.py` rerun on the new pine (its yew output is pixel
+  identical and was not committed); the snow caps follow the new tier tops.
+- **Layers:** the mass maps cover the new crowns; the wood layers are unchanged (the limbs
+  were already drawn under the crown). Birch winter is bare and untouched.
+- **K7 (raw palette values, canopy):** birch 0% under 0.18, 57% over 0.6 (was 60%); pine
+  under 0.18 down from 29% to 17% (outline share), over 0.6 13%.
+- **Review:** `art-source/build/review/crowns-compare.png` (before and after at 4x, the
+  group at 1x and 3x) and `crowns-ingame.png` (farm, 3x, 10:00).
+
+Follow-ups for the shape pass: the birch's lower scallops are even blobs and its side
+outlines smooth; the pine's right edge runs straight at the cell's edge and its tier seams
+are regular; the old pad textures and the new fill differ a little in grain.
+
+### Step 6 T2 built (crowns shape pass)
+
+Shape pass on the T1 birch and pine crowns, shape level only, drawn into the PNGs with a
+one off script (no single leaf work; the cell, size, anchors, materials and ramps are
+unchanged). New pixels sample the old interior, so the grain matches the old pads.
+
+- **Birch:** the lower edge is now uneven scallops (seven blobs, two long drooping lobes,
+  shallow notches between); the side outlines are broken into lumps (notches and bulges on
+  both sides and the top); three lobes (top, right, left in front) with shade pockets
+  between them and a lit upper left rim on each.
+- **Pine:** the right edge is pulled in and ragged (no longer on the cell edge), the left
+  edge and the underside are bitten unevenly; the tier seams run at different tilts and
+  depths in two segments each, with a lit flat top below each seam and short clump ticks.
+  The narrow trunk slit is kept.
+- **Pine winter:** `conifer-winter-seed.py` rerun on the new pine, yew winter files restored
+  from git (pixel identical, as in T1); snow stays on the tier tops.
+- **Layers:** `birch-mass.png` and `pine-mass.png` follow the new crowns (zone 0 on the
+  edge, sampled zones inside); winter mass is regenerated by the seed.
+- **Lint:** outline violations on transparency 0 for birch and pine (the exposed stem and
+  trunk top pixels were set to step 0); pine winter 57 (was 76).
+- **Review:** `art-source/build/review/crowns-shape.png` (T1 above, T2 below at 4x for
+  birch, pine and pine winter; the group at 3x and 1x).
+
+### Step 6 T3 built (tree clumps)
+
+The farm's 228 free standing trees (the `tree` markers; the edge woods' wood cells keep
+theirs) now stand in clumps, and each clump has one shared shade pool.
+
+- **Rule** (`clumpTrees` and `clumpGroups` in `src/core/treeclumps.ts`, unit tested): trees
+  with the most neighbours start clumps of 2 to 4 (seeded size). A clump takes the nearest
+  trees within 9 tiles, a kind change costing 2.5 tiles (like with like first). Its anchor
+  is the member nearest the others and stays home if it can; the others take the nearest
+  free tile 1 to 2 tiles (Chebyshev) from a placed member. Clumps keep 3 tiles between
+  them, so open grass rests. A tree needs 2 free walkable orthogonal neighbours, and so
+  does each tree beside it. Leftovers join the nearest clump with room (within 14 tiles),
+  else pair up. Only places change, so the counts per kind (oak 60, birch 53, pine 115) are
+  kept.
+- **Map edit** (`scripts/art/clump_trees.mjs`, seed 1256, run once): never on non grass
+  ground, path, field earth, the cottage footprint and one tile ring, the coop, barn and
+  greenhouse sites with a ring, the pond and stage spot, zones, exits and entries with a 2
+  tile ring, services with a ring, forage, stumps, logs, boulders or the stone field. The
+  script checks from the house door that no tile reachable before is cut off, every tree
+  keeps a chopping tile, and every exit stays reachable; it throws otherwise. 84 litter
+  pieces under a new tree went to the nearest free tile (counts kept).
+- **Numbers:** 166 of 228 trees moved, mean 2.9 tiles, max 11.0; 80 clumps: 31 pairs, 30
+  threes, 19 fours; no single left. All 228 stand on grass (before, many stood on earth).
+- **Pools** (`clumpPool` in `src/core/woodsfloor.ts`, `woodsFloor` takes `clumps`): the
+  union of the members' ovals, joined along a spanning tree of the trunks (a capsule
+  between linked trunks), so one clump is one connected patch; a lone tree gets 0.7 of the
+  oval. Depth 0.66 at the centre (the woods are 0.8 at most), with the same dapple, light
+  patches and seeded blotch as the woods. `fieldClumps` in `art-terrain.ts` builds the
+  clumps from the markers (trunk at the tile's bottom middle), the painter still leaves
+  path, field earth and water out, so pools stay off them.
+- **Litter:** `bunch_litter.mjs` run again (counts kept: 450 twigs, 350 stones, 300 weeds;
+  97% touch an edge). Its reserved numbers had no cottage copy (the footprint comes from
+  the layers), but the cottage ring was open to litter, so the script now forbids the
+  footprint and its ring (x 56 to 68, y 4 to 12), as `tests/cottage.test.ts` wants.
+- **Checks:** format, lint, typecheck pass; vitest on the new and nearby tests (178) pass;
+  `farmstead.mjs` no findings. Look: `art-source/build/review/clumps-yard.png` (key frame
+  left, game right, 10:00) and `clumps-farm.png` (tree positions before and after).
+
+Follow-ups: pools under bare winter trees are full strength; the yard's north west stand
+reads as one big mass where three clumps meet at the gap of 3 (a larger gap would thin it);
+other farm layouts' trees are not clumped (only `farm.json`); the key frame is still the
+old art (step 6 last item).
 
 ## Checks
 

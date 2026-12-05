@@ -88,3 +88,66 @@ describe("woodsFloor", () => {
     }
   });
 });
+
+describe("field clump pools (step 6 T3)", () => {
+  const FW = 30 * TS;
+  const FH = 20 * TS;
+  const nothing = woodPixels(30, 20, TS, () => false);
+  const clump: FloorTree[] = [
+    { x: 8 * TS, y: 8 * TS, crown: 36 },
+    { x: 10 * TS, y: 9 * TS, crown: 48 },
+    { x: 11 * TS, y: 7 * TS, crown: 36 },
+    { x: 9 * TS, y: 11 * TS, crown: 36 },
+  ];
+
+  function regions(f: Float32Array): number {
+    const seen = new Uint8Array(f.length);
+    let n = 0;
+    for (let s = 0; s < f.length; s++) {
+      if (!f[s] || seen[s]) continue;
+      n++;
+      const q = [s];
+      seen[s] = 1;
+      for (let k = 0; k < q.length; k++) {
+        const i = q[k]!;
+        const x = i % FW;
+        for (const j of [i - 1, i + 1, i - FW, i + FW]) {
+          if (j < 0 || j >= f.length || seen[j] || !f[j]) continue;
+          if ((j === i - 1 && x === 0) || (j === i + 1 && x === FW - 1))
+            continue;
+          seen[j] = 1;
+          q.push(j);
+        }
+      }
+    }
+    return n;
+  }
+
+  it("is one connected shade patch with no wood anywhere near", () => {
+    const f = woodsFloor(FW, FH, nothing, [], 5, [clump]);
+    expect(regions(f)).toBe(1);
+    expect(f[8 * TS * FW + 8 * TS]).toBeGreaterThan(0.4);
+  });
+
+  it("joins members that stand apart, where plain ovals would not touch", () => {
+    const far: FloorTree[] = [
+      { x: 8 * TS, y: 8 * TS, crown: 36 },
+      { x: 11 * TS, y: 8 * TS, crown: 36 },
+    ];
+    expect(regions(woodsFloor(FW, FH, nothing, [], 5, [far]))).toBe(1);
+    expect(regions(woodsFloor(FW, FH, nothing, far, 5))).toBe(0);
+  });
+
+  it("gives separate clumps separate patches and a lone tree a smaller one", () => {
+    const other = clump.map((t) => ({ ...t, x: t.x + 14 * TS }));
+    expect(regions(woodsFloor(FW, FH, nothing, [], 5, [clump, other]))).toBe(2);
+    const lone = woodsFloor(FW, FH, nothing, [], 5, [[clump[0]!]]);
+    const one = woodsFloor(FW, FH, nothing, [], 5, [[clump[0]!, clump[1]!]]);
+    const size = (f: Float32Array) => f.filter((v) => v > 0).length;
+    expect(size(lone)).toBeLessThan(size(one));
+  });
+
+  it("leaves the floor under the woods as it was", () => {
+    expect(woodsFloor(W * TS, H * TS, wood, trees, 7, [])).toEqual(floor(7));
+  });
+});

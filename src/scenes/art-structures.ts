@@ -142,7 +142,7 @@ function paintCottageDetails(
     smoke: { x: at.left + d.smoke.x, y: at.top + d.smoke.y },
     windows: d.windows.map((w) => ({ x: at.left + w.x, y: at.top + w.y })),
     spill: d.windows.map((w) => ({
-      x: at.left + w.x + 4,
+      x: at.left + w.x + 7,
       y: at.top + COTTAGE_ART.baseRow + 4,
     })),
   });

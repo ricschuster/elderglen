@@ -35,7 +35,7 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   step 12.9): the young stages 1 to 4 of the four trees,
                                   28 by 40 cells, each picture bottom centre, anchored there;
                                   a sheet of its own so the grown trees' cell stays as it is
-  art/buildings/buildings-spring  building-cottage-spring, one 118 by 70 cell
+  art/buildings/buildings-spring  building-cottage-spring, one 160 by 145 cell, anchored at the doorstep (80, 144)
   art/buildings/greenhouse-spring building-greenhouse-ruin-spring and
                                   building-greenhouse-spring (note 119 step 11.1), 96 by
                                   76 cells, anchored at the bottom centre; a sheet of
@@ -197,7 +197,7 @@ YOUNG = [
     for art in ("oak", "birch", "pine", "yew")
     for look in ("seed", "sprout", "sapling", "bush")
 ]
-BUILDINGS = [("building-cottage-spring", "objects/cottage.png", (59, 69))]
+BUILDINGS = [("building-cottage-spring", "objects/cottage.png", (80, 144))]
 # The greenhouse (step 11.1): the day 1 ruin and the house the Larder reward repairs.
 GREENHOUSE = [
     ("building-greenhouse-ruin-spring", "objects/greenhouse-ruin.png", (48, 75)),

@@ -1,5 +1,5 @@
 {
-  "cell": [11, 10],
+  "cell": [15, 10],
   "names": [
     "bird-winter-sit",
     "bird-winter-peck",
@@ -17,19 +17,19 @@
     "cottage-lit-winter"
   ],
   "anchors": {
-    "bird-winter-sit": [5, 9],
-    "bird-winter-peck": [5, 9],
-    "bird-winter-up": [5, 9],
-    "bird-winter-down": [5, 9],
-    "butterfly-winter-blue-open": [5, 9],
-    "butterfly-winter-blue-closed": [5, 9],
-    "butterfly-winter-red-open": [5, 9],
-    "butterfly-winter-red-closed": [5, 9],
-    "butterfly-winter-cream-open": [5, 9],
-    "butterfly-winter-cream-closed": [5, 9],
-    "smoke-winter-a": [5, 9],
-    "smoke-winter-b": [5, 9],
-    "smoke-winter-c": [5, 9],
-    "cottage-lit-winter": [1, 6]
+    "bird-winter-sit": [7, 9],
+    "bird-winter-peck": [7, 9],
+    "bird-winter-up": [7, 9],
+    "bird-winter-down": [7, 9],
+    "butterfly-winter-blue-open": [7, 9],
+    "butterfly-winter-blue-closed": [7, 9],
+    "butterfly-winter-red-open": [7, 9],
+    "butterfly-winter-red-closed": [7, 9],
+    "butterfly-winter-cream-open": [7, 9],
+    "butterfly-winter-cream-closed": [7, 9],
+    "smoke-winter-a": [7, 9],
+    "smoke-winter-b": [7, 9],
+    "smoke-winter-c": [7, 9],
+    "cottage-lit-winter": [0, 3]
   }
 }

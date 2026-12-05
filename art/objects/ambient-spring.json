@@ -1,5 +1,5 @@
 {
-  "cell": [11, 10],
+  "cell": [15, 10],
   "names": [
     "bird-spring-sit",
     "bird-spring-peck",
@@ -17,19 +17,19 @@
     "cottage-lit-spring"
   ],
   "anchors": {
-    "bird-spring-sit": [5, 9],
-    "bird-spring-peck": [5, 9],
-    "bird-spring-up": [5, 9],
-    "bird-spring-down": [5, 9],
-    "butterfly-spring-blue-open": [5, 9],
-    "butterfly-spring-blue-closed": [5, 9],
-    "butterfly-spring-red-open": [5, 9],
-    "butterfly-spring-red-closed": [5, 9],
-    "butterfly-spring-cream-open": [5, 9],
-    "butterfly-spring-cream-closed": [5, 9],
-    "smoke-spring-a": [5, 9],
-    "smoke-spring-b": [5, 9],
-    "smoke-spring-c": [5, 9],
-    "cottage-lit-spring": [1, 6]
+    "bird-spring-sit": [7, 9],
+    "bird-spring-peck": [7, 9],
+    "bird-spring-up": [7, 9],
+    "bird-spring-down": [7, 9],
+    "butterfly-spring-blue-open": [7, 9],
+    "butterfly-spring-blue-closed": [7, 9],
+    "butterfly-spring-red-open": [7, 9],
+    "butterfly-spring-red-closed": [7, 9],
+    "butterfly-spring-cream-open": [7, 9],
+    "butterfly-spring-cream-closed": [7, 9],
+    "smoke-spring-a": [7, 9],
+    "smoke-spring-b": [7, 9],
+    "smoke-spring-c": [7, 9],
+    "cottage-lit-spring": [0, 3]
   }
 }
