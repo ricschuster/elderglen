@@ -613,6 +613,9 @@ export class FarmScene extends Phaser.Scene {
 
   init(data: Partial<SceneData>): void {
     this.state = this.registry.get(STATE_KEY) as GameState;
+    // The code painters first: they paint the default player, so the look must come after
+    // (painted in create, they overwrote the chosen look on the first map until a restart).
+    makePlaceholderTextures(this);
     // The saved look (cached: a repaint only when the look differs from the last paint).
     paintLook(this, PLAYER_KEY, this.state.look);
     paintPet(this, this.state.look.pet);
@@ -676,8 +679,6 @@ export class FarmScene extends Phaser.Scene {
   }
 
   create(): void {
-    makePlaceholderTextures(this);
-
     const problems = maps.problems();
     if (problems.length > 0) console.warn("Map problems:", problems.join("; "));
     const id = this.mapId;
