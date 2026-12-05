@@ -475,6 +475,38 @@ courses still read as stripes, the wall mottle dithers); then `COTTAGE_ART` and
 edge needs the picture placed half a tile off, or the map's door spans two tiles);
 `cottage-lit.png` placed on the new panes.
 
+### Step 6 C2 built (cottage shape pass)
+
+The shape pass on `art-source/objects/cottage.png` and `cottage-winter.png` (px, shape level
+only, judged at 8x; two look-and-fix rounds). `objects/legacy/cottage2-seed.py` is now
+frozen: the PNGs are the source. Size, outline, anchor, solid rect, smoke and the other tier
+spots are unchanged.
+
+- **Thatch:** recoloured on the same `thatch` ramp with a lit upper face, a lighter left and
+  darker right, hips and lower roof falling away to the dark steps, soft lumps, irregular
+  broken courses (varying spacing, wavy, in runs, not full width stripes) and a short
+  vertical straw tone. The ridge cap keeps its scallops and only darkens at its flanks. A
+  deep shadow line sits under the eave lip and the eyebrows (outline, two dark rows, then
+  the lip's lit edge), and the wall shadow under it is a row or two deeper.
+- **Windows:** 19 wide, 12 tall with a sill (about 15 with it), ground floor and dormers, a
+  frame ring, a cross, 15 by 7 of glass. Left windows at x 31, right at x 111; ground floor
+  top row 111 (level with the door lintel), dormers top row 80.
+- **Wall foot:** the orange stripe is a broken mud splash band on the `dirt` ramp, uneven
+  top edge (chunky 5 px steps plus a wander), limewash worn through in patches, and a few
+  spatter pixels above it.
+- **Door:** unchanged (opening 114 to 140 with the lintel is already 30 tall).
+- **Winter:** the same changes carried over; snow pixels untouched, the thatch under it
+  shifted by the same steps.
+
+Spec changes (`cottage2-spec.json`): windows (lit panes 8 by 4) to (36, 115) and (116, 115);
+dormer panes to (36, 84) and (116, 84); `windowBox` y 124 to 126 (the sill now ends at row
+125; x 111, w 19 now matches the window exactly). The cellar hatch and plinth spots hold.
+
+Follow-ups: the thatch courses are subtle at 3x (a stronger rhythm is a leaf-level pass);
+the plinth overlay (tier 3) sits on the new band at rows 134 to 140; the wiring still waits
+(`COTTAGE_ART`, `COTTAGE_DETAILS`, export, footprint, `cottage-lit.png` on the new panes).
+Review: `art-source/build/review/cottage2-shape.png` (C1, C2, winter at 2x).
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
