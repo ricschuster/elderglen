@@ -17,7 +17,7 @@ import {
 import { nextBackpack, upgradeBackpack } from "../core/upgrades";
 import { frame, Menu, TOUCH_ROW_H, type Row } from "./panel";
 import { STATE_KEY } from "./state";
-import { TEXT } from "./ui-kit";
+import { TEXT, INK } from "./ui-kit";
 
 /**
  * The shop screen, drawn over the farm. Buy seeds on the left, sell what the
@@ -88,10 +88,10 @@ export class ShopScene extends Phaser.Scene {
     this.money = money;
     this.message = message;
     this.add.text(
-      24,
-      500,
+      48,
+      482,
       "Arrows: move   Enter: buy 1 / sell 1   Space: buy 5 / sell all   Esc: close",
-      { ...TEXT.body, color: "#ffffffaa" },
+      { ...TEXT.body, color: INK.inkSoft },
     );
     this.buyMenu = new Menu(this, {
       x: 24,
@@ -100,7 +100,7 @@ export class ShopScene extends Phaser.Scene {
       title: "Buy",
       buttonsOnly: true,
       rowH: TOUCH_ROW_H,
-      visible: 7,
+      visible: 6,
     });
     this.sellMenu = new Menu(this, {
       x: 490,
@@ -109,7 +109,7 @@ export class ShopScene extends Phaser.Scene {
       title: "Sell",
       buttonsOnly: true,
       rowH: TOUCH_ROW_H,
-      visible: 7,
+      visible: 6,
     });
     const kb = this.input.keyboard;
     kb?.on("keydown-UP", () => this.active.move(-1));

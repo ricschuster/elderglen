@@ -10,8 +10,8 @@ import {
 import type { GameState } from "../core/save";
 import { resumeSave } from "./storage";
 import { STATE_KEY } from "./state";
-import { WINDOW_FILL } from "./panel";
-import { TEXT } from "./ui-kit";
+import { fullPanel } from "./panel";
+import { button, COLOR, TEXT, INK } from "./ui-kit";
 
 /**
  * The summit scene (note 39, build step 4): the Long Table, everyone in their
@@ -29,7 +29,7 @@ export class SummitScene extends Phaser.Scene {
   private speakerText!: Phaser.GameObjects.Text;
   private lineText!: Phaser.GameObjects.Text;
   private hint!: Phaser.GameObjects.Text;
-  private choiceObjs: Phaser.GameObjects.GameObject[] = [];
+  private choiceObjs: { destroy(): void }[] = [];
   private figures: Phaser.GameObjects.Rectangle[] = [];
   private castNames: string[] = [];
 
@@ -47,31 +47,29 @@ export class SummitScene extends Phaser.Scene {
   }
 
   create(): void {
+    fullPanel(this);
     this.add
-      .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, 0x10201a, 0.96)
-      .setInteractive();
-    this.add
-      .text(480, 50, SUMMIT_SCENE.sceneTitle, {
+      .text(480, 68, SUMMIT_SCENE.sceneTitle, {
         ...TEXT.title,
-        color: "#ffe9a0",
+        color: INK.gold,
       })
       .setOrigin(0.5);
     this.drawTable();
     this.speakerText = this.add
-      .text(480, 290, "", { ...TEXT.body, color: "#ffe9a0" })
+      .text(480, 290, "", { ...TEXT.body, color: INK.gold })
       .setOrigin(0.5);
     this.lineText = this.add
       .text(480, 350, "", {
         ...TEXT.body,
-        color: "#ffffff",
+        color: INK.ink,
         align: "center",
         wordWrap: { width: 720 },
       })
       .setOrigin(0.5);
     this.hint = this.add
-      .text(480, 500, "Enter or tap: go on", {
+      .text(480, 484, "Enter or tap: go on", {
         ...TEXT.body,
-        color: "#ffffffaa",
+        color: INK.inkSoft,
       })
       .setOrigin(0.5);
     this.input.keyboard?.on("keydown-ENTER", () => this.advance());
@@ -102,7 +100,7 @@ export class SummitScene extends Phaser.Scene {
 
   private highlight(speaker: string | undefined): void {
     this.figures.forEach((f, i) =>
-      f.setStrokeStyle(2, 0xffffff, this.castNames[i] === speaker ? 1 : 0),
+      f.setStrokeStyle(2, COLOR.gold, this.castNames[i] === speaker ? 1 : 0),
     );
   }
 
@@ -124,29 +122,11 @@ export class SummitScene extends Phaser.Scene {
     this.hint.setVisible(false);
     beat.options.forEach((opt, i) => {
       const y = 360 + i * 56;
-      const box = this.add
-        .rectangle(480, y, 560, 44, 0x3f7d3a, 1)
-        .setStrokeStyle(2, 0xffffff, 0.8)
-        .setInteractive({ useHandCursor: true })
-        .on(
-          "pointerdown",
-          (
-            _p: unknown,
-            _x: unknown,
-            _y: unknown,
-            e: Phaser.Types.Input.EventData,
-          ) => {
-            e.stopPropagation();
-            this.choose(opt.id);
-          },
-        );
-      const label = this.add
-        .text(480, y, `${i + 1}. ${opt.label}`, {
-          ...TEXT.body,
-          color: "#ffffff",
-        })
-        .setOrigin(0.5);
-      this.choiceObjs.push(box, label);
+      this.choiceObjs.push(
+        button(this, 200, y - 22, 560, 44, `${i + 1}. ${opt.label}`, () =>
+          this.choose(opt.id),
+        ),
+      );
     });
     this.input.keyboard?.once("keydown-ONE", () => this.pick(0));
     this.input.keyboard?.once("keydown-TWO", () => this.pick(1));

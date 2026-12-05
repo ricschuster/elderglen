@@ -13,7 +13,7 @@ import { endDue } from "../core/sleep";
 import { resumeSave } from "./storage";
 import { frame, Menu, TOUCH_ROW_H, type Row } from "./panel";
 import { STATE_KEY } from "./state";
-import { TEXT } from "./ui-kit";
+import { TEXT, INK } from "./ui-kit";
 
 const name = (id: string) =>
   itemById(id)?.name ?? CATEGORY_NAMES[id as ArtisanCategory] ?? id;
@@ -55,10 +55,10 @@ export class HallScene extends Phaser.Scene {
     this.money = money;
     this.message = message;
     this.add.text(
-      24,
-      500,
+      48,
+      482,
       "Arrows: move   Enter: hand in   Left/Right: switch list   Esc: close",
-      { ...TEXT.body, color: "#ffffffaa" },
+      { ...TEXT.body, color: INK.inkSoft },
     );
     this.bundleMenu = new Menu(this, {
       x: 24,
@@ -71,7 +71,7 @@ export class HallScene extends Phaser.Scene {
     });
     this.detail = this.add.text(450, 64, "", {
       ...TEXT.body,
-      color: "#ffffff",
+      color: INK.ink,
       lineSpacing: 4,
       wordWrap: { width: 480 },
     });

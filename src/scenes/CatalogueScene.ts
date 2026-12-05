@@ -3,7 +3,7 @@ import type { GameState } from "../core/save";
 import { catalogueStock, takeCatalogueCopy } from "../core/furniture";
 import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
-import { TEXT } from "./ui-kit";
+import { TEXT, INK } from "./ui-kit";
 
 /**
  * The placed Furniture Catalogue (note 10): every piece, free, as many copies
@@ -27,7 +27,7 @@ export class CatalogueScene extends Phaser.Scene {
     this.message = message;
     this.add.text(24, 500, "Arrows: move   Enter: take a copy   Esc: close", {
       ...TEXT.body,
-      color: "#ffffffaa",
+      color: INK.inkSoft,
     });
     this.menu = new Menu(this, {
       x: 24,

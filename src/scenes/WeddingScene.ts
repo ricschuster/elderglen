@@ -12,9 +12,9 @@ import { PLAYER_ORIGIN_Y } from "./art-body";
 import { PLAYER_KEY } from "./placeholder-textures";
 import type { GameState } from "../core/save";
 import { currentSession, playerNameOf, sendWorldIntent } from "../net/session";
-import { WINDOW_FILL } from "./panel";
+import { fullPanel } from "./panel";
 import { STATE_KEY } from "./state";
-import { TEXT } from "./ui-kit";
+import { TEXT, INK } from "./ui-kit";
 
 /**
  * The wedding of two players as a driven cutscene: a few placeholder lines, one per press, over
@@ -42,23 +42,20 @@ export class WeddingScene extends Phaser.Scene {
     );
     this.at = 0;
     audio.sfx("wedding.bells");
-    this.add
-      .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, 0x10201a, 0.96)
-      .setInteractive()
-      .on("pointerdown", () => this.next());
+    fullPanel(this).on("pointerdown", () => this.next());
     this.stage();
     this.text = this.add
       .text(480, 120, "", {
         ...TEXT.title,
-        color: "#ffe9a0",
+        color: INK.gold,
         align: "center",
         wordWrap: { width: 760 },
       })
       .setOrigin(0.5);
     this.add
-      .text(480, 500, "Enter: go on   Esc: skip", {
+      .text(480, 484, "Enter: go on   Esc: skip", {
         ...TEXT.body,
-        color: "#ffffffaa",
+        color: INK.inkSoft,
       })
       .setOrigin(0.5);
     const kb = this.input.keyboard;

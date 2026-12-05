@@ -3,7 +3,7 @@ import type { GameState } from "../core/save";
 import { BUILT_FLOORS, mineMapId } from "../core/mines";
 import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
-import { TEXT } from "./ui-kit";
+import { TEXT, INK } from "./ui-kit";
 
 /**
  * The mine lift, drawn over the paused mine hall. It stops at every floor the
@@ -25,7 +25,7 @@ export class LiftScene extends Phaser.Scene {
     frame(this, "Lift", () => this.close());
     this.add.text(24, 500, "Arrows: move   Enter: go   Esc: close", {
       ...TEXT.body,
-      color: "#ffffffaa",
+      color: INK.inkSoft,
     });
     this.menu = new Menu(this, { x: 24, y: 64, w: 450, title: "Floor" });
     const kb = this.input.keyboard;

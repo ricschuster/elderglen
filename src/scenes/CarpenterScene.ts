@@ -49,7 +49,7 @@ import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import { currentSession, playerNameOf } from "../net/session";
 import { demolishLine } from "../core/cabinmove";
 import { LOCAL_PLAYER } from "../core/players";
-import { TEXT } from "./ui-kit";
+import { TEXT, INK } from "./ui-kit";
 
 /**
  * The carpenter's counter, drawn over the sawmill. Orders the next house
@@ -82,7 +82,7 @@ export class CarpenterScene extends Phaser.Scene {
     this.message = message;
     this.add.text(24, 500, "Arrows: move   Enter: order or buy   Esc: close", {
       ...TEXT.body,
-      color: "#ffffffaa",
+      color: INK.inkSoft,
     });
     this.menu = new Menu(this, {
       x: 24,

@@ -28,20 +28,22 @@ import { STATE_KEY } from "./state";
 import type { Intent } from "../core/protocol";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import { Tooltip } from "./tooltip";
-import { TEXT } from "./ui-kit";
+import { button, slot, TEXT, INK, type UiSlot } from "./ui-kit";
 
-const CELL = TOUCH_CELL;
-const PITCH = CELL + 4;
+/** A slot at 3 units per art pixel is 48 units, touch sized; the slots touch, their frames make the gaps. */
+const SLOT_UNIT = 3;
+const CELL = Math.max(TOUCH_CELL, 16 * SLOT_UNIT);
+const PITCH = CELL;
 const SHELF_COLS = 12;
-const SHELF_X = 24;
+const SHELF_X = 48;
 const SHELF_TOP = 84;
 const PACK_COLS = 6;
 /** The shelf's lowest pixel row, above the message line. */
 const SHELF_BOTTOM = 464;
-const PACK_X = SHELF_X + SHELF_COLS * PITCH + 20;
+const PACK_X = SHELF_X + SHELF_COLS * PITCH + 8;
 
 interface Cell {
-  box: Phaser.GameObjects.Rectangle;
+  box: UiSlot;
   icon: Phaser.GameObjects.Image;
 }
 
@@ -86,11 +88,11 @@ export class GalleryScene extends Phaser.Scene {
 
   create(): void {
     const { message } = frame(this, "Gallery", () => this.close());
-    this.note = message;
+    this.note = message.setPosition(PACK_X, 428).setWordWrapWidth(288);
     this.tooltip = new Tooltip(this);
-    this.head = this.add.text(SHELF_X, 52, "", {
+    this.head = this.add.text(SHELF_X + 160, 52, "", {
       ...TEXT.body,
-      color: "#ffe9a0",
+      color: INK.gold,
     });
     this.shown = visibleRows(
       this.shelfRows(),
@@ -103,18 +105,18 @@ export class GalleryScene extends Phaser.Scene {
     if (!this.readOnly) {
       this.add.text(PACK_X, 52, "Backpack", {
         ...TEXT.body,
-        color: "#ffffffcc",
+        color: INK.inkSoft,
       });
       for (let i = 0; i < this.state.inventory.size; i++) this.packCell(i);
-      this.button(PACK_X, 400, "Collect rewards", () => this.collect());
+      this.button(PACK_X, 376, "Collect rewards", () => this.collect());
     }
     this.add.text(
-      24,
-      506,
+      48,
+      478,
       this.readOnly
         ? "Hover a piece to read it.   Wheel or swipe: scroll.   Esc: close"
         : "Tap a pack item to donate one.   Tap a shelf piece, then a slot, to move it.   Esc: close",
-      { ...TEXT.body, color: "#ffffffaa" },
+      { ...TEXT.body, color: INK.inkSoft },
     );
     this.input.on("pointerup", () => this.up());
     this.input.on("pointerupoutside", () => this.up());
@@ -145,13 +147,9 @@ export class GalleryScene extends Phaser.Scene {
     tip: () => ItemTip | undefined,
     press: () => void,
   ): Cell {
-    const box = this.add
-      .rectangle(x, y, CELL, CELL, 0x000000, 0.5)
-      .setOrigin(0)
-      .setStrokeStyle(2, 0xffffff, 0.3)
-      .setInteractive({ useHandCursor: true });
-    box.on("pointerdown", press);
-    this.tooltip.attach(box, tip, () => ({ w: 960, h: 540 }));
+    const box = slot(this, x, y, "empty", SLOT_UNIT);
+    box.hit.on("pointerdown", press);
+    this.tooltip.attach(box.hit, tip, () => ({ w: 960, h: 540 }));
     const icon = this.add
       .image(x + CELL / 2, y + CELL / 2, "__DEFAULT")
       .setDisplaySize(CELL - 8, CELL - 8)
@@ -246,15 +244,7 @@ export class GalleryScene extends Phaser.Scene {
   }
 
   private button(x: number, y: number, label: string, run: () => void): void {
-    this.add
-      .rectangle(x, y, 160, 44, 0xa0482e, 1)
-      .setOrigin(0)
-      .setStrokeStyle(2, 0xffffff, 0.8)
-      .setInteractive({ useHandCursor: true })
-      .on("pointerdown", run);
-    this.add
-      .text(x + 80, y + 22, label, { ...TEXT.body, color: "#ffffff" })
-      .setOrigin(0.5);
+    button(this, x, y, 160, 44, label, run);
   }
 
   private shelfTip(i: number): ItemTip | undefined {
@@ -328,7 +318,8 @@ export class GalleryScene extends Phaser.Scene {
       const on = inWindow(i, SHELF_COLS, this.offset, this.shown);
       const x = SHELF_X + (i % SHELF_COLS) * PITCH;
       const y = SHELF_TOP + (Math.floor(i / SHELF_COLS) - this.offset) * PITCH;
-      c.box.setPosition(x, y).setVisible(on);
+      c.box.move(x, y, SLOT_UNIT);
+      c.box.setVisible(on);
       c.icon.setPosition(x + CELL / 2, y + CELL / 2);
       c.icon.setVisible(key !== undefined && on);
       if (key) {
@@ -338,7 +329,7 @@ export class GalleryScene extends Phaser.Scene {
         c.icon.setAlpha(s.id ? 1 : 0.7);
       }
       const picked = this.picked === i;
-      c.box.setFillStyle(picked ? 0xf2d16b : 0x000000, picked ? 0.45 : 0.5);
+      c.box.set(picked ? "selected" : "empty");
     });
     this.packCells.forEach((c, i) => {
       const stack = this.state.inventory.slot(i);

@@ -17,7 +17,7 @@ import {
 import { closeWhenDone, followGuest } from "./guestlive";
 import { STATE_KEY } from "./state";
 import { WINDOW_FILL } from "./panel";
-import { TEXT } from "./ui-kit";
+import { button, COLOR, TEXT, INK, panel } from "./ui-kit";
 
 /** The quantity prompt: which item, how many, and the most the backpack holds. */
 interface Prompt {
@@ -43,7 +43,7 @@ export class BinScene extends Phaser.Scene {
   private oreOnly = false;
   private column: 0 | 1 = 0;
   private prompt: Prompt | undefined;
-  private promptObjects: Phaser.GameObjects.GameObject[] = [];
+  private promptObjects: { destroy(): void }[] = [];
 
   constructor() {
     super("bin");
@@ -70,31 +70,31 @@ export class BinScene extends Phaser.Scene {
       () => this.back(),
     );
     this.money = money;
-    this.message = message;
-    this.pays = this.add.text(24, 440, "", {
+    this.message = message.setPosition(48, 460);
+    this.pays = this.add.text(48, 436, "", {
       ...TEXT.body,
-      color: "#d8e8c8",
+      color: INK.ink,
     });
     this.add.text(
-      24,
-      516,
+      48,
+      480,
       "Arrows: move   Enter: ship all / take all   Space: ship some / take 1   Esc: close",
-      { ...TEXT.body, color: "#ffffffaa" },
+      { ...TEXT.body, color: INK.inkSoft },
     );
     this.packMenu = new Menu(this, {
-      x: 24,
+      x: 44,
       y: 64,
-      w: 450,
+      w: 430,
       title: "Backpack",
-      visible: 7,
+      visible: 6,
       rowH: TOUCH_ROW_H,
     });
     this.binMenu = new Menu(this, {
-      x: 490,
+      x: 486,
       y: 64,
-      w: 446,
+      w: 430,
       title: "Shipped today",
-      visible: 7,
+      visible: 6,
       rowH: TOUCH_ROW_H,
     });
     const kb = this.input.keyboard;
@@ -308,26 +308,22 @@ export class BinScene extends Phaser.Scene {
     for (const o of this.promptObjects) o.destroy();
     this.promptObjects = [];
     if (!p) return;
-    const add = <T extends Phaser.GameObjects.GameObject>(o: T): T => {
+    const add = <T extends { destroy(): void }>(o: T): T => {
       this.promptObjects.push(o);
       return o;
     };
     // The backdrop blocks taps on the menus behind the prompt.
     add(
       this.add
-        .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, 0x000000, 0.6)
+        .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, COLOR.outline, 0.6)
         .setInteractive(),
     );
-    add(
-      this.add
-        .rectangle(480, 270, 460, 250, 0x1c3a2a, 1)
-        .setStrokeStyle(2, 0xffffff, 0.8),
-    );
+    add(panel(this, 250, 144, 460, 252));
     add(
       this.add
         .text(480, 200, `Ship ${this.name(p.id)}`, {
           ...TEXT.title,
-          color: "#ffe9a0",
+          color: INK.gold,
         })
         .setOrigin(0.5),
     );
@@ -335,43 +331,32 @@ export class BinScene extends Phaser.Scene {
       this.add
         .text(480, 262, `${p.n} of ${p.have}`, {
           ...TEXT.title,
-          color: "#ffffff",
+          color: INK.ink,
         })
         .setOrigin(0.5),
     );
-    const button = (
+    const key = (
       x: number,
       y: number,
       w: number,
       text: string,
       run: () => void,
     ) => {
-      add(
-        this.add
-          .rectangle(x, y, w, 44, 0x3f7d3a, 1)
-          .setStrokeStyle(1, 0xffffff, 0.8)
-          .setInteractive({ useHandCursor: true })
-          .on("pointerdown", run),
-      );
-      add(
-        this.add
-          .text(x, y, text, { ...TEXT.body, color: "#ffffff" })
-          .setOrigin(0.5),
-      );
+      add(button(this, x - w / 2, y - 22, w, 44, text, run));
     };
-    button(370, 262, 52, "-", () => this.adjust(-1));
-    button(590, 262, 52, "+", () => this.adjust(1));
-    button(400, 330, 80, "All", () => {
+    key(370, 262, 52, "-", () => this.adjust(-1));
+    key(590, 262, 52, "+", () => this.adjust(1));
+    key(400, 330, 80, "All", () => {
       p.n = p.have;
       this.drawPrompt();
     });
-    button(490, 330, 90, "Ship", () => this.confirm());
-    button(590, 330, 90, "Cancel", () => this.closePrompt());
+    key(496, 330, 92, "Ship", () => this.confirm());
+    key(592, 330, 92, "Cancel", () => this.closePrompt());
     add(
       this.add
         .text(480, 380, "Up and down: change   Enter: ship   Esc: cancel", {
           ...TEXT.body,
-          color: "#ffffffaa",
+          color: INK.inkSoft,
         })
         .setOrigin(0.5),
     );

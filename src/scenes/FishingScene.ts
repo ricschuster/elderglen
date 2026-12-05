@@ -57,7 +57,7 @@ import { frame } from "./panel";
 import type { WaterKind } from "../core/map";
 import { STATE_KEY } from "./state";
 import { loadDeviceSettings } from "./storage";
-import { TEXT, fontPx } from "./ui-kit";
+import { button, COLOR, INK, TEXT, fontPx, type UiButton } from "./ui-kit";
 
 /** What the farm hands over when a rod is used facing water. */
 export interface FishingData {
@@ -134,7 +134,7 @@ export class FishingScene extends Phaser.Scene {
   /** What the rig did to the cast in flight. */
   private effects!: Effects;
   private rigText!: Phaser.GameObjects.Text;
-  private buttons: Phaser.GameObjects.Text[] = [];
+  private buttons: UiButton[] = [];
   private text!: Phaser.GameObjects.Text;
   private info!: Phaser.GameObjects.Text;
   private meter!: Phaser.GameObjects.Graphics;
@@ -158,34 +158,34 @@ export class FishingScene extends Phaser.Scene {
     this.fight = undefined;
     frame(this, "Fishing", () => this.close());
     this.meter = this.add.graphics();
-    this.text = this.add.text(24, 70, "", {
+    this.text = this.add.text(48, 70, "", {
       ...TEXT.body,
-      color: "#ffffff",
+      color: INK.ink,
       wordWrap: { width: 480 },
     });
-    this.info = this.add.text(24, 400, "", {
+    this.info = this.add.text(48, 400, "", {
       ...TEXT.body,
-      color: "#ffffffcc",
+      color: INK.inkSoft,
       wordWrap: { width: 500 },
     });
-    this.rigText = this.add.text(24, 250, "", {
+    this.rigText = this.add.text(48, 250, "", {
       ...TEXT.body,
-      color: "#cfe8ff",
+      color: INK.ink,
       wordWrap: { width: 500 },
     });
     this.buttons = [];
-    this.tackleButton(24, "Bait (B)", () => this.cycleBait());
-    this.tackleButton(150, "Add lure (L)", () => this.addLure());
-    this.tackleButton(300, "Drop lure (X)", () => this.dropLure());
+    this.tackleButton(48, "Bait (B)", () => this.cycleBait());
+    this.tackleButton(208, "Add lure (L)", () => this.addLure());
+    this.tackleButton(368, "Drop lure (X)", () => this.dropLure());
     this.bang = this.add
-      .text(480, 250, "!", { ...fontPx(10), color: "#ffe9a0" })
+      .text(480, 250, "!", { ...fontPx(10), color: INK.gold })
       .setOrigin(0.5)
       .setVisible(false);
     this.add.text(
-      24,
-      510,
+      48,
+      480,
       "Space or press and hold: charge and lift   B, L, X: bait and lures   Esc: stop fishing",
-      { ...TEXT.body, color: "#ffffffaa" },
+      { ...TEXT.body, color: INK.inkSoft },
     );
     // A tap anywhere is the one input, held or released.
     this.input.on(
@@ -279,16 +279,7 @@ export class FishingScene extends Phaser.Scene {
   }
 
   private tackleButton(x: number, label: string, run: () => void): void {
-    const b = this.add
-      .text(x, 455, label, {
-        ...TEXT.body,
-        color: "#ffffff",
-        backgroundColor: "#2f5f8a",
-        padding: { x: 8, y: 4 },
-      })
-      .setInteractive({ useHandCursor: true });
-    b.on("pointerdown", run);
-    this.buttons.push(b);
+    this.buttons.push(button(this, x, 432, 150, 40, label, run));
   }
 
   /** Bait and lures change between casts only. */
@@ -676,8 +667,8 @@ export class FishingScene extends Phaser.Scene {
     const m = this.meter;
     m.clear();
     if (this.phase === "aim" && this.assist === 0) {
-      m.fillStyle(0x000000, 0.5).fillRect(24, 360, 300, 18);
-      m.fillStyle(0xffe9a0, 1).fillRect(24, 360, 300 * this.charge, 18);
+      m.fillStyle(COLOR.ink, 0.35).fillRect(48, 360, 300, 18);
+      m.fillStyle(COLOR.gold, 1).fillRect(48, 360, 300 * this.charge, 18);
     }
     const f = this.fight;
     if (this.phase !== "fight" || !f) return;
@@ -717,8 +708,8 @@ export class FishingScene extends Phaser.Scene {
       m.fillTriangle(cx + 3, fy - 13, cx + 9, fy - 20, cx + 9, fy - 10);
       m.fillRect(cx - 9, fy - 12, 18, 4);
     }
-    m.fillStyle(0x000000, 0.5).fillRect(x + w + 16, y, 14, h);
-    m.fillStyle(0xffe9a0, 1).fillRect(
+    m.fillStyle(COLOR.ink, 0.35).fillRect(x + w + 16, y, 14, h);
+    m.fillStyle(COLOR.gold, 1).fillRect(
       x + w + 16,
       y + h * (1 - f.progress),
       14,

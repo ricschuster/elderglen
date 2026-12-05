@@ -28,7 +28,7 @@ import { keeperAdvice } from "../core/forestfolk";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
-import { TEXT } from "./ui-kit";
+import { TEXT, INK } from "./ui-kit";
 
 /**
  * The animal keeper's counter in the Forest farmstead (note 72, note 23): young
@@ -56,7 +56,7 @@ export class KeeperScene extends Phaser.Scene {
     this.message.setText(keeperAdvice(this.state.day.clock.day));
     this.add.text(24, 500, "Arrows: move   Enter: buy   Esc: close", {
       ...TEXT.body,
-      color: "#ffffffaa",
+      color: INK.inkSoft,
     });
     this.menu = new Menu(this, {
       x: 24,

@@ -19,6 +19,15 @@ import {
  */
 export const WINDOW_FILL = 20000;
 
+/**
+ * A whole-window panel for a small screen that has no frame (shipping, report, the bed and the
+ * like). It blocks taps behind it, like the panel `frame()` draws. Content stays inside the
+ * 40 unit border.
+ */
+export function fullPanel(scene: Phaser.Scene): Phaser.GameObjects.Image {
+  return panel(scene, 0, 0, 960, 540).setInteractive();
+}
+
 /** Registry key for the UI size percent (live copy of the setting). */
 export const UI_SIZE_KEY = "uiSize";
 /** Registry key for the world zoom percent (live copy of the setting). */
@@ -119,10 +128,16 @@ export class Menu {
   /** A touch tap waits for the finger to lift, so a drag can scroll instead. */
   private armed: (() => void) | undefined;
 
+  private readonly opts: MenuOptions;
+
   constructor(
     private readonly scene: Phaser.Scene,
-    private readonly opts: MenuOptions,
+    given: MenuOptions,
   ) {
+    // Lists stand inside the panel's 40 unit border (note 124 U4b): shift in from the edge, then narrow to fit.
+    const x = Math.max(given.x, 44);
+    this.opts = { ...given, x, w: Math.min(given.w - (x - given.x), 916 - x) };
+    const opts = this.opts;
     this.rowH = opts.rowH ?? 44;
     this.visible = opts.visible ?? 7;
     this.title = scene.add.text(opts.x, opts.y, opts.title, {
@@ -397,7 +412,7 @@ export function frame(
   const money = scene.add
     .text(720, hosted ? 54 : 48, "", TEXT.body)
     .setOrigin(0, 0);
-  const message = scene.add.text(48, 466, "", TEXT.body);
+  const message = scene.add.text(48, 460, "", TEXT.body);
   if (hosted) return { money, message };
   button(scene, 808, 448, 96, 44, "Close", onClose);
   scene.input.keyboard?.on("keydown-ESC", onClose);

@@ -172,12 +172,13 @@ function nine(
   y: number,
   w: number,
   h: number,
+  unit: number = UNIT,
 ): Phaser.GameObjects.NineSlice {
   const [l, r, t, b] = sliceOf(key);
   return scene.add
-    .nineslice(x, y, key, undefined, w / UNIT, h / UNIT, l, r, t, b)
+    .nineslice(x, y, key, undefined, w / unit, h / unit, l, r, t, b)
     .setOrigin(0)
-    .setScale(UNIT);
+    .setScale(unit);
 }
 
 /** The oak and vellum panel (or the gilded dialogue box), its edges tiled whole. */
@@ -203,6 +204,21 @@ export function inset(
   h: number,
 ): Phaser.GameObjects.NineSlice {
   return nine(scene, "ui-inset", x, y, w, h);
+}
+
+/**
+ * The portrait well (a square nine slice, 4 art pixel border) at `unit` units per art pixel,
+ * and the inner square's side so a caller can fit a picture in it.
+ */
+export function portraitWell(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  size: number,
+  unit: number = UNIT,
+): { well: Phaser.GameObjects.NineSlice; inner: number } {
+  const well = nine(scene, "ui-portrait-well", x, y, size, size, unit);
+  return { well, inner: size - 2 * sliceOf("ui-portrait-well")[0] * unit };
 }
 
 export type SlotState = "empty" | "selected" | "hover";
@@ -272,6 +288,8 @@ export interface UiButton {
   label: Phaser.GameObjects.Text;
   setLabel(text: string): void;
   setDisabled(disabled: boolean): void;
+  /** Show or hide the button's pieces together. */
+  setVisible(on: boolean): void;
   /** Remove the button's pieces (for lists that redraw). */
   destroy(): void;
 }
@@ -337,6 +355,11 @@ export function button(
       disabled = d;
       down = false;
       look();
+    },
+    setVisible(on) {
+      face.setVisible(on);
+      text.setVisible(on);
+      area.setVisible(on);
     },
     destroy() {
       face.destroy();

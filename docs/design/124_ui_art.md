@@ -264,3 +264,23 @@ still a dark square with a gold stroke (art, not in this package); the Journal s
 a stroked rectangle, not a drawn piece. Left: the dark portrait box, `frame()` unchanged (title
 44, money 54 hosted, message 466 all clear of the strip and border), Animals and Special were
 only seen empty and by direct launch (their tabs hide until there is content).
+
+U4b built 2026-12-05: the windowed screens on the kit. Chest, Gallery, Mail, Fishing (window and
+HUD parts only), Cave choice, Exit, Festival, Shipping, Report, Profession, Bed, Wedding, Shrine,
+Summit and End no longer draw dark rectangles, hex colours or homemade buttons. Kit: `portraitWell`
+(the `ui-portrait-well` nine slice and the inside square's side), `UiButton.setVisible`; panel.ts:
+`fullPanel(scene)` (a whole-window panel that blocks taps, for the small screens that have no
+`frame()`). Chest and Gallery grids are `slot()` at 3 units (48 square, touching in the Gallery,
+52 pitch in the Chest), the Chest long-press menu is a `tipBox` with kit buttons, the colour
+swatches keep their data colours with a gold ring. `addPortrait` draws the well at 2 units per art
+pixel in small boxes and 4 in big ones, with the sprite crop fitted inside the frame (Social now
+shows it). `Menu` shifts in to x 44 and narrows to stop at 916, so every list screen clears the
+border, and the frame message moved to y 460 with hints at 482. Text on these screens is ink on
+vellum; highlights use `INK.gold`, `INK.danger`, `COLOR.gold`; the one-hit files in the brief
+only had light text colours and were changed to `INK.ink`, `INK.inkSoft` and `INK.gold`.
+Judgement calls: the Bin is two `Menu` lists, not a slot grid, so it came with U4a and only its
+prompt (a `panel` with kit buttons) and positions changed; Shop, Bin and Market show 6 rows so the
+Close button no longer covers the last one; the Shrine and Summit stage shapes (canopy, stone,
+table, hats) and the Fishing track, fish and chest are world art and keep their colours; the
+Shrine's night look is now a vellum page. Left: Wedding, Shrine, Summit, Festival and the Mail
+card were not opened in the browser (only typechecked), Fishing's fight view was not shot.

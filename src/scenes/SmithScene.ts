@@ -19,7 +19,7 @@ import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
 import type { Intent } from "../core/protocol";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
-import { TEXT } from "./ui-kit";
+import { TEXT, INK } from "./ui-kit";
 
 /**
  * The smith dwarf's counter in the forge hut (notes 22 and 74): she sells and
@@ -47,12 +47,12 @@ export class SmithScene extends Phaser.Scene {
     this.money = money;
     this.message = message;
     this.add.text(
-      24,
-      500,
+      48,
+      482,
       "Arrows: move   Enter: buy 1   Space: buy 5   Esc: close",
       {
         ...TEXT.body,
-        color: "#ffffffaa",
+        color: INK.inkSoft,
       },
     );
     this.menu = new Menu(this, {

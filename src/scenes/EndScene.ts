@@ -4,9 +4,9 @@ import { dateOf } from "../core/calendar";
 import { newGame, type GameState } from "../core/save";
 import { nightSave } from "./storage";
 import { STATE_KEY } from "./state";
-import { WINDOW_FILL } from "./panel";
+import { fullPanel } from "./panel";
 import type { FarmScene } from "./FarmScene";
-import { TEXT } from "./ui-kit";
+import { button, TEXT, INK } from "./ui-kit";
 
 /**
  * Shown once, when the last bundle is handed in. Placeholder text: the feast
@@ -26,19 +26,17 @@ export class EndScene extends Phaser.Scene {
 
   create(): void {
     const g = this.state;
+    fullPanel(this);
     this.add
-      .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, 0x10201a, 1)
-      .setInteractive();
-    this.add
-      .text(480, 90, "The valley is restored", {
+      .text(480, 84, "The valley is restored", {
         ...TEXT.title,
-        color: "#ffe9a0",
+        color: INK.gold,
       })
       .setOrigin(0.5);
     this.add
       .text(480, 150, "Every bundle is complete. Thank you for playing.", {
         ...TEXT.body,
-        color: "#ffffff",
+        color: INK.ink,
       })
       .setOrigin(0.5);
     const { year, season, dayOfSeason } = dateOf(g.day.clock.day);
@@ -51,37 +49,22 @@ export class EndScene extends Phaser.Scene {
     this.add
       .text(480, 270, lines.join("\n"), {
         ...TEXT.body,
-        color: "#d8e8c8",
+        color: INK.ink,
         lineSpacing: 8,
         align: "center",
       })
       .setOrigin(0.5);
-    this.button(340, 440, "Keep playing", 0x3f7d3a, () => this.resume());
-    this.button(620, 440, "Start over", 0xa0482e, () => this.startOver());
+    button(this, 230, 414, 220, 52, "Keep playing", () => this.resume());
+    button(this, 510, 414, 220, 52, "Start over", () => this.startOver(), {
+      danger: true,
+    });
     this.add
-      .text(480, 500, "Enter: keep playing", {
+      .text(480, 480, "Enter: keep playing", {
         ...TEXT.body,
-        color: "#ffffffaa",
+        color: INK.inkSoft,
       })
       .setOrigin(0.5);
     this.input.keyboard?.on("keydown-ENTER", () => this.resume());
-  }
-
-  private button(
-    x: number,
-    y: number,
-    text: string,
-    color: number,
-    run: () => void,
-  ): void {
-    this.add
-      .rectangle(x, y, 220, 52, color, 1)
-      .setStrokeStyle(2, 0xffffff, 0.8)
-      .setInteractive({ useHandCursor: true })
-      .on("pointerdown", run);
-    this.add
-      .text(x, y, text, { ...TEXT.body, color: "#ffffff" })
-      .setOrigin(0.5);
   }
 
   /** Play on (note 112 rule 1): the evening closes and the player wakes the next morning, the bridge mended. */
