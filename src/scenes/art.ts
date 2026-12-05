@@ -18,7 +18,8 @@ import { ARTIFACTS } from "../core/artifacts";
 import { categoryOf } from "../core/artisan";
 import { machineById } from "../core/processing";
 import Phaser from "phaser";
-import { paintCanvas } from "./art-sheets";
+import { artSources, paintCanvas } from "./art-sheets";
+import type { GrowthPicture } from "../core/cropstage";
 import { paintAnimals } from "./art-animals";
 import { FISH_IDS, fishKey } from "./art-fish";
 import { GOOD_IDS, goodKey } from "./art-goods";
@@ -362,6 +363,20 @@ export function stageOf(fraction: number, ripe: boolean): number {
   return ripe ? CROP_STAGES - 1 : Math.min(Math.floor(fraction * 3), 2);
 }
 
+/** True once the sheets gave this crop its own pictures (note 123); else the old path draws. */
+export const hasCropArt = (id: string): boolean =>
+  !!artSources.fromSheet(`crop-${id}-ripe`);
+
+/** The sheet key of a growth picture (note 123): sown (wet or dry), a stage, or the ripe plant. */
+export function cropArtKey(
+  id: string,
+  pic: GrowthPicture,
+  wet: boolean,
+): string {
+  if (pic.kind === "sown") return wet ? "crop-sown-wet" : "crop-sown";
+  return pic.kind === "ripe" ? `crop-${id}-ripe` : `crop-${id}-g${pic.k}`;
+}
+
 export const forageKey = (id: string) => `forage-${id}`;
 
 // ---- item and tool icons for the toolbar
@@ -510,7 +525,9 @@ export function iconKey(itemId: string): string | undefined {
     return `icon-${base}`;
   if (base.endsWith("-seed") || base === "pine-cone") return `icon-${base}`;
   if (ALL_CROPS.some((c) => c.id === base))
-    return cropKey(base, CROP_STAGES - 1);
+    return artSources.fromSheet(`icon-${base}`)
+      ? `icon-${base}`
+      : cropKey(base, CROP_STAGES - 1);
   if (FORAGE.some((f) => f.id === base)) return forageKey(base);
   if (FISH_IDS.has(base)) return fishKey(base);
   if (SHELL_IDS.has(base)) return shellKey(base);

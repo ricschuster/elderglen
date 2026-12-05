@@ -32,6 +32,12 @@ first user `objects/villager.png` and `villager-side.png`):
 | `linen` | `n` | 138 to 142 | undyed cloth: apron, collar, eye whites; the white wildflowers |
 | `bloom` | `y` | 182 to 184 | buttercup yellow of the wildflowers (grass round, v10): `y0` the warm shade, `y1` the body, `y2` the lit petal |
 | `wool` | `o` | 206 to 211 | trousers and boots of people (a neutral warm grey the game recolours step for step to a look colour); first user `people/` |
+| `fruit` | `r` | 212 to 216 | crop produce red (note 123): tomato, hot pepper, radish, cranberry, ember berry, poppy; `r0` the outline |
+| `amber` | `a` | 217 to 221 | crop produce orange: pumpkin, sweet potato, zinnia |
+| `gold` | `g` | 222 to 226 | crop produce yellow: corn, sunflower, melon flesh, wheat ears |
+| `cream` | `m` | 227 to 231 | pale roots and tubers (parsnip, potato, garlic, the cauliflower curd) and the bean stake: brown outline, tan, buff, cream, ivory |
+| `sage` | `k` | 232 to 236 | the second crop green, a glaucous blue green (kale, cauliflower, cabbage leaves) |
+| `azure` | `b` | 237 to 241 | blue flowers (the cornflower) |
 
 Upper case letters ran out at `meadow` (`I`). Land ramps appended after it take lower case
 letters too, so a lower case letter alone no longer marks a core ramp: the core ramps are

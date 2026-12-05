@@ -7,6 +7,8 @@ export interface CropDef {
   seasons: Season[];
   /** Watered days from planting to first harvest. */
   growDays: number;
+  /** Growth pictures before the ripe one: 3, 4 or 5 by grow days (note 123 ruling 5). */
+  stages: 3 | 4 | 5;
   /** If set, the crop keeps producing every this many watered days. */
   regrowDays?: number;
   seedPrice: number;

@@ -183,6 +183,27 @@ RAMPS = [
     # CLOTH. Rule 1: the shade leans plum, the light a warm putty. Core, never in a variant.
     # Letter o.
     ("wool", "o", [300, 330, 10, 24, 32, 40], [30, 26, 22, 20, 17, 16], [20, 32, 45, 58, 71, 84]),
+    # The crop produce ramps (note 123 ruling 6, package C1): core ramps, never in a
+    # variant, so a crop keeps its colours in every season and region. Five steps each,
+    # step 0 the outline; rule 1, the shade bends warm or cool and the light pales. Life
+    # saturated (P1) but under the wildflower bloom, so produce reads against CROP's muted
+    # foliage without glowing. Shared by all 27 crops; purple produce (beet, eggplant, red
+    # cabbage) stays on ROOT, the white and pink flowers on LINEN and CLOTH.
+    # FRUIT, letter r: tomato, hot pepper, radish, cranberry, ember berry, the poppy.
+    ("fruit", "r", [348, 354, 2, 8, 18], [78, 80, 76, 66, 46], [30, 48, 66, 82, 95]),
+    # AMBER, letter a: pumpkin, sweet potato, the zinnia, orange peppers.
+    ("amber", "a", [6, 14, 22, 30, 38], [80, 82, 80, 70, 50], [32, 52, 72, 88, 97]),
+    # GOLD, letter g: corn, the sunflower, melon flesh, wheat ears (GRAIN is land and turns
+    # with the season, so the wheat crop does not use it).
+    ("gold", "g", [24, 34, 42, 48, 54], [78, 78, 72, 60, 38], [38, 58, 78, 91, 99]),
+    # CREAM, letter m: pale roots and tubers (parsnip, potato, garlic, the cauliflower curd)
+    # and the green bean's stake: a brown outline, tan, buff, cream, ivory.
+    ("cream", "m", [16, 26, 34, 40, 46], [56, 44, 32, 20, 9], [30, 50, 68, 85, 97]),
+    # SAGE, letter k: the second crop green, a glaucous blue green for kale, cauliflower and
+    # cabbage leaves, apart from CROP (never LEAF, which turns with the season).
+    ("sage", "k", [204, 194, 184, 172, 160], [52, 42, 32, 24, 16], [18, 32, 48, 64, 80]),
+    # AZURE, letter b: the cornflower's blue and other blue flowers.
+    ("azure", "b", [240, 230, 222, 214, 206], [74, 70, 62, 48, 28], [30, 48, 68, 84, 96]),
 ]
 
 # Palette variants (note 117, regional palettes): the same entries at the same indices, with

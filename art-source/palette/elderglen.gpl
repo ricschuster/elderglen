@@ -215,3 +215,33 @@ Columns: 8
 148 130 118	wool 3
 181 167 150	wool 4
 214 203 180	wool 5
+ 76  17  29	fruit 0
+122  24  34	fruit 1
+168  45  40	fruit 2
+209  89  71	fruit 3
+242 164 131	fruit 4
+ 82  23  16	amber 0
+133  49  24	amber 1
+184  91  37	amber 2
+224 146  67	amber 3
+247 202 124	amber 4
+ 97  52  21	gold 0
+148  98  33	gold 1
+199 156  56	gold 2
+232 204  93	gold 3
+252 243 157	gold 4
+ 76  45  34	cream 0
+128  96  71	cream 1
+173 149 118	cream 2
+217 202 173	cream 3
+247 242 225	cream 4
+ 22  36  46	sage 0
+ 47  74  82	sage 1
+ 83 120 122	sage 2
+124 163 158	sage 3
+171 204 193	sage 4
+ 20  20  76	azure 0
+ 37  51 122	azure 1
+ 66  98 173	azure 2
+111 156 214	azure 3
+176 215 245	azure 4

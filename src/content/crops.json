@@ -4,6 +4,7 @@
     "name": "Parsnip",
     "seasons": ["spring"],
     "growDays": 4,
+    "stages": 3,
     "seedPrice": 20,
     "sellPrice": 35,
     "energy": 25
@@ -13,6 +14,7 @@
     "name": "Potato",
     "seasons": ["spring"],
     "growDays": 6,
+    "stages": 4,
     "seedPrice": 50,
     "sellPrice": 80,
     "energy": 25
@@ -22,6 +24,7 @@
     "name": "Cauliflower",
     "seasons": ["spring"],
     "growDays": 12,
+    "stages": 5,
     "seedPrice": 80,
     "sellPrice": 175,
     "energy": 75
@@ -31,6 +34,7 @@
     "name": "Melon",
     "seasons": ["summer"],
     "growDays": 12,
+    "stages": 5,
     "seedPrice": 80,
     "sellPrice": 250,
     "energy": 113,
@@ -41,6 +45,7 @@
     "name": "Tomato",
     "seasons": ["summer"],
     "growDays": 11,
+    "stages": 5,
     "regrowDays": 4,
     "seedPrice": 50,
     "sellPrice": 60,
@@ -52,6 +57,7 @@
     "name": "Radish",
     "seasons": ["summer"],
     "growDays": 6,
+    "stages": 4,
     "seedPrice": 40,
     "sellPrice": 90,
     "energy": 45
@@ -61,6 +67,7 @@
     "name": "Green bean",
     "seasons": ["spring"],
     "growDays": 10,
+    "stages": 5,
     "regrowDays": 3,
     "seedPrice": 60,
     "sellPrice": 40,
@@ -71,6 +78,7 @@
     "name": "Kale",
     "seasons": ["spring"],
     "growDays": 6,
+    "stages": 4,
     "seedPrice": 70,
     "sellPrice": 110,
     "energy": 50
@@ -80,6 +88,7 @@
     "name": "Garlic",
     "seasons": ["spring"],
     "growDays": 4,
+    "stages": 3,
     "seedPrice": 40,
     "sellPrice": 60,
     "energy": 20
@@ -89,6 +98,7 @@
     "name": "Hot pepper",
     "seasons": ["summer"],
     "growDays": 5,
+    "stages": 4,
     "regrowDays": 3,
     "seedPrice": 40,
     "sellPrice": 40,
@@ -100,6 +110,7 @@
     "name": "Corn",
     "seasons": ["summer", "fall"],
     "growDays": 14,
+    "stages": 5,
     "regrowDays": 4,
     "seedPrice": 150,
     "sellPrice": 50,
@@ -110,6 +121,7 @@
     "name": "Red cabbage",
     "seasons": ["summer"],
     "growDays": 9,
+    "stages": 5,
     "seedPrice": 100,
     "sellPrice": 260,
     "energy": 75
@@ -119,6 +131,7 @@
     "name": "Pumpkin",
     "seasons": ["fall"],
     "growDays": 13,
+    "stages": 5,
     "seedPrice": 100,
     "sellPrice": 320
   },
@@ -127,6 +140,7 @@
     "name": "Eggplant",
     "seasons": ["fall"],
     "growDays": 5,
+    "stages": 4,
     "regrowDays": 5,
     "seedPrice": 20,
     "sellPrice": 60,
@@ -137,6 +151,7 @@
     "name": "Sweet potato",
     "seasons": ["fall"],
     "growDays": 10,
+    "stages": 5,
     "seedPrice": 60,
     "sellPrice": 160,
     "energy": 45
@@ -146,6 +161,7 @@
     "name": "Beet",
     "seasons": ["fall"],
     "growDays": 6,
+    "stages": 4,
     "seedPrice": 20,
     "sellPrice": 100,
     "energy": 30
@@ -155,6 +171,7 @@
     "name": "Cranberry",
     "seasons": ["fall"],
     "growDays": 7,
+    "stages": 4,
     "regrowDays": 5,
     "seedPrice": 240,
     "sellPrice": 75,
@@ -167,6 +184,7 @@
     "name": "Artichoke",
     "seasons": ["fall"],
     "growDays": 8,
+    "stages": 4,
     "seedPrice": 30,
     "sellPrice": 160,
     "energy": 30
@@ -176,6 +194,7 @@
     "name": "Wheat",
     "seasons": ["summer", "fall"],
     "growDays": 4,
+    "stages": 3,
     "seedPrice": 10,
     "sellPrice": 25,
     "produce": "none"
@@ -185,6 +204,7 @@
     "name": "Ember berry",
     "seasons": ["spring", "summer", "fall"],
     "growDays": 14,
+    "stages": 5,
     "seedPrice": 0,
     "sellPrice": 0,
     "rare": true,
@@ -196,6 +216,7 @@
     "name": "Hops",
     "seasons": ["summer"],
     "growDays": 11,
+    "stages": 5,
     "regrowDays": 1,
     "seedPrice": 60,
     "sellPrice": 25,
@@ -206,6 +227,7 @@
     "name": "Tulip",
     "seasons": ["spring"],
     "growDays": 6,
+    "stages": 4,
     "seedPrice": 20,
     "sellPrice": 30,
     "produce": "flower"
@@ -215,6 +237,7 @@
     "name": "Cornflower",
     "seasons": ["spring"],
     "growDays": 7,
+    "stages": 4,
     "seedPrice": 30,
     "sellPrice": 50,
     "produce": "flower"
@@ -224,6 +247,7 @@
     "name": "Poppy",
     "seasons": ["summer"],
     "growDays": 7,
+    "stages": 4,
     "seedPrice": 100,
     "sellPrice": 140,
     "produce": "flower"
@@ -233,6 +257,7 @@
     "name": "Zinnia",
     "seasons": ["summer"],
     "growDays": 8,
+    "stages": 4,
     "seedPrice": 50,
     "sellPrice": 90,
     "produce": "flower"
@@ -242,6 +267,7 @@
     "name": "Sunflower",
     "seasons": ["summer", "fall"],
     "growDays": 8,
+    "stages": 4,
     "seedPrice": 200,
     "sellPrice": 80,
     "produce": "flower"
@@ -251,6 +277,7 @@
     "name": "Dahlia",
     "seasons": ["fall"],
     "growDays": 12,
+    "stages": 5,
     "seedPrice": 200,
     "sellPrice": 290,
     "produce": "flower"

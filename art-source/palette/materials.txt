@@ -48,3 +48,18 @@ silver,leaf
 # turning orange red up the stem (roof) under its needle crown; the yew's dark fluted bark
 # (bark) with red flakes (roof) under its needle crown, red arils (cloth).
 bark,roof,needle,cloth
+# Crop art (note 123, C1): a crop's foliage (crop, sage) and its produce, flowers and stake
+# are one plant, so the seams between them are inner lines, not edges.
+crop,fruit
+crop,amber
+crop,gold
+crop,cream
+crop,sage
+crop,azure
+crop,root
+crop,linen
+crop,bloom
+sage,cream
+sage,root
+sage,linen
+cream,root

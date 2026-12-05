@@ -38,12 +38,15 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
     in order (handoff 2026-12-05): accessories and eye layer, garments, the creator pickers,
     mirror and guest variant, the lines package (ruling 13),
     creator follow-ups, the owner's look at the creator and the pets.
-3. **Crops**: growth stages, seeds and harvest icons (the core loop, always in the toolbar).
+3. **Crops**: growth stages, seeds and harvest icons. **Design settled 2026-12-05** (note 123,
+   rulings 1 to 10). **Built 2026-12-05c:** produce ramps, spring and summer crops (shape
+   passed), fall (structure only), the code. Left (handoff 2026-12-05c): fall shape pass,
+   flowers, seed packets, clean up.
 4. **UI**: toolbar, inventory, dialogue box, frame. Few pieces, seen constantly.
 5. **The village map in the new art** (second most visited place).
 6. **Other item icons, most seen first** (tools, forage, fish); the rest trickle.
 
-Next build: the items 2 and 2b leftovers (owner, 2026-12-05), then item 3 (crops). The season polish is parked in
+Next build: finish item 3 (crops, handoff 2026-12-05c), then the items 2 and 2b leftovers. The season polish is parked in
 `PRIORITIES_LATER.md`; the owner's look at the bare trees and shadows can be one quick look.
 Every generated picture still gets a shape pass (`docs/agent-workflow.md`). First glimpse and
 seasons history (notes 119, 120) moved to `PRIORITIES_ARCHIVE.md` 2026-12-04.

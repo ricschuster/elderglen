@@ -109,12 +109,15 @@ import {
   SPOT_KEY,
   soilKey,
   stageOf,
+  hasCropArt,
+  cropArtKey,
   treeKey,
   LOG_KEY,
   TWIG_KEY,
   GRASS_KEY,
   WEED_KEY,
 } from "./art";
+import { growthPicture } from "../core/cropstage";
 import {
   drawFeastLantern,
   drawFeastProps,
@@ -433,6 +436,16 @@ export function drawSoil(
     const crop = plot.crop;
     const def = crop && cropById(crop.id);
     if (!crop || !def) continue;
+    if (hasCropArt(crop.id)) {
+      const pic = growthPicture(
+        def,
+        crop.daysGrown,
+        soil.isRipe(x, y),
+        crop.harvests > 0,
+      );
+      put(x, y, cropArtKey(crop.id, pic, plot.wateredToday));
+      continue;
+    }
     const stage = stageOf(crop.daysGrown / def.growDays, soil.isRipe(x, y));
     put(
       x,
@@ -473,7 +486,10 @@ export function drawGardenPots(
       put(p.x, p.y, fruitTreeKey(teaStageOf(look.age) * 2)).setTint(0x7fd66a);
     else if (look?.kind === "crop") {
       const def = cropById(look.id);
-      if (def) {
+      if (def && hasCropArt(look.id)) {
+        const pic = growthPicture(def, look.daysGrown, look.ripe, look.regrown);
+        put(p.x, p.y, cropArtKey(look.id, pic, false));
+      } else if (def) {
         const stage = stageOf(look.daysGrown / def.growDays, look.ripe);
         // The generic pictures from the sprout on: the sown stage is a bed's mounds.
         put(

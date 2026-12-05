@@ -85,6 +85,17 @@ boots `o` (wool). The hat keeps its own colours. No game code uses them yet
 
 The game composites these layers into the `player-body` texture (`src/scenes/art-body.ts`), recolouring each ramp to the player look, so a change to a people PNG shows after a reload.
 
+## Crop art (note 123)
+
+Written by `npm run art:export` once on the `home` palette (not per season) from
+`art-source/crops/`; edit the sources, not these sheets. Each group adds a stages sheet.
+Cells bottom centre, anchored at the bottom centre pixel. No game code reads them yet.
+
+| Sheet | Cell | Keys | Key families |
+| --- | --- | --- | --- |
+| `crops/stages-spring` | 16 by 32 | 32 | `crop-<id>-g<k>`, `crop-<id>-ripe`, `crop-sown`, `crop-sown-wet` |
+| `items/items-crops` | 16 by 16 | 6 | `icon-<id>`, the harvested produce |
+
 ## Seeded sheets (note 115 step 2)
 
 A one-time export script (since deleted, see git history) ran the game headless with
