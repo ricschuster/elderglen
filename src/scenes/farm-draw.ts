@@ -27,7 +27,7 @@ import { potLook, potsOf } from "../core/gardenpot";
 import { festivalDayToday, isFestivalMap } from "../core/festivals";
 import { cropById } from "../core/crops";
 import { DEPTH, tileDepth } from "./depth";
-import { footShadow } from "./shadows";
+import { propShadow } from "./shadows";
 import { objectShadowWidth } from "../core/shadow";
 import { FARM_STORE } from "../core/mapstore";
 import { isFarmMap } from "../core/farmtypes";
@@ -136,7 +136,13 @@ function standing(
   image: Phaser.GameObjects.Image,
   foot = Math.min(Math.max(Math.round(image.width * 0.7), 8), 24),
 ): Phaser.GameObjects.Image {
-  const shadow = footShadow(farm, image.x, image.y - 1, foot);
+  // The foot's middle: the sheet's anchor where it has one, else the bottom middle.
+  const anchor = artAnchor(image.texture.key);
+  const cx = anchor
+    ? image.x - image.displayWidth / 2 + anchor[0] + 0.5
+    : image.x;
+  const fy = anchor ? image.y - image.displayHeight + anchor[1] : image.y - 1;
+  const shadow = propShadow(farm, cx, fy, foot);
   farm.uiCamera.ignore(shadow);
   farm.sprites.push(shadow);
   return image;
@@ -280,7 +286,7 @@ export function objectShadow(
 ): void {
   const width = objectShadowWidth(key);
   if (width === undefined) return;
-  const image = footShadow(farm, cx, bottom - 1, width);
+  const image = propShadow(farm, cx, bottom - 1, width);
   farm.uiCamera.ignore(image);
   farm.sprites.push(image);
 }
@@ -861,7 +867,7 @@ export function drawMailbox(farm: FarmScene): void {
   if (key && farm.textures.exists(key)) {
     // A soft shadow under the post, so it stands by the cottage and not like the bin
     // (step 12.20; the picture's post is its middle, a pixel left of the tile's).
-    const shadow = footShadow(farm, x + ts / 2 - 1, y + ts, 10);
+    const shadow = propShadow(farm, x + ts / 2 - 1, y + ts - 1, 10);
     farm.uiCamera.ignore(shadow);
     farm.sprites.push(shadow);
     const image = farm.add
@@ -1161,7 +1167,7 @@ export function drawCoopInside(farm: FarmScene): void {
     farm.uiCamera.ignore(image);
     farm.animalImages.push(image);
     // A soft oval under each animal (note 125 step 3, K4).
-    const shadow = footShadow(farm, image.x, image.y - 1, grown ? 14 : 9);
+    const shadow = propShadow(farm, image.x, image.y - 1, grown ? 14 : 9);
     farm.uiCamera.ignore(shadow);
     farm.animalImages.push(shadow);
     if (an.product)

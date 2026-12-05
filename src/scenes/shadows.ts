@@ -178,3 +178,27 @@ export class FollowShadow {
     this.image.destroy();
   }
 }
+
+/**
+ * The soft oval under a small standing thing (note 125 step 3 fix): `cx` the world x of its
+ * foot's middle, `footY` its foot line, `foot` the foot's width. About the foot wide, 3 to 5
+ * pixels tall, centred just under the foot line; the strip is for buildings only.
+ */
+export function propShadow(
+  scene: Phaser.Scene,
+  cx: number,
+  footY: number,
+  foot: number,
+): Phaser.GameObjects.Image {
+  const width = Math.max(Math.round(foot) + 2, 7);
+  const height = Math.min(Math.max(Math.round(width * 0.3), 3), 5);
+  const cy = footY + 1;
+  return scene.add
+    .image(
+      Math.round(cx - width / 2),
+      Math.round(cy - height / 2),
+      ensureShadowOval(scene, width, height, tintAt(cx, cy)),
+    )
+    .setOrigin(0, 0)
+    .setDepth(DEPTH.decal + 0.5);
+}

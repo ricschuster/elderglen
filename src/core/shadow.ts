@@ -114,8 +114,8 @@ export const SHADOW_TINTS: Record<
   ShadowTint,
   { rgb: readonly [number, number, number]; alpha: number }
 > = {
-  grass: { rgb: [10, 56, 64], alpha: 0.46 },
-  dirt: { rgb: [84, 32, 30], alpha: 0.42 },
+  grass: { rgb: [10, 56, 64], alpha: 0.52 },
+  dirt: { rgb: [84, 32, 30], alpha: 0.6 },
   snow: { rgb: GROUND_SHADOW.rgb, alpha: GROUND_SHADOW.alpha },
 };
 
@@ -138,7 +138,7 @@ export function shadowTintFor(
 }
 
 /** The mask's two steps: the centre is two layers deep, the rim one, dithered at its edge. */
-export const STEP = { centre: 1, rim: 0.5 } as const;
+export const STEP = { centre: 1, rim: 0.4 } as const;
 
 /** Strength of a ground shadow pixel, 0 (none) to 1 (full `alpha`). */
 export type ShadowCell = number;
@@ -201,8 +201,8 @@ export function ovalShadowMask(width: number, height: number): WinterShadow {
       const d = Math.hypot(dx, dy) / (1 - cut);
       // Two steps: a deep centre, a one step ring, and the outermost ring dithered.
       let v: ShadowCell = 0;
-      if (d <= 0.6) v = STEP.centre;
-      else if (d <= 0.82) v = STEP.rim;
+      if (d <= 0.66) v = STEP.centre;
+      else if (d <= 0.86) v = STEP.rim;
       else if (d <= 1) v = (x + y) % 2 === 0 ? STEP.rim : 0;
       row.push(v);
     }

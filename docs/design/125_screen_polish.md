@@ -274,8 +274,8 @@ Everything standing now has the same soft ground shadow (K4, S6), tinted by the 
 falls on (K8). Visual only; no rules or map markers changed.
 
 - **Tints** (`SHADOW_TINTS` in `src/core/shadow.ts`): grass a deep teal, rgb 10 56 64 at
-  alpha 0.46 (the version 3 grass ramps shade toward teal); dirt and path the dirt's red
-  brown, rgb 84 32 30 at 0.42 (dirt 0 and 1 of the field earth ramp); winter snow keeps its
+  alpha 0.52 (the version 3 grass ramps shade toward teal); dirt and path the dirt's red
+  brown, rgb 84 32 30 at 0.6 (dirt 0 and 1 of the field earth ramp); winter snow keeps its
   violet blue (60 50 95 at 0.38). Chosen from the ramps' shade direction, no sampled colours.
   The tile under the shadow's centre decides (`shadowTintFor`, tested): grass and flowers
   give the grass tint, earth and path the dirt tint, anything else the map's own ground. A
