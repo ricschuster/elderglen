@@ -241,3 +241,21 @@ number or map changes.
   left are deliberate: the one pixel stems (`crop`, `root`), the poppy bud's colour tip and
   the sunflower mini's petal rays. `crops-review.py --tag c5b` writes the review images.
   The PNGs are the source now: `crops-seed.py` refuses to write the six flowers too.
+- **C6, the seed packets (2026-12-05).** `art-source/crops/packet.png`, one shared 16 by 16
+  paper packet on the `cream` core ramp (outlined, a crimped top edge with a fold line, a
+  shade down the right side and along the foot), written by `packet-seed.py` (structure
+  only, refuses to overwrite without `--force`; frozen after C6b). `npm run art:export` runs
+  `seed_packets()` in `scripts/art/export_glimpse.py` after the crops: for each of the 27
+  crops in `crops.json` it takes the packet, paints a two row band (steps 3 and 2 of the
+  band ramp) across rows 4 and 5, pastes the crop's `mini-<id>.png` into the 7 by 7 window
+  at x 4, y 7, and writes the cell `icon-<id>-seed` into `art/items/items-seeds.png` in
+  place on the `home` palette; every other key's pixels, and `items-seeds.json`, are left
+  alone. A crop without its `icon-<id>-seed` key stops the export with the missing keys
+  listed. Band colours: the mini's dominant ramp (outline step 0 not counted), core ramps
+  only, no new ramp: crop green (melon, green bean, kale, artichoke, hops), sage
+  (cauliflower, set in `PACKET_BAND`), cream (parsnip, potato, garlic: a tan band that reads
+  as paper stock), fruit (tomato, radish, hot pepper, sweet potato, cranberry, poppy, ember
+  berry), amber (pumpkin, zinnia), gold (corn, wheat, sunflower), root (red cabbage,
+  eggplant, dahlia), cloth (beet, tulip) and azure (cornflower). C6b shape passes the packet
+  shape only, not the 27 composites, which are regenerated from it. Review images:
+  `art-source/build/review/seeds-c6-1x.png` and `seeds-c6-4x.png`.
