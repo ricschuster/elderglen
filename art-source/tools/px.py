@@ -422,7 +422,7 @@ def is_render(path):
 
 
 def cmd_check_all(a):
-    """Lints every source PNG under objects/, stamps/ and terrain/ (renders and
+    """Lints every source PNG under objects/, stamps/, terrain/ and crops/ (renders and
     objects/legacy/ skipped; terrain without the outline check) and the .gpl against the lock; exit 1 on any palette fault, or with
     --strict on any outline violation."""
     groups = lint_groups(a)
@@ -431,7 +431,7 @@ def cmd_check_all(a):
         print(f"palette: {f}")
         bad += 1
     files = []
-    for sub in ("objects", "stamps", "terrain"):
+    for sub in ("objects", "stamps", "terrain", "crops"):
         d = os.path.join(ROOT, "art-source", sub)
         if not os.path.isdir(d):
             continue
