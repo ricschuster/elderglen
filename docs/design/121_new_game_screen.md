@@ -149,6 +149,11 @@ screen without the farm name, farm type and pet.
   the wizard's stoop, long nose, hand on the thigh and 3 pixel legs, the halfling's belly over
   the belt, the dwarf's deep chest and brow, broad hands and longer boots, the female lash, chin
   and wider hand swing). `walk-review.py` adds `walk-right-4x.png` and `walk-right-ten.gif`.
+- **Walk, right row shape pass (2026-12-04, issue #1056 package 3c):** the right rows are
+  hand-shaped and `walk-side-seed.py` is frozen: the wizard stoops with a rounded upper back on
+  thin straight legs, the dwarf is barrel-chested with cuffs as broad as its hands, the elf's
+  pointed ear sits on the side of the head (it is cut into the elf's hair layer, so other hairs
+  need the same cut), the halfling's arm crosses over its belly, and lifted heels get a sole.
 
 ## Rulings on the open items (owner, 2026-12-04)
 
