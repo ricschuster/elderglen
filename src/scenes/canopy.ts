@@ -11,7 +11,7 @@ import { MAX_OFFSET } from "../core/touchmotion";
 import type { Part } from "./touch";
 
 /** How see-through a big tree's canopy is while the player stands behind it (note 119 decision 4). */
-export const CANOPY_FADE_ALPHA = 0.4;
+export const CANOPY_FADE_ALPHA = 0.55;
 
 /** Pixels above a sprite's bottom where "behind" starts: the line `tileDepth` sorts by. */
 const DEPTH_LINE_UP = 4;
@@ -77,7 +77,7 @@ function rowsFrame(
 
 /**
  * The faded trees drawn as one see-through picture (note 119 step 10). Each faded tree
- * at alpha 0.4 on its own lets the tree behind show through it where two canopies
+ * at alpha 0.55 on its own lets the tree behind show through it where two canopies
  * overlap, so the overlap stacks two layers of dark leaves and trunk over the ground
  * and reads grey and muddy. Here the faded trees are stamped opaque, back to front,
  * into one render texture, and only that texture is see-through, so every faded tree
