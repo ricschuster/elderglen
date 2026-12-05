@@ -1,0 +1,106 @@
+# 125 Screen polish: why the art reads less finished, and rules for the whole screen
+
+Status: **draft** (2026-12-05). The owner, 2026-12-05: "the art we have looks less polished
+than what Stardew has". Stardew's own route (one artist placing everything by hand for
+years) is not open to us, so this note asks how to reach a finished look with what we have:
+generated art, px, sub-agent shape passes and the owner's eye.
+
+Note 99 holds the construction rules for single pieces (a leaf, a shingle, a tilled tile)
+and note 117 the palette direction. Both work at the level of one sprite. This note works at
+the level of the whole screen, which is where the gap shows.
+
+## Evidence (2026-12-05)
+
+Same window as the Stardew study set (2050 by 1210, 3x), spring, morning. Ours from
+`scripts/playtest/look-compare.mjs`; Stardew from the git ignored season set (`Spring_yard`).
+Measured at 1x on the world area, HUD cut off. Review pictures (git ignored, Stardew pixels,
+never committed): `art-source/build/review/polish-yard-compare.png`, `polish-yard-values.png`
+(the same in grey), `polish-farm-default-zoom.png` (ours at the default zoom).
+
+| Measure | Stardew yard | Stardew trees | Ours, farm |
+| --- | --- | --- | --- |
+| Value spread (standard deviation) | 0.25 | 0.22 | 0.13 |
+| Pixels lighter than value 0.8 | 59% | 22% | 2% |
+| Pixels darker than value 0.3 | 9% | 10% | 5% |
+| Pixels over saturation 0.7 | 86% | 87% | 0% |
+
+Our source sheets measure the same as the screen (grass, earth, buildings: 0% over
+saturation 0.7), so this is the palette, not a filter.
+
+## The gaps, largest first
+
+1. **Values, not colours, carry the picture.** In grey (`polish-yard-values.png`) Stardew's
+   ground is one light, calm plane and every object on it is clearly darker: trees, machines,
+   the player. Ours collapses into one middle grey: grass and dirt are the same value, the
+   player and the trees sink into the ground. Note 117 (P1 muted land, P5 lower key) lowered
+   saturation and the top of the value range together. A muted palette can look finished;
+   a muted palette with a narrow value range looks flat.
+2. **Pixel size is not one size.** The world camera zoom is not always a whole number (at
+   960 by 540 it is 1.985, `baseZoom` in `src/core/view.ts`, and the zoom setting steps by
+   5 percent), so world pixels come out uneven. The HUD scales by its own percent, and its
+   pixel size differs from the world's. Fonts come in several pixel sizes on one screen.
+3. **Too many small things, too few big ones.** At the default zoom (2 on a desktop window)
+   the farm shows about 64 by 37 tiles; Stardew's shot at 3x shows about 43 by 25. Our
+   screen holds some sixty small, similar things (thin birches, pebbles, twigs, flowers);
+   Stardew's holds about fifteen bold ones on a calm ground. Our house is small for the
+   frame and the trees are airy and pale.
+4. **Ground shapes are tile blocks.** Dirt areas are rectangles with stepped notches.
+   Stardew's dirt and grass meet in loose organic shapes with a fringe (note 99 rule 5 is
+   about the pixel edge, not the shape of the area).
+5. **Detail is spread evenly.** Flowers and stones are scattered at one density over the
+   whole map. Stardew bunches them by paths, walls and buildings and leaves rest areas.
+6. **Shadows are uneven.** Trees and the house have them; the crate, the sign, stones and
+   the player have little or none, so they float.
+7. **The HUD looks like another game.** Pale vellum and thin lines beside the world; the map
+   labels ("Cart", "Ancestors' Shrine") read as debug chips. Stardew's HUD shares the
+   world's warmth and its outline weight.
+8. **Motion** (not measurable in a still): swaying grass and leaves, footstep dust, tool
+   swings, water shimmer. Much of the finished feel is movement.
+
+## How we can get there with what we have (proposed)
+
+The art is made piece by piece by agents and checked piece by piece. Every piece can pass
+and the screen still fail, because nobody owns the screen. Proposal:
+
+- **A. Screen rules (S1 to S6, below)** next to note 99's piece rules, so an agent knows what
+  a piece must do on the screen, not only in its own frame.
+- **B. A key frame per place before its build.** For each place (farm yard first, then the
+  village), one mock screenshot at the target zoom, approved by the owner, then the build
+  matches it. One picture to aim at replaces many small reviews.
+- **C. A screen check script.** `look-compare.mjs` plus a measure step: value spread, light
+  and dark shares, a grey version, figure against ground contrast for the player. Each art
+  package that touches a place ends with this check against the key frame, not only the
+  8x piece sheet.
+- **D. Compose the most seen screens by hand.** Generation places the bulk; the farm yard and
+  the village square get a composition pass (where the big shapes go, where detail bunches,
+  where the eye rests), done by a sub-agent through the map data and reviewed as a screen.
+- **E. A motion pass** after the stills settle (its own package): grass and leaf sway,
+  dust, water.
+
+## Proposed screen rules
+
+- **S1. Ground light, objects dark.** The walkable ground is the lightest large area on the
+  screen; standing things are at least about 0.25 darker in value at their body, and the
+  player is darker still. Check in grey.
+- **S2. Value range.** Each screen spans about value 0.15 to 0.95, with at least about a
+  tenth of pixels above 0.8. Saturation may stay muted (note 117); the range may not.
+- **S3. One pixel size.** World zoom only at whole numbers; the HUD drawn at the same pixel
+  size as the world or a whole multiple; one pixel font in two sizes at most.
+- **S4. Few big shapes.** A screen reads as a handful of large masses (a building, a stand
+  of trees, a field) on calm ground; small decoration bunches at edges and paths.
+- **S5. Organic ground shapes.** Area edges wander off the tile grid in outline (the dual
+  grid allows it); no straight runs longer than about four tiles unless built (a wall, a bed).
+- **S6. Everything standing casts a shadow**, the same soft shape and direction.
+
+## Open questions for the owner
+
+1. The value range: widen it inside note 117's muted palette (S1, S2), or go back toward
+   Stardew's saturation as well?
+2. Whole number zoom (S3): this changes the zoom setting and may change the default zoom on
+   desktop (2 now). Is a closer default view (3) wanted?
+3. Key frames (B): agreed as the start of each place's build?
+
+## Checks
+
+Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
+this note copies a Stardew number.
