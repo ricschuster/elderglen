@@ -504,6 +504,7 @@ export function personLookOf(look: PlayerLook): PersonLook {
     shirt: look.shirt,
     pants: look.pants,
     boots: look.boots,
+    eyes: look.eyes,
   };
 }
 

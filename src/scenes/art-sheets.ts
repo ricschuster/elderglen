@@ -25,13 +25,17 @@ import { DEBUG_TOOLS } from "../core/debugtools";
  */
 // The people hairstyles other than hair-short (note 121, package H1) stay out of the
 // eager set: 280 sheets. The villagers' styles are loaded lazily (`villagerHairSheets`),
-// and the hair choice will load the one it needs the same way.
+// and the hair choice will load the one it needs the same way. The face items (package A1,
+// `people-<body>-acc-<id>`) stay out too, for the picker package to load the same way.
 const pngs = {
-  ...import.meta.glob<string>(["/art/**/*.png", "!/art/people/*/*-hair-*"], {
-    query: "?url",
-    import: "default",
-    eager: true,
-  }),
+  ...import.meta.glob<string>(
+    ["/art/**/*.png", "!/art/people/*/*-hair-*", "!/art/people/*/*-acc-*"],
+    {
+      query: "?url",
+      import: "default",
+      eager: true,
+    },
+  ),
   ...import.meta.glob<string>("/art/people/*/*-hair-short-*.png", {
     query: "?url",
     import: "default",
@@ -39,10 +43,13 @@ const pngs = {
   }),
 };
 const names = {
-  ...import.meta.glob<unknown>(["/art/**/*.json", "!/art/people/*/*-hair-*"], {
-    import: "default",
-    eager: true,
-  }),
+  ...import.meta.glob<unknown>(
+    ["/art/**/*.json", "!/art/people/*/*-hair-*", "!/art/people/*/*-acc-*"],
+    {
+      import: "default",
+      eager: true,
+    },
+  ),
   ...import.meta.glob<unknown>("/art/people/*/*-hair-short-*.json", {
     import: "default",
     eager: true,

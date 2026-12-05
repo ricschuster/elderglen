@@ -15,6 +15,8 @@ export interface PersonLook {
   accent: string;
   pants: string;
   boots: string;
+  /** Eye colour (the eye layer of the shared bodies). */
+  eyes?: string;
   style: "short" | "long" | "bun" | "spiky" | "ponytail" | "bald";
   outfit: "shirt" | "apron" | "dress" | "vest" | "overalls";
   build?: "normal" | "broad" | "short";
@@ -39,6 +41,7 @@ export const PLAYER_LOOK: PersonLook = {
   accent: "#e8e2d0",
   pants: "#5a4a3a",
   boots: "#4a3a2a",
+  eyes: "#3a5a8a",
   style: "short",
   outfit: "shirt",
 };

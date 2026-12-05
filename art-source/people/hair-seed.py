@@ -1138,7 +1138,7 @@ def write(out, root, force):
 # Review ----------------------------------------------------------------------------------
 
 REVIEW_BODIES = ["human-m", "human-f", "elf-f", "halfling-m", "dwarf-m", "wizard-f"]
-UNDER = ["body", "boots", "trousers", "shirt"]
+UNDER = ["body", "eyes", "boots", "trousers", "shirt"]
 
 
 def rgba(a):

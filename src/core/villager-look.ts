@@ -14,6 +14,8 @@ export interface BodyColours {
   shirt: string;
   pants: string;
   boots: string;
+  /** Eye colour (the eye layer); the default look's when absent. */
+  eyes?: string;
 }
 
 export interface VillagerLook {
@@ -71,6 +73,7 @@ export function resolveVillagerLook(id: string, raw: RawLook): VillagerLook {
       shirt: raw.shirt,
       pants: raw.pants,
       boots: raw.boots,
+      eyes: raw.eyes,
     },
   };
 }

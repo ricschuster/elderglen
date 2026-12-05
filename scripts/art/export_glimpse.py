@@ -89,7 +89,8 @@ People (issue #1056 package 3), written once on the base palette, not per season
                                   art-source/people/walk/<body>/<layer>.png, for the ten
                                   bodies (human, elf, wizard, halfling, dwarf; m and f)
                                   and the halfling-child-m and -f villager bodies;
-                                  layers hair-short-back, body, boots, trousers, shirt,
+                                  layers hair-short-back, body, eyes (the iris, recoloured
+                                  to the eye colour), boots, trousers, shirt,
                                   hair-short-front, and hat (the one hat drawing padded
                                   and moved by the body's head offset). A recolourable
                                   layer's name file adds "ramp" and "tones" (steps 0 to 5).
@@ -558,8 +559,11 @@ PEOPLE_BODIES = [f"{p}-{s}" for p in ("human", "elf", "wizard", "halfling", "dwa
                  for s in ("m", "f")]
 # The villager-only child bodies (ruling 19, package V2, art-source/people/child-seed.py).
 PEOPLE_BODIES += ["halfling-child-m", "halfling-child-f"]
-PEOPLE_LAYERS = ["hair-short-back", "body", "boots", "trousers", "shirt", "hair-short-front"]
-PEOPLE_RAMP = {"body": "skin", "boots": "wool", "trousers": "wool", "shirt": "cloth",
+# eyes: the iris (package A1, art-source/people/eyes-split.py), on the hair ramp, recoloured
+# by the game to the eye colour.
+PEOPLE_LAYERS = ["hair-short-back", "body", "eyes", "boots", "trousers", "shirt",
+                 "hair-short-front"]
+PEOPLE_RAMP = {"body": "skin", "eyes": "hair", "boots": "wool", "trousers": "wool", "shirt": "cloth",
                "hair-short-front": "hair", "hair-short-back": "hair"}
 # The hairstyles of note 121 beyond hair-short (package H1, art-source/people/hair-seed.py):
 # exported as people-<body>-hair-<id>-back|front. The game loads only hair-short at boot
