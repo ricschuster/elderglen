@@ -201,6 +201,26 @@ and the grey copy.
    is about the ground footprint, the picture is taller. Today the cottage sprite draws at
    tier 0 only (`src/core/cottage.ts`), so the tiers' looks come with this job.
 
+### Step 6 rulings (2026-12-05)
+
+- **Tree masses: fuller crowns and clumps (owner, 2026-12-05).** Two parts. (1) The airy
+  crowns become solid masses: the birch (drawn for `maple`, 53 on the farm) and the pine
+  (115) lose their see-through gaps and wisps; the oak and yew are already solid and stay.
+  (2) The farm's free standing trees move into groups of 2 to 4 with overlapping crowns
+  and one deep shade pool under each group (the step 4 woods floor pool, extended to the
+  field's groups). The tree count stays, so the wood supply does not change. Considered:
+  fuller crowns with single trees (the Stardew study shot `Spring_trees`: trees stand
+  singly, solid crowns, darker grass patches and round bushes), and bigger, fewer trees
+  (changes the wood supply).
+- **Cottage tiers (Claude, from note 41's rooms):** one outline; each tier adds detail on
+  top: tier 1 (kitchen) a second chimney with smoke and a window box, tier 2 (spare room
+  and nursery) lit dormer windows in the roof storey, tier 3 (cellar) a cellar hatch at
+  the wall foot and a stone plinth. Drawn as overlays on the tier 0 picture, so the
+  outline cannot drift.
+- **Order:** the cottage first (the art, its shape pass, then the map footprint and the
+  yard moved), then the trees (crowns, their shape pass, then the clumps placed around
+  the new footprint and the litter bunched again), then key frame 1 updated with both.
+
 Then the whole number default zoom (answer 2), and key frame 2 (the village or the HUD).
 
 ### Step 1 built (2026-12-05)
@@ -433,6 +453,27 @@ number takes it, so 960 by 540 gets 2, a row short). A 1920 by 1080 window goes 
 the key frame's zoom: about 40 by 22 tiles instead of 60 by 34. Windows too small for 2 keep
 their fit as before. The percent setting multiplies it as before (75 percent at 1080p is now
 2.25, uneven, accepted by answer 2). Tests in `tests/view.test.ts`.
+
+### Step 6 C1 built (cottage art)
+
+The tier 0 cottage redrawn (K9), structure pass: `art-source/objects/cottage.png` and
+`cottage-winter.png`, 160 by 145 (10 tiles wide, the old one was 118 by 70), seeded by
+`objects/legacy/cottage2-seed.py` with the first cottage's methods, stamps and ramps
+(placements in `stamps/cottage2-thatch.list`). Storey choice: a roof storey under a big
+rounded hip thatch, lit by two eyebrow dormers (the cob wall rises into the thatch and the
+eave sweeps up over each upper window), so it reads as two floors and stays a cottage. The
+door is centred (column 80, a tile edge at 10 tiles wide), two ground windows under the two
+dormers, one fieldstone chimney right of the ridge, the climbing rose right of the door.
+Winter: a blanket on the upper roof, a broken lip along the eaves and brows, a chimney cap,
+the rose bare. The game's numbers (door, panes, smoke, solid part 156 by 112, butt and
+woodpile feet) and the tier spots (second chimney left of the ridge, window box under the
+right ground window, the dormers' panes, cellar hatch left of the door, plinth along the
+foot) are in `art-source/objects/cottage2-spec.json`. Review:
+`art-source/build/review/cottage2-compare.png`. Follow-ups: the shape pass (the thatch
+courses still read as stripes, the wall mottle dithers); then `COTTAGE_ART` and
+`COTTAGE_DETAILS` from the spec, the export and the farm footprint (the door on a tile
+edge needs the picture placed half a tile off, or the map's door spans two tiles);
+`cottage-lit.png` placed on the new panes.
 
 ## Checks
 
