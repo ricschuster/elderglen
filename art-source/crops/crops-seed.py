@@ -7,7 +7,8 @@ refuses to write them, even with --force. It stays as the record of the structur
 its primitives, for the later crop groups.
 
 Package C3 adds the summer crops, structure pass (melon, tomato, radish, hot pepper, corn,
-red cabbage, wheat, hops); with no --only it writes the crops that are not FROZEN.
+red cabbage, wheat, hops); with no --only it writes the crops that are not FROZEN. FROZEN
+too since their shape pass (C3b, 2026-12-05): the eight summer crops.
 
 Writes art-source/crops/ for each crop (C1: parsnip, potato, cauliflower, green bean, kale
 and garlic; C3: the summer crops):
@@ -43,7 +44,8 @@ sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import px  # noqa: E402
 
 W, H = 16, 32
-FROZEN = {"parsnip", "potato", "cauliflower", "green-bean", "kale", "garlic"}
+FROZEN = {"parsnip", "potato", "cauliflower", "green-bean", "kale", "garlic",
+          "melon", "tomato", "radish", "hot-pepper", "corn", "red-cabbage", "wheat", "hops"}
 STAGES = {"parsnip": 3, "potato": 4, "cauliflower": 5, "green-bean": 5, "kale": 4, "garlic": 3,
           "melon": 5, "tomato": 5, "radish": 4, "hot-pepper": 4, "corn": 5, "red-cabbage": 5,
           "wheat": 3, "hops": 5}
@@ -769,7 +771,7 @@ def main():
     frozen = [c for c in crops if c in FROZEN]
     if frozen:
         sys.exit(f"crops-seed is FROZEN for {', '.join(frozen)}: the PNGs carry the shape pass "
-                 "(C1b) and are the source; not written, --force does not apply")
+                 "(C1b, C3b) and are the source; not written, --force does not apply")
     out = {}
     for c in crops:
         for k in range(1, STAGES[c] + 1):
