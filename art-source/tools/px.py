@@ -431,7 +431,7 @@ def cmd_check_all(a):
         print(f"palette: {f}")
         bad += 1
     files = []
-    for sub in ("objects", "stamps", "terrain", "crops"):
+    for sub in ("objects", "stamps", "terrain", "crops", "ui"):
         d = os.path.join(ROOT, "art-source", sub)
         if not os.path.isdir(d):
             continue

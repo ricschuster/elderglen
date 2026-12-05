@@ -116,3 +116,40 @@ there was no general list; the Options credits row can read this file later). Le
 (creator options, slot labels) are now 10 px and small at 960 by 540; the Skills paragraph and a
 few 13 px lines may crowd their footers (the pack footer was set to `small`); `number` is not yet
 applied to stack counts and gold; the throwaway witch test scene keeps its own size.
+
+U2 built 2026-12-05 (structure pass). Owner change to ruling 1 the same day, applied here (the
+coordinator updates the ruling text): panels look like an old book bound in wood, drawn from
+insular manuscripts in our own way: an oak frame with a thin carved knotwork band round every
+edge, gold leaf corner bosses, and an aged vellum fill (warm cream, darker in a band just inside
+the frame, the middle flat so it tiles); the dialogue box has gilded knotwork, bosses with red
+centres and an illuminated initial. Files: `art-source/ui/ui-seed.py` (writes
+`art-source/ui/<key>.png`, refuses to overwrite without `--force`, frozen after the shape pass),
+`art-source/ui/ui-review.py` (`build/review/ui-u2-pieces-8x.png`, every piece at 8x with its key,
+and `ui-u2-mock-4x.png`, a 240 by 135 mock screen at 4x with Jersey 10 text), the `UI` table and
+`ui_art()` in `scripts/art/export_glimpse.py` (writes `art/ui/ui.png` and `ui.json` on the `home`
+palette; 32 by 32 cells, each piece at its cell's top left with its size in `sizes`, the nine
+slice borders in `slices` as [left, right, top, bottom]); `px check-all` now covers
+`art-source/ui/`. Keys and borders: `ui-panel` and `ui-dialogue` 32 by 32, border 10;
+`ui-inset` 12 by 12, 3; `ui-slot`, `-selected`, `-hover` 16 by 16 (fixed); `ui-button`,
+`-pressed`, `-disabled`, `-danger`, `-danger-pressed` 16 by 16, [3, 3, 3, 4]; `ui-tab-on`,
+`ui-tab-off` 16 by 16, [4, 4, 4, 2], open at the bottom; `ui-close`, `-pressed` 12 by 12 (fixed);
+`ui-tooltip` 12 by 12, 3; `ui-nameplate` 16 by 14, 4; `ui-portrait-well` 16 by 16, 4;
+`ui-initial` 14 by 14 (fixed, the letter left blank for code); `ui-clock` 16 by 16, 6; `ui-dial`
+16 by 12 (fixed); `ui-energy-frame` 10 by 24, [3, 3, 4, 4], a 4 wide well; `ui-energy-fill`
+and `ui-energy-low` 4 by 4 (stretch or tile down the well); `ui-heart-full`, `-empty`, `-grey`
+7 by 6; `ui-box-ticked`, `ui-box-open` 7 by 7. No palette entries added. Used: oak on `bark`,
+vellum on `cream` (fill step 3, light faces step 4) with `wool` 4 and `limewash` 4 for the aged
+band and the sunken wells, gold leaf on `gold`, danger on `roof` (a muted terracotta rust), the
+greyed button and heart on `limewash`, the tick on `sage`, energy on `meadow`, low energy on
+`amber`, hearts on `fruit`, the dial and the initial's ground on `azure`, the dialogue bosses
+and initial dots on `cloth`. Judgement calls: the panel border is 10 (40 units at 4x) to hold
+the band and the vellum edge; the knotwork band repeats every 6 pixels and the 32 pixel cell
+leaves a 12 pixel middle, so U3 must tile the panel and dialogue edges (a stretched band
+smears), every other edge is even along its length and can stretch; selected slots ring in
+gold, hovered ones in pale vellum with a lighter well; buttons are raised vellum on an oak rim
+with a dark side row, pressed drops a pixel and loses the side. The game's `ui-frame` key and
+painter are untouched (U3 replaces them); the loader takes the sheet's unused keys and the
+extra `slices` field without complaint. Shape pass U2b follows: first the knotwork band (at 1x
+it reads close to a checker; make the over and under crossings read), the panel bosses
+(rounder, a knot on the face), the tab on where it joins the panel (its inner lines run into the
+frame), then the initial's corner knots and the dial's sun and moon.
