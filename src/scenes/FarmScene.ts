@@ -60,7 +60,7 @@ import {
   toolbarSize,
 } from "../core/toolbar";
 import { pendingChoice } from "../core/professions";
-import { eat, type Outcome } from "../core/actions";
+import { eat, unbuiltDoor, type Outcome } from "../core/actions";
 import { dateOf } from "../core/calendar";
 import { darkness } from "../core/clock";
 import {
@@ -1881,7 +1881,12 @@ export class FarmScene extends Phaser.Scene {
   private exitAtAim(): Exit | undefined {
     const front = this.aimTile();
     const here = tileOf(this.pos, PLAYER, this.map.tileSize);
-    return this.map.exitAt(front.x, front.y) ?? this.map.exitAt(here.x, here.y);
+    // An unbuilt coop's or barn's door is no door yet (its label is hidden too).
+    const door = (x: number, y: number) => {
+      const e = this.map.exitAt(x, y);
+      return e && !unbuiltDoor(this.state, e) ? e : undefined;
+    };
+    return door(front.x, front.y) ?? door(here.x, here.y);
   }
 
   /**
