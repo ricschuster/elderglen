@@ -262,6 +262,17 @@ screen without the farm name, farm type and pet.
   Not fixed: the dark marks on the elf's bald side view are the elf body's own ear outline over
   the scalp (`walk/elf-*/body.png`, right row), not the hair, so they need a body fix. All 15
   styles are in `FROZEN`.
+- **Villagers on the shared bodies (2026-12-05, package V1):** the 30 villagers are drawn from
+  the ten layered bodies instead of the old 16 by 16 painted variants. `src/core/villager-look.ts`
+  resolves `villager-looks.json` (body, skin hex from the index, hairstyle, colours) and holds
+  `villagerBody(raw)`, the one place the drawn body is chosen (child villagers draw the adult
+  body until the child bodies land). `art-body.ts` has one compositor, `paintBody`, for the
+  player and the villagers (hairstyle is a parameter); `paintVillagers` makes one texture
+  `villager-<id>` per villager (16 frames `<dir>-<n>`). Only hair-short is eager at boot;
+  the styles the villagers wear load on demand (`hairSheets` in `art-sheets.ts`, called by
+  `BootScene`). Sprites in `farm-walkers.ts` face and walk by movement; portraits, heart events,
+  the wedding and the pet arrival use the `down-0` frame. Outfits are unused (ruling 20).
+  Review sheet: `scripts/villager-review.mjs` writes `art-source/build/review/villagers-bodies-4x.png`.
 
 ## Rulings on the open items (owner, 2026-12-04)
 

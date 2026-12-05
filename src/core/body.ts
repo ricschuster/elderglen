@@ -35,30 +35,6 @@ export function parseBodyId(s: string | null | undefined): BodyId {
   return BODY_IDS.find((b) => b === s) ?? DEFAULT_BODY;
 }
 
-/** Layers back to front. The hat is a separate sprite, so it is not here. */
-export const BODY_LAYERS = [
-  "hair-short-back",
-  "body",
-  "boots",
-  "trousers",
-  "shirt",
-  "hair-short-front",
-] as const;
-export type BodyLayer = (typeof BODY_LAYERS)[number];
-
-/** Which look colour a layer takes. */
-export const LAYER_LOOK: Record<
-  BodyLayer,
-  "skin" | "hair" | "shirt" | "pants" | "boots"
-> = {
-  "hair-short-back": "hair",
-  body: "skin",
-  boots: "boots",
-  trousers: "pants",
-  shirt: "shirt",
-  "hair-short-front": "hair",
-};
-
 export interface BodyFrame {
   /** The drawn direction: left is the right frame mirrored by the caller. */
   dir: BodyDir;

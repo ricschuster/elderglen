@@ -1,7 +1,10 @@
 import Phaser from "phaser";
+import { villagerHairPairs } from "../core/villager-look";
 import { DEBUG_TOOLS } from "../core/debugtools";
+import { noteLayerMeta } from "./art-body";
 import {
   artSheets,
+  hairSheets,
   artSources,
   glimpseArtOff,
   registerSheets,
@@ -30,6 +33,25 @@ export class BootScene extends Phaser.Scene {
 
   create(): void {
     registerSheets(this, this.sheets);
+    // The hairstyles the villagers wear load on demand, then the game goes on.
+    void hairSheets(villagerHairPairs())
+      .then((extra) => {
+        if (extra.length === 0) return this.finish();
+        for (const s of extra) {
+          this.load.image(sheetTextureKey(s), s.url);
+          const f = s.file as { ramp?: string; tones?: string[] };
+          noteLayerMeta(s.name.replace(/^people-[a-z]+-[mf]-/, ""), f);
+        }
+        this.load.once("complete", () => {
+          registerSheets(this, extra);
+          this.finish();
+        });
+        this.load.start();
+      })
+      .catch(() => this.finish());
+  }
+
+  private finish(): void {
     if (DEBUG_TOOLS)
       (window as unknown as Record<string, unknown>).farmArt = () => ({
         glimpseOff: glimpseArtOff(),

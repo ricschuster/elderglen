@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { portraitOrigin, PORTRAIT_CROP } from "../core/portrait";
-import { paintPeople, villagerKey } from "./art-people";
+import { paintVillagers } from "./art-body";
+import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 
 /**
  * A crude villager portrait (note 102): the head and shoulders of the
@@ -18,7 +19,7 @@ export function addPortrait(
 ): Phaser.GameObjects.GameObject[] {
   const key = villagerKey(id);
   // Textures are global, but the farm scene may not have painted them yet.
-  if (!scene.textures.exists(key)) paintPeople(scene);
+  if (!scene.textures.exists(key)) paintVillagers(scene);
   scene.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
   const bg = scene.add
     .rectangle(x, y, boxPx, boxPx, met ? 0x2c3b34 : 0x262626)
@@ -26,7 +27,7 @@ export function addPortrait(
     .setStrokeStyle(2, met ? 0xffe9a0 : 0x666666, 0.9);
   const o = portraitOrigin(x, y, boxPx);
   const img = scene.add
-    .image(o.x, o.y, key)
+    .image(o.x, o.y, key, VILLAGER_IDLE_FRAME)
     .setOrigin(0)
     .setScale(o.scale)
     .setCrop(
