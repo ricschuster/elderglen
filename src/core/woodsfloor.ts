@@ -27,6 +27,9 @@ export const WOODS_FLOOR = {
   /** A pool's half width as a share of the crown, its height as a share of that. */
   poolShare: 0.5,
   poolFlat: 0.45,
+  /** A field clump's pool (step 6 T3): darkness at its deepest, and a lone tree's share. */
+  clumpDark: 0.66,
+  loneShare: 0.7,
 } as const;
 
 /** The tint's strength at full floor strength, by the ground it falls on (K8 tints). */
@@ -152,9 +155,106 @@ function poolField(
 }
 
 /**
+ * The pool under one field clump (note 125 step 6 T3): the union of its trees' ovals, joined
+ * along a spanning tree of the trunks so the clump stands on one patch, not separate ovals.
+ * 1 at a trunk base (or along a joining line), falling to 0 at the rim; 0 outside. A lone
+ * tree gets a smaller oval.
+ */
+export function clumpPool(
+  w: number,
+  h: number,
+  members: readonly FloorTree[],
+  into: Float32Array = new Float32Array(w * h),
+): Float32Array {
+  const share = members.length === 1 ? WOODS_FLOOR.loneShare : 1;
+  const ov = members.map((t) => {
+    const rx = Math.max(t.crown * WOODS_FLOOR.poolShare * share, 6);
+    return { x: t.x, y: t.y + 1, rx, ry: rx * WOODS_FLOOR.poolFlat };
+  });
+  // Prim's spanning tree over the trunks: every member is joined to the clump.
+  const links: [number, number][] = [];
+  const inTree = new Set([0]);
+  while (inTree.size < ov.length) {
+    let best: [number, number] | undefined;
+    let bd = Infinity;
+    for (const a of inTree)
+      for (let b = 0; b < ov.length; b++) {
+        if (inTree.has(b)) continue;
+        const d = Math.hypot(ov[a]!.x - ov[b]!.x, ov[a]!.y - ov[b]!.y);
+        if (d < bd) {
+          bd = d;
+          best = [a, b];
+        }
+      }
+    links.push(best!);
+    inTree.add(best![1]);
+  }
+  const rim = (o: { x: number; y: number; rx: number; ry: number }, a = 0) =>
+    [o.x - o.rx - a, o.y - o.ry - a, o.x + o.rx + a, o.y + o.ry + a] as const;
+  const stamp = (
+    x0: number,
+    y0: number,
+    x1: number,
+    y1: number,
+    at: (x: number, y: number) => number,
+  ) => {
+    for (
+      let y = Math.max(0, Math.floor(y0));
+      y <= Math.min(h - 1, Math.ceil(y1));
+      y++
+    )
+      for (
+        let x = Math.max(0, Math.floor(x0));
+        x <= Math.min(w - 1, Math.ceil(x1));
+        x++
+      ) {
+        const p = at(x + 0.5, y + 0.5);
+        if (p > into[y * w + x]!) into[y * w + x] = p;
+      }
+  };
+  for (const o of ov) {
+    const [x0, y0, x1, y1] = rim(o);
+    stamp(x0, y0, x1, y1, (x, y) => {
+      const dx = (x - o.x) / o.rx;
+      const dy = (y - o.y) / o.ry;
+      return 1 - dx * dx - dy * dy;
+    });
+  }
+  for (const [a, b] of links) {
+    const A = ov[a]!;
+    const B = ov[b]!;
+    const [ax0, ay0, ax1, ay1] = rim(A);
+    const [bx0, by0, bx1, by1] = rim(B);
+    const sx = B.x - A.x;
+    const sy = B.y - A.y;
+    const len2 = sx * sx + sy * sy || 1;
+    stamp(
+      Math.min(ax0, bx0),
+      Math.min(ay0, by0),
+      Math.max(ax1, bx1),
+      Math.max(ay1, by1),
+      (x, y) => {
+        const t = Math.min(
+          Math.max(((x - A.x) * sx + (y - A.y) * sy) / len2, 0),
+          1,
+        );
+        const rx = A.rx + (B.rx - A.rx) * t;
+        const ry = A.ry + (B.ry - A.ry) * t;
+        const dx = (x - (A.x + sx * t)) / rx;
+        const dy = (y - (A.y + sy * t)) / ry;
+        return 1 - dx * dx - dy * dy;
+      },
+    );
+  }
+  return into;
+}
+
+/**
  * The floor's strength on a `w` by `h` pixel box, 0 (none) to 1 in `WOODS_FLOOR.steps`
  * steps: deep under the woods (`wood`, 1 on wood pixels), deeper in the tree pools,
- * lighter in the gaps, fading over the fringe. Nothing past `fringeMax` from the woods.
+ * lighter in the gaps, fading over the fringe. Nothing past `fringeMax` from the woods,
+ * except under a field clump (`clumps`, step 6 T3): one shared deep pool each, with the same
+ * dapple and blotch.
  */
 export function woodsFloor(
   w: number,
@@ -162,37 +262,60 @@ export function woodsFloor(
   wood: Uint8Array,
   trees: readonly FloorTree[],
   seed: number,
+  clumps: readonly (readonly FloorTree[])[] = [],
 ): Float32Array {
   const F = WOODS_FLOOR;
   const dist = woodDistance(wood, w, h, F.fringeMax + 1);
   const pools = poolField(w, h, trees);
+  const clump = new Float32Array(w * h);
+  for (const c of clumps) if (c.length > 0) clumpPool(w, h, c, clump);
   const out = new Float32Array(w * h);
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
       const i = y * w + x;
       const d = dist[i]!;
-      if (d >= F.fringeMax) continue;
-      let base = 1;
-      if (d > 0) {
-        const reach =
-          F.fringeMin +
-          (F.fringeMax - F.fringeMin) * floorNoise(x, y, F.reachCell, seed);
-        if (d >= reach) continue;
-        base = Math.pow(1 - d / reach, 1.4);
-      }
+      const cp = Math.min(Math.max(clump[i]!, 0) * 2, 1) ** 0.9;
+      if (d >= F.fringeMax && cp <= 0) continue;
       const dapple = 0.72 + 0.4 * floorNoise(x, y, F.dappleCell, seed + 1);
-      const shade = Math.min(base * dapple, 1);
-      const pool = shade > 0.15 ? Math.max(pools[i]!, 0) : 0;
-      const light =
-        Math.min(
-          Math.max(floorNoise(x, y, F.lightCell, seed + 2) - 0.35, 0) * 1.5,
-          1,
-        ) *
-        (1 - pool);
-      const dark = Math.min(
-        Math.max(F.base * shade + F.pool * pool - F.lift * light * shade, 0),
-        F.max,
+      const lightNoise = Math.min(
+        Math.max(floorNoise(x, y, F.lightCell, seed + 2) - 0.35, 0) * 1.5,
+        1,
       );
+      let dark = 0;
+      if (d < F.fringeMax) {
+        let base = 1;
+        if (d > 0) {
+          const reach =
+            F.fringeMin +
+            (F.fringeMax - F.fringeMin) * floorNoise(x, y, F.reachCell, seed);
+          base = d >= reach ? 0 : Math.pow(1 - d / reach, 1.4);
+        }
+        const shade = Math.min(base * dapple, 1);
+        if (shade > 0) {
+          const pool = shade > 0.15 ? Math.max(pools[i]!, 0) : 0;
+          dark = Math.min(
+            Math.max(
+              F.base * shade +
+                F.pool * pool -
+                F.lift * lightNoise * (1 - pool) * shade,
+              0,
+            ),
+            F.max,
+          );
+        }
+      }
+      if (cp > 0)
+        dark = Math.max(
+          dark,
+          Math.min(
+            Math.max(
+              F.clumpDark * cp * dapple - F.lift * lightNoise * cp * 0.5,
+              0,
+            ),
+            F.max,
+          ),
+        );
+      if (dark <= 0) continue;
       const k = (dark / F.max) * F.steps;
       const step = Math.floor(k);
       const frac = k - step;

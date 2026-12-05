@@ -63,6 +63,11 @@ for (let y = 0; y < json.height; y++)
     if (((x - 64) / 10) ** 2 + ((y - 50) / 7) ** 2 < 1.35)
       grid.keep[y * w + x] = 1;
 
+// The cottage footprint (x 57 to 67, y 5 to 11, C3) and its one tile ring: no litter lies
+// there (tests/cottage.test.ts). The footprint itself is already blocked ground.
+for (let y = 4; y <= 12; y++)
+  for (let x = 56; x <= 68; x++) grid.forbidden[y * w + x] = 1;
+
 const KINDS = { twig: "twig", weed: "weed", rock: "stone" };
 const markers = json.layers.find((l) => l.name === "markers").objects;
 const litter = markers.filter(

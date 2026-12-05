@@ -68,6 +68,7 @@ import {
   type MeadowMap,
 } from "../core/meadows";
 import { grownArtKey, treeArtOf } from "../core/treeart";
+import { clumpGroups } from "../core/treeclumps";
 import { leafLitter, LITTER_STAMPS } from "../core/litter";
 import type { TreeKind } from "../core/map";
 import {
@@ -1425,12 +1426,42 @@ function woodsFloorField(
       mask,
       trees,
       seedOf(env.mapId + ":woods"),
+      fieldClumps(env, ox, oy),
     ),
     w: gw * ts,
     h: gh * ts,
     ox,
     oy,
   };
+}
+
+/**
+ * The farm's free standing trees (the `markers` layer's `tree` objects) as clumps of floor
+ * trees (note 125 step 6 T3): each clump stands on one shared pool. A tree drawn with
+ * no art yet (a kind without a sheet) is left out.
+ */
+function fieldClumps(env: MapArtEnv, ox: number, oy: number): FloorTree[][] {
+  const markers = env.json.layers.find((l) => l.name === "markers");
+  const placed: { x: number; y: number; tree: FloorTree }[] = [];
+  for (const o of markers?.objects ?? []) {
+    if (o.type !== "tree") continue;
+    const kind = o.properties?.find((q) => q.name === "kind")?.value;
+    const art = treeArtOf(kind as TreeKind | undefined);
+    if (!env.scene.textures.exists(grownArtKey(art, env.season))) continue;
+    const tx = Math.floor(o.x / env.ts);
+    const ty = Math.floor(o.y / env.ts);
+    placed.push({
+      x: tx,
+      y: ty,
+      tree: floorTreeOf(
+        env,
+        { x: tx, y: ty, kind: art, flip: false, dx: 0, dy: 0 },
+        ox,
+        oy,
+      ),
+    });
+  }
+  return clumpGroups(placed).map((g) => g.map((i) => placed[i]!.tree));
 }
 
 /** A wood tree's trunk base and crown width for the floor, as `trunkBase` finds it. */
