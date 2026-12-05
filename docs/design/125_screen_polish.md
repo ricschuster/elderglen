@@ -189,9 +189,12 @@ and the grey copy.
    biggest shape in the yard but still a thatched cottage, with a shape pass, a bigger
    footprint on the farm map and the yard items around it moved; key frame 1 updated with
    the tree masses. One footprint for every house tier: an upgrade changes the cottage's
-   detail, not its outline (Stardew's wiki pictures of upgrades 1 to 3 show one outline;
-   its starting house not checked). Today the cottage sprite draws at tier 0 only
-   (`src/core/cottage.ts`), so the tiers' looks come with this job.
+   detail, not its outline (checked 2026-12-05 from the owner's wiki pictures: Stardew's
+   starting house and upgrades 1 to 3 share one outline, about as tall as wide). At least
+   one upper floor (owner, 2026-12-05): the cottage grows taller, a full storey under the
+   thatch or a roof storey with dormers and a chimney, not only wider; the 10 by 7 target
+   is about the ground footprint, the picture is taller. Today the cottage sprite draws at
+   tier 0 only (`src/core/cottage.ts`), so the tiers' looks come with this job.
 
 Then the whole number default zoom (answer 2), and key frame 2 (the village or the HUD).
 
