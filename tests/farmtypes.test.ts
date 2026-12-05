@@ -109,6 +109,19 @@ describe("a new game by farm type", () => {
     expect(deserialize(JSON.stringify(raw))!.look).toEqual(DEFAULT_LOOK);
   });
 
+  it("saves the pet and loads old saves with a fresh one", () => {
+    const g = startGame("standard", Math.random);
+    g.pet.arrived = true;
+    g.pet.name = "Pip";
+    g.pet.friendship = 340;
+    g.pet.bowlFull = true;
+    const back = deserialize(serialize(g))!;
+    expect(back.pet).toEqual(g.pet);
+    const raw = JSON.parse(serialize(g));
+    delete raw.pet;
+    expect(deserialize(JSON.stringify(raw))!.pet.arrived).toBe(false);
+  });
+
   it("is Standard unless told otherwise", () => {
     expect(newGame().farmType).toBe("standard");
     expect(startGame().inventory.count(seedId("parsnip"))).toBe(15);

@@ -14,6 +14,7 @@ import {
   saveAnimals,
   type AnimalsState,
 } from "./animals";
+import { loadPet, newPet, savePet, type PetState } from "./pet";
 import { Day } from "./day";
 import { Farm } from "./farm";
 import { Trees, type Tree } from "./trees";
@@ -210,6 +211,8 @@ export interface WorldState {
   houseRenos: string[];
   /** The coop, its animals and the hay silo (note 23). */
   animals: AnimalsState;
+  /** The one pet of the farm (note 122). */
+  pet: PetState;
   /** Today's weather. */
   weather: Weather;
   /** Tomorrow's weather, known a day ahead (the forecast). */
@@ -351,6 +354,7 @@ export function newGame(
     houseBuild: undefined,
     houseRenos: [],
     animals: newAnimals(),
+    pet: newPet(),
     weather: "sunny",
     tomorrow: "sunny",
     endSeen: false,
@@ -524,6 +528,8 @@ interface SaveData {
   houseRenos?: string[];
   /** Absent in saves made before animals. */
   animals?: AnimalsState;
+  /** Absent in saves made before the pet. */
+  pet?: unknown;
   weather: Weather;
   /** Absent in saves made before the forecast existed. */
   tomorrow?: Weather;
@@ -812,6 +818,7 @@ export function serialize(
     houseBuild: g.houseBuild ? { ...g.houseBuild } : undefined,
     houseRenos: [...g.houseRenos],
     animals: saveAnimals(g.animals),
+    pet: savePet(g.pet),
     weather: g.weather,
     tomorrow: g.tomorrow,
     endSeen: g.endSeen,
@@ -1359,6 +1366,7 @@ export function deserialize(text: string): GameState | undefined {
       g.houseBuild = { tier, daysLeft };
   }
   g.animals = loadAnimals(raw.animals);
+  g.pet = loadPet(raw.pet);
   if (WEATHERS.includes(raw.tomorrow as Weather))
     g.tomorrow = raw.tomorrow as Weather;
   g.endSeen = raw.endSeen === true;

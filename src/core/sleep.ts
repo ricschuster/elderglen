@@ -20,6 +20,7 @@ import {
   endDay as animalsEndDay,
   type AnimalNews,
 } from "./animals";
+import { endDayPet } from "./pet";
 import { advancePonds, pondNews, pondNight } from "./pond";
 import { checkAchievements } from "./achievements";
 import { SUMMIT_ACHIEVEMENT } from "./summit";
@@ -236,6 +237,8 @@ export function sleep(
   g.weather = g.tomorrow;
   const next = dateOf(g.day.clock.day + 1);
   g.tomorrow = rollWeather(next.season, next.dayOfSeason, random);
+  // The pet: bowl points for a dry morning, the bowl empties or rain fills it (note 122).
+  endDayPet(g);
   if (isRaining(g.weather)) {
     g.farm.waterAll();
     rainOnPots(g);
