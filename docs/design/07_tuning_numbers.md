@@ -1125,3 +1125,10 @@ All in `src/content/night-market.json`. Open 17:00 to 24:00, Winter 16 to 18.
   first three, and so on).
 - Crowd: 18 people stand at their spots only inside their window (children 18:00 to
   20:00, Hattie 18:00 to 24:00, the rest 18:00 to 22:00 with the exceptions in note 14).
+
+## The pet (note 122, settled 2026-12-04, not built)
+
+Arrival the first morning without rain from day 3. Friendship 0 to 1,000: +12 for the
+first petting of a day, +6 the next morning for a bowl filled the day before (not on a
+rainy morning), no loss for neglect (Stardew's numbers). Gifts at 1,000 only: 20 percent
+on the first petting of a day, one item from the kind's list (placeholder lists in note 122).
