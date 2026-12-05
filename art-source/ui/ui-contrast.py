@@ -9,14 +9,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import px  # noqa: E402
 
-INK = {"ink": 0x3D211F, "inkSoft": 0x806047, "danger": 0x853118, "gold": 0x946221,
+INK = {"ink": 0x3D211F, "inkSoft": 0x6b4a33, "danger": 0x853118, "gold": 0x946221,
        "light": 0xF7F2E1}
 # (what, text colour, piece, pixel [x, y] of the face the text sits on)
 PAIRS = [
     ("date, time (30 px)", "ink", "ui-inset", (4, 4)),
     ("money digits (40 px)", "danger", "ui-clock", (8, 8)),
     ("tooltip and hint text", "ink", "ui-tooltip", (5, 5)),
-    ("slot count / small text", "inkSoft", "ui-inset", (4, 4)),
+    ("small text on inset", "inkSoft", "ui-inset", (4, 4)),
+    ("small text on vellum", "inkSoft", "ui-tooltip", (5, 5)),
+    ("E / H tag chip", "ink", "ui-tooltip", (5, 5)),
+    ("map label chip", "ink", "ui-tooltip", (5, 5)),
 ]
 
 

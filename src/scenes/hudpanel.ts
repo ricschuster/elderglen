@@ -133,11 +133,12 @@ export class HudPanel {
     this.date = scene.add.text(0, 0, "", PANEL_TEXT).setOrigin(0.5);
     this.time = scene.add.text(0, 0, "", PANEL_TEXT).setOrigin(0.5);
     this.gold = scene.add.text(0, 0, "", MONEY_TEXT).setOrigin(0, 0.5);
+    // Ink on a vellum chip (the tooltip's face) so the letter reads on any ground.
     const tag = {
       ...TEXT.body,
-      color: INK.light,
-      stroke: INK.outline,
-      strokeThickness: 2,
+      color: INK.ink,
+      backgroundColor: "#d9caad",
+      padding: { x: 4, y: 0 },
     };
     this.energyBar = this.makeBar(scene);
     this.healthBar = this.makeBar(scene);

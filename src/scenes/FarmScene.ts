@@ -409,7 +409,7 @@ import {
 } from "./farm-combat";
 import { RemotePlayerLayer } from "./remoteplayers";
 import { installDebugHooks, type DebugContext } from "./farm-debug";
-import { TEXT } from "./ui-kit";
+import { INK, TEXT } from "./ui-kit";
 
 /** How far the rider is drawn above the ground, so the horse shows under them. */
 const RIDER_LIFT = 6;
@@ -1535,24 +1535,32 @@ export class FarmScene extends Phaser.Scene {
    * touch (about half a second, no travel). Shown in the HUD's tooltip.
    */
   private initWorldTips(): void {
+    // Only hide a tip this code showed: the HUD's slot tooltips are its own.
+    let shown = false;
+    const hideOwn = (): void => {
+      if (!shown) return;
+      shown = false;
+      this.hud.hideTip();
+    };
     const tipAt = (p: Phaser.Input.Pointer): void => {
-      if (this.hud.covers(p.x, p.y) || this.leaving) return this.hud.hideTip();
+      if (this.hud.covers(p.x, p.y) || this.leaving) return hideOwn();
       const t = tileAtPointer(this, p);
       const chest = this.state.chests.get(this.mapId, t.x, t.y);
       if (chest) {
         const cam = this.cameras.main;
+        shown = true;
         this.hud.showTipOver(
           placedChestTip(chest),
           tileScreenRect(t.x, t.y, this.map.tileSize, cam.worldView, cam.zoom),
         );
-      } else this.hud.hideTip();
+      } else hideOwn();
     };
     let timer: Phaser.Time.TimerEvent | undefined;
     let from = { x: 0, y: 0 };
     const stop = (): void => {
       timer?.remove();
       timer = undefined;
-      this.hud.hideTip();
+      hideOwn();
     };
     const onMove = (p: Phaser.Input.Pointer): void => {
       if (!p.wasTouch) return tipAt(p);
@@ -3508,9 +3516,10 @@ export class FarmScene extends Phaser.Scene {
       const label = this.add
         .text(t.x, t.y + offsets[i]!, t.text, {
           ...TEXT.small,
-          color: "#ffffff",
-          backgroundColor: "#000000aa",
-          padding: { x: 2, y: 1 },
+          // Ink on vellum (the kit's tooltip face) so it reads on any ground.
+          color: INK.ink,
+          backgroundColor: "#d9caad",
+          padding: { x: 4, y: 2 },
         })
         .setOrigin(0.5, 1)
         .setDepth(900)

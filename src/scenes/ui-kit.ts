@@ -34,7 +34,7 @@ export function fontPx(multiple: number): Style {
  */
 export const COLOR = {
   ink: 0x3d211f,
-  inkSoft: 0x806047,
+  inkSoft: 0x6b4a33,
   gold: 0x946221,
   danger: 0x853118,
   good: 0x265434,

@@ -352,3 +352,11 @@ real illuminated letter set would replace it; the player's heart event lines hav
   pass is still to come. Contrast, from `art-source/ui/ui-contrast.py` (WCAG, text on the face
   it sits on): date and time ink on inset 9.45; money digits danger on clock face 5.31; tooltip
   ink 9.06; small text (`inkSoft` on vellum) 3.69, under 4.5, left for the next package.
+
+- **P2, HUD fixes (2026-12-05).** The can's water meter is now a 2 art pixel strip on the slot's
+  lower edge (12 art pixels wide at full), so the icon shows whole. The toolbar tooltip no
+  longer vanishes: the world tip in `FarmScene.initWorldTips` hid any tip on every pointer move
+  over the HUD; it now hides only a tip it showed itself. Contrast: `inkSoft` is now `#6b4a33`
+  (dirt 1), 5.12:1 on the inset and 4.90:1 on vellum (was 3.69); the E and H tags and the map
+  labels ("Cart") sit on a vellum chip with ink text (9.06:1). Slot stack counts stay light with a
+  dark outline over the slot face, not measured. `ui-contrast.py` has the new pairs.
