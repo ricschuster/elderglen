@@ -1,0 +1,27 @@
+{
+  "comment": "Cottage 2 (note 125 step 6, K9), tier 0, objects/cottage.png and cottage-winter.png, seeded by objects/legacy/cottage2-seed.py. All numbers in the picture's pixels. Lit panes are 8 by 4 by their top left. Tier spots are rects kept clean for overlays.",
+  "width": 160,
+  "height": 145,
+  "doorX": 80,
+  "baseRow": 140,
+  "anchor": { "x": 80, "y": 144 },
+  "doorstep": { "x": 69, "y": 140, "w": 23, "h": 5 },
+  "solid": { "x": 2, "y": 33, "w": 156, "h": 112 },
+  "smoke": { "x": 106, "y": 1 },
+  "windows": [
+    { "x": 37, "y": 117 },
+    { "x": 117, "y": 117 }
+  ],
+  "butt": { "x": 6, "feetY": 143, "w": 15, "h": 19 },
+  "woodpile": { "x": 136, "feetY": 143, "w": 18, "h": 12 },
+  "tiers": {
+    "secondChimney": { "x": 46, "y": 2, "w": 11, "h": 29, "tier": 1, "smoke": { "x": 51, "y": 1 } },
+    "windowBox": { "x": 111, "y": 124, "w": 19, "h": 6, "tier": 1, "note": "under the right ground window's sill" },
+    "dormers": [
+      { "x": 37, "y": 84, "tier": 2, "note": "lit panes of the left roof storey window" },
+      { "x": 117, "y": 84, "tier": 2, "note": "lit panes of the right roof storey window" }
+    ],
+    "cellarHatch": { "x": 50, "y": 130, "w": 16, "h": 10, "tier": 3, "note": "wall foot between the left window and the door" },
+    "plinth": { "x": 4, "y": 134, "w": 152, "h": 7, "tier": 3, "note": "the wall foot band, today the worn ochre foot" }
+  }
+}
