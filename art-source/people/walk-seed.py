@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""walk-seed: the down and up walk rows for the ten bodies of note 121 (issue #1056, package 3a).
+"""FROZEN: the down and up rows of the sheets in art-source/people/walk/ carry the shape pass of
+2026-12-04 (issue #1056, package 3d: the wizard's legs apart, the dwarf's hands clear of the boots).
+They are the source now. Do not rerun this seed into walk/, not even with --force: it refuses.
+
+walk-seed: the down and up walk rows for the ten bodies of note 121 (issue #1056, package 3a).
 
 Writes one indexed sheet per layer for each body into art-source/people/walk/<people>-<f|m>/:
 64 by 108, four frames by three rows of 16 by 36 cells (ruling 15), rows down, right and up,
@@ -329,6 +333,9 @@ def main():
     ap.add_argument("--force", action="store_true", help="write over existing PNGs")
     ap.add_argument("--out", default=OUT, help="folder to write to (a trial)")
     a = ap.parse_args()
+    if os.path.abspath(a.out) == os.path.abspath(OUT):
+        sys.exit("walk-seed is FROZEN: the down and up rows in walk/ carry the shape pass (3d) and "
+                 "are the source; it refuses even with --force (--out writes a trial elsewhere)")
     sheets = build()
     n = 0
     for name, layers in sheets.items():

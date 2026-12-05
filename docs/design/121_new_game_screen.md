@@ -154,6 +154,9 @@ screen without the farm name, farm type and pet.
   thin straight legs, the dwarf is barrel-chested with cuffs as broad as its hands, the elf's
   pointed ear sits on the side of the head (it is cut into the elf's hair layer, so other hairs
   need the same cut), the halfling's arm crosses over its belly, and lifted heels get a sole.
+- **Walk, down and up shape pass (2026-12-04, issue #1056 package 3d):** the wizard's lifted leg is
+  widened to sit straight over its boot beside the planted one, and the dwarf's hands are trimmed
+  clear of the boot tops; `walk-seed.py` is frozen, so the walk sheets are now the source.
 
 ## Rulings on the open items (owner, 2026-12-04)
 
