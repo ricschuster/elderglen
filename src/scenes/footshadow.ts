@@ -1,7 +1,7 @@
 import type Phaser from "phaser";
 import { crownShadowSize } from "../core/shadow";
 import { artAnchor } from "./art-sheets";
-import { ensureShadowOval } from "./shadows";
+import { ensureShadowOval, tintAt } from "./shadows";
 
 /**
  * Foot shadows (note 119 decision 5, note 120 package 33b): a translucent dark oval on the
@@ -18,11 +18,17 @@ export function footShadowKey(
   scene: Phaser.Scene,
   size: ShadowSize,
   crownWidth?: number,
+  at?: { x: number; y: number },
 ): string {
   const { width, height } = crownShadowSize(
     crownWidth ?? (size === "tree" ? 48 : 20),
   );
-  return ensureShadowOval(scene, width, height);
+  return ensureShadowOval(
+    scene,
+    width,
+    height,
+    at ? tintAt(at.x, at.y) : "grass",
+  );
 }
 
 /**

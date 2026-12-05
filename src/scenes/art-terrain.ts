@@ -81,6 +81,8 @@ import {
   SOUTH_EXIT_MAP,
 } from "../core/southexit";
 import { footShadowKey, SHADOW_DROP, trunkBase } from "./footshadow";
+import { setShadowGround } from "./shadows";
+import type { GroundClass } from "../core/shadow";
 import {
   mapCanvas,
   TILE,
@@ -95,6 +97,27 @@ import {
   SoilLayer,
   type GrassToner,
 } from "./soil-layer";
+
+/** Tell the shadows what ground lies where (note 125 K8): grass, dirt or path, else the map's own. */
+function setGroundForShadows(env: MapArtEnv): void {
+  const class_ = (x: number, y: number): GroundClass => {
+    const id = env.tile(x, y);
+    if (id === TILE.grass || id === TILE.flowers) return "grass";
+    if (id === TILE.earth) return "dirt";
+    if (id === TILE.path) return "path";
+    return "other";
+  };
+  let grassy = false;
+  for (let y = 0; y < env.height && !grassy; y++)
+    for (let x = 0; x < env.width && !grassy; x++)
+      grassy = class_(x, y) === "grass";
+  setShadowGround(
+    class_,
+    env.ts,
+    snowCoversGround(env.season),
+    grassy ? "grass" : "dirt",
+  );
+}
 
 /**
  * The land under the sky: grass, flowers, paths, water, bare earth and the trees drawn
@@ -220,6 +243,7 @@ function sheetPieces(env: MapArtEnv, prefix: string): Set<string> {
  * placeholders are stamped.
  */
 function paintGround(env: MapArtEnv, patch = false): boolean {
+  if (!patch) setGroundForShadows(env);
   if (!hasGlimpseArt(env.season) || (!patch && !isFarmMap(env.mapId)))
     return false;
   const { width, height, ts } = env;
@@ -1071,7 +1095,10 @@ function addWoodTree(env: MapArtEnv, t: WoodTree): void {
     .image(
       base.x,
       base.y + SHADOW_DROP,
-      footShadowKey(env.scene, "tree", tree.displayWidth),
+      footShadowKey(env.scene, "tree", tree.displayWidth, {
+        x: base.x,
+        y: base.y + SHADOW_DROP,
+      }),
     )
     .setDepth(DEPTH.decal);
   tree.setData(WOOD_SHADOW_DATA, shadow);

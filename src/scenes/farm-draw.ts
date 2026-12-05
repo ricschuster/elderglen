@@ -127,6 +127,21 @@ import type { TouchMotion } from "./touch";
 // Drawing methods of the farm scene, moved out of FarmScene.ts (note 106, step 5).
 // Each takes the scene as its first argument.
 
+/**
+ * A soft ground shadow under a standing picture (note 125 step 3, K4): a little narrower than
+ * the picture, where it meets the ground, so it never floats. Returns the picture.
+ */
+function standing(
+  farm: FarmScene,
+  image: Phaser.GameObjects.Image,
+  foot = Math.min(Math.max(Math.round(image.width * 0.7), 8), 24),
+): Phaser.GameObjects.Image {
+  const shadow = footShadow(farm, image.x, image.y - 1, foot);
+  farm.uiCamera.ignore(shadow);
+  farm.sprites.push(shadow);
+  return image;
+}
+
 /** Draw plots, crops and forage on the tiles. */
 export function drawGround(farm: FarmScene): void {
   farm.ground.clear();
@@ -170,8 +185,11 @@ export function drawGround(farm: FarmScene): void {
     );
     // A boulder (26 by 21 since step 11.8a) stands centred on its tile and spills a little
     // onto its neighbours; a small stone sits a little off its tile's middle.
-    if (!boulder) nudge(image, r.x, r.y);
-    else
+    if (!boulder) {
+      nudge(image, r.x, r.y);
+      // A small stone gets a small shadow; pebble clusters (flat litter) none.
+      if (!/pebbles/.test(image.texture.key)) standing(farm, image, 10);
+    } else
       objectShadow(farm, image.texture.key, (r.x + 0.5) * ts, (r.y + 1) * ts);
   }
   if (farm.floor !== undefined) {
@@ -182,7 +200,7 @@ export function drawGround(farm: FarmScene): void {
   }
   if (isHouseMap(farm.mapId)) farm.drawDecor();
   for (const p of farm.state.furniture.each(farm.mapId))
-    put(p.x, p.y, furnitureKey(p.id));
+    standing(farm, put(p.x, p.y, furnitureKey(p.id)));
   // The lever of dangerous mode: a ladder-like post, red while the mode is on (placeholder art).
   for (const s of farm.map.services)
     if (s.kind === LEVER_KIND)
@@ -191,20 +209,25 @@ export function drawGround(farm: FarmScene): void {
       );
   for (const s of farm.map.services)
     if (s.kind === "camp-chest")
-      put(
-        s.x,
-        s.y,
-        farm.campScreenOpen ? chestOpenKey("big-chest") : chestKey("big-chest"),
+      standing(
+        farm,
+        put(
+          s.x,
+          s.y,
+          farm.campScreenOpen
+            ? chestOpenKey("big-chest")
+            : chestKey("big-chest"),
+        ),
       );
   for (const c of farm.state.chests.each(farm.mapId)) {
-    const img = put(c.x, c.y, chestKey(c.id));
+    const img = standing(farm, put(c.x, c.y, chestKey(c.id)));
     if (c.colour) img.setTint(CHEST_COLOURS[c.colour - 1]!);
   }
   for (const l of farm.state.placed.each(lightMapKey(farm.mapId))) {
     if (isFarmDecor(l.id))
       for (const t of decorTiles(l.id, l.x, l.y))
-        put(t.x, t.y, farmDecorKey(l.id));
-    else put(l.x, l.y, lightKey(l.id));
+        standing(farm, put(t.x, t.y, farmDecorKey(l.id)));
+    else standing(farm, put(l.x, l.y, lightKey(l.id)));
   }
   if (isFarmMap(farm.mapId))
     for (const p of farm.state.placed.each(lightMapKey(farm.mapId)))
@@ -215,12 +238,12 @@ export function drawGround(farm: FarmScene): void {
     if (p.catch) put(p.x, p.y, POT_READY_KEY);
   }
   for (const c of farm.state.casks.each(farm.mapId)) {
-    put(c.x, c.y, machineKey(CASK));
+    standing(farm, put(c.x, c.y, machineKey(CASK)));
     if (caskDone(farm.state, c)) put(c.x, c.y, MACHINE_READY_KEY);
   }
   for (const m of farm.state.indoorMachines.each()) {
     if (m.map !== farm.mapId) continue;
-    put(m.x, m.y, machineKey(m.id));
+    standing(farm, put(m.x, m.y, machineKey(m.id)));
     if (jobDone(farm.state, m)) put(m.x, m.y, MACHINE_READY_KEY);
   }
   if (farm.mapId === CAVE_MAP) drawCave(farm, put);
@@ -442,7 +465,7 @@ export function drawSoil(
   const here = farm.store;
   for (const s of here.sprinklers.each()) put(s.x, s.y, sprinklerKey(s.id));
   for (const t of here.fruitTrees.each()) {
-    put(t.x, t.y, fruitTreeKey(fruitStageOf(t.age)));
+    standing(farm, put(t.x, t.y, fruitTreeKey(fruitStageOf(t.age))), 10);
     if (t.fruit > 0) put(t.x, t.y, fruitOnTreeKey(t.id));
   }
   // Placeholder art: the fruit tree sprites, tinted green (note 97).
@@ -450,7 +473,11 @@ export function drawSoil(
   for (const b of here.teaBushes.each())
     touch?.register(
       `b:${tileKey(b.x, b.y)}`,
-      put(b.x, b.y, fruitTreeKey(teaStageOf(b.age) * 2)).setTint(0x7fd66a),
+      standing(
+        farm,
+        put(b.x, b.y, fruitTreeKey(teaStageOf(b.age) * 2)).setTint(0x7fd66a),
+        10,
+      ),
       "bush",
     );
   drawGardenPots(farm, put);
@@ -531,7 +558,7 @@ export function drawWorld(
     if (twigs) nudge(image, t.x, t.y);
   }
   for (const m of farm.state.machines.each()) {
-    put(m.x, m.y, machineKey(m.id));
+    standing(farm, put(m.x, m.y, machineKey(m.id)));
     if (jobDone(farm.state, m)) put(m.x, m.y, MACHINE_READY_KEY);
   }
   const ts = farm.map.tileSize;
@@ -543,7 +570,11 @@ export function drawWorld(
     crownWidth?: number,
   ) => {
     const image = farm.add
-      .image(x, y + SHADOW_DROP, footShadowKey(farm, size, crownWidth))
+      .image(
+        x,
+        y + SHADOW_DROP,
+        footShadowKey(farm, size, crownWidth, { x, y: y + SHADOW_DROP }),
+      )
       .setDepth(DEPTH.decal);
     farm.uiCamera.ignore(image);
     farm.sprites.push(image);
@@ -1129,6 +1160,10 @@ export function drawCoopInside(farm: FarmScene): void {
       .setOrigin(0.5, 1);
     farm.uiCamera.ignore(image);
     farm.animalImages.push(image);
+    // A soft oval under each animal (note 125 step 3, K4).
+    const shadow = footShadow(farm, image.x, image.y - 1, grown ? 14 : 9);
+    farm.uiCamera.ignore(shadow);
+    farm.animalImages.push(shadow);
     if (an.product)
       g.fillStyle(0xffffff, 1).fillRect(x * ts + 6, y * ts + ts, 4, 3);
   }

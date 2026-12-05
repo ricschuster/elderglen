@@ -118,6 +118,7 @@ import {
 import { bodyFrame } from "../core/body";
 import { artAnchor } from "./art-sheets";
 import { DEPTH, sortDepth } from "./depth";
+import { FollowShadow } from "./shadows";
 import {
   COTTAGE_ART,
   cottageDraws,
@@ -537,6 +538,8 @@ export class FarmScene extends Phaser.Scene {
   private hat!: Phaser.GameObjects.Image;
   /** One placeholder block per creature on this floor, by creature id. */
   creatureSprites = new Map<number, Phaser.GameObjects.Image>();
+  /** The soft ground shadow that follows the player (note 125 step 3). */
+  playerShadow?: FollowShadow;
   /** The swing flash, drawn in the world. */
   swingFx!: Phaser.GameObjects.Graphics;
   /** The scene time before which the next weapon swing is refused. */
@@ -830,6 +833,8 @@ export class FarmScene extends Phaser.Scene {
     this.player = this.add
       .image(this.pos.x, this.pos.y, PLAYER_BODY_KEY, "down-0")
       .setOrigin(0.5, PLAYER_ORIGIN_Y);
+    this.playerShadow = new FollowShadow(this, 10);
+    world.push(this.playerShadow.image);
     this.hat = this.add
       .image(0, 0, hatCell("down", 0, playerBody()).key)
       .setOrigin(0.5, PLAYER_ORIGIN_Y)
@@ -1342,6 +1347,7 @@ export class FarmScene extends Phaser.Scene {
       .setPosition(this.pos.x, this.pos.y - (riding ? RIDER_LIFT : 0))
       .setDepth(depth);
     this.hat.setDepth(depth);
+    this.playerShadow?.place(this.pos.x, this.pos.y, this.player.visible);
     this.canopies.update(this.pos.x, this.pos.y, ts);
     this.woodCanopies.update(this.pos.x, this.pos.y, ts);
     this.touchUpdate(v);

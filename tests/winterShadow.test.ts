@@ -3,6 +3,9 @@ import {
   baseShadowSize,
   crownShadowSize,
   GROUND_SHADOW,
+  SHADOW_TINTS,
+  shadowTintFor,
+  STEP,
   stripShadowMask,
   ovalShadowMask,
 } from "../src/core/shadow";
@@ -38,11 +41,12 @@ describe("ground shadows", () => {
   it("is wider than the foot for a base shadow", () => {
     expect(baseShadowSize(20).width).toBeGreaterThan(20);
   });
-  it("has a flat middle, a ragged rim and an empty corner, with no checker", () => {
+  it("has a deep centre, a one step ring, a dithered rim and an empty corner", () => {
     const m = ovalShadowMask(40, 14);
     expect(m.rows[7]![20]).toBe(1);
     expect(m.rows[0]![0]).toBe(0);
-    expect(new Set(m.rows.flat())).toEqual(new Set([0, 1]));
+    expect(new Set(m.rows.flat())).toEqual(new Set([0, STEP.rim, 1]));
+    expect(ovalShadowMask(10, 4).width).toBe(10);
     // The rim is not a clean oval: the row widths step unevenly.
     const widths = m.rows.map((r) => r.reduce<number>((a, c) => a + c, 0));
     expect(new Set(widths).size).toBeGreaterThan(4);
@@ -55,16 +59,30 @@ describe("ground shadows", () => {
     const m = stripShadowMask(width, height);
     const mid = Math.floor(width / 2);
     expect(m.rows[0]![mid]).toBe(1);
-    expect(m.rows[height - 1]![mid]).toBeLessThan(0.3);
-    const col = m.rows.map((r) => r[mid]!);
-    for (let y = 1; y < height; y++) {
-      expect(col[y]!).toBeLessThanOrEqual(col[y - 1]!);
-    }
+    expect(m.rows[height - 1]![mid]).toBeLessThan(0.6);
+    expect(new Set(m.rows.flat())).toEqual(new Set([0, STEP.rim, 1]));
+    expect(m.rows.length).toBe(height);
+    expect(m.rows[0]!.length).toBe(width);
     expect(m.rows[0]![0]).toBe(1);
     expect(m.rows[height - 2]![0]).toBe(0);
   });
   it("lightens the winter woods floor above the shadow tone", () => {
     const c = (floorShade("winter").match(/\d+/g) ?? []).map(Number);
     expect(c[0]).toBeGreaterThanOrEqual(190);
+  });
+  it("tints by the ground under the centre: teal on grass, red brown on dirt and path", () => {
+    expect(shadowTintFor("grass", false)).toBe("grass");
+    expect(shadowTintFor("dirt", false)).toBe("dirt");
+    expect(shadowTintFor("path", false)).toBe("dirt");
+    expect(shadowTintFor("other", false)).toBe("grass");
+    expect(shadowTintFor("other", false, "dirt")).toBe("dirt");
+    expect(shadowTintFor("dirt", true)).toBe("snow");
+    const [gr, gg, gb] = SHADOW_TINTS.grass.rgb;
+    const [dr, dg, db] = SHADOW_TINTS.dirt.rgb;
+    expect(gb).toBeGreaterThan(gr);
+    expect(gg).toBeGreaterThan(gr);
+    expect(dr).toBeGreaterThan(dg);
+    expect(dr).toBeGreaterThan(db);
+    expect(SHADOW_TINTS.snow.rgb).toEqual(GROUND_SHADOW.rgb);
   });
 });
