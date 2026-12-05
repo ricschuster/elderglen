@@ -20,8 +20,9 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    step 3) when the map art comes up.
 2. **The player on the note 15 body: built 2026-12-04** (#1056): layered 16 by 32 sheets in
    `art/people/`, four facings, walk, hat on the body. Owner approved the look 2026-12-04;
-   the walk was loosened (package 2c) and a diagonal walk shows the side view. Left: the
-   villagers on the shared bodies (note 121), clothes colours from the wardrobe.
+   the walk was loosened (package 2c) and a diagonal walk shows the side view. **Villagers on
+   the shared bodies built 2026-12-05b** (rulings 19, 20: child bodies, colours until garments);
+   left the owner's look and edits to `src/content/villager-looks.json`.
 2b. **New game screen** (owner, 2026-12-04, like Stardew's character creator): name, farm
     name, a favourite thing, the player's look (skin, hair, shirt, trousers, accessory, colour
     sliders, a random button), pet choice and the farm type (today's `farm-choice` screen)
@@ -35,7 +36,7 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
     Dilly's arrival, bowl, petting, gifts). **Built 2026-12-05:** all 30 hairstyles on the
     ten bodies, shape passed (owner: look great). Owner asked to finish items 2 and 2b; left,
     in order (handoff 2026-12-05): accessories and eye layer, garments, the creator pickers,
-    villagers on the shared bodies, mirror and guest variant, the lines package (ruling 13),
+    mirror and guest variant, the lines package (ruling 13),
     creator follow-ups, the owner's look at the creator and the pets.
 3. **Crops**: growth stages, seeds and harvest icons (the core loop, always in the toolbar).
 4. **UI**: toolbar, inventory, dialogue box, frame. Few pieces, seen constantly.

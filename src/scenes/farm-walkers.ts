@@ -8,7 +8,9 @@ import { tileOf } from "../core/movement";
 import { paradeJoinedAt } from "../core/parade";
 import { spreadPresent, villagersOn, type Present } from "../core/townfolk";
 import { TILES_PER_MINUTE } from "../core/walkers";
-import { villagerKey } from "./art-people";
+import { bodyFrame, type BodyDir } from "../core/body";
+import { PLAYER_ORIGIN_Y } from "./art-body";
+import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { sortDepth } from "./depth";
 import { DEV_SPEED, PLAYER, TICK_MINUTES, TICK_MS } from "./farm-consts";
 import type { FarmScene } from "./FarmScene";
@@ -24,6 +26,33 @@ export interface VillagerSprite {
   tag: Phaser.GameObjects.Text;
   /** The tile a marcher is gliding to, so the glide starts once per tile. */
   goal?: string;
+  /** Where the box was last frame, the facing last drawn and the time spent walking. */
+  last?: { x: number; y: number };
+  dir?: BodyDir;
+  walkMs?: number;
+}
+
+/** Show the walk frame, facing the way the sprite moved (left is the right frame mirrored). */
+function animate(s: VillagerSprite, v: Present, dt: number): void {
+  const last = s.last;
+  s.last = { x: s.box.x, y: s.box.y };
+  const dx = last ? s.box.x - last.x : 0;
+  const dy = last ? s.box.y - last.y : 0;
+  const moving = Math.abs(dx) + Math.abs(dy) > 0.05;
+  let dir: BodyDir;
+  if (moving)
+    dir =
+      Math.abs(dx) >= Math.abs(dy)
+        ? dx < 0
+          ? "left"
+          : "right"
+        : dy < 0
+          ? "up"
+          : "down";
+  else dir = v.facing ? (v.facing < 0 ? "left" : "right") : "down";
+  s.dir = dir;
+  s.walkMs = moving ? (s.walkMs ?? 0) + dt * 1000 : 0;
+  s.box.setFrame(bodyFrame(dir, moving, s.walkMs, false).name);
 }
 
 /** Game minutes per real second (the clock runs 10 minutes per tick). */
@@ -140,7 +169,9 @@ export function syncVillagers(
   for (const v of list) {
     let s = farm.villagerSprites.get(v.id);
     if (!s) {
-      const box = farm.add.image(0, 0, villagerKey(v.id)).setOrigin(0.5, 1);
+      const box = farm.add
+        .image(0, 0, villagerKey(v.id), VILLAGER_IDLE_FRAME)
+        .setOrigin(0.5, PLAYER_ORIGIN_Y);
       const tag = farm.add
         .text(0, 0, v.name, {
           fontSize: "8px",
@@ -162,13 +193,16 @@ export function syncVillagers(
     // lower edge on the bed tile's floor. Standing again undoes it.
     const lying = v.lying === true;
     if (lying !== (s.box.angle !== 0))
-      s.box.setOrigin(0.5, lying ? 0.5 : 1).setAngle(lying ? 90 : 0);
+      s.box
+        .setOrigin(0.5, lying ? 0.5 : PLAYER_ORIGIN_Y)
+        .setAngle(lying ? 90 : 0);
     if (lying) {
+      s.box.setFrame(VILLAGER_IDLE_FRAME);
       s.box.setPosition(px, py - s.box.width / 2).setDepth(sortDepth(py));
       s.tag.setPosition(px, py - 13);
       continue;
     }
-    if (v.facing) s.box.setFlipX(v.facing < 0);
+    animate(s, v, dt);
     if (v.marching && s.box.x !== 0 && s.box.x !== px) {
       // A marcher glides to the next tile instead of jumping.
       const goal = `${px},${py}`;

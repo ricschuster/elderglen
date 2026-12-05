@@ -23,8 +23,9 @@ import { DEBUG_TOOLS } from "../core/debugtools";
  * and a glob that matches nothing gives empty objects, so with no sheets the
  * game runs unchanged.
  */
-// The people hairstyles other than hair-short (note 121, package H1) stay out:
-// 280 sheets nobody wears yet. The hair choice will load the one it needs.
+// The people hairstyles other than hair-short (note 121, package H1) stay out of the
+// eager set: 280 sheets. The villagers' styles are loaded lazily (`villagerHairSheets`),
+// and the hair choice will load the one it needs the same way.
 const pngs = {
   ...import.meta.glob<string>(["/art/**/*.png", "!/art/people/*/*-hair-*"], {
     query: "?url",
@@ -47,6 +48,40 @@ const names = {
     eager: true,
   }),
 };
+
+const lazyHairPngs = import.meta.glob<string>("/art/people/*/*-hair-*.png", {
+  query: "?url",
+  import: "default",
+});
+const lazyHairNames = import.meta.glob<unknown>("/art/people/*/*-hair-*.json", {
+  import: "default",
+});
+
+/**
+ * The sheets of the given hairstyles (back and front) on the given bodies, loaded on demand
+ * so unused styles stay out of the boot. A style with no sheets gives none (a warning).
+ */
+export async function hairSheets(
+  pairs: readonly { body: string; style: string }[],
+): Promise<Sheet[]> {
+  const out: Sheet[] = [];
+  for (const { body, style } of pairs) {
+    if (style === "short") continue;
+    for (const part of ["back", "front"]) {
+      const base = `/art/people/${body}/people-${body}-hair-${style}-${part}`;
+      const png = lazyHairPngs[`${base}.png`];
+      const json = lazyHairNames[`${base}.json`];
+      if (!png || !json) {
+        console.warn(`art: no hair sheet ${base}`);
+        continue;
+      }
+      const file = await json();
+      if (!isNameFile(file)) continue;
+      out.push({ name: sheetName(base), url: await png(), file });
+    }
+  }
+  return out;
+}
 
 export interface Sheet {
   name: string;

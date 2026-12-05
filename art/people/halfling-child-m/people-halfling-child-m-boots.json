@@ -1,0 +1,19 @@
+{
+  "cell": [16, 36],
+  "names": [
+    "people-halfling-child-m-boots-down-0",
+    "people-halfling-child-m-boots-down-1",
+    "people-halfling-child-m-boots-down-2",
+    "people-halfling-child-m-boots-down-3",
+    "people-halfling-child-m-boots-right-0",
+    "people-halfling-child-m-boots-right-1",
+    "people-halfling-child-m-boots-right-2",
+    "people-halfling-child-m-boots-right-3",
+    "people-halfling-child-m-boots-up-0",
+    "people-halfling-child-m-boots-up-1",
+    "people-halfling-child-m-boots-up-2",
+    "people-halfling-child-m-boots-up-3"
+  ],
+  "ramp": "o",
+  "tones": ["#332433", "#523c47", "#735e5a", "#948276", "#b5a796", "#d6cbb4"]
+}

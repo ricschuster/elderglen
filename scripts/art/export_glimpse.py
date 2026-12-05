@@ -95,7 +95,8 @@ People (issue #1056 package 3), written once on the base palette, not per season
                                   cells, 4 walk frames by 3 rows (left is the right row
                                   mirrored at load), from
                                   art-source/people/walk/<body>/<layer>.png, for the ten
-                                  bodies (human, elf, wizard, halfling, dwarf; m and f);
+                                  bodies (human, elf, wizard, halfling, dwarf; m and f)
+                                  and the halfling-child-m and -f villager bodies;
                                   layers hair-short-back, body, boots, trousers, shirt,
                                   hair-short-front, and hat (the one hat drawing padded
                                   and moved by the body's head offset). A recolourable
@@ -547,6 +548,8 @@ def litter(pal):
 # load), 16 by 36 cells, from art-source/people/walk/<people>-<f|m>/<layer>.png.
 PEOPLE_BODIES = [f"{p}-{s}" for p in ("human", "elf", "wizard", "halfling", "dwarf")
                  for s in ("m", "f")]
+# The villager-only child bodies (ruling 19, package V2, art-source/people/child-seed.py).
+PEOPLE_BODIES += ["halfling-child-m", "halfling-child-f"]
 PEOPLE_LAYERS = ["hair-short-back", "body", "boots", "trousers", "shirt", "hair-short-front"]
 PEOPLE_RAMP = {"body": "skin", "boots": "wool", "trousers": "wool", "shirt": "cloth",
                "hair-short-front": "hair", "hair-short-back": "hair"}
@@ -562,7 +565,8 @@ PEOPLE_RAMP.update({k: "hair" for k in HAIR_LAYERS})
 PEOPLE_DIRS = ["down", "right", "up"]
 # Head offset against the human, in rows (note 121; negative is up). The one hat drawing
 # (16 by 32 cells, fitted to the human head) is padded 4 rows on top, then moved by it.
-HEAD_OFFSET = {"human": 0, "elf": -3, "wizard": 0, "halfling": 3, "dwarf": 3}
+HEAD_OFFSET = {"human": 0, "elf": -3, "wizard": 0, "halfling": 3, "dwarf": 3,
+               "halfling-child": 8}
 
 
 def people_hat(body):
@@ -570,7 +574,7 @@ def people_hat(body):
     idx = px.read_indexed(os.path.join(SRC, "people", "hat.png"))
     if idx.shape != (96, 64):
         raise SystemExit(f"people/hat.png is {idx.shape[1]} by {idx.shape[0]}, not 64 by 96")
-    dy = 4 + HEAD_OFFSET[body.split("-")[0]]
+    dy = 4 + HEAD_OFFSET[body.rsplit("-", 1)[0]]
     out = np.zeros((108, 64), np.uint8)
     for r in range(3):
         for f in range(4):

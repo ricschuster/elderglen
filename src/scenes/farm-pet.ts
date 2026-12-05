@@ -4,7 +4,8 @@ import { HOUSE_MAP } from "../core/house";
 import { bowlTile, petArrivesNow, petPet } from "../core/pet";
 import { isRaining } from "../core/weather";
 import arrival from "../content/pet-arrival.json";
-import { villagerKey } from "./art-people";
+import { PLAYER_ORIGIN_Y } from "./art-body";
+import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { BOWL_KEY, PET_SHEET_KEY, paintBowl, paintPet } from "./art-pet";
 import { sortDepth } from "./depth";
 import type { FarmScene } from "./FarmScene";
@@ -317,8 +318,8 @@ export function maybeStartArrival(farm: FarmScene): void {
   const fy = (me.y + 1) * ts - 1;
   const fx = (t: number): number => (me.x + sx * t + 0.5) * ts;
   const dilly = farm.add
-    .image(fx(n), fy, villagerKey(arrival.keeper))
-    .setOrigin(0.5, 1);
+    .image(fx(n), fy, villagerKey(arrival.keeper), VILLAGER_IDLE_FRAME)
+    .setOrigin(0.5, PLAYER_ORIGIN_Y);
   const pet = farm.add
     .image(fx(n + 1), fy, PET_SHEET_KEY, "right-0")
     .setOrigin(0.5, 1);

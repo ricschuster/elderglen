@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   BODY_IDS,
+  CHILD_BODY_IDS,
+  childBodyOf,
   bodyFrame,
   DEFAULT_BODY,
   parseBodyId,
@@ -70,6 +72,10 @@ describe("bodies", () => {
   });
   it("parses a body id, or gives the default", () => {
     expect(parseBodyId("dwarf-f")).toBe("dwarf-f");
+    // The child bodies are villager-only: never parsed from a save or a URL.
+    for (const c of CHILD_BODY_IDS) expect(parseBodyId(c)).toBe(DEFAULT_BODY);
+    expect(childBodyOf("halfling-f")).toBe("halfling-child-f");
+    expect(childBodyOf("elf-m")).toBeUndefined();
     expect(parseBodyId("orc-m")).toBe(DEFAULT_BODY);
     expect(parseBodyId("")).toBe(DEFAULT_BODY);
     expect(parseBodyId(null)).toBe(DEFAULT_BODY);

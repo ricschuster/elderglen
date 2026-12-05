@@ -32,7 +32,7 @@ import {
 import { paintPeople, PLAYER_LOOK, type PersonLook } from "./art-people";
 import type { PlayerLook } from "../core/look";
 import { parseBodyId } from "../core/body";
-import { paintPlayerBody } from "./art-body";
+import { paintPlayerBody, paintVillagers } from "./art-body";
 import { ALL_CROPS } from "../core/crops";
 import { FORAGE } from "../core/forage";
 import { fruitTreeById, treeOfSapling } from "../core/fruittrees";
@@ -565,6 +565,7 @@ export function makeArt(
   paintTiles(scene, tilesKey);
   paintPlayerBody(scene, playerKey, TEST_BODY);
   paintPeople(scene);
+  paintVillagers(scene);
   paintSoil(scene, false);
   paintSoil(scene, true);
   paintUiFrame(scene);

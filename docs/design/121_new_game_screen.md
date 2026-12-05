@@ -262,6 +262,54 @@ screen without the farm name, farm type and pet.
   Not fixed: the dark marks on the elf's bald side view are the elf body's own ear outline over
   the scalp (`walk/elf-*/body.png`, right row), not the hair, so they need a body fix. All 15
   styles are in `FROZEN`.
+- **Villagers on the shared bodies (2026-12-05, package V1):** the 30 villagers are drawn from
+  the ten layered bodies instead of the old 16 by 16 painted variants. `src/core/villager-look.ts`
+  resolves `villager-looks.json` (body, skin hex from the index, hairstyle, colours) and holds
+  `villagerBody(raw)`, the one place the drawn body is chosen (child villagers draw the adult
+  body until the child bodies land, see V2). `art-body.ts` has one compositor, `paintBody`, for the
+  player and the villagers (hairstyle is a parameter); `paintVillagers` makes one texture
+  `villager-<id>` per villager (16 frames `<dir>-<n>`). Only hair-short is eager at boot;
+  the styles the villagers wear load on demand (`hairSheets` in `art-sheets.ts`, called by
+  `BootScene`). Sprites in `farm-walkers.ts` face and walk by movement; portraits, heart events,
+  the wedding and the pet arrival use the `down-0` frame. Outfits are unused (ruling 20).
+  Review sheet: `scripts/villager-review.mjs` writes `art-source/build/review/villagers-bodies-4x.png`.
+- **Child bodies (2026-12-05, package V2):** `halfling-child-f` and `halfling-child-m`
+  (ruling 19), seeded by `art-source/people/child-seed.py` from the adult halfling sheets in
+  `art-source/people/walk/halfling-child-<f|m>/`, every layer (body, shirt, trousers, boots
+  and all 30 hairstyles) by one transform per cell, so they stay in register. Five rows
+  shorter than the adult halfling: two belly rows of the torso (adult rows 24 and 25, which
+  follow the walk bob), the belt row the belly hangs over (28), one leg row (31) and one boot
+  row (34) are cut, and the rest drops to the feet (soles still on rows 33 to 35). Below the
+  chin: torso 3 rows, belt and hands 2, legs 2, boots 2 (adult 5, 3, 3, 3). The down and up
+  rows lose a column each side of the middle from the shoulders to the belt, so the torso is
+  12 columns with the arms, no belly; the right row is unchanged. The shared head comes 5 rows
+  lower: hair top 13, 23 rows hair top to sole (adult 28), head offset +8 against the human
+  (the hat export uses it). Exported to `art/people/halfling-child-<f|m>/`. In the game the
+  child bodies are `CHILD_BODY_IDS` in `src/core/body.ts`, villager-only: not in `BODY_IDS`,
+  so `parseBodyId`, saves and the creator never give them; `villagerBody` returns
+  `childBodyOf(adult)` for `child: true` (a people without child bodies keeps the adult one).
+  Review: `art-source/people/child-review.py` writes `art-source/build/review/child-bodies-4x.png`.
+  Seed, not shaped: a shape pass package follows; rerun with `--hair` only after
+  `hair-derive.py`, once the body layers are shaped.
+- **Child bodies shape pass (2026-12-05, package V2b):** the body layers in
+  `art-source/people/walk/halfling-child-<f|m>/` were redrawn below the chin by hand in every
+  cell and are the source now. Down and up: four shirt rows (shoulders, two chest rows, hem
+  with dark cuffs) instead of three and the belt row, so the torso reads as a small body, not a
+  strip; the hands sit at the hips (two rows, the cut belt row is gone), then two leg rows and
+  the two boot rows; feet still on rows 33 to 35, total height unchanged. Walk frames 1 and 3
+  have the same four shirt rows over the bobbing head, one hand high and one low, the hips row
+  over the lifted boot, no stray belt or trouser pixels between hand and hem. Right view: the
+  torso is 7 columns (adult width before), the arm a single sleeve with a dark cuff and the hand
+  at the hip; walking, the sleeve swings back (frame 1) or forward (frame 3) to the hand.
+  Girl and boy: the adult female cue (ruling 18, waist and hips) is dropped on children; the
+  girl keeps the female face and chin and has softer shoulders (the top shirt row 8 columns,
+  the boy's 10). Hair on the child sheets: tufts' side locks hug the temples and hang down
+  instead of sticking out at eye level (they read as pointy ears from the front), and from the
+  back they flare one column, not three; pigtails end on the shoulders (front and back) instead
+  of covering the arms to the hands, the swing in walk frames 1 and 3 is dropped for the bob.
+  Curls-mop and bob-fringe sit right unchanged. `child-seed.py` is frozen: it refuses without
+  `--hair`, and `--hair` skips `FROZEN_HAIR` (the four children's styles). Review:
+  `child-review.py` also writes `art-source/build/review/child-walk.gif`.
 
 ## Rulings on the open items (owner, 2026-12-04)
 
@@ -296,6 +344,19 @@ The first lineup (`bodies-lineup.png`, package 2d) showed the shared head strain
   short and broad (dwarf).
 - **Ruling 18:** **A stronger female cue:** the hands move 1 pixel out on female bodies so the
   hips widen a pixel, with the narrower shoulders. Clothes take a female mask per fit.
+
+## Villager rulings (owner, 2026-12-05)
+
+- **Ruling 19:** The four children (Fitch, Pim, Wren, Toby, all halflings) get **child
+  bodies:** a halfling girl and boy, a few rows shorter than the adult halfling, with the
+  same walk rows and layers, then a shape pass. They take the shared hairstyles and colours.
+  Stardew draws its children as one-off shorter sprites.
+- **Ruling 20:** Until the garments package lands, villagers wear **the base shirt and
+  trousers in their own colours.** Each villager's intended garment (dress, apron, vest,
+  overalls) is kept in the data as `outfit` and used when the garments are built.
+- **Draft looks:** `src/content/villager-looks.json` holds each villager's body, skin tone
+  index, hairstyle, and hair, eye, shirt, trouser and boot colours. People and gender follow
+  note 20. Claude drafted them; the owner edits that file.
 
 ## Part lists (kept, ruling 14)
 

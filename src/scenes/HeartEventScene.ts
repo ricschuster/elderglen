@@ -27,7 +27,7 @@ import { holdsOf } from "../core/worldflags";
 import { mapFiles, maps } from "../content/maps";
 import stages from "../content/heart-event-stages.json";
 import { hatCell, PLAYER_ORIGIN_Y, playerBody } from "./art-body";
-import { villagerKey } from "./art-people";
+import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { DEPTH, sortDepth } from "./depth";
 import { drawMapArtBeside } from "./mapart";
 import { MAP_PASSES } from "./map-passes";
@@ -64,7 +64,6 @@ const GLIDE_MS = 700;
 
 const STAGE_MAPS = stages.places as Record<string, { map: string }>;
 /** Feet sit on row 14 of 16, as in the farm scene. */
-const FEET = 0.875;
 
 interface Actor {
   box: Phaser.GameObjects.Image;
@@ -492,8 +491,13 @@ export class HeartEventScene extends Phaser.Scene {
     const key = who === "player" ? PLAYER_KEY : villagerKey(who);
     const box = this.world(
       this.add
-        .image(-100, -100, key)
-        .setOrigin(0.5, who === "player" ? PLAYER_ORIGIN_Y : FEET)
+        .image(
+          -100,
+          -100,
+          key,
+          who === "player" ? undefined : VILLAGER_IDLE_FRAME,
+        )
+        .setOrigin(0.5, PLAYER_ORIGIN_Y)
         .setScale(unit)
         .setVisible(false),
     );
@@ -543,7 +547,7 @@ export class HeartEventScene extends Phaser.Scene {
   private follow(who: string): void {
     const a = this.actor(who);
     const unit = this.unit();
-    a.tag?.setPosition(a.box.x, a.box.y - (who === "player" ? 34 : 16) * unit);
+    a.tag?.setPosition(a.box.x, a.box.y - 34 * unit);
     // The player's hat is a full 16 by 32 cell on the same origin as the body.
     a.hat?.setPosition(a.box.x, a.box.y);
     if (this.cam) {

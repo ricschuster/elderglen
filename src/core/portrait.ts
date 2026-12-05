@@ -1,6 +1,6 @@
 /**
  * Portrait crop and scale maths (note 102), free of Phaser. A portrait is the
- * head and shoulders of a 16x16 villager sprite scaled up by a whole number.
+ * head and shoulders of a 16x36 villager frame scaled up by a whole number.
  */
 
 export interface CropRect {
@@ -10,8 +10,8 @@ export interface CropRect {
   h: number;
 }
 
-/** Head and shoulders of the 16x16 person sprite: columns 3-12, rows 0-9. */
-export const PORTRAIT_CROP: CropRect = { x: 3, y: 0, w: 10, h: 10 };
+/** Head and shoulders of the 16x36 layered body frame (note 121): columns 2-13, rows 2-13. */
+export const PORTRAIT_CROP: CropRect = { x: 2, y: 2, w: 12, h: 12 };
 
 /** Whole-number scale that fits the crop inside a square box (at least 1). */
 export function portraitScale(boxPx: number, crop: CropRect = PORTRAIT_CROP) {
