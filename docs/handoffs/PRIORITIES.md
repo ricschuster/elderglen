@@ -32,15 +32,17 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
     2026-12-04f:** the ten bodies walk in all directions (owner: look good) and the game draws
     them at 16 by 36. **Built 2026-12-04h:** the creator screen (look saved in the save,
     `?body=` now a test override), the pet (rulings 4 to 7, rules, art with a shape pass,
-    Dilly's arrival, bowl, petting, gifts). Left: hairstyle, accessory and garment pickers as
-    those are drawn, eye layer, the mirror, the guest variant, the lines package (ruling 13),
-    the owner's look at the creator and the pets (handoff 2026-12-04h).
+    Dilly's arrival, bowl, petting, gifts). **Built 2026-12-05:** all 30 hairstyles on the
+    ten bodies, shape passed (owner: look great). Owner asked to finish items 2 and 2b; left,
+    in order (handoff 2026-12-05): accessories and eye layer, garments, the creator pickers,
+    villagers on the shared bodies, mirror and guest variant, the lines package (ruling 13),
+    creator follow-ups, the owner's look at the creator and the pets.
 3. **Crops**: growth stages, seeds and harvest icons (the core loop, always in the toolbar).
 4. **UI**: toolbar, inventory, dialogue box, frame. Few pieces, seen constantly.
 5. **The village map in the new art** (second most visited place).
 6. **Other item icons, most seen first** (tools, forage, fish); the rest trickle.
 
-Next build: item 3 (crops); 2b leftovers trickle in with the art. The season polish is parked in
+Next build: the items 2 and 2b leftovers (owner, 2026-12-05), then item 3 (crops). The season polish is parked in
 `PRIORITIES_LATER.md`; the owner's look at the bare trees and shadows can be one quick look.
 Every generated picture still gets a shape pass (`docs/agent-workflow.md`). First glimpse and
 seasons history (notes 119, 120) moved to `PRIORITIES_ARCHIVE.md` 2026-12-04.
