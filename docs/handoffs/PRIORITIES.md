@@ -40,7 +40,9 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
     creator follow-ups, the owner's look at the creator and the pets.
 3. **Crops: built 2026-12-05d** (note 123): all 27 crops' stages, icons and seed packets in
    the new art, shape passed; the generic sets retired. Left the owner's look.
-4. **UI**: toolbar, inventory, dialogue box, frame. Few pieces, seen constantly.
+4. **UI**: toolbar, inventory, dialogue box, frame. **Design settled 2026-12-05:** note 124
+   (oak and linen, an open licence pixel font, a dialogue box with portrait, a shared kit on
+   all screens). Build packages U1 to U5.
 5. **The village map in the new art** (second most visited place).
 6. **Other item icons, most seen first** (tools, forage, fish); the rest trickle.
 
