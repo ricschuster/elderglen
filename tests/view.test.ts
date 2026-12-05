@@ -137,7 +137,7 @@ describe("camera past the farm edge (note 119 step 11.8b)", () => {
 
   it("measures the desktop toolbar from the window's foot", () => {
     expect(barInsetH(64)).toBe(72);
-    expect(barInsetH(44)).toBe(52);
+    expect(barInsetH(48)).toBe(56);
   });
 
   it("lets the camera show the drawn sides and top, and the south rows over the bar", () => {
@@ -187,25 +187,25 @@ describe("pinch zoom", () => {
 });
 
 describe("hudSlot (note 102)", () => {
-  it("is 64 on a wide desktop window and 44 when it does not fit", () => {
+  it("is 64 on a wide desktop window and 48 when it does not fit", () => {
     expect(barWidth(64)).toBe(812);
     expect(hudSlot(100, false, 1280)).toBe(64);
     expect(hudSlot(100, false, hudContentW(64))).toBe(64);
-    expect(hudSlot(100, false, hudContentW(64) - 1)).toBe(44);
+    expect(hudSlot(100, false, hudContentW(64) - 1)).toBe(48);
   });
   it("needs a wider window at a bigger UI size", () => {
-    expect(hudSlot(150, false, 1200)).toBe(44);
+    expect(hudSlot(150, false, 1200)).toBe(48);
     expect(hudSlot(150, false, 1250)).toBe(64);
     expect(hudSlot(75, false, 700)).toBe(64);
   });
-  it("is 64 on touch, and 44 only in a window too short for six slots", () => {
+  it("is 64 on touch, and 48 only in a window too short for six slots", () => {
     expect(hudSlot(100, true, 3000)).toBe(64);
     expect(hudSlot(100, true, 1280, 800)).toBe(64);
     expect(hudSlot(100, true, 800, 420)).toBe(64);
-    expect(hudSlot(100, true, 800, 419)).toBe(44);
+    expect(hudSlot(100, true, 800, 419)).toBe(48);
     // The touch scale floor makes the HUD bigger, so fewer units fit.
     expect(hudSlot(150, true, 1280, 800)).toBe(64);
-    expect(hudSlot(150, true, 1280, 600)).toBe(44);
+    expect(hudSlot(150, true, 1280, 600)).toBe(48);
   });
   it("the chosen bar always fits at the scale used", () => {
     for (const w of [500, 700, 900, 1280, 1920]) {

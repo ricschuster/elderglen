@@ -218,3 +218,26 @@ U4: every other screen still draws dark rectangles, light text and its own butto
 shop, skills, social, tooltip), and some run past the panel's 40 unit border, so the branch
 looks mixed until they move; the fixed positions of their titles and message line may want a
 look then.
+
+U3b built 2026-12-05: the tab strip fix and the HUD on the kit. Tab strip: hosted pages now
+draw their panel from y 16 (`STRIP_H` in `ui-kit.ts`, used by `frame()`), so the strip stands
+above it. The on tab is 56 tall (0 to 56, its last 3 art rows on the panel's rows 7 to 9, the
+panel's inner line), the off tabs drawn from 4 to 32 with a 36 unit hit area (as before), the
+on tab's hit area 56; the X stays at 872, 0 clear of the right boss. `tab()` takes `hitH` and
+`textY`. Pack fits unchanged; Skills fits (its footer already ran into the bottom border, a U4
+item). HUD: `slot()` takes a unit (HUD units per art pixel) and returns `img`, `move()` and
+`setVisible()`; the toolbar slots are kit slots (selected for the held slot) on a light `inset`
+strip (alpha 0.85, a 4 unit rim, no taller than slot plus rim), icons at 0.75 of the slot
+(12 art pixels), the stack count in `TEXT.number`, light with a 2 px (1 pixel) dark outline,
+in the slot's bottom right. `SLOT_SMALL` moved 44 to 48 (a 16 pixel slot does not render
+cleanly at 2.75 units per pixel; 3 does); tests updated. Clock panel: `ui-clock` at 240 by
+76 (was 176 by 62) with `ui-dial` left of the date and time (ink), the weather and event icons
+on the right (still drawn shapes), the gold box an `inset` 44 tall with gold text. Energy and
+health: `ui-energy-frame` at 40 by 112 (was 22 by 110: whole art pixels), `ui-energy-fill`
+tiled whole pixels tall from the floor, `ui-energy-low` below a third; the E and H tags and
+the hover numbers kept (the number now sits in a `ui-tooltip` box). Hint box: `ui-tooltip`
+nine slice, ink text; the message line, status note and held name are light with a dark
+outline. `Tooltip`: `ui-tooltip` nine slice 236 wide, name and body in ink, the type line in
+darker versions of the old colours. Left for U4: the HUD's round and square buttons (Use,
+Action, Menu, Craft, Hats, Journal, Row, DBG), the can's water meter, the dial does not turn
+with the time, the Skills footer, and the weather and event icons.
