@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { pages, typed } from "../core/dialoguepages";
 import { takeEsc } from "./escape";
 import { addPortrait } from "./portrait";
-import { INK, TEXT, UNIT, panel } from "./ui-kit";
+import { INK, TEXT, UNIT, fontPx, panel } from "./ui-kit";
 
 export interface DialogueData {
   name: string;
@@ -200,8 +200,10 @@ export class DialogueBox {
           TEXT_Y - 2 + INITIAL / 2 - 2,
           letter.toUpperCase(),
           {
-            ...TEXT.title,
-            color: INK.gold,
+            ...fontPx(4),
+            color: INK.light,
+            stroke: INK.outline,
+            strokeThickness: 4,
           },
         )
         .setOrigin(0.5),
