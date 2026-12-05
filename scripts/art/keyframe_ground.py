@@ -172,6 +172,22 @@ def rect_mask(h, w, wx0, wy0, rects):
     return m
 
 
+def tree_grade(img):
+    """Trees: today's value, darks held off black (floor about 0.18), then only version 3's rich shade
+    bend (saturation up, greens to teal, warm to wine) and its muted golden lights."""
+    h, s, v = (c.copy() for c in np.moveaxis(mock_grade.rgb2hsv(img), 2, 0))
+    v = np.maximum(v, 0.18 + 0.25 * v)  # today's value, darks held off black
+    shade = np.clip((0.62 - v) / 0.42, 0, 1)
+    hd = (h * 360) % 360
+    green = (hd >= 60) & (hd < 190)
+    warm = (hd < 60) | (hd >= 330)
+    s = np.clip(s + shade * 0.45 * (s > 0.08), 0, 1)
+    h[green] += shade[green] * 0.06
+    h[warm] -= shade[warm] * 0.05
+    s[v > 0.8] *= 0.9
+    return mock_grade.hsv2rgb(np.stack([h, s, np.clip(v, 0, 1)], -1))
+
+
 def longest_straight(mask, grass):
     """Longest straight run, in px, of the dirt and grass outline along a row or a column."""
     best = 0
@@ -363,15 +379,34 @@ def main():
     built3[oy : oy + 3 * h, ox : ox + 3 * w] = built.repeat(3, 0).repeat(3, 1)
     split = ground_new.copy()
     split[built3] = 1 - full_new[built3]
+    # Round 4: trees and their shadows apart from the other standing things.
+    def magenta_mask(name):
+        im = load(f"{d}/{name}")
+        return (np.abs(im - np.array([1.0, 0, 1.0])).sum(2) > 0.05), im
+
+    tree_on, tree_im = magenta_mask("trees.png")
+    tree3 = tree_on & (np.abs(full_new - tree_im).sum(2) < 0.03)
+    shad_on, _ = magenta_mask("shadows.png")
+    shad3 = shad_on & ~same & ~tree3
+    # Shadow ovals become ground darkened like the woods floor pools, graded as ground.
+    vf = mock_grade.rgb2hsv(full_new)[..., 2]
+    vg = mock_grade.rgb2hsv(ground_new)[..., 2]
+    k = np.clip((1 - vf / np.maximum(vg, 1e-3)) * 1.3, 0, 0.5)[..., None]
+    pooled = ground_new * (1 - k * np.array([1.1, 0.95, 0.75]))
+    full_new[shad3] = pooled[shad3]
+    split[shad3] = pooled[shad3]
     graded = mock_grade.grade(full_new, split)
+    std = graded.copy()  # the woods floor reference below reads this, as in round 3
+    graded[tree3] = tree_grade(full_new[tree3][None])[0]
     # ...then their own tone: a little darker with more contrast than today, hue kept.
     graded[built3] = np.clip((full_new[built3] - 0.5) * 1.25 + 0.46, 0, 1)
     # K6: the woods floor is never darker than the deepest tree shade elsewhere (the west
     # stand's standing pixels, 25th percentile of value: under the outlines, in the shade).
     gv = mock_grade.rgb2hsv(graded)[..., 2]
+    sv = mock_grade.rgb2hsv(std)[..., 2]
     stand = np.zeros(same.shape, bool)
     stand[(140 - int(view[1])) * 3 : (300 - int(view[1])) * 3, (660 - int(view[0])) * 3 : (870 - int(view[0])) * 3] = True
-    ref = np.percentile(gv[stand & ~same], 25)
+    ref = np.percentile(sv[stand & ~same], 25)
     wz3 = np.zeros(same.shape, bool)
     wz3[oy : oy + 3 * h, ox : ox + 3 * w] = woods_zone.repeat(3, 0).repeat(3, 1)
     low = wz3 & same & ~built3 & (gv < ref)
@@ -393,12 +428,20 @@ def main():
     east.paste(t.crop((1600, 0, 2050, t.height)), (0, 0))
     east.paste(img.crop((1600, 0, 2050, t.height)), (0, t.height))
     east.save(f"{REVIEW}/keyframe-farm-yard-east.png")
+    side = Image.new("RGB", (900, t.height))
+    side.paste(t.crop((1600, 0, 2050, t.height)), (0, 0))
+    side.paste(img.crop((1600, 0, 2050, t.height)), (450, 0))
+    side.save(f"{REVIEW}/keyframe-farm-yard-east-side.png")
     Image.fromarray((out * 255).astype(np.uint8)).save(f"{d}/ground-1x-new.png")
     print(f"grid offset {ox},{oy}; unfilled {int(left1.sum())}+{int(left2.sum())} px; "
           f"longest straight edge {longest_straight(dirt, grass)} px before, "
           f"{longest_straight(new, can & ~new)} px after (4 tiles = 64)")
     print("today:    ", mock_grade.stats(today))
     print("key frame:", mock_grade.stats(graded))
+    for name, im in (("today", today), ("key frame", graded)):
+        cv = mock_grade.rgb2hsv(im)[..., 2][tree3]
+        p5, p50, p95 = np.percentile(cv, [5, 50, 95])
+        print(f"canopy {name}: value p5 {p5:.2f}, p50 {p50:.2f}, p95 {p95:.2f}, over 0.6 {100 * (cv > 0.6).mean():.0f}%")
 
 
 if __name__ == "__main__":

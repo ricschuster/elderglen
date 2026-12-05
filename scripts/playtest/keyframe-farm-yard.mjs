@@ -470,4 +470,25 @@ console.log(JSON.stringify(report));
 fs.writeFileSync(`${out}/compose.json`, JSON.stringify(report));
 await shot(false, "full.png");
 await shot(true, "ground.png");
+// Round 4: masks for the grade. Only the trees and stumps, then only the big shadow ovals,
+// each on a magenta backdrop, so keyframe_ground.py can grade trees apart.
+const only = async (re, name) => {
+  await p.evaluate((src) => {
+    const g = window.__game;
+    const s = g.scene.getScene("farm");
+    const re2 = new RegExp(src);
+    for (const o of s.sys.displayList.list)
+      o.visible = !!o.__v && re2.test(o.texture?.key ?? "");
+    for (const sc of g.scene.getScenes(true))
+      if (sc.scene.key !== "farm") sc.sys.setVisible(false);
+    s.cameras.main.setBackgroundColor("#ff00ff");
+  }, re.source);
+  await p.evaluate(
+    (t) => window.__game.loop.step(performance.now() + t),
+    (tick += 16),
+  );
+  await p.screenshot({ path: `${out}/${name}` });
+};
+await only(/^(tree|stump)-/, "trees.png");
+await only(/^shadow-ground-oval-(34x12|20x7)$/, "shadows.png");
 await b.close();
