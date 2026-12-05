@@ -30,6 +30,7 @@ import {
   shellKey,
 } from "./art-shell";
 import { paintPeople } from "./art-people";
+import { parseBodyId } from "../core/body";
 import { paintPlayerBody } from "./art-body";
 import { ALL_CROPS } from "../core/crops";
 import { FORAGE } from "../core/forage";
@@ -517,6 +518,16 @@ export function iconKey(itemId: string): string | undefined {
 }
 
 /**
+ * `?body=elf-f` picks the player's body for testing (the creator screen will own it later).
+ * Read once at load: the title scene strips the query before the textures are painted.
+ */
+const TEST_BODY = parseBodyId(
+  typeof location === "undefined"
+    ? undefined
+    : new URLSearchParams(location.search).get("body"),
+);
+
+/**
  * Make the textures the sheets do not give (note 115 step 2): the tile strip, the player,
  * the people, the animals, the soil and the UI frame. Every other picture is read from `art/`.
  */
@@ -526,7 +537,7 @@ export function makeArt(
   playerKey: string,
 ) {
   paintTiles(scene, tilesKey);
-  paintPlayerBody(scene, playerKey);
+  paintPlayerBody(scene, playerKey, TEST_BODY);
   paintPeople(scene);
   paintSoil(scene, false);
   paintSoil(scene, true);

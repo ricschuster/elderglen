@@ -157,6 +157,16 @@ screen without the farm name, farm type and pet.
 - **Walk, down and up shape pass (2026-12-04, issue #1056 package 3d):** the wizard's lifted leg is
   widened to sit straight over its boot beside the planted one, and the dwarf's hands are trimmed
   clear of the boot tops; `walk-seed.py` is frozen, so the walk sheets are now the source.
+- **Hookup (2026-12-04, issue #1056 package 4):** the game reads the ten bodies at 16 by 36.
+  `npm run art:export` writes `art/people/<body>/people-<body>-<layer>` (layers as in the
+  source, plus `hat`: the one hat drawing padded 4 rows on top and moved by the head offset,
+  human and wizard 0, elf -3, halfling and dwarf +3). Keys are
+  `people-<body>-<layer>-<dir>-<frame>`; `sheetCell(frame, layer, body)` builds them, and
+  `BODY_IDS`, `DEFAULT_BODY` and `parseBodyId` are in `src/core/body.ts`. `BODY_H` is 36 and
+  `PLAYER_ORIGIN_Y` is 34/36: the old 30/32 plus the 4 rows the human sheet gained on top, so the
+  sole stays on the same world pixel. For testing the body comes from the URL parameter
+  `?body=elf-f` (default `human-m`), read in `makeArt`; there is no save field yet, the creator
+  screen will own that. Remote players show the local body until the wire carries one.
 
 ## Rulings on the open items (owner, 2026-12-04)
 

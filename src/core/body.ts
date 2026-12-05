@@ -14,6 +14,27 @@ export const WALK_FRAMES = 4;
  */
 export const WALK_FRAME_MS = 100;
 
+/** The ten bodies: five peoples, each male and female (note 121). */
+export const BODY_IDS = [
+  "human-m",
+  "human-f",
+  "elf-m",
+  "elf-f",
+  "wizard-m",
+  "wizard-f",
+  "halfling-m",
+  "halfling-f",
+  "dwarf-m",
+  "dwarf-f",
+] as const;
+export type BodyId = (typeof BODY_IDS)[number];
+export const DEFAULT_BODY: BodyId = "human-m";
+
+/** A body id from text (a URL parameter, a save field); anything else gives the default. */
+export function parseBodyId(s: string | null | undefined): BodyId {
+  return BODY_IDS.find((b) => b === s) ?? DEFAULT_BODY;
+}
+
 /** Layers back to front. The hat is a separate sprite, so it is not here. */
 export const BODY_LAYERS = [
   "hair-short-back",
@@ -67,9 +88,13 @@ export function bodyFrame(
 export function sheetCell(
   f: BodyFrame,
   layer: string,
+  body: BodyId = DEFAULT_BODY,
 ): { key: string; flip: boolean } {
   const dir = f.dir === "left" ? "right" : f.dir;
-  return { key: `people-${layer}-${dir}-${f.frame}`, flip: f.dir === "left" };
+  return {
+    key: `people-${body}-${layer}-${dir}-${f.frame}`,
+    flip: f.dir === "left",
+  };
 }
 
 /** The wire direction (up, down, left, right as 0 to 3) as a facing. */
