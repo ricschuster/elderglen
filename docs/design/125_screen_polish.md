@@ -302,6 +302,43 @@ Follow-ups: the shadow of a tilled tile takes the tile under it (grass or earth)
 tilled soil; the fence posts, the mine's creatures and monsters, remote players and the
 steed have no shadow yet; the strip is a little pale on the light path.
 
+### Step 4 built (2026-12-05)
+
+The ground under the edge woods is now grass shading into the woods (K6), not a flat dark
+fill cut on the tile grid. Visual only; no rules or map markers changed.
+
+- **Shape** (`woodsFloor` in `src/core/woodsfloor.ts`, unit tested): a strength per pixel
+  over the map and its margin. Deep on the wood cells; a pool under each wood tree,
+  centred on its trunk base, half the crown wide and a little under half as tall, joining
+  where trees stand close; lighter patches in the gaps (value noise, 14 px lattice); a
+  dapple (7 px lattice); and a fringe into the field whose reach wanders from 22 to 48 px
+  along the boundary (40 px lattice), seeded per map. Six steps, a checker dither between
+  two. Tests: stable per seed, every row's fringe reaches 1 to 3 tiles, no straight run over
+  four tiles, pools deeper than the woods around them, more than one step under the woods.
+- **Painter** (`src/scenes/art-terrain.ts`): the old flat multiply (`floorShade`) is gone
+  from the woods and the margin (the cliff's top band keeps it). `floorFieldOf` makes the
+  field once per map from the `objects` layer's wood cells and the trees as placed (the
+  margin's too); `shadeMapFloor` lays it on each layer's canvas after the ground (the
+  fringe on the ground layer, the floor under the trees on the objects layer), and
+  `paintMargin` on the margin's own pixels. Each pixel is multiplied toward the K8 tint of
+  what it shows (`SHADOW_TINTS`, strength `FLOOR_ALPHA`): teal on green pixels (0.85 at
+  full), the dirt's red brown on earth and path (0.45, so the light path keeps its tone),
+  water left out. A multiply, so the grass keeps its grain and saturation.
+- **Winter:** pools on snow take the snow shadow's violet blue (0.45 at full); they read as
+  shaded snow under the woods, so they stay. Fall's tawny pasture takes the dirt tint where
+  a pixel is redder than green.
+
+Screen check (C), the farm at 3x, 10:00: spread 0.20, over value 0.8 8%, under 0.3 13%,
+over saturation 0.7 21%; canopy under 0.18 0%, over 0.6 23% (trees unchanged, K7). Review
+pictures (git ignored): `art-source/build/review/woods-compare.png` (key frame left, the
+game right), `woods-east-2x.png` (the east woods, key frame left) and `woods-winter-2x.png`
+(spring left, winter right).
+
+Follow-ups: the floor under the woods is a little lighter than the key frame's (the owner's
+look decides); bare winter trees cast full pools (a thinner pool for leafless kinds is
+possible); the fall look is not checked; the grass under the wood cells is the untoned
+sheet, not the field's zone tones (hidden under the shade).
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
