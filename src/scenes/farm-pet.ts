@@ -235,7 +235,7 @@ export function syncPet(farm: FarmScene, dt: number): void {
     if (now >= a.until) pick(farm, a);
   }
   a.sprite.setPosition(a.x, a.y).setDepth(sortDepth(a.y));
-  a.shadow?.place(a.x, a.y);
+  a.shadow?.place(a.x, a.y, true, 1);
 }
 
 /** A small heart over a spot, rising and fading (placeholder, painted in code). */

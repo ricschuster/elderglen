@@ -268,6 +268,40 @@ so tilled soil at an earth edge shows the old stepped grass edge; the other farm
 the outline but no main path edit; the share over value 0.8 stays under the key frame's
 (the main path is narrower than the key frame's earth).
 
+### Step 3 built (2026-12-05)
+
+Everything standing now has the same soft ground shadow (K4, S6), tinted by the ground it
+falls on (K8). Visual only; no rules or map markers changed.
+
+- **Tints** (`SHADOW_TINTS` in `src/core/shadow.ts`): grass a deep teal, rgb 10 56 64 at
+  alpha 0.46 (the version 3 grass ramps shade toward teal); dirt and path the dirt's red
+  brown, rgb 84 32 30 at 0.42 (dirt 0 and 1 of the field earth ramp); winter snow keeps its
+  violet blue (60 50 95 at 0.38). Chosen from the ramps' shade direction, no sampled colours.
+  The tile under the shadow's centre decides (`shadowTintFor`, tested): grass and flowers
+  give the grass tint, earth and path the dirt tint, anything else the map's own ground. A
+  shadow straddling an edge takes its centre's ground. The farm's ground painter tells the
+  shadows the tile classes (`setShadowGround` from `paintGround`).
+- **Masks** (`ovalShadowMask`, `stripShadowMask`; sizes unchanged): two steps at the centre
+  (strength 1), one at the ring around it (0.5), and the outermost ring dithered between
+  one step and none. Textures are keyed by size and tint.
+- **Gained a shadow:** small stones (not pebble clusters), furniture, chests, the camp
+  chest, machines (outdoors, indoors, casks), placed lights and farm decor (scarecrows,
+  lamps), fruit trees and tea bushes (statics, strip through `footShadow`); the player,
+  villagers and the pet (a `FollowShadow` oval, about 10 px, placed each frame at the foot
+  and under every sprite); coop and barn animals. The wood margin trees' ovals take the
+  ground tint too.
+- **No shadow:** pebbles, twigs, weeds, grass tufts, flowers, crops, sprinklers, forage,
+  and ground litter under 6 px.
+
+Screen check (C), the farm at 3x, 10:00: spread 0.20, over value 0.8 8%, under 0.3 15%,
+over saturation 0.7 21% (the same as step 2; shadows are small). Review pictures (git
+ignored): `art-source/build/review/shadows-compare.png` (key frame left, the game right)
+and `shadows-8x.png` (player, crate and sign, stones, a stump).
+
+Follow-ups: the shadow of a tilled tile takes the tile under it (grass or earth), not the
+tilled soil; the fence posts, the mine's creatures and monsters, remote players and the
+steed have no shadow yet; the strip is a little pale on the light path.
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in

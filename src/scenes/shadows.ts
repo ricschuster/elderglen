@@ -161,10 +161,13 @@ export class FollowShadow {
     ui?.ignore(this.image);
   }
 
-  /** Put the shadow under a foot at world (x, y); `show` false hides it. */
-  place(x: number, y: number, show = true): void {
+  /**
+   * Put the shadow under a foot at world (x, y); `show` false hides it. `drop` is how far
+   * below `y` its centre sits: a person's picture reaches 2 pixels under its sort line, so 3.
+   */
+  place(x: number, y: number, show = true, drop = 3): void {
     const { width, height } = this.size;
-    const cy = y + 1;
+    const cy = y + drop;
     this.image
       .setTexture(ensureShadowOval(this.scene, width, height, tintAt(x, cy)))
       .setPosition(Math.round(x - width / 2), Math.round(cy - height / 2))

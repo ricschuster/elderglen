@@ -243,7 +243,6 @@ function sheetPieces(env: MapArtEnv, prefix: string): Set<string> {
  * placeholders are stamped.
  */
 function paintGround(env: MapArtEnv, patch = false): boolean {
-  if (!patch) setGroundForShadows(env);
   if (!hasGlimpseArt(env.season) || (!patch && !isFarmMap(env.mapId)))
     return false;
   const { width, height, ts } = env;
@@ -254,6 +253,7 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
       any = id === TILE.earth || id === TILE.grass || id === TILE.path;
     }
   if (!any) return false;
+  if (!patch) setGroundForShadows(env);
   const pieces = Object.fromEntries(
     Object.entries(glimpseSheets(GROUND_SHEETS, env.season)).map(
       ([k, prefix]) => [k, sheetPieces(env, prefix)],
