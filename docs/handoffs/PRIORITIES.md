@@ -15,6 +15,11 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
 people are 16 by 16 with one frame, and items, crops, UI and every other map are the old
 painted placeholders (note 115 counts). The sheet pipeline (note 115) is not built.
 
+0. **Screen polish first (note 125, owner 2026-12-05):** the gap to Stardew is the whole
+   screen (value range, ground shapes, shadows, detail), not single pieces. Colour version 3
+   (earthy, rich shade), key frame 1 (farm yard) approved. Build order in note 125: colour
+   ramps, ground shapes, shadows, woods floor, detail clumps, tree masses; then the whole
+   number default zoom. Every place's build starts from an approved key frame.
 1. **Sheet pipeline: built 2026-12-04** (#1055, handoff 2026-12-04d): 963 keys seeded into
    20 sheets under `art/`, their painters deleted. Next pipeline step is the land (note 115
    step 3) when the map art comes up.
@@ -47,10 +52,9 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
 5. **The village map in the new art** (second most visited place).
 6. **Other item icons, most seen first** (tools, forage, fish); the rest trickle.
 
-Next build: P1b (handoff 2026-12-05g), then the items 2 and 2b leftovers from A1b (handoff 2026-12-05f). The season polish is parked in
-`PRIORITIES_LATER.md`; the owner's look at the bare trees and shadows can be one quick look.
-Every generated picture still gets a shape pass (`docs/agent-workflow.md`). First glimpse and
-seasons history (notes 119, 120) moved to `PRIORITIES_ARCHIVE.md` 2026-12-04.
+Next build: note 125 step 1 (colour ramps), checked against key frame 1. The expert bot
+stall and P1b (handoff 2026-12-05g) wait behind it. The season polish is parked in
+`PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
 

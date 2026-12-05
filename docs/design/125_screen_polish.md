@@ -1,6 +1,6 @@
 # 125 Screen polish: why the art reads less finished, and rules for the whole screen
 
-Status: **draft, colour direction settled** (2026-12-05). The owner, 2026-12-05: "the art we have looks less polished
+Status: **settled** (2026-12-05): colour direction, zoom, key frame 1 approved, build order. The owner, 2026-12-05: "the art we have looks less polished
 than what Stardew has". Stardew's own route (one artist placing everything by hand for
 years) is not open to us, so this note asks how to reach a finished look with what we have:
 generated art, px, sub-agent shape passes and the owner's eye.
@@ -144,6 +144,48 @@ owner before the build; not art that ships.
   shade under them, not many separate thin trees.
 - **Deliverables:** `art-source/build/review/keyframe-farm-yard.png`, a grey copy, today's
   frame beside it, and a list of each change with the system that would build it.
+
+### Key frame 1: approved (owner, 2026-12-05)
+
+Made in five rounds from one game frame with `scripts/playtest/keyframe-farm-yard.mjs` and
+`scripts/art/keyframe_ground.py` (they run only for this frame; positions are fixed). The
+picture is `art-source/build/review/keyframe-farm-yard.png` (git ignored; rerun the two
+scripts against the dev server to make it again). Stats: value spread 0.17 today, 0.21 in the
+key frame; over value 0.8 5% to 17%; over saturation 0.7 0% to 26%.
+
+The owner's comments along the way, now rules for the build:
+
+- **K6, woods floor** (round 3, the owner: "not the trees, but the ground"): the ground under
+  the edge woods is grass shading into teal pools under each tree, lighter between, with a
+  dappled fringe 1 to 3 tiles wide into the field. No flat dark fill, no straight boundary.
+- **K7, trees keep their value** (round 4, the owner: the trees too dark, worst in the east):
+  trees and stumps are not darkened with the other standing things (S1 covers props, people
+  and decor). They take only the rich shade bend; no canopy pixel under about value 0.18;
+  about a fifth of canopy pixels above 0.6. Conifers (base hue past 140) take a quarter of the
+  hue bend and less saturation, so they stay dark green, never blue (round 5).
+- **K8, cast shadows follow the ground they fall on:** teal pools on grass, the dirt's own
+  red brown ramp on dirt (note 99 rule 6), two steps at the centre, one at a dithered rim.
+- Built features (walls, fences, the brick patch) are not lifted with the ground; they sit a
+  little darker with more contrast than today (round 2).
+- The main path from the door to the cart track is the lightest dirt and stands alone; other
+  earth sits a step darker, broken from it by grass (round 2).
+
+## Build order (agreed 2026-12-05)
+
+Each step ends with the screen check against key frame 1 (C): the same capture, the stats
+and the grey copy.
+
+1. **Colour ramps** in the palette: version 3 (S7), K7 and K8, built from the rules, never
+   from the mock's pixels.
+2. **Ground shapes and edges** (K2, S5): the ground painter passes in `src/scenes/mapart.ts`
+   and `map-passes.ts`; the main path lightest.
+3. **Shadows under everything standing** (K4, S6): `footShadow` and `ensureShadowOval` in
+   `src/scenes/shadows.ts`, today called only by boulders, stumps and the bin.
+4. **The woods floor at the map edge** (K6).
+5. **Detail bunched** (K3, S4): the decor placer.
+6. **Tree masses** (K5): denser or bigger tree art; a tree art job, later.
+
+Then the whole number default zoom (answer 2), and key frame 2 (the village or the HUD).
 
 ## Checks
 
