@@ -36,6 +36,7 @@ import { WINDOW_FILL, WORLD_ZOOM_KEY } from "./panel";
 import { takeEsc } from "./escape";
 import { STATE_KEY } from "./state";
 import { resumeSave } from "./storage";
+import { TEXT } from "./ui-kit";
 
 export interface HeartEventData {
   id: string;
@@ -162,11 +163,11 @@ export class HeartEventScene extends Phaser.Scene {
         .setVisible(false),
     );
     this.speaker = this.ui(
-      this.add.text(100, 390, "", { fontSize: "20px", color: "#ffe9a0" }),
+      this.add.text(100, 390, "", { ...TEXT.body, color: "#ffe9a0" }),
     );
     this.line = this.ui(
       this.add.text(100, 420, "", {
-        fontSize: "20px",
+        ...TEXT.body,
         color: "#ffffff",
         wordWrap: { width: 760 },
       }),
@@ -178,7 +179,7 @@ export class HeartEventScene extends Phaser.Scene {
     );
     const skip = this.add
       .text(930, 14, "Skip (Esc)", {
-        fontSize: "14px",
+        ...TEXT.body,
         color: "#ffffff",
         backgroundColor: "#00000088",
         padding: { x: 6, y: 3 },
@@ -281,7 +282,7 @@ export class HeartEventScene extends Phaser.Scene {
         const a = this.actor(c.who);
         const e = this.add
           .text(a.box.x, a.box.y - 18 * this.unit(), `(${c.emote})`, {
-            fontSize: "16px",
+            ...TEXT.body,
             color: "#ffe9a0",
           })
           .setOrigin(0.5)
@@ -344,7 +345,7 @@ export class HeartEventScene extends Phaser.Scene {
         });
       const t = this.add
         .text(480, y, `${i + 1}. ${LINES[a.line] ?? a.line}`, {
-          fontSize: "18px",
+          ...TEXT.body,
           color: "#ffffff",
         })
         .setOrigin(0.5)
@@ -505,7 +506,7 @@ export class HeartEventScene extends Phaser.Scene {
     if (!this.cam)
       a.tag = this.add
         .text(-100, -100, actorName(who), {
-          fontSize: "12px",
+          ...TEXT.small,
           color: "#ffffff",
           backgroundColor: "#000000aa",
           padding: { x: 2, y: 1 },

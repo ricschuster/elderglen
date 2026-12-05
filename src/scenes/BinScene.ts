@@ -17,6 +17,7 @@ import {
 import { closeWhenDone, followGuest } from "./guestlive";
 import { STATE_KEY } from "./state";
 import { WINDOW_FILL } from "./panel";
+import { TEXT } from "./ui-kit";
 
 /** The quantity prompt: which item, how many, and the most the backpack holds. */
 interface Prompt {
@@ -71,14 +72,14 @@ export class BinScene extends Phaser.Scene {
     this.money = money;
     this.message = message;
     this.pays = this.add.text(24, 440, "", {
-      fontSize: "18px",
+      ...TEXT.body,
       color: "#d8e8c8",
     });
     this.add.text(
       24,
       516,
       "Arrows: move   Enter: ship all / take all   Space: ship some / take 1   Esc: close",
-      { fontSize: "13px", color: "#ffffffaa" },
+      { ...TEXT.body, color: "#ffffffaa" },
     );
     this.packMenu = new Menu(this, {
       x: 24,
@@ -325,7 +326,7 @@ export class BinScene extends Phaser.Scene {
     add(
       this.add
         .text(480, 200, `Ship ${this.name(p.id)}`, {
-          fontSize: "24px",
+          ...TEXT.title,
           color: "#ffe9a0",
         })
         .setOrigin(0.5),
@@ -333,7 +334,7 @@ export class BinScene extends Phaser.Scene {
     add(
       this.add
         .text(480, 262, `${p.n} of ${p.have}`, {
-          fontSize: "34px",
+          ...TEXT.title,
           color: "#ffffff",
         })
         .setOrigin(0.5),
@@ -354,7 +355,7 @@ export class BinScene extends Phaser.Scene {
       );
       add(
         this.add
-          .text(x, y, text, { fontSize: "18px", color: "#ffffff" })
+          .text(x, y, text, { ...TEXT.body, color: "#ffffff" })
           .setOrigin(0.5),
       );
     };
@@ -369,7 +370,7 @@ export class BinScene extends Phaser.Scene {
     add(
       this.add
         .text(480, 380, "Up and down: change   Enter: ship   Esc: cancel", {
-          fontSize: "13px",
+          ...TEXT.body,
           color: "#ffffffaa",
         })
         .setOrigin(0.5),

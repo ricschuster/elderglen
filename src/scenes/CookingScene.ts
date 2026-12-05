@@ -12,6 +12,7 @@ import type { GameState } from "../core/save";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
+import { TEXT } from "./ui-kit";
 
 /**
  * The stove (note 24): the dishes the player knows, each with its ingredients
@@ -35,7 +36,7 @@ export class CookingScene extends Phaser.Scene {
     const { message } = frame(this, "Stove", () => this.close());
     this.message = message;
     this.add.text(24, 500, "Arrows: move   Enter: cook   Esc: close", {
-      fontSize: "13px",
+      ...TEXT.body,
       color: "#ffffffaa",
     });
     this.menu = new Menu(this, { x: 24, y: 64, w: 600, title: "Recipes" });

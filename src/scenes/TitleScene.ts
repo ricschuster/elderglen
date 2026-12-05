@@ -20,6 +20,7 @@ import { setSession, startHostSession, takeLostNotice } from "../net/session";
 import { PROFILE_NAMES } from "./OptionsScene";
 import { browserKv, loadDeviceSettings, useSlot } from "./storage";
 import { STATE_KEY } from "./state";
+import { TEXT, fontPx, textAt } from "./ui-kit";
 
 /** The page of slot cards last shown, kept across scene restarts. */
 let titlePage: number | undefined;
@@ -54,17 +55,17 @@ export class TitleScene extends Phaser.Scene {
     const slots = allSlots(browserKv);
     const last = activeSlot(browserKv);
     this.add
-      .text(480, 46, "Elderglen", { fontSize: "44px", color: "#ffe9a0" })
+      .text(480, 46, "Elderglen", { ...fontPx(4), color: "#ffe9a0" })
       .setOrigin(0.5);
     this.add
       .text(480, 88, "A quiet farm in a valley.", {
-        fontSize: "16px",
+        ...TEXT.body,
         color: "#ffffff",
       })
       .setOrigin(0.5);
     this.note = this.add
       .text(480, 456, takeLostNotice() ?? "", {
-        fontSize: "16px",
+        ...TEXT.body,
         color: "#ffe9a0",
       })
       .setOrigin(0.5);
@@ -114,7 +115,7 @@ export class TitleScene extends Phaser.Scene {
         );
       this.add
         .text(480, 470, `Page ${page + 1} of ${pages}`, {
-          fontSize: "12px",
+          ...TEXT.small,
           color: "#ffffffaa",
         })
         .setOrigin(0.5);
@@ -138,7 +139,7 @@ export class TitleScene extends Phaser.Scene {
     kb?.on("keydown-O", () => this.scene.start("options"));
     this.add
       .text(480, 526, first ? "Enter: continue   O: options" : "O: options", {
-        fontSize: "12px",
+        ...TEXT.small,
         color: "#ffffffaa",
       })
       .setOrigin(0.5);
@@ -167,13 +168,13 @@ export class TitleScene extends Phaser.Scene {
     }
     this.add
       .text(40, second ? y - 10 : y, label, {
-        fontSize: "15px",
+        ...TEXT.body,
         color: "#d8e8c8",
       })
       .setOrigin(0, 0.5);
     if (second)
       this.add
-        .text(40, y + 12, second, { fontSize: "12px", color: "#ffe9a0" })
+        .text(40, y + 12, second, { ...TEXT.small, color: "#ffe9a0" })
         .setOrigin(0, 0.5);
     if (info.status === "used")
       this.button(
@@ -237,7 +238,7 @@ export class TitleScene extends Phaser.Scene {
         else this.scene.restart();
       });
     const label = this.add
-      .text(x, y, "Restart this day", { fontSize: "14px", color: "#ffffff" })
+      .text(x, y, "Restart this day", { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5);
   }
 
@@ -259,7 +260,7 @@ export class TitleScene extends Phaser.Scene {
         this.scene.restart();
       });
     const label = this.add
-      .text(x, y, "Delete", { fontSize: "16px", color: "#ffffff" })
+      .text(x, y, "Delete", { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5);
   }
 
@@ -313,7 +314,7 @@ export class TitleScene extends Phaser.Scene {
       .setInteractive({ useHandCursor: true })
       .on("pointerdown", run);
     this.add
-      .text(x, y, text, { fontSize: `${size}px`, color: "#ffffff" })
+      .text(x, y, text, { ...textAt(size), color: "#ffffff" })
       .setOrigin(0.5);
   }
 }

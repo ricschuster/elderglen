@@ -28,6 +28,7 @@ import { STATE_KEY } from "./state";
 import type { Intent } from "../core/protocol";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import { Tooltip } from "./tooltip";
+import { TEXT } from "./ui-kit";
 
 const CELL = TOUCH_CELL;
 const PITCH = CELL + 4;
@@ -88,7 +89,7 @@ export class GalleryScene extends Phaser.Scene {
     this.note = message;
     this.tooltip = new Tooltip(this);
     this.head = this.add.text(SHELF_X, 52, "", {
-      fontSize: "16px",
+      ...TEXT.body,
       color: "#ffe9a0",
     });
     this.shown = visibleRows(
@@ -101,7 +102,7 @@ export class GalleryScene extends Phaser.Scene {
     this.setupScroll();
     if (!this.readOnly) {
       this.add.text(PACK_X, 52, "Backpack", {
-        fontSize: "16px",
+        ...TEXT.body,
         color: "#ffffffcc",
       });
       for (let i = 0; i < this.state.inventory.size; i++) this.packCell(i);
@@ -113,7 +114,7 @@ export class GalleryScene extends Phaser.Scene {
       this.readOnly
         ? "Hover a piece to read it.   Wheel or swipe: scroll.   Esc: close"
         : "Tap a pack item to donate one.   Tap a shelf piece, then a slot, to move it.   Esc: close",
-      { fontSize: "13px", color: "#ffffffaa" },
+      { ...TEXT.body, color: "#ffffffaa" },
     );
     this.input.on("pointerup", () => this.up());
     this.input.on("pointerupoutside", () => this.up());
@@ -252,7 +253,7 @@ export class GalleryScene extends Phaser.Scene {
       .setInteractive({ useHandCursor: true })
       .on("pointerdown", run);
     this.add
-      .text(x + 80, y + 22, label, { fontSize: "16px", color: "#ffffff" })
+      .text(x + 80, y + 22, label, { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5);
   }
 

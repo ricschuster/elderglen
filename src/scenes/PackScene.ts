@@ -22,6 +22,7 @@ import type { GameState } from "../core/save";
 import { iconKey, toolTierKey } from "./art";
 import { frame } from "./panel";
 import { STATE_KEY } from "./state";
+import { TEXT, textAt } from "./ui-kit";
 
 const COLS = 12;
 const CELL = 64;
@@ -98,7 +99,7 @@ export class PackScene extends Phaser.Scene {
       LEFT,
       56,
       "The backpack. The tools are in it too: move them, but they cannot be trashed.",
-      { fontSize: "16px", color: "#ffffffcc" },
+      { ...TEXT.body, color: "#ffffffcc" },
     );
     this.tooltip = new Tooltip(this);
     for (let i = 0; i < this.state.inventory.size; i++) {
@@ -131,7 +132,7 @@ export class PackScene extends Phaser.Scene {
         .setVisible(false);
       const count = this.add
         .text(x + CELL - 4, y + CELL - 3, "", {
-          fontSize: "14px",
+          ...TEXT.small,
           color: "#ffffff",
         })
         .setOrigin(1, 1);
@@ -149,7 +150,7 @@ export class PackScene extends Phaser.Scene {
     const rows = Math.ceil(this.state.inventory.size / COLS);
     const panelY = TOP + rows * (CELL + GAP) + 12;
     this.info = this.add.text(LEFT, panelY, "", {
-      fontSize: "20px",
+      ...TEXT.body,
       color: "#ffe9a0",
       lineSpacing: 6,
     });
@@ -188,7 +189,7 @@ export class PackScene extends Phaser.Scene {
       498,
       "Tap a stack, then a slot to move or swap, or drag it to a slot or Trash. Wear, Split and Sort are the buttons.   Esc or E: close   Page Up, Page Down: tabs",
       {
-        fontSize: "13px",
+        ...TEXT.small,
         color: "#ffffffaa",
         wordWrap: { width: 960 - 2 * LEFT },
       },
@@ -206,7 +207,7 @@ export class PackScene extends Phaser.Scene {
   /** Two ring slots and the boots under the backpack (note 37). Tap a worn one to take it off. */
   private equipmentStrip(y: number): void {
     this.add.text(LEFT, y, "Worn (tap to take off):", {
-      fontSize: "16px",
+      ...TEXT.body,
       color: "#ffffffcc",
     });
     (["0", "1", "boots"] as const).forEach((k, n) => {
@@ -223,7 +224,7 @@ export class PackScene extends Phaser.Scene {
         .setDisplaySize(28, 28)
         .setVisible(false);
       const label = this.add
-        .text(x + 38, y + 14, "", { fontSize: "14px", color: "#ffffff" })
+        .text(x + 38, y + 14, "", { ...TEXT.body, color: "#ffffff" })
         .setOrigin(0, 0.5);
       this.worn.push({ slot, box, icon, label });
     });
@@ -271,7 +272,7 @@ export class PackScene extends Phaser.Scene {
       .on("pointerdown", run);
     return this.add
       .text(x + 47, y + 22, label, {
-        fontSize: `${fontSize}px`,
+        ...textAt(fontSize),
         color: "#ffffff",
       })
       .setOrigin(0.5)

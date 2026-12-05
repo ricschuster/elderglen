@@ -102,3 +102,17 @@ Then the full checks and a playtest once for the pull request.
 
 Real portraits (note 15, SC-228) are their own art item; the box takes them when they come.
 Our own pixel font for signs and titles (P8). Screen layouts (note 49) are not redrawn here.
+
+## Built
+
+U1 built 2026-12-05: font Jersey 10 (OFL, `public/fonts/`), chosen over VT323 (too thin and
+narrow, close to the old monospace) and Pixelify Sans (soft, uneven pixels, hard to read small);
+it is crisp, bold and narrower than Courier, so layouts hold at 20 px. Styles in
+`src/scenes/ui-kit.ts` on a 10 px grid: `small` 10 (old sizes up to 12), `body` 20 (13 to 22),
+`title` 30 (23 to 38), `number` 20, one-offs `fontPx(n)` (44 is 40, 96 is 100); `textAt(px)`
+serves the three dynamic sizes. The font loads in `src/main.ts` before the game starts and falls
+back to monospace. Credit: `public/fonts/CREDITS.md` (the audio ledger is a sounds-only JSON, so
+there was no general list; the Options credits row can read this file later). Left: 12 px chips
+(creator options, slot labels) are now 10 px and small at 960 by 540; the Skills paragraph and a
+few 13 px lines may crowd their footers (the pack footer was set to `small`); `number` is not yet
+applied to stack counts and gold; the throwaway witch test scene keeps its own size.

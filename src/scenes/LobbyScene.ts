@@ -34,6 +34,7 @@ import { GuestSession, setSession, startHostSession } from "../net/session";
 import { START } from "../core/maps";
 import { browserKv, loadDeviceSettings, useSlot } from "./storage";
 import { STATE_KEY } from "./state";
+import { TEXT, textAt } from "./ui-kit";
 
 const OUR_VERSION = PROTOCOL_VERSION;
 const LAST_HOST_KEY = "elderglen.lastHost";
@@ -103,7 +104,7 @@ export class LobbyScene extends Phaser.Scene {
   create(): void {
     const t = lobbyTransport;
     this.add
-      .text(480, 34, "Play together", { fontSize: "32px", color: "#ffe9a0" })
+      .text(480, 34, "Play together", { ...TEXT.title, color: "#ffe9a0" })
       .setOrigin(0.5);
 
     // Host side.
@@ -111,7 +112,7 @@ export class LobbyScene extends Phaser.Scene {
       .rectangle(240, 250, 430, 330, 0x1f2a22, 0.9)
       .setStrokeStyle(2, 0xffffff, 0.35);
     this.add
-      .text(240, 110, "Host a game", { fontSize: "22px", color: "#d8e8c8" })
+      .text(240, 110, "Host a game", { ...TEXT.body, color: "#d8e8c8" })
       .setOrigin(0.5);
     this.hostText = this.add
       .text(
@@ -121,7 +122,7 @@ export class LobbyScene extends Phaser.Scene {
           ? "Start a game others can join."
           : "A browser tab cannot host. Use the desktop or tablet app.",
         {
-          fontSize: "15px",
+          ...TEXT.body,
           color: "#ffffffcc",
           align: "center",
           wordWrap: { width: 380 },
@@ -136,7 +137,7 @@ export class LobbyScene extends Phaser.Scene {
         this.refreshChoice();
       });
       this.choiceText = this.add
-        .text(240, 150, "", { fontSize: "16px", color: "#ffffff" })
+        .text(240, 150, "", { ...TEXT.body, color: "#ffffff" })
         .setOrigin(0.5);
       this.button(240, 232, 330, 40, "", 0x3a4a5a, () => {
         this.hostOptions.walletMode = nextWalletMode(
@@ -146,7 +147,7 @@ export class LobbyScene extends Phaser.Scene {
       });
       this.walletText = this.add
         .text(240, 232, walletModeLabel(this.hostOptions.walletMode), {
-          fontSize: "16px",
+          ...TEXT.body,
           color: "#ffffff",
         })
         .setOrigin(0.5);
@@ -169,19 +170,19 @@ export class LobbyScene extends Phaser.Scene {
       .rectangle(720, 250, 430, 330, 0x1f2a22, 0.9)
       .setStrokeStyle(2, 0xffffff, 0.35);
     this.add
-      .text(720, 110, "Join a game", { fontSize: "22px", color: "#d8e8c8" })
+      .text(720, 110, "Join a game", { ...TEXT.body, color: "#d8e8c8" })
       .setOrigin(0.5);
     for (let i = 0; i < 3; i++)
       this.listText.push(
         this.add
-          .text(520, 140 + i * 36, "", { fontSize: "15px", color: "#ffffff" })
+          .text(520, 140 + i * 36, "", { ...TEXT.body, color: "#ffffff" })
           .setOrigin(0, 0.5),
       );
     this.add
       .rectangle(660, 262, 300, 40, 0x1c2c24, 1)
       .setStrokeStyle(2, 0xffffff, 0.8);
     this.field = this.add
-      .text(520, 262, "", { fontSize: "18px", color: "#ffffff" })
+      .text(520, 262, "", { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0, 0.5);
     this.button(850, 262, 90, 40, "Join", 0x3f7d3a, () => void this.connect());
     KEYS.forEach((row, r) =>
@@ -224,7 +225,7 @@ export class LobbyScene extends Phaser.Scene {
 
     this.status = this.add
       .text(480, 446, "", {
-        fontSize: "15px",
+        ...TEXT.body,
         color: "#ffe9a0",
         align: "center",
         wordWrap: { width: 880 },
@@ -397,7 +398,7 @@ export class LobbyScene extends Phaser.Scene {
       .setInteractive({ useHandCursor: true })
       .on("pointerdown", run);
     this.add
-      .text(x, y, text, { fontSize: `${size}px`, color: "#ffffff" })
+      .text(x, y, text, { ...textAt(size), color: "#ffffff" })
       .setOrigin(0.5);
   }
 }

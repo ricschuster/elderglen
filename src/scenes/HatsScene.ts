@@ -6,6 +6,7 @@ import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
 import { dispatch, followGuest } from "./guestlive";
 import type { TailorKind } from "../core/clothes";
+import { TEXT } from "./ui-kit";
 
 /**
  * The hat box: the hats the player owns, and which one is worn. Opened from
@@ -26,7 +27,7 @@ export class HatsScene extends Phaser.Scene {
   create(): void {
     frame(this, "Hats", () => this.close());
     this.add.text(24, 500, "Arrows: move   Enter: wear   Esc: close", {
-      fontSize: "13px",
+      ...TEXT.body,
       color: "#ffffffaa",
     });
     this.menu = new Menu(this, { x: 24, y: 64, w: 600, title: "Your hats" });

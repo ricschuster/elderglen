@@ -28,6 +28,7 @@ import { PLAYER_BODY_KEY } from "./art-body";
 import { PLAYER_KEY } from "./placeholder-textures";
 import { nightSave } from "./storage";
 import { STATE_KEY } from "./state";
+import { TEXT } from "./ui-kit";
 
 const DIRS = ["down", "right", "up", "left"] as const;
 const X0 = 500; // right half: label column
@@ -83,7 +84,7 @@ export class CreatorScene extends Phaser.Scene {
   }
 
   create(): void {
-    this.add.text(30, 14, "New game", { fontSize: "28px", color: "#ffe9a0" });
+    this.add.text(30, 14, "New game", { ...TEXT.title, color: "#ffe9a0" });
     this.add
       .rectangle(240, 270, 400, 400, 0x4e8f46, 1)
       .setStrokeStyle(3, 0xffffff, 0.4);
@@ -96,10 +97,10 @@ export class CreatorScene extends Phaser.Scene {
       .on("pointerdown", () => this.turn());
     this.pet = this.add.rectangle(330, 340, 40, 40, 0xd9a05b, 1);
     this.petInitial = this.add
-      .text(330, 340, "C", { fontSize: "20px", color: "#000000" })
+      .text(330, 340, "C", { ...TEXT.body, color: "#000000" })
       .setOrigin(0.5);
     this.add
-      .text(240, 400, "Tap to turn", { fontSize: "13px", color: "#ffffffcc" })
+      .text(240, 400, "Tap to turn", { ...TEXT.body, color: "#ffffffcc" })
       .setOrigin(0.5);
     this.turner = this.time.addEvent({
       delay: 1200,
@@ -193,7 +194,7 @@ export class CreatorScene extends Phaser.Scene {
       100,
     );
     this.perk = this.add.text(X1, TOP + n * ROW_H - 4, "", {
-      fontSize: "13px",
+      ...TEXT.body,
       color: "#d8e8c8",
       wordWrap: { width: 330 },
     });
@@ -256,7 +257,7 @@ export class CreatorScene extends Phaser.Scene {
   }
 
   private rowFrame(y: number, label: string): Row["frame"] {
-    this.add.text(X0, y - 9, label, { fontSize: "15px", color: "#ffffff" });
+    this.add.text(X0, y - 9, label, { ...TEXT.body, color: "#ffffff" });
     const index = this.rows.length;
     return this.add
       .rectangle(X0 - 6, y - 12, 448, ROW_H - 2, 0xffffff, 0.05)
@@ -276,7 +277,7 @@ export class CreatorScene extends Phaser.Scene {
     placeholder: string,
   ): void {
     const frame = this.rowFrame(y, label);
-    const text = this.add.text(X1, y - 9, "", { fontSize: "15px" });
+    const text = this.add.text(X1, y - 9, "", { ...TEXT.body });
     const index = this.rows.length;
     frame.on("pointerdown", (p: Phaser.Input.Pointer) => {
       // Touch: the browser's own prompt raises the on-screen keyboard.
@@ -334,7 +335,7 @@ export class CreatorScene extends Phaser.Scene {
       const t = it.label
         ? this.add
             .text(x + w / 2, y + 2, it.label, {
-              fontSize: "12px",
+              ...TEXT.small,
               color: "#ffffff",
             })
             .setOrigin(0.5)
@@ -522,7 +523,7 @@ export class CreatorScene extends Phaser.Scene {
       .on("pointerdown", run);
     this.buttons.push(box);
     const label = this.add
-      .text(x, y, text, { fontSize: "20px", color: "#ffffff" })
+      .text(x, y, text, { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5);
     return { box, label };
   }

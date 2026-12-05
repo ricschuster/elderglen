@@ -34,6 +34,7 @@ import type { ScreenRef } from "../core/screens";
 import { closeWhenDone, openShared } from "./guestlive";
 import { festivalAsk, festivalView } from "./farm-festival-net";
 import { WINDOW_FILL } from "./panel";
+import { TEXT } from "./ui-kit";
 
 /**
  * Today's festival, drawn over the farm. As in Stardew, time stands still
@@ -101,7 +102,7 @@ export class FestivalScene extends Phaser.Scene {
         leaving
           ? `Leave the ${f.name}?\nIt will be ${clockText(f.ends)} when you are home, and you cannot come back.`
           : `Go to the ${f.name}?\nTime stops while you are there, and it is ${clockText(f.ends)} when you leave.`,
-        { fontSize: "22px", color: "#ffffff", align: "center" },
+        { ...TEXT.body, color: "#ffffff", align: "center" },
       )
       .setOrigin(0.5);
     const go = () => (leaving ? this.goHome() : this.enter());
@@ -118,7 +119,7 @@ export class FestivalScene extends Phaser.Scene {
     });
     this.add
       .text(480, 500, "Enter: yes   Esc: no", {
-        fontSize: "13px",
+        ...TEXT.body,
         color: "#ffffffaa",
       })
       .setOrigin(0.5);
@@ -170,14 +171,14 @@ export class FestivalScene extends Phaser.Scene {
     this.add
       .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, 0x10201a, 1)
       .setInteractive();
-    this.add.text(24, 16, f.name, { fontSize: "30px", color: "#ffffff" });
+    this.add.text(24, 16, f.name, { ...TEXT.title, color: "#ffffff" });
     this.add.text(24, 64, f.blurb, {
-      fontSize: "18px",
+      ...TEXT.body,
       color: "#ffffff",
       wordWrap: { width: 900 },
     });
     this.message = this.add.text(24, 424, "", {
-      fontSize: "18px",
+      ...TEXT.body,
       color: "#ffe9a0",
       wordWrap: { width: 700 },
     });
@@ -295,7 +296,7 @@ export class FestivalScene extends Phaser.Scene {
     menu.setRows(rows());
     if (f.activity === "showing") {
       this.tokensText = this.add.text(740, 200, this.tokensLine(), {
-        fontSize: "16px",
+        ...TEXT.body,
         color: "#ffe9a0",
       });
       this.panel.push(this.tokensText);
@@ -318,7 +319,7 @@ export class FestivalScene extends Phaser.Scene {
         });
     };
     const summary = this.add.text(24, 196, "", {
-      fontSize: "16px",
+      ...TEXT.body,
       color: "#ffe9a0",
     });
     this.panel.push(summary);
@@ -451,7 +452,7 @@ export class FestivalScene extends Phaser.Scene {
       .on("pointerdown", run);
     const label = this.add
       .text(x, y, text, {
-        fontSize: h < 50 ? "16px" : "22px",
+        ...TEXT.body,
         color: "#ffffff",
       })
       .setOrigin(0.5);

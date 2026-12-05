@@ -8,6 +8,7 @@ import {
 import type { GameState } from "../core/save";
 import { STATE_KEY } from "./state";
 import { WINDOW_FILL } from "./panel";
+import { TEXT } from "./ui-kit";
 
 const SKILL_NAMES = {
   farming: "Farming",
@@ -39,14 +40,14 @@ export class ProfessionScene extends Phaser.Scene {
         90,
         `${SKILL_NAMES[skill]} level ${pendingLevel(g.skills, skill)}`,
         {
-          fontSize: "34px",
+          ...TEXT.title,
           color: "#ffe9a0",
         },
       )
       .setOrigin(0.5);
     this.add
       .text(480, 140, "Choose a profession. It cannot be changed.", {
-        fontSize: "18px",
+        ...TEXT.body,
         color: "#ffffff",
       })
       .setOrigin(0.5);
@@ -58,18 +59,18 @@ export class ProfessionScene extends Phaser.Scene {
         .setInteractive({ useHandCursor: true })
         .on("pointerdown", () => this.pick(g, skill, p.id));
       this.add
-        .text(x, 250, p.name, { fontSize: "28px", color: "#ffffff" })
+        .text(x, 250, p.name, { ...TEXT.title, color: "#ffffff" })
         .setOrigin(0.5);
       this.add
         .text(x, 320, p.text, {
-          fontSize: "18px",
+          ...TEXT.body,
           color: "#ffffff",
           align: "center",
           wordWrap: { width: 300 },
         })
         .setOrigin(0.5);
       this.add
-        .text(x, 400, `Key ${i + 1}`, { fontSize: "13px", color: "#ffffffaa" })
+        .text(x, 400, `Key ${i + 1}`, { ...TEXT.body, color: "#ffffffaa" })
         .setOrigin(0.5);
       this.input.keyboard?.on(`keydown-${i === 0 ? "ONE" : "TWO"}`, () =>
         this.pick(g, skill, p.id),

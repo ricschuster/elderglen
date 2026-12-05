@@ -14,6 +14,7 @@ import type { GameState } from "../core/save";
 import { currentSession, playerNameOf, sendWorldIntent } from "../net/session";
 import { WINDOW_FILL } from "./panel";
 import { STATE_KEY } from "./state";
+import { TEXT } from "./ui-kit";
 
 /**
  * The wedding of two players as a driven cutscene: a few placeholder lines, one per press, over
@@ -48,7 +49,7 @@ export class WeddingScene extends Phaser.Scene {
     this.stage();
     this.text = this.add
       .text(480, 120, "", {
-        fontSize: "26px",
+        ...TEXT.title,
         color: "#ffe9a0",
         align: "center",
         wordWrap: { width: 760 },
@@ -56,7 +57,7 @@ export class WeddingScene extends Phaser.Scene {
       .setOrigin(0.5);
     this.add
       .text(480, 500, "Enter: go on   Esc: skip", {
-        fontSize: "14px",
+        ...TEXT.body,
         color: "#ffffffaa",
       })
       .setOrigin(0.5);

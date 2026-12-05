@@ -6,6 +6,7 @@ import { nightSave } from "./storage";
 import { STATE_KEY } from "./state";
 import { WINDOW_FILL } from "./panel";
 import type { FarmScene } from "./FarmScene";
+import { TEXT } from "./ui-kit";
 
 /**
  * Shown once, when the last bundle is handed in. Placeholder text: the feast
@@ -30,13 +31,13 @@ export class EndScene extends Phaser.Scene {
       .setInteractive();
     this.add
       .text(480, 90, "The valley is restored", {
-        fontSize: "38px",
+        ...TEXT.title,
         color: "#ffe9a0",
       })
       .setOrigin(0.5);
     this.add
       .text(480, 150, "Every bundle is complete. Thank you for playing.", {
-        fontSize: "18px",
+        ...TEXT.body,
         color: "#ffffff",
       })
       .setOrigin(0.5);
@@ -49,7 +50,7 @@ export class EndScene extends Phaser.Scene {
     ];
     this.add
       .text(480, 270, lines.join("\n"), {
-        fontSize: "22px",
+        ...TEXT.body,
         color: "#d8e8c8",
         lineSpacing: 8,
         align: "center",
@@ -59,7 +60,7 @@ export class EndScene extends Phaser.Scene {
     this.button(620, 440, "Start over", 0xa0482e, () => this.startOver());
     this.add
       .text(480, 500, "Enter: keep playing", {
-        fontSize: "13px",
+        ...TEXT.body,
         color: "#ffffffaa",
       })
       .setOrigin(0.5);
@@ -79,7 +80,7 @@ export class EndScene extends Phaser.Scene {
       .setInteractive({ useHandCursor: true })
       .on("pointerdown", run);
     this.add
-      .text(x, y, text, { fontSize: "22px", color: "#ffffff" })
+      .text(x, y, text, { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5);
   }
 

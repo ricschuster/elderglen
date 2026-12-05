@@ -57,6 +57,7 @@ import { frame } from "./panel";
 import type { WaterKind } from "../core/map";
 import { STATE_KEY } from "./state";
 import { loadDeviceSettings } from "./storage";
+import { TEXT, fontPx } from "./ui-kit";
 
 /** What the farm hands over when a rod is used facing water. */
 export interface FishingData {
@@ -158,17 +159,17 @@ export class FishingScene extends Phaser.Scene {
     frame(this, "Fishing", () => this.close());
     this.meter = this.add.graphics();
     this.text = this.add.text(24, 70, "", {
-      fontSize: "22px",
+      ...TEXT.body,
       color: "#ffffff",
       wordWrap: { width: 480 },
     });
     this.info = this.add.text(24, 400, "", {
-      fontSize: "16px",
+      ...TEXT.body,
       color: "#ffffffcc",
       wordWrap: { width: 500 },
     });
     this.rigText = this.add.text(24, 250, "", {
-      fontSize: "16px",
+      ...TEXT.body,
       color: "#cfe8ff",
       wordWrap: { width: 500 },
     });
@@ -177,14 +178,14 @@ export class FishingScene extends Phaser.Scene {
     this.tackleButton(150, "Add lure (L)", () => this.addLure());
     this.tackleButton(300, "Drop lure (X)", () => this.dropLure());
     this.bang = this.add
-      .text(480, 250, "!", { fontSize: "96px", color: "#ffe9a0" })
+      .text(480, 250, "!", { ...fontPx(10), color: "#ffe9a0" })
       .setOrigin(0.5)
       .setVisible(false);
     this.add.text(
       24,
       510,
       "Space or press and hold: charge and lift   B, L, X: bait and lures   Esc: stop fishing",
-      { fontSize: "13px", color: "#ffffffaa" },
+      { ...TEXT.body, color: "#ffffffaa" },
     );
     // A tap anywhere is the one input, held or released.
     this.input.on(
@@ -280,7 +281,7 @@ export class FishingScene extends Phaser.Scene {
   private tackleButton(x: number, label: string, run: () => void): void {
     const b = this.add
       .text(x, 455, label, {
-        fontSize: "15px",
+        ...TEXT.body,
         color: "#ffffff",
         backgroundColor: "#2f5f8a",
         padding: { x: 8, y: 4 },

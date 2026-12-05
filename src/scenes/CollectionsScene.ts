@@ -4,6 +4,7 @@ import type { CategoryProgress } from "../core/completion";
 import type { GameState } from "../core/save";
 import { closeWindow, frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
+import { TEXT } from "./ui-kit";
 
 /**
  * The collections page (note 39): the completion total at the top, a row per
@@ -31,11 +32,11 @@ export class CollectionsScene extends Phaser.Scene {
   create(): void {
     frame(this, "Collections", () => this.close());
     this.top = this.add.text(24, 58, "", {
-      fontSize: "20px",
+      ...TEXT.body,
       color: "#ffe9a0",
     });
     this.note = this.add.text(24, 500, "", {
-      fontSize: "13px",
+      ...TEXT.body,
       color: "#ffffffaa",
     });
     this.menu = new Menu(this, {

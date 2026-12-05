@@ -14,6 +14,7 @@ import { frame, Menu, type Row } from "./panel";
 import { itemById } from "../core/items";
 import { STATE_KEY } from "./state";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
+import { TEXT } from "./ui-kit";
 
 /**
  * The Special Orders board (note 65). The first time, a short scene opens it on
@@ -43,7 +44,7 @@ export class OrdersScene extends Phaser.Scene {
     if (this.intro) {
       this.add
         .text(480, 140, ORDERS_INTRO.join("\n\n"), {
-          fontSize: "20px",
+          ...TEXT.body,
           color: "#ffffff",
           align: "center",
           wordWrap: { width: 760 },
@@ -51,7 +52,7 @@ export class OrdersScene extends Phaser.Scene {
         .setOrigin(0.5, 0);
       this.add
         .text(480, 500, "Enter: read the board   Esc: close", {
-          fontSize: "13px",
+          ...TEXT.body,
           color: "#ffffffaa",
         })
         .setOrigin(0.5);
@@ -63,7 +64,7 @@ export class OrdersScene extends Phaser.Scene {
         .on("pointerdown", next);
       this.add
         .text(480, 440, "Read the board", {
-          fontSize: "22px",
+          ...TEXT.body,
           color: "#ffffff",
         })
         .setOrigin(0.5);
@@ -74,7 +75,7 @@ export class OrdersScene extends Phaser.Scene {
       24,
       500,
       "Arrows: move   Enter: take, drop or collect   Esc: close",
-      { fontSize: "13px", color: "#ffffffaa" },
+      { ...TEXT.body, color: "#ffffffaa" },
     );
     this.menu = new Menu(this, {
       x: 24,

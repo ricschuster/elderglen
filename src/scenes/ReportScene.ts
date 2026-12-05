@@ -10,6 +10,7 @@ import { engagedReportLine } from "../core/courtship";
 import { currentSession, HostSession, playerNameOf } from "../net/session";
 import { STATE_KEY } from "./state";
 import { WINDOW_FILL } from "./panel";
+import { TEXT } from "./ui-kit";
 
 /** The morning report, drawn over the paused farm after every night. */
 export class ReportScene extends Phaser.Scene {
@@ -79,20 +80,20 @@ export class ReportScene extends Phaser.Scene {
     const { season, dayOfSeason, year } = dateOf(day);
     this.add
       .text(480, 80, `Day ${day}`, {
-        fontSize: "36px",
+        ...TEXT.title,
         color: "#ffffff",
       })
       .setOrigin(0.5);
     this.add
       .text(480, 122, `Year ${year}, ${season} ${dayOfSeason}`, {
-        fontSize: "20px",
+        ...TEXT.body,
         color: "#ffe9a0",
       })
       .setOrigin(0.5);
     const notice = this.report ? seasonNotice(this.report) : undefined;
     if (notice) {
       this.add
-        .text(480, 180, notice, { fontSize: "26px", color: "#f2d16b" })
+        .text(480, 180, notice, { ...TEXT.title, color: "#f2d16b" })
         .setOrigin(0.5);
     }
     this.add
@@ -104,7 +105,7 @@ export class ReportScene extends Phaser.Scene {
           : (this.guestLines ?? [])
         ).join("\n"),
         {
-          fontSize: "20px",
+          ...TEXT.body,
           color: "#d8e8c8",
           align: "center",
           lineSpacing: 10,
@@ -118,11 +119,11 @@ export class ReportScene extends Phaser.Scene {
       .setInteractive({ useHandCursor: true })
       .on("pointerdown", () => this.close());
     this.add
-      .text(480, 440, "Start the day", { fontSize: "22px", color: "#ffffff" })
+      .text(480, 440, "Start the day", { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5);
     this.add
       .text(480, 500, "Enter: start the day", {
-        fontSize: "13px",
+        ...TEXT.body,
         color: "#ffffffaa",
       })
       .setOrigin(0.5);

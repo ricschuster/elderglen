@@ -8,6 +8,7 @@ import type { FarmScene } from "./FarmScene";
 import { dispatch } from "./guestlive";
 import { STATE_KEY } from "./state";
 import { WINDOW_FILL } from "./panel";
+import { TEXT } from "./ui-kit";
 
 /**
  * Asked when the player uses the bed: go to sleep now, or not. The farm is
@@ -23,11 +24,11 @@ export class BedScene extends Phaser.Scene {
       .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, 0x10201a, 0.8)
       .setInteractive();
     this.add
-      .text(480, 200, "Go to sleep?", { fontSize: "36px", color: "#ffe9a0" })
+      .text(480, 200, "Go to sleep?", { ...TEXT.title, color: "#ffe9a0" })
       .setOrigin(0.5);
     this.add
       .text(480, 250, this.forecast(), {
-        fontSize: "18px",
+        ...TEXT.body,
         color: "#ffffff",
         align: "center",
       })
@@ -37,7 +38,7 @@ export class BedScene extends Phaser.Scene {
     this.moveBedButton();
     this.add
       .text(480, 500, "Enter: yes   Esc: no", {
-        fontSize: "13px",
+        ...TEXT.body,
         color: "#ffffffaa",
       })
       .setOrigin(0.5);
@@ -57,7 +58,7 @@ export class BedScene extends Phaser.Scene {
     const at = farm.hereTile();
     if (homeOwnerOf(at.map) !== homeOwnerFor(g, g.players.localId)) return;
     const say = this.add
-      .text(480, 440, "", { fontSize: "16px", color: "#ffe9a0" })
+      .text(480, 440, "", { ...TEXT.body, color: "#ffe9a0" })
       .setOrigin(0.5);
     this.button(480, 400, "Move my bed here", 0x4a5f7a, () => {
       const why = dispatch(g, { kind: "bed-move", ...at });
@@ -88,7 +89,7 @@ export class BedScene extends Phaser.Scene {
       .setInteractive({ useHandCursor: true })
       .on("pointerdown", run);
     this.add
-      .text(x, y, text, { fontSize: "24px", color: "#ffffff" })
+      .text(x, y, text, { ...TEXT.title, color: "#ffffff" })
       .setOrigin(0.5);
   }
 

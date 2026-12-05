@@ -6,6 +6,7 @@ import { packBoots } from "../core/tailoring";
 import type { GameState } from "../core/save";
 import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
+import { TEXT } from "./ui-kit";
 
 /**
  * The ring slots (`37_equipment.md`): what is worn, and the rings in the pack
@@ -31,12 +32,12 @@ export class EquipmentScene extends Phaser.Scene {
       500,
       "Arrows: move   Enter: wear or take off   Esc: close",
       {
-        fontSize: "13px",
+        ...TEXT.body,
         color: "#ffffffaa",
       },
     );
     this.note = this.add.text(24, 470, "", {
-      fontSize: "14px",
+      ...TEXT.body,
       color: "#ffe9a8",
     });
     this.menu = new Menu(this, { x: 24, y: 64, w: 600, title: "Worn rings" });

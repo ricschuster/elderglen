@@ -19,6 +19,7 @@ import type { GameState } from "../core/save";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
+import { TEXT } from "./ui-kit";
 
 /**
  * The feeding bench in the coop, or the barn (`BarnScene` is the same screen
@@ -56,7 +57,7 @@ export class CoopScene extends Phaser.Scene {
       24,
       500,
       "Up/Down: choose   Enter: pet or feed   Space: take   3: out or in   4: name   Esc: close",
-      { fontSize: "13px", color: "#ffffffaa" },
+      { ...TEXT.body, color: "#ffffffaa" },
     );
     this.menu = new Menu(this, {
       x: 24,

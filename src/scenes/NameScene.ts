@@ -5,6 +5,7 @@ import type { GameState } from "../core/save";
 import { DEFAULT_PET_NAMES, PET_NAME_MAX, adoptPet } from "../core/pet";
 import { STATE_KEY } from "./state";
 import { WINDOW_FILL } from "./panel";
+import { TEXT } from "./ui-kit";
 
 const ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm'-"];
 const KEY_W = 64;
@@ -42,7 +43,7 @@ export class NameScene extends Phaser.Scene {
       : DEFAULT_HORSE_NAME;
     this.add
       .text(480, 50, this.pet ? "Name your pet" : "Name your horse", {
-        fontSize: "34px",
+        ...TEXT.title,
         color: "#ffe9a0",
       })
       .setOrigin(0.5);
@@ -51,14 +52,14 @@ export class NameScene extends Phaser.Scene {
         480,
         92,
         `Up to ${this.pet ? PET_NAME_MAX : NAME_MAX} letters. Leave it empty for ${fallback}.`,
-        { fontSize: "16px", color: "#ffffffcc" },
+        { ...TEXT.body, color: "#ffffffcc" },
       )
       .setOrigin(0.5);
     this.add
       .rectangle(480, 150, 440, 56, 0x1c2c24, 1)
       .setStrokeStyle(2, 0xffffff, 0.8);
     this.shown = this.add
-      .text(480, 150, "", { fontSize: "30px", color: "#ffffff" })
+      .text(480, 150, "", { ...TEXT.title, color: "#ffffff" })
       .setOrigin(0.5);
     ROWS.forEach((row, r) => {
       const w = row.length * (KEY_W + GAP) - GAP;
@@ -103,7 +104,7 @@ export class NameScene extends Phaser.Scene {
       .setInteractive({ useHandCursor: true })
       .on("pointerdown", run);
     this.add
-      .text(x, y, label, { fontSize: "24px", color: "#ffffff" })
+      .text(x, y, label, { ...TEXT.title, color: "#ffffff" })
       .setOrigin(0.5);
   }
 

@@ -3,6 +3,7 @@ import Phaser from "phaser";
 import { paintUiFrame, UI_FRAME_EDGE, UI_FRAME_KEY } from "./art";
 import { MENU_H, MENU_W, menuZoom } from "../core/view";
 import { dragFirst, isDrag } from "../core/dragscroll";
+import { TEXT } from "./ui-kit";
 
 /**
  * A backdrop rectangle centred on the menu box and bigger than any window, so
@@ -117,7 +118,7 @@ export class Menu {
     this.rowH = opts.rowH ?? 44;
     this.visible = opts.visible ?? 7;
     this.title = scene.add.text(opts.x, opts.y, opts.title, {
-      fontSize: "22px",
+      ...TEXT.body,
       color: "#ffe9a0",
     });
     const input = scene.input;
@@ -299,7 +300,7 @@ export class Menu {
       const alpha = row.dim ? 0.45 : 1;
       const label = this.scene.add
         .text(x + 8, ry + this.rowH / 2 - 2, row.label, {
-          fontSize: "17px",
+          ...TEXT.body,
           color: "#ffffff",
         })
         .setOrigin(0, 0.5)
@@ -310,7 +311,7 @@ export class Menu {
         this.objects.push(
           this.scene.add
             .text(detailX, ry + this.rowH / 2 - 2, row.detail, {
-              fontSize: "14px",
+              ...TEXT.body,
               color: "#d8e8c8",
               align: "right",
               // Wrap into the room between the label and the buttons, not over the label.
@@ -341,7 +342,7 @@ export class Menu {
         }
         const text = this.scene.add
           .text(bx + bw / 2, ry + this.rowH / 2 - 2, b.text, {
-            fontSize: "14px",
+            ...TEXT.body,
             color: "#ffffff",
           })
           .setOrigin(0.5)
@@ -354,7 +355,7 @@ export class Menu {
         x,
         top + this.visible * this.rowH,
         `${this.first + 1}-${this.first + shown.length} of ${this.rows.length}`,
-        { fontSize: "13px", color: "#ffffffaa" },
+        { ...TEXT.body, color: "#ffffffaa" },
       );
       this.objects.push(more);
     }
@@ -409,12 +410,12 @@ export function frame(
     .setOrigin(0);
   const hosted = isHosted(scene);
   if (!hosted)
-    scene.add.text(24, 16, title, { fontSize: "30px", color: "#ffffff" });
+    scene.add.text(24, 16, title, { ...TEXT.title, color: "#ffffff" });
   const money = scene.add
-    .text(720, hosted ? 54 : 22, "", { fontSize: "22px", color: "#ffe9a0" })
+    .text(720, hosted ? 54 : 22, "", { ...TEXT.body, color: "#ffe9a0" })
     .setOrigin(0, 0);
   const message = scene.add.text(24, 470, "", {
-    fontSize: "18px",
+    ...TEXT.body,
     color: "#ffe9a0",
   });
   if (hosted) return { money, message };
@@ -425,7 +426,7 @@ export function frame(
     .setInteractive({ useHandCursor: true });
   close.on("pointerdown", onClose);
   scene.add
-    .text(886, 502, "Close", { fontSize: "20px", color: "#ffffff" })
+    .text(886, 502, "Close", { ...TEXT.body, color: "#ffffff" })
     .setOrigin(0.5);
   scene.input.keyboard?.on("keydown-ESC", onClose);
   return { money, message };

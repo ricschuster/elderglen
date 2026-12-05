@@ -26,9 +26,10 @@ import { PLAYER_KEY } from "./placeholder-textures";
 import { tintForSlot } from "./remoteplayers";
 import { STATE_KEY } from "./state";
 import { Tooltip } from "./tooltip";
+import { TEXT } from "./ui-kit";
 
-const TITLE = { fontSize: "30px", color: "#ffe9a0" };
-const BODY = { fontSize: "20px", color: "#ffffff", lineSpacing: 8 };
+const TITLE = { ...TEXT.title, color: "#ffe9a0" };
+const BODY = { ...TEXT.body, color: "#ffffff", lineSpacing: 8 };
 
 const RELATION_WORD: Record<Relationship, string> = {
   friend: "Friend",
@@ -139,7 +140,7 @@ export class SocialScene extends Phaser.Scene {
     if (net instanceof HostSession) {
       const label = this.add
         .text(BAR_X - 24, 62, buildRuleLabel(buildRuleOf(g)), {
-          fontSize: "16px",
+          ...TEXT.body,
           color: "#ffe9a0",
           backgroundColor: "#00000066",
           padding: { x: 8, y: 4 },
@@ -290,7 +291,7 @@ export class SocialScene extends Phaser.Scene {
         add(
           this.add.text(LIST_X, y + 8, "Children", {
             ...BODY,
-            fontSize: "20px",
+            ...TEXT.body,
             color: "#ffe9a0",
           }),
         );
@@ -299,7 +300,7 @@ export class SocialScene extends Phaser.Scene {
         if (y >= LIST_TOP && y + 30 <= LIST_TOP + LIST_H) {
           add(
             this.add.text(LIST_X + 8, y + 4, k.name, {
-              fontSize: "18px",
+              ...TEXT.body,
               color: "#ffffff",
             }),
           );
@@ -367,13 +368,13 @@ export class SocialScene extends Phaser.Scene {
     add(fig);
     add(
       this.add.text(LIST_X + 64, y + 6, r.name, {
-        fontSize: "20px",
+        ...TEXT.body,
         color: "#ffffff",
       }),
     );
     add(
       this.add.text(LIST_X + 64, y + 30, r.tag ?? "Player", {
-        fontSize: "14px",
+        ...TEXT.body,
         color: "#ffe9a0",
       }),
     );
@@ -401,14 +402,14 @@ export class SocialScene extends Phaser.Scene {
     const dim = r.met ? "#ffffff" : "#ffffff77";
     add(
       this.add.text(LIST_X + 56, y + 6, r.name, {
-        fontSize: "20px",
+        ...TEXT.body,
         color: dim,
       }),
     );
     if (!r.met) return;
     add(
       this.add.text(LIST_X + 56, y + 30, RELATION_WORD[r.relationship], {
-        fontSize: "14px",
+        ...TEXT.body,
         color: "#ffe9a0",
       }),
     );
@@ -419,14 +420,14 @@ export class SocialScene extends Phaser.Scene {
         this.box(560 + n * 28, y + 14, n < r.weekGifts, add);
     add(
       this.add.text(560, y + 36, r.spouse ? "" : "gifts", {
-        fontSize: "11px",
+        ...TEXT.small,
         color: "#ffffffaa",
       }),
     );
     this.box(700, y + 14, r.talkedToday, add);
     add(
       this.add.text(700, y + 36, "talk", {
-        fontSize: "11px",
+        ...TEXT.small,
         color: "#ffffffaa",
       }),
     );
@@ -480,14 +481,14 @@ export class SocialScene extends Phaser.Scene {
           ? "No gift tastes learned yet."
           : "Gift log\n" +
               entries.map((e) => `${TASTE_WORD[e.taste]} ${e.item}`).join("\n"),
-        { ...BODY, fontSize: "18px", wordWrap: { width: 440 } },
+        { ...BODY, ...TEXT.body, wordWrap: { width: 440 } },
       ),
     );
     this.drawEvents(r, add);
     const back = add(
       this.add
         .text(LIST_X + 16, LIST_TOP + 4, "< Back", {
-          fontSize: "20px",
+          ...TEXT.body,
           color: "#ffe9a0",
           backgroundColor: "#a0482e",
           padding: { x: 12, y: 8 },
@@ -512,7 +513,7 @@ export class SocialScene extends Phaser.Scene {
     add(
       this.add.text(x, LIST_TOP + 150, "Events", {
         ...BODY,
-        fontSize: "20px",
+        ...TEXT.body,
         color: "#ffe9a0",
       }),
     );
@@ -522,7 +523,7 @@ export class SocialScene extends Phaser.Scene {
       if (!l.seen) {
         add(
           this.add.text(x, y + 4, `${heartsText}: not seen yet`, {
-            fontSize: "18px",
+            ...TEXT.body,
             color: "#ffffff66",
           }),
         );
@@ -530,14 +531,14 @@ export class SocialScene extends Phaser.Scene {
       }
       add(
         this.add.text(x, y + 4, `${heartsText}: ${l.place}`, {
-          fontSize: "18px",
+          ...TEXT.body,
           color: "#ffffff",
         }),
       );
       add(
         this.add
           .text(x + 330, y, `Replay (${i + 1})`, {
-            fontSize: "16px",
+            ...TEXT.body,
             color: "#ffffff",
             backgroundColor: "#3f7d3a",
             padding: { x: 8, y: 4 },
@@ -580,7 +581,7 @@ export class AnimalsScene extends Phaser.Scene {
       const y = 134 + (i % 10) * 32;
       const x = 24 + Math.floor(i / 10) * 460;
       this.add.text(x, y, `${r.name} (${r.kind})`, {
-        fontSize: "18px",
+        ...TEXT.body,
         color: "#ffffff",
       });
       if (r.hearts === undefined) return;
@@ -588,7 +589,7 @@ export class AnimalsScene extends Phaser.Scene {
         x + 250,
         y,
         `${hearts(r.hearts, r.maxHearts ?? 5)}  ${r.petted ? "petted" : "not petted"}`,
-        { fontSize: "16px", color: r.petted ? "#8fd18a" : "#ffe9a0" },
+        { ...TEXT.body, color: r.petted ? "#8fd18a" : "#ffe9a0" },
       );
     });
   }
@@ -606,9 +607,9 @@ export class SpecialScene extends Phaser.Scene {
     this.add.text(24, 90, "Special Items", TITLE);
     specialItems(g).forEach((s, i) => {
       const y = 140 + i * 70;
-      this.add.text(24, y, s.name, { fontSize: "22px", color: "#ffe9a0" });
+      this.add.text(24, y, s.name, { ...TEXT.body, color: "#ffe9a0" });
       this.add.text(24, y + 30, s.text, {
-        fontSize: "17px",
+        ...TEXT.body,
         color: "#ffffff",
         wordWrap: { width: 880 },
       });

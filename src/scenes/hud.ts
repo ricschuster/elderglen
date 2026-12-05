@@ -17,6 +17,7 @@ import { itemTip, type ItemTip } from "../core/itemtip";
 import { canFraction, canWaterLine } from "../core/canwater";
 import { Tooltip } from "./tooltip";
 import { toolAway, type Upgradable } from "../core/upgrades";
+import { TEXT } from "./ui-kit";
 
 /** Opaque, so rocks and crops behind an empty slot do not show through. */
 const SLOT_FILL = 0x16231b;
@@ -125,12 +126,12 @@ export class Hud {
     this.touch = settings.profile === "touch";
     const ox = this.touch ? COL_W_BIG : 0;
     this.status = scene.add.text(16 + ox, 16, "", {
-      fontSize: "24px",
+      ...TEXT.title,
       color: "#ffffff",
     });
     // The hint sits in a dark box so it reads over any ground.
     this.hint = scene.add.text(24 + ox, 122, "", {
-      fontSize: "14px",
+      ...TEXT.body,
       color: "#ffffff",
     });
     this.hintBox = scene.add
@@ -145,7 +146,7 @@ export class Hud {
     this.hintsOn = settings.showHints && !this.touch;
     this.showHint();
     this.message = scene.add.text(16 + ox, 84, "", {
-      fontSize: "18px",
+      ...TEXT.body,
       color: "#ffe9a0",
     });
     // Clock panel, energy and health bars (note 102).
@@ -163,7 +164,7 @@ export class Hud {
     const BAR_Y = BASE_H - SLOT - BAR_MARGIN;
     const left = (BASE_W - BAR_W) / 2;
     this.heldName = scene.add
-      .text(BASE_W / 2, BAR_Y - 14, "", { fontSize: "16px", color: "#ffffff" })
+      .text(BASE_W / 2, BAR_Y - 14, "", { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5, 1);
     this.objects.push(this.heldName);
     this.tooltip = new Tooltip(scene);
@@ -189,7 +190,7 @@ export class Hud {
       } else box.on("pointerdown", () => onSelect(this.indexOf(i)));
       const text = scene.add
         .text(x + SLOT / 2, BAR_Y + SLOT - 2, "", {
-          fontSize: "10px",
+          ...TEXT.small,
           color: "#ffffff",
           align: "center",
           wordWrap: { width: SLOT - 4 },
@@ -250,7 +251,7 @@ export class Hud {
       .on("pointerdown", onRow);
     this.rowText = scene.add
       .text(rowX + 45, rowY + 20, "Row", {
-        fontSize: "16px",
+        ...TEXT.body,
         color: "#ffffff",
       })
       .setOrigin(0.5);
@@ -268,7 +269,7 @@ export class Hud {
     for (const up of ["pointerup", "pointerout", "pointerupoutside"])
       use.on(up, () => (this.usePressed = false));
     const useText = scene.add
-      .text(use.x, use.y, "Use", { fontSize: "22px", color: "#ffffff" })
+      .text(use.x, use.y, "Use", { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5);
     const eat = scene.add
       .circle(use.x, use.y - USE_R - 44, EAT_R, 0x8fd18a, 0.45)
@@ -276,7 +277,7 @@ export class Hud {
       .setInteractive({ useHandCursor: true });
     eat.on("pointerdown", onAction);
     const eatText = scene.add
-      .text(eat.x, eat.y, "Action", { fontSize: "16px", color: "#ffffff" })
+      .text(eat.x, eat.y, "Action", { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5);
     const skills = scene.add
       .rectangle(BASE_W - 16 - 90, 16, 90, 40, 0x000000, 0.5)
@@ -285,7 +286,7 @@ export class Hud {
       .setInteractive({ useHandCursor: true });
     skills.on("pointerdown", onSkills);
     const skillsText = scene.add
-      .text(skills.x + 45, 36, "Menu", { fontSize: "18px", color: "#ffffff" })
+      .text(skills.x + 45, 36, "Menu", { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5);
     const craft = scene.add
       .rectangle(skills.x - 96, 16, 90, 40, 0x000000, 0.5)
@@ -294,7 +295,7 @@ export class Hud {
       .setInteractive({ useHandCursor: true });
     craft.on("pointerdown", onCraft);
     const craftText = scene.add
-      .text(craft.x + 45, 36, "Craft", { fontSize: "18px", color: "#ffffff" })
+      .text(craft.x + 45, 36, "Craft", { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5);
     const hats = scene.add
       .rectangle(craft.x - 96, 16, 90, 40, 0x000000, 0.5)
@@ -303,7 +304,7 @@ export class Hud {
       .setInteractive({ useHandCursor: true });
     hats.on("pointerdown", onHats);
     const hatsText = scene.add
-      .text(hats.x + 45, 36, "Hats", { fontSize: "18px", color: "#ffffff" })
+      .text(hats.x + 45, 36, "Hats", { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5);
     const journal = scene.add
       .rectangle(hats.x - 96, 16, 90, 40, 0x000000, 0.5)
@@ -313,7 +314,7 @@ export class Hud {
     journal.on("pointerdown", onJournal);
     const journalText = scene.add
       .text(journal.x + 45, 36, "Journal", {
-        fontSize: "18px",
+        ...TEXT.body,
         color: "#ffffff",
       })
       .setOrigin(0.5);
@@ -404,7 +405,7 @@ export class Hud {
       dbg.on("pointerdown", onDebug);
       const dbgText = scene.add
         .text(dbg.x + 45, dbg.y + 20, "DBG", {
-          fontSize: "18px",
+          ...TEXT.body,
           color: "#ffffff",
         })
         .setOrigin(0.5);

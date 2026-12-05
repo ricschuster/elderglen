@@ -11,6 +11,7 @@ import type { GameState } from "../core/save";
 import { resumeSave } from "./storage";
 import { STATE_KEY } from "./state";
 import { WINDOW_FILL } from "./panel";
+import { TEXT } from "./ui-kit";
 
 /**
  * The summit scene (note 39, build step 4): the Long Table, everyone in their
@@ -51,17 +52,17 @@ export class SummitScene extends Phaser.Scene {
       .setInteractive();
     this.add
       .text(480, 50, SUMMIT_SCENE.sceneTitle, {
-        fontSize: "34px",
+        ...TEXT.title,
         color: "#ffe9a0",
       })
       .setOrigin(0.5);
     this.drawTable();
     this.speakerText = this.add
-      .text(480, 290, "", { fontSize: "22px", color: "#ffe9a0" })
+      .text(480, 290, "", { ...TEXT.body, color: "#ffe9a0" })
       .setOrigin(0.5);
     this.lineText = this.add
       .text(480, 350, "", {
-        fontSize: "20px",
+        ...TEXT.body,
         color: "#ffffff",
         align: "center",
         wordWrap: { width: 720 },
@@ -69,7 +70,7 @@ export class SummitScene extends Phaser.Scene {
       .setOrigin(0.5);
     this.hint = this.add
       .text(480, 500, "Enter or tap: go on", {
-        fontSize: "14px",
+        ...TEXT.body,
         color: "#ffffffaa",
       })
       .setOrigin(0.5);
@@ -141,7 +142,7 @@ export class SummitScene extends Phaser.Scene {
         );
       const label = this.add
         .text(480, y, `${i + 1}. ${opt.label}`, {
-          fontSize: "20px",
+          ...TEXT.body,
           color: "#ffffff",
         })
         .setOrigin(0.5);

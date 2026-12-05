@@ -29,6 +29,7 @@ import { STATE_KEY } from "./state";
 import type { Intent } from "../core/protocol";
 import { dispatch } from "./guestlive";
 import { TILES_KEY, TILESET_NAME } from "./placeholder-textures";
+import { TEXT } from "./ui-kit";
 
 /** What the screen places: a building, the fish pond (note 93), or a guest's cabin to move (note 110). */
 type Thing = Placeable | "pond" | "cabin";
@@ -122,21 +123,21 @@ export class PlacementScene extends Phaser.Scene {
 
     const info = wordsOf(this.building);
     this.add.text(PANEL_X, 16, this.mode === "order" ? "Place" : "Move", {
-      fontSize: "26px",
+      ...TEXT.title,
       color: "#ffffff",
     });
     this.add.text(PANEL_X, 48, info.name, {
-      fontSize: "20px",
+      ...TEXT.body,
       color: "#ffe9a0",
     });
     this.add.text(
       PANEL_X,
       84,
       "Drag, or click, to put it down.\nArrows nudge it.\nGreen means it fits.",
-      { fontSize: "13px", color: "#ffffffcc", wordWrap: { width: 210 } },
+      { ...TEXT.body, color: "#ffffffcc", wordWrap: { width: 210 } },
     );
     this.info = this.add.text(PANEL_X, 170, "", {
-      fontSize: "15px",
+      ...TEXT.body,
       color: "#ffe9a0",
       wordWrap: { width: 210 },
     });
@@ -194,7 +195,7 @@ export class PlacementScene extends Phaser.Scene {
       .setInteractive({ useHandCursor: true });
     box.on("pointerdown", run);
     this.add
-      .text(x + 100, y + 24, text, { fontSize: "22px", color: "#ffffff" })
+      .text(x + 100, y + 24, text, { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5);
     return box;
   }

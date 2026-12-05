@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { KIND_COLOURS, type ItemTip } from "../core/itemtip";
+import { TEXT } from "./ui-kit";
 
 const PAD = 8;
 const WIDTH = 220;
@@ -22,12 +23,12 @@ export class Tooltip {
     private readonly scene: Phaser.Scene,
     depth = 1000,
   ) {
-    const font = { fontSize: "14px", color: "#ffffff" };
+    const font = { ...TEXT.body, color: "#ffffff" };
     this.bg = scene.add
       .rectangle(0, 0, WIDTH, 40, 0x000000, 0.75)
       .setOrigin(0)
       .setStrokeStyle(2, 0xffffff, 0.5);
-    this.name = scene.add.text(0, 0, "", { ...font, fontSize: "16px" });
+    this.name = scene.add.text(0, 0, "", { ...font, ...TEXT.body });
     this.kind = scene.add.text(0, 0, "", font);
     this.body = scene.add.text(0, 0, "", {
       ...font,

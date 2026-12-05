@@ -3,6 +3,7 @@ import { itemById } from "../core/items";
 import type { SleepReport } from "../core/sleep";
 import { settlementSplitText } from "../core/settlementsplit";
 import { WINDOW_FILL } from "./panel";
+import { TEXT } from "./ui-kit";
 
 /** Item lines shown before "and N more". */
 const SHOWN = 9;
@@ -29,20 +30,20 @@ export class ShippingScene extends Phaser.Scene {
       .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, 0x10201a, 0.96)
       .setInteractive();
     this.add
-      .text(480, 50, "Shipped", { fontSize: "34px", color: "#ffffff" })
+      .text(480, 50, "Shipped", { ...TEXT.title, color: "#ffffff" })
       .setOrigin(0.5);
     lines.slice(0, SHOWN).forEach((line, i) => {
       const y = 100 + i * 32;
       const name = itemById(line.id)?.name ?? line.id;
       this.add
         .text(250, y, `${name}  x${line.count}`, {
-          fontSize: "20px",
+          ...TEXT.body,
           color: "#d8e8c8",
         })
         .setOrigin(0, 0.5);
       this.add
         .text(710, y, `${line.count * line.unit}g`, {
-          fontSize: "20px",
+          ...TEXT.body,
           color: "#ffe9a0",
         })
         .setOrigin(1, 0.5);
@@ -50,20 +51,20 @@ export class ShippingScene extends Phaser.Scene {
     if (lines.length > SHOWN)
       this.add
         .text(250, 100 + SHOWN * 32, `and ${lines.length - SHOWN} more`, {
-          fontSize: "16px",
+          ...TEXT.body,
           color: "#ffffffaa",
         })
         .setOrigin(0, 0.5);
     this.add
       .text(480, 420, `Total  ${total}g`, {
-        fontSize: "28px",
+        ...TEXT.title,
         color: "#f2d16b",
       })
       .setOrigin(0.5);
     const split = settlementSplitText(this.report.shipped.byPlayer);
     if (split)
       this.add
-        .text(480, 450, split, { fontSize: "16px", color: "#d8e8c8" })
+        .text(480, 450, split, { ...TEXT.body, color: "#d8e8c8" })
         .setOrigin(0.5);
     this.add
       .rectangle(480, 478, 240, 48, 0x3f7d3a, 1)
@@ -71,7 +72,7 @@ export class ShippingScene extends Phaser.Scene {
       .setInteractive({ useHandCursor: true })
       .on("pointerdown", () => this.next());
     this.add
-      .text(480, 478, "Continue", { fontSize: "22px", color: "#ffffff" })
+      .text(480, 478, "Continue", { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5);
     this.input.keyboard?.on("keydown-ENTER", () => this.next());
   }

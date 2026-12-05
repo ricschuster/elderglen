@@ -4,6 +4,7 @@ import type { GuideCategory, GuideEntry } from "../core/guide";
 import type { GameState } from "../core/save";
 import { closeWindow, frame, Menu, TOUCH_ROW_H, type Row } from "./panel";
 import { STATE_KEY } from "./state";
+import { TEXT } from "./ui-kit";
 
 /**
  * The Guide tab (note 101): a reference of what the player has found. The list
@@ -31,13 +32,13 @@ export class GuideScene extends Phaser.Scene {
   create(): void {
     frame(this, "Guide", () => closeWindow(this));
     this.card = this.add.text(520, 96, "", {
-      fontSize: "17px",
+      ...TEXT.body,
       color: "#ffffff",
       wordWrap: { width: 400 },
       lineSpacing: 6,
     });
     this.hint = this.add.text(24, 500, "", {
-      fontSize: "13px",
+      ...TEXT.body,
       color: "#ffffffaa",
     });
     this.menu = new Menu(this, {

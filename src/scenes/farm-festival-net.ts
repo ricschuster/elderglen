@@ -16,6 +16,7 @@ import {
   type NetSession,
 } from "../net/session";
 import type { FarmScene } from "./FarmScene";
+import { TEXT } from "./ui-kit";
 
 // The farm scene's part of festivals with several players (note 111): the gate (entering, the waiting line,
 // leaving together), the festival lines the host sends, and the hunt drawn from the host's view. Free of game
@@ -146,7 +147,7 @@ export function updateHuntView(farm: FarmScene): void {
     farm.uiCamera.ignore(farm.huntGfx);
     const { width } = farm.scale.gameSize;
     farm.huntText = farm.add
-      .text(width / 2, 48, "", { fontSize: "18px", color: "#ffffff" })
+      .text(width / 2, 48, "", { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5, 0)
       .setScrollFactor(0)
       .setDepth(2000);

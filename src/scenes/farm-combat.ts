@@ -64,6 +64,7 @@ import {
 import { PLAYER } from "./farm-consts";
 import { CREATURE_BODY } from "./farm-consts";
 import type { FarmScene } from "./FarmScene";
+import { TEXT } from "./ui-kit";
 
 // Combat, bombs and creature drawing of the farm scene, moved out of
 // FarmScene.ts (note 106, step 7). Each function takes the scene first.
@@ -594,7 +595,7 @@ export function floatText(
   color: string,
 ): void {
   const t = farm.add
-    .text(x, y, text, { fontSize: "10px", color })
+    .text(x, y, text, { ...TEXT.small, color })
     .setOrigin(0.5)
     .setDepth(950);
   farm.uiCamera.ignore(t);

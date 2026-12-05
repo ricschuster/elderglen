@@ -13,6 +13,7 @@ import {
   type EventIcon,
   type WeatherIcon,
 } from "../core/hudpanel";
+import { TEXT } from "./ui-kit";
 
 /** The clock panel (top right) and the energy and health bars (bottom right), note 102. */
 export const PANEL_W = 176;
@@ -57,11 +58,11 @@ export class HudPanel {
   ) {
     this.inset = barsInset(touch && stick, buttonRadius);
     this.gfx = scene.add.graphics();
-    const style = { fontSize: "16px", color: "#ffffff" };
+    const style = { ...TEXT.body, color: "#ffffff" };
     this.date = scene.add.text(0, 0, "", style);
-    this.time = scene.add.text(0, 0, "", { ...style, fontSize: "20px" });
+    this.time = scene.add.text(0, 0, "", { ...style, ...TEXT.body });
     this.gold = scene.add.text(0, 0, "", { ...style, color: "#ffe9a0" });
-    const tag = { fontSize: "14px", color: "#ffffff" };
+    const tag = { ...TEXT.body, color: "#ffffff" };
     this.energyTag = scene.add.text(0, 0, "E", tag).setOrigin(0.5, 0);
     this.healthTag = scene.add.text(0, 0, "H", tag).setOrigin(0.5, 0);
     this.tip = scene.add

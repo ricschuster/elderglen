@@ -3,6 +3,7 @@ import { ACHIEVEMENTS, buyHat, hatsOnSale } from "../core/achievements";
 import type { GameState } from "../core/save";
 import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
+import { TEXT } from "./ui-kit";
 
 /**
  * The achievements page and the hatter (note 38). Earned goals show with their
@@ -29,7 +30,7 @@ export class AchievementsScene extends Phaser.Scene {
     this.message = message;
     this.money = money;
     this.add.text(24, 500, "Arrows: move   Enter: buy   Esc: close", {
-      fontSize: "13px",
+      ...TEXT.body,
       color: "#ffffffaa",
     });
     this.menu = new Menu(this, { x: 24, y: 64, w: 600, title: "The hatter" });

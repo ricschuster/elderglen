@@ -17,6 +17,7 @@ import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
 import type { Intent } from "../core/protocol";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
+import { TEXT } from "./ui-kit";
 
 /**
  * The Hatter's sewing machine and dye pots (note 96). Mode `sew` lists what the pack
@@ -48,7 +49,7 @@ export class TailorScene extends Phaser.Scene {
     );
     this.message = f.message;
     this.add.text(24, 500, "Arrows: move   Enter: choose   Esc: close", {
-      fontSize: "13px",
+      ...TEXT.body,
       color: "#ffffffaa",
     });
     this.menu = new Menu(this, { x: 24, y: 64, w: 912, title: "Choose" });

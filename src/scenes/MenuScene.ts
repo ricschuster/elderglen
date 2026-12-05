@@ -5,6 +5,7 @@ import { isGuest } from "../net/session";
 import type { GameState } from "../core/save";
 import { escTaken } from "./escape";
 import { STATE_KEY } from "./state";
+import { TEXT } from "./ui-kit";
 
 /** The tabs of the in-game menu, in Stardew's order (note 49). */
 export const MENU_TABS = [
@@ -76,7 +77,7 @@ export class MenuScene extends Phaser.Scene {
       box.on("pointerdown", () => this.show(t.key));
       this.add
         .text(x + TAB_W / 2, 4 + TAB_H / 2, t.label, {
-          fontSize: "15px",
+          ...TEXT.body,
           color: "#ffffff",
         })
         .setOrigin(0.5)
@@ -92,7 +93,7 @@ export class MenuScene extends Phaser.Scene {
       .setDepth(10)
       .on("pointerdown", () => this.close());
     this.add
-      .text(920, 4 + TAB_H / 2, "X", { fontSize: "22px", color: "#ffffff" })
+      .text(920, 4 + TAB_H / 2, "X", { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5)
       .setDepth(11);
     const kb = this.input.keyboard;

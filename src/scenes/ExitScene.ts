@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { frame } from "./panel";
+import { TEXT } from "./ui-kit";
 
 /**
  * The Exit tab (note 49, note 52): saves the day in progress, then goes to the
@@ -12,12 +13,12 @@ export class ExitScene extends Phaser.Scene {
 
   create(): void {
     frame(this, "Exit", () => undefined);
-    this.add.text(48, 96, "Exit", { fontSize: "30px", color: "#ffe9a0" });
+    this.add.text(48, 96, "Exit", { ...TEXT.title, color: "#ffe9a0" });
     this.add.text(
       48,
       150,
       "Save the day as it stands and go back to the title screen. Continue picks it up where you left off.",
-      { fontSize: "20px", color: "#ffffff", wordWrap: { width: 840 } },
+      { ...TEXT.body, color: "#ffffff", wordWrap: { width: 840 } },
     );
     this.add
       .rectangle(48, 280, 300, 56, 0xa0482e, 1)
@@ -26,7 +27,7 @@ export class ExitScene extends Phaser.Scene {
       .setInteractive({ useHandCursor: true })
       .on("pointerdown", () => this.press());
     this.add
-      .text(198, 308, "Save and exit", { fontSize: "22px", color: "#ffffff" })
+      .text(198, 308, "Save and exit", { ...TEXT.body, color: "#ffffff" })
       .setOrigin(0.5);
     this.input.keyboard?.on("keydown-ENTER", () => this.press());
   }

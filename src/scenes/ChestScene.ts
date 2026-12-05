@@ -28,6 +28,7 @@ import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import type { Intent } from "../core/protocol";
 import { STATE_KEY } from "./state";
 import { Tooltip } from "./tooltip";
+import { TEXT } from "./ui-kit";
 
 type Side = "chest" | "pack";
 
@@ -152,7 +153,7 @@ export class ChestScene extends Phaser.Scene {
         LEFT,
         y,
         side === "chest" ? name : "Backpack",
-        { fontSize: "15px", color: "#ffffffcc" },
+        { ...TEXT.body, color: "#ffffffcc" },
       );
       if (side === "chest") this.chestTitleTip(title);
       y += LABEL;
@@ -209,7 +210,7 @@ export class ChestScene extends Phaser.Scene {
       LEFT,
       492,
       "Tap a stack, then a slot (or drag it).  Press and hold, or right-click: send one (Shift: half).  Split: half moves.  Space: send all.  Tab: other grid.  Esc: close",
-      { fontSize: "13px", color: "#ffffffaa", wordWrap: { width: 790 } },
+      { ...TEXT.body, color: "#ffffffaa", wordWrap: { width: 790 } },
     );
     const kb = this.input.keyboard;
     kb?.on("keydown-LEFT", () => this.step(-1, 0));
@@ -297,7 +298,7 @@ export class ChestScene extends Phaser.Scene {
         .setVisible(false);
       const count = this.add
         .text(x + cell - 3, y + cell - 2, "", {
-          fontSize: "13px",
+          ...TEXT.body,
           color: "#ffffff",
         })
         .setOrigin(1, 1);
@@ -319,7 +320,7 @@ export class ChestScene extends Phaser.Scene {
       .on("pointerdown", run);
     return this.add
       .text(x + 66, y + 22, label, {
-        fontSize: label.length > 12 ? "13px" : "18px",
+        ...TEXT.body,
         color: "#ffffff",
         align: "center",
         wordWrap: { width: 120 },
@@ -467,7 +468,7 @@ export class ChestScene extends Phaser.Scene {
       add(
         this.add
           .text(x + w / 2, by + TOUCH_CELL / 2, a.label, {
-            fontSize: "16px",
+            ...TEXT.body,
             color: "#ffffff",
           })
           .setOrigin(0.5)

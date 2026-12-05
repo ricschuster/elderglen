@@ -69,6 +69,7 @@ import { MailScene } from "./scenes/MailScene";
 import { centreMenus, UI_SIZE_KEY, WORLD_ZOOM_KEY } from "./scenes/panel";
 import { loadDeviceSettings } from "./scenes/storage";
 import { installTabGuard } from "./scenes/tabguard";
+import { loadUiFont } from "./scenes/ui-kit";
 import { audio } from "./audio/engine";
 import { startDirector } from "./audio/director";
 
@@ -78,101 +79,104 @@ const wanted = new URLSearchParams(location.search).get("scene");
 const first =
   wanted && wanted in tests ? [tests[wanted as keyof typeof tests]] : [];
 
-const game = new Phaser.Game({
-  type: Phaser.AUTO,
-  parent: "game",
-  backgroundColor: "#2f4a35",
-  pixelArt: true,
-  // The canvas is the window (note 64). Menus draw in a centred 960 by 540 box.
-  scale: {
-    mode: Phaser.Scale.RESIZE,
-    width: "100%",
-    height: "100%",
-  },
-  scene: [
-    // Loads the art sheets, then starts the next scene in this list.
-    BootScene,
-    ...first,
-    TitleScene,
-    CreatorScene,
-    OptionsScene,
-    FarmScene,
-    ShopScene,
-    CarpenterScene,
-    KeeperScene,
-    LedgerScene,
-    ProposalScene,
-    WeddingScene,
-    ChildAskScene,
-    PlacementScene,
-    PondScene,
-    CoopScene,
-    BarnScene,
-    CatalogueScene,
-    LiftScene,
-    SmithScene,
-    SmithyScene,
-    TrainerScene,
-    WallListScene,
-    LostFoundScene,
-    FurnaceScene,
-    ChestScene,
-    GalleryScene,
-    GreencoatScene,
-    AchievementsScene,
-    CollectionsScene,
-    GuideScene,
-    MailScene,
-    OrdersScene,
-    RequestsScene,
-    CraftingScene,
-    CookingScene,
-    HatsScene,
-    EquipmentScene,
-    CakeScene,
-    CaveChoiceScene,
-    CartScene,
-    TailorScene,
-    FishingScene,
-    HallScene,
-    FestivalScene,
-    MarketScene,
-    EndScene,
-    SummitScene,
-    ShrineScene,
-    HeartEventScene,
-    ShippingScene,
-    ReportScene,
-    BinScene,
-    BedScene,
-    SkillsScene,
-    MenuScene,
-    JournalScene,
-    PackScene,
-    ExitScene,
-    SocialScene,
-    AnimalsScene,
-    SpecialScene,
-    ...PLACEHOLDER_TABS,
-    // Dev builds only: Vite drops the debug menu from `npm run build`.
-    ...(DEBUG_TOOLS ? [DebugScene] : []),
-    ProfessionScene,
-    NameScene,
-    LobbyScene,
-    ...Object.values(tests).filter((t) => !first.includes(t)),
-  ],
-});
+// The pixel font loads before any text draws; a failed load keeps monospace (note 124).
+void loadUiFont().then(() => {
+  const game = new Phaser.Game({
+    type: Phaser.AUTO,
+    parent: "game",
+    backgroundColor: "#2f4a35",
+    pixelArt: true,
+    // The canvas is the window (note 64). Menus draw in a centred 960 by 540 box.
+    scale: {
+      mode: Phaser.Scale.RESIZE,
+      width: "100%",
+      height: "100%",
+    },
+    scene: [
+      // Loads the art sheets, then starts the next scene in this list.
+      BootScene,
+      ...first,
+      TitleScene,
+      CreatorScene,
+      OptionsScene,
+      FarmScene,
+      ShopScene,
+      CarpenterScene,
+      KeeperScene,
+      LedgerScene,
+      ProposalScene,
+      WeddingScene,
+      ChildAskScene,
+      PlacementScene,
+      PondScene,
+      CoopScene,
+      BarnScene,
+      CatalogueScene,
+      LiftScene,
+      SmithScene,
+      SmithyScene,
+      TrainerScene,
+      WallListScene,
+      LostFoundScene,
+      FurnaceScene,
+      ChestScene,
+      GalleryScene,
+      GreencoatScene,
+      AchievementsScene,
+      CollectionsScene,
+      GuideScene,
+      MailScene,
+      OrdersScene,
+      RequestsScene,
+      CraftingScene,
+      CookingScene,
+      HatsScene,
+      EquipmentScene,
+      CakeScene,
+      CaveChoiceScene,
+      CartScene,
+      TailorScene,
+      FishingScene,
+      HallScene,
+      FestivalScene,
+      MarketScene,
+      EndScene,
+      SummitScene,
+      ShrineScene,
+      HeartEventScene,
+      ShippingScene,
+      ReportScene,
+      BinScene,
+      BedScene,
+      SkillsScene,
+      MenuScene,
+      JournalScene,
+      PackScene,
+      ExitScene,
+      SocialScene,
+      AnimalsScene,
+      SpecialScene,
+      ...PLACEHOLDER_TABS,
+      // Dev builds only: Vite drops the debug menu from `npm run build`.
+      ...(DEBUG_TOOLS ? [DebugScene] : []),
+      ProfessionScene,
+      NameScene,
+      LobbyScene,
+      ...Object.values(tests).filter((t) => !first.includes(t)),
+    ],
+  });
 
-// The zoom and UI size settings are kept live in the registry, so a change in
-// Options shows at once and the farm reads them when it lays out.
-const settings = loadDeviceSettings();
-game.registry.set(WORLD_ZOOM_KEY, settings.worldZoom);
-game.registry.set(UI_SIZE_KEY, settings.uiSize);
-centreMenus(game, ["farm"]);
-// Sound (note 107): the volumes are device settings; the context starts on the first gesture.
-audio.applySettings(settings.audio);
-audio.attach();
-startDirector(game);
-if (DEBUG_TOOLS)
-  (window as unknown as Record<string, unknown>).farmAudio = audio;
-installTabGuard(game);
+  // The zoom and UI size settings are kept live in the registry, so a change in
+  // Options shows at once and the farm reads them when it lays out.
+  const settings = loadDeviceSettings();
+  game.registry.set(WORLD_ZOOM_KEY, settings.worldZoom);
+  game.registry.set(UI_SIZE_KEY, settings.uiSize);
+  centreMenus(game, ["farm"]);
+  // Sound (note 107): the volumes are device settings; the context starts on the first gesture.
+  audio.applySettings(settings.audio);
+  audio.attach();
+  startDirector(game);
+  if (DEBUG_TOOLS)
+    (window as unknown as Record<string, unknown>).farmAudio = audio;
+  installTabGuard(game);
+});

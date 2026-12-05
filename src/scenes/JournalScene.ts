@@ -16,6 +16,7 @@ import { weddingMark } from "../core/courtship";
 import type { GameState } from "../core/save";
 import { closeWindow, frame } from "./panel";
 import { STATE_KEY } from "./state";
+import { TEXT } from "./ui-kit";
 
 const VISIBLE = 13;
 const BODY_TOP = 76;
@@ -76,12 +77,12 @@ export class JournalScene extends Phaser.Scene {
         .setInteractive({ useHandCursor: true });
       box.on("pointerdown", () => this.show(s.key));
       this.add
-        .text(x + 61, 33, s.label, { fontSize: "18px", color: "#ffffff" })
+        .text(x + 61, 33, s.label, { ...TEXT.body, color: "#ffffff" })
         .setOrigin(0.5);
       this.tabs.push({ box, key: s.key });
     });
     this.more = this.add.text(40, 478, "", {
-      fontSize: "14px",
+      ...TEXT.body,
       color: "#ffffffaa",
     });
     const kb = this.input.keyboard;
@@ -287,7 +288,7 @@ export class JournalScene extends Phaser.Scene {
     for (let i = this.top; i < this.lines.length; i++) {
       const line = this.lines[i]!;
       const obj = this.add.text(40, y, line.text, {
-        fontSize: "19px",
+        ...TEXT.body,
         color: "#ffffff",
         wordWrap: { width: 880 },
       });

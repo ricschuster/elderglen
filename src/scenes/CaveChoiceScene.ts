@@ -8,6 +8,7 @@ import {
 import type { GameState } from "../core/save";
 import { frame } from "./panel";
 import { STATE_KEY } from "./state";
+import { TEXT } from "./ui-kit";
 
 /**
  * The farm cave choice (note 66). A villager at the door asks to use the cave
@@ -31,7 +32,7 @@ export class CaveChoiceScene extends Phaser.Scene {
         110,
         `A neighbour comes to the door. Your farm has earned ${CAVE_MARK}g, and the cave behind the north wall could be put to use. She asks which you would like. The choice is for good.`,
         {
-          fontSize: "18px",
+          ...TEXT.body,
           color: "#ffffff",
           align: "center",
           wordWrap: { width: 760 },
@@ -51,10 +52,10 @@ export class CaveChoiceScene extends Phaser.Scene {
       () => this.pick("mushrooms"),
     );
     this.note = this.add
-      .text(480, 470, "", { fontSize: "18px", color: "#ffe9a0" })
+      .text(480, 470, "", { ...TEXT.body, color: "#ffe9a0" })
       .setOrigin(0.5);
     this.add
-      .text(480, 510, "Esc: not yet", { fontSize: "13px", color: "#ffffffaa" })
+      .text(480, 510, "Esc: not yet", { ...TEXT.body, color: "#ffffffaa" })
       .setOrigin(0.5);
   }
 
@@ -68,11 +69,11 @@ export class CaveChoiceScene extends Phaser.Scene {
       .rectangle(x, 320, 380, 220, 0x000000, 0.35)
       .setStrokeStyle(2, 0xffffff, 0.6);
     this.add
-      .text(x, 230, title, { fontSize: "26px", color: "#ffe9a0" })
+      .text(x, 230, title, { ...TEXT.title, color: "#ffe9a0" })
       .setOrigin(0.5);
     this.add
       .text(x, 300, text, {
-        fontSize: "16px",
+        ...TEXT.body,
         color: "#ffffff",
         align: "center",
         wordWrap: { width: 350 },
@@ -85,7 +86,7 @@ export class CaveChoiceScene extends Phaser.Scene {
       .on("pointerdown", run);
     this.add
       .text(x, 400, `Choose ${title.toLowerCase()}`, {
-        fontSize: "18px",
+        ...TEXT.body,
         color: "#ffffff",
       })
       .setOrigin(0.5);

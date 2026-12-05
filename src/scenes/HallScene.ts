@@ -13,6 +13,7 @@ import { endDue } from "../core/sleep";
 import { resumeSave } from "./storage";
 import { frame, Menu, TOUCH_ROW_H, type Row } from "./panel";
 import { STATE_KEY } from "./state";
+import { TEXT } from "./ui-kit";
 
 const name = (id: string) =>
   itemById(id)?.name ?? CATEGORY_NAMES[id as ArtisanCategory] ?? id;
@@ -57,7 +58,7 @@ export class HallScene extends Phaser.Scene {
       24,
       500,
       "Arrows: move   Enter: hand in   Left/Right: switch list   Esc: close",
-      { fontSize: "13px", color: "#ffffffaa" },
+      { ...TEXT.body, color: "#ffffffaa" },
     );
     this.bundleMenu = new Menu(this, {
       x: 24,
@@ -69,7 +70,7 @@ export class HallScene extends Phaser.Scene {
       onCursor: () => this.refresh(),
     });
     this.detail = this.add.text(450, 64, "", {
-      fontSize: "16px",
+      ...TEXT.body,
       color: "#ffffff",
       lineSpacing: 4,
       wordWrap: { width: 480 },

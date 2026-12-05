@@ -15,6 +15,7 @@ import { STATE_KEY } from "./state";
 import { currentSession, GuestSession } from "../net/session";
 import { closeWhenDone, followGuest } from "./guestlive";
 import { festivalAsk } from "./farm-festival-net";
+import { TEXT } from "./ui-kit";
 
 /**
  * One Winter Night Market stall (note 14), opened from a `market-stall` service
@@ -68,7 +69,7 @@ export class MarketScene extends Phaser.Scene {
       return;
     }
     this.add.text(24, 500, "Arrows: move   Enter: buy   Esc: close", {
-      fontSize: "13px",
+      ...TEXT.body,
       color: "#ffffffaa",
     });
     this.menu = new Menu(this, {

@@ -408,6 +408,7 @@ import {
 } from "./farm-combat";
 import { RemotePlayerLayer } from "./remoteplayers";
 import { installDebugHooks, type DebugContext } from "./farm-debug";
+import { TEXT } from "./ui-kit";
 
 /** How far the rider is drawn above the ground, so the horse shows under them. */
 const RIDER_LIFT = 6;
@@ -3487,7 +3488,7 @@ export class FarmScene extends Phaser.Scene {
       );
       const label = this.add
         .text(t.x, t.y + offsets[i]!, t.text, {
-          fontSize: "8px",
+          ...TEXT.small,
           color: "#ffffff",
           backgroundColor: "#000000aa",
           padding: { x: 2, y: 1 },
@@ -3598,7 +3599,7 @@ export class FarmScene extends Phaser.Scene {
           .setDepth(DEPTH.decal + 1),
         this.add
           .text(x + (p.w * ts) / 2, y + (p.h * ts) / 2, p.name, {
-            fontSize: "6px",
+            ...TEXT.small,
             color: "#ffffff",
             wordWrap: { width: p.w * ts },
             align: "center",

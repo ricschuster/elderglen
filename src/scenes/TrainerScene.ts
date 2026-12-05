@@ -12,6 +12,7 @@ import { itemById } from "../core/items";
 import type { GameState } from "../core/save";
 import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
+import { TEXT } from "./ui-kit";
 
 /** What each family feels like, in the trainer's placeholder words (note 22). */
 const FAMILY_TALK = {
@@ -47,7 +48,7 @@ export class TrainerScene extends Phaser.Scene {
         24,
         64,
         "Fighting is a choice here. Nobody has to. If you want a weapon, ask.\nThe dummy by the wall never hits back.",
-        { fontSize: "18px", color: "#d8e8c8", wordWrap: { width: 760 } },
+        { ...TEXT.body, color: "#d8e8c8", wordWrap: { width: 760 } },
       )
       .setOrigin(0);
     this.menu = new Menu(this, {

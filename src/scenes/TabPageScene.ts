@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { frame } from "./panel";
+import { TEXT } from "./ui-kit";
 
 /**
  * A menu tab with nothing to show yet (note 49): a short "not yet" page, so the
@@ -16,9 +17,9 @@ export class TabPageScene extends Phaser.Scene {
 
   create(): void {
     frame(this, this.title, () => undefined);
-    this.add.text(48, 96, this.title, { fontSize: "30px", color: "#ffe9a0" });
+    this.add.text(48, 96, this.title, { ...TEXT.title, color: "#ffe9a0" });
     this.add.text(48, 150, this.text, {
-      fontSize: "20px",
+      ...TEXT.body,
       color: "#ffffff",
       wordWrap: { width: 840 },
       lineSpacing: 8,

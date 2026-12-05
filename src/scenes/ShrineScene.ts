@@ -10,6 +10,7 @@ import type { GameState } from "../core/save";
 import { resumeSave } from "./storage";
 import { STATE_KEY } from "./state";
 import { WINDOW_FILL } from "./panel";
+import { TEXT } from "./ui-kit";
 
 /**
  * The ancestors' evaluation (`docs/design/83_grandpa_shrine.md`, decisions 9
@@ -68,15 +69,15 @@ export class ShrineScene extends Phaser.Scene {
       .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, 0x0c140f, 0.97)
       .setInteractive();
     this.add
-      .text(480, 50, "The old tree", { fontSize: "30px", color: "#ffe9a0" })
+      .text(480, 50, "The old tree", { ...TEXT.title, color: "#ffe9a0" })
       .setOrigin(0.5);
     this.drawShrine();
     this.speakerText = this.add
-      .text(480, 330, "", { fontSize: "22px", color: "#ffe9a0" })
+      .text(480, 330, "", { ...TEXT.body, color: "#ffe9a0" })
       .setOrigin(0.5);
     this.lineText = this.add
       .text(480, 400, "", {
-        fontSize: "20px",
+        ...TEXT.body,
         color: "#ffffff",
         align: "center",
         wordWrap: { width: 720 },
@@ -84,7 +85,7 @@ export class ShrineScene extends Phaser.Scene {
       .setOrigin(0.5);
     this.add
       .text(480, 500, "Enter or tap: go on", {
-        fontSize: "14px",
+        ...TEXT.body,
         color: "#ffffffaa",
       })
       .setOrigin(0.5);

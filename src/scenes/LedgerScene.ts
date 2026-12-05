@@ -14,6 +14,7 @@ import {
 import { resumeSave } from "./storage";
 import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
+import { TEXT } from "./ui-kit";
 
 /**
  * The hall's ledger (note 12, slice 4): where a divorce is filed and, before
@@ -39,7 +40,7 @@ export class LedgerScene extends Phaser.Scene {
     this.money = money;
     this.message = message;
     this.add.text(24, 500, "Arrows: move   Enter: choose   Esc: close", {
-      fontSize: "13px",
+      ...TEXT.body,
       color: "#ffffffaa",
     });
     this.menu = new Menu(this, {
