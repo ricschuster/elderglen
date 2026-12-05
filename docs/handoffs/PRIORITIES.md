@@ -30,14 +30,17 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
     fox, beaver). Open items settled (rulings 10 to 18: mirror, skin tone lists, 30 hairstyles
     and 16 accessories kept, 150 people lines, cell 16 by 36, five fits). **Built
     2026-12-04f:** the ten bodies walk in all directions (owner: look good) and the game draws
-    them at 16 by 36, body from `?body=` for now. Next: the pet (note 122), the creator screen
-    build (saves the body), the lines package; clothes per fit when new garments are drawn.
+    them at 16 by 36. **Built 2026-12-04h:** the creator screen (look saved in the save,
+    `?body=` now a test override), the pet (rulings 4 to 7, rules, art with a shape pass,
+    Dilly's arrival, bowl, petting, gifts). Left: hairstyle, accessory and garment pickers as
+    those are drawn, eye layer, the mirror, the guest variant, the lines package (ruling 13),
+    the owner's look at the creator and the pets (handoff 2026-12-04h).
 3. **Crops**: growth stages, seeds and harvest icons (the core loop, always in the toolbar).
 4. **UI**: toolbar, inventory, dialogue box, frame. Few pieces, seen constantly.
 5. **The village map in the new art** (second most visited place).
 6. **Other item icons, most seen first** (tools, forage, fish); the rest trickle.
 
-Next build: item 2b (pet proposals, then the creator screen), or item 3 (crops). The season polish is parked in
+Next build: item 3 (crops); 2b leftovers trickle in with the art. The season polish is parked in
 `PRIORITIES_LATER.md`; the owner's look at the bare trees and shadows can be one quick look.
 Every generated picture still gets a shape pass (`docs/agent-workflow.md`). First glimpse and
 seasons history (notes 119, 120) moved to `PRIORITIES_ARCHIVE.md` 2026-12-04.
