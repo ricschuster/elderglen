@@ -60,14 +60,6 @@ export const TEXT = {
   number: { ...fontPx(2), color: INK.ink },
 } as const satisfies Record<string, Style>;
 
-/** The style for an old literal pixel size, by the mapping above. */
-export function textAt(px: number): Style {
-  if (px <= 12) return TEXT.small;
-  if (px <= 22) return TEXT.body;
-  if (px <= 38) return TEXT.title;
-  return fontPx(Math.round(px / FONT_GRID));
-}
-
 // ---- the pieces (note 124 U3a). Sizes are in menu units: 4 units per art pixel.
 
 /** Menu units per art pixel at UI size 100. */

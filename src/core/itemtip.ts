@@ -12,19 +12,6 @@ export interface ItemTip {
   text: string;
 }
 
-/** Colours for the type line, by kind. */
-export const KIND_COLOURS: Record<string, string> = {
-  Tool: "#9fd4ff",
-  Seed: "#a8e08a",
-  Food: "#ffcf7a",
-  Item: "#d8d8d8",
-  Chest: "#e0b070",
-  Friend: "#ffe9a0",
-  Dating: "#ffb0c0",
-  Engaged: "#ffb0c0",
-  Spouse: "#ff8aa0",
-};
-
 const TOOLS = toolText as Record<string, { name: string; text: string }>;
 
 /**
