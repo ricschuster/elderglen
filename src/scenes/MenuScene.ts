@@ -5,7 +5,7 @@ import { isGuest } from "../net/session";
 import type { GameState } from "../core/save";
 import { escTaken } from "./escape";
 import { STATE_KEY } from "./state";
-import { closeButton, tab } from "./ui-kit";
+import { closeButton, STRIP_H, tab } from "./ui-kit";
 
 /** The tabs of the in-game menu, in Stardew's order (note 49). */
 export const MENU_TABS = [
@@ -33,8 +33,12 @@ interface TabHooks {
 }
 
 const TAB_W = 72;
-const TAB_H = 40;
 const TAB_GAP = 3;
+/** The on tab runs to the panel's inner line: panel rows 0 to 9 are 40 units. */
+const ON_H = STRIP_H + 40;
+/** Off tabs stand on the frame, a pixel lower than the on tab's foot would be. */
+const OFF_TOP = 4;
+const OFF_BOTTOM = STRIP_H + 16;
 
 /**
  * The tabbed in-game menu (note 49). It draws only the tab strip. Each tab is
@@ -88,11 +92,14 @@ export class MenuScene extends Phaser.Scene {
       const made = tab(
         this,
         x,
-        on ? 0 : 4,
+        on ? 0 : OFF_TOP,
         TAB_W,
-        on ? TAB_H : TAB_H - 4,
+        on ? ON_H : OFF_BOTTOM - OFF_TOP,
         t.label,
         on,
+        // The hit area stays at least the old 36 units.
+        on ? ON_H : 36,
+        on ? 22 : (OFF_BOTTOM - OFF_TOP) / 2,
       );
       made.hit.on("pointerdown", () => this.show(t.key));
       this.tabObjs.push(made.hit, made.label);

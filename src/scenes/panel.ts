@@ -2,7 +2,7 @@ import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { MENU_H, MENU_W, menuZoom } from "../core/view";
 import { dragFirst, isDrag } from "../core/dragscroll";
-import { button, panel, TEXT } from "./ui-kit";
+import { button, panel, STRIP_H, TEXT } from "./ui-kit";
 
 /**
  * A backdrop rectangle centred on the menu box and bigger than any window, so
@@ -389,8 +389,10 @@ export function frame(
 ): { money: Phaser.GameObjects.Text; message: Phaser.GameObjects.Text } {
   // The panel covers the whole box; it is also the interactive backdrop that
   // blocks clicks to the scene behind.
-  panel(scene, 0, 0, 960, 540).setInteractive();
   const hosted = isHosted(scene);
+  // Hosted, the menu's tab strip stands above the panel.
+  const top = hosted ? STRIP_H : 0;
+  panel(scene, 0, top, 960, 540 - top).setInteractive();
   if (!hosted) scene.add.text(48, 44, title, TEXT.title);
   const money = scene.add
     .text(720, hosted ? 54 : 48, "", TEXT.body)

@@ -80,6 +80,9 @@ function sliceOf(key: string): Slice {
   return (NINE[key] ??= artSlice(key));
 }
 
+/** Where a hosted menu page's panel starts: the tab strip stands above it (note 124 U3b). */
+export const STRIP_H = 16;
+
 /** Whole repeat length of the panel's knotwork band, in art pixels. */
 const REPEAT = 12;
 
@@ -205,26 +208,33 @@ export function inset(
 export type SlotState = "empty" | "selected" | "hover";
 
 export interface UiSlot {
-  /** The interactive area, 64 units square. */
+  /** The interactive area, 16 art pixels square (64 units at the default unit). */
   hit: Phaser.GameObjects.Rectangle;
+  /** The slot picture. */
+  img: Phaser.GameObjects.Image;
+  /** Move the slot and size it at `unit` HUD units per art pixel (4 big, 3 small). */
+  move(x: number, y: number, unit: number): void;
+  /** Show or hide the picture and the interactive area together. */
+  setVisible(on: boolean): void;
   /** Empty, selected (gold ring) or hover (pale ring); a pointer over the slot also shows hover. */
   set(state: SlotState): void;
 }
 
-/** A 16 pixel (64 unit) item slot. */
+/** A 16 pixel item slot (64 units at the default 4 units per pixel). */
 export function slot(
   scene: Phaser.Scene,
   x: number,
   y: number,
   state: SlotState = "empty",
+  unit: number = UNIT,
 ): UiSlot {
   const keys = {
     empty: "ui-slot",
     selected: "ui-slot-selected",
     hover: "ui-slot-hover",
   } as const;
-  const img = scene.add.image(x, y, keys[state]).setOrigin(0).setScale(UNIT);
-  const area = hit(scene, x, y, 16 * UNIT, 16 * UNIT);
+  const img = scene.add.image(x, y, keys[state]).setOrigin(0).setScale(unit);
+  const area = hit(scene, x, y, 16 * unit, 16 * unit);
   let base = state;
   let over = false;
   const show = () =>
@@ -241,9 +251,18 @@ export function slot(
   });
   return {
     hit: area,
+    img,
     set(s) {
       base = s;
       show();
+    },
+    move(nx, ny, u) {
+      img.setPosition(nx, ny).setScale(u);
+      area.setPosition(nx, ny).setSize(16 * u, 16 * u);
+    },
+    setVisible(on) {
+      img.setVisible(on);
+      area.setVisible(on);
     },
   };
 }
@@ -320,7 +339,41 @@ export function button(
   };
 }
 
-/** A menu tab: the current one opens into the panel below it. */
+/** The small tooltip and hint box (nine slice, 3 art pixel edges). */
+export function tipBox(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+): Phaser.GameObjects.NineSlice {
+  return nine(scene, "ui-tooltip", x, y, w, h);
+}
+
+/** Resize a nine slice made by this kit to a size in units. */
+export function resizeBox(
+  box: Phaser.GameObjects.NineSlice,
+  w: number,
+  h: number,
+): void {
+  box.setSize(Math.ceil(w / UNIT), Math.ceil(h / UNIT));
+}
+
+/** The clock panel's date box (nine slice, 6 art pixel edges). */
+export function clockBox(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+): Phaser.GameObjects.NineSlice {
+  return nine(scene, "ui-clock", x, y, w, h);
+}
+
+/**
+ * A menu tab: the current one opens into the panel below it. `hitH` makes the hit
+ * area taller than the drawing; `textY` is where the label centres, from `y`.
+ */
 export function tab(
   scene: Phaser.Scene,
   x: number,
@@ -329,15 +382,17 @@ export function tab(
   h: number,
   label: string,
   on: boolean,
+  hitH: number = h,
+  textY: number = h / 2,
 ): { hit: Phaser.GameObjects.Rectangle; label: Phaser.GameObjects.Text } {
   nine(scene, on ? "ui-tab-on" : "ui-tab-off", x, y, w, h);
   const text = scene.add
-    .text(x + w / 2, y + h / 2 + (on ? 2 : 0), label, {
+    .text(x + w / 2, y + textY, label, {
       ...TEXT.body,
       color: on ? INK.ink : INK.light,
     })
     .setOrigin(0.5);
-  return { hit: hit(scene, x, y, w, h), label: text };
+  return { hit: hit(scene, x, y, w, hitH), label: text };
 }
 
 /** The small round X. 48 units square. */
