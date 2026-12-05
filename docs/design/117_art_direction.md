@@ -58,7 +58,9 @@ own darkest step) hold.
 - **P4. Light is golden, shade is cool, and nothing is grey mud.** Shade steps lean
   blue green or violet at saturation 45 to 60, never flat grey; lights lean yellow.
 - **P5. A lower key.** The ground's lightest step sits near value 90; objects keep a step of
-  headroom above the ground, so a sunlit roof or stone still pops.
+  headroom above the ground, so a sunlit roof or stone still pops. **Changed 2026-12-05
+  (note 125, S1, S2, S7):** the walkable ground is now the lightest large area and
+  standing things sit darker on it; shade steps are rich, not held at saturation 45 to 60.
 - **P6. Vernacular materials.** Fieldstone and limestone, stone slate and thatch, cob and
   limewash, weathered oak, wattle, drystone walls, hedgerows, iron and bronze.
 - **P7. The world is old.** Every outdoor map shows age: moss and lichen, worn edges and
