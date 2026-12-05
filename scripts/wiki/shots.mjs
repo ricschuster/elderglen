@@ -43,7 +43,6 @@ for (let i = 0; i < 40; i++) {
 const sprites = await p.evaluate(
   async ({ people, crops }) => {
     const { villagerKey } = await import("/src/scenes/art-people.ts");
-    const { cropKey, CROP_STAGES } = await import("/src/scenes/art.ts");
     const { ALL_CROPS } = await import("/src/core/crops.ts");
     const tm = window.__game.textures;
     const png = (imgs) => {
@@ -61,7 +60,6 @@ const sprites = await p.evaluate(
       if (im) result.people[id] = png([im]);
     }
     for (const id of crops) {
-      const ims = [];
       const stages = ALL_CROPS.find((c) => c.id === id)?.stages;
       if (tm.exists(`crop-${id}-ripe`) && stages) {
         // Own pictures (note 123): sown, each growth stage, ripe; cells are 16 by 32.
@@ -76,10 +74,7 @@ const sprites = await p.evaluate(
         const g = c.getContext("2d");
         keys.forEach((k, i) => g.drawImage(src(k), 16 * i, 0));
         result.crops[id] = c.toDataURL("image/png");
-        continue;
       }
-      for (let s = 0; s < CROP_STAGES; s++) ims.push(src(cropKey(id, s)));
-      if (ims.every(Boolean)) result.crops[id] = png(ims);
     }
     return result;
   },

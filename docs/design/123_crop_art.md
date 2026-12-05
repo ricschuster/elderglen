@@ -172,3 +172,113 @@ number or map changes.
   leaves); the sweet potato leaves are small domes; the artichoke leaves on stages 3 and 4
   form a wall; the outline warnings are the one pixel stems, veins and runners, the tuber's
   `amber` outline and the ember berries' `gold` hearts.
+- **C4b, the fall crops, shape pass (2026-12-05).** Judged crop by crop at 8x, shape level
+  only. The stage 1 seedlings of C4 already had three leaves and stay; stray light pixels on
+  the outline went to step 1 on every fall picture (the seedling stems, the old pumpkin and
+  eggplant stalks, the ember berry leaves at the cell edge). Pumpkin: stages 3 to ripe are
+  rounded two lobed leaves on short stalks at three heights, with gaps between them and a
+  runner at the soil, no longer a band across the cell; stage 5 has two `gold` trumpet
+  flowers; the ripe plant's leaves are a step darker behind a smaller pumpkin (three
+  outlined lobes, a light upper left on each) with a short stem. Sweet potato: stages 2 to
+  ripe are a low mound of small rounded heart leaves on a purple runner, more leaves each
+  stage; the ripe tubers at the soil are larger; the icon is a tapered tuber on a diagonal
+  with a root tail at both ends, the mini the same in small. Artichoke: stages 2 to ripe are
+  an open rosette of arching pointed `sage` blades (darker, a step lighter on the lit side)
+  with gaps between the tips, no pale wall; the stage 4 bud and the ripe head sit low on the
+  rosette as scaly egg shaped heads (rows of bracts, the ripe one with `root` tips), no
+  lollipop on a long stem; the icon is tiers of pointed bracts with `root` tips on a short
+  stem, the mini a small pointed head. Cranberry: the icon is three separate round glossy
+  berries and a leaf on a `cream` twig. Ember berry: stage 2 is a small shrub, three leaves
+  and a small one on the dark stem. Eggplant and beet: outline clean up only. The warnings
+  left are deliberate: the one pixel stems and runners (`root`, `cloth`), the beet's
+  `cloth` stalks and veins against the leaves, the sweet potato tubers' `amber` outline,
+  the pumpkin's `gold` flowers and the ember berries' `gold` hearts. `crops-review.py --tag
+  c4b` writes the review images. The PNGs are the source now: `crops-seed.py` refuses to
+  write the seven fall crops too.
+- **C5, the flowers, structure pass (2026-12-05).** Tulip, cornflower, poppy, zinnia,
+  sunflower and dahlia in `art-source/crops/` (stages, ripe, `icon-<id>`, `mini-<id>`),
+  written by `crops-seed.py` (new helpers: `head`, a flower head whose edge is scalloped
+  into petals, and `cup`, the tulip's three outlined petals). `CROP_GROUPS` gains
+  `flowers`: `art/crops/stages-flowers.png` (31 keys) and six more icons in
+  `art/items/items-crops.png` (27 now); `hasCropArt` picks them up with no code change (the
+  sheets glob over `/art/`). `crops-review.py --tag c5` writes `crops-c5-4x.png` and
+  `crops-c5-1x2x.png`. No new ramp. Colours, one ramp each so the six part: tulip pale pink
+  on `linen` (steps 1 to 3), cornflower `azure`, poppy `fruit` with a dark `root` heart,
+  zinnia `amber` with a `gold` centre, sunflower `gold` petals round a brown `cream` disc,
+  dahlia `root` magenta. Every stage 1 is the three leaf seedling (`seedling3`). Judgement
+  calls: the tulip and cornflower foliage is `sage` (glaucous), the others `crop`, the
+  dahlia a step darker on bronze `root` stems; the last growth stage is the grown plant
+  with closed green buds, a pixel of the bloom colour at the tip (the tulip bud, the
+  poppy's nodding bud, the sunflower's closed head with a yellow rim); the sunflower uses
+  the cell height, a two pixel stalk with alternating heart leaves to a head on rows 1 to
+  10; the poppy keeps one nodding bud beside its two open cups when ripe; the icons are the
+  bloom face on (poppy, zinnia, sunflower, dahlia), the tulip cup on its stem with a leaf,
+  and two cornflower heads on stems. Left for the shape pass (C5b): the tulip cup reads as
+  a pale ball, it wants three pointed petal tips and a narrower waist (icon and mini too);
+  the zinnia's leaf pairs stack into a column, want fewer pairs and gaps; the dahlia's
+  stages 3 to 5 are a dense mound, want gaps between the leaves and a toothed edge; the
+  cornflower heads want a fringed rim and the stage 2 blades more spread; the sunflower
+  stage 4 bud is a flat cap; the minis (sunflower a ring, tulip a blob) want a clearer
+  bloom; the outline check (`crops-review.py` warnings) was not run in this pass.
+- **C5b, the flowers, shape pass (2026-12-05).** Judged crop by crop at 8x, shape level
+  only. Tulip: the ripe cup, the icon and the mini are a cup with three pointed petal tips
+  and a narrow base on the stem, pink and warm (`root` step 5 on the lit side, `cloth` steps
+  5 and 4 in the shade, a `cloth` step 1 outline), apart from the `fruit` poppy and no
+  longer a pale ball; the stage 4 bud is pointed with the same pink at its tip. Poppy: the
+  icon is a round bloom of five slightly ruffled petals round the dark heart, the mini a
+  round bloom with a dark centre. Cornflower: the heads are fringed (outline notches between
+  floret tips over a `sage` cup), the stage 2 blades fan out, the icon is two fringed heads
+  with a blade, the mini a round fringed bloom. Zinnia: stages 3 to ripe are two opposite
+  pairs of pointed leaves (one at stage 3, with a small top tuft) with gaps between them, a
+  bushy open plant; the side blooms and buds sit on branches. Sunflower: the stage 4 bud is
+  a round closed green head with yellow petal tips showing; the mini is a brown disc with
+  yellow petal rays. Dahlia: stages 3 to ripe are separate leaves with serrated edges and
+  gaps between them (made with the seed's `leaf` helper, ruffled, then frozen); the ripe
+  blooms are larger, round and light (`root` steps 5 and 4, a step 2 centre), the mini the
+  same bloom. Stray light outline pixels went to step 1 (the tulip foot, the poppy feet, the
+  cornflower leaf edges, the dahlia stage 2 leaves, the zinnia and sunflower petal tips at
+  the edge, the zinnia mini tips). The warnings
+  left are deliberate: the one pixel stems (`crop`, `root`), the poppy bud's colour tip and
+  the sunflower mini's petal rays. `crops-review.py --tag c5b` writes the review images.
+  The PNGs are the source now: `crops-seed.py` refuses to write the six flowers too.
+- **C6, the seed packets (2026-12-05).** `art-source/crops/packet.png`, one shared 16 by 16
+  paper packet on the `cream` core ramp (outlined, a crimped top edge with a fold line, a
+  shade down the right side and along the foot), written by `packet-seed.py` (structure
+  only, refuses to overwrite without `--force`; frozen after C6b). `npm run art:export` runs
+  `seed_packets()` in `scripts/art/export_glimpse.py` after the crops: for each of the 27
+  crops in `crops.json` it takes the packet, paints a two row band (steps 3 and 2 of the
+  band ramp) across rows 4 and 5, pastes the crop's `mini-<id>.png` into the 7 by 7 window
+  at x 4, y 7, and writes the cell `icon-<id>-seed` into `art/items/items-seeds.png` in
+  place on the `home` palette; every other key's pixels, and `items-seeds.json`, are left
+  alone. A crop without its `icon-<id>-seed` key stops the export with the missing keys
+  listed. Band colours: the mini's dominant ramp (outline step 0 not counted), core ramps
+  only, no new ramp: crop green (melon, green bean, kale, artichoke, hops), sage
+  (cauliflower, set in `PACKET_BAND`), cream (parsnip, potato, garlic: a tan band that reads
+  as paper stock), fruit (tomato, radish, hot pepper, sweet potato, cranberry, poppy, ember
+  berry), amber (pumpkin, zinnia), gold (corn, wheat, sunflower), root (red cabbage,
+  eggplant, dahlia), cloth (beet, tulip) and azure (cornflower). C6b shape passes the packet
+  shape only, not the 27 composites, which are regenerated from it. Review images:
+  `art-source/build/review/seeds-c6-1x.png` and `seeds-c6-4x.png`.
+- **C6b, the packet shape pass (2026-12-05).** Judged at 8x with `px`, shape level only.
+  `packet.png` now has a pinking-shear crimp (three paper teeth on rows 0 to 2, notches
+  between them, no row of dots, which read as a notepad's spiral), a lit crimp strip and a
+  fold shade, and rounded lower corners; the band rows (4, 5) and the mini window (x 4,
+  y 7) did not move. `packet-seed.py` is FROZEN and refuses to write even with `--force`.
+  Bands: parsnip and potato `amber`, garlic `cloth` (`PACKET_BAND`; `linen` came out as pale
+  as the tan). `mini-zinnia.png` is now a round bloom with a gold centre, and `icon-dahlia.png`
+  is lightened to the C5b ripe bloom (mostly `root` steps 5 and 4). Review images:
+  `art-source/build/review/seeds-c6b-1x.png` and `seeds-c6b-4x.png`.
+- **C7, the clean up (2026-12-05).** Retired: the generic crop sets (`src/core/croplook.ts`,
+  `src/scenes/art-cropstages.ts`, `tests/croplook.test.ts`, the `crop-spring-<set>-*` keys and
+  their tint masks and the export code for both), the placeholder `art/crops/crops-stages.png`
+  and `.json` (read only through `cropKey`), `cropKey`, `stageOf` and `CROP_STAGES` in `art.ts`,
+  and the generic and placeholder fallbacks in `farm-draw.ts` and `iconKey`. `hasCropArt` went
+  too: every crop has a sheet, so beds and pots always draw `cropArtKey` (a crop id with no
+  art would now show a missing texture, which is the right loud failure). The source PNGs of
+  the generic sets (`crop-1` to `crop-3`, `root-*`, `corn-*`, `grain-*`, their 4x reviews) were
+  deleted from `art-source/objects/`. Stayed: `crop-0.png` and `crop-0-wet.png` (the shared
+  sown picture's source, read by the C1 export), `root-0-wet.png` (still loaded by the old
+  `style-target` scripts), `legacy/*-seed.py`, and the `crops-<season>` sheets, which now
+  hold only `bin-spring` and its season variants (renaming the sheet would touch the bin's
+  loading for no gain). The season-key test in `artseason.test.ts` uses a lily key instead of
+  a crop key. `scripts/wiki/shots.mjs` draws only the new growth strip.

@@ -39,8 +39,8 @@ describe("glimpse art seasons (note 119 step 12.11)", () => {
   });
 
   it("maps only the first whole season word", () => {
-    expect(glimpseKey("crop-spring-onion-x", "summer")).toBe(
-      "crop-summer-onion-x",
+    expect(glimpseKey("lily-spring-onion-x", "summer")).toBe(
+      "lily-summer-onion-x",
     );
     expect(glimpseKey("springbok-a", "summer")).toBe("springbok-a");
     expect(glimpseKey("tile-grass", "summer")).toBe("tile-grass");

@@ -18,7 +18,7 @@ import { ARTIFACTS } from "../core/artifacts";
 import { categoryOf } from "../core/artisan";
 import { machineById } from "../core/processing";
 import Phaser from "phaser";
-import { artSources, paintCanvas } from "./art-sheets";
+import { paintCanvas } from "./art-sheets";
 import type { GrowthPicture } from "../core/cropstage";
 import { paintAnimals } from "./art-animals";
 import { FISH_IDS, fishKey } from "./art-fish";
@@ -353,20 +353,6 @@ export function paintUiFrame(scene: Phaser.Scene): void {
 
 // ---- crops
 
-/** Growth stages drawn per crop: seedling, sprout, leafy, ripe. */
-export const CROP_STAGES = 4;
-
-export const cropKey = (id: string, stage: number) => `crop-${id}-${stage}`;
-
-/** The stage to draw for a crop that has grown `fraction` of the way, or is ripe. */
-export function stageOf(fraction: number, ripe: boolean): number {
-  return ripe ? CROP_STAGES - 1 : Math.min(Math.floor(fraction * 3), 2);
-}
-
-/** True once the sheets gave this crop its own pictures (note 123); else the old path draws. */
-export const hasCropArt = (id: string): boolean =>
-  !!artSources.fromSheet(`crop-${id}-ripe`);
-
 /** The sheet key of a growth picture (note 123): sown (wet or dry), a stage, or the ripe plant. */
 export function cropArtKey(
   id: string,
@@ -524,10 +510,7 @@ export function iconKey(itemId: string): string | undefined {
   )
     return `icon-${base}`;
   if (base.endsWith("-seed") || base === "pine-cone") return `icon-${base}`;
-  if (ALL_CROPS.some((c) => c.id === base))
-    return artSources.fromSheet(`icon-${base}`)
-      ? `icon-${base}`
-      : cropKey(base, CROP_STAGES - 1);
+  if (ALL_CROPS.some((c) => c.id === base)) return `icon-${base}`;
   if (FORAGE.some((f) => f.id === base)) return forageKey(base);
   if (FISH_IDS.has(base)) return fishKey(base);
   if (SHELL_IDS.has(base)) return shellKey(base);
