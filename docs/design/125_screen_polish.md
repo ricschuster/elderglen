@@ -234,6 +234,40 @@ Left for steps 2 to 6: ground shapes and the main path standing alone (2), shado
 the woods floor (4), detail bunched (5), tree masses (6). Also open: the season variants'
 own ramps get an owner look (summer, fall), winter's are not graded, and water is not graded.
 
+### Step 2 built (2026-12-05)
+
+Where grass meets field earth the edge now wanders off the tile grid (K2, S5), the way the
+ponds' outline does (note 119 step 12.3). Visual only: the rules read the ground layer for
+water alone, so where the player can till, walk or find things does not change.
+
+- **Outline:** `src/core/groundshape.ts` (`groundShape`, unit tested): the earth tile mask
+  blown up to pixels, box blurred (radius 8, twice), pushed by a smooth value noise (22
+  pixel lattice, strength 0.3) seeded per map, cut at a half. Only tiles where grass and
+  earth meet with nothing else in their 3 by 3 (no path, water, wall) are reshaped, so path
+  and pond edges keep their own work. The outline stays within a tile of the tile mask, and
+  a rectangle's edges run straight for at most four tiles (tests).
+- **Painter:** `src/scenes/earth-edge.ts` (`paintEarthEdges`), called in `paintGround` after
+  the grass, every season but winter (snow covers both). On those tiles it paints every
+  pixel again from layers drawn as if unbroken: grass outside; inside, grass blade tips
+  over the first 1 to 3 rows (longer under grass to the north), then the lip from the
+  `ground-earth-lip-*` sheet (one broken row where the earth lies north of the grass, two
+  to three rows under grass to the north), then earth.
+- **Map edit (`src/content/maps/farm.json`, ground layer only):** the main path stands alone.
+  Earth to grass at (60 to 61, 12), (69 to 75, 12), (61, 13), (61, 14), (61 to 71, 15) and
+  (71, 16), the cells touching the path from the door to the cart track; grass to earth at
+  (69, 10), (70, 10), (74, 10) and (75, 10), so the patch north of the path keeps a two row
+  base (the farm ground test asks for 2 by 2 blocks). Earth stays 16.7% of the map.
+
+Screen check (C), the farm at 3x, 10:00: spread 0.20, over value 0.8 8%, under 0.3 15%,
+over saturation 0.7 21% (as step 1: the shapes move little area). Review pictures (git
+ignored): `art-source/build/review/shapes-compare.png` (key frame left, the game right)
+and `shapes-edge-8x.png`.
+
+Follow-ups: the live tilled soil layer redraws its grass neighbours from the tile pieces,
+so tilled soil at an earth edge shows the old stepped grass edge; the other farm maps get
+the outline but no main path edit; the share over value 0.8 stays under the key frame's
+(the main path is narrower than the key frame's earth).
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
