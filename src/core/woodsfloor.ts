@@ -9,7 +9,7 @@
 
 export const WOODS_FLOOR = {
   /** The fringe's reach into the field, in pixels, before the dapple: 1 to 3 tiles. */
-  fringeMin: 22,
+  fringeMin: 24,
   fringeMax: 48,
   /** Lattice of the noise that sets the fringe's reach along the boundary, in pixels. */
   reachCell: 40,
@@ -22,7 +22,7 @@ export const WOODS_FLOOR = {
   lift: 0.3,
   /** The darkest the floor goes; the strength is darkness over this. */
   max: 0.8,
-  /** Steps of the strength, as a hand ramp; between two steps a checker dither. */
+  /** Steps of the strength, as a hand ramp; between two steps a seeded blotchy edge. */
   steps: 6,
   /** A pool's half width as a share of the crown, its height as a share of that. */
   poolShare: 0.5,
@@ -196,7 +196,9 @@ export function woodsFloor(
       const k = (dark / F.max) * F.steps;
       const step = Math.floor(k);
       const frac = k - step;
-      const up = frac > 0.75 || (frac > 0.25 && (x + y) % 2 === 0);
+      // Between two steps a seeded blotch (3 px lattice) picks the step, so the edge
+      // between them wanders and never forms a regular checker.
+      const up = frac > 0.5 + 0.8 * (floorNoise(x, y, 3, seed + 3) - 0.5);
       out[i] = Math.min(step + (up ? 1 : 0), F.steps) / F.steps;
     }
   return out;

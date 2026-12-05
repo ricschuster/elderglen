@@ -1151,6 +1151,9 @@ function paintMargin(env: MapArtEnv, floor: FloorField): void {
   ctx.imageSmoothingEnabled = false;
   ctx.translate(m.left * ts, m.top * ts);
   const cells = marginCells(width, height, m, solid, PATH_END_ROWS);
+  const openCells = new Set(
+    cells.filter((c) => !c.wood).map((c) => `${c.x},${c.y}`),
+  );
   const draw = (key: string, x: number, y: number) => {
     const source = textures.get(key).getSourceImage() as CanvasImageSource;
     ctx.drawImage(source, x * ts, y * ts, ts, ts);
@@ -1199,14 +1202,16 @@ function paintMargin(env: MapArtEnv, floor: FloorField): void {
     }
   }
   // The woods floor on the margin's own pixels (the map's are shaded on the map canvas).
-  shadeWoodsFloor(
-    ctx,
-    floor,
-    0,
-    0,
-    env.season,
-    (x, y) => x >= 0 && y >= 0 && x < width * ts && y < height * ts,
-  );
+  shadeWoodsFloor(ctx, floor, 0, 0, env.season, (x, y) => {
+    if (x >= 0 && y >= 0 && x < width * ts && y < height * ts) return true;
+    // The paths leaving the map stay out of the floor, as on the map.
+    if (snowCoversGround(env.season)) return false;
+    const cx = Math.floor(x / ts);
+    const cy = Math.floor(y / ts);
+    if (!openCells.has(`${cx},${cy}`)) return false;
+    const src = marginSource(cx, cy, width, height);
+    return env.under(src.x, src.y) === TILE.path;
+  });
   texture.refresh();
   env.add(
     scene.add
@@ -1358,10 +1363,16 @@ function shadeMapFloor(env: MapArtEnv): void {
     floor.ox - t.e,
     floor.oy - t.f,
     env.season,
-    (x, y) =>
-      (ground
+    (x, y) => {
+      const id = ground
         ? env.tile(Math.floor(x / ts), Math.floor(y / ts), ground)
-        : env.under(Math.floor(x / ts), Math.floor(y / ts))) === TILE.water,
+        : env.under(Math.floor(x / ts), Math.floor(y / ts));
+      // Water, and the path and field earth unless snow covers them, stay out.
+      if (id === TILE.water) return true;
+      return (
+        !snowCoversGround(env.season) && (id === TILE.path || id === TILE.earth)
+      );
+    },
     ctx.canvas.width,
     ctx.canvas.height,
   );

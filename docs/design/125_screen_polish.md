@@ -311,9 +311,9 @@ fill cut on the tile grid. Visual only; no rules or map markers changed.
   over the map and its margin. Deep on the wood cells; a pool under each wood tree,
   centred on its trunk base, half the crown wide and a little under half as tall, joining
   where trees stand close; lighter patches in the gaps (value noise, 14 px lattice); a
-  dapple (7 px lattice); and a fringe into the field whose reach wanders from 22 to 48 px
-  along the boundary (40 px lattice), seeded per map. Six steps, a checker dither between
-  two. Tests: stable per seed, every row's fringe reaches 1 to 3 tiles, no straight run over
+  dapple (7 px lattice); and a fringe into the field whose reach wanders from 24 to 48 px
+  along the boundary (40 px lattice), seeded per map. Six steps; between two a seeded blotch (3 px
+  lattice) picks the step, so no regular checker shows. Tests: stable per seed, every row's fringe reaches 1 to 3 tiles, no straight run over
   four tiles, pools deeper than the woods around them, more than one step under the woods.
 - **Painter** (`src/scenes/art-terrain.ts`): the old flat multiply (`floorShade`) is gone
   from the woods and the margin (the cliff's top band keeps it). `floorFieldOf` makes the
@@ -322,11 +322,12 @@ fill cut on the tile grid. Visual only; no rules or map markers changed.
   fringe on the ground layer, the floor under the trees on the objects layer), and
   `paintMargin` on the margin's own pixels. Each pixel is multiplied toward the K8 tint of
   what it shows (`SHADOW_TINTS`, strength `FLOOR_ALPHA`): teal on green pixels (0.85 at
-  full), the dirt's red brown on earth and path (0.45, so the light path keeps its tone),
-  water left out. A multiply, so the grass keeps its grain and saturation.
+  full), the dirt's red brown on redder grass (0.45). Water, path and field earth are left
+  out (snow aside), so the light path keeps its tone; the margin's paths too. A multiply, so the grass keeps its grain and saturation.
 - **Winter:** pools on snow take the snow shadow's violet blue (0.45 at full); they read as
   shaded snow under the woods, so they stay. Fall's tawny pasture takes the dirt tint where
-  a pixel is redder than green.
+  a pixel is redder than green. Fix round (coordinator): path and earth out of the floor,
+  the checker dither replaced by the seeded blotch.
 
 Screen check (C), the farm at 3x, 10:00: spread 0.20, over value 0.8 8%, under 0.3 13%,
 over saturation 0.7 21%; canopy under 0.18 0%, over 0.6 23% (trees unchanged, K7). Review
