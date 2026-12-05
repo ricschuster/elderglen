@@ -184,6 +184,14 @@ and the grey copy.
 4. **The woods floor at the map edge** (K6).
 5. **Detail bunched** (K3, S4): the decor placer.
 6. **Tree masses** (K5): denser or bigger tree art; a tree art job, later.
+   **And the cottage (K9, owner 2026-12-05):** today 118 by 70 pixels (about 7 by 4.5
+   tiles), small for the frame (gap 3). Redrawn at about 10 by 7 tiles, clearly the
+   biggest shape in the yard but still a thatched cottage, with a shape pass, a bigger
+   footprint on the farm map and the yard items around it moved; key frame 1 updated with
+   the tree masses. One footprint for every house tier: an upgrade changes the cottage's
+   detail, not its outline (Stardew's wiki pictures of upgrades 1 to 3 show one outline;
+   its starting house not checked). Today the cottage sprite draws at tier 0 only
+   (`src/core/cottage.ts`), so the tiers' looks come with this job.
 
 Then the whole number default zoom (answer 2), and key frame 2 (the village or the HUD).
 
@@ -361,9 +369,16 @@ seasonal debris; the counts of each kind are kept (wood and stone supply is bala
 - **Map edit** (`scripts/art/bunch_litter.mjs`, run once with `npx tsx`, seed 125): only
   the moved markers' x and y change in `src/content/maps/farm.json`. The 11 boulders and
   the trees, stumps, logs and forage stay. Of 1089 pieces (450 twigs, 350 stones, 300
-  weeds, counts unchanged) 792 moved; 96% now touch an edge, all lie within two tiles of
+  weeds, counts unchanged) 684 moved; 96% now touch an edge, all lie within two tiles of
   one (before: 49% touching, 32% on a feature, nearly all field earth). The earth
-  patches' weed and stone fields are gone from the earth; their pieces line the rims.
+  patches' weed fields are gone from the earth; their pieces line the rims.
+- **Reserved ground** (fix round): the grid's optional `keep` mask marks ground where
+  pieces stay put and none move in. The script reserves the coop, barn and greenhouse
+  sites with a tile round them, the pond stage spot (50 to 54, 18 to 23), the zone
+  markers (the spouse corner) and the Standard farm's stone field (its 100 stones and 11
+  boulders stay as note 119 placed them). Four tests that took "the first tillable tiles"
+  as clear ground (chests, interact, lightning, placedstore) now take the first tiles with
+  no starting litter (`tests/helpers/clear.ts`); their premise was the old positions.
 - **Seasonal debris** (`returnDebris`, note 65): takes an `edge` test (`litterEdge`: edge
   tiles from the map's rules, plus the tiles where the starting litter lay, which brings
   the field earth's rims in). Debris lands on free edge tiles while any are left, in clumps
