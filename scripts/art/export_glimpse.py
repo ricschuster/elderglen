@@ -292,7 +292,7 @@ UI = [
     ("ui-button", [3, 3, 3, 4]), ("ui-button-pressed", [3, 3, 3, 4]),
     ("ui-button-disabled", [3, 3, 3, 4]), ("ui-button-danger", [3, 3, 3, 4]),
     ("ui-button-danger-pressed", [3, 3, 3, 4]),
-    ("ui-tab-on", [4, 4, 4, 2]), ("ui-tab-off", [4, 4, 4, 2]),
+    ("ui-tab-on", [4, 4, 4, 3]), ("ui-tab-off", [4, 4, 4, 2]),
     ("ui-close", None), ("ui-close-pressed", None),
     ("ui-tooltip", [3, 3, 3, 3]), ("ui-nameplate", [4, 4, 4, 4]),
     ("ui-dialogue", [10, 10, 10, 10]), ("ui-portrait-well", [4, 4, 4, 4]),

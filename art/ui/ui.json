@@ -70,7 +70,7 @@
     "ui-button-disabled": [3, 3, 3, 4],
     "ui-button-danger": [3, 3, 3, 4],
     "ui-button-danger-pressed": [3, 3, 3, 4],
-    "ui-tab-on": [4, 4, 4, 2],
+    "ui-tab-on": [4, 4, 4, 3],
     "ui-tab-off": [4, 4, 4, 2],
     "ui-tooltip": [3, 3, 3, 3],
     "ui-nameplate": [4, 4, 4, 4],

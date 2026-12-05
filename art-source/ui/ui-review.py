@@ -121,7 +121,7 @@ def mock(tag, out):
     for i in (1, 2, 3):
         paste(a, nine("ui-tab-off", 20, 16), px0 + 14 + i * 22, py0 - 10)
     paste(a, nine("ui-panel", pw, ph), px0, py0)
-    paste(a, nine("ui-tab-on", 20, 22), px0 + 14, py0 - 12)
+    paste(a, nine("ui-tab-on", 20, 22), px0 + 14, py0 - 12)  # bottom 3 rows on panel rows 7 to 9
     paste(a, piece("ui-close"), px0 + pw - 14, py0 + 2)
     # Slots: three icons, the second selected, the fifth hovered.
     icons = [("items/items-crops", "icon-parsnip"), ("items/items-crops", "icon-tomato"),
@@ -160,18 +160,21 @@ def mock(tag, out):
     dx, dy, dw, dh = 4, 92, 180, 41
     paste(a, nine("ui-dialogue", dw, dh), dx, dy)
     paste(a, piece("ui-initial"), dx + 11, dy + 11)
-    T += [(dx + 15, dy + 12, "W", 30, (247, 242, 225)),
+    # The first letter: bright vellum with a dark ink stroke, centred on the initial.
+    T += [(dx + 18, dy + 18, "W", 40, (247, 242, 225), "mm", 2),
           (dx + 28, dy + 11, "ell met, neighbour. The spring", 20, INK),
           (dx + 28, dy + 18, "rain has the parsnips up early;", 20, INK),
           (dx + 11, dy + 26, "bring me one when they swell.", 20, INK)]
     paste(a, nine("ui-portrait-well", 34, 28), 192, 90)
     paste(a, nine("ui-nameplate", 44, 14), 187, 120)
-    T.append((201, 122, "Willa", 20, INK))
+    T.append((187 + 22, 120 + 7, "Willa", 20, INK, "mm"))  # centred on the plate
 
     img = Image.fromarray(a.repeat(4, 0).repeat(4, 1))
     d = ImageDraw.Draw(img)
-    for x, y, s, size, col in T:
-        d.text((x * 4, y * 4), s, font=ImageFont.truetype(FONT, size), fill=col)
+    for x, y, s, size, col, *opt in T:  # opt: anchor, ink stroke width
+        anchor, stroke = (opt + [None, 0])[:2] if opt else (None, 0)
+        d.text((x * 4, y * 4), s, font=ImageFont.truetype(FONT, size), fill=col,
+               anchor=anchor, stroke_width=stroke, stroke_fill=INK)
     img.save(os.path.join(out, f"ui-{tag}-mock-4x.png"))
 
 

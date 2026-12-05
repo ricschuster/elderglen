@@ -14,8 +14,9 @@ Every nine slice keeps its edges either even along their length or a repeat whos
 divides the middle (the knotwork band: period 6, middle 12), so the middle can be tiled;
 ornament sits only in the corners.
 
-The shape pass (package U2b) edits the PNGs; this seed refuses to overwrite an existing PNG
-unless --force, and is frozen after the shape pass.
+FROZEN since the shape pass (package U2b, 2026-12-05): the PNGs are the source and this seed
+refuses to write any piece, even with --force. It stays as the record of the structure pass
+(the U2b edits changed the knotwork band, bosses, tabs, buttons, initial and dial).
 
     python3 art-source/ui/ui-seed.py [--force] [--only ui-panel,ui-slot]
 """
@@ -43,6 +44,8 @@ def wo(k): return ("wool", k)
 def g(k): return ("gold", k)
 def rf(k): return ("roof", k)
 
+
+FROZEN = True  # U2b shape pass, 2026-12-05: never write, not even with --force
 
 VELLUM = c(3)          # the fill
 VELLUM_EDGE = [wo(4), lw(4)]  # the aged band inside a frame, outer then inner
@@ -422,6 +425,9 @@ def main():
     ap.add_argument("--only", help="comma separated keys")
     a = ap.parse_args()
     keys = a.only.split(",") if a.only else list(PIECES)
+    if FROZEN:
+        sys.exit("refused: the UI pieces are frozen since their shape pass (U2b); "
+                 "the PNGs in art-source/ui/ are the source")
     clash = [k for k in keys if os.path.exists(os.path.join(HERE, k + ".png"))]
     if clash and not a.force:
         sys.exit(f"refused: {len(clash)} PNGs exist ({clash[0]}, ...); --force to overwrite")

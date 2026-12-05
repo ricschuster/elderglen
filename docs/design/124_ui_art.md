@@ -157,3 +157,32 @@ extra `slices` field without complaint. Shape pass U2b follows: first the knotwo
 it reads close to a checker; make the over and under crossings read), the panel bosses
 (rounder, a knot on the face), the tab on where it joins the panel (its inner lines run into the
 frame), then the initial's corner knots and the dial's sun and moon.
+
+U2b built 2026-12-05 (shape pass). The PNGs in `art-source/ui/` are the source; the seed is
+frozen (`ui-seed.py` refuses to write, even with `--force`). Per piece: `ui-panel` and
+`ui-dialogue` have a new frame profile: outline, a lit oak rim (top and left, darker on the
+right and bottom), a 5 row knotwork band, then the dark inner line and the vellum edge as
+before. The band is a two strand twist on a carved ground: each strand two pixels deep (a lit
+top pixel and a body), the strands cross every 6 pixels, the strand going down to the right
+passes over, and the strand passing under breaks with a dark gap on each side of the over
+strand. Oak band: strands `bark` 6 and 4 on a `bark` 2 ground; gilded band (dialogue): `gold` 4
+and 2 on `bark` 1; gaps `bark` 0. The repeat is now 12 pixels (two crossings), the border
+stays 10 and the 12 pixel middle holds exactly one repeat, so U3 tiles the band edges (the
+phase starts at pixel 10 of each edge; the side bands are the top band turned, lit on the
+left). The corner bosses are round 7 by 7 gold leaf bosses spanning rim to inner line, lit top
+left, with a cast shadow down right; the panel's have a small open ring knot round a lit
+centre, the dialogue's a red cabochon centre (`cloth`). The bands run straight into the
+bosses' sides. `ui-tab-on`: the inner lines turn out into the panel's inner line and the
+vellum opens below it; its slices are now [4, 4, 4, 3] (was [4, 4, 4, 2]), and U3 places it so
+its last 3 rows land on the panel's rows 7 to 9 (the panel's inner line and vellum edge).
+`ui-tab-off`: oak grain in the fill, a carved groove inside a lit rim, gold corner studs.
+Buttons: pressed is sunk (one pixel lower, a dark shade row on top and left, a darker face,
+`cream` 2, a lit lip bottom and right, no side); danger pressed the same on `roof` (face 3);
+disabled is flat and grey (`limewash` 3 face, `limewash` 2 edge, no lit rim). `ui-initial`:
+the checker corner knots are now gold spandrels with a red dot, the azure ground sunk (darker
+top and left row). `ui-dial`: a clean half ellipse dome, a round sun with four rays on the day
+side, a crescent moon and one star on the night side. Hearts, boxes, slots, inset, tooltip,
+clock, energy and the other pieces were looked at and left as they were. `ui-review.py`: the
+mock's first letter is bright vellum with an ink stroke, centred on the initial, and the name
+plate text is centred. Left for a leaf level pass: the twist's long straight runs between
+crossings (a curve would read more as a plait), the boss face detail, the initial's spandrels.
