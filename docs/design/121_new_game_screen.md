@@ -135,7 +135,14 @@ screen without the farm name, farm type and pet.
 
 ## Built
 
-Nothing yet.
+- **Walk, down and up rows (2026-12-04, issue #1056 package 3a):**
+  `art-source/people/walk-seed.py` writes one sheet per layer per body to
+  `art-source/people/walk/<people>-<f|m>/` (64 by 108, rows down, right and up). It puts the
+  approved player walk (a one row bob, the lifted foot, the 4 pixel hand swing) on each
+  body's own shape: the elf lifts 3 rows, human and wizard 2, halfling and dwarf 1; the up row
+  is the shared back of the head on the body's head offset. The human male is the approved
+  sheet, pixel for pixel. `walk-review.py` writes `walk-down-up-4x.png` and
+  `walk-down-ten.gif`. The right row is empty: package 3b draws it, then 3c is the shape pass.
 
 ## Rulings on the open items (owner, 2026-12-04)
 
