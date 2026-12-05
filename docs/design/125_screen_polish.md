@@ -187,6 +187,159 @@ and the grey copy.
 
 Then the whole number default zoom (answer 2), and key frame 2 (the village or the HUD).
 
+### Step 1 built (2026-12-05)
+
+The home ramps are graded by rule in `art-source/palette/make_palette.py` (`grade_v3`, one
+kind per ramp in `V3_KIND`); the drafts above it stay as they were, so the grade can be
+tuned in one place. Never from the mock's pixels.
+
+- **Lawn, meadow (grass):** value 0.12 + 0.84 v, saturation +5, hue 3.6 degrees yellower.
+- **Path (track), pebbles (grain):** lifted to the lightest ground (path bulk about 0.95).
+- **Field earth (dirt, earth):** lifted a step under the path (bulk about 0.78); dirt 0 and
+  1 keep their dark red brown steps for shade on dirt (K8).
+- **Soil, wet:** values kept, the rich shade only.
+- **Leaf, emerald, bark, silver (trees):** values kept, no step under 0.18 (K7).
+- **Needle (conifers):** a quarter of the hue bend, half the saturation, hue at most 176.
+- **Siding, shingle, trim, roof, timber, thatch, limewash (built):** (v - 0.5) x 1.2 + 0.46,
+  a little darker with more contrast. **Stone, door paint:** the same, half the bend.
+- **Every graded ramp:** under value 0.62 saturation climbs as the tone darkens (up to +45,
+  at most 96), greens bend toward teal (broadleaf at most hue 182), warm materials toward
+  wine; lights over 0.8 lose a tenth of their saturation.
+- Summer and fall take the same grade; winter keeps its snow ramps. Water, glass, crops,
+  roots and the core ramps are not graded. The UI kit renders on a frozen `home-ui`
+  variant (the ungraded ramps), so note 124's UI stays as approved.
+
+Screen check (C), the farm at 3x, 10:00, measured at 1x with the HUD cut off:
+
+| Measure | Before | After | Key frame 1 |
+| --- | --- | --- | --- |
+| Value spread | 0.16 | 0.20 | 0.20 |
+| Over value 0.8 | 3% | 8% | 14% |
+| Under value 0.3 | 11% | 15% | 14% |
+| Over saturation 0.7 | 0% | 20% | 25% |
+| Canopy under value 0.18 | 11% | 0% | |
+| Canopy over value 0.6 | 23% | 23% | |
+
+Per material the frame now matches the key frame (grass median value 0.59 against 0.57,
+field earth 0.78 against 0.79, path 0.95 against 0.96); the share over 0.8 stays low
+because our earth areas are larger than the key frame's (ground shapes are step 2).
+
+**Tool C:** `python3 scripts/art/screen_check.py <frame.png> --hud-cut 30 --hud-box 110,90`
+prints the line above and writes `<frame>-values.png`. `look-compare.mjs` now waits out
+the camera fade after a map switch; before, its frames were taken mid fade, about a third
+darker. Review picture (git ignored): `art-source/build/review/ramps-v3-compare.png`
+(key frame left, the game right) and its grey copy.
+
+Left for steps 2 to 6: ground shapes and the main path standing alone (2), shadows (3),
+the woods floor (4), detail bunched (5), tree masses (6). Also open: the season variants'
+own ramps get an owner look (summer, fall), winter's are not graded, and water is not graded.
+
+### Step 2 built (2026-12-05)
+
+Where grass meets field earth the edge now wanders off the tile grid (K2, S5), the way the
+ponds' outline does (note 119 step 12.3). Visual only: the rules read the ground layer for
+water alone, so where the player can till, walk or find things does not change.
+
+- **Outline:** `src/core/groundshape.ts` (`groundShape`, unit tested): the earth tile mask
+  blown up to pixels, box blurred (radius 8, twice), pushed by a smooth value noise (22
+  pixel lattice, strength 0.3) seeded per map, cut at a half. Only tiles where grass and
+  earth meet with nothing else in their 3 by 3 (no path, water, wall) are reshaped, so path
+  and pond edges keep their own work. The outline stays within a tile of the tile mask, and
+  a rectangle's edges run straight for at most four tiles (tests).
+- **Painter:** `src/scenes/earth-edge.ts` (`paintEarthEdges`), called in `paintGround` after
+  the grass, every season but winter (snow covers both). On those tiles it paints every
+  pixel again from layers drawn as if unbroken: grass outside; inside, grass blade tips
+  over the first 1 to 3 rows (longer under grass to the north), then the lip from the
+  `ground-earth-lip-*` sheet (one broken row where the earth lies north of the grass, two
+  to three rows under grass to the north), then earth.
+- **Map edit (`src/content/maps/farm.json`, ground layer only):** the main path stands alone.
+  Earth to grass at (60 to 61, 12), (69 to 75, 12), (61, 13), (61, 14), (61 to 71, 15) and
+  (71, 16), the cells touching the path from the door to the cart track; grass to earth at
+  (69, 10), (70, 10), (74, 10) and (75, 10), so the patch north of the path keeps a two row
+  base (the farm ground test asks for 2 by 2 blocks). Earth stays 16.7% of the map.
+
+Screen check (C), the farm at 3x, 10:00: spread 0.20, over value 0.8 8%, under 0.3 15%,
+over saturation 0.7 21% (as step 1: the shapes move little area). Review pictures (git
+ignored): `art-source/build/review/shapes-compare.png` (key frame left, the game right)
+and `shapes-edge-8x.png`.
+
+Follow-ups: the live tilled soil layer redraws its grass neighbours from the tile pieces,
+so tilled soil at an earth edge shows the old stepped grass edge; the other farm maps get
+the outline but no main path edit; the share over value 0.8 stays under the key frame's
+(the main path is narrower than the key frame's earth).
+
+### Step 3 built (2026-12-05)
+
+Everything standing now has the same soft ground shadow (K4, S6), tinted by the ground it
+falls on (K8). Visual only; no rules or map markers changed.
+
+- **Tints** (`SHADOW_TINTS` in `src/core/shadow.ts`): grass a deep teal, rgb 10 56 64 at
+  alpha 0.52 (the version 3 grass ramps shade toward teal); dirt and path the dirt's red
+  brown, rgb 84 32 30 at 0.6 (dirt 0 and 1 of the field earth ramp); winter snow keeps its
+  violet blue (60 50 95 at 0.38). Chosen from the ramps' shade direction, no sampled colours.
+  The tile under the shadow's centre decides (`shadowTintFor`, tested): grass and flowers
+  give the grass tint, earth and path the dirt tint, anything else the map's own ground. A
+  shadow straddling an edge takes its centre's ground. The farm's ground painter tells the
+  shadows the tile classes (`setShadowGround` from `paintGround`).
+- **Masks** (`ovalShadowMask`, `stripShadowMask`; sizes unchanged): two steps at the centre
+  (strength 1), one at the ring around it (0.5), and the outermost ring dithered between
+  one step and none. Textures are keyed by size and tint.
+- **Gained a shadow:** small stones (not pebble clusters), furniture, chests, the camp
+  chest, machines (outdoors, indoors, casks), placed lights and farm decor (scarecrows,
+  lamps), fruit trees and tea bushes (statics, strip through `footShadow`); the player,
+  villagers and the pet (a `FollowShadow` oval, about 10 px, placed each frame at the foot
+  and under every sprite); coop and barn animals. The wood margin trees' ovals take the
+  ground tint too.
+- **No shadow:** pebbles, twigs, weeds, grass tufts, flowers, crops, sprinklers, forage,
+  and ground litter under 6 px.
+
+Screen check (C), the farm at 3x, 10:00: spread 0.20, over value 0.8 8%, under 0.3 15%,
+over saturation 0.7 21% (the same as step 2; shadows are small). Review pictures (git
+ignored): `art-source/build/review/shadows-compare.png` (key frame left, the game right)
+and `shadows-8x.png` (player, crate and sign, stones, a stump).
+
+Follow-ups: the shadow of a tilled tile takes the tile under it (grass or earth), not the
+tilled soil; the fence posts, the mine's creatures and monsters, remote players and the
+steed have no shadow yet; the strip is a little pale on the light path.
+
+### Step 4 built (2026-12-05)
+
+The ground under the edge woods is now grass shading into the woods (K6), not a flat dark
+fill cut on the tile grid. Visual only; no rules or map markers changed.
+
+- **Shape** (`woodsFloor` in `src/core/woodsfloor.ts`, unit tested): a strength per pixel
+  over the map and its margin. Deep on the wood cells; a pool under each wood tree,
+  centred on its trunk base, half the crown wide and a little under half as tall, joining
+  where trees stand close; lighter patches in the gaps (value noise, 14 px lattice); a
+  dapple (7 px lattice); and a fringe into the field whose reach wanders from 28 to 48 px
+  along the boundary (40 px lattice), seeded per map. Six steps; between two a seeded blotch (3 px
+  lattice) picks the step, so no regular checker shows. Tests: stable per seed, every row's fringe reaches 1 to 3 tiles, no straight run over
+  four tiles, pools deeper than the woods around them, more than one step under the woods.
+- **Painter** (`src/scenes/art-terrain.ts`): the old flat multiply (`floorShade`) is gone
+  from the woods and the margin (the cliff's top band keeps it). `floorFieldOf` makes the
+  field once per map from the `objects` layer's wood cells and the trees as placed (the
+  margin's too); `shadeMapFloor` lays it on each layer's canvas after the ground (the
+  fringe on the ground layer, the floor under the trees on the objects layer), and
+  `paintMargin` on the margin's own pixels. Each pixel is multiplied toward the K8 tint of
+  what it shows (`SHADOW_TINTS`, strength `FLOOR_ALPHA`): teal on green pixels (0.85 at
+  full), the dirt's red brown on redder grass (0.45). Water, path and field earth are left
+  out (snow aside), so the light path keeps its tone; the margin's paths too. A multiply, so the grass keeps its grain and saturation.
+- **Winter:** pools on snow take the snow shadow's violet blue (0.45 at full); they read as
+  shaded snow under the woods, so they stay. Fall's tawny pasture takes the dirt tint where
+  a pixel is redder than green. Fix round (coordinator): path and earth out of the floor,
+  the checker dither replaced by the seeded blotch.
+
+Screen check (C), the farm at 3x, 10:00: spread 0.20, over value 0.8 8%, under 0.3 13%,
+over saturation 0.7 21%; canopy under 0.18 0%, over 0.6 23% (trees unchanged, K7). Review
+pictures (git ignored): `art-source/build/review/woods-compare.png` (key frame left, the
+game right), `woods-east-2x.png` (the east woods, key frame left) and `woods-winter-2x.png`
+(spring left, winter right).
+
+Follow-ups: the floor under the woods is a little lighter than the key frame's (the owner's
+look decides); bare winter trees cast full pools (a thinner pool for leafless kinds is
+possible); the fall look is not checked; the grass under the wood cells is the untoned
+sheet, not the field's zone tones (hidden under the shade).
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in

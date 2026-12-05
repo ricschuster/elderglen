@@ -12,6 +12,7 @@ import { bodyFrame, type BodyDir } from "../core/body";
 import { PLAYER_ORIGIN_Y } from "./art-body";
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { sortDepth } from "./depth";
+import { FollowShadow } from "./shadows";
 import { DEV_SPEED, PLAYER, TICK_MINUTES, TICK_MS } from "./farm-consts";
 import type { FarmScene } from "./FarmScene";
 import { TEXT } from "./ui-kit";
@@ -25,6 +26,8 @@ import { TEXT } from "./ui-kit";
 export interface VillagerSprite {
   box: Phaser.GameObjects.Image;
   tag: Phaser.GameObjects.Text;
+  /** The soft ground shadow under the feet (note 125 step 3). */
+  shadow?: FollowShadow;
   /** The tile a marcher is gliding to, so the glide starts once per tile. */
   goal?: string;
   /** Where the box was last frame, the facing last drawn and the time spent walking. */
@@ -163,6 +166,7 @@ export function syncVillagers(
     if (!here.has(id)) {
       s.box.destroy();
       s.tag.destroy();
+      s.shadow?.destroy();
       farm.villagerSprites.delete(id);
       delete ws.lag[id];
       delete ws.waited[id];
@@ -182,9 +186,10 @@ export function syncVillagers(
         })
         .setOrigin(0.5, 1)
         .setDepth(900);
-      if (world) world.push(box, tag);
-      else farm.uiCamera.ignore([box, tag]);
-      s = { box, tag };
+      const shadow = new FollowShadow(farm, 10);
+      if (world) world.push(box, tag, shadow.image);
+      else farm.uiCamera.ignore([box, tag, shadow.image]);
+      s = { box, tag, shadow };
       farm.villagerSprites.set(v.id, s);
     }
     if (ws.busy.has(v.id)) continue;
@@ -226,6 +231,9 @@ export function syncVillagers(
       s.tag.setPosition(px, py - 13);
     }
   }
+  // The shadows follow the figures, whether they were placed, tweened or lying down.
+  for (const s of farm.villagerSprites.values())
+    s.shadow?.place(s.box.x, s.box.y, s.box.angle === 0 && s.box.visible);
   placeVillagerTags(farm);
 }
 

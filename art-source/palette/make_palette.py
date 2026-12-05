@@ -370,6 +370,87 @@ VARIANTS["home-winter"] = dict(
     shoal=([218, 212, 206, 204, 202], [24, 18, 12, 8, 4], [50, 62, 74, 83, 91]),
 )
 
+# COLOUR VERSION 3 (note 125 step 1, owner 2026-12-05: earthy with rich shade, rule S7, K7,
+# K8). The home ramps above are the note 117 and 120 drafts; this pass grades them by rule,
+# never from a picture: walkable ground lifted (the field earth light, the path and its
+# pebbles lightest, grass a step under the earth and a touch yellower), built things (walls,
+# fences, cottage, stones) a little darker with more contrast, trees keeping their values.
+# Then every step under value 0.62 gains saturation as it darkens (up to +45, at most 96), greens bend
+# toward teal (up to +21.6 degrees, broadleaf capped at hue 182) and warm materials toward
+# wine (up to -18 degrees); lights over 0.8 lose a tenth of their saturation (muted, golden).
+# Trees: no step under value 0.18 (K7); conifers take a quarter of the hue bend, half the
+# saturation and stop at hue 176, so they stay dark green, never blue. Not graded: water,
+# shoal, glass, crops and roots (strong colour stays on living and usable things), and the
+# core ramps (people). Stones and the door paint take half the saturation and warm bend (a
+# stone stays stone coloured; paint 0 would otherwise merge with siding 0). Kind per ramp:
+DIRT_LIFT = {"dirt": (0.40, 0.62), "earth": (0.40, 0.62), "track": (0.45, 0.70),
+             "grain": (0.62, 0.45)}
+V3_KIND = {
+    "lawn": "grass", "meadow": "grass",
+    "dirt": "dirt", "earth": "dirt", "track": "dirt", "grain": "dirt",
+    "soil": "shade", "wet": "shade",
+    "leaf": "tree", "emerald": "tree", "bark": "tree", "silver": "tree", "needle": "conifer",
+    "siding": "built", "shingle": "built", "paint": "stone", "trim": "built", "roof": "built",
+    "timber": "built", "thatch": "built", "limewash": "built", "stone": "stone",
+}
+
+
+def grade_v3(ramp, steps):
+    """One ramp graded to colour version 3 (rules above); ungraded kinds come back as given."""
+    kind = V3_KIND.get(ramp)
+    if kind is None:
+        return steps
+    out = ([], [], [])
+    for h, s, v in zip(*steps):
+        v /= 100
+        green = 60 <= h % 360 < 190
+        if kind == "grass":
+            v, s, h = 0.12 + 0.84 * v, s + 5, h - 3.6
+        elif kind == "dirt":
+            # a + b v for the light steps (the path lightest, standing alone; the field earth
+            # a step under it), fading out below 0.55 so the dirt keeps its own dark red
+            # brown steps for shade on dirt (K8, note 99 rule 6).
+            a, b = DIRT_LIFT[ramp]
+            v += (a + (b - 1) * v) * min(max((v - 0.25) / 0.3, 0), 1)
+        elif kind in ("built", "stone"):
+            v = min(max((v - 0.5) * 1.2 + 0.46, 0.8 * v), 0.97)
+        shade = min(max((0.62 - v) / 0.42, 0), 1)
+        if s > 8:
+            s = min(s + 45 * shade * (0.5 if kind in ("conifer", "stone") else 1), 96)
+        if green:
+            h += 21.6 * shade * (0.25 if kind == "conifer" else 1)
+            h = min(h, 176 if kind == "conifer" else 182)
+        elif kind == "conifer":
+            h = min(h, 176)
+        elif h % 360 < 60 or h % 360 >= 330:
+            h -= 18 * shade * (0.5 if kind == "stone" else 1)
+        if kind in ("tree", "conifer"):
+            v = max(v, 0.18)
+        else:
+            v -= 0.04 * shade
+        if v > 0.8:
+            s *= 0.9
+        out[0].append(round(h % 360, 1))
+        out[1].append(round(s, 1))
+        out[2].append(round(v * 100, 1))
+    return out
+
+
+# Every home season inherits the graded home ramps; summer and fall grade their own ramps
+# by the same rule. Winter keeps its own snow ramps as they are (the snow is already the
+# lightest ground, and its blue shade steps would be lifted away).
+_HOME_DRAFT = VARIANTS["home"]
+for _vname in ("home-summer", "home-fall", "home-winter"):
+    _own = {k: r for k, r in VARIANTS[_vname].items() if r is not _HOME_DRAFT.get(k)}
+    if _vname != "home-winter":
+        _own = {k: grade_v3(k, r) for k, r in _own.items()}
+    VARIANTS[_vname] = dict({k: grade_v3(k, r) for k, r in _HOME_DRAFT.items()}, **_own)
+VARIANTS["home"] = {k: grade_v3(k, r) for k, r in _HOME_DRAFT.items()}
+# HOME-UI: the UI kit (note 124, approved before version 3) keeps the ungraded home ramps,
+# so art/ui and the named colours in src/scenes/ui-kit.ts stay as approved.
+VARIANTS["home-ui"] = _HOME_DRAFT
+
+
 def variant_entries(name):
     """The variant's (colour, name) list: every entry, the overridden ramps recoloured."""
     over = VARIANTS[name]

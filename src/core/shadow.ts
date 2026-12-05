@@ -101,6 +101,45 @@ export const GROUND_SHADOW = {
   spikes: 16,
 } as const;
 
+/**
+ * The shadow's colour follows the ground it falls on (note 125 K8, note 99 rule 6): a deep
+ * teal on grass (the colour version 3 grass ramps shade toward teal), the dirt's own red
+ * brown on dirt and path (dirt 0 and 1 of the field earth ramp), the winter violet blue on
+ * snow. Never grey, never one colour on all. Chosen from the ramps' shade direction, not
+ * from any sampled colour.
+ */
+export type ShadowTint = "grass" | "dirt" | "snow";
+
+export const SHADOW_TINTS: Record<
+  ShadowTint,
+  { rgb: readonly [number, number, number]; alpha: number }
+> = {
+  grass: { rgb: [10, 56, 64], alpha: 0.52 },
+  dirt: { rgb: [84, 32, 30], alpha: 0.6 },
+  snow: { rgb: GROUND_SHADOW.rgb, alpha: GROUND_SHADOW.alpha },
+};
+
+/** What a ground tile is, for the shadow's tint. */
+export type GroundClass = "grass" | "dirt" | "path" | "other";
+
+/**
+ * The tint of a shadow whose centre lies over `ground`; snow covers all in winter. Tiles
+ * that are neither (water, walls, floors) take `fallback`, the map's own ground.
+ */
+export function shadowTintFor(
+  ground: GroundClass,
+  snow: boolean,
+  fallback: ShadowTint = "grass",
+): ShadowTint {
+  if (snow) return "snow";
+  if (ground === "grass") return "grass";
+  if (ground === "dirt" || ground === "path") return "dirt";
+  return fallback;
+}
+
+/** The mask's two steps: the centre is two layers deep, the rim one, dithered at its edge. */
+export const STEP = { centre: 1, rim: 0.4 } as const;
+
 /** Strength of a ground shadow pixel, 0 (none) to 1 (full `alpha`). */
 export type ShadowCell = number;
 
@@ -142,7 +181,7 @@ function wobble(n: number): number {
 }
 
 /**
- * A tree's oval mask `width` by `height`: one flat strength inside, a ragged rim of
+ * A tree's oval mask `width` by `height`: a deep centre, a one step ring and a dithered rim, ragged of
  * spikes (a triangle wave round the angle with a little hashed variation), nothing outside.
  */
 export function ovalShadowMask(width: number, height: number): WinterShadow {
@@ -159,7 +198,13 @@ export function ovalShadowMask(width: number, height: number): WinterShadow {
       const t = angle * spikes;
       const tooth = Math.abs(t - Math.floor(t) - 0.5) * 2;
       const cut = spikeDepth * (0.6 * tooth + 0.4 * wobble(Math.floor(t)));
-      row.push(Math.hypot(dx, dy) <= 1 - cut ? 1 : 0);
+      const d = Math.hypot(dx, dy) / (1 - cut);
+      // Two steps: a deep centre, a one step ring, and the outermost ring dithered.
+      let v: ShadowCell = 0;
+      if (d <= 0.66) v = STEP.centre;
+      else if (d <= 0.86) v = STEP.rim;
+      else if (d <= 1) v = (x + y) % 2 === 0 ? STEP.rim : 0;
+      row.push(v);
     }
     rows.push(row);
   }
@@ -184,7 +229,13 @@ export function stripShadowMask(width: number, height: number): WinterShadow {
     const row: ShadowCell[] = [];
     for (let x = 0; x < width; x++) {
       const inside = x + 0.5 >= inset && x + 0.5 <= width - inset;
-      row.push(inside ? Math.round(fade * 8) / 8 : 0);
+      let v: ShadowCell = 0;
+      if (inside) {
+        if (fade > 0.55) v = STEP.centre;
+        else if (fade > 0.28) v = STEP.rim;
+        else if (fade > 0) v = (x + y) % 2 === 0 ? STEP.rim : 0;
+      }
+      row.push(v);
     }
     rows.push(row);
   }

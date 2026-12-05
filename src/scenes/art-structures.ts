@@ -13,7 +13,7 @@ import { paintCliff } from "./art-cliff";
 import { artAnchor } from "./art-sheets";
 import { FADE_ALONE_DATA, WOOD_CANOPY_DATA } from "./art-terrain";
 import { sortDepth, tileDepth } from "./depth";
-import { footShadow } from "./shadows";
+import { footShadow, propShadow } from "./shadows";
 import { isFarmMap } from "../core/farmtypes";
 import { objectShadowWidth } from "../core/shadow";
 import {
@@ -127,7 +127,7 @@ function paintCottageDetails(
   ) => {
     if (!env.scene.textures.exists(key)) return;
     const feet = at.top + spot.feetY;
-    env.add(footShadow(env.scene, at.left + spot.x + spot.w / 2, feet, foot));
+    env.add(propShadow(env.scene, at.left + spot.x + spot.w / 2, feet, foot));
     // The sheet's foot point is the picture's bottom middle pixel; stand it on a whole pixel.
     const image = env.scene.add.image(
       at.left + spot.x + Math.floor(spot.w / 2),
@@ -170,7 +170,7 @@ function paintBin(env: MapArtEnv): string[] {
       );
       const foot = objectShadowWidth(key);
       if (foot !== undefined)
-        env.add(footShadow(env.scene, (x + 0.5) * ts, (y + 1) * ts - 1, foot));
+        env.add(propShadow(env.scene, (x + 0.5) * ts, (y + 1) * ts - 1, foot));
       cells.push(`${x},${y}`);
     }
   return cells;

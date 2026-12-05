@@ -692,13 +692,13 @@ def crop_art():
 
 
 def ui_art():
-    """art/ui/ui.png (note 124, package U2), once, on the `home` palette: every UI piece at
-    the top left of a cell as big as the largest, its own size in `sizes` and its nine
-    slice border in `slices` ([left, right, top, bottom]). The panel and dialogue edges
+    """art/ui/ui.png (note 124, package U2), once, on the `home-ui` palette (the ungraded
+    home ramps): every UI piece at the top left of a cell as big as the largest, its own
+    size in `sizes` and its nine slice border in `slices` ([left, right, top, bottom]). The panel and dialogue edges
     carry a knotwork band with a period of 6 pixels: tile the edges, do not stretch them."""
     global SEASON
     SEASON = "spring"
-    pal = px.variant_palette("home")
+    pal = px.variant_palette("home-ui")  # ungraded home (make_palette.py, HOME-UI)
     pics = [px.read_indexed(os.path.join(SRC, "ui", k + ".png")) for k, _ in UI]
     cw, ch = max(p.shape[1] for p in pics), max(p.shape[0] for p in pics)
     cols = min(COLUMNS, len(pics))

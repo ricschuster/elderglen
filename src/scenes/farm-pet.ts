@@ -7,6 +7,7 @@ import arrival from "../content/pet-arrival.json";
 import { PLAYER_ORIGIN_Y } from "./art-body";
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { BOWL_KEY, PET_SHEET_KEY, paintBowl, paintPet } from "./art-pet";
+import { FollowShadow } from "./shadows";
 import { sortDepth } from "./depth";
 import type { FarmScene } from "./FarmScene";
 
@@ -19,6 +20,8 @@ const WANDER_RADIUS = 4;
 
 export interface PetActor {
   sprite: Phaser.GameObjects.Image;
+  /** The soft ground shadow under it (note 125 step 3). */
+  shadow?: FollowShadow;
   /** Where it was drawn, in pixels (feet). */
   x: number;
   y: number;
@@ -111,6 +114,7 @@ function drop(farm: FarmScene): void {
   const a = farm.petActor;
   if (a) {
     a.sprite.destroy();
+    a.shadow?.destroy();
   }
   farm.petActor = undefined;
 }
@@ -162,6 +166,7 @@ export function syncPet(farm: FarmScene, dt: number): void {
     farm.uiCamera.ignore(sprite);
     a = {
       sprite,
+      shadow: new FollowShadow(farm, 9, farm.uiCamera),
       x: 0,
       y: 0,
       route: [],
@@ -230,6 +235,7 @@ export function syncPet(farm: FarmScene, dt: number): void {
     if (now >= a.until) pick(farm, a);
   }
   a.sprite.setPosition(a.x, a.y).setDepth(sortDepth(a.y));
+  a.shadow?.place(a.x, a.y, true, 1);
 }
 
 /** A small heart over a spot, rising and fading (placeholder, painted in code). */
