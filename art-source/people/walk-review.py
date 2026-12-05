@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""walk-review: review images of the walk sheets of the ten bodies (note 121, issue #1056, 3a).
+"""walk-review: review images of the walk sheets of the ten bodies (note 121, issue #1056, 3a, 3b).
 
 Reads art-source/people/walk/<people>-<f|m>/ (or --src) and writes into
 art-source/build/review/:
@@ -7,7 +7,10 @@ art-source/build/review/:
   walk-down-up-4x.png  each body as a block of two rows, down and up, frames 0 to 3, layers
                        stacked and recoloured to the player's look (bodies-review.py), 4x on
                        the v10 grass colour, labelled; peoples across, female over male;
-  walk-down-ten.gif    all ten side by side walking down, 4x, 100 ms a frame, on the grass.
+  walk-down-ten.gif    all ten side by side walking down, 4x, 100 ms a frame, on the grass;
+  walk-right-4x.png    the right row of each body, frames 0 to 3, layers stacked, 4x,
+                       labelled; peoples across, female over male;
+  walk-right-ten.gif   all ten side by side walking right, 4x, 100 ms a frame.
 """
 import argparse
 import importlib.util
@@ -73,8 +76,33 @@ def main():
         frames.append(Image.fromarray(fr, "RGBA").convert("RGB"))
     frames[0].save(os.path.join(OUT, "walk-down-ten.gif"), save_all=True,
                    append_images=frames[1:], duration=100, loop=0)
-    print(f"wrote build/review/walk-down-up-4x.png ({im.width} by {im.height}) and "
-          f"walk-down-ten.gif ({len(frames)} frames) for {len(sheets)} bodies")
+    # the right row
+    rh = H * Z + 2 + label
+    img = br.flat(2 * (rh + gap) + gap, 5 * (bw + gap) + gap, g)
+    labels = []
+    for i, people in enumerate(PEOPLES):
+        for j, sex in enumerate("fm"):
+            name = f"{people}-{sex}"
+            x0, y0 = gap + i * (bw + gap), gap + j * (rh + gap)
+            for f in range(4):
+                br.paste(img, br.zoom(cell(sheets[name], 1, f), Z), x0 + f * (W * Z + 2), y0)
+            labels.append((x0, y0 + H * Z + 2, f"{people} {sex}: right, 0 to 3"))
+    rim = Image.fromarray(img, "RGBA")
+    d = ImageDraw.Draw(rim)
+    for x, y, t in labels:
+        d.text((x + 2, y + 2), t, fill=(250, 246, 230, 255))
+    rim.save(os.path.join(OUT, "walk-right-4x.png"))
+    frames = []
+    for f in range(4):
+        fr = br.flat(H * Z + 2 * gap, len(names) * (W * Z + gap) + gap, g)
+        for i, n in enumerate(names):
+            br.paste(fr, br.zoom(cell(sheets[n], 1, f), Z), gap + i * (W * Z + gap), gap)
+        frames.append(Image.fromarray(fr, "RGBA").convert("RGB"))
+    frames[0].save(os.path.join(OUT, "walk-right-ten.gif"), save_all=True,
+                   append_images=frames[1:], duration=100, loop=0)
+    print(f"wrote build/review/walk-down-up-4x.png ({im.width} by {im.height}), "
+          f"walk-right-4x.png ({rim.width} by {rim.height}), walk-down-ten.gif and "
+          f"walk-right-ten.gif ({len(frames)} frames each) for {len(sheets)} bodies")
 
 
 if __name__ == "__main__":
