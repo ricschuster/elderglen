@@ -17,7 +17,8 @@ crops.
 
 Package C5 adds the flowers, structure pass (tulip, cornflower, poppy, zinnia, sunflower,
 dahlia), with the helpers head (a flower head with a scalloped petal edge) and cup (the
-tulip's three petals).
+tulip's three petals). FROZEN too since their shape pass (C5b, 2026-12-05): the six
+flowers.
 
 Writes art-source/crops/ for each crop (C1: parsnip, potato, cauliflower, green bean, kale
 and garlic; C3: the summer crops):
@@ -55,7 +56,8 @@ import px  # noqa: E402
 W, H = 16, 32
 FROZEN = {"parsnip", "potato", "cauliflower", "green-bean", "kale", "garlic",
           "melon", "tomato", "radish", "hot-pepper", "corn", "red-cabbage", "wheat", "hops",
-          "pumpkin", "eggplant", "sweet-potato", "beet", "cranberry", "artichoke", "ember-berry"}
+          "pumpkin", "eggplant", "sweet-potato", "beet", "cranberry", "artichoke", "ember-berry",
+          "tulip", "cornflower", "poppy", "zinnia", "sunflower", "dahlia"}
 STAGES = {"parsnip": 3, "potato": 4, "cauliflower": 5, "green-bean": 5, "kale": 4, "garlic": 3,
           "melon": 5, "tomato": 5, "radish": 4, "hot-pepper": 4, "corn": 5, "red-cabbage": 5,
           "wheat": 3, "hops": 5, "pumpkin": 5, "eggplant": 4, "sweet-potato": 5, "beet": 4,
