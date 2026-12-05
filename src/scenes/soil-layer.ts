@@ -100,8 +100,13 @@ export class SoilLayer {
     const { width, height, ts, ctx, pieces, beds } = this;
     const tilled: HasGround = (x, y) => beds.tilled(x, y);
     const wet: HasGround = (x, y) => beds.wet(x, y);
+    // Straight pieces only: a hoed tile shows as a whole square of soil and an unhoed one
+    // as grass, the fringe only softening the edge (no diagonal across a bed's corner).
     const at = (has: HasGround, ground: string, cells: ReadonlySet<string>) =>
-      group(placeGroundAt(width, height, has, ground, cells, spots), width);
+      group(
+        placeGroundAt(width, height, has, ground, cells, spots, true),
+        width,
+      );
     const dry = at(tilled, "tilled", pieces.tilled);
     const damp = at(wet, "wet", pieces.wet);
     const grass = at(

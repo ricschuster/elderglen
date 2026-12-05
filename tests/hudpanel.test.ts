@@ -8,12 +8,19 @@ import {
   eventIcon,
   goldText,
   healthBarShown,
+  shortDate,
   weatherIcon,
 } from "../src/core/hudpanel";
 import { VILLAGERS } from "../src/core/villagers";
 import { DAYS_PER_SEASON, SEASONS } from "../src/core/calendar";
 
 describe("hud panel", () => {
+  it("writes the short date", () => {
+    expect(shortDate(1)).toBe("Mon. 1");
+    expect(shortDate(17)).toBe("Wed. 17");
+    expect(shortDate(29)).toBe("Mon. 1");
+  });
+
   it("picks weather icons", () => {
     expect(weatherIcon("sunny")).toBe("sun");
     expect(weatherIcon("rainy")).toBe("rain");

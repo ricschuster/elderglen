@@ -24,9 +24,9 @@ const soil = layer(SOIL_LAYER);
 const farm = maps.get("farm");
 
 describe("the Standard farm's ground and farmland (note 119 step 9)", () => {
-  it("keeps the same farmland: 3,448 tillable tiles", () => {
-    expect(farm.tillableTiles()).toHaveLength(3448);
-    expect(soil.filter((v) => v !== 0)).toHaveLength(3448);
+  it("keeps the same farmland: 3,513 tillable tiles (the earth strip added 2026-12-05)", () => {
+    expect(farm.tillableTiles()).toHaveLength(3513);
+    expect(soil.filter((v) => v !== 0)).toHaveLength(3513);
   });
 
   it("tills by the soil flag, not the ground look", () => {

@@ -70,7 +70,7 @@ const OBJECT_FEET: [RegExp, number][] = [
   [/^rock-boulder-.*-a$/, 20],
   [/^rock-boulder-.*-b$/, 18],
   [/^stump-felled/, 14],
-  [/^stump-large/, 26],
+  [/^stump-large/, 23],
   [/^log-hollow/, 26],
   [/^bin-/, 14],
 ];

@@ -94,7 +94,7 @@ export class Hud {
   private readonly slotUis: UiSlot[] = [];
   private readonly slots: Phaser.GameObjects.Rectangle[] = [];
   private readonly captions: Phaser.GameObjects.Text[] = [];
-  /** The can's water bar under its icon: an inset well and a fill per slot (note 103, 124). */
+  /** The can's water strip on the slot's lower edge: a fill per slot, the well stays hidden (note 103, 124). */
   private readonly meters: {
     well: Phaser.GameObjects.NineSlice;
     fill: Phaser.GameObjects.Rectangle;
@@ -635,18 +635,16 @@ export class Hud {
       const frac =
         held.kind === "tool" && held.tool === "can" ? canFraction(g) : -1;
       const showMeter = shown && frac >= 0;
-      // A 14 by 7 pixel well low in the slot; the fill is whole pixels of its inner 11 by 4.
+      // A thin strip along the slot's inner bottom edge, 2 art pixels thick (4 wide fill px
+      // per 12 slot px), so the icon stays whole. The well is 12 by 2 art pixels, the fill
+      // grows inside it by whole pixels.
       const u = box.width / 16;
-      m.well
-        .setVisible(showMeter)
-        .setScale(u)
-        .setSize(14, 7)
-        .setPosition(box.x + u, box.y + 8 * u);
-      const px = Math.round(11 * frac);
+      m.well.setVisible(false);
+      const px = Math.round(12 * frac);
       m.fill
         .setVisible(showMeter && px > 0)
-        .setPosition(box.x + 2 * u, box.y + 10 * u)
-        .setSize(px * u, 4 * u);
+        .setPosition(box.x + 2 * u, box.y + 13 * u)
+        .setSize(px * u, 2 * u);
     });
   }
 }
