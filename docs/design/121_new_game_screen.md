@@ -135,6 +135,17 @@ screen without the farm name, farm type and pet.
 
 ## Built
 
+- **The creator screen, first cut (2026-12-04):** `CreatorScene` replaces `FarmChoiceScene`
+  (the title's New game opens it). Left: the live preview at 4x turning every 1.2 s (tap to
+  turn) and the pet as a coloured square with its initial. Right: name, farm name, favourite
+  (typed, or the browser prompt on touch), people, body, the eight skin tones, hair, eye,
+  shirt and trouser colours (hue, saturation and value bars; keys: Left and Right hue, Shift
+  value, Alt saturation), boots, pet kind and coat, farm type with its perk line; Random
+  (look only), OK (needs a name and farm name) and Back. Up, Down or Tab reach every row and
+  the buttons. The record is `PlayerLook` in `src/core/look.ts`, saved as `look` (old saves
+  load the default); the farm scene paints the player from it (`?body=` still overrides the
+  body). Not yet: hairstyles, accessories, garments, the eye colour on the sprite (only a
+  stored colour), the mirror (ruling 10) and the guest variant.
 - **Walk, down and up rows (2026-12-04, issue #1056 package 3a):**
   `art-source/people/walk-seed.py` writes one sheet per layer per body to
   `art-source/people/walk/<people>-<f|m>/` (64 by 108, rows down, right and up). It puts the

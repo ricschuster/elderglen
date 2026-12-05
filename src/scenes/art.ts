@@ -29,7 +29,8 @@ import {
   roeIconKey,
   shellKey,
 } from "./art-shell";
-import { paintPeople } from "./art-people";
+import { paintPeople, PLAYER_LOOK, type PersonLook } from "./art-people";
+import type { PlayerLook } from "../core/look";
 import { parseBodyId } from "../core/body";
 import { paintPlayerBody } from "./art-body";
 import { ALL_CROPS } from "../core/crops";
@@ -521,11 +522,36 @@ export function iconKey(itemId: string): string | undefined {
  * `?body=elf-f` picks the player's body for testing (the creator screen will own it later).
  * Read once at load: the title scene strips the query before the textures are painted.
  */
-const TEST_BODY = parseBodyId(
+const TEST_BODY_PARAM =
   typeof location === "undefined"
-    ? undefined
-    : new URLSearchParams(location.search).get("body"),
-);
+    ? null
+    : new URLSearchParams(location.search).get("body");
+const TEST_BODY = parseBodyId(TEST_BODY_PARAM);
+
+/** The player's colours from a saved look (the default colours are `PLAYER_LOOK`). */
+export function personLookOf(look: PlayerLook): PersonLook {
+  return {
+    ...PLAYER_LOOK,
+    skin: look.skin,
+    hair: look.hair,
+    shirt: look.shirt,
+    pants: look.pants,
+    boots: look.boots,
+  };
+}
+
+/**
+ * Paint the player from a saved or chosen look (cached by the body painter). `?body=` still
+ * overrides the body when present, for tests.
+ */
+export function paintLook(
+  scene: Phaser.Scene,
+  playerKey: string,
+  look: PlayerLook,
+): void {
+  const body = TEST_BODY_PARAM ? TEST_BODY : look.body;
+  paintPlayerBody(scene, playerKey, body, personLookOf(look));
+}
 
 /**
  * Make the textures the sheets do not give (note 115 step 2): the tile strip, the player,

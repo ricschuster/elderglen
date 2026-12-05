@@ -18,7 +18,7 @@ import { WitchTestScene } from "./scenes/WitchTestScene";
 import { WitchWalkScene } from "./scenes/WitchWalkScene";
 import { OptionsScene } from "./scenes/OptionsScene";
 import { TitleScene } from "./scenes/TitleScene";
-import { FarmChoiceScene } from "./scenes/FarmChoiceScene";
+import { CreatorScene } from "./scenes/CreatorScene";
 import { NameScene } from "./scenes/NameScene";
 import { LobbyScene } from "./scenes/LobbyScene";
 import { ShopScene } from "./scenes/ShopScene";
@@ -94,7 +94,7 @@ const game = new Phaser.Game({
     BootScene,
     ...first,
     TitleScene,
-    FarmChoiceScene,
+    CreatorScene,
     OptionsScene,
     FarmScene,
     ShopScene,

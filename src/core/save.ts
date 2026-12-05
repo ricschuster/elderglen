@@ -48,6 +48,7 @@ import { Shrine, type ShrineSave } from "./shrine";
 import { ShippingBin, type BinLine, type BinSave } from "./shipping";
 import { maps } from "../content/maps";
 import { DEFAULT_FARM_TYPE, farmTypeById } from "./farmtypes";
+import { DEFAULT_LOOK, parseLook, type PlayerLook } from "./look";
 import { ForageField, type ForageSave } from "./forage";
 import { ARTIFACT_AREAS, ArtifactSpots } from "./artifacts";
 import { homeWorld, newAreas, type World } from "./areas";
@@ -118,6 +119,8 @@ import { loadGuestFields, type BuildRule } from "./buildrule";
 export interface WorldState {
   /** The farm type id, chosen at a new game and never changed (`core/farmtypes.ts`). */
   farmType: string;
+  /** The look, names and pet chosen on the new game screen (`core/look.ts`, note 121). */
+  look: PlayerLook;
   day: Day;
   farm: Farm;
   /** Trees and stumps on the farm. */
@@ -308,6 +311,7 @@ export const START_MONEY = 500;
 export function newGame(
   farmType: string = DEFAULT_FARM_TYPE,
   walletMode: WalletMode = "shared",
+  look: PlayerLook = DEFAULT_LOOK,
 ): GameState {
   const farmMap = maps.get(farmTypeById(farmType).map);
   const day = new Day();
@@ -316,6 +320,7 @@ export function newGame(
   const world = {
     players,
     farmType: farmTypeById(farmType).id,
+    look: parseLook(look),
     day,
     farm: new Farm(),
     greenhouse: new Farm(true),
@@ -402,6 +407,8 @@ interface SaveData {
   version: number;
   /** Absent in saves made before farm types: Standard. */
   farmType?: string;
+  /** Absent in older saves: the default look. */
+  look?: unknown;
   day: number;
   /** Can be negative while exhausted (note 07). */
   energy: number;
@@ -702,6 +709,7 @@ export function serialize(
   const data: SaveData = {
     version: SAVE_VERSION,
     farmType: g.farmType,
+    look: g.look,
     day: g.day.clock.day,
     energy: g.day.energy.current,
     ...(g.day.energy.wasExhausted ? { exhausted: true } : {}),
@@ -1032,6 +1040,8 @@ export function deserialize(text: string): GameState | undefined {
 
   const g = newGame(
     typeof raw.farmType === "string" ? raw.farmType : DEFAULT_FARM_TYPE,
+    "shared",
+    parseLook(raw.look),
   );
   if (isCount(raw.elderfruit)) {
     g.elderfruit = Math.min(raw.elderfruit, ELDERFRUIT_TOTAL);

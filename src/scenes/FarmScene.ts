@@ -277,7 +277,7 @@ import { greenhouseHolds } from "../core/greenhouse";
 import { houseHolds, houseSpouse, isHouseMap } from "../core/house";
 import { SELECTED_KEY, STATE_KEY } from "./state";
 import { placedChestTip } from "../core/itemtip";
-import {} from "./art";
+import { paintLook } from "./art";
 import { pickupRadius } from "../core/ground";
 import { Hud } from "./hud";
 import { PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
@@ -299,7 +299,7 @@ import {
   ZOOM_MAX,
   ZOOM_MIN,
 } from "../core/view";
-import { makePlaceholderTextures } from "./placeholder-textures";
+import { makePlaceholderTextures, PLAYER_KEY } from "./placeholder-textures";
 import { guestMayOpen } from "../core/menupages";
 import type { ScreenRef } from "../core/screens";
 import type { ShopStock } from "../core/shopoffers";
@@ -598,6 +598,8 @@ export class FarmScene extends Phaser.Scene {
 
   init(data: Partial<SceneData>): void {
     this.state = this.registry.get(STATE_KEY) as GameState;
+    // The saved look (cached: a repaint only when the look differs from the last paint).
+    paintLook(this, PLAYER_KEY, this.state.look);
     this.net = currentSession();
     // A new map load is a new entry: the next area test offers its event (note 62, point 6).
     this.eventTile = "";

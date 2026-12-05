@@ -207,7 +207,7 @@ export class TitleScene extends Phaser.Scene {
         0x3f7d3a,
         () => {
           useSlot(info.slot);
-          this.scene.start("farm-choice");
+          this.scene.start("creator");
         },
         130,
         40,
