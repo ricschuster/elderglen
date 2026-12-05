@@ -172,6 +172,11 @@ The owner's comments along the way, now rules for the build:
 
 ## Build order (agreed 2026-12-05)
 
+**Steps 1 to 5 and the whole number default zoom approved as is (owner, 2026-12-05):** the
+woods floor as built, the litter clumps with the earth rims lined (all starting pieces
+kept), and 3x as the 100 percent zoom on a 1080p window (75 percent, 2.25x, stays the
+floor; no wider range).
+
 Each step ends with the screen check against key frame 1 (C): the same capture, the stats
 and the grey copy.
 
