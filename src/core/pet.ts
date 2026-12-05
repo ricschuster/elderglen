@@ -3,6 +3,7 @@ import { FORAGE } from "./forage";
 import { cleanName } from "./guards";
 import type { PetKind } from "./look";
 import type { GameState } from "./save";
+import type { FarmMap } from "./map";
 import { isRaining } from "./weather";
 import giftData from "../content/pet-gifts.json";
 
@@ -169,4 +170,26 @@ export function endDayPet(g: GameState): void {
     p.friendship = Math.min(PET_MAX_FRIENDSHIP, p.friendship + PET_BOWL_POINTS);
   p.bowlFull = rainy;
   p.pettedToday = false;
+}
+
+/**
+ * The tile of the water bowl (note 122): one tile right of the tile outside the farmhouse door
+ * (the `from_house` entry), else the first free tile beside it. Undefined on a map with no
+ * farmhouse door, so only the home farm has a bowl.
+ */
+export function bowlTile(map: FarmMap): { x: number; y: number } | undefined {
+  const e = map.entry("from_house");
+  if (!e) return undefined;
+  const tx = Math.floor(e.x);
+  const ty = Math.floor(e.y);
+  for (const [dx, dy] of [
+    [1, 0],
+    [-1, 0],
+    [1, 1],
+    [-1, 1],
+    [2, 0],
+  ] as const) {
+    if (!map.isBlocked(tx + dx, ty + dy)) return { x: tx + dx, y: ty + dy };
+  }
+  return undefined;
 }
