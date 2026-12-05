@@ -36,7 +36,9 @@ import { WINDOW_FILL, WORLD_ZOOM_KEY } from "./panel";
 import { takeEsc } from "./escape";
 import { STATE_KEY } from "./state";
 import { resumeSave } from "./storage";
-import { COLOR, INK, TEXT, button, panel } from "./ui-kit";
+import { DialogueBox } from "./DialogueScene";
+import { villagerById } from "../core/villagers";
+import { COLOR, INK, TEXT, button } from "./ui-kit";
 
 export interface HeartEventData {
   id: string;
@@ -102,9 +104,7 @@ export class HeartEventScene extends Phaser.Scene {
   private ts = 16;
   private baseZoom = 1;
   private releaseArt: (() => void) | undefined;
-  private speaker!: Phaser.GameObjects.Text;
-  private line!: Phaser.GameObjects.Text;
-  private box!: Phaser.GameObjects.Image;
+  private box!: DialogueBox;
   private fadeRect!: Phaser.GameObjects.Rectangle;
   private extra: Phaser.GameObjects.GameObject[] = [];
   private awaitTap: (() => void) | undefined;
@@ -156,18 +156,7 @@ export class HeartEventScene extends Phaser.Scene {
         .setInteractive(),
     );
     if (!this.cam) this.add.rectangle(480, 290, 760, 190, 0x6b4a2e, 1);
-    this.box = this.ui(
-      panel(this, 70, 340, 820, 184, "dialogue").setVisible(false),
-    );
-    this.speaker = this.ui(
-      this.add.text(112, 384, "", { ...TEXT.body, color: INK.gold }),
-    );
-    this.line = this.ui(
-      this.add.text(112, 414, "", {
-        ...TEXT.body,
-        wordWrap: { width: 736 },
-      }),
-    );
+    this.box = new DialogueBox(this, (o) => this.ui(o));
     this.fadeRect = this.ui(
       this.add
         .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, 0x000000, 0)
@@ -269,10 +258,7 @@ export class HeartEventScene extends Phaser.Scene {
         return after(c.ms);
       case "say":
         this.outline(c.who);
-        this.box.setVisible(true);
-        this.speaker.setText(actorName(c.who));
-        this.line.setText(LINES[c.line] ?? c.line);
-        this.awaitTap = next;
+        this.say(actorName(c.who), LINES[c.line] ?? c.line, c.who, next);
         return;
       case "emote": {
         const a = this.actor(c.who);
@@ -320,9 +306,7 @@ export class HeartEventScene extends Phaser.Scene {
   }
 
   private showChoices(c: Extract<Cmd, { cmd: "choose" }>): void {
-    this.box.setVisible(true);
-    this.speaker.setText("");
-    this.line.setText("");
+    this.box.cover();
     const objs: Phaser.GameObjects.GameObject[] = [];
     const pick = (i: number): void => {
       for (const o of objs) o.destroy();
@@ -353,6 +337,25 @@ export class HeartEventScene extends Phaser.Scene {
         if (!this.over && objs.some((o) => o.active)) pick(i);
       }),
     );
+  }
+
+  /** A spoken line in the shared dialogue box; a tap finishes the page, then goes on. */
+  private say(
+    name: string,
+    text: string,
+    who: string | undefined,
+    next: () => void,
+  ): void {
+    const portrait = who && villagerById(who) ? who : undefined;
+    this.box.say(name, text, portrait, next);
+    const tap = (): void => {
+      this.awaitTap = this.box.press() ? tap : undefined;
+    };
+    this.awaitTap = tap;
+  }
+
+  update(): void {
+    this.box.tick();
   }
 
   // ---- Stage ---------------------------------------------------------------
@@ -704,10 +707,9 @@ export class HeartEventScene extends Phaser.Scene {
     );
     resumeSave(this.state);
     if (words.length === 0) return this.close();
-    this.box.setVisible(true);
-    this.speaker.setText("You were given");
-    this.line.setText(words.join(", "));
-    this.awaitTap = () => this.close();
+    this.say("", `You were given ${words.join(", ")}`, undefined, () =>
+      this.close(),
+    );
   }
 
   /** Give the camera and the map textures back (the farm's own are untouched). */

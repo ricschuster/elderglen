@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { DEBUG_TOOLS } from "./core/debugtools";
+import { DialogueScene } from "./scenes/DialogueScene";
 import { BedScene } from "./scenes/BedScene";
 import { BootScene } from "./scenes/BootScene";
 import { BinScene } from "./scenes/BinScene";
@@ -144,6 +145,7 @@ void loadUiFont().then(() => {
       SummitScene,
       ShrineScene,
       HeartEventScene,
+      DialogueScene,
       ShippingScene,
       ReportScene,
       BinScene,
