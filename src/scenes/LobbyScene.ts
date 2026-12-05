@@ -120,7 +120,7 @@ export class LobbyScene extends Phaser.Scene {
         {
           ...TEXT.body,
           align: "center",
-          wordWrap: { width: 380 },
+          wordWrap: { width: 372 },
         },
       )
       .setOrigin(0.5);
@@ -160,13 +160,13 @@ export class LobbyScene extends Phaser.Scene {
         this.add
           .text(520, 140 + i * 36, "", {
             ...TEXT.body,
-            wordWrap: { width: 380 },
+            wordWrap: { width: 372 },
           })
           .setOrigin(0, 0.5),
       );
     inset(this, 516, 242, 296, 40);
     this.field = this.add.text(528, 262, "", TEXT.body).setOrigin(0, 0.5);
-    this.button(862, 262, 90, 40, "Join", () => void this.connect());
+    this.button(822, 262, 84, 40, "Join", () => void this.connect());
     KEYS.forEach((row, r) =>
       [...row].forEach((ch, i) =>
         this.button(534 + i * 40, 310 + r * 42, 36, 36, ch, () =>
