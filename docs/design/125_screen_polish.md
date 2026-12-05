@@ -507,6 +507,52 @@ the plinth overlay (tier 3) sits on the new band at rows 134 to 140; the wiring 
 (`COTTAGE_ART`, `COTTAGE_DETAILS`, export, footprint, `cottage-lit.png` on the new panes).
 Review: `art-source/build/review/cottage2-shape.png` (C1, C2, winter at 2x).
 
+### Step 6 C3 built (cottage on the map)
+
+The tier 0 cottage is in the game. Look and rules, no tiers drawn.
+
+- **Export:** the `buildings-<season>` sheets hold the 160 by 145 cell, anchor (80, 144)
+  (`BUILDINGS` in `scripts/art/export_glimpse.py`). `cottage-lit.png` is redrawn 15 by 7 to
+  fit the new glass (four lit panes, the cross left open); the ambient sheets' cell grew
+  from 11 by 10 to 15 by 10 (birds and smoke keep their odd widths). Spec window and
+  dormer spots now name the glass's top left: (33, 114), (113, 114) and (33, 83), (113, 83).
+- **Code:** `COTTAGE_ART` and `COTTAGE_DETAILS` from the spec; new `COTTAGE_TIER_SPOTS`
+  (second chimney, window box, dormer panes, cellar hatch, plinth) in `src/core/cottage.ts`
+  for the tier package. The lit window spill centres on the 15 wide glass (`+ 7`). The door
+  rule is unchanged, so the picture sits half a tile off the grid (left edge at 57.5 tiles).
+- **Map** (`scripts/art/cottage_footprint.mjs`, run once): the house grows from 9 by 5 tiles
+  (x 58 to 66, y 7 to 11) to 11 by 7 (x 57 to 67, y 5 to 11), which is exactly what the solid
+  rect touches as placed, so `cottageOpenTiles` opens nothing. Objects: roof 8 for rows 5 to
+  7, wall 7, door 9 at (62, 11); `collision` blocks all but the door. The spouse layers hold
+  no house tiles. The fence behind the house follows the house (x 56 to 69, tests updated).
+  Moved (nearest free grass tile outside the footprint and its one tile ring, counts kept):
+
+| Piece | From | To |
+| --- | --- | --- |
+| rock | 57,9 | 55,9 |
+| rock | 57,8 | 55,8 |
+| twig | 57,7 | 55,7 |
+| weed | 62,6 | 55,6 |
+| weed | 67,5 | 73,5 |
+| weed | 63,12 | 61,13 |
+| twig | 58,12 | 56,13 |
+| weed | 68,12 | 68,15 |
+
+  No tree, stump, log, forage, service or zone stood in the footprint or ring; the mailbox
+  (68, 13), bin (66, 13) and furnace (60, 13) stay, and the main path, door entry and
+  other sites are untouched.
+- **Tests:** `tests/cottage.test.ts` (new numbers; the solid rect covers exactly the
+  blocked house tiles; door tile walkable from the path; nothing else in the footprint and
+  ring), `tests/boundaries.test.ts` (fence 56 to 69).
+- **Checks:** format, lint, typecheck, the full vitest run and `farmstead.mjs` pass. Look
+  run: `art-source/build/review/cottage2-ingame.png` (3x, 10:00) and `cottage2-night.png`
+  (lit windows, spill, chimney).
+
+Follow-ups: the tier overlays (spots are in `COTTAGE_TIER_SPOTS`); the smoke starts at the
+chimney top (106, 1) right under the cliff fence at 3x, so it is easy to lose (look at it in
+motion); the chimney now rises into the cliff band's depth, a visual check on other seasons;
+`cottage-lit` is the same in every season; the other farm layouts keep the placeholder house.
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
