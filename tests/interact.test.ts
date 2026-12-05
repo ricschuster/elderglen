@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { clearTiles } from "./helpers/clear";
 import { HAY, SILO_SITES } from "../src/core/animals";
 import {
   resolveAction,
@@ -55,7 +56,7 @@ describe("useSiloIntent", () => {
 
 const farm = maps.get(START.map);
 const delta = maps.get("delta");
-const tile = farm.tillableTiles()[0]!;
+const tile = clearTiles(farm)[0]!;
 
 const ctx = (over: Partial<UseContext> = {}): UseContext => ({
   mapId: "farm",
@@ -185,9 +186,9 @@ describe("resolveUse: axe and pickaxe", () => {
     use(g, item("chest"));
     const chest = g.chests.get("farm", tile.x, tile.y)!;
     chest.items.add("parsnip", 1);
-    const next = farm
-      .tillableTiles()
-      .find((t) => t.x === tile.x + 1 && t.y === tile.y);
+    const next = clearTiles(farm).find(
+      (t) => t.x === tile.x + 1 && t.y === tile.y,
+    );
     const r = use(g, tool("axe"), ctx({ facing: "right" }));
     expect(r.kind).toBe("report");
     if (next) expect(g.chests.at("farm", next.x, next.y)).toBeDefined();

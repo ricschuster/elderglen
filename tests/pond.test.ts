@@ -115,9 +115,8 @@ describe("the pond building", () => {
     g.inventory.add("stone", 200);
     g.inventory.add("seaweed", 5);
     g.inventory.add("pondweed", 5);
-    expect(pondProblem(g, farm, "farm", at.x + 2, at.y)).toMatch(
-      /another pond/,
-    );
+    // The pond's own spot: clear of buildings, so only the first pond is in the way.
+    expect(pondProblem(g, farm, "farm", at.x, at.y)).toMatch(/another pond/);
   });
 
   it("survives a save and load", () => {

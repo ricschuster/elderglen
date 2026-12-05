@@ -91,6 +91,7 @@ describe("seasonal debris", () => {
     const map = soilMap();
     const g = newGame();
     g.rocks.load([]);
+    g.twigs.load([]); // the farm's starting twigs are not returned debris
     g.farm.till(3, 3);
     g.farm.plant(3, 3, "parsnip", "spring");
     g.fruitTrees.add(10, 5, "apricot");
@@ -120,5 +121,56 @@ describe("seasonal debris", () => {
       () => map.tillableTiles(),
     );
     expect([...g.trees.each()].some((t) => t.stump)).toBe(true);
+  });
+
+  it("lands on edge tiles first, in small clumps of rocks and twigs (note 125 step 5a)", () => {
+    const map = soilMap();
+    const g = newGame();
+    g.rocks.load([]);
+    const twigs = new Twigs();
+    // Edge tiles: the rows next to a pretend wall along the top (y 1) and a fence (y 8).
+    const edge = (_x: number, y: number) => y === 1 || y === 8;
+    let roll = 0;
+    returnDebris(
+      "summer",
+      1,
+      g.rocks,
+      twigs,
+      g.trees,
+      () => (roll = (roll * 9301 + 49297) % 233280) / 233280,
+      () => true,
+      () => map.tillableTiles(),
+      edge,
+    );
+    const spots = [...g.rocks.each(), ...twigs.each()];
+    expect(spots).toHaveLength(DEBRIS_ROCKS + DEBRIS_TWIGS);
+    for (const s of spots) expect(edge(s.x, s.y)).toBe(true);
+    const alone = spots.filter(
+      (s) =>
+        !spots.some(
+          (u) =>
+            u !== s && Math.abs(u.x - s.x) <= 1 && Math.abs(u.y - s.y) <= 1,
+        ),
+    );
+    expect(alone.length).toBeLessThan(spots.length / 2);
+  });
+
+  it("falls back to open ground when no edge tile is free", () => {
+    const map = soilMap();
+    const g = newGame();
+    g.rocks.load([]);
+    const twigs = new Twigs();
+    returnDebris(
+      "summer",
+      1,
+      g.rocks,
+      twigs,
+      g.trees,
+      () => 0.5,
+      () => true,
+      () => map.tillableTiles(),
+      () => false,
+    );
+    expect(g.rocks.count + twigs.count).toBe(DEBRIS_ROCKS + DEBRIS_TWIGS);
   });
 });

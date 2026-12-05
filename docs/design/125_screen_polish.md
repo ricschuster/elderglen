@@ -184,6 +184,17 @@ and the grey copy.
 4. **The woods floor at the map edge** (K6).
 5. **Detail bunched** (K3, S4): the decor placer.
 6. **Tree masses** (K5): denser or bigger tree art; a tree art job, later.
+   **And the cottage (K9, owner 2026-12-05):** today 118 by 70 pixels (about 7 by 4.5
+   tiles), small for the frame (gap 3). Redrawn at about 10 by 7 tiles, clearly the
+   biggest shape in the yard but still a thatched cottage, with a shape pass, a bigger
+   footprint on the farm map and the yard items around it moved; key frame 1 updated with
+   the tree masses. One footprint for every house tier: an upgrade changes the cottage's
+   detail, not its outline (checked 2026-12-05 from the owner's wiki pictures: Stardew's
+   starting house and upgrades 1 to 3 share one outline, about as tall as wide). At least
+   one upper floor (owner, 2026-12-05): the cottage grows taller, a full storey under the
+   thatch or a roof storey with dormers and a chimney, not only wider; the 10 by 7 target
+   is about the ground footprint, the picture is taller. Today the cottage sprite draws at
+   tier 0 only (`src/core/cottage.ts`), so the tiers' looks come with this job.
 
 Then the whole number default zoom (answer 2), and key frame 2 (the village or the HUD).
 
@@ -339,6 +350,84 @@ Follow-ups: the floor under the woods is a little lighter than the key frame's (
 look decides); bare winter trees cast full pools (a thinner pool for leafless kinds is
 possible); the fall look is not checked; the grass under the wood cells is the untoned
 sheet, not the field's zone tones (hidden under the shade).
+
+### Step 5a built (2026-12-05)
+
+The farm's starting weeds, twigs and small stones now lie in small mixed clumps along
+edges (K3, S4), and open grass far from any edge rests. A map edit plus a rule for the
+seasonal debris; the counts of each kind are kept (wood and stone supply is balance).
+
+- **Rule** (`bunchLitter` in `src/core/litterbunch.ts`, unit tested): an edge distance per
+  tile (eight ways) from the features: walls, buildings and anything blocked (the wood edge
+  is blocked), water, the path, field earth, the built brick patch, trees, stumps, logs and
+  boulders. An edge tile touches a feature. Litter never lies on a blocked, water, path,
+  service, exit, entry or forage tile, nor on a tree, log or boulder. A piece already on
+  an edge tile stays when it joins a clump beside it or starts one clear of the others; the
+  rest go, nearest first, into the nearest clump with room, or start one at the nearest
+  free edge tile at least 5 tiles from another clump's start. A clump takes 2 to 5 pieces
+  (seeded) within a tile of its start; at three or more it may grow one tile out from the
+  edge. When the edges near a piece are full it takes the nearest free edge tile, then the
+  tiles one out, and so on, so no piece is lost. Moved pieces swap kinds within 12 tile
+  blocks, so a patch of one kind does not come out as a rim of one kind.
+- **Map edit** (`scripts/art/bunch_litter.mjs`, run once with `npx tsx`, seed 125): only
+  the moved markers' x and y change in `src/content/maps/farm.json`. The 11 boulders and
+  the trees, stumps, logs and forage stay. Of 1089 pieces (450 twigs, 350 stones, 300
+  weeds, counts unchanged) 684 moved; 96% now touch an edge, all lie within two tiles of
+  one (before: 49% touching, 32% on a feature, nearly all field earth). The earth
+  patches' weed fields are gone from the earth; their pieces line the rims.
+- **Reserved ground** (fix round): the grid's optional `keep` mask marks ground where
+  pieces stay put and none move in. The script reserves the coop, barn and greenhouse
+  sites with a tile round them, the pond stage spot (50 to 54, 18 to 23), the zone
+  markers (the spouse corner) and the Standard farm's stone field (its 100 stones and 11
+  boulders stay as note 119 placed them). Four tests that took "the first tillable tiles"
+  as clear ground (chests, interact, lightning, placedstore) now take the first tiles with
+  no starting litter (`tests/helpers/clear.ts`); their premise was the old positions.
+- **Seasonal debris** (`returnDebris`, note 65): takes an `edge` test (`litterEdge`: edge
+  tiles from the map's rules, plus the tiles where the starting litter lay, which brings
+  the field earth's rims in). Debris lands on free edge tiles while any are left, in clumps
+  of 2 to 4 (each next piece within a tile of the clump's first), rocks and twigs taking
+  turns so clumps mix; open ground only after. Both callers (farm and areas) pass it.
+
+Screen check (C), the farm at 3x, 10:00: spread 0.20, over value 0.8 8%, under 0.3 13%,
+over saturation 0.7 21% (the same before: litter is small). Review pictures (git
+ignored): `art-source/build/review/litter-bunch-compare.png` (the farm yard before left,
+after right) and `litter-bunch-farm.png` (the whole farm as a tile plot, before left,
+after right: weeds white, twigs orange, stones purple, trees dark green dots).
+
+Follow-ups: the farm holds 1089 pieces on 2897 open tiles, 1950 of them edge tiles, so
+the earth rims fill almost all the way round; calm stretches along an edge need fewer pieces (a balance
+call, not made here). The other maps' starting litter is not bunched (the script reads the
+farm only). Weeds that spread during the season (`weeds.endDay`) still pick tiles at
+random. The wildflower decor (`grassDecor`) is package 5b.
+
+### Step 5b built (2026-12-05)
+
+The wildflower clumps follow the same rule as the litter (K3, S4). In `meadowDecor`
+(`src/core/meadows.ts`) a px clump outside a meadow patch is now kept only within
+`MEADOW.strayReach` (2) tiles of an edge, with the chance of its distance (`strayEdge`: 0.10
+at 1, 0.04 at 2); open grass further out has none. An edge is any tile that is not open
+grass (path, wall, water, tree, building) or is field earth, measured with `edgeDistance`
+from `litterbunch.ts`, so there is no second edge finder. Clumps inside patches, the
+meadows' own clumps and the tufts (which never strayed) are unchanged; `grassDecor` and px
+are untouched. Seeded by map id as before. Tests in `tests/meadows.test.ts`: no stray
+beyond 2 tiles, all px clumps inside patches kept, same output per run.
+
+Screen check (C), the farm at 3x, before and after: identical to the printed digit
+(spread 0.20, over 0.8 8%, under 0.3 13%, saturation over 0.7 21%), as the strays are few.
+Review picture (git ignored): `art-source/build/review/flowers-edge-compare.png`, before
+left, after right.
+
+Follow-ups: the strays' chance (0.10, 0.04) is a first guess for the owner's look; the
+meadow patches themselves may sit on open grass by design (note 120).
+
+### Whole number default zoom built (2026-12-05)
+
+Answer 2 and rule S3: `baseZoom` in `src/core/view.ts` now gives the biggest whole number
+from 2 to 3 that still shows about 30 by 17 tiles (a fit within 2 percent under a whole
+number takes it, so 960 by 540 gets 2, a row short). A 1920 by 1080 window goes from 2 to 3,
+the key frame's zoom: about 40 by 22 tiles instead of 60 by 34. Windows too small for 2 keep
+their fit as before. The percent setting multiplies it as before (75 percent at 1080p is now
+2.25, uneven, accepted by answer 2). Tests in `tests/view.test.ts`.
 
 ## Checks
 

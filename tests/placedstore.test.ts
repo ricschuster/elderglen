@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { clearTiles } from "./helpers/clear";
 import { maps } from "../src/content/maps";
 import { START } from "../src/core/maps";
 import { placeChest } from "../src/core/chests";
@@ -43,7 +44,7 @@ describe("PlacedStore", () => {
 });
 
 describe("the bridge to the older lists", () => {
-  const spots = farm.tillableTiles();
+  const spots = clearTiles(farm);
 
   function stocked() {
     const g = newGame();

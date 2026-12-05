@@ -22,6 +22,7 @@ import {
   tuftLift,
   type MeadowMap,
 } from "../src/core/meadows";
+import { edgeDistance } from "../src/core/litterbunch";
 import farmJson from "../src/content/maps/farm.json";
 import meadowSheet from "../art/ground/ground-meadow-spring.json";
 
@@ -153,6 +154,38 @@ describe("meadows and lawns (note 119 step 11.6)", () => {
       ).toBe(true);
       if (i) expect(d.y).toBeGreaterThanOrEqual(decor[i - 1]!.y);
     }
+  });
+
+  it("keeps stray clumps within 2 tiles of an edge, patches unchanged", () => {
+    const decor = meadowDecor(map, "farm", SIZES, density);
+    const feature = new Uint8Array(map.width * map.height);
+    for (let y = 0; y < map.height; y++)
+      for (let x = 0; x < map.width; x++)
+        if (!map.grass(x, y) || map.farmland?.(x, y))
+          feature[y * map.width + x] = 1;
+    const dist = edgeDistance({
+      width: map.width,
+      height: map.height,
+      feature,
+      forbidden: new Uint8Array(map.width * map.height),
+    });
+    const tile = (d: (typeof decor)[number]) => {
+      const s = SIZES[d.stamp]!;
+      return (
+        Math.floor((d.y + s.height / 2) / 16) * map.width +
+        Math.floor((d.x + s.width / 2) / 16)
+      );
+    };
+    const strays = decor.filter((d) => !(density[tile(d)]! > 0));
+    expect(strays.length).toBeGreaterThan(0);
+    for (const d of strays) expect(dist[tile(d)]!).toBeLessThanOrEqual(2);
+    // px's clumps inside a patch are all kept.
+    const px = grassDecor(map.width, map.height, map.grass, "farm", SIZES);
+    const kept = new Set(decor.map((d) => `${d.x},${d.y},${d.stamp}`));
+    for (const d of px)
+      if (density[tile(d)]! > 0)
+        expect(kept.has(`${d.x},${d.y},${d.stamp}`)).toBe(true);
+    expect(meadowDecor(map, "farm", SIZES, density)).toEqual(decor);
   });
 
   it("denser in a patch's middle than at its rim", () => {

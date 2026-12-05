@@ -41,9 +41,15 @@ describe("percent settings", () => {
 });
 
 describe("world zoom", () => {
-  it("is 2 on the default window and on any bigger one", () => {
-    expect(baseZoom(1920, 1080)).toBe(2);
-    expect(baseZoom(3440, 1440)).toBe(2);
+  it("is a whole number from 2 to 3 on a window big enough for 2", () => {
+    expect(baseZoom(960, 540)).toBe(2);
+    expect(baseZoom(1280, 800)).toBe(2);
+    expect(baseZoom(1600, 900)).toBe(3);
+    expect(baseZoom(1920, 1080)).toBe(3);
+    expect(baseZoom(3440, 1440)).toBe(3);
+  });
+  it("keeps the fit under 2 a little short of a whole number", () => {
+    expect(baseZoom(900, 500)).toBeCloseTo(500 / 272);
   });
   it("shrinks on a window too small for 30 by 17 tiles", () => {
     expect(baseZoom(480, 800)).toBe(1);
@@ -56,13 +62,14 @@ describe("world zoom", () => {
       [600, 400],
     ] as const) {
       const z = worldZoom(100, w, h);
-      expect(w / z / 16).toBeGreaterThanOrEqual(30 - 1e-9);
-      expect(h / z / 16).toBeGreaterThanOrEqual(17 - 1e-9);
+      // A whole number zoom may come a row or so short (2 percent snap).
+      expect(w / z / 16).toBeGreaterThanOrEqual(30 * 0.98 - 1e-9);
+      expect(h / z / 16).toBeGreaterThanOrEqual(17 * 0.98 - 1e-9);
     }
   });
   it("scales with the percent at both caps", () => {
-    expect(worldZoom(75, 1920, 1080)).toBeCloseTo(1.5);
-    expect(worldZoom(200, 1920, 1080)).toBeCloseTo(4);
+    expect(worldZoom(75, 1920, 1080)).toBeCloseTo(2.25);
+    expect(worldZoom(200, 1920, 1080)).toBeCloseTo(6);
   });
 });
 

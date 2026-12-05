@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { clearTiles } from "./helpers/clear";
 import { maps } from "../src/content/maps";
 import {
   contents,
@@ -32,7 +33,7 @@ import { deserialize, newGame, serialize } from "../src/core/save";
 
 const farm = maps.get(START.map);
 const house = maps.get("house");
-const tile = farm.tillableTiles()[0]!;
+const tile = clearTiles(farm)[0]!;
 const floor = (() => {
   for (let y = 0; y < 44; y++)
     for (let x = 0; x < 74; x++) {
@@ -185,11 +186,9 @@ import { RECIPES } from "../src/core/crafting";
 const recipe = () => RECIPES.find((r) => r.id === "chest")!;
 
 describe("pushing a chest (SC-56)", () => {
-  const next = farm
-    .tillableTiles()
-    .find((t) =>
-      farm.tillableTiles().some((u) => u.x === t.x + 1 && u.y === t.y),
-    )!;
+  const next = clearTiles(farm).find((t) =>
+    clearTiles(farm).some((u) => u.x === t.x + 1 && u.y === t.y),
+  )!;
 
   it("moves a full chest one tile, stacks and all", () => {
     const g = newGame();

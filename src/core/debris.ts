@@ -69,7 +69,9 @@ interface RockField {
  * Scatter debris for a new day. Only day 1 of spring, summer and fall does
  * anything. `free` says whether a tile can take debris (the caller keeps it off
  * soil, crops, objects and the 3 by 3 round a fruit tree), `tiles` lists the
- * candidates, and `random` is a 0 to 1 roll.
+ * candidates, and `random` is a 0 to 1 roll. With `edge` (note 125 step 5a,
+ * `litterEdge`), debris lands in small clumps on edge tiles while any are free,
+ * and on open ground only after.
  */
 export function returnDebris(
   season: string,
@@ -80,22 +82,50 @@ export function returnDebris(
   random: () => number,
   free: (x: number, y: number) => boolean,
   tiles: () => Twig[],
+  edge?: (x: number, y: number) => boolean,
 ): void {
   if (season === "winter" || dayOfSeason !== 1) return;
   const spots = tiles().filter((t) => free(t.x, t.y));
+  const edges = edge ? spots.filter((t) => edge(t.x, t.y)) : [];
+  const rest = edge ? spots.filter((t) => !edge(t.x, t.y)) : spots;
+  const pick = (list: Twig[], i: number): Twig => list.splice(i, 1)[0] as Twig;
+  // The clump being filled: its first tile and how many more it takes.
+  let anchor: Twig | undefined;
+  let room = 0;
   const take = (): Twig | undefined => {
-    if (spots.length === 0) return undefined;
-    return spots.splice(Math.floor(random() * spots.length), 1)[0];
+    if (edges.length > 0) {
+      if (anchor && room > 0) {
+        const a = anchor;
+        const near = edges.flatMap((t, i) =>
+          Math.max(Math.abs(t.x - a.x), Math.abs(t.y - a.y)) <= 1 ? [i] : [],
+        );
+        if (near.length > 0) {
+          room--;
+          return pick(
+            edges,
+            near[Math.floor(random() * near.length)] as number,
+          );
+        }
+      }
+      anchor = pick(edges, Math.floor(random() * edges.length));
+      room = 1 + Math.floor(random() * 3);
+      return anchor;
+    }
+    if (rest.length === 0) return undefined;
+    return pick(rest, Math.floor(random() * rest.length));
   };
-  const rockRoom = Math.max(0, DEBRIS_CAP - rocks.count);
-  for (let n = 0; n < Math.min(DEBRIS_ROCKS, rockRoom); n++) {
-    const t = take();
-    if (t) rocks.add(t.x, t.y, "stone");
-  }
-  const twigRoom = Math.max(0, DEBRIS_CAP - twigs.count);
-  for (let n = 0; n < Math.min(DEBRIS_TWIGS, twigRoom); n++) {
-    const t = take();
-    if (t) twigs.add(t.x, t.y);
+  const rockN = Math.min(DEBRIS_ROCKS, Math.max(0, DEBRIS_CAP - rocks.count));
+  const twigN = Math.min(DEBRIS_TWIGS, Math.max(0, DEBRIS_CAP - twigs.count));
+  // Rocks and twigs take turns, so each clump mixes the two.
+  for (let n = 0; n < Math.max(rockN, twigN); n++) {
+    if (n < rockN) {
+      const t = take();
+      if (t) rocks.add(t.x, t.y, "stone");
+    }
+    if (n < twigN) {
+      const t = take();
+      if (t) twigs.add(t.x, t.y);
+    }
   }
   if (random() < DEBRIS_STUMP_CHANCE) {
     const t = take();

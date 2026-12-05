@@ -11,8 +11,12 @@ export const UI_MAX = 150;
 export const PERCENT_STEP = 5;
 export const DEFAULT_PERCENT = 100;
 
-/** The default zoom on a window that shows at least the default view. */
+/** The least default zoom kept to a whole number (note 125, answer 2). */
 export const DEFAULT_ZOOM = 2;
+/** The most the default zoom grows to on a big window (note 125: key frame 1 is at 3x). */
+export const MAX_DEFAULT_ZOOM = 3;
+/** A fit this close under a whole number still takes it (960 by 540 fits 1.985). */
+export const ZOOM_SNAP = 0.02;
 /** The least a window shows at default zoom, in tiles (ADR 0009). */
 export const MIN_TILES_W = 30;
 export const MIN_TILES_H = 17;
@@ -57,15 +61,19 @@ export function pinchPercent(
 }
 
 /**
- * The zoom at 100 percent for a window of this size in CSS pixels: the default
- * zoom, or less on a window too small to show 30 by 17 tiles. A bigger window
- * keeps the same zoom and so shows more world.
+ * The zoom at 100 percent for a window of this size in CSS pixels: the biggest
+ * whole number from 2 to 3 that still shows about 30 by 17 tiles, so world pixels
+ * come out even (note 125, rule S3). A fit within 2 percent under a whole number
+ * takes it (a row or so short). A window too small for 2 keeps its fit as before;
+ * one bigger than 3 needs keeps 3 and so shows more world.
  */
 export function baseZoom(w: number, h: number): number {
   const fit = Math.min(
     w / (MIN_TILES_W * TILE_PX),
     h / (MIN_TILES_H * TILE_PX),
   );
+  const whole = Math.min(MAX_DEFAULT_ZOOM, Math.floor(fit * (1 + ZOOM_SNAP)));
+  if (whole >= DEFAULT_ZOOM) return whole;
   return Math.max(0.25, Math.min(DEFAULT_ZOOM, fit));
 }
 

@@ -280,7 +280,19 @@ if (Math.abs(t3.pos.x - t2.pos.x) > 0.01)
 log(`stick: moved ${(t1.pos.x - t0.pos.x).toFixed(0)}px in 0.5s`);
 
 // 2. Farming loop by touch. The toolbar is hoe, can, axe, pickaxe, then the bag.
-const PX = 16;
+// The first column from 16 whose tiles at rows 11 and 12 hold no starting litter
+// (note 125 step 5a moved the litter into clumps, one on 16,12).
+const PX = await p.evaluate(() => {
+  const st = window.__game.registry.get("state");
+  const free = (x, y) =>
+    !st.twigs.at(x, y) &&
+    !st.weeds.at(x, y) &&
+    !st.rocks.at(x, y) &&
+    !st.trees.at(x, y);
+  for (let x = 16; x < 40; x++) if (free(x, 11) && free(x, 12)) return x;
+  return 16;
+});
+log("farming column", PX);
 await walkTo(PX, 12);
 await faceTo("up");
 const front = (await bot.dbg()).target;

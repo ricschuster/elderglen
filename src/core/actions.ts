@@ -23,7 +23,8 @@ import {
   isTeaMature,
   type TeaBushes,
 } from "./teabush";
-import type { FarmMap, TreeKind } from "./map";
+import type { Exit, FarmMap, TreeKind } from "./map";
+import { BARN_BUILT, COOP_BUILT } from "./animals";
 import type { Farm } from "./farm";
 import {
   MATURE_STAGE,
@@ -881,11 +882,29 @@ export function isOpenGround(
   y: number,
 ): boolean {
   if (map.indoors) return isClearIndoors(g, x, y, map);
-  // Paths are fine (unlike for trees); exits and entries stay open.
+  // Paths are fine (unlike for trees); exits and entries stay open, except an
+  // unbuilt coop's or barn's door and its step, which are plain ground until built.
+  const exit = map.exitAt(x, y);
   return (
-    !map.exitAt(x, y) &&
-    !map.entries.some((e) => e.x === x && e.y === y) &&
+    (!exit || unbuiltDoor(g, exit)) &&
+    !map.entries.some(
+      (e) =>
+        e.x === x &&
+        e.y === y &&
+        !map.exits.some((d) => e.name === `from_${d.id}` && unbuiltDoor(g, d)),
+    ) &&
     isBareOutdoors(g, map, x, y)
+  );
+}
+
+/**
+ * Whether an exit is the door of a coop or barn not built yet: nothing stands
+ * there, so it is no door (it draws no label, opens nothing and blocks no hoe).
+ */
+export function unbuiltDoor(g: GameState, exit: Exit): boolean {
+  return (
+    (exit.requires === COOP_BUILT && !g.animals.coopBuilt) ||
+    (exit.requires === BARN_BUILT && !g.animals.barnBuilt)
   );
 }
 

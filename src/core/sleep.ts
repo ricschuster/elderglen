@@ -1,3 +1,4 @@
+import { litterEdge } from "./litterbunch";
 import { dateOf, type Season } from "./calendar";
 import { divorceMorning, type DivorceNews } from "./divorce";
 import { childAskDue, childMorning, type ChildNews } from "./children";
@@ -323,6 +324,7 @@ export function sleep(
         g.ground.at(x, y).length === 0 &&
         !nearFruitTree(g, x, y),
       () => map.tillableTiles(),
+      litterEdge(map),
     );
   }
   const stuck = g.fruitTrees.endDay(season, (x, y) => !blocksGrowth(g, x, y));
