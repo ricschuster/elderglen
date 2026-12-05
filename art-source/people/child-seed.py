@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """child-seed: the halfling child bodies of note 121 ruling 19, from the adult halfling sheets.
 
+FROZEN: the body layers (body, shirt, trousers, boots) in walk/halfling-child-<f|m>/ carry the
+shape pass of 2026-12-05 (package V2b) and are the source now; this seed refuses to write them.
+The four children's hairstyles (FROZEN_HAIR: curls-mop, pigtails, bob-fringe, tufts) were
+checked and hand fixed on the shaped bodies in the same pass, so `--hair` skips them too; it
+still rewrites the other hairstyles from the adult halfling sheets.
+
 Writes art-source/people/walk/halfling-child-<f|m>/<layer>.png from walk/halfling-<f|m>/, for
 every layer there (body, shirt, trousers, boots, hat-free hair: hair-short and the 29 other
 styles). One transform per cell, the same for every layer, so the layers stay in register:
@@ -17,8 +23,8 @@ styles). One transform per cell, the same for every layer, so the layers stay in
 Heights, hair top to sole: adult halfling 28 rows (hair top 8), child 23 (hair top 13). Head
 offset against the human +8 (the adult halfling's +3, plus 5). Hair layers come from the
 adult halfling's derived sheets, so rerun after hair-derive.py:
-`python3 art-source/people/child-seed.py --hair` rewrites only hair (the body layers are
-frozen once their shape pass lands); with no flag it writes every layer.
+`python3 art-source/people/child-seed.py --hair` rewrites only hair, never FROZEN_HAIR; with
+no flag it refuses (the body layers are frozen).
 """
 import glob
 import os
@@ -41,6 +47,8 @@ CUT = [(24, True), (25, True), (28, True), (31, False), (34, False)]
 # Torso rows squeezed (adult idle rows, bobbing): shoulders to the belt.
 SQUEEZE = (22, 27)
 BODY_LAYERS = ("body", "shirt", "trousers", "boots")
+# Hand shaped in package V2b (the four children's styles): the seed never writes these.
+FROZEN_HAIR = {"curls-mop", "pigtails", "bob-fringe", "tufts"}
 
 
 def child_cell(c, row, frame):
@@ -76,7 +84,9 @@ def child_sheet(a, what):
 
 
 def main():
-    hair_only = "--hair" in sys.argv[1:]
+    if "--hair" not in sys.argv[1:]:
+        raise SystemExit("child-seed is FROZEN: the body layers carry the shape pass (V2b) and "
+                         "are the source; only --hair (styles outside FROZEN_HAIR) is allowed")
     n = 0
     for s in ("f", "m"):
         src = os.path.join(WALK, f"halfling-{s}")
@@ -84,9 +94,10 @@ def main():
         os.makedirs(dst, exist_ok=True)
         for path in sorted(glob.glob(os.path.join(src, "*.png"))):
             name = os.path.basename(path)[:-4]
-            if name not in BODY_LAYERS and not name.startswith("hair-"):
+            if not name.startswith("hair-"):
                 continue
-            if hair_only and not name.startswith("hair-"):
+            style = name[len("hair-"):].rsplit("-", 1)[0]
+            if style in FROZEN_HAIR:
                 continue
             a = px.read_indexed(path)
             px.write_indexed(child_sheet(a, path), os.path.join(dst, f"{name}.png"))
