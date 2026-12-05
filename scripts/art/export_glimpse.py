@@ -90,12 +90,16 @@ Sheets (keys carry the season, so no key is in two sheets):
 
 People (issue #1056 package 3), written once on the base palette, not per season:
 
-  art/people/people-<layer>       people-<layer>-<down|right|up>-<0..3>, 16 by 32 cells,
-                                  4 walk frames by 3 rows (left is the right row mirrored
-                                  at load), from art-source/people/<layer>.png; layers
-                                  hair-short-back, body, boots, trousers, shirt,
-                                  hair-short-front, hat. A recolourable layer's name file
-                                  adds "ramp" (its letter) and "tones" (steps 0 to 5).
+  art/people/<body>/people-<body>-<layer>
+                                  people-<body>-<layer>-<down|right|up>-<0..3>, 16 by 36
+                                  cells, 4 walk frames by 3 rows (left is the right row
+                                  mirrored at load), from
+                                  art-source/people/walk/<body>/<layer>.png, for the ten
+                                  bodies (human, elf, wizard, halfling, dwarf; m and f);
+                                  layers hair-short-back, body, boots, trousers, shirt,
+                                  hair-short-front, and hat (the one hat drawing padded
+                                  and moved by the body's head offset). A recolourable
+                                  layer's name file adds "ramp" and "tones" (steps 0 to 5).
 
 The grass pieces are recoloured turf to lawn (note 120 package 1: `lawn`, split from
 `meadow`, which keeps the meadow tone, the meadow stamps and the path edging) and
@@ -538,33 +542,61 @@ def litter(pal):
           sizes=sizes)
 
 
-# People on the note 15 body (issue #1056 package 3): one sheet per layer, 4 walk frames by
-# the rows down, right and up (left is the right row mirrored at load), 16 by 32 cells.
-PEOPLE_LAYERS = ["hair-short-back", "body", "boots", "trousers", "shirt", "hair-short-front",
-                 "hat"]
+# People on the ten bodies (issue #1056 packages 3 and 4, note 121): one sheet per body and
+# layer, 4 walk frames by the rows down, right and up (left is the right row mirrored at
+# load), 16 by 36 cells, from art-source/people/walk/<people>-<f|m>/<layer>.png.
+PEOPLE_BODIES = [f"{p}-{s}" for p in ("human", "elf", "wizard", "halfling", "dwarf")
+                 for s in ("m", "f")]
+PEOPLE_LAYERS = ["hair-short-back", "body", "boots", "trousers", "shirt", "hair-short-front"]
 PEOPLE_RAMP = {"body": "skin", "boots": "wool", "trousers": "wool", "shirt": "cloth",
                "hair-short-front": "hair", "hair-short-back": "hair"}
 PEOPLE_DIRS = ["down", "right", "up"]
+# Head offset against the human, in rows (note 121; negative is up). The one hat drawing
+# (16 by 32 cells, fitted to the human head) is padded 4 rows on top, then moved by it.
+HEAD_OFFSET = {"human": 0, "elf": -3, "wizard": 0, "halfling": 3, "dwarf": 3}
+
+
+def people_hat(body):
+    """The hat sheet for a body: each 16 by 32 cell padded to 16 by 36 and shifted."""
+    idx = px.read_indexed(os.path.join(SRC, "people", "hat.png"))
+    if idx.shape != (96, 64):
+        raise SystemExit(f"people/hat.png is {idx.shape[1]} by {idx.shape[0]}, not 64 by 96")
+    dy = 4 + HEAD_OFFSET[body.split("-")[0]]
+    out = np.zeros((108, 64), np.uint8)
+    for r in range(3):
+        for f in range(4):
+            cell = idx[r * 32:(r + 1) * 32, f * 16:(f + 1) * 16]
+            h = min(32, 36 - dy)
+            if cell[h:].any():
+                raise SystemExit(f"hat cell {r},{f} is clipped for {body}")
+            out[r * 36 + dy:r * 36 + dy + h, f * 16:(f + 1) * 16] = cell[:h]
+    return out
 
 
 def people():
-    """art/people/people-<layer>.png on the base palette (people use the core ramps, which
-    no variant overrides), once, not per season. A recolourable layer's name file carries
-    its ramp's letter and the six tones of steps 0 to 5, so the loader finds the ramp's
-    pixels by colour and maps each step to the look colour's tone."""
+    """art/people/<body>/people-<body>-<layer>.png on the base palette (people use the core
+    ramps, which no variant overrides), once, not per season. A recolourable layer's name
+    file carries its ramp's letter and the six tones of steps 0 to 5, so the loader finds
+    the ramp's pixels by colour and maps each step to the look colour's tone."""
     global SEASON
     SEASON = "spring"  # no season in these names
-    for layer in PEOPLE_LAYERS:
-        idx = px.read_indexed(os.path.join(SRC, "people", f"{layer}.png"))
-        if idx.shape != (96, 64):
-            raise SystemExit(f"people/{layer}.png is {idx.shape[1]} by {idx.shape[0]}, not 64 by 96")
-        names = [f"people-{layer}-{d}-{f}" for d in PEOPLE_DIRS for f in range(4)]
-        extra = None
-        ramp = PEOPLE_RAMP.get(layer)
-        if ramp:
-            tones = ["#%02x%02x%02x" % px.PAL[px.INDEX_OF[(ramp, k)]] for k in range(6)]
-            extra = {"ramp": px.LETTER[ramp], "tones": tones}
-        write("people", f"people-{layer}", px.to_rgba(idx), (16, 32), names, extra=extra)
+    for body in PEOPLE_BODIES:
+        for layer in PEOPLE_LAYERS + ["hat"]:
+            if layer == "hat":
+                idx = people_hat(body)
+            else:
+                path = os.path.join(SRC, "people", "walk", body, f"{layer}.png")
+                idx = px.read_indexed(path)
+                if idx.shape != (108, 64):
+                    raise SystemExit(f"{path} is {idx.shape[1]} by {idx.shape[0]}, not 64 by 108")
+            names = [f"people-{body}-{layer}-{d}-{f}" for d in PEOPLE_DIRS for f in range(4)]
+            extra = None
+            ramp = PEOPLE_RAMP.get(layer)
+            if ramp:
+                tones = ["#%02x%02x%02x" % px.PAL[px.INDEX_OF[(ramp, k)]] for k in range(6)]
+                extra = {"ramp": px.LETTER[ramp], "tones": tones}
+            write(f"people/{body}", f"people-{body}-{layer}", px.to_rgba(idx), (16, 36),
+                  names, extra=extra)
 
 
 def main():
