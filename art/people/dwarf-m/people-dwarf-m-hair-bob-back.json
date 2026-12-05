@@ -1,0 +1,19 @@
+{
+  "cell": [16, 36],
+  "names": [
+    "people-dwarf-m-hair-bob-back-down-0",
+    "people-dwarf-m-hair-bob-back-down-1",
+    "people-dwarf-m-hair-bob-back-down-2",
+    "people-dwarf-m-hair-bob-back-down-3",
+    "people-dwarf-m-hair-bob-back-right-0",
+    "people-dwarf-m-hair-bob-back-right-1",
+    "people-dwarf-m-hair-bob-back-right-2",
+    "people-dwarf-m-hair-bob-back-right-3",
+    "people-dwarf-m-hair-bob-back-up-0",
+    "people-dwarf-m-hair-bob-back-up-1",
+    "people-dwarf-m-hair-bob-back-up-2",
+    "people-dwarf-m-hair-bob-back-up-3"
+  ],
+  "ramp": "h",
+  "tones": ["#330b1b", "#520d18", "#751d13", "#9e4120", "#c77334", "#e8b05d"]
+}

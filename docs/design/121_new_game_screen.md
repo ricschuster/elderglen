@@ -178,6 +178,90 @@ screen without the farm name, farm type and pet.
   sole stays on the same world pixel. For testing the body comes from the URL parameter
   `?body=elf-f` (default `human-m`), read in `makeArt`; there is no save field yet, the creator
   screen will own that. Remote players show the local body until the wire carries one.
+- **Hairstyles 1 to 15 (2026-12-05, package H1):** `art-source/people/hair-seed.py` writes
+  `art-source/people/walk/<body>/hair-<id>-back.png` and `hair-<id>-front.png` for the 14 new
+  styles of the table (crop to low-tail; hair-short is untouched), the same sheet layout and
+  hair ramp as hair-short. Each style is drawn once on the human male's head as a silhouette
+  per row (front, back and a swinging tail), shaded by rule: outline at step 0 (step 1 where a
+  fringe meets the skin), a highlight at the upper left of the crown, a shadow down the right
+  and the bottom, and a texture (plain, strands, curls or waves); the back layer a step darker.
+  Frames 1 and 3 drop a row with the bob; a tail swings a pixel. The other nine bodies take a
+  translation per cell measured from hair-short (0 for human and wizard, -3 for elves, +3 for
+  halflings and dwarves, the same in every cell). The elf ear cut: where the elf body differs
+  from the same sex human body in the head rows, plus hair-short's own cut, removed from the
+  front layer in every row, so the ears poke through bobs and long hair. The seed asserts that
+  this reproduces every body's hair-short pixel for pixel. It never writes hair-short or a style
+  in `FROZEN`, and refuses existing files without `--force`; `--review` writes
+  `hair-1-15-4x.png` and `hair-1-15-walk.gif`. `npm run art:export` writes
+  `art/people/<body>/people-<body>-hair-<id>-back|front`; the boot globs in `art-sheets.ts` and
+  `art-body.ts` leave every hairstyle but hair-short out (`tests/art-hair-boot.test.ts`), so
+  the hair choice must load its sheets when it is wired. **For the shape pass (H1b):** the
+  curls are a regular dot grid, the messy tufts and the curl outlines are single pixels, the
+  long-wavy edge steps in two-row waves, the quiff's side view, the ponytail's side tail (3
+  columns, attached at the crown back) and its down-row peek at the right of the head, the
+  long styles' down row (front strands to the shoulders, a back layer 1 pixel outside the
+  human shoulders), long and long-wavy reaching the belt on halflings and dwarves in the up
+  row, and the elf ear holes in the side view of bobs. Empty back layers are written too.
+- **Hairstyles 1 to 15, shape pass (2026-12-05, package H1b):** the 14 styles were shaped by
+  hand with px on the human male's sheets (`art-source/people/walk/human-m/hair-<id>-*.png`),
+  which are now the source; frames 1 to 3 of each row are the idle cell with the walk's bob
+  and the tail's swing, as before. What changed: curls-short and curls-mop are clumps with a
+  lumpy outline (no dot grid); messy has uneven, leaning tufts; the ponytail is pulled back
+  with a tie at the crown, hangs from it behind the head in the side view, falls down the back
+  of the head in the up row and peeks out at the right of the head from the front; the
+  quiff's side view rises and curls over the forehead with short sides; the long styles' down
+  row has shaded strands over the shoulders instead of dark two pixel stripes; long-wavy's up
+  row has wavy strands and a ragged end. `art-source/people/hair-derive.py` writes the nine
+  other bodies from the human male: the same per cell translation and elf ear cut as H1 (via
+  the seed's `measure`, which still asserts that it reproduces hair-short on every body), hair
+  touching the elf ear takes the outline tone so the ear sits cleanly in the hair, and the
+  per-body overrides in its `PATCHES`: long and long-wavy lose three rows from row 19 on
+  halflings and dwarves, so they end round the shoulder blades. Rerun it after any edit to
+  the human male's sheets. `hair-seed.py` is frozen: every style is in `FROZEN`, so it writes
+  nothing, not even with `--force`; `--review` still writes the review images.
+- **Hairstyles 16 to 30 (2026-12-05, package H2):** pigtails, bun, buns, braid, braids-two,
+  crown-braid, undercut, mohawk, shaggy, wild, swept, tufts, bald, bald-ring and hooded are
+  seeded by `hair-seed.py` (same method as H1: span-built silhouettes on the human male's head,
+  shaded by rule) into `art-source/people/walk/human-m/hair-<id>-back|front.png` only, then
+  `hair-derive.py` writes the nine other bodies (its `PATCHES` also shorten braid and
+  braids-two by 3 rows from row 19 on halflings and dwarves). Every body's translation is
+  checked, so wild and shaggy stay inside the cell on elves. `HAIR_STYLES` in
+  `scripts/art/export_glimpse.py` has all 29 ids; boot still loads only hair-short. Swing: a
+  tail left on the head mass leaves its own tone underneath, and the seed asserts that no cell
+  has a hole in the head hair (rows to 18, columns 2 to 14) in any frame, so only the hanging
+  part moves (the ponytail and low-tail up rows still have the gap; H2b fixes them). The braid
+  tails use a `braid` texture (checker of dark and light); the crown braid and the braid over
+  the shoulder in the down row use explicit `B`/`D` tones. Bald is empty in both layers.
+  `--review` also writes `hair-16-30-4x.png` and `hair-16-30-walk.gif`.
+  **Hit list for H2b:** pigtails' down tails are thin 1 to 2 pixel strips that read faintly;
+  the braid texture is a plain checker with no tip; bun and buns are small blobs with no
+  outline against the head; the buns' side view bun merges into the head; crown-braid's side
+  band lacks a clear crown; the undercut and mohawk buzz is flat `B` with no outline or
+  highlight and hard edges; wild's curl texture is busy at 1x; the hooded cowl's last row
+  draws a line across the arms; bald-ring's crown edge and the elf ear holes in side views;
+  tufts' tuft shapes; swept's back layer at the ears. Then freeze the 15 in `FROZEN`.
+- **Hairstyles 16 to 30, shape pass (2026-12-05, package H2b):** the 15 styles were shaped
+  with px on the human male's sheets, which are now the source (`hair-derive.py` writes the
+  other nine bodies). Swing fix: frames 1 to 3 of every row are the idle cell with the walk's
+  bob, and only the hanging part swings; `TAILS` in `hair-derive.py` names that part per style
+  and view (rows from `r0` down, columns `c0` to `c1`). The ponytail and low-tail up rows no
+  longer leave a bald column or a hole at the neck. `hair-derive.py` checks the shaped sheets
+  of every swinging style (ponytail, low-tail, pigtails, braid, braids-two) before it writes:
+  no idle pixel of the head mass (rows to 18, columns 2 to 14, outside the tail) may be empty in
+  a later frame. What changed: pigtails are tied behind and below the ears and hang as 4 pixel
+  tails over the shoulders in the down row, with a centre parting from behind; braids are a
+  zigzag of lobes with an outline, a tie and a tuft at the tip (one over the right shoulder, two
+  over both); bun and buns have an outline and a dark seam where they meet the head, and the
+  side view bun sits clear at the back of the crown; crown-braid's band has outlines above and
+  below and a full crown above it; the undercut and mohawk buzz has an outline, a stipple, a
+  small highlight and a shadow next to the long hair; wild is clumps (as curls-mop) instead of a
+  checker; the hooded cowl ends on the shoulders instead of drawing a line across the arms;
+  tufts are more ragged; bald-ring's crown edge is a soft seam; swept's back layer at the ears
+  is a filled strip. The diagonal dark stripes on the back of the head (pigtails, bun, buns,
+  hooded, crown-braid, bald-ring) are gone; pigtails and buns have a real parting instead.
+  Not fixed: the dark marks on the elf's bald side view are the elf body's own ear outline over
+  the scalp (`walk/elf-*/body.png`, right row), not the hair, so they need a body fix. All 15
+  styles are in `FROZEN`.
 
 ## Rulings on the open items (owner, 2026-12-04)
 

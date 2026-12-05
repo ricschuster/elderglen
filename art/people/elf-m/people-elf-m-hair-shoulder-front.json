@@ -1,0 +1,19 @@
+{
+  "cell": [16, 36],
+  "names": [
+    "people-elf-m-hair-shoulder-front-down-0",
+    "people-elf-m-hair-shoulder-front-down-1",
+    "people-elf-m-hair-shoulder-front-down-2",
+    "people-elf-m-hair-shoulder-front-down-3",
+    "people-elf-m-hair-shoulder-front-right-0",
+    "people-elf-m-hair-shoulder-front-right-1",
+    "people-elf-m-hair-shoulder-front-right-2",
+    "people-elf-m-hair-shoulder-front-right-3",
+    "people-elf-m-hair-shoulder-front-up-0",
+    "people-elf-m-hair-shoulder-front-up-1",
+    "people-elf-m-hair-shoulder-front-up-2",
+    "people-elf-m-hair-shoulder-front-up-3"
+  ],
+  "ramp": "h",
+  "tones": ["#330b1b", "#520d18", "#751d13", "#9e4120", "#c77334", "#e8b05d"]
+}

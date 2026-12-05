@@ -23,15 +23,30 @@ import { DEBUG_TOOLS } from "../core/debugtools";
  * and a glob that matches nothing gives empty objects, so with no sheets the
  * game runs unchanged.
  */
-const pngs = import.meta.glob<string>("/art/**/*.png", {
-  query: "?url",
-  import: "default",
-  eager: true,
-});
-const names = import.meta.glob<unknown>("/art/**/*.json", {
-  import: "default",
-  eager: true,
-});
+// The people hairstyles other than hair-short (note 121, package H1) stay out:
+// 280 sheets nobody wears yet. The hair choice will load the one it needs.
+const pngs = {
+  ...import.meta.glob<string>(["/art/**/*.png", "!/art/people/*/*-hair-*"], {
+    query: "?url",
+    import: "default",
+    eager: true,
+  }),
+  ...import.meta.glob<string>("/art/people/*/*-hair-short-*.png", {
+    query: "?url",
+    import: "default",
+    eager: true,
+  }),
+};
+const names = {
+  ...import.meta.glob<unknown>(["/art/**/*.json", "!/art/people/*/*-hair-*"], {
+    import: "default",
+    eager: true,
+  }),
+  ...import.meta.glob<unknown>("/art/people/*/*-hair-short-*.json", {
+    import: "default",
+    eager: true,
+  }),
+};
 
 export interface Sheet {
   name: string;

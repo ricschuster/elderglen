@@ -145,10 +145,17 @@ const LAYER_META: Record<
   string,
   { ramp: string; tones: string[] } | undefined
 > = {};
-const jsons = import.meta.glob<{ ramp?: string; tones?: string[] }>(
-  "/art/people/*/people-*.json",
-  { import: "default", eager: true },
-);
+// Hairstyles other than hair-short are left out, as in art-sheets.ts.
+const jsons = {
+  ...import.meta.glob<{ ramp?: string; tones?: string[] }>(
+    ["/art/people/*/people-*.json", "!/art/people/*/*-hair-*"],
+    { import: "default", eager: true },
+  ),
+  ...import.meta.glob<{ ramp?: string; tones?: string[] }>(
+    "/art/people/*/people-*-hair-short-*.json",
+    { import: "default", eager: true },
+  ),
+};
 for (const [path, file] of Object.entries(jsons)) {
   const layer = path
     .replace(/^.*people-(?:[a-z]+)-[mf]-/, "")

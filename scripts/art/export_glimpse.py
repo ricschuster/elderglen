@@ -550,6 +550,15 @@ PEOPLE_BODIES = [f"{p}-{s}" for p in ("human", "elf", "wizard", "halfling", "dwa
 PEOPLE_LAYERS = ["hair-short-back", "body", "boots", "trousers", "shirt", "hair-short-front"]
 PEOPLE_RAMP = {"body": "skin", "boots": "wool", "trousers": "wool", "shirt": "cloth",
                "hair-short-front": "hair", "hair-short-back": "hair"}
+# The hairstyles of note 121 beyond hair-short (package H1, art-source/people/hair-seed.py):
+# exported as people-<body>-hair-<id>-back|front. The game loads only hair-short at boot
+# (src/scenes/art-sheets.ts leaves the others out of its globs).
+HAIR_STYLES = ["crop", "messy", "side-part", "quiff", "bowl", "curls-short", "curls-mop", "bob",
+               "bob-fringe", "shoulder", "long", "long-wavy", "ponytail", "low-tail",
+               "pigtails", "bun", "buns", "braid", "braids-two", "crown-braid", "undercut",
+               "mohawk", "shaggy", "wild", "swept", "tufts", "bald", "bald-ring", "hooded"]
+HAIR_LAYERS = [f"hair-{h}-{side}" for h in HAIR_STYLES for side in ("back", "front")]
+PEOPLE_RAMP.update({k: "hair" for k in HAIR_LAYERS})
 PEOPLE_DIRS = ["down", "right", "up"]
 # Head offset against the human, in rows (note 121; negative is up). The one hat drawing
 # (16 by 32 cells, fitted to the human head) is padded 4 rows on top, then moved by it.
@@ -581,7 +590,7 @@ def people():
     global SEASON
     SEASON = "spring"  # no season in these names
     for body in PEOPLE_BODIES:
-        for layer in PEOPLE_LAYERS + ["hat"]:
+        for layer in PEOPLE_LAYERS + ["hat"] + HAIR_LAYERS:
             if layer == "hat":
                 idx = people_hat(body)
             else:
