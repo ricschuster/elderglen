@@ -1,6 +1,6 @@
 # 125 Screen polish: why the art reads less finished, and rules for the whole screen
 
-Status: **draft** (2026-12-05). The owner, 2026-12-05: "the art we have looks less polished
+Status: **draft, colour direction settled** (2026-12-05). The owner, 2026-12-05: "the art we have looks less polished
 than what Stardew has". Stardew's own route (one artist placing everything by hand for
 years) is not open to us, so this note asks how to reach a finished look with what we have:
 generated art, px, sub-agent shape passes and the owner's eye.
@@ -93,15 +93,30 @@ and the screen still fail, because nobody owns the screen. Proposal:
 - **S5. Organic ground shapes.** Area edges wander off the tile grid in outline (the dual
   grid allows it); no straight runs longer than about four tiles unless built (a wall, a bed).
 - **S6. Everything standing casts a shadow**, the same soft shape and direction.
+- **S7. Muted light, rich shade** (owner, 2026-12-05, version 3). Light tones stay earthy and
+  golden (note 117, P1 to P3). Shade tones climb in saturation as they darken, greens to
+  teal, warm materials to wine, never grey. Strong colour is otherwise kept for living and
+  usable things (crops, flowers, people, items).
 
 ## Owner answers (2026-12-05)
 
-1. **Value range:** the owner likes the earthy look but will drop it if it does not work.
-   Mocks of both ways from one game frame (ground and objects recoloured apart, a filter
-   on a screenshot, not real art): `art-source/build/review/mock-sheet.png` (today, earthy
-   with a wide value range, Stardew-like saturation), `mock-sheet-values.png` in grey, and
-   full size `mock-today.png`, `mock-earthy.png`, `mock-stardew.png`. Measured: value spread
-   0.13 today, 0.21 in both mocks; light pixels 2% to 25%. Waiting on the owner's pick.
+1. **Colour direction: version 3, earthy with rich shade (owner, 2026-12-05).** Four mocks
+   from one game frame (ground and standing things recoloured apart; a filter on a
+   screenshot, not real art), `art-source/build/review/mock-grid.png` and
+   `mock-grid-values.png`: 1 today, 2 earthy with a wide value range, 3 earthy with rich
+   shade, 4 Stardew-like saturation. The recipe is `scripts/art/mock_grade.py`.
+
+   | Mock | Value spread | Over value 0.8 | Under value 0.3 | Over saturation 0.7 |
+   | --- | --- | --- | --- | --- |
+   | 1 today | 0.13 | 2% | 5% | 0% |
+   | 2 earthy | 0.21 | 25% | 8% | 0% |
+   | **3 earthy, rich shade (chosen)** | 0.22 | 24% | 11% | 21% |
+   | 4 Stardew-like | 0.21 | 25% | 8% | 83% |
+
+   What version 3 means for the ramps (rule S7 below): walkable ground lifted (dirt light,
+   paths lightest, grass a step under the dirt), standing things darker with more contrast,
+   lights muted and golden, and every step under value about 0.6 gains saturation as it
+   darkens (up to about +0.45), greens bending to teal and warm materials to wine.
 2. **Zoom:** the owner wants percent zoom as in Stardew. The game already has it (75 to 200
    percent, steps of 5, note 64). The open part is what to do about uneven pixels between
    whole numbers; see S3.
