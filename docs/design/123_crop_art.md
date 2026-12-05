@@ -220,3 +220,24 @@ number or map changes.
   cornflower heads want a fringed rim and the stage 2 blades more spread; the sunflower
   stage 4 bud is a flat cap; the minis (sunflower a ring, tulip a blob) want a clearer
   bloom; the outline check (`crops-review.py` warnings) was not run in this pass.
+- **C5b, the flowers, shape pass (2026-12-05).** Judged crop by crop at 8x, shape level
+  only. Tulip: the ripe cup, the icon and the mini are a cup with three pointed petal tips
+  and a narrow base on the stem, pink and warm (`root` step 5 on the lit side, `cloth` steps
+  5 and 4 in the shade, a `cloth` step 1 outline), apart from the `fruit` poppy and no
+  longer a pale ball; the stage 4 bud is pointed with the same pink at its tip. Poppy: the
+  icon is a round bloom of five slightly ruffled petals round the dark heart, the mini a
+  round bloom with a dark centre. Cornflower: the heads are fringed (outline notches between
+  floret tips over a `sage` cup), the stage 2 blades fan out, the icon is two fringed heads
+  with a blade, the mini a round fringed bloom. Zinnia: stages 3 to ripe are two opposite
+  pairs of pointed leaves (one at stage 3, with a small top tuft) with gaps between them, a
+  bushy open plant; the side blooms and buds sit on branches. Sunflower: the stage 4 bud is
+  a round closed green head with yellow petal tips showing; the mini is a brown disc with
+  yellow petal rays. Dahlia: stages 3 to ripe are separate leaves with serrated edges and
+  gaps between them (made with the seed's `leaf` helper, ruffled, then frozen); the ripe
+  blooms are larger, round and light (`root` steps 5 and 4, a step 2 centre), the mini the
+  same bloom. Stray light outline pixels went to step 1 (the tulip foot, the poppy feet, the
+  cornflower leaf edges, the dahlia stage 2 leaves, the zinnia and sunflower petal tips at
+  the edge, the zinnia mini tips). The warnings
+  left are deliberate: the one pixel stems (`crop`, `root`), the poppy bud's colour tip and
+  the sunflower mini's petal rays. `crops-review.py --tag c5b` writes the review images.
+  The PNGs are the source now: `crops-seed.py` refuses to write the six flowers too.
