@@ -115,3 +115,22 @@ number or map changes.
   regrow answer: a planted crop already counts its `harvests`, so `regrown` is
   `harvests > 0` (beds, and pots through `potLook`); ruling 4 shows with no save change,
   and the eggplant (grow 5, regrow 5) shows its last stage after picking, not the sown one.
+- **C3, the summer crops, structure pass (2026-12-05).** Melon, tomato, radish, hot pepper,
+  corn, red cabbage, wheat and hops in `art-source/crops/` (stages, ripe, `icon-<id>`,
+  `mini-<id>`), written by `crops-seed.py` (new primitives: `curve`, a tapering Bezier blade
+  for the corn, `pole` for the tomato stake and the hop pole, and `seedling` for the stage 1
+  pair of leaves; with no `--only` it writes the crops that are not frozen). `CROP_GROUPS`
+  gains `summer`: `art/crops/stages-summer.png` (44 keys, no sown pictures) and eight more
+  icons in `art/items/items-crops.png`; `hasCropArt` picks them up with no code change (the
+  sheets glob). `crops-review.py --tag c3` writes `crops-c3-4x.png` and `crops-c3-1x2x.png`
+  (the bed is now 4 by 2). No new ramp. Judgement calls: the melon rind is `sage` with `crop`
+  stripes, so it parts from the leaves; the young melon shows on stage 5 (melon does not
+  regrow); tomato and melon flowers are `gold`, pepper flowers `linen`; the corn husks are
+  `sage` with the gold kernels at the open end and `cream` silk; wheat stems are one pixel
+  lines (a light line with a dark one on the shaded side, no outline) so the clump keeps its
+  gaps, green on `crop`, ripe on `gold`, the green seed heads already on stage 3; the hop
+  pole has a short crossbar (the string's wire), its cones `crop` 4 and 5 with a `gold`
+  fleck, on leaves kept a step darker; the red cabbage turns purple from the inside (inner
+  leaves `root` from stage 4, a small head on stage 5). Left for the shape pass (C3b): the
+  melon leaves still sit close as a low wall, the pepper and tomato fruit could hang more
+  clearly, the outline warnings are the one pixel stems, runners, silk and flowers.
