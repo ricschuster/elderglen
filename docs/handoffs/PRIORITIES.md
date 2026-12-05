@@ -42,11 +42,12 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    the new art, shape passed; the generic sets retired. Left the owner's look.
 4. **UI**: toolbar, inventory, dialogue box, frame. **Design settled 2026-12-05:** note 124
    (oak and linen, an open licence pixel font, a dialogue box with portrait, a shared kit on
-   all screens). Build packages U1 to U5.
+   all screens). **U1 to U3b built 2026-12-05e** on `feat/ui-art` (pushed, no pull request
+   yet): font, pieces, kit, frame, pack, HUD. Left: U4 other screens, U5 dialogue box.
 5. **The village map in the new art** (second most visited place).
 6. **Other item icons, most seen first** (tools, forage, fish); the rest trickle.
 
-Next build: the items 2 and 2b leftovers (handoff 2026-12-05d), then item 4. The season polish is parked in
+Next build: finish item 4 on `feat/ui-art` (handoff 2026-12-05e), then the items 2 and 2b leftovers. The season polish is parked in
 `PRIORITIES_LATER.md`; the owner's look at the bare trees and shadows can be one quick look.
 Every generated picture still gets a shape pass (`docs/agent-workflow.md`). First glimpse and
 seasons history (notes 119, 120) moved to `PRIORITIES_ARCHIVE.md` 2026-12-04.
