@@ -340,6 +340,48 @@ look decides); bare winter trees cast full pools (a thinner pool for leafless ki
 possible); the fall look is not checked; the grass under the wood cells is the untoned
 sheet, not the field's zone tones (hidden under the shade).
 
+### Step 5a built (2026-12-05)
+
+The farm's starting weeds, twigs and small stones now lie in small mixed clumps along
+edges (K3, S4), and open grass far from any edge rests. A map edit plus a rule for the
+seasonal debris; the counts of each kind are kept (wood and stone supply is balance).
+
+- **Rule** (`bunchLitter` in `src/core/litterbunch.ts`, unit tested): an edge distance per
+  tile (eight ways) from the features: walls, buildings and anything blocked (the wood edge
+  is blocked), water, the path, field earth, the built brick patch, trees, stumps, logs and
+  boulders. An edge tile touches a feature. Litter never lies on a blocked, water, path,
+  service, exit, entry or forage tile, nor on a tree, log or boulder. A piece already on
+  an edge tile stays when it joins a clump beside it or starts one clear of the others; the
+  rest go, nearest first, into the nearest clump with room, or start one at the nearest
+  free edge tile at least 5 tiles from another clump's start. A clump takes 2 to 5 pieces
+  (seeded) within a tile of its start; at three or more it may grow one tile out from the
+  edge. When the edges near a piece are full it takes the nearest free edge tile, then the
+  tiles one out, and so on, so no piece is lost. Moved pieces swap kinds within 12 tile
+  blocks, so a patch of one kind does not come out as a rim of one kind.
+- **Map edit** (`scripts/art/bunch_litter.mjs`, run once with `npx tsx`, seed 125): only
+  the moved markers' x and y change in `src/content/maps/farm.json`. The 11 boulders and
+  the trees, stumps, logs and forage stay. Of 1089 pieces (450 twigs, 350 stones, 300
+  weeds, counts unchanged) 792 moved; 96% now touch an edge, all lie within two tiles of
+  one (before: 49% touching, 32% on a feature, nearly all field earth). The earth
+  patches' weed and stone fields are gone from the earth; their pieces line the rims.
+- **Seasonal debris** (`returnDebris`, note 65): takes an `edge` test (`litterEdge`: edge
+  tiles from the map's rules, plus the tiles where the starting litter lay, which brings
+  the field earth's rims in). Debris lands on free edge tiles while any are left, in clumps
+  of 2 to 4 (each next piece within a tile of the clump's first), rocks and twigs taking
+  turns so clumps mix; open ground only after. Both callers (farm and areas) pass it.
+
+Screen check (C), the farm at 3x, 10:00: spread 0.20, over value 0.8 8%, under 0.3 13%,
+over saturation 0.7 21% (the same before: litter is small). Review pictures (git
+ignored): `art-source/build/review/litter-bunch-compare.png` (the farm yard before left,
+after right) and `litter-bunch-farm.png` (the whole farm as a tile plot, before left,
+after right: weeds white, twigs orange, stones purple, trees dark green dots).
+
+Follow-ups: the farm holds 1089 pieces on 2897 open tiles, 1950 of them edge tiles, so
+the earth rims fill almost all the way round; calm stretches along an edge need fewer pieces (a balance
+call, not made here). The other maps' starting litter is not bunched (the script reads the
+farm only). Weeds that spread during the season (`weeds.endDay`) still pick tiles at
+random. The wildflower decor (`grassDecor`) is package 5b.
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
