@@ -535,6 +535,11 @@ Left: the door hood and the voussoir ring read as one double ring at 1x; the hor
 on the roof's lower courses; the news board is untouched; the shaded tower mortar is near black and
 could soften by hand; no snow on the hood's inner ring or the lantern top.
 
+### Owner's look at OU1b (2026-12-06)
+
+The Outpost is approved and locked as shape passed (the 12 tile fit, the slimmer tower and
+the smaller window included). The small left spots above stay for an optional hand pass.
+
 ### Built: IN1c winter hand pass, locked (2026-12-06)
 
 The owner approved the inn spring look and asked for two fixes to the winter picture, done by
