@@ -116,12 +116,12 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
 
   it("keeps each street and avenue on the paths layer", () => {
     for (const [x, y] of [
-      [10, 30],
+      [20, 30],
       [10, 62],
-      [10, 91],
+      [40, 91],
       [31, 50],
       [51, 10],
-      [88, 40],
+      [84, 40],
       [75, 30],
       [100, 62],
       [59, 62],
@@ -171,25 +171,33 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
     const west = [
       "general-store",
       "healer",
-      "inn",
       "library",
       "burrow-young",
       "sawmill",
       "smithy",
       "hatter",
     ];
-    const island = ["burrow-gardener", "outpost", "hall", "burrow-retired"];
+    const island = [
+      "inn",
+      "burrow-gardener",
+      "outpost",
+      "hall",
+      "burrow-retired",
+    ];
     for (const id of west)
-      expect(region(`lot-${id}`).x + region(`lot-${id}`).w).toBeLessThan(56);
+      expect(region(`lot-${id}`).x + region(`lot-${id}`).w).toBeLessThanOrEqual(
+        56,
+      );
     for (const id of island) expect(region(`lot-${id}`).x).toBeGreaterThan(62);
     const sq = region("town-square");
     expect([sq.x, sq.y, sq.w, sq.h]).toEqual([64, 54, 17, 17]);
     // The mill wheel stands in the main arm beside the carpenter's yard.
     const wheel = region("mill-wheel");
     for (const [x, y] of inside(wheel)) expect(town.isWater(x, y)).toBe(true);
-    const yard = region("sawmill-yard");
-    expect(yard.x + yard.w).toBe(wheel.x);
-    expect(yard.y).toBeLessThanOrEqual(wheel.y);
+    // Note 127: the lot takes in the old yard, so it ends one tile short of the wheel.
+    const mill = region("lot-sawmill");
+    expect(mill.x + mill.w).toBeLessThanOrEqual(wheel.x);
+    expect(mill.y).toBeLessThanOrEqual(wheel.y);
   });
 
   it("keeps the far bank and the ring 2 gate apart from the town", () => {
@@ -333,7 +341,7 @@ describe("the Hearthwell shell (note 77, #645)", () => {
     expect(town.services.find((s) => s.kind === "shop")).toBeUndefined();
     expect(town.services.find((s) => s.kind === "smith")).toBeUndefined();
     const help = town.services.find((s) => s.kind === "requests")!;
-    expect(help.y).toBe(28);
+    expect(help.y).toBe(59);
     expect(help.x).toBeGreaterThanOrEqual(region("lot-general-store").x);
     expect(help.x).toBeLessThan(region("lot-general-store").x + 10);
     const walkable = town.reachable(town.entry("from_farm")!);
@@ -431,5 +439,66 @@ describe("village trees (note 77 decision 6)", () => {
       const e = town.entry(`from_${id}`);
       expect(seen.has(`${e?.x},${e?.y}`)).toBe(true);
     }
+  });
+});
+
+// Note 127 (TP1): the settled town plan, lot by lot.
+describe("the Hearthwell town plan (note 127)", () => {
+  const PLAN: Record<string, [number, number, number, number, number]> = {
+    "general-store": [44, 52, 10, 8, 49],
+    hatter: [18, 52, 10, 8, 23],
+    "burrow-young": [35, 55, 6, 5, 38],
+    smithy: [39, 21, 10, 8, 44],
+    library: [17, 21, 10, 8, 22],
+    sawmill: [42, 66, 14, 10, 49],
+    healer: [45, 82, 10, 8, 50],
+    inn: [65, 44, 14, 10, 72],
+    "burrow-gardener": [66, 24, 6, 5, 69],
+    "burrow-retired": [64, 80, 6, 5, 67],
+    outpost: [97, 52, 12, 8, 103],
+    hall: [75, 6, 20, 10, 85],
+  };
+  const walkable = town.reachable(town.entry("from_farm")!);
+
+  it("puts every lot and its door at the table's tiles, with a road tile directly south", () => {
+    expect(lots.map((l) => l.id.slice(4)).sort()).toEqual(
+      Object.keys(PLAN).sort(),
+    );
+    for (const [id, [x, y, w, h, dx]] of Object.entries(PLAN)) {
+      const lot = region(`lot-${id}`);
+      expect([lot.x, lot.y, lot.w, lot.h], id).toEqual([x, y, w, h]);
+      const door = town.exits.find((e) => e.id === id)!;
+      expect([door.x, door.y], id).toEqual([dx, y + h - 1]);
+      expect(town.isBlocked(dx, y + h - 1), id).toBe(false);
+      expect(town.isPath(dx, y + h), id).toBe(true);
+      const entry = town.entry(`from_${id}`)!;
+      expect([entry.x, entry.y], id).toEqual([dx, y + h]);
+    }
+  });
+
+  it("reaches every door on foot from the farm exit", () => {
+    for (const [id, [, y, , h, dx]] of Object.entries(PLAN))
+      expect(walkable.has(`${dx},${y + h}`), id).toBe(true);
+  });
+
+  it("sets the yard, the forecourt and the island avenue as drawn", () => {
+    const yard = region("stall-yard");
+    expect([yard.x, yard.y, yard.w, yard.h]).toEqual([86, 52, 11, 8]);
+    const fc = region("forecourt");
+    expect([fc.x, fc.y, fc.w, fc.h]).toEqual([77, 16, 16, 3]);
+    for (const [x, y] of inside(fc)) expect(town.isPath(x, y)).toBe(true);
+    for (const y of [19, 40, 76]) {
+      expect(town.isPath(83, y)).toBe(true);
+      expect(town.isPath(85, y)).toBe(true);
+      expect(town.isPath(82, y)).toBe(false);
+      expect(town.isPath(86, y)).toBe(false);
+    }
+    // The north street starts at the library and the south street at the west avenue.
+    expect(town.isPath(14, 30)).toBe(false);
+    expect(town.isPath(15, 30)).toBe(true);
+    expect(town.isPath(29, 91)).toBe(false);
+    expect(town.isPath(30, 91)).toBe(true);
+    // Every cosmetic tree stands clear of the new roads and lots.
+    for (const t of town.trees) expect(town.isPath(t.x, t.y)).toBe(false);
   });
 });

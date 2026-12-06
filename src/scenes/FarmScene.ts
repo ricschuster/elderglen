@@ -128,6 +128,7 @@ import {
 import { CanopyFade, FadeLayer } from "./canopy";
 import { TOUCH_KEY_DATA, TouchMotion } from "./touch";
 import { Ambient, ambientSourcesOf } from "./ambient";
+import { MillWheel } from "./mill-wheel";
 import { SoilWear } from "./soilwear";
 import { soilLayerOf } from "./soil-layer";
 import { tileKey } from "../core/tilekey";
@@ -501,6 +502,8 @@ export class FarmScene extends Phaser.Scene {
   touch = new TouchMotion((image) => this.uiCamera.ignore(image));
   /** Water glints, bobbing pads, butterflies and birds (note 119 step 11.7b, look only). */
   ambient = new Ambient((image) => this.uiCamera.ignore(image));
+  /** The sawmill's turning water wheel in the village river (note 126, WH1, look only). */
+  millWheel = new MillWheel((image) => this.uiCamera.ignore(image));
   ground!: Phaser.GameObjects.Graphics;
   /** The light layer: glow rings of placed lights and the worn ring (note 89). */
   private glow!: Phaser.GameObjects.Graphics;
@@ -797,6 +800,12 @@ export class FarmScene extends Phaser.Scene {
     // its sources (a farm map in spring with the glimpse art on).
     this.ambient.load(this, ambientSourcesOf(this));
     this.touch.setWind(this.ambient.windField());
+    this.millWheel.load(
+      this,
+      this.map.regions,
+      this.map.tileSize,
+      dateOf(this.state.day.clock.day).season,
+    );
     this.wash = this.add.graphics().setDepth(DEPTH.decal + 1);
     world.push(this.ground, this.wash);
     // A floor made in dangerous mode takes a red tint over the ground (placeholder).
@@ -1873,6 +1882,7 @@ export class FarmScene extends Phaser.Scene {
     this.touch.touch(keys, now, dir);
     this.fadeLayer.refresh(this.touch.update(now, this.cameras.main.worldView));
     this.wearOf()?.update(now);
+    this.millWheel.update(now);
     this.ambient.update(
       now,
       this.state.day.clock.minutes,

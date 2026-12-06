@@ -1,0 +1,23 @@
+{
+  "cell": [80, 48],
+  "names": [
+    "mill-wheel-summer-0",
+    "mill-wheel-summer-1",
+    "mill-wheel-summer-2",
+    "mill-wheel-summer-3",
+    "mill-wheel-summer-4",
+    "mill-wheel-summer-5",
+    "mill-wheel-summer-6",
+    "mill-wheel-summer-7"
+  ],
+  "anchors": {
+    "mill-wheel-summer-0": [32, 47],
+    "mill-wheel-summer-1": [32, 47],
+    "mill-wheel-summer-2": [32, 47],
+    "mill-wheel-summer-3": [32, 47],
+    "mill-wheel-summer-4": [32, 47],
+    "mill-wheel-summer-5": [32, 47],
+    "mill-wheel-summer-6": [32, 47],
+    "mill-wheel-summer-7": [32, 47]
+  }
+}

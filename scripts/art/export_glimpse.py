@@ -223,6 +223,38 @@ BUILDINGS = [
     # Note 126 IN1: the inn and kitchen (inn-seed.py), 240 by 232, anchored at the bottom centre
     # (the door's foot); winter sibling by source().
     ("inn-spring", "objects/inn.png", (120, 231)),
+    # Note 126 OU1: the Outpost (outpost-shape-pass.py), 192 by 168 (the 12 tile lot), the building
+    # only (the stall yard is its own picture), anchored at the door's foot (104, 167), the stone
+    # step's bottom row;
+    # winter sibling by source().
+    ("outpost-spring", "objects/outpost.png", (104, 167)),
+    # Note 126 LB1: the dwarf library (library-seed.py, MB2b L1), 160 by 176 (the 10 tile lot),
+    # anchored at the door's foot (88, 175); winter sibling by source().
+    ("library-spring", "objects/library.png", (88, 175)),
+    # Note 126 HL1: the elf healer (healer-seed.py, MB2 healer), 160 by 200 (the 10 tile lot),
+    # anchored at the door's foot step (88, 179); winter sibling by source().
+    ("healer-spring", "objects/healer.png", (88, 179)),
+    # Note 126 ST1: the Brimmer general store (store-seed.py, MB3 store), 160 by 168 (the 10 tile
+    # lot), anchored at the door's foot step (88, 167); winter sibling by source().
+    ("store-spring", "objects/store.png", (88, 167)),
+    # Note 126 HT1: the Brimmer hatter (hatter-seed.py, MB3 hatter), 160 by 168 (the 10 tile
+    # lot), anchored at the door's foot step (88, 167); winter sibling by source().
+    ("hatter-spring", "objects/hatter.png", (88, 167)),
+    # Note 126 SM1: the Brimmer smithy (smithy-seed.py, MB3 smithy), 160 by 168 (the 10 tile
+    # lot), anchored at the door's foot step (88, 167); winter sibling by source().
+    ("smithy-spring", "objects/smithy.png", (88, 167)),
+    # Note 126 SW1: the Brimmer sawmill (sawmill-seed.py, MB3 sawmill), 224 by 208 (the 14 tile
+    # lot), anchored at the door's foot step (120, 207); winter sibling by source().
+    ("sawmill-spring", "objects/sawmill.png", (120, 207)),
+    # Note 126 BY1: the Brimmer young adults' burrow (burrow-young-seed.py, MB3 young), 96 by 88
+    # (the 6 tile lot), anchored at the door's foot step (56, 87); winter sibling by source().
+    ("burrow-young-spring", "objects/burrow-young.png", (56, 87)),
+    # Note 126 BR1: the Brimmer retired couple's burrow (burrow-retired-seed.py, MB3 retired), 96 by 88,
+    # anchored at the door's foot step (56, 87); winter sibling by source().
+    ("burrow-retired-spring", "objects/burrow-retired.png", (56, 87)),
+    # Note 126 BG1: the Brimmer gardener's burrow (burrow-gardener-seed.py, MB3 gardener), 96 by 86
+    # (the 6 tile lot), anchored at the door's foot step (56, 85); winter sibling by source().
+    ("burrow-gardener-spring", "objects/burrow-gardener.png", (56, 85)),
     ("long-table-ruined-spring", "objects/long-table-ruined.png", (144, 211)),
     ("long-table-restored-spring", "objects/long-table-restored.png", (144, 211)),
     # Note 126 LT2: the granary wing (long-table-wing-seed.py), 80 by 108, anchored at the
@@ -233,6 +265,10 @@ BUILDINGS = [
     ("long-table-forecourt-ruined-spring", "objects/long-table-forecourt-ruined.png", (128, 47)),
     ("long-table-forecourt-restored-spring", "objects/long-table-forecourt-restored.png", (128, 47)),
 ]
+# Note 126 WH1: the sawmill's water wheel (mill-wheel-seed.py, mill-wheel-shape-pass.py), eight
+# frames of one turn of a paddle pitch, 80 by 48 each, anchored at the bottom left corner of the
+# `mill-wheel` region (32, 47); keys `mill-wheel-spring-0` to `-7`; winter siblings by source().
+WHEEL = [(f"mill-wheel-spring-{k}", f"objects/mill-wheel-{k}.png", (32, 47)) for k in range(8)]
 # The greenhouse (step 11.1): the day 1 ruin and the house the Larder reward repairs.
 GREENHOUSE = [
     ("building-greenhouse-ruin-spring", "objects/greenhouse-ruin.png", (48, 75)),
@@ -879,6 +915,7 @@ def export(pal):
     objects("trees", "young-spring", young, pal)
     objects("buildings", "buildings-spring", BUILDINGS, pal)
     objects("buildings", "greenhouse-spring", GREENHOUSE, pal)
+    objects("buildings", "mill-wheel-spring", WHEEL, pal)
     clutter = []
     for key, src in CLUTTER:
         h, w = px.read_indexed(source(src)).shape

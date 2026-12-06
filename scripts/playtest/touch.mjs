@@ -519,7 +519,7 @@ function interior(id) {
 
 async function shopByTouch() {
   const store = interior("general-store");
-  await walkTo(22, 29);
+  await walkTo(49, 60);
   await faceTo("up");
   await actTool();
   await sleepMs(900);
@@ -576,7 +576,7 @@ await sleepMs(900);
 if ((await bot.dbg()).map !== "hearthwell")
   finding("Action on the farm's east exit did not reach Hearthwell");
 await shopByTouch();
-await walkTo(99, 60);
+await walkTo(85, 16);
 await faceTo("up");
 await actTool();
 await sleepMs(900);

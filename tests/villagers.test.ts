@@ -305,8 +305,8 @@ describe("schedule engine", () => {
   it("resolves places to maps and tiles, marking stand-ins", () => {
     expect(resolvePlace("hw:store")).toMatchObject({
       map: "hearthwell",
-      x: 22,
-      y: 28,
+      x: 49,
+      y: 59,
       placeholder: false,
       indoors: false,
     });

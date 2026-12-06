@@ -39,15 +39,45 @@ const bridgeMock =
         .toString("base64");
 // The camera's centre in world pixels: the library (lot x 36 to 46) on the west bank, the
 // river and the middle bridge, the square (x 64 to 80, y 54 to 70) to the east.
-// KF_CAM=hall moves it to the hall (lot x 91 to 106, y 50 to 59) east of the square.
+// KF_CAM=hall moves it to the hall (note 127 lot x 75 to 94, y 6 to 15, door (85, 15)) at the
+// head of the island avenue; KF_CAM=outpost to the Outpost (lot x 97 to 108, y 52 to 59).
 const KF_HALL = process.env.KF_HALL === "restored" ? "restored" : "ruined";
+// KF_CAM=library moves it to the library (note 127 lot x 17 to 26, y 21 to 28, door (22, 28)).
+// KF_CAM=healer moves it to the elf healer (note 127 lot x 45 to 54, y 82 to 89, door (50, 89)).
+// KF_CAM=store moves it to the general store (lot x 44 to 53, y 52 to 59, door (49, 59)).
+// KF_CAM=hatter moves it to the hatter (lot x 18 to 27, y 52 to 59, door (23, 59)).
+// KF_CAM=smithy moves it to the smithy (lot x 39 to 48, y 21 to 28, door (44, 28)).
+// KF_CAM=sawmill moves it to the sawmill (lot x 42 to 55, y 66 to 75, door (49, 75)).
+// KF_CAM=burrowyoung moves it to the young adults' burrow (lot x 35 to 40, y 55 to 59, door (38, 59)).
+// KF_CAM=burrowgardener moves it to the gardener's burrow (lot x 66 to 71, y 24 to 28, door (69, 28)).
+// KF_CAM=burrowretired moves it to the retired couple's burrow (lot x 64 to 69, y 80 to 84, door (67, 84)).
 // KF_CAM=inn moves it to the inn (lot x 65 to 78, y 44 to 53) on the square's north edge.
 const CENTRE =
   process.env.KF_CAM === "hall"
-    ? [1592, 880]
+    ? [1368, 210]
     : process.env.KF_CAM === "inn"
       ? [1160, 820]
-      : [960, 970];
+      : process.env.KF_CAM === "outpost"
+        ? [1640, 890]
+        : process.env.KF_CAM === "library"
+          ? [352, 400]
+          : process.env.KF_CAM === "healer"
+            ? [800, 1312]
+            : process.env.KF_CAM === "store"
+              ? [784, 896]
+              : process.env.KF_CAM === "hatter"
+                ? [368, 896]
+                : process.env.KF_CAM === "smithy"
+                  ? [712, 400]
+                  : process.env.KF_CAM === "sawmill"
+                    ? [784, 1136]
+                    : process.env.KF_CAM === "burrowyoung"
+                      ? [608, 920]
+                      : process.env.KF_CAM === "burrowgardener"
+                        ? [1112, 440]
+                        : process.env.KF_CAM === "burrowretired"
+                          ? [1080, 1300]
+                          : [960, 970];
 // Each frame gets its own browser: the first visit to a map seeds its trees into the save,
 // so the target's map edits must come before the target's first visit.
 let b;
@@ -162,34 +192,32 @@ const edits = await p.evaluate(async () => {
       wet++;
     }
   // The lot placeholders (wall, roof, door tiles) cleared where a cottage picture stands.
-  const lots = [
-    [36, 52, 10, 8],
-    [37, 66, 14, 10],
-    // LT1: the hall lot grows from 14 to 16 tiles (note 126), the Long Table's width.
-    [91, 50, 16, 10],
-    // LT2: the granary wing stands flush west of the hall (x 87 to 90).
-    [86, 50, 5, 10],
-  ];
+  const lots = [[42, 66, 14, 10]];
   for (const [x0, y0, w, h] of lots)
     for (let y = y0; y < y0 + h; y++)
       for (let x = x0; x < x0 + w; x++) objects[y * W + x] = 0;
-  // IN1: the inn's lot (note 127: x 65 to 78, y 44 to 53) is grassed in this frame only, so the
-  // inn stands clean (road and water tiles stay); the map JSON is untouched.
-  for (let y = 44; y <= 53; y++)
-    for (let x = 65; x <= 78; x++) {
-      objects[y * W + x] = 0;
-      if (ground[y * W + x] !== 4) ground[y * W + x] = 1;
-    }
-  // LT2: the hall and its wing cross the island avenue (x 87 to 89), so in this frame only
-  // the avenue's road tiles move to x 83 to 85 (the town plan puts it at x 83); the cross
-  // road (rows 60 to 64) keeps its tiles. The map JSON is untouched.
-  for (let y = 0; y < json.height; y++) {
-    if (y >= 60 && y <= 64) continue;
-    for (let x = 87; x <= 89; x++)
-      if (ground[y * W + x] === 3) ground[y * W + x - 4] = 3;
-    for (let x = 87; x <= 89; x++)
-      if (ground[y * W + x] === 3) ground[y * W + x] = 1;
-  }
+  // The map now carries note 127 (the town plan). The inn (65, 44, 14 by 10), the hall
+  // (75, 6, 20 by 10) the Outpost (97, 52, 12 by 8) and the library (17, 21, 10 by 8) lots are grassed in this frame only, so
+  // each picture stands clean (road and water tiles stay); the map JSON is untouched.
+  for (const [x0, y0, w, h] of [
+    [65, 44, 14, 10],
+    [75, 6, 20, 10],
+    [97, 52, 12, 8],
+    [17, 21, 10, 8],
+    [45, 82, 10, 8],
+    [44, 52, 10, 8],
+    [18, 52, 10, 8],
+    [39, 21, 10, 8],
+    [42, 66, 14, 10],
+    [35, 55, 6, 5],
+    [64, 80, 6, 5],
+    [66, 24, 6, 5],
+  ])
+    for (let y = y0; y < y0 + h; y++)
+      for (let x = x0; x < x0 + w; x++) {
+        objects[y * W + x] = 0;
+        if (ground[y * W + x] !== 4) ground[y * W + x] = 1;
+      }
   // K5: a few clumps, not scattered trees: the square's oak, a stand on the north east
   // corner of the square, one between the library and the river, birches south west.
   const trees = [
@@ -325,51 +353,256 @@ const report = await p.evaluate(
       if (w) ui.ignore(footShadow(s, x, y - 1, w));
       return im;
     };
-    // The library: the two storey cottage, its cob washed a pale ochre. Door on (41, 59).
-    const lib = recolour(
-      "building-cottage-spring",
-      "kf-library",
-      [1.0, 0.93, 0.78],
-      false,
-    );
-    place(lib, 41 * 16 + 8, 60 * 16, 144);
-    // The sawmill: the low cottage turned round, its cob a dusty rose, with the woodpile and
-    // logs of the farm's own objects in its yard.
-    const mill = recolour(
-      "building-cottage-low-spring",
-      "kf-sawmill",
-      [1.0, 0.88, 0.84],
-      true,
-    );
-    place(mill, 44 * 16, 76 * 16, 144);
-    // LT1: the Long Table on the hall lot, 288 by 212, foot on the lot's south edge (row 60),
-    // its door over the hall door tile (99, 59). Ruined or restored by KF_HALL.
+    // LB1: the dwarf library on its lot (note 127: 17, 21, 10 by 8), door tile (22, 28), foot on
+    // row 29. The picture is 160 wide (the lot) with its door at x 88, so it is centred on the
+    // door tile's west edge (x 22 * 16) and spans x 17 to 26.
+    if (g.textures.exists("library-spring"))
+      place("library-spring", 22 * 16, 29 * 16, 142);
+    // HL1: the elf healer on its lot (note 127: 45, 82, 10 by 8), door tile (50, 89), foot on
+    // row 90. The picture is 160 wide (the lot) with its door at x 88, so it is centred on the
+    // door tile's centre (x 50 * 16 + 8) and spans x 45 to 54.
+    if (g.textures.exists("healer-spring")) {
+      place("healer-spring", 50 * 16 + 8, 90 * 16, 0);
+      // HL1b: no foot rectangle; a soft shadow hugging the herb wall's curve (the picture's wall
+      // is a half ellipse, 54 each side, centre (88, 172), 17 deep, the door gap 10 each side).
+      const cv = document.createElement("canvas");
+      cv.width = 160;
+      cv.height = 32;
+      const cx = cv.getContext("2d");
+      for (let u = 28; u <= 148; u++) {
+        const dx = u - 88;
+        const arc =
+          Math.abs(dx) < 10 ? 0 : Math.sqrt(Math.max(0, 1 - (dx / 54) ** 2));
+        const vb = Math.round(172 + 17 * arc + 5);
+        for (let v = 177; v <= vb + 4; v++) {
+          const a = v <= vb ? 0.26 : [0.2, 0.14, 0.08, 0.04][v - vb - 1];
+          const edge = Math.min(u - 28, 148 - u);
+          cx.fillStyle = `rgba(38, 54, 78, ${(a * Math.min(1, (edge + 1) / 4)).toFixed(3)})`;
+          cx.fillRect(u, v - 176, 1, 1);
+        }
+      }
+      g.textures.addCanvas("kf-healer-shadow", cv);
+      const sh = s.add
+        .image(808 - 80, 1440 - 200 + 176, "kf-healer-shadow")
+        .setOrigin(0, 0)
+        .setDepth(DEPTH.decal + 0.5);
+      ui.ignore(sh);
+    }
+    // ST1: the general store on its lot (note 127: 44, 52, 10 by 8), door tile (49, 59), foot on
+    // row 60. The picture is 160 wide (the lot) with its door at x 88, so it is centred on the
+    // door tile's centre (x 49 * 16 + 8) and spans x 44 to 53. A soft shadow under the shopfront
+    // (facade 3 to 156), rounded at the ends and fading down, with no hard rectangle.
+    if (g.textures.exists("store-spring")) {
+      place("store-spring", 49 * 16 + 8, 60 * 16, 0);
+      const cv = document.createElement("canvas");
+      cv.width = 160;
+      cv.height = 8;
+      const cx = cv.getContext("2d");
+      for (let u = 3; u <= 156; u++) {
+        const edge = Math.min(u - 3, 156 - u);
+        const rows = edge < 3 ? 2 + edge : 6;
+        for (let v = 0; v < rows; v++) {
+          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+          cx.fillRect(u, v, 1, 1);
+        }
+      }
+      g.textures.addCanvas("kf-store-shadow", cv);
+      const sh = s.add
+        .image(49 * 16 + 8 - 88, 60 * 16, "kf-store-shadow")
+        .setOrigin(0, 0)
+        .setDepth(DEPTH.decal + 0.5);
+      ui.ignore(sh);
+    }
+    // HT1: the hatter on its lot (note 127: 18, 52, 10 by 8), door tile (23, 59), foot on row 60.
+    // The picture is 160 wide (the lot) with its door at x 88, so it is centred on the door
+    // tile's centre (x 23 * 16 + 8) and spans x 18 to 27. A soft shadow under the shopfront
+    // (facade 3 to 156), rounded at the ends and fading down, with no hard rectangle.
+    if (g.textures.exists("hatter-spring")) {
+      place("hatter-spring", 23 * 16 + 8, 60 * 16, 0);
+      const cv = document.createElement("canvas");
+      cv.width = 160;
+      cv.height = 8;
+      const cx = cv.getContext("2d");
+      for (let u = 3; u <= 156; u++) {
+        const edge = Math.min(u - 3, 156 - u);
+        const rows = edge < 3 ? 2 + edge : 6;
+        for (let v = 0; v < rows; v++) {
+          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+          cx.fillRect(u, v, 1, 1);
+        }
+      }
+      g.textures.addCanvas("kf-hatter-shadow", cv);
+      const sh = s.add
+        .image(23 * 16 + 8 - 88, 60 * 16, "kf-hatter-shadow")
+        .setOrigin(0, 0)
+        .setDepth(DEPTH.decal + 0.5);
+      ui.ignore(sh);
+    }
+    // SM1: the smithy on its lot (note 127: 39, 21, 10 by 8), door tile (44, 28), foot on row 29.
+    // The picture is 160 wide (the lot) with its door at x 88, so it is centred on the door
+    // tile's centre (x 44 * 16 + 8). A soft foot shadow under the facade (3 to 156).
+    if (g.textures.exists("smithy-spring")) {
+      place("smithy-spring", 44 * 16 + 8, 29 * 16, 0);
+      const cv = document.createElement("canvas");
+      cv.width = 160;
+      cv.height = 8;
+      const cx = cv.getContext("2d");
+      for (let u = 3; u <= 156; u++) {
+        const edge = Math.min(u - 3, 156 - u);
+        const rows = edge < 3 ? 2 + edge : 6;
+        for (let v = 0; v < rows; v++) {
+          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+          cx.fillRect(u, v, 1, 1);
+        }
+      }
+      g.textures.addCanvas("kf-smithy-shadow", cv);
+      const sh = s.add
+        .image(44 * 16 + 8 - 88, 29 * 16, "kf-smithy-shadow")
+        .setOrigin(0, 0)
+        .setDepth(DEPTH.decal + 0.5);
+      ui.ignore(sh);
+    }
+    // SW1: the sawmill on its lot (note 127: 42, 66, 14 by 10, moved east 2026-12-06), door tile (49, 75), foot on row 76.
+    // The picture is 224 wide (the lot) with its door at x 120, so it is centred on the door
+    // tile's centre (x 49 * 16 + 8). A soft foot shadow under the facade (12 to 204).
+    if (g.textures.exists("sawmill-spring")) {
+      place("sawmill-spring", 49 * 16 + 8, 76 * 16, 144);
+      const cv = document.createElement("canvas");
+      cv.width = 224;
+      cv.height = 8;
+      const cx = cv.getContext("2d");
+      for (let u = 12; u <= 204; u++) {
+        const edge = Math.min(u - 12, 204 - u);
+        const rows = edge < 3 ? 2 + edge : 6;
+        for (let v = 0; v < rows; v++) {
+          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+          cx.fillRect(u, v, 1, 1);
+        }
+      }
+      g.textures.addCanvas("kf-sawmill-shadow", cv);
+      const sh = s.add
+        .image(49 * 16 + 8 - 120, 76 * 16, "kf-sawmill-shadow")
+        .setOrigin(0, 0)
+        .setDepth(DEPTH.decal + 0.5);
+      ui.ignore(sh);
+    }
+    // WH1: the sawmill's water wheel in the river (region mill-wheel, tile 56, 67, 3 by 3),
+    // anchored at the region's bottom left corner (x 896, foot row 1120); the loop's frames
+    // are swapped about 7 times a second, as the game's MillWheel does.
+    if (g.textures.exists("mill-wheel-spring-0")) {
+      const wheel = s.add
+        .image(56 * 16, 70 * 16, "mill-wheel-spring-0")
+        .setOrigin(32 / 80, 1)
+        .setDepth(sortDepth(70 * 16));
+      ui.ignore(wheel);
+      let wf = 0;
+      setInterval(() => wheel.setTexture(`mill-wheel-spring-${wf++ % 8}`), 143);
+    }
+    // BY1: the young adults' burrow on its lot (note 127: 35, 55, 6 by 5), door tile (38, 59),
+    // foot on row 60. The picture is 96 wide (the lot) with its door at x 56, so it is centred
+    // on the door tile's centre (x 38 * 16 + 8). A soft foot shadow under the house (24 to 86).
+    if (g.textures.exists("burrow-young-spring")) {
+      place("burrow-young-spring", 38 * 16 + 8, 60 * 16, 0);
+      const cv = document.createElement("canvas");
+      cv.width = 96;
+      cv.height = 8;
+      const cx = cv.getContext("2d");
+      for (let u = 24; u <= 86; u++) {
+        const edge = Math.min(u - 24, 86 - u);
+        const rows = edge < 3 ? 2 + edge : 6;
+        for (let v = 0; v < rows; v++) {
+          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+          cx.fillRect(u, v, 1, 1);
+        }
+      }
+      g.textures.addCanvas("kf-burrow-young-shadow", cv);
+      const sh = s.add
+        .image(38 * 16 + 8 - 56, 60 * 16, "kf-burrow-young-shadow")
+        .setOrigin(0, 0)
+        .setDepth(DEPTH.decal + 0.5);
+      ui.ignore(sh);
+    }
+    // BG1: the gardener's burrow on its lot (note 127: 66, 24, 6 by 5), door tile (69, 28), foot
+    // on row 29. The picture is 96 wide (the lot) with its door at x 56, so it is centred on the
+    // door tile's centre (x 69 * 16 + 8). A soft foot shadow under the house (16 to 95).
+    if (g.textures.exists("burrow-gardener-spring")) {
+      place("burrow-gardener-spring", 69 * 16 + 8, 29 * 16, 0);
+      const cv = document.createElement("canvas");
+      cv.width = 96;
+      cv.height = 8;
+      const cx = cv.getContext("2d");
+      for (let u = 17; u <= 95; u++) {
+        const edge = Math.min(u - 17, 95 - u);
+        const rows = edge < 3 ? 2 + edge : 6;
+        for (let v = 0; v < rows; v++) {
+          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+          cx.fillRect(u, v, 1, 1);
+        }
+      }
+      g.textures.addCanvas("kf-burrow-gardener-shadow", cv);
+      const sh = s.add
+        .image(69 * 16 + 8 - 56, 29 * 16, "kf-burrow-gardener-shadow")
+        .setOrigin(0, 0)
+        .setDepth(DEPTH.decal + 0.5);
+      ui.ignore(sh);
+    }
+    // BR1: the retired couple's burrow on its lot (note 127: 64, 80, 6 by 5), door tile (67, 84),
+    // foot on row 85. The picture is 96 wide (the lot) with its door at x 56, so it is centred
+    // on the door tile's centre (x 67 * 16 + 8). A soft foot shadow under the house (20 to 92).
+    if (g.textures.exists("burrow-retired-spring")) {
+      place("burrow-retired-spring", 67 * 16 + 8, 85 * 16, 0);
+      const cv = document.createElement("canvas");
+      cv.width = 96;
+      cv.height = 8;
+      const cx = cv.getContext("2d");
+      for (let u = 20; u <= 92; u++) {
+        const edge = Math.min(u - 20, 92 - u);
+        const rows = edge < 3 ? 2 + edge : 6;
+        for (let v = 0; v < rows; v++) {
+          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+          cx.fillRect(u, v, 1, 1);
+        }
+      }
+      g.textures.addCanvas("kf-burrow-retired-shadow", cv);
+      const sh = s.add
+        .image(67 * 16 + 8 - 56, 85 * 16, "kf-burrow-retired-shadow")
+        .setOrigin(0, 0)
+        .setDepth(DEPTH.decal + 0.5);
+      ui.ignore(sh);
+    }
+    // LT1: the Long Table on the hall lot (note 127: 75, 6, 20 by 10), 288 by 212, foot on the
+    // lot's south edge (row 16), its door over the hall door tile (85, 15). Ruined or restored by
+    // KF_HALL.
     const hallKey = `long-table-${KF_HALL}-spring`;
     // LT2: the forecourt under the hall (ground level, over the ground, 16 by 3 tiles from the
-    // hall's foot row) and the wing flush to its west: the wing picture (centred 40 px west of its right edge) ends 22 px inside the
-    // hall picture's left edge (hall left x 1448), same foot row, a little lower than the hall.
-    // LT2b: the court's three rows must not cover the cross road (rows 60 to 64), so in this frame
-    // only the hall group stands three rows (48 px) north, the court's foot on the road's edge.
-    const LT_LIFT = 48;
+    // hall's foot row, note 127 forecourt 77, 16) and the wing flush to its west: the wing
+    // picture (centred 40 px west of its right edge) ends 22 px inside the hall picture's left
+    // edge, same foot row, a little lower than the hall.
+    const HX = 85.5 * 16;
     const courtKey = `long-table-forecourt-${KF_HALL}-spring`;
     if (g.textures.exists(courtKey))
-      place(courtKey, 99.5 * 16, 63 * 16 - LT_LIFT).setDepth(DEPTH.decal + 1);
+      place(courtKey, HX, 19 * 16).setDepth(DEPTH.decal + 1);
     // IN1: the inn on its lot, door tile (72, 53), foot on the lot's south edge (row 54).
     if (g.textures.exists("inn-spring"))
       place("inn-spring", 72.5 * 16, 54 * 16, 200);
+    // OU1: the Outpost on its lot (note 127: 97, 52, 12 by 8), door tile (103, 59), foot on row
+    // 60. The picture is 192 wide (the lot) with its door at x 104, so it is centred 8 px west of
+    // the door tile's centre and spans x 97 to 108.
+    if (g.textures.exists("outpost-spring"))
+      place("outpost-spring", 103 * 16, 60 * 16, 190);
     const wingKey = `long-table-wing-${KF_HALL}-spring`;
     if (g.textures.exists(wingKey))
-      place(wingKey, 99.5 * 16 - 144 + 22 - 40, 60 * 16 - LT_LIFT, 60).setDepth(
-        sortDepth(60 * 16 - LT_LIFT - 4),
+      place(wingKey, HX - 144 + 22 - 40, 16 * 16, 60).setDepth(
+        sortDepth(16 * 16 - 4),
       );
-    if (g.textures.exists(hallKey))
-      place(hallKey, 99.5 * 16, 60 * 16 - LT_LIFT, 270);
-    for (const [k, x, y] of [
-      ["woodpile-spring", 53 * 16, 69 * 16],
-      ["woodpile-spring", 54 * 16 + 10, 70 * 16 + 4],
-      ["stump-felled-spring", 52 * 16 + 4, 71 * 16 + 6],
-    ])
-      if (g.textures.exists(k)) place(k, x, y, 18).setDepth(sortDepth(y));
+    if (g.textures.exists(hallKey)) place(hallKey, HX, 16 * 16, 270);
     // BR1: the timber road bridge over the river's middle crossing (road rows 60 to 64, water
     // x 56 to 62, plus half a tile of bank each side): the picture is 128 by 92, its far rail
     // top on the road's north edge (y 960), so its foot is at y 1047. Flat on the ground, under
@@ -412,6 +645,13 @@ const report = await p.evaluate(
     for (const [tx, ty, kind] of window.__kfTrees ?? []) {
       const k = `tree-${kind}-grown-spring`;
       if (!g.textures.exists(k)) continue;
+      // ST1b: no tree marker on the general store's lot (44 to 53, 52 to 59): its crown showed
+      // as a dark outline over the mound. Dropped in the frame only, the map json is untouched.
+      if (tx >= 44 && tx <= 53 && ty >= 52 && ty <= 59) continue;
+      // BR1: the same for the retired burrow's lot (64 to 69, 80 to 84).
+      if (tx >= 64 && tx <= 69 && ty >= 80 && ty <= 84) continue;
+      // BG1: likewise none on the gardener's burrow lot (66 to 71, 24 to 28).
+      if (tx >= 66 && tx <= 71 && ty >= 24 && ty <= 28) continue;
       const x = (tx + 0.5) * 16;
       const y = (ty + 1) * 16;
       place(k, x, y, 0);

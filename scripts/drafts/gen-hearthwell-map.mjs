@@ -64,12 +64,14 @@ const road = (x0, y0, x1, y1) =>
     collision[idx(x, y)] = 0;
     paths[idx(x, y)] = PATH;
   });
-road(0, 29, 89, 31); // north street, west bank, bridge and the island road
+road(15, 29, 85, 31); // north street, library to the island avenue (note 127)
 road(0, 60, 108, 64); // middle street, the cart road, to the broken bridge
-road(0, 90, 70, 92); // south street, bridge and a stub into the green
+road(30, 90, 70, 92); // south street, west avenue to the green (note 127)
 road(30, 29, 32, 108); // the west bank avenue
 road(50, 0, 52, 28); // the river road to the Mountain
-road(87, 13, 89, 76); // the island avenue, Outpost to green
+road(83, 19, 85, 76); // the island avenue, forecourt to green (note 127)
+road(77, 16, 92, 18); // the hall forecourt
+road(71, 54, 73, 59); // the inn door to the cart road
 road(31, 76, 55, 77); // the sawmill lane
 road(30, 107, 76, 108); // the south road to the delta exit
 road(0, 58, 4, 59); // the farm road
@@ -78,19 +80,19 @@ road(64, 85, 70, 85); // the retired couple's footpath
 // ---- reserved lots (footprints), with the door on the bottom row and the
 // entry one tile below it. Interiors and buildings are #645 and #646.
 const LOTS = [
-  // id, x, y, w, h, door x
-  ["general-store", 17, 21, 10, 8, 22],
-  ["healer", 36, 21, 10, 8, 41],
-  ["inn", 15, 50, 14, 10, 22],
-  ["library", 36, 52, 10, 8, 41],
-  ["burrow-young", 5, 55, 6, 5, 8],
-  ["sawmill", 37, 66, 14, 10, 48],
-  ["smithy", 17, 82, 10, 8, 22],
-  ["hatter", 36, 82, 10, 8, 41],
-  ["burrow-gardener", 66, 24, 6, 5, 68],
-  ["outpost", 82, 5, 12, 8, 88],
-  ["hall", 92, 50, 14, 10, 99],
-  ["burrow-retired", 64, 80, 6, 5, 66],
+  // id, x, y, w, h, door x (note 127)
+  ["general-store", 44, 52, 10, 8, 49],
+  ["hatter", 18, 52, 10, 8, 23],
+  ["burrow-young", 35, 55, 6, 5, 38],
+  ["smithy", 39, 21, 10, 8, 44],
+  ["library", 17, 21, 10, 8, 22],
+  ["sawmill", 42, 66, 14, 10, 49],
+  ["healer", 45, 82, 10, 8, 50],
+  ["inn", 65, 44, 14, 10, 72],
+  ["burrow-gardener", 66, 24, 6, 5, 69],
+  ["burrow-retired", 64, 80, 6, 5, 67],
+  ["outpost", 97, 52, 12, 8, 103],
+  ["hall", 75, 6, 20, 10, 85],
 ];
 
 // ---- markers.
@@ -140,8 +142,8 @@ region("town-square", 64, 54, 17, 17);
 region("cart-stop", 66, 58, 1, 1);
 region("festival-green", 70, 77, 36, 22);
 region("bandstand", 86, 81, 5, 3);
-region("outpost-yard", 80, 14, 17, 6);
-region("sawmill-yard", 51, 66, 5, 10);
+region("stall-yard", 86, 52, 11, 8);
+region("forecourt", 77, 16, 16, 3);
 region("mill-wheel", 56, 67, 3, 3);
 
 // ---- bridges: path over the water, walkable. (Drawn by the roads above for

@@ -427,6 +427,37 @@ Review picture (not committed): `art-source/build/review/lt2c-long-table-3x.png`
   need the town build's tree plan; the front roof and porch roof share one slate
   teal and read heavy under the bright turf.
 
+### Built: OU1 Outpost seed (2026-12-06)
+
+- **Files:** `art-source/objects/outpost-seed.py` (FROZEN = False; the shape pass OU1b follows and
+  freezes it) writes `outpost.png` and `outpost-winter.png`, 208 by 168, the approved MB2
+  `outpost()` from `scripts/art/mock_buildings.py` unchanged in shape. The mock's two empty
+  stall frames, the hitching rail with its trough and the packed yard lie below the wall (rows
+  164 and down, 200 rows in the mock) and belong to the stall yard (note 127), so the picture is
+  cropped to the building, rows 0 to 167, the dirt cleared and a dark line put under the wall foot.
+- **Sheet key:** `outpost-spring` in `scripts/art/export_glimpse.py`, anchor (93, 167): the
+  door's foot on the step's bottom row (the door is 14 wide at x 86, so the anchor is not the
+  picture's centre 104); winter by the sibling rule. `npm run art:export` changed only
+  `art/buildings/*`.
+- **Winter:** a deep snow cap on the hip roof (6 to 8 rows, lawn ramp, recoloured by the winter
+  palette), the news board roof, the tower parapet merlons, the window sill, the door step and the
+  board's horn sign; no scattered speckle. No window glow change.
+- **Key frame 2:** `KF_CAM=outpost` centres on the Outpost, `outpost-spring` stands on its lot
+  (97, 52, 12 by 8), door tile (103, 59), foot on row 60 (the picture is centred 11 px east of
+  the door tile centre). The hall group moved to note 127's hall lot (75, 6, 20 by 10, door
+  (85, 15), foot row 16, forecourt 77, 16, 16 by 3) with `KF_CAM=hall`; the inn comment and lot
+  are the real map's. The old hall and wing lot clearing and the island avenue road shift are
+  gone; the inn, hall and Outpost lots are grassed in the frame only. No tree plan.
+- **Judgement calls:** the tower is 208 px wide with the wall, so the picture is 16 px wider than
+  the 12 tile lot and its tower overhangs the lot's east edge by about two tiles (in the frame
+  the tower's foot meets the river bank); the roof ramp is the brick red `roof` ramp of the mock,
+  not a slate tone; the old library lot (36, 52) stays in the frame's clearing because the
+  library picture still stands there (the real library lot is at (17, 21)).
+- **Rough spots for OU1b:** the snow cap is a flat band (a tidy edge, no drift on the hips); the
+  door's arch has no hood or snow; the lantern and horn sign are plain; the lantern's glow
+  dither reads as a speckled patch; the roof and tower are flat colour blocks; the tower stands
+  tight to the river and may need a lot or picture adjustment in the town build.
+
 ### Built: IN1b shape pass (2026-12-06)
 
 The inn is reworked and frozen: `FROZEN = True` in `art-source/objects/inn-seed.py`, the two
@@ -464,6 +495,608 @@ Left: the winter roof cap is a broad flat white slab with little form; the earth
 sliver beside the timber (x 232 to 237) is untouched; no snow on the carved apron or the round
 window ledges; the tufts are regular at 3x and could take a hand pass; the key frame's oak at the
 inn's right and the tree clumps still need the town build's tree plan.
+
+### Built: OU1b shape pass (2026-12-06)
+
+The Outpost is reworked and frozen: `FROZEN = True` in `art-source/objects/outpost-seed.py`, the
+two PNGs (`outpost.png`, `outpost-winter.png`) are the source. The pass is one script,
+`art-source/objects/outpost-shape-pass.py`, kept as a record (it reseeds from the mock
+`outpost()` without its roof, lantern and outline, so running it again redoes the whole pass).
+Sheets re-exported; only `art/buildings/*` changed. Review pictures (not committed):
+`art-source/build/review/ou1b-outpost-3x.png` (spring and winter, winter palette applied) and
+`ou1b-keyframe.png` (KF_CAM=outpost).
+
+- **Fits the lot:** the picture is 192 by 168 (the 12 tile lot, x 97 to 108), the arch's centre at
+  picture x 104 (tile 103's centre), anchor (104, 167) in `export_glimpse.py`, key frame placement
+  `103 * 16` (picture centre). Made by deleting columns, not scaling: 34 from the window bay (the
+  glass and one shutter column each side), the wall between the window and the tower, and the
+  tower (body 48 to 34 wide, parapet 56 to 42); six added to the wall between the news board and
+  the arch, which gives the lantern a 17 px bay. In the frame the tower stands fully on grass,
+  west of the river bank.
+- **Roof:** the same brick red, redrawn in tile courses of five rows (shadow row, body, lit lower
+  edge), staggered joints, a few tabs a step off, a lit left hip with a lit hip line, a shaded right
+  hip with a dark hip line, lit and shaded rake edges, a ridge cap, an eave shadow on the wall.
+- **Stone:** each block face (found by flood fill) has a lit top and left, a shaded right and
+  lower edge; the tower's left is lit and its right shaded with the mortar a step darker there;
+  one block in seven is weathered (a step darker, a chipped corner). Dark foot line, shadow under
+  the cornice. Merlons are four stone blocks with lit tops and a course joint on a cornice with
+  a lit lip; the flag is redrawn (lit top, folds, gold band).
+- **Door and lantern:** a stone hood arc over the arch with a lit keystone (it stops short of
+  the window shutter); a clean lantern with a two step amber halo instead of the dither.
+- **Winter:** a drifted cap on the hip roof (thick on the ridge, thinner and scalloped on the
+  hips, rake drifts down both hips, a bank on the eave), drifts on the four merlon tops, the
+  hood arc, sills, the step and the board roof. No speckle.
+
+Judgement calls: the window bay is narrower (nine px of glass) rather than the tower narrower
+still, so the lookout window keeps five or six px of wall each side; the hood is an arc only, no
+jambs, to keep clear of the shutter.
+
+Left: the door hood and the voussoir ring read as one double ring at 1x; the horn sign still floats
+on the roof's lower courses; the news board is untouched; the shaded tower mortar is near black and
+could soften by hand; no snow on the hood's inner ring or the lantern top.
+
+### Owner's look at OU1b (2026-12-06)
+
+The Outpost is approved and locked as shape passed (the 12 tile fit, the slimmer tower and
+the smaller window included). The small left spots above stay for an optional hand pass.
+
+### Built: LB1 library seed (2026-12-06)
+
+- **Files:** `art-source/objects/library-seed.py` (FROZEN = False; the shape pass LB1b follows and
+  freezes it) writes `library.png` and `library-winter.png`, 160 by 176, the owner's MB2b L1
+  `library_l1()` copied into the seed and compacted to the 10 tile lot (note 127: 17, 21, door
+  tile (22, 28)). Review pictures (not committed): `art-source/build/review/lb1-library-3x.png`
+  (spring and winter, winter palette applied) and `lb1-keyframe.png` (`KF_CAM=library`).
+- **Fitting the lot:** the mock was 176 wide with the door at x 88, a wall 160 wide and a roof 168
+  wide. With the door at picture x 88 the right side holds 72 columns, so the building is made
+  symmetric about the door at 71 per side: the roof's slope run is 68 per side (was 80, so the
+  slope is steeper still), the wall and string course run 17 to 159 (were 8 to 167), the windows
+  move in to 42 and 134 (were 40 and 140), the pilasters follow. Nothing is scaled. The left 17
+  columns are empty, so the picture's left edge is the lot's west edge but the wall starts a tile
+  in; the lamp post stays at the door's right as in the mock.
+- **Sheet key:** `library-spring` in `scripts/art/export_glimpse.py`, anchor (88, 175), the door
+  step's bottom row; winter by the sibling rule. No older library key existed (the key frame's
+  library was the recoloured cottage picture). `npm run art:export` changed only `art/buildings/*`.
+- **Winter:** a thick ridge (about 9 rows near the peak) and a cap on both flag slopes with a ragged
+  lower border and an eave drift, the finial, the chimney cap, the gable ring's top, the lintel,
+  the window sills; no scattered speckle.
+- **Key frame 2:** `KF_CAM=library` centres on the lot; `library-spring` stands with its door on
+  tile (22, 28) and its foot on row 29 (centred on x 22 * 16, the picture spans x 17 to 26); the
+  lot is grassed in the frame only (map JSON untouched). The recoloured cottage picture and the
+  old lot's clearing at (36, 52) are gone from the frame.
+- **Rough spots for LB1b:** the flag courses read as one flat band per slope (the right slope is
+  a dark red block); the snow cap has a stair-step lower border on the right slope; the lamp
+  post's top cap has no snow and its amber dither is a speckled patch beside the door; the roof
+  colour is the brick red `roof` ramp, not a stone or slate tone (the gable is stone, the flags
+  should read as stone too); the wall is a plain ashlar with little relief; the 17 px empty strip
+  on the left may take a shrub or be dropped in the town build; the chimney stands tight to the
+  right slope.
+
+### Built: LB1b shape pass (2026-12-06)
+
+The library is reworked and frozen: `FROZEN = True` in `art-source/objects/library-seed.py`, the
+two PNGs (`library.png`, `library-winter.png`) are the source. The pass is one script,
+`art-source/objects/library-shape-pass.py`, kept as a record (it redraws the whole picture, so
+running it again redoes the pass). Width (160), door (x 88) and anchor (88, 175) are unchanged.
+Sheets re-exported; only `art/buildings/*` changed. Review pictures (not committed):
+`art-source/build/review/lb1b-library-3x.png` (spring and winter, winter palette applied) and
+`lb1b-keyframe.png` (KF_CAM=library).
+
+- **Roof flags in stone:** the rake bands are the cool slate `silver` ramp (two to three steps
+  darker than the wall), 15 wide instead of 13, in three courses with staggered flag joints, the
+  left slope lit and the right in shade, a one pixel shadow on the gable under each rake, a
+  carved stone finial (base, neck, ball) on the ridge.
+- **Stone:** exact ashlar (lit top and left edge, shaded right and lower edge, mortar a step
+  darker, about one block in eight weathered), corner quoins a step lighter in alternating long
+  and short blocks, a shadow under the string course, a plinth of darker blocks, a dark foot line.
+- **Gable and lintel:** the ring window has a carved surround (cut line, lit and shaded outer
+  bevel, a band with eight studs, an inner bevel and reveal, a lit cross). The lintel has a lit
+  top, a recessed meander and a shaded under edge with a shadow on the wall. Window frames are
+  lit left and shaded right.
+- **Lamp:** a clean lamp with a solid two step amber halo (the wall stone tinted by its own light,
+  no dither); the red hatched patch is gone.
+- **Left strip:** a carved rune stone (three runes, lit left edge, pecked face) stands at ground
+  level inside the picture, x 2 to 13. The key frame's foot shadow is now 142 wide (the wall,
+  x 17 to 159), so the dark block left of the wall is gone (`keyframe-village.mjs`).
+- **Chimney:** moved four columns right (x 118) so it clears the right slope, lit on the left
+  and shaded on the right, a lipped cap with a dark flue.
+- **Winter:** a cap on both flag slopes, thick at the ridge (about 11 rows) and thinner toward
+  the eave, a smooth lower edge, a bank on each eave end; drifts on the finial, chimney cap, ring
+  window, lintel, sills, lamp cap and rune stone top. No speckle.
+
+Judgement calls: the slope is kept at the seed's steepness; the flag joints show as short ticks
+along the slope rather than long flags; the halo is a disc, so it shows as two wings beside the
+lantern; the red pane dot in the windows is untouched.
+
+Left: the flag courses read as stripes at 1x and could take a hand pass for slab rhythm; the
+rune stone is small for the lot and its runes are only legible at 3x; no shrub or planting at
+the foot; the ring window's carving is shallow at 1x.
+
+### Owner's look at LB1b (2026-12-06)
+
+The dwarf library is approved and locked as shape passed (slate flags, rune stone). The small
+left spots above stay for an optional hand pass.
+
+### Built: HL1 healer seed (2026-12-06)
+
+- **Files:** `art-source/objects/healer-seed.py` (FROZEN = False; the shape pass HL1b follows and
+  freezes it) writes `healer.png` and `healer-winter.png`, 160 by 200, the owner's MB2 `healer()`
+  copied into the seed and compacted to the 10 tile lot (note 127: 45, 82, door tile (50, 89)).
+  Review pictures (not committed): `art-source/build/review/hl1-healer-3x.png` (spring and winter,
+  winter palette applied) and `hl1-keyframe.png` (`KF_CAM=healer`).
+- **Fitting the lot:** the mock was 176 wide, the roof about 170 and the right drying rack out to
+  172. With the door at x 88 the right side holds 71 columns, so: the dome's half width is 64 plus
+  the 7 px eave flare (was 78 plus 7), so the eave spans 17 to 159; the back leaf roof moves to x
+  134 and is 22 wide (was 140 and 24); the herb wall's arc runs 71 to each side (was 82); the right
+  herb bed ends at x 140 (was 146); the racks lose their fifth bundle and stand at x 1 and 139 (were
+  2 and 148, 24 wide). The dome is a little narrower against the walls (wall 30 to 146). Nothing is
+  scaled and no column was cut.
+- **Sheet key:** `healer-spring` in `scripts/art/export_glimpse.py`, anchor (88, 179), the door
+  step's bottom row; winter by the sibling rule. No older healer key or picture existed.
+  `npm run art:export` changed only `art/buildings/*`.
+- **Winter:** a snow crown on the dome and the back roof, 8 to 9 rows thick near the top and 2 to 3
+  on the steep flanks (a few columns left bare low down so leaves show), the roof flowers under it;
+  caps on the finials, the herb wall top, the rack bars and the window sills; no speckle.
+- **Key frame 2:** `KF_CAM=healer` centres on the lot; `healer-spring` stands with its door on tile
+  (50, 89) (centred on x 50 * 16 + 8) and its foot on row 90; the lot (45, 82, 10 by 8) is grassed
+  in the frame only (map JSON untouched). The foot shadow is 142 wide and follows the herb wall.
+- **Rough spots for HL1b:** the dome is a smooth bell with a regular scale pattern and no leaf
+  overlap read; the roof flowers are scattered dots; the snow crown has a ragged edge and the dome
+  silhouette goes pointed under it; the winter palette makes the leaf roof a flat dark brown; the
+  herb wall reads like a bowl rim and its snow is a thin strip; the racks overlap the wall edges
+  and their bundles are blocks; the vines are thin zigzags; the lattice is barely visible; the
+  silver boards are noisy; the door's carved vine is a faint line; the glass dither on the windows
+  and the window sills' snow are crude.
+
+### Built: HL1b healer shape pass (2026-12-06)
+
+The healer is reworked and frozen: `FROZEN = True` in `art-source/objects/healer-seed.py`, the
+two PNGs (`healer.png`, `healer-winter.png`) are the source. The pass is one script,
+`art-source/objects/healer-shape-pass.py`, kept as a record (it redraws the whole picture, so
+running it again redoes the pass). Size (160 by 200), door (x 88, foot row 179) and anchor are
+unchanged. Sheets re-exported; only `art/buildings/*` changed. Review pictures (not committed):
+`art-source/build/review/hl1b-healer-3x.png` (spring and winter, winter palette applied) and
+`hl1b-keyframe.png` (`KF_CAM=healer`).
+
+- **Leaf dome:** overlapping lance leaves with a vein and a dark rim under each, courses drawn
+  from the eave up so tips cover the course below, outer leaves starting where the dome is wide
+  enough (irregular tips and notches at every course and the eave). Greens are the `needle` ramp
+  (deep, muted, and it survives the winter palette), a light left and a dark right side, a few
+  brighter leaves and about one in five a warmer `turf` leaf. Roof flowers are five small
+  clusters of 2 to 3 px blooms.
+- **Winter:** the same leaves one step lighter as a frosted evergreen (dark needle, a few cool
+  grey-blue `shoal` tips), under a smoothed snow crown that follows the dome (9 rows at the top,
+  2 on the flanks, no lone pixels).
+- **Herb wall:** a half ellipse 54 each side (was 71) and flatter (17 deep, was 24), a lit cap,
+  two stone courses with staggered joints, a foot line, bushy herb tufts leaning over it; winter
+  has a 2 to 3 row rounded snow cap.
+- **Racks:** two posts each, clear of the wall (x 3 and 146), a bar, and two hanging bundles with
+  a string, a tied top, stems and a leafy fan; snow on the bar and posts in winter.
+- **Vines and boards:** two twisting stems with leaf pairs, a faint diamond lattice behind; the
+  silver boards have a light line every ten columns, no noise.
+- **Door and windows:** the carved vine is one lit line with a shadow and three leaves; the glass
+  is a clean gradient with one highlight and a mullion cross; the sills have rounded snow in
+  winter.
+- **Key frame:** the foot rectangle is gone; a soft shadow follows the wall's curve
+  (`keyframe-village.mjs`, `KF_CAM=healer`).
+
+Left rough: the crown is a little flat at the top; the herb tufts are small at 1x; the wall's
+ends meet the house wall bluntly; the beds behind the wall are mostly hidden.
+
+### Owner's look at HL1b (2026-12-06)
+
+The elf healer is approved and locked as shape passed: it reads as an elf healer, the dome's
+shade side is fine, the drying racks stay, and it sits well on its lot by the river.
+
+### Built: ST1 general store seed (2026-12-06)
+
+- **Files:** `art-source/objects/store-seed.py` (FROZEN = False; the shape pass ST1b follows and
+  freezes it) writes `store.png` and `store-winter.png`, 160 by 168, the owner's MB3 `store3()`
+  copied into the seed and compacted to the 10 tile lot (note 127: 44, 52, door tile (49, 59)).
+  Review pictures (not committed): `art-source/build/review/st1-store-3x.png` (spring and winter,
+  winter palette applied) and `st1-keyframe.png` (`KF_CAM=store`).
+- **Fitting the lot:** the mock was 176 wide with its door at x 108. The mound (half width 48,
+  two windows, two chimneys) is unchanged and sits inside the lot. The facade and eave run 3 to
+  156 (was 8 to 167), the sign board is 28 to 148 centred on the door (was 30 to 150), the bay is
+  on the left at 22 to 72 (was 24 to 84, two mullions at 39 and 55 instead of 45 and 63), the
+  azure door is at 78 to 98 (was 98 to 118) with a one row stone step, the hat peg and the barrel
+  sit right of the door, the Help Wanted board is at 112 to 134 (was 130 to 152), the crates are
+  at x 138 and 134 (were 156 and 150), and the third sack is dropped. Nothing is scaled and no
+  column was cut.
+- **Sheet key:** `store-spring` in `scripts/art/export_glimpse.py`, anchor (88, 167), the step's
+  bottom row; winter by the sibling rule. `npm run art:export` changed only `art/buildings/*`.
+- **Winter:** snow on the mound crown (thick on top, thin on the flanks), the chimney caps, the
+  eave, the sign board and cap, the bay sill and the props; no speckle.
+- **Key frame 2:** `KF_CAM=store` centres on the lot; `store-spring` stands with its door on tile
+  (49, 59) (centred on x 49 * 16 + 8) and its foot on row 60; the lot (44, 52, 10 by 8) is
+  grassed in the frame only (map JSON untouched). The foot shadow is a soft band under the
+  facade that fades at the ends. No older store placement existed.
+- **Rough spots for ST1b:** the mound is a noisy speckle of turf with no tufts or shape read,
+  and its dirt face is a flat orange (grey white in winter); the two chimneys are plain stacks
+  with thin smoke; the mound is a smooth dome with a hard straight base against the eave; the
+  winter snow on the mound has a ragged edge and spikes at the chimneys; the roof shingles are a
+  flat repeat; the tiled front and the sign board are plain blocks and the sign has dotted
+  lettering only; the cap sign is a small grey hat; the bay goods are small coloured blocks; the
+  Help Wanted board is a few paper rectangles; the sacks are overlapped lumps and cut at the
+  left edge; the crates and barrel are crude; the door has no step detail; the hat peg is a tiny
+  red dot.
+
+### Built: HT1 hatter seed (2026-12-06)
+
+- **Files:** `art-source/objects/hatter-seed.py` (FROZEN = False; the shape pass HT1b follows and
+  freezes it) writes `hatter.png` and `hatter-winter.png`, 160 by 168, the owner's MB3 `hatter3()`
+  copied into the seed and compacted to the 10 tile lot (note 127: 18, 52, door tile (23, 59)).
+  Review pictures (not committed): `art-source/build/review/ht1-hatter-3x.png` (spring and
+  winter, winter palette applied) and `ht1-keyframe.png` (`KF_CAM=hatter`).
+- **Fitting the lot:** the mock was 176 wide with the door at x 110 to 129. With the door at x 78
+  to 97 (centre 88) the left side holds 78 columns and the right 62, so: the facade runs 3 to 156
+  (was 8 to 167); the hat window is 11 to 68 (was 24 to 100) with four shelf hats (were six) and
+  four stands at 21, 34, 47, 60 (were 38, 54, 70, 86); the hat pegs are at x 102 and 112 (were 134
+  and 144); the two hats on posts stand at 122 and 133 (were 150 and 156); the top hat sign is at
+  x 154 (was 166); the flower boxes over the door at 80 (was 112) and under the window at 13 (was
+  26). The mound, its three round windows and the chimney are unchanged (centred on 88). Nothing
+  is scaled and no column was cut.
+- **Sheet key:** `hatter-spring` in `scripts/art/export_glimpse.py`, anchor (88, 167), the door
+  step's foot row region (the picture's last row); winter by the sibling rule.
+  `npm run art:export` changed only `art/buildings/*` for this key (plus the store's).
+- **Winter:** snow on the mound crown and the chimney cap, the shingle eave, the top hat sign,
+  and the hats on the posts and pegs; no speckle.
+- **Key frame:** `KF_CAM=hatter` centres on the lot; `hatter-spring` stands with its door on tile
+  (23, 59) (centred on x 23 * 16 + 8) and its foot on row 60; the lot (18, 52, 10 by 8) is grassed
+  in the frame only (map JSON untouched). The foot shadow is a soft strip under the facade
+  (3 to 156), rounded at the ends, no rectangle.
+- **Rough spots for HT1b:** the mound is a smooth dome with noisy speckle and a hard straight
+  base against the eave; the winter snow on the mound has a ragged edge and the chimney cap is a
+  small lump; the shingles are a flat repeat; the facade bays are flat colour blocks and the
+  sign's top hat is a plain block with a thin band; the shelf hats and stands are tiny and
+  similar; the hats on pegs are small red dots; the hats on posts are crude; the awning stripes
+  are regular and the valance is thin; the hat window glass dither is crude; the door is plain
+  with no step detail; the right side of the facade is empty between the pegs and the sign.
+
+### Built: HT1b hatter shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/hatter-shape-pass.py` redraws the HT1 seed (`hatter.png`,
+  `hatter-winter.png`, 160 by 168, anchor (88, 167), door and size unchanged); `hatter-seed.py` is
+  now FROZEN. Review pictures (not committed): `ht1b-hatter-3x.png` and `ht1b-keyframe.png`.
+  The owner looked at the 3x picture and liked it.
+- **Mound:** the ST1b store pattern fitted to the hatter's wider mound (half width 62): deep muted
+  greens, lit left and shaded right, tufts on the silhouette, wildflower clusters, a turf fringe
+  and a rammed earth face with stones and roots; winter is the needle ramp under a rounded snow
+  cap with a dusted earth face. The chimney has turf round its foot; the windows keep their
+  painted rings, one step muted.
+- **Facade:** five painted wood bays (blue, purple, teal, yellow, red) one step muted, with plank
+  lines, a lit left, a skirting panel, cream trim, purple end posts and a stone plinth.
+- **Roof:** staggered cedar shake courses in brown (not the store's red), a lit left, a varied
+  shake, an eave shadow line and a cream trim board; winter has a rounded snow drip along the
+  top edge.
+- **Awning:** red and cream stripes lit at the stripe edges, a rounded scalloped valance with a
+  slight sag, a cast shadow on the wall; winter has a rounded drift along the slope.
+- **Hats and props:** the hat window has clean glass with a mullion and four stands with four
+  distinct hats (top hat, bonnet, flat cap, feathered hat); four peg hats (boater, beret, cloche,
+  tricorn); a hat box stack on the yellow bay fills the empty right; a bowler on a post; the sign
+  is a top hat with a lit crown, a gold band with a buckle and a brim, on an iron bracket. Winter
+  snow caps the sign, the stack and the bowler as rounded layers, no speckle.
+- **Door:** red plank door with glass and a mullion cross, a lower panel, a gold handle, a flower
+  box and a lit stone step.
+- **Rough:** the shakes still read a little like brick at 1x; the bonnet and the flat cap are
+  simple; the tricorn is small; the right side is dense.
+
+### Owner's look at HT1b (2026-12-06)
+
+The hatter is approved and locked as shape passed ("looks great").
+
+### Built: SM1 smithy seed (2026-12-06)
+
+- **Files:** `art-source/objects/smithy-seed.py` (FROZEN = False; the shape pass SM1b follows and
+  freezes it) writes `smithy.png` and `smithy-winter.png`, 160 by 168, the owner's MB3
+  `smithy3()` copied into the seed and compacted to the 10 tile lot (note 127: 39, 21, door tile
+  (44, 28)). Review pictures (not committed): `art-source/build/review/sm1-smithy-3x.png` (spring
+  and winter, winter palette applied) and `sm1-keyframe.png` (`KF_CAM=smithy`).
+- **Fitting the lot:** the mock was 176 wide with the door at x 144 to 157, far right. With the
+  door at x 81 to 94 (centre 88) the facade runs 3 to 156 (was 8 to 167); the forge bay is 11 to
+  76 (was 34 to 118) with the anvil at 17 (was 52) and the hearth at 38 to 72 (was 78 to 112);
+  the quench trough is at 102 to 120 (was 122 to 140); the stone heap and embers at 132 to 146
+  (was 12 to 26); the hat peg at x 100 (was 124); the cap sign at x 154 (was 164). The mound is
+  centred on 88 with a half width of 68 (was 80, which would pass the picture); its two round
+  windows, the chimney and the smoke are unchanged. Nothing is scaled and no column was cut. The
+  mock's side door is gone: the front door is the entrance now.
+- **Sheet key:** `smithy-spring` in `scripts/art/export_glimpse.py`, anchor (88, 167); winter by
+  the sibling rule. `npm run art:export` changed only `art/buildings/*`.
+- **Winter:** snow on the mound crown, the chimney cap, the stone eave, the cap sign, the stone
+  heap and the trough rim; no speckle.
+- **Key frame:** `KF_CAM=smithy` centres on the lot; `smithy-spring` stands with its door on tile
+  (44, 28) and its foot on row 29; the lot (39, 21, 10 by 8) is grassed in the frame only (map
+  JSON untouched); soft foot shadow under the facade (3 to 156).
+- **Rough spots for SM1b:** the mound is a smooth dome with noisy speckle and a hard straight
+  base against the eave, and the soil face is a flat noisy band; the winter mound snow is thin
+  and ragged on the crown and the chimney cap a small lump; the eave is a flat stone repeat; the
+  soot streaks are thin comb lines above the bay and read as fence pickets; the bay is a flat dark
+  red block with a dithered amber floor glow; the hearth is small and dim; the anvil and stump
+  are tiny; the door is plain with no step detail; the hat peg is a red dot; the right of the
+  facade is empty between the trough, the heap and the sign; the stone heap is a few discs; the
+  cap sign is small; the smoke is a thin squiggle.
+
+### Built: SM1b smithy shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/smithy-shape-pass.py` redraws the SM1 seed (`smithy.png`,
+  `smithy-winter.png`, 160 by 168, anchor (88, 167), door x 81 to 94 and size unchanged);
+  `smithy-seed.py` is now FROZEN. Review pictures (not committed): `sm1b-smithy-3x.png` and
+  `sm1b-keyframe.png`.
+- **Mound:** the approved ST1b pattern fitted to the smithy's shape (top 30, half width 68): deep
+  muted greens, lit left and shaded right, tufts on the silhouette, wildflower clusters, a turf
+  fringe over a rammed earth face with stones and roots, and a turf fringe and end spill over the
+  eave (no hard base). Winter: needle ramp frosted teal, a rounded snow cap, earth with a dusting,
+  snow piled on the two exposed eave ends and a drip under the fringe.
+- **Chimney and smoke:** a stout stone stack (22 wide) in courses, lit left, a cap slab and a flue
+  pot; a dark, thick plume of overlapping puffs. Winter: rounded snow humps on the slab with the
+  flue left bare and a warm gleam.
+- **Eave and soot:** staggered stone courses with varied stones and an eave shadow line; a few
+  irregular soot stains over the bay instead of the comb lines.
+- **Forge bay:** a dark back wall with beams, a warm cast, a stone hearth with a hood and a glowing
+  coal bed with flames, a warm spill on the floor, a larger anvil on a stump, a rack with hammer and
+  tongs.
+- **Props:** a quench trough of wood staves with iron hoops and a water highlight; a heap of ore and
+  coal lumps with small embers; horseshoes on nails; a bundle of bar stock; a door with a lit step,
+  strap hinges and a ring; a leather cap on the peg; a larger leather cap sign on an iron bracket.
+  Winter: rounded snow on the sign cap, the trough rim and the heap; no speckle.
+- **Rough:** the smoke plume is still small against the mound; the bar stock reads as stripes; the
+  winter mound body is a flat frosted teal (as the store).
+
+### Owner's look at SM1b (2026-12-06)
+
+The smithy is approved and locked as shape passed ("looks great").
+
+### Built: SW1 sawmill seed (2026-12-06)
+
+- **Files:** `art-source/objects/sawmill-seed.py` (FROZEN = False; the shape pass SW1b follows and
+  freezes it) writes `sawmill.png` and `sawmill-winter.png`, 224 by 208, the owner's MB3
+  `sawmill3()` copied into the seed and compacted to the 14 by 10 tile lot (note 127: 41, 66,
+  door tile (48, 75)). Review pictures (not committed): `art-source/build/review/sw1-sawmill-3x.png`
+  (spring and winter, winter palette applied) and `sw1-keyframe.png` (`KF_CAM=sawmill`).
+- **Fitting the lot:** the mock was 240 wide with the house end and its door at the far left
+  (x 36) and the millrace and waterwheel at 196 to 240. With the door at x 120 the plank house
+  end (92 to 150) stands in the middle and the open workshop is split to both sides: the saw
+  blade (at 52, was 116) and the log piles (20 to 68, was 80 to 124) in the left bay, the lumber
+  stack (154 to 202, was 124 to 188, so 14 columns of boards were trimmed) in the right bay. The
+  frame runs 12 to 204 (was 8 to 192), the mound is centred on 108 with the mock's half width 94,
+  the windows at 38 and 178, the chimney at 108, the wide hat sign at 120 (above the door), the
+  hat peg at 86. Nothing is scaled and no column was cut. The wheel and the race are left out:
+  note 127 puts the wheel beside the lot at x 56 to 58, so it is its own piece.
+- **Sheet key:** `sawmill-spring` in `scripts/art/export_glimpse.py`, anchor (120, 207); winter by
+  the sibling rule. `npm run art:export` changed only `art/buildings/*`.
+- **Winter:** snow on the mound top, the chimney cap, both shingle eaves, the sign, the pegs and
+  the log piles; no speckle.
+- **Key frame:** `KF_CAM=sawmill` centres on the lot; `sawmill-spring` stands with its door on
+  tile (48, 75) and its foot on row 76; the lot (41, 66, 14 by 10) is grassed in the frame only
+  (map JSON untouched); soft foot shadow under the facade (12 to 204). The old lot clearing at
+  (37, 66), the recoloured cottage stand-in and the woodpile placements are gone.
+- **Rough spots for SW1b:** the mound is a smooth dome with noisy speckle, a flat soil face and
+  a hard straight base against the eave; the winter mound snow is thin on the crown and the
+  chimney cap a small lump; the shingle eave is a flat repeat; the bays are flat dark red blocks
+  with dotted fill; the saw blade is a plain grey disc behind a flat bench with no teeth or
+  frame; the log piles are small flat discs and the winter logs read as white balls; the lumber
+  stack is a plain striped block with no snow; the house end is a flat plank wall with a small
+  porch roof; the hat peg is a red dot; the sign is small and its winter snow is a thin line;
+  the bays hold nothing at the far left and right ends; no wheel or race on the lot's east edge.
+
+### Built: SW1b sawmill shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/sawmill-shape-pass.py` redraws the SW1 seed (`sawmill.png`,
+  `sawmill-winter.png`, 224 by 208, anchor (120, 207), door x 120 and size unchanged);
+  `sawmill-seed.py` is now FROZEN. The script reuses the smithy pass's canvas, chimney, smoke and
+  snow helpers. Review pictures (not committed): `sw1b-sawmill-3x.png` and `sw1b-keyframe.png`.
+- **Mound:** the approved ST1b pattern fitted to the sawmill's loaf (top 44, half width 94): deep
+  muted greens, lit left and shaded right, tufts, wildflowers, a turf fringe over a rammed earth
+  face with stones and roots, a turf fringe and end spill over the eave. Winter: needle ramp
+  frosted teal under a rounded snow cap, earth dusted, snow piled on the eave ends.
+- **Chimney and eaves:** a stone stack in courses with a cap slab and flue pot; staggered shingle
+  courses lit on the left with an eave shadow line and a bargeboard; winter snow drips under the
+  fringe.
+- **Bays:** open timber bays with carved posts, a lintel with corner braces, rafters, a back wall of
+  warm boards with light gaps, and a sawdust floor.
+- **Saw and logs:** a toothed circular blade in a timber frame biting a log on a carriage; two
+  piles of end-on logs with bark rims and lit end grain rings (end grain uses the siding ramp,
+  because the dirt ramp turns snow white in the winter palette). Winter: snow caps on the top rows
+  only.
+- **Right bay:** boards leaning on the wall, a chopping stump with an axe, and a lumber stack of
+  planks with lit edges and spacer sticks (winter: a snow cap).
+- **House end:** planked end with a shingled porch gable, a carved door, carved side boards and a
+  lit stone step. A knit cap on the peg; a larger woodsman's hat sign (red felt, band, feather) on a
+  timber arm, with a rounded winter snow line. The wheel stays outside the lot (note 127).
+- **Rough:** the blade reads pale against the dark bay; the interior is dark overall; the right bay
+  is quieter than the left; the pile rows are tight against the carriage.
+
+### Owner's look at SW1b (2026-12-06)
+
+The sawmill is approved and locked as shape passed. The mill wheel is a separate piece (open).
+
+### Built: WH1 sawmill water wheel (2026-12-06)
+
+- **Files:** `art-source/objects/mill-wheel-seed.py` (bare timber, FROZEN) and
+  `mill-wheel-shape-pass.py` (water line, splash, foam, winter); 8 spring and 8 winter frames
+  `mill-wheel-N(.png|-winter.png)`, 80 by 48, anchor (32, 47). Exported as the sheet
+  `art/buildings/mill-wheel-<season>` (keys `mill-wheel-<season>-0` to `-7`).
+- **Piece:** a 3 tile (48 px) timber wheel in the `mill-wheel` region (56, 67), eight paddles on a
+  double rim, turning counter clockwise through one paddle pitch in 8 frames (a seamless loop); the
+  lower third is dithered into the river, with foam rings round paddles going in, a long wake and
+  flung drops where they come out, different each frame. A timber axle housing (beam with straps,
+  shingle cap, bearing block, two footings) runs west over the bank to the sawmill's east wall; the
+  sawmill's own picture draws over its west end.
+- **Winter:** same frames, icicles under the beam and off the upper paddle tips, snow on the cap, the
+  bearing block and the rim's crown; the river keeps the winter palette's water.
+- **Code:** `src/core/millwheel.ts` (frame at a time, 7 fps, key per season, tested in
+  `tests/millwheel.test.ts`) and `src/scenes/mill-wheel.ts` (one image at the region's bottom left,
+  sorted by its foot row, `setTexture` per frame), made by `FarmScene` next to the ambient movement.
+  The game does not yet draw the village building pictures, so the wheel shows alone there until
+  they are placed; `keyframe-village.mjs` shows it with the sawmill (`wh1-keyframe.png`).
+- **Rough:** the rim icicles are small; the submerged dither is busy at 3x.
+
+### Built: ST1b general store shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/store-shape-pass.py` redraws the ST1 seed (`store.png`,
+  `store-winter.png`, 160 by 168, anchor (88, 167), door and size unchanged); `store-seed.py` is now
+  FROZEN. Review pictures (not committed): `st1b-store-3x.png` and `st1b-keyframe.png`.
+- **Mound:** a loaf profile in deep muted leaf greens, patchy in soft clumps, lit left and shaded
+  right, tufts along the silhouette and crown, flower clusters, a turf fringe over the earth face and
+  over the roof edge. The earth face is rammed earth (soil bands, embedded stones, roots, shade under
+  the lip and above the eave).
+- **Winter:** the greens are drawn as the needle ramp (leaf turns brown in the winter palette), under a
+  smoothed rounded snow cap (thick on the crown, thin on the flanks); the earth keeps its colour with a
+  dusting; rounded snow on the chimney caps and the roof edge.
+- **Chimneys and roof:** stone courses with a lit left and shaded right, a cap slab, a flue pot, a thin
+  smoke wisp; staggered shingle courses lit on the left with varied tiles and an eave shadow line; a
+  calmer hung tile front and fewer plank lines.
+- **Sign and props:** a dark painted panel with jar, loaf and cloth emblems and a blue flat cap on a
+  plaque; bay shelves of jars, folded cloth and loaves; pinned notes on the Help Wanted board; crates
+  with plank lines; a hooped barrel; two tied sacks inside the picture; a hat peg with a small hat; a
+  lit stone step and door glass with a mullion cross.
+- **Key frame:** the dark outline above the mound was the crown of the tree markers at (48, 53), (50, 52)
+  and (51, 54), which sit on the store lot. `keyframe-village.mjs` now skips tree markers on the lot
+  (frame only, the map json is untouched).
+- **Rough:** the smoke wisp is faint; the tile front and the roof share one red; the winter mound
+  body is a flat frosted teal.
+
+### Owner's look at ST1b (2026-12-06)
+
+The general store is approved and locked as shape passed. Its mound (deep muted greens, tufts,
+wildflowers, rammed earth face with stones, frosted teal under winter snow) is the pattern for
+the other Brimmer mounds.
+
+### Built: BY1 young adults' burrow seed (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-young-seed.py` (FROZEN = False; the shape pass BY1b
+  follows and freezes it) writes `burrow-young.png` and `burrow-young-winter.png`, 96 by 88, the
+  owner's MB3 `young3()` copied into the seed and compacted to the 6 by 5 tile lot (note 127: 35,
+  55, door tile (38, 59)). Review pictures (not committed):
+  `art-source/build/review/by1-burrow-young-3x.png` (spring and winter, winter palette applied)
+  and `by1-keyframe.png` (`KF_CAM=burrowyoung`).
+- **Fitting the lot:** the mock was 112 wide with the door at x 40 and the lean-to of odd planks
+  at the far right (78 to 110). With the door at x 56 and a 96 wide picture, the house moves 16
+  right and the lean-to goes to the left side (1 to 28, five columns narrower, its slope
+  mirrored). The low hump is narrower (half 22, was 32), the tall hump at 64 (was 48), the
+  footing 24 to 86, the windows at 36 and 78, the chimney at 56, the hat peg at 70. The long
+  cart with shafts became a small handcart by the door (70 to 90) with its wheels lifted to row
+  83 so the foot row (87) does not cut it; the crates sit under the lean-to. Nothing is scaled.
+- **Sheet key:** `burrow-young-spring` in `scripts/art/export_glimpse.py`, anchor (56, 87);
+  winter by the sibling rule. `npm run art:export` changed only `art/buildings/*`.
+- **Winter:** snow on the mound tops, the chimney cap, the lean-to shingles, the crates, the peg
+  and the cart box; no speckle.
+- **Key frame:** `KF_CAM=burrowyoung` centres on the lot; the picture stands with its door on
+  tile (38, 59) and its foot on row 60; the lot (35, 55, 6 by 5) is grassed in the frame only
+  (map JSON untouched); soft foot shadow under the house (24 to 86). There was no old young
+  burrow placement to remove.
+- **Rough spots for BY1b:** the mounds are smooth domes with noisy speckle, the two humps meet
+  in a hard seam, and the soil face is a flat noisy band; the winter mound snow is thin and
+  ragged; the chimney is a long thin lean with a tiny cap; the lean-to is half hidden behind the
+  low hump so its crates and posts read as clutter; the lean-to shingles are a flat repeat; the
+  patched door plank and board are small red and cloth blocks; the hat peg is a red dot; the
+  handcart is a tiny box on two disc wheels with a green crop block; the windows are small
+  grey discs; the stone footing is a plain strip.
+
+### Built: BY1b young adults' burrow shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-young-shape-pass.py` redraws the BY1 seed
+  (`burrow-young.png`, `burrow-young-winter.png`, 96 by 88, anchor (56, 87), door at x 56, size
+  unchanged); `burrow-young-seed.py` is now FROZEN. Review pictures (not committed):
+  `by1b-burrow-young-3x.png` and `by1b-keyframe.png` (`KF_CAM=burrowyoung`).
+- **Mounds:** the approved ST1b pattern fitted to two humps: deep muted greens in soft clumps, lit
+  left and shaded right, tufts on the silhouette, wildflower clusters, a turf fringe over a
+  rammed-earth face (soil bands, stones, roots). The humps are now a narrower low one on the left
+  and a taller one on the right so that both read; they share one mask and a darker turf crease
+  with a few tufts runs down from the notch instead of a hard seam. Winter: needle ramp (frosted
+  teal) under a thick rounded snow cap, earth only dusted. The earth flecks use `soil` and `bark`,
+  because `dirt` turns white in the winter palette.
+- **Chimney:** a short stone stack in courses on the low hump, a cap slab and a flue pot (winter:
+  a rounded snow cap), a short smoke wisp.
+- **Lean-to:** clear of the low hump, a sloping shingle roof in staggered courses lit on the
+  left, a dark plank back wall, two posts, a shelf with three jars, a barrel, two stacked crates
+  and a sack.
+- **Door and windows:** a round door painted red with a cream arched border, a small flower and a
+  ring, on a lit stone step in courses; round windows with stone frames, glass, mullions and a
+  sill, a flower box under the left one.
+- **Props:** a small blue hat on a peg; a handcart with blue plank sides, two spoked wheels, a
+  sack, a crate and a short handle; a stone footing in courses with light and joints. Winter:
+  rounded snow on the lean-to roof, crates, sack, cart, peg and hat; no speckle.
+- **Rough:** the humps are boxy at the top; the tall hump's tuft at the crown is spiky; the
+  earth face is a wide brown band around the door; the sack on the cart reads as a beige blob at
+  1x; the handle pokes out a little right of the hump; the winter mound body is a flat frosted
+  teal (as the store).
+
+### Built: BY1c young adults' burrow fix pass (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-young-shape-pass.py` (edited and rerun; size 96 by 88,
+  anchor (56, 87), door x 56 unchanged). Review pictures (not committed):
+  `by1c-burrow-young-3x.png` and `by1c-keyframe.png` (`KF_CAM=burrowyoung`).
+- **Mound:** the two tall humps (read as bushes) are now one broad, low turf hill with a soft
+  double crown and a gentle saddle, wider than tall, rounder profile, short rounded tufts with no
+  spiky crown, the valley crease softened and the store's colours, wildflowers and fringe kept.
+  Winter is a rounded snow cap over the frosted teal. The chimney moved up to stand clear of the
+  crown. The earth face is taller, so the door and windows sit in the hill; the earth stones moved
+  off the windows.
+- **Windows:** smooth stone rings shaded by angle (lit upper left), no notches, so they no longer
+  read as cogs.
+- **Sack on the cart:** a flared tied top, a rope tie, a lit left and a shade side.
+
+### Built: BR1 retired burrow seed (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-retired-seed.py` (FROZEN = False; the shape pass BR1b
+  follows and freezes it) writes `burrow-retired.png` and `burrow-retired-winter.png`, 96 by 88,
+  the owner's MB3 `retired3()` copied into the seed and compacted to the 6 by 5 tile lot (note
+  127: 64, 80, door tile (67, 84)). Review pictures (not committed):
+  `art-source/build/review/br1-burrow-retired-3x.png` (spring and winter, winter palette applied)
+  and `br1-keyframe.png` (`KF_CAM=burrowretired`).
+- **Fitting the lot:** the mock was 112 by 104 with its door at x 56 and the porch deck, bench
+  legs, hedge, tree trunk and washing line running down to row 102. Here the door stays at x 56
+  and the mound stays 20 to 92; the picture's last row (87) is one below the door step. The
+  porch deck is two rows under the door and the posts stop at 87; the benches sit 6 rows higher
+  with shorter legs; the washing line moves to posts at 84 and 93 with three shorter garments;
+  the old crooked tree keeps its crown and its trunk stands on row 87; the hedge is a low run
+  left of the door (22 to 35, rows 82 to 87); the banked grass runs 2 to 93. Nothing is scaled.
+- **Sheet key:** `burrow-retired-spring` in `scripts/art/export_glimpse.py`, anchor (56, 87);
+  winter by the sibling rule.
+- **Winter:** snow on the mound top, the chimney cap, the porch roof, the tree crown, the hedge
+  and the bench backs; no speckle.
+- **Key frame:** `KF_CAM=burrowretired` centres on the lot; the picture stands with its door on
+  tile (67, 84) and its foot on row 85; the lot (64, 80, 6 by 5) is grassed and its tree markers
+  are skipped in the frame only (map JSON untouched); soft foot shadow under the house (20 to
+  92). There was no old retired burrow placement to remove.
+- **Rough spots for BR1b:** the tree crown swallows the left of the mound and its window; the
+  mound is a smooth dome of noisy speckle with a flat soil band under the grass bank; the
+  porch roof is a flat red repeat with a thick brown beam under it; the porch deck is a thin
+  two row strip and the benches are small boxes with red cushions that read as clutter beside
+  the door; the washing line is cramped against the lot edge, its garments are three flat
+  blocks; the hedge is a plain green block; the chimney is a thin stack with a faint smoke
+  wisp; the winter tree crown is a flat brown mass.
+
+### Built: BG1 gardener burrow seed (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-gardener-seed.py` (FROZEN = False; the shape pass BG1b
+  follows and freezes it) writes `burrow-gardener.png` and `burrow-gardener-winter.png`, 96 by
+  86, the owner's MB3 `gardener3()` copied into the seed and compacted to the 6 by 5 tile lot
+  (note 127: 66, 24, door tile (69, 28)). Review pictures (not committed):
+  `art-source/build/review/bg1-burrow-gardener-3x.png` (spring and winter, winter palette
+  applied) and `bg1-keyframe.png` (`KF_CAM=burrowgardener`).
+- **Fitting the lot:** the mock was 112 wide with its door already at x 56, but its mound was
+  100 wide. The mound is narrower (half 39, 17 to 95, was 50), the windows at 28 and 86 (were 22
+  and 90), the chimney at 82, the roof-garden rows across 22 to 90. The vegetable patch and the
+  two long cold frames lay below the door row, which the foot row (85) would cut: the patch is
+  three short beds left of the mound (x 1 to 14) and the cold frames are two 14 wide frames on
+  the soil face either side of the door (34 to 47 and 65 to 78). The stepping stones are
+  dropped. Nothing is scaled.
+- **Sheet key:** `burrow-gardener-spring` in `scripts/art/export_glimpse.py`, anchor (56, 85);
+  winter by the sibling rule. `npm run art:export` changed only `art/buildings/*`.
+- **Winter:** snow on the mound top, the chimney cap, the cold frame lids, the peg and the bed
+  edges; no speckle.
+- **Key frame:** `KF_CAM=burrowgardener` centres on the lot; the picture stands with its door on
+  tile (69, 28) and its foot on row 29; the lot is grassed and any tree marker on it is hidden in
+  the frame only (map JSON untouched); soft foot shadow under the house (17 to 95). There was no
+  old gardener burrow placement to remove. A dark shade patch shows above the mound (ground
+  shading near the lot, not the picture).
+- **Rough spots for BG1b:** the mound is a smooth dome with noisy speckle and a flat soil face;
+  the roof-garden rows are flat brown stripes with few crops; the chimney is a thin stack; the
+  cold frames are small grey boxes that read as crates; the vegetable beds are a tiny dark stack
+  left of the mound; the windows are small grey discs with a thin flower box; the winter mound
+  face turns near white and the snow cap is thin and ragged.
 
 ### Built: IN1c winter hand pass, locked (2026-12-06)
 
