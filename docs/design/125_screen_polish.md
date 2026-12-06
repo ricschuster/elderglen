@@ -744,6 +744,27 @@ Follow-ups: the low thatch lumps are a little blotchier than the tall roof's str
 `art-source/build/review/cottage-tiers-shape.png` (four tiers at 4x; top block before, bottom
 block after; each block spring over winter).
 
+### Step 6 A4 built (tiers in the game)
+
+The cottage now draws at every house tier on the farm map. Export (`export_glimpse.py`):
+`building-cottage-low-<season>` (anchor 80, 144) and the overlays `cottage-chimney2`,
+`-windowbox`, `-hatch`, `-plinth` (anchored at their top left pixel) join the buildings
+sheets, all four seasons; the tall cottage's key and anchor are unchanged. Core
+(`src/core/cottage.ts`): `cottageBaseKey` (tiers 0 and 1 low, 2 and 3 tall),
+`cottageOverlays` (tier 1 second chimney on the low roof and window box; tier 2 the chimney
+at the tall spot; tier 3 adds hatch and plinth), `cottageSmokeSpots` (one chimney at tier 0,
+two from tier 1, low or tall), `cottageWindowSpots` (the two ground windows, plus the two
+dormers from tier 2), `cottageDraws` true at tiers 0 to 3. The solid part and blocked tiles
+are the same at every tier (note 41 decision 3), a test checks. Scene: overlays sort a
+hair above the base and take its alpha when it fades (`FADE_FOLLOW_DATA` in the canopy
+fade); the ambient smoke takes several chimney spots. The ground above the low roof is the
+yard grass (checked in the look). The spec's tall `windows` (33, 114) and (113, 114) stay:
+they are the glass of the 15 by 7 lit panes in the picture (the C2 entry's (36, 115) was for
+the old 8 by 4 panes), and the dormer panes (33, 83) match too. Look script:
+`scripts/playtest/cottage-tiers-ingame.mjs`; review images
+`art-source/build/review/cottage-tiers-ingame.png` (tiers 0 to 3, day) and
+`cottage-tiers-night.png` (tier 2 and tier 1 at night, lit windows and two smokes).
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
