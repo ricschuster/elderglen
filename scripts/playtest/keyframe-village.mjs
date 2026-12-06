@@ -50,6 +50,7 @@ const KF_HALL = process.env.KF_HALL === "restored" ? "restored" : "ruined";
 // KF_CAM=sawmill moves it to the sawmill (lot x 41 to 54, y 66 to 75, door (48, 75)).
 // KF_CAM=burrowyoung moves it to the young adults' burrow (lot x 35 to 40, y 55 to 59, door (38, 59)).
 // KF_CAM=burrowgardener moves it to the gardener's burrow (lot x 66 to 71, y 24 to 28, door (69, 28)).
+// KF_CAM=burrowretired moves it to the retired couple's burrow (lot x 64 to 69, y 80 to 84, door (67, 84)).
 // KF_CAM=inn moves it to the inn (lot x 65 to 78, y 44 to 53) on the square's north edge.
 const CENTRE =
   process.env.KF_CAM === "hall"
@@ -74,7 +75,9 @@ const CENTRE =
                       ? [608, 920]
                       : process.env.KF_CAM === "burrowgardener"
                         ? [1112, 440]
-                        : [960, 970];
+                        : process.env.KF_CAM === "burrowretired"
+                          ? [1080, 1300]
+                          : [960, 970];
 // Each frame gets its own browser: the first visit to a map seeds its trees into the save,
 // so the target's map edits must come before the target's first visit.
 let b;
@@ -207,6 +210,7 @@ const edits = await p.evaluate(async () => {
     [39, 21, 10, 8],
     [41, 66, 14, 10],
     [35, 55, 6, 5],
+    [64, 80, 6, 5],
     [66, 24, 6, 5],
   ])
     for (let y = y0; y < y0 + h; y++)
@@ -536,6 +540,31 @@ const report = await p.evaluate(
         .setDepth(DEPTH.decal + 0.5);
       ui.ignore(sh);
     }
+    // BR1: the retired couple's burrow on its lot (note 127: 64, 80, 6 by 5), door tile (67, 84),
+    // foot on row 85. The picture is 96 wide (the lot) with its door at x 56, so it is centred
+    // on the door tile's centre (x 67 * 16 + 8). A soft foot shadow under the house (20 to 92).
+    if (g.textures.exists("burrow-retired-spring")) {
+      place("burrow-retired-spring", 67 * 16 + 8, 85 * 16, 0);
+      const cv = document.createElement("canvas");
+      cv.width = 96;
+      cv.height = 8;
+      const cx = cv.getContext("2d");
+      for (let u = 20; u <= 92; u++) {
+        const edge = Math.min(u - 20, 92 - u);
+        const rows = edge < 3 ? 2 + edge : 6;
+        for (let v = 0; v < rows; v++) {
+          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+          cx.fillRect(u, v, 1, 1);
+        }
+      }
+      g.textures.addCanvas("kf-burrow-retired-shadow", cv);
+      const sh = s.add
+        .image(67 * 16 + 8 - 56, 85 * 16, "kf-burrow-retired-shadow")
+        .setOrigin(0, 0)
+        .setDepth(DEPTH.decal + 0.5);
+      ui.ignore(sh);
+    }
     // LT1: the Long Table on the hall lot (note 127: 75, 6, 20 by 10), 288 by 212, foot on the
     // lot's south edge (row 16), its door over the hall door tile (85, 15). Ruined or restored by
     // KF_HALL.
@@ -607,6 +636,8 @@ const report = await p.evaluate(
       // ST1b: no tree marker on the general store's lot (44 to 53, 52 to 59): its crown showed
       // as a dark outline over the mound. Dropped in the frame only, the map json is untouched.
       if (tx >= 44 && tx <= 53 && ty >= 52 && ty <= 59) continue;
+      // BR1: the same for the retired burrow's lot (64 to 69, 80 to 84).
+      if (tx >= 64 && tx <= 69 && ty >= 80 && ty <= 84) continue;
       // BG1: likewise none on the gardener's burrow lot (66 to 71, 24 to 28).
       if (tx >= 66 && tx <= 71 && ty >= 24 && ty <= 28) continue;
       const x = (tx + 0.5) * 16;

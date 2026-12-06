@@ -249,6 +249,9 @@ BUILDINGS = [
     # Note 126 BY1: the Brimmer young adults' burrow (burrow-young-seed.py, MB3 young), 96 by 88
     # (the 6 tile lot), anchored at the door's foot step (56, 87); winter sibling by source().
     ("burrow-young-spring", "objects/burrow-young.png", (56, 87)),
+    # Note 126 BR1: the Brimmer retired couple's burrow (burrow-retired-seed.py, MB3 retired), 96 by 88,
+    # anchored at the door's foot step (56, 87); winter sibling by source().
+    ("burrow-retired-spring", "objects/burrow-retired.png", (56, 87)),
     # Note 126 BG1: the Brimmer gardener's burrow (burrow-gardener-seed.py, MB3 gardener), 96 by 86
     # (the 6 tile lot), anchored at the door's foot step (56, 85); winter sibling by source().
     ("burrow-gardener-spring", "objects/burrow-gardener.png", (56, 85)),

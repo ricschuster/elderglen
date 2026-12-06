@@ -879,6 +879,37 @@ the other Brimmer mounds.
   handcart is a tiny box on two disc wheels with a green crop block; the windows are small
   grey discs; the stone footing is a plain strip.
 
+### Built: BR1 retired burrow seed (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-retired-seed.py` (FROZEN = False; the shape pass BR1b
+  follows and freezes it) writes `burrow-retired.png` and `burrow-retired-winter.png`, 96 by 88,
+  the owner's MB3 `retired3()` copied into the seed and compacted to the 6 by 5 tile lot (note
+  127: 64, 80, door tile (67, 84)). Review pictures (not committed):
+  `art-source/build/review/br1-burrow-retired-3x.png` (spring and winter, winter palette applied)
+  and `br1-keyframe.png` (`KF_CAM=burrowretired`).
+- **Fitting the lot:** the mock was 112 by 104 with its door at x 56 and the porch deck, bench
+  legs, hedge, tree trunk and washing line running down to row 102. Here the door stays at x 56
+  and the mound stays 20 to 92; the picture's last row (87) is one below the door step. The
+  porch deck is two rows under the door and the posts stop at 87; the benches sit 6 rows higher
+  with shorter legs; the washing line moves to posts at 84 and 93 with three shorter garments;
+  the old crooked tree keeps its crown and its trunk stands on row 87; the hedge is a low run
+  left of the door (22 to 35, rows 82 to 87); the banked grass runs 2 to 93. Nothing is scaled.
+- **Sheet key:** `burrow-retired-spring` in `scripts/art/export_glimpse.py`, anchor (56, 87);
+  winter by the sibling rule.
+- **Winter:** snow on the mound top, the chimney cap, the porch roof, the tree crown, the hedge
+  and the bench backs; no speckle.
+- **Key frame:** `KF_CAM=burrowretired` centres on the lot; the picture stands with its door on
+  tile (67, 84) and its foot on row 85; the lot (64, 80, 6 by 5) is grassed and its tree markers
+  are skipped in the frame only (map JSON untouched); soft foot shadow under the house (20 to
+  92). There was no old retired burrow placement to remove.
+- **Rough spots for BR1b:** the tree crown swallows the left of the mound and its window; the
+  mound is a smooth dome of noisy speckle with a flat soil band under the grass bank; the
+  porch roof is a flat red repeat with a thick brown beam under it; the porch deck is a thin
+  two row strip and the benches are small boxes with red cushions that read as clutter beside
+  the door; the washing line is cramped against the lot edge, its garments are three flat
+  blocks; the hedge is a plain green block; the chimney is a thin stack with a faint smoke
+  wisp; the winter tree crown is a flat brown mass.
+
 ### Built: BG1 gardener burrow seed (2026-12-06)
 
 - **Files:** `art-source/objects/burrow-gardener-seed.py` (FROZEN = False; the shape pass BG1b
