@@ -304,6 +304,8 @@ UI = [
     ("ui-heart-full", None), ("ui-heart-empty", None), ("ui-heart-grey", None),
     ("ui-box-ticked", None), ("ui-box-open", None),
     ("ui-dial-big", None), ("ui-coin", None),
+    ("ui-season-spring", None), ("ui-season-summer", None),
+    ("ui-season-fall", None), ("ui-season-winter", None),
 ]
 # The lily pads (step 11.5), placed in clusters on open water by src/core/lilypads.ts.
 LILIES = [(f"lily-spring-{n}", f"objects/lily-{n}.png") for n in "abcde"]

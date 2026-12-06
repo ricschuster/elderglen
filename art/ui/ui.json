@@ -31,7 +31,11 @@
     "ui-box-ticked",
     "ui-box-open",
     "ui-dial-big",
-    "ui-coin"
+    "ui-coin",
+    "ui-season-spring",
+    "ui-season-summer",
+    "ui-season-fall",
+    "ui-season-winter"
   ],
   "sizes": {
     "ui-panel": [32, 32],
@@ -64,7 +68,11 @@
     "ui-box-ticked": [7, 7],
     "ui-box-open": [7, 7],
     "ui-dial-big": [26, 30],
-    "ui-coin": [9, 9]
+    "ui-coin": [9, 9],
+    "ui-season-spring": [11, 11],
+    "ui-season-summer": [11, 11],
+    "ui-season-fall": [11, 11],
+    "ui-season-winter": [11, 11]
   },
   "slices": {
     "ui-panel": [10, 10, 10, 10],
