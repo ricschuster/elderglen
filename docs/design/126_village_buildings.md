@@ -1139,6 +1139,36 @@ the other Brimmer mounds.
   height; the winter earth flecks read as noise on the lean-to side; the right end of the hill
   face is a straight cut near the picture edge.
 
+### Built: BY2b young adults' burrow shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-young-shape-pass.py` (edited and rerun; the seed stays
+  FROZEN) writes `burrow-young.png` and `burrow-young-winter.png`, 128 by 112, anchor (72, 111),
+  door x 72, all unchanged. `npm run art:export` changed only `art/buildings/*`. Review pictures
+  (not committed): `by2b-burrow-young-3x.png` and `by2b-keyframe.png` (the revision 2 frame,
+  cropped to world (432, 480) to (752, 720), 2x).
+- **One loaf:** three overlapping crowns (a shallow dip of 2 to 3 rows, was 5) give one broad low
+  hill with a soft double crown. The shading is one light over the whole hill, so the dark vertical
+  valley is now only a faint shade. The one pixel spike at each crown top is gone; the winter snow
+  cap follows the single outline with no hard vertical line.
+- **The hill owns the house:** a turf shoulder comes down over the high end of the lean-to roof
+  (turf only, no earth), so the lean-to sits under the west shoulder. Its shingles and left post
+  stay visible.
+- **Earth face:** a turf fringe that dips and rises (a larger, three part wave, denser and longer
+  drips), nine more stones, three more root ends, dark under the fringe and round the door arch and
+  both windows, lighter low down.
+- **Right end:** the straight cut is a turf slope that flares out to the ground and meets the
+  footing, which now reaches x 126.
+- **Chimney:** 10 wide and 19 visible rows high, stockier. Winter flecks and snow dusting on the
+  earth thinned.
+- **Rough:**
+  - The right turf slope is a broad dark green wedge with a ragged edge against the earth; it is
+    larger than it needs to be.
+  - The hill is a big smooth green mass at 1x, the crown is still fairly even in height.
+  - The lean-to roof under the shoulder is cut to a few rows, so it reads as a flat strip on the
+    left.
+  - The chimney courses are faint at 1x.
+  - Winter still has a few white specks on the earth face by the left window.
+
 ### Built: BR1 retired burrow seed (2026-12-06)
 
 - **Files:** `art-source/objects/burrow-retired-seed.py` (FROZEN = False; the shape pass BR1b
