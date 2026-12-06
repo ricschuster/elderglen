@@ -812,6 +812,32 @@ shade side is fine, the drying racks stay, and it sits well on its lot by the ri
   facade is empty between the trough, the heap and the sign; the stone heap is a few discs; the
   cap sign is small; the smoke is a thin squiggle.
 
+### Built: SM1b smithy shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/smithy-shape-pass.py` redraws the SM1 seed (`smithy.png`,
+  `smithy-winter.png`, 160 by 168, anchor (88, 167), door x 81 to 94 and size unchanged);
+  `smithy-seed.py` is now FROZEN. Review pictures (not committed): `sm1b-smithy-3x.png` and
+  `sm1b-keyframe.png`.
+- **Mound:** the approved ST1b pattern fitted to the smithy's shape (top 30, half width 68): deep
+  muted greens, lit left and shaded right, tufts on the silhouette, wildflower clusters, a turf
+  fringe over a rammed earth face with stones and roots, and a turf fringe and end spill over the
+  eave (no hard base). Winter: needle ramp frosted teal, a rounded snow cap, earth with a dusting,
+  snow piled on the two exposed eave ends and a drip under the fringe.
+- **Chimney and smoke:** a stout stone stack (22 wide) in courses, lit left, a cap slab and a flue
+  pot; a dark, thick plume of overlapping puffs. Winter: rounded snow humps on the slab with the
+  flue left bare and a warm gleam.
+- **Eave and soot:** staggered stone courses with varied stones and an eave shadow line; a few
+  irregular soot stains over the bay instead of the comb lines.
+- **Forge bay:** a dark back wall with beams, a warm cast, a stone hearth with a hood and a glowing
+  coal bed with flames, a warm spill on the floor, a larger anvil on a stump, a rack with hammer and
+  tongs.
+- **Props:** a quench trough of wood staves with iron hoops and a water highlight; a heap of ore and
+  coal lumps with small embers; horseshoes on nails; a bundle of bar stock; a door with a lit step,
+  strap hinges and a ring; a leather cap on the peg; a larger leather cap sign on an iron bracket.
+  Winter: rounded snow on the sign cap, the trough rim and the heap; no speckle.
+- **Rough:** the smoke plume is still small against the mound; the bar stock reads as stripes; the
+  winter mound body is a flat frosted teal (as the store).
+
 ### Built: SW1 sawmill seed (2026-12-06)
 
 - **Files:** `art-source/objects/sawmill-seed.py` (FROZEN = False; the shape pass SW1b follows and
