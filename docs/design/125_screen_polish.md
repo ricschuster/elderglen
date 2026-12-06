@@ -223,6 +223,27 @@ and the grey copy.
 
 Then the whole number default zoom (answer 2), and key frame 2 (the village or the HUD).
 
+### Step 6 look and the cottage ladder (owner, 2026-12-05)
+
+- **Approved:** the crowns (`crowns-shape.png`) and the clumps (`clumps-yard.png`; owner:
+  like the start of a Stardew farm in places). The cottage art looks good.
+- **The house grows up (owner, 2026-12-05).** The two storey cottage (`cottage2-ingame.png`)
+  is the look after the upgrades. A new game starts with a ground floor only cottage, and
+  the roof storey comes with an upgrade. This replaces the "one outline" line of the Step 6
+  rulings above. Stardew's farmhouse outside also grows with its upgrades (note 41, SC-08).
+- **The ladder (Claude, from note 41's rooms):**
+  - tier 0: ground floor only. The same walls, door, ground windows and wall foot as the
+    two storey picture, under a low hip thatch with no dormers; one chimney.
+  - tier 1 (kitchen): tier 0 plus the second chimney with smoke and the window box.
+  - tier 2 (spare room and nursery, the rooms that go upstairs): the two storey picture,
+    with the tier 1 chimney and window box kept, the dormers lit at night.
+  - tier 3 (cellar): tier 2 plus the cellar hatch and the stone plinth.
+- **Same canvas and footprint.** Both base pictures are 160 by 145 on the same anchor and
+  door, so placement does not change; the low picture leaves its top rows clear. The
+  house's blocked tiles stay the same at every tier (note 41 decision 3, one footprint);
+  at tiers 0 and 1 the rows behind the low roof are ground drawn up to the cliff fence.
+  The house stays where it is (the chimney in front of the fence only shows from tier 2).
+
 ### Step 1 built (2026-12-05)
 
 The home ramps are graded by rule in `art-source/palette/make_palette.py` (`grade_v3`, one
