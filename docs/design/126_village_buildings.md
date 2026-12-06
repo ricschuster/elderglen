@@ -253,3 +253,41 @@ Rough spots for LT1b: the winter roof snow scatter is speckled, not drifted slop
 restored glass is a dither of dots; the ruin's roof hole reads red where it should be dark
 timber against sky; ivy turns brown in winter but keeps its shape; the dark openings use a
 hatch dither; the mock's tall wall buttresses are plain bands.
+
+### Built: LT1b shape pass (2026-12-06)
+
+The four Long Table pictures are reworked and frozen: `FROZEN = True` in
+`art-source/objects/long-table-seed.py`, the PNGs are the source. The pass is one script,
+`art-source/objects/long-table-shape-pass.py`, kept as a record (it reseeds from the mock with
+shaped helpers, so running it again redoes the whole pass). Sheets re-exported; only
+`art/buildings/*` changed. Review pictures (not committed):
+`art-source/build/review/lt1b-long-table-3x.png`, `lt1b-keyframe-ruined.png`,
+`lt1b-keyframe-restored.png`.
+
+- **Dark openings:** roof hole, windows, doorway and wall holes are a dark warm interior on the
+  stone ramp (K0 deep, K1 for a light band at the top edge; no hatching). Windows and the
+  doorway carry a faint back wall (a few broken course lines). Rafters and tie beams read as
+  timber against it. The wall holes get ragged corners and a dark lower lip.
+- **Winter snow:** solid drifted caps on the roof (thin cap at the ridge, a thick wavy band at
+  the eaves, banks along the hips and round the chimney), a white top row and a soft blue
+  shadow edge. Sills, buttress caps, coping, chimney cap and rubble tops get clean snow lines.
+  In the ruin the hole's lower lip drifts into the dark and the rafters and tie beams carry snow.
+- **Glass (restored):** panes with mullion and transom, bright upper panes, darker lower panes,
+  highlight corners and glints, a dark inner frame; no dither. The lantern glow dither is gone
+  too (the lanterns stand clean).
+- **Buttresses:** lit left face, shaded right face, three stepped caps with a shadow under each,
+  a sloped top and a plinth.
+- **Stone:** wider rough blocks, rows of 6 to 8 px, mortar in three tones, chips; a keystone
+  over each window and the door, alternating long and short quoins up both door jambs.
+- **Ivy:** five thicker clumps that spread at the crown, taper and hang with side tendrils and
+  loose strings; winter has the same stems bare, thin and brown.
+- **Rubble:** two heaps of cut blocks with a cast shadow on the wall, and one fallen beam.
+
+Judgement calls: the old round pebbles and the roof-hole's red are gone; the ruin's snow covers
+most of the roof (little bare tile left on the right hip). Window quoins are skipped because the
+buttresses leave no room beside the windows. Lantern glow is dropped rather than redrawn.
+
+Left: the dark interior is flat, the back-wall hint is faint; the ivy tendrils are still a
+little spiky at 3x; the boarded window and the door's inner planks are untouched; no hand pass
+for the ruin's rubble outline against the plinth (the heaps are close in tone to the wall);
+`px check-all` reports two failing files that are not these.
