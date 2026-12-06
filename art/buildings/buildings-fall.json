@@ -10,7 +10,11 @@
     "bridge-road-fall",
     "bridge-arch-fall",
     "long-table-ruined-fall",
-    "long-table-restored-fall"
+    "long-table-restored-fall",
+    "long-table-wing-ruined-fall",
+    "long-table-wing-restored-fall",
+    "long-table-forecourt-ruined-fall",
+    "long-table-forecourt-restored-fall"
   ],
   "anchors": {
     "building-cottage-fall": [144, 211],
@@ -22,6 +26,10 @@
     "bridge-road-fall": [144, 211],
     "bridge-arch-fall": [144, 211],
     "long-table-ruined-fall": [144, 211],
-    "long-table-restored-fall": [144, 211]
+    "long-table-restored-fall": [144, 211],
+    "long-table-wing-ruined-fall": [184, 211],
+    "long-table-wing-restored-fall": [184, 211],
+    "long-table-forecourt-ruined-fall": [144, 211],
+    "long-table-forecourt-restored-fall": [144, 211]
   }
 }

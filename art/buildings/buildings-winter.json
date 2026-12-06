@@ -10,7 +10,11 @@
     "bridge-road-winter",
     "bridge-arch-winter",
     "long-table-ruined-winter",
-    "long-table-restored-winter"
+    "long-table-restored-winter",
+    "long-table-wing-ruined-winter",
+    "long-table-wing-restored-winter",
+    "long-table-forecourt-ruined-winter",
+    "long-table-forecourt-restored-winter"
   ],
   "anchors": {
     "building-cottage-winter": [144, 211],
@@ -22,6 +26,10 @@
     "bridge-road-winter": [144, 211],
     "bridge-arch-winter": [144, 211],
     "long-table-ruined-winter": [144, 211],
-    "long-table-restored-winter": [144, 211]
+    "long-table-restored-winter": [144, 211],
+    "long-table-wing-ruined-winter": [184, 211],
+    "long-table-wing-restored-winter": [184, 211],
+    "long-table-forecourt-ruined-winter": [144, 211],
+    "long-table-forecourt-restored-winter": [144, 211]
   }
 }

@@ -10,7 +10,11 @@
     "bridge-road-spring",
     "bridge-arch-spring",
     "long-table-ruined-spring",
-    "long-table-restored-spring"
+    "long-table-restored-spring",
+    "long-table-wing-ruined-spring",
+    "long-table-wing-restored-spring",
+    "long-table-forecourt-ruined-spring",
+    "long-table-forecourt-restored-spring"
   ],
   "anchors": {
     "building-cottage-spring": [144, 211],
@@ -22,6 +26,10 @@
     "bridge-road-spring": [144, 211],
     "bridge-arch-spring": [144, 211],
     "long-table-ruined-spring": [144, 211],
-    "long-table-restored-spring": [144, 211]
+    "long-table-restored-spring": [144, 211],
+    "long-table-wing-ruined-spring": [184, 211],
+    "long-table-wing-restored-spring": [184, 211],
+    "long-table-forecourt-ruined-spring": [144, 211],
+    "long-table-forecourt-restored-spring": [144, 211]
   }
 }

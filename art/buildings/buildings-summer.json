@@ -10,7 +10,11 @@
     "bridge-road-summer",
     "bridge-arch-summer",
     "long-table-ruined-summer",
-    "long-table-restored-summer"
+    "long-table-restored-summer",
+    "long-table-wing-ruined-summer",
+    "long-table-wing-restored-summer",
+    "long-table-forecourt-ruined-summer",
+    "long-table-forecourt-restored-summer"
   ],
   "anchors": {
     "building-cottage-summer": [144, 211],
@@ -22,6 +26,10 @@
     "bridge-road-summer": [144, 211],
     "bridge-arch-summer": [144, 211],
     "long-table-ruined-summer": [144, 211],
-    "long-table-restored-summer": [144, 211]
+    "long-table-restored-summer": [144, 211],
+    "long-table-wing-ruined-summer": [184, 211],
+    "long-table-wing-restored-summer": [184, 211],
+    "long-table-forecourt-ruined-summer": [144, 211],
+    "long-table-forecourt-restored-summer": [144, 211]
   }
 }

@@ -222,6 +222,13 @@ BUILDINGS = [
     # 288 by 212, anchored at the bottom centre (the door's foot); winter siblings by source().
     ("long-table-ruined-spring", "objects/long-table-ruined.png", (144, 211)),
     ("long-table-restored-spring", "objects/long-table-restored.png", (144, 211)),
+    # Note 126 LT2: the granary wing (long-table-wing-seed.py), 80 by 112, anchored at the
+    # bottom right where its picture stands 22 px under the hall's west end; and the paved
+    # forecourt with steps (long-table-forecourt-seed.py), 256 by 48, anchored bottom centre.
+    ("long-table-wing-ruined-spring", "objects/long-table-wing-ruined.png", (80, 111)),
+    ("long-table-wing-restored-spring", "objects/long-table-wing-restored.png", (80, 111)),
+    ("long-table-forecourt-ruined-spring", "objects/long-table-forecourt-ruined.png", (128, 47)),
+    ("long-table-forecourt-restored-spring", "objects/long-table-forecourt-restored.png", (128, 47)),
 ]
 # The greenhouse (step 11.1): the day 1 ruin and the house the Larder reward repairs.
 GREENHOUSE = [
