@@ -27,6 +27,22 @@ acc, hs, px = seed.acc, der.hs, seed.px
 EAR_ITEMS = {"sideburns"}
 
 
+def trim(c, limit):
+    """A long beard must not cross the shirt hem (the belt rows) on a short body: drop the
+    excess rows just above the last two (the tip and tie), so the taper keeps its end."""
+    rows = [int(y) for y in acc.np.nonzero(c.any(axis=1))[0]]
+    excess = rows[-1] - limit
+    if excess <= 0:
+        return c
+    c = c.copy()
+    for _ in range(excess):
+        cut = rows[-1] - 2
+        c[cut:-1] = c[cut + 1:]
+        c[-1] = 0
+        rows = [int(y) for y in acc.np.nonzero(c.any(axis=1))[0]]
+    return c
+
+
 def derive():
     mv = der.moves()
     _, ears = hs.measure()
@@ -38,7 +54,11 @@ def derive():
             if body == seed.REF:
                 continue
             out = {}
+            shirt = acc.cells(acc.layer("shirt", body))
             for k, c in src.items():
+                if c.any():
+                    hem = int(acc.np.nonzero(shirt[k].any(axis=1))[0].max())
+                    c = trim(c, hem - mv[body][k][0])
                 c = acc.shift(c, *mv[body][k], f"{item} on {body} {k}")
                 if item in EAR_ITEMS and body in ears and ears[body][k].any():
                     c = acc.np.where(ears[body][k], 0, c)
