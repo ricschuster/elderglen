@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""fish-review: art-source/build/review/i3-fish-8x.png, every fish icon at 8x on vellum,
+"""fish-review: art-source/build/review/i3-fish-8x.png, every fish icon (or --only ids, --out name) at 8x on vellum,
 labelled, the old painted picture (the session branch's art/items/items-fish.png, or
 --old <png>) beside the new PNG.
 
@@ -21,6 +21,8 @@ import px  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--old")
+ap.add_argument("--only", default="")
+ap.add_argument("--out", default="i3-fish-8x.png")
 ap.add_argument("--rev", default="build/fanout-2026-12-05")
 a = ap.parse_args()
 if a.old:
@@ -31,6 +33,9 @@ else:
     old = Image.open(io.BytesIO(raw)).convert("RGBA")
 sheet_names = json.load(open(os.path.join(ROOT, "art", "items", "items-fish.json")))["names"]
 names = sorted(f[:-4] for f in os.listdir(HERE) if f.startswith("icon-fish-") and f.endswith(".png"))
+if a.only:
+    keep = set("icon-fish-" + k for k in a.only.split(","))
+    names = [n for n in names if n in keep]
 pal = px.variant_palette("home")
 COLS, CW, CH = 6, 2 * 16 * 8 + 24, 16 * 8 + 22
 VELLUM = (235, 218, 206, 255)
@@ -47,5 +52,5 @@ for k, n in enumerate(names):
     d.text((x, y + 130), n.replace("icon-fish-", ""), fill=(60, 40, 30, 255))
 out = os.path.join(ROOT, "art-source", "build", "review")
 os.makedirs(out, exist_ok=True)
-img.convert("RGB").save(os.path.join(out, "i3-fish-8x.png"))
-print("wrote", os.path.join(out, "i3-fish-8x.png"), img.size)
+img.convert("RGB").save(os.path.join(out, a.out))
+print("wrote", os.path.join(out, a.out), img.size)

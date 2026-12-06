@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""fish-seed: the fish item icons, batch 1 (package I3, note 115 Built), 16 by 16, one PNG per
+"""fish-seed: the fish item icons, batches 1 and 2 (package I3, note 115 Built), 16 by 16, one PNG per
 key in art-source/icons-fish/<key>.png (the key is the texture key, `icon-fish-carp`), on the
 shared palette. Side view, head to the left, light from the top left, a dark outline per part
 (tail, fins, body). Structure only: silhouette, palette, light, outline; the shape pass (I3b)
@@ -51,6 +51,11 @@ BATCH1 = [
     "cold-quill", "arctic-char", "granite-gudgeon", "echo-pike", "ember-trout", "glacier-ghost",
     # cove (the common and uncommon, plus the koi)
     "pearlback", "cove-lantern", "still-water-gar", "velvet-koi",
+]
+
+BATCH2 = [
+    "hush", "dusk-opal", "deepglow", "shell-ghost", "hearthwell-carp", "grandmother-hush",
+    "valley-king", "moonlit-mother", "great-hearthfin",
 ]
 
 
@@ -446,6 +451,56 @@ def build():
         pat=[("mask", "linen", 4, poly([(4, 4), (8, 4), (8, 7), (6, 9), (4, 7)])),
              ("mask", "cloth", 3, poly([(8, 8), (11, 7), (11, 11), (8, 11)])),
              ("belly", "linen", 4, 1)]))
+    # -------- batch 2: the rare cove fish and the legends (package I4)
+    put("hush", fish("shoal", 0, 12, 8, 2.3, tail="fork", th=2.6, fin="shoal", lo=2, hi=4,
+        front=0.3, ped=0.3, dorsal=("tri", 0.45, 0.65, 2), anal=(0.62, 0.78, 1.2),
+        pat=[("belly", "linen", 4, 1), ("stripe", "bloom", 2, 8)]))
+    put("dusk-opal", fish("root", 1, 11, 8, 3.2, tail="fan", th=2.8, fin="cloth", lo=1, hi=4,
+        front=0.4, ped=0.4, dorsal=("tri", 0.35, 0.62, 2),
+        pat=[("belly", "linen", 4, 1),
+             ("spots", "bloom", 2, [(4, 6), (6, 8), (8, 6), (9, 9), (5, 9)]),
+             ("spots", "linen", 4, [(5, 7), (7, 7), (7, 5), (9, 7)])]))
+    put("deepglow", fish("cloth", 0, 11, 8, 3.8, hb=3.2, tail="fork", th=3.2, fin="cloth", lo=1,
+        hi=3, front=0.4, ped=0.35, dorsal=("long", 0.3, 0.7, 2), eye="light",
+        pat=[("spots", "bloom", 2, [(4, 7), (6, 6), (8, 7), (9, 9), (6, 10), (11, 8)]),
+             ("spots", "linen", 4, [(6, 7), (8, 8)])]))
+    put("shell-ghost", fish("linen", 1, 11, 8, 3.5, hb=3.1, tail="fan", th=2.8, fin="shoal",
+        lo=2, hi=4, front=0.45, ped=0.4, dorsal=("tri", 0.35, 0.6, 2), eye="light",
+        pat=[("belly", "shoal", 3, 1),
+             ("spots", "shoal", 3, [(4, 6), (5, 7), (6, 6), (7, 7), (8, 6), (9, 7), (5, 9),
+                                    (6, 8), (7, 9), (8, 8), (9, 9)])]))
+    # legends: bigger bodies, a crest or a glow
+    put("hearthwell-carp", fish("gold", 0, 11, 8, 5.0, hb=4.4, tail="fork", th=3.8, fin="amber",
+        lo=2, hi=4, front=0.35, ped=0.4, whiskers=2, dorsal=("long", 0.25, 0.75, 2),
+        anal=(0.62, 0.8, 1.5), eye="light",
+        pat=[("belly", "cream", 4, 2),
+             ("spots", "fruit", 3, [(3, 6), (5, 5), (7, 6), (9, 7), (4, 9), (6, 10), (8, 10),
+                                    (10, 9)]),
+             ("spots", "linen", 4, [(4, 7), (6, 8), (8, 8)])]))
+    put("grandmother-hush", fish("root", 0, 11, 8, 4.8, hb=4.2, tail="fork", th=3.6, fin="cloth",
+        lo=1, hi=4, front=0.35, ped=0.35, whiskers=2, dorsal=("tall", 0.2, 0.7, 3),
+        anal=(0.6, 0.8, 1.5), eye="light",
+        pat=[("belly", "linen", 4, 2), ("stripe", "linen", 3, 8),
+             ("spots", "bloom", 2, [(4, 6), (7, 6), (10, 7)])]))
+    pic = fish("azure", 0, 11, 8, 4.8, hb=4.2, tail="lunate", th=3.6, fin="gold", lo=1, hi=4,
+               front=0.35, ped=0.3, dorsal=("sail", 0.3, 0.6, 2), anal=(0.62, 0.8, 1.5),
+               eye="light", pat=[("belly", "linen", 4, 2), ("back", "azure", 1, 1),
+               ("spots", "gold", 3, [(5, 7), (7, 7), (9, 8), (6, 10)])])
+    # a small gold crown on the head
+    for x, y in [(2, 3), (3, 2), (4, 3), (5, 2), (6, 3)]:
+        pic.dot(x, y, "gold", 4 if y == 2 else 3)
+    put("valley-king", pic)
+    put("moonlit-mother", fish("silver", 0, 11, 8, 4.8, hb=4.4, tail="fork", th=3.6, fin="azure",
+        lo=2, hi=5, front=0.4, ped=0.3, dorsal=("tri", 0.3, 0.6, 2), anal=(0.5, 0.78, 2),
+        eye="light",
+        pat=[("belly", "linen", 4, 2), ("back", "azure", 2, 1),
+             ("mask", "linen", 4, poly([(6, 5), (8, 5), (7, 6), (7, 9), (8, 10), (6, 10),
+                                        (5, 8)]))]))
+    put("great-hearthfin", fish("fruit", 0, 11, 9, 4.6, hb=4.0, tail="lunate", th=3.8,
+        fin="gold", lo=1, hi=4, front=0.35, ped=0.25, finlets=True, eye="light",
+        dorsal=("sail", 0.2, 0.62, 4), anal=(0.6, 0.78, 2),
+        pat=[("belly", "amber", 4, 2), ("back", "root", 1, 1),
+             ("spots", "gold", 4, [(4, 8), (6, 7), (8, 8), (10, 9), (5, 10)])]))
     return K
 
 
@@ -456,7 +511,7 @@ def main():
     a = ap.parse_args()
     only = set(filter(None, a.only.split(",")))
     pics = build()
-    missing = [n for n in BATCH1 if "icon-fish-" + n not in pics]
+    missing = [n for n in BATCH1 + BATCH2 if "icon-fish-" + n not in pics]
     if missing:
         sys.exit("not drawn: " + ", ".join(missing))
     for key, p in pics.items():
