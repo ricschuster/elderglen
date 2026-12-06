@@ -90,6 +90,10 @@ Footprints in tiles (width by depth), from note 77.
    smithy, sawmill and Long Table are right. The inn a little less tall (about 1.5 to 2
    tiles off). The Outpost bigger, with a taller tower. The burrows bigger: lots 8 by 6
    (were 6 by 5), pictures about 128 by 112 to 120 px. Placed by note 127 revision 2.
+   Added later the same day, looking at the young adults' burrow beside a human figure: "The main
+   part of the burrow is not big enough. Just think about the inside and how much room there
+   would be that's at least the height of a human." The lived-in part of a burrow must be plainly
+   taller than a person (a human is about 31 px, a Brimmer about 30).
 
 ## Mock-ups
 
@@ -1168,6 +1172,37 @@ the other Brimmer mounds.
     left.
   - The chimney courses are faint at 1x.
   - Winter still has a few white specks on the earth face by the left window.
+
+### Built: BY2c young adults' burrow, standing room (2026-12-06)
+
+- **Ruling:** "The main part of the burrow is not big enough. Just think about the inside and
+  how much room there would be that's at least the height of a human." (ruling 6). The earth
+  face was 25 to 28 px and the door 25 px, shorter than a person.
+- **Files:** `burrow-young-seed.py` (FROZEN = False for one run, H = 128, FROZEN = True again) and
+  `burrow-young-shape-pass.py` (new geometry, rerun) write `burrow-young.png` and
+  `burrow-young-winter.png`, now 128 by 128. Anchor (72, 127) (door x 72, foot step on the last
+  row); the sheet key in `scripts/art/export_glimpse.py` follows; `npm run art:export` changed
+  only `art/buildings/*`. Lot unchanged (note 127: (32, 38), 8 by 6, door tile (36, 43)).
+  Review pictures (not committed): `by2c-burrow-young-3x.png` and `by2c-keyframe-people.png`
+  (a human and a Brimmer on the street at 2x).
+- **Measurements:** earth face (footing top row 121 to the fringe) 38 px at the lowest fringe
+  and about 41 to 43 over most of the width (was 24); turf above the face 43 rows (crowns at
+  rows 33 to 35, lip at 76); round door 31 tall and 25 wide (was 25 by 21), same red planks,
+  cream arched border, flower, ring and stone step (now 33 wide); windows radius 5 (was 4), sills
+  15 px over the footing on the left; lean-to eaves 35 px over the ground at the left (was 21),
+  the shelf, barrel, two crates and sack grown to match; chimney top at row 19.
+- **Hill:** still one broad loaf with a soft double crown (flatter profile so it stays low
+  although it is taller); the right end is now a turf slope on a diagonal from the lip down to
+  the footing's end, in the loaf's own greens (winter: frosted teal, lifted), not a dark wedge.
+- **Kept:** stocky chimney, handcart, blue hat on its peg (lowered to head height), stone footing
+  in courses, lean-to props, the winter snow cap rules.
+- **Rough:**
+  - The hill is now a big green mass above the face; the crown is smooth at 1x.
+  - The right slope is a thin sliver at the bottom and still a little darker than the crown.
+  - The face between the door top and the lip is a wide plain band with scattered stones.
+  - The chimney only shows about 14 rows above the crown; its courses are faint.
+  - The picture overhangs the 6 row lot by 32 px to the north; the lot needs no change but the
+    street north of it is covered by the hill.
 
 ### Built: BR1 retired burrow seed (2026-12-06)
 
