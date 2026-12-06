@@ -308,3 +308,47 @@ for the ruin's rubble outline against the plinth (the heaps are close in tone to
 
 The shaped Long Table (`lt1b-long-table-3x.png`, both states, spring and winter) is
 approved. The PNGs are the source; the seed stays frozen.
+
+### Built: LT2 wing and forecourt seeds (2026-12-06)
+
+The granary wing and the paved forecourt are drawn as seeds in the hall's own kit (the shape
+pass helpers of `long-table-shape-pass.py` for blocks, buttress, ivy, rubble; the hall's hip
+roof tiles and palette). The approved hall PNGs are untouched. `FROZEN = False` in both
+seeds; LT2b freezes them. Review pictures (not committed): `lt2-long-table-3x.png`,
+`lt2-keyframe-ruined.png`, `lt2-keyframe-restored.png` in `art-source/build/review/`.
+
+- **Wing:** `art-source/objects/long-table-wing-seed.py` writes
+  `long-table-wing-{ruined,restored}{,-winter}.png`, 80 by 112. Key `long-table-wing-*-spring`,
+  anchor (80, 111), the bottom right: the picture stands 22 px under the hall's west end (hall
+  left edge + 22, same foot row), so its roof meets the hall wall below the corbel and the
+  hall's west buttress is the joint. Wall 55 px (hall 100), ridge 34 above the eave, 64 px
+  wall to wall (4 tiles). Granary character: two small slit vents, a 26 by 38 plank loading
+  door, a hoist beam, strut and pulley under the eave. Ruined: roof mostly fallen (bare
+  rafters, some snapped, ridge beam and a purlin), door hanging from one hinge, rubble, fallen
+  tiles, a beam, ivy. Restored: whole roof, the door shut and barred, a rope and hook, two sacks.
+- **Forecourt:** `art-source/objects/long-table-forecourt-seed.py` writes
+  `long-table-forecourt-{ruined,restored}{,-winter}.png`, 256 by 48 (16 by 3 tiles). Key
+  `long-table-forecourt-*-spring`, anchor (128, 47), the bottom centre; row 0 is the hall's
+  foot row, the door column is x 128. Flags in running bond, three steps (5 px tread, 4 px
+  riser, wider each step), a kerb at rows 44 to 47. Ruined: cracks, grass in the joints, six
+  flags and three kerb lengths missing (transparent), chipped step corners. Restored: clean.
+- **Winter:** both use the hall's snow rule (solid drift, white top row, soft blue-shadow
+  edge). The restored court keeps a swept strip to the door; the ruin is mostly snowed over.
+- **Total width:** hall plus wing is 341 px of picture (wing left edge to the hall's right
+  eave), about 21.3 tiles; about 20.7 tiles over the walls and buttresses.
+- **Key frame 2** (`keyframe-village.mjs`): wing and forecourt placed for both `KF_HALL`
+  states (forecourt at `DEPTH.decal + 1`, wing a little under the hall's sort depth); in the
+  frame only, the avenue's road tiles move from x 87 to 89 to x 83 to 85 and the old ones go
+  to grass; the cleared lot grows by x 86 to 90. The map JSON is untouched.
+
+Judgement calls: the wing is a front-sloping hip roof (not a gable end) so it matches the hall's
+roof language; the forecourt picture sits below the hall's foot row, so its top tread meets
+the door and it takes road rows 60 to 62 in the key frame (the cross road is five rows); the
+ruin's missing flags are transparent, so whatever ground lies there shows.
+
+Rough spots for LT2b: the forecourt covers three of the cross road's five rows (the plan may
+need the hall lot or road moved); the winter snow edges on the court are jagged and the
+restored court's snow ends in a hard straight outer edge; the wing's winter ruin roof is
+busy; the wing wall is plain between the vents and the door; the ruin's door plank and hoist
+read small at 1x; the wing roof's right end is hidden by the hall wall so its hip is only seen
+on the left; flag texture is uniform; the ruin's missing flags need an earth edge.

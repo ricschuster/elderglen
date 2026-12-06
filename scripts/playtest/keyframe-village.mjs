@@ -161,10 +161,22 @@ const edits = await p.evaluate(async () => {
     [37, 66, 14, 10],
     // LT1: the hall lot grows from 14 to 16 tiles (note 126), the Long Table's width.
     [91, 50, 16, 10],
+    // LT2: the granary wing stands flush west of the hall (x 87 to 90).
+    [86, 50, 5, 10],
   ];
   for (const [x0, y0, w, h] of lots)
     for (let y = y0; y < y0 + h; y++)
       for (let x = x0; x < x0 + w; x++) objects[y * W + x] = 0;
+  // LT2: the hall and its wing cross the island avenue (x 87 to 89), so in this frame only
+  // the avenue's road tiles move to x 83 to 85 (the town plan puts it at x 83); the cross
+  // road (rows 60 to 64) keeps its tiles. The map JSON is untouched.
+  for (let y = 0; y < json.height; y++) {
+    if (y >= 60 && y <= 64) continue;
+    for (let x = 87; x <= 89; x++)
+      if (ground[y * W + x] === 3) ground[y * W + x - 4] = 3;
+    for (let x = 87; x <= 89; x++)
+      if (ground[y * W + x] === 3) ground[y * W + x] = 1;
+  }
   // K5: a few clumps, not scattered trees: the square's oak, a stand on the north east
   // corner of the square, one between the library and the river, birches south west.
   const trees = [
@@ -320,6 +332,17 @@ const report = await p.evaluate(
     // LT1: the Long Table on the hall lot, 288 by 212, foot on the lot's south edge (row 60),
     // its door over the hall door tile (99, 59). Ruined or restored by KF_HALL.
     const hallKey = `long-table-${KF_HALL}-spring`;
+    // LT2: the forecourt under the hall (ground level, over the ground, 16 by 3 tiles from the
+    // hall's foot row) and the wing flush to its west: the wing picture (centred 40 px west of its right edge) ends 22 px inside the
+    // hall picture's left edge (hall left x 1448), same foot row, a little lower than the hall.
+    const courtKey = `long-table-forecourt-${KF_HALL}-spring`;
+    if (g.textures.exists(courtKey))
+      place(courtKey, 99.5 * 16, 63 * 16).setDepth(DEPTH.decal + 1);
+    const wingKey = `long-table-wing-${KF_HALL}-spring`;
+    if (g.textures.exists(wingKey))
+      place(wingKey, 99.5 * 16 - 144 + 22 - 40, 60 * 16, 60).setDepth(
+        sortDepth(60 * 16 - 4),
+      );
     if (g.textures.exists(hallKey)) place(hallKey, 99.5 * 16, 60 * 16, 270);
     for (const [k, x, y] of [
       ["woodpile-spring", 53 * 16, 69 * 16],
