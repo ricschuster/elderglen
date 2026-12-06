@@ -5,6 +5,7 @@ ui-dial-big is 26 by 30: a tall dome (half an ellipse, taller than wide) set in 
 day sky and sun on the left, night sky, stars and moon on the right, a bronze foot. The hand
 is drawn in code from the pivot at the foot's centre. ui-coin is a 9 by 9 gold coin.
 Written once; later edits are by hand in the PNGs (the shape pass), like the other UI pieces.
+FROZEN since the P1b shape pass (2026-12-05, `ui-hud-p1b.py`): this seed refuses to write.
 
     python3 art-source/ui/ui-hud-seed.py [--force]
 """
@@ -23,6 +24,7 @@ spec.loader.exec_module(seed)
 Pic, g, c, b = seed.Pic, seed.g, seed.c, seed.b
 
 W, H, FOOT = 26, 30, 3
+FROZEN = True  # P1b shape pass: the PNGs are the source
 
 
 def dial_big():
@@ -84,6 +86,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
+    if FROZEN:
+        sys.exit("refused: frozen since the P1b shape pass; the PNGs are the source")
     for k, f in PIECES.items():
         path = os.path.join(HERE, k + ".png")
         if os.path.exists(path) and not a.force:
