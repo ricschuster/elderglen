@@ -191,10 +191,10 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
     for (const id of island) expect(region(`lot-${id}`).x).toBeGreaterThan(62);
     const sq = region("town-square");
     expect([sq.x, sq.y, sq.w, sq.h]).toEqual([64, 54, 17, 17]);
-    // The mill wheel stands in the main arm beside the carpenter's yard.
+    // The mill wheel stands in the main arm against the sawmill's east facade (WH2).
     const wheel = region("mill-wheel");
     for (const [x, y] of inside(wheel)) expect(town.isWater(x, y)).toBe(true);
-    // Note 127: the lot takes in the old yard, so it ends one tile short of the wheel.
+    // Note 127: the lot takes in the old yard and ends at the bank, west of the wheel.
     const mill = region("lot-sawmill");
     expect(mill.x + mill.w).toBeLessThanOrEqual(wheel.x);
     expect(mill.y).toBeLessThanOrEqual(wheel.y);

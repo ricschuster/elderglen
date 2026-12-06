@@ -11,10 +11,11 @@ import { footOrigin } from "./ambient";
 import { sortDepth } from "./depth";
 
 /**
- * The sawmill's turning water wheel (note 126, WH1), look only: one picture in the map's
- * `mill-wheel` region, swapped through the loop's frames. Anchored at the region's bottom
- * left corner, sorted by that row, so it draws over the water and the sawmill's own picture
- * draws over the housing's west end. Without the sheet or the region nothing is made.
+ * The sawmill's turning water wheel (note 126, WH1 and WH2), look only: one picture in the
+ * map's `mill-wheel` region, swapped through the loop's frames. Anchored at the region's
+ * bottom left corner, sorted by that row (below the sawmill's foot), so it draws over the
+ * water and over the sawmill's east corner post, where its bearing block is bolted on.
+ * Without the sheet or the region nothing is made.
  */
 export class MillWheel {
   private image?: Phaser.GameObjects.Image;

@@ -144,7 +144,7 @@ region("festival-green", 70, 77, 36, 22);
 region("bandstand", 86, 81, 5, 3);
 region("stall-yard", 86, 52, 11, 8);
 region("forecourt", 77, 16, 16, 3);
-region("mill-wheel", 56, 67, 3, 3);
+region("mill-wheel", 56, 72, 2, 5);
 
 // ---- bridges: path over the water, walkable. (Drawn by the roads above for
 // the rows, which clears the collision on the water tiles they cover.)

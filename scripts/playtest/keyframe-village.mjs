@@ -490,14 +490,14 @@ const report = await p.evaluate(
         .setDepth(DEPTH.decal + 0.5);
       ui.ignore(sh);
     }
-    // WH1: the sawmill's water wheel in the river (region mill-wheel, tile 56, 67, 3 by 3),
-    // anchored at the region's bottom left corner (x 896, foot row 1120); the loop's frames
-    // are swapped about 7 times a second, as the game's MillWheel does.
+    // WH2: the sawmill's water wheel against its east facade (region mill-wheel, tile 56, 72,
+    // 2 by 5), anchored at the region's bottom left corner (x 896, foot row 1232); the loop's
+    // frames are swapped about 7 times a second, as the game's MillWheel does.
     if (g.textures.exists("mill-wheel-spring-0")) {
       const wheel = s.add
-        .image(56 * 16, 70 * 16, "mill-wheel-spring-0")
-        .setOrigin(32 / 80, 1)
-        .setDepth(sortDepth(70 * 16));
+        .image(56 * 16, 77 * 16, "mill-wheel-spring-0")
+        .setOrigin(32 / 64, 1)
+        .setDepth(sortDepth(77 * 16));
       ui.ignore(wheel);
       let wf = 0;
       setInterval(() => wheel.setTexture(`mill-wheel-spring-${wf++ % 8}`), 143);
