@@ -31,7 +31,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
 import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 
-FROZEN = False  # HT1b follows and freezes it
+FROZEN = True  # HT1b ran: the PNGs are the source (use --force to reseed)
 NAMES = ("hatter",)
 I = px.INDEX_OF
 

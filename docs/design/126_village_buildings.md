@@ -753,6 +753,34 @@ shade side is fine, the drying racks stay, and it sits well on its lot by the ri
   are regular and the valance is thin; the hat window glass dither is crude; the door is plain
   with no step detail; the right side of the facade is empty between the pegs and the sign.
 
+### Built: HT1b hatter shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/hatter-shape-pass.py` redraws the HT1 seed (`hatter.png`,
+  `hatter-winter.png`, 160 by 168, anchor (88, 167), door and size unchanged); `hatter-seed.py` is
+  now FROZEN. Review pictures (not committed): `ht1b-hatter-3x.png` and `ht1b-keyframe.png`.
+  The owner looked at the 3x picture and liked it.
+- **Mound:** the ST1b store pattern fitted to the hatter's wider mound (half width 62): deep muted
+  greens, lit left and shaded right, tufts on the silhouette, wildflower clusters, a turf fringe
+  and a rammed earth face with stones and roots; winter is the needle ramp under a rounded snow
+  cap with a dusted earth face. The chimney has turf round its foot; the windows keep their
+  painted rings, one step muted.
+- **Facade:** five painted wood bays (blue, purple, teal, yellow, red) one step muted, with plank
+  lines, a lit left, a skirting panel, cream trim, purple end posts and a stone plinth.
+- **Roof:** staggered cedar shake courses in brown (not the store's red), a lit left, a varied
+  shake, an eave shadow line and a cream trim board; winter has a rounded snow drip along the
+  top edge.
+- **Awning:** red and cream stripes lit at the stripe edges, a rounded scalloped valance with a
+  slight sag, a cast shadow on the wall; winter has a rounded drift along the slope.
+- **Hats and props:** the hat window has clean glass with a mullion and four stands with four
+  distinct hats (top hat, bonnet, flat cap, feathered hat); four peg hats (boater, beret, cloche,
+  tricorn); a hat box stack on the yellow bay fills the empty right; a bowler on a post; the sign
+  is a top hat with a lit crown, a gold band with a buckle and a brim, on an iron bracket. Winter
+  snow caps the sign, the stack and the bowler as rounded layers, no speckle.
+- **Door:** red plank door with glass and a mullion cross, a lower panel, a gold handle, a flower
+  box and a lit stone step.
+- **Rough:** the shakes still read a little like brick at 1x; the bonnet and the flat cap are
+  simple; the tricorn is small; the right side is dense.
+
 ### Built: SM1 smithy seed (2026-12-06)
 
 - **Files:** `art-source/objects/smithy-seed.py` (FROZEN = False; the shape pass SM1b follows and
