@@ -1,12 +1,9 @@
 name: CI
 
-# push to main is kept so a fresh repo gets a first run. If you adopt the
-# solo-maintainer auto-merge workflows (README.md), drop the push trigger: with
-# "require branches to be up to date" every PR is tested against current main
-# before it merges, so a second run after the merge tests the same code again.
+# PRs only: with strict branch protection every PR is tested against current
+# main before it merges, so a run on push to main would test the same code
+# again.
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
 
@@ -15,9 +12,36 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-# Two jobs: stack-neutral repo hygiene checks, and the project's gates (the
-# same list as `npm run check`).
+# Layout:
+# - changes: says whether the PR touches anything besides docs and Markdown.
+#   The overview and valley map sources under docs/ count as code, because
+#   the build job checks them.
+# - repo-hygiene: stack-neutral checks, always runs.
+# - build: the project's gates (the same list as `npm run check`), skipped on
+#   a docs-only PR.
+# - checks: the one required status check. It passes when every job it needs
+#   passed or was skipped. Branch protection names only this job.
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - id: diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          files=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR}/files" --paginate --jq '.[].filename')
+          if printf '%s\n' "$files" | grep -qvE '^docs/|\.md$' \
+            || printf '%s\n' "$files" | grep -qE '^docs/(overview|valley-map)'; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
+
   repo-hygiene:
     runs-on: ubuntu-latest
     steps:
@@ -53,6 +77,8 @@ jobs:
           test -d docs/design
 
   build:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -70,3 +96,17 @@ jobs:
       - run: npm run build
       - run: npm run overview:check
       - run: npm run valley-map:check
+
+  checks:
+    needs: [changes, repo-hygiene, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: All jobs passed or were skipped
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          case "$RESULTS" in
+            *failure*|*cancelled*) exit 1 ;;
+          esac
