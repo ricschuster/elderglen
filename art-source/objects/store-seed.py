@@ -32,7 +32,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
 import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 
-FROZEN = False  # ST1b follows and freezes it
+FROZEN = True  # ST1b ran: the PNGs are the source (use --force to reseed)
 NAMES = ("store",)
 I = px.INDEX_OF
 

@@ -47,6 +47,8 @@ const KF_HALL = process.env.KF_HALL === "restored" ? "restored" : "ruined";
 // KF_CAM=store moves it to the general store (lot x 44 to 53, y 52 to 59, door (49, 59)).
 // KF_CAM=hatter moves it to the hatter (lot x 18 to 27, y 52 to 59, door (23, 59)).
 // KF_CAM=smithy moves it to the smithy (lot x 39 to 48, y 21 to 28, door (44, 28)).
+// KF_CAM=sawmill moves it to the sawmill (lot x 41 to 54, y 66 to 75, door (48, 75)).
+// KF_CAM=burrowyoung moves it to the young adults' burrow (lot x 35 to 40, y 55 to 59, door (38, 59)).
 // KF_CAM=inn moves it to the inn (lot x 65 to 78, y 44 to 53) on the square's north edge.
 const CENTRE =
   process.env.KF_CAM === "hall"
@@ -65,7 +67,11 @@ const CENTRE =
                 ? [368, 896]
                 : process.env.KF_CAM === "smithy"
                   ? [712, 400]
-                  : [960, 970];
+                  : process.env.KF_CAM === "sawmill"
+                    ? [768, 1136]
+                    : process.env.KF_CAM === "burrowyoung"
+                      ? [608, 920]
+                      : [960, 970];
 // Each frame gets its own browser: the first visit to a map seeds its trees into the save,
 // so the target's map edits must come before the target's first visit.
 let b;
@@ -180,7 +186,7 @@ const edits = await p.evaluate(async () => {
       wet++;
     }
   // The lot placeholders (wall, roof, door tiles) cleared where a cottage picture stands.
-  const lots = [[37, 66, 14, 10]];
+  const lots = [[41, 66, 14, 10]];
   for (const [x0, y0, w, h] of lots)
     for (let y = y0; y < y0 + h; y++)
       for (let x = x0; x < x0 + w; x++) objects[y * W + x] = 0;
@@ -196,6 +202,8 @@ const edits = await p.evaluate(async () => {
     [44, 52, 10, 8],
     [18, 52, 10, 8],
     [39, 21, 10, 8],
+    [41, 66, 14, 10],
+    [35, 55, 6, 5],
   ])
     for (let y = y0; y < y0 + h; y++)
       for (let x = x0; x < x0 + w; x++) {
@@ -449,15 +457,56 @@ const report = await p.evaluate(
         .setDepth(DEPTH.decal + 0.5);
       ui.ignore(sh);
     }
-    // The sawmill: the low cottage turned round, its cob a dusty rose, with the woodpile and
-    // logs of the farm's own objects in its yard.
-    const mill = recolour(
-      "building-cottage-low-spring",
-      "kf-sawmill",
-      [1.0, 0.88, 0.84],
-      true,
-    );
-    place(mill, 44 * 16, 76 * 16, 144);
+    // SW1: the sawmill on its lot (note 127: 41, 66, 14 by 10), door tile (48, 75), foot on row 76.
+    // The picture is 224 wide (the lot) with its door at x 120, so it is centred on the door
+    // tile's centre (x 48 * 16 + 8). A soft foot shadow under the facade (12 to 204).
+    if (g.textures.exists("sawmill-spring")) {
+      place("sawmill-spring", 48 * 16 + 8, 76 * 16, 144);
+      const cv = document.createElement("canvas");
+      cv.width = 224;
+      cv.height = 8;
+      const cx = cv.getContext("2d");
+      for (let u = 12; u <= 204; u++) {
+        const edge = Math.min(u - 12, 204 - u);
+        const rows = edge < 3 ? 2 + edge : 6;
+        for (let v = 0; v < rows; v++) {
+          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+          cx.fillRect(u, v, 1, 1);
+        }
+      }
+      g.textures.addCanvas("kf-sawmill-shadow", cv);
+      const sh = s.add
+        .image(48 * 16 + 8 - 120, 76 * 16, "kf-sawmill-shadow")
+        .setOrigin(0, 0)
+        .setDepth(DEPTH.decal + 0.5);
+      ui.ignore(sh);
+    }
+    // BY1: the young adults' burrow on its lot (note 127: 35, 55, 6 by 5), door tile (38, 59),
+    // foot on row 60. The picture is 96 wide (the lot) with its door at x 56, so it is centred
+    // on the door tile's centre (x 38 * 16 + 8). A soft foot shadow under the house (24 to 86).
+    if (g.textures.exists("burrow-young-spring")) {
+      place("burrow-young-spring", 38 * 16 + 8, 60 * 16, 0);
+      const cv = document.createElement("canvas");
+      cv.width = 96;
+      cv.height = 8;
+      const cx = cv.getContext("2d");
+      for (let u = 24; u <= 86; u++) {
+        const edge = Math.min(u - 24, 86 - u);
+        const rows = edge < 3 ? 2 + edge : 6;
+        for (let v = 0; v < rows; v++) {
+          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+          cx.fillRect(u, v, 1, 1);
+        }
+      }
+      g.textures.addCanvas("kf-burrow-young-shadow", cv);
+      const sh = s.add
+        .image(38 * 16 + 8 - 56, 60 * 16, "kf-burrow-young-shadow")
+        .setOrigin(0, 0)
+        .setDepth(DEPTH.decal + 0.5);
+      ui.ignore(sh);
+    }
     // LT1: the Long Table on the hall lot (note 127: 75, 6, 20 by 10), 288 by 212, foot on the
     // lot's south edge (row 16), its door over the hall door tile (85, 15). Ruined or restored by
     // KF_HALL.
@@ -484,12 +533,6 @@ const report = await p.evaluate(
         sortDepth(16 * 16 - 4),
       );
     if (g.textures.exists(hallKey)) place(hallKey, HX, 16 * 16, 270);
-    for (const [k, x, y] of [
-      ["woodpile-spring", 53 * 16, 69 * 16],
-      ["woodpile-spring", 54 * 16 + 10, 70 * 16 + 4],
-      ["stump-felled-spring", 52 * 16 + 4, 71 * 16 + 6],
-    ])
-      if (g.textures.exists(k)) place(k, x, y, 18).setDepth(sortDepth(y));
     // BR1: the timber road bridge over the river's middle crossing (road rows 60 to 64, water
     // x 56 to 62, plus half a tile of bank each side): the picture is 128 by 92, its far rail
     // top on the road's north edge (y 960), so its foot is at y 1047. Flat on the ground, under
@@ -532,6 +575,9 @@ const report = await p.evaluate(
     for (const [tx, ty, kind] of window.__kfTrees ?? []) {
       const k = `tree-${kind}-grown-spring`;
       if (!g.textures.exists(k)) continue;
+      // ST1b: no tree marker on the general store's lot (44 to 53, 52 to 59): its crown showed
+      // as a dark outline over the mound. Dropped in the frame only, the map json is untouched.
+      if (tx >= 44 && tx <= 53 && ty >= 52 && ty <= 59) continue;
       const x = (tx + 0.5) * 16;
       const y = (ty + 1) * 16;
       place(k, x, y, 0);

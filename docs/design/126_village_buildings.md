@@ -817,6 +817,62 @@ shade side is fine, the drying racks stay, and it sits well on its lot by the ri
   porch roof; the hat peg is a red dot; the sign is small and its winter snow is a thin line;
   the bays hold nothing at the far left and right ends; no wheel or race on the lot's east edge.
 
+### Built: ST1b general store shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/store-shape-pass.py` redraws the ST1 seed (`store.png`,
+  `store-winter.png`, 160 by 168, anchor (88, 167), door and size unchanged); `store-seed.py` is now
+  FROZEN. Review pictures (not committed): `st1b-store-3x.png` and `st1b-keyframe.png`.
+- **Mound:** a loaf profile in deep muted leaf greens, patchy in soft clumps, lit left and shaded
+  right, tufts along the silhouette and crown, flower clusters, a turf fringe over the earth face and
+  over the roof edge. The earth face is rammed earth (soil bands, embedded stones, roots, shade under
+  the lip and above the eave).
+- **Winter:** the greens are drawn as the needle ramp (leaf turns brown in the winter palette), under a
+  smoothed rounded snow cap (thick on the crown, thin on the flanks); the earth keeps its colour with a
+  dusting; rounded snow on the chimney caps and the roof edge.
+- **Chimneys and roof:** stone courses with a lit left and shaded right, a cap slab, a flue pot, a thin
+  smoke wisp; staggered shingle courses lit on the left with varied tiles and an eave shadow line; a
+  calmer hung tile front and fewer plank lines.
+- **Sign and props:** a dark painted panel with jar, loaf and cloth emblems and a blue flat cap on a
+  plaque; bay shelves of jars, folded cloth and loaves; pinned notes on the Help Wanted board; crates
+  with plank lines; a hooped barrel; two tied sacks inside the picture; a hat peg with a small hat; a
+  lit stone step and door glass with a mullion cross.
+- **Key frame:** the dark outline above the mound was the crown of the tree markers at (48, 53), (50, 52)
+  and (51, 54), which sit on the store lot. `keyframe-village.mjs` now skips tree markers on the lot
+  (frame only, the map json is untouched).
+- **Rough:** the smoke wisp is faint; the tile front and the roof share one red; the winter mound
+  body is a flat frosted teal.
+
+### Built: BY1 young adults' burrow seed (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-young-seed.py` (FROZEN = False; the shape pass BY1b
+  follows and freezes it) writes `burrow-young.png` and `burrow-young-winter.png`, 96 by 88, the
+  owner's MB3 `young3()` copied into the seed and compacted to the 6 by 5 tile lot (note 127: 35,
+  55, door tile (38, 59)). Review pictures (not committed):
+  `art-source/build/review/by1-burrow-young-3x.png` (spring and winter, winter palette applied)
+  and `by1-keyframe.png` (`KF_CAM=burrowyoung`).
+- **Fitting the lot:** the mock was 112 wide with the door at x 40 and the lean-to of odd planks
+  at the far right (78 to 110). With the door at x 56 and a 96 wide picture, the house moves 16
+  right and the lean-to goes to the left side (1 to 28, five columns narrower, its slope
+  mirrored). The low hump is narrower (half 22, was 32), the tall hump at 64 (was 48), the
+  footing 24 to 86, the windows at 36 and 78, the chimney at 56, the hat peg at 70. The long
+  cart with shafts became a small handcart by the door (70 to 90) with its wheels lifted to row
+  83 so the foot row (87) does not cut it; the crates sit under the lean-to. Nothing is scaled.
+- **Sheet key:** `burrow-young-spring` in `scripts/art/export_glimpse.py`, anchor (56, 87);
+  winter by the sibling rule. `npm run art:export` changed only `art/buildings/*`.
+- **Winter:** snow on the mound tops, the chimney cap, the lean-to shingles, the crates, the peg
+  and the cart box; no speckle.
+- **Key frame:** `KF_CAM=burrowyoung` centres on the lot; the picture stands with its door on
+  tile (38, 59) and its foot on row 60; the lot (35, 55, 6 by 5) is grassed in the frame only
+  (map JSON untouched); soft foot shadow under the house (24 to 86). There was no old young
+  burrow placement to remove.
+- **Rough spots for BY1b:** the mounds are smooth domes with noisy speckle, the two humps meet
+  in a hard seam, and the soil face is a flat noisy band; the winter mound snow is thin and
+  ragged; the chimney is a long thin lean with a tiny cap; the lean-to is half hidden behind the
+  low hump so its crates and posts read as clutter; the lean-to shingles are a flat repeat; the
+  patched door plank and board are small red and cloth blocks; the hat peg is a red dot; the
+  handcart is a tiny box on two disc wheels with a green crop block; the windows are small
+  grey discs; the stone footing is a plain strip.
+
 ### Built: IN1c winter hand pass, locked (2026-12-06)
 
 The owner approved the inn spring look and asked for two fixes to the winter picture, done by
