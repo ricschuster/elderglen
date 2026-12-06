@@ -572,6 +572,46 @@ the smaller window included). The small left spots above stay for an optional ha
   on the left may take a shrub or be dropped in the town build; the chimney stands tight to the
   right slope.
 
+### Built: LB1b shape pass (2026-12-06)
+
+The library is reworked and frozen: `FROZEN = True` in `art-source/objects/library-seed.py`, the
+two PNGs (`library.png`, `library-winter.png`) are the source. The pass is one script,
+`art-source/objects/library-shape-pass.py`, kept as a record (it redraws the whole picture, so
+running it again redoes the pass). Width (160), door (x 88) and anchor (88, 175) are unchanged.
+Sheets re-exported; only `art/buildings/*` changed. Review pictures (not committed):
+`art-source/build/review/lb1b-library-3x.png` (spring and winter, winter palette applied) and
+`lb1b-keyframe.png` (KF_CAM=library).
+
+- **Roof flags in stone:** the rake bands are the cool slate `silver` ramp (two to three steps
+  darker than the wall), 15 wide instead of 13, in three courses with staggered flag joints, the
+  left slope lit and the right in shade, a one pixel shadow on the gable under each rake, a
+  carved stone finial (base, neck, ball) on the ridge.
+- **Stone:** exact ashlar (lit top and left edge, shaded right and lower edge, mortar a step
+  darker, about one block in eight weathered), corner quoins a step lighter in alternating long
+  and short blocks, a shadow under the string course, a plinth of darker blocks, a dark foot line.
+- **Gable and lintel:** the ring window has a carved surround (cut line, lit and shaded outer
+  bevel, a band with eight studs, an inner bevel and reveal, a lit cross). The lintel has a lit
+  top, a recessed meander and a shaded under edge with a shadow on the wall. Window frames are
+  lit left and shaded right.
+- **Lamp:** a clean lamp with a solid two step amber halo (the wall stone tinted by its own light,
+  no dither); the red hatched patch is gone.
+- **Left strip:** a carved rune stone (three runes, lit left edge, pecked face) stands at ground
+  level inside the picture, x 2 to 13. The key frame's foot shadow is now 142 wide (the wall,
+  x 17 to 159), so the dark block left of the wall is gone (`keyframe-village.mjs`).
+- **Chimney:** moved four columns right (x 118) so it clears the right slope, lit on the left
+  and shaded on the right, a lipped cap with a dark flue.
+- **Winter:** a cap on both flag slopes, thick at the ridge (about 11 rows) and thinner toward
+  the eave, a smooth lower edge, a bank on each eave end; drifts on the finial, chimney cap, ring
+  window, lintel, sills, lamp cap and rune stone top. No speckle.
+
+Judgement calls: the slope is kept at the seed's steepness; the flag joints show as short ticks
+along the slope rather than long flags; the halo is a disc, so it shows as two wings beside the
+lantern; the red pane dot in the windows is untouched.
+
+Left: the flag courses read as stripes at 1x and could take a hand pass for slab rhythm; the
+rune stone is small for the lot and its runes are only legible at 3x; no shrub or planting at
+the foot; the ring window's carving is shallow at 1x.
+
 ### Built: IN1c winter hand pass, locked (2026-12-06)
 
 The owner approved the inn spring look and asked for two fixes to the winter picture, done by

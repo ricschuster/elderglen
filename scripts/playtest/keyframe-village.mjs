@@ -325,7 +325,7 @@ const report = await p.evaluate(
     // row 29. The picture is 160 wide (the lot) with its door at x 88, so it is centred on the
     // door tile's west edge (x 22 * 16) and spans x 17 to 26.
     if (g.textures.exists("library-spring"))
-      place("library-spring", 22 * 16, 29 * 16, 150);
+      place("library-spring", 22 * 16, 29 * 16, 142);
     // The sawmill: the low cottage turned round, its cob a dusty rose, with the woodpile and
     // logs of the farm's own objects in its yard.
     const mill = recolour(
