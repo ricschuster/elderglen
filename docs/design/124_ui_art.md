@@ -340,6 +340,18 @@ shrine and ice-hunt lines still use the HUD message line (other paths than `meet
 is still the sprite crop; the initial is the drawn piece with a gold letter laid over it, so a
 real illuminated letter set would replace it; the player's heart event lines have no portrait.
 
+D1 built 2026-12-05: two U5 follow-ups. `FarmScene.speakLine(name, text, portrait?)` opens the box
+with any speaker (the pet and the shrine have a name only). Moved to the box: patting the pet
+(`farm-pet.ts`), the Hollow Eve niche line, the seed hunt offer from Cuthbert, the feast reaction
+when no secret giver steps forward, Cuthbert at the ice contest (count, judging and prize text; the
+prize sentence now has its space), and the shrine note and statue lines, host and guest. Kept on the
+HUD line: the feast reveal line (the walk runs on the live farm scene, which the box would pause),
+the festival `say` replies from the host (mostly refusals and problems), the Hat Parade start, the
+Dilly arrival lines (a timed scene), and every "you got X" or "too tired" notice. Spouse talk
+already went through `meet()`. The page key now comes from `dialogueKeys(bindings)` in
+`src/core/bindings.ts` (Enter and Space, plus the Use and Action keys as bound; the fixed E is
+gone), tested in `tests/bindings.test.ts`.
+
 - **P1, HUD top right (2026-12-05).** Layout after Stardew's, our own pixels and look: one oak
   frame (`ui-clock`, 300 by 168) with a tall dome dial left (`ui-dial-big`, 26 by 30 art pixels,
   104 by 120 units, sun left, moon and stars right, hand drawn in code from the dome's base

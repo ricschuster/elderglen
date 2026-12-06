@@ -6,6 +6,7 @@ import {
   defaultBindings,
   defaultSettings,
   deserializeSettings,
+  dialogueKeys,
   isReserved,
   keyLabel,
   loadSettings,
@@ -193,5 +194,18 @@ describe("control hints setting", () => {
       JSON.stringify({ version: 1, showHints: "no" }),
     );
     expect(bad.showHints).toBe(true);
+  });
+});
+
+describe("dialogueKeys", () => {
+  it("always has Enter and Space", () => {
+    const keys = dialogueKeys(defaultBindings());
+    expect(keys.has("Enter")).toBe(true);
+    expect(keys.has("Space")).toBe(true);
+  });
+  it("follows a rebound Use key and drops the old one", () => {
+    const keys = dialogueKeys({ ...defaultBindings(), use: "KeyP" });
+    expect(keys.has("KeyP")).toBe(true);
+    expect(keys.has("KeyC")).toBe(false);
   });
 });
