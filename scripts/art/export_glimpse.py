@@ -223,10 +223,11 @@ BUILDINGS = [
     # Note 126 IN1: the inn and kitchen (inn-seed.py), 240 by 232, anchored at the bottom centre
     # (the door's foot); winter sibling by source().
     ("inn-spring", "objects/inn.png", (120, 231)),
-    # Note 126 OU1: the Outpost (outpost-seed.py), 208 by 168, the building only (the stall yard
-    # is its own picture), anchored at the door's foot (93, 167), the stone step's bottom row;
+    # Note 126 OU1: the Outpost (outpost-shape-pass.py), 192 by 168 (the 12 tile lot), the building
+    # only (the stall yard is its own picture), anchored at the door's foot (104, 167), the stone
+    # step's bottom row;
     # winter sibling by source().
-    ("outpost-spring", "objects/outpost.png", (93, 167)),
+    ("outpost-spring", "objects/outpost.png", (104, 167)),
     ("long-table-ruined-spring", "objects/long-table-ruined.png", (144, 211)),
     ("long-table-restored-spring", "objects/long-table-restored.png", (144, 211)),
     # Note 126 LT2: the granary wing (long-table-wing-seed.py), 80 by 108, anchored at the

@@ -353,9 +353,10 @@ const report = await p.evaluate(
     if (g.textures.exists("inn-spring"))
       place("inn-spring", 72.5 * 16, 54 * 16, 200);
     // OU1: the Outpost on its lot (note 127: 97, 52, 12 by 8), door tile (103, 59), foot on row
-    // 60. The picture is 208 wide with its door at x 93, so it is centred 11 px east of the door.
+    // 60. The picture is 192 wide (the lot) with its door at x 104, so it is centred 8 px west of
+    // the door tile's centre and spans x 97 to 108.
     if (g.textures.exists("outpost-spring"))
-      place("outpost-spring", 103.5 * 16 + 11, 60 * 16, 190);
+      place("outpost-spring", 103 * 16, 60 * 16, 190);
     const wingKey = `long-table-wing-${KF_HALL}-spring`;
     if (g.textures.exists(wingKey))
       place(wingKey, HX - 144 + 22 - 40, 16 * 16, 60).setDepth(

@@ -14,7 +14,8 @@ ledges, sills, the door step and lantern top, the horn sign and the flag's staff
 Anchor: the door's foot (93, 167); the door tile is (103, 59), the lot 12 by 8 at (97, 52); the
 tower overhangs the lot's east edge by about two tiles.
 
-A clean seed for the shape pass (OU1b). Run from art-source/:
+The seed of the shape pass (OU1b, objects/outpost-shape-pass.py, which reseeds from the mock itself
+and compacts the picture to 192 by 168). FROZEN: the PNGs are the source. Run from art-source/:
     python3 objects/outpost-seed.py
 Once OU1b has run, set FROZEN = True: the PNGs are then the source and this script refuses to
 write over them unless --force.
@@ -30,7 +31,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
 import px  # noqa: E402
 import mock_buildings  # noqa: E402
 
-FROZEN = False
+FROZEN = True
 NAMES = ("outpost",)
 I = px.INDEX_OF
 
