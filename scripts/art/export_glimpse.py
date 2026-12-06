@@ -218,6 +218,20 @@ BUILDINGS = [
     # Note 125 BR4: the stone humpback bridge (bridge-arch-seed.py, the BR3 B2 pick), 128 by
     # 124, anchored at the bottom centre; winter sibling by source().
     ("bridge-arch-spring", "objects/bridge-arch.png", (64, 123)),
+    # Note 126 LT1: the Long Table (long-table-seed.py), the village hall in its two states,
+    # 288 by 212, anchored at the bottom centre (the door's foot); winter siblings by source().
+    # Note 126 IN1: the inn and kitchen (inn-seed.py), 240 by 232, anchored at the bottom centre
+    # (the door's foot); winter sibling by source().
+    ("inn-spring", "objects/inn.png", (120, 231)),
+    ("long-table-ruined-spring", "objects/long-table-ruined.png", (144, 211)),
+    ("long-table-restored-spring", "objects/long-table-restored.png", (144, 211)),
+    # Note 126 LT2: the granary wing (long-table-wing-seed.py), 80 by 108, anchored at the
+    # bottom right where its picture stands 22 px under the hall's west end; and the paved
+    # forecourt with steps (long-table-forecourt-seed.py), 256 by 48, anchored bottom centre.
+    ("long-table-wing-ruined-spring", "objects/long-table-wing-ruined.png", (80, 107)),
+    ("long-table-wing-restored-spring", "objects/long-table-wing-restored.png", (80, 107)),
+    ("long-table-forecourt-ruined-spring", "objects/long-table-forecourt-ruined.png", (128, 47)),
+    ("long-table-forecourt-restored-spring", "objects/long-table-forecourt-restored.png", (128, 47)),
 ]
 # The greenhouse (step 11.1): the day 1 ruin and the house the Larder reward repairs.
 GREENHOUSE = [

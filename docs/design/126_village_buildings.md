@@ -227,3 +227,260 @@ All eight Brimmer homes approved as drawn: household variety by trade and wealth
 direction. The rough spots (gardener's roof rows read red-brown, the retired couple's tree
 hides a window, the young adults' mound only subtly lopsided, the sawmill's house end
 crowded) go to each building's shape pass.
+
+### Built: LT1 seed (2026-12-06)
+
+The Long Table, the village hall, seeded from the approved MB2b drawing
+(`long_table2(ruined)` in `scripts/art/mock_buildings.py`, unchanged).
+
+- **Files:** `art-source/objects/long-table-seed.py` writes `long-table-ruined.png`,
+  `long-table-restored.png` and the winter siblings `long-table-ruined-winter.png` and
+  `long-table-restored-winter.png` (288 by 212, indexed). `FROZEN = False`; LT1b freezes it.
+- **Sheet keys** (`art/buildings/buildings-*`): `long-table-ruined-spring` and
+  `long-table-restored-spring`, anchor (144, 211), the bottom centre at the door's foot. Winter
+  pictures come in by the sibling rule, as for the bridge. The sheet cell is now 288 by 212.
+- **Key frame 2:** the hall stands on lot-hall (door tile 99, 59) with its foot on row 60;
+  the placeholder lot is cleared as 16 by 10 tiles from x 91 (the map JSON is untouched).
+  `KF_HALL=ruined|restored` (default ruined) and `KF_CAM=hall` centres the camera on it.
+  Review pictures (not committed): `art-source/build/review/lt1-long-table-3x.png`,
+  `lt1-keyframe-ruined.png`, `lt1-keyframe-restored.png`.
+
+Judgement calls: the winter snow is generated (roof top rows plus a scatter, the chimney cap,
+wide lit stone courses, rubble tops); the ruin's dark windows and wall holes keep the mock's
+dithered dark red.
+
+Rough spots for LT1b: the winter roof snow scatter is speckled, not drifted slopes; the
+restored glass is a dither of dots; the ruin's roof hole reads red where it should be dark
+timber against sky; ivy turns brown in winter but keeps its shape; the dark openings use a
+hatch dither; the mock's tall wall buttresses are plain bands.
+
+### Built: LT1b shape pass (2026-12-06)
+
+The four Long Table pictures are reworked and frozen: `FROZEN = True` in
+`art-source/objects/long-table-seed.py`, the PNGs are the source. The pass is one script,
+`art-source/objects/long-table-shape-pass.py`, kept as a record (it reseeds from the mock with
+shaped helpers, so running it again redoes the whole pass). Sheets re-exported; only
+`art/buildings/*` changed. Review pictures (not committed):
+`art-source/build/review/lt1b-long-table-3x.png`, `lt1b-keyframe-ruined.png`,
+`lt1b-keyframe-restored.png`.
+
+- **Dark openings:** roof hole, windows, doorway and wall holes are a dark warm interior on the
+  stone ramp (K0 deep, K1 for a light band at the top edge; no hatching). Windows and the
+  doorway carry a faint back wall (a few broken course lines). Rafters and tie beams read as
+  timber against it. The wall holes get ragged corners and a dark lower lip.
+- **Winter snow:** solid drifted caps on the roof (thin cap at the ridge, a thick wavy band at
+  the eaves, banks along the hips and round the chimney), a white top row and a soft blue
+  shadow edge. Sills, buttress caps, coping, chimney cap and rubble tops get clean snow lines.
+  In the ruin the hole's lower lip drifts into the dark and the rafters and tie beams carry snow.
+- **Glass (restored):** panes with mullion and transom, bright upper panes, darker lower panes,
+  highlight corners and glints, a dark inner frame; no dither. The lantern glow dither is gone
+  too (the lanterns stand clean).
+- **Buttresses:** lit left face, shaded right face, three stepped caps with a shadow under each,
+  a sloped top and a plinth.
+- **Stone:** wider rough blocks, rows of 6 to 8 px, mortar in three tones, chips; a keystone
+  over each window and the door, alternating long and short quoins up both door jambs.
+- **Ivy:** five thicker clumps that spread at the crown, taper and hang with side tendrils and
+  loose strings; winter has the same stems bare, thin and brown.
+- **Rubble:** two heaps of cut blocks with a cast shadow on the wall, and one fallen beam.
+
+Judgement calls: the old round pebbles and the roof-hole's red are gone; the ruin's snow covers
+most of the roof (little bare tile left on the right hip). Window quoins are skipped because the
+buttresses leave no room beside the windows. Lantern glow is dropped rather than redrawn.
+
+Left: the dark interior is flat, the back-wall hint is faint; the ivy tendrils are still a
+little spiky at 3x; the boarded window and the door's inner planks are untouched; no hand pass
+for the ruin's rubble outline against the plinth (the heaps are close in tone to the wall);
+`px check-all` reports two failing files that are not these.
+
+### Owner ruling: the Long Table grows (2026-12-06)
+
+- **A granary wing on the west** (lore: the waystation was an inn and granary on the road):
+  lower than the main hall, old kingdom stone, about 20 tiles for hall and wing together.
+  Ruined at the start (collapsed wing), whole again with the hall.
+- **A paved stone forecourt with steps** on the lot. No added height: the hall stays 212 px,
+  since a taller one would not fit a small screen at zoom 2.
+- The approved 16 tile main hall (LT1, LT1b) stays as it is; the wing is drawn beside it
+  (LT2, then its shape pass LT2b).
+- The lot grows west. The island avenue (x 87 to 89) moves a few tiles west to make room;
+  the town plan (which building goes where) is still open.
+
+### Owner's look at LT1b (2026-12-06)
+
+The shaped Long Table (`lt1b-long-table-3x.png`, both states, spring and winter) is
+approved. The PNGs are the source; the seed stays frozen.
+
+### Built: LT2 wing and forecourt seeds (2026-12-06)
+
+The granary wing and the paved forecourt are drawn as seeds in the hall's own kit (the shape
+pass helpers of `long-table-shape-pass.py` for blocks, buttress, ivy, rubble; the hall's hip
+roof tiles and palette). The approved hall PNGs are untouched. `FROZEN = False` in both
+seeds; LT2b freezes them. Review pictures (not committed): `lt2-long-table-3x.png`,
+`lt2-keyframe-ruined.png`, `lt2-keyframe-restored.png` in `art-source/build/review/`.
+
+- **Wing:** `art-source/objects/long-table-wing-seed.py` writes
+  `long-table-wing-{ruined,restored}{,-winter}.png`, 80 by 112. Key `long-table-wing-*-spring`,
+  anchor (80, 111), the bottom right: the picture stands 22 px under the hall's west end (hall
+  left edge + 22, same foot row), so its roof meets the hall wall below the corbel and the
+  hall's west buttress is the joint. Wall 55 px (hall 100), ridge 34 above the eave, 64 px
+  wall to wall (4 tiles). Granary character: two small slit vents, a 26 by 38 plank loading
+  door, a hoist beam, strut and pulley under the eave. Ruined: roof mostly fallen (bare
+  rafters, some snapped, ridge beam and a purlin), door hanging from one hinge, rubble, fallen
+  tiles, a beam, ivy. Restored: whole roof, the door shut and barred, a rope and hook, two sacks.
+- **Forecourt:** `art-source/objects/long-table-forecourt-seed.py` writes
+  `long-table-forecourt-{ruined,restored}{,-winter}.png`, 256 by 48 (16 by 3 tiles). Key
+  `long-table-forecourt-*-spring`, anchor (128, 47), the bottom centre; row 0 is the hall's
+  foot row, the door column is x 128. Flags in running bond, three steps (5 px tread, 4 px
+  riser, wider each step), a kerb at rows 44 to 47. Ruined: cracks, grass in the joints, six
+  flags and three kerb lengths missing (transparent), chipped step corners. Restored: clean.
+- **Winter:** both use the hall's snow rule (solid drift, white top row, soft blue-shadow
+  edge). The restored court keeps a swept strip to the door; the ruin is mostly snowed over.
+- **Total width:** hall plus wing is 341 px of picture (wing left edge to the hall's right
+  eave), about 21.3 tiles; about 20.7 tiles over the walls and buttresses.
+- **Key frame 2** (`keyframe-village.mjs`): wing and forecourt placed for both `KF_HALL`
+  states (forecourt at `DEPTH.decal + 1`, wing a little under the hall's sort depth); in the
+  frame only, the avenue's road tiles move from x 87 to 89 to x 83 to 85 and the old ones go
+  to grass; the cleared lot grows by x 86 to 90. The map JSON is untouched.
+
+Judgement calls: the wing is a front-sloping hip roof (not a gable end) so it matches the hall's
+roof language; the forecourt picture sits below the hall's foot row, so its top tread meets
+the door and it takes road rows 60 to 62 in the key frame (the cross road is five rows); the
+ruin's missing flags are transparent, so whatever ground lies there shows.
+
+Rough spots for LT2b: the forecourt covers three of the cross road's five rows (the plan may
+need the hall lot or road moved); the winter snow edges on the court are jagged and the
+restored court's snow ends in a hard straight outer edge; the wing's winter ruin roof is
+busy; the wing wall is plain between the vents and the door; the ruin's door plank and hoist
+read small at 1x; the wing roof's right end is hidden by the hall wall so its hip is only seen
+on the left; flag texture is uniform; the ruin's missing flags need an earth edge.
+
+### Built: LT2b shape pass (2026-12-06)
+
+The wing and forecourt are shaped and frozen (`FROZEN = True` in both seeds; the PNGs are the
+source now). The hall PNGs are untouched. Review pictures (not committed):
+`lt2b-long-table-3x.png` (hall, wing and court, ruined and restored, spring and winter),
+`lt2b-keyframe-ruined.png`, `lt2b-keyframe-restored.png` in `art-source/build/review/`.
+
+- **Wing:** now 80 by 108 (was 112), anchor `(80, 107)` in `export_glimpse.py` (the sheet's cell
+  anchor is unchanged, the foot row is the same). Wall 66 px (the hall's is 100), ridge 98 px
+  above the foot, just under the hall's corbel line, so it reads as a wing and not a shed. Still
+  4 tiles of wall. New wall life: a string course that runs into the door's lintel, a bricked-up
+  old round arch (voussoirs, keystone, rougher infill) with a slit left in it, a second slit
+  vent, jamb quoins beside the door, a 24 by 42 plank loading door, and the hoist beam, strut and
+  pulley under the corbel. Ruined: roof mostly fallen with rafters and a purlin, door hanging,
+  rubble, ivy, cracks. Restored: whole roof, door shut and barred, rope and hook, three sacks.
+- **Forecourt:** flags now vary in height (7 to 11 rows) and width (14 to 58 px, a few big
+  slabs) with three tones and a worn lighter centre under the way to the door. Missing flags and
+  kerb lengths in the ruin are earth hollows (dark rim under the north edge, broken flags round
+  them), not transparent holes. Winter is a new smooth depth field: even cover, thin near the
+  hall wall and at the ends so flags show faintly, a trodden path with banks (restored), snow on
+  the kerb top and the step treads only, dips and weeds in the ruin.
+- **Key frame:** the court is 16 by 3 as before. The hall's foot is on the cross road's north
+  edge, so a court in front of it must cover road rows. In `keyframe-village.mjs` only, the hall
+  group (hall, wing, court) now stands 3 rows (48 px) north (`LT_LIFT`), the court's foot on the
+  road's edge. The lot needs to move: the hall's foot row should be row 57, not 60. The map JSON
+  is untouched; the town plan redraw should place the lot with its three court rows.
+
+Judgement calls: the wing's visible wall is only about 58 px (the hall covers the rest), so the
+arch, door and vent are packed tight; the wing roof is still a lean hip of 30 rows, lower than
+the hall's by design. The earth in the ruin's hollows reads rather orange at 1x.
+
+Leftovers: the ruin's winter wing roof is still busy; the court's thin-snow dither is visible at
+8x; the restored court's path reads best below the steps, on the steps it is just bare treads.
+
+### Built: LT2c hand pass, locked (2026-12-06)
+
+The owner approved the Long Table group (hall, wing, forecourt, both states, spring and
+winter) and it is locked: the PNGs are the source, the seeds stay frozen. A small hand pass
+with `px`-style edits, no seed reruns, first:
+
+- **Ruined forecourt:** the earth hollows are dark low-saturation brown (the post ramp, not
+  dirt), with a darker inner shadow on the upper edge, irregular outlines (row ends and
+  edges jittered) and a few broken flag shards at the rims.
+- **Ruined winter forecourt:** the snow is rebuilt as one drift cover (smooth depth field, a
+  soft blue-shadow edge, thin near the hall wall, lower dips over the hollows, weeds poking
+  through, no isolated white blobs). The step treads keep their earlier snow.
+- **Wing arch (ruined and restored, both seasons):** the bricked-up arch now reads as filled:
+  a ring of voussoirs a tone lighter than the wall, smaller rougher infill blocks flush with
+  the wall, no dark shading inside (the slit and keystone are kept).
+
+Review picture (not committed): `art-source/build/review/lt2c-long-table-3x.png`. Only
+`art/buildings/*` changed in the export.
+
+### Built: IN1 inn seed (2026-12-06)
+
+- **Files:** `art-source/objects/inn-seed.py` (FROZEN = False; the shape pass IN1b follows and
+  freezes it) writes `inn.png` and `inn-winter.png`, 240 by 232, the approved MB3 `inn3()` from
+  `scripts/art/mock_buildings.py` unchanged.
+- **Sheet key:** `inn-spring` in `scripts/art/export_glimpse.py`, anchor (120, 231) (bottom
+  centre, the door's foot); winter by the sibling rule. `npm run art:export` changed only
+  `art/buildings/*`.
+- **Winter:** snow drifted on the two mounds (a thin rim where the flank is steep so the turf
+  shows), the front and porch shingle roofs, chimney caps, sills, the sign and bench tops.
+- **Key frame 2:** `KF_CAM=inn` centres on the inn; the inn stands on its note 127 lot (x 65 to
+  78, y 44 to 53, door (72, 53), foot on row 54). In the frame only the lot's objects are
+  cleared and its ground is grassed; the map JSON is untouched.
+- **Judgement calls:** no window glow in winter; snow uses the lawn ramp like the Long Table
+  (recoloured by the winter palette); the foot shadow is 200 px wide.
+- **Rough spots for IN1b:** shingle snow is a scatter that reads noisy; the mound cap is thin
+  and flat on the left hump; no snow on the carved apron, hat peg or barrel lids; the square's
+  oak (75, 56) and the key frame's tree clumps (68 to 70, 49 to 52) lie on or at the lot and
+  need the town build's tree plan; the front roof and porch roof share one slate
+  teal and read heavy under the bright turf.
+
+### Built: IN1b shape pass (2026-12-06)
+
+The inn is reworked and frozen: `FROZEN = True` in `art-source/objects/inn-seed.py`, the two
+PNGs (`inn.png`, `inn-winter.png`) are the source. The pass is one script,
+`art-source/objects/inn-shape-pass.py`, kept as a record (it reseeds from the mock `inn3()`, so
+running it again redoes the whole pass). Sheets re-exported; only `art/buildings/*` changed.
+Review pictures (not committed): `art-source/build/review/in1b-inn-3x.png` (spring and winter,
+winter palette applied) and `in1b-keyframe.png` (KF_CAM=inn).
+
+- **Turf mounds:** form from the upper left: a lit crown (step 4, a few step 5 tips), mid
+  body (3), a shade band on the right of each hump (2, 1 at the far edge), a dark shade where the
+  right hump overlaps the left, a dark under edge over the earth. The speckle is gone: short
+  tufts with a lighter tip and a dark foot, nine flower dots on the lit side. Body tone is one
+  step under the map grass, so the mounds do not glare in the key frame. Grass tufts cover the
+  chimney feet.
+- **Earth band:** warm soil ramp (not the loud dirt orange), darker under the sod and on the
+  right, strata strokes, a few pebbles; a hanging sod fringe of clumps with root hairs.
+- **Roofs:** shingle courses of four rows: a shadow row under the course above, a body, a lit
+  lower edge, joints between tabs staggered per course, a gentle fall off to the right. The
+  porch roof has a lit gable edge on the left, a dark one on the right, a two-row fascia and a
+  dark underside line.
+- **Timber front:** eave shadow on the beam and plaster, plaster panels with a lighter inner
+  field and worn feet, posts with a lit left and shaded right side, window sills with shade,
+  a darker porch interior (planks one to two steps down, darkest under the roof).
+- **Winter:** drifted caps on both mounds (thick on the crowns, thin rims at the steep flanks
+  with the turf showing), a lit top row and a blue shade edge. Both roofs carry a thick cap with
+  scalloped lower edge and drift lines, thin snow lines on the courses below. Chimney caps,
+  window sills, sign, bench, both table boards, the sack and the hat peg carry clean snow.
+  No scattered speckle.
+
+Judgement calls: the roof tone variation per tab is kept small (one tab in four shifts a step)
+so the courses read before the tabs; the winter flower boxes lie under the sill snow.
+
+Left: the winter roof cap is a broad flat white slab with little form; the earth band's right
+sliver beside the timber (x 232 to 237) is untouched; no snow on the carved apron or the round
+window ledges; the tufts are regular at 3x and could take a hand pass; the key frame's oak at the
+inn's right and the tree clumps still need the town build's tree plan.
+
+### Built: IN1c winter hand pass, locked (2026-12-06)
+
+The owner approved the inn spring look and asked for two fixes to the winter picture, done by
+hand with `px` in a scratch script (not committed). Only `art-source/objects/inn-winter.png`
+changed (240x232, anchor unchanged), plus the re-exported `art/buildings/buildings-winter.png`.
+Review picture (not committed): `art-source/build/review/in1c-inn-3x.png`, spring and winter
+side by side at 3x.
+
+- **Mounds:** both turf mounds are now mostly under a thick drifted snow cover. It is shaded as a
+  dome lit from the upper left, with soft drift ridges, a blue-grey shade band on the right of
+  the right hump and where it overlaps the left hump, and a soft blue lower edge. Turf shows only
+  on the steepest outer flanks and in a ragged band at the bottom where the sod overhangs the
+  earth. Snow banks lie round both chimney feet. The earth band stays bare.
+- **Front roof:** the flat white slab is now a drifted cap, thick at the top and uneven along its
+  lower edge, with a blue shade edge. Below it the shingle courses show, with snow lying on the
+  ledge of each course in broken runs. The eave has a scalloped overhang with a shadow under it
+  and short icicles. The porch roof has the same treatment, smaller.
+
+The inn is locked: spring and winter pictures are the source, no further passes planned.

@@ -1,5 +1,5 @@
 {
-  "cell": [160, 145],
+  "cell": [288, 232],
   "names": [
     "building-cottage-winter",
     "building-cottage-low-winter",
@@ -8,16 +8,30 @@
     "cottage-hatch-winter",
     "cottage-plinth-winter",
     "bridge-road-winter",
-    "bridge-arch-winter"
+    "bridge-arch-winter",
+    "inn-winter",
+    "long-table-ruined-winter",
+    "long-table-restored-winter",
+    "long-table-wing-ruined-winter",
+    "long-table-wing-restored-winter",
+    "long-table-forecourt-ruined-winter",
+    "long-table-forecourt-restored-winter"
   ],
   "anchors": {
-    "building-cottage-winter": [80, 144],
-    "building-cottage-low-winter": [80, 144],
-    "cottage-chimney2-winter": [75, 122],
-    "cottage-windowbox-winter": [70, 139],
-    "cottage-hatch-winter": [72, 135],
-    "cottage-plinth-winter": [4, 138],
-    "bridge-road-winter": [80, 144],
-    "bridge-arch-winter": [80, 144]
+    "building-cottage-winter": [144, 231],
+    "building-cottage-low-winter": [144, 231],
+    "cottage-chimney2-winter": [139, 209],
+    "cottage-windowbox-winter": [134, 226],
+    "cottage-hatch-winter": [136, 222],
+    "cottage-plinth-winter": [68, 225],
+    "bridge-road-winter": [144, 231],
+    "bridge-arch-winter": [144, 231],
+    "inn-winter": [144, 231],
+    "long-table-ruined-winter": [144, 231],
+    "long-table-restored-winter": [144, 231],
+    "long-table-wing-ruined-winter": [184, 231],
+    "long-table-wing-restored-winter": [184, 231],
+    "long-table-forecourt-ruined-winter": [144, 231],
+    "long-table-forecourt-restored-winter": [144, 231]
   }
 }
