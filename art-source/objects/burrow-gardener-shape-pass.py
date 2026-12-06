@@ -411,6 +411,9 @@ def build(winter):
     for fx in FRAMES:
         cold_frame(c, fx, winter)
     c.outline()
+    if winter:  # a one pixel crown bump the cap missed: flatten it to the snow outline
+        c.a[11, 55:57] = 0
+        c.a[12, 54:57] = S[0]
     br.smoke(c, smk[0], smk[1] - 2)
     return c.a.copy()
 

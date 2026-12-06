@@ -1190,6 +1190,29 @@ the other Brimmer mounds.
   left of the mound; the windows are small grey discs with a thin flower box; the winter mound
   face turns near white and the snow cap is thin and ragged.
 
+### Built: BG1b gardener burrow shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-gardener-shape-pass.py` redraws the BG1 seed
+  (`burrow-gardener.png`, `burrow-gardener-winter.png`, 96 by 86, anchor (56, 85), door x 56, lot and
+  door tile unchanged); `burrow-gardener-seed.py` is now FROZEN. Review pictures (not committed):
+  `bg1b-burrow-gardener-3x.png` and `bg1b-keyframe.png` (`KF_CAM=burrowgardener`).
+- **Mound:** the store's treatment as one broad low turf hill (squarer shoulders than the seed dome):
+  deep muted greens in clumps, short rounded tufts, few wildflowers, a turf fringe over a rammed-earth
+  face with stones and roots. Winter: needle ramp under a rounded snow cap; earth flecks use `soil` and
+  `bark`, not `dirt`, so the face stays earth coloured.
+- **Roof garden:** four tilled rows that sag with the hill's curve (lit ridge with clods, shaded
+  furrow) planted with carrots, beans on canes with red flowers, cabbages and lettuce. Winter: soft
+  snow ridges with teal between.
+- **Cold frames:** low plank boxes under sloped glass lids with a back bar, a muntin, a sky glint and
+  green showing through; winter: a rounded snow hat on each lid. Windows moved out to x 23 and 89 to
+  make room.
+- **Beds:** two raised beds left of the mound (cabbages, carrots) with plank fronts, corner posts and
+  joins; winter: snow on the soil.
+- **Chimney and windows:** the BR1b stack (courses, cap slab, flue pot, smoke wisp, winter snow cap);
+  BY1c stone-ring windows with a plank flower box.
+- **Rough:** crops are small ticks at 1x; the winter hill is a flat frosted teal between the ridges;
+  the winter cold frame snow hats are a little lumpy; the left hill edge is ragged.
+
 ### Built: IN1c winter hand pass, locked (2026-12-06)
 
 The owner approved the inn spring look and asked for two fixes to the winter picture, done by
