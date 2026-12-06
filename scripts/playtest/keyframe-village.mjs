@@ -56,6 +56,11 @@ const KF_HALL = process.env.KF_HALL === "restored" ? "restored" : "ruined";
 // no HUD, one screen pixel a world pixel (a larger window never reaches the farm scene; scale
 // the picture up nearest neighbour instead); the "today" frame is skipped.
 const ALL = process.env.KF_CAM === "all";
+// KF_PLAN=tight: a mock of a tighter town (owner, 2026-12-06, revising note 127): the shops and
+// homes drawn in toward the square and the middle bridge, the Outpost and the Long Table kept
+// apart, the inner river unbroken under three stone bridges, homes on the square. The burrows
+// and the Outpost are stretched (nearest) to their proposed sizes as stand-ins.
+const TIGHT = process.env.KF_PLAN === "tight";
 const VIEW = ALL
   ? { width: 120 * 16, height: 110 * 16 }
   : { width: 2050, height: 1210 };
@@ -154,7 +159,7 @@ if (!ALL) {
 
 // 2. The target: farm passes on, the map edited in memory, then a repaint.
 await start();
-const edits = await p.evaluate(async () => {
+const edits = await p.evaluate(async (TIGHT) => {
   const ft = await import("/src/core/farmtypes.ts");
   ft.FARM_TYPES.push({
     ...ft.FARM_TYPES[0],
@@ -177,27 +182,32 @@ const edits = await p.evaluate(async () => {
   // wandering outline), the road crossing it stays the lightest path; a grass island in
   // its north half for the square's oak, and grass corners, so no edge runs straight.
   let paved = 0;
-  for (let y = 52; y <= 72; y++)
-    for (let x = 62; x <= 82; x++) {
-      const dx = (x + 0.5 - 72.5) / 8.6;
-      const dy = (y + 0.5 - 62) / 7.6;
-      const r = Math.hypot(dx, dy) + (hash(x, y, 7) - 0.5) * 0.18;
-      const island = Math.hypot((x + 0.5 - 75.5) / 2.2, (y + 0.5 - 56.5) / 1.8);
-      const i = y * W + x;
-      if (ground[i] === 4) continue;
-      if (r < 1 && island > 1) {
-        if (ground[i] === 3) continue;
-        paved++;
-        ground[i] = 5;
-      } else if (island <= 1) ground[i] = 1;
-    }
+  if (!TIGHT)
+    for (let y = 52; y <= 72; y++)
+      for (let x = 62; x <= 82; x++) {
+        const dx = (x + 0.5 - 72.5) / 8.6;
+        const dy = (y + 0.5 - 62) / 7.6;
+        const r = Math.hypot(dx, dy) + (hash(x, y, 7) - 0.5) * 0.18;
+        const island = Math.hypot(
+          (x + 0.5 - 75.5) / 2.2,
+          (y + 0.5 - 56.5) / 1.8,
+        );
+        const i = y * W + x;
+        if (ground[i] === 4) continue;
+        if (r < 1 && island > 1) {
+          if (ground[i] === 3) continue;
+          paved++;
+          ground[i] = 5;
+        } else if (island <= 1) ground[i] = 1;
+      }
   // The road west of the bridge narrows from five rows to four, a grass verge on its
   // south side (the library's doorstep on row 60 keeps its path).
   let verge = 0;
-  for (let x = 34; x <= 55; x++) {
-    ground[64 * W + x] = 1;
-    verge++;
-  }
+  if (!TIGHT)
+    for (let x = 34; x <= 55; x++) {
+      ground[64 * W + x] = 1;
+      verge++;
+    }
   // BR1: the river runs unbroken at the middle crossing (x 56 to 62, y 60 to 64): the
   // causeway tiles go back to water, and a timber bridge picture is placed over them below.
   let wet = 0;
@@ -233,21 +243,79 @@ const edits = await p.evaluate(async () => {
         objects[y * W + x] = 0;
         if (ground[y * W + x] !== 4) ground[y * W + x] = 1;
       }
+  // KF_PLAN=tight: every road and the old square back to grass, the inner river unbroken from
+  // the map's top edge to its bend (the bridges are pictures), then the tight plan's roads and
+  // a rounded square in front of the inn.
+  if (TIGHT) {
+    for (let i = 0; i < ground.length; i++)
+      if (ground[i] === 3 || ground[i] === 5) ground[i] = 1;
+    for (let y = 0; y <= 99; y++)
+      for (let x = 56; x <= 62; x++) ground[y * W + x] = 4;
+    const road = (x0, y0, x1, y1) => {
+      for (let y = y0; y <= y1; y++)
+        for (let x = x0; x <= x1; x++)
+          if (ground[y * W + x] !== 4) ground[y * W + x] = 3;
+    };
+    road(0, 60, 108, 64); // cart road, farm exit to the broken bridge
+    road(0, 58, 4, 59); // the farm exit's mouth
+    road(30, 44, 32, 109); // west avenue and south road
+    road(18, 44, 88, 46); // north street, down from row 30
+    road(51, 0, 53, 46); // mountain road, one tile east
+    road(86, 19, 88, 76); // island avenue, three tiles east
+    road(30, 76, 55, 77); // sawmill lane
+    road(30, 90, 70, 92); // south street
+    road(30, 108, 76, 109); // the bottom path
+    for (let y = 58; y <= 76; y++)
+      for (let x = 63; x <= 86; x++) {
+        const i = y * W + x;
+        if (ground[i] === 4) continue;
+        const r =
+          Math.hypot((x + 0.5 - 75) / 10.5, (y + 0.5 - 67) / 6.5) +
+          (hash(x, y, 7) - 0.5) * 0.18;
+        const island = Math.hypot(
+          (x + 0.5 - 75.5) / 1.8,
+          (y + 0.5 - 68.5) / 1.5,
+        );
+        if (island <= 1) ground[i] = 1;
+        else if (r < 1 && ground[i] !== 3) {
+          ground[i] = 5;
+          paved++;
+        }
+      }
+  }
   // K5: a few clumps, not scattered trees: the square's oak, a stand on the north east
   // corner of the square, one between the library and the river, birches south west.
-  const trees = [
-    [75, 56, "oak"],
-    [68, 50, "oak"],
-    [70, 49, "oak"],
-    [66, 51, "birch"],
-    [69, 52, "oak"],
-    [48, 53, "oak"],
-    [50, 52, "oak"],
-    [51, 54, "birch"],
-    [64, 72, "birch"],
-    [66, 73, "birch"],
-    [63, 74, "oak"],
+  const tightTrees = [
+    [75, 68, "oak"],
+    [64, 73, "oak"],
+    [66, 74, "birch"],
+    [63, 76, "oak"],
+    [84, 73, "oak"],
+    [82, 75, "birch"],
+    [91, 70, "oak"],
+    [93, 72, "birch"],
+    [96, 70, "oak"],
+    [36, 48, "oak"],
+    [38, 49, "birch"],
+    [25, 52, "oak"],
+    [23, 54, "birch"],
+    [26, 56, "oak"],
   ];
+  const trees = TIGHT
+    ? tightTrees
+    : [
+        [75, 56, "oak"],
+        [68, 50, "oak"],
+        [70, 49, "oak"],
+        [66, 51, "birch"],
+        [69, 52, "oak"],
+        [48, 53, "oak"],
+        [50, 52, "oak"],
+        [51, 54, "birch"],
+        [64, 72, "birch"],
+        [66, 73, "birch"],
+        [63, 74, "oak"],
+      ];
   for (const [x, y, kind] of trees)
     markers.push({
       id: 90000 + x * 100 + y,
@@ -283,12 +351,12 @@ const edits = await p.evaluate(async () => {
       if (t) t.kind = kind;
     }
   return { paved, verge, wet, trees: trees.length };
-});
+}, TIGHT);
 await go();
 await p.evaluate(() => window.__game.loop.sleep());
 
 const report = await p.evaluate(
-  async ([bridgeMock, KF_BRIDGE, KF_HALL]) => {
+  async ([bridgeMock, KF_BRIDGE, KF_HALL, TIGHT]) => {
     const g = window.__game;
     const s = g.scene.getScene("farm");
     const { footShadow } = await import("/src/scenes/shadows.ts");
@@ -368,229 +436,264 @@ const report = await p.evaluate(
       if (w) ui.ignore(footShadow(s, x, y - 1, w));
       return im;
     };
-    // LB1: the dwarf library on its lot (note 127: 17, 21, 10 by 8), door tile (22, 28), foot on
-    // row 29. The picture is 160 wide (the lot) with its door at x 88, so it is centred on the
-    // door tile's west edge (x 22 * 16) and spans x 17 to 26.
-    if (g.textures.exists("library-spring"))
-      place("library-spring", 22 * 16, 29 * 16, 142);
-    // HL1: the elf healer on its lot (note 127: 45, 82, 10 by 8), door tile (50, 89), foot on
-    // row 90. The picture is 160 wide (the lot) with its door at x 88, so it is centred on the
-    // door tile's centre (x 50 * 16 + 8) and spans x 45 to 54.
-    if (g.textures.exists("healer-spring")) {
-      place("healer-spring", 50 * 16 + 8, 90 * 16, 0);
-      // HL1b: no foot rectangle; a soft shadow hugging the herb wall's curve (the picture's wall
-      // is a half ellipse, 54 each side, centre (88, 172), 17 deep, the door gap 10 each side).
-      const cv = document.createElement("canvas");
-      cv.width = 160;
-      cv.height = 32;
-      const cx = cv.getContext("2d");
-      for (let u = 28; u <= 148; u++) {
-        const dx = u - 88;
-        const arc =
-          Math.abs(dx) < 10 ? 0 : Math.sqrt(Math.max(0, 1 - (dx / 54) ** 2));
-        const vb = Math.round(172 + 17 * arc + 5);
-        for (let v = 177; v <= vb + 4; v++) {
-          const a = v <= vb ? 0.26 : [0.2, 0.14, 0.08, 0.04][v - vb - 1];
-          const edge = Math.min(u - 28, 148 - u);
-          cx.fillStyle = `rgba(38, 54, 78, ${(a * Math.min(1, (edge + 1) / 4)).toFixed(3)})`;
-          cx.fillRect(u, v - 176, 1, 1);
+    if (!TIGHT) {
+      // LB1: the dwarf library on its lot (note 127: 17, 21, 10 by 8), door tile (22, 28), foot on
+      // row 29. The picture is 160 wide (the lot) with its door at x 88, so it is centred on the
+      // door tile's west edge (x 22 * 16) and spans x 17 to 26.
+      if (g.textures.exists("library-spring"))
+        place("library-spring", 22 * 16, 29 * 16, 142);
+      // HL1: the elf healer on its lot (note 127: 45, 82, 10 by 8), door tile (50, 89), foot on
+      // row 90. The picture is 160 wide (the lot) with its door at x 88, so it is centred on the
+      // door tile's centre (x 50 * 16 + 8) and spans x 45 to 54.
+      if (g.textures.exists("healer-spring")) {
+        place("healer-spring", 50 * 16 + 8, 90 * 16, 0);
+        // HL1b: no foot rectangle; a soft shadow hugging the herb wall's curve (the picture's wall
+        // is a half ellipse, 54 each side, centre (88, 172), 17 deep, the door gap 10 each side).
+        const cv = document.createElement("canvas");
+        cv.width = 160;
+        cv.height = 32;
+        const cx = cv.getContext("2d");
+        for (let u = 28; u <= 148; u++) {
+          const dx = u - 88;
+          const arc =
+            Math.abs(dx) < 10 ? 0 : Math.sqrt(Math.max(0, 1 - (dx / 54) ** 2));
+          const vb = Math.round(172 + 17 * arc + 5);
+          for (let v = 177; v <= vb + 4; v++) {
+            const a = v <= vb ? 0.26 : [0.2, 0.14, 0.08, 0.04][v - vb - 1];
+            const edge = Math.min(u - 28, 148 - u);
+            cx.fillStyle = `rgba(38, 54, 78, ${(a * Math.min(1, (edge + 1) / 4)).toFixed(3)})`;
+            cx.fillRect(u, v - 176, 1, 1);
+          }
         }
+        g.textures.addCanvas("kf-healer-shadow", cv);
+        const sh = s.add
+          .image(808 - 80, 1440 - 200 + 176, "kf-healer-shadow")
+          .setOrigin(0, 0)
+          .setDepth(DEPTH.decal + 0.5);
+        ui.ignore(sh);
       }
-      g.textures.addCanvas("kf-healer-shadow", cv);
-      const sh = s.add
-        .image(808 - 80, 1440 - 200 + 176, "kf-healer-shadow")
-        .setOrigin(0, 0)
-        .setDepth(DEPTH.decal + 0.5);
-      ui.ignore(sh);
-    }
-    // ST1: the general store on its lot (note 127: 44, 52, 10 by 8), door tile (49, 59), foot on
-    // row 60. The picture is 160 wide (the lot) with its door at x 88, so it is centred on the
-    // door tile's centre (x 49 * 16 + 8) and spans x 44 to 53. A soft shadow under the shopfront
-    // (facade 3 to 156), rounded at the ends and fading down, with no hard rectangle.
-    if (g.textures.exists("store-spring")) {
-      place("store-spring", 49 * 16 + 8, 60 * 16, 0);
-      const cv = document.createElement("canvas");
-      cv.width = 160;
-      cv.height = 8;
-      const cx = cv.getContext("2d");
-      for (let u = 3; u <= 156; u++) {
-        const edge = Math.min(u - 3, 156 - u);
-        const rows = edge < 3 ? 2 + edge : 6;
-        for (let v = 0; v < rows; v++) {
-          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
-          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
-          cx.fillRect(u, v, 1, 1);
+      // ST1: the general store on its lot (note 127: 44, 52, 10 by 8), door tile (49, 59), foot on
+      // row 60. The picture is 160 wide (the lot) with its door at x 88, so it is centred on the
+      // door tile's centre (x 49 * 16 + 8) and spans x 44 to 53. A soft shadow under the shopfront
+      // (facade 3 to 156), rounded at the ends and fading down, with no hard rectangle.
+      if (g.textures.exists("store-spring")) {
+        place("store-spring", 49 * 16 + 8, 60 * 16, 0);
+        const cv = document.createElement("canvas");
+        cv.width = 160;
+        cv.height = 8;
+        const cx = cv.getContext("2d");
+        for (let u = 3; u <= 156; u++) {
+          const edge = Math.min(u - 3, 156 - u);
+          const rows = edge < 3 ? 2 + edge : 6;
+          for (let v = 0; v < rows; v++) {
+            const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+            cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+            cx.fillRect(u, v, 1, 1);
+          }
         }
+        g.textures.addCanvas("kf-store-shadow", cv);
+        const sh = s.add
+          .image(49 * 16 + 8 - 88, 60 * 16, "kf-store-shadow")
+          .setOrigin(0, 0)
+          .setDepth(DEPTH.decal + 0.5);
+        ui.ignore(sh);
       }
-      g.textures.addCanvas("kf-store-shadow", cv);
-      const sh = s.add
-        .image(49 * 16 + 8 - 88, 60 * 16, "kf-store-shadow")
-        .setOrigin(0, 0)
-        .setDepth(DEPTH.decal + 0.5);
-      ui.ignore(sh);
-    }
-    // HT1: the hatter on its lot (note 127: 18, 52, 10 by 8), door tile (23, 59), foot on row 60.
-    // The picture is 160 wide (the lot) with its door at x 88, so it is centred on the door
-    // tile's centre (x 23 * 16 + 8) and spans x 18 to 27. A soft shadow under the shopfront
-    // (facade 3 to 156), rounded at the ends and fading down, with no hard rectangle.
-    if (g.textures.exists("hatter-spring")) {
-      place("hatter-spring", 23 * 16 + 8, 60 * 16, 0);
-      const cv = document.createElement("canvas");
-      cv.width = 160;
-      cv.height = 8;
-      const cx = cv.getContext("2d");
-      for (let u = 3; u <= 156; u++) {
-        const edge = Math.min(u - 3, 156 - u);
-        const rows = edge < 3 ? 2 + edge : 6;
-        for (let v = 0; v < rows; v++) {
-          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
-          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
-          cx.fillRect(u, v, 1, 1);
+      // HT1: the hatter on its lot (note 127: 18, 52, 10 by 8), door tile (23, 59), foot on row 60.
+      // The picture is 160 wide (the lot) with its door at x 88, so it is centred on the door
+      // tile's centre (x 23 * 16 + 8) and spans x 18 to 27. A soft shadow under the shopfront
+      // (facade 3 to 156), rounded at the ends and fading down, with no hard rectangle.
+      if (g.textures.exists("hatter-spring")) {
+        place("hatter-spring", 23 * 16 + 8, 60 * 16, 0);
+        const cv = document.createElement("canvas");
+        cv.width = 160;
+        cv.height = 8;
+        const cx = cv.getContext("2d");
+        for (let u = 3; u <= 156; u++) {
+          const edge = Math.min(u - 3, 156 - u);
+          const rows = edge < 3 ? 2 + edge : 6;
+          for (let v = 0; v < rows; v++) {
+            const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+            cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+            cx.fillRect(u, v, 1, 1);
+          }
         }
+        g.textures.addCanvas("kf-hatter-shadow", cv);
+        const sh = s.add
+          .image(23 * 16 + 8 - 88, 60 * 16, "kf-hatter-shadow")
+          .setOrigin(0, 0)
+          .setDepth(DEPTH.decal + 0.5);
+        ui.ignore(sh);
       }
-      g.textures.addCanvas("kf-hatter-shadow", cv);
-      const sh = s.add
-        .image(23 * 16 + 8 - 88, 60 * 16, "kf-hatter-shadow")
-        .setOrigin(0, 0)
-        .setDepth(DEPTH.decal + 0.5);
-      ui.ignore(sh);
-    }
-    // SM1: the smithy on its lot (note 127: 39, 21, 10 by 8), door tile (44, 28), foot on row 29.
-    // The picture is 160 wide (the lot) with its door at x 88, so it is centred on the door
-    // tile's centre (x 44 * 16 + 8). A soft foot shadow under the facade (3 to 156).
-    if (g.textures.exists("smithy-spring")) {
-      place("smithy-spring", 44 * 16 + 8, 29 * 16, 0);
-      const cv = document.createElement("canvas");
-      cv.width = 160;
-      cv.height = 8;
-      const cx = cv.getContext("2d");
-      for (let u = 3; u <= 156; u++) {
-        const edge = Math.min(u - 3, 156 - u);
-        const rows = edge < 3 ? 2 + edge : 6;
-        for (let v = 0; v < rows; v++) {
-          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
-          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
-          cx.fillRect(u, v, 1, 1);
+      // SM1: the smithy on its lot (note 127: 39, 21, 10 by 8), door tile (44, 28), foot on row 29.
+      // The picture is 160 wide (the lot) with its door at x 88, so it is centred on the door
+      // tile's centre (x 44 * 16 + 8). A soft foot shadow under the facade (3 to 156).
+      if (g.textures.exists("smithy-spring")) {
+        place("smithy-spring", 44 * 16 + 8, 29 * 16, 0);
+        const cv = document.createElement("canvas");
+        cv.width = 160;
+        cv.height = 8;
+        const cx = cv.getContext("2d");
+        for (let u = 3; u <= 156; u++) {
+          const edge = Math.min(u - 3, 156 - u);
+          const rows = edge < 3 ? 2 + edge : 6;
+          for (let v = 0; v < rows; v++) {
+            const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+            cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+            cx.fillRect(u, v, 1, 1);
+          }
         }
+        g.textures.addCanvas("kf-smithy-shadow", cv);
+        const sh = s.add
+          .image(44 * 16 + 8 - 88, 29 * 16, "kf-smithy-shadow")
+          .setOrigin(0, 0)
+          .setDepth(DEPTH.decal + 0.5);
+        ui.ignore(sh);
       }
-      g.textures.addCanvas("kf-smithy-shadow", cv);
-      const sh = s.add
-        .image(44 * 16 + 8 - 88, 29 * 16, "kf-smithy-shadow")
-        .setOrigin(0, 0)
-        .setDepth(DEPTH.decal + 0.5);
-      ui.ignore(sh);
-    }
-    // SW1: the sawmill on its lot (note 127: 42, 66, 14 by 10, moved east 2026-12-06), door tile (49, 75), foot on row 76.
-    // The picture is 224 wide (the lot) with its door at x 120, so it is centred on the door
-    // tile's centre (x 49 * 16 + 8). A soft foot shadow under the facade (12 to 204).
-    if (g.textures.exists("sawmill-spring")) {
-      place("sawmill-spring", 49 * 16 + 8, 76 * 16, 144);
-      const cv = document.createElement("canvas");
-      cv.width = 224;
-      cv.height = 8;
-      const cx = cv.getContext("2d");
-      for (let u = 12; u <= 204; u++) {
-        const edge = Math.min(u - 12, 204 - u);
-        const rows = edge < 3 ? 2 + edge : 6;
-        for (let v = 0; v < rows; v++) {
-          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
-          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
-          cx.fillRect(u, v, 1, 1);
+      // SW1: the sawmill on its lot (note 127: 42, 66, 14 by 10, moved east 2026-12-06), door tile (49, 75), foot on row 76.
+      // The picture is 224 wide (the lot) with its door at x 120, so it is centred on the door
+      // tile's centre (x 49 * 16 + 8). A soft foot shadow under the facade (12 to 204).
+      if (g.textures.exists("sawmill-spring")) {
+        place("sawmill-spring", 49 * 16 + 8, 76 * 16, 144);
+        const cv = document.createElement("canvas");
+        cv.width = 224;
+        cv.height = 8;
+        const cx = cv.getContext("2d");
+        for (let u = 12; u <= 204; u++) {
+          const edge = Math.min(u - 12, 204 - u);
+          const rows = edge < 3 ? 2 + edge : 6;
+          for (let v = 0; v < rows; v++) {
+            const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+            cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+            cx.fillRect(u, v, 1, 1);
+          }
         }
+        g.textures.addCanvas("kf-sawmill-shadow", cv);
+        const sh = s.add
+          .image(49 * 16 + 8 - 120, 76 * 16, "kf-sawmill-shadow")
+          .setOrigin(0, 0)
+          .setDepth(DEPTH.decal + 0.5);
+        ui.ignore(sh);
       }
-      g.textures.addCanvas("kf-sawmill-shadow", cv);
-      const sh = s.add
-        .image(49 * 16 + 8 - 120, 76 * 16, "kf-sawmill-shadow")
-        .setOrigin(0, 0)
-        .setDepth(DEPTH.decal + 0.5);
-      ui.ignore(sh);
-    }
-    // WH2: the sawmill's water wheel against its east facade (region mill-wheel, tile 56, 72,
-    // 2 by 5), anchored at the region's bottom left corner (x 896, foot row 1232); the loop's
-    // frames are swapped about 7 times a second, as the game's MillWheel does.
-    if (g.textures.exists("mill-wheel-spring-0")) {
-      const wheel = s.add
-        .image(56 * 16, 77 * 16, "mill-wheel-spring-0")
-        .setOrigin(32 / 64, 1)
-        .setDepth(sortDepth(77 * 16));
-      ui.ignore(wheel);
-      let wf = 0;
-      setInterval(() => wheel.setTexture(`mill-wheel-spring-${wf++ % 8}`), 143);
-    }
-    // BY1: the young adults' burrow on its lot (note 127: 35, 55, 6 by 5), door tile (38, 59),
-    // foot on row 60. The picture is 96 wide (the lot) with its door at x 56, so it is centred
-    // on the door tile's centre (x 38 * 16 + 8). A soft foot shadow under the house (24 to 86).
-    if (g.textures.exists("burrow-young-spring")) {
-      place("burrow-young-spring", 38 * 16 + 8, 60 * 16, 0);
-      const cv = document.createElement("canvas");
-      cv.width = 96;
-      cv.height = 8;
-      const cx = cv.getContext("2d");
-      for (let u = 24; u <= 86; u++) {
-        const edge = Math.min(u - 24, 86 - u);
-        const rows = edge < 3 ? 2 + edge : 6;
-        for (let v = 0; v < rows; v++) {
-          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
-          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
-          cx.fillRect(u, v, 1, 1);
+      // WH2: the sawmill's water wheel against its east facade (region mill-wheel, tile 56, 72,
+      // 2 by 5), anchored at the region's bottom left corner (x 896, foot row 1232); the loop's
+      // frames are swapped about 7 times a second, as the game's MillWheel does.
+      if (g.textures.exists("mill-wheel-spring-0")) {
+        const wheel = s.add
+          .image(56 * 16, 77 * 16, "mill-wheel-spring-0")
+          .setOrigin(32 / 64, 1)
+          .setDepth(sortDepth(77 * 16));
+        ui.ignore(wheel);
+        let wf = 0;
+        setInterval(
+          () => wheel.setTexture(`mill-wheel-spring-${wf++ % 8}`),
+          143,
+        );
+      }
+      // BY1: the young adults' burrow on its lot (note 127: 35, 55, 6 by 5), door tile (38, 59),
+      // foot on row 60. The picture is 96 wide (the lot) with its door at x 56, so it is centred
+      // on the door tile's centre (x 38 * 16 + 8). A soft foot shadow under the house (24 to 86).
+      if (g.textures.exists("burrow-young-spring")) {
+        place("burrow-young-spring", 38 * 16 + 8, 60 * 16, 0);
+        const cv = document.createElement("canvas");
+        cv.width = 96;
+        cv.height = 8;
+        const cx = cv.getContext("2d");
+        for (let u = 24; u <= 86; u++) {
+          const edge = Math.min(u - 24, 86 - u);
+          const rows = edge < 3 ? 2 + edge : 6;
+          for (let v = 0; v < rows; v++) {
+            const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+            cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+            cx.fillRect(u, v, 1, 1);
+          }
         }
+        g.textures.addCanvas("kf-burrow-young-shadow", cv);
+        const sh = s.add
+          .image(38 * 16 + 8 - 56, 60 * 16, "kf-burrow-young-shadow")
+          .setOrigin(0, 0)
+          .setDepth(DEPTH.decal + 0.5);
+        ui.ignore(sh);
       }
-      g.textures.addCanvas("kf-burrow-young-shadow", cv);
-      const sh = s.add
-        .image(38 * 16 + 8 - 56, 60 * 16, "kf-burrow-young-shadow")
-        .setOrigin(0, 0)
-        .setDepth(DEPTH.decal + 0.5);
-      ui.ignore(sh);
-    }
-    // BG1: the gardener's burrow on its lot (note 127: 66, 24, 6 by 5), door tile (69, 28), foot
-    // on row 29. The picture is 96 wide (the lot) with its door at x 56, so it is centred on the
-    // door tile's centre (x 69 * 16 + 8). A soft foot shadow under the house (16 to 95).
-    if (g.textures.exists("burrow-gardener-spring")) {
-      place("burrow-gardener-spring", 69 * 16 + 8, 29 * 16, 0);
-      const cv = document.createElement("canvas");
-      cv.width = 96;
-      cv.height = 8;
-      const cx = cv.getContext("2d");
-      for (let u = 17; u <= 95; u++) {
-        const edge = Math.min(u - 17, 95 - u);
-        const rows = edge < 3 ? 2 + edge : 6;
-        for (let v = 0; v < rows; v++) {
-          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
-          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
-          cx.fillRect(u, v, 1, 1);
+      // BG1: the gardener's burrow on its lot (note 127: 66, 24, 6 by 5), door tile (69, 28), foot
+      // on row 29. The picture is 96 wide (the lot) with its door at x 56, so it is centred on the
+      // door tile's centre (x 69 * 16 + 8). A soft foot shadow under the house (16 to 95).
+      if (g.textures.exists("burrow-gardener-spring")) {
+        place("burrow-gardener-spring", 69 * 16 + 8, 29 * 16, 0);
+        const cv = document.createElement("canvas");
+        cv.width = 96;
+        cv.height = 8;
+        const cx = cv.getContext("2d");
+        for (let u = 17; u <= 95; u++) {
+          const edge = Math.min(u - 17, 95 - u);
+          const rows = edge < 3 ? 2 + edge : 6;
+          for (let v = 0; v < rows; v++) {
+            const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+            cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+            cx.fillRect(u, v, 1, 1);
+          }
         }
+        g.textures.addCanvas("kf-burrow-gardener-shadow", cv);
+        const sh = s.add
+          .image(69 * 16 + 8 - 56, 29 * 16, "kf-burrow-gardener-shadow")
+          .setOrigin(0, 0)
+          .setDepth(DEPTH.decal + 0.5);
+        ui.ignore(sh);
       }
-      g.textures.addCanvas("kf-burrow-gardener-shadow", cv);
-      const sh = s.add
-        .image(69 * 16 + 8 - 56, 29 * 16, "kf-burrow-gardener-shadow")
-        .setOrigin(0, 0)
-        .setDepth(DEPTH.decal + 0.5);
-      ui.ignore(sh);
-    }
-    // BR1: the retired couple's burrow on its lot (note 127: 64, 80, 6 by 5), door tile (67, 84),
-    // foot on row 85. The picture is 96 wide (the lot) with its door at x 56, so it is centred
-    // on the door tile's centre (x 67 * 16 + 8). A soft foot shadow under the house (20 to 92).
-    if (g.textures.exists("burrow-retired-spring")) {
-      place("burrow-retired-spring", 67 * 16 + 8, 85 * 16, 0);
-      const cv = document.createElement("canvas");
-      cv.width = 96;
-      cv.height = 8;
-      const cx = cv.getContext("2d");
-      for (let u = 20; u <= 92; u++) {
-        const edge = Math.min(u - 20, 92 - u);
-        const rows = edge < 3 ? 2 + edge : 6;
-        for (let v = 0; v < rows; v++) {
-          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
-          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
-          cx.fillRect(u, v, 1, 1);
+      // BR1: the retired couple's burrow on its lot (note 127: 64, 80, 6 by 5), door tile (67, 84),
+      // foot on row 85. The picture is 96 wide (the lot) with its door at x 56, so it is centred
+      // on the door tile's centre (x 67 * 16 + 8). A soft foot shadow under the house (20 to 92).
+      if (g.textures.exists("burrow-retired-spring")) {
+        place("burrow-retired-spring", 67 * 16 + 8, 85 * 16, 0);
+        const cv = document.createElement("canvas");
+        cv.width = 96;
+        cv.height = 8;
+        const cx = cv.getContext("2d");
+        for (let u = 20; u <= 92; u++) {
+          const edge = Math.min(u - 20, 92 - u);
+          const rows = edge < 3 ? 2 + edge : 6;
+          for (let v = 0; v < rows; v++) {
+            const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+            cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+            cx.fillRect(u, v, 1, 1);
+          }
         }
+        g.textures.addCanvas("kf-burrow-retired-shadow", cv);
+        const sh = s.add
+          .image(67 * 16 + 8 - 56, 85 * 16, "kf-burrow-retired-shadow")
+          .setOrigin(0, 0)
+          .setDepth(DEPTH.decal + 0.5);
+        ui.ignore(sh);
       }
-      g.textures.addCanvas("kf-burrow-retired-shadow", cv);
-      const sh = s.add
-        .image(67 * 16 + 8 - 56, 85 * 16, "kf-burrow-retired-shadow")
-        .setOrigin(0, 0)
-        .setDepth(DEPTH.decal + 0.5);
-      ui.ignore(sh);
+    }
+    // KF_PLAN=tight: each picture's left edge on its lot's west tile, its foot on the lot's
+    // south edge (tiles). The sawmill, its wheel and the healer stay where note 127 has them.
+    if (TIGHT) {
+      // The sheet's frames are whole cells with the picture centred, so the picture's own
+      // drawn width (w, pixels) places its left edge.
+      const lot = (k, x0, foot, w, scale = 1, shadow = 0) => {
+        if (!g.textures.exists(k)) return;
+        place(k, x0 * 16 + (w * scale) / 2, foot * 16, shadow).setScale(scale);
+      };
+      lot("library-spring", 20, 44, 160, 1, 142);
+      lot("burrow-young-spring", 33, 44, 96, 4 / 3, 100);
+      lot("smithy-spring", 41, 44, 160, 1, 150);
+      lot("hatter-spring", 34, 60, 160, 1, 150);
+      lot("store-spring", 45, 60, 160, 1, 150);
+      lot("burrow-gardener-spring", 63, 60, 96, 4 / 3, 100);
+      lot("inn-spring", 71, 60, 238, 1, 200);
+      lot("burrow-retired-spring", 89, 60, 96, 4 / 3, 100);
+      lot("outpost-spring", 97, 60, 179, 1.08, 190);
+      if (g.textures.exists("sawmill-spring"))
+        place("sawmill-spring", 49 * 16 + 8, 76 * 16, 144);
+      if (g.textures.exists("healer-spring"))
+        place("healer-spring", 50 * 16 + 8, 90 * 16, 120);
+      if (g.textures.exists("mill-wheel-spring-0")) {
+        const wheel = s.add
+          .image(56 * 16, 77 * 16, "mill-wheel-spring-0")
+          .setOrigin(32 / 64, 1)
+          .setDepth(sortDepth(77 * 16));
+        ui.ignore(wheel);
+      }
     }
     // LT1: the Long Table on the hall lot (note 127: 75, 6, 20 by 10), 288 by 212, foot on the
     // lot's south edge (row 16), its door over the hall door tile (85, 15). Ruined or restored by
@@ -600,17 +703,17 @@ const report = await p.evaluate(
     // hall's foot row, note 127 forecourt 77, 16) and the wing flush to its west: the wing
     // picture (centred 40 px west of its right edge) ends 22 px inside the hall picture's left
     // edge, same foot row, a little lower than the hall.
-    const HX = 85.5 * 16;
+    const HX = (TIGHT ? 87.5 : 85.5) * 16;
     const courtKey = `long-table-forecourt-${KF_HALL}-spring`;
     if (g.textures.exists(courtKey))
       place(courtKey, HX, 19 * 16).setDepth(DEPTH.decal + 1);
     // IN1: the inn on its lot, door tile (72, 53), foot on the lot's south edge (row 54).
-    if (g.textures.exists("inn-spring"))
+    if (!TIGHT && g.textures.exists("inn-spring"))
       place("inn-spring", 72.5 * 16, 54 * 16, 200);
     // OU1: the Outpost on its lot (note 127: 97, 52, 12 by 8), door tile (103, 59), foot on row
     // 60. The picture is 192 wide (the lot) with its door at x 104, so it is centred 8 px west of
     // the door tile's centre and spans x 97 to 108.
-    if (g.textures.exists("outpost-spring"))
+    if (!TIGHT && g.textures.exists("outpost-spring"))
       place("outpost-spring", 103 * 16, 60 * 16, 190);
     const wingKey = `long-table-wing-${KF_HALL}-spring`;
     if (g.textures.exists(wingKey))
@@ -644,13 +747,35 @@ const report = await p.evaluate(
       place("bridge-road-spring", 59.5 * 16, 1047).setDepth(DEPTH.decal + 1);
       bridge = true;
     }
+    // KF_PLAN=tight: the same stone humpback over the north street and the south street.
+    if (TIGHT && g.textures.exists("bridge-arch-spring"))
+      for (const top of [44 * 16 - 2, 90 * 16 - 2])
+        place("bridge-arch-spring", 59.5 * 16, top + 108).setDepth(
+          DEPTH.decal + 1,
+        );
     // Square furniture from the game's own pictures: two lamp posts at the bridge end and by
     // the hall road, a water butt at the library's corner.
-    for (const [k, x, y] of [
-      ["light-wood-lamp-post", 64 * 16 + 2, 59 * 16 + 14],
-      ["light-wood-lamp-post", 64 * 16 + 2, 65 * 16 + 4],
-      ["water-butt-spring", 46 * 16 + 10, 59 * 16 + 14],
-    ])
+    // KF_PLAN=tight: lamps at both bridge ends and the square's east corners, two benches
+    // and flower clumps round the square's oak.
+    for (const [k, x, y] of TIGHT
+      ? [
+          ["light-wood-lamp-post", 55 * 16 + 2, 59 * 16 + 14],
+          ["light-wood-lamp-post", 63 * 16 + 2, 59 * 16 + 14],
+          ["light-wood-lamp-post", 63 * 16 + 2, 65 * 16 + 4],
+          ["light-wood-lamp-post", 85 * 16 + 2, 59 * 16 + 14],
+          ["light-wood-lamp-post", 85 * 16 + 2, 65 * 16 + 4],
+          ["furniture-harvest-bench", 72 * 16, 70 * 16],
+          ["furniture-harvest-bench", 79 * 16, 70 * 16],
+          ["ground-decor-spring-flowers-mixed", 74 * 16, 70 * 16],
+          ["ground-decor-spring-flowers-pink", 77 * 16, 70 * 16 + 4],
+          ["ground-decor-spring-flowers-yellow-a", 73 * 16, 67 * 16],
+          ["water-butt-spring", 44 * 16 + 10, 59 * 16 + 14],
+        ]
+      : [
+          ["light-wood-lamp-post", 64 * 16 + 2, 59 * 16 + 14],
+          ["light-wood-lamp-post", 64 * 16 + 2, 65 * 16 + 4],
+          ["water-butt-spring", 46 * 16 + 10, 59 * 16 + 14],
+        ])
       if (g.textures.exists(k)) place(k, x, y, 12);
 
     // K5: the tree clumps. The village's trees do not reach the farm's tree drawing from
@@ -678,16 +803,18 @@ const report = await p.evaluate(
 
     // K3: litter bunched in a few clumps at edges (square rim, library foot, river banks,
     // road verge); open grass and the paved square rest.
-    const anchors = [
-      [36 * 16 + 4, 59 * 16 + 12],
-      [47 * 16 + 4, 58 * 16 + 4],
-      [55 * 16, 56 * 16],
-      [63 * 16, 58 * 16],
-      [63 * 16 + 8, 67 * 16],
-      [79 * 16, 66 * 16],
-      [69 * 16, 54 * 16 + 4],
-      [50 * 16, 65 * 16 + 4],
-    ];
+    const anchors = TIGHT
+      ? []
+      : [
+          [36 * 16 + 4, 59 * 16 + 12],
+          [47 * 16 + 4, 58 * 16 + 4],
+          [55 * 16, 56 * 16],
+          [63 * 16, 58 * 16],
+          [63 * 16 + 8, 67 * 16],
+          [79 * 16, 66 * 16],
+          [69 * 16, 54 * 16 + 4],
+          [50 * 16, 65 * 16 + 4],
+        ];
     const rank = (o) =>
       /stone-spring-[a-d]$/.test(key(o))
         ? 0
@@ -724,7 +851,7 @@ const report = await p.evaluate(
       treesPlaced,
     };
   },
-  [bridgeMock, KF_BRIDGE, KF_HALL],
+  [bridgeMock, KF_BRIDGE, KF_HALL, TIGHT],
 );
 console.log(JSON.stringify({ edits, report }));
 fs.writeFileSync(`${out}/compose.json`, JSON.stringify({ edits, report }));
