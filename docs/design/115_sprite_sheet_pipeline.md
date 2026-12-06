@@ -261,3 +261,20 @@ one lens shape (vary and add veins); the berry clusters (bramble, grape, salmonb
 round dots with no lit highlight; the snow tuber, wild ginger and spiral shell are muddy;
 the plum on `linen` is a pale mauve, ask for a purple ramp if it should be darker; the
 dark berries on `azure` read blue rather than black.
+
+Package I2b, the forage icons, shape pass (2026-12-05): 23 of the 39 pictures redrawn with the seed
+helpers in a one-off script (judged at 8x, then 1x and 3x on grass green and on the slot colour
+(207,191,165)); the other 16 (mushrooms, shells, nuts, roots) were left as seeded. Periwinkle has
+a spiral whorl and a pale lip; the pin urchin is a dark purple (`root`) body with a ring of
+twelve short spines; the chestnut is a spiked green husk split to show a glossy nut; the holly
+sprig is two spiked leaves with a vein and a red berry pair. Crocus (purple, gold stamens),
+snowdrop (two hanging bells), sweet pea (three blooms) and wild garlic (a star umbel) fill the
+tile. Leaves vary by plant: daffodil straps, dandelion rosette, horseradish broad veined leaves,
+leek flat blades, spring onion tubes, winter cress round lobes, and pointed veined leaves on
+the crab apple, plum and rose hip. Bramble, grape and salmonberry berries each carry a lit
+pixel. Snow tuber, wild ginger (knotted rhizome, heart leaves) and spiral shell (banded whorl,
+bright mouth) are redrawn. The plum is now purple (`root`). No ground shadow in the picture:
+note 125 step 3 lists forage under "No shadow", so forage gets none from the game either and
+the pictures stand on the ground with none (a follow-up if the owner wants one: a `footShadow`
+for forage, not a painted one). `forage-seed.py` is frozen (exits with a message). Review:
+`art-source/build/review/i2b-forage-8x.png` (seed left, pass right) and `i2b-forage-1x.png`.
