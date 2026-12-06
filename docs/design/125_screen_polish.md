@@ -1029,3 +1029,25 @@ village build.
 Open rules question (for later, not settled here): on a rising bridge the walkers would
 need to read as climbing. Either the sprite lifts slightly on the ramp tiles (a small y
 offset by position along the span), or the rise is painted only and walkers stay flat.
+
+### BR4 built (2026-12-06)
+
+- **Picture:** `art-source/objects/bridge-arch.png` (128 by 124, anchor bottom centre
+  (64, 123)) and `bridge-arch-winter.png`, from `bridge-arch-seed.py`, which writes the B2
+  drawing of `scripts/art/mock_bridges.py` (`humpback(2)`) as indexed pictures. A clean
+  seed, still writable (the seed freezes after BR4b). Same crossing as the timber bridge.
+- **Sheet key:** `bridge-arch-spring` (and the other seasons) in
+  `art/buildings/buildings-<season>`, exported with only the buildings list. `bridge-road`
+  stays in the sheets for other crossings.
+- **In the frame:** `keyframe-village.mjs` now places `bridge-arch-spring` from the game's
+  sheet by default (foot at y 1066); `KF_BRIDGE=a` is the timber bridge, the others the
+  mocks. Look: `art-source/build/review/br4-arch-4x.png` (spring left, winter right) and
+  the refreshed `keyframe-village*.png`.
+- **Stats** (spread, over 0.8, saturation over 0.7): key frame 2 now 0.21, 21 percent, 13
+  percent (was 0.20, 19, 14 with the timber bridge).
+- **Rough spots for BR4b:** the wing walls are rough sloped bands and want a true splayed
+  shape (they read as diagonal stripes with a hard top edge); the road deck is a paler,
+  finer grit than the village road beside it, so it needs a tone and texture match at both
+  ends; the near parapet's south face is a flat band of regular courses and wants more
+  irregular blocks; the arch's inner dark is a flat block with a thin reflection line; ferns
+  and moss are sparse single pixels; the winter snow on the deck is a flat wash.
