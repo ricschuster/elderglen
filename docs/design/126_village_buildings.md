@@ -688,6 +688,39 @@ ends meet the house wall bluntly; the beds behind the wall are mostly hidden.
 The elf healer is approved and locked as shape passed: it reads as an elf healer, the dome's
 shade side is fine, the drying racks stay, and it sits well on its lot by the river.
 
+### Built: ST1 general store seed (2026-12-06)
+
+- **Files:** `art-source/objects/store-seed.py` (FROZEN = False; the shape pass ST1b follows and
+  freezes it) writes `store.png` and `store-winter.png`, 160 by 168, the owner's MB3 `store3()`
+  copied into the seed and compacted to the 10 tile lot (note 127: 44, 52, door tile (49, 59)).
+  Review pictures (not committed): `art-source/build/review/st1-store-3x.png` (spring and winter,
+  winter palette applied) and `st1-keyframe.png` (`KF_CAM=store`).
+- **Fitting the lot:** the mock was 176 wide with its door at x 108. The mound (half width 48,
+  two windows, two chimneys) is unchanged and sits inside the lot. The facade and eave run 3 to
+  156 (was 8 to 167), the sign board is 28 to 148 centred on the door (was 30 to 150), the bay is
+  on the left at 22 to 72 (was 24 to 84, two mullions at 39 and 55 instead of 45 and 63), the
+  azure door is at 78 to 98 (was 98 to 118) with a one row stone step, the hat peg and the barrel
+  sit right of the door, the Help Wanted board is at 112 to 134 (was 130 to 152), the crates are
+  at x 138 and 134 (were 156 and 150), and the third sack is dropped. Nothing is scaled and no
+  column was cut.
+- **Sheet key:** `store-spring` in `scripts/art/export_glimpse.py`, anchor (88, 167), the step's
+  bottom row; winter by the sibling rule. `npm run art:export` changed only `art/buildings/*`.
+- **Winter:** snow on the mound crown (thick on top, thin on the flanks), the chimney caps, the
+  eave, the sign board and cap, the bay sill and the props; no speckle.
+- **Key frame 2:** `KF_CAM=store` centres on the lot; `store-spring` stands with its door on tile
+  (49, 59) (centred on x 49 * 16 + 8) and its foot on row 60; the lot (44, 52, 10 by 8) is
+  grassed in the frame only (map JSON untouched). The foot shadow is a soft band under the
+  facade that fades at the ends. No older store placement existed.
+- **Rough spots for ST1b:** the mound is a noisy speckle of turf with no tufts or shape read,
+  and its dirt face is a flat orange (grey white in winter); the two chimneys are plain stacks
+  with thin smoke; the mound is a smooth dome with a hard straight base against the eave; the
+  winter snow on the mound has a ragged edge and spikes at the chimneys; the roof shingles are a
+  flat repeat; the tiled front and the sign board are plain blocks and the sign has dotted
+  lettering only; the cap sign is a small grey hat; the bay goods are small coloured blocks; the
+  Help Wanted board is a few paper rectangles; the sacks are overlapped lumps and cut at the
+  left edge; the crates and barrel are crude; the door has no step detail; the hat peg is a tiny
+  red dot.
+
 ### Built: IN1c winter hand pass, locked (2026-12-06)
 
 The owner approved the inn spring look and asked for two fixes to the winter picture, done by

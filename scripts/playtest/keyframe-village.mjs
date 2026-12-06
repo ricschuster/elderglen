@@ -44,6 +44,8 @@ const bridgeMock =
 const KF_HALL = process.env.KF_HALL === "restored" ? "restored" : "ruined";
 // KF_CAM=library moves it to the library (note 127 lot x 17 to 26, y 21 to 28, door (22, 28)).
 // KF_CAM=healer moves it to the elf healer (note 127 lot x 45 to 54, y 82 to 89, door (50, 89)).
+// KF_CAM=store moves it to the general store (lot x 44 to 53, y 52 to 59, door (49, 59)).
+// KF_CAM=hatter moves it to the hatter (lot x 18 to 27, y 52 to 59, door (23, 59)).
 // KF_CAM=inn moves it to the inn (lot x 65 to 78, y 44 to 53) on the square's north edge.
 const CENTRE =
   process.env.KF_CAM === "hall"
@@ -56,7 +58,11 @@ const CENTRE =
           ? [352, 400]
           : process.env.KF_CAM === "healer"
             ? [800, 1312]
-            : [960, 970];
+            : process.env.KF_CAM === "store"
+              ? [784, 896]
+              : process.env.KF_CAM === "hatter"
+                ? [368, 896]
+                : [960, 970];
 // Each frame gets its own browser: the first visit to a map seeds its trees into the save,
 // so the target's map edits must come before the target's first visit.
 let b;
@@ -184,6 +190,8 @@ const edits = await p.evaluate(async () => {
     [97, 52, 12, 8],
     [17, 21, 10, 8],
     [45, 82, 10, 8],
+    [44, 52, 10, 8],
+    [18, 52, 10, 8],
   ])
     for (let y = y0; y < y0 + h; y++)
       for (let x = x0; x < x0 + w; x++) {
@@ -356,6 +364,58 @@ const report = await p.evaluate(
       g.textures.addCanvas("kf-healer-shadow", cv);
       const sh = s.add
         .image(808 - 80, 1440 - 200 + 176, "kf-healer-shadow")
+        .setOrigin(0, 0)
+        .setDepth(DEPTH.decal + 0.5);
+      ui.ignore(sh);
+    }
+    // ST1: the general store on its lot (note 127: 44, 52, 10 by 8), door tile (49, 59), foot on
+    // row 60. The picture is 160 wide (the lot) with its door at x 88, so it is centred on the
+    // door tile's centre (x 49 * 16 + 8) and spans x 44 to 53. A soft shadow under the shopfront
+    // (facade 3 to 156), rounded at the ends and fading down, with no hard rectangle.
+    if (g.textures.exists("store-spring")) {
+      place("store-spring", 49 * 16 + 8, 60 * 16, 0);
+      const cv = document.createElement("canvas");
+      cv.width = 160;
+      cv.height = 8;
+      const cx = cv.getContext("2d");
+      for (let u = 3; u <= 156; u++) {
+        const edge = Math.min(u - 3, 156 - u);
+        const rows = edge < 3 ? 2 + edge : 6;
+        for (let v = 0; v < rows; v++) {
+          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+          cx.fillRect(u, v, 1, 1);
+        }
+      }
+      g.textures.addCanvas("kf-store-shadow", cv);
+      const sh = s.add
+        .image(49 * 16 + 8 - 88, 60 * 16, "kf-store-shadow")
+        .setOrigin(0, 0)
+        .setDepth(DEPTH.decal + 0.5);
+      ui.ignore(sh);
+    }
+    // HT1: the hatter on its lot (note 127: 18, 52, 10 by 8), door tile (23, 59), foot on row 60.
+    // The picture is 160 wide (the lot) with its door at x 88, so it is centred on the door
+    // tile's centre (x 23 * 16 + 8) and spans x 18 to 27. A soft shadow under the shopfront
+    // (facade 3 to 156), rounded at the ends and fading down, with no hard rectangle.
+    if (g.textures.exists("hatter-spring")) {
+      place("hatter-spring", 23 * 16 + 8, 60 * 16, 0);
+      const cv = document.createElement("canvas");
+      cv.width = 160;
+      cv.height = 8;
+      const cx = cv.getContext("2d");
+      for (let u = 3; u <= 156; u++) {
+        const edge = Math.min(u - 3, 156 - u);
+        const rows = edge < 3 ? 2 + edge : 6;
+        for (let v = 0; v < rows; v++) {
+          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+          cx.fillRect(u, v, 1, 1);
+        }
+      }
+      g.textures.addCanvas("kf-hatter-shadow", cv);
+      const sh = s.add
+        .image(23 * 16 + 8 - 88, 60 * 16, "kf-hatter-shadow")
         .setOrigin(0, 0)
         .setDepth(DEPTH.decal + 0.5);
       ui.ignore(sh);
