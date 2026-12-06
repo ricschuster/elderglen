@@ -1020,6 +1020,12 @@ In the frame: `KF_BRIDGE=b2|b3|b4|b2-winter` on `keyframe-village.mjs`. Review:
 `art-source/build/review/br3-arches-4x.png`, `br3-arches-1x.png` (play size) and
 `br3-b2-winter-4x.png`.
 
+**Decided 2026-12-06 (owner):** B2, the humpback with parapets, is the village's middle
+bridge. Walkers lift on the slopes: the sprite rises toward the crest and back down,
+following the painted rise, on the bridge tiles only. Next: B2 as a seed picture, a shape
+pass (the wing walls want hand work), then the key frame rerun; the lift is built with the
+village build.
+
 Open rules question (for later, not settled here): on a rising bridge the walkers would
 need to read as climbing. Either the sprite lifts slightly on the ramp tiles (a small y
 offset by position along the span), or the rise is painted only and walkers stay flat.
