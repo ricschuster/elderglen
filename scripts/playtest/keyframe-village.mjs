@@ -43,6 +43,7 @@ const bridgeMock =
 // head of the island avenue; KF_CAM=outpost to the Outpost (lot x 97 to 108, y 52 to 59).
 const KF_HALL = process.env.KF_HALL === "restored" ? "restored" : "ruined";
 // KF_CAM=library moves it to the library (note 127 lot x 17 to 26, y 21 to 28, door (22, 28)).
+// KF_CAM=healer moves it to the elf healer (note 127 lot x 45 to 54, y 82 to 89, door (50, 89)).
 // KF_CAM=inn moves it to the inn (lot x 65 to 78, y 44 to 53) on the square's north edge.
 const CENTRE =
   process.env.KF_CAM === "hall"
@@ -53,7 +54,9 @@ const CENTRE =
         ? [1640, 890]
         : process.env.KF_CAM === "library"
           ? [352, 400]
-          : [960, 970];
+          : process.env.KF_CAM === "healer"
+            ? [800, 1312]
+            : [960, 970];
 // Each frame gets its own browser: the first visit to a map seeds its trees into the save,
 // so the target's map edits must come before the target's first visit.
 let b;
@@ -180,6 +183,7 @@ const edits = await p.evaluate(async () => {
     [75, 6, 20, 10],
     [97, 52, 12, 8],
     [17, 21, 10, 8],
+    [45, 82, 10, 8],
   ])
     for (let y = y0; y < y0 + h; y++)
       for (let x = x0; x < x0 + w; x++) {
@@ -326,6 +330,11 @@ const report = await p.evaluate(
     // door tile's west edge (x 22 * 16) and spans x 17 to 26.
     if (g.textures.exists("library-spring"))
       place("library-spring", 22 * 16, 29 * 16, 142);
+    // HL1: the elf healer on its lot (note 127: 45, 82, 10 by 8), door tile (50, 89), foot on
+    // row 90. The picture is 160 wide (the lot) with its door at x 88, so it is centred on the
+    // door tile's centre (x 50 * 16 + 8) and spans x 45 to 54.
+    if (g.textures.exists("healer-spring"))
+      place("healer-spring", 50 * 16 + 8, 90 * 16, 142);
     // The sawmill: the low cottage turned round, its cob a dusty rose, with the woodpile and
     // logs of the farm's own objects in its yard.
     const mill = recolour(

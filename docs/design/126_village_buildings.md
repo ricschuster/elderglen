@@ -617,6 +617,37 @@ the foot; the ring window's carving is shallow at 1x.
 The dwarf library is approved and locked as shape passed (slate flags, rune stone). The small
 left spots above stay for an optional hand pass.
 
+### Built: HL1 healer seed (2026-12-06)
+
+- **Files:** `art-source/objects/healer-seed.py` (FROZEN = False; the shape pass HL1b follows and
+  freezes it) writes `healer.png` and `healer-winter.png`, 160 by 200, the owner's MB2 `healer()`
+  copied into the seed and compacted to the 10 tile lot (note 127: 45, 82, door tile (50, 89)).
+  Review pictures (not committed): `art-source/build/review/hl1-healer-3x.png` (spring and winter,
+  winter palette applied) and `hl1-keyframe.png` (`KF_CAM=healer`).
+- **Fitting the lot:** the mock was 176 wide, the roof about 170 and the right drying rack out to
+  172. With the door at x 88 the right side holds 71 columns, so: the dome's half width is 64 plus
+  the 7 px eave flare (was 78 plus 7), so the eave spans 17 to 159; the back leaf roof moves to x
+  134 and is 22 wide (was 140 and 24); the herb wall's arc runs 71 to each side (was 82); the right
+  herb bed ends at x 140 (was 146); the racks lose their fifth bundle and stand at x 1 and 139 (were
+  2 and 148, 24 wide). The dome is a little narrower against the walls (wall 30 to 146). Nothing is
+  scaled and no column was cut.
+- **Sheet key:** `healer-spring` in `scripts/art/export_glimpse.py`, anchor (88, 179), the door
+  step's bottom row; winter by the sibling rule. No older healer key or picture existed.
+  `npm run art:export` changed only `art/buildings/*`.
+- **Winter:** a snow crown on the dome and the back roof, 8 to 9 rows thick near the top and 2 to 3
+  on the steep flanks (a few columns left bare low down so leaves show), the roof flowers under it;
+  caps on the finials, the herb wall top, the rack bars and the window sills; no speckle.
+- **Key frame 2:** `KF_CAM=healer` centres on the lot; `healer-spring` stands with its door on tile
+  (50, 89) (centred on x 50 * 16 + 8) and its foot on row 90; the lot (45, 82, 10 by 8) is grassed
+  in the frame only (map JSON untouched). The foot shadow is 142 wide and follows the herb wall.
+- **Rough spots for HL1b:** the dome is a smooth bell with a regular scale pattern and no leaf
+  overlap read; the roof flowers are scattered dots; the snow crown has a ragged edge and the dome
+  silhouette goes pointed under it; the winter palette makes the leaf roof a flat dark brown; the
+  herb wall reads like a bowl rim and its snow is a thin strip; the racks overlap the wall edges
+  and their bundles are blocks; the vines are thin zigzags; the lattice is barely visible; the
+  silver boards are noisy; the door's carved vine is a faint line; the glass dither on the windows
+  and the window sills' snow are crude.
+
 ### Built: IN1c winter hand pass, locked (2026-12-06)
 
 The owner approved the inn spring look and asked for two fixes to the winter picture, done by
