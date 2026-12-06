@@ -405,3 +405,25 @@ with `px`-style edits, no seed reruns, first:
 
 Review picture (not committed): `art-source/build/review/lt2c-long-table-3x.png`. Only
 `art/buildings/*` changed in the export.
+
+### Built: IN1 inn seed (2026-12-06)
+
+- **Files:** `art-source/objects/inn-seed.py` (FROZEN = False; the shape pass IN1b follows and
+  freezes it) writes `inn.png` and `inn-winter.png`, 240 by 232, the approved MB3 `inn3()` from
+  `scripts/art/mock_buildings.py` unchanged.
+- **Sheet key:** `inn-spring` in `scripts/art/export_glimpse.py`, anchor (120, 231) (bottom
+  centre, the door's foot); winter by the sibling rule. `npm run art:export` changed only
+  `art/buildings/*`.
+- **Winter:** snow drifted on the two mounds (a thin rim where the flank is steep so the turf
+  shows), the front and porch shingle roofs, chimney caps, sills, the sign and bench tops.
+- **Key frame 2:** `KF_CAM=inn` centres on the inn; the inn stands on its note 127 lot (x 65 to
+  78, y 44 to 53, door (72, 53), foot on row 54). In the frame only the lot's objects are
+  cleared and its ground is grassed; the map JSON is untouched.
+- **Judgement calls:** no window glow in winter; snow uses the lawn ramp like the Long Table
+  (recoloured by the winter palette); the foot shadow is 200 px wide.
+- **Rough spots for IN1b:** shingle snow is a scatter that reads noisy; the mound cap is thin
+  and flat on the left hump; no snow on the carved apron, hat peg or barrel lids; the square's
+  oak (75, 56) and the key frame's tree clumps (68 to 70, 49 to 52) lie on or at the lot and
+  need the town build's tree plan; the front roof and porch roof share one slate
+  teal and read heavy under the bright turf.
+

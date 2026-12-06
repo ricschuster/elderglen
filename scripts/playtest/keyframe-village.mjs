@@ -41,7 +41,13 @@ const bridgeMock =
 // river and the middle bridge, the square (x 64 to 80, y 54 to 70) to the east.
 // KF_CAM=hall moves it to the hall (lot x 91 to 106, y 50 to 59) east of the square.
 const KF_HALL = process.env.KF_HALL === "restored" ? "restored" : "ruined";
-const CENTRE = process.env.KF_CAM === "hall" ? [1592, 880] : [960, 970];
+// KF_CAM=inn moves it to the inn (lot x 65 to 78, y 44 to 53) on the square's north edge.
+const CENTRE =
+  process.env.KF_CAM === "hall"
+    ? [1592, 880]
+    : process.env.KF_CAM === "inn"
+      ? [1160, 820]
+      : [960, 970];
 // Each frame gets its own browser: the first visit to a map seeds its trees into the save,
 // so the target's map edits must come before the target's first visit.
 let b;
@@ -167,6 +173,13 @@ const edits = await p.evaluate(async () => {
   for (const [x0, y0, w, h] of lots)
     for (let y = y0; y < y0 + h; y++)
       for (let x = x0; x < x0 + w; x++) objects[y * W + x] = 0;
+  // IN1: the inn's lot (note 127: x 65 to 78, y 44 to 53) is grassed in this frame only, so the
+  // inn stands clean (road and water tiles stay); the map JSON is untouched.
+  for (let y = 44; y <= 53; y++)
+    for (let x = 65; x <= 78; x++) {
+      objects[y * W + x] = 0;
+      if (ground[y * W + x] !== 4) ground[y * W + x] = 1;
+    }
   // LT2: the hall and its wing cross the island avenue (x 87 to 89), so in this frame only
   // the avenue's road tiles move to x 83 to 85 (the town plan puts it at x 83); the cross
   // road (rows 60 to 64) keeps its tiles. The map JSON is untouched.
@@ -341,6 +354,9 @@ const report = await p.evaluate(
     const courtKey = `long-table-forecourt-${KF_HALL}-spring`;
     if (g.textures.exists(courtKey))
       place(courtKey, 99.5 * 16, 63 * 16 - LT_LIFT).setDepth(DEPTH.decal + 1);
+    // IN1: the inn on its lot, door tile (72, 53), foot on the lot's south edge (row 54).
+    if (g.textures.exists("inn-spring"))
+      place("inn-spring", 72.5 * 16, 54 * 16, 200);
     const wingKey = `long-table-wing-${KF_HALL}-spring`;
     if (g.textures.exists(wingKey))
       place(wingKey, 99.5 * 16 - 144 + 22 - 40, 60 * 16 - LT_LIFT, 60).setDepth(
