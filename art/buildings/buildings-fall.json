@@ -6,7 +6,8 @@
     "cottage-chimney2-fall",
     "cottage-windowbox-fall",
     "cottage-hatch-fall",
-    "cottage-plinth-fall"
+    "cottage-plinth-fall",
+    "bridge-road-fall"
   ],
   "anchors": {
     "building-cottage-fall": [80, 144],
@@ -14,6 +15,7 @@
     "cottage-chimney2-fall": [75, 122],
     "cottage-windowbox-fall": [70, 139],
     "cottage-hatch-fall": [72, 135],
-    "cottage-plinth-fall": [4, 138]
+    "cottage-plinth-fall": [4, 138],
+    "bridge-road-fall": [80, 144]
   }
 }

@@ -6,7 +6,8 @@
     "cottage-chimney2-spring",
     "cottage-windowbox-spring",
     "cottage-hatch-spring",
-    "cottage-plinth-spring"
+    "cottage-plinth-spring",
+    "bridge-road-spring"
   ],
   "anchors": {
     "building-cottage-spring": [80, 144],
@@ -14,6 +15,7 @@
     "cottage-chimney2-spring": [75, 122],
     "cottage-windowbox-spring": [70, 139],
     "cottage-hatch-spring": [72, 135],
-    "cottage-plinth-spring": [4, 138]
+    "cottage-plinth-spring": [4, 138],
+    "bridge-road-spring": [80, 144]
   }
 }

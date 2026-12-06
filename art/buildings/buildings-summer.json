@@ -6,7 +6,8 @@
     "cottage-chimney2-summer",
     "cottage-windowbox-summer",
     "cottage-hatch-summer",
-    "cottage-plinth-summer"
+    "cottage-plinth-summer",
+    "bridge-road-summer"
   ],
   "anchors": {
     "building-cottage-summer": [80, 144],
@@ -14,6 +15,7 @@
     "cottage-chimney2-summer": [75, 122],
     "cottage-windowbox-summer": [70, 139],
     "cottage-hatch-summer": [72, 135],
-    "cottage-plinth-summer": [4, 138]
+    "cottage-plinth-summer": [4, 138],
+    "bridge-road-summer": [80, 144]
   }
 }

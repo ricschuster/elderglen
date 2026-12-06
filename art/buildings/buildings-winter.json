@@ -6,7 +6,8 @@
     "cottage-chimney2-winter",
     "cottage-windowbox-winter",
     "cottage-hatch-winter",
-    "cottage-plinth-winter"
+    "cottage-plinth-winter",
+    "bridge-road-winter"
   ],
   "anchors": {
     "building-cottage-winter": [80, 144],
@@ -14,6 +15,7 @@
     "cottage-chimney2-winter": [75, 122],
     "cottage-windowbox-winter": [70, 139],
     "cottage-hatch-winter": [72, 135],
-    "cottage-plinth-winter": [4, 138]
+    "cottage-plinth-winter": [4, 138],
+    "bridge-road-winter": [80, 144]
   }
 }
