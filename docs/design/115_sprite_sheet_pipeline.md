@@ -241,3 +241,23 @@ the hazel switch outline to near black at one pixel wide (lighten the line); the
 a pink scribble; the glint lure and magpie hook hooks are untidy; the slings and the heavy tapper
 are heavy and dark; the pickaxe heads are fat arches; weapon families (switch, rolling pin, sling)
 were guessed from their names and the combat families.
+
+Package I2, the forage icons, structure pass (2026-12-05): the forage pictures live in
+`art/nature/nature-forage` (39 keys, `forage-<id>`, one per wild good in `forage.json`), not in
+`items-forage` (its 7 are animal and tree goods such as milk and elderfruit, not wild forage,
+and stay as they are). One picture serves the ground in the world and the pack icon
+(`iconKey` returns `forageKey`), so each stands on row 15. All 39 redrawn in
+`art-source/icons-forage/forage-seed.py` (one `forage-<id>.png` per key beside it; refuses to
+overwrite without `--force`), version 10 palette, top left light, a dark outline per part,
+greens on `crop`, no land ramp. `scripts/art/export_glimpse.py` (`forage_icons`) packs them
+into the same sheet and keys on `home`, so no scene code changed. `forage-review.py` writes
+`art-source/build/review/i2-forage-8x.png` (old beside new). For I2b to fix: the old pictures
+had a soft ground shadow on row 15 and the new have none (add a small one, or leave it to the
+note 125 shadows); the periwinkle and pin urchin read as plain blue balls (periwinkle needs a
+spiral and a lip, the urchin short spines and a darker body); the chestnut husk and the
+holly sprig are shapeless masses (spiked husk with a nut; a leaf with a spiked edge and berry
+pair); crocus, snowdrop, sweet pea and wild garlic flowers are tiny; the leaves are all the
+one lens shape (vary and add veins); the berry clusters (bramble, grape, salmonberry) are
+round dots with no lit highlight; the snow tuber, wild ginger and spiral shell are muddy;
+the plum on `linen` is a pale mauve, ask for a purple ramp if it should be darker; the
+dark berries on `azure` read blue rather than black.
