@@ -127,6 +127,14 @@ const edits = await p.evaluate(async () => {
     ground[64 * W + x] = 1;
     verge++;
   }
+  // BR1: the river runs unbroken at the middle crossing (x 56 to 62, y 60 to 64): the
+  // causeway tiles go back to water, and a timber bridge picture is placed over them below.
+  let wet = 0;
+  for (let y = 60; y <= 64; y++)
+    for (let x = 56; x <= 62; x++) {
+      ground[y * W + x] = 4;
+      wet++;
+    }
   // The lot placeholders (wall, roof, door tiles) cleared where a cottage picture stands.
   const lots = [
     [36, 52, 10, 8],
@@ -184,7 +192,7 @@ const edits = await p.evaluate(async () => {
       const t = world.trees.at(x, y);
       if (t) t.kind = kind;
     }
-  return { paved, verge, trees: trees.length };
+  return { paved, verge, wet, trees: trees.length };
 });
 await go();
 await p.evaluate(() => window.__game.loop.sleep());
@@ -287,6 +295,15 @@ const report = await p.evaluate(async () => {
     ["stump-felled-spring", 52 * 16 + 4, 71 * 16 + 6],
   ])
     if (g.textures.exists(k)) place(k, x, y, 18).setDepth(sortDepth(y));
+  // BR1: the timber road bridge over the river's middle crossing (road rows 60 to 64, water
+  // x 56 to 62, plus half a tile of bank each side): the picture is 128 by 92, its far rail
+  // top on the road's north edge (y 960), so its foot is at y 1047. Flat on the ground, under
+  // the figures (a walker on the deck must show over it).
+  let bridge = false;
+  if (g.textures.exists("bridge-road-spring")) {
+    place("bridge-road-spring", 59.5 * 16, 1047).setDepth(DEPTH.decal + 1);
+    bridge = true;
+  }
   // Square furniture from the game's own pictures: two lamp posts at the bridge end and by
   // the hall road, a water butt at the library's corner.
   for (const [k, x, y] of [
@@ -354,6 +371,7 @@ const report = await p.evaluate(async () => {
   });
   return {
     hidden,
+    bridge,
     litter: litter.length,
     moved,
     treesPlaced,
