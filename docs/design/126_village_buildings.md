@@ -386,3 +386,22 @@ the hall's by design. The earth in the ruin's hollows reads rather orange at 1x.
 
 Leftovers: the ruin's winter wing roof is still busy; the court's thin-snow dither is visible at
 8x; the restored court's path reads best below the steps, on the steps it is just bare treads.
+
+### Built: LT2c hand pass, locked (2026-12-06)
+
+The owner approved the Long Table group (hall, wing, forecourt, both states, spring and
+winter) and it is locked: the PNGs are the source, the seeds stay frozen. A small hand pass
+with `px`-style edits, no seed reruns, first:
+
+- **Ruined forecourt:** the earth hollows are dark low-saturation brown (the post ramp, not
+  dirt), with a darker inner shadow on the upper edge, irregular outlines (row ends and
+  edges jittered) and a few broken flag shards at the rims.
+- **Ruined winter forecourt:** the snow is rebuilt as one drift cover (smooth depth field, a
+  soft blue-shadow edge, thin near the hall wall, lower dips over the hollows, weeds poking
+  through, no isolated white blobs). The step treads keep their earlier snow.
+- **Wing arch (ruined and restored, both seasons):** the bricked-up arch now reads as filled:
+  a ring of voussoirs a tone lighter than the wall, smaller rougher infill blocks flush with
+  the wall, no dark shading inside (the slit and keystone are kept).
+
+Review picture (not committed): `art-source/build/review/lt2c-long-table-3x.png`. Only
+`art/buildings/*` changed in the export.
