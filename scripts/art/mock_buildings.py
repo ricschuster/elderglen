@@ -1017,7 +1017,8 @@ def buttress(c, x, top, base, w=12):
         c.rect(cx - (w - 4) // 2, int(top) - k, cx + (w - 4) // 2, int(top) - k, "stone", 4 - min(k, 2) if k < 3 else 1)
 
 
-def kingdom_arch(c, cx, base, hw, h, gate_lit=False, open_dark=False):
+def kingdom_arch(c, cx, base, hw, h, gate_lit=False, open_dark=False, strap=("stone", 1), strap_lo=("stone", 0),
+                 pull=("stone", 4)):
     """A round arched kingdom door: a voussoir ring, planks with iron straps, a ring pull."""
     cy = base - h + hw
     for y in range(cy - hw - 4, base + 1):
@@ -1041,11 +1042,11 @@ def kingdom_arch(c, cx, base, hw, h, gate_lit=False, open_dark=False):
         for yy in (cy - hw // 2, cy + hw // 2 + 6, base - 6):
             for x in range(cx - hw, cx + hw + 1):
                 if (x - cx) ** 2 + (yy - cy) ** 2 <= hw * hw or yy >= cy:
-                    c.put(x, yy, "stone", 1)
-                    c.put(x, yy + 1, "stone", 0)
+                    c.put(x, yy, *strap)
+                    c.put(x, yy + 1, *strap_lo)
         c.rect(cx, cy - hw, cx, base, "post", 0)
-        c.ring(cx - 5, cy + hw // 2 + 2, 2.4, "stone", 4)
-        c.ring(cx + 5, cy + hw // 2 + 2, 2.4, "stone", 4)
+        c.ring(cx - 5, cy + hw // 2 + 2, 2.4, *pull)
+        c.ring(cx + 5, cy + hw // 2 + 2, 2.4, *pull)
     c.rect(cx - hw - 6, base + 1, cx + hw + 6, base + 1, "stone", 3)
 
 
@@ -1639,6 +1640,462 @@ def cottage_burrow(cot_idx):
     return c
 
 
+# ---- MB2b: Long Table wider and lower, library L1 and L2, farm home blends D and E --------------
+def long_table2(ruined):
+    """16 tiles wide (canvas 288), roof about 60 percent of the MB2 height (86 against 142)."""
+    W, H = 288, 212
+    c = C(W, H, 81 if ruined else 82)
+    rng = c.rng
+    base = H - 1
+    ridge, eave = 24, 110
+    xr0, xr1, xe0, xe1 = 78, 210, 4, 283
+    wt, wb = eave + 1, base  # wall top and bottom
+
+    def hole(x, y):
+        if not ruined:
+            return False
+        edge_r = 168 + 14 * math.sin(y * 0.31) + (y % 7)
+        edge_l = 58 + 10 * math.sin(y * 0.23) + (y % 5)
+        return y > ridge + 18 and edge_l < x < edge_r + (y - 42) * 0.25 and y < eave + 1 and not (y > eave - 10 and x < 74)
+    if ruined:
+        for y in range(ridge, eave + 1):
+            for x in range(xr0 - 40, xe1 + 1):
+                if hole(x, y):
+                    c.put(x, y, "wall", 0 if (x + y) % 5 else 1)
+    hip_roof(c, ridge, eave, xr0, xr1, xe0, xe1, "roof", hole if ruined else None, seed=3)
+    if ruined:
+        for xe in range(36, 206, 11):
+            xr = 144 + (xe - 144) * 0.5
+            for y in range(eave, ridge, -1):
+                t = (eave - y) / (eave - ridge)
+                x = int(xe + (xr - xe) * t)
+                if hole(x, y) and hole(x, y - 1) and (y > ridge + 28 + (xe * 7) % 17):
+                    c.put(x, y, "post", 3)
+                    c.put(x + 1, y, "post", 1)
+        c.rect(44, eave - 20, 214, eave - 18, "post", 2)
+        c.rect(44, eave - 20, 214, eave - 20, "post", 4)
+        for y in range(ridge, eave + 1):
+            for x in range(xe0, xe1):
+                if c.ramp_at(x, y) == "roof" and c.a[y, x + 1] != 0 and c.ramp_at(x + 1, y) == "wall":
+                    c.put(x, y, "roof", 1)
+        c.rect(166, 62, 191, 64, "post", 2)
+        c.line(191, 64, 206, 78, "post", 2)
+        for _ in range(50):
+            x, y = int(rng.integers(xe0 + 4, xe1 - 4)), int(rng.integers(ridge + 14, eave))
+            if c.ramp_at(x, y) == "roof":
+                c.rect(x, y, x + 2, y + 1, "leaf", 2)
+    # one stone chimney breaks the long roof; its smoke only when restored
+    chimney(c, 228, 4, 60, w=13, smoke=not ruined, cap_extra=2)
+    # the wall: big rough kingdom blocks, a corbel course, a plinth
+    c.masonry(16, wt, 271, base, ch=7)
+    c.rect(10, wt, 277, wt + 1, "stone", 4)
+    c.rect(10, wt + 2, 277, wt + 4, "stone", 3)
+    for x in range(12, 277, 8):
+        c.rect(x, wt + 5, x + 3, wt + 7, "stone", 2)
+    c.rect(10, wt + 8, 277, wt + 8, "stone", 1)
+    c.rect(16, base - 13, 271, base, "stone", 2)
+    c.rect(16, base - 13, 271, base - 13, "stone", 4)
+    c.masonry(16, base - 12, 271, base, ch=6)
+    for bx in (6, 64, 212, 268):
+        buttress(c, bx, wt + 5, base, 14 if bx in (6, 268) else 12)
+    states = ["lit"] * 4
+    if ruined:
+        states = ["dark", "boarded", "dark", "dark"]
+    for wx, st in zip((40, 92, 196, 248), states):
+        arched_window(c, wx, 180, 12, 50, st)
+    kingdom_arch(c, 144, base - 1, 20, 58, open_dark=ruined)
+    if ruined:
+        for y in range(base - 33, base - 1):
+            for x in range(126, 134):
+                c.put(x, y, "post", 3 if (x + y) % 6 else 1)
+        c.line(128, base - 31, 142, base - 3, "post", 1)
+        c.rect(138, base - 9, 166, base - 6, "post", 2)
+        for (rx, ry, k) in ((96, 206, 6), (108, 208, 5), (176, 207, 7), (188, 209, 4), (192, 202, 5), (156, 210, 4), (86, 209, 4)):
+            c.disc(rx, ry, k, "stone", 2)
+            c.disc(rx - 1, ry - 1, k - 2, "stone", 3)
+            c.put(rx - 2, ry - 2, "stone", 4)
+        for (rx, ry) in ((116, 208), (166, 209), (206, 208), (76, 206)):
+            c.rect(rx, ry, rx + 6, ry + 2, "roof", 2)
+            c.rect(rx, ry, rx + 6, ry, "roof", 3)
+        for (hx, hy) in ((30, 136), (122, 132), (222, 145), (74, 172)):
+            c.rect(hx, hy, hx + 7, hy + 4, "wall", 0)
+            c.rect(hx - 1, hy - 1, hx + 8, hy - 1, "stone", 1)
+        for (sx, sy) in ((116, 122), (166, 126), (262, 130)):
+            c.line(sx, sy, sx + 6, sy + 22, "stone", 1)
+        for ix, a0, a1, sd in ((20, 120, 210, 5), (76, 124, 205, 6), (116, 170, 202, 7), (156, 130, 202, 8),
+                               (200, 136, 202, 9), (246, 116, 208, 10), (270, 130, 208, 11)):
+            ivy(c, ix, a0, a1, sd, width=4, sway=8)
+        for x in range(12, 120, 3):
+            c.put(x, wt + int(rng.integers(0, 4)), "leaf", int(rng.choice([3, 4, 5])))
+        for x in (136, 176, 220):
+            c.rect(x, wt - 4, x + 2, wt - 1, "meadow", 4)
+    else:
+        lantern(c, 116, 148)
+        lantern(c, 172, 148)
+        for bx in (70, 218):
+            c.rect(bx - 4, 124, bx + 5, 126, "post", 3)
+            c.rect(bx - 4, 124, bx + 5, 124, "post", 4)
+            for y in range(127, 167):
+                hw = 4 - (max(0, y - 158) // 2)
+                for x in range(bx - hw, bx + hw + 1):
+                    c.put(x, y, *(("cloth", 3) if abs(x - bx) < hw else ("cloth", 1)))
+            c.rect(bx - 1, 135, bx + 1, 140, "gold", 3)
+            c.rect(bx, 133, bx, 142, "gold", 4)
+            c.rect(bx - 3, 147, bx + 3, 147, "gold", 3)
+        c.rect(143, 2, 144, ridge + 2, "post", 2)
+        for y in range(4, 14):
+            for x in range(145, 145 + 22 - (y - 4) // 3):
+                c.put(x, y, "cloth", 3 if (x - 145) % 8 < 6 else 4)
+        c.rect(145, 7, 164, 8, "gold", 3)
+        c.put(143, 1, "gold", 4)
+        for wx in (40, 248):
+            flower_boxes(c, wx - 13, 184, 26, [("cloth", 4), ("gold", 3), ("linen", 4)])
+    c.outline()
+    return c
+
+
+def lamp_post(c, lx, top=140):
+    """The always lit dwarf lamp: a square stone post and an amber iron lantern."""
+    for yy in range(top + 10, top + 52):
+        for xx in range(lx - 17, lx + 18):
+            if (xx - lx) ** 2 + (yy - top - 10) ** 2 <= 289 and (xx + yy) % 2 == 0 and c.ramp_at(xx, yy) in ("stone", "turf", "dirt"):
+                c.put(xx, yy, "amber", 1)
+    c.rect(lx - 3, top + 12, lx + 3, top + 29, "stone", 3)
+    c.rect(lx - 3, top + 12, lx - 3, top + 29, "stone", 4)
+    c.rect(lx + 3, top + 12, lx + 3, top + 29, "stone", 1)
+    c.rect(lx - 5, top + 28, lx + 5, top + 30, "stone", 4)
+    c.rect(lx - 5, top + 31, lx + 5, top + 31, "stone", 1)
+    c.rect(lx - 5, top, lx + 5, top + 11, "stone", 1)
+    c.rect(lx - 4, top + 2, lx + 4, top + 10, "amber", 3)
+    c.rect(lx - 2, top + 4, lx + 2, top + 8, "gold", 3)
+    c.put(lx, top + 6, "gold", 4)
+    c.rect(lx - 6, top - 2, lx + 6, top - 1, "stone", 4)
+    c.rect(lx - 3, top - 4, lx + 3, top - 3, "stone", 3)
+    c.rect(lx - 1, top - 6, lx + 1, top - 5, "stone", 2)
+    c.rect(lx - 5, top, lx - 5, top + 11, "stone", 2)
+
+
+def meander(c, x0, x1, y0, y1):
+    """A stepped meander carved in a lintel."""
+    for x in range(x0, x1 - 3, 6):
+        c.rect(x, y0, x + 3, y0, "stone", 1)
+        c.rect(x, y0, x, y1, "stone", 1)
+        c.rect(x, y1, x + 3, y1, "stone", 1)
+        c.rect(x + 3, y0 + (y1 - y0) // 2, x + 3, y1, "stone", 1)
+
+
+def deep_window(c, cx, y0, y1, hw=7):
+    """A small deep window: a thick dressed frame, a dark reveal, a lit pane, a heavy sill."""
+    c.rect(cx - hw - 3, y0 - 3, cx + hw + 3, y1 + 2, "stone", 1)
+    c.rect(cx - hw - 2, y0 - 2, cx + hw + 2, y1 + 1, "stone", 3)
+    c.rect(cx - hw - 2, y0 - 2, cx + hw + 2, y0 - 2, "stone", 4)
+    c.rect(cx - hw, y0, cx + hw, y1, "stone", 1)
+    c.rect(cx - hw + 3, y0 + 3, cx + hw, y1, "glass", 2)
+    c.rect(cx - hw + 3, y0 + 3, cx + hw, y0 + 4, "glass", 1)
+    c.rect(cx - hw + 3, y0 + 3 + (y1 - y0) // 2, cx + hw, y0 + 4 + (y1 - y0) // 2, "stone", 2)
+    c.rect(cx + 1, y0 + 3, cx + 1, y1, "stone", 2)
+    c.rect(cx - hw + 4, y1 - 3, cx - hw + 6, y1 - 1, "amber", 1)
+    c.rect(cx - hw - 4, y1 + 3, cx + hw + 4, y1 + 5, "stone", 4)
+    c.rect(cx - hw - 4, y1 + 6, cx + hw + 4, y1 + 6, "stone", 1)
+
+
+def library_l1():
+    """Steep stone flag pitched roof, a carved gable toward the street, round arched bronze door."""
+    W, H = 176, 176
+    c = C(W, H, 62)
+    # chimney behind the right slope
+    chimney(c, 114, 2, 56, w=13, smoke=False, cap_extra=2)
+    peak, eave = 6, 80
+    g = C(W, H, 63)
+    ashlar(g, 4, peak, 171, eave, ch=5, bw=12, tone=1)
+    inside = np.zeros((H, W), bool)
+    for y in range(peak, eave + 1):
+        half = 3 + (y - peak) / (eave - peak) * 80
+        inside[y, int(88 - half):int(88 + half) + 1] = True
+        # roof flag band along both slopes, lit on the left
+        bw_ = 13
+        for x in range(int(88 - half), int(88 - half) + bw_):
+            row, v = (y - peak) // 6, (y - peak) % 6
+            u = (x + (6 if row % 2 else 0)) % 12
+            s = 2 if (v == 5 or u == 0) else 4 if v == 0 else 3
+            if x < int(88 - half) + 2:
+                s = 4 if v else 5
+            g.put(x, y, "roof", min(s + 1, 5))
+        for x in range(int(88 + half) - bw_ + 1, int(88 + half) + 1):
+            row, v = (y - peak) // 6, (y - peak) % 6
+            u = (x + (6 if row % 2 else 0)) % 12
+            s = 2 if (v == 5 or u == 0) else 3 if v == 0 else 2
+            if x > int(88 + half) - 2:
+                s = 1
+            g.put(x, y, "roof", s)
+    # a carved ring window in the gable and a raised stone chevron under the slopes
+    g.disc(88, 52, 11, "stone", 1)
+    g.disc(88, 52, 9.6, "stone", 4)
+    g.disc(88, 52, 7.4, "wall", 0)
+    g.disc(90, 54, 5.4, "glass", 2)
+    g.rect(88, 43, 88, 61, "stone", 3)
+    g.rect(79, 52, 97, 52, "stone", 3)
+    for k in range(0, 360, 45):  # carved studs round the ring
+        a = math.radians(k)
+        g.put(int(88 + 13.2 * math.cos(a)), int(52 + 13.2 * math.sin(a)), "stone", 1)
+    for y in range(peak, eave + 1):
+        for x in range(W):
+            if inside[y, x] and g.a[y, x]:
+                c.a[y, x] = g.a[y, x]
+    # finial at the peak
+    c.rect(86, peak - 4, 90, peak - 1, "stone", 3)
+    c.rect(87, peak - 6, 89, peak - 5, "stone", 4)
+    # string course and the wall
+    c.rect(2, eave + 1, 173, eave + 3, "stone", 4)
+    c.rect(2, eave + 4, 173, eave + 4, "stone", 1)
+    ashlar(c, 8, eave + 5, 167, 175, ch=4, bw=10)
+    for px_ in (8, 154):
+        ashlar(c, px_, eave + 5, px_ + 13, 175, ch=8, bw=14, tone=3)
+        c.rect(px_ - 1, eave + 5, px_ + 14, eave + 6, "stone", 4)
+    ashlar(c, 8, 164, 167, 175, ch=6, bw=20, tone=1)
+    c.rect(8, 163, 167, 163, "stone", 4)
+    # small deep windows
+    for wx in (40, 140):
+        deep_window(c, wx, 108, 128)
+    # heavy round arched door with bronze bands, a carved lintel above the arch
+    kingdom_arch(c, 88, 166, 16, 44, strap=("gold", 2), strap_lo=("gold", 1), pull=("gold", 4))
+    c.rect(54, 108, 122, 116, "stone", 3)
+    c.rect(54, 108, 122, 108, "stone", 4)
+    c.rect(54, 116, 122, 116, "stone", 1)
+    c.rect(54, 108, 54, 116, "stone", 1)
+    c.rect(122, 108, 122, 116, "stone", 1)
+    meander(c, 58, 120, 111, 114)
+    for k, (w, y) in enumerate(((20, 167), (24, 169), (28, 172))):
+        c.rect(88 - w, y, 88 + w, y + 1, "stone", 4)
+        c.rect(88 - w, y + 2, 88 + w, y + (2 if k < 2 else 3), "stone", 2)
+    lamp_post(c, 122, 140)
+    c.outline()
+    return c
+
+
+def library_l2():
+    """Built into a rock outcrop: a dressed stone front set into the rock, turf above, a lamp."""
+    W, H = 176, 176
+    c = C(W, H, 64)
+    rng = c.rng
+
+    def top(x):
+        t = smooth(abs(x - 70) / 110)
+        return int(8 + 48 * t + 4 * math.sin(x * 0.21) + 3 * math.sin(x * 0.57))
+    mask = np.zeros((H, W), bool)
+    for x in range(W):
+        mask[top(x):, x] = True
+    dist = np.full((H, W), 9)
+    for x in range(W):
+        for y in range(top(x), min(H, top(x) + 4)):
+            dist[y, x] = y - top(x)
+    for y in range(top(0), H):
+        for x in (0, W - 1):
+            pass
+    jit = [int(rng.integers(0, 5)) for _ in range(40)]
+    for y in range(H):
+        for x in range(W):
+            if not mask[y, x]:
+                continue
+            yy = y + (x // 23) * 3 + jit[x // 23]
+            blk = (yy // 9 + (x // 23) * 2) % 4
+            s = 3 if blk else 2
+            if x + y * 0.7 < 70:
+                s = min(4, s + 1)
+            if yy % 9 == 0:
+                s = 1
+            elif yy % 9 == 1 and s < 4:
+                s = min(4, s + 1)
+            if (x // 23) != ((x - 1) // 23) and rng.random() < 0.3:
+                s = 1
+            if rng.random() < 0.06:
+                s = int(np.clip(s + rng.choice([-1, 1]), 1, 4))
+            c.put(x, y, "stone", s)
+    # moss and cracks in the rock
+    for _ in range(90):
+        x, y = int(rng.integers(0, W - 4)), int(rng.integers(50, 170))
+        if mask[y, x]:
+            c.rect(x, y, x + 2, y + 1, "leaf", int(rng.choice([2, 3])))
+    for sx, sy, ln in ((12, 80, 30), (158, 70, 26), (60, 40, 26)):
+        c.line(sx, sy, sx + 4, sy + ln, "stone", 1)
+    # turf cap with a scalloped lip, a dirt edge under it
+    for x in range(W):
+        te = top(x) + 17 + int(round(1.5 * math.sin(x * 0.3) + rng.integers(-1, 2)))
+        for y in range(top(x), te):
+            d = y - top(x)
+            s = 5 if x + y * 0.6 < 60 else 4 if rng.random() < 0.6 else 3
+            if d <= 1:
+                s = 2
+            if te - y <= 2:
+                s = min(s, 2)
+            c.put(x, y, "turf", s)
+            if rng.random() < 0.05:
+                c.put(x, y, "turf", 6)
+            if rng.random() < 0.012:
+                c.put(x, y, "bloom", int(rng.choice([1, 2])))
+        c.put(x, te, "dirt", 1)
+        if rng.random() < 0.5:
+            c.put(x, te + 1, "dirt", 2)
+    # a shrub on top and tufts
+    for (sx, sy, r) in ((128, top(128) + 2, 7), (138, top(138) + 3, 5), (28, top(28) + 3, 5)):
+        c.disc(sx, sy - 2, r, "leaf", 3)
+        c.disc(sx - 1, sy - 3, r - 2, "leaf", 4)
+        c.put(sx - 2, sy - 4, "leaf", 5)
+    # the dressed front, set into the rock
+    fx0, fx1, fy0 = 28, 148, 98
+    ashlar(c, fx0, fy0, fx1, 175, ch=4, bw=10)
+    ashlar(c, fx0, 164, fx1, 175, ch=6, bw=20, tone=1)
+    c.rect(fx0, 163, fx1, 163, "stone", 4)
+    for x in (fx0, fx1 - 6):  # raised dressed edges
+        ashlar(c, x, fy0 + 4, x + 6, 175, ch=8, bw=7, tone=2)
+    # a carved lintel band across the front under the overhanging rock
+    c.rect(fx0, 104, fx1, 112, "stone", 3)
+    c.rect(fx0, 104, fx1, 104, "stone", 4)
+    c.rect(fx0, 112, fx1, 112, "stone", 1)
+    meander(c, fx0 + 4, fx1 - 2, 107, 110)
+    # the rock overhang: a ragged lip of raw stone over the top of the front
+    for x in range(fx0 - 8, fx1 + 9):
+        lip = fy0 + int(round(3 * math.sin(x * 0.45) + 3 * math.sin(x * 0.13 + 1) + rng.integers(-1, 2)))
+        for y in range(fy0 - 6, lip):
+            s = 1 if lip - y <= 2 else (2 if (x // 9 + y // 7) % 2 else 3)
+            c.put(x, y, "stone", s)
+        c.put(x, lip, "stone", 1)
+        c.put(x, lip + 1, "wall", 0) if rng.random() < 0.5 else None
+    # door, windows, steps, lamp
+    kingdom_arch(c, 88, 166, 15, 42, strap=("gold", 2), strap_lo=("gold", 1), pull=("gold", 4))
+    for wx in (52, 124):
+        deep_window(c, wx, 126, 142, hw=6)
+    for k, (w, y) in enumerate(((19, 167), (23, 169), (27, 172))):
+        c.rect(88 - w, y, 88 + w, y + 1, "stone", 4)
+        c.rect(88 - w, y + 2, 88 + w, y + (2 if k < 2 else 3), "stone", 2)
+    lamp_post(c, 114, 140)
+    # boulders at the foot
+    for (bx, by, r) in ((10, 170, 8), (22, 173, 5), (162, 171, 7), (150, 174, 4)):
+        c.disc(bx, by, r, "stone", 2)
+        c.disc(bx - 1, by - 1, r - 2, "stone", 3)
+        c.put(bx - 2, by - 3, "stone", 4)
+    c.outline()
+    return c
+
+
+def turf_roof(cot_idx):
+    """D: the approved cottage with a turf roof (the Brimmer mound turf and sod edge) and round
+    dormer windows. Same roof outline."""
+    c = C(cot_idx.shape[1], cot_idx.shape[0], 93)
+    c.a[:] = cot_idx
+    h, w = c.h, c.w
+    rng = c.rng
+    lime = int(cot_idx[100, 25])
+    # round windows in the dormers: clear the square ones
+    for cx_ in (41, 120):
+        c.a[80:94, cx_ - 11:cx_ + 11] = lime if px.RAMP_OF[lime] == "limewash" else lime
+    mask = np.zeros((h, w), bool)
+    for y in range(h):
+        for x in range(w):
+            if c.a[y, x] and (px.RAMP_OF[c.a[y, x]] == "thatch"
+                              or (y < 30 and px.RAMP_OF[c.a[y, x]] in ("siding", "bark", "dirt"))):
+                mask[y, x] = True
+    dist = np.zeros((h, w), int)
+    cur = mask.copy()
+    for k in range(1, 6):
+        er = cur.copy()
+        er[1:, :] &= cur[:-1, :]
+        er[:-1, :] &= cur[1:, :]
+        er[:, 1:] &= cur[:, :-1]
+        er[:, :-1] &= cur[:, 1:]
+        dist[cur & ~er] = k
+        cur = er
+    dist[cur] = 6
+    bot = np.zeros((h, w), int)
+    edge = mask.copy()
+    edge[:-1, :] &= ~mask[1:, :]
+    edge[-1, :] = mask[-1, :]
+    bot[edge] = 1
+    for k in (2, 3):
+        nxt = np.zeros_like(mask)
+        nxt[:-1, :] = mask[:-1, :] & (bot[1:, :] == k - 1)
+        bot[nxt & (bot == 0)] = k
+    for y in range(h):
+        for x in range(w):
+            if not mask[y, x]:
+                continue
+            d = 0.6 * (x - 80) / 80 + 0.7 * (y - 13) / 80
+            s = 5 if d < -0.15 else 4 if d < 0.25 else 3
+            if rng.random() < 0.12:
+                s = max(2, min(5, s + int(rng.choice([-1, 1]))))
+            if dist[y, x] <= 2:
+                s = 2 if dist[y, x] == 2 or (x + y) % 2 else 1
+            if rng.random() < 0.05:
+                c.put(x, y, "turf", 6)
+            elif rng.random() < 0.012:
+                c.put(x, y, "bloom", int(rng.choice([1, 2])))
+            else:
+                c.put(x, y, "turf", s)
+            if bot[y, x] == 1:
+                c.put(x, y, "dirt", 1)
+            elif bot[y, x] == 2:
+                c.put(x, y, "dirt", 2 if x % 3 else 3)
+            elif bot[y, x] == 3:
+                c.put(x, y, "turf", 2)
+    for cx_ in (41, 120):
+        window_round(c, cx_, 86, r=6)
+        c.rect(cx_ - 8, 94, cx_ + 8, 94, "stone", 2)
+    c.outline()
+    return c
+
+
+def cottage_bank(cot_idx):
+    """E: the cottage's back half dug into a grassy bank that wraps the sides and back; thatch
+    kept on the front; a round window into the bank; a chimney through the turf."""
+    W, H = 224, 175
+    oy, ox = H - cot_idx.shape[0], 32
+    bank = C(W, H, 94)
+    mound(bank, 112, 111, 2, 70, H, H - 1, footing=False, windows=[])
+    cot = C(W, H, 95)
+    cot.a[oy:, ox:ox + cot_idx.shape[1]] = cot_idx
+    c = C(W, H, 96)
+    cxc = ox + 80
+
+    def visible(x, y):
+        if not (ox + 14 <= x <= ox + 146):
+            return False
+        cut = oy + 34 + 24 * ((x - cxc) / 70.0) ** 2
+        return y >= cut
+    for y in range(H):
+        for x in range(W):
+            if visible(x, y) and cot.a[y, x]:
+                c.a[y, x] = cot.a[y, x]
+            elif bank.a[y, x]:
+                c.a[y, x] = bank.a[y, x]
+    # turf overhang along the seam: a dark turf edge with a dirt drip
+    seam = []
+    for y in range(H):
+        for x in range(W):
+            if not (visible(x, y) and cot.a[y, x]) and bank.a[y, x]:
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    xx, yy = x + dx, y + dy
+                    if 0 <= xx < W and 0 <= yy < H and visible(xx, yy) and cot.a[yy, xx]:
+                        seam.append((x, y))
+                        break
+    for x, y in seam:
+        c.put(x, y, "dirt", 1)
+        c.put(x + (1 if x > cxc else -1), y, "turf", 2) if y < oy + 70 else c.put(x + (1 if x > cxc else -1), y, "dirt", 2)
+    # the thatch edge sits under a turf overhang: shade the thatch just below the cut
+    for x in range(ox + 14, ox + 147):
+        cut = int(oy + 34 + 24 * ((x - cxc) / 70.0) ** 2)
+        for k in range(1, 4):
+            if c.ramp_at(x, cut + k) == "thatch":
+                c.put(x, cut + k, "thatch", max(1, 3 - k))
+        c.put(x, cut - 1, "dirt", 1)
+        c.put(x, cut - 2, "dirt", 2 if x % 3 else 3)
+    # a round window into the bank at the left side and a chimney through the turf on the right
+    window_round(c, 16, 120, r=6)
+    chimney(c, 164, 4, 40, w=11, smoke=True, cap_extra=1)
+    # a stone step and the same step as the cottage keeps (already in the cottage)
+    c.outline()
+    return c
+
+
 # ---- kit sheet ---------------------------------------------------------------------------
 def kit():
     c = C(150, 64, 5)
@@ -1755,6 +2212,23 @@ def mb2(imgs, cot):
                                              ("C: cottage with burrow", imgs["farm-cottage-burrow"])]], fs=8)
 
 
+def mb2b(imgs, cot_img):
+    cot_idx = px.read_indexed(os.path.join(ROOT, "art-source", "objects", "cottage.png"))
+    made = {"long-table2-ruined": long_table2(True), "long-table2-restored": long_table2(False),
+            "library-l1": library_l1(), "library-l2": library_l2(), "farm-turf-roof": turf_roof(cot_idx),
+            "farm-bank": cottage_bank(cot_idx)}
+    for name, c in made.items():
+        imgs[name] = rgba(c.a)
+        imgs[name].save(os.path.join(OUT, name + ".png"))
+    sheet_set(3, "mb2b-long-table-3x.png", [[("ruined (start)", imgs["long-table2-ruined"]),
+                                               ("restored (bundles done)", imgs["long-table2-restored"])]], fs=8)
+    sheet_set(3, "mb2b-farm-home-3x.png", [[("A: approved cottage", cot_img), ("B: MB2 burrow", imgs["farm-burrow"]),
+                                              ("D: turf roof cottage", imgs["farm-turf-roof"]),
+                                              ("E: cottage into the bank", imgs["farm-bank"])]], fs=8)
+    sheet_set(3, "mb2b-library-3x.png", [[("MB2 (castle)", imgs["dwarf-library"]), ("L1: pitched roof", imgs["library-l1"]),
+                                            ("L2: into the rock", imgs["library-l2"]), ("Brimmer shop (scale)", imgs["shop-hatter"])]], fs=8)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(REVIEW, exist_ok=True)
@@ -1779,6 +2253,7 @@ def main():
     sheet_set(3, "mb1-brimmer-set-3x.png", layout)
     street([imgs["shop-store"], imgs["shop-hatter"], imgs["shop-smithy"], imgs["burrow-gardener"]], 3)
     mb2(imgs, cot)
+    mb2b(imgs, cot)
     print("wrote", sorted(os.listdir(OUT)))
 
 

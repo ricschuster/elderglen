@@ -154,3 +154,32 @@ Judgement calls:
   means the hall lot grows in the village build.
 - **Farm home:** still open. A burrow fits the village best, but the owner also likes the
   cottage. MB2b mocks two blends of the two.
+
+### Mock-ups MB2b (2026-12-06)
+
+Revisions after the owner's look at MB2, rough, by the same script (pictures in
+`art-source/build/mock/buildings/`, not committed). Review sheets in `art-source/build/review/`:
+`mb2b-long-table-3x.png`, `mb2b-library-3x.png`, `mb2b-farm-home-3x.png`.
+
+- **Long Table:** 16 tiles wide (canvas 288 px) and the roof cut from 142 to 86 px (about 60
+  percent), so the wall and the tall arched windows carry the building. Kept the kingdom stone,
+  windows, banners, lanterns, the 58 px road-folk door and the ruin details. One stone chimney
+  breaks the long ridge (smoke only when restored). The door gap is wider than in MB2; the four
+  windows are not multiplied. The hall lot grows to 16 tiles in the village build.
+- **Dwarf library, two variants** on the 10 by 8 lot. L1: a steep stone-flag pitched roof with a
+  carved gable toward the street (ring window), a heavy round-arched door with bronze bands, a
+  carved lintel, small deep windows, a chimney, the lit lamp post. L2: built into a rock outcrop
+  with a turf cap and a shrub, a dressed stone front set into the rock under a ragged rock
+  overhang, a carved lintel band, the same door and lamp. No battlements, towers or flat roof line.
+- **Farm home blends:** D is the approved cottage with a turf roof (same outline, Brimmer mound
+  turf and a sod edge) and round dormer windows. E is the cottage with a thatch front set into a
+  wide grassy bank that wraps the sides and back, a round side window into the bank and a chimney
+  through the turf. The sheet shows A, B, D and E at true relative size.
+
+Judgement calls:
+
+- The L2 rock reads a little banded and its turf cap is ragged; rough only, a shape pass would
+  fix both. L1 reads as the safer "crafted house"; L2 is the more distinctly dwarf one.
+- In D the roof is all turf and loses the thatch eyebrow's warmth; E keeps thatch on the front
+  but its bank is 224 px wide, much larger than the 160 px cottage.
+- The library sheet's scale reference is the hatter shop (10 by 8).
