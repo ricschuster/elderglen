@@ -249,7 +249,7 @@ export class TitleScene extends Phaser.Scene {
     this.scene.start("farm", resumeAt(state));
   }
 
-  /** A kit button centred on (x, y), 36 tall. */
+  /** A kit button centred on (x, y), 40 tall (the touch minimum). */
   private button(
     x: number,
     y: number,
@@ -258,7 +258,7 @@ export class TitleScene extends Phaser.Scene {
     width = 260,
     danger = false,
   ): UiButton {
-    return button(this, x - width / 2, y - 18, width, 36, text, run, {
+    return button(this, x - width / 2, y - 20, width, 40, text, run, {
       danger,
     });
   }
