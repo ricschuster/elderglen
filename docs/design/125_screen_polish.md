@@ -765,7 +765,150 @@ the old 8 by 4 panes), and the dormer panes (33, 83) match too. Look script:
 `art-source/build/review/cottage-tiers-ingame.png` (tiers 0 to 3, day) and
 `cottage-tiers-night.png` (tier 2 and tier 1 at night, lit windows and two smokes).
 
+**C1 follow-ups (checked, no code change).** The water butt and woodpile stand on the wall
+foot, whose pixels are the tall picture's, so they sit right under the low roof at tiers 0
+and 1. The perch bird reads the picture's own top pixels (`pictureTops`), so on the low
+cottage it lands on the main chimney's top, not in the air. Summer and fall use the same
+pictures as spring, recoloured by the season palette (by design; only winter has its own
+files); at all four tiers they read right. The carpenter's house upgrade screen draws no
+cottage picture, so there is no preview to switch. The look script takes a season and `day`
+argument (`cottage-tiers-ingame.mjs <out> summer day`); images `c1-yard-items.png` and
+`c1-seasons.png`.
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
 this note copies a Stardew number.
+
+### Key frame 1 updated (step 6)
+
+Rerun for the step 6 cottage and tree masses (K1 to K9), two frames from the game at 10:00,
+spring, 3x (`worldZoom` 100), window 2050 by 1210: tier 0, a new game's low cottage
+(`art-source/build/review/keyframe-farm-yard.png`), and tier 2, the two storey cottage
+(`keyframe-farm-yard-t2.png`, tier set with `houseTier` as `cottage-tiers-ingame.mjs` does).
+Each has a grey copy (`-values`) and a side by side with today's frame (`-before-after`, today
+left). Rerun: `BASE_URL=... node scripts/playtest/keyframe-farm-yard.mjs <dir> <tier>`, then
+`python3 scripts/art/keyframe_ground.py <dir> [-t2]`.
+
+- **What moved:** steps 1 to 6 are built, so the game's frame now carries K1, K2, K4, K5 and
+  K6 itself. The old scripts' fixed positions (tree hide list and clumps, shade ovals, hand
+  shadows, the regrade and the woods slab) would have doubled them, so they are off: no
+  second grade, no hand shadows (the old oval texture names no longer exist), no trees moved
+  or hidden. What stays is K3: the cottage footprint (x 925 to 1079, y 104 to 190, both tiers)
+  and 17 edge anchors (cottage corners, mailbox path, pond rim, wall foot, the three dirt
+  patches' edges) for litter that still strays; 33 to 36 of about 110 pieces moved (1.6 to
+  1.7 percent of pixels changed). The old rounds' pipeline stays under `KF_REGRADE=1`.
+- **Stats** (value spread, over value 0.8, over saturation 0.7; approved 0.21, 17 percent,
+  26 percent): tier 0 0.21, 10 percent, 20 percent; tier 2 0.21, 11 percent, 20 percent.
+  Today's game frame is the same within 0.5 points: the key frame and the game now agree.
+- **Gaps for the build:** (1) lights and saturation sit under the approved frame (over 0.8
+  10 percent against 17, saturation 20 against 26): the grade (version 3) or the light colours
+  need a small lift, or the approved numbers were set by the old, regraded pixels; an owner
+  look decides. (2) The cottage's chimney and ridge reach the cliff fence at 3x, with no
+  strip of grass above the roof. (3) The north west tree stand still reads as one large mass
+  (T3 follow up). (4) About a third of the litter still sits off an edge by this script's
+  stricter test. (5) The HUD covers the east end of the yard (gap 7, later).
+
+### K3a, litter kept to its edge tile (2026-12-05)
+
+Gap 4 above, worked. The finding first: the "third off an edge" is mostly the key frame
+script's own geometry. Its test wants dirt within 7 pixels of the sprite's foot, so a piece
+on the tile touching an edge passes only when the edge lies south of it (2 pixels away) and
+fails on a north, east or west edge (8 to 14 pixels); the cottage test took only the two
+side corners; and 4 of the 107 pieces it judged were grass tufts, not litter. By tile
+distance the farm's litter was already 95.9 percent touching an edge and 99.8 percent
+within two tiles (edge classes: path, field earth, brick patch, water, walls and the
+cottage footprint, trees).
+
+- **Placer** (`src/core/litterbunch.ts`): a clump no longer grows a tile out from the edge
+  when it has three pieces. It keeps to its edge tile level while any edge tile is free
+  (before, a clump of three or more could reach level 2). Everything else (counts kept,
+  clump 2 to 5, gap 5, reserved ground, kinds mixed, seeded) is as in step 5a.
+- **Map** (`scripts/art/bunch_litter.mjs`, now `LITTER_SEED`, default 126, run from the
+  step 5a map): seed 126 moved 486 pieces. Seeds 125 and 127 broke `tests/sim.test.ts`
+  (the expert persona misses the spring crops bundle in 56 days: the sim is layout
+  sensitive); 126 and 128 pass. Counts unchanged (300 weeds, 450 twigs, 339 small stones).
+  Share by tile, strict classes: touching 95.9 to 98.1 percent, within two tiles 99.8
+  percent both; by the script's own grid 97 to 100 percent touching.
+- **Tests:** `tests/litterbunch.test.ts` (a clump stays at level 1: over 90 percent
+  touching on the test field; the default farm: counts 300/450/339, over 90 percent
+  within two tiles and within one). `tests/layoutbrush.test.ts`: its "clear pad" now also
+  avoids litter.
+- **Key frame script:** a `tileReach` measure beside the old one (dirt within about 12
+  pixels, water 16, wall foot, the whole cottage rim, kept trees' shade), litter only, and
+  the pieces the old test sent to anchors listed in the report. New game yard, 3x: old test
+  72.3 percent on an edge before and after (the 101 in view were nearly all there already;
+  0.4 percent of the frame's pixels changed), tile reach 94.1 percent before and after; the
+  six that fail even that are the same pieces before and after (probably reserved ground
+  that never moves; not checked).
+  The visible yard is therefore the same; the gain is in the rest of the farm.
+- **Review picture** (untracked): `art-source/build/review/k3a-litter-before-after.png`.
+
+## Key frame 2: the village (draft, 2026-12-05)
+
+The second key frame (B, priority item 5): a target picture of the village in the new art,
+for the owner to approve before the village is built in it. Not art that ships.
+
+- **Place and view:** Hearthwell around the town square (note 77: square x 64 to 80, y 54
+  to 70), the camera centred on world pixel (960, 970) so the library (lot x 36 to 46) on
+  the west bank, the river with the middle bridge and the square to the east are in one
+  screen; spring, 10:00, sunny, 3x (`worldZoom` 100), window 2050 by 1210, hints off. The
+  HUD stays as today.
+- **Built from real game frames,** as key frame 1: every piece is our own art and each
+  change is something the build can do. The trick is that the village is painted by the
+  farm's own version 10 passes: in the page, the farm type list gets one more entry naming
+  Hearthwell, so every pass gated on `isFarmMap` (ground, path and water edges, meadow,
+  colour v3) paints the village; the map json held in memory is edited before the repaint.
+  Nothing in the game's files changes.
+- **K1, colour:** version 3, from the game's own ramps (no regrade).
+- **K2, ground shapes:** the square becomes one rounded patch of packed earth with a
+  wandering outline (the earth painter's), the road crossing it stays the lightest path; the
+  road west of the bridge narrows from five rows to four with a grass verge.
+- **K3, detail bunched:** the litter gathers in eight small clumps at edges (library foot,
+  square rim, river banks, road verge); open grass and the square rest.
+- **K4, shadows:** cottages, props and trees carry the game's foot and crown shadows.
+- **K5, fewer, bolder masses:** four tree clumps (an oak on the square, a stand on the
+  square's north west, one between the library and the river, birches south west), not
+  scattered trees.
+- **K6, woods floor:** no edge woods in this view; open for a view that has them.
+- **Buildings:** the farm cottage pictures in the thatch on cob style (v10), recoloured and
+  placed on the lots, never drawn new: the library is the two storey cottage with its cob
+  washed pale ochre; the sawmill is the low cottage turned round, its cob a dusty rose, with
+  the farm's woodpile and a felled stump in its yard.
+- **Deliverables:** `art-source/build/review/keyframe-village.png`, its grey copy
+  (`-values`) and today's frame beside it (`-before-after`, today left). Rerun:
+  `BASE_URL=... node scripts/playtest/keyframe-village.mjs <dir>`, then
+  `python3 scripts/art/keyframe_village.py <dir>`.
+- **Stats** (value spread, over value 0.8, over saturation 0.7): village today 0.14, 6
+  percent, 10 percent; key frame 2 0.20, 23 percent, 13 percent; key frame 1 approved 0.21,
+  17 percent, 26 percent (step 6 game frame 0.21, 10, 20). The lights run high because the
+  wide road and the earth square are the lightest ground; the saturation runs low because
+  the view has little shade (no edge woods, few trees).
+
+| Change | System that would build it |
+| --- | --- |
+| Version 10 ground, path, water edges, meadow and colour v3 on the village | the `isFarmMap` gates in `art-terrain.ts` and `art-structures.ts` widened to outdoor valley maps (or a "painted ground" flag per map) |
+| Earth square with a wandering outline, road narrowed to four rows | map edit in `hearthwell.json` (ground layer), painted by the existing earth and path passes |
+| Lot placeholders gone, cottages on the lots | a building pass like `paintCottage`, one entry per lot (picture, tint, flip), reading the `lot-*` markers |
+| Recoloured cob walls | palette swap on the cottage sheet (a tint per building), or tinted variants in `art/buildings/` |
+| Tree clumps | `tree` markers in `hearthwell.json`; the village's trees drawn by the farm's tree drawing and T3 clump pools (today they do not reach the village) |
+| Litter in clumps at edges | the decor placer (step 5) run on the village |
+| Lamp posts, water butt, woodpiles | `markers` or `objects` placed props from the existing sheets |
+| Labels, region washes and name tags hidden | already the hints setting and the shell placeholders, gone once the art is built |
+
+**Open questions for the owner:**
+
+1. **The square:** packed earth (this frame, recommended: it reads as a place and keeps the
+   road the lightest path); grass with the road only (today's map); or a paved square
+   (Stardew, from memory, not checked; new art, needs a design).
+2. **The bridge:** the road crosses the river as plain path with the water's rounded ends,
+   so it reads as a ford or causeway. Keep the causeway for now (recommended), or a timber
+   bridge piece (Stardew, from memory, not checked; new art).
+3. **Building variety:** every house is the farm cottage, tinted and flipped. Enough for
+   the first village build (recommended), or a shape of its own for each building
+   (Stardew, from memory, not checked), designed before the build.
+4. **Lights:** over value 0.8 is 23 percent against 17 approved, from the wide road and the
+   square. Narrow the road more and darken the earth a step, or accept a brighter village.
+5. **Village trees:** the farm's tree drawing does not reach the village's world, so this
+   frame places the tree pictures by hand. The build needs the village's trees drawn the
+   farm's way (with the clump pools); agree that as part of the village build.

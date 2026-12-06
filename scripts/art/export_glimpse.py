@@ -98,7 +98,9 @@ People (issue #1056 package 3), written once on the base palette, not per season
                                   and moved by the body's head offset). A recolourable
                                   layer's name file adds "ramp" and "tones" (steps 0 to 5).
                                   Also hair-<id>-back|front per hairstyle and acc-<id> per
-                                  face item (fixed colours), both loaded on demand.
+                                  face item (fixed colours) or facial hair (acc-stubble, -moustache, -beard-short,
+                                  -beard-long, -beard-braided, -sideburns, on the hair ramp, so
+                                  they carry "ramp" and "tones"), both loaded on demand.
 
 Crop art (note 123 ruling 7), written once on the `home` palette, not per season (the
 crops use CROP, ROOT, SOIL and WET, which the season variants leave as home's, and the
@@ -317,6 +319,8 @@ UI = [
     ("ui-heart-full", None), ("ui-heart-empty", None), ("ui-heart-grey", None),
     ("ui-box-ticked", None), ("ui-box-open", None),
     ("ui-dial-big", None), ("ui-coin", None),
+    ("ui-season-spring", None), ("ui-season-summer", None),
+    ("ui-season-fall", None), ("ui-season-winter", None),
 ]
 # The lily pads (step 11.5), placed in clusters on open water by src/core/lilypads.ts.
 LILIES = [(f"lily-spring-{n}", f"objects/lily-{n}.png") for n in "abcde"]
@@ -590,13 +594,19 @@ HAIR_STYLES = ["crop", "messy", "side-part", "quiff", "bowl", "curls-short", "cu
                "mohawk", "shaggy", "wild", "swept", "tufts", "bald", "bald-ring", "hooded"]
 HAIR_LAYERS = [f"hair-{h}-{side}" for h in HAIR_STYLES for side in ("back", "front")]
 PEOPLE_RAMP.update({k: "hair" for k in HAIR_LAYERS})
+PEOPLE_RAMP.update({f"acc-{k}": "hair" for k in ["stubble", "moustache", "beard-short",
+                                                  "beard-long", "beard-braided", "sideburns"]})
 # The face items of note 121 (package A1, art-source/people/acc-seed.py and acc-derive.py):
 # people-<body>-acc-<id>, fixed colours (no ramp), not loaded at boot. The game draws
 # freckles, blush and scar under the hair front layer and the rest over it (FACE_ITEMS in
 # src/scenes/art-body.ts).
 FACE_ITEMS = ["freckles", "blush", "glasses-round", "glasses-square", "monocle", "earring",
               "flower", "scar", "eyepatch"]
-ACC_LAYERS = [f"acc-{a}" for a in FACE_ITEMS]
+# The facial hair of note 121 (package A2, art-source/people/beard-seed.py and beard-derive.py):
+# the same acc-<id> sheets, but on the hair ramp (recoloured to the hair colour like a
+# hairstyle: the name file carries "ramp" and "tones"). A slot apart from the face items.
+FACIAL_HAIR = ["stubble", "moustache", "beard-short", "beard-long", "beard-braided", "sideburns"]
+ACC_LAYERS = [f"acc-{a}" for a in FACE_ITEMS + FACIAL_HAIR]
 PEOPLE_DIRS = ["down", "right", "up"]
 # Head offset against the human, in rows (note 121; negative is up). The one hat drawing
 # (16 by 32 cells, fitted to the human head) is padded 4 rows on top, then moved by it.
@@ -704,6 +714,57 @@ def crop_art():
     write("items", "items-crops", px.to_rgba(sheet, pal), (16, 16), [k for k, _ in icons])
 
 
+def tool_icons():
+    """art/items/items-tools (note 115, package I1), once, on the `home` palette: every
+    art-source/icons-tools/icon-*.png, 16 by 16 cells, in key order."""
+    global SEASON
+    SEASON = "spring"
+    pal = px.variant_palette("home")
+    d = os.path.join(SRC, "icons-tools")
+    keys = sorted(f[:-4] for f in os.listdir(d) if f.startswith("icon-") and f.endswith(".png"))
+    pics = [px.read_indexed(os.path.join(d, k + ".png")) for k in keys]
+    sheet, _ = pack(pics, (16, 16))
+    write("items", "items-tools", px.to_rgba(sheet, pal), (16, 16), keys)
+
+
+def forage_icons():
+    """art/nature/nature-forage (note 115, package I2), once, on the `home` palette: every
+    art-source/icons-forage/forage-*.png, 16 by 16 cells, in key order. The picture lies on
+    the ground and is the pack icon, so it is the same key and sheet as before."""
+    global SEASON
+    SEASON = "spring"
+    pal = px.variant_palette("home")
+    d = os.path.join(SRC, "icons-forage")
+    keys = sorted(f[:-4] for f in os.listdir(d) if f.startswith("forage-") and f.endswith(".png"))
+    pics = [px.read_indexed(os.path.join(d, k + ".png")) for k in keys]
+    sheet, _ = pack(pics, (16, 16))
+    write("nature", "nature-forage", px.to_rgba(sheet, pal), (16, 16), keys)
+
+
+def fish_icons():
+    """Fish pictures into art/items/items-fish.png (note 115, package I3), in place on the `home`
+    palette: every art-source/icons-fish/icon-fish-*.png replaces its own 16 by 16 cell, found by
+    key in items-fish.json; every other cell (roe, goods, shells, the fish of batch 2) stays."""
+    pal = px.variant_palette("home")
+    d = os.path.join(SRC, "icons-fish")
+    png = os.path.join(OUT, "items", "items-fish.png")
+    with open(os.path.join(OUT, "items", "items-fish.json")) as f:
+        names = json.load(f)["names"]
+    keys = sorted(f[:-4] for f in os.listdir(d) if f.startswith("icon-fish-") and f.endswith(".png"))
+    missing = [k for k in keys if k not in names]
+    if missing:
+        raise SystemExit(f"fish icons: keys not in items-fish.json: {', '.join(missing)}")
+    sheet = np.array(Image.open(png).convert("RGBA"))
+    cols = sheet.shape[1] // 16
+    for k in keys:
+        pic = px.read_indexed(os.path.join(d, k + ".png"))
+        i = names.index(k)
+        x, y = (i % cols) * 16, (i // cols) * 16
+        sheet[y:y + 16, x:x + 16] = px.to_rgba(pic, pal)
+    Image.fromarray(sheet, "RGBA").save(png, optimize=False)
+    print(f"wrote {len(keys)} fish icons into art/items/items-fish.png")
+
+
 def ui_art():
     """art/ui/ui.png (note 124, package U2), once, on the `home-ui` palette (the ungraded
     home ramps): every UI piece at the top left of a cell as big as the largest, its own
@@ -780,6 +841,9 @@ def main():
     people()
     pets()
     crop_art()
+    tool_icons()
+    forage_icons()
+    fish_icons()
     seed_packets()
     ui_art()
 

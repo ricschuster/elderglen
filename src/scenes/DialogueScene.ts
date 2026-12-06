@@ -1,5 +1,7 @@
 import Phaser from "phaser";
+import { dialogueKeys } from "../core/bindings";
 import { pages, typed } from "../core/dialoguepages";
+import { loadDeviceSettings } from "./storage";
 import { takeEsc } from "./escape";
 import { addPortrait } from "./portrait";
 import { INK, TEXT, UNIT, fontPx, panel } from "./ui-kit";
@@ -279,7 +281,7 @@ export class DialogueBox {
 }
 
 /**
- * The dialogue scene: spoken lines over the paused farm. Click, tap, Enter, Space or E
+ * The dialogue scene: spoken lines over the paused farm. Click, tap, Enter, Space or the Use key
  * finishes the page and then goes on; the last page closes it; Esc closes at once.
  */
 export class DialogueScene extends Phaser.Scene {
@@ -303,7 +305,11 @@ export class DialogueScene extends Phaser.Scene {
     };
     this.input.on("pointerdown", go);
     const kb = this.input.keyboard;
-    for (const k of ["ENTER", "SPACE", "E"]) kb?.on(`keydown-${k}`, go);
+    // Enter, Space and the player's own Use and Action keys (rebinds included).
+    const keys = dialogueKeys(loadDeviceSettings().bindings);
+    kb?.on("keydown", (e: KeyboardEvent) => {
+      if (keys.has(e.code)) go();
+    });
     kb?.on("keydown-ESC", () => {
       takeEsc(this);
       this.close();

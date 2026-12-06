@@ -346,6 +346,59 @@ screen without the farm name, farm type and pet.
   ids in `FROZEN` and rerun `acc-derive.py`. The other review scripts (`walk-review.py`,
   `child-review.py`, `bodies-review.py`) do not stack the eye layer, so their images show no
   iris; `hair-seed.py --review` does.
+- **Facial hair (2026-12-05, package A2):** the six items of ruling 14 (stubble, moustache,
+  beard-short, beard-long, beard-braided, sideburns) are drawn once on the human male by
+  `art-source/people/beard-seed.py` (`walk/human-m/acc-<id>.png`, refuses without `--force`,
+  `FROZEN` empty) and `beard-derive.py` writes the eleven other bodies with the face items'
+  translations (`acc-derive.py`), the elf ear cut on the sideburns and the float check. They
+  are drawn on the hair ramp (steps 3 body, 4 light, 2 and 1 shade) and exported as
+  `art/people/<body>/people-<body>-acc-<id>` with `ramp` `h` and the six tones, so the picker
+  recolours them to the hair colour like a hairstyle (`personLookOf` hair). Left out of the
+  boot globs with the face items; `LAYER_META` skips them, so the picker package must call
+  `noteLayerMeta` for them as `loadVillagerHair` does for styles. Facial hair is its own slot:
+  `bodyLayers(hair, faceItem, facialHair)` puts it over the shirt and the under-hair face
+  items (freckles, blush, scar), under the hair front, so glasses, monocle and eyepatch draw
+  over a beard (`FACIAL_HAIR` in `src/scenes/art-body.ts`, `tests/art-facial-hair.test.ts`).
+  Down and side views only, no up view (a beard does not show from behind, so the sideburns
+  vanish there too); frames 1 and 3 drop a row with the head, so the long beard slides on the
+  chest. Children get the sheets too for a complete set; no villager child wears one. Review:
+  `beard-seed.py --review` writes `a2-facial-hair-4x.png` and `a2-facial-hair-walk.gif`.
+  **For the shape pass (A2b):** every item is a flat fill with no outline; stubble is a
+  regular dither; the moustache is a plain bar with no lift or droop; beard-short is a mask
+  with a hard cut at the jaw and a flat chin row, and the sideburns join its top as a stripe;
+  beard-long and beard-braided are straight tapers (the braid a two column zigzag, the tie a
+  plain step 1 pair); the side views are the down shapes squeezed, and the beard edge does not
+  meet the cheek outline at column 13; on the dwarf and halfling the long beard crosses the
+  belt rows, on the female bodies it ignores the waist; step 4 highlights are a flat band.
+  Then freeze the ids in `FROZEN` and rerun `beard-derive.py`.
+  **A2b (2026-12-05, shape pass done):** the six items are redrawn by hand on the human male
+  and frozen. Edges carry step 2 (step 1 at tips and ties) against skin and shirt; stubble is
+  a soft jaw shadow in clumps; the moustache has a lifted centre and drooping tips; the short
+  beard is fuller on the cheeks with a wavy hem; the long beard and the braided beard have
+  wavy taper edges and strand highlights (steps 3 and 4 alternate); the braid is a plait of
+  step 1 gap chevrons on step 3 and 4; the side views are redrawn in profile (sideburn
+  column, jaw, chin pushed past the face outline); the sideburns are two columns and longer.
+  The long and braided beards now end on the shirt hem row (24 on the human male), and
+  `beard-derive.py` trims the taper on shorter bodies (children, wizard side) so none crosses
+  the belt rows. Child braids lose some plait rows; no villager child wears one. Review:
+  `a2b-before-after-8x.png`.
+- **Face items shape pass (2026-12-05, package A1b):** the nine items were redrawn in
+  `acc-seed.py`'s `ITEMS` (human male), written once with `--force`, then all nine ids put in
+  `FROZEN` (the PNGs are the source now) and `acc-derive.py` and the face part of
+  `export_glimpse.py` rerun for the other eleven bodies. Fixed colours and layer order are
+  unchanged. Square glasses: three wide bars with the inner corners cut, so each lens is an
+  open box and only the bridge row joins them; round glasses: the inner sides are gone on the
+  lower lens row, leaving a one pixel high bridge. Scar: four pixels, a slash down the cheek
+  (paint 3 only). Earring: a gold 1 wire over a two by two bead (gold 3, one gold 1 corner)
+  hanging clear of the lobe. Flower: five petals (root 5) with a root 4 underside and stem
+  round a bloom 1 heart. Eyepatch strap: one band tilted across the head, low on the wearer's
+  right (above the ear) and high on the left: front rises from the patch to the far temple
+  (runs of two), side runs flat above the ear and lifts at the nape, back climbs from the
+  right to the left (runs of three), so the three views meet at the same heights. Freckles:
+  eight dots in uneven clusters (nose bridge, cheeks), side view different. Monocle chain:
+  drops past the jaw in a short curve toward the chest, front and side. Review:
+  `a1b-before-after-8x.png` (before left, after right, front, side, back), `a1b-bodies-8x.png`
+  (four other bodies), `acc-face-4x.png`, `acc-face-walk.gif`.
 
 ## Rulings on the open items (owner, 2026-12-04)
 

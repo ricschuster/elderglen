@@ -1,10 +1,14 @@
 // Step 6 A4 look: the farm yard with the cottage at house tiers 0 to 3 (and tier 2 at night).
-//   node scripts/playtest/cottage-tiers-ingame.mjs <out dir>
-// Writes tier<N>-<day|night>.png (screen crops of the cottage) and a JSON line per shot.
+//   node scripts/playtest/cottage-tiers-ingame.mjs <out dir> [season] [day]
+// `season` is spring (default), summer, fall or winter; give `day` as a third argument to
+// shoot the four day tiers only (no night shots). Writes tier<N>-<day|night>[-<season>].png (screen crops of the cottage) and a JSON line per shot.
 import { launch, sleepMs } from "./lib.mjs";
 
 const out = process.argv[2];
-const shots = [
+const season = process.argv[3] ?? "spring";
+const dayOnly = process.argv[4] === "day";
+const suffix = season === "spring" ? "" : `-${season}`;
+const allShots = [
   [0, 600],
   [1, 600],
   [2, 600],
@@ -12,6 +16,7 @@ const shots = [
   [2, 1260],
   [1, 1260],
 ];
+const shots = dayOnly ? allShots.filter(([, m]) => m < 1000) : allShots;
 for (const [tier, minutes] of shots) {
   const { b, p } = await launch({
     fresh: true,
@@ -31,11 +36,11 @@ for (const [tier, minutes] of shots) {
   }
   await sleepMs(800);
   await p.evaluate(
-    ({ tier, minutes }) => {
+    ({ tier, minutes, season }) => {
       window.__game.registry.set("worldZoom", 150);
-      window.farmState({ map: "farm", minutes, houseTier: tier });
+      window.farmState({ map: "farm", minutes, houseTier: tier, season });
     },
-    { tier, minutes },
+    { tier, minutes, season },
   );
   await sleepMs(6000);
   // Park the camera on the cottage (the player stands below the door).
@@ -62,7 +67,7 @@ for (const [tier, minutes] of shots) {
       z,
     };
   });
-  const name = `tier${tier}-${minutes > 1000 ? "night" : "day"}`;
+  const name = `tier${tier}-${minutes > 1000 ? "night" : "day"}${suffix}`;
   console.log(name, JSON.stringify(r));
   await p.screenshot({
     path: `${out}/${name}.png`,

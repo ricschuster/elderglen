@@ -340,6 +340,18 @@ shrine and ice-hunt lines still use the HUD message line (other paths than `meet
 is still the sprite crop; the initial is the drawn piece with a gold letter laid over it, so a
 real illuminated letter set would replace it; the player's heart event lines have no portrait.
 
+D1 built 2026-12-05: two U5 follow-ups. `FarmScene.speakLine(name, text, portrait?)` opens the box
+with any speaker (the pet and the shrine have a name only). Moved to the box: patting the pet
+(`farm-pet.ts`), the Hollow Eve niche line, the seed hunt offer from Cuthbert, the feast reaction
+when no secret giver steps forward, Cuthbert at the ice contest (count, judging and prize text; the
+prize sentence now has its space), and the shrine note and statue lines, host and guest. Kept on the
+HUD line: the feast reveal line (the walk runs on the live farm scene, which the box would pause),
+the festival `say` replies from the host (mostly refusals and problems), the Hat Parade start, the
+Dilly arrival lines (a timed scene), and every "you got X" or "too tired" notice. Spouse talk
+already went through `meet()`. The page key now comes from `dialogueKeys(bindings)` in
+`src/core/bindings.ts` (Enter and Space, plus the Use and Action keys as bound; the fixed E is
+gone), tested in `tests/bindings.test.ts`.
+
 - **P1, HUD top right (2026-12-05).** Layout after Stardew's, our own pixels and look: one oak
   frame (`ui-clock`, 300 by 168) with a tall dome dial left (`ui-dial-big`, 26 by 30 art pixels,
   104 by 120 units, sun left, moon and stars right, hand drawn in code from the dome's base
@@ -360,3 +372,14 @@ real illuminated letter set would replace it; the player's heart event lines hav
   (dirt 1), 5.12:1 on the inset and 4.90:1 on vellum (was 3.69); the E and H tags and the map
   labels ("Cart") sit on a vellum chip with ink text (9.06:1). Slot stack counts stay light with a
   dark outline over the slot face, not measured. `ui-contrast.py` has the new pairs.
+
+- **P1b, shape pass on the HUD top right (2026-12-05).** `ui-dial-big`: the pale wedge was the
+  azure 4 blob round the sun; the sky is now a gradient by row on both halves (day azure 2, 3, 4
+  down to the horizon; night azure 0 then 1), joined by checker rows, sun, moon and stars as
+  before. The hand's edge is ink over the day half and deep azure (`0x14144c`) over the night
+  half, where an ink edge made a stripe. The season icons are now four 11 by 11 pieces,
+  `ui-season-spring` (sprout), `-summer` (sunflower head), `-fall` (leaf), `-winter`
+  (snowflake), drawn in the kit palette and shown at 2 units a pixel in the icon box (the old
+  code shapes are gone). The money bar's empty right side is now a sunken inset well beside the
+  coin with the digits right-aligned in it. Edits are recorded in `art-source/ui/ui-hud-p1b.py`;
+  `ui-hud-seed.py` is frozen. Review: `art-source/build/review/p1b-before-after-8x.png`.

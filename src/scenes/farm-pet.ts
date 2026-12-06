@@ -283,8 +283,8 @@ export function petAction(
   if (r.first) {
     heartAt(farm, a.x, a.y - 14);
     if (r.gift) farm.state.ground.drop(at.x, at.y, r.gift, 1);
-    farm.message = arrival.petFirst.replace("{name}", name);
-  } else farm.message = arrival.petAgain.replace("{name}", name);
+    farm.speakLine(name, arrival.petFirst.replace("{name}", name));
+  } else farm.speakLine(name, arrival.petAgain.replace("{name}", name));
   a.route = [];
   a.until = farm.time.now + 3000;
   farm.render();

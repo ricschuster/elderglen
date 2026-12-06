@@ -25,8 +25,9 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    bigger cottage with a roof storey on the farm, fuller birch and pine crowns, trees in
    clumps with shared shade pools; crowns, clumps and cottage approved 2026-12-05. **The
    cottage grows up (owner): built 2026-12-05l**, a ground floor cottage at tiers 0 and 1, the
-   two storey one from tier 2, with tier overlays. Left: the owner's look (handoff
-   2026-12-05l) and key frame 1 redone.
+   two storey one from tier 2, with tier overlays. **Key frame 1 redone 2026-12-05m** (the
+   game frame now meets it; litter kept to edges, K3a). Left: the owner's look at the tiers
+   (handoff 2026-12-05l) and the key frame 1 lights question (handoff 2026-12-05m).
 1. **Sheet pipeline: built 2026-12-04** (#1055, handoff 2026-12-04d): 963 keys seeded into
    20 sheets under `art/`, their painters deleted. Next pipeline step is the land (note 115
    step 3) when the map art comes up.
@@ -35,32 +36,27 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    the walk was loosened (package 2c) and a diagonal walk shows the side view. **Villagers on
    the shared bodies built 2026-12-05b** (rulings 19, 20: child bodies, colours until garments);
    left the owner's look and edits to `src/content/villager-looks.json`.
-2b. **New game screen** (owner, 2026-12-04, like Stardew's character creator): name, farm
-    name, a favourite thing, the player's look (skin, hair, shirt, trousers, accessory, colour
-    sliders, a random button), pet choice and the farm type (today's `farm-choice` screen)
-    on one screen with a live preview. **Design drafted 2026-12-04:** note 121 (five peoples,
-    female and male, own heights, a large set of look parts) and note 122 (pet: cat, dog,
-    fox, beaver). Open items settled (rulings 10 to 18: mirror, skin tone lists, 30 hairstyles
-    and 16 accessories kept, 150 people lines, cell 16 by 36, five fits). **Built
-    2026-12-04f:** the ten bodies walk in all directions (owner: look good) and the game draws
-    them at 16 by 36. **Built 2026-12-04h:** the creator screen (look saved in the save,
-    `?body=` now a test override), the pet (rulings 4 to 7, rules, art with a shape pass,
-    Dilly's arrival, bowl, petting, gifts). **Built 2026-12-05:** all 30 hairstyles on the
-    ten bodies, shape passed (owner: look great). **Eye layer and face items seeded 2026-12-05f**
-    (A1). Left, in order (handoff 2026-12-05f): face items shape pass (A1b), facial hair (A2, A2b), garments, the creator pickers,
-    mirror and guest variant, the lines package (ruling 13),
-    creator follow-ups, the owner's look at the creator and the pets.
+2b. **New game screen** (owner, 2026-12-04; notes 121, 122): one screen with name, farm,
+    look, pet and farm type. **Built 2026-12-04 to 2026-12-05m:** ten bodies, the creator
+    screen, the pet, 30 hairstyles, eyes, face items and facial hair, all shape passed (built
+    detail in `PRIORITIES_ARCHIVE.md`). Left, in order: garments (part list to design first),
+    the creator pickers, mirror and guest variant, the lines package (ruling 13), creator
+    follow-ups, the owner's look at the creator and the pets.
 3. **Crops: built 2026-12-05d** (note 123): all 27 crops' stages, icons and seed packets in
    the new art, shape passed; the generic sets retired. Left the owner's look.
 4. **UI: built 2026-12-05f** (note 124, handoff 2026-12-05f): oak, vellum and knotwork kit on
    every screen, HUD, dialogue box with initial and portrait. Owner's first comments built
    2026-12-05g (top right in Stardew's layout, contrast, can meter, tooltip, look at start,
-   stump, fade). Left: P1b shape pass of the top right, the owner's look.
-5. **The village map in the new art** (second most visited place).
-6. **Other item icons, most seen first** (tools, forage, fish); the rest trickle.
+   stump, fade). **P1b (top right shape pass, season icons) and D1 (more lines in the box,
+   the dialogue key from the bindings) built 2026-12-05m.** Left: the owner's look.
+5. **The village map in the new art** (second most visited place). **Key frame 2 drafted
+   2026-12-05m** (note 125); left the owner's look and its five open questions, then the build.
+6. **Other item icons, most seen first.** **Tools (51), forage (39) and fish (52) built and
+   shape passed 2026-12-05m** (note 115, I1 to I4b). Next: materials, artisan goods, dishes,
+   minerals.
 
-Next: the owner's look at the cottage tiers, then key frame 1. The
-tap and touch playtests (fail on `main` too) and P1b (handoff 2026-12-05g) wait behind it. The season polish is parked in
+Next: the owner's look (handoff 2026-12-05m list), then the village build from key frame 2
+and the next icon sets. The season polish is parked in
 `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)

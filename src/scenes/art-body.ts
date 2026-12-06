@@ -73,8 +73,30 @@ export const FACE_ITEMS = {
 } as const;
 export type FaceItem = keyof typeof FACE_ITEMS;
 
-/** Layers back to front for a hairstyle (and a face item). The hat is a separate sprite. */
-export function bodyLayers(hairStyle: string, faceItem?: FaceItem): string[] {
+/**
+ * The facial hair of note 121 (package A2): its own slot beside the face item, drawn in the
+ * hair colour (sheets `people-<body>-acc-<id>` on the hair ramp, not loaded at boot). Over the
+ * shirt and the under-hair face items, under the hair front layer.
+ */
+export const FACIAL_HAIR = [
+  "stubble",
+  "moustache",
+  "beard-short",
+  "beard-long",
+  "beard-braided",
+  "sideburns",
+] as const;
+export type FacialHair = (typeof FACIAL_HAIR)[number];
+
+/**
+ * Layers back to front for a hairstyle (and a face item, and facial hair). The hat is a
+ * separate sprite.
+ */
+export function bodyLayers(
+  hairStyle: string,
+  faceItem?: FaceItem,
+  facialHair?: FacialHair,
+): string[] {
   const item = faceItem ? `acc-${faceItem}` : undefined;
   const at = faceItem ? FACE_ITEMS[faceItem] : undefined;
   return [
@@ -85,6 +107,7 @@ export function bodyLayers(hairStyle: string, faceItem?: FaceItem): string[] {
     "trousers",
     "shirt",
     ...(item && at === "under" ? [item] : []),
+    ...(facialHair ? [`acc-${facialHair}`] : []),
     `hair-${hairStyle}-front`,
     ...(item && at === "over" ? [item] : []),
   ];

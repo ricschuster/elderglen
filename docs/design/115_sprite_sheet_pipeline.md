@@ -225,3 +225,153 @@ the sheets do not give them: the tile strip, the player, the people, the animals
 and the map, ambient and shadow canvases. The export script and `npm run art:seed` are deleted with
 `--verify` (it needs the painters). Proof: the set of 3876 texture keys (random-id canvases aside) and
 every size after the farm scene starts was the same before and after.
+
+Package I1, the tool icons, structure pass (2026-12-05): all 51 icons of `items-tools` redrawn in the
+version 10 palette, top left light, a dark outline per part, written by
+`art-source/icons-tools/tools-seed.py` (one `icon-<key>.png` per key beside it, 16 by 16; it refuses
+to overwrite without `--force`; the shape pass I1b edits the PNGs and freezes it).
+`scripts/art/export_glimpse.py` (`tool_icons`) packs them into `art/items/items-tools.png` with the
+same keys and order, on the `home` palette, so no scene code changed.
+`art-source/icons-tools/tools-review.py` writes `art-source/build/review/i1-tools-8x.png` (old beside
+new). Tiers part by metal ramp: basic `stone`, copper `amber`, steel and iron `silver`, gold `gold`,
+Hearthsilver `sage`; handles `timber`. For I1b to fix: the hoe heads read as round blobs (give them
+a flat blade with a clear edge); the axe heads are plain wedges (add a bit and a bevel); watering
+cans are a squat body (a taller body, a longer spout, the water band is a placeholder); the rods and
+the hazel switch outline to near black at one pixel wide (lighten the line); the tangled line is
+a pink scribble; the glint lure and magpie hook hooks are untidy; the slings and the heavy tapper
+are heavy and dark; the pickaxe heads are fat arches; weapon families (switch, rolling pin, sling)
+were guessed from their names and the combat families.
+
+Package I1b, the tool icons, shape pass (2026-12-05): the hoe heads are a flat blade with a bright edge, the
+axe heads have a socket, a bit and a cheek, the pickaxe heads are slim and pointed, the watering cans
+have a taller body, a hoop, a longer spout with a rose and a handle (the water band is gone), the rods
+and the hazel switch are a lit line with a shadow side and no black outline (mid brown, so they hold on
+the slot colour), the tangled line is a cream cord knot, the glint lure and magpie hook have a clean
+hook, and the slings and tappers are lighter. Tier ramps unchanged; steel (grey navy) and Hearthsilver
+(teal) read apart at 1x. `tools-seed.py` is frozen; the PNGs are the source. Review:
+`tools-review.py --seed-rev wp/tool-icons` writes `i1b-tools-8x.png` and `i1b-tools-1x.png`.
+Weapon families not in the I1 list (switch, rolling pin) are untouched.
+
+Package I2, the forage icons, structure pass (2026-12-05): the forage pictures live in
+`art/nature/nature-forage` (39 keys, `forage-<id>`, one per wild good in `forage.json`), not in
+`items-forage` (its 7 are animal and tree goods such as milk and elderfruit, not wild forage,
+and stay as they are). One picture serves the ground in the world and the pack icon
+(`iconKey` returns `forageKey`), so each stands on row 15. All 39 redrawn in
+`art-source/icons-forage/forage-seed.py` (one `forage-<id>.png` per key beside it; refuses to
+overwrite without `--force`), version 10 palette, top left light, a dark outline per part,
+greens on `crop`, no land ramp. `scripts/art/export_glimpse.py` (`forage_icons`) packs them
+into the same sheet and keys on `home`, so no scene code changed. `forage-review.py` writes
+`art-source/build/review/i2-forage-8x.png` (old beside new). For I2b to fix: the old pictures
+had a soft ground shadow on row 15 and the new have none (add a small one, or leave it to the
+note 125 shadows); the periwinkle and pin urchin read as plain blue balls (periwinkle needs a
+spiral and a lip, the urchin short spines and a darker body); the chestnut husk and the
+holly sprig are shapeless masses (spiked husk with a nut; a leaf with a spiked edge and berry
+pair); crocus, snowdrop, sweet pea and wild garlic flowers are tiny; the leaves are all the
+one lens shape (vary and add veins); the berry clusters (bramble, grape, salmonberry) are
+round dots with no lit highlight; the snow tuber, wild ginger and spiral shell are muddy;
+the plum on `linen` is a pale mauve, ask for a purple ramp if it should be darker; the
+dark berries on `azure` read blue rather than black.
+
+Package I2b, the forage icons, shape pass (2026-12-05): 23 of the 39 pictures redrawn with the seed
+helpers in a one-off script (judged at 8x, then 1x and 3x on grass green and on the slot colour
+(207,191,165)); the other 16 (mushrooms, shells, nuts, roots) were left as seeded. Periwinkle has
+a spiral whorl and a pale lip; the pin urchin is a dark purple (`root`) body with a ring of
+twelve short spines; the chestnut is a spiked green husk split to show a glossy nut; the holly
+sprig is two spiked leaves with a vein and a red berry pair. Crocus (purple, gold stamens),
+snowdrop (two hanging bells), sweet pea (three blooms) and wild garlic (a star umbel) fill the
+tile. Leaves vary by plant: daffodil straps, dandelion rosette, horseradish broad veined leaves,
+leek flat blades, spring onion tubes, winter cress round lobes, and pointed veined leaves on
+the crab apple, plum and rose hip. Bramble, grape and salmonberry berries each carry a lit
+pixel. Snow tuber, wild ginger (knotted rhizome, heart leaves) and spiral shell (banded whorl,
+bright mouth) are redrawn. The plum is now purple (`root`). No ground shadow in the picture:
+note 125 step 3 lists forage under "No shadow", so forage gets none from the game either and
+the pictures stand on the ground with none (a follow-up if the owner wants one: a `footShadow`
+for forage, not a painted one). `forage-seed.py` is frozen (exits with a message). Review:
+`art-source/build/review/i2b-forage-8x.png` (seed left, pass right) and `i2b-forage-1x.png`.
+
+Package I3, the fish icons, batch 1, structure pass (2026-12-05): the fish pictures are the
+`icon-fish-<id>` cells of `art/items/items-fish` (the other cells there, roe, goods and shells,
+stay). Batch 1 is 43 of the 52 fish in `fish.json`: every fish of the river (9), forest lake (6),
+marsh lake (7), sea (10) and mountain lake (6) plus the woods pond fernscale and four cove fish
+(pearlback, cove lantern, still water gar, velvet koi). The pond's carp and perch borrow the lake
+pictures. Batch 1 list: reedling, brookslip, millrun, ferrywhisker, salmon, hearthside dace,
+tallow eel, silverthread, old mossback, carp, perch, fernfin, mushroom loach, moonmirror, hermit
+trout, fernscale, marshlight, bogwhisker, sunk boot loach, reed cat, catfish, bullhead, glassy
+elver, sardine, skiff sprat, mackerel, mullet, cod, kelp ribbon, harbour ray, herring, lantern
+squid, crowned tunny, cold quill, arctic char, granite gudgeon, echo pike, ember trout, glacier
+ghost, pearlback, cove lantern, still water gar, velvet koi (the data has no skill gate, so the
+cut is by water and rarity: common and uncommon in the home valley, plus the rare ones that sit in
+those waters). Left for batch 2 (9): hush, dusk opal, deepglow, shell ghost (rare cove fish), and
+the legends hearthwell carp, grandmother hush, valley king, moonlit mother, great hearthfin; their
+old pictures stay in the sheet meanwhile.
+Drawn in `art-source/icons-fish/fish-seed.py` (one `icon-fish-<id>.png` each, 16 by 16; refuses to
+overwrite without `--force`; the shape pass I3b edits the PNGs and freezes it): side view, head
+left, top left light, a dark outline per part (tail, fins, body). Body shapes: torpedo, deep,
+eel (sine path), ribbon, ray, squid, catfish with whiskers, beaked (gar); fins fork, fan, lunate,
+long, spiny, tall frond, finlets; patterns stripe, bars, spots, belly, back, masks. The purple
+`root` ramp is the cove lantern. `scripts/art/export_glimpse.py` (`fish_icons`) writes the 43
+pictures into their own cells of `items-fish.png` in place on `home`, same keys and order, so no
+scene code changed. `art-source/icons-fish/fish-review.py` writes
+`art-source/build/review/i3-fish-8x.png` (old beside new). For I3b to fix: the old pictures had a
+soft ground shadow on row 15 and the new have none (note 125 step 3 may cover it); the outlines
+are heavy for the small fish and the dark ramps (carp, catfish, bullhead, old mossback) turn
+muddy at 1x; the anal and tail fins make spiky points under and behind many bodies (carp, perch,
+koi, pearlback, ember trout), trim them to one clean fin; whiskers are near black and read as
+legs on bogwhisker, ferrywhisker and reed cat; the eels (tallow eel, glassy elver, kelp ribbon,
+mushroom loach, sunk boot loach) are soft bent tubes: give a clear head, a fin line and a tail
+point, and the boot toe on the sunk boot loach is a block; the lantern squid is a red blob (a
+longer mantle, fewer tentacles); the cove lantern lure is a large yellow ball; the moonmirror
+crescent and koi patches are loose; the sardine, skiff sprat and herring still look alike at 1x
+(vary length and the dark back band); perch and echo pike bars need to run top to bottom.
+
+Package I4, the fish icons, batch 2, structure pass (2026-12-05): the last 9 fish, seeded in
+`fish-seed.py` (`BATCH2`; `--only <ids>` writes just named pictures, so the 43 of batch 1 stay
+untouched): the rare cove fish hush (slim, pale blue, dawn pink stripe), dusk opal (purple `root`
+body, opal spots), deepglow (dark body, glow spots, pale eye), shell ghost (pale, scale arcs), and
+the legends, each filling the cell with a body 9 to 10 rows deep: hearthwell carp (gold, whiskers,
+long crest, red scale spots), grandmother hush (purple `root`, tall crest, pale stripe), valley
+king (blue, small gold crown, gold fins), moonlit mother (silver, moon crescent, long anal fin),
+great hearthfin (red, tall gold sail, finlets). `fish_icons()` now writes all 52 pictures
+(`fish-review.py --only <ids> --out i4-fish-8x.png` gives the review at
+`art-source/build/review/i4-fish-8x.png`). For I4b to fix: the crest, sail and tail fins are
+spiky on the legends (hearthwell carp, great hearthfin, valley king): round them to one fin
+each; deepglow reads red (the `cloth` ramp), recolour it to deep blue or purple with the glow
+spots kept; the moonlit mother crescent is a blotch, draw a clean arc; shell ghost scale
+checks are too regular and dark, soften to a few arcs; hush is plain at 1x (add the dawn
+stripe contrast); dusk opal spots are noisy; the legend outlines are heavy and the red ramps
+muddy at 1x; the whiskers on the carp and grandmother hush are thin dark ticks.
+
+Package I4b, the fish icons, batch 2, shape pass (2026-12-05): the 9 pictures redrawn in the I3b
+house style with the I3b one-off pass helpers (one selective outline, pixel tails with lobes two
+wide, despiked fins), judged at 8x, then 1x and 3x on water blue and the slot colour. The legends
+keep their 9 to 10 row bodies and get one rounded crest each (a sine profile, no spikes): a long
+low amber crest on the hearthwell carp, a tall red crest on the grandmother hush, a tall gold sail
+on the great hearthfin (now the `cloth` ramp, steps 2 to 4, with an amber belly, since `roof` is a
+house variant ramp and turned brown); the valley king's gold dorsal moves back clear of a five
+pixel gold crown. Deepglow is deep blue (`azure` body, `water` fins) with cyan glow spots and the
+pale eye; the moonlit mother is blue grey with a thin pale crescent; the shell ghost has two soft
+`shoal` arcs; hush has a root pink stripe under a pale line; dusk opal has one soft opal glow on a
+darker purple body. Barbels are one short pale pair (cream or linen) on the carp and grandmother
+hush. Review: `art-source/build/review/i4b-fish-8x.png` (seed left, pass right, with 1x and 3x) and
+`i4b-fish-1x.png` (beside six batch 1 fish).
+
+Package I3b, the fish icons, batch 1, shape pass (2026-12-05): all 43 pictures redrawn with the seed
+helpers in a one-off script (judged at 8x, then 1x and 3x on water blue and on the slot colour
+(207,191,165)). One selective outline around the whole fish replaces the outline per part: step 1
+of the touching ramp on the lit top and left, step 0 on the bottom and right, so small fish carry a
+lighter line and fins no longer grow a ring each. Tails are pixel shapes with lobes two wide (fork
+and lunate a clear V, fan a flared edge with a shallow notch); a fin pixel held by one neighbour is
+trimmed, so no spikes under or behind the bodies. Dorsals are low rounded crowns; anal fins are one
+row at most; the spiny dorsals (perch, cold quill) are one solid fin with light rays. Dark ramps
+(bark, needle, stone, timber, sage, crop, shoal, root, leaf) move up one step and no body goes below
+step 2. Whiskers are at most two short pale barbels per side (cream, amber, gold or the body's
+light step), drawn over the outline. The eels (tallow eel, glassy elver, kelp ribbon) are an S with
+a round head and a fin line along the back and belly; the loaches keep a gentle curve and a fin
+line, and the sunk boot loach's tail ends in a drawn boot (leg, cuff, toe, sole). The lantern squid
+is drawn by hand mantle up: a pointed mantle with fins at its tip, a head with two eyes and six
+splayed arms, two glow spots. The cove lantern's lure is a thin stalk and a two pixel glow. The
+skiff sprat is the smallest (8 long, a gold back line), the sardine is slim with a row of dark
+flank spots, the herring the deepest with a two row dark blue back. Perch and echo pike bars run top
+to bottom; the moonmirror crescent and the koi patches are clean blobs. No ground shadow (note 125
+step 3, as for forage). `fish-seed.py` is frozen (exits with a message). Review:
+`art-source/build/review/i3b-fish-8x.png` (seed left, pass right) and `i3b-fish-1x.png`.

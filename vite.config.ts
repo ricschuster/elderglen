@@ -2,6 +2,9 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   base: "./",
+  // Agent worktrees live under `.claude/`; without this their file writes
+  // reload every page served from the main checkout mid playtest.
+  server: { watch: { ignored: ["**/.claude/**"] } },
   // The layout page and its save route are dev only (note 87): `layout.html`
   // is not a build input, and this plugin applies to `vite serve` only. It
   // loads the route code lazily through the dev server, so the config itself
