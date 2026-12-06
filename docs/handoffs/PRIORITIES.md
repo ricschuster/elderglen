@@ -46,9 +46,8 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    stump, fade). **P1b (top right shape pass, season icons) and D1 (more lines in the box,
    the dialogue key from the bindings) built 2026-12-05m.** Left: the owner's look.
 5. **The village map in the new art** (second most visited place). Bridge, building looks
-   (note 126) and the **town plan (note 127) settled 2026-12-06**. **Long Table (with west
-   granary wing and forecourt) and inn built and locked 2026-12-06b.** **Town plan package,
-   Outpost, library, healer, store, hatter, smithy and sawmill built and locked 2026-12-06c**;
+   (note 126) and **town plan (note 127) settled**. **Long Table and inn locked 2026-12-06b;
+   town plan package, Outpost, library, healer, store, hatter, smithy, sawmill 2026-12-06c**;
    sawmill moved onto the bank and its water wheel built (WH1). Next (handoff 2026-12-06c):
    the owner's look at the young adults' burrow and the wheel, the retired and gardener
    burrow shape passes, then the comparison sheet. **Farm home parked** until after them.
