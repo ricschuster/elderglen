@@ -769,3 +769,32 @@ the old 8 by 4 panes), and the dormer panes (33, 83) match too. Look script:
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
 this note copies a Stardew number.
+
+### Key frame 1 updated (step 6)
+
+Rerun for the step 6 cottage and tree masses (K1 to K9), two frames from the game at 10:00,
+spring, 3x (`worldZoom` 100), window 2050 by 1210: tier 0, a new game's low cottage
+(`art-source/build/review/keyframe-farm-yard.png`), and tier 2, the two storey cottage
+(`keyframe-farm-yard-t2.png`, tier set with `houseTier` as `cottage-tiers-ingame.mjs` does).
+Each has a grey copy (`-values`) and a side by side with today's frame (`-before-after`, today
+left). Rerun: `BASE_URL=... node scripts/playtest/keyframe-farm-yard.mjs <dir> <tier>`, then
+`python3 scripts/art/keyframe_ground.py <dir> [-t2]`.
+
+- **What moved:** steps 1 to 6 are built, so the game's frame now carries K1, K2, K4, K5 and
+  K6 itself. The old scripts' fixed positions (tree hide list and clumps, shade ovals, hand
+  shadows, the regrade and the woods slab) would have doubled them, so they are off: no
+  second grade, no hand shadows (the old oval texture names no longer exist), no trees moved
+  or hidden. What stays is K3: the cottage footprint (x 925 to 1079, y 104 to 190, both tiers)
+  and 17 edge anchors (cottage corners, mailbox path, pond rim, wall foot, the three dirt
+  patches' edges) for litter that still strays; 33 to 36 of about 110 pieces moved (1.6 to
+  1.7 percent of pixels changed). The old rounds' pipeline stays under `KF_REGRADE=1`.
+- **Stats** (value spread, over value 0.8, over saturation 0.7; approved 0.21, 17 percent,
+  26 percent): tier 0 0.21, 10 percent, 20 percent; tier 2 0.21, 11 percent, 20 percent.
+  Today's game frame is the same within 0.5 points: the key frame and the game now agree.
+- **Gaps for the build:** (1) lights and saturation sit under the approved frame (over 0.8
+  10 percent against 17, saturation 20 against 26): the grade (version 3) or the light colours
+  need a small lift, or the approved numbers were set by the old, regraded pixels; an owner
+  look decides. (2) The cottage's chimney and ridge reach the cliff fence at 3x, with no
+  strip of grass above the roof. (3) The north west tree stand still reads as one large mass
+  (T3 follow up). (4) About a third of the litter still sits off an edge by this script's
+  stricter test. (5) The HUD covers the east end of the yard (gap 7, later).

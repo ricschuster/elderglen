@@ -18,7 +18,14 @@ The new ground goes into the full frame wherever the pixel is ground, back to 3x
 mock_grade.grade (version 3). Writes to art-source/build/review/:
 keyframe-farm-yard.png, keyframe-farm-yard-values.png, keyframe-farm-yard-before-after.png.
 
-    python3 scripts/art/keyframe_ground.py <dir>
+    python3 scripts/art/keyframe_ground.py <dir> [suffix]
+
+Since steps 1 to 6 are built, the game's own frame already carries K1 (colour v3), K2, K4,
+K5 and K6, so the default mode (game built) writes the composed frame as it is: the K3
+litter moves from the playtest script, and nothing regraded (a second grade would double
+the colour). KF_REGRADE=1 runs the original first round pipeline below on an old frame.
+[suffix] ("" or "-t2") goes on the output names: keyframe-farm-yard<suffix>.png, its grey
+copy -values, and the side by side with today's frame -before-after.
 
 A target picture, not art that ships.
 """
@@ -205,8 +212,29 @@ def longest_straight(mask, grass):
     return best
 
 
+def game_built(d, suffix):
+    today = load(f"{d}/today.png")
+    full = load(f"{d}/full.png")
+    os.makedirs(REVIEW, exist_ok=True)
+    img = Image.fromarray((full * 255).astype(np.uint8))
+    img.save(f"{REVIEW}/keyframe-farm-yard{suffix}.png")
+    img.convert("L").save(f"{REVIEW}/keyframe-farm-yard{suffix}-values.png")
+    t = Image.fromarray((today * 255).astype(np.uint8))
+    hw = (t.width // 2, t.height // 2)
+    ba = Image.new("RGB", (hw[0] * 2, hw[1]))
+    ba.paste(t.resize(hw, Image.LANCZOS), (0, 0))
+    ba.paste(img.resize(hw, Image.LANCZOS), (hw[0], 0))
+    ba.save(f"{REVIEW}/keyframe-farm-yard{suffix}-before-after.png")
+    print("today:    ", mock_grade.stats(today))
+    print("key frame:", mock_grade.stats(full))
+    print("approved:  value spread 0.21, over 0.8 17%, saturation over 0.7 26%")
+    print("changed px (key vs today):", f"{100 * (np.abs(today - full).sum(2) > 0.05).mean():.1f}%")
+
+
 def main():
     d = sys.argv[1]
+    if not os.environ.get("KF_REGRADE"):
+        return game_built(d, sys.argv[2] if len(sys.argv) > 2 else "")
     today = load(f"{d}/today.png")
     full3 = load(f"{d}/full.png")
     ground3 = load(f"{d}/ground.png")

@@ -4,13 +4,15 @@
 //   today-ground.png  the ground only of that frame
 //   full.png          the composed frame (K3 detail bunched, K4 shadows, K5 tree clumps)
 //   ground.png        the ground only of the composed frame (moved decor hidden too)
-//   node scripts/playtest/keyframe-farm-yard.mjs <out dir>
+//   BASE_URL=http://localhost:5187/ node scripts/playtest/keyframe-farm-yard.mjs <out dir> [tier]
 // Then: python3 scripts/art/keyframe_ground.py <out dir> (K2 ground shapes and K1 grade).
 // A target picture, not a build: nothing here changes the game.
 import fs from "node:fs";
 import { launch, sleepMs } from "./lib.mjs";
 
 const out = process.argv[2];
+// House tier of the cottage: 0 (a new game, the low cottage) or 2 (the two storey one).
+const tier = Number(process.argv[3] ?? 0);
 const { b, p } = await launch({
   fresh: true,
   context: { viewport: { width: 2050, height: 1210 } },
@@ -27,10 +29,10 @@ for (let i = 0; i < 40; i++) {
 }
 await sleepMs(800);
 await p.keyboard.press("g");
-await p.evaluate(() => {
-  window.__game.registry.set("worldZoom", 150);
-  window.farmState({ map: "farm", minutes: 600 });
-});
+await p.evaluate((t) => {
+  window.__game.registry.set("worldZoom", 100);
+  window.farmState({ map: "farm", minutes: 600, houseTier: t });
+}, tier);
 // Wait out the fade in after the restart, or the full frame comes out dark.
 await sleepMs(6000);
 await p.evaluate(() => window.__game.loop.sleep());
@@ -167,41 +169,19 @@ const report = await p.evaluate(
       return seed / 2 ** 32;
     };
 
-    // K5: the stand left of the cottage keeps two clumps (west and east) and the lone oak
-    // to the south. The thin birches and bushes in the middle go, leaving a glade.
-    const hideTrees = [
-      ["tree-oak-sapling-spring", 680, 176],
-      ["tree-birch-grown-spring", 808, 176],
-      ["tree-birch-grown-spring", 776, 208],
-      ["tree-birch-grown-spring", 808, 208],
-      ["tree-birch-grown-spring", 792, 240],
-      ["tree-oak-bush-spring", 744, 256],
-      ["tree-birch-grown-spring", 744, 272],
-      ["tree-birch-bush-spring", 776, 272],
-      ["tree-birch-sapling-spring", 648, 288],
-      ["tree-oak-bush-spring", 760, 352],
-      ["tree-pine-sapling-spring", 776, 416],
-    ];
-    const clumps = [
-      // west clump, east clump, south oak: their kept trees
-      [
-        [712, 144],
-        [712, 176],
-        [776, 176],
-        [664, 208],
-        [744, 208],
-        [696, 240],
-        [760, 240],
-        [696, 272],
-      ],
-      [
-        [856, 208],
-        [824, 240],
-        [856, 240],
-        [840, 272],
-      ],
-      [[760, 416]],
-    ];
+    // K5: the build (step 6, T3) now clumps the free standing trees itself, with one shade
+    // pool per clump, so nothing is hidden or moved here. The clump list is read from the
+    // trees in view, for the decor placer's "foot of a kept tree" test. The game's own clump
+    // pools (woodsfloor.ts) are the deep shade, so no hand drawn ovals are added any more.
+    const hideTrees = [];
+    const farmTrees = list.filter(
+      (o) =>
+        o.__v &&
+        /^tree-/.test(key(o)) &&
+        !/sapling/.test(key(o)) &&
+        inView(o, 40),
+    );
+    const clumps = [farmTrees.map((o) => [Math.round(o.x), Math.round(o.y)])];
     const hidden = [];
     for (const [k, x, y] of hideTrees) {
       for (const o of list) {
@@ -218,58 +198,11 @@ const report = await p.evaluate(
       }
     }
     const keptTrees = clumps.flat();
-    const shadow = (k, x, y) => {
-      const im = s.add.image(Math.round(x), Math.round(y), k).setDepth(5);
-      im.__v = true;
-      // keep it off the interface camera, as footShadow's callers do
-      for (const c of s.cameras.cameras) if (c !== cam) c.ignore(im);
-      return im;
-    };
-    // Deep shade under each clump: an oval between each pair of neighbouring trunks, so the
-    // tree shadows join into one pool.
-    let shade = 0;
-    for (const c of clumps)
-      c.forEach(([x, y], i) =>
-        c.slice(i + 1).forEach(([x2, y2]) => {
-          if (Math.hypot(x2 - x, y2 - y) > 50) return;
-          shadow("shadow-ground-oval-34x12", (x + x2) / 2, (y + y2) / 2 + 3);
-          shade++;
-        }),
-      );
+    const shade = 0; // the game draws the clump pools itself (K5, woodsfloor.ts)
 
-    // K4: a soft oval under small standing things where there is none. A smaller oval is
-    // drawn from the 20x7 one so it keeps the same colour and softness.
-    const small = "shadow-ground-oval-12x5";
-    if (!s.textures.exists(small)) {
-      const t = s.textures.createCanvas(small, 12, 5);
-      const c2 = t.getContext();
-      c2.imageSmoothingEnabled = true;
-      c2.drawImage(
-        s.textures.get("shadow-ground-oval-20x7").getSourceImage(),
-        0,
-        0,
-        12,
-        5,
-      );
-      t.refresh();
-    }
+    // K4 is built (step 3: footShadow and propShadow draw the ground shadow under the player,
+    // props, stones and plants), so no shadow is added here any more.
     const added = [];
-    const under = (o, k, dy = 1) => {
-      // some props are drawn twice (a copy for the see-through cut); one shadow each
-      if (added.some((a) => a[0] === key(o) && a[1] === o.x && a[2] === o.y))
-        return;
-      shadow(k, o.x, o.y + dy);
-      added.push([key(o), o.x, o.y]);
-    };
-    for (const o of list) {
-      if (!o.__v || !inView(o, 20)) continue;
-      const k = key(o);
-      if (k === "player-body") under(o, "shadow-ground-oval-20x7", 0);
-      else if (k === "bin-spring" || k === "mailbox-spring")
-        under(o, "shadow-ground-oval-20x7", 0);
-      else if (k === "woodpile-spring" || k === "water-butt-spring")
-        under(o, "shadow-ground-oval-34x12", -1);
-    }
 
     // K3: decor leaves open grass and gathers at edges. An item stays where it is if it
     // sits at a dirt edge, the wall foot, the pond rim or the foot of a kept tree;
@@ -280,7 +213,8 @@ const report = await p.evaluate(
         inView(o, 8) &&
         /^(weed|twig|grass|rock-stone)-spring/.test(key(o)),
     );
-    const cottage = { x0: 925, x1: 1051, y0: 120, y1: 196 };
+    // the step 6 cottage: tier 0 and tier 2 share one footprint (solid rect 2,33 to 158,145)
+    const cottage = { x0: 925, x1: 1079, y0: 104, y1: 190 };
     const nearTree = (x, y, r) =>
       keptTrees.some(
         ([tx, ty]) => Math.abs(tx - x) < r && Math.abs(ty - y) < r * 0.7,
@@ -344,20 +278,22 @@ const report = await p.evaluate(
     // Anchor spots in world pixels (chosen from the frame), snapped to the nearest edge.
     const wanted = [
       [918, 200], // cottage west corner
-      [1062, 200], // cottage east corner
-      [1102, 190], // east path, north edge by the mailbox
-      [1170, 246], // cart path, south edge
+      [1088, 200], // cottage east corner
+      [1120, 204], // east path, north edge by the mailbox
+      [1190, 246], // cart path, south edge
       [1110, 330], // pond rim west
       [1165, 306], // pond rim north
       [1150, 394], // pond rim south
       [850, 62], // wall foot west
       [1000, 64], // wall foot middle
       [1150, 62], // wall foot east
-      [884, 288], // big dirt, west edge
-      [972, 336], // big dirt, south edge
-      [1058, 300], // big dirt, east edge
-      [760, 306], // left dirt, north edge
-      [835, 356], // left dirt, east edge
+      [880, 260], // left dirt, west edge
+      [940, 306], // left dirt, south edge
+      [1000, 264], // middle dirt, north edge
+      [1135, 320], // middle dirt, east edge
+      [1050, 374], // middle dirt, south edge
+      [760, 310], // lower left dirt, north edge
+      [835, 356], // lower left dirt, east edge
     ];
     const anchors = [];
     for (const [ax, ay] of wanted) {
@@ -415,8 +351,6 @@ const report = await p.evaluate(
       o.y = pos[1];
       if (o.depth > 6) o.setDepth(sortDepth(o.y));
       movedN++;
-      // Stones that land get the small shadow too (K4).
-      if (/rock-stone-spring-[a-d]$/.test(key(o))) shadow(small, o.x, o.y - 1);
     });
     // K6: a few of the spare items gather at the east wood edge (tufts, weeds, twigs).
     const spare = move.filter((o) => !o.__v && !/rock-stone/.test(key(o)));
@@ -439,13 +373,7 @@ const report = await p.evaluate(
         edgeN++;
       }
     });
-    // Kept stones get their shadow as well.
-    let stoneShadows = 0;
-    for (const o of keep)
-      if (/rock-stone-spring-[a-d]$/.test(key(o))) {
-        shadow(small, o.x, o.y - 1);
-        stoneShadows++;
-      }
+    const stoneShadows = 0;
     return {
       view: [vx, vy, W, H],
       treesHidden: hidden.length,
