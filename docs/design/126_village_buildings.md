@@ -906,6 +906,10 @@ The smithy is approved and locked as shape passed ("looks great").
 - **Rough:** the blade reads pale against the dark bay; the interior is dark overall; the right bay
   is quieter than the left; the pile rows are tight against the carriage.
 
+### Owner's look at SW1b (2026-12-06)
+
+The sawmill is approved and locked as shape passed. The mill wheel is a separate piece (open).
+
 ### Built: ST1b general store shape pass (2026-12-06)
 
 - **Files:** `art-source/objects/store-shape-pass.py` redraws the ST1 seed (`store.png`,
