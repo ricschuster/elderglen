@@ -323,3 +323,24 @@ point, and the boot toe on the sunk boot loach is a block; the lantern squid is 
 longer mantle, fewer tentacles); the cove lantern lure is a large yellow ball; the moonmirror
 crescent and koi patches are loose; the sardine, skiff sprat and herring still look alike at 1x
 (vary length and the dark back band); perch and echo pike bars need to run top to bottom.
+
+Package I3b, the fish icons, batch 1, shape pass (2026-12-05): all 43 pictures redrawn with the seed
+helpers in a one-off script (judged at 8x, then 1x and 3x on water blue and on the slot colour
+(207,191,165)). One selective outline around the whole fish replaces the outline per part: step 1
+of the touching ramp on the lit top and left, step 0 on the bottom and right, so small fish carry a
+lighter line and fins no longer grow a ring each. Tails are pixel shapes with lobes two wide (fork
+and lunate a clear V, fan a flared edge with a shallow notch); a fin pixel held by one neighbour is
+trimmed, so no spikes under or behind the bodies. Dorsals are low rounded crowns; anal fins are one
+row at most; the spiny dorsals (perch, cold quill) are one solid fin with light rays. Dark ramps
+(bark, needle, stone, timber, sage, crop, shoal, root, leaf) move up one step and no body goes below
+step 2. Whiskers are at most two short pale barbels per side (cream, amber, gold or the body's
+light step), drawn over the outline. The eels (tallow eel, glassy elver, kelp ribbon) are an S with
+a round head and a fin line along the back and belly; the loaches keep a gentle curve and a fin
+line, and the sunk boot loach's tail ends in a drawn boot (leg, cuff, toe, sole). The lantern squid
+is drawn by hand mantle up: a pointed mantle with fins at its tip, a head with two eyes and six
+splayed arms, two glow spots. The cove lantern's lure is a thin stalk and a two pixel glow. The
+skiff sprat is the smallest (8 long, a gold back line), the sardine is slim with a row of dark
+flank spots, the herring the deepest with a two row dark blue back. Perch and echo pike bars run top
+to bottom; the moonmirror crescent and the koi patches are clean blobs. No ground shadow (note 125
+step 3, as for forage). `fish-seed.py` is frozen (exits with a message). Review:
+`art-source/build/review/i3b-fish-8x.png` (seed left, pass right) and `i3b-fish-1x.png`.
