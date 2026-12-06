@@ -220,6 +220,9 @@ BUILDINGS = [
     ("bridge-arch-spring", "objects/bridge-arch.png", (64, 123)),
     # Note 126 LT1: the Long Table (long-table-seed.py), the village hall in its two states,
     # 288 by 212, anchored at the bottom centre (the door's foot); winter siblings by source().
+    # Note 126 IN1: the inn and kitchen (inn-seed.py), 240 by 232, anchored at the bottom centre
+    # (the door's foot); winter sibling by source().
+    ("inn-spring", "objects/inn.png", (120, 231)),
     ("long-table-ruined-spring", "objects/long-table-ruined.png", (144, 211)),
     ("long-table-restored-spring", "objects/long-table-restored.png", (144, 211)),
     # Note 126 LT2: the granary wing (long-table-wing-seed.py), 80 by 108, anchored at the

@@ -1,5 +1,5 @@
 {
-  "cell": [288, 212],
+  "cell": [288, 232],
   "names": [
     "building-cottage-summer",
     "building-cottage-low-summer",
@@ -9,6 +9,7 @@
     "cottage-plinth-summer",
     "bridge-road-summer",
     "bridge-arch-summer",
+    "inn-summer",
     "long-table-ruined-summer",
     "long-table-restored-summer",
     "long-table-wing-ruined-summer",
@@ -17,19 +18,20 @@
     "long-table-forecourt-restored-summer"
   ],
   "anchors": {
-    "building-cottage-summer": [144, 211],
-    "building-cottage-low-summer": [144, 211],
-    "cottage-chimney2-summer": [139, 189],
-    "cottage-windowbox-summer": [134, 206],
-    "cottage-hatch-summer": [136, 202],
-    "cottage-plinth-summer": [68, 205],
-    "bridge-road-summer": [144, 211],
-    "bridge-arch-summer": [144, 211],
-    "long-table-ruined-summer": [144, 211],
-    "long-table-restored-summer": [144, 211],
-    "long-table-wing-ruined-summer": [184, 211],
-    "long-table-wing-restored-summer": [184, 211],
-    "long-table-forecourt-ruined-summer": [144, 211],
-    "long-table-forecourt-restored-summer": [144, 211]
+    "building-cottage-summer": [144, 231],
+    "building-cottage-low-summer": [144, 231],
+    "cottage-chimney2-summer": [139, 209],
+    "cottage-windowbox-summer": [134, 226],
+    "cottage-hatch-summer": [136, 222],
+    "cottage-plinth-summer": [68, 225],
+    "bridge-road-summer": [144, 231],
+    "bridge-arch-summer": [144, 231],
+    "inn-summer": [144, 231],
+    "long-table-ruined-summer": [144, 231],
+    "long-table-restored-summer": [144, 231],
+    "long-table-wing-ruined-summer": [184, 231],
+    "long-table-wing-restored-summer": [184, 231],
+    "long-table-forecourt-ruined-summer": [144, 231],
+    "long-table-forecourt-restored-summer": [144, 231]
   }
 }
