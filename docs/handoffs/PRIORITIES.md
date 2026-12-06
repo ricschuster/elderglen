@@ -47,14 +47,16 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    the dialogue key from the bindings) built 2026-12-05m.** Left: the owner's look.
 5. **The village map in the new art** (second most visited place). Bridge, building looks
    (note 126) and the **town plan (note 127) settled 2026-12-06**. **Long Table (with west
-   granary wing and forecourt) and inn built and locked 2026-12-06b.** Next: the town plan
-   package (lots, doors, roads, routes), then the other building seeds one at a time
-   (Outpost, library, healer, Brimmer shops and homes). **Farm home parked** until after them.
+   granary wing and forecourt) and inn built and locked 2026-12-06b.** **Town plan package,
+   Outpost, library, healer, store, hatter, smithy and sawmill built and locked 2026-12-06c**;
+   sawmill moved onto the bank and its water wheel built (WH1). Next (handoff 2026-12-06c):
+   the owner's look at the young adults' burrow and the wheel, the retired and gardener
+   burrow shape passes, then the comparison sheet. **Farm home parked** until after them.
 6. **Other item icons, most seen first.** **Tools (51), forage (39) and fish (52) built and
    shape passed 2026-12-05m** (note 115, I1 to I4b). Next: materials, artisan goods, dishes,
    minerals.
 
-Next: the village build (item 5: town plan package, then the other buildings), then the next icon sets. The season polish is parked in
+Next: the village build (item 5: the last two burrows and the comparison sheet), then the next icon sets. The season polish is parked in
 `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
