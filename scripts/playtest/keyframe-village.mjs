@@ -19,12 +19,14 @@ import fs from "node:fs";
 import { launch, sleepMs } from "./lib.mjs";
 
 const out = process.argv[2];
-// KF_BRIDGE=a|b|c|d|b2|b3|b4|b2-winter picks the bridge (BR2, BR3 mock-ups in art-source/build/mock/bridge/); a, the
-// default, is the game's own timber bridge picture. KF_FRAME names the target file.
-const KF_BRIDGE = process.env.KF_BRIDGE ?? "a";
+// KF_BRIDGE=arch|a|b|c|d|b2|b3|b4|b2-winter picks the bridge: arch, the default, is the
+// game's own stone humpback (BR4, bridge-arch-spring from the sheet); a is the game's own
+// timber bridge (bridge-road-spring); the rest are BR2, BR3 mock-ups in
+// art-source/build/mock/bridge/. KF_FRAME names the target file.
+const KF_BRIDGE = process.env.KF_BRIDGE ?? "arch";
 const FULL = process.env.KF_FRAME ?? "full.png";
 const bridgeMock =
-  KF_BRIDGE === "a"
+  KF_BRIDGE === "a" || KF_BRIDGE === "arch"
     ? null
     : "data:image/png;base64," +
       fs
@@ -324,7 +326,11 @@ const report = await p.evaluate(async (bridgeMock) => {
     g.textures.addImage("bridge-mock", img);
     place("bridge-mock", 59.5 * 16, 958 + 108).setDepth(DEPTH.decal + 1);
     bridge = true;
-  } else if (g.textures.exists("bridge-road-spring")) {
+  } else if (KF_BRIDGE === "arch" && g.textures.exists("bridge-arch-spring")) {
+    // BR4: the stone humpback from the game's sheet, 128 by 124, foot 108 below y 958.
+    place("bridge-arch-spring", 59.5 * 16, 958 + 108).setDepth(DEPTH.decal + 1);
+    bridge = true;
+  } else if (KF_BRIDGE === "a" && g.textures.exists("bridge-road-spring")) {
     place("bridge-road-spring", 59.5 * 16, 1047).setDepth(DEPTH.decal + 1);
     bridge = true;
   }
