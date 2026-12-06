@@ -142,3 +142,15 @@ Judgement calls:
   no shape pass, glass uses a dither, the herb wall reads a little like a bowl.
 - Option C is the cottage pasted unchanged in front of a bank 208 px wide; the owner decides
   A, B or C (open question 5).
+
+### Owner's look at MB2 (2026-12-06)
+
+- **Brimmer burrow and shop:** good (MB1 stands).
+- **Elf healer:** liked as drawn.
+- **Dwarf library:** reads too much like a castle (flat stepped top, cornice like battlements).
+  Redo in MB2b.
+- **Outpost:** liked as drawn.
+- **Long Table:** good; a bit wider and a lower roof. Wider than the 14 tile lot of note 77
+  means the hall lot grows in the village build.
+- **Farm home:** still open. A burrow fits the village best, but the owner also likes the
+  cottage. MB2b mocks two blends of the two.
