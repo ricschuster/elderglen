@@ -721,6 +721,38 @@ shade side is fine, the drying racks stay, and it sits well on its lot by the ri
   left edge; the crates and barrel are crude; the door has no step detail; the hat peg is a tiny
   red dot.
 
+### Built: HT1 hatter seed (2026-12-06)
+
+- **Files:** `art-source/objects/hatter-seed.py` (FROZEN = False; the shape pass HT1b follows and
+  freezes it) writes `hatter.png` and `hatter-winter.png`, 160 by 168, the owner's MB3 `hatter3()`
+  copied into the seed and compacted to the 10 tile lot (note 127: 18, 52, door tile (23, 59)).
+  Review pictures (not committed): `art-source/build/review/ht1-hatter-3x.png` (spring and
+  winter, winter palette applied) and `ht1-keyframe.png` (`KF_CAM=hatter`).
+- **Fitting the lot:** the mock was 176 wide with the door at x 110 to 129. With the door at x 78
+  to 97 (centre 88) the left side holds 78 columns and the right 62, so: the facade runs 3 to 156
+  (was 8 to 167); the hat window is 11 to 68 (was 24 to 100) with four shelf hats (were six) and
+  four stands at 21, 34, 47, 60 (were 38, 54, 70, 86); the hat pegs are at x 102 and 112 (were 134
+  and 144); the two hats on posts stand at 122 and 133 (were 150 and 156); the top hat sign is at
+  x 154 (was 166); the flower boxes over the door at 80 (was 112) and under the window at 13 (was
+  26). The mound, its three round windows and the chimney are unchanged (centred on 88). Nothing
+  is scaled and no column was cut.
+- **Sheet key:** `hatter-spring` in `scripts/art/export_glimpse.py`, anchor (88, 167), the door
+  step's foot row region (the picture's last row); winter by the sibling rule.
+  `npm run art:export` changed only `art/buildings/*` for this key (plus the store's).
+- **Winter:** snow on the mound crown and the chimney cap, the shingle eave, the top hat sign,
+  and the hats on the posts and pegs; no speckle.
+- **Key frame:** `KF_CAM=hatter` centres on the lot; `hatter-spring` stands with its door on tile
+  (23, 59) (centred on x 23 * 16 + 8) and its foot on row 60; the lot (18, 52, 10 by 8) is grassed
+  in the frame only (map JSON untouched). The foot shadow is a soft strip under the facade
+  (3 to 156), rounded at the ends, no rectangle.
+- **Rough spots for HT1b:** the mound is a smooth dome with noisy speckle and a hard straight
+  base against the eave; the winter snow on the mound has a ragged edge and the chimney cap is a
+  small lump; the shingles are a flat repeat; the facade bays are flat colour blocks and the
+  sign's top hat is a plain block with a thin band; the shelf hats and stands are tiny and
+  similar; the hats on pegs are small red dots; the hats on posts are crude; the awning stripes
+  are regular and the valance is thin; the hat window glass dither is crude; the door is plain
+  with no step detail; the right side of the facade is empty between the pegs and the sign.
+
 ### Built: IN1c winter hand pass, locked (2026-12-06)
 
 The owner approved the inn spring look and asked for two fixes to the winter picture, done by
