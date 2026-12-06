@@ -346,6 +346,23 @@ screen without the farm name, farm type and pet.
   ids in `FROZEN` and rerun `acc-derive.py`. The other review scripts (`walk-review.py`,
   `child-review.py`, `bodies-review.py`) do not stack the eye layer, so their images show no
   iris; `hair-seed.py --review` does.
+- **Face items shape pass (2026-12-05, package A1b):** the nine items were redrawn in
+  `acc-seed.py`'s `ITEMS` (human male), written once with `--force`, then all nine ids put in
+  `FROZEN` (the PNGs are the source now) and `acc-derive.py` and the face part of
+  `export_glimpse.py` rerun for the other eleven bodies. Fixed colours and layer order are
+  unchanged. Square glasses: three wide bars with the inner corners cut, so each lens is an
+  open box and only the bridge row joins them; round glasses: the inner sides are gone on the
+  lower lens row, leaving a one pixel high bridge. Scar: four pixels, a slash down the cheek
+  (paint 3 only). Earring: a gold 1 wire over a two by two bead (gold 3, one gold 1 corner)
+  hanging clear of the lobe. Flower: five petals (root 5) with a root 4 underside and stem
+  round a bloom 1 heart. Eyepatch strap: one band tilted across the head, low on the wearer's
+  right (above the ear) and high on the left: front rises from the patch to the far temple
+  (runs of two), side runs flat above the ear and lifts at the nape, back climbs from the
+  right to the left (runs of three), so the three views meet at the same heights. Freckles:
+  eight dots in uneven clusters (nose bridge, cheeks), side view different. Monocle chain:
+  drops past the jaw in a short curve toward the chest, front and side. Review:
+  `a1b-before-after-8x.png` (before left, after right, front, side, back), `a1b-bodies-8x.png`
+  (four other bodies), `acc-face-4x.png`, `acc-face-walk.gif`.
 
 ## Rulings on the open items (owner, 2026-12-04)
 
