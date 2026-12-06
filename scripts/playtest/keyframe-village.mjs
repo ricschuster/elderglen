@@ -39,15 +39,18 @@ const bridgeMock =
         .toString("base64");
 // The camera's centre in world pixels: the library (lot x 36 to 46) on the west bank, the
 // river and the middle bridge, the square (x 64 to 80, y 54 to 70) to the east.
-// KF_CAM=hall moves it to the hall (lot x 91 to 106, y 50 to 59) east of the square.
+// KF_CAM=hall moves it to the hall (note 127 lot x 75 to 94, y 6 to 15, door (85, 15)) at the
+// head of the island avenue; KF_CAM=outpost to the Outpost (lot x 97 to 108, y 52 to 59).
 const KF_HALL = process.env.KF_HALL === "restored" ? "restored" : "ruined";
 // KF_CAM=inn moves it to the inn (lot x 65 to 78, y 44 to 53) on the square's north edge.
 const CENTRE =
   process.env.KF_CAM === "hall"
-    ? [1592, 880]
+    ? [1368, 210]
     : process.env.KF_CAM === "inn"
       ? [1160, 820]
-      : [960, 970];
+      : process.env.KF_CAM === "outpost"
+        ? [1640, 890]
+        : [960, 970];
 // Each frame gets its own browser: the first visit to a map seeds its trees into the save,
 // so the target's map edits must come before the target's first visit.
 let b;
@@ -165,31 +168,23 @@ const edits = await p.evaluate(async () => {
   const lots = [
     [36, 52, 10, 8],
     [37, 66, 14, 10],
-    // LT1: the hall lot grows from 14 to 16 tiles (note 126), the Long Table's width.
-    [91, 50, 16, 10],
-    // LT2: the granary wing stands flush west of the hall (x 87 to 90).
-    [86, 50, 5, 10],
   ];
   for (const [x0, y0, w, h] of lots)
     for (let y = y0; y < y0 + h; y++)
       for (let x = x0; x < x0 + w; x++) objects[y * W + x] = 0;
-  // IN1: the inn's lot (note 127: x 65 to 78, y 44 to 53) is grassed in this frame only, so the
-  // inn stands clean (road and water tiles stay); the map JSON is untouched.
-  for (let y = 44; y <= 53; y++)
-    for (let x = 65; x <= 78; x++) {
-      objects[y * W + x] = 0;
-      if (ground[y * W + x] !== 4) ground[y * W + x] = 1;
-    }
-  // LT2: the hall and its wing cross the island avenue (x 87 to 89), so in this frame only
-  // the avenue's road tiles move to x 83 to 85 (the town plan puts it at x 83); the cross
-  // road (rows 60 to 64) keeps its tiles. The map JSON is untouched.
-  for (let y = 0; y < json.height; y++) {
-    if (y >= 60 && y <= 64) continue;
-    for (let x = 87; x <= 89; x++)
-      if (ground[y * W + x] === 3) ground[y * W + x - 4] = 3;
-    for (let x = 87; x <= 89; x++)
-      if (ground[y * W + x] === 3) ground[y * W + x] = 1;
-  }
+  // The map now carries note 127 (the town plan). The inn (65, 44, 14 by 10), the hall
+  // (75, 6, 20 by 10) and the Outpost (97, 52, 12 by 8) lots are grassed in this frame only, so
+  // each picture stands clean (road and water tiles stay); the map JSON is untouched.
+  for (const [x0, y0, w, h] of [
+    [65, 44, 14, 10],
+    [75, 6, 20, 10],
+    [97, 52, 12, 8],
+  ])
+    for (let y = y0; y < y0 + h; y++)
+      for (let x = x0; x < x0 + w; x++) {
+        objects[y * W + x] = 0;
+        if (ground[y * W + x] !== 4) ground[y * W + x] = 1;
+      }
   // K5: a few clumps, not scattered trees: the square's oak, a stand on the north east
   // corner of the square, one between the library and the river, birches south west.
   const trees = [
@@ -342,28 +337,31 @@ const report = await p.evaluate(
       true,
     );
     place(mill, 44 * 16, 76 * 16, 144);
-    // LT1: the Long Table on the hall lot, 288 by 212, foot on the lot's south edge (row 60),
-    // its door over the hall door tile (99, 59). Ruined or restored by KF_HALL.
+    // LT1: the Long Table on the hall lot (note 127: 75, 6, 20 by 10), 288 by 212, foot on the
+    // lot's south edge (row 16), its door over the hall door tile (85, 15). Ruined or restored by
+    // KF_HALL.
     const hallKey = `long-table-${KF_HALL}-spring`;
     // LT2: the forecourt under the hall (ground level, over the ground, 16 by 3 tiles from the
-    // hall's foot row) and the wing flush to its west: the wing picture (centred 40 px west of its right edge) ends 22 px inside the
-    // hall picture's left edge (hall left x 1448), same foot row, a little lower than the hall.
-    // LT2b: the court's three rows must not cover the cross road (rows 60 to 64), so in this frame
-    // only the hall group stands three rows (48 px) north, the court's foot on the road's edge.
-    const LT_LIFT = 48;
+    // hall's foot row, note 127 forecourt 77, 16) and the wing flush to its west: the wing
+    // picture (centred 40 px west of its right edge) ends 22 px inside the hall picture's left
+    // edge, same foot row, a little lower than the hall.
+    const HX = 85.5 * 16;
     const courtKey = `long-table-forecourt-${KF_HALL}-spring`;
     if (g.textures.exists(courtKey))
-      place(courtKey, 99.5 * 16, 63 * 16 - LT_LIFT).setDepth(DEPTH.decal + 1);
+      place(courtKey, HX, 19 * 16).setDepth(DEPTH.decal + 1);
     // IN1: the inn on its lot, door tile (72, 53), foot on the lot's south edge (row 54).
     if (g.textures.exists("inn-spring"))
       place("inn-spring", 72.5 * 16, 54 * 16, 200);
+    // OU1: the Outpost on its lot (note 127: 97, 52, 12 by 8), door tile (103, 59), foot on row
+    // 60. The picture is 208 wide with its door at x 93, so it is centred 11 px east of the door.
+    if (g.textures.exists("outpost-spring"))
+      place("outpost-spring", 103.5 * 16 + 11, 60 * 16, 190);
     const wingKey = `long-table-wing-${KF_HALL}-spring`;
     if (g.textures.exists(wingKey))
-      place(wingKey, 99.5 * 16 - 144 + 22 - 40, 60 * 16 - LT_LIFT, 60).setDepth(
-        sortDepth(60 * 16 - LT_LIFT - 4),
+      place(wingKey, HX - 144 + 22 - 40, 16 * 16, 60).setDepth(
+        sortDepth(16 * 16 - 4),
       );
-    if (g.textures.exists(hallKey))
-      place(hallKey, 99.5 * 16, 60 * 16 - LT_LIFT, 270);
+    if (g.textures.exists(hallKey)) place(hallKey, HX, 16 * 16, 270);
     for (const [k, x, y] of [
       ["woodpile-spring", 53 * 16, 69 * 16],
       ["woodpile-spring", 54 * 16 + 10, 70 * 16 + 4],

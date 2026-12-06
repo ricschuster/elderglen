@@ -427,6 +427,37 @@ Review picture (not committed): `art-source/build/review/lt2c-long-table-3x.png`
   need the town build's tree plan; the front roof and porch roof share one slate
   teal and read heavy under the bright turf.
 
+### Built: OU1 Outpost seed (2026-12-06)
+
+- **Files:** `art-source/objects/outpost-seed.py` (FROZEN = False; the shape pass OU1b follows and
+  freezes it) writes `outpost.png` and `outpost-winter.png`, 208 by 168, the approved MB2
+  `outpost()` from `scripts/art/mock_buildings.py` unchanged in shape. The mock's two empty
+  stall frames, the hitching rail with its trough and the packed yard lie below the wall (rows
+  164 and down, 200 rows in the mock) and belong to the stall yard (note 127), so the picture is
+  cropped to the building, rows 0 to 167, the dirt cleared and a dark line put under the wall foot.
+- **Sheet key:** `outpost-spring` in `scripts/art/export_glimpse.py`, anchor (93, 167): the
+  door's foot on the step's bottom row (the door is 14 wide at x 86, so the anchor is not the
+  picture's centre 104); winter by the sibling rule. `npm run art:export` changed only
+  `art/buildings/*`.
+- **Winter:** a deep snow cap on the hip roof (6 to 8 rows, lawn ramp, recoloured by the winter
+  palette), the news board roof, the tower parapet merlons, the window sill, the door step and the
+  board's horn sign; no scattered speckle. No window glow change.
+- **Key frame 2:** `KF_CAM=outpost` centres on the Outpost, `outpost-spring` stands on its lot
+  (97, 52, 12 by 8), door tile (103, 59), foot on row 60 (the picture is centred 11 px east of
+  the door tile centre). The hall group moved to note 127's hall lot (75, 6, 20 by 10, door
+  (85, 15), foot row 16, forecourt 77, 16, 16 by 3) with `KF_CAM=hall`; the inn comment and lot
+  are the real map's. The old hall and wing lot clearing and the island avenue road shift are
+  gone; the inn, hall and Outpost lots are grassed in the frame only. No tree plan.
+- **Judgement calls:** the tower is 208 px wide with the wall, so the picture is 16 px wider than
+  the 12 tile lot and its tower overhangs the lot's east edge by about two tiles (in the frame
+  the tower's foot meets the river bank); the roof ramp is the brick red `roof` ramp of the mock,
+  not a slate tone; the old library lot (36, 52) stays in the frame's clearing because the
+  library picture still stands there (the real library lot is at (17, 21)).
+- **Rough spots for OU1b:** the snow cap is a flat band (a tidy edge, no drift on the hips); the
+  door's arch has no hood or snow; the lantern and horn sign are plain; the lantern's glow
+  dither reads as a speckled patch; the roof and tower are flat colour blocks; the tower stands
+  tight to the river and may need a lot or picture adjustment in the town build.
+
 ### Built: IN1b shape pass (2026-12-06)
 
 The inn is reworked and frozen: `FROZEN = True` in `art-source/objects/inn-seed.py`, the two
