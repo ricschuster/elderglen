@@ -879,6 +879,33 @@ The smithy is approved and locked as shape passed ("looks great").
   porch roof; the hat peg is a red dot; the sign is small and its winter snow is a thin line;
   the bays hold nothing at the far left and right ends; no wheel or race on the lot's east edge.
 
+### Built: SW1b sawmill shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/sawmill-shape-pass.py` redraws the SW1 seed (`sawmill.png`,
+  `sawmill-winter.png`, 224 by 208, anchor (120, 207), door x 120 and size unchanged);
+  `sawmill-seed.py` is now FROZEN. The script reuses the smithy pass's canvas, chimney, smoke and
+  snow helpers. Review pictures (not committed): `sw1b-sawmill-3x.png` and `sw1b-keyframe.png`.
+- **Mound:** the approved ST1b pattern fitted to the sawmill's loaf (top 44, half width 94): deep
+  muted greens, lit left and shaded right, tufts, wildflowers, a turf fringe over a rammed earth
+  face with stones and roots, a turf fringe and end spill over the eave. Winter: needle ramp
+  frosted teal under a rounded snow cap, earth dusted, snow piled on the eave ends.
+- **Chimney and eaves:** a stone stack in courses with a cap slab and flue pot; staggered shingle
+  courses lit on the left with an eave shadow line and a bargeboard; winter snow drips under the
+  fringe.
+- **Bays:** open timber bays with carved posts, a lintel with corner braces, rafters, a back wall of
+  warm boards with light gaps, and a sawdust floor.
+- **Saw and logs:** a toothed circular blade in a timber frame biting a log on a carriage; two
+  piles of end-on logs with bark rims and lit end grain rings (end grain uses the siding ramp,
+  because the dirt ramp turns snow white in the winter palette). Winter: snow caps on the top rows
+  only.
+- **Right bay:** boards leaning on the wall, a chopping stump with an axe, and a lumber stack of
+  planks with lit edges and spacer sticks (winter: a snow cap).
+- **House end:** planked end with a shingled porch gable, a carved door, carved side boards and a
+  lit stone step. A knit cap on the peg; a larger woodsman's hat sign (red felt, band, feather) on a
+  timber arm, with a rounded winter snow line. The wheel stays outside the lot (note 127).
+- **Rough:** the blade reads pale against the dark bay; the interior is dark overall; the right bay
+  is quieter than the left; the pile rows are tight against the carriage.
+
 ### Built: ST1b general store shape pass (2026-12-06)
 
 - **Files:** `art-source/objects/store-shape-pass.py` redraws the ST1 seed (`store.png`,
