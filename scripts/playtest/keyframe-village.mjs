@@ -39,7 +39,9 @@ const bridgeMock =
         .toString("base64");
 // The camera's centre in world pixels: the library (lot x 36 to 46) on the west bank, the
 // river and the middle bridge, the square (x 64 to 80, y 54 to 70) to the east.
-const CENTRE = [960, 970];
+// KF_CAM=hall moves it to the hall (lot x 91 to 106, y 50 to 59) east of the square.
+const KF_HALL = process.env.KF_HALL === "restored" ? "restored" : "ruined";
+const CENTRE = process.env.KF_CAM === "hall" ? [1592, 880] : [960, 970];
 // Each frame gets its own browser: the first visit to a map seeds its trees into the save,
 // so the target's map edits must come before the target's first visit.
 let b;
@@ -157,6 +159,8 @@ const edits = await p.evaluate(async () => {
   const lots = [
     [36, 52, 10, 8],
     [37, 66, 14, 10],
+    // LT1: the hall lot grows from 14 to 16 tiles (note 126), the Long Table's width.
+    [91, 50, 16, 10],
   ];
   for (const [x0, y0, w, h] of lots)
     for (let y = y0; y < y0 + h; y++)
@@ -216,7 +220,7 @@ await go();
 await p.evaluate(() => window.__game.loop.sleep());
 
 const report = await p.evaluate(
-  async ([bridgeMock, KF_BRIDGE]) => {
+  async ([bridgeMock, KF_BRIDGE, KF_HALL]) => {
     const g = window.__game;
     const s = g.scene.getScene("farm");
     const { footShadow } = await import("/src/scenes/shadows.ts");
@@ -313,6 +317,10 @@ const report = await p.evaluate(
       true,
     );
     place(mill, 44 * 16, 76 * 16, 144);
+    // LT1: the Long Table on the hall lot, 288 by 212, foot on the lot's south edge (row 60),
+    // its door over the hall door tile (99, 59). Ruined or restored by KF_HALL.
+    const hallKey = `long-table-${KF_HALL}-spring`;
+    if (g.textures.exists(hallKey)) place(hallKey, 99.5 * 16, 60 * 16, 270);
     for (const [k, x, y] of [
       ["woodpile-spring", 53 * 16, 69 * 16],
       ["woodpile-spring", 54 * 16 + 10, 70 * 16 + 4],
@@ -418,7 +426,7 @@ const report = await p.evaluate(
       treesPlaced,
     };
   },
-  [bridgeMock, KF_BRIDGE],
+  [bridgeMock, KF_BRIDGE, KF_HALL],
 );
 console.log(JSON.stringify({ edits, report }));
 fs.writeFileSync(`${out}/compose.json`, JSON.stringify({ edits, report }));

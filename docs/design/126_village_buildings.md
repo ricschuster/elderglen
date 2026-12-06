@@ -227,3 +227,29 @@ All eight Brimmer homes approved as drawn: household variety by trade and wealth
 direction. The rough spots (gardener's roof rows read red-brown, the retired couple's tree
 hides a window, the young adults' mound only subtly lopsided, the sawmill's house end
 crowded) go to each building's shape pass.
+
+### Built: LT1 seed (2026-12-06)
+
+The Long Table, the village hall, seeded from the approved MB2b drawing
+(`long_table2(ruined)` in `scripts/art/mock_buildings.py`, unchanged).
+
+- **Files:** `art-source/objects/long-table-seed.py` writes `long-table-ruined.png`,
+  `long-table-restored.png` and the winter siblings `long-table-ruined-winter.png` and
+  `long-table-restored-winter.png` (288 by 212, indexed). `FROZEN = False`; LT1b freezes it.
+- **Sheet keys** (`art/buildings/buildings-*`): `long-table-ruined-spring` and
+  `long-table-restored-spring`, anchor (144, 211), the bottom centre at the door's foot. Winter
+  pictures come in by the sibling rule, as for the bridge. The sheet cell is now 288 by 212.
+- **Key frame 2:** the hall stands on lot-hall (door tile 99, 59) with its foot on row 60;
+  the placeholder lot is cleared as 16 by 10 tiles from x 91 (the map JSON is untouched).
+  `KF_HALL=ruined|restored` (default ruined) and `KF_CAM=hall` centres the camera on it.
+  Review pictures (not committed): `art-source/build/review/lt1-long-table-3x.png`,
+  `lt1-keyframe-ruined.png`, `lt1-keyframe-restored.png`.
+
+Judgement calls: the winter snow is generated (roof top rows plus a scatter, the chimney cap,
+wide lit stone courses, rubble tops); the ruin's dark windows and wall holes keep the mock's
+dithered dark red.
+
+Rough spots for LT1b: the winter roof snow scatter is speckled, not drifted slopes; the
+restored glass is a dither of dots; the ruin's roof hole reads red where it should be dark
+timber against sky; ivy turns brown in winter but keeps its shape; the dark openings use a
+hatch dither; the mock's tall wall buttresses are plain bands.
