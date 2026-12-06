@@ -496,6 +496,45 @@ sliver beside the timber (x 232 to 237) is untouched; no snow on the carved apro
 window ledges; the tufts are regular at 3x and could take a hand pass; the key frame's oak at the
 inn's right and the tree clumps still need the town build's tree plan.
 
+### Built: OU1b shape pass (2026-12-06)
+
+The Outpost is reworked and frozen: `FROZEN = True` in `art-source/objects/outpost-seed.py`, the
+two PNGs (`outpost.png`, `outpost-winter.png`) are the source. The pass is one script,
+`art-source/objects/outpost-shape-pass.py`, kept as a record (it reseeds from the mock
+`outpost()` without its roof, lantern and outline, so running it again redoes the whole pass).
+Sheets re-exported; only `art/buildings/*` changed. Review pictures (not committed):
+`art-source/build/review/ou1b-outpost-3x.png` (spring and winter, winter palette applied) and
+`ou1b-keyframe.png` (KF_CAM=outpost).
+
+- **Fits the lot:** the picture is 192 by 168 (the 12 tile lot, x 97 to 108), the arch's centre at
+  picture x 104 (tile 103's centre), anchor (104, 167) in `export_glimpse.py`, key frame placement
+  `103 * 16` (picture centre). Made by deleting columns, not scaling: 34 from the window bay (the
+  glass and one shutter column each side), the wall between the window and the tower, and the
+  tower (body 48 to 34 wide, parapet 56 to 42); six added to the wall between the news board and
+  the arch, which gives the lantern a 17 px bay. In the frame the tower stands fully on grass,
+  west of the river bank.
+- **Roof:** the same brick red, redrawn in tile courses of five rows (shadow row, body, lit lower
+  edge), staggered joints, a few tabs a step off, a lit left hip with a lit hip line, a shaded right
+  hip with a dark hip line, lit and shaded rake edges, a ridge cap, an eave shadow on the wall.
+- **Stone:** each block face (found by flood fill) has a lit top and left, a shaded right and
+  lower edge; the tower's left is lit and its right shaded with the mortar a step darker there;
+  one block in seven is weathered (a step darker, a chipped corner). Dark foot line, shadow under
+  the cornice. Merlons are four stone blocks with lit tops and a course joint on a cornice with
+  a lit lip; the flag is redrawn (lit top, folds, gold band).
+- **Door and lantern:** a stone hood arc over the arch with a lit keystone (it stops short of
+  the window shutter); a clean lantern with a two step amber halo instead of the dither.
+- **Winter:** a drifted cap on the hip roof (thick on the ridge, thinner and scalloped on the
+  hips, rake drifts down both hips, a bank on the eave), drifts on the four merlon tops, the
+  hood arc, sills, the step and the board roof. No speckle.
+
+Judgement calls: the window bay is narrower (nine px of glass) rather than the tower narrower
+still, so the lookout window keeps five or six px of wall each side; the hood is an arc only, no
+jambs, to keep clear of the shutter.
+
+Left: the door hood and the voussoir ring read as one double ring at 1x; the horn sign still floats
+on the roof's lower courses; the news board is untouched; the shaded tower mortar is near black and
+could soften by hand; no snow on the hood's inner ring or the lantern top.
+
 ### Built: IN1c winter hand pass, locked (2026-12-06)
 
 The owner approved the inn spring look and asked for two fixes to the winter picture, done by
