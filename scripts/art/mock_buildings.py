@@ -2,6 +2,8 @@
 """Brimmer building mock-ups (note 126, MB1). Rough mock-ups to judge a direction: no seeds,
 no shape pass, no sheet export, no game change.
 
+MB3 (mb3()) adds eight households varied by trade and wealth, with their own mounds.
+
 Draws, from the game's own ramps on the `home` palette, into art-source/build/mock/buildings/:
   burrow kit parts (kit.png), three plain burrows (6 by 5 tiles) and five shopfronts before a
   burrow (store, smithy, hatter 10 by 8; inn, sawmill 14 by 10), then the review sheets in
@@ -2097,6 +2099,643 @@ def cottage_bank(cot_idx):
 
 
 # ---- kit sheet ---------------------------------------------------------------------------
+# ---- MB3: Brimmer household variety (trade and wealth) -----------------------------------
+def stone_patches(c, n, y0, y1, seed=5, big=1.0):
+    """Stone showing through the turf: clumps of rock set on turf pixels only."""
+    r = np.random.default_rng(seed)
+    for _ in range(n * 6):
+        if n <= 0:
+            break
+        x, y = int(r.integers(8, c.w - 8)), int(r.integers(y0, y1))
+        if c.ramp_at(x, y) != "turf" or c.ramp_at(x - 3, y) != "turf" or c.ramp_at(x + 3, y) != "turf":
+            continue
+        k = float(r.choice([2, 3, 3, 4])) * big
+        c.disc(x, y, k, "stone", 2)
+        c.disc(x - 1, y - 1, k - 1.5, "stone", 3)
+        c.put(x - 2, y - 2, "stone", 4)
+        c.rect(x - int(k), y + int(k), x + int(k), y + int(k), "stone", 1)
+        n -= 1
+
+
+def paint_frame(c, cx, cy, r, ramp, delta=0):
+    """Recolour the stone ring of a round window in a painted ramp."""
+    for y in range(cy - r - 3, cy + r + 4):
+        for x in range(cx - r - 3, cx + r + 4):
+            if (x - cx) ** 2 + (y - cy) ** 2 <= (r + 2) ** 2 and c.ramp_at(x, y) == "stone":
+                s = int(px.STEP_OF[c.a[y, x]])
+                c.put(x, y, ramp, min(max(s + delta, 0), 5))
+
+
+def crooked_chimney(c, x, top, bot, w=9, lean=0.12):
+    t = C(c.w, c.h)
+    chimney(t, x, top, bot, w=w)
+    for y in range(c.h):
+        sh = int(round((bot - y) * lean)) if y <= bot else 0
+        for xx in range(c.w):
+            if t.a[y, xx] and 0 <= xx + sh < c.w:
+                c.a[y, xx + sh] = t.a[y, xx]
+
+
+def carved_post(c, x, y0, y1, w=6, hi=("post", 4), body=("post", 3), lo=("post", 1)):
+    c.rect(x, y0, x + w - 1, y1, *body)
+    c.rect(x, y0, x, y1, *hi)
+    c.rect(x + w - 1, y0, x + w - 1, y1, *lo)
+    m = x + w // 2
+    for yy in range(y0 + 6, y1 - 6, 9):  # carved diamonds
+        c.put(m, yy - 2, *lo)
+        c.put(m - 1, yy - 1, *lo)
+        c.put(m + 1, yy - 1, *lo)
+        c.put(m - 2, yy, *lo)
+        c.put(m + 1, yy, *lo)
+        c.put(m - 1, yy + 1, *lo)
+        c.put(m, yy + 1, *lo)
+        c.put(m, yy, "gold", 2)
+    c.rect(x - 1, y0, x + w, y0 + 2, "post", 4)  # capital
+    c.rect(x - 1, y0 + 2, x + w, y0 + 2, "post", 1)
+
+
+def bargeboard(c, x0, x1, y):
+    """A carved eave board: a plank with a scalloped lower edge and hanging drops."""
+    c.rect(x0, y, x1, y + 4, "post", 3)
+    c.rect(x0, y, x1, y, "post", 4)
+    for x in range(x0, x1 + 1):
+        o = x % 8
+        if o in (2, 5):
+            c.put(x, y + 2, "post", 1)  # pierced hole
+        depth = (0, 3, 5, 6, 6, 5, 3, 0)[o]
+        for k in range(depth):
+            c.put(x, y + 5 + k, "post", 3 if k < depth - 1 else 1)
+        if depth == 0:
+            c.put(x, y + 4, "post", 1)
+    c.rect(x0, y + 4, x1, y + 4, "post", 1)
+
+
+def tiled(c, x0, x1, y0, y1, ramp="roof"):
+    """Fish scale hung tiles on a wall."""
+    for y in range(y0, y1 + 1):
+        row = (y - y0) // 4
+        v = (y - y0) % 4
+        off = 3 if row % 2 else 0
+        for x in range(x0, x1 + 1):
+            u = (x + off) % 6
+            s = 4 if v == 0 else 3
+            if v == 3 or (v == 2 and u in (0, 5)):
+                s = 1
+            if u == 5 and v < 3:
+                s = 2
+            c.put(x, y, ramp, s)
+
+
+def front_ground(c, y0):
+    for x in range(c.w):
+        for y in range(y0, c.h):
+            if c.a[y, x] == 0:
+                pass
+
+
+def store3():
+    W, H = 176, 168
+    c = C(W, H, 31)
+    mound(c, 88, 48, 3, 46, 74, 118, footing=False)
+    window_round(c, 56, 89)
+    window_round(c, 120, 89)
+    chimney(c, 58, 12, 44, w=10)
+    chimney(c, 108, 6, 40, w=10)
+    x0, x1 = 8, 167
+    shingles(c, x0 - 3, x1 + 3, 100, 112, "roof", 5, 4, 3, scallop=5)
+    c.rect(x0 - 3, 113, x1 + 3, 114, "post", 2)
+    c.rect(x0 - 3, 113, x1 + 3, 113, "post", 4)
+    tiled(c, x0, x1, 115, 135)  # the tiled front, hung tiles
+    c.planks(x0, 136, x1, 167, "siding", 4, 5, 3, pitch=4)
+    c.rect(x0, 135, x1, 135, "post", 1)
+    for px_ in (x0, x1 - 5):
+        c.rect(px_, 115, px_ + 5, 167, "post", 3)
+        c.rect(px_, 115, px_, 167, "post", 4)
+        c.rect(px_ + 5, 115, px_ + 5, 167, "post", 1)
+    c.box(30, 121, 150, 131, ("paint", 3), ("post", 1), ("paint", 4))
+    for x in range(36, 146, 8):
+        c.put(x, 126, "gold", 3)
+        c.put(x + 1, 126, "gold", 2)
+    hat(c, 90, 132, 14, ("wool", 3), ("wool", 4), "cap", ("cloth", 3))
+    c.box(24, 138, 84, 167, ("post", 3), ("post", 1))
+    c.rect(26, 140, 82, 156, "post", 1)
+    bay_goods(c, 28, 142, 80, 154)
+    for mx in (45, 63):
+        c.rect(mx, 140, mx + 1, 156, "post", 3)
+    c.rect(24, 156, 84, 157, "post", 4)
+    c.planks(26, 158, 82, 166, "post", 3, 4, 1, pitch=3)
+    front_door(c, 98, 166, 20, 30, ("azure", 3), ("azure", 4), ("azure", 1))
+    hat_peg(c, 124, 146, 3)
+    c.box(130, 138, 152, 158, ("post", 3), ("post", 1), ("post", 4))
+    c.rect(132, 140, 150, 156, "cream", 2)
+    c.rect(133, 141, 149, 142, "fruit", 3)  # HELP WANTED strip
+    for k, (nx, ny, nw, nh) in enumerate(((133, 144, 7, 8), (142, 145, 7, 6), (134, 153, 6, 3), (143, 152, 7, 4))):
+        c.rect(nx, ny, nx + nw - 1, ny + nh - 1, "cream", 4 if k % 2 else 3)
+        for ly in range(ny + 2, ny + nh - 1, 2):
+            c.rect(nx + 1, ly, nx + nw - 2, ly, "cream", 1)
+    crate(c, 156, 152, 12, 12)
+    crate(c, 150, 160, 10, 8)
+    sack(c, 6, 150, 12, 17, "cream", 3)
+    sack(c, 17, 154, 11, 13, "gold", 2)
+    barrel(c, 86, 156, 9, 11)
+    c.outline()
+    return c
+
+
+def hatter3():
+    W, H = 176, 168
+    c = C(W, H, 32)
+    mound(c, 88, 62, 6, 46, 76, 118, footing=False)
+    for wx in (44, 132):
+        window_round(c, wx, 89)
+        paint_frame(c, wx, 89, 5, "cloth", 0)
+    window_round(c, 88, 62, r=4)
+    paint_frame(c, 88, 62, 4, "gold", 0)
+    chimney(c, 112, 3, 40)
+    x0, x1 = 8, 167
+    shingles(c, x0 - 3, x1 + 3, 100, 114, "roof", 5, 4, 3)
+    c.rect(x0 - 3, 115, x1 + 3, 116, "root", 2)
+    c.rect(x0 - 3, 115, x1 + 3, 115, "root", 4)
+    # painted facade: wide bright boards, a different colour in each bay
+    bays = [("azure", 3), ("cloth", 3), ("gold", 3), ("sage", 3), ("cloth", 3), ("azure", 3), ("gold", 3)]
+    bw = (x1 - x0 + 1) // len(bays) + 1
+    for y in range(117, 168):
+        for x in range(x0, x1 + 1):
+            r, s = bays[min((x - x0) // bw, len(bays) - 1)]
+            u = (x - x0) % bw
+            ss = s + 1 if u < 2 else s - 1 if u == bw - 1 else s
+            if y < 121:
+                ss = s - 1
+            c.put(x, y, r, max(1, min(ss, 4)))
+    for px_ in (x0, x1 - 5):
+        c.rect(px_, 117, px_ + 5, 167, "root", 3)
+        c.rect(px_, 117, px_, 167, "root", 4)
+        c.rect(px_ + 5, 117, px_ + 5, 167, "root", 1)
+    awning(c, x0 + 6, x1 - 6, 120, 9, [("cloth", 3), ("linen", 3)])
+    c.box(24, 138, 100, 164, ("root", 3), ("root", 1), ("root", 4))
+    c.rect(27, 141, 97, 160, "glass", 1)
+    for y in range(141, 161, 3):
+        for x in range(27, 98):
+            if (x + y) % 6 == 0:
+                c.put(x, y, "glass", 2)
+    c.rect(27, 150, 97, 150, "post", 3)  # a shelf: hats on two levels
+    kinds = [("round", ("cloth", 3), ("cloth", 4)), ("top", ("hair", 2), ("hair", 3)), ("wide", ("azure", 3), ("azure", 4)),
+             ("toque", ("linen", 3), ("linen", 4)), ("cap", ("gold", 3), ("gold", 4)), ("round", ("sage", 3), ("sage", 4))]
+    for k, (kind, body, hi) in enumerate(kinds):
+        hat(c, 33 + k * 12, 149, 9, body, hi, kind, ("gold", 3))
+    c.rect(27, 160, 97, 161, "post", 3)
+    stands = [(38, "round", ("cloth", 3), ("cloth", 4)), (54, "top", ("hair", 2), ("hair", 3)),
+              (70, "wide", ("azure", 3), ("azure", 4)), (86, "toque", ("linen", 3), ("linen", 4))]
+    for sx, kind, body, hi in stands:
+        c.rect(sx, 154, sx, 159, "stone", 2)
+        c.rect(sx - 3, 159, sx + 3, 159, "stone", 1)
+        hat(c, sx, 154, 11, body, hi, kind, ("gold", 3))
+    c.rect(26, 162, 98, 166, "root", 2)
+    c.rect(98, 141, 98, 160, "root", 3)
+    front_door(c, 110, 166, 20, 30, ("root", 3), ("root", 4), ("root", 1))
+    bracket_sign(c, 166, 133, "top", ("hair", 2), ("hair", 3), 20, ("gold", 3))
+    for k, col in enumerate((3, 4, 2, 1)):
+        hat_peg(c, 134 + (k % 2) * 10, 144 + (k // 2) * 14, col)
+    c.rect(150, 156, 150, 166, "post", 2)
+    hat(c, 150, 156, 11, ("gold", 3), ("gold", 4), "wide", ("cloth", 3))
+    c.rect(156, 160, 156, 166, "post", 2)
+    hat(c, 156, 160, 9, ("sage", 3), ("sage", 4), "round")
+    flower_boxes(c, 26, 162, 36, [("cloth", 4), ("gold", 3), ("linen", 4), ("azure", 3)])
+    flower_boxes(c, 112, 140, 16, [("cloth", 4), ("gold", 3)])  # over the door
+    c.outline()
+    return c
+
+
+def smithy3():
+    W, H = 176, 168
+    c = C(W, H, 33)
+    mound(c, 88, 80, 30, 58, 80, 118, footing=False)
+    stone_patches(c, 16, 38, 70, seed=7)
+    window_round(c, 30, 92)
+    window_round(c, 146, 92)
+    chimney(c, 66, 22, 56, w=18, smoke=False, cap_extra=2)
+    for k in range(6):
+        c.put(75 + int(math.sin(k * 1.3) * 3), 18 - k * 2, "wool", 3 if k < 4 else 2)
+        c.put(76 + int(math.sin(k * 1.3) * 3), 18 - k * 2, "wool", 2)
+    x0, x1 = 8, 167
+    for y in range(102, 116):
+        for x in range(x0 - 3, x1 + 4):
+            k = (y - 102) // 4
+            s = 3 if (x + k * 5) % 12 else 1
+            if (y - 102) % 4 == 0:
+                s = 4
+            elif (y - 102) % 4 == 3:
+                s = 2
+            c.put(x, y, "stone", s)
+    c.rect(x0 - 3, 116, x1 + 3, 116, "stone", 0)
+    c.masonry(x0, 117, x1, 167, ch=5)
+    for px_ in (x0, x1 - 5):
+        c.rect(px_, 117, px_ + 5, 167, "stone", 2)
+        c.rect(px_, 117, px_, 167, "stone", 4)
+    c.rect(x0, 117, x1, 119, "stone", 1)
+    c.rect(34, 126, 118, 131, "post", 2)
+    c.rect(34, 126, 118, 126, "post", 4)
+    c.rect(34, 131, 118, 131, "post", 0)
+    c.rect(37, 132, 115, 167, "wall", 0)
+    for y in range(132, 168):
+        for x in range(37, 116):
+            if (x + y) % 4 == 0:
+                c.put(x, y, "soil", 0)
+    c.rect(78, 140, 112, 167, "stone", 1)
+    c.rect(80, 142, 110, 167, "stone", 2)
+    c.rect(84, 152, 106, 163, "wall", 1)
+    for y in range(152, 164):
+        for x in range(84, 107):
+            d = abs(x - 95) / 11 + (163 - y) / 14
+            s = 5 if d < 0.35 else 4 if d < 0.65 else 3 if d < 0.9 else 2
+            if (x + y) % 5 == 0 and s > 2:
+                s -= 1
+            c.put(x, y, "wall", s)
+    for y in range(160, 168):
+        for x in range(60, 118):
+            if (x + y) % 2 == 0:
+                c.put(x, y, "amber", 1)
+    # soot: dark streaks rising from the bay and the side door over the stone
+    r = np.random.default_rng(3)
+    for sx in list(range(34, 120, 3)) + list(range(142, 160, 3)):
+        n = int(r.integers(4, 13)) if 34 <= sx <= 118 else int(r.integers(3, 8))
+        top = 125 - n if 34 <= sx <= 118 else 140 - n
+        for yy in range(max(117, top), 126 if sx <= 118 else 142):
+            if c.ramp_at(sx, yy) == "stone":
+                c.put(sx, yy, "stone", 0 if (yy - top) % 3 else 1)
+    for sx in range(120, 140, 2):
+        for yy in range(126, 126 + int(r.integers(2, 9))):
+            if c.ramp_at(sx, yy) == "stone":
+                c.put(sx, yy, "stone", 1)
+    anvil(c, 52, 148)
+    c.box(122, 148, 140, 166, ("post", 3), ("post", 1), ("post", 4))
+    c.rect(124, 150, 138, 154, "water", 3)
+    c.rect(124, 150, 138, 150, "water", 5)
+    for yy in (158, 163):
+        c.rect(122, yy, 140, yy, "stone", 1)
+    front_door(c, 144, 166, 14, 26, ("post", 2), ("post", 3), ("post", 1), glass_top=False)
+    for (ox, oy, k) in ((12, 160, 5), (20, 163, 4), (16, 154, 4), (26, 160, 3)):
+        c.disc(ox, oy, k, "stone", 2)
+        c.disc(ox - 1, oy - 1, k - 2, "stone", 3)
+        c.put(ox - 2, oy - 2, "stone", 4)
+    for (ox, oy) in ((14, 162), (23, 161), (19, 156)):
+        c.rect(ox, oy, ox + 1, oy + 1, "amber", 3)
+    bracket_sign(c, 164, 128, "cap", ("post", 3), ("post", 4), 14, ("stone", 1))
+    hat_peg(c, 124, 128, 2)
+    c.outline()
+    return c
+
+
+def inn3():
+    W, H = 240, 232
+    c = C(W, H, 34)
+    # a grand double mound: a broad left hump and a taller right one
+    mound(c, 84, 78, 26, 72, 104, 180, footing=False)
+    mound(c, 172, 66, 6, 58, 100, 180, footing=False)
+    for wx, wy in ((38, 120), (112, 122), (170, 118), (216, 120)):
+        window_round(c, wx, wy, r=6)
+    chimney(c, 58, 10, 66, w=16, cap_extra=2)
+    chimney(c, 188, 0, 50, w=16, cap_extra=2)
+    x0, x1 = 8, 231
+    shingles(c, x0 - 3, x1 + 3, 130, 150, "shingle", 5, 4, 3, scallop=7)
+    c.rect(x0 - 3, 151, x1 + 3, 152, "post", 2)
+    c.rect(x0 - 3, 151, x1 + 3, 151, "post", 4)
+    for y in range(153, 191):
+        for x in range(x0, x1 + 1):
+            s = 5 if (x * 5 + y * 3) % 13 else 4
+            c.put(x, y, "limewash", s)
+    for fx in range(x0, x1 + 1, 28):
+        c.rect(fx, 153, fx + 3, 191, "post", 2)
+        c.rect(fx, 153, fx, 191, "post", 3)
+    c.rect(x0, 153, x1, 155, "post", 2)
+    c.rect(x0, 190, x1, 192, "post", 1)
+    c.rect(x0, 190, x1, 190, "post", 3)
+    for wx in (30, 86, 142, 198):
+        c.box(wx, 160, wx + 17, 182, ("post", 2), ("post", 0))
+        c.rect(wx + 2, 162, wx + 15, 180, "glass", 1)
+        c.rect(wx + 2, 162, wx + 15, 163, "glass", 3)
+        c.rect(wx + 8, 162, wx + 9, 180, "post", 1)
+        c.rect(wx + 2, 170, wx + 15, 171, "post", 1)
+        flower_boxes(c, wx, 181, 18, [("cloth", 4), ("linen", 4), ("gold", 3)])
+    c.planks(x0, 193, x1, 231, "siding", 4, 5, 3, pitch=4)
+    c.rect(x0, 193, x1, 195, "siding", 1)
+    for px_ in (x0, x1 - 5, 60, 172):
+        c.rect(px_, 193, px_ + 5, 231, "post", 3)
+        c.rect(px_, 193, px_, 231, "post", 4)
+        c.rect(px_ + 5, 193, px_ + 5, 231, "post", 1)
+    for wx in (14, 192):
+        c.box(wx, 200, wx + 28, 222, ("post", 2), ("post", 0))
+        c.rect(wx + 2, 202, wx + 26, 220, "glass", 1)
+        for lx in range(wx + 2, wx + 27, 8):
+            c.rect(lx, 202, lx, 220, "post", 1)
+        c.rect(wx + 2, 202, wx + 26, 203, "glass", 3)
+        c.rect(wx + 5, 216, wx + 9, 220, "gold", 3)
+    # the deep porch: a shaded recess, two carved posts and a shingled porch roof
+    c.rect(78, 197, 162, 231, "post", 1)
+    c.planks(80, 199, 160, 231, "siding", 2, 3, 1, pitch=4)
+    front_door(c, 107, 230, 26, 50, ("azure", 2), ("azure", 3), ("azure", 1))
+    c.rect(109, 200, 130, 202, "gold", 3)  # brass door plate, kick plate, studs and handle
+    c.rect(109, 200, 130, 200, "gold", 4)
+    c.rect(109, 224, 130, 229, "gold", 3)
+    c.rect(109, 224, 130, 224, "gold", 4)
+    for yy in range(206, 222, 5):
+        for xx in (111, 128):
+            c.rect(xx, yy, xx + 1, yy + 1, "gold", 4)
+    c.rect(124, 212, 126, 217, "gold", 4)
+    c.rect(78, 232 - 4, 162, 231, "post", 3)  # porch deck
+    c.rect(78, 228, 162, 228, "post", 4)
+    shingles(c, 70, 170, 182, 194, "shingle", 5, 4, 3, scallop=7)
+    c.rect(70, 195, 170, 196, "post", 2)
+    c.rect(70, 195, 170, 195, "post", 4)
+    for fx in range(74, 168, 5):  # carved apron under the roof
+        c.rect(fx, 197, fx + 2, 199 + (fx // 5 % 2) * 2, "post", 3)
+    carved_post(c, 72, 197, 231)
+    carved_post(c, 160, 197, 231)
+    for lx in (96, 142):  # brass lanterns
+        c.rect(lx + 1, 197, lx + 1, 201, "stone", 1)
+        c.box(lx - 2, 202, lx + 4, 210, ("gold", 3), ("gold", 1), ("gold", 4))
+        c.rect(lx, 204, lx + 2, 208, "amber", 3)
+    bracket_sign(c, 66, 202, "toque", ("gold", 3), ("gold", 4), 18, ("cloth", 3))
+    # polished brass trim: the sign bracket, door ring and a bell by the road posts
+    hat_peg(c, 176, 214, 3)
+    bench(c, 4, 222, 24)
+    barrel(c, 192, 218, 12, 13)
+    c.rect(187, 215, 209, 217, "post", 4)
+    c.rect(187, 217, 209, 217, "post", 1)
+    sack(c, 210, 216, 10, 14, "cream", 3)
+    barrel(c, 222, 218, 10, 13)
+    c.rect(219, 214, 231, 216, "post", 4)
+    c.outline()
+    return c
+
+
+def sawmill3():
+    W, H = 240, 208
+    c = C(W, H, 35)
+    # a long low mound
+    mound(c, 100, 94, 44, 74, 104, 150, footing=False)
+    window_round(c, 30, 118)
+    window_round(c, 170, 118)
+    chimney(c, 100, 22, 66, w=12)
+    x0, x1 = 8, 192
+    shingles(c, x0 - 3, x1 + 3, 124, 138, "shingle", 4, 3, 2, scallop=8)
+    c.rect(x0 - 3, 139, x1 + 3, 140, "post", 2)
+    c.rect(x0 - 3, 139, x1 + 3, 139, "post", 4)
+    bargeboard(c, x0 - 3, x1 + 3, 141)
+    c.rect(x0, 148, x1, 207, "wall", 0)
+    for y in range(148, 208):
+        for x in range(x0, x1 + 1):
+            if (x * 3 + y) % 5 == 0:
+                c.put(x, y, "soil", 0)
+    # the house end on the left: planks, a carved door surround and a timber porch
+    c.planks(x0, 148, 66, 207, "siding", 4, 5, 3, pitch=4)
+    door_round(c, 36, 206, ("amber", 3), ("amber", 4), ("amber", 1))
+    for dy in range(176, 207, 4):  # carved dentils up the door surround
+        c.rect(14, dy, 16, dy + 1, "post", 4)
+        c.rect(56, dy, 58, dy + 1, "post", 4)
+    c.rect(14, 170, 58, 172, "post", 2)
+    for dx in range(14, 59, 3):
+        c.put(dx, 173, "post", 1)
+        c.put(dx, 174, "post", 3)
+    shingles(c, 8, 70, 154, 164, "shingle", 4, 3, 2, scallop=8)
+    c.rect(8, 165, 70, 166, "post", 2)
+    bargeboard(c, 8, 70, 167)
+    # open workshop on the right
+    for sy in (172, 178):
+        c.rect(78, sy, 150, sy + 6, "post", 2)
+    c.rect(70, 182, 150, 188, "post", 2)
+    c.rect(70, 182, 150, 182, "post", 4)
+    c.rect(70, 189, 150, 192, "post", 1)
+    c.rect(78, 170, 160, 181, "bark", 3)
+    c.rect(78, 170, 160, 170, "bark", 5)
+    c.rect(156, 170, 160, 181, "dirt", 3)
+    c.disc(116, 170, 11, "stone", 3)
+    c.ring(116, 170, 10, "stone", 4)
+    c.disc(116, 170, 2, "stone", 1)
+    for k in range(12):
+        a = k * math.pi / 6
+        c.put(round(116 + 11.5 * math.cos(a)), round(170 + 11.5 * math.sin(a)), "stone", 4)
+    for px_ in (66, 106, 150, x1 - 5):
+        carved_post(c, px_, 148, 207)
+    c.rect(66, 148, x1, 153, "post", 2)
+    c.rect(66, 148, x1, 148, "post", 4)
+    c.rect(66, 153, x1, 153, "post", 0)
+    for k in range(10):  # pierced trim along the front beam
+        c.rect(72 + k * 12, 150, 75 + k * 12, 151, "post", 4)
+    for row, n in enumerate((4, 5, 3)):
+        for k in range(n):
+            logs_end(c, 80 + k * 8 + row * 4, 202 - row * 7, 4)
+    c.rect(124, 190, 188, 205, "siding", 5)
+    for y in range(190, 206, 3):
+        c.rect(124, y, 188, y, "siding", 3)
+    c.rect(124, 190, 188, 190, "siding", 7)
+    c.rect(124, 205, 188, 205, "siding", 1)
+    c.rect(124, 190, 124, 205, "siding", 1)
+    c.rect(188, 190, 188, 205, "siding", 1)
+    for y in range(120, 208):
+        for x in range(196, 240):
+            s = 3 if (x + y // 2) % 5 else 4
+            if (x * 7 + y * 3) % 17 == 0:
+                s = 6
+            c.put(x, y, "water", s)
+    c.rect(196, 120, 196, 207, "stone", 1)
+    c.rect(197, 120, 198, 207, "stone", 2)
+    wcx, wcy, wr = 216, 172, 28
+    c.disc(wcx, wcy + 6, wr - 4, "water", 2)
+    c.ring(wcx, wcy, wr, "post", 1)
+    c.ring(wcx, wcy, wr - 1, "post", 3)
+    c.ring(wcx, wcy, wr - 12, "post", 2)
+    for k in range(12):
+        a = k * math.pi / 6
+        c.line(wcx, wcy, round(wcx + (wr - 1) * math.cos(a)), round(wcy + (wr - 1) * math.sin(a)), "post", 2)
+        pxx, pyy = round(wcx + wr * math.cos(a)), round(wcy + wr * math.sin(a))
+        c.rect(pxx - 2, pyy - 2, pxx + 2, pyy + 2, "post", 4 if k % 2 else 3)
+    c.disc(wcx, wcy, 4, "post", 1)
+    c.disc(wcx, wcy, 2, "stone", 3)
+    for k in range(9):
+        c.put(wcx - 9 + k * 2, wcy + wr + 1 + (k % 2), "water", 7)
+    hat_peg(c, 62, 190, 2)
+    bracket_sign(c, 100, 112, "wide", ("post", 3), ("post", 4), 14, ("cloth", 3))
+    c.outline()
+    return c
+
+
+def gardener3():
+    c = C(BW, BH, 41)
+    mound(c, 56, 50, 12, 46, 62, 84)
+    # roof garden: tilled rows and a few flowers on top of the mound
+    for k, y in enumerate((20, 27, 34, 41)):
+        for x in range(20, 94):
+            if c.ramp_at(x, y) == "turf" and c.ramp_at(x, y + 2) == "turf":
+                c.put(x, y, "soil", 3)
+                c.put(x, y + 1, "soil", 3)
+                c.put(x, y + 2, "soil", 1)
+                if x % 5 == k % 5:
+                    c.put(x, y - 2, "crop", 4)
+                    c.put(x, y - 1, "crop", 3)
+                    c.put(x + 1, y - 1, "crop", 4)
+                if x % 9 == 4 and k % 2:
+                    c.put(x, y - 2, "bloom", 1 + (x // 9) % 2)
+    chimney(c, 86, 4, 34, w=8)
+    window_round(c, 22, 72, flower_box=[("cloth", 4), ("gold", 3), ("linen", 4)])
+    window_round(c, 90, 72, flower_box=[("azure", 3), ("cloth", 4), ("gold", 3)])
+    door_round(c, 56, 84, ("cloth", 3), ("cloth", 4), ("cloth", 1))
+    hat_peg(c, 70, 66, 2)
+    for k in range(3):  # vegetable patch at the left
+        y = 90 + k * 4
+        c.rect(4, y, 28, y + 2, "soil", 3)
+        c.rect(4, y + 2, 28, y + 2, "soil", 1)
+        for x in range(6, 28, 5):
+            c.put(x, y - 1, "crop", 4)
+            c.put(x + 1, y - 1, "crop", 3)
+            c.put(x, y, "crop", 2)
+    for fx in (68, 90):  # two cold frames by the door: a low box under a slanted pane
+        c.rect(fx, 88, fx + 17, 96, "post", 3)
+        c.rect(fx, 96, fx + 17, 96, "post", 1)
+        for k in range(8):
+            c.rect(fx + 1, 87 - k // 3 + 3, fx + 16, 87 - k // 3 + 3, "glass", 1 + (k % 2))
+        c.rect(fx, 84, fx + 17, 84, "post", 4)
+        c.rect(fx + 1, 85, fx + 16, 90, "glass", 1)
+        c.rect(fx + 1, 85, fx + 16, 85, "glass", 3)
+        c.rect(fx + 8, 85, fx + 8, 90, "post", 3)
+        c.rect(fx + 2, 91, fx + 15, 93, "crop", 3)
+    c.rect(100, 98, 104, 100, "stone", 3)
+    for k in range(4):
+        c.rect(52 + (k % 2) * 4, 90 + k * 3, 60 + (k % 2) * 4, 91 + k * 3, "stone", 3)
+    c.outline()
+    return c
+
+
+def retired3():
+    c = C(BW, BH, 42)
+    mound(c, 56, 52, 36, 62, 68, 86, footing=False)
+    # a deep sunk house: grass banked up the front, moss on turf
+    r = np.random.default_rng(9)
+    for _ in range(150):
+        x, y = int(r.integers(6, 106)), int(r.integers(38, 70))
+        if c.ramp_at(x, y) == "turf":
+            c.disc(x, y, float(r.choice([1, 2, 2])), "leaf", int(r.choice([2, 3, 3])))
+    for x in range(4, 108):
+        for y in range(80, 88):
+            if y - 80 > 2 * math.sin(x * 0.4) + 2 and 0 <= y < c.h:
+                c.put(x, y, "grass", 2 if (x + y) % 3 else 3)
+    window_round(c, 22, 74)
+    window_round(c, 88, 74)
+    chimney(c, 28, 20, 52, w=8)
+    door_round(c, 56, 86, ("azure", 2), ("azure", 3), ("azure", 1))
+    hat_peg(c, 74, 72, 1)
+    for px_ in (37, 75):
+        c.rect(px_, 62, px_ + 2, 90, "post", 3)
+        c.rect(px_, 62, px_, 90, "post", 4)
+        c.rect(px_ + 2, 62, px_ + 2, 90, "post", 1)
+    shingles(c, 32, 82, 54, 62, "roof", 4, 3, 2)
+    c.rect(32, 63, 82, 64, "post", 2)
+    c.rect(32, 63, 82, 63, "post", 4)
+    c.rect(36, 90, 80, 94, "post", 3)
+    c.rect(36, 90, 80, 90, "post", 4)
+    c.rect(36, 94, 80, 94, "post", 1)
+    for x in (40, 68):
+        c.rect(x + 1, 76, x + 2, 88, "post", 2)
+        c.rect(x + 1, 76, x + 1, 88, "post", 3)
+        c.rect(x + 2, 85, x + 10, 86, "post", 3)
+        c.rect(x + 10, 76, x + 10, 86, "post", 2)
+        c.line(x - 1, 92, x + 4, 94, "post", 1)
+        c.line(x + 4, 94, x + 10, 94, "post", 1)
+        c.line(x + 10, 94, x + 13, 91, "post", 1)
+        c.rect(x + 2, 82, x + 8, 84, "cloth", 3)
+    c.rect(92, 80, 93, 102, "post", 2)
+    c.rect(108, 80, 109, 102, "post", 2)
+    c.line(93, 81, 108, 83, "stone", 3)
+    for x, col in ((95, ("linen", 4)), (99, ("cloth", 3)), (103, ("linen", 3))):
+        c.rect(x, 83, x + 3, 90, *col)
+        c.rect(x, 83, x + 3, 83, "linen", 2)
+        c.rect(x + 3, 84, x + 3, 90, col[0], max(1, col[1] - 2))
+    # an old crooked tree at the left corner, and a trim hedge
+    for k in range(26):
+        tx = 12 + int(5 * math.sin(k * 0.22)) - k // 6
+        c.rect(tx, 100 - k, tx + 4, 100 - k, "bark", 3 if k % 3 else 2)
+    c.line(8, 78, 2, 70, "bark", 2)
+    c.line(9, 80, 22, 70, "bark", 2)
+    for (cx, cy, rad) in ((4, 66, 7), (16, 62, 9), (26, 70, 6), (8, 76, 6)):
+        c.disc(cx, cy, rad, "leaf", 3)
+        c.disc(cx - 2, cy - 2, rad - 3, "leaf", 4)
+    c.rect(4, 100, 20, 100, "bark", 1)
+    for x in range(30, 90):  # the hedge, clipped square
+        c.rect(x, 97, x, 102, "leaf", 3 if (x // 3) % 2 else 4)
+    c.rect(30, 97, 89, 97, "leaf", 5)
+    c.rect(30, 102, 89, 102, "leaf", 1)
+    c.outline()
+    return c
+
+
+def young3():
+    c = C(BW, BH, 43)
+    mound(c, 24, 20, 32, 56, 64, 86, footing=False)  # a lopsided pair: a low hump left,
+    mound(c, 48, 26, 18, 52, 64, 86, footing=False)  # a taller one right
+    c.masonry(8, 80, 72, 86, ch=3)
+    window_round(c, 16, 72, r=4)
+    window_round(c, 62, 72, r=4)
+    crooked_chimney(c, 40, 4, 40, w=8, lean=0.18)
+    # a small door, patched with a bright plank and a board across the foot
+    door_round(c, 40, 86, ("gold", 3), ("gold", 4), ("gold", 1))
+    c.rect(34, 80, 40, 86, "cloth", 3)
+    c.rect(34, 80, 40, 80, "cloth", 4)
+    c.line(34, 86, 40, 80, "post", 1)
+    c.rect(32, 70, 33, 71, "stone", 1)
+    hat_peg(c, 54, 66, 3)
+    # the lean-to of odd planks
+    c.rect(78, 54, 110, 92, "post", 1)
+    r = np.random.default_rng(4)
+    x = 80
+    while x < 109:
+        w = int(r.integers(3, 6))
+        ramp, step = [("siding", 4), ("siding", 5), ("post", 3), ("wall", 3), ("siding", 3), ("amber", 2)][int(r.integers(0, 6))]
+        top = 62 + int(r.integers(0, 3)) - (x - 80) // 8
+        c.rect(x, top, min(x + w - 2, 109), 92, ramp, step)
+        x += w
+    shingles(c, 74, 112, 50, 60, "shingle", 5, 4, 2)
+    c.rect(78, 61, 111, 62, "post", 1)
+    c.rect(82, 70, 104, 90, "wall", 0)
+    c.rect(82, 70, 104, 71, "post", 1)
+    c.line(86, 90, 86, 74, "stone", 3)
+    c.rect(85, 72, 87, 74, "stone", 4)
+    c.line(96, 90, 98, 74, "post", 3)
+    c.rect(96, 72, 100, 73, "stone", 3)
+    c.box(52, 88, 74, 94, ("post", 3), ("post", 1), ("post", 4))
+    c.line(52, 92, 42, 96, "post", 2)
+    c.line(52, 93, 42, 97, "post", 2)
+    for wx in (58, 70):
+        c.disc(wx, 98, 4, "post", 1)
+        c.disc(wx, 98, 2.5, "post", 3)
+        c.put(wx, 98, "stone", 3)
+    for x in (54, 61):
+        c.rect(x, 86, x + 5, 88, "crop", 3)
+    crate(c, 80, 92, 10, 9)
+    crate(c, 91, 92, 10, 9)
+    crate(c, 85, 84, 10, 8)
+    crate(c, 102, 94, 8, 7)
+    c.outline()
+    return c
+
+
+def mb3():
+    made = {"brimmer-inn": inn3(), "brimmer-sawmill": sawmill3(), "brimmer-store": store3(),
+            "brimmer-hatter": hatter3(), "brimmer-smithy": smithy3(), "brimmer-gardener": gardener3(),
+            "brimmer-retired": retired3(), "brimmer-young": young3()}
+    im = {}
+    for name, c in made.items():
+        im[name] = rgba(c.a)
+        im[name].save(os.path.join(OUT, name.replace("brimmer-", "mb3-") + ".png"))
+    sheet_set(3, "mb3-brimmer-variety-3x.png", [
+        [("inn 14x10", im["brimmer-inn"]), ("sawmill and carpenter 14x10", im["brimmer-sawmill"]),
+         ("general store 10x8", im["brimmer-store"]), ("hatter 10x8", im["brimmer-hatter"])],
+        [("smithy 10x8", im["brimmer-smithy"]), ("gardener 6x5", im["brimmer-gardener"]),
+         ("retired 6x5", im["brimmer-retired"]), ("young adults 6x5", im["brimmer-young"])],
+    ], fs=8)
+    street([im["brimmer-store"], im["brimmer-hatter"], im["brimmer-smithy"], im["brimmer-retired"],
+            im["brimmer-young"]], 3, "mb3-street-3x.png")
+
+
 def kit():
     c = C(150, 64, 5)
     mound(c, 30, 28, 4, 22, 34, 56, windows=[])
@@ -2163,7 +2802,7 @@ def sheet_set(scale, name, cols_layout, fs=10):
     sheet.save(os.path.join(REVIEW, name))
 
 
-def street(items, scale):
+def street(items, scale, name="mb1-street-3x.png"):
     gap = 14
     W = sum(i.width for i in items) + gap * (len(items) + 1)
     top = max(i.height for i in items)
@@ -2189,7 +2828,7 @@ def street(items, scale):
         place(sheet, img, x, top - img.height)
         x += img.width + gap
     sheet = sheet.resize((W * scale, H * scale), Image.NEAREST)
-    sheet.save(os.path.join(REVIEW, "mb1-street-3x.png"))
+    sheet.save(os.path.join(REVIEW, name))
 
 
 def mb2(imgs, cot):
@@ -2244,7 +2883,7 @@ def main():
     cot = rgba(px.read_indexed(os.path.join(ROOT, "art-source", "objects", "cottage.png")))
     layout = [
         [("farm cottage (approved)", cot), ("gardener burrow 6x5", imgs["burrow-gardener"]),
-         ("retired couple 6x5", imgs["burrow-retired"]), ("young adults 6x5", imgs["burrow-young"])],
+         ("retired 6x5", imgs["burrow-retired"]), ("young adults 6x5", imgs["burrow-young"])],
         [("general store 10x8", imgs["shop-store"]), ("smithy 10x8", imgs["shop-smithy"]),
          ("hatter 10x8", imgs["shop-hatter"])],
         [("inn 14x10", imgs["shop-inn"]), ("sawmill and carpenter 14x10", imgs["shop-sawmill"])],
@@ -2254,6 +2893,7 @@ def main():
     street([imgs["shop-store"], imgs["shop-hatter"], imgs["shop-smithy"], imgs["burrow-gardener"]], 3)
     mb2(imgs, cot)
     mb2b(imgs, cot)
+    mb3()
     print("wrote", sorted(os.listdir(OUT)))
 
 

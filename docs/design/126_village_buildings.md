@@ -190,3 +190,33 @@ Judgement calls:
 - **Library:** L1, the pitched stone roof with a carved gable and a banded arched door.
 - **Farm home:** parked; picked up again after the village houses (A, B, D and E stay on the
   table).
+
+### Mock-ups MB3 (2026-12-06)
+
+Household variety by trade and wealth, rough, by `scripts/art/mock_buildings.py` (pictures
+`mb3-*.png` in `art-source/build/mock/buildings/`, not committed). Review sheets in
+`art-source/build/review/`: `mb3-brimmer-variety-3x.png` (all eight, true relative sizes) and
+`mb3-street-3x.png` (store, hatter, smithy, retired and young adults burrows on a packed earth
+road). Same palette and ramps as MB1, same lots, still one people (turf, round windows, round
+doors, hat pegs; no green doors).
+
+- **Inn:** a double mound (broad left hump, taller right), two kitchen chimneys, the tall timber
+  front kept, a deep porch with carved posts and a shingled porch roof, brass door plate, studs,
+  handle, lanterns and sign.
+- **General store:** tall neat round mound, two chimneys, hung tile front, the bay window of
+  goods and a Help Wanted strip on the board.
+- **Hatter:** painted bays in bright colours, painted round window frames, flower boxes, striped
+  awning, hats on two shelves, stands, pegs and outside; tidy rounded mound.
+- **Smithy:** low heavy mound with stones showing through the turf, soot streaks over the open
+  forge bay, squat stone chimney.
+- **Sawmill and carpenter:** long low mound, carved posts, pierced bargeboards, carved door
+  surround on a timber porched house end at the west, the wheel block at the east edge.
+- **Gardener:** roof garden rows on the mound, cold frames by the door, vegetable patch.
+- **Retired couple:** low, mossy, sunk into banked grass, rocking chair porch, washing line,
+  crooked old tree and a clipped hedge.
+- **Young adults:** cramped lopsided double hump, patched door, crooked chimney, lean-to of odd
+  planks, hand cart, crates.
+
+Judgement calls: the gardener's rows read a little red-brown; the retired tree hides one window;
+the sawmill house end is crowded; the store's tiles are the roof ramp, so tile and roof match.
+Rough only, no shape pass.
