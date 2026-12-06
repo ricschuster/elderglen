@@ -464,3 +464,23 @@ Left: the winter roof cap is a broad flat white slab with little form; the earth
 sliver beside the timber (x 232 to 237) is untouched; no snow on the carved apron or the round
 window ledges; the tufts are regular at 3x and could take a hand pass; the key frame's oak at the
 inn's right and the tree clumps still need the town build's tree plan.
+
+### Built: IN1c winter hand pass, locked (2026-12-06)
+
+The owner approved the inn spring look and asked for two fixes to the winter picture, done by
+hand with `px` in a scratch script (not committed). Only `art-source/objects/inn-winter.png`
+changed (240x232, anchor unchanged), plus the re-exported `art/buildings/buildings-winter.png`.
+Review picture (not committed): `art-source/build/review/in1c-inn-3x.png`, spring and winter
+side by side at 3x.
+
+- **Mounds:** both turf mounds are now mostly under a thick drifted snow cover. It is shaded as a
+  dome lit from the upper left, with soft drift ridges, a blue-grey shade band on the right of
+  the right hump and where it overlaps the left hump, and a soft blue lower edge. Turf shows only
+  on the steepest outer flanks and in a ragged band at the bottom where the sod overhangs the
+  earth. Snow banks lie round both chimney feet. The earth band stays bare.
+- **Front roof:** the flat white slab is now a drifted cap, thick at the top and uneven along its
+  lower edge, with a blue shade edge. Below it the shingle courses show, with snow lying on the
+  ledge of each course in broken runs. The eave has a scalloped overhang with a shadow under it
+  and short icicles. The porch roof has the same treatment, smaller.
+
+The inn is locked: spring and winter pictures are the source, no further passes planned.
