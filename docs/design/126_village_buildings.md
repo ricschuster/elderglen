@@ -183,3 +183,10 @@ Judgement calls:
 - In D the roof is all turf and loses the thatch eyebrow's warmth; E keeps thatch on the front
   but its bank is 224 px wide, much larger than the 160 px cottage.
 - The library sheet's scale reference is the hatter shop (10 by 8).
+
+### Owner's look at MB2b (2026-12-06)
+
+- **Long Table:** the 16 tile hall with the lower roof is approved (both states).
+- **Library:** L1, the pitched stone roof with a carved gable and a banded arched door.
+- **Farm home:** parked; picked up again after the village houses (A, B, D and E stay on the
+  table).
