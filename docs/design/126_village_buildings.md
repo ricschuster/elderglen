@@ -1,66 +1,82 @@
 # 126 Village buildings (draft)
 
 The owner ruled on 2026-12-06 that every Hearthwell building gets a shape of its own, not the
-farm cottage tinted (note 125, key frame 2, question 3). This note lists the 12 buildings,
-one shape each, for the owner's rulings before any art is drawn. Lots, doors and footprints
-are note 77 ("Buildings and doors", "Built status"); people are note 20. Names stay role
+farm cottage tinted (note 125, key frame 2, question 3). A second ruling the same day sets the
+direction: **a building's look follows the people who live in it, in line with the lore.**
+Buildings where that is not clear (general purpose ones) are discussed with the owner first.
+
+Lots, doors and footprints are note 77 ("Buildings and doors", "Built status"); households and
+races are note 20; the peoples are note 9 ("The valley folk", "Other peoples"). Names stay role
 labels (#136).
 
-## Rules for the whole set
+## Who builds how (from the lore)
 
-- **One village, one hand:** the version 10 look (note 117) and colour version 3 (note
-  125). The farm cottage's thatch on cob is the home style; the other materials are added
-  where a trade calls for them, so the street reads as one place with a few landmarks.
-- **Materials kit, shared:** thatch, cob (limewash in a few tints), dressed stone, field
-  stone, slate, timber frame with daub, weatherboard, shingle. Each is one ramp set in the
-  palette, drawn once as a swatch and reused, so twelve buildings cost less than twelve
-  drawings from nothing.
-- **Shared parts:** doors (plank, round, double), windows (small, mullioned, shop bay),
-  chimneys, signs on brackets, porches and steps. Drawn once, placed per building.
-- **Fits the lot:** the picture's footprint is the lot from note 77; height grows upward
-  only. Every door stays on the lot's bottom row (all face south).
-- **Landmarks:** three buildings stand out by size and silhouette: the hall, the inn and the
-  sawmill (wheel). The shops are mid size; the burrows the smallest.
-- **Seasons and tiers:** season variants as the farm cottage (snow, light). No building
-  changes with progress except as the story already says (none listed today).
+- **Brimmers (halflings), 21 of the 30:** "every Brimmer home is a burrow" (note 41, decision
+  4; note 9). A burrow is dug into a bank: a turf mound roof, a round door in our own colours
+  with a hat peg beside it, small round windows, a chimney poking out of the turf. No Tolkien
+  specifics (no green round door, nothing from the books or films; note 41). They are a homely,
+  hospitable people who keep favour ledgers and wear a hat for every trade, so a trade shows
+  on the front: a sign shaped like the trade's hat, goods on show, a bench for guests.
+- **Brimmer shop and home (proposed):** town lots are flat, so a shop family's building is a
+  **built shopfront in front of a burrow**: a low timber or stone frontage with the shop window
+  and door at the street, and behind it a raised turf bank holding the home, with its round
+  windows and chimney on the mound. One rule makes six buildings read as one people's town,
+  and each frontage is free to show its trade.
+- **The elf healer:** an ancient people, stewards of land and creatures, fond of gardens,
+  music and weaving (note 9). Her house grows rather than is built: pale timber with curved
+  lines, living plants trained over it, a walled herb garden, woven screens. The one building
+  in town that looks grown.
+- **The dwarf librarian:** the dwarves are stonekeepers who built the road's bridges and
+  stonework, and smiths and lamp makers (note 9). His library is fine dwarf masonry: dressed
+  stone, a carved lintel, a lamp by the door that stays lit. Square, solid and exact among the
+  rounded burrows.
+- **Humans are visitors only** (note 20): no human home. Tall road folk need tall doors only
+  where they are served: the inn, the store counter, the Outpost and the hall.
+- **The kingdom's leftovers:** the Long Table was the kingdom's waystation (note 9, the
+  premise), built by and for road folk before the dark lord; the valley folk are the
+  kingdom's servants' descendants. Old kingdom stone, larger in scale than anything Brimmer,
+  is the look of the past.
+- **The farm cottage** (thatch on cob, approved 2026-11-30 and 2026-12-05) is Oriel's, a
+  gardener who went adventuring. Note 41 decision 1 called the player's home a burrow; the
+  approved art is a cottage. Flagged for the owner, not changed here.
 
 ## The list
 
 Footprints in tiles (width by depth), from note 77.
 
-| Building | Lot | Shape and roof | Walls | Marks of its trade |
-| --- | --- | --- | --- | --- |
-| General store | 10 by 8 | Two storeys, long gabled slate roof, end chimney | Dressed stone ground floor, timber frame above | Wide shop bay window with goods on show, a hanging sign, crates and sacks by the door, the Help Wanted board on the wall (note 50) |
-| Healer | 10 by 8 | One and a half storeys, steep thatch with one dormer | Cob, pale green wash | Herb beds and a drying rack in a fenced front plot, bundles of herbs under the eaves, a lantern by the door |
-| Inn and kitchen | 14 by 10 | Largest home building: two storeys, an L shape with a wing, two chimneys, slate | Timber frame with daub over a stone ground floor | Big hanging sign, benches and a barrel table out front, a kitchen chimney with smoke all day, a lit window band in the evening |
-| Library | 10 by 8 | Tall single hall with a steep stone gable to the street, one round window high in the gable | Dressed stone | Tall narrow windows, a stone step, a book sign; the quietest building, little yard clutter |
-| Smithy and mender | 10 by 8 | Low and wide, open fronted forge bay under a lean-to, a big squat chimney | Field stone, slate | Anvil and quench tub in the bay, the forge glow, an ore and coal pile, horseshoes on the wall |
-| Hatter's shop | 10 by 8 | Narrow and tall, two storeys with a jettied (overhanging) upper floor, a crooked gable | Timber frame, a bright wash (the town's one strong colour) | A hat shaped hanging sign, a shop bay with hats on stands, striped awning |
-| Sawmill and carpenter | 14 by 10 | Long barn with a high open gable door, shingle roof, the mill wheel on the river side | Weatherboard on a stone base | The wheel (moving), log stacks and planks in the yard, a sawhorse, the farm's woodpile kit |
-| The Outpost | 12 by 8 | Squat, solid, a small tower or raised corner, flat leaded or low slate roof | Field stone, heavy timber lintels | The road news board on its wall (notes 57, 65), the stall yard below (trader days), a flag or banner on the tower |
-| The Long Table (hall) | 14 by 10 | The biggest roof in town: a long, low hall under a deep thatch hip, a timber porch along the front | Cob on a stone plinth, the oldest look | Long benches on the porch, the bundle notice by the door, lanterns along the eaves; reads as "an old inn on the road" (note 77) |
-| Gardener's burrow | 6 by 5 | Built into a grassy bank: turf roof, only the front shows | Field stone front | Round green door, a vegetable patch and flower boxes, a bench |
-| Retired couple's burrow | 6 by 5 | Built into a bank, turf roof, a little porch | Field stone front | Round red door, rocking chairs, a washing line, a cat basket |
-| Young adults' burrow | 6 by 5 | Built into a bank, turf roof, a lean-to shed beside it | Field stone front, patched | Round blue door, bikes or a cart, a tidy mess of tools and crates |
+| Building | Lot | Who lives or works there | Proposed look |
+| --- | --- | --- | --- |
+| General store | 10 by 8 | Store keeper's household, 3 Brimmers; the gardener works here | Shopfront and burrow. Wide timber frontage with a bay window of goods, crates and sacks, the Help Wanted board (note 50); the home mound behind with two round windows |
+| Smithy and mender | 10 by 8 | The smith, a Brimmer | Shopfront and burrow. A stone forge front with an open bay (anvil, quench tub, glow), a squat stone chimney rising through the turf; ore and coal by the door |
+| Hatter's shop | 10 by 8 | Hat-maker and sibling, Brimmers | Shopfront and burrow. The town's brightest frontage, a hat shaped sign, hats on stands in the window, a striped awning; the most hats of any Brimmer front |
+| Inn and kitchen | 14 by 10 | Inn keeper's family, 3 Brimmers; two young adults work here; the courier (human) lodges here | Shopfront and burrow, the largest: a two storey timber front tall enough for road folk (the town's guest house), benches and a barrel table outside, the family's burrow and the kitchen chimney in the big mound behind |
+| Sawmill and carpenter | 14 by 10 | Carpenter's household, 3 Brimmers | Shopfront and burrow. A long open timber workshop at the river with the mill wheel, log stacks and planks in the yard; the family burrow in the bank behind. Carpenters build: the best joinery in town |
+| Gardener's burrow | 6 by 5 | The gardener, a Brimmer | A plain burrow in a grassy bank. Round door, vegetable patch, flower boxes, a bench |
+| Retired couple's burrow | 6 by 5 | Two retirees and the grandchild, Brimmers | A plain burrow with a porch. Round door, rocking chairs, a washing line |
+| Young adults' burrow | 6 by 5 | Two young adults, Brimmers | A plain burrow with a lean-to shed. Round door, a hand cart, crates and tools |
+| Healer | 10 by 8 | The healer, an elf | Grown elf house (above): pale curved timber, plants over it, a walled herb garden |
+| Library | 10 by 8 | The librarian, a dwarf | Dwarf masonry (above): dressed stone, carved lintel, an always lit lamp |
+| The Outpost | 12 by 8 | The hall steward (a Brimmer, lives here); the courier and the secret wardens gather here | **To discuss** |
+| The Long Table (hall) | 14 by 10 | Nobody; the reeve opens it | **To discuss** |
 
-## Build order (proposed)
+## To discuss with the owner
 
-1. **Materials kit and shared parts** (swatches, doors, windows, chimneys, signs).
-2. **Landmarks first:** the hall, the inn, the sawmill. They are seen most and set the scale.
-3. **The square's neighbours:** library, general store, healer.
-4. **The rest:** smithy, hatter, Outpost, the three burrows (one burrow drawn, two varied by
-   door colour and yard).
+1. **The Long Table:** the kingdom's old waystation, an inn and granary on the road, restored
+   by the bundles. Options: old kingdom stone, tall and long, partly ruined at the start and
+   whole again as bundles finish (lore led); or a Brimmer built hall (a great burrow under one
+   mound) that grew on the old site.
+2. **The Outpost:** the carrier post of the Dawn Carriers, the secret wardens (unexplained in
+   ring 1), where a Brimmer lives as postmaster. Options: a sturdy road station from the
+   kingdom's time, stone with a small watch tower (hints at the wardens); or a Brimmer
+   shopfront and burrow like the shops, the wardens hidden in plain sight.
+3. **The inn's front:** built tall for road folk (as drafted) or Brimmer scale like the rest.
+4. **Shop and home:** the shopfront in front of a burrow (drafted), or each shop wholly a
+   burrow in a raised bank (rounder town, less room to show trades).
+5. **The farm cottage and note 41:** keep the approved cottage as Oriel's house (note 41
+   decision 1 updated), or plan a burrow home for the player.
 
-Each building is a seed picture, then a shape pass (`docs/agent-workflow.md`), then the
-owner's look. The village build (note 125 key frame 2 table) places them on the lots.
+## Mock-ups
 
-## Open questions for the owner
-
-1. **The list above:** a shape per building as drafted, or changes to any row.
-2. **The burrows:** built into a grassy bank with a turf roof and a round door (note 77 sets
-   the round door). The alternative is a small free standing cottage like the farm's low one.
-3. **Stone or slate share:** the draft has five buildings in stone or slate and seven in
-   thatch, cob or timber. More stone reads more like a market town; more thatch more like a
-   village.
-4. **Interiors:** this note covers outsides only; interiors stay the placeholder shells
-   (note 58) until their own note.
+Rough mock-ups come before any seed picture: silhouettes and materials in the game palette,
+each on its lot, to judge the town as a set. Then seeds, shape passes and the owner's look, one
+building at a time, landmarks first.
