@@ -691,6 +691,19 @@ def crop_art():
     write("items", "items-crops", px.to_rgba(sheet, pal), (16, 16), [k for k, _ in icons])
 
 
+def tool_icons():
+    """art/items/items-tools (note 115, package I1), once, on the `home` palette: every
+    art-source/icons-tools/icon-*.png, 16 by 16 cells, in key order."""
+    global SEASON
+    SEASON = "spring"
+    pal = px.variant_palette("home")
+    d = os.path.join(SRC, "icons-tools")
+    keys = sorted(f[:-4] for f in os.listdir(d) if f.startswith("icon-") and f.endswith(".png"))
+    pics = [px.read_indexed(os.path.join(d, k + ".png")) for k in keys]
+    sheet, _ = pack(pics, (16, 16))
+    write("items", "items-tools", px.to_rgba(sheet, pal), (16, 16), keys)
+
+
 def ui_art():
     """art/ui/ui.png (note 124, package U2), once, on the `home-ui` palette (the ungraded
     home ramps): every UI piece at the top left of a cell as big as the largest, its own
@@ -767,6 +780,7 @@ def main():
     people()
     pets()
     crop_art()
+    tool_icons()
     seed_packets()
     ui_art()
 
