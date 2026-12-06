@@ -177,11 +177,11 @@ describe("the cottage by house tier (note 125 step 6 A4)", () => {
     const names = (t: number) => cottageOverlays(t).map((o) => o.name);
     expect(names(0)).toEqual([]);
     expect(cottageOverlays(1)).toEqual([
-      { name: "chimney2", x: 46, y: 44 },
+      { name: "chimney2", x: 34, y: 46 },
       { name: "windowbox", x: 111, y: 126 },
     ]);
     expect(cottageOverlays(2)).toEqual([
-      { name: "chimney2", x: 46, y: 2 },
+      { name: "chimney2", x: 34, y: 4 },
       { name: "windowbox", x: 111, y: 126 },
     ]);
     expect(names(3)).toEqual(["chimney2", "windowbox", "hatch", "plinth"]);
@@ -193,11 +193,11 @@ describe("the cottage by house tier (note 125 step 6 A4)", () => {
     expect(cottageSmokeSpots(0)).toEqual([{ x: 106, y: 43 }]);
     expect(cottageSmokeSpots(1)).toEqual([
       { x: 106, y: 43 },
-      { x: 51, y: 43 },
+      { x: 38, y: 45 },
     ]);
     expect(cottageSmokeSpots(2)).toEqual([
       { x: 106, y: 1 },
-      { x: 51, y: 1 },
+      { x: 38, y: 3 },
     ]);
     expect(cottageSmokeSpots(3)).toEqual(cottageSmokeSpots(2));
   });

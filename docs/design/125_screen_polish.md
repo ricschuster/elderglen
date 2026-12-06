@@ -780,6 +780,18 @@ argument (`cottage-tiers-ingame.mjs <out> summer day`); images `c1-yard-items.pn
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
 this note copies a Stardew number.
 
+### CH1 built (2026-12-06)
+
+The owner's ruling: the second chimney moves left and gets smaller. `cottage-chimney2.png` (and
+its winter sibling) is redrawn at 9 by 23 (was 11 by 29): a stone shaft of five courses with
+the flue cap and the thatch foot redrawn at the new size, the winter snow cap kept as before.
+It moved 12 px left on both pictures and sits 2 px lower than a straight move would put it, so
+its foot stays on the thatch: tall picture (tiers 2 and 3) spot (34, 4), smoke (38, 3); low
+picture (tiers 0 and 1) spot (34, 46), smoke (38, 45). The main chimney is unchanged. Nothing
+else read the old rect; `COTTAGE_TIER_SPOTS` and `COTTAGE_LOW`, the tests and
+`cottage2-spec.json` carry the new numbers. Review: `art-source/build/review/cottage-tiers.png`
+and `ch1-chimney-before-after-4x.png`.
+
 ### Key frame 1 updated (step 6)
 
 Rerun for the step 6 cottage and tree masses (K1 to K9), two frames from the game at 10:00,
