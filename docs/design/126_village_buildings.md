@@ -303,3 +303,8 @@ for the ruin's rubble outline against the plinth (the heaps are close in tone to
   (LT2, then its shape pass LT2b).
 - The lot grows west. The island avenue (x 87 to 89) moves a few tiles west to make room;
   the town plan (which building goes where) is still open.
+
+### Owner's look at LT1b (2026-12-06)
+
+The shaped Long Table (`lt1b-long-table-3x.png`, both states, spring and winter) is
+approved. The PNGs are the source; the seed stays frozen.
