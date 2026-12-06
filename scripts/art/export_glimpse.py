@@ -727,6 +727,20 @@ def tool_icons():
     write("items", "items-tools", px.to_rgba(sheet, pal), (16, 16), keys)
 
 
+def forage_icons():
+    """art/nature/nature-forage (note 115, package I2), once, on the `home` palette: every
+    art-source/icons-forage/forage-*.png, 16 by 16 cells, in key order. The picture lies on
+    the ground and is the pack icon, so it is the same key and sheet as before."""
+    global SEASON
+    SEASON = "spring"
+    pal = px.variant_palette("home")
+    d = os.path.join(SRC, "icons-forage")
+    keys = sorted(f[:-4] for f in os.listdir(d) if f.startswith("forage-") and f.endswith(".png"))
+    pics = [px.read_indexed(os.path.join(d, k + ".png")) for k in keys]
+    sheet, _ = pack(pics, (16, 16))
+    write("nature", "nature-forage", px.to_rgba(sheet, pal), (16, 16), keys)
+
+
 def ui_art():
     """art/ui/ui.png (note 124, package U2), once, on the `home-ui` palette (the ungraded
     home ramps): every UI piece at the top left of a cell as big as the largest, its own
@@ -804,6 +818,7 @@ def main():
     pets()
     crop_art()
     tool_icons()
+    forage_icons()
     seed_packets()
     ui_art()
 
