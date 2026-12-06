@@ -576,3 +576,22 @@ Alongside: the wiki (#910, note 100; built for every category, every item has a 
 M4 built headless 2026-11-24 and 2026-11-25 (#1014 to #1018, detail in `PRIORITIES_ARCHIVE.md`); left the owner's two-player play and note 113 (#1024). Sim (#181) rerun 2026-11-29: Trap Catch works, the hall never finishes (note 16).
 
 2026-11-29 (handoff 2026-11-29): #876 festival rulings built and all six in-place festivals passed by hand. **Parked build list** (not started): guest `worldfx` drift (quests, achievements, guide, wallet); guest letters beyond the Feast letter; a guest's villager spouse in the cabin (spouse room, children, divorce chest, other players at the wedding); M4 leftovers (guest animals, guest pile pickup, camp chest, villager lock); small fixes (pier gate tile, chest colour repaint, the pearl with one free slot). The spouse and M4 items stop on design gaps.
+
+## Item 2b built detail (moved 2026-12-05m)
+
+2b. **New game screen** (owner, 2026-12-04, like Stardew's character creator): name, farm
+    name, a favourite thing, the player's look (skin, hair, shirt, trousers, accessory, colour
+    sliders, a random button), pet choice and the farm type (today's `farm-choice` screen)
+    on one screen with a live preview. **Design drafted 2026-12-04:** note 121 (five peoples,
+    female and male, own heights, a large set of look parts) and note 122 (pet: cat, dog,
+    fox, beaver). Open items settled (rulings 10 to 18: mirror, skin tone lists, 30 hairstyles
+    and 16 accessories kept, 150 people lines, cell 16 by 36, five fits). **Built
+    2026-12-04f:** the ten bodies walk in all directions (owner: look good) and the game draws
+    them at 16 by 36. **Built 2026-12-04h:** the creator screen (look saved in the save,
+    `?body=` now a test override), the pet (rulings 4 to 7, rules, art with a shape pass,
+    Dilly's arrival, bowl, petting, gifts). **Built 2026-12-05:** all 30 hairstyles on the
+    ten bodies, shape passed (owner: look great). **Eye layer and face items seeded 2026-12-05f**
+    (A1). **Face items shape pass (A1b) and facial hair (A2, A2b) built 2026-12-05m.** Left, in
+    order: garments (part list to design first), the creator pickers,
+    mirror and guest variant, the lines package (ruling 13),
+    creator follow-ups, the owner's look at the creator and the pets.
