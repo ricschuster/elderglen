@@ -371,6 +371,17 @@ screen without the farm name, farm type and pet.
   meet the cheek outline at column 13; on the dwarf and halfling the long beard crosses the
   belt rows, on the female bodies it ignores the waist; step 4 highlights are a flat band.
   Then freeze the ids in `FROZEN` and rerun `beard-derive.py`.
+  **A2b (2026-12-05, shape pass done):** the six items are redrawn by hand on the human male
+  and frozen. Edges carry step 2 (step 1 at tips and ties) against skin and shirt; stubble is
+  a soft jaw shadow in clumps; the moustache has a lifted centre and drooping tips; the short
+  beard is fuller on the cheeks with a wavy hem; the long beard and the braided beard have
+  wavy taper edges and strand highlights (steps 3 and 4 alternate); the braid is a plait of
+  step 1 gap chevrons on step 3 and 4; the side views are redrawn in profile (sideburn
+  column, jaw, chin pushed past the face outline); the sideburns are two columns and longer.
+  The long and braided beards now end on the shirt hem row (24 on the human male), and
+  `beard-derive.py` trims the taper on shorter bodies (children, wizard side) so none crosses
+  the belt rows. Child braids lose some plait rows; no villager child wears one. Review:
+  `a2b-before-after-8x.png`.
 
 ## Rulings on the open items (owner, 2026-12-04)
 
