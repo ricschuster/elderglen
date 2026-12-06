@@ -826,7 +826,7 @@ const report = await p.evaluate(
         ["general-store", "store-spring", 160, 1, 150],
         ["burrow-gardener", "burrow-gardener-spring", 96, 4 / 3, 100],
         ["inn", "inn-spring", 238, 1, 200],
-        ["burrow-retired", "burrow-retired-spring", 96, 4 / 3, 100],
+        ["burrow-retired", "burrow-retired-spring", 128, 1, 108],
         ["outpost", "outpost-spring", 179, 1.08, 190],
         ["healer", "healer-spring", 159, 1, 120],
       ];
