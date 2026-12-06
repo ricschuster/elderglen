@@ -288,3 +288,38 @@ note 125 step 3 lists forage under "No shadow", so forage gets none from the gam
 the pictures stand on the ground with none (a follow-up if the owner wants one: a `footShadow`
 for forage, not a painted one). `forage-seed.py` is frozen (exits with a message). Review:
 `art-source/build/review/i2b-forage-8x.png` (seed left, pass right) and `i2b-forage-1x.png`.
+
+Package I3, the fish icons, batch 1, structure pass (2026-12-05): the fish pictures are the
+`icon-fish-<id>` cells of `art/items/items-fish` (the other cells there, roe, goods and shells,
+stay). Batch 1 is 43 of the 52 fish in `fish.json`: every fish of the river (9), forest lake (6),
+marsh lake (7), sea (10) and mountain lake (6) plus the woods pond fernscale and four cove fish
+(pearlback, cove lantern, still water gar, velvet koi). The pond's carp and perch borrow the lake
+pictures. Batch 1 list: reedling, brookslip, millrun, ferrywhisker, salmon, hearthside dace,
+tallow eel, silverthread, old mossback, carp, perch, fernfin, mushroom loach, moonmirror, hermit
+trout, fernscale, marshlight, bogwhisker, sunk boot loach, reed cat, catfish, bullhead, glassy
+elver, sardine, skiff sprat, mackerel, mullet, cod, kelp ribbon, harbour ray, herring, lantern
+squid, crowned tunny, cold quill, arctic char, granite gudgeon, echo pike, ember trout, glacier
+ghost, pearlback, cove lantern, still water gar, velvet koi (the data has no skill gate, so the
+cut is by water and rarity: common and uncommon in the home valley, plus the rare ones that sit in
+those waters). Left for batch 2 (9): hush, dusk opal, deepglow, shell ghost (rare cove fish), and
+the legends hearthwell carp, grandmother hush, valley king, moonlit mother, great hearthfin; their
+old pictures stay in the sheet meanwhile.
+Drawn in `art-source/icons-fish/fish-seed.py` (one `icon-fish-<id>.png` each, 16 by 16; refuses to
+overwrite without `--force`; the shape pass I3b edits the PNGs and freezes it): side view, head
+left, top left light, a dark outline per part (tail, fins, body). Body shapes: torpedo, deep,
+eel (sine path), ribbon, ray, squid, catfish with whiskers, beaked (gar); fins fork, fan, lunate,
+long, spiny, tall frond, finlets; patterns stripe, bars, spots, belly, back, masks. The purple
+`root` ramp is the cove lantern. `scripts/art/export_glimpse.py` (`fish_icons`) writes the 43
+pictures into their own cells of `items-fish.png` in place on `home`, same keys and order, so no
+scene code changed. `art-source/icons-fish/fish-review.py` writes
+`art-source/build/review/i3-fish-8x.png` (old beside new). For I3b to fix: the old pictures had a
+soft ground shadow on row 15 and the new have none (note 125 step 3 may cover it); the outlines
+are heavy for the small fish and the dark ramps (carp, catfish, bullhead, old mossback) turn
+muddy at 1x; the anal and tail fins make spiky points under and behind many bodies (carp, perch,
+koi, pearlback, ember trout), trim them to one clean fin; whiskers are near black and read as
+legs on bogwhisker, ferrywhisker and reed cat; the eels (tallow eel, glassy elver, kelp ribbon,
+mushroom loach, sunk boot loach) are soft bent tubes: give a clear head, a fin line and a tail
+point, and the boot toe on the sunk boot loach is a block; the lantern squid is a red blob (a
+longer mantle, fewer tentacles); the cove lantern lure is a large yellow ball; the moonmirror
+crescent and koi patches are loose; the sardine, skiff sprat and herring still look alike at 1x
+(vary length and the dark back band); perch and echo pike bars need to run top to bottom.
