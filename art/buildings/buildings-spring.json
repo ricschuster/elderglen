@@ -1,5 +1,5 @@
 {
-  "cell": [160, 145],
+  "cell": [288, 212],
   "names": [
     "building-cottage-spring",
     "building-cottage-low-spring",
@@ -8,16 +8,20 @@
     "cottage-hatch-spring",
     "cottage-plinth-spring",
     "bridge-road-spring",
-    "bridge-arch-spring"
+    "bridge-arch-spring",
+    "long-table-ruined-spring",
+    "long-table-restored-spring"
   ],
   "anchors": {
-    "building-cottage-spring": [80, 144],
-    "building-cottage-low-spring": [80, 144],
-    "cottage-chimney2-spring": [75, 122],
-    "cottage-windowbox-spring": [70, 139],
-    "cottage-hatch-spring": [72, 135],
-    "cottage-plinth-spring": [4, 138],
-    "bridge-road-spring": [80, 144],
-    "bridge-arch-spring": [80, 144]
+    "building-cottage-spring": [144, 211],
+    "building-cottage-low-spring": [144, 211],
+    "cottage-chimney2-spring": [139, 189],
+    "cottage-windowbox-spring": [134, 206],
+    "cottage-hatch-spring": [136, 202],
+    "cottage-plinth-spring": [68, 205],
+    "bridge-road-spring": [144, 211],
+    "bridge-arch-spring": [144, 211],
+    "long-table-ruined-spring": [144, 211],
+    "long-table-restored-spring": [144, 211]
   }
 }

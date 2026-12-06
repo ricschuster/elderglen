@@ -1,5 +1,5 @@
 {
-  "cell": [160, 145],
+  "cell": [288, 212],
   "names": [
     "building-cottage-fall",
     "building-cottage-low-fall",
@@ -8,16 +8,20 @@
     "cottage-hatch-fall",
     "cottage-plinth-fall",
     "bridge-road-fall",
-    "bridge-arch-fall"
+    "bridge-arch-fall",
+    "long-table-ruined-fall",
+    "long-table-restored-fall"
   ],
   "anchors": {
-    "building-cottage-fall": [80, 144],
-    "building-cottage-low-fall": [80, 144],
-    "cottage-chimney2-fall": [75, 122],
-    "cottage-windowbox-fall": [70, 139],
-    "cottage-hatch-fall": [72, 135],
-    "cottage-plinth-fall": [4, 138],
-    "bridge-road-fall": [80, 144],
-    "bridge-arch-fall": [80, 144]
+    "building-cottage-fall": [144, 211],
+    "building-cottage-low-fall": [144, 211],
+    "cottage-chimney2-fall": [139, 189],
+    "cottage-windowbox-fall": [134, 206],
+    "cottage-hatch-fall": [136, 202],
+    "cottage-plinth-fall": [68, 205],
+    "bridge-road-fall": [144, 211],
+    "bridge-arch-fall": [144, 211],
+    "long-table-ruined-fall": [144, 211],
+    "long-table-restored-fall": [144, 211]
   }
 }

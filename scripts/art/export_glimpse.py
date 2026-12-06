@@ -218,6 +218,10 @@ BUILDINGS = [
     # Note 125 BR4: the stone humpback bridge (bridge-arch-seed.py, the BR3 B2 pick), 128 by
     # 124, anchored at the bottom centre; winter sibling by source().
     ("bridge-arch-spring", "objects/bridge-arch.png", (64, 123)),
+    # Note 126 LT1: the Long Table (long-table-seed.py), the village hall in its two states,
+    # 288 by 212, anchored at the bottom centre (the door's foot); winter siblings by source().
+    ("long-table-ruined-spring", "objects/long-table-ruined.png", (144, 211)),
+    ("long-table-restored-spring", "objects/long-table-restored.png", (144, 211)),
 ]
 # The greenhouse (step 11.1): the day 1 ruin and the house the Larder reward repairs.
 GREENHOUSE = [
