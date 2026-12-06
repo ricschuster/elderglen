@@ -23,7 +23,7 @@ windows, a chimney, a round door, a hat peg and a handcart by the door. Changes:
 Written once; the two PNGs are the source now and burrow-young-seed.py is frozen. Run from
 art-source/ only to redo the whole pass:
     python3 objects/burrow-young-shape-pass.py            (writes burrow-young.png and -winter)
-    python3 objects/burrow-young-shape-pass.py --review   (also build/review/by2b-burrow-young-3x.png)
+    python3 objects/burrow-young-shape-pass.py --review   (also build/review/by2c-burrow-young-3x.png)
 """
 import math
 import os
@@ -38,12 +38,13 @@ import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 
 I = px.INDEX_OF
-W, H = 128, 112
+W, H = 128, 128  # BY2c: standing room, 16 rows taller
 CX = 72  # the door
-BASE = 108  # where the humps reach their full width
-HUMPS = ((66, 35, 47), (80, 31, 50), (92, 30, 49))  # (centre x, half width, top y): one broad loaf, a shallow saddle (BY2b)
-LIP = 81  # the turf lip over the earth face
-FOOT = 105  # the stone footing's top row
+FOOT = 121  # the stone footing's top row (ground row 126, step row 127)
+BASE = FOOT + 3  # where the humps reach their full width
+HUMPS = ((66, 37, 33), (80, 33, 35), (92, 32, 35))  # (centre x, half width, top y): one broad loaf, a shallow saddle (BY2b)
+LIP = 76  # the turf lip over the earth face (BY2c: face about 40 to 44 rows)
+GROUND = 126
 LEDGE = {"post", "cream", "stone", "timber", "linen", "azure", "shingle"}
 
 
@@ -76,7 +77,7 @@ def smooth_noise(seed, passes=3):
 def half_width(hump, y):
     cx, half, top = hump
     t = min(max((y - top) / (BASE - top), 0.0), 1.0)
-    n = 1.9
+    n = 2.5
     hw = half * (1 - (1 - t) ** n) ** (1 / n)
     return hw + 1.0 * math.sin(y * 0.21 + cx) * min(1, t * 3)
 
@@ -114,18 +115,20 @@ def mound(c, winter):
         ht = int(round(11 * math.sqrt(max(0.0, 1 - ((x - 44) / 19) ** 2))))
         for y in range(lip[x] - 1 - ht, lip[x]):
             m[y, x] = True
-    # the right end: a turf slope that flares out and runs down into the ground (BY2b)
+    # the right end (BY2c): the silhouette eases out to the ground, and a turf slope covers the face's
+    # right end along a diagonal that runs from the lip down to the footing's end
+    for y in range(60, FOOT + 6):
+        xs = np.nonzero(m[y])[0]
+        sp = (y - 60) / (FOOT + 5 - 60)
+        edge = int(xs.max())
+        m[y, edge + 1 : edge + 1 + int(round((126 - 123) * sp ** 1.6))] = True
     wedge = np.zeros((H, W), bool)
-    for y in range(86, FOOT + 6):
-        t = min(1.0, (y - 86) / (FOOT - 86))
-        xr = 121 + int(round(5 * t * t * (3 - 2 * t)))
-        for x in range(112, xr + 1):
-            if x <= 121 or y >= 86:
-                m[y, x] = m[y, x] or (y >= lip[x])
-    for y in range(LIP, FOOT + 6):
-        t = min(1.0, max(0.0, (y - LIP) / (FOOT - LIP)))
+    xb = {}
+    for y in range(LIP - 2, FOOT + 6):
+        sp = min(1.0, max(0.0, (y - LIP) / (FOOT - LIP)))
+        xb[y] = 107 + int(round(17 * sp ** 1.15 + (face_noise[y, 110] - 0.5) * 3))
         for x in range(W):
-            if m[y, x] and y >= lip[x] + 1 and x > 115 - 3 * t + (face_noise[y, x] - 0.5) * 4:
+            if m[y, x] and y >= lip[x] + 1 and x > xb[y]:
                 wedge[y, x] = True
     # the saddle between the crowns
     xv = 79
@@ -140,7 +143,7 @@ def mound(c, winter):
             v = (y - LIP) / (FOOT - LIP)
             lvl = 3.0 - 0.9 * u + 0.45 * v + (face_noise[y, x] - 0.5) * 1.6
             # darker round the door arch and the windows, so they sit in the hill
-            for (ax, ay, ar) in ((CX, 96, 18), (48, 93, 9), (100, 89, 9)):
+            for (ax, ay, ar) in ((CX, 108, 22), (48, 99, 10), (100, 96, 10)):
                 dd = math.hypot((x - ax) * (1.0 if ax != CX else 0.8), y - ay)
                 if dd < ar:
                     lvl -= 0.9 * (1 - dd / ar)
@@ -155,7 +158,7 @@ def mound(c, winter):
                 s = 2
             c.put(x, y, "soil", s)
     # earth flecks: soil and bark stay earth coloured in winter (dirt turns white there)
-    for _ in range(40):
+    for _ in range(75):
         x, y = int(rng.integers(34, 120)), int(rng.integers(LIP + 3, FOOT))
         keep = rng.random() < 0.35 or not winter  # BY2b: thin the flecks in winter
         if keep and m[y, x] and c.ramp_at(x, y) == "soil":
@@ -164,12 +167,15 @@ def mound(c, winter):
             else:
                 c.put(x, y, "bark", 3)
     # stones in the earth: (cx, cy, rx, ry)
-    for (sx, sy, rx, ry) in ((40, 99, 1, 2), (60, 84, 2, 1), (84, 100, 2, 2), (94, 99, 2, 1), (116, 97, 1, 2), (54, 100, 2, 1), (110, 90, 2, 1),
-                           (36, 87, 1, 1), (41, 84, 1, 1), (57, 89, 1, 1), (90, 87, 2, 1), (106, 84, 1, 1), (113, 93, 2, 1), (37, 97, 1, 1), (79, 84, 1, 1), (66, 101, 2, 1)):
+    stones = ((40, 99, 1, 2), (60, 84, 2, 1), (84, 100, 2, 2), (94, 99, 2, 1), (116, 97, 1, 2), (54, 100, 2, 1), (110, 90, 2, 1),
+              (36, 87, 1, 1), (41, 84, 1, 1), (57, 89, 1, 1), (90, 87, 2, 1), (106, 84, 1, 1), (113, 93, 2, 1), (37, 97, 1, 1), (79, 84, 1, 1), (66, 101, 2, 1))
+    stones = tuple((sx, 76 + int(round((sy - 81) * 1.9)), rx, ry) for (sx, sy, rx, ry) in stones) + (
+        (44, 112, 2, 1), (60, 117, 2, 1), (88, 112, 1, 2), (98, 118, 2, 1), (108, 106, 2, 2), (50, 106, 1, 1), (100, 82, 2, 1), (46, 89, 1, 1), (82, 90, 1, 1))
+    for (sx, sy, rx, ry) in stones:
         for y in range(sy - ry - 1, sy + ry + 2):
             for x in range(sx - rx - 1, sx + rx + 2):
                 d = ((x - sx) / (rx + 0.5)) ** 2 + ((y - sy) / (ry + 0.5)) ** 2
-                if d <= 1.0 and m[y, x]:
+                if d <= 1.0 and m[y, x] and y >= lip[x] + 3 and not wedge[y, x]:
                     s = 3
                     if (x - sx) / (rx + 0.5) + (y - sy) / (ry + 0.5) < -0.7:
                         s = 4
@@ -190,12 +196,12 @@ def mound(c, winter):
             x += dx
         c.put(x, y + 1, "bark", 2)
     # the turf: one lighting over the whole loaf (BY2b), a soft bump per crown, a faint saddle shade
-    for y in range(38, FOOT + 6):
+    for y in range(28, FOOT + 6):
         for x in range(W):
             if not m[y, x] or (y >= lip[x] and not wedge[y, x]):
                 continue
             u = (x - 78) / 46
-            v = (y - 47) / max(1, LIP - 47)
+            v = (y - 33) / max(1, LIP - 33)
             d = 0.75 * u + 0.45 * v
             crown = max(1 - abs(x - 66) / 22, 1 - abs(x - 92) / 22, 0.0)
             lvl = 3.4 - 2.2 * d + 0.35 * crown + (n1[y, x] - 0.5) * 2.0 + (n2[y, x] - 0.5) * 0.6
@@ -203,7 +209,10 @@ def mound(c, winter):
             if dy > -1:
                 lvl -= 0.35 * math.exp(-(((x - xv) / 5.0) ** 2)) * min(1.0, (dy + 1) / 6) * max(0.0, 1 - dy / 16)
             if wedge[y, x]:
-                lvl += 0.3 - 0.8 * ((x - 112) / 12) ** 2 * 0
+                # BY2c: the slope end takes the loaf's own mid greens, lit softly, a dark line at its edge
+                lvl = 3.9 - 0.5 * min(1.0, (x - xb[y]) / 10) + (n1[y, x] - 0.5) * 2.0 + (1.0 if winter else 0.0)
+                if x <= xb[y] + 1:
+                    lvl -= 0.8
             if lvl > 4.6:
                 r, s = "leaf", 5
             elif lvl > 3.5:
@@ -217,14 +226,14 @@ def mound(c, winter):
             c.put(x, y, r, s)
     # blade strokes: a lighter pixel with a darker foot
     for _ in range(110):
-        x, y = int(rng.integers(34, 121)), int(rng.integers(52, LIP - 2))
+        x, y = int(rng.integers(34, 121)), int(rng.integers(36, LIP - 2))
         if m[y, x] and m[y + 1, x] and y + 1 < lip[x] and c.ramp_at(x, y) in ("leaf", "turf"):
             cur = px.STEP_OF[c.a[y, x]]
             if c.ramp_at(x, y) == "leaf" and 2 <= cur <= 5:
                 c.put(x, y, "leaf", min(cur + 1, 6))
                 c.put(x, y + 1, "leaf", max(cur - 1, 1))
     # the shaded rim on the right, a lit rim on the left
-    for y in range(38, FOOT):
+    for y in range(28, FOOT):
         xs = [x for x in range(W) if m[y, x]]
         if not xs or y >= lip[xs[0]]:
             continue
@@ -254,16 +263,16 @@ def mound(c, winter):
                 for k in range(ln):
                     if y0 - 1 - k >= 0:
                         c.put(x, y0 - 1 - k, "leaf", 4 if x < CX else 3)
-        for y in range(53, FOOT - 6):
+        for y in range(40, LIP - 4):
             xs = [x for x in range(W) if m[y, x]]
             for side, x0 in ((-1, xs[0]), (1, xs[-1])):
                 if rng.random() < 0.3:
                     ln = int(rng.integers(1, 3))
                     for k in range(ln):
                         c.put(x0 + side * (1 + k), y, "leaf", 4 if side < 0 else 2)
-        for (fx, fy, cols3) in ((46, 70, (("bloom", 2), ("cream", 4), ("bloom", 1))), (60, 58, (("fruit", 4), ("bloom", 2), ("cream", 4))),
-                                (90, 58, (("cream", 4), ("bloom", 2), ("cream", 3))), (104, 70, (("bloom", 1), ("cream", 4), ("fruit", 3))),
-                                (78, 64, (("bloom", 2), ("bloom", 1), ("cream", 4))), (54, 76, (("cream", 4), ("fruit", 4), ("bloom", 2)))):
+        for (fx, fy, cols3) in ((46, 60, (("bloom", 2), ("cream", 4), ("bloom", 1))), (60, 48, (("fruit", 4), ("bloom", 2), ("cream", 4))),
+                                (90, 48, (("cream", 4), ("bloom", 2), ("cream", 3))), (104, 60, (("bloom", 1), ("cream", 4), ("fruit", 3))),
+                                (78, 56, (("bloom", 2), ("bloom", 1), ("cream", 4))), (54, 66, (("cream", 4), ("fruit", 4), ("bloom", 2)))):
             for k, (dx, dy) in enumerate(((0, 0), (3, 1), (-2, 2), (2, -2))):
                 if m[fy + dy, fx + dx]:
                     c.put(fx + dx, fy + dy, *cols3[k % 3])
@@ -302,7 +311,7 @@ def footing(c, m):
 # ---- windows, door, peg, cart ------------------------------------------------------------------
 
 def window(c, cx, cy, box):
-    r = 4
+    r = 5  # BY2c: a little bigger
     # BY1c: a smooth stone ring, shaded by angle (lit upper left, shaded lower right), no notches
     for y in range(cy - r - 3, cy + r + 4):
         for x in range(cx - r - 3, cx + r + 4):
@@ -342,26 +351,54 @@ def window(c, cx, cy, box):
                     c.put(x0 + k, y0, "leaf", 3)
 
 
+def door_body(c, cx, base, R, cy):
+    """BY2c: the round plank door, 2R+1 wide and 31 tall (was 21 by 25): a dark outline, a timber frame,
+    red planks with a lit left edge, iron hinge straps."""
+    top = cy - R
+
+    def inside(x, y, rr):
+        return abs(x - cx) <= rr and (y >= cy or (x - cx) ** 2 + (y - cy) ** 2 <= rr * rr + rr * 0.6)
+
+    for y in range(top - 3, base + 1):
+        for x in range(cx - R - 3, cx + R + 4):
+            if inside(x, y, R + 2):
+                c.put(x, y, "timber", 0)
+            if inside(x, y, R + 1):
+                c.put(x, y, "timber", 2 if x > cx - R else 3)
+    for y in range(top, base + 1):
+        for x in range(cx - R, cx + R + 1):
+            if inside(x, y, R):
+                k = (x - (cx - R)) % 5
+                c.put(x, y, "cloth", 2 if k == 4 else 4 if k == 0 else 3)
+    for yy in (cy - 4, cy + 11):
+        for x in range(cx - R, cx - 1):
+            if inside(x, yy, R):
+                c.put(x, yy, "stone", 1)
+                c.put(x, yy + 1, "stone", 0)
+        c.put(cx - R + 1, yy, "stone", 3)
+        c.put(cx - 4, yy, "stone", 3)
+
+
 def door(c):
-    cx, base = CX, 110
-    mb.door_round(c, cx, base, ("cloth", 3), ("cloth", 4), ("cloth", 2))
-    cy = base - 14
+    cx, base = CX, GROUND
+    R, cy = 12, GROUND - 19
+    door_body(c, cx, base, R, cy)
     # a cream painted arch border with a small flower
-    for y in range(cy - 8, base - 6):
-        for x in range(cx - 8, cx + 9):
+    for y in range(cy - 10, base - 6):
+        for x in range(cx - 10, cx + 11):
             dx = x - cx
-            inside = (y >= cy and abs(dx) <= 7) or (y < cy and dx * dx + (y - cy) ** 2 <= 7.4 ** 2)
-            inner = (y >= cy and abs(dx) <= 5) or (y < cy and dx * dx + (y - cy) ** 2 <= 5.4 ** 2)
+            inside = (y >= cy and abs(dx) <= 9) or (y < cy and dx * dx + (y - cy) ** 2 <= 9.4 ** 2)
+            inner = (y >= cy and abs(dx) <= 7) or (y < cy and dx * dx + (y - cy) ** 2 <= 7.4 ** 2)
             if inside and not inner:
                 c.put(x, y, "linen", 4 if (dx < 2 and y < base - 7) else 3)
             elif inside and inner:
                 c.put(x, y, "cloth", 3 if (x - cx) % 4 else 2)
-    for x in range(cx - 7, cx + 8):
+    for x in range(cx - 9, cx + 10):
         c.put(x, base - 7, "linen", 3)
-    for x in range(cx - 5, cx + 6):
+    for x in range(cx - 7, cx + 8):
         c.put(x, base - 8, "cloth", 2)
     # the flower: a bloom centre, cream petals, a stem and two leaves
-    fy = cy - 1
+    fy = cy + 1
     c.put(cx, fy, "bloom", 2)
     for dx, dy in ((0, -2), (-2, 0), (2, 0), (0, 2), (-1, -1), (1, -1), (-1, 1), (1, 1)):
         c.put(cx + dx * (1 if abs(dx) + abs(dy) == 2 and dx * dy == 0 else 1), fy + dy, "linen", 4 if dx <= 0 else 3)
@@ -370,33 +407,33 @@ def door(c):
     c.put(cx - 1, fy + 4, "crop", 4)
     c.put(cx + 1, fy + 5, "crop", 4)
     # the iron ring on the right
-    c.ring(cx + 6, cy + 4, 1.6, "stone", 4)
+    c.ring(cx + 6, cy + 9, 1.8, "stone", 4)
     # turf blades hanging over the lintel
     rng = np.random.default_rng(4)
-    for x in range(cx - 12, cx + 13):
+    for x in range(cx - 14, cx + 15):
         if rng.random() < 0.65:
             ln = int(rng.integers(2, 4))
             for k in range(ln):
-                c.put(x, LIP - 1 + k, "leaf", 3 if k < ln - 1 else 2)
+                c.put(x, lip_of(x) - 1 + k, "leaf", 3 if k < ln - 1 else 2)
     # the lit stone step
     y1, y2, y3 = base - 1, base, base + 1
-    c.rect(cx - 14, y1, cx + 14, y1, "stone", 4)
-    c.rect(cx - 14, y2, cx + 14, y2, "stone", 3)
-    c.rect(cx - 14, y3, cx + 14, y3, "stone", 2)
-    for x in (cx - 14, cx + 14):
+    c.rect(cx - 16, y1, cx + 16, y1, "stone", 4)
+    c.rect(cx - 16, y2, cx + 16, y2, "stone", 3)
+    c.rect(cx - 16, y3, cx + 16, y3, "stone", 2)
+    for x in (cx - 16, cx + 16):
         c.put(x, y1, "stone", 3)
         c.put(x, y2, "stone", 2)
         c.put(x, y3, "stone", 1)
-    for x in (cx - 7, cx + 1, cx + 9):
+    for x in (cx - 8, cx + 1, cx + 10):
         c.put(x, y2, "stone", 1)
         c.put(x, y3, "stone", 1)
-    for x in (cx - 12, cx - 4, cx + 4, cx + 11):
+    for x in (cx - 14, cx - 5, cx + 4, cx + 13):
         c.put(x, y1, "stone", 4)
         c.put(x + 1, y1, "stone", 4)
 
 
 def peg(c):
-    c.ox, c.oy = 18, 24
+    c.ox, c.oy = 14, 38
     c.rect(69, 62, 75, 63, "post", 2)
     c.rect(69, 62, 75, 62, "post", 4)
     c.rect(71, 64, 72, 65, "post", 3)
@@ -430,7 +467,7 @@ def sack(c, x0, y0):
 
 
 def cart(c):
-    c.ox, c.oy = 20, 24
+    c.ox, c.oy = 20, 40
     # the handle behind, the painted box with plank sides, two spoked wheels, a sack and a crate
     c.line(86, 80, 90, 75, "post", 3)
     c.line(87, 80, 91, 75, "post", 2)
@@ -521,11 +558,11 @@ def smoke(c, cx0, base_y):
 # ---- the lean-to -------------------------------------------------------------------------------
 
 def roof_top(x):
-    return 58 - int(round(x * 0.27))
+    return 44 - int(round(x * 0.27))  # BY2c: eaves 35 rows over the ground at the left
 
 
 def leanto(c):
-    c.ox, c.oy = 0, 24
+    c.ox, c.oy = 0, 40
     X0, X1 = 0, 34
     # the back wall of dark planks
     for x in range(X0 + 1, X1):
@@ -536,14 +573,14 @@ def leanto(c):
                 s = 0
             c.put(x, y, "post", s)
     # a high shelf plank on the wall with two jars
-    c.rect(4, 70, 30, 70, "post", 3)
-    c.rect(4, 71, 30, 71, "post", 1)
-    c.rect(6, 67, 8, 69, "gold", 3)
-    c.put(6, 67, "gold", 4)
-    c.rect(14, 66, 17, 69, "sage", 3)
-    c.rect(14, 66, 14, 69, "sage", 4)
-    c.rect(25, 67, 27, 69, "cloth", 3)
-    c.put(25, 67, "cloth", 4)
+    c.rect(4, 62, 30, 62, "post", 3)
+    c.rect(4, 63, 30, 63, "post", 1)
+    c.rect(6, 58, 8, 61, "gold", 3)
+    c.put(6, 58, "gold", 4)
+    c.rect(14, 57, 17, 61, "sage", 3)
+    c.rect(14, 57, 14, 61, "sage", 4)
+    c.rect(25, 58, 27, 61, "cloth", 3)
+    c.put(25, 58, "cloth", 4)
     # the sloping roof: shingle courses staggered, lit on the left
     for x in range(X0, X1 + 1):
         t = roof_top(x)
@@ -567,10 +604,10 @@ def leanto(c):
         c.rect(px0, roof_top(px0) + 9, px0, 87, "post", 4)
         c.rect(px0 + 2, roof_top(px0) + 9, px0 + 2, 87, "post", 1)
     # the store: a barrel, two crates stacked, a sack
-    barrel(c, 4, 75, 8, 12)
-    mb.crate(c, 14, 77, 11, 10)
-    mb.crate(c, 16, 70, 8, 7)
-    mb.sack(c, 26, 76, 5, 11, "cream", 3)
+    barrel(c, 4, 71, 8, 16)
+    mb.crate(c, 14, 75, 11, 12)
+    mb.crate(c, 16, 67, 8, 8)
+    mb.sack(c, 26, 74, 5, 13, "cream", 3)
     c.ox = c.oy = 0
 
 
@@ -598,11 +635,11 @@ def winter_snow(a, m):
     ramp = lambda x, y: px.RAMP_OF[a[y, x]] if 0 <= y < h and 0 <= x < w and a[y, x] else None
     S7, S6, S5, S4 = (I[("lawn", k)] for k in (7, 6, 5, 4))
     snow = np.zeros((h, w), bool)
-    for y in range(46, LIP + 2):
+    for y in range(28, LIP + 2):
         for x in range(w):
             if not m[y, x] or ramp(x, y) in ("stone", "lawn") or y >= lip_of(x):
                 continue
-            thick = 2.0 + 3.6 * max(0.0, 1 - (y - 48) / 30.0) ** 1.2
+            thick = 2.0 + 3.6 * max(0.0, 1 - (y - 31) / 45.0) ** 1.2
             dist = 99.0
             for dx, dy in ((0, -1), (-1, 0), (1, 0), (-1, -1), (1, -1)):
                 k = 1
@@ -649,7 +686,7 @@ def winter_snow(a, m):
                 out[y, x] = S5
     # the lean-to roof: a rounded thick snow cover following the slope
     for x in range(0, 35):
-        t = roof_top(x) + 24
+        t = roof_top(x) + 40
         depth = 1 if x == 0 else 2 if x == 1 else 3
         if x >= 33:
             depth = 2
@@ -660,10 +697,10 @@ def winter_snow(a, m):
         if ramp(x, t) == "shingle":
             out[t, x] = S5
     # ledge snow on open tops (crates, sack, cart, peg, hat, flower box, wheels), rounded ends
-    for y in range(48, h):
+    for y in range(40, h):
         x = 0
         while x < w:
-            if ramp(x, y) in LEDGE and ramp(x, y - 1) is None and not (y < 44) and not (x > 55 and x < 76 and y < 48) and not (x < 38 and y < 86):
+            if ramp(x, y) in LEDGE and ramp(x, y - 1) is None and not (y < 28) and not (x > 55 and x < 76 and y < 40) and not (x < 38 and y < 104):
                 x1 = x
                 while x1 + 1 < w and ramp(x1 + 1, y) in LEDGE and ramp(x1 + 1, y - 1) is None:
                     x1 += 1
@@ -683,11 +720,11 @@ def build(winter):
     c = Canvas(W, H, 43)
     c.winter = winter
     leanto(c)
-    smk = chimney(c, 59, 37, 56, 10, winter)
+    smk = chimney(c, 59, 19, 44, 10, winter)
     m, _ = mound(c, winter)
     footing(c, m)
-    window(c, 48, 93, True)
-    window(c, 100, 89, False)
+    window(c, 48, 99, True)
+    window(c, 100, 96, False)
     door(c)
     peg(c)
     cart(c)
@@ -711,7 +748,7 @@ def review(spring, winter):
         mk = im[..., 3] > 0
         reg[mk] = im[mk]
     img = Image.fromarray(out).resize((out.shape[1] * z, out.shape[0] * z), Image.NEAREST)
-    path = os.path.join(HERE, "..", "build", "review", "by2b-burrow-young-3x.png")
+    path = os.path.join(HERE, "..", "build", "review", "by2c-burrow-young-3x.png")
     img.save(path)
     print("wrote", os.path.normpath(path))
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """burrow-young-seed: the Brimmer young adults' burrow (note 126, BY1).
 
-Writes objects/burrow-young.png and objects/burrow-young-winter.png (128 by 112). The drawing is the
+Writes objects/burrow-young.png and objects/burrow-young-winter.png (128 by 128, BY2c). The drawing is the
 owner's MB3 young3() (scripts/art/mock_buildings.py), copied here and compacted to the 6 by 5
 tile lot (note 127: 35, 55, door tile (38, 59)). The mock was 112 wide with the door at x 40 and
 the lean-to of odd planks at the far right (78 to 110); the picture is at most 96 wide with the
@@ -15,7 +15,7 @@ lifted to row 83; the crates are under the lean-to at 1 to 25 (were 80 to 110). 
 scaled.
 Winter sibling: snow on the mound tops, the chimney cap, the lean-to shingles, the crates, the
 peg and the cart box; no speckle.
-Anchor: the door's foot step (72, 111); door tile (36, 43), lot x 32, y 38, 8 by 6 tiles (BY2).
+Anchor: the door's foot step (72, 127); door tile (36, 43), lot x 32, y 38, 8 by 6 tiles (BY2).
 
 The seed of the shape pass (BY1b). Run from art-source/:
     python3 objects/burrow-young-seed.py
@@ -31,7 +31,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
 import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 
-FROZEN = True  # BY2: the shape pass (burrow-young-shape-pass.py) has run at 128 by 112; the PNGs are the source
+FROZEN = True  # BY2c: the shape pass (burrow-young-shape-pass.py) has run at 128 by 128; the PNGs are the source
 NAMES = ("burrow-young",)
 I = px.INDEX_OF
 
@@ -41,8 +41,8 @@ for _n in NAMES:
             sys.exit(f"{_n}{_s} exists; it is the source now (use --force to reseed)")
 
 LEDGE = {"hair", "cloth", "azure", "sage", "linen", "gold", "roof", "post", "shingle", "crop"}
-W, H = 128, 112
-DX, DY = 16, 24  # BY2: the 8 by 6 lot (note 126 ruling 6): door at x 72, foot row 111
+W, H = 128, 128
+DX, DY = 16, 40  # BY2c: 128 tall, foot row 127 (the shape pass redraws everything over this seed)
 CRATES = ((3, 86, 10, 9), (14, 86, 10, 9), (8, 78, 10, 8))
 
 
