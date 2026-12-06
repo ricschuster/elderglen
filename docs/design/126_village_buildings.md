@@ -426,3 +426,41 @@ Review picture (not committed): `art-source/build/review/lt2c-long-table-3x.png`
   oak (75, 56) and the key frame's tree clumps (68 to 70, 49 to 52) lie on or at the lot and
   need the town build's tree plan; the front roof and porch roof share one slate
   teal and read heavy under the bright turf.
+
+### Built: IN1b shape pass (2026-12-06)
+
+The inn is reworked and frozen: `FROZEN = True` in `art-source/objects/inn-seed.py`, the two
+PNGs (`inn.png`, `inn-winter.png`) are the source. The pass is one script,
+`art-source/objects/inn-shape-pass.py`, kept as a record (it reseeds from the mock `inn3()`, so
+running it again redoes the whole pass). Sheets re-exported; only `art/buildings/*` changed.
+Review pictures (not committed): `art-source/build/review/in1b-inn-3x.png` (spring and winter,
+winter palette applied) and `in1b-keyframe.png` (KF_CAM=inn).
+
+- **Turf mounds:** form from the upper left: a lit crown (step 4, a few step 5 tips), mid
+  body (3), a shade band on the right of each hump (2, 1 at the far edge), a dark shade where the
+  right hump overlaps the left, a dark under edge over the earth. The speckle is gone: short
+  tufts with a lighter tip and a dark foot, nine flower dots on the lit side. Body tone is one
+  step under the map grass, so the mounds do not glare in the key frame. Grass tufts cover the
+  chimney feet.
+- **Earth band:** warm soil ramp (not the loud dirt orange), darker under the sod and on the
+  right, strata strokes, a few pebbles; a hanging sod fringe of clumps with root hairs.
+- **Roofs:** shingle courses of four rows: a shadow row under the course above, a body, a lit
+  lower edge, joints between tabs staggered per course, a gentle fall off to the right. The
+  porch roof has a lit gable edge on the left, a dark one on the right, a two-row fascia and a
+  dark underside line.
+- **Timber front:** eave shadow on the beam and plaster, plaster panels with a lighter inner
+  field and worn feet, posts with a lit left and shaded right side, window sills with shade,
+  a darker porch interior (planks one to two steps down, darkest under the roof).
+- **Winter:** drifted caps on both mounds (thick on the crowns, thin rims at the steep flanks
+  with the turf showing), a lit top row and a blue shade edge. Both roofs carry a thick cap with
+  scalloped lower edge and drift lines, thin snow lines on the courses below. Chimney caps,
+  window sills, sign, bench, both table boards, the sack and the hat peg carry clean snow.
+  No scattered speckle.
+
+Judgement calls: the roof tone variation per tab is kept small (one tab in four shifts a step)
+so the courses read before the tabs; the winter flower boxes lie under the sill snow.
+
+Left: the winter roof cap is a broad flat white slab with little form; the earth band's right
+sliver beside the timber (x 232 to 237) is untouched; no snow on the carved apron or the round
+window ledges; the tufts are regular at 3x and could take a hand pass; the key frame's oak at the
+inn's right and the tree clumps still need the town build's tree plan.
