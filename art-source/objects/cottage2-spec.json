@@ -14,6 +14,32 @@
   ],
   "butt": { "x": 6, "feetY": 143, "w": 15, "h": 19 },
   "woodpile": { "x": 136, "feetY": 143, "w": 18, "h": 12 },
+  "low": {
+    "comment": "Tier 0 (and tier 1 with its overlays): objects/cottage-low.png and cottage-low-winter.png, ground floor only, seeded by objects/legacy/cottage-low-seed.py. Same canvas, anchor, door, baseRow, doorstep, windows, butt and woodpile as above (the walls are the tall picture's pixels); the rows above the low roof are transparent. solid keeps the tall footprint (one footprint at every tier); drawn is the opaque part.",
+    "solid": { "x": 2, "y": 33, "w": 156, "h": 112 },
+    "drawn": { "x": 1, "y": 42, "w": 158, "h": 103 },
+    "eave": 104,
+    "smoke": { "x": 106, "y": 43 },
+    "tiers": {
+      "secondChimney": {
+        "x": 46,
+        "y": 44,
+        "w": 11,
+        "h": 29,
+        "tier": 1,
+        "smoke": { "x": 51, "y": 43 },
+        "note": "left of the ridge on the low roof: the tall spot's columns, 42 rows lower like the low chimney"
+      },
+      "windowBox": {
+        "x": 111,
+        "y": 126,
+        "w": 19,
+        "h": 6,
+        "tier": 1,
+        "note": "as the tall one: the walls are identical"
+      }
+    }
+  },
   "tiers": {
     "secondChimney": {
       "x": 46,

@@ -668,6 +668,34 @@ reads as one big mass where three clumps meet at the gap of 3 (a larger gap woul
 other farm layouts' trees are not clumped (only `farm.json`); the key frame is still the
 old art (step 6 last item).
 
+### Step 6 L1 built (tier 0 cottage art)
+
+The ground floor only cottage of the ladder, structure pass:
+`art-source/objects/cottage-low.png` and `cottage-low-winter.png`, 160 by 145 on the tall
+picture's anchor (80, 144), door column 80 and baseRow 140, seeded by
+`objects/legacy/cottage-low-seed.py` (refuses to overwrite without `--force`, like
+`cottage2-seed.py`; thatch placements in `stamps/cottage-low-thatch.list`). Rows 105 down are
+the shaped tall pictures' own pixels (walls, door, ground windows, rose, mud splash foot,
+doorstep; the winter one's bare rose), so the walls cannot drift. Over them a low rounded hip
+thatch (ridge top row 56, eave underside row 104, the same eave corners at x 1 and 158) with
+the tall roof's ramps, mass shading, broken courses, straw stamps, scalloped ridge with
+liggers, and the C2 eave (outline, two dark rows, the lit lip, then three dark and three mid
+wall rows of shadow, ending just above the window and door tops at row 111). One fieldstone
+chimney right of the ridge on the tall one's columns (x 100 to 112, rows 42 to 72). Rows 0 to
+41 are clear. Winter: a blanket on the upper roof, a broken lip at the eave, a chimney cap.
+
+Spec (`cottage2-spec.json`, new `low` block; the tall keys unchanged): `solid` the tall
+footprint (2, 33, 156 by 112), `drawn` (1, 42, 158 by 103), `eave` 104, `smoke` (106, 43);
+`tiers.secondChimney` (46, 44, 11 by 29, smoke (51, 43)) left of the ridge, `tiers.windowBox`
+the tall one's (111, 126, 19 by 6). Review: `art-source/build/review/cottage-low.png` (top:
+low spring, low winter, tall spring at 4x on grass; bottom: the same in the `home` and
+`home-winter` game colours).
+
+Follow-ups: the shape pass (the courses still read as stripes, the eave lip is thinner than
+the tall one's rounded roll, the dithered thatch); the rose stops at the eave; the wiring
+(the tier 0 and 1 picture, the second chimney overlay drawn for the low roof, the ground drawn
+up behind the low roof).
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
