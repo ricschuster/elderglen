@@ -1207,6 +1207,37 @@ the other Brimmer mounds.
   - The picture overhangs the 6 row lot by 32 px to the north; the lot needs no change but the
     street north of it is covered by the hill.
 
+### Built: BR2 retired couple's burrow, standing room (2026-12-06)
+
+- **Ruling:** ruling 6, last paragraph: the owner approved BY2c as the direction for all three home
+  burrows. The retired burrow is redrawn as a sibling of BY2c, not scaled.
+- **Files:** `burrow-retired-seed.py` (reseeded once at 128 by 128, the old drawing padded to
+  (16, 40); FROZEN again) and `burrow-retired-shape-pass.py` (new geometry) write
+  `burrow-retired.png` and `burrow-retired-winter.png`, 128 by 128, anchor (72, 127) (door x 72,
+  step on the last row). The sheet key in `scripts/art/export_glimpse.py` follows; `npm run art:export`
+  changed only `art/buildings/*`. Lot unchanged (note 127: (89, 54), 8 by 6, door tile (93, 59)).
+  `scripts/playtest/keyframe-village.mjs` pics entry: width 128, scale 1, shadow 108. Review pictures
+  (not committed): `br2-burrow-retired-3x.png` and `br2-keyframe-people.png` (a human and a Brimmer
+  under and beside the porch at 2x, feet at world y 968, the burrow's foot row).
+- **Measurements:** earth face (bank top row about 122 to the lowest fringe) 40 to 47 px by
+  calculation, about 43 on average (was 24); turf above the lip 40 rows (crown at row 36, lip about
+  76); round door 25 wide and 32 tall (was 21 by 25) in the same blue planks, iron bands and ring on
+  the stone step (31 wide); window radius 5 (was 4), sill 15 px over the bank top; porch roof
+  bottom edge 35 px over the ground (was about 24), roof 67 wide; chimney top at row 24.
+- **Hill:** one broad low loaf with a soft double crown, no valley; both ends are turf slopes on
+  diagonals from the lip down to the bank, in the loaf's own greens (winter: frosted teal, lifted).
+- **Props at person scale:** bench left of the door (seat 13 px up, back 26 px), a rocking chair
+  with a curved runner right of the door (new, to match the BR1 brief), washing line on 38 px
+  posts with a shirt and a cloth, a crooked tree 56 px tall, a clipped hedge three clumps wide.
+- **Kept:** the grass bank, porch shingles, deck, chimney with smoke, tree, round window with
+  flower box, winter snow rules (cap, roof, ledges, bare limbs; no speckle).
+- **Rough:**
+  - The hill reads as a tall green dome; the right half is darker than the left.
+  - The porch roof covers most of the upper face, so the face reads as a band under the roof.
+  - The bench is only 12 px wide, narrow for a person.
+  - The tree trunk crosses the hill's west slope and the crown touches the chimney's side.
+  - The hedge is low and small beside the 15 px window.
+
 ### Built: BR1 retired burrow seed (2026-12-06)
 
 - **Files:** `art-source/objects/burrow-retired-seed.py` (FROZEN = False; the shape pass BR1b
