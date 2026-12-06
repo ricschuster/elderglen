@@ -21,12 +21,20 @@ const cell = (j: TiledMapJson, n: string, x: number, y: number) =>
 /** A rectangle of ground-only tiles, clear of every object, found by search. */
 const spot = (() => {
   const reg = MapRegistry.fromTiled(mapFiles).get("farm");
+  // no starting litter either: it lies at the edges (note 125), and a brush over it fails the checks
+  const litter = new Set(
+    [...reg.litter.weeds, ...reg.litter.twigs, ...reg.rocks].map(
+      (s) => `${s.x},${s.y}`,
+    ),
+  );
   for (let y = 2; y < base.height - 8; y++)
     for (let x = 2; x < base.width - 8; x++) {
       let ok = true;
       for (let dy = 0; dy < 6 && ok; dy++)
         for (let dx = 0; dx < 6 && ok; dx++)
-          ok = !reg.isBlocked(x + dx, y + dy);
+          ok =
+            !reg.isBlocked(x + dx, y + dy) &&
+            !litter.has(`${x + dx},${y + dy}`);
       if (ok) return { x: x + 1, y: y + 1, w: 3, h: 3 };
     }
   throw new Error("no clear spot");

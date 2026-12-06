@@ -7,6 +7,9 @@ import {
   type LitterItem,
 } from "../src/core/litterbunch";
 import { seeded } from "../src/core/rng";
+import farm from "../src/content/maps/farm.json";
+import { FarmMap, type TiledMapJson } from "../src/core/map";
+import { treeTiles } from "../src/core/trees";
 
 const W = 40;
 const H = 30;
@@ -78,9 +81,10 @@ describe("litter bunched at edges (note 125 step 5a)", () => {
     const share = (d: number) =>
       out.filter((t) => (dist[t.y * W + t.x] as number) <= d).length /
       out.length;
-    // Edge tiles touch a feature; a clump of three or more may grow one tile out.
+    // Edge tiles touch a feature; a clump keeps to its edge tile level while any is free
+    // (K3a), so nearly every piece touches an edge.
     expect(share(2)).toBeGreaterThan(0.95);
-    expect(share(1)).toBeGreaterThan(0.7);
+    expect(share(1)).toBeGreaterThan(0.9);
   });
 
   it("leaves the open grass in the south at rest", () => {
@@ -129,5 +133,57 @@ describe("litter bunched at edges (note 125 step 5a)", () => {
     const before = items.filter(inKeep);
     const after = bunchLitter(kept, items, 125);
     expect(after.filter(inKeep)).toEqual(before);
+  });
+});
+
+describe("the default farm's litter sits at edges (note 125 K3a)", () => {
+  const map = FarmMap.fromTiled(farm as unknown as TiledMapJson);
+  const { width: w, height: h } = map;
+  const earth = (farm.layers.find((l) => l.name === "ground")!.data ??
+    []) as number[];
+  // The edge classes named by key frame 1: path and field earth (and the brick patch),
+  // water (the pond rim), walls and the cottage footprint (blocked ground), trees.
+  const feature = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const e = earth[y * w + x];
+      if (
+        map.isBlocked(x, y) ||
+        map.isWater(x, y) ||
+        map.isPath(x, y) ||
+        e === 5 ||
+        e === 2
+      )
+        feature[y * w + x] = 1;
+    }
+  for (const t of map.trees)
+    for (const p of treeTiles(t)) feature[p.y * w + p.x] = 1;
+  const within = (x: number, y: number, d: number) => {
+    for (let dy = -d; dy <= d; dy++)
+      for (let dx = -d; dx <= d; dx++) {
+        const nx = x + dx;
+        const ny = y + dy;
+        if (nx >= 0 && ny >= 0 && nx < w && ny < h && feature[ny * w + nx])
+          return true;
+      }
+    return false;
+  };
+  const pieces = [
+    ...map.litter.weeds,
+    ...map.litter.twigs,
+    ...map.rocks.filter((r) => !r.boulder),
+  ];
+
+  it("keeps the counts of weeds, twigs and small stones", () => {
+    expect(map.litter.weeds).toHaveLength(300);
+    expect(map.litter.twigs).toHaveLength(450);
+    expect(map.rocks.filter((r) => !r.boulder)).toHaveLength(339);
+  });
+
+  it("puts over 90 percent of it within 2 tiles of an edge, and most touching one", () => {
+    const near = (d: number) =>
+      pieces.filter((p) => within(p.x, p.y, d)).length / pieces.length;
+    expect(near(2)).toBeGreaterThan(0.9);
+    expect(near(1)).toBeGreaterThan(0.9);
   });
 });
