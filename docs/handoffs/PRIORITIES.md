@@ -49,7 +49,7 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    (note 126) and **town plan (note 127) settled**. **Long Table and inn locked 2026-12-06b;
    town plan package, Outpost, library, healer, store, hatter, smithy, sawmill 2026-12-06c**;
    sawmill moved onto the bank and its water wheel built (WH1). Next (handoff 2026-12-06c):
-   the owner's look at the young adults' burrow and the wheel, the retired and gardener
+   WH2 the wheel redo along the river, the owner's look at the young adults' burrow, the retired and gardener
    burrow shape passes, then the comparison sheet. **Farm home parked** until after them.
 6. **Other item icons, most seen first.** **Tools (51), forage (39) and fish (52) built and
    shape passed 2026-12-05m** (note 115, I1 to I4b). Next: materials, artisan goods, dishes,
