@@ -23,8 +23,10 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    **Steps 1 to 5 and the whole number default zoom built 2026-12-05i and j**, approved
    as is by the owner 2026-12-05 (3x default zoom kept). **Step 6 built 2026-12-05k:** the
    bigger cottage with a roof storey on the farm, fuller birch and pine crowns, trees in
-   clumps with shared shade pools. Left: the owner's look (handoff 2026-12-05k), the tier
-   overlays and key frame 1 redone.
+   clumps with shared shade pools; crowns, clumps and cottage approved 2026-12-05. **The
+   cottage grows up (owner): built 2026-12-05l**, a ground floor cottage at tiers 0 and 1, the
+   two storey one from tier 2, with tier overlays. Left: the owner's look (handoff
+   2026-12-05l) and key frame 1 redone.
 1. **Sheet pipeline: built 2026-12-04** (#1055, handoff 2026-12-04d): 963 keys seeded into
    20 sheets under `art/`, their painters deleted. Next pipeline step is the land (note 115
    step 3) when the map art comes up.
@@ -57,7 +59,7 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
 5. **The village map in the new art** (second most visited place).
 6. **Other item icons, most seen first** (tools, forage, fish); the rest trickle.
 
-Next: the owner's look at step 6, then the cottage tier overlays and key frame 1. The expert bot stall, the
+Next: the owner's look at the cottage tiers, then key frame 1. The
 tap and touch playtests (fail on `main` too) and P1b (handoff 2026-12-05g) wait behind it. The season polish is parked in
 `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 

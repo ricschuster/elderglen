@@ -576,7 +576,7 @@ export class Bot {
     throw new Error(`could not reach ${tx},${ty}`);
   }
 
-  async face(dir) {
+  async face(dir, holdMs = 45) {
     const k = {
       up: "ArrowUp",
       down: "ArrowDown",
@@ -585,7 +585,7 @@ export class Bot {
     }[dir];
     await this.p.keyboard.down(k);
     // Shorter at SPEED=N, so the turn still moves the player about 3.6 px.
-    await sleepMs(Math.max(5, 45 / SPEED));
+    await sleepMs(Math.max(5, holdMs / SPEED));
     await this.p.keyboard.up(k);
     await sleepMs(30);
   }
@@ -639,7 +639,9 @@ export class Bot {
     // is 8 px from a tile edge when centred), so re-centre and turn again.
     for (let attempt = 0; attempt < 4; attempt++) {
       await this.walkTo(best.x, best.y);
-      await this.face(best.dir);
+      // Each retry holds the key shorter, so a slow frame cannot carry the
+      // nudge into the target tile again (the expert run, note 125 step 6).
+      await this.face(best.dir, [45, 24, 12, 6][attempt]);
       const f = await this.dbg();
       if (f.target.x === tx && f.target.y === ty) break;
       log(
