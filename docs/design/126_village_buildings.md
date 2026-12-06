@@ -291,3 +291,15 @@ Left: the dark interior is flat, the back-wall hint is faint; the ivy tendrils a
 little spiky at 3x; the boarded window and the door's inner planks are untouched; no hand pass
 for the ruin's rubble outline against the plinth (the heaps are close in tone to the wall);
 `px check-all` reports two failing files that are not these.
+
+### Owner ruling: the Long Table grows (2026-12-06)
+
+- **A granary wing on the west** (lore: the waystation was an inn and granary on the road):
+  lower than the main hall, old kingdom stone, about 20 tiles for hall and wing together.
+  Ruined at the start (collapsed wing), whole again with the hall.
+- **A paved stone forecourt with steps** on the lot. No added height: the hall stays 212 px,
+  since a taller one would not fit a small screen at zoom 2.
+- The approved 16 tile main hall (LT1, LT1b) stays as it is; the wing is drawn beside it
+  (LT2, then its shape pass LT2b).
+- The lot grows west. The island avenue (x 87 to 89) moves a few tiles west to make room;
+  the town plan (which building goes where) is still open.
