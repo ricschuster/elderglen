@@ -35,7 +35,10 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   step 12.9): the young stages 1 to 4 of the four trees,
                                   28 by 40 cells, each picture bottom centre, anchored there;
                                   a sheet of its own so the grown trees' cell stays as it is
-  art/buildings/buildings-spring  building-cottage-spring, one 160 by 145 cell, anchored at the doorstep (80, 144)
+  art/buildings/buildings-spring  building-cottage-spring and building-cottage-low-spring (160 by 145,
+                                  anchored at the doorstep (80, 144)), and the tier overlays
+                                  cottage-chimney2, -windowbox, -hatch and -plinth (note 125 step 6
+                                  A4; anchored at their top left pixel), in one 160 by 145 cell
   art/buildings/greenhouse-spring building-greenhouse-ruin-spring and
                                   building-greenhouse-spring (note 119 step 11.1), 96 by
                                   76 cells, anchored at the bottom centre; a sheet of
@@ -197,7 +200,17 @@ YOUNG = [
     for art in ("oak", "birch", "pine", "yew")
     for look in ("seed", "sprout", "sapling", "bush")
 ]
-BUILDINGS = [("building-cottage-spring", "objects/cottage.png", (80, 144))]
+# The cottage by house tier (note 125 step 6 A4): the tall base (tiers 2 and 3), the low
+# base (tiers 0 and 1), both anchored at the doorstep, and the tier overlays, each anchored
+# at its top left pixel and drawn at its spot's top left (cottage2-spec.json `overlays`).
+BUILDINGS = [
+    ("building-cottage-spring", "objects/cottage.png", (80, 144)),
+    ("building-cottage-low-spring", "objects/cottage-low.png", (80, 144)),
+    ("cottage-chimney2-spring", "objects/cottage-chimney2.png", (0, 0)),
+    ("cottage-windowbox-spring", "objects/cottage-windowbox.png", (0, 0)),
+    ("cottage-hatch-spring", "objects/cottage-hatch.png", (0, 0)),
+    ("cottage-plinth-spring", "objects/cottage-plinth.png", (0, 0)),
+]
 # The greenhouse (step 11.1): the day 1 ruin and the house the Larder reward repairs.
 GREENHOUSE = [
     ("building-greenhouse-ruin-spring", "objects/greenhouse-ruin.png", (48, 75)),

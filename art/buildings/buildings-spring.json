@@ -1,7 +1,19 @@
 {
   "cell": [160, 145],
-  "names": ["building-cottage-spring"],
+  "names": [
+    "building-cottage-spring",
+    "building-cottage-low-spring",
+    "cottage-chimney2-spring",
+    "cottage-windowbox-spring",
+    "cottage-hatch-spring",
+    "cottage-plinth-spring"
+  ],
   "anchors": {
-    "building-cottage-spring": [80, 144]
+    "building-cottage-spring": [80, 144],
+    "building-cottage-low-spring": [80, 144],
+    "cottage-chimney2-spring": [74, 116],
+    "cottage-windowbox-spring": [70, 139],
+    "cottage-hatch-spring": [72, 135],
+    "cottage-plinth-spring": [4, 138]
   }
 }

@@ -1,7 +1,19 @@
 {
   "cell": [160, 145],
-  "names": ["building-cottage-summer"],
+  "names": [
+    "building-cottage-summer",
+    "building-cottage-low-summer",
+    "cottage-chimney2-summer",
+    "cottage-windowbox-summer",
+    "cottage-hatch-summer",
+    "cottage-plinth-summer"
+  ],
   "anchors": {
-    "building-cottage-summer": [80, 144]
+    "building-cottage-summer": [80, 144],
+    "building-cottage-low-summer": [80, 144],
+    "cottage-chimney2-summer": [74, 116],
+    "cottage-windowbox-summer": [70, 139],
+    "cottage-hatch-summer": [72, 135],
+    "cottage-plinth-summer": [4, 138]
   }
 }
