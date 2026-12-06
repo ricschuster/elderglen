@@ -47,7 +47,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import px  # noqa: E402
 
-FROZEN = False  # set True once WH2b has run
+FROZEN = True  # WH2b has run (mill-wheel-v2-shape-pass.py): the PNGs are the source
 FRAMES = 8
 W, H = 64, 80
 HX, HY = 36.0, 38.0  # the hub (t = 0) on screen
