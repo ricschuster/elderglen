@@ -612,6 +612,11 @@ Left: the flag courses read as stripes at 1x and could take a hand pass for slab
 rune stone is small for the lot and its runes are only legible at 3x; no shrub or planting at
 the foot; the ring window's carving is shallow at 1x.
 
+### Owner's look at LB1b (2026-12-06)
+
+The dwarf library is approved and locked as shape passed (slate flags, rune stone). The small
+left spots above stay for an optional hand pass.
+
 ### Built: IN1c winter hand pass, locked (2026-12-06)
 
 The owner approved the inn spring look and asked for two fixes to the winter picture, done by
