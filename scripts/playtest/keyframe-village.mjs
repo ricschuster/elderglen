@@ -165,7 +165,10 @@ if (!ALL) {
 // 2. The target: farm passes on, the map edited in memory, then a repaint.
 await start();
 const edits = await p.evaluate(
-  async ([TIGHT, L]) => {
+  async ([TIGHT, L, ROADS]) => {
+    // KF_ROADS=earth: the layout's roads drawn as packed earth (ground 5), whose painter gives
+    // a wandering outline off the tile grid, in place of the path tiles (ground 3).
+    const ROADK = L && ROADS === "earth" ? 5 : 3;
     const ft = await import("/src/core/farmtypes.ts");
     ft.FARM_TYPES.push({
       ...ft.FARM_TYPES[0],
@@ -260,38 +263,97 @@ const edits = await p.evaluate(
       const road = (x0, y0, x1, y1) => {
         for (let y = y0; y <= y1; y++)
           for (let x = x0; x <= x1; x++)
-            if (ground[y * W + x] !== 4) ground[y * W + x] = 3;
+            if (ground[y * W + x] !== 4) ground[y * W + x] = ROADK;
       };
-      // KF_LAYOUT: old towns grew, so no road runs ruler straight. Along open stretches a road's
-      // line drifts a tile up or down (left or right) on a slow wave; where a lot fronts it the
-      // near edge stays on the lot's foot and only the far edge wanders, so the road is 2 or 3
-      // wide there. Ends (exits, junctions) and the bridge rows (x 53 to 65) stay put.
+      // KF_LAYOUT: old towns grew, so no road runs ruler straight. Each road is a smooth curve
+      // through control points about 9 tiles apart along its box, each pushed off the box's
+      // middle line by up to 1.6 tiles (a seeded value per point); the curve is stamped with
+      // a round brush whose radius swells and thins between 1.0 and 1.5 tiles (2 to 3 rows).
+      // Ends stay on the box's line (exits, junctions), and so do the river crossings
+      // (x 53 to 65, the bridges); where lots front a road the curve only bends away from
+      // their doors. Each door gets a short path down to the road; each junction a little
+      // widening.
       const fronted = (r, x) =>
         Object.values(L.lots).some(
           (l) => l.y + l.h === r.y && x >= l.x - 1 && x <= l.x + l.w,
         );
-      const wander = (r) => {
+      const stamp = (cx, cy, rad) => {
+        for (let y = Math.floor(cy - rad); y <= cy + rad; y++)
+          for (let x = Math.floor(cx - rad); x <= cx + rad; x++)
+            if (
+              x >= 0 &&
+              y >= 0 &&
+              x < W &&
+              y < json.height &&
+              Math.hypot(x + 0.5 - cx, y + 0.5 - cy) <= rad
+            )
+              road(x, y, x, y);
+      };
+      const cr = (p0, p1, p2, p3, t) =>
+        0.5 *
+        (2 * p1 +
+          (-p0 + p2) * t +
+          (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t +
+          (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t);
+      const wander = (r, ri) => {
         const horiz = r.w >= r.h;
         const len = horiz ? r.w : r.h;
-        const thick = horiz ? r.h : r.w;
-        for (let t = 0; t < len; t++) {
-          const taper = Math.max(
-            0,
-            Math.min(1, (t - 2) / 5, (len - 3 - t) / 5),
-          );
-          const wave =
-            Math.sin(t * 0.09 + r.x * 1.3 + r.y * 0.7) * 1.1 +
-            Math.sin(t * 0.21 + r.y * 2.1) * 0.35;
-          let off = Math.round(wave * taper);
-          let w = thick;
-          const x = r.x + t;
-          if (horiz && x >= 53 && x <= 65) off = 0;
-          else if (horiz && fronted(r, x)) {
-            off = 0;
-            if (thick > 2 && Math.sin(x * 0.17 + r.y) > 0.35) w = thick - 1;
+        const mid = horiz ? r.y + r.h / 2 : r.x + r.w / 2;
+        const start = horiz ? r.x + 0.5 : r.y + 0.5;
+        const n = Math.max(1, Math.round((len - 1) / 9));
+        const pts = [];
+        for (let i = 0; i <= n; i++) {
+          const along = start + ((len - 1) * i) / n;
+          let off = (hash(i, ri, 11) * 2 - 1) * 1.6;
+          if (i === 0 || i === n) off = 0;
+          if (horiz && along >= 52 && along <= 66) off = 0;
+          if (horiz && fronted(r, Math.floor(along))) off = Math.abs(off) * 0.4;
+          pts.push(off);
+        }
+        const at = (i) => pts[Math.max(0, Math.min(n, i))];
+        for (let s = 0; s <= (len - 1) * 4; s++) {
+          const u = (s / ((len - 1) * 4 || 1)) * n;
+          const i = Math.min(n - 1, Math.floor(u));
+          let off = cr(at(i - 1), at(i), at(i + 1), at(i + 2), u - i);
+          const along = start + s / 4;
+          if (horiz && along >= 53 && along <= 65) off = 0;
+          if (horiz && fronted(r, Math.floor(along))) off = Math.max(0, off);
+          const thick = Math.min(r.w, r.h);
+          const rad =
+            thick <= 2 ? 0.95 : 1.25 + 0.25 * Math.sin(along * 0.23 + ri * 1.7);
+          if (horiz) stamp(along, mid + off, rad);
+          else stamp(mid + off, along, rad);
+        }
+      };
+      const roadsDone = () => {
+        L.roads.forEach((r, ri) => wander(r, ri));
+        // Junction widening: where a road's end meets another road, away from the map edge.
+        for (const r of L.roads) {
+          const horiz = r.w >= r.h;
+          const ends = horiz
+            ? [
+                [r.x + 0.5, r.y + r.h / 2],
+                [r.x + r.w - 0.5, r.y + r.h / 2],
+              ]
+            : [
+                [r.x + r.w / 2, r.y + 0.5],
+                [r.x + r.w / 2, r.y + r.h - 0.5],
+              ];
+          for (const [ex, ey] of ends)
+            if (ex > 2 && ey > 2 && ex < W - 2 && ey < json.height - 2)
+              stamp(ex, ey, 1.9);
+        }
+        // Door paths: from the tile under each door straight down to the first road tile.
+        for (const l of Object.values(L.lots)) {
+          if (!l.door) continue;
+          const [dx] = l.door;
+          let reach = -1;
+          for (let y = l.y + l.h; y < l.y + l.h + 5 && reach < 0; y++)
+            if (ground[y * W + dx] === ROADK) reach = y;
+          if (reach < 0) continue;
+          for (let y = l.y + l.h; y < reach; y++) {
+            stamp(dx + 0.5, y + 0.5, 0.75);
           }
-          if (horiz) road(x, r.y + off, x, r.y + off + w - 1);
-          else road(r.x + off, r.y + t, r.x + off + w - 1, r.y + t);
         }
       };
       // KF_LAYOUT: the roads and the exits' edge tiles from the layout, the square an ellipse
@@ -304,7 +366,7 @@ const edits = await p.evaluate(
             ry: L.square.h / 2,
           }
         : { cx: 75, cy: 67, rx: 10.5, ry: 6.5 };
-      if (L) for (const r of L.roads) wander(r);
+      if (L) roadsDone();
       if (L)
         for (const r of L.exits) road(r.x, r.y, r.x + r.w - 1, r.y + r.h - 1);
       else {
@@ -330,7 +392,7 @@ const edits = await p.evaluate(
             (y + 0.5 - sq.cy - 1.5) / 1.5,
           );
           if (island <= 1) ground[i] = 1;
-          else if (r < 1 && ground[i] !== 3) {
+          else if (r < 1 && ground[i] !== 3 && ground[i] !== ROADK) {
             ground[i] = 5;
             paved++;
           }
@@ -432,7 +494,7 @@ const edits = await p.evaluate(
       }
     return { paved, verge, wet, trees: trees.length };
   },
-  [TIGHT, LAYOUT],
+  [TIGHT, LAYOUT, process.env.KF_ROADS],
 );
 await go();
 await p.evaluate(() => window.__game.loop.sleep());
@@ -838,6 +900,7 @@ const report = await p.evaluate(
       place("bridge-mock", 59.5 * 16, 958 + 108).setDepth(DEPTH.decal + 1);
       bridge = true;
     } else if (
+      !L &&
       KF_BRIDGE === "arch" &&
       g.textures.exists("bridge-arch-spring")
     ) {
@@ -854,12 +917,47 @@ const report = await p.evaluate(
     // KF_LAYOUT: one over every road that crosses the river (x 56 to 62), bar the middle one.
     const tops = L
       ? L.roads
-          .filter((r) => r.x <= 56 && r.x + r.w >= 63 && r.y * 16 - 2 !== 958)
+          .filter((r) => r.x <= 56 && r.x + r.w >= 63 && r.h <= 4)
           .map((r) => r.y * 16 - 2)
       : [44 * 16 - 2, 90 * 16 - 2];
-    if (TIGHT && g.textures.exists("bridge-arch-spring"))
+    // KF_LAYOUT: the roads are 3 rows now, so the humpback's deck is cut down from 80 px of
+    // road to 48: picture rows 28 to 59 (deck only, right across) are taken out, 128 by 92.
+    let archKey = "bridge-arch-spring";
+    if (L && g.textures.exists(archKey)) {
+      const fr = g.textures.getFrame(archKey);
+      const src = fr.source.image;
+      const cv = document.createElement("canvas");
+      cv.width = fr.cutWidth;
+      cv.height = fr.cutHeight - 32;
+      const c2 = cv.getContext("2d");
+      c2.drawImage(
+        src,
+        fr.cutX,
+        fr.cutY,
+        fr.cutWidth,
+        28,
+        0,
+        0,
+        fr.cutWidth,
+        28,
+      );
+      c2.drawImage(
+        src,
+        fr.cutX,
+        fr.cutY + 60,
+        fr.cutWidth,
+        fr.cutHeight - 60,
+        0,
+        28,
+        fr.cutWidth,
+        fr.cutHeight - 60,
+      );
+      g.textures.addCanvas("kf-bridge-arch-3", cv);
+      archKey = "kf-bridge-arch-3";
+    }
+    if (TIGHT && g.textures.exists(archKey))
       for (const top of tops)
-        place("bridge-arch-spring", 59.5 * 16, top + 108).setDepth(
+        place(archKey, 59.5 * 16, top + (L ? 76 : 108)).setDepth(
           DEPTH.decal + 1,
         );
     // Square furniture from the game's own pictures: two lamp posts at the bridge end and by
