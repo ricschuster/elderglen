@@ -683,6 +683,11 @@ unchanged. Sheets re-exported; only `art/buildings/*` changed. Review pictures (
 Left rough: the crown is a little flat at the top; the herb tufts are small at 1x; the wall's
 ends meet the house wall bluntly; the beds behind the wall are mostly hidden.
 
+### Owner's look at HL1b (2026-12-06)
+
+The elf healer is approved and locked as shape passed: it reads as an elf healer, the dome's
+shade side is fine, the drying racks stay, and it sits well on its lot by the river.
+
 ### Built: IN1c winter hand pass, locked (2026-12-06)
 
 The owner approved the inn spring look and asked for two fixes to the winter picture, done by
