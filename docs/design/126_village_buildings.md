@@ -648,6 +648,41 @@ left spots above stay for an optional hand pass.
   silver boards are noisy; the door's carved vine is a faint line; the glass dither on the windows
   and the window sills' snow are crude.
 
+### Built: HL1b healer shape pass (2026-12-06)
+
+The healer is reworked and frozen: `FROZEN = True` in `art-source/objects/healer-seed.py`, the
+two PNGs (`healer.png`, `healer-winter.png`) are the source. The pass is one script,
+`art-source/objects/healer-shape-pass.py`, kept as a record (it redraws the whole picture, so
+running it again redoes the pass). Size (160 by 200), door (x 88, foot row 179) and anchor are
+unchanged. Sheets re-exported; only `art/buildings/*` changed. Review pictures (not committed):
+`art-source/build/review/hl1b-healer-3x.png` (spring and winter, winter palette applied) and
+`hl1b-keyframe.png` (`KF_CAM=healer`).
+
+- **Leaf dome:** overlapping lance leaves with a vein and a dark rim under each, courses drawn
+  from the eave up so tips cover the course below, outer leaves starting where the dome is wide
+  enough (irregular tips and notches at every course and the eave). Greens are the `needle` ramp
+  (deep, muted, and it survives the winter palette), a light left and a dark right side, a few
+  brighter leaves and about one in five a warmer `turf` leaf. Roof flowers are five small
+  clusters of 2 to 3 px blooms.
+- **Winter:** the same leaves one step lighter as a frosted evergreen (dark needle, a few cool
+  grey-blue `shoal` tips), under a smoothed snow crown that follows the dome (9 rows at the top,
+  2 on the flanks, no lone pixels).
+- **Herb wall:** a half ellipse 54 each side (was 71) and flatter (17 deep, was 24), a lit cap,
+  two stone courses with staggered joints, a foot line, bushy herb tufts leaning over it; winter
+  has a 2 to 3 row rounded snow cap.
+- **Racks:** two posts each, clear of the wall (x 3 and 146), a bar, and two hanging bundles with
+  a string, a tied top, stems and a leafy fan; snow on the bar and posts in winter.
+- **Vines and boards:** two twisting stems with leaf pairs, a faint diamond lattice behind; the
+  silver boards have a light line every ten columns, no noise.
+- **Door and windows:** the carved vine is one lit line with a shadow and three leaves; the glass
+  is a clean gradient with one highlight and a mullion cross; the sills have rounded snow in
+  winter.
+- **Key frame:** the foot rectangle is gone; a soft shadow follows the wall's curve
+  (`keyframe-village.mjs`, `KF_CAM=healer`).
+
+Left rough: the crown is a little flat at the top; the herb tufts are small at 1x; the wall's
+ends meet the house wall bluntly; the beds behind the wall are mostly hidden.
+
 ### Built: IN1c winter hand pass, locked (2026-12-06)
 
 The owner approved the inn spring look and asked for two fixes to the winter picture, done by

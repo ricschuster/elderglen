@@ -333,8 +333,33 @@ const report = await p.evaluate(
     // HL1: the elf healer on its lot (note 127: 45, 82, 10 by 8), door tile (50, 89), foot on
     // row 90. The picture is 160 wide (the lot) with its door at x 88, so it is centred on the
     // door tile's centre (x 50 * 16 + 8) and spans x 45 to 54.
-    if (g.textures.exists("healer-spring"))
-      place("healer-spring", 50 * 16 + 8, 90 * 16, 142);
+    if (g.textures.exists("healer-spring")) {
+      place("healer-spring", 50 * 16 + 8, 90 * 16, 0);
+      // HL1b: no foot rectangle; a soft shadow hugging the herb wall's curve (the picture's wall
+      // is a half ellipse, 54 each side, centre (88, 172), 17 deep, the door gap 10 each side).
+      const cv = document.createElement("canvas");
+      cv.width = 160;
+      cv.height = 32;
+      const cx = cv.getContext("2d");
+      for (let u = 28; u <= 148; u++) {
+        const dx = u - 88;
+        const arc =
+          Math.abs(dx) < 10 ? 0 : Math.sqrt(Math.max(0, 1 - (dx / 54) ** 2));
+        const vb = Math.round(172 + 17 * arc + 5);
+        for (let v = 177; v <= vb + 4; v++) {
+          const a = v <= vb ? 0.26 : [0.2, 0.14, 0.08, 0.04][v - vb - 1];
+          const edge = Math.min(u - 28, 148 - u);
+          cx.fillStyle = `rgba(38, 54, 78, ${(a * Math.min(1, (edge + 1) / 4)).toFixed(3)})`;
+          cx.fillRect(u, v - 176, 1, 1);
+        }
+      }
+      g.textures.addCanvas("kf-healer-shadow", cv);
+      const sh = s.add
+        .image(808 - 80, 1440 - 200 + 176, "kf-healer-shadow")
+        .setOrigin(0, 0)
+        .setDepth(DEPTH.decal + 0.5);
+      ui.ignore(sh);
+    }
     // The sawmill: the low cottage turned round, its cob a dusty rose, with the woodpile and
     // logs of the farm's own objects in its yard.
     const mill = recolour(

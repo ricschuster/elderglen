@@ -31,7 +31,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
 import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 
-FROZEN = False
+FROZEN = True  # HL1b done: the PNGs are the source (shape pass by hand)
 NAMES = ("healer",)
 I = px.INDEX_OF
 
