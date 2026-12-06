@@ -962,6 +962,45 @@ it along the river, by the owner's ruling.
   blocky; the wheel's west half stands over the bank grass column, so the river's bank edge cuts
   across its foot (a stone footing or wet channel there would help); the splash is small at 3x.
 
+### Built: WH2b wheel shape pass (2026-12-06)
+
+The shape pass on WH2, as a script that keeps the seed's model and redraws it clean.
+
+- **Files:** `art-source/objects/mill-wheel-v2-shape-pass.py` (new, now frozen: it refuses to
+  write without `--force`); `mill-wheel-v2-seed.py` frozen (`FROZEN = True`). The 16 frames
+  `mill-wheel-N(.png|-winter.png)` are the source now. Size and anchor unchanged (64 by 80,
+  anchor (32, 79)), so the export entry, the `mill-wheel` region and `keyframe-village.mjs` are
+  untouched. Review: `wh2b-wheel-3x.png`, `wh2b-wheel.gif`, `wh2b-keyframe.png`
+  (`KF_CAM=sawmill`). No winter key frame: the key frame script has no season switch.
+- **Owner's ruling (2026-12-06, after the first WH2b GIF):** the wheel turned the wrong way.
+  The river flows from the north to the south, so the paddles in the water are pushed south,
+  down the screen, and the top of the wheel comes back north. The turn is reversed in the
+  model, not by playing the frames backwards: the left half of the oval goes down into the
+  water (the splash is there, in the race), the right half comes up out of the river (foam
+  rings and drips). Seamless across frame 7 to 0.
+- **Mill race:** a stone lined channel cut through the bank strip from the corner post to the
+  river (picture x 14 to 34, rows 50 to 75): a north coping with its face, a west wall top,
+  a south coping, a squared end stone at the mouth, wet darkening (`lawn` 1 and 2) at the
+  lips. The water line moved from row 65 to row 53, so the wheel's lower quarter stands in
+  water; below it the wheel is a dark shape through the water (water 1 and 2 on the river's
+  water 3 base, no checker).
+- **Wheel:** the near rim is the river side one, one clean bright band (siding 4 to 6); the
+  far rim and its spokes a thinner darker oval (post 0 to 2) offset 7 px toward the wall;
+  paddles shorter (radius 24 to 31.5), boards with a lit face and a shadow edge; a shadow
+  step under and beside every nearer piece, a dark silhouette line; no depth line speckle.
+- **Bearing block:** grain streaks, four bolts with a lit head and a dark under edge, a
+  three row shadow under it on the corner post.
+- **Splash:** a foam crest four rows deep, a foam mound and a crown of spray up to 14 px
+  high, driven by the paddle tip nearest the line, different each frame; the wake now starts
+  in the race and drifts south (period 8).
+- **Winter:** snow on the copings, the west wall, the block, the plate and the rim's crown;
+  icicles under the block and the axle; ice along the race's edges. Ramps: post, siding,
+  stone, water, glass, lawn; no dirt or leaf.
+- **Rough:** the race is drawn in the wheel picture, not the map; follow-up: make it ground
+  tiles (and block walking there) so the bank edge and the race agree. The submerged wheel is a
+  heavy dark shape. The top paddles still read as a stack of boards rather than single
+  crisp ones, and the far rim shows mostly through the spokes, not as a full oval.
+
 ### Built: ST1b general store shape pass (2026-12-06)
 
 - **Files:** `art-source/objects/store-shape-pass.py` redraws the ST1 seed (`store.png`,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# FROZEN (2026-12-06): WH2b ran; the PNGs are the source now. Running this again writes over them (it has no guard).
+# FROZEN (2026-12-06): WH2b ran; the PNGs are the source now. It refuses to write without --force.
 """mill-wheel-v2-shape-pass: the WH2b shape pass on the sawmill's water wheel (note 126), one shot.
 
 The WH2 seed (mill-wheel-v2-seed.py) drew the wheel along the river by the owner's ruling, but
@@ -229,22 +229,22 @@ def race(a, k):
     x0, x1 = RACE_X0, RACE_X1
     for y in range(WL, RACE_Y1 - 2):
         for x in range(x0 + 2, x1 + 1):
-            a[y, x] = I[("water", 4)]
+            a[y, x] = I[("water", 3)]
     for x in range(x0 + 2, x1 + 1):  # shade under the north coping
-        a[WL, x] = I[("water", 2)]
-        a[WL + 1, x] = I[("water", 3 if (x + k) % 3 else 2)]
+        a[WL, x] = I[("water", 1)]
+        a[WL + 1, x] = I[("water", 2)]
     for y in range(WL, RACE_Y1 - 2):  # shade along the west wall
-        a[y, x0 + 2] = I[("water", 2)]
+        a[y, x0 + 2] = I[("water", 1)]
         if y % 2:
-            a[y, x0 + 3] = I[("water", 3)]
+            a[y, x0 + 3] = I[("water", 2)]
     # flow streaks drifting south, one row a frame (period 8, seamless)
     for y in range(WL + 2, RACE_Y1 - 3):
         for x in range(x0 + 4, x1 + 1):
             h = ((x * 41 + ((y - k) % 8) * 13) * 2654435761) % 1000
-            if h < 90:
+            if h < 110:
+                a[y, x] = I[("water", 4)]
+            elif h < 140:
                 a[y, x] = I[("water", 5)]
-            elif h < 150:
-                a[y, x] = I[("water", 3)]
     # north coping: the top (lit) and its face toward the viewer, with joints
     for x in range(x0, x1 + 1):
         a[RACE_Y0, x] = I[("stone", 4 if (x - x0) % 5 else 3)]
@@ -273,21 +273,20 @@ def race(a, k):
 
 
 def submerge(a, prt):
-    """Below the water line the wheel is a dark shape seen through the water, no checker."""
+    """Below the water line the wheel is a dark shape seen through the water (the river's
+    base is water 3), no checker."""
     for y in range(WL + 1, H):
         for x in range(W):
-            if prt[y, x] < 0:
+            if prt[y, x] < 0 or not a[y, x]:
                 continue
             v = a[y, x]
-            if not v:
-                continue
             bright = px.RAMP_OF[v] == "siding" and px.STEP_OF[v] >= 4
-            if y <= WL + 4:
-                a[y, x] = I[("water", 3 if bright else 2)]
-            elif y <= WL + 10:
-                a[y, x] = I[("water", 3)] if bright or (x + y) % 3 == 0 else I[("water", 2)]
+            if y <= WL + 6:
+                a[y, x] = I[("water", 2 if bright else 1)]
+            elif y <= WL + 11:
+                a[y, x] = I[("water", 2)] if bright or (x + y) % 3 else I[("water", 1)]
             else:
-                a[y, x] = I[("water", 3)]
+                a[y, x] = I[("water", 2)]
 
 
 def put(a, x, y, r, s, over=True):
@@ -439,7 +438,7 @@ def review(sp, wi):
     rows, gif = [], []
     for frames, variant in ((sp, "home"), (wi, "home-winter")):
         pal = px.variant_palette(variant)
-        water_c = np.array((*pal[I[("water", 4)]], 255), np.uint8)
+        water_c = np.array((*pal[I[("water", 3)]], 255), np.uint8)
         bank = np.array((*pal[I[("grass", 3) if variant == "home" else ("lawn", 5)]], 255), np.uint8)
         back = np.tile(water_c, (H, W, 1))
         back[:, :RIVER_X] = bank
@@ -467,6 +466,8 @@ def review(sp, wi):
 
 
 if __name__ == "__main__":
+    if "--force" not in sys.argv and "--dry" not in sys.argv:
+        sys.exit("frozen: the mill-wheel PNGs are the source now (--force to rewrite, --dry to look)")
     sps, wis = [], []
     for k in range(FRAMES):
         sp, wi = build(k)
