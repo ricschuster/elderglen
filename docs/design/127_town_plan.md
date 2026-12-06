@@ -75,3 +75,29 @@ Changes to note 77's streets:
 - **Building it** moves lots, doors, `from_<id>` entries, interior exits and villager
   routes and schedules, and the tests that pin note 77's coordinates. One package in the
   village build, before the building art is placed.
+
+## Built
+
+2026-12-06, package TP1 (branch `build/town-plan`).
+
+- **Moved:** all twelve lots, their shells, doors (`exit` markers), `from_<id>` entries and
+  `lot-<id>` regions to the Lots table; the north street (x 15 to 85), south street (x 30 to
+  70) and island avenue (x 83 to 85, y 19 to 76); the old outposts, hall and sawmill yards.
+  Region `stall-yard` (86, 52, 11 by 8) replaces `outpost-yard`; `sawmill-yard` is dropped
+  (the sawmill lot takes it in); `forecourt` (77, 16, 16 by 3) is new.
+- **Followed:** the Help Wanted board is on the general store wall, the Orders and road news
+  boards on the Outpost wall, the rain seller and trader stalls in the stall yard; the Outpost
+  yard stage marks and the `hw:outpost-yard` area and place moved to the stall yard; the avenue
+  trees moved to flank the new avenue; `villagers.json` place tiles; the tests and playtests
+  that pinned note 77 coordinates. New test group "the Hearthwell town plan" in
+  `tests/hearthwell.test.ts`.
+- **Files:** `src/content/maps/hearthwell.json`, `src/content/villagers.json`,
+  `scripts/drafts/gen-hearthwell-map.mjs` (record only), `scripts/playtest/{hearthwell,play,touch,bundles}.mjs`,
+  `tests/{hearthwell,villagers,walkers}.test.ts`.
+- **Not as written:** the committed map was patched in place, not regenerated (ADR 0014: the
+  script is a draft and would drop hand edits). The hall footprint top is y 6, leaving 6 tiles
+  above for the 13 tile picture, so no clipping; the art is not placed yet. The inn door and
+  the hall door opened onto grass, so a 3 wide path (x 71 to 73, y 54 to 59) joins the inn to the
+  cart road and the forecourt is paved; festival tiles on x 72, y 53 to 59 were cleared so the
+  inn door stays reachable. The `keyframe-village.mjs` art positions still use note 77 tiles
+  (follow-up with the art step).

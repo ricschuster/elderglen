@@ -366,7 +366,7 @@ async function visitHall() {
   // street to the hall's door, then in to a scroll and back.
   await bot.walkTo(78, 14);
   await walkThrough("right", 1200, "hearthwell");
-  await bot.walkTo(99, 60);
+  await bot.walkTo(85, 16);
   await walkThrough("up", 1200, "hall");
   let first = true;
   const rooms = [...new Set(list0.map((g) => g[3]))];
@@ -448,7 +448,7 @@ async function enterStore() {
   }
   await bot.walkTo(78, 14);
   await walkThrough("right", 1200, "hearthwell");
-  await bot.walkTo(22, 29);
+  await bot.walkTo(49, 60);
   // The store keeps a closed day (shops.json), which is not a bug: go home.
   await bot.face("up");
   await bot.key("KeyX", 90);
