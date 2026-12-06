@@ -26,10 +26,11 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
+import numpy as np  # noqa: E402
 import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 
-FROZEN = True  # the BG1b shape pass has run; the PNGs are the source
+FROZEN = True  # the BG2 shape pass has run; the PNGs are the source
 NAMES = ("burrow-gardener",)
 I = px.INDEX_OF
 
@@ -39,7 +40,8 @@ for _n in NAMES:
             sys.exit(f"{_n}{_s} exists; it is the source now (use --force to reseed)")
 
 LEDGE = {"post", "glass", "crop"}
-W, H = 96, 86
+W, H = 96, 86  # the drawing
+OUT_W, OUT_H = 128, 128  # BG2: the written picture (the drawing is padded to it at (16, 42))
 FRAMES = (34, 65)
 
 
@@ -121,7 +123,14 @@ def snow(a):
     return out
 
 
+def pad(a):
+    """BG2: the 96 by 86 seed drawing sits at (16, 42) of the 128 by 128 canvas (door x 72, foot row 127)."""
+    out = np.zeros((OUT_H, OUT_W), a.dtype)
+    out[OUT_H - H :, 16:112] = a
+    return out
+
+
 a = gardener()
-px.write_indexed(a, os.path.join(HERE, "burrow-gardener.png"))
-px.write_indexed(snow(a), os.path.join(HERE, "burrow-gardener-winter.png"))
+px.write_indexed(pad(a), os.path.join(HERE, "burrow-gardener.png"))
+px.write_indexed(pad(snow(a)), os.path.join(HERE, "burrow-gardener-winter.png"))
 print("wrote burrow-gardener and burrow-gardener-winter", a.shape)

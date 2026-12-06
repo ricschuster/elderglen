@@ -29,6 +29,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
+import numpy as np  # noqa: E402
 import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 
@@ -42,7 +43,8 @@ for _n in NAMES:
             sys.exit(f"{_n}{_s} exists; it is the source now (use --force to reseed)")
 
 LEDGE = {"roof", "post", "leaf", "bark", "linen", "cloth"}
-W, H = 96, 88
+W, H = 96, 88  # the drawing
+OUT_W, OUT_H = 128, 128  # BR2: the written picture (the drawing is padded to it)
 
 
 def retired():
@@ -146,7 +148,14 @@ def snow(a):
     return out
 
 
+def pad(a):
+    """BR2: the 96 by 88 seed drawing sits at (16, 40) of the 128 by 128 canvas (door x 72, foot row 127)."""
+    out = np.zeros((OUT_H, OUT_W), a.dtype)
+    out[OUT_H - 88 :, 16:112] = a
+    return out
+
+
 a = retired()
-px.write_indexed(a, os.path.join(HERE, "burrow-retired.png"))
-px.write_indexed(snow(a), os.path.join(HERE, "burrow-retired-winter.png"))
-print("wrote burrow-retired and burrow-retired-winter", a.shape)
+px.write_indexed(pad(a), os.path.join(HERE, "burrow-retired.png"))
+px.write_indexed(pad(snow(a)), os.path.join(HERE, "burrow-retired-winter.png"))
+print("wrote burrow-retired and burrow-retired-winter", pad(a).shape)

@@ -90,6 +90,13 @@ Footprints in tiles (width by depth), from note 77.
    smithy, sawmill and Long Table are right. The inn a little less tall (about 1.5 to 2
    tiles off). The Outpost bigger, with a taller tower. The burrows bigger: lots 8 by 6
    (were 6 by 5), pictures about 128 by 112 to 120 px. Placed by note 127 revision 2.
+   Added later the same day, looking at the young adults' burrow beside a human figure: "The main
+   part of the burrow is not big enough. Just think about the inside and how much room there
+   would be that's at least the height of a human." The lived-in part of a burrow must be plainly
+   taller than a person (a human is about 31 px, a Brimmer about 30).
+   This applies to the three home burrows only; the shop burrows behind the shopfronts stay as
+   approved. The owner approved BY2c (128 by 128, a face of about 40 px, a door of 31 px) and the
+   same direction for the retired and gardener burrows.
 
 ## Mock-ups
 
@@ -1108,6 +1115,189 @@ the other Brimmer mounds.
 - **Windows:** smooth stone rings shaded by angle (lit upper left), no notches, so they no longer
   read as cogs.
 - **Sack on the cart:** a flared tied top, a rope tie, a lit left and a shade side.
+
+### Built: BY2 young adults' burrow at 8 by 6 (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-young-seed.py` (set to FROZEN = False, reseeded at the
+  new size, set back to FROZEN = True) and `burrow-young-shape-pass.py` (adapted and rerun) write
+  `burrow-young.png` and `burrow-young-winter.png`, 128 by 112 (was 96 by 88), for the 8 by 6
+  lot of ruling 6 (note 127 revision 2: lot (32, 38), door tile (36, 43)). Redrawn at the new
+  size, nothing is scaled. Review pictures (not committed): `by2-burrow-young-3x.png` and
+  `by2-keyframe.png` (the whole revision 2 frame, `KF_LAYOUT`, cropped to the burrow and its
+  street, 2x).
+- **Size and anchor:** 128 wide (the lot), 112 tall (the low end of 112 to 120, the extra 24 rows
+  are body). Door at x 72, foot step (72, 111); the left edge is the lot's left edge, the foot is
+  on the lot's south edge. Sheet key `burrow-young-spring` in `scripts/art/export_glimpse.py` is
+  now (72, 111); `npm run art:export` changed only `art/buildings/*`. The key frame's picture
+  list in `scripts/playtest/keyframe-village.mjs` takes 128 wide at scale 1 (was 96 at 4/3).
+- **What changed:** the hill is broader (two humps, halves 35 and 30, centres 66 and 91, tops
+  47 and 50) and has more turf above the earth face (34 rows, was 30); the lean-to is wider (0 to
+  34, was 0 to 30) with its shelf, jars, barrel, two crates and sack spread out; the windows sit
+  at x 48 and 100 (door 72, was 36 and 81 with door 56) so there is clear wall between window and
+  door; the hat peg and the handcart move out (peg 18 right of the old offset, cart 4 more) so the
+  cart no longer crowds the door step; the chimney is a taller stack standing clear of the crown
+  at x 60. The same look as BY1c: one low turf hill with a soft double crown, lean-to on the
+  left, round red door, stone ringed windows, handcart, blue hat on a peg, stone footing. Winter
+  is a rounded snow cap over the frosted teal, as before.
+- **Rough spots for BY2b:** the hill is still smooth at the crown with a visible darker valley
+  crease; the winter cap has one spiky pixel on the right crown and a hard vertical valley
+  line; the earth face is a wide flat brown band (24 rows) with sparse stones; the lean-to roof
+  runs into the hill edge, so its right post is hidden; the chimney is long and thin for its
+  height; the winter earth flecks read as noise on the lean-to side; the right end of the hill
+  face is a straight cut near the picture edge.
+
+### Built: BY2b young adults' burrow shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-young-shape-pass.py` (edited and rerun; the seed stays
+  FROZEN) writes `burrow-young.png` and `burrow-young-winter.png`, 128 by 112, anchor (72, 111),
+  door x 72, all unchanged. `npm run art:export` changed only `art/buildings/*`. Review pictures
+  (not committed): `by2b-burrow-young-3x.png` and `by2b-keyframe.png` (the revision 2 frame,
+  cropped to world (432, 480) to (752, 720), 2x).
+- **One loaf:** three overlapping crowns (a shallow dip of 2 to 3 rows, was 5) give one broad low
+  hill with a soft double crown. The shading is one light over the whole hill, so the dark vertical
+  valley is now only a faint shade. The one pixel spike at each crown top is gone; the winter snow
+  cap follows the single outline with no hard vertical line.
+- **The hill owns the house:** a turf shoulder comes down over the high end of the lean-to roof
+  (turf only, no earth), so the lean-to sits under the west shoulder. Its shingles and left post
+  stay visible.
+- **Earth face:** a turf fringe that dips and rises (a larger, three part wave, denser and longer
+  drips), nine more stones, three more root ends, dark under the fringe and round the door arch and
+  both windows, lighter low down.
+- **Right end:** the straight cut is a turf slope that flares out to the ground and meets the
+  footing, which now reaches x 126.
+- **Chimney:** 10 wide and 19 visible rows high, stockier. Winter flecks and snow dusting on the
+  earth thinned.
+- **Rough:**
+  - The right turf slope is a broad dark green wedge with a ragged edge against the earth; it is
+    larger than it needs to be.
+  - The hill is a big smooth green mass at 1x, the crown is still fairly even in height.
+  - The lean-to roof under the shoulder is cut to a few rows, so it reads as a flat strip on the
+    left.
+  - The chimney courses are faint at 1x.
+  - Winter still has a few white specks on the earth face by the left window.
+
+### Built: BY2c young adults' burrow, standing room (2026-12-06)
+
+- **Ruling:** "The main part of the burrow is not big enough. Just think about the inside and
+  how much room there would be that's at least the height of a human." (ruling 6). The earth
+  face was 25 to 28 px and the door 25 px, shorter than a person.
+- **Files:** `burrow-young-seed.py` (FROZEN = False for one run, H = 128, FROZEN = True again) and
+  `burrow-young-shape-pass.py` (new geometry, rerun) write `burrow-young.png` and
+  `burrow-young-winter.png`, now 128 by 128. Anchor (72, 127) (door x 72, foot step on the last
+  row); the sheet key in `scripts/art/export_glimpse.py` follows; `npm run art:export` changed
+  only `art/buildings/*`. Lot unchanged (note 127: (32, 38), 8 by 6, door tile (36, 43)).
+  Review pictures (not committed): `by2c-burrow-young-3x.png` and `by2c-keyframe-people.png`
+  (a human and a Brimmer on the street at 2x).
+- **Measurements:** earth face (footing top row 121 to the fringe) 38 px at the lowest fringe
+  and about 41 to 43 over most of the width (was 24); turf above the face 43 rows (crowns at
+  rows 33 to 35, lip at 76); round door 31 tall and 25 wide (was 25 by 21), same red planks,
+  cream arched border, flower, ring and stone step (now 33 wide); windows radius 5 (was 4), sills
+  15 px over the footing on the left; lean-to eaves 35 px over the ground at the left (was 21),
+  the shelf, barrel, two crates and sack grown to match; chimney top at row 19.
+- **Hill:** still one broad loaf with a soft double crown (flatter profile so it stays low
+  although it is taller); the right end is now a turf slope on a diagonal from the lip down to
+  the footing's end, in the loaf's own greens (winter: frosted teal, lifted), not a dark wedge.
+- **Kept:** stocky chimney, handcart, blue hat on its peg (lowered to head height), stone footing
+  in courses, lean-to props, the winter snow cap rules.
+- **Rough:**
+  - The hill is now a big green mass above the face; the crown is smooth at 1x.
+  - The right slope is a thin sliver at the bottom and still a little darker than the crown.
+  - The face between the door top and the lip is a wide plain band with scattered stones.
+  - The chimney only shows about 14 rows above the crown; its courses are faint.
+  - The picture overhangs the 6 row lot by 32 px to the north; the lot needs no change but the
+    street north of it is covered by the hill.
+
+### Built: BR2 retired couple's burrow, standing room (2026-12-06)
+
+- **Ruling:** ruling 6, last paragraph: the owner approved BY2c as the direction for all three home
+  burrows. The retired burrow is redrawn as a sibling of BY2c, not scaled.
+- **Files:** `burrow-retired-seed.py` (reseeded once at 128 by 128, the old drawing padded to
+  (16, 40); FROZEN again) and `burrow-retired-shape-pass.py` (new geometry) write
+  `burrow-retired.png` and `burrow-retired-winter.png`, 128 by 128, anchor (72, 127) (door x 72,
+  step on the last row). The sheet key in `scripts/art/export_glimpse.py` follows; `npm run art:export`
+  changed only `art/buildings/*`. Lot unchanged (note 127: (89, 54), 8 by 6, door tile (93, 59)).
+  `scripts/playtest/keyframe-village.mjs` pics entry: width 128, scale 1, shadow 108. Review pictures
+  (not committed): `br2-burrow-retired-3x.png` and `br2-keyframe-people.png` (a human and a Brimmer
+  under and beside the porch at 2x, feet at world y 968, the burrow's foot row).
+- **Measurements:** earth face (bank top row about 122 to the lowest fringe) 40 to 47 px by
+  calculation, about 43 on average (was 24); turf above the lip 40 rows (crown at row 36, lip about
+  76); round door 25 wide and 32 tall (was 21 by 25) in the same blue planks, iron bands and ring on
+  the stone step (31 wide); window radius 5 (was 4), sill 15 px over the bank top; porch roof
+  bottom edge 35 px over the ground (was about 24), roof 67 wide; chimney top at row 24.
+- **Hill:** one broad low loaf with a soft double crown, no valley; both ends are turf slopes on
+  diagonals from the lip down to the bank, in the loaf's own greens (winter: frosted teal, lifted).
+- **Props at person scale:** bench left of the door (seat 13 px up, back 26 px), a rocking chair
+  with a curved runner right of the door (new, to match the BR1 brief), washing line on 38 px
+  posts with a shirt and a cloth, a crooked tree 56 px tall, a clipped hedge three clumps wide.
+- **Kept:** the grass bank, porch shingles, deck, chimney with smoke, tree, round window with
+  flower box, winter snow rules (cap, roof, ledges, bare limbs; no speckle).
+- **Rough:**
+  - The hill reads as a tall green dome; the right half is darker than the left.
+  - The porch roof covers most of the upper face, so the face reads as a band under the roof.
+  - The bench is only 12 px wide, narrow for a person.
+  - The tree trunk crosses the hill's west slope and the crown touches the chimney's side.
+  - The hedge is low and small beside the 15 px window.
+
+### Built: BG2 gardener's burrow, standing room (2026-12-06)
+
+- **Ruling:** ruling 6, last paragraph: the owner approved BY2c as the direction for all three home
+  burrows. The gardener's burrow is redrawn as a sibling of BY2c and BR2, not scaled.
+- **Files:** `burrow-gardener-seed.py` (reseeded once at 128 by 128, the old drawing padded to
+  (16, 42); FROZEN again) and `burrow-gardener-shape-pass.py` (new geometry, from scratch) write
+  `burrow-gardener.png` and `burrow-gardener-winter.png`, 128 by 128, anchor (72, 127) (door x 72,
+  step on the last row). The sheet key in `scripts/art/export_glimpse.py` follows; `npm run art:export`
+  changed only `art/buildings/*`. Lot unchanged (note 127: (63, 54), 8 by 6, door tile (67, 59)).
+  `scripts/playtest/keyframe-village.mjs` pics entry: width 128, scale 1, shadow 108. Review pictures
+  (not committed): `bg2-burrow-gardener-3x.png`, `bg2-keyframe-people.png` (a human and a Brimmer at
+  the door, feet at world y 968) and `burrows-trio-3x.png` (the three home burrows).
+- **Measurements:** earth face (grass bank top row 122 to the lowest fringe, about row 82) about 40 px
+  (was 24); turf above the lip 40 rows (crown at row 38, lip about 78); round door 25 wide and 32 tall
+  (was 21 by 25) in the same red planks and iron bands, ring on the stone step (31 wide); windows
+  radius 5 (was 4) at x 44 and 100, sill 15 px over the bank top; chimney top at row 22.
+- **Hill:** one broad low loaf, 100 wide at the foot, no valley; both ends are turf slopes on
+  diagonals from the lip down to the bank, in the loaf's own greens (winter: frosted teal, lifted).
+  The light is gentler than BR2 (right half only a little darker).
+- **Props at person scale:** four roof garden rows of carrots, beans, cabbages and lettuce; two cold
+  frames 14 wide and 14 tall under the windows; a bench 20 wide (seat 13 px up, back 26 px) right
+  of the right frame; a bean bed 21 wide on legs with 14 px poles over a low carrot bed on the
+  ground, left of the hill (was one tiny stack of two beds).
+- **Kept:** red round door, stone ring windows with flower boxes, hat on its peg, stocky chimney
+  with smoke, grass bank, the winter snow rules (cap, ridges, lids, ledges; no speckle).
+- **Rough:**
+  - The hill is narrower and steeper than BY2c and BR2, so it still reads a little domed.
+  - The roof crops are small ticks beside the new person-scale props.
+  - The bench back touches the right window's ring.
+  - The beds' stack on legs is busy at 1x and sits close to the hill's left slope.
+  - Winter: the cold frame snow hat on the left meets the window box.
+
+### Built: BU2d burrows fix pass (2026-12-06)
+
+- **Files:** `burrow-gardener-shape-pass.py` and `burrow-retired-shape-pass.py` edited and rerun (seeds stay
+  frozen); `npm run art:export` changed only `art/buildings/*`. Sizes, anchors (72, 127), doors and face
+  heights are as BY2c, BR2 and BG2. Review pictures (not committed): `bu2d-burrows-trio-3x.png` and
+  `bu2d-keyframe-gardener.png`.
+- **Gardener 1, hill:** a lower, fuller loaf (crown row 42, half width 52, squarer shoulder curve), the face
+  still 40 px and the four roof garden rows kept (rows moved to 49, 57, 65, 72).
+- **Gardener 2, chimney:** moved from the far right edge to the right shoulder (x 101 to 110, rows 62 to
+  76), drawn over the turf with a few turf tufts at its foot; the roof rows stop 5 px short of it.
+- **Gardener 3, bench:** 3 px clear of the right window ring (seat 18 wide, back 14, back at x 111).
+- **Gardener 4, beds:** one bean bed on shorter legs with two canes (no crops on the bed top), 16 wide and
+  pulled in to x 8; the carrot bed stays under it. On the map it no longer touches the bridge deck.
+- **Gardener 5, winter:** the cold frame snow hat now starts at row 113, under the back bar, so it is
+  clear of the window box.
+- **Gardener 6, roof crops:** leafy clumps 4 wide and 4 to 5 tall (carrot, bean with cane, cabbage head,
+  lettuce rosette) on a 7 to 8 px pitch, rows staggered.
+- **Retired 7, light:** the turf light is now the gentler BG2 kind (lit upper left, moderate shade right),
+  and the hard dark right rim is one step lighter.
+- **Retired 8, hill:** crowns lowered to rows 42 and 43 (was 36, 38) and widened, shoulder curve squarer;
+  face height and porch unchanged; chimney top lowered to row 28.
+- **Retired 9, bench:** seat 18 wide (back 14), drawn before the door so the door frame overlaps its right
+  end by 1 to 2 px; rocking chair kept.
+- **Rough:**
+  - The gardener hill is still a little rounder than BY2c at the crown.
+  - The retired bench seat meets the door frame and the porch post by a pixel or two.
+  - The gardener roof rows are asymmetric: the right ends stop short of the chimney.
+  - The retired right slope in winter is still the darkest teal of the three.
 
 ### Built: BR1 retired burrow seed (2026-12-06)
 

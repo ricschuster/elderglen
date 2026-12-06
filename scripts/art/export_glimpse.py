@@ -247,14 +247,17 @@ BUILDINGS = [
     # lot), anchored at the door's foot step (120, 207); winter sibling by source().
     ("sawmill-spring", "objects/sawmill.png", (120, 207)),
     # Note 126 BY1: the Brimmer young adults' burrow (burrow-young-seed.py, MB3 young), 96 by 88
-    # (the 6 tile lot), anchored at the door's foot step (56, 87); winter sibling by source().
-    ("burrow-young-spring", "objects/burrow-young.png", (56, 87)),
+    # (the 6 tile lot); BY2: redrawn 128 by 112 (the 8 by 6 lot, ruling 6); BY2c: 128 by 128 (standing room), anchored at the door's
+    # foot step (72, 127); winter sibling by source().
+    ("burrow-young-spring", "objects/burrow-young.png", (72, 127)),
     # Note 126 BR1: the Brimmer retired couple's burrow (burrow-retired-seed.py, MB3 retired), 96 by 88,
-    # anchored at the door's foot step (56, 87); winter sibling by source().
-    ("burrow-retired-spring", "objects/burrow-retired.png", (56, 87)),
+    # BR2: redrawn 128 by 128 (standing room, ruling 6), anchored at the door's foot step (72, 127);
+    # winter sibling by source().
+    ("burrow-retired-spring", "objects/burrow-retired.png", (72, 127)),
     # Note 126 BG1: the Brimmer gardener's burrow (burrow-gardener-seed.py, MB3 gardener), 96 by 86
-    # (the 6 tile lot), anchored at the door's foot step (56, 85); winter sibling by source().
-    ("burrow-gardener-spring", "objects/burrow-gardener.png", (56, 85)),
+    # BG2: redrawn 128 by 128 (standing room, ruling 6), anchored at the door's foot step (72, 127);
+    # winter sibling by source().
+    ("burrow-gardener-spring", "objects/burrow-gardener.png", (72, 127)),
     ("long-table-ruined-spring", "objects/long-table-ruined.png", (144, 211)),
     ("long-table-restored-spring", "objects/long-table-restored.png", (144, 211)),
     # Note 126 LT2: the granary wing (long-table-wing-seed.py), 80 by 108, anchored at the
