@@ -19,7 +19,7 @@ Anchor: the door's foot step (56, 87); door tile (67, 84), lot x 64, y 80, 6 by 
 
 The seed of the shape pass (BR1b). Run from art-source/:
     python3 objects/burrow-retired-seed.py
-Once BR1b has run, set FROZEN = True: the PNGs are then the source and this script refuses to
+BR1b has run and FROZEN = True: the PNGs are the source and this script refuses to
 write over them unless --force.
 """
 import math
@@ -32,7 +32,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
 import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 
-FROZEN = False  # BR1b follows and freezes it
+FROZEN = True  # BR1b (burrow-retired-shape-pass.py) has run; the PNGs are the source
 NAMES = ("burrow-retired",)
 I = px.INDEX_OF
 

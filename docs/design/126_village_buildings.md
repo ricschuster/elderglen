@@ -931,6 +931,73 @@ The sawmill is approved and locked as shape passed. The mill wheel is a separate
   they are placed; `keyframe-village.mjs` shows it with the sawmill (`wh1-keyframe.png`).
 - **Rough:** the rim icicles are small; the submerged dither is busy at 3x.
 
+### Built: WH2 water wheel along the river (2026-12-06)
+
+The owner rejected WH1's face on circle: the wheel turned the wrong way for the river. WH2 redraws
+it along the river, by the owner's ruling.
+
+- **Files:** `art-source/objects/mill-wheel-v2-seed.py` (new; the WH1 seed and shape pass are
+  marked retired), 8 spring and 8 winter frames `mill-wheel-N(.png|-winter.png)` written over the
+  WH1 names, 64 by 80, anchor (32, 79). Exported as `art/buildings/mill-wheel-<season>` (keys
+  `mill-wheel-<season>-0` to `-7`, cell 64 by 80). Review: `wh2-wheel-3x.png`, `wh2-wheel.gif`,
+  `wh2-keyframe.png` (`KF_CAM=sawmill`).
+- **Region:** `mill-wheel` moved to tile (56, 72), 2 by 5 (world 896, 1152, 32 by 80), in the river
+  against the lot's east edge. The picture's top left is world (864, 1152): it reaches 32 px west
+  over the bank column to the sawmill's corner post. Loader, frame logic (7 fps) and keys unchanged.
+- **Piece:** a small 3D model rendered at a slant (orthographic camera, z buffer): the wheel's plane
+  runs north to south, its axle east from the facade. It shows as a tall oval 64 px high and about
+  24 px across, the two rims 7 px apart, twelve paddles between them, six spokes a rim, a hub with an
+  iron cap. A timber backing plate and a strapped bearing block are bolted to the timber corner post
+  (below the brick band, not at the mound); the iron axle runs from the block over the near rim into
+  the hub, so the wheel reads as hung on the wall. The far half of the wheel is shaded a step or two.
+- **Motion:** eight frames turn one paddle pitch (30 degrees), a seamless loop. On the near (river)
+  side the paddles slide down the screen with the current; the tops and bottoms show their faces,
+  the sides their edges. They go into the water at the foot (water line row 65, world 1217), where a
+  splash and flung drops peak as a tip reaches the line; drips fall on the far side where paddles
+  come up; a wake of foam streaks drifts south one pixel a frame (period 8).
+- **Winter:** still turning; snow on the plate, the bearing block and the rim's crown, icicles under
+  the block and the axle. Ramps used: post, siding, stone, water, glass, lawn; no dirt or leaf.
+- **Rough:** the far half of the wheel is muddy (spokes and far rim merge into dark speckle from
+  the depth lines); the near rim does not read as one clean oval band; paddle faces at the top are
+  blocky; the wheel's west half stands over the bank grass column, so the river's bank edge cuts
+  across its foot (a stone footing or wet channel there would help); the splash is small at 3x.
+
+### Built: WH2b wheel shape pass (2026-12-06)
+
+The shape pass on WH2, as a script that keeps the seed's model and redraws it clean.
+
+- **Files:** `art-source/objects/mill-wheel-v2-shape-pass.py` (new, now frozen: it refuses to
+  write without `--force`); `mill-wheel-v2-seed.py` frozen (`FROZEN = True`). The 16 frames
+  `mill-wheel-N(.png|-winter.png)` are the source now. Size and anchor unchanged (64 by 80,
+  anchor (32, 79)), so the export entry, the `mill-wheel` region and `keyframe-village.mjs` are
+  untouched. Review: `wh2b-wheel-3x.png`, `wh2b-wheel.gif`, `wh2b-keyframe.png`
+  (`KF_CAM=sawmill`). No winter key frame: the key frame script has no season switch.
+- **Owner 2026-12-06 (drawn):** down the river-side face, east to west along the foot, up the
+  wall side; splash on the river side. The turn is set in the model (not by playing frames
+  backwards); paddles come up out of the race on the wall side with drips and foam rings.
+- **Mill race:** a stone lined channel cut through the bank strip from the corner post to the
+  river (picture x 14 to 34, rows 50 to 75): a north coping with its face, a west wall top,
+  a south coping, a squared end stone at the mouth, wet darkening (`lawn` 1 and 2) at the
+  lips. The water line moved from row 65 to row 53, so the wheel's lower quarter stands in
+  water; below it the wheel is a dark shape through the water (water 1 and 2 on the river's
+  water 3 base, no checker).
+- **Wheel:** the near rim is the river side one, one clean bright band (siding 4 to 6); the
+  far rim and its spokes a thinner darker oval (post 0 to 2) offset 7 px toward the wall;
+  paddles shorter (radius 24 to 31.5), boards with a lit face and a shadow edge; a shadow
+  step under and beside every nearer piece, a dark silhouette line; no depth line speckle.
+- **Bearing block:** grain streaks, four bolts with a lit head and a dark under edge, a
+  three row shadow under it on the corner post.
+- **Splash:** a foam crest four rows deep, a foam mound and a crown of spray up to 14 px
+  high on the river side, driven by the paddle tip nearest the line, different each frame;
+  the wake drifts south (period 8).
+- **Winter:** snow on the copings, the west wall, the block, the plate and the rim's crown;
+  icicles under the block and the axle; ice along the race's edges. Ramps: post, siding,
+  stone, water, glass, lawn; no dirt or leaf.
+- **Rough:** the race is drawn in the wheel picture, not the map; follow-up: make it ground
+  tiles (and block walking there) so the bank edge and the race agree. The submerged wheel is a
+  heavy dark shape. The top paddles still read as a stack of boards rather than single
+  crisp ones, and the far rim shows mostly through the spokes, not as a full oval.
+
 ### Built: ST1b general store shape pass (2026-12-06)
 
 - **Files:** `art-source/objects/store-shape-pass.py` redraws the ST1 seed (`store.png`,
@@ -1068,6 +1135,28 @@ the other Brimmer mounds.
   blocks; the hedge is a plain green block; the chimney is a thin stack with a faint smoke
   wisp; the winter tree crown is a flat brown mass.
 
+### Built: BR1b retired burrow shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-retired-shape-pass.py` redraws the BR1 seed
+  (`burrow-retired.png`, `burrow-retired-winter.png`, 96 by 88, anchor (56, 87), door x 56 unchanged);
+  `burrow-retired-seed.py` is now FROZEN. Review pictures (not committed): `br1b-burrow-retired-3x.png`
+  and `br1b-keyframe.png` (`KF_CAM=burrowretired`).
+- **Mound:** the store's treatment as one broad low turf hill with a soft double crown: deep muted
+  greens in clumps, short rounded tufts, wildflowers, a turf fringe over a rammed-earth face with
+  stones and roots; the grass bank is a ragged darker run, no flat soil band. Winter: needle ramp
+  under a rounded snow cap; earth flecks use `soil` and `bark`, not `dirt`.
+- **Tree:** smaller, at the left edge clear of the mound and window; spring crown of shaded leaf
+  clumps; winter bare limbs with snow on top (no flat crown).
+- **Porch:** shingle courses lit and shaded with a lit ridge, a thin beam; the deck is a back edge,
+  lit boards with seams and a front shadow. One painted bench left of the door (back slats, seat,
+  legs, red cushion); the second bench and the hat peg are gone.
+- **Washing line:** the right window is gone to give it room; two garments (shirt, cloth) with
+  folds and pegs. **Hedge:** three rounded leaf clumps, light top and dark base.
+- **Chimney:** taller stack in courses, cap slab, flue pot, smoke wisp; winter snow cap.
+- **Rough:** the porch roof hides the turf lip so the hill reads as turf above and earth below it; the
+  bench linen reads pale; a couple of dark dots remain on the winter snow cap; the winter mound body
+  is a flat frosted teal.
+
 ### Built: BG1 gardener burrow seed (2026-12-06)
 
 - **Files:** `art-source/objects/burrow-gardener-seed.py` (FROZEN = False; the shape pass BG1b
@@ -1097,6 +1186,29 @@ the other Brimmer mounds.
   cold frames are small grey boxes that read as crates; the vegetable beds are a tiny dark stack
   left of the mound; the windows are small grey discs with a thin flower box; the winter mound
   face turns near white and the snow cap is thin and ragged.
+
+### Built: BG1b gardener burrow shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-gardener-shape-pass.py` redraws the BG1 seed
+  (`burrow-gardener.png`, `burrow-gardener-winter.png`, 96 by 86, anchor (56, 85), door x 56, lot and
+  door tile unchanged); `burrow-gardener-seed.py` is now FROZEN. Review pictures (not committed):
+  `bg1b-burrow-gardener-3x.png` and `bg1b-keyframe.png` (`KF_CAM=burrowgardener`).
+- **Mound:** the store's treatment as one broad low turf hill (squarer shoulders than the seed dome):
+  deep muted greens in clumps, short rounded tufts, few wildflowers, a turf fringe over a rammed-earth
+  face with stones and roots. Winter: needle ramp under a rounded snow cap; earth flecks use `soil` and
+  `bark`, not `dirt`, so the face stays earth coloured.
+- **Roof garden:** four tilled rows that sag with the hill's curve (lit ridge with clods, shaded
+  furrow) planted with carrots, beans on canes with red flowers, cabbages and lettuce. Winter: soft
+  snow ridges with teal between.
+- **Cold frames:** low plank boxes under sloped glass lids with a back bar, a muntin, a sky glint and
+  green showing through; winter: a rounded snow hat on each lid. Windows moved out to x 23 and 89 to
+  make room.
+- **Beds:** two raised beds left of the mound (cabbages, carrots) with plank fronts, corner posts and
+  joins; winter: snow on the soil.
+- **Chimney and windows:** the BR1b stack (courses, cap slab, flue pot, smoke wisp, winter snow cap);
+  BY1c stone-ring windows with a plank flower box.
+- **Rough:** crops are small ticks at 1x; the winter hill is a flat frosted teal between the ridges;
+  the winter cold frame snow hats are a little lumpy; the left hill edge is ragged.
 
 ### Built: IN1c winter hand pass, locked (2026-12-06)
 

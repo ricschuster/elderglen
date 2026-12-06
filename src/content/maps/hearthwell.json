@@ -2218,9 +2218,9 @@
           "class": "region",
           "type": "region",
           "x": 896,
-          "y": 1072,
-          "width": 48,
-          "height": 48,
+          "y": 1152,
+          "width": 32,
+          "height": 80,
           "rotation": 0,
           "visible": true
         },
