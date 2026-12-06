@@ -168,11 +168,13 @@ const cellMap = new Map();
 async function mapFreeCells() {
   await bot.refreshMap();
   // `isWalk` also rules out door and exit tiles, such as the greenhouse ruin
-  // at 26,13, which cannot be tilled.
+  // at 26,13, which cannot be tilled. The bot works every plot from the aisle
+  // tile at y 12 beside it, so a cell whose aisle tile is blocked (a tree or
+  // litter in a clump, note 125 step 6) is skipped too.
   const blocked = {
     has: (k) => {
       const [x, y] = k.split(",").map(Number);
-      return !isWalk(x, y);
+      return !isWalk(x, y) || !isWalk(x, 12);
     },
   };
   for (const [row, x0] of [
