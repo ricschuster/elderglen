@@ -1,8 +1,8 @@
 """tools-seed: the tool item icons (package I1, note 115 Built), 16 by 16, one PNG per key
 in art-source/icons-tools/<key>.png (the key is the texture key, `icon-axe-t2`), on the
 shared palette. Structure only: silhouette, palette, light from the top left, a dark
-outline. The shape pass (I1b) edits the PNGs; this script refuses to overwrite one unless
---force.
+outline. FROZEN since the shape pass (I1b, 2026-12-05): the PNGs are the source and are edited
+with px; this script refuses to run.
 
 Metal tiers read apart by ramp: basic `stone` (dull grey brown), copper `amber`, steel (tier
 2, and iron) `silver`, gold `gold`, Hearthsilver `sage` (the cool green blue). Handles are
@@ -348,6 +348,8 @@ def build():
 
 
 def main():
+    # FROZEN since the shape pass (I1b, 2026-12-05): the icon PNGs carry it; no --force.
+    sys.exit("tools-seed is FROZEN: the icon PNGs carry the shape pass (I1b) and are edited with px")
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", default="")

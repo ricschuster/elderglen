@@ -241,3 +241,13 @@ the hazel switch outline to near black at one pixel wide (lighten the line); the
 a pink scribble; the glint lure and magpie hook hooks are untidy; the slings and the heavy tapper
 are heavy and dark; the pickaxe heads are fat arches; weapon families (switch, rolling pin, sling)
 were guessed from their names and the combat families.
+
+Package I1b, the tool icons, shape pass (2026-12-05): the hoe heads are a flat blade with a bright edge, the
+axe heads have a socket, a bit and a cheek, the pickaxe heads are slim and pointed, the watering cans
+have a taller body, a hoop, a longer spout with a rose and a handle (the water band is gone), the rods
+and the hazel switch are a lit line with a shadow side and no black outline (mid brown, so they hold on
+the slot colour), the tangled line is a cream cord knot, the glint lure and magpie hook have a clean
+hook, and the slings and tappers are lighter. Tier ramps unchanged; steel (grey navy) and Hearthsilver
+(teal) read apart at 1x. `tools-seed.py` is frozen; the PNGs are the source. Review:
+`tools-review.py --seed-rev wp/tool-icons` writes `i1b-tools-8x.png` and `i1b-tools-1x.png`.
+Weapon families not in the I1 list (switch, rolling pin) are untouched.
