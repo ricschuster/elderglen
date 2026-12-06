@@ -639,6 +639,39 @@ export class Bot {
     // is 8 px from a tile edge when centred), so re-centre and turn again.
     for (let attempt = 0; attempt < 4; attempt++) {
       await this.walkTo(best.x, best.y);
+      // Face by arriving: step back from the stand tile and walk the last tile
+      // toward the target. The walk itself sets the facing, so there is no turn
+      // tap that a slow frame can stretch into a tile (the game turns by
+      // moving, and a tap held over 2 or 3 frames travels 8 to 12 px).
+      const step = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[
+        best.dir
+      ];
+      const bx = best.x - step[0],
+        by = best.y - step[1];
+      if (isWalk(bx, by)) {
+        await this.walkTo(bx, by);
+        if (step[0] !== 0) await this.holdAxis("x", cx(best.x));
+        else await this.holdAxis("y", cy(best.y));
+        const a = await this.dbg();
+        if (
+          a.facing === best.dir &&
+          a.tile.x === best.x &&
+          a.tile.y === best.y &&
+          a.target.x === tx &&
+          a.target.y === ty
+        )
+          break;
+        await this.walkTo(best.x, best.y);
+      } else {
+        // The tile behind is blocked (a plot row beside the aisle), so a turn
+        // tap is needed. A slow frame can stretch it to 9 to 13 px, more than
+        // the 8 px from the centre to the tile edge, so stand a few px back
+        // from the target first (the body keeps clear of the wall behind).
+        const back = 4;
+        if (step[0] !== 0)
+          await this.holdAxis("x", cx(best.x) - step[0] * (back - 1));
+        else await this.holdAxis("y", cy(best.y) - step[1] * back);
+      }
       // Each retry holds the key shorter, so a slow frame cannot carry the
       // nudge into the target tile again (the expert run, note 125 step 6).
       await this.face(best.dir, [45, 24, 12, 6][attempt]);
