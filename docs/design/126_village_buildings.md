@@ -1138,6 +1138,28 @@ the other Brimmer mounds.
   blocks; the hedge is a plain green block; the chimney is a thin stack with a faint smoke
   wisp; the winter tree crown is a flat brown mass.
 
+### Built: BR1b retired burrow shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-retired-shape-pass.py` redraws the BR1 seed
+  (`burrow-retired.png`, `burrow-retired-winter.png`, 96 by 88, anchor (56, 87), door x 56 unchanged);
+  `burrow-retired-seed.py` is now FROZEN. Review pictures (not committed): `br1b-burrow-retired-3x.png`
+  and `br1b-keyframe.png` (`KF_CAM=burrowretired`).
+- **Mound:** the store's treatment as one broad low turf hill with a soft double crown: deep muted
+  greens in clumps, short rounded tufts, wildflowers, a turf fringe over a rammed-earth face with
+  stones and roots; the grass bank is a ragged darker run, no flat soil band. Winter: needle ramp
+  under a rounded snow cap; earth flecks use `soil` and `bark`, not `dirt`.
+- **Tree:** smaller, at the left edge clear of the mound and window; spring crown of shaded leaf
+  clumps; winter bare limbs with snow on top (no flat crown).
+- **Porch:** shingle courses lit and shaded with a lit ridge, a thin beam; the deck is a back edge,
+  lit boards with seams and a front shadow. One painted bench left of the door (back slats, seat,
+  legs, red cushion); the second bench and the hat peg are gone.
+- **Washing line:** the right window is gone to give it room; two garments (shirt, cloth) with
+  folds and pegs. **Hedge:** three rounded leaf clumps, light top and dark base.
+- **Chimney:** taller stack in courses, cap slab, flue pot, smoke wisp; winter snow cap.
+- **Rough:** the porch roof hides the turf lip so the hill reads as turf above and earth below it; the
+  bench linen reads pale; a couple of dark dots remain on the winter snow cap; the winter mound body
+  is a flat frosted teal.
+
 ### Built: BG1 gardener burrow seed (2026-12-06)
 
 - **Files:** `art-source/objects/burrow-gardener-seed.py` (FROZEN = False; the shape pass BG1b
