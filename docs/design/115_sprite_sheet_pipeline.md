@@ -323,3 +323,20 @@ point, and the boot toe on the sunk boot loach is a block; the lantern squid is 
 longer mantle, fewer tentacles); the cove lantern lure is a large yellow ball; the moonmirror
 crescent and koi patches are loose; the sardine, skiff sprat and herring still look alike at 1x
 (vary length and the dark back band); perch and echo pike bars need to run top to bottom.
+
+Package I4, the fish icons, batch 2, structure pass (2026-12-05): the last 9 fish, seeded in
+`fish-seed.py` (`BATCH2`; `--only <ids>` writes just named pictures, so the 43 of batch 1 stay
+untouched): the rare cove fish hush (slim, pale blue, dawn pink stripe), dusk opal (purple `root`
+body, opal spots), deepglow (dark body, glow spots, pale eye), shell ghost (pale, scale arcs), and
+the legends, each filling the cell with a body 9 to 10 rows deep: hearthwell carp (gold, whiskers,
+long crest, red scale spots), grandmother hush (purple `root`, tall crest, pale stripe), valley
+king (blue, small gold crown, gold fins), moonlit mother (silver, moon crescent, long anal fin),
+great hearthfin (red, tall gold sail, finlets). `fish_icons()` now writes all 52 pictures
+(`fish-review.py --only <ids> --out i4-fish-8x.png` gives the review at
+`art-source/build/review/i4-fish-8x.png`). For I4b to fix: the crest, sail and tail fins are
+spiky on the legends (hearthwell carp, great hearthfin, valley king): round them to one fin
+each; deepglow reads red (the `cloth` ramp), recolour it to deep blue or purple with the glow
+spots kept; the moonlit mother crescent is a blotch, draw a clean arc; shell ghost scale
+checks are too regular and dark, soften to a few arcs; hush is plain at 1x (add the dawn
+stripe contrast); dusk opal spots are noisy; the legend outlines are heavy and the red ramps
+muddy at 1x; the whiskers on the carp and grandmother hush are thin dark ticks.
