@@ -41,8 +41,9 @@ REVIEW = os.path.join(HERE, "..", "build", "review")
 REF = "human-m"
 BOB = [0, 1, 0, 1]
 DOWN, RIGHT, UP = 0, 1, 2
-# Items a shape pass has finished: never written again (empty until A1b).
-FROZEN: set[str] = set()
+# Items the shape pass (A1b) has finished: never written again (all nine).
+FROZEN: set[str] = {"freckles", "blush", "glasses-round", "glasses-square", "monocle", "earring",
+                    "flower", "scar", "eyepatch"}
 
 # id: (legend {char: palette token}, {view: (first row, lines)}). Rows and columns are the
 # human male idle cell: eyes on rows 14 and 15 (whites at columns 5 and 10, irises at 6 and
@@ -50,30 +51,35 @@ FROZEN: set[str] = set()
 # 15) from the front and columns 6 and 7 from the side, hair-short's fringe down to row 13.
 ITEMS = {
     "freckles": ({"f": "a2"}, {
-        DOWN: (16, ["....f.f..f.f....",
-                    ".....f....f....."]),
-        RIGHT: (16, [".........f.f....",
-                     "..........f....."]),
+        DOWN: (15, ["....f...f...f...",
+                    ".....f.f..f.....",
+                    "......f....f...."]),
+        RIGHT: (15, ["........f.......",
+                     ".......f..f.f...",
+                     ".........f......"]),
     }),
     "blush": ({"b": "A4"}, {
         DOWN: (16, ["....bb....bb...."]),
         RIGHT: (16, ["..........bb...."]),
     }),
+    # The rings stop short of each other: a one pixel bridge at the lens top row.
     "glasses-round": ({"x": "B1"}, {
         DOWN: (13, [".....xx..xx.....",
                     "...xx..xx..xx...",
-                    "....x..xx..x....",
+                    "....x......x....",
                     ".....xx..xx....."]),
         RIGHT: (13, [".......xxxxx....",
                      "............x...",
                      "............x...",
                      "..........xx...."]),
     }),
+    # Square frames: three wide bars with the inner corners cut, so the lenses are open
+    # boxes joined only by the bridge.
     "glasses-square": ({"x": "v1"}, {
-        DOWN: (13, ["....xxxxxxxx....",
+        DOWN: (13, ["....xxx..xxx....",
                     "...xx..xx..xx...",
-                    "....x..xx..x....",
-                    "....xxxxxxxx...."]),
+                    "....x......x....",
+                    "....xxx..xxx...."]),
         RIGHT: (13, [".......xxxxxx...",
                      "............x...",
                      "............x...",
@@ -85,58 +91,81 @@ ITEMS = {
                     "....g..g........",
                     ".....gg.........",
                     "....c...........",
-                    "....c..........."]),
+                    "....c...........",
+                    "....c...........",
+                    ".....c..........",
+                    ".....c..........",
+                    "......c........."]),
         RIGHT: (13, ["..........gg....",
                      ".........g..g...",
                      ".........g..g...",
                      "..........gg....",
                      ".........c......",
-                     ".........c......"]),
+                     ".........c......",
+                     ".........c......",
+                     "..........c.....",
+                     "..........c.....",
+                     "...........c...."]),
     }),
+    # A gold wire and a bead that hangs clear of the jaw.
     "earring": ({"e": "g3", "E": "g1"}, {
-        DOWN: (16, ["..e..........e..",
-                    "..E..........E.."]),
-        RIGHT: (16, ["......e.........",
-                     "......E........."]),
-        UP: (16, ["..e..........e..",
-                  "..E..........E.."]),
+        DOWN: (16, ["..E..........E..",
+                    ".ee.........ee..",
+                    ".eE.........eE.."]),
+        RIGHT: (16, ["......E.........",
+                     "......ee........",
+                     "......eE........"]),
+        UP: (16, ["..E..........E..",
+                  ".ee.........ee..",
+                  ".eE.........eE.."]),
     }),
+    # A bloom of five petals round a heart, with a short stem.
     "flower": ({"o": "Z5", "O": "Z4", "y": "y1"}, {
-        DOWN: (11, ["...o............",
-                    "..oyo...........",
-                    "...O............"]),
-        RIGHT: (11, ["......o.........",
-                     ".....oyo........",
-                     "......O........."]),
-        UP: (11, ["............o...",
-                  "...........oyo..",
-                  "............O..."]),
+        DOWN: (10, [".o.o............",
+                    "ooyoo...........",
+                    ".oOo............",
+                    "..O............."]),
+        RIGHT: (10, ["....o.o.........",
+                     "...ooyoo........",
+                     "....oOo.........",
+                     ".....O.........."]),
+        UP: (10, ["..........o.o...",
+                  ".........ooyoo..",
+                  "..........oOo...",
+                  "...........O...."]),
     }),
     "scar": ({"r": "A3"}, {
-        DOWN: (16, [".....r..........",
-                    "....r..........."]),
-        RIGHT: (16, ["..........r.....",
-                     ".........r......"]),
+        DOWN: (15, ["....r...........",
+                    "....r...........",
+                    ".....r..........",
+                    ".....r.........."]),
+        RIGHT: (15, [".........r......",
+                     ".........r......",
+                     "..........r.....",
+                     "..........r....."]),
     }),
+    # The strap is one tilted band, low on the wearer's right (above the ear), high on the
+    # left: it climbs from the patch across the forehead, runs back flat above the ear
+    # (side view), and from the back of the right side climbs across the nape to the left.
     "eyepatch": ({"p": "o0", "P": "o1", "t": "o1"}, {
         DOWN: (9, [".............t..",
                    "...........tt...",
                    ".........tt.....",
-                   "........t.......",
-                   "..t..Pp.........",
-                   "...tpppp........",
+                   ".......tt.......",
+                   "..tttPp.........",
+                   "....pppp........",
                    "....pppp........",
                    ".....pp........."]),
-        RIGHT: (12, ["..tttttt........",
-                     "........ttPp....",
+        RIGHT: (12, ["..tt............",
+                     "....ttttttPp....",
                      ".........pppp...",
                      ".........pppp...",
                      "..........pp...."]),
-        UP: (9, ["..t.............",
-                 "...tt...........",
-                 ".....ttt........",
-                 "........ttt.....",
-                 "...........ttt.."]),
+        UP: (9, ["..tt............",
+                 "....ttt.........",
+                 ".......tt.......",
+                 ".........ttt....",
+                 "............tt.."]),
     }),
 }
 ORDER = list(ITEMS)
