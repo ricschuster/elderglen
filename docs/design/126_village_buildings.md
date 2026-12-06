@@ -931,6 +931,37 @@ The sawmill is approved and locked as shape passed. The mill wheel is a separate
   they are placed; `keyframe-village.mjs` shows it with the sawmill (`wh1-keyframe.png`).
 - **Rough:** the rim icicles are small; the submerged dither is busy at 3x.
 
+### Built: WH2 water wheel along the river (2026-12-06)
+
+The owner rejected WH1's face on circle: the wheel turned the wrong way for the river. WH2 redraws
+it along the river, by the owner's ruling.
+
+- **Files:** `art-source/objects/mill-wheel-v2-seed.py` (new; the WH1 seed and shape pass are
+  marked retired), 8 spring and 8 winter frames `mill-wheel-N(.png|-winter.png)` written over the
+  WH1 names, 64 by 80, anchor (32, 79). Exported as `art/buildings/mill-wheel-<season>` (keys
+  `mill-wheel-<season>-0` to `-7`, cell 64 by 80). Review: `wh2-wheel-3x.png`, `wh2-wheel.gif`,
+  `wh2-keyframe.png` (`KF_CAM=sawmill`).
+- **Region:** `mill-wheel` moved to tile (56, 72), 2 by 5 (world 896, 1152, 32 by 80), in the river
+  against the lot's east edge. The picture's top left is world (864, 1152): it reaches 32 px west
+  over the bank column to the sawmill's corner post. Loader, frame logic (7 fps) and keys unchanged.
+- **Piece:** a small 3D model rendered at a slant (orthographic camera, z buffer): the wheel's plane
+  runs north to south, its axle east from the facade. It shows as a tall oval 64 px high and about
+  24 px across, the two rims 7 px apart, twelve paddles between them, six spokes a rim, a hub with an
+  iron cap. A timber backing plate and a strapped bearing block are bolted to the timber corner post
+  (below the brick band, not at the mound); the iron axle runs from the block over the near rim into
+  the hub, so the wheel reads as hung on the wall. The far half of the wheel is shaded a step or two.
+- **Motion:** eight frames turn one paddle pitch (30 degrees), a seamless loop. On the near (river)
+  side the paddles slide down the screen with the current; the tops and bottoms show their faces,
+  the sides their edges. They go into the water at the foot (water line row 65, world 1217), where a
+  splash and flung drops peak as a tip reaches the line; drips fall on the far side where paddles
+  come up; a wake of foam streaks drifts south one pixel a frame (period 8).
+- **Winter:** still turning; snow on the plate, the bearing block and the rim's crown, icicles under
+  the block and the axle. Ramps used: post, siding, stone, water, glass, lawn; no dirt or leaf.
+- **Rough:** the far half of the wheel is muddy (spokes and far rim merge into dark speckle from
+  the depth lines); the near rim does not read as one clean oval band; paddle faces at the top are
+  blocky; the wheel's west half stands over the bank grass column, so the river's bank edge cuts
+  across its foot (a stone footing or wet channel there would help); the splash is small at 3x.
+
 ### Built: ST1b general store shape pass (2026-12-06)
 
 - **Files:** `art-source/objects/store-shape-pass.py` redraws the ST1 seed (`store.png`,
