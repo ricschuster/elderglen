@@ -19,6 +19,24 @@ import fs from "node:fs";
 import { launch, sleepMs } from "./lib.mjs";
 
 const out = process.argv[2];
+// KF_BRIDGE=arch|a|b|c|d|b2|b3|b4|b2-winter picks the bridge: arch, the default, is the
+// game's own stone humpback (BR4, bridge-arch-spring from the sheet); a is the game's own
+// timber bridge (bridge-road-spring); the rest are BR2, BR3 mock-ups in
+// art-source/build/mock/bridge/. KF_FRAME names the target file.
+const KF_BRIDGE = process.env.KF_BRIDGE ?? "arch";
+const FULL = process.env.KF_FRAME ?? "full.png";
+const bridgeMock =
+  KF_BRIDGE === "a" || KF_BRIDGE === "arch"
+    ? null
+    : "data:image/png;base64," +
+      fs
+        .readFileSync(
+          new URL(
+            `../../art-source/build/mock/bridge/bridge-${KF_BRIDGE}.png`,
+            import.meta.url,
+          ),
+        )
+        .toString("base64");
 // The camera's centre in world pixels: the library (lot x 36 to 46) on the west bank, the
 // river and the middle bridge, the square (x 64 to 80, y 54 to 70) to the east.
 const CENTRE = [960, 970];
@@ -127,6 +145,14 @@ const edits = await p.evaluate(async () => {
     ground[64 * W + x] = 1;
     verge++;
   }
+  // BR1: the river runs unbroken at the middle crossing (x 56 to 62, y 60 to 64): the
+  // causeway tiles go back to water, and a timber bridge picture is placed over them below.
+  let wet = 0;
+  for (let y = 60; y <= 64; y++)
+    for (let x = 56; x <= 62; x++) {
+      ground[y * W + x] = 4;
+      wet++;
+    }
   // The lot placeholders (wall, roof, door tiles) cleared where a cottage picture stands.
   const lots = [
     [36, 52, 10, 8],
@@ -184,182 +210,217 @@ const edits = await p.evaluate(async () => {
       const t = world.trees.at(x, y);
       if (t) t.kind = kind;
     }
-  return { paved, verge, trees: trees.length };
+  return { paved, verge, wet, trees: trees.length };
 });
 await go();
 await p.evaluate(() => window.__game.loop.sleep());
 
-const report = await p.evaluate(async () => {
-  const g = window.__game;
-  const s = g.scene.getScene("farm");
-  const { footShadow } = await import("/src/scenes/shadows.ts");
-  const { sortDepth, DEPTH } = await import("/src/scenes/depth.ts");
-  const { footShadowKey } = await import("/src/scenes/footshadow.ts");
-  const list = [...s.sys.displayList.list];
-  const key = (o) => o.texture?.key ?? "";
-  // Shell placeholders and labels off: the lot and region rectangles, place names, the
-  // name tags (the HUD stays as it is, as in key frame 1).
-  // World things are the ones the interface camera skips (cameraFilter 2); the region
-  // washes are the decal graphics.
-  const ui = s.cameras.cameras[1];
-  let hidden = 0;
-  for (const o of list)
-    if (
-      ((o.type === "Rectangle" || o.type === "Text") && o.cameraFilter === 2) ||
-      (o.type === "Graphics" && o.cameraFilter === 2 && o.depth < 8)
-    ) {
-      // Name tags are shown again each frame by their owners, so they stay hidden.
-      o.visible = false;
-      Object.defineProperty(o, "visible", { get: () => false, set: () => {} });
-      hidden++;
-    }
-  // The farm's day one litter (the spoof brings it) and the pond's lilies on the river.
-  const litter = list.filter((o) =>
-    /^(rock-stone|weed|twig|grass)-spring/.test(key(o)),
-  );
-  for (const o of list)
-    if (/^(lil|rock-boulder|stump|log-hollow)/.test(key(o))) o.visible = false;
-  for (const o of litter) o.visible = false;
-
-  // A recoloured copy of a picture: the light cob wall pixels (light, low saturation, warm)
-  // tinted, the rest kept. Our own cottage art, a tint the build could do as a palette swap.
-  const recolour = (src, name, tint, flip) => {
-    if (g.textures.exists(name)) g.textures.remove(name);
-    const img = g.textures.get(src).getSourceImage();
-    const cv = document.createElement("canvas");
-    cv.width = img.width;
-    cv.height = img.height;
-    const ctx = cv.getContext("2d");
-    if (flip) {
-      ctx.translate(img.width, 0);
-      ctx.scale(-1, 1);
-    }
-    ctx.drawImage(img, 0, 0);
-    const d = ctx.getImageData(0, 0, cv.width, cv.height);
-    const px = d.data;
-    for (let i = 0; i < px.length; i += 4) {
-      if (!px[i + 3]) continue;
-      const r = px[i] / 255;
-      const gg = px[i + 1] / 255;
-      const bl = px[i + 2] / 255;
-      const mx = Math.max(r, gg, bl);
-      const mn = Math.min(r, gg, bl);
-      const sat = mx ? (mx - mn) / mx : 0;
-      if (mx > 0.62 && sat < 0.3 && r >= bl) {
-        px[i] = Math.min(255, px[i] * tint[0]);
-        px[i + 1] = Math.min(255, px[i + 1] * tint[1]);
-        px[i + 2] = Math.min(255, px[i + 2] * tint[2]);
+const report = await p.evaluate(
+  async ([bridgeMock, KF_BRIDGE]) => {
+    const g = window.__game;
+    const s = g.scene.getScene("farm");
+    const { footShadow } = await import("/src/scenes/shadows.ts");
+    const { sortDepth, DEPTH } = await import("/src/scenes/depth.ts");
+    const { footShadowKey } = await import("/src/scenes/footshadow.ts");
+    const list = [...s.sys.displayList.list];
+    const key = (o) => o.texture?.key ?? "";
+    // Shell placeholders and labels off: the lot and region rectangles, place names, the
+    // name tags (the HUD stays as it is, as in key frame 1).
+    // World things are the ones the interface camera skips (cameraFilter 2); the region
+    // washes are the decal graphics.
+    const ui = s.cameras.cameras[1];
+    let hidden = 0;
+    for (const o of list)
+      if (
+        ((o.type === "Rectangle" || o.type === "Text") &&
+          o.cameraFilter === 2) ||
+        (o.type === "Graphics" && o.cameraFilter === 2 && o.depth < 8)
+      ) {
+        // Name tags are shown again each frame by their owners, so they stay hidden.
+        o.visible = false;
+        Object.defineProperty(o, "visible", {
+          get: () => false,
+          set: () => {},
+        });
+        hidden++;
       }
-    }
-    ctx.putImageData(d, 0, 0);
-    g.textures.addCanvas(name, cv);
-    return name;
-  };
-  const place = (k, x, y, w) => {
-    const im = s.add
-      .image(x, y, k)
-      .setOrigin(0.5, 1)
-      .setDepth(sortDepth(y - 2));
-    ui.ignore(im);
-    if (w) ui.ignore(footShadow(s, x, y - 1, w));
-    return im;
-  };
-  // The library: the two storey cottage, its cob washed a pale ochre. Door on (41, 59).
-  const lib = recolour(
-    "building-cottage-spring",
-    "kf-library",
-    [1.0, 0.93, 0.78],
-    false,
-  );
-  place(lib, 41 * 16 + 8, 60 * 16, 144);
-  // The sawmill: the low cottage turned round, its cob a dusty rose, with the woodpile and
-  // logs of the farm's own objects in its yard.
-  const mill = recolour(
-    "building-cottage-low-spring",
-    "kf-sawmill",
-    [1.0, 0.88, 0.84],
-    true,
-  );
-  place(mill, 44 * 16, 76 * 16, 144);
-  for (const [k, x, y] of [
-    ["woodpile-spring", 53 * 16, 69 * 16],
-    ["woodpile-spring", 54 * 16 + 10, 70 * 16 + 4],
-    ["stump-felled-spring", 52 * 16 + 4, 71 * 16 + 6],
-  ])
-    if (g.textures.exists(k)) place(k, x, y, 18).setDepth(sortDepth(y));
-  // Square furniture from the game's own pictures: two lamp posts at the bridge end and by
-  // the hall road, a water butt at the library's corner.
-  for (const [k, x, y] of [
-    ["light-wood-lamp-post", 64 * 16 + 2, 59 * 16 + 14],
-    ["light-wood-lamp-post", 64 * 16 + 2, 65 * 16 + 4],
-    ["water-butt-spring", 46 * 16 + 10, 59 * 16 + 14],
-  ])
-    if (g.textures.exists(k)) place(k, x, y, 12);
+    // The farm's day one litter (the spoof brings it) and the pond's lilies on the river.
+    const litter = list.filter((o) =>
+      /^(rock-stone|weed|twig|grass)-spring/.test(key(o)),
+    );
+    for (const o of list)
+      if (/^(lil|rock-boulder|stump|log-hollow)/.test(key(o)))
+        o.visible = false;
+    for (const o of litter) o.visible = false;
 
-  // K5: the tree clumps. The village's trees do not reach the farm's tree drawing from
-  // page JS (it draws the trees of the farm's world on the farm), so the same pictures are
-  // placed here by the markers' tiles, with the game's foot shadow widened to a pool.
-  let treesPlaced = 0;
-  for (const [tx, ty, kind] of window.__kfTrees ?? []) {
-    const k = `tree-${kind}-grown-spring`;
-    if (!g.textures.exists(k)) continue;
-    const x = (tx + 0.5) * 16;
-    const y = (ty + 1) * 16;
-    place(k, x, y, 0);
-    // The farm tree's own crown shadow (farm-draw's "tree" pool under the trunk).
-    const sk = footShadowKey(s, "tree", 48, { x, y: y + 2 });
-    ui.ignore(s.add.image(x, y + 2, sk).setDepth(DEPTH.decal));
-    treesPlaced++;
-  }
-
-  // K3: litter bunched in a few clumps at edges (square rim, library foot, river banks,
-  // road verge); open grass and the paved square rest.
-  const anchors = [
-    [36 * 16 + 4, 59 * 16 + 12],
-    [47 * 16 + 4, 58 * 16 + 4],
-    [55 * 16, 56 * 16],
-    [63 * 16, 58 * 16],
-    [63 * 16 + 8, 67 * 16],
-    [79 * 16, 66 * 16],
-    [69 * 16, 54 * 16 + 4],
-    [50 * 16, 65 * 16 + 4],
-  ];
-  const rank = (o) =>
-    /stone-spring-[a-d]$/.test(key(o))
-      ? 0
-      : /pebbles/.test(key(o))
-        ? 1
-        : /grass/.test(key(o))
-          ? 2
-          : /weed/.test(key(o))
-            ? 3
-            : 4;
-  litter.sort((a, c) => rank(a) - rank(c));
-  let seed = 225;
-  const rnd = () => {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 2 ** 32;
-  };
-  let moved = 0;
-  anchors.forEach(([ax, ay], a) => {
-    for (let j = 0; j < 3; j++) {
-      const o = litter[a + j * anchors.length];
-      if (!o) return;
-      o.x = Math.round(ax + (rnd() - 0.5) * 22);
-      o.y = Math.round(ay + (rnd() - 0.5) * 12);
-      o.setDepth(sortDepth(o.y));
-      o.visible = true;
-      moved++;
+    // A recoloured copy of a picture: the light cob wall pixels (light, low saturation, warm)
+    // tinted, the rest kept. Our own cottage art, a tint the build could do as a palette swap.
+    const recolour = (src, name, tint, flip) => {
+      if (g.textures.exists(name)) g.textures.remove(name);
+      const img = g.textures.get(src).getSourceImage();
+      const cv = document.createElement("canvas");
+      cv.width = img.width;
+      cv.height = img.height;
+      const ctx = cv.getContext("2d");
+      if (flip) {
+        ctx.translate(img.width, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.drawImage(img, 0, 0);
+      const d = ctx.getImageData(0, 0, cv.width, cv.height);
+      const px = d.data;
+      for (let i = 0; i < px.length; i += 4) {
+        if (!px[i + 3]) continue;
+        const r = px[i] / 255;
+        const gg = px[i + 1] / 255;
+        const bl = px[i + 2] / 255;
+        const mx = Math.max(r, gg, bl);
+        const mn = Math.min(r, gg, bl);
+        const sat = mx ? (mx - mn) / mx : 0;
+        if (mx > 0.62 && sat < 0.3 && r >= bl) {
+          px[i] = Math.min(255, px[i] * tint[0]);
+          px[i + 1] = Math.min(255, px[i + 1] * tint[1]);
+          px[i + 2] = Math.min(255, px[i + 2] * tint[2]);
+        }
+      }
+      ctx.putImageData(d, 0, 0);
+      g.textures.addCanvas(name, cv);
+      return name;
+    };
+    const place = (k, x, y, w) => {
+      const im = s.add
+        .image(x, y, k)
+        .setOrigin(0.5, 1)
+        .setDepth(sortDepth(y - 2));
+      ui.ignore(im);
+      if (w) ui.ignore(footShadow(s, x, y - 1, w));
+      return im;
+    };
+    // The library: the two storey cottage, its cob washed a pale ochre. Door on (41, 59).
+    const lib = recolour(
+      "building-cottage-spring",
+      "kf-library",
+      [1.0, 0.93, 0.78],
+      false,
+    );
+    place(lib, 41 * 16 + 8, 60 * 16, 144);
+    // The sawmill: the low cottage turned round, its cob a dusty rose, with the woodpile and
+    // logs of the farm's own objects in its yard.
+    const mill = recolour(
+      "building-cottage-low-spring",
+      "kf-sawmill",
+      [1.0, 0.88, 0.84],
+      true,
+    );
+    place(mill, 44 * 16, 76 * 16, 144);
+    for (const [k, x, y] of [
+      ["woodpile-spring", 53 * 16, 69 * 16],
+      ["woodpile-spring", 54 * 16 + 10, 70 * 16 + 4],
+      ["stump-felled-spring", 52 * 16 + 4, 71 * 16 + 6],
+    ])
+      if (g.textures.exists(k)) place(k, x, y, 18).setDepth(sortDepth(y));
+    // BR1: the timber road bridge over the river's middle crossing (road rows 60 to 64, water
+    // x 56 to 62, plus half a tile of bank each side): the picture is 128 by 92, its far rail
+    // top on the road's north edge (y 960), so its foot is at y 1047. Flat on the ground, under
+    // the figures (a walker on the deck must show over it).
+    let bridge = false;
+    if (bridgeMock) {
+      // BR2: a mock picture (scripts/art/mock_bridges.py), 128 by 108, far parapet top on row 2.
+      const img = new Image();
+      img.src = bridgeMock;
+      await img.decode();
+      g.textures.addImage("bridge-mock", img);
+      place("bridge-mock", 59.5 * 16, 958 + 108).setDepth(DEPTH.decal + 1);
+      bridge = true;
+    } else if (
+      KF_BRIDGE === "arch" &&
+      g.textures.exists("bridge-arch-spring")
+    ) {
+      // BR4: the stone humpback from the game's sheet, 128 by 124, foot 108 below y 958.
+      place("bridge-arch-spring", 59.5 * 16, 958 + 108).setDepth(
+        DEPTH.decal + 1,
+      );
+      bridge = true;
+    } else if (KF_BRIDGE === "a" && g.textures.exists("bridge-road-spring")) {
+      place("bridge-road-spring", 59.5 * 16, 1047).setDepth(DEPTH.decal + 1);
+      bridge = true;
     }
-  });
-  return {
-    hidden,
-    litter: litter.length,
-    moved,
-    treesPlaced,
-  };
-});
+    // Square furniture from the game's own pictures: two lamp posts at the bridge end and by
+    // the hall road, a water butt at the library's corner.
+    for (const [k, x, y] of [
+      ["light-wood-lamp-post", 64 * 16 + 2, 59 * 16 + 14],
+      ["light-wood-lamp-post", 64 * 16 + 2, 65 * 16 + 4],
+      ["water-butt-spring", 46 * 16 + 10, 59 * 16 + 14],
+    ])
+      if (g.textures.exists(k)) place(k, x, y, 12);
+
+    // K5: the tree clumps. The village's trees do not reach the farm's tree drawing from
+    // page JS (it draws the trees of the farm's world on the farm), so the same pictures are
+    // placed here by the markers' tiles, with the game's foot shadow widened to a pool.
+    let treesPlaced = 0;
+    for (const [tx, ty, kind] of window.__kfTrees ?? []) {
+      const k = `tree-${kind}-grown-spring`;
+      if (!g.textures.exists(k)) continue;
+      const x = (tx + 0.5) * 16;
+      const y = (ty + 1) * 16;
+      place(k, x, y, 0);
+      // The farm tree's own crown shadow (farm-draw's "tree" pool under the trunk).
+      const sk = footShadowKey(s, "tree", 48, { x, y: y + 2 });
+      ui.ignore(s.add.image(x, y + 2, sk).setDepth(DEPTH.decal));
+      treesPlaced++;
+    }
+
+    // K3: litter bunched in a few clumps at edges (square rim, library foot, river banks,
+    // road verge); open grass and the paved square rest.
+    const anchors = [
+      [36 * 16 + 4, 59 * 16 + 12],
+      [47 * 16 + 4, 58 * 16 + 4],
+      [55 * 16, 56 * 16],
+      [63 * 16, 58 * 16],
+      [63 * 16 + 8, 67 * 16],
+      [79 * 16, 66 * 16],
+      [69 * 16, 54 * 16 + 4],
+      [50 * 16, 65 * 16 + 4],
+    ];
+    const rank = (o) =>
+      /stone-spring-[a-d]$/.test(key(o))
+        ? 0
+        : /pebbles/.test(key(o))
+          ? 1
+          : /grass/.test(key(o))
+            ? 2
+            : /weed/.test(key(o))
+              ? 3
+              : 4;
+    litter.sort((a, c) => rank(a) - rank(c));
+    let seed = 225;
+    const rnd = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 2 ** 32;
+    };
+    let moved = 0;
+    anchors.forEach(([ax, ay], a) => {
+      for (let j = 0; j < 3; j++) {
+        const o = litter[a + j * anchors.length];
+        if (!o) return;
+        o.x = Math.round(ax + (rnd() - 0.5) * 22);
+        o.y = Math.round(ay + (rnd() - 0.5) * 12);
+        o.setDepth(sortDepth(o.y));
+        o.visible = true;
+        moved++;
+      }
+    });
+    return {
+      hidden,
+      bridge,
+      litter: litter.length,
+      moved,
+      treesPlaced,
+    };
+  },
+  [bridgeMock, KF_BRIDGE],
+);
 console.log(JSON.stringify({ edits, report }));
 fs.writeFileSync(`${out}/compose.json`, JSON.stringify({ edits, report }));
-await shot("full.png");
+await shot(FULL);
 await b.close();

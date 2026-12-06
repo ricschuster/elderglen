@@ -1,0 +1,229 @@
+# 126 Village buildings (draft)
+
+The owner ruled on 2026-12-06 that every Hearthwell building gets a shape of its own, not the
+farm cottage tinted (note 125, key frame 2, question 3). A second ruling the same day sets the
+direction: **a building's look follows the people who live in it, in line with the lore.**
+Buildings where that is not clear (general purpose ones) are discussed with the owner first.
+
+Lots, doors and footprints are note 77 ("Buildings and doors", "Built status"); households and
+races are note 20; the peoples are note 9 ("The valley folk", "Other peoples"). Names stay role
+labels (#136).
+
+## Who builds how (from the lore)
+
+- **Brimmers (halflings), 21 of the 30:** "every Brimmer home is a burrow" (note 41, decision
+  4; note 9). A burrow is dug into a bank: a turf mound roof, a round door in our own colours
+  with a hat peg beside it, small round windows, a chimney poking out of the turf. No Tolkien
+  specifics (no green round door, nothing from the books or films; note 41). They are a homely,
+  hospitable people who keep favour ledgers and wear a hat for every trade, so a trade shows
+  on the front: a sign shaped like the trade's hat, goods on show, a bench for guests.
+- **Brimmer shop and home (proposed):** town lots are flat, so a shop family's building is a
+  **built shopfront in front of a burrow**: a low timber or stone frontage with the shop window
+  and door at the street, and behind it a raised turf bank holding the home, with its round
+  windows and chimney on the mound. One rule makes six buildings read as one people's town,
+  and each frontage is free to show its trade.
+- **The elf healer:** an ancient people, stewards of land and creatures, fond of gardens,
+  music and weaving (note 9). Her house grows rather than is built: pale timber with curved
+  lines, living plants trained over it, a walled herb garden, woven screens. The one building
+  in town that looks grown.
+- **The dwarf librarian:** the dwarves are stonekeepers who built the road's bridges and
+  stonework, and smiths and lamp makers (note 9). His library is fine dwarf masonry: dressed
+  stone, a carved lintel, a lamp by the door that stays lit. Square, solid and exact among the
+  rounded burrows.
+- **Humans are visitors only** (note 20): no human home. Tall road folk need tall doors only
+  where they are served: the inn, the store counter, the Outpost and the hall.
+- **The kingdom's leftovers:** the Long Table was the kingdom's waystation (note 9, the
+  premise), built by and for road folk before the dark lord; the valley folk are the
+  kingdom's servants' descendants. Old kingdom stone, larger in scale than anything Brimmer,
+  is the look of the past.
+- **The farm cottage** (thatch on cob, approved 2026-11-30 and 2026-12-05) is Oriel's, a
+  gardener who went adventuring. Note 41 decision 1 called the player's home a burrow; the
+  approved art is a cottage. Flagged for the owner, not changed here.
+
+## The list
+
+Footprints in tiles (width by depth), from note 77.
+
+| Building | Lot | Who lives or works there | Proposed look |
+| --- | --- | --- | --- |
+| General store | 10 by 8 | Store keeper's household, 3 Brimmers; the gardener works here | Shopfront and burrow. Wide timber frontage with a bay window of goods, crates and sacks, the Help Wanted board (note 50); the home mound behind with two round windows |
+| Smithy and mender | 10 by 8 | The smith, a Brimmer | Shopfront and burrow. A stone forge front with an open bay (anvil, quench tub, glow), a squat stone chimney rising through the turf; ore and coal by the door |
+| Hatter's shop | 10 by 8 | Hat-maker and sibling, Brimmers | Shopfront and burrow. The town's brightest frontage, a hat shaped sign, hats on stands in the window, a striped awning; the most hats of any Brimmer front |
+| Inn and kitchen | 14 by 10 | Inn keeper's family, 3 Brimmers; two young adults work here; the courier (human) lodges here | Shopfront and burrow, the largest: a two storey timber front tall enough for road folk (the town's guest house), benches and a barrel table outside, the family's burrow and the kitchen chimney in the big mound behind |
+| Sawmill and carpenter | 14 by 10 | Carpenter's household, 3 Brimmers | Shopfront and burrow. A long open timber workshop at the river with the mill wheel, log stacks and planks in the yard; the family burrow in the bank behind. Carpenters build: the best joinery in town |
+| Gardener's burrow | 6 by 5 | The gardener, a Brimmer | A plain burrow in a grassy bank. Round door, vegetable patch, flower boxes, a bench |
+| Retired couple's burrow | 6 by 5 | Two retirees and the grandchild, Brimmers | A plain burrow with a porch. Round door, rocking chairs, a washing line |
+| Young adults' burrow | 6 by 5 | Two young adults, Brimmers | A plain burrow with a lean-to shed. Round door, a hand cart, crates and tools |
+| Healer | 10 by 8 | The healer, an elf | Grown elf house (above): pale curved timber, plants over it, a walled herb garden |
+| Library | 10 by 8 | The librarian, a dwarf | Dwarf masonry (above): dressed stone, carved lintel, an always lit lamp |
+| The Outpost | 12 by 8 | The hall steward (a Brimmer, lives here); the courier and the secret wardens gather here | Kingdom road station: sturdy stone, a small watch tower, the road news board on the wall, the stall yard below (ruling 2) |
+| The Long Table (hall) | 14 by 10 | Nobody; the reeve opens it | Old kingdom stone, tall and long, ruined at the start and restored by the bundles (ruling 1) |
+
+## To discuss with the owner
+
+1. **The Long Table:** the kingdom's old waystation, an inn and granary on the road, restored
+   by the bundles. Options: old kingdom stone, tall and long, partly ruined at the start and
+   whole again as bundles finish (lore led); or a Brimmer built hall (a great burrow under one
+   mound) that grew on the old site.
+2. **The Outpost:** the carrier post of the Dawn Carriers, the secret wardens (unexplained in
+   ring 1), where a Brimmer lives as postmaster. Options: a sturdy road station from the
+   kingdom's time, stone with a small watch tower (hints at the wardens); or a Brimmer
+   shopfront and burrow like the shops, the wardens hidden in plain sight.
+3. **The inn's front:** built tall for road folk (as drafted) or Brimmer scale like the rest.
+4. **Shop and home:** the shopfront in front of a burrow (drafted), or each shop wholly a
+   burrow in a raised bank (rounder town, less room to show trades).
+5. **The farm cottage and note 41:** keep the approved cottage as Oriel's house (note 41
+   decision 1 updated), or plan a burrow home for the player.
+
+## Owner rulings (2026-12-06)
+
+1. **The Long Table:** old kingdom stone, tall and long, built for road folk; partly ruined
+   at the start and whole again as the bundles finish.
+2. **The Outpost:** a kingdom road station in sturdy stone with a small watch tower.
+3. **Shop and home:** a built shopfront at the street before the family's burrow in a turf
+   bank (store, smithy, hatter, inn, sawmill).
+4. **The inn's front:** tall for road folk, two storeys of timber, the family burrow behind.
+5. **The farm home:** open. The owner wants mock-ups to decide: the approved cottage as
+   Oriel's house (note 41 decision 1 updated), or a burrow home for the player.
+
+## Mock-ups
+
+Rough mock-ups come before any seed picture: silhouettes and materials in the game palette,
+each on its lot, to judge the town as a set. Then seeds, shape passes and the owner's look, one
+building at a time, landmarks first.
+
+### Mock-ups MB1 (2026-12-06)
+
+The Brimmer buildings, drawn rough from the game's ramps on the `home` palette by
+`scripts/art/mock_buildings.py` (pictures in `art-source/build/mock/buildings/`, not committed):
+a burrow kit (turf mound, round plank door with iron hinges and a ring, hat peg, round stone
+ringed windows, chimney), three plain burrows (gardener, retired couple, young adults, 6 by 5
+tiles) and five shopfronts before a burrow (store, smithy, hatter at 10 by 8; inn and sawmill
+at 14 by 10). Review sheets in `art-source/build/review/`: `mb1-brimmer-set-1x.png`,
+`mb1-brimmer-set-3x.png` (all eight beside the approved cottage, true relative sizes) and
+`mb1-street-3x.png` (store, hatter, smithy and a burrow on a packed earth road).
+
+Judgement calls:
+
+- Canvases are the footprint plus height, anchored at the bottom edge; the shop door stands on
+  the last tile row. The mound behind is one shared loaf shape, so the eight read as one people.
+- Door colours per home: gardener red, retired couple blue, young adults yellow; no green.
+- Trade signs are hat shaped: flat cap (store), leather cap (smithy), top hat (hatter), toque
+  (inn), wide brim (sawmill). Each round door has a hat peg beside it.
+- The inn door is 50 px tall against 25 for a Brimmer door, to show the road folk scale.
+- Rough only: ground and turf are noisy, the sawmill wheel and river are a block at the east
+  edge, and no shape pass was done. Healer, library, Long Table, Outpost and the farm home
+  options are left to MB2.
+
+### Mock-ups MB2 (2026-12-06)
+
+The other peoples' buildings and the farm home options, rough, by the same script
+(`scripts/art/mock_buildings.py`; pictures in `art-source/build/mock/buildings/`, not committed):
+the elf healer (10 by 8: a domed, overlapping leaf roof with flowers over pale curved silver
+timber, vines on lattice, leaf shaped windows with woven screens, a curved arched door, a low
+curved herb garden wall and two drying racks), the dwarf library (10 by 8: stepped flat stone
+roof, dentil cornice, fine even courses, a deep carved lintel over a heavy square door, tall
+mullioned windows, a lit lamp post), the Outpost (12 by 8: kingdom stone, a corner watch tower
+with a flag, a heavy arched door, the news board, two empty stall frames in the yard) and the
+Long Table (14 by 10) ruined and restored. Farm home options: A the approved cottage, B a
+player burrow (10 by 7: round door, porch, round windows, two chimneys), C the cottage set into
+a turf bank. Review sheets in `art-source/build/review/`: `mb2-peoples-3x.png`,
+`mb2-long-table-3x.png`, `mb2-farm-home-3x.png`.
+
+Judgement calls:
+
+- Peoples read by material and silhouette: Brimmer turf and round, elf leaf dome and silver
+  curves, dwarf square dressed stone, kingdom rough big blocks with tall arches and a hipped
+  slate roof. The kingdom's blocks are irregular (weathered) and the dwarf's are exact.
+- The kingdom door is 58 px tall (Long Table) and 46 px (Outpost) against 25 for a Brimmer door.
+- Ruined Long Table: a fallen roof section showing rafters and a tie beam, a boarded window,
+  dark empty windows, ivy, rubble and wall holes. Restored: whole roof, lanterns, banners, a flag.
+- The elf roof was first a witch hat cone and was flattened to a dome in one fix. Rough only:
+  no shape pass, glass uses a dither, the herb wall reads a little like a bowl.
+- Option C is the cottage pasted unchanged in front of a bank 208 px wide; the owner decides
+  A, B or C (open question 5).
+
+### Owner's look at MB2 (2026-12-06)
+
+- **Brimmer burrow and shop:** good (MB1 stands).
+- **Elf healer:** liked as drawn.
+- **Dwarf library:** reads too much like a castle (flat stepped top, cornice like battlements).
+  Redo in MB2b.
+- **Outpost:** liked as drawn.
+- **Long Table:** good; a bit wider and a lower roof. Wider than the 14 tile lot of note 77
+  means the hall lot grows in the village build.
+- **Farm home:** still open. A burrow fits the village best, but the owner also likes the
+  cottage. MB2b mocks two blends of the two.
+
+### Mock-ups MB2b (2026-12-06)
+
+Revisions after the owner's look at MB2, rough, by the same script (pictures in
+`art-source/build/mock/buildings/`, not committed). Review sheets in `art-source/build/review/`:
+`mb2b-long-table-3x.png`, `mb2b-library-3x.png`, `mb2b-farm-home-3x.png`.
+
+- **Long Table:** 16 tiles wide (canvas 288 px) and the roof cut from 142 to 86 px (about 60
+  percent), so the wall and the tall arched windows carry the building. Kept the kingdom stone,
+  windows, banners, lanterns, the 58 px road-folk door and the ruin details. One stone chimney
+  breaks the long ridge (smoke only when restored). The door gap is wider than in MB2; the four
+  windows are not multiplied. The hall lot grows to 16 tiles in the village build.
+- **Dwarf library, two variants** on the 10 by 8 lot. L1: a steep stone-flag pitched roof with a
+  carved gable toward the street (ring window), a heavy round-arched door with bronze bands, a
+  carved lintel, small deep windows, a chimney, the lit lamp post. L2: built into a rock outcrop
+  with a turf cap and a shrub, a dressed stone front set into the rock under a ragged rock
+  overhang, a carved lintel band, the same door and lamp. No battlements, towers or flat roof line.
+- **Farm home blends:** D is the approved cottage with a turf roof (same outline, Brimmer mound
+  turf and a sod edge) and round dormer windows. E is the cottage with a thatch front set into a
+  wide grassy bank that wraps the sides and back, a round side window into the bank and a chimney
+  through the turf. The sheet shows A, B, D and E at true relative size.
+
+Judgement calls:
+
+- The L2 rock reads a little banded and its turf cap is ragged; rough only, a shape pass would
+  fix both. L1 reads as the safer "crafted house"; L2 is the more distinctly dwarf one.
+- In D the roof is all turf and loses the thatch eyebrow's warmth; E keeps thatch on the front
+  but its bank is 224 px wide, much larger than the 160 px cottage.
+- The library sheet's scale reference is the hatter shop (10 by 8).
+
+### Owner's look at MB2b (2026-12-06)
+
+- **Long Table:** the 16 tile hall with the lower roof is approved (both states).
+- **Library:** L1, the pitched stone roof with a carved gable and a banded arched door.
+- **Farm home:** parked; picked up again after the village houses (A, B, D and E stay on the
+  table).
+
+### Mock-ups MB3 (2026-12-06)
+
+Household variety by trade and wealth, rough, by `scripts/art/mock_buildings.py` (pictures
+`mb3-*.png` in `art-source/build/mock/buildings/`, not committed). Review sheets in
+`art-source/build/review/`: `mb3-brimmer-variety-3x.png` (all eight, true relative sizes) and
+`mb3-street-3x.png` (store, hatter, smithy, retired and young adults burrows on a packed earth
+road). Same palette and ramps as MB1, same lots, still one people (turf, round windows, round
+doors, hat pegs; no green doors).
+
+- **Inn:** a double mound (broad left hump, taller right), two kitchen chimneys, the tall timber
+  front kept, a deep porch with carved posts and a shingled porch roof, brass door plate, studs,
+  handle, lanterns and sign.
+- **General store:** tall neat round mound, two chimneys, hung tile front, the bay window of
+  goods and a Help Wanted strip on the board.
+- **Hatter:** painted bays in bright colours, painted round window frames, flower boxes, striped
+  awning, hats on two shelves, stands, pegs and outside; tidy rounded mound.
+- **Smithy:** low heavy mound with stones showing through the turf, soot streaks over the open
+  forge bay, squat stone chimney.
+- **Sawmill and carpenter:** long low mound, carved posts, pierced bargeboards, carved door
+  surround on a timber porched house end at the west, the wheel block at the east edge.
+- **Gardener:** roof garden rows on the mound, cold frames by the door, vegetable patch.
+- **Retired couple:** low, mossy, sunk into banked grass, rocking chair porch, washing line,
+  crooked old tree and a clipped hedge.
+- **Young adults:** cramped lopsided double hump, patched door, crooked chimney, lean-to of odd
+  planks, hand cart, crates.
+
+Judgement calls: the gardener's rows read a little red-brown; the retired tree hides one window;
+the sawmill house end is crowded; the store's tiles are the roof ramp, so tile and roof match.
+Rough only, no shape pass.
+
+### Owner's look at MB3 (2026-12-06)
+
+All eight Brimmer homes approved as drawn: household variety by trade and wealth is the
+direction. The rough spots (gardener's roof rows read red-brown, the retired couple's tree
+hides a window, the young adults' mound only subtly lopsided, the sawmill's house end
+crowded) go to each building's shape pass.

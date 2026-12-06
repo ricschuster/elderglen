@@ -156,16 +156,21 @@ const cx = (tx) => tx * 16 + 8;
 const cy = (ty) => ty * 16 + 11;
 
 async function holdAxis(axis, target) {
-  for (let i = 0; i < 4; i++) {
+  // The headless browser draws in software and can run well under 60 frames a second, and the
+  // game slows its clock then (a frame counts at most 50 ms), so a walk may take several times
+  // its wall time. Keep pushing while the player makes progress; give up after 3 pushes with none.
+  let stalled = 0;
+  for (let i = 0; i < 40 && stalled < 3; i++) {
     const d = await bot.dbg();
     const diff = target - d.pos[axis];
-    if (Math.abs(diff) <= 2) return;
+    if (Math.abs(diff) <= 4) return;
+    const startAt = d.pos[axis];
     const dir =
       axis === "x" ? (diff > 0 ? "right" : "left") : diff > 0 ? "down" : "up";
     await stickDown();
     // Crawl for a short last step: on a real device the position poll lags a
     // few frames, which at full speed overshoots by more than the tolerance.
-    await stickPush(dir, Math.abs(diff) < 12 ? 14 : 45);
+    await stickPush(dir, Math.abs(diff) < 14 ? 9 : 45);
     const limit = Date.now() + (Math.abs(diff) / 80) * 1000 + 1500;
     for (;;) {
       const c = (await bot.dbg()).pos[axis];
@@ -175,6 +180,9 @@ async function holdAxis(axis, target) {
     }
     await stickUp();
     await sleepMs(40);
+    const now = (await bot.dbg()).pos[axis];
+    if (Math.abs(now - startAt) < 1) stalled++;
+    else stalled = 0;
   }
 }
 
@@ -273,7 +281,7 @@ await stickUp();
 await sleepMs(200);
 const t2 = await bot.dbg();
 const t3 = await bot.dbg();
-if (t1.pos.x <= t0.pos.x + 10)
+if (t1.pos.x <= t0.pos.x + 4)
   finding("dragging the stick right did not move the player");
 if (Math.abs(t3.pos.x - t2.pos.x) > 0.01)
   finding("the player kept moving after the finger lifted");
@@ -455,11 +463,18 @@ if (c2 && (await treeHere(tr2.x, tr2.y))) {
     });
     const away = (await bot.dbg()).tile;
     await walkTo(away.x, away.y + 2);
-    await sleepMs(500);
+    await sleepMs(1500);
     await walkTo(away.x, away.y);
-    await sleepMs(500);
+    await sleepMs(1500);
+    // Only the piles of this chop: the first chop's drops can lie off the farmer's path.
     const left = await p.evaluate(
-      () => window.__game.registry.get("state").ground.each().length,
+      ([tx, ty]) =>
+        window.__game.registry
+          .get("state")
+          .ground.each()
+          .filter((q) => Math.abs(q.x - tx) <= 3 && Math.abs(q.y - ty) <= 3)
+          .length,
+      [tr2.x, tr2.y],
     );
     if (left > 0)
       finding(`walking by with the stick left ${left} pile(s) on the ground`);

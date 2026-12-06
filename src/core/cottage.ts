@@ -56,7 +56,7 @@ export const COTTAGE_DETAILS = {
  */
 export const COTTAGE_TIER_SPOTS = {
   /** Tier 1: a second chimney left of the ridge, with its own smoke. */
-  secondChimney: { x: 46, y: 2, w: 11, h: 29, tier: 1, smoke: { x: 51, y: 1 } },
+  secondChimney: { x: 34, y: 4, w: 9, h: 23, tier: 1, smoke: { x: 38, y: 3 } },
   /** Tier 1: a window box under the right ground window's sill. */
   windowBox: { x: 111, y: 126, w: 19, h: 6, tier: 1 },
   /** Tier 2: the lit panes (15 by 7) of the two roof storey windows. */
@@ -102,7 +102,7 @@ export const cottageOverlayKey = (name: string, season: string): string =>
  */
 export const COTTAGE_LOW = {
   smoke: { x: 106, y: 43 },
-  secondChimney: { x: 46, y: 44, smoke: { x: 51, y: 43 } },
+  secondChimney: { x: 34, y: 46, smoke: { x: 38, y: 45 } },
 } as const;
 
 /** One overlay picture drawn on the base at a spot, by its top left pixel in the picture. */

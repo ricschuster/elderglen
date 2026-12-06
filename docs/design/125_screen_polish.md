@@ -780,6 +780,18 @@ argument (`cottage-tiers-ingame.mjs <out> summer day`); images `c1-yard-items.pn
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
 this note copies a Stardew number.
 
+### CH1 built (2026-12-06)
+
+The owner's ruling: the second chimney moves left and gets smaller. `cottage-chimney2.png` (and
+its winter sibling) is redrawn at 9 by 23 (was 11 by 29): a stone shaft of five courses with
+the flue cap and the thatch foot redrawn at the new size, the winter snow cap kept as before.
+It moved 12 px left on both pictures and sits 2 px lower than a straight move would put it, so
+its foot stays on the thatch: tall picture (tiers 2 and 3) spot (34, 4), smoke (38, 3); low
+picture (tiers 0 and 1) spot (34, 46), smoke (38, 45). The main chimney is unchanged. Nothing
+else read the old rect; `COTTAGE_TIER_SPOTS` and `COTTAGE_LOW`, the tests and
+`cottage2-spec.json` carry the new numbers. Review: `art-source/build/review/cottage-tiers.png`
+and `ch1-chimney-before-after-4x.png`.
+
 ### Key frame 1 updated (step 6)
 
 Rerun for the step 6 cottage and tree masses (K1 to K9), two frames from the game at 10:00,
@@ -803,8 +815,8 @@ left). Rerun: `BASE_URL=... node scripts/playtest/keyframe-farm-yard.mjs <dir> <
   Today's game frame is the same within 0.5 points: the key frame and the game now agree.
 - **Gaps for the build:** (1) lights and saturation sit under the approved frame (over 0.8
   10 percent against 17, saturation 20 against 26): the grade (version 3) or the light colours
-  need a small lift, or the approved numbers were set by the old, regraded pixels; an owner
-  look decides. (2) The cottage's chimney and ridge reach the cliff fence at 3x, with no
+  need a small lift, or the approved numbers were set by the old, regraded pixels; accepted
+  as is by the owner 2026-12-06, no lift. (2) The cottage's chimney and ridge reach the cliff fence at 3x, with no
   strip of grass above the roof. (3) The north west tree stand still reads as one large mass
   (T3 follow up). (4) About a third of the litter still sits off an edge by this script's
   stricter test. (5) The HUD covers the east end of the yard (gap 7, later).
@@ -901,9 +913,7 @@ for the owner to approve before the village is built in it. Not art that ships.
 1. **The square:** packed earth (this frame, recommended: it reads as a place and keeps the
    road the lightest path); grass with the road only (today's map); or a paved square
    (Stardew, from memory, not checked; new art, needs a design).
-2. **The bridge:** the road crosses the river as plain path with the water's rounded ends,
-   so it reads as a ford or causeway. Keep the causeway for now (recommended), or a timber
-   bridge piece (Stardew, from memory, not checked; new art).
+2. **The bridge:** Decided 2026-12-06 (owner): a timber bridge over unbroken water.
 3. **Building variety:** every house is the farm cottage, tinted and flipped. Enough for
    the first village build (recommended), or a shape of its own for each building
    (Stardew, from memory, not checked), designed before the build.
@@ -912,3 +922,157 @@ for the owner to approve before the village is built in it. Not art that ships.
 5. **Village trees:** the farm's tree drawing does not reach the village's world, so this
    frame places the tree pictures by hand. The build needs the village's trees drawn the
    farm's way (with the clump pools); agree that as part of the village build.
+
+### Key frame 2: owner answers (2026-12-06)
+
+1. The square: packed earth, as drafted.
+2. The bridge: a timber bridge over unbroken water (BR1, below).
+3. Building variety: a shape of its own for each building; a design list comes before the
+   village build.
+4. Lights: the brighter village is accepted.
+5. Village trees: drawn the farm's way, as part of the village build.
+
+### BR1 built (2026-12-06)
+
+- **Picture:** `art-source/objects/bridge-road.png` (128 by 92, anchor bottom centre) and
+  its winter sibling `bridge-road-winter.png` (snow on both rails, post caps and the deck's
+  far edge), from `bridge-road-seed.py`. A clean seed, no shape pass yet (BR1b): planks
+  across the road, a far rail, a near rail with posts, a beam fascia and a dark water
+  shadow strip below the south edge. It spans the river's 7 tiles (112 px) plus half a tile
+  of bank each side, 80 px deep like the 5 row road.
+- **Sheet key:** `bridge-road-spring` (and the other seasons) in `art/buildings/buildings-<season>`,
+  exported with only the buildings list, not the whole `export_glimpse.py`.
+- **In the frame:** `keyframe-village.mjs` sets the crossing's 35 tiles (x 56 to 62, y 60 to
+  64) back to water in the in-memory map, so the river paints unbroken, then places the
+  picture with its far rail on the road's north edge (foot at y 1047), flat on the ground
+  under the figures. The game's map files are unchanged; walkability is not part of BR1.
+- **Look:** `art-source/build/review/br1-bridge-4x.png` (causeway left, bridge right). The
+  deck reads grey-tan after the grade: the shape pass should lift its warmth.
+- **Stats** (spread, over 0.8, saturation over 0.7): key frame 2 now 0.20, 19 percent, 13
+  percent (was 0.20, 23, 13): the narrower paved crossing took the lights down.
+
+### BR1b shape pass (2026-12-06)
+
+- **Deck:** the grey `timber` ramp (the fence's weathered grey in the home palette) is
+  gone. The planks are `siding` (the cottage door's warm tan) with uneven widths of 2 to 4
+  px, a dark seam on under half of them, a lit edge on some, a few knots, nail dots only
+  at the plank ends by the rails, a few worn dark and one or two fresh pale planks, and a
+  dithered lighter band across the middle where feet go.
+- **Rails and posts:** posts have a lit cap and left face and a shaded right face, and
+  cast a short shade on the rail; the near post feet now end inside the beam instead of
+  poking out under it. The rail faces got a few joints.
+- **South edge:** the beam fascia is `bark` (lit top lip, dark foot, a few joints and
+  grain flecks), over a 5 row shadow on the water (darkest at the beam, dithered at its
+  lower edge, tapered at the bank ends).
+- **Ends and outline:** both ends have a ragged worn lip, not a hard cut. `px.py lint`
+  reports 0 outline violations on transparency or against another material on the
+  spring picture (was 214 and 273). The winter picture still has the snow's seam against
+  the wood (1230), as the seed had (1345); the snow is a different material on purpose.
+- **Frozen:** the PNGs are the source; `bridge-road-seed.py` now refuses to overwrite
+  them without `--force`. Re-exported `buildings-<season>` for the four seasons.
+- **Stats** (spread, over 0.8, saturation over 0.7): key frame 2 now 0.20, 19 percent, 14
+  percent (was 0.20, 19, 13). Look: `art-source/build/review/br1-bridge-4x.png` and
+  `br1b-before-after-8x.png`.
+
+### BR2 bridge variants (2026-12-06, mock)
+
+The owner asked for a few bridge variants, at least one a stone arch. Four mock-ups, not
+shipping art (no shape pass, no sheet export, no game change), made by
+`scripts/art/mock_bridges.py` into `art-source/build/mock/bridge/` (git ignored), each 128
+by 108 on the same crossing, the deck where `bridge-road.png` sits and the south face and
+its water shade hanging below:
+
+- **A, timber** (`bridge-a.png`): today's BR1b picture, the reference.
+- **B, stone arch** (`bridge-b.png`, `bridge-b-winter.png`): one shallow arch, voussoir
+  ring, dark soffit with a sliver of river light, coped parapets, buttress ends, a
+  reflection-like shade on the water, a packed earth road. Winter has snow on the coping.
+- **C, triple arch** (`bridge-c.png`): three small arches, rough field stone, two piers
+  with cutwaters, moss at the waterline.
+- **D, stone and timber** (`bridge-d.png`): stone abutments on each bank, the BR1b timber
+  deck and rails between them.
+
+In the frame: `KF_BRIDGE=a|b|c|d` (default `a`, the game's own picture) and `KF_FRAME`
+(target file name) on `keyframe-village.mjs` place the mock in the page. Review:
+`art-source/build/review/br2-bridges-4x.png`, `br2-bridges-1x.png` (game scale) and
+`br2-stone-winter-4x.png`. The owner picks one; the pick then gets the shape pass.
+
+### BR3 stone arch variants (2026-12-06, mock)
+
+The owner picked B (stone arch) from BR2 and asked for variants on it, one where the road
+rises too, with a photo of a rough granite humpback bridge as the shape and stonework
+reference (not copied, not committed). Four pictures from `scripts/art/mock_bridges.py`
+into `art-source/build/mock/bridge/` (git ignored), 128 by 124 (16 rows above B's canvas
+for the crest, same foot and crossing), mock-ups only:
+
+- **B** (`bridge-b.png`): BR2's picture, the reference.
+- **B2, humpback with parapets** (`bridge-b2.png`, `bridge-b2-winter.png`): rough granite in
+  three tones, a high round arch with long voussoirs, the road rising 16 px to a crest over
+  mid river. The deck is lighter at the crest and shaded on the ramps, both parapet tops
+  curve up toward the middle, the south face is 16 px taller there. Wing walls splay onto
+  the banks; moss and ferns at the foot. Winter: snow on the coping, wing tops and road edges.
+- **B3, humpback, no parapets** (`bridge-b3.png`): the same rise with a low kerb of large
+  rough blocks along each edge, more open, closer to a path bridge.
+- **B4, round arch, level road** (`bridge-b4.png`): a narrower, taller semicircular arch, the
+  deck raised 10 px and level with a short ramp over the last 14 columns at each end, straight
+  parapets, wing walls onto both banks, rougher stone and moss at the waterline.
+
+In the frame: `KF_BRIDGE=b2|b3|b4|b2-winter` on `keyframe-village.mjs`. Review:
+`art-source/build/review/br3-arches-4x.png`, `br3-arches-1x.png` (play size) and
+`br3-b2-winter-4x.png`.
+
+**Decided 2026-12-06 (owner):** B2, the humpback with parapets, is the village's middle
+bridge. Walkers lift on the slopes: the sprite rises toward the crest and back down,
+following the painted rise, on the bridge tiles only. Next: B2 as a seed picture, a shape
+pass (the wing walls want hand work), then the key frame rerun; the lift is built with the
+village build.
+
+Open rules question (for later, not settled here): on a rising bridge the walkers would
+need to read as climbing. Either the sprite lifts slightly on the ramp tiles (a small y
+offset by position along the span), or the rise is painted only and walkers stay flat.
+
+### BR4 built (2026-12-06)
+
+- **Picture:** `art-source/objects/bridge-arch.png` (128 by 124, anchor bottom centre
+  (64, 123)) and `bridge-arch-winter.png`, from `bridge-arch-seed.py`, which writes the B2
+  drawing of `scripts/art/mock_bridges.py` (`humpback(2)`) as indexed pictures. A clean
+  seed, still writable (the seed freezes after BR4b). Same crossing as the timber bridge.
+- **Sheet key:** `bridge-arch-spring` (and the other seasons) in
+  `art/buildings/buildings-<season>`, exported with only the buildings list. `bridge-road`
+  stays in the sheets for other crossings.
+- **In the frame:** `keyframe-village.mjs` now places `bridge-arch-spring` from the game's
+  sheet by default (foot at y 1066); `KF_BRIDGE=a` is the timber bridge, the others the
+  mocks. Look: `art-source/build/review/br4-arch-4x.png` (spring left, winter right) and
+  the refreshed `keyframe-village*.png`.
+- **Stats** (spread, over 0.8, saturation over 0.7): key frame 2 now 0.21, 21 percent, 13
+  percent (was 0.20, 19, 14 with the timber bridge).
+- **Rough spots for BR4b:** the wing walls are rough sloped bands and want a true splayed
+  shape (they read as diagonal stripes with a hard top edge); the road deck is a paler,
+  finer grit than the village road beside it, so it needs a tone and texture match at both
+  ends; the near parapet's south face is a flat band of regular courses and wants more
+  irregular blocks; the arch's inner dark is a flat block with a thin reflection line; ferns
+  and moss are sparse single pixels; the winter snow on the deck is a flat wash.
+
+### BR4b shape pass (2026-12-06)
+
+- **Done by hand on the PNGs** (`bridge-arch.png`, `bridge-arch-winter.png`, scratch
+  script on the indexed pictures, palette indexes only; `bridge-arch-seed.py` is now
+  `FROZEN = True`):
+  - Deck: repainted in the village road's own entries (track 0 to 2, with sparse brown dashes
+    and pale ticks), so the road runs on at both ends with no seam; a shaded edge under each
+    parapet fades out toward the end columns.
+  - South face: irregular blocks of varied size and tone, a few darker weathered ones, lit
+    quoins at both ends with a dark outline column where the wall ends.
+  - Wing walls: three stepped lit capstones rising toward the bridge, a shaded foot at the
+    bank and grass tufts below, mirrored left and right.
+  - Arch inside: a lighter underside near the face fading to dark, broken ripples and a
+    light patch in the water, reflections under the face.
+  - Moss and fern clumps on the wings, the arch feet and the face, not single pixels.
+  - Winter: the same shapes, snow on the coping and wing caps, snow banks with a shaded
+    edge under each parapet, and broken wheel tracks on the deck.
+- **Export:** buildings sheets only, four seasons. Look:
+  `art-source/build/review/br4b-arch-4x.png` and `br4b-crossing-2x.png`.
+- **Stats** (spread, over 0.8, saturation over 0.7): key frame 2 now 0.21, 22 percent, 13
+  percent (BR4: 0.21, 21, 13).
+- **Leftovers:** the wing steps read subtly at game scale (they are a few pixels wide next
+  to the arch jamb), the arch's far-end light is broken ripples, not a distinct opening; the
+  winter tracks are faint against the snow.

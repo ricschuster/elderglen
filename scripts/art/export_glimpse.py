@@ -212,6 +212,12 @@ BUILDINGS = [
     ("cottage-windowbox-spring", "objects/cottage-windowbox.png", (0, 0)),
     ("cottage-hatch-spring", "objects/cottage-hatch.png", (0, 0)),
     ("cottage-plinth-spring", "objects/cottage-plinth.png", (0, 0)),
+    # Note 125 BR1: the timber road bridge for the village's middle crossing
+    # (bridge-road-seed.py), anchored at the bottom centre; winter sibling by source().
+    ("bridge-road-spring", "objects/bridge-road.png", (64, 91)),
+    # Note 125 BR4: the stone humpback bridge (bridge-arch-seed.py, the BR3 B2 pick), 128 by
+    # 124, anchored at the bottom centre; winter sibling by source().
+    ("bridge-arch-spring", "objects/bridge-arch.png", (64, 123)),
 ]
 # The greenhouse (step 11.1): the day 1 ruin and the house the Larder reward repairs.
 GREENHOUSE = [

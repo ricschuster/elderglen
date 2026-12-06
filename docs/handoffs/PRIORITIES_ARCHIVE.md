@@ -595,3 +595,16 @@ M4 built headless 2026-11-24 and 2026-11-25 (#1014 to #1018, detail in `PRIORITI
     order: garments (part list to design first), the creator pickers,
     mirror and guest variant, the lines package (ruling 13),
     creator follow-ups, the owner's look at the creator and the pets.
+
+## Screen polish item 0 detail (moved 2026-12-06)
+
+   **Steps 1 to 5 and the whole number default zoom built 2026-12-05i and j**, approved
+   as is by the owner 2026-12-05 (3x default zoom kept). **Step 6 built 2026-12-05k:** the
+   bigger cottage with a roof storey on the farm, fuller birch and pine crowns, trees in
+   clumps with shared shade pools; crowns, clumps and cottage approved 2026-12-05. **The
+   cottage grows up (owner): built 2026-12-05l**, a ground floor cottage at tiers 0 and 1, the
+   two storey one from tier 2, with tier overlays. **Key frame 1 redone 2026-12-05m** (the
+   game frame now meets it; litter kept to edges, K3a). Left: the owner's look at the tiers
+   (handoff 2026-12-05l) and the key frame 1 lights question (handoff 2026-12-05m).
+   **Later (owner, 2026-12-06):** make the wood margin around the farm narrower: today it
+   reads about 5 trees deep, 2 or 3 is enough (the margin and edge woods, note 125 K6).
