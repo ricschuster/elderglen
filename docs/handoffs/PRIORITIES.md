@@ -46,14 +46,12 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    stump, fade). **P1b (top right shape pass, season icons) and D1 (more lines in the box,
    the dialogue key from the bindings) built 2026-12-05m.** Left: the owner's look.
 5. **The village map in the new art** (second most visited place). Bridge, building looks
-   (note 126) and **town plan (note 127) settled**. **Long Table and inn locked 2026-12-06b;
-   town plan package, Outpost, library, healer, store, hatter, smithy, sawmill 2026-12-06c**;
-   sawmill on the bank. **2026-12-06d:** wheel redone along the river (WH2, turn per the owner's
-   drawing), retired and gardener burrow shape passes, comparison sheet
-   (`scripts/art/village_compare.py`). **2026-12-06e: town plan revision 2 approved** (note
+   (note 126) and town plan (note 127) settled; all building pictures but the farm home built
+   2026-12-06b to d (detail in note 126). **2026-12-06e: town plan revision 2 approved** (note
    127: tighter town, earth track roads at most 3 rows, one stone bridge, second Mountain
-   exit). Next (handoff 2026-12-06e): the art for revision 2 (burrows 8 by 6, Outpost bigger,
-   inn shorter, bridge deck), then the map build, then the pictures in game. **Farm home
+   exit). **2026-12-06f: the three home burrows redrawn at 128 by 128 with standing room**
+   (owner approved; shop burrows stay). Next (handoff 2026-12-06f): the Outpost bigger, the inn
+   shorter, the bridge deck, then the map build, then the pictures in game. **Farm home
    parked** until after them.
 6. **Other item icons, most seen first.** **Tools (51), forage (39) and fish (52) built and
    shape passed 2026-12-05m** (note 115, I1 to I4b). Next: materials, artisan goods, dishes,
