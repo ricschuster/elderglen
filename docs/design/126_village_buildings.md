@@ -94,6 +94,9 @@ Footprints in tiles (width by depth), from note 77.
    part of the burrow is not big enough. Just think about the inside and how much room there
    would be that's at least the height of a human." The lived-in part of a burrow must be plainly
    taller than a person (a human is about 31 px, a Brimmer about 30).
+   This applies to the three home burrows only; the shop burrows behind the shopfronts stay as
+   approved. The owner approved BY2c (128 by 128, a face of about 40 px, a door of 31 px) and the
+   same direction for the retired and gardener burrows.
 
 ## Mock-ups
 
