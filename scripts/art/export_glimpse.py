@@ -265,6 +265,10 @@ BUILDINGS = [
     ("long-table-forecourt-ruined-spring", "objects/long-table-forecourt-ruined.png", (128, 47)),
     ("long-table-forecourt-restored-spring", "objects/long-table-forecourt-restored.png", (128, 47)),
 ]
+# Note 126 WH1: the sawmill's water wheel (mill-wheel-seed.py, mill-wheel-shape-pass.py), eight
+# frames of one turn of a paddle pitch, 80 by 48 each, anchored at the bottom left corner of the
+# `mill-wheel` region (32, 47); keys `mill-wheel-spring-0` to `-7`; winter siblings by source().
+WHEEL = [(f"mill-wheel-spring-{k}", f"objects/mill-wheel-{k}.png", (32, 47)) for k in range(8)]
 # The greenhouse (step 11.1): the day 1 ruin and the house the Larder reward repairs.
 GREENHOUSE = [
     ("building-greenhouse-ruin-spring", "objects/greenhouse-ruin.png", (48, 75)),
@@ -911,6 +915,7 @@ def export(pal):
     objects("trees", "young-spring", young, pal)
     objects("buildings", "buildings-spring", BUILDINGS, pal)
     objects("buildings", "greenhouse-spring", GREENHOUSE, pal)
+    objects("buildings", "mill-wheel-spring", WHEEL, pal)
     clutter = []
     for key, src in CLUTTER:
         h, w = px.read_indexed(source(src)).shape
