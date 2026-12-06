@@ -247,8 +247,9 @@ BUILDINGS = [
     # lot), anchored at the door's foot step (120, 207); winter sibling by source().
     ("sawmill-spring", "objects/sawmill.png", (120, 207)),
     # Note 126 BY1: the Brimmer young adults' burrow (burrow-young-seed.py, MB3 young), 96 by 88
-    # (the 6 tile lot), anchored at the door's foot step (56, 87); winter sibling by source().
-    ("burrow-young-spring", "objects/burrow-young.png", (56, 87)),
+    # (the 6 tile lot); BY2: redrawn 128 by 112 (the 8 by 6 lot, ruling 6), anchored at the door's
+    # foot step (72, 111); winter sibling by source().
+    ("burrow-young-spring", "objects/burrow-young.png", (72, 111)),
     # Note 126 BR1: the Brimmer retired couple's burrow (burrow-retired-seed.py, MB3 retired), 96 by 88,
     # anchored at the door's foot step (56, 87); winter sibling by source().
     ("burrow-retired-spring", "objects/burrow-retired.png", (56, 87)),

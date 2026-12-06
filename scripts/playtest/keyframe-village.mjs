@@ -820,7 +820,7 @@ const report = await p.evaluate(
       // KF_LAYOUT: lot key, picture key, drawn width, scale, shadow width.
       const pics = [
         ["library", "library-spring", 160, 1, 142],
-        ["burrow-young", "burrow-young-spring", 96, 4 / 3, 100],
+        ["burrow-young", "burrow-young-spring", 128, 1, 108],
         ["smithy", "smithy-spring", 160, 1, 150],
         ["hatter", "hatter-spring", 160, 1, 150],
         ["general-store", "store-spring", 160, 1, 150],
