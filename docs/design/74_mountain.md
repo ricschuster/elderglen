@@ -70,6 +70,7 @@ Forest to Hearthwell on the second loop (decision 2).
 | Forge | Door at (18, 46) | Exterior 10 by 7 | Smith dwarf's trading hut, an interior (note 58). A Mines-side shop, not a forge for tools (see "What lives there") |
 | Stonekeeper's yard | x 60 to 72, y 42 to 52 | 13 by 11 | Open air yard, a work bench and a stack of stone. No interior. The Quarry bridge starts at its east side |
 | Quarry bridge | x 73 to 78, y 45 to 49 | 6 by 5 | A plank bridge over a ravine. Ruined art until the bundle room that mends it (note 78) |
+| Second Hearthwell exit | South edge, y 69, x 58 to 62 | 5 wide | Added by note 127 revision 2 (2026-12-06): a track from the east road south along the east bank, to Hearthwell's hall road (its exit x 72 to 76, y 0) |
 | Quarry exit | East edge, x 79, y 45 to 49 | 5 tall | `to_quarry`, requires `quarry-open`. Staged until the Quarry exists |
 | Rockfall | x 60 to 66, y 14 to 18 | 7 by 5 | Cleared on Spring 5 by the Wanderer's announcement |
 | Mine mouth | Door at (68, 10) | 5 by 4 | Door to `mine`, `requires: mines-open` |
@@ -85,11 +86,13 @@ forge, and goes on south to the river road.
 | --- | --- | --- | --- |
 | exit | `to_forest` | `forest` entry `from_mountain` | West edge |
 | exit | `to_hearthwell` | `hearthwell` entry `from_mountain` | South edge. Built with Hearthwell part 1 (#645, note 77 "Shell built") |
+| exit | `to_hearthwell_hall` | `hearthwell` entry `from_mountain_hall` | South edge, east of the river (note 127 revision 2) |
 | exit | `mine` | `mine` entry `door` | `requires: mines-open`. Replaces the farm's `mine` door |
 | exit | `forge` | `forge` entry `door` | Smith dwarf's trading hut |
 | exit | `to_quarry` | `quarry` entry `from_mountain` | East edge, `requires: quarry-open`. Staged |
 | entry | `from_forest` | (3, 37) | |
 | entry | `from_hearthwell` | (47, 66) | |
+| entry | `from_hearthwell_hall` | (60, 66) | |
 | entry | `from_mine` | (68, 13) | The mine hall's exit returns here |
 | entry | `from_forge` | (18, 49) | |
 | entry | `from_quarry` | (76, 47) | Beside the Quarry exit, on the near side of the bridge |

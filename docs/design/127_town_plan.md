@@ -1,82 +1,110 @@
 # 127 Hearthwell town plan
 
-Status: **settled** (owner, 2026-12-06). Where each building of note 126 stands in Hearthwell
-and which roads lead to it. Replaces the lots and some streets of note 77 ("Built status
-(2026-11-09, #661)"); the river, bridges, square, green and exits of note 77 stay. Built in
-the village build (map JSON, doors, entries, villager routes), not before.
+Status: **settled, revision 2** (owner, 2026-12-06, the same day as revision 1). Where each
+building of note 126 stands in Hearthwell, which roads lead to it and where the town's exits
+are. Revision 1 (the lots and streets under "Built" below) is superseded by this one; it
+replaces the lots, streets, square and exits of note 77, and the inner river of note 77 now
+runs unbroken under stone bridges. Built in the village build (map JSON, doors, entries,
+villager routes, the painter's earth roads), not before.
 
 Drawn by the owner in the town planner page
-(<https://claude.ai/artifact/SCEYiXv5jZHbTYrABCrd6v>, a sketch tool, not the source).
+(<https://claude.ai/artifact/SCEYiXv5jZHbTYrABCrd6v>, a sketch tool, not the source). The
+mock of revision 2 is `KF_CAM=all KF_LAYOUT=<layout json> KF_ROADS=earth node
+scripts/playtest/keyframe-village.mjs <out>`; the approved picture was
+`village-map-roads-earth-2x.png` (layout `village-layout-v4.json`, both in
+`art-source/build/review/`, not committed).
 
 ## Ideas behind it
 
-- **The Outpost by the broken bridge** (owner): its natural place. The watch tower looks
-  out on the ring 2 road; its door opens on the cart road where travellers arrive.
-- **The Long Table in a special place a bit off the square** (owner): north on the island,
-  at the head of the island avenue, which runs from its forecourt steps south past the
-  square to the green.
-- **The inn on the square** for road folk (note 126 ruling 4).
-- **Brimmer town on the west bank**: store, hatter, sawmill, young adults' burrow on the
-  cart road from the farm; the general store last before the middle bridge.
-- **The smithy by the mountain road**, the shortest way to the mines and their ore; the
-  dwarf library at the quiet west end of the north street.
-- **The elf healer in the quiet south** by the river.
-- The three burrows still stand apart (note 19, decision 14).
+- **A tight town** (owner): the same 120 by 110 map, the shops and homes drawn in round
+  the square and the middle bridge. The Outpost, the Long Table and (a little) the healer
+  stay apart.
+- **Every house a home** (owner, the Stardew option): homes stand on the square, the
+  gardener's burrow and the inn on its north side, the retired couple's burrow east of the
+  island avenue. The three burrows still stand apart (note 19, decision 14).
+- **The Outpost by the broken bridge:** its watch tower looks out on the ring 2 road; its
+  door opens on the cart road where travellers arrive.
+- **The Long Table a little off the town**, north on the island at the head of the island
+  avenue, with its own road north to the Mountain.
+- **Old towns grew** (owner): no road wider than 3 rows, and none ruler straight. Roads are
+  packed earth tracks (the square's ground and its wandering outline), swelling and thinning
+  between 2 and 3 rows, drifting up to about 1.5 tiles off their line; where lots front a
+  road its near edge stays on their feet. Each door has a short track down to its road;
+  junctions widen a little.
+- **One bridge:** every inner river crossing (north street, cart road, south street) is
+  the same stone humpback (note 125 BR4), its deck cut to a 3 row road. The inner river runs
+  unbroken from the map's top edge to its bend.
 
 ## Lots
 
 Tiles, x and y of the top left corner, width by depth; the door is on the bottom row and
-opens south onto the street below (note 77's rule).
+opens south onto the road below.
 
 | Lot | x, y | Size | Door | Faces |
 | --- | --- | --- | --- | --- |
-| general-store | 44, 52 | 10 by 8 | (49, 59) | Cart road |
-| hatter | 18, 52 | 10 by 8 | (23, 59) | Cart road |
-| burrow-young | 35, 55 | 6 by 5 | (38, 59) | Cart road |
-| smithy | 39, 21 | 10 by 8 | (44, 28) | North street |
-| library | 17, 21 | 10 by 8 | (22, 28) | North street |
-| sawmill | 42, 66 | 14 by 10 | (49, 75) | Sawmill lane; takes in note 77's yard, the wheel at x 56 to 58 against its east wall (moved one tile east, SW2) |
-| healer | 45, 82 | 10 by 8 | (50, 89) | South street |
-| inn | 65, 44 | 14 by 10 | (72, 53) | The square |
-| burrow-gardener | 66, 24 | 6 by 5 | (69, 28) | North street |
-| burrow-retired | 64, 80 | 6 by 5 | (67, 84) | Retired footpath |
+| library | 20, 36 | 10 by 8 | (25, 43) | North street, its quiet west end |
+| burrow-young | 32, 38 | 8 by 6 | (36, 43) | North street |
+| smithy | 41, 36 | 10 by 8 | (46, 43) | North street, by the mountain road |
+| hatter | 34, 52 | 10 by 8 | (39, 59) | Cart road |
+| general-store | 45, 52 | 10 by 8 | (50, 59) | Cart road, last before the middle bridge |
+| burrow-gardener | 63, 54 | 8 by 6 | (67, 59) | Cart road and the square |
+| inn | 71, 50 | 14 by 10 | (78, 59) | Cart road and the square |
+| burrow-retired | 89, 54 | 8 by 6 | (93, 59) | Cart road, east of the island avenue |
 | outpost | 97, 52 | 12 by 8 | (103, 59) | Cart road, beside the broken bridge |
-| stall-yard | 86, 52 | 11 by 8 | none | Cart road; narrowed from 17 by 6 to fit beside the Outpost |
-| hall (Long Table and west wing) | 75, 6 | 20 by 10 | (85, 15) | Its forecourt |
-| forecourt | 77, 16 | 16 by 3 | none | The island avenue; centred on the hall door |
+| stall-yard | 96, 64 | 11 by 8 | (101, 71) | Below the Outpost, south of the cart road |
+| healer | 45, 68 | 10 by 8 | (50, 75) | Healer lane |
+| sawmill | 42, 78 | 14 by 10 | (49, 87) | South street by the sawmill path; the wheel at x 56 to 58, rows 84 to 88, clear of the south bridge |
+| hall (Long Table and west wing) | 77, 6 | 20 by 10 | (87, 15) | Its forecourt |
+| forecourt | 79, 16 | 16 by 3 | (87, 18) | The hall road and the island avenue |
 
-- The hall picture is about 13 tiles tall on a 10 tile lot: its lot must start at y 3 or
-  lower so the roof is not cut by the map's top edge.
-- The hall and wing art is about 21 tiles wide over the eaves (LT2); the lot is 20.
+- Swapped by the owner: the healer and the sawmill (the healer north, on its own lane; the
+  sawmill south, its wheel on the river above the south bridge).
+- The burrows grow from 6 by 5 to 8 by 6 (note 126, sizes ruling).
+- The hall picture is about 13 tiles tall on a 10 tile lot; the lot top at y 6 leaves room.
 
 ## Roads
 
-Changes to note 77's streets:
+Each a box the track wanders in (x, y, width by depth, tiles); at most 3 rows wide.
 
-- **North street:** x 15 to 85 (was 0 to 89). Starts at the library, ends where it meets
-  the island avenue. The stub west of the west avenue serves the library row.
-- **South street:** x 30 to 70 (was 0 to 70). Starts at the west avenue; no dead end at the
-  map's west edge.
-- **Island avenue:** x 83 to 85, y 19 to 76 (was x 87 to 89, y 13 to 76). From the hall's
-  forecourt south past the square to the green.
-- **Unchanged:** the cart road (farm exit to the broken bridge, y 60 to 64), the west avenue
-  (x 30 to 32), the mountain road, the sawmill lane, the south road, the farm road and the
-  retired footpath.
+| Road | Box | Notes |
+| --- | --- | --- |
+| Cart road | 0, 60, 109 by 3 | Farm exit to the broken bridge; middle bridge at x 56 to 62 |
+| North street | 18, 44, 71 by 3 | Library to the island avenue; north bridge |
+| South street | 30, 90, 41 by 3 | West avenue to the river's bend; south bridge |
+| West avenue and south road | 30, 44, 3 by 64 | North street to the Delta exit |
+| Mountain road | 51, 0, 3 by 47 | Mountain exit down to the north street, west bank |
+| Island avenue | 86, 19, 3 by 58 | Forecourt south past the inn and the square |
+| Hall road | 73, 0, 3 by 19, and 73, 16, 6 by 3 | Second Mountain exit down to the forecourt |
+| Healer lane | 30, 76, 26 by 2 | West avenue to the healer's door |
+| Sawmill path | 48, 88, 3 by 2 | Sawmill door to the south street |
+| Bottom path | 30, 107, 5 by 2 | The avenue's foot at the Delta exit |
 
-## To keep in mind (Claude's notes, owner agreed 2026-12-06)
+**The square:** 64, 63, 22 by 13, a rounded earth patch in that box meeting the cart road,
+the oak on a grass island at its middle, lamps at its corners, benches and flowers round
+the oak. The inn and the gardener's burrow face it across the cart road.
 
-- **The square has only the inn on it.** It is the festival and market place; later it can
-  take a fountain or a few market stalls so it does not read empty.
-- **The walk from the farm to the hall is longer** than in note 77, about 40 tiles more. The
-  hall is the bundles' destination, so it is walked often. Accepted for the special place.
-- **The empty ground becomes landscape in the art:** the island's north east, the west bank
-  between the north street and the cart road, and the land between the hall and the inn
-  take trees, gardens and orchards. Woods round the hall help make it a special place.
-- **Building it** moves lots, doors, `from_<id>` entries, interior exits and villager
-  routes and schedules, and the tests that pin note 77's coordinates. One package in the
-  village build, before the building art is placed.
+## Exits
 
-## Built
+| Exit | Edge tiles | Reached by | Notes |
+| --- | --- | --- | --- |
+| Farm | x 0, y 60 to 62 | Cart road | |
+| Mountain | x 50 to 54, y 0 | Mountain road | Note 74's `to_hearthwell` |
+| Mountain by the hall | x 72 to 76, y 0 | Hall road | New. Note 74 takes a second entry east of its river |
+| Delta | x 30 to 36, y 109 | West avenue | South edge; entry (31, 108) |
+| Ring 2 (staged) | x 119, y 60 to 62 | Cart road over the broken bridge | Staged |
+
+## To keep in mind (Claude's notes)
+
+- **Earth roads need no painter change:** the earth painter (`earth-edge.ts`) already
+  draws the wandering outline. The bridges' road decks are sand in the picture today; the
+  art step redraws them in earth and 3 rows deep.
+- **The key frame painter** draws grass where the inner river runs north of a causeway (row
+  30); with the river unbroken the map build must check the painter draws the water.
+- **The square needs pictures:** a well, a market stall, fences.
+- **Building it** moves lots, doors, `from_<id>` entries, interior exits, villager routes
+  and schedules, the mill wheel region and the tests that pin revision 1's coordinates.
+
+## Built (revision 1, superseded)
 
 2026-12-06, package TP1 (branch `build/town-plan`).
 
