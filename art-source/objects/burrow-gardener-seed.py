@@ -17,7 +17,7 @@ Anchor: the door's foot step (56, 85); door tile (69, 28), lot x 66, y 24, 6 by 
 
 The seed of the shape pass (BG1b). Run from art-source/:
     python3 objects/burrow-gardener-seed.py
-Once BG1b has run, set FROZEN = True: the PNGs are then the source and this script refuses to
+BG1b has run and set FROZEN = True: the PNGs are then the source and this script refuses to
 write over them unless --force.
 """
 import os
@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
 import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 
-FROZEN = False  # BG1b follows and freezes it
+FROZEN = True  # the BG1b shape pass has run; the PNGs are the source
 NAMES = ("burrow-gardener",)
 I = px.INDEX_OF
 
