@@ -98,7 +98,9 @@ People (issue #1056 package 3), written once on the base palette, not per season
                                   and moved by the body's head offset). A recolourable
                                   layer's name file adds "ramp" and "tones" (steps 0 to 5).
                                   Also hair-<id>-back|front per hairstyle and acc-<id> per
-                                  face item (fixed colours), both loaded on demand.
+                                  face item (fixed colours) or facial hair (acc-stubble, -moustache, -beard-short,
+                                  -beard-long, -beard-braided, -sideburns, on the hair ramp, so
+                                  they carry "ramp" and "tones"), both loaded on demand.
 
 Crop art (note 123 ruling 7), written once on the `home` palette, not per season (the
 crops use CROP, ROOT, SOIL and WET, which the season variants leave as home's, and the
@@ -590,13 +592,19 @@ HAIR_STYLES = ["crop", "messy", "side-part", "quiff", "bowl", "curls-short", "cu
                "mohawk", "shaggy", "wild", "swept", "tufts", "bald", "bald-ring", "hooded"]
 HAIR_LAYERS = [f"hair-{h}-{side}" for h in HAIR_STYLES for side in ("back", "front")]
 PEOPLE_RAMP.update({k: "hair" for k in HAIR_LAYERS})
+PEOPLE_RAMP.update({f"acc-{k}": "hair" for k in ["stubble", "moustache", "beard-short",
+                                                  "beard-long", "beard-braided", "sideburns"]})
 # The face items of note 121 (package A1, art-source/people/acc-seed.py and acc-derive.py):
 # people-<body>-acc-<id>, fixed colours (no ramp), not loaded at boot. The game draws
 # freckles, blush and scar under the hair front layer and the rest over it (FACE_ITEMS in
 # src/scenes/art-body.ts).
 FACE_ITEMS = ["freckles", "blush", "glasses-round", "glasses-square", "monocle", "earring",
               "flower", "scar", "eyepatch"]
-ACC_LAYERS = [f"acc-{a}" for a in FACE_ITEMS]
+# The facial hair of note 121 (package A2, art-source/people/beard-seed.py and beard-derive.py):
+# the same acc-<id> sheets, but on the hair ramp (recoloured to the hair colour like a
+# hairstyle: the name file carries "ramp" and "tones"). A slot apart from the face items.
+FACIAL_HAIR = ["stubble", "moustache", "beard-short", "beard-long", "beard-braided", "sideburns"]
+ACC_LAYERS = [f"acc-{a}" for a in FACE_ITEMS + FACIAL_HAIR]
 PEOPLE_DIRS = ["down", "right", "up"]
 # Head offset against the human, in rows (note 121; negative is up). The one hat drawing
 # (16 by 32 cells, fitted to the human head) is padded 4 rows on top, then moved by it.

@@ -346,6 +346,31 @@ screen without the farm name, farm type and pet.
   ids in `FROZEN` and rerun `acc-derive.py`. The other review scripts (`walk-review.py`,
   `child-review.py`, `bodies-review.py`) do not stack the eye layer, so their images show no
   iris; `hair-seed.py --review` does.
+- **Facial hair (2026-12-05, package A2):** the six items of ruling 14 (stubble, moustache,
+  beard-short, beard-long, beard-braided, sideburns) are drawn once on the human male by
+  `art-source/people/beard-seed.py` (`walk/human-m/acc-<id>.png`, refuses without `--force`,
+  `FROZEN` empty) and `beard-derive.py` writes the eleven other bodies with the face items'
+  translations (`acc-derive.py`), the elf ear cut on the sideburns and the float check. They
+  are drawn on the hair ramp (steps 3 body, 4 light, 2 and 1 shade) and exported as
+  `art/people/<body>/people-<body>-acc-<id>` with `ramp` `h` and the six tones, so the picker
+  recolours them to the hair colour like a hairstyle (`personLookOf` hair). Left out of the
+  boot globs with the face items; `LAYER_META` skips them, so the picker package must call
+  `noteLayerMeta` for them as `loadVillagerHair` does for styles. Facial hair is its own slot:
+  `bodyLayers(hair, faceItem, facialHair)` puts it over the shirt and the under-hair face
+  items (freckles, blush, scar), under the hair front, so glasses, monocle and eyepatch draw
+  over a beard (`FACIAL_HAIR` in `src/scenes/art-body.ts`, `tests/art-facial-hair.test.ts`).
+  Down and side views only, no up view (a beard does not show from behind, so the sideburns
+  vanish there too); frames 1 and 3 drop a row with the head, so the long beard slides on the
+  chest. Children get the sheets too for a complete set; no villager child wears one. Review:
+  `beard-seed.py --review` writes `a2-facial-hair-4x.png` and `a2-facial-hair-walk.gif`.
+  **For the shape pass (A2b):** every item is a flat fill with no outline; stubble is a
+  regular dither; the moustache is a plain bar with no lift or droop; beard-short is a mask
+  with a hard cut at the jaw and a flat chin row, and the sideburns join its top as a stripe;
+  beard-long and beard-braided are straight tapers (the braid a two column zigzag, the tie a
+  plain step 1 pair); the side views are the down shapes squeezed, and the beard edge does not
+  meet the cheek outline at column 13; on the dwarf and halfling the long beard crosses the
+  belt rows, on the female bodies it ignores the waist; step 4 highlights are a flat band.
+  Then freeze the ids in `FROZEN` and rerun `beard-derive.py`.
 
 ## Rulings on the open items (owner, 2026-12-04)
 
