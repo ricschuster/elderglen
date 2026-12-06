@@ -879,6 +879,36 @@ the other Brimmer mounds.
   handcart is a tiny box on two disc wheels with a green crop block; the windows are small
   grey discs; the stone footing is a plain strip.
 
+### Built: BG1 gardener burrow seed (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-gardener-seed.py` (FROZEN = False; the shape pass BG1b
+  follows and freezes it) writes `burrow-gardener.png` and `burrow-gardener-winter.png`, 96 by
+  86, the owner's MB3 `gardener3()` copied into the seed and compacted to the 6 by 5 tile lot
+  (note 127: 66, 24, door tile (69, 28)). Review pictures (not committed):
+  `art-source/build/review/bg1-burrow-gardener-3x.png` (spring and winter, winter palette
+  applied) and `bg1-keyframe.png` (`KF_CAM=burrowgardener`).
+- **Fitting the lot:** the mock was 112 wide with its door already at x 56, but its mound was
+  100 wide. The mound is narrower (half 39, 17 to 95, was 50), the windows at 28 and 86 (were 22
+  and 90), the chimney at 82, the roof-garden rows across 22 to 90. The vegetable patch and the
+  two long cold frames lay below the door row, which the foot row (85) would cut: the patch is
+  three short beds left of the mound (x 1 to 14) and the cold frames are two 14 wide frames on
+  the soil face either side of the door (34 to 47 and 65 to 78). The stepping stones are
+  dropped. Nothing is scaled.
+- **Sheet key:** `burrow-gardener-spring` in `scripts/art/export_glimpse.py`, anchor (56, 85);
+  winter by the sibling rule. `npm run art:export` changed only `art/buildings/*`.
+- **Winter:** snow on the mound top, the chimney cap, the cold frame lids, the peg and the bed
+  edges; no speckle.
+- **Key frame:** `KF_CAM=burrowgardener` centres on the lot; the picture stands with its door on
+  tile (69, 28) and its foot on row 29; the lot is grassed and any tree marker on it is hidden in
+  the frame only (map JSON untouched); soft foot shadow under the house (17 to 95). There was no
+  old gardener burrow placement to remove. A dark shade patch shows above the mound (ground
+  shading near the lot, not the picture).
+- **Rough spots for BG1b:** the mound is a smooth dome with noisy speckle and a flat soil face;
+  the roof-garden rows are flat brown stripes with few crops; the chimney is a thin stack; the
+  cold frames are small grey boxes that read as crates; the vegetable beds are a tiny dark stack
+  left of the mound; the windows are small grey discs with a thin flower box; the winter mound
+  face turns near white and the snow cap is thin and ragged.
+
 ### Built: IN1c winter hand pass, locked (2026-12-06)
 
 The owner approved the inn spring look and asked for two fixes to the winter picture, done by
