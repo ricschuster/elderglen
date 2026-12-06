@@ -262,6 +262,38 @@ const edits = await p.evaluate(
           for (let x = x0; x <= x1; x++)
             if (ground[y * W + x] !== 4) ground[y * W + x] = 3;
       };
+      // KF_LAYOUT: old towns grew, so no road runs ruler straight. Along open stretches a road's
+      // line drifts a tile up or down (left or right) on a slow wave; where a lot fronts it the
+      // near edge stays on the lot's foot and only the far edge wanders, so the road is 2 or 3
+      // wide there. Ends (exits, junctions) and the bridge rows (x 53 to 65) stay put.
+      const fronted = (r, x) =>
+        Object.values(L.lots).some(
+          (l) => l.y + l.h === r.y && x >= l.x - 1 && x <= l.x + l.w,
+        );
+      const wander = (r) => {
+        const horiz = r.w >= r.h;
+        const len = horiz ? r.w : r.h;
+        const thick = horiz ? r.h : r.w;
+        for (let t = 0; t < len; t++) {
+          const taper = Math.max(
+            0,
+            Math.min(1, (t - 2) / 5, (len - 3 - t) / 5),
+          );
+          const wave =
+            Math.sin(t * 0.09 + r.x * 1.3 + r.y * 0.7) * 1.1 +
+            Math.sin(t * 0.21 + r.y * 2.1) * 0.35;
+          let off = Math.round(wave * taper);
+          let w = thick;
+          const x = r.x + t;
+          if (horiz && x >= 53 && x <= 65) off = 0;
+          else if (horiz && fronted(r, x)) {
+            off = 0;
+            if (thick > 2 && Math.sin(x * 0.17 + r.y) > 0.35) w = thick - 1;
+          }
+          if (horiz) road(x, r.y + off, x, r.y + off + w - 1);
+          else road(r.x + off, r.y + t, r.x + off + w - 1, r.y + t);
+        }
+      };
       // KF_LAYOUT: the roads and the exits' edge tiles from the layout, the square an ellipse
       // in its box with the oak's grass island at its middle.
       const sq = L
@@ -272,9 +304,9 @@ const edits = await p.evaluate(
             ry: L.square.h / 2,
           }
         : { cx: 75, cy: 67, rx: 10.5, ry: 6.5 };
+      if (L) for (const r of L.roads) wander(r);
       if (L)
-        for (const r of [...L.roads, ...L.exits])
-          road(r.x, r.y, r.x + r.w - 1, r.y + r.h - 1);
+        for (const r of L.exits) road(r.x, r.y, r.x + r.w - 1, r.y + r.h - 1);
       else {
         road(0, 60, 108, 64); // cart road, farm exit to the broken bridge
         road(0, 58, 4, 59); // the farm exit's mouth
@@ -389,6 +421,8 @@ const edits = await p.evaluate(
     // (grown, stage 5) as the game's own trees: the farm's tree pictures, canopy and shadow.
     const st = window.__game.scene.getScene("farm").state;
     window.__kfTrees = trees;
+    // The farm greenhouse ruin comes with the borrowed farm type: stood off the map.
+    if (TIGHT) st.greenhouseSite = { x: 400, y: 400 };
     for (const world of [st, st.areas?.hearthwell])
       for (const [x, y, kind] of trees) {
         if (!world) continue;
