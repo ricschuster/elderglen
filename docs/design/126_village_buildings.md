@@ -56,8 +56,8 @@ Footprints in tiles (width by depth), from note 77.
 | Young adults' burrow | 6 by 5 | Two young adults, Brimmers | A plain burrow with a lean-to shed. Round door, a hand cart, crates and tools |
 | Healer | 10 by 8 | The healer, an elf | Grown elf house (above): pale curved timber, plants over it, a walled herb garden |
 | Library | 10 by 8 | The librarian, a dwarf | Dwarf masonry (above): dressed stone, carved lintel, an always lit lamp |
-| The Outpost | 12 by 8 | The hall steward (a Brimmer, lives here); the courier and the secret wardens gather here | **To discuss** |
-| The Long Table (hall) | 14 by 10 | Nobody; the reeve opens it | **To discuss** |
+| The Outpost | 12 by 8 | The hall steward (a Brimmer, lives here); the courier and the secret wardens gather here | Kingdom road station: sturdy stone, a small watch tower, the road news board on the wall, the stall yard below (ruling 2) |
+| The Long Table (hall) | 14 by 10 | Nobody; the reeve opens it | Old kingdom stone, tall and long, ruined at the start and restored by the bundles (ruling 1) |
 
 ## To discuss with the owner
 
@@ -74,6 +74,17 @@ Footprints in tiles (width by depth), from note 77.
    burrow in a raised bank (rounder town, less room to show trades).
 5. **The farm cottage and note 41:** keep the approved cottage as Oriel's house (note 41
    decision 1 updated), or plan a burrow home for the player.
+
+## Owner rulings (2026-12-06)
+
+1. **The Long Table:** old kingdom stone, tall and long, built for road folk; partly ruined
+   at the start and whole again as the bundles finish.
+2. **The Outpost:** a kingdom road station in sturdy stone with a small watch tower.
+3. **Shop and home:** a built shopfront at the street before the family's burrow in a turf
+   bank (store, smithy, hatter, inn, sawmill).
+4. **The inn's front:** tall for road folk, two storeys of timber, the family burrow behind.
+5. **The farm home:** open. The owner wants mock-ups to decide: the approved cottage as
+   Oriel's house (note 41 decision 1 updated), or a burrow home for the player.
 
 ## Mock-ups
 
