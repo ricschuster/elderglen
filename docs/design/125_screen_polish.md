@@ -765,6 +765,16 @@ the old 8 by 4 panes), and the dormer panes (33, 83) match too. Look script:
 `art-source/build/review/cottage-tiers-ingame.png` (tiers 0 to 3, day) and
 `cottage-tiers-night.png` (tier 2 and tier 1 at night, lit windows and two smokes).
 
+**C1 follow-ups (checked, no code change).** The water butt and woodpile stand on the wall
+foot, whose pixels are the tall picture's, so they sit right under the low roof at tiers 0
+and 1. The perch bird reads the picture's own top pixels (`pictureTops`), so on the low
+cottage it lands on the main chimney's top, not in the air. Summer and fall use the same
+pictures as spring, recoloured by the season palette (by design; only winter has its own
+files); at all four tiers they read right. The carpenter's house upgrade screen draws no
+cottage picture, so there is no preview to switch. The look script takes a season and `day`
+argument (`cottage-tiers-ingame.mjs <out> summer day`); images `c1-yard-items.png` and
+`c1-seasons.png`.
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
