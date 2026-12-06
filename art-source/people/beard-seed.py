@@ -41,7 +41,10 @@ acc = _load("acc_seed", "acc-seed.py")
 px = acc.px
 W, H, WALK, REF, BOB = acc.W, acc.H, acc.WALK, acc.REF, acc.BOB
 DOWN, RIGHT, UP = acc.DOWN, acc.RIGHT, acc.UP
-FROZEN: set[str] = set()
+# Shape pass done (package A2b, 2026-12-05): the human male's PNGs are the source, the grids
+# below are only the first fill and are never written again.
+FROZEN: set[str] = {"stubble", "moustache", "beard-short", "beard-long", "beard-braided",
+                    "sideburns"}
 
 # id: {view: (first row, lines)}. Rows and columns are the human male idle cell: the jaw is
 # columns 4 to 11 on rows 16 and 17 (outline at 3 and 12), the chin row 18, the shirt from
