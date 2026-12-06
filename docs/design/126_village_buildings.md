@@ -784,6 +784,39 @@ shade side is fine, the drying racks stay, and it sits well on its lot by the ri
   facade is empty between the trough, the heap and the sign; the stone heap is a few discs; the
   cap sign is small; the smoke is a thin squiggle.
 
+### Built: SW1 sawmill seed (2026-12-06)
+
+- **Files:** `art-source/objects/sawmill-seed.py` (FROZEN = False; the shape pass SW1b follows and
+  freezes it) writes `sawmill.png` and `sawmill-winter.png`, 224 by 208, the owner's MB3
+  `sawmill3()` copied into the seed and compacted to the 14 by 10 tile lot (note 127: 41, 66,
+  door tile (48, 75)). Review pictures (not committed): `art-source/build/review/sw1-sawmill-3x.png`
+  (spring and winter, winter palette applied) and `sw1-keyframe.png` (`KF_CAM=sawmill`).
+- **Fitting the lot:** the mock was 240 wide with the house end and its door at the far left
+  (x 36) and the millrace and waterwheel at 196 to 240. With the door at x 120 the plank house
+  end (92 to 150) stands in the middle and the open workshop is split to both sides: the saw
+  blade (at 52, was 116) and the log piles (20 to 68, was 80 to 124) in the left bay, the lumber
+  stack (154 to 202, was 124 to 188, so 14 columns of boards were trimmed) in the right bay. The
+  frame runs 12 to 204 (was 8 to 192), the mound is centred on 108 with the mock's half width 94,
+  the windows at 38 and 178, the chimney at 108, the wide hat sign at 120 (above the door), the
+  hat peg at 86. Nothing is scaled and no column was cut. The wheel and the race are left out:
+  note 127 puts the wheel beside the lot at x 56 to 58, so it is its own piece.
+- **Sheet key:** `sawmill-spring` in `scripts/art/export_glimpse.py`, anchor (120, 207); winter by
+  the sibling rule. `npm run art:export` changed only `art/buildings/*`.
+- **Winter:** snow on the mound top, the chimney cap, both shingle eaves, the sign, the pegs and
+  the log piles; no speckle.
+- **Key frame:** `KF_CAM=sawmill` centres on the lot; `sawmill-spring` stands with its door on
+  tile (48, 75) and its foot on row 76; the lot (41, 66, 14 by 10) is grassed in the frame only
+  (map JSON untouched); soft foot shadow under the facade (12 to 204). The old lot clearing at
+  (37, 66), the recoloured cottage stand-in and the woodpile placements are gone.
+- **Rough spots for SW1b:** the mound is a smooth dome with noisy speckle, a flat soil face and
+  a hard straight base against the eave; the winter mound snow is thin on the crown and the
+  chimney cap a small lump; the shingle eave is a flat repeat; the bays are flat dark red blocks
+  with dotted fill; the saw blade is a plain grey disc behind a flat bench with no teeth or
+  frame; the log piles are small flat discs and the winter logs read as white balls; the lumber
+  stack is a plain striped block with no snow; the house end is a flat plank wall with a small
+  porch roof; the hat peg is a red dot; the sign is small and its winter snow is a thin line;
+  the bays hold nothing at the far left and right ends; no wheel or race on the lot's east edge.
+
 ### Built: IN1c winter hand pass, locked (2026-12-06)
 
 The owner approved the inn spring look and asked for two fixes to the winter picture, done by
