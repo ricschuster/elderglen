@@ -910,6 +910,27 @@ The smithy is approved and locked as shape passed ("looks great").
 
 The sawmill is approved and locked as shape passed. The mill wheel is a separate piece (open).
 
+### Built: WH1 sawmill water wheel (2026-12-06)
+
+- **Files:** `art-source/objects/mill-wheel-seed.py` (bare timber, FROZEN) and
+  `mill-wheel-shape-pass.py` (water line, splash, foam, winter); 8 spring and 8 winter frames
+  `mill-wheel-N(.png|-winter.png)`, 80 by 48, anchor (32, 47). Exported as the sheet
+  `art/buildings/mill-wheel-<season>` (keys `mill-wheel-<season>-0` to `-7`).
+- **Piece:** a 3 tile (48 px) timber wheel in the `mill-wheel` region (56, 67), eight paddles on a
+  double rim, turning counter clockwise through one paddle pitch in 8 frames (a seamless loop); the
+  lower third is dithered into the river, with foam rings round paddles going in, a long wake and
+  flung drops where they come out, different each frame. A timber axle housing (beam with straps,
+  shingle cap, bearing block, two footings) runs west over the bank to the sawmill's east wall; the
+  sawmill's own picture draws over its west end.
+- **Winter:** same frames, icicles under the beam and off the upper paddle tips, snow on the cap, the
+  bearing block and the rim's crown; the river keeps the winter palette's water.
+- **Code:** `src/core/millwheel.ts` (frame at a time, 7 fps, key per season, tested in
+  `tests/millwheel.test.ts`) and `src/scenes/mill-wheel.ts` (one image at the region's bottom left,
+  sorted by its foot row, `setTexture` per frame), made by `FarmScene` next to the ambient movement.
+  The game does not yet draw the village building pictures, so the wheel shows alone there until
+  they are placed; `keyframe-village.mjs` shows it with the sawmill (`wh1-keyframe.png`).
+- **Rough:** the rim icicles are small; the submerged dither is busy at 3x.
+
 ### Built: ST1b general store shape pass (2026-12-06)
 
 - **Files:** `art-source/objects/store-shape-pass.py` redraws the ST1 seed (`store.png`,

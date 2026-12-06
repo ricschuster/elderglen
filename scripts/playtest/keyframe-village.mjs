@@ -490,6 +490,18 @@ const report = await p.evaluate(
         .setDepth(DEPTH.decal + 0.5);
       ui.ignore(sh);
     }
+    // WH1: the sawmill's water wheel in the river (region mill-wheel, tile 56, 67, 3 by 3),
+    // anchored at the region's bottom left corner (x 896, foot row 1120); the loop's frames
+    // are swapped about 7 times a second, as the game's MillWheel does.
+    if (g.textures.exists("mill-wheel-spring-0")) {
+      const wheel = s.add
+        .image(56 * 16, 70 * 16, "mill-wheel-spring-0")
+        .setOrigin(32 / 80, 1)
+        .setDepth(sortDepth(70 * 16));
+      ui.ignore(wheel);
+      let wf = 0;
+      setInterval(() => wheel.setTexture(`mill-wheel-spring-${wf++ % 8}`), 143);
+    }
     // BY1: the young adults' burrow on its lot (note 127: 35, 55, 6 by 5), door tile (38, 59),
     // foot on row 60. The picture is 96 wide (the lot) with its door at x 56, so it is centred
     // on the door tile's centre (x 38 * 16 + 8). A soft foot shadow under the house (24 to 86).
