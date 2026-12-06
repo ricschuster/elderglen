@@ -36,21 +36,22 @@ _spec.loader.exec_module(br)  # the BR2 helpers: Canvas, chimney, smoke, window,
 I = px.INDEX_OF
 W, H = 128, 128
 CX = 72  # the door
-HUMP = (72, 50, 38)  # cx, half width, top row: one broad low loaf
+HUMP = (72, 52, 42)  # cx, half width, top row: one broad low loaf (BU2d: lower, fuller crown)
 FOOT = 122  # the grass bank's nominal top row (ground row 126, step row 127)
 BASE = FOOT + 4  # where the hill reaches its full width
 LIP = 78  # the turf lip over the earth face
 GROUND = 126
-ROWS = (46, 54, 62, 70)  # soil row tops of the roof garden
+ROWS = (49, 57, 65, 72)  # soil row tops of the roof garden
 KINDS = ("carrot", "bean", "cabbage", "lettuce")
 FRAMES = (43, 88)  # cold frame left edges (14 wide)
+CHIM = (101, 62, 76, 8)  # BU2d: x, top, foot row, width: on the hill's right shoulder, drawn over the turf
 S = {k: I[("lawn", k)] for k in range(8)}
 
 
 def half_width(y):
     cx, half, top = HUMP
     t = min(max((y - top) / (BASE - top), 0.0), 1.0)
-    n = 2.3
+    n = 3.4  # BU2d: wider at the crown, gentler shoulders
     return half * (1 - (1 - t) ** n) ** (1 / n) + 0.9 * math.sin(y * 0.21 + 2) * min(1, t * 3)
 
 
@@ -259,10 +260,52 @@ def crop(c, kind, x, y0, k):
             c.put(x + dx, y0 - 1, "leaf", s)
 
 
+def clump(c, x, y0, ramp, k):
+    """BU2d: a leafy clump 4 wide and 4 tall standing on the soil row y0, lit upper left."""
+    for dy, (xa, xb) in zip((-4, -3, -2, -1), ((0, 1), (-1, 2), (-1, 2), (-1, 2))):
+        for dx in range(xa, xb + 1):
+            lit = dy + dx
+            s_ = 5 if lit <= -4 else 4 if lit <= -2 else 3 if dx < 2 else 2
+            c.put(x + dx, y0 + dy, ramp, s_)
+    c.put(x - 1, y0 - 1, ramp, 2)
+    c.put(x + 2, y0 - 1, ramp, 1)
+
+
+def roof_crop(c, kind, x, y0, k):
+    if kind == "carrot":  # a feathery clump with a gold shoulder in the soil
+        clump(c, x, y0, "leaf", k)
+        c.put(x + 1, y0 - 5, "leaf", 5)
+        c.put(x - 1, y0 - 4 + (k % 2), "leaf", 4)
+        c.put(x, y0, "gold", 3)
+        c.put(x + 1, y0, "gold", 2)
+    elif kind == "bean":  # a darker clump on a cane with red flowers
+        clump(c, x, y0, "leaf", k)
+        c.rect(x + 1, y0 - 7, x + 1, y0 - 5, "post", 3)
+        c.put(x + 1, y0 - 7, "post", 4)
+        c.put(x + 2, y0 - 6, "cloth", 4)
+        c.put(x - 1, y0 - 3, "cloth", 3)
+    elif kind == "cabbage":  # a round blue-green head
+        for dy, xa, xb, s_ in ((-4, 0, 1, 5), (-3, -1, 2, 4), (-2, -1, 2, 4), (-1, -1, 2, 3)):
+            for dx in range(xa, xb + 1):
+                c.put(x + dx, y0 + dy, "crop", s_ if dx <= 0 else s_ - 1)
+        c.put(x - 1, y0 - 1, "crop", 2)
+        c.put(x + 2, y0 - 1, "crop", 2)
+        c.put(x, y0 - 3, "crop", 5)
+    else:  # lettuce: a wide light rosette, 4 wide and 3 tall
+        for dy, xa, xb in ((-3, 0, 1), (-2, -1, 2), (-1, -1, 2)):
+            for dx in range(xa, xb + 1):
+                c.put(x + dx, y0 + dy, "leaf", 6 if dy + dx <= -3 else 5 if dx < 1 else 4)
+        c.put(x - 2, y0 - 1, "leaf", 3)
+        c.put(x + 3, y0 - 1, "leaf", 2)
+
+
 def roof_garden(c, m, winter):
+    cxl = CHIM[0]
     for i, y0 in enumerate(ROWS):
         hw = half_width(y0 - 4) - 5
         xlo, xhi = int(math.ceil(CX - hw)), int(CX + hw)
+        if CHIM[1] - 8 <= y0 <= CHIM[2] + 2:  # BU2d: the rows stop short of the chimney
+            xhi = min(xhi, cxl - 5)
         for x in range(xlo, xhi + 1):
             y = y0 + sag(x)
             edge = min(x - xlo, xhi - x)
@@ -279,10 +322,10 @@ def roof_garden(c, m, winter):
             c.put(x, y + 2, "soil", 2 if x % 4 else 1)  # the furrow, shaded
         if winter:
             continue
-        pitch = {"carrot": 4, "bean": 7, "cabbage": 9, "lettuce": 7}[KINDS[i]]
+        pitch = {"carrot": 7, "bean": 8, "cabbage": 8, "lettuce": 7}[KINDS[i]]
         k = 0
-        for x in range(xlo + 3, xhi - 2, pitch):
-            crop(c, KINDS[i], x, y0 + sag(x), k)
+        for x in range(xlo + 3 + (i % 2) * 3, xhi - 3, pitch):
+            roof_crop(c, KINDS[i], x, y0 + sag(x), k)
             k += 1
 
 
@@ -315,10 +358,8 @@ def cold_frame(c, fx, winter):
     c.rect(x0 + 7, 113, x0 + 7, 118, "post", 3)
     c.rect(x0, 118, x1, 118, "post", 2)
     if winter:  # snow on the lid: a rounded hat over the back bar and the upper pane
-        c.rect(x0 + 1, 111, x1 - 1, 111, "lawn", 7)
-        c.rect(x0 + 3, 110, x1 - 3, 110, "lawn", 7)
-        c.rect(x0, 112, x1, 112, "lawn", 6)
-        c.rect(x0 + 1, 113, x1 - 1, 114, "lawn", 6)
+        c.rect(x0 + 1, 113, x1 - 1, 113, "lawn", 7)  # BU2d: the hat starts under the back bar, clear of the window box
+        c.rect(x0 + 1, 114, x1 - 1, 114, "lawn", 6)
         c.rect(x0 + 1, 115, x1 - 1, 115, "lawn", 4)
         c.rect(x0 + 2, 115, x0 + 3, 115, "lawn", 5)
         c.rect(x0 + 7, 113, x0 + 7, 114, "lawn", 5)
@@ -348,6 +389,8 @@ def bed(c, y_soil, x0, x1, kind, winter):
         c.rect(x0, y_soil - 1, x0, y_soil - 1, "lawn", 7)
         c.rect(x1, y_soil - 1, x1, y_soil - 1, "lawn", 6)
         return
+    if kind is None:
+        return
     for k, x in enumerate(range(x0 + 3, x1 - 1, 5 if kind != "carrot" else 4)):
         crop(c, kind, x, y_soil + 1, k)
 
@@ -355,46 +398,42 @@ def bed(c, y_soil, x0, x1, kind, winter):
 def poles(c, y_soil, xs, winter):
     """Tall bean poles on the upper bed: canes 14 px high with leaf pairs, a string and red flowers."""
     for k, x in enumerate(xs):
-        for yy in range(y_soil - 14, y_soil):
+        for yy in range(y_soil - 12, y_soil):
             c.put(x, yy, "post", 3)
-        c.put(x, y_soil - 14, "post", 4)
+        c.put(x, y_soil - 12, "post", 4)
         if winter:
-            c.put(x, y_soil - 15, "lawn", 7)
+            c.put(x, y_soil - 13, "lawn", 7)
             continue
-        for j, yy in enumerate(range(y_soil - 2, y_soil - 12, -3)):
+        for j, yy in enumerate(range(y_soil - 2, y_soil - 11, -4)):
             dx = -1 if (j + k) % 2 == 0 else 1
             c.put(x + dx, yy, "leaf", 5 if dx < 0 else 3)
             c.put(x + dx * 2, yy, "leaf", 4)
-            c.put(x - dx, yy - 1, "leaf", 3)
         if k % 2 == 0:
-            c.put(x + 1, y_soil - 12, "cloth", 4)
-            c.put(x - 1, y_soil - 8, "cloth", 3)
-    if not winter:
-        c.line(xs[0], y_soil - 13, xs[-1], y_soil - 13, "linen", 3)
+            c.put(x + 1, y_soil - 10, "cloth", 4)
 
 
 def bench(c, winter):
-    """A plank bench right of the cold frame, back to the wall: 20 wide, seat 13 px up, back 26 px."""
-    x0 = 109
+    """A plank bench right of the cold frame, back to the wall: seat 18 wide, back 14 (BU2d: 3 px off the window ring), seat 13 px up, back 26 px."""
+    x0 = 111
     c.rect(x0, 100, x0 + 1, 125, "post", 3)  # back uprights
     c.rect(x0, 100, x0, 125, "post", 4)
-    c.rect(x0 + 16, 100, x0 + 17, 125, "post", 2)
-    c.rect(x0 + 16, 100, x0 + 16, 125, "post", 3)
+    c.rect(x0 + 12, 100, x0 + 13, 125, "post", 2)
+    c.rect(x0 + 12, 100, x0 + 12, 125, "post", 3)
     for (ya, yb) in ((101, 104), (107, 110)):  # slats
-        c.rect(x0, ya, x0 + 17, ya, "post", 4)
-        c.rect(x0, ya + 1, x0 + 17, yb, "post", 3)
-        c.rect(x0, yb, x0 + 17, yb, "post", 2)
-        c.rect(x0 + 8, ya, x0 + 8, yb, "post", 2)
-    c.rect(x0 - 2, 113, x0 + 17, 113, "post", 4)  # seat: lit top, face, shade
-    c.rect(x0 - 2, 114, x0 + 17, 114, "post", 3)
-    c.rect(x0 - 2, 115, x0 + 17, 115, "post", 1)
+        c.rect(x0, ya, x0 + 13, ya, "post", 4)
+        c.rect(x0, ya + 1, x0 + 13, yb, "post", 3)
+        c.rect(x0, yb, x0 + 13, yb, "post", 2)
+        c.rect(x0 + 6, ya, x0 + 6, yb, "post", 2)
+    c.rect(x0 - 2, 113, x0 + 15, 113, "post", 4)  # seat: lit top, face, shade
+    c.rect(x0 - 2, 114, x0 + 15, 114, "post", 3)
+    c.rect(x0 - 2, 115, x0 + 15, 115, "post", 1)
     c.rect(x0, 116, x0 + 1, 125, "post", 2)  # legs
-    c.rect(x0 + 16, 116, x0 + 17, 125, "post", 1)
+    c.rect(x0 + 12, 116, x0 + 13, 125, "post", 1)
     if winter:
-        c.rect(x0 - 1, 112, x0 + 16, 112, "lawn", 7)
-        c.rect(x0, 111, x0 + 15, 111, "lawn", 6)
-        c.rect(x0 + 2, 99, x0 + 15, 99, "lawn", 7)
-        c.rect(x0 + 1, 100, x0 + 15, 100, "lawn", 5)
+        c.rect(x0 - 1, 112, x0 + 14, 112, "lawn", 7)
+        c.rect(x0, 111, x0 + 13, 111, "lawn", 6)
+        c.rect(x0 + 2, 99, x0 + 11, 99, "lawn", 7)
+        c.rect(x0 + 1, 100, x0 + 11, 100, "lawn", 5)
 
 
 def door(c):
@@ -509,9 +548,14 @@ def winter_snow(a, m):
 def build(winter):
     c = br.Canvas(W, H, 41)
     c.winter = winter
-    smk = br.chimney(c, 100, 22, 58, 10, winter)
     m = mound(c, winter)
     br.bank(c)
+    smk = br.chimney(c, CHIM[0], CHIM[1], CHIM[2], CHIM[3], winter)  # BU2d: on the right shoulder, foot in the turf
+    for k, fx in enumerate(range(CHIM[0] - 2, CHIM[0] + CHIM[3] + 2, 2)):
+        c.put(fx, CHIM[2] + 1, *(("lawn", 6 if k % 2 else 5) if winter else ("leaf", 4 if k % 2 else 3)))
+        c.put(fx + 1, CHIM[2], *(("lawn", 5) if winter else ("leaf", 3)))
+        if k % 2 == 0:
+            c.put(fx, CHIM[2] - 1, *(("lawn", 6) if winter else ("leaf", 4)))
     if winter:
         c.a = winter_snow(c.a.copy(), m)
     roof_garden(c, m, winter)
@@ -519,13 +563,13 @@ def build(winter):
     br.window(c, 100, 100, True)
     door(c)
     mb.hat_peg(c, 90, 104, 2)
-    for lx in (3, 20):  # the upper bed stands on legs behind the low one
-        c.rect(lx, 103, lx + 1, 125, "post", 2)
-        c.rect(lx, 103, lx, 125, "post", 3)
+    for lx in (11, 20):  # BU2d: one simpler bean bed on legs, pulled in from the left edge, over the carrot bed
+        c.rect(lx, 107, lx + 1, 125, "post", 2)
+        c.rect(lx, 107, lx, 125, "post", 3)
         c.rect(lx, 125, lx + 1, 125, "post", 1)
-    bed(c, 96, 2, 22, "bean", winter)
-    poles(c, 96, (5, 12, 19), winter)
-    bed(c, 119, 2, 22, "carrot", winter)
+    bed(c, 100, 8, 23, None, winter)
+    poles(c, 100, (12, 19), winter)
+    bed(c, 119, 8, 23, "carrot", winter)
     for fx in FRAMES:
         cold_frame(c, fx, winter)
     bench(c, winter)

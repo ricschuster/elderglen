@@ -32,7 +32,7 @@ W, H = 128, 128
 CX = 72  # the door
 FOOT = 122  # the grass bank's nominal top row (ground row 126, step row 127)
 BASE = FOOT + 3  # where the humps reach their full width
-HUMPS = ((62, 42, 36), (86, 36, 38))  # (centre x, half width, top y): one broad loaf, a shallow saddle
+HUMPS = ((62, 44, 42), (86, 38, 43))  # (centre x, half width, top y): one broad loaf, a shallow saddle
 LIP = 76  # the turf lip over the earth face
 GROUND = 126
 LEDGE = {"post", "cream", "stone", "timber", "linen", "azure", "shingle", "roof", "cloth"}
@@ -63,7 +63,7 @@ def smooth_noise(seed, passes=3):
 def half_width(hump, y):
     cx, half, top = hump
     t = min(max((y - top) / (BASE - top), 0.0), 1.0)
-    n = 2.2
+    n = 2.5  # BU2d: a lower loaf with fuller shoulders
     hw = half * (1 - (1 - t) ** n) ** (1 / n)
     return hw + 1.0 * math.sin(y * 0.21 + cx) * min(1, t * 3)
 
@@ -185,10 +185,10 @@ def mound(c, winter):
             if not m[y, x] or (y >= lip[x] and not wedge[y, x]):
                 continue
             u = (x - 72) / 48
-            v = (y - 36) / max(1, LIP - 36)
+            v = (y - 42) / max(1, LIP - 42)
             d = 0.75 * u + 0.45 * v
             crown = max(1 - abs(x - 62) / 24, 1 - abs(x - 86) / 24, 0.0)
-            lvl = 3.4 - 2.2 * d + 0.35 * crown + (n1[y, x] - 0.5) * 2.0 + (n2[y, x] - 0.5) * 0.6
+            lvl = 3.5 - 1.3 * d + 0.35 * crown + (n1[y, x] - 0.5) * 2.0 + (n2[y, x] - 0.5) * 0.6
             if wedge[y, x]:
                 dist = (xl[y] - x) if wl[y, x] else (x - xr[y])
                 lvl = 3.9 - 0.5 * min(1.0, dist / 10) + (n1[y, x] - 0.5) * 2.0 + (1.0 if winter else 0.0)
@@ -220,8 +220,7 @@ def mound(c, winter):
             continue
         lx, rx = xs[0], xs[-1]
         if y < lip[rx - 1]:
-            c.put(rx, y, "leaf", 1)
-            c.put(rx - 1, y, "leaf", 2)
+            c.put(rx, y, "leaf", 2)
         if y % 3 != 0:
             c.put(lx, y, "leaf", 5)
     # the fringe of turf over the earth face
@@ -243,15 +242,15 @@ def mound(c, winter):
                 for k in range(int(rng.integers(1, 3))):
                     if y0 - 1 - k >= 0:
                         c.put(x, y0 - 1 - k, "leaf", 4 if x < CX else 3)
-        for y in range(40, LIP - 4):
+        for y in range(46, LIP - 4):
             xs = [x for x in range(W) if m[y, x]]
             for side, x0 in ((-1, xs[0]), (1, xs[-1])):
                 if rng.random() < 0.3:
                     for k in range(int(rng.integers(1, 3))):
                         c.put(x0 + side * (1 + k), y, "leaf", 4 if side < 0 else 2)
-        for (fx, fy, cols3) in ((40, 64, (("bloom", 2), ("cream", 4), ("bloom", 1))), (58, 48, (("fruit", 4), ("bloom", 2), ("cream", 4))),
-                                (90, 52, (("cream", 4), ("bloom", 2), ("cream", 3))), (104, 64, (("bloom", 1), ("cream", 4), ("fruit", 3))),
-                                (74, 44, (("bloom", 2), ("bloom", 1), ("cream", 4))), (50, 58, (("cream", 4), ("fruit", 4), ("bloom", 2)))):
+        for (fx, fy, cols3) in ((40, 68, (("bloom", 2), ("cream", 4), ("bloom", 1))), (58, 54, (("fruit", 4), ("bloom", 2), ("cream", 4))),
+                                (90, 56, (("cream", 4), ("bloom", 2), ("cream", 3))), (104, 68, (("bloom", 1), ("cream", 4), ("fruit", 3))),
+                                (74, 50, (("bloom", 2), ("bloom", 1), ("cream", 4))), (50, 62, (("cream", 4), ("fruit", 4), ("bloom", 2)))):
             for k, (dx, dy) in enumerate(((0, 0), (3, 1), (-2, 2), (2, -2))):
                 if m[fy + dy, fx + dx]:
                     c.put(fx + dx, fy + dy, *cols3[k % 3])
@@ -403,7 +402,7 @@ def winter_snow(a, m):
         for x in range(w):
             if not m[y, x] or ramp(x, y) != "needle" or y >= lip_of(x):
                 continue
-            thick = 2.0 + 3.8 * max(0.0, 1 - (y - 34) / 42.0) ** 1.2
+            thick = 2.0 + 3.8 * max(0.0, 1 - (y - 40) / 42.0) ** 1.2
             dist = 99.0
             for dx, dy in ((0, -1), (-1, 0), (1, 0), (-1, -1), (1, -1)):
                 k = 1
@@ -602,25 +601,25 @@ def porch(c):
 
 
 def bench(c):
-    """A painted bench under the porch left of the door, back to the wall: seat 13 px up, back 26 px."""
-    x0 = 45
+    """A painted bench under the porch left of the door, back to the wall: seat 18 wide (BU2d), 13 px up, back 26 px."""
+    x0 = 44
     c.rect(x0, 100, x0 + 1, 125, "linen", 3)  # back uprights
     c.rect(x0, 100, x0, 125, "linen", 4)
-    c.rect(x0 + 10, 100, x0 + 11, 125, "linen", 2)
-    c.rect(x0 + 10, 100, x0 + 10, 125, "linen", 3)
+    c.rect(x0 + 12, 100, x0 + 13, 125, "linen", 2)
+    c.rect(x0 + 12, 100, x0 + 12, 125, "linen", 3)
     for (ya, yb) in ((101, 103), (106, 108)):  # slats
-        c.rect(x0, ya, x0 + 11, ya, "linen", 4)
-        c.rect(x0, ya + 1, x0 + 11, yb, "linen", 3)
-        c.rect(x0 + 5, ya, x0 + 5, yb, "linen", 2)
-    c.rect(x0 - 2, 113, x0 + 13, 113, "linen", 4)  # seat: lit top, face, shade
-    c.rect(x0 - 2, 114, x0 + 13, 114, "linen", 3)
-    c.rect(x0 - 2, 115, x0 + 13, 115, "post", 1)
+        c.rect(x0, ya, x0 + 13, ya, "linen", 4)
+        c.rect(x0, ya + 1, x0 + 13, yb, "linen", 3)
+        c.rect(x0 + 6, ya, x0 + 6, yb, "linen", 2)
+    c.rect(x0 - 2, 113, x0 + 15, 113, "linen", 4)  # seat: lit top, face, shade
+    c.rect(x0 - 2, 114, x0 + 15, 114, "linen", 3)
+    c.rect(x0 - 2, 115, x0 + 15, 115, "post", 1)
     c.rect(x0, 116, x0 + 1, 122, "linen", 2)  # legs
-    c.rect(x0 + 10, 116, x0 + 11, 122, "post", 1)
-    c.rect(x0 + 1, 110, x0 + 10, 112, "cloth", 3)  # a cushion
-    c.rect(x0 + 1, 110, x0 + 10, 110, "cloth", 4)
-    c.rect(x0 + 10, 111, x0 + 10, 112, "cloth", 2)
-    c.put(x0 + 4, 110, "cloth", 5)
+    c.rect(x0 + 12, 116, x0 + 13, 122, "post", 1)
+    c.rect(x0 + 1, 110, x0 + 12, 112, "cloth", 3)  # a cushion
+    c.rect(x0 + 1, 110, x0 + 12, 110, "cloth", 4)
+    c.rect(x0 + 12, 111, x0 + 12, 112, "cloth", 2)
+    c.put(x0 + 5, 110, "cloth", 5)
 
 
 def chair(c):
@@ -705,15 +704,15 @@ def door(c):
 def build(winter):
     c = Canvas(W, H, 43)
     c.winter = winter
-    smk = chimney(c, 44, 24, 62, 10, winter)
+    smk = chimney(c, 44, 28, 62, 10, winter)
     m, _ = mound(c, winter)
     bank(c)
     window(c, 32, 100, True)
     tree(c, winter)
     hedge(c)
     porch(c)
-    door(c)
     bench(c)
+    door(c)
     chair(c)
     laundry(c)
     if winter:
