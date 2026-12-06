@@ -1,0 +1,19 @@
+{
+  "cell": [16, 36],
+  "names": [
+    "people-elf-m-acc-beard-braided-down-0",
+    "people-elf-m-acc-beard-braided-down-1",
+    "people-elf-m-acc-beard-braided-down-2",
+    "people-elf-m-acc-beard-braided-down-3",
+    "people-elf-m-acc-beard-braided-right-0",
+    "people-elf-m-acc-beard-braided-right-1",
+    "people-elf-m-acc-beard-braided-right-2",
+    "people-elf-m-acc-beard-braided-right-3",
+    "people-elf-m-acc-beard-braided-up-0",
+    "people-elf-m-acc-beard-braided-up-1",
+    "people-elf-m-acc-beard-braided-up-2",
+    "people-elf-m-acc-beard-braided-up-3"
+  ],
+  "ramp": "h",
+  "tones": ["#330b1b", "#520d18", "#751d13", "#9e4120", "#c77334", "#e8b05d"]
+}
