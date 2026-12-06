@@ -968,6 +968,35 @@ the other Brimmer mounds.
   handcart is a tiny box on two disc wheels with a green crop block; the windows are small
   grey discs; the stone footing is a plain strip.
 
+### Built: BY1b young adults' burrow shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-young-shape-pass.py` redraws the BY1 seed
+  (`burrow-young.png`, `burrow-young-winter.png`, 96 by 88, anchor (56, 87), door at x 56, size
+  unchanged); `burrow-young-seed.py` is now FROZEN. Review pictures (not committed):
+  `by1b-burrow-young-3x.png` and `by1b-keyframe.png` (`KF_CAM=burrowyoung`).
+- **Mounds:** the approved ST1b pattern fitted to two humps: deep muted greens in soft clumps, lit
+  left and shaded right, tufts on the silhouette, wildflower clusters, a turf fringe over a
+  rammed-earth face (soil bands, stones, roots). The humps are now a narrower low one on the left
+  and a taller one on the right so that both read; they share one mask and a darker turf crease
+  with a few tufts runs down from the notch instead of a hard seam. Winter: needle ramp (frosted
+  teal) under a thick rounded snow cap, earth only dusted. The earth flecks use `soil` and `bark`,
+  because `dirt` turns white in the winter palette.
+- **Chimney:** a short stone stack in courses on the low hump, a cap slab and a flue pot (winter:
+  a rounded snow cap), a short smoke wisp.
+- **Lean-to:** clear of the low hump, a sloping shingle roof in staggered courses lit on the
+  left, a dark plank back wall, two posts, a shelf with three jars, a barrel, two stacked crates
+  and a sack.
+- **Door and windows:** a round door painted red with a cream arched border, a small flower and a
+  ring, on a lit stone step in courses; round windows with stone frames, glass, mullions and a
+  sill, a flower box under the left one.
+- **Props:** a small blue hat on a peg; a handcart with blue plank sides, two spoked wheels, a
+  sack, a crate and a short handle; a stone footing in courses with light and joints. Winter:
+  rounded snow on the lean-to roof, crates, sack, cart, peg and hat; no speckle.
+- **Rough:** the humps are boxy at the top; the tall hump's tuft at the crown is spiky; the
+  earth face is a wide brown band around the door; the sack on the cart reads as a beige blob at
+  1x; the handle pokes out a little right of the hump; the winter mound body is a flat frosted
+  teal (as the store).
+
 ### Built: BR1 retired burrow seed (2026-12-06)
 
 - **Files:** `art-source/objects/burrow-retired-seed.py` (FROZEN = False; the shape pass BR1b

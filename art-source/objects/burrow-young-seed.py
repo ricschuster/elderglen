@@ -31,7 +31,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
 import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 
-FROZEN = False  # BY1b follows and freezes it
+FROZEN = True  # BY1b (burrow-young-shape-pass.py) has run; the PNGs are the source
 NAMES = ("burrow-young",)
 I = px.INDEX_OF
 
