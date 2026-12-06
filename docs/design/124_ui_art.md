@@ -360,3 +360,14 @@ real illuminated letter set would replace it; the player's heart event lines hav
   (dirt 1), 5.12:1 on the inset and 4.90:1 on vellum (was 3.69); the E and H tags and the map
   labels ("Cart") sit on a vellum chip with ink text (9.06:1). Slot stack counts stay light with a
   dark outline over the slot face, not measured. `ui-contrast.py` has the new pairs.
+
+- **P1b, shape pass on the HUD top right (2026-12-05).** `ui-dial-big`: the pale wedge was the
+  azure 4 blob round the sun; the sky is now a gradient by row on both halves (day azure 2, 3, 4
+  down to the horizon; night azure 0 then 1), joined by checker rows, sun, moon and stars as
+  before. The hand's edge is ink over the day half and deep azure (`0x14144c`) over the night
+  half, where an ink edge made a stripe. The season icons are now four 11 by 11 pieces,
+  `ui-season-spring` (sprout), `-summer` (sunflower head), `-fall` (leaf), `-winter`
+  (snowflake), drawn in the kit palette and shown at 2 units a pixel in the icon box (the old
+  code shapes are gone). The money bar's empty right side is now a sunken inset well beside the
+  coin with the digits right-aligned in it. Edits are recorded in `art-source/ui/ui-hud-p1b.py`;
+  `ui-hud-seed.py` is frozen. Review: `art-source/build/review/p1b-before-after-8x.png`.

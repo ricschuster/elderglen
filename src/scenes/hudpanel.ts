@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import type { GameState } from "../core/save";
 import { DAY_START } from "../core/clock";
-import { dateOf, type Season } from "../core/calendar";
+import { dateOf } from "../core/calendar";
 import {
   barFraction,
   barLabel,
@@ -70,13 +70,13 @@ const DIAL_STEPS = 20;
 /** The hand's pivot in the dial's art pixels (the dome's base centre) and its length. */
 const PIVOT: [number, number] = [13, 27];
 const HAND_LEN = 10;
-/** Season icon colours: spring leaf, summer leaf (the blossom is drawn gold), fall leaf, winter flake. */
-const SEASON_ICON: Record<Season, number> = {
-  spring: 0x67b05d,
-  summer: 0x3f8f4a,
-  fall: 0xd9822b,
-  winter: 0xdbe9f2,
-};
+/** The hand's edge: ink over the day half, deep azure (azure 0) over the night half (note 124 P1b). */
+const HAND_EDGE_NIGHT = 0x14144c;
+/** The dial's day and night halves meet at this art pixel column. */
+const DIAL_SPLIT = 13;
+/** The money well's inner padding, and the gap between the coin and the well, in HUD units. */
+const WELL_PAD = 14;
+const WELL_H = 44;
 
 interface Bar {
   frame: Phaser.GameObjects.NineSlice;
@@ -94,6 +94,8 @@ export class HudPanel {
   private readonly goldBg: Phaser.GameObjects.NineSlice;
   private readonly boxes: Phaser.GameObjects.NineSlice[];
   private readonly coin: Phaser.GameObjects.Image;
+  private readonly moneyWell: Phaser.GameObjects.NineSlice;
+  private readonly season: Phaser.GameObjects.Image;
   private readonly dial: Phaser.GameObjects.Image;
   private readonly date: Phaser.GameObjects.Text;
   private readonly time: Phaser.GameObjects.Text;
@@ -124,7 +126,12 @@ export class HudPanel {
     this.boxes = [0, 1, 2].map(() =>
       inset(scene, 0, 0, COLUMN_W, BOX_H, BOX_UNIT),
     );
+    this.moneyWell = inset(scene, 0, 0, 100, WELL_H, BOX_UNIT);
     this.coin = scene.add.image(0, 0, "ui-coin").setOrigin(0).setScale(UNIT);
+    this.season = scene.add
+      .image(0, 0, "ui-season-spring")
+      .setOrigin(0.5)
+      .setScale(BOX_UNIT);
     this.dial = scene.add
       .image(0, 0, "ui-dial-big")
       .setOrigin(0)
@@ -132,7 +139,7 @@ export class HudPanel {
     this.gfx = scene.add.graphics();
     this.date = scene.add.text(0, 0, "", PANEL_TEXT).setOrigin(0.5);
     this.time = scene.add.text(0, 0, "", PANEL_TEXT).setOrigin(0.5);
-    this.gold = scene.add.text(0, 0, "", MONEY_TEXT).setOrigin(0, 0.5);
+    this.gold = scene.add.text(0, 0, "", MONEY_TEXT).setOrigin(1, 0.5);
     // Ink on a vellum chip (the tooltip's face) so the letter reads on any ground.
     const tag = {
       ...TEXT.body,
@@ -169,7 +176,9 @@ export class HudPanel {
       this.clockBg,
       this.goldBg,
       ...this.boxes,
+      this.moneyWell,
       this.coin,
+      this.season,
       this.dial,
       this.gfx,
       this.date,
@@ -227,7 +236,12 @@ export class HudPanel {
     this.date.setPosition(cx, this.boxY(0) + BOX_H / 2);
     this.time.setPosition(cx, this.boxY(2) + BOX_H / 2);
     this.coin.setPosition(x0 + FRAME + 4, gy + (GOLD_H - 9 * UNIT) / 2);
-    this.gold.setPosition(x0 + FRAME + 9 * UNIT + 16, gy + GOLD_H / 2);
+    // The money sits right-aligned in a sunken well beside the coin, so the bar is not half empty.
+    const wx = x0 + FRAME + 9 * UNIT + 12;
+    const ww = x0 + PANEL_W - FRAME - wx;
+    this.moneyWell.setSize(Math.ceil(ww / BOX_UNIT), WELL_H / BOX_UNIT);
+    this.moneyWell.setPosition(wx, gy + (GOLD_H - WELL_H) / 2);
+    this.gold.setPosition(wx + ww - WELL_PAD, gy + GOLD_H / 2);
     const top = this.barTop();
     this.energyTag.setPosition(this.energyX() + BAR_W / 2, top + BAR_H + 2);
     this.healthTag.setPosition(this.healthX() + BAR_W / 2, top + BAR_H + 2);
@@ -264,7 +278,9 @@ export class HudPanel {
     const cy = this.boxY(1) + BOX_H / 2;
     const ix = (i: number) => x0 + COLUMN_X + (COLUMN_W / 6) * (1 + 2 * i);
     drawWeather(gx, weatherIcon(g.weather), ix(0), cy);
-    drawSeason(gx, dateOf(clock.day).season, ix(1), cy);
+    this.season
+      .setTexture(`ui-season-${dateOf(clock.day).season}`)
+      .setPosition(Math.round(ix(1)), Math.round(cy));
     const ev = eventIcon(clock.day);
     if (ev) drawEvent(gx, ev, ix(2), cy);
 
@@ -309,20 +325,22 @@ export class HudPanel {
         Math.round(PIVOT[0] + r * Math.cos(a) - 0.5),
         Math.round(PIVOT[1] - r * Math.sin(a) - 0.5),
       ]);
-    // A cream hand with an ink edge reads on both the day and the night half.
-    const draw = (colour: number, near: [number, number][]): void => {
-      g.fillStyle(colour, 1);
-      for (const [px, py] of cells)
-        for (const [ox, oy] of near)
-          g.fillRect(dx + (px + ox) * UNIT, dy + (py + oy) * UNIT, UNIT, UNIT);
-    };
-    draw(COLOR.ink, [
+    // A cream hand with a one pixel edge: ink over the day half, deep azure over the night half,
+    // where an ink edge turned the hand into a stripe. The cream tip is drawn over both.
+    for (const [ox, oy] of [
       [-1, 0],
       [1, 0],
       [0, -1],
       [0, 1],
-    ]);
-    draw(COLOR.light, [[0, 0]]);
+    ] as const)
+      for (const [px, py] of cells) {
+        const x = px + ox;
+        g.fillStyle(x < DIAL_SPLIT ? COLOR.ink : HAND_EDGE_NIGHT, 1);
+        g.fillRect(dx + x * UNIT, dy + (py + oy) * UNIT, UNIT, UNIT);
+      }
+    g.fillStyle(COLOR.light, 1);
+    for (const [px, py] of cells)
+      g.fillRect(dx + px * UNIT, dy + py * UNIT, UNIT, UNIT);
   }
 
   /** The fill is whole art pixels tall, from the well's floor up; low energy swaps the fill. */
@@ -379,40 +397,6 @@ function drawWeather(
     g.fillStyle(ICON.white, 1);
     for (const dx of [-6, 0, 6]) g.fillCircle(x + dx, y + 8, 2);
   }
-}
-
-function drawSeason(
-  g: Phaser.GameObjects.Graphics,
-  s: Season,
-  x: number,
-  y: number,
-): void {
-  const col = SEASON_ICON[s];
-  if (s === "winter") {
-    g.lineStyle(2, col, 1);
-    g.lineBetween(x - 9, y, x + 9, y);
-    g.lineBetween(x, y - 9, x, y + 9);
-    g.lineBetween(x - 6, y - 6, x + 6, y + 6);
-    g.lineBetween(x - 6, y + 6, x + 6, y - 6);
-    return;
-  }
-  // A leaf: a pointed oval on a stem, in the season's colour (a bud in spring, a blossom in summer).
-  if (s === "summer") {
-    g.fillStyle(0xe8cc5d, 1);
-    for (const [dx, dy] of [
-      [0, -6],
-      [6, 0],
-      [0, 6],
-      [-6, 0],
-    ] as const)
-      g.fillCircle(x + dx, y + dy, 4);
-    g.fillStyle(0xd9822b, 1).fillCircle(x, y, 4);
-    return;
-  }
-  g.fillStyle(col, 1);
-  g.fillTriangle(x - 10, y + 8, x + 2, y - 10, x + 10, y + 2);
-  g.fillTriangle(x - 10, y + 8, x + 10, y + 2, x + 2, y + 10);
-  g.lineStyle(2, COLOR.ink, 1).lineBetween(x - 10, y + 10, x - 2, y + 2);
 }
 
 function drawEvent(
