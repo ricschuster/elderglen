@@ -10,7 +10,7 @@ import {
 } from "../../src/core/litterbunch.ts";
 
 const FILE = "src/content/maps/farm.json";
-const SEED = 125;
+const SEED = Number(process.env.LITTER_SEED ?? 126);
 /** Ground tiles: 2 is the built patch (brick), 5 the field earth. */
 const BUILT = 2;
 const EARTH = 5;

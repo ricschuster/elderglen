@@ -160,8 +160,9 @@ export function bunchLitter(
   shuffle(moving);
   /** The free tile within the clump's reach nearest its start, edge tiles first. */
   const spotIn = (c: Clump, level: number): number | undefined => {
-    // A clump of three or more may grow one tile out from the edge.
-    const deepest = c.size >= 3 ? level + 1 : level;
+    // A clump keeps to its level: every piece touches an edge while edge tiles last
+    // (K3a; before, a clump of three or more grew one tile out into the open).
+    const deepest = level;
     let best: number | undefined;
     let bestScore = Infinity;
     for (let dy = -CLUMP_RADIUS; dy <= CLUMP_RADIUS; dy++)
