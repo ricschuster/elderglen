@@ -1,3 +1,4 @@
+# RETIRED (2026-12-06): WH1, superseded by mill-wheel-v2-seed.py (WH2); do not run.
 """mill-wheel-seed: the Brimmer sawmill's water wheel (note 126, WH1).
 
 A separate animated piece for the map region `mill-wheel` (tile 56, 67, 3 by 3, in the river).

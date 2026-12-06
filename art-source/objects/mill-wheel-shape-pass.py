@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# RETIRED (2026-12-06): WH1, superseded by mill-wheel-v2-seed.py (WH2); do not run, it writes over the WH2 frames.
 """mill-wheel-shape-pass: the WH1b shape pass on the sawmill's water wheel (note 126), one shot.
 
 Takes the seed's bare timber frames (mill-wheel-seed.py, 80 by 48, eight frames of 45 degrees)
