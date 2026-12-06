@@ -31,8 +31,9 @@ const tilePage = (tx, ty) =>
       const ts = sc.map.tileSize;
       const wx = (tx + 0.5) * ts;
       const wy = (ty + 0.5) * ts;
-      const gx = (wx - cam.worldView.x) * cam.zoom;
-      const gy = (wy - cam.worldView.y) * cam.zoom;
+      // The touch toolbar column insets the main camera, so add its left edge.
+      const gx = cam.x + (wx - cam.worldView.x) * cam.zoom;
+      const gy = cam.y + (wy - cam.worldView.y) * cam.zoom;
       const r = document.querySelector("canvas").getBoundingClientRect();
       return {
         x: r.left + (gx * r.width) / g.scale.gameSize.width,
@@ -69,7 +70,20 @@ const start = await tile();
 log("start", JSON.stringify(start));
 
 // 1. Walk over open ground.
-const dest = { x: start.x + 4, y: start.y };
+// A soil-work tool is used where it fits (note 27), so hold the axe: the tap then only walks.
+await p.evaluate(() => window.__game.scene.getScene("farm").select(2));
+// Pick an open tile four across (the farm yard has props, so not always the same row).
+const dest = await p.evaluate(
+  ([sx, sy]) => {
+    const sc = window.__game.scene.getScene("farm");
+    for (const dy of [0, 1, -1, 2, -2, 3, -3])
+      for (const dx of [4, -4, 3, -3, 5, -5])
+        if (!sc.tileBlocked(sx + dx, sy + dy))
+          return { x: sx + dx, y: sy + dy };
+    return { x: sx, y: sy };
+  },
+  [start.x, start.y],
+);
 await tapTile(dest.x, dest.y);
 if (await waitTile(dest.x, dest.y)) log("walked to", JSON.stringify(dest));
 else finding(`tap on open ground did not walk to ${JSON.stringify(dest)}`);
