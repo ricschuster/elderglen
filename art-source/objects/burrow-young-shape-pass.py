@@ -23,7 +23,7 @@ windows, a chimney, a round door, a hat peg and a handcart by the door. Changes:
 Written once; the two PNGs are the source now and burrow-young-seed.py is frozen. Run from
 art-source/ only to redo the whole pass:
     python3 objects/burrow-young-shape-pass.py            (writes burrow-young.png and -winter)
-    python3 objects/burrow-young-shape-pass.py --review   (also build/review/by2-burrow-young-3x.png)
+    python3 objects/burrow-young-shape-pass.py --review   (also build/review/by2b-burrow-young-3x.png)
 """
 import math
 import os
@@ -41,7 +41,7 @@ I = px.INDEX_OF
 W, H = 128, 112
 CX = 72  # the door
 BASE = 108  # where the humps reach their full width
-HUMPS = ((66, 35, 47), (91, 30, 50))  # (centre x, half width, top y): one broad loaf, a soft saddle (BY1c)
+HUMPS = ((66, 35, 47), (80, 31, 50), (92, 30, 49))  # (centre x, half width, top y): one broad loaf, a shallow saddle (BY2b)
 LIP = 81  # the turf lip over the earth face
 FOOT = 105  # the stone footing's top row
 LEDGE = {"post", "cream", "stone", "timber", "linen", "azure", "shingle"}
@@ -84,7 +84,7 @@ def half_width(hump, y):
 def hump_mask(hump):
     cx, half, top = hump
     m = np.zeros((H, W), bool)
-    for y in range(top, FOOT + 6):
+    for y in range(top + 1, FOOT + 6):  # BY2b: no one pixel spike on the top row
         hw = half_width(hump, y)
         for x in range(int(math.ceil(cx - hw)), int(cx + hw) + 1):
             if 0 <= x < W:
@@ -93,7 +93,7 @@ def hump_mask(hump):
 
 
 def lip_of(x):
-    return LIP + int(round(1.5 * math.sin(x * 0.31 + 1.0) + 0.7 * math.sin(x * 0.83)))
+    return LIP + int(round(2.2 * math.sin(x * 0.23 + 1.0) + 1.0 * math.sin(x * 0.61) + 0.6 * math.sin(x * 1.3)))
 
 
 def top_of(m, x):
@@ -107,21 +107,43 @@ def mound(c, winter):
     rng = np.random.default_rng(77)
     n1, n2, face_noise = smooth_noise(5, 2), smooth_noise(9, 1), smooth_noise(13, 2)
     ms = [hump_mask(h) for h in HUMPS]
-    m = ms[0] | ms[1]
+    m = ms[0] | ms[1] | ms[2]
     lip = {x: lip_of(x) for x in range(W)}
-    # the notch between the humps: the column where the two silhouettes cross
-    cols = [x for x in range(W) if ms[0][:, x].any() and ms[1][:, x].any()]
-    xv = min(cols, key=lambda x: abs(top_of(ms[0], x) - top_of(ms[1], x)))
-    yv = min(top_of(ms[0], xv), top_of(ms[1], xv))
+    # BY2b: the hill's west shoulder comes down over the back of the lean-to (turf only, no earth)
+    for x in range(25, 44):
+        ht = int(round(11 * math.sqrt(max(0.0, 1 - ((x - 44) / 19) ** 2))))
+        for y in range(lip[x] - 1 - ht, lip[x]):
+            m[y, x] = True
+    # the right end: a turf slope that flares out and runs down into the ground (BY2b)
+    wedge = np.zeros((H, W), bool)
+    for y in range(86, FOOT + 6):
+        t = min(1.0, (y - 86) / (FOOT - 86))
+        xr = 121 + int(round(5 * t * t * (3 - 2 * t)))
+        for x in range(112, xr + 1):
+            if x <= 121 or y >= 86:
+                m[y, x] = m[y, x] or (y >= lip[x])
+    for y in range(LIP, FOOT + 6):
+        t = min(1.0, max(0.0, (y - LIP) / (FOOT - LIP)))
+        for x in range(W):
+            if m[y, x] and y >= lip[x] + 1 and x > 115 - 3 * t + (face_noise[y, x] - 0.5) * 4:
+                wedge[y, x] = True
+    # the saddle between the crowns
+    xv = 79
+    yv = top_of(m, xv)
     # the earth face
     for y in range(LIP - 3, FOOT + 6):
         for x in range(W):
-            if not m[y, x] or y < lip[x] - 1:
+            if not m[y, x] or y < lip[x] - 1 or wedge[y, x]:
                 continue
             u = (x - CX) / 40
             k = y - lip[x]
             v = (y - LIP) / (FOOT - LIP)
-            lvl = 3.0 - 0.9 * u - 0.5 * v + (face_noise[y, x] - 0.5) * 1.6
+            lvl = 3.0 - 0.9 * u + 0.45 * v + (face_noise[y, x] - 0.5) * 1.6
+            # darker round the door arch and the windows, so they sit in the hill
+            for (ax, ay, ar) in ((CX, 96, 18), (48, 93, 9), (100, 89, 9)):
+                dd = math.hypot((x - ax) * (1.0 if ax != CX else 0.8), y - ay)
+                if dd < ar:
+                    lvl -= 0.9 * (1 - dd / ar)
             if (y - 86) % 6 == 0 or (y - 86 + int(2 * math.sin(x * 0.2))) % 6 == 0:
                 lvl -= 0.9  # a layer line
             elif (y - 87) % 6 == 0:
@@ -129,19 +151,21 @@ def mound(c, winter):
             s = 2 if lvl < 2.3 else 3 if lvl < 3.5 else 4
             if k < 2:
                 s = 1  # under the turf lip
-            elif k == 2 and s > 2:
-                s -= 1
+            elif k < 4 and s > 2:
+                s = 2
             c.put(x, y, "soil", s)
     # earth flecks: soil and bark stay earth coloured in winter (dirt turns white there)
     for _ in range(40):
         x, y = int(rng.integers(34, 120)), int(rng.integers(LIP + 3, FOOT))
-        if m[y, x] and c.ramp_at(x, y) == "soil":
+        keep = rng.random() < 0.35 or not winter  # BY2b: thin the flecks in winter
+        if keep and m[y, x] and c.ramp_at(x, y) == "soil":
             if rng.random() < 0.5:
                 c.put(x, y, "soil", 4)
             else:
                 c.put(x, y, "bark", 3)
     # stones in the earth: (cx, cy, rx, ry)
-    for (sx, sy, rx, ry) in ((40, 99, 1, 2), (60, 84, 2, 1), (84, 100, 2, 2), (94, 99, 2, 1), (116, 97, 1, 2), (54, 100, 2, 1), (110, 90, 2, 1)):
+    for (sx, sy, rx, ry) in ((40, 99, 1, 2), (60, 84, 2, 1), (84, 100, 2, 2), (94, 99, 2, 1), (116, 97, 1, 2), (54, 100, 2, 1), (110, 90, 2, 1),
+                           (36, 87, 1, 1), (41, 84, 1, 1), (57, 89, 1, 1), (90, 87, 2, 1), (106, 84, 1, 1), (113, 93, 2, 1), (37, 97, 1, 1), (79, 84, 1, 1), (66, 101, 2, 1)):
         for y in range(sy - ry - 1, sy + ry + 2):
             for x in range(sx - rx - 1, sx + rx + 2):
                 d = ((x - sx) / (rx + 0.5)) ** 2 + ((y - sy) / (ry + 0.5)) ** 2
@@ -155,7 +179,8 @@ def mound(c, winter):
                         s = 1
                     c.put(x, y, "stone", s)
     # roots hanging from the turf lip
-    for (rx0, steps) in ((41, ((0, 2), (1, 2), (0, 2))), (81, ((0, 2), (-1, 2), (0, 2), (1, 2))), (104, ((0, 3), (1, 2), (0, 2)))):
+    for (rx0, steps) in ((41, ((0, 2), (1, 2), (0, 2))), (81, ((0, 2), (-1, 2), (0, 2), (1, 2))), (104, ((0, 3), (1, 2), (0, 2))),
+                         (52, ((0, 2), (1, 2))), (95, ((0, 3), (-1, 2), (0, 1))), (112, ((0, 2), (-1, 3)))):
         x, y = rx0, lip[rx0]
         for dx, dy in steps:
             for _ in range(dy):
@@ -164,22 +189,21 @@ def mound(c, winter):
                 c.put(x + 1, y, "bark", 2)
             x += dx
         c.put(x, y + 1, "bark", 2)
-    # the turf: each pixel belongs to the hump whose silhouette is higher in that column
-    tops = [[top_of(mm, x) for x in range(W)] for mm in ms]
+    # the turf: one lighting over the whole loaf (BY2b), a soft bump per crown, a faint saddle shade
     for y in range(38, FOOT + 6):
         for x in range(W):
-            if not m[y, x] or y >= lip[x]:
+            if not m[y, x] or (y >= lip[x] and not wedge[y, x]):
                 continue
-            i = 0 if (tops[0][x] < tops[1][x] and ms[0][y, x]) or not ms[1][y, x] else 1
-            cx, half, top = HUMPS[i]
-            u = (x - cx) / half
-            v = (y - top) / max(1, LIP - top)
+            u = (x - 78) / 46
+            v = (y - 47) / max(1, LIP - 47)
             d = 0.75 * u + 0.45 * v
-            lvl = 3.4 - 2.2 * d + (n1[y, x] - 0.5) * 2.0 + (n2[y, x] - 0.5) * 0.6
-            # the valley: a soft darker crease running down from the notch
+            crown = max(1 - abs(x - 66) / 22, 1 - abs(x - 92) / 22, 0.0)
+            lvl = 3.4 - 2.2 * d + 0.35 * crown + (n1[y, x] - 0.5) * 2.0 + (n2[y, x] - 0.5) * 0.6
             dy = y - yv
-            if dy > -2:
-                lvl -= 1.0 * math.exp(-(((x - xv) / 3.2) ** 2)) * min(1.0, (dy + 2) / 5) * max(0.0, 1 - dy / 14)
+            if dy > -1:
+                lvl -= 0.35 * math.exp(-(((x - xv) / 5.0) ** 2)) * min(1.0, (dy + 1) / 6) * max(0.0, 1 - dy / 16)
+            if wedge[y, x]:
+                lvl += 0.3 - 0.8 * ((x - 112) / 12) ** 2 * 0
             if lvl > 4.6:
                 r, s = "leaf", 5
             elif lvl > 3.5:
@@ -214,8 +238,8 @@ def mound(c, winter):
     for x in range(W):
         if not m[lip[x], x] and not m[lip[x] - 1, x]:
             continue
-        if rng.random() < 0.55:
-            ln = int(rng.integers(1, 4))
+        if rng.random() < 0.8:
+            ln = int(rng.integers(1, 5))
             for k in range(ln):
                 if m[lip[x] + k, x]:
                     c.put(x, lip[x] + k, "leaf", 3 if k < ln - 1 else 2)
@@ -225,7 +249,7 @@ def mound(c, winter):
             if not m[:, x].any():
                 continue
             y0 = top_of(m, x)
-            if y0 < lip[x] and rng.random() < 0.4:
+            if y0 < lip[x] and rng.random() < 0.25:
                 ln = int(rng.integers(1, 3))  # BY1c: short rounded tufts, no spiky crown
                 for k in range(ln):
                     if y0 - 1 - k >= 0:
@@ -237,8 +261,6 @@ def mound(c, winter):
                     ln = int(rng.integers(1, 3))
                     for k in range(ln):
                         c.put(x0 + side * (1 + k), y, "leaf", 4 if side < 0 else 2)
-        for (dx, dy, s) in ((0, -1, 4), (-1, -1, 4), (1, -1, 3)):
-            c.put(xv + dx, yv + dy, "leaf", s)
         for (fx, fy, cols3) in ((46, 70, (("bloom", 2), ("cream", 4), ("bloom", 1))), (60, 58, (("fruit", 4), ("bloom", 2), ("cream", 4))),
                                 (90, 58, (("cream", 4), ("bloom", 2), ("cream", 3))), (104, 70, (("bloom", 1), ("cream", 4), ("fruit", 3))),
                                 (78, 64, (("bloom", 2), ("bloom", 1), ("cream", 4))), (54, 76, (("cream", 4), ("fruit", 4), ("bloom", 2)))):
@@ -621,9 +643,9 @@ def winter_snow(a, m):
         for x in range(w):
             if not m[y, x] or ramp(x, y) not in ("soil", "stone"):
                 continue
-            if ramp(x, y - 1) == "soil" and ramp(x, y) == "stone" and rng.random() < 0.8:
+            if ramp(x, y - 1) == "soil" and ramp(x, y) == "stone" and rng.random() < 0.25:
                 out[y, x] = S5
-            elif ramp(x, y) == "soil" and px.STEP_OF[a[y, x]] == 4 and rng.random() < 0.05:
+            elif ramp(x, y) == "soil" and px.STEP_OF[a[y, x]] == 4 and rng.random() < 0.01:
                 out[y, x] = S5
     # the lean-to roof: a rounded thick snow cover following the slope
     for x in range(0, 35):
@@ -661,7 +683,7 @@ def build(winter):
     c = Canvas(W, H, 43)
     c.winter = winter
     leanto(c)
-    smk = chimney(c, 60, 32, 56, 8, winter)
+    smk = chimney(c, 59, 37, 56, 10, winter)
     m, _ = mound(c, winter)
     footing(c, m)
     window(c, 48, 93, True)
@@ -689,7 +711,7 @@ def review(spring, winter):
         mk = im[..., 3] > 0
         reg[mk] = im[mk]
     img = Image.fromarray(out).resize((out.shape[1] * z, out.shape[0] * z), Image.NEAREST)
-    path = os.path.join(HERE, "..", "build", "review", "by2-burrow-young-3x.png")
+    path = os.path.join(HERE, "..", "build", "review", "by2b-burrow-young-3x.png")
     img.save(path)
     print("wrote", os.path.normpath(path))
 
