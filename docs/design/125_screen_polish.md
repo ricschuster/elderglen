@@ -1051,3 +1051,28 @@ offset by position along the span), or the rise is painted only and walkers stay
   ends; the near parapet's south face is a flat band of regular courses and wants more
   irregular blocks; the arch's inner dark is a flat block with a thin reflection line; ferns
   and moss are sparse single pixels; the winter snow on the deck is a flat wash.
+
+### BR4b shape pass (2026-12-06)
+
+- **Done by hand on the PNGs** (`bridge-arch.png`, `bridge-arch-winter.png`, scratch
+  script on the indexed pictures, palette indexes only; `bridge-arch-seed.py` is now
+  `FROZEN = True`):
+  - Deck: repainted in the village road's own entries (track 0 to 2, with sparse brown dashes
+    and pale ticks), so the road runs on at both ends with no seam; a shaded edge under each
+    parapet fades out toward the end columns.
+  - South face: irregular blocks of varied size and tone, a few darker weathered ones, lit
+    quoins at both ends with a dark outline column where the wall ends.
+  - Wing walls: three stepped lit capstones rising toward the bridge, a shaded foot at the
+    bank and grass tufts below, mirrored left and right.
+  - Arch inside: a lighter underside near the face fading to dark, broken ripples and a
+    light patch in the water, reflections under the face.
+  - Moss and fern clumps on the wings, the arch feet and the face, not single pixels.
+  - Winter: the same shapes, snow on the coping and wing caps, snow banks with a shaded
+    edge under each parapet, and broken wheel tracks on the deck.
+- **Export:** buildings sheets only, four seasons. Look:
+  `art-source/build/review/br4b-arch-4x.png` and `br4b-crossing-2x.png`.
+- **Stats** (spread, over 0.8, saturation over 0.7): key frame 2 now 0.21, 22 percent, 13
+  percent (BR4: 0.21, 21, 13).
+- **Leftovers:** the wing steps read subtly at game scale (they are a few pixels wide next
+  to the arch jamb), the arch's far-end light is broken ripples, not a distinct opening; the
+  winter tracks are faint against the snow.

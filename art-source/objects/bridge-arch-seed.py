@@ -14,7 +14,7 @@ A clean seed for the shape pass (BR4b): the wing walls are rough sloped bands. R
 art-source/:
     python3 objects/bridge-arch-seed.py
 After BR4b the PNGs are the source and this script is frozen: it refuses to write over
-them unless --force. (Still writable until BR4b is done.)
+them unless --force. (Frozen after BR4b.)
 """
 import os
 import sys
@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
 import px  # noqa: E402
 import mock_bridges  # noqa: E402
 
-FROZEN = False  # set True when BR4b is done
+FROZEN = True  # BR4b done: the PNGs are the source (shape pass by hand)
 
 for _n in ("bridge-arch.png", "bridge-arch-winter.png"):
     if FROZEN and os.path.exists(os.path.join(HERE, _n)) and "--force" not in sys.argv:
