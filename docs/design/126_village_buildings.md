@@ -220,3 +220,10 @@ doors, hat pegs; no green doors).
 Judgement calls: the gardener's rows read a little red-brown; the retired tree hides one window;
 the sawmill house end is crowded; the store's tiles are the roof ramp, so tile and roof match.
 Rough only, no shape pass.
+
+### Owner's look at MB3 (2026-12-06)
+
+All eight Brimmer homes approved as drawn: household variety by trade and wealth is the
+direction. The rough spots (gardener's roof rows read red-brown, the retired couple's tree
+hides a window, the young adults' mound only subtly lopsided, the sawmill's house end
+crowded) go to each building's shape pass.
