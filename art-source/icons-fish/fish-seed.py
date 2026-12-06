@@ -2,8 +2,9 @@
 """fish-seed: the fish item icons, batches 1 and 2 (package I3, note 115 Built), 16 by 16, one PNG per
 key in art-source/icons-fish/<key>.png (the key is the texture key, `icon-fish-carp`), on the
 shared palette. Side view, head to the left, light from the top left, a dark outline per part
-(tail, fins, body). Structure only: silhouette, palette, light, outline; the shape pass (I3b)
-edits the PNGs.
+(tail, fins, body). Structure only: silhouette, palette, light, outline. FROZEN since the shape
+pass (I3b, 2026-12-05): the PNGs are the source and are edited with px; this script refuses to
+run.
 
 Fish read apart by body shape (torpedo, deep, eel, ribbon, ray, squid, catfish with whiskers,
 beaked), by fin shape (fork, fan, long, spiny, tall frond) and by pattern (stripe, bars, spots),
@@ -505,6 +506,8 @@ def build():
 
 
 def main():
+    # FROZEN since the shape pass (I3b, 2026-12-05): the icon PNGs carry it; no --force.
+    sys.exit("fish-seed is FROZEN: the icon PNGs carry the shape pass (I3b) and are edited with px")
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", default="")
