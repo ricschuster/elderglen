@@ -240,6 +240,9 @@ BUILDINGS = [
     # Note 126 HT1: the Brimmer hatter (hatter-seed.py, MB3 hatter), 160 by 168 (the 10 tile
     # lot), anchored at the door's foot step (88, 167); winter sibling by source().
     ("hatter-spring", "objects/hatter.png", (88, 167)),
+    # Note 126 SM1: the Brimmer smithy (smithy-seed.py, MB3 smithy), 160 by 168 (the 10 tile
+    # lot), anchored at the door's foot step (88, 167); winter sibling by source().
+    ("smithy-spring", "objects/smithy.png", (88, 167)),
     ("long-table-ruined-spring", "objects/long-table-ruined.png", (144, 211)),
     ("long-table-restored-spring", "objects/long-table-restored.png", (144, 211)),
     # Note 126 LT2: the granary wing (long-table-wing-seed.py), 80 by 108, anchored at the

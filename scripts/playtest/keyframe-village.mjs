@@ -46,6 +46,7 @@ const KF_HALL = process.env.KF_HALL === "restored" ? "restored" : "ruined";
 // KF_CAM=healer moves it to the elf healer (note 127 lot x 45 to 54, y 82 to 89, door (50, 89)).
 // KF_CAM=store moves it to the general store (lot x 44 to 53, y 52 to 59, door (49, 59)).
 // KF_CAM=hatter moves it to the hatter (lot x 18 to 27, y 52 to 59, door (23, 59)).
+// KF_CAM=smithy moves it to the smithy (lot x 39 to 48, y 21 to 28, door (44, 28)).
 // KF_CAM=inn moves it to the inn (lot x 65 to 78, y 44 to 53) on the square's north edge.
 const CENTRE =
   process.env.KF_CAM === "hall"
@@ -62,7 +63,9 @@ const CENTRE =
               ? [784, 896]
               : process.env.KF_CAM === "hatter"
                 ? [368, 896]
-                : [960, 970];
+                : process.env.KF_CAM === "smithy"
+                  ? [712, 400]
+                  : [960, 970];
 // Each frame gets its own browser: the first visit to a map seeds its trees into the save,
 // so the target's map edits must come before the target's first visit.
 let b;
@@ -192,6 +195,7 @@ const edits = await p.evaluate(async () => {
     [45, 82, 10, 8],
     [44, 52, 10, 8],
     [18, 52, 10, 8],
+    [39, 21, 10, 8],
   ])
     for (let y = y0; y < y0 + h; y++)
       for (let x = x0; x < x0 + w; x++) {
@@ -416,6 +420,31 @@ const report = await p.evaluate(
       g.textures.addCanvas("kf-hatter-shadow", cv);
       const sh = s.add
         .image(23 * 16 + 8 - 88, 60 * 16, "kf-hatter-shadow")
+        .setOrigin(0, 0)
+        .setDepth(DEPTH.decal + 0.5);
+      ui.ignore(sh);
+    }
+    // SM1: the smithy on its lot (note 127: 39, 21, 10 by 8), door tile (44, 28), foot on row 29.
+    // The picture is 160 wide (the lot) with its door at x 88, so it is centred on the door
+    // tile's centre (x 44 * 16 + 8). A soft foot shadow under the facade (3 to 156).
+    if (g.textures.exists("smithy-spring")) {
+      place("smithy-spring", 44 * 16 + 8, 29 * 16, 0);
+      const cv = document.createElement("canvas");
+      cv.width = 160;
+      cv.height = 8;
+      const cx = cv.getContext("2d");
+      for (let u = 3; u <= 156; u++) {
+        const edge = Math.min(u - 3, 156 - u);
+        const rows = edge < 3 ? 2 + edge : 6;
+        for (let v = 0; v < rows; v++) {
+          const a = 0.26 * (1 - v / rows) * Math.min(1, (edge + 1) / 4);
+          cx.fillStyle = `rgba(38, 54, 78, ${a.toFixed(3)})`;
+          cx.fillRect(u, v, 1, 1);
+        }
+      }
+      g.textures.addCanvas("kf-smithy-shadow", cv);
+      const sh = s.add
+        .image(44 * 16 + 8 - 88, 29 * 16, "kf-smithy-shadow")
         .setOrigin(0, 0)
         .setDepth(DEPTH.decal + 0.5);
       ui.ignore(sh);

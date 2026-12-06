@@ -753,6 +753,37 @@ shade side is fine, the drying racks stay, and it sits well on its lot by the ri
   are regular and the valance is thin; the hat window glass dither is crude; the door is plain
   with no step detail; the right side of the facade is empty between the pegs and the sign.
 
+### Built: SM1 smithy seed (2026-12-06)
+
+- **Files:** `art-source/objects/smithy-seed.py` (FROZEN = False; the shape pass SM1b follows and
+  freezes it) writes `smithy.png` and `smithy-winter.png`, 160 by 168, the owner's MB3
+  `smithy3()` copied into the seed and compacted to the 10 tile lot (note 127: 39, 21, door tile
+  (44, 28)). Review pictures (not committed): `art-source/build/review/sm1-smithy-3x.png` (spring
+  and winter, winter palette applied) and `sm1-keyframe.png` (`KF_CAM=smithy`).
+- **Fitting the lot:** the mock was 176 wide with the door at x 144 to 157, far right. With the
+  door at x 81 to 94 (centre 88) the facade runs 3 to 156 (was 8 to 167); the forge bay is 11 to
+  76 (was 34 to 118) with the anvil at 17 (was 52) and the hearth at 38 to 72 (was 78 to 112);
+  the quench trough is at 102 to 120 (was 122 to 140); the stone heap and embers at 132 to 146
+  (was 12 to 26); the hat peg at x 100 (was 124); the cap sign at x 154 (was 164). The mound is
+  centred on 88 with a half width of 68 (was 80, which would pass the picture); its two round
+  windows, the chimney and the smoke are unchanged. Nothing is scaled and no column was cut. The
+  mock's side door is gone: the front door is the entrance now.
+- **Sheet key:** `smithy-spring` in `scripts/art/export_glimpse.py`, anchor (88, 167); winter by
+  the sibling rule. `npm run art:export` changed only `art/buildings/*`.
+- **Winter:** snow on the mound crown, the chimney cap, the stone eave, the cap sign, the stone
+  heap and the trough rim; no speckle.
+- **Key frame:** `KF_CAM=smithy` centres on the lot; `smithy-spring` stands with its door on tile
+  (44, 28) and its foot on row 29; the lot (39, 21, 10 by 8) is grassed in the frame only (map
+  JSON untouched); soft foot shadow under the facade (3 to 156).
+- **Rough spots for SM1b:** the mound is a smooth dome with noisy speckle and a hard straight
+  base against the eave, and the soil face is a flat noisy band; the winter mound snow is thin
+  and ragged on the crown and the chimney cap a small lump; the eave is a flat stone repeat; the
+  soot streaks are thin comb lines above the bay and read as fence pickets; the bay is a flat dark
+  red block with a dithered amber floor glow; the hearth is small and dim; the anvil and stump
+  are tiny; the door is plain with no step detail; the hat peg is a red dot; the right of the
+  facade is empty between the trough, the heap and the sign; the stone heap is a few discs; the
+  cap sign is small; the smoke is a thin squiggle.
+
 ### Built: IN1c winter hand pass, locked (2026-12-06)
 
 The owner approved the inn spring look and asked for two fixes to the winter picture, done by
