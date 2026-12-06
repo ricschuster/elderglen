@@ -973,3 +973,25 @@ for the owner to approve before the village is built in it. Not art that ships.
 - **Stats** (spread, over 0.8, saturation over 0.7): key frame 2 now 0.20, 19 percent, 14
   percent (was 0.20, 19, 13). Look: `art-source/build/review/br1-bridge-4x.png` and
   `br1b-before-after-8x.png`.
+
+### BR2 bridge variants (2026-12-06, mock)
+
+The owner asked for a few bridge variants, at least one a stone arch. Four mock-ups, not
+shipping art (no shape pass, no sheet export, no game change), made by
+`scripts/art/mock_bridges.py` into `art-source/build/mock/bridge/` (git ignored), each 128
+by 108 on the same crossing, the deck where `bridge-road.png` sits and the south face and
+its water shade hanging below:
+
+- **A, timber** (`bridge-a.png`): today's BR1b picture, the reference.
+- **B, stone arch** (`bridge-b.png`, `bridge-b-winter.png`): one shallow arch, voussoir
+  ring, dark soffit with a sliver of river light, coped parapets, buttress ends, a
+  reflection-like shade on the water, a packed earth road. Winter has snow on the coping.
+- **C, triple arch** (`bridge-c.png`): three small arches, rough field stone, two piers
+  with cutwaters, moss at the waterline.
+- **D, stone and timber** (`bridge-d.png`): stone abutments on each bank, the BR1b timber
+  deck and rails between them.
+
+In the frame: `KF_BRIDGE=a|b|c|d` (default `a`, the game's own picture) and `KF_FRAME`
+(target file name) on `keyframe-village.mjs` place the mock in the page. Review:
+`art-source/build/review/br2-bridges-4x.png`, `br2-bridges-1x.png` (game scale) and
+`br2-stone-winter-4x.png`. The owner picks one; the pick then gets the shape pass.
