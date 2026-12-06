@@ -238,6 +238,38 @@ const report = await p.evaluate(
         return true;
       return nearTree(x, y, 22);
     };
+    // K3a: the same pieces by a tile reach test (note 125). The test above wants dirt within
+    // 7 pixels of the sprite's foot, which a piece one tile off an edge (8 to 14 pixels from
+    // it, by the side the edge lies on) fails; this one takes an edge class within about a
+    // tile and a half: dirt, water, the wall foot, the cottage rim (all four sides of the
+    // footprint) or a kept tree's shade.
+    const tileReach = (x, y) => {
+      const [lx, ly] = L(x, y - 2);
+      if (dirtN(lx, ly, 12) > 4 || waterN(lx, ly, 16) > 0) return true;
+      if (otherN(lx, ly, 12) > 20 && y < 100) return true;
+      if (
+        x > cottage.x0 - 20 &&
+        x < cottage.x1 + 20 &&
+        y > cottage.y0 - 10 &&
+        y < cottage.y1 + 24
+      )
+        return true;
+      return nearTree(x, y, 30);
+    };
+    const litterOnly = decor.filter((o) => !/^grass/.test(key(o)));
+    const share = (f) =>
+      Math.round(
+        (1000 * litterOnly.filter((o) => f(o.x, o.y)).length) /
+          litterOnly.length,
+      ) / 10;
+    const edgeShares = {
+      litter: litterOnly.length,
+      strictPct: share(anchored),
+      off: litterOnly
+        .filter((o) => !(anchored(o.x, o.y) || tileReach(o.x, o.y)))
+        .map((o) => [key(o), Math.floor(o.x / 16), Math.floor(o.y / 16)]),
+      tilePct: share((x, y) => anchored(x, y) || tileReach(x, y)),
+    };
     const keep = [];
     const move = [];
     for (const o of decor) (anchored(o.x, o.y) ? keep : move).push(o);
@@ -385,6 +417,17 @@ const report = await p.evaluate(
       moved: movedN,
       hiddenDecor: move.length - movedN,
       anchors: anchors.length,
+      edgeShares,
+      // every piece the edge test sent to the anchors: its texture and tile (K3a)
+      offEdge: move.map((o) => [
+        key(o),
+        Math.floor(o.x / 16),
+        Math.floor(o.y / 16),
+      ]),
+      decorKinds: decor.reduce(
+        (c, o) => ({ ...c, [key(o)]: (c[key(o)] ?? 0) + 1 }),
+        {},
+      ),
       woodEdge: edgeN,
       // tree feet in view, for the woods floor shade pools in keyframe_ground.py
       trees: list

@@ -808,3 +808,38 @@ left). Rerun: `BASE_URL=... node scripts/playtest/keyframe-farm-yard.mjs <dir> <
   strip of grass above the roof. (3) The north west tree stand still reads as one large mass
   (T3 follow up). (4) About a third of the litter still sits off an edge by this script's
   stricter test. (5) The HUD covers the east end of the yard (gap 7, later).
+
+### K3a, litter kept to its edge tile (2026-12-05)
+
+Gap 4 above, worked. The finding first: the "third off an edge" is mostly the key frame
+script's own geometry. Its test wants dirt within 7 pixels of the sprite's foot, so a piece
+on the tile touching an edge passes only when the edge lies south of it (2 pixels away) and
+fails on a north, east or west edge (8 to 14 pixels); the cottage test took only the two
+side corners; and 4 of the 107 pieces it judged were grass tufts, not litter. By tile
+distance the farm's litter was already 95.9 percent touching an edge and 99.8 percent
+within two tiles (edge classes: path, field earth, brick patch, water, walls and the
+cottage footprint, trees).
+
+- **Placer** (`src/core/litterbunch.ts`): a clump no longer grows a tile out from the edge
+  when it has three pieces. It keeps to its edge tile level while any edge tile is free
+  (before, a clump of three or more could reach level 2). Everything else (counts kept,
+  clump 2 to 5, gap 5, reserved ground, kinds mixed, seeded) is as in step 5a.
+- **Map** (`scripts/art/bunch_litter.mjs`, now `LITTER_SEED`, default 126, run from the
+  step 5a map): seed 126 moved 486 pieces. Seeds 125 and 127 broke `tests/sim.test.ts`
+  (the expert persona misses the spring crops bundle in 56 days: the sim is layout
+  sensitive); 126 and 128 pass. Counts unchanged (300 weeds, 450 twigs, 339 small stones).
+  Share by tile, strict classes: touching 95.9 to 98.1 percent, within two tiles 99.8
+  percent both; by the script's own grid 97 to 100 percent touching.
+- **Tests:** `tests/litterbunch.test.ts` (a clump stays at level 1: over 90 percent
+  touching on the test field; the default farm: counts 300/450/339, over 90 percent
+  within two tiles and within one). `tests/layoutbrush.test.ts`: its "clear pad" now also
+  avoids litter.
+- **Key frame script:** a `tileReach` measure beside the old one (dirt within about 12
+  pixels, water 16, wall foot, the whole cottage rim, kept trees' shade), litter only, and
+  the pieces the old test sent to anchors listed in the report. New game yard, 3x: old test
+  72.3 percent on an edge before and after (the 101 in view were nearly all there already;
+  0.4 percent of the frame's pixels changed), tile reach 94.1 percent before and after; the
+  six that fail even that are the same pieces before and after (probably reserved ground
+  that never moves; not checked).
+  The visible yard is therefore the same; the gain is in the rest of the farm.
+- **Review picture** (untracked): `art-source/build/review/k3a-litter-before-after.png`.
