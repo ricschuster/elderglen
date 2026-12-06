@@ -28,6 +28,8 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    two storey one from tier 2, with tier overlays. **Key frame 1 redone 2026-12-05m** (the
    game frame now meets it; litter kept to edges, K3a). Left: the owner's look at the tiers
    (handoff 2026-12-05l) and the key frame 1 lights question (handoff 2026-12-05m).
+   **Later (owner, 2026-12-06):** make the wood margin around the farm narrower: today it
+   reads about 5 trees deep, 2 or 3 is enough (the margin and edge woods, note 125 K6).
 1. **Sheet pipeline: built 2026-12-04** (#1055, handoff 2026-12-04d): 963 keys seeded into
    20 sheets under `art/`, their painters deleted. Next pipeline step is the land (note 115
    step 3) when the map art comes up.
