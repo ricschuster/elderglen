@@ -781,6 +781,10 @@ shade side is fine, the drying racks stay, and it sits well on its lot by the ri
 - **Rough:** the shakes still read a little like brick at 1x; the bonnet and the flat cap are
   simple; the tricorn is small; the right side is dense.
 
+### Owner's look at HT1b (2026-12-06)
+
+The hatter is approved and locked as shape passed ("looks great").
+
 ### Built: SM1 smithy seed (2026-12-06)
 
 - **Files:** `art-source/objects/smithy-seed.py` (FROZEN = False; the shape pass SM1b follows and
@@ -837,6 +841,10 @@ shade side is fine, the drying racks stay, and it sits well on its lot by the ri
   Winter: rounded snow on the sign cap, the trough rim and the heap; no speckle.
 - **Rough:** the smoke plume is still small against the mound; the bar stock reads as stripes; the
   winter mound body is a flat frosted teal (as the store).
+
+### Owner's look at SM1b (2026-12-06)
+
+The smithy is approved and locked as shape passed ("looks great").
 
 ### Built: SW1 sawmill seed (2026-12-06)
 
