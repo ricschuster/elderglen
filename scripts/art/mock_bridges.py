@@ -6,6 +6,7 @@ Writes RGBA pictures (home palette, spring) to art-source/build/mock/bridge/:
   bridge-a.png  the timber bridge (today's, BR1b), padded to the shared canvas
   bridge-b.png  a single shallow stone arch, low parapets, buttress ends; bridge-b-winter.png
   bridge-c.png  three small arches, rough field stone, cutwaters, moss at the waterline
+  bridge-b2/b3/b4.png  BR3 stone arch variants (see humpback() below); b2-winter
   bridge-d.png  stone abutments on each bank, the timber deck and rails between them
 All four are 128 by 108 with the anchor at the bottom centre, the same crossing as the
 timber bridge (112 px of river plus half a tile of bank each side, 80 px of road): the far
@@ -33,16 +34,21 @@ WATERLINE = 96  # the last row of wall face; water below
 
 
 class Pic:
-    def __init__(self, seed):
-        self.a = np.zeros((H, W), np.uint8)
+    def __init__(self, seed, oy=0):
+        # oy: extra rows above row 0, for the humpback bridges whose crest stands higher on
+        # screen; y arguments stay in the shared B coordinates and may be negative
+        self.oy = oy
+        self.a = np.zeros((H + oy, W), np.uint8)
         self.rng = np.random.default_rng(seed)
 
     def put(self, x, y, ramp, step, over=True):
-        if 0 <= x < W and 0 <= y < H and (over or self.a[y, x] == 0):
+        y += self.oy
+        if 0 <= x < W and 0 <= y < H + self.oy and (over or self.a[y, x] == 0):
             self.a[y, x] = I[(ramp, step)]
 
     def get(self, x, y):
-        if not (0 <= x < W and 0 <= y < H):
+        y += self.oy
+        if not (0 <= x < W and 0 <= y < H + self.oy):
             return None, 0
         return px.RAMP_OF[self.a[y, x]], px.STEP_OF[self.a[y, x]]
 
@@ -122,7 +128,7 @@ class Pic:
         for xx in range(x0, x1 + 1):
             self.put(xx, WATERLINE, "stone", 0)
 
-    def arch(self, cx, half, y_spring, y_crown, ring, y_water=WATERLINE):
+    def arch(self, cx, half, y_spring, y_crown, ring, y_water=WATERLINE, seg=8.5, tones=(4, 3)):
         """A segmental arch cut into the face: voussoir ring, dark soffit, a light sliver of
         the river seen through, jambs down to the water."""
         R = (half**2 + (y_spring - y_crown) ** 2) / (2 * (y_spring - y_crown))
@@ -144,15 +150,15 @@ class Pic:
                 if in_ring:
                     if above:
                         arc = math.atan2(dx, cy - yy) * (R + ring / 2)
-                        k = int(math.floor(arc / 8.5 + 0.5))
+                        k = int(math.floor(arc / seg + 0.5))
                     else:
                         k = 1000 + (yy // 5) * (1 if dx > 0 else -1)
                     idx[(xx, yy)] = k
                     edge = (d >= R + ring - 1) if above else (abs(dx) >= half + ring - 1)
                     inner = (d < R + 1) if above else (abs(dx) < half + 1)
-                    shade = 4 if k % 2 == 0 else 3
+                    shade = tones[k % len(tones)]
                     if k == 0 and above:
-                        shade = 4
+                        shade = tones[0]
                     if edge:
                         shade = 1
                     elif inner:
@@ -316,6 +322,180 @@ def timber_stone(seed=5):
     return p
 
 
+# ---- BR3: variants on the stone arch ------------------------------------------------------
+# 128 by 124: sixteen rows taller than B, for the crest. y arguments stay in B's coordinates.
+OY = 16
+
+
+def rise(x, hmax, ramp=None):
+    """Screen rise of the deck at column x, in pixels. Humpback: a parabola over the crossing.
+    With ramp set: level in the middle, rising over the end `ramp` columns."""
+    if ramp is None:
+        u = (x - 63.5) / 64.0
+        return int(round(hmax * (1 - u * u)))
+    t = min(1.0, min(x, W - 1 - x) / ramp)
+    return int(round(hmax * t * t * (3 - 2 * t)))
+
+
+class Hump(Pic):
+    def __init__(self, seed, hmax, ramp=None):
+        super().__init__(seed, oy=OY)
+        self.hmax, self.ramp = hmax, ramp
+        self.tops = []  # coping pixels, for the winter snow
+
+    def h(self, x):
+        return rise(x, self.hmax, self.ramp)
+
+    def column_coping(self, y_of, rows, joints=13):
+        r = self.rng
+        j = 5
+        for x in range(W):
+            y = y_of(x)
+            joint = x == j
+            if joint:
+                j += joints + int(r.integers(-3, 4))
+            self.put(x, y, "stone", 0)
+            for k in range(rows):
+                self.put(x, y + 1 + k, "stone", 1 if joint else (4 if k < rows - 1 else 3))
+                if k == 0:
+                    self.tops.append((x, y + 1))
+            self.put(x, y + 1 + rows, "stone", 2)
+
+    def road_rise(self):
+        """The deck between the parapets: lighter at the crest, shaded on the ramps."""
+        r = self.rng
+        for x in range(W):
+            h = self.h(x)
+            f = h / max(self.hmax, 1)
+            for y in range(11 - h, 64 - h):
+                s = 4 if r.random() < 0.55 else 3 if r.random() < 0.85 else 2
+                if f > 0.8 and r.random() < 0.5:
+                    s = 4
+                elif f < 0.45 and s > 2 and r.random() < (0.55 if f < 0.2 else 0.3):
+                    s -= 1
+                if y <= 12 - h:
+                    s = 2
+                self.put(x, y, "dirt", s)
+        for _ in range(60):
+            x = int(r.integers(0, W))
+            y = int(r.integers(14, 62)) - self.h(x)
+            self.put(x, y, "stone", int(r.choice([2, 3])))
+            self.put(x + 1, y, "stone", 3)
+
+    def face(self, top_of, y1=WATERLINE - 1):
+        """Rough granite for the south face: three tones, irregular blocks."""
+        self.masonry(0, W - 1, 70 - self.hmax - 8, y1, rough=True, mask=lambda x, y: y >= top_of(x))
+        for x in range(W):
+            self.put(x, WATERLINE, "stone", 0)
+
+    def wing(self, side, y_top0=78, slope=0.85, wid=20):
+        """A wing wall splaying out from the abutment onto the bank, its top sloping away to
+        the south, rough blocks below the top, a shaded foot."""
+        xs = list(range(0, wid) if side == "w" else range(W - wid, W))
+
+        def yt(x):
+            d = (wid - 1 - x) if side == "w" else (x - (W - wid))
+            return int(y_top0 + d * slope)
+
+        x0, x1 = xs[0], xs[-1]
+        self.masonry(x0, x1, y_top0, 106, rough=True,
+                     mask=lambda x, y: yt(x) + 3 <= y <= yt(x) + 9)
+        for x in xs:
+            t = yt(x)
+            self.put(x, t - 1, "stone", 0)
+            for k in range(3):
+                self.put(x, t + k, "stone", 4 if k == 0 else 3)
+            self.tops.append((x, t))
+            self.put(x, t + 3, "stone", 2)
+            self.put(x, t + 10, "stone", 0)
+            self.put(x, t + 11, "water", 0, over=False)
+        outer = x0 if side == "w" else x1
+        for y in range(y_top0 - 1, 107):
+            if self.get(outer, y)[0] == "stone":
+                self.put(outer, y, "stone", 0)
+
+    def fern(self, x, y):
+        for dx, dy, s in [(0, 0, 2), (0, -1, 3), (0, -2, 4), (-1, -1, 3), (-2, -2, 3), (-3, -2, 4),
+                          (1, -1, 3), (2, -2, 3), (3, -2, 4), (-2, 0, 2), (2, 0, 2), (-1, -3, 4), (1, -3, 4)]:
+            self.put(x + dx, y + dy, "leaf", s)
+
+    def snow_hump(self):
+        w = self.a.copy()
+        for x, y in self.tops:
+            yy = y + OY
+            for k, st in ((0, 7), (1, 5)):
+                if 0 <= yy + k < w.shape[0] and px.RAMP_OF[w[yy + k, x]] == "stone" and px.STEP_OF[w[yy + k, x]] >= 3:
+                    w[yy + k, x] = I[("lawn", st)]
+        for x in range(W):
+            h = self.h(x)
+            for y, st in ((11 - h, 5), (12 - h, 3), (62 - h, 3), (63 - h, 5)):
+                if px.RAMP_OF[w[y + OY, x]] == "dirt" and self.rng.random() < 0.7:
+                    w[y + OY, x] = I[("lawn", st)]
+        return w
+
+
+def humpback(variant):
+    if variant == 2:
+        p = Hump(21, 16)
+        p.road_rise()
+        h = p.h
+        # far parapet: coping rows 2..5, face 6..9, foot 10, all lifted with the crest
+        p.column_coping(lambda x: 2 - h(x), 2)
+        p.masonry(0, W - 1, 6 - 16, 9, course=4, rough=True, mask=lambda x, y: 6 - h(x) <= y <= 9 - h(x))
+        for x in range(W):
+            p.put(x, 10 - h(x), "stone", 1)
+        p.column_coping(lambda x: 64 - h(x), 2)
+        for x in range(W):
+            p.put(x, 69 - h(x), "stone", 1)
+        p.face(lambda x: 70 - h(x))
+        p.arch(64, 36, 92, 64, 7, seg=11, tones=(4, 3, 2, 4, 3, 4))
+        top = lambda x: 70 - h(x)  # noqa: E731
+    elif variant == 3:
+        p = Hump(31, 16)
+        h = p.h
+        p.road_rise()
+        # no parapets: a low kerb of big rough blocks, a lit top and a short face
+        p.column_coping(lambda x: 4 - h(x), 2)
+        for x in range(W):
+            for y in range(7 - h(x), 11 - h(x)):
+                p.put(x, y, "dirt", 2)
+        p.masonry(0, W - 1, 7 - 16, 10, rough=True, mask=lambda x, y: 7 - h(x) <= y <= 9 - h(x))
+        for x in range(W):
+            p.put(x, 10 - h(x), "stone", 1)
+        p.column_coping(lambda x: 62 - h(x), 2)
+        for x in range(W):
+            p.put(x, 67 - h(x), "stone", 1)
+        p.face(lambda x: 68 - h(x))
+        p.arch(64, 36, 92, 66, 7, seg=11, tones=(4, 3, 2, 4, 3, 4))
+        top = lambda x: 68 - h(x)  # noqa: E731
+    else:
+        p = Hump(41, 10, ramp=14)
+        h = p.h
+        p.road_rise()
+        p.column_coping(lambda x: 2 - h(x), 2)
+        p.masonry(0, W - 1, 6 - 10, 9, course=4, rough=True, mask=lambda x, y: 6 - h(x) <= y <= 9 - h(x))
+        for x in range(W):
+            p.put(x, 10 - h(x), "stone", 1)
+        p.column_coping(lambda x: 64 - h(x), 2)
+        for x in range(W):
+            p.put(x, 69 - h(x), "stone", 1)
+        p.face(lambda x: 70 - h(x))
+        p.arch(64, 30, 92, 68, 6, seg=9, tones=(4, 3, 4, 2))
+    p.wing("w")
+    p.wing("e")
+    p.wall_shade(0, W - 1, 4)
+    p.reflect(64, 40 if variant != 4 else 34, WATERLINE + 4, 11)
+    p.reflect(5, 7, WATERLINE + 4, 3)
+    p.reflect(122, 7, WATERLINE + 4, 3)
+    # moss: on the face and at the waterline, ferns at the foot of the wing walls
+    p.moss(60 if variant != 4 else 85, 76, 97)
+    p.moss(24, 70, 92)
+    p.moss(14, -14, 6)
+    for x, y in ((3, 104), (11, 99), (124, 103), (116, 98), (7, 107)):
+        p.fern(x, y)
+    return p
+
+
 def timber():
     p = Pic(1)
     a = px.read_indexed(os.path.join(ROOT, "art-source", "objects", "bridge-road.png"))
@@ -336,6 +516,11 @@ def main():
     write("bridge-b-winter.png", b.snow(), "home-winter")
     write("bridge-c.png", stone_triple().a)
     write("bridge-d.png", timber_stone().a)
+    b2 = humpback(2)
+    write("bridge-b2.png", b2.a)
+    write("bridge-b2-winter.png", b2.snow_hump(), "home-winter")
+    write("bridge-b3.png", humpback(3).a)
+    write("bridge-b4.png", humpback(4).a)
     print("wrote", sorted(os.listdir(OUT)))
 
 

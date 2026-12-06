@@ -19,7 +19,7 @@ import fs from "node:fs";
 import { launch, sleepMs } from "./lib.mjs";
 
 const out = process.argv[2];
-// KF_BRIDGE=a|b|c|d picks the bridge (BR2 mock-ups in art-source/build/mock/bridge/); a, the
+// KF_BRIDGE=a|b|c|d|b2|b3|b4|b2-winter picks the bridge (BR2, BR3 mock-ups in art-source/build/mock/bridge/); a, the
 // default, is the game's own timber bridge picture. KF_FRAME names the target file.
 const KF_BRIDGE = process.env.KF_BRIDGE ?? "a";
 const FULL = process.env.KF_FRAME ?? "full.png";
