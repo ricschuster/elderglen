@@ -4,7 +4,8 @@ in art-source/icons-forage/<key>.png (the key is the texture key, `forage-daffod
 the shared palette. The same picture lies on the ground in the world (bottom centre on the
 tile foot) and is the item icon in the pack, so it stands on row 15. Structure only:
 silhouette, palette, light from the top left, a dark outline per part. The shape pass (I2b)
-edits the PNGs; this script refuses to overwrite one unless --force.
+edits the PNGs. FROZEN since the shape pass (I2b, 2026-12-05): the PNGs are the source and
+are edited with px; this script refuses to run.
 
 Greens are `crop` (no land ramp: the sheet has one palette in every season); fungus on
 `cream`, `linen`, `shoal` and `amber`; berries on `fruit`, `azure` (dark berries), `amber`;
@@ -350,6 +351,8 @@ def build():
 
 
 def main():
+    # FROZEN since the shape pass (I2b, 2026-12-05): the PNGs carry it; no --force.
+    sys.exit("forage-seed is FROZEN: the forage PNGs carry the shape pass (I2b) and are edited with px")
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", default="")
