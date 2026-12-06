@@ -1,7 +1,19 @@
 {
   "cell": [160, 145],
-  "names": ["building-cottage-winter"],
+  "names": [
+    "building-cottage-winter",
+    "building-cottage-low-winter",
+    "cottage-chimney2-winter",
+    "cottage-windowbox-winter",
+    "cottage-hatch-winter",
+    "cottage-plinth-winter"
+  ],
   "anchors": {
-    "building-cottage-winter": [80, 144]
+    "building-cottage-winter": [80, 144],
+    "building-cottage-low-winter": [80, 144],
+    "cottage-chimney2-winter": [74, 116],
+    "cottage-windowbox-winter": [70, 139],
+    "cottage-hatch-winter": [72, 135],
+    "cottage-plinth-winter": [4, 138]
   }
 }

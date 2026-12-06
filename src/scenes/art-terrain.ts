@@ -1256,6 +1256,8 @@ export const WOOD_CANOPY_DATA = "woodCanopyAnchorY";
 export const WOOD_SHADOW_DATA = "woodCanopyShadow";
 /** Set on a sprite that fades by its own alpha, not with the trees (the cottage). */
 export const FADE_ALONE_DATA = "fadeAlone";
+/** Set on a sprite that fades alone: the pictures that take its alpha with it (the cottage's overlays). */
+export const FADE_FOLLOW_DATA = "fadeFollow";
 
 /** The grass pieces the woodland floor is made of, darkened. */
 export const FLOOR_KEYS = [

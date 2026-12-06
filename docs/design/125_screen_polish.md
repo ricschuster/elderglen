@@ -223,6 +223,27 @@ and the grey copy.
 
 Then the whole number default zoom (answer 2), and key frame 2 (the village or the HUD).
 
+### Step 6 look and the cottage ladder (owner, 2026-12-05)
+
+- **Approved:** the crowns (`crowns-shape.png`) and the clumps (`clumps-yard.png`; owner:
+  like the start of a Stardew farm in places). The cottage art looks good.
+- **The house grows up (owner, 2026-12-05).** The two storey cottage (`cottage2-ingame.png`)
+  is the look after the upgrades. A new game starts with a ground floor only cottage, and
+  the roof storey comes with an upgrade. This replaces the "one outline" line of the Step 6
+  rulings above. Stardew's farmhouse outside also grows with its upgrades (note 41, SC-08).
+- **The ladder (Claude, from note 41's rooms):**
+  - tier 0: ground floor only. The same walls, door, ground windows and wall foot as the
+    two storey picture, under a low hip thatch with no dormers; one chimney.
+  - tier 1 (kitchen): tier 0 plus the second chimney with smoke and the window box.
+  - tier 2 (spare room and nursery, the rooms that go upstairs): the two storey picture,
+    with the tier 1 chimney and window box kept, the dormers lit at night.
+  - tier 3 (cellar): tier 2 plus the cellar hatch and the stone plinth.
+- **Same canvas and footprint.** Both base pictures are 160 by 145 on the same anchor and
+  door, so placement does not change; the low picture leaves its top rows clear. The
+  house's blocked tiles stay the same at every tier (note 41 decision 3, one footprint);
+  at tiers 0 and 1 the rows behind the low roof are ground drawn up to the cliff fence.
+  The house stays where it is (the chimney in front of the fence only shows from tier 2).
+
 ### Step 1 built (2026-12-05)
 
 The home ramps are graded by rule in `art-source/palette/make_palette.py` (`grade_v3`, one
@@ -646,6 +667,103 @@ Follow-ups: pools under bare winter trees are full strength; the yard's north we
 reads as one big mass where three clumps meet at the gap of 3 (a larger gap would thin it);
 other farm layouts' trees are not clumped (only `farm.json`); the key frame is still the
 old art (step 6 last item).
+
+### Step 6 L1 built (tier 0 cottage art)
+
+The ground floor only cottage of the ladder, structure pass:
+`art-source/objects/cottage-low.png` and `cottage-low-winter.png`, 160 by 145 on the tall
+picture's anchor (80, 144), door column 80 and baseRow 140, seeded by
+`objects/legacy/cottage-low-seed.py` (refuses to overwrite without `--force`, like
+`cottage2-seed.py`; thatch placements in `stamps/cottage-low-thatch.list`). Rows 105 down are
+the shaped tall pictures' own pixels (walls, door, ground windows, rose, mud splash foot,
+doorstep; the winter one's bare rose), so the walls cannot drift. Over them a low rounded hip
+thatch (ridge top row 56, eave underside row 104, the same eave corners at x 1 and 158) with
+the tall roof's ramps, mass shading, broken courses, straw stamps, scalloped ridge with
+liggers, and the C2 eave (outline, two dark rows, the lit lip, then three dark and three mid
+wall rows of shadow, ending just above the window and door tops at row 111). One fieldstone
+chimney right of the ridge on the tall one's columns (x 100 to 112, rows 42 to 72). Rows 0 to
+41 are clear. Winter: a blanket on the upper roof, a broken lip at the eave, a chimney cap.
+
+Spec (`cottage2-spec.json`, new `low` block; the tall keys unchanged): `solid` the tall
+footprint (2, 33, 156 by 112), `drawn` (1, 42, 158 by 103), `eave` 104, `smoke` (106, 43);
+`tiers.secondChimney` (46, 44, 11 by 29, smoke (51, 43)) left of the ridge, `tiers.windowBox`
+the tall one's (111, 126, 19 by 6). Review: `art-source/build/review/cottage-low.png` (top:
+low spring, low winter, tall spring at 4x on grass; bottom: the same in the `home` and
+`home-winter` game colours).
+
+Follow-ups: the shape pass (the courses still read as stripes, the eave lip is thinner than
+the tall one's rounded roll, the dithered thatch); the rose stops at the eave; the wiring
+(the tier 0 and 1 picture, the second chimney overlay drawn for the low roof, the ground drawn
+up behind the low roof).
+
+### Step 6 A3 built (tier overlay art)
+
+The overlay pictures of the cottage ladder, structure pass, each with a `-winter` file in
+`art-source/objects/`, seeded by `objects/legacy/cottage-tiers-seed.py` (refuses to overwrite
+without `--force`): `cottage-chimney2.png` (11 by 29, fieldstone and cap as the first chimney,
+a straw flashing roll and a dark seat at the foot; one picture for the tall and the low spot;
+winter a snow cap), `cottage-windowbox.png` (19 by 6, wooden box with small flowers; winter an
+empty box with a snow line), `cottage-hatch.png` (16 by 10, slanted boards, iron ring, stone
+sill and cheeks; winter a snow line), `cottage-plinth.png` (152 by 7, fieldstone band with the
+doorstep gap at its pixels 65 to 87; winter a broken snow line). The spec's new `overlays` block
+names file, size and spot keys; the lit dormer panes reuse `cottage-lit.png`. Review:
+`art-source/build/review/cottage-tiers.png` (four tiers at 4x, spring over winter, game colours).
+
+Follow-ups: the shape pass (the hatch is dim against the wall, the chimney joints and the
+plinth stones are even); the wiring.
+
+### Step 6 A2 built (low cottage and overlays shape pass)
+
+The shape pass on the tier 0 cottage and the tier overlays (px-level edits judged crop by
+crop at 8x, game palettes; one look-and-fix round plus small fixes). `cottage.png` and
+`cottage-winter.png` were not touched. `objects/legacy/cottage-low-seed.py` and
+`cottage-tiers-seed.py` are now frozen: both refuse to overwrite without `--force`, so the
+PNGs are the source. Sizes, anchors, spot rects and spec numbers are unchanged.
+
+- **Low thatch (`cottage-low.png`, `cottage-low-winter.png`):** the thatch below the ridge cap
+  is repainted on the same `thatch` ramp to match the shaped tall roof: a lit upper face
+  fading to the dark steps toward the eave, a lighter left and darker right, hips falling away
+  to dark steps at the silhouette, soft lumps (smooth noise, no dither), irregular broken
+  courses in short wavy runs with gaps, and a few short vertical straw strokes. The eave is
+  the tall one's: a dark band, a two row lit lip that rounds off at the ends, then one mid
+  dark and the deep shadow rows above the outline. Ridge cap, chimney and rows 105 down are
+  as before, except the rose, which now climbs onto the eave (a few leaves and two buds).
+- **Winter:** snow pixels stay on their ramp. The brown snag right of the chimney (the old
+  chimney shadow, dark outline pixels) is now shaded snow, the dithered snow right of the
+  ridge is smoothed, stray thatch specks and spikes in the snow and the floating moss clump
+  are gone, and the sparse odd rose pixels on the wall are one continuous bare vine with
+  three buds.
+- **Overlays:** chimney 2 and the plinth are redrawn as uneven fieldstone (varied courses,
+  stone widths, joint lines, lit top and left edges, shaded right and bottom; the cap, snow
+  and the plinth's doorstep gap are unchanged). The window box has four clear 2 by 2 blooms
+  (red, yellow, salmon, red) over a leaf row. The hatch has darker boards, a lit left jamb and
+  top edge and a shadowed sill under the lip. Winter files carry the same changes.
+
+Follow-ups: the low thatch lumps are a little blotchier than the tall roof's streaky look
+(a leaf-level pass if the owner wants it smoother); the wiring still waits. Review:
+`art-source/build/review/cottage-tiers-shape.png` (four tiers at 4x; top block before, bottom
+block after; each block spring over winter).
+
+### Step 6 A4 built (tiers in the game)
+
+The cottage now draws at every house tier on the farm map. Export (`export_glimpse.py`):
+`building-cottage-low-<season>` (anchor 80, 144) and the overlays `cottage-chimney2`,
+`-windowbox`, `-hatch`, `-plinth` (anchored at their top left pixel) join the buildings
+sheets, all four seasons; the tall cottage's key and anchor are unchanged. Core
+(`src/core/cottage.ts`): `cottageBaseKey` (tiers 0 and 1 low, 2 and 3 tall),
+`cottageOverlays` (tier 1 second chimney on the low roof and window box; tier 2 the chimney
+at the tall spot; tier 3 adds hatch and plinth), `cottageSmokeSpots` (one chimney at tier 0,
+two from tier 1, low or tall), `cottageWindowSpots` (the two ground windows, plus the two
+dormers from tier 2), `cottageDraws` true at tiers 0 to 3. The solid part and blocked tiles
+are the same at every tier (note 41 decision 3), a test checks. Scene: overlays sort a
+hair above the base and take its alpha when it fades (`FADE_FOLLOW_DATA` in the canopy
+fade); the ambient smoke takes several chimney spots. The ground above the low roof is the
+yard grass (checked in the look). The spec's tall `windows` (33, 114) and (113, 114) stay:
+they are the glass of the 15 by 7 lit panes in the picture (the C2 entry's (36, 115) was for
+the old 8 by 4 panes), and the dormer panes (33, 83) match too. Look script:
+`scripts/playtest/cottage-tiers-ingame.mjs`; review images
+`art-source/build/review/cottage-tiers-ingame.png` (tiers 0 to 3, day) and
+`cottage-tiers-night.png` (tier 2 and tier 1 at night, lit windows and two smokes).
 
 ## Checks
 

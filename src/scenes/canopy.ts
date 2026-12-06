@@ -19,6 +19,12 @@ const DEPTH_LINE_UP = 4;
 /** Half the player's body width in pixels: a tree whose area overlaps the body covers the player. */
 const FIGURE_HALF_WIDTH = 5;
 
+/** Set a canopy's alpha, and its followers'. */
+function setAlphaAll(c: Canopy, alpha: number): void {
+  c.image.setAlpha(alpha);
+  for (const f of c.followers ?? []) f.setAlpha(alpha);
+}
+
 interface Canopy {
   image: Phaser.GameObjects.Image;
   rect: CanopyRect;
@@ -26,6 +32,8 @@ interface Canopy {
   alone: boolean;
   /** The foot shadow under it, faded with it. */
   shadow?: Phaser.GameObjects.Image;
+  /** Pictures drawn on it that take its alpha when it fades alone (the cottage's tier overlays). */
+  followers?: Phaser.GameObjects.Image[];
 }
 
 /**
@@ -231,7 +239,11 @@ export class CanopyFade {
     image: Phaser.GameObjects.Image,
     anchorY: number,
     tileSize: number,
-    opts: { alone?: boolean; shadow?: Phaser.GameObjects.Image } = {},
+    opts: {
+      alone?: boolean;
+      shadow?: Phaser.GameObjects.Image;
+      followers?: Phaser.GameObjects.Image[];
+    } = {},
   ): void {
     const h = image.height;
     const baseUp = Math.max(h - anchorY, DEPTH_LINE_UP);
@@ -241,6 +253,7 @@ export class CanopyFade {
       rect,
       alone: opts.alone === true || !this.layer,
       shadow: opts.shadow,
+      followers: opts.followers,
     };
     for (const [x, y] of canopyTiles(rect, tileSize)) {
       const key = tileKey(x, y);
@@ -264,12 +277,12 @@ export class CanopyFade {
     for (const c of this.faded)
       if (!now.has(c)) {
         changed = true;
-        if (c.alone) c.image.setAlpha(1);
+        if (c.alone) setAlphaAll(c, 1);
       }
     for (const c of now)
       if (!this.faded.has(c)) {
         changed = true;
-        if (c.alone) c.image.setAlpha(CANOPY_FADE_ALPHA);
+        if (c.alone) setAlphaAll(c, CANOPY_FADE_ALPHA);
       }
     this.faded = now;
     if (changed && this.layer)

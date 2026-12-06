@@ -134,6 +134,7 @@ import { tileKey } from "../core/tilekey";
 import { SOUTH_VIEW_ROWS } from "../core/edgewoods";
 import {
   FADE_ALONE_DATA,
+  FADE_FOLLOW_DATA,
   WOOD_CANOPY_DATA,
   WOOD_SHADOW_DATA,
   woodMarginOf,
@@ -783,6 +784,8 @@ export class FarmScene extends Phaser.Scene {
           const alone = o.data?.get(FADE_ALONE_DATA) === true;
           this.woodCanopies.add(o, anchorY, ts, {
             alone,
+            followers: o.data?.get(FADE_FOLLOW_DATA) as
+              Phaser.GameObjects.Image[] | undefined,
             shadow: o.data?.get(WOOD_SHADOW_DATA) as
               Phaser.GameObjects.Image | undefined,
           });

@@ -158,7 +158,7 @@ export function footOrigin(
  * The origin of a sheet picture on its top left pixel (the name file's anchor), for a
  * picture placed by its corner, such as the lit panes over a window.
  */
-function cornerOrigin(
+export function cornerOrigin(
   image: Phaser.GameObjects.Image,
   key: string,
 ): Phaser.GameObjects.Image {
@@ -234,7 +234,8 @@ export function resetPerchPictures(scene: Phaser.Scene): void {
  * ground under each window for the warm spill.
  */
 export interface CottageDetails {
-  smoke: { x: number; y: number };
+  /** The chimneys' smoke starts: the main one, then the second from house tier 1. */
+  smokes: { x: number; y: number }[];
   windows: { x: number; y: number }[];
   spill: { x: number; y: number }[];
 }
@@ -277,7 +278,7 @@ export class Ambient {
   private flowerState: number[] = [];
   /** The chimney's smoke puffs, the lit panes, the warm spill under them (step 12.15). */
   private smoke: Phaser.GameObjects.Image[] = [];
-  private smokeAt?: { x: number; y: number };
+  private smokeAts: { x: number; y: number }[] = [];
   private lit: Phaser.GameObjects.Image[] = [];
   private spill: Phaser.GameObjects.Image[] = [];
   private glowState = -1;
@@ -323,7 +324,7 @@ export class Ambient {
     this.smoke = [];
     this.lit = [];
     this.spill = [];
-    this.smokeAt = undefined;
+    this.smokeAts = [];
     this.glowState = -1;
     this.flies = [];
     this.birdImages = [];
@@ -378,8 +379,8 @@ export class Ambient {
   private spawnCottage(scene: Phaser.Scene): void {
     const at = cottageDetails.get(scene);
     if (!at || !scene.textures.exists(this.litKey())) return;
-    this.smokeAt = at.smoke;
-    for (let i = 0; i < SMOKE.puffs; i++) {
+    this.smokeAts = at.smokes;
+    for (let i = 0; i < SMOKE.puffs * at.smokes.length; i++) {
       const image = scene.add
         .image(0, 0, this.smokeKey(0))
         .setVisible(false)
@@ -411,12 +412,16 @@ export class Ambient {
 
   /** Move the smoke to `t`: a few puffs, thinned by the hour, leaning with a gust. */
   private stepSmoke(t: number, minutes: number, seed: number): void {
-    const at = this.smokeAt;
-    if (!at) return;
+    if (this.smokeAts.length === 0) return;
     const amount = smokeAmount(minutes);
-    const gust = this.wind ? this.wind.strength(t, at.x, at.y) : 0;
-    this.smoke.forEach((image, i) => {
-      const p = amount > 0 ? smokePuff(seed, i, t, gust) : undefined;
+    this.smoke.forEach((image, n) => {
+      // Each chimney has its own run of puffs, a little out of step with the others.
+      const chimney = Math.floor(n / SMOKE.puffs);
+      const at = this.smokeAts[chimney]!;
+      const i = n % SMOKE.puffs;
+      const gust = this.wind ? this.wind.strength(t, at.x, at.y) : 0;
+      const p =
+        amount > 0 ? smokePuff(seed + chimney * 7, i, t, gust) : undefined;
       const alpha = p ? p.alpha * amount : 0;
       image.setVisible(alpha > 0.01);
       if (!p || alpha <= 0.01) return;
