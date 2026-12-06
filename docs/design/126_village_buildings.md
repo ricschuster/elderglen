@@ -114,3 +114,31 @@ Judgement calls:
 - Rough only: ground and turf are noisy, the sawmill wheel and river are a block at the east
   edge, and no shape pass was done. Healer, library, Long Table, Outpost and the farm home
   options are left to MB2.
+
+### Mock-ups MB2 (2026-12-06)
+
+The other peoples' buildings and the farm home options, rough, by the same script
+(`scripts/art/mock_buildings.py`; pictures in `art-source/build/mock/buildings/`, not committed):
+the elf healer (10 by 8: a domed, overlapping leaf roof with flowers over pale curved silver
+timber, vines on lattice, leaf shaped windows with woven screens, a curved arched door, a low
+curved herb garden wall and two drying racks), the dwarf library (10 by 8: stepped flat stone
+roof, dentil cornice, fine even courses, a deep carved lintel over a heavy square door, tall
+mullioned windows, a lit lamp post), the Outpost (12 by 8: kingdom stone, a corner watch tower
+with a flag, a heavy arched door, the news board, two empty stall frames in the yard) and the
+Long Table (14 by 10) ruined and restored. Farm home options: A the approved cottage, B a
+player burrow (10 by 7: round door, porch, round windows, two chimneys), C the cottage set into
+a turf bank. Review sheets in `art-source/build/review/`: `mb2-peoples-3x.png`,
+`mb2-long-table-3x.png`, `mb2-farm-home-3x.png`.
+
+Judgement calls:
+
+- Peoples read by material and silhouette: Brimmer turf and round, elf leaf dome and silver
+  curves, dwarf square dressed stone, kingdom rough big blocks with tall arches and a hipped
+  slate roof. The kingdom's blocks are irregular (weathered) and the dwarf's are exact.
+- The kingdom door is 58 px tall (Long Table) and 46 px (Outpost) against 25 for a Brimmer door.
+- Ruined Long Table: a fallen roof section showing rafters and a tie beam, a boarded window,
+  dark empty windows, ivy, rubble and wall holes. Restored: whole roof, lanterns, banners, a flag.
+- The elf roof was first a witch hat cone and was flattened to a dome in one fix. Rough only:
+  no shape pass, glass uses a dither, the herb wall reads a little like a bowl.
+- Option C is the cottage pasted unchanged in front of a bank 208 px wide; the owner decides
+  A, B or C (open question 5).
