@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
 import px  # noqa: E402
 import mock_buildings  # noqa: E402
 
-FROZEN = False  # LT1b (the shape pass) freezes it
+FROZEN = True  # LT1b (the shape pass) froze it; the PNGs are the source
 NAMES = ("long-table-ruined", "long-table-restored")
 I = px.INDEX_OF
 
