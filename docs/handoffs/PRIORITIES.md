@@ -45,16 +45,16 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    2026-12-05g (top right in Stardew's layout, contrast, can meter, tooltip, look at start,
    stump, fade). **P1b (top right shape pass, season icons) and D1 (more lines in the box,
    the dialogue key from the bindings) built 2026-12-05m.** Left: the owner's look.
-5. **The village map in the new art** (second most visited place). Key frame 2 answers and
-   the **stone humpback bridge built and approved 2026-12-06** (note 125, BR1 to BR4b).
-   **Every building's look settled 2026-12-06** (note 126: looks follow the residents; MB1 to
-   MB3 mock-ups approved). **Farm home parked** until after the village houses. Next: the
-   village build, seeds landmarks first (Long Table, inn), walkers lift on the bridge.
+5. **The village map in the new art** (second most visited place). Bridge, building looks
+   (note 126) and the **town plan (note 127) settled 2026-12-06**. **Long Table (with west
+   granary wing and forecourt) and inn built and locked 2026-12-06b.** Next: the town plan
+   package (lots, doors, roads, routes), then the other building seeds one at a time
+   (Outpost, library, healer, Brimmer shops and homes). **Farm home parked** until after them.
 6. **Other item icons, most seen first.** **Tools (51), forage (39) and fish (52) built and
    shape passed 2026-12-05m** (note 115, I1 to I4b). Next: materials, artisan goods, dishes,
    minerals.
 
-Next: the village build (item 5), then the next icon sets. The season polish is parked in
+Next: the village build (item 5: town plan package, then the other buildings), then the next icon sets. The season polish is parked in
 `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)

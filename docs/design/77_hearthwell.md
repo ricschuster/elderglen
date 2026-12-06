@@ -493,3 +493,8 @@ oak sprite. Tests: `tests/hearthwell.test.ts`. Not verified by play; the owner m
 spacing or the count changed (edit the objects in the JSON, note 87).
 
 Decided (owner, 2026-11-14): keep this layout and judge it in play.
+
+## Superseded lots (2026-12-06)
+
+The lots and the street ends of "Built status (2026-11-09, #661)" are replaced by note 127,
+the Hearthwell town plan. The river, bridges, square, green and exits stay as above.
