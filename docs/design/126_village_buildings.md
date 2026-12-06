@@ -1109,6 +1109,36 @@ the other Brimmer mounds.
   read as cogs.
 - **Sack on the cart:** a flared tied top, a rope tie, a lit left and a shade side.
 
+### Built: BY2 young adults' burrow at 8 by 6 (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-young-seed.py` (set to FROZEN = False, reseeded at the
+  new size, set back to FROZEN = True) and `burrow-young-shape-pass.py` (adapted and rerun) write
+  `burrow-young.png` and `burrow-young-winter.png`, 128 by 112 (was 96 by 88), for the 8 by 6
+  lot of ruling 6 (note 127 revision 2: lot (32, 38), door tile (36, 43)). Redrawn at the new
+  size, nothing is scaled. Review pictures (not committed): `by2-burrow-young-3x.png` and
+  `by2-keyframe.png` (the whole revision 2 frame, `KF_LAYOUT`, cropped to the burrow and its
+  street, 2x).
+- **Size and anchor:** 128 wide (the lot), 112 tall (the low end of 112 to 120, the extra 24 rows
+  are body). Door at x 72, foot step (72, 111); the left edge is the lot's left edge, the foot is
+  on the lot's south edge. Sheet key `burrow-young-spring` in `scripts/art/export_glimpse.py` is
+  now (72, 111); `npm run art:export` changed only `art/buildings/*`. The key frame's picture
+  list in `scripts/playtest/keyframe-village.mjs` takes 128 wide at scale 1 (was 96 at 4/3).
+- **What changed:** the hill is broader (two humps, halves 35 and 30, centres 66 and 91, tops
+  47 and 50) and has more turf above the earth face (34 rows, was 30); the lean-to is wider (0 to
+  34, was 0 to 30) with its shelf, jars, barrel, two crates and sack spread out; the windows sit
+  at x 48 and 100 (door 72, was 36 and 81 with door 56) so there is clear wall between window and
+  door; the hat peg and the handcart move out (peg 18 right of the old offset, cart 4 more) so the
+  cart no longer crowds the door step; the chimney is a taller stack standing clear of the crown
+  at x 60. The same look as BY1c: one low turf hill with a soft double crown, lean-to on the
+  left, round red door, stone ringed windows, handcart, blue hat on a peg, stone footing. Winter
+  is a rounded snow cap over the frosted teal, as before.
+- **Rough spots for BY2b:** the hill is still smooth at the crown with a visible darker valley
+  crease; the winter cap has one spiky pixel on the right crown and a hard vertical valley
+  line; the earth face is a wide flat brown band (24 rows) with sparse stones; the lean-to roof
+  runs into the hill edge, so its right post is hidden; the chimney is long and thin for its
+  height; the winter earth flecks read as noise on the lean-to side; the right end of the hill
+  face is a straight cut near the picture edge.
+
 ### Built: BR1 retired burrow seed (2026-12-06)
 
 - **Files:** `art-source/objects/burrow-retired-seed.py` (FROZEN = False; the shape pass BR1b
