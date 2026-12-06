@@ -1270,6 +1270,35 @@ the other Brimmer mounds.
   - The beds' stack on legs is busy at 1x and sits close to the hill's left slope.
   - Winter: the cold frame snow hat on the left meets the window box.
 
+### Built: BU2d burrows fix pass (2026-12-06)
+
+- **Files:** `burrow-gardener-shape-pass.py` and `burrow-retired-shape-pass.py` edited and rerun (seeds stay
+  frozen); `npm run art:export` changed only `art/buildings/*`. Sizes, anchors (72, 127), doors and face
+  heights are as BY2c, BR2 and BG2. Review pictures (not committed): `bu2d-burrows-trio-3x.png` and
+  `bu2d-keyframe-gardener.png`.
+- **Gardener 1, hill:** a lower, fuller loaf (crown row 42, half width 52, squarer shoulder curve), the face
+  still 40 px and the four roof garden rows kept (rows moved to 49, 57, 65, 72).
+- **Gardener 2, chimney:** moved from the far right edge to the right shoulder (x 101 to 110, rows 62 to
+  76), drawn over the turf with a few turf tufts at its foot; the roof rows stop 5 px short of it.
+- **Gardener 3, bench:** 3 px clear of the right window ring (seat 18 wide, back 14, back at x 111).
+- **Gardener 4, beds:** one bean bed on shorter legs with two canes (no crops on the bed top), 16 wide and
+  pulled in to x 8; the carrot bed stays under it. On the map it no longer touches the bridge deck.
+- **Gardener 5, winter:** the cold frame snow hat now starts at row 113, under the back bar, so it is
+  clear of the window box.
+- **Gardener 6, roof crops:** leafy clumps 4 wide and 4 to 5 tall (carrot, bean with cane, cabbage head,
+  lettuce rosette) on a 7 to 8 px pitch, rows staggered.
+- **Retired 7, light:** the turf light is now the gentler BG2 kind (lit upper left, moderate shade right),
+  and the hard dark right rim is one step lighter.
+- **Retired 8, hill:** crowns lowered to rows 42 and 43 (was 36, 38) and widened, shoulder curve squarer;
+  face height and porch unchanged; chimney top lowered to row 28.
+- **Retired 9, bench:** seat 18 wide (back 14), drawn before the door so the door frame overlaps its right
+  end by 1 to 2 px; rocking chair kept.
+- **Rough:**
+  - The gardener hill is still a little rounder than BY2c at the crown.
+  - The retired bench seat meets the door frame and the porch post by a pixel or two.
+  - The gardener roof rows are asymmetric: the right ends stop short of the chimney.
+  - The retired right slope in winter is still the darkest teal of the three.
+
 ### Built: BR1 retired burrow seed (2026-12-06)
 
 - **Files:** `art-source/objects/burrow-retired-seed.py` (FROZEN = False; the shape pass BR1b
