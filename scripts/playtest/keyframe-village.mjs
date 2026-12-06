@@ -47,7 +47,7 @@ const KF_HALL = process.env.KF_HALL === "restored" ? "restored" : "ruined";
 // KF_CAM=store moves it to the general store (lot x 44 to 53, y 52 to 59, door (49, 59)).
 // KF_CAM=hatter moves it to the hatter (lot x 18 to 27, y 52 to 59, door (23, 59)).
 // KF_CAM=smithy moves it to the smithy (lot x 39 to 48, y 21 to 28, door (44, 28)).
-// KF_CAM=sawmill moves it to the sawmill (lot x 41 to 54, y 66 to 75, door (48, 75)).
+// KF_CAM=sawmill moves it to the sawmill (lot x 42 to 55, y 66 to 75, door (49, 75)).
 // KF_CAM=burrowyoung moves it to the young adults' burrow (lot x 35 to 40, y 55 to 59, door (38, 59)).
 // KF_CAM=burrowgardener moves it to the gardener's burrow (lot x 66 to 71, y 24 to 28, door (69, 28)).
 // KF_CAM=burrowretired moves it to the retired couple's burrow (lot x 64 to 69, y 80 to 84, door (67, 84)).
@@ -70,7 +70,7 @@ const CENTRE =
                 : process.env.KF_CAM === "smithy"
                   ? [712, 400]
                   : process.env.KF_CAM === "sawmill"
-                    ? [768, 1136]
+                    ? [784, 1136]
                     : process.env.KF_CAM === "burrowyoung"
                       ? [608, 920]
                       : process.env.KF_CAM === "burrowgardener"
@@ -192,7 +192,7 @@ const edits = await p.evaluate(async () => {
       wet++;
     }
   // The lot placeholders (wall, roof, door tiles) cleared where a cottage picture stands.
-  const lots = [[41, 66, 14, 10]];
+  const lots = [[42, 66, 14, 10]];
   for (const [x0, y0, w, h] of lots)
     for (let y = y0; y < y0 + h; y++)
       for (let x = x0; x < x0 + w; x++) objects[y * W + x] = 0;
@@ -208,7 +208,7 @@ const edits = await p.evaluate(async () => {
     [44, 52, 10, 8],
     [18, 52, 10, 8],
     [39, 21, 10, 8],
-    [41, 66, 14, 10],
+    [42, 66, 14, 10],
     [35, 55, 6, 5],
     [64, 80, 6, 5],
     [66, 24, 6, 5],
@@ -465,11 +465,11 @@ const report = await p.evaluate(
         .setDepth(DEPTH.decal + 0.5);
       ui.ignore(sh);
     }
-    // SW1: the sawmill on its lot (note 127: 41, 66, 14 by 10), door tile (48, 75), foot on row 76.
+    // SW1: the sawmill on its lot (note 127: 42, 66, 14 by 10, moved east 2026-12-06), door tile (49, 75), foot on row 76.
     // The picture is 224 wide (the lot) with its door at x 120, so it is centred on the door
-    // tile's centre (x 48 * 16 + 8). A soft foot shadow under the facade (12 to 204).
+    // tile's centre (x 49 * 16 + 8). A soft foot shadow under the facade (12 to 204).
     if (g.textures.exists("sawmill-spring")) {
-      place("sawmill-spring", 48 * 16 + 8, 76 * 16, 144);
+      place("sawmill-spring", 49 * 16 + 8, 76 * 16, 144);
       const cv = document.createElement("canvas");
       cv.width = 224;
       cv.height = 8;
@@ -485,7 +485,7 @@ const report = await p.evaluate(
       }
       g.textures.addCanvas("kf-sawmill-shadow", cv);
       const sh = s.add
-        .image(48 * 16 + 8 - 120, 76 * 16, "kf-sawmill-shadow")
+        .image(49 * 16 + 8 - 120, 76 * 16, "kf-sawmill-shadow")
         .setOrigin(0, 0)
         .setDepth(DEPTH.decal + 0.5);
       ui.ignore(sh);

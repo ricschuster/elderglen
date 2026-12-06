@@ -35,7 +35,7 @@ opens south onto the street below (note 77's rule).
 | burrow-young | 35, 55 | 6 by 5 | (38, 59) | Cart road |
 | smithy | 39, 21 | 10 by 8 | (44, 28) | North street |
 | library | 17, 21 | 10 by 8 | (22, 28) | North street |
-| sawmill | 41, 66 | 14 by 10 | (48, 75) | Sawmill lane; takes in note 77's yard, the wheel at x 56 to 58 beside it |
+| sawmill | 42, 66 | 14 by 10 | (49, 75) | Sawmill lane; takes in note 77's yard, the wheel at x 56 to 58 against its east wall (moved one tile east, SW2) |
 | healer | 45, 82 | 10 by 8 | (50, 89) | South street |
 | inn | 65, 44 | 14 by 10 | (72, 53) | The square |
 | burrow-gardener | 66, 24 | 6 by 5 | (69, 28) | North street |
@@ -101,3 +101,7 @@ Changes to note 77's streets:
   cart road and the forecourt is paved; festival tiles on x 72, y 53 to 59 were cleared so the
   inn door stays reachable. The `keyframe-village.mjs` art positions still use note 77 tiles
   (follow-up with the art step).
+- **SW2 (2026-12-06):** the owner moved the sawmill lot one tile east (lot 42, 66, 14 by 10, door and
+  exit (49, 75), entry `from_sawmill` 49.5, 76.5) so its east wall stands on the bank at x 55 and
+  the mill wheel (x 56 to 58) turns right against it. Ground, objects, collision and paths shifted
+  one column; x 41 is grass again. The sawmill lane (y 76 to 77) still reaches the door.

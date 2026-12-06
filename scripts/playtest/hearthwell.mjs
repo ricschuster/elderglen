@@ -86,7 +86,7 @@ await door(85, 16, "up", "hall", "the hall door");
 await door(23, 18, "down", "hearthwell", "the hall's own door");
 
 // The sawmill and the carpenter's counter, and back.
-await door(48, 76, "up", "sawmill", "the sawmill door");
+await door(49, 76, "up", "sawmill", "the sawmill door");
 await counter(...interior("sawmill").counter, "carpenter", "the carpenter");
 await door(
   ...interior("sawmill").exit,

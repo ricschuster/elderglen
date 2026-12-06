@@ -185,7 +185,9 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
       "burrow-retired",
     ];
     for (const id of west)
-      expect(region(`lot-${id}`).x + region(`lot-${id}`).w).toBeLessThan(56);
+      expect(region(`lot-${id}`).x + region(`lot-${id}`).w).toBeLessThanOrEqual(
+        56,
+      );
     for (const id of island) expect(region(`lot-${id}`).x).toBeGreaterThan(62);
     const sq = region("town-square");
     expect([sq.x, sq.y, sq.w, sq.h]).toEqual([64, 54, 17, 17]);
@@ -448,7 +450,7 @@ describe("the Hearthwell town plan (note 127)", () => {
     "burrow-young": [35, 55, 6, 5, 38],
     smithy: [39, 21, 10, 8, 44],
     library: [17, 21, 10, 8, 22],
-    sawmill: [41, 66, 14, 10, 48],
+    sawmill: [42, 66, 14, 10, 49],
     healer: [45, 82, 10, 8, 50],
     inn: [65, 44, 14, 10, 72],
     "burrow-gardener": [66, 24, 6, 5, 69],
