@@ -540,6 +540,38 @@ could soften by hand; no snow on the hood's inner ring or the lantern top.
 The Outpost is approved and locked as shape passed (the 12 tile fit, the slimmer tower and
 the smaller window included). The small left spots above stay for an optional hand pass.
 
+### Built: LB1 library seed (2026-12-06)
+
+- **Files:** `art-source/objects/library-seed.py` (FROZEN = False; the shape pass LB1b follows and
+  freezes it) writes `library.png` and `library-winter.png`, 160 by 176, the owner's MB2b L1
+  `library_l1()` copied into the seed and compacted to the 10 tile lot (note 127: 17, 21, door
+  tile (22, 28)). Review pictures (not committed): `art-source/build/review/lb1-library-3x.png`
+  (spring and winter, winter palette applied) and `lb1-keyframe.png` (`KF_CAM=library`).
+- **Fitting the lot:** the mock was 176 wide with the door at x 88, a wall 160 wide and a roof 168
+  wide. With the door at picture x 88 the right side holds 72 columns, so the building is made
+  symmetric about the door at 71 per side: the roof's slope run is 68 per side (was 80, so the
+  slope is steeper still), the wall and string course run 17 to 159 (were 8 to 167), the windows
+  move in to 42 and 134 (were 40 and 140), the pilasters follow. Nothing is scaled. The left 17
+  columns are empty, so the picture's left edge is the lot's west edge but the wall starts a tile
+  in; the lamp post stays at the door's right as in the mock.
+- **Sheet key:** `library-spring` in `scripts/art/export_glimpse.py`, anchor (88, 175), the door
+  step's bottom row; winter by the sibling rule. No older library key existed (the key frame's
+  library was the recoloured cottage picture). `npm run art:export` changed only `art/buildings/*`.
+- **Winter:** a thick ridge (about 9 rows near the peak) and a cap on both flag slopes with a ragged
+  lower border and an eave drift, the finial, the chimney cap, the gable ring's top, the lintel,
+  the window sills; no scattered speckle.
+- **Key frame 2:** `KF_CAM=library` centres on the lot; `library-spring` stands with its door on
+  tile (22, 28) and its foot on row 29 (centred on x 22 * 16, the picture spans x 17 to 26); the
+  lot is grassed in the frame only (map JSON untouched). The recoloured cottage picture and the
+  old lot's clearing at (36, 52) are gone from the frame.
+- **Rough spots for LB1b:** the flag courses read as one flat band per slope (the right slope is
+  a dark red block); the snow cap has a stair-step lower border on the right slope; the lamp
+  post's top cap has no snow and its amber dither is a speckled patch beside the door; the roof
+  colour is the brick red `roof` ramp, not a stone or slate tone (the gable is stone, the flags
+  should read as stone too); the wall is a plain ashlar with little relief; the 17 px empty strip
+  on the left may take a shrub or be dropped in the town build; the chimney stands tight to the
+  right slope.
+
 ### Built: IN1c winter hand pass, locked (2026-12-06)
 
 The owner approved the inn spring look and asked for two fixes to the winter picture, done by

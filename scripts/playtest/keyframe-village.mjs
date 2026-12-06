@@ -42,6 +42,7 @@ const bridgeMock =
 // KF_CAM=hall moves it to the hall (note 127 lot x 75 to 94, y 6 to 15, door (85, 15)) at the
 // head of the island avenue; KF_CAM=outpost to the Outpost (lot x 97 to 108, y 52 to 59).
 const KF_HALL = process.env.KF_HALL === "restored" ? "restored" : "ruined";
+// KF_CAM=library moves it to the library (note 127 lot x 17 to 26, y 21 to 28, door (22, 28)).
 // KF_CAM=inn moves it to the inn (lot x 65 to 78, y 44 to 53) on the square's north edge.
 const CENTRE =
   process.env.KF_CAM === "hall"
@@ -50,7 +51,9 @@ const CENTRE =
       ? [1160, 820]
       : process.env.KF_CAM === "outpost"
         ? [1640, 890]
-        : [960, 970];
+        : process.env.KF_CAM === "library"
+          ? [352, 400]
+          : [960, 970];
 // Each frame gets its own browser: the first visit to a map seeds its trees into the save,
 // so the target's map edits must come before the target's first visit.
 let b;
@@ -165,20 +168,18 @@ const edits = await p.evaluate(async () => {
       wet++;
     }
   // The lot placeholders (wall, roof, door tiles) cleared where a cottage picture stands.
-  const lots = [
-    [36, 52, 10, 8],
-    [37, 66, 14, 10],
-  ];
+  const lots = [[37, 66, 14, 10]];
   for (const [x0, y0, w, h] of lots)
     for (let y = y0; y < y0 + h; y++)
       for (let x = x0; x < x0 + w; x++) objects[y * W + x] = 0;
   // The map now carries note 127 (the town plan). The inn (65, 44, 14 by 10), the hall
-  // (75, 6, 20 by 10) and the Outpost (97, 52, 12 by 8) lots are grassed in this frame only, so
+  // (75, 6, 20 by 10) the Outpost (97, 52, 12 by 8) and the library (17, 21, 10 by 8) lots are grassed in this frame only, so
   // each picture stands clean (road and water tiles stay); the map JSON is untouched.
   for (const [x0, y0, w, h] of [
     [65, 44, 14, 10],
     [75, 6, 20, 10],
     [97, 52, 12, 8],
+    [17, 21, 10, 8],
   ])
     for (let y = y0; y < y0 + h; y++)
       for (let x = x0; x < x0 + w; x++) {
@@ -320,14 +321,11 @@ const report = await p.evaluate(
       if (w) ui.ignore(footShadow(s, x, y - 1, w));
       return im;
     };
-    // The library: the two storey cottage, its cob washed a pale ochre. Door on (41, 59).
-    const lib = recolour(
-      "building-cottage-spring",
-      "kf-library",
-      [1.0, 0.93, 0.78],
-      false,
-    );
-    place(lib, 41 * 16 + 8, 60 * 16, 144);
+    // LB1: the dwarf library on its lot (note 127: 17, 21, 10 by 8), door tile (22, 28), foot on
+    // row 29. The picture is 160 wide (the lot) with its door at x 88, so it is centred on the
+    // door tile's west edge (x 22 * 16) and spans x 17 to 26.
+    if (g.textures.exists("library-spring"))
+      place("library-spring", 22 * 16, 29 * 16, 150);
     // The sawmill: the low cottage turned round, its cob a dusty rose, with the woodpile and
     // logs of the farm's own objects in its yard.
     const mill = recolour(

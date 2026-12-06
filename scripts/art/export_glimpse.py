@@ -228,6 +228,9 @@ BUILDINGS = [
     # step's bottom row;
     # winter sibling by source().
     ("outpost-spring", "objects/outpost.png", (104, 167)),
+    # Note 126 LB1: the dwarf library (library-seed.py, MB2b L1), 160 by 176 (the 10 tile lot),
+    # anchored at the door's foot (88, 175); winter sibling by source().
+    ("library-spring", "objects/library.png", (88, 175)),
     ("long-table-ruined-spring", "objects/long-table-ruined.png", (144, 211)),
     ("long-table-restored-spring", "objects/long-table-restored.png", (144, 211)),
     # Note 126 LT2: the granary wing (long-table-wing-seed.py), 80 by 108, anchored at the
