@@ -972,12 +972,9 @@ The shape pass on WH2, as a script that keeps the seed's model and redraws it cl
   anchor (32, 79)), so the export entry, the `mill-wheel` region and `keyframe-village.mjs` are
   untouched. Review: `wh2b-wheel-3x.png`, `wh2b-wheel.gif`, `wh2b-keyframe.png`
   (`KF_CAM=sawmill`). No winter key frame: the key frame script has no season switch.
-- **Owner's ruling (2026-12-06, after the first WH2b GIF):** the wheel turned the wrong way.
-  The river flows from the north to the south, so the paddles in the water are pushed south,
-  down the screen, and the top of the wheel comes back north. The turn is reversed in the
-  model, not by playing the frames backwards: the left half of the oval goes down into the
-  water (the splash is there, in the race), the right half comes up out of the river (foam
-  rings and drips). Seamless across frame 7 to 0.
+- **Owner 2026-12-06 (drawn):** down the river-side face, east to west along the foot, up the
+  wall side; splash on the river side. The turn is set in the model (not by playing frames
+  backwards); paddles come up out of the race on the wall side with drips and foam rings.
 - **Mill race:** a stone lined channel cut through the bank strip from the corner post to the
   river (picture x 14 to 34, rows 50 to 75): a north coping with its face, a west wall top,
   a south coping, a squared end stone at the mouth, wet darkening (`lawn` 1 and 2) at the
@@ -991,8 +988,8 @@ The shape pass on WH2, as a script that keeps the seed's model and redraws it cl
 - **Bearing block:** grain streaks, four bolts with a lit head and a dark under edge, a
   three row shadow under it on the corner post.
 - **Splash:** a foam crest four rows deep, a foam mound and a crown of spray up to 14 px
-  high, driven by the paddle tip nearest the line, different each frame; the wake now starts
-  in the race and drifts south (period 8).
+  high on the river side, driven by the paddle tip nearest the line, different each frame;
+  the wake drifts south (period 8).
 - **Winter:** snow on the copings, the west wall, the block, the plate and the rim's crown;
   icicles under the block and the axle; ice along the race's edges. Ramps: post, siding,
   stone, water, glass, lawn; no dirt or leaf.

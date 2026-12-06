@@ -8,9 +8,8 @@ seed's model (sizes, the hub, the plate and bearing block, eight frames of 3.75 
 redraws it clean:
   - the camera: the near rim is the river side one (t = T), the far rim is offset 7 px toward
     the wall;
-  - the turn (owner's ruling, 2026-12-06, after the first WH2b GIF): the river flows south, so
-    the paddles in the water are pushed down the screen and the top comes back north: the left
-    half of the oval goes down into the race, the right half comes up out of the river;
+  - the turn (owner, 2026-12-06, drawn): down the river side (right) face, east to west along
+    the foot, up the wall side (left) half;
   - flat values by part: the near rim one bright band (siding 4 to 6), the far rim and its
     spokes a thinner darker oval (post 1 to 3), crisp paddle boards with a lit face and a
     shadow edge; a shadow under every near piece, a dark silhouette line; no depth speckle;
@@ -18,9 +17,9 @@ redraws it clean:
     the river (picture x 14 to 33, rows 50 to 75), so the wheel's lower quarter stands in water
     (the water line is row 53); wet darkening on the bank at its lips;
   - the bearing block: grain, four bolts, iron straps, a shadow under it on the corner post;
-  - the splash at the foot where paddles go in (left, in the race), larger and different each
-    frame, foam rings and drips on the right where they come up, a wake drifting south
-    (period 8);
+  - the splash at the foot where paddles go in (right, river side), larger and different each
+    frame, foam rings and drips on the left where they come up out of the race, a wake
+    drifting south (period 8);
   - winter: the same frames with snow on the copings, the block, the plate and the rim's crown,
     icicles under the block and the axle and ice along the race; no dirt or leaf ramps.
 Written once; the PNGs are the source now and the seed is frozen. Run from art-source/:
@@ -309,10 +308,10 @@ def water(a, k, phase):
     for x in range(RACE_X0 + 2, W):
         if a[WL, x] and px.RAMP_OF[a[WL, x]] in ("siding", "post"):
             put(a, x, WL, "water", 6)
-    # the entry (left, in the race): a paddle tip coming down to the line drives the splash
-    ent = [(x, y) for x, y, q in tips(phase) if q > 0 and WL - 10 <= y <= WL + 6]
+    # the entry (right, river side): a paddle tip coming down to the line drives the splash
+    ent = [(x, y) for x, y, q in tips(phase) if q < 0 and WL - 10 <= y <= WL + 6]
     power = max([1.0 - abs(y - WL) / 8.0 for _, y in ent] + [0.3])
-    cx = 27
+    cx = 50
     for dx in range(-8, 10):
         fall = 1.0 - abs(dx - 1) / 11.0
         for dy, p_, st in ((0, 0.98, 7), (1, 0.9, 7), (2, 0.7, 6), (3, 0.45, 6), (4, 0.25, 5)):
@@ -332,23 +331,23 @@ def water(a, k, phase):
         put(a, cx + dx, WL - dy, "water", st, over=rng.random() < 0.75)
         if rng.random() < 0.3:
             put(a, cx + dx, WL - dy + 1, "water", 5, over=False)
-    # the exit (right, in the river): foam rings and drips off the paddles coming up
+    # the exit (left, in the race): foam rings and drips off the paddles coming up
     for x, y, q in tips(phase):
-        if q < 0 and WL - 8 <= y <= WL + 3:
+        if q > 0 and WL - 8 <= y <= WL + 3:
             xi = int(round(x))
             for dx in range(-3, 4):
                 if rng.random() < 0.8:
                     put(a, xi + dx, WL + 1, "water", 6 if abs(dx) > 1 else 7)
             for _ in range(3):
                 put(a, xi + int(rng.integers(-2, 3)), WL - int(rng.integers(1, 7)), "water", 6, over=False)
-    for x in range(44, 56):
+    for x in range(20, 34):
         if rng.random() < 0.4:
             put(a, x, WL + 1, "water", 5)
     # the wake: foam streaks drifting south one row a frame (period 8, seamless)
     for y in range(WL + 2, H):
         band = (y - k) % 8
         fade = 1.0 - (y - WL) / (H - WL + 6)
-        centre = 30 + 0.5 * (y - WL)
+        centre = 48 + 0.2 * (y - WL)
         spread = 7 + 0.4 * (y - WL)
         for x in range(RACE_X0 + 4, W):
             if x <= RACE_X1 + 1 and y >= RACE_Y1 - 3:
@@ -412,7 +411,7 @@ def winter(a, prt):
 
 
 def build(k):
-    phase = k * (360.0 / NP) / FRAMES  # the left half goes down into the water, the top comes back
+    phase = -k * (360.0 / NP) / FRAMES  # the right (river side) half goes down, the left comes up
     buf = Buf()
     fixed_parts(buf)
     wheel_parts(buf, phase)
