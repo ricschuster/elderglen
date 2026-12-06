@@ -50,13 +50,16 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    town plan package, Outpost, library, healer, store, hatter, smithy, sawmill 2026-12-06c**;
    sawmill on the bank. **2026-12-06d:** wheel redone along the river (WH2, turn per the owner's
    drawing), retired and gardener burrow shape passes, comparison sheet
-   (`scripts/art/village_compare.py`). Next (handoff 2026-12-06d): the owner's looks, then
-   placing the building pictures in game. **Farm home parked** until after them.
+   (`scripts/art/village_compare.py`). **2026-12-06e: town plan revision 2 approved** (note
+   127: tighter town, earth track roads at most 3 rows, one stone bridge, second Mountain
+   exit). Next (handoff 2026-12-06e): the art for revision 2 (burrows 8 by 6, Outpost bigger,
+   inn shorter, bridge deck), then the map build, then the pictures in game. **Farm home
+   parked** until after them.
 6. **Other item icons, most seen first.** **Tools (51), forage (39) and fish (52) built and
    shape passed 2026-12-05m** (note 115, I1 to I4b). Next: materials, artisan goods, dishes,
    minerals.
 
-Next: the village build (item 5: the owner's looks, then the pictures in game), then the next icon sets. The season polish is parked in
+Next: the village build (item 5: revision 2 art, map build, pictures in game), then the next icon sets. The season polish is parked in
 `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
