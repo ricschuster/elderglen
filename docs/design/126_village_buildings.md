@@ -86,6 +86,11 @@ Footprints in tiles (width by depth), from note 77.
 5. **The farm home:** open. The owner wants mock-ups to decide: the approved cottage as
    Oriel's house (note 41 decision 1 updated), or a burrow home for the player.
 
+6. **Sizes (2026-12-06, the whole map review):** the library, healer, store, hatter,
+   smithy, sawmill and Long Table are right. The inn a little less tall (about 1.5 to 2
+   tiles off). The Outpost bigger, with a taller tower. The burrows bigger: lots 8 by 6
+   (were 6 by 5), pictures about 128 by 112 to 120 px. Placed by note 127 revision 2.
+
 ## Mock-ups
 
 Rough mock-ups come before any seed picture: silhouettes and materials in the game palette,
