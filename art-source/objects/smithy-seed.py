@@ -32,7 +32,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
 import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 
-FROZEN = False  # SM1b follows and freezes it
+FROZEN = True  # SM1b (smithy-shape-pass.py) redrew it; the PNGs are the source now
 NAMES = ("smithy",)
 I = px.INDEX_OF
 
