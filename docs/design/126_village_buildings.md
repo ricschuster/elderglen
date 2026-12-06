@@ -91,3 +91,26 @@ Footprints in tiles (width by depth), from note 77.
 Rough mock-ups come before any seed picture: silhouettes and materials in the game palette,
 each on its lot, to judge the town as a set. Then seeds, shape passes and the owner's look, one
 building at a time, landmarks first.
+
+### Mock-ups MB1 (2026-12-06)
+
+The Brimmer buildings, drawn rough from the game's ramps on the `home` palette by
+`scripts/art/mock_buildings.py` (pictures in `art-source/build/mock/buildings/`, not committed):
+a burrow kit (turf mound, round plank door with iron hinges and a ring, hat peg, round stone
+ringed windows, chimney), three plain burrows (gardener, retired couple, young adults, 6 by 5
+tiles) and five shopfronts before a burrow (store, smithy, hatter at 10 by 8; inn and sawmill
+at 14 by 10). Review sheets in `art-source/build/review/`: `mb1-brimmer-set-1x.png`,
+`mb1-brimmer-set-3x.png` (all eight beside the approved cottage, true relative sizes) and
+`mb1-street-3x.png` (store, hatter, smithy and a burrow on a packed earth road).
+
+Judgement calls:
+
+- Canvases are the footprint plus height, anchored at the bottom edge; the shop door stands on
+  the last tile row. The mound behind is one shared loaf shape, so the eight read as one people.
+- Door colours per home: gardener red, retired couple blue, young adults yellow; no green.
+- Trade signs are hat shaped: flat cap (store), leather cap (smithy), top hat (hatter), toque
+  (inn), wide brim (sawmill). Each round door has a hat peg beside it.
+- The inn door is 50 px tall against 25 for a Brimmer door, to show the road folk scale.
+- Rough only: ground and turf are noisy, the sawmill wheel and river are a block at the east
+  edge, and no shape pass was done. Healer, library, Long Table, Outpost and the farm home
+  options are left to MB2.
