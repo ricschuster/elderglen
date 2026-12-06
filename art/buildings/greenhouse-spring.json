@@ -1,8 +1,20 @@
 {
-  "cell": [96, 76],
-  "names": ["building-greenhouse-ruin-spring", "building-greenhouse-spring"],
+  "cell": [
+    96,
+    76
+  ],
+  "names": [
+    "building-greenhouse-ruin-spring",
+    "building-greenhouse-spring"
+  ],
   "anchors": {
-    "building-greenhouse-ruin-spring": [48, 75],
-    "building-greenhouse-spring": [48, 75]
+    "building-greenhouse-ruin-spring": [
+      48,
+      75
+    ],
+    "building-greenhouse-spring": [
+      48,
+      75
+    ]
   }
 }
