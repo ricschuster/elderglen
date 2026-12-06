@@ -1630,8 +1630,7 @@ export class FarmScene extends Phaser.Scene {
     if (festivalOfMap(this.mapId)?.activity === "maze") {
       const line = nicheLine(who.id);
       if (line) {
-        this.message = `${who.name}: ${line}`;
-        this.render();
+        this.speak(who.id, line);
         return true;
       }
     }
@@ -1648,7 +1647,8 @@ export class FarmScene extends Phaser.Scene {
           );
     if (offer) {
       this.hunt = offer.state;
-      this.message = offer.message ?? "";
+      if (offer.message) this.speak(who.id, offer.message);
+      else this.message = "";
       this.render();
       return true;
     }
@@ -1666,9 +1666,11 @@ export class FarmScene extends Phaser.Scene {
           hall,
         );
     if (feast) {
-      this.message = feast.message;
-      if (feast.giver && feast.present)
+      if (feast.giver && feast.present) {
+        // The reveal walks on the live farm scene, so its line stays on the message line.
+        this.message = feast.message;
         playFeastReveal(this, who.id, feast.giver, feast.present);
+      } else this.speak(who.id, feast.message);
       this.render();
       return true;
     }
@@ -1708,12 +1710,17 @@ export class FarmScene extends Phaser.Scene {
 
   /** Open the dialogue box over the paused farm with a villager's line. */
   private speak(id: string, text: string): void {
-    this.message = "";
-    this.scene.launch("dialogue", {
-      name: villagerById(id)?.name ?? "",
+    this.speakLine(
+      villagerById(id)?.name ?? "",
       text,
-      portrait: villagerById(id) ? id : undefined,
-    });
+      villagerById(id) ? id : undefined,
+    );
+  }
+
+  /** Open the dialogue box with any speaker: a name, and a portrait where one exists (the pet has none). */
+  speakLine(name: string, text: string, portrait?: string): void {
+    this.message = "";
+    this.scene.launch("dialogue", { name, text, portrait });
     this.scene.pause();
   }
 
@@ -2594,8 +2601,15 @@ export class FarmScene extends Phaser.Scene {
       this.render();
       return true;
     };
+    const speakShrine = (text: string): true => {
+      this.speakLine("The shrine", text);
+      this.render();
+      return true;
+    };
     if (step === "note" || !(net instanceof GuestSession))
-      return say(g.shrine.statueOpen ? SHRINE.statueUsed : shrineNote(g));
+      return speakShrine(
+        g.shrine.statueOpen ? SHRINE.statueUsed : shrineNote(g),
+      );
     const diamond = step === "diamond";
     openShared(
       { kind: "shrine", ...base },
@@ -2605,7 +2619,7 @@ export class FarmScene extends Phaser.Scene {
           if (why !== undefined) return void say(why);
           // The host's `applied` reaches this copy just after this answer.
           this.time.delayedCall(80, () => {
-            if (!diamond) return void say(SHRINE.statueLine);
+            if (!diamond) return void speakShrine(SHRINE.statueLine);
             const candles = this.state.shrine.candles;
             this.open("shrine", {
               mode: "redo",
@@ -2892,16 +2906,17 @@ export class FarmScene extends Phaser.Scene {
     this.ice ??= startIceFishing(f);
     const line = iceOffer(this.ice, who, this.state.day.clock.minutes);
     if (!line) return false;
-    this.message = line;
+    let text = line;
     const s = this.ice;
     if (s && s.status !== "fishing") {
       const won = awardIcePrize(this.state, s);
       if (won)
-        this.message +=
-          ` ${won.hat ? `You get the ${hatById(won.hat)?.name ?? "hat"}. ` : ""}${won.frostfin ? "You get a Frostfin." : ""}`.trim();
+        text =
+          `${text} ${won.hat ? `You get the ${hatById(won.hat)?.name ?? "hat"}. ` : ""}${won.frostfin ? "You get a Frostfin." : ""}`.trim();
       if (finishIceFishing(this.state, s)) homeAfterContest(this);
       this.ice = undefined;
     }
+    this.speak(who, text);
     this.render();
     return true;
   }
@@ -2926,9 +2941,12 @@ export class FarmScene extends Phaser.Scene {
           line: r.line,
         });
     }
-    this.message = this.state.shrine.statueOpen
-      ? useStatue(this.state, Math.random)
-      : shrineNote(this.state);
+    this.speakLine(
+      "The shrine",
+      this.state.shrine.statueOpen
+        ? useStatue(this.state, Math.random)
+        : shrineNote(this.state),
+    );
     this.render();
   }
 

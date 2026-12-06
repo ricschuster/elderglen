@@ -169,6 +169,19 @@ export function actionFor(
   return Object.keys(bindings).find((id) => bindings[id] === code);
 }
 
+/**
+ * The key codes that turn a dialogue page (note 124 call 10): Enter and Space always, plus the
+ * player's own Use and Action keys, so a rebound key still works.
+ */
+export function dialogueKeys(bindings: Bindings): ReadonlySet<string> {
+  const codes = new Set(["Enter", "NumpadEnter", "Space"]);
+  for (const id of ["use", "action"]) {
+    const code = bindings[id];
+    if (code !== undefined) codes.add(code);
+  }
+  return codes;
+}
+
 export interface Settings {
   profile: Profile;
   touchScheme: TouchScheme;
