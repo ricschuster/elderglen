@@ -995,3 +995,31 @@ In the frame: `KF_BRIDGE=a|b|c|d` (default `a`, the game's own picture) and `KF_
 (target file name) on `keyframe-village.mjs` place the mock in the page. Review:
 `art-source/build/review/br2-bridges-4x.png`, `br2-bridges-1x.png` (game scale) and
 `br2-stone-winter-4x.png`. The owner picks one; the pick then gets the shape pass.
+
+### BR3 stone arch variants (2026-12-06, mock)
+
+The owner picked B (stone arch) from BR2 and asked for variants on it, one where the road
+rises too, with a photo of a rough granite humpback bridge as the shape and stonework
+reference (not copied, not committed). Four pictures from `scripts/art/mock_bridges.py`
+into `art-source/build/mock/bridge/` (git ignored), 128 by 124 (16 rows above B's canvas
+for the crest, same foot and crossing), mock-ups only:
+
+- **B** (`bridge-b.png`): BR2's picture, the reference.
+- **B2, humpback with parapets** (`bridge-b2.png`, `bridge-b2-winter.png`): rough granite in
+  three tones, a high round arch with long voussoirs, the road rising 16 px to a crest over
+  mid river. The deck is lighter at the crest and shaded on the ramps, both parapet tops
+  curve up toward the middle, the south face is 16 px taller there. Wing walls splay onto
+  the banks; moss and ferns at the foot. Winter: snow on the coping, wing tops and road edges.
+- **B3, humpback, no parapets** (`bridge-b3.png`): the same rise with a low kerb of large
+  rough blocks along each edge, more open, closer to a path bridge.
+- **B4, round arch, level road** (`bridge-b4.png`): a narrower, taller semicircular arch, the
+  deck raised 10 px and level with a short ramp over the last 14 columns at each end, straight
+  parapets, wing walls onto both banks, rougher stone and moss at the waterline.
+
+In the frame: `KF_BRIDGE=b2|b3|b4|b2-winter` on `keyframe-village.mjs`. Review:
+`art-source/build/review/br3-arches-4x.png`, `br3-arches-1x.png` (play size) and
+`br3-b2-winter-4x.png`.
+
+Open rules question (for later, not settled here): on a rising bridge the walkers would
+need to read as climbing. Either the sprite lifts slightly on the ramp tiles (a small y
+offset by position along the span), or the rise is painted only and walkers stay flat.
