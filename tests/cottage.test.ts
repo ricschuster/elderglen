@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest";
 import {
   COTTAGE_ART,
   COTTAGE_DETAILS,
+  COTTAGE_TIER_SPOTS,
+  cottageBaseKey,
   cottageDraws,
+  cottageOverlays,
+  cottageSmokeSpots,
+  cottageWindowSpots,
   cottageOpenTiles,
   houseFootprint,
   placeCottage,
@@ -49,11 +54,12 @@ describe("the cottage farmhouse (note 119 step 7)", () => {
     expect(houseFootprint(tileAt, { x: 62, y: 12 }, [7, 8, 9]).size).toBe(0);
   });
 
-  it("draws only on the Standard farm, at the first tier, with a sheet", () => {
+  it("draws only on the Standard farm, at every house tier, with a sheet", () => {
     const base = { mapId: "farm", houseTier: 0, hasSheet: true };
     expect(cottageDraws(base)).toBe(true);
     expect(cottageDraws({ ...base, houseTier: undefined })).toBe(true);
-    expect(cottageDraws({ ...base, houseTier: 1 })).toBe(false);
+    for (const t of [1, 2, 3])
+      expect(cottageDraws({ ...base, houseTier: t })).toBe(true);
     expect(cottageDraws({ ...base, hasSheet: false })).toBe(false);
     expect(cottageDraws({ ...base, mapId: "farm-woodland" })).toBe(false);
   });
@@ -151,5 +157,71 @@ describe("the cottage farmhouse (note 119 step 7)", () => {
     expect(at.top + COTTAGE_DETAILS.butt.feetY).toBeLessThanOrEqual(
       (door.y + 1) * TS,
     );
+  });
+});
+
+describe("the cottage by house tier (note 125 step 6 A4)", () => {
+  it("draws the low base at tiers 0 and 1 and the tall base at 2 and 3", () => {
+    expect([0, 1, 2, 3].map((t) => cottageBaseKey("spring", t))).toEqual([
+      "building-cottage-low-spring",
+      "building-cottage-low-spring",
+      "building-cottage-spring",
+      "building-cottage-spring",
+    ]);
+    expect(cottageBaseKey("winter", undefined)).toBe(
+      "building-cottage-low-winter",
+    );
+  });
+
+  it("adds overlays tier by tier", () => {
+    const names = (t: number) => cottageOverlays(t).map((o) => o.name);
+    expect(names(0)).toEqual([]);
+    expect(cottageOverlays(1)).toEqual([
+      { name: "chimney2", x: 46, y: 44 },
+      { name: "windowbox", x: 111, y: 126 },
+    ]);
+    expect(cottageOverlays(2)).toEqual([
+      { name: "chimney2", x: 46, y: 2 },
+      { name: "windowbox", x: 111, y: 126 },
+    ]);
+    expect(names(3)).toEqual(["chimney2", "windowbox", "hatch", "plinth"]);
+    expect(cottageOverlays(3)[3]).toEqual({ name: "plinth", x: 4, y: 134 });
+    expect(COTTAGE_TIER_SPOTS.cellarHatch.tier).toBe(3);
+  });
+
+  it("starts smoke at one chimney at tier 0 and two from tier 1, low or tall", () => {
+    expect(cottageSmokeSpots(0)).toEqual([{ x: 106, y: 43 }]);
+    expect(cottageSmokeSpots(1)).toEqual([
+      { x: 106, y: 43 },
+      { x: 51, y: 43 },
+    ]);
+    expect(cottageSmokeSpots(2)).toEqual([
+      { x: 106, y: 1 },
+      { x: 51, y: 1 },
+    ]);
+    expect(cottageSmokeSpots(3)).toEqual(cottageSmokeSpots(2));
+  });
+
+  it("lights the two ground windows always and the dormers from tier 2", () => {
+    expect(cottageWindowSpots(0)).toEqual(COTTAGE_DETAILS.windows);
+    expect(cottageWindowSpots(1)).toHaveLength(2);
+    expect(cottageWindowSpots(2)).toEqual([
+      { x: 33, y: 114 },
+      { x: 113, y: 114 },
+      { x: 33, y: 83 },
+      { x: 113, y: 83 },
+    ]);
+    expect(cottageWindowSpots(3)).toHaveLength(4);
+  });
+
+  it("keeps one footprint: the blocked tiles are the same at every tier", () => {
+    // The map's collision and the open tiles read only the solid rect, never the tier.
+    const open = cottageOpenTiles(farm as TiledMapJson, COTTAGE_ART, [80, 144]);
+    expect(open).toEqual([]);
+    for (const t of [0, 1, 2, 3])
+      expect(
+        cottageDraws({ mapId: "farm", houseTier: t, hasSheet: true }),
+      ).toBe(true);
+    expect(map.isBlocked(58, 8)).toBe(true);
   });
 });

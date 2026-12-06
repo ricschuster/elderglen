@@ -2,16 +2,30 @@ import { glimpseKey, hasGlimpseArt } from "../core/artseason";
 import {
   COTTAGE_ART,
   COTTAGE_DETAILS,
+  cottageBaseKey,
   cottageDraws,
   cottageKey,
+  cottageOverlayKey,
+  cottageOverlays,
+  cottageSmokeSpots,
+  cottageWindowSpots,
   houseOf,
   placeCottage,
 } from "../core/cottage";
-import { addPerchPicture, footOrigin, setCottageDetails } from "./ambient";
+import {
+  addPerchPicture,
+  cornerOrigin,
+  footOrigin,
+  setCottageDetails,
+} from "./ambient";
 import { paintBoundaries } from "./art-boundaries";
 import { paintCliff } from "./art-cliff";
 import { artAnchor } from "./art-sheets";
-import { FADE_ALONE_DATA, WOOD_CANOPY_DATA } from "./art-terrain";
+import {
+  FADE_ALONE_DATA,
+  FADE_FOLLOW_DATA,
+  WOOD_CANOPY_DATA,
+} from "./art-terrain";
 import { sortDepth, tileDepth } from "./depth";
 import { footShadow, propShadow } from "./shadows";
 import { isFarmMap } from "../core/farmtypes";
@@ -77,8 +91,12 @@ function stampRest(env: MapArtEnv, skip: Set<string>): void {
  */
 function paintCottage(env: MapArtEnv): Set<string> {
   const none = new Set<string>();
-  const key = cottageKey(env.season);
-  const hasSheet = env.scene.textures.exists(key);
+  // The tall cottage's key is the one the map and the collision ask for; the base drawn
+  // is the low or the tall picture by house tier (note 125 step 6 A4).
+  const sheetKey = cottageKey(env.season);
+  const key = cottageBaseKey(env.season, env.houseTier);
+  const hasSheet =
+    env.scene.textures.exists(sheetKey) && env.scene.textures.exists(key);
   if (!cottageDraws({ mapId: env.mapId, houseTier: env.houseTier, hasSheet }))
     return none;
   const house = houseOf(env.json);
@@ -87,16 +105,29 @@ function paintCottage(env: MapArtEnv): Set<string> {
   // The cottage casts a shadow along its base in every season (note 120 package 33b).
   const sheetWidth = env.scene.textures.get(key).getSourceImage().width;
   env.add(footShadow(env.scene, at.x, at.y - 1, sheetWidth * 0.9));
-  env.add(
-    env.scene.add
-      .image(at.x, at.y, key)
-      .setOrigin(0.5, 1)
-      .setDepth(sortDepth(at.depthY))
-      // The player behind the cottage sees through it, as behind a big tree.
-      .setData(WOOD_CANOPY_DATA, at.fadeRow)
-      // It fades on its own, as before, not in one picture with the trees.
-      .setData(FADE_ALONE_DATA, true),
-  );
+  const base = env.scene.add
+    .image(at.x, at.y, key)
+    .setOrigin(0.5, 1)
+    .setDepth(sortDepth(at.depthY))
+    // The player behind the cottage sees through it, as behind a big tree.
+    .setData(WOOD_CANOPY_DATA, at.fadeRow)
+    // It fades on its own, as before, not in one picture with the trees.
+    .setData(FADE_ALONE_DATA, true);
+  env.add(base);
+  // The tier's overlays (second chimney, window box, hatch, plinth) over the base, fading
+  // with it (they take the base's alpha), a hair deeper so they sort just above it.
+  const followers: Phaser.GameObjects.Image[] = [];
+  for (const o of cottageOverlays(env.houseTier)) {
+    const okey = cottageOverlayKey(o.name, env.season);
+    if (!env.scene.textures.exists(okey)) continue;
+    const image = cornerOrigin(
+      env.scene.add.image(at.left + o.x, at.top + o.y, okey),
+      okey,
+    ).setDepth(sortDepth(at.depthY) + 0.001);
+    env.add(image);
+    followers.push(image);
+  }
+  base.setData(FADE_FOLLOW_DATA, followers);
   // A bird may perch on the roof ridge and chimney (note 119 step 12.18).
   addPerchPicture(env.scene, key, {
     kind: "roof",
@@ -138,9 +169,14 @@ function paintCottageDetails(
   };
   stand(glimpseKey("water-butt-spring", env.season), d.butt, 13);
   stand(glimpseKey("woodpile-spring", env.season), d.woodpile, 18);
+  const windows = cottageWindowSpots(env.houseTier);
   setCottageDetails(env.scene, {
-    smoke: { x: at.left + d.smoke.x, y: at.top + d.smoke.y },
-    windows: d.windows.map((w) => ({ x: at.left + w.x, y: at.top + w.y })),
+    smokes: cottageSmokeSpots(env.houseTier).map((s) => ({
+      x: at.left + s.x,
+      y: at.top + s.y,
+    })),
+    windows: windows.map((w) => ({ x: at.left + w.x, y: at.top + w.y })),
+    // The warm spill falls on the ground under the two ground windows only.
     spill: d.windows.map((w) => ({
       x: at.left + w.x + 7,
       y: at.top + COTTAGE_ART.baseRow + 4,

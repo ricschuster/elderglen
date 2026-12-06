@@ -51,8 +51,8 @@ export const COTTAGE_DETAILS = {
 
 /**
  * Spots kept clean on the tier 0 picture for the later tiers' overlays (note 125 step 6
- * rulings; rects in the picture's pixels, `tier` the house tier that draws there). Not
- * drawn yet: the tier package reads these.
+ * rulings; rects in the picture's pixels, `tier` the house tier that draws there).
+ * Read by `cottageOverlays` and `cottageWindowSpots`.
  */
 export const COTTAGE_TIER_SPOTS = {
   /** Tier 1: a second chimney left of the ridge, with its own smoke. */
@@ -70,6 +70,106 @@ export const COTTAGE_TIER_SPOTS = {
   plinth: { x: 4, y: 134, w: 152, h: 7, tier: 3 },
 } as const;
 
+/** The house tiers that change the cottage's drawing (note 41 and note 125 step 6). */
+export const COTTAGE_TIERS = [0, 1, 2, 3] as const;
+
+/** Clamp a house tier to 0 to 3 (undefined is tier 0). */
+const tierOf = (tier: number | undefined): number =>
+  Math.min(Math.max(Math.trunc(tier ?? 0), 0), 3);
+
+/** Tiers 0 and 1 draw the low cottage, tiers 2 and 3 the tall one (the roof storey). */
+export const cottageIsTall = (tier: number | undefined): boolean =>
+  tierOf(tier) >= 2;
+
+/** The base picture's sheet key for a house tier and season. */
+export function cottageBaseKey(
+  season: string,
+  tier: number | undefined,
+): string {
+  return cottageIsTall(tier)
+    ? cottageKey(season)
+    : `building-cottage-low-${season}`;
+}
+
+/** An overlay picture's sheet key for a season (`cottage-<name>-<season>`). */
+export const cottageOverlayKey = (name: string, season: string): string =>
+  `cottage-${name}-${season}`;
+
+/**
+ * Where things are on the low base (rows above the low roof are empty; spec `low` block):
+ * the main chimney's smoke start and the second chimney's spot, both 42 rows below the
+ * tall picture's. The walls, windows, butt and woodpile are the tall picture's pixels.
+ */
+export const COTTAGE_LOW = {
+  smoke: { x: 106, y: 43 },
+  secondChimney: { x: 46, y: 44, smoke: { x: 51, y: 43 } },
+} as const;
+
+/** One overlay picture drawn on the base at a spot, by its top left pixel in the picture. */
+export interface CottageOverlay {
+  /** The overlay's name in its sheet key (`cottage-<name>-<season>`). */
+  name: "chimney2" | "windowbox" | "hatch" | "plinth";
+  x: number;
+  y: number;
+}
+
+/** The overlays a house tier draws on its base, in draw order (each tier keeps the last's). */
+export function cottageOverlays(tier: number | undefined): CottageOverlay[] {
+  const t = tierOf(tier);
+  const out: CottageOverlay[] = [];
+  const box = COTTAGE_TIER_SPOTS.windowBox;
+  if (t === 1)
+    out.push({
+      name: "chimney2",
+      x: COTTAGE_LOW.secondChimney.x,
+      y: COTTAGE_LOW.secondChimney.y,
+    });
+  if (t >= 2)
+    out.push({
+      name: "chimney2",
+      x: COTTAGE_TIER_SPOTS.secondChimney.x,
+      y: COTTAGE_TIER_SPOTS.secondChimney.y,
+    });
+  if (t >= 1) out.push({ name: "windowbox", x: box.x, y: box.y });
+  if (t >= 3) {
+    const h = COTTAGE_TIER_SPOTS.cellarHatch;
+    const p = COTTAGE_TIER_SPOTS.plinth;
+    out.push({ name: "hatch", x: h.x, y: h.y });
+    out.push({ name: "plinth", x: p.x, y: p.y });
+  }
+  return out;
+}
+
+/** Where the chimney smoke starts for a tier, in the picture's pixels: one spot, two from tier 1. */
+export function cottageSmokeSpots(
+  tier: number | undefined,
+): { x: number; y: number }[] {
+  const t = tierOf(tier);
+  const tall = cottageIsTall(t);
+  const spots: { x: number; y: number }[] = [
+    tall ? COTTAGE_DETAILS.smoke : COTTAGE_LOW.smoke,
+  ];
+  if (t >= 1)
+    spots.push(
+      tall
+        ? COTTAGE_TIER_SPOTS.secondChimney.smoke
+        : COTTAGE_LOW.secondChimney.smoke,
+    );
+  return spots.map((s) => ({ x: s.x, y: s.y }));
+}
+
+/** The lit pane spots (top left, 15 by 7) for a tier: the ground windows, plus the dormers from tier 2. */
+export function cottageWindowSpots(
+  tier: number | undefined,
+): { x: number; y: number }[] {
+  const spots: { x: number; y: number }[] = COTTAGE_DETAILS.windows.map(
+    (w) => ({ x: w.x, y: w.y }),
+  );
+  if (tierOf(tier) >= 2)
+    for (const d of COTTAGE_TIER_SPOTS.dormers) spots.push({ x: d.x, y: d.y });
+  return spots;
+}
+
 export interface CottageArt {
   width: number;
   height: number;
@@ -80,7 +180,7 @@ export interface CottageArt {
 
 /**
  * Whether the cottage sprite draws instead of the placeholder house: on a cottage map,
- * at the first house tier, when a sheet gave the season's cottage. The map art and the
+ * at every house tier (the low or the tall base), when a sheet gave the season's cottage. The map art and the
  * collision both ask this, so what blocks matches what is drawn.
  */
 export function cottageDraws(o: {
@@ -88,9 +188,7 @@ export function cottageDraws(o: {
   houseTier: number | undefined;
   hasSheet: boolean;
 }): boolean {
-  return (
-    COTTAGE_MAPS.includes(o.mapId) && (o.houseTier ?? 0) === 0 && o.hasSheet
-  );
+  return COTTAGE_MAPS.includes(o.mapId) && o.hasSheet;
 }
 
 /** Where the cottage goes, for an image drawn with origin (0.5, 1). */
