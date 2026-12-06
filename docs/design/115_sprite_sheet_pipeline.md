@@ -341,6 +341,20 @@ checks are too regular and dark, soften to a few arcs; hush is plain at 1x (add 
 stripe contrast); dusk opal spots are noisy; the legend outlines are heavy and the red ramps
 muddy at 1x; the whiskers on the carp and grandmother hush are thin dark ticks.
 
+Package I4b, the fish icons, batch 2, shape pass (2026-12-05): the 9 pictures redrawn in the I3b
+house style with the I3b one-off pass helpers (one selective outline, pixel tails with lobes two
+wide, despiked fins), judged at 8x, then 1x and 3x on water blue and the slot colour. The legends
+keep their 9 to 10 row bodies and get one rounded crest each (a sine profile, no spikes): a long
+low amber crest on the hearthwell carp, a tall red crest on the grandmother hush, a tall gold sail
+on the great hearthfin (now the `cloth` ramp, steps 2 to 4, with an amber belly, since `roof` is a
+house variant ramp and turned brown); the valley king's gold dorsal moves back clear of a five
+pixel gold crown. Deepglow is deep blue (`azure` body, `water` fins) with cyan glow spots and the
+pale eye; the moonlit mother is blue grey with a thin pale crescent; the shell ghost has two soft
+`shoal` arcs; hush has a root pink stripe under a pale line; dusk opal has one soft opal glow on a
+darker purple body. Barbels are one short pale pair (cream or linen) on the carp and grandmother
+hush. Review: `art-source/build/review/i4b-fish-8x.png` (seed left, pass right, with 1x and 3x) and
+`i4b-fish-1x.png` (beside six batch 1 fish).
+
 Package I3b, the fish icons, batch 1, shape pass (2026-12-05): all 43 pictures redrawn with the seed
 helpers in a one-off script (judged at 8x, then 1x and 3x on water blue and on the slot colour
 (207,191,165)). One selective outline around the whole fish replaces the outline per part: step 1
