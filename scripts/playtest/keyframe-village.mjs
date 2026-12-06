@@ -19,6 +19,22 @@ import fs from "node:fs";
 import { launch, sleepMs } from "./lib.mjs";
 
 const out = process.argv[2];
+// KF_BRIDGE=a|b|c|d picks the bridge (BR2 mock-ups in art-source/build/mock/bridge/); a, the
+// default, is the game's own timber bridge picture. KF_FRAME names the target file.
+const KF_BRIDGE = process.env.KF_BRIDGE ?? "a";
+const FULL = process.env.KF_FRAME ?? "full.png";
+const bridgeMock =
+  KF_BRIDGE === "a"
+    ? null
+    : "data:image/png;base64," +
+      fs
+        .readFileSync(
+          new URL(
+            `../../art-source/build/mock/bridge/bridge-${KF_BRIDGE}.png`,
+            import.meta.url,
+          ),
+        )
+        .toString("base64");
 // The camera's centre in world pixels: the library (lot x 36 to 46) on the west bank, the
 // river and the middle bridge, the square (x 64 to 80, y 54 to 70) to the east.
 const CENTRE = [960, 970];
@@ -197,7 +213,7 @@ const edits = await p.evaluate(async () => {
 await go();
 await p.evaluate(() => window.__game.loop.sleep());
 
-const report = await p.evaluate(async () => {
+const report = await p.evaluate(async (bridgeMock) => {
   const g = window.__game;
   const s = g.scene.getScene("farm");
   const { footShadow } = await import("/src/scenes/shadows.ts");
@@ -300,7 +316,15 @@ const report = await p.evaluate(async () => {
   // top on the road's north edge (y 960), so its foot is at y 1047. Flat on the ground, under
   // the figures (a walker on the deck must show over it).
   let bridge = false;
-  if (g.textures.exists("bridge-road-spring")) {
+  if (bridgeMock) {
+    // BR2: a mock picture (scripts/art/mock_bridges.py), 128 by 108, far parapet top on row 2.
+    const img = new Image();
+    img.src = bridgeMock;
+    await img.decode();
+    g.textures.addImage("bridge-mock", img);
+    place("bridge-mock", 59.5 * 16, 958 + 108).setDepth(DEPTH.decal + 1);
+    bridge = true;
+  } else if (g.textures.exists("bridge-road-spring")) {
     place("bridge-road-spring", 59.5 * 16, 1047).setDepth(DEPTH.decal + 1);
     bridge = true;
   }
@@ -376,8 +400,8 @@ const report = await p.evaluate(async () => {
     moved,
     treesPlaced,
   };
-});
+}, bridgeMock);
 console.log(JSON.stringify({ edits, report }));
 fs.writeFileSync(`${out}/compose.json`, JSON.stringify({ edits, report }));
-await shot("full.png");
+await shot(FULL);
 await b.close();
