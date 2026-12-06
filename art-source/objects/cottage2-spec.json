@@ -4,22 +4,67 @@
   "height": 145,
   "doorX": 80,
   "baseRow": 140,
-  "anchor": { "x": 80, "y": 144 },
-  "doorstep": { "x": 69, "y": 140, "w": 23, "h": 5 },
-  "solid": { "x": 2, "y": 33, "w": 156, "h": 112 },
-  "smoke": { "x": 106, "y": 1 },
+  "anchor": {
+    "x": 80,
+    "y": 144
+  },
+  "doorstep": {
+    "x": 69,
+    "y": 140,
+    "w": 23,
+    "h": 5
+  },
+  "solid": {
+    "x": 2,
+    "y": 33,
+    "w": 156,
+    "h": 112
+  },
+  "smoke": {
+    "x": 106,
+    "y": 1
+  },
   "windows": [
-    { "x": 33, "y": 114 },
-    { "x": 113, "y": 114 }
+    {
+      "x": 33,
+      "y": 114
+    },
+    {
+      "x": 113,
+      "y": 114
+    }
   ],
-  "butt": { "x": 6, "feetY": 143, "w": 15, "h": 19 },
-  "woodpile": { "x": 136, "feetY": 143, "w": 18, "h": 12 },
+  "butt": {
+    "x": 6,
+    "feetY": 143,
+    "w": 15,
+    "h": 19
+  },
+  "woodpile": {
+    "x": 136,
+    "feetY": 143,
+    "w": 18,
+    "h": 12
+  },
   "low": {
     "comment": "Tier 0 (and tier 1 with its overlays): objects/cottage-low.png and cottage-low-winter.png, ground floor only, seeded by objects/legacy/cottage-low-seed.py. Same canvas, anchor, door, baseRow, doorstep, windows, butt and woodpile as above (the walls are the tall picture's pixels); the rows above the low roof are transparent. solid keeps the tall footprint (one footprint at every tier); drawn is the opaque part.",
-    "solid": { "x": 2, "y": 33, "w": 156, "h": 112 },
-    "drawn": { "x": 1, "y": 42, "w": 158, "h": 103 },
+    "solid": {
+      "x": 2,
+      "y": 33,
+      "w": 156,
+      "h": 112
+    },
+    "drawn": {
+      "x": 1,
+      "y": 42,
+      "w": 158,
+      "h": 103
+    },
     "eave": 104,
-    "smoke": { "x": 106, "y": 43 },
+    "smoke": {
+      "x": 106,
+      "y": 43
+    },
     "tiers": {
       "secondChimney": {
         "x": 46,
@@ -27,7 +72,10 @@
         "w": 11,
         "h": 29,
         "tier": 1,
-        "smoke": { "x": 51, "y": 43 },
+        "smoke": {
+          "x": 51,
+          "y": 43
+        },
         "note": "left of the ridge on the low roof: the tall spot's columns, 42 rows lower like the low chimney"
       },
       "windowBox": {
@@ -47,7 +95,10 @@
       "w": 11,
       "h": 29,
       "tier": 1,
-      "smoke": { "x": 51, "y": 1 }
+      "smoke": {
+        "x": 51,
+        "y": 1
+      }
     },
     "windowBox": {
       "x": 111,
@@ -86,6 +137,42 @@
       "h": 7,
       "tier": 3,
       "note": "the wall foot band, today the worn ochre foot"
+    }
+  },
+  "overlays": {
+    "comment": "Tier overlay pictures (note 125 step 6, A3), seeded by objects/legacy/cottage-tiers-seed.py. Each has a -winter file; placed by the top left of its spot rect, drawn over the house picture.",
+    "secondChimney": {
+      "file": "cottage-chimney2.png",
+      "w": 11,
+      "h": 29,
+      "spots": ["tiers.secondChimney", "low.tiers.secondChimney"],
+      "note": "one picture at both spots; the foot is a flashing roll and dark seat on the thatch"
+    },
+    "windowBox": {
+      "file": "cottage-windowbox.png",
+      "w": 19,
+      "h": 6,
+      "spots": ["tiers.windowBox", "low.tiers.windowBox"],
+      "note": "spring flowers; winter an empty box with a snow line"
+    },
+    "cellarHatch": {
+      "file": "cottage-hatch.png",
+      "w": 16,
+      "h": 10,
+      "spots": ["tiers.cellarHatch"]
+    },
+    "plinth": {
+      "file": "cottage-plinth.png",
+      "w": 152,
+      "h": 7,
+      "spots": ["tiers.plinth"],
+      "gap": {
+        "x": 65,
+        "y": 0,
+        "w": 23,
+        "h": 7,
+        "note": "the doorstep, in the plinth's own pixels"
+      }
     }
   }
 }

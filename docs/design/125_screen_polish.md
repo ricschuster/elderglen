@@ -696,6 +696,22 @@ the tall one's rounded roll, the dithered thatch); the rose stops at the eave; t
 (the tier 0 and 1 picture, the second chimney overlay drawn for the low roof, the ground drawn
 up behind the low roof).
 
+### Step 6 A3 built (tier overlay art)
+
+The overlay pictures of the cottage ladder, structure pass, each with a `-winter` file in
+`art-source/objects/`, seeded by `objects/legacy/cottage-tiers-seed.py` (refuses to overwrite
+without `--force`): `cottage-chimney2.png` (11 by 29, fieldstone and cap as the first chimney,
+a straw flashing roll and a dark seat at the foot; one picture for the tall and the low spot;
+winter a snow cap), `cottage-windowbox.png` (19 by 6, wooden box with small flowers; winter an
+empty box with a snow line), `cottage-hatch.png` (16 by 10, slanted boards, iron ring, stone
+sill and cheeks; winter a snow line), `cottage-plinth.png` (152 by 7, fieldstone band with the
+doorstep gap at its pixels 65 to 87; winter a broken snow line). The spec's new `overlays` block
+names file, size and spot keys; the lit dormer panes reuse `cottage-lit.png`. Review:
+`art-source/build/review/cottage-tiers.png` (four tiers at 4x, spring over winter, game colours).
+
+Follow-ups: the shape pass (the hatch is dim against the wall, the chimney joints and the
+plinth stones are even); the wiring.
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
