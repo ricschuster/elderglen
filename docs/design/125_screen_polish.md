@@ -950,3 +950,26 @@ for the owner to approve before the village is built in it. Not art that ships.
   deck reads grey-tan after the grade: the shape pass should lift its warmth.
 - **Stats** (spread, over 0.8, saturation over 0.7): key frame 2 now 0.20, 19 percent, 13
   percent (was 0.20, 23, 13): the narrower paved crossing took the lights down.
+
+### BR1b shape pass (2026-12-06)
+
+- **Deck:** the grey `timber` ramp (the fence's weathered grey in the home palette) is
+  gone. The planks are `siding` (the cottage door's warm tan) with uneven widths of 2 to 4
+  px, a dark seam on under half of them, a lit edge on some, a few knots, nail dots only
+  at the plank ends by the rails, a few worn dark and one or two fresh pale planks, and a
+  dithered lighter band across the middle where feet go.
+- **Rails and posts:** posts have a lit cap and left face and a shaded right face, and
+  cast a short shade on the rail; the near post feet now end inside the beam instead of
+  poking out under it. The rail faces got a few joints.
+- **South edge:** the beam fascia is `bark` (lit top lip, dark foot, a few joints and
+  grain flecks), over a 5 row shadow on the water (darkest at the beam, dithered at its
+  lower edge, tapered at the bank ends).
+- **Ends and outline:** both ends have a ragged worn lip, not a hard cut. `px.py lint`
+  reports 0 outline violations on transparency or against another material on the
+  spring picture (was 214 and 273). The winter picture still has the snow's seam against
+  the wood (1230), as the seed had (1345); the snow is a different material on purpose.
+- **Frozen:** the PNGs are the source; `bridge-road-seed.py` now refuses to overwrite
+  them without `--force`. Re-exported `buildings-<season>` for the four seasons.
+- **Stats** (spread, over 0.8, saturation over 0.7): key frame 2 now 0.20, 19 percent, 14
+  percent (was 0.20, 19, 13). Look: `art-source/build/review/br1-bridge-4x.png` and
+  `br1b-before-after-8x.png`.
