@@ -712,6 +712,38 @@ names file, size and spot keys; the lit dormer panes reuse `cottage-lit.png`. Re
 Follow-ups: the shape pass (the hatch is dim against the wall, the chimney joints and the
 plinth stones are even); the wiring.
 
+### Step 6 A2 built (low cottage and overlays shape pass)
+
+The shape pass on the tier 0 cottage and the tier overlays (px-level edits judged crop by
+crop at 8x, game palettes; one look-and-fix round plus small fixes). `cottage.png` and
+`cottage-winter.png` were not touched. `objects/legacy/cottage-low-seed.py` and
+`cottage-tiers-seed.py` are now frozen: both refuse to overwrite without `--force`, so the
+PNGs are the source. Sizes, anchors, spot rects and spec numbers are unchanged.
+
+- **Low thatch (`cottage-low.png`, `cottage-low-winter.png`):** the thatch below the ridge cap
+  is repainted on the same `thatch` ramp to match the shaped tall roof: a lit upper face
+  fading to the dark steps toward the eave, a lighter left and darker right, hips falling away
+  to dark steps at the silhouette, soft lumps (smooth noise, no dither), irregular broken
+  courses in short wavy runs with gaps, and a few short vertical straw strokes. The eave is
+  the tall one's: a dark band, a two row lit lip that rounds off at the ends, then one mid
+  dark and the deep shadow rows above the outline. Ridge cap, chimney and rows 105 down are
+  as before, except the rose, which now climbs onto the eave (a few leaves and two buds).
+- **Winter:** snow pixels stay on their ramp. The brown snag right of the chimney (the old
+  chimney shadow, dark outline pixels) is now shaded snow, the dithered snow right of the
+  ridge is smoothed, stray thatch specks and spikes in the snow and the floating moss clump
+  are gone, and the sparse odd rose pixels on the wall are one continuous bare vine with
+  three buds.
+- **Overlays:** chimney 2 and the plinth are redrawn as uneven fieldstone (varied courses,
+  stone widths, joint lines, lit top and left edges, shaded right and bottom; the cap, snow
+  and the plinth's doorstep gap are unchanged). The window box has four clear 2 by 2 blooms
+  (red, yellow, salmon, red) over a leaf row. The hatch has darker boards, a lit left jamb and
+  top edge and a shadowed sill under the lip. Winter files carry the same changes.
+
+Follow-ups: the low thatch lumps are a little blotchier than the tall roof's streaky look
+(a leaf-level pass if the owner wants it smoother); the wiring still waits. Review:
+`art-source/build/review/cottage-tiers-shape.png` (four tiers at 4x; top block before, bottom
+block after; each block spring over winter).
+
 ## Checks
 
 Stardew's zoom and UI scale settings are not checked here (from memory only); nothing in
