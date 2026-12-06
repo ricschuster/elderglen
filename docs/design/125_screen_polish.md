@@ -815,8 +815,8 @@ left). Rerun: `BASE_URL=... node scripts/playtest/keyframe-farm-yard.mjs <dir> <
   Today's game frame is the same within 0.5 points: the key frame and the game now agree.
 - **Gaps for the build:** (1) lights and saturation sit under the approved frame (over 0.8
   10 percent against 17, saturation 20 against 26): the grade (version 3) or the light colours
-  need a small lift, or the approved numbers were set by the old, regraded pixels; an owner
-  look decides. (2) The cottage's chimney and ridge reach the cliff fence at 3x, with no
+  need a small lift, or the approved numbers were set by the old, regraded pixels; accepted
+  as is by the owner 2026-12-06, no lift. (2) The cottage's chimney and ridge reach the cliff fence at 3x, with no
   strip of grass above the roof. (3) The north west tree stand still reads as one large mass
   (T3 follow up). (4) About a third of the litter still sits off an edge by this script's
   stricter test. (5) The HUD covers the east end of the yard (gap 7, later).
@@ -913,9 +913,7 @@ for the owner to approve before the village is built in it. Not art that ships.
 1. **The square:** packed earth (this frame, recommended: it reads as a place and keeps the
    road the lightest path); grass with the road only (today's map); or a paved square
    (Stardew, from memory, not checked; new art, needs a design).
-2. **The bridge:** the road crosses the river as plain path with the water's rounded ends,
-   so it reads as a ford or causeway. Keep the causeway for now (recommended), or a timber
-   bridge piece (Stardew, from memory, not checked; new art).
+2. **The bridge:** Decided 2026-12-06 (owner): a timber bridge over unbroken water.
 3. **Building variety:** every house is the farm cottage, tinted and flipped. Enough for
    the first village build (recommended), or a shape of its own for each building
    (Stardew, from memory, not checked), designed before the build.
@@ -924,3 +922,31 @@ for the owner to approve before the village is built in it. Not art that ships.
 5. **Village trees:** the farm's tree drawing does not reach the village's world, so this
    frame places the tree pictures by hand. The build needs the village's trees drawn the
    farm's way (with the clump pools); agree that as part of the village build.
+
+### Key frame 2: owner answers (2026-12-06)
+
+1. The square: packed earth, as drafted.
+2. The bridge: a timber bridge over unbroken water (BR1, below).
+3. Building variety: a shape of its own for each building; a design list comes before the
+   village build.
+4. Lights: the brighter village is accepted.
+5. Village trees: drawn the farm's way, as part of the village build.
+
+### BR1 built (2026-12-06)
+
+- **Picture:** `art-source/objects/bridge-road.png` (128 by 92, anchor bottom centre) and
+  its winter sibling `bridge-road-winter.png` (snow on both rails, post caps and the deck's
+  far edge), from `bridge-road-seed.py`. A clean seed, no shape pass yet (BR1b): planks
+  across the road, a far rail, a near rail with posts, a beam fascia and a dark water
+  shadow strip below the south edge. It spans the river's 7 tiles (112 px) plus half a tile
+  of bank each side, 80 px deep like the 5 row road.
+- **Sheet key:** `bridge-road-spring` (and the other seasons) in `art/buildings/buildings-<season>`,
+  exported with only the buildings list, not the whole `export_glimpse.py`.
+- **In the frame:** `keyframe-village.mjs` sets the crossing's 35 tiles (x 56 to 62, y 60 to
+  64) back to water in the in-memory map, so the river paints unbroken, then places the
+  picture with its far rail on the road's north edge (foot at y 1047), flat on the ground
+  under the figures. The game's map files are unchanged; walkability is not part of BR1.
+- **Look:** `art-source/build/review/br1-bridge-4x.png` (causeway left, bridge right). The
+  deck reads grey-tan after the grade: the shape pass should lift its warmth.
+- **Stats** (spread, over 0.8, saturation over 0.7): key frame 2 now 0.20, 19 percent, 13
+  percent (was 0.20, 23, 13): the narrower paved crossing took the lights down.
