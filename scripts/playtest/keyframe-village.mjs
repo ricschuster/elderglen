@@ -60,7 +60,12 @@ const ALL = process.env.KF_CAM === "all";
 // homes drawn in toward the square and the middle bridge, the Outpost and the Long Table kept
 // apart, the inner river unbroken under three stone bridges, homes on the square. The burrows
 // and the Outpost are stretched (nearest) to their proposed sizes as stand-ins.
-const TIGHT = process.env.KF_PLAN === "tight";
+// KF_LAYOUT=<file>: the same mock drawn from a layout JSON (the planner's "Copy layout":
+// lots, roads, square, exits, all in tiles) in place of the hard-coded tight plan.
+const LAYOUT = process.env.KF_LAYOUT
+  ? JSON.parse(fs.readFileSync(process.env.KF_LAYOUT, "utf8"))
+  : null;
+const TIGHT = process.env.KF_PLAN === "tight" || LAYOUT !== null;
 const VIEW = ALL
   ? { width: 120 * 16, height: 110 * 16 }
   : { width: 2050, height: 1210 };
@@ -159,204 +164,247 @@ if (!ALL) {
 
 // 2. The target: farm passes on, the map edited in memory, then a repaint.
 await start();
-const edits = await p.evaluate(async (TIGHT) => {
-  const ft = await import("/src/core/farmtypes.ts");
-  ft.FARM_TYPES.push({
-    ...ft.FARM_TYPES[0],
-    id: "kf-village",
-    map: "hearthwell",
-  });
-  const { mapFiles } = await import("/src/content/maps.ts");
-  const json = mapFiles.hearthwell;
-  const W = json.width;
-  const layer = (n) => json.layers.find((l) => l.name === n);
-  const ground = layer("ground").data;
-  const objects = layer("objects").data;
-  const markers = layer("markers").objects;
-  const hash = (x, y, s) => {
-    let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0;
-    h = Math.imul(h ^ (h >>> 13), 1274126177);
-    return ((h ^ (h >>> 16)) >>> 0) / 0x100000000;
-  };
-  // K2: the square as one rounded patch of packed earth (the earth painter gives it a
-  // wandering outline), the road crossing it stays the lightest path; a grass island in
-  // its north half for the square's oak, and grass corners, so no edge runs straight.
-  let paved = 0;
-  if (!TIGHT)
-    for (let y = 52; y <= 72; y++)
-      for (let x = 62; x <= 82; x++) {
-        const dx = (x + 0.5 - 72.5) / 8.6;
-        const dy = (y + 0.5 - 62) / 7.6;
-        const r = Math.hypot(dx, dy) + (hash(x, y, 7) - 0.5) * 0.18;
-        const island = Math.hypot(
-          (x + 0.5 - 75.5) / 2.2,
-          (y + 0.5 - 56.5) / 1.8,
-        );
-        const i = y * W + x;
-        if (ground[i] === 4) continue;
-        if (r < 1 && island > 1) {
-          if (ground[i] === 3) continue;
-          paved++;
-          ground[i] = 5;
-        } else if (island <= 1) ground[i] = 1;
-      }
-  // The road west of the bridge narrows from five rows to four, a grass verge on its
-  // south side (the library's doorstep on row 60 keeps its path).
-  let verge = 0;
-  if (!TIGHT)
-    for (let x = 34; x <= 55; x++) {
-      ground[64 * W + x] = 1;
-      verge++;
-    }
-  // BR1: the river runs unbroken at the middle crossing (x 56 to 62, y 60 to 64): the
-  // causeway tiles go back to water, and a timber bridge picture is placed over them below.
-  let wet = 0;
-  for (let y = 60; y <= 64; y++)
-    for (let x = 56; x <= 62; x++) {
-      ground[y * W + x] = 4;
-      wet++;
-    }
-  // The lot placeholders (wall, roof, door tiles) cleared where a cottage picture stands.
-  const lots = [[42, 66, 14, 10]];
-  for (const [x0, y0, w, h] of lots)
-    for (let y = y0; y < y0 + h; y++)
-      for (let x = x0; x < x0 + w; x++) objects[y * W + x] = 0;
-  // The map now carries note 127 (the town plan). The inn (65, 44, 14 by 10), the hall
-  // (75, 6, 20 by 10) the Outpost (97, 52, 12 by 8) and the library (17, 21, 10 by 8) lots are grassed in this frame only, so
-  // each picture stands clean (road and water tiles stay); the map JSON is untouched.
-  for (const [x0, y0, w, h] of [
-    [65, 44, 14, 10],
-    [75, 6, 20, 10],
-    [97, 52, 12, 8],
-    [17, 21, 10, 8],
-    [45, 82, 10, 8],
-    [44, 52, 10, 8],
-    [18, 52, 10, 8],
-    [39, 21, 10, 8],
-    [42, 66, 14, 10],
-    [35, 55, 6, 5],
-    [64, 80, 6, 5],
-    [66, 24, 6, 5],
-  ])
-    for (let y = y0; y < y0 + h; y++)
-      for (let x = x0; x < x0 + w; x++) {
-        objects[y * W + x] = 0;
-        if (ground[y * W + x] !== 4) ground[y * W + x] = 1;
-      }
-  // KF_PLAN=tight: every road and the old square back to grass, the inner river unbroken from
-  // the map's top edge to its bend (the bridges are pictures), then the tight plan's roads and
-  // a rounded square in front of the inn.
-  if (TIGHT) {
-    for (let i = 0; i < ground.length; i++)
-      if (ground[i] === 3 || ground[i] === 5) ground[i] = 1;
-    for (let y = 0; y <= 99; y++)
-      for (let x = 56; x <= 62; x++) ground[y * W + x] = 4;
-    const road = (x0, y0, x1, y1) => {
-      for (let y = y0; y <= y1; y++)
-        for (let x = x0; x <= x1; x++)
-          if (ground[y * W + x] !== 4) ground[y * W + x] = 3;
-    };
-    road(0, 60, 108, 64); // cart road, farm exit to the broken bridge
-    road(0, 58, 4, 59); // the farm exit's mouth
-    road(30, 44, 32, 109); // west avenue and south road
-    road(18, 44, 88, 46); // north street, down from row 30
-    road(51, 0, 53, 46); // mountain road, one tile east
-    road(86, 19, 88, 76); // island avenue, three tiles east
-    road(30, 76, 55, 77); // sawmill lane
-    road(30, 90, 70, 92); // south street
-    road(30, 108, 76, 109); // the bottom path
-    for (let y = 58; y <= 76; y++)
-      for (let x = 63; x <= 86; x++) {
-        const i = y * W + x;
-        if (ground[i] === 4) continue;
-        const r =
-          Math.hypot((x + 0.5 - 75) / 10.5, (y + 0.5 - 67) / 6.5) +
-          (hash(x, y, 7) - 0.5) * 0.18;
-        const island = Math.hypot(
-          (x + 0.5 - 75.5) / 1.8,
-          (y + 0.5 - 68.5) / 1.5,
-        );
-        if (island <= 1) ground[i] = 1;
-        else if (r < 1 && ground[i] !== 3) {
-          ground[i] = 5;
-          paved++;
-        }
-      }
-  }
-  // K5: a few clumps, not scattered trees: the square's oak, a stand on the north east
-  // corner of the square, one between the library and the river, birches south west.
-  const tightTrees = [
-    [75, 68, "oak"],
-    [64, 73, "oak"],
-    [66, 74, "birch"],
-    [63, 76, "oak"],
-    [84, 73, "oak"],
-    [82, 75, "birch"],
-    [91, 70, "oak"],
-    [93, 72, "birch"],
-    [96, 70, "oak"],
-    [36, 48, "oak"],
-    [38, 49, "birch"],
-    [25, 52, "oak"],
-    [23, 54, "birch"],
-    [26, 56, "oak"],
-  ];
-  const trees = TIGHT
-    ? tightTrees
-    : [
-        [75, 56, "oak"],
-        [68, 50, "oak"],
-        [70, 49, "oak"],
-        [66, 51, "birch"],
-        [69, 52, "oak"],
-        [48, 53, "oak"],
-        [50, 52, "oak"],
-        [51, 54, "birch"],
-        [64, 72, "birch"],
-        [66, 73, "birch"],
-        [63, 74, "oak"],
-      ];
-  for (const [x, y, kind] of trees)
-    markers.push({
-      id: 90000 + x * 100 + y,
-      name: "tree",
-      type: "tree",
-      x: x * 16 + 8,
-      y: y * 16 + 8,
-      width: 0,
-      height: 0,
-      rotation: 0,
-      visible: true,
-      properties: [{ name: "kind", type: "string", value: kind }],
+const edits = await p.evaluate(
+  async ([TIGHT, L]) => {
+    const ft = await import("/src/core/farmtypes.ts");
+    ft.FARM_TYPES.push({
+      ...ft.FARM_TYPES[0],
+      id: "kf-village",
+      map: "hearthwell",
     });
-  // The map registry read the file at start up: read Hearthwell again so the trees
-  // and the cleared lots count (private fields, reached from page JS only).
-  const { maps } = await import("/src/content/maps.ts");
-  const { FarmMap } = await import("/src/core/map.ts");
-  const tiers = maps.maps.get("hearthwell");
-  maps.maps.set(
-    "hearthwell",
-    tiers.map((_, t) => FarmMap.fromTiled(json, t)),
-  );
-  maps.variants.clear();
-  // The village's world was made at the new game, so the trees go into it (and the farm's)
-  // (grown, stage 5) as the game's own trees: the farm's tree pictures, canopy and shadow.
-  const st = window.__game.scene.getScene("farm").state;
-  window.__kfTrees = trees;
-  for (const world of [st, st.areas?.hearthwell])
-    for (const [x, y, kind] of trees) {
-      if (!world) continue;
-      world.trees.add(x, y, 5);
-      const t = world.trees.at(x, y);
-      if (t) t.kind = kind;
+    const { mapFiles } = await import("/src/content/maps.ts");
+    const json = mapFiles.hearthwell;
+    const W = json.width;
+    const layer = (n) => json.layers.find((l) => l.name === n);
+    const ground = layer("ground").data;
+    const objects = layer("objects").data;
+    const markers = layer("markers").objects;
+    const hash = (x, y, s) => {
+      let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0;
+      h = Math.imul(h ^ (h >>> 13), 1274126177);
+      return ((h ^ (h >>> 16)) >>> 0) / 0x100000000;
+    };
+    // K2: the square as one rounded patch of packed earth (the earth painter gives it a
+    // wandering outline), the road crossing it stays the lightest path; a grass island in
+    // its north half for the square's oak, and grass corners, so no edge runs straight.
+    let paved = 0;
+    if (!TIGHT)
+      for (let y = 52; y <= 72; y++)
+        for (let x = 62; x <= 82; x++) {
+          const dx = (x + 0.5 - 72.5) / 8.6;
+          const dy = (y + 0.5 - 62) / 7.6;
+          const r = Math.hypot(dx, dy) + (hash(x, y, 7) - 0.5) * 0.18;
+          const island = Math.hypot(
+            (x + 0.5 - 75.5) / 2.2,
+            (y + 0.5 - 56.5) / 1.8,
+          );
+          const i = y * W + x;
+          if (ground[i] === 4) continue;
+          if (r < 1 && island > 1) {
+            if (ground[i] === 3) continue;
+            paved++;
+            ground[i] = 5;
+          } else if (island <= 1) ground[i] = 1;
+        }
+    // The road west of the bridge narrows from five rows to four, a grass verge on its
+    // south side (the library's doorstep on row 60 keeps its path).
+    let verge = 0;
+    if (!TIGHT)
+      for (let x = 34; x <= 55; x++) {
+        ground[64 * W + x] = 1;
+        verge++;
+      }
+    // BR1: the river runs unbroken at the middle crossing (x 56 to 62, y 60 to 64): the
+    // causeway tiles go back to water, and a timber bridge picture is placed over them below.
+    let wet = 0;
+    for (let y = 60; y <= 64; y++)
+      for (let x = 56; x <= 62; x++) {
+        ground[y * W + x] = 4;
+        wet++;
+      }
+    // The lot placeholders (wall, roof, door tiles) cleared where a cottage picture stands.
+    const lots = [[42, 66, 14, 10]];
+    for (const [x0, y0, w, h] of lots)
+      for (let y = y0; y < y0 + h; y++)
+        for (let x = x0; x < x0 + w; x++) objects[y * W + x] = 0;
+    // The map now carries note 127 (the town plan). The inn (65, 44, 14 by 10), the hall
+    // (75, 6, 20 by 10) the Outpost (97, 52, 12 by 8) and the library (17, 21, 10 by 8) lots are grassed in this frame only, so
+    // each picture stands clean (road and water tiles stay); the map JSON is untouched.
+    for (const [x0, y0, w, h] of [
+      [65, 44, 14, 10],
+      [75, 6, 20, 10],
+      [97, 52, 12, 8],
+      [17, 21, 10, 8],
+      [45, 82, 10, 8],
+      [44, 52, 10, 8],
+      [18, 52, 10, 8],
+      [39, 21, 10, 8],
+      [42, 66, 14, 10],
+      [35, 55, 6, 5],
+      [64, 80, 6, 5],
+      [66, 24, 6, 5],
+    ])
+      for (let y = y0; y < y0 + h; y++)
+        for (let x = x0; x < x0 + w; x++) {
+          objects[y * W + x] = 0;
+          if (ground[y * W + x] !== 4) ground[y * W + x] = 1;
+        }
+    // KF_PLAN=tight: every road and the old square back to grass, the inner river unbroken from
+    // the map's top edge to its bend (the bridges are pictures), then the tight plan's roads and
+    // a rounded square in front of the inn.
+    if (TIGHT) {
+      for (let i = 0; i < ground.length; i++)
+        if (ground[i] === 3 || ground[i] === 5) ground[i] = 1;
+      for (let y = 0; y <= 99; y++)
+        for (let x = 56; x <= 62; x++) ground[y * W + x] = 4;
+      const road = (x0, y0, x1, y1) => {
+        for (let y = y0; y <= y1; y++)
+          for (let x = x0; x <= x1; x++)
+            if (ground[y * W + x] !== 4) ground[y * W + x] = 3;
+      };
+      // KF_LAYOUT: the roads and the exits' edge tiles from the layout, the square an ellipse
+      // in its box with the oak's grass island at its middle.
+      const sq = L
+        ? {
+            cx: L.square.x + L.square.w / 2,
+            cy: L.square.y + L.square.h / 2,
+            rx: L.square.w / 2,
+            ry: L.square.h / 2,
+          }
+        : { cx: 75, cy: 67, rx: 10.5, ry: 6.5 };
+      if (L)
+        for (const r of [...L.roads, ...L.exits])
+          road(r.x, r.y, r.x + r.w - 1, r.y + r.h - 1);
+      else {
+        road(0, 60, 108, 64); // cart road, farm exit to the broken bridge
+        road(0, 58, 4, 59); // the farm exit's mouth
+        road(30, 44, 32, 109); // west avenue and south road
+        road(18, 44, 88, 46); // north street, down from row 30
+        road(51, 0, 53, 46); // mountain road, one tile east
+        road(86, 19, 88, 76); // island avenue, three tiles east
+        road(30, 76, 55, 77); // sawmill lane
+        road(30, 90, 70, 92); // south street
+        road(30, 108, 76, 109); // the bottom path
+      }
+      for (let y = Math.floor(sq.cy - sq.ry); y <= sq.cy + sq.ry; y++)
+        for (let x = Math.floor(sq.cx - sq.rx); x <= sq.cx + sq.rx; x++) {
+          const i = y * W + x;
+          if (ground[i] === 4) continue;
+          const r =
+            Math.hypot((x + 0.5 - sq.cx) / sq.rx, (y + 0.5 - sq.cy) / sq.ry) +
+            (hash(x, y, 7) - 0.5) * 0.18;
+          const island = Math.hypot(
+            (x + 0.5 - sq.cx - 0.5) / 1.8,
+            (y + 0.5 - sq.cy - 1.5) / 1.5,
+          );
+          if (island <= 1) ground[i] = 1;
+          else if (r < 1 && ground[i] !== 3) {
+            ground[i] = 5;
+            paved++;
+          }
+        }
     }
-  return { paved, verge, wet, trees: trees.length };
-}, TIGHT);
+    // KF_LAYOUT: the map's mill wheel region (32 by 80, drawn from its bottom left) moved to
+    // the layout's sawmill, its foot one row under the sawmill's.
+    if (L) {
+      const wr = markers.find((o) => o.name === "mill-wheel");
+      if (wr) wr.y = (L.lots.sawmill.y + L.lots.sawmill.h + 1) * 16 - wr.height;
+    }
+    // K5: a few clumps, not scattered trees: the square's oak, a stand on the north east
+    // corner of the square, one between the library and the river, birches south west.
+    const tightTrees = [
+      [75, 68, "oak"],
+      [64, 73, "oak"],
+      [66, 74, "birch"],
+      [63, 76, "oak"],
+      [84, 73, "oak"],
+      [82, 75, "birch"],
+      [91, 70, "oak"],
+      [93, 72, "birch"],
+      [96, 70, "oak"],
+      [36, 48, "oak"],
+      [38, 49, "birch"],
+      [25, 52, "oak"],
+      [23, 54, "birch"],
+      [26, 56, "oak"],
+    ];
+    // KF_LAYOUT: the clumps kept off the lots, the roads and the square, the oak moved to the
+    // square's island.
+    const inBox = (x, y, r) =>
+      x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
+    const layoutTrees = L
+      ? [
+          [
+            Math.floor(L.square.x + L.square.w / 2),
+            Math.floor(L.square.y + L.square.h / 2 + 1),
+            "oak",
+          ],
+          ...tightTrees.filter(
+            ([x, y]) =>
+              !Object.values(L.lots).some((r) => inBox(x, y, r)) &&
+              !L.roads.some((r) => inBox(x, y, r)) &&
+              !inBox(x, y, L.square),
+          ),
+        ]
+      : null;
+    const trees = TIGHT
+      ? (layoutTrees ?? tightTrees)
+      : [
+          [75, 56, "oak"],
+          [68, 50, "oak"],
+          [70, 49, "oak"],
+          [66, 51, "birch"],
+          [69, 52, "oak"],
+          [48, 53, "oak"],
+          [50, 52, "oak"],
+          [51, 54, "birch"],
+          [64, 72, "birch"],
+          [66, 73, "birch"],
+          [63, 74, "oak"],
+        ];
+    for (const [x, y, kind] of trees)
+      markers.push({
+        id: 90000 + x * 100 + y,
+        name: "tree",
+        type: "tree",
+        x: x * 16 + 8,
+        y: y * 16 + 8,
+        width: 0,
+        height: 0,
+        rotation: 0,
+        visible: true,
+        properties: [{ name: "kind", type: "string", value: kind }],
+      });
+    // The map registry read the file at start up: read Hearthwell again so the trees
+    // and the cleared lots count (private fields, reached from page JS only).
+    const { maps } = await import("/src/content/maps.ts");
+    const { FarmMap } = await import("/src/core/map.ts");
+    const tiers = maps.maps.get("hearthwell");
+    maps.maps.set(
+      "hearthwell",
+      tiers.map((_, t) => FarmMap.fromTiled(json, t)),
+    );
+    maps.variants.clear();
+    // The village's world was made at the new game, so the trees go into it (and the farm's)
+    // (grown, stage 5) as the game's own trees: the farm's tree pictures, canopy and shadow.
+    const st = window.__game.scene.getScene("farm").state;
+    window.__kfTrees = trees;
+    for (const world of [st, st.areas?.hearthwell])
+      for (const [x, y, kind] of trees) {
+        if (!world) continue;
+        world.trees.add(x, y, 5);
+        const t = world.trees.at(x, y);
+        if (t) t.kind = kind;
+      }
+    return { paved, verge, wet, trees: trees.length };
+  },
+  [TIGHT, LAYOUT],
+);
 await go();
 await p.evaluate(() => window.__game.loop.sleep());
 
 const report = await p.evaluate(
-  async ([bridgeMock, KF_BRIDGE, KF_HALL, TIGHT]) => {
+  async ([bridgeMock, KF_BRIDGE, KF_HALL, TIGHT, L]) => {
     const g = window.__game;
     const s = g.scene.getScene("farm");
     const { footShadow } = await import("/src/scenes/shadows.ts");
@@ -392,7 +440,6 @@ const report = await p.evaluate(
       if (/^(lil|rock-boulder|stump|log-hollow)/.test(key(o)))
         o.visible = false;
     for (const o of litter) o.visible = false;
-
     // A recoloured copy of a picture: the light cob wall pixels (light, low saturation, warm)
     // tinted, the rest kept. Our own cottage art, a tint the build could do as a palette swap.
     const recolour = (src, name, tint, flip) => {
@@ -674,24 +721,46 @@ const report = await p.evaluate(
         if (!g.textures.exists(k)) return;
         place(k, x0 * 16 + (w * scale) / 2, foot * 16, shadow).setScale(scale);
       };
-      lot("library-spring", 20, 44, 160, 1, 142);
-      lot("burrow-young-spring", 33, 44, 96, 4 / 3, 100);
-      lot("smithy-spring", 41, 44, 160, 1, 150);
-      lot("hatter-spring", 34, 60, 160, 1, 150);
-      lot("store-spring", 45, 60, 160, 1, 150);
-      lot("burrow-gardener-spring", 63, 60, 96, 4 / 3, 100);
-      lot("inn-spring", 71, 60, 238, 1, 200);
-      lot("burrow-retired-spring", 89, 60, 96, 4 / 3, 100);
-      lot("outpost-spring", 97, 60, 179, 1.08, 190);
-      if (g.textures.exists("sawmill-spring"))
-        place("sawmill-spring", 49 * 16 + 8, 76 * 16, 144);
-      if (g.textures.exists("healer-spring"))
+      // KF_LAYOUT: lot key, picture key, drawn width, scale, shadow width.
+      const pics = [
+        ["library", "library-spring", 160, 1, 142],
+        ["burrow-young", "burrow-young-spring", 96, 4 / 3, 100],
+        ["smithy", "smithy-spring", 160, 1, 150],
+        ["hatter", "hatter-spring", 160, 1, 150],
+        ["general-store", "store-spring", 160, 1, 150],
+        ["burrow-gardener", "burrow-gardener-spring", 96, 4 / 3, 100],
+        ["inn", "inn-spring", 238, 1, 200],
+        ["burrow-retired", "burrow-retired-spring", 96, 4 / 3, 100],
+        ["outpost", "outpost-spring", 179, 1.08, 190],
+        ["healer", "healer-spring", 159, 1, 120],
+      ];
+      const fixed = {
+        library: [20, 44],
+        "burrow-young": [33, 44],
+        smithy: [41, 44],
+        hatter: [34, 60],
+        "general-store": [45, 60],
+        "burrow-gardener": [63, 60],
+        inn: [71, 60],
+        "burrow-retired": [89, 60],
+        outpost: [97, 60],
+      };
+      for (const [id, k, w, sc, sh] of pics) {
+        const r = L?.lots[id];
+        if (r) lot(k, r.x, r.y + r.h, w, sc, sh);
+        else if (fixed[id]) lot(k, ...fixed[id], w, sc, sh);
+      }
+      if (!L && g.textures.exists("healer-spring"))
         place("healer-spring", 50 * 16 + 8, 90 * 16, 120);
-      if (g.textures.exists("mill-wheel-spring-0")) {
+      const mill = L?.lots.sawmill ?? { x: 42, y: 66, w: 14, h: 10 };
+      const millFoot = mill.y + mill.h;
+      if (g.textures.exists("sawmill-spring"))
+        place("sawmill-spring", (mill.x + 7.5) * 16, millFoot * 16, 144);
+      if (!L && g.textures.exists("mill-wheel-spring-0")) {
         const wheel = s.add
-          .image(56 * 16, 77 * 16, "mill-wheel-spring-0")
+          .image(56 * 16, (millFoot + 1) * 16, "mill-wheel-spring-0")
           .setOrigin(32 / 64, 1)
-          .setDepth(sortDepth(77 * 16));
+          .setDepth(sortDepth((millFoot + 1) * 16));
         ui.ignore(wheel);
       }
     }
@@ -703,7 +772,7 @@ const report = await p.evaluate(
     // hall's foot row, note 127 forecourt 77, 16) and the wing flush to its west: the wing
     // picture (centred 40 px west of its right edge) ends 22 px inside the hall picture's left
     // edge, same foot row, a little lower than the hall.
-    const HX = (TIGHT ? 87.5 : 85.5) * 16;
+    const HX = (L ? L.lots.hall.x + 10.5 : TIGHT ? 87.5 : 85.5) * 16;
     const courtKey = `long-table-forecourt-${KF_HALL}-spring`;
     if (g.textures.exists(courtKey))
       place(courtKey, HX, 19 * 16).setDepth(DEPTH.decal + 1);
@@ -748,8 +817,14 @@ const report = await p.evaluate(
       bridge = true;
     }
     // KF_PLAN=tight: the same stone humpback over the north street and the south street.
+    // KF_LAYOUT: one over every road that crosses the river (x 56 to 62), bar the middle one.
+    const tops = L
+      ? L.roads
+          .filter((r) => r.x <= 56 && r.x + r.w >= 63 && r.y * 16 - 2 !== 958)
+          .map((r) => r.y * 16 - 2)
+      : [44 * 16 - 2, 90 * 16 - 2];
     if (TIGHT && g.textures.exists("bridge-arch-spring"))
-      for (const top of [44 * 16 - 2, 90 * 16 - 2])
+      for (const top of tops)
         place("bridge-arch-spring", 59.5 * 16, top + 108).setDepth(
           DEPTH.decal + 1,
         );
@@ -757,25 +832,72 @@ const report = await p.evaluate(
     // the hall road, a water butt at the library's corner.
     // KF_PLAN=tight: lamps at both bridge ends and the square's east corners, two benches
     // and flower clumps round the square's oak.
-    for (const [k, x, y] of TIGHT
+    const sqL = L?.square;
+    for (const [k, x, y] of sqL
       ? [
           ["light-wood-lamp-post", 55 * 16 + 2, 59 * 16 + 14],
           ["light-wood-lamp-post", 63 * 16 + 2, 59 * 16 + 14],
-          ["light-wood-lamp-post", 63 * 16 + 2, 65 * 16 + 4],
-          ["light-wood-lamp-post", 85 * 16 + 2, 59 * 16 + 14],
-          ["light-wood-lamp-post", 85 * 16 + 2, 65 * 16 + 4],
-          ["furniture-harvest-bench", 72 * 16, 70 * 16],
-          ["furniture-harvest-bench", 79 * 16, 70 * 16],
-          ["ground-decor-spring-flowers-mixed", 74 * 16, 70 * 16],
-          ["ground-decor-spring-flowers-pink", 77 * 16, 70 * 16 + 4],
-          ["ground-decor-spring-flowers-yellow-a", 73 * 16, 67 * 16],
-          ["water-butt-spring", 44 * 16 + 10, 59 * 16 + 14],
+          ["light-wood-lamp-post", sqL.x * 16 + 2, sqL.y * 16 + 14],
+          [
+            "light-wood-lamp-post",
+            (sqL.x + sqL.w - 1) * 16 + 2,
+            sqL.y * 16 + 14,
+          ],
+          [
+            "light-wood-lamp-post",
+            (sqL.x + 1) * 16 + 2,
+            (sqL.y + sqL.h - 2) * 16,
+          ],
+          [
+            "light-wood-lamp-post",
+            (sqL.x + sqL.w - 2) * 16 + 2,
+            (sqL.y + sqL.h - 2) * 16,
+          ],
+          [
+            "furniture-harvest-bench",
+            (sqL.x + sqL.w / 2 - 3.5) * 16,
+            (sqL.y + sqL.h / 2 + 3) * 16,
+          ],
+          [
+            "furniture-harvest-bench",
+            (sqL.x + sqL.w / 2 + 3.5) * 16,
+            (sqL.y + sqL.h / 2 + 3) * 16,
+          ],
+          [
+            "ground-decor-spring-flowers-mixed",
+            (sqL.x + sqL.w / 2 - 1) * 16,
+            (sqL.y + sqL.h / 2 + 3) * 16,
+          ],
+          [
+            "ground-decor-spring-flowers-pink",
+            (sqL.x + sqL.w / 2 + 2) * 16,
+            (sqL.y + sqL.h / 2 + 3) * 16 + 4,
+          ],
+          [
+            "ground-decor-spring-flowers-yellow-a",
+            (sqL.x + sqL.w / 2 - 2) * 16,
+            (sqL.y + sqL.h / 2) * 16,
+          ],
         ]
-      : [
-          ["light-wood-lamp-post", 64 * 16 + 2, 59 * 16 + 14],
-          ["light-wood-lamp-post", 64 * 16 + 2, 65 * 16 + 4],
-          ["water-butt-spring", 46 * 16 + 10, 59 * 16 + 14],
-        ])
+      : TIGHT
+        ? [
+            ["light-wood-lamp-post", 55 * 16 + 2, 59 * 16 + 14],
+            ["light-wood-lamp-post", 63 * 16 + 2, 59 * 16 + 14],
+            ["light-wood-lamp-post", 63 * 16 + 2, 65 * 16 + 4],
+            ["light-wood-lamp-post", 85 * 16 + 2, 59 * 16 + 14],
+            ["light-wood-lamp-post", 85 * 16 + 2, 65 * 16 + 4],
+            ["furniture-harvest-bench", 72 * 16, 70 * 16],
+            ["furniture-harvest-bench", 79 * 16, 70 * 16],
+            ["ground-decor-spring-flowers-mixed", 74 * 16, 70 * 16],
+            ["ground-decor-spring-flowers-pink", 77 * 16, 70 * 16 + 4],
+            ["ground-decor-spring-flowers-yellow-a", 73 * 16, 67 * 16],
+            ["water-butt-spring", 44 * 16 + 10, 59 * 16 + 14],
+          ]
+        : [
+            ["light-wood-lamp-post", 64 * 16 + 2, 59 * 16 + 14],
+            ["light-wood-lamp-post", 64 * 16 + 2, 65 * 16 + 4],
+            ["water-butt-spring", 46 * 16 + 10, 59 * 16 + 14],
+          ])
       if (g.textures.exists(k)) place(k, x, y, 12);
 
     // K5: the tree clumps. The village's trees do not reach the farm's tree drawing from
@@ -785,6 +907,20 @@ const report = await p.evaluate(
     for (const [tx, ty, kind] of window.__kfTrees ?? []) {
       const k = `tree-${kind}-grown-spring`;
       if (!g.textures.exists(k)) continue;
+      if (TIGHT) {
+        place(k, (tx + 0.5) * 16, (ty + 1) * 16, 0);
+        const sk = footShadowKey(s, "tree", 48, {
+          x: (tx + 0.5) * 16,
+          y: (ty + 1) * 16 + 2,
+        });
+        ui.ignore(
+          s.add
+            .image((tx + 0.5) * 16, (ty + 1) * 16 + 2, sk)
+            .setDepth(DEPTH.decal),
+        );
+        treesPlaced++;
+        continue;
+      }
       // ST1b: no tree marker on the general store's lot (44 to 53, 52 to 59): its crown showed
       // as a dark outline over the mound. Dropped in the frame only, the map json is untouched.
       if (tx >= 44 && tx <= 53 && ty >= 52 && ty <= 59) continue;
@@ -851,7 +987,7 @@ const report = await p.evaluate(
       treesPlaced,
     };
   },
-  [bridgeMock, KF_BRIDGE, KF_HALL, TIGHT],
+  [bridgeMock, KF_BRIDGE, KF_HALL, TIGHT, LAYOUT],
 );
 console.log(JSON.stringify({ edits, report }));
 fs.writeFileSync(`${out}/compose.json`, JSON.stringify({ edits, report }));
