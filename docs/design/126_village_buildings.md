@@ -426,4 +426,3 @@ Review picture (not committed): `art-source/build/review/lt2c-long-table-3x.png`
   oak (75, 56) and the key frame's tree clumps (68 to 70, 49 to 52) lie on or at the lot and
   need the town build's tree plan; the front roof and porch roof share one slate
   teal and read heavy under the bright turf.
-
