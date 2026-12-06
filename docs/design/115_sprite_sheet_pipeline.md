@@ -225,3 +225,19 @@ the sheets do not give them: the tile strip, the player, the people, the animals
 and the map, ambient and shadow canvases. The export script and `npm run art:seed` are deleted with
 `--verify` (it needs the painters). Proof: the set of 3876 texture keys (random-id canvases aside) and
 every size after the farm scene starts was the same before and after.
+
+Package I1, the tool icons, structure pass (2026-12-05): all 51 icons of `items-tools` redrawn in the
+version 10 palette, top left light, a dark outline per part, written by
+`art-source/icons-tools/tools-seed.py` (one `icon-<key>.png` per key beside it, 16 by 16; it refuses
+to overwrite without `--force`; the shape pass I1b edits the PNGs and freezes it).
+`scripts/art/export_glimpse.py` (`tool_icons`) packs them into `art/items/items-tools.png` with the
+same keys and order, on the `home` palette, so no scene code changed.
+`art-source/icons-tools/tools-review.py` writes `art-source/build/review/i1-tools-8x.png` (old beside
+new). Tiers part by metal ramp: basic `stone`, copper `amber`, steel and iron `silver`, gold `gold`,
+Hearthsilver `sage`; handles `timber`. For I1b to fix: the hoe heads read as round blobs (give them
+a flat blade with a clear edge); the axe heads are plain wedges (add a bit and a bevel); watering
+cans are a squat body (a taller body, a longer spout, the water band is a placeholder); the rods and
+the hazel switch outline to near black at one pixel wide (lighten the line); the tangled line is
+a pink scribble; the glint lure and magpie hook hooks are untidy; the slings and the heavy tapper
+are heavy and dark; the pickaxe heads are fat arches; weapon families (switch, rolling pin, sling)
+were guessed from their names and the combat families.
