@@ -155,20 +155,17 @@ def door_round(c, cx, base, body, hi, lo, frame=("timber", 2)):
         for x in range(cx - R, cx + R + 1):
             if inside(x, y, R):
                 k = (x - (cx - R)) % 5
-                s = lo if k == 4 else hi if k == 0 else body
-                c.put(x, y, body[0] if False else "paint" if False else s[0], s[1]) if isinstance(s, tuple) else None
-    # hinge bands (iron) and rivets
+                col = lo if k == 4 else hi if k == 0 else body
+                c.put(x, y, *col)
     for yy in (cy - 4, cy + 7):
-        for x in range(cx - R, cx - 2):
+        for x in range(cx - R, cx - 1):
             if inside(x, yy, R):
                 c.put(x, yy, "stone", 1)
                 c.put(x, yy + 1, "stone", 0)
         c.put(cx - R + 1, yy, "stone", 3)
         c.put(cx - 4, yy, "stone", 3)
-    # the ring pull
     c.ring(cx + 5, cy + 3, 2.4, "stone", 4)
     c.put(cx + 5, cy + 1, "stone", 0)
-    # the step
     c.rect(cx - R - 2, base + 1, cx + R + 2, base + 2, "stone", 3)
     c.rect(cx - R - 2, base + 3, cx + R + 2, base + 3, "stone", 1)
 
@@ -423,27 +420,6 @@ def mound(c, cx, half, top, shoulder, face_top, base, footing=True, windows=()):
 BW, BH = 112, 104
 
 
-def burrow_base(seed, door_col, chim_x, win=True):
-    c = C(BW, BH, seed)
-    c.rect(0, 0, 0, 0, "grass", 3)
-    c.a[:] = 0
-    mound(c, 56, 49, 14, 50, 60, 85, windows=[])
-    if win:
-        window_round(c, 24, 70)
-        window_round(c, 88, 70)
-    chimney(c, chim_x, 3, 36)
-    door_round(c, 56, 85, *door_col)
-    return c
-
-
-def door_cols(ramp, body, hi, lo):
-    return (((ramp, body)), ((ramp, hi)), ((ramp, lo)))
-
-
-def fix_door():
-    pass
-
-
 def gardener():
     c = C(BW, BH, 11)
     mound(c, 56, 49, 14, 50, 60, 84, windows=[])
@@ -552,11 +528,6 @@ def young():
 
 
 # ---- shopfronts ------------------------------------------------------------------------
-def shop_canvas(tw, th, extra, seed):
-    w, h = tw * 16 + 16, th * 16 + extra
-    return C(w, h, seed)
-
-
 def front_door(c, x, base, w, hgt, body, hi, lo, glass_top=True):
     c.rect(x - 2, base - hgt - 2, x + w + 1, base, "post", 0)
     c.rect(x - 1, base - hgt - 1, x + w, base, "post", 2)
@@ -874,8 +845,6 @@ def inn():
     c.rect(185, 215, 207, 217, "post", 4)
     c.rect(185, 217, 207, 217, "post", 1)
     sack(c, 208, 216, 10, 14, "cream", 3)
-    for mx in (181, 211):
-        pass
     barrel(c, 222, 218, 10, 13)
     c.rect(219, 214, 231, 216, "post", 4)
     c.rect(219, 216, 231, 216, "post", 1)
@@ -966,49 +935,10 @@ def sawmill():
     c.disc(wcx, wcy, 2, "stone", 3)
     for k in range(9):  # foam where the paddles meet the water
         c.put(wcx - 9 + k * 2, wcy + wr + 1 + (k % 2), "water", 7)
-    # the family burrow's round door? a smaller one on the mound's right face, and its peg
-    door_round(c, 176, 150, ("cloth", 2), ("cloth", 3), ("cloth", 1)) if False else None
     hat_peg(c, 14, 126 - 4, 2)
     bracket_sign(c, 40, 100 + 28, "wide", ("post", 3), ("post", 4), 14, ("cloth", 3))
     c.outline()
     return c
-
-
-# ---- the door helper takes (ramp, step) colours; wrap to fix the signature ------------------
-_door_round = door_round
-
-
-def door_round(c, cx, base, body, hi, lo, frame=("timber", 2)):  # noqa: F811
-    R = 10
-    cy = base - 14
-    top = cy - R
-
-    def inside(x, y, rr):
-        return abs(x - cx) <= rr and (y >= cy or (x - cx) ** 2 + (y - cy) ** 2 <= rr * rr + rr * 0.6)
-
-    for y in range(top - 3, base + 1):
-        for x in range(cx - R - 3, cx + R + 4):
-            if inside(x, y, R + 2):
-                c.put(x, y, "timber", 0)
-            if inside(x, y, R + 1):
-                c.put(x, y, "timber", frame[1] if x > cx - R else 3)
-    for y in range(top, base + 1):
-        for x in range(cx - R, cx + R + 1):
-            if inside(x, y, R):
-                k = (x - (cx - R)) % 5
-                col = lo if k == 4 else hi if k == 0 else body
-                c.put(x, y, *col)
-    for yy in (cy - 4, cy + 7):
-        for x in range(cx - R, cx - 1):
-            if inside(x, yy, R):
-                c.put(x, yy, "stone", 1)
-                c.put(x, yy + 1, "stone", 0)
-        c.put(cx - R + 1, yy, "stone", 3)
-        c.put(cx - 4, yy, "stone", 3)
-    c.ring(cx + 5, cy + 3, 2.4, "stone", 4)
-    c.put(cx + 5, cy + 1, "stone", 0)
-    c.rect(cx - R - 2, base + 1, cx + R + 2, base + 2, "stone", 3)
-    c.rect(cx - R - 2, base + 3, cx + R + 2, base + 3, "stone", 1)
 
 
 # ---- kit sheet ---------------------------------------------------------------------------
@@ -1033,11 +963,6 @@ def font(size):
         if os.path.exists(p):
             return ImageFont.truetype(p, size)
     return ImageFont.load_default()
-
-
-def shadowed(img):
-    """Paste a soft contact shadow under a sprite: its alpha shifted down 3 px, in grass dark."""
-    return img
 
 
 def place(sheet, img, x, y, shadow_col=None):
