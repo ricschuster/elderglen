@@ -1001,6 +1001,21 @@ the other Brimmer mounds.
   1x; the handle pokes out a little right of the hump; the winter mound body is a flat frosted
   teal (as the store).
 
+### Built: BY1c young adults' burrow fix pass (2026-12-06)
+
+- **Files:** `art-source/objects/burrow-young-shape-pass.py` (edited and rerun; size 96 by 88,
+  anchor (56, 87), door x 56 unchanged). Review pictures (not committed):
+  `by1c-burrow-young-3x.png` and `by1c-keyframe.png` (`KF_CAM=burrowyoung`).
+- **Mound:** the two tall humps (read as bushes) are now one broad, low turf hill with a soft
+  double crown and a gentle saddle, wider than tall, rounder profile, short rounded tufts with no
+  spiky crown, the valley crease softened and the store's colours, wildflowers and fringe kept.
+  Winter is a rounded snow cap over the frosted teal. The chimney moved up to stand clear of the
+  crown. The earth face is taller, so the door and windows sit in the hill; the earth stones moved
+  off the windows.
+- **Windows:** smooth stone rings shaded by angle (lit upper left), no notches, so they no longer
+  read as cogs.
+- **Sack on the cart:** a flared tied top, a rope tie, a lit left and a shade side.
+
 ### Built: BR1 retired burrow seed (2026-12-06)
 
 - **Files:** `art-source/objects/burrow-retired-seed.py` (FROZEN = False; the shape pass BR1b
