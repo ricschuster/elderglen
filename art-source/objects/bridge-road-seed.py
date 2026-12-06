@@ -11,7 +11,8 @@ shadow strip on the water below it. Anchor: the bottom centre (64, 91).
 A clean seed for the shape pass (BR1b): the rail is straight and the planks even, on
 purpose. Run once from art-source/:
     python3 objects/bridge-road-seed.py
-After the shape pass the PNGs are the source and this script is frozen.
+After the shape pass (BR1b, 2026-12-06) the PNGs are the source and this script is frozen:
+it refuses to write over them unless --force.
 """
 import os
 import sys
@@ -117,6 +118,9 @@ for xx in range(W):
             if a[y, xx] == 0:
                 put(xx, y, "water", step)
 
+for _n in ("bridge-road.png", "bridge-road-winter.png"):
+    if os.path.exists(os.path.join(HERE, _n)) and "--force" not in sys.argv:
+        sys.exit(f"{_n} exists; it is the source now (use --force to reseed)")
 px.write_indexed(a, os.path.join(HERE, "bridge-road.png"))
 
 # Winter sibling: snow on the rail tops, post caps and the deck's lit edges.
