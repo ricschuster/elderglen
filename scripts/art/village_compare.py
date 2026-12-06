@@ -3,7 +3,7 @@ on one ground line at one scale over a 16 px tile grid, its door foot marked, a 
 winter row. Reads the source pictures under art-source/objects/ and the anchors from
 export_glimpse.py's BUILDINGS list, so it follows the art as it changes.
 
-    python3 scripts/art/village_compare.py [--scale 2] [--out art-source/build/review/village-compare.png]
+    python3 scripts/art/village_compare.py [--scale 2] [--no-grid] [--out art-source/build/review/village-compare.png]
 """
 
 import os
@@ -63,6 +63,7 @@ def row(items, season, pal):
 
 
 def main():
+    grid = "--no-grid" not in sys.argv
     scale = int(sys.argv[sys.argv.index("--scale") + 1]) if "--scale" in sys.argv else 2
     out = (sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv
            else os.path.join(ROOT, "art-source", "build", "review", "village-compare.png"))
@@ -82,15 +83,15 @@ def main():
         part = Image.fromarray(img).resize((img.shape[1] * scale, img.shape[0] * scale), Image.NEAREST)
         sheet.paste(part, (0, (y + label_h) * scale))
         oy = (y + label_h) * scale
-        # tile grid, faint, over the whole row
-        for gx in range(0, img.shape[1] + 1, TILE):
+        # tile grid, faint, over the whole row (off with --no-grid)
+        for gx in (range(0, img.shape[1] + 1, TILE) if grid else ()):
             draw.line([(gx * scale, oy), (gx * scale, oy + img.shape[0] * scale)], fill=(0, 0, 0, 40))
-        for gy in range(0, img.shape[0] + 1, TILE):
+        for gy in (range(0, img.shape[0] + 1, TILE) if grid else ()):
             draw.line([(0, oy + gy * scale), (img.shape[1] * scale, oy + gy * scale)], fill=(0, 0, 0, 40))
         # ground line
         gl = oy + (ground) * scale
         draw.line([(0, gl), (img.shape[1] * scale, gl)], fill=(255, 230, 120, 255), width=1)
-        draw.text((4, y * scale + 2), f"{season}: one ground line, 16 px grid, red tick = door foot", fill=(255, 255, 255, 255))
+        draw.text((4, y * scale + 2), f"{season}: one ground line, {'16 px grid, ' if grid else ''}red tick = door foot", fill=(255, 255, 255, 255))
         for key, dx, left, w in doors:
             cx = dx * scale + scale // 2
             draw.polygon([(cx - 4, gl + 10), (cx + 4, gl + 10), (cx, gl + 2)], fill=(220, 40, 40, 255))
