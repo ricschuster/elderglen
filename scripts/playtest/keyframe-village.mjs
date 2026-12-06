@@ -52,6 +52,13 @@ const KF_HALL = process.env.KF_HALL === "restored" ? "restored" : "ruined";
 // KF_CAM=burrowgardener moves it to the gardener's burrow (lot x 66 to 71, y 24 to 28, door (69, 28)).
 // KF_CAM=burrowretired moves it to the retired couple's burrow (lot x 64 to 69, y 80 to 84, door (67, 84)).
 // KF_CAM=inn moves it to the inn (lot x 65 to 78, y 44 to 53) on the square's north edge.
+// KF_CAM=all frames the whole map (120 by 110 tiles) with every building picture on its lot,
+// no HUD, one screen pixel a world pixel (a larger window never reaches the farm scene; scale
+// the picture up nearest neighbour instead); the "today" frame is skipped.
+const ALL = process.env.KF_CAM === "all";
+const VIEW = ALL
+  ? { width: 120 * 16, height: 110 * 16 }
+  : { width: 2050, height: 1210 };
 const CENTRE =
   process.env.KF_CAM === "hall"
     ? [1368, 210]
@@ -85,7 +92,7 @@ let p;
 const start = async () => {
   ({ b, p } = await launch({
     fresh: true,
-    context: { viewport: { width: 2050, height: 1210 } },
+    context: { viewport: VIEW },
   }));
   for (let i = 0; i < 40; i++) {
     if (
@@ -118,24 +125,32 @@ const go = async () => {
 let tick = 0;
 const shot = async (name) => {
   await p.evaluate(
-    ([cx, cy, t]) => {
+    ([cx, cy, t, all]) => {
       const g = window.__game;
-      const cam = g.scene.getScene("farm").cameras.main;
+      const s = g.scene.getScene("farm");
+      const cam = s.cameras.main;
       cam.stopFollow();
-      cam.centerOn(cx, cy);
+      if (all) {
+        cam.removeBounds();
+        cam.setZoom(1);
+        cam.centerOn(960, 880);
+        s.cameras.cameras[1].visible = false;
+      } else cam.centerOn(cx, cy);
       g.loop.step(performance.now() + t);
     },
-    [...CENTRE, (tick += 16)],
+    [...CENTRE, (tick += 16), ALL],
   );
   await p.screenshot({ path: `${out}/${name}` });
 };
 
-// 1. Today.
-await start();
-await go();
-await p.evaluate(() => window.__game.loop.sleep());
-await shot("today.png");
-await b.close();
+// 1. Today (not in the whole map mode).
+if (!ALL) {
+  await start();
+  await go();
+  await p.evaluate(() => window.__game.loop.sleep());
+  await shot("today.png");
+  await b.close();
+}
 
 // 2. The target: farm passes on, the map edited in memory, then a repaint.
 await start();
