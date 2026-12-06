@@ -798,3 +798,72 @@ left). Rerun: `BASE_URL=... node scripts/playtest/keyframe-farm-yard.mjs <dir> <
   strip of grass above the roof. (3) The north west tree stand still reads as one large mass
   (T3 follow up). (4) About a third of the litter still sits off an edge by this script's
   stricter test. (5) The HUD covers the east end of the yard (gap 7, later).
+
+## Key frame 2: the village (draft, 2026-12-05)
+
+The second key frame (B, priority item 5): a target picture of the village in the new art,
+for the owner to approve before the village is built in it. Not art that ships.
+
+- **Place and view:** Hearthwell around the town square (note 77: square x 64 to 80, y 54
+  to 70), the camera centred on world pixel (960, 970) so the library (lot x 36 to 46) on
+  the west bank, the river with the middle bridge and the square to the east are in one
+  screen; spring, 10:00, sunny, 3x (`worldZoom` 100), window 2050 by 1210, hints off. The
+  HUD stays as today.
+- **Built from real game frames,** as key frame 1: every piece is our own art and each
+  change is something the build can do. The trick is that the village is painted by the
+  farm's own version 10 passes: in the page, the farm type list gets one more entry naming
+  Hearthwell, so every pass gated on `isFarmMap` (ground, path and water edges, meadow,
+  colour v3) paints the village; the map json held in memory is edited before the repaint.
+  Nothing in the game's files changes.
+- **K1, colour:** version 3, from the game's own ramps (no regrade).
+- **K2, ground shapes:** the square becomes one rounded patch of packed earth with a
+  wandering outline (the earth painter's), the road crossing it stays the lightest path; the
+  road west of the bridge narrows from five rows to four with a grass verge.
+- **K3, detail bunched:** the litter gathers in eight small clumps at edges (library foot,
+  square rim, river banks, road verge); open grass and the square rest.
+- **K4, shadows:** cottages, props and trees carry the game's foot and crown shadows.
+- **K5, fewer, bolder masses:** four tree clumps (an oak on the square, a stand on the
+  square's north west, one between the library and the river, birches south west), not
+  scattered trees.
+- **K6, woods floor:** no edge woods in this view; open for a view that has them.
+- **Buildings:** the farm cottage pictures in the thatch on cob style (v10), recoloured and
+  placed on the lots, never drawn new: the library is the two storey cottage with its cob
+  washed pale ochre; the sawmill is the low cottage turned round, its cob a dusty rose, with
+  the farm's woodpile and a felled stump in its yard.
+- **Deliverables:** `art-source/build/review/keyframe-village.png`, its grey copy
+  (`-values`) and today's frame beside it (`-before-after`, today left). Rerun:
+  `BASE_URL=... node scripts/playtest/keyframe-village.mjs <dir>`, then
+  `python3 scripts/art/keyframe_village.py <dir>`.
+- **Stats** (value spread, over value 0.8, over saturation 0.7): village today 0.14, 6
+  percent, 10 percent; key frame 2 0.20, 23 percent, 13 percent; key frame 1 approved 0.21,
+  17 percent, 26 percent (step 6 game frame 0.21, 10, 20). The lights run high because the
+  wide road and the earth square are the lightest ground; the saturation runs low because
+  the view has little shade (no edge woods, few trees).
+
+| Change | System that would build it |
+| --- | --- |
+| Version 10 ground, path, water edges, meadow and colour v3 on the village | the `isFarmMap` gates in `art-terrain.ts` and `art-structures.ts` widened to outdoor valley maps (or a "painted ground" flag per map) |
+| Earth square with a wandering outline, road narrowed to four rows | map edit in `hearthwell.json` (ground layer), painted by the existing earth and path passes |
+| Lot placeholders gone, cottages on the lots | a building pass like `paintCottage`, one entry per lot (picture, tint, flip), reading the `lot-*` markers |
+| Recoloured cob walls | palette swap on the cottage sheet (a tint per building), or tinted variants in `art/buildings/` |
+| Tree clumps | `tree` markers in `hearthwell.json`; the village's trees drawn by the farm's tree drawing and T3 clump pools (today they do not reach the village) |
+| Litter in clumps at edges | the decor placer (step 5) run on the village |
+| Lamp posts, water butt, woodpiles | `markers` or `objects` placed props from the existing sheets |
+| Labels, region washes and name tags hidden | already the hints setting and the shell placeholders, gone once the art is built |
+
+**Open questions for the owner:**
+
+1. **The square:** packed earth (this frame, recommended: it reads as a place and keeps the
+   road the lightest path); grass with the road only (today's map); or a paved square
+   (Stardew, from memory, not checked; new art, needs a design).
+2. **The bridge:** the road crosses the river as plain path with the water's rounded ends,
+   so it reads as a ford or causeway. Keep the causeway for now (recommended), or a timber
+   bridge piece (Stardew, from memory, not checked; new art).
+3. **Building variety:** every house is the farm cottage, tinted and flipped. Enough for
+   the first village build (recommended), or a shape of its own for each building
+   (Stardew, from memory, not checked), designed before the build.
+4. **Lights:** over value 0.8 is 23 percent against 17 approved, from the wide road and the
+   square. Narrow the road more and darken the earth a step, or accept a brighter village.
+5. **Village trees:** the farm's tree drawing does not reach the village's world, so this
+   frame places the tree pictures by hand. The build needs the village's trees drawn the
+   farm's way (with the clump pools); agree that as part of the village build.

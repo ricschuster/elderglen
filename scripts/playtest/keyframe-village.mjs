@@ -1,0 +1,365 @@
+// Key frame 2, the village square (note 125). One page, two frames of Hearthwell at 3x,
+// spring, 10:00, sunny, window 2050 by 1210, the camera on the square and the library:
+//   today.png  the village as the game draws it today (the old shell art)
+//   full.png   the target: the same map painted by the farm's version 10 passes, with the
+//              changes listed in note 125 "Key frame 2" made in page JS before the repaint
+//   BASE_URL=http://localhost:5190/ node scripts/playtest/keyframe-village.mjs <out dir>
+// Then: python3 scripts/art/keyframe_village.py <out dir> (grey copy, side by side, stats).
+//
+// How the target is made, all in the page, nothing in the game's files:
+// - the farm type list gets one more entry naming Hearthwell, so every pass gated on
+//   isFarmMap (version 10 ground, path and water edges, meadow, colour v3, woods floor and
+//   tree clumps) paints the village;
+// - the map json held in memory is edited (the square paved, the lot placeholders cleared,
+//   tree markers added), then the scene restarts and paints it;
+// - the buildings are the farm cottage pictures, recoloured and placed on the lots, with the
+//   game's own foot shadow; props and litter are the game's object pictures.
+// A target picture, not a build: nothing here changes the game.
+import fs from "node:fs";
+import { launch, sleepMs } from "./lib.mjs";
+
+const out = process.argv[2];
+// The camera's centre in world pixels: the library (lot x 36 to 46) on the west bank, the
+// river and the middle bridge, the square (x 64 to 80, y 54 to 70) to the east.
+const CENTRE = [960, 970];
+// Each frame gets its own browser: the first visit to a map seeds its trees into the save,
+// so the target's map edits must come before the target's first visit.
+let b;
+let p;
+const start = async () => {
+  ({ b, p } = await launch({
+    fresh: true,
+    context: { viewport: { width: 2050, height: 1210 } },
+  }));
+  for (let i = 0; i < 40; i++) {
+    if (
+      await p.evaluate(() =>
+        window.__game?.scene
+          .getScenes(true)
+          .some((s) => s.scene.key === "farm"),
+      )
+    )
+      break;
+    await p.keyboard.press("Enter");
+    await sleepMs(300);
+  }
+  await sleepMs(800);
+  await p.keyboard.press("g");
+};
+
+const go = async () => {
+  await p.evaluate(() => {
+    window.__game.registry.set("worldZoom", 100);
+    window.farmState({
+      map: "hearthwell",
+      entry: "from_cart-square",
+      minutes: 600,
+    });
+  });
+  // Wait out the fade in after the restart, or the frame comes out dark.
+  await sleepMs(6000);
+};
+let tick = 0;
+const shot = async (name) => {
+  await p.evaluate(
+    ([cx, cy, t]) => {
+      const g = window.__game;
+      const cam = g.scene.getScene("farm").cameras.main;
+      cam.stopFollow();
+      cam.centerOn(cx, cy);
+      g.loop.step(performance.now() + t);
+    },
+    [...CENTRE, (tick += 16)],
+  );
+  await p.screenshot({ path: `${out}/${name}` });
+};
+
+// 1. Today.
+await start();
+await go();
+await p.evaluate(() => window.__game.loop.sleep());
+await shot("today.png");
+await b.close();
+
+// 2. The target: farm passes on, the map edited in memory, then a repaint.
+await start();
+const edits = await p.evaluate(async () => {
+  const ft = await import("/src/core/farmtypes.ts");
+  ft.FARM_TYPES.push({
+    ...ft.FARM_TYPES[0],
+    id: "kf-village",
+    map: "hearthwell",
+  });
+  const { mapFiles } = await import("/src/content/maps.ts");
+  const json = mapFiles.hearthwell;
+  const W = json.width;
+  const layer = (n) => json.layers.find((l) => l.name === n);
+  const ground = layer("ground").data;
+  const objects = layer("objects").data;
+  const markers = layer("markers").objects;
+  const hash = (x, y, s) => {
+    let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return ((h ^ (h >>> 16)) >>> 0) / 0x100000000;
+  };
+  // K2: the square as one rounded patch of packed earth (the earth painter gives it a
+  // wandering outline), the road crossing it stays the lightest path; a grass island in
+  // its north half for the square's oak, and grass corners, so no edge runs straight.
+  let paved = 0;
+  for (let y = 52; y <= 72; y++)
+    for (let x = 62; x <= 82; x++) {
+      const dx = (x + 0.5 - 72.5) / 8.6;
+      const dy = (y + 0.5 - 62) / 7.6;
+      const r = Math.hypot(dx, dy) + (hash(x, y, 7) - 0.5) * 0.18;
+      const island = Math.hypot((x + 0.5 - 75.5) / 2.2, (y + 0.5 - 56.5) / 1.8);
+      const i = y * W + x;
+      if (ground[i] === 4) continue;
+      if (r < 1 && island > 1) {
+        if (ground[i] === 3) continue;
+        paved++;
+        ground[i] = 5;
+      } else if (island <= 1) ground[i] = 1;
+    }
+  // The road west of the bridge narrows from five rows to four, a grass verge on its
+  // south side (the library's doorstep on row 60 keeps its path).
+  let verge = 0;
+  for (let x = 34; x <= 55; x++) {
+    ground[64 * W + x] = 1;
+    verge++;
+  }
+  // The lot placeholders (wall, roof, door tiles) cleared where a cottage picture stands.
+  const lots = [
+    [36, 52, 10, 8],
+    [37, 66, 14, 10],
+  ];
+  for (const [x0, y0, w, h] of lots)
+    for (let y = y0; y < y0 + h; y++)
+      for (let x = x0; x < x0 + w; x++) objects[y * W + x] = 0;
+  // K5: a few clumps, not scattered trees: the square's oak, a stand on the north east
+  // corner of the square, one between the library and the river, birches south west.
+  const trees = [
+    [75, 56, "oak"],
+    [68, 50, "oak"],
+    [70, 49, "oak"],
+    [66, 51, "birch"],
+    [69, 52, "oak"],
+    [48, 53, "oak"],
+    [50, 52, "oak"],
+    [51, 54, "birch"],
+    [64, 72, "birch"],
+    [66, 73, "birch"],
+    [63, 74, "oak"],
+  ];
+  for (const [x, y, kind] of trees)
+    markers.push({
+      id: 90000 + x * 100 + y,
+      name: "tree",
+      type: "tree",
+      x: x * 16 + 8,
+      y: y * 16 + 8,
+      width: 0,
+      height: 0,
+      rotation: 0,
+      visible: true,
+      properties: [{ name: "kind", type: "string", value: kind }],
+    });
+  // The map registry read the file at start up: read Hearthwell again so the trees
+  // and the cleared lots count (private fields, reached from page JS only).
+  const { maps } = await import("/src/content/maps.ts");
+  const { FarmMap } = await import("/src/core/map.ts");
+  const tiers = maps.maps.get("hearthwell");
+  maps.maps.set(
+    "hearthwell",
+    tiers.map((_, t) => FarmMap.fromTiled(json, t)),
+  );
+  maps.variants.clear();
+  // The village's world was made at the new game, so the trees go into it (and the farm's)
+  // (grown, stage 5) as the game's own trees: the farm's tree pictures, canopy and shadow.
+  const st = window.__game.scene.getScene("farm").state;
+  window.__kfTrees = trees;
+  for (const world of [st, st.areas?.hearthwell])
+    for (const [x, y, kind] of trees) {
+      if (!world) continue;
+      world.trees.add(x, y, 5);
+      const t = world.trees.at(x, y);
+      if (t) t.kind = kind;
+    }
+  return { paved, verge, trees: trees.length };
+});
+await go();
+await p.evaluate(() => window.__game.loop.sleep());
+
+const report = await p.evaluate(async () => {
+  const g = window.__game;
+  const s = g.scene.getScene("farm");
+  const { footShadow } = await import("/src/scenes/shadows.ts");
+  const { sortDepth, DEPTH } = await import("/src/scenes/depth.ts");
+  const { footShadowKey } = await import("/src/scenes/footshadow.ts");
+  const list = [...s.sys.displayList.list];
+  const key = (o) => o.texture?.key ?? "";
+  // Shell placeholders and labels off: the lot and region rectangles, place names, the
+  // name tags (the HUD stays as it is, as in key frame 1).
+  // World things are the ones the interface camera skips (cameraFilter 2); the region
+  // washes are the decal graphics.
+  const ui = s.cameras.cameras[1];
+  let hidden = 0;
+  for (const o of list)
+    if (
+      ((o.type === "Rectangle" || o.type === "Text") && o.cameraFilter === 2) ||
+      (o.type === "Graphics" && o.cameraFilter === 2 && o.depth < 8)
+    ) {
+      // Name tags are shown again each frame by their owners, so they stay hidden.
+      o.visible = false;
+      Object.defineProperty(o, "visible", { get: () => false, set: () => {} });
+      hidden++;
+    }
+  // The farm's day one litter (the spoof brings it) and the pond's lilies on the river.
+  const litter = list.filter((o) =>
+    /^(rock-stone|weed|twig|grass)-spring/.test(key(o)),
+  );
+  for (const o of list)
+    if (/^(lil|rock-boulder|stump|log-hollow)/.test(key(o))) o.visible = false;
+  for (const o of litter) o.visible = false;
+
+  // A recoloured copy of a picture: the light cob wall pixels (light, low saturation, warm)
+  // tinted, the rest kept. Our own cottage art, a tint the build could do as a palette swap.
+  const recolour = (src, name, tint, flip) => {
+    if (g.textures.exists(name)) g.textures.remove(name);
+    const img = g.textures.get(src).getSourceImage();
+    const cv = document.createElement("canvas");
+    cv.width = img.width;
+    cv.height = img.height;
+    const ctx = cv.getContext("2d");
+    if (flip) {
+      ctx.translate(img.width, 0);
+      ctx.scale(-1, 1);
+    }
+    ctx.drawImage(img, 0, 0);
+    const d = ctx.getImageData(0, 0, cv.width, cv.height);
+    const px = d.data;
+    for (let i = 0; i < px.length; i += 4) {
+      if (!px[i + 3]) continue;
+      const r = px[i] / 255;
+      const gg = px[i + 1] / 255;
+      const bl = px[i + 2] / 255;
+      const mx = Math.max(r, gg, bl);
+      const mn = Math.min(r, gg, bl);
+      const sat = mx ? (mx - mn) / mx : 0;
+      if (mx > 0.62 && sat < 0.3 && r >= bl) {
+        px[i] = Math.min(255, px[i] * tint[0]);
+        px[i + 1] = Math.min(255, px[i + 1] * tint[1]);
+        px[i + 2] = Math.min(255, px[i + 2] * tint[2]);
+      }
+    }
+    ctx.putImageData(d, 0, 0);
+    g.textures.addCanvas(name, cv);
+    return name;
+  };
+  const place = (k, x, y, w) => {
+    const im = s.add
+      .image(x, y, k)
+      .setOrigin(0.5, 1)
+      .setDepth(sortDepth(y - 2));
+    ui.ignore(im);
+    if (w) ui.ignore(footShadow(s, x, y - 1, w));
+    return im;
+  };
+  // The library: the two storey cottage, its cob washed a pale ochre. Door on (41, 59).
+  const lib = recolour(
+    "building-cottage-spring",
+    "kf-library",
+    [1.0, 0.93, 0.78],
+    false,
+  );
+  place(lib, 41 * 16 + 8, 60 * 16, 144);
+  // The sawmill: the low cottage turned round, its cob a dusty rose, with the woodpile and
+  // logs of the farm's own objects in its yard.
+  const mill = recolour(
+    "building-cottage-low-spring",
+    "kf-sawmill",
+    [1.0, 0.88, 0.84],
+    true,
+  );
+  place(mill, 44 * 16, 76 * 16, 144);
+  for (const [k, x, y] of [
+    ["woodpile-spring", 53 * 16, 69 * 16],
+    ["woodpile-spring", 54 * 16 + 10, 70 * 16 + 4],
+    ["stump-felled-spring", 52 * 16 + 4, 71 * 16 + 6],
+  ])
+    if (g.textures.exists(k)) place(k, x, y, 18).setDepth(sortDepth(y));
+  // Square furniture from the game's own pictures: two lamp posts at the bridge end and by
+  // the hall road, a water butt at the library's corner.
+  for (const [k, x, y] of [
+    ["light-wood-lamp-post", 64 * 16 + 2, 59 * 16 + 14],
+    ["light-wood-lamp-post", 64 * 16 + 2, 65 * 16 + 4],
+    ["water-butt-spring", 46 * 16 + 10, 59 * 16 + 14],
+  ])
+    if (g.textures.exists(k)) place(k, x, y, 12);
+
+  // K5: the tree clumps. The village's trees do not reach the farm's tree drawing from
+  // page JS (it draws the trees of the farm's world on the farm), so the same pictures are
+  // placed here by the markers' tiles, with the game's foot shadow widened to a pool.
+  let treesPlaced = 0;
+  for (const [tx, ty, kind] of window.__kfTrees ?? []) {
+    const k = `tree-${kind}-grown-spring`;
+    if (!g.textures.exists(k)) continue;
+    const x = (tx + 0.5) * 16;
+    const y = (ty + 1) * 16;
+    place(k, x, y, 0);
+    // The farm tree's own crown shadow (farm-draw's "tree" pool under the trunk).
+    const sk = footShadowKey(s, "tree", 48, { x, y: y + 2 });
+    ui.ignore(s.add.image(x, y + 2, sk).setDepth(DEPTH.decal));
+    treesPlaced++;
+  }
+
+  // K3: litter bunched in a few clumps at edges (square rim, library foot, river banks,
+  // road verge); open grass and the paved square rest.
+  const anchors = [
+    [36 * 16 + 4, 59 * 16 + 12],
+    [47 * 16 + 4, 58 * 16 + 4],
+    [55 * 16, 56 * 16],
+    [63 * 16, 58 * 16],
+    [63 * 16 + 8, 67 * 16],
+    [79 * 16, 66 * 16],
+    [69 * 16, 54 * 16 + 4],
+    [50 * 16, 65 * 16 + 4],
+  ];
+  const rank = (o) =>
+    /stone-spring-[a-d]$/.test(key(o))
+      ? 0
+      : /pebbles/.test(key(o))
+        ? 1
+        : /grass/.test(key(o))
+          ? 2
+          : /weed/.test(key(o))
+            ? 3
+            : 4;
+  litter.sort((a, c) => rank(a) - rank(c));
+  let seed = 225;
+  const rnd = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 2 ** 32;
+  };
+  let moved = 0;
+  anchors.forEach(([ax, ay], a) => {
+    for (let j = 0; j < 3; j++) {
+      const o = litter[a + j * anchors.length];
+      if (!o) return;
+      o.x = Math.round(ax + (rnd() - 0.5) * 22);
+      o.y = Math.round(ay + (rnd() - 0.5) * 12);
+      o.setDepth(sortDepth(o.y));
+      o.visible = true;
+      moved++;
+    }
+  });
+  return {
+    hidden,
+    litter: litter.length,
+    moved,
+    treesPlaced,
+  };
+});
+console.log(JSON.stringify({ edits, report }));
+fs.writeFileSync(`${out}/compose.json`, JSON.stringify({ edits, report }));
+await shot("full.png");
+await b.close();
