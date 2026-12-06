@@ -352,3 +352,37 @@ restored court's snow ends in a hard straight outer edge; the wing's winter ruin
 busy; the wing wall is plain between the vents and the door; the ruin's door plank and hoist
 read small at 1x; the wing roof's right end is hidden by the hall wall so its hip is only seen
 on the left; flag texture is uniform; the ruin's missing flags need an earth edge.
+
+### Built: LT2b shape pass (2026-12-06)
+
+The wing and forecourt are shaped and frozen (`FROZEN = True` in both seeds; the PNGs are the
+source now). The hall PNGs are untouched. Review pictures (not committed):
+`lt2b-long-table-3x.png` (hall, wing and court, ruined and restored, spring and winter),
+`lt2b-keyframe-ruined.png`, `lt2b-keyframe-restored.png` in `art-source/build/review/`.
+
+- **Wing:** now 80 by 108 (was 112), anchor `(80, 107)` in `export_glimpse.py` (the sheet's cell
+  anchor is unchanged, the foot row is the same). Wall 66 px (the hall's is 100), ridge 98 px
+  above the foot, just under the hall's corbel line, so it reads as a wing and not a shed. Still
+  4 tiles of wall. New wall life: a string course that runs into the door's lintel, a bricked-up
+  old round arch (voussoirs, keystone, rougher infill) with a slit left in it, a second slit
+  vent, jamb quoins beside the door, a 24 by 42 plank loading door, and the hoist beam, strut and
+  pulley under the corbel. Ruined: roof mostly fallen with rafters and a purlin, door hanging,
+  rubble, ivy, cracks. Restored: whole roof, door shut and barred, rope and hook, three sacks.
+- **Forecourt:** flags now vary in height (7 to 11 rows) and width (14 to 58 px, a few big
+  slabs) with three tones and a worn lighter centre under the way to the door. Missing flags and
+  kerb lengths in the ruin are earth hollows (dark rim under the north edge, broken flags round
+  them), not transparent holes. Winter is a new smooth depth field: even cover, thin near the
+  hall wall and at the ends so flags show faintly, a trodden path with banks (restored), snow on
+  the kerb top and the step treads only, dips and weeds in the ruin.
+- **Key frame:** the court is 16 by 3 as before. The hall's foot is on the cross road's north
+  edge, so a court in front of it must cover road rows. In `keyframe-village.mjs` only, the hall
+  group (hall, wing, court) now stands 3 rows (48 px) north (`LT_LIFT`), the court's foot on the
+  road's edge. The lot needs to move: the hall's foot row should be row 57, not 60. The map JSON
+  is untouched; the town plan redraw should place the lot with its three court rows.
+
+Judgement calls: the wing's visible wall is only about 58 px (the hall covers the rest), so the
+arch, door and vent are packed tight; the wing roof is still a lean hip of 30 rows, lower than
+the hall's by design. The earth in the ruin's hollows reads rather orange at 1x.
+
+Leftovers: the ruin's winter wing roof is still busy; the court's thin-snow dither is visible at
+8x; the restored court's path reads best below the steps, on the steps it is just bare treads.
