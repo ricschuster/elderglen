@@ -20,14 +20,8 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    (earthy, rich shade), key frame 1 (farm yard) approved. Build order in note 125: colour
    ramps, ground shapes, shadows, woods floor, detail clumps, tree masses; then the whole
    number default zoom. Every place's build starts from an approved key frame.
-   **Steps 1 to 5 and the whole number default zoom built 2026-12-05i and j**, approved
-   as is by the owner 2026-12-05 (3x default zoom kept). **Step 6 built 2026-12-05k:** the
-   bigger cottage with a roof storey on the farm, fuller birch and pine crowns, trees in
-   clumps with shared shade pools; crowns, clumps and cottage approved 2026-12-05. **The
-   cottage grows up (owner): built 2026-12-05l**, a ground floor cottage at tiers 0 and 1, the
-   two storey one from tier 2, with tier overlays. **Key frame 1 redone 2026-12-05m** (the
-   game frame now meets it; litter kept to edges, K3a). Left: the owner's look at the tiers
-   (handoff 2026-12-05l) and the key frame 1 lights question (handoff 2026-12-05m).
+   Steps 1 to 6, the cottage tiers and key frame 1 built 2026-12-05i to m (detail in the
+   archive); **tiers and key frame 1 lights approved 2026-12-06** (CH1 chimney fix built).
    **Later (owner, 2026-12-06):** make the wood margin around the farm narrower: today it
    reads about 5 trees deep, 2 or 3 is enough (the margin and edge woods, note 125 K6).
 1. **Sheet pipeline: built 2026-12-04** (#1055, handoff 2026-12-04d): 963 keys seeded into
@@ -51,14 +45,16 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    2026-12-05g (top right in Stardew's layout, contrast, can meter, tooltip, look at start,
    stump, fade). **P1b (top right shape pass, season icons) and D1 (more lines in the box,
    the dialogue key from the bindings) built 2026-12-05m.** Left: the owner's look.
-5. **The village map in the new art** (second most visited place). **Key frame 2 drafted
-   2026-12-05m** (note 125); left the owner's look and its five open questions, then the build.
+5. **The village map in the new art** (second most visited place). Key frame 2 answers and
+   the **stone humpback bridge built and approved 2026-12-06** (note 125, BR1 to BR4b).
+   **Every building's look settled 2026-12-06** (note 126: looks follow the residents; MB1 to
+   MB3 mock-ups approved). **Farm home parked** until after the village houses. Next: the
+   village build, seeds landmarks first (Long Table, inn), walkers lift on the bridge.
 6. **Other item icons, most seen first.** **Tools (51), forage (39) and fish (52) built and
    shape passed 2026-12-05m** (note 115, I1 to I4b). Next: materials, artisan goods, dishes,
    minerals.
 
-Next: the owner's look (handoff 2026-12-05m list), then the village build from key frame 2
-and the next icon sets. The season polish is parked in
+Next: the village build (item 5), then the next icon sets. The season polish is parked in
 `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
