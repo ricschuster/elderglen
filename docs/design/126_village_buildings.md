@@ -842,6 +842,12 @@ shade side is fine, the drying racks stay, and it sits well on its lot by the ri
 - **Rough:** the smoke wisp is faint; the tile front and the roof share one red; the winter mound
   body is a flat frosted teal.
 
+### Owner's look at ST1b (2026-12-06)
+
+The general store is approved and locked as shape passed. Its mound (deep muted greens, tufts,
+wildflowers, rammed earth face with stones, frosted teal under winter snow) is the pattern for
+the other Brimmer mounds.
+
 ### Built: BY1 young adults' burrow seed (2026-12-06)
 
 - **Files:** `art-source/objects/burrow-young-seed.py` (FROZEN = False; the shape pass BY1b
