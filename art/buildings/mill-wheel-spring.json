@@ -1,5 +1,5 @@
 {
-  "cell": [80, 48],
+  "cell": [64, 80],
   "names": [
     "mill-wheel-spring-0",
     "mill-wheel-spring-1",
@@ -11,13 +11,13 @@
     "mill-wheel-spring-7"
   ],
   "anchors": {
-    "mill-wheel-spring-0": [32, 47],
-    "mill-wheel-spring-1": [32, 47],
-    "mill-wheel-spring-2": [32, 47],
-    "mill-wheel-spring-3": [32, 47],
-    "mill-wheel-spring-4": [32, 47],
-    "mill-wheel-spring-5": [32, 47],
-    "mill-wheel-spring-6": [32, 47],
-    "mill-wheel-spring-7": [32, 47]
+    "mill-wheel-spring-0": [32, 79],
+    "mill-wheel-spring-1": [32, 79],
+    "mill-wheel-spring-2": [32, 79],
+    "mill-wheel-spring-3": [32, 79],
+    "mill-wheel-spring-4": [32, 79],
+    "mill-wheel-spring-5": [32, 79],
+    "mill-wheel-spring-6": [32, 79],
+    "mill-wheel-spring-7": [32, 79]
   }
 }
