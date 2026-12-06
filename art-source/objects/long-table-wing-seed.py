@@ -35,13 +35,14 @@ _spec = importlib.util.spec_from_file_location("ltsp", os.path.join(HERE, "long-
 sp = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(sp)
 
-FROZEN = False
+FROZEN = True
 I = px.INDEX_OF
 RA, ST = sp.RA, sp.ST
-W, H = 80, 112
-RIDGE, EAVE = 22, 56
+W, H = 80, 108
+RIDGE, EAVE = 10, 40
 WT, BASE = EAVE + 1, H - 1
-DOOR = (24, 49)  # door opening x range
+DOOR = (33, 55)  # door opening x range
+DOOR_H = 42
 
 
 def hole(x, y):
@@ -52,7 +53,7 @@ def hole(x, y):
 
 def door(c, ruined):
     x0, x1 = DOOR
-    top = BASE - 38
+    top = BASE - DOOR_H
     # relieving lintel: one long dressed block over the opening and the frame posts
     c.rect(x0 - 5, top - 8, x1 + 5, top - 2, "stone", 1)
     c.rect(x0 - 4, top - 7, x1 + 4, top - 3, "stone", 3)
@@ -101,6 +102,50 @@ def door(c, ruined):
         c.rect(x0, top + 8, x0 + 2, top + 9, "stone", 0)
 
 
+def blocked_arch(c, cx, hw, spring, base):
+    """An old round arch bricked up: voussoir ring, jambs, a rougher darker infill."""
+    for y in range(spring - hw - 3, base + 1):
+        for x in range(cx - hw - 3, cx + hw + 4):
+            if y <= spring:
+                d = math.hypot(x - cx, y - spring)
+                if d <= hw + 0.5:
+                    inside = True
+                elif d <= hw + 3.5:
+                    k = int(math.atan2(y - spring, x - cx) * 9 / math.pi)
+                    c.put(x, y, "stone", (1, 3, 4, 3)[k % 4] if d < hw + 3 else 1)
+                    continue
+                else:
+                    continue
+            else:
+                u = x - cx
+                if abs(u) <= hw:
+                    inside = True
+                elif abs(u) <= hw + 2:
+                    c.put(x, y, "stone", (1, 3, 4, 3)[((y - spring) // 6) % 4] if abs(u) == hw + 1 else 1)
+                    continue
+                else:
+                    continue
+            n = (x * 7 + y * 13) % 11
+            blk = ((y - spring) // 5 + (x + 3 * ((y - spring) // 5)) // 6) % 3
+            c.put(x, y, "stone", 0 if n == 0 else (1 if blk else 2 if n > 8 else 1))
+    c.rect(cx - hw, base, cx + hw, base, "stone", 1)
+    sp.keystone(c, cx, spring - hw - 4)
+
+
+def slit(c, vx, y0, y1, arch=False):
+    """A narrow dark vent with a dressed lintel and sill."""
+    hw = 1 if arch else 2
+    c.rect(vx - hw - 2, y0 - 3, vx + hw + 2, y0 - 1, "stone", 3)
+    c.rect(vx - hw - 2, y0 - 3, vx + hw + 2, y0 - 3, "stone", 4)
+    c.rect(vx - hw - 2, y0 - 1, vx + hw + 2, y0 - 1, "stone", 1)
+    c.rect(vx - hw, y0, vx + hw, y1, "stone", 1)
+    c.rect(vx - hw + 1, y0, vx + hw - 1, y1, "stone", 0)
+    c.rect(vx - hw - 2, y1 + 1, vx + hw + 2, y1 + 3, "stone", 3)
+    c.rect(vx - hw - 2, y1 + 1, vx + hw + 2, y1 + 1, "stone", 4)
+    c.rect(vx - hw - 2, y1 + 3, vx + hw + 2, y1 + 3, "stone", 1)
+    sp.LEDGES.append((vx - hw - 2, vx + hw + 2, y1 + 1, 2))
+
+
 def wing(ruined, winter):
     del sp.LEDGES[:]
     sp.MODE["ivy"] = "bare" if winter else "leafy"
@@ -122,8 +167,8 @@ def wing(ruined, winter):
                     c.put(xr, y, "post", 3)
                     c.put(xr + 1, y, "post", 4 if y % 2 else 3)
                     c.put(xr + 2, y, "post", 1)
-        c.rect(24, EAVE - 17, 79, EAVE - 15, "post", 2)
-        c.rect(24, EAVE - 17, 79, EAVE - 17, "post", 4)
+        c.rect(24, EAVE - 14, 79, EAVE - 12, "post", 2)
+        c.rect(24, EAVE - 14, 79, EAVE - 14, "post", 4)
         c.rect(22, RIDGE - 1, 79, RIDGE + 1, "post", 3)
         c.rect(22, RIDGE - 1, 79, RIDGE - 1, "post", 4)
         c.rect(22, RIDGE + 1, 79, RIDGE + 1, "post", 1)
@@ -143,53 +188,46 @@ def wing(ruined, winter):
     sp.masonry(c, 4, BASE - 8, 79, BASE, 6)
     sp.LEDGES.append((2, 79, WT, 2))
     sp.buttress(c, 0, WT + 4, BASE, 10)
-    # two small high slit vents (dark, a stone lintel and sill)
-    for vx in (13, 60):
-        c.rect(vx - 3, WT + 12, vx + 3, WT + 14, "stone", 4)
-        c.rect(vx - 3, WT + 12, vx + 3, WT + 12, "stone", 4)
-        c.rect(vx - 3, WT + 13, vx + 3, WT + 14, "stone", 1)
-        c.rect(vx - 2, WT + 15, vx + 2, WT + 28, "stone", 1)
-        c.rect(vx - 1, WT + 15, vx + 1, WT + 28, "stone", 0)
-        c.rect(vx - 4, WT + 29, vx + 4, WT + 31, "stone", 3)
-        c.rect(vx - 4, WT + 29, vx + 4, WT + 29, "stone", 4)
-        c.rect(vx - 4, WT + 31, vx + 4, WT + 31, "stone", 1)
-        sp.LEDGES.append((vx - 4, vx + 4, WT + 29, 2))
+    # a string course (it runs into the door's lintel), the blocked old arch, slit vents, quoins
+    c.rect(2, WT + 16, 79, WT + 16, "stone", 4)
+    c.rect(2, WT + 17, 79, WT + 18, "stone", 3)
+    c.rect(2, WT + 19, 79, WT + 19, "stone", 1)
+    sp.LEDGES.append((2, 79, WT + 16, 2))
+    blocked_arch(c, 19, 5, WT + 38, BASE - 9)
+    slit(c, 19, WT + 40, WT + 50, arch=True)
+    slit(c, 61, WT + 24, WT + 38)
+    sp.jamb_quoins(c, DOOR[1] + 4, 1, BASE - 32, BASE - 10)
     door(c, ruined)
     # the hoist: a beam stub under the eave, a strut, a pulley wheel and a rope
-    bx0, bx1 = 30, 55
+    bx0, bx1 = 36, 60
     c.rect(bx0, WT + 9, bx1, WT + 12, "post", 3)
     c.rect(bx0, WT + 9, bx1, WT + 9, "post", 4)
     c.rect(bx0, WT + 12, bx1, WT + 12, "post", 1)
     c.rect(bx1 + 1, WT + 9, bx1 + 2, WT + 12, "post", 0)
-    c.line(bx0 + 4, WT + 13, bx0 + 11, WT + 20, "post", 2)
-    c.line(bx0 + 4, WT + 14, bx0 + 11, WT + 21, "post", 1)
+    c.rect(bx0 - 1, WT + 9, bx0 - 1, WT + 12, "post", 0)
+    c.line(bx0 + 3, WT + 12, bx0 + 9, WT + 15, "post", 2)
+    c.line(bx0 + 3, WT + 13, bx0 + 9, WT + 16, "post", 1)
     sp.LEDGES.append((bx0, bx1, WT + 9, 2))
-    c.ring(bx1 - 4, WT + 17, 4, "stone", 1)
-    c.disc(bx1 - 4, WT + 17, 2, "stone", 3)
-    c.rect(bx1 - 4, WT + 13, bx1 - 4, WT + 13, "stone", 1)
+    c.ring(bx1 - 4, WT + 14, 3, "stone", 1)
+    c.disc(bx1 - 4, WT + 14, 1, "stone", 3)
+    c.rect(bx1 - 4, WT + 12, bx1 - 4, WT + 12, "stone", 1)
     if not ruined:
-        c.rect(bx1 - 8, WT + 17, bx1 - 8, BASE - 28, "linen", 3)
-        c.rect(bx1 - 9, BASE - 27, bx1 - 7, BASE - 26, "stone", 1)
-        for (sx, sy, sw, sh) in ((55, BASE - 14, 10, 14), (61, BASE - 19, 9, 13)):
+        c.rect(bx1 - 8, WT + 14, bx1 - 8, BASE - 30, "linen", 3)
+        c.rect(bx1 - 9, BASE - 29, bx1 - 7, BASE - 28, "stone", 1)
+        for (sx, sy, sw, sh) in ((59, BASE - 13, 9, 13), (13, BASE - 12, 10, 12), (23, BASE - 10, 8, 10)):
             mb.sack(c, sx, sy, sw, sh, "cream", 3)
             sp.LEDGES.append((sx + 2, sx + sw - 3, sy, 1))
-        for (lx, ly) in ((10, 77), (18, 94)):
-            pass
     else:
-        c.rect(bx1 - 8, WT + 17, bx1 - 8, WT + 28, "linen", 2)  # a frayed rope end
-        for (hx, hy) in ((9, 90), (66, 92)):  # wall holes
-            c.rect(hx, hy, hx + 6, hy + 4, "stone", 0)
-            c.rect(hx, hy, hx + 6, hy, "stone", 1)
-            c.rect(hx - 1, hy - 1, hx + 7, hy - 1, "stone", 1)
-        for (sx, sy) in ((38, WT + 34), (7, WT + 30)):  # cracks
+        c.rect(bx1 - 8, WT + 14, bx1 - 8, WT + 28, "linen", 2)  # a frayed rope end
+        for (sx, sy) in ((40, WT + 44), (27, WT + 24), (58, WT + 40)):  # cracks
             c.line(sx, sy, sx + 4, sy + 14, "stone", 1)
         for x in range(4, 30, 3):  # weed on the corbel
             c.put(x, WT - 1 - int(rng.integers(0, 3)), "leaf", int(rng.choice([3, 4, 5])))
-        for iv, a0, a1, sd in ((8, 66, 106, 21), (52, 70, 108, 22)):
+        for iv, a0, a1, sd in ((14, 46, 100, 21), (60, 50, 100, 22)):
             sp.ivy(c, iv, a0, a1, sd, width=4, sway=5)
         # blocks and fallen tiles and a beam on the ground
         for (x, yb, w, h, cr) in ((5, BASE, 13, 7, 0), (14, BASE, 12, 6, 1), (9, BASE - 6, 9, 5, 0),
-                                  (53, BASE, 14, 6, 0), (62, BASE, 10, 7, 1), (58, BASE - 6, 9, 5, 0)):
+                                  (50, BASE, 14, 6, 0), (59, BASE, 10, 7, 1), (54, BASE - 6, 9, 5, 0)):
             sp.block(c, x, yb, w, h, bool(cr))
         for (rx, ry) in ((20, BASE - 1), (33, BASE - 2), (46, BASE - 1), (28, BASE - 6), (50, BASE - 7)):
             c.rect(rx, ry, rx + 6, ry + 2, "roof", 2)

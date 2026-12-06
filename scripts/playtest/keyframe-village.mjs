@@ -335,15 +335,19 @@ const report = await p.evaluate(
     // LT2: the forecourt under the hall (ground level, over the ground, 16 by 3 tiles from the
     // hall's foot row) and the wing flush to its west: the wing picture (centred 40 px west of its right edge) ends 22 px inside the
     // hall picture's left edge (hall left x 1448), same foot row, a little lower than the hall.
+    // LT2b: the court's three rows must not cover the cross road (rows 60 to 64), so in this frame
+    // only the hall group stands three rows (48 px) north, the court's foot on the road's edge.
+    const LT_LIFT = 48;
     const courtKey = `long-table-forecourt-${KF_HALL}-spring`;
     if (g.textures.exists(courtKey))
-      place(courtKey, 99.5 * 16, 63 * 16).setDepth(DEPTH.decal + 1);
+      place(courtKey, 99.5 * 16, 63 * 16 - LT_LIFT).setDepth(DEPTH.decal + 1);
     const wingKey = `long-table-wing-${KF_HALL}-spring`;
     if (g.textures.exists(wingKey))
-      place(wingKey, 99.5 * 16 - 144 + 22 - 40, 60 * 16, 60).setDepth(
-        sortDepth(60 * 16 - 4),
+      place(wingKey, 99.5 * 16 - 144 + 22 - 40, 60 * 16 - LT_LIFT, 60).setDepth(
+        sortDepth(60 * 16 - LT_LIFT - 4),
       );
-    if (g.textures.exists(hallKey)) place(hallKey, 99.5 * 16, 60 * 16, 270);
+    if (g.textures.exists(hallKey))
+      place(hallKey, 99.5 * 16, 60 * 16 - LT_LIFT, 270);
     for (const [k, x, y] of [
       ["woodpile-spring", 53 * 16, 69 * 16],
       ["woodpile-spring", 54 * 16 + 10, 70 * 16 + 4],
