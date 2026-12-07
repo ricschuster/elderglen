@@ -97,7 +97,7 @@ for (const r of data.rooms) {
 // ---------- walk to the hall: out of the farm's east exit, to the hall door
 await bot.walkTo(78, 14);
 await walkThrough("right", "hearthwell");
-await bot.walkTo(85, 16);
+await bot.walkTo(87, 16);
 await walkThrough("up", "hall");
 
 /** Resolve a pool member to a good that can be given: itself, else an item in that artisan category. */
