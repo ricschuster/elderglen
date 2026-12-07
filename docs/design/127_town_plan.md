@@ -138,6 +138,26 @@ the cottage pattern, note 125 step 6 A4):
   or cut off a stage mark, a stage path, a service tile, an entry or a festival hold; where the
   key frame's spot does, move the prop to the nearest clear spot and say so under Built.
 
+## Village ground in game (2026-12-07)
+
+The owner, 2026-12-07: Hearthwell's ground still reads as the first placeholder. Rulings
+(Claude), the farm's ground carried over, no new art unless a piece is missing:
+
+- **G1 One ground pipeline.** Hearthwell draws its ground with the farm's passes (note 119
+  step 6 dual grid grass, earth and water edges; note 125 steps 2 to 5 ground shapes, shadows,
+  woods floor, detail clumps), switched on for Hearthwell where they are farm only today
+  (`isFarmMap` gates in `art-terrain.ts`, `art-structures.ts`, `farm-draw.ts`). A gate that
+  is about farm play (soil, the pet, the greenhouse, the cabin) stays farm only.
+- **G2 Roads are earth tracks.** The map's road tiles draw as the farm's path (earth track)
+  pieces, with their rounded edges against the grass, not the sand placeholder. The square
+  is the same earth.
+- **G3 Detail.** Grass clumps, flowers and stones scatter as on the farm, but never on a road,
+  a lot, a door's way, a stage mark, a festival spot or a prop.
+- **G4 Seasons as the farm.** Winter is snow as on the farm (note 120 ruling 4), roads
+  included. If the owner wants tracks to show through snow, that is a later ask.
+- **G5 Other maps later.** Only Hearthwell now; the Mountain, Delta and the rest follow
+  after the owner's look.
+
 ## Built (revision 1, superseded)
 
 2026-12-06, package TP1 (branch `build/town-plan`).
