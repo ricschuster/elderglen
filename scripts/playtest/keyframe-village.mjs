@@ -786,7 +786,10 @@ const report = await p.evaluate(
       // foot on row 85. The picture is 128 wide with its door at x 72, so its door is on
       // the door tile's centre (x 67 * 16 + 8). A soft foot shadow under the house (20 to 92).
       if (g.textures.exists("burrow-retired-spring")) {
-        place("burrow-retired-spring", 67 * 16 + 8, 85 * 16, 0).setOrigin(72 / 128, 1);
+        place("burrow-retired-spring", 67 * 16 + 8, 85 * 16, 0).setOrigin(
+          72 / 128,
+          1,
+        );
         const cv = document.createElement("canvas");
         cv.width = 128;
         cv.height = 8;

@@ -1577,3 +1577,20 @@ The inn is locked: spring and winter pictures are the source, no further passes 
   overlays (window box, hatch, plinth) need one package; the inn door could gain a row to 32.
 - **Review picture (not committed):** `art-source/build/review/dr1-doors-people.png` (the five
   shop and inn doors in spring and winter at 3x with a human and a Brimmer, the measured table).
+
+### Built: FX1 leftover fixes (2026-12-06)
+
+- **Retired burrow:** the bench seat is 2 px shorter on the right, clear of the door frame; the winter
+  right hill slope's darkest needle step is lifted one step (columns 84 on), mean tone 87 to 96
+  (gardener 89). `burrow-retired-shape-pass.py` rerun.
+- **Gardener burrow:** the roof rows run to 3 px from the chimney and take up again beyond it where
+  there is room; they now read even about the chimney. `burrow-gardener-shape-pass.py` rerun.
+- **Hatter:** the roof shakes are narrow (4 to 6 px), uneven, with rounded corners under a shadow
+  row, so they no longer read as brick (`hatter-shape-pass.py` rerun). Still a low contrast texture.
+- **Sawmill:** the gable tiles are laid again at 12 rows (four 3 row courses, staggered); the blade
+  steel steps 3 and 4 drop one step. Both in `sawmill-door-dr1.py`, rerun from the pre-DR1 record.
+- **Key frame:** `keyframe-village.mjs` retired burrow placement uses the 128 px picture (door at 72).
+- **`px check-all`:** `cottage-chimney2` and its winter were RGBA; saved indexed, pixels unchanged.
+- **Note 77:** a pointer to note 127 for the town plan.
+- **Review picture (not committed):** `art-source/build/review/fx1-fixes.png` (before left, after
+  right, 4x; spring and winter where changed).
