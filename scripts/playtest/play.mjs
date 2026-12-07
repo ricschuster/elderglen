@@ -358,6 +358,22 @@ async function walkThrough(dir, _ms, want) {
   return true;
 }
 
+/** A Hearthwell marker's tile, read from the map so a town plan change cannot strand the bot. */
+const HW_MARKERS = JSON.parse(
+  fs.readFileSync(
+    fileURLToPath(
+      new URL("../../src/content/maps/hearthwell.json", import.meta.url),
+    ),
+    "utf8",
+  ),
+).layers.find((l) => l.name === "markers").objects;
+/** The tile just outside a building's door: the `from_<id>` entry. */
+function hwEntry(id) {
+  const o = HW_MARKERS.find((m) => m.name === `from_${id}`);
+  if (!o) throw new Error(`no from_${id} marker in hearthwell.json`);
+  return [Math.floor(o.x / 16), Math.floor(o.y / 16)];
+}
+
 async function visitHall() {
   const list0 = await giveList();
   if (list0.length === 0) return;
@@ -366,7 +382,7 @@ async function visitHall() {
   // street to the hall's door, then in to a scroll and back.
   await bot.walkTo(78, 14);
   await walkThrough("right", 1200, "hearthwell");
-  await bot.walkTo(85, 16);
+  await bot.walkTo(...hwEntry("hall"));
   await walkThrough("up", 1200, "hall");
   let first = true;
   const rooms = [...new Set(list0.map((g) => g[3]))];
@@ -448,7 +464,7 @@ async function enterStore() {
   }
   await bot.walkTo(78, 14);
   await walkThrough("right", 1200, "hearthwell");
-  await bot.walkTo(49, 60);
+  await bot.walkTo(...hwEntry("general-store"));
   // The store keeps a closed day (shops.json), which is not a bug: go home.
   await bot.face("up");
   await bot.key("KeyX", 90);
