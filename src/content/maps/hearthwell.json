@@ -23,7 +23,7 @@
   "width": 120,
   "height": 110,
   "nextlayerid": 23,
-  "nextobjectid": 196,
+  "nextobjectid": 199,
   "properties": [
     { "name": "placeholder", "type": "bool", "value": true },
     { "name": "rideable", "type": "bool", "value": true },
@@ -587,7 +587,7 @@
         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1,
         1, 1, 1, 1, 1, 1, 2, 1, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 1, 1, 1, 2, 1, 1,
         1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1,
-        1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+        1, 2, 1, 1, 1, 1, 5, 5, 5, 5, 5, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2,
         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1,
         1, 1, 1, 1, 1, 1, 1, 1, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 1, 1, 1, 1, 1, 1
@@ -1747,7 +1747,7 @@
           "name": "from_mountain",
           "class": "entry",
           "type": "entry",
-          "x": 824,
+          "x": 840,
           "y": 56,
           "width": 0,
           "height": 0,
@@ -1760,7 +1760,7 @@
           "name": "from_delta",
           "class": "entry",
           "type": "entry",
-          "x": 1176,
+          "x": 504,
           "y": 1736,
           "width": 0,
           "height": 0,
@@ -2074,9 +2074,9 @@
           "class": "region",
           "type": "region",
           "x": 0,
-          "y": 928,
+          "y": 960,
           "width": 16,
-          "height": 112,
+          "height": 48,
           "rotation": 0,
           "visible": true
         },
@@ -2085,9 +2085,9 @@
           "name": "exit-mountain",
           "class": "region",
           "type": "region",
-          "x": 768,
+          "x": 800,
           "y": 0,
-          "width": 112,
+          "width": 80,
           "height": 16,
           "rotation": 0,
           "visible": true
@@ -2097,7 +2097,7 @@
           "name": "exit-delta",
           "class": "region",
           "type": "region",
-          "x": 1120,
+          "x": 480,
           "y": 1744,
           "width": 112,
           "height": 16,
@@ -2110,9 +2110,9 @@
           "class": "region",
           "type": "region",
           "x": 1904,
-          "y": 928,
+          "y": 960,
           "width": 16,
-          "height": 128,
+          "height": 48,
           "rotation": 0,
           "visible": true
         },
@@ -2272,9 +2272,9 @@
           "class": "exit",
           "type": "exit",
           "x": 0,
-          "y": 928,
+          "y": 960,
           "width": 16,
-          "height": 112,
+          "height": 48,
           "properties": [
             { "name": "map", "type": "string", "value": "farm" },
             { "name": "entry", "type": "string", "value": "from_hearthwell" }
@@ -2287,9 +2287,9 @@
           "name": "to_mountain",
           "class": "exit",
           "type": "exit",
-          "x": 768,
+          "x": 800,
           "y": 0,
-          "width": 112,
+          "width": 80,
           "height": 16,
           "properties": [
             { "name": "map", "type": "string", "value": "mountain" },
@@ -2303,7 +2303,7 @@
           "name": "to_delta",
           "class": "exit",
           "type": "exit",
-          "x": 1120,
+          "x": 480,
           "y": 1744,
           "width": 112,
           "height": 16,
@@ -3095,6 +3095,51 @@
           "height": 48,
           "rotation": 0,
           "visible": true
+        },
+        {
+          "id": 196,
+          "name": "exit-mountain-hall",
+          "class": "region",
+          "type": "region",
+          "x": 1152,
+          "y": 0,
+          "width": 80,
+          "height": 16,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 197,
+          "name": "to_mountain_hall",
+          "class": "exit",
+          "type": "exit",
+          "x": 1152,
+          "y": 0,
+          "width": 80,
+          "height": 16,
+          "properties": [
+            { "name": "map", "type": "string", "value": "mountain" },
+            {
+              "name": "entry",
+              "type": "string",
+              "value": "from_hearthwell_hall"
+            }
+          ],
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 198,
+          "name": "from_mountain_hall",
+          "class": "entry",
+          "type": "entry",
+          "x": 1176,
+          "y": 56,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
         }
       ]
     },
@@ -3655,7 +3700,7 @@
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0

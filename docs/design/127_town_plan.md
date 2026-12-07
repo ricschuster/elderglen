@@ -203,3 +203,26 @@ Branch `build/village-rev2-map`.
 - **Tests:** `tests/hearthwell.test.ts` pins the unbroken arm except at the three decks (rows
   44, 60, 90, each 7 by 3, all walkable and on paths), the old rows water, and the wheel in
   blocked water.
+
+### Built: B4 exits (2026-12-06)
+
+Branch `build/village-rev2-map`.
+
+- **Hearthwell edge exits:** `exit-mountain` and `to_mountain` now x 50 to 54, y 0 (the layout's
+  5 wide box over the Mountain road); the new `exit-mountain-hall` and `to_mountain_hall` at
+  x 72 to 76, y 0 (the hall road, x 73 to 75) with entry `from_mountain_hall` at (73, 3).
+  `from_mountain` moved to (52, 3), on the road. `exit-delta` and `to_delta` x 30 to 36, y 109 with
+  `from_delta` at (31, 108); a 5 tile earth stub (x 30 to 34, row 109) carries the bottom path
+  to the edge. `exit-farm` and the ring 2 gate are now 3 rows (y 60 to 62), as the layout.
+  The ring 2 gate has no stub: the cart road stops at the broken bridge (x 108) on purpose.
+- **Mountain side:** `to_hearthwell_hall` (x 59 to 63, y 69) and `from_hearthwell_hall` (60, 66),
+  as note 74's second entry. A 3 wide path (x 59 to 61, rows 52 to 69) runs from the east road
+  south along the east bank; the edge trees at x 59 to 63, rows 68 and 69 are cleared. Note 74
+  said x 58 to 62, but x 58 is river, so the exit is x 59 to 63. Three cosmetic marks near it
+  nudged off the track.
+- **Delta:** the Delta map is unchanged. Its tree wall is open only at x 66 to 72, so its
+  `to_hearthwell` and `from_hearthwell` (69, 3) stay; the walk crosses sideways (x 31 here, x 69
+  there), as the Mountain exits do.
+- **Tests and playtest:** `tests/hearthwell.test.ts` (exit boxes, entries on road, the pair
+  both ways), `tests/mountain.test.ts` (exit list); `scripts/playtest/hearthwell.mjs` walks
+  both Mountain exits and the delta exit.

@@ -234,19 +234,30 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
     expect(walkable.has("116,60")).toBe(false);
     expect(walkable.has("100,62")).toBe(true);
     const gate = region("exit-ring2");
-    expect([gate.x, gate.y, gate.w, gate.h]).toEqual([119, 58, 1, 8]);
+    expect([gate.x, gate.y, gate.w, gate.h]).toEqual([119, 60, 1, 3]);
   });
 
   it("puts the three edge exits on dry land of the right bank", () => {
     const walkable = town.reachable(town.entry("from_farm")!);
     for (const id of ["exit-farm", "exit-mountain", "exit-delta"])
+      // the hall exit is below
       for (const [x, y] of inside(region(id)))
         expect(walkable.has(`${x},${y}`)).toBe(true);
-    // The delta exit is on the south bank, reached from the west bank.
-    const d = region("exit-delta");
-    expect(d.x).toBe(70);
-    expect(town.isWater(d.x, d.y - 1)).toBe(false);
-    expect(town.isWater(d.x, 106)).toBe(true);
+    // Revision 2 exits sit on the layout's edge rows, each reached by its road.
+    const at = (id: string) => {
+      const r = region(id);
+      return [r.x, r.y, r.w, r.h];
+    };
+    expect(at("exit-farm")).toEqual([0, 60, 1, 3]);
+    expect(at("exit-mountain")).toEqual([50, 0, 5, 1]);
+    expect(at("exit-mountain-hall")).toEqual([72, 0, 5, 1]);
+    expect(at("exit-delta")).toEqual([30, 109, 7, 1]);
+    for (const [x, y] of inside(region("exit-mountain-hall")))
+      expect(walkable.has(`${x},${y}`)).toBe(true);
+    for (const name of ["from_mountain", "from_mountain_hall", "from_delta"]) {
+      const e = town.entry(name)!;
+      expect(town.isPath(e.x, e.y), name).toBe(true);
+    }
   });
 });
 
@@ -272,6 +283,7 @@ describe("the Hearthwell shell (note 77, #645)", () => {
       ["to_farm", "exit-farm"],
       ["to_mountain", "exit-mountain"],
       ["to_delta", "exit-delta"],
+      ["to_mountain_hall", "exit-mountain-hall"],
     ] as const) {
       const e = to(exit)!;
       const r = region(reserved);
@@ -289,6 +301,7 @@ describe("the Hearthwell shell (note 77, #645)", () => {
         "to_green",
         "to_hedge",
         "to_mountain",
+        "to_mountain_hall",
       ].sort(),
     );
     for (const id of farmIds)
@@ -304,6 +317,17 @@ describe("the Hearthwell shell (note 77, #645)", () => {
     expect(
       maps.get("delta").exits.find((e) => e.id === "to_hearthwell"),
     ).toMatchObject({ map: "hearthwell", entry: "from_delta" });
+    expect(to("to_mountain_hall")).toMatchObject({
+      map: "mountain",
+      entry: "from_hearthwell_hall",
+    });
+    expect(
+      maps.get("mountain").exits.find((e) => e.id === "to_hearthwell_hall"),
+    ).toMatchObject({ map: "hearthwell", entry: "from_mountain_hall" });
+    expect(maps.get("mountain").entry("from_hearthwell_hall")).toMatchObject({
+      x: 60,
+      y: 66,
+    });
     expect(maps.get("delta").entry("from_hearthwell")).toMatchObject({
       x: 69,
       y: 3,

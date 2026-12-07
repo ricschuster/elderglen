@@ -214,11 +214,15 @@ for (const [x, what, line] of [[101, "road news board", ""]]) {
 }
 
 // Out by the Mountain exit and back.
-await door(51, 1, "up", "mountain", "the Mountain exit");
+await door(52, 1, "up", "mountain", "the Mountain exit");
 await door(47, 68, "down", "hearthwell", "the Mountain's Hearthwell exit");
 
+// Out by the second Mountain exit (the hall road) and back.
+await door(74, 1, "up", "mountain", "the second Mountain exit");
+await door(60, 68, "down", "hearthwell", "the Mountain's hall Hearthwell exit");
+
 // Out by the delta exit and back.
-await door(73, 108, "down", "delta", "the delta exit");
+await door(32, 108, "down", "delta", "the delta exit");
 await door(69, 1, "up", "hearthwell", "the delta's Hearthwell exit");
 
 // Home by the west exit.
