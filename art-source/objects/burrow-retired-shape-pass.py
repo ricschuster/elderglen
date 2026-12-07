@@ -603,6 +603,7 @@ def porch(c):
 def bench(c):
     """A painted bench under the porch left of the door, back to the wall: seat 18 wide (BU2d), 13 px up, back 26 px."""
     x0 = 44
+    # FX1: the seat stops at x0 + 13 so it stays clear of the door frame (x 59 and 60)
     c.rect(x0, 100, x0 + 1, 125, "linen", 3)  # back uprights
     c.rect(x0, 100, x0, 125, "linen", 4)
     c.rect(x0 + 12, 100, x0 + 13, 125, "linen", 2)
@@ -611,9 +612,9 @@ def bench(c):
         c.rect(x0, ya, x0 + 13, ya, "linen", 4)
         c.rect(x0, ya + 1, x0 + 13, yb, "linen", 3)
         c.rect(x0 + 6, ya, x0 + 6, yb, "linen", 2)
-    c.rect(x0 - 2, 113, x0 + 15, 113, "linen", 4)  # seat: lit top, face, shade
-    c.rect(x0 - 2, 114, x0 + 15, 114, "linen", 3)
-    c.rect(x0 - 2, 115, x0 + 15, 115, "post", 1)
+    c.rect(x0 - 2, 113, x0 + 13, 113, "linen", 4)  # seat: lit top, face, shade
+    c.rect(x0 - 2, 114, x0 + 13, 114, "linen", 3)
+    c.rect(x0 - 2, 115, x0 + 13, 115, "post", 1)
     c.rect(x0, 116, x0 + 1, 122, "linen", 2)  # legs
     c.rect(x0 + 12, 116, x0 + 13, 122, "post", 1)
     c.rect(x0 + 1, 110, x0 + 12, 112, "cloth", 3)  # a cushion
@@ -718,6 +719,13 @@ def build(winter):
     if winter:
         out, ramp = winter_snow(c.a.copy(), m)
         c.a = snow_props(out, ramp)
+        # FX1: the right hill slope was the darkest teal of the three burrows; lift its darkest
+        # needle step one step (columns 84 on, hill rows only) to match the gardener's
+        for y in range(40, 80):
+            for x in range(84, W):
+                i = c.a[y, x]
+                if i and px.RAMP_OF[i] == "needle" and px.STEP_OF[i] == 2:
+                    c.a[y, x] = I[("needle", 3)]
     c.outline()
     smoke(c, smk[0], smk[1] - 2)
     return c.a.copy()
