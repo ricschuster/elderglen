@@ -182,3 +182,24 @@ Branch `build/village-rev2-map`. The tracked copy of the layout is
 - **Tests:** `ROADS_REV2_BUILT` is true; the street and avenue assertions test entries on
   roads, the road network joining the doors, the exits that exist and the paved square, and
   roads at most 3 rows wide.
+
+### Built: B3 river and bridges (2026-12-06)
+
+Branch `build/village-rev2-map`.
+
+- **River:** the inner river (x 56 to 62, row 0 to the bend) is unbroken water and blocked, with
+  no causeway or ford. The old north bridge (rows 29 to 31) and the old 5 row middle deck (rows
+  60 to 64) are water again.
+- **Bridges:** exactly three, 7 by 3 tiles, at the layout's roads: `bridge-north` (56, 44),
+  `bridge-middle` (56, 60, the cart road) and `bridge-south` (56, 90). Each deck is earth
+  (ground 5) on the `paths` layer and walkable. The pictures (`bridge-arch`, 128 by 92, anchor
+  (64, 91)) are placed by the art step; the map only carries the deck.
+- **Mill race:** the wheel region (56, 84, 2 by 5) stands in blocked water that runs on east of
+  it; the lot's bank is west of the wheel. Nothing to walk on there.
+- **Roads:** the road network is one connected piece (every `from_<id>` entry reachable from
+  the farm entry), so the river change left no gaps at the south street or the bottom path.
+- **Key frame:** `keyframe-village.mjs` puts the deck rows back to water before it places the
+  bridge pictures; the map has no row 30 causeway left to paint as grass.
+- **Tests:** `tests/hearthwell.test.ts` pins the unbroken arm except at the three decks (rows
+  44, 60, 90, each 7 by 3, all walkable and on paths), the old rows water, and the wheel in
+  blocked water.

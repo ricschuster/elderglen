@@ -221,10 +221,12 @@ const edits = await p.evaluate(
         ground[64 * W + x] = 1;
         verge++;
       }
-    // BR1: the river runs unbroken at the middle crossing (x 56 to 62, y 60 to 64): the
-    // causeway tiles go back to water, and a timber bridge picture is placed over them below.
+    // BR1: the river runs unbroken at the crossings (x 56 to 62): any deck tiles go back to
+    // water, and a bridge picture is placed over them below. The map itself (B3) is unbroken
+    // water with 3 row decks at rows 44 to 46, 60 to 62 and 90 to 92, so no old causeway grass
+    // (row 30) remains to draw.
     let wet = 0;
-    for (let y = 60; y <= 64; y++)
+    for (const y of [44, 45, 46, 60, 61, 62, 63, 64, 90, 91, 92])
       for (let x = 56; x <= 62; x++) {
         ground[y * W + x] = 4;
         wet++;

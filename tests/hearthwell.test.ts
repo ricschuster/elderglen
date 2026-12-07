@@ -42,7 +42,7 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
     expect(mapFiles["hearthwell"]).toBeDefined();
   });
 
-  it("has a straight 7 wide main arm, bridged only at the three crossings", () => {
+  it("has a straight 7 wide main arm, unbroken but for the three revision 2 bridges (note 127)", () => {
     const bridges = ["bridge-north", "bridge-middle", "bridge-south"].map(
       region,
     );
@@ -54,10 +54,16 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
       }
     expect(bridges.map((b) => [b.w, b.h])).toEqual([
       [7, 3],
-      [7, 5],
+      [7, 3],
       [7, 3],
     ]);
-    expect(bridges.map((b) => b.y)).toEqual([29, 60, 90]);
+    // North street, cart road and south street; each deck is a walkable road.
+    expect(bridges.map((b) => b.y)).toEqual([44, 60, 90]);
+    for (const b of bridges)
+      for (const [x, y] of inside(b)) expect(town.isPath(x, y)).toBe(true);
+    // The old north bridge (rows 29 to 31) and the old 5 row deck are gone.
+    for (const y of [29, 30, 31, 63, 64])
+      for (let x = 56; x <= 62; x++) expect(town.isWater(x, y)).toBe(true);
     // Land on both sides of the arm, so the bridges are the only crossings.
     expect(town.isWater(55, 10)).toBe(false);
     expect(town.isWater(63, 10)).toBe(false);
@@ -213,6 +219,10 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
     // The mill wheel stands in the main arm against the sawmill's east facade (WH2).
     const wheel = region("mill-wheel");
     for (const [x, y] of inside(wheel)) expect(town.isWater(x, y)).toBe(true);
+    // The mill race: the wheel stands in unwalkable water that runs on past it.
+    for (const [x, y] of inside(wheel)) expect(town.isBlocked(x, y)).toBe(true);
+    for (let y = wheel.y; y < wheel.y + wheel.h; y++)
+      expect(town.isBlocked(wheel.x + wheel.w, y)).toBe(true);
     // Note 127: the lot takes in the old yard and ends at the bank, west of the wheel.
     const mill = region("lot-sawmill");
     expect(mill.x + mill.w).toBeLessThanOrEqual(wheel.x);
