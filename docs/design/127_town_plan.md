@@ -530,3 +530,29 @@ water tiles, so no region marker needed a change other than `broken-bridge`.
   straight at the decks, the east arm one run 10 to 12 wide with x 119 dry and x 109 to 118 for rows
   50 to 78, the south edge x 104 to 115, `broken-bridge` 10 by 5.
 - **Review shots:** `art-source/build/review/village-rivers/`.
+
+### Built: RV6 village side banks (2026-12-07)
+
+Branch `feat/banks-grass-speed`. Ruling RV6, data only: 29 tile edits (in 58 layer cells) to the `ground` and
+`collision` layers of `hearthwell.json` (text substitution, Prettier clean). The edge painter
+smooths the one tile steps, so no art changed.
+
+- **Left arm east bank beside the square:** bows out (x 62 turns to grass, arm 6 wide) in rows 72
+  to 75 and in (x 63 turns to water, arm 7 to 8 wide) in rows 78 to 82. Rows 83 to 94 and all of
+  42 to 64 stay exactly as RV3 says.
+- **Joined river north bank, x 70 to 99:** water takes row 99 for x 70 to 75 and 93 to 99 (in),
+  and gives row 100 back for x 81 to 87 (out), so the bank turns every 6 to 12 columns. The row
+  99 and 100 tiles were plain grass; the festival green (rows 77 to 98) is untouched.
+- **Left straight because of RV4:** the left arm east bank rows 65 to 71, where the night market
+  pier stands on x 63 (rows 64 to 70: planks, `pier-keeper`, `pier-float`); rows 65 to 82 west
+  bank (lots on x 55 and the sawmill wall); rows 76 and 77 kept at x 62 (the square entry mark and
+  the Aurelle and Walter night market spots at x 64, rows 75 to 77, stay one tile from the water).
+  The north bank east of x 99 stays straight up to the right arm (x 100 to 105, a short run).
+- **Checked by script** (scratch, not in the repo): no tile changed to water has a tile on any
+  other layer (objects, paths, pier, festival and collision layers) or a lot, prop, mark, exit,
+  service, spot or entry marker on it.
+- **Tests:** the two river tests in `tests/hearthwell.test.ts` now assert the wiggles (row 99
+  water for x 70 to 75 and 93 to 99, row 100 land for x 81 to 87, the arm columns scanned from
+  x 100).
+- **Review shots:** `art-source/build/review/village-banks/` (spring: the left arm by the square,
+  the joined river west and east).
