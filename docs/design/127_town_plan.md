@@ -175,6 +175,33 @@ north bridge must draw as river. Rulings:
   already water and blocked in the map, B3) draws as river north of the north bridge too, in
   every season, as it does south of it.
 
+## Village rivers (2026-12-07)
+
+The owner, 2026-12-07 (note 128 comments 4 and 5): the rivers are too straight, make them
+meander; the right arm leads to Ring 2, so it must be wider than the left one. Today the inner
+(left) arm is 7 tiles (x 56 to 62) and the east (right) arm 5 tiles (x 109 to 113), both
+straight, joining at the bend (rows about 96 to 104) and leaving by the south edge. Rulings
+(Claude):
+
+- **RV1 Meander.** Both arms bend gently: banks drift sideways 1 to 3 tiles over runs of
+  10 to 20 rows, with smooth curves (no single tile steps), and no straight run longer than
+  about 15 rows except at the crossings (RV3). The joined river below the bend curves too.
+- **RV2 Widths.** The right arm is 10 to 11 tiles, about half again as wide as the left; it
+  widens mostly east (x 109 to about 118), keeping the Ring 2 exit tile column (x 119) and the
+  Outpost yard dry. The left arm stays about 7 (6 to 8 where it bends). Below the bend the
+  river is at least as wide as the right arm.
+- **RV3 Crossings stay straight.** At each of the three stone bridges (rows 44, 60, 90, deck
+  3 rows) the left arm is exactly x 56 to 62 for the deck rows and 2 rows each side, so the
+  bridge pictures fit unchanged. The broken Ring 2 bridge (`broken-bridge`, row 60) grows to
+  span the wider right arm, straight for its rows and 2 rows each side.
+- **RV4 Nothing else moves.** Lots, doors, roads, exits, festival spots, props, villager routes
+  and stage marks stay; meanders take grass only. Water is ground 4 and blocked; banks that
+  turn to grass are walkable. If a bend needs anything else moved, leave the bank straight
+  there and list it.
+- **RV5 Data only.** Map tile edits keep `hearthwell.json`'s Prettier format (text edits, not a
+  re-serialise); tests and playtests follow. The drawing is the existing pond and river edge
+  painter, no new art. The key frame mock is not redone.
+
 ## Built (revision 1, superseded)
 
 2026-12-06, package TP1 (branch `build/town-plan`).
