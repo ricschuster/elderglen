@@ -375,3 +375,28 @@ flank spots, the herring the deepest with a two row dark blue back. Perch and ec
 to bottom; the moonmirror crescent and the koi patches are clean blobs. No ground shadow (note 125
 step 3, as for forage). `fish-seed.py` is frozen (exits with a message). Review:
 `art-source/build/review/i3b-fish-8x.png` (seed left, pass right) and `i3b-fish-1x.png`.
+
+Package I5, the materials icons, structure pass (2026-12-07): all 24 icons of `items-materials`
+redrawn in the version 10 palette, top left light, a dark outline per part, 16 by 16, written by
+`art-source/icons-materials/materials-seed.py` (one `icon-<key>.png` per key beside it; it refuses
+to overwrite without `--force`; the shape pass I5b edits the PNGs and then freezes it).
+`scripts/art/export_glimpse.py` (`materials_icons`) packs them into `art/items/items-materials.png`
+with the same keys and order, on `home`, so no scene code changed. Fertilizers are dirt coloured
+sacks with a tier label (basic `stone`, quality `amber`, speed `sage`); retaining soils are
+terracotta pots heaped with dark soil (quality has amber flecks); wood is two split logs and
+hardwood one dark log with growth rings on the cut end; sap an amber drop and oak resin a rounded
+amber lump with a bark chip; fiber a tied twisted bundle on `cream`; hay a tied gold bundle; wool a
+linen skein and moonwool a pale `silver` skein with blue sparks; moss a leaf clump; moth dust a
+corked glass vial of pale powder; pine tar a grey pot of dark tar; wax a pale cream block; feather,
+bat wing (on `wool` grey), glass bead (`azure`), brass button (`gold`), bug meat (`fruit`),
+driftwood (`cream`) and ice shard (`shoal`) by name. No ground shadow. Review:
+`art-source/icons-materials/materials-review.py` writes `art-source/build/review/i5-materials-8x.png`
+(old beside new) and `i5-materials-1x.png` (1x and 3x on the slot colour). For I5b to fix: the
+sacks read a little like jars (add a floppy top and a patch seam); the two retaining soil pots
+differ only by flecks (give the quality pot a tier band or a second soil tone); the outline of the
+linen and `cream` pieces (wool, feather, wax, fiber) is a pink brown, check it against the slot;
+the wax block and the hardwood rings are blocky; the bat wing is a dark flat sheet (stronger
+finger bones and a scalloped edge); bug meat is a plain red lump with two stub legs (read it as a
+grub or a cutlet); the moonwool sparks and the wool wrap lines are noise at 1x; the glass bead and
+the brass button are near circles with the same grammar (add a thread, a shank); moth dust and sap
+are the strongest, keep their shapes.
