@@ -175,6 +175,12 @@ north bridge must draw as river. Rulings:
   already water and blocked in the map, B3) draws as river north of the north bridge too, in
   every season, as it does south of it.
 
+- **G9 Winter roads are a packed snow track** (owner, 2026-12-07; replaces G7's look, and on
+  the farm replaces note 120 ruling 4 for paths). On the farm and in the village, earth roads,
+  paths and the square become a smooth pale blue trodden snow track with a soft edge, as
+  Stardew's dirt paths in winter: clearly visible, but snow coloured. Not the grey speckled
+  slush with a brown rim, and not hidden under the lawn's snow. Tilled soil is unchanged.
+
 ## Village rivers (2026-12-07)
 
 The owner, 2026-12-07 (note 128 comments 4 and 5): the rivers are too straight, make them
