@@ -476,6 +476,34 @@ square beside the mock's).
   a brown rim, so roads read as slush with a clear outline, lower in contrast than Stardew's
   brown paths; a browner winter tint is a later ask if the owner wants it.
 
+### Built: G-P3 winter track (2026-12-07)
+
+Branch `fix/rev2-playtests`. Ruling G9. Review shots: `art-source/build/review/winter-track/`
+(`village-winter`, `square-winter`, `bridge-*-winter`, `yard-house-winter`, `yard-east-winter`,
+`*-track-winter` farm edges, and `compare.png`, Stardew's winter path beside the square).
+
+- **Palette in `src/core/wintertrack.ts`** (pure, `tests/wintertrack.test.ts`): a pale blue fill
+  (three tones, about 1 pixel in 12 a speck) and two rim tones, all blue, no brown, darker than
+  the snow. Their colours are used by nothing else, so the track is found again by colour.
+- **Recolour at paint time, no new art.** In winter `pieceSource` (`art-terrain.ts`) redraws the
+  earth and path sheets' pieces in the track fill and their lips in the rim tone, so the existing
+  painters keep every shape: the farm's path pieces and Hearthwell's earth outline (G6). After
+  the ground is painted `rimTrack` darkens the track pixels within 1 pixel of the snow to the rim
+  tone and every other pixel within 2 pixels (a checker) to the softer tone. The map's outer
+  margin, where paths leave the map, gets the same rim.
+- **Farm:** `isGround` in winter now covers the field earth only, not the path (replaces note 120
+  ruling 4 for paths); the path pieces show, path edging (pebbles, wear) is skipped in winter,
+  drifts and the woods floor stay off the path. Untilled field earth stays under the snow;
+  tilled soil is unchanged.
+- **Hearthwell:** the grey slush with a brown rim is gone; the roads and the square are the track.
+- **Spring, summer, fall:** unchanged by construction (every change is gated on winter). The
+  before and after spring frames of the farm and village differ only by ambient movement (the
+  same count as two runs of one build).
+- **Compared with Stardew's:** the fill is a little less cyan and the rim thinner. Shapes follow
+  the spring outlines, so the village roads are wider and straighter than Stardew's wandering
+  path. Specks are few. No footprints or tracks of snow yet.
+- New `scripts/playtest/farm-yard-path.mjs <out> [season]` shoots the farm yard path.
+
 ### Built: RV rivers (2026-12-07)
 
 Branch `fix/rev2-playtests`. Rulings RV1 to RV5. Data only: tile edits to the `ground` and

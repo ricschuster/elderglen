@@ -18,6 +18,7 @@ import { pathEdge, WEAR_BARE, WEAR_FLECK, type Pebble } from "../core/pathedge";
 import { pondShapes, type PondShape } from "../core/pondshape";
 import { paintPondEdges } from "./pond-edge";
 import { paintEarthEdges } from "./earth-edge";
+import { TRACK_RIM, trackPixel, trackRim } from "../core/wintertrack";
 import { EARTH, GRASS, OTHER } from "../core/groundshape";
 import {
   ICE_BODY,
@@ -204,6 +205,49 @@ function detailBlocked(env: MapArtEnv): (x: number, y: number) => boolean {
   return (x, y) => blocked.has(y * width + x);
 }
 
+/**
+ * A ground piece's picture. In winter the earth and path pieces and their lips are
+ * recoloured to the pale blue track (note 127 G9, `wintertrack.ts`): the fill sheets to
+ * the track fill, the lips to the rim tone. Cached by key; other pieces are returned as is.
+ */
+const TRACK_PIECES = new Map<string, HTMLCanvasElement>();
+function pieceSource(env: MapArtEnv, key: string): CanvasImageSource {
+  const source = env.scene.textures
+    .get(key)
+    .getSourceImage() as CanvasImageSource;
+  if (env.season !== "winter") return source;
+  const sheets = glimpseSheets(GROUND_SHEETS, "winter");
+  const lip = key.startsWith(sheets.earthLip) || key.startsWith(sheets.pathLip);
+  if (!lip && !key.startsWith(sheets.earth) && !key.startsWith(sheets.path))
+    return source;
+  const hit = TRACK_PIECES.get(key);
+  if (hit) return hit;
+  const src = source as HTMLCanvasElement;
+  const c = document.createElement("canvas");
+  c.width = src.width;
+  c.height = src.height;
+  const cx = c.getContext("2d")!;
+  cx.drawImage(source, 0, 0);
+  const img = cx.getImageData(0, 0, c.width, c.height);
+  for (let y = 0; y < c.height; y++)
+    for (let x = 0; x < c.width; x++) {
+      const i = (y * c.width + x) * 4;
+      if (img.data[i + 3]! === 0) continue;
+      const rgb = lip ? TRACK_RIM[0]! : trackPixel(x, y);
+      img.data.set([rgb[0], rgb[1], rgb[2], 255], i);
+    }
+  cx.putImageData(img, 0, 0);
+  TRACK_PIECES.set(key, c);
+  return c;
+}
+
+/** Rims the winter track on a canvas of `w` by `h` pixels (read from its device origin). */
+function rimTrack(ctx: CanvasRenderingContext2D, w: number, h: number): void {
+  const img = ctx.getImageData(0, 0, w, h);
+  trackRim(img.data, w, h);
+  ctx.putImageData(img, 0, 0);
+}
+
 /** The dual grid sheets the farm ground is drawn from, by the key prefix of their pieces. */
 const GROUND_SHEETS = {
   earth: "ground-earth-spring-",
@@ -323,13 +367,12 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
   };
   const earth = placeGround(width, height, () => true, "earth", pieces.earth);
   const path = placeGround(width, height, isPath, "path", pieces.path);
-  // Winter (note 120 ruling 4): snow covers all, so the snow (grass) pieces are laid over
-  // the path and the field earth too, and neither they nor their lips or edging show.
+  // Winter (note 120 ruling 4): snow covers the field earth, so the snow (grass) pieces are
+  // laid over it; the paths are not covered but draw as the pale blue track (note 127 G9).
   const snow = snowCovers(env);
   const isGround = (x: number, y: number) => {
     if (!snow) return isGrass(x, y);
-    const id = env.tile(x, y);
-    return isGrass(x, y) || id === TILE.path || id === TILE.earth;
+    return isGrass(x, y) || env.tile(x, y) === TILE.earth;
   };
   const grass = placeGround(width, height, isGround, "grass", pieces.grass);
   const waterPieces = Object.fromEntries(
@@ -358,7 +401,6 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
       : [];
   const smooth = shapes.length > 0;
 
-  const textures = env.scene.textures;
   const draw = (
     ctx: CanvasRenderingContext2D,
     placed: readonly PlacedPiece[],
@@ -367,9 +409,7 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
   ) => {
     for (const p of placed) {
       if (has && !has.has(p.name)) continue;
-      const source = textures
-        .get(prefix + p.name)
-        .getSourceImage() as CanvasImageSource;
+      const source = pieceSource(env, prefix + p.name);
       ctx.drawImage(source, p.x * ts - ts / 2, p.y * ts - ts / 2);
     }
   };
@@ -483,9 +523,7 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
       (placed: readonly PlacedPiece[], prefix: string) =>
       (c: CanvasRenderingContext2D, x0: number, y0: number) => {
         for (const p of placed) {
-          const source = textures
-            .get(prefix + p.name)
-            .getSourceImage() as CanvasImageSource;
+          const source = pieceSource(env, prefix + p.name);
           c.drawImage(source, p.x * ts - ts / 2 - x0, p.y * ts - ts / 2 - y0);
         }
       };
@@ -503,11 +541,13 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
     paintPondIce(env, shapes, texturePixels(env, edgeKey), seed);
   if (!patch) flowerHeads = [];
   const tones = paintGrassTones(env, isGrass, patch);
-  if (!snow) paintPathEdges(env, isWater, path, grass, pieces);
+  if (env.season !== "winter")
+    paintPathEdges(env, isWater, path, grass, pieces);
+  else rimTrack(env.ctx, width * ts, height * ts);
   const blocked = detailBlocked(env);
   const open = (x: number, y: number) => isGrass(x, y) && !blocked(x, y);
   paintLitter(env, open, isPath);
-  paintDrifts(env, open, isPath);
+  paintDrifts(env, open);
   // A patch is only the look: no soil layer and no ambient movement.
   if (patch) return true;
   const farm = isFarmMap(env.mapId);
@@ -1062,13 +1102,11 @@ function paintLitter(
 function paintDrifts(
   env: MapArtEnv,
   isGrass: (x: number, y: number) => boolean,
-  isPath: (x: number, y: number) => boolean,
 ): void {
   if (env.season !== "winter") return;
   const objects = env.json.layers.find((l) => l.name === "objects");
   const snowTile = (x: number, y: number) =>
-    isGrass(x, y) ||
-    (snowCovers(env) && (isPath(x, y) || env.tile(x, y) === TILE.earth));
+    isGrass(x, y) || (snowCovers(env) && env.tile(x, y) === TILE.earth);
   const codes = snowDrifts(
     {
       width: env.width,
@@ -1243,15 +1281,22 @@ function paintMargin(env: MapArtEnv, floor: FloorField): void {
       return env.under(src.x, src.y) === TILE.path;
     };
     for (const p of placeGround(gw, gh, isPathAt, "path", pathSet)) {
-      const source = textures
-        .get(glimpseSheets(GROUND_SHEETS, env.season).path + p.name)
-        .getSourceImage() as CanvasImageSource;
+      const source = pieceSource(
+        env,
+        glimpseSheets(GROUND_SHEETS, env.season).path + p.name,
+      );
       ctx.drawImage(
         source,
         (p.x - m.left) * ts - ts / 2,
         (p.y - m.top) * ts - ts / 2,
       );
     }
+    if (env.season === "winter")
+      rimTrack(
+        ctx,
+        (width + m.left + m.right) * ts,
+        (height + m.top + m.bottom) * ts,
+      );
   }
   // The woods floor on the margin's own pixels (the map's are shaded on the map canvas).
   shadeWoodsFloor(ctx, floor, 0, 0, env.season, (x, y) => {
@@ -1421,9 +1466,10 @@ function shadeMapFloor(env: MapArtEnv): void {
       const id = ground
         ? env.tile(Math.floor(x / ts), Math.floor(y / ts), ground)
         : env.under(Math.floor(x / ts), Math.floor(y / ts));
-      // Water, and the path and field earth unless snow covers them, stay out.
+      // Water, the winter track and the field earth unless snow covers it, stay out.
       if (id === TILE.water) return true;
-      return !snowCovers(env) && (id === TILE.path || id === TILE.earth);
+      if (id === TILE.path) return true;
+      return !snowCovers(env) && id === TILE.earth;
     },
     ctx.canvas.width,
     ctx.canvas.height,
