@@ -15,6 +15,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import px  # noqa: E402
 
+FROZEN = True  # SQ1b: the pictures are the source now (sq1b-shape-pass.py); --force reseeds
+if FROZEN and "--force" not in sys.argv:
+    sys.exit("%s is frozen; the shape pass owns the pictures (use --force to reseed)" % os.path.basename(__file__))
+
 W, H = 32, 40
 I = px.NAMES.index
 ST, TI, TH, LI, WA, SI = (I("stone 0"), I("timber 0"), I("thatch 0"), I("linen 0"),

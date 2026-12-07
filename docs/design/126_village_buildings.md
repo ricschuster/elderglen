@@ -1611,5 +1611,23 @@ The inn is locked: spring and winter pictures are the source, no further passes 
   the square's south edge (layout runs only), and `KF_CAM=square` frames the square.
 - **Review pictures (not committed):** `art-source/build/review/sq1-square-people.png` (a human and a
   Brimmer by the well and the stall, 2x), `sq1-props-winter-3x.png` and `sq1-props-3x.png`.
-- **Left for the shape pass (SQ1b):** the well ring reads small and flat, the fence ends repeat the
+- **Left for the shape pass (SQ1b, done):** the well ring reads small and flat, the fence ends repeat the
   rail's edge outline at each seam, the stall's goods are a few pixels each. Not yet in the map data.
+
+### Built: SQ1b square props shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/sq1b-shape-pass.py` (new, rerunnable record; reads `well-sq1.png` and
+  `stall-sq1.png`, the SQ1 pictures kept as the record) writes `well.png`, `stall.png`,
+  `fence-sq-left`, `-mid`, `-right` and winter siblings `well-winter`, `stall-winter` and
+  `fence-sq-<part>-winter` (the export picks siblings up by `source()`, so no export change).
+  `well-seed.py`, `stall-seed.py` and `fence-square-seed.py` are `FROZEN = True`.
+- **Well:** a 30 px wide ring seen from the front and above: a rim of capstones with radial joints
+  lit from the upper left, a shaded back wall of the shaft over dark water (no bright band), a coursed
+  front wall; roof, posts, windlass, rope and bucket kept.
+- **Fence:** rails run edge to edge with no edge column, a 6 px post centred in every 16 px piece
+  (the ends stop their rails at the post), so left, mid and right join in any run.
+- **Stall:** a 4 px scalloped valance, a shadow band under the awning, three goods groups: a basket of
+  apples, two stacked cheeses (one cut), a honey jar and a jam jar. The sack is gone (the post is there).
+- **Winter:** snow on the well roof and rim, the awning top, the rails and post caps.
+- **Review pictures (not committed):** `art-source/build/review/sq1b-props-3x.png` (a 5 piece fence),
+  `sq1b-props-winter-3x.png` and `sq1b-square-people.png` (figures cut from the SQ1 picture).

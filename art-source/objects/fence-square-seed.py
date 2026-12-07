@@ -16,6 +16,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import px  # noqa: E402
 
+FROZEN = True  # SQ1b: the pictures are the source now (sq1b-shape-pass.py); --force reseeds
+if FROZEN and "--force" not in sys.argv:
+    sys.exit("%s is frozen; the shape pass owns the pictures (use --force to reseed)" % os.path.basename(__file__))
+
 rail = px.read_indexed(os.path.join(HERE, "fence-rail.png")).astype(int)
 post = px.read_indexed(os.path.join(HERE, "fence-post-v2.png")).astype(int)
 # the post's body is columns 4 to 11 (8 wide)
