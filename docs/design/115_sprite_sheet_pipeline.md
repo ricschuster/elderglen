@@ -606,3 +606,19 @@ disc with a raised lit rim, a dark groove, four dark holes and no loop. `dishes-
 `ip2-materials-1x.png` (before left, after right). Open: the bat wing and the pine tar are dark
 masses at 1x; wood and moonwool are soft; the fried egg white is pale on the cream plate; the
 button face could take a second glint.
+
+Package IP3, the tool icons, hand polish pass (2026-12-07): 11 icons redrawn or touched with px helpers
+(a scratch script, not committed), judged at 8x and at 1x on the slot colour. The three baits differ by
+silhouette: plain bait is a squat brown crock with red worms wriggling over the rim, fine bait a wide
+silver tin with the lid propped open on its hinge and pink grubs on dark bait inside, salted bait a
+tied cream paper twist beside a spill of dark bait with white salt. The tangled line is a dark cord
+snarl of three loops with a red and white float at the top left and a hook at the right. Tiers: the
+base to t3 metals already read apart at 1x (stone grey, copper, steel navy, gold), so their shapes and
+colours are unchanged; steel and Hearthsilver (teal) were close in the slings and rolling pins, so
+every top tier (axe, can, hoe and pickaxe t4, and the Hearthsilver rolling pin, sling and switch) gets
+a small red gem stud (two pixels, one on the switch guard). `tools-review.py` gained `--prefix`;
+`--seed-rev e704866c --prefix ip3` writes `art-source/build/review/ip3-tools-8x.png` and
+`ip3-tools-1x.png` (before left, after right). Open: the hook in the tangled line is a plain J and
+the float is small; the worm crock reads as a plant pot until the worms are seen; the pale ovals
+(wide float, sounding float) and the storm lure are soft at 1x; the base axe, hoe and pickaxe head
+(stone grey) sit close to the steel tier at 1x.
