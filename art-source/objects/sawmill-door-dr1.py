@@ -54,6 +54,41 @@ def porch(src):
         # the pixels outside the gable are plank, or the dark band where the gable now reaches it
         out = row(src, ynew) if ynew > G1 else plank
         a[FY - ynew, PX0 : PX1 + 1] = np.where(inside, o, out)
+    return relay_tiles(a)
+
+
+def relay_tiles(a):
+    """FX1: the squashed gable's tiles are laid again at 12 rows: four courses of 3 rows (the
+    old courses were 4 rows, cut to 3 at odd places), staggered shakes 6 to 9 wide, a lit top
+    row, a dark scalloped bottom row, a dark seam on each shake's left."""
+    rng = np.random.default_rng(31)
+    r0 = BASE1 + D + 1  # the lowest gable row
+    sh = px.INDEX_OF
+    for k in range(GN // 3):
+        x = PX0 - (int(rng.integers(2, 6)) if k % 2 else 0)
+        while x <= PX1:
+            bw = int(rng.integers(6, 10))
+            base = int(rng.choice([2, 3, 3, 3, 4]))
+            for j in range(3):  # j 0 is the bottom row of the course
+                y = FY - (r0 + 3 * k + j)
+                for xx in range(max(x, PX0), min(x + bw, PX1 + 1)):
+                    if px.RAMP_OF[a[y, xx]] != "shingle":
+                        continue
+                    t = base
+                    if xx < 120 - 25:
+                        t = min(t + 1, 5)
+                    elif xx > 120 + 25:
+                        t = max(t - 1, 1)
+                    if j == 2:
+                        t = min(t + 1, 6)
+                    if j == 0:
+                        t = 1 if (xx - x) % bw not in (0, bw - 1) else 2
+                    elif xx == x:
+                        t = 1
+                    elif xx == x + 1:
+                        t = min(t + 1, 6)
+                    a[y, xx] = sh[("shingle", t)]
+            x += bw
     return a
 
 
@@ -68,6 +103,18 @@ def door(src, a):
     return a
 
 
+def darker_blade(a):
+    """FX1: the saw blade (centre (40, 168), radius 10, teeth to 12) read pale against the dark
+    bay; its steel steps 3 and 4 drop one step, the hub, kerf and shadows stay."""
+    for y in range(168 - 14, 168 + 15):
+        for x in range(40 - 14, 40 + 15):
+            i = a[y, x]
+            if i and (x - 40) ** 2 + (y - 168) ** 2 <= 13 ** 2 and px.RAMP_OF[i] == "stone":
+                if px.STEP_OF[i] in (3, 4):
+                    a[y, x] = px.INDEX_OF[("stone", px.STEP_OF[i] - 1)]
+    return a
+
+
 for suf in ("", "-winter"):
     src = px.read_indexed(os.path.join(HERE, f"sawmill-pre-dr1{suf}.png"))
-    px.write_indexed(door(src, porch(src)), os.path.join(HERE, f"sawmill{suf}.png"))
+    px.write_indexed(darker_blade(door(src, porch(src))), os.path.join(HERE, f"sawmill{suf}.png"))
