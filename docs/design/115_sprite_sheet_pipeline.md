@@ -568,3 +568,23 @@ is frozen (exits with a message, even with `--force`); the PNGs are the source. 
 crop or tree art exists for these fruits (the crops sheet has none of them), so the fruit tints
 stay on the ramps I7 chose. Open: the pomegranate crown reads a little like a beet top, the treat
 ends are busy at 8x, and the plated dishes are still wide at 1x.
+
+Package IP1, the artisan goods icons, hand polish pass (2026-12-07): 15 of the 43 icons
+edited with px helpers, judged at 8x and at 1x on the slot colour. Cloth is a bolt lying on its
+side: a round end face with a lit outer ring, a dark inner ring and a cream tube core, the outer
+layer edge running across the roll, and a cream selvedge down the right end. The 9 dye crocks
+share a new body: a wide mouth whose dye surface is a full ellipse (a dark back line, a lit left,
+a shaded right), a drip from the front lip down the shoulder, and the lower belly stained in the
+dye colour; the stone is quieter (`stone` 2 and 3, `stone` 4 only on the rim) and the pour lip is
+gone. The dye steps keep the I6b colours (the surface step is the old one). Dried morel is a tall
+smooth capped morel with a honeycomb of dark `bark` 1 pits in lighter ridges and a pale `cream`
+stem, plus a small one beside it. The red heaps now differ by silhouette and piece count: apple is
+two rings standing up and overlapping, the cream flesh and dark core showing; pomegranate one wide
+cut half with a spiked crown, pale pith walls and arils, and one loose aril; tomato three flat
+wrinkled halves in a low wide spread; spice berry seven small round berries in a loose scatter
+(green calyx dots on the big ones). `artisan-review.py` gained `--prefix`; `--seed-rev e704866c
+--prefix ip1` writes `art-source/build/review/ip1-artisan-8x.png` (I6b left, IP1 right) and
+`ip1-artisan-1x.png`. Open: the orange heaps (apricot, orange, salmonberry, rose hip) and the
+purple heaps (grape, wild plum) are still alike in silhouette at 1x, the same fix as the reds
+would part them; the honey jar reads as a box at 1x; peach is a soft pink blob; the cloth end
+face rings are faint at 1x (the bolt reads by its cylinder and cream core).

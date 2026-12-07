@@ -7,7 +7,8 @@ beside the new PNG, and i6-artisan-1x.png: every icon at 1x and 3x on the toolba
     python3 art-source/icons-artisan/artisan-review.py --seed-rev <rev>   # package I6b: i6b-*.png
 
 --seed-rev <git rev> puts the seed PNGs at that revision (left) beside the shape pass PNGs on
-disk (right) and writes i6b-artisan-8x.png and i6b-artisan-1x.png.
+disk (right) and writes i6b-artisan-8x.png and i6b-artisan-1x.png. --prefix sets the file
+prefix (package IP1: --seed-rev <I6b rev> --prefix ip1 writes ip1-artisan-8x.png and -1x.png).
 """
 import argparse
 import io
@@ -26,6 +27,7 @@ import px  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--old")
 ap.add_argument("--seed-rev")
+ap.add_argument("--prefix")
 a = ap.parse_args()
 if a.seed_rev:
     old = None
@@ -57,7 +59,7 @@ for k, n in enumerate(names):
     img.alpha_composite(new.resize((128, 128), Image.NEAREST), (x + 136, y))
     d.text((x, y + 130), n.replace("icon-", ""), fill=(60, 40, 30, 255))
 out = os.path.join(ROOT, "art-source", "build", "review")
-PFX = "i6b" if a.seed_rev else "i6"
+PFX = a.prefix or ("i6b" if a.seed_rev else "i6")
 os.makedirs(out, exist_ok=True)
 img.convert("RGB").save(os.path.join(out, PFX + "-artisan-8x.png"))
 print("wrote", os.path.join(out, PFX + "-artisan-8x.png"), img.size)
