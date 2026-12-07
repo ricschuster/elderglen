@@ -622,3 +622,26 @@ a small red gem stud (two pixels, one on the switch guard). `tools-review.py` ga
 the float is small; the worm crock reads as a plant pot until the worms are seen; the pale ovals
 (wide float, sounding float) and the storm lure are soft at 1x; the base axe, hoe and pickaxe head
 (stone grey) sit close to the steel tier at 1x.
+
+Package IP4, the leftovers of IP1 to IP3, hand polish pass (2026-12-07): 20 icons redrawn or
+remapped with px helpers (a scratch script, not committed), judged at 8x and at 1x on the slot
+colour. Artisan: dried apricot is two big creased halves with pit hollows, leaning together;
+orange a single wheel standing up (outer rind, cream pith ring, eight segments with cream
+spokes); salmonberry a loose trio of big drupelet berries with green calyxes; rose hip three tall
+red-orange ovals with dark crowns; grape a dense pyramid of ten small raisins; wild plum two big
+wrinkled prunes with highlights and stem nubs; peach one big half with a rosy rim, a pit hollow
+holding a brown stone, and a dimple; honey a round-shouldered jar under a tied cream cloth lid
+with a frill, a label, and a gold dipper standing beside it. Materials: bat wing tones lifted one
+step (membrane `wool` 4, fingers 2, light `wool` 5 edge); pine tar a stone pot with a tar surface
+and a bright gloss streak and drip; wood two logs with dark ring cores, a lit top stripe and
+a clean outline; moonwool shaded by diagonal bands (`silver` 5 to 2) so the light side is clear.
+Tools: the worm crock has a wide lip and two big red worms with pink highlights and a third
+peeking; wide float and sounding float have a dark `bark` outline and a red band edged dark; the
+storm lure has a navy and dark brown outline and a red stripe on the gold; the base axe, hoe and
+pickaxe heads move from `stone` to the warm grey `wool` 1 to 5 (the t1 copper icons are not
+`stone` and are unchanged). Dishes: the fried egg plate is two steps darker and the white's
+shade one step darker. `--seed-rev edf08bd6 --prefix ip4` writes
+`art-source/build/review/ip4-artisan-8x.png`, `ip4-artisan-1x.png` and the same for `materials`,
+`tools` and `dishes` (before left, after right). Open: the base heads are only a mild warm grey
+against steel (a rougher chipped edge would part them more); the peach is a red-rimmed half that
+could be read as an apple at 1x; the pine tar gloss is a single pixel streak.
