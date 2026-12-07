@@ -521,3 +521,25 @@ glints and the apple a clearer cleft; the life elixir and oil of garlic share a 
 the oil bottle square shouldered; the miners treat is a barrel more than a sweet (a lump of
 ore, a bow of paper); bread and honey cake need a light edge and a texture; fruit sizes are all
 about 12 pixels, vary them (cherry and apricot smaller).
+
+Package I7b, the dishes icons, shape pass (2026-12-07): 18 of the 30 icons edited, judged at
+8x and at 1x on the slot colour; the rest kept. Soups: the broth sits lower in a deeper bowl and
+the contents rise above the rim (a frond of algae, a big outlined fish with tail and eye in the
+fisher stew, two outlined `roof` caps on cream stems in the mushroom stew, a seed crouton on the
+pumpkin soup, gold, amber, green and purple pieces in the hotpot), each with a wisp of steam; the
+mushroom stew and hotpot broths are the lighter `dirt` tan. The omelette is a tall folded dome and
+the cheese melt a taller toast with a dripping cheese blanket, so both stand up from the plate
+(the plate is lower and wider only as a base). The tea leaf is a longer pointed leaf with a
+serrated edge, veins, a folded tip and a stem. Apple, orange, peach and apricot have pointed
+outlined leaves in place of the 4 pixel wedges (cherry two small ones), the apple a deeper cleft
+round its stem, the apricot and cherry are smaller (about 8 and 5 pixel fruit), the pomegranate a
+darker red with a spiked outlined crown and seed glints. Oil of garlic is a square shouldered
+bottle with a wide neck, so it no longer matches the round life elixir flask. The miners treat is
+an oval sweet with a gloss stripe and fanned paper ends crimped with lines. Bread has a light
+crust edge, lighter scores and speckle; honey cake a light top edge and crumb flecks. `dishes-seed.py`
+is frozen (exits with a message, even with `--force`); the PNGs are the source. Review:
+`dishes-review.py --seed-rev HEAD` (HEAD being the I7 commit) writes
+`art-source/build/review/i7b-dishes-8x.png` (I7 left, pass right) and `i7b-dishes-1x.png`. No
+crop or tree art exists for these fruits (the crops sheet has none of them), so the fruit tints
+stay on the ramps I7 chose. Open: the pomegranate crown reads a little like a beet top, the treat
+ends are busy at 8x, and the plated dishes are still wide at 1x.
