@@ -65,7 +65,7 @@
     "android:install": "node scripts/android/install.mjs"
   },
   "dependencies": {
-    "@capacitor/core": "^8.6.3",
+    "@capacitor/core": "^9.0.0",
     "phaser": "^4.2.1"
   },
   "devDependencies": {
