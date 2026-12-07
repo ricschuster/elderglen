@@ -127,8 +127,16 @@ the cottage pattern, note 125 step 6 A4):
   the ground on the forecourt region, under the figures.
 - **C7 Keys.** Lot to picture: library, burrow-young, smithy, hatter, general-store (`store`),
   burrow-gardener, inn, burrow-retired, outpost, healer, sawmill, hall (`long-table`).
-- Package 2 (after package 1): the three arch bridges, the square's well, stall and fences,
-  and the wheel if not already drawn, then a village key frame screenshot.
+- **C8 Bridges.** Each `bridge-<name>` region draws `bridge-arch` (anchor bottom centre),
+  centred on the region, placed as the key frame places it (`keyframe-village.mjs`). It is flat
+  on the ground under the figures, so a walker on the deck shows over it. The deck stays the
+  map's walkable earth; the river stays blocked.
+- **C9 Square props.** The well, the stall and a fence run go into the map as markers (the
+  key frame's spots: the well 4.5 tiles in from the square's west edge, the stall 4 tiles in
+  from its east edge, both with their foot on row 5 of the square; the fence along the south
+  edge). The well's and the stall's foot tiles and the fence tiles are solid. None may stand on
+  or cut off a stage mark, a stage path, a service tile, an entry or a festival hold; where the
+  key frame's spot does, move the prop to the nearest clear spot and say so under Built.
 
 ## Built (revision 1, superseded)
 
