@@ -573,3 +573,21 @@ the same holds for `from_hearthwell` and `from_hearthwell_hall`.
   change (a remembered exit per road stop).
 - **Tests:** `tests/walkers.test.ts`, "the two Mountain exits" (east and west leaving, arriving,
   and the Mountain side).
+
+### Built: F1 fade behind the tall buildings (2026-12-07)
+
+Branch `wp/mc3`. Check: `scripts/playtest/village-fade.mjs <out> [hall]` puts the player on the
+walkable tiles behind the hall, the Outpost and the inn (control), prints each picture's alpha (and
+the hall wing's), and crops to `art-source/build/review/village-fade/` (spring, ruined and restored).
+
+- **Box:** every lot picture is 288 by 224 px, so the hall and Outpost are no taller than the inn;
+  the fade box is the whole picture (top to the foot row), so the top does not miss. Spots at the
+  nearest walkable tile north of the lot and at the topmost walkable tile inside the box all gave
+  alpha 0.55 for the hall (ruined and restored), the Outpost (tiles 103,51 and 103,47) and the inn
+  (78,49 and 78,47); alpha 1 away from them.
+- **Found:** the hall wing is a separate image with no fade, so it stayed at alpha 1 while the hall
+  faded, and a walker behind the part of the wing that stands out left of the hall picture faded
+  nothing.
+- **Fix:** `paintHall` (`art-village.ts`) gives the wing its own fade box (`WOOD_CANOPY_DATA`,
+  `FADE_ALONE_DATA`). Rerun: behind the hall both fade (0.55 and 0.55); behind the wing's outer part
+  only the wing fades (hall 1, wing 0.55), ruined and restored. Cottage and wood trees untouched.

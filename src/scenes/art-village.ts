@@ -203,13 +203,18 @@ function paintHall(
   const hallWidth = env.scene.textures.get(hallKey).getSourceImage().width;
   // The wing's bottom right stands 22 px inside the hall picture's left edge, a hair behind it.
   const wingKey = season(`long-table-wing-${state}-spring`);
-  if (env.scene.textures.exists(wingKey))
-    env.add(
-      footOrigin(
-        env.scene.add.image(cx - hallWidth / 2 + 22, footY, wingKey),
-        wingKey,
-      ).setDepth(sortDepth(footY) - 0.001),
-    );
+  if (env.scene.textures.exists(wingKey)) {
+    // The wing fades on its own box, so a figure behind the part that stands out past the hall
+    // picture sees through it too (note 127 F1).
+    const wing = footOrigin(
+      env.scene.add.image(cx - hallWidth / 2 + 22, footY, wingKey),
+      wingKey,
+    )
+      .setDepth(sortDepth(footY) - 0.001)
+      .setData(FADE_ALONE_DATA, true);
+    wing.setData(WOOD_CANOPY_DATA, wing.originY * wing.height);
+    env.add(wing);
+  }
   // The forecourt lies flat on the ground, under the figures.
   const court = regionOf(env, "forecourt");
   const courtKey = season(`long-table-forecourt-${state}-spring`);
