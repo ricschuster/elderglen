@@ -588,3 +588,21 @@ wrinkled halves in a low wide spread; spice berry seven small round berries in a
 purple heaps (grape, wild plum) are still alike in silhouette at 1x, the same fix as the reds
 would part them; the honey jar reads as a box at 1x; peach is a soft pink blob; the cloth end
 face rings are faint at 1x (the bolt reads by its cylinder and cream core).
+
+Package IP2, the dishes and materials icons, hand polish pass (2026-12-07): 10 icons redrawn
+with px helpers, judged at 8x and at 1x on the slot colour. The seven plated dishes now have the
+food as the main mass (rows 3 to 11, up to 14 wide) and the plate only a base rim 3 pixels tall,
+narrower than before: fried egg (a tall gold yolk dome on an outlined white splat), hearty
+omelette (a tall folded gold dome with a crease, herb and tomato flecks), innkeepers roast (a
+brown joint with a cream bone knob and a herb sprig), cheese melt (a tan toast with a gold cheese
+blanket and dripping edges), baked potato (a tall brown oval, split top with cream flesh and a
+butter pat), mayo slaw (a cream and sage mound with a jagged top and carrot flecks), garden salad
+(a leafy mound with two outlined tomatoes). The pomegranate has a short stiff calyx of four dark
+`bark` points sitting on the shoulder, and keeps its glint streak and seed dots. Miners treat is
+a plain amber body with two twisted cream ends of two columns each. The brass button is a face-on
+disc with a raised lit rim, a dark groove, four dark holes and no loop. `dishes-review.py` and
+`materials-review.py` gained `--prefix`; `--seed-rev e704866c --prefix ip2` writes
+`art-source/build/review/ip2-dishes-8x.png`, `ip2-dishes-1x.png`, `ip2-materials-8x.png` and
+`ip2-materials-1x.png` (before left, after right). Open: the bat wing and the pine tar are dark
+masses at 1x; wood and moonwool are soft; the fried egg white is pale on the cream plate; the
+button face could take a second glint.
