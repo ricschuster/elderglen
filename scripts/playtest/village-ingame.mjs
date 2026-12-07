@@ -97,4 +97,82 @@ for (const id of only) {
     },
   });
 }
+// Bridges, the square and the whole village (note 127 C-P2): crops centred on a tile, then a
+// zoomed out frame with the interface hidden.
+const SPOTS = {
+  "bridge-north": [59.5, 45.5, 480, 340],
+  "bridge-middle": [59.5, 61.5, 480, 340],
+  "bridge-south": [59.5, 91.5, 480, 340],
+  square: [75, 69.5, 520, 420],
+};
+for (const [id, [tx, ty, cw, ch]] of Object.entries(SPOTS)) {
+  const box = await p.evaluate(
+    ({ tx, ty, cw, ch }) => {
+      const s = window.__game.scene.getScene("farm");
+      const cam = s.cameras.main;
+      cam.stopFollow();
+      cam.centerOn(tx * 16, ty * 16);
+      return new Promise((res) =>
+        setTimeout(() => {
+          const rect = document.querySelector("canvas").getBoundingClientRect();
+          const z = cam.zoom * (rect.width / cam.width);
+          res({
+            x: rect.left + (tx * 16 - cw / 2 - cam.worldView.x) * z,
+            y: rect.top + (ty * 16 - ch / 2 - cam.worldView.y) * z,
+            w: cw * z,
+            h: ch * z,
+          });
+        }, 500),
+      );
+    },
+    { tx, ty, cw, ch },
+  );
+  const x = Math.max(0, box.x);
+  const y = Math.max(0, box.y);
+  console.log(id, JSON.stringify(box));
+  await p.screenshot({
+    path: `${out}/${id}-${season}.png`,
+    clip: {
+      x,
+      y,
+      width: Math.min(box.w, 1600 - x),
+      height: Math.min(box.h, 1000 - y),
+    },
+  });
+}
+// The whole built part (x 15 to 110, y 5 to 105): zoom out, hide the interface cameras.
+await p.evaluate(() => {
+  window.__game.registry.set("worldZoom", 25);
+  const s = window.__game.scene.getScene("farm");
+  s.cameras.main.stopFollow();
+  s.cameras.main.setZoom(0.55);
+  s.cameras.main.centerOn(62 * 16, 55 * 16);
+  for (const sc of window.__game.scene.getScenes(true))
+    if (sc.scene.key !== "farm") sc.cameras.main.setVisible(false);
+  for (const c of s.cameras.cameras)
+    if (c !== s.cameras.main) c.setVisible(false);
+});
+await sleepMs(1200);
+await p.evaluate(() =>
+  window.__game.scene.getScene("farm").cameras.main.centerOn(62 * 16, 55 * 16),
+);
+await sleepMs(500);
+console.log(
+  "village",
+  JSON.stringify(
+    await p.evaluate(() => {
+      const c = window.__game.scene.getScene("farm").cameras.main;
+      return {
+        zoom: c.zoom,
+        view: [
+          c.worldView.x,
+          c.worldView.y,
+          c.worldView.width,
+          c.worldView.height,
+        ],
+      };
+    }),
+  ),
+);
+await p.screenshot({ path: `${out}/village-${season}.png` });
 await b.close();

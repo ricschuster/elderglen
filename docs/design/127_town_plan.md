@@ -306,3 +306,35 @@ Branch `fix/rev2-playtests`. Rulings C1 to C7 followed as written.
 - **Follow-ups:** the ground under the lots and streets is still the placeholder ground art, and
   winter ground stays green; no fade checked by hand behind the tall hall and Outpost; package 2
   (bridges, well, stall, fences, wheel) is not built.
+### Built: C-P2 bridges and square props in game (2026-12-07)
+
+Branch `fix/rev2-playtests`. Rulings C8 and C9 followed; `paintVillage` in `src/scenes/art-village.ts`
+now also calls `paintBridges` and `paintSquareProps`.
+
+- **Bridges:** `bridge-arch` (winter sibling by the season lookup, spring when a season has none)
+  is centred on each `bridge-north|middle|south` region, foot 74 px below the region's top edge
+  (the key frame's offset), at `DEPTH.decal + 1`: flat, under the figures. The deck stays the
+  walkable earth and the river stays blocked. The road meets the deck at both ends.
+- **Props as markers:** `hearthwell.json` markers layer, class `prop` rectangles `well`, `stall`,
+  `fence-sq`, whose tiles are also solid in the base `collision` layer. Each draws with its foot at
+  the marker's bottom edge, sorted by `sortDepth`, with a foot shadow for the well and stall.
+- **Moved spots (C9):** the key frame's spots sat on festival tiles, so they moved to the nearest
+  clear ones. Well: foot tile (67, 68) (was (68, 67): Hattie's hat parade spot; the tile below,
+  (68, 68), is Midwinter start 1). Stall: tiles (81, 67) and (82, 67), centred on x 82 (the key
+  frame's x, row 67 is its foot row: clear). Fence: 5 tiles, x 65 to 69 on row 75 (left, 3 mid,
+  right) instead of 7: the key frame's row at x 67 to 73 cut `square_front` (72, 75) and held the
+  hat parade and night market spots at (70, 75), (72, 75), (72, 76); x 70 and up are standing tiles.
+- **Test:** `tests/hearthwell.test.ts` "the square props": the prop tiles are solid, none stands on
+  a stage mark, path waypoint, service, entry, festival-layer marker or festival start, spot,
+  lantern or bonfire, and all of those that are open stay reachable from `from_farm`.
+- **Grey band (hall forecourt):** two causes, both fixed. The faint band along the forecourt's top
+  was the hall's foot shadow (`DEPTH.decal + 0.5`) drawn over the flat forecourt picture
+  (`DEPTH.decal`); the forecourt now draws at `DEPTH.decal + 0.6`. The grey square at the
+  picture's top left was `drawRooms` washing every non-room region grey; it now washes only the
+  hall's own rooms and the plaque, so the town square, the bridge and festival-green regions are no
+  longer washed.
+- **Check:** `scripts/playtest/village-ingame.mjs <out> [season]` also writes `bridge-north|middle|south`,
+  `square` and a whole-village `village` frame (interface hidden, camera zoom 0.55) per season.
+- **Follow-ups:** the pictures stand on the placeholder ground (sand square, no paving); the fence
+  has no gate gap and the winter ground is still green; the mill wheel is not drawn yet.
+
