@@ -827,7 +827,7 @@ const report = await p.evaluate(
         ["burrow-gardener", "burrow-gardener-spring", 128, 1, 108],
         ["inn", "inn-spring", 238, 1, 200],
         ["burrow-retired", "burrow-retired-spring", 128, 1, 108],
-        ["outpost", "outpost-spring", 179, 1.08, 190],
+        ["outpost", "outpost-spring", 192, 1, 190],
         ["healer", "healer-spring", 159, 1, 120],
       ];
       const fixed = {
@@ -875,9 +875,10 @@ const report = await p.evaluate(
     // IN1: the inn on its lot, door tile (72, 53), foot on the lot's south edge (row 54).
     if (!TIGHT && g.textures.exists("inn-spring"))
       place("inn-spring", 72.5 * 16, 54 * 16, 200);
-    // OU1: the Outpost on its lot (note 127: 97, 52, 12 by 8), door tile (103, 59), foot on row
-    // 60. The picture is 192 wide (the lot) with its door at x 104, so it is centred 8 px west of
-    // the door tile's centre and spans x 97 to 108.
+    // OU1, OU2: the Outpost on its lot (note 127: 97, 52, 12 by 8), door tile (103, 59), foot on
+    // row 60. The picture is 192 wide (the lot) and 224 tall (the tower 181 px of shaft) with its
+    // door at x 104, so it is centred 8 px west of the door tile's centre and spans x 97 to 108;
+    // the picture overhangs the lot to the north.
     if (!TIGHT && g.textures.exists("outpost-spring"))
       place("outpost-spring", 103 * 16, 60 * 16, 190);
     const wingKey = `long-table-wing-${KF_HALL}-spring`;

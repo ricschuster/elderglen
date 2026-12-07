@@ -223,11 +223,11 @@ BUILDINGS = [
     # Note 126 IN1: the inn and kitchen (inn-seed.py), 240 by 232, anchored at the bottom centre
     # (the door's foot); winter sibling by source().
     ("inn-spring", "objects/inn.png", (120, 231)),
-    # Note 126 OU1: the Outpost (outpost-shape-pass.py), 192 by 168 (the 12 tile lot), the building
-    # only (the stall yard is its own picture), anchored at the door's foot (104, 167), the stone
-    # step's bottom row;
+    # Note 126 OU2: the Outpost at standing-room size (outpost2-seed.py, from the OU1b picture),
+    # 192 by 224 (the 12 tile lot wide, the tower 181 px tall), the building only (the stall yard
+    # is its own picture), anchored at the door's foot (104, 223), the stone step's bottom row;
     # winter sibling by source().
-    ("outpost-spring", "objects/outpost.png", (104, 167)),
+    ("outpost-spring", "objects/outpost.png", (104, 223)),
     # Note 126 LB1: the dwarf library (library-seed.py, MB2b L1), 160 by 176 (the 10 tile lot),
     # anchored at the door's foot (88, 175); winter sibling by source().
     ("library-spring", "objects/library.png", (88, 175)),

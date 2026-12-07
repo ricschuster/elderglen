@@ -1424,3 +1424,33 @@ side by side at 3x.
   and short icicles. The porch roof has the same treatment, smaller.
 
 The inn is locked: spring and winter pictures are the source, no further passes planned.
+
+### Built: OU2 Outpost, standing room and a taller tower (2026-12-06)
+
+- **Ruling:** ruling 6, "the Outpost bigger, with a taller tower", and the standing-room rule
+  (rooms plainly taller than a person, about 31 px). Note 127 revision 2 keeps the lot at (97, 52),
+  12 by 8, door tile (103, 59).
+- **Files:** `art-source/objects/outpost2-seed.py` (new, FROZEN = False; the shape pass OU2b follows
+  and freezes it) reads the OU1b pictures, kept as `outpost-ou1b.png` and `outpost-ou1b-winter.png`
+  (the owner's approved look, the record the seed starts from), and writes `outpost.png` and
+  `outpost-winter.png`, now 192 by 224 (was 192 by 168). `outpost-seed.py` and
+  `outpost-shape-pass.py` stay as the record of OU1 and OU1b. Nothing is scaled: whole stone
+  courses (7 rows, the 14 rows just above the cut repeated, so the courses join) are inserted.
+- **Anchor and sheet:** door x 104, foot (104, 223); `outpost-spring` in
+  `scripts/art/export_glimpse.py` follows; `npm run art:export` changed only `art/buildings/*`.
+  `scripts/playtest/keyframe-village.mjs` pics entry: width 192, scale 1 (was 179 at 1.08). The
+  picture is as wide as the lot and overhangs it about 2 tiles to the north (the tower).
+- **Measurements:** wall under the eave about 64 px (was 50), two person heights; the round door
+  about 69 px tall (was 55); lookout window 14 rows taller; tower shaft about 181 px (was 125),
+  2 courses more above the top arrow slit and 2 above the foot, the picture top at 14 tiles.
+  Fresh courses stand above the news board and the lantern, which stay at their height over
+  the ground (the wall grows above them), the door gets one more iron band, the window a longer glass.
+- **Winter:** the same insertion on the winter picture, snow rules unchanged.
+- **Review pictures (not committed):** `art-source/build/review/ou2-keyframe-people.png` (spring,
+  a human and a Brimmer at 2x on the cart road, revision 2 layout) and
+  `ou2-outpost-winter-2x.png` (winter picture raw, before the winter palette).
+- **Rough spots for OU2b:** the lookout window is a long thin glass pane; the news board and the
+  lantern sit low (bottom anchored) with a bare wall above; the roof is unchanged, so the roof
+  now reads small over the taller wall; the repeated courses make a regular pattern on the tower;
+  the door's iron bands are evenly spaced copies; the lantern halo overlaps the hood's left edge
+  as before; the roof end at the tower (x 149 to 152) is a three column patch.
