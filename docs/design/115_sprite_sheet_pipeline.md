@@ -202,6 +202,31 @@ Nothing in this note. Portraits were settled 2026-11-29 as pixel art from the ow
 `portraits-<person>.png`, 64 by 64 cells named `portrait-<person>-<expression>`
 (`portrait-hattie-neutral`), neutral first. Next: the style target (note 99).
 
+## Icon polish round and the next icon sets (owner, 2026-12-07)
+
+The owner asked for another polish round on the item icons, hand drawn with px where that
+helps, and for the remaining sets to join the build list. A contact sheet of every item
+sheet at 3x on the slot colour found old placeholder pictures still inside the sheets that
+were redrawn. Packages, in order (two agents at once this session; a `b` package is the
+shape pass of the one before it):
+
+- **IP1 artisan polish (hand pass):** the open points from I6b: cloth reads at 1x, the dye shows
+  in the crock (wider mouth, the dye colour on the belly), morel unlike a pine cone, and the red
+  heaps (apple, pomegranate, tomato, spice berry) told apart by silhouette, not only inner marks.
+- **IP2 dishes and materials polish (hand pass):** the plated dishes read at 1x (the food stands
+  up, the plate is only a base), the pomegranate crown not a beet top, simpler treat ends, and
+  the brass button not a ring pendant.
+- **IP3 tools polish (hand pass):** the three baits as three distinct readable forms, the tangled
+  line, and the tool tiers told apart at 1x.
+- **I9, I9b the forage goods** in `items-forage` (7 old pictures): elderfruit, goat milk, maple
+  syrup, milk, pale lichen, pondweed, truffle.
+- **I10, I10b the fish sheet goods and shellfish** (18 old pictures): five jellies, frostfin,
+  lamp minnow, midnight gar, pearl, shell and the eight shellfish.
+- **I11, I11b roe and aged roe** (124 old blobs): two shared forms tinted from each fish's own
+  colours; the shape pass works on the two forms, the tints are colour only.
+- **Then the sets not yet drawn,** most seen first: minerals (69, I8 and I8b), seeds (39), misc
+  (23), wear (112), artifacts (42).
+
 ## Built
 
 Step 2, first half (2026-12-04): `scripts/art/export-sheets.mjs` (`npm run art:seed`) seeded 963 painted
