@@ -104,6 +104,32 @@ the oak. The inn and the gardener's burrow face it across the cart road.
 - **Building it** moves lots, doors, `from_<id>` entries, interior exits, villager routes
   and schedules, the mill wheel region and the tests that pin revision 1's coordinates.
 
+## Pictures in game (revision 2, 2026-12-07)
+
+The owner's ask: place the village building pictures in Hearthwell. Rulings (Claude, after
+the cottage pattern, note 125 step 6 A4):
+
+- **C1 Anchor on the door.** Each `lot-<id>` region draws its sheet picture
+  (`export_glimpse.py` BUILDINGS) with the picture's anchor, the door's foot, at the
+  bottom centre of the lot's door tile. Anchors are picture pixels; the sheet cell is
+  padded to 288 by 224, so place with `footOrigin`, never with the cell's own rows.
+- **C2 No shell.** The placeholder shell tiles under a drawn picture are not stamped, as the
+  cottage's footprint is not. Where a picture is missing, the shell stays.
+- **C3 Solid lot, walk behind the top.** The lot footprint keeps its collision; the door
+  tile stays the door. The part of a picture above the lot is walked behind, and the picture
+  fades when the player is behind it, as the cottage does.
+- **C4 Depth by base row.** Each picture sorts by its foot row (`sortDepth`).
+- **C5 Seasons.** The season's sibling comes from the same key lookup the cottage uses
+  (the winter picture in winter, spring otherwise until other seasons exist).
+- **C6 The hall.** The hall lot draws `long-table-ruined` with its ruined wing and ruined
+  forecourt until `hallRestored(state.hall)`, then the restored three. The wing stands west of
+  the hall picture, overlapping it 22 px, on the same foot row; the forecourt lies flat on
+  the ground on the forecourt region, under the figures.
+- **C7 Keys.** Lot to picture: library, burrow-young, smithy, hatter, general-store (`store`),
+  burrow-gardener, inn, burrow-retired, outpost, healer, sawmill, hall (`long-table`).
+- Package 2 (after package 1): the three arch bridges, the square's well, stall and fences,
+  and the wheel if not already drawn, then a village key frame screenshot.
+
 ## Built (revision 1, superseded)
 
 2026-12-06, package TP1 (branch `build/town-plan`).
