@@ -748,6 +748,9 @@ export function drawRooms(farm: FarmScene): void {
     if (r.forage !== undefined) continue;
     // A village lot and the hall forecourt are not hall rooms: their pictures stand there.
     if (r.id.startsWith("lot-") || r.id === "forecourt") continue;
+    // Only the hall's own rooms are washed: other regions (the square, the bridges) are not rooms.
+    if (r.id !== "plaque" && !hall.rooms.some((room) => room.id === r.id))
+      continue;
     if (r.id === "plaque") {
       hall.rooms.forEach((room, i) => {
         const lit = hall.roomComplete(room.id);
