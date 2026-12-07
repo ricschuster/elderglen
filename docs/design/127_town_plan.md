@@ -52,7 +52,7 @@ opens south onto the road below.
 | burrow-retired | 89, 54 | 8 by 6 | (93, 59) | Cart road, east of the island avenue |
 | outpost | 97, 52 | 12 by 8 | (103, 59) | Cart road, beside the broken bridge |
 | stall-yard | 96, 64 | 11 by 8 | (101, 71) | Below the Outpost, south of the cart road |
-| healer | 45, 68 | 10 by 8 | (50, 75) | Healer lane |
+| healer | 45, 67 | 10 by 8 | (50, 74) | Healer lane (moved 1 north with its lane, owner 2026-12-07) |
 | sawmill | 42, 78 | 14 by 10 | (49, 87) | South street by the sawmill path; the wheel at x 56 to 58, rows 84 to 88, clear of the south bridge |
 | hall (Long Table and west wing) | 77, 6 | 20 by 10 | (87, 15) | Its forecourt |
 | forecourt | 79, 16 | 16 by 3 | (87, 18) | The hall road and the island avenue |

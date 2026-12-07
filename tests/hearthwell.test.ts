@@ -136,7 +136,7 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
       [88, 40],
       [87, 70],
       [40, 91],
-      [50, 77],
+      [50, 76],
     ])
       expect(town.isPath(x!, y!), `${x},${y}`).toBe(true);
   });
@@ -508,7 +508,7 @@ describe("the Hearthwell town plan (note 127)", () => {
     smithy: [41, 36, 10, 8, 46],
     library: [20, 36, 10, 8, 25],
     sawmill: [42, 78, 14, 10, 49],
-    healer: [45, 68, 10, 8, 50],
+    healer: [45, 67, 10, 8, 50],
     inn: [71, 50, 14, 10, 78],
     "burrow-gardener": [63, 54, 8, 6, 67],
     "burrow-retired": [89, 54, 8, 6, 93],

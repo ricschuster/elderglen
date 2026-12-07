@@ -18,7 +18,7 @@ const LOTS = {
   inn: [78, 59],
   "burrow-retired": [93, 59],
   outpost: [103, 59],
-  healer: [50, 75],
+  healer: [50, 74],
   sawmill: [49, 87],
   hall: [87, 15],
 };

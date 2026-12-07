@@ -124,7 +124,7 @@ await door(
 
 // The healer, inn, library and hatter: in, a counter that talks, out.
 for (const [id, x, doorX, doorY, cx] of [
-  ["healer", 50, 50, 76, 6],
+  ["healer", 50, 50, 75, 6],
   ["inn", 78, 78, 60, 6],
   ["library", 25, 25, 44, 6],
   ["hatter", 39, 39, 60, 6],
