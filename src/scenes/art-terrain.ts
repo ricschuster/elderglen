@@ -117,12 +117,7 @@ function setGroundForShadows(env: MapArtEnv): void {
   for (let y = 0; y < env.height && !grassy; y++)
     for (let x = 0; x < env.width && !grassy; x++)
       grassy = class_(x, y) === "grass";
-  setShadowGround(
-    class_,
-    env.ts,
-    snowCoversGround(env.season),
-    grassy ? "grass" : "dirt",
-  );
+  setShadowGround(class_, env.ts, snowCovers(env), grassy ? "grass" : "dirt");
 }
 
 /**
@@ -134,7 +129,7 @@ function setGroundForShadows(env: MapArtEnv): void {
  */
 export const terrainPass: MapArtPass = {
   paint(base) {
-    const env = roadsAsPath(base);
+    const env = base;
     // A new map: the live soil layer is the old map's until this map's ground makes one.
     if (env.index === 0) {
       setSoilLayer(env.scene, undefined);
@@ -160,22 +155,11 @@ export const terrainPass: MapArtPass = {
 };
 
 /**
- * Hearthwell's roads are ground tile 5 (earth) with the `paths` layer at 3 (note 127 B2).
- * On its ground layer they read as the farm's path tile, so they draw as earth tracks
- * (note 127 G2); the farm's own ground is untouched.
+ * Snow lies on the grass and the field earth on a farm map; on Hearthwell the roads and
+ * the square are earth that snow does not cover (note 127 G7), as Stardew's paths.
  */
-function roadsAsPath(env: MapArtEnv): MapArtEnv {
-  if (env.mapId !== "hearthwell" || env.layer.name !== "ground") return env;
-  const paths = env.json.layers.find((l) => l.name === "paths");
-  if (!paths) return env;
-  return {
-    ...env,
-    tile: (x, y, of) => {
-      const id = env.tile(x, y, of);
-      if (of && of !== env.layer) return id;
-      return env.tile(x, y, paths) === TILE.path ? TILE.path : id;
-    },
-  };
+function snowCovers(env: MapArtEnv): boolean {
+  return snowCoversGround(env.season) && env.mapId !== "hearthwell";
 }
 
 /**
@@ -341,7 +325,7 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
   const path = placeGround(width, height, isPath, "path", pieces.path);
   // Winter (note 120 ruling 4): snow covers all, so the snow (grass) pieces are laid over
   // the path and the field earth too, and neither they nor their lips or edging show.
-  const snow = snowCoversGround(env.season);
+  const snow = snowCovers(env);
   const isGround = (x: number, y: number) => {
     if (!snow) return isGrass(x, y);
     const id = env.tile(x, y);
@@ -1083,7 +1067,8 @@ function paintDrifts(
   if (env.season !== "winter") return;
   const objects = env.json.layers.find((l) => l.name === "objects");
   const snowTile = (x: number, y: number) =>
-    isGrass(x, y) || isPath(x, y) || env.tile(x, y) === TILE.earth;
+    isGrass(x, y) ||
+    (snowCovers(env) && (isPath(x, y) || env.tile(x, y) === TILE.earth));
   const codes = snowDrifts(
     {
       width: env.width,
@@ -1438,9 +1423,7 @@ function shadeMapFloor(env: MapArtEnv): void {
         : env.under(Math.floor(x / ts), Math.floor(y / ts));
       // Water, and the path and field earth unless snow covers them, stay out.
       if (id === TILE.water) return true;
-      return (
-        !snowCoversGround(env.season) && (id === TILE.path || id === TILE.earth)
-      );
+      return !snowCovers(env) && (id === TILE.path || id === TILE.earth);
     },
     ctx.canvas.width,
     ctx.canvas.height,

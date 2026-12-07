@@ -36,6 +36,8 @@ export interface PondShape {
   depth: Uint8Array;
   /** Outside pixels: 1 next to the outline up to `OUTER_CAP`; 0 inside or farther. */
   outer: Uint8Array;
+  /** Whether a map cell is one of this pond's own water tiles (not another pond's). */
+  owns: (tx: number, ty: number) => boolean;
 }
 
 /** The water's 4-connected groups, each a list of its tiles. */
@@ -169,6 +171,7 @@ export function pondShapes(
   isWater: IsWater,
 ): PondShape[] {
   return groups(width, height, isWater).map((tiles) => {
+    const own = new Set(tiles.map(([x, y]) => y * width + x));
     const xs = tiles.map(([x]) => x);
     const ys = tiles.map(([, y]) => y);
     const x0 = Math.max(0, Math.min(...xs) * ts - MARGIN);
@@ -197,6 +200,7 @@ export function pondShapes(
       inside,
       depth: distance(inside, w, h, 1, DEPTH_CAP),
       outer: distance(inside, w, h, 0, OUTER_CAP),
+      owns: (tx, ty) => own.has(ty * width + tx),
     };
   });
 }

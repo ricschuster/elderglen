@@ -405,3 +405,29 @@ Branch `fix/rev2-playtests`. Hearthwell's ground is drawn with the farm's ground
   "no findings". `smoke.mjs` reports one finding at step 7 `back-to-farm`: `Cannot read properties
   of undefined (reading 'look')` from the pet paint in `farm-pet.ts` (`g.look.pet`), not the ground
   code; not yet confirmed whether it predates this change.
+
+### Built: G-P2 roads as the mock (2026-12-07)
+
+Branch `fix/rev2-playtests`. Rulings G6 to G8. Review shots: `art-source/build/review/village-ground-2/`
+(`village-spring`, `village-winter`, `square-*`, `bridge-*`, and `compare-square.png`, the game's
+square beside the mock's).
+
+- **G6 roads and square:** the roads are already ground tile 5 (field earth) in the map, which is
+  what the mock paints with `KF_ROADS=earth`. The `roadsAsPath` wrapper (G-P1) turned them into the
+  pale path pieces; it is removed, so Hearthwell's roads and square go through the same earth
+  painter (`paintEarthEdges`, the farm's warm brown earth sheet, wandering outline, grass blade
+  tips and lip). No new art; `hearthwell.json` is untouched.
+- **G7 winter:** `snowCovers(env)` in `art-terrain.ts` is the farm's "snow covers all" except on
+  Hearthwell, where snow covers the grass only. Roads and the square keep the earth pieces, the
+  earth outline and the lip, and drifts and the woods floor skip them. Water unchanged.
+- **G8 river:** cause was in `paintPondEdges`: the east river's pond box (x 872 to 1848 px, row 0
+  to the bottom) spans the inner river's tiles, and its pass painted "grass" over every water tile
+  that was not its own, wiping the north segment (cut off from the south by the bridge deck, so a
+  separate pond). `PondShape.owns(tx, ty)` is new and a pass now leaves another pond's water alone.
+  The inner river draws as river from row 0 in every season. Test added in `tests/pondshape.test.ts`.
+- **Still differs from the mock:** the mock also edits the map in memory (a rounder square with a
+  grass island, a narrower west road, a grass verge), the game keeps the map's own road tiles, so
+  the square is smaller and the lot-side roads are as the map has them. The mock's props (tree,
+  stumps, lamps) are not placed. In winter the earth sheet is the pale grey-blue "trodden" one with
+  a brown rim, so roads read as slush with a clear outline, lower in contrast than Stardew's
+  brown paths; a browner winter tint is a later ask if the owner wants it.
