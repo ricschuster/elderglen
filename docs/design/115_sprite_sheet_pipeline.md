@@ -455,3 +455,39 @@ five identical blobs with a lid like ellipse, add a rim and a pour lip; the chee
 single pixels; the cloth bolt looks like a book at 1x (add a loose fold or a thread); the
 beer mug handle is thin; the honey dipper has no head and the juice and wine bottles have the
 same label stamp; green tea is the least clear (a tin or a bigger cup with steam).
+
+Package I7, the dishes icons, structure pass (2026-12-07): all 30 icons of `items-dishes`
+redrawn in the version 10 palette, top left light, a dark outline per part, 16 by 16, written by
+`art-source/icons-dishes/dishes-seed.py` (one `icon-<key>.png` per key beside it; it refuses to
+overwrite without `--force`; the shape pass I7b edits the PNGs and then freezes it).
+`scripts/art/export_glimpse.py` (`dishes_icons`) packs them into `art/items/items-dishes.png`
+with the same keys and order, on `home`, so no scene code changed. Families share forms. Soups
+and stews share one `azure` glazed bowl seen from above with the broth's colour in an ellipse and
+a few chunks (algae soup `leaf` green, fisher stew a brown broth with a `shoal` fish bit,
+mushroom stew dark broth with two `roof` caps, pumpkin soup `amber` with a cream swirl, harvest
+hotpot a `roof` broth with gold, amber, green and purple vegetables). Plated dishes share one
+`cream` plate with a well (fried egg, hearty omelette, innkeepers roast with a bone end, cheese
+melt on a slice, baked potato split with butter, mayo slaw with sage and amber shreds, garden
+salad with tomatoes). Baked goods have no plate: bread an oval loaf with three scores, honey cake
+a layered slab with an amber drip and a drop, market pie a round crust with a lattice over red
+fruit, inn custard a small cream dish with a gold top. Herb tea is an `azure` cup on a saucer
+with green tea and steam. Life elixir is a round glass flask of red with a cork and sparks, oil
+of garlic a tall glass bottle of gold oil with a garlic bulb, miners treat a wrapped `amber` sweet
+with twisted cream ends and a stone band. Eggs are plain (the duck egg larger, `sage` pale green
+blue); frost berry a `azure` cluster of three with frost sparks; tea leaf one green leaf with a
+midrib and a stem. Fruit is whole with a stem and a leaf, each its own shape: apple a cleft top
+and two lobes, apricot small `amber` with a seam and a blush, cherry a pair on forked stems,
+orange a dimpled sphere, peach a cleft with a `fruit` blush, pomegranate dark red with a crown.
+Fruit tints come from the ramps the crop and artisan icons use. No ground shadow. Review:
+`art-source/icons-dishes/dishes-review.py` writes `art-source/build/review/i7-dishes-8x.png`
+(old beside new) and `i7-dishes-1x.png` (1x and 3x on the slot colour). For I7b to fix: the
+bowl contents are a thin ellipse, so the soups differ mostly by colour (raise the chunks, add
+steam or a ladle highlight, a bigger fish bit); mushroom stew and harvest hotpot are muddy dark
+(lighten the broth, outline the caps); the plated dishes are low and wide, check them at 1x
+(omelette and cheese melt especially); the tea leaf reads as a pickle (add a pointed tip,
+notched edge, a curl); the leaves on apricot, peach, orange and cherry are blocky 4 pixel
+wedges, shape them; pomegranate and apple are both red lobes, so give the pomegranate seed
+glints and the apple a clearer cleft; the life elixir and oil of garlic share a silhouette, make
+the oil bottle square shouldered; the miners treat is a barrel more than a sweet (a lump of
+ore, a bow of paper); bread and honey cake need a light edge and a texture; fruit sizes are all
+about 12 pixels, vary them (cherry and apricot smaller).
