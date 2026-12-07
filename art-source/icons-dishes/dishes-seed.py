@@ -6,7 +6,8 @@ dishes on one `cream` plate, baked goods without a plate, a cup for the tea, via
 treat for the forge goods, plain eggs, whole fruit with a stem and a leaf.
 
 Same method as materials-seed.py (parts back to front, each outlined in its ramp's step 0,
-shaded by position so the top left is lightest). Not frozen until the shape pass (I7b).
+shaded by position so the top left is lightest). FROZEN since the shape pass (I7b, 2026-12-07): the PNGs are the source, edited with px;
+this script refuses to run.
 
     python3 art-source/icons-dishes/dishes-seed.py [--force] [--only icon-good-bread,icon-apple]
 """
@@ -461,6 +462,8 @@ def build():
 
 
 def main():
+    # FROZEN since the shape pass (I7b, 2026-12-07): the icon PNGs carry it; no --force.
+    sys.exit("dishes-seed is FROZEN: the icon PNGs carry the shape pass (I7b) and are edited with px")
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", default="")
