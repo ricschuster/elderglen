@@ -364,3 +364,27 @@ now also calls `paintBridges` and `paintSquareProps`.
 - Buildings in game: approved. Village frame and the three bridges: approved.
 - Square (well, stall, 5 tile fence): good for now; revisit once more ground detail and
   background props are placed.
+
+### Built: G-P1 village ground (2026-12-07)
+
+Branch `fix/rev2-playtests`. Hearthwell's ground is drawn with the farm's ground pass (G1 to G4).
+
+- **Opened:** `paintGround` in `art-terrain.ts` now runs for `hasGroundArt(mapId)` (new in
+  `src/core/farmtypes.ts`: farm maps plus `hearthwell`). That brings the dual grid grass, earth
+  path pieces with rounded edges, river water with its lip and outline, grass tones, wildflower
+  and tuft clumps, path edging, fall litter and winter drifts to the village. Roads are ground
+  tile 5 under the `paths` layer at 3, so a small `roadsAsPath` wrapper makes the ground layer
+  read them as the path tile (G2); the square is the same earth. Winter is snow as the farm (G4).
+- **G3 detail:** `detailBlocked` keeps clumps, flowers, tufts, litter and drifts off the `lot-*`
+  regions, each `exit` door and the tile below it, a 1 tile ring round `prop`, `service` and
+  stage `mark` points, and the tiles of the `objects-<festival>` layers. Roads are never grass.
+- **Stayed farm only:** soil layer (now built only on farm maps; the village still gets the
+  ambient sources), the woods (Hearthwell has no tile 6 woods; its trees are marker trees),
+  bin, cliff, and every `farm-draw.ts` gate (field stones, stumps, touch rustle, ponds, logs,
+  cabins, greenhouse, rods): all farm play.
+- **Missing art / follow-ups:** none found. Winter water draws dark with no ice shelf visible at
+  zoom 0.55; the square fence still has no gate gap. Other maps wait for the owner's look (G5).
+- **Checks:** `tsc`, eslint, prettier and `tests/hearthwell.test.ts` pass; `hearthwell.mjs` ends
+  "no findings". `smoke.mjs` reports one finding at step 7 `back-to-farm`: `Cannot read properties
+  of undefined (reading 'look')` from the pet paint in `farm-pet.ts` (`g.look.pet`), not the ground
+  code; not yet confirmed whether it predates this change.
