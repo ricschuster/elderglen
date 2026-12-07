@@ -633,3 +633,27 @@ the crayfish is purple and close to the lobster in tone (give it a muddier red-b
 shrimp is busy (spines, legs and tail merge); the shell fan is murky grey and its ribs faint; the
 brook jelly is a dark teal, not a pale freshwater jelly; the gloop jelly and gilded jelly differ
 mainly by colour above the blob, check the drip.
+
+Package I10b, the fish sheet goods and shellfish icons, shape pass (2026-12-07): nine of the 18
+icons redrawn by hand on the px helpers (a one-off script, not committed), judged at 8x and at 1x
+on the slot colour. Crayfish is now a small `bark` brown red crayfish seen from above: two pincers
+forward with a notch each, eyes, short legs, a banded tail and a small fan. Pearl lobster is a big
+`cloth` red lobster lying head left: two heavy notched claws reaching up and down, antennae swept
+back into the corners, a banded body, a fanned tail and a `linen` and `azure` pearl sheen on the
+carapace; it is clearly larger and redder than the crayfish. Marsh clam is a closed `bark` mud
+brown clam with a rounded hinge on top, a light umbo and three concentric growth ridges. River
+mussel is a long blue black wedge (`azure` 1 on a `silver` 0 outline), pointed at the lower left,
+with a `silver` lip line along the lower edge and a short lit streak on top. Spiny shrimp is a
+`skin` curled C, head top right with an eye and antennae, banded back, small legs, a tail fan
+tucked under, and two short spines on the back. The shell is an `amber` scallop: a dome with five
+clean radial grooves, light top left, and a hinge with ears. Brook jelly is two `water` steps
+paler. Gilded jelly is a narrow tall teardrop with a pointed top (the gloop jelly stays the wide
+squat mound), so the two differ by shape. Midnight gar is drawn by hand: a long two row beak, a
+pale eye, the dorsal fin set back over the tail with an anal fin under it, a fan tail. Frostfin,
+lamp minnow, tide and glow jelly, gloop jelly, pearl, crab, ladle snail and reef periwinkle are
+kept. `fish-goods-seed.py` is frozen (exits with a message, even with `--force`); the PNGs are the
+source. `items-fish` repacked with `fish_goods_icons` only. Review: `fish-goods-review.py
+--seed-rev 6c29b088` (the I10 commit) writes `art-source/build/review/i10b-fish-goods-8x.png` (I10
+left, pass right) and `i10b-fish-goods-1x.png`. Open: the shrimp spines are small and the body is
+close to a sausage at 1x; the scallop grooves step slightly at 8x; the crayfish legs are single
+outline pixels; gloop jelly kept its drip unchanged.
