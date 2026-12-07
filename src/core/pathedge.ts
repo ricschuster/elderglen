@@ -9,6 +9,7 @@
  * path) and water banks (a tile of margin, `noWear`) are left alone.
  */
 import { stringSalt, variantHash } from "./dualgrid";
+import { cellsKey, hashBytes, mapMemo } from "./mapcache";
 
 const CELL = 16;
 /** How far into the grass the wear reaches, in pixels. */
@@ -87,6 +88,27 @@ function reach(
  * painter marks water and its neighbours).
  */
 export function pathEdge(
+  width: number,
+  height: number,
+  mapId: string,
+  path: Uint8Array,
+  grass: Uint8Array,
+  noWear: (tx: number, ty: number) => boolean,
+): PathEdge {
+  // Slow and pure: remembered under the map id, both pixel masks and the tiles left
+  // alone (note 128, MC3b).
+  return edgeMemo.get(
+    `${mapId}|${cellsKey(width, height, noWear)}|${hashBytes(path)}|${hashBytes(grass)}`,
+    () => computePathEdge(width, height, mapId, path, grass, noWear),
+  );
+}
+
+const edgeMemo = mapMemo<PathEdge>(4, (e) => ({
+  wear: e.wear.map((p) => ({ ...p })),
+  pebbles: e.pebbles.map((p) => ({ ...p })),
+}));
+
+function computePathEdge(
   width: number,
   height: number,
   mapId: string,

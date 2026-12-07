@@ -796,6 +796,45 @@ def tool_icons():
     write("items", "items-tools", px.to_rgba(sheet, pal), (16, 16), keys)
 
 
+def materials_icons():
+    """art/items/items-materials (note 115, package I5), once, on the `home` palette: every
+    art-source/icons-materials/icon-*.png, 16 by 16 cells, in key order."""
+    global SEASON
+    SEASON = "spring"
+    pal = px.variant_palette("home")
+    d = os.path.join(SRC, "icons-materials")
+    keys = sorted(f[:-4] for f in os.listdir(d) if f.startswith("icon-") and f.endswith(".png"))
+    pics = [px.read_indexed(os.path.join(d, k + ".png")) for k in keys]
+    sheet, _ = pack(pics, (16, 16))
+    write("items", "items-materials", px.to_rgba(sheet, pal), (16, 16), keys)
+
+
+def dishes_icons():
+    """art/items/items-dishes (note 115, package I7), once, on the `home` palette: every
+    art-source/icons-dishes/icon-*.png, 16 by 16 cells, in key order."""
+    global SEASON
+    SEASON = "spring"
+    pal = px.variant_palette("home")
+    d = os.path.join(SRC, "icons-dishes")
+    keys = sorted(f[:-4] for f in os.listdir(d) if f.startswith("icon-") and f.endswith(".png"))
+    pics = [px.read_indexed(os.path.join(d, k + ".png")) for k in keys]
+    sheet, _ = pack(pics, (16, 16))
+    write("items", "items-dishes", px.to_rgba(sheet, pal), (16, 16), keys)
+
+
+def artisan_icons():
+    """art/items/items-artisan (note 115, package I6), once, on the `home` palette: every
+    art-source/icons-artisan/icon-*.png, 16 by 16 cells, in key order."""
+    global SEASON
+    SEASON = "spring"
+    pal = px.variant_palette("home")
+    d = os.path.join(SRC, "icons-artisan")
+    keys = sorted(f[:-4] for f in os.listdir(d) if f.startswith("icon-") and f.endswith(".png"))
+    pics = [px.read_indexed(os.path.join(d, k + ".png")) for k in keys]
+    sheet, _ = pack(pics, (16, 16))
+    write("items", "items-artisan", px.to_rgba(sheet, pal), (16, 16), keys)
+
+
 def forage_icons():
     """art/nature/nature-forage (note 115, package I2), once, on the `home` palette: every
     art-source/icons-forage/forage-*.png, 16 by 16 cells, in key order. The picture lies on
@@ -911,6 +950,9 @@ def main():
     pets()
     crop_art()
     tool_icons()
+    materials_icons()
+    dishes_icons()
+    artisan_icons()
     forage_icons()
     fish_icons()
     seed_packets()

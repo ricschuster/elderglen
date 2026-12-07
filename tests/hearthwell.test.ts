@@ -82,18 +82,25 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
     // Land on both sides of the arm, so the bridges are the only crossings.
     expect(town.isWater(53, 10)).toBe(false);
     expect(town.isWater(70, 10)).toBe(false);
+    // The east bank beside the square wiggles a tile out (rows 72 to 75) and in (rows 78 to 82), RV6.
+    for (let y = 72; y <= 75; y++) expect(town.isWater(62, y)).toBe(false);
+    for (let y = 78; y <= 82; y++) expect(town.isWater(63, y)).toBe(true);
   });
 
   it("bends the main arm once, east, under the festival green", () => {
     expect(town.isWater(56, 94)).toBe(true);
     expect(town.isWater(60, 99)).toBe(true);
     expect(town.isWater(72, 102)).toBe(true);
+    // The north bank wiggles a tile in and out (note 127 RV6): water takes row 99 for x 70 to 75
+    // and 93 to 99, and gives row 100 back for x 81 to 87; row 106 stays water.
+    const inBump = (x: number) => (x >= 70 && x <= 75) || (x >= 93 && x <= 99);
+    const outBump = (x: number) => x >= 81 && x <= 87;
     for (let x = 69; x <= 113; x++) {
-      expect(town.isWater(x, 100)).toBe(true);
+      expect(town.isWater(x, 100)).toBe(!outBump(x));
+      expect(town.isWater(x, 101)).toBe(true);
       expect(town.isWater(x, 106)).toBe(true);
     }
-    // The row above the bend is land between the arms.
-    for (let x = 70; x <= 105; x++) expect(town.isWater(x, 99)).toBe(false);
+    for (let x = 70; x <= 105; x++) expect(town.isWater(x, 99)).toBe(inBump(x));
     const green = region("festival-green");
     expect([green.w, green.h]).toEqual([36, 22]);
     for (const [x, y] of inside(green)) expect(town.isWater(x, y)).toBe(false);
@@ -105,7 +112,7 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
     const lefts = new Set<number>();
     for (let y = 0; y < 100; y++) {
       const xs = [];
-      for (let x = 95; x < 120; x++) if (town.isWater(x, y)) xs.push(x);
+      for (let x = 100; x < 120; x++) if (town.isWater(x, y)) xs.push(x);
       // One unbroken run, 10 to 12 wide, never on the Ring 2 exit column (x 119).
       expect(xs[xs.length - 1]! - xs[0]! + 1).toBe(xs.length);
       expect(xs.length).toBeGreaterThanOrEqual(10);

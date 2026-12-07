@@ -13,6 +13,7 @@ import { SPOUSE_ROOM, spouseVillager } from "../src/core/spouse";
 import {
   dayWalk,
   legTo,
+  routeBetween,
   walkingAt,
   TILES_PER_MINUTE,
 } from "../src/core/walkers";
@@ -257,6 +258,74 @@ describe("the spouse's evening walk", () => {
       expect(leg, `${weather}: leg to the room`).not.toBeNull();
       const last = leg!.steps[leg!.steps.length - 1]!;
       expect([last.map, last.x, last.y]).toEqual([HOUSE_MAP, 63, 27]);
+    }
+  });
+});
+
+describe("the two Mountain exits", () => {
+  const spot = (map: string, x: number, y: number) => ({
+    map,
+    x,
+    y,
+    placeholder: false,
+    indoors: false,
+    transit: false,
+  });
+  const road = {
+    map: null,
+    x: 0,
+    y: 0,
+    placeholder: false,
+    indoors: false,
+    transit: true,
+  };
+  const entry = (map: string, name: string) => maps.get(map).entry(name)!;
+  const open = (map: string, x: number, y: number) =>
+    expect(maps.get(map).isBlocked(x, y)).toBe(false);
+
+  it("leaving Hearthwell for the Mountain takes the nearer exit", () => {
+    const hall = entry("hearthwell", "from_mountain_hall");
+    const west = entry("hearthwell", "from_mountain");
+    open("hearthwell", hall.x, hall.y + 3);
+    open("hearthwell", west.x, west.y + 3);
+    const east = routeBetween(
+      spot("hearthwell", hall.x, hall.y + 3),
+      "hw:square",
+      road,
+      "road:mtn",
+    )!;
+    expect(east[east.length - 1]).toMatchObject({ x: hall.x, y: hall.y });
+    const w = routeBetween(
+      spot("hearthwell", west.x, west.y + 3),
+      "hw:square",
+      road,
+      "road:mtn",
+    )!;
+    expect(w[w.length - 1]).toMatchObject({ x: west.x, y: west.y });
+  });
+
+  it("arriving from the Mountain starts at the nearer exit", () => {
+    const hall = entry("hearthwell", "from_mountain_hall");
+    const r = routeBetween(
+      road,
+      "road:mtn",
+      spot("hearthwell", hall.x, hall.y + 3),
+      "hw:square",
+    )!;
+    expect(r[0]).toMatchObject({ x: hall.x, y: hall.y });
+  });
+
+  it("on the Mountain map each side uses its nearer entry", () => {
+    const hall = entry("mountain", "from_hearthwell_hall");
+    const west = entry("mountain", "from_hearthwell");
+    for (const e of [hall, west]) {
+      const r = routeBetween(
+        spot("mountain", e.x, e.y + 2),
+        "mtn:forge",
+        road,
+        "road:mtn",
+      )!;
+      expect(r[r.length - 1]).toMatchObject({ x: e.x, y: e.y });
     }
   });
 });

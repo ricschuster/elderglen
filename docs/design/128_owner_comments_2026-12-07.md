@@ -142,3 +142,74 @@ What was done:
 - **Left for MC3.** First visits still pay the compute (Hearthwell about 4.3 s). What remains
   on a return (about 1.4 s) is canvas drawing (`drawImage`, texture upload) and the pond and
   path edge shapes (`pondShapes`, `pathEdge`, `groundShape`), also pure and cacheable.
+
+### Built: MC3 cheaper grass tones
+
+Measured as for MC1 and MC2 (`PROFILE=0`, dev server, headless Chromium, software GL), before
+and after on the same branch. Scene create in ms (total to first frame in brackets). Only the
+first visit pays the grass tone compute; returns use the MC2 cache and do not change.
+
+| Change | Before | After |
+| --- | --- | --- |
+| farm to hearthwell (first) | 3800 (4500) | 2240 (2850) |
+| hearthwell to general-store | 56 (390) | 57 (400) |
+| general-store to hearthwell | 1390 (1690) | 1410 (1730) |
+| hearthwell to farm | 1030 (1370) | 1070 (1450) |
+| farm to house | 43 (280) | 42 (310) |
+| house to farm | 1010 (1320) | 1040 (1370) |
+| farm to hearthwell again | 1420 (1720) | 1400 (1710) |
+
+In the CPU profile of the first Hearthwell visit, `paintGrassTones` went from about 2830 ms
+to about 1060 ms. What was done, all in `src/core/` with no output value, hash sequence or
+order of float operations changed:
+
+- **Zone noise.** `zoneNoise` made four variants hashes per pixel per octave; it now hashes
+  the two lattice rows around a pixel row once and reads them from typed arrays.
+- **Quantiles without a sort.** The quantile cuts of the zones and the mix masks sorted every
+  grass pixel's noise (about 0.9 s). `quantilesOn` finds the two values each quantile reads
+  by selection (Floyd and Rivest), so the cut values are exactly those of the sort.
+- **Depth.** `computeDeepPixels` clamps rows and columns once instead of calling a closure for
+  each neighbour.
+- **Meadow clumps.** `computeMeadowDecor` checked each new clump against every placed one; it
+  now checks those in nearby 32 px buckets, which gives the same answer.
+
+Sameness: a temporary harness (not committed) ran the pure steps on the real farm and
+Hearthwell maps, each with its own and a second seed (`zoneNoise`, `cellPixels`, `mixMask`
+at five shares, `deepPixels` at five depths, `grassZones`, `softenSunlit`, `meadowPatches`,
+`meadowDensity`, `meadowZones`, `meadowDecor`, `meadowTufts`, `grassDecor`) and hashed every
+output: 89 hashes, identical before and after. In game, a hash of every painted `mapart-*`
+canvas on the farm and Hearthwell, first visit and return (1480 canvases), is identical
+before and after, byte for byte; two runs of the old code gave the same file.
+
+Left as follow-ups: the recolour loop in `paintGrassTones` itself (`art-terrain.ts`, a `Map`
+lookup per pixel, about 0.3 s on Hearthwell; not touched because another change edits that
+file), the pond and path edge shape cache (`pondShapes`, `pathEdge`, `groundShape`), and
+garbage collection from the full map float arrays (likely much of the 1.7 s the profile does not attribute).
+
+### Built: MC3b edge shape cache and recolour table
+
+Two follow-ups of MC3, with no change to the picture:
+
+- **Edge shape cache.** `pondShapes`, `pathEdge` and `groundShape` are remembered with
+  `mapcache.ts` as MC2 did for the grass zones: the key holds the map size, the map id or seed
+  and every cell the step reads (`cellsKey`), and for `pathEdge` also a hash of its two pixel
+  masks. LRU 4; callers get copies (the pond's `owns` closure is immutable and shared).
+- **Recolour table.** The per pixel recolour in `paintGrassTones` read a `Map` for every
+  pixel; it now reads a small typed open addressing table (colour keys and rows in `Int32Array`).
+
+| Map change (create ms) | Before | After |
+| --- | --- | --- |
+| farm to hearthwell (first) | 2290 | 2300 |
+| general store to hearthwell | 1370 | 1120 |
+| hearthwell to farm | 1090 | 920 |
+| house to farm | 965 | 815 |
+| farm to hearthwell again | 1460 | 1095 |
+
+The first visit is unchanged (it fills the caches); a return visit is about 250 to 350 ms
+faster.
+
+Sameness: the temporary harness (not committed) hashed the pure steps of MC3 plus the three
+shape functions on the real farm and Hearthwell maps, each called twice (a miss, then a hit):
+all hashes identical before and after, including every pond's `owns`. The in game hash of every
+`mapart-*` canvas (1424 canvases, farm and Hearthwell, first visit and return) is identical
+before and after, byte for byte.

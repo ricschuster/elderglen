@@ -338,20 +338,50 @@ function computeMeadowDecor(
   const sum = weights.reduce((a, b) => a + b, 0);
   let acc = 0;
   const cum = weights.map((wt) => (acc += wt) / sum);
+  // The placed clumps by the bucket of their top left (note 128, MC3), so a new clump is
+  // checked against the clumps near it, not all of them; the answer is the same.
+  const B = 32;
+  const cols = Math.ceil(w / B) + 1;
+  const buckets = new Map<number, PlacedDecor[]>();
+  const file = (d: PlacedDecor) => {
+    const k =
+      Math.floor(Math.max(0, d.y) / B) * cols +
+      Math.floor(Math.max(0, d.x) / B);
+    const list = buckets.get(k);
+    if (list) list.push(d);
+    else buckets.set(k, [d]);
+  };
+  placed.forEach(file);
+  const reach =
+    Math.max(0, ...sizes.map((s) => Math.max(s.width, s.height))) +
+    Math.abs(MEADOW.overlap) +
+    1;
   const touches = (
     x: number,
     y: number,
     s: { width: number; height: number },
-  ) =>
-    placed.some((o) => {
-      const os = sizes[o.stamp]!;
-      return (
-        x + MEADOW.overlap < o.x + os.width &&
-        o.x + MEADOW.overlap < x + s.width &&
-        y + MEADOW.overlap < o.y + os.height &&
-        o.y + MEADOW.overlap < y + s.height
-      );
-    });
+  ) => {
+    const bx0 = Math.floor(Math.max(0, x - reach) / B);
+    const bx1 = Math.floor(Math.max(0, x + s.width + reach) / B);
+    const by0 = Math.floor(Math.max(0, y - reach) / B);
+    const by1 = Math.floor(Math.max(0, y + s.height + reach) / B);
+    for (let by = by0; by <= by1; by++)
+      for (let bx = Math.max(0, bx0); bx <= Math.min(cols - 1, bx1); bx++) {
+        const list = buckets.get(by * cols + bx);
+        if (!list) continue;
+        for (const o of list) {
+          const os = sizes[o.stamp]!;
+          if (
+            x + MEADOW.overlap < o.x + os.width &&
+            o.x + MEADOW.overlap < x + s.width &&
+            y + MEADOW.overlap < o.y + os.height &&
+            o.y + MEADOW.overlap < y + s.height
+          )
+            return true;
+        }
+      }
+    return false;
+  };
   const salt = stringSalt(`${mapId}:meadow`);
   const sp = MEADOW.spacing;
   for (let gy = 0; gy < Math.ceil(h / sp); gy++)
@@ -376,7 +406,9 @@ function computeMeadowDecor(
         for (let x = x0; x < x0 + size.width && ok; x++)
           ok = deep[y * w + x] === 1;
       if (!ok || touches(x0, y0, size)) continue;
-      placed.push({ stamp, x: x0, y: y0, flip: spec.flip && hv >>> 31 === 1 });
+      const d2 = { stamp, x: x0, y: y0, flip: spec.flip && hv >>> 31 === 1 };
+      placed.push(d2);
+      file(d2);
     }
   return placed.sort((a, b) => a.y - b.y || a.x - b.x);
 }

@@ -833,15 +833,25 @@ function paintGrassTones(
     const tone = textures.exists(glimpseKey(MEADOW_TONE_KEY, env.season))
       ? texturePixels(env, glimpseKey(MEADOW_TONE_KEY, env.season))
       : undefined;
-    const lut = new Map<number, [number, number, number]>();
+    // A typed open addressing table of base colour to (shade, sunlit, meadow): no Map
+    // lookup per pixel (note 128, MC3b). A repeated base colour keeps its last row.
+    const lutSize = 1 << Math.max(4, Math.ceil(Math.log2(base!.width * 4)));
+    const lutMask = lutSize - 1;
+    const lutKeys = new Int32Array(lutSize).fill(-1);
+    const lutRows = new Int32Array(lutSize * 3);
+    const lutSlot = (rgb: number) => {
+      let s = (Math.imul(rgb, 0x9e3779b1) >>> 20) & lutMask;
+      while (lutKeys[s] !== -1 && lutKeys[s] !== rgb) s = (s + 1) & lutMask;
+      return s;
+    };
     for (let i = 0; i < base!.width; i++) {
       const rgb = (d: ImageData) =>
         (d.data[i * 4]! << 16) | (d.data[i * 4 + 1]! << 8) | d.data[i * 4 + 2]!;
-      lut.set(rgb(base!), [
-        rgb(shade!),
-        rgb(sunlit!),
-        tone ? rgb(tone) : rgb(base!),
-      ]);
+      const s = lutSlot(rgb(base!));
+      lutKeys[s] = rgb(base!);
+      lutRows[s * 3] = rgb(shade!);
+      lutRows[s * 3 + 1] = rgb(sunlit!);
+      lutRows[s * 3 + 2] = tone ? rgb(tone) : rgb(base!);
     }
     let zones = softenSunlit(
       grassZones(width, height, isGrass, env.mapId),
@@ -869,9 +879,10 @@ function paintGrassTones(
           const z = zones[y * mapW + x]!;
           const i = ((y - y0) * (x1 - x0) + (x - x0)) * 4;
           if (z === ZONE_NONE || d[i + 3] !== 255) continue;
-          const to = lut.get((d[i]! << 16) | (d[i + 1]! << 8) | d[i + 2]!);
-          if (!to) continue;
-          const col = to[slot(z)];
+          const key = (d[i]! << 16) | (d[i + 1]! << 8) | d[i + 2]!;
+          const s = lutSlot(key);
+          if (lutKeys[s] === -1) continue;
+          const col = lutRows[s * 3 + slot(z)]!;
           d[i] = col >> 16;
           d[i + 1] = (col >> 8) & 255;
           d[i + 2] = col & 255;

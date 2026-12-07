@@ -46,14 +46,16 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    the dialogue key from the bindings) built 2026-12-05m.** Left: the owner's look.
 5. **The village map in the new art.** Pictures in game, ground, roads as the mock, winter
    track and meandering rivers built and approved 2026-12-07 (notes 127, 128; handoff
-   2026-12-07). Next: RV6 (village side bank wiggle, note 127). **Farm home** next after it
-   (design questions first, note 126).
+   2026-12-07). **RV6 bank wiggle, walkers' nearer Mountain exit (W1) and the hall wing fade
+   (F1) built 2026-12-07b.** Next: the **farm home** (design questions first, note 126).
 6. **Other item icons, most seen first.** **Tools (51), forage (39) and fish (52) built and
-   shape passed 2026-12-05m** (note 115, I1 to I4b). Next: materials, artisan goods, dishes,
-   minerals.
-7. **Map change speed (note 128):** MC1 and MC2 built 2026-12-07 (returns about 1 to 1.5 s).
-   Next MC3, cheaper grass tones for first visits (Hearthwell about 4.3 s).
-Next: RV6, MC3, then the next icon sets. The season polish is parked in
+   shape passed 2026-12-05m** (note 115, I1 to I4b); **materials (24), artisan goods (43) and
+   dishes (30) built and shape passed 2026-12-07b** (I5 to I7b), left the owner's look. Next:
+   minerals (69), then seeds, misc, wear, artifacts.
+7. **Map change speed (note 128):** MC1, MC2, MC3 and MC3b built 2026-12-07 (first Hearthwell
+   visit about 2.2 s create, returns about 0.8 to 1.1 s; pixels identical). Open: garbage
+   collection from the full map float arrays.
+Next: the minerals icons (I8, I8b), then the farm home design questions. The season polish is parked in
 `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)

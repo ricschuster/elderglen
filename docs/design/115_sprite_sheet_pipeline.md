@@ -375,3 +375,171 @@ flank spots, the herring the deepest with a two row dark blue back. Perch and ec
 to bottom; the moonmirror crescent and the koi patches are clean blobs. No ground shadow (note 125
 step 3, as for forage). `fish-seed.py` is frozen (exits with a message). Review:
 `art-source/build/review/i3b-fish-8x.png` (seed left, pass right) and `i3b-fish-1x.png`.
+
+Package I5, the materials icons, structure pass (2026-12-07): all 24 icons of `items-materials`
+redrawn in the version 10 palette, top left light, a dark outline per part, 16 by 16, written by
+`art-source/icons-materials/materials-seed.py` (one `icon-<key>.png` per key beside it; it refuses
+to overwrite without `--force`; the shape pass I5b edits the PNGs and then freezes it).
+`scripts/art/export_glimpse.py` (`materials_icons`) packs them into `art/items/items-materials.png`
+with the same keys and order, on `home`, so no scene code changed. Fertilizers are dirt coloured
+sacks with a tier label (basic `stone`, quality `amber`, speed `sage`); retaining soils are
+terracotta pots heaped with dark soil (quality has amber flecks); wood is two split logs and
+hardwood one dark log with growth rings on the cut end; sap an amber drop and oak resin a rounded
+amber lump with a bark chip; fiber a tied twisted bundle on `cream`; hay a tied gold bundle; wool a
+linen skein and moonwool a pale `silver` skein with blue sparks; moss a leaf clump; moth dust a
+corked glass vial of pale powder; pine tar a grey pot of dark tar; wax a pale cream block; feather,
+bat wing (on `wool` grey), glass bead (`azure`), brass button (`gold`), bug meat (`fruit`),
+driftwood (`cream`) and ice shard (`shoal`) by name. No ground shadow. Review:
+`art-source/icons-materials/materials-review.py` writes `art-source/build/review/i5-materials-8x.png`
+(old beside new) and `i5-materials-1x.png` (1x and 3x on the slot colour). For I5b to fix: the
+sacks read a little like jars (add a floppy top and a patch seam); the two retaining soil pots
+differ only by flecks (give the quality pot a tier band or a second soil tone); the outline of the
+linen and `cream` pieces (wool, feather, wax, fiber) is a pink brown, check it against the slot;
+the wax block and the hardwood rings are blocky; the bat wing is a dark flat sheet (stronger
+finger bones and a scalloped edge); bug meat is a plain red lump with two stub legs (read it as a
+grub or a cutlet); the moonwool sparks and the wool wrap lines are noise at 1x; the glass bead and
+the brass button are near circles with the same grammar (add a thread, a shank); moth dust and sap
+are the strongest, keep their shapes.
+
+Package I5b, the materials icons, shape pass (2026-12-07): 13 of the 24 icons edited with px,
+judged crop by crop at 8x; the rest kept. Fertilizer sacks are now sacks (a tied neck on a
+bark cord, a floppy gathered top with two ears, a stitched seam, a smaller sewn tier patch, a
+bulging foot); the quality retaining soil pot has an amber tier band round its belly, amber
+flecks and a lighter loam patch, so it differs from the basic pot by more than flecks; wool and
+moonwool are puffy lobed clumps with no wrap lines or sparks (moonwool a silver clump with a pale
+blue shade on its lower side); wool, feather and wax drop the pink `linen` outline for the brown
+`cream` outline (m0), which holds on the slot colour; the feather has a quill, a notched vane
+and a lit side; the wax is a rounded puck with a bevel, a dent and a drip; the hardwood is a
+horizontal log with a round cut end and concentric timber rings and a furrowed bark side; the bat
+wing has a wrist, three finger bones and a scalloped lower edge; bug meat is a drumstick (a plump
+red lobe and a jointed chitin leg bone with spurs); the glass bead is lit and has a thread
+through it with dark hole mouths; the brass button has a shank loop on top and two holes with a
+thread between them. Moth dust, sap and the unlisted icons are untouched. `materials-seed.py` is
+frozen (exits with a message, even with `--force`); the PNGs are the source. `fiber` was left
+as it was (its outline is `cream`, not pink). Review: `materials-review.py --seed-rev HEAD`
+(HEAD being the I5 commit) writes `art-source/build/review/i5b-materials-8x.png` (I5 left,
+pass right) and `i5b-materials-1x.png`. Open: the button reads a little like a ring pendant at
+8x; the gap is the two holes next to a thread.
+
+Package I6, the artisan goods icons, structure pass (2026-12-07): all 43 icons of `items-artisan`
+redrawn in the version 10 palette, top left light, a dark outline per part, 16 by 16, written by
+`art-source/icons-artisan/artisan-seed.py` (one `icon-<key>.png` per key beside it; it refuses to
+overwrite without `--force`; the shape pass I6b edits the PNGs and then freezes it).
+`scripts/art/export_glimpse.py` (`artisan_icons`) packs them into `art/items/items-artisan.png`
+with the same keys and order, on `home`, so no scene code changed. Bottles share a build (dark
+outline, pale glass neck, cork, cream label): wine a tall deep red `fruit` bottle, mead a round
+bellied `wall` orange bottle, juice a short salmon bottle with a green cap, oil a small round gold
+flask, beer a brown mug with a foam head and handle. Jars share a body and differ by lid and
+content: jam a berry red jar with a cream cloth lid tied with twine, pickles a pale green brine
+jar with three dark spears and a stone lid, honey a squat amber jar with a dipper, mayonnaise a
+cream jar with a gold lid and a red label. Cheese is a gold wedge with holes and an amber rind;
+cloth three folded layers of `azure` with a cream selvedge. The 22 dried goods share one form, a
+twine with two strings of two pieces, in three piece shapes: slices (apple, apricot, orange,
+peach, melon, tomato, crab apple, pomegranate, wild plum) with a rim and a pale flesh, berries
+(cherry with a stem to the twine, cranberry darker, grape, bramble berry, spice berry,
+salmonberry), caps (cave mushroom, chanterelle funnel, field mushroom, morel with pits, snowcap),
+plus rose hip (a tall oval with a crown) and hot pepper (two long curled pods). The tints come
+from the crop and forage icons by ramp. The 9 dyes share one stone pot with the dye in its
+mouth and in a band on its belly (blue `azure` 4, indigo `azure` 2, green `crop`, orange `wall`,
+pink and purple `root`, red `fruit`, violet `limewash`, yellow `bloom`); green tea is a cream cup
+of green tea with two leaves. No ground shadow. Review:
+`art-source/icons-artisan/artisan-review.py` writes `art-source/build/review/i6-artisan-8x.png`
+(old beside new) and `i6-artisan-1x.png` (1x and 3x on the slot colour). For I6b to fix:
+the dried goods are the weakest family (two strings of two small pieces with a thick outline
+read as a pattern, not as a bundle; give them a hanging twine knot, vary the piece sizes and
+drop the pure grid); the look-alike reds (cherry, cranberry, tomato, pomegranate) still differ
+mostly by shape, so give cranberry a smaller berry, tomato a seed cavity and pomegranate a
+crown; the mushroom caps are 4 pixels wide and barely read (morel and cave mushroom especially);
+violet is a grey purple and pink is mauve, check both beside the other dyes; the dye pots are
+five identical blobs with a lid like ellipse, add a rim and a pour lip; the cheese holes are
+single pixels; the cloth bolt looks like a book at 1x (add a loose fold or a thread); the
+beer mug handle is thin; the honey dipper has no head and the juice and wine bottles have the
+same label stamp; green tea is the least clear (a tin or a bigger cup with steam).
+
+Package I6b, the artisan goods icons, shape pass (2026-12-07): 38 of the 43 icons redrawn or
+edited, judged at 8x and on the slot colour at 1x; jam, mayonnaise, mead, oil and pickles kept.
+The 22 dried goods are now one form, a small heap of three irregular pieces (or six small ones
+for berries) with a dark rind outline and a lit top left, no twine, and a piece shape per
+source: rings with a dark core for apple (red rim) and crab apple (gold rim); creased halves for
+apricot, peach (pale cut face with a red pit hollow) and wild plum (dark prunes); wrinkled raisins
+for grape; whole berries for cranberry (small, dark), spice berry (light red with a green calyx),
+salmonberry and bramble berry (big, with sparse drupelet marks; bramble now `azure` like its
+forage icon, not brown); cherries on three stems joined at a knot; three separate crinkled pods
+for hot pepper; orange wheels with segment spokes; melon crescents (gold flesh, a green rind on
+the lower edge, a seed); split halves with seeds for pomegranate (sparse arils, a crown on one)
+and tomato (a centre wall and gold seeds); rose hips as tall ovals with a dark sepal crown; and
+mushroom slices in profile, cap over stem (field mushroom a cream dome with a gill line, snowcap
+silver, cave mushroom a pale `shoal` bulb, chanterelle a trumpet running into its stem, morel a
+tall pitted cone). The dyes share one round crock seen a little from above: an open mouth (a
+stone ring round the dye), a pour lip up right with a drip down the belly and a stained band.
+Pink is `linen` 3 over `root` 5 and 4, purple `root` 3 to 1, violet `root` 3 and 2 into
+`azure` 2; the palette has no pure pink or blue violet ramp, so these are the closest. Cheese has
+2 by 2 holes shaded inside; cloth is a roll with its spiral end at the left and a loose end draped
+down in front with folds and a cream selvedge hem; the beer mug has a 2 pixel handle and stave
+marks; the honey dipper has a ribbed gold head; wine has a grape bunch label, juice a round label
+with an orange; green tea is a cup on a saucer with a sprig of two leaves above it. Drawn with a
+one-off script on the seed's helpers (not committed); `artisan-seed.py` is frozen (exits with a
+message, even with `--force`); the PNGs are the source. Review: `artisan-review.py --seed-rev
+<I6 commit>` writes `art-source/build/review/i6b-artisan-8x.png` (I6 left, pass right) and
+`i6b-artisan-1x.png`. Open: the cloth is still a blue lump at 1x; the dye pots read as pots but
+the dye shows mostly as the band, the mouth is small; morel reads close to a pine cone; the
+heaps of the same size and red (apple, pomegranate, tomato, spice berry) still lean on their
+inner marks at 1x.
+
+Package I7, the dishes icons, structure pass (2026-12-07): all 30 icons of `items-dishes`
+redrawn in the version 10 palette, top left light, a dark outline per part, 16 by 16, written by
+`art-source/icons-dishes/dishes-seed.py` (one `icon-<key>.png` per key beside it; it refuses to
+overwrite without `--force`; the shape pass I7b edits the PNGs and then freezes it).
+`scripts/art/export_glimpse.py` (`dishes_icons`) packs them into `art/items/items-dishes.png`
+with the same keys and order, on `home`, so no scene code changed. Families share forms. Soups
+and stews share one `azure` glazed bowl seen from above with the broth's colour in an ellipse and
+a few chunks (algae soup `leaf` green, fisher stew a brown broth with a `shoal` fish bit,
+mushroom stew dark broth with two `roof` caps, pumpkin soup `amber` with a cream swirl, harvest
+hotpot a `roof` broth with gold, amber, green and purple vegetables). Plated dishes share one
+`cream` plate with a well (fried egg, hearty omelette, innkeepers roast with a bone end, cheese
+melt on a slice, baked potato split with butter, mayo slaw with sage and amber shreds, garden
+salad with tomatoes). Baked goods have no plate: bread an oval loaf with three scores, honey cake
+a layered slab with an amber drip and a drop, market pie a round crust with a lattice over red
+fruit, inn custard a small cream dish with a gold top. Herb tea is an `azure` cup on a saucer
+with green tea and steam. Life elixir is a round glass flask of red with a cork and sparks, oil
+of garlic a tall glass bottle of gold oil with a garlic bulb, miners treat a wrapped `amber` sweet
+with twisted cream ends and a stone band. Eggs are plain (the duck egg larger, `sage` pale green
+blue); frost berry a `azure` cluster of three with frost sparks; tea leaf one green leaf with a
+midrib and a stem. Fruit is whole with a stem and a leaf, each its own shape: apple a cleft top
+and two lobes, apricot small `amber` with a seam and a blush, cherry a pair on forked stems,
+orange a dimpled sphere, peach a cleft with a `fruit` blush, pomegranate dark red with a crown.
+Fruit tints come from the ramps the crop and artisan icons use. No ground shadow. Review:
+`art-source/icons-dishes/dishes-review.py` writes `art-source/build/review/i7-dishes-8x.png`
+(old beside new) and `i7-dishes-1x.png` (1x and 3x on the slot colour). For I7b to fix: the
+bowl contents are a thin ellipse, so the soups differ mostly by colour (raise the chunks, add
+steam or a ladle highlight, a bigger fish bit); mushroom stew and harvest hotpot are muddy dark
+(lighten the broth, outline the caps); the plated dishes are low and wide, check them at 1x
+(omelette and cheese melt especially); the tea leaf reads as a pickle (add a pointed tip,
+notched edge, a curl); the leaves on apricot, peach, orange and cherry are blocky 4 pixel
+wedges, shape them; pomegranate and apple are both red lobes, so give the pomegranate seed
+glints and the apple a clearer cleft; the life elixir and oil of garlic share a silhouette, make
+the oil bottle square shouldered; the miners treat is a barrel more than a sweet (a lump of
+ore, a bow of paper); bread and honey cake need a light edge and a texture; fruit sizes are all
+about 12 pixels, vary them (cherry and apricot smaller).
+
+Package I7b, the dishes icons, shape pass (2026-12-07): 18 of the 30 icons edited, judged at
+8x and at 1x on the slot colour; the rest kept. Soups: the broth sits lower in a deeper bowl and
+the contents rise above the rim (a frond of algae, a big outlined fish with tail and eye in the
+fisher stew, two outlined `roof` caps on cream stems in the mushroom stew, a seed crouton on the
+pumpkin soup, gold, amber, green and purple pieces in the hotpot), each with a wisp of steam; the
+mushroom stew and hotpot broths are the lighter `dirt` tan. The omelette is a tall folded dome and
+the cheese melt a taller toast with a dripping cheese blanket, so both stand up from the plate
+(the plate is lower and wider only as a base). The tea leaf is a longer pointed leaf with a
+serrated edge, veins, a folded tip and a stem. Apple, orange, peach and apricot have pointed
+outlined leaves in place of the 4 pixel wedges (cherry two small ones), the apple a deeper cleft
+round its stem, the apricot and cherry are smaller (about 8 and 5 pixel fruit), the pomegranate a
+darker red with a spiked outlined crown and seed glints. Oil of garlic is a square shouldered
+bottle with a wide neck, so it no longer matches the round life elixir flask. The miners treat is
+an oval sweet with a gloss stripe and fanned paper ends crimped with lines. Bread has a light
+crust edge, lighter scores and speckle; honey cake a light top edge and crumb flecks. `dishes-seed.py`
+is frozen (exits with a message, even with `--force`); the PNGs are the source. Review:
+`dishes-review.py --seed-rev HEAD` (HEAD being the I7 commit) writes
+`art-source/build/review/i7b-dishes-8x.png` (I7 left, pass right) and `i7b-dishes-1x.png`. No
+crop or tree art exists for these fruits (the crops sheet has none of them), so the fruit tints
+stay on the ramps I7 chose. Open: the pomegranate crown reads a little like a beet top, the treat
+ends are busy at 8x, and the plated dishes are still wide at 1x.
