@@ -8,7 +8,8 @@ drops), three fish (frostfin, lamp minnow, midnight gar, side view head left, bu
 fish helper), pearl, shell, and eight shellfish told apart by silhouette (crab wide, crayfish
 upright with claws, pearl lobster long with claws left, spiny shrimp a curled C, ladle snail a
 spiral shell on a foot, reef periwinkle a tall cone, marsh clam a round fan, river mussel a long
-wedge).
+wedge). FROZEN since the shape pass (I10b, 2026-12-07): the PNGs are the source, edited with px;
+this script refuses to run.
 
     python3 art-source/icons-fish-goods/fish-goods-seed.py [--force] [--only icon-good-pearl]
 """
@@ -291,6 +292,8 @@ def build():
 
 
 def main():
+    # FROZEN since the shape pass (I10b, 2026-12-07): the icon PNGs carry it; no --force.
+    sys.exit("fish-goods-seed is FROZEN: the icon PNGs carry the shape pass (I10b) and are edited with px")
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", default="")
