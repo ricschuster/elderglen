@@ -387,6 +387,7 @@ Branch `fix/rev2-playtests`. Rulings C1 to C7 followed as written.
 - **Follow-ups:** the ground under the lots and streets is still the placeholder ground art, and
   winter ground stays green; no fade checked by hand behind the tall hall and Outpost; package 2
   (bridges, well, stall, fences, wheel) is not built.
+
 ### Built: C-P2 bridges and square props in game (2026-12-07)
 
 Branch `fix/rev2-playtests`. Rulings C8 and C9 followed; `paintVillage` in `src/scenes/art-village.ts`
@@ -418,7 +419,6 @@ now also calls `paintBridges` and `paintSquareProps`.
   `square` and a whole-village `village` frame (interface hidden, camera zoom 0.55) per season.
 - **Follow-ups:** the pictures stand on the placeholder ground (sand square, no paving); the fence
   has no gate gap and the winter ground is still green; the mill wheel is not drawn yet.
-
 
 ### Owner's look at C-P1 and C-P2 (2026-12-07)
 
