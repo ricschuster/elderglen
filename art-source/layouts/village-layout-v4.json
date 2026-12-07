@@ -1,0 +1,39 @@
+{
+  "lots": {
+    "general-store": { "x": 45, "y": 52, "w": 10, "h": 8, "door": [50, 59] },
+    "inn": { "x": 71, "y": 50, "w": 14, "h": 10, "door": [78, 59] },
+    "hatter": { "x": 34, "y": 52, "w": 10, "h": 8, "door": [39, 59] },
+    "smithy": { "x": 41, "y": 36, "w": 10, "h": 8, "door": [46, 43] },
+    "sawmill": { "x": 42, "y": 78, "w": 14, "h": 10, "door": [49, 87] },
+    "healer": { "x": 45, "y": 68, "w": 10, "h": 8, "door": [50, 75] },
+    "library": { "x": 20, "y": 36, "w": 10, "h": 8, "door": [25, 43] },
+    "outpost": { "x": 97, "y": 52, "w": 12, "h": 8, "door": [103, 59] },
+    "stall-yard": { "x": 96, "y": 64, "w": 11, "h": 8, "door": [101, 71] },
+    "hall": { "x": 77, "y": 6, "w": 20, "h": 10, "door": [87, 15] },
+    "forecourt": { "x": 79, "y": 16, "w": 16, "h": 3, "door": [87, 18] },
+    "burrow-young": { "x": 32, "y": 38, "w": 8, "h": 6, "door": [36, 43] },
+    "burrow-gardener": { "x": 63, "y": 54, "w": 8, "h": 6, "door": [67, 59] },
+    "burrow-retired": { "x": 89, "y": 54, "w": 8, "h": 6, "door": [93, 59] }
+  },
+  "roads": [
+    { "name": "North street", "x": 18, "y": 44, "w": 71, "h": 3 },
+    { "name": "Cart road", "x": 0, "y": 60, "w": 109, "h": 3 },
+    { "name": "South street", "x": 30, "y": 90, "w": 41, "h": 3 },
+    { "name": "West avenue and south road", "x": 30, "y": 44, "w": 3, "h": 64 },
+    { "name": "Mountain road", "x": 51, "y": 0, "w": 3, "h": 47 },
+    { "name": "Island avenue", "x": 86, "y": 19, "w": 3, "h": 58 },
+    { "name": "Healer lane", "x": 30, "y": 76, "w": 26, "h": 2 },
+    { "name": "Sawmill path", "x": 48, "y": 88, "w": 3, "h": 2 },
+    { "name": "Bottom path", "x": 30, "y": 107, "w": 5, "h": 2 },
+    { "name": "Hall road", "x": 73, "y": 0, "w": 3, "h": 19 },
+    { "name": "Hall road to forecourt", "x": 73, "y": 16, "w": 6, "h": 3 }
+  ],
+  "square": { "x": 64, "y": 63, "w": 22, "h": 13 },
+  "exits": [
+    { "name": "Farm", "x": 0, "y": 60, "w": 1, "h": 3 },
+    { "name": "Mountain", "x": 50, "y": 0, "w": 5, "h": 1 },
+    { "name": "Mountain by the hall", "x": 72, "y": 0, "w": 5, "h": 1 },
+    { "name": "Delta", "x": 30, "y": 109, "w": 7, "h": 1 },
+    { "name": "Ring 2 (staged)", "x": 119, "y": 60, "w": 1, "h": 3 }
+  ]
+}

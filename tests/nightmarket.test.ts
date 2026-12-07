@@ -243,10 +243,10 @@ describe("the square", () => {
   const l = LAYOUTS.find((x) => x.key === "night-market")!;
   const reach = map.reachable({ x: l.starts[0]![0], y: l.starts[0]![1] });
   const stalls = {
-    lantern: [66, 55],
-    curio: [70, 55],
-    trader: [74, 55],
-    hatmaker: [78, 58],
+    lantern: [66, 64],
+    curio: [70, 64],
+    trader: [74, 64],
+    hatmaker: [78, 67],
   } as const;
 
   it("puts a 2 by 2 stall on the square only while the market holds", () => {

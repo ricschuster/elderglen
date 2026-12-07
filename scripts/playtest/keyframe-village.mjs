@@ -51,6 +51,7 @@ const KF_HALL = process.env.KF_HALL === "restored" ? "restored" : "ruined";
 // KF_CAM=burrowyoung moves it to the young adults' burrow (lot x 35 to 40, y 55 to 59, door (38, 59)).
 // KF_CAM=burrowgardener moves it to the gardener's burrow (lot x 66 to 71, y 24 to 28, door (69, 28)).
 // KF_CAM=burrowretired moves it to the retired couple's burrow (lot x 64 to 69, y 80 to 84, door (67, 84)).
+// KF_CAM=square moves it to the square's middle (lot x 64 to 86, y 63 to 76).
 // KF_CAM=inn moves it to the inn (lot x 65 to 78, y 44 to 53) on the square's north edge.
 // KF_CAM=all frames the whole map (120 by 110 tiles) with every building picture on its lot,
 // no HUD, one screen pixel a world pixel (a larger window never reaches the farm scene; scale
@@ -61,7 +62,8 @@ const ALL = process.env.KF_CAM === "all";
 // apart, the inner river unbroken under three stone bridges, homes on the square. The burrows
 // and the Outpost are stretched (nearest) to their proposed sizes as stand-ins.
 // KF_LAYOUT=<file>: the same mock drawn from a layout JSON (the planner's "Copy layout":
-// lots, roads, square, exits, all in tiles) in place of the hard-coded tight plan.
+// lots, roads, square, exits, all in tiles) in place of the hard-coded tight plan. The approved
+// revision 2 layout is tracked at art-source/layouts/village-layout-v4.json.
 const LAYOUT = process.env.KF_LAYOUT
   ? JSON.parse(fs.readFileSync(process.env.KF_LAYOUT, "utf8"))
   : null;
@@ -72,29 +74,31 @@ const VIEW = ALL
 const CENTRE =
   process.env.KF_CAM === "hall"
     ? [1368, 210]
-    : process.env.KF_CAM === "inn"
-      ? [1160, 820]
-      : process.env.KF_CAM === "outpost"
-        ? [1640, 890]
-        : process.env.KF_CAM === "library"
-          ? [352, 400]
-          : process.env.KF_CAM === "healer"
-            ? [800, 1312]
-            : process.env.KF_CAM === "store"
-              ? [784, 896]
-              : process.env.KF_CAM === "hatter"
-                ? [368, 896]
-                : process.env.KF_CAM === "smithy"
-                  ? [712, 400]
-                  : process.env.KF_CAM === "sawmill"
-                    ? [784, 1136]
-                    : process.env.KF_CAM === "burrowyoung"
-                      ? [608, 920]
-                      : process.env.KF_CAM === "burrowgardener"
-                        ? [1112, 440]
-                        : process.env.KF_CAM === "burrowretired"
-                          ? [1080, 1300]
-                          : [960, 970];
+    : process.env.KF_CAM === "square"
+      ? [1200, 1100]
+      : process.env.KF_CAM === "inn"
+        ? [1160, 820]
+        : process.env.KF_CAM === "outpost"
+          ? [1640, 890]
+          : process.env.KF_CAM === "library"
+            ? [352, 400]
+            : process.env.KF_CAM === "healer"
+              ? [800, 1312]
+              : process.env.KF_CAM === "store"
+                ? [784, 896]
+                : process.env.KF_CAM === "hatter"
+                  ? [368, 896]
+                  : process.env.KF_CAM === "smithy"
+                    ? [712, 400]
+                    : process.env.KF_CAM === "sawmill"
+                      ? [784, 1136]
+                      : process.env.KF_CAM === "burrowyoung"
+                        ? [608, 920]
+                        : process.env.KF_CAM === "burrowgardener"
+                          ? [1112, 440]
+                          : process.env.KF_CAM === "burrowretired"
+                            ? [1080, 1300]
+                            : [960, 970];
 // Each frame gets its own browser: the first visit to a map seeds its trees into the save,
 // so the target's map edits must come before the target's first visit.
 let b;
@@ -217,10 +221,12 @@ const edits = await p.evaluate(
         ground[64 * W + x] = 1;
         verge++;
       }
-    // BR1: the river runs unbroken at the middle crossing (x 56 to 62, y 60 to 64): the
-    // causeway tiles go back to water, and a timber bridge picture is placed over them below.
+    // BR1: the river runs unbroken at the crossings (x 56 to 62): any deck tiles go back to
+    // water, and a bridge picture is placed over them below. The map itself (B3) is unbroken
+    // water with 3 row decks at rows 44 to 46, 60 to 62 and 90 to 92, so no old causeway grass
+    // (row 30) remains to draw.
     let wet = 0;
-    for (let y = 60; y <= 64; y++)
+    for (const y of [44, 45, 46, 60, 61, 62, 63, 64, 90, 91, 92])
       for (let x = 56; x <= 62; x++) {
         ground[y * W + x] = 4;
         wet++;
@@ -783,12 +789,15 @@ const report = await p.evaluate(
         ui.ignore(sh);
       }
       // BR1: the retired couple's burrow on its lot (note 127: 64, 80, 6 by 5), door tile (67, 84),
-      // foot on row 85. The picture is 96 wide (the lot) with its door at x 56, so it is centred
-      // on the door tile's centre (x 67 * 16 + 8). A soft foot shadow under the house (20 to 92).
+      // foot on row 85. The picture is 128 wide with its door at x 72, so its door is on
+      // the door tile's centre (x 67 * 16 + 8). A soft foot shadow under the house (20 to 92).
       if (g.textures.exists("burrow-retired-spring")) {
-        place("burrow-retired-spring", 67 * 16 + 8, 85 * 16, 0);
+        place("burrow-retired-spring", 67 * 16 + 8, 85 * 16, 0).setOrigin(
+          72 / 128,
+          1,
+        );
         const cv = document.createElement("canvas");
-        cv.width = 96;
+        cv.width = 128;
         cv.height = 8;
         const cx = cv.getContext("2d");
         for (let u = 20; u <= 92; u++) {
@@ -802,7 +811,7 @@ const report = await p.evaluate(
         }
         g.textures.addCanvas("kf-burrow-retired-shadow", cv);
         const sh = s.add
-          .image(67 * 16 + 8 - 56, 85 * 16, "kf-burrow-retired-shadow")
+          .image(67 * 16 + 8 - 72, 85 * 16, "kf-burrow-retired-shadow")
           .setOrigin(0, 0)
           .setDepth(DEPTH.decal + 0.5);
         ui.ignore(sh);
@@ -827,7 +836,7 @@ const report = await p.evaluate(
         ["burrow-gardener", "burrow-gardener-spring", 128, 1, 108],
         ["inn", "inn-spring", 238, 1, 200],
         ["burrow-retired", "burrow-retired-spring", 128, 1, 108],
-        ["outpost", "outpost-spring", 179, 1.08, 190],
+        ["outpost", "outpost-spring", 192, 1, 190],
         ["healer", "healer-spring", 159, 1, 120],
       ];
       const fixed = {
@@ -872,12 +881,15 @@ const report = await p.evaluate(
     const courtKey = `long-table-forecourt-${KF_HALL}-spring`;
     if (g.textures.exists(courtKey))
       place(courtKey, HX, 19 * 16).setDepth(DEPTH.decal + 1);
-    // IN1: the inn on its lot, door tile (72, 53), foot on the lot's south edge (row 54).
+    // IN1, IN2: the inn on its lot, door tile (72, 53), foot on the lot's south edge (row 54).
+    // The picture is 240 by 204 now (IN2 trimmed 28 rows, note 127 revision 2); width and foot
+    // are unchanged, so only its height shrinks.
     if (!TIGHT && g.textures.exists("inn-spring"))
       place("inn-spring", 72.5 * 16, 54 * 16, 200);
-    // OU1: the Outpost on its lot (note 127: 97, 52, 12 by 8), door tile (103, 59), foot on row
-    // 60. The picture is 192 wide (the lot) with its door at x 104, so it is centred 8 px west of
-    // the door tile's centre and spans x 97 to 108.
+    // OU1, OU2: the Outpost on its lot (note 127: 97, 52, 12 by 8), door tile (103, 59), foot on
+    // row 60. The picture is 192 wide (the lot) and 224 tall (the tower 181 px of shaft) with its
+    // door at x 104, so it is centred 8 px west of the door tile's centre and spans x 97 to 108;
+    // the picture overhangs the lot to the north.
     if (!TIGHT && g.textures.exists("outpost-spring"))
       place("outpost-spring", 103 * 16, 60 * 16, 190);
     const wingKey = `long-table-wing-${KF_HALL}-spring`;
@@ -904,8 +916,9 @@ const report = await p.evaluate(
       KF_BRIDGE === "arch" &&
       g.textures.exists("bridge-arch-spring")
     ) {
-      // BR4: the stone humpback from the game's sheet, 128 by 124, foot 108 below y 958.
-      place("bridge-arch-spring", 59.5 * 16, 958 + 108).setDepth(
+      // BR4: the stone humpback from the game's sheet (now 128 by 92 with the 3 row deck, BD2;
+      // this old plan's 5 row road no longer fits it), foot 76 below y 958.
+      place("bridge-arch-spring", 59.5 * 16, 958 + 76).setDepth(
         DEPTH.decal + 1,
       );
       bridge = true;
@@ -920,46 +933,12 @@ const report = await p.evaluate(
           .filter((r) => r.x <= 56 && r.x + r.w >= 63 && r.h <= 4)
           .map((r) => r.y * 16 - 2)
       : [44 * 16 - 2, 90 * 16 - 2];
-    // KF_LAYOUT: the roads are 3 rows now, so the humpback's deck is cut down from 80 px of
-    // road to 48: picture rows 28 to 59 (deck only, right across) are taken out, 128 by 92.
-    let archKey = "bridge-arch-spring";
-    if (L && g.textures.exists(archKey)) {
-      const fr = g.textures.getFrame(archKey);
-      const src = fr.source.image;
-      const cv = document.createElement("canvas");
-      cv.width = fr.cutWidth;
-      cv.height = fr.cutHeight - 32;
-      const c2 = cv.getContext("2d");
-      c2.drawImage(
-        src,
-        fr.cutX,
-        fr.cutY,
-        fr.cutWidth,
-        28,
-        0,
-        0,
-        fr.cutWidth,
-        28,
-      );
-      c2.drawImage(
-        src,
-        fr.cutX,
-        fr.cutY + 60,
-        fr.cutWidth,
-        fr.cutHeight - 60,
-        0,
-        28,
-        fr.cutWidth,
-        fr.cutHeight - 60,
-      );
-      g.textures.addCanvas("kf-bridge-arch-3", cv);
-      archKey = "kf-bridge-arch-3";
-    }
+    // BD2: the humpback picture itself has the 3 row earth deck now (128 by 92, foot 76 below
+    // the road's top edge), so nothing is cut here.
+    const archKey = "bridge-arch-spring";
     if (TIGHT && g.textures.exists(archKey))
       for (const top of tops)
-        place(archKey, 59.5 * 16, top + (L ? 76 : 108)).setDepth(
-          DEPTH.decal + 1,
-        );
+        place(archKey, 59.5 * 16, top + 76).setDepth(DEPTH.decal + 1);
     // Square furniture from the game's own pictures: two lamp posts at the bridge end and by
     // the hall road, a water butt at the library's corner.
     // KF_PLAN=tight: lamps at both bridge ends and the square's east corners, two benches
@@ -1031,6 +1010,22 @@ const report = await p.evaluate(
             ["water-butt-spring", 46 * 16 + 10, 59 * 16 + 14],
           ])
       if (g.textures.exists(k)) place(k, x, y, 12);
+
+    // SQ1: the square's own props (well, market stall, a fence section along its south edge),
+    // from the game's sheet; the foot shadow widths are the pictures' bodies.
+    if (sqL) {
+      const sqProps = [
+        ["well-spring", (sqL.x + 4.5) * 16, (sqL.y + 5) * 16, 28],
+        ["stall-spring", (sqL.x + sqL.w - 4) * 16, (sqL.y + 5) * 16, 40],
+      ];
+      const fy = (sqL.y + sqL.h - 1) * 16;
+      const fx = (sqL.x + 3) * 16 + 8;
+      ["left", "mid", "mid", "mid", "mid", "mid", "right"].forEach((part, n) =>
+        sqProps.push([`fence-sq-${part}-spring`, fx + n * 16, fy, 0]),
+      );
+      for (const [k, x, y, w] of sqProps)
+        if (g.textures.exists(k)) place(k, x, y, w);
+    }
 
     // K5: the tree clumps. The village's trees do not reach the farm's tree drawing from
     // page JS (it draws the trees of the farm's world on the farm), so the same pictures are

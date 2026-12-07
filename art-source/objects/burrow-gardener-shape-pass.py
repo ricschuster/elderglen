@@ -304,8 +304,19 @@ def roof_garden(c, m, winter):
     for i, y0 in enumerate(ROWS):
         hw = half_width(y0 - 4) - 5
         xlo, xhi = int(math.ceil(CX - hw)), int(CX + hw)
-        if CHIM[1] - 8 <= y0 <= CHIM[2] + 2:  # BU2d: the rows stop short of the chimney
-            xhi = min(xhi, cxl - 5)
+        # FX1: where the chimney stands the row runs up to it (2 px clear) and takes up again on
+        # its far side, so the rows read even round it
+        segs = [(xlo, xhi)]
+        if CHIM[1] - 8 <= y0 <= CHIM[2] + 2:
+            segs = [(xlo, min(xhi, cxl - 3))]
+            if xhi - (cxl + CHIM[3] + 3) >= 6:
+                segs.append((cxl + CHIM[3] + 3, xhi))
+        for xlo, xhi in segs:
+            garden_row(c, i, y0, xlo, xhi, winter)
+
+
+def garden_row(c, i, y0, xlo, xhi, winter):
+    if True:
         for x in range(xlo, xhi + 1):
             y = y0 + sag(x)
             edge = min(x - xlo, xhi - x)
@@ -321,7 +332,7 @@ def roof_garden(c, m, winter):
             c.put(x, y + 1, "soil", 3 if (x // 2 + i) % 3 else 2)
             c.put(x, y + 2, "soil", 2 if x % 4 else 1)  # the furrow, shaded
         if winter:
-            continue
+            return
         pitch = {"carrot": 7, "bean": 8, "cabbage": 8, "lettuce": 7}[KINDS[i]]
         k = 0
         for x in range(xlo + 3 + (i % 2) * 3, xhi - 3, pitch):

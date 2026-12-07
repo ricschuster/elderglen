@@ -133,3 +133,119 @@ the oak. The inn and the gardener's burrow face it across the cart road.
   exit (49, 75), entry `from_sawmill` 49.5, 76.5) so its east wall stands on the bank at x 55 and
   the mill wheel (x 56 to 58) turns right against it. Ground, objects, collision and paths shifted
   one column; x 41 is grass again. The sawmill lane (y 76 to 77) still reaches the door.
+
+## Built (revision 2)
+
+### Built: B1 lots, doors and entries (2026-12-06)
+
+Branch `build/village-rev2-map`.
+
+- **Moved:** all twelve lots (shells, `lot-<id>` regions, collision footprints, door `exit`
+  markers and `from_<id>` entries) to the Lots table and `village-layout-v4.json`; the
+  `stall-yard` and `forecourt` regions; the burrows now 8 by 6. Path and grass tiles under the
+  new footprints were cleared to grass. Doors sit at lot x plus half the width (burrows door
+  x 72 of 128 px, Outpost 104 of 192, inn 120 of 240 are the same tile as the table).
+- **Followed:** the Help Wanted board (+1 x), the rain seller and trader stalls and the
+  `outpost_yard` stage marks and area (+10, +12), the mill wheel region (+12 rows, to 56, 84),
+  `villagers.json` building place tiles (door tiles) and `hw:outpost-yard`.
+- **Holding moves for B2:** the square's festival content (night market stalls and tiles, hat
+  parade counter, midwinter lanterns and starts, `square_*` stage marks, `festival-spots.json`
+  tiles in x 64 to 81, y 54 to 70) moved down 9 rows because the old square is now the inn and
+  the gardener's burrow; the cart stop moved to (74, 61) on the cart road; cosmetic tree 103
+  moved out of the library lot.
+- **Left for B2 to B4:** roads (every door opens onto grass now), river, bridges, exits, the
+  `town-square` region, avenue trees, stand-in places, villager routes. Tests: PLAN table and
+  the new positions in `tests/{hearthwell,nightmarket,festivalroutes,villagers,walkers}.test.ts`;
+  the road assertions wait on `ROADS_REV2_BUILT` in `tests/hearthwell.test.ts` (B2 sets it true).
+  `scripts/playtest/hearthwell.mjs` door tiles updated.
+
+### Built: B2 roads and square (2026-12-06)
+
+Branch `build/village-rev2-map`. The tracked copy of the layout is
+`art-source/layouts/village-layout-v4.json` (`keyframe-village.mjs` and the map notes point there).
+
+- **Roads:** the revision 1 path tiles are gone from `ground` and `paths`. Every road of the
+  layout is drawn as earth (ground tile 5, the `KF_ROADS=earth` tile) with the `paths` layer
+  set to 3 so `isPath` still reads it. The tracks are the key frame's curves (same seeded
+  wander, 2 to 3 rows, widened at junctions), kept off the lots and clipped at the collision
+  footprints; the hall forecourt is a straight 3 row road joining the hall road and the island
+  avenue. Each door has a short path down to the first road tile, so every `from_<id>` entry is
+  on a road. Road tiles inside a lot box were put back to grass.
+- **Square:** the earth ellipse in the 22 by 13 box with the oak's grass island, meeting the
+  cart road; the `town-square` region is now (64, 63, 22, 13) and `hw:square` is at (72, 66).
+- **Kept for B3:** the old river and its three old bridge decks (x 56 to 62, rows 29 to 31, 60
+  to 64, 90 to 92) stay path tiles, so the middle and south bridges still carry the cart road
+  and the south street. The old north bridge is now orphaned (the new north street is at rows
+  44 to 46, over open water until B3 builds the bridge there).
+- **Trees:** seven cosmetic trees that stood on the new roads were nudged to the nearest clear
+  tile; the avenue trees are still to place.
+- **Tests:** `ROADS_REV2_BUILT` is true; the street and avenue assertions test entries on
+  roads, the road network joining the doors, the exits that exist and the paved square, and
+  roads at most 3 rows wide.
+
+### Built: B3 river and bridges (2026-12-06)
+
+Branch `build/village-rev2-map`.
+
+- **River:** the inner river (x 56 to 62, row 0 to the bend) is unbroken water and blocked, with
+  no causeway or ford. The old north bridge (rows 29 to 31) and the old 5 row middle deck (rows
+  60 to 64) are water again.
+- **Bridges:** exactly three, 7 by 3 tiles, at the layout's roads: `bridge-north` (56, 44),
+  `bridge-middle` (56, 60, the cart road) and `bridge-south` (56, 90). Each deck is earth
+  (ground 5) on the `paths` layer and walkable. The pictures (`bridge-arch`, 128 by 92, anchor
+  (64, 91)) are placed by the art step; the map only carries the deck.
+- **Mill race:** the wheel region (56, 84, 2 by 5) stands in blocked water that runs on east of
+  it; the lot's bank is west of the wheel. Nothing to walk on there.
+- **Roads:** the road network is one connected piece (every `from_<id>` entry reachable from
+  the farm entry), so the river change left no gaps at the south street or the bottom path.
+- **Key frame:** `keyframe-village.mjs` puts the deck rows back to water before it places the
+  bridge pictures; the map has no row 30 causeway left to paint as grass.
+- **Tests:** `tests/hearthwell.test.ts` pins the unbroken arm except at the three decks (rows
+  44, 60, 90, each 7 by 3, all walkable and on paths), the old rows water, and the wheel in
+  blocked water.
+
+### Built: B4 exits (2026-12-06)
+
+Branch `build/village-rev2-map`.
+
+- **Hearthwell edge exits:** `exit-mountain` and `to_mountain` now x 50 to 54, y 0 (the layout's
+  5 wide box over the Mountain road); the new `exit-mountain-hall` and `to_mountain_hall` at
+  x 72 to 76, y 0 (the hall road, x 73 to 75) with entry `from_mountain_hall` at (73, 3).
+  `from_mountain` moved to (52, 3), on the road. `exit-delta` and `to_delta` x 30 to 36, y 109 with
+  `from_delta` at (31, 108); a 5 tile earth stub (x 30 to 34, row 109) carries the bottom path
+  to the edge. `exit-farm` and the ring 2 gate are now 3 rows (y 60 to 62), as the layout.
+  The ring 2 gate has no stub: the cart road stops at the broken bridge (x 108) on purpose.
+- **Mountain side:** `to_hearthwell_hall` (x 59 to 63, y 69) and `from_hearthwell_hall` (60, 66),
+  as note 74's second entry. A 3 wide path (x 59 to 61, rows 52 to 69) runs from the east road
+  south along the east bank; the edge trees at x 59 to 63, rows 68 and 69 are cleared. Note 74
+  said x 58 to 62, but x 58 is river, so the exit is x 59 to 63. Three cosmetic marks near it
+  nudged off the track.
+- **Delta:** the Delta map is unchanged. Its tree wall is open only at x 66 to 72, so its
+  `to_hearthwell` and `from_hearthwell` (69, 3) stay; the walk crosses sideways (x 31 here, x 69
+  there), as the Mountain exits do.
+- **Tests and playtest:** `tests/hearthwell.test.ts` (exit boxes, entries on road, the pair
+  both ways), `tests/mountain.test.ts` (exit list); `scripts/playtest/hearthwell.mjs` walks
+  both Mountain exits and the delta exit.
+
+### Built: B5 places, routes and trees (2026-12-06)
+
+Branch `build/village-rev2-map`.
+
+- **Wheel:** the `mill-wheel` region (56, 84, 2 by 5) already sits against the sawmill's east
+  facade (the lot ends x 55, foot row 88, one row under the lot). The wheel is a picture only
+  (no interaction tile); its bank tile (55, 88) is reachable from the sawmill path and the
+  south street.
+- **Places:** `hw:green` (80, 91) on the green beside the south street's east end (stage marks
+  and area moved with it, entry on the street end at (71, 91)); `hw:river-path` (54, 41) on the
+  river's west bank above the north street, beside the Mountain road (marks and area shifted, entry on the street; the east bank was too far for the library walk);
+  `hw:burrow-garden` (66, 50) behind the gardener's burrow, between the north street and the
+  lot (marks 2 tiles apart, the room is 8 by 7). `hw:sawmill` was (48, 87), a wall tile; it is
+  now the door (49, 87). Every `hw:*` place, stage mark and `from_<id>` entry is reachable from
+  `from_farm`.
+- **Routes:** villager and walker routes resolve through those places, so none needed a change;
+  the walker test is as before (one known short gap). Walkers still leave for the Mountain by
+  `from_mountain` only, not the nearer of the two exits (follow-up).
+- **Trees:** the revision 1 avenue trees are replaced by oak pairs flanking the west avenue (rows 48
+  to 102) and the island avenue (rows 24 to 72), two tiles off the road edge, off lots, the
+  square, doors and each other.
+- `scripts/drafts/gen-hearthwell-map.mjs` carries a header saying it is the revision 1 record.

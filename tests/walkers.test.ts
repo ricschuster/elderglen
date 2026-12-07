@@ -101,7 +101,6 @@ describe("legs", () => {
     // Route data with a gap too short to walk even at twice the speed (note 80 to tune): these snap.
     expect([...missing].sort()).toEqual([
       "cordelia hw:hatter/counter to hw:green (10 min)",
-      "dunmar hw:library/counter to hw:river-path (10 min)",
     ]);
   });
 

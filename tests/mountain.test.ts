@@ -56,6 +56,7 @@ describe("the Mountain map (note 74, steps 1 to 3)", () => {
       "mine",
       "to_forest",
       "to_hearthwell",
+      "to_hearthwell_hall",
       "to_quarry",
     ]);
     expect(exitLabel("to_mountain")).toBe("Mountain");

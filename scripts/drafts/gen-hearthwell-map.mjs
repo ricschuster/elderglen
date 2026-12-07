@@ -1,3 +1,5 @@
+// REVISION 1 RECORD. This script drew the first Hearthwell draft. The live map
+// src/content/maps/hearthwell.json is hand edited to town plan revision 2 (note 127).
 // DRAFT ONLY, DO NOT RUN (ADR 0014). This script overwrites a committed map that has
 // since been edited by hand, so running it would drop working features. The committed
 // JSON in src/content/maps/ is the source. Kept as a record of the first draft.

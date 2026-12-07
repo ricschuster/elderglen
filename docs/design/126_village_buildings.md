@@ -508,6 +508,30 @@ sliver beside the timber (x 232 to 237) is untouched; no snow on the carved apro
 window ledges; the tufts are regular at 3x and could take a hand pass; the key frame's oak at the
 inn's right and the tree clumps still need the town build's tree plan.
 
+### Built: IN2 inn trimmed for town plan revision 2 (2026-12-06)
+
+- **Ruling:** note 127 revision 2 (lots table, the inn 14 by 10 at (71, 50), door (78, 59)) and
+  the handoff: the inn about 1.5 to 2 tiles shorter, still plainly the tallest home building.
+  The note names no dimension, so the height is trimmed.
+- **Files:** `art-source/objects/inn2-trim.py` (new, rerunnable) reads `inn-in1c.png` and
+  `inn-in1c-winter.png` (the locked IN1b/IN1c pictures, kept as the record) and writes `inn.png`
+  and `inn-winter.png`, now 240 by 204 (was 232 high). 28 rows (1.75 tiles) are cut whole,
+  nothing is scaled. Anchor (120, 203); `inn-spring` in `scripts/art/export_glimpse.py` follows;
+  `npm run art:export` changed only `art/buildings/*`. The `keyframe-village.mjs` inn entry
+  keeps its width (238) and foot row; only its comment changed.
+- **Where the rows come from:** both timber storeys are only about 39 px tall (a 31 px person
+  fits), so they stay. The rows are rows 70 to 97 of the turf mounds, under both chimney feet
+  and above the earth band, where the left (x 5) and right (x 239) outlines run straight. The
+  seam joins without a visible step in spring and winter (the mound shade and the drift form
+  just continue). Standing room is unchanged; the inn is 204 px, the library 176 px, the healer
+  200 px, so it stays the tallest home building.
+- **Review pictures (not committed):** `art-source/build/review/in2-keyframe-people.png`
+  (inn with a human and a Brimmer at 2x, revision 2 layout `village-layout-v4.json`, earth roads;
+  the figures are pasted from `ou2-keyframe-people.png`) and `in2-inn-winter-2x.png` (winter
+  palette).
+- **Left:** the mounds are a little shorter than before, so the turf reads lower over the
+  chimneys; no shape pass is needed unless the owner wants the crown reshaped.
+
 ### Built: OU1b shape pass (2026-12-06)
 
 The Outpost is reworked and frozen: `FROZEN = True` in `art-source/objects/outpost-seed.py`, the
@@ -1207,6 +1231,35 @@ the other Brimmer mounds.
   - The picture overhangs the 6 row lot by 32 px to the north; the lot needs no change but the
     street north of it is covered by the hill.
 
+### Built: BD2 arch bridge with a 3 row earth deck (2026-12-06)
+
+- **Ruling:** note 127 "Roads" (revision 2): roads are earth tracks at most 3 rows wide, one
+  stone arch bridge shape over every inner crossing. The handoff said the 3 row deck was only a
+  cut in the mock; the art now carries it.
+- **Files:** `art-source/objects/bridge-arch3-seed.py` (new, rerunnable) reads
+  `bridge-arch-br4b.png` and `bridge-arch-br4b-winter.png` (the approved BR4b pictures, kept as
+  the record) and writes `bridge-arch.png` and `bridge-arch-winter.png`, now 128 by 92 (was 124).
+  32 deck rows are cut out of every column, along the hump, so the road between the parapets is
+  48 px (3 rows) and the arch, wing walls, coping and moss are untouched. The old
+  `bridge-arch-seed.py` stays frozen. Anchor (64, 91); `bridge-arch-spring` in
+  `scripts/art/export_glimpse.py` follows, and `npm run art:export` changed only
+  `art/buildings/*.png`.
+- **Deck:** the sand ramp is replaced by the road painter's packed earth (the earth ground tile:
+  mostly dirt 2, earth 0 and 1 flecks), a few light dirt 3 specks at the crest, a darker row under
+  the far parapet and one at the near coping; the stone pebbles stay. In the frame the deck meets
+  the earth road with no seam. Winter is the same cut; its snow on the deck edges stays.
+- **Key frame:** `scripts/playtest/keyframe-village.mjs` no longer cuts the picture in page; it
+  places the picture itself (foot 76 below the road's top edge, as the cut copy was). The old
+  non-layout plans (5 row road) no longer fit the bridge; they are not used.
+- **Review pictures (not committed):** `art-source/build/review/bd2-keyframe-people.png` (the
+  cart road bridge with a human and a Brimmer at 2x on the deck, `village-layout-v4.json`,
+  earth roads; the figures are the game's own layers, front frame) and
+  `bd2-bridge-winter-2x.png` (winter picture raw on snow, before the winter palette).
+- **Rough spots for BD2b:** the deck is 21 rows between parapets so it reads shallow beside the
+  tall arch face; the far parapet face is 4 rows and the near coping hides little of the deck;
+  the deck speckle is random, not worn into a track; the cut leaves the wing walls and moss as
+  they were.
+
 ### Built: BR2 retired couple's burrow, standing room (2026-12-06)
 
 - **Ruling:** ruling 6, last paragraph: the owner approved BY2c as the direction for all three home
@@ -1424,3 +1477,157 @@ side by side at 3x.
   and short icicles. The porch roof has the same treatment, smaller.
 
 The inn is locked: spring and winter pictures are the source, no further passes planned.
+
+### Built: OU2 Outpost, standing room and a taller tower (2026-12-06)
+
+- **Ruling:** ruling 6, "the Outpost bigger, with a taller tower", and the standing-room rule
+  (rooms plainly taller than a person, about 31 px). Note 127 revision 2 keeps the lot at (97, 52),
+  12 by 8, door tile (103, 59).
+- **Files:** `art-source/objects/outpost2-seed.py` (new, FROZEN = False; the shape pass OU2b follows
+  and freezes it) reads the OU1b pictures, kept as `outpost-ou1b.png` and `outpost-ou1b-winter.png`
+  (the owner's approved look, the record the seed starts from), and writes `outpost.png` and
+  `outpost-winter.png`, now 192 by 224 (was 192 by 168). `outpost-seed.py` and
+  `outpost-shape-pass.py` stay as the record of OU1 and OU1b. Nothing is scaled: whole stone
+  courses (7 rows, the 14 rows just above the cut repeated, so the courses join) are inserted.
+- **Anchor and sheet:** door x 104, foot (104, 223); `outpost-spring` in
+  `scripts/art/export_glimpse.py` follows; `npm run art:export` changed only `art/buildings/*`.
+  `scripts/playtest/keyframe-village.mjs` pics entry: width 192, scale 1 (was 179 at 1.08). The
+  picture is as wide as the lot and overhangs it about 2 tiles to the north (the tower).
+- **Measurements:** wall under the eave about 64 px (was 50), two person heights; the round door
+  about 69 px tall (was 55); lookout window 14 rows taller; tower shaft about 181 px (was 125),
+  2 courses more above the top arrow slit and 2 above the foot, the picture top at 14 tiles.
+  Fresh courses stand above the news board and the lantern, which stay at their height over
+  the ground (the wall grows above them), the door gets one more iron band, the window a longer glass.
+- **Winter:** the same insertion on the winter picture, snow rules unchanged.
+- **Review pictures (not committed):** `art-source/build/review/ou2-keyframe-people.png` (spring,
+  a human and a Brimmer at 2x on the cart road, revision 2 layout) and
+  `ou2-outpost-winter-2x.png` (winter picture raw, before the winter palette).
+- **Rough spots for OU2b:** the lookout window is a long thin glass pane; the news board and the
+  lantern sit low (bottom anchored) with a bare wall above; the roof is unchanged, so the roof
+  now reads small over the taller wall; the repeated courses make a regular pattern on the tower;
+  the door's iron bands are evenly spaced copies; the lantern halo overlaps the hood's left edge
+  as before; the roof end at the tower (x 149 to 152) is a three column patch.
+
+### Built: BD2b shape pass on the arch bridge deck (2026-12-06)
+
+- **Files:** `art-source/objects/bridge-arch3-shape-pass.py` (new, rerunnable record; reads
+  `bridge-arch-bd2.png` and `bridge-arch-bd2-winter.png`, the BD2 pictures kept as the record)
+  writes `bridge-arch.png` and `bridge-arch-winter.png`, still 128 by 92, anchor (64, 91).
+  `bridge-arch3-seed.py` is `FROZEN = True`. `npm run art:export` changed only `art/buildings/*`.
+- **Deck:** the random speckle is replaced by a worn track: two wheel ruts (dark earth, a row
+  wide, drifting a row now and then, a few gaps) with a lighter, plain middle between them, packed
+  darker rows by the far parapet and under the near coping, and about a third of the flecks. The
+  light dirt specks are gone. Over the last 12 columns at each end the ruts and the dark rows
+  fade out into plain earth, so the deck meets the earth road and the copings with no step or seam.
+- **Wing walls and moss:** untouched (they did not look pasted once the deck read as a track).
+- **Winter:** the same track trodden bare in the snow (grey ruts, a plain middle), snow lying on
+  the shoulders and by the parapets; the snow on the copings is as BD2 had it.
+- **Review pictures (not committed):** `art-source/build/review/bd2b-keyframe-people.png` (made
+  as BD2's: the same frame, layout v4, `KF_ROADS=earth`, 2x crop, BD2's two figures pasted) and
+  `bd2b-bridge-winter-2x.png` (winter palette on snow).
+- **Left:** the deck is still 21 rows between the parapets against a 48 px road, a limit of the
+  picture's size, which was kept.
+
+### Built: OU2b shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/outpost2-shape-pass.py` (new, rerunnable record; reads
+  `outpost-ou2.png` and `outpost-ou2-winter.png`, the OU2 pictures kept as the record) writes
+  `outpost.png` and `outpost-winter.png`, still 192 by 224, anchor and sheet unchanged.
+  `outpost2-seed.py` is `FROZEN = True`. `npm run art:export` changed only `art/buildings/*`.
+- **Roof:** redrawn deeper, ridge row 100 (was 118), eave unchanged, so 54 rows of tile courses
+  (was 36) on the same colours, tab style and hips; the picture needed no more rows (open air
+  above). The right end is clipped clean at x 152 and the tower's edge line runs down to the roof.
+- **Window:** lintel, 3 px shutters, 14 px glass in two lights of six with a 2 px mullion and a
+  transom, a projecting sill, fresh wall courses round it.
+- **Tower:** stone re-laid in rows 41 to 78 and 157 to 218: course heights 5 to 7, block widths 5
+  to 13, joints that never line up with the course below, per block shade breaks, some chipped
+  blocks. The rows round the tower window and slits (80 to 155) are untouched.
+- **Door:** three iron bands (arch, middle, foot) in place of four, with hinge straps (a thick
+  plate and rivet at each outer edge, tapering inward).
+- **Halo:** the amber lantern halo is trimmed off the hood side (and the stray strip at x 84).
+- **Winter:** same changes, a drifted roof by the OU1b rules, snow on the new sill and the tower
+  window ledge.
+- **Judgement:** the news board and the lantern were not raised. The board centre is 31 px over the
+  ground and the lantern 32 px, already the 31 px human's head top, so raising them would put them
+  over people's heads.
+- **Review pictures (not committed):** `art-source/build/review/ou2b-keyframe-people.png` (the
+  frame at 2x; the two figures are pasted from `ou2-keyframe-people.png`, so the frame is a
+  few px off the OU2 crop) and `ou2b-outpost-winter-2x.png` (winter palette applied).
+- **Left:** the stone rows 80 to 155 of the tower keep the old regular courses; the horn sign
+  still floats on the roof's lower courses.
+
+### Built: DR1 doors to person height (2026-12-06)
+
+- **Rule:** note 126 ruling 6, a door must fit the folk who use it (human 31 px, Brimmer 28 to 30).
+  Measured as rows from the sill (the step's top row) to the last fill row under the head.
+- **Measured (spring and winter alike):** inn 31, outpost 46 (note; tall), library 50, healer 45,
+  store 31, hatter 32, smithy 26 (now 33), sawmill 24 (now 32), young burrow 31, retired burrow 31,
+  gardener burrow 31. The cottage (the player's home, notes 125 and 77) measures 27: a follow-up.
+- **Smithy:** `art-source/objects/smithy-door-dr1.py` (new, rerunnable; reads
+  `smithy-pre-dr1.png` and `smithy-pre-dr1-winter.png`, the approved pictures kept as the record).
+  One plain plank row of the door repeated 7 times, so the straps, plate and frame keep their
+  shape; the stone courses above the old head are covered by the taller head.
+- **Sawmill:** `art-source/objects/sawmill-door-dr1.py` (reads `sawmill-pre-dr1*.png`). The porch
+  head (dark band, trim, gable) moves up 8 rows, the gable is squashed from 17 rows to 12 so the
+  peak stays under the eave shadow, the jambs extend, and the arched door gets 8 plain rows.
+  The pitch is flatter, so the tiles look a little squat: a hand pass may want it.
+- **Unchanged:** the inn (31 clear), store and hatter (31 and 32), the burrows, canvases and
+  anchors. `npm run art:export` changed only `art/buildings/*`.
+- **Follow-up:** the cottage door (27 px, hood at 31 to 34, cream wall above to row 48) and its
+  overlays (window box, hatch, plinth) need one package; the inn door could gain a row to 32.
+- **Review picture (not committed):** `art-source/build/review/dr1-doors-people.png` (the five
+  shop and inn doors in spring and winter at 3x with a human and a Brimmer, the measured table).
+
+### Built: FX1 leftover fixes (2026-12-06)
+
+- **Retired burrow:** the bench seat is 2 px shorter on the right, clear of the door frame; the winter
+  right hill slope's darkest needle step is lifted one step (columns 84 on), mean tone 87 to 96
+  (gardener 89). `burrow-retired-shape-pass.py` rerun.
+- **Gardener burrow:** the roof rows run to 3 px from the chimney and take up again beyond it where
+  there is room; they now read even about the chimney. `burrow-gardener-shape-pass.py` rerun.
+- **Hatter:** the roof shakes are narrow (4 to 6 px), uneven, with rounded corners under a shadow
+  row, so they no longer read as brick (`hatter-shape-pass.py` rerun). Still a low contrast texture.
+- **Sawmill:** the gable tiles are laid again at 12 rows (four 3 row courses, staggered); the blade
+  steel steps 3 and 4 drop one step. Both in `sawmill-door-dr1.py`, rerun from the pre-DR1 record.
+- **Key frame:** `keyframe-village.mjs` retired burrow placement uses the 128 px picture (door at 72).
+- **`px check-all`:** `cottage-chimney2` and its winter were RGBA; saved indexed, pixels unchanged.
+- **Note 77:** a pointer to note 127 for the town plan.
+- **Review picture (not committed):** `art-source/build/review/fx1-fixes.png` (before left, after
+  right, 4x; spring and winter where changed).
+
+### Built: SQ1 square props (2026-12-06)
+
+- **Files:** `art-source/objects/well-seed.py`, `stall-seed.py` and `fence-square-seed.py` (new,
+  rerunnable) write `well.png` (32 by 40, foot (16, 39)), `stall.png` (48 by 48, foot (24, 47)) and
+  `fence-sq-left`, `-mid`, `-right` and `-post` (16 by 24, built from `fence-rail.png` and
+  `fence-post-v2.png`, the village fence's own timber). Home palette; winter is the palette variant.
+  The six are keys `well-spring`, `stall-spring` and `fence-sq-<part>-spring` in the buildings sheet
+  (`scripts/art/export_glimpse.py`, anchors at the bottom centre; `npm run art:export` changed only
+  `art/buildings/*`).
+- **Well:** stone ring with courses over dark water, two timber posts, a windlass with crank, rope and
+  a banded bucket, a small thatch gable. **Stall:** four timber posts, a sage and linen striped awning
+  with a scalloped valance, a plank counter with a basket of apples, a cheese, two jars and a sack.
+- **Key frame:** `keyframe-village.mjs` places the well, the stall and a 7 piece fence section along
+  the square's south edge (layout runs only), and `KF_CAM=square` frames the square.
+- **Review pictures (not committed):** `art-source/build/review/sq1-square-people.png` (a human and a
+  Brimmer by the well and the stall, 2x), `sq1-props-winter-3x.png` and `sq1-props-3x.png`.
+- **Left for the shape pass (SQ1b, done):** the well ring reads small and flat, the fence ends repeat the
+  rail's edge outline at each seam, the stall's goods are a few pixels each. Not yet in the map data.
+
+### Built: SQ1b square props shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/sq1b-shape-pass.py` (new, rerunnable record; reads `well-sq1.png` and
+  `stall-sq1.png`, the SQ1 pictures kept as the record) writes `well.png`, `stall.png`,
+  `fence-sq-left`, `-mid`, `-right` and winter siblings `well-winter`, `stall-winter` and
+  `fence-sq-<part>-winter` (the export picks siblings up by `source()`, so no export change).
+  `well-seed.py`, `stall-seed.py` and `fence-square-seed.py` are `FROZEN = True`.
+- **Well:** a 30 px wide ring seen from the front and above: a rim of capstones with radial joints
+  lit from the upper left, a shaded back wall of the shaft over dark water (no bright band), a coursed
+  front wall; roof, posts, windlass, rope and bucket kept.
+- **Fence:** rails run edge to edge with no edge column, a 6 px post centred in every 16 px piece
+  (the ends stop their rails at the post), so left, mid and right join in any run.
+- **Stall:** a 4 px scalloped valance, a shadow band under the awning, three goods groups: a basket of
+  apples, two stacked cheeses (one cut), a honey jar and a jam jar. The sack is gone (the post is there).
+- **Winter:** snow on the well roof and rim, the awning top, the rails and post caps.
+- **Review pictures (not committed):** `art-source/build/review/sq1b-props-3x.png` (a 5 piece fence),
+  `sq1b-props-winter-3x.png` and `sq1b-square-people.png` (figures cut from the SQ1 picture).

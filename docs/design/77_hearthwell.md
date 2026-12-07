@@ -1,5 +1,7 @@
 # 77 Hearthwell (draft)
 
+The town plan (lots, roads, bridges) now lives in note 127, revision 2.
+
 Status: draft, written 2026-11-08, owner answers recorded the same day (note 71). The river
 layout terrain (#661) and the shell (#645: exits, building exteriors, the hall and sawmill doors, see
 "Built status" and "Shell built" at the end) are built. The interiors (#646, see "Interiors built") are built. People (#599) are not. It designs the Hearthwell town map, the largest social place in the
