@@ -9,6 +9,9 @@ sub-agent. Nothing here is investigated or settled yet.
 2. Spawn: for something like this, the player should start next to the bed they sleep in.
 3. Moving between maps takes a long time. Find the cause, then discuss with the owner how
    to speed it up before building anything.
+4. Village map: the rivers are too straight. Make them meander.
+5. Village map: the right river arm should be wider than the left one. The right one leads
+   to Ring 2; it would be weird if it were narrower than the left one.
 
 ## Built
 

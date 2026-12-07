@@ -59,7 +59,8 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    minerals.
 7. **Owner comments 2026-12-07 (note 128)**, through sub-agents: "Restart this day" does
    not spawn the player at the farm (start next to the bed slept in); map changes are slow
-   (find the cause, discuss speed-ups with the owner before any build).
+   (find the cause, discuss speed-ups with the owner before any build). Village rivers:
+   meander, not straight; the right arm (to Ring 2) wider than the left (comments 4, 5).
 
 Next: the village build (item 5: pictures in game), then the next icon sets. The season polish is parked in
 `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
