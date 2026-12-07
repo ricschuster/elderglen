@@ -1122,3 +1122,5 @@ In the winter shot an Orders Board dialog covers the middle (a fresh-save popup)
 visible.
 
 Follow-ups: none required. The farm-woodland map was not shot.
+
+- **Owner look (2026-12-07):** approved ("looks great").
