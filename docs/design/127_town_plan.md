@@ -158,6 +158,23 @@ The owner, 2026-12-07: Hearthwell's ground still reads as the first placeholder.
 - **G5 Other maps later.** Only Hearthwell now; the Mountain, Delta and the rest follow
   after the owner's look.
 
+Owner's look at G-P1, 2026-12-07: the roads do not read as earth; make them look like the
+approved mock (`village-map-roads-earth-2x.png`, `KF_ROADS=earth` in `keyframe-village.mjs`).
+Roads must show in winter as in Stardew. Winter water is good as is. The river north of the
+north bridge must draw as river. Rulings:
+
+- **G6 Roads and square as the mock** (replaces G2). Roads and the square draw as the mock's
+  earth: its warm brown colour (not the pale sand), its width, and its soft wandering outline
+  against the grass (the earth painter the key frame uses), not tile steps or one tile spurs.
+  The square takes the same outline, so it is fixed with the roads. The map's road tiles stay
+  as they are; this is the look.
+- **G7 Roads show in winter** (replaces G4 for roads). Snow lies on the grass; the roads and the
+  square stay visible as trodden earth (a winter tint or a light frost is fine), as Stardew's
+  paths do. Winter water unchanged.
+- **G8 The river is water its whole length.** The inner river (x 56 to 62, row 0 to the bend,
+  already water and blocked in the map, B3) draws as river north of the north bridge too, in
+  every season, as it does south of it.
+
 ## Built (revision 1, superseded)
 
 2026-12-06, package TP1 (branch `build/town-plan`).
