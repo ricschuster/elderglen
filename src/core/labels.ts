@@ -145,6 +145,9 @@ export function serviceLabel(kind: string, id: string): string | undefined {
       : id.startsWith("sign")
         ? "Signpost"
         : "Villager";
+  // The shrine's four stands share its kind; only the stone carries the name, so
+  // the label shows once (an empty label draws no tag).
+  if (kind === "shrine" && id !== "shrine-stone") return "";
   return SERVICES[kind];
 }
 

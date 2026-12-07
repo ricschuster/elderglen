@@ -1076,3 +1076,51 @@ offset by position along the span), or the rise is painted only and walkers stay
 - **Leftovers:** the wing steps read subtly at game scale (they are a few pixels wide next
   to the arch jamb), the arch's far-end light is broken ripples, not a distinct opening; the
   winter tracks are faint against the snow.
+
+## K6b: a narrower wood margin round the farm (2026-12-07)
+
+The owner, 2026-12-06: the woods round the farm read about 5 trees deep; 2 or 3 is enough.
+Rulings (Claude):
+
+- **W1 What narrows.** The band of woods the player sees on each side of the farm (the map's
+  own wood cells at the border plus the drawn margin past it, `WOOD_MARGIN` in
+  `src/core/edgewoods.ts`) reads 2 to 3 trees deep on screen, at the default zoom, wherever
+  the camera can stand.
+- **W2 Nothing placed moves.** Fields, the cottage, buildings, exits, entries, forage spots,
+  stage marks and the farm's playable layout stay where they are. Wood cells inside the map
+  that are cut from the woods become ordinary grass at the woods' edge (with the woods floor
+  shading at the new edge, step 4), walkable unless something placed blocks them.
+- **W3 No black.** Past the woods the camera shows no black and no bare map edge: if the
+  camera's clamp shows more than the narrowed band, the band stays as deep as the camera
+  needs (the south margin's room under the toolbar, `SOUTH_VIEW_ROWS`, is kept).
+- **W4 Every farm type.** The same depth on each farm type's map; the farm type maps share
+  the rule, not hand edits per map where a rule does it.
+
+### Built: K6b narrower wood margin (2026-12-07)
+
+What changed (`src/core/edgewoods.ts` only; no map tile was edited, so W2 and W4 hold by
+rule for the farm and `farm-woodland`, which share the margin):
+
+- `WOOD_MARGIN` left, right and top went from 6, 6, 3 to 3, 3, 3. The farm's own wood cells
+  are 2 deep at the sides and the south, so the sides now read 5 cells (2 on the map, 3
+  drawn) instead of 8. Top is unchanged: the cliff (4 rows of wall) plus 3 drawn rows.
+- `SOUTH_VIEW_ROWS` went from 4 to 1: the camera shows 1 drawn south row plus the
+  toolbar's room, instead of 4. The drawn south margin stays 12 deep so no black shows
+  under the toolbar (W3).
+- Depth before and after on screen at the default zoom (spring): west and east about 4 to 5
+  trees to about 2 to 3; south about 5 to 6 rows of trees to about 3 to 4 (the map's own 2
+  rows plus the bar room); north about 3 trees to about 2 to 3 over the cliff.
+
+Deviations: a margin of 2 was tried first and dropped. With `PATH_END_ROWS` at 2 it leaves no
+open rows, so the Forest gap and the east road would end in woods at the map edge with no
+path past it (the test for path ends failed). 3 keeps one open row. The wood cells inside the
+map were not cut: they are only 2 deep, so cutting them was not needed.
+
+Review shots: `art-source/build/review/k6b-woods/` (`<edge>-before.png`, `<edge>-after.png`,
+winter `-after-winter.png`), made by `scripts/playtest/farm-edges.mjs <out> <label> [season] [map]`.
+In the winter shot an Orders Board dialog covers the middle (a fresh-save popup); the edge is
+visible.
+
+Follow-ups: none required. The farm-woodland map was not shot.
+
+- **Owner look (2026-12-07):** approved ("looks great").

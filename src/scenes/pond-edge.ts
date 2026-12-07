@@ -64,11 +64,14 @@ export function paintPondEdges(
             from = edge.data;
             at = ((7 + d) * edge.width + ((x0 + x + y0 + y) & 15)) * 4;
           }
-        } else if (
-          shape.outer[i] ||
-          isWater(Math.floor((x0 + x) / ts), Math.floor((y0 + y) / ts))
-        )
-          from = grass;
+        } else {
+          // Another pond's water in this box (a long river's box spans its neighbour) is
+          // left to that pond's own pass.
+          const tx = Math.floor((x0 + x) / ts);
+          const ty = Math.floor((y0 + y) / ts);
+          if (isWater(tx, ty) && !shape.owns(tx, ty)) continue;
+          if (shape.outer[i] || isWater(tx, ty)) from = grass;
+        }
         if (!from || from[at + 3] === 0) continue;
         px[i * 4] = from[at]!;
         px[i * 4 + 1] = from[at + 1]!;

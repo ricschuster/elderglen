@@ -90,4 +90,16 @@ describe("pond outlines (note 119 step 12.3)", () => {
       expect(inside / tiles).toBeLessThan(1.15);
     }
   });
+
+  it("tell a pond's own tiles from a neighbour's inside a shared box", () => {
+    // A long river (x 1) and a short pond (x 4) apart: the long box spans the pond.
+    const water = (x: number, y: number) =>
+      (x === 1 && y < 12) || (x >= 3 && x <= 5 && y >= 4 && y <= 6);
+    const shapes = pondShapes(8, 12, 16, water);
+    expect(shapes).toHaveLength(2);
+    const [river, pond] = shapes;
+    expect(river!.owns(1, 3)).toBe(true);
+    expect(river!.owns(4, 5)).toBe(false);
+    expect(pond!.owns(4, 5)).toBe(true);
+  });
 });

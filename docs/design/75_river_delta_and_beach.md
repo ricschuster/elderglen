@@ -19,8 +19,8 @@ issue 176).
 1. **One map, `delta`, 100 by 70 tiles** (7,000, our own guess, note 19). Longest
    crossing 20 seconds. The Beach is its east end, walked to, not entered through
    an exit (note 19, decision 13).
-2. **Three exits:** north-west to the Farm, north to Hearthwell (where the river
-   comes in), and the ferry to the Lake cove at the dock.
+2. **Three exits:** north-west to the Farm, north to Hearthwell (west of where the river
+   comes in, lined up with Hearthwell's Delta exit; owner 2026-12-07), and the ferry to the Lake cove at the dock.
 3. **The river ends here in a fan of two channels.** The main channel runs to the
    sea, the side channel feeds the marsh lake. One river line (note 19, decision
    1).
@@ -41,8 +41,8 @@ issue 176).
 ```text
  x:  0        25        50        75      99
  y0  +---------------------------------------+
-     |[Farm exit]        [Hearthwell exit]   |
-     | (10..16,0)        (66..72,0)          |
+     |[Farm exit]  [Hearthwell exit]         |
+     | (10..16,0)   (30..36,0)               |
  y20 |    side channel(50..53)  main channel (62..66)
      |  MARSH LAKE     FISHER   |  \   BEACH   ELF
      |  (8..38,28..52) (38,28)  |  bridge(64,36) (78,30)
@@ -55,7 +55,7 @@ issue 176).
 | Feature | Place (tiles) | Size | Notes |
 | --- | --- | --- | --- |
 | Farm exit | North edge, x 10 to 16, y 0 | 7 wide | Entry `from_farm` at (13, 3) |
-| Hearthwell exit | North edge, x 66 to 72, y 0 | 7 wide | Entry `from_hearthwell` at (69, 3). Built with Hearthwell part 1 (#645, note 77 "Shell built") |
+| Hearthwell exit | North edge, x 30 to 36, y 0 | 7 wide | Entry `from_hearthwell` at (33, 3). Built with Hearthwell part 1 (#645, note 77 "Shell built"); moved from x 66 to 72 on 2026-12-07 to line up with Hearthwell's Delta exit (x 30 to 36, note 127 revision 2; owner) |
 | Marsh lake | x 8 to 38, y 28 to 52 | about 30 by 24 | Reeds, boardwalk on the north shore |
 | Main channel | x 62 to 66, y 0 to 50 | 4 to 5 wide | Runs into the sea at y 50 |
 | Side channel | x 50 to 53, y 18 to 30 | 3 wide | Feeds the marsh lake |

@@ -31,6 +31,11 @@ describe("label layout", () => {
     expect(off[1]).toBeLessThan(0);
     expect(off[2]).toBe(0);
   });
+
+  it("names the shrine once, on its stone and not on its stands", () => {
+    expect(serviceLabel("shrine", "shrine-stone")).toBe("Ancestors' Shrine");
+    expect(serviceLabel("shrine", "shrine-stand-1")).toBe("");
+  });
 });
 
 describe("placeholder labels", () => {

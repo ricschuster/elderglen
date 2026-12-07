@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mapFiles, maps } from "../src/content/maps";
+import { markTile, pathTiles, stageNames } from "../src/core/map";
+import spots from "../src/content/festival-spots.json";
 import { serviceLabel } from "../src/core/labels";
 import { newGame } from "../src/core/save";
 import { Walker } from "../scripts/sim/world";
@@ -42,16 +44,29 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
     expect(mapFiles["hearthwell"]).toBeDefined();
   });
 
-  it("has a straight 7 wide main arm, unbroken but for the three revision 2 bridges (note 127)", () => {
+  it("has a meandering 6 to 8 wide main arm, straight at the three revision 2 bridges (note 127, RV1 and RV3)", () => {
     const bridges = ["bridge-north", "bridge-middle", "bridge-south"].map(
       region,
     );
     const rows = new Set(bridges.flatMap((b) => inside(b).map(([, y]) => y)));
-    for (let y = 0; y < 94; y++)
+    // Straight at each crossing: x 56 to 62 for the deck rows and 2 rows each side (RV3).
+    const straight = new Set<number>();
+    for (const y of rows) for (let d = -2; d <= 2; d++) straight.add(y + d);
+    const widths = new Set<number>();
+    for (let y = 0; y < 94; y++) {
+      let n = 0;
+      for (let x = 50; x <= 70; x++) if (town.isWater(x, y)) n++;
+      if (rows.has(y)) expect(n).toBe(0);
+      else widths.add(n);
       for (let x = 56; x <= 62; x++) {
-        expect(town.isWater(x, y)).toBe(!rows.has(y));
+        if (straight.has(y)) expect(town.isWater(x, y)).toBe(!rows.has(y));
         if (rows.has(y)) expect(town.isBlocked(x, y)).toBe(false);
       }
+    }
+    // Every row is one run 6 to 8 tiles wide (a bend never splits it) and it does bend.
+    expect(Math.min(...widths)).toBeGreaterThanOrEqual(6);
+    expect(Math.max(...widths)).toBeLessThanOrEqual(8);
+    expect(widths.size).toBeGreaterThan(1);
     expect(bridges.map((b) => [b.w, b.h])).toEqual([
       [7, 3],
       [7, 3],
@@ -63,10 +78,10 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
       for (const [x, y] of inside(b)) expect(town.isPath(x, y)).toBe(true);
     // The old north bridge (rows 29 to 31) and the old 5 row deck are gone.
     for (const y of [29, 30, 31, 63, 64])
-      for (let x = 56; x <= 62; x++) expect(town.isWater(x, y)).toBe(true);
+      expect(town.isWater(59, y)).toBe(true);
     // Land on both sides of the arm, so the bridges are the only crossings.
-    expect(town.isWater(55, 10)).toBe(false);
-    expect(town.isWater(63, 10)).toBe(false);
+    expect(town.isWater(53, 10)).toBe(false);
+    expect(town.isWater(70, 10)).toBe(false);
   });
 
   it("bends the main arm once, east, under the festival green", () => {
@@ -76,21 +91,32 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
     for (let x = 69; x <= 113; x++) {
       expect(town.isWater(x, 100)).toBe(true);
       expect(town.isWater(x, 106)).toBe(true);
-      expect(town.isWater(x, 99)).toBe(x >= 109);
     }
+    // The row above the bend is land between the arms.
+    for (let x = 70; x <= 105; x++) expect(town.isWater(x, 99)).toBe(false);
     const green = region("festival-green");
     expect([green.w, green.h]).toEqual([36, 22]);
     for (const [x, y] of inside(green)) expect(town.isWater(x, y)).toBe(false);
   });
 
-  it("has a 5 wide east arm whose broken bridge is still water", () => {
-    for (let y = 0; y < 100; y++) {
-      for (let x = 109; x <= 113; x++) expect(town.isWater(x, y)).toBe(true);
-      expect(town.isWater(108, y)).toBe(false);
-      expect(town.isWater(114, y)).toBe(false);
-    }
+  it("has a 10 to 11 wide meandering east arm whose broken bridge is still water (note 127 RV2)", () => {
     const broken = region("broken-bridge");
-    expect([broken.x, broken.y, broken.w, broken.h]).toEqual([109, 60, 5, 5]);
+    expect([broken.x, broken.y, broken.w, broken.h]).toEqual([109, 60, 10, 5]);
+    const lefts = new Set<number>();
+    for (let y = 0; y < 100; y++) {
+      const xs = [];
+      for (let x = 95; x < 120; x++) if (town.isWater(x, y)) xs.push(x);
+      // One unbroken run, 10 to 12 wide, never on the Ring 2 exit column (x 119).
+      expect(xs[xs.length - 1]! - xs[0]! + 1).toBe(xs.length);
+      expect(xs.length).toBeGreaterThanOrEqual(10);
+      expect(xs.length).toBeLessThanOrEqual(12);
+      expect(town.isWater(119, y)).toBe(false);
+      lefts.add(xs[0]!);
+      // Straight at the broken bridge (rows 58 to 64) and between the lots.
+      if (y >= 50 && y <= 78)
+        expect([xs[0], xs[xs.length - 1]]).toEqual([109, 118]);
+    }
+    expect(lefts.size).toBeGreaterThanOrEqual(4);
     for (const [x, y] of inside(broken)) expect(town.isWater(x, y)).toBe(true);
   });
 
@@ -117,7 +143,9 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
     expect(seen.has("111,99")).toBe(true);
     const edge = [];
     for (let x = 0; x < 120; x++) if (town.isWater(x, 109)) edge.push(x);
-    expect(edge).toEqual([104, 105, 106, 107, 108, 109, 110, 111, 112, 113]);
+    expect(edge).toEqual([
+      104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115,
+    ]);
   });
 
   it("keeps each street and avenue on the paths layer (revision 2 earth tracks)", () => {
@@ -134,7 +162,7 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
       [88, 40],
       [87, 70],
       [40, 91],
-      [50, 77],
+      [50, 76],
     ])
       expect(town.isPath(x!, y!), `${x},${y}`).toBe(true);
   });
@@ -329,7 +357,7 @@ describe("the Hearthwell shell (note 77, #645)", () => {
       y: 66,
     });
     expect(maps.get("delta").entry("from_hearthwell")).toMatchObject({
-      x: 69,
+      x: 33,
       y: 3,
     });
     expect(maps.get("farm").entry("from_hearthwell")).toBeDefined();
@@ -506,7 +534,7 @@ describe("the Hearthwell town plan (note 127)", () => {
     smithy: [41, 36, 10, 8, 46],
     library: [20, 36, 10, 8, 25],
     sawmill: [42, 78, 14, 10, 49],
-    healer: [45, 68, 10, 8, 50],
+    healer: [45, 67, 10, 8, 50],
     inn: [71, 50, 14, 10, 78],
     "burrow-gardener": [63, 54, 8, 6, 67],
     "burrow-retired": [89, 54, 8, 6, 93],
@@ -578,5 +606,85 @@ describe("the Hearthwell town plan (note 127)", () => {
     }
     // Every cosmetic tree stands clear of the new roads and lots.
     for (const t of town.trees) expect(town.isPath(t.x, t.y)).toBe(false);
+  });
+});
+
+// Note 127 C9 (C-P2): the square's props are solid markers that block nothing the town needs.
+type Tile = [number, number];
+interface Fest {
+  map: string;
+  hold: string;
+  starts: Tile[];
+  spots: Record<string, Tile>;
+  props?: { lanterns?: Tile[]; bonfire?: Tile };
+}
+describe("the square props (note 127 C9)", () => {
+  const json = mapFiles["hearthwell"]!;
+  const objects = json.layers.flatMap((l) => l.objects ?? []);
+  const props = ["well", "stall", "fence-sq"].map((n) => {
+    const o = objects.find((x) => x.name === n && x.class === "prop");
+    if (!o) throw new Error(`no prop ${n}`);
+    return {
+      id: n,
+      x: o.x / 16,
+      y: o.y / 16,
+      w: (o.width ?? 0) / 16,
+      h: (o.height ?? 0) / 16,
+    };
+  });
+  const from = town.entry("from_farm")!;
+  const walkable = town.reachable(from);
+  const propTiles = new Set(
+    props.flatMap((p) => inside(p).map(([x, y]) => `${x},${y}`)),
+  );
+
+  it("has the well, the stall and the fence run, every foot tile solid", () => {
+    expect(props.map((p) => p.id)).toEqual(["well", "stall", "fence-sq"]);
+    expect(propTiles.size).toBe(1 + 2 + 5);
+    for (const t of propTiles) {
+      const [x, y] = t.split(",").map(Number) as Tile;
+      expect(town.isBlocked(x, y), t).toBe(true);
+    }
+  });
+
+  it("leaves every stage mark, path waypoint, service, entry and festival tile open and reachable", () => {
+    const need: [string, number, number][] = [];
+    const { marks, paths } = stageNames(json);
+    for (const n of marks) {
+      const t = markTile(json, n)!;
+      need.push([`mark ${n}`, t.x, t.y]);
+    }
+    for (const n of paths)
+      for (const t of pathTiles(json, n)!) need.push([`path ${n}`, t.x, t.y]);
+    for (const l of json.layers)
+      if (l.name.startsWith("markers-"))
+        for (const o of l.objects ?? [])
+          need.push([
+            `${l.name} ${o.name}`,
+            Math.floor(o.x / 16),
+            Math.floor(o.y / 16),
+          ]);
+    for (const sv of town.services) need.push([`service ${sv.id}`, sv.x, sv.y]);
+    for (const e of town.entries) need.push([`entry ${e.name}`, e.x, e.y]);
+    for (const f of Object.values(
+      spots.festivals as unknown as Record<string, Fest>,
+    )) {
+      if (f.map !== "hearthwell") continue;
+      for (const [x, y] of f.starts) need.push([`${f.hold} start`, x, y]);
+      for (const [n, [x, y]] of Object.entries(f.spots))
+        need.push([`${f.hold} ${n}`, x, y]);
+      const p = f.props;
+      for (const [x, y] of p?.lanterns ?? [])
+        need.push([`${f.hold} lamp`, x, y]);
+      if (p?.bonfire) need.push([`${f.hold} fire`, p.bonfire[0], p.bonfire[1]]);
+    }
+    for (const [what, x, y] of need)
+      expect(propTiles.has(`${x},${y}`), `${what} at ${x},${y}`).toBe(false);
+    // Reachability: nothing that was open and reachable without the props is cut off.
+    const lost = need.filter(([, x, y]) => {
+      const open = !town.isBlocked(x, y);
+      return open && !walkable.has(`${x},${y}`);
+    });
+    expect(lost.map(([w, x, y]) => `${w} ${x},${y}`)).toEqual([]);
   });
 });

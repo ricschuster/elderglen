@@ -20,7 +20,7 @@ import {
 } from "./ambient";
 import { paintBoundaries } from "./art-boundaries";
 import { paintCliff } from "./art-cliff";
-import { artAnchor } from "./art-sheets";
+import { paintVillage } from "./art-village";
 import {
   FADE_ALONE_DATA,
   FADE_FOLLOW_DATA,
@@ -55,6 +55,7 @@ export const structuresPass: MapArtPass = {
     const cliff = paintCliff(env);
     for (const cell of cliff) skip.add(cell);
     for (const cell of paintBin(env)) skip.add(cell);
+    for (const cell of paintVillage(env)) skip.add(cell);
     if (skip.size === 0) stampPlaceholder(env, TILES_KEY, IDS);
     else stampRest(env, skip);
     paintBoundaries(env, cliff.size > 0);
@@ -101,13 +102,17 @@ function paintCottage(env: MapArtEnv): Set<string> {
     return none;
   const house = houseOf(env.json);
   if (!house) return none;
-  const at = placeCottage(house.door, env.ts, COTTAGE_ART, artAnchor(key));
+  // Placed in the picture's own pixels: the sheet cell is padded around it (the cells
+  // grew to 288 by 224 for the village buildings), so the cell's anchor is not a picture row.
+  const at = placeCottage(house.door, env.ts, COTTAGE_ART);
   // The cottage casts a shadow along its base in every season (note 120 package 33b).
   const sheetWidth = env.scene.textures.get(key).getSourceImage().width;
   env.add(footShadow(env.scene, at.x, at.y - 1, sheetWidth * 0.9));
-  const base = env.scene.add
-    .image(at.x, at.y, key)
-    .setOrigin(0.5, 1)
+  // The sheet anchor is the door column on the bottom row: stand it there.
+  const base = footOrigin(
+    env.scene.add.image(at.left + COTTAGE_ART.doorX, at.y, key),
+    key,
+  )
     .setDepth(sortDepth(at.depthY))
     // The player behind the cottage sees through it, as behind a big tree.
     .setData(WOOD_CANOPY_DATA, at.fadeRow)

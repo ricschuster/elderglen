@@ -532,6 +532,23 @@ inn's right and the tree clumps still need the town build's tree plan.
 - **Left:** the mounds are a little shorter than before, so the turf reads lower over the
   chimneys; no shape pass is needed unless the owner wants the crown reshaped.
 
+### Built: IN3 inn humps level (2026-12-07)
+
+- **Ruling (owner, 2026-12-07):** the right turf hump's crest sits at the left hump's crest
+  row. Before, the top opaque row was 26 across the left hump and 6 across the right (20 px
+  taller); now both are 26. The shape pass is this edit itself, by hand with `px`.
+- **Files:** `art-source/objects/inn.png` and `inn-winter.png` (240 by 204, anchor unchanged).
+  The right hump (everything right of its seam with the left hump, above the earth band at row
+  70) was squashed per column so each column keeps its outline row, rim, shading and
+  highlights; the left hump now runs on behind it to a crossover at about x 130, with a dark
+  rim and cast shadow along the right hump's edge. The winter snow cap follows the new crest.
+  The right chimney moved down 10 rows (the cap now rises about 19 px over the turf, as the
+  left chimney does); its snow drift at the foot moves with it. `inn2-trim.py` is FROZEN (it
+  would undo this; `--force` reseeds); `inn-in1c*.png` untouched. `npm run art:export` changed
+  only `art/buildings/*`.
+- **Review pictures (not committed):** `art-source/build/review/in3-inn-humps-4x.png` (before
+  left, after right; spring top, winter bottom) and `village-compare.png`.
+
 ### Built: OU1b shape pass (2026-12-06)
 
 The Outpost is reworked and frozen: `FROZEN = True` in `art-source/objects/outpost-seed.py`, the

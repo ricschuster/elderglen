@@ -197,6 +197,7 @@ Rulings:
    dithered edge.
 4. **Snow covers all:** paths and untilled earth vanish under the snow; no path edging line
    in winter. Tilled soil still shows (Stardew, from the screenshots; unchecked tile by tile).
+   For paths this is replaced by note 127 G9: a pale blue trodden snow track shows.
 5. **Footprints** show where the player walks and fade over time (Stardew, as the owner
    recalls it; unchecked). Replaces build list item 7, trodden snow.
 6. **Winter grass:** dense dark teal tufts with pale frosted lilac tips, so grass breaks up

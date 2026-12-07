@@ -1,3 +1,5 @@
+import { ownWakeSpot } from "./homes";
+import { LOCAL_PLAYER } from "./players";
 import {
   deserialize,
   isNewerSave,
@@ -46,7 +48,11 @@ export function saveNight(stores: SlotStores, g: GameState): WriteResult {
   const old = stores.night.read();
   // A save from a newer game is never overwritten by this older build.
   if (old !== null && isNewerSave(old)) return { ok: false, reason: "refused" };
-  if (!stores.night.write(serialize(g, { kind: "night" })))
+  // The morning stands beside the bed slept in; Restart this day and Continue from the night record go there.
+  const at = ownWakeSpot(g, LOCAL_PLAYER);
+  if (
+    !stores.night.write(serialize(g, { kind: "night", ...(at ? { at } : {}) }))
+  )
     return { ok: false, reason: "refused" };
   if (old !== null) stores.prev.write(old);
   stores.resume.clear();

@@ -52,7 +52,7 @@ opens south onto the road below.
 | burrow-retired | 89, 54 | 8 by 6 | (93, 59) | Cart road, east of the island avenue |
 | outpost | 97, 52 | 12 by 8 | (103, 59) | Cart road, beside the broken bridge |
 | stall-yard | 96, 64 | 11 by 8 | (101, 71) | Below the Outpost, south of the cart road |
-| healer | 45, 68 | 10 by 8 | (50, 75) | Healer lane |
+| healer | 45, 67 | 10 by 8 | (50, 74) | Healer lane (moved 1 north with its lane, owner 2026-12-07) |
 | sawmill | 42, 78 | 14 by 10 | (49, 87) | South street by the sawmill path; the wheel at x 56 to 58, rows 84 to 88, clear of the south bridge |
 | hall (Long Table and west wing) | 77, 6 | 20 by 10 | (87, 15) | Its forecourt |
 | forecourt | 79, 16 | 16 by 3 | (87, 18) | The hall road and the island avenue |
@@ -103,6 +103,121 @@ the oak. The inn and the gardener's burrow face it across the cart road.
 - **The square needs pictures:** a well, a market stall, fences.
 - **Building it** moves lots, doors, `from_<id>` entries, interior exits, villager routes
   and schedules, the mill wheel region and the tests that pin revision 1's coordinates.
+
+## Pictures in game (revision 2, 2026-12-07)
+
+The owner's ask: place the village building pictures in Hearthwell. Rulings (Claude, after
+the cottage pattern, note 125 step 6 A4):
+
+- **C1 Anchor on the door.** Each `lot-<id>` region draws its sheet picture
+  (`export_glimpse.py` BUILDINGS) with the picture's anchor, the door's foot, at the
+  bottom centre of the lot's door tile. Anchors are picture pixels; the sheet cell is
+  padded to 288 by 224, so place with `footOrigin`, never with the cell's own rows.
+- **C2 No shell.** The placeholder shell tiles under a drawn picture are not stamped, as the
+  cottage's footprint is not. Where a picture is missing, the shell stays.
+- **C3 Solid lot, walk behind the top.** The lot footprint keeps its collision; the door
+  tile stays the door. The part of a picture above the lot is walked behind, and the picture
+  fades when the player is behind it, as the cottage does.
+- **C4 Depth by base row.** Each picture sorts by its foot row (`sortDepth`).
+- **C5 Seasons.** The season's sibling comes from the same key lookup the cottage uses
+  (the winter picture in winter, spring otherwise until other seasons exist).
+- **C6 The hall.** The hall lot draws `long-table-ruined` with its ruined wing and ruined
+  forecourt until `hallRestored(state.hall)`, then the restored three. The wing stands west of
+  the hall picture, overlapping it 22 px, on the same foot row; the forecourt lies flat on
+  the ground on the forecourt region, under the figures.
+- **C7 Keys.** Lot to picture: library, burrow-young, smithy, hatter, general-store (`store`),
+  burrow-gardener, inn, burrow-retired, outpost, healer, sawmill, hall (`long-table`).
+- **C8 Bridges.** Each `bridge-<name>` region draws `bridge-arch` (anchor bottom centre),
+  centred on the region, placed as the key frame places it (`keyframe-village.mjs`). It is flat
+  on the ground under the figures, so a walker on the deck shows over it. The deck stays the
+  map's walkable earth; the river stays blocked.
+- **C9 Square props.** The well, the stall and a fence run go into the map as markers (the
+  key frame's spots: the well 4.5 tiles in from the square's west edge, the stall 4 tiles in
+  from its east edge, both with their foot on row 5 of the square; the fence along the south
+  edge). The well's and the stall's foot tiles and the fence tiles are solid. None may stand on
+  or cut off a stage mark, a stage path, a service tile, an entry or a festival hold; where the
+  key frame's spot does, move the prop to the nearest clear spot and say so under Built.
+
+## Village ground in game (2026-12-07)
+
+The owner, 2026-12-07: Hearthwell's ground still reads as the first placeholder. Rulings
+(Claude), the farm's ground carried over, no new art unless a piece is missing:
+
+- **G1 One ground pipeline.** Hearthwell draws its ground with the farm's passes (note 119
+  step 6 dual grid grass, earth and water edges; note 125 steps 2 to 5 ground shapes, shadows,
+  woods floor, detail clumps), switched on for Hearthwell where they are farm only today
+  (`isFarmMap` gates in `art-terrain.ts`, `art-structures.ts`, `farm-draw.ts`). A gate that
+  is about farm play (soil, the pet, the greenhouse, the cabin) stays farm only.
+- **G2 Roads are earth tracks.** The map's road tiles draw as the farm's path (earth track)
+  pieces, with their rounded edges against the grass, not the sand placeholder. The square
+  is the same earth.
+- **G3 Detail.** Grass clumps, flowers and stones scatter as on the farm, but never on a road,
+  a lot, a door's way, a stage mark, a festival spot or a prop.
+- **G4 Seasons as the farm.** Winter is snow as on the farm (note 120 ruling 4), roads
+  included. If the owner wants tracks to show through snow, that is a later ask.
+- **G5 Other maps later.** Only Hearthwell now; the Mountain, Delta and the rest follow
+  after the owner's look.
+
+Owner's look at G-P1, 2026-12-07: the roads do not read as earth; make them look like the
+approved mock (`village-map-roads-earth-2x.png`, `KF_ROADS=earth` in `keyframe-village.mjs`).
+Roads must show in winter as in Stardew. Winter water is good as is. The river north of the
+north bridge must draw as river. Rulings:
+
+- **G6 Roads and square as the mock** (replaces G2). Roads and the square draw as the mock's
+  earth: its warm brown colour (not the pale sand), its width, and its soft wandering outline
+  against the grass (the earth painter the key frame uses), not tile steps or one tile spurs.
+  The square takes the same outline, so it is fixed with the roads. The map's road tiles stay
+  as they are; this is the look.
+- **G7 Roads show in winter** (replaces G4 for roads). Snow lies on the grass; the roads and the
+  square stay visible as trodden earth (a winter tint or a light frost is fine), as Stardew's
+  paths do. Winter water unchanged.
+- **G8 The river is water its whole length.** The inner river (x 56 to 62, row 0 to the bend,
+  already water and blocked in the map, B3) draws as river north of the north bridge too, in
+  every season, as it does south of it.
+
+- **G9 Winter roads are a packed snow track** (owner, 2026-12-07; replaces G7's look, and on
+  the farm replaces note 120 ruling 4 for paths). On the farm and in the village, earth roads,
+  paths and the square become a smooth pale blue trodden snow track with a soft edge, as
+  Stardew's dirt paths in winter: clearly visible, but snow coloured. Not the grey speckled
+  slush with a brown rim, and not hidden under the lawn's snow. Tilled soil is unchanged.
+
+## Village rivers (2026-12-07)
+
+The owner, 2026-12-07 (note 128 comments 4 and 5): the rivers are too straight, make them
+meander; the right arm leads to Ring 2, so it must be wider than the left one. Today the inner
+(left) arm is 7 tiles (x 56 to 62) and the east (right) arm 5 tiles (x 109 to 113), both
+straight, joining at the bend (rows about 96 to 104) and leaving by the south edge. Rulings
+(Claude):
+
+- **RV1 Meander.** Both arms bend gently: banks drift sideways 1 to 3 tiles over runs of
+  10 to 20 rows, with smooth curves (no single tile steps), and no straight run longer than
+  about 15 rows except at the crossings (RV3). The joined river below the bend curves too.
+- **RV2 Widths.** The right arm is 10 to 11 tiles, about half again as wide as the left; it
+  widens mostly east (x 109 to about 118), keeping the Ring 2 exit tile column (x 119) and the
+  Outpost yard dry. The left arm stays about 7 (6 to 8 where it bends). Below the bend the
+  river is at least as wide as the right arm.
+- **RV3 Crossings stay straight.** At each of the three stone bridges (rows 44, 60, 90, deck
+  3 rows) the left arm is exactly x 56 to 62 for the deck rows and 2 rows each side, so the
+  bridge pictures fit unchanged. The broken Ring 2 bridge (`broken-bridge`, row 60) grows to
+  span the wider right arm, straight for its rows and 2 rows each side.
+- **RV4 Nothing else moves.** Lots, doors, roads, exits, festival spots, props, villager routes
+  and stage marks stay; meanders take grass only. Water is ground 4 and blocked; banks that
+  turn to grass are walkable. If a bend needs anything else moved, leave the bank straight
+  there and list it.
+- **RV5 Data only.** Map tile edits keep `hearthwell.json`'s Prettier format (text edits, not a
+  re-serialise); tests and playtests follow. The drawing is the existing pond and river edge
+  painter, no new art. The key frame mock is not redone.
+
+Owner's look at the RV rivers, 2026-12-07: "much better". The long straight right arm
+stretch and the south bank dip are fine. Two follow-ups:
+
+- **RV6 Village side wiggle.** The banks that face the village get at least a small wiggle
+  (a tile in and out, smooth, every 6 to 12 rows or columns) where they are straight today:
+  the left arm's east bank beside the square and festival green (rows about 64 to 90), and
+  the joined river's north bank from the south bridge east to the right arm. RV3 crossings
+  and RV4 still hold: where a lot, lane or route sits on the bank, leave it and list it; a
+  wiggle may take one grass tile from the village side but never a road, prop, mark or
+  festival spot.
 
 ## Built (revision 1, superseded)
 
@@ -249,3 +364,169 @@ Branch `build/village-rev2-map`.
   to 102) and the island avenue (rows 24 to 72), two tiles off the road edge, off lots, the
   square, doors and each other.
 - `scripts/drafts/gen-hearthwell-map.mjs` carries a header saying it is the revision 1 record.
+
+### Built: C-P1 buildings in game (2026-12-07)
+
+Branch `fix/rev2-playtests`. Rulings C1 to C7 followed as written.
+
+- **What draws where:** `src/scenes/art-village.ts` `paintVillage(env)`, called from `structuresPass`
+  beside the cottage and bin. On Hearthwell, once (the `objects` layer), each `lot-<id>` region
+  draws its picture (`glimpseKey` gives the winter sibling) with `footOrigin` at the bottom centre
+  of the lot's door tile (the door tile is read from the map on the lot's bottom row), sorted by
+  `sortDepth` of that foot row, with the cottage's canopy fade (`WOOD_CANOPY_DATA`, `FADE_ALONE_DATA`)
+  and a foot shadow. The lot's wall, roof and door shell tiles are returned so they are not stamped;
+  a lot whose picture is missing keeps its shell. Collision is untouched (it is the collision layer).
+- **Hall:** `MapArtOptions.hallRestored` (from `hallRestored(state.hall)`, passed by `FarmScene` and
+  `HeartEventScene`) picks ruined or restored. The wing's anchor stands 22 px inside the hall
+  picture's left edge, same foot row, `sortDepth - 0.001`; the forecourt lies at `DEPTH.decal`, its
+  anchor at the bottom centre of the `forecourt` region, on the hall door column.
+- **Deviation:** `drawRooms` (`farm-draw.ts`) grey washed every non-forage region, so each `lot-*`
+  region and `forecourt` showed as a grey rectangle behind its picture; those regions are now skipped.
+- **Check:** `scripts/playtest/village-ingame.mjs <out> [season] [hall]`; shots in
+  `art-source/build/review/village-ingame/` (spring, winter, hall restored).
+- **Follow-ups:** the ground under the lots and streets is still the placeholder ground art, and
+  winter ground stays green; no fade checked by hand behind the tall hall and Outpost; package 2
+  (bridges, well, stall, fences, wheel) is not built.
+
+### Built: C-P2 bridges and square props in game (2026-12-07)
+
+Branch `fix/rev2-playtests`. Rulings C8 and C9 followed; `paintVillage` in `src/scenes/art-village.ts`
+now also calls `paintBridges` and `paintSquareProps`.
+
+- **Bridges:** `bridge-arch` (winter sibling by the season lookup, spring when a season has none)
+  is centred on each `bridge-north|middle|south` region, foot 74 px below the region's top edge
+  (the key frame's offset), at `DEPTH.decal + 1`: flat, under the figures. The deck stays the
+  walkable earth and the river stays blocked. The road meets the deck at both ends.
+- **Props as markers:** `hearthwell.json` markers layer, class `prop` rectangles `well`, `stall`,
+  `fence-sq`, whose tiles are also solid in the base `collision` layer. Each draws with its foot at
+  the marker's bottom edge, sorted by `sortDepth`, with a foot shadow for the well and stall.
+- **Moved spots (C9):** the key frame's spots sat on festival tiles, so they moved to the nearest
+  clear ones. Well: foot tile (67, 68) (was (68, 67): Hattie's hat parade spot; the tile below,
+  (68, 68), is Midwinter start 1). Stall: tiles (81, 67) and (82, 67), centred on x 82 (the key
+  frame's x, row 67 is its foot row: clear). Fence: 5 tiles, x 65 to 69 on row 75 (left, 3 mid,
+  right) instead of 7: the key frame's row at x 67 to 73 cut `square_front` (72, 75) and held the
+  hat parade and night market spots at (70, 75), (72, 75), (72, 76); x 70 and up are standing tiles.
+- **Test:** `tests/hearthwell.test.ts` "the square props": the prop tiles are solid, none stands on
+  a stage mark, path waypoint, service, entry, festival-layer marker or festival start, spot,
+  lantern or bonfire, and all of those that are open stay reachable from `from_farm`.
+- **Grey band (hall forecourt):** two causes, both fixed. The faint band along the forecourt's top
+  was the hall's foot shadow (`DEPTH.decal + 0.5`) drawn over the flat forecourt picture
+  (`DEPTH.decal`); the forecourt now draws at `DEPTH.decal + 0.6`. The grey square at the
+  picture's top left was `drawRooms` washing every non-room region grey; it now washes only the
+  hall's own rooms and the plaque, so the town square, the bridge and festival-green regions are no
+  longer washed.
+- **Check:** `scripts/playtest/village-ingame.mjs <out> [season]` also writes `bridge-north|middle|south`,
+  `square` and a whole-village `village` frame (interface hidden, camera zoom 0.55) per season.
+- **Follow-ups:** the pictures stand on the placeholder ground (sand square, no paving); the fence
+  has no gate gap and the winter ground is still green; the mill wheel is not drawn yet.
+
+### Owner's look at C-P1 and C-P2 (2026-12-07)
+
+- Buildings in game: approved. Village frame and the three bridges: approved.
+- Square (well, stall, 5 tile fence): good for now; revisit once more ground detail and
+  background props are placed.
+
+### Built: G-P1 village ground (2026-12-07)
+
+Branch `fix/rev2-playtests`. Hearthwell's ground is drawn with the farm's ground pass (G1 to G4).
+
+- **Opened:** `paintGround` in `art-terrain.ts` now runs for `hasGroundArt(mapId)` (new in
+  `src/core/farmtypes.ts`: farm maps plus `hearthwell`). That brings the dual grid grass, earth
+  path pieces with rounded edges, river water with its lip and outline, grass tones, wildflower
+  and tuft clumps, path edging, fall litter and winter drifts to the village. Roads are ground
+  tile 5 under the `paths` layer at 3, so a small `roadsAsPath` wrapper makes the ground layer
+  read them as the path tile (G2); the square is the same earth. Winter is snow as the farm (G4).
+- **G3 detail:** `detailBlocked` keeps clumps, flowers, tufts, litter and drifts off the `lot-*`
+  regions, each `exit` door and the tile below it, a 1 tile ring round `prop`, `service` and
+  stage `mark` points, and the tiles of the `objects-<festival>` layers. Roads are never grass.
+- **Stayed farm only:** soil layer (now built only on farm maps; the village still gets the
+  ambient sources), the woods (Hearthwell has no tile 6 woods; its trees are marker trees),
+  bin, cliff, and every `farm-draw.ts` gate (field stones, stumps, touch rustle, ponds, logs,
+  cabins, greenhouse, rods): all farm play.
+- **Missing art / follow-ups:** none found. Winter water draws dark with no ice shelf visible at
+  zoom 0.55; the square fence still has no gate gap. Other maps wait for the owner's look (G5).
+- **Checks:** `tsc`, eslint, prettier and `tests/hearthwell.test.ts` pass; `hearthwell.mjs` ends
+  "no findings". `smoke.mjs` reports one finding at step 7 `back-to-farm`: `Cannot read properties
+  of undefined (reading 'look')` from the pet paint in `farm-pet.ts` (`g.look.pet`), not the ground
+  code; not yet confirmed whether it predates this change.
+
+### Built: G-P2 roads as the mock (2026-12-07)
+
+Branch `fix/rev2-playtests`. Rulings G6 to G8. Review shots: `art-source/build/review/village-ground-2/`
+(`village-spring`, `village-winter`, `square-*`, `bridge-*`, and `compare-square.png`, the game's
+square beside the mock's).
+
+- **G6 roads and square:** the roads are already ground tile 5 (field earth) in the map, which is
+  what the mock paints with `KF_ROADS=earth`. The `roadsAsPath` wrapper (G-P1) turned them into the
+  pale path pieces; it is removed, so Hearthwell's roads and square go through the same earth
+  painter (`paintEarthEdges`, the farm's warm brown earth sheet, wandering outline, grass blade
+  tips and lip). No new art; `hearthwell.json` is untouched.
+- **G7 winter:** `snowCovers(env)` in `art-terrain.ts` is the farm's "snow covers all" except on
+  Hearthwell, where snow covers the grass only. Roads and the square keep the earth pieces, the
+  earth outline and the lip, and drifts and the woods floor skip them. Water unchanged.
+- **G8 river:** cause was in `paintPondEdges`: the east river's pond box (x 872 to 1848 px, row 0
+  to the bottom) spans the inner river's tiles, and its pass painted "grass" over every water tile
+  that was not its own, wiping the north segment (cut off from the south by the bridge deck, so a
+  separate pond). `PondShape.owns(tx, ty)` is new and a pass now leaves another pond's water alone.
+  The inner river draws as river from row 0 in every season. Test added in `tests/pondshape.test.ts`.
+- **Still differs from the mock:** the mock also edits the map in memory (a rounder square with a
+  grass island, a narrower west road, a grass verge), the game keeps the map's own road tiles, so
+  the square is smaller and the lot-side roads are as the map has them. The mock's props (tree,
+  stumps, lamps) are not placed. In winter the earth sheet is the pale grey-blue "trodden" one with
+  a brown rim, so roads read as slush with a clear outline, lower in contrast than Stardew's
+  brown paths; a browner winter tint is a later ask if the owner wants it.
+
+### Built: G-P3 winter track (2026-12-07)
+
+Branch `fix/rev2-playtests`. Ruling G9. Review shots: `art-source/build/review/winter-track/`
+(`village-winter`, `square-winter`, `bridge-*-winter`, `yard-house-winter`, `yard-east-winter`,
+`*-track-winter` farm edges, and `compare.png`, Stardew's winter path beside the square).
+
+- **Palette in `src/core/wintertrack.ts`** (pure, `tests/wintertrack.test.ts`): a pale blue fill
+  (three tones, about 1 pixel in 12 a speck) and two rim tones, all blue, no brown, darker than
+  the snow. Their colours are used by nothing else, so the track is found again by colour.
+- **Recolour at paint time, no new art.** In winter `pieceSource` (`art-terrain.ts`) redraws the
+  earth and path sheets' pieces in the track fill and their lips in the rim tone, so the existing
+  painters keep every shape: the farm's path pieces and Hearthwell's earth outline (G6). After
+  the ground is painted `rimTrack` darkens the track pixels within 1 pixel of the snow to the rim
+  tone and every other pixel within 2 pixels (a checker) to the softer tone. The map's outer
+  margin, where paths leave the map, gets the same rim.
+- **Farm:** `isGround` in winter now covers the field earth only, not the path (replaces note 120
+  ruling 4 for paths); the path pieces show, path edging (pebbles, wear) is skipped in winter,
+  drifts and the woods floor stay off the path. Untilled field earth stays under the snow;
+  tilled soil is unchanged.
+- **Hearthwell:** the grey slush with a brown rim is gone; the roads and the square are the track.
+- **Spring, summer, fall:** unchanged by construction (every change is gated on winter). The
+  before and after spring frames of the farm and village differ only by ambient movement (the
+  same count as two runs of one build).
+- **Compared with Stardew's:** the fill is a little less cyan and the rim thinner. Shapes follow
+  the spring outlines, so the village roads are wider and straighter than Stardew's wandering
+  path. Specks are few. No footprints or tracks of snow yet.
+- New `scripts/playtest/farm-yard-path.mjs <out> [season]` shoots the farm yard path.
+
+### Built: RV rivers (2026-12-07)
+
+Branch `fix/rev2-playtests`. Rulings RV1 to RV5. Data only: tile edits to the `ground` and
+`collision` layers of `hearthwell.json` (775 tiles; text substitution, Prettier clean), the
+`broken-bridge` region and tests. The pond and river edge painter derives its outlines from the
+water tiles, so no region marker needed a change other than `broken-bridge`.
+
+- **Left arm:** 6 to 8 wide (x 54 to 65 across its bends); bends in rows 0 to 40 (left to x 54
+  around rows 18 to 30, east to x 65 near the top), eases through rows 48 to 57 (6 wide). Exactly
+  x 56 to 62 for each deck and 2 rows each side (rows 42 to 48, 58 to 64, 83 to 94, the last also
+  keeps the mill wheel region in water).
+- **Right arm:** 10 to 11 wide (was 5), x 104 to 118 across its bends. Right bank never passes
+  x 118, so the Ring 2 exit column (x 119) stays dry. It bends west in rows 0 to 48 and 79 to 99.
+  `broken-bridge` is now (109, 60, 10, 5).
+- **Joined river:** rows 100 to 106 run west to east with a south bank that bulges to row 107,
+  then curves into the outflow; the east bank eases from x 118 to 115. The south edge (row 109)
+  is x 104 to 115 (12 wide, was 10), at least as wide as the right arm.
+- **Kept straight because of RV4:** the left arm rows 64 to 82 (lots on both banks at x 55 and
+  x 63, the sawmill wall and the lane rows), only a 1 tile drift; the right arm rows 50 to 78
+  (stall yard, Orders and hall lots stand on x 108, so it stays x 109 to 118; this run is longer
+  than 15 rows). Nothing else moved: no lot, road, exit, festival spot, prop, service, stage mark or
+  route tile became water (checked by script against every layer and marker).
+- **Tests:** `tests/hearthwell.test.ts` river tests rewritten: the arm is one run 6 to 8 wide,
+  straight at the decks, the east arm one run 10 to 12 wide with x 119 dry and x 109 to 118 for rows
+  50 to 78, the south edge x 104 to 115, `broken-bridge` 10 by 5.
+- **Review shots:** `art-source/build/review/village-rivers/`.

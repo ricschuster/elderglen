@@ -130,10 +130,10 @@ export interface Margin {
  * The farm's drawn margin: deep at the sides, a few rows over the cliff, and deep under
  * the south woods so the room the camera leaves under the toolbar is woods, not black.
  */
-export const WOOD_MARGIN: Margin = { left: 6, right: 6, top: 3, bottom: 12 };
+export const WOOD_MARGIN: Margin = { left: 3, right: 3, top: 3, bottom: 12 };
 
 /** Rows of the south margin the camera shows above the toolbar's room. */
-export const SOUTH_VIEW_ROWS = 4;
+export const SOUTH_VIEW_ROWS = 1;
 
 /** The map cell a margin cell continues: the nearest cell on the map's border. */
 export function marginSource(
