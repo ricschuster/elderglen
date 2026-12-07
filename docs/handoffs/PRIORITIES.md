@@ -57,6 +57,9 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
 6. **Other item icons, most seen first.** **Tools (51), forage (39) and fish (52) built and
    shape passed 2026-12-05m** (note 115, I1 to I4b). Next: materials, artisan goods, dishes,
    minerals.
+7. **Owner comments 2026-12-07 (note 128)**, through sub-agents: "Restart this day" does
+   not spawn the player at the farm (start next to the bed slept in); map changes are slow
+   (find the cause, discuss speed-ups with the owner before any build).
 
 Next: the village build (item 5: pictures in game), then the next icon sets. The season polish is parked in
 `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
