@@ -5,7 +5,8 @@ mayonnaise), a cheese wedge and a cloth bolt; dried goods are one string of slic
 on a twine tinted by the fruit or mushroom; dyes are one clay pot with the dye colour in it.
 
 Same method as tools-seed.py (parts back to front, each outlined in its ramp's step 0, shaded
-by position so the top left is lightest). Structure pass (I6). The shape pass (I6b) edits the PNGs and then freezes this script.
+by position so the top left is lightest). Structure pass (I6). FROZEN since the shape pass (I6b, 2026-12-07): the PNGs
+are the source, edited with px; this script refuses to run.
 
     python3 art-source/icons-materials/artisan-seed.py [--force] [--only icon-artisan-wine]
 """
@@ -368,6 +369,8 @@ def build():
 
 
 def main():
+    # FROZEN since the shape pass (I6b, 2026-12-07): the icon PNGs carry it; no --force.
+    sys.exit("artisan-seed is FROZEN: the icon PNGs carry the shape pass (I6b) and are edited with px")
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", default="")
