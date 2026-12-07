@@ -608,3 +608,28 @@ commit) writes `art-source/build/review/i9b-forage-goods-8x.png` (I9 left, pass 
 `i9b-forage-goods-1x.png`. Open: the pondweed leaves are still flat bars at 8x, the truffle face
 marbling is fine grained and may read as noise, the lichen is close to the milk glass in tone,
 and syrup still shares the milk bottle outline.
+
+Package I10, the fish sheet goods and shellfish icons, structure pass (2026-12-07): 18 icons of
+`items-fish` redrawn in the version 10 palette, top left light, a dark outline per part, 16 by 16,
+no ground shadow, written by `art-source/icons-fish-goods/fish-goods-seed.py` (one `icon-<key>.png`
+per key beside it; it refuses to overwrite without `--force`; the shape pass I10b edits the PNGs
+and then freezes it). `scripts/art/export_glimpse.py` (`fish_goods_icons`) packs them in place into
+`art/items/items-fish.png` by key, on `home`, so no scene code changed. Forms (from the item
+data): brook, tide and glow jelly are sea creatures with a bell and tendrils (brook a tall `water`
+bell with three short tendrils, tide a wide flat `cloth` bell with a scalloped rim and long arms,
+glow a dark `root` bell with `gold` spots and two glowing tails); gloop jelly a squat `meadow`
+slime mound with a drip and gilded jelly a tall `gold` teardrop with sparkles (slime drops).
+Frostfin is an icy `azure` fish with a pale crest, lamp minnow a small `root` fish with a glowing
+lure stalk, midnight gar a long dark fish with a beak (all three use the I3b fish helper, head
+left). Pearl is a round `cream` bead, shell a ribbed scallop fan. Shellfish by silhouette: crab
+wide with two raised claws, crayfish upright with claws and a tail fan, pearl lobster long with
+two pincers left and an `azure` fan tail, spiny shrimp a curled C with back spines, ladle snail a
+spiral shell on a foot with eye stalks, reef periwinkle a tall `amber` cone, marsh clam a round
+`sage` fan, river mussel a long blue wedge. Review: `fish-goods-review.py` writes
+`art-source/build/review/i10-fish-goods-8x.png` (old beside new) and `i10-fish-goods-1x.png` (1x
+and 3x on the slot colour). For I10b to fix: the pearl lobster is the weakest (pincers and body
+read as a tube at 1x, tail colour jumps); the midnight gar is a thin bar whose beak barely shows;
+the crayfish is purple and close to the lobster in tone (give it a muddier red-brown); the spiny
+shrimp is busy (spines, legs and tail merge); the shell fan is murky grey and its ribs faint; the
+brook jelly is a dark teal, not a pale freshwater jelly; the gloop jelly and gilded jelly differ
+mainly by colour above the blob, check the drip.
