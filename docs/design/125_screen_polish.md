@@ -1076,3 +1076,22 @@ offset by position along the span), or the rise is painted only and walkers stay
 - **Leftovers:** the wing steps read subtly at game scale (they are a few pixels wide next
   to the arch jamb), the arch's far-end light is broken ripples, not a distinct opening; the
   winter tracks are faint against the snow.
+
+## K6b: a narrower wood margin round the farm (2026-12-07)
+
+The owner, 2026-12-06: the woods round the farm read about 5 trees deep; 2 or 3 is enough.
+Rulings (Claude):
+
+- **W1 What narrows.** The band of woods the player sees on each side of the farm (the map's
+  own wood cells at the border plus the drawn margin past it, `WOOD_MARGIN` in
+  `src/core/edgewoods.ts`) reads 2 to 3 trees deep on screen, at the default zoom, wherever
+  the camera can stand.
+- **W2 Nothing placed moves.** Fields, the cottage, buildings, exits, entries, forage spots,
+  stage marks and the farm's playable layout stay where they are. Wood cells inside the map
+  that are cut from the woods become ordinary grass at the woods' edge (with the woods floor
+  shading at the new edge, step 4), walkable unless something placed blocks them.
+- **W3 No black.** Past the woods the camera shows no black and no bare map edge: if the
+  camera's clamp shows more than the narrowed band, the band stays as deep as the camera
+  needs (the south margin's room under the toolbar, `SOUTH_VIEW_ROWS`, is kept).
+- **W4 Every farm type.** The same depth on each farm type's map; the farm type maps share
+  the rule, not hand edits per map where a rule does it.
