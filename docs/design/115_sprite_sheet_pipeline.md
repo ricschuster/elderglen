@@ -455,3 +455,33 @@ five identical blobs with a lid like ellipse, add a rim and a pour lip; the chee
 single pixels; the cloth bolt looks like a book at 1x (add a loose fold or a thread); the
 beer mug handle is thin; the honey dipper has no head and the juice and wine bottles have the
 same label stamp; green tea is the least clear (a tin or a bigger cup with steam).
+
+Package I6b, the artisan goods icons, shape pass (2026-12-07): 38 of the 43 icons redrawn or
+edited, judged at 8x and on the slot colour at 1x; jam, mayonnaise, mead, oil and pickles kept.
+The 22 dried goods are now one form, a small heap of three irregular pieces (or six small ones
+for berries) with a dark rind outline and a lit top left, no twine, and a piece shape per
+source: rings with a dark core for apple (red rim) and crab apple (gold rim); creased halves for
+apricot, peach (pale cut face with a red pit hollow) and wild plum (dark prunes); wrinkled raisins
+for grape; whole berries for cranberry (small, dark), spice berry (light red with a green calyx),
+salmonberry and bramble berry (big, with sparse drupelet marks; bramble now `azure` like its
+forage icon, not brown); cherries on three stems joined at a knot; three separate crinkled pods
+for hot pepper; orange wheels with segment spokes; melon crescents (gold flesh, a green rind on
+the lower edge, a seed); split halves with seeds for pomegranate (sparse arils, a crown on one)
+and tomato (a centre wall and gold seeds); rose hips as tall ovals with a dark sepal crown; and
+mushroom slices in profile, cap over stem (field mushroom a cream dome with a gill line, snowcap
+silver, cave mushroom a pale `shoal` bulb, chanterelle a trumpet running into its stem, morel a
+tall pitted cone). The dyes share one round crock seen a little from above: an open mouth (a
+stone ring round the dye), a pour lip up right with a drip down the belly and a stained band.
+Pink is `linen` 3 over `root` 5 and 4, purple `root` 3 to 1, violet `root` 3 and 2 into
+`azure` 2; the palette has no pure pink or blue violet ramp, so these are the closest. Cheese has
+2 by 2 holes shaded inside; cloth is a roll with its spiral end at the left and a loose end draped
+down in front with folds and a cream selvedge hem; the beer mug has a 2 pixel handle and stave
+marks; the honey dipper has a ribbed gold head; wine has a grape bunch label, juice a round label
+with an orange; green tea is a cup on a saucer with a sprig of two leaves above it. Drawn with a
+one-off script on the seed's helpers (not committed); `artisan-seed.py` is frozen (exits with a
+message, even with `--force`); the PNGs are the source. Review: `artisan-review.py --seed-rev
+<I6 commit>` writes `art-source/build/review/i6b-artisan-8x.png` (I6 left, pass right) and
+`i6b-artisan-1x.png`. Open: the cloth is still a blue lump at 1x; the dye pots read as pots but
+the dye shows mostly as the band, the mouth is small; morel reads close to a pine cone; the
+heaps of the same size and red (apple, pomegranate, tomato, spice berry) still lean on their
+inner marks at 1x.
