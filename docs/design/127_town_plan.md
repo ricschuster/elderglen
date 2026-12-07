@@ -338,3 +338,9 @@ now also calls `paintBridges` and `paintSquareProps`.
 - **Follow-ups:** the pictures stand on the placeholder ground (sand square, no paving); the fence
   has no gate gap and the winter ground is still green; the mill wheel is not drawn yet.
 
+
+### Owner's look at C-P1 and C-P2 (2026-12-07)
+
+- Buildings in game: approved. Village frame and the three bridges: approved.
+- Square (well, stall, 5 tile fence): good for now; revisit once more ground detail and
+  background props are placed.
