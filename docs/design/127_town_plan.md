@@ -226,3 +226,26 @@ Branch `build/village-rev2-map`.
 - **Tests and playtest:** `tests/hearthwell.test.ts` (exit boxes, entries on road, the pair
   both ways), `tests/mountain.test.ts` (exit list); `scripts/playtest/hearthwell.mjs` walks
   both Mountain exits and the delta exit.
+
+### Built: B5 places, routes and trees (2026-12-06)
+
+Branch `build/village-rev2-map`.
+
+- **Wheel:** the `mill-wheel` region (56, 84, 2 by 5) already sits against the sawmill's east
+  facade (the lot ends x 55, foot row 88, one row under the lot). The wheel is a picture only
+  (no interaction tile); its bank tile (55, 88) is reachable from the sawmill path and the
+  south street.
+- **Places:** `hw:green` (80, 91) on the green beside the south street's east end (stage marks
+  and area moved with it, entry on the street end at (71, 91)); `hw:river-path` (54, 41) on the
+  river's west bank above the north street, beside the Mountain road (marks and area shifted, entry on the street; the east bank was too far for the library walk);
+  `hw:burrow-garden` (66, 50) behind the gardener's burrow, between the north street and the
+  lot (marks 2 tiles apart, the room is 8 by 7). `hw:sawmill` was (48, 87), a wall tile; it is
+  now the door (49, 87). Every `hw:*` place, stage mark and `from_<id>` entry is reachable from
+  `from_farm`.
+- **Routes:** villager and walker routes resolve through those places, so none needed a change;
+  the walker test is as before (one known short gap). Walkers still leave for the Mountain by
+  `from_mountain` only, not the nearer of the two exits (follow-up).
+- **Trees:** the revision 1 avenue trees are replaced by oak pairs flanking the west avenue (rows 48
+  to 102) and the island avenue (rows 24 to 72), two tiles off the road edge, off lots, the
+  square, doors and each other.
+- `scripts/drafts/gen-hearthwell-map.mjs` carries a header saying it is the revision 1 record.

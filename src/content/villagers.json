@@ -59,7 +59,7 @@
     },
     "hw:sawmill": {
       "interior": "sawmill",
-      "x": 48,
+      "x": 49,
       "y": 87
     },
     "hw:outpost": {
@@ -88,13 +88,13 @@
       "placeholder": true
     },
     "hw:green": {
-      "x": 88,
-      "y": 90,
+      "x": 80,
+      "y": 91,
       "placeholder": true
     },
     "hw:river-path": {
-      "x": 56,
-      "y": 45,
+      "x": 54,
+      "y": 41,
       "placeholder": true
     },
     "hw:outpost-yard": {
@@ -103,8 +103,8 @@
       "placeholder": true
     },
     "hw:burrow-garden": {
-      "x": 70,
-      "y": 30,
+      "x": 66,
+      "y": 50,
       "placeholder": true
     },
     "forest:farmstead": {
