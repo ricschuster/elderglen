@@ -7,8 +7,8 @@ berry cluster, pale lichen a frilly patch on a twig, pondweed a wet strand with 
 a knobbly lump with a marbled cut face.
 
 Same method as dishes-seed.py (parts back to front, each outlined in its ramp's step 0, shaded
-by position so the top left is lightest). The shape pass I9b edits the PNGs with px and then
-freezes this script.
+by position so the top left is lightest). FROZEN since the shape pass (I9b, 2026-12-07): the PNGs are the
+source, edited with px; this script refuses to run.
 
     python3 art-source/icons-forage-goods/forage-goods-seed.py [--force] [--only icon-good-milk]
 """
@@ -244,6 +244,8 @@ def build():
 
 
 def main():
+    # FROZEN since the shape pass (I9b, 2026-12-07): the icon PNGs carry it; no --force.
+    sys.exit("forage-goods-seed is FROZEN: the icon PNGs carry the shape pass (I9b) and are edited with px")
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", default="")
