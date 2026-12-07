@@ -50,14 +50,15 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    2026-12-06b to d (detail in note 126). **2026-12-06e: town plan revision 2 approved** (note
    127: tighter town, earth track roads at most 3 rows, one stone bridge, second Mountain
    exit). **2026-12-06f: the three home burrows redrawn at 128 by 128 with standing room**
-   (owner approved; shop burrows stay). Next (handoff 2026-12-06f): the Outpost bigger, the inn
-   shorter, the bridge deck, then the map build, then the pictures in game. **Farm home
+   (owner approved; shop burrows stay). **2026-12-06g: revision 2 art and the map build done**
+   (Outpost, inn, bridge deck, doors, square props; lots, roads, river, exits, places).
+   Next (handoff 2026-12-06g): the owner's look, then the pictures in game. **Farm home
    parked** until after them.
 6. **Other item icons, most seen first.** **Tools (51), forage (39) and fish (52) built and
    shape passed 2026-12-05m** (note 115, I1 to I4b). Next: materials, artisan goods, dishes,
    minerals.
 
-Next: the village build (item 5: revision 2 art, map build, pictures in game), then the next icon sets. The season polish is parked in
+Next: the village build (item 5: pictures in game), then the next icon sets. The season polish is parked in
 `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
