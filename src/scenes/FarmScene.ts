@@ -116,7 +116,6 @@ import {
   playerBody,
 } from "./art-body";
 import { bodyFrame } from "../core/body";
-import { artAnchor } from "./art-sheets";
 import { DEPTH, sortDepth } from "./depth";
 import { FollowShadow } from "./shadows";
 import {
@@ -739,7 +738,7 @@ export class FarmScene extends Phaser.Scene {
         })
       )
         this.map = this.map.withOpen(
-          cottageOpenTiles(json, COTTAGE_ART, artAnchor(sheet)),
+          cottageOpenTiles(json, COTTAGE_ART),
         );
     }
     if (isHouseMap(id)) carryFurniture(this.state, this.map, id);
