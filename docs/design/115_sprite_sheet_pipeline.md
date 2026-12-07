@@ -400,3 +400,23 @@ finger bones and a scalloped edge); bug meat is a plain red lump with two stub l
 grub or a cutlet); the moonwool sparks and the wool wrap lines are noise at 1x; the glass bead and
 the brass button are near circles with the same grammar (add a thread, a shank); moth dust and sap
 are the strongest, keep their shapes.
+
+Package I5b, the materials icons, shape pass (2026-12-07): 13 of the 24 icons edited with px,
+judged crop by crop at 8x; the rest kept. Fertilizer sacks are now sacks (a tied neck on a
+bark cord, a floppy gathered top with two ears, a stitched seam, a smaller sewn tier patch, a
+bulging foot); the quality retaining soil pot has an amber tier band round its belly, amber
+flecks and a lighter loam patch, so it differs from the basic pot by more than flecks; wool and
+moonwool are puffy lobed clumps with no wrap lines or sparks (moonwool a silver clump with a pale
+blue shade on its lower side); wool, feather and wax drop the pink `linen` outline for the brown
+`cream` outline (m0), which holds on the slot colour; the feather has a quill, a notched vane
+and a lit side; the wax is a rounded puck with a bevel, a dent and a drip; the hardwood is a
+horizontal log with a round cut end and concentric timber rings and a furrowed bark side; the bat
+wing has a wrist, three finger bones and a scalloped lower edge; bug meat is a drumstick (a plump
+red lobe and a jointed chitin leg bone with spurs); the glass bead is lit and has a thread
+through it with dark hole mouths; the brass button has a shank loop on top and two holes with a
+thread between them. Moth dust, sap and the unlisted icons are untouched. `materials-seed.py` is
+frozen (exits with a message, even with `--force`); the PNGs are the source. `fiber` was left
+as it was (its outline is `cream`, not pink). Review: `materials-review.py --seed-rev HEAD`
+(HEAD being the I5 commit) writes `art-source/build/review/i5b-materials-8x.png` (I5 left,
+pass right) and `i5b-materials-1x.png`. Open: the button reads a little like a ring pendant at
+8x; the gap is the two holes next to a thread.

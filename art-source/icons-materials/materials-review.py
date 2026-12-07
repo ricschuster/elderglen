@@ -4,6 +4,10 @@ vellum, labelled, the old painted icon (art/items/items-materials.png at HEAD, o
 beside the new PNG, and i5-materials-1x.png: every icon at 1x and 3x on the toolbar slot colour.
 
     python3 art-source/icons-materials/materials-review.py [--old old-sheet.png]
+    python3 art-source/icons-materials/materials-review.py --seed-rev HEAD   # package I5b: i5b-*.png
+
+--seed-rev <git rev> puts the seed PNGs at that revision (left) beside the shape pass PNGs on
+disk (right) and writes i5b-materials-8x.png and i5b-materials-1x.png.
 """
 import argparse
 import io
@@ -21,8 +25,11 @@ import px  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--old")
+ap.add_argument("--seed-rev")
 a = ap.parse_args()
-if a.old:
+if a.seed_rev:
+    old = None
+elif a.old:
     old = Image.open(a.old).convert("RGBA")
 else:
     raw = subprocess.check_output(["git", "-C", ROOT, "show", "HEAD:art/items/items-materials.png"])
@@ -36,15 +43,24 @@ img = Image.new("RGBA", (COLS * CW, rows * CH), VELLUM)
 d = ImageDraw.Draw(img)
 for k, n in enumerate(names):
     x, y = (k % COLS) * CW + 8, (k // COLS) * CH + 4
-    o = old.crop(((k % 16) * 16, (k // 16) * 16, (k % 16) * 16 + 16, (k // 16) * 16 + 16))
+    if a.seed_rev:
+        raw = subprocess.check_output(
+            ["git", "-C", ROOT, "show", f"{a.seed_rev}:art-source/icons-materials/{n}.png"])
+        tmp = os.path.join(HERE, "..", "build", "_seed.png")
+        os.makedirs(os.path.dirname(tmp), exist_ok=True)
+        open(tmp, "wb").write(raw)
+        o = Image.fromarray(px.to_rgba(px.read_indexed(tmp), pal), "RGBA")
+    else:
+        o = old.crop(((k % 16) * 16, (k // 16) * 16, (k % 16) * 16 + 16, (k // 16) * 16 + 16))
     img.alpha_composite(o.resize((128, 128), Image.NEAREST), (x, y))
     new = Image.fromarray(px.to_rgba(px.read_indexed(os.path.join(HERE, n + ".png")), pal), "RGBA")
     img.alpha_composite(new.resize((128, 128), Image.NEAREST), (x + 136, y))
     d.text((x, y + 130), n.replace("icon-", ""), fill=(60, 40, 30, 255))
 out = os.path.join(ROOT, "art-source", "build", "review")
+PFX = "i5b" if a.seed_rev else "i5"
 os.makedirs(out, exist_ok=True)
-img.convert("RGB").save(os.path.join(out, "i5-materials-8x.png"))
-print("wrote", os.path.join(out, "i5-materials-8x.png"), img.size)
+img.convert("RGB").save(os.path.join(out, PFX + "-materials-8x.png"))
+print("wrote", os.path.join(out, PFX + "-materials-8x.png"), img.size)
 SLOT = (207, 191, 165, 255)  # ui-slot.png inner colour (home-ui palette)
 c, cols = 8 + 16 + 16 * 3 + 8, 8
 one = Image.new("RGBA", (cols * c, -(-len(names) // cols) * 56), SLOT)
@@ -53,5 +69,5 @@ for k, n in enumerate(names):
     ic = Image.fromarray(px.to_rgba(px.read_indexed(os.path.join(HERE, n + ".png")), pal), "RGBA")
     one.alpha_composite(ic, (x, y + 16))
     one.alpha_composite(ic.resize((48, 48), Image.NEAREST), (x + 24, y))
-one.convert("RGB").save(os.path.join(out, "i5-materials-1x.png"))
-print("wrote", os.path.join(out, "i5-materials-1x.png"), one.size)
+one.convert("RGB").save(os.path.join(out, PFX + "-materials-1x.png"))
+print("wrote", os.path.join(out, PFX + "-materials-1x.png"), one.size)

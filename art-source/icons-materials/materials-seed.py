@@ -5,7 +5,8 @@ part. Fertilizers are dirt coloured sacks with a tier band (basic `stone`, quali
 `sage`); retaining soils are terracotta pots of dark soil with tier flecks; the rest by name.
 
 Same method as tools-seed.py (parts back to front, each outlined in its ramp's step 0, shaded
-by position so the top left is lightest). The shape pass (I5b) edits the PNGs with px.
+by position so the top left is lightest). FROZEN since the shape pass (I5b, 2026-12-07): the PNGs are the source, edited with px;
+this script refuses to run.
 
     python3 art-source/icons-materials/materials-seed.py [--force] [--only icon-wood,icon-sap]
 """
@@ -370,6 +371,8 @@ def build():
 
 
 def main():
+    # FROZEN since the shape pass (I5b, 2026-12-07): the icon PNGs carry it; no --force.
+    sys.exit("materials-seed is FROZEN: the icon PNGs carry the shape pass (I5b) and are edited with px")
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", default="")
