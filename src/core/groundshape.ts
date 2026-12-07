@@ -9,6 +9,7 @@
  * player sees and what the rules see agree. Pure: no Phaser, no DOM.
  */
 
+import { cellsKey, copyBytes, mapMemo } from "./mapcache";
 import { boxBlur, distance } from "./pondshape";
 
 /** What a map cell is to the outline. */
@@ -67,6 +68,32 @@ export function groundNoise(x: number, y: number, seed: number): number {
  * `kind` asks about map cells only; `seed` makes it stable per map.
  */
 export function groundShape(
+  width: number,
+  height: number,
+  ts: number,
+  kind: (x: number, y: number) => GroundKind,
+  seed: number,
+): GroundShape {
+  // Slow and pure: remembered under the size, seed and every cell's kind (note 128, MC3b).
+  return shapeMemo.get(
+    `${ts}|${seed}|${cellsKey(
+      width,
+      height,
+      (x, y) => kind(x, y) === GRASS,
+      (x, y) => kind(x, y) === EARTH,
+    )}`,
+    () => computeGroundShape(width, height, ts, kind, seed),
+  );
+}
+
+const shapeMemo = mapMemo<GroundShape>(4, (s) => ({
+  ...s,
+  band: copyBytes(s.band),
+  inside: copyBytes(s.inside),
+  depth: copyBytes(s.depth),
+}));
+
+function computeGroundShape(
   width: number,
   height: number,
   ts: number,

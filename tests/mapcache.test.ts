@@ -6,6 +6,9 @@ import {
   Memo,
 } from "../src/core/mapcache";
 import { deepPixels, grassZones } from "../src/core/grasstones";
+import { pondShapes } from "../src/core/pondshape";
+import { pathEdge } from "../src/core/pathedge";
+import { groundShape } from "../src/core/groundshape";
 import {
   meadowDecor,
   meadowDensity,
@@ -119,6 +122,67 @@ describe("map cache (note 128, MC2)", () => {
     );
     expect(hashBytes(new Uint8Array([1, 2, 3]))).not.toBe(
       hashBytes(new Uint8Array([1, 2, 4])),
+    );
+  });
+});
+
+describe("map cache of the edge shapes (note 128, MC3b)", () => {
+  beforeEach(() => clearMapCaches());
+  const water = (set: Set<string>) => (x: number, y: number) =>
+    set.has(`${x},${y}`);
+  const ponds = (set: Set<string>) => pondShapes(10, 8, 16, water(set));
+  const POND = new Set(["2,2", "3,2", "2,3", "3,3", "7,5"]);
+
+  it("serves the same ponds as a fresh computation, with a working owns", () => {
+    const cold = ponds(POND);
+    const warm = ponds(POND);
+    clearMapCaches();
+    const fresh = ponds(POND);
+    const strip = (l: typeof cold) => l.map((p) => ({ ...p, owns: undefined }));
+    expect(strip(warm)).toEqual(strip(cold));
+    expect(strip(fresh)).toEqual(strip(cold));
+    expect(warm.length).toBe(2);
+    expect(warm[0]!.owns(2, 2)).toBe(true);
+    expect(warm[0]!.owns(7, 5)).toBe(false);
+  });
+
+  it("makes a new entry for another pond and is not changed by an edit", () => {
+    const a = ponds(POND);
+    const b = ponds(new Set([...POND, "4,2"]));
+    expect(b[0]!.inside).not.toEqual(a[0]!.inside);
+    a[0]!.inside.fill(9);
+    expect(ponds(POND)[0]!.inside.includes(9)).toBe(false);
+  });
+
+  it("remembers the path edge by pixels, tiles and map id", () => {
+    const w = 8 * 16;
+    const path = new Uint8Array(w * 6 * 16);
+    const grass = new Uint8Array(path.length);
+    for (let y = 0; y < 96; y++)
+      for (let x = 0; x < w; x++) (x < 60 ? path : grass)[y * w + x] = 1;
+    const none = () => false;
+    const cold = pathEdge(8, 6, "m", path, grass, none);
+    const warm = pathEdge(8, 6, "m", path, grass, none);
+    expect(cold.wear.length).toBeGreaterThan(0);
+    expect(warm).toEqual(cold);
+    warm.wear.forEach((p) => (p.x = -1));
+    warm.pebbles.forEach((p) => (p.x = -1));
+    expect(pathEdge(8, 6, "m", path, grass, none)).toEqual(cold);
+    expect(pathEdge(8, 6, "other", path, grass, none)).not.toEqual(cold);
+    expect(pathEdge(8, 6, "m", path, grass, () => true).wear).toEqual([]);
+  });
+
+  it("remembers the ground outline by kinds and seed", () => {
+    const kind = (x: number): 0 | 1 | 2 => (x < 4 ? 1 : 0);
+    const cold = groundShape(8, 6, 16, kind, 7);
+    const warm = groundShape(8, 6, 16, kind, 7);
+    expect(warm).toEqual(cold);
+    expect(cold.band.some((b) => b === 1)).toBe(true);
+    warm.inside.fill(9);
+    expect(groundShape(8, 6, 16, kind, 7)).toEqual(cold);
+    expect(groundShape(8, 6, 16, kind, 8).inside).not.toEqual(cold.inside);
+    expect(groundShape(8, 6, 16, (x) => (x < 3 ? 1 : 0), 7).inside).not.toEqual(
+      cold.inside,
     );
   });
 });

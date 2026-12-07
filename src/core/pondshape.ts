@@ -7,6 +7,7 @@
  * pixel, how deep it lies inside the outline and how far outside, so a painter can lay
  * the bank, ink line, foam and shelf by distance. Pure: no Phaser, no DOM.
  */
+import { cellsKey, copyBytes, mapMemo } from "./mapcache";
 
 /** Is the map cell (x, y) water. Asked about map cells only. */
 export type IsWater = (x: number, y: number) => boolean;
@@ -165,6 +166,28 @@ export function distance(
  * round its tiles, clipped to the map.
  */
 export function pondShapes(
+  width: number,
+  height: number,
+  ts: number,
+  isWater: IsWater,
+): PondShape[] {
+  // Slow and pure: remembered under the size and every water cell (note 128, MC3b).
+  return pondMemo.get(`${ts}|${cellsKey(width, height, isWater)}`, () =>
+    computePondShapes(width, height, ts, isWater),
+  );
+}
+
+const copyPonds = (shapes: PondShape[]): PondShape[] =>
+  shapes.map((s) => ({
+    ...s,
+    inside: copyBytes(s.inside),
+    depth: copyBytes(s.depth),
+    outer: copyBytes(s.outer),
+  }));
+
+const pondMemo = mapMemo<PondShape[]>(4, copyPonds);
+
+function computePondShapes(
   width: number,
   height: number,
   ts: number,

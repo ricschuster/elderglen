@@ -185,3 +185,31 @@ Left as follow-ups: the recolour loop in `paintGrassTones` itself (`art-terrain.
 lookup per pixel, about 0.3 s on Hearthwell; not touched because another change edits that
 file), the pond and path edge shape cache (`pondShapes`, `pathEdge`, `groundShape`), and
 garbage collection from the full map float arrays (likely much of the 1.7 s the profile does not attribute).
+
+### Built: MC3b edge shape cache and recolour table
+
+Two follow-ups of MC3, with no change to the picture:
+
+- **Edge shape cache.** `pondShapes`, `pathEdge` and `groundShape` are remembered with
+  `mapcache.ts` as MC2 did for the grass zones: the key holds the map size, the map id or seed
+  and every cell the step reads (`cellsKey`), and for `pathEdge` also a hash of its two pixel
+  masks. LRU 4; callers get copies (the pond's `owns` closure is immutable and shared).
+- **Recolour table.** The per pixel recolour in `paintGrassTones` read a `Map` for every
+  pixel; it now reads a small typed open addressing table (colour keys and rows in `Int32Array`).
+
+| Map change (create ms) | Before | After |
+| --- | --- | --- |
+| farm to hearthwell (first) | 2290 | 2300 |
+| general store to hearthwell | 1370 | 1120 |
+| hearthwell to farm | 1090 | 920 |
+| house to farm | 965 | 815 |
+| farm to hearthwell again | 1460 | 1095 |
+
+The first visit is unchanged (it fills the caches); a return visit is about 250 to 350 ms
+faster.
+
+Sameness: the temporary harness (not committed) hashed the pure steps of MC3 plus the three
+shape functions on the real farm and Hearthwell maps, each called twice (a miss, then a hit):
+all hashes identical before and after, including every pond's `owns`. The in game hash of every
+`mapart-*` canvas (1424 canvases, farm and Hearthwell, first visit and return) is identical
+before and after, byte for byte.
