@@ -62,7 +62,8 @@ const ALL = process.env.KF_CAM === "all";
 // apart, the inner river unbroken under three stone bridges, homes on the square. The burrows
 // and the Outpost are stretched (nearest) to their proposed sizes as stand-ins.
 // KF_LAYOUT=<file>: the same mock drawn from a layout JSON (the planner's "Copy layout":
-// lots, roads, square, exits, all in tiles) in place of the hard-coded tight plan.
+// lots, roads, square, exits, all in tiles) in place of the hard-coded tight plan. The approved
+// revision 2 layout is tracked at art-source/layouts/village-layout-v4.json.
 const LAYOUT = process.env.KF_LAYOUT
   ? JSON.parse(fs.readFileSync(process.env.KF_LAYOUT, "utf8"))
   : null;

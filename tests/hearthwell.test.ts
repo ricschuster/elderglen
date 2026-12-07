@@ -114,23 +114,42 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
     expect(edge).toEqual([104, 105, 106, 107, 108, 109, 110, 111, 112, 113]);
   });
 
-  it("keeps each street and avenue on the paths layer", () => {
+  it("keeps each street and avenue on the paths layer (revision 2 earth tracks)", () => {
     for (const [x, y] of [
-      [20, 30],
       [10, 62],
-      [40, 91],
-      [31, 50],
-      [51, 10],
-      [84, 40],
-      [75, 30],
-      [100, 62],
+      [100, 61],
       [59, 62],
-      [59, 30],
-      [59, 91],
-      [50, 76],
-      [73, 107],
+      [25, 45],
+      [75, 45],
+      [31, 50],
+      [31, 100],
+      [53, 10],
+      [73, 10],
+      [88, 40],
+      [87, 70],
+      [40, 91],
+      [50, 77],
     ])
-      expect(town.isPath(x!, y!)).toBe(true);
+      expect(town.isPath(x!, y!), `${x},${y}`).toBe(true);
+  });
+
+  it("keeps every road at most three rows wide", () => {
+    const run = (x: number, y: number, dx: number, dy: number) => {
+      let n = 0;
+      while (town.isPath(x + n * dx, y + n * dy)) n++;
+      return n;
+    };
+    const upDown = (x: number, y: number) =>
+      run(x, y, 0, 1) + run(x, y, 0, -1) - 1;
+    const leftRight = (x: number, y: number) =>
+      run(x, y, 1, 0) + run(x, y, -1, 0) - 1;
+    for (const x of [5, 12, 20, 40, 100])
+      expect(upDown(x, 62)).toBeLessThanOrEqual(3);
+    for (const x of [25, 45, 75]) expect(upDown(x, 45)).toBeLessThanOrEqual(3);
+    for (const y of [10, 25, 100]) {
+      for (const x of [31, 52, 74, 87])
+        if (town.isPath(x, y)) expect(leftRight(x, y)).toBeLessThanOrEqual(3);
+    }
   });
 
   it("reserves twelve lots on dry land that do not overlap or touch the water", () => {
@@ -190,7 +209,7 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
       );
     for (const id of island) expect(region(`lot-${id}`).x).toBeGreaterThan(62);
     const sq = region("town-square");
-    expect([sq.x, sq.y, sq.w, sq.h]).toEqual([64, 54, 17, 17]);
+    expect([sq.x, sq.y, sq.w, sq.h]).toEqual([64, 63, 22, 13]);
     // The mill wheel stands in the main arm against the sawmill's east facade (WH2).
     const wheel = region("mill-wheel");
     for (const [x, y] of inside(wheel)) expect(town.isWater(x, y)).toBe(true);
@@ -444,9 +463,8 @@ describe("village trees (note 77 decision 6)", () => {
 
 // Note 127 (TP1): the settled town plan, lot by lot.
 describe("the Hearthwell town plan (note 127)", () => {
-  // Revision 2 (B1): lots and doors are at the new table; the roads follow in B2. Until
-  // then the tile below a door is open grass, so the road assertions wait on this flag.
-  const ROADS_REV2_BUILT = false;
+  // Revision 2 (B2): the earth track roads and the square are built.
+  const ROADS_REV2_BUILT = true;
   const PLAN: Record<string, [number, number, number, number, number]> = {
     "general-store": [45, 52, 10, 8, 50],
     hatter: [34, 52, 10, 8, 39],
@@ -492,17 +510,38 @@ describe("the Hearthwell town plan (note 127)", () => {
     expect([fc.x, fc.y, fc.w, fc.h]).toEqual([79, 16, 16, 3]);
     if (ROADS_REV2_BUILT)
       for (const [x, y] of inside(fc)) expect(town.isPath(x, y)).toBe(true);
-    for (const y of [19, 40, 76]) {
-      expect(town.isPath(83, y)).toBe(true);
-      expect(town.isPath(85, y)).toBe(true);
-      expect(town.isPath(82, y)).toBe(false);
-      expect(town.isPath(86, y)).toBe(false);
+    // The roads: every door's entry lies on the road network, which joins the farm exit,
+    // both Mountain roads, the Delta road and the forecourt, and the square is paved.
+    const net = new Set<string>();
+    const queue: [number, number][] = [[3, 61]];
+    while (queue.length) {
+      const [x, y] = queue.pop()!;
+      const k = `${x},${y}`;
+      if (net.has(k) || !town.isPath(x, y)) continue;
+      net.add(k);
+      queue.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
     }
-    // The north street starts at the library and the south street at the west avenue.
-    expect(town.isPath(14, 30)).toBe(false);
-    expect(town.isPath(15, 30)).toBe(true);
-    expect(town.isPath(29, 91)).toBe(false);
-    expect(town.isPath(30, 91)).toBe(true);
+    for (const [id, [, y, , h, dx]] of Object.entries(PLAN))
+      expect(net.has(`${dx},${y + h}`), id).toBe(true);
+    for (const t of [
+      "52,5",
+      "74,5",
+      "31,107",
+      "87,17",
+      "80,17",
+      "88,40",
+      "31,50",
+    ])
+      expect(net.has(t), t).toBe(true);
+    const sqr = region("town-square");
+    let paved = 0;
+    for (const [x, y] of inside(sqr)) if (net.has(`${x},${y}`)) paved++;
+    expect(paved).toBeGreaterThan(sqr.w * sqr.h * 0.6);
+    // The square meets the cart road along its north edge.
+    for (const x of [72, 75, 78]) {
+      expect(net.has(`${x},62`), `${x}`).toBe(true);
+      expect(net.has(`${x},63`), `${x}`).toBe(true);
+    }
     // Every cosmetic tree stands clear of the new roads and lots.
     for (const t of town.trees) expect(town.isPath(t.x, t.y)).toBe(false);
   });

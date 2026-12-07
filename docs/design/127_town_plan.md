@@ -158,3 +158,27 @@ Branch `build/village-rev2-map`.
   the new positions in `tests/{hearthwell,nightmarket,festivalroutes,villagers,walkers}.test.ts`;
   the road assertions wait on `ROADS_REV2_BUILT` in `tests/hearthwell.test.ts` (B2 sets it true).
   `scripts/playtest/hearthwell.mjs` door tiles updated.
+
+### Built: B2 roads and square (2026-12-06)
+
+Branch `build/village-rev2-map`. The tracked copy of the layout is
+`art-source/layouts/village-layout-v4.json` (`keyframe-village.mjs` and the map notes point there).
+
+- **Roads:** the revision 1 path tiles are gone from `ground` and `paths`. Every road of the
+  layout is drawn as earth (ground tile 5, the `KF_ROADS=earth` tile) with the `paths` layer
+  set to 3 so `isPath` still reads it. The tracks are the key frame's curves (same seeded
+  wander, 2 to 3 rows, widened at junctions), kept off the lots and clipped at the collision
+  footprints; the hall forecourt is a straight 3 row road joining the hall road and the island
+  avenue. Each door has a short path down to the first road tile, so every `from_<id>` entry is
+  on a road. Road tiles inside a lot box were put back to grass.
+- **Square:** the earth ellipse in the 22 by 13 box with the oak's grass island, meeting the
+  cart road; the `town-square` region is now (64, 63, 22, 13) and `hw:square` is at (72, 66).
+- **Kept for B3:** the old river and its three old bridge decks (x 56 to 62, rows 29 to 31, 60
+  to 64, 90 to 92) stay path tiles, so the middle and south bridges still carry the cart road
+  and the south street. The old north bridge is now orphaned (the new north street is at rows
+  44 to 46, over open water until B3 builds the bridge there).
+- **Trees:** seven cosmetic trees that stood on the new roads were nudged to the nearest clear
+  tile; the avenue trees are still to place.
+- **Tests:** `ROADS_REV2_BUILT` is true; the street and avenue assertions test entries on
+  roads, the road network joining the doors, the exits that exist and the paved square, and
+  roads at most 3 rows wide.
