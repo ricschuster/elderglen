@@ -9,6 +9,7 @@ import {
   type RecordStore,
   type SlotStores,
 } from "../src/core/records";
+import { resumeAt } from "../src/core/house";
 import { deserialize, newGame, serialize } from "../src/core/save";
 import {
   deleteSlot,
@@ -51,6 +52,24 @@ function gameOn(day: number, money: number, minutes?: number) {
   g.money = money;
   return g;
 }
+
+describe("restart this day", () => {
+  it("stands the player beside the house bed, and an old night record without a spot falls back to none", () => {
+    const kv = memory();
+    const s = slotStores(kv, 1);
+    saveNight(s, gameOn(3, 100));
+    saveResume(s, gameOn(3, 250, 14 * 60 + 40), {
+      map: "hearthwell",
+      x: 3,
+      y: 61,
+    });
+    const night = restartDay(s)!;
+    expect(night.at).toEqual({ map: "house", x: 40, y: 31 });
+    expect(resumeAt(night)).toMatchObject({ map: "house", x: 40, y: 31 });
+    const old = gameOn(3, 100);
+    expect(resumeAt(old)).toBeUndefined();
+  });
+});
 
 describe("night and resume records", () => {
   it("round-trips a night then a resume, and plays the resume", () => {
