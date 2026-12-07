@@ -49,6 +49,11 @@ export function isFarmMap(id: string): boolean {
   return FARM_TYPES.some((t) => t.map === id);
 }
 
+/** The maps drawn with the farm's ground art (note 127 G1): every farm map and Hearthwell. */
+export function hasGroundArt(id: string): boolean {
+  return isFarmMap(id) || id === "hearthwell";
+}
+
 /** The map of the farm a game is played on. */
 export function farmMapOf(g: { farmType: string }): FarmMap {
   return maps.get(farmTypeById(g.farmType).map);

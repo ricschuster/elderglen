@@ -26,7 +26,7 @@ import {
   ICE_SPECK,
   pondIce,
 } from "../core/pondice";
-import { isFarmMap } from "../core/farmtypes";
+import { hasGroundArt, isFarmMap } from "../core/farmtypes";
 import {
   type Margin,
   marginCells,
@@ -133,7 +133,8 @@ function setGroundForShadows(env: MapArtEnv): void {
  * live tilled soil layer over them (`soil-layer.ts`, step 6 part B).
  */
 export const terrainPass: MapArtPass = {
-  paint(env) {
+  paint(base) {
+    const env = roadsAsPath(base);
     // A new map: the live soil layer is the old map's until this map's ground makes one.
     if (env.index === 0) {
       setSoilLayer(env.scene, undefined);
@@ -157,6 +158,67 @@ export const terrainPass: MapArtPass = {
     if (woods || ground) shadeMapFloor(env);
   },
 };
+
+/**
+ * Hearthwell's roads are ground tile 5 (earth) with the `paths` layer at 3 (note 127 B2).
+ * On its ground layer they read as the farm's path tile, so they draw as earth tracks
+ * (note 127 G2); the farm's own ground is untouched.
+ */
+function roadsAsPath(env: MapArtEnv): MapArtEnv {
+  if (env.mapId !== "hearthwell" || env.layer.name !== "ground") return env;
+  const paths = env.json.layers.find((l) => l.name === "paths");
+  if (!paths) return env;
+  return {
+    ...env,
+    tile: (x, y, of) => {
+      const id = env.tile(x, y, of);
+      if (of && of !== env.layer) return id;
+      return env.tile(x, y, paths) === TILE.path ? TILE.path : id;
+    },
+  };
+}
+
+/**
+ * Where no ground detail goes on Hearthwell (note 127 G3): a lot, a door and the tile
+ * below it, a prop, a service post, a stage mark and a festival stall's tiles. Other
+ * maps block nothing here.
+ */
+function detailBlocked(env: MapArtEnv): (x: number, y: number) => boolean {
+  if (env.mapId !== "hearthwell") return () => false;
+  const { ts, width } = env;
+  const blocked = new Set<number>();
+  const block = (x: number, y: number) => {
+    if (x >= 0 && y >= 0 && x < width && y < env.height)
+      blocked.add(y * width + x);
+  };
+  for (const layer of env.json.layers) {
+    if (layer.type === "tilelayer") {
+      if (layer.name.startsWith("objects-"))
+        for (let y = 0; y < env.height; y++)
+          for (let x = 0; x < width; x++)
+            if (env.tile(x, y, layer)) block(x, y);
+      continue;
+    }
+    for (const o of layer.objects ?? []) {
+      const kind = o.class ?? o.type;
+      const x0 = Math.floor(o.x / ts);
+      const y0 = Math.floor(o.y / ts);
+      const w = Math.max(1, Math.ceil((o.width ?? 0) / ts));
+      const h = Math.max(1, Math.ceil((o.height ?? 0) / ts));
+      if (kind === "region" && o.name?.startsWith("lot-")) {
+        for (let y = y0; y < y0 + h; y++)
+          for (let x = x0; x < x0 + w; x++) block(x, y);
+      } else if (kind === "exit") {
+        for (let y = y0; y < y0 + h + 1; y++)
+          for (let x = x0; x < x0 + w; x++) block(x, y);
+      } else if (kind === "prop" || kind === "service" || kind === "mark") {
+        for (let y = y0 - 1; y <= y0 + h; y++)
+          for (let x = x0 - 1; x <= x0 + w; x++) block(x, y);
+      }
+    }
+  }
+  return (x, y) => blocked.has(y * width + x);
+}
 
 /** The dual grid sheets the farm ground is drawn from, by the key prefix of their pieces. */
 const GROUND_SHEETS = {
@@ -252,7 +314,7 @@ function sheetPieces(env: MapArtEnv, prefix: string): Set<string> {
  * placeholders are stamped.
  */
 function paintGround(env: MapArtEnv, patch = false): boolean {
-  if (!hasGlimpseArt(env.season) || (!patch && !isFarmMap(env.mapId)))
+  if (!hasGlimpseArt(env.season) || (!patch && !hasGroundArt(env.mapId)))
     return false;
   const { width, height, ts } = env;
   let any = false;
@@ -458,10 +520,13 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
   if (!patch) flowerHeads = [];
   const tones = paintGrassTones(env, isGrass, patch);
   if (!snow) paintPathEdges(env, isWater, path, grass, pieces);
-  paintLitter(env, isGrass, isPath);
-  paintDrifts(env, isGrass, isPath);
+  const blocked = detailBlocked(env);
+  const open = (x: number, y: number) => isGrass(x, y) && !blocked(x, y);
+  paintLitter(env, open, isPath);
+  paintDrifts(env, open, isPath);
   // A patch is only the look: no soil layer and no ambient movement.
   if (patch) return true;
+  const farm = isFarmMap(env.mapId);
 
   // Tilled soil, dry and wet, is drawn live over this ground (part B), when its sheets
   // are there; `drawSoil` then syncs it instead of placing per tile soil pictures.
@@ -470,7 +535,7 @@ function paintGround(env: MapArtEnv, patch = false): boolean {
       ([k, prefix]) => [k, sheetPieces(env, prefix)],
     ),
   ) as Record<keyof typeof SOIL_SHEETS, Set<string>>;
-  if (SoilLayer.ready(soil)) {
+  if (farm && SoilLayer.ready(soil)) {
     const layer = new SoilLayer(
       env.scene,
       width,
@@ -1061,10 +1126,11 @@ function meadowMapOf(
     }));
   const object = (x: number, y: number) =>
     objects ? env.tile(x, y, objects) : 0;
+  const blocked = detailBlocked(env);
   return {
     width: env.width,
     height: env.height,
-    grass: (x, y) => isGrass(x, y) && object(x, y) === 0,
+    grass: (x, y) => isGrass(x, y) && object(x, y) === 0 && !blocked(x, y),
     edge: (x, y) => {
       const id = object(x, y);
       return id === TILE.tree || id === TILE.wall;
