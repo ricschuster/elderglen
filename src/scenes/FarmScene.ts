@@ -737,9 +737,7 @@ export class FarmScene extends Phaser.Scene {
           hasSheet: this.textures.exists(sheet),
         })
       )
-        this.map = this.map.withOpen(
-          cottageOpenTiles(json, COTTAGE_ART),
-        );
+        this.map = this.map.withOpen(cottageOpenTiles(json, COTTAGE_ART));
     }
     if (isHouseMap(id)) carryFurniture(this.state, this.map, id);
     if (this.floor !== undefined)
