@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mapFiles, maps } from "../src/content/maps";
+import { markTile, pathTiles, stageNames } from "../src/core/map";
+import spots from "../src/content/festival-spots.json";
 import { serviceLabel } from "../src/core/labels";
 import { newGame } from "../src/core/save";
 import { Walker } from "../scripts/sim/world";
@@ -578,5 +580,85 @@ describe("the Hearthwell town plan (note 127)", () => {
     }
     // Every cosmetic tree stands clear of the new roads and lots.
     for (const t of town.trees) expect(town.isPath(t.x, t.y)).toBe(false);
+  });
+});
+
+// Note 127 C9 (C-P2): the square's props are solid markers that block nothing the town needs.
+type Tile = [number, number];
+interface Fest {
+  map: string;
+  hold: string;
+  starts: Tile[];
+  spots: Record<string, Tile>;
+  props?: { lanterns?: Tile[]; bonfire?: Tile };
+}
+describe("the square props (note 127 C9)", () => {
+  const json = mapFiles["hearthwell"]!;
+  const objects = json.layers.flatMap((l) => l.objects ?? []);
+  const props = ["well", "stall", "fence-sq"].map((n) => {
+    const o = objects.find((x) => x.name === n && x.class === "prop");
+    if (!o) throw new Error(`no prop ${n}`);
+    return {
+      id: n,
+      x: o.x / 16,
+      y: o.y / 16,
+      w: (o.width ?? 0) / 16,
+      h: (o.height ?? 0) / 16,
+    };
+  });
+  const from = town.entry("from_farm")!;
+  const walkable = town.reachable(from);
+  const propTiles = new Set(
+    props.flatMap((p) => inside(p).map(([x, y]) => `${x},${y}`)),
+  );
+
+  it("has the well, the stall and the fence run, every foot tile solid", () => {
+    expect(props.map((p) => p.id)).toEqual(["well", "stall", "fence-sq"]);
+    expect(propTiles.size).toBe(1 + 2 + 5);
+    for (const t of propTiles) {
+      const [x, y] = t.split(",").map(Number) as Tile;
+      expect(town.isBlocked(x, y), t).toBe(true);
+    }
+  });
+
+  it("leaves every stage mark, path waypoint, service, entry and festival tile open and reachable", () => {
+    const need: [string, number, number][] = [];
+    const { marks, paths } = stageNames(json);
+    for (const n of marks) {
+      const t = markTile(json, n)!;
+      need.push([`mark ${n}`, t.x, t.y]);
+    }
+    for (const n of paths)
+      for (const t of pathTiles(json, n)!) need.push([`path ${n}`, t.x, t.y]);
+    for (const l of json.layers)
+      if (l.name.startsWith("markers-"))
+        for (const o of l.objects ?? [])
+          need.push([
+            `${l.name} ${o.name}`,
+            Math.floor(o.x / 16),
+            Math.floor(o.y / 16),
+          ]);
+    for (const sv of town.services) need.push([`service ${sv.id}`, sv.x, sv.y]);
+    for (const e of town.entries) need.push([`entry ${e.name}`, e.x, e.y]);
+    for (const f of Object.values(
+      spots.festivals as unknown as Record<string, Fest>,
+    )) {
+      if (f.map !== "hearthwell") continue;
+      for (const [x, y] of f.starts) need.push([`${f.hold} start`, x, y]);
+      for (const [n, [x, y]] of Object.entries(f.spots))
+        need.push([`${f.hold} ${n}`, x, y]);
+      const p = f.props;
+      for (const [x, y] of p?.lanterns ?? [])
+        need.push([`${f.hold} lamp`, x, y]);
+      if (p?.bonfire) need.push([`${f.hold} fire`, p.bonfire[0], p.bonfire[1]]);
+    }
+    for (const [what, x, y] of need)
+      expect(propTiles.has(`${x},${y}`), `${what} at ${x},${y}`).toBe(false);
+    // Reachability: nothing that was open and reachable without the props is cut off.
+    const lost = need.filter(([, x, y]) => {
+      const open = !town.isBlocked(x, y);
+      return open && !walkable.has(`${x},${y}`);
+    });
+    expect(lost.map(([w, x, y]) => `${w} ${x},${y}`)).toEqual([]);
   });
 });

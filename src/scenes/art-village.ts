@@ -101,7 +101,81 @@ export function paintVillage(env: MapArtEnv): Set<string> {
 
   const hall = regionOf(env, "lot-hall");
   if (hall) paintHall(env, hall, stand, drawn, season);
+  paintBridges(env, season);
+  paintSquareProps(env, season);
   return skip;
+}
+
+/** The season's picture key, else the spring one (note 127 C5), else undefined. */
+function pick(
+  env: MapArtEnv,
+  season: (key: string) => string,
+  spring: string,
+): string | undefined {
+  for (const k of [season(spring), spring])
+    if (env.scene.textures.exists(k)) return k;
+  return undefined;
+}
+
+/**
+ * The three arch bridges (note 127 C8): `bridge-arch` centred on each `bridge-<name>` region,
+ * its foot 74 px below the region's top edge (the key frame's placement), flat on the ground
+ * under the figures so a walker on the deck shows over it.
+ */
+function paintBridges(env: MapArtEnv, season: (key: string) => string): void {
+  const key = pick(env, season, "bridge-arch-spring");
+  if (!key) return;
+  const { ts } = env;
+  for (const name of ["north", "middle", "south"]) {
+    const r = regionOf(env, `bridge-${name}`);
+    if (!r) continue;
+    env.add(
+      footOrigin(
+        env.scene.add.image((r.x + r.w / 2) * ts, r.y * ts + 74, key),
+        key,
+      ).setDepth(DEPTH.decal + 1),
+    );
+  }
+}
+
+/**
+ * The square's props (note 127 C9), drawn from the `well`, `stall` and `fence-sq` markers: each
+ * marker's tiles are the solid footprint, the picture's foot is the marker's bottom edge (the
+ * well and stall at its centre, the fence one section a tile from end to end).
+ */
+function paintSquareProps(
+  env: MapArtEnv,
+  season: (key: string) => string,
+): void {
+  const { ts } = env;
+  const put = (key: string, x: number, y: number, shadow: number): void => {
+    const k = pick(env, season, key);
+    if (!k) return;
+    env.add(footOrigin(env.scene.add.image(x, y, k), k).setDepth(sortDepth(y)));
+    if (shadow > 0) env.add(footShadow(env.scene, x, y - 1, shadow));
+  };
+  const well = regionOf(env, "well");
+  if (well)
+    put("well-spring", (well.x + well.w / 2) * ts, (well.y + well.h) * ts, 28);
+  const stall = regionOf(env, "stall");
+  if (stall)
+    put(
+      "stall-spring",
+      (stall.x + stall.w / 2) * ts,
+      (stall.y + stall.h) * ts,
+      40,
+    );
+  const fence = regionOf(env, "fence-sq");
+  if (fence)
+    for (let n = 0; n < fence.w; n++) {
+      const part = n === 0 ? "left" : n === fence.w - 1 ? "right" : "mid";
+      put(
+        `fence-sq-${part}-spring`,
+        (fence.x + n + 0.5) * ts,
+        (fence.y + fence.h) * ts,
+        0,
+      );
+    }
 }
 
 function paintHall(
@@ -144,6 +218,6 @@ function paintHall(
       footOrigin(
         env.scene.add.image(cx, (court.y + court.h) * ts, courtKey),
         courtKey,
-      ).setDepth(DEPTH.decal),
+      ).setDepth(DEPTH.decal + 0.6),
     );
 }
