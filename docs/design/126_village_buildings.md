@@ -1508,6 +1508,26 @@ The inn is locked: spring and winter pictures are the source, no further passes 
   the door's iron bands are evenly spaced copies; the lantern halo overlaps the hood's left edge
   as before; the roof end at the tower (x 149 to 152) is a three column patch.
 
+### Built: BD2b shape pass on the arch bridge deck (2026-12-06)
+
+- **Files:** `art-source/objects/bridge-arch3-shape-pass.py` (new, rerunnable record; reads
+  `bridge-arch-bd2.png` and `bridge-arch-bd2-winter.png`, the BD2 pictures kept as the record)
+  writes `bridge-arch.png` and `bridge-arch-winter.png`, still 128 by 92, anchor (64, 91).
+  `bridge-arch3-seed.py` is `FROZEN = True`. `npm run art:export` changed only `art/buildings/*`.
+- **Deck:** the random speckle is replaced by a worn track: two wheel ruts (dark earth, a row
+  wide, drifting a row now and then, a few gaps) with a lighter, plain middle between them, packed
+  darker rows by the far parapet and under the near coping, and about a third of the flecks. The
+  light dirt specks are gone. Over the last 12 columns at each end the ruts and the dark rows
+  fade out into plain earth, so the deck meets the earth road and the copings with no step or seam.
+- **Wing walls and moss:** untouched (they did not look pasted once the deck read as a track).
+- **Winter:** the same track trodden bare in the snow (grey ruts, a plain middle), snow lying on
+  the shoulders and by the parapets; the snow on the copings is as BD2 had it.
+- **Review pictures (not committed):** `art-source/build/review/bd2b-keyframe-people.png` (made
+  as BD2's: the same frame, layout v4, `KF_ROADS=earth`, 2x crop, BD2's two figures pasted) and
+  `bd2b-bridge-winter-2x.png` (winter palette on snow).
+- **Left:** the deck is still 21 rows between the parapets against a 48 px road, a limit of the
+  picture's size, which was kept.
+
 ### Built: OU2b shape pass (2026-12-06)
 
 - **Files:** `art-source/objects/outpost2-shape-pass.py` (new, rerunnable record; reads

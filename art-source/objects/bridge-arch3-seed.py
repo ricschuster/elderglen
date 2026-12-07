@@ -13,7 +13,7 @@ arch, kept as the record) and:
     row under the far parapet; the stone pebbles stay;
   - the result is 128 by 92 (the bottom part moves up, the picture is that much shorter).
 Anchor: the bottom centre (64, 91). Winter is the same cut; its snow rows on the deck edge stay.
-Writes objects/bridge-arch.png and objects/bridge-arch-winter.png. The shape pass BD2b follows.
+Writes objects/bridge-arch.png and objects/bridge-arch-winter.png. The shape pass BD2b (bridge-arch3-shape-pass.py) follows and this seed is frozen.
 Run from art-source/:
     python3 objects/bridge-arch3-seed.py
 """
@@ -76,6 +76,9 @@ def build(src, dst):
     px.write_indexed(out, os.path.join(HERE, dst))
 
 
+FROZEN = True
+if FROZEN and "--force" not in sys.argv:
+    sys.exit("bridge-arch.png is the source now (BD2b, bridge-arch3-shape-pass.py); use --force to reseed")
 build("bridge-arch-br4b.png", "bridge-arch.png")
 build("bridge-arch-br4b-winter.png", "bridge-arch-winter.png")
 print("wrote bridge-arch.png and bridge-arch-winter.png (128 by 92)")
