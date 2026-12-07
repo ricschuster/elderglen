@@ -603,31 +603,39 @@ def sign_arm(c):
 # ---- roof and front ----------------------------------------------------------------------------
 
 def roof(c):
+    # FX1: shakes, not bricks. Each course is cut into shakes of uneven width (4 to 9) with no
+    # regular stagger; every shake has its own tone, a dark left seam, a grain streak, and a
+    # ragged bottom that runs 1 to 2 rows long or short, so the courses overlap unevenly.
     y0, y1 = 100, 113
     rr = np.random.default_rng(21)
-    shake = {}
+    cols = {}  # (course, x) -> (shake id, left edge, width, tone, grain column, drop)
+    for k in range(4):
+        x, n = -int(rr.integers(0, 6)), 0
+        while x < W:
+            w = int(rr.integers(4, 7))
+            tone = int(rr.choice([-1, 0, 0]))
+            grain = int(rr.integers(1, max(2, w - 1)))
+            drop = int(rr.integers(-1, 2))
+            for xx in range(max(0, x), min(W, x + w)):
+                cols[(k, xx)] = (n, x, w, tone, grain, drop)
+            x, n = x + w, n + 1
     for y in range(y0, y1 + 1):
-        k = (y - y0) // 4
-        r = (y - y0) % 4
-        off = 3 if k % 2 else 0
         for x in range(W):
-            u = (x + off) % 7
-            sk = (k, (x + off) // 7)
-            if sk not in shake:
-                shake[sk] = int(rr.choice([-1, 0, 0, 0, 1]))
             if y == y1:
-                s = 1  # the eave shadow line
+                c.put(x, y, "bark", 1)  # the eave shadow line
+                continue
+            k = min(3, (y - y0) // 4)
+            r = (y - y0) - k * 4  # 0 to 3 within the course
+            n, sx, w, tone, grain, drop = cols[(k, x)]
+            if r == 0:
+                s = 2 if 1 < x - sx < w - 1 else 3  # the course above casts a shadow; each shake's corners round off
             else:
-                s = (3, 3, 4, 4)[r] + shake[sk]
+                s = 4 + tone  # whole shakes differ in tone
+                if x == sx:
+                    s = 2  # the seam between shakes, dark and unbroken
                 if x < 55 and r in (1, 2):
                     s += 1
                 elif x > 110 and r in (1, 2):
-                    s -= 1
-                if r == 0:
-                    s = 2 if u else 1  # the shadow under the course above
-                elif u == 0:
-                    s = 2
-                elif u == 6 and r > 1:
                     s -= 1
             c.put(x, y, "bark", max(1, min(5, s)))
     # the trim board under the eave
