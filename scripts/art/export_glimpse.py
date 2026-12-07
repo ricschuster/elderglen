@@ -910,6 +910,30 @@ def fish_goods_icons():
     print(f"wrote {len(keys)} fish goods icons into art/items/items-fish.png")
 
 
+def roe_icons():
+    """Roe and aged roe into art/items/items-fish.png (note 115, package I11), in place on the
+    `home` palette: every art-source/icons-roe/icon-*.png replaces its own 16 by 16 cell, found
+    by key in items-fish.json; every other cell stays."""
+    pal = px.variant_palette("home")
+    d = os.path.join(SRC, "icons-roe")
+    png = os.path.join(OUT, "items", "items-fish.png")
+    with open(os.path.join(OUT, "items", "items-fish.json")) as f:
+        names = json.load(f)["names"]
+    keys = sorted(f[:-4] for f in os.listdir(d) if f.startswith("icon-") and f.endswith(".png"))
+    missing = [k for k in keys if k not in names]
+    if missing:
+        raise SystemExit(f"roe icons: keys not in items-fish.json: {', '.join(missing)}")
+    sheet = np.array(Image.open(png).convert("RGBA"))
+    cols = sheet.shape[1] // 16
+    for k in keys:
+        pic = px.read_indexed(os.path.join(d, k + ".png"))
+        i = names.index(k)
+        x, y = (i % cols) * 16, (i // cols) * 16
+        sheet[y:y + 16, x:x + 16] = px.to_rgba(pic, pal)
+    Image.fromarray(sheet, "RGBA").save(png, optimize=False)
+    print(f"wrote {len(keys)} roe icons into art/items/items-fish.png")
+
+
 def ui_art():
     """art/ui/ui.png (note 124, package U2), once, on the `home-ui` palette (the ungraded
     home ramps): every UI piece at the top left of a cell as big as the largest, its own
@@ -993,6 +1017,7 @@ def main():
     forage_icons()
     fish_icons()
     fish_goods_icons()
+    roe_icons()
     seed_packets()
     ui_art()
 

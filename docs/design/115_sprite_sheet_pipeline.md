@@ -657,3 +657,27 @@ source. `items-fish` repacked with `fish_goods_icons` only. Review: `fish-goods-
 left, pass right) and `i10b-fish-goods-1x.png`. Open: the shrimp spines are small and the body is
 close to a sausage at 1x; the scallop grooves step slightly at 8x; the crayfish legs are single
 outline pixels; gloop jelly kept its drip unchanged.
+
+Package I11, the roe and aged roe icons, structure pass (2026-12-07): the 124 old blobs of
+`items-fish` (`icon-roe-<fish>`, `icon-aged-roe-<fish>`, 62 fish each) replaced by two shared
+forms tinted per fish. Roe is a stepped mound of nine glossy 3 by 3 eggs (glint top left, a dark
+gap in the bottom right corner of each egg, a dark outline round the mound). Aged roe is a glass
+jar with a `linen` cloth cover tied with a `thatch` cord, the same eggs seen through the glass in
+the lower third, so it differs by silhouette. Tint rule: in the untinted bases only the `silver`
+steps 0 to 5 are egg colour (outline, gap, shades, light, glint); each fish maps to one ramp (the
+`TINT` table in the seed: its own icon's main ramp, dull grey and brown pushed toward `amber`,
+`siding`, `wall`, `thatch`, `dirt`) and the six steps are spread over that ramp's steps. Glass,
+cover, cord and jar outline stay as drawn. Pin urchin and sea fan have no icon, so `root` and
+`cloth` were picked by hand. Files: `art-source/icons-roe/roe-seed.py` (draws the bases and all
+124 `icon-<key>.png`; refuses to overwrite without `--force`; `--tint-only --force` re-tints from
+the edited `base-roe.png` and `base-aged-roe.png`), `roe-review.py`. `scripts/art/export_glimpse.py`
+(`roe_icons`) packs them in place into `art/items/items-fish.png` by key. Review:
+`art-source/build/review/i11-roe-8x.png` (12 fish, old beside new, and the two bases) and
+`i11-roe-1x.png` (all 124 at 1x and 3x on the slot colour). For I11b to fix: the eggs read as
+blocks, not round (the 3 by 3 egg has no round corners at this size, try gap pixels or varied egg
+sizes); the mound is a flat pyramid and wide at the base; the jar glass is a flat grey blue slab
+(add a streak, thinner rim) and the eggs fill only the lower third; the gap step is near black on
+brown ramps (`bark`, `hair`, `thatch`, `wall`), so those fish read as dark mounds; ramps with
+five steps lose one shade (`[0,1,2,2,3,4]`); several fish share a ramp (azure, cloth, root,
+silver, crop, thatch), so tell them apart by egg size or count if the shape pass wants it. Then
+freeze the seed.
