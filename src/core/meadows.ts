@@ -27,6 +27,7 @@ import {
   type PlacedDecor,
 } from "./grasstones";
 import { edgeDistance } from "./litterbunch";
+import { cellsKey, copyBytes, hashBytes, mapMemo } from "./mapcache";
 import { seeded } from "./rng";
 import decorRules from "../../art-source/terrain/dualgrid-rules.json";
 import meadowStamps from "../../art-source/terrain/meadow-stamps.json";
@@ -265,6 +266,39 @@ export function meadowDecor(
   sizes: readonly { width: number; height: number }[],
   density: Float32Array,
 ): PlacedDecor[] {
+  return decorMemo.get(placeKey(map, mapId, sizes, density), () =>
+    computeMeadowDecor(map, mapId, sizes, density),
+  );
+}
+
+/** What a placing step reads: the grass and farmland cells, the stamps' sizes, the density. */
+function placeKey(
+  map: MeadowMap,
+  mapId: string,
+  sizes: readonly { width: number; height: number }[],
+  density: Float32Array,
+): string {
+  return [
+    mapId,
+    cellsKey(map.width, map.height, map.grass, map.farmland),
+    sizes.map((s) => `${s.width}x${s.height}`).join(","),
+    hashBytes(density),
+  ].join("|");
+}
+
+const copyPlaced = (a: PlacedDecor[]): PlacedDecor[] =>
+  a.map((d) => ({ ...d }));
+const decorMemo = mapMemo<PlacedDecor[]>(4, copyPlaced);
+const tuftMemo = mapMemo<PlacedDecor[]>(4, copyPlaced);
+const softenMemo = mapMemo<Uint8Array>(4, copyBytes);
+const toneMemo = mapMemo<Uint8Array>(4, copyBytes);
+
+function computeMeadowDecor(
+  map: MeadowMap,
+  mapId: string,
+  sizes: readonly { width: number; height: number }[],
+  density: Float32Array,
+): PlacedDecor[] {
   const { width, height, grass } = map;
   const spec = decorRules.decor.grass;
   const strays = stringSalt(`${mapId}:meadow:stray`);
@@ -360,6 +394,20 @@ export function softenSunlit(
   mapId: string,
   keep: number = MEADOW.sunlitKeep,
 ): Uint8Array {
+  return softenMemo.get(
+    `${mapId}|${keep}|${cellsKey(width, height, grass)}|${hashBytes(zones)}`,
+    () => computeSoftenSunlit(zones, width, height, grass, mapId, keep),
+  );
+}
+
+function computeSoftenSunlit(
+  zones: Uint8Array,
+  width: number,
+  height: number,
+  grass: HasCell,
+  mapId: string,
+  keep: number,
+): Uint8Array {
   const on = cellPixels(width, height, grass);
   const mix = mixMask(width, height, `${mapId}:lawn`, on, keep);
   const out = zones.slice();
@@ -400,6 +448,18 @@ function pixelDensity(
  * patch is solid in its middle and ragged at its rim.
  */
 export function meadowZones(
+  zones: Uint8Array,
+  map: MeadowMap,
+  density: Float32Array,
+  mapId: string,
+): Uint8Array {
+  return toneMemo.get(
+    `${placeKey(map, mapId, [], density)}|${hashBytes(zones)}`,
+    () => computeMeadowZones(zones, map, density, mapId),
+  );
+}
+
+function computeMeadowZones(
   zones: Uint8Array,
   map: MeadowMap,
   density: Float32Array,
@@ -451,6 +511,17 @@ export const tuftLift = (springHeight: number, height: number): number =>
  * Sorted top to bottom. `sizes` are the stamps' of `MEADOW_TUFTS`.
  */
 export function meadowTufts(
+  map: MeadowMap,
+  mapId: string,
+  sizes: readonly { width: number; height: number }[],
+  density: Float32Array,
+): PlacedDecor[] {
+  return tuftMemo.get(placeKey(map, mapId, sizes, density), () =>
+    computeMeadowTufts(map, mapId, sizes, density),
+  );
+}
+
+function computeMeadowTufts(
   map: MeadowMap,
   mapId: string,
   sizes: readonly { width: number; height: number }[],

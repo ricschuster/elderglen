@@ -14,6 +14,7 @@ import {
   zones as ZONES,
 } from "../../art-source/terrain/dualgrid-rules.json";
 import { stringSalt, variantHash } from "./dualgrid";
+import { cellsKey, copyBytes, hashBytes, mapMemo } from "./mapcache";
 
 /** Pixels to a tile edge, the dual grid cell. */
 const CELL = 16;
@@ -128,6 +129,20 @@ export function grassZones(
   grass: HasCell,
   mapId: string,
 ): Uint8Array {
+  // Slow and pure: remembered under the map id and every grass cell (note 128, MC2).
+  return zonesMemo.get(`${mapId}|${cellsKey(width, height, grass)}`, () =>
+    computeGrassZones(width, height, grass, mapId),
+  );
+}
+
+const zonesMemo = mapMemo<Uint8Array>(4, copyBytes);
+
+function computeGrassZones(
+  width: number,
+  height: number,
+  grass: HasCell,
+  mapId: string,
+): Uint8Array {
   const w = width * CELL;
   const h = height * CELL;
   const out = new Uint8Array(w * h);
@@ -189,6 +204,21 @@ export function mixMask(
  * and 8 neighbour erosions in turn, pixels off the image copying the edge pixel.
  */
 export function deepPixels(
+  mask: Uint8Array,
+  w: number,
+  h: number,
+  min: number,
+): Uint8Array {
+  if (min <= 1) return mask;
+  // Pure in the mask: remembered under its content (note 128, MC2).
+  return deepMemo.get(`${w}x${h}:${min}:${hashBytes(mask)}`, () =>
+    computeDeepPixels(mask, w, h, min),
+  );
+}
+
+const deepMemo = mapMemo<Uint8Array>(4, copyBytes);
+
+function computeDeepPixels(
   mask: Uint8Array,
   w: number,
   h: number,

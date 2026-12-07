@@ -436,6 +436,9 @@ interface SceneData {
   y?: number;
 }
 
+/** Whether the map content check has run this game start (note 128, MC1). */
+let mapsChecked = false;
+
 /**
  * A walkable map, a player and one `GameState`. The use key uses the held
  * tool, the end-day key sleeps (both rebindable, see `core/bindings.ts`). Walking through an exit restarts the scene on the next map; the
@@ -685,8 +688,14 @@ export class FarmScene extends Phaser.Scene {
   }
 
   create(): void {
-    const problems = maps.problems();
-    if (problems.length > 0) console.warn("Map problems:", problems.join("; "));
+    // The content check is the same on every create: once per game start (note 128, MC1).
+    // The tests check every map.
+    if (!mapsChecked) {
+      mapsChecked = true;
+      const problems = maps.problems();
+      if (problems.length > 0)
+        console.warn("Map problems:", problems.join("; "));
+    }
     const id = this.mapId;
     // The audio director reads the world through this (note 107).
     setFarmProbe(() => ({
