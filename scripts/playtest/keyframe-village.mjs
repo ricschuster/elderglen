@@ -872,7 +872,9 @@ const report = await p.evaluate(
     const courtKey = `long-table-forecourt-${KF_HALL}-spring`;
     if (g.textures.exists(courtKey))
       place(courtKey, HX, 19 * 16).setDepth(DEPTH.decal + 1);
-    // IN1: the inn on its lot, door tile (72, 53), foot on the lot's south edge (row 54).
+    // IN1, IN2: the inn on its lot, door tile (72, 53), foot on the lot's south edge (row 54).
+    // The picture is 240 by 204 now (IN2 trimmed 28 rows, note 127 revision 2); width and foot
+    // are unchanged, so only its height shrinks.
     if (!TIGHT && g.textures.exists("inn-spring"))
       place("inn-spring", 72.5 * 16, 54 * 16, 200);
     // OU1, OU2: the Outpost on its lot (note 127: 97, 52, 12 by 8), door tile (103, 59), foot on

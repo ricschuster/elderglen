@@ -220,9 +220,10 @@ BUILDINGS = [
     ("bridge-arch-spring", "objects/bridge-arch.png", (64, 123)),
     # Note 126 LT1: the Long Table (long-table-seed.py), the village hall in its two states,
     # 288 by 212, anchored at the bottom centre (the door's foot); winter siblings by source().
-    # Note 126 IN1: the inn and kitchen (inn-seed.py), 240 by 232, anchored at the bottom centre
-    # (the door's foot); winter sibling by source().
-    ("inn-spring", "objects/inn.png", (120, 231)),
+    # Note 126 IN1, IN2: the inn and kitchen (inn-seed.py, trimmed by inn2-trim.py for town plan
+    # revision 2), 240 by 204, anchored at the bottom centre (the door's foot); winter sibling
+    # by source().
+    ("inn-spring", "objects/inn.png", (120, 203)),
     # Note 126 OU2: the Outpost at standing-room size (outpost2-seed.py, from the OU1b picture),
     # 192 by 224 (the 12 tile lot wide, the tower 181 px tall), the building only (the stall yard
     # is its own picture), anchored at the door's foot (104, 223), the stone step's bottom row;

@@ -508,6 +508,30 @@ sliver beside the timber (x 232 to 237) is untouched; no snow on the carved apro
 window ledges; the tufts are regular at 3x and could take a hand pass; the key frame's oak at the
 inn's right and the tree clumps still need the town build's tree plan.
 
+### Built: IN2 inn trimmed for town plan revision 2 (2026-12-06)
+
+- **Ruling:** note 127 revision 2 (lots table, the inn 14 by 10 at (71, 50), door (78, 59)) and
+  the handoff: the inn about 1.5 to 2 tiles shorter, still plainly the tallest home building.
+  The note names no dimension, so the height is trimmed.
+- **Files:** `art-source/objects/inn2-trim.py` (new, rerunnable) reads `inn-in1c.png` and
+  `inn-in1c-winter.png` (the locked IN1b/IN1c pictures, kept as the record) and writes `inn.png`
+  and `inn-winter.png`, now 240 by 204 (was 232 high). 28 rows (1.75 tiles) are cut whole,
+  nothing is scaled. Anchor (120, 203); `inn-spring` in `scripts/art/export_glimpse.py` follows;
+  `npm run art:export` changed only `art/buildings/*`. The `keyframe-village.mjs` inn entry
+  keeps its width (238) and foot row; only its comment changed.
+- **Where the rows come from:** both timber storeys are only about 39 px tall (a 31 px person
+  fits), so they stay. The rows are rows 70 to 97 of the turf mounds, under both chimney feet
+  and above the earth band, where the left (x 5) and right (x 239) outlines run straight. The
+  seam joins without a visible step in spring and winter (the mound shade and the drift form
+  just continue). Standing room is unchanged; the inn is 204 px, the library 176 px, the healer
+  200 px, so it stays the tallest home building.
+- **Review pictures (not committed):** `art-source/build/review/in2-keyframe-people.png`
+  (inn with a human and a Brimmer at 2x, revision 2 layout `village-layout-v4.json`, earth roads;
+  the figures are pasted from `ou2-keyframe-people.png`) and `in2-inn-winter-2x.png` (winter
+  palette).
+- **Left:** the mounds are a little shorter than before, so the turf reads lower over the
+  chimneys; no shape pass is needed unless the owner wants the crown reshaped.
+
 ### Built: OU1b shape pass (2026-12-06)
 
 The Outpost is reworked and frozen: `FROZEN = True` in `art-source/objects/outpost-seed.py`, the
