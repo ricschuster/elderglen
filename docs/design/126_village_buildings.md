@@ -1555,3 +1555,25 @@ The inn is locked: spring and winter pictures are the source, no further passes 
   few px off the OU2 crop) and `ou2b-outpost-winter-2x.png` (winter palette applied).
 - **Left:** the stone rows 80 to 155 of the tower keep the old regular courses; the horn sign
   still floats on the roof's lower courses.
+
+### Built: DR1 doors to person height (2026-12-06)
+
+- **Rule:** note 126 ruling 6, a door must fit the folk who use it (human 31 px, Brimmer 28 to 30).
+  Measured as rows from the sill (the step's top row) to the last fill row under the head.
+- **Measured (spring and winter alike):** inn 31, outpost 46 (note; tall), library 50, healer 45,
+  store 31, hatter 32, smithy 26 (now 33), sawmill 24 (now 32), young burrow 31, retired burrow 31,
+  gardener burrow 31. The cottage (the player's home, notes 125 and 77) measures 27: a follow-up.
+- **Smithy:** `art-source/objects/smithy-door-dr1.py` (new, rerunnable; reads
+  `smithy-pre-dr1.png` and `smithy-pre-dr1-winter.png`, the approved pictures kept as the record).
+  One plain plank row of the door repeated 7 times, so the straps, plate and frame keep their
+  shape; the stone courses above the old head are covered by the taller head.
+- **Sawmill:** `art-source/objects/sawmill-door-dr1.py` (reads `sawmill-pre-dr1*.png`). The porch
+  head (dark band, trim, gable) moves up 8 rows, the gable is squashed from 17 rows to 12 so the
+  peak stays under the eave shadow, the jambs extend, and the arched door gets 8 plain rows.
+  The pitch is flatter, so the tiles look a little squat: a hand pass may want it.
+- **Unchanged:** the inn (31 clear), store and hatter (31 and 32), the burrows, canvases and
+  anchors. `npm run art:export` changed only `art/buildings/*`.
+- **Follow-up:** the cottage door (27 px, hood at 31 to 34, cream wall above to row 48) and its
+  overlays (window box, hatch, plinth) need one package; the inn door could gain a row to 32.
+- **Review picture (not committed):** `art-source/build/review/dr1-doors-people.png` (the five
+  shop and inn doors in spring and winter at 3x with a human and a Brimmer, the measured table).
