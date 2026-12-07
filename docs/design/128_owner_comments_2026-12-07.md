@@ -82,3 +82,17 @@ object counts did not show up in the profile.
   (the art still has to be made); useful only together with caching.
 - Show a short loading frame or keep the fade held while painting. Does not shorten the wait,
   only makes it look intended.
+
+### Owner's decision (2026-12-07)
+
+Build in this order, each its own package:
+
+- **MC1 Map check once.** `maps.problems()` runs once per game start (or only in dev and
+  tests), not on every `create`. The tests keep checking every map.
+- **MC2 Cache the painted map.** Keep each painted map's art per map, season and house tier
+  (and anything else that changes the picture, such as the hall restored) for the session,
+  and reuse it on return. Anything that changes the picture drops that map's cache entry.
+  Bound the memory (keep the most recent few outdoor maps).
+- **MC3 Cheaper grass tones.** After MC1 and MC2: make `paintGrassTones` and the meadow passes
+  cheaper so first visits are faster too, with the picture unchanged pixel for pixel or the
+  owner's look at any difference.
