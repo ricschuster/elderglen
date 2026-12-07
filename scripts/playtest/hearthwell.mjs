@@ -82,11 +82,11 @@ await door(78, 14, "right", "hearthwell", "the farm's east exit");
 await bot.shot("hearthwell-arrive");
 
 // The hall and back.
-await door(85, 16, "up", "hall", "the hall door");
+await door(87, 16, "up", "hall", "the hall door");
 await door(23, 18, "down", "hearthwell", "the hall's own door");
 
 // The sawmill and the carpenter's counter, and back.
-await door(49, 76, "up", "sawmill", "the sawmill door");
+await door(49, 88, "up", "sawmill", "the sawmill door");
 await counter(...interior("sawmill").counter, "carpenter", "the carpenter");
 await door(
   ...interior("sawmill").exit,
@@ -96,10 +96,10 @@ await door(
 );
 
 // The Help Wanted board stays outside the general store, by its door.
-await counter(47, 60, "requests", "the Help Wanted board");
+await counter(48, 60, "requests", "the Help Wanted board");
 
 // The store: in by its door, the counter inside, out again.
-await door(49, 60, "up", "general-store", "the general store door");
+await door(50, 60, "up", "general-store", "the general store door");
 await counter(
   ...interior("general-store").counter,
   "shop",
@@ -113,7 +113,7 @@ await door(
 );
 
 // The smithy: in by its door, the smith counter inside, out again.
-await door(44, 29, "up", "smithy", "the smithy door");
+await door(46, 44, "up", "smithy", "the smithy door");
 await counter(...interior("smithy").counter, "smithy", "the smithy counter");
 await door(
   ...interior("smithy").exit,
@@ -124,10 +124,10 @@ await door(
 
 // The healer, inn, library and hatter: in, a counter that talks, out.
 for (const [id, x, doorX, doorY, cx] of [
-  ["healer", 50, 50, 90, 6],
-  ["inn", 72, 72, 54, 6],
-  ["library", 22, 22, 29, 6],
-  ["hatter", 23, 23, 60, 6],
+  ["healer", 50, 50, 76, 6],
+  ["inn", 78, 78, 60, 6],
+  ["library", 25, 25, 44, 6],
+  ["hatter", 39, 39, 60, 6],
 ]) {
   // The library is shut on Mondays and the inn opens at 12:00 (shops.json).
   await p.evaluate(() => {
@@ -179,9 +179,9 @@ await door(
 
 // The three burrows.
 for (const [id, x, y] of [
-  ["burrow-young", 38, 60],
-  ["burrow-gardener", 69, 29],
-  ["burrow-retired", 67, 85],
+  ["burrow-young", 36, 44],
+  ["burrow-gardener", 67, 60],
+  ["burrow-retired", 93, 60],
 ]) {
   await door(x, y, "up", id, `the ${id} door`);
   await door(

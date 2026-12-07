@@ -235,7 +235,7 @@ describe("the festival route layer", () => {
     expect(festivalWhere(v("odette"), hat, hat.opens)).toMatchObject({
       map: "hearthwell",
       x: 73,
-      y: 58,
+      y: 67,
       state: "standing",
     });
   });
@@ -292,7 +292,7 @@ describe("the festival route layer", () => {
     expect(festivalWhere(v("cuthbert"), f, 13 * 60)).toMatchObject({
       map: "hearthwell",
       x: 78,
-      y: 56,
+      y: 65,
     });
     expect(
       festivalWhere(v("cuthbert"), f, 13 * 60, { hallRestored: true }),

@@ -133,3 +133,28 @@ the oak. The inn and the gardener's burrow face it across the cart road.
   exit (49, 75), entry `from_sawmill` 49.5, 76.5) so its east wall stands on the bank at x 55 and
   the mill wheel (x 56 to 58) turns right against it. Ground, objects, collision and paths shifted
   one column; x 41 is grass again. The sawmill lane (y 76 to 77) still reaches the door.
+
+## Built (revision 2)
+
+### Built: B1 lots, doors and entries (2026-12-06)
+
+Branch `build/village-rev2-map`.
+
+- **Moved:** all twelve lots (shells, `lot-<id>` regions, collision footprints, door `exit`
+  markers and `from_<id>` entries) to the Lots table and `village-layout-v4.json`; the
+  `stall-yard` and `forecourt` regions; the burrows now 8 by 6. Path and grass tiles under the
+  new footprints were cleared to grass. Doors sit at lot x plus half the width (burrows door
+  x 72 of 128 px, Outpost 104 of 192, inn 120 of 240 are the same tile as the table).
+- **Followed:** the Help Wanted board (+1 x), the rain seller and trader stalls and the
+  `outpost_yard` stage marks and area (+10, +12), the mill wheel region (+12 rows, to 56, 84),
+  `villagers.json` building place tiles (door tiles) and `hw:outpost-yard`.
+- **Holding moves for B2:** the square's festival content (night market stalls and tiles, hat
+  parade counter, midwinter lanterns and starts, `square_*` stage marks, `festival-spots.json`
+  tiles in x 64 to 81, y 54 to 70) moved down 9 rows because the old square is now the inn and
+  the gardener's burrow; the cart stop moved to (74, 61) on the cart road; cosmetic tree 103
+  moved out of the library lot.
+- **Left for B2 to B4:** roads (every door opens onto grass now), river, bridges, exits, the
+  `town-square` region, avenue trees, stand-in places, villager routes. Tests: PLAN table and
+  the new positions in `tests/{hearthwell,nightmarket,festivalroutes,villagers,walkers}.test.ts`;
+  the road assertions wait on `ROADS_REV2_BUILT` in `tests/hearthwell.test.ts` (B2 sets it true).
+  `scripts/playtest/hearthwell.mjs` door tiles updated.
