@@ -1454,3 +1454,31 @@ The inn is locked: spring and winter pictures are the source, no further passes 
   now reads small over the taller wall; the repeated courses make a regular pattern on the tower;
   the door's iron bands are evenly spaced copies; the lantern halo overlaps the hood's left edge
   as before; the roof end at the tower (x 149 to 152) is a three column patch.
+
+### Built: OU2b shape pass (2026-12-06)
+
+- **Files:** `art-source/objects/outpost2-shape-pass.py` (new, rerunnable record; reads
+  `outpost-ou2.png` and `outpost-ou2-winter.png`, the OU2 pictures kept as the record) writes
+  `outpost.png` and `outpost-winter.png`, still 192 by 224, anchor and sheet unchanged.
+  `outpost2-seed.py` is `FROZEN = True`. `npm run art:export` changed only `art/buildings/*`.
+- **Roof:** redrawn deeper, ridge row 100 (was 118), eave unchanged, so 54 rows of tile courses
+  (was 36) on the same colours, tab style and hips; the picture needed no more rows (open air
+  above). The right end is clipped clean at x 152 and the tower's edge line runs down to the roof.
+- **Window:** lintel, 3 px shutters, 14 px glass in two lights of six with a 2 px mullion and a
+  transom, a projecting sill, fresh wall courses round it.
+- **Tower:** stone re-laid in rows 41 to 78 and 157 to 218: course heights 5 to 7, block widths 5
+  to 13, joints that never line up with the course below, per block shade breaks, some chipped
+  blocks. The rows round the tower window and slits (80 to 155) are untouched.
+- **Door:** three iron bands (arch, middle, foot) in place of four, with hinge straps (a thick
+  plate and rivet at each outer edge, tapering inward).
+- **Halo:** the amber lantern halo is trimmed off the hood side (and the stray strip at x 84).
+- **Winter:** same changes, a drifted roof by the OU1b rules, snow on the new sill and the tower
+  window ledge.
+- **Judgement:** the news board and the lantern were not raised. The board centre is 31 px over the
+  ground and the lantern 32 px, already the 31 px human's head top, so raising them would put them
+  over people's heads.
+- **Review pictures (not committed):** `art-source/build/review/ou2b-keyframe-people.png` (the
+  frame at 2x; the two figures are pasted from `ou2-keyframe-people.png`, so the frame is a
+  few px off the OU2 crop) and `ou2b-outpost-winter-2x.png` (winter palette applied).
+- **Left:** the stone rows 80 to 155 of the tower keep the old regular courses; the horn sign
+  still floats on the roof's lower courses.

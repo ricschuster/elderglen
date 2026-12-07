@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import px  # noqa: E402
 
-FROZEN = False
+FROZEN = True
 for _s in (".png", "-winter.png"):
     if FROZEN and os.path.exists(os.path.join(HERE, "outpost" + _s)) and "--force" not in sys.argv:
         sys.exit(f"outpost{_s} exists; it is the source now (use --force to reseed)")
