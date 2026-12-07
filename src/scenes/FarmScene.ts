@@ -757,6 +757,7 @@ export class FarmScene extends Phaser.Scene {
         floor: this.floor,
         season: dateOf(day).season,
         houseTier: this.state.houseTier,
+        hallRestored: hallRestored(this.state.hall),
       },
       MAP_PASSES,
     );

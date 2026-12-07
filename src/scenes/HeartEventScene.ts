@@ -1,3 +1,4 @@
+import { hallRestored } from "../core/bundles";
 import Phaser from "phaser";
 import { audio } from "../audio/engine";
 import { isSfx } from "../core/audio";
@@ -397,6 +398,7 @@ export class HeartEventScene extends Phaser.Scene {
         outdoors: json.layers.some((l) => l.name === "objects"),
         season: dateOf(day).season,
         houseTier: this.state.houseTier,
+        hallRestored: hallRestored(this.state.hall),
       },
       MAP_PASSES,
     );

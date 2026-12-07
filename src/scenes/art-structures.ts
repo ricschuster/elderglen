@@ -20,6 +20,7 @@ import {
 } from "./ambient";
 import { paintBoundaries } from "./art-boundaries";
 import { paintCliff } from "./art-cliff";
+import { paintVillage } from "./art-village";
 import {
   FADE_ALONE_DATA,
   FADE_FOLLOW_DATA,
@@ -54,6 +55,7 @@ export const structuresPass: MapArtPass = {
     const cliff = paintCliff(env);
     for (const cell of cliff) skip.add(cell);
     for (const cell of paintBin(env)) skip.add(cell);
+    for (const cell of paintVillage(env)) skip.add(cell);
     if (skip.size === 0) stampPlaceholder(env, TILES_KEY, IDS);
     else stampRest(env, skip);
     paintBoundaries(env, cliff.size > 0);
