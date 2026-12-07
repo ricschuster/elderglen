@@ -99,3 +99,46 @@ Build in this order, each its own package:
 - **MC3 Cheaper grass tones.** After MC1 and MC2: make `paintGrassTones` and the meadow passes
   cheaper so first visits are faster too, with the picture unchanged pixel for pixel or the
   owner's look at any difference.
+
+### Built: MC1 and MC2
+
+Measured with `scripts/playtest/map-change-time.mjs` (dev server, headless Chromium, software
+GL, `PROFILE=0`), before and after on the same branch. Scene create in ms (total to first
+frame in brackets).
+
+| Change | Before | After |
+| --- | --- | --- |
+| farm to hearthwell (first) | 5180 (5860) | 4260 (4950) |
+| hearthwell to general-store | 840 (1210) | 60 (440) |
+| general-store to hearthwell | 4460 (4780) | 1480 (1770) |
+| hearthwell to farm | 2630 (3030) | 1040 (1420) |
+| farm to house | 800 (1040) | 45 (290) |
+| house to farm | 2380 (2700) | 1000 (1320) |
+| farm to hearthwell again | 4180 (4500) | 1430 (1720) |
+
+What was done:
+
+- **MC1.** `FarmScene.create` runs `maps.problems()` once per game start (a module flag), not
+  on every create. `tests/maps.test.ts` and the per map tests still call it for every map.
+  Saves about 0.7 s on every change.
+- **MC2.** The painted art is not one block: the passes mix canvas pixels with live sprites,
+  the soil layer, ambient sources and module state (`art-terrain.ts`, which another change
+  is editing), so a whole canvas could not be reused without risking a different picture.
+  Instead the slow steps that are pure functions of the map's cells are remembered, in the new
+  `src/core/mapcache.ts`: `grassZones`, `softenSunlit`, `meadowZones`, `meadowDecor`,
+  `meadowTufts` and `deepPixels`. Each key holds everything the step reads: the map id, every
+  grass (and farmland) cell, the stamp sizes, and a hash of the density, zones or mask it is
+  given. So there is nothing to invalidate by hand: a season change reuses the entry (these
+  steps do not read the season), and a tier upgrade, a restored hall, a farm edit or a
+  festival layout changes the cells and so makes a new entry. Four entries per step at most
+  (least recently used out first), about 1.6 MB each on Hearthwell, so a few tens of MB.
+  Callers get copies, so nothing can change a shared entry. Sprites, ambient, soil layer
+  and fades are rebuilt every create as before.
+- **Sameness.** A hash of every painted `mapart-*` canvas (the ground, the 88 px meadow
+  chunks) on farm and hearthwell, on the first visit and on the return, is identical between
+  the old code and the new (21 KB of hashes, byte for byte). Screenshots (whole maps, same
+  camera, old versus new and first versus return) differ in 0.1 to 1 percent of pixels in the
+  same way as two runs of the old code do (sprites, water glints, ambient motion).
+- **Left for MC3.** First visits still pay the compute (Hearthwell about 4.3 s). What remains
+  on a return (about 1.4 s) is canvas drawing (`drawImage`, texture upload) and the pond and
+  path edge shapes (`pondShapes`, `pathEdge`, `groundShape`), also pure and cacheable.
