@@ -568,3 +568,26 @@ is frozen (exits with a message, even with `--force`); the PNGs are the source. 
 crop or tree art exists for these fruits (the crops sheet has none of them), so the fruit tints
 stay on the ramps I7 chose. Open: the pomegranate crown reads a little like a beet top, the treat
 ends are busy at 8x, and the plated dishes are still wide at 1x.
+
+Package I9, the forage goods icons, structure pass (2026-12-07): all 7 icons of `items-forage`
+redrawn in the version 10 palette, top left light, a dark outline per part, 16 by 16, no ground
+shadow, written by `art-source/icons-forage-goods/forage-goods-seed.py` (one `icon-<key>.png` per
+key beside it; it refuses to overwrite without `--force`; the shape pass I9b edits the PNGs and
+then freezes it). `scripts/art/export_glimpse.py` (`forage_goods_icons`) packs them into
+`art/items/items-forage.png` with the same keys and order, on `home`, so no scene code changed.
+Forms: milk a tall glass bottle with a cream body and a `linen` cloth cap; goat milk a wide
+`wool` stoneware jug with a handle, cork, `sage` band and a cream goat tag, so the two milks
+differ by silhouette; maple syrup a squat `amber` bottle with a cork and a cream label with a red
+leaf; elderfruit a drooping cluster of dark `root` purple berries on thin `cloth` red stems; pale
+lichen a flat frilly `sage` patch over a bark twig; pondweed a green strand with five oval leaves
+and a `water` drip; truffle a dark knobbly `bark` lump with a pale marbled cut face. Review:
+`art-source/icons-forage-goods/forage-goods-review.py` writes
+`art-source/build/review/i9-forage-goods-8x.png` (old beside new) and `i9-forage-goods-1x.png`
+(1x and 3x on the slot colour). For I9b to fix: the elderfruit berries touch and merge into a
+purple mass (open gaps, a clearer drooping outline, stems visible between berries); the milk
+body is a flat beige and the glass is faint on the slot (a brighter milk, a clearer highlight
+stripe); the goat milk handle and band are heavy and the tag is busy at 1x; the lichen is
+teal grey rather than pale green and its lobes are even (a ragged frill, a clearer twig); the
+pondweed leaves are crowded, the strand is hidden and the drip is a pale smudge; the truffle's
+cut face is a flat disc (a rough face edge, finer marbling) and its warts are dots; syrup and
+milk share a bottle outline (give syrup a rounder belly).
