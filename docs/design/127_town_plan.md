@@ -275,3 +275,26 @@ Branch `build/village-rev2-map`.
   to 102) and the island avenue (rows 24 to 72), two tiles off the road edge, off lots, the
   square, doors and each other.
 - `scripts/drafts/gen-hearthwell-map.mjs` carries a header saying it is the revision 1 record.
+
+### Built: C-P1 buildings in game (2026-12-07)
+
+Branch `fix/rev2-playtests`. Rulings C1 to C7 followed as written.
+
+- **What draws where:** `src/scenes/art-village.ts` `paintVillage(env)`, called from `structuresPass`
+  beside the cottage and bin. On Hearthwell, once (the `objects` layer), each `lot-<id>` region
+  draws its picture (`glimpseKey` gives the winter sibling) with `footOrigin` at the bottom centre
+  of the lot's door tile (the door tile is read from the map on the lot's bottom row), sorted by
+  `sortDepth` of that foot row, with the cottage's canopy fade (`WOOD_CANOPY_DATA`, `FADE_ALONE_DATA`)
+  and a foot shadow. The lot's wall, roof and door shell tiles are returned so they are not stamped;
+  a lot whose picture is missing keeps its shell. Collision is untouched (it is the collision layer).
+- **Hall:** `MapArtOptions.hallRestored` (from `hallRestored(state.hall)`, passed by `FarmScene` and
+  `HeartEventScene`) picks ruined or restored. The wing's anchor stands 22 px inside the hall
+  picture's left edge, same foot row, `sortDepth - 0.001`; the forecourt lies at `DEPTH.decal`, its
+  anchor at the bottom centre of the `forecourt` region, on the hall door column.
+- **Deviation:** `drawRooms` (`farm-draw.ts`) grey washed every non-forage region, so each `lot-*`
+  region and `forecourt` showed as a grey rectangle behind its picture; those regions are now skipped.
+- **Check:** `scripts/playtest/village-ingame.mjs <out> [season] [hall]`; shots in
+  `art-source/build/review/village-ingame/` (spring, winter, hall restored).
+- **Follow-ups:** the ground under the lots and streets is still the placeholder ground art, and
+  winter ground stays green; no fade checked by hand behind the tall hall and Outpost; package 2
+  (bridges, well, stall, fences, wheel) is not built.
