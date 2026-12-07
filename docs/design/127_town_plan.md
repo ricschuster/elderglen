@@ -464,3 +464,30 @@ square beside the mock's).
   stumps, lamps) are not placed. In winter the earth sheet is the pale grey-blue "trodden" one with
   a brown rim, so roads read as slush with a clear outline, lower in contrast than Stardew's
   brown paths; a browner winter tint is a later ask if the owner wants it.
+
+### Built: RV rivers (2026-12-07)
+
+Branch `fix/rev2-playtests`. Rulings RV1 to RV5. Data only: tile edits to the `ground` and
+`collision` layers of `hearthwell.json` (775 tiles; text substitution, Prettier clean), the
+`broken-bridge` region and tests. The pond and river edge painter derives its outlines from the
+water tiles, so no region marker needed a change other than `broken-bridge`.
+
+- **Left arm:** 6 to 8 wide (x 54 to 65 across its bends); bends in rows 0 to 40 (left to x 54
+  around rows 18 to 30, east to x 65 near the top), eases through rows 48 to 57 (6 wide). Exactly
+  x 56 to 62 for each deck and 2 rows each side (rows 42 to 48, 58 to 64, 83 to 94, the last also
+  keeps the mill wheel region in water).
+- **Right arm:** 10 to 11 wide (was 5), x 104 to 118 across its bends. Right bank never passes
+  x 118, so the Ring 2 exit column (x 119) stays dry. It bends west in rows 0 to 48 and 79 to 99.
+  `broken-bridge` is now (109, 60, 10, 5).
+- **Joined river:** rows 100 to 106 run west to east with a south bank that bulges to row 107,
+  then curves into the outflow; the east bank eases from x 118 to 115. The south edge (row 109)
+  is x 104 to 115 (12 wide, was 10), at least as wide as the right arm.
+- **Kept straight because of RV4:** the left arm rows 64 to 82 (lots on both banks at x 55 and
+  x 63, the sawmill wall and the lane rows), only a 1 tile drift; the right arm rows 50 to 78
+  (stall yard, Orders and hall lots stand on x 108, so it stays x 109 to 118; this run is longer
+  than 15 rows). Nothing else moved: no lot, road, exit, festival spot, prop, service, stage mark or
+  route tile became water (checked by script against every layer and marker).
+- **Tests:** `tests/hearthwell.test.ts` river tests rewritten: the arm is one run 6 to 8 wide,
+  straight at the decks, the east arm one run 10 to 12 wide with x 119 dry and x 109 to 118 for rows
+  50 to 78, the south edge x 104 to 115, `broken-bridge` 10 by 5.
+- **Review shots:** `art-source/build/review/village-rivers/`.

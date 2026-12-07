@@ -44,16 +44,29 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
     expect(mapFiles["hearthwell"]).toBeDefined();
   });
 
-  it("has a straight 7 wide main arm, unbroken but for the three revision 2 bridges (note 127)", () => {
+  it("has a meandering 6 to 8 wide main arm, straight at the three revision 2 bridges (note 127, RV1 and RV3)", () => {
     const bridges = ["bridge-north", "bridge-middle", "bridge-south"].map(
       region,
     );
     const rows = new Set(bridges.flatMap((b) => inside(b).map(([, y]) => y)));
-    for (let y = 0; y < 94; y++)
+    // Straight at each crossing: x 56 to 62 for the deck rows and 2 rows each side (RV3).
+    const straight = new Set<number>();
+    for (const y of rows) for (let d = -2; d <= 2; d++) straight.add(y + d);
+    const widths = new Set<number>();
+    for (let y = 0; y < 94; y++) {
+      let n = 0;
+      for (let x = 50; x <= 70; x++) if (town.isWater(x, y)) n++;
+      if (rows.has(y)) expect(n).toBe(0);
+      else widths.add(n);
       for (let x = 56; x <= 62; x++) {
-        expect(town.isWater(x, y)).toBe(!rows.has(y));
+        if (straight.has(y)) expect(town.isWater(x, y)).toBe(!rows.has(y));
         if (rows.has(y)) expect(town.isBlocked(x, y)).toBe(false);
       }
+    }
+    // Every row is one run 6 to 8 tiles wide (a bend never splits it) and it does bend.
+    expect(Math.min(...widths)).toBeGreaterThanOrEqual(6);
+    expect(Math.max(...widths)).toBeLessThanOrEqual(8);
+    expect(widths.size).toBeGreaterThan(1);
     expect(bridges.map((b) => [b.w, b.h])).toEqual([
       [7, 3],
       [7, 3],
@@ -65,10 +78,10 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
       for (const [x, y] of inside(b)) expect(town.isPath(x, y)).toBe(true);
     // The old north bridge (rows 29 to 31) and the old 5 row deck are gone.
     for (const y of [29, 30, 31, 63, 64])
-      for (let x = 56; x <= 62; x++) expect(town.isWater(x, y)).toBe(true);
+      expect(town.isWater(59, y)).toBe(true);
     // Land on both sides of the arm, so the bridges are the only crossings.
-    expect(town.isWater(55, 10)).toBe(false);
-    expect(town.isWater(63, 10)).toBe(false);
+    expect(town.isWater(53, 10)).toBe(false);
+    expect(town.isWater(70, 10)).toBe(false);
   });
 
   it("bends the main arm once, east, under the festival green", () => {
@@ -78,21 +91,32 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
     for (let x = 69; x <= 113; x++) {
       expect(town.isWater(x, 100)).toBe(true);
       expect(town.isWater(x, 106)).toBe(true);
-      expect(town.isWater(x, 99)).toBe(x >= 109);
     }
+    // The row above the bend is land between the arms.
+    for (let x = 70; x <= 105; x++) expect(town.isWater(x, 99)).toBe(false);
     const green = region("festival-green");
     expect([green.w, green.h]).toEqual([36, 22]);
     for (const [x, y] of inside(green)) expect(town.isWater(x, y)).toBe(false);
   });
 
-  it("has a 5 wide east arm whose broken bridge is still water", () => {
-    for (let y = 0; y < 100; y++) {
-      for (let x = 109; x <= 113; x++) expect(town.isWater(x, y)).toBe(true);
-      expect(town.isWater(108, y)).toBe(false);
-      expect(town.isWater(114, y)).toBe(false);
-    }
+  it("has a 10 to 11 wide meandering east arm whose broken bridge is still water (note 127 RV2)", () => {
     const broken = region("broken-bridge");
-    expect([broken.x, broken.y, broken.w, broken.h]).toEqual([109, 60, 5, 5]);
+    expect([broken.x, broken.y, broken.w, broken.h]).toEqual([109, 60, 10, 5]);
+    const lefts = new Set<number>();
+    for (let y = 0; y < 100; y++) {
+      const xs = [];
+      for (let x = 95; x < 120; x++) if (town.isWater(x, y)) xs.push(x);
+      // One unbroken run, 10 to 12 wide, never on the Ring 2 exit column (x 119).
+      expect(xs[xs.length - 1]! - xs[0]! + 1).toBe(xs.length);
+      expect(xs.length).toBeGreaterThanOrEqual(10);
+      expect(xs.length).toBeLessThanOrEqual(12);
+      expect(town.isWater(119, y)).toBe(false);
+      lefts.add(xs[0]!);
+      // Straight at the broken bridge (rows 58 to 64) and between the lots.
+      if (y >= 50 && y <= 78)
+        expect([xs[0], xs[xs.length - 1]]).toEqual([109, 118]);
+    }
+    expect(lefts.size).toBeGreaterThanOrEqual(4);
     for (const [x, y] of inside(broken)) expect(town.isWater(x, y)).toBe(true);
   });
 
@@ -119,7 +143,9 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
     expect(seen.has("111,99")).toBe(true);
     const edge = [];
     for (let x = 0; x < 120; x++) if (town.isWater(x, 109)) edge.push(x);
-    expect(edge).toEqual([104, 105, 106, 107, 108, 109, 110, 111, 112, 113]);
+    expect(edge).toEqual([
+      104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115,
+    ]);
   });
 
   it("keeps each street and avenue on the paths layer (revision 2 earth tracks)", () => {
