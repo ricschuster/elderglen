@@ -591,3 +591,20 @@ teal grey rather than pale green and its lobes are even (a ragged frill, a clear
 pondweed leaves are crowded, the strand is hidden and the drip is a pale smudge; the truffle's
 cut face is a flat disc (a rough face edge, finer marbling) and its warts are dots; syrup and
 milk share a bottle outline (give syrup a rounder belly).
+
+Package I9b, the forage goods icons, shape pass (2026-12-07): 6 of the 7 icons edited by hand
+(a one-off px script in scratch space), judged at 8x and at 1x on the slot colour; maple syrup
+kept. Elderfruit is five round outlined berries with a light glint each and open gaps, hung on a
+red stem fan from one stalk. Milk has a dark outline, a light glass rim and highlight stripe on
+the left and a whiter cream body with a shade side. Goat milk is a wide stoneware jug with a
+closed loop handle and a plain `sage` band; the tag is gone, so it differs from the milk bottle
+by silhouette. Pale lichen is a pale grey green and greige frilly patch with scalloped lobes over
+a bark twig (`sage` pale tone with `wool` shade, so no longer teal). Pondweed is a stem with
+three clear pointed leaves and a crisp `water` drop with a glint. Truffle is a darker knobbly
+lump with a shaded rind round a marbled cream cut face. `forage-goods-seed.py` is frozen (exits
+with a message, even with `--force`); the PNGs are the source. `items-forage` repacked with
+`forage_goods_icons` only. Review: `forage-goods-review.py --seed-rev HEAD` (HEAD being the I9
+commit) writes `art-source/build/review/i9b-forage-goods-8x.png` (I9 left, pass right) and
+`i9b-forage-goods-1x.png`. Open: the pondweed leaves are still flat bars at 8x, the truffle face
+marbling is fine grained and may read as noise, the lichen is close to the milk glass in tone,
+and syrup still shares the milk bottle outline.
