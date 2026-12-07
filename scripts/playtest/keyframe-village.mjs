@@ -907,8 +907,9 @@ const report = await p.evaluate(
       KF_BRIDGE === "arch" &&
       g.textures.exists("bridge-arch-spring")
     ) {
-      // BR4: the stone humpback from the game's sheet, 128 by 124, foot 108 below y 958.
-      place("bridge-arch-spring", 59.5 * 16, 958 + 108).setDepth(
+      // BR4: the stone humpback from the game's sheet (now 128 by 92 with the 3 row deck, BD2;
+      // this old plan's 5 row road no longer fits it), foot 76 below y 958.
+      place("bridge-arch-spring", 59.5 * 16, 958 + 76).setDepth(
         DEPTH.decal + 1,
       );
       bridge = true;
@@ -923,46 +924,12 @@ const report = await p.evaluate(
           .filter((r) => r.x <= 56 && r.x + r.w >= 63 && r.h <= 4)
           .map((r) => r.y * 16 - 2)
       : [44 * 16 - 2, 90 * 16 - 2];
-    // KF_LAYOUT: the roads are 3 rows now, so the humpback's deck is cut down from 80 px of
-    // road to 48: picture rows 28 to 59 (deck only, right across) are taken out, 128 by 92.
-    let archKey = "bridge-arch-spring";
-    if (L && g.textures.exists(archKey)) {
-      const fr = g.textures.getFrame(archKey);
-      const src = fr.source.image;
-      const cv = document.createElement("canvas");
-      cv.width = fr.cutWidth;
-      cv.height = fr.cutHeight - 32;
-      const c2 = cv.getContext("2d");
-      c2.drawImage(
-        src,
-        fr.cutX,
-        fr.cutY,
-        fr.cutWidth,
-        28,
-        0,
-        0,
-        fr.cutWidth,
-        28,
-      );
-      c2.drawImage(
-        src,
-        fr.cutX,
-        fr.cutY + 60,
-        fr.cutWidth,
-        fr.cutHeight - 60,
-        0,
-        28,
-        fr.cutWidth,
-        fr.cutHeight - 60,
-      );
-      g.textures.addCanvas("kf-bridge-arch-3", cv);
-      archKey = "kf-bridge-arch-3";
-    }
+    // BD2: the humpback picture itself has the 3 row earth deck now (128 by 92, foot 76 below
+    // the road's top edge), so nothing is cut here.
+    const archKey = "bridge-arch-spring";
     if (TIGHT && g.textures.exists(archKey))
       for (const top of tops)
-        place(archKey, 59.5 * 16, top + (L ? 76 : 108)).setDepth(
-          DEPTH.decal + 1,
-        );
+        place(archKey, 59.5 * 16, top + 76).setDepth(DEPTH.decal + 1);
     // Square furniture from the game's own pictures: two lamp posts at the bridge end and by
     // the hall road, a water butt at the library's corner.
     // KF_PLAN=tight: lamps at both bridge ends and the square's east corners, two benches

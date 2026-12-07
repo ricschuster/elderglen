@@ -215,9 +215,10 @@ BUILDINGS = [
     # Note 125 BR1: the timber road bridge for the village's middle crossing
     # (bridge-road-seed.py), anchored at the bottom centre; winter sibling by source().
     ("bridge-road-spring", "objects/bridge-road.png", (64, 91)),
-    # Note 125 BR4: the stone humpback bridge (bridge-arch-seed.py, the BR3 B2 pick), 128 by
-    # 124, anchored at the bottom centre; winter sibling by source().
-    ("bridge-arch-spring", "objects/bridge-arch.png", (64, 123)),
+    # Note 125 BR4, note 126 BD2: the stone humpback bridge (bridge-arch-seed.py, the BR3 B2 pick,
+    # redrawn with a 3 row earth deck by bridge-arch3-seed.py for town plan revision 2), 128 by
+    # 92, anchored at the bottom centre; winter sibling by source().
+    ("bridge-arch-spring", "objects/bridge-arch.png", (64, 91)),
     # Note 126 LT1: the Long Table (long-table-seed.py), the village hall in its two states,
     # 288 by 212, anchored at the bottom centre (the door's foot); winter siblings by source().
     # Note 126 IN1, IN2: the inn and kitchen (inn-seed.py, trimmed by inn2-trim.py for town plan

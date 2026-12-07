@@ -1231,6 +1231,35 @@ the other Brimmer mounds.
   - The picture overhangs the 6 row lot by 32 px to the north; the lot needs no change but the
     street north of it is covered by the hill.
 
+### Built: BD2 arch bridge with a 3 row earth deck (2026-12-06)
+
+- **Ruling:** note 127 "Roads" (revision 2): roads are earth tracks at most 3 rows wide, one
+  stone arch bridge shape over every inner crossing. The handoff said the 3 row deck was only a
+  cut in the mock; the art now carries it.
+- **Files:** `art-source/objects/bridge-arch3-seed.py` (new, rerunnable) reads
+  `bridge-arch-br4b.png` and `bridge-arch-br4b-winter.png` (the approved BR4b pictures, kept as
+  the record) and writes `bridge-arch.png` and `bridge-arch-winter.png`, now 128 by 92 (was 124).
+  32 deck rows are cut out of every column, along the hump, so the road between the parapets is
+  48 px (3 rows) and the arch, wing walls, coping and moss are untouched. The old
+  `bridge-arch-seed.py` stays frozen. Anchor (64, 91); `bridge-arch-spring` in
+  `scripts/art/export_glimpse.py` follows, and `npm run art:export` changed only
+  `art/buildings/*.png`.
+- **Deck:** the sand ramp is replaced by the road painter's packed earth (the earth ground tile:
+  mostly dirt 2, earth 0 and 1 flecks), a few light dirt 3 specks at the crest, a darker row under
+  the far parapet and one at the near coping; the stone pebbles stay. In the frame the deck meets
+  the earth road with no seam. Winter is the same cut; its snow on the deck edges stays.
+- **Key frame:** `scripts/playtest/keyframe-village.mjs` no longer cuts the picture in page; it
+  places the picture itself (foot 76 below the road's top edge, as the cut copy was). The old
+  non-layout plans (5 row road) no longer fit the bridge; they are not used.
+- **Review pictures (not committed):** `art-source/build/review/bd2-keyframe-people.png` (the
+  cart road bridge with a human and a Brimmer at 2x on the deck, `village-layout-v4.json`,
+  earth roads; the figures are the game's own layers, front frame) and
+  `bd2-bridge-winter-2x.png` (winter picture raw on snow, before the winter palette).
+- **Rough spots for BD2b:** the deck is 21 rows between parapets so it reads shallow beside the
+  tall arch face; the far parapet face is 4 rows and the near coping hides little of the deck;
+  the deck speckle is random, not worn into a track; the cut leaves the wing walls and moss as
+  they were.
+
 ### Built: BR2 retired couple's burrow, standing room (2026-12-06)
 
 - **Ruling:** ruling 6, last paragraph: the owner approved BY2c as the direction for all three home
