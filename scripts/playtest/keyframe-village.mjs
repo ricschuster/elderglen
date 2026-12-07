@@ -783,12 +783,12 @@ const report = await p.evaluate(
         ui.ignore(sh);
       }
       // BR1: the retired couple's burrow on its lot (note 127: 64, 80, 6 by 5), door tile (67, 84),
-      // foot on row 85. The picture is 96 wide (the lot) with its door at x 56, so it is centred
-      // on the door tile's centre (x 67 * 16 + 8). A soft foot shadow under the house (20 to 92).
+      // foot on row 85. The picture is 128 wide with its door at x 72, so its door is on
+      // the door tile's centre (x 67 * 16 + 8). A soft foot shadow under the house (20 to 92).
       if (g.textures.exists("burrow-retired-spring")) {
-        place("burrow-retired-spring", 67 * 16 + 8, 85 * 16, 0);
+        place("burrow-retired-spring", 67 * 16 + 8, 85 * 16, 0).setOrigin(72 / 128, 1);
         const cv = document.createElement("canvas");
-        cv.width = 96;
+        cv.width = 128;
         cv.height = 8;
         const cx = cv.getContext("2d");
         for (let u = 20; u <= 92; u++) {
@@ -802,7 +802,7 @@ const report = await p.evaluate(
         }
         g.textures.addCanvas("kf-burrow-retired-shadow", cv);
         const sh = s.add
-          .image(67 * 16 + 8 - 56, 85 * 16, "kf-burrow-retired-shadow")
+          .image(67 * 16 + 8 - 72, 85 * 16, "kf-burrow-retired-shadow")
           .setOrigin(0, 0)
           .setDepth(DEPTH.decal + 0.5);
         ui.ignore(sh);
