@@ -51,6 +51,7 @@ const KF_HALL = process.env.KF_HALL === "restored" ? "restored" : "ruined";
 // KF_CAM=burrowyoung moves it to the young adults' burrow (lot x 35 to 40, y 55 to 59, door (38, 59)).
 // KF_CAM=burrowgardener moves it to the gardener's burrow (lot x 66 to 71, y 24 to 28, door (69, 28)).
 // KF_CAM=burrowretired moves it to the retired couple's burrow (lot x 64 to 69, y 80 to 84, door (67, 84)).
+// KF_CAM=square moves it to the square's middle (lot x 64 to 86, y 63 to 76).
 // KF_CAM=inn moves it to the inn (lot x 65 to 78, y 44 to 53) on the square's north edge.
 // KF_CAM=all frames the whole map (120 by 110 tiles) with every building picture on its lot,
 // no HUD, one screen pixel a world pixel (a larger window never reaches the farm scene; scale
@@ -72,29 +73,31 @@ const VIEW = ALL
 const CENTRE =
   process.env.KF_CAM === "hall"
     ? [1368, 210]
-    : process.env.KF_CAM === "inn"
-      ? [1160, 820]
-      : process.env.KF_CAM === "outpost"
-        ? [1640, 890]
-        : process.env.KF_CAM === "library"
-          ? [352, 400]
-          : process.env.KF_CAM === "healer"
-            ? [800, 1312]
-            : process.env.KF_CAM === "store"
-              ? [784, 896]
-              : process.env.KF_CAM === "hatter"
-                ? [368, 896]
-                : process.env.KF_CAM === "smithy"
-                  ? [712, 400]
-                  : process.env.KF_CAM === "sawmill"
-                    ? [784, 1136]
-                    : process.env.KF_CAM === "burrowyoung"
-                      ? [608, 920]
-                      : process.env.KF_CAM === "burrowgardener"
-                        ? [1112, 440]
-                        : process.env.KF_CAM === "burrowretired"
-                          ? [1080, 1300]
-                          : [960, 970];
+    : process.env.KF_CAM === "square"
+      ? [1200, 1100]
+      : process.env.KF_CAM === "inn"
+        ? [1160, 820]
+        : process.env.KF_CAM === "outpost"
+          ? [1640, 890]
+          : process.env.KF_CAM === "library"
+            ? [352, 400]
+            : process.env.KF_CAM === "healer"
+              ? [800, 1312]
+              : process.env.KF_CAM === "store"
+                ? [784, 896]
+                : process.env.KF_CAM === "hatter"
+                  ? [368, 896]
+                  : process.env.KF_CAM === "smithy"
+                    ? [712, 400]
+                    : process.env.KF_CAM === "sawmill"
+                      ? [784, 1136]
+                      : process.env.KF_CAM === "burrowyoung"
+                        ? [608, 920]
+                        : process.env.KF_CAM === "burrowgardener"
+                          ? [1112, 440]
+                          : process.env.KF_CAM === "burrowretired"
+                            ? [1080, 1300]
+                            : [960, 970];
 // Each frame gets its own browser: the first visit to a map seeds its trees into the save,
 // so the target's map edits must come before the target's first visit.
 let b;
@@ -1004,6 +1007,22 @@ const report = await p.evaluate(
             ["water-butt-spring", 46 * 16 + 10, 59 * 16 + 14],
           ])
       if (g.textures.exists(k)) place(k, x, y, 12);
+
+    // SQ1: the square's own props (well, market stall, a fence section along its south edge),
+    // from the game's sheet; the foot shadow widths are the pictures' bodies.
+    if (sqL) {
+      const sqProps = [
+        ["well-spring", (sqL.x + 4.5) * 16, (sqL.y + 5) * 16, 28],
+        ["stall-spring", (sqL.x + sqL.w - 4) * 16, (sqL.y + 5) * 16, 40],
+      ];
+      const fy = (sqL.y + sqL.h - 1) * 16;
+      const fx = (sqL.x + 3) * 16 + 8;
+      ["left", "mid", "mid", "mid", "mid", "mid", "right"].forEach((part, n) =>
+        sqProps.push([`fence-sq-${part}-spring`, fx + n * 16, fy, 0]),
+      );
+      for (const [k, x, y, w] of sqProps)
+        if (g.textures.exists(k)) place(k, x, y, w);
+    }
 
     // K5: the tree clumps. The village's trees do not reach the farm's tree drawing from
     // page JS (it draws the trees of the farm's world on the farm), so the same pictures are

@@ -1594,3 +1594,22 @@ The inn is locked: spring and winter pictures are the source, no further passes 
 - **Note 77:** a pointer to note 127 for the town plan.
 - **Review picture (not committed):** `art-source/build/review/fx1-fixes.png` (before left, after
   right, 4x; spring and winter where changed).
+
+### Built: SQ1 square props (2026-12-06)
+
+- **Files:** `art-source/objects/well-seed.py`, `stall-seed.py` and `fence-square-seed.py` (new,
+  rerunnable) write `well.png` (32 by 40, foot (16, 39)), `stall.png` (48 by 48, foot (24, 47)) and
+  `fence-sq-left`, `-mid`, `-right` and `-post` (16 by 24, built from `fence-rail.png` and
+  `fence-post-v2.png`, the village fence's own timber). Home palette; winter is the palette variant.
+  The six are keys `well-spring`, `stall-spring` and `fence-sq-<part>-spring` in the buildings sheet
+  (`scripts/art/export_glimpse.py`, anchors at the bottom centre; `npm run art:export` changed only
+  `art/buildings/*`).
+- **Well:** stone ring with courses over dark water, two timber posts, a windlass with crank, rope and
+  a banded bucket, a small thatch gable. **Stall:** four timber posts, a sage and linen striped awning
+  with a scalloped valance, a plank counter with a basket of apples, a cheese, two jars and a sack.
+- **Key frame:** `keyframe-village.mjs` places the well, the stall and a 7 piece fence section along
+  the square's south edge (layout runs only), and `KF_CAM=square` frames the square.
+- **Review pictures (not committed):** `art-source/build/review/sq1-square-people.png` (a human and a
+  Brimmer by the well and the stall, 2x), `sq1-props-winter-3x.png` and `sq1-props-3x.png`.
+- **Left for the shape pass (SQ1b):** the well ring reads small and flat, the fence ends repeat the
+  rail's edge outline at each seam, the stall's goods are a few pixels each. Not yet in the map data.

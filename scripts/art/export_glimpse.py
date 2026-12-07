@@ -260,6 +260,14 @@ BUILDINGS = [
     # BG2: redrawn 128 by 128 (standing room, ruling 6), anchored at the door's foot step (72, 127);
     # winter sibling by source().
     ("burrow-gardener-spring", "objects/burrow-gardener.png", (72, 127)),
+    # Note 126 SQ1: the square's props (well-seed.py, stall-seed.py, fence-square-seed.py),
+    # each anchored at its bottom centre; the fence pieces are 16 by 24 and tile left, mid, right.
+    ("well-spring", "objects/well.png", (16, 39)),
+    ("stall-spring", "objects/stall.png", (24, 47)),
+    ("fence-sq-left-spring", "objects/fence-sq-left.png", (8, 23)),
+    ("fence-sq-mid-spring", "objects/fence-sq-mid.png", (8, 23)),
+    ("fence-sq-right-spring", "objects/fence-sq-right.png", (8, 23)),
+    ("fence-sq-post-spring", "objects/fence-sq-post.png", (8, 23)),
     ("long-table-ruined-spring", "objects/long-table-ruined.png", (144, 211)),
     ("long-table-restored-spring", "objects/long-table-restored.png", (144, 211)),
     # Note 126 LT2: the granary wing (long-table-wing-seed.py), 80 by 108, anchored at the
