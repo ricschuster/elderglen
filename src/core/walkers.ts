@@ -71,7 +71,7 @@ const AREA_MAPS = new Set(
     .map((a) => a.map)
     .filter((m): m is string => m !== null),
 );
-const EDGES = data.edges as Record<string, Record<string, string>>;
+const EDGES = data.edges as Record<string, Record<string, string | string[]>>;
 
 const areaOf = (place: string): string => place.split(":")[0]!;
 const roadArea = (id: string): string => id.slice("road:".length);
@@ -91,21 +91,27 @@ function doorInfo(interior: string): { inner: Node; outer: Node } | undefined {
 }
 
 /** Where the road between two areas meets a map: the edge entry on `area`'s map. */
-function edgeNode(area: string, other: string): Node | undefined {
-  const name = EDGES[area]?.[other];
+function edgeNodes(area: string, other: string): Node[] {
+  const v = EDGES[area]?.[other];
   const map = AREAS[area]?.map;
-  const e = name && map ? maps.get(map).entry(name) : undefined;
-  return e && map ? { map, x: e.x, y: e.y } : undefined;
+  if (!v || !map) return [];
+  const out: Node[] = [];
+  for (const name of Array.isArray(v) ? v : [v]) {
+    const e = maps.get(map).entry(name);
+    if (e) out.push({ map, x: e.x, y: e.y });
+  }
+  return out;
 }
 
 /** The edge of the map a person at area `here` uses to take the road `road:<x>`. */
-function roadEdge(here: string, roadId: string): Node | undefined {
+function roadEdges(here: string, roadId: string): Node[] {
   const road = roadArea(roadId);
   // The farm's two roads: the forest path, and Hearthwell (which the rest of the roads run through).
-  if (here === "farm") return edgeNode("farm", road === "forest" ? road : "hw");
+  if (here === "farm")
+    return edgeNodes("farm", road === "forest" ? road : "hw");
   // `road:hw` is the road between the farm and the village (a spouse's walk to work, note 84).
-  if (here === "hw") return edgeNode("hw", road === "hw" ? "farm" : road);
-  return here === road ? edgeNode(road, "hw") : undefined;
+  if (here === "hw") return edgeNodes("hw", road === "hw" ? "farm" : road);
+  return here === road ? edgeNodes(road, "hw") : [];
 }
 
 const pathCache = new Map<string, readonly Node[] | null>();
@@ -132,7 +138,11 @@ function walk(a: Node, b: Node): readonly Node[] | null {
 
 const isInterior = (p: Place): boolean => !!p.map && !AREA_MAPS.has(p.map);
 
-/** Every tile from place `a` to place `b`, or undefined (no route, or a crossing the walker does not cover). */
+/**
+ * Every tile from place `a` to place `b`, or undefined (no route, or a crossing the walker does not
+ * cover). A road with several edge entries on the map (Hearthwell's two Mountain exits) is taken at
+ * whichever gives the shortest walk.
+ */
 export function routeBetween(
   a: Place,
   aId: string,
@@ -140,23 +150,40 @@ export function routeBetween(
   bId: string,
 ): Node[] | undefined {
   if (a.transit && b.transit) return undefined;
+  const edges = a.transit
+    ? roadEdges(areaOf(bId), aId)
+    : b.transit
+      ? roadEdges(areaOf(aId), bId)
+      : [undefined];
+  let best: Node[] | undefined;
+  for (const edge of edges) {
+    const r = routeVia(a, b, edge);
+    if (r && (!best || r.length < best.length)) best = r;
+  }
+  return best;
+}
+
+/** One route, with the transit end (if any) at `edge`. */
+function routeVia(
+  a: Place,
+  b: Place,
+  edge: Node | undefined,
+): Node[] | undefined {
   let from: Node;
   let target: Node;
   let fromInner = false;
   let toInner = false;
   if (a.transit) {
-    const e = roadEdge(areaOf(bId), aId);
-    if (!e) return undefined;
-    from = e;
+    if (!edge) return undefined;
+    from = edge;
   } else {
     if (a.map === null) return undefined;
     from = { map: a.map, x: a.x, y: a.y };
     fromInner = isInterior(a);
   }
   if (b.transit) {
-    const e = roadEdge(areaOf(aId), bId);
-    if (!e) return undefined;
-    target = e;
+    if (!edge) return undefined;
+    target = edge;
   } else {
     if (b.map === null) return undefined;
     target = { map: b.map, x: b.x, y: b.y };

@@ -556,3 +556,20 @@ smooths the one tile steps, so no art changed.
   x 100).
 - **Review shots:** `art-source/build/review/village-banks/` (spring: the left arm by the square,
   the joined river west and east).
+
+### Built: W1 walkers take the nearer Mountain exit (2026-12-07)
+
+Branch `feat/banks-grass-speed`. A villager leaving Hearthwell for the Mountain (or the quarry or the
+mines, which run through the Mountain road), or arriving from it, now takes whichever of
+`from_mountain` (52, 3) and `from_mountain_hall` (73, 3) gives the shorter walk. On the Mountain map
+the same holds for `from_hearthwell` and `from_hearthwell_hall`.
+
+- **Data:** an `edges` value in `src/content/walkers.json` is a name or a list of names.
+- **Code:** `routeBetween` in `src/core/walkers.ts` routes through each candidate edge and keeps the
+  route with the fewest tiles (paths are cached by `walk`).
+- **Pairing:** the road stop is off every map, so the leg that leaves one map and the leg that
+  arrives on the other are built separately. Each map picks its own nearer edge, so a person who
+  leaves by the hall road may appear at the Mountain's west entry. Pairing would need a larger
+  change (a remembered exit per road stop).
+- **Tests:** `tests/walkers.test.ts`, "the two Mountain exits" (east and west leaving, arriving,
+  and the Mountain side).
