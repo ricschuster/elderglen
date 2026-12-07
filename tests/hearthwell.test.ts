@@ -329,7 +329,7 @@ describe("the Hearthwell shell (note 77, #645)", () => {
       y: 66,
     });
     expect(maps.get("delta").entry("from_hearthwell")).toMatchObject({
-      x: 69,
+      x: 33,
       y: 3,
     });
     expect(maps.get("farm").entry("from_hearthwell")).toBeDefined();

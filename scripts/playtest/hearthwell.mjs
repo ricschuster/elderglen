@@ -223,7 +223,7 @@ await door(60, 68, "down", "hearthwell", "the Mountain's hall Hearthwell exit");
 
 // Out by the delta exit and back.
 await door(32, 108, "down", "delta", "the delta exit");
-await door(69, 1, "up", "hearthwell", "the delta's Hearthwell exit");
+await door(33, 1, "up", "hearthwell", "the delta's Hearthwell exit");
 
 // Home by the west exit.
 await door(1, 61, "left", "farm", "the Farm exit");
