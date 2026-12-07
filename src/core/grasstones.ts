@@ -39,7 +39,6 @@ export function zoneNoise(
   const salt = stringSalt(mapId);
   octaves.forEach(([size, weight], k) => {
     const s = (salt + k * 977) >>> 0;
-    const lat = (a: number, b: number) => variantHash(a, b, s) / 0xffffffff;
     const ix = new Int32Array(w);
     const tx = new Float64Array(w);
     for (let x = 0; x < w; x++) {
@@ -48,17 +47,35 @@ export function zoneNoise(
       const t = u - ix[x]!;
       tx[x] = t * t * (3 - 2 * t);
     }
+    // The lattice values of the two lattice rows around a pixel row (the variants hash
+    // of each lattice point, made once per lattice row, not four times per pixel).
+    const a0 = ix[0]!;
+    const span = ix[w - 1]! + 2 - a0;
+    let row0 = new Float64Array(span);
+    let row1 = new Float64Array(span);
+    const fill = (row: Float64Array, b: number) => {
+      for (let a = 0; a < span; a++)
+        row[a] = variantHash(a + a0, b, s) / 0xffffffff;
+    };
+    let at = NaN;
     for (let y = 0; y < h; y++) {
       const v = (y + 0.5) / CELL / size!;
       const iy = Math.floor(v);
       let ty = v - iy;
       ty = ty * ty * (3 - 2 * ty);
+      if (iy !== at) {
+        if (iy === at + 1) [row0, row1] = [row1, row0];
+        else fill(row0, iy);
+        fill(row1, iy + 1);
+        at = iy;
+      }
+      const o = y * w;
       for (let x = 0; x < w; x++) {
-        const a = ix[x]!;
+        const a = ix[x]! - a0;
         const t = tx[x]!;
-        const top = lat(a, iy) * (1 - t) + lat(a + 1, iy) * t;
-        const bot = lat(a, iy + 1) * (1 - t) + lat(a + 1, iy + 1) * t;
-        out[y * w + x]! += weight! * (top * (1 - ty) + bot * ty);
+        const top = row0[a]! * (1 - t) + row0[a + 1]! * t;
+        const bot = row1[a]! * (1 - t) + row1[a + 1]! * t;
+        out[o + x]! += weight! * (top * (1 - ty) + bot * ty);
       }
     }
   });
@@ -73,14 +90,88 @@ export function quantileSorted(sorted: ArrayLike<number>, q: number): number {
   return sorted[lo]! + (sorted[hi]! - sorted[lo]!) * (pos - lo);
 }
 
-/** The values of `a` at the pixels where `on` is set, sorted ascending. */
-function sortedOn(a: Float64Array, on: Uint8Array): Float64Array {
+/**
+ * `quantileSorted` of the values of `a` at the pixels where `on` is set, for each of
+ * `qs`, without sorting them all: the two values each quantile reads are found by
+ * selection (note 128, MC3), so the results are exactly those of a full sort.
+ */
+export function quantilesOn(
+  a: Float64Array,
+  on: Uint8Array,
+  qs: readonly number[],
+): number[] {
   let n = 0;
   for (let i = 0; i < on.length; i++) n += on[i]!;
-  const out = new Float64Array(n);
+  const vals = new Float64Array(n);
   let j = 0;
-  for (let i = 0; i < on.length; i++) if (on[i]) out[j++] = a[i]!;
-  return out.sort();
+  for (let i = 0; i < on.length; i++) if (on[i]) vals[j++] = a[i]!;
+  if (!n) return qs.map((q) => quantileSorted(vals, q));
+  return qs.map((q) => {
+    const pos = q * (n - 1);
+    const lo = Math.floor(pos);
+    const hi = Math.min(n - 1, lo + 1);
+    selectK(vals, lo, 0, n - 1);
+    const vlo = vals[lo]!;
+    let vhi = vlo;
+    if (hi !== lo) {
+      // After the selection every value past `lo` is at least `vals[lo]`: the next in
+      // order is their least.
+      vhi = vals[lo + 1]!;
+      for (let k = lo + 2; k < n; k++) if (vals[k]! < vhi) vhi = vals[k]!;
+    }
+    return vlo + (vhi - vlo) * (pos - lo);
+  });
+}
+
+/**
+ * Floyd and Rivest's selection: reorders `arr[left..right]` so that `arr[k]` is the value
+ * a full ascending sort would put there, the values before it no greater and after it no
+ * less.
+ */
+function selectK(
+  arr: Float64Array,
+  k: number,
+  left: number,
+  right: number,
+): void {
+  while (right > left) {
+    if (right - left > 600) {
+      const n = right - left + 1;
+      const m = k - left + 1;
+      const z = Math.log(n);
+      const s = 0.5 * Math.exp((2 * z) / 3);
+      const sd =
+        0.5 * Math.sqrt((z * s * (n - s)) / n) * (m - n / 2 < 0 ? -1 : 1);
+      const newLeft = Math.max(left, Math.floor(k - (m * s) / n + sd));
+      const newRight = Math.min(right, Math.floor(k + ((n - m) * s) / n + sd));
+      selectK(arr, k, newLeft, newRight);
+    }
+    const t = arr[k]!;
+    let i = left;
+    let j = right;
+    swap(arr, left, k);
+    if (arr[right]! > t) swap(arr, left, right);
+    while (i < j) {
+      swap(arr, i, j);
+      i++;
+      j--;
+      while (arr[i]! < t) i++;
+      while (arr[j]! > t) j--;
+    }
+    if (arr[left] === t) swap(arr, left, j);
+    else {
+      j++;
+      swap(arr, j, right);
+    }
+    if (j <= k) left = j + 1;
+    if (k <= j) right = j - 1;
+  }
+}
+
+function swap(arr: Float64Array, i: number, j: number): void {
+  const t = arr[i]!;
+  arr[i] = arr[j]!;
+  arr[j] = t;
 }
 
 /** A per pixel mask of the map's cells that have the ground (1) or not (0). */
@@ -148,17 +239,16 @@ function computeGrassZones(
   const out = new Uint8Array(w * h);
   const on = cellPixels(width, height, grass);
   const n = zoneNoise(width, height, mapId, ZONES.octaves);
-  const vals = sortedOn(n, on);
-  if (!vals.length) return out;
+  if (!on.includes(1)) return out;
   const band = ZONES.dither / 2;
-  const cut = (q: number) => [
-    quantileSorted(vals, Math.max(0, q - band)),
-    quantileSorted(vals, Math.min(1, q + band)),
-  ];
   const shade = ZONES.types.shade;
   const sunlit = ZONES.types.sunlit;
-  const [slo, shi] = cut(shade.below);
-  const [ulo, uhi] = cut(sunlit.above);
+  const [slo, shi, ulo, uhi] = quantilesOn(n, on, [
+    Math.max(0, shade.below - band),
+    Math.min(1, shade.below + band),
+    Math.max(0, sunlit.above - band),
+    Math.min(1, sunlit.above + band),
+  ]);
   const mix = mixMask(width, height, mapId, on, shade.mix);
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
@@ -187,15 +277,15 @@ export function mixMask(
   const p = zoneNoise(width, height, `${mapId}:mix`, pat.octaves);
   const total = pat.octaves.reduce((s, [, wt]) => s + wt!, 0);
   const salt = (stringSalt(`${mapId}:mix`) + 13) >>> 0;
-  for (let i = 0; i < p.length; i++) {
-    const x = i % w;
-    const y = (i - x) / w;
-    p[i] =
-      p[i]! / total + pat.jitter * (variantHash(x, y, salt) / 0xffffffff - 0.5);
-  }
-  const q = quantileSorted(sortedOn(p, on), share);
+  const h = p.length / w;
+  for (let y = 0; y < h; y++)
+    for (let x = 0, i = y * w; x < w; x++, i++)
+      p[i] =
+        p[i]! / total +
+        pat.jitter * (variantHash(x, y, salt) / 0xffffffff - 0.5);
+  const [q] = quantilesOn(p, on, [share]);
   const out = new Uint8Array(p.length);
-  for (let i = 0; i < p.length; i++) out[i] = p[i]! < q ? 1 : 0;
+  for (let i = 0; i < p.length; i++) out[i] = p[i]! < q! ? 1 : 0;
   return out;
 }
 
@@ -227,22 +317,21 @@ function computeDeepPixels(
   let cur = mask;
   for (let k = 1; k < min; k++) {
     const nxt = new Uint8Array(cur.length);
-    const at = (x: number, y: number) =>
-      cur[
-        Math.min(h - 1, Math.max(0, y)) * w + Math.min(w - 1, Math.max(0, x))
-      ]!;
-    for (let y = 0; y < h; y++)
+    // Neighbours off the image copy the edge pixel (the rows and columns clamped).
+    for (let y = 0; y < h; y++) {
+      const r = y * w;
+      const ru = (y > 0 ? y - 1 : 0) * w;
+      const rd = (y < h - 1 ? y + 1 : h - 1) * w;
       for (let x = 0; x < w; x++) {
-        if (!cur[y * w + x]) continue;
-        let keep = at(x, y - 1) && at(x, y + 1) && at(x - 1, y) && at(x + 1, y);
+        if (!cur[r + x]) continue;
+        const xl = x > 0 ? x - 1 : 0;
+        const xr = x < w - 1 ? x + 1 : w - 1;
+        let keep = cur[ru + x] && cur[rd + x] && cur[r + xl] && cur[r + xr];
         if (keep && k % 2 === 0)
-          keep =
-            at(x - 1, y - 1) &&
-            at(x + 1, y - 1) &&
-            at(x - 1, y + 1) &&
-            at(x + 1, y + 1);
-        nxt[y * w + x] = keep ? 1 : 0;
+          keep = cur[ru + xl] && cur[ru + xr] && cur[rd + xl] && cur[rd + xr];
+        nxt[r + x] = keep ? 1 : 0;
       }
+    }
     cur = nxt;
   }
   return cur;
