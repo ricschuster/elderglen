@@ -208,6 +208,17 @@ straight, joining at the bend (rows about 96 to 104) and leaving by the south ed
   re-serialise); tests and playtests follow. The drawing is the existing pond and river edge
   painter, no new art. The key frame mock is not redone.
 
+Owner's look at the RV rivers, 2026-12-07: "much better". The long straight right arm
+stretch and the south bank dip are fine. Two follow-ups:
+
+- **RV6 Village side wiggle.** The banks that face the village get at least a small wiggle
+  (a tile in and out, smooth, every 6 to 12 rows or columns) where they are straight today:
+  the left arm's east bank beside the square and festival green (rows about 64 to 90), and
+  the joined river's north bank from the south bridge east to the right arm. RV3 crossings
+  and RV4 still hold: where a lot, lane or route sits on the bank, leave it and list it; a
+  wiggle may take one grass tile from the village side but never a road, prop, mark or
+  festival spot.
+
 ## Built (revision 1, superseded)
 
 2026-12-06, package TP1 (branch `build/town-plan`).
