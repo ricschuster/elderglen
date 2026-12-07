@@ -22,8 +22,7 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    number default zoom. Every place's build starts from an approved key frame.
    Steps 1 to 6, the cottage tiers and key frame 1 built 2026-12-05i to m (detail in the
    archive); **tiers and key frame 1 lights approved 2026-12-06** (CH1 chimney fix built).
-   **Later (owner, 2026-12-06):** make the wood margin around the farm narrower: today it
-   reads about 5 trees deep, 2 or 3 is enough (the margin and edge woods, note 125 K6).
+   **Farm wood margin 2 to 3 trees deep: built and approved 2026-12-07 (K6b).**
 1. **Sheet pipeline: built 2026-12-04** (#1055, handoff 2026-12-04d): 963 keys seeded into
    20 sheets under `art/`, their painters deleted. Next pipeline step is the land (note 115
    step 3) when the map art comes up.
@@ -45,24 +44,16 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    2026-12-05g (top right in Stardew's layout, contrast, can meter, tooltip, look at start,
    stump, fade). **P1b (top right shape pass, season icons) and D1 (more lines in the box,
    the dialogue key from the bindings) built 2026-12-05m.** Left: the owner's look.
-5. **The village map in the new art** (second most visited place). Bridge, building looks
-   (note 126) and town plan (note 127) settled; all building pictures but the farm home built
-   2026-12-06b to d (detail in note 126). **2026-12-06e: town plan revision 2 approved** (note
-   127: tighter town, earth track roads at most 3 rows, one stone bridge, second Mountain
-   exit). **2026-12-06f: the three home burrows redrawn at 128 by 128 with standing room**
-   (owner approved; shop burrows stay). **2026-12-06g: revision 2 art and the map build done**
-   (Outpost, inn, bridge deck, doors, square props; lots, roads, river, exits, places).
-   Next (handoff 2026-12-06g): the owner's look, then the pictures in game. **Farm home
-   parked** until after them.
+5. **The village map in the new art.** Pictures in game, ground, roads as the mock, winter
+   track and meandering rivers built and approved 2026-12-07 (notes 127, 128; handoff
+   2026-12-07). Next: RV6 (village side bank wiggle, note 127). **Farm home** next after it
+   (design questions first, note 126).
 6. **Other item icons, most seen first.** **Tools (51), forage (39) and fish (52) built and
    shape passed 2026-12-05m** (note 115, I1 to I4b). Next: materials, artisan goods, dishes,
    minerals.
-7. **Owner comments 2026-12-07 (note 128)**, through sub-agents: "Restart this day" does
-   not spawn the player at the farm (start next to the bed slept in); map changes are slow
-   (find the cause, discuss speed-ups with the owner before any build). Village rivers:
-   meander, not straight; the right arm (to Ring 2) wider than the left (comments 4, 5).
-
-Next: the village build (item 5: pictures in game), then the next icon sets. The season polish is parked in
+7. **Map change speed (note 128):** MC1 and MC2 built 2026-12-07 (returns about 1 to 1.5 s).
+   Next MC3, cheaper grass tones for first visits (Hearthwell about 4.3 s).
+Next: RV6, MC3, then the next icon sets. The season polish is parked in
 `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
