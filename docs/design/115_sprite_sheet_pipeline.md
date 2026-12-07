@@ -420,3 +420,38 @@ as it was (its outline is `cream`, not pink). Review: `materials-review.py --see
 (HEAD being the I5 commit) writes `art-source/build/review/i5b-materials-8x.png` (I5 left,
 pass right) and `i5b-materials-1x.png`. Open: the button reads a little like a ring pendant at
 8x; the gap is the two holes next to a thread.
+
+Package I6, the artisan goods icons, structure pass (2026-12-07): all 43 icons of `items-artisan`
+redrawn in the version 10 palette, top left light, a dark outline per part, 16 by 16, written by
+`art-source/icons-artisan/artisan-seed.py` (one `icon-<key>.png` per key beside it; it refuses to
+overwrite without `--force`; the shape pass I6b edits the PNGs and then freezes it).
+`scripts/art/export_glimpse.py` (`artisan_icons`) packs them into `art/items/items-artisan.png`
+with the same keys and order, on `home`, so no scene code changed. Bottles share a build (dark
+outline, pale glass neck, cork, cream label): wine a tall deep red `fruit` bottle, mead a round
+bellied `wall` orange bottle, juice a short salmon bottle with a green cap, oil a small round gold
+flask, beer a brown mug with a foam head and handle. Jars share a body and differ by lid and
+content: jam a berry red jar with a cream cloth lid tied with twine, pickles a pale green brine
+jar with three dark spears and a stone lid, honey a squat amber jar with a dipper, mayonnaise a
+cream jar with a gold lid and a red label. Cheese is a gold wedge with holes and an amber rind;
+cloth three folded layers of `azure` with a cream selvedge. The 22 dried goods share one form, a
+twine with two strings of two pieces, in three piece shapes: slices (apple, apricot, orange,
+peach, melon, tomato, crab apple, pomegranate, wild plum) with a rim and a pale flesh, berries
+(cherry with a stem to the twine, cranberry darker, grape, bramble berry, spice berry,
+salmonberry), caps (cave mushroom, chanterelle funnel, field mushroom, morel with pits, snowcap),
+plus rose hip (a tall oval with a crown) and hot pepper (two long curled pods). The tints come
+from the crop and forage icons by ramp. The 9 dyes share one stone pot with the dye in its
+mouth and in a band on its belly (blue `azure` 4, indigo `azure` 2, green `crop`, orange `wall`,
+pink and purple `root`, red `fruit`, violet `limewash`, yellow `bloom`); green tea is a cream cup
+of green tea with two leaves. No ground shadow. Review:
+`art-source/icons-artisan/artisan-review.py` writes `art-source/build/review/i6-artisan-8x.png`
+(old beside new) and `i6-artisan-1x.png` (1x and 3x on the slot colour). For I6b to fix:
+the dried goods are the weakest family (two strings of two small pieces with a thick outline
+read as a pattern, not as a bundle; give them a hanging twine knot, vary the piece sizes and
+drop the pure grid); the look-alike reds (cherry, cranberry, tomato, pomegranate) still differ
+mostly by shape, so give cranberry a smaller berry, tomato a seed cavity and pomegranate a
+crown; the mushroom caps are 4 pixels wide and barely read (morel and cave mushroom especially);
+violet is a grey purple and pink is mauve, check both beside the other dyes; the dye pots are
+five identical blobs with a lid like ellipse, add a rim and a pour lip; the cheese holes are
+single pixels; the cloth bolt looks like a book at 1x (add a loose fold or a thread); the
+beer mug handle is thin; the honey dipper has no head and the juice and wine bottles have the
+same label stamp; green tea is the least clear (a tin or a bigger cup with steam).
