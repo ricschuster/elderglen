@@ -10,11 +10,17 @@ inn.png and inn-winter.png, 240 by 204, anchor the door's foot (120, 203). Run f
     python3 objects/inn2-trim.py
 """
 import os
+import sys
 
 import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# IN3 (2026-12-07): the PNGs are the source now. The right turf hump was lowered by hand to the
+# left hump's crest row (note 126, IN3); rerunning this would undo that. Use --force to reseed.
+FROZEN = True
+if FROZEN and "--force" not in sys.argv:
+    sys.exit("inn.png and inn-winter.png are the source now (IN3 hand edit); use --force to reseed")
 CUT0, CUT1 = 70, 98  # rows removed (28)
 
 
