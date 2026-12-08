@@ -1506,3 +1506,18 @@ with wavy bands curving round an off centre point and the edge face showing at t
 moss and scorch agate keep their slabs. Review: `art-source/build/review/ir9b2-minerals-3x.png`
 (before at the IR9b commit). Still weak: the topaz step facets stay soft at 1x; the amber lump
 is close to a round fruit.
+
+IR9c (2026-12-08): six fixes after the coordinator's look at 8x and 1x; the other icons are
+unchanged. Forge jasper, rust jasper and kiln sardonyx are now stones cut and polished on top
+(`rind_stone`): a lumpy, angular rock rind (grey `stone`, grey brown `cream`, grey violet `wool`)
+with pits, round a flat face of tight parallel bands (brick reds; browns and ochre; sard red and
+brown with thin white layers), a lit lip and a dark crease at the face edge and a white glint.
+Amber drop is a resin drip, point at the top: a dark rim and top, a gold glow in the lower inside,
+one white streak and a dark insect. Barley calcite is a leaning pale straw rhomb (`thatch`) with
+straight edges, three face values, a lit front ridge and a cleavage line on each side face. Bellows
+sunstone and high gem A share a new `flat_gem` maker drawn pixel by pixel: flat crown facets with
+a value step each, a framed table, the pavilion band, a glint; sunstone is an eight sided oval
+with two gold sparks, high A keeps its pointed hexagon. Review:
+`art-source/build/review/ir9c-minerals-8x.png` (before at the IR9b2 commit, after, neighbours,
+then 1x rows). Still weak: the sardonyx's red and white stripes can still read as bacon; the
+calcite top face is close to the sand slot colour; the amber drip can read as a flame.
