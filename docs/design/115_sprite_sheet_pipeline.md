@@ -1214,3 +1214,29 @@ hearthwell carp a plain gold carp with red fins; a bigger crowned tunny crown; h
 clear hump and hooked jaw, fewer spots; ferrywhisker barbels clear of the body; fernfin frond
 fins with a dark midrib; bigger fins on carp, cod (two dorsals) and fernscale. Review (before,
 IR4a, after): `art-source/build/review/ir4a2-fish-3x.png`.
+
+Package IR4b (2026-12-08): the other 26 fish icons (`herring` to `velvet-koi`) redrawn on the
+IR4a2 kit, specs in `maps_fish_b.py`; `items-fish` repacked. Review (before, after, and all 52
+at 1x and 2x in one strip): `art-source/build/review/ir4b-fish-3x.png`. Judgement calls:
+
+- **Small silver sea fish by size, back and marks:** mackerel the biggest, green blue back with
+  black tiger bars and a moon tail; herring 14 pixels, plain blue back, deep fork; sardine 12,
+  teal back with a row of dark spots; skiff sprat 10, a chubby gold backed sprat; silverthread
+  (river, rare) a long slim all silver fish with a bright thread and one glint.
+- **Lantern squid,** the kit's first squid: a red pointed mantle with fins at the top right, a
+  big eye, three two pixel arms and two long arms trailing to the bottom left, their tips lit
+  gold as lanterns, gold lights on the mantle.
+- **Legends and rares:** valley king a green fish with a big gold crown of three points on its
+  back (the tunny's crown sits on its head); moonlit mother a big night blue fish with a pale
+  crescent and cool blue glints; old mossback (rare) a heavy brown fish, moss over its back and
+  lumps on the ridge; hush a small slate fish with a mauve belly, plainer than grandmother hush.
+- **Eels apart:** kelp ribbon a bent green ribbon with a gold frill and gold bands; tallow eel
+  a thicker, gently curved candle tan eel; glassy elver stays the clear blue ribbon.
+- **Others:** perch with a spiked dorsal and red fins; mushroom loach red with white toadstool
+  spots; sunk boot loach a grey loach nosing out of an old boot; reed cat an ochre catfish with
+  dark stripes; marshlight pale marsh green with a lamp in its flank; moonmirror a round silver
+  disc; pearlback mauve with white pearls on its back; shell ghost pale with shell ridges.
+- **Leftovers:** great hearthfin at a flatter angle under a flame fan sail as tall as its body,
+  red to amber to gold with rays; cold quill three separate quill spines.
+- Still weak: the moonlit mother's crescent barely shows at 1x; valley king's crown shrinks the
+  body; moonmirror and hush are plain at 1x.
