@@ -227,6 +227,82 @@ shape pass of the one before it):
 - **Then the sets not yet drawn,** most seen first: minerals (69, I8 and I8b), seeds (39), misc
   (23), wear (112), artifacts (42).
 
+## Icon drawing rules: redraw for solid, lit items (owner, 2026-12-07)
+
+The owner, after the polish round: the tools "still don't look great"; compare with Stardew's
+item icons (the saved wiki bundle page). Side by side at 8x
+(`art-source/build/review/tools-vs-ref-8x.png`, git ignored) the gap is in how the items are
+drawn, not in single pixels, so polishing again will not close it. The owner chose a redraw,
+as close to the Stardew way of drawing items as possible (the ideas, never its pixels,
+ADR 0002), in iterations. Every icon drawn from now on, and every set redrawn, follows these
+rules:
+
+1. **A solid object seen a little from above.** Show a top face and a front face (a bar is a
+   block, a pot shows its rim, a can shows the top of its body), not a flat side cut-out.
+2. **Lit from the top left in four bands.** A small bright shine (the ramp's top step, or
+   `cream` or `linen` top for a near white glint) on the top left edges, a light face, a mid
+   tone, and a deep shadow on the bottom right. Bands follow the form: along a cylinder, across
+   a block's faces.
+3. **Bulk.** The item fills about 13 to 16 pixels in its long direction and covers about 90 to
+   200 pixels. No part that carries the read is one pixel wide: handles, rods and shafts are
+   two pixels with a lit side and a shadow side.
+4. **Diagonal pose for long items.** Tools, rods, weapons, bars and logs lie across the cell
+   from the bottom left to the top right, the working end (head, tip) at the top right.
+5. **Shadows and outline in the item's own hue.** The outline is the darkest step of the part's
+   own ramp (deep red brown under copper, deep navy under steel), never a grey or a near black
+   shared by every part. The outline may drop on the lit top left edge where the shine meets
+   the slot colour.
+6. **One bold shape and one detail.** Pick the silhouette that names the item and one telling
+   detail (a gem stud, a hook, a worm). No clutter that turns to noise at 1x.
+
+Check each icon at 1x and 3x on the slot colour beside its neighbours; it must read alone at 1x.
+
+Redraw packages, one agent at a time (Opus: a redesign of the whole look):
+
+- **RT1 the main tools:** axe, hoe, pickaxe and watering can with their tiers (t1 to t4),
+  scythe, tapper, heavy tapper. Tiers keep the ramps of I1 (basic `stone`, copper `amber`,
+  steel `silver`, gold `gold`, Hearthsilver `sage`) and the top tier's gem stud.
+- **RT2 the fishing gear and weapons:** rods, baits, floats, lures, hook, tangled line, slings,
+  rolling pins, switches.
+- Then the owner's look; the same rules then go to the other sheets.
+
+Owner's look at RT1 to RT2b (2026-12-07): "much better", but make the shapes more obvious.
+The pickaxe is good. Answers:
+
+- **Hoe and axe heads face-on, bigger than Stardew's.** The head is a big flat plate seen from
+  its broad side, over half the icon, on a shorter straight handle from the bottom left. Hoe:
+  a wide rectangular blade across the handle end. Axe: a broad wedge with a curved cutting
+  edge on one side and a short poll on the other.
+- **Tiers:** one shape per tool, the metal colour changes and the top tier keeps its red gem.
+- **Scope (RT3):** the main tools. Hoe and axe redrawn; the pickaxe kept; the can, scythe and
+  tappers checked against the same idea (big, plain silhouette) and redrawn only where not
+  obvious enough. Fishing gear and weapons stay as RT2a and RT2b left them.
+- **Handles:** keep the current warm wood (RT1b), only longer and straighter where needed.
+
+Owner's look at RT3 (2026-12-07): the hoe reads as a hammer; the axe makes no physical sense;
+the can looks weird; the scythe faces the wrong way; the tapper is not recognisable. Answers
+for RT4 (the pickaxe and the I1 tiers stay):
+
+- **Head across the handle end, edge facing down.** With the handle rising from the bottom
+  left, the head sits at right angles to it along the other diagonal. Axe: a short poll at the
+  top left, the blade flaring to the bottom right, the bright cutting edge facing down. Hoe:
+  a broad rectangular plate, the handle through a socket near its top left corner, the plate
+  hanging down to the right with its bright edge at the bottom. Heads stay bigger than
+  Stardew's (the RT3 answer).
+- **Scythe:** the long handle rises from the bottom left; at the top the blade sweeps out to
+  the right and curves down, its sharp inner edge facing down toward the handle.
+- **Watering can:** it reads as a kettle and the hoop is odd. A taller body with straight
+  sides (a garden can), and a handle along the top from the back to the middle or on the
+  back; spout and rose stay.
+- **Tapper:** a short piece of tree trunk with bark, a metal spout driven into it and a bucket
+  hanging below with sap dripping in. The heavy tapper is the same with a bigger bucket and a
+  metal band.
+
+Top tier colour (owner, 2026-12-07): Hearthsilver stood too close to the stone and steel tiers
+in `sage`. It moves to the `azure` ramp (already in the palette), with the red gem stud kept.
+This applies to every Hearthsilver item: the t4 tools, the Hearthsilver sling, rolling pin and
+switch, the Hearthwell rod's reel, and the Hearthsilver ore and bar in `items-minerals`.
+
 ## Built
 
 Step 2, first half (2026-12-04): `scripts/art/export-sheets.mjs` (`npm run art:seed`) seeded 963 painted
@@ -828,3 +904,142 @@ the bases and icons are the source), and `items-fish` repacked with `roe_icons` 
 `i11b-roe-1x.png`. Open: `soil` (four steps, dark) still makes a dark heap with a gap near
 L 38; fish sharing a ramp are still identical (no egg size or count variants); the egg lattice is
 regular on purpose, a hand pass could vary egg sizes; re-tinting needs the freeze line lifted.
+
+Package RT1, the main tools redrawn under the icon drawing rules (2026-12-07): 23 icons of
+`art-source/icons-tools/` redrawn by hand, one role map per family (outline, shadow, mid, light,
+shine, handle sides, gem) written per tier through the I1 ramps, so the tiers share one shape;
+`items-tools.png` repacked, keys and order unchanged. Every handle is two lit and shadow pixels in
+`timber` with a `timber` outline, running to the bottom left. The axe has a steep handle and a
+bulky head: a lit top face, a short poll and a flared bit with a bright `cream` edge and a beard.
+The hoe is a socket with a lit top and a wide plate hanging to the right, flaring to a bright
+cutting edge at the bottom. The pickaxe is a 45 degree handle under a thick arched head with a lit
+ridge and two points. The watering can is a bulky body seen a little from above (a rim with the
+dark opening, a lit top band, four vertical bands), a top hoop and a spout with a rose to the upper
+right. The scythe is a crescent blade sweeping left from the handle top, curling down to a point,
+a bright inner edge near the root. The tappers are a `timber` bucket seen from above (a lit rim
+with `amber` sap inside, two `silver` hoops) under a thick `silver` spout; the heavy tapper is
+wider with a three pixel spout. The top tier keeps its red gem stud on the head or socket. Review:
+`tools-review.py --seed-rev b790c024~1 --prefix rt1` writes
+`art-source/build/review/rt1-tools-8x.png` (I1b left, RT1 right) and `rt1-tools-1x.png`. Still
+weak: the axe and hoe share a top bar, so at 1x they part mainly by the hoe's tall plate; the
+`timber` handles are grey brown on the `home` palette and duller than the reference wood; the
+heads have fewer shine pixels and a narrower value range than the reference icons; the can's hoop
+reads as a dark slot; the fishing gear and weapons beside them are still the old flat style (RT2).
+
+Package RT1b, a fix pass on the RT1 main tools (2026-12-07): the axe is now a wedge head across
+the handle top, a short blunt poll on the left and a tall bearded blade on the right with a bright
+`cream` cutting edge, so at 1x it reads as a fan beside the hoe's flat plate hanging down at a
+right angle (a plain upside down U). Every handle moved from `timber` to the warm `hair` ramp
+(outline step 0, shadow 2, lit 3, shine 4): a dark warm outline and two lit and shadow pixels
+that hold on the slot colour and stay darker than the copper heads. The tappers have a chunky
+`silver` spout entering from the top right and turning down over the bucket with a sap drip; the
+bucket shows a lit back rim, the dark inner wall and the `amber` sap surface from above, then a
+front rim and warm staves with light bands and a wooden hoop; the heavy tapper is wider with a
+thicker spout and a `silver` band. The top tier's gem is a 2 by 2 red stud with a shine pixel,
+and the can's hoop is an arch with an open hole. Review: `tools-review.py --seed-rev c2bfed65
+--prefix rt1b` writes `art-source/build/review/rt1b-tools-8x.png` (RT1 left, RT1b right) and
+`rt1b-tools-1x.png`. Still weak: the copper heads and the warm handles are close in hue; the axe
+blade edge is near straight at 8x; the hoe and the axe share the same handle angle.
+
+Package RT2a, the fishing gear redrawn under the icon drawing rules (2026-12-07): 14 icons of
+`art-source/icons-tools/` redrawn with px helpers (hand role maps plus shaded ellipse shapes lit
+from the top left, a scratch script, not committed); `items-tools.png` repacked, keys and order
+unchanged. The rods are one shape: a thick diagonal shaft (two lit and shadow pixels in their own
+outline) from the bottom left to the tip at the top right, a grip four pixels wide at the butt,
+and a pale line hanging from the tip to a float on the right. Reed pole: a straw `thatch` cane
+with dark nodes, a twine wrapped grip and a plain `amber` cork bob. Hazel rod: warm `hair` wood
+(as RT1b), a banded cork grip, a dark ferrule and a red and white float. Heron rod: the same with
+a `silver` reel on the upper left of the grip, a `silver` ferrule and a ring guide on the shaft.
+Hearthwell rod: dark wood, a `sage` reel with a red gem stud at its hub, a `sage` ferrule and
+ring. Plain bait: a brown crock seen from above (rim, dark earth inside, a glaze band) with two
+red worms arching out. Fine bait: a deep `silver` tin from above with its lid lying open behind
+it, three pale pink grubs on dark bait. Salted bait: a cream paper twist tied with a red string
+beside a spill of brown bait with white salt. Wide float: a fat lens, red over white, with
+`amber` stems. Sounding float: a tall red and white float over a round lead weight. Glint lure:
+a bright teardrop spoon with a cream glint streak, a red dot, a ring and a hook. Moth lure: a
+moth with four wool grey wings, `amber` eye spots and a brown body over a hook. Storm lure: a
+fish shaped plug, navy back and gold belly, a lightning bolt on the flank, an eye, a lip and a
+forked tail. Magpie hook: a big two pixel `silver` J with an eye, a barb and a star glint, a
+short line tied on. Tangled line: two linked `leaf` green loops of two pixel cord, one passing
+over the other, a red bob on the top right and a hook at the bottom left. Review:
+`tools-review.py --seed-rev c7a7e355 --prefix rt2a` writes
+`art-source/build/review/rt2a-tools-8x.png` (before left, after right) and `rt2a-tools-1x.png`.
+Still weak: the reed pole and hazel rod part at 1x mainly by colour; the hearthwell gem is small;
+the fine bait tin reads as stacked bands at 1x; the moth wings are dull grey; the sounding float
+is narrower than the rest; the hook on the tangled line is crowded by the loops.
+
+Package RT2b, the weapons redrawn under the icon drawing rules (2026-12-07): 14 icons of
+`art-source/icons-tools/` redrawn from one hand role map per family (outline, shadow, mid, light,
+shine, warm `hair` wood, gem) written per tier through the I1 ramps (copper `amber`, iron
+`silver`, gold `gold`, Hearthsilver `sage` with the 2 by 2 red stud), a scratch script, not
+committed; `items-tools.png` repacked, keys and order unchanged. Slings: an upright Y fork with
+two pixel arms (lit left, shadow right) spreading to the top corners, dark leather bands running
+in to a leather pouch with a pale pebble, and a warm wooden handle with dark wrap bands; the fork
+carries the tier, the pocket sling's fork is the same shape in `hair` wood, and the Hearthsilver
+stud sits in the fork's crotch. Rolling pins: a fat metal cylinder on the diagonal, about five
+pixels thick, banded along its length (shine stripe, light, mid, shadow), a bright rim and a groove
+at each capped end and two warm wooden handles running to the corners; the stud sits mid body.
+Switches: a two pixel `hair` wood rod from the bottom left to a tapered tier metal tip at the top
+right, a short tier guard across it, a leather wrapped grip three pixels wide and a round tier
+pommel at the butt (the Hearthsilver stud is the pommel); the hazel switch is all wood with no
+guard, a wooden knob and a green leaf sprig off the shaft. Review: `tools-review.py --seed-rev
+78f1e1d5 --prefix rt2b` writes `art-source/build/review/rt2b-tools-8x.png` (before left, after
+right) and `rt2b-tools-1x.png`. Still weak: the copper switch's tip and guard are close in hue to
+its wood shaft, so at 1x the tier reads mostly by the pommel; the switches with a guard lean
+towards little swords; the rolling pin's capped ends are a staircase at 8x; the pocket and copper
+slings part mainly by hue.
+
+Package RT3, the hoe and axe redrawn with big face-on heads (2026-12-07): after the owner's look
+("make the shapes more obvious"), 11 icons of `art-source/icons-tools/` redrawn from the RT1b role
+maps (a scratch script, not committed); `items-tools.png` repacked, keys and order unchanged. The
+hoe is a wide rectangular plate seen from its broad side, set across the end of a short 45 degree
+handle and covering about 12 by 12 pixels: a bright `cream` and shine band along the far cutting
+edge, a lit top left end and a shadowed bottom right end. The axe has a steeper handle (two rows a
+step) under a head across its top: a short poll on the left, a narrow neck at the eye and a broad
+blade flaring up and down to a curved cutting edge on the right, with a `cream` edge band and a
+shine band; the head covers about 14 by 12 pixels. So at 1x the hoe is a block on a diagonal, the
+axe a fan on a steep handle and the pickaxe an arch. Tiers keep one shape per tool through the I1
+ramps, the top tier's 2 by 2 red stud sits on the hoe's plate above the handle and in the axe's
+neck, and the handles keep the RT1b warm `hair` wood. Checked against the same idea: the scythe's
+blade is one pixel thicker along its sweep, so the crescent holds at 1x beside the pickaxe's arch;
+the watering cans and the two tappers are already one big plain shape (a can body with spout and
+hoop, a bucket under a spout) and stay as RT1b left them. Review: `tools-review.py --seed-rev
+d3ffa635 --prefix rt3` writes `art-source/build/review/rt3-tools-8x.png` (before left, after
+right) and `rt3-tools-1x.png`. Still weak: the hoe plate's 45 degree corners and its handle in the
+middle of the back edge lean towards a mallet; in the tiers below the top one the stud's place
+shows as a single lighter or darker pixel; the axe handle's two row steps are a staircase at 8x.
+
+Package RT4, the main tool shapes fixed after the owner's look at RT3 (2026-12-07): 18 icons of
+`art-source/icons-tools/` redrawn from hand-placed role maps (a scratch script, not committed);
+`items-tools.png` repacked, keys and order unchanged; the pickaxe untouched. The axe head now sits
+across the handle end at right angles, along the other diagonal: a short poll at the top left, a
+dark eye where the handle ends, and a blade flaring to the bottom right with a `cream` and shine
+band along its curved cutting edge, which faces down; the head covers about 13 by 12 pixels. The
+hoe is a broad plate set the same way, about 12 by 11 pixels: the handle enters its lower left side
+and ends in a dark socket near its top corner, and the plate hangs down to the right with the
+bright edge band along its bottom. The scythe's snath rises steeply from the bottom left with a
+small hand grip, and the blade sweeps out to the right from its top and curves down, its bright
+sharp edge on the inside facing the handle. The watering can is a tall straight sided body with a
+lit top face, a handle on the back with a gap, and a long spout rising to a round rose at the top
+right; no hoop. The tapper is a short upright trunk in the `bark` ramp (light ridges, dark
+furrows) with a cut top in `hair` wood, a steel spout driven into it, an amber drip and a wooden
+bucket of sap hanging below; the heavy tapper has a wider bucket with a steel band. Tiers keep one
+shape per tool through the I1 ramps; the top tier's 2 by 2 red stud is laid over the map only in
+that tier (on the axe's poll, the hoe's plate beside the socket and the can's body), so the lower
+tiers show no stray pixel there. Review: `tools-review.py --seed-rev af51fc61 --prefix rt4` writes
+`art-source/build/review/rt4-tools-8x.png` (before left, after right) and `rt4-tools-1x.png`, and
+`rt4-main-tools-3x.png` (git ignored) shows the main tools and the pickaxe tiers at 3x and 1x on the
+slot colour. Still weak: the hoe plate at 45 degrees is close to a cleaver at 1x and tells from the
+axe mainly by its straight edge and missing poll; the scythe's snath is a two row staircase at 8x
+and its grip is small; the tapper spout is small beside the trunk. RT4b (owner) lengthened the scythe blade down the right side of the
+cell; RT4c (owner: it looked like dripping) laid it out sideways as a long shallow crescent, about
+11 pixels from a four pixel heel at the snath top to a one pixel tip that curves down only over the
+last three columns, with the lit band along the back and the bright edge on the inner side.
+
+Package RT5 (colour only): Hearthsilver moved from `sage` to `azure`, step for step, red gem stud
+kept. Files: the t4 axe, hoe, pickaxe and can, the Hearthsilver sling, rolling pin and switch, the
+Hearthwell rod (reel and ferrule), and the Hearthsilver ore (its rock stays) and bar. Packs
+`items-tools` and `items-minerals` re-exported. No other tool icon used `sage`.
+The mine node `rock-hearthsilver` in `art/nature/nature-rocks.png` (an old placeholder with pale
+flecks) has its flecks in `azure` too, so every Hearthsilver picture is blue; scene code holds no
+tier colours of its own.
