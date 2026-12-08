@@ -608,3 +608,10 @@ M4 built headless 2026-11-24 and 2026-11-25 (#1014 to #1018, detail in `PRIORITI
    (handoff 2026-12-05l) and the key frame 1 lights question (handoff 2026-12-05m).
    **Later (owner, 2026-12-06):** make the wood margin around the farm narrower: today it
    reads about 5 trees deep, 2 or 3 is enough (the margin and edge woods, note 125 K6).
+
+## Item icons built detail (moved 2026-12-07d)
+
+Tools (51), forage (39) and fish (52) built and shape passed 2026-12-05m (note 115, I1 to I4b);
+materials (24), artisan goods (43) and dishes (30) 2026-12-07b (I5 to I7b); polish round (IP1 to
+IP4), the old pictures inside drawn sheets (forage goods, fish goods and shellfish, 124 roe) and
+minerals (69) 2026-12-07c (I8 to I11b). Tools redrawn by the new rules 2026-12-07d (RT1 to RT5).
