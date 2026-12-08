@@ -1099,3 +1099,7 @@ sheets are unchanged. Review: `art-source/build/review/ir2-crops-3x.png`. Judgem
   pale `meadow` cone of overlapping bracts on a bine with a leaf.
 - Potato moved to `dirt` and parsnip to `thatch` with a `cream` shine so the two pale roots
   differ in hue as well as shape.
+
+IR2b (2026-12-07): fix pass on four weak crop icons: wheat a tied sheaf with fanned ears, zinnia a pink
+layered rosette with a gold heart, artichoke regular V rows of scales, hops one cone of clean V rows
+with a leaf; review `art-source/build/review/ir2b-fixes-3x.png`.
