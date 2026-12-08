@@ -12,6 +12,9 @@ sys.path.insert(0, HERE)
 import fishkit  # noqa: E402
 from iconmap import REVIEW, SLOT, px, rgba  # noqa: E402
 from maps_fish import FISH  # noqa: E402
+from maps_fish_b import FISH_B  # noqa: E402
+
+FISH = dict(sorted({**FISH, **FISH_B}.items()))  # IR4b specs replace cold-quill and great-hearthfin
 from PIL import Image  # noqa: E402
 
 OUT = os.path.dirname(HERE)
@@ -24,7 +27,7 @@ def build(names=None):
             continue
         a = fishkit.draw(spec)
         if spec.get("glints"):
-            fishkit.sparkles(a, spec["glints"])
+            fishkit.sparkles(a, spec["glints"], spec.get("glintcol", ("gold", 4)))
         built[n] = a
     return built
 

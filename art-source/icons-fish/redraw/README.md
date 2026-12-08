@@ -20,11 +20,15 @@
   ramp (pale lower flank, shadowed belly edge). Outlines are the darkest step of each part's own
   ramp; a front part draws a dark line where it meets a part behind.
 - `maps_fish.py`: the IR4a specs (`arctic-char` to `hermit-trout`), one dict per fish.
+  `maps_fish_b.py`: the IR4b specs (`herring` to `velvet-koi`, the squid among them) and new
+  specs for `cold-quill` and `great-hearthfin` that replace their IR4a ones; a spec may set
+  `glintcol` for its glints.
   `draw_fish.py` builds them; it writes `art-source/icons-fish/icon-fish-<name>.png` only with
   `--write` (`--only=a,b` for some).
 - `review_ir4a.py`: before (origin/main, or a commit given) and after at 3x, and the after icons
   at 1x and 2x, into `art-source/build/review/ir4a-fish-3x.png`. `review_ir4a2.py` adds the
-  IR4a column (commit 4a8754aa) into `ir4a2-fish-3x.png`.
+  IR4a column (commit 4a8754aa) into `ir4a2-fish-3x.png`. `review_ir4b.py`: before and after at 3x for the IR4b
+  fish, then all 52 at 1x and 2x in one strip, into `ir4b-fish-3x.png`.
 - The old `fish-seed.py` is frozen (it exits at once); never run it.
 - Repack only the fish cells with `fish_icons()` in `scripts/art/export_glimpse.py` (import it
   and call only that function); restore any formatting-only change to `items-fish.json`.
