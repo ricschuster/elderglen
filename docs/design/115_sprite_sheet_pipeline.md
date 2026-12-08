@@ -1567,3 +1567,29 @@ row). Judgement calls:
 Still weak: the minis are still small in the packet window; the six saplings tell apart by the
 fruit colour only, and apricot, orange and peach sit close at 1x; the peach blush reads as a
 stripe; the maple nuts are a little like a bow.
+
+Package IR10b (2026-12-08): the shape pass on the IR10 seeds sheet. Review:
+`art-source/build/review/ir10b-seeds-3x.png` (before at the IR10 commit, after, then a 1x row).
+After it the PNGs are the source and `draw_seeds.py` is frozen (`--write` refuses).
+
+- **Packet (27 crops):** a toothed crimp edge over lit ridges (`linen` 4 glints) and a dark fold
+  line, a lit left edge, a `cream` 3 strip where the front turns, a darker side face (steps 2 and
+  1) and a darker foot. The band moved up to rows 3 and 4; the mini is drawn 9 by 9 at x 2, y 5
+  by doubling its inner rows and columns 2 and 4 (nearest, the outline stays one pixel;
+  `PACKET_MINI_DOUBLE` in `seed_packets()`). Doubling the middle row instead merged the
+  multi-berry minis; 2 and 4 kept all 27 apart at 1x.
+- **Maple seed:** a hand map: two slim tan `thatch` wings with rounded tips in a narrow V, a
+  darker vein on each outer edge, one `amber` pixel of warm tint near each tip, two plump nuts
+  with a notch between them and a short shared stalk.
+- **Mahogany seed:** a hand map: a warm `thatch` woody pod split open at the top, the valves'
+  lit inner lips round a dark hollow, seams down the body, and a pale `cream` winged seed rising
+  out of the hollow with its `amber` seed in the mouth.
+- **Saplings:** the fruits are small hand sprites with rounded corners and a one pixel gap from
+  the whip. Orange: glossy, a near white glint and a green leaf dimple. Peach: pale `linen` with
+  a diagonal cleft and a soft rose blush on the right (outlined in `fruit` 1). Apricot: a smaller
+  5 by 5, paler `gold`, one warm blush pixel. Apple: a stalk dimple; pomegranate: a crown at the
+  blossom end. Cherry, tea sapling, acorn, pine cone and pouch unchanged.
+
+Still weak: the scaled minis are blocky where a doubled row crosses a fine detail (sunflower,
+corn); the mahogany wing reads a little like a quill; apple and pomegranate still differ mostly
+by colour; the pomegranate crown is faint at 1x.

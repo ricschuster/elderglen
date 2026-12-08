@@ -10,9 +10,12 @@
   fruit's colour) and the good tea sapling (the same root ball under a bushy glossy sprig).
   Drawn on the IR5 shape kit (`draw_goods.draw_shapes`) plus a few hand touches.
 
-With --write it writes the packet, art-source/icons-seeds/icon-<key>.png for the 12, and pastes
-the 12 cells into art/items/items-seeds.png in place (every other cell, and items-seeds.json,
-left alone). Run `npm run art:export` after a packet change to rebuild the 27 packet cells.
+FROZEN since the shape pass (IR10b, 2026-12-08): the PNGs (`packet-ir10.png`, the 12
+`icon-<key>.png` and their cells in `items-seeds.png`) are the source, edited with px; --write
+refuses. The script stays as the record of how they were built. Before the freeze, --write wrote
+the packet, art-source/icons-seeds/icon-<key>.png for the 12, and pasted the 12 cells into
+art/items/items-seeds.png in place (every other cell, and items-seeds.json, left alone). Run
+`npm run art:export` after a packet PNG edit to rebuild the 27 packet cells.
 
     python3 art-source/icons-seeds/redraw/draw_seeds.py [--write]
 """
@@ -352,6 +355,8 @@ if __name__ == "__main__":
     built = build()
     assert len(built) == 12, len(built)
     if "--write" in sys.argv:
+        # FROZEN since the shape pass (IR10b, 2026-12-08): the PNGs carry it; no --force.
+        sys.exit("draw_seeds is FROZEN: the seeds PNGs carry the shape pass (IR10b) and are edited with px")
         px.write_indexed(packet(), PACKET)
         for n, a in built.items():
             px.write_indexed(a, os.path.join(OUT, n + ".png"))
