@@ -39,23 +39,26 @@ SHEET = os.path.join(ROOT, "art", "items", "items-seeds.png")
 
 # ---- the packet: a role map, `cream` ramp. O outline, D 1, M 2, L 3, S 4; b and B are the band
 # rows on the front face (painted by the export), c and C on the side face; w is the mini window.
+# IR10b: a toothed crimp edge (row 0), lit ridges (G, the `linen` 4 glint) over a dark fold line,
+# a two row band (3 and 4), a lit left edge (G), the 9 by 9 mini window at x 2, y 5, a darker
+# side face and a darker foot.
 PACKET_MAP = [
-    ".OOOOOOOOOOOOO..",
-    "OSLSLSLSLSLSLMO.",
-    "OLMLMLMLMLMLMDO.",
+    ".O.O.O.O.O.O.O..",
+    "OGMGMGMGMGMGMDO.",
+    "ODDDDDDDDDDDDOO.",
+    "OGbbbbbbbbbbcCO.",
+    "OGBBBBBBBBBBCCO.",
+    "OGwwwwwwwwwLMDO.",
+    "OGwwwwwwwwwLMDO.",
+    "OGwwwwwwwwwLMDO.",
+    "OGwwwwwwwwwLMDO.",
+    "OSwwwwwwwwwLMDO.",
+    "OSwwwwwwwwwLMDO.",
+    "OSwwwwwwwwwLMDO.",
+    "OSwwwwwwwwwLMDO.",
+    "OSwwwwwwwwwLMDO.",
     "OMMMMMMMMMMMDDO.",
-    "OSbbbbbbbbbbcCO.",
-    "OSBBBBBBBBBBCCO.",
-    "OSSSSSSSSSSLMDO.",
-    "OSSwwwwwwwSLMDO.",
-    "OSSwwwwwwwSLMDO.",
-    "OSSwwwwwwwSLMDO.",
-    "OSSwwwwwwwSLMDO.",
-    "OSSwwwwwwwLLMDO.",
-    "OSSwwwwwwwLLMDO.",
-    "OSSwwwwwwwLLMDO.",
-    "OLLLLLLLLLLMMDO.",
-    ".OOOOOOOOOOOOOO.",
+    ".OOOOOOOOOOOOO..",
 ]
 
 
@@ -64,7 +67,9 @@ def packet():
     a = np.zeros((16, 16), np.uint8)
     for y, row in enumerate(PACKET_MAP):
         for x, ch in enumerate(row):
-            if ch != ".":
+            if ch == "G":
+                a[y, x] = px.INDEX_OF[("linen", 4)]
+            elif ch != ".":
                 a[y, x] = px.INDEX_OF[("cream", step[ch])]
     return a
 
@@ -103,8 +108,9 @@ def sapling(fruit, fruit_at=(4.0, 7.0), r=2.9, touches=()):
         leaf((14.4, 0.8), (9.0, 3.6), 2.2, GREEN),
         leaf((3.2, 0.6), (8.4, 2.6), 2.0, GREEN),
         leaf((14.6, 7.4), (9.0, 6.4), 2.0, GREEN),
-        P(ell(fx, fy, r, r), fruit, bands=FRUIT_BANDS),
     ]
+    if fruit is not None:
+        plant.append(P(ell(fx, fy, r, r), fruit, bands=FRUIT_BANDS))
     return root_ball(plant, touches)
 
 
@@ -133,28 +139,75 @@ def pine_cone():
     return a
 
 
-def maple_seed():
-    """A pair of winged samaras joined at the nuts, wings spread up in a V, veins on each wing."""
-    wing = R("amber", 0, 2, 3, 3, 4)
-    nut = R("bark", 2, 3, 4, 5, 6)
-    a = dg.draw_shapes(dict(parts=[
-        leaf((1.2, 2.0), (6.0, 11.4), 2.6, wing),
-        leaf((14.8, 2.0), (10.0, 11.4), 2.6, wing),
-        P(ell(6.7, 12.2, 2.6, 2.4), nut),
-        P(ell(9.3, 12.2, 2.6, 2.4), nut),
-    ], lines=[([(5, 10), (3, 6), (2, 4)], ("amber", 1)), ([(11, 10), (13, 6), (14, 4)], ("amber", 1))]))
+MAPLE_KEY = {
+    "o": ("thatch", 3), "v": ("thatch", 4), "m": ("thatch", 5), "l": ("thatch", 6),
+    "s": ("thatch", 7), "r": ("amber", 3), "N": ("thatch", 2), "k": ("bark", 2),
+}
+MAPLE_MAP = [
+    ".ooo........ooo.",
+    "osslo......osllo",
+    "olrmo......olrvo",
+    "ovlmmo....olmmvo",
+    ".ovlmo....olmvo.",
+    ".ovlmo....olmvo.",
+    "..ovlo....olvo..",
+    "..ovlmo..olmvo..",
+    "...ovmo..omvo...",
+    "....NNN..NNN....",
+    "...NsmvNNsmvN...",
+    "...NmvvNNmvvN...",
+    "...NvvvNNvvvN...",
+    "....NNNkkNNN....",
+    ".......kk.......",
+    "........k.......",
+]
+
+
+def grid(rows, key):
+    a = np.zeros((16, 16), np.uint8)
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                a[y, x] = px.INDEX_OF[key[ch]]
     return a
 
 
+def maple_seed():
+    """IR10b, drawn by hand: a samara pair, two long slim tan wings with rounded tips in a narrow V,
+    a darker vein along each wing's outer edge and a touch of warm tint near the tip, joined at two
+    plump seed nuts over a short shared stalk."""
+    return grid(MAPLE_MAP, MAPLE_KEY)
+
+
+MAHOGANY_KEY = {
+    "o": ("thatch", 2), "d": ("thatch", 3), "m": ("thatch", 4), "l": ("thatch", 5),
+    "s": ("thatch", 6), "h": ("thatch", 0), "W": ("cream", 1), "v": ("cream", 2), "x": ("cream", 3),
+    "y": ("cream", 3), "z": ("cream", 4), "A": ("amber", 1), "B": ("amber", 2), "C": ("amber", 3),
+}
+MAHOGANY_MAP = [
+    "...........WWW..",
+    "..........WzzyW.",
+    ".........WzyyvW.",
+    "........WzyvvW..",
+    ".oo....WyyvW.o..",
+    "oslo..WyvW..omo.",
+    "oslshAyvWhhsmdo.",
+    "olsshACBAhhlmdo.",
+    "olmshABBAhsmmdo.",
+    "olmlshAAhsmmddo.",
+    "olmmlshhsmmmddo.",
+    "olmmmlhsmmmddo..",
+    ".olmmmlmmmddo...",
+    ".odmmmmmmdddo...",
+    "..oddmmddddo....",
+    "...oooooooo.....",
+]
+
+
 def mahogany_seed():
-    """A woody pear shaped pod split open at the top, a pale winged seed rising out of the split."""
-    a = dg.draw_shapes(dict(parts=[
-        P(ell(6.6, 10.4, 4.8, 5.2, -10), R("bark", 1, 2, 3, 4, 5)),
-        P(poly((6.8, 6.4), (8.6, 5.6), (8.0, 9.2), (6.2, 9.4)), R("bark", 0, 1, 1, 1, 1), outline=False),
-        leaf((14.6, 0.8), (8.2, 6.6), 2.2, R("thatch", 3, 4, 5, 6, 7)),
-        P(ell(8.0, 7.4, 1.7, 1.5), R("amber", 0, 1, 2, 3, 4)),
-    ], lines=[([(6, 10), (5, 13)], ("bark", 2)), ([(9, 4), (13, 1)], ("thatch", 4))]))
-    return put(a, [(3, 8), (4, 7)], ("bark", 6))
+    """IR10b, drawn by hand: a woody pod split open at the top, its two valves parted round a dark
+    hollow with lit inner lips, and a pale winged seed rising out of the split."""
+    return grid(MAHOGANY_MAP, MAHOGANY_KEY)
 
 
 def tree_seed():
@@ -191,11 +244,27 @@ def mixed_seed():
 
 
 def sapling_apple():
-    return sapling(R("fruit", 0, 1, 2, 3, 4), r=2.9, touches=[(3, 6, ("fruit", 4))])
+    """IR10b: a round red apple with a dimple at the stalk, corners rounded off."""
+    key = {"o": ("fruit", 0), "d": ("fruit", 1), "M": ("fruit", 2), "L": ("fruit", 3), "S": ("fruit", 4)}
+    rows = [".odoo.", "oSLLMo", "oSLLMo", "oLLMdo", "oMMddo", ".oooo."]
+    return fruit_sprite(sapling(None), rows, key, (0, 5))
+
+
+def fruit_sprite(a, rows, key, at):
+    """IR10b: paste a small hand drawn fruit (rounded corners, a gap from the whip) at `at`."""
+    x0, y0 = at
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                a[y0 + y, x0 + x] = px.INDEX_OF[key[ch]]
+    return a
 
 
 def sapling_apricot():
-    return sapling(R("gold", 0, 1, 2, 3, 4), r=2.5, touches=[(3, 6, ("gold", 4))])
+    """IR10b: smaller and paler than the orange, a slight warm blush low on the right."""
+    key = {"o": ("gold", 1), "M": ("gold", 2), "L": ("gold", 3), "S": ("gold", 4), "r": ("amber", 3)}
+    rows = [".ooo.", "oSLLo", "oLLMo", "oLMro", ".ooo."]
+    return fruit_sprite(sapling(None), rows, key, (1, 5))
 
 
 def sapling_cherry():
@@ -207,17 +276,27 @@ def sapling_cherry():
 
 
 def sapling_orange():
-    return sapling(R("amber", 0, 1, 2, 3, 4), r=2.9, touches=[(3, 6, ("amber", 4))])
+    """IR10b: a glossy round orange, a near white glint and a green leaf dimple at the stalk."""
+    key = {"o": ("amber", 0), "D": ("amber", 1), "M": ("amber", 2), "L": ("amber", 3),
+           "S": ("amber", 4), "g": ("cream", 4), "G": ("lawn", 4)}
+    rows = [".ooGo.", "ogSLMo", "oSLLMo", "oLLMDo", "oMMDDo", ".oooo."]
+    return fruit_sprite(sapling(None), rows, key, (0, 5))
 
 
 def sapling_peach():
-    a = sapling(R("linen", 0, 1, 2, 3, 4), r=2.9, touches=[(3, 6, ("linen", 4))])
-    return put(a, [(4, 7), (5, 7), (3, 8), (4, 8), (5, 8)], ("cloth", 4))  # the red blush
+    """IR10b: a pale peach with a cleft line down it and a soft rose blush on the right side."""
+    key = {"o": ("fruit", 1), "c": ("linen", 2), "L": ("linen", 3), "S": ("linen", 4),
+           "r": ("fruit", 4), "R": ("fruit", 3)}
+    rows = [".oooo.", "oScLLo", "oSLcro", "oLLcro", "oLLrRo", ".oooo."]
+    return fruit_sprite(sapling(None), rows, key, (0, 5))
 
 
 def sapling_pomegranate():
-    a = sapling(R("cloth", 0, 1, 2, 3, 4), r=2.9, touches=[(3, 6, ("cloth", 5))])
-    return put(a, [(3, 10), (5, 10), (4, 9)], ("cloth", 1))  # the crown at the blossom end
+    """IR10b: a deep red pomegranate, corners rounded, its pointed crown at the blossom end."""
+    key = {"o": ("cloth", 0), "d": ("cloth", 1), "M": ("cloth", 2), "L": ("cloth", 3),
+           "S": ("cloth", 5)}
+    rows = [".oooo.", "oSLLMo", "oLLLMo", "oLLMdo", "oMMddo", ".oddo.", ".o..o."]
+    return fruit_sprite(sapling(None), rows, key, (0, 5))
 
 
 def good_tea_sapling():
