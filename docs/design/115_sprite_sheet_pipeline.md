@@ -1148,7 +1148,7 @@ sand stand-in at 1x and 2x: `art-source/build/review/ir3-forage-3x.png`. Judgeme
   frilly husk, pine nut a heap of ivory teardrop kernels. Fiddlehead two coils on thick stalks,
   winter cress round glossy leaves under a yellow bud cluster, holly two spiny leaves and three
   berries, seaweed two ruffled ribbons (olive and teal) with a gold float.
-- Still the weakest after IR3b: razor clam (still close to a stick at 1x).
+- Still the weakest after IR3c: none known; the razor clam and seaweed reshaped in IR3c read at 1x.
 
 IR3b (2026-12-08): fix pass on nine weak forage icons (Opus). Daffodil an orange trumpet with a
 frilled mouth nodding left before six pale petals; pearly shell an open oyster half on the
@@ -1159,3 +1159,9 @@ under a green calyx, a small red one beside; salmonberry one orange cone of drup
 leaf; seaweed a wavy olive ribbon with a frilled tip and two air bladders; periwinkle a small
 round slate coil with dark bands and a pale lip; pine nut three ivory teardrop kernels with
 brown tips, fanned. Review `art-source/build/review/ir3b-fixes-3x.png`.
+
+IR3c (2026-12-08): razor clam and seaweed reshaped (Opus). Razor clam a stout curved shell (about
+3:1) of two glossy brown-olive valves gaping in a V on cream-pink flesh, a big round foot out of
+the lower end; seaweed a wet bladder wrack clump of three broad forked fronds (olive and amber
+brown) from a holdfast, with paired amber air bladders. Review
+`art-source/build/review/ir3c-fixes-3x.png`.
