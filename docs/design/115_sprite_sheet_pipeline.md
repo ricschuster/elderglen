@@ -1110,3 +1110,43 @@ so the petals use the top steps of `root` (3 to 5) with a `cloth` 1 outline and 
 lighter and warmer than the dahlia's purple, two rings of petals and a small gold centre; hops a
 pointed cone about 9 by 13 hanging from a stem with a leaf, four rows of scales with dark V edges.
 Review `art-source/build/review/ir2c-fixes-3x.png`.
+
+Package IR3 (2026-12-08): all 39 forage pickups of `nature-forage` redrawn under the icon
+drawing rules, as hand-placed role maps through the palette ramps
+(`art-source/icons-forage/redraw/`, reusing `iconmap.py`); only `nature-forage` repacked. The
+pictures are also the pickups on the ground, so the review lays them on a grass tile and a
+sand stand-in at 1x and 2x: `art-source/build/review/ir3-forage-3x.png`. Judgement calls:
+
+- **Ground read first:** every icon keeps a dark outline in its own hue, so the greens (holly,
+  fiddlehead, winter cress, seaweed, wild garlic leaves) still read on grass and the pale
+  shells and pine nuts on sand.
+- **Mushrooms by silhouette:** field a wide white dome over brown gills, cave three small
+  `silver` caps on long pale stems from one clump, chanterelle an `amber` funnel with a hollow
+  top, morel a tall tan honeycomb cone on a white stem (no pine cone is left in the set),
+  snowcap a blue bell under a heap of snow.
+- **Shells:** cockle a peach fan with ribs meeting at the hinge; pearly shell a smooth teardrop
+  in `limewash` with blue nacre sheen (an inside view read as a plate); spiral a round `amber`
+  coil with a cream lip; whelk a stepped spindle on the diagonal with a pink mouth; periwinkle
+  a small dark `shoal` snail; razor clam a long bent `post` olive shell with cross bands and a
+  pale seam (orange read as a carrot); pin urchin a purple knobbed ball with short spines; sea
+  fan a wide crimson fan with pale branches over a dark net on a stalk (orange clashed with the
+  chanterelle, an open lattice read as a tree).
+- **Berries:** bramble one big knobbly `paint` berry and a leaf; salmonberry two orange
+  thimbles hanging from a twig; spice berry two hanging strings of small crimson berries (a
+  cone read as a strawberry, a bunch as red grapes); rose hip a tall `fruit` urn under dry
+  sepals; crab apple two small apples, one red, one yellow, on long stalks; wild plum a tilted
+  `root` oval with a pale bloom; grape a tapering blue bunch.
+- **Roots, alliums, flowers, nuts:** horseradish a gnarled brown root with its white cut end
+  (no leaves, unlike the parsnip crop); frost root a thick icy blue root with a forked tail;
+  snow tuber a two-lobed lilac-white lump with sprouts; wild ginger a flat tan rhizome with pink
+  buds (`root` 3 to 5). Leek a thick white shaft on the diagonal; spring onion two small bulbs
+  with three thick leaves (no thin spikes); wild garlic a ball of white stars over two broad
+  leaves. Crocus an open purple goblet showing orange stamens, daffodil six pale petals round
+  an orange trumpet, dandelion a fringed yellow ball with a toothed leaf (no dark heart, unlike
+  the sunflower), snowdrop a white bell on an arched stem, sweet pea two pink winged blooms and
+  a tendril. Chestnut two glossy dark nuts with pale bases, hazelnut a tan nut in a green
+  frilly husk, pine nut a heap of ivory teardrop kernels. Fiddlehead two coils on thick stalks,
+  winter cress round glossy leaves under a yellow bud cluster, holly two spiny leaves and three
+  berries, seaweed two ruffled ribbons (olive and teal) with a gold float.
+- Still the weakest: spice berry (the strings merge to bars at 1x), razor clam (can read as a
+  stick) and pearly shell (round, like an onion at 1x); a later fix pass if the owner agrees.
