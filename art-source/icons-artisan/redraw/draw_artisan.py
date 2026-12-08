@@ -3,10 +3,11 @@
 - Artisan goods (11) and green tea: each its own silhouette. Maps in `maps_artisan.py`; the round
   bodies (mead jug, oil cruet) on the IR5 shape kit (`draw_goods.draw_shapes`); the cheese wheel
   from its geometry here.
-- Dried goods (21): one shared form, three dried pieces threaded on a twine that runs from the
-  bottom left to a hanging loop at the top right. The piece is a stamp by kind (a fruit ring, a
-  melon wedge, a shrivelled berry, a rose hip, a pepper pod, a mushroom slice in three cap shapes),
-  coloured per fruit from `DRIED`.
+- Dried goods (22): since IR7b one shared form, a small heap of big dried pieces seen a little
+  from above, no twine: three big rings or halves (one core, stone, segment or seed detail on the
+  front one), three melon wedges, a mound of shrivelled berries or rose hips, three pepper pods
+  fanned from their caps, or dried caps in their own shape with one gill side up. Drawn on the
+  shape kit, back pieces a step darker, coloured per fruit from `DRIED`.
 - Dyes (9): one shared form, a squat inkwell bottle of dye with a cork, a drip down its side and
   a small puddle at its foot, coloured from `DYES`.
 
@@ -159,149 +160,166 @@ def cheese():
     return out
 
 
-# ---- dried goods: three pieces on a twine ----
-
-RING = [  # a dried fruit ring: rind (R), flesh (f), core (c), wrinkle (w)
-    ".OOOOO.",
-    "OLLRRMO",
-    "OLffwDO",
-    "ORfcfDO",
-    "ORwffDO",
-    "OMDDDDO",
-    ".OOOOO.",
-]
-WEDGE = [  # a dried melon wedge: flesh up, rind below
-    ".......",
-    "OO.....",
-    "OfOO...",
-    "OffwOO.",
-    "OfcffwO",
-    ".ORRRDO",
-    "..OOOO.",
-]
-BERRY = [  # a shrivelled berry
-    ".OOO.",
-    "OSLMO",
-    "OLwDO",
-    "OMDDO",
-    ".OOO.",
-]
-HIP = [  # a dried rose hip: oval, dark calyx tip at the bottom
-    ".OOO.",
-    "OSLMO",
-    "OLMDO",
-    "OLwDO",
-    "OMDDO",
-    ".OcO.",
-]
-POD = [  # a dried pepper pod hanging from its green cap
-    ".ss.",
-    "OccO",
-    "OLMO",
-    "OSDO",
-    "OLwO",
-    "OMDO",
-    ".OD.",
-    ".OO.",
-]
-CAPS = {
-    "dome": [
-        ".OOOOO.",
-        "OLLRMDO",
-        "OffffwO",
-        ".OOfwO.",
-        "..OfwO.",
-        "..OfwO.",
-        "..OOO..",
-    ],
-    "funnel": [
-        "OOOOOOO",
-        "OLLRMDO",
-        ".OffwO.",
-        ".OffwO.",
-        "..OfO..",
-        "..OfO..",
-        "..OOO..",
-    ],
-    "tall": [
-        "..OOO..",
-        ".OLMDO.",
-        ".OwLwO.",
-        "OLMwMDO",
-        "OwLMwDO",
-        ".OffwO.",
-        ".OOOOO.",
-    ],
-}
+# ---- dried goods: a small heap of big dried pieces (IR7b) ----
 
 # name: (kind, skin ramp, (outline, shadow, mid, light, shine) steps, flesh (ramp, light, dark),
-#        core (ramp, step) or None)
+#        detail (ramp, step) or None). Kind picks the piece and the one detail on the front piece.
 DRIED = {
-    "apple": ("ring", "fruit", (0, 1, 2, 3, 4), ("cream", 4, 3), ("bark", 3)),
-    "apricot": ("ring", "wall", (0, 2, 3, 4, 5), ("amber", 4, 3), ("wall", 2)),
-    "orange": ("ring", "amber", (0, 2, 3, 4, 4), ("gold", 4, 3), ("cream", 4)),
-    "peach": ("ring", "skin", (1, 2, 3, 4, 5), ("gold", 4, 3), ("fruit", 2)),
-    "melon": ("wedge", "crop", (0, 1, 2, 3, 4), ("meadow", 6, 5), ("crop", 1)),
-    "tomato": ("ring", "fruit", (0, 1, 2, 3, 4), ("fruit", 3, 2), ("gold", 3)),
-    "crab-apple": ("ring", "gold", (0, 1, 2, 3, 4), ("cream", 4, 3), ("amber", 1)),
-    "pomegranate": ("ring", "cloth", (0, 1, 2, 3, 4), ("fruit", 4, 3), ("cloth", 1)),
-    "wild-plum": ("ring", "root", (0, 1, 2, 3, 4), ("gold", 3, 2), ("bark", 2)),
-    "cherry": ("berry", "fruit", (0, 1, 2, 3, 4), ("fruit", 1, 1), ("crop", 3)),
-    "cranberry": ("berry", "cloth", (0, 1, 2, 3, 4), ("cloth", 1, 1), None),
-    "grape": ("berry", "root", (0, 1, 2, 3, 4), ("root", 1, 1), None),
-    "bramble-berry": ("berry", "paint", (0, 1, 2, 3, 5), ("paint", 1, 1), None),
-    "spice-berry": ("berry", "fruit", (0, 2, 3, 4, 4), ("fruit", 2, 2), ("crop", 4)),
-    "salmonberry": ("berry", "amber", (0, 2, 3, 4, 4), ("amber", 2, 2), None),
-    "rose-hip": ("hip", "amber", (0, 1, 2, 3, 4), ("amber", 1, 1), ("bark", 1)),
-    "hot-pepper": ("pod", "fruit", (0, 1, 2, 3, 4), ("fruit", 1, 1), ("crop", 3)),
+    "apple": ("core", "fruit", (0, 1, 2, 3, 4), ("cream", 4, 3), ("bark", 2)),
+    "apricot": ("pit", "wall", (0, 1, 2, 3, 4), ("amber", 4, 3), ("wall", 1)),
+    "orange": ("segments", "amber", (0, 2, 3, 4, 4), ("gold", 4, 3), ("amber", 2)),
+    "peach": ("pit", "skin", (1, 2, 3, 4, 5), ("gold", 4, 3), ("fruit", 1)),
+    "melon": ("wedge", "crop", (0, 1, 2, 3, 4), ("wall", 4, 3), ("bark", 2)),
+    "tomato": ("seeds", "fruit", (0, 1, 2, 3, 4), ("fruit", 3, 2), ("gold", 4)),
+    "crab-apple": ("core", "gold", (0, 1, 2, 3, 4), ("cream", 4, 3), ("amber", 1)),
+    "pomegranate": ("seeds", "cloth", (0, 1, 2, 3, 4), ("linen", 3, 2), ("cloth", 2)),
+    "wild-plum": ("pit", "root", (0, 1, 2, 3, 4), ("gold", 3, 2), ("bark", 3)),
+    "cherry": ("berry", "fruit", (0, 1, 2, 3, 4), None, ("crop", 3)),
+    "cranberry": ("berry", "cloth", (0, 1, 2, 3, 4), None, None),
+    "grape": ("raisin", "root", (0, 1, 2, 3, 4), None, None),
+    "bramble-berry": ("drupe", "paint", (0, 1, 2, 3, 5), None, None),
+    "spice-berry": ("berry", "fruit", (0, 2, 3, 4, 4), None, ("crop", 4)),
+    "salmonberry": ("drupe", "amber", (0, 2, 3, 4, 4), None, None),
+    "rose-hip": ("hip", "wall", (0, 1, 2, 3, 4), None, ("bark", 1)),
+    "hot-pepper": ("pod", "fruit", (0, 1, 2, 3, 4), None, ("crop", 3)),
     "cave-mushroom": ("dome", "shoal", (0, 1, 2, 3, 4), ("cream", 4, 3), None),
     "chanterelle": ("funnel", "amber", (0, 2, 3, 4, 4), ("gold", 4, 3), None),
-    "field-mushroom": ("dome", "cream", (1, 2, 3, 4, 4), ("linen", 3, 2), None),
+    "field-mushroom": ("dome", "cream", (0, 1, 2, 3, 4), ("linen", 3, 2), None),
     "morel": ("tall", "bark", (0, 2, 3, 4, 5), ("cream", 4, 3), None),
-    "snowcap": ("dome", "silver", (0, 2, 3, 4, 5), ("cream", 3, 2), None),
+    "snowcap": ("dome", "silver", (0, 1, 2, 3, 4), ("cream", 3, 2), ("cream", 4)),
 }
-TWINE = ("thatch", 4)
-TWINE_DK = ("thatch", 2)
+FRUIT = ("core", "pit", "segments", "seeds")
+BERRY = ("berry", "raisin", "drupe")
+# the three big pieces, back left, back right, front (centres)
+TRIO = ((4.9, 6.6), (11.1, 6.4), (8.0, 10.6))
+# a mound of berries, back row first
+MOUND = ((6.0, 6.6), (10.4, 6.8), (3.4, 9.8), (8.2, 9.4), (12.7, 10.0), (5.7, 12.6), (10.5, 12.7))
 
 
-def twine(a):
-    """The shared base: a twine from the bottom left corner to a hanging loop at the top right."""
-    for i in range(16):
-        x, y = i, 15 - i
-        if 0 <= y < 16:
-            a[y, x] = I(*TWINE)
-    for x, y in ((13, 0), (14, 0), (15, 1), (15, 2), (14, 3)):
-        a[y, x] = I(*TWINE_DK)
-    a[15, 0] = I(*TWINE_DK)
-    return a
+def ramp(name, st, back=False):
+    """A ramp tuple for the shape kit; back pieces sit a step darker (the outline stays)."""
+    o, d, m, li, sh = st
+    if back:
+        d, m, li, sh = max(o, d - 1), d, m, li
+    return (name, o, d, m, li, sh)
+
+
+def flesh_ramp(fl, back=False):
+    r, li, dk = fl
+    lo = max(0, dk - 1)
+    if back:
+        li, dk = dk, lo
+    return (r, max(0, lo - 1), lo, dk, li, li)
 
 
 def dried(name):
-    kind, ramp, st, flesh, core = DRIED[name]
-    o, d, m, li, sh = st
-    leg = {"O": (ramp, o), "D": (ramp, d), "M": (ramp, m), "L": (ramp, li), "S": (ramp, sh), "R": (ramp, m),
-           "f": (flesh[0], flesh[1]), "w": (flesh[0], flesh[2]), "c": core or (flesh[0], flesh[2]),
-           "s": ("crop", 2)}
-    a = twine(np.zeros((16, 16), np.uint8))
-    if kind in ("ring", "wedge") or kind in CAPS:
-        rows = RING if kind == "ring" else WEDGE if kind == "wedge" else CAPS[kind]
-        if kind in CAPS:
-            leg["R"] = (ramp, li)
-        for x0, y0 in ((8, 1), (4, 5), (0, 9)):
-            stamp(a, x0, y0, rows, leg)
-    elif kind in ("berry", "hip"):
-        rows = BERRY if kind == "berry" else HIP
-        if kind == "berry":
-            leg["w"] = (ramp, d)
-        for x0, y0 in ((10, 1), (7, 4), (4, 7), (1, 10)):
-            stamp(a, x0, y0, rows, leg)
-            if core and kind == "berry":  # a stalk (cherry) or a spot (spice berry)
-                a[y0, x0 + 3] = I(*core)
-    else:  # pepper pods hanging from the twine
-        leg["c"] = ("crop", 3)
-        leg["w"] = (ramp, d)
-        for x0, y0 in ((10, 1), (6, 5), (2, 8)):
-            stamp(a, x0, y0, POD, leg)
+    kind, rn, st, fl, det = DRIED[name]
+    parts, marks = [], []
+    if kind in FRUIT or kind == "wedge":
+        for k, (cx, cy) in enumerate(TRIO if kind != "wedge" else ((4.4, 6.4), (11.6, 6.2), (8.0, 11.0))):
+            back = k < 2
+            sk, fr = ramp(rn, st, back), flesh_ramp(fl, back)
+            if kind == "wedge":  # a thick melon wedge: flesh up, rind below
+                parts.append(dict(shape=ell(cx, cy - 1.0, 4.0, 4.2), ramp=sk, clip=(0, cy - 1.0, 16, 16)))
+                parts.append(dict(shape=ell(cx, cy - 1.0, 3.0, 3.0), ramp=fr, clip=(0, cy - 1.0, 16, 16),
+                                  outline=False, bands=(2, 0.2, -2)))
+                parts.append(dict(shape=ell(cx, cy - 1.0, 4.0, 1.3), ramp=fr, seam=False, bands=(2, -2, -2)))
+            else:  # a wrinkled ring or half: the rind round the edge, the flat lit flesh face inside
+                tilt = (-10, 10, 0)[k]
+                parts.append(dict(shape=ell(cx, cy + 1.0, 4.1, 3.0, tilt), ramp=ramp(rn, st, True)))
+                parts.append(dict(shape=ell(cx, cy, 4.1, 3.0, tilt), ramp=sk, seam=False))
+                parts.append(dict(shape=ell(cx - 0.1, cy - 0.1, 2.9, 2.0, tilt), ramp=fr, outline=False,
+                                  bands=(2, -0.5, -2)))
+            wr = (rn, st[1])  # a wrinkle across the flesh, in the rind's shadow
+            marks += [(int(cx) - 2, int(cy) + 1, wr), (int(cx) - 1, int(cy) + 1, wr)] if kind != "wedge" else \
+                [(int(cx) + 1, int(cy) - 1, (fl[0], fl[2]))]
+        fx, fy = int(TRIO[2][0]), int(TRIO[2][1])
+        if kind == "core":  # a dark core with its pips
+            marks += [(fx, fy - 1, det), (fx + 1, fy - 1, det), (fx, fy, det), (fx + 1, fy, ("bark", 1))]
+        elif kind == "pit":  # the stone in its hollow
+            marks += [(fx, fy - 1, det), (fx + 1, fy - 1, det), (fx - 1, fy, det), (fx, fy, det), (fx + 1, fy, det),
+                      (fx - 1, fy - 1, (det[0], det[1] + 1))]
+        elif kind == "segments":  # citrus segments: spokes from the pith
+            sp = (rn, st[2])
+            marks = [m for m in marks if m[1] != fy + 1 or m[0] > 15]
+            marks += [(fx, fy, ("cream", 4)), (fx - 2, fy, sp), (fx + 2, fy, sp), (fx, fy - 2, sp), (fx, fy + 1, sp),
+                      (fx - 1, fy - 1, sp), (fx + 1, fy - 1, sp), (fx - 1, fy + 1, sp), (fx + 1, fy + 1, sp)]
+        elif kind == "seeds":
+            marks += [(fx - 1, fy - 1, det), (fx + 1, fy - 1, det), (fx, fy, det), (fx + 2, fy, det), (fx - 1, fy + 1, det)]
+        elif kind == "wedge":  # a row of seeds along the flesh
+            marks += [(fx - 2, fy - 1, det), (fx, fy - 1, det), (fx + 2, fy - 1, det)]
+    elif kind in BERRY or kind == "hip":
+        pts = MOUND if kind != "hip" else ((5.2, 6.8), (10.6, 6.6), (3.6, 11.0), (8.0, 10.4), (12.4, 11.2))
+        for k, (cx, cy) in enumerate(pts):
+            back = cy < 8
+            r = ramp(rn, st, back)
+            if kind == "hip":
+                parts.append(dict(shape=ell(cx, cy, 2.6, 3.4, 25 if cx > 8 else -25), ramp=r))
+            else:
+                parts.append(dict(shape=ell(cx, cy, 2.6, 2.4), ramp=r))
+            x, y = int(cx), int(cy)
+            dk = (rn, st[1])
+            if kind == "hip":  # the dark calyx tip on top
+                marks += [(x, y - 3, det), (x - 1 if cx < 8 else x + 1, y - 3, det)]
+            elif kind == "raisin":  # deep wrinkles
+                marks += [(x, y, dk), (x + 1, y + 1, dk), (x - 1, y + 1, dk)]
+            elif kind == "drupe":  # drupelets: a dark cross of seams
+                marks += [(x, y, dk), (x + 1, y + 1, dk), (x - 1, y - 1, (rn, st[4]))]
+            else:  # one wrinkle and a shine dot
+                marks += [(x, y + 1, dk), (x + 1, y, dk), (x - 1, y - 1, (rn, st[4]))]
+        if kind == "berry" and det:
+            if det == ("crop", 3):  # cherry stalks from the two back berries
+                marks += [(6, 3, det), (6, 4, det), (7, 2, det), (10, 4, det), (9, 3, det), (8, 2, det)]
+            else:  # a green calyx speck on each front berry
+                marks += [(int(cx), int(cy) - 1, det) for cx, cy in MOUND[5:]]
+    elif kind == "pod":  # three wrinkled pods fanned from their green caps at the bottom left
+        sk = ramp(rn, st)
+        for k, (tx, ty) in enumerate(((5.2, 2.6), (13.2, 4.0), (14.4, 11.4))):
+            r = sk if k != 1 else ramp(rn, st, True)
+            bx, by = 3.4 + (tx - 3.4) * 0.2, 12.4 + (ty - 12.4) * 0.2
+            parts.append(dict(shape=("tube", [(bx, by, 2.4), ((bx + tx) / 2 + 0.5, (by + ty) / 2 + 0.3, 2.2),
+                                              (tx, ty, 0.8)]), ramp=r))
+            marks += [(int((bx + tx) / 2), int((by + ty) / 2), (rn, st[1]))]
+        for cx, cy in ((3.2, 10.6), (4.8, 11.6), (3.4, 13.0)):
+            parts.append(dict(shape=ell(cx, cy, 1.7, 1.5), ramp=("crop", 0, 1, 2, 3, 4)))
+        marks += [(1, 14, ("crop", 2)), (1, 15, ("crop", 2))]
+    else:  # mushrooms: whole dried caps in their own shape, the gill side up on the back right one
+        sk = ramp(rn, st)
+        fr = flesh_ramp(fl)
+        gill = (fl[0], fl[2] - 1)
+        if kind == "tall":  # morels: tall honeycomb caps on short pale stems
+            for k, (cx, cy) in enumerate(((4.6, 7.4), (11.0, 7.0), (7.8, 10.6))):
+                parts.append(dict(shape=("tube", [(cx, cy + 3.0, 1.2), (cx, cy + 4.6, 1.1)]), ramp=fr))
+                parts.append(dict(shape=ell(cx, cy, 2.7, 3.8), ramp=ramp(rn, st, k < 2)))
+                x, y = int(cx), int(cy)
+                rg, pt = (rn, st[4]), (rn, st[0])
+                marks += [(x - 1, y - 2, pt), (x + 1, y - 2, pt), (x, y - 1, rg), (x - 1, y, pt), (x + 1, y, pt),
+                          (x, y + 1, rg), (x - 1, y + 2, pt), (x + 1, y + 2, pt), (x, y - 3, rg)]
+        else:
+            # back right: a cap lying gill side up (pale disc, dark gill lines, the stem stub)
+            parts.append(dict(shape=ell(11.0, 6.8, 4.1, 3.0), ramp=ramp(rn, st, True)))
+            parts.append(dict(shape=ell(11.0, 6.6, 3.0, 2.0), ramp=fr, bands=(2, 0.1, -2)))
+            for x, y in ((9, 5), (10, 5), (12, 5), (13, 5), (9, 7), (10, 7), (12, 7), (13, 7), (9, 6), (13, 6)):
+                marks.append((x, y, gill))
+            marks += [(11, 6, ("bark", 2)), (11, 5, gill), (11, 7, gill)]
+            for k, (cx, cy) in enumerate(((4.8, 8.2), (8.6, 11.0))):
+                if kind == "funnel":  # chanterelle: a wavy funnel cap narrowing to the stem
+                    parts.append(dict(shape=("poly", [(cx - 4.0, cy - 1.6), (cx + 4.0, cy - 1.6), (cx + 1.2, cy + 4.0),
+                                                      (cx - 1.2, cy + 4.0)]), ramp=ramp(rn, st, k == 0)))
+                    parts.append(dict(shape=ell(cx, cy - 1.6, 4.0, 1.7), ramp=ramp(rn, st, k == 0)))
+                    marks += [(int(cx) - 1, int(cy) + 1, (rn, st[1])), (int(cx) + 1, int(cy) + 2, (rn, st[1]))]
+                else:  # a dome cap on a short thick stem
+                    parts.append(dict(shape=("tube", [(cx, cy + 1.0, 1.5), (cx, cy + 3.6, 1.4)]), ramp=fr))
+                    parts.append(dict(shape=ell(cx, cy + 0.6, 4.2, 3.6), ramp=ramp(rn, st, k == 0),
+                                      clip=(0, 0, 16, cy + 1.3)))
+                    marks += [(int(cx) - 1, int(cy) - 1, (rn, st[4]))]
+                    if det:  # snowcap: a cap of snow white flecks
+                        marks += [(int(cx) - 2, int(cy) - 1, det), (int(cx), int(cy) - 2, det),
+                                  (int(cx) + 1, int(cy) - 1, det), (int(cx) - 1, int(cy) - 2, det)]
+    a = dg.draw_shapes(dict(parts=parts))
+    for x, y, c in marks:
+        if 0 <= x < 16 and 0 <= y < 16 and a[y, x]:
+            a[y, x] = I(*c)
     return a
 
 

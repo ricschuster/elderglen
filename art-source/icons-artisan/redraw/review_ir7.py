@@ -1,7 +1,9 @@
 """IR7 review: every artisan icon before (origin/main) and after at 3x, then all 43 after at 1x
-and 2x on the slot colour, into art-source/build/review/ir7-artisan-3x.png.
+and 2x on the slot colour, into art-source/build/review/ir7-artisan-3x.png. With --dried (IR7b)
+only the 21 dried goods, before at the IR7 draft commit (or --ref=<commit>), into
+art-source/build/review/ir7b-dried-3x.png.
 
-    python3 art-source/icons-artisan/redraw/review_ir7.py
+    python3 art-source/icons-artisan/redraw/review_ir7.py [--dried] [--ref=<commit>]
 """
 import io
 import os
@@ -18,9 +20,13 @@ from iconmap import REVIEW, SLOT, px, rgba  # noqa: E402
 ROOT = da.ROOT
 
 
+DRIED = "--dried" in sys.argv
+REF = next((a[6:] for a in sys.argv if a.startswith("--ref=")), "f7847ceb" if DRIED else "origin/main")
+
+
 def before(name):
     try:
-        raw = subprocess.check_output(["git", "-C", ROOT, "show", f"origin/main:art-source/icons-artisan/{name}.png"],
+        raw = subprocess.check_output(["git", "-C", ROOT, "show", f"{REF}:art-source/icons-artisan/{name}.png"],
                                       stderr=subprocess.DEVNULL)
     except subprocess.CalledProcessError:
         return None
@@ -29,6 +35,8 @@ def before(name):
 
 def main():
     built = da.build()
+    if DRIED:
+        built = {n: a for n, a in built.items() if n.endswith("-dried")}
     names = list(built)
     per, cw = 8, 2 * 48 + 14  # a pair (before, after) per cell
     rows = (len(names) + per - 1) // per
@@ -41,14 +49,14 @@ def main():
         if b is not None:
             im.alpha_composite(rgba(b).resize((48, 48), Image.NEAREST), (x, y))
         im.alpha_composite(rgba(built[n]).resize((48, 48), Image.NEAREST), (x + 50, y))
-    # all 43 after at 1x, then at 2x
+    # all after at 1x, then at 2x
     for k, n in enumerate(names):
         g = rgba(built[n])
         im.alpha_composite(g, (6 + k * 18, top + 4))
         im.alpha_composite(g.resize((32, 32), Image.NEAREST), (6 + (k % 22) * 36, top + 24 + (k // 22) * 34))
-    im = im.crop((0, 0, max(W, 6 + 43 * 18), top + 24 + 2 * 34 + 4))
+    im = im.crop((0, 0, max(W, 6 + len(names) * 18), top + 24 + 2 * 34 + 4))
     os.makedirs(REVIEW, exist_ok=True)
-    path = os.path.join(REVIEW, "ir7-artisan-3x.png")
+    path = os.path.join(REVIEW, "ir7b-dried-3x.png" if DRIED else "ir7-artisan-3x.png")
     im.save(path)
     print("review", path)
 
