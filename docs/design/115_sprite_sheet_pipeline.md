@@ -1797,3 +1797,9 @@ now the source: `draw_artifacts.py --write` refuses for every batch with a FROZE
 
 Still weak: the shell comb's back still reads a little like a dome at 1x; the coin's worn head is a
 glyph more than a face; a leaf-level hand pass could sharpen both.
+
+IR12b3 (2026-12-08): the rusted hoe head redrawn on its PNG (only its cell pasted) as a wide flat
+plate lying along the bottom left to top right diagonal, its face a broad lit parallelogram in rust
+browns and oranges, a bright bare iron cutting edge along its lower long side and a short round
+socket collar standing up off its upper left corner, the hole dark; review
+`art-source/build/review/ir12b3-hoe-8x.png` (before, after, the tools sheet hoe for reference).
