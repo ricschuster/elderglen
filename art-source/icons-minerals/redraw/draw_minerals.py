@@ -76,26 +76,49 @@ GEO = poly((1.2, 7), (2.6, 3.6), (5.6, 1.6), (9.6, 1.4), (12.8, 3), (14.8, 6.4),
            (9.4, 15), (5, 14.8), (2, 12.4))
 
 
-def geode(rock_ramp, rim, lining, hollow, flecks=(), glow=False):
+CUT = poly((2.2, 8.8), (4.4, 6.8), (5.8, 7.8), (7.4, 5.4), (9.2, 6.6), (10.8, 4.4), (12.6, 6.0), (15.0, 6.8),
+           (15.2, 10.6), (13.2, 13.8), (9.4, 15.4), (5.0, 15.0), (1.8, 12.6))
+HOLLOW = poly((3.6, 10.4), (5.2, 8.8), (6.8, 9.4), (8.2, 7.4), (10.0, 8.4), (11.4, 7.2), (13.6, 8.6), (14.0, 11.0),
+              (12.6, 12.6), (10.6, 14.0), (8.4, 13.4), (6.2, 14.2), (4.0, 12.6))
+
+
+def _inside(pts, x, y):
+    c = False
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+        if (y0 > y) != (y1 > y) and x < (x1 - x0) * (y - y0) / (y1 - y0) + x0:
+            c = not c
+    return c
+
+
+def geode(rock_ramp, rim, lining, centre, flecks=()):
+    """Split in half: the back half whole rough stone at the top left, the cut half in front
+    tilted toward the viewer behind a jagged crack, a lumpy hollow filling most of the cut face,
+    lined with crystal points (lit triangles pointing inward) round a lighter centre.
+    lining: dark, mid, lit; centre: fill, glint."""
     name, o, sh, mid, li, shine = rock_ramp
-    a = render([piece([(GEO, lit(name, sh, mid, li, shine))], (name, o))])
-    cx, cy = 9.4, 9.8
-    yy, xx = np.mgrid[0:16, 0:16] + 0.5
-    r = np.hypot((xx - cx) / 4.4, (yy - cy) / 3.9)
-    ang = np.arctan2(yy - cy, xx - cx)
-    for y, x in zip(*np.nonzero(r <= 1.0)):
-        ri = r[y, x]
-        if ri > 0.8:
-            c = rim
-        elif ri > 0.4:
-            # the crystal lining: teeth round the hollow, the far (bottom right) wall catches light
-            far = np.cos(ang[y, x] - 0.8) > 0
-            tooth = int((ang[y, x] + np.pi) / (2 * np.pi) * 10) % 2 == 0
-            c = lining[2 if far and tooth else 1 if far or tooth else 0]
-        else:
-            c = hollow[1] if (glow and ri < 0.22) else hollow[0]
-        K.dots(a, [(x, y, c)])
-    dots(a, [(3, 6), (4, 4), (5, 3), (6, 3)], (name, shine))
+    a = render([piece([(GEO, lit(name, sh, mid, li, shine))], (name, o)),
+                piece([(CUT, rim)], (name, o))])
+    pts = HOLLOW[1]
+    hol = {(x, y) for y in range(16) for x in range(16) if _inside(pts, x + 0.5, y + 0.5)}
+    nb = ((1, 0), (-1, 0), (0, 1), (0, -1))
+    ring1 = {p for p in hol if any((p[0] + dx, p[1] + dy) not in hol for dx, dy in nb)}
+    ring2 = {p for p in hol - ring1 if any((p[0] + dx, p[1] + dy) in ring1 for dx, dy in nb)}
+    for x, y in hol:
+        dots(a, [(x, y, centre[0])])
+    for k, (x, y) in enumerate(sorted(ring1, key=lambda p: np.arctan2(p[1] - 10.6, p[0] - 8.8))):
+        tooth = k % 3 == 0
+        dots(a, [(x, y, lining[2] if tooth else lining[0])])
+    for x, y in ring2:
+        dots(a, [(x, y, lining[1])])
+    # the tooth tips: one lit pixel stepping inward from each tooth
+    for x, y in ring1:
+        if a[y, x] == K.I(*lining[2]):
+            cx, cy = 8.8 - x, 10.6 - y
+            tx, ty = x + int(np.sign(cx)) * (abs(cx) >= abs(cy)), y + int(np.sign(cy)) * (abs(cy) > abs(cx))
+            if (tx, ty) in ring2:
+                dots(a, [(tx, ty, lining[2])])
+    dots(a, [(8, 10), (9, 11)], centre[1])
+    dots(a, [(4, 4), (5, 3), (6, 3), (3, 5)], (name, shine))
     return dots(a, flecks)
 
 
@@ -205,10 +228,20 @@ def quartz():
 
 
 def snow_beryl():
+    # a long hexagonal prism leaning like the other points: three pale aqua faces, a flat lit
+    # hexagonal top face, a snow fleck on a small rock at its foot
     s = "sage"
-    a = point((4.4, 14.8), (11.2, 1.6), 3.8, 1.6, ((s, 3), (s, 2), (s, 1), ("linen", 4), None, None), (s, 0),
-              flat=True)
-    return dots(a, [(10, 4), (11, 5), (8, 3), (6, 7)], ("linen", 3))  # snow spilling off the cap
+    L, P = K._frame((4.6, 14.2), (10.4, 3.2))
+    w, a_, b_ = 4.0, 1.2, -1.6
+    faces = [(poly(P(0, w), P(L, w), P(L, a_), P(0, a_)), (s, 4)),
+             (poly(P(0, a_), P(L, a_), P(L, b_), P(0, b_)), (s, 3)),
+             (poly(P(0, b_), P(L, b_), P(L, -w), P(0, -w)), (s, 2))]
+    cap = poly(P(L, w), P(L + 1.8, w * 0.5), P(L + 1.8, -w * 0.5), P(L, -w), P(L - 1.8, -w * 0.5), P(L - 1.8, w * 0.5))
+    stone_ = piece([(poly((1.4, 15.6), (2.4, 12.8), (5.4, 12.2), (8.4, 13.6), (8.6, 15.6)), lit("stone", 1, 2, 3, 4))],
+                   ("stone", 0))
+    a = render([piece(faces, (s, 0), thr=0.35), piece([(cap, ("linen", 3))], (s, 0), seam=False, thr=0.35), stone_])
+    dots(a, [(9, 1), (8, 2), (7, 3)], ("cream", 4))
+    return dots(a, [(2, 13), (3, 12), (2, 14)], ("linen", 4))  # snow on the rock
 
 
 def sleet_zircon():
@@ -335,17 +368,29 @@ def fern_fluorite():
     return dots(a, [(3, 7), (4, 7), (5, 8), (6, 8), (7, 8), (10, 8), (11, 8), (12, 8), (13, 8)], ("crop", 1))
 
 
+def seg(a, p0, p1, c):
+    (x0, y0), (x1, y1) = p0, p1
+    n = int(max(abs(x1 - x0), abs(y1 - y0))) + 1
+    return dots(a, [(int(x0 + (x1 - x0) * i / n), int(y0 + (y1 - y0) * i / n)) for i in range(n + 1)], c)
+
+
 def barley_calcite():
+    # a translucent rhombohedron: every face a sheared parallelogram, pale honey, a light top
+    # face and thin internal cleavage lines parallel to the edges
     g = "gold"
-    top = [(2.6, 5.4), (8.4, 1.8), (14.4, 4.4), (8.6, 8.2)]
-    left = [(2.6, 5.4), (8.6, 8.2), (7.2, 14.6), (1.2, 11.8)]
-    right = [(8.6, 8.2), (14.4, 4.4), (13, 10.8), (7.2, 14.6)]
-    a = render([piece(box(top, left, right, ((g, 4), (g, 2), (g, 1))), (g, 0))])
-    dots(a, [(3, 6), (3, 5), (4, 5), (5, 4), (6, 3), (7, 3), (8, 2), (9, 8), (10, 7), (11, 6), (12, 5), (13, 5)],
-         ("cream", 4))
-    # the doubled line: calcite's double image, one line seen twice
-    dots(a, [(5, 6), (6, 6), (7, 5), (8, 5), (9, 4), (6, 8), (7, 8), (8, 7), (9, 7), (10, 6)], (g, 2))
-    return sparkle(a, 13, 2, ("cream", 4), ("cream", 4))
+    A, B, C, D = (1.0, 4.6), (7.0, 1.2), (12.4, 3.2), (6.4, 6.6)
+    hx, hy = 3.0, 7.6
+    Dh, Ch, Ah = (D[0] + hx, D[1] + hy), (C[0] + hx, C[1] + hy), (A[0] + hx, A[1] + hy)
+    a = render([piece(box([A, B, C, D], [A, D, Dh, Ah], [D, C, Ch, Dh], ((g, 4), (g, 3), (g, 1))), (g, 0))])
+    seg(a, (A[0] + 0.9, A[1] + 3.6), (D[0] + 0.9, D[1] + 3.6), ("cream", 4))  # cleavage, left face
+    seg(a, (D[0] + 1.3, D[1] + 4.4), (C[0] + 1.0, C[1] + 4.6), (g, 2))  # cleavage, right face
+    seg(a, (4.2, 4.2), (9.4, 2.6), ("cream", 4))  # cleavage seen through the top
+    dots(a, [(2, 4), (3, 4), (4, 3), (5, 2), (6, 2)], ("cream", 4))
+    for y, x in zip(*np.nonzero(a)):  # keep the outline whole under the lines and shine
+        if any(not (0 <= x + dx < 16 and 0 <= y + dy < 16) or a[y + dy, x + dx] == 0
+               for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            a[y, x] = K.I(g, 0)
+    return a
 
 
 DRAW = {
@@ -358,15 +403,15 @@ DRAW = {
     "gold-bar": lambda: bar("gold", 0, 1, 2, 3, 4),
     "hearthsilver-bar": lambda: bar("azure", 0, 1, 2, 3, 4),
     "geode": lambda: geode(("stone", 0, 1, 2, 2, 3), ("limewash", 5), (("root", 1), ("root", 3), ("root", 5)),
-                           (("root", 0), ("root", 0))),
-    "frozen-geode": lambda: geode(("shoal", 0, 1, 1, 2, 3), ("limewash", 6),
-                                  (("water", 4), ("water", 6), ("linen", 4)), (("water", 2), ("water", 2))),
-    "magma-geode": lambda: geode(("wool", 0, 1, 2, 2, 3), ("wool", 5), (("fruit", 2), ("fruit", 3), ("amber", 4)),
-                                 (("amber", 3), ("gold", 4)), glow=True),
-    "omni-geode": lambda: geode(("stone", 0, 1, 2, 2, 3), ("cream", 4),
-                                (("limewash", 3), ("limewash", 5), ("limewash", 6)), (("limewash", 2), ("limewash", 2)),
-                                flecks=[(6, 8, ("fruit", 3)), (11, 8, ("gold", 4)), (12, 11, ("lawn", 5)),
-                                        (7, 11, ("azure", 3)), (9, 12, ("root", 4)), (9, 6, ("crop", 5))]),
+                           (("root", 4), ("linen", 4))),
+    "frozen-geode": lambda: geode(("shoal", 0, 1, 1, 2, 3), ("limewash", 6), (("water", 3), ("water", 5), ("linen", 4)),
+                                  (("water", 6), ("linen", 4))),
+    "magma-geode": lambda: geode(("wool", 0, 1, 2, 2, 3), ("wool", 4), (("fruit", 1), ("fruit", 3), ("amber", 4)),
+                                 (("amber", 3), ("gold", 4))),
+    "omni-geode": lambda: geode(("stone", 0, 1, 2, 2, 3), ("stone", 4),
+                                (("limewash", 2), ("limewash", 4), ("limewash", 6)), (("limewash", 5), ("cream", 4)),
+                                flecks=[(6, 11, ("fruit", 3)), (11, 10, ("gold", 4)), (12, 11, ("lawn", 5)),
+                                        (7, 12, ("azure", 3)), (10, 12, ("root", 4)), (9, 9, ("crop", 5))]),
     "coal": coal,
     "stone": stone,
     "clay": clay,

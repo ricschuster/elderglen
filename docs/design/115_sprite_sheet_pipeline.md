@@ -1444,3 +1444,13 @@ Still weak: barley calcite reads as a butter block more than a crystal; the froz
 geodes read a little like eyes (the round hollow in a round rim); lava glass sits close to the
 orange tumbled stones at 1x; snow beryl and sleet zircon are small for single points (about 90
 to 120 px); the five clusters share one rock and mostly tell apart by hue.
+
+IR9a2 (2026-12-08): three fixes after the coordinator's look; the other icons are unchanged. The geodes
+(plain, frozen, omni, and magma to match) are split in half: the whole rough back half at the
+top left, a jagged crack, the cut half tilted toward the viewer with a pale rim round a lumpy
+hollow that fills most of it, lined with lit crystal teeth pointing inward round a lighter
+centre (no dark pupil). Barley calcite is a sheared rhombohedron in pale honey, with a light top,
+a dark right face and three thin cleavage lines. It has no sparkle now. Snow beryl is a 15 px
+hexagonal prism leaning like the other points: three pale aqua faces, a flat lit hexagonal cap,
+and snow on a small rock at its foot. Review: `art-source/build/review/ir9a2-minerals-3x.png`
+(before at the IR9a commit). Still weak: calcite still reads a little like a nugget at 1x.
