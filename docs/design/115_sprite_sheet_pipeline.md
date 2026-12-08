@@ -1728,3 +1728,40 @@ leaf-level hand pass could sharpen the fly.
 IR12a3 (2026-12-08): the amber fly redrawn by hand on its PNG as an angular broken chunk, wider than
 tall (a lit top face, a glinting break edge, a darker front face), the fly a dark body with pale
 wings spread in a V; review `art-source/build/review/ir12a3-amberfly-8x.png` beside the amber drop.
+
+Package IR12b (2026-12-08): the second 21 icons of `items-artifacts` (lamp-wick-tin to
+wooden-spindle, cells 21 to 41) drawn under the icon drawing rules in `DRAW_B` of
+`draw_artifacts.py` and written with `--write --batch=b` (cells 0 to 20 and `items-artifacts.json`
+unchanged). Review: `art-source/build/review/ir12b-artifacts-3x.png` (before at git HEAD, after, a
+1x row). Each look follows the name; age shows through colour. Judgement calls:
+
+- **Kept apart from look-alikes:** tin spoon a short dull `glass` tin spoon with a big round bowl
+  showing its hollow and a hanging hole (the bent spoon is long silver); tide worn coin a thick
+  dull silver coin with its edge showing, worn flats, a ghost crowned head and sand (the pocket
+  coin is gold with a hole); sea glass lantern a round bellied pale `water` glass lantern, a
+  verdigris brass cap and foot and a wire bail (the ember lantern is a square iron cage, the paper
+  lantern red); ship bell a squat brown `post` bronze bell with two raised bands, verdigris and a
+  rope pull (the ice bell is clear blue); old seed packet a tan foxed paper packet lying askew, a
+  fold, a faded sprout and a torn corner (the seeds packet is white); rusted hoe head a loose head
+  by hand (`grid()`): an empty eye collar, a neck and a flared blade with a nick, no handle.
+- **Round finds:** miner's button a thick copper button, four thread holes in a dished middle,
+  patina; mossy compass a brass case with a bow ring, a cream face, a red needle and moss over the
+  lower left rim; mudlark trinket a puffy gold heart charm with mud caked over its lower right;
+  old ward stone a flat grey `wool` stone with a carved eye ring, a faint green dot and lichen;
+  lamp wick tin a squat faded red painted tin chipped to bare tin, a wick tape out of a slot in
+  the lid with a burnt tip; net sinker a pear of dull lead with pale bloom and twine round its
+  neck.
+- **Long items on the diagonal:** rimed chisel (wood handle, ferrule, steel blade, rime on top),
+  smelter's tongs (two iron arms, a pivot rivet, temper colours at the jaws), tin spoon, wooden
+  spindle (a whorl near the foot, a cream wool cop); scrimshaw tooth a fat curved ivory tooth with
+  a little inked ship.
+- **Others:** reed flute as pan pipes (five reed pipes, level mouths, stepped ends, a red cord);
+  pressed flower a faded violet bloom with browned tips on a cream card; shell comb a mother of
+  pearl fan back with pink and blue sheen and a row of teeth, one broken; slag figurine a little
+  near black `shingle` idol with an oily blue and violet sheen and gas pits; slate tablet a
+  standing `shingle` slab with four scratched stave runes and a broken corner.
+
+Still weak (for the shape pass): the lamp wick tin reads as a box more than a tin; the mudlark
+trinket's mud blurs the heart's lower point; the shell comb's back reads soft (a jellyfish at a
+glance); the scrimshaw ship is small; the hoe head is upright and symmetric; the net sinker's
+twine tail runs off the cell.

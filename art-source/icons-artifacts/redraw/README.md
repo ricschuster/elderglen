@@ -15,5 +15,6 @@
 - Batch a is hand passed (IR12a2, 2026-12-08): its 21 PNGs and cells are the source now, edited
   with px. Never run `--write --batch=a` again; the script refuses `--write` for `--batch=a` and
   `--batch=all`, so batch b is written with `--write --batch=b` only.
-- A shape pass over batch b follows IR12b. After it the script is frozen like the misc one: all the
-  PNGs become the source, edited with px.
+- Batch b is drawn (IR12b, 2026-12-08): `DRAW_B` holds its 21 functions and its PNGs and cells were
+  written with `--write --batch=b`. A shape pass over batch b follows. After it the script is frozen
+  like the misc one: all the PNGs become the source, edited with px.
