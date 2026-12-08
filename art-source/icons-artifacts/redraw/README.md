@@ -16,5 +16,8 @@
   with px. Never run `--write --batch=a` again; the script refuses `--write` for `--batch=a` and
   `--batch=all`, so batch b is written with `--write --batch=b` only.
 - Batch b is drawn (IR12b, 2026-12-08): `DRAW_B` holds its 21 functions and its PNGs and cells were
-  written with `--write --batch=b`. A shape pass over batch b follows. After it the script is frozen
-  like the misc one: all the PNGs become the source, edited with px.
+  written with `--write --batch=b`.
+- FROZEN since the shape pass on batch b (IR12b2, 2026-12-08), like the misc script: all 42 PNGs
+  and their cells are the source, edited with px. `--write` refuses for every batch with a FROZEN
+  message; the script stays as the record of how they were built. `review_ir12.py --cells=0,21-41`
+  picks any cells by sheet index.

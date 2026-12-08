@@ -15,8 +15,9 @@ imported only, that script is frozen).
 
 --write writes art-source/icons-artifacts/icon-<key>.png for the chosen batch and pastes those
 cells into art/items/items-artifacts.png in place (other cells and items-artifacts.json unchanged).
-Batch a has had its shape pass (IR12a2): its PNGs are the source, so --write refuses --batch=a and
---batch=all; only --batch=b may be written.
+FROZEN since the shape pass on batch b (IR12b2, 2026-12-08): all 42 PNGs (the `icon-<key>.png` and
+their cells in items-artifacts.png) are the source, edited with px; --write refuses for every batch.
+The script stays as the record of how they were built (it holds the IR12a2 and IR12b2 redraws).
 
     python3 art-source/icons-artifacts/redraw/draw_artifacts.py [--batch=a|b|all] [--write]
 """
@@ -992,8 +993,9 @@ def paste(built):
 
 if __name__ == "__main__":
     batch = next((a[8:] for a in sys.argv if a.startswith("--batch=")), "all")
-    if "--write" in sys.argv and batch in ("a", "all"):
-        sys.exit("batch a is hand passed (IR12a2): its PNGs are the source now; write only --batch=b")
+    if "--write" in sys.argv:
+        sys.exit("FROZEN since the shape pass (IR12b2, 2026-12-08): all 42 PNGs and their cells in "
+                 "items-artifacts.png are the source, edited with px; --write refuses for every batch")
     built = build(batch)
     if "--write" in sys.argv:
         for n, a in built.items():

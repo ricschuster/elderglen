@@ -1765,3 +1765,35 @@ Still weak (for the shape pass): the lamp wick tin reads as a box more than a ti
 trinket's mud blurs the heart's lower point; the shell comb's back reads soft (a jellyfish at a
 glance); the scrimshaw ship is small; the hoe head is upright and symmetric; the net sinker's
 twine tail runs off the cell.
+
+Package IR12b2 (2026-12-08): the shape pass on batch b of `items-artifacts` (cells 21 to 41) plus
+the amber fly (cell 0), after the coordinator's review of IR12b. Nine batch b icons were redrawn in
+`draw_artifacts.py` and written once with `--write --batch=b`; the amber fly was edited on its PNG
+and only cell 0 pasted. The other cells and `items-artifacts.json` are unchanged. All 42 PNGs are
+now the source: `draw_artifacts.py --write` refuses for every batch with a FROZEN message. Review:
+`art-source/build/review/ir12b2-artifacts-3x.png` (before at the IR12b art commit, after, 1x rows;
+`review_ir12.py --cells=0,21-41`).
+
+- **Tin spoon:** a solid oval scoop on the diagonal, a lit rim on its top left, the hollow dark near
+  the handle and lit at the far end; a flat two pixel handle with a hanging hole (no longer a
+  magnifying glass).
+- **Shell comb:** a wide comb on its side by hand: a scallop back with ribs fanning up from a lit
+  spine bar, a row of straight teeth with dark gaps, one tooth broken off and one chipped.
+- **Rusted hoe head:** a loose blade by hand lying across the cell: an empty socket collar at the
+  top left, a short neck, a broad rust plate with darker pits and bare iron along its bottom right
+  edge.
+- **Tide worn coin:** a thick flat coin: an elliptical face inside a rim lit at its top left, an edge
+  band below, a faint worn head, dull silver with green sea wear.
+- **Lamp wick tin:** a short red cylinder: an elliptical lid with a lit rim and a dark seam under it,
+  the body shaded in upright bands, a coiled cream wick out of a slot with a burnt tip.
+- **Old ward stone:** an upright standing stone with a lit top, one thin carved rune (a stave with
+  two raised arms, a dark groove and a lit lip) and lichen on its shoulder.
+- **Small fixes:** the mudlark heart keeps its point clear, the mud a few smears on its right lobe;
+  the net sinker's twine tail stays inside the cell; the scrimshaw tooth carries one bold inked ship
+  (a solid hull, a mast and a sail).
+- **Amber fly:** the fly made small and asymmetric (a 2 by 3 body turned at 45 degrees, low right of
+  centre, one pale wing showing more than the other) and the amber's front face lighter honey inside,
+  deeper orange at its edges.
+
+Still weak: the shell comb's back still reads a little like a dome at 1x; the coin's worn head is a
+glyph more than a face; a leaf-level hand pass could sharpen both.
