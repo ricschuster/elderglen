@@ -1521,3 +1521,10 @@ with two gold sparks, high A keeps its pointed hexagon. Review:
 `art-source/build/review/ir9c-minerals-8x.png` (before at the IR9b2 commit, after, neighbours,
 then 1x rows). Still weak: the sardonyx's red and white stripes can still read as bacon; the
 calcite top face is close to the sand slot colour; the amber drip can read as a flame.
+
+IR9c2 (2026-12-08): three more fixes; the other icons are unchanged. Kiln sardonyx's bands now ring
+an off centre eye (onyx style, `rind_stone` with `eye`) in sard browns and orange with two thin
+white layers. Amber drop lies on its side, point to the upper left, all honey `gold` with a dark
+rim all round, the glow at the lower right and the insect above it. Barley calcite has a darker
+outline and a cool grey brown shaded face. Review: `art-source/build/review/ir9c2-minerals-8x.png`
+(before at the IR9c commit). Still weak: the amber drip is a little lumpy at its point.

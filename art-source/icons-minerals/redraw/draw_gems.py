@@ -500,33 +500,31 @@ def tallow_chalcedony():
 
 
 def amber_drop():
-    """A drip of resin, point at the top: a dark rim and top, the light glowing through the lower
-    inside, one white streak, a dark insect caught in it."""
-    R, cx, cy, ax, ay = 5.8, 8.0, 9.4, 8.0, 0.4  # the round bottom and the point
+    """A resin drip lying on its side, point to the upper left: even honey gold, a dark rim all
+    round, the light glowing through the lower right inside, one white streak, a dark insect."""
+    R, cx, cy, ax, ay = 5.2, 9.8, 9.8, 9.8, 1.2  # the round end and the point, then turned 45 degrees
     al = math.asin(R / math.hypot(cx - ax, cy - ay))
     t0 = -math.pi / 2 + (math.pi / 2 - al)  # where the sides leave the circle
     arc_pts = [(cx + R * math.cos(t), cy + R * math.sin(t)) for t in np.linspace(t0, math.pi - t0, 25)]
-    D = cells(turn([(ax, ay)] + arc_pts, cx, cy, 10))
+    D = cells(turn([(ax, ay)] + arc_pts, cx, cy, -45))
     a = np.zeros((N, N), np.uint8)
     for x, y in D:
         rim = any((x + dx, y + dy) not in D for dx, dy in NB4)
-        g = math.hypot((x + 0.5 - 8.6) / 3.6, (y + 0.5 - 11.0) / 2.8)
+        g = math.hypot(x + 0.5 - 11.6, y + 0.5 - 11.4) / 2.8
         if rim:
-            c = ("amber", 0)
-        elif g < 0.55:
-            c = ("gold", 4)
-        elif g < 1.05:
-            c = ("gold", 3)
-        elif y < 6:
-            c = ("amber", 1)
-        elif g < 1.6:
-            c = ("amber", 3)
+            c = 0
+        elif g < 0.5:
+            c = 4
+        elif g < 1.0:
+            c = 3
+        elif (x + y) < 13:
+            c = 1
         else:
-            c = ("amber", 2)
-        a[y, x] = I(*c)
-    dots(a, [(5, 9), (5, 8), (6, 7), (6, 6)], ("limewash", 6))  # the streak
+            c = 2
+        a[y, x] = I("gold", c)
+    dots(a, [(6, 9), (6, 8), (7, 7)], ("limewash", 6))  # the streak
     dots(a, [(8, 9), (9, 9)], ("wool", 0))  # the insect: a body and a wing
-    dots(a, [(10, 8)], ("bark", 1))
+    dots(a, [(9, 8)], ("bark", 1))
     return a
 
 
@@ -580,10 +578,11 @@ def moss_agate():
     return shine_edge(a, [(3, 4), (4, 3), (6, 2), (7, 2)], ("cream", 4))
 
 
-def rind_stone(rock, face, rind, bands, tilt, period, wave=0.3, phase=0.0, glint=(5, 5)):
+def rind_stone(rock, face, rind, bands, tilt, period, wave=0.3, phase=0.0, glint=(5, 5), eye=None):
     """A stone cut and polished on its top: a rough rind (lit lumpy rock, a few pits) round a flat
     face of tight parallel bands, a lit lip on the face's near edge and a dark crease on its far
-    one, a white glint on the polish."""
+    one, a white glint on the polish. With eye=(x, y) the bands ring round that point instead,
+    wavy, in order from the eye outward (the last band fills the rest)."""
     name, o, sh, mid, li, shine = rind
     a = render([piece([(("poly", rock), lit(name, sh, mid, li, shine))], (name, o))])
     inner = {(x, y) for y, x in zip(*np.nonzero(a)) if a[y, x] != I(name, o)}
@@ -593,7 +592,13 @@ def rind_stone(rock, face, rind, bands, tilt, period, wave=0.3, phase=0.0, glint
     for x, y in F:
         u = (x + 0.5 - cx) * c + (y + 0.5 - cy) * s_
         w = -(x + 0.5 - cx) * s_ + (y + 0.5 - cy) * c
-        a[y, x] = I(*bands[int(math.floor((w + wave * math.sin(u * 0.8 + phase)) / period)) % len(bands)])
+        if eye:
+            r = math.hypot((x + 0.5 - eye[0]) * 0.85, y + 0.5 - eye[1])
+            ang = math.atan2(y + 0.5 - eye[1], x + 0.5 - eye[0])
+            k = min(int((r + wave * math.sin(3 * ang + phase)) / period), len(bands) - 1)
+        else:
+            k = int(math.floor((w + wave * math.sin(u * 0.8 + phase)) / period)) % len(bands)
+        a[y, x] = I(*bands[k])
     for x, y in inner - F:
         if any((x + dx, y + dy) in F for dx, dy in NB4):
             a[y, x] = I(name, shine if (x + 0.5 - cx) + (y + 0.5 - cy) < 0 else o)
@@ -631,11 +636,12 @@ def scorch_agate():
 
 
 def kiln_sardonyx():
+    # onyx style: sard brown orange layers ringing an off centre eye, two thin white layers
     face = turn(ngon(7.6, 6.8, 5.8, 4.6, 20), 7.6, 6.8, -6)
     return rind_stone([(x, 16 - y) for x, y in ROCK_A[::-1]], face, ("wool", 0, 1, 2, 3, 4),
-                      [("fruit", 1), ("bark", 2), ("fruit", 2), ("limewash", 6), ("fruit", 1), ("bark", 3),
-                       ("fruit", 2), ("limewash", 5)], -8, 1.0,
-                      wave=0.15, phase=0.5, glint=(5, 5))
+                      [("bark", 2), ("bark", 3), ("limewash", 6), ("bark", 4), ("amber", 2), ("bark", 3),
+                       ("limewash", 5), ("bark", 4), ("amber", 2), ("bark", 3), ("bark", 2)], 0, 0.9, wave=0.2,
+                      phase=0.5, glint=(5, 5), eye=(9.4, 7.8))
 
 
 GEMS = {

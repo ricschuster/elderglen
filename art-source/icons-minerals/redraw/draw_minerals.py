@@ -377,20 +377,21 @@ def seg(a, p0, p1, c):
 def barley_calcite():
     # a translucent rhombohedron in pale straw: three flat parallelogram faces with straight edges
     # (a value step from the top to the left to the right face), a lit front ridge and one
-    # straight cleavage line across each side face
+    # straight cleavage line across each side face; a dark outline and a cool grey brown shaded
+    # face so it stands off the sand slot
     t = "thatch"
     A, B, C, D = (0.8, 5.4), (5.2, 0.8), (12.4, 2.4), (8.0, 7.0)
     h = (3.0, 8.0)
     A2, C2, D2 = (A[0] + h[0], A[1] + h[1]), (C[0] + h[0], C[1] + h[1]), (D[0] + h[0], D[1] + h[1])
-    a = render([piece(box([A, B, C, D], [A, D, D2, A2], [D, C, C2, D2], ((t, 7), (t, 6), (t, 4))), (t, 2))])
+    a = render([piece(box([A, B, C, D], [A, D, D2, A2], [D, C, C2, D2], ((t, 7), (t, 6), ("cream", 2))), (t, 1))])
     seg(a, (D[0] + 0.5, D[1] + 0.5), (D2[0] - 0.3, D2[1] - 0.8), ("limewash", 6))  # the front ridge
     seg(a, (A[0] + 1.4, A[1] + 4.0), (D[0] - 0.6, D[1] + 3.4), (t, 7))  # cleavage, left face
-    seg(a, (D[0] + 1.6, D[1] + 3.4), (C[0] - 0.4, C[1] + 3.8), (t, 6))  # cleavage, right face
+    seg(a, (D[0] + 1.6, D[1] + 3.4), (C[0] - 0.4, C[1] + 3.8), ("cream", 3))  # cleavage, right face
     dots(a, [(3, 5), (4, 4), (5, 3)], ("limewash", 6))  # the shine along the near top edge
     for y, x in zip(*np.nonzero(a)):  # keep the outline whole under the lines and shine
         if any(not (0 <= x + dx < 16 and 0 <= y + dy < 16) or a[y + dy, x + dx] == 0
                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-            a[y, x] = K.I(t, 2)
+            a[y, x] = K.I(t, 1)
     return a
 
 
