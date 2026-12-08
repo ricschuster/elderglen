@@ -1297,3 +1297,40 @@ IR6b (2026-12-08): the roe heap filled only about 10 by 6 pixels and read as bea
 now seven bigger eggs (5 by 5 stamps) mounded about 14 by 12 in a shallow dish, each with a lit
 rim, a fixed cream shine dot and a dark eye spot (`silver` 0, the embryo, survives 4 step ramps);
 the aged roe label is warm cream, not pink. Review: `art-source/build/review/ir6b-roe-3x.png`.
+
+Package IR7 (2026-12-08): the 43 artisan icons of `items-artisan` redrawn under the icon drawing
+rules (`art-source/icons-artisan/redraw/`: the build in `draw_artisan.py`, hand-placed maps in
+`maps_artisan.py`, the round bodies on the IR5 shape kit); the sheet repacked with
+`artisan_icons()` only. Review: `art-source/build/review/ir7-artisan-3x.png`. Judgement calls:
+
+- **Goods (11) and green tea:** each its own silhouette. Beer a glass tankard of amber beer with
+  foam over the rim and a handle; wine a tall dark bottle with a red wax seal and a cream label;
+  juice a clear tumbler of orange juice with an orange wheel on the rim; jam a short red jar under
+  a checked cloth cap; pickles a wide jar of pale brine with three pickles and a screw lid; honey
+  a round brown pot with gold honey running down and a dipper; mayonnaise a white lidded crock with
+  a yolk band; cloth a folded bolt with scalloped folds and a linen tie; mead a squat stoneware jug,
+  amber glaze over cream, with a cork and a gold drip; oil a slim green gold cruet with a glass
+  handle; cheese a wheel seen from above with a wedge cut out, the paste and holes on the cut
+  faces; green tea a white cup on a saucer with two leaves.
+- **Dyes (9):** one squat inkwell bottle of dye with a cork, a drip down its side and a puddle at
+  its foot, told apart by hue only.
+- **Dried goods (22):** drafted as three pieces on a twine; that form failed (a 1 pixel twine,
+  pieces of 5 to 7 pixels, far under the bulk rule, all alike at 1x) and was redone in IR7b.
+
+IR7b (2026-12-08): the dried goods are now a small heap of big dried pieces seen a little from
+above, about 14 by 12 pixels in the lower centre, no twine, drawn on the shape kit with the back
+pieces a step darker. Ring fruits (apple, apricot, orange, peach, tomato, crab apple,
+pomegranate, wild plum) are three wrinkled rings or halves showing their thickness, the rind and
+the lit flesh face in two colours, one detail on the front piece: a dark core (apple, crab
+apple), a stone (apricot, peach, wild plum), segments (orange) or seeds (tomato, pomegranate).
+Melon is three wedges, orange flesh up and green rind below. Berries are a mound of seven
+shrivelled berries with a wrinkle and a shine dot each (cherry with stalks, grape as raisins with
+deep wrinkles, bramble berry and salmonberry with drupelet seams, spice berry with green calyx
+specks); rose hip a mound of red orange ovals with dark calyx tips; hot pepper three thick
+wrinkled pods fanned from their green caps. Mushrooms are dried caps in their own shape, the back
+right one lying gill side up: dome caps on short stems (cave blue grey, field cream, snowcap dark
+with white flecks), chanterelle wavy funnels, morel tall honeycomb caps with light ridges and
+dark pits. Review: `art-source/build/review/ir7b-dried-3x.png` (before at the IR7 draft commit).
+
+- Still weak: apricot, peach and orange are close in hue at 1x and told apart mainly by the
+  front detail; the ring heap can read as one lobed blob at 1x; the dyes differ by hue only.
