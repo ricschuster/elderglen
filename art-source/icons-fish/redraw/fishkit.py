@@ -269,6 +269,8 @@ def draw(spec):
     extra: a function (fish, canvas) run before the outline, for a crown, a lure, a sail;
     after: a function (fish, canvas) run after the outline; touch: final pixel edits.
     """
+    if "rows" in spec:
+        return from_rows(spec)
     target = spec.get("size", 15)
     z = spec.get("zoom", 1.3)
     for _ in range(4):
@@ -287,6 +289,20 @@ def draw(spec):
         a, core = render(spec, z)
         big = extent(core)
     return centre(a, core, spec.get("touch", ()), spec.get("shift", (0, 0)))
+
+
+def from_rows(spec):
+    """A hand drawn icon (IR4b2): `rows` are 16 strings of 16 letters ('.' clear), `cols` maps
+    each letter to a (ramp, step); for a fish whose read needs pixel placement the kit cannot give
+    (an S bent eel with a head, a fish in a boot)."""
+    a = np.zeros((OUT, OUT), np.uint8)
+    assert len(spec["rows"]) == OUT, len(spec["rows"])
+    for y, row in enumerate(spec["rows"]):
+        assert len(row) == OUT, (y, row)
+        for x, ch in enumerate(row):
+            if ch != ".":
+                a[y, x] = I(*spec["cols"][ch])
+    return a
 
 
 def render(spec, zoom):

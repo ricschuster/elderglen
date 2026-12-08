@@ -117,6 +117,17 @@ def quill_spines(f, cv):
         cv.idx[int(round(y)), int(round(x))] = I("silver", 5)
 
 
+def eye_ring(f, cv):
+    """Hush: a soft dark ring round the eye, a pale glint at its top left (IR4b2)."""
+    x, y = f.xy(0.84 * f.L, 0.3 * f.hb(0.84))
+    x, y = int(x), int(y)
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            if (dx or dy) and cv.idx[y + dy, x + dx]:
+                cv.idx[y + dy, x + dx] = I("limewash", 1)
+    cv.idx[y - 1, x - 1] = I("linen", 4)
+
+
 # ---- the fish --------------------------------------------------------------------------------
 SILVER = R("silver", 0, 2, 4, 5, 5)
 SILVERFIN = R("silver", 0, 2, 3, 4, 5)
@@ -144,12 +155,13 @@ FISH_B = {
         tail=("fork", 3.8, 2.8), fins=["dorsal", "anal"], pectoral=None,
         marks=[("spots", I("azure", 0), [(0.68, 0.2)])],
     ),
-    # cove, rare: the quiet small cousin of grandmother hush, slim dusk slate over a mauve belly, lilac fins, fork tail
+    # cove, rare: the quiet small cousin of grandmother hush, dusk slate, a pale mauve belly band
+    # and a soft dark ring round the eye (IR4b2)
     "hush": dict(
         body=preset(TORPEDO, L=11.0, hb=2.4, hl=2.3), size=13,
-        back=R("shoal", 0, 1, 2, 3, 4), belly=R("linen", 0, 2, 3, 4, 4), fin=R("limewash", 0, 1, 2, 3, 4),
+        back=R("shoal", 0, 1, 2, 3, 4), belly=R("linen", 0, 1, 2, 3, 4), fin=R("limewash", 0, 1, 2, 3, 4),
         tail=("fork", 3.2, 2.4), fins=["dorsal_low", "anal"], pectoral=None,
-        marks=[("stripe", I("linen", 4), -0.2, 0.05, 0.1, 0.7)],
+        marks=[("stripe", I("linen", 3), -0.8, -0.15, 0.1, 0.75)], eye=(0.84, 0.3, "small"), after=eye_ring,
     ),
     # sea: a long bent kelp green ribbon under a gold frill, gold bands
     "kelp-ribbon": dict(
@@ -199,11 +211,30 @@ FISH_B = {
         tail=("fork", 3.8, 3.0), fins=["dorsal", "anal"], fingrow=1.9, extra=crescent,
         glints=[(1, 1), (14, 14), (2, 13)], glintcol=("azure", 4),
     ),
-    # forest lake, night: a round silver disc like the moon on still water, a broad mirror shine
+    # forest lake, night: a round silver-white moonfish, big eye, short fork tail, a mirror patch on
+    # the flank holding a pale reflected crescent moon (IR4b2, drawn by hand)
     "moonmirror": dict(
-        body=preset(DEEP, L=10.0, hb=4.3, hl=4.3, tm=0.5, nose=1.6), size=14,
-        back=R("silver", 0, 1, 2, 4, 5), belly=R("limewash", 1, 4, 6, 6, 6), fin=R("silver", 0, 1, 2, 3, 4),
-        tail=("fork", 3.0, 2.6), fins=["dorsal", "anal"], shine=(0.3, 0.8, -0.2, 0.55),
+        rows=[
+            "................",
+            ".......oooo.....",
+            "...ffoosssloo...",
+            "..fFsssssllllo..",
+            "..fFsssslllgEo..",
+            "...osMMMMllEEmo.",
+            "...osMwwMlllmmo.",
+            "...oMwwwcMlmmdo.",
+            "...oMwwccMmmddo.",
+            "....oMccMmmddo..",
+            "....olMMmmdddof.",
+            ".ff..oommdddoFf.",
+            ".fFFFf.oooo..ff.",
+            "..fFFf..........",
+            "..fFf...........",
+            "...ff...........",
+        ],
+        cols={"o": ("silver", 1), "s": ("limewash", 6), "l": ("silver", 5), "m": ("silver", 4), "d": ("silver", 3),
+              "F": ("silver", 3), "f": ("silver", 1), "M": ("shoal", 1), "w": ("cream", 4), "c": ("cream", 3),
+              "E": ("trim", 0), "g": ("cream", 4)},
     ),
     # sea, spring dawn: a grey fish with a blunt broad head, dark lines along the flank
     "mullet": dict(
@@ -268,12 +299,13 @@ FISH_B = {
         tail=("fan", 3.4, 2.6), fins=["dorsal", "anal"],
         marks=[("spots", I("silver", 0), [(0.2, 0.5), (0.35, 0.7), (0.5, 0.5), (0.62, 0.8), (0.28, 0.2)])],
     ),
-    # sea, all year: small, teal back, one row of dark spots along the flank
+    # sea, all year: small, teal back, light silver flank, bright belly, a row of dark spots (IR4b2)
     "sardine": dict(
-        body=preset(TORPEDO, L=10.5, hb=2.2, hl=2.2), size=12,
-        back=R("water", 0, 1, 2, 3, 5), belly=SILVER, fin=SILVERFIN,
+        body=preset(TORPEDO, L=10.5, hb=2.2, hl=2.2), size=13,
+        back=[I("crop", 0), I("crop", 1), I("crop", 2), I("sage", 3), I("silver", 5)],
+        belly=R("silver", 1, 3, 4, 5, 5), fin=SILVERFIN, bands=(0.55, 0.25, -0.3, -0.8),
         tail=("fork", 3.2, 2.6), fins=["dorsal", "anal"], pectoral=None,
-        marks=[("spots", I("water", 0), [(0.2, 0.1), (0.35, 0.15), (0.5, 0.15), (0.64, 0.1)])],
+        marks=[("spots", I("crop", 0), [(0.2, 0.15), (0.35, 0.2), (0.5, 0.2), (0.64, 0.15)])],
     ),
     # cove, rain: a pale ghost with a shell's ridges over its back and clear fins
     "shell-ghost": dict(
@@ -295,27 +327,80 @@ FISH_B = {
         back=R("gold", 0, 1, 2, 3, 4), belly=SILVER, fin=SILVERFIN,
         tail=("fork", 3.0, 2.4), fins=["dorsal"], pectoral=None,
     ),
-    # cove: a long sandy gar with a needle beak, dark spots and a round tail
+    # cove: a full olive gar, a long toothy beak of two jaws (upper and lower line), dark spots, a
+    # round tail (IR4b2, drawn by hand)
     "still-water-gar": dict(
-        body=preset(GAR, L=12.0, hb=2.0, hl=1.8, beak=3.2), depth=0.36,
-        back=R("dirt", 0, 1, 2, 3, 4), belly=R("cream", 0, 2, 3, 4, 4), fin=R("dirt", 0, 1, 2, 3, 4),
-        tail=("round", 2.8, 2.0), fins=["dorsal_back", "anal"], pectoral=None, gill=0.82,
-        marks=[("spots", I("bark", 1), [(0.15, 0.3), (0.3, 0.5), (0.45, 0.2), (0.6, 0.5), (0.25, -0.3)])],
+        rows=[
+            "..............oo",
+            ".............oUo",
+            "............oUXo",
+            "...........oUXto",
+            "..........oUXWo.",
+            ".........oUXto..",
+            "......ooMLXbo...",
+            ".....oMLELbbco..",
+            "....oMsLLLbbco..",
+            "..FoMLLsLbbco...",
+            ".FoMsLLbbcoF....",
+            "..oMLLbbcoFF....",
+            ".TToLbco........",
+            "oTTTooo.........",
+            "oTTTo...........",
+            ".ooo............",
+        ],
+        cols={"o": ("post", 0), "M": ("post", 3), "L": ("post", 4), "b": ("cream", 3), "c": ("cream", 2),
+              "s": ("post", 1), "U": ("post", 4), "X": ("post", 0), "W": ("post", 3), "t": ("cream", 4),
+              "E": ("trim", 0), "F": ("post", 3), "T": ("post", 3)},
     ),
-    # marsh lake: a little grey loach nosing out of an old boot
+    # marsh lake: an old brown boot lying on its side, a little grey green loach nosing out of its top
+    # (IR4b2, drawn by hand)
     "sunk-boot-loach": dict(
-        body=preset(EEL, L=11.0, hb=2.0, hl=1.9, bend=0.3, tm=0.62, ped=0.4, nose=2.2), depth=0.42, size=12,
-        back=R("stone", 0, 1, 2, 3, 4), belly=R("limewash", 1, 3, 4, 5, 6), fin=R("stone", 0, 1, 2, 3, 4),
-        tail=None, fins=["dorsal_low"], pectoral=None, gill=0.8,
-        marks=[("bars", I("stone", 1), 1.8, 0.7, -0.3, 0.3, 0.72)],
-        whiskers=[([(0.0, -0.3), (0.8, -1.0)], I("stone", 1), 0.9)], after=boot, shift=(1, -1),
+        rows=[
+            "...........aaa..",
+            "..........adEda.",
+            ".........adccdaw",
+            "........adbcbnaw",
+            "........OabcbO.w",
+            ".......OSXaXXLO.",
+            ".......OLXXXLDO.",
+            "......OSLLLMMDO.",
+            "......OLWMMMDDO.",
+            ".....OLWMMMMDO..",
+            ".OOOOLWMMMMDDO..",
+            "OSLLLLMMMMMDDO..",
+            "OLMMMMMMMMDDDO..",
+            "OqqqqqqqqqqqqO..",
+            ".kkkkkk..kkkkk..",
+            "................",
+        ],
+        cols={"O": ("timber", 0), "D": ("timber", 1), "M": ("timber", 2), "L": ("timber", 3), "S": ("timber", 4),
+              "k": ("bark", 0), "q": ("bark", 1), "W": ("cream", 4), "X": ("trim", 0),
+              "a": ("sage", 0), "b": ("sage", 2), "c": ("sage", 3), "d": ("sage", 4), "e": ("cream", 4),
+              "E": ("trim", 0), "n": ("sage", 1), "w": ("sage", 1)},
     ),
-    # river, winter nights: a thick pale eel the colour of candle tallow, gently bent
+    # river, winter nights: a thick candle-tan eel in an S, a round head with eye and mouth, a fin
+    # ribbon along back and belly meeting at a pointed tail, a waxy shine (IR4b2, drawn by hand)
     "tallow-eel": dict(
-        body=preset(EEL, L=16.5, hb=1.8, hl=1.7, bend=0.7, waves=0.75), size=16,
-        back=R("thatch", 3, 5, 6, 7, 7), belly=R("cream", 1, 2, 3, 4, 4),
-        fin=R("thatch", 3, 4, 5, 6, 6), tail=("round", 1.8, 1.2), fins=["fringe_b", "fringe_l"], pectoral=None,
-        gill=0.86, eye=(0.9, 0.3, "small"),
+        rows=[
+            "...........oooo.",
+            "......ffoollsEmo",
+            ".....folllmmmnno",
+            ".....follmmbbbpo",
+            "....folmmbooooo.",
+            "....fombof......",
+            "....folmbof.....",
+            "....folmbbof....",
+            ".....folmbof....",
+            ".....folmbof....",
+            "....folmbbof....",
+            "...folmbbof.....",
+            "..folmbof.......",
+            ".folmbof........",
+            "fowmoff.........",
+            "foff............",
+        ],
+        cols={"o": ("thatch", 1), "f": ("thatch", 3), "p": ("thatch", 4), "b": ("thatch", 5), "m": ("thatch", 6),
+              "l": ("thatch", 7), "s": ("cream", 4), "w": ("cream", 4), "E": ("trim", 0), "n": ("thatch", 2)},
     ),
     # river legend: the king, a big green fish, pale belly, a gold crown dorsal of three points
     "valley-king": dict(
