@@ -1454,3 +1454,44 @@ a dark right face and three thin cleavage lines. It has no sparkle now. Snow ber
 hexagonal prism leaning like the other points: three pale aqua faces, a flat lit hexagonal cap,
 and snow on a small rock at its foot. Review: `art-source/build/review/ir9a2-minerals-3x.png`
 (before at the IR9a commit). Still weak: calcite still reads a little like a nugget at 1x.
+
+Package IR9b (2026-12-08): the other half of `items-minerals`, 35 of the 69 icons (cut gems,
+cabochons, tumbled stones, banded slabs, opals and the winter pearl), redrawn under the icon
+drawing rules in `art-source/icons-minerals/redraw/draw_gems.py` (a `gem`, `dome`, `pebble` and
+`slab` maker on the mineral kit); `draw_minerals.py` imports it, so one run builds all 69. The
+sheet repacked with `minerals_icons()` only. Review:
+`art-source/build/review/ir9b-minerals-3x.png` (before at the IR9a2 commit, then all 69 at 1x
+and 2x). Every icon is 14 to 16 px long and covers 110 to 192 px. Judgement calls:
+
+- **Cut gems (16):** one maker for all: the girdle outline, seen a little from above, with the
+  pavilion as a dark band under the bottom edge, a ring of crown facets shaded by the way they
+  face (brilliant cuts in alternating sectors, step cuts mitred into rings along the edges), a
+  flat lit table framed by a mid crease on its near side and a lit ridge on its far side, and a
+  white four point glint. Each has its own outline: cinder ruby round brilliant, hoar sapphire
+  tilted oval, clover peridot marquise, crucible alexandrite a wide emerald cut split teal and
+  purple, ember topaz a long baguette, drift kunzite a pear, heartfire diamond a heart,
+  northlight spinel a trillion, glacier topaz a long hexagon, deepwater aquamarine an Asscher
+  square in `sage`, diamond the side on kite (crown, girdle line, pavilion to a point). The five
+  placeholder gems keep their `gems.json` hues: low a a rose red cushion, low b a green emerald
+  cut, mid a a blue octagon, mid b a purple princess square, high a an orange hexagon with a
+  bigger glint.
+- **Cabochons (4):** smooth lit domes over a dark rim band, a curved shine: sunstone amber with
+  gold glitter, pale moonstone a flat oval with a floating blue sheen, river garnet a deep wine
+  tilted oval; dune jade stays a thick pierced disc (top ring lit, edge below, the far inner wall
+  lit in the hole).
+- **Tumbled stones (7):** lumpy pebbles from two lit ellipses, one mark each: carnelian a red
+  spot, rhodonite (now `root` pink purple) a black vein, serpentine a sheen streak, labradorite
+  a blue flash, onyx a white band, chalcedony a waxy arc; amber drop a drop with a speck inside.
+- **Slabs (5):** a thick slice, the top face filled with tilted wavy bands (each its own tilt,
+  period and wave) over an edge face lighter at the left, a dark crease between: moss agate pale
+  with green moss, forge jasper red, rust jasper brown, scorch agate black and fire, kiln
+  sardonyx a straight edged red and white slice.
+- **Opals and pearl (3):** frost opal a pale dome with blue, green, pink flecks; pyre opal a tall
+  salmon red dome with gold and green flecks (moved off amber so it does not match sunstone);
+  the winter pearl a 14 px sphere with a cream highlight and a warm `linen` bounce inside the
+  bottom right rim.
+
+Still weak: the crown facets read as soft shading more than crisp cuts at 1x (the table frame
+and the outline carry the read); orange is crowded (ember topaz, high a, sunstone, carnelian);
+ruby and low a are both red and close in size; the slab edge faces are thin at 1x; carnelian's
+spot and chalcedony's sheen are faint.

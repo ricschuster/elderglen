@@ -7,9 +7,13 @@
   point, kept for IR9b), `write`.
 - `draw_minerals.py`: the 34 icons of IR9a (ores, bars, geodes, plain stones, shards and
   crystals). It writes `art-source/icons-minerals/icon-<key>.png` only with `--write`; `--only=a,b`
-  builds a few. IR9b adds the cut gems, cabochons, tumbled stones, slabs, opals and pearl here.
+  builds a few. It imports `GEMS` from `draw_gems.py`, so one run builds all 69.
+- `draw_gems.py`: the 35 icons of IR9b: `gem` (a cut gem from any girdle outline: brilliant
+  sectors or step rings, a framed table, a pavilion band, a glint), `dome` (cabochons, opals),
+  `pebble` (tumbled stones), `slab` (a banded slice over its edge face), the winter pearl.
 - `review_ir9.py`: before (origin/main, or `--ref=<commit>`) and after at 3x, then all 69 icons
-  of the sheet at 1x and 2x, into `art-source/build/review/ir9a-minerals-3x.png` (`--out=` to rename).
+  of the sheet at 1x and 2x, into `art-source/build/review/ir9a-minerals-3x.png` (`--out=` to rename;
+  `--gems` keeps the before and after rows to the IR9b half).
 - The old `minerals-seed.py` is frozen; never run it.
 - Repack only these cells with `minerals_icons()` in `scripts/art/export_glimpse.py` (import it and
   call only that function); restore any formatting-only change to `items-minerals.json`.
