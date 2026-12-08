@@ -14,7 +14,7 @@ ores, bars, geodes, plain stones, shards and crystals, on the mineral kit (`mine
   of a small rock, blades, two octahedra and a rhomb; each told by hue and one mark.
 
 Writes art-source/icons-minerals/icon-<key>.png only with --write; the old `minerals-seed.py`
-stays frozen and is never run. IR9b adds the other half here.
+stays frozen and is never run. IR9b adds the other half from `draw_gems.py`.
 
     python3 art-source/icons-minerals/redraw/draw_minerals.py [--write] [--only=a,b]
 """
@@ -435,6 +435,11 @@ DRAW = {
     "fern-fluorite": fern_fluorite,
     "barley-calcite": barley_calcite,
 }
+
+
+from draw_gems import GEMS  # noqa: E402  (IR9b: the other half)
+
+DRAW.update(GEMS)
 
 
 def build(names=None):

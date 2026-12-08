@@ -2,7 +2,9 @@
 then all 69 icons of the sheet at 1x and 2x on the slot colour (the redrawn and the old half
 together), into art-source/build/review/ir9a-minerals-3x.png (or --out=<name.png>).
 
-    python3 art-source/icons-minerals/redraw/review_ir9.py [--ref=<commit>] [--out=<name.png>]
+    python3 art-source/icons-minerals/redraw/review_ir9.py [--ref=<commit>] [--out=<name.png>] [--gems]
+
+`--gems` keeps the before and after rows to the IR9b half (`draw_gems.py`).
 """
 import io
 import os
@@ -34,6 +36,9 @@ def before(name):
 def main():
     built = dm.build()
     names = list(built)
+    if "--gems" in sys.argv:  # IR9b: only the second half in the before and after rows
+        from draw_gems import GEMS
+        names = [n for n in names if n in GEMS]
     keys = sorted(f[5:-4] for f in os.listdir(dm.OUT) if f.startswith("icon-") and f.endswith(".png"))
     sheet = {k: built.get(k, px.read_indexed(os.path.join(dm.OUT, f"icon-{k}.png"))) for k in keys}
     per, cw = 6, 2 * 48 + 14  # a pair (before, after) per cell
