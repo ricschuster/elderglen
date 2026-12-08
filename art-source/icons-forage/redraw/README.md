@@ -14,3 +14,5 @@
 - `review_ir3b.py`: the IR3b fix pass on nine icons, before (the PNGs at HEAD, or a commit given
   as the argument) and after (built from the maps) at 3x, and the after icons on grass and sand at
   1x and 2x, into `art-source/build/review/ir3b-fixes-3x.png`.
+- `review_ir3c.py`: the same for the IR3c pass on two icons (razor clam, seaweed), into
+  `art-source/build/review/ir3c-fixes-3x.png`.
