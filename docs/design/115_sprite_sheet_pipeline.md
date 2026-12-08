@@ -279,6 +279,25 @@ The pickaxe is good. Answers:
   obvious enough. Fishing gear and weapons stay as RT2a and RT2b left them.
 - **Handles:** keep the current warm wood (RT1b), only longer and straighter where needed.
 
+Owner's look at RT3 (2026-12-07): the hoe reads as a hammer; the axe makes no physical sense;
+the can looks weird; the scythe faces the wrong way; the tapper is not recognisable. Answers
+for RT4 (the pickaxe and the I1 tiers stay):
+
+- **Head across the handle end, edge facing down.** With the handle rising from the bottom
+  left, the head sits at right angles to it along the other diagonal. Axe: a short poll at the
+  top left, the blade flaring to the bottom right, the bright cutting edge facing down. Hoe:
+  a broad rectangular plate, the handle through a socket near its top left corner, the plate
+  hanging down to the right with its bright edge at the bottom. Heads stay bigger than
+  Stardew's (the RT3 answer).
+- **Scythe:** the long handle rises from the bottom left; at the top the blade sweeps out to
+  the right and curves down, its sharp inner edge facing down toward the handle.
+- **Watering can:** it reads as a kettle and the hoop is odd. A taller body with straight
+  sides (a garden can), and a handle along the top from the back to the middle or on the
+  back; spout and rose stay.
+- **Tapper:** a short piece of tree trunk with bark, a metal spout driven into it and a bucket
+  hanging below with sap dripping in. The heavy tapper is the same with a bigger bucket and a
+  metal band.
+
 ## Built
 
 Step 2, first half (2026-12-04): `scripts/art/export-sheets.mjs` (`npm run art:seed`) seeded 963 painted
