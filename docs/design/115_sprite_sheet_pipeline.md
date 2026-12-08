@@ -1250,3 +1250,26 @@ and laces, leaning back, a grey green loach with eye and whiskers out of its top
 gar (hand drawn) a fuller olive gar, a toothy beak of two jaws, dark spots, round tail; sardine
 13 pixels, light silver flank and bright belly under its teal back; hush a pale mauve belly band
 and a soft dark eye ring. Review: `art-source/build/review/ir4b2-fixes-3x.png`.
+
+Package IR5 (2026-12-08): the 18 fish goods and shellfish of `items-fish` redrawn under the icon
+drawing rules (`art-source/icons-fish-goods/redraw/`: a small shape kit in `draw_goods.py`, specs
+in `maps_goods.py`, the three fish on `fishkit.py`); only those cells repacked. Review:
+`art-source/build/review/ir5-fishgoods-3x.png`. Judgement calls:
+
+- **Jellies:** brook, tide and glow are water finds, gloop and gilded slime drops; all five share
+  one moulded jelly (lit top, two flutes, a shine, light through the foot), told apart by hue and
+  one mark: brook pale water blue with bubbles, tide coral with a pale wave, glow violet with gold
+  glow spots, gloop green with a drip off its foot, gilded gold with a sparkle.
+- **Fish goods:** frostfin a deep blue fish under white frost fins; lamp minnow a small night blue
+  minnow with a glowing gold belly; midnight gar a night blue gar with star speckles. Pearl a
+  lilac white sphere with a warm bounce; shell (the Rock Crab's drop) an empty brown carapace with
+  eye notches, side spikes and the H groove, its rim showing below.
+- **Shellfish:** crab orange and wide with two raised notched claws and eye stalks; crayfish and
+  pearl lobster on the diagonal with two claws side by side ahead of the head, the crayfish
+  smaller and brown, the lobster red holding a pearl between its claws; spiny shrimp a pink
+  curled C with back spines and a tail fan; river mussel a blue black teardrop on the diagonal
+  with growth rings from the pointed end; marsh clam a wide sage clam with concentric ribs round
+  an off centre beak; ladle snail a brown spiral shell on a pale foot with eye stalks; reef
+  periwinkle a bright coral top shell of four stepped whorls with teal spots and a pale mouth.
+- Still weak: the crayfish and lobster claws read at 2x more than at 1x; the shell carapace can
+  read as a biscuit; the clam is plain at 1x.
