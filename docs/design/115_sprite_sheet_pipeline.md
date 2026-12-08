@@ -867,3 +867,24 @@ the bases and icons are the source), and `items-fish` repacked with `roe_icons` 
 `i11b-roe-1x.png`. Open: `soil` (four steps, dark) still makes a dark heap with a gap near
 L 38; fish sharing a ramp are still identical (no egg size or count variants); the egg lattice is
 regular on purpose, a hand pass could vary egg sizes; re-tinting needs the freeze line lifted.
+
+Package RT1, the main tools redrawn under the icon drawing rules (2026-12-07): 23 icons of
+`art-source/icons-tools/` redrawn by hand, one role map per family (outline, shadow, mid, light,
+shine, handle sides, gem) written per tier through the I1 ramps, so the tiers share one shape;
+`items-tools.png` repacked, keys and order unchanged. Every handle is two lit and shadow pixels in
+`timber` with a `timber` outline, running to the bottom left. The axe has a steep handle and a
+bulky head: a lit top face, a short poll and a flared bit with a bright `cream` edge and a beard.
+The hoe is a socket with a lit top and a wide plate hanging to the right, flaring to a bright
+cutting edge at the bottom. The pickaxe is a 45 degree handle under a thick arched head with a lit
+ridge and two points. The watering can is a bulky body seen a little from above (a rim with the
+dark opening, a lit top band, four vertical bands), a top hoop and a spout with a rose to the upper
+right. The scythe is a crescent blade sweeping left from the handle top, curling down to a point,
+a bright inner edge near the root. The tappers are a `timber` bucket seen from above (a lit rim
+with `amber` sap inside, two `silver` hoops) under a thick `silver` spout; the heavy tapper is
+wider with a three pixel spout. The top tier keeps its red gem stud on the head or socket. Review:
+`tools-review.py --seed-rev b790c024~1 --prefix rt1` writes
+`art-source/build/review/rt1-tools-8x.png` (I1b left, RT1 right) and `rt1-tools-1x.png`. Still
+weak: the axe and hoe share a top bar, so at 1x they part mainly by the hoe's tall plate; the
+`timber` handles are grey brown on the `home` palette and duller than the reference wood; the
+heads have fewer shine pixels and a narrower value range than the reference icons; the can's hoop
+reads as a dark slot; the fishing gear and weapons beside them are still the old flat style (RT2).
