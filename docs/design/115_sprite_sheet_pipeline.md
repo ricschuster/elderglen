@@ -1043,3 +1043,29 @@ Hearthwell rod (reel and ferrule), and the Hearthsilver ore (its rock stays) and
 The mine node `rock-hearthsilver` in `art/nature/nature-rocks.png` (an old placeholder with pale
 flecks) has its flecks in `azure` too, so every Hearthsilver picture is blue; scene code holds no
 tier colours of its own.
+
+Package IR1 (2026-12-07): the first non-tool sheets redrawn under the icon drawing rules, all
+24 icons of `items-materials` and all 7 of `items-forage`. Each icon is a hand-placed role map
+written through the palette ramps (`art-source/icons-materials/redraw/` and
+`art-source/icons-forage-goods/redraw/`, shared helper `iconmap.py`); both sheets re-exported.
+Review: `art-source/build/review/ir1-materials-forage-3x.png` (before and after at 3x, new rows
+at 1x). Judgement calls:
+
+- **Bag families told apart by shape.** Fertilizer is a tied sack with two ears and a green
+  sprout mark; retaining soil an open bag with a rolled rim, soil on top and a blue drop mark;
+  speed fertilizer a tall paper bag with a folded top and two cream up chevrons. Tiers share
+  the shape: basic in `dirt` burlap, quality in `amber`; speed in `sage`.
+- **Long items on the diagonal:** wood (`bark`, pale `siding` end grain with a ring and pith),
+  hardwood (thicker, `paint` plum bark, `amber` end grain), driftwood (bleached `timber`, a
+  forked branch), feather (white vane, tan shaft and quill).
+- **Soft goods with volume:** fiber a sheaf tied at the waist, hay a bale with two twine bands,
+  wool a three-lobed fleece heap in `limewash`, moonwool a wound yarn ball in `glass` (told from
+  wool by silhouette and the wrap lines), moss a cushion on a strip of soil.
+- **Syrup, tar, resin by silhouette:** maple syrup a tall corked bottle with a red leaf label,
+  pine tar a squat clay pot with a tar drip over the rim, oak resin a faceted orange-gold lump
+  with a dark trapped speck (sap stays a drop).
+- **Milk and goat milk:** milk a glass bottle with a blue cap, goat milk a glazed `sage` jug
+  with a handle; both show white milk.
+- Retaining soils left the terracotta pot of I5 for a bag (the rule); the pot shape went to
+  pine tar. Elderfruit is a hanging bunch of small dark berries under a red stalk; lichen pale
+  `meadow` cups on a grey stone, so it is not mistaken for the darker moss.
