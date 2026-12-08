@@ -4,6 +4,10 @@ beside the new roe and aged roe at 8x, plus the two untinted bases) and i11-roe-
 1x and 3x on the toolbar slot colour).
 
     python3 art-source/icons-roe/roe-review.py [--old old-sheet.png]
+    python3 art-source/icons-roe/roe-review.py --seed-rev b524c8ac --prefix i11b   # package I11b
+
+--seed-rev <git rev> puts the icon and base PNGs at that revision (left, the I11 structure pass)
+beside the current ones (right) instead of the old sheet; --prefix names the output files.
 """
 import argparse
 import io
@@ -21,15 +25,19 @@ import px  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--old")
+ap.add_argument("--seed-rev")
+ap.add_argument("--prefix", default="i11")
 a = ap.parse_args()
-if a.old:
+if a.seed_rev:
+    old = None
+elif a.old:
     old = Image.open(a.old).convert("RGBA")
 else:
     raw = subprocess.check_output(["git", "-C", ROOT, "show", "HEAD:art/items/items-fish.png"])
     old = Image.open(io.BytesIO(raw)).convert("RGBA")
 allnames = json.load(open(os.path.join(ROOT, "art", "items", "items-fish.json")))["names"]
 pal = px.variant_palette("home")
-cols_sheet = old.size[0] // 16
+cols_sheet = old.size[0] // 16 if old else 0
 SAMPLE = ["arctic-char", "carp", "catfish", "cod", "crab", "deepglow", "fernfin", "herring",
           "marsh-clam", "salmon", "valley-king", "velvet-koi"]
 fishes = sorted(f[len("icon-roe-"):-4] for f in os.listdir(HERE) if f.startswith("icon-roe-"))
@@ -39,7 +47,14 @@ def load(p):
     return Image.fromarray(px.to_rgba(px.read_indexed(p), pal), "RGBA")
 
 
+def atrev(name):
+    raw = subprocess.check_output(["git", "-C", ROOT, "show", f"{a.seed_rev}:art-source/icons-roe/{name}.png"])
+    return Image.fromarray(px.to_rgba(px.read_indexed(io.BytesIO(raw)), pal), "RGBA")
+
+
 def oldcell(key):
+    if a.seed_rev:
+        return atrev(key)
     i = allnames.index(key)
     return old.crop(((i % cols_sheet) * 16, (i // cols_sheet) * 16, (i % cols_sheet) * 16 + 16, (i // cols_sheet) * 16 + 16))
 
@@ -56,15 +71,18 @@ for k, f in enumerate(SAMPLE):
                                    ("icon-aged-roe-" + f, oldcell("icon-aged-roe-" + f)),
                                    ("icon-aged-roe-" + f, load(os.path.join(HERE, f"icon-aged-roe-{f}.png")))]):
         img.alpha_composite(im.resize((128, 128), Image.NEAREST), (x + j * 136, y))
-    d.text((x, y + 130), f"{f}: old roe, new roe, old aged, new aged", fill=(60, 40, 30, 255))
+    d.text((x, y + 130), f"{f}: {'I11' if a.seed_rev else 'old'} roe, new roe, {'I11' if a.seed_rev else 'old'} aged, new aged", fill=(60, 40, 30, 255))
 y = (rows - 1) * CH + 4
-for j, n in enumerate(["base-roe", "base-aged-roe"]):
-    img.alpha_composite(load(os.path.join(HERE, n + ".png")).resize((128, 128), Image.NEAREST), (8 + j * 136, y))
+bases = [(n, load(os.path.join(HERE, n + ".png"))) for n in ["base-roe", "base-aged-roe"]]
+if a.seed_rev:
+    bases = [(n + " I11", atrev(n)) for n in ["base-roe", "base-aged-roe"]] + bases
+for j, (n, im) in enumerate(bases):
+    img.alpha_composite(im.resize((128, 128), Image.NEAREST), (8 + j * 136, y))
     d.text((8 + j * 136, y + 130), n, fill=(60, 40, 30, 255))
 out = os.path.join(ROOT, "art-source", "build", "review")
 os.makedirs(out, exist_ok=True)
-img.convert("RGB").save(os.path.join(out, "i11-roe-8x.png"))
-print("wrote", os.path.join(out, "i11-roe-8x.png"), img.size)
+img.convert("RGB").save(os.path.join(out, f"{a.prefix}-roe-8x.png"))
+print("wrote", os.path.join(out, f"{a.prefix}-roe-8x.png"), img.size)
 SLOT = (207, 191, 165, 255)
 names = [f"icon-{k}-{f}" for f in fishes for k in ("roe", "aged-roe")]
 c, cols = 8 + 16 + 16 * 3 + 8, 8
@@ -74,5 +92,5 @@ for k, n in enumerate(names):
     ic = load(os.path.join(HERE, n + ".png"))
     one.alpha_composite(ic, (x, yy + 16))
     one.alpha_composite(ic.resize((48, 48), Image.NEAREST), (x + 24, yy))
-one.convert("RGB").save(os.path.join(out, "i11-roe-1x.png"))
-print("wrote", os.path.join(out, "i11-roe-1x.png"), one.size, len(names))
+one.convert("RGB").save(os.path.join(out, f"{a.prefix}-roe-1x.png"))
+print("wrote", os.path.join(out, f"{a.prefix}-roe-1x.png"), one.size, len(names))

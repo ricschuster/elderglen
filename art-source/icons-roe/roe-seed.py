@@ -9,9 +9,12 @@ same eggs seen through the glass, so it differs from roe by silhouette.
 Tint: only the `silver` ramp of a base is egg colour. Each fish maps to the ramp of its own icon
 (dull grey and brown pushed toward amber to orange, see TINT); the base's silver steps 0..5 become
 that ramp's steps (outline, gap, shades, light, glint). Everything else (glass, cloth, cord, jar
-outline) stays as drawn. The shape pass (I11b) edits the two bases, then:
+outline) stays as drawn.
 
-    python3 art-source/icons-roe/roe-seed.py --tint-only --force
+FROZEN since the shape pass (I11b, 2026-12-07): base-roe.png and base-aged-roe.png were redrawn by
+hand (round staggered eggs on a dome; a round jar with a cream cover) and the 124 icons re-tinted
+from them with --tint-only. The PNGs are the source, edited with px; this script refuses to run.
+draw_roe and draw_aged below are the I11 structure pass, kept for the record only.
 
     python3 art-source/icons-roe/roe-seed.py [--force] [--tint-only]
 """
@@ -31,8 +34,9 @@ TOP = lambda r: max(s for (q, s) in px.INDEX_OF if q == r)  # noqa: E731
 
 # Egg steps on the neutral base ramp (silver 0..5): outline, gap, dark, mid, light, glint.
 NEUTRAL = "silver"
-# base step -> tint ramp step, by the tint ramp's top step
-STEPMAP = {4: [0, 1, 2, 2, 3, 4], 5: [0, 1, 2, 3, 4, 5], 6: [0, 1, 3, 4, 5, 6], 7: [0, 2, 3, 5, 6, 7]}
+# base step -> tint ramp step, by the tint ramp's top step. The gap (base step 1) maps to a mid step
+# one below the shade, never step 1 of a long ramp, so brown ramps do not read as dark lumps (I11b).
+STEPMAP = {4: [0, 1, 2, 3, 4, 4], 5: [0, 2, 3, 4, 5, 5], 6: [0, 2, 3, 4, 5, 6], 7: [0, 3, 4, 5, 6, 7]}
 
 EGG = ["g l m", "l m m", "m m d"]  # 3 by 3, light top left
 LEVEL = {"g": 5, "l": 4, "m": 3, "d": 1}
@@ -133,6 +137,8 @@ def tint(base, ramp):
 
 
 def main():
+    # FROZEN since the shape pass (I11b, 2026-12-07): the base and icon PNGs carry it; no --force.
+    sys.exit("roe-seed is FROZEN: the PNGs carry the shape pass (I11b) and are edited with px")
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--tint-only", action="store_true", help="read the bases, do not draw them")
