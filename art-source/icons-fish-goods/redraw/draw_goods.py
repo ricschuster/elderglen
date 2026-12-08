@@ -17,7 +17,10 @@ optionally `clip` (x0, y0, x1, y1), `rings` and `spiral` (cx, cy, period, width,
 growth rings round a point, or a spiral line, no lighter than `step`; a ring step given as
 (ramp, step) paints a band of another ramp), `seam` (False: no dark line where it meets a part behind),
 `bands` (three thresholds), `outline` (False: no outline), `cut` (True: the shape clears what
-is under it, then the edges round it are outlined; a pincer slit).
+is under it, then the edges round it are outlined; a pincer slit), `ribs` (cx, cy, period, amp:
+concentric ribs that tilt the surface so each catches the light).
+
+A spec with `map` and `legend` is a hand-placed role map (`iconmap.build`), for the IR5b creatures.
 
 Writes art-source/icons-fish-goods/icon-<key>.png only with --write.
 
@@ -117,6 +120,11 @@ def draw_shapes(spec):
             m = m & (XX >= x0) & (XX <= x1) & (YY >= y0) & (YY <= y1)
         cov = _down(m.astype(float))
         on = cov >= p.get("thr", 0.45)
+        if "ribs" in p:  # concentric ribs round a point: the normal tilts in and out along the radius
+            cx, cy, per, amp = p["ribs"]
+            r = np.maximum(np.hypot(XX - cx, YY - cy), 1e-6)
+            w = amp * np.sin(2 * np.pi * r / per)
+            nx, ny = nx + w * (XX - cx) / r, ny + w * (YY - cy) / r
         nz = np.sqrt(np.clip(1 - nx * nx - ny * ny, 0, 1))
         lit = nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]
         lit = _down(np.where(m, lit, 0)) / np.maximum(cov, 1e-6)
@@ -183,7 +191,15 @@ def touch(a, spec):
     return a
 
 
+def draw_map(spec):
+    """A hand-placed role map (iconmap): 16 strings of 16 characters, `legend` gives each role."""
+    from iconmap import build as build_map
+    return build_map(spec["map"], spec["legend"])
+
+
 def draw(spec):
+    if "map" in spec:
+        return touch(draw_map(spec), spec)
     a = fishkit.draw(spec) if "body" in spec or "rows" in spec else draw_shapes(spec)
     return touch(a, spec)
 

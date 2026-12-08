@@ -1,5 +1,6 @@
 """IR5 specs for the 18 fish sheet goods and shellfish (note 115, icon drawing rules), drawn by
-`draw_goods.py`. Shape specs list parts back to front (see `draw_goods.py`); the three fish are
+`draw_goods.py`. The water jellies, slime drops, crab shell, lobster and crayfish are hand-placed
+role maps (IR5b); shape specs list parts back to front (see `draw_goods.py`); the three fish are
 fish kit specs (`fishkit.py`), kept apart from the 52 fish by colour and one mark each.
 
 What each item is (content data): brook, tide and glow jelly are water finds (`waterfinds.json`,
@@ -24,74 +25,12 @@ def tube(*pts):
     return ("tube", list(pts))
 
 
-# ---- jellies: one moulded jelly, told apart by hue and one mark each ------------------------
-def jelly(ramp, px=(), glints=(), glintcol=("gold", 4), lines=()):
-    """A moulded jelly seen a little from above: a flat lit top, fluted sides, a wide foot, a
-    glossy shine down the left and light through it at the bottom right."""
-    name, o, d, m, li, sh = ramp
-    base = [
-        (4, 6, ("cream", 4)), (4, 7, ("cream", 4)), (3, 9, (name, sh)), (3, 10, (name, sh)),  # gloss
-        (12, 12, (name, li)), (11, 13, (name, li)),  # light through the jelly
-    ]
-    flutes = [([(6, 6), (6, 13)], (name, d)), ([(10, 6), (10, 13)], (name, d))]
-    return dict(
-        parts=[
-            dict(shape=("poly", [(3.4, 4), (12.6, 4), (14.2, 7), (15.6, 13.2), (14.6, 15), (1.4, 15),
-                                 (0.4, 13.2), (1.8, 7)]), ramp=ramp),
-            dict(shape=ell(8, 4.4, 4.6, 2.0), ramp=(name, o, li, li, sh, sh), seam=False),
-        ],
-        px=base + list(px), glints=list(glints), glintcol=glintcol, lines=flutes + list(lines),
-    )
-
-
 ICONS = {
-    # river and marsh lake in spring: a pale water blue jelly with two bubbles inside
-    "good-brook-jelly": jelly(("water", 1, 3, 4, 6, 7), px=[
-        (8, 8, ("water", 7)), (8, 9, ("water", 2)), (12, 10, ("water", 7)), (12, 11, ("water", 2)),
-        (8, 12, ("water", 7)), (8, 13, ("water", 2)),
-    ]),
-    # sea in summer: a coral pink jelly with a pale wave across it
-    "good-tide-jelly": jelly(("cloth", 0, 2, 3, 4, 5), lines=[
-        ([(1, 10), (2, 9), (4, 9), (5, 10), (6, 10), (7, 9), (9, 9), (10, 10), (11, 10), (12, 9),
-          (14, 9), (15, 10)], ("cream", 4)),
-        ([(1, 11), (2, 10), (4, 10), (5, 11), (6, 11), (7, 10), (9, 10), (10, 11), (11, 11), (12, 10),
-          (14, 10), (15, 11)], ("cloth", 1)),
-    ]),
-    # cave pool in winter: a dark violet jelly with glowing gold spots
-    "good-glow-jelly": jelly(("root", 0, 1, 2, 3, 4), px=[
-        (8, 8, ("gold", 4)), (4, 12, ("gold", 4)), (12, 10, ("gold", 4)), (8, 13, ("gold", 3)),
-        (13, 13, ("gold", 3)),
-    ]),
-    # a drop from the gloops: a green slime jelly with a drip running off its foot
-    "good-gloop-jelly": jelly(("meadow", 0, 2, 3, 5, 6), px=[
-        (13, 15, None), (14, 15, None), (12, 15, ("meadow", 3)), (11, 15, ("meadow", 0)), (13, 14, ("meadow", 0)),
-        (14, 14, ("meadow", 0)), (15, 12, ("meadow", 0)), (15, 13, ("meadow", 0)), (15, 14, ("meadow", 4)),
-        (15, 15, ("meadow", 0)),
-    ]),
-    # the Golden Gloop's rare drop: a gold jelly with a sparkle
-    "good-gilded-jelly": jelly(("gold", 0, 1, 2, 3, 4), glints=[(13, 2)], glintcol=("gold", 4)),
     # a round pearl, lilac white with a cool sheen
     "good-pearl": dict(
         parts=[dict(shape=ell(8, 8.4, 6.2, 6.2), ramp=("limewash", 1, 3, 4, 5, 6))],
         px=[(5, 5, ("cream", 4)), (6, 5, ("cream", 4)), (5, 6, ("cream", 4)),
             (11, 12, ("skin", 4)), (12, 11, ("skin", 4))],
-    ),
-    # the Rock Crab's shell: an empty brown carapace seen from above, its thick rim below, eye
-    # notches and spikes along the front edge, dark mottles and the H groove
-    "good-shell": dict(
-        parts=[
-            dict(shape=("poly", [(2, 6.4), (5, 4.8), (11, 4.8), (14, 6.4), (15.8, 8.2), (14.4, 9.8), (12.6, 13.6),
-                                 (9.6, 15.4), (6.4, 15.4), (3.4, 13.6), (1.6, 9.8), (0.2, 8.2)]),
-                 ramp=("dirt", 0, 1, 1, 1, 1)),
-            dict(shape=("poly", [(2, 5), (5, 3.4), (11, 3.4), (14, 5), (15.8, 6.8), (14.4, 8.4), (12.6, 12.2),
-                                 (9.6, 14), (6.4, 14), (3.4, 12.2), (1.6, 8.4), (0.2, 6.8)]),
-                 ramp=("dirt", 0, 1, 2, 3, 4), seam=False),
-        ],
-        lines=[([(5, 6), (6, 8), (10, 8), (11, 6)], ("dirt", 1)), ([(8, 8), (8, 11)], ("dirt", 1))],
-        px=[(6, 3, ("dirt", 0)), (9, 3, ("dirt", 0)), (5, 4, ("cream", 4)), (3, 5, ("dirt", 4)),
-            (0, 5, ("dirt", 0)), (15, 5, ("dirt", 0)), (0, 9, ("dirt", 0)), (15, 9, ("dirt", 0)),
-            (1, 11, ("dirt", 0)), (14, 11, ("dirt", 0)),
-            (4, 9, ("bark", 3)), (11, 10, ("bark", 3)), (12, 7, ("bark", 3)), (6, 11, ("bark", 3))],
     ),
     # ---- shellfish ----
     # crab: wide orange body, two raised claws, eyes on stalks, legs at the sides
@@ -112,50 +51,6 @@ ICONS = {
     ),
 }
 
-# crayfish and pearl lobster: long, head top right with two claws, tail fan bottom left
-
-
-def longclaw(ramp, k, pearl=False):
-    """A crayfish or lobster on the diagonal, tail fan at the bottom left, two claws side by side
-    ahead of the head at the top right with a gap between them; k scales its length (s along the
-    body from the tail tip, q across it)."""
-    r2 = 2 ** 0.5
-
-    def P(s, q):
-        s, q = s * k + (1 - k) * 9.5, q * (0.6 + 0.4 * k)
-        return 0.5 + (s + q) / r2, 15.5 + (q - s) / r2
-
-    def T(*pts):
-        return tube(*[(*P(s, q), r * (0.7 + 0.3 * k)) for s, q, r in pts])
-
-    leg = (ramp[0], ramp[1], ramp[2], ramp[2], ramp[3], ramp[3])
-    parts = [
-        dict(shape=("poly", [P(0.2, -2.6), P(3.4, -1.0), P(3.4, 1.0), P(0.2, 2.6), P(-0.4, 0)]), ramp=ramp),
-        dict(shape=T((9, 1, 0.5), (8, 4.2, 0.5)), ramp=leg),
-        dict(shape=T((10.6, 1, 0.5), (10.6, 4.2, 0.5)), ramp=leg),
-        dict(shape=T((11.4, -1.6, 0.7), (13.6, -3.2, 0.8)), ramp=ramp),
-        dict(shape=T((11.4, 1.6, 0.7), (13.6, 3.2, 0.8)), ramp=ramp),
-        dict(shape=T((2.6, 0, 1.3), (6.4, 0, 1.7), (10.0, 0, 2.3), (13.2, 0, 1.8)), ramp=ramp,
-             rings=[(*P(14.0, 0), 2.2, 0.7, ramp[2])]),
-        dict(shape=T((13.4, -3.4, 1.4), (15.6, -3.6, 1.8), (17.6, -3.2, 1.1)), ramp=ramp),
-        dict(shape=T((13.4, 3.4, 1.4), (15.6, 3.6, 1.8), (17.6, 3.2, 1.1)), ramp=ramp),
-    ]
-    spec = dict(parts=parts, px=[], lines=[([tuple(round(v) for v in P(13.8, -0.6)), tuple(round(v) for v in P(18.6, -0.4))],
-                                            (ramp[0], ramp[1]))])
-    for q in (-3.3, 3.3):  # the pincer slit at each claw tip
-        x, y = (round(v - 0.5) for v in P(17.8, q))
-        spec["px"].append((x, y, None))
-    if pearl:
-        spec["lines"] = []  # the pearl, held between the claws, in place of the antennae
-        spec["parts"].append(dict(shape=ell(*P(17.0, 0), 1.8, 1.8, 0), ramp=("limewash", 1, 4, 5, 6, 6)))
-        x, y = (round(v - 1.2) for v in P(17.0, 0))
-        spec["px"] += [(x, y, ("cream", 4))]
-    return spec
-
-
-ICONS["shell-crayfish"] = longclaw(("bark", 0, 2, 3, 4, 5), 0.86)
-ICONS["shell-pearl-lobster"] = longclaw(("cloth", 0, 1, 2, 3, 4), 1.0, pearl=True)
-
 ICONS.update({
     # spiny shrimp: a pink curled C, head at the top right, spines along the back, a tail fan
     "shell-spiny-shrimp": dict(
@@ -175,14 +70,6 @@ ICONS.update({
         parts=[dict(shape=tube((1.6, 14.4, 1.3), (5.2, 10.6, 3.2), (9.8, 5.8, 3.9), (12.6, 3.2, 2.9)),
                     ramp=("shingle", 0, 1, 2, 3, 4), rings=[(1.4, 14.6, 2.6, 0.8, 1)])],
         px=[(4, 9, ("azure", 3)), (6, 7, ("azure", 3)), (8, 5, ("azure", 4)), (9, 4, ("azure", 4))],
-    ),
-    # marsh clam: a wide rounded sage clam, the hinge beak at the top left of centre, concentric
-    # growth ribs
-    "shell-marsh-clam": dict(
-        parts=[dict(shape=("poly", [(6.4, 2.2), (9.6, 3.0), (13.2, 5.0), (15.4, 8.4), (15.2, 11.4), (12.4, 13.8),
-                                    (8, 14.4), (3.6, 13.8), (0.8, 11.4), (0.6, 8.4), (2.2, 5.0), (4.4, 3.2)]),
-                    ramp=("sage", 0, 1, 2, 3, 4), rings=[(6.4, 1.4, 2.4, 1.0, 1)])],
-        px=[(6, 2, ("sage", 0)), (6, 3, ("sage", 4)), (3, 6, ("cream", 4)), (4, 5, ("sage", 4))],
     ),
     # ladle snail: a brown coiled shell on a pale foot, eye stalks to the left
     "shell-ladle-snail": dict(
@@ -228,6 +115,139 @@ ICONS.update({
         tail=("round", 2.6, 2.2), fins=["dorsal_back", "anal"],
         marks=[("speckle", I("cream", 4), 0.1, 7, -0.2, 1.0)],
     ),
+})
+
+# ---- IR5b: hand-placed maps for the water jellies, the slime drops and the two long shellfish ----
+from iconmap import legend  # noqa: E402
+
+JELLYFISH = [  # a glossy bell lit at the top left, a light rim, the frill (o..s) and tentacles (1..5)
+    "................",
+    ".....OOOOOO.....",
+    "...OOLSSLLLOO...",
+    "..OLSWSLLLLMMO..",
+    ".OLSSLLLLLLLMMO.",
+    ".OSLLLLLLLLLMDO.",
+    ".OLLLLLdmdLMMDO.",
+    ".OslllmldlmlmdO.",
+    "..O3O3lmld3O3O..",
+    "..3..3lmd.3.3...",
+    "...3.4.lmd4.3...",
+    "...2..lmd..3....",
+    "..3...mdd..3....",
+    "..3....md...4...",
+    "...4...d....4...",
+    "...5.........5..",
+]
+
+SLIME = [  # a puddle dome on a squashed base, a big shine, a drip off the right of its foot
+    "................",
+    "................",
+    "................",
+    ".....OOOO.......",
+    "...OOSWWLOO.....",
+    "..OSWWWSLLMO....",
+    ".OSWWSLLLLLMO...",
+    ".OSSLLLLLLLMMO..",
+    "OSLLLLLLLLMMMO..",
+    "OLLLLLLLLMMMMDO.",
+    "OLLLLLLLMMMMMDO.",
+    "OMLLLLLMMMMMMDDO",
+    "OMMMMMMMMMMMDDDO",
+    ".ODMMMMMMMDOMLDO",
+    "..OODDDDDDOOMSDO",
+    "............OOO.",
+]
+
+ICONS.update({
+    "good-brook-jelly": dict(map=JELLYFISH, legend=legend(("water", 2, 4, 5, 6, 7), ("needle", 2, 3, 4, 5, 6),
+                                                         ("needle", 2, 3, 4, 5, 6), ("water", 1, 3, 6, 7)),
+                             px=[(10, 4, ("cream", 4)), (9, 5, ("water", 4)), (12, 6, ("cream", 4)),
+                                 (7, 4, ("water", 7)), (14, 1, ("water", 6)), (15, 2, ("water", 6))]),
+    "good-tide-jelly": dict(map=JELLYFISH, legend=legend(("fruit", 0, 1, 2, 3, 4), ("skin", 0, 2, 3, 4, 5),
+                                                        ("fruit", 0, 1, 2, 3, 4), ("linen", 2, 3, 4, 4)),
+                            px=[(x, y, ("linen", 4)) for x, y in ((2, 6), (3, 5), (4, 5), (5, 5), (6, 6), (7, 6), (8, 6),
+                                                                (9, 5), (10, 5), (11, 5), (12, 6), (13, 6))]),
+    "good-glow-jelly": dict(map=JELLYFISH, legend=legend(("root", 0, 1, 2, 3, 4), ("root", 0, 2, 3, 4, 5),
+                                                        ("root", 0, 1, 2, 3, 4), ("gold", 2, 3, 4, 4)),
+                            px=[(5, 4, ("gold", 4)), (9, 3, ("gold", 4)), (11, 5, ("gold", 4)), (4, 6, ("gold", 3)),
+                                (3, 15, ("gold", 4)), (13, 15, ("gold", 4))],
+                            glints=[(1, 1), (15, 10)]),
+    "good-gloop-jelly": dict(map=SLIME, legend=legend(("meadow", 0, 2, 3, 5, 6))),
+    "shell-pearl-lobster": dict(map=[
+        ".OO.OO..OO.oo.OO",
+        "OSLOLMO.OLoWloMO",
+        "OSLOMMO.OLolmdMO",
+        ".OLLMDO.OLLooMDO",
+        "..OLMDO..OLMMDO.",
+        "...OMDOOOODMO...",
+        "....OSLLLLMO....",
+        "..O.OSLLLMMO.O..",
+        "...OOLLLMMMDOO..",
+        "..O.OMMMMDDO.O..",
+        "....OLLMMMDO....",
+        "....ODMMMDDO....",
+        ".....OLMMDO.....",
+        ".....ODDDDO.....",
+        "..OSLOLMMOMDDO..",
+        "..OOO.OOOO.OOO..",
+    ], legend=legend(("cloth", 0, 1, 2, 3, 4), ("limewash", 2, 4, 5, 6, 6))),
+    "shell-crayfish": dict(map=[
+        "................",
+        "................",
+        "..OO.O....O.OO..",
+        ".OSOLO....OLOMO.",
+        ".OSLLO....OLMMO.",
+        ".OLLMDO..OLMMDO.",
+        "..OOMDOOOODMOO..",
+        "....OSLLLLMO....",
+        "..O.OLLLLMMO.O..",
+        "...OOLLLMMDOO...",
+        "..O.OLMMMMDO.O..",
+        "....OLLMMMDO....",
+        ".....OLMMDO.....",
+        ".....ODMDDO.....",
+        "...OSLOLMOMDO...",
+        "...OOOOOOOOOO...",
+    ], legend=legend(("post", 0, 1, 2, 3, 4))),
+    # the Rock Crab's shell: an empty stony carapace seen from above, a spiked front edge with two
+    # eye notches either side of the snout, grooves, and broken leg sockets along its sides
+    "good-shell": dict(map=[
+        "................",
+        "................",
+        "..O..O.OO.O..O..",
+        ".OSO.OWLLMO.OMO.",
+        ".OSSOSLLLLMOMMO.",
+        ".OSLLLLLLLLMMMO.",
+        "OmOSDLLLLLMDMOmO",
+        "OdOLLDLLLMDMMOdO",
+        ".OLLLSDDDDMMMDO.",
+        "OmOLLDLLLMDMMOmO",
+        "OdOLDLLMMMMDMOdO",
+        ".OOMMMMMMMMMDOO.",
+        "..OODMMMMMDDOO..",
+        "....OODDDDOO....",
+        "......OOOO......",
+        "................",
+    ], legend=legend(("wool", 0, 1, 2, 3, 4), ("wool", 0, 0, 2, 3, 4))),
+    # marsh clam: a closed sage bivalve, the hinge bump on top, ribs that catch the light, the lip
+    # where the valves meet near the bottom and a little mud at its foot
+    "shell-marsh-clam": dict(
+        parts=[
+            dict(shape=("poly", [(1.4, 8.8), (4.0, 6.0), (7.5, 5.2), (11.0, 6.0), (13.6, 8.8), (15.4, 11.0), (14.8, 12.8),
+                                 (12.4, 14.0), (8, 14.4), (3.6, 14.0), (1.2, 12.8), (0.6, 11.0)]),
+                 ramp=("sage", 0, 2, 3, 3, 4), seam=False),
+            dict(shape=("poly", [(6.0, 3.2), (9.0, 3.2), (12.0, 4.0), (14.4, 6.0), (15.4, 8.6), (15.0, 10.8), (12.6, 12.2),
+                                 (8, 12.6), (3.4, 12.2), (1.0, 10.8), (0.6, 8.6), (1.6, 6.0), (4.0, 4.0)]),
+                 ramp=("sage", 0, 1, 2, 3, 4), ribs=(7.5, 1.6, 2.4, 0.9)),
+        ],
+        px=[(x, 11, ("sage", 0)) for x in range(2, 14)] + [(x, 12, ("sage", 3 if x < 8 else 2)) for x in range(2, 14)]
+        + [(3, 12, ("sage", 4)), (4, 12, ("sage", 4))]
+        + [(x, 14, ("wet", 3)) for x in range(4, 12)] + [(x, 15, ("wet", 3)) for x in range(5, 11)]
+        + [(6, 15, ("post", 1)), (9, 14, ("post", 1)), (3, 14, ("wet", 2)), (12, 14, ("wet", 2))]
+        + [(7, 2, ("sage", 0)), (8, 2, ("sage", 0)), (6, 3, ("sage", 0)), (7, 3, ("sage", 4)), (8, 3, ("sage", 3)),
+           (9, 3, ("sage", 0))],
+    ),
+    "good-gilded-jelly": dict(map=SLIME, legend=legend(("gold", 0, 1, 2, 3, 4)), glints=[(13, 2)]),
 })
 
 ICONS = dict(sorted(ICONS.items()))

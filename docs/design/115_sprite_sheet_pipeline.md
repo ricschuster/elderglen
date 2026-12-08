@@ -1273,3 +1273,13 @@ in `maps_goods.py`, the three fish on `fishkit.py`); only those cells repacked. 
   periwinkle a bright coral top shell of four stepped whorls with teal spots and a pale mouth.
 - Still weak: the crayfish and lobster claws read at 2x more than at 1x; the shell carapace can
   read as a biscuit; the clam is plain at 1x.
+
+IR5b (2026-12-08): shape fixes after the coordinator's look. The water jellies (brook, tide, glow)
+became jellyfish (a glossy bell with a lit top and a light rim, an inner frill and four trailing
+tentacles; brook pale teal with bubbles, tide coral red with a pale wave band, glow purple with
+gold spots, glowing tips and glints); the slime drops (gloop green, gilded gold with a sparkle)
+became glossy slime blobs with a drip and no tentacles. The crab shell is a stony carapace with a
+spiked front, eye notches, grooves and leg sockets; the marsh clam a closed sage bivalve with ribs,
+a hinge, the lip and mud; the pearl lobster and crayfish face up with two big claws spread wide,
+the lobster red and bigger with the pearl in its right claw. Review:
+`art-source/build/review/ir5b-fixes-3x.png`.
