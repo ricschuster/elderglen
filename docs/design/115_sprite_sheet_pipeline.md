@@ -930,3 +930,24 @@ over the other, a red bob on the top right and a hook at the bottom left. Review
 Still weak: the reed pole and hazel rod part at 1x mainly by colour; the hearthwell gem is small;
 the fine bait tin reads as stacked bands at 1x; the moth wings are dull grey; the sounding float
 is narrower than the rest; the hook on the tangled line is crowded by the loops.
+
+Package RT2b, the weapons redrawn under the icon drawing rules (2026-12-07): 14 icons of
+`art-source/icons-tools/` redrawn from one hand role map per family (outline, shadow, mid, light,
+shine, warm `hair` wood, gem) written per tier through the I1 ramps (copper `amber`, iron
+`silver`, gold `gold`, Hearthsilver `sage` with the 2 by 2 red stud), a scratch script, not
+committed; `items-tools.png` repacked, keys and order unchanged. Slings: an upright Y fork with
+two pixel arms (lit left, shadow right) spreading to the top corners, dark leather bands running
+in to a leather pouch with a pale pebble, and a warm wooden handle with dark wrap bands; the fork
+carries the tier, the pocket sling's fork is the same shape in `hair` wood, and the Hearthsilver
+stud sits in the fork's crotch. Rolling pins: a fat metal cylinder on the diagonal, about five
+pixels thick, banded along its length (shine stripe, light, mid, shadow), a bright rim and a groove
+at each capped end and two warm wooden handles running to the corners; the stud sits mid body.
+Switches: a two pixel `hair` wood rod from the bottom left to a tapered tier metal tip at the top
+right, a short tier guard across it, a leather wrapped grip three pixels wide and a round tier
+pommel at the butt (the Hearthsilver stud is the pommel); the hazel switch is all wood with no
+guard, a wooden knob and a green leaf sprig off the shaft. Review: `tools-review.py --seed-rev
+78f1e1d5 --prefix rt2b` writes `art-source/build/review/rt2b-tools-8x.png` (before left, after
+right) and `rt2b-tools-1x.png`. Still weak: the copper switch's tip and guard are close in hue to
+its wood shaft, so at 1x the tier reads mostly by the pommel; the switches with a guard lean
+towards little swords; the rolling pin's capped ends are a staircase at 8x; the pocket and copper
+slings part mainly by hue.
