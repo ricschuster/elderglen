@@ -220,8 +220,9 @@ def crucible_alexandrite():
 
 
 def ember_topaz():
-    return gem(cut_rect(0.6, 4.0, 15.4, 11.6, 1.4), ("amber", 0, 1, 2, 3, 4), cut="step", table=0.42,
-               tshift=(-0.2, -0.4), pav=1.6, glint=(4, 6))
+    # a standing emerald cut (a tall octagon), golden orange: amber shadows under gold lights
+    a = gem(cut_rect(2.2, 0.4, 13.8, 14.0, 3.0), ("amber", 0, 1, 2, 3, 4), cut="step", table=0.4, glint=(6, 3))
+    return recolour(a, "amber", "gold", lambda x, y: x + y < 15)
 
 
 def gem_low_a():
@@ -249,9 +250,16 @@ def northlight_spinel():
 
 
 def gem_high_a():
-    # orange, the deepest gem: a hexagon step cut with a bigger glint
-    return gem(ngon(8, 7.4, 7.4, 6.4, 6), ("amber", 0, 1, 2, 3, 4), cut="step", table=0.45, glint=(6, 5),
-               glint_size=2)
+    # yellow gold, the deepest gem: a hexagon with pointed side corners and a six point star crown
+    pts = [(0.4, 7.2), (4.2, 1.0), (11.8, 1.0), (15.6, 7.2), (11.8, 13.4), (4.2, 13.4)]
+    a = gem(pts, ("gold", 0, 1, 2, 3, 4), sectors=6, rot=-math.pi / 3, table=0.42, glint=(6, 4), glint_size=2)
+    # the star: crisp facet lines from each table corner out to its girdle corner
+    for (gx, gy), (tx, ty) in zip(pts, scaled(pts, 0.42, -0.3, -0.4)):
+        for k in range(1, 4):
+            x, y = int(tx + (gx - tx) * k / 4), int(ty + (gy - ty) * k / 4)
+            if a[y, x] not in (0, I("gold", 0)):
+                a[y, x] = I("gold", 1 if gx + gy > 15 else 2)
+    return a
 
 def glacier_topaz():
     pts = [(8, 0.4), (13.2, 3.6), (13.2, 10.4), (8, 13.6), (2.8, 10.4), (2.8, 3.6)]
@@ -439,35 +447,53 @@ def tallow_chalcedony():
 
 
 def amber_drop():
-    pts = pear(8.0, 8.0, 9.4, 7.2, 0)
-    a = render([piece([(poly(*pts), lit("gold", 1, 2, 3, 4))], ("amber", 0))])
-    dots(a, [(9, 10), (10, 10), (9, 11)], ("bark", 1))  # the speck caught inside
-    dots(a, [(8, 11), (10, 9), (11, 11)], ("amber", 3))
-    sparkle(a, 6, 7, ("limewash", 6), ("cream", 4))
-    return a
+    """A rounded lump of resin, honey gold, the light through it glowing at the lower right."""
+    a = render([piece([(ell(7.6, 8.4, 6.6, 5.8, -20), lit("amber", 2, 3, 4, 4)),
+                       (ell(9.4, 7.0, 4.6, 4.4), lit("amber", 2, 3, 4, 4))], ("amber", 0))])
+    for y, x in zip(*np.nonzero(a)):
+        d = math.hypot((x + 0.5 - 9.6) / 3.6, (y + 0.5 - 10.0) / 2.8)
+        if d < 1 and a[y, x] != I("amber", 0):
+            a[y, x] = I("gold", 4) if d < 0.55 else I("gold", 3)
+    dots(a, [(7, 9), (8, 9)], ("bark", 0))  # the insect speck caught inside
+    dots(a, [(8, 10)], ("bark", 1))
+    dots(a, [(3, 8), (3, 9), (4, 6)], ("gold", 4))
+    return sparkle(a, 6, 5, ("limewash", 6), ("cream", 4))
 
 
 # ---- banded slabs ----
 
-def slab(top, depth, bands, ramp_edge, edge_steps, tilt, period, wave, out_c, phase=0.0):
-    """A thick cut slice: top face pts lit with tilted wavy bands (list of colours in order),
-    the same outline dropped by depth as the edge face (lighter at the left)."""
+def slab(top, depth, bands, ramp_edge, edge_steps, tilt, period, wave, out_c, phase=0.0, curve=None):
+    """A thick cut slice: top face pts filled with wavy bands (list of colours in order), the same
+    outline dropped by depth as the edge face (lighter at the left). Bands run straight at tilt,
+    or with curve=(cx, cy) they ring round that point, wavy, following the rounded outline."""
     en, ed, em = ramp_edge, edge_steps[0], edge_steps[1]
-    E = mask(("poly", [(x, y + depth) for x, y in top]))
+    E = mask(("poly", [(x + (0.6 if curve else 0), y + depth) for x, y in top]))
     T = mask(("poly", top))
     cx, cy = centre(top)
     col = np.full(XX.shape, -1, int)
     part = np.zeros(XX.shape, int)
     col[E] = np.where(XX[E] < cx - 1, I(en, em), I(en, ed))
-    a_ = math.radians(tilt)
-    u = (XX - cx) * math.cos(a_) + (YY - cy) * math.sin(a_)
-    w = -(XX - cx) * math.sin(a_) + (YY - cy) * math.cos(a_)
-    t = (w + wave * np.sin(u * 0.9 + phase)) / period
+    if curve:
+        ux, uy = curve
+        ang = np.arctan2(YY - uy, XX - ux)
+        t = (np.hypot((XX - ux) * 0.8, YY - uy) + wave * np.sin(ang * 3 + phase)) / period
+    else:
+        a_ = math.radians(tilt)
+        u = (XX - cx) * math.cos(a_) + (YY - cy) * math.sin(a_)
+        w = -(XX - cx) * math.sin(a_) + (YY - cy) * math.cos(a_)
+        t = (w + wave * np.sin(u * 0.9 + phase)) / period
     idx = np.floor(t).astype(int) % len(bands)
     bc = np.vectorize(lambda k: I(*bands[k]))(idx)
     col[T] = bc[T]
     part[T] = 1
     return raster(col, out_c, part, thr=0.45, seam=True)
+
+
+def lump(cx, cy, rx, ry, seed, n=28):
+    """A pebble outline: an ellipse with a few soft lumps."""
+    def r(t):
+        return 1 + 0.07 * math.sin(3 * t + seed) + 0.04 * math.sin(5 * t + 2 * seed)
+    return [(cx + rx * math.cos(t) * r(t), cy + ry * math.sin(t) * r(t)) for t in np.linspace(0, 2 * math.pi, n + 1)[:-1]]
 
 
 def shine_edge(a, pts, c):
@@ -485,15 +511,15 @@ def moss_agate():
 
 
 def forge_jasper():
-    top = [(1.2, 4.0), (8.0, 1.0), (14.8, 3.0), (14.6, 8.0), (8.4, 11.6), (1.4, 9.6)]
-    return slab(top, 3.2, [("fruit", 2), ("fruit", 3), ("amber", 3), ("fruit", 3), ("cream", 3)], "fruit", (0, 1),
-                -20, 1.4, 0.7, ("fruit", 0))
+    top = turn(lump(7.8, 6.2, 7.2, 5.0, 0.4), 7.8, 6.2, -12)
+    return slab(top, 2.6, [("fruit", 2), ("fruit", 3), ("amber", 3), ("fruit", 3), ("cream", 3)], "fruit", (0, 1),
+                0, 1.5, 0.6, ("fruit", 0), curve=(5.4, 4.6))
 
 
 def rust_jasper():
-    top = [(0.8, 7.0), (2.8, 2.6), (8.0, 1.4), (13.6, 2.0), (15.2, 6.4), (12.6, 10.4), (5.4, 11.0)]
-    return slab(top, 3.0, [("bark", 3), ("bark", 4), ("bark", 2), ("amber", 3), ("bark", 4)], "bark", (1, 2), 35,
-                1.5, 1.0, ("bark", 1), phase=1.0)
+    top = turn(lump(8.0, 6.4, 7.2, 5.2, 2.2), 8.0, 6.4, 18)
+    return slab(top, 2.6, [("bark", 3), ("bark", 4), ("bark", 2), ("amber", 3), ("bark", 4)], "bark", (1, 2), 0,
+                1.6, 0.8, ("bark", 1), phase=1.0, curve=(10.6, 4.4))
 
 
 def scorch_agate():
@@ -503,9 +529,9 @@ def scorch_agate():
 
 
 def kiln_sardonyx():
-    top = [(1.4, 3.0), (14.6, 1.2), (15.0, 9.4), (1.0, 11.2)]
-    return slab(top, 2.8, [("roof", 2), ("roof", 3), ("limewash", 5), ("roof", 4), ("limewash", 6)], "roof", (1, 2),
-                -8, 1.5, 0.5, ("roof", 1), phase=0.5)
+    top = lump(8.0, 6.4, 7.4, 5.0, 4.0)
+    return slab(top, 2.6, [("roof", 2), ("roof", 3), ("limewash", 5), ("roof", 4), ("limewash", 6)], "roof", (1, 2),
+                0, 1.4, 0.5, ("roof", 1), phase=0.5, curve=(13.4, 10.4))
 
 
 GEMS = {

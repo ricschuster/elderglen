@@ -1495,3 +1495,14 @@ Still weak: the crown facets read as soft shading more than crisp cuts at 1x (th
 and the outline carry the read); orange is crowded (ember topaz, high a, sunstone, carnelian);
 ruby and low a are both red and close in size; the slab edge faces are thin at 1x; carnelian's
 spot and chalcedony's sheen are faint.
+
+IR9b2 (2026-12-08): four fixes after the coordinator's look; the other icons are unchanged. Ember
+topaz is a standing emerald cut (a tall octagon) in golden orange (amber shadows under `gold`
+lights), so it no longer reads as a copper bar. High gem A is a yellow `gold` hexagon with pointed
+side corners, a six sector crown and crisp star lines from the table corners. Amber drop is a
+rounded honey resin lump glowing lighter at the lower right, with a glint and a dark insect
+speck. Forge jasper, rust jasper and kiln sardonyx are rounded pebble slices (`lump` outlines)
+with wavy bands curving round an off centre point and the edge face showing at the bottom right;
+moss and scorch agate keep their slabs. Review: `art-source/build/review/ir9b2-minerals-3x.png`
+(before at the IR9b commit). Still weak: the topaz step facets stay soft at 1x; the amber lump
+is close to a round fruit.
