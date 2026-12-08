@@ -1399,3 +1399,9 @@ miners treat a sweet lying flat, a round amber middle with a stone band and symm
 twists (a bow tie); fried egg a 5 by 5 round yolk with a shine on a wobbly white; inn custard a
 round fluted cream ramekin seen from above, a glossy caramel top inside the lit rim with a spoon
 dent. Review: `art-source/build/review/ir8b-dishes-3x.png` (before at the IR8 commit).
+
+IR8c (2026-12-08): inn custard a round cream ramekin seen from above, a wide lit rim (about 14 by
+9 px) round a glossy caramel disc with a shine arc and a short fluted side band; mushroom stew a
+dark earthy brown broth, no green, with one big tan cap and a smaller one floating mid bowl, each
+over a pale rim underside. Review: `art-source/build/review/ir8c-dishes-3x.png` (before at the
+IR8b commit).

@@ -119,17 +119,17 @@ def fisher_stew():
 
 
 def mushroom_stew():
-    # a brown stew with two round mushroom caps floating in it, each a lit dome with a curved rim
-    cap = R("cream", 0, 2, 3, 4, 4)
-    a = bowl(R("roof", 0, 2, 3, 4, 5), [
-        P(ell(4.2, 8.4, 1.6, 1.2), R("lawn", 0, 2, 3, 4, 5)),
-        P(ell(10.4, 7.0, 1.4, 1.6), R("linen", 1, 2, 3, 4, 4)),
-        P(ell(10.4, 5.6, 4.0, 3.4), cap, clip=(0, 0, 16, 6.6)),
-        P(ell(10.4, 6.2, 3.8, 1.2), cap, clip=(0, 6.2, 16, 16)),
-        P(ell(5.6, 5.4, 2.8, 2.4), cap, clip=(0, 0, 16, 6.0)),
-        P(ell(5.6, 5.8, 2.6, 0.9), cap, clip=(0, 5.8, 16, 16)),
+    # an earthy brown stew with one big tan mushroom cap and a smaller one floating mid bowl,
+    # each a lit dome over a pale rim underside
+    cap = R("thatch", 0, 5, 6, 6, 7)
+    under = R("cream", 0, 4, 4, 4, 4)
+    a = bowl(R("bark", 0, 1, 2, 3, 3), [
+        P(ell(5.0, 7.6, 2.4, 2.2), cap, clip=(0, 0, 16, 7.8)),
+        P(ell(5.0, 7.8, 2.2, 0.8), under, clip=(0, 7.8, 16, 16)),
+        P(ell(9.6, 6.8, 3.6, 3.2), cap, clip=(0, 0, 16, 7.4)),
+        P(ell(9.6, 7.4, 3.4, 1.1), under, clip=(0, 7.4, 16, 16)),
     ], steam=False)
-    put(a, [(9, 3), (8, 4), (4, 4)], ("linen", 4))
+    put(a, [(8, 4), (4, 6)], ("cream", 4))
     return wisp(a, 13)
 
 
@@ -309,19 +309,18 @@ def market_pie():
 
 
 def inn_custard():
-    # a round cream ramekin seen a little from above, a glossy caramel top inside the lit rim,
-    # a spoon dent
+    # a round cream ramekin seen from above: a wide lit rim round a glossy caramel disc with a
+    # shine arc, a short fluted side band below
     a = shapes(
-        P(ell(8.0, 7.4, 7.4, 6.6), R("cream", 0, 2, 3, 4, 4), clip=(0, 7.4, 16, 16)),
-        P(ell(8.0, 7.4, 7.4, 3.6), R("cream", 0, 3, 4, 4, 4)),
-        P(ell(8.0, 7.8, 6.0, 2.6), R("amber", 1, 2, 3, 4, 4), bands=(0.85, 0.2, -0.5)),
+        P(ell(8.0, 7.0, 7.2, 7.4), R("cream", 0, 2, 3, 4, 4), clip=(0, 7.0, 16, 16)),
+        P(ell(8.0, 7.0, 7.2, 4.6), R("cream", 0, 3, 4, 4, 4)),
+        P(ell(8.0, 7.2, 5.6, 3.2), R("amber", 1, 2, 3, 4, 4), bands=(0.85, 0.2, -0.5)),
     )
-    for x in range(3, 14, 3):
-        put(a, [(x, 12), (x, 13)], ("cream", 2))
-    put(a, [(5, 6), (6, 6), (7, 5)], ("gold", 4))
-    put(a, [(9, 8), (10, 8), (10, 9)], ("amber", 1))
-    put(a, [(11, 8)], ("gold", 3))
-    return put(a, [(2, 9), (2, 10)], ("linen", 4))
+    for x in (3, 5, 8, 11, 13):
+        put(a, [(x, y) for y in range(12, 14) if a[y, x] == dg.I("cream", 3) or a[y, x] == dg.I("cream", 4)
+                or a[y, x] == dg.I("cream", 2)], ("cream", 1))
+    put(a, [(4, 6), (5, 5), (6, 5), (7, 4)], ("gold", 4))
+    return put(a, [(1, 6), (2, 5)], ("linen", 4))
 
 
 # ---- fruit, eggs, frost berry, tea leaf ----
