@@ -888,3 +888,18 @@ weak: the axe and hoe share a top bar, so at 1x they part mainly by the hoe's ta
 `timber` handles are grey brown on the `home` palette and duller than the reference wood; the
 heads have fewer shine pixels and a narrower value range than the reference icons; the can's hoop
 reads as a dark slot; the fishing gear and weapons beside them are still the old flat style (RT2).
+
+Package RT1b, a fix pass on the RT1 main tools (2026-12-07): the axe is now a wedge head across
+the handle top, a short blunt poll on the left and a tall bearded blade on the right with a bright
+`cream` cutting edge, so at 1x it reads as a fan beside the hoe's flat plate hanging down at a
+right angle (a plain upside down U). Every handle moved from `timber` to the warm `hair` ramp
+(outline step 0, shadow 2, lit 3, shine 4): a dark warm outline and two lit and shadow pixels
+that hold on the slot colour and stay darker than the copper heads. The tappers have a chunky
+`silver` spout entering from the top right and turning down over the bucket with a sap drip; the
+bucket shows a lit back rim, the dark inner wall and the `amber` sap surface from above, then a
+front rim and warm staves with light bands and a wooden hoop; the heavy tapper is wider with a
+thicker spout and a `silver` band. The top tier's gem is a 2 by 2 red stud with a shine pixel,
+and the can's hoop is an arch with an open hole. Review: `tools-review.py --seed-rev c2bfed65
+--prefix rt1b` writes `art-source/build/review/rt1b-tools-8x.png` (RT1 left, RT1b right) and
+`rt1b-tools-1x.png`. Still weak: the copper heads and the warm handles are close in hue; the axe
+blade edge is near straight at 8x; the hoe and the axe share the same handle angle.
