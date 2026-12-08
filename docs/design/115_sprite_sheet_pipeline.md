@@ -1203,3 +1203,14 @@ redrawn under the icon drawing rules from a shared fish kit (`art-source/icons-f
   spots, eyes and a whip tail.
 - Still the weakest: hermit trout (busy at 1x, the hooked jaw hardly shows), great hearthfin
   (the sail reads as a flame crest more than a sail), fins on the deep fish read small at 1x.
+
+IR4a2 (2026-12-08): after the coordinator's look (slim fish on the diagonal read as sticks),
+the kit changed so IR4b inherits it: a depth floor (a body under depth 0.55 of its length grows
+to at least 0.46, 0.36 for a gar; eels keep theirs), the widest point a third back from the
+head, tails 1.5 times wider (a veil 1.25), a tidy pass that clears one pixel stubs and fills
+notches before the outline, whiskers kept inside the icon, and one dorsal plus one lower fin
+(no adipose). Per fish: great hearthfin a full blue body under a long flame fan with rays;
+hearthwell carp a plain gold carp with red fins; a bigger crowned tunny crown; hermit trout a
+clear hump and hooked jaw, fewer spots; ferrywhisker barbels clear of the body; fernfin frond
+fins with a dark midrib; bigger fins on carp, cod (two dorsals) and fernscale. Review (before,
+IR4a, after): `art-source/build/review/ir4a2-fish-3x.png`.
