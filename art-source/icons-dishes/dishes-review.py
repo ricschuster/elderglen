@@ -26,6 +26,7 @@ import px  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--old")
 ap.add_argument("--seed-rev")
+ap.add_argument("--prefix")
 a = ap.parse_args()
 if a.seed_rev:
     old = None
@@ -57,7 +58,7 @@ for k, n in enumerate(names):
     img.alpha_composite(new.resize((128, 128), Image.NEAREST), (x + 136, y))
     d.text((x, y + 130), n.replace("icon-", ""), fill=(60, 40, 30, 255))
 out = os.path.join(ROOT, "art-source", "build", "review")
-PFX = "i7b" if a.seed_rev else "i7"
+PFX = a.prefix or ("i7b" if a.seed_rev else "i7")
 os.makedirs(out, exist_ok=True)
 img.convert("RGB").save(os.path.join(out, PFX + "-dishes-8x.png"))
 print("wrote", os.path.join(out, PFX + "-dishes-8x.png"), img.size)

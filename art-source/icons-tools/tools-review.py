@@ -27,6 +27,7 @@ import px  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--old")
 ap.add_argument("--seed-rev")
+ap.add_argument("--prefix")
 a = ap.parse_args()
 if a.seed_rev:
     import io
@@ -61,7 +62,8 @@ for k, n in enumerate(names):
     d.text((x, y + 130), n.replace("icon-", ""), fill=(60, 40, 30, 255))
 out = os.path.join(ROOT, "art-source", "build", "review")
 os.makedirs(out, exist_ok=True)
-name = "i1b-tools-8x.png" if a.seed_rev else "i1-tools-8x.png"
+PFX = a.prefix or ("i1b" if a.seed_rev else "i1")
+name = PFX + "-tools-8x.png"
 img.convert("RGB").save(os.path.join(out, name))
 print("wrote", os.path.join(out, name), img.size)
 if a.seed_rev:
@@ -74,5 +76,5 @@ if a.seed_rev:
         ic = Image.fromarray(px.to_rgba(px.read_indexed(os.path.join(HERE, n + ".png")), pal), "RGBA")
         one.alpha_composite(ic, (x, y + 16))
         one.alpha_composite(ic.resize((48, 48), Image.NEAREST), (x + 24, y))
-    one.convert("RGB").save(os.path.join(out, "i1b-tools-1x.png"))
-    print("wrote", os.path.join(out, "i1b-tools-1x.png"), one.size)
+    one.convert("RGB").save(os.path.join(out, PFX + "-tools-1x.png"))
+    print("wrote", os.path.join(out, PFX + "-tools-1x.png"), one.size)

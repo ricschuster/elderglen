@@ -50,12 +50,14 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    (F1) built 2026-12-07b.** Next: the **farm home** (design questions first, note 126).
 6. **Other item icons, most seen first.** **Tools (51), forage (39) and fish (52) built and
    shape passed 2026-12-05m** (note 115, I1 to I4b); **materials (24), artisan goods (43) and
-   dishes (30) built and shape passed 2026-12-07b** (I5 to I7b), left the owner's look. Next:
-   minerals (69), then seeds, misc, wear, artifacts.
+   dishes (30) built and shape passed 2026-12-07b** (I5 to I7b). **Polish round (IP1 to IP4),
+   the old pictures inside drawn sheets (forage goods, fish goods and shellfish, 124 roe) and
+   minerals (69) built 2026-12-07c** (I8 to I11b), left the owner's look (handoff 2026-12-07c).
+   Next: seeds (39), misc (23), wear (112), artifacts (42).
 7. **Map change speed (note 128):** MC1, MC2, MC3 and MC3b built 2026-12-07 (first Hearthwell
    visit about 2.2 s create, returns about 0.8 to 1.1 s; pixels identical). Open: garbage
    collection from the full map float arrays.
-Next: the minerals icons (I8, I8b), then the farm home design questions. The season polish is parked in
+Next: the seeds icons, then misc, wear and artifacts, then the farm home design questions. The season polish is parked in
 `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)

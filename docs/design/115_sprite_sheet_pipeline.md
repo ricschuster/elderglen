@@ -202,6 +202,31 @@ Nothing in this note. Portraits were settled 2026-11-29 as pixel art from the ow
 `portraits-<person>.png`, 64 by 64 cells named `portrait-<person>-<expression>`
 (`portrait-hattie-neutral`), neutral first. Next: the style target (note 99).
 
+## Icon polish round and the next icon sets (owner, 2026-12-07)
+
+The owner asked for another polish round on the item icons, hand drawn with px where that
+helps, and for the remaining sets to join the build list. A contact sheet of every item
+sheet at 3x on the slot colour found old placeholder pictures still inside the sheets that
+were redrawn. Packages, in order (two agents at once this session; a `b` package is the
+shape pass of the one before it):
+
+- **IP1 artisan polish (hand pass):** the open points from I6b: cloth reads at 1x, the dye shows
+  in the crock (wider mouth, the dye colour on the belly), morel unlike a pine cone, and the red
+  heaps (apple, pomegranate, tomato, spice berry) told apart by silhouette, not only inner marks.
+- **IP2 dishes and materials polish (hand pass):** the plated dishes read at 1x (the food stands
+  up, the plate is only a base), the pomegranate crown not a beet top, simpler treat ends, and
+  the brass button not a ring pendant.
+- **IP3 tools polish (hand pass):** the three baits as three distinct readable forms, the tangled
+  line, and the tool tiers told apart at 1x.
+- **I9, I9b the forage goods** in `items-forage` (7 old pictures): elderfruit, goat milk, maple
+  syrup, milk, pale lichen, pondweed, truffle.
+- **I10, I10b the fish sheet goods and shellfish** (18 old pictures): five jellies, frostfin,
+  lamp minnow, midnight gar, pearl, shell and the eight shellfish.
+- **I11, I11b roe and aged roe** (124 old blobs): two shared forms tinted from each fish's own
+  colours; the shape pass works on the two forms, the tints are colour only.
+- **Then the sets not yet drawn,** most seen first: minerals (69, I8 and I8b), seeds (39), misc
+  (23), wear (112), artifacts (42).
+
 ## Built
 
 Step 2, first half (2026-12-04): `scripts/art/export-sheets.mjs` (`npm run art:seed`) seeded 963 painted
@@ -543,3 +568,263 @@ is frozen (exits with a message, even with `--force`); the PNGs are the source. 
 crop or tree art exists for these fruits (the crops sheet has none of them), so the fruit tints
 stay on the ramps I7 chose. Open: the pomegranate crown reads a little like a beet top, the treat
 ends are busy at 8x, and the plated dishes are still wide at 1x.
+
+Package IP1, the artisan goods icons, hand polish pass (2026-12-07): 15 of the 43 icons
+edited with px helpers, judged at 8x and at 1x on the slot colour. Cloth is a bolt lying on its
+side: a round end face with a lit outer ring, a dark inner ring and a cream tube core, the outer
+layer edge running across the roll, and a cream selvedge down the right end. The 9 dye crocks
+share a new body: a wide mouth whose dye surface is a full ellipse (a dark back line, a lit left,
+a shaded right), a drip from the front lip down the shoulder, and the lower belly stained in the
+dye colour; the stone is quieter (`stone` 2 and 3, `stone` 4 only on the rim) and the pour lip is
+gone. The dye steps keep the I6b colours (the surface step is the old one). Dried morel is a tall
+smooth capped morel with a honeycomb of dark `bark` 1 pits in lighter ridges and a pale `cream`
+stem, plus a small one beside it. The red heaps now differ by silhouette and piece count: apple is
+two rings standing up and overlapping, the cream flesh and dark core showing; pomegranate one wide
+cut half with a spiked crown, pale pith walls and arils, and one loose aril; tomato three flat
+wrinkled halves in a low wide spread; spice berry seven small round berries in a loose scatter
+(green calyx dots on the big ones). `artisan-review.py` gained `--prefix`; `--seed-rev e704866c
+--prefix ip1` writes `art-source/build/review/ip1-artisan-8x.png` (I6b left, IP1 right) and
+`ip1-artisan-1x.png`. Open: the orange heaps (apricot, orange, salmonberry, rose hip) and the
+purple heaps (grape, wild plum) are still alike in silhouette at 1x, the same fix as the reds
+would part them; the honey jar reads as a box at 1x; peach is a soft pink blob; the cloth end
+face rings are faint at 1x (the bolt reads by its cylinder and cream core).
+
+Package IP2, the dishes and materials icons, hand polish pass (2026-12-07): 10 icons redrawn
+with px helpers, judged at 8x and at 1x on the slot colour. The seven plated dishes now have the
+food as the main mass (rows 3 to 11, up to 14 wide) and the plate only a base rim 3 pixels tall,
+narrower than before: fried egg (a tall gold yolk dome on an outlined white splat), hearty
+omelette (a tall folded gold dome with a crease, herb and tomato flecks), innkeepers roast (a
+brown joint with a cream bone knob and a herb sprig), cheese melt (a tan toast with a gold cheese
+blanket and dripping edges), baked potato (a tall brown oval, split top with cream flesh and a
+butter pat), mayo slaw (a cream and sage mound with a jagged top and carrot flecks), garden salad
+(a leafy mound with two outlined tomatoes). The pomegranate has a short stiff calyx of four dark
+`bark` points sitting on the shoulder, and keeps its glint streak and seed dots. Miners treat is
+a plain amber body with two twisted cream ends of two columns each. The brass button is a face-on
+disc with a raised lit rim, a dark groove, four dark holes and no loop. `dishes-review.py` and
+`materials-review.py` gained `--prefix`; `--seed-rev e704866c --prefix ip2` writes
+`art-source/build/review/ip2-dishes-8x.png`, `ip2-dishes-1x.png`, `ip2-materials-8x.png` and
+`ip2-materials-1x.png` (before left, after right). Open: the bat wing and the pine tar are dark
+masses at 1x; wood and moonwool are soft; the fried egg white is pale on the cream plate; the
+button face could take a second glint.
+
+Package IP3, the tool icons, hand polish pass (2026-12-07): 11 icons redrawn or touched with px helpers
+(a scratch script, not committed), judged at 8x and at 1x on the slot colour. The three baits differ by
+silhouette: plain bait is a squat brown crock with red worms wriggling over the rim, fine bait a wide
+silver tin with the lid propped open on its hinge and pink grubs on dark bait inside, salted bait a
+tied cream paper twist beside a spill of dark bait with white salt. The tangled line is a dark cord
+snarl of three loops with a red and white float at the top left and a hook at the right. Tiers: the
+base to t3 metals already read apart at 1x (stone grey, copper, steel navy, gold), so their shapes and
+colours are unchanged; steel and Hearthsilver (teal) were close in the slings and rolling pins, so
+every top tier (axe, can, hoe and pickaxe t4, and the Hearthsilver rolling pin, sling and switch) gets
+a small red gem stud (two pixels, one on the switch guard). `tools-review.py` gained `--prefix`;
+`--seed-rev e704866c --prefix ip3` writes `art-source/build/review/ip3-tools-8x.png` and
+`ip3-tools-1x.png` (before left, after right). Open: the hook in the tangled line is a plain J and
+the float is small; the worm crock reads as a plant pot until the worms are seen; the pale ovals
+(wide float, sounding float) and the storm lure are soft at 1x; the base axe, hoe and pickaxe head
+(stone grey) sit close to the steel tier at 1x.
+
+Package IP4, the leftovers of IP1 to IP3, hand polish pass (2026-12-07): 20 icons redrawn or
+remapped with px helpers (a scratch script, not committed), judged at 8x and at 1x on the slot
+colour. Artisan: dried apricot is two big creased halves with pit hollows, leaning together;
+orange a single wheel standing up (outer rind, cream pith ring, eight segments with cream
+spokes); salmonberry a loose trio of big drupelet berries with green calyxes; rose hip three tall
+red-orange ovals with dark crowns; grape a dense pyramid of ten small raisins; wild plum two big
+wrinkled prunes with highlights and stem nubs; peach one big half with a rosy rim, a pit hollow
+holding a brown stone, and a dimple; honey a round-shouldered jar under a tied cream cloth lid
+with a frill, a label, and a gold dipper standing beside it. Materials: bat wing tones lifted one
+step (membrane `wool` 4, fingers 2, light `wool` 5 edge); pine tar a stone pot with a tar surface
+and a bright gloss streak and drip; wood two logs with dark ring cores, a lit top stripe and
+a clean outline; moonwool shaded by diagonal bands (`silver` 5 to 2) so the light side is clear.
+Tools: the worm crock has a wide lip and two big red worms with pink highlights and a third
+peeking; wide float and sounding float have a dark `bark` outline and a red band edged dark; the
+storm lure has a navy and dark brown outline and a red stripe on the gold; the base axe, hoe and
+pickaxe heads move from `stone` to the warm grey `wool` 1 to 5 (the t1 copper icons are not
+`stone` and are unchanged). Dishes: the fried egg plate is two steps darker and the white's
+shade one step darker. `--seed-rev edf08bd6 --prefix ip4` writes
+`art-source/build/review/ip4-artisan-8x.png`, `ip4-artisan-1x.png` and the same for `materials`,
+`tools` and `dishes` (before left, after right). Open: the base heads are only a mild warm grey
+against steel (a rougher chipped edge would part them more); the peach is a red-rimmed half that
+could be read as an apple at 1x; the pine tar gloss is a single pixel streak.
+
+Package I8, the minerals icons, structure pass (2026-12-07): all 69 icons of `items-minerals`
+redrawn in the version 10 palette, top left light, a dark outline per part, 16 by 16, no ground
+shadow, written by `art-source/icons-minerals/minerals-seed.py` (one `icon-<key>.png` per key
+beside it; refuses to overwrite without `--force`; the shape pass I8b edits the PNGs and then
+freezes it). `scripts/art/export_glimpse.py` (`minerals_icons`, also called from `main()`) packs
+them into `art/items/items-minerals.png`, same keys and order, on `home`. Families: ores (copper,
+iron, gold, Hearthsilver) are one grey `stone` chunk with flecks or a vein in the metal's ramp;
+bars share one ingot (lit top face, bevel) tinted `amber`, `silver`, `gold`, `sage`; geodes are
+one round rough stone with a cut window (plain purple, frozen ice, magma glowing, omni with
+colour flecks); coal a black faceted lump with a sheen; stone, clay, hazel stone plain chunks
+of their own shape; slag obsidian and lava glass jagged glassy shards. Cut gems share one
+faceted engine (eight crown facets round a lit table, a white glint) over different outlines:
+round (cinder ruby, clover peridot), cushion (low a), horizontal rectangle (ember topaz),
+emerald (low b, aquamarine, alexandrite two toned), oval and a mirrored oval (mid a, hoar
+sapphire), pear (mid b, kunzite), hexagon (high a), pointed hexagon (glacier topaz), triangle
+(northlight spinel), kite (diamond), heart (heartfire diamond). Crystals: single points
+(quartz, snow beryl, a short zircon, a tourmaline with a dark cap and stripes, a downward
+selenite icicle), clusters on a rock (citrine, amethyst, rime, loam, cinder), blades (kyanite
+with ember tips, celestine), octahedra (the two fluorites), a rhombohedron (calcite). Cabochons
+(sunstone, moonstone, garnet, jade disc), tumbled stones (carnelian, rhodonite, serpentine,
+labradorite, onyx, chalcedony, amber drop), banded slabs (moss agate, forge and rust jasper,
+scorch agate, sardonyx), two opals (frost, pyre) and the winter pearl. Colours follow the
+names (cinder, ember, pyre warm; frost, rime, sleet, glacier icy; moss, fern, clover green).
+Review: `art-source/icons-minerals/minerals-review.py` writes
+`art-source/build/review/i8-minerals-8x.png` (old beside new) and `i8-minerals-1x.png` (1x and
+3x on the slot colour); `--seed-rev <rev> --prefix i8b` for the shape pass. For I8b to fix:
+too many gems are the same faceted blob at 1x (cinder ruby, peridot, low a, topaz differ mainly
+by colour and a little outline); crystal clusters are three squat blocks on a flat rock, give
+them lean and different heights; the ore flecks are single dots, add a rougher chipped
+silhouette; the slabs read as concentric rings (tilt the bands); jade disc, opals and pearl
+need a stronger glint; the two shards (obsidian, lava glass) and glimmerstone are the least
+shaped; quartz and selenite are tall rectangles with a cap, bevel their tips.
+
+Package I8b, the minerals icons, shape pass (2026-12-07): 27 of the 69 icons edited by one-off
+scripts on px helpers, judged at 8x and at 1x on the slot colour; the rest kept. Gems: cinder
+ruby stays the round brilliant with compass creases, peridot is a horizontal marquise with a
+diamond table, low a a square princess cut with X facets, ember topaz a step cut with a ring of
+bevels, so the four no longer read alike. Crystals: the five clusters (citrine, amethyst, rime,
+loam, cinder) are three or four points of different heights and lean out of a rough chipped rock
+base; quartz and selenite are bevelled points with a lit face and a faceted tip (selenite leans,
+points down). Ores: chipped silhouettes, cracks, three fleck clusters of 2 to 3 pixels in the
+metal's ramp with a light pixel. Slabs: wavy parallel bands across an irregular slab, a different
+tilt and wave for each. Jade disc, both opals and the pearl have a white glint (opals also pairs
+of colour play); obsidian and lava glass are faceted conchoidal shards with a top left edge
+highlight; glimmerstone is a rough teal stone with scattered sparks and two four point stars.
+`minerals-seed.py` is frozen (exits with a message, even with `--force`). Repacked with
+`minerals_icons`. Review: `art-source/build/review/i8b-minerals-8x.png` (I8 left, pass right)
+and `i8b-minerals-1x.png`. Open: the marquise peridot and the loam cluster are still close to
+their neighbours in tone, selenite is thin at 1x, opal colour play is small; blades, octahedra,
+cabochons and tumbled stones were kept as drawn.
+
+Package I9, the forage goods icons, structure pass (2026-12-07): all 7 icons of `items-forage`
+redrawn in the version 10 palette, top left light, a dark outline per part, 16 by 16, no ground
+shadow, written by `art-source/icons-forage-goods/forage-goods-seed.py` (one `icon-<key>.png` per
+key beside it; it refuses to overwrite without `--force`; the shape pass I9b edits the PNGs and
+then freezes it). `scripts/art/export_glimpse.py` (`forage_goods_icons`) packs them into
+`art/items/items-forage.png` with the same keys and order, on `home`, so no scene code changed.
+Forms: milk a tall glass bottle with a cream body and a `linen` cloth cap; goat milk a wide
+`wool` stoneware jug with a handle, cork, `sage` band and a cream goat tag, so the two milks
+differ by silhouette; maple syrup a squat `amber` bottle with a cork and a cream label with a red
+leaf; elderfruit a drooping cluster of dark `root` purple berries on thin `cloth` red stems; pale
+lichen a flat frilly `sage` patch over a bark twig; pondweed a green strand with five oval leaves
+and a `water` drip; truffle a dark knobbly `bark` lump with a pale marbled cut face. Review:
+`art-source/icons-forage-goods/forage-goods-review.py` writes
+`art-source/build/review/i9-forage-goods-8x.png` (old beside new) and `i9-forage-goods-1x.png`
+(1x and 3x on the slot colour). For I9b to fix: the elderfruit berries touch and merge into a
+purple mass (open gaps, a clearer drooping outline, stems visible between berries); the milk
+body is a flat beige and the glass is faint on the slot (a brighter milk, a clearer highlight
+stripe); the goat milk handle and band are heavy and the tag is busy at 1x; the lichen is
+teal grey rather than pale green and its lobes are even (a ragged frill, a clearer twig); the
+pondweed leaves are crowded, the strand is hidden and the drip is a pale smudge; the truffle's
+cut face is a flat disc (a rough face edge, finer marbling) and its warts are dots; syrup and
+milk share a bottle outline (give syrup a rounder belly).
+
+Package I9b, the forage goods icons, shape pass (2026-12-07): 6 of the 7 icons edited by hand
+(a one-off px script in scratch space), judged at 8x and at 1x on the slot colour; maple syrup
+kept. Elderfruit is five round outlined berries with a light glint each and open gaps, hung on a
+red stem fan from one stalk. Milk has a dark outline, a light glass rim and highlight stripe on
+the left and a whiter cream body with a shade side. Goat milk is a wide stoneware jug with a
+closed loop handle and a plain `sage` band; the tag is gone, so it differs from the milk bottle
+by silhouette. Pale lichen is a pale grey green and greige frilly patch with scalloped lobes over
+a bark twig (`sage` pale tone with `wool` shade, so no longer teal). Pondweed is a stem with
+three clear pointed leaves and a crisp `water` drop with a glint. Truffle is a darker knobbly
+lump with a shaded rind round a marbled cream cut face. `forage-goods-seed.py` is frozen (exits
+with a message, even with `--force`); the PNGs are the source. `items-forage` repacked with
+`forage_goods_icons` only. Review: `forage-goods-review.py --seed-rev HEAD` (HEAD being the I9
+commit) writes `art-source/build/review/i9b-forage-goods-8x.png` (I9 left, pass right) and
+`i9b-forage-goods-1x.png`. Open: the pondweed leaves are still flat bars at 8x, the truffle face
+marbling is fine grained and may read as noise, the lichen is close to the milk glass in tone,
+and syrup still shares the milk bottle outline.
+
+Package I10, the fish sheet goods and shellfish icons, structure pass (2026-12-07): 18 icons of
+`items-fish` redrawn in the version 10 palette, top left light, a dark outline per part, 16 by 16,
+no ground shadow, written by `art-source/icons-fish-goods/fish-goods-seed.py` (one `icon-<key>.png`
+per key beside it; it refuses to overwrite without `--force`; the shape pass I10b edits the PNGs
+and then freezes it). `scripts/art/export_glimpse.py` (`fish_goods_icons`) packs them in place into
+`art/items/items-fish.png` by key, on `home`, so no scene code changed. Forms (from the item
+data): brook, tide and glow jelly are sea creatures with a bell and tendrils (brook a tall `water`
+bell with three short tendrils, tide a wide flat `cloth` bell with a scalloped rim and long arms,
+glow a dark `root` bell with `gold` spots and two glowing tails); gloop jelly a squat `meadow`
+slime mound with a drip and gilded jelly a tall `gold` teardrop with sparkles (slime drops).
+Frostfin is an icy `azure` fish with a pale crest, lamp minnow a small `root` fish with a glowing
+lure stalk, midnight gar a long dark fish with a beak (all three use the I3b fish helper, head
+left). Pearl is a round `cream` bead, shell a ribbed scallop fan. Shellfish by silhouette: crab
+wide with two raised claws, crayfish upright with claws and a tail fan, pearl lobster long with
+two pincers left and an `azure` fan tail, spiny shrimp a curled C with back spines, ladle snail a
+spiral shell on a foot with eye stalks, reef periwinkle a tall `amber` cone, marsh clam a round
+`sage` fan, river mussel a long blue wedge. Review: `fish-goods-review.py` writes
+`art-source/build/review/i10-fish-goods-8x.png` (old beside new) and `i10-fish-goods-1x.png` (1x
+and 3x on the slot colour). For I10b to fix: the pearl lobster is the weakest (pincers and body
+read as a tube at 1x, tail colour jumps); the midnight gar is a thin bar whose beak barely shows;
+the crayfish is purple and close to the lobster in tone (give it a muddier red-brown); the spiny
+shrimp is busy (spines, legs and tail merge); the shell fan is murky grey and its ribs faint; the
+brook jelly is a dark teal, not a pale freshwater jelly; the gloop jelly and gilded jelly differ
+mainly by colour above the blob, check the drip.
+
+Package I10b, the fish sheet goods and shellfish icons, shape pass (2026-12-07): nine of the 18
+icons redrawn by hand on the px helpers (a one-off script, not committed), judged at 8x and at 1x
+on the slot colour. Crayfish is now a small `bark` brown red crayfish seen from above: two pincers
+forward with a notch each, eyes, short legs, a banded tail and a small fan. Pearl lobster is a big
+`cloth` red lobster lying head left: two heavy notched claws reaching up and down, antennae swept
+back into the corners, a banded body, a fanned tail and a `linen` and `azure` pearl sheen on the
+carapace; it is clearly larger and redder than the crayfish. Marsh clam is a closed `bark` mud
+brown clam with a rounded hinge on top, a light umbo and three concentric growth ridges. River
+mussel is a long blue black wedge (`azure` 1 on a `silver` 0 outline), pointed at the lower left,
+with a `silver` lip line along the lower edge and a short lit streak on top. Spiny shrimp is a
+`skin` curled C, head top right with an eye and antennae, banded back, small legs, a tail fan
+tucked under, and two short spines on the back. The shell is an `amber` scallop: a dome with five
+clean radial grooves, light top left, and a hinge with ears. Brook jelly is two `water` steps
+paler. Gilded jelly is a narrow tall teardrop with a pointed top (the gloop jelly stays the wide
+squat mound), so the two differ by shape. Midnight gar is drawn by hand: a long two row beak, a
+pale eye, the dorsal fin set back over the tail with an anal fin under it, a fan tail. Frostfin,
+lamp minnow, tide and glow jelly, gloop jelly, pearl, crab, ladle snail and reef periwinkle are
+kept. `fish-goods-seed.py` is frozen (exits with a message, even with `--force`); the PNGs are the
+source. `items-fish` repacked with `fish_goods_icons` only. Review: `fish-goods-review.py
+--seed-rev 6c29b088` (the I10 commit) writes `art-source/build/review/i10b-fish-goods-8x.png` (I10
+left, pass right) and `i10b-fish-goods-1x.png`. Open: the shrimp spines are small and the body is
+close to a sausage at 1x; the scallop grooves step slightly at 8x; the crayfish legs are single
+outline pixels; gloop jelly kept its drip unchanged.
+
+Package I11, the roe and aged roe icons, structure pass (2026-12-07): the 124 old blobs of
+`items-fish` (`icon-roe-<fish>`, `icon-aged-roe-<fish>`, 62 fish each) replaced by two shared
+forms tinted per fish. Roe is a stepped mound of nine glossy 3 by 3 eggs (glint top left, a dark
+gap in the bottom right corner of each egg, a dark outline round the mound). Aged roe is a glass
+jar with a `linen` cloth cover tied with a `thatch` cord, the same eggs seen through the glass in
+the lower third, so it differs by silhouette. Tint rule: in the untinted bases only the `silver`
+steps 0 to 5 are egg colour (outline, gap, shades, light, glint); each fish maps to one ramp (the
+`TINT` table in the seed: its own icon's main ramp, dull grey and brown pushed toward `amber`,
+`siding`, `wall`, `thatch`, `dirt`) and the six steps are spread over that ramp's steps. Glass,
+cover, cord and jar outline stay as drawn. Pin urchin and sea fan have no icon, so `root` and
+`cloth` were picked by hand. Files: `art-source/icons-roe/roe-seed.py` (draws the bases and all
+124 `icon-<key>.png`; refuses to overwrite without `--force`; `--tint-only --force` re-tints from
+the edited `base-roe.png` and `base-aged-roe.png`), `roe-review.py`. `scripts/art/export_glimpse.py`
+(`roe_icons`) packs them in place into `art/items/items-fish.png` by key. Review:
+`art-source/build/review/i11-roe-8x.png` (12 fish, old beside new, and the two bases) and
+`i11-roe-1x.png` (all 124 at 1x and 3x on the slot colour). For I11b to fix: the eggs read as
+blocks, not round (the 3 by 3 egg has no round corners at this size, try gap pixels or varied egg
+sizes); the mound is a flat pyramid and wide at the base; the jar glass is a flat grey blue slab
+(add a streak, thinner rim) and the eggs fill only the lower third; the gap step is near black on
+brown ramps (`bark`, `hair`, `thatch`, `wall`), so those fish read as dark mounds; ramps with
+five steps lose one shade (`[0,1,2,2,3,4]`); several fish share a ramp (azure, cloth, root,
+silver, crop, thatch), so tell them apart by egg size or count if the shape pass wants it. Then
+freeze the seed.
+
+Package I11b, the roe and aged roe base forms, shape pass (2026-12-07): both bases redrawn by hand
+(a one-off script on the px helpers, not committed), judged at 8x and at 1x on the slot colour.
+Roe is a soft dome heap, two lumps on top, a flat base, filling the cell: round eggs of five pixels
+(a plus shape) in staggered rows four apart, offset by two, each lit in the centre with mid top
+and left and a shade right and below, gap pixels between, a few eggs with a glint. Aged roe is a
+round jar: a lit glass rim, a short neck, curved shoulders, a pot belly, a `sage` outline, a
+`glass` 3 vertical sheen stripe on the left, eggs filling the jar from the shoulders down (six of
+nine rows, a lumpy top), a `cream` cloth cover tied with a `post` cord with a loose end; no
+`linen` (its dark steps read purple). Gap rule: `STEPMAP` in the seed now maps the gap to the step
+one below the shade (step 1 on five step ramps, 2 on six and seven, 3 on eight), so no brown ramp
+makes near black gaps; five and six step ramps merge the glint into the light, not a shade. The 124 icons were
+re-tinted from the bases, `roe-seed.py` is frozen (exits with a message, even with `--force`;
+the bases and icons are the source), and `items-fish` repacked with `roe_icons` only.
+`roe-review.py` gained `--seed-rev` and `--prefix`: `--seed-rev b524c8ac --prefix i11b` writes
+`art-source/build/review/i11b-roe-8x.png` (I11 left, pass right, both base sets) and
+`i11b-roe-1x.png`. Open: `soil` (four steps, dark) still makes a dark heap with a gap near
+L 38; fish sharing a ramp are still identical (no egg size or count variants); the egg lattice is
+regular on purpose, a hand pass could vary egg sizes; re-tinting needs the freeze line lifted.
