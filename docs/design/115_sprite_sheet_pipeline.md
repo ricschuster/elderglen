@@ -1535,3 +1535,35 @@ upper left, a lighter see-through window in the middle with a bounce inside the 
 streak at the upper left and a 3 px insect with a wing low in the window. Review:
 `art-source/build/review/ir9c3-amber-8x.png` (before at the IR9c2 commit). Still weak: at 1x it sits
 close to a gold nugget in hue; the insect is small.
+
+Package IR10 (2026-12-08): the 39 icons of `items-seeds` redrawn under the icon drawing rules
+(`art-source/icons-seeds/redraw/`: the build in `draw_seeds.py`, review in `review_ir10.py`).
+Review: `art-source/build/review/ir10-seeds-3x.png` (before at `origin/main`, after, then a 1x
+row). Judgement calls:
+
+- **The packet (27 crops):** a new `art-source/crops/packet-ir10.png` (the frozen C6 `packet.png`
+  is left as it was and no longer read), 15 by 16 on the `cream` ramp, outlined in `cream` 0:
+  a ridged crimp strip on top (lit ridges over a darker underside and a fold shade), a lit front
+  face (x 1 to 11) with a `cream` 4 edge on the left, a shaded side face (x 12 and 13, steps 2
+  and 1) and a foot. `seed_packets()` now reads `PACKET_PNG`, paints the band on rows 4 and 5
+  across the front face (steps 3 and 2) and one step darker across the side face, and pastes the
+  mini at x 3, y 7 (centred on the front face). The mini stays 7 by 7: scaling it would need
+  new minis, not a simple paste.
+- **Pine cone, tree seed, maple and mahogany seeds:** a leaning cone with a scale lattice (a dark
+  lip under each scale, a lit tip); an acorn with a glossy amber nut, a rough cap seen a little
+  from above with its rim, and a stalk; a pair of amber winged samaras spread up in a V from two
+  joined brown nuts, one vein each; a woody pod split at the top with a pale winged seed rising
+  out of the split.
+- **Mixed seed:** a `sage` cloth pouch with a ruffled mouth, tied at the neck with amber twine,
+  four seeds in four colours spilled at its front.
+- **Six fruit saplings:** one form, a light brown whip with four leaves on a `thatch` burlap
+  root ball seen a little from above (a dark soil top, a twine tie), and one big fruit hanging at
+  the left in that fruit's colour: apple `fruit` red, apricot a smaller `gold`, cherry two small
+  `cloth` cherries, orange `amber`, peach pale `linen` with a red blush, pomegranate deep `cloth`
+  with a crown at its blossom end.
+- **Good tea sapling:** the same root ball under a bushy sprig of five glossy `crop` leaves with
+  shine pixels, no bare whip, so it stays apart from the fruit saplings.
+
+Still weak: the minis are still small in the packet window; the six saplings tell apart by the
+fruit colour only, and apricot, orange and peach sit close at 1x; the peach blush reads as a
+stripe; the maple nuts are a little like a bow.

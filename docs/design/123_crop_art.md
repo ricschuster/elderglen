@@ -268,6 +268,9 @@ number or map changes.
   as the tan). `mini-zinnia.png` is now a round bloom with a gold centre, and `icon-dahlia.png`
   is lightened to the C5b ripe bloom (mostly `root` steps 5 and 4). Review images:
   `art-source/build/review/seeds-c6b-1x.png` and `seeds-c6b-4x.png`.
+- **IR10 (2026-12-08):** the packet was redrawn by the icon drawing rules as
+  `art-source/crops/packet-ir10.png` (band rows 4 and 5, mini window at x 3, y 7); see note 115,
+  "Package IR10". `packet.png` above is no longer read.
 - **C7, the clean up (2026-12-05).** Retired: the generic crop sets (`src/core/croplook.ts`,
   `src/scenes/art-cropstages.ts`, `tests/croplook.test.ts`, the `crop-spring-<set>-*` keys and
   their tint masks and the export code for both), the placeholder `art/crops/crops-stages.png`

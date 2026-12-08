@@ -116,7 +116,6 @@ def pine_cone():
         P(tube((8.6, 2.6, 0.5), (9.4, 0.6, 0.5)), R("bark", 1, 2, 3, 4, 4)),
         P(ell(7.6, 8.6, 4.6, 7.0, 12), R("bark", 1, 2, 3, 4, 5)),
     ]))
-    on = (a > 0)
     sh = {px.INDEX_OF[("bark", s)]: s for s in range(7)}
     # scale lattice: rows of scales offset each row, a dark lip under each scale, a lit tip
     for y in range(3, 16):
@@ -131,7 +130,6 @@ def pine_cone():
                 a[y, x] = px.INDEX_OF[("bark", 2)]  # the lip shadow under a scale
             elif v == 0 and u == 1 and sh[i] >= 3:
                 a[y, x] = px.INDEX_OF[("bark", min(sh[i] + 1, 6))]  # the lit scale tip
-    del on
     return a
 
 
