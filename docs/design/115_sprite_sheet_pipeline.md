@@ -1103,3 +1103,10 @@ sheets are unchanged. Review: `art-source/build/review/ir2-crops-3x.png`. Judgem
 IR2b (2026-12-07): fix pass on four weak crop icons: wheat a tied sheaf with fanned ears, zinnia a pink
 layered rosette with a gold heart, artichoke regular V rows of scales, hops one cone of clean V rows
 with a leaf; review `art-source/build/review/ir2b-fixes-3x.png`.
+IR2c (2026-12-07): last fix on three crop icons (Opus). Wheat a tied straw sheaf on the diagonal
+(`thatch` stalks, an `amber` band in the middle third) with three plump overlapping ears at the top
+right, lit left, shadow right, bumpy edges and two fine awns; zinnia pink: there is no pink ramp,
+so the petals use the top steps of `root` (3 to 5) with a `cloth` 1 outline and a `linen` 3 shine,
+lighter and warmer than the dahlia's purple, two rings of petals and a small gold centre; hops a
+pointed cone about 9 by 13 hanging from a stem with a leaf, four rows of scales with dark V edges.
+Review `art-source/build/review/ir2c-fixes-3x.png`.
