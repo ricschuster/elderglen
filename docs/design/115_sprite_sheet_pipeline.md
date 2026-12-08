@@ -1031,7 +1031,10 @@ tiers show no stray pixel there. Review: `tools-review.py --seed-rev af51fc61 --
 `rt4-main-tools-3x.png` (git ignored) shows the main tools and the pickaxe tiers at 3x and 1x on the
 slot colour. Still weak: the hoe plate at 45 degrees is close to a cleaver at 1x and tells from the
 axe mainly by its straight edge and missing poll; the scythe's snath is a two row staircase at 8x
-and its grip is small; the tapper spout is small beside the trunk. RT4b (owner): the scythe blade is longer, sweeping out to the right edge of the cell and down the right side to row 12 (about 6 rows longer), thinning from a four pixel band with a lit edge to a one pixel point; the snath and grip are unchanged.
+and its grip is small; the tapper spout is small beside the trunk. RT4b (owner) lengthened the scythe blade down the right side of the
+cell; RT4c (owner: it looked like dripping) laid it out sideways as a long shallow crescent, about
+11 pixels from a four pixel heel at the snath top to a one pixel tip that curves down only over the
+last three columns, with the lit band along the back and the bright edge on the inner side.
 
 Package RT5 (colour only): Hearthsilver moved from `sage` to `azure`, step for step, red gem stud
 kept. Files: the t4 axe, hoe, pickaxe and can, the Hearthsilver sling, rolling pin and switch, the
