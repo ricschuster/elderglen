@@ -266,6 +266,19 @@ Redraw packages, one agent at a time (Opus: a redesign of the whole look):
   rolling pins, switches.
 - Then the owner's look; the same rules then go to the other sheets.
 
+Owner's look at RT1 to RT2b (2026-12-07): "much better", but make the shapes more obvious.
+The pickaxe is good. Answers:
+
+- **Hoe and axe heads face-on, bigger than Stardew's.** The head is a big flat plate seen from
+  its broad side, over half the icon, on a shorter straight handle from the bottom left. Hoe:
+  a wide rectangular blade across the handle end. Axe: a broad wedge with a curved cutting
+  edge on one side and a short poll on the other.
+- **Tiers:** one shape per tool, the metal colour changes and the top tier keeps its red gem.
+- **Scope (RT3):** the main tools. Hoe and axe redrawn; the pickaxe kept; the can, scythe and
+  tappers checked against the same idea (big, plain silhouette) and redrawn only where not
+  obvious enough. Fishing gear and weapons stay as RT2a and RT2b left them.
+- **Handles:** keep the current warm wood (RT1b), only longer and straighter where needed.
+
 ## Built
 
 Step 2, first half (2026-12-04): `scripts/art/export-sheets.mjs` (`npm run art:seed`) seeded 963 painted
