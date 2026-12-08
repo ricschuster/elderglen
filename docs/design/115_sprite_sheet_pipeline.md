@@ -1725,3 +1725,6 @@ refuses `--write` for `--batch=a` and `--batch=all`; batch b is still to come). 
 
 Still weak: the amber fly is the softest read at 1x (a dark insect mark on an orange nodule); a
 leaf-level hand pass could sharpen the fly.
+IR12a3 (2026-12-08): the amber fly redrawn by hand on its PNG as an angular broken chunk, wider than
+tall (a lit top face, a glinting break edge, a darker front face), the fly a dark body with pale
+wings spread in a V; review `art-source/build/review/ir12a3-amberfly-8x.png` beside the amber drop.
