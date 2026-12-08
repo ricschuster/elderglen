@@ -1043,3 +1043,70 @@ Hearthwell rod (reel and ferrule), and the Hearthsilver ore (its rock stays) and
 The mine node `rock-hearthsilver` in `art/nature/nature-rocks.png` (an old placeholder with pale
 flecks) has its flecks in `azure` too, so every Hearthsilver picture is blue; scene code holds no
 tier colours of its own.
+
+Package IR1 (2026-12-07): the first non-tool sheets redrawn under the icon drawing rules, all
+24 icons of `items-materials` and all 7 of `items-forage`. Each icon is a hand-placed role map
+written through the palette ramps (`art-source/icons-materials/redraw/` and
+`art-source/icons-forage-goods/redraw/`, shared helper `iconmap.py`); both sheets re-exported.
+Review: `art-source/build/review/ir1-materials-forage-3x.png` (before and after at 3x, new rows
+at 1x). Judgement calls:
+
+- **Bag families told apart by shape.** Fertilizer is a tied sack with two ears and a green
+  sprout mark; retaining soil an open bag with a rolled rim, soil on top and a blue drop mark;
+  speed fertilizer a tall paper bag with a folded top and two cream up chevrons. Tiers share
+  the shape: basic in `dirt` burlap, quality in `amber`; speed in `sage`.
+- **Long items on the diagonal:** wood (`bark`, pale `siding` end grain with a ring and pith),
+  hardwood (thicker, `paint` plum bark, `amber` end grain), driftwood (bleached `timber`, a
+  forked branch), feather (white vane, tan shaft and quill).
+- **Soft goods with volume:** fiber a sheaf tied at the waist, hay a bale with two twine bands,
+  wool a three-lobed fleece heap in `limewash`, moonwool a wound yarn ball in `glass` (told from
+  wool by silhouette and the wrap lines), moss a cushion on a strip of soil.
+- **Syrup, tar, resin by silhouette:** maple syrup a tall corked bottle with a red leaf label,
+  pine tar a squat clay pot with a tar drip over the rim, oak resin a faceted orange-gold lump
+  with a dark trapped speck (sap stays a drop).
+- **Milk and goat milk:** milk a glass bottle with a blue cap, goat milk a glazed `sage` jug
+  with a handle; both show white milk.
+- Retaining soils left the terracotta pot of I5 for a bag (the rule); the pot shape went to
+  pine tar. Elderfruit is a hanging bunch of small dark berries under a red stalk; lichen pale
+  `meadow` cups on a grey stone, so it is not mistaken for the darker moss.
+
+IR1b (2026-12-07): fix pass on five weak icons (`art-source/build/review/ir1b-fixes-3x.png`): wax is now an amber block with a honeycomb top and a wick (no longer cheese), maple syrup has a clear five-point maple leaf label, bug meat is a segmented green grub with a plum head, eyes and legs, pondweed three bundled ribbon fronds with a drip, and the bag marks (sprout, drop, two chevrons) are about 5 by 6 px with strong contrast.
+
+Package IR2 (2026-12-07): all 27 crop harvest icons of `items-crops` redrawn under the icon
+drawing rules, as hand-placed role maps through the palette ramps
+(`art-source/crops/redraw/`, reusing `iconmap.py`); only `items-crops` repacked, the stage
+sheets are unchanged. Review: `art-source/build/review/ir2-crops-3x.png`. Judgement calls:
+
+- **Long produce on the diagonal,** working end top right: corn (husk peeled back at the bottom
+  left, kernel rows), green bean (two pods, the back one showing its shadow side), eggplant
+  (teardrop, cap top right), hot pepper (slim curved pod), parsnip (pale cone, leaves top
+  right), radish (round bulb with a white tail), sweet potato (`hair` spindle with eyes),
+  wheat (three ears with a band round the stalks).
+- **Red rounds by silhouette:** tomato a wide flat round under a green star calyx; radish a
+  diagonal bulb with tail and leaves; beet an upright dark wine bulb (`cloth` with a `root`
+  outline) with a taproot and two leaves on red stalks; cranberry a heap of four small glossy
+  berries with a twig; ember berry three `amber` berries with `gold` hearts hanging from a dark
+  `root` bough, with sparks.
+- **Green heads by silhouette:** kale a fan of crinkled `leaf` leaves with ruffled edges and pale
+  ribs on stalks; red cabbage a `root` ball with leaf edge lines and outer leaves flaring at the
+  base; cauliflower a cream curd dome in a cup of leaves; artichoke a pointed scaly bud with
+  `root` bract tips on a short stem. Melon (round, pale stripes, stalk and leaf) is told from
+  pumpkin (squat, ribbed, `amber`) by shape and stripes.
+- **Flowers, one bloom on a short stem, own petal shape:** tulip a closed cup of three pointed
+  petals, cornflower fringed toothed blue rays round dark florets, poppy four broad scarlet
+  petals open round a black heart, zinnia a rosette of tiered rounded petals with a gold heart,
+  sunflower pointed rays round a big seeded disc, dahlia a scalloped purple pompom; hops one
+  pale `meadow` cone of overlapping bracts on a bine with a leaf.
+- Potato moved to `dirt` and parsnip to `thatch` with a `cream` shine so the two pale roots
+  differ in hue as well as shape.
+
+IR2b (2026-12-07): fix pass on four weak crop icons: wheat a tied sheaf with fanned ears, zinnia a pink
+layered rosette with a gold heart, artichoke regular V rows of scales, hops one cone of clean V rows
+with a leaf; review `art-source/build/review/ir2b-fixes-3x.png`.
+IR2c (2026-12-07): last fix on three crop icons (Opus). Wheat a tied straw sheaf on the diagonal
+(`thatch` stalks, an `amber` band in the middle third) with three plump overlapping ears at the top
+right, lit left, shadow right, bumpy edges and two fine awns; zinnia pink: there is no pink ramp,
+so the petals use the top steps of `root` (3 to 5) with a `cloth` 1 outline and a `linen` 3 shine,
+lighter and warmer than the dahlia's purple, two rings of petals and a small gold centre; hops a
+pointed cone about 9 by 13 hanging from a stem with a leaf, four rows of scales with dark V edges.
+Review `art-source/build/review/ir2c-fixes-3x.png`.
