@@ -1003,3 +1003,27 @@ d3ffa635 --prefix rt3` writes `art-source/build/review/rt3-tools-8x.png` (before
 right) and `rt3-tools-1x.png`. Still weak: the hoe plate's 45 degree corners and its handle in the
 middle of the back edge lean towards a mallet; in the tiers below the top one the stud's place
 shows as a single lighter or darker pixel; the axe handle's two row steps are a staircase at 8x.
+
+Package RT4, the main tool shapes fixed after the owner's look at RT3 (2026-12-07): 18 icons of
+`art-source/icons-tools/` redrawn from hand-placed role maps (a scratch script, not committed);
+`items-tools.png` repacked, keys and order unchanged; the pickaxe untouched. The axe head now sits
+across the handle end at right angles, along the other diagonal: a short poll at the top left, a
+dark eye where the handle ends, and a blade flaring to the bottom right with a `cream` and shine
+band along its curved cutting edge, which faces down; the head covers about 13 by 12 pixels. The
+hoe is a broad plate set the same way, about 12 by 11 pixels: the handle enters its lower left side
+and ends in a dark socket near its top corner, and the plate hangs down to the right with the
+bright edge band along its bottom. The scythe's snath rises steeply from the bottom left with a
+small hand grip, and the blade sweeps out to the right from its top and curves down, its bright
+sharp edge on the inside facing the handle. The watering can is a tall straight sided body with a
+lit top face, a handle on the back with a gap, and a long spout rising to a round rose at the top
+right; no hoop. The tapper is a short upright trunk in the `bark` ramp (light ridges, dark
+furrows) with a cut top in `hair` wood, a steel spout driven into it, an amber drip and a wooden
+bucket of sap hanging below; the heavy tapper has a wider bucket with a steel band. Tiers keep one
+shape per tool through the I1 ramps; the top tier's 2 by 2 red stud is laid over the map only in
+that tier (on the axe's poll, the hoe's plate beside the socket and the can's body), so the lower
+tiers show no stray pixel there. Review: `tools-review.py --seed-rev af51fc61 --prefix rt4` writes
+`art-source/build/review/rt4-tools-8x.png` (before left, after right) and `rt4-tools-1x.png`, and
+`rt4-main-tools-3x.png` (git ignored) shows the main tools and the pickaxe tiers at 3x and 1x on the
+slot colour. Still weak: the hoe plate at 45 degrees is close to a cleaver at 1x and tells from the
+axe mainly by its straight edge and missing poll; the scythe's snath is a two row staircase at 8x
+and its grip is small; the tapper spout is small beside the trunk.
