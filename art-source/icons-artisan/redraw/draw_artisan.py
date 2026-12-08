@@ -218,17 +218,16 @@ def dried(name):
     parts, marks = [], []
     if kind in FRUIT:
         # two darker slices peek out behind at the top left and right, then one big round slice
-        for cx, cy, tilt in ((5.2, 5.6, -8), (10.8, 5.4, 8)):
-            parts.append(dict(shape=ell(cx, cy + 0.8, 4.3, 3.0, tilt), ramp=ramp(rn, st, True)))
-            parts.append(dict(shape=ell(cx, cy, 4.3, 3.0, tilt), ramp=ramp(rn, st, True), seam=False))
-            parts.append(dict(shape=ell(cx, cy - 0.2, 3.0, 1.8, tilt), ramp=flesh_ramp(fl, True), outline=False,
-                              bands=(2, -0.5, -2)))
-        fx, fy = 8.0, 9.6
+        # a short leaning stack: two darker slices behind, stepped up and to the right
+        fx, fy = 7.2, 10.2
+        for d in (2.6, 1.3):
+            parts.append(dict(shape=ell(fx + d, fy - d + 1.1, 5.4, 4.2), ramp=ramp(rn, st, True)))
+            parts.append(dict(shape=ell(fx + d, fy - d, 5.4, 4.2), ramp=ramp(rn, st, True), seam=False))
         parts.append(dict(shape=ell(fx, fy + 1.1, 5.4, 4.2), ramp=ramp(rn, st, True)))
         parts.append(dict(shape=ell(fx, fy, 5.4, 4.2), ramp=ramp(rn, st), seam=False))
         parts.append(dict(shape=ell(fx - 0.1, fy - 0.1, 3.9, 2.9), ramp=flesh_ramp(fl), outline=False,
                           bands=(2, -0.5, -2)))
-        x, y = 7, 9  # the centre pixel pair is (7, 9) and (8, 9)
+        x, y = 6, 9  # the centre pixels of the front slice
         if kind == "core":  # a dark core hole with four pips round it
             marks += [(x, y, ("bark", 1)), (x + 1, y, ("bark", 1)), (x, y - 1, det), (x + 1, y - 1, det),
                       (x - 1, y, det), (x + 2, y, det), (x, y + 1, det), (x + 1, y + 1, det)]
@@ -245,21 +244,20 @@ def dried(name):
         else:  # seeds in a ring round the middle
             marks += [(x, y - 2, det), (x + 2, y - 1, det), (x + 3, y + 1, det), (x + 1, y + 2, det),
                       (x - 1, y + 2, det), (x - 2, y + 0, det), (x - 1, y - 2, det), (x + 1, y, det)]
-        marks += [(3, 5, (rn, st[1])), (12, 4, (rn, st[1]))]  # a wrinkle on each back slice
     elif kind == "wedge":
         # three thick wedges fanned and leaning: the curved green rind below, the orange flesh up
         # to the cut edge with a seed row
         def half(cx, cy, r, a0):
             ts = [math.radians(a0 + 180 * i / 16) for i in range(17)]
             return ("poly", [(cx + r * math.cos(t), cy + r * math.sin(t)) for t in ts])
-        for k, (cx, cy, a0) in enumerate(((5.0, 6.2, 28), (11.0, 6.2, -28), (8.0, 7.6, 0))):
-            back = k < 2
-            parts.append(dict(shape=half(cx, cy, 5.0, a0), ramp=ramp(rn, st, back)))
+        for k, (cx, cy, a0) in enumerate(((10.0, 5.4, 45), (6.4, 9.6, 45))):  # two wedges on the diagonal
+            back = k < 1
+            parts.append(dict(shape=half(cx, cy, 6.0, a0), ramp=ramp(rn, st, back)))
             nx, ny = -math.sin(math.radians(a0)), math.cos(math.radians(a0))  # keep the cut edge as a seam
-            parts.append(dict(shape=half(cx + 0.8 * nx, cy + 0.8 * ny, 3.4, a0), ramp=flesh_ramp(fl, back), outline=False,
+            parts.append(dict(shape=half(cx + 0.5 * nx, cy + 0.5 * ny, 4.7, a0), ramp=flesh_ramp(fl, back), outline=False,
                               bands=(2, -0.5, -2)))
-            marks += [(int(cx + 1.9 * math.cos(math.radians(a0 + a))), int(cy + 1.9 * math.sin(math.radians(a0 + a))),
-                       det) for a in (55, 90, 125)]
+            marks += [(int(cx + 2.6 * math.cos(math.radians(a0 + a))), int(cy + 2.6 * math.sin(math.radians(a0 + a))),
+                       det) for a in (50, 90, 130)]
     elif kind in BERRY or kind == "hip":
         pts = MOUND if kind != "hip" else ((5.2, 6.8), (10.6, 6.6), (3.6, 11.0), (8.0, 10.4), (12.4, 11.2))
         for k, (cx, cy) in enumerate(pts):

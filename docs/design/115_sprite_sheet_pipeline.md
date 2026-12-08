@@ -1347,3 +1347,9 @@ gills brown). Review: `art-source/build/review/ir7c-dried-3x.png` (before at the
 
 - Still weak: the melon fan still reads partly as a bowl or crown at 1x; the ring stack's back
   slices can read as ears.
+
+IR7d (2026-12-08): the ring fruits stack two darker slices behind the front slice, stepped up and
+to the right so only their rims show along the top right (a short leaning stack, not ears); the
+melon is two thick wedges on the diagonal, the back one darker, each with a curved green rind on
+its lower left and a lit orange cut face with a seed row. Review:
+`art-source/build/review/ir7d-dried-3x.png` (before at the IR7c commit).
