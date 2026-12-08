@@ -1405,3 +1405,42 @@ IR8c (2026-12-08): inn custard a round cream ramekin seen from above, a wide lit
 dark earthy brown broth, no green, with one big tan cap and a smaller one floating mid bowl, each
 over a pale rim underside. Review: `art-source/build/review/ir8c-dishes-3x.png` (before at the
 IR8b commit).
+
+Package IR9a (2026-12-08): the first half of `items-minerals`, 34 of the 69 icons (ores, bars,
+geodes, plain stones, shards and crystals), redrawn under the icon drawing rules
+(`art-source/icons-minerals/redraw/`: a mineral kit `mineralkit.py` on the IR5 shape kit, the
+build in `draw_minerals.py`, a README; `minerals-seed.py` stays frozen); the sheet repacked with
+`minerals_icons()` only. The cut gems, cabochons, tumbled stones, slabs, opals and pearl wait for
+IR9b on the same kit. Review: `art-source/build/review/ir9a-minerals-3x.png` (before at
+`origin/main`, then all 69 at 1x and 2x). Every icon is now 13 to 16 px long and covers 94 to
+154 px. Judgement calls:
+
+- **Ores (4):** one chunky faceted `stone` rock seen a little from above (a lit top facet with
+  a shine edge, a mid left front facet, a shadow right front facet, a chipped silhouette) with
+  four lit metal nuggets of 4 or 5 pixels in the tier ramp; Hearthsilver in `azure`.
+- **Bars (4):** one ingot on the diagonal (about 14 by 11): a lit top face with a shine edge and
+  a stamped panel, a mid end face, a shadow front face; copper `amber`, iron `silver`, gold
+  `gold`, Hearthsilver `azure`.
+- **Geodes (4):** one round rough stone in a darker ramp, cut open toward the lower right: a pale
+  rim, a toothed crystal lining lit on its far wall (so it reads hollow), a dark centre (purple,
+  icy on `shoal`, glowing gold core on dark `wool` for magma, colour flecks on cream for omni).
+- **Plain stones and shards (7):** coal a pointed faceted heap in near black with grey sheen
+  flecks; stone a lit boulder with a flat top facet and one crack; clay a pinched two lobe lump
+  with a thumb dent and a wet sheen; hazel stone a banded egg in `bark` with a cream band;
+  slag obsidian a broad black glass shard on the diagonal with a blue glint edge; lava glass an
+  orange faceted glassy chunk, a glowing core, a dark cooled crust below; glimmerstone a `sage`
+  faceted stone with a big four point sparkle.
+- **Crystals (15):** single points lean about 25 degrees (bottom left to top right; a 45 degree
+  pose read as pencils at this size), three faces and a bevelled tip: quartz clear with a glint,
+  snow beryl a flat capped prism with snow on the cap, sleet zircon double pointed, brook
+  tourmaline green with a dark cap and striations, icicle selenite pointing down. Clusters of
+  three to five points of different heights lean out of a small rock (citrine, amethyst with
+  five, rime with frosted tips, loam with three and dark inclusions, cinder on a dark rock with
+  embers); smoulder kyanite flat `azure` blades with gold ember tips; tundra celestine pale grey
+  blue tabular points; the fluorites lit octahedra (aurora green over purple, fern green with a
+  dark girdle band); barley calcite a pale gold rhomb with a doubled line and a glint.
+
+Still weak: barley calcite reads as a butter block more than a crystal; the frozen and plain
+geodes read a little like eyes (the round hollow in a round rim); lava glass sits close to the
+orange tumbled stones at 1x; snow beryl and sleet zircon are small for single points (about 90
+to 120 px); the five clusters share one rock and mostly tell apart by hue.
