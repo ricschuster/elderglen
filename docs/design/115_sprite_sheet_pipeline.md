@@ -1528,3 +1528,10 @@ white layers. Amber drop lies on its side, point to the upper left, all honey `g
 rim all round, the glow at the lower right and the insect above it. Barley calcite has a darker
 outline and a cool grey brown shaded face. Review: `art-source/build/review/ir9c2-minerals-8x.png`
 (before at the IR9c commit). Still weak: the amber drip is a little lumpy at its point.
+
+IR9c3 (2026-12-08): amber drop only, after the drip read as a chick. It is now an irregular resin
+nodule, wider than tall on a flat-ish base, all honey `gold`: a dark rim all round, darker at the
+upper left, a lighter see-through window in the middle with a bounce inside the bottom rim, a white
+streak at the upper left and a 3 px insect with a wing low in the window. Review:
+`art-source/build/review/ir9c3-amber-8x.png` (before at the IR9c2 commit). Still weak: at 1x it sits
+close to a gold nugget in hue; the insect is small.

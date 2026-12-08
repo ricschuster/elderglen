@@ -500,31 +500,31 @@ def tallow_chalcedony():
 
 
 def amber_drop():
-    """A resin drip lying on its side, point to the upper left: even honey gold, a dark rim all
-    round, the light glowing through the lower right inside, one white streak, a dark insect."""
-    R, cx, cy, ax, ay = 5.2, 9.8, 9.8, 9.8, 1.2  # the round end and the point, then turned 45 degrees
-    al = math.asin(R / math.hypot(cx - ax, cy - ay))
-    t0 = -math.pi / 2 + (math.pi / 2 - al)  # where the sides leave the circle
-    arc_pts = [(cx + R * math.cos(t), cy + R * math.sin(t)) for t in np.linspace(t0, math.pi - t0, 25)]
-    D = cells(turn([(ax, ay)] + arc_pts, cx, cy, -45))
+    """An irregular resin nodule, wider than tall on a flat-ish base, even honey gold: a dark rim
+    all round, a lighter see-through window in the middle with an insect caught low in it, a
+    light bounce inside the bottom rim, one white streak at the upper left."""
+    pts = [(0.8, 9.6), (1.4, 6.6), (3.0, 4.2), (5.6, 3.0), (7.6, 3.6), (9.8, 2.6), (12.6, 3.4), (14.6, 5.8),
+           (15.2, 9.0), (14.6, 11.8), (12.4, 13.4), (8.6, 13.8), (4.8, 13.6), (2.0, 12.4)]
+    D = cells(pts)
     a = np.zeros((N, N), np.uint8)
     for x, y in D:
         rim = any((x + dx, y + dy) not in D for dx, dy in NB4)
-        g = math.hypot(x + 0.5 - 11.6, y + 0.5 - 11.4) / 2.8
+        g = math.hypot((x + 0.5 - 8.4) / 4.4, (y + 0.5 - 8.8) / 3.0)
+        bounce = (x, y + 1) in D and (x, y + 2) not in D and 3 < x < 13
         if rim:
             c = 0
-        elif g < 0.5:
+        elif g < 0.55:
             c = 4
-        elif g < 1.0:
+        elif g < 1.0 or bounce:
             c = 3
-        elif (x + y) < 13:
+        elif x + y < 12:
             c = 1
         else:
             c = 2
         a[y, x] = I("gold", c)
-    dots(a, [(6, 9), (6, 8), (7, 7)], ("limewash", 6))  # the streak
-    dots(a, [(8, 9), (9, 9)], ("wool", 0))  # the insect: a body and a wing
-    dots(a, [(9, 8)], ("bark", 1))
+    dots(a, [(4, 7), (4, 6), (5, 5), (6, 5)], ("limewash", 6))  # the streak
+    dots(a, [(7, 10), (8, 10), (9, 10)], ("wool", 0))  # the insect: a body and a wing
+    dots(a, [(9, 9)], ("bark", 1))
     return a
 
 
