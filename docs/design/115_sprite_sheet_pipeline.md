@@ -1593,3 +1593,43 @@ After it the PNGs are the source and `draw_seeds.py` is frozen (`--write` refuse
 Still weak: the scaled minis are blocky where a doubled row crosses a fine detail (sunflower,
 corn); the mahogany wing reads a little like a quill; apple and pomegranate still differ mostly
 by colour; the pomegranate crown is faint at 1x.
+
+Package IR11 (2026-12-08): the 23 icons of `items-misc` redrawn under the icon drawing rules
+(`art-source/icons-misc/redraw/`: the build in `draw_misc.py`, review in `review_ir11.py`).
+Review: `art-source/build/review/ir11-misc-3x.png` (before at the IR10b commit, after, then a 1x
+row). Frostveil and hush lantern stay fish: the content makes them Night Market pier fish
+(`market-pier.json`), so they are drawn on the fish kit, not as objects. Judgement calls:
+
+- **Blocks seen from above (battery pack, coop heater, elf letter, warp totem):** one `box()`
+  helper, a lit top face, a front face with a lit left edge and a shaded right side. Battery: a
+  navy `azure` block, two silver terminals, a gold bolt. Heater: an iron `stone` stove, a
+  stovepipe, three glowing `amber` and `gold` grill bars, feet. Letter: a `cream` envelope, the
+  flap folded down to a green leaf seal. Totem: a `timber` post on a sand mound, a round head with
+  an azure sea stone, two carved wings, a pale shell on its face and a wave band low down.
+- **Long items on the diagonal (bent spoon, deepmark key, homeward pin, old tools, rolling pin,
+  whirligig):** spoon in light `silver`, the handle kinked, the bowl's hollow at the top right;
+  key in blue iron `shoal`, a big bow at the bottom left with a glowing `azure` deep mark, the bit
+  at the top right; pin a silver stick, its head a gold disc with a green stone; old tools a
+  rusty `dirt` spanner and a hammer (`timber` handle, `stone` head) crossed; rolling pin a pale
+  `thatch` barrel with darker turned handles; whirligig a red and cream spinner lure, a silver
+  propeller at its nose and a hook at its tail.
+- **Round things:** melon striped green with a blue prize rosette; cracked jar a clay crock, its
+  wide mouth seen from above (lit rim round a dark inside), a crack with a lit lip; paper lantern
+  a ribbed red globe between dark caps, a warm glow inside; pocket coin a thick gold coin tilted
+  toward us, its edge below, a square hole; sodden rope a coil seen from above, grooves between
+  the turns, a loose end and a water drop; warm ember a charcoal lump split by glowing `amber`
+  cracks with a gold heart and two sparks; candle a `cream` pillar on a brass dish, a wax drip
+  and the flame.
+- **Keepsakes:** promise token a rose `fruit` heart pendant on a gold bail; cracked locket a tall
+  silver oval on a chain V, a crack across the lit inner face (silver oval against the red
+  heart, so the two keepsakes and the coin stay apart).
+- **Bouquet and boot:** wildflowers (pink, gold, blue) over leaves in a `cream` paper cone tied
+  with a red ribbon; old boot a hand map, `bark` leather, its shaft mouth seen from above and the
+  sole flapping loose at the toe.
+- **Fish:** frostveil a pale ice blue fish with long `limewash` veil fins and a fan tail;
+  hush lantern a deep round slate `shingle` fish with a glowing eye and a row of gold lamps.
+
+Still weak: the bouquet's flower heads blur together at 1x; the battery terminals read a little
+like ears; the locket is close to a pocket watch; the hush lantern's lamps are small and the fish
+is dark on dark; the coin face is domed like a bun; the paper lantern is close to a red fruit at
+1x.
