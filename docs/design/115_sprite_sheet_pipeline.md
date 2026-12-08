@@ -1165,3 +1165,41 @@ IR3c (2026-12-08): razor clam and seaweed reshaped (Opus). Razor clam a stout cu
 the lower end; seaweed a wet bladder wrack clump of three broad forked fronds (olive and amber
 brown) from a holdfast, with paired amber air bladders. Review
 `art-source/build/review/ir3c-fixes-3x.png`.
+
+Package IR4a (2026-12-08): the first 26 of the 52 fish icons (`arctic-char` to `hermit-trout`)
+redrawn under the icon drawing rules from a shared fish kit (`art-source/icons-fish/redraw/`,
+`fishkit.py` with specs in `maps_fish.py`, reusing `iconmap.py`); only those 26 cells of
+`items-fish` repacked, the other 26 wait for IR4b on the same kit. Review:
+`art-source/build/review/ir4a-fish-3x.png`. Rules and judgement calls:
+
+- **Kit:** body presets (torpedo, deep, eel, whiskered, gar, ray, squid), six tail shapes, named
+  fins, markings (spots, stripe, scales, chevrons, speckle, plates), eye kinds and whiskers.
+  Every fish lies on the diagonal, tail bottom left, head top right, back toward the light; it
+  is scaled to fill 15 pixels, whiskers and glints left out of the fit. A back ramp lights the
+  back and upper flank with a shine streak behind the head; a belly ramp gives the pale lower
+  flank and the shadowed belly edge; outlines in each part's own darkest step.
+- **Whiskered fish by silhouette:** catfish a long slate body with a flat head and long sweeping
+  whiskers; bullhead a brown mottled tadpole with a huge head, round tail and stubby barbels;
+  bogwhisker a slim bent olive loach with a row of dark spots; ferrywhisker a sturgeon, pointed
+  snout, rows of pale plates, the tail's upper lobe longer; cod three dorsal fins, a pale
+  lateral line and one chin barbel.
+- **Carps and trouts:** carp a deep bronze body with a scale lattice and plain fins;
+  hearthwell carp (legend) bigger, bright gold, red fins and a veil tail flaring to amber like
+  flame, glints. Arctic char a slim teal back over an orange belly with pale spots; ember trout
+  a red body with gold and dark spots and a square tail; hermit trout (rare) a hump backed grey
+  trout with a hooked jaw, big dark spots and moss on the hump.
+- **Rare and legends get one strong feature:** crowned tunny an upright gold crown with a red
+  gem; deepglow a glowing eye and green glow spots on a dark teal body; dusk opal a purple to
+  coral body with opal glints; glacier ghost a pale icy body with veil fins, a faint spine and
+  frost glints; glassy elver a clear bent ribbon showing its spine; grandmother hush a big lilac
+  grey matriarch with long pale veil fins and pearl spots; great hearthfin a blue sailfish
+  under a flame sail (red rays, amber and gold tips).
+- **Others:** brookslip a small olive minnow with one dark side stripe; hearthside dace small,
+  gold back and red orange fins; cold quill a slim icy fish under a row of pale quill spines;
+  cove lantern a round purple angler with fangs and a glowing lure; echo pike a long green duck
+  billed pike, dorsal far back, pale bean spots; fernfin a slim green fish under a tall frond
+  dorsal; fernscale (unique) a deep yellow green body with fern chevrons; granite gudgeon a
+  stout grey speckled bottom fish; harbour ray seen from above, snout up, a sandy diamond with
+  spots, eyes and a whip tail.
+- Still the weakest: hermit trout (busy at 1x, the hooked jaw hardly shows), great hearthfin
+  (the sail reads as a flame crest more than a sail), fins on the deep fish read small at 1x.
