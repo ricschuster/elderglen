@@ -1,4 +1,4 @@
-"""IR11 review: every cell of art/items/items-misc.png before (git HEAD, or --ref=<commit>) and
+"""IR11 review: every cell of art/items/items-misc.png before (the IR10b commit 86573ea0, or --ref=<commit>) and
 after (the working tree sheet) at 3x on the slot colour, then all 23 after at 1x, into
 art-source/build/review/ir11-misc-3x.png (or --out=<name.png>).
 
@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 REVIEW = os.path.join(ROOT, "art-source", "build", "review")
 SLOT = (232, 200, 150, 255)
-REF = next((a[6:] for a in sys.argv if a.startswith("--ref=")), "HEAD")
+REF = next((a[6:] for a in sys.argv if a.startswith("--ref=")), "86573ea0")
 SHEET = "art/items/items-misc.png"
 
 

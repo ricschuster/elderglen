@@ -8,7 +8,7 @@
   pack, coop heater, letter and totem), `grid()` (a hand role map) and `lines_on()` (thin lines
   over a drawn icon). With `--write` it writes `art-source/icons-misc/icon-<key>.png` and pastes
   the 23 cells into `art/items/items-misc.png` in place.
-- `review_ir11.py`: every cell of the sheet before (git `HEAD`, or `--ref=<commit>`) and after at
+- `review_ir11.py`: every cell of the sheet before (the IR10b commit `86573ea0`, or `--ref=<commit>`) and after at
   3x on the slot colour, then all 23 at 1x, into `art-source/build/review/ir11-misc-3x.png` (or
   `--out=<name.png>`).
 - `items-misc.json` is never changed. The shape pass (a later package) edits the PNGs with px;
