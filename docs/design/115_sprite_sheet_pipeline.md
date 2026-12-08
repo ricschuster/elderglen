@@ -1240,3 +1240,13 @@ at 1x and 2x in one strip): `art-source/build/review/ir4b-fish-3x.png`. Judgemen
   red to amber to gold with rays; cold quill three separate quill spines.
 - Still weak: the moonlit mother's crescent barely shows at 1x; valley king's crown shrinks the
   body; moonmirror and hush are plain at 1x.
+
+IR4b2 (2026-12-08): after the coordinator's look, six fish redrawn so each reads at 1x; the kit
+gained a `rows` option for hand drawn icons. Tallow eel (hand drawn) an S bent candle tan eel
+with a round head, eye, mouth and small pectoral, a fin ribbon meeting at a pointed tail;
+moonmirror (hand drawn) a round silver white disc, big eye, short fork tail, a pale moon in a
+dark mirror patch on the flank; sunk boot loach (hand drawn) a big brown boot with sole, heel
+and laces, leaning back, a grey green loach with eye and whiskers out of its top; still water
+gar (hand drawn) a fuller olive gar, a toothy beak of two jaws, dark spots, round tail; sardine
+13 pixels, light silver flank and bright belly under its teal back; hush a pale mauve belly band
+and a soft dark eye ring. Review: `art-source/build/review/ir4b2-fixes-3x.png`.
