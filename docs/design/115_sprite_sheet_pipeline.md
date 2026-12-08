@@ -1292,3 +1292,8 @@ aged roe a tall sealed jar (wooden lid, linen label band) with the eggs a step d
 through the glass. The marsh clam is now a side view fan: the umbo at the top centre, five ribs
 radiating to a scalloped lip, the lower valve's darker lip showing below, in the grey green
 `shingle` ramp (sage olive). Review: `art-source/build/review/ir6-roe-3x.png`.
+
+IR6b (2026-12-08): the roe heap filled only about 10 by 6 pixels and read as beads, so it is
+now seven bigger eggs (5 by 5 stamps) mounded about 14 by 12 in a shallow dish, each with a lit
+rim, a fixed cream shine dot and a dark eye spot (`silver` 0, the embryo, survives 4 step ramps);
+the aged roe label is warm cream, not pink. Review: `art-source/build/review/ir6b-roe-3x.png`.

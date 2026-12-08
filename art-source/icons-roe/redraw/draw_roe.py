@@ -9,12 +9,14 @@ else stays as drawn: the wooden dish, the jar glass, its outline, lid and label,
 white shine dot on each egg (`cream` 4, fixed so it survives short ramps where steps 4 and 5
 merge).
 
-- roe: a heap of nine glossy round eggs in a shallow wooden dish, a shine dot on each egg;
-- aged roe: a tall sealed jar (a wooden lid, a linen label band with a cord mark), the eggs seen
+- roe (IR6b): seven big eggs mounded in a shallow wooden dish, each with a lit rim, a cream shine
+  dot and a dark eye spot (silver 0, the embryo, the fish-egg cue);
+- aged roe: a tall sealed jar (a wooden lid, a warm cream label band with a cord mark), the eggs seen
   through the glass, a step darker than fresh roe, a glass streak down the lit side.
 
 Writes the two bases and the 124 tinted icons only with --write; always renders the review
-`art-source/build/review/ir6-roe-3x.png` (with the IR6 marsh clam from `draw_goods.py`).
+`art-source/build/review/ir6b-roe-3x.png` (bases before and after, twelve tinted samples, crop
+icons at 1x for size).
 
     python3 art-source/icons-roe/redraw/draw_roe.py [--write]
 """
@@ -68,28 +70,49 @@ def shine(a, eggs, dx=-0.8, dy=-0.8):
             a[y, x] = I(*SHINE)
 
 
-# ---- roe: nine eggs in a heap (back row first) on a shallow wooden dish ----
-ROE_EGGS = [(6.3, 4.9, 2.1), (9.9, 4.9, 2.1),
-            (4.2, 7.6, 2.1), (8.1, 7.5, 2.1), (12.0, 7.6, 2.1),
-            (2.6, 10.3, 2.1), (6.3, 10.4, 2.1), (9.9, 10.4, 2.1), (13.5, 10.3, 2.1)]
+# ---- roe (IR6b): seven big eggs mounded in a shallow wooden dish ----
+# One egg is a 5 by 5 stamp: seam ring (o, silver 1; outer edges become silver 0), a lit rim
+# on the top left (4), the mid body (3), shadow (2), a fixed cream shine dot (C) and the dark
+# eye spot of the embryo (e, silver 0, survives every ramp length).
+EGG_STAMP = [
+    ".ooo.",
+    "oC43o",
+    "o4e3o",
+    "o332o",
+    ".ooo.",
+]
+EGG_LEG = {"o": ("silver", 1), "4": ("silver", 4), "3": ("silver", 3), "2": ("silver", 2),
+           "C": SHINE, "e": ("silver", 0)}
+# top left corners of the stamps, back to front: two on top, three across, two in front
+ROE_EGGS = [(4, 3), (8, 3), (2, 6), (6, 6), (10, 6), (4, 9), (8, 9)]
+# the shallow wooden dish: its dark inside (drawn before the eggs) and its front rim (after)
+DISH_BACK = {10: "...oooooooooo...", 11: "..oddddddddddo.."}
+DISH_FRONT = {12: ".oLLLLMMMMMMSSo.", 13: "..oSSSSSSDDDDo..", 14: "...oooooooooo..."}
+DISH_LEG = {"o": ("timber", 0), "d": ("timber", 1), "L": ("timber", 4), "M": ("timber", 3),
+            "S": ("timber", 2), "D": ("timber", 1)}
+
+
+def stamp(a, x0, y0):
+    for j, row in enumerate(EGG_STAMP):
+        for i, ch in enumerate(row):
+            if ch != "." and 0 <= y0 + j < 16 and 0 <= x0 + i < 16:
+                a[y0 + j, x0 + i] = I(*EGG_LEG[ch])
+
+
+def paint(a, rows, leg):
+    for y, row in rows.items():
+        for x, ch in enumerate(row):
+            if ch != ".":
+                a[y, x] = I(*leg[ch])
 
 
 def draw_roe():
-    dish = ell(8, 11.8, 7.8, 3.7)
-    parts = [
-        # the dish: a wide shallow wooden bowl seen a little from above, its dark inside behind the eggs
-        dict(shape=dish, ramp=("timber", 0, 1, 2, 3, 4)),
-        dict(shape=ell(8, 10.6, 6.6, 2.2), ramp=("timber", 0, 0, 1, 1, 1), seam=False, outline=False),
-    ]
-    parts += [dict(shape=ell(cx, cy, r, r), ramp=EGG, bands=(0.75, 0.35, -0.15)) for cx, cy, r in ROE_EGGS]
-    # the front face of the dish, over the bottom of the front eggs, a light rim along its top
-    parts.append(dict(shape=dish, clip=(0, 12.0, 16, 16), ramp=("timber", 0, 1, 2, 2, 3), bands=(0.5, 0.0, -0.5)))
-    a = dg.draw_shapes(dict(parts=parts))
-    for x in range(1, 15):
-        if a[12, x] == I("timber", 0) and a[13, x] != 0:
-            a[12, x] = I("timber", 3) if x < 9 else I("timber", 2)
+    a = np.zeros((16, 16), np.uint8)
+    paint(a, DISH_BACK, DISH_LEG)
+    for x0, y0 in ROE_EGGS:
+        stamp(a, x0, y0)
     a = outline_silhouette(a)
-    shine(a, ROE_EGGS)
+    paint(a, DISH_FRONT, DISH_LEG)
     return a
 
 
@@ -113,7 +136,7 @@ JAR = [
     "....GGGGGGGG....",
 ]
 JAR_LEG = {"o": ("bark", 0), "d": ("bark", 2), "m": ("bark", 3), "l": ("bark", 4), "s": ("bark", 5),
-           "G": ("water", 0), "1": ("linen", 1), "2": ("linen", 3), "3": ("linen", 2)}
+           "G": ("water", 0), "1": ("cream", 2), "2": ("cream", 3), "3": ("cream", 2)}
 # eggs through the glass: above the label and below it, a step darker than fresh roe
 AGED_EGG = ("silver", 1, 1, 2, 3, 4)
 AGED_EGGS = [(5.0, 5.6, 1.8), (8.4, 5.4, 1.8), (11.6, 6.0, 1.6),
@@ -145,9 +168,9 @@ def draw_aged():
     for y in (5, 6, 11, 12):
         a[y, 3] = I("glass", 3)
     a[4, 4] = I(*SHINE)
-    a[9, 5] = I("linen", 1)
-    a[9, 7] = I("linen", 1)
-    a[9, 8] = I("linen", 1)
+    a[9, 5] = I("cream", 1)
+    a[9, 7] = I("cream", 1)
+    a[9, 8] = I("cream", 1)
     return a
 
 
@@ -177,18 +200,14 @@ def review(bases):
 
     sample = ["arctic-char", "carp", "cod", "crab", "deepglow", "fernfin", "herring", "marsh-clam",
               "salmon", "bullhead", "velvet-koi", "dusk-opal"]
-    goods = dg.build()
     W = 16 * 30
     im = Image.new("RGBA", (W, 400), SLOT)
-    # row 1: bases before (origin/main) and after at 3x
+    # row 1: bases before (HEAD) and after at 3x
     x = 6
     for k in ("roe", "aged-roe"):
-        put(im, at_rev("origin/main", f"art-source/icons-roe/base-{k}.png"), x, 6, 3)
+        put(im, at_rev("HEAD", f"art-source/icons-roe/base-{k}.png"), x, 6, 3)
         put(im, bases[k], x + 54, 6, 3)
         x += 120
-    # clam before (HEAD) and after at 3x
-    put(im, at_rev("HEAD", "art-source/icons-fish-goods/icon-shell-marsh-clam.png"), x + 20, 6, 3)
-    put(im, goods["shell-marsh-clam"], x + 74, 6, 3)
     # rows 2 to 5: twelve tinted roe and aged roe at 1x and 2x
     y = 70
     for k in ("roe", "aged-roe"):
@@ -197,14 +216,17 @@ def review(bases):
             put(im, t, 6 + j * 38, y, 1)
             put(im, t, 6 + j * 38, y + 20, 2)
         y += 62
-    # the 18 fish goods at 1x and 2x
-    for j, (n, a) in enumerate(goods.items()):
-        put(im, a, 6 + j * 26, y + 4, 1)
-        put(im, a, 6 + j * 26 if j < 9 else 6 + (j - 9) * 38, y + 26 + (0 if j < 9 else 38), 2)
-    im = im.crop((0, 0, W, y + 106))
+    # size check: crop icons at 1x beside a few roe at 1x
+    crops = Image.open(os.path.join(ROOT, "art", "items", "items-crops.png")).convert("RGBA")
+    for j in range(12):
+        im.alpha_composite(crops.crop((j * 16, 0, j * 16 + 16, 16)), (6 + j * 20, y + 4))
+    for j, f in enumerate(sample[:6]):
+        put(im, seed.tint(bases["roe" if j % 2 == 0 else "aged-roe"], seed.TINT[f]), 250 + j * 20, y + 4, 1)
+    y += 26
+    im = im.crop((0, 0, W, y))
     os.makedirs(REVIEW, exist_ok=True)
-    im.save(os.path.join(REVIEW, "ir6-roe-3x.png"))
-    print("review", os.path.join(REVIEW, "ir6-roe-3x.png"))
+    im.save(os.path.join(REVIEW, "ir6b-roe-3x.png"))
+    print("review", os.path.join(REVIEW, "ir6b-roe-3x.png"))
 
 
 if __name__ == "__main__":
