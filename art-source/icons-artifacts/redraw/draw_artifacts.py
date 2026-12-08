@@ -21,6 +21,7 @@ Batch a has had its shape pass (IR12a2): its PNGs are the source, so --write ref
     python3 art-source/icons-artifacts/redraw/draw_artifacts.py [--batch=a|b|all] [--write]
 """
 import json
+import math
 import os
 import sys
 
@@ -487,25 +488,42 @@ def diag(bx, by):
 
 
 def lamp_wick_tin():
-    """A squat round tin painted a faded red, seen a little from above: the lid's rim, the paint
-    chipped to bare tin in places, a flat cotton wick hanging out from under the lid, its tip
-    burnt black."""
-    paint = R("roof", 0, 1, 2, 3, 4)
-    a = shapes(
-        P(poly((1.2, 7.2), (14.8, 7.2), (14.8, 12.6), (1.2, 12.6)), paint, bands=(0.85, 0.3, -0.3)),
-        P(ell(8.0, 12.6, 6.8, 2.4), paint, bands=(0.85, 0.3, -0.3), seam=False),
-        P(ell(8.0, 7.2, 6.8, 3.0), R("roof", 0, 3, 4, 4, 5), bands=(0.3, -0.3, -0.8)),
-    )
-    put(a, [(x, 10) for x in range(2, 14) if a[10, x] != I("roof", 0)], ("roof", 1))  # the lid's lower edge
-    put(a, [(3, 13), (4, 13), (10, 14), (12, 12)], ("glass", 2))  # chips to bare tin
-    put(a, [(4, 12), (11, 14), (5, 6)], ("glass", 3))
-    put(a, [(7, 7), (8, 7), (9, 7)], ("roof", 1))  # the slot in the lid
-    put(a, [(7, 6), (8, 6), (8, 5), (9, 5), (9, 4), (10, 4), (10, 3), (11, 3), (11, 2), (12, 2)],
-        ("cream", 3))  # the wick tape out of the slot
-    put(a, [(8, 5), (9, 4), (10, 3), (11, 2)], ("cream", 4))
-    put(a, [(12, 1), (13, 1), (13, 2)], ("stone", 0))  # its burnt tip
-    put(a, [(12, 1)], ("stone", 1))
-    return put(a, [(3, 6), (4, 5), (2, 9)], ("roof", 5))
+    """IR12b2: a short round tin painted a faded red, a cylinder seen a little from above: an
+    elliptical lid with a lit rim, a curved body shaded in upright bands, the paint chipped to bare
+    tin in places, a coiled wick end poking out of a slot in the lid, its tip burnt."""
+    cx, rx, ry, top, bot = 8.0, 6.6, 2.6, 6.4, 12.4
+    a = np.zeros((16, 16), np.uint8)
+    lid = np.zeros((16, 16), bool)
+    for y in range(16):
+        for x in range(16):
+            dx, yc = x + 0.5 - cx, y + 0.5
+            on_lid = (dx / rx) ** 2 + ((yc - top) / ry) ** 2 <= 1
+            body = abs(dx) <= rx and top <= yc <= bot or (dx / rx) ** 2 + ((yc - bot) / ry) ** 2 <= 1
+            if on_lid:
+                lid[y, x] = True
+                inner = (dx / (rx - 1.6)) ** 2 + ((yc - top) / (ry - 1.0)) ** 2 <= 1
+                a[y, x] = I("roof", 4 if inner else 5 if dx < 1 and yc < top + 0.6 else 3)
+            elif body:
+                n = dx / rx
+                a[y, x] = I("roof", 3 if n < -0.72 else 4 if n < -0.3 else 3 if n < 0.3 else 2 if n < 0.72 else 1)
+    for x in range(16):  # the lid's lower edge: a dark seam under it
+        ys = [y for y in range(16) if lid[y, x]]
+        if ys and ys[-1] + 1 < 16 and a[ys[-1] + 1, x]:
+            a[ys[-1] + 1, x] = I("roof", 1)
+    m = a > 0
+    for y in range(16):
+        for x in range(16):
+            if m[y, x] and any(not (0 <= y + j < 16 and 0 <= x + i < 16 and m[y + j, x + i])
+                               for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                a[y, x] = I("roof", 0)
+    put(a, [(7, 6), (8, 6), (9, 6)], ("roof", 0))  # the slot in the lid
+    put(a, [(8, 5), (7, 4), (7, 3), (8, 2), (9, 2), (10, 3)], ("cream", 4))  # the coiled wick
+    put(a, [(9, 5), (8, 4), (10, 4), (9, 4)], ("cream", 3))
+    put(a, [(8, 3), (9, 3)], ("cream", 2))
+    put(a, [(10, 5), (11, 4)], ("stone", 1))  # its burnt tip
+    put(a, [(3, 13), (4, 13), (12, 12)], ("glass", 2))  # chips to bare tin
+    put(a, [(4, 12), (11, 13)], ("glass", 3))
+    return put(a, [(3, 5), (4, 4), (5, 4)], ("cream", 4))
 
 
 def miners_button():
@@ -545,8 +563,8 @@ def mossy_compass():
 
 
 def mudlark_trinket():
-    """A small gold heart charm dug out of river mud: a puffy heart, a bail ring at its top, grey
-    brown mud still caked over its lower right."""
+    """A small gold heart charm dug out of river mud: a puffy heart, a bail ring at its top, a few
+    dark smears of mud left on its right side only (IR12b2: the point kept clear)."""
     gold = R("gold", 0, 1, 2, 3, 4)
     a = shapes(
         P(ell(5.4, 6.6, 3.6, 3.4), gold, bands=(0.85, 0.5, 0.0)),
@@ -556,17 +574,15 @@ def mudlark_trinket():
     ring = shapes(P(ell(8.0, 2.4, 1.7, 1.5), gold), P(ell(8.0, 2.4, 0.6, 0.5), gold, cut=True))
     a = over(ring, a)
     g = steps_of(a, "gold")
-    for y in range(16):
-        for x in range(16):
-            s = g.get(a[y, x])
-            if s and x + y > 15.5 + ((x * 7 + y * 3) % 3) * 0.7:
-                a[y, x] = I("soil", 4 if s >= 4 else 3 if s == 3 else 2 if s == 2 else 1)  # the caked mud
+    for (x, y), s in {(12, 5): 1, (13, 6): 2, (12, 6): 2, (13, 8): 1, (12, 9): 2, (12, 8): 2}.items():
+        if g.get(a[y, x], 0) > 0:
+            a[y, x] = I("soil", s)  # the mud smears
     return put(a, [(3, 4), (4, 4), (2, 6), (9, 4)], ("gold", 4))
 
 
 def net_sinker():
     """A pear shaped lead net weight, dull grey with pale lead bloom, a waist groove near its top
-    with a frayed twine tied round it and a loose end trailing."""
+    with a frayed twine tied round it and a loose end trailing (kept inside the cell, IR12b2)."""
     lead = R("shoal", 0, 1, 2, 3, 4)
     a = shapes(
         P(tube((8.4, 10.4, 5.0), (7.8, 4.0, 2.2)), lead, bands=(0.8, 0.35, -0.2)),
@@ -574,8 +590,8 @@ def net_sinker():
     put(a, [(6, 4), (7, 4), (8, 4), (9, 4)], ("thatch", 5))  # the twine round the waist
     put(a, [(6, 5), (7, 5), (8, 5), (9, 5)], ("thatch", 3))
     put(a, [(5, 4), (10, 4), (10, 5)], ("thatch", 2))
-    put(a, [(10, 3), (11, 2), (12, 2), (13, 1), (14, 1)], ("thatch", 5))  # the loose end
-    put(a, [(11, 3), (12, 3), (15, 0)], ("thatch", 3))
+    put(a, [(10, 3), (11, 2), (12, 2), (13, 3), (13, 4)], ("thatch", 5))  # the loose end
+    put(a, [(11, 3), (12, 3), (14, 5)], ("thatch", 3))
     put(a, [(10, 11), (11, 9), (6, 13), (12, 12)], ("linen", 3))  # pale lead bloom
     put(a, [(11, 10), (7, 13)], ("wool", 5))
     return put(a, [(5, 7), (4, 8), (6, 2)], ("shoal", 4))
@@ -599,18 +615,22 @@ def old_seed_packet():
 
 
 def old_ward_stone():
-    """A smooth flat grey stone, tilted, an eye ward carved into its face (a ring of groove round a
-    dot that still holds a faint green glow), pale lichen at its top right."""
+    """IR12b2: a small upright standing stone of grey `wool`, its rounded top lit, a single thin rune
+    carved into its face (a stave with two arms raised, a dark groove with a lit lower lip), pale
+    lichen on its right shoulder."""
     rock = R("wool", 0, 1, 2, 3, 4)
-    a = shapes(P(ell(8.0, 8.6, 7.0, 5.8, -25), rock, bands=(0.75, 0.3, -0.25)))
-    put(a, [(7, 5), (8, 5), (9, 5), (6, 6), (10, 6), (5, 7), (11, 7), (5, 8), (11, 8), (5, 9), (11, 9),
-            (6, 10), (10, 10), (7, 11), (8, 11), (9, 11)], ("wool", 0))  # the carved ring
-    put(a, [(7, 12), (8, 12), (9, 12), (12, 8), (12, 9), (11, 10), (10, 11)], ("wool", 4))  # its lit lower lip
-    put(a, [(8, 8)], ("sage", 4))  # the faint glow in the dot
-    put(a, [(7, 8), (8, 7), (9, 8), (8, 9)], ("sage", 3))
-    put(a, [(11, 3), (12, 3), (12, 4), (13, 4), (11, 4)], ("emerald", 0))  # lichen
-    put(a, [(12, 3), (13, 5)], ("emerald", 1))
-    return put(a, [(3, 6), (4, 5), (5, 4)], ("wool", 5))
+    a = shapes(P(poly((4.2, 15.4), (3.0, 9.0), (3.4, 4.4), (5.8, 1.6), (9.4, 0.8), (12.0, 2.6),
+                      (13.0, 7.4), (12.6, 15.4)), rock, bands=(0.7, 0.25, -0.3)))
+    w = steps_of(a, "wool")
+    for y in range(1, 4):  # the lit top
+        for x in range(16):
+            if w.get(a[y, x], 0) > 0:
+                a[y, x] = I("wool", 5 if x < 9 else 4)
+    groove = [(8, y) for y in range(6, 13)] + [(7, 7), (6, 6), (6, 5), (9, 7), (10, 6), (10, 5)]
+    put(a, groove, ("wool", 0))  # the rune
+    put(a, [(9, y) for y in range(8, 13)] + [(7, 8), (11, 6), (11, 5), (8, 13)], ("wool", 4))  # its lit lip
+    put(a, [(12, 4), (12, 5), (11, 3), (12, 8)], ("emerald", 0))  # lichen
+    return put(a, [(11, 4)], ("emerald", 1))
 
 
 def pressed_flower():
@@ -672,33 +692,33 @@ def rimed_chisel():
 
 
 def rusted_hoe_head():
-    """A loose hoe head with no handle, rusted through: a round eye collar on top, empty with the
-    slot showing through where the handle went, a short neck, a blade flaring to a broad edge with
-    a nick out of it, patches of bare dark iron in the rust."""
+    """IR12b2: a loose hoe blade with no handle, lying on the diagonal: the socket collar ring at the
+    top left, empty with the slot showing through, a short neck, a broad flat plate across the cell
+    with its edge at the bottom right, rust orange brown with darker pits, bare iron at the edge."""
     return grid([
-        "................",
-        "......oooo......",
-        "....ooSllmoo....",
-        "...oSlo...odo...",
-        "...olmo...omdo..",
-        "...odmmooommddo.",
-        "....oddmmmmddo..",
-        "......omddo.....",
-        "....oolmmdddoo..",
-        "...oSlllmmmmddo.",
-        "..oSllkmmmmmmddo",
-        "..olllkkmmmmKmdo",
-        ".oSlllmmmmmKKmdo",
-        ".olllmmmmmmmmmdo",
-        "oddddddo..dddddo",
-        "ooooooo....ooooo",
-    ], {"o": ("hair", 0), "d": ("hair", 1), "m": ("hair", 2), "l": ("hair", 3), "S": ("hair", 4),
-        "k": ("stone", 1), "K": ("stone", 2)})
+        ".oooo...........",
+        "oHllmo..........",
+        "ol..mdo.........",
+        "om..ddo.........",
+        ".odddmlo........",
+        "..oooSlmo...oo..",
+        ".....oSlmo.oSlo.",
+        "....ooSllmolllmo",
+        "...oSllllllmmmKo",
+        "..oHllpllmmpmko.",
+        ".oSllllmmmmmko..",
+        ".ollpmmmmpmmko..",
+        "..ommmmmmmmko...",
+        "...oommpmmko....",
+        ".....oommko.....",
+        ".......oooo.....",
+    ], {"o": ("hair", 0), "d": ("hair", 1), "p": ("hair", 1), "m": ("hair", 2), "l": ("hair", 3),
+        "S": ("hair", 4), "H": ("hair", 5), "k": ("stone", 3), "K": ("stone", 4)})
 
 
 def scrimshaw_tooth():
     """A big curved whale tooth of yellowed ivory, its broad root at the bottom left and its point at
-    the top right, a little sailing ship scratched into its side in dark ink."""
+    the top right, a bold inked ship across its face (IR12b2: a hull, a mast and a sail)."""
     a = shapes(P(tube((4.6, 12.6, 3.6), (7.6, 8.8, 3.3), (10.6, 5.2, 2.4), (12.8, 2.8, 1.3), (13.8, 1.0, 0.4)),
                  R("cream", 0, 1, 2, 3, 4), bands=(0.7, 0.15, -0.3)))
     c = steps_of(a, "cream")
@@ -707,9 +727,9 @@ def scrimshaw_tooth():
             s = c.get(a[y, x])
             if s and x + (15 - y) < 6:
                 a[y, x] = I("cream", max(s - 1, 1))  # the darker root
-    put(a, [(5, 11), (6, 11), (7, 11), (8, 10)], ("bark", 0))  # the ship's hull
-    put(a, [(6, 8), (6, 9), (6, 10)], ("bark", 1))  # its mast
-    put(a, [(7, 8), (7, 9), (8, 9)], ("bark", 2))  # its sail
+    put(a, [(4, 11), (5, 11), (6, 11), (7, 11), (8, 11), (5, 12), (6, 12), (7, 12)], ("bark", 0))  # the hull
+    put(a, [(6, y) for y in range(6, 11)], ("bark", 0))  # the mast
+    put(a, [(7, 7), (7, 8), (8, 8), (7, 9), (8, 9), (9, 9)], ("bark", 1))  # the sail
     return put(a, [(3, 10), (4, 9), (5, 8), (7, 6), (9, 4), (11, 2)], ("cream", 4))
 
 
@@ -733,31 +753,28 @@ def sea_glass_lantern():
 
 
 def shell_comb():
-    """A hair comb cut from a shell, mother of pearl: a wide fan shaped back ribbed like a scallop
-    with a pink and blue sheen, a row of teeth below with one tooth broken off."""
-    pearl = R("cream", 1, 2, 3, 4, 4)
-    a = shapes(
-        P(ell(8.0, 9.4, 7.4, 5.6), pearl, bands=(0.6, 0.1, -0.4), clip=(0, 0, 16, 9.4)),
-        P(poly((1.0, 9.0), (15.0, 9.0), (14.6, 14.8), (1.4, 14.8)), pearl, bands=(0.7, 0.0, -0.4), seam=False),
-    )
-    for x, y in [(4, 8), (5, 6), (8, 8), (8, 6), (12, 8), (11, 6), (2, 8)]:
-        a[y, x] = I("cream", 2)  # the ribs fanning out
-    put(a, [(6, 5), (6, 7), (5, 7)], ("linen", 3))  # pink sheen
-    put(a, [(10, 6), (11, 7)], ("azure", 4))  # blue sheen
-    put(a, [(x, 9) for x in range(2, 14)], ("cream", 1))  # the back's lower edge
-    for x in range(2, 15, 2):  # the gaps between the teeth
-        for y in range(11, 15):
-            a[y, x] = 0
-    for x in range(1, 15, 2):
-        for y in range(11, 15):
-            if a[y, x]:
-                a[y, x] = I("cream", 3 if x < 5 else 2)
-        if a[14, x]:
-            a[14, x] = I("cream", 1)
-    for y in range(11, 15):  # the broken tooth
-        a[y, 9] = 0
-    put(a, [(9, 10)], ("cream", 1))
-    return put(a, [(3, 5), (4, 4), (5, 3)], ("cream", 4))
+    """IR12b2: a wide comb cut from a shell, on its side: a solid lit back carved as a scallop shell
+    (ribs fanning up from the spine) above a straight spine bar, a row of stiff straight teeth below
+    with dark gaps, one tooth broken off and one chipped, a pink and blue sheen on the shell."""
+    return grid([
+        "................",
+        ".....oooooo.....",
+        "...oodSSldloo...",
+        "..oSSdSlldmmmo..",
+        ".odSSdSlldmbdmo.",
+        "oSSdSpdldlmdmmmo",
+        "oSSSdpdldldmmmdo",
+        "oSSldldldmdmmddo",
+        "oSSSSSllllllmmmo",
+        "ommmmmmmmmmmdddo",
+        "oldldldldmdmdmdo",
+        ".ldldldl...mdmd.",
+        ".ldldldl...mdmd.",
+        ".ldldldl...mdmd.",
+        ".l.l.l.l...m.o..",
+        ".o.o.o.o...o....",
+    ], {"o": ("cream", 0), "d": ("cream", 1), "m": ("cream", 2), "l": ("cream", 3), "S": ("cream", 4),
+        "p": ("linen", 2), "b": ("azure", 4)})
 
 
 def ship_bell():
@@ -835,38 +852,79 @@ def smelters_tongs():
 
 
 def tide_worn_coin():
-    """An old silver coin rubbed smooth by the tide, seen a little from above: its edge showing
-    below, a few flat worn spots round its rim, a ghost of a crowned head left on its face, sand
-    in the rim."""
-    a = shapes(
-        P(ell(8.0, 9.4, 6.8, 5.6), R("silver", 0, 1, 1, 2, 2)),
-        P(ell(8.0, 8.2, 6.8, 5.6), R("silver", 0, 2, 3, 4, 5), bands=(0.75, 0.2, -0.35), seam=False),
-    )
-    for x, y in [(1, 6), (14, 11), (13, 13)]:  # flat worn spots
-        a[y, x] = 0
-    put(a, [(2, 6), (13, 12), (14, 10)], ("silver", 0))
-    put(a, [(7, 5), (8, 5), (6, 6), (9, 6), (6, 7), (6, 8), (9, 8), (7, 9), (8, 9), (8, 10), (7, 11),
-            (9, 11), (10, 7)], ("silver", 2))  # the worn head in profile
-    put(a, [(7, 4), (9, 4), (8, 4)], ("silver", 2))  # its crown
-    put(a, [(10, 13), (11, 13), (4, 12)], ("dirt", 3))  # sand in the rim
-    return put(a, [(3, 5), (4, 4), (5, 4)], ("silver", 5))
+    """IR12b2: a thick flat silver coin rubbed by the tide, seen a little from above: a flat
+    elliptical face inside a raised rim lit at its top left, a thick edge band showing below, a
+    faint worn head on the face, dull silver with green sea wear."""
+    cx, cy, rx, ry, th = 8.0, 7.0, 7.0, 4.6, 2.6
+    a = np.zeros((16, 16), np.uint8)
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x + 0.5 - cx, y + 0.5 - cy
+            face = (dx / rx) ** 2 + (dy / ry) ** 2 <= 1
+            edge = abs(dx) <= rx and 0 <= dy <= th or (dx / rx) ** 2 + ((dy - th) / ry) ** 2 <= 1
+            if face:
+                inner = (dx / (rx - 1.5)) ** 2 + (dy / (ry - 1.1)) ** 2 <= 1
+                if inner:
+                    a[y, x] = I("silver", 3)
+                else:
+                    a[y, x] = I("silver", 5 if dx + dy * 1.4 < -1 else 4 if dx + dy * 1.4 < 3 else 3)
+            elif edge:
+                a[y, x] = I("silver", 3 if dx < -3.5 else 2 if dx < 3 else 1)
+    m = a > 0
+    for y in range(16):
+        for x in range(16):
+            if m[y, x] and any(not (0 <= y + j < 16 and 0 <= x + i < 16 and m[y + j, x + i])
+                               for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                a[y, x] = I("silver", 1 if x + y < 9 else 0)
+    put(a, [(7, 5), (8, 5), (9, 5), (6, 6), (9, 6), (6, 7), (8, 7), (7, 8), (8, 8), (7, 9), (9, 9)],
+        ("silver", 2))  # the worn head in profile
+    put(a, [(10, 4), (10, 6), (11, 8), (5, 10)], ("silver", 4))  # its faint lit edge
+    put(a, [(11, 10), (12, 10), (12, 9), (3, 9), (10, 12), (11, 12)], ("sage", 3))  # green sea wear
+    put(a, [(12, 11), (4, 11)], ("sage", 2))
+    return put(a, [(3, 4), (4, 3), (5, 3)], ("cream", 4))
 
 
 def tin_spoon():
-    """A short dull tin spoon on the diagonal: a big round bowl at the top right showing its hollow, a
-    flat handle with a hanging hole at its foot, a dent in the bowl's rim."""
-    tin = R("glass", 0, 1, 2, 3, 3)
-    a = shapes(
-        P(tube((1.8, 14.2, 1.6), (7.0, 9.0, 1.1)), tin),
-        P(ell(10.4, 5.4, 4.8, 3.8, -45), tin, bands=(0.6, 0.1, -0.35)),
-        P(ell(10.6, 5.2, 3.2, 2.3, -45), R("glass", 0, 3, 2, 1, 1), bands=(0.5, 0.0, -0.4), outline=False,
-          seam=False),
-    )
-    hole = shapes(P(ell(2.6, 13.4, 0.8, 0.8), tin))
-    a[hole > 0] = 0
-    put(a, [(13, 2), (14, 3)], ("glass", 1))  # the dent
-    put(a, [(5, 9), (6, 10)], ("hair", 2))  # a rust spot through the tin
-    return put(a, [(7, 4), (8, 3), (3, 11), (12, 7)], ("cream", 4))
+    """IR12b2: a short dull tin spoon on the diagonal: a solid oval scoop at the top right seen a
+    little from above, its hollow dark near the handle and lit at the far end, a lit rim on its top
+    left; a flat handle with a hanging hole in its foot."""
+    a = grid([
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        ".....olo........",
+        "....olmo........",
+        "...olmo.........",
+        "..ollmo.........",
+        ".ol.mdo.........",
+        ".olmddo.........",
+        "..oooo..........",
+    ], {"o": ("glass", 0), "d": ("glass", 1), "m": ("glass", 2), "l": ("glass", 3)})
+    cx, cy = 10.3, 5.2
+    for y in range(11):
+        for x in range(5, 16):
+            dx, dy = x + 0.5 - cx, y + 0.5 - cy
+            u, v = (dx - dy) * 0.7071, (dx + dy) * 0.7071  # u up and right along it, v across
+            if (u / 5.0) ** 2 + (v / 3.5) ** 2 > 1:
+                continue
+            if (u / 3.7) ** 2 + (v / 2.3) ** 2 <= 1:  # the hollow
+                s = 1 if v < -0.9 or u < -1.4 else 2 if u < 1.2 else 3
+            else:  # the rim
+                s = 3 if v < 0.3 else 2
+            a[y, x] = I("glass", s)
+    m = a > 0
+    for y in range(16):
+        for x in range(16):
+            if m[y, x] and y < 10 and any(not (0 <= y + j < 16 and 0 <= x + i < 16 and m[y + j, x + i])
+                                          for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                a[y, x] = I("glass", 0)
+    return put(a, [(12, 3), (8, 3), (7, 4)], ("cream", 4))
 
 
 def wooden_spindle():
