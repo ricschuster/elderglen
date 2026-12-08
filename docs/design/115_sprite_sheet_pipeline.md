@@ -964,3 +964,23 @@ right) and `rt2b-tools-1x.png`. Still weak: the copper switch's tip and guard ar
 its wood shaft, so at 1x the tier reads mostly by the pommel; the switches with a guard lean
 towards little swords; the rolling pin's capped ends are a staircase at 8x; the pocket and copper
 slings part mainly by hue.
+
+Package RT3, the hoe and axe redrawn with big face-on heads (2026-12-07): after the owner's look
+("make the shapes more obvious"), 11 icons of `art-source/icons-tools/` redrawn from the RT1b role
+maps (a scratch script, not committed); `items-tools.png` repacked, keys and order unchanged. The
+hoe is a wide rectangular plate seen from its broad side, set across the end of a short 45 degree
+handle and covering about 12 by 12 pixels: a bright `cream` and shine band along the far cutting
+edge, a lit top left end and a shadowed bottom right end. The axe has a steeper handle (two rows a
+step) under a head across its top: a short poll on the left, a narrow neck at the eye and a broad
+blade flaring up and down to a curved cutting edge on the right, with a `cream` edge band and a
+shine band; the head covers about 14 by 12 pixels. So at 1x the hoe is a block on a diagonal, the
+axe a fan on a steep handle and the pickaxe an arch. Tiers keep one shape per tool through the I1
+ramps, the top tier's 2 by 2 red stud sits on the hoe's plate above the handle and in the axe's
+neck, and the handles keep the RT1b warm `hair` wood. Checked against the same idea: the scythe's
+blade is one pixel thicker along its sweep, so the crescent holds at 1x beside the pickaxe's arch;
+the watering cans and the two tappers are already one big plain shape (a can body with spout and
+hoop, a bucket under a spout) and stay as RT1b left them. Review: `tools-review.py --seed-rev
+d3ffa635 --prefix rt3` writes `art-source/build/review/rt3-tools-8x.png` (before left, after
+right) and `rt3-tools-1x.png`. Still weak: the hoe plate's 45 degree corners and its handle in the
+middle of the back edge lean towards a mallet; in the tiers below the top one the stud's place
+shows as a single lighter or darker pixel; the axe handle's two row steps are a staircase at 8x.
