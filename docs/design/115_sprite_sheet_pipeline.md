@@ -1040,3 +1040,6 @@ Package RT5 (colour only): Hearthsilver moved from `sage` to `azure`, step for s
 kept. Files: the t4 axe, hoe, pickaxe and can, the Hearthsilver sling, rolling pin and switch, the
 Hearthwell rod (reel and ferrule), and the Hearthsilver ore (its rock stays) and bar. Packs
 `items-tools` and `items-minerals` re-exported. No other tool icon used `sage`.
+The mine node `rock-hearthsilver` in `art/nature/nature-rocks.png` (an old placeholder with pale
+flecks) has its flecks in `azure` too, so every Hearthsilver picture is blue; scene code holds no
+tier colours of its own.
