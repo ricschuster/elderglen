@@ -1696,3 +1696,32 @@ Still weak (for the shape pass over all 42 after IR12b): the first hall nail's h
 shovel blade; the flint arrowhead's outline is ragged and reads like a torn flag; the carved bead
 is close to a spinning top; the bronze buckle is boxy at 1x; the frozen thimble is close to a tin
 can; the clay bottle is close to a potion flask.
+
+Package IR12a2 (2026-12-08): the shape pass on batch a of `items-artifacts` (the first 21 cells),
+after the coordinator's review of IR12a. Eight icons were redrawn in `draw_artifacts.py`, the other
+13 kept as they were; the cells were written once and batch a's PNGs are now the source (the script
+refuses `--write` for `--batch=a` and `--batch=all`; batch b is still to come). Review:
+`art-source/build/review/ir12a2-artifacts-3x.png` (before at the IR12a art commit, after, a 1x row).
+
+- **Amber fly:** a lopsided nodule of warm orange `amber` (warmer and bigger fly than the minerals'
+  yellow amber drop), a dark rim, a lighter oval glow window, and a fly seen from above: red eyes,
+  a dark body, legs and pale `linen` wings folded back in a V.
+- **Bronze buckle:** an open rounded rectangle frame by hand (`grid()`), the slot showing through,
+  an iron prong from its hinge round the near bar to a point over the far bar, `sage` patina in
+  the corners.
+- **Carved bead:** a round jade bead, a dark string hole bored in its top, three carved grooves
+  curving down its sides like a melon; no cord (a cord out of the top read as a fuse).
+- **Clay bottle:** unglazed terracotta (`hair`, no shine step): a flat based cylinder with round
+  shoulders, a narrow neck, a thick lip with an open mouth and a chip showing bare clay.
+- **First hall nail:** a long square shank on the diagonal (a lit side and a shaded side, two
+  pixels wide), a small flat head at the top right, the point at the bottom left, rust on the
+  shaded side.
+- **Flint arrowhead:** a straight edged point at the top right, two barbs and a notched stem, the
+  lit half `wool` 3 and 4 against a shaded half, pale flake scars and a glossy lit edge.
+- **Fox tooth whistle:** a curved fang on the diagonal, the root darker, a drilled hole near the
+  root and a thin brown leather loop (a red loop read as blood).
+- **Frozen thimble:** a short dome dimpled in offset rows, a rolled rim, pale blue frost along the
+  top and ice drips off the rim.
+
+Still weak: the amber fly is the softest read at 1x (a dark insect mark on an orange nodule); a
+leaf-level hand pass could sharpen the fly.
