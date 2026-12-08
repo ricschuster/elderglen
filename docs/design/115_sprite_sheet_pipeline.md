@@ -1110,3 +1110,190 @@ so the petals use the top steps of `root` (3 to 5) with a `cloth` 1 outline and 
 lighter and warmer than the dahlia's purple, two rings of petals and a small gold centre; hops a
 pointed cone about 9 by 13 hanging from a stem with a leaf, four rows of scales with dark V edges.
 Review `art-source/build/review/ir2c-fixes-3x.png`.
+
+Package IR3 (2026-12-08): all 39 forage pickups of `nature-forage` redrawn under the icon
+drawing rules, as hand-placed role maps through the palette ramps
+(`art-source/icons-forage/redraw/`, reusing `iconmap.py`); only `nature-forage` repacked. The
+pictures are also the pickups on the ground, so the review lays them on a grass tile and a
+sand stand-in at 1x and 2x: `art-source/build/review/ir3-forage-3x.png`. Judgement calls:
+
+- **Ground read first:** every icon keeps a dark outline in its own hue, so the greens (holly,
+  fiddlehead, winter cress, seaweed, wild garlic leaves) still read on grass and the pale
+  shells and pine nuts on sand.
+- **Mushrooms by silhouette:** field a wide white dome over brown gills, cave three small
+  `silver` caps on long pale stems from one clump, chanterelle an `amber` funnel with a hollow
+  top, morel a tall tan honeycomb cone on a white stem (no pine cone is left in the set),
+  snowcap a blue bell under a heap of snow.
+- **Shells:** cockle a peach fan with ribs meeting at the hinge; pearly shell a smooth teardrop
+  in `limewash` with blue nacre sheen (an inside view read as a plate); spiral a round `amber`
+  coil with a cream lip; whelk a stepped spindle on the diagonal with a pink mouth; periwinkle
+  a small dark `shoal` snail; razor clam a long bent `post` olive shell with cross bands and a
+  pale seam (orange read as a carrot); pin urchin a purple knobbed ball with short spines; sea
+  fan a wide crimson fan with pale branches over a dark net on a stalk (orange clashed with the
+  chanterelle, an open lattice read as a tree).
+- **Berries:** bramble one big knobbly `paint` berry and a leaf; salmonberry two orange
+  thimbles hanging from a twig; spice berry two hanging strings of small crimson berries (a
+  cone read as a strawberry, a bunch as red grapes); rose hip a tall `fruit` urn under dry
+  sepals; crab apple two small apples, one red, one yellow, on long stalks; wild plum a tilted
+  `root` oval with a pale bloom; grape a tapering blue bunch.
+- **Roots, alliums, flowers, nuts:** horseradish a gnarled brown root with its white cut end
+  (no leaves, unlike the parsnip crop); frost root a thick icy blue root with a forked tail;
+  snow tuber a two-lobed lilac-white lump with sprouts; wild ginger a flat tan rhizome with pink
+  buds (`root` 3 to 5). Leek a thick white shaft on the diagonal; spring onion two small bulbs
+  with three thick leaves (no thin spikes); wild garlic a ball of white stars over two broad
+  leaves. Crocus an open purple goblet showing orange stamens, daffodil six pale petals round
+  an orange trumpet, dandelion a fringed yellow ball with a toothed leaf (no dark heart, unlike
+  the sunflower), snowdrop a white bell on an arched stem, sweet pea two pink winged blooms and
+  a tendril. Chestnut two glossy dark nuts with pale bases, hazelnut a tan nut in a green
+  frilly husk, pine nut a heap of ivory teardrop kernels. Fiddlehead two coils on thick stalks,
+  winter cress round glossy leaves under a yellow bud cluster, holly two spiny leaves and three
+  berries, seaweed two ruffled ribbons (olive and teal) with a gold float.
+- Still the weakest after IR3c: none known; the razor clam and seaweed reshaped in IR3c read at 1x.
+
+IR3b (2026-12-08): fix pass on nine weak forage icons (Opus). Daffodil an orange trumpet with a
+frilled mouth nodding left before six pale petals; pearly shell an open oyster half on the
+diagonal with lilac and blue nacre and one bright pearl; razor clam two olive valves with a dark
+seam, a gloss line, pale growth lines and a cream foot; spice berry a round clump of six
+red-orange berries on a forked twig; bramble a purple-black blackberry of shining drupelets
+under a green calyx, a small red one beside; salmonberry one orange cone of drupelets under a
+leaf; seaweed a wavy olive ribbon with a frilled tip and two air bladders; periwinkle a small
+round slate coil with dark bands and a pale lip; pine nut three ivory teardrop kernels with
+brown tips, fanned. Review `art-source/build/review/ir3b-fixes-3x.png`.
+
+IR3c (2026-12-08): razor clam and seaweed reshaped (Opus). Razor clam a stout curved shell (about
+3:1) of two glossy brown-olive valves gaping in a V on cream-pink flesh, a big round foot out of
+the lower end; seaweed a wet bladder wrack clump of three broad forked fronds (olive and amber
+brown) from a holdfast, with paired amber air bladders. Review
+`art-source/build/review/ir3c-fixes-3x.png`.
+
+Package IR4a (2026-12-08): the first 26 of the 52 fish icons (`arctic-char` to `hermit-trout`)
+redrawn under the icon drawing rules from a shared fish kit (`art-source/icons-fish/redraw/`,
+`fishkit.py` with specs in `maps_fish.py`, reusing `iconmap.py`); only those 26 cells of
+`items-fish` repacked, the other 26 wait for IR4b on the same kit. Review:
+`art-source/build/review/ir4a-fish-3x.png`. Rules and judgement calls:
+
+- **Kit:** body presets (torpedo, deep, eel, whiskered, gar, ray, squid), six tail shapes, named
+  fins, markings (spots, stripe, scales, chevrons, speckle, plates), eye kinds and whiskers.
+  Every fish lies on the diagonal, tail bottom left, head top right, back toward the light; it
+  is scaled to fill 15 pixels, whiskers and glints left out of the fit. A back ramp lights the
+  back and upper flank with a shine streak behind the head; a belly ramp gives the pale lower
+  flank and the shadowed belly edge; outlines in each part's own darkest step.
+- **Whiskered fish by silhouette:** catfish a long slate body with a flat head and long sweeping
+  whiskers; bullhead a brown mottled tadpole with a huge head, round tail and stubby barbels;
+  bogwhisker a slim bent olive loach with a row of dark spots; ferrywhisker a sturgeon, pointed
+  snout, rows of pale plates, the tail's upper lobe longer; cod three dorsal fins, a pale
+  lateral line and one chin barbel.
+- **Carps and trouts:** carp a deep bronze body with a scale lattice and plain fins;
+  hearthwell carp (legend) bigger, bright gold, red fins and a veil tail flaring to amber like
+  flame, glints. Arctic char a slim teal back over an orange belly with pale spots; ember trout
+  a red body with gold and dark spots and a square tail; hermit trout (rare) a hump backed grey
+  trout with a hooked jaw, big dark spots and moss on the hump.
+- **Rare and legends get one strong feature:** crowned tunny an upright gold crown with a red
+  gem; deepglow a glowing eye and green glow spots on a dark teal body; dusk opal a purple to
+  coral body with opal glints; glacier ghost a pale icy body with veil fins, a faint spine and
+  frost glints; glassy elver a clear bent ribbon showing its spine; grandmother hush a big lilac
+  grey matriarch with long pale veil fins and pearl spots; great hearthfin a blue sailfish
+  under a flame sail (red rays, amber and gold tips).
+- **Others:** brookslip a small olive minnow with one dark side stripe; hearthside dace small,
+  gold back and red orange fins; cold quill a slim icy fish under a row of pale quill spines;
+  cove lantern a round purple angler with fangs and a glowing lure; echo pike a long green duck
+  billed pike, dorsal far back, pale bean spots; fernfin a slim green fish under a tall frond
+  dorsal; fernscale (unique) a deep yellow green body with fern chevrons; granite gudgeon a
+  stout grey speckled bottom fish; harbour ray seen from above, snout up, a sandy diamond with
+  spots, eyes and a whip tail.
+- Still the weakest: hermit trout (busy at 1x, the hooked jaw hardly shows), great hearthfin
+  (the sail reads as a flame crest more than a sail), fins on the deep fish read small at 1x.
+
+IR4a2 (2026-12-08): after the coordinator's look (slim fish on the diagonal read as sticks),
+the kit changed so IR4b inherits it: a depth floor (a body under depth 0.55 of its length grows
+to at least 0.46, 0.36 for a gar; eels keep theirs), the widest point a third back from the
+head, tails 1.5 times wider (a veil 1.25), a tidy pass that clears one pixel stubs and fills
+notches before the outline, whiskers kept inside the icon, and one dorsal plus one lower fin
+(no adipose). Per fish: great hearthfin a full blue body under a long flame fan with rays;
+hearthwell carp a plain gold carp with red fins; a bigger crowned tunny crown; hermit trout a
+clear hump and hooked jaw, fewer spots; ferrywhisker barbels clear of the body; fernfin frond
+fins with a dark midrib; bigger fins on carp, cod (two dorsals) and fernscale. Review (before,
+IR4a, after): `art-source/build/review/ir4a2-fish-3x.png`.
+
+Package IR4b (2026-12-08): the other 26 fish icons (`herring` to `velvet-koi`) redrawn on the
+IR4a2 kit, specs in `maps_fish_b.py`; `items-fish` repacked. Review (before, after, and all 52
+at 1x and 2x in one strip): `art-source/build/review/ir4b-fish-3x.png`. Judgement calls:
+
+- **Small silver sea fish by size, back and marks:** mackerel the biggest, green blue back with
+  black tiger bars and a moon tail; herring 14 pixels, plain blue back, deep fork; sardine 12,
+  teal back with a row of dark spots; skiff sprat 10, a chubby gold backed sprat; silverthread
+  (river, rare) a long slim all silver fish with a bright thread and one glint.
+- **Lantern squid,** the kit's first squid: a red pointed mantle with fins at the top right, a
+  big eye, three two pixel arms and two long arms trailing to the bottom left, their tips lit
+  gold as lanterns, gold lights on the mantle.
+- **Legends and rares:** valley king a green fish with a big gold crown of three points on its
+  back (the tunny's crown sits on its head); moonlit mother a big night blue fish with a pale
+  crescent and cool blue glints; old mossback (rare) a heavy brown fish, moss over its back and
+  lumps on the ridge; hush a small slate fish with a mauve belly, plainer than grandmother hush.
+- **Eels apart:** kelp ribbon a bent green ribbon with a gold frill and gold bands; tallow eel
+  a thicker, gently curved candle tan eel; glassy elver stays the clear blue ribbon.
+- **Others:** perch with a spiked dorsal and red fins; mushroom loach red with white toadstool
+  spots; sunk boot loach a grey loach nosing out of an old boot; reed cat an ochre catfish with
+  dark stripes; marshlight pale marsh green with a lamp in its flank; moonmirror a round silver
+  disc; pearlback mauve with white pearls on its back; shell ghost pale with shell ridges.
+- **Leftovers:** great hearthfin at a flatter angle under a flame fan sail as tall as its body,
+  red to amber to gold with rays; cold quill three separate quill spines.
+- Still weak: the moonlit mother's crescent barely shows at 1x; valley king's crown shrinks the
+  body; moonmirror and hush are plain at 1x.
+
+IR4b2 (2026-12-08): after the coordinator's look, six fish redrawn so each reads at 1x; the kit
+gained a `rows` option for hand drawn icons. Tallow eel (hand drawn) an S bent candle tan eel
+with a round head, eye, mouth and small pectoral, a fin ribbon meeting at a pointed tail;
+moonmirror (hand drawn) a round silver white disc, big eye, short fork tail, a pale moon in a
+dark mirror patch on the flank; sunk boot loach (hand drawn) a big brown boot with sole, heel
+and laces, leaning back, a grey green loach with eye and whiskers out of its top; still water
+gar (hand drawn) a fuller olive gar, a toothy beak of two jaws, dark spots, round tail; sardine
+13 pixels, light silver flank and bright belly under its teal back; hush a pale mauve belly band
+and a soft dark eye ring. Review: `art-source/build/review/ir4b2-fixes-3x.png`.
+
+Package IR5 (2026-12-08): the 18 fish goods and shellfish of `items-fish` redrawn under the icon
+drawing rules (`art-source/icons-fish-goods/redraw/`: a small shape kit in `draw_goods.py`, specs
+in `maps_goods.py`, the three fish on `fishkit.py`); only those cells repacked. Review:
+`art-source/build/review/ir5-fishgoods-3x.png`. Judgement calls:
+
+- **Jellies:** brook, tide and glow are water finds, gloop and gilded slime drops; all five share
+  one moulded jelly (lit top, two flutes, a shine, light through the foot), told apart by hue and
+  one mark: brook pale water blue with bubbles, tide coral with a pale wave, glow violet with gold
+  glow spots, gloop green with a drip off its foot, gilded gold with a sparkle.
+- **Fish goods:** frostfin a deep blue fish under white frost fins; lamp minnow a small night blue
+  minnow with a glowing gold belly; midnight gar a night blue gar with star speckles. Pearl a
+  lilac white sphere with a warm bounce; shell (the Rock Crab's drop) an empty brown carapace with
+  eye notches, side spikes and the H groove, its rim showing below.
+- **Shellfish:** crab orange and wide with two raised notched claws and eye stalks; crayfish and
+  pearl lobster on the diagonal with two claws side by side ahead of the head, the crayfish
+  smaller and brown, the lobster red holding a pearl between its claws; spiny shrimp a pink
+  curled C with back spines and a tail fan; river mussel a blue black teardrop on the diagonal
+  with growth rings from the pointed end; marsh clam a wide sage clam with concentric ribs round
+  an off centre beak; ladle snail a brown spiral shell on a pale foot with eye stalks; reef
+  periwinkle a bright coral top shell of four stepped whorls with teal spots and a pale mouth.
+- Still weak: the crayfish and lobster claws read at 2x more than at 1x; the shell carapace can
+  read as a biscuit; the clam is plain at 1x.
+
+IR5b (2026-12-08): shape fixes after the coordinator's look. The water jellies (brook, tide, glow)
+became jellyfish (a glossy bell with a lit top and a light rim, an inner frill and four trailing
+tentacles; brook pale teal with bubbles, tide coral red with a pale wave band, glow purple with
+gold spots, glowing tips and glints); the slime drops (gloop green, gilded gold with a sparkle)
+became glossy slime blobs with a drip and no tentacles. The crab shell is a stony carapace with a
+spiked front, eye notches, grooves and leg sockets; the marsh clam a closed sage bivalve with ribs,
+a hinge, the lip and mud; the pearl lobster and crayfish face up with two big claws spread wide,
+the lobster red and bigger with the pearl in its right claw. Review:
+`art-source/build/review/ir5b-fixes-3x.png`.
+
+Package IR6 (2026-12-08): the roe and aged roe bases redrawn under the icon drawing rules
+(`art-source/icons-roe/redraw/draw_roe.py`) and all 124 per-fish icons re-tinted from them with
+the seed's own `tint` (imported; only the `silver` ramp is egg colour, so the contract holds).
+Roe is nine glossy round eggs heaped in a shallow wooden dish, a near white shine dot on each;
+aged roe a tall sealed jar (wooden lid, linen label band) with the eggs a step darker seen
+through the glass. The marsh clam is now a side view fan: the umbo at the top centre, five ribs
+radiating to a scalloped lip, the lower valve's darker lip showing below, in the grey green
+`shingle` ramp (sage olive). Review: `art-source/build/review/ir6-roe-3x.png`.
+
+IR6b (2026-12-08): the roe heap filled only about 10 by 6 pixels and read as beads, so it is
+now seven bigger eggs (5 by 5 stamps) mounded about 14 by 12 in a shallow dish, each with a lit
+rim, a fixed cream shine dot and a dark eye spot (`silver` 0, the embryo, survives 4 step ramps);
+the aged roe label is warm cream, not pink. Review: `art-source/build/review/ir6b-roe-3x.png`.
