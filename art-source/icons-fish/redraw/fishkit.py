@@ -36,11 +36,11 @@ def R(ramp, o, d, m, l, s):
 
 
 # ---- body presets: length, back and belly half heights, peak, peduncle, snout shape ----------
-TORPEDO = dict(L=12.0, hb=2.3, hl=2.3, tm=0.55, ped=0.32, nose=1.7)
+TORPEDO = dict(L=11.0, hb=2.8, hl=2.6, tm=0.64, ped=0.3, nose=1.9)
 DEEP = dict(L=11.0, hb=3.8, hl=3.4, tm=0.5, ped=0.26, nose=1.9)
 EEL = dict(L=16.5, hb=1.25, hl=1.25, tm=0.7, ped=0.12, nose=1.6, bend=1.1, waves=1.0)
-WHISKERED = dict(L=12.0, hb=2.3, hl=2.1, tm=0.72, ped=0.3, nose=3.0, tmb=0.55)
-GAR = dict(L=13.0, hb=1.6, hl=1.6, tm=0.45, ped=0.45, nose=1.3, beak=3.0)
+WHISKERED = dict(L=11.0, hb=2.8, hl=2.5, tm=0.7, ped=0.3, nose=2.6, tmb=0.6)
+GAR = dict(L=12.0, hb=2.0, hl=2.0, tm=0.55, ped=0.4, nose=1.5, beak=2.6)
 RAY = dict(L=10.0, hb=5.0, hl=5.0, tm=0.5, ped=0.12, nose=1.4, kind="ray")
 SQUID = dict(L=11.0, hb=2.6, hl=2.6, tm=0.3, ped=0.7, nose=1.0, kind="squid")
 
@@ -49,6 +49,23 @@ def preset(base, **k):
     d = dict(base)
     d.update(k)
     return d
+
+
+def fuller(b, depth=None):
+    """The depth floor (IR4a2): a slim fish on the diagonal reads as a stick, so a body whose
+    depth ((hb + hl) / L) is under 0.55 grows to at least 1.15 times its depth and at least 0.46
+    (0.36 for a beaked gar); eels keep their own depth. `depth` in the spec sets it outright."""
+    if b.get("kind") in ("ray", "squid"):
+        return b
+    d = (b["hb"] + b["hl"]) / b["L"]
+    if depth is None:
+        if d >= 0.55 or b.get("bend"):
+            return b
+        depth = max(d * 1.15, 0.36 if b.get("beak") else 0.46)
+    b = dict(b)
+    b["hb"] *= depth / d
+    b["hl"] *= depth / d
+    return b
 
 
 class Fish:
@@ -163,6 +180,28 @@ class Canvas:
         self.z[mask] = self.k
         return self.k
 
+    def tidy(self, keep=()):
+        """Clean the silhouette before the outline (IR4a2): clear one pixel stubs (a pixel with
+        at most one side neighbour) and fill one pixel notches (a clear pixel with three or four
+        side neighbours) from a neighbour, so diagonal edges step evenly."""
+        keepm = np.isin(self.z, list(keep)) if keep else np.zeros((N, N), bool)
+        for _ in range(2):
+            op = (self.idx > 0) & ~keepm
+            pad = np.pad(op, 1)
+            nbs = [(dy, dx) for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1))]
+            cnt = sum(pad[1 + dy:N + 1 + dy, 1 + dx:N + 1 + dx].astype(int) for dy, dx in nbs)
+            stub = op & (cnt <= 1)
+            self.idx[stub], self.z[stub] = 0, -1
+            notch = ~op & ~keepm & (cnt >= 3) & (self.idx == 0)
+            for y, x in zip(*np.nonzero(notch)):
+                best = None
+                for dy, dx in nbs:
+                    yy, xx = y + dy, x + dx
+                    if 0 <= yy < N and 0 <= xx < N and op[yy, xx] and (best is None or self.z[yy, xx] < self.z[best]):
+                        best = (yy, xx)
+                for arr in (self.idx, self.out, self.edge, self.z):
+                    arr[y, x] = arr[best]
+
     def outline(self, keep=()):
         op = self.idx > 0
         pad = np.pad(op, 1)
@@ -242,12 +281,18 @@ def draw(spec):
         z *= 0.97
         a, core = render(spec, z)
         big = extent(core)
+    # whiskers must show (IR4a2): shrink a little (to two pixels under the size) until they fit
+    while extent(a > 0) > OUT and big > target - 2:
+        z *= 0.97
+        a, core = render(spec, z)
+        big = extent(core)
     return centre(a, core, spec.get("touch", ()), spec.get("shift", (0, 0)))
 
 
 def render(spec, zoom):
     body = spec["body"]
     tl = spec.get("tail", ("fork", 3.8, 3.0))
+    body = fuller(body, spec.get("depth"))
     f = Fish(body, spec.get("angle", 45.0), tl[1] if tl else 0.5, zoom)
     cv = Canvas()
     back, belly = spec["back"], spec["belly"]
@@ -259,12 +304,14 @@ def render(spec, zoom):
         kind, ln, sp = tl
         tr = spec.get("tailramp", fin)
         g = spec.get("tailgrow", 1.2)
-        pts = [(x * ln * g + 0.3, y * sp * g) for x, y in TAILS[kind]]
+        # IR4a2: a wide tail says fish (a veil is long already, an eel keeps its own)
+        gs = spec.get("tailspread", g if body.get("bend") else 1.25 if kind == "veil" else 1.5)
+        pts = [(x * ln * g + 0.3, y * sp * gs) for x, y in TAILS[kind]]
         m = cover(inpoly(S, V, pts))
         lit = np.where(f.Vp > 0.4, tr[3], tr[2])
         rays = spec.get("tailrays", True)
         if rays:
-            ray = (np.round(f.Vp * 1.0) % 2 == 0) & (f.Sp < -0.8 * ln * g)
+            ray = (np.round(f.Vp * 1.0) % 2 == 0) & (f.Sp < -0.8 * ln * g) & (np.abs(f.Vp) < sp * gs * 0.7)
             lit = np.where(ray & (f.Vp <= 0.4), tr[1], lit)
         cv.put(m, lit, tr[0], tr[1])
     for fs in spec.get("fins", ["dorsal", "anal", "pelvic"]):
@@ -343,6 +390,8 @@ def render(spec, zoom):
         pts = [(tip + a, b) for a, b in pts]
         m = cover(segdist(S, V, pts) <= w / 2, 0.3)
         keep.append(cv.put(m & (cv.idx == 0), col, col))
+    if spec.get("tidy", True):
+        cv.tidy(keep)
     cv.outline(keep)
     if spec.get("after"):
         spec["after"](f, cv)
@@ -356,7 +405,10 @@ def extent(core):
 
 
 def centre(a, core, touch=(), shift=(0, 0)):
-    """Centre the fish (without whiskers) in the 16 by 16 icon; whisker ends past the edge clip."""
+    """Centre the fish in the 16 by 16 icon: with its whiskers when they fit, else without them
+    (whisker ends past the edge clip)."""
+    if extent(a > 0) <= OUT:
+        core = a > 0
     ys, xs = np.nonzero(core)
     y0, x0 = ys.min(), xs.min()
     oy = (OUT - (ys.max() + 1 - y0)) // 2 + shift[1] - y0
