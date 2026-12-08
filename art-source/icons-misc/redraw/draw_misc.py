@@ -118,17 +118,21 @@ def blue_ribbon_melon():
 
 
 def battery_pack():
-    """A navy block seen from above with two silver terminals and a gold bolt on its face."""
+    """A navy block seen from above with two short flat silver posts on its top face and a gold
+    bolt on its front."""
     a = shapes(
         *box(1, 4, 11, 9, 3, ("azure", 0), top=3, front=2, side=1),
-        P(tube((4.4, 6.0, 1.2), (4.4, 3.6, 1.2)), R("silver", 0, 2, 3, 4, 5)),
-        P(tube((9.4, 6.0, 1.2), (9.4, 3.6, 1.2)), R("silver", 0, 2, 3, 4, 5)),
         P(poly((7.2, 8.4), (4.2, 12.2), (6.2, 12.2), (5.0, 15.2), (9.0, 11.0), (7.0, 11.0), (8.8, 8.4)),
           R("gold", 1, 2, 3, 4, 4), seam=False),
     )
     put(a, [(1, y) for y in range(8, 15)], ("azure", 3))  # the lit left edge of the front
-    put(a, [(4, 3), (9, 3)], ("silver", 5))
-    return put(a, [(3, 6), (4, 5), (5, 4)], ("azure", 4))
+    for x0 in (4, 9):  # the posts: a lit cap over a short shaded collar
+        put(a, [(x0, 4), (x0 + 1, 4)], ("silver", 5))
+        put(a, [(x0 + 2, 4)], ("silver", 3))
+        put(a, [(x0, 5), (x0 + 1, 5)], ("silver", 2))
+        put(a, [(x0 + 2, 5)], ("silver", 1))
+        put(a, [(x0, 3), (x0 + 1, 3), (x0 + 2, 3)], ("silver", 0))
+    return put(a, [(2, 7), (3, 6)], ("azure", 4))
 
 
 def bent_spoon():
@@ -142,23 +146,40 @@ def bent_spoon():
     return put(a, [(2, 13), (3, 12), (9, 3)], ("silver", 5))
 
 
+BOUQUET = [
+    ".........eee....",
+    "........efgge...",
+    "....aaa.eg2ge...",
+    "...abccaegghe...",
+    "...ac1caWeeeW...",
+    "...accdammmWiii.",
+    "....aaamnppijkki",
+    "..VWXWVmp4pik3ki",
+    "..VWWXWmppqikkli",
+    "...OCWWXmmmWiii.",
+    "..OCMCWWXWV.....",
+    "..OCMMCWWV......",
+    ".OZMMMDCV.......",
+    ".OMZMDDDCO......",
+    "OMDDZDOOO.......",
+    "ODOOOzz.........",
+]
+
+
 def bouquet():
-    """Wildflowers in a cream paper cone, tied with a red ribbon."""
-    lawn = R("lawn", 0, 2, 3, 5, 6)
-    a = shapes(
-        P(ell(2.6, 8.2, 2.0, 1.2, -30), lawn),
-        P(ell(13.4, 8.0, 2.0, 1.2, 30), lawn),
-        P(ell(8.0, 7.6, 3.0, 1.6), lawn),
-        P(poly((1.8, 8.6), (14.2, 8.6), (9.2, 15.8), (6.8, 15.8)), R("cream", 0, 2, 3, 4, 4)),
-        P(ell(4.2, 5.6, 2.9, 2.7), R("fruit", 0, 2, 3, 4, 4)),
-        P(ell(11.8, 5.6, 2.9, 2.7), R("azure", 0, 2, 3, 4, 4)),
-        P(ell(8.0, 3.2, 3.0, 2.8), R("gold", 0, 2, 3, 4, 4)),
-    )
-    put(a, [(4, 5), (11, 5), (8, 3)], ("amber", 1))  # flower hearts
-    put(a, [(x, 12) for x in range(6, 11)], ("cloth", 3))  # the ribbon
-    put(a, [(7, 13), (9, 13), (6, 14), (10, 14)], ("cloth", 2))
-    put(a, [(3, 9), (4, 10)], ("cream", 4))  # the lit fold of the paper
-    return a
+    """A posy on the diagonal: a cream paper cone, its tip at the bottom left, tied with a red
+    ribbon; green stems from its mouth to four flower heads in four colours (red, yellow, blue,
+    pink), each lit at the top left with a bright heart."""
+    key = {
+        "a": ("cloth", 0), "b": ("cloth", 4), "c": ("cloth", 3), "d": ("cloth", 2), "1": ("bloom", 2),
+        "e": ("gold", 1), "f": ("gold", 4), "g": ("gold", 3), "h": ("gold", 2), "2": ("amber", 2),
+        "i": ("azure", 0), "j": ("azure", 4), "k": ("azure", 3), "l": ("azure", 2), "3": ("cream", 4),
+        "m": ("linen", 0), "n": ("linen", 4), "p": ("linen", 3), "q": ("linen", 2), "4": ("gold", 4),
+        "V": ("lawn", 0), "W": ("lawn", 2), "X": ("lawn", 4),
+        "O": ("cream", 0), "C": ("cream", 4), "M": ("cream", 3), "D": ("cream", 2),
+        "Z": ("cloth", 3), "z": ("cloth", 1),
+    }
+    return grid(BOUQUET, key)
 
 
 def candle():
@@ -210,18 +231,26 @@ def cracked_jar():
 
 
 def cracked_locket():
-    """An oval silver locket on its bail and chain, a crack across the domed lid."""
-    a = shapes(
-        P(ell(8.0, 2.6, 1.8, 1.6), R("silver", 0, 2, 3, 4, 5)),
-        P(ell(8.0, 9.6, 4.8, 6.2), R("silver", 0, 2, 3, 4, 5)),
-        P(ell(8.0, 9.6, 3.0, 4.2), R("silver", 1, 3, 4, 5, 5), bands=(0.7, 0.1, -0.4)),
-    )
-    a[2, 8] = 0  # the bail's hole
-    for x, y in [(6, 1), (5, 1), (4, 0), (10, 1), (11, 1), (12, 0)]:
-        a[y, x] = I("silver", 3)
-    for x, y in [(9, 6), (8, 7), (8, 8), (9, 9), (8, 10), (7, 11), (7, 12)]:
-        a[y, x] = I("silver", 0)
-    return put(a, [(6, 7), (5, 8)], ("silver", 5))
+    """An oval silver locket on a fine chain loop, the lid's seam round its edge, a hinge knuckle
+    at the left and a crack across the lid."""
+    cx, cy, rx, ry = 8.0, 9.6, 5.2, 5.8
+    a = shapes(P(ell(cx, cy, rx, ry), R("silver", 0, 2, 3, 4, 5), bands=(0.7, 0.1, -0.4)))
+    s = steps_of(a, "silver")
+    for y in range(16):
+        for x in range(16):
+            if s.get(a[y, x], 0) == 0:
+                continue
+            r = math.hypot((x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry)
+            if 0.66 <= r < 0.82:
+                a[y, x] = I("silver", 1)  # the seam between lid and case
+    put(a, [(8, 1), (7, 2), (9, 2), (8, 3)], ("silver", 3))  # the chain loop
+    put(a, [(6, 1), (5, 0), (10, 1), (11, 0)], ("silver", 2))  # the chain running off
+    put(a, [(2, 8), (2, 10)], ("silver", 3))  # the hinge knuckles
+    put(a, [(2, 9)], ("silver", 1))
+    for x, y in [(10, 6), (9, 7), (9, 8), (8, 9), (8, 10), (7, 11), (6, 12)]:
+        a[y, x] = I("silver", 0)  # the crack
+    put(a, [(10, 7), (9, 9), (8, 11)], ("silver", 5))  # its lit lip
+    return put(a, [(5, 6), (6, 5)], ("silver", 5))
 
 
 def deepmark_key():
@@ -252,12 +281,13 @@ def elf_letter():
 
 
 def frostveil():
-    """A pale ice blue night fish with long trailing veil fins."""
+    """An ice blue night fish: a darker blue back, a pale belly, a big eye, white veil fins
+    trailing behind."""
     return dg.draw(dict(
-        body=fk.preset(fk.TORPEDO, L=9.6, hb=2.6, hl=2.4), size=14,
-        back=fk.R("azure", 1, 2, 3, 4, 4), belly=fk.R("limewash", 2, 4, 5, 6, 6),
-        fin=fk.R("limewash", 2, 3, 4, 5, 6), tail=("fan", 4.6, 3.8), fins=["dorsal", "anal"], fingrow=2.2,
-        glints=[(3, 3)], glintcol=("azure", 4),
+        body=fk.preset(fk.TORPEDO, L=10.4, hb=2.8, hl=2.6), size=14,
+        back=fk.R("azure", 0, 1, 2, 3, 4), belly=fk.R("limewash", 2, 4, 5, 6, 6),
+        fin=fk.R("limewash", 2, 4, 5, 6, 6), tail=("fan", 3.8, 3.4), fins=["dorsal", "anal"], fingrow=1.6,
+        eye=(0.84, 0.3, "big"), glints=[(3, 3)], glintcol=("azure", 4),
     ))
 
 
@@ -273,15 +303,16 @@ def homeward_pin():
 
 
 def hush_lantern():
-    """A deep, round night fish in dark slate, a row of glowing gold lamps along its flank."""
+    """A deep, round night fish in slate blue, a lit back and a row of glowing gold lamps along its
+    flank."""
     def lamps(f, cv):
-        for t in (0.22, 0.4, 0.58):
-            dot(f, cv, t * f.L, -0.1 * f.hl(t), I("gold", 3), 2)
-            dot(f, cv, t * f.L, -0.1 * f.hl(t), I("gold", 4), 1)
+        for t in (0.24, 0.46):
+            dot(f, cv, t * f.L, -0.05 * f.hl(t), I("gold", 4), 2)
+            dot(f, cv, t * f.L, -0.05 * f.hl(t), I("bloom", 2), 1)
     return dg.draw(dict(
         body=fk.preset(fk.DEEP, L=10.0, hb=3.8, hl=3.6, nose=2.4), size=15,
-        back=fk.R("shingle", 0, 1, 2, 3, 4), belly=fk.R("shingle", 0, 2, 3, 4, 5),
-        fin=fk.R("shingle", 0, 1, 2, 3, 3), tail=("round", 2.6, 2.4), fins=["dorsal_low", "anal"],
+        back=fk.R("shoal", 0, 1, 2, 3, 4), belly=fk.R("shoal", 0, 2, 3, 4, 4),
+        fin=fk.R("shoal", 0, 1, 2, 2, 3), tail=("round", 2.6, 2.4), fins=["dorsal_low", "anal"],
         eye=(0.8, 0.35, "glow"), after=lamps,
     ))
 
@@ -353,22 +384,30 @@ def paper_lantern():
 
 
 def pocket_coin():
-    """A thick gold coin tilted toward us: its lit face, its edge below, a square hole in the middle."""
-    gold = R("gold", 0, 1, 2, 3, 4)
+    """A thick flat gold coin seen a little from above: a flat face in a rim ring lit at the top
+    left, a square hole, the edge band showing below."""
+    cx, cy, rx, ry = 8.0, 7.2, 7.3, 4.4
     a = shapes(
-        P(ell(8.0, 8.8, 7.2, 5.2), R("gold", 0, 1, 1, 2, 2)),
-        P(ell(8.0, 7.4, 7.2, 5.2), gold, bands=(0.8, 0.15, -0.6)),
+        P(ell(cx, cy + 2.2, rx, ry), ("gold", 0, 0, 0, 0, 0), flat=1, seam=False),
+        P(ell(cx, cy, rx, ry), ("gold", 0, 0, 0, 0, 0), flat=2, seam=False),
     )
     g = steps_of(a, "gold")
     for y in range(16):
         for x in range(16):
-            u, v = (x + 0.5 - 8.0) / 7.2, (y + 0.5 - 7.4) / 5.2
+            s = g.get(a[y, x], 0)
+            if s == 0:
+                continue
+            u, v = (x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry
             r = math.hypot(u, v)
-            if 0.62 <= r < 0.78 and g.get(a[y, x], 0) > 1:
-                a[y, x] = I("gold", g[a[y, x]] - 1)
+            if s == 1 and x < cx - 2:
+                a[y, x] = I("gold", 2)  # the edge band, lit on the left
+            elif s == 2 and r >= 0.66:
+                a[y, x] = I("gold", 3 if u + v < 0.2 else 1)  # the rim ring
+            elif s == 2 and 0.5 <= r < 0.66 and u + v >= 0:
+                a[y, x] = I("gold", 3)  # the inner wall of the rim catching the light
     put(a, [(7, 6), (8, 6), (7, 7), (8, 7)], ("gold", 0))  # the square hole
-    put(a, [(9, 7), (9, 8), (7, 8), (8, 8)], ("gold", 3))
-    return put(a, [(3, 5), (4, 4), (5, 3)], ("gold", 4))
+    put(a, [(9, 7), (7, 8), (8, 8)], ("gold", 3))
+    return put(a, [(2, 6), (3, 5), (4, 4), (5, 4)], ("gold", 4))
 
 
 def promise_token():
@@ -399,12 +438,13 @@ def rolling_pin():
 
 
 def sodden_rope():
-    """A coil of wet rope seen from above, its loose end trailing off, a drop of water under it."""
-    cx, cy, rx, ry = 7.4, 9.2, 7.0, 5.2
+    """A wet coil of rope seen from above: two turns with diagonal strand marks, a loose end
+    trailing off, a wet sheen and a drop of water under it."""
+    cx, cy, rx, ry = 7.2, 8.0, 6.8, 5.2
+    rope = R("thatch", 1, 2, 3, 4, 5)
     a = shapes(
-        P(tube((12.0, 7.6, 1.3), (14.4, 2.6, 1.2)), R("thatch", 1, 3, 4, 5, 6)),
-        P(ell(cx, cy, rx, ry), R("thatch", 1, 3, 4, 5, 6)),
-        P(ell(cx, cy, 2.0, 1.4), R("thatch", 0, 0, 0, 0, 0), seam=False, outline=False),
+        P(tube((11.4, 10.6, 1.3), (13.4, 12.6, 1.2), (15.2, 12.8, 1.1)), rope),
+        P(ell(cx, cy, rx, ry), rope),
     )
     t = steps_of(a, "thatch")
     for y in range(16):
@@ -413,12 +453,15 @@ def sodden_rope():
             if not s or s <= 1:
                 continue
             r = math.hypot((x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry)
-            if 0.3 < r < 0.95 and (r * 3.2 + 0.1) % 1.0 < 0.28:
-                a[y, x] = I("thatch", 2)
-    drop = shapes(P(ell(14.0, 13.6, 1.3, 1.8), R("azure", 1, 2, 3, 4, 4)))
+            if r < 0.24:
+                a[y, x] = I("thatch", 0)  # the hole in the middle
+            elif 0.52 <= r < 0.66:
+                a[y, x] = I("thatch", 1)  # the groove between the turns
+            elif (x + y) % 3 == 0 and s >= 3:
+                a[y, x] = I("thatch", s - 1)  # the twist of the strands
+    drop = shapes(P(ell(2.4, 14.0, 1.2, 1.7), R("azure", 1, 2, 3, 4, 4)))
     a[drop > 0] = drop[drop > 0]
-    put(a, [(13, 4), (14, 6)], ("thatch", 2))
-    return put(a, [(3, 7), (4, 6), (13, 13)], ("azure", 4))
+    return put(a, [(3, 5), (4, 4), (2, 7), (8, 6), (2, 13)], ("azure", 4))  # the wet sheen
 
 
 def warm_ember():
@@ -439,43 +482,49 @@ def warm_ember():
 
 
 def warp_totem_beach():
-    """A carved wooden totem on a sand mound: a round head with an azure sea stone, two carved
-    wings, a pale shell on its face and a wave band low on the post."""
-    wood = ("timber", 0)
+    """A carved wooden post on a sand mound in three stacked sections: the blue sea stone set in the
+    top, a shell carved on the middle, a wave band on the foot."""
     a = shapes(
-        P(ell(8.0, 14.4, 7.2, 1.8), R("thatch", 2, 4, 5, 6, 7)),
-        P(poly((4.6, 6.8), (0.6, 4.6), (0.6, 7.8), (4.6, 9.4)), R("timber", 0, 1, 2, 3, 4)),
-        P(poly((11.4, 6.8), (15.4, 4.6), (15.4, 7.8), (11.4, 9.4)), R("timber", 0, 1, 2, 3, 4)),
-        *box(4, 4, 7, 10, 2, wood, top=3, front=2, side=1),
-        P(ell(8.0, 3.2, 3.6, 3.0), R("timber", 0, 1, 2, 3, 4)),
-        P(ell(8.0, 3.4, 1.5, 1.4), R("azure", 0, 2, 3, 4, 4)),
+        P(ell(8.0, 14.2, 7.0, 1.8), R("thatch", 3, 4, 5, 6, 7)),
+        *box(4, 0, 7, 13, 2, ("timber", 0), top=3, front=2, side=1),
     )
-    put(a, [(4, y) for y in range(7, 15)], ("timber", 3))
-    shell = shapes(P(ell(7.6, 10.6, 2.6, 2.6), R("cream", 1, 2, 3, 4, 4), clip=(0, 0, 16, 11.4)))
-    a[shell > 0] = shell[shell > 0]
-    for x, y in [(6, 9), (7, 9), (8, 9), (6, 10), (8, 10)]:
-        if a[y, x] != I("cream", 1):
-            a[y, x] = I("cream", 2)
-    put(a, [(5, 13), (6, 12), (7, 13), (8, 12), (9, 13), (10, 12)], ("azure", 3))
-    return put(a, [(7, 3), (1, 5)], ("cream", 4))
+    put(a, [(4, y) for y in range(3, 15)], ("timber", 3))  # the lit left edge
+    for y in (5, 10):  # the carved grooves between the sections, a lit lip under each
+        put(a, [(x, y) for x in range(4, 11)], ("timber", 0))
+        put(a, [(x, y - 1) for x in range(11, 13)], ("timber", 0))
+        put(a, [(x, y + 1) for x in range(5, 11)], ("timber", 3))
+    for x, y in [(4, 5), (4, 10), (12, 3), (12, 8)]:
+        a[y, x] = 0  # notches cut into the outline at the grooves
+    put(a, [(5, 5), (5, 10)], ("timber", 0))
+    put(a, [(6, 2), (7, 2), (8, 2), (6, 3), (7, 3), (8, 3)], ("azure", 2))  # the sea stone
+    put(a, [(6, 2), (7, 2)], ("azure", 3))
+    put(a, [(6, 2)], ("cream", 4))
+    put(a, [(6, 4), (7, 4), (8, 4)], ("azure", 0))
+    put(a, [(6, 7), (7, 7), (8, 7), (5, 8), (9, 8), (6, 9), (8, 9), (7, 9)], ("cream", 3))  # the shell
+    put(a, [(7, 6)], ("cream", 4))
+    put(a, [(6, 8), (8, 8)], ("cream", 1))
+    put(a, [(7, 8)], ("cream", 2))
+    return put(a, [(5, 13), (6, 12), (7, 13), (8, 12), (9, 13)], ("azure", 3))  # the wave band
 
 
 def whirligig():
-    """A spinner lure on the diagonal: a red and cream body, a silver propeller at its nose, a hook
-    at its tail."""
-    silver = R("silver", 0, 1, 3, 4, 5)
+    """A spinner lure on the diagonal: a short silver body with a red bead, a brass propeller of
+    two blades spread wide at its nose, a hook at its tail."""
+    metal = R("silver", 0, 2, 3, 4, 5)
+    brass = R("gold", 0, 1, 2, 3, 4)
     a = shapes(
-        P(tube((10.4, 5.6, 0.6), (14.2, 1.8, 0.6)), silver),
-        P(tube((3.0, 13.0, 1.4), (8.8, 7.2, 2.0)), R("cloth", 0, 1, 2, 3, 4)),
-        P(ell(12.4, 7.8, 3.0, 1.4, 45), silver),
-        P(ell(8.6, 3.8, 3.0, 1.4, 45), silver),
-        P(ell(10.4, 5.8, 1.1, 1.1), R("gold", 0, 1, 2, 3, 4)),
+        P(tube((7.6, 8.4, 0.7), (12.8, 3.2, 0.7)), metal),
+        P(ell(5.8, 10.2, 3.6, 2.4, -45), metal),
+        P(ell(8.4, 3.4, 3.8, 2.2, 30), brass),
+        P(ell(12.6, 8.2, 3.8, 1.6, 60), brass),
+        P(ell(10.6, 5.6, 1.1, 1.1), R("cloth", 0, 2, 3, 4, 5)),
     )
-    put(a, [(4, 11), (5, 10), (6, 9)], ("cream", 4))  # the cream belly stripe
-    for x, y in [(2, 13), (1, 14), (1, 15), (2, 15), (3, 15), (3, 14)]:
-        a[y, x] = I("silver", 1)  # the hook
-    return put(a, [(14, 1)], ("silver", 5))
-
+    a = lines_on(a, [([(3, 13), (2, 14), (1, 15), (0, 14), (0, 12)], ("silver", 1))])  # the hook
+    put(a, [(2, 13), (1, 14)], ("silver", 3))
+    put(a, [(1, 12)], ("silver", 3))  # its barb
+    put(a, [(10, 5)], ("cream", 4))
+    put(a, [(6, 11), (7, 10)], ("cloth", 3))  # a red band round the body
+    return put(a, [(4, 9), (5, 8), (6, 7), (7, 2), (12, 6)], ("silver", 5))
 
 DRAW = {
     "icon-blue-ribbon-melon": blue_ribbon_melon,
