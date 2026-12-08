@@ -227,6 +227,45 @@ shape pass of the one before it):
 - **Then the sets not yet drawn,** most seen first: minerals (69, I8 and I8b), seeds (39), misc
   (23), wear (112), artifacts (42).
 
+## Icon drawing rules: redraw for solid, lit items (owner, 2026-12-07)
+
+The owner, after the polish round: the tools "still don't look great"; compare with Stardew's
+item icons (the saved wiki bundle page). Side by side at 8x
+(`art-source/build/review/tools-vs-ref-8x.png`, git ignored) the gap is in how the items are
+drawn, not in single pixels, so polishing again will not close it. The owner chose a redraw,
+as close to the Stardew way of drawing items as possible (the ideas, never its pixels,
+ADR 0002), in iterations. Every icon drawn from now on, and every set redrawn, follows these
+rules:
+
+1. **A solid object seen a little from above.** Show a top face and a front face (a bar is a
+   block, a pot shows its rim, a can shows the top of its body), not a flat side cut-out.
+2. **Lit from the top left in four bands.** A small bright shine (the ramp's top step, or
+   `cream` or `linen` top for a near white glint) on the top left edges, a light face, a mid
+   tone, and a deep shadow on the bottom right. Bands follow the form: along a cylinder, across
+   a block's faces.
+3. **Bulk.** The item fills about 13 to 16 pixels in its long direction and covers about 90 to
+   200 pixels. No part that carries the read is one pixel wide: handles, rods and shafts are
+   two pixels with a lit side and a shadow side.
+4. **Diagonal pose for long items.** Tools, rods, weapons, bars and logs lie across the cell
+   from the bottom left to the top right, the working end (head, tip) at the top right.
+5. **Shadows and outline in the item's own hue.** The outline is the darkest step of the part's
+   own ramp (deep red brown under copper, deep navy under steel), never a grey or a near black
+   shared by every part. The outline may drop on the lit top left edge where the shine meets
+   the slot colour.
+6. **One bold shape and one detail.** Pick the silhouette that names the item and one telling
+   detail (a gem stud, a hook, a worm). No clutter that turns to noise at 1x.
+
+Check each icon at 1x and 3x on the slot colour beside its neighbours; it must read alone at 1x.
+
+Redraw packages, one agent at a time (Opus: a redesign of the whole look):
+
+- **RT1 the main tools:** axe, hoe, pickaxe and watering can with their tiers (t1 to t4),
+  scythe, tapper, heavy tapper. Tiers keep the ramps of I1 (basic `stone`, copper `amber`,
+  steel `silver`, gold `gold`, Hearthsilver `sage`) and the top tier's gem stud.
+- **RT2 the fishing gear and weapons:** rods, baits, floats, lures, hook, tangled line, slings,
+  rolling pins, switches.
+- Then the owner's look; the same rules then go to the other sheets.
+
 ## Built
 
 Step 2, first half (2026-12-04): `scripts/art/export-sheets.mjs` (`npm run art:seed`) seeded 963 painted
