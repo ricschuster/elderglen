@@ -166,10 +166,10 @@ def cheese():
 #        detail (ramp, step) or None). Kind picks the piece and the one detail on the front piece.
 DRIED = {
     "apple": ("core", "fruit", (0, 1, 2, 3, 4), ("cream", 4, 3), ("bark", 2)),
-    "apricot": ("pit", "wall", (0, 1, 2, 3, 4), ("amber", 4, 3), ("wall", 1)),
-    "orange": ("segments", "amber", (0, 2, 3, 4, 4), ("gold", 4, 3), ("amber", 2)),
+    "apricot": ("pit", "amber", (0, 1, 2, 3, 4), ("amber", 4, 3), ("bark", 3)),
+    "orange": ("segments", "wall", (0, 1, 2, 3, 4), ("wall", 4, 4), None),
     "peach": ("pit", "skin", (1, 2, 3, 4, 5), ("gold", 4, 3), ("fruit", 1)),
-    "melon": ("wedge", "crop", (0, 1, 2, 3, 4), ("wall", 4, 3), ("bark", 2)),
+    "melon": ("wedge", "crop", (0, 1, 2, 3, 4), ("wall", 4, 3), ("bark", 1)),
     "tomato": ("seeds", "fruit", (0, 1, 2, 3, 4), ("fruit", 3, 2), ("gold", 4)),
     "crab-apple": ("core", "gold", (0, 1, 2, 3, 4), ("cream", 4, 3), ("amber", 1)),
     "pomegranate": ("seeds", "cloth", (0, 1, 2, 3, 4), ("linen", 3, 2), ("cloth", 2)),
@@ -188,6 +188,7 @@ DRIED = {
     "morel": ("tall", "bark", (0, 2, 3, 4, 5), ("cream", 4, 3), None),
     "snowcap": ("dome", "silver", (0, 1, 2, 3, 4), ("cream", 3, 2), ("cream", 4)),
 }
+GILL = {"field-mushroom": ("bark", 3)}  # gill colour where the flesh step does not read
 FRUIT = ("core", "pit", "segments", "seeds")
 BERRY = ("berry", "raisin", "drupe")
 # the three big pieces, back left, back right, front (centres)
@@ -215,39 +216,50 @@ def flesh_ramp(fl, back=False):
 def dried(name):
     kind, rn, st, fl, det = DRIED[name]
     parts, marks = [], []
-    if kind in FRUIT or kind == "wedge":
-        for k, (cx, cy) in enumerate(TRIO if kind != "wedge" else ((4.4, 6.4), (11.6, 6.2), (8.0, 11.0))):
+    if kind in FRUIT:
+        # two darker slices peek out behind at the top left and right, then one big round slice
+        for cx, cy, tilt in ((5.2, 5.6, -8), (10.8, 5.4, 8)):
+            parts.append(dict(shape=ell(cx, cy + 0.8, 4.3, 3.0, tilt), ramp=ramp(rn, st, True)))
+            parts.append(dict(shape=ell(cx, cy, 4.3, 3.0, tilt), ramp=ramp(rn, st, True), seam=False))
+            parts.append(dict(shape=ell(cx, cy - 0.2, 3.0, 1.8, tilt), ramp=flesh_ramp(fl, True), outline=False,
+                              bands=(2, -0.5, -2)))
+        fx, fy = 8.0, 9.6
+        parts.append(dict(shape=ell(fx, fy + 1.1, 5.4, 4.2), ramp=ramp(rn, st, True)))
+        parts.append(dict(shape=ell(fx, fy, 5.4, 4.2), ramp=ramp(rn, st), seam=False))
+        parts.append(dict(shape=ell(fx - 0.1, fy - 0.1, 3.9, 2.9), ramp=flesh_ramp(fl), outline=False,
+                          bands=(2, -0.5, -2)))
+        x, y = 7, 9  # the centre pixel pair is (7, 9) and (8, 9)
+        if kind == "core":  # a dark core hole with four pips round it
+            marks += [(x, y, ("bark", 1)), (x + 1, y, ("bark", 1)), (x, y - 1, det), (x + 1, y - 1, det),
+                      (x - 1, y, det), (x + 2, y, det), (x, y + 1, det), (x + 1, y + 1, det)]
+        elif kind == "pit":  # the stone in its hollow, lit top left
+            marks += [(x - 1, y - 1, (det[0], det[1] + 2)), (x, y - 1, (det[0], det[1] + 1)),
+                      (x + 1, y - 1, (det[0], det[1] + 1)), (x - 1, y, (det[0], det[1] + 1)), (x, y, det),
+                      (x + 1, y, det), (x + 2, y, det), (x, y + 1, det), (x + 1, y + 1, det)]
+        elif kind == "segments":  # white segment lines from the pith
+            wl = ("cream", 4)
+            marks += [(x, y, wl), (x + 1, y, wl), (x - 1, y, wl), (x - 2, y, wl), (x + 2, y, wl), (x + 3, y, wl),
+                      (x, y - 1, wl), (x + 1, y + 1, wl), (x, y - 2, wl), (x + 1, y + 2, wl),
+                      (x - 2, y - 2, wl), (x - 1, y - 1, wl), (x + 2, y + 1, wl), (x + 3, y + 2, wl),
+                      (x + 2, y - 1, wl), (x + 3, y - 2, wl), (x - 1, y + 1, wl), (x - 2, y + 2, wl)]
+        else:  # seeds in a ring round the middle
+            marks += [(x, y - 2, det), (x + 2, y - 1, det), (x + 3, y + 1, det), (x + 1, y + 2, det),
+                      (x - 1, y + 2, det), (x - 2, y + 0, det), (x - 1, y - 2, det), (x + 1, y, det)]
+        marks += [(3, 5, (rn, st[1])), (12, 4, (rn, st[1]))]  # a wrinkle on each back slice
+    elif kind == "wedge":
+        # three thick wedges fanned and leaning: the curved green rind below, the orange flesh up
+        # to the cut edge with a seed row
+        def half(cx, cy, r, a0):
+            ts = [math.radians(a0 + 180 * i / 16) for i in range(17)]
+            return ("poly", [(cx + r * math.cos(t), cy + r * math.sin(t)) for t in ts])
+        for k, (cx, cy, a0) in enumerate(((5.0, 6.2, 28), (11.0, 6.2, -28), (8.0, 7.6, 0))):
             back = k < 2
-            sk, fr = ramp(rn, st, back), flesh_ramp(fl, back)
-            if kind == "wedge":  # a thick melon wedge: flesh up, rind below
-                parts.append(dict(shape=ell(cx, cy - 1.0, 4.0, 4.2), ramp=sk, clip=(0, cy - 1.0, 16, 16)))
-                parts.append(dict(shape=ell(cx, cy - 1.0, 3.0, 3.0), ramp=fr, clip=(0, cy - 1.0, 16, 16),
-                                  outline=False, bands=(2, 0.2, -2)))
-                parts.append(dict(shape=ell(cx, cy - 1.0, 4.0, 1.3), ramp=fr, seam=False, bands=(2, -2, -2)))
-            else:  # a wrinkled ring or half: the rind round the edge, the flat lit flesh face inside
-                tilt = (-10, 10, 0)[k]
-                parts.append(dict(shape=ell(cx, cy + 1.0, 4.1, 3.0, tilt), ramp=ramp(rn, st, True)))
-                parts.append(dict(shape=ell(cx, cy, 4.1, 3.0, tilt), ramp=sk, seam=False))
-                parts.append(dict(shape=ell(cx - 0.1, cy - 0.1, 2.9, 2.0, tilt), ramp=fr, outline=False,
-                                  bands=(2, -0.5, -2)))
-            wr = (rn, st[1])  # a wrinkle across the flesh, in the rind's shadow
-            marks += [(int(cx) - 2, int(cy) + 1, wr), (int(cx) - 1, int(cy) + 1, wr)] if kind != "wedge" else \
-                [(int(cx) + 1, int(cy) - 1, (fl[0], fl[2]))]
-        fx, fy = int(TRIO[2][0]), int(TRIO[2][1])
-        if kind == "core":  # a dark core with its pips
-            marks += [(fx, fy - 1, det), (fx + 1, fy - 1, det), (fx, fy, det), (fx + 1, fy, ("bark", 1))]
-        elif kind == "pit":  # the stone in its hollow
-            marks += [(fx, fy - 1, det), (fx + 1, fy - 1, det), (fx - 1, fy, det), (fx, fy, det), (fx + 1, fy, det),
-                      (fx - 1, fy - 1, (det[0], det[1] + 1))]
-        elif kind == "segments":  # citrus segments: spokes from the pith
-            sp = (rn, st[2])
-            marks = [m for m in marks if m[1] != fy + 1 or m[0] > 15]
-            marks += [(fx, fy, ("cream", 4)), (fx - 2, fy, sp), (fx + 2, fy, sp), (fx, fy - 2, sp), (fx, fy + 1, sp),
-                      (fx - 1, fy - 1, sp), (fx + 1, fy - 1, sp), (fx - 1, fy + 1, sp), (fx + 1, fy + 1, sp)]
-        elif kind == "seeds":
-            marks += [(fx - 1, fy - 1, det), (fx + 1, fy - 1, det), (fx, fy, det), (fx + 2, fy, det), (fx - 1, fy + 1, det)]
-        elif kind == "wedge":  # a row of seeds along the flesh
-            marks += [(fx - 2, fy - 1, det), (fx, fy - 1, det), (fx + 2, fy - 1, det)]
+            parts.append(dict(shape=half(cx, cy, 5.0, a0), ramp=ramp(rn, st, back)))
+            nx, ny = -math.sin(math.radians(a0)), math.cos(math.radians(a0))  # keep the cut edge as a seam
+            parts.append(dict(shape=half(cx + 0.8 * nx, cy + 0.8 * ny, 3.4, a0), ramp=flesh_ramp(fl, back), outline=False,
+                              bands=(2, -0.5, -2)))
+            marks += [(int(cx + 1.9 * math.cos(math.radians(a0 + a))), int(cy + 1.9 * math.sin(math.radians(a0 + a))),
+                       det) for a in (55, 90, 125)]
     elif kind in BERRY or kind == "hip":
         pts = MOUND if kind != "hip" else ((5.2, 6.8), (10.6, 6.6), (3.6, 11.0), (8.0, 10.4), (12.4, 11.2))
         for k, (cx, cy) in enumerate(pts):
@@ -295,27 +307,36 @@ def dried(name):
                 rg, pt = (rn, st[4]), (rn, st[0])
                 marks += [(x - 1, y - 2, pt), (x + 1, y - 2, pt), (x, y - 1, rg), (x - 1, y, pt), (x + 1, y, pt),
                           (x, y + 1, rg), (x - 1, y + 2, pt), (x + 1, y + 2, pt), (x, y - 3, rg)]
-        else:
+        elif kind == "funnel":
             # back right: a cap lying gill side up (pale disc, dark gill lines, the stem stub)
             parts.append(dict(shape=ell(11.0, 6.8, 4.1, 3.0), ramp=ramp(rn, st, True)))
             parts.append(dict(shape=ell(11.0, 6.6, 3.0, 2.0), ramp=fr, bands=(2, 0.1, -2)))
             for x, y in ((9, 5), (10, 5), (12, 5), (13, 5), (9, 7), (10, 7), (12, 7), (13, 7), (9, 6), (13, 6)):
                 marks.append((x, y, gill))
             marks += [(11, 6, ("bark", 2)), (11, 5, gill), (11, 7, gill)]
-            for k, (cx, cy) in enumerate(((4.8, 8.2), (8.6, 11.0))):
-                if kind == "funnel":  # chanterelle: a wavy funnel cap narrowing to the stem
-                    parts.append(dict(shape=("poly", [(cx - 4.0, cy - 1.6), (cx + 4.0, cy - 1.6), (cx + 1.2, cy + 4.0),
-                                                      (cx - 1.2, cy + 4.0)]), ramp=ramp(rn, st, k == 0)))
-                    parts.append(dict(shape=ell(cx, cy - 1.6, 4.0, 1.7), ramp=ramp(rn, st, k == 0)))
-                    marks += [(int(cx) - 1, int(cy) + 1, (rn, st[1])), (int(cx) + 1, int(cy) + 2, (rn, st[1]))]
-                else:  # a dome cap on a short thick stem
-                    parts.append(dict(shape=("tube", [(cx, cy + 1.0, 1.5), (cx, cy + 3.6, 1.4)]), ramp=fr))
-                    parts.append(dict(shape=ell(cx, cy + 0.6, 4.2, 3.6), ramp=ramp(rn, st, k == 0),
-                                      clip=(0, 0, 16, cy + 1.3)))
-                    marks += [(int(cx) - 1, int(cy) - 1, (rn, st[4]))]
-                    if det:  # snowcap: a cap of snow white flecks
-                        marks += [(int(cx) - 2, int(cy) - 1, det), (int(cx), int(cy) - 2, det),
-                                  (int(cx) + 1, int(cy) - 1, det), (int(cx) - 1, int(cy) - 2, det)]
+            for k, (cx, cy) in enumerate(((4.8, 8.2), (8.6, 11.0))):  # chanterelle: wavy funnel caps
+                parts.append(dict(shape=("poly", [(cx - 4.0, cy - 1.6), (cx + 4.0, cy - 1.6), (cx + 1.2, cy + 4.0),
+                                                  (cx - 1.2, cy + 4.0)]), ramp=ramp(rn, st, k == 0)))
+                parts.append(dict(shape=ell(cx, cy - 1.6, 4.0, 1.7), ramp=ramp(rn, st, k == 0)))
+                marks += [(int(cx) - 1, int(cy) + 1, (rn, st[1])), (int(cx) + 1, int(cy) + 2, (rn, st[1]))]
+        else:
+            # a heap of whole dried caps, touching: one tipped on the right to show its gills, a domed
+            # cap on its stem at the back left and one in front
+            gl = GILL.get(name, gill)
+            parts.append(dict(shape=ell(11.2, 8.2, 3.5, 3.7, 25), ramp=ramp(rn, st, True)))
+            parts.append(dict(shape=ell(11.4, 8.4, 2.5, 2.7, 25), ramp=fr, bands=(2, 0.1, -2)))
+            for x, y in ((10, 7), (12, 7), (10, 9), (12, 9), (11, 6), (11, 10), (13, 8), (9, 8)):
+                marks.append((x, y, gl))
+            marks += [(11, 8, ("bark", 2)), (12, 8, ("bark", 2))]
+            for k, (cx, cy, rx, ry) in enumerate(((5.0, 6.6, 3.7, 3.2), (7.6, 10.4, 4.4, 3.5))):
+                parts.append(dict(shape=("tube", [(cx + 0.3, cy + 0.8, 1.5), (cx + 0.5, cy + 3.4, 1.4)]),
+                                  ramp=flesh_ramp(fl, k == 0)))
+                parts.append(dict(shape=ell(cx, cy + 0.9, rx, ry + 0.9), ramp=ramp(rn, st, k == 0),
+                                  clip=(0, 0, 16, cy + 1.5)))
+                x, y = int(cx), int(cy)
+                marks += [(x - 1, y - 1, (rn, st[4]))]
+                if det:  # snowcap: a cap of snow white flecks
+                    marks += [(x - 2, y, det), (x, y - 2, det), (x + 1, y - 1, det), (x - 1, y - 2, det), (x + 2, y, det)]
     a = dg.draw_shapes(dict(parts=parts))
     for x, y, c in marks:
         if 0 <= x < 16 and 0 <= y < 16 and a[y, x]:

@@ -1334,3 +1334,16 @@ dark pits. Review: `art-source/build/review/ir7b-dried-3x.png` (before at the IR
 
 - Still weak: apricot, peach and orange are close in hue at 1x and told apart mainly by the
   front detail; the ring heap can read as one lobed blob at 1x; the dyes differ by hue only.
+
+IR7c (2026-12-08): three dried groups reshaped after the coordinator's 6x look. The ring fruits
+read as one lobed heart, so the front piece is now one big round slice about 11 by 9 pixels with
+a rind band all round, a lit flesh face and its detail in the middle (core hole and pips, stone,
+white segment lines, a ring of seeds), with two darker slices peeking out behind at the top left
+and right; apricot is now a soft orange (`amber`), orange a bright `wall` orange with white
+segment lines, peach stays pink gold. Melon is three thick wedges fanned and leaning, curved
+green rind below, orange flesh with a seed row. Cave, field and snowcap are a touching heap of
+dried caps: two domed caps on short stems and one tipped on the right to show its gills (field
+gills brown). Review: `art-source/build/review/ir7c-dried-3x.png` (before at the IR7b commit).
+
+- Still weak: the melon fan still reads partly as a bowl or crown at 1x; the ring stack's back
+  slices can read as ears.

@@ -3,7 +3,9 @@ and 2x on the slot colour, into art-source/build/review/ir7-artisan-3x.png. With
 only the 21 dried goods, before at the IR7 draft commit (or --ref=<commit>), into
 art-source/build/review/ir7b-dried-3x.png.
 
-    python3 art-source/icons-artisan/redraw/review_ir7.py [--dried] [--ref=<commit>]
+    python3 art-source/icons-artisan/redraw/review_ir7.py [--dried] [--ref=<commit>] [--out=<name.png>]
+
+IR7c: --dried --ref=0abc7ab8 --out=ir7c-dried-3x.png
 """
 import io
 import os
@@ -56,7 +58,8 @@ def main():
         im.alpha_composite(g.resize((32, 32), Image.NEAREST), (6 + (k % 22) * 36, top + 24 + (k // 22) * 34))
     im = im.crop((0, 0, max(W, 6 + len(names) * 18), top + 24 + 2 * 34 + 4))
     os.makedirs(REVIEW, exist_ok=True)
-    path = os.path.join(REVIEW, "ir7b-dried-3x.png" if DRIED else "ir7-artisan-3x.png")
+    out = next((a[6:] for a in sys.argv if a.startswith("--out=")), None)
+    path = os.path.join(REVIEW, out or ("ir7b-dried-3x.png" if DRIED else "ir7-artisan-3x.png"))
     im.save(path)
     print("review", path)
 
