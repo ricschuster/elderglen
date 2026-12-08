@@ -679,6 +679,24 @@ silhouette; the slabs read as concentric rings (tilt the bands); jade disc, opal
 need a stronger glint; the two shards (obsidian, lava glass) and glimmerstone are the least
 shaped; quartz and selenite are tall rectangles with a cap, bevel their tips.
 
+Package I8b, the minerals icons, shape pass (2026-12-07): 27 of the 69 icons edited by one-off
+scripts on px helpers, judged at 8x and at 1x on the slot colour; the rest kept. Gems: cinder
+ruby stays the round brilliant with compass creases, peridot is a horizontal marquise with a
+diamond table, low a a square princess cut with X facets, ember topaz a step cut with a ring of
+bevels, so the four no longer read alike. Crystals: the five clusters (citrine, amethyst, rime,
+loam, cinder) are three or four points of different heights and lean out of a rough chipped rock
+base; quartz and selenite are bevelled points with a lit face and a faceted tip (selenite leans,
+points down). Ores: chipped silhouettes, cracks, three fleck clusters of 2 to 3 pixels in the
+metal's ramp with a light pixel. Slabs: wavy parallel bands across an irregular slab, a different
+tilt and wave for each. Jade disc, both opals and the pearl have a white glint (opals also pairs
+of colour play); obsidian and lava glass are faceted conchoidal shards with a top left edge
+highlight; glimmerstone is a rough teal stone with scattered sparks and two four point stars.
+`minerals-seed.py` is frozen (exits with a message, even with `--force`). Repacked with
+`minerals_icons`. Review: `art-source/build/review/i8b-minerals-8x.png` (I8 left, pass right)
+and `i8b-minerals-1x.png`. Open: the marquise peridot and the loam cluster are still close to
+their neighbours in tone, selenite is thin at 1x, opal colour play is small; blades, octahedra,
+cabochons and tumbled stones were kept as drawn.
+
 Package I9, the forage goods icons, structure pass (2026-12-07): all 7 icons of `items-forage`
 redrawn in the version 10 palette, top left light, a dark outline per part, 16 by 16, no ground
 shadow, written by `art-source/icons-forage-goods/forage-goods-seed.py` (one `icon-<key>.png` per

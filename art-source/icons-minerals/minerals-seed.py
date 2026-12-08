@@ -1,7 +1,8 @@
 """minerals-seed: the minerals item icons (package I8, note 115 Built), 16 by 16, one PNG per
 key in art-source/icons-minerals/<key>.png (the key is the texture key, `icon-coal`), on the
 shared palette. Structure only: silhouette, palette, light from the top left, a dark outline
-per part; a shape pass (I8b) follows, so no pixel polish here.
+per part; FROZEN since the shape pass (I8b, 2026-12-07): the PNGs are the source, edited with px;
+this script refuses to run.
 
 Families share forms: ores (a grey stone chunk with flecks in the metal's ramp), bars (one
 ingot), geodes (a round rough stone with a cut window), cut gems (one faceted engine over
@@ -610,6 +611,8 @@ def build():
 
 
 def main():
+    # FROZEN since the shape pass (I8b, 2026-12-07): the icon PNGs carry it; no --force.
+    sys.exit("minerals-seed is FROZEN: the icon PNGs carry the shape pass (I8b) and are edited with px")
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", default="")
