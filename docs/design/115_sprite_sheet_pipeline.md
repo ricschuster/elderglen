@@ -298,6 +298,11 @@ for RT4 (the pickaxe and the I1 tiers stay):
   hanging below with sap dripping in. The heavy tapper is the same with a bigger bucket and a
   metal band.
 
+Top tier colour (owner, 2026-12-07): Hearthsilver stood too close to the stone and steel tiers
+in `sage`. It moves to the `azure` ramp (already in the palette), with the red gem stud kept.
+This applies to every Hearthsilver item: the t4 tools, the Hearthsilver sling, rolling pin and
+switch, the Hearthwell rod's reel, and the Hearthsilver ore and bar in `items-minerals`.
+
 ## Built
 
 Step 2, first half (2026-12-04): `scripts/art/export-sheets.mjs` (`npm run art:seed`) seeded 963 painted
