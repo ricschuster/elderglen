@@ -1032,3 +1032,8 @@ tiers show no stray pixel there. Review: `tools-review.py --seed-rev af51fc61 --
 slot colour. Still weak: the hoe plate at 45 degrees is close to a cleaver at 1x and tells from the
 axe mainly by its straight edge and missing poll; the scythe's snath is a two row staircase at 8x
 and its grip is small; the tapper spout is small beside the trunk. RT4b (owner): the scythe blade is longer, sweeping out to the right edge of the cell and down the right side to row 12 (about 6 rows longer), thinning from a four pixel band with a lit edge to a one pixel point; the snath and grip are unchanged.
+
+Package RT5 (colour only): Hearthsilver moved from `sage` to `azure`, step for step, red gem stud
+kept. Files: the t4 axe, hoe, pickaxe and can, the Hearthsilver sling, rolling pin and switch, the
+Hearthwell rod (reel and ferrule), and the Hearthsilver ore (its rock stays) and bar. Packs
+`items-tools` and `items-minerals` re-exported. No other tool icon used `sage`.
