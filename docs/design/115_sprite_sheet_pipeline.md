@@ -1297,3 +1297,212 @@ IR6b (2026-12-08): the roe heap filled only about 10 by 6 pixels and read as bea
 now seven bigger eggs (5 by 5 stamps) mounded about 14 by 12 in a shallow dish, each with a lit
 rim, a fixed cream shine dot and a dark eye spot (`silver` 0, the embryo, survives 4 step ramps);
 the aged roe label is warm cream, not pink. Review: `art-source/build/review/ir6b-roe-3x.png`.
+
+Package IR7 (2026-12-08): the 43 artisan icons of `items-artisan` redrawn under the icon drawing
+rules (`art-source/icons-artisan/redraw/`: the build in `draw_artisan.py`, hand-placed maps in
+`maps_artisan.py`, the round bodies on the IR5 shape kit); the sheet repacked with
+`artisan_icons()` only. Review: `art-source/build/review/ir7-artisan-3x.png`. Judgement calls:
+
+- **Goods (11) and green tea:** each its own silhouette. Beer a glass tankard of amber beer with
+  foam over the rim and a handle; wine a tall dark bottle with a red wax seal and a cream label;
+  juice a clear tumbler of orange juice with an orange wheel on the rim; jam a short red jar under
+  a checked cloth cap; pickles a wide jar of pale brine with three pickles and a screw lid; honey
+  a round brown pot with gold honey running down and a dipper; mayonnaise a white lidded crock with
+  a yolk band; cloth a folded bolt with scalloped folds and a linen tie; mead a squat stoneware jug,
+  amber glaze over cream, with a cork and a gold drip; oil a slim green gold cruet with a glass
+  handle; cheese a wheel seen from above with a wedge cut out, the paste and holes on the cut
+  faces; green tea a white cup on a saucer with two leaves.
+- **Dyes (9):** one squat inkwell bottle of dye with a cork, a drip down its side and a puddle at
+  its foot, told apart by hue only.
+- **Dried goods (22):** drafted as three pieces on a twine; that form failed (a 1 pixel twine,
+  pieces of 5 to 7 pixels, far under the bulk rule, all alike at 1x) and was redone in IR7b.
+
+IR7b (2026-12-08): the dried goods are now a small heap of big dried pieces seen a little from
+above, about 14 by 12 pixels in the lower centre, no twine, drawn on the shape kit with the back
+pieces a step darker. Ring fruits (apple, apricot, orange, peach, tomato, crab apple,
+pomegranate, wild plum) are three wrinkled rings or halves showing their thickness, the rind and
+the lit flesh face in two colours, one detail on the front piece: a dark core (apple, crab
+apple), a stone (apricot, peach, wild plum), segments (orange) or seeds (tomato, pomegranate).
+Melon is three wedges, orange flesh up and green rind below. Berries are a mound of seven
+shrivelled berries with a wrinkle and a shine dot each (cherry with stalks, grape as raisins with
+deep wrinkles, bramble berry and salmonberry with drupelet seams, spice berry with green calyx
+specks); rose hip a mound of red orange ovals with dark calyx tips; hot pepper three thick
+wrinkled pods fanned from their green caps. Mushrooms are dried caps in their own shape, the back
+right one lying gill side up: dome caps on short stems (cave blue grey, field cream, snowcap dark
+with white flecks), chanterelle wavy funnels, morel tall honeycomb caps with light ridges and
+dark pits. Review: `art-source/build/review/ir7b-dried-3x.png` (before at the IR7 draft commit).
+
+- Still weak: apricot, peach and orange are close in hue at 1x and told apart mainly by the
+  front detail; the ring heap can read as one lobed blob at 1x; the dyes differ by hue only.
+
+IR7c (2026-12-08): three dried groups reshaped after the coordinator's 6x look. The ring fruits
+read as one lobed heart, so the front piece is now one big round slice about 11 by 9 pixels with
+a rind band all round, a lit flesh face and its detail in the middle (core hole and pips, stone,
+white segment lines, a ring of seeds), with two darker slices peeking out behind at the top left
+and right; apricot is now a soft orange (`amber`), orange a bright `wall` orange with white
+segment lines, peach stays pink gold. Melon is three thick wedges fanned and leaning, curved
+green rind below, orange flesh with a seed row. Cave, field and snowcap are a touching heap of
+dried caps: two domed caps on short stems and one tipped on the right to show its gills (field
+gills brown). Review: `art-source/build/review/ir7c-dried-3x.png` (before at the IR7b commit).
+
+- Still weak: the melon fan still reads partly as a bowl or crown at 1x; the ring stack's back
+  slices can read as ears.
+
+IR7d (2026-12-08): the ring fruits stack two darker slices behind the front slice, stepped up and
+to the right so only their rims show along the top right (a short leaning stack, not ears); the
+melon is two thick wedges on the diagonal, the back one darker, each with a curved green rind on
+its lower left and a lit orange cut face with a seed row. Review:
+`art-source/build/review/ir7d-dried-3x.png` (before at the IR7c commit).
+
+Package IR8 (2026-12-08): the 30 dish icons of `items-dishes` redrawn under the icon drawing
+rules (`art-source/icons-dishes/redraw/`: the build in `draw_dishes.py`, all on the IR5 shape kit
+with a few hand touches; `dishes-seed.py` stays frozen); the sheet repacked with `dishes_icons()`
+only. Review: `art-source/build/review/ir8-dishes-3x.png` (before at `origin/main`). Every icon
+is now 13 to 16 px long and covers 91 to 165 px. Judgement calls:
+
+- **Soups and stews (5):** one deep `azure` bowl seen a little from above (a foot, a lit outer
+  wall with a glaze shine, the rim, a broth surface lit flat), its bands set to lean light so the
+  bowl is glazed, not a dark pit; each broth has its own colour and one bold detail standing out
+  of it. Algae soup two broad weed fronds; fisher stew a pale chowder with a grey fish tail
+  standing up; mushroom stew a brown stew with a big cap on a cream stalk; pumpkin soup amber with
+  a cream swirl and steam; harvest hotpot a red stew with a big carrot and a pea.
+- **Plated dishes (7):** one `cream` plate with a lit rim and a front edge, the food piled high:
+  fried egg (a thick white, a tall yolk), hearty omelette (a fat fold with herbs), innkeepers
+  roast (a brown dome with a bone end), cheese melt (a slice of toast with round top lobes, the
+  cheese running down the front), baked potato (split, the fluffy inside and a butter pat), mayo
+  slaw (a cream mound with green and orange shreds), garden salad (leaves with two tomatoes).
+- **Baked goods (4):** bread a tall domed loaf with three lit scores; honey cake a square slab
+  with a cream top, two layers and a filling on the front face and a honey drip; market pie a deep
+  round crust with a side face and a lattice over red fruit; inn custard a squat gold drum on a
+  small plate with a caramel top running down.
+- **Fruit, eggs, frost berry, tea leaf (10):** whole and lit, sizes varied (cherry and apricot
+  smaller, apple, orange and pomegranate biggest). Apple two lobes with a clear cleft, stem and
+  leaf; pomegranate a spiky crown and a split on its front with pith and seeds; eggs upright
+  (the duck egg bigger, `sage`, speckled); frost berry three `azure` berries on a twig with frost
+  sparks; tea leaf a big pointed leaf with a midrib and a small bud leaf.
+- **Drinks and forge goods (4):** herb tea a deep cup of green tea on a saucer with a loop handle
+  and steam; life elixir a round red flask with a glass neck and cork; oil of garlic a square
+  shouldered bottle (front, side and shoulder faces) with a garlic label; miners treat a wrapped
+  sweet on the diagonal with a stone band and paper twists.
+
+Still weak: the baked potato reads as a brown round with a pale patch at 1x (the split is not
+bold); the fried egg yolk is boxy; the five bowls share a large dark outline at the foot, so at 1x they
+tell apart by broth colour and detail more than by shape; the tea leaf is thin for its length (91
+px); the algae fronds read as lettuce.
+
+IR8b (2026-12-08): six dishes reshaped after the coordinator's 5x look, the other 24 unchanged.
+Innkeepers roast a bigger brown oval joint with crackling lines, a pale bone with a knob to the
+top right and a green sprig; baked potato a long jacket potato on the diagonal, matte skin with
+eye specks, split along its length with the cream inside showing and a butter square; mushroom
+stew two round cream caps with curved rims floating in the brown broth (no square shoulders);
+miners treat a sweet lying flat, a round amber middle with a stone band and symmetric paper
+twists (a bow tie); fried egg a 5 by 5 round yolk with a shine on a wobbly white; inn custard a
+round fluted cream ramekin seen from above, a glossy caramel top inside the lit rim with a spoon
+dent. Review: `art-source/build/review/ir8b-dishes-3x.png` (before at the IR8 commit).
+
+IR8c (2026-12-08): inn custard a round cream ramekin seen from above, a wide lit rim (about 14 by
+9 px) round a glossy caramel disc with a shine arc and a short fluted side band; mushroom stew a
+dark earthy brown broth, no green, with one big tan cap and a smaller one floating mid bowl, each
+over a pale rim underside. Review: `art-source/build/review/ir8c-dishes-3x.png` (before at the
+IR8b commit).
+
+Package IR9a (2026-12-08): the first half of `items-minerals`, 34 of the 69 icons (ores, bars,
+geodes, plain stones, shards and crystals), redrawn under the icon drawing rules
+(`art-source/icons-minerals/redraw/`: a mineral kit `mineralkit.py` on the IR5 shape kit, the
+build in `draw_minerals.py`, a README; `minerals-seed.py` stays frozen); the sheet repacked with
+`minerals_icons()` only. The cut gems, cabochons, tumbled stones, slabs, opals and pearl wait for
+IR9b on the same kit. Review: `art-source/build/review/ir9a-minerals-3x.png` (before at
+`origin/main`, then all 69 at 1x and 2x). Every icon is now 13 to 16 px long and covers 94 to
+154 px. Judgement calls:
+
+- **Ores (4):** one chunky faceted `stone` rock seen a little from above (a lit top facet with
+  a shine edge, a mid left front facet, a shadow right front facet, a chipped silhouette) with
+  four lit metal nuggets of 4 or 5 pixels in the tier ramp; Hearthsilver in `azure`.
+- **Bars (4):** one ingot on the diagonal (about 14 by 11): a lit top face with a shine edge and
+  a stamped panel, a mid end face, a shadow front face; copper `amber`, iron `silver`, gold
+  `gold`, Hearthsilver `azure`.
+- **Geodes (4):** one round rough stone in a darker ramp, cut open toward the lower right: a pale
+  rim, a toothed crystal lining lit on its far wall (so it reads hollow), a dark centre (purple,
+  icy on `shoal`, glowing gold core on dark `wool` for magma, colour flecks on cream for omni).
+- **Plain stones and shards (7):** coal a pointed faceted heap in near black with grey sheen
+  flecks; stone a lit boulder with a flat top facet and one crack; clay a pinched two lobe lump
+  with a thumb dent and a wet sheen; hazel stone a banded egg in `bark` with a cream band;
+  slag obsidian a broad black glass shard on the diagonal with a blue glint edge; lava glass an
+  orange faceted glassy chunk, a glowing core, a dark cooled crust below; glimmerstone a `sage`
+  faceted stone with a big four point sparkle.
+- **Crystals (15):** single points lean about 25 degrees (bottom left to top right; a 45 degree
+  pose read as pencils at this size), three faces and a bevelled tip: quartz clear with a glint,
+  snow beryl a flat capped prism with snow on the cap, sleet zircon double pointed, brook
+  tourmaline green with a dark cap and striations, icicle selenite pointing down. Clusters of
+  three to five points of different heights lean out of a small rock (citrine, amethyst with
+  five, rime with frosted tips, loam with three and dark inclusions, cinder on a dark rock with
+  embers); smoulder kyanite flat `azure` blades with gold ember tips; tundra celestine pale grey
+  blue tabular points; the fluorites lit octahedra (aurora green over purple, fern green with a
+  dark girdle band); barley calcite a pale gold rhomb with a doubled line and a glint.
+
+Still weak: barley calcite reads as a butter block more than a crystal; the frozen and plain
+geodes read a little like eyes (the round hollow in a round rim); lava glass sits close to the
+orange tumbled stones at 1x; snow beryl and sleet zircon are small for single points (about 90
+to 120 px); the five clusters share one rock and mostly tell apart by hue.
+
+IR9a2 (2026-12-08): three fixes after the coordinator's look; the other icons are unchanged. The geodes
+(plain, frozen, omni, and magma to match) are split in half: the whole rough back half at the
+top left, a jagged crack, the cut half tilted toward the viewer with a pale rim round a lumpy
+hollow that fills most of it, lined with lit crystal teeth pointing inward round a lighter
+centre (no dark pupil). Barley calcite is a sheared rhombohedron in pale honey, with a light top,
+a dark right face and three thin cleavage lines. It has no sparkle now. Snow beryl is a 15 px
+hexagonal prism leaning like the other points: three pale aqua faces, a flat lit hexagonal cap,
+and snow on a small rock at its foot. Review: `art-source/build/review/ir9a2-minerals-3x.png`
+(before at the IR9a commit). Still weak: calcite still reads a little like a nugget at 1x.
+
+Package IR9b (2026-12-08): the other half of `items-minerals`, 35 of the 69 icons (cut gems,
+cabochons, tumbled stones, banded slabs, opals and the winter pearl), redrawn under the icon
+drawing rules in `art-source/icons-minerals/redraw/draw_gems.py` (a `gem`, `dome`, `pebble` and
+`slab` maker on the mineral kit); `draw_minerals.py` imports it, so one run builds all 69. The
+sheet repacked with `minerals_icons()` only. Review:
+`art-source/build/review/ir9b-minerals-3x.png` (before at the IR9a2 commit, then all 69 at 1x
+and 2x). Every icon is 14 to 16 px long and covers 110 to 192 px. Judgement calls:
+
+- **Cut gems (16):** one maker for all: the girdle outline, seen a little from above, with the
+  pavilion as a dark band under the bottom edge, a ring of crown facets shaded by the way they
+  face (brilliant cuts in alternating sectors, step cuts mitred into rings along the edges), a
+  flat lit table framed by a mid crease on its near side and a lit ridge on its far side, and a
+  white four point glint. Each has its own outline: cinder ruby round brilliant, hoar sapphire
+  tilted oval, clover peridot marquise, crucible alexandrite a wide emerald cut split teal and
+  purple, ember topaz a long baguette, drift kunzite a pear, heartfire diamond a heart,
+  northlight spinel a trillion, glacier topaz a long hexagon, deepwater aquamarine an Asscher
+  square in `sage`, diamond the side on kite (crown, girdle line, pavilion to a point). The five
+  placeholder gems keep their `gems.json` hues: low a a rose red cushion, low b a green emerald
+  cut, mid a a blue octagon, mid b a purple princess square, high a an orange hexagon with a
+  bigger glint.
+- **Cabochons (4):** smooth lit domes over a dark rim band, a curved shine: sunstone amber with
+  gold glitter, pale moonstone a flat oval with a floating blue sheen, river garnet a deep wine
+  tilted oval; dune jade stays a thick pierced disc (top ring lit, edge below, the far inner wall
+  lit in the hole).
+- **Tumbled stones (7):** lumpy pebbles from two lit ellipses, one mark each: carnelian a red
+  spot, rhodonite (now `root` pink purple) a black vein, serpentine a sheen streak, labradorite
+  a blue flash, onyx a white band, chalcedony a waxy arc; amber drop a drop with a speck inside.
+- **Slabs (5):** a thick slice, the top face filled with tilted wavy bands (each its own tilt,
+  period and wave) over an edge face lighter at the left, a dark crease between: moss agate pale
+  with green moss, forge jasper red, rust jasper brown, scorch agate black and fire, kiln
+  sardonyx a straight edged red and white slice.
+- **Opals and pearl (3):** frost opal a pale dome with blue, green, pink flecks; pyre opal a tall
+  salmon red dome with gold and green flecks (moved off amber so it does not match sunstone);
+  the winter pearl a 14 px sphere with a cream highlight and a warm `linen` bounce inside the
+  bottom right rim.
+
+Still weak: the crown facets read as soft shading more than crisp cuts at 1x (the table frame
+and the outline carry the read); orange is crowded (ember topaz, high a, sunstone, carnelian);
+ruby and low a are both red and close in size; the slab edge faces are thin at 1x; carnelian's
+spot and chalcedony's sheen are faint.
+
+IR9b2 (2026-12-08): four fixes after the coordinator's look; the other icons are unchanged. Ember
+topaz is a standing emerald cut (a tall octagon) in golden orange (amber shadows under `gold`
+lights), so it no longer reads as a copper bar. High gem A is a yellow `gold` hexagon with pointed
+side corners, a six sector crown and crisp star lines from the table corners. Amber drop is a
+rounded honey resin lump glowing lighter at the lower right, with a glint and a dark insect
+speck. Forge jasper, rust jasper and kiln sardonyx are rounded pebble slices (`lump` outlines)
+with wavy bands curving round an off centre point and the edge face showing at the bottom right;
+moss and scorch agate keep their slabs. Review: `art-source/build/review/ir9b2-minerals-3x.png`
+(before at the IR9b commit). Still weak: the topaz step facets stay soft at 1x; the amber lump
+is close to a round fruit.
