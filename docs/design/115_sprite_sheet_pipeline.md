@@ -645,3 +645,36 @@ shade one step darker. `--seed-rev edf08bd6 --prefix ip4` writes
 `tools` and `dishes` (before left, after right). Open: the base heads are only a mild warm grey
 against steel (a rougher chipped edge would part them more); the peach is a red-rimmed half that
 could be read as an apple at 1x; the pine tar gloss is a single pixel streak.
+
+Package I8, the minerals icons, structure pass (2026-12-07): all 69 icons of `items-minerals`
+redrawn in the version 10 palette, top left light, a dark outline per part, 16 by 16, no ground
+shadow, written by `art-source/icons-minerals/minerals-seed.py` (one `icon-<key>.png` per key
+beside it; refuses to overwrite without `--force`; the shape pass I8b edits the PNGs and then
+freezes it). `scripts/art/export_glimpse.py` (`minerals_icons`, also called from `main()`) packs
+them into `art/items/items-minerals.png`, same keys and order, on `home`. Families: ores (copper,
+iron, gold, Hearthsilver) are one grey `stone` chunk with flecks or a vein in the metal's ramp;
+bars share one ingot (lit top face, bevel) tinted `amber`, `silver`, `gold`, `sage`; geodes are
+one round rough stone with a cut window (plain purple, frozen ice, magma glowing, omni with
+colour flecks); coal a black faceted lump with a sheen; stone, clay, hazel stone plain chunks
+of their own shape; slag obsidian and lava glass jagged glassy shards. Cut gems share one
+faceted engine (eight crown facets round a lit table, a white glint) over different outlines:
+round (cinder ruby, clover peridot), cushion (low a), horizontal rectangle (ember topaz),
+emerald (low b, aquamarine, alexandrite two toned), oval and a mirrored oval (mid a, hoar
+sapphire), pear (mid b, kunzite), hexagon (high a), pointed hexagon (glacier topaz), triangle
+(northlight spinel), kite (diamond), heart (heartfire diamond). Crystals: single points
+(quartz, snow beryl, a short zircon, a tourmaline with a dark cap and stripes, a downward
+selenite icicle), clusters on a rock (citrine, amethyst, rime, loam, cinder), blades (kyanite
+with ember tips, celestine), octahedra (the two fluorites), a rhombohedron (calcite). Cabochons
+(sunstone, moonstone, garnet, jade disc), tumbled stones (carnelian, rhodonite, serpentine,
+labradorite, onyx, chalcedony, amber drop), banded slabs (moss agate, forge and rust jasper,
+scorch agate, sardonyx), two opals (frost, pyre) and the winter pearl. Colours follow the
+names (cinder, ember, pyre warm; frost, rime, sleet, glacier icy; moss, fern, clover green).
+Review: `art-source/icons-minerals/minerals-review.py` writes
+`art-source/build/review/i8-minerals-8x.png` (old beside new) and `i8-minerals-1x.png` (1x and
+3x on the slot colour); `--seed-rev <rev> --prefix i8b` for the shape pass. For I8b to fix:
+too many gems are the same faceted blob at 1x (cinder ruby, peridot, low a, topaz differ mainly
+by colour and a little outline); crystal clusters are three squat blocks on a flat rock, give
+them lean and different heights; the ore flecks are single dots, add a rougher chipped
+silhouette; the slabs read as concentric rings (tilt the bands); jade disc, opals and pearl
+need a stronger glint; the two shards (obsidian, lava glass) and glimmerstone are the least
+shaped; quartz and selenite are tall rectangles with a cap, bevel their tips.

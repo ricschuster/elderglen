@@ -822,6 +822,19 @@ def dishes_icons():
     write("items", "items-dishes", px.to_rgba(sheet, pal), (16, 16), keys)
 
 
+def minerals_icons():
+    """art/items/items-minerals (note 115, package I8), once, on the `home` palette: every
+    art-source/icons-minerals/icon-*.png, 16 by 16 cells, in key order."""
+    global SEASON
+    SEASON = "spring"
+    pal = px.variant_palette("home")
+    d = os.path.join(SRC, "icons-minerals")
+    keys = sorted(f[:-4] for f in os.listdir(d) if f.startswith("icon-") and f.endswith(".png"))
+    pics = [px.read_indexed(os.path.join(d, k + ".png")) for k in keys]
+    sheet, _ = pack(pics, (16, 16))
+    write("items", "items-minerals", px.to_rgba(sheet, pal), (16, 16), keys)
+
+
 def artisan_icons():
     """art/items/items-artisan (note 115, package I6), once, on the `home` palette: every
     art-source/icons-artisan/icon-*.png, 16 by 16 cells, in key order."""
@@ -952,6 +965,7 @@ def main():
     tool_icons()
     materials_icons()
     dishes_icons()
+    minerals_icons()
     artisan_icons()
     forage_icons()
     fish_icons()
