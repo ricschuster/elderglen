@@ -69,6 +69,23 @@ def lut(ramp):
     return {k: I(name, st) for k, st in zip("odmls", (o, d, m, l, s))}
 
 
+NB4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+
+def cells(pts):
+    """The icon pixels whose centres fall inside the polygon pts."""
+    out = set()
+    for y in range(N):
+        for x in range(N):
+            px_, py_, c = x + 0.5, y + 0.5, False
+            for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+                if (y0 > py_) != (y1 > py_) and px_ < (x1 - x0) * (py_ - y0) / (y1 - y0) + x0:
+                    c = not c
+            if c:
+                out.add((x, y))
+    return out
+
+
 # ---- outlines ----
 
 def ngon(cx, cy, rx, ry, n, rot=0.0):
@@ -249,17 +266,52 @@ def northlight_spinel():
                tshift=(0, 0.6), pav=1.4, glint=(7, 6))
 
 
+def flat_gem(girdle, ramp, table=0.42, tshift=(-0.3, -0.3), shade=None, pav=2.0, glint=(6, 4)):
+    """A cut gem drawn pixel by pixel so it stays crisp at 1x: each crown facet (the band between
+    a girdle edge and the table) one flat value by the way it faces (or the steps in shade), a
+    flat table framed by a crease on its near side and a lit ridge on its far side, the pavilion
+    as a dark band under the bottom edges, a white glint. ramp: (name, o, d, m, l, s)."""
+    g, o, d, m, l, s_ = ramp
+    n = len(girdle)
+    tab = scaled(girdle, table, *tshift)
+    H, T = cells(girdle), cells(tab)
+    Pv = cells([(x, y + pav) for x, y in girdle]) - H
+    cx, cy = centre(girdle)
+    if shade is None:
+        shade = []
+        for i in range(n):
+            (x0, y0), (x1, y1) = girdle[i], girdle[(i + 1) % n]
+            nx, ny = (y1 - y0), -(x1 - x0)
+            ln = math.hypot(nx, ny)
+            nx, ny = nx / ln, ny / ln
+            if (cx - x0) * nx + (cy - y0) * ny > 0:
+                nx, ny = -nx, -ny
+            v = nx * LX + ny * LY
+            shade.append(s_ if v > 0.6 else l if v > 0.0 else m if v > -0.6 else d)
+    a = np.zeros((N, N), np.uint8)
+    for x, y in Pv:
+        a[y, x] = I(g, m if x < cx - 2 else d)
+    for x, y in H:
+        best, k = 1e9, 0
+        for i in range(n):
+            (x0, y0), (x1, y1) = girdle[i], girdle[(i + 1) % n]
+            ex, ey = x1 - x0, y1 - y0
+            dd = abs((x + 0.5 - x0) * ey - (y + 0.5 - y0) * ex) / math.hypot(ex, ey)
+            if dd < best:
+                best, k = dd, i
+        a[y, x] = I(g, shade[k])
+    for x, y in T:
+        edge = any((x + dx, y + dy) not in T for dx, dy in NB4)
+        near = (x + 0.5 - cx) + (y + 0.5 - cy) < 0
+        a[y, x] = I(g, (m if near else s_) if edge else l)
+    a = keep_outline(a, (g, o))
+    return sparkle(a, glint[0], glint[1], ("limewash", 6), ("cream", 4))
+
+
 def gem_high_a():
-    # yellow gold, the deepest gem: a hexagon with pointed side corners and a six point star crown
-    pts = [(0.4, 7.2), (4.2, 1.0), (11.8, 1.0), (15.6, 7.2), (11.8, 13.4), (4.2, 13.4)]
-    a = gem(pts, ("gold", 0, 1, 2, 3, 4), sectors=6, rot=-math.pi / 3, table=0.42, glint=(6, 4), glint_size=2)
-    # the star: crisp facet lines from each table corner out to its girdle corner
-    for (gx, gy), (tx, ty) in zip(pts, scaled(pts, 0.42, -0.3, -0.4)):
-        for k in range(1, 4):
-            x, y = int(tx + (gx - tx) * k / 4), int(ty + (gy - ty) * k / 4)
-            if a[y, x] not in (0, I("gold", 0)):
-                a[y, x] = I("gold", 1 if gx + gy > 15 else 2)
-    return a
+    # yellow gold, the deepest gem: a hexagon with pointed side corners, crisp flat crown facets
+    hexa = [(0.4, 6.6), (4.4, 0.6), (11.6, 0.6), (15.6, 6.6), (11.6, 12.6), (4.4, 12.6)]
+    return flat_gem(hexa, ("gold", 0, 1, 2, 3, 4), shade=[4, 3, 2, 1, 2, 3], glint=(6, 4))
 
 def glacier_topaz():
     pts = [(8, 0.4), (13.2, 3.6), (13.2, 10.4), (8, 13.6), (2.8, 10.4), (2.8, 3.6)]
@@ -318,11 +370,12 @@ def keep_outline(a, colour):
 
 
 def bellows_sunstone():
-    a = dome(8, 7.4, 7.0, 6.0, ("amber", 0, 1, 2, 3, 4))
-    dots(a, [(9, 6), (6, 9), (11, 9), (8, 11), (12, 6), (5, 7), (10, 12)], ("gold", 4))  # glitter
-    dots(a, [(10, 8), (7, 10)], ("cream", 4))
-    arc(a, 8, 7.4, 4.6, 195, 255, ("cream", 4))
-    return keep_outline(a, ("amber", 0))
+    """A faceted oval (an eight sided girdle, flat crown facets round a table) in peach orange,
+    a few gold sparks caught inside, a white glint."""
+    girdle = ngon(8, 6.8, 7.6, 6.0, 8, math.pi / 8)
+    a = flat_gem(girdle, ("amber", 0, 1, 2, 3, 4), table=0.5, shade=[1, 2, 4, 3, 2, 1, 1, 2], glint=(6, 4))
+    dots(a, [(10, 9), (5, 9)], ("gold", 4))  # the glitter
+    return dots(a, [(11, 6)], ("cream", 4))
 
 
 def pale_moonstone():
@@ -447,17 +500,32 @@ def tallow_chalcedony():
 
 
 def amber_drop():
-    """A rounded lump of resin, honey gold, the light through it glowing at the lower right."""
-    a = render([piece([(ell(7.6, 8.4, 6.6, 5.8, -20), lit("amber", 2, 3, 4, 4)),
-                       (ell(9.4, 7.0, 4.6, 4.4), lit("amber", 2, 3, 4, 4))], ("amber", 0))])
-    for y, x in zip(*np.nonzero(a)):
-        d = math.hypot((x + 0.5 - 9.6) / 3.6, (y + 0.5 - 10.0) / 2.8)
-        if d < 1 and a[y, x] != I("amber", 0):
-            a[y, x] = I("gold", 4) if d < 0.55 else I("gold", 3)
-    dots(a, [(7, 9), (8, 9)], ("bark", 0))  # the insect speck caught inside
-    dots(a, [(8, 10)], ("bark", 1))
-    dots(a, [(3, 8), (3, 9), (4, 6)], ("gold", 4))
-    return sparkle(a, 6, 5, ("limewash", 6), ("cream", 4))
+    """An irregular resin nodule, wider than tall on a flat-ish base, even honey gold: a dark rim
+    all round, a lighter see-through window in the middle with an insect caught low in it, a
+    light bounce inside the bottom rim, one white streak at the upper left."""
+    pts = [(0.8, 9.6), (1.4, 6.6), (3.0, 4.2), (5.6, 3.0), (7.6, 3.6), (9.8, 2.6), (12.6, 3.4), (14.6, 5.8),
+           (15.2, 9.0), (14.6, 11.8), (12.4, 13.4), (8.6, 13.8), (4.8, 13.6), (2.0, 12.4)]
+    D = cells(pts)
+    a = np.zeros((N, N), np.uint8)
+    for x, y in D:
+        rim = any((x + dx, y + dy) not in D for dx, dy in NB4)
+        g = math.hypot((x + 0.5 - 8.4) / 4.4, (y + 0.5 - 8.8) / 3.0)
+        bounce = (x, y + 1) in D and (x, y + 2) not in D and 3 < x < 13
+        if rim:
+            c = 0
+        elif g < 0.55:
+            c = 4
+        elif g < 1.0 or bounce:
+            c = 3
+        elif x + y < 12:
+            c = 1
+        else:
+            c = 2
+        a[y, x] = I("gold", c)
+    dots(a, [(4, 7), (4, 6), (5, 5), (6, 5)], ("limewash", 6))  # the streak
+    dots(a, [(7, 10), (8, 10), (9, 10)], ("wool", 0))  # the insect: a body and a wing
+    dots(a, [(9, 9)], ("bark", 1))
+    return a
 
 
 # ---- banded slabs ----
@@ -510,16 +578,55 @@ def moss_agate():
     return shine_edge(a, [(3, 4), (4, 3), (6, 2), (7, 2)], ("cream", 4))
 
 
+def rind_stone(rock, face, rind, bands, tilt, period, wave=0.3, phase=0.0, glint=(5, 5), eye=None):
+    """A stone cut and polished on its top: a rough rind (lit lumpy rock, a few pits) round a flat
+    face of tight parallel bands, a lit lip on the face's near edge and a dark crease on its far
+    one, a white glint on the polish. With eye=(x, y) the bands ring round that point instead,
+    wavy, in order from the eye outward (the last band fills the rest)."""
+    name, o, sh, mid, li, shine = rind
+    a = render([piece([(("poly", rock), lit(name, sh, mid, li, shine))], (name, o))])
+    inner = {(x, y) for y, x in zip(*np.nonzero(a)) if a[y, x] != I(name, o)}
+    F = cells(face) & inner
+    cx, cy = centre(face)
+    c, s_ = math.cos(math.radians(tilt)), math.sin(math.radians(tilt))
+    for x, y in F:
+        u = (x + 0.5 - cx) * c + (y + 0.5 - cy) * s_
+        w = -(x + 0.5 - cx) * s_ + (y + 0.5 - cy) * c
+        if eye:
+            r = math.hypot((x + 0.5 - eye[0]) * 0.85, y + 0.5 - eye[1])
+            ang = math.atan2(y + 0.5 - eye[1], x + 0.5 - eye[0])
+            k = min(int((r + wave * math.sin(3 * ang + phase)) / period), len(bands) - 1)
+        else:
+            k = int(math.floor((w + wave * math.sin(u * 0.8 + phase)) / period)) % len(bands)
+        a[y, x] = I(*bands[k])
+    for x, y in inner - F:
+        if any((x + dx, y + dy) in F for dx, dy in NB4):
+            a[y, x] = I(name, shine if (x + 0.5 - cx) + (y + 0.5 - cy) < 0 else o)
+        elif (x * 7 + y * 3) % 5 == 0:
+            a[y, x] = I(name, sh)  # the rough pits
+    return sparkle(a, glint[0], glint[1], ("limewash", 6), ("cream", 4))
+
+
+ROCK_A = [(0.6, 7.2), (1.4, 4.6), (2.8, 3.0), (4.0, 2.6), (5.6, 1.0), (8.0, 1.6), (10.0, 0.8), (12.2, 2.0),
+          (13.0, 3.4), (14.8, 4.6), (14.6, 6.6), (15.4, 8.8), (14.4, 11.0), (14.8, 12.6), (12.6, 14.0),
+          (10.6, 14.2), (8.4, 15.4), (5.6, 14.6), (3.4, 14.8), (2.0, 12.6), (1.2, 11.8), (0.8, 9.4)]
+ROCK_B = [(1.0, 5.6), (2.0, 3.8), (3.6, 2.2), (6.0, 1.6), (7.4, 0.6), (9.6, 1.6), (12.4, 1.0), (13.6, 2.8),
+          (15.0, 4.0), (15.2, 7.0), (14.4, 8.6), (15.2, 10.6), (13.8, 12.8), (11.6, 13.8), (10.0, 15.2),
+          (7.4, 14.4), (5.6, 15.0), (3.0, 13.8), (1.8, 12.4), (1.4, 10.2), (0.6, 8.6)]
+
+
 def forge_jasper():
-    top = turn(lump(7.8, 6.2, 7.2, 5.0, 0.4), 7.8, 6.2, -12)
-    return slab(top, 2.6, [("fruit", 2), ("fruit", 3), ("amber", 3), ("fruit", 3), ("cream", 3)], "fruit", (0, 1),
-                0, 1.5, 0.6, ("fruit", 0), curve=(5.4, 4.6))
+    face = turn(ngon(7.4, 6.8, 5.6, 4.4, 20), 7.4, 6.8, -15)
+    return rind_stone(ROCK_A, face, ("stone", 0, 1, 2, 3, 4),
+                      [("roof", 2), ("fruit", 1), ("roof", 3), ("fruit", 2), ("roof", 4), ("fruit", 2)], -30, 1.2,
+                      glint=(5, 5))
 
 
 def rust_jasper():
-    top = turn(lump(8.0, 6.4, 7.2, 5.2, 2.2), 8.0, 6.4, 18)
-    return slab(top, 2.6, [("bark", 3), ("bark", 4), ("bark", 2), ("amber", 3), ("bark", 4)], "bark", (1, 2), 0,
-                1.6, 0.8, ("bark", 1), phase=1.0, curve=(10.6, 4.4))
+    face = turn(ngon(7.8, 6.6, 5.8, 4.4, 20), 7.8, 6.6, 12)
+    return rind_stone(ROCK_B, face, ("cream", 0, 1, 2, 3, 4),
+                      [("bark", 2), ("bark", 4), ("bark", 3), ("bark", 5), ("bark", 3)], 24, 1.2, wave=0.4,
+                      phase=1.0, glint=(5, 4))
 
 
 def scorch_agate():
@@ -529,9 +636,12 @@ def scorch_agate():
 
 
 def kiln_sardonyx():
-    top = lump(8.0, 6.4, 7.4, 5.0, 4.0)
-    return slab(top, 2.6, [("roof", 2), ("roof", 3), ("limewash", 5), ("roof", 4), ("limewash", 6)], "roof", (1, 2),
-                0, 1.4, 0.5, ("roof", 1), phase=0.5, curve=(13.4, 10.4))
+    # onyx style: sard brown orange layers ringing an off centre eye, two thin white layers
+    face = turn(ngon(7.6, 6.8, 5.8, 4.6, 20), 7.6, 6.8, -6)
+    return rind_stone([(x, 16 - y) for x, y in ROCK_A[::-1]], face, ("wool", 0, 1, 2, 3, 4),
+                      [("bark", 2), ("bark", 3), ("limewash", 6), ("bark", 4), ("amber", 2), ("bark", 3),
+                       ("limewash", 5), ("bark", 4), ("amber", 2), ("bark", 3), ("bark", 2)], 0, 0.9, wave=0.2,
+                      phase=0.5, glint=(5, 5), eye=(9.4, 7.8))
 
 
 GEMS = {

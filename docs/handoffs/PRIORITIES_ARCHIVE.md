@@ -615,3 +615,7 @@ Tools (51), forage (39) and fish (52) built and shape passed 2026-12-05m (note 1
 materials (24), artisan goods (43) and dishes (30) 2026-12-07b (I5 to I7b); polish round (IP1 to
 IP4), the old pictures inside drawn sheets (forage goods, fish goods and shellfish, 124 roe) and
 minerals (69) 2026-12-07c (I8 to I11b). Tools redrawn by the new rules 2026-12-07d (RT1 to RT5).
+
+## Moved 2026-12-08c
+
+Item 6 icon history: drawing (detail in the archive and note 115). **Tools (51) redrawn as solid, lit items 2026-12-07d** (RT1 to RT5; Hearthsilver now `azure` everywhere). **Materials (24), forage goods (7) and crop harvest icons (27) redrawn 2026-12-07e** (IR1, IR2 with fix passes). **Forage pickups (39), fish (52, shared fish kit), fish goods (18) and roe redrawn 2026-12-08** (IR3 to IR6 with fix passes). **Artisan (43, IR7), dishes (30, IR8) and minerals (69, IR9a and IR9b) redrawn 2026-12-08b.**

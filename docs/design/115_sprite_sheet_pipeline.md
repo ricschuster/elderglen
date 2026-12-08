@@ -1506,3 +1506,300 @@ with wavy bands curving round an off centre point and the edge face showing at t
 moss and scorch agate keep their slabs. Review: `art-source/build/review/ir9b2-minerals-3x.png`
 (before at the IR9b commit). Still weak: the topaz step facets stay soft at 1x; the amber lump
 is close to a round fruit.
+
+IR9c (2026-12-08): six fixes after the coordinator's look at 8x and 1x; the other icons are
+unchanged. Forge jasper, rust jasper and kiln sardonyx are now stones cut and polished on top
+(`rind_stone`): a lumpy, angular rock rind (grey `stone`, grey brown `cream`, grey violet `wool`)
+with pits, round a flat face of tight parallel bands (brick reds; browns and ochre; sard red and
+brown with thin white layers), a lit lip and a dark crease at the face edge and a white glint.
+Amber drop is a resin drip, point at the top: a dark rim and top, a gold glow in the lower inside,
+one white streak and a dark insect. Barley calcite is a leaning pale straw rhomb (`thatch`) with
+straight edges, three face values, a lit front ridge and a cleavage line on each side face. Bellows
+sunstone and high gem A share a new `flat_gem` maker drawn pixel by pixel: flat crown facets with
+a value step each, a framed table, the pavilion band, a glint; sunstone is an eight sided oval
+with two gold sparks, high A keeps its pointed hexagon. Review:
+`art-source/build/review/ir9c-minerals-8x.png` (before at the IR9b2 commit, after, neighbours,
+then 1x rows). Still weak: the sardonyx's red and white stripes can still read as bacon; the
+calcite top face is close to the sand slot colour; the amber drip can read as a flame.
+
+IR9c2 (2026-12-08): three more fixes; the other icons are unchanged. Kiln sardonyx's bands now ring
+an off centre eye (onyx style, `rind_stone` with `eye`) in sard browns and orange with two thin
+white layers. Amber drop lies on its side, point to the upper left, all honey `gold` with a dark
+rim all round, the glow at the lower right and the insect above it. Barley calcite has a darker
+outline and a cool grey brown shaded face. Review: `art-source/build/review/ir9c2-minerals-8x.png`
+(before at the IR9c commit). Still weak: the amber drip is a little lumpy at its point.
+
+IR9c3 (2026-12-08): amber drop only, after the drip read as a chick. It is now an irregular resin
+nodule, wider than tall on a flat-ish base, all honey `gold`: a dark rim all round, darker at the
+upper left, a lighter see-through window in the middle with a bounce inside the bottom rim, a white
+streak at the upper left and a 3 px insect with a wing low in the window. Review:
+`art-source/build/review/ir9c3-amber-8x.png` (before at the IR9c2 commit). Still weak: at 1x it sits
+close to a gold nugget in hue; the insect is small.
+
+Package IR10 (2026-12-08): the 39 icons of `items-seeds` redrawn under the icon drawing rules
+(`art-source/icons-seeds/redraw/`: the build in `draw_seeds.py`, review in `review_ir10.py`).
+Review: `art-source/build/review/ir10-seeds-3x.png` (before at `origin/main`, after, then a 1x
+row). Judgement calls:
+
+- **The packet (27 crops):** a new `art-source/crops/packet-ir10.png` (the frozen C6 `packet.png`
+  is left as it was and no longer read), 15 by 16 on the `cream` ramp, outlined in `cream` 0:
+  a ridged crimp strip on top (lit ridges over a darker underside and a fold shade), a lit front
+  face (x 1 to 11) with a `cream` 4 edge on the left, a shaded side face (x 12 and 13, steps 2
+  and 1) and a foot. `seed_packets()` now reads `PACKET_PNG`, paints the band on rows 4 and 5
+  across the front face (steps 3 and 2) and one step darker across the side face, and pastes the
+  mini at x 3, y 7 (centred on the front face). The mini stays 7 by 7: scaling it would need
+  new minis, not a simple paste.
+- **Pine cone, tree seed, maple and mahogany seeds:** a leaning cone with a scale lattice (a dark
+  lip under each scale, a lit tip); an acorn with a glossy amber nut, a rough cap seen a little
+  from above with its rim, and a stalk; a pair of amber winged samaras spread up in a V from two
+  joined brown nuts, one vein each; a woody pod split at the top with a pale winged seed rising
+  out of the split.
+- **Mixed seed:** a `sage` cloth pouch with a ruffled mouth, tied at the neck with amber twine,
+  four seeds in four colours spilled at its front.
+- **Six fruit saplings:** one form, a light brown whip with four leaves on a `thatch` burlap
+  root ball seen a little from above (a dark soil top, a twine tie), and one big fruit hanging at
+  the left in that fruit's colour: apple `fruit` red, apricot a smaller `gold`, cherry two small
+  `cloth` cherries, orange `amber`, peach pale `linen` with a red blush, pomegranate deep `cloth`
+  with a crown at its blossom end.
+- **Good tea sapling:** the same root ball under a bushy sprig of five glossy `crop` leaves with
+  shine pixels, no bare whip, so it stays apart from the fruit saplings.
+
+Still weak: the minis are still small in the packet window; the six saplings tell apart by the
+fruit colour only, and apricot, orange and peach sit close at 1x; the peach blush reads as a
+stripe; the maple nuts are a little like a bow.
+
+Package IR10b (2026-12-08): the shape pass on the IR10 seeds sheet. Review:
+`art-source/build/review/ir10b-seeds-3x.png` (before at the IR10 commit, after, then a 1x row).
+After it the PNGs are the source and `draw_seeds.py` is frozen (`--write` refuses).
+
+- **Packet (27 crops):** a toothed crimp edge over lit ridges (`linen` 4 glints) and a dark fold
+  line, a lit left edge, a `cream` 3 strip where the front turns, a darker side face (steps 2 and
+  1) and a darker foot. The band moved up to rows 3 and 4; the mini is drawn 9 by 9 at x 2, y 5
+  by doubling its inner rows and columns 2 and 4 (nearest, the outline stays one pixel;
+  `PACKET_MINI_DOUBLE` in `seed_packets()`). Doubling the middle row instead merged the
+  multi-berry minis; 2 and 4 kept all 27 apart at 1x.
+- **Maple seed:** a hand map: two slim tan `thatch` wings with rounded tips in a narrow V, a
+  darker vein on each outer edge, one `amber` pixel of warm tint near each tip, two plump nuts
+  with a notch between them and a short shared stalk.
+- **Mahogany seed:** a hand map: a warm `thatch` woody pod split open at the top, the valves'
+  lit inner lips round a dark hollow, seams down the body, and a pale `cream` winged seed rising
+  out of the hollow with its `amber` seed in the mouth.
+- **Saplings:** the fruits are small hand sprites with rounded corners and a one pixel gap from
+  the whip. Orange: glossy, a near white glint and a green leaf dimple. Peach: pale `linen` with
+  a diagonal cleft and a soft rose blush on the right (outlined in `fruit` 1). Apricot: a smaller
+  5 by 5, paler `gold`, one warm blush pixel. Apple: a stalk dimple; pomegranate: a crown at the
+  blossom end. Cherry, tea sapling, acorn, pine cone and pouch unchanged.
+
+Still weak: the scaled minis are blocky where a doubled row crosses a fine detail (sunflower,
+corn); the mahogany wing reads a little like a quill; apple and pomegranate still differ mostly
+by colour; the pomegranate crown is faint at 1x.
+
+Package IR11 (2026-12-08): the 23 icons of `items-misc` redrawn under the icon drawing rules
+(`art-source/icons-misc/redraw/`: the build in `draw_misc.py`, review in `review_ir11.py`).
+Review: `art-source/build/review/ir11-misc-3x.png` (before at the IR10b commit, after, then a 1x
+row). Frostveil and hush lantern stay fish: the content makes them Night Market pier fish
+(`market-pier.json`), so they are drawn on the fish kit, not as objects. Judgement calls:
+
+- **Blocks seen from above (battery pack, coop heater, elf letter, warp totem):** one `box()`
+  helper, a lit top face, a front face with a lit left edge and a shaded right side. Battery: a
+  navy `azure` block, two silver terminals, a gold bolt. Heater: an iron `stone` stove, a
+  stovepipe, three glowing `amber` and `gold` grill bars, feet. Letter: a `cream` envelope, the
+  flap folded down to a green leaf seal. Totem: a `timber` post on a sand mound, a round head with
+  an azure sea stone, two carved wings, a pale shell on its face and a wave band low down.
+- **Long items on the diagonal (bent spoon, deepmark key, homeward pin, old tools, rolling pin,
+  whirligig):** spoon in light `silver`, the handle kinked, the bowl's hollow at the top right;
+  key in blue iron `shoal`, a big bow at the bottom left with a glowing `azure` deep mark, the bit
+  at the top right; pin a silver stick, its head a gold disc with a green stone; old tools a
+  rusty `dirt` spanner and a hammer (`timber` handle, `stone` head) crossed; rolling pin a pale
+  `thatch` barrel with darker turned handles; whirligig a red and cream spinner lure, a silver
+  propeller at its nose and a hook at its tail.
+- **Round things:** melon striped green with a blue prize rosette; cracked jar a clay crock, its
+  wide mouth seen from above (lit rim round a dark inside), a crack with a lit lip; paper lantern
+  a ribbed red globe between dark caps, a warm glow inside; pocket coin a thick gold coin tilted
+  toward us, its edge below, a square hole; sodden rope a coil seen from above, grooves between
+  the turns, a loose end and a water drop; warm ember a charcoal lump split by glowing `amber`
+  cracks with a gold heart and two sparks; candle a `cream` pillar on a brass dish, a wax drip
+  and the flame.
+- **Keepsakes:** promise token a rose `fruit` heart pendant on a gold bail; cracked locket a tall
+  silver oval on a chain V, a crack across the lit inner face (silver oval against the red
+  heart, so the two keepsakes and the coin stay apart).
+- **Bouquet and boot:** wildflowers (pink, gold, blue) over leaves in a `cream` paper cone tied
+  with a red ribbon; old boot a hand map, `bark` leather, its shaft mouth seen from above and the
+  sole flapping loose at the toe.
+- **Fish:** frostveil a pale ice blue fish with long `limewash` veil fins and a fan tail;
+  hush lantern a deep round slate `shingle` fish with a glowing eye and a row of gold lamps.
+
+Still weak: the bouquet's flower heads blur together at 1x; the battery terminals read a little
+like ears; the locket is close to a pocket watch; the hush lantern's lamps are small and the fish
+is dark on dark; the coin face is domed like a bun; the paper lantern is close to a red fruit at
+1x.
+
+Package IR11b (2026-12-08): the shape pass on the misc sheet, after the coordinator's review of
+IR11. Nine icons redrawn in `draw_misc.py`, written into `items-misc.png` in place, then the script
+frozen (`--write` refuses; the PNGs are the source). Review:
+`art-source/build/review/ir11b-misc-3x.png` (before at the IR11 art commit `7117991e`, after, a
+1x row). Fixes:
+
+- **Bouquet:** a hand map posy: four flower heads (red `cloth`, `gold`, `azure`, pink `linen`),
+  each a 3 by 3 lit at the top left with a bright heart, green stems out of a `cream` paper cone
+  tipped to the bottom left, a red ribbon across the cone.
+- **Frostveil:** a darker `azure` back, a big eye, shorter pale veil fins and tail, so the fish
+  leads. **Hush lantern:** a slate `shoal` body with a lit back, two bigger 2 by 2 gold lamps with
+  a bright `bloom` core.
+- **Pocket coin:** a flat ellipse face in flat steps, a rim ring lit at the top left and shaded at
+  the bottom right, the square hole, the edge band below (lit on the left).
+- **Sodden rope:** two turns with a dark groove and a hole, diagonal strand marks, a loose end
+  trailing to the bottom right, darker wet `thatch` with `azure` sheen pixels, the drop at the
+  bottom left.
+- **Warp totem:** a straight `timber` post in three sections split by grooves notched into the
+  outline: the sea stone set in the top, a carved shell on the middle, a wave band on the foot; no
+  wings or head.
+- **Whirligig:** a short fat silver body with a red band, a red hub and two `gold` blades at
+  different twists spread wide at the nose, a thicker hook at the tail.
+- **Battery pack:** the terminals are short flat posts on the top face. **Cracked locket:** a
+  wider oval with the lid seam round its edge, hinge knuckles at the left, the crack, a fine
+  chain loop at the top.
+
+Still weak: the whirligig's blades are narrow at 1x; the frostveil's veil fins are small after the
+cut.
+
+Package IR12a (2026-12-08): the first 21 icons of `items-artifacts` (amber-fly to ice-bell, sheet
+order) redrawn under the icon drawing rules, replacing coloured placeholder blobs
+(`art-source/icons-artifacts/redraw/`: the build in `draw_artifacts.py --batch=a`, review in
+`review_ir12.py`). Review: `art-source/build/review/ir12a-artifacts-3x.png` (before at git HEAD,
+after, then a 1x row). The content gives only names, so each look follows the name; age shows
+through colour (rust, verdigris, faded dye, a stained tip, a chip), not noise. Judgement calls:
+
+- **Metal finds kept apart from the misc sheet:** bent key in browned brass `post`, a ring bow and
+  a kinked shaft (the deepmark key is straight blue iron); drowned locket a round gold locket gone
+  green at the lower right, a lid seam, a dangling broken chain and barnacles (the cracked locket
+  is a tall silver oval); cold iron ring a thick dark `shoal` ring tilted to show its hole, frost on
+  top; ember signet a gold band under a wide bezel with a glowing red stone; bronze buckle a gold D
+  frame with a silver prong and verdigris on the curve.
+- **Blocks seen from above (`box()`):** cinder die charred `stone` with glowing `amber` pips and a
+  chipped corner; hermit's ledger a brown `paint` leather book, the cream page block on the front
+  and a brass strap.
+- **Long items on the diagonal:** climber's pick a `timber` haft, a rusty one sided pick and adze
+  at the top right, a leather wrist loop at the foot (the tool pickaxe is two sided); first hall
+  nail a forged iron nail, the head at the bottom left, rust along it; flint arrowhead a barbed
+  knapped point; heron quill pen a grey vane at the top right (the head, not the nib, is taken as
+  the top right end), an inked nib at the bottom left.
+- **Round and upright things:** amber fly a tilted amber drop with a dark fly and pale wings; carved
+  bead a barrel jade `sage` bead on a red cord with a carved zigzag; clay bottle a red `roof` clay
+  bottle with a cork and a chipped lip; dwarf cup a squat pewter tankard with a gold band; ember
+  lantern an iron cage lantern glowing inside (apart from the red paper lantern); frozen thimble a
+  dimpled silver thimble, frost and icicles; ice bell a clear `azure` bell with a clapper; hollow
+  acorn charm a scaly cap over a bored nut on a cord; fox tooth whistle a curved fang with a mouth
+  hole, a yellowed point and a cord loop; faded ribbon a pale rose `linen` bow, a frayed tail.
+
+Still weak (for the shape pass over all 42 after IR12b): the first hall nail's head reads like a
+shovel blade; the flint arrowhead's outline is ragged and reads like a torn flag; the carved bead
+is close to a spinning top; the bronze buckle is boxy at 1x; the frozen thimble is close to a tin
+can; the clay bottle is close to a potion flask.
+
+Package IR12a2 (2026-12-08): the shape pass on batch a of `items-artifacts` (the first 21 cells),
+after the coordinator's review of IR12a. Eight icons were redrawn in `draw_artifacts.py`, the other
+13 kept as they were; the cells were written once and batch a's PNGs are now the source (the script
+refuses `--write` for `--batch=a` and `--batch=all`; batch b is still to come). Review:
+`art-source/build/review/ir12a2-artifacts-3x.png` (before at the IR12a art commit, after, a 1x row).
+
+- **Amber fly:** a lopsided nodule of warm orange `amber` (warmer and bigger fly than the minerals'
+  yellow amber drop), a dark rim, a lighter oval glow window, and a fly seen from above: red eyes,
+  a dark body, legs and pale `linen` wings folded back in a V.
+- **Bronze buckle:** an open rounded rectangle frame by hand (`grid()`), the slot showing through,
+  an iron prong from its hinge round the near bar to a point over the far bar, `sage` patina in
+  the corners.
+- **Carved bead:** a round jade bead, a dark string hole bored in its top, three carved grooves
+  curving down its sides like a melon; no cord (a cord out of the top read as a fuse).
+- **Clay bottle:** unglazed terracotta (`hair`, no shine step): a flat based cylinder with round
+  shoulders, a narrow neck, a thick lip with an open mouth and a chip showing bare clay.
+- **First hall nail:** a long square shank on the diagonal (a lit side and a shaded side, two
+  pixels wide), a small flat head at the top right, the point at the bottom left, rust on the
+  shaded side.
+- **Flint arrowhead:** a straight edged point at the top right, two barbs and a notched stem, the
+  lit half `wool` 3 and 4 against a shaded half, pale flake scars and a glossy lit edge.
+- **Fox tooth whistle:** a curved fang on the diagonal, the root darker, a drilled hole near the
+  root and a thin brown leather loop (a red loop read as blood).
+- **Frozen thimble:** a short dome dimpled in offset rows, a rolled rim, pale blue frost along the
+  top and ice drips off the rim.
+
+Still weak: the amber fly is the softest read at 1x (a dark insect mark on an orange nodule); a
+leaf-level hand pass could sharpen the fly.
+IR12a3 (2026-12-08): the amber fly redrawn by hand on its PNG as an angular broken chunk, wider than
+tall (a lit top face, a glinting break edge, a darker front face), the fly a dark body with pale
+wings spread in a V; review `art-source/build/review/ir12a3-amberfly-8x.png` beside the amber drop.
+
+Package IR12b (2026-12-08): the second 21 icons of `items-artifacts` (lamp-wick-tin to
+wooden-spindle, cells 21 to 41) drawn under the icon drawing rules in `DRAW_B` of
+`draw_artifacts.py` and written with `--write --batch=b` (cells 0 to 20 and `items-artifacts.json`
+unchanged). Review: `art-source/build/review/ir12b-artifacts-3x.png` (before at git HEAD, after, a
+1x row). Each look follows the name; age shows through colour. Judgement calls:
+
+- **Kept apart from look-alikes:** tin spoon a short dull `glass` tin spoon with a big round bowl
+  showing its hollow and a hanging hole (the bent spoon is long silver); tide worn coin a thick
+  dull silver coin with its edge showing, worn flats, a ghost crowned head and sand (the pocket
+  coin is gold with a hole); sea glass lantern a round bellied pale `water` glass lantern, a
+  verdigris brass cap and foot and a wire bail (the ember lantern is a square iron cage, the paper
+  lantern red); ship bell a squat brown `post` bronze bell with two raised bands, verdigris and a
+  rope pull (the ice bell is clear blue); old seed packet a tan foxed paper packet lying askew, a
+  fold, a faded sprout and a torn corner (the seeds packet is white); rusted hoe head a loose head
+  by hand (`grid()`): an empty eye collar, a neck and a flared blade with a nick, no handle.
+- **Round finds:** miner's button a thick copper button, four thread holes in a dished middle,
+  patina; mossy compass a brass case with a bow ring, a cream face, a red needle and moss over the
+  lower left rim; mudlark trinket a puffy gold heart charm with mud caked over its lower right;
+  old ward stone a flat grey `wool` stone with a carved eye ring, a faint green dot and lichen;
+  lamp wick tin a squat faded red painted tin chipped to bare tin, a wick tape out of a slot in
+  the lid with a burnt tip; net sinker a pear of dull lead with pale bloom and twine round its
+  neck.
+- **Long items on the diagonal:** rimed chisel (wood handle, ferrule, steel blade, rime on top),
+  smelter's tongs (two iron arms, a pivot rivet, temper colours at the jaws), tin spoon, wooden
+  spindle (a whorl near the foot, a cream wool cop); scrimshaw tooth a fat curved ivory tooth with
+  a little inked ship.
+- **Others:** reed flute as pan pipes (five reed pipes, level mouths, stepped ends, a red cord);
+  pressed flower a faded violet bloom with browned tips on a cream card; shell comb a mother of
+  pearl fan back with pink and blue sheen and a row of teeth, one broken; slag figurine a little
+  near black `shingle` idol with an oily blue and violet sheen and gas pits; slate tablet a
+  standing `shingle` slab with four scratched stave runes and a broken corner.
+
+Still weak (for the shape pass): the lamp wick tin reads as a box more than a tin; the mudlark
+trinket's mud blurs the heart's lower point; the shell comb's back reads soft (a jellyfish at a
+glance); the scrimshaw ship is small; the hoe head is upright and symmetric; the net sinker's
+twine tail runs off the cell.
+
+Package IR12b2 (2026-12-08): the shape pass on batch b of `items-artifacts` (cells 21 to 41) plus
+the amber fly (cell 0), after the coordinator's review of IR12b. Nine batch b icons were redrawn in
+`draw_artifacts.py` and written once with `--write --batch=b`; the amber fly was edited on its PNG
+and only cell 0 pasted. The other cells and `items-artifacts.json` are unchanged. All 42 PNGs are
+now the source: `draw_artifacts.py --write` refuses for every batch with a FROZEN message. Review:
+`art-source/build/review/ir12b2-artifacts-3x.png` (before at the IR12b art commit, after, 1x rows;
+`review_ir12.py --cells=0,21-41`).
+
+- **Tin spoon:** a solid oval scoop on the diagonal, a lit rim on its top left, the hollow dark near
+  the handle and lit at the far end; a flat two pixel handle with a hanging hole (no longer a
+  magnifying glass).
+- **Shell comb:** a wide comb on its side by hand: a scallop back with ribs fanning up from a lit
+  spine bar, a row of straight teeth with dark gaps, one tooth broken off and one chipped.
+- **Rusted hoe head:** a loose blade by hand lying across the cell: an empty socket collar at the
+  top left, a short neck, a broad rust plate with darker pits and bare iron along its bottom right
+  edge.
+- **Tide worn coin:** a thick flat coin: an elliptical face inside a rim lit at its top left, an edge
+  band below, a faint worn head, dull silver with green sea wear.
+- **Lamp wick tin:** a short red cylinder: an elliptical lid with a lit rim and a dark seam under it,
+  the body shaded in upright bands, a coiled cream wick out of a slot with a burnt tip.
+- **Old ward stone:** an upright standing stone with a lit top, one thin carved rune (a stave with
+  two raised arms, a dark groove and a lit lip) and lichen on its shoulder.
+- **Small fixes:** the mudlark heart keeps its point clear, the mud a few smears on its right lobe;
+  the net sinker's twine tail stays inside the cell; the scrimshaw tooth carries one bold inked ship
+  (a solid hull, a mast and a sail).
+- **Amber fly:** the fly made small and asymmetric (a 2 by 3 body turned at 45 degrees, low right of
+  centre, one pale wing showing more than the other) and the amber's front face lighter honey inside,
+  deeper orange at its edges.
+
+Still weak: the shell comb's back still reads a little like a dome at 1x; the coin's worn head is a
+glyph more than a face; a leaf-level hand pass could sharpen both.
+
+IR12b3 (2026-12-08): the rusted hoe head redrawn on its PNG (only its cell pasted) as a wide flat
+plate lying along the bottom left to top right diagonal, its face a broad lit parallelogram in rust
+browns and oranges, a bright bare iron cutting edge along its lower long side and a short round
+socket collar standing up off its upper left corner, the hole dark; review
+`art-source/build/review/ir12b3-hoe-8x.png` (before, after, the tools sheet hoe for reference).
