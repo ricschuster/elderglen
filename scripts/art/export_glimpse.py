@@ -973,8 +973,13 @@ def ui_art():
 # art/items/items-seeds.png in place (that sheet is its own source, note 115). The band ramp is
 # the mini's dominant ramp (outline step 0 not counted), unless named here.
 PACKET_BAND = {"cauliflower": "sage", "parsnip": "amber", "potato": "amber", "garlic": "cloth"}
-PACKET_BAND_ROWS = (4, 5)  # steps 3 and 2 of the band ramp
-PACKET_MINI_AT = (4, 7)
+# IR10 packet (note 115): seen a little from above, the front face x 1 to 11, the shaded side
+# face x 12 and 13. The band rows take steps 3 and 2 on the front, one step darker on the side.
+PACKET_PNG = "packet-ir10.png"
+PACKET_BAND_ROWS = (4, 5)
+PACKET_BAND_FRONT = (1, 12)
+PACKET_BAND_SIDE = (12, 14)
+PACKET_MINI_AT = (3, 7)
 
 
 def seed_packets():
@@ -988,7 +993,7 @@ def seed_packets():
     missing = [f"icon-{c}-seed" for c in ids if f"icon-{c}-seed" not in names]
     if missing:
         raise SystemExit(f"seed packets: keys not in items-seeds.json: {', '.join(missing)}")
-    packet = px.read_indexed(os.path.join(SRC, "crops", "packet.png"))
+    packet = px.read_indexed(os.path.join(SRC, "crops", PACKET_PNG))
     pal = px.variant_palette("home")
     sheet = np.array(Image.open(png).convert("RGBA"))
     cols = sheet.shape[1] // 16
@@ -1002,9 +1007,9 @@ def seed_packets():
                 count[r] = count.get(r, 0) + 1
             ramp = max(count, key=count.get)
         cell = packet.copy()
-        # The band spans the paper face, x 3 to 11 (the right edge is the shadow side).
         for row, step in zip(PACKET_BAND_ROWS, (3, 2)):
-            cell[row, 3:12] = px.INDEX_OF[(ramp, step)]
+            cell[row, slice(*PACKET_BAND_FRONT)] = px.INDEX_OF[(ramp, step)]
+            cell[row, slice(*PACKET_BAND_SIDE)] = px.INDEX_OF[(ramp, step - 1)]
         mx, my = PACKET_MINI_AT
         h, w = mini.shape
         window = cell[my:my + h, mx:mx + w]
