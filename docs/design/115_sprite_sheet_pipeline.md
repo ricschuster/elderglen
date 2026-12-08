@@ -1069,3 +1069,5 @@ at 1x). Judgement calls:
 - Retaining soils left the terracotta pot of I5 for a bag (the rule); the pot shape went to
   pine tar. Elderfruit is a hanging bunch of small dark berries under a red stalk; lichen pale
   `meadow` cups on a grey stone, so it is not mistaken for the darker moss.
+
+IR1b (2026-12-07): fix pass on five weak icons (`art-source/build/review/ir1b-fixes-3x.png`): wax is now an amber block with a honeycomb top and a wick (no longer cheese), maple syrup has a clear five-point maple leaf label, bug meat is a segmented green grub with a plum head, eyes and legs, pondweed three bundled ribbon fronds with a drip, and the bag marks (sprout, drop, two chevrons) are about 5 by 6 px with strong contrast.
