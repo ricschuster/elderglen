@@ -903,3 +903,30 @@ and the can's hoop is an arch with an open hole. Review: `tools-review.py --seed
 --prefix rt1b` writes `art-source/build/review/rt1b-tools-8x.png` (RT1 left, RT1b right) and
 `rt1b-tools-1x.png`. Still weak: the copper heads and the warm handles are close in hue; the axe
 blade edge is near straight at 8x; the hoe and the axe share the same handle angle.
+
+Package RT2a, the fishing gear redrawn under the icon drawing rules (2026-12-07): 14 icons of
+`art-source/icons-tools/` redrawn with px helpers (hand role maps plus shaded ellipse shapes lit
+from the top left, a scratch script, not committed); `items-tools.png` repacked, keys and order
+unchanged. The rods are one shape: a thick diagonal shaft (two lit and shadow pixels in their own
+outline) from the bottom left to the tip at the top right, a grip four pixels wide at the butt,
+and a pale line hanging from the tip to a float on the right. Reed pole: a straw `thatch` cane
+with dark nodes, a twine wrapped grip and a plain `amber` cork bob. Hazel rod: warm `hair` wood
+(as RT1b), a banded cork grip, a dark ferrule and a red and white float. Heron rod: the same with
+a `silver` reel on the upper left of the grip, a `silver` ferrule and a ring guide on the shaft.
+Hearthwell rod: dark wood, a `sage` reel with a red gem stud at its hub, a `sage` ferrule and
+ring. Plain bait: a brown crock seen from above (rim, dark earth inside, a glaze band) with two
+red worms arching out. Fine bait: a deep `silver` tin from above with its lid lying open behind
+it, three pale pink grubs on dark bait. Salted bait: a cream paper twist tied with a red string
+beside a spill of brown bait with white salt. Wide float: a fat lens, red over white, with
+`amber` stems. Sounding float: a tall red and white float over a round lead weight. Glint lure:
+a bright teardrop spoon with a cream glint streak, a red dot, a ring and a hook. Moth lure: a
+moth with four wool grey wings, `amber` eye spots and a brown body over a hook. Storm lure: a
+fish shaped plug, navy back and gold belly, a lightning bolt on the flank, an eye, a lip and a
+forked tail. Magpie hook: a big two pixel `silver` J with an eye, a barb and a star glint, a
+short line tied on. Tangled line: two linked `leaf` green loops of two pixel cord, one passing
+over the other, a red bob on the top right and a hook at the bottom left. Review:
+`tools-review.py --seed-rev c7a7e355 --prefix rt2a` writes
+`art-source/build/review/rt2a-tools-8x.png` (before left, after right) and `rt2a-tools-1x.png`.
+Still weak: the reed pole and hazel rod part at 1x mainly by colour; the hearthwell gem is small;
+the fine bait tin reads as stacked bands at 1x; the moth wings are dull grey; the sounding float
+is narrower than the rest; the hook on the tangled line is crowded by the loops.
