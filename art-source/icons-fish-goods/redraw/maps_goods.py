@@ -9,8 +9,11 @@ Golden Gloop). Frostfin is the ice fishing prize fish (`ice-fishing.json`); lamp
 midnight gar are Night Market pier fish (`market-pier.json`), as is the pearl. Shell drops from
 the Rock Crab (`creatures.json`). The eight shellfish come from the shellfish pot (`pots.json`).
 """
+import math
 import os
 import sys
+
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "icons-fish", "redraw"))
@@ -229,25 +232,50 @@ ICONS.update({
         "......OOOO......",
         "................",
     ], legend=legend(("wool", 0, 1, 2, 3, 4), ("wool", 0, 0, 2, 3, 4))),
-    # marsh clam: a closed sage bivalve, the hinge bump on top, ribs that catch the light, the lip
-    # where the valves meet near the bottom and a little mud at its foot
-    "shell-marsh-clam": dict(
-        parts=[
-            dict(shape=("poly", [(1.4, 8.8), (4.0, 6.0), (7.5, 5.2), (11.0, 6.0), (13.6, 8.8), (15.4, 11.0), (14.8, 12.8),
-                                 (12.4, 14.0), (8, 14.4), (3.6, 14.0), (1.2, 12.8), (0.6, 11.0)]),
-                 ramp=("sage", 0, 2, 3, 3, 4), seam=False),
-            dict(shape=("poly", [(6.0, 3.2), (9.0, 3.2), (12.0, 4.0), (14.4, 6.0), (15.4, 8.6), (15.0, 10.8), (12.6, 12.2),
-                                 (8, 12.6), (3.4, 12.2), (1.0, 10.8), (0.6, 8.6), (1.6, 6.0), (4.0, 4.0)]),
-                 ramp=("sage", 0, 1, 2, 3, 4), ribs=(7.5, 1.6, 2.4, 0.9)),
-        ],
-        px=[(x, 11, ("sage", 0)) for x in range(2, 14)] + [(x, 12, ("sage", 3 if x < 8 else 2)) for x in range(2, 14)]
-        + [(3, 12, ("sage", 4)), (4, 12, ("sage", 4))]
-        + [(x, 14, ("wet", 3)) for x in range(4, 12)] + [(x, 15, ("wet", 3)) for x in range(5, 11)]
-        + [(6, 15, ("post", 1)), (9, 14, ("post", 1)), (3, 14, ("wet", 2)), (12, 14, ("wet", 2))]
-        + [(7, 2, ("sage", 0)), (8, 2, ("sage", 0)), (6, 3, ("sage", 0)), (7, 3, ("sage", 4)), (8, 3, ("sage", 3)),
-           (9, 3, ("sage", 0))],
-    ),
+    # marsh clam (IR6): a closed bivalve seen from the side, a wide fan with the hinge (umbo) at the
+    # top centre, ribs radiating from it to a scalloped lip, the lower valve's lip showing below
+    "shell-marsh-clam": dict(map=None, legend=legend(("shingle", 1, 3, 4, 5, 6), ("shingle", 1, 2, 3, 3, 3))),
     "good-gilded-jelly": dict(map=SLIME, legend=legend(("gold", 0, 1, 2, 3, 4)), glints=[(13, 2)]),
 })
 
+
+
+def clam_map():
+    """The marsh clam's role map: a fan seen from the side, narrow at the umbo (top centre) and
+    broad at the lip, lit from the left and the top; five ribs one step darker along straight rays
+    from the umbo, each ending in a notch of the scalloped lip; the lower valve's darker lip shows
+    as a band below, a pixel to the right."""
+    span = {1: (7, 8), 2: (6, 9), 3: (4, 11), 4: (3, 12), 5: (2, 13), 6: (1, 14), 7: (1, 14), 8: (0, 15),
+            9: (0, 15), 10: (0, 15), 11: (0, 15), 12: (1, 14)}
+    ux, uy = 7.5, 1.5
+    rays = [(1.5, 6), (4.6, 8), (7.5, 6), (10.4, 8), (13.5, 6)]  # where each rib meets the lip, first row
+    ends = [int(e) for e, _ in rays]
+    ribs = {(y, int(ux + (e - ux) * (y + 0.5 - uy) / (12.5 - uy))) for e, y0 in rays for y in range(y0, 13)}
+    g = [["."] * 16 for _ in range(16)]
+    for y, (x0, x1) in span.items():
+        for x in range(x0, x1 + 1):
+            p0, p1 = span.get(y - 1, (99, -1)), span.get(y + 1, (99, -1)) if y < 12 else (x0, x1)
+            if x in (x0, x1) or not p0[0] <= x <= p0[1] or not p1[0] <= x <= p1[1]:
+                g[y][x] = "O"
+                continue
+            lit = -0.13 * (x + 0.5 - ux) - 0.08 * (y - 6.5) + 0.4
+            lv = 4 if lit > 0.8 else 3 if lit > 0.2 else 2 if lit > -0.75 else 1
+            if (y, x) in ribs:
+                lv = 1
+            g[y][x] = "_DMLS"[lv]
+    for x in range(1, 15):  # the scalloped lip: lobes between the ribs, notches at their ends
+        if x in ends:
+            g[12][x] = "O"
+            g[13][x] = "d" if x > 6 else "m"
+        else:
+            g[13][x] = "O"
+    for x in range(1, 16):  # the lower valve
+        g[14][x] = "o" if x in (1, 15) else ("m" if x < 7 else "d")
+        if 2 <= x <= 14:
+            g[15][x] = "o"
+    g[13][15] = "o"
+    return ["".join(r) for r in g]
+
+
+ICONS["shell-marsh-clam"]["map"] = clam_map()
 ICONS = dict(sorted(ICONS.items()))

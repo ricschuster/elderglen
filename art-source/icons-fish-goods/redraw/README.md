@@ -10,7 +10,8 @@
 - `maps_goods.py`: the 18 specs. Since IR5b the water jellies (brook, tide, glow) share one
   hand-placed jellyfish map (a glossy bell, a light rim, an inner frill, tentacles) and the slime
   drops (gloop, gilded) one slime blob map with a drip, told apart by hue and one mark; the crab
-  shell, pearl lobster and crayfish are hand-placed maps too, the marsh clam a shape with ribs.
+  shell, pearl lobster and crayfish are hand-placed maps too; since IR6 the marsh clam is a role
+  map built by `clam_map()` (a side view fan with radial ribs and a scalloped lip).
   Frostfin, lamp minnow and midnight gar are fish kit specs. Imports `fishkit.py`, which brings
   in `art-source/icons-materials/redraw/iconmap.py` for the palette.
 - `review_ir5.py`: before (origin/main, or a commit given) and after at 3x, then the after icons

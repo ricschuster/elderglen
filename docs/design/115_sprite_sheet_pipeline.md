@@ -1283,3 +1283,12 @@ spiked front, eye notches, grooves and leg sockets; the marsh clam a closed sage
 a hinge, the lip and mud; the pearl lobster and crayfish face up with two big claws spread wide,
 the lobster red and bigger with the pearl in its right claw. Review:
 `art-source/build/review/ir5b-fixes-3x.png`.
+
+Package IR6 (2026-12-08): the roe and aged roe bases redrawn under the icon drawing rules
+(`art-source/icons-roe/redraw/draw_roe.py`) and all 124 per-fish icons re-tinted from them with
+the seed's own `tint` (imported; only the `silver` ramp is egg colour, so the contract holds).
+Roe is nine glossy round eggs heaped in a shallow wooden dish, a near white shine dot on each;
+aged roe a tall sealed jar (wooden lid, linen label band) with the eggs a step darker seen
+through the glass. The marsh clam is now a side view fan: the umbo at the top centre, five ribs
+radiating to a scalloped lip, the lower valve's darker lip showing below, in the grey green
+`shingle` ramp (sage olive). Review: `art-source/build/review/ir6-roe-3x.png`.
