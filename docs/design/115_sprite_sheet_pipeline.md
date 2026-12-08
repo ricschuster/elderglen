@@ -1353,3 +1353,39 @@ to the right so only their rims show along the top right (a short leaning stack,
 melon is two thick wedges on the diagonal, the back one darker, each with a curved green rind on
 its lower left and a lit orange cut face with a seed row. Review:
 `art-source/build/review/ir7d-dried-3x.png` (before at the IR7c commit).
+
+Package IR8 (2026-12-08): the 30 dish icons of `items-dishes` redrawn under the icon drawing
+rules (`art-source/icons-dishes/redraw/`: the build in `draw_dishes.py`, all on the IR5 shape kit
+with a few hand touches; `dishes-seed.py` stays frozen); the sheet repacked with `dishes_icons()`
+only. Review: `art-source/build/review/ir8-dishes-3x.png` (before at `origin/main`). Every icon
+is now 13 to 16 px long and covers 91 to 165 px. Judgement calls:
+
+- **Soups and stews (5):** one deep `azure` bowl seen a little from above (a foot, a lit outer
+  wall with a glaze shine, the rim, a broth surface lit flat), its bands set to lean light so the
+  bowl is glazed, not a dark pit; each broth has its own colour and one bold detail standing out
+  of it. Algae soup two broad weed fronds; fisher stew a pale chowder with a grey fish tail
+  standing up; mushroom stew a brown stew with a big cap on a cream stalk; pumpkin soup amber with
+  a cream swirl and steam; harvest hotpot a red stew with a big carrot and a pea.
+- **Plated dishes (7):** one `cream` plate with a lit rim and a front edge, the food piled high:
+  fried egg (a thick white, a tall yolk), hearty omelette (a fat fold with herbs), innkeepers
+  roast (a brown dome with a bone end), cheese melt (a slice of toast with round top lobes, the
+  cheese running down the front), baked potato (split, the fluffy inside and a butter pat), mayo
+  slaw (a cream mound with green and orange shreds), garden salad (leaves with two tomatoes).
+- **Baked goods (4):** bread a tall domed loaf with three lit scores; honey cake a square slab
+  with a cream top, two layers and a filling on the front face and a honey drip; market pie a deep
+  round crust with a side face and a lattice over red fruit; inn custard a squat gold drum on a
+  small plate with a caramel top running down.
+- **Fruit, eggs, frost berry, tea leaf (10):** whole and lit, sizes varied (cherry and apricot
+  smaller, apple, orange and pomegranate biggest). Apple two lobes with a clear cleft, stem and
+  leaf; pomegranate a spiky crown and a split on its front with pith and seeds; eggs upright
+  (the duck egg bigger, `sage`, speckled); frost berry three `azure` berries on a twig with frost
+  sparks; tea leaf a big pointed leaf with a midrib and a small bud leaf.
+- **Drinks and forge goods (4):** herb tea a deep cup of green tea on a saucer with a loop handle
+  and steam; life elixir a round red flask with a glass neck and cork; oil of garlic a square
+  shouldered bottle (front, side and shoulder faces) with a garlic label; miners treat a wrapped
+  sweet on the diagonal with a stone band and paper twists.
+
+Still weak: the baked potato reads as a brown round with a pale patch at 1x (the split is not
+bold); the fried egg yolk is boxy; the five bowls share a large dark outline at the foot, so at 1x they
+tell apart by broth colour and detail more than by shape; the tea leaf is thin for its length (91
+px); the algae fronds read as lettuce.
