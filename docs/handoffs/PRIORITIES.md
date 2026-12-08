@@ -51,14 +51,15 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
 6. **Item icons by the new drawing rules (note 115, owner 2026-12-07).** All sheets have a first
    drawing (detail in the archive and note 115). **Tools (51) redrawn as solid, lit items
    2026-12-07d** (RT1 to RT5; Hearthsilver now `azure` everywhere). **Materials (24), forage
-   goods (7) and crop harvest icons (27) redrawn 2026-12-07e** (IR1, IR2 with fix passes). Next,
-   in this order (owner: draft, Claude reviews, fix, move on, no owner look between sheets):
-   forage pickups (39, `nature-forage`), fish, artisan, dishes, minerals, seeds, misc,
-   artifacts, wear.
+   goods (7) and crop harvest icons (27) redrawn 2026-12-07e** (IR1, IR2 with fix passes).
+   **Forage pickups (39) and fish (52, shared fish kit) redrawn 2026-12-08** (IR3, IR4 with fix
+   passes). Next, in this order (owner: draft, Claude reviews, as many fix passes as the review
+   needs, move on, no owner look between sheets): fish goods and shellfish (18), roe (two bases),
+   artisan, dishes, minerals, seeds, misc, artifacts, wear.
 7. **Map change speed (note 128):** MC1, MC2, MC3 and MC3b built 2026-12-07 (first Hearthwell
    visit about 2.2 s create, returns about 0.8 to 1.1 s; pixels identical). Open: garbage
    collection from the full map float arrays.
-Next: the icon redraw from the forage pickups on (item 6), then the farm home design questions. The season polish is parked in
+Next: the icon redraw from the fish goods on (item 6), then the farm home design questions. The season polish is parked in
 `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
