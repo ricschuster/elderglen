@@ -10,8 +10,12 @@ pocket coin, warm ember and old tools drop from mine creatures (`creature-goods.
 and promise token are courtship items; the rest are bundle rewards and keep items.
 
 Built on the IR5 shape kit (`art-source/icons-fish-goods/redraw/draw_goods.py`), the IR4 fish
-kit (`art-source/icons-fish/redraw/fishkit.py`) and small hand role maps. With --write it writes
-art-source/icons-misc/icon-<key>.png for all 23 and pastes the cells into
+kit (`art-source/icons-fish/redraw/fishkit.py`) and small hand role maps.
+
+FROZEN since the shape pass (IR11b, 2026-12-08): the PNGs (the 23 `icon-<key>.png` and their
+cells in `items-misc.png`) are the source, edited with px; --write refuses. The script stays as
+the record of how they were built (it holds the IR11b redraws too). Before the freeze, --write
+wrote art-source/icons-misc/icon-<key>.png for all 23 and pasted the cells into
 art/items/items-misc.png in place (items-misc.json is never changed).
 
     python3 art-source/icons-misc/redraw/draw_misc.py [--write]
@@ -575,6 +579,8 @@ if __name__ == "__main__":
     built = build()
     assert len(built) == 23, len(built)
     if "--write" in sys.argv:
+        # FROZEN since the shape pass (IR11b, 2026-12-08): the PNGs carry it; no --force.
+        sys.exit("draw_misc is FROZEN: the misc PNGs carry the shape pass (IR11b) and are edited with px")
         for n, a in built.items():
             px.write_indexed(a, os.path.join(OUT, n + ".png"))
         paste(built)

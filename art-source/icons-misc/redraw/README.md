@@ -11,5 +11,8 @@
 - `review_ir11.py`: every cell of the sheet before (the IR10b commit `86573ea0`, or `--ref=<commit>`) and after at
   3x on the slot colour, then all 23 at 1x, into `art-source/build/review/ir11-misc-3x.png` (or
   `--out=<name.png>`).
-- `items-misc.json` is never changed. The shape pass (a later package) edits the PNGs with px;
-  after it, freeze `draw_misc.py` as `draw_seeds.py` was (`--write` refuses).
+- `items-misc.json` is never changed.
+- FROZEN since the shape pass (IR11b, 2026-12-08): the 23 `icon-<key>.png` and their cells in
+  `items-misc.png` are the source, edited with px; `draw_misc.py --write` refuses. The script stays
+  as the record of how they were built, the IR11b redraws included. The IR11b review is
+  `review_ir11.py --ref=7117991e --out=ir11b-misc-3x.png` (before at the IR11 art commit).

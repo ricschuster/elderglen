@@ -1633,3 +1633,32 @@ Still weak: the bouquet's flower heads blur together at 1x; the battery terminal
 like ears; the locket is close to a pocket watch; the hush lantern's lamps are small and the fish
 is dark on dark; the coin face is domed like a bun; the paper lantern is close to a red fruit at
 1x.
+
+Package IR11b (2026-12-08): the shape pass on the misc sheet, after the coordinator's review of
+IR11. Nine icons redrawn in `draw_misc.py`, written into `items-misc.png` in place, then the script
+frozen (`--write` refuses; the PNGs are the source). Review:
+`art-source/build/review/ir11b-misc-3x.png` (before at the IR11 art commit `7117991e`, after, a
+1x row). Fixes:
+
+- **Bouquet:** a hand map posy: four flower heads (red `cloth`, `gold`, `azure`, pink `linen`),
+  each a 3 by 3 lit at the top left with a bright heart, green stems out of a `cream` paper cone
+  tipped to the bottom left, a red ribbon across the cone.
+- **Frostveil:** a darker `azure` back, a big eye, shorter pale veil fins and tail, so the fish
+  leads. **Hush lantern:** a slate `shoal` body with a lit back, two bigger 2 by 2 gold lamps with
+  a bright `bloom` core.
+- **Pocket coin:** a flat ellipse face in flat steps, a rim ring lit at the top left and shaded at
+  the bottom right, the square hole, the edge band below (lit on the left).
+- **Sodden rope:** two turns with a dark groove and a hole, diagonal strand marks, a loose end
+  trailing to the bottom right, darker wet `thatch` with `azure` sheen pixels, the drop at the
+  bottom left.
+- **Warp totem:** a straight `timber` post in three sections split by grooves notched into the
+  outline: the sea stone set in the top, a carved shell on the middle, a wave band on the foot; no
+  wings or head.
+- **Whirligig:** a short fat silver body with a red band, a red hub and two `gold` blades at
+  different twists spread wide at the nose, a thicker hook at the tail.
+- **Battery pack:** the terminals are short flat posts on the top face. **Cracked locket:** a
+  wider oval with the lid seam round its edge, hinge knuckles at the left, the crack, a fine
+  chain loop at the top.
+
+Still weak: the whirligig's blades are narrow at 1x; the frostveil's veil fins are small after the
+cut.
