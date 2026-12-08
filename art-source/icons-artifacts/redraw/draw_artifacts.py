@@ -15,6 +15,8 @@ imported only, that script is frozen).
 
 --write writes art-source/icons-artifacts/icon-<key>.png for the chosen batch and pastes those
 cells into art/items/items-artifacts.png in place (other cells and items-artifacts.json unchanged).
+Batch a has had its shape pass (IR12a2): its PNGs are the source, so --write refuses --batch=a and
+--batch=all; only --batch=b may be written.
 
     python3 art-source/icons-artifacts/redraw/draw_artifacts.py [--batch=a|b|all] [--write]
 """
@@ -43,15 +45,48 @@ def over(a, b):
     return a
 
 
+def grid(rows, legend):
+    """A hand placed pixel map: one string per row, each character a (ramp, step) in `legend`."""
+    a = np.zeros((16, 16), np.uint8)
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch in legend:
+                a[y, x] = I(*legend[ch])
+    return a
+
+
+def along(a, bx, by, ramp, rule):
+    """Recolour the inside of a diagonal item (outline kept) by `rule(u, v)` -> step, where u runs
+    from (bx, by) up and right along the item and v across it (negative on the lit top left)."""
+    s = steps_of(a, ramp)
+    for y in range(16):
+        for x in range(16):
+            if s.get(a[y, x], 0) > 0:
+                dx, dy = x + 0.5 - bx, y + 0.5 - by
+                a[y, x] = I(ramp, rule((dx - dy) * 0.7071, (dx + dy) * 0.7071))
+    return a
+
+
 # ---- batch a (IR12a): the first 21 in sheet order ----
 
 def amber_fly():
-    """A drop of honey amber, rounded and tilted, a dark fly with pale wings caught inside."""
-    a = shapes(P(ell(8.0, 8.4, 5.4, 6.8, -35), R("amber", 0, 2, 3, 4, 4), bands=(0.78, 0.3, -0.35)))
-    put(a, [(8, 6), (8, 7), (9, 7), (8, 8), (9, 8), (8, 9), (9, 9), (9, 10), (7, 10), (10, 11), (7, 8)],
-        ("bark", 0))  # the fly
-    put(a, [(7, 7), (6, 7), (5, 8), (6, 8), (10, 7), (11, 7), (11, 8), (12, 8)], ("cream", 4))  # its wings
-    return put(a, [(5, 4), (4, 5), (5, 5)], ("cream", 4))
+    """A lopsided nodule of warm orange amber, glossy, a dark rim and a lighter glow window in its
+    heart, a big fly caught inside: red eyes, a dark body, legs, pale wings folded back in a V."""
+    a = shapes(P(poly((4.4, 2.2), (9.6, 1.2), (13.6, 3.4), (15.0, 8.4), (12.8, 13.4), (7.6, 15.0),
+                      (2.8, 13.4), (1.0, 8.6), (1.8, 4.6)), R("amber", 0, 1, 2, 3, 4),
+                 bands=(0.9, 0.45, -0.55)))
+    put(a, [(x, y) for x in range(3, 14) for y in range(3, 14)
+            if ((x - 7.5) / 1.0) ** 2 + ((y - 7.6) / 1.25) ** 2 < 13 and a[y, x]], ("amber", 3))  # the glow window
+    put(a, [(7, 4), (8, 4)], ("bark", 1))  # the fly from above: its head with red eyes
+    put(a, [(6, 4), (9, 4)], ("cloth", 3))
+    put(a, [(7, 5), (8, 5), (7, 6), (8, 6), (7, 7), (8, 7), (7, 8), (8, 8), (7, 9), (8, 9), (7, 10),
+            (8, 10)], ("bark", 0))  # its body
+    put(a, [(7, 6), (7, 8)], ("bark", 3))
+    put(a, [(6, 6), (5, 7), (6, 7), (5, 8), (4, 9), (9, 6), (9, 7), (10, 7), (10, 8), (11, 9)],
+        ("linen", 4))  # its wings, folded back in a V
+    put(a, [(6, 8), (5, 9), (9, 8), (10, 9)], ("linen", 3))
+    put(a, [(6, 5), (5, 5), (9, 5), (10, 5), (11, 6), (4, 6), (6, 11), (9, 11)], ("amber", 0))  # legs
+    return put(a, [(5, 2), (6, 2), (3, 6), (2, 7)], ("cream", 4))
 
 
 def bent_key():
@@ -70,43 +105,46 @@ def bent_key():
 
 
 def bronze_buckle():
-    """A heavy bronze D buckle seen a little from above, a thick frame round an open middle, a
-    silver prong across it, green patina on the curve."""
-    bronze = R("gold", 0, 1, 2, 3, 4)
-    d = [(1.6, 1.8), (8.0, 1.8), (12.4, 3.0), (14.6, 7.6), (12.4, 12.2), (8.0, 13.4), (1.6, 13.4)]
-    h = [(4.4, 4.6), (8.0, 4.6), (10.6, 5.6), (11.8, 7.6), (10.6, 9.6), (8.0, 10.6), (4.4, 10.6)]
-    a = shapes(
-        P(poly(*[(x, y + 1.6) for x, y in d]), R("gold", 0, 0, 1, 1, 1), flat=1),
-        P(poly(*d), bronze, bands=(0.6, 0.15, -0.3)),
-        P(poly(*h), bronze, cut=True),
-    )
-    put(a, [(x, 5) for x in range(5, 11)], ("gold", 1))  # the inner wall at the far side
-    put(a, [(x, 7) for x in range(2, 13)], ("silver", 4))  # the prong
-    put(a, [(x, 8) for x in range(2, 13)], ("silver", 1))
-    put(a, [(13, 7), (13, 8)], ("silver", 0))
-    put(a, [(12, 11), (13, 10), (11, 12), (13, 6), (12, 4)], ("sage", 3))  # verdigris
-    put(a, [(12, 13), (11, 14), (14, 9)], ("sage", 2))
-    return put(a, [(2, 3), (3, 2), (4, 2), (2, 4)], ("gold", 4))
+    """An open bronze buckle seen a little from above: a rounded rectangle frame round an empty
+    middle where the slot shows, an iron prong across it from its hinge round the near bar, its
+    point over the far bar, green patina in the corners."""
+    return grid([
+        "................",
+        "................",
+        "...oooooooooo...",
+        "..osslllllllgo..",
+        ".osllmmmmmmmmGo.",
+        ".olmoooooooomdo.",
+        ".olo........odo.",
+        "oddLLLLLLLLLLLLO",
+        "oddDDDDDDDDDDDO.",
+        ".olo........odo.",
+        ".olo........odo.",
+        ".olmoooooooomdo.",
+        ".ogmmmmmmmmmmGo.",
+        "..oGdddddddGgo..",
+        "...oooooooooo...",
+    ], {"o": ("gold", 0), "d": ("gold", 1), "m": ("gold", 2), "l": ("gold", 3), "s": ("gold", 4),
+        "g": ("sage", 3), "G": ("sage", 2), "L": ("silver", 4), "D": ("silver", 2), "O": ("silver", 0)})
 
 
 def carved_bead():
-    """A big barrel shaped jade green stone bead threaded on a red cord, its bored hole and flat top
-    seen from above, a carved zigzag ringing its waist."""
-    cord = R("cloth", 0, 1, 2, 3, 4)
+    """A big round jade bead seen a little from above, its dark string hole on top, carved grooves
+    curving down its sides like a melon."""
+    cx, cy, rx, ry = 8.0, 9.0, 6.6, 6.2
     a = shapes(
-        P(tube((7.4, 0.4, 0.8), (8.0, 4.0, 0.8)), cord),
-        P(tube((8.0, 13.0, 0.8), (9.0, 15.6, 0.8)), cord),
-        P(ell(8.0, 9.0, 7.0, 4.8), R("sage", 0, 1, 2, 3, 4), bands=(0.75, 0.3, -0.25)),
-        P(ell(8.0, 5.6, 4.4, 1.6), R("sage", 0, 3, 3, 3, 4), seam=False),
-        P(ell(8.0, 5.6, 1.6, 0.7), R("sage", 0, 0, 0, 0, 0), seam=False, outline=False),
-    )
-    put(a, [(7, 5), (8, 5)], ("cloth", 2))  # the cord going in
-    for x in range(2, 15):
-        y = 9 if x % 2 == 0 else 10
-        a[y, x] = I("sage", 0)  # the carved zigzag
-        if a[y + 1, x] and x not in (2, 14):
-            a[y + 1, x] = I("sage", 3 if x < 8 else 2)  # its lit lower lip
-    return put(a, [(3, 7), (4, 6), (3, 8)], ("sage", 4))
+        P(ell(cx, cy, rx, ry), R("sage", 0, 1, 2, 3, 4), bands=(0.8, 0.3, -0.25)))
+    for y in range(7, 15):  # the carved grooves, a lit lip on the left of each
+        w = rx * max(0.0, 1 - ((y + 0.5 - cy) / ry) ** 2) ** 0.5
+        for f in (-0.6, 0.05, 0.65):
+            x = int(cx + f * w)
+            if a[y, x] != I("sage", 0) and a[y, x - 1] != I("sage", 0):
+                a[y, x] = I("sage", 1)
+                a[y, x - 1] = I("sage", 3 if f < 0.5 else 2)
+    put(a, [(7, 5), (8, 5), (7, 6), (8, 6)], ("bark", 0))  # the string hole
+    put(a, [(6, 5), (9, 5), (6, 6), (9, 6), (7, 4), (8, 4)], ("sage", 1))  # its bored rim
+    put(a, [(7, 7), (8, 7)], ("sage", 4))  # the lit near lip
+    return put(a, [(3, 6), (4, 5), (2, 8)], ("sage", 4))
 
 
 def cinder_die():
@@ -128,19 +166,20 @@ def cinder_die():
 
 
 def clay_bottle():
-    """A round red clay bottle with a narrow neck and a lip, a cork in it, a chip off the lip."""
-    clay = R("roof", 0, 2, 3, 4, 5)
+    """An old earthen bottle of unglazed terracotta: a cylindrical body with round shoulders, a
+    narrow neck and a thick lip, its mouth open and chipped, matt with no shine."""
+    clay = R("hair", 0, 2, 3, 4, 4)
     a = shapes(
-        P(ell(8.0, 10.6, 6.0, 5.0), clay),
-        P(tube((8.0, 6.0, 1.8), (8.0, 3.4, 1.6)), clay),
-        P(ell(8.0, 3.0, 2.8, 1.2), R("roof", 0, 2, 3, 4, 5), bands=(0.6, 0.1, -0.4)),
-        P(tube((8.0, 2.4, 1.2), (8.0, 0.8, 1.2)), R("post", 0, 2, 3, 4, 4)),
+        P(tube((8.0, 9.0, 4.2), (8.0, 18.0, 4.2)), clay, bands=(0.9, 0.3, -0.35), clip=(0, 0, 16, 15.2)),
+        P(tube((8.0, 6.6, 1.5), (8.0, 3.0, 1.4)), clay),
+        P(ell(8.0, 2.4, 2.8, 1.3), R("hair", 0, 2, 3, 4, 5), bands=(0.6, 0.1, -0.4)),
     )
-    # a darker glaze band round the shoulder
-    put(a, [(x, 8) for x in range(4, 13)], ("roof", 1))
-    put(a, [(3, 9), (13, 9)], ("roof", 1))
-    put(a, [(10, 3)], ("roof", 1))  # the chip off the lip
-    return put(a, [(4, 10), (4, 11), (5, 9), (6, 5)], ("roof", 5))
+    put(a, [(7, 2), (8, 2)], ("hair", 0))  # the open mouth
+    put(a, [(x, 10) for x in range(4, 12) if a[10, x] != I("hair", 0)], ("hair", 2))  # an incised line
+    a[1, 10] = 0  # the chip out of the lip
+    put(a, [(10, 2), (9, 1)], ("dirt", 3))  # bare clay in the break
+    put(a, [(6, 13), (10, 12)], ("hair", 2))  # wear
+    return a
 
 
 def climbers_pick():
@@ -276,68 +315,75 @@ def faded_ribbon():
 
 
 def first_hall_nail():
-    """A big hand forged iron nail on the diagonal: a wide hammered head at the bottom left, the
-    square shaft tapering to its point at the top right, rust along it."""
-    iron = R("stone", 0, 1, 2, 3, 4)
+    """A long square hand forged nail on the diagonal: a small flat head at the top right, the
+    square shank tapering to its point at the bottom left with a lit side and a shaded side, rust."""
+    bx, by = 0.8, 15.2
+    du, dv = (0.7071, -0.7071), (0.7071, 0.7071)
+
+    def at(u, v):
+        return (bx + u * du[0] + v * dv[0], by + u * du[1] + v * dv[1])
     a = shapes(
-        P(tube((4.6, 11.4, 1.5), (14.8, 1.2, 0.4)), iron, bands=(0.6, 0.2, -0.2)),
-        P(ell(3.6, 12.4, 3.8, 1.8, 45), R("stone", 0, 1, 2, 3, 4), bands=(0.3, -0.2, -0.6)),
+        P(poly(at(0, 0), at(5.0, -1.7), at(15.0, -1.9), at(15.0, 1.9), at(5.0, 1.7)), R("stone", 0, 1, 2, 3, 4)),
+        P(poly(at(14.4, -3.0), at(16.8, -3.0), at(16.8, 3.0), at(14.4, 3.0)), R("stone", 0, 1, 2, 3, 4)),
     )
-    put(a, [(9, 6), (10, 5), (12, 3), (7, 8)], ("hair", 2))  # rust
-    put(a, [(8, 7), (11, 4)], ("hair", 3))
-    return put(a, [(1, 13), (2, 12), (3, 11), (6, 9), (7, 7), (12, 2)], ("stone", 4))
+    along(a, bx, by, "stone", lambda u, v: (4 if u > 15.6 and v < -0.6 else 3 if u > 15.6 else 2 if u > 14.4
+                                            else 3 if v < 0.0 else 2))
+    put(a, [(8, 8), (5, 11)], ("hair", 3))  # rust patches on the shaded side
+    put(a, [(9, 7), (3, 12)], ("hair", 2))
+    return a
 
 
 def flint_arrowhead():
-    """A knapped flint arrowhead pointing to the top right, two barbs and a notched stem at its base,
-    scallop scars along its edges."""
-    bx, by = 3.4, 12.6
-    du, dv = (0.707, -0.707), (0.707, 0.707)
-    uv = [(15.0, 0), (4.4, 5.4), (0.6, 4.8), (2.6, 1.6), (0.0, 1.4), (0.0, -1.4), (2.6, -1.6), (0.6, -4.8),
-          (4.4, -5.4)]
-    pts = [(bx + u * du[0] + v * dv[0], by + u * du[1] + v * dv[1]) for u, v in uv]
-    a = shapes(P(poly(*pts), R("wool", 0, 1, 2, 3, 4), bands=(0.7, 0.25, -0.2)))
-    lines_on(a, [([(5, 10), (9, 6), (13, 2)], ("wool", 3))])  # the ridge
-    for x, y in [(5, 6), (8, 4), (11, 2), (9, 12), (12, 8), (7, 13)]:
-        a[y, x] = I("wool", 0)  # scallop scars nicked into the edges
-    put(a, [(6, 8), (8, 9), (10, 7)], ("wool", 2))
-    return put(a, [(6, 5), (7, 4), (9, 3)], ("wool", 4))
+    """A knapped flint arrowhead, a straight edged point at the top right, two barbs and a notched
+    stem at its base, grey brown with a few pale flake scars and a glossy lit edge."""
+    bx, by = 1.2, 14.8
+    du, dv = (0.7071, -0.7071), (0.7071, 0.7071)
+    uv = [(18.4, 0), (5.0, 4.8), (2.6, 5.0), (4.2, 1.5), (0.6, 1.5), (0.6, -1.5), (4.2, -1.5),
+          (2.6, -5.0), (5.0, -4.8)]
+    a = shapes(P(poly(*[(bx + u * du[0] + v * dv[0], by + u * du[1] + v * dv[1]) for u, v in uv]),
+                 R("wool", 0, 1, 2, 3, 4)))
+    along(a, bx, by, "wool", lambda u, v: 4 if v < -1.8 else 3 if v < 0.2 else 2)
+    put(a, [(7, 7), (5, 9), (10, 5)], ("wool", 5))  # pale flake scars
+    put(a, [(9, 8), (7, 10)], ("wool", 1))
+    return put(a, [(5, 7), (7, 5), (9, 3), (11, 2)], ("wool", 5))  # the glossy edge
 
 
 def fox_tooth_whistle():
-    """A long curved fox fang bored into a whistle: a broad root on a red cord loop at the top left,
-    a dark mouth hole, the yellowed point curving down to the bottom right."""
-    bone = R("cream", 0, 1, 2, 3, 4)
-    a = shapes(
-        P(tube((4.2, 4.4, 2.9), (8.2, 5.8, 2.6), (11.4, 8.8, 2.0), (12.8, 12.0, 1.2), (12.6, 15.0, 0.4)), bone,
-          bands=(0.7, 0.2, -0.3)),
-    )
-    cord = shapes(P(ell(2.2, 2.2, 2.2, 2.0), R("cloth", 0, 1, 2, 3, 4)),
-                  P(ell(2.2, 2.2, 1.0, 0.8), R("cloth", 0, 1, 2, 3, 4), cut=True))
-    a = over(cord, a)
-    put(a, [(7, 5), (8, 5), (7, 6), (8, 6)], ("cream", 0))  # the whistle's mouth hole
-    put(a, [(9, 6)], ("cream", 4))
-    put(a, [(12, 12), (12, 13), (12, 14)], ("amber", 3))  # the old stained point
-    put(a, [(13, 12)], ("amber", 2))
-    return put(a, [(3, 3), (4, 2), (5, 2), (2, 5)], ("cream", 4))
+    """A curved fox fang bored into a whistle, lying on the diagonal: cream bone with a darker root at
+    the bottom left, a drilled hole near the root, a thin leather cord loop through it, the point at
+    the top right."""
+    a = shapes(P(tube((4.4, 11.6, 2.6), (8.2, 10.6, 2.3), (11.6, 7.8, 1.7), (13.8, 4.4, 1.0),
+                      (14.2, 1.0, 0.3)), R("cream", 0, 1, 2, 3, 4), bands=(0.7, 0.15, -0.3)))
+    c = steps_of(a, "cream")
+    for y in range(16):
+        for x in range(16):
+            s = c.get(a[y, x])
+            if s and x < 6:
+                a[y, x] = I("cream", max(s - 1, 1))  # the darker root
+    put(a, [(4, 11), (4, 12)], ("bark", 0))  # the drilled hole
+    put(a, [(3, 13), (2, 14), (1, 14), (0, 13), (0, 12), (1, 11), (2, 11)], ("paint", 3))  # the cord loop
+    put(a, [(1, 14), (0, 12)], ("paint", 1))
+    return put(a, [(7, 9), (8, 9), (10, 8), (11, 7), (12, 5)], ("cream", 4))
 
 
 def frozen_thimble():
-    """A silver thimble seen a little from above, its sides dimpled in rows, frost white on its dome,
-    icicles hanging off its rim."""
+    """A silver thimble seen a little from above: a short rounded dome dimpled all over, a rolled rim
+    at its base, frost along its top in pale blue and ice drips off the rim."""
     a = shapes(
-        P(tube((8.0, 5.4, 3.4), (8.0, 11.8, 5.0)), R("silver", 0, 1, 2, 3, 4), bands=(0.8, 0.3, -0.25)),
-        P(ell(8.0, 5.0, 3.4, 2.6), R("silver", 0, 2, 3, 4, 5), bands=(0.6, 0.1, -0.4)),
-        P(ell(8.0, 12.6, 5.4, 1.4), R("silver", 0, 1, 1, 2, 3), seam=False),
+        P(ell(8.0, 9.6, 5.4, 7.0), R("silver", 0, 1, 2, 3, 4), bands=(0.75, 0.3, -0.25),
+          clip=(0, 0, 16, 12.6)),
+        P(ell(8.0, 12.6, 6.2, 1.9), R("silver", 0, 1, 2, 3, 4), bands=(0.6, 0.0, -0.4)),
     )
-    for y, xs in ((6, (6, 8, 10)), (8, (5, 7, 9, 11)), (10, (4, 6, 8, 10, 12))):
-        for x in xs:
-            a[y, x] = I("silver", 1)  # the dimples
-    put(a, [(5, 3), (6, 3), (7, 3), (8, 3), (6, 4), (5, 4), (9, 3)], ("cream", 4))  # frost on the dome
-    put(a, [(7, 4), (10, 3), (4, 5)], ("azure", 4))
-    put(a, [(5, 14), (5, 15), (10, 14), (10, 15)], ("azure", 4))  # icicles
-    put(a, [(11, 14)], ("azure", 3))
-    return put(a, [(4, 7), (4, 8)], ("silver", 5))
+    for y in (5, 7, 9, 11):
+        for x in range(3, 14):
+            if (x + y // 2) % 2 == 0 and a[y, x] not in (0, I("silver", 0)) \
+                    and a[y, x - 1] and a[y, x + 1] and a[y - 1, x]:
+                a[y, x] = I("silver", 1)  # the dimples
+    put(a, [(6, 3), (7, 3), (8, 3), (9, 3), (5, 4), (4, 5), (10, 3)], ("azure", 4))  # frost on top
+    put(a, [(11, 4), (12, 5), (3, 6)], ("azure", 3))
+    put(a, [(4, 14), (4, 15), (11, 15)], ("azure", 4))  # ice drips off the rim
+    put(a, [(5, 15), (11, 14)], ("azure", 3))
+    return put(a, [(5, 5), (4, 7)], ("silver", 5))
 
 
 def hermits_ledger():
@@ -458,6 +504,8 @@ def paste(built):
 
 if __name__ == "__main__":
     batch = next((a[8:] for a in sys.argv if a.startswith("--batch=")), "all")
+    if "--write" in sys.argv and batch in ("a", "all"):
+        sys.exit("batch a is hand passed (IR12a2): its PNGs are the source now; write only --batch=b")
     built = build(batch)
     if "--write" in sys.argv:
         for n, a in built.items():
