@@ -1,0 +1,16 @@
+# Artifacts sheet redraw scripts (note 115, IR12)
+
+- `draw_artifacts.py`: the 42 icons of `art/items/items-artifacts.png` redrawn by the icon drawing
+  rules on the IR5 shape kit (`art-source/icons-fish-goods/redraw/draw_goods.py`), with the
+  helpers of the misc redraw imported from `art-source/icons-misc/redraw/draw_misc.py` (`box()`,
+  `lines_on()`, `steps_of()`; that script is frozen and only imported). Two batches in sheet
+  order: `--batch=a` is IR12a (the first 21, amber-fly to ice-bell, in `DRAW_A`), `--batch=b` is
+  IR12b (the second 21, lamp-wick-tin onward, added to `DRAW_B`); `--batch=all` is the default.
+  With `--write` it writes `art-source/icons-artifacts/icon-<key>.png` for the chosen batch and
+  pastes those cells into `items-artifacts.png` in place; other cells are left alone.
+- `review_ir12.py`: the cells of one batch before (git `HEAD`, or `--ref=<commit>`) and after at
+  3x on the slot colour, then the batch at 1x, into `art-source/build/review/ir12a-artifacts-3x.png`
+  (`ir12b-...` for `--batch=b`, or `--out=<name.png>`).
+- `items-artifacts.json` and `src/content/artifacts.json` are never changed.
+- A shape pass over all 42 follows IR12b. After it the script is frozen like the misc one: the PNGs
+  become the source, edited with px.

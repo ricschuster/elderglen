@@ -1662,3 +1662,37 @@ frozen (`--write` refuses; the PNGs are the source). Review:
 
 Still weak: the whirligig's blades are narrow at 1x; the frostveil's veil fins are small after the
 cut.
+
+Package IR12a (2026-12-08): the first 21 icons of `items-artifacts` (amber-fly to ice-bell, sheet
+order) redrawn under the icon drawing rules, replacing coloured placeholder blobs
+(`art-source/icons-artifacts/redraw/`: the build in `draw_artifacts.py --batch=a`, review in
+`review_ir12.py`). Review: `art-source/build/review/ir12a-artifacts-3x.png` (before at git HEAD,
+after, then a 1x row). The content gives only names, so each look follows the name; age shows
+through colour (rust, verdigris, faded dye, a stained tip, a chip), not noise. Judgement calls:
+
+- **Metal finds kept apart from the misc sheet:** bent key in browned brass `post`, a ring bow and
+  a kinked shaft (the deepmark key is straight blue iron); drowned locket a round gold locket gone
+  green at the lower right, a lid seam, a dangling broken chain and barnacles (the cracked locket
+  is a tall silver oval); cold iron ring a thick dark `shoal` ring tilted to show its hole, frost on
+  top; ember signet a gold band under a wide bezel with a glowing red stone; bronze buckle a gold D
+  frame with a silver prong and verdigris on the curve.
+- **Blocks seen from above (`box()`):** cinder die charred `stone` with glowing `amber` pips and a
+  chipped corner; hermit's ledger a brown `paint` leather book, the cream page block on the front
+  and a brass strap.
+- **Long items on the diagonal:** climber's pick a `timber` haft, a rusty one sided pick and adze
+  at the top right, a leather wrist loop at the foot (the tool pickaxe is two sided); first hall
+  nail a forged iron nail, the head at the bottom left, rust along it; flint arrowhead a barbed
+  knapped point; heron quill pen a grey vane at the top right (the head, not the nib, is taken as
+  the top right end), an inked nib at the bottom left.
+- **Round and upright things:** amber fly a tilted amber drop with a dark fly and pale wings; carved
+  bead a barrel jade `sage` bead on a red cord with a carved zigzag; clay bottle a red `roof` clay
+  bottle with a cork and a chipped lip; dwarf cup a squat pewter tankard with a gold band; ember
+  lantern an iron cage lantern glowing inside (apart from the red paper lantern); frozen thimble a
+  dimpled silver thimble, frost and icicles; ice bell a clear `azure` bell with a clapper; hollow
+  acorn charm a scaly cap over a bored nut on a cord; fox tooth whistle a curved fang with a mouth
+  hole, a yellowed point and a cord loop; faded ribbon a pale rose `linen` bow, a frayed tail.
+
+Still weak (for the shape pass over all 42 after IR12b): the first hall nail's head reads like a
+shovel blade; the flint arrowhead's outline is ragged and reads like a torn flag; the carved bead
+is close to a spinning top; the bronze buckle is boxy at 1x; the frozen thimble is close to a tin
+can; the clay bottle is close to a potion flask.
