@@ -1803,3 +1803,43 @@ plate lying along the bottom left to top right diagonal, its face a broad lit pa
 browns and oranges, a bright bare iron cutting edge along its lower long side and a short round
 socket collar standing up off its upper left corner, the hole dark; review
 `art-source/build/review/ir12b3-hoe-8x.png` (before, after, the tools sheet hoe for reference).
+
+Package IR13a (2026-12-08): the 21 single icons of `items-wear` (14 rings, 6 boots, the ring box)
+redrawn under the icon drawing rules, replacing the coloured placeholder blocks
+(`art-source/icons-wear/redraw/`: the build in `draw_wear.py`, review in `review_ir13.py`). The sheet
+is in name order, so the singles sit among the pair cells; the script finds them by name and pastes
+only those 21 cells. Review: `art-source/build/review/ir13a-wear-3x.png` (before at git HEAD, after,
+a 1x row, then `pair-preview.png` at 3x). Judgement calls:
+
+- **One shared band (coordinator's ruling):** every ring uses the step map `BAND` (outline, shadow,
+  mid, light, shine), a thick band seen a little from above: the far rim lit on the top left, a one
+  row dark inner wall, a 9 by 3 hole open to the slot, the near rim with a glint, a two row front
+  face shaded left to right; it spans x 0 to 14, y 6 to 15. Metals: gold, silver, iron (`shoal`),
+  copper (`amber`); brass (`post`) is in the table but unused (it read as a brown blob at 1x).
+- **Fixed setting box:** x 4 to 10, y 1 to 7 (7 by 7), the same for all 14; its lower rows overlap
+  the far rim, so each stone sits on the band. Identities: small glow and glow pale gold stones
+  (3 wide with two sparks, 5 wide with a corner halo) on silver; small magnet and magnet red
+  horseshoes with silver tips (5 by 4 and 7 by 7) on iron; defense a blue shield stone on gold;
+  crabshell a ridged orange plate with two eye stalks on gold; slime proof a green drop on silver;
+  burglar a dark smoky cut gem with a gold glint on gold; vampire a crimson round gem with two
+  cream fangs on silver; savage an amber claw hooked down to the right on silver; warrior a square
+  faceted ruby on gold; protection a round ice blue stone on copper; thorns a dark green bramble
+  knot with pale thorn points on copper; sturdy band a raised ridged iron boss on iron.
+- **Forged pair band:** `PAIR_BAND`, the single band widened by one column (x 0 to 15) with a seam
+  at x 7 and 8 on the near rim and face; boxes A at x 1 to 7 and B at x 8 to 14 (y 1 to 7); x
+  below 8 takes A's metal. `pair(a, b)` composes a cell for IR13b. Sources:
+  `art-source/icons-wear/pair-band.png` (greys, the boxes as faint red frames) and
+  `pair-preview.png` (glow+magnet, defense+vampire, sturdy band+thorns, crabshell+burglar).
+- **Boots:** one shared step map `BOOT` (side view, toe right, the opening at the top of the shaft,
+  a sole row), recoloured per boot with one detail: worn faded `bark` with a stitched patch; padded
+  quilted `sage` with diamond stitches and a cream cuff; sturdy dark `paint` leather with an iron
+  toe cap; delver's tan `siding` with a dark strap and a brass buckle; warded deep `azure` with
+  silver studs and a ward cross; ember red `cloth` with an orange flame trim off the sole.
+- **Ring box:** a wooden `siding` box with the lid open behind, a red lining, and a gold ring
+  standing in the slot (the purple placeholder dropped).
+
+Still weak (for the shape pass, IR13a2): the boot form is boxy (a square shaft and a flat
+opening rim; the heel and the toe want a curve); the padded quilt is busy at 1x; the worn boots'
+patch reads as a smudge; the sturdy band's iron boss on iron is low contrast; the crabshell reads a
+little like a crown; the vampire fangs read as legs at 1x; the savage claw is a blob at 1x; the
+ring box reads close to a treasure chest.
