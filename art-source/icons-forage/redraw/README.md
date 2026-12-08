@@ -11,3 +11,6 @@
   formatting-only change to `nature-forage.json`.
 - `review_ir3.py`: before (commit b25f5b10) and after at 3x, and the new icons on a grass tile
   and a sand stand-in at 1x and 2x, into `art-source/build/review/ir3-forage-3x.png`.
+- `review_ir3b.py`: the IR3b fix pass on nine icons, before (the PNGs at HEAD, or a commit given
+  as the argument) and after (built from the maps) at 3x, and the after icons on grass and sand at
+  1x and 2x, into `art-source/build/review/ir3b-fixes-3x.png`.
