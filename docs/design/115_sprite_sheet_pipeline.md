@@ -1389,3 +1389,13 @@ Still weak: the baked potato reads as a brown round with a pale patch at 1x (the
 bold); the fried egg yolk is boxy; the five bowls share a large dark outline at the foot, so at 1x they
 tell apart by broth colour and detail more than by shape; the tea leaf is thin for its length (91
 px); the algae fronds read as lettuce.
+
+IR8b (2026-12-08): six dishes reshaped after the coordinator's 5x look, the other 24 unchanged.
+Innkeepers roast a bigger brown oval joint with crackling lines, a pale bone with a knob to the
+top right and a green sprig; baked potato a long jacket potato on the diagonal, matte skin with
+eye specks, split along its length with the cream inside showing and a butter square; mushroom
+stew two round cream caps with curved rims floating in the brown broth (no square shoulders);
+miners treat a sweet lying flat, a round amber middle with a stone band and symmetric paper
+twists (a bow tie); fried egg a 5 by 5 round yolk with a shine on a wobbly white; inn custard a
+round fluted cream ramekin seen from above, a glossy caramel top inside the lit rim with a spoon
+dent. Review: `art-source/build/review/ir8b-dishes-3x.png` (before at the IR8 commit).

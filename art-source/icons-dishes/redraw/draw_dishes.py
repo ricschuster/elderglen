@@ -25,7 +25,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "art-source", "icons-fish-goods", "redraw"))
 sys.path.insert(0, os.path.join(ROOT, "art-source", "icons-artisan", "redraw"))
 import draw_goods as dg  # noqa: E402
-from draw_artisan import dots, ell  # noqa: E402
+from draw_artisan import dots, ell, stamp  # noqa: E402
 from draw_goods import px  # noqa: E402
 
 
@@ -119,15 +119,18 @@ def fisher_stew():
 
 
 def mushroom_stew():
-    # a brown stew, a big lit mushroom cap on a cream stalk rising out of it
+    # a brown stew with two round mushroom caps floating in it, each a lit dome with a curved rim
+    cap = R("cream", 0, 2, 3, 4, 4)
     a = bowl(R("roof", 0, 2, 3, 4, 5), [
-        P(ell(4.2, 8.2, 1.6, 1.2), R("lawn", 0, 2, 3, 4, 5)),
-        P(tube((9.4, 9.0, 1.5), (9.4, 5.6, 1.3)), R("cream", 0, 2, 3, 4, 4)),
-        P(ell(9.4, 4.6, 5.2, 3.6), R("bark", 1, 3, 4, 5, 6), clip=(0, 0, 16, 5.4)),
-        P(ell(9.4, 5.4, 4.8, 1.1), R("cream", 0, 1, 2, 2, 2), clip=(0, 5.4, 16, 16)),
+        P(ell(4.2, 8.4, 1.6, 1.2), R("lawn", 0, 2, 3, 4, 5)),
+        P(ell(10.4, 7.0, 1.4, 1.6), R("linen", 1, 2, 3, 4, 4)),
+        P(ell(10.4, 5.6, 4.0, 3.4), cap, clip=(0, 0, 16, 6.6)),
+        P(ell(10.4, 6.2, 3.8, 1.2), cap, clip=(0, 6.2, 16, 16)),
+        P(ell(5.6, 5.4, 2.8, 2.4), cap, clip=(0, 0, 16, 6.0)),
+        P(ell(5.6, 5.8, 2.6, 0.9), cap, clip=(0, 5.8, 16, 16)),
     ], steam=False)
-    put(a, [(7, 2), (11, 3), (12, 4)], ("cream", 4))
-    return wisp(a, 3)
+    put(a, [(9, 3), (8, 4), (4, 4)], ("linen", 4))
+    return wisp(a, 13)
 
 
 def pumpkin_soup():
@@ -167,11 +170,15 @@ def plate(food, touches=()):
 
 
 def fried_egg():
-    # a thick fried egg, white frilled, a tall domed yolk
-    return plate([
+    # a fried egg with a wobbly white and a round domed yolk with a shine
+    a = plate([
         P(ell(7.6, 8.8, 6.6, 4.4, -8), R("cream", 1, 2, 3, 4, 4)),
-        P(ell(7.0, 6.6, 3.3, 3.0), R("gold", 0, 2, 3, 4, 4)),
-    ], [(6, 5, ("cream", 4)), (5, 6, ("gold", 4)), (12, 7, ("cream", 3)), (3, 9, ("linen", 4))])
+        P(ell(4.0, 9.8, 2.6, 2.0), R("cream", 1, 2, 3, 4, 4), seam=False),
+        P(ell(11.6, 7.6, 2.4, 2.0), R("cream", 1, 2, 3, 4, 4), seam=False),
+    ], [(12, 6, ("cream", 4)), (3, 9, ("linen", 4))])
+    stamp(a, 5, 5, [".ooo.", "oslmo", "olmdo", "omddo", ".ooo."],
+          {"o": ("amber", 0), "s": ("cream", 4), "l": ("gold", 4), "m": ("gold", 3), "d": ("gold", 2)})
+    return dots(a, [(1, 8, None), (14, 9, None), (7, 4, None)])
 
 
 def hearty_omelette():
@@ -184,13 +191,19 @@ def hearty_omelette():
 
 
 def innkeepers_roast():
-    # a roast joint, a crisp brown dome with a white bone end out to the right
+    # a roast joint: a glossy brown oval with crackling lines, a pale bone with a knob to the top
+    # right, a green sprig
     a = plate([
-        P(tube((11.0, 7.4, 1.2), (14.0, 4.4, 1.1)), R("cream", 0, 2, 3, 4, 4)),
-        P(ell(14.4, 3.6, 1.3, 1.3), R("cream", 0, 2, 3, 4, 4)),
-        P(ell(7.0, 8.2, 6.0, 4.6, -10), R("roof", 0, 2, 3, 4, 5)),
-    ], [(4, 6, ("wall", 4)), (5, 5, ("wall", 4)), (13, 2, ("linen", 4))])
-    return put(a, [(5, 8), (7, 7), (8, 10), (10, 9)], ("roof", 2))
+        P(tube((10.4, 6.6, 1.1), (13.0, 3.4, 1.0)), R("cream", 0, 2, 3, 4, 4)),
+        P(ell(13.0, 2.4, 1.2, 1.2), R("cream", 0, 2, 3, 4, 4)),
+        P(ell(14.2, 3.6, 1.2, 1.2), R("cream", 0, 2, 3, 4, 4)),
+        P(ell(7.0, 8.4, 6.6, 4.8, -18), R("bark", 0, 2, 3, 4, 5)),
+    ])
+    for x0, y0 in ((3, 9), (5, 11), (6, 6)):
+        put(a, [(x0, y0), (x0 + 1, y0 - 1), (x0 + 2, y0 - 2)], ("bark", 2))
+    put(a, [(9, 11), (10, 10), (11, 9)], ("bark", 2))
+    put(a, [(4, 6), (5, 5), (6, 4)], ("cream", 4))
+    return put(a, [(2, 12), (3, 12), (3, 13), (1, 11)], ("lawn", 4))
 
 
 def cheese_melt():
@@ -209,13 +222,17 @@ def cheese_melt():
 
 
 def baked_potato():
-    # a big jacket potato split open, the fluffy inside showing and a pat of butter in the split
+    # a jacket potato on the diagonal, matte brown skin with eye specks, split along its length,
+    # the cream inside bulging out and a butter square on top
+    skin = R("bark", 0, 2, 3, 3, 4)
     a = plate([
-        P(ell(8.0, 8.4, 7.0, 4.6, -8), R("bark", 0, 2, 3, 4, 5)),
-        P(ell(7.8, 7.6, 4.4, 2.4, -8), R("cream", 1, 2, 3, 4, 4)),
-        P(poly((6.4, 4.6), (9.6, 4.2), (10.0, 7.2), (6.8, 7.6)), R("gold", 1, 3, 4, 4, 4)),
-    ], [(7, 5, ("cream", 4)), (4, 6, ("bark", 5)), (11, 10, ("bark", 2)), (5, 10, ("bark", 3))])
-    return put(a, [(4, 8), (11, 8), (12, 7)], ("cream", 3))
+        P(ell(8.0, 8.4, 7.4, 4.4, -28), skin, bands=(0.9, 0.3, -0.2)),
+        P(ell(8.0, 7.6, 5.8, 2.5, -28), R("cream", 1, 3, 4, 4, 4), bands=(0.9, -0.2, -0.6)),
+        P(poly((6.2, 5.2), (9.2, 4.4), (10.0, 7.4), (7.0, 8.2)), R("gold", 1, 3, 4, 4, 4), flat=4),
+    ])
+    put(a, [(7, 6)], ("cream", 4))
+    put(a, [(3, 11), (12, 5), (11, 10), (5, 12)], ("bark", 1))
+    return put(a, [(4, 8), (11, 6)], ("cream", 4))
 
 
 def mayo_slaw():
@@ -292,16 +309,19 @@ def market_pie():
 
 
 def inn_custard():
-    # a set custard on a small plate: a squat gold drum, a caramel top running down its sides
+    # a round cream ramekin seen a little from above, a glossy caramel top inside the lit rim,
+    # a spoon dent
     a = shapes(
-        P(ell(8.0, 12.6, 7.6, 2.8), R("cream", 0, 2, 3, 4, 4)),
-        P(poly((2.6, 6.4), (13.4, 6.4), (13.8, 12.0), (2.2, 12.0)), R("gold", 0, 2, 3, 4, 4)),
-        P(ell(8.0, 12.0, 5.8, 1.4), R("gold", 0, 2, 2, 3, 3), clip=(0, 12.0, 16, 16)),
-        P(ell(8.0, 6.4, 5.4, 2.8), R("amber", 0, 1, 2, 3, 4)),
+        P(ell(8.0, 7.4, 7.4, 6.6), R("cream", 0, 2, 3, 4, 4), clip=(0, 7.4, 16, 16)),
+        P(ell(8.0, 7.4, 7.4, 3.6), R("cream", 0, 3, 4, 4, 4)),
+        P(ell(8.0, 7.8, 6.0, 2.6), R("amber", 1, 2, 3, 4, 4), bands=(0.85, 0.2, -0.5)),
     )
-    put(a, [(3, 8), (3, 9), (7, 9), (12, 9), (12, 10), (12, 11), (8, 9)], ("amber", 2))
-    put(a, [(5, 4), (6, 4)], ("gold", 4))
-    return put(a, [(4, 10), (4, 11)], ("cream", 4))
+    for x in range(3, 14, 3):
+        put(a, [(x, 12), (x, 13)], ("cream", 2))
+    put(a, [(5, 6), (6, 6), (7, 5)], ("gold", 4))
+    put(a, [(9, 8), (10, 8), (10, 9)], ("amber", 1))
+    put(a, [(11, 8)], ("gold", 3))
+    return put(a, [(2, 9), (2, 10)], ("linen", 4))
 
 
 # ---- fruit, eggs, frost berry, tea leaf ----
@@ -470,17 +490,18 @@ def oil_of_garlic():
 
 
 def miners_treat():
-    # a wrapped sweet: an amber middle with a stone band, paper twists at both ends
+    # a wrapped sweet lying flat: a fat round middle with a stone band, paper twists flaring
+    # symmetric on both ends (a bow tie)
     paper = R("cream", 0, 2, 3, 4, 4)
     a = shapes(
-        P(poly((0.4, 15.0), (1.0, 9.6), (4.4, 10.8), (5.6, 13.4)), paper),
-        P(poly((15.4, 0.8), (14.8, 6.2), (11.4, 5.2), (10.4, 2.6)), paper),
-        P(ell(8.0, 8.0, 5.6, 3.8, -45), R("amber", 0, 1, 2, 3, 4)),
+        P(poly((0.4, 3.8), (5.2, 6.6), (5.2, 9.4), (0.4, 12.2)), paper),
+        P(poly((15.6, 3.8), (10.8, 6.6), (10.8, 9.4), (15.6, 12.2)), paper),
+        P(ell(8.0, 8.0, 4.6, 4.2), R("amber", 0, 1, 2, 3, 4)),
     )
-    put(a, [(6, 11), (7, 10), (8, 9), (9, 8), (10, 7), (11, 6)], ("stone", 3))
-    put(a, [(5, 10), (6, 9), (7, 8), (8, 7), (9, 6), (10, 5)], ("stone", 2))
-    put(a, [(2, 13), (13, 3)], ("cream", 2))
-    return put(a, [(5, 7), (6, 6)], ("cream", 4))
+    put(a, [(7, y) for y in range(4, 13)], ("stone", 3))
+    put(a, [(8, y) for y in range(4, 13)], ("stone", 2))
+    put(a, [(2, 7), (3, 8), (2, 9), (13, 7), (12, 8), (13, 9)], ("cream", 2))
+    return put(a, [(5, 6), (6, 5)], ("cream", 4))
 
 
 DRAW = {
