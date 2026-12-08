@@ -681,3 +681,22 @@ brown ramps (`bark`, `hair`, `thatch`, `wall`), so those fish read as dark mound
 five steps lose one shade (`[0,1,2,2,3,4]`); several fish share a ramp (azure, cloth, root,
 silver, crop, thatch), so tell them apart by egg size or count if the shape pass wants it. Then
 freeze the seed.
+
+Package I11b, the roe and aged roe base forms, shape pass (2026-12-07): both bases redrawn by hand
+(a one-off script on the px helpers, not committed), judged at 8x and at 1x on the slot colour.
+Roe is a soft dome heap, two lumps on top, a flat base, filling the cell: round eggs of five pixels
+(a plus shape) in staggered rows four apart, offset by two, each lit in the centre with mid top
+and left and a shade right and below, gap pixels between, a few eggs with a glint. Aged roe is a
+round jar: a lit glass rim, a short neck, curved shoulders, a pot belly, a `sage` outline, a
+`glass` 3 vertical sheen stripe on the left, eggs filling the jar from the shoulders down (six of
+nine rows, a lumpy top), a `cream` cloth cover tied with a `post` cord with a loose end; no
+`linen` (its dark steps read purple). Gap rule: `STEPMAP` in the seed now maps the gap to the step
+one below the shade (step 1 on five step ramps, 2 on six and seven, 3 on eight), so no brown ramp
+makes near black gaps; five and six step ramps merge the glint into the light, not a shade. The 124 icons were
+re-tinted from the bases, `roe-seed.py` is frozen (exits with a message, even with `--force`;
+the bases and icons are the source), and `items-fish` repacked with `roe_icons` only.
+`roe-review.py` gained `--seed-rev` and `--prefix`: `--seed-rev b524c8ac --prefix i11b` writes
+`art-source/build/review/i11b-roe-8x.png` (I11 left, pass right, both base sets) and
+`i11b-roe-1x.png`. Open: `soil` (four steps, dark) still makes a dark heap with a gap near
+L 38; fish sharing a ramp are still identical (no egg size or count variants); the egg lattice is
+regular on purpose, a hand pass could vary egg sizes; re-tinting needs the freeze line lifted.
