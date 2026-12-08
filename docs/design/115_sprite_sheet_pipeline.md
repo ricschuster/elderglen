@@ -1071,3 +1071,31 @@ at 1x). Judgement calls:
   `meadow` cups on a grey stone, so it is not mistaken for the darker moss.
 
 IR1b (2026-12-07): fix pass on five weak icons (`art-source/build/review/ir1b-fixes-3x.png`): wax is now an amber block with a honeycomb top and a wick (no longer cheese), maple syrup has a clear five-point maple leaf label, bug meat is a segmented green grub with a plum head, eyes and legs, pondweed three bundled ribbon fronds with a drip, and the bag marks (sprout, drop, two chevrons) are about 5 by 6 px with strong contrast.
+
+Package IR2 (2026-12-07): all 27 crop harvest icons of `items-crops` redrawn under the icon
+drawing rules, as hand-placed role maps through the palette ramps
+(`art-source/crops/redraw/`, reusing `iconmap.py`); only `items-crops` repacked, the stage
+sheets are unchanged. Review: `art-source/build/review/ir2-crops-3x.png`. Judgement calls:
+
+- **Long produce on the diagonal,** working end top right: corn (husk peeled back at the bottom
+  left, kernel rows), green bean (two pods, the back one showing its shadow side), eggplant
+  (teardrop, cap top right), hot pepper (slim curved pod), parsnip (pale cone, leaves top
+  right), radish (round bulb with a white tail), sweet potato (`hair` spindle with eyes),
+  wheat (three ears with a band round the stalks).
+- **Red rounds by silhouette:** tomato a wide flat round under a green star calyx; radish a
+  diagonal bulb with tail and leaves; beet an upright dark wine bulb (`cloth` with a `root`
+  outline) with a taproot and two leaves on red stalks; cranberry a heap of four small glossy
+  berries with a twig; ember berry three `amber` berries with `gold` hearts hanging from a dark
+  `root` bough, with sparks.
+- **Green heads by silhouette:** kale a fan of crinkled `leaf` leaves with ruffled edges and pale
+  ribs on stalks; red cabbage a `root` ball with leaf edge lines and outer leaves flaring at the
+  base; cauliflower a cream curd dome in a cup of leaves; artichoke a pointed scaly bud with
+  `root` bract tips on a short stem. Melon (round, pale stripes, stalk and leaf) is told from
+  pumpkin (squat, ribbed, `amber`) by shape and stripes.
+- **Flowers, one bloom on a short stem, own petal shape:** tulip a closed cup of three pointed
+  petals, cornflower fringed toothed blue rays round dark florets, poppy four broad scarlet
+  petals open round a black heart, zinnia a rosette of tiered rounded petals with a gold heart,
+  sunflower pointed rays round a big seeded disc, dahlia a scalloped purple pompom; hops one
+  pale `meadow` cone of overlapping bracts on a bine with a leaf.
+- Potato moved to `dirt` and parsnip to `thatch` with a `cream` shine so the two pale roots
+  differ in hue as well as shape.
