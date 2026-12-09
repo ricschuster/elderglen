@@ -2265,3 +2265,21 @@ player). The finish rules change as follows:
   front and two legs (lit left, shaded right) curving out, open between them from the cradle
   down.
 - **Soft tops:** the dome steps 6, 2, 1, 1 px at the corners.
+
+## Package IR15c5 (2026-12-08): the keg's palette pass
+
+The reviewer found IR15c4 the first keg that reads as a keg (structure good, palette not yet).
+A palette pass by hand in `art-source/placed-machines/redraw/hand_keg_c5.py`; review
+`art-source/build/review/ir15c5-keg.png` (c5, c4, c3 at 8x, then 3x, 1x and beside the
+player). Changes to the finish rules:
+
+- **Iron is neutral grey:** `stone` 2 line under a `stone` 3 light row, `stone` 1 for the tap's
+  shade and tip; no blue `shoal`. One hoop over the top; the middle hoop became wood.
+- **Honey wood:** base `hair` 5, shade `amber` 3, 2 and 1, and two small `amber` 4 highlight
+  clusters (2 to 3 px, on the top and on the end, top left). One faint stave seam in `amber` 3.
+- **The end's top edge is wood shadow,** not a hoop line, so the face adds no stripe; the iron
+  rim shows only on its sides and bottom.
+- **Dome:** 8 wide, then 12, then full, the outline following.
+- **Legs:** widen a pixel before they flare, no single jog; inner faces a step darker than the
+  outer faces.
+- **Metal at 1x:** the tap has a light grey handle and a light left column.
