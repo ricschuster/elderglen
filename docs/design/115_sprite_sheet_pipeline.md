@@ -2283,3 +2283,17 @@ player). Changes to the finish rules:
 - **Legs:** widen a pixel before they flare, no single jog; inner faces a step darker than the
   outer faces.
 - **Metal at 1x:** the tap has a light grey handle and a light left column.
+
+## Package IR15c6 (2026-12-08): the keg's form pass
+
+The reviewer found IR15c5's colour right but its form a cupboard. A form pass by hand in
+`art-source/placed-machines/redraw/hand_keg_c6.py` (palette, end face, tap and legs kept);
+review `art-source/build/review/ir15c6-keg.png` (c6, c5, c4 at 8x, then 3x, 1x and beside the
+player). Rules added:
+
+- **A round body needs at least two hoops** arching over it: a second thin `stone` 2 line (row
+  11, its ends a row lower at the sides), so flat wood areas do not read as panels.
+- **Staves lean inward:** faint seams as a lighter step on the base (not darker), a pixel nearer
+  the middle higher up; no flat lighter or darker blocks that read as a door panel.
+- **Domed top and bulge:** the top steps 6, 10, 14, 16 wide, and the outline steps in a pixel at
+  the top and bottom of the sides, so the body is widest in the middle.
