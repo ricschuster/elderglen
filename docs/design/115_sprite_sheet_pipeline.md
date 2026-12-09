@@ -2693,3 +2693,14 @@ looks out, then a second worm peeks under the lip on the right, with a gentle +1
 Bees are a 1 px body with a light `cream` 4 wing pixel above it, drawn and as particles. The
 review keeps all 17; `art-source/build/review/ir16w-loops-batch1.gif` shows only the player, the
 keg and batch 1 at 3x on grass for the owner's next look (the other 12 wait for their stills).
+
+**Owner look at IR16w round 3, 2026-12-09:** the bees are right. The pulse on the keg and cask is
+still a bit jumpy, and the worm bin reads but wants more frames. Rulings:
+
+- **More frames, smoother pulse.** The pulse is drawn into the frames by hand (6 to 8 frames a
+  loop, the squash shown by moving rows and hoops a pixel at a time, not by resampling the
+  sprite), so the game plays frames only; this replaces "the pulse is code" above. Particles
+  stay code.
+- **Machines out of step:** each placed machine starts its loop at its own phase, and its
+  speed varies a little, both fixed from its tile so they stay the same between visits. Rows of
+  machines then move like living things, not in lockstep.
