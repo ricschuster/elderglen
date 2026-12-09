@@ -2438,3 +2438,21 @@ from the side of the body to the bottom of the end, and the legs return.
 
 Review: `art-source/build/review/ir15c12-keg.png` (c12, c11 and c7 at 8x, then beside the player
 at 8x, 3x and 1x on grass and on a wood floor).
+
+**IR15c13 (2026-12-09): polish of the end-on barrel.** The owner approved c12's direction ("much
+better, direction is right"). A polish pass in
+`art-source/placed-machines/redraw/hand_keg_c13.py`, the grid edited by hand, the shape and size
+kept (31 px, 16 wide from row 4 to row 26):
+
+- The round end's rim is one shade step darker than the disc all round, with a lit arc on the
+  upper left (`amber` 3) and a darker arc on the lower right (`amber` 1). The disc is now 12 px
+  across, so 1 px of body wood stands between the rim and the outline on each side (rows 15 to
+  21) and the edge is no longer two dark lines.
+- A lit cradle row (row 25) separates the rim's bottom arc from the dark leg tops, so the
+  disc's bottom curve reads round.
+- The hoops curve in 1 px steps: a flat 6 px middle, then single pixels dropping a row at a time
+  to the outline, three rows lower at the sides.
+- The tap keeps its light fitting, now with a dark edge under it on the left, and the dark spout.
+
+Review: `art-source/build/review/ir15c13-keg.png` (c13 and c12 at 8x, then beside the player at
+8x, 3x and 1x on grass and on a wood floor).
