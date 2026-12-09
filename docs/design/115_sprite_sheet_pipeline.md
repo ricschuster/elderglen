@@ -2366,3 +2366,23 @@ Review: `art-source/build/review/ir15c8-keg.png` (c8 and c7 at 8x, both beside t
 
 Review: `art-source/build/review/ir15c9-keg.png` (c9, c8 and c7 at 8x, then beside the player
 at 8x, 3x and 1x on grass and on a wood floor).
+
+**IR15c10 (2026-12-09): c7's barrel shape at c9's height.** The owner's look at c9: the 31 px
+size reads well and stays (rows 1 to 31), but c7 looks most like a barrel and c9 still a bit
+like a cabinet (its straight 16 px run over rows 5 to 23). **Hoop ruling (all tall machines):**
+hoops keep their ends a row lower at the sides, as drawn. In
+`art-source/placed-machines/redraw/hand_keg_c10.py`:
+
+- c7's outline stretched over 31 rows: a domed top stepping 8, 12, 14 wide (rows 1 to 3), 14
+  wide to row 10, the full 16 only across the belly (rows 11 to 20), then 14 again from row 21;
+  the top and bottom hoops sit on the narrower parts, the middle hoop's ends wrap onto the belly.
+- c7's splayed legs (a cradle bar, a 4 px gap opening to 6 at the feet, lit outer and darker
+  inner faces), so the legs reach cols 0 and 15 again.
+- The front end and tap as in c7, a lighter face with a shade step at the sides (no iron side
+  rim), an iron bottom edge with wood corners, and a rounded shadow under its top edge (cols 4
+  to 10, not the full width).
+- The c9 fixed points stay: three highlight clusters, the 2 px shadow and 1 px reflected light
+  down the right, the closed `timber` 0 outline.
+
+Review: `art-source/build/review/ir15c10-keg.png` (c10, c9 and c7 at 8x, then beside the player
+at 8x, 3x and 1x on grass and on a wood floor).
