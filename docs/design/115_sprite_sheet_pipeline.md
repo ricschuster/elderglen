@@ -2318,5 +2318,33 @@ this style key (it replaces the IR15c1 to IR15c6 rules where they differ):
   a front face sits in front (a step lighter, the side above it a step darker, a shadow under
   its top edge).
 - **Silhouette:** bulging (a domed top stepping 6, 10, 14, 16 wide, the sides widest in the
-  middle), at least two hoops or bands arching with the form, and supports open between the
+  middle; superseded by IR15c8: a flat lid stepping 12, 14, 16 wide and the full 16 px width
+  for most of the height), at least two hoops or bands arching with the form, and supports open between the
   legs (lit outer faces, darker inner faces), so the shape reads at 1x on grass and on a floor.
+
+## Package IR15c8 (2026-12-09): the keg at player height
+
+Owner ruling 2026-12-09, after comparing our keg with Stardew's at the same scale: **our tall
+machines are as big as Stardew's relative to the player.** A tall machine stands about 29 to 31
+px in its 16 by 32 cell, its top level with the player's head, and uses the full 16 px width
+(outline included) for most of its height. The IR15c7 keg was 28 px (rows 4 to 31), sat at ear
+level and looked thin (a dome stepping 6, 10, 14, 16 wide over four rows, legs with a 4 to 6 px
+gap).
+
+Redrawn by hand in `art-source/placed-machines/redraw/hand_keg_c8.py` (c7 kept as the record):
+
+- **Height:** rows 1 to 31, 31 px, feet on row 31 as before; the top is level with the head
+  top of the human-m player (frame 0 composed from the sprite layers).
+- **Width:** a flat lid, 12 then 14 wide (rows 1 to 3), then the full 16 px from row 4 to
+  row 25; the sides tuck in a pixel at the top hoop and the bottom hoop (rows 3 and 26 to 28)
+  for a slight bulge.
+- **Hoops:** three (top, middle, bottom), each a `stone` 3 light row over a `stone` 2 line,
+  their ends a row lower at the sides; the middle hoop line now runs the full width.
+- **Legs:** stubby, a cradle bar (row 28) and three leg rows with a 4 px gap, so the barrel
+  body carries the mass.
+- Everything else of the IR15c7 style key is unchanged: the honey ramp, the `timber` 0
+  outline, light top left, the 2 px form shadow and 1 px reflected light down the right, the
+  inset front end a step lighter with the tap.
+
+Review: `art-source/build/review/ir15c8-keg.png` (c8 and c7 at 8x, both beside the player at 8x,
+3x and 1x on grass and on a wood floor). The other tall machines follow this size rule.
