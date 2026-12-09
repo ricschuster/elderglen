@@ -68,3 +68,7 @@ each hand script's main exit), as the old 25 cell layout would break both sheets
   honey wood with calm shading (note 115, IR15c2); supersedes `hand_keg_c1.py`, kept as the
   record (rerunning c1 would overwrite the keg). `--review` renders
   `art-source/build/review/ir15c2-keg.png`.
+- `hand_keg_c3.py`: the IR15c3 refining pass on the c2 keg (note 115): a continuous iron hoop
+  round the end disc, a smooth lighter face, a clean spout and drip, a rounder dome and a
+  stand with a cross board. The current keg; c1 and c2 are the record (rerunning either would
+  overwrite it). `--review` renders `art-source/build/review/ir15c3-keg.png`.
