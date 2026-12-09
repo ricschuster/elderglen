@@ -83,15 +83,21 @@ KEG_D1 = {23: "O4mm3mm=mmm2333O"}                                  # the bead in
 KEG_D2 = {23: "O4mm3mm=mmm2333O", 24: "O332m33*222m223O"}          # hanging, catching light
 KEG_D3 = {24: "O332m33=222m223O"}                                  # it lets go and falls
 
+# Round 5: the side bulge, in the squashed frame's rows: {row: px out on each side}. One row
+# down, the middle widens 1 px a side; two rows down, 2 px at the middle, tapering through 1 px
+# to none at the top's curve and at the stand.
+KEG_B1 = {y: 1 for y in range(9, 21)}
+KEG_B2 = {y: 1 for y in range(7, 23)} | {y: 2 for y in range(10, 20)}
+
 LOOPS["keg"] = dict(
-    still=hk.GRID, key=hk.KEY, ms=200, seq=[0, 1, 2, 3, 4, 0, 0],
+    still=hk.GRID, key=hk.KEY, ms=200, cell=20, seq=[0, 1, 2, 3, 4, 0, 0],
     idea="it breathes: the top comes down 2 px a row at a time, the hoops with it, the top's "
          "curve widening; a bead swells at the tap while it is squashed and falls as it rises",
     frames=[
-        dict(edits={}, drop=[5], post=KEG_S1),
-        dict(edits=KEG_D1, drop=[5, 9], post=KEG_S2),
-        dict(edits=KEG_D2, drop=[5, 9], post=KEG_S2),
-        dict(edits=KEG_D3, drop=[5], post=KEG_S1),
+        dict(edits={}, drop=[5], post=KEG_S1, bulge=KEG_B1),
+        dict(edits=KEG_D1, drop=[5, 9], post=KEG_S2, bulge=KEG_B2),
+        dict(edits=KEG_D2, drop=[5, 9], post=KEG_S2, bulge=KEG_B2),
+        dict(edits=KEG_D3, drop=[5], post=KEG_S1, bulge=KEG_B1),
     ])
 
 # The cask: rows out of the plain staves under hoops one and two; the lid's chime widens a
@@ -99,17 +105,22 @@ LOOPS["keg"] = dict(
 CASK_S1 = {5: "..OOOOOOOOOOOO..", 6: ".O44HH44444m33O."}
 CASK_S2 = {6: "..OOOOOOOOOOOO..", 7: ".O44HH44444m33O."}
 
+CASK_B1 = {y: 1 for y in range(14, 25)}
+CASK_B2 = {y: 1 for y in range(12, 27)} | {y: 2 for y in range(15, 24)}
+
 LOOPS["cask"] = dict(
-    still=b1.CASK, key=b1.CASK_KEY, ms=200, seq=[0, 1, 2, 3, 4, 0, 0],
+    still=b1.CASK, key=b1.CASK_KEY, ms=200, cell=20, seq=[0, 1, 2, 3, 4, 0, 0],
     idea="it breathes like the keg, the lid coming down 2 px; ferment bubbles cross the lid and "
          "pop at the chime while it is squashed",
     frames=[
-        dict(edits={7: ".O443323H233m3O."}, drop=[14], post=CASK_S1),  # a bubble at the front
+        dict(edits={7: ".O443323H233m3O."}, drop=[14], post=CASK_S1,  # a bubble at the front
+             bulge=CASK_B1),
         dict(edits={6: ".O422232H32223O.",                              # it rises and swells
-                    7: ".O443H233233m3O."}, drop=[14, 21], post=CASK_S2),
+                    7: ".O443H233233m3O."}, drop=[14, 21], post=CASK_S2, bulge=CASK_B2),
         dict(edits={6: ".O422H32232223O."}, drop=[14, 21],              # the second rises
-             post={6: "..OOOOOOOOOOOO..", 7: ".O44HH44H44m33O."}),     # the first pops
-        dict(edits={}, drop=[14], post=CASK_S1),
+             post={6: "..OOOOOOOOOOOO..", 7: ".O44HH44H44m33O."},      # the first pops
+             bulge=CASK_B2),
+        dict(edits={}, drop=[14], post=CASK_S1, bulge=CASK_B1),
     ])
 
 DYE_P1 = {7: "...........OOO..", 8: "..........O4mO.."}                     # the paddle steeper
@@ -132,20 +143,34 @@ LOOPS["dye-vat"] = dict(
 WORM_LIFT = {7: "......OOOO......", 8: "......OcaO......", 9: "...OOOOOOOOOO...",
              10: "..OEYYEEEMMNNO..", 11: ".OEEYEEMMMMNNMO."}  # the lid up 1 px
 
+GAP = {12: ".OEEEEEEMMMNNMO.", 13: ".OKKKKKKKKKKKKO."}  # the lid up, the dark gap empty
+
+# Round 5: a longer loop, 16 played frames x 200 ms (3.2 s), the bin settling 1 px (drop 26)
+# on and off throughout. Frames: 1 a head in the gap, 2 up over the lip, 3 looking left, 4
+# looking right, 5 the bin settled at rest, 6 the gap empty, 7 the same settled, 8 the second
+# worm's head in the gap on the right, 9 it rises over the lip.
 LOOPS["worm-bin"] = dict(
-    still=b1.WORM_BIN, key=b1.WORM_KEY, ms=200, seq=[0, 1, 2, 3, 1, 4, 5, 4],
-    idea="the lid lifts 1 px as a worm looks out of the gap, rises over the lip, leans and "
-         "ducks back; then a second worm peeks under the lip; the bin settles 1 px as they rise",
+    still=b1.WORM_BIN, key=b1.WORM_KEY, ms=200,
+    seq=[0, 5, 0, 1, 2, 3, 3, 4, 4, 1, 6, 7, 8, 9, 8, 6],
+    idea="the bin breathes 1 px; the lid lifts, a worm rises over the lip, looks left, looks "
+         "right and ducks back; a rest with the lid up; a second worm peeks on the right and "
+         "ducks; the lid settles",
     frames=[
         dict(edits=WORM_LIFT | {12: ".OEEEEEEMMMNNMO.", 13: ".OKKK&KKKKKKKKO."},
              drop=[], post={}),                                   # a head in the gap
         dict(edits=WORM_LIFT | {12: ".OEEE&EEMMMNNMO.", 13: ".OKKK%KKKKKKKKO."},
              drop=[26], post={}),                                 # up over the lip
+        dict(edits=WORM_LIFT | {12: ".OEE&EEEMMMNNMO.", 13: ".OKKK%KKKKKKKKO."},
+             drop=[26], post={}),                                 # looking left
         dict(edits=WORM_LIFT | {12: ".OEEEE&EMMMNNMO.", 13: ".OKKK%KKKKKKKKO."},
-             drop=[26], post={}),                                 # leaning right
-        dict(edits={14: ".OMMNMMNNN&KKNO."}, drop=[], post={}),   # lid down; the second worm
-        dict(edits={13: ".OEEEEEEMM&NNMO.", 14: ".OMMNMMNNN%KKNO."},
-             drop=[26], post={}),                                 # its head over the lip
+             drop=[26], post={}),                                 # looking right
+        dict(edits={}, drop=[26], post={}),                       # at rest, settled
+        dict(edits=WORM_LIFT | GAP, drop=[], post={}),            # the gap empty
+        dict(edits=WORM_LIFT | GAP, drop=[26], post={}),          # the same, settled
+        dict(edits=WORM_LIFT | {12: ".OEEEEEEMMMNNMO.", 13: ".OKKKKKKKK&KKKO."},
+             drop=[], post={}),                                   # the second worm's head
+        dict(edits=WORM_LIFT | {12: ".OEEEEEEMM&NNMO.", 13: ".OKKKKKKKK%KKKO."},
+             drop=[26], post={}),                                 # it rises over the lip
     ])
 
 LOOPS["bee-house"] = dict(
@@ -360,10 +385,27 @@ def squash(grid, drop):
     return ["." * dt.W] * len(drop) + kept
 
 
+def cell(m):
+    """The working cell's width: 16, or wider for the machines that bulge at the sides."""
+    return m.get("cell", dt.W)
+
+
+def widen(row, w, n):
+    """A 16 px row centred in a w px cell, bulged n px a side: the outline moves out, the lit
+    edge column repeats on the left; on the right the form shadow widens 1 px and, at 2 px, the
+    mid tone before it 1 px too, so the reflected light stays at the edge and the shadow band
+    does not grow heavy. Whole pixels are copied, nothing is resampled."""
+    s = (w - dt.W) // 2
+    if n:
+        assert row[0] == row[-1] == "O" and n <= s, row
+        row = "O" + row[1] * n + row[1:12] + row[11] * (n - 1) + row[12:14] + row[13] + row[14:]
+    return "." * (s - n) + row + "." * (s - n)
+
+
 def grids(m):
     """The loop's distinct frames as lists of 32 row strings, the still one first."""
     still = list(m["still"])
-    out = [still]
+    out = [[widen(r, cell(m), 0) for r in still]]
     for spec in m["frames"]:
         if "drop" not in spec:
             spec = dict(edits=spec, drop=[], post={})
@@ -376,6 +418,7 @@ def grids(m):
         for y, row in spec["post"].items():
             assert len(row) == dt.W, (y, len(row), row)
             g[y] = row
+        g = [widen(r, cell(m), spec.get("bulge", {}).get(y, 0)) for y, r in enumerate(g)]
         out.append(g)
     return out
 
@@ -385,8 +428,8 @@ def seq(n):
 
 
 def build(grid, key):
-    a = np.zeros((dt.H, dt.W), np.uint8)
-    assert len(grid) == dt.H, len(grid)
+    a = np.zeros((dt.H, len(grid[0])), np.uint8)
+    assert len(grid) == dt.H and len({len(r) for r in grid}) == 1, len(grid)
     for y, row in enumerate(grid):
         for x, ch in enumerate(row):
             if ch != ".":
@@ -401,20 +444,25 @@ def near(a, b):
     """Every pixel of mask a lies within 1 px (also diagonally) of a pixel of mask b."""
     p = np.pad(b, 1)
     grown = np.zeros_like(b)
+    h, w = b.shape
     for dy in (-1, 0, 1):
         for dx in (-1, 0, 1):
-            grown |= p[1 + dy:1 + dy + dt.H, 1 + dx:1 + dx + dt.W]
+            grown |= p[1 + dy:1 + dy + h, 1 + dx:1 + dx + w]
     return bool((a <= grown).all())
 
 
 def check(name, m, frames, source, rows):
-    """The rules: the still frame is the approved grid, 2 to 8 frames, the timing on the tick,
-    the feet on row 31 in every frame; for the keg and batch 1, between consecutive frames of
+    """The rules: the still frame is the approved grid, 2 to 10 frames (up to 16 played), the timing on the tick,
+    the feet on row 31 in every frame, nothing past the working cell (16 px, or 20 for the keg and
+    cask, whose still frame sits centred in it); for the keg and batch 1, between consecutive frames of
     the loop the silhouette's edge moves by at most 1 px: every pixel of each lies within 1 px
-    of the other (nothing jumps). Bees and beads (`@ = + *`) are left out, they fly."""
+    of the other (nothing jumps, the side bulge included). Bees and beads (`@ = + *`) are left out, they fly."""
     assert list(m["still"]) == list(source), (name, "still frame differs from the approved grid")
+    s = (cell(m) - dt.W) // 2
+    assert rows[0] == ["." * s + r + "." * s for r in source], (name, "still not centred")
+    assert all(len(r) == cell(m) <= 20 for g in rows for r in g), (name, "past the cell")
     order = seq(name)
-    assert 2 <= len(frames) <= 8 and 2 <= len(order) <= 8 and order[0] == 0, name
+    assert 2 <= len(frames) <= 10 and 2 <= len(order) <= 16 and order[0] == 0, name
     assert sorted(set(order)) == list(range(len(frames))), name
     assert 150 <= m["ms"] <= 400 and m["ms"] % TICK == 0, name
     for i, f in enumerate(frames):
@@ -443,7 +491,7 @@ def review_png(built, pal):
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 11)
     bold = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 12)
     k, gap = 4, 8
-    fw = 16 * k
+    fw = 20 * k  # the widest working cell; narrower frames sit centred in it
     lines = {n: textwrap.wrap(
         f"{LOOPS[n]['idea']}. {len(built[n])} frames x {LOOPS[n]['ms']} ms, played "
         f"{' '.join(map(str, seq(n)))}; {describe(n)}", 4 * (fw + gap) // 6)
@@ -462,7 +510,7 @@ def review_png(built, pal):
             d.text((x0 + gap, y0 + 3), n, fill=(40, 30, 25), font=bold)
             for i, a in enumerate(built[n]):
                 fx = x0 + gap + i * (fw + gap)
-                out.alpha_composite(rgba(a, pal, k), (fx, y0 + 18))
+                out.alpha_composite(rgba(a, pal, k), (fx + (20 - a.shape[1]) * k // 2, y0 + 18))
                 d.text((fx + fw // 2 - 3, y0 + 18 + 32 * k), str(i), fill=(90, 80, 70),
                        font=font)
             for j, t in enumerate(lines[n]):
@@ -478,7 +526,7 @@ def pulsed(f, n, t, pal, k):
     p = PULSE.get(n)
     if p:
         e = (1 - math.cos(2 * math.pi * t / p["period"])) / 2
-        im = im.resize((dt.W + round(p["w"] * e), dt.H + round(p["h"] * e)), Image.NEAREST)
+        im = im.resize((im.width + round(p["w"] * e), dt.H + round(p["h"] * e)), Image.NEAREST)
     return im.resize((im.width * k, im.height * k), Image.NEAREST)
 
 
@@ -580,7 +628,8 @@ def farm_gif(built, pal):
             phase, speed = tile_phase(n, tx, ty)
             local = phase + t * speed
             rs.under(out, x + 8 * k, ground, rs.prop_size(16), "grass", k)
-            out.alpha_composite(rgba(frame_at(built, n, local), pal, k), (x, ground - 32 * k))
+            f = frame_at(built, n, local)  # a wide cell centred on the 16 px spot, over the gap
+            out.alpha_composite(rgba(f, pal, k), (x - (f.shape[1] - dt.W) * k // 2, ground - 32 * k))
             particles(d, n, local, x, ground - 32 * k, pal, k)
         add_frame(frames, durs, out, FARM_TICK)
     save_gif(frames, durs, GIF_B1)

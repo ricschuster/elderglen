@@ -2616,10 +2616,10 @@ untouched. Timings are multiples of 100 ms, so all loops meet on one 2400 ms cyc
 
 | Machine | Frames | ms per frame | What moves | Pulse (w, h / period) | Particles |
 | --- | --- | --- | --- | --- | --- |
-| keg | 5 drawn, played 0 1 2 3 4 0 0 (7) | 200 | drawn squash: the top down 2 px a row at a time, hoops with it, the curve widening 1 px a side; the tap bead swells while squashed and falls as it rises | drawn (code pulse removed) | gold bubbles, 1 px, rise 14 px / 1200 ms, every 400 ms |
-| cask | 5 drawn, played 0 1 2 3 4 0 0 (7) | 200 | drawn squash: the lid down 2 px, the chime widening 1 px a side; bubbles cross the lid and pop while squashed | drawn (code pulse removed) | amber bubbles, 1 px, rise 12 / 1200, every 600 |
+| keg | 5 drawn in 20 px cells, played 0 1 2 3 4 0 0 (7) | 200 | drawn squash: the top down 2 px a row at a time, hoops with it, the curve widening 1 px a side, the body bulging 1 then 2 px a side; the tap bead swells while squashed and falls as it rises | drawn (code pulse removed) | gold bubbles, 1 px, rise 14 px / 1200 ms, every 400 ms |
+| cask | 5 drawn in 20 px cells, played 0 1 2 3 4 0 0 (7) | 200 | drawn squash: the lid down 2 px, the chime widening 1 px a side, the body bulging 1 then 2 px a side; bubbles cross the lid and pop while squashed | drawn (code pulse removed) | amber bubbles, 1 px, rise 12 / 1200, every 600 |
 | dye-vat | 5 drawn, played 0 1 2 3 4 0 (6) | 300 | the paddle rocks from its lean to upright and back with ripples; the tub settles 1 px and rises | drawn, 1 px (code pulse removed) | dye bubbles, 1 px, rise 10 / 1000, every 600 |
-| worm-bin | 6 drawn, played 0 1 2 3 1 4 5 4 (8) | 200 | the lid lifts 1 px, a worm looks out, rises over the lip, leans, ducks back; then a second worm peeks; the bin settles 1 px as they rise | drawn, 1 px (code pulse removed) | none |
+| worm-bin | 10 drawn, played 0 5 0 1 2 3 3 4 4 1 6 7 8 9 8 6 (16, 3.2 s) | 200 | the lid lifts 1 px, a worm rises over the lip, looks left, looks right, ducks back; a rest with the lid up; a second worm peeks on the right; the lid settles; the bin settles 1 px on and off throughout | drawn, 1 px (code pulse removed) | none |
 | bee-house | 4 | 200 | a bee walks the board to the slot; two fly round the box (each bee a body and a light wing pixel above) | none | bees, 1 px body and wing, from the slot, sway, rise 14 / 1600, every 800 |
 | cheese-press | 4 | 300 | the T handle turns (foreshortens to end-on and back); thread marks run down | +2, -1 / 1200 ms | none |
 | charcoal-kiln | 4 | 300 | the embers flicker | none | smoke, 2 px shrinking to 1, drifts right, rise 16 / 1600, every 800 |
@@ -2732,4 +2732,30 @@ at 4.8 s.
 Changes: the keg and cask should **bulge at the sides** as they squash (now they only get
 shorter and taller), and the worm bin loop is not long enough. The keg and cask already fill
 the 16 px width, so working frames sit in **18 px wide cells** (1 px spare each side) and the
-body may bulge 1 px past the 16 px still width at the peak; the still frame stays 16 wide.
+body may bulge past the 16 px still width at the peak; the still frame stays 16 wide. Owner,
+later the same day: in Stardew neighbouring machines overlap as they bulge, so there is no
+strict size limit; a bulge may reach into the next machine's tile.
+
+**Round 5 (2026-12-09)**, on the owner's look above, for the keg, cask and worm bin only. The
+keg and cask working frames sit in **20 px wide cells**, the still frame centred in them and
+unchanged. The bulge ended up **2 px a side at the peak**: one row down (frames 1 and 4) the
+middle of the body widens 1 px a side (keg rows 9 to 20, cask rows 14 to 24 of the squashed
+frame); two rows down (frames 2 and 3, the held peak) it widens 1 px a side over a longer span
+and 2 px over the middle (keg 1 px rows 7 to 22, 2 px rows 10 to 19; cask 1 px rows 12 to 26,
+2 px rows 15 to 23), tapering to no change at the top's curve and at the stand or base. A bulged
+row moves its outline out and repeats whole pixels, nothing resampled: the lit edge column on the
+left, and on the right the form shadow 1 px and, at 2 px, the mid tone before it 1 px, so the
+reflected light stays at the edge and the shadow band does not get heavy; the hoop ends widen
+with the staves. Stands and legs do not widen. The play order and timing are unchanged (0 1 2 3
+4 0 0 at 200 ms). The worm bin now has 10 drawn frames played 0 5 0 1 2 3 3 4 4 1 6 7 8 9 8 6,
+16 frames at 200 ms (3.2 s): a rest with the bin breathing (0 5 0), the lid lifts with a head
+in the gap (1), the worm rises (2), looks left (3, held), looks right (4, held), ducks back (1),
+a rest with the lid up and the gap empty (6 7), the second worm peeks on the right and rises
+over the lip (8 9 8), the gap empties (6) and the lid settles back into frame 0. The 1 px settle
+(a row out of the bin's body) comes and goes throughout, and no step moves the lid 2 px at once.
+`check` now asserts the still frame is the approved grid centred in its cell, every row fits
+the cell (16 or 20 px), the feet stay on row 31, and each frame's silhouette lies within 1 px
+of the previous one (bees and beads left out); a loop may have up to 10 drawn frames and 16
+played. The review PNG and both GIFs draw the wide frames centred on the machine's 16 px spot,
+so in the farm corner the bulging kegs and casks reach into the gap and may overlap their
+neighbours.
