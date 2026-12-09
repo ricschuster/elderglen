@@ -2586,6 +2586,73 @@ pass in the same script:
 are finished. Review images now stand every sprite on the game's ground shadow
 (`art-source/placed-machines/redraw/review_shadow.py`, mirroring `src/core/shadow.ts`).
 
+## Package IR16b2 (2026-12-09): tall machines batch 2
+
+The second finish batch on the approved IR16a shapes, each grid drawn by hand (one character per
+pixel) in `art-source/placed-machines/redraw/hand_ir16b2.py`, to the IR15c7 finish and the c14
+keg lessons. All four use the keg's honey wood (base `hair` 5, `amber` 3 to 1 for the shade,
+`amber` 4 for highlight clusters) and its `stone` iron, with one shared key. The script writes the
+four PNGs in `art-source/placed-machines/tall/` and pastes only their cells into
+`art/placed/placed-machines-tall.png`. Silhouettes, ideas and heights are as approved; feet on
+row 31.
+
+**Built, cheese press (29 px).** A T handle of lit iron (`stone` 4 at its left end) with rounded
+ends, the screw drawn as alternating lit and dark rows for its thread, a crossbeam with a lit top
+and a mid tone front (not a dark band), and two round posts (lit left face, `amber` 1 form shadow
+and reflected light on the right). The press plate has a lit top over a darker underside. The
+cheese wheel on the `cream` ramp (4 to 1): a lit top face upper left, a darker rind below, its
+corners left as the dark back of the press so it reads round. The base box has a lit top edge,
+plank seams as shade steps, a darker underside and the keg's corner legs, short. Judgement call:
+the cheese stays on `cream` as in IR16a, so it reads pale rather than yellow.
+
+**Built, mayonnaise machine (27 px).** The plunger knob and rod in iron, a lid with a lit top and
+a lip, then one shadow row on the body under the lid. Hoop one steps 6, 2 on the narrow upper
+body; hoop two steps 6, 2, 1 on the wider body. The round window is an outlined octagon with wood
+at its corners: one row of `glass` above the cream, the cream lit upper left (`cream` 4) and in
+shade lower right (`cream` 1). Stave seams as shade steps, a darker underside, two short legs.
+
+**Built, seed maker (22 px).** Judgement call: the funnel is tin (`stone`) rather than honey wood,
+as a wooden cone read oddly; seen from above, seeds in its dark mouth, a highlight at the cone's
+upper left. The box has a lit top edge and one seam. The seed tray: a shade row for the slot (an
+outline there read as a framed mail slot at the first look), seeds of `gold` 4 and 3 and `wall`
+2, a lit lip and its shadow on the box. Darker underside, two short legs.
+
+**Built, oil maker (22 px).** The flask: a cork, a `glass` shoulder, then oil on `gold` (4 to 1)
+with a two pixel glass glint and a lit cluster upper left, rows 1, 3, 5, 5, 5, 3 wide so it reads
+round at 1x. The small iron funnel beside it shows a dark mouth and a stem into the box. The box
+has the 2 px form shadow and reflected light, seams at cols 5 and 10, and a short spout in the
+keg's manner (a light fitting, a dark spout two wide, a one pixel tip). Darker underside, the
+keg's corner legs, short.
+
+Review: `art-source/build/review/ir16b2-batch2.png` (the c14 keg and the four at 8x on a light
+floor, then the keg, the player and the four at 3x and 1x on grass and on a wood floor, every
+sprite on its game ground shadow).
+
+**IR16b2 fixes (2026-12-09)**, from an independent review (approved all four with fixes; all in
+one honey wood the batch read as one block), one pass in the same script, each machine with its
+own key for the wood characters:
+
+- Cheese press: keeps the keg's honey as the batch's anchor. The cheese moves from `cream` to
+  `gold` (4 lit, 3 rind, 2 and 1 shade, one `cream` 4 glint) so it reads as cheese at 1x and not
+  as the mayonnaise's cream. Its four corners are the dark back instead of wood, so the opening
+  reads as a press with a wheel in it rather than a framed panel. The frame itself stays: it is
+  the approved posts, plate and base, not a door panel.
+- Mayonnaise machine: chestnut, one step darker than the honey (base `hair` 4, `hair` 5
+  highlights, `amber` 2, `hair` 3 and `amber` 1 for the shade). The window drops the `glass` row
+  and the brown `cream` 1: cream on `cream` 4 and 3 with one `glass` 3 glint and one `cream` 2
+  pixel of shade, so it reads cream, not grey.
+- Seed maker: painted barn red on the `cloth` ramp (3 base, 4 highlight, 2, 1 and 0 for the
+  shade), so it no longer twins the oil maker; the gold seeds and the tin funnel read on it. The
+  tin funnel is kept: a metal hopper reads better than a wooden cone.
+- Oil maker: dark walnut (base `post` 3, `post` 2 to 0 for the shade, `siding` 5 highlights), so
+  the gold flask and the iron stand out. The keg style T tap becomes a small iron nozzle with a
+  bead of gold oil under it, so the two are not confused at 1x. A lit iron strap with its shadow
+  under it breaks the large plain front.
+
+**Owner approved IR16b2 with its fixes, 2026-12-09:** the cheese press, mayonnaise machine, seed
+maker and oil maker are finished, including the four woods (honey, chestnut, barn red paint,
+dark walnut) and the barn red seed maker as drawn. Next: their working loops.
+
 ## Working loops for the tall machines (owner, 2026-12-09)
 
 The owner noted that Stardew's machines move while they work (the keg and the cask for sure).
@@ -2817,3 +2884,69 @@ house in winter) or `caskWorking` (a job in, not yet Hearthsilver) in `src/core/
 idle and finished machines keep the still and the ready mark. "Glimpse art off" or a missing
 sheet leaves the still. Tested in `tests/machineloop.test.ts`. Review (a farm with a loaded keg,
 cask, dye vat, worm bin and bee house working, and a finished keg still): `art-source/build/review/ir16w-ingame.png`.
+
+**Batch 2 loops (2026-12-09)**, IR16w-b2: the working loops of the cheese press, mayonnaise
+machine, seed maker and oil maker, drawn in `shapes_ir16w.py` on their approved IR16b2 grids
+(imported from `hand_ir16b2.py`, so frame 0 is the finished still), to the keg's round 6 rules:
+the pulse drawn into the frames (`drop` rows, a side bulge of whole repeated pixels up to 2 px a
+side, 20 px cells, nothing resampled), one change a frame, eased `durs` on the 100 ms tick,
+holds at rest and at the peak, the feet on row 31, and the 1 px silhouette rule between every
+pair of consecutive frames. Their code pulse (`PULSE`) is removed. A bulge may now also list the
+still row's columns to repeat (half to a side), for rows whose outline is inset or whose inside
+should widen.
+
+| Machine | Frames | Play order | Time | Moving parts |
+| --- | --- | --- | --- | --- |
+| cheese press | 11 drawn, 20 px | 0 1 2 3 4 5 6 7 8 9 10 0, ms 400 200 100 100 100 200 300 400 200 100 200 300 | 2.6 s | the T handle turns half round (full, 3/4, half, end-on as its lit end, and back) with the thread marks running; the plate presses a pixel down and the wheel loses a row, its dark top corners filling; the press settles a row (row 26 out); the posts bow 1 px, then the wheel and plate widen 2 px (2 px a side at the peak); a drop of whey shows at the wheel's foot and runs down; the plate lifts last |
+| mayonnaise machine | 8 drawn, 20 px | 0 1 2 3 4 5 6 7 6 5 4 3 2 1, ms 300 200 100 100 100 100 200 300 200 100 100 100 100 200 | 2.2 s | the plunger pumps down two rows, the knob ending on the lid; the churn settles two rows (rows 23 and 22 out), interleaved; the body bulges 1 px, then 2 px over the window and hoop two, the window widening, while the cream turns; back the same way |
+| seed maker | 10 drawn, 16 px | 0 to 9, ms 400 100 100 100 200 400 100 100 100 200 | 1.8 s | a shaker: the tin funnel jiggles a pixel right, the box shivers down a row (row 24 out), the funnel a pixel left, a seed shows in the slot, the tray's seeds jostle; again, and they shuffle back |
+| oil maker | 11 drawn, 20 px | 0 1 2 3 4 5 6 7 8 9 10 2 1, ms 400 200 100 100 100 200 300 400 200 100 100 200 300 | 2.7 s | breathes like the keg: rows 20 then 27 out, the box bulging 1 px, then 2 px centred on the nozzle; the oil sloshes up the flask's left and right sides; the bead stretches at the nozzle, hangs bright at the peak, falls down the strap on the way out and forms again |
+
+Particles: none for the four (spare); the whey and the oil bead are drawn, as the keg's tap
+bead is, since particles only rise.
+
+Judgement calls: the seed maker does not ferment, so it shivers a row and has no bulge (and
+stays in a 16 px cell). The cheese press's bulge widens its inside (the wheel and plate) rather
+than only the posts, so the squash reads as the cheese pressed flat. The handle's end-on frame
+is its lit end face over an outline row, so it reads as the bar pointing at the viewer and not
+as the top of the screw. The oil maker's 2 px bulge first ran down to the strap and made the
+box bottom heavy; it is centred on the nozzle rows instead (2 px over 5 rows at the peak, the
+underside tapering to none). The mayonnaise window widens with the churn, so the cream reads as
+squeezed at the low point.
+
+Review: `art-source/build/review/ir16w-loops-batch2.gif` (a farm corner at 3x on grass with
+ground shadows: the player, 3 cheese presses, 3 mayonnaise machines, 3 oil makers and 3 seed
+makers, each at its own tile phase and speed, 5 s) and
+`art-source/build/review/ir16w-loops-batch2.png` (each loop's frames at 4x on a light floor,
+named, with the play order and timing). Not exported yet: the `--export` list is unchanged
+until the owner looks at the GIF.
+
+**Owner look at batch 2 loops, 2026-12-09:**
+
+- Seed maker: approved as is.
+- Cheese press: no wide bulge (left to us: no side bulge at all). The posts do not bow and the
+  wheel and plate do not widen; the handle turn, the plate pressing 1 px into the wheel, the
+  wheel losing a row, the 1 row settle and the whey drop stay.
+- Mayonnaise machine: no side bulge and the window does not widen; the plunger pumps two rows
+  and the cream turns; the body settles at most 1 row, so it no longer goes round and squat.
+- Oil maker: a little bulge, less than before: at most 1 px a side over the middle rows only,
+  centred on the nozzle rows and tapered, never 2 px; the settle at most 1 row; the oil slosh
+  and the bead stay.
+
+**Batch 2 loops round 2 (2026-12-09)**, on the look above, in the same script; the seed maker is
+untouched. Cheese press: 10 drawn frames in a 16 px cell, played 0 to 9 then 0 (400 200 100 100
+200 200 300 400 200 200 300 ms, 2.6 s), the bulge frames gone; after the whey runs, the plate
+lifts and the press rises. Mayonnaise machine: 6 drawn frames in a 16 px cell, played 0 1 2 3 4
+5 4 3 2 1 (300 200 100 200 200 400 200 200 100 200 ms, 2.1 s), the body settling only row 23,
+the cream turning at the low point. Oil maker: 9 drawn frames in a 20 px cell, played 0 to 8
+then 0 (400 200 100 200 300 400 200 100 200 300 ms, 2.4 s), only row 20 out, 1 px a side over
+the nozzle rows, then over six rows at the peak, tapering to none at the top and the underside;
+the slosh and the bead as before. The review GIF and frames PNG are rebuilt at the same paths;
+still not exported.
+
+**Owner approved batch 2 loops round 2, 2026-12-09:** all four as drawn. Exported to the game:
+`EXPORT` in `shapes_ir16w.py` now lists the nine approved machines, so
+`art/placed/placed-machines-working.png` and `src/content/machine-loops.json` carry the cheese
+press, mayonnaise machine, seed maker and oil maker too (74 frames; the 16 px wide frames sit
+centred in the 20 px cells). The export writes JSON that Prettier reformats, so run
+`npx prettier --write` on the two JSON files after each export.

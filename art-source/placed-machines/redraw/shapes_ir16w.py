@@ -5,21 +5,25 @@ IR16w" and the looks after rounds 2 to 5): every tall machine gets a working loo
 frames that shows what it does; moving parts may change the outline; the still frame keeps the
 approved silhouette. For the keg and batch 1 the squash pulse is drawn into the frames by hand
 (`drop` rows out, `bulge` the sides, `post` rows retyped), never resampled; the keg and cask
-work in 20 px cells so they can bulge 2 px a side, the still frame centred and unchanged. The
-other 12 keep their round 3 data with a code pulse (PULSE) and wait for their stills. Particles
+work in 20 px cells so they can bulge 2 px a side, the still frame centred and unchanged.
+Batch 2 (cheese press, mayonnaise machine, seed maker, oil maker) is drawn the same way on its
+finished IR16b2 grids (IR16w-b2); a bulge may also list the columns to repeat. The other 8
+keep their round 3 data with a code pulse (PULSE) and wait for their stills. Particles
 (PARTICLES) are code for all. A loop plays its frames in `seq` order, each for `ms`, or for its
 own entry in `durs` (eased timing).
 
 Frame 0 of each loop is the still grid, read from its source script: the c14 keg
-(hand_keg_c14.py) and batch 1 (hand_ir16b1.py) in their finished colours, the other 12 as the
-approved IR16a blockouts (shapes_ir16a.py) in flat tones. Every other frame is a hand drawn edit
-of the still grid, one character per pixel. The extra characters for the moving parts are in
-EXTRA. `check` asserts the still frame is the approved grid centred in its cell, every row fits
+(hand_keg_c14.py), batch 1 (hand_ir16b1.py) and batch 2 (hand_ir16b2.py) in their finished
+colours, the other 8 as the approved IR16a blockouts (shapes_ir16a.py) in flat tones. Every
+other frame is a hand drawn edit of the still grid, one character per pixel. The extra
+characters for the moving parts are in EXTRA. `check` asserts the still frame is the approved grid centred in its cell, every row fits
 the cell, up to 12 drawn and 18 played frames, the timing on the 100 ms tick, the feet on row 31
-in every frame, and for the keg and batch 1 no silhouette jump of more than 1 px between frames.
+in every frame, and for the keg and batches 1 and 2 no silhouette jump of more than 1 px between
+frames.
 
 Writes only review images (with `--export`: only the working sheet and src/content/machine-loops.json
-for the five approved machines, IR16w-A), never the tall sheet, the tall PNGs or src/:
+for the five approved machines, IR16w-A; batch 2 waits for the owner's look), never the tall
+sheet, the tall PNGs or src/:
 
     python3 art-source/placed-machines/redraw/shapes_ir16w.py
 
@@ -27,6 +31,8 @@ for the five approved machines, IR16w-A), never the tall sheet, the tall PNGs or
 by side at 4x on a light floor, each named, with the idea and the timing under it.
 `art-source/build/review/ir16w-loops-batch1.gif`: a farm corner of the player, 3 kegs, 2
 casks, the dye vat, the worm bin and 2 bee houses, each at its own tile phase and speed, 5 s.
+`art-source/build/review/ir16w-loops-batch2.gif`: the same for batch 2, the player and 3 of each
+of the four. `art-source/build/review/ir16w-loops-batch2.png`: batch 2's frames at 4x, named.
 `art-source/build/review/ir16w-loops.gif`: the player and all 17 at 3x on grass on the game's
 ground shadows, a margin above each for particles, each looping at its own timing with its
 pulse and particles, composed on the common 100 ms tick.
@@ -43,6 +49,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import draw_machines_tall as dt  # noqa: E402
 import hand_ir16b1 as b1  # noqa: E402
+import hand_ir16b2 as b2  # noqa: E402
 import hand_keg_c14 as hk  # noqa: E402
 import review_shadow as rs  # noqa: E402
 import shapes_ir16a as s16  # noqa: E402
@@ -51,6 +58,8 @@ px = dt.px
 REVIEW = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16w-loops.png")
 GIF = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16w-loops.gif")
 GIF_B1 = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16w-loops-batch1.gif")
+GIF_B2 = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16w-loops-batch2.gif")
+REVIEW_B2 = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16w-loops-batch2.png")
 
 # The moving parts' own colours, shared by every machine (no clash with any source key).
 EXTRA = {
@@ -219,17 +228,131 @@ LOOPS["bee-house"] = dict(
          25: "..O42O..+.O23O..", 26: "..O42O..=.O23O.."},
     ])
 
+# Batch 2 (IR16w-b2, on the finished IR16b2 grids): the pulse drawn into the frames as for the
+# keg, one change a frame, eased `durs`, holds at rest and at the peak. A bulge may also be a
+# list of the still row's columns to repeat once each (an even count, half a side), for rows
+# whose outline is not at cols 0 and 15 or whose inside should widen (the cheese, the window).
+
+# The cheese press (round 2, owner: no side bulge): the T handle turns half round (full, 3/4,
+# half, end-on and back), the screw's thread marks running with it; the press settles a row, the
+# plate presses a pixel down and the wheel loses a row (its dark top corners fill); a drop of
+# whey shows at the wheel's foot and runs down; the plate lifts, then the press rises.
+CH1 = {3: ".....OOOOOO.....", 4: "....OiccaakO....", 5: ".....OOcaOO....."}
+CH2 = {3: "......OOOO......", 4: ".....OicakO.....", 5: "......OcaO......"}
+CH3 = {4: "......OiiO......", 5: "......OOOO......"}            # end-on: the bar's lit end
+CT1 = {6: "......OakO......", 7: "......OcaO......",              # the thread marks move
+       12: "O4mO..OcaO..O23O", 13: "O4mO..OakO..O23O"}
+
+
+def cheese_plate(t):
+    """The plate down a pixel (the screw shows above it) and the wheel squashed a row, its top
+    corners filled; t is the thread phase so the screw's marks keep alternating."""
+    return {14: "O4mO..OakO..O23O" if t == 0 else "O4mO..OcaO..O23O",
+            15: "O4mOOOOOOOOOO23O", 16: "O4mOHH4444m3O23O", 17: "O4mOm3333322O23O",
+            18: "O4mOOOOOOOOOO23O", 19: "O4mOYWYYYYYyO23O"}
+
+
+WHEY1 = {22: "O4mOGzzzzzZOO23O"}                                    # whey at the wheel's foot
+WHEY2 = {23: "O4mOGOOOOOOOO23O"}                                    # it runs down
+
 LOOPS["cheese-press"] = dict(
-    still=pad(s16.SHAPES["cheese-press"]), key=s16.KEY, ms=300,
-    idea="the T handle turns: it foreshortens to end-on and back, the thread marks run down "
-         "the screw",
+    still=b2.CHEESE_PRESS, key=b2.KEY, ms=200,
+    seq=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0],
+    durs=[400, 200, 100, 100, 200, 200, 300, 400, 200, 200, 300],
+    idea="the T handle turns half round (end-on in the middle), the thread runs; the press "
+         "settles a row and the plate presses a pixel into the wheel, whey running out under "
+         "it; the plate lifts and the press rises (no side bulge)",
     frames=[
-        {3: ".....OOOOOO.....", 4: ".....OIIijO.....", 5: ".....OOIiOO.....",
-         6: "......OiiO......", 9: "OWWWWWWiiWWWWWwO", 12: "OWwO..OiiO..OwvO"},
-        {3: "......OOOO......", 4: "......OIjO......", 5: "......OIiO......",
-         7: "......OiiO......", 10: "OwwwwwwiiwwwwwvO", 13: "OWwO..OiiO..OwvO"},
-        {3: ".....OOOOOO.....", 4: ".....OjiIIO.....", 5: ".....OOIiOO.....",
-         8: ".OOOOOOiiOOOOOO.", 11: "OWwOOOOiiOOOOwvO"},
+        dict(edits=CH1 | CT1, drop=[], post={}),                             # 1 the turn starts
+        dict(edits=CH2, drop=[26], post={}),                                 # 2 settles a row
+        dict(edits=CH3 | CT1 | cheese_plate(1), drop=[26], post={}),         # 3 end-on, pressed
+        dict(edits=CH2 | cheese_plate(0), drop=[26], post={}),               # 4 turning back
+        dict(edits=CH1 | CT1 | cheese_plate(1), drop=[26], post={}),         # 5
+        dict(edits=cheese_plate(0) | WHEY1, drop=[26], post={}),             # 6 full, whey
+        dict(edits=cheese_plate(0) | WHEY2, drop=[26], post={}),             # 7 held, it runs
+        dict(edits=cheese_plate(0), drop=[26], post={}),                     # 8 the whey gone
+        dict(edits={}, drop=[26], post={}),                                  # 9 the plate up
+    ])
+
+# The mayonnaise machine (round 2, owner: no side bulge, settle at most a row): the plunger
+# pumps down two rows (knob onto the lid), the churn settles a row and the cream turns in the
+# window; then back up.
+MP1 = {5: "................", 6: "......OOOO......", 7: ".....OicakO.....",
+       8: "......OOOO......"}
+MP2 = {5: "................", 6: "................", 8: ".....OicakO.....",
+       9: "......OOOO......", 10: "...OOOOOOOOOO..."}
+MS1 = {18: ".OHHOCWWWO3223O.", 20: ".O44OCCeCO3223O."}                 # the cream turns
+MS2 = {18: ".OHHOWCWWO3223O.", 19: ".O44OCWWCO3223O."}
+
+LOOPS["mayonnaise-machine"] = dict(
+    still=b2.MAYONNAISE_MACHINE, key=b2.MAYO_KEY, ms=200,
+    seq=[0, 1, 2, 3, 4, 5, 4, 3, 2, 1],
+    durs=[300, 200, 100, 200, 200, 400, 200, 200, 100, 200],
+    idea="the plunger pumps down two rows onto the lid; the churn settles a row and the cream "
+         "turns in the window at the low point; then back up (no side bulge)",
+    frames=[
+        dict(edits=MP1, drop=[], post={}),                                   # 1 plunger down 1
+        dict(edits=MP1, drop=[23], post={}),                                 # 2 body down 1
+        dict(edits=MP2, drop=[23], post={}),                                 # 3 plunger down 2
+        dict(edits=MP2 | MS1, drop=[23], post={}),                           # 4 the cream turns
+        dict(edits=MP2 | MS2, drop=[23], post={}),                           # 5 the low point
+    ])
+
+# The seed maker: no ferment, so no bulge; a shaker. The tin funnel jiggles a pixel right, the
+# box shivers down a row, the funnel left, a seed shows in the slot, then the tray's seeds
+# jostle; the same again, and the tray shuffles back.
+FR = {10: "....OOOOOOOOOO..", 11: "....OckYy#YkaO..", 12: ".....OicccakO..."}
+FL = {10: "..OOOOOOOOOO....", 11: "..Ock#YyYkaO....", 12: "...OicccakO....."}
+S1 = {19: ".O44m2222Y22m3O."}                                       # a seed in the slot
+P1 = {20: ".O442#Yy#Yy223O."}                                       # the tray jostled
+
+LOOPS["seed-maker"] = dict(
+    still=b2.SEED_MAKER, key=b2.SEED_KEY, ms=200,
+    durs=[400, 100, 100, 100, 200, 400, 100, 100, 100, 200],
+    idea="a shaker: the funnel jiggles right, the box shivers down a row, the funnel left, a seed "
+         "drops into the slot and the tray's seeds jostle; again, and they shuffle back",
+    frames=[
+        dict(edits=FR, drop=[], post={}),                                    # 1 funnel right
+        dict(edits={}, drop=[24], post={}),                                  # 2 box shivers
+        dict(edits=FL, drop=[24], post={}),                                  # 3 funnel left
+        dict(edits=S1, drop=[], post={}),                                    # 4 a seed drops
+        dict(edits=P1, drop=[], post={}),                                    # 5 tray jostled
+        dict(edits=FR | P1, drop=[], post={}),                               # 6
+        dict(edits=P1, drop=[24], post={}),                                  # 7
+        dict(edits=FL | P1, drop=[24], post={}),                             # 8
+        dict(edits=S1 | P1, drop=[], post={}),                               # 9 a seed, then back
+    ])
+
+# The oil maker (round 2, owner: a little bulge, at most 1 px a side, settle at most a row):
+# the box settles a row (row 20 out) and bulges 1 px over the nozzle rows, then a little wider,
+# tapering to none at the top and the underside; the oil sloshes in the flask; the bead
+# stretches at the nozzle, hangs bright at the peak, falls down the strap and forms again.
+SL = {12: "..OYgqO.........", 13: ".OGYyyqO.OOOOOO."}                  # oil up the left
+SR = {12: "..OGgzO.........", 13: ".OGgyyzO.OOOOOO."}                  # oil up the right
+B_STRETCH = {24: "O4444m4=443m223O"}
+B_HANG = {23: "O4444m4y443m223O", 24: "O4444m4*443m223O"}
+B_FALL = {23: "O4444m44443m223O", 25: "Occcccc=ccccaaaO"}
+B_GONE = {23: "O4444m44443m223O", 26: "O3333m3=333m223O"}
+B_FORM = {23: "O4444m4z443m223O"}
+OBA = {y: 1 for y in range(22, 25)}                                 # the nozzle rows (drop 20)
+OBB = {y: 1 for y in range(21, 27)}                                 # a little wider, tapered
+
+LOOPS["oil-maker"] = dict(
+    still=b2.OIL_MAKER, key=b2.OIL_KEY, ms=200, cell=20,
+    seq=[0, 1, 2, 3, 4, 5, 6, 7, 8, 0],
+    durs=[400, 200, 100, 200, 300, 400, 200, 100, 200, 300],
+    idea="it settles a row and bulges 1 px a side over the nozzle rows; the oil sloshes in the "
+         "flask; the bead stretches at the nozzle, hangs bright at the peak and falls down the "
+         "strap, then forms again",
+    frames=[
+        dict(edits=SL, drop=[20], post={}),                                  # 1 one row down
+        dict(edits={}, drop=[20], post={}, bulge=OBA),                       # 2 1 px, nozzle
+        dict(edits=SR, drop=[20], post={}, bulge=OBB),                       # 3 1 px, wider
+        dict(edits=SL | B_STRETCH, drop=[20], post={}, bulge=OBB),           # 4 peak, bead
+        dict(edits=B_HANG, drop=[20], post={}, bulge=OBB),                   # 5 it hangs
+        dict(edits=SR | B_FALL, drop=[20], post={}, bulge=OBA),              # 6 out: it falls
+        dict(edits=B_GONE, drop=[20], post={}),                              # 7 past the strap
+        dict(edits=B_FORM, drop=[20], post={}),                              # 8 forming again
     ])
 
 LOOPS["charcoal-kiln"] = dict(
@@ -239,21 +362,6 @@ LOOPS["charcoal-kiln"] = dict(
         {19: "OKKKkOjjyjOkkxxO", 20: "OKKKkOyYyyOkkxxO"},
         {19: "OKKKkOjyYjOkkxxO", 20: "OKKKkOYYYyOkkxxO"},
         {20: "OKKKkOyyYyOkkxxO", 21: "OkkkkO#yY#OkkxxO"},
-    ])
-
-LOOPS["mayonnaise-machine"] = dict(
-    still=pad(s16.SHAPES["mayonnaise-machine"]), key=s16.KEY, ms=200,
-    idea="the plunger pumps down two rows and back; the cream swirls clockwise in the window",
-    frames=[
-        {5: "................", 6: "......OOOO......", 7: ".....OIIijO.....",
-         8: "......OOOO......",
-         17: ".OWwOcCCCOwwvvO.", 18: ".OWwOcccCOwwvvO.", 19: ".OWwOecccOwwvvO."},
-        {5: "................", 6: "................",
-         8: ".....OIIijO.....", 9: "......OOOO......",
-         17: ".OWwOcccCOwwvvO.", 18: ".OWwOeccCOwwvvO.", 19: ".OWwOecCCOwwvvO."},
-        {5: "................", 6: "......OOOO......", 7: ".....OIIijO.....",
-         8: "......OOOO......",
-         17: ".OWwOccccOwwvvO.", 18: ".OWwOCcceOwwvvO.", 19: ".OWwOCCceOwwvvO."},
     ])
 
 LOOPS["loom"] = dict(
@@ -310,17 +418,6 @@ LOOPS["crystalarium"] = dict(
         {12: ".OGGgOA+asOggqO."},
     ])
 
-LOOPS["seed-maker"] = dict(
-    still=pad(s16.SHAPES["seed-maker"]), key=s16.KEY, ms=200,
-    idea="the funnel jiggles right and left on its neck as a seed drops in; the tray's seeds "
-         "shuffle along",
-    frames=[
-        {10: "....OOOOOOOOOO..", 11: "....OvvYvvvvvO..", 12: ".....OWWWWwwO..."},
-        {20: ".OWwOyYyyy#OvvO."},
-        {10: "..OOOOOOOOOO....", 11: "..OvvvvvvvvO....", 12: "...OWWWWwwO.....",
-         20: ".OWwOyyYyy#OvvO."},
-    ])
-
 LOOPS["recycler"] = dict(
     still=pad(s16.SHAPES["recycler"]), key=s16.KEY, ms=300,
     idea="the lever pulls down two rows and springs back; scrap goes through the mouth",
@@ -345,21 +442,12 @@ LOOPS["preserves-jar"] = dict(
         {15: ".OGGFFFFFf?frqO.", 18: ".OGGFFFFFff?rqO."},
     ])
 
-LOOPS["oil-maker"] = dict(
-    still=pad(s16.SHAPES["oil-maker"]), key=s16.KEY, ms=300,
-    idea="oil beads at the spout and drips down the box; a bubble rises in the flask",
-    frames=[
-        {22: "OwwwwwwO*OwwwvvO"},
-        {16: ".OYy*y#O..OIjO..",
-         22: "OwwwwwwO*OwwwvvO", 23: "Owwwwwww=wwwwvvO"},
-        {14: ".OGY*yqO.OjjjjO.",
-         24: "Owwwwwww=wwwwvvO"},
-    ])
-
 SOURCE = dict(
     {n: pad(s16.SHAPES[n]) for n in s16.SHAPES},
     **{"keg": hk.GRID, "cask": b1.CASK, "dye-vat": b1.DYE_VAT, "worm-bin": b1.WORM_BIN,
-       "bee-house": b1.BEE_HOUSE})
+       "bee-house": b1.BEE_HOUSE, "cheese-press": b2.CHEESE_PRESS,
+       "mayonnaise-machine": b2.MAYONNAISE_MACHINE, "seed-maker": b2.SEED_MAKER,
+       "oil-maker": b2.OIL_MAKER})
 ORDER = ["keg", "cask", "dye-vat", "worm-bin", "bee-house", "cheese-press", "charcoal-kiln",
          "mayonnaise-machine", "loom", "geode-crusher", "furnace", "dehydrator", "crystalarium",
          "seed-maker", "recycler", "preserves-jar", "oil-maker"]
@@ -370,9 +458,6 @@ TICK = 100
 # centre, easing in and out over `period` ms. None for the rest.
 PULSE = {
     "preserves-jar": dict(w=2, h=-2, period=1200),
-    "oil-maker": dict(w=2, h=-2, period=1200),
-    "mayonnaise-machine": dict(w=2, h=-1, period=800),   # squashes with the plunger's stroke
-    "cheese-press": dict(w=2, h=-1, period=1200),
 }
 
 # Particles the game adds (code, not frames). Spawn points are cell pixels (x, y), used in turn;
@@ -427,6 +512,11 @@ def widen(row, w, n):
     mid tone before it 1 px too, so the reflected light stays at the edge and the shadow band
     does not grow heavy. Whole pixels are copied, nothing is resampled."""
     s = (w - dt.W) // 2
+    if isinstance(n, list):
+        # Each listed column of the 16 px row repeats once; half the count goes to a side.
+        assert len(n) % 2 == 0 and len(n) // 2 <= s and row[n[0]] != ".", (row, n)
+        out = "".join(ch * (1 + n.count(x)) for x, ch in enumerate(row))
+        return "." * (s - len(n) // 2) + out + "." * (s - len(n) // 2)
     if n:
         assert row[0] == row[-1] == "O" and n <= s, row
         row = "O" + row[1] * n + row[1:12] + row[11] * (n - 1) + row[12:14] + row[13] + row[14:]
@@ -478,6 +568,7 @@ def build(grid, key):
 
 
 ROUND4 = ["keg", "cask", "dye-vat", "worm-bin", "bee-house"]
+BATCH2 = ["cheese-press", "mayonnaise-machine", "seed-maker", "oil-maker"]
 
 
 def near(a, b):
@@ -509,7 +600,7 @@ def check(name, m, frames, source, rows):
     assert all(100 <= d <= 400 and d % TICK == 0 for d in durs(name)), name
     for i, f in enumerate(frames):
         assert (f[dt.H - 1] == frames[0][dt.H - 1]).all() and f[dt.H - 1].any(), (name, i)
-    if name in ROUND4:
+    if name in ROUND4 + BATCH2:
         masks = [np.array([[c not in ".@=+*" for c in r] for r in g]) for g in rows]
         for a, b in zip(order, order[1:] + order[:1]):
             assert near(masks[a], masks[b]) and near(masks[b], masks[a]), (name, a, b, "jump")
@@ -529,7 +620,7 @@ def rgba(a, pal, k=1):
     return im.resize((a.shape[1] * k, a.shape[0] * k), Image.NEAREST)
 
 
-def review_png(built, pal):
+def review_png(built, pal, names=ORDER, path=REVIEW):
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 11)
     bold = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 12)
     k, gap = 4, 8
@@ -538,12 +629,14 @@ def review_png(built, pal):
         f"{LOOPS[n]['idea']}. {len(built[n])} frames, played "
         f"{' '.join(f'{i}/{d}' for i, d in zip(seq(n), durs(n)))} ms ({loop_ms(n)} ms); "
         f"{describe(n)}", 4 * (fw + gap) // 6)
-        for n in ORDER}
-    cw = max(len(f) for f in built.values()) * (fw + gap) + gap
+        for n in names}
+    cw = max(len(built[n]) for n in names) * (fw + gap) + gap
     ch = 18 + 32 * k + 14 + 14 * max(len(v) for v in lines.values()) + gap
-    cols = [ORDER[:9], ORDER[9:]]
+    per = 9 if len(names) > 9 else len(names)
+    cols = [names[i:i + per] for i in range(0, len(names), per)]
     pad = 12
-    out = Image.new("RGBA", (2 * cw + 3 * pad, 9 * (ch + pad) + pad), (60, 60, 60, 255))
+    out = Image.new("RGBA", (len(cols) * (cw + pad) + pad, per * (ch + pad) + pad),
+                    (60, 60, 60, 255))
     d = ImageDraw.Draw(out)
     light = (226, 218, 198, 255)
     for c, names in enumerate(cols):
@@ -559,8 +652,8 @@ def review_png(built, pal):
             for j, t in enumerate(lines[n]):
                 d.text((x0 + gap, y0 + 18 + 32 * k + 14 + 14 * j), t, fill=(40, 30, 25),
                        font=font)
-    os.makedirs(os.path.dirname(REVIEW), exist_ok=True)
-    out.save(REVIEW)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    out.save(path)
 
 
 def pulsed(f, n, t, pal, k):
@@ -655,9 +748,15 @@ FARM = [(None, 1, 3), ("keg", 3, 2), ("keg", 4, 2), ("keg", 5, 2), ("bee-house",
         ("bee-house", 10, 2), ("cask", 3, 4), ("cask", 4, 4), ("dye-vat", 6, 4),
         ("worm-bin", 7, 4)]
 FARM_MS, FARM_TICK = 5000, 50
+# Batch 2's look: the player, 3 cheese presses and 3 mayonnaise machines, 3 oil makers and 3
+# seed makers.
+FARM2 = [(None, 1, 3), ("cheese-press", 3, 2), ("cheese-press", 4, 2), ("cheese-press", 5, 2),
+         ("mayonnaise-machine", 7, 2), ("mayonnaise-machine", 8, 2),
+         ("mayonnaise-machine", 9, 2), ("oil-maker", 3, 4), ("oil-maker", 4, 4),
+         ("oil-maker", 5, 4), ("seed-maker", 7, 4), ("seed-maker", 8, 4), ("seed-maker", 9, 4)]
 
 
-def farm_gif(built, pal):
+def farm_gif(built, pal, farm=FARM, path=GIF_B1):
     k, margin = 3, 32
     grass = (120, 140, 70, 255)
     player = hk.player().resize((16 * k, 36 * k), Image.NEAREST)
@@ -666,7 +765,7 @@ def farm_gif(built, pal):
     for t in range(0, FARM_MS, FARM_TICK):
         out = Image.new("RGBA", (w, h), grass)
         d = ImageDraw.Draw(out)
-        for n, tx, ty in sorted(FARM, key=lambda p: p[2]):
+        for n, tx, ty in sorted(farm, key=lambda p: p[2]):
             x, ground = tx * 16 * k, (margin + (ty + 1) * 16) * k
             if n is None:
                 rs.under(out, x + 8 * k, ground, rs.figure_size(), "grass", k)
@@ -679,7 +778,7 @@ def farm_gif(built, pal):
             out.alpha_composite(rgba(f, pal, k), (x - (f.shape[1] - dt.W) * k // 2, ground - 32 * k))
             particles(d, n, local, x, ground - 32 * k, pal, k)
         add_frame(frames, durs, out, FARM_TICK)
-    save_gif(frames, durs, GIF_B1)
+    save_gif(frames, durs, path)
     return len(frames)
 
 
@@ -721,12 +820,13 @@ def review_gif(built, pal, rows=None, path=GIF):
     return cycle, len(frames)
 
 
-EXPORT = ["keg", "cask", "dye-vat", "worm-bin", "bee-house"]  # the approved five (IR16w-A)
+EXPORT = ["keg", "cask", "dye-vat", "worm-bin", "bee-house",  # the approved five (IR16w-A)
+          "cheese-press", "mayonnaise-machine", "seed-maker", "oil-maker"]  # batch 2
 CELL_W = 20
 
 
 def export(built, pal):
-    """Write the approved five machines' working frames into art/placed/placed-machines-working
+    """Write the approved machines' working frames into art/placed/placed-machines-working
     (20 by 32 cells, 16 to a row, `home` palette, 16 px frames centred) and the loop table
     src/content/machine-loops.json. Names: machine-<id>-work-<n>, frame 0 the still frame.
     Particle spawn points are converted from the 16 px tile spot to cell pixels (+2 in x)."""
@@ -789,7 +889,10 @@ def main():
     print("gif", GIF, f"cycle {cycle} ms, {nframes} distinct frames")
     # The owner's next look: the keg and batch 1 only (the other 12 wait for their stills).
     print("gif", GIF_B1, f"{FARM_MS} ms, {farm_gif(built, pal)} distinct frames")
-    for n, tx, ty in FARM:
+    review_png(built, pal, BATCH2, REVIEW_B2)
+    print("review", REVIEW_B2)
+    print("gif", GIF_B2, f"{FARM_MS} ms, {farm_gif(built, pal, FARM2, GIF_B2)} distinct frames")
+    for n, tx, ty in FARM + FARM2:
         if n:
             ph, sp = tile_phase(n, tx, ty)
             print(f"  {n} at ({tx}, {ty}): phase {ph} ms, speed {sp:.2f}")
