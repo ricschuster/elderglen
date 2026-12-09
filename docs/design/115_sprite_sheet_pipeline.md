@@ -2039,3 +2039,20 @@ row is the IR15a drawing).
 Still weak: the mayonnaise churn's lid and knob can read a little like a kettle; the oil maker
 is busy for its size; the bee house roof is a plain red triangle (no visible gable board); the
 worm bin's worm is faint at 1x.
+
+Package IR15a3 (2026-12-08): a hand fix on two placed machines, each cleared and redrawn whole in
+`redraw/hand_ir15a3.py` (named palette steps at named pixels; the PNGs stay the source, and the
+script pastes all 25 cells into `placed-machines.png`, index 0 transparent). Review:
+`art-source/build/review/ir15a3-machines.png` (the two cells at 6x, the 25 in one row at 3x on
+the farm green).
+
+- **Bee house:** no longer a face under a pointed hat. A pale `siding` hive body 12 by 7 with one
+  board line on two short `post` legs, under a wide low `fruit` red gable roof 14 by 5 that
+  overhangs it by one px each side, lit on the left slope; one dark entry slit 4 by 1 low on the
+  front over a lighter landing board, and one gold and dark bee off to the right of the roof.
+- **Oil maker:** one bold read. A squat round `stone` millstone seen from above (lit top left, a
+  short side band, a dark centre hole with a lit lip) on a low `siding` base, and one bright gold
+  drip from the base's front right corner into a small cream cup at the bottom right. The lever,
+  post and copper spout are gone.
+
+Still weak: the oil maker's cup is small and sits tight against the base.
