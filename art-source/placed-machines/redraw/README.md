@@ -13,6 +13,9 @@
   and `--write` refuses. The script stays as the record of how they were drawn.
 - `hand_ir15a2.py`: the IR15a2 hand pass, kept as a record: named (ramp, step) values set at
   named pixels of six PNGs, then all 25 cells pasted into `placed-machines.png`. Already applied.
+- `hand_ir15a3.py`: the IR15a3 hand fix, kept as a record: the bee house and the oil maker
+  cleared and redrawn whole as named (ramp, step) values at named pixels, all 25 cells pasted, and
+  a review rendered to `art-source/build/review/ir15a3-machines.png`. Already applied.
 - `review_ir15.py`: the 25 before (git `HEAD`, or `--ref=<commit>`) and after at 3x on the farm
   green, a row after on a shed floor brown, three machines with `machine-ready` over them, the
   tappers over a trunk strip and the shellfish pots on water, then the 25 at 1x, into
