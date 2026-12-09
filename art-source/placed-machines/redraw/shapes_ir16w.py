@@ -18,7 +18,8 @@ EXTRA. `check` asserts the still frame is the approved grid centred in its cell,
 the cell, up to 12 drawn and 18 played frames, the timing on the 100 ms tick, the feet on row 31
 in every frame, and for the keg and batch 1 no silhouette jump of more than 1 px between frames.
 
-Writes only review images, never the sheet, the tall PNGs or src/:
+Writes only review images (with `--export`: only the working sheet and src/content/machine-loops.json
+for the five approved machines, IR16w-A), never the tall sheet, the tall PNGs or src/:
 
     python3 art-source/placed-machines/redraw/shapes_ir16w.py
 
@@ -720,6 +721,52 @@ def review_gif(built, pal, rows=None, path=GIF):
     return cycle, len(frames)
 
 
+EXPORT = ["keg", "cask", "dye-vat", "worm-bin", "bee-house"]  # the approved five (IR16w-A)
+CELL_W = 20
+
+
+def export(built, pal):
+    """Write the approved five machines' working frames into art/placed/placed-machines-working
+    (20 by 32 cells, 16 to a row, `home` palette, 16 px frames centred) and the loop table
+    src/content/machine-loops.json. Names: machine-<id>-work-<n>, frame 0 the still frame.
+    Particle spawn points are converted from the 16 px tile spot to cell pixels (+2 in x)."""
+    import json
+    cells, names, loops = [], [], {}
+    for n in EXPORT:
+        for i, a in enumerate(built[n]):
+            c = np.zeros((dt.H, CELL_W), np.uint8)
+            o = (CELL_W - a.shape[1]) // 2
+            c[:, o:o + a.shape[1]] = a
+            cells.append(c)
+            names.append(f"machine-{n}-work-{i}")
+        q = PARTICLES.get(n)
+        particle = None
+        if q:
+            particle = {k: v for k, v in q.items() if k not in ("colour", "wing", "spawn")}
+            particle["colour"] = [int(c) for c in pal[dt.I(*q["colour"])][:3]]
+            if "wing" in q:
+                particle["wing"] = [int(c) for c in pal[dt.I(*q["wing"])][:3]]
+            ox = (CELL_W - dt.W) // 2
+            particle["spawn"] = [[x + ox, y] for x, y in q["spawn"]]
+        loops[n] = dict(frames=len(built[n]), order=seq(n), durs=durs(n), cellWidth=CELL_W,
+                        particles=particle)
+    cols = 16
+    rows = -(-len(cells) // cols)
+    sheet = np.zeros((rows * dt.H, cols * CELL_W, 4), np.uint8)
+    for k, c in enumerate(cells):
+        x, y = (k % cols) * CELL_W, (k // cols) * dt.H
+        sheet[y:y + dt.H, x:x + CELL_W] = px.to_rgba(c, pal)
+    out = os.path.join(dt.ROOT, "art", "placed", "placed-machines-working")
+    Image.fromarray(sheet, "RGBA").save(out + ".png", optimize=False)
+    with open(out + ".json", "w") as f:
+        json.dump({"cell": [CELL_W, dt.H], "names": names}, f, indent=2)
+        f.write("\n")
+    with open(os.path.join(dt.ROOT, "src", "content", "machine-loops.json"), "w") as f:
+        json.dump(loops, f, indent=2)
+        f.write("\n")
+    print("exported", len(names), "frames of", len(EXPORT), "machines")
+
+
 def main():
     pal = px.variant_palette("home")
     built = {}
@@ -733,6 +780,9 @@ def main():
         changed = check(n, m, built[n], SOURCE[n], rows)
         print(f"{n}: {len(built[n])} frames, seq {seq(n)}, ms {durs(n)} = {loop_ms(n)}, "
               f"changed px {changed}")
+    if "--export" in sys.argv:
+        export(built, pal)
+        return
     review_png(built, pal)
     print("review", REVIEW)
     cycle, nframes = review_gif(built, pal)
