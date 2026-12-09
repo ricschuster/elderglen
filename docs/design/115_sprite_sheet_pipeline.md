@@ -1970,3 +1970,41 @@ than a crust); all three `ROUND` nodes share one silhouette.
 
 IR14a3 (2026-12-08): hand fix on `rock-coal`: the three small chunks became two big connected
 black `sage` masses with a mid facet and `silver` glints, the rock a step darker; review `ir14a3-rocks-3x.png`.
+
+Package IR15a (2026-12-08): the 25 placed machines of `art/placed/placed-machines.png` redrawn by
+the icon drawing rules, as world objects that also serve as backpack icons
+(`art-source/placed-machines/redraw/draw_machines.py`, PNGs in `art-source/placed-machines/`).
+Review: `art-source/build/review/ir15a-machines-3x.png` (before and after on the farm green, after
+on a shed floor, the use row, then 1x).
+
+- **Materials:** wood `siding` (pale wood a step lighter), frames and legs `post`, iron `silver`,
+  stone `stone`, brick and roof tiles `roof`, copper `amber`, glass `azure` with a `cream` shine,
+  clay pot `wall`. Each part outlined in its own ramp's darkest used step by the shape kit.
+- **Silhouettes:** keg an upright bulging barrel with two bands and a copper tap; cask a barrel
+  on its side on a post cradle with a round head; preserves jar a glass jar of red fruit under a
+  cream cloth lid tied with red; cheese press a post frame, iron screw and T handle over a cream
+  wheel; mayonnaise machine a squat `sage` painted box with a crank arm and a white egg; loom a
+  post frame with blue and gold warp over red cloth; oil maker a stone block with a millstone and
+  a copper spout dripping gold; furnace a tall brick stack on stone with a glowing arched mouth;
+  charcoal kiln a dark stone dome with a vent and red glow; geode crusher an iron hopper over a
+  body with pale steel jaws; crystalarium a glass dome on an iron base with a `root` crystal;
+  dehydrator a tall slatted cabinet with orange and red slices; dye vat a wide tub of purple dye;
+  recycler a dark iron bin with a green turning arrow; seed maker a wooden box under a copper
+  funnel with green seeds; worm bin a low crate of soil with a pink worm; bee house a pale hive
+  box on legs under a red roof with an entry slit and a bee.
+- **Small ones:** garden pot an empty clay pot with a rim ring round dark soil (the crop draws
+  over it); sprinkler a copper stem and head in a soil mound, quality sprinkler wider and iron
+  with four nozzles; shellfish pot a round wicker trap with a dark mouth, a rope to a red and
+  cream float, the ready one with a red claw on top; tappers a spout and hanging bucket mid cell
+  (about 6 by 8 px), the heavy one bigger with an iron spout and two bands.
+- **machine-ready:** a cream bubble with a gold four-point star in rows 0 to 5, shown over the
+  keg, furnace and crystalarium in the review.
+- Judgement calls: the mayonnaise machine is painted `sage` so it does not read as another wood
+  box beside the seed maker and worm bin; wood is `siding`, not the farm props' orange `wall`, so
+  machines read apart from barrels and bins.
+
+Still weak (for the shape pass IR15a2): the garden pot is dark and blobby at 1x; the bee house
+roof is a heavy slab; the oil maker's millstone stub reads a little like a face; the keg's tap
+is faint; the dehydrator's slices are small; the geode crusher's jaws are busy; the light
+tapper's copper spout is hard to see on a trunk; the shellfish float sits apart from the trap.
+Then set `FROZEN = True` in the script.
