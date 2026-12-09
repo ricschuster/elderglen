@@ -2222,3 +2222,22 @@ legs. This updates the IR15c1 finish rules:
    pixels, only long quiet lines (the plank ring).
 4. **Outline and bands kept from IR15c1:** one unbroken `timber` 1 outline (checked), iron bands
    two rows (`stone` 3 lit row over `stone` 1), hoops following the form.
+
+## Package IR15c3 (2026-12-08): the keg refined
+
+A refining pass on the IR15c2 keg, by hand in `art-source/placed-machines/redraw/hand_keg_c3.py`
+(from the c2 grid; c1 and c2 stay as the record). Review:
+`art-source/build/review/ir15c3-keg.png` (c2 as the old). Rules added to the IR15c2 set:
+
+- **A front face reads in front.** The end disc has a continuous iron hoop all round (a `stone`
+  1 dark row, with a `stone` 3 lit row inside it on the top left arc); its face is one step
+  lighter than the side wood, and the side wood just above it is one step darker.
+- **One smooth gradient per face.** A soft round light (`wall` 5) top left, the rest `amber` 4
+  and `wall` 4 towards the bottom right, no blotches and no inner plank ring.
+- **Small parts stay clean.** The spout is 2 px wide, a lit pixel on top and a dark tip, with
+  one bright `gold` 4 drip below.
+- **Soft tops.** The dome loses one to two pixels at each top corner, the outline following.
+- **Wooden supports read as wood.** Legs have a lit left edge and a darker right edge; a cross
+  board joins them.
+
+The honey ramp, outline weight and size are unchanged.
