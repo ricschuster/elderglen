@@ -72,3 +72,8 @@ each hand script's main exit), as the old 25 cell layout would break both sheets
   round the end disc, a smooth lighter face, a clean spout and drip, a rounder dome and a
   stand with a cross board. The current keg; c1 and c2 are the record (rerunning either would
   overwrite it). `--review` renders `art-source/build/review/ir15c3-keg.png`.
+- `hand_keg_c4.py`: the IR15c4 keg after an independent review (note 115): the end inset with
+  the side staves beside it, a flat end with a chime shadow, cool two-colour hoops, an iron tap
+  through the end's bottom edge, a cradle with two open legs, the `amber` ramp only and a
+  `timber` 0 outline. The current keg; c1 to c3 are the record (rerunning any would overwrite
+  it). `--review` renders `art-source/build/review/ir15c4-keg.png` (c4, c3, c2 at 8x).
