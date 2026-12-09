@@ -53,13 +53,13 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    2026-12-07d to 2026-12-08d** (IR1 to IR15a; detail in note 115 and the archive).
    Tall machines (16 by 32): keg c14 key, IR16a shapes, **batch 1 (cask, dye vat, worm bin,
    bee house) approved 2026-12-09** and **working loops for the keg and batch 1 approved and
-   built (IR16w, note 115)**. Next: batch 2 stills (cheese press, seed maker, oil maker,
-   mayonnaise machine), then its loops after the owner's look (art first, then animation);
-   batches 3 and 4 the same; then decor (37), plants (23), creatures (16), ponds (2);
+   built (IR16w, note 115)**; **batch 2 (cheese press, mayonnaise machine, seed maker, oil
+   maker) stills and loops approved and in the game 2026-12-09**. Next: batch 3 stills, then
+   its loops after the owner's look (art first, then animation); batch 4 the same; then decor (37), plants (23), creatures (16), ponds (2);
    furniture (68) needs a design talk first.
 7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
    map float arrays.
-Next: tall machine batch 2 (item 6), then the farm home design questions. The season polish is parked in
+Next: tall machine batch 3 (item 6), then the farm home design questions. The season polish is parked in
 `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
