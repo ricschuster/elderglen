@@ -2649,6 +2649,10 @@ own key for the wood characters:
   bead of gold oil under it, so the two are not confused at 1x. A lit iron strap with its shadow
   under it breaks the large plain front.
 
+**Owner approved IR16b2 with its fixes, 2026-12-09:** the cheese press, mayonnaise machine, seed
+maker and oil maker are finished, including the four woods (honey, chestnut, barn red paint,
+dark walnut) and the barn red seed maker as drawn. Next: their working loops.
+
 ## Working loops for the tall machines (owner, 2026-12-09)
 
 The owner noted that Stardew's machines move while they work (the keg and the cask for sure).
