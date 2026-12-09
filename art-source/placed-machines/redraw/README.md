@@ -81,3 +81,7 @@ each hand script's main exit), as the old 25 cell layout would break both sheets
   one hoop, honey wood on `hair` 5 with two `amber` 4 highlights, a rounder dome, curved legs.
   The current keg; c1 to c4 are the record (rerunning any would overwrite it). `--review`
   renders `art-source/build/review/ir15c5-keg.png` (c5, c4, c3 at 8x).
+- `hand_keg_c6.py`: the IR15c6 form pass on the c5 keg (note 115): a domed top, a second thin
+  hoop, stave seams leaning inward, a slight bulge. The current keg; c1 to c5 are the record
+  (rerunning any would overwrite it). `--review` renders
+  `art-source/build/review/ir15c6-keg.png` (c6, c5, c4 at 8x).
