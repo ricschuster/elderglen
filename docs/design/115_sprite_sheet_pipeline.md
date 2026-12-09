@@ -2008,3 +2008,34 @@ roof is a heavy slab; the oil maker's millstone stub reads a little like a face;
 is faint; the dehydrator's slices are small; the geode crusher's jaws are busy; the light
 tapper's copper spout is hard to see on a trunk; the shellfish float sits apart from the trap.
 Then set `FROZEN = True` in the script.
+
+Package IR15a2 (2026-12-08): the shape pass on the 25 placed machines, then a hand pass, then the
+freeze. Review: `art-source/build/review/ir15a2-machines-3x.png` (same layout as IR15a; the before
+row is the IR15a drawing).
+
+- **Redrawn in `draw_machines.py`:** garden pot a terracotta pot on the `amber` ramp drawn as a
+  role map (a thick rolled rim round dark soil, sides tapering to a narrow foot, 11 by 10); bee
+  house a pale `siding` hive box on two short legs under a pitched `fruit` red gable roof that
+  overhangs it, an entry slit over a light landing board, a gold and dark bee beside it; oil
+  maker a stone block with a pale wooden lever on a post, a copper spout and one gold drip into a
+  cream cup (nothing pairs up like eyes); shellfish pots a rounded wicker cage of crossed light
+  and dark strands, a dark funnel ring on the left end, the float tied on by a short rope that
+  touches the trap, the ready one with a red two-prong claw on top; mayonnaise machine an upright
+  tapered `sage` churn with a lid and knob, a crank on the right and the egg on the front; dye vat
+  a round tub (top ellipse, two curved iron bands, a rounded foot) of bright `azure` dye with a
+  gold cloth dipped over the rim; keg a lit 3 px copper tap with a downturned spout; light tapper
+  a bigger lit copper spout with a cream glint over a pale bucket with a lighter rim; dehydrator
+  open dark racks of 2 by 2 orange and red slices; seed maker a wide copper hopper full of seeds.
+- **Hand fixes (`redraw/hand_ir15a2.py`, the record):** the oil maker lever given a lit top edge,
+  a hole in its block's side face filled, its copper spout given lit and mid pixels; the bee
+  house ridge seam softened to the shadow slope and its legs lit and shaded; the mayonnaise
+  crank handle no longer a solid dark block; the geode crusher's side face hole filled and its
+  jaws calmed to a lit plate, a zigzag bite and a lower plate (the pink stub removed); a stray
+  bright wicker pixel on each shellfish pot's shadow edge.
+- **Freeze:** `FROZEN = True`; the 25 PNGs and their cells in `placed-machines.png` are the
+  source, edited with px, and `--write` refuses. The sheet cells match the PNGs, index 0
+  transparent.
+
+Still weak: the mayonnaise churn's lid and knob can read a little like a kettle; the oil maker
+is busy for its size; the bee house roof is a plain red triangle (no visible gable board); the
+worm bin's worm is faint at 1x.
