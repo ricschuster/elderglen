@@ -2241,3 +2241,27 @@ A refining pass on the IR15c2 keg, by hand in `art-source/placed-machines/redraw
   board joins them.
 
 The honey ramp, outline weight and size are unchanged.
+
+## Package IR15c4 (2026-12-08): the keg after an independent review
+
+A reviewer judged IR15c3 a sidegrade (a nicer surface, but it read as an upright honey pot on a
+crate). Redrawn by hand in `art-source/placed-machines/redraw/hand_keg_c4.py` from the c3 grid;
+review `art-source/build/review/ir15c4-keg.png` (c4, c3, c2 at 8x, then 3x, 1x and beside the
+player). The finish rules change as follows:
+
+- **Value order:** the silhouette outline is the darkest value in the sprite (`timber` 0, the
+  deepest warm brown), darker than any inner line.
+- **One wood ramp:** `amber` 1 to 4 only, saturation falling as value rises; no mixed `wall`
+  steps, no near white speck. The lightest step is the only highlight.
+- **Iron:** two colours, a cool dark line (`shoal` 1) under one lighter row (`shoal` 3); the tap
+  adds `shoal` 0 for its shade and tip. The end's rim hoop is the line only.
+- **Form:** a front face sits inside the body (the end disc 12 wide in cols 2 to 13, the side
+  staves showing beside it), flat (one base step, a 1 px chime shadow under its top hoop, a
+  lighter bottom rim, a small light top left), and the body turns with a 2 px form shadow and a
+  1 px reflected light on the right. The end is 10 rows tall, so the top shows fewer rows and
+  the perspective agrees.
+- **Small parts and supports must read at 1x:** the tap is 3 wide with a handle stub and a spout
+  breaking the end's bottom edge; the stand is a cradle with a lighter top plane over a darker
+  front and two legs (lit left, shaded right) curving out, open between them from the cradle
+  down.
+- **Soft tops:** the dome steps 6, 2, 1, 1 px at the corners.
