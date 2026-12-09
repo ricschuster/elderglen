@@ -2524,3 +2524,43 @@ player at 1x on grass and on a wood floor).
 upright cask), and the heights; they read as one family with the keg. Next: the finish in
 batches of four (the c14 finish rules and the keg lessons), each batch drawn by one agent,
 checked by an independent reviewer, then one owner look per batch.
+
+## Package IR16b1 (2026-12-09): tall machines batch 1, wood barrels and tubs
+
+The first finish batch on the approved IR16a shapes, each grid drawn by hand (one character per
+pixel) in `art-source/placed-machines/redraw/hand_ir16b1.py`, to the IR15c7 finish and the c14
+keg lessons. The script writes the four PNGs in `art-source/placed-machines/tall/` and pastes only
+their cells into `art/placed/placed-machines-tall.png`. Silhouettes, ideas and heights are as
+approved; feet on row 31.
+
+**Built, cask (28 px).** A darker, redder wood than the keg: base `hair` 4, `amber` 2 and `hair` 3
+for the shade, `amber` 1 for the 2 px form shadow, `hair` 2 only on the underside, `amber` 3 for
+two highlight clusters (the back chime and the body's upper left). The lid seen from above is a
+recessed, darker disc with two board seams, inside a lit chime that curves in at the corners.
+Three `stone` hoops with a flat 8 px middle stepping 8, 2, 1 down to the outline (the keg's 6, 2,
+1, 1 is too strong an arch for an upright barrel); stave seams as faint shade steps at cols 4, 8
+and 11; the full 16 px width from row 9 to row 28.
+
+**Built, dye vat (25 px).** The keg's honey wood. The open top: a lit back rim, the dye on `root`
+3 with shade by the left rim, a 2 px glint (`root` 5 and 4) and ripples where the paddle enters;
+the paddle's handle crosses in front of the back rim, two wide outside and one wide inside. The
+lit front rim carries two dye stains that run down the rim band (`root` 3 on lit wood, `root` 2 in
+shade). Hoop one steps 6, 2, 1 on the wide top; hoop two steps 6, 2 on the narrower tub below,
+which starts in shade under the top. A darker underside row, then two short legs, lit outer and
+darker inner faces, open between.
+
+**Built, worm bin (24 px).** Green paint on the `crop` ramp (4 lit, 3 base, 2 shade, 1 form shadow,
+5 for two highlight clusters). A domed lid with a small iron grip, its lip catching the light and
+a shadow row under it. The side grips are cleats standing out 1 px, their shadow on the bin.
+Judgement call: the IR16a green rib became two iron bands (6, 2, 1) so the bin carries the
+family's hoops; board seams as shade steps; two low feet under a darker underside row.
+
+**Built, bee house (31 px).** The thatch on the `thatch` ramp: the left slope lit (6), the right
+slope shaded (5), strands as single darker pixels running down each slope, a 3 px highlight near
+the peak, and a ragged straw fringe (4 and 3) under the 16 px eave instead of a full width
+outline. The honey box sits in the eave's shadow on its top row, with a faint seam between two
+boxes, the dark entrance slot, a darker underside, and two legs (lit outer, darker inner faces).
+Judgement call: the box face is flat, so no form shadow or reflected light; it may read plain.
+
+Review: `art-source/build/review/ir16b1-batch1.png` (the c14 keg and the four at 8x on a light
+floor, then the keg, the player and the four at 3x and 1x on grass and on a wood floor).
