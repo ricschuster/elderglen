@@ -1843,3 +1843,35 @@ opening rim; the heel and the toe want a curve); the padded quilt is busy at 1x;
 patch reads as a smudge; the sturdy band's iron boss on iron is low contrast; the crabshell reads a
 little like a crown; the vampire fangs read as legs at 1x; the savage claw is a blob at 1x; the
 ring box reads close to a treasure chest.
+
+Package IR13a2 (2026-12-08): the shape pass on the 21 wear singles drawn in IR13a, after the
+coordinator's review. Review: `art-source/build/review/ir13a2-wear-3x.png` (before at IR13a
+`eab7e247`, after, a 1x row, then `pair-preview.png` at 3x). Changes, by fix:
+
+- **Rings read as rings, not bowls:** `BAND` is now a finger ring hoop, 11 wide (x 2 to 12) and 10
+  tall (y 6 to 15): one outline in the metal's darkest step, a 2 px band on the far side and the
+  sides, 2 px at the near front with a glint, a 5 by 4 hole open to the slot, lit top left and
+  shaded bottom right. The setting box moved down one row to x 4 to 10, y 2 to 8, so each stone
+  sits on the hoop's top and overlaps its far side. `PAIR_BAND` matches (x 2 to 13, the seam at x 7
+  and 8 on the near rim), its boxes now A at x 1 to 7 and B at x 8 to 14, y 2 to 8.
+- **Identities:** vampire is a round crimson gem with two one pixel cream fang points framed in dark
+  red under it; savage is an amber crescent claw, a thick root on the left thinning to a point at
+  the right; crabshell is a rounded ridged shell with no points or stalks; the sturdy band carries a
+  wide ridged brass (gold ramp) boss, bright on the iron hoop. Small and full glow and magnet still
+  differ by size.
+- **Ring box:** a small rounded jewellery box, 12 wide, in crimson velvet (`fruit`), the domed lid
+  open behind with a dark velvet inside, a cushion with a slot, the gold ring standing in it; no
+  straps or lock plate.
+- **Boots:** the shared form has a rounded opening at the top, a shaft narrowing at the ankle, a
+  heel that bulges back and rounds into the sole and a rounded toe. Padded has two quiet stitched
+  seams instead of the diamond quilt; worn has a clear lighter 4 by 4 patch with dark stitch dots.
+  The toe cap, strap and buckle, studs and ward cross and flame trim moved to fit the new form.
+- **Hand pass:** none of the 21 needed a `px` edit after the script changes (each judged at 8x
+  and 1x); the PNGs equal the script output. `draw_wear.py` is FROZEN (`--write` refuses); the
+  PNGs are the source. IR13b reads `PAIR_BAND` from the script and each identity from its single
+  PNG's box (the README says how).
+
+Still weak: the hoop is a little square at the sides at 3x (six straight rows); the vampire fangs
+are small at 1x; the savage claw reads as a hook or beak rather than a claw at 1x; the sturdy
+band's boss with the hoop can read as a lidded jar; in pairs the B box overhangs the hoop's right
+side by one column.
