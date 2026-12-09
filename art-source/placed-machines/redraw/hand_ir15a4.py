@@ -399,4 +399,6 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.exit("record only: since IR15b1 the 17 machines live in placed-machines-tall.png and "
+             "placed-machines.png holds 8 cells; this script would break both")
     main()

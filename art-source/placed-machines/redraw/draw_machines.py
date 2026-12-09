@@ -535,6 +535,8 @@ def build():
 
 def paste(built):
     """Write the built cells into art/placed/placed-machines.png in place on the `home` palette."""
+    sys.exit("retired since IR15b1: placed-machines.png is an 8 cell strip and the 17 machines are in "
+             "placed-machines-tall.png (draw_machines_tall.py); this 25 cell paste would break both")
     with open(SHEET_JSON) as f:
         names = json.load(f)["names"]
     pal = px.variant_palette("home")

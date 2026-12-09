@@ -27,3 +27,29 @@
   `art-source/build/review/ir15a-machines-3x.png` (or `--out=<name.png>`; the IR15a2 review is
   `--out=ir15a2-machines-3x.png`).
 - `placed-machines.json` is never changed.
+
+## Since IR15b1: the record for the 8 small cells only
+
+IR15b1 (2026-12-08) moved the 17 machines to `art/placed/placed-machines-tall.png` (cell 16 by
+32) and repacked `placed-machines.png` to 8 cells (garden pot, `machine-ready`, shellfish pots,
+sprinklers, tappers). `draw_machines.py` and the `hand_ir15a*.py` scripts above are now the
+record for those 8 small cells only: none of them can write any more (`draw_machines.paste` and
+each hand script's main exit), as the old 25 cell layout would break both sheets.
+`review_ir15.py` only reads, but expects the old 25 cell sheet.
+
+## Person-height machines (IR15b2)
+
+- `draw_machines_tall.py`: the 17 machines redrawn at 16 wide by 32 tall (IR15b2, 2026-12-08),
+  grown from the 16x16 designs, with a small kit (`block`, `cyl`, `spans`, then `finish` for the
+  rounded corners, the outline in each part's darkest step and the rim light). `--write` wrote
+  `art-source/placed-machines/tall/<name>.png` and pasted the 17 cells into
+  `placed-machines-tall.png` (index 0 transparent). FROZEN since the IR15b2 hand pass:
+  `FROZEN = True`, the 17 PNGs in `tall/` and their sheet cells are the source, edited with px,
+  and `--write` refuses.
+- `hand_ir15b2.py`: the IR15b2 hand pass, kept as a record: named (ramp, step) values at named
+  pixels on a fresh draw, then all 17 cells pasted. Already applied; refuses while FROZEN.
+- `review_ir15b.py`: the 17 before (git `HEAD`, or `--ref=<commit>`) and after at 3x on grass,
+  the after row on a shed floor, five machines beside the player and three with `machine-ready`
+  lifted 16 px, then the 17 at 1x and 2x beside the tool icons, into
+  `art-source/build/review/ir15b2-machines-3x.png` (or `--out=<name.png>`).
+- `placed-machines-tall.json` is never changed.
