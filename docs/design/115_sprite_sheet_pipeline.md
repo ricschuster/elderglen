@@ -2943,3 +2943,10 @@ then 0 (400 200 100 200 300 400 200 100 200 300 ms, 2.4 s), only row 20 out, 1 p
 the nozzle rows, then over six rows at the peak, tapering to none at the top and the underside;
 the slosh and the bead as before. The review GIF and frames PNG are rebuilt at the same paths;
 still not exported.
+
+**Owner approved batch 2 loops round 2, 2026-12-09:** all four as drawn. Exported to the game:
+`EXPORT` in `shapes_ir16w.py` now lists the nine approved machines, so
+`art/placed/placed-machines-working.png` and `src/content/machine-loops.json` carry the cheese
+press, mayonnaise machine, seed maker and oil maker too (74 frames; the 16 px wide frames sit
+centred in the 20 px cells). The export writes JSON that Prettier reformats, so run
+`npx prettier --write` on the two JSON files after each export.

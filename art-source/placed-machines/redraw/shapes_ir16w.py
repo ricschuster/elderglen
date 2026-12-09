@@ -820,12 +820,13 @@ def review_gif(built, pal, rows=None, path=GIF):
     return cycle, len(frames)
 
 
-EXPORT = ["keg", "cask", "dye-vat", "worm-bin", "bee-house"]  # the approved five (IR16w-A)
+EXPORT = ["keg", "cask", "dye-vat", "worm-bin", "bee-house",  # the approved five (IR16w-A)
+          "cheese-press", "mayonnaise-machine", "seed-maker", "oil-maker"]  # batch 2
 CELL_W = 20
 
 
 def export(built, pal):
-    """Write the approved five machines' working frames into art/placed/placed-machines-working
+    """Write the approved machines' working frames into art/placed/placed-machines-working
     (20 by 32 cells, 16 to a row, `home` palette, 16 px frames centred) and the loop table
     src/content/machine-loops.json. Names: machine-<id>-work-<n>, frame 0 the still frame.
     Particle spawn points are converted from the 16 px tile spot to cell pixels (+2 in x)."""

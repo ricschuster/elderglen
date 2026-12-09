@@ -95,13 +95,17 @@ describe("loopFrame", () => {
 });
 
 describe("machine-loops.json", () => {
-  it("is a good file for the five approved machines", () => {
+  it("is a good file for the approved machines", () => {
     expect(checkMachineLoops(loops)).toEqual([]);
     expect(Object.keys(loops).sort()).toEqual([
       "bee-house",
       "cask",
+      "cheese-press",
       "dye-vat",
       "keg",
+      "mayonnaise-machine",
+      "oil-maker",
+      "seed-maker",
       "worm-bin",
     ]);
     expect(checkMachineLoops([])).not.toEqual([]);
