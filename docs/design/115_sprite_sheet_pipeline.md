@@ -2802,3 +2802,18 @@ pixels). `src/core/machineloop.ts` (pure, tested in `tests/machineloop.test.ts`)
 255) / 255`; `loopFrame(loop, timeMs, tx, ty)` plays from `phase + timeMs * speed` through
 `order` with `durs`, and `loadMachineLoops` validates the JSON. No scene code changed; package B
 wires playback and particles into the game.
+
+## Package IR16w-B (2026-12-09): working loops in the game
+
+Built: the keg, cask, dye vat, worm bin and bee house play their approved loops while they work.
+`drawGround` and `drawWorld` still draw the 16 px still with its shadow and sort, then
+`startLoop` (`src/scenes/machine-loops.ts`) swaps it to the working sheet's frame 0 (a 20 px cell
+with the same bottom centre foot, so depth and position are unchanged) and lists it on
+`farm.loopers`, cleared on each redraw. `FarmScene.update` sets `machine-<id>-work-<n>` from
+`loopFrame` only when the frame changes, and moves a pool of rectangles per machine (`particleAt`
+picks each slot's spawn and age from the loop-local time, so nothing allocates per frame; bees
+sway and carry a wing pixel). Working means `machineWorking` (a job in, not done, and not a bee
+house in winter) or `caskWorking` (a job in, not yet Hearthsilver) in `src/core/machineloop.ts`;
+idle and finished machines keep the still and the ready mark. "Glimpse art off" or a missing
+sheet leaves the still. Tested in `tests/machineloop.test.ts`. Review (a farm with a loaded keg,
+cask, dye vat, worm bin and bee house working, and a finished keg still): `art-source/build/review/ir16w-ingame.png`.
