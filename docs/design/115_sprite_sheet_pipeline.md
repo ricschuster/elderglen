@@ -2616,10 +2616,10 @@ untouched. Timings are multiples of 100 ms, so all loops meet on one 2400 ms cyc
 
 | Machine | Frames | ms per frame | What moves | Pulse (w, h / period) | Particles |
 | --- | --- | --- | --- | --- | --- |
-| keg | 4 | 300 | a bead swells in the tap tip, hangs, falls away | +2, -2 / 1200 ms | gold bubbles, 1 px, rise 14 px / 1200 ms, every 400 ms |
-| cask | 4 | 300 | ferment bubbles cross the lid and pop at the chime | +2, -2 / 1200 ms | amber bubbles, 1 px, rise 12 / 1200, every 600 |
-| dye-vat | 4 | 300 | the paddle rocks from its lean to upright and back; ripples | +1, -1 / 1200 ms | dye bubbles, 1 px, rise 10 / 1000, every 600 |
-| worm-bin | 4 | 300 | the lid lifts 1 px as a worm looks out of the gap; then a second worm peeks under the lip | +1, -1 / 1200 ms | none |
+| keg | 5 drawn, played 0 1 2 3 4 0 0 (7) | 200 | drawn squash: the top down 2 px a row at a time, hoops with it, the curve widening 1 px a side; the tap bead swells while squashed and falls as it rises | drawn (code pulse removed) | gold bubbles, 1 px, rise 14 px / 1200 ms, every 400 ms |
+| cask | 5 drawn, played 0 1 2 3 4 0 0 (7) | 200 | drawn squash: the lid down 2 px, the chime widening 1 px a side; bubbles cross the lid and pop while squashed | drawn (code pulse removed) | amber bubbles, 1 px, rise 12 / 1200, every 600 |
+| dye-vat | 5 drawn, played 0 1 2 3 4 0 (6) | 300 | the paddle rocks from its lean to upright and back with ripples; the tub settles 1 px and rises | drawn, 1 px (code pulse removed) | dye bubbles, 1 px, rise 10 / 1000, every 600 |
+| worm-bin | 6 drawn, played 0 1 2 3 1 4 5 4 (8) | 200 | the lid lifts 1 px, a worm looks out, rises over the lip, leans, ducks back; then a second worm peeks; the bin settles 1 px as they rise | drawn, 1 px (code pulse removed) | none |
 | bee-house | 4 | 200 | a bee walks the board to the slot; two fly round the box (each bee a body and a light wing pixel above) | none | bees, 1 px body and wing, from the slot, sway, rise 14 / 1600, every 800 |
 | cheese-press | 4 | 300 | the T handle turns (foreshortens to end-on and back); thread marks run down | +2, -1 / 1200 ms | none |
 | charcoal-kiln | 4 | 300 | the embers flicker | none | smoke, 2 px shrinking to 1, drifts right, rise 16 / 1600, every 800 |
@@ -2704,3 +2704,26 @@ still a bit jumpy, and the worm bin reads but wants more frames. Rulings:
 - **Machines out of step:** each placed machine starts its loop at its own phase, and its
   speed varies a little, both fixed from its tile so they stay the same between visits. Rows of
   machines then move like living things, not in lockstep.
+
+**Round 4 (2026-12-09)**, on the rulings above, for the keg and batch 1 only (the other 12 keep
+their round 3 data and wait for their stills). The pulse is drawn into the frames: a squashed
+frame drops hand chosen plain body rows (`drop`: everything above moves down a pixel, so the
+top, lid and hoops come down with the body), then rows are retyped by hand where the form
+widens (`post`), with no resampling. The keg and cask go down 2 px over two frames, hold
+there, come back up and hold at rest (frame order `seq`); the dye vat and worm bin settle 1 px.
+The moving parts ride on the squash (the tap bead, the lid bubbles, the paddle, the worms). The
+code pulse is removed for these five; particles stay code. Checks: the still frame is the
+approved grid, the feet stay on row 31, and between consecutive frames of a loop every
+silhouette pixel lies within 1 px of the other frame's silhouette (bees and beads left out),
+so nothing jumps. The bee house keeps its 4 drawn frames.
+
+Out of step, for the later code package: each placed machine hashes its tile (tx, ty) to 32
+bits, `h = (tx * 0x8DA6B343) xor (ty * 0xD8163841)`, then murmur3's finaliser (`h ^= h >> 16;
+h *= 0x85EBCA6B; h ^= h >> 13; h *= 0xC2B2AE35; h ^= h >> 16`, all mod 2^32). Its phase offset
+is `h mod loop_ms` (the loop's length, ms per frame times the sequence length) and its speed is
+`0.9 + 0.2 * ((h >> 8) & 255) / 255`; local time is `phase + now * speed`, which picks the frame
+and drives its particles. The same tile always gives the same phase and speed.
+`art-source/build/review/ir16w-loops-batch1.gif` now shows a farm corner at 3x on grass with
+shadows: the player, a row of 3 kegs, 2 casks, the dye vat, the worm bin and 2 bee houses, each
+at its own phase and speed, over 5 s. The all-17 GIF plays everything in step and is capped
+at 4.8 s.

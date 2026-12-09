@@ -20,8 +20,8 @@ Writes only review images, never the sheet, the tall PNGs or src/:
 
 `art-source/build/review/ir16w-loops.png`: one row per machine in two columns, the frames side
 by side at 4x on a light floor, each named, with the idea and the timing under it.
-`art-source/build/review/ir16w-loops-batch1.gif`: the same for the player, the keg and batch 1
-only. `art-source/build/review/ir16w-loops.gif`: the player and all 17 at 3x on grass on the game's
+`art-source/build/review/ir16w-loops-batch1.gif`: a farm corner of the player, 3 kegs, 2
+casks, the dye vat, the worm bin and 2 bee houses, each at its own tile phase and speed, 5 s. `art-source/build/review/ir16w-loops.gif`: the player and all 17 at 3x on grass on the game's
 ground shadows, a margin above each for particles, each looping at its own timing with its
 pulse and particles, composed on the common 100 ms tick.
 """
@@ -69,60 +69,83 @@ def pad(rows):
 # one as {row: the row retyped by hand}.
 LOOPS = {}
 
+# Round 4 (keg and batch 1): the pulse is drawn, not resampled. A squashed frame is the grid
+# with hand chosen plain body rows dropped (`drop`, everything above them moves down a pixel,
+# hoops and lid with it), then rows retyped by hand where the form widens (`post`, in the
+# squashed frame's rows). `edits` are the moving part, in the still grid's rows, drawn before
+# the drop. `seq` plays the frames in order, holding at the extremes.
+
+# The keg: one row out of hoop one, then one out of hoop two; the top's curve widens a pixel a
+# side as it comes down.
+KEG_S1 = {2: "...OOOOOOOOOO...", 3: ".OO44HH44mm33OO.", 4: "O44HHccaaaam323O"}
+KEG_S2 = {3: "..OOOOOOOOOOOO..", 4: ".O44HH444mm332O.", 5: "O44HHccaaaam323O"}
+KEG_D1 = {23: "O4mm3mm=mmm2333O"}                                  # the bead in the tap's tip
+KEG_D2 = {23: "O4mm3mm=mmm2333O", 24: "O332m33*222m223O"}          # hanging, catching light
+KEG_D3 = {24: "O332m33=222m223O"}                                  # it lets go and falls
+
 LOOPS["keg"] = dict(
-    still=hk.GRID, key=hk.KEY, ms=300,
-    idea="a drip at the tap: a bead swells in the tip, hangs below it and falls away",
+    still=hk.GRID, key=hk.KEY, ms=200, seq=[0, 1, 2, 3, 4, 0, 0],
+    idea="it breathes: the top comes down 2 px a row at a time, the hoops with it, the top's "
+         "curve widening; a bead swells at the tap while it is squashed and falls as it rises",
     frames=[
-        {23: "O4mm3mm=mmm2333O"},  # the bead in the tap's tip
-        {23: "O4mm3mm=mmm2333O",
-         24: "O332m33*222m223O"},  # it hangs below the tip, catching the light
-        {24: "O332m33=222m223O"},  # it lets go of the tip and falls
+        dict(edits={}, drop=[5], post=KEG_S1),
+        dict(edits=KEG_D1, drop=[5, 9], post=KEG_S2),
+        dict(edits=KEG_D2, drop=[5, 9], post=KEG_S2),
+        dict(edits=KEG_D3, drop=[5], post=KEG_S1),
     ])
+
+# The cask: rows out of the plain staves under hoops one and two; the lid's chime widens a
+# pixel a side on the way down.
+CASK_S1 = {5: "..OOOOOOOOOOOO..", 6: ".O44HH44444m33O."}
+CASK_S2 = {6: "..OOOOOOOOOOOO..", 7: ".O44HH44444m33O."}
 
 LOOPS["cask"] = dict(
-    still=b1.CASK, key=b1.CASK_KEY, ms=300,
-    idea="ferment bubbles on the dark lid: one rises across it and pops at the chime, "
-         "a second follows",
+    still=b1.CASK, key=b1.CASK_KEY, ms=200, seq=[0, 1, 2, 3, 4, 0, 0],
+    idea="it breathes like the keg, the lid coming down 2 px; ferment bubbles cross the lid and "
+         "pop at the chime while it is squashed",
     frames=[
-        {7: ".O443323H233m3O."},   # a small bubble at the lid's front
-        {6: ".O422232H32223O.",    # it swells as it rises
-         7: ".O443H233233m3O."},   # a second one starts on the left
-        {5: "..O4HH44H44m3O..",    # the first pops at the back chime
-         6: ".O422H32232223O."},   # the second rises
+        dict(edits={7: ".O443323H233m3O."}, drop=[14], post=CASK_S1),  # a bubble at the front
+        dict(edits={6: ".O422232H32223O.",                              # it rises and swells
+                    7: ".O443H233233m3O."}, drop=[14, 21], post=CASK_S2),
+        dict(edits={6: ".O422H32232223O."}, drop=[14, 21],              # the second rises
+             post={6: "..OOOOOOOOOOOO..", 7: ".O44HH44H44m33O."}),     # the first pops
+        dict(edits={}, drop=[14], post=CASK_S1),
     ])
+
+DYE_P1 = {7: "...........OOO..", 8: "..........O4mO.."}                     # the paddle steeper
+DYE_P2 = {7: "..........OOO...", 8: ".........O4mO...", 9: ".........O4mO..."}  # upright
 
 LOOPS["dye-vat"] = dict(
-    still=b1.DYE_VAT, key=b1.DYE_KEY, ms=300,
-    idea="the paddle stirs, rocking from its lean to upright and back; ripples run out from it",
+    still=b1.DYE_VAT, key=b1.DYE_KEY, ms=300, seq=[0, 1, 2, 3, 4, 0],
+    idea="the paddle rocks from its lean to upright and back, ripples running out from it; the "
+         "tub settles 1 px (a row out of its narrow part) and rises again",
     frames=[
-        {7: "...........OOO..",
-         8: "..........O4mO..",
-         13: ".O4XXXXXmQXXXmO.",
-         14: ".O4PLPQXQLQQQmO."},  # the paddle steeper; a ring beside it
-        {7: "..........OOO...",
-         8: ".........O4mO...", 9: ".........O4mO...",
-         13: ".O4XXXXXmXQXXmO.",
-         14: ".O4PLPLXQQLQQmO."},  # upright; the ring widens both ways
-        {7: "...........OOO..",
-         8: "..........O4mO..",
-         13: ".O4XXXXXmXXQXmO.",
-         14: ".O4PPPQXQQQLQmO."},  # rocking back; the ring at the rim breaks the glint
+        dict(edits=DYE_P1 | {13: ".O4XXXXXmQXXXmO.", 14: ".O4PLPQXQLQQQmO."},
+             drop=[], post={}),
+        dict(edits=DYE_P2 | {13: ".O4XXXXXmXQXXmO.", 14: ".O4PLPLXQQLQQmO."},
+             drop=[22], post={}),
+        dict(edits=DYE_P1 | {13: ".O4XXXXXmXXQXmO.", 14: ".O4PPPQXQQQLQmO."},
+             drop=[22], post={}),
+        dict(edits={}, drop=[22], post={}),
     ])
 
+WORM_LIFT = {7: "......OOOO......", 8: "......OcaO......", 9: "...OOOOOOOOOO...",
+             10: "..OEYYEEEMMNNO..", 11: ".OEEYEEMMMMNNMO."}  # the lid up 1 px
+
 LOOPS["worm-bin"] = dict(
-    still=b1.WORM_BIN, key=b1.WORM_KEY, ms=300,
-    idea="the lid lifts a pixel as a worm pushes up under it and looks out; the lid drops and "
-         "a second worm peeks out on the right",
+    still=b1.WORM_BIN, key=b1.WORM_KEY, ms=200, seq=[0, 1, 2, 3, 1, 4, 5, 4],
+    idea="the lid lifts 1 px as a worm looks out of the gap, rises over the lip, leans and "
+         "ducks back; then a second worm peeks under the lip; the bin settles 1 px as they rise",
     frames=[
-        {7: "......OOOO......", 8: "......OcaO......",  # the lid up 1 px, the gap dark
-         9: "...OOOOOOOOOO...", 10: "..OEYYEEEMMNNO..",
-         11: ".OEEYEEMMMMNNMO.", 12: ".OEEEEEEMMMNNMO.",
-         13: ".OKKK&KKKKKKKKO."},  # a worm's head in the gap
-        {7: "......OOOO......", 8: "......OcaO......",
-         9: "...OOOOOOOOOO...", 10: "..OEYYEEEMMNNO..",
-         11: ".OEEYEEMMMMNNMO.", 12: ".OEEE&EEMMMNNMO.",
-         13: ".OKKK%KKKKKKKKO."},  # it rises over the lifted lid's lip
-        {14: ".OMMNMMNNN&KKNO."},  # lid down; a second worm under the lip, right
+        dict(edits=WORM_LIFT | {12: ".OEEEEEEMMMNNMO.", 13: ".OKKK&KKKKKKKKO."},
+             drop=[], post={}),                                   # a head in the gap
+        dict(edits=WORM_LIFT | {12: ".OEEE&EEMMMNNMO.", 13: ".OKKK%KKKKKKKKO."},
+             drop=[26], post={}),                                 # up over the lip
+        dict(edits=WORM_LIFT | {12: ".OEEEE&EMMMNNMO.", 13: ".OKKK%KKKKKKKKO."},
+             drop=[26], post={}),                                 # leaning right
+        dict(edits={14: ".OMMNMMNNN&KKNO."}, drop=[], post={}),   # lid down; the second worm
+        dict(edits={13: ".OEEEEEEMM&NNMO.", 14: ".OMMNMMNNN%KKNO."},
+             drop=[26], post={}),                                 # its head over the lip
     ])
 
 LOOPS["bee-house"] = dict(
@@ -290,14 +313,10 @@ TICK = 100
 # px wider and `h` px taller (negative: shorter), resized nearest-neighbour from the bottom
 # centre, easing in and out over `period` ms. None for the rest.
 PULSE = {
-    "keg": dict(w=2, h=-2, period=1200),
-    "cask": dict(w=2, h=-2, period=1200),
     "preserves-jar": dict(w=2, h=-2, period=1200),
     "oil-maker": dict(w=2, h=-2, period=1200),
-    "dye-vat": dict(w=1, h=-1, period=1200),
     "mayonnaise-machine": dict(w=2, h=-1, period=800),   # squashes with the plunger's stroke
     "cheese-press": dict(w=2, h=-1, period=1200),
-    "worm-bin": dict(w=1, h=-1, period=1200),
 }
 
 # Particles the game adds (code, not frames). Spawn points are cell pixels (x, y), used in turn;
@@ -335,18 +354,34 @@ def describe(n):
 
 
 
+def squash(grid, drop):
+    """Drop the given rows (hand chosen plain body rows); what is above moves down."""
+    kept = [r for y, r in enumerate(grid) if y not in drop]
+    return ["." * dt.W] * len(drop) + kept
+
+
 def grids(m):
-    """The loop's frames as lists of 32 row strings, the still one first."""
+    """The loop's distinct frames as lists of 32 row strings, the still one first."""
     still = list(m["still"])
     out = [still]
-    for edit in m["frames"]:
+    for spec in m["frames"]:
+        if "drop" not in spec:
+            spec = dict(edits=spec, drop=[], post={})
         g = list(still)
-        for y, row in edit.items():
+        for y, row in spec["edits"].items():
             assert len(row) == dt.W, (y, len(row), row)
             assert row != still[y], (y, row)
             g[y] = row
+        g = squash(g, spec["drop"])
+        for y, row in spec["post"].items():
+            assert len(row) == dt.W, (y, len(row), row)
+            g[y] = row
         out.append(g)
     return out
+
+
+def seq(n):
+    return LOOPS[n].get("seq") or list(range(len(LOOPS[n]["frames"]) + 1))
 
 
 def build(grid, key):
@@ -359,14 +394,35 @@ def build(grid, key):
     return a
 
 
-def check(name, m, frames, source):
-    """The rules: the still frame is the approved grid, 2 to 4 frames, the timing on the tick,
-    and the feet on row 31 in every frame."""
+ROUND4 = ["keg", "cask", "dye-vat", "worm-bin", "bee-house"]
+
+
+def near(a, b):
+    """Every pixel of mask a lies within 1 px (also diagonally) of a pixel of mask b."""
+    p = np.pad(b, 1)
+    grown = np.zeros_like(b)
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            grown |= p[1 + dy:1 + dy + dt.H, 1 + dx:1 + dx + dt.W]
+    return bool((a <= grown).all())
+
+
+def check(name, m, frames, source, rows):
+    """The rules: the still frame is the approved grid, 2 to 8 frames, the timing on the tick,
+    the feet on row 31 in every frame; for the keg and batch 1, between consecutive frames of
+    the loop the silhouette's edge moves by at most 1 px: every pixel of each lies within 1 px
+    of the other (nothing jumps). Bees and beads (`@ = + *`) are left out, they fly."""
     assert list(m["still"]) == list(source), (name, "still frame differs from the approved grid")
-    assert 2 <= len(frames) <= 4, name
+    order = seq(name)
+    assert 2 <= len(frames) <= 8 and 2 <= len(order) <= 8 and order[0] == 0, name
+    assert sorted(set(order)) == list(range(len(frames))), name
     assert 150 <= m["ms"] <= 400 and m["ms"] % TICK == 0, name
     for i, f in enumerate(frames):
         assert (f[dt.H - 1] == frames[0][dt.H - 1]).all() and f[dt.H - 1].any(), (name, i)
+    if name in ROUND4:
+        masks = [np.array([[c not in ".@=+*" for c in r] for r in g]) for g in rows]
+        for a, b in zip(order, order[1:] + order[:1]):
+            assert near(masks[a], masks[b]) and near(masks[b], masks[a]), (name, a, b, "jump")
     for spec in (PULSE.get(name), PARTICLES.get(name)):
         if spec:
             assert (spec.get("period") or spec["every"]) % TICK == 0, name
@@ -389,9 +445,10 @@ def review_png(built, pal):
     k, gap = 4, 8
     fw = 16 * k
     lines = {n: textwrap.wrap(
-        f"{LOOPS[n]['idea']}. {len(built[n])} frames x {LOOPS[n]['ms']} ms; {describe(n)}", 50)
+        f"{LOOPS[n]['idea']}. {len(built[n])} frames x {LOOPS[n]['ms']} ms, played "
+        f"{' '.join(map(str, seq(n)))}; {describe(n)}", 4 * (fw + gap) // 6)
         for n in ORDER}
-    cw = 4 * (fw + gap) + gap
+    cw = max(len(f) for f in built.values()) * (fw + gap) + gap
     ch = 18 + 32 * k + 14 + 14 * max(len(v) for v in lines.values()) + gap
     cols = [ORDER[:9], ORDER[9:]]
     pad = 12
@@ -425,15 +482,16 @@ def pulsed(f, n, t, pal, k):
     return im.resize((im.width * k, im.height * k), Image.NEAREST)
 
 
-def particles(d, n, t, cycle, x0, y0, pal, k):
-    """Draw machine n's particles alive at time t; (x0, y0) is the cell's top left."""
+def particles(d, n, t, x0, y0, pal, k):
+    """Draw machine n's particles alive at its local time t (ms, any value); (x0, y0) is the
+    cell's top left. Particle i spawns at i * every, from spawn point i in turn."""
     q = PARTICLES.get(n)
     if not q:
         return
     rgb = tuple(int(c) for c in pal[dt.I(*q["colour"])][:3])
-    for i in range(cycle // q["every"]):
-        age = (t - i * q["every"]) % cycle
-        if age >= q["life"]:
+    for i in range(math.floor((t - q["life"]) / q["every"]) + 1, math.floor(t / q["every"]) + 1):
+        age = t - i * q["every"]
+        if not 0 <= age < q["life"]:
             continue
         u = age / q["life"]
         sx, sy = q["spawn"][i % len(q["spawn"])]
@@ -453,7 +511,84 @@ def particles(d, n, t, cycle, x0, y0, pal, k):
                         fill=wing)
 
 
+def tile_hash(tx, ty):
+    """A fixed 32 bit hash of a tile (for the game: the same integer mix in TypeScript)."""
+    h = ((tx * 0x8DA6B343) ^ (ty * 0xD8163841)) & 0xFFFFFFFF
+    h ^= h >> 16
+    h = (h * 0x85EBCA6B) & 0xFFFFFFFF  # murmur3's 32 bit finaliser
+    h ^= h >> 13
+    h = (h * 0xC2B2AE35) & 0xFFFFFFFF
+    return h ^ (h >> 16)
+
+
+def tile_phase(n, tx, ty):
+    """A placed machine's loop offset (ms, 0 up to its loop length) and speed (0.9 to 1.1)."""
+    h = tile_hash(tx, ty)
+    loop = LOOPS[n]["ms"] * len(seq(n))
+    return h % loop, 0.9 + 0.2 * ((h >> 8) & 0xFF) / 255
+
+
+def frame_at(built, n, local):
+    """The frame machine n shows at its local time (ms)."""
+    order = seq(n)
+    return built[n][order[int(local // LOOPS[n]["ms"]) % len(order)]]
+
+
+def save_gif(frames, durs, path):
+    sheet = Image.new("RGB", (frames[0].width, frames[0].height * len(frames)))
+    for i, f in enumerate(frames):
+        sheet.paste(f, (0, i * f.height))
+    assert len(sheet.getcolors(256 * 256)) <= 256, "too many colours for one GIF palette"
+    q = sheet.quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    ims = [f.quantize(palette=q, dither=Image.Dither.NONE) for f in frames]
+    ims[0].save(path, save_all=True, append_images=ims[1:], duration=durs, loop=0,
+                optimize=False, disposal=1)
+
+
+def add_frame(frames, durs, im, ms):
+    rgb = im.convert("RGB")
+    if frames and np.array_equal(np.asarray(rgb), np.asarray(frames[-1])):
+        durs[-1] += ms
+    else:
+        frames.append(rgb)
+        durs.append(ms)
+
+
+# The owner's next look: a farm corner of the keg and batch 1, each on its own tile, so each
+# runs at its own phase and speed. (name, tile x, tile y); None is the player.
+FARM = [(None, 1, 3), ("keg", 3, 2), ("keg", 4, 2), ("keg", 5, 2), ("bee-house", 9, 2),
+        ("bee-house", 10, 2), ("cask", 3, 4), ("cask", 4, 4), ("dye-vat", 6, 4),
+        ("worm-bin", 7, 4)]
+FARM_MS, FARM_TICK = 5000, 50
+
+
+def farm_gif(built, pal):
+    k, margin = 3, 32
+    grass = (120, 140, 70, 255)
+    player = hk.player().resize((16 * k, 36 * k), Image.NEAREST)
+    w, h = 12 * 16 * k, (margin + 6 * 16) * k
+    frames, durs = [], []
+    for t in range(0, FARM_MS, FARM_TICK):
+        out = Image.new("RGBA", (w, h), grass)
+        d = ImageDraw.Draw(out)
+        for n, tx, ty in sorted(FARM, key=lambda p: p[2]):
+            x, ground = tx * 16 * k, (margin + (ty + 1) * 16) * k
+            if n is None:
+                rs.under(out, x + 8 * k, ground, rs.figure_size(), "grass", k)
+                out.alpha_composite(player, (x, ground - player.height))
+                continue
+            phase, speed = tile_phase(n, tx, ty)
+            local = phase + t * speed
+            rs.under(out, x + 8 * k, ground, rs.prop_size(16), "grass", k)
+            out.alpha_composite(rgba(frame_at(built, n, local), pal, k), (x, ground - 32 * k))
+            particles(d, n, local, x, ground - 32 * k, pal, k)
+        add_frame(frames, durs, out, FARM_TICK)
+    save_gif(frames, durs, GIF_B1)
+    return len(frames)
+
+
 def review_gif(built, pal, rows=None, path=GIF):
+    """All 17 in step (phase 0, speed 1), on one cycle."""
     k, gap, top = 3, 12, 16
     grass = (120, 140, 70, 255)
     player = hk.player().resize((16 * k, 36 * k), Image.NEAREST)
@@ -463,10 +598,11 @@ def review_gif(built, pal, rows=None, path=GIF):
     rh = (40 + top) * k
     cycle = 1
     for n in [n for r in rows for n in r if n]:
-        cycle = math.lcm(cycle, LOOPS[n]["ms"] * len(built[n]))
+        cycle = math.lcm(cycle, LOOPS[n]["ms"] * len(seq(n)))
         for spec in (PULSE.get(n), PARTICLES.get(n)):
             if spec:
                 cycle = math.lcm(cycle, spec.get("period") or spec["every"])
+    cycle = min(cycle, 4800)  # the loops no longer share a short cycle; 4.8 s shows each
     frames, durs = [], []
     for t in range(0, cycle, TICK):
         out = Image.new("RGBA", (w, len(rows) * (rh + gap) - gap), grass)
@@ -479,25 +615,13 @@ def review_gif(built, pal, rows=None, path=GIF):
                     rs.under(out, x + 8 * k, ground, rs.figure_size(), "grass", k)
                     out.alpha_composite(player, (x, ground - player.height))
                     continue
-                f = built[n][(t // LOOPS[n]["ms"]) % len(built[n])]
+                f = frame_at(built, n, t)
                 rs.under(out, x + 8 * k, ground, rs.prop_size(16), "grass", k)
                 im = pulsed(f, n, t, pal, k)
                 out.alpha_composite(im, (x + 8 * k - im.width // 2, ground - im.height))
-                particles(d, n, t, cycle, x, ground - 32 * k, pal, k)
-        rgb = out.convert("RGB")
-        if frames and np.array_equal(np.asarray(rgb), np.asarray(frames[-1])):
-            durs[-1] += TICK
-        else:
-            frames.append(rgb)
-            durs.append(TICK)
-    sheet = Image.new("RGB", (w, frames[0].height * len(frames)))
-    for i, f in enumerate(frames):
-        sheet.paste(f, (0, i * f.height))
-    assert len(sheet.getcolors(256 * 256)) <= 256, "too many colours for one GIF palette"
-    q = sheet.quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
-    ims = [f.quantize(palette=q, dither=Image.Dither.NONE) for f in frames]
-    ims[0].save(path, save_all=True, append_images=ims[1:], duration=durs, loop=0,
-                optimize=False, disposal=1)
+                particles(d, n, t, x, ground - 32 * k, pal, k)
+        add_frame(frames, durs, out, TICK)
+    save_gif(frames, durs, path)
     return cycle, len(frames)
 
 
@@ -509,17 +633,20 @@ def main():
         key = dict(m["key"])
         assert not set(key) & set(EXTRA), (n, set(key) & set(EXTRA))
         key.update(EXTRA)
-        built[n] = [build(g, key) for g in grids(m)]
-        changed = check(n, m, built[n], SOURCE[n])
-        print(f"{n}: {len(built[n])} frames x {m['ms']} ms, changed px per frame {changed}")
+        rows = grids(m)
+        built[n] = [build(g, key) for g in rows]
+        changed = check(n, m, built[n], SOURCE[n], rows)
+        print(f"{n}: {len(built[n])} frames x {m['ms']} ms, seq {seq(n)}, changed px {changed}")
     review_png(built, pal)
     print("review", REVIEW)
     cycle, nframes = review_gif(built, pal)
     print("gif", GIF, f"cycle {cycle} ms, {nframes} distinct frames")
     # The owner's next look: the keg and batch 1 only (the other 12 wait for their stills).
-    cycle, nframes = review_gif(built, pal, [[None, "keg", "cask", "dye-vat", "worm-bin",
-                                              "bee-house"]], GIF_B1)
-    print("gif", GIF_B1, f"cycle {cycle} ms, {nframes} distinct frames")
+    print("gif", GIF_B1, f"{FARM_MS} ms, {farm_gif(built, pal)} distinct frames")
+    for n, tx, ty in FARM:
+        if n:
+            ph, sp = tile_phase(n, tx, ty)
+            print(f"  {n} at ({tx}, {ty}): phase {ph} ms, speed {sp:.2f}")
 
 
 if __name__ == "__main__":
