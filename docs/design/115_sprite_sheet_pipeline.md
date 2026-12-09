@@ -2920,3 +2920,26 @@ makers, each at its own tile phase and speed, 5 s) and
 `art-source/build/review/ir16w-loops-batch2.png` (each loop's frames at 4x on a light floor,
 named, with the play order and timing). Not exported yet: the `--export` list is unchanged
 until the owner looks at the GIF.
+
+**Owner look at batch 2 loops, 2026-12-09:**
+
+- Seed maker: approved as is.
+- Cheese press: no wide bulge (left to us: no side bulge at all). The posts do not bow and the
+  wheel and plate do not widen; the handle turn, the plate pressing 1 px into the wheel, the
+  wheel losing a row, the 1 row settle and the whey drop stay.
+- Mayonnaise machine: no side bulge and the window does not widen; the plunger pumps two rows
+  and the cream turns; the body settles at most 1 row, so it no longer goes round and squat.
+- Oil maker: a little bulge, less than before: at most 1 px a side over the middle rows only,
+  centred on the nozzle rows and tapered, never 2 px; the settle at most 1 row; the oil slosh
+  and the bead stay.
+
+**Batch 2 loops round 2 (2026-12-09)**, on the look above, in the same script; the seed maker is
+untouched. Cheese press: 10 drawn frames in a 16 px cell, played 0 to 9 then 0 (400 200 100 100
+200 200 300 400 200 200 300 ms, 2.6 s), the bulge frames gone; after the whey runs, the plate
+lifts and the press rises. Mayonnaise machine: 6 drawn frames in a 16 px cell, played 0 1 2 3 4
+5 4 3 2 1 (300 200 100 200 200 400 200 200 100 200 ms, 2.1 s), the body settling only row 23,
+the cream turning at the low point. Oil maker: 9 drawn frames in a 20 px cell, played 0 to 8
+then 0 (400 200 100 200 300 400 200 100 200 300 ms, 2.4 s), only row 20 out, 1 px a side over
+the nozzle rows, then over six rows at the peak, tapering to none at the top and the underside;
+the slosh and the bead as before. The review GIF and frames PNG are rebuilt at the same paths;
+still not exported.
