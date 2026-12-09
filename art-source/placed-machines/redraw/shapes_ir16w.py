@@ -20,7 +20,8 @@ Writes only review images, never the sheet, the tall PNGs or src/:
 
 `art-source/build/review/ir16w-loops.png`: one row per machine in two columns, the frames side
 by side at 4x on a light floor, each named, with the idea and the timing under it.
-`art-source/build/review/ir16w-loops.gif`: the player and all 17 at 3x on grass on the game's
+`art-source/build/review/ir16w-loops-batch1.gif`: the same for the player, the keg and batch 1
+only. `art-source/build/review/ir16w-loops.gif`: the player and all 17 at 3x on grass on the game's
 ground shadows, a margin above each for particles, each looping at its own timing with its
 pulse and particles, composed on the common 100 ms tick.
 """
@@ -43,16 +44,17 @@ import shapes_ir16a as s16  # noqa: E402
 px = dt.px
 REVIEW = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16w-loops.png")
 GIF = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16w-loops.gif")
+GIF_B1 = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16w-loops-batch1.gif")
 
 # The moving parts' own colours, shared by every machine (no clash with any source key).
 EXTRA = {
     "~": ("stone", 4),   # smoke and steam, the light puff
     "-": ("stone", 3),   # smoke thinning
     ":": ("glass", 3),   # steam from the dehydrator
-    "*": ("gold", 4),    # a bright bead, a spark, a bee in the light
-    "=": ("gold", 3),    # a bead of drink or oil falling, a cooling spark
+    "*": ("gold", 4),    # a bright bead, a spark
+    "=": ("gold", 3),    # a bead of drink or oil falling, a bee's body in the air
     "@": ("stone", 0),   # a bee against the wood
-    "+": ("cream", 4),   # the crystal's glint
+    "+": ("cream", 4),   # the crystal's glint, a bee's wing
     "?": ("linen", 3),   # a bubble in the jam
     "&": ("fruit", 4),   # the worm
     "%": ("fruit", 3),   # the worm's shaded body
@@ -109,27 +111,33 @@ LOOPS["dye-vat"] = dict(
 
 LOOPS["worm-bin"] = dict(
     still=b1.WORM_BIN, key=b1.WORM_KEY, ms=300,
-    idea="a worm peeks out under the lid's lip, raises its head, looks round and ducks back",
+    idea="the lid lifts a pixel as a worm pushes up under it and looks out; the lid drops and "
+         "a second worm peeks out on the right",
     frames=[
-        {14: ".OMMN&MNNNNKKNO."},  # the tip shows under the lip
-        {13: ".OEEE&EEMMMNNMO.",
-         14: ".OMMN%MNNNNKKNO."},  # the head up over the lip
-        {13: ".OEEEE&EMMMNNMO.",
-         14: ".OMMN%MNNNNKKNO."},  # it leans to the right, then ducks back
+        {7: "......OOOO......", 8: "......OcaO......",  # the lid up 1 px, the gap dark
+         9: "...OOOOOOOOOO...", 10: "..OEYYEEEMMNNO..",
+         11: ".OEEYEEMMMMNNMO.", 12: ".OEEEEEEMMMNNMO.",
+         13: ".OKKK&KKKKKKKKO."},  # a worm's head in the gap
+        {7: "......OOOO......", 8: "......OcaO......",
+         9: "...OOOOOOOOOO...", 10: "..OEYYEEEMMNNO..",
+         11: ".OEEYEEMMMMNNMO.", 12: ".OEEE&EEMMMNNMO.",
+         13: ".OKKK%KKKKKKKKO."},  # it rises over the lifted lid's lip
+        {14: ".OMMNMMNNN&KKNO."},  # lid down; a second worm under the lip, right
     ])
 
 LOOPS["bee-house"] = dict(
     still=b1.BEE_HOUSE, key=b1.BEE_KEY, ms=200,
-    idea="bees: one walks the landing board to the slot, two fly round the box and under it",
+    idea="bees (a body and a light wing above it): one walks the landing board to the slot, "
+         "two fly round the box and under it",
     frames=[
-        {17: ".O444mmm44mmm3O*",   # a bee beside the box
-         20: ".O44@HHHHHHmm3O."},  # a bee lands on the board
-        {15: ".Ommmmmmmm3332O*",   # the flier rises
-         20: ".O44HH@HHHHmm3O.",   # the walker heads for the slot
-         24: "..O42O.*..O23O.."},  # one comes in under the box
-        {13: "*O444HHH44mmm3O.",   # the flier round to the left
-         18: ".O444HHH4@mmm3O.",   # the walker goes up past the slot
-         25: "..O42O..*.O23O.."},
+        {16: ".OHHHHHHH4mmm3O+", 17: ".O444mmm44mmm3O=",   # a bee beside the box
+         19: ".O44+4OOOO4mm3O.", 20: ".O44@HHHHHHmm3O."},  # a bee lands on the board
+        {14: ".O44444444mmm3O+", 15: ".Ommmmmmmm3332O=",   # the flier rises
+         19: ".O4444+OOO4mm3O.", 20: ".O44HH@HHHHmm3O.",   # the walker heads for the slot
+         24: "..O42O.+..O23O..", 25: "..O42O.=..O23O.."},  # one comes in under the box
+        {12: "+O4H4mmm44mmm3O.", 13: "=O444HHH44mmm3O.",   # the flier round to the left
+         17: ".O444mmm4+mmm3O.", 18: ".O444HHH4@mmm3O.",   # the walker goes up past the slot
+         25: "..O42O..+.O23O..", 26: "..O42O..=.O23O.."},
     ])
 
 LOOPS["cheese-press"] = dict(
@@ -282,19 +290,20 @@ TICK = 100
 # px wider and `h` px taller (negative: shorter), resized nearest-neighbour from the bottom
 # centre, easing in and out over `period` ms. None for the rest.
 PULSE = {
-    "keg": dict(w=1, h=-1, period=1200),
-    "cask": dict(w=1, h=-1, period=1200),
+    "keg": dict(w=2, h=-2, period=1200),
+    "cask": dict(w=2, h=-2, period=1200),
+    "preserves-jar": dict(w=2, h=-2, period=1200),
+    "oil-maker": dict(w=2, h=-2, period=1200),
     "dye-vat": dict(w=1, h=-1, period=1200),
-    "mayonnaise-machine": dict(w=1, h=-1, period=800),   # squashes with the plunger's stroke
-    "preserves-jar": dict(w=1, h=-1, period=1200),
-    "oil-maker": dict(w=1, h=-1, period=1200),
-    "cheese-press": dict(w=1, h=-1, period=1200),
+    "mayonnaise-machine": dict(w=2, h=-1, period=800),   # squashes with the plunger's stroke
+    "cheese-press": dict(w=2, h=-1, period=1200),
+    "worm-bin": dict(w=1, h=-1, period=1200),
 }
 
 # Particles the game adds (code, not frames). Spawn points are cell pixels (x, y), used in turn;
 # each particle rises `rise` px over `life` ms (y may go up to 16 px above the cell), a new one
 # every `every` ms. `size` px square; smoke and steam shrink by 1 px in the last third of their
-# life; smoke, steam and bees sway sideways.
+# life; smoke, steam and bees sway sideways; a bee is its body with a `wing` pixel above it.
 PARTICLES = {
     "keg": dict(kind="bubble", colour=("gold", 4), size=1, spawn=[(7, 1), (9, 1), (6, 2)],
                 rise=14, life=1200, every=400),
@@ -304,7 +313,8 @@ PARTICLES = {
                     rise=10, life=1000, every=600),
     "preserves-jar": dict(kind="bubble", colour=("fruit", 4), size=1, spawn=[(7, 6), (10, 6)],
                           rise=12, life=1200, every=600),
-    "bee-house": dict(kind="bee", colour=("gold", 4), size=1, spawn=[(8, 19), (9, 19)],
+    "bee-house": dict(kind="bee", colour=("gold", 3), wing=("cream", 4), size=1,
+                      spawn=[(8, 19), (9, 19)],
                       rise=14, life=1600, every=800),
     "charcoal-kiln": dict(kind="smoke", colour=("stone", 4), size=2, spawn=[(11, 2), (12, 2)],
                           rise=16, life=1600, every=800),
@@ -437,25 +447,29 @@ def particles(d, n, t, cycle, x0, y0, pal, k):
             sx += round(2 * math.sin(2 * math.pi * age / 500) + 3 * u * (1 if i % 2 else -1))
         d.rectangle((x0 + sx * k, y0 + y * k, x0 + (sx + size) * k - 1, y0 + (y + size) * k - 1),
                     fill=rgb)
+        if "wing" in q:
+            wing = tuple(int(c) for c in pal[dt.I(*q["wing"])][:3])
+            d.rectangle((x0 + sx * k, y0 + (y - 1) * k, x0 + (sx + 1) * k - 1, y0 + y * k - 1),
+                        fill=wing)
 
 
-def review_gif(built, pal):
+def review_gif(built, pal, rows=None, path=GIF):
     k, gap, top = 3, 12, 16
     grass = (120, 140, 70, 255)
     player = hk.player().resize((16 * k, 36 * k), Image.NEAREST)
-    rows = [[None] + ORDER[:8], ORDER[8:]]
-    per = 9
+    rows = rows or [[None] + ORDER[:8], ORDER[8:]]
+    per = max(len(r) for r in rows)
     w = per * (16 * k + gap) + gap
     rh = (40 + top) * k
     cycle = 1
-    for n in ORDER:
+    for n in [n for r in rows for n in r if n]:
         cycle = math.lcm(cycle, LOOPS[n]["ms"] * len(built[n]))
         for spec in (PULSE.get(n), PARTICLES.get(n)):
             if spec:
                 cycle = math.lcm(cycle, spec.get("period") or spec["every"])
     frames, durs = [], []
     for t in range(0, cycle, TICK):
-        out = Image.new("RGBA", (w, 2 * rh + gap), grass)
+        out = Image.new("RGBA", (w, len(rows) * (rh + gap) - gap), grass)
         d = ImageDraw.Draw(out)
         for r, names in enumerate(rows):
             ground = r * (rh + gap) + rh - 2 * k
@@ -482,7 +496,7 @@ def review_gif(built, pal):
     assert len(sheet.getcolors(256 * 256)) <= 256, "too many colours for one GIF palette"
     q = sheet.quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     ims = [f.quantize(palette=q, dither=Image.Dither.NONE) for f in frames]
-    ims[0].save(GIF, save_all=True, append_images=ims[1:], duration=durs, loop=0,
+    ims[0].save(path, save_all=True, append_images=ims[1:], duration=durs, loop=0,
                 optimize=False, disposal=1)
     return cycle, len(frames)
 
@@ -502,6 +516,10 @@ def main():
     print("review", REVIEW)
     cycle, nframes = review_gif(built, pal)
     print("gif", GIF, f"cycle {cycle} ms, {nframes} distinct frames")
+    # The owner's next look: the keg and batch 1 only (the other 12 wait for their stills).
+    cycle, nframes = review_gif(built, pal, [[None, "keg", "cask", "dye-vat", "worm-bin",
+                                              "bee-house"]], GIF_B1)
+    print("gif", GIF_B1, f"cycle {cycle} ms, {nframes} distinct frames")
 
 
 if __name__ == "__main__":

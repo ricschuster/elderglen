@@ -2616,14 +2616,14 @@ untouched. Timings are multiples of 100 ms, so all loops meet on one 2400 ms cyc
 
 | Machine | Frames | ms per frame | What moves | Pulse (w, h / period) | Particles |
 | --- | --- | --- | --- | --- | --- |
-| keg | 4 | 300 | a bead swells in the tap tip, hangs, falls away | +1, -1 / 1200 ms | gold bubbles, 1 px, rise 14 px / 1200 ms, every 400 ms |
-| cask | 4 | 300 | ferment bubbles cross the lid and pop at the chime | +1, -1 / 1200 ms | amber bubbles, 1 px, rise 12 / 1200, every 600 |
+| keg | 4 | 300 | a bead swells in the tap tip, hangs, falls away | +2, -2 / 1200 ms | gold bubbles, 1 px, rise 14 px / 1200 ms, every 400 ms |
+| cask | 4 | 300 | ferment bubbles cross the lid and pop at the chime | +2, -2 / 1200 ms | amber bubbles, 1 px, rise 12 / 1200, every 600 |
 | dye-vat | 4 | 300 | the paddle rocks from its lean to upright and back; ripples | +1, -1 / 1200 ms | dye bubbles, 1 px, rise 10 / 1000, every 600 |
-| worm-bin | 4 | 300 | a worm peeks out under the lid's lip and ducks back | none | none |
-| bee-house | 4 | 200 | a bee walks the board to the slot; two fly round the box | none | bees, 1 px, from the slot, sway, rise 14 / 1600, every 800 |
-| cheese-press | 4 | 300 | the T handle turns (foreshortens to end-on and back); thread marks run down | +1, -1 / 1200 ms | none |
+| worm-bin | 4 | 300 | the lid lifts 1 px as a worm looks out of the gap; then a second worm peeks under the lip | +1, -1 / 1200 ms | none |
+| bee-house | 4 | 200 | a bee walks the board to the slot; two fly round the box (each bee a body and a light wing pixel above) | none | bees, 1 px body and wing, from the slot, sway, rise 14 / 1600, every 800 |
+| cheese-press | 4 | 300 | the T handle turns (foreshortens to end-on and back); thread marks run down | +2, -1 / 1200 ms | none |
 | charcoal-kiln | 4 | 300 | the embers flicker | none | smoke, 2 px shrinking to 1, drifts right, rise 16 / 1600, every 800 |
-| mayonnaise-machine | 4 | 200 | the plunger pumps down two rows and back; the cream swirls | +1, -1 / 800 ms | none |
+| mayonnaise-machine | 4 | 200 | the plunger pumps down two rows and back; the cream swirls | +2, -1 / 800 ms | none |
 | loom | 4 | 300 | the shuttle crosses the warp, the beater swings down onto the cloth | none | none |
 | geode-crusher | 4 | 200 | a spoke turns round the grindstone's hub; grit in the slot | none | none |
 | furnace | 4 | 300 | the fire swells to a near white core and settles | none | sparks, 1 px, rise 12 / 600, every 800 |
@@ -2631,8 +2631,8 @@ untouched. Timings are multiples of 100 ms, so all loops meet on one 2400 ms cyc
 | crystalarium | 4 | 200 | a glint on the crystal: a point, a small star, fading | none | none |
 | seed-maker | 4 | 200 | the funnel jiggles right and left as a seed drops in; the tray's seeds shuffle | none | none |
 | recycler | 4 | 300 | the lever pulls down two rows and springs back; scrap through the mouth | none | none |
-| preserves-jar | 4 | 300 | pale bubbles rise through the fruit | +1, -1 / 1200 ms | fruit bubbles, 1 px, rise 12 / 1200, every 600 |
-| oil-maker | 4 | 300 | oil beads at the spout and drips; a bubble in the flask | +1, -1 / 1200 ms | none |
+| preserves-jar | 4 | 300 | pale bubbles rise through the fruit | +2, -2 / 1200 ms | fruit bubbles, 1 px, rise 12 / 1200, every 600 |
+| oil-maker | 4 | 300 | oil beads at the spout and drips; a bubble in the flask | +2, -2 / 1200 ms | none |
 
 Round 1 judgement calls (the plunger, lever and paddle kept still under the old silhouette
 ruling) are replaced by round 2 below; the table shows round 2. The loom's beater frame is the largest edit (32 px): the bar moves
@@ -2683,3 +2683,13 @@ the bees read well. Changes:
 - **Art first, then animation:** the loops of the 12 unfinished machines are hard to judge on
   blockouts, so batches 2 to 4 finish their still frames first and get their loops after the
   owner approves the stills. The loops for the keg and batch 1 go ahead now.
+
+**Round 3 (2026-12-09)**, on the owner's look above, in the same script. The pulse is stronger
+on the keg, cask, preserves jar and oil maker (+2 wide, -2 tall at the peak, eased over 1200 ms,
+bottom anchored: it reads as breathing, the steps come one pixel at a time), and in between on
+the cheese press and the mayonnaise machine (+2 wide, -1 tall; the mayonnaise pulse still peaks
+with the plunger's lowest point). The worm bin's lid lifts 1 px on a dark gap while a worm
+looks out, then a second worm peeks under the lip on the right, with a gentle +1, -1 pulse.
+Bees are a 1 px body with a light `cream` 4 wing pixel above it, drawn and as particles. The
+review keeps all 17; `art-source/build/review/ir16w-loops-batch1.gif` shows only the player, the
+keg and batch 1 at 3x on grass for the owner's next look (the other 12 wait for their stills).
