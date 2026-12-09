@@ -2616,8 +2616,8 @@ untouched. Timings are multiples of 100 ms, so all loops meet on one 2400 ms cyc
 
 | Machine | Frames | ms per frame | What moves | Pulse (w, h / period) | Particles |
 | --- | --- | --- | --- | --- | --- |
-| keg | 5 drawn in 20 px cells, played 0 1 2 3 4 0 0 (7) | 200 | drawn squash: the top down 2 px a row at a time, hoops with it, the curve widening 1 px a side, the body bulging 1 then 2 px a side; the tap bead swells while squashed and falls as it rises | drawn (code pulse removed) | gold bubbles, 1 px, rise 14 px / 1200 ms, every 400 ms |
-| cask | 5 drawn in 20 px cells, played 0 1 2 3 4 0 0 (7) | 200 | drawn squash: the lid down 2 px, the chime widening 1 px a side, the body bulging 1 then 2 px a side; bubbles cross the lid and pop while squashed | drawn (code pulse removed) | amber bubbles, 1 px, rise 12 / 1200, every 600 |
+| keg | 9 drawn in 20 px cells, played 0 1 2 3 4 5 6 7 8 4 3 2 1 0 (14, 2.8 s) | 400 200 100 100 100 200 300 400 200 100 100 100 200 300 | drawn squash, one step a frame: the top down a row, the body bulging 1 px a side, the second row, 2 px at the middle, spreading, the 1 px span lengthening, then back in reverse; the tap bead swells while squashed and falls as it rises | drawn (code pulse removed) | gold bubbles, 1 px, rise 14 px / 1200 ms, every 400 ms |
+| cask | 11 drawn in 20 px cells, played 0 1 2 3 4 5 6 7 8 9 10 2 1 0 (14, 2.8 s) | as the keg | drawn squash, one step a frame as the keg: the lid down 2 px, the chime widening 1 px a side, the body bulging up to 2 px a side; bubbles cross the lid and pop while squashed | drawn (code pulse removed) | amber bubbles, 1 px, rise 12 / 1200, every 600 |
 | dye-vat | 5 drawn, played 0 1 2 3 4 0 (6) | 300 | the paddle rocks from its lean to upright and back with ripples; the tub settles 1 px and rises | drawn, 1 px (code pulse removed) | dye bubbles, 1 px, rise 10 / 1000, every 600 |
 | worm-bin | 10 drawn, played 0 5 0 1 2 3 3 4 4 1 6 7 8 9 8 6 (16, 3.2 s) | 200 | the lid lifts 1 px, a worm rises over the lip, looks left, looks right, ducks back; a rest with the lid up; a second worm peeks on the right; the lid settles; the bin settles 1 px on and off throughout | drawn, 1 px (code pulse removed) | none |
 | bee-house | 4 | 200 | a bee walks the board to the slot; two fly round the box (each bee a body and a light wing pixel above) | none | bees, 1 px body and wing, from the slot, sway, rise 14 / 1600, every 800 |
@@ -2759,3 +2759,25 @@ of the previous one (bees and beads left out); a loop may have up to 10 drawn fr
 played. The review PNG and both GIFs draw the wide frames centred on the machine's 16 px spot,
 so in the farm corner the bulging kegs and casks reach into the gap and may overlap their
 neighbours.
+
+**Owner look at IR16w round 5, 2026-12-09:** the worm bin is approved, and the keg and cask
+look better with the 2 px bulge. The owner wants more frames, so the squash is smoother and
+slower: one change per frame, the height and width steps interleaved, longer holds, eased.
+
+**Round 6 (2026-12-09)**, for the keg and cask only. Each frame changes one thing: one row down;
+the body bulges 1 px a side over the middle; the second row down; 2 px at the core of the
+middle (keg rows 12 to 17, cask 17 to 21 of the squashed frame); the 2 px spreading outward
+(keg 10 to 19, cask 15 to 23); the 1 px span lengthening to the peak (keg 7 to 22, cask 12 to
+26). The release runs the same steps in reverse. A loop may now carry per frame timings
+(`durs`, one per played frame, multiples of 100 ms, 100 to 400): both play 14 frames over 2.8 s,
+400 ms at rest, 200 on the first step, 100 for the middle steps, 200, 300 and 400 into and at
+the peak, then 200, 100, 100, 100, 200 on the way out and 300 back at rest. The keg has 9 drawn
+frames, played 0 1 2 3 4 5 6 7 8 4 3 2 1 0: the tap bead forms at the peak (6), hangs while it
+holds (7) and falls on the first step out (8, the spreading shape again with the bead below the
+tip). The cask has 11, played 0 1 2 3 4 5 6 7 8 9 10 2 1 0: a bubble shows at the front of the
+lid once the lid is 2 rows down (3, 4), rises and swells as the bulge spreads (5, 6), pops at
+the chime as the second rises at the peak's end (7), lingers on the first step out (8), and
+the last steps out (9, 10) are clear. The game's frame pick and the tile phase use the loop's
+total time. `check` allows up to 12 drawn and 18 played frames and asserts one timing per
+played frame on the tick; the 1 px silhouette rule still holds between every pair of
+consecutive frames. The module docstring now describes the current rules.

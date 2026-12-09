@@ -1,18 +1,22 @@
-"""IR16w (note 115): a shape round for the working loops of all 17 tall machines.
+"""IR16w (note 115): the working loops of all 17 tall machines.
 
-Owner rulings 2026-12-09 ("Working loops for the tall machines" and "Owner rulings on IR16w"):
-every tall machine gets a working loop of 2 to 4 drawn frames that shows what it does. Round 2:
-moving parts may change the outline (a plunger pumps, a lever pulls, a paddle stirs); the still
-frame keeps the approved silhouette. On top of the frames the game adds, in code, a gentle
-whole-sprite squash pulse anchored at the feet (PULSE) and particles that may rise above the
-cell (PARTICLES); the GIF previews both.
+Owner rulings 2026-12-09 (note 115, "Working loops for the tall machines", "Owner rulings on
+IR16w" and the looks after rounds 2 to 5): every tall machine gets a working loop of drawn
+frames that shows what it does; moving parts may change the outline; the still frame keeps the
+approved silhouette. For the keg and batch 1 the squash pulse is drawn into the frames by hand
+(`drop` rows out, `bulge` the sides, `post` rows retyped), never resampled; the keg and cask
+work in 20 px cells so they can bulge 2 px a side, the still frame centred and unchanged. The
+other 12 keep their round 3 data with a code pulse (PULSE) and wait for their stills. Particles
+(PARTICLES) are code for all. A loop plays its frames in `seq` order, each for `ms`, or for its
+own entry in `durs` (eased timing).
 
 Frame 0 of each loop is the still grid, read from its source script: the c14 keg
 (hand_keg_c14.py) and batch 1 (hand_ir16b1.py) in their finished colours, the other 12 as the
 approved IR16a blockouts (shapes_ir16a.py) in flat tones. Every other frame is a hand drawn edit
-of the still grid: whole rows retyped by hand, one character per pixel, no scripted shapes. The
-extra characters for the moving parts are in EXTRA. `check` asserts the still frame is the
-approved grid, 2 to 4 frames, the timing, and the feet on row 31 in every frame.
+of the still grid, one character per pixel. The extra characters for the moving parts are in
+EXTRA. `check` asserts the still frame is the approved grid centred in its cell, every row fits
+the cell, up to 12 drawn and 18 played frames, the timing on the 100 ms tick, the feet on row 31
+in every frame, and for the keg and batch 1 no silhouette jump of more than 1 px between frames.
 
 Writes only review images, never the sheet, the tall PNGs or src/:
 
@@ -21,7 +25,8 @@ Writes only review images, never the sheet, the tall PNGs or src/:
 `art-source/build/review/ir16w-loops.png`: one row per machine in two columns, the frames side
 by side at 4x on a light floor, each named, with the idea and the timing under it.
 `art-source/build/review/ir16w-loops-batch1.gif`: a farm corner of the player, 3 kegs, 2
-casks, the dye vat, the worm bin and 2 bee houses, each at its own tile phase and speed, 5 s. `art-source/build/review/ir16w-loops.gif`: the player and all 17 at 3x on grass on the game's
+casks, the dye vat, the worm bin and 2 bee houses, each at its own tile phase and speed, 5 s.
+`art-source/build/review/ir16w-loops.gif`: the player and all 17 at 3x on grass on the game's
 ground shadows, a margin above each for particles, each looping at its own timing with its
 pulse and particles, composed on the common 100 ms tick.
 """
@@ -83,21 +88,35 @@ KEG_D1 = {23: "O4mm3mm=mmm2333O"}                                  # the bead in
 KEG_D2 = {23: "O4mm3mm=mmm2333O", 24: "O332m33*222m223O"}          # hanging, catching light
 KEG_D3 = {24: "O332m33=222m223O"}                                  # it lets go and falls
 
-# Round 5: the side bulge, in the squashed frame's rows: {row: px out on each side}. One row
-# down, the middle widens 1 px a side; two rows down, 2 px at the middle, tapering through 1 px
-# to none at the top's curve and at the stand.
+# The side bulge (rounds 5 and 6), in the squashed frame's rows: {row: px out on each side},
+# 2 px a side at the peak over the middle, tapering through 1 px to none at the top's curve and
+# at the stand. Round 6 grows it one step a frame: 1 px over the middle (B1), 2 px at the core,
+# 2 px spreading outward, then the 1 px span lengthening (B2).
 KEG_B1 = {y: 1 for y in range(9, 21)}
+KEG_BC = KEG_B1 | {y: 2 for y in range(12, 18)}
+KEG_BM = KEG_B1 | {y: 2 for y in range(10, 20)}
 KEG_B2 = {y: 1 for y in range(7, 23)} | {y: 2 for y in range(10, 20)}
 
+# Round 6: one change a frame, the height and width steps interleaved, eased by per frame ms
+# (`durs`, one per played frame): rest, 1 row down, bulge 1 px, 2nd row down, 2 px at the core,
+# 2 px spreading, the 1 px span widening, held at the peak while the tap bead swells and hangs;
+# then back in reverse, the bead falling on the first step out.
 LOOPS["keg"] = dict(
-    still=hk.GRID, key=hk.KEY, ms=200, cell=20, seq=[0, 1, 2, 3, 4, 0, 0],
-    idea="it breathes: the top comes down 2 px a row at a time, the hoops with it, the top's "
-         "curve widening; a bead swells at the tap while it is squashed and falls as it rises",
+    still=hk.GRID, key=hk.KEY, ms=200, cell=20,
+    seq=[0, 1, 2, 3, 4, 5, 6, 7, 8, 4, 3, 2, 1, 0],
+    durs=[400, 200, 100, 100, 100, 200, 300, 400, 200, 100, 100, 100, 200, 300],
+    idea="it breathes slowly, one step a frame: the top comes down a row, the body bulges 1 px a "
+         "side, the second row, 2 px at the middle, spreading, the bulge lengthening; a bead "
+         "swells at the tap while it is squashed and falls as it rises",
     frames=[
-        dict(edits={}, drop=[5], post=KEG_S1, bulge=KEG_B1),
-        dict(edits=KEG_D1, drop=[5, 9], post=KEG_S2, bulge=KEG_B2),
-        dict(edits=KEG_D2, drop=[5, 9], post=KEG_S2, bulge=KEG_B2),
-        dict(edits=KEG_D3, drop=[5], post=KEG_S1, bulge=KEG_B1),
+        dict(edits={}, drop=[5], post=KEG_S1),                          # 1 one row down
+        dict(edits={}, drop=[5], post=KEG_S1, bulge=KEG_B1),            # 2 bulge 1 px
+        dict(edits={}, drop=[5, 9], post=KEG_S2, bulge=KEG_B1),         # 3 the second row
+        dict(edits={}, drop=[5, 9], post=KEG_S2, bulge=KEG_BC),         # 4 2 px at the core
+        dict(edits={}, drop=[5, 9], post=KEG_S2, bulge=KEG_BM),         # 5 2 px spreading
+        dict(edits=KEG_D1, drop=[5, 9], post=KEG_S2, bulge=KEG_B2),     # 6 the peak, a bead
+        dict(edits=KEG_D2, drop=[5, 9], post=KEG_S2, bulge=KEG_B2),     # 7 it hangs
+        dict(edits=KEG_D3, drop=[5, 9], post=KEG_S2, bulge=KEG_BM),     # 8 out: it falls
     ])
 
 # The cask: rows out of the plain staves under hoops one and two; the lid's chime widens a
@@ -106,21 +125,32 @@ CASK_S1 = {5: "..OOOOOOOOOOOO..", 6: ".O44HH44444m33O."}
 CASK_S2 = {6: "..OOOOOOOOOOOO..", 7: ".O44HH44444m33O."}
 
 CASK_B1 = {y: 1 for y in range(14, 25)}
+CASK_BC = CASK_B1 | {y: 2 for y in range(17, 22)}
+CASK_BM = CASK_B1 | {y: 2 for y in range(15, 24)}
 CASK_B2 = {y: 1 for y in range(12, 27)} | {y: 2 for y in range(15, 24)}
+CASK_F = {7: ".O443323H233m3O."}                                   # a bubble at the front
+CASK_R = {6: ".O422232H32223O.", 7: ".O443H233233m3O."}             # it rises and swells
 
 LOOPS["cask"] = dict(
-    still=b1.CASK, key=b1.CASK_KEY, ms=200, cell=20, seq=[0, 1, 2, 3, 4, 0, 0],
-    idea="it breathes like the keg, the lid coming down 2 px; ferment bubbles cross the lid and "
-         "pop at the chime while it is squashed",
+    still=b1.CASK, key=b1.CASK_KEY, ms=200, cell=20,
+    seq=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 2, 1, 0],
+    durs=[400, 200, 100, 100, 100, 200, 300, 400, 200, 100, 100, 100, 200, 300],
+    idea="it breathes like the keg, one step a frame, the lid coming down 2 px and the body "
+         "bulging 2 px a side; ferment bubbles cross the lid and pop at the chime while it is "
+         "squashed",
     frames=[
-        dict(edits={7: ".O443323H233m3O."}, drop=[14], post=CASK_S1,  # a bubble at the front
-             bulge=CASK_B1),
-        dict(edits={6: ".O422232H32223O.",                              # it rises and swells
-                    7: ".O443H233233m3O."}, drop=[14, 21], post=CASK_S2, bulge=CASK_B2),
-        dict(edits={6: ".O422H32232223O."}, drop=[14, 21],              # the second rises
-             post={6: "..OOOOOOOOOOOO..", 7: ".O44HH44H44m33O."},      # the first pops
-             bulge=CASK_B2),
-        dict(edits={}, drop=[14], post=CASK_S1, bulge=CASK_B1),
+        dict(edits={}, drop=[14], post=CASK_S1),                            # 1 one row down
+        dict(edits={}, drop=[14], post=CASK_S1, bulge=CASK_B1),             # 2 bulge 1 px
+        dict(edits=CASK_F, drop=[14, 21], post=CASK_S2, bulge=CASK_B1),     # 3 the second row
+        dict(edits=CASK_F, drop=[14, 21], post=CASK_S2, bulge=CASK_BC),     # 4 2 px at the core
+        dict(edits=CASK_R, drop=[14, 21], post=CASK_S2, bulge=CASK_BM),     # 5 2 px spreading
+        dict(edits=CASK_R, drop=[14, 21], post=CASK_S2, bulge=CASK_B2),     # 6 the peak
+        dict(edits={6: ".O422H32232223O."}, drop=[14, 21], bulge=CASK_B2,   # 7 the second rises
+             post={6: "..OOOOOOOOOOOO..", 7: ".O44HH44H44m33O."}),         #   the first pops
+        dict(edits={6: ".O422H32232223O."}, drop=[14, 21], post=CASK_S2,   # 8 out, it lingers
+             bulge=CASK_BM),
+        dict(edits={}, drop=[14, 21], post=CASK_S2, bulge=CASK_BC),         # 9 gone
+        dict(edits={}, drop=[14, 21], post=CASK_S2, bulge=CASK_B1),         # 10
     ])
 
 DYE_P1 = {7: "...........OOO..", 8: "..........O4mO.."}                     # the paddle steeper
@@ -427,6 +457,15 @@ def seq(n):
     return LOOPS[n].get("seq") or list(range(len(LOOPS[n]["frames"]) + 1))
 
 
+def durs(n):
+    """ms for each played frame: the loop's own `durs` (eased), or `ms` for every frame."""
+    return LOOPS[n].get("durs") or [LOOPS[n]["ms"]] * len(seq(n))
+
+
+def loop_ms(n):
+    return sum(durs(n))
+
+
 def build(grid, key):
     a = np.zeros((dt.H, len(grid[0])), np.uint8)
     assert len(grid) == dt.H and len({len(r) for r in grid}) == 1, len(grid)
@@ -462,9 +501,11 @@ def check(name, m, frames, source, rows):
     assert rows[0] == ["." * s + r + "." * s for r in source], (name, "still not centred")
     assert all(len(r) == cell(m) <= 20 for g in rows for r in g), (name, "past the cell")
     order = seq(name)
-    assert 2 <= len(frames) <= 10 and 2 <= len(order) <= 16 and order[0] == 0, name
+    assert 2 <= len(frames) <= 12 and 2 <= len(order) <= 18 and order[0] == 0, name
     assert sorted(set(order)) == list(range(len(frames))), name
     assert 150 <= m["ms"] <= 400 and m["ms"] % TICK == 0, name
+    assert len(durs(name)) == len(order), name
+    assert all(100 <= d <= 400 and d % TICK == 0 for d in durs(name)), name
     for i, f in enumerate(frames):
         assert (f[dt.H - 1] == frames[0][dt.H - 1]).all() and f[dt.H - 1].any(), (name, i)
     if name in ROUND4:
@@ -493,8 +534,9 @@ def review_png(built, pal):
     k, gap = 4, 8
     fw = 20 * k  # the widest working cell; narrower frames sit centred in it
     lines = {n: textwrap.wrap(
-        f"{LOOPS[n]['idea']}. {len(built[n])} frames x {LOOPS[n]['ms']} ms, played "
-        f"{' '.join(map(str, seq(n)))}; {describe(n)}", 4 * (fw + gap) // 6)
+        f"{LOOPS[n]['idea']}. {len(built[n])} frames, played "
+        f"{' '.join(f'{i}/{d}' for i, d in zip(seq(n), durs(n)))} ms ({loop_ms(n)} ms); "
+        f"{describe(n)}", 4 * (fw + gap) // 6)
         for n in ORDER}
     cw = max(len(f) for f in built.values()) * (fw + gap) + gap
     ch = 18 + 32 * k + 14 + 14 * max(len(v) for v in lines.values()) + gap
@@ -572,14 +614,18 @@ def tile_hash(tx, ty):
 def tile_phase(n, tx, ty):
     """A placed machine's loop offset (ms, 0 up to its loop length) and speed (0.9 to 1.1)."""
     h = tile_hash(tx, ty)
-    loop = LOOPS[n]["ms"] * len(seq(n))
+    loop = loop_ms(n)
     return h % loop, 0.9 + 0.2 * ((h >> 8) & 0xFF) / 255
 
 
 def frame_at(built, n, local):
     """The frame machine n shows at its local time (ms)."""
-    order = seq(n)
-    return built[n][order[int(local // LOOPS[n]["ms"]) % len(order)]]
+    t = local % loop_ms(n)
+    for i, d in zip(seq(n), durs(n)):
+        if t < d:
+            return built[n][i]
+        t -= d
+    return built[n][seq(n)[-1]]
 
 
 def save_gif(frames, durs, path):
@@ -647,7 +693,7 @@ def review_gif(built, pal, rows=None, path=GIF):
     rh = (40 + top) * k
     cycle = 1
     for n in [n for r in rows for n in r if n]:
-        cycle = math.lcm(cycle, LOOPS[n]["ms"] * len(seq(n)))
+        cycle = math.lcm(cycle, loop_ms(n))
         for spec in (PULSE.get(n), PARTICLES.get(n)):
             if spec:
                 cycle = math.lcm(cycle, spec.get("period") or spec["every"])
@@ -685,7 +731,8 @@ def main():
         rows = grids(m)
         built[n] = [build(g, key) for g in rows]
         changed = check(n, m, built[n], SOURCE[n], rows)
-        print(f"{n}: {len(built[n])} frames x {m['ms']} ms, seq {seq(n)}, changed px {changed}")
+        print(f"{n}: {len(built[n])} frames, seq {seq(n)}, ms {durs(n)} = {loop_ms(n)}, "
+              f"changed px {changed}")
     review_png(built, pal)
     print("review", REVIEW)
     cycle, nframes = review_gif(built, pal)
