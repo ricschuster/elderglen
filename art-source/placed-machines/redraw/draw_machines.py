@@ -14,8 +14,11 @@ mid cell, as the tree trunk is drawn under them.
 Built on the IR5 shape kit through the misc redraw (`shapes`, `box`, `lines_on`, `P`, `R`,
 `poly`, `ell`, `I`, `px`).
 
---write writes art-source/placed-machines/<name>.png and pastes the 25 cells into
-art/placed/placed-machines.png in place (index 0 transparent; placed-machines.json unchanged).
+FROZEN since the shape pass (IR15a2, 2026-12-08, which redrew ten machines here and hand fixed
+six with hand_ir15a2.py): the 25 PNGs and their cells in placed-machines.png are the source,
+edited with px; --write refuses. Before the freeze, --write wrote
+art-source/placed-machines/<name>.png and pasted the 25 cells into art/placed/placed-machines.png
+in place (index 0 transparent; placed-machines.json unchanged).
 
     python3 art-source/placed-machines/redraw/draw_machines.py [--write]
 """
@@ -34,7 +37,7 @@ from draw_misc import I, P, R, box, ell, lines_on, poly, px, shapes, tube  # noq
 
 SHEET = os.path.join(ROOT, "art", "placed", "placed-machines.png")
 SHEET_JSON = os.path.join(ROOT, "art", "placed", "placed-machines.json")
-FROZEN = False  # set True after the shape pass (IR15a2) makes the PNGs the source
+FROZEN = True  # since the shape pass (IR15a2): the PNGs are the source, edited with px
 
 # ---- materials (ramp, outline, shadow, mid, light, shine) ----
 WOOD = R("siding", 1, 2, 3, 4, 5)
@@ -46,7 +49,7 @@ STONE = R("stone", 0, 1, 2, 3, 4)
 DSTONE = R("stone", 0, 1, 1, 2, 3)
 BRICK = R("roof", 0, 1, 2, 3, 4)
 CLAY = R("wall", 0, 1, 2, 3, 4)
-TILE = R("roof", 1, 2, 3, 4, 5)
+TILE = R("fruit", 0, 1, 2, 3, 4)
 COPPER = R("amber", 0, 1, 2, 3, 4)
 GLASS = R("azure", 1, 2, 3, 4, 4)
 CREAM = R("cream", 0, 2, 3, 4, 4)
@@ -75,29 +78,44 @@ def flat(shape, ramp, step, **kw):
 # ---- the 25 ----
 
 def garden_pot():
-    """An empty clay pot: tapering body, a lit rim ring seen from above round dark soil."""
-    a = shapes(
-        P(poly((2.5, 8), (13.5, 8), (12, 16), (4, 16)), CLAY),
-        P(ell(8, 8, 6.3, 2.4), CLAY, bands=(0.6, 0.2, -0.3)),
-        flat(ell(8, 7.8, 4.6, 1.3), SOIL, 1, outline=False),
-    )
-    lines_on(a, [([(4, 11), (12, 11)], ("wall", 1))])
-    dot(a, [(6, 7), (9, 8)], "soil", 3)
-    return a
+    """A terracotta clay pot drawn as a role map: a thick rolled rim seen a little from above round
+    dark soil, the sides tapering in to a narrower foot (the crop draws over it)."""
+    rows = [
+        "", "", "", "", "",
+        ".....OOOOOOO....",
+        "...OSLLLLLLMDO..",
+        "...OLsssusssDO..",
+        "...OSLLLLLLMDO..",
+        "...OLMMMMMMDDO..",
+        "....ODDDDDDDO...",
+        "....OLLMMMMDO...",
+        ".....OLMMMDO....",
+        ".....OMMMDDO....",
+        "......OOOOO.....",
+    ]
+    key = {"O": ("amber", 0), "D": ("amber", 1), "M": ("amber", 2), "L": ("amber", 3), "S": ("amber", 4),
+           "s": ("soil", 0), "u": ("soil", 2)}
+    a = np.zeros((16, 16), np.uint8)
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch != ".":
+                a[y, x] = I(*key[ch])
+    return np.roll(a, 1, axis=0)
 
 
 def bee_house():
-    """A small hive box on legs under a sloping red roof, a dark entry slit and one bee."""
+    """A pale wooden hive box on two short legs under a pitched red roof that overhangs it, a dark
+    entry slit over a little landing board, and one bee beside it."""
     a = shapes(
-        flat(rect(3, 12, 5, 16), POST, 2), flat(rect(11, 12, 13, 16), POST, 1),
-        *box(2.5, 6, 10, 7, 2, ("siding", 2), top=5, front=4, side=3),
-        P(poly((1, 7.5), (6.5, 2), (15, 2), (15, 4.5), (9.5, 10)), TILE, bands=(0.7, 0.3, 0.0)),
-        P(poly((1, 7.5), (9.5, 7.5), (15, 2.5), (15, 4.5), (10, 9.5), (1, 9.5)), BRICK),
+        flat(rect(4, 13.5, 5.5, 16), POST, 2), flat(rect(10, 13.5, 11.5, 16), POST, 1),
+        *box(3, 7, 9, 6.5, 1.5, ("siding", 2), top=6, front=5, side=4),
+        P(poly((1, 9), (7.5, 1.5), (8, 1.5), (8, 9)), TILE, flat=3),
+        P(poly((8, 1.5), (8.5, 1.5), (15, 9), (8, 9)), TILE, flat=2),
     )
-    lines_on(a, [([(5, 12), (9, 12)], ("siding", 1))])
-    dot(a, [(4, 11), (4, 12)], "siding", 5)
-    dot(a, [(12, 11)], "gold", 4)
-    dot(a, [(13, 11)], "siding", 1)
+    lines_on(a, [([(6, 12), (9, 12)], ("siding", 0)), ([(5, 13), (10, 13)], ("siding", 6))])
+    dot(a, [(7, 3), (6, 4), (5, 5)], "fruit", 4)
+    dot(a, [(14, 11)], "gold", 4)
+    dot(a, [(15, 11)], "silver", 0)
     return a
 
 
@@ -169,34 +187,46 @@ def crystalarium():
 
 
 def dehydrator():
-    """A tall slatted wooden cabinet on feet, orange fruit slices drying between the slats."""
+    """A tall slatted wooden cabinet on feet, open racks of round orange and red fruit slices."""
     a = shapes(
         flat(rect(3, 14, 5, 16), POST, 1), flat(rect(11, 14, 13, 16), POST, 1),
         *box(2, 1, 10, 12.5, 2, ("siding", 1), top=5, front=4, side=2),
     )
+    for y in range(4, 12):
+        for x in range(3, 12):
+            a[y, x] = I("siding", 1)
     for y in (6, 9, 12):
-        lines_on(a, [([(3, y), (11, y)], ("siding", 2))])
-    for y in (5, 8, 11):
-        dot(a, [(4, y), (7, y), (10, y)], "wall", 5)
-        dot(a, [(5, y), (8, y)], "fruit", 3)
-    dot(a, [(3, 4), (3, 5)], "siding", 6)
+        lines_on(a, [([(3, y), (11, y)], ("siding", 5))])
+    for row, y in enumerate((4, 7, 10)):
+        for col, x in enumerate((3, 6, 9)):
+            hue = "amber" if (row + col) % 2 == 0 else "fruit"
+            dot(a, [(x, y)], hue, 4)
+            dot(a, [(x + 1, y), (x, y + 1)], hue, 3)
+            dot(a, [(x + 1, y + 1)], hue, 2)
+    dot(a, [(2, 4), (2, 5)], "siding", 6)
     return a
 
 
 def dye_vat():
-    """A wide low wooden tub with an iron hoop, brimming with purple dye that catches the light."""
+    """A round wooden tub (a top ellipse, two iron bands curving round its front), brimming with
+    bright blue dye, a gold cloth dipped over the rim."""
     a = shapes(
-        P(poly((1, 7), (15, 7), (14, 16), (2, 16)), WOOD),
-        P(ell(8, 7, 7, 2.8), PALE, bands=(0.6, 0.2, -0.2)),
-        P(ell(8, 7.2, 5.6, 1.8), DYE, outline=False, bands=(0.6, 0.2, -0.4)),
+        P(poly((1.5, 7.5), (14.5, 7.5), (13.5, 14), (2.5, 14)), WOOD),
+        P(ell(8, 13.6, 5.6, 2.2), WOOD, clip=(0, 13, 16, 16)),
+        P(ell(8, 7.2, 7, 2.8), PALE, bands=(0.6, 0.2, -0.2)),
+        P(ell(8, 7.3, 5.4, 1.7), R("azure", 1, 2, 3, 4, 4), outline=False, bands=(0.6, 0.2, -0.6)),
     )
-    for x in range(2, 15):
-        y = 12
-        if a[y, x] and a[y, x] != I("siding", 1):
-            a[y, x] = I("silver", 3 if x < 6 else 2 if x < 11 else 1)
-    lines_on(a, [([(5, 10), (5, 14)], ("siding", 2)), ([(10, 10), (10, 14)], ("siding", 2))])
-    dot(a, [(5, 6), (6, 6)], "root", 5)
-    dot(a, [(8, 6)], "root", 4)
+    for base in (10, 13):
+        for x in range(1, 15):
+            y = base + round(1.2 * (1 - ((x - 7.5) / 6.5) ** 2))
+            if 0 <= y < 16 and a[y, x] and a[y, x] != I("siding", 1):
+                a[y, x] = I("silver", 3 if x < 6 else 2 if x < 11 else 1)
+    dot(a, [(5, 7), (6, 7)], "azure", 4)
+    for y in range(6, 12):
+        dot(a, [(10, y)], "gold", 4 if y < 8 else 3)
+        dot(a, [(11, y)], "gold", 2)
+    dot(a, [(10, 12), (11, 12)], "azure", 2)
+    dot(a, [(12, 7), (12, 8), (12, 9), (12, 10), (12, 11)], "gold", 0)
     return a
 
 
@@ -235,7 +265,7 @@ def geode_crusher():
 
 def keg():
     """An upright banded barrel: a lit lid, a bulging body with plank lines, two iron bands and a
-    copper tap at the front."""
+    lit copper tap at the front."""
     a = shapes(
         P(poly((3, 3), (13, 3), (14.5, 7), (14.5, 12), (13, 16), (3, 16), (1.5, 12), (1.5, 7)), WOOD,
           bands=(0.75, 0.3, -0.25)),
@@ -245,11 +275,14 @@ def keg():
         for x in range(1, 15):
             if a[y, x] and a[y, x] != I("siding", 1):
                 a[y, x] = I("silver", 4 if x < 4 else 3 if x < 8 else 2 if x < 12 else 1)
-    lines_on(a, [([(5, 7), (5, 12)], ("siding", 2)), ([(10, 7), (10, 12)], ("siding", 2))])
-    dot(a, [(6, 9), (7, 9), (8, 9)], "amber", 3)
-    dot(a, [(6, 9)], "amber", 4)
-    dot(a, [(8, 10), (8, 11)], "amber", 1)
-    dot(a, [(7, 10)], "siding", 1)
+    lines_on(a, [([(4, 7), (4, 12)], ("siding", 2)), ([(11, 7), (11, 12)], ("siding", 2))])
+    dot(a, [(6, 9)], "amber", 0)
+    dot(a, [(7, 9), (8, 8)], "amber", 4)
+    dot(a, [(8, 9), (9, 9)], "amber", 3)
+    dot(a, [(7, 8)], "amber", 1)
+    dot(a, [(9, 10)], "amber", 2)
+    dot(a, [(9, 11)], "amber", 1)
+    dot(a, [(7, 10), (8, 10)], "siding", 1)
     return a
 
 
@@ -271,33 +304,40 @@ def loom():
 
 
 def mayonnaise_machine():
-    """A squat sage-painted churn box with an iron crank arm on its right and a white egg on the
-    front."""
+    """An upright sage-painted churn: a slightly tapered barrel body with a lid and knob, a crank
+    handle on its right side and a white egg mark on the front."""
     a = shapes(
-        *box(1.5, 6, 11, 8, 2, ("sage", 0), top=4, front=3, side=1),
-        P(rect(13, 2, 15, 9), IRON),
-        P(ell(13.5, 2, 1.6, 1.4), R("siding", 1, 2, 3, 4, 5)),
-        P(ell(7, 11, 2.4, 2.8), CREAM),
+        P(poly((3.5, 5), (11.5, 5), (12.5, 15.5), (2.5, 15.5)), PAINT, bands=(0.75, 0.3, -0.25)),
+        P(ell(7.5, 5, 4.6, 1.8), PAINT, bands=(0.4, -0.1, -0.6)),
+        P(rect(6.5, 1.5, 8.5, 4.5), POST),
+        P(rect(12, 8, 15, 9.8), IRON),
+        P(rect(13.5, 3, 15.5, 9.5), IRON),
+        P(rect(13, 2, 16, 4), POST),
     )
-    dot(a, [(6, 10)], "cream", 4)
-    dot(a, [(5, 7), (6, 7), (7, 7), (8, 7)], "sage", 2)
-    dot(a, [(6, 6), (7, 6)], "silver", 3)
+    for y in (7, 14):
+        for x in range(2, 13):
+            if a[y, x] and a[y, x] != I("sage", 0):
+                a[y, x] = I("sage", 1)
+    egg = shapes(P(ell(7.3, 10.6, 2.5, 3.0), CREAM))
+    a[egg > 0] = egg[egg > 0]
+    dot(a, [(6, 9)], "cream", 4)
     return a
 
 
 def oil_maker():
-    """A stone press block with a round millstone weight on top and a copper spout dripping gold
-    oil into a gold pool."""
+    """A stone block press with a wooden lever on a post on top, one gold drip from a copper spout
+    falling into a small cup at the front."""
     a = shapes(
-        *box(1.5, 6, 11, 8.5, 2, ("stone", 0), top=4, front=3, side=1),
-        P(ell(7.5, 6.5, 4.5, 2.2), STONE, bands=(0.5, 0.0, -0.4)),
-        P(rect(6, 2, 9, 6), STONE, bands=(0.5, 0.0, -0.4)),
-        P(rect(5.5, 9.5, 9.5, 11.5), COPPER),
+        *box(1.5, 6.5, 11, 6.5, 2, ("stone", 0), top=4, front=3, side=1),
+        P(rect(9.5, 2.5, 11.5, 7.5), POST),
+        P(poly((1, 6.5), (14.5, 1), (15, 3), (1.5, 8.2)), PALE, bands=(0.3, -0.1, -0.5)),
+        P(rect(6, 9.5, 9.5, 11), COPPER),
+        P(poly((4.5, 12.5), (10.5, 12.5), (10, 16), (5, 16)), CREAM),
     )
-    dot(a, [(7, 12), (7, 13)], "gold", 3)
-    dot(a, [(6, 14), (7, 14), (8, 14)], "gold", 4)
-    dot(a, [(5, 14), (9, 14)], "gold", 1)
-    lines_on(a, [([(3, 12), (4, 12)], ("stone", 1)), ([(10, 9), (11, 9)], ("stone", 1))])
+    dot(a, [(8, 11), (8, 12)], "gold", 4)
+    dot(a, [(6, 13), (7, 13), (9, 13)], "gold", 3)
+    dot(a, [(8, 13)], "gold", 4)
+    dot(a, [(6, 9)], "amber", 4)
     return a
 
 
@@ -343,16 +383,17 @@ def recycler():
 
 
 def seed_maker():
-    """A wooden box with a copper funnel on top and a tray of green seeds at the front."""
+    """A wooden box under a wide copper hopper full of green seeds, a tray of seeds at the front."""
     a = shapes(
-        P(poly((3, 1), (13, 1), (9.5, 7), (6.5, 7)), COPPER, bands=(0.5, 0.1, -0.3)),
-        flat(ell(8, 1.6, 4.4, 0.9), R("amber", 0, 0, 0, 0, 0), 0, outline=False),
-        *box(2, 7, 10, 7.5, 2, ("siding", 1), top=5, front=4, side=2),
+        *box(2, 8, 10, 6.5, 2, ("siding", 1), top=5, front=4, side=2),
+        P(poly((0.5, 1.5), (15.5, 1.5), (10.5, 8.5), (5.5, 8.5)), COPPER, bands=(0.5, 0.1, -0.3)),
+        flat(ell(8, 2.6, 6.2, 1.5), R("soil", 0, 0, 0, 0, 0), 1, outline=False),
         P(rect(4, 12, 10, 14.5), POST),
     )
+    dot(a, [(4, 2), (6, 3), (8, 2), (10, 3), (12, 2), (7, 2), (11, 2)], "crop", 5)
+    dot(a, [(5, 2), (9, 3), (11, 3)], "crop", 3)
     dot(a, [(5, 12), (7, 12), (9, 12), (6, 13), (8, 13)], "crop", 5)
     dot(a, [(6, 12), (8, 12)], "crop", 3)
-    dot(a, [(6, 1), (8, 1), (10, 1)], "crop", 4)
     return a
 
 
@@ -370,27 +411,36 @@ def worm_bin():
 
 
 def shellfish_pot(ready=False):
-    """A round wicker trap with a dark mouth, a rope up to a red and cream cork float; ready, a red
-    claw pokes out of the top."""
-    parts = [
-        P(ell(9, 10.5, 6, 4.4), WICKER),
-        flat(ell(9.5, 11, 2, 1.8), R("thatch", 0, 0, 0, 0, 0), 0, outline=False),
-    ]
+    """A rounded wicker trap cage of crossed light and dark strands, a dark funnel ring on its left
+    end, a red and cream cork float tied to it by a short rope; ready, a red claw pokes out of the
+    top."""
     a = shapes(
-        *parts,
-        P(ell(4, 3.8, 3, 2.7), R("cloth", 1, 2, 3, 4, 5)),
+        P(poly((4, 7.5), (14, 7.5), (15.5, 9.5), (15.5, 14), (14, 16), (4, 16), (2.5, 14), (2.5, 9.5)),
+          WICKER, bands=(0.6, 0.2, -0.3)),
     )
-    dot(a, [(2, 4), (3, 4), (4, 4), (5, 4), (6, 4)], "cream", 4)
-    dot(a, [(5, 4), (6, 4)], "cream", 3)
-    lines_on(a, [([(6, 6), (7, 7)], ("thatch", 2)), ([(5, 6), (6, 7)], ("thatch", 4))])
-    for x, y in ((6, 9), (11, 8), (5, 12), (13, 11), (8, 14), (12, 13)):
-        if a[y, x]:
-            a[y, x] = I("thatch", 3)
+    for y in range(8, 15):
+        for x in range(3, 15):
+            if a[y, x] and a[y, x] != I("thatch", 2):
+                lit = 1 if (x + y) < 20 else 0
+                if (x + y) % 3 == 0 or (x - y) % 3 == 0:
+                    a[y, x] = I("thatch", 3 + lit)
+                else:
+                    a[y, x] = I("thatch", 5 + lit)
+    ring = shapes(P(ell(5.5, 11.5, 2.3, 2.3), R("thatch", 1, 2, 2, 2, 2), flat=1))
+    a[ring > 0] = ring[ring > 0]
+    dot(a, [(5, 11), (6, 11), (5, 12), (6, 12)], "thatch", 0)
+    float_ = shapes(P(ell(3.5, 3.6, 2.9, 2.6), R("cloth", 1, 2, 3, 4, 5)))
+    a[float_ > 0] = float_[float_ > 0]
+    dot(a, [(1, 4), (2, 4), (3, 4), (4, 4), (5, 4)], "cream", 4)
+    dot(a, [(4, 4), (5, 4)], "cream", 3)
+    dot(a, [(5, 6), (6, 7)], "linen", 2)
     if ready:
-        dot(a, [(10, 3), (12, 3), (10, 4), (11, 4), (12, 4), (11, 5), (11, 6)], "cloth", 3)
-        dot(a, [(10, 3)], "cloth", 5)
-        dot(a, [(9, 3), (9, 4), (13, 3), (13, 4), (10, 5), (12, 5)], "cloth", 1)
-        dot(a, [(10, 2), (12, 2)], "cloth", 1)
+        dot(a, [(10, 2), (12, 2), (10, 3), (12, 3), (10, 4), (11, 4), (12, 4), (11, 5), (11, 6)], "fruit", 3)
+        dot(a, [(10, 2), (10, 3)], "fruit", 4)
+        dot(a, [(9, 2), (9, 3), (13, 2), (13, 3), (9, 4), (13, 4), (10, 5), (12, 5), (10, 6), (12, 6)],
+            "fruit", 0)
+        dot(a, [(10, 1), (12, 1)], "fruit", 0)
+        a[2:4, 11] = 0
     return a
 
 
@@ -422,8 +472,9 @@ def quality_sprinkler():
 
 
 def tapper(heavy=False):
-    """A spout and a hanging bucket on a trunk (the tree is drawn under it): small and wooden, or
-    bigger and iron banded for the heavy tapper; an amber drip from the spout."""
+    """A spout and a hanging bucket on a trunk (the tree is drawn under it): small with a lit
+    copper spout and a pale bucket, or bigger and iron banded for the heavy tapper; an amber drip
+    from the spout."""
     if heavy:
         a = shapes(
             P(rect(6, 3.5, 11, 5.5), IRON),
@@ -438,12 +489,14 @@ def tapper(heavy=False):
         dot(a, [(10, 5)], "amber", 4)
     else:
         a = shapes(
-            P(rect(7, 5, 10.5, 6.5), COPPER),
-            P(poly((5, 7.5), (11, 7.5), (10.5, 13), (5.5, 13)), WOOD),
-            P(ell(8, 7.8, 3, 1), PALE, bands=(0.5, 0.0, -0.4)),
+            P(rect(6.5, 4, 11.5, 6), COPPER),
+            P(poly((4.5, 7), (11.5, 7), (11, 14), (5, 14)), PALE),
+            P(ell(8, 7.3, 3.6, 1.2), R("siding", 3, 5, 6, 7, 7), bands=(0.5, 0.0, -0.4)),
         )
-        lines_on(a, [([(6, 10), (10, 10)], ("silver", 2))])
-        dot(a, [(9, 7)], "amber", 4)
+        lines_on(a, [([(5, 11), (10, 11)], ("silver", 2))])
+        dot(a, [(7, 4), (8, 4)], "amber", 4)
+        dot(a, [(9, 4)], "cream", 4)
+        dot(a, [(10, 7)], "amber", 4)
     return a
 
 

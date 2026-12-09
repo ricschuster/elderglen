@@ -7,11 +7,15 @@
   Built on the IR5 shape kit through the misc redraw (`shapes`, `box`, `lines_on`, `P`, `R`,
   `poly`, `ell`). `machine-ready` is the done mark drawn over a machine on the same tile (top 6
   rows only); the tappers are small and mid cell, as the tree is drawn under them.
-- `--write` writes `art-source/placed-machines/<name>.png` and pastes the 25 cells into
-  `placed-machines.png` in place (index 0 transparent). Set `FROZEN = True` after the shape pass
-  (IR15a2); from then the PNGs are the source, edited with px, and `--write` refuses.
+- `--write` wrote `art-source/placed-machines/<name>.png` and pasted the 25 cells into
+  `placed-machines.png` in place (index 0 transparent). FROZEN since the shape pass (IR15a2,
+  2026-12-08): `FROZEN = True`, the 25 PNGs and their sheet cells are the source, edited with px,
+  and `--write` refuses. The script stays as the record of how they were drawn.
+- `hand_ir15a2.py`: the IR15a2 hand pass, kept as a record: named (ramp, step) values set at
+  named pixels of six PNGs, then all 25 cells pasted into `placed-machines.png`. Already applied.
 - `review_ir15.py`: the 25 before (git `HEAD`, or `--ref=<commit>`) and after at 3x on the farm
   green, a row after on a shed floor brown, three machines with `machine-ready` over them, the
   tappers over a trunk strip and the shellfish pots on water, then the 25 at 1x, into
-  `art-source/build/review/ir15a-machines-3x.png` (or `--out=<name.png>`).
+  `art-source/build/review/ir15a-machines-3x.png` (or `--out=<name.png>`; the IR15a2 review is
+  `--out=ir15a2-machines-3x.png`).
 - `placed-machines.json` is never changed.
