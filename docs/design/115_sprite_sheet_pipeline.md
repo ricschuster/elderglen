@@ -2456,3 +2456,19 @@ kept (31 px, 16 wide from row 4 to row 26):
 
 Review: `art-source/build/review/ir15c13-keg.png` (c13 and c12 at 8x, then beside the player at
 8x, 3x and 1x on grass and on a wood floor).
+
+**IR15c14 (2026-12-09): fixes from an independent review of c13** (verdict: approve with small
+fixes), in `art-source/placed-machines/redraw/hand_keg_c14.py`, shape and size unchanged:
+
+- The tap moves down to sit at the disc's bottom: the light fitting on rows 20 and 21 (a dark
+  edge on its left), the two wide spout on row 22 and the tip on row 23. The whole tap is 4 rows
+  and nothing dark reaches row 26; the rim's bottom arc closes where the old spout crossed it.
+- The disc's lower right (rows 20 to 23) moves from `amber` 2 to `amber` 3, so the disc stays a
+  step lighter than the body around it; the `amber` 1 rim is kept.
+- Row 24 is the barrel's underside, darker at the corners, and row 25 stays light as the
+  stand's top rail, so barrel and stand separate.
+- All three hoops step 6, 2, 1, 1 from the middle to the outline.
+- One highlight pixel on the upper left band goes back to base honey.
+
+Review: `art-source/build/review/ir15c14-keg.png` (c14 and c13 at 8x, then beside the player at
+8x, 3x and 1x on grass and on a wood floor).
