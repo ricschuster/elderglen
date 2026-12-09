@@ -2089,3 +2089,27 @@ Still weak: the keg's tap can read a little like a mouth; the worm bin's worm is
 1x; the charcoal kiln dome is flat grey beside the warm machines; the shellfish pots and seed
 maker got only the ramp move (no hand pass); the tappers and sprinklers stay narrower than 14 px
 by design (they sit on a tree or in soil).
+
+## Package IR15b1 (2026-12-08): person-height machines, the plumbing
+
+Owner ruling (2026-12-08): placed machines are 16 wide by 32 tall, like a person, on a one tile
+footprint, drawn from the tile's bottom centre (a machine rises one tile above its own). This
+package is code and sheets only; the art is redrawn in IR15b2.
+
+- **Sheet split:** the 17 machines (`machine-bee-house` to `machine-worm-bin`, not
+  `machine-ready`) moved to `art/placed/placed-machines-tall.png` and `.json`, cell 16 by 32, 16
+  columns by 2 rows. Placeholder art: each old 16 by 16 picture in the bottom half of its cell,
+  the top half transparent. `placed-machines.png` keeps 8 cells (garden pot, `machine-ready`,
+  shellfish pots, sprinklers, tappers) in an 8 by 1 strip with their pixels unchanged. The
+  sources in `art-source/placed-machines/` are untouched. The a2 to a4 redraw scripts there
+  still write the old 25 cell sheet and need updating before IR15b2.
+- **World:** machines already stand from the tile's bottom centre, so the taller picture
+  rises a tile and sorts by its row like a tree. The ready mark over a standing machine
+  (`readyMark` in `farm-draw.ts`: farm machines, casks, indoor machines, the cave dehydrator) is
+  lifted 16 px to the machine's top; tappers, shellfish pots and the lightning rod keep theirs.
+- **Slot fit helper:** `fitIcon(image, key, box)` (`src/scenes/icon-fit.ts`, math in
+  `fitSize` in `core/artsheets.ts`) sets the texture and scales it to fit a square slot whole,
+  keeping aspect, crisp. Used by the backpack slots, its drag icon and worn slots, the toolbar,
+  the chest slots and drag icon, and the gallery shelf and pack cells. Square pictures show as
+  before in the pack and toolbar; the chest and gallery used to keep the scale of their blank
+  placeholder image, and now size to the slot like the pack.
