@@ -1875,3 +1875,26 @@ Still weak: the hoop is a little square at the sides at 3x (six straight rows); 
 are small at 1x; the savage claw reads as a hook or beak rather than a claw at 1x; the sturdy
 band's boss with the hoop can read as a lidded jar; in pairs the B box overhangs the hoop's right
 side by one column.
+
+IR13a3 (2026-12-08): a fix pass on the ring hoop after the coordinator's review of IR13a2 (at 3x
+and 1x the rings read as cups). Review: `art-source/build/review/ir13a3-wear-3x.png` (before at
+`62c42046`). Changes:
+
+- **Hoop:** `BAND` is a round oval, 13 wide (x 1 to 13) and 11 tall (y 5 to 15), no straight side
+  run longer than 3 px; a 2 px band round a 7 by 5 hole (rounded corners) open to the slot. The
+  inner face is dark (step 1) at the back under the setting and on the left, lit (step 3) on the
+  right; the outer face is lit top left, the near front band 2 px with a short glint, shaded bottom
+  right.
+- **Positions:** `BOX` moved up one row to x 4 to 10, y 1 to 7, so the hole below the stone is
+  clear. `PAIR_BAND` is the hoop widened by one column to x 1 to 14 (seam at x 7 and 8 on the near
+  rim), `PAIR_BOXES` A at x 1 to 7 and B at x 8 to 14, y 1 to 7: both boxes sit inside the hoop's
+  width.
+- **Identities:** the vampire fangs are 2 px long; the sturdy band boss is a ridged brass arch
+  wrapping the hoop top, flush with the band, not a lid.
+- Only the 14 ring cells changed in `items-wear.png`; boots and ring box untouched. No `px` hand
+  edits: the PNGs equal the script output. The rewrite ran through an outside call of `build()`,
+  the script's `--write` guard stayed in place, so the script is still FROZEN.
+
+Still weak: on silver the dark inner face is only mid grey (silver's step 1 is its step 2); the
+vampire fangs sit on the pale band top and are faint at 1x; the savage claw still reads more as a
+hook than a claw.
