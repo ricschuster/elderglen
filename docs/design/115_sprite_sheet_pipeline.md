@@ -2386,3 +2386,26 @@ hoops keep their ends a row lower at the sides, as drawn. In
 
 Review: `art-source/build/review/ir15c10-keg.png` (c10, c9 and c7 at 8x, then beside the player
 at 8x, 3x and 1x on grass and on a wood floor).
+
+**IR15c11 (2026-12-09): a tall barrel with staves.** The owner liked c10 even less than c9 and
+ruled for a tall barrel with staves, the approach of the Stardew keg: no front panel, the lid
+seen from above, the tap low. c8 to c10 read as a cabinet because of big flat honey faces with
+faint seams, straight thick hoops that read as shelves, a framed front panel with the tap as a
+door handle, and (c10) a stepped outline like stacked blocks. A new design in
+`art-source/placed-machines/redraw/hand_keg_c11.py`, still 31 px (rows 1 to 31), the IR15c7
+finish kept:
+
+- One barrel curve and no legs: the lid 8 then 12 wide, 14 from row 5, 16 across the belly
+  (rows 10 to 21), 14 from row 22, 12 at rows 29 and 30, the bottom outline on row 31.
+- The lid as an ellipse from above: the back of the rim in shade, the lit lid face inside it,
+  the near rim's inner shadow.
+- Staves: vertical lines every 2 to 3 px (cols 4, 6, 9 at the narrow parts, the outer ones
+  bowing out to col 3 across the belly), mid shade on the lit left, a darker shade in the
+  middle, merging into the 2 px shadow and 1 px reflected light on the right.
+- Four thin hoops, one `stone` 2 line each (lit `stone` 3 ends on the left), their ends a row
+  lower at the sides; the top and bottom hoops sit on the narrow parts.
+- A small tap low on the body (rows 22 to 25) on a plain wood bung plate where the staves
+  stop; two highlight clusters (lid, upper left band).
+
+Review: `art-source/build/review/ir15c11-keg.png` (c11, c10 and c7 at 8x, then beside the player
+at 8x, 3x and 1x on grass and on a wood floor).
