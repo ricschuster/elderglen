@@ -2884,3 +2884,39 @@ house in winter) or `caskWorking` (a job in, not yet Hearthsilver) in `src/core/
 idle and finished machines keep the still and the ready mark. "Glimpse art off" or a missing
 sheet leaves the still. Tested in `tests/machineloop.test.ts`. Review (a farm with a loaded keg,
 cask, dye vat, worm bin and bee house working, and a finished keg still): `art-source/build/review/ir16w-ingame.png`.
+
+**Batch 2 loops (2026-12-09)**, IR16w-b2: the working loops of the cheese press, mayonnaise
+machine, seed maker and oil maker, drawn in `shapes_ir16w.py` on their approved IR16b2 grids
+(imported from `hand_ir16b2.py`, so frame 0 is the finished still), to the keg's round 6 rules:
+the pulse drawn into the frames (`drop` rows, a side bulge of whole repeated pixels up to 2 px a
+side, 20 px cells, nothing resampled), one change a frame, eased `durs` on the 100 ms tick,
+holds at rest and at the peak, the feet on row 31, and the 1 px silhouette rule between every
+pair of consecutive frames. Their code pulse (`PULSE`) is removed. A bulge may now also list the
+still row's columns to repeat (half to a side), for rows whose outline is inset or whose inside
+should widen.
+
+| Machine | Frames | Play order | Time | Moving parts |
+| --- | --- | --- | --- | --- |
+| cheese press | 11 drawn, 20 px | 0 1 2 3 4 5 6 7 8 9 10 0, ms 400 200 100 100 100 200 300 400 200 100 200 300 | 2.6 s | the T handle turns half round (full, 3/4, half, end-on as its lit end, and back) with the thread marks running; the plate presses a pixel down and the wheel loses a row, its dark top corners filling; the press settles a row (row 26 out); the posts bow 1 px, then the wheel and plate widen 2 px (2 px a side at the peak); a drop of whey shows at the wheel's foot and runs down; the plate lifts last |
+| mayonnaise machine | 8 drawn, 20 px | 0 1 2 3 4 5 6 7 6 5 4 3 2 1, ms 300 200 100 100 100 100 200 300 200 100 100 100 100 200 | 2.2 s | the plunger pumps down two rows, the knob ending on the lid; the churn settles two rows (rows 23 and 22 out), interleaved; the body bulges 1 px, then 2 px over the window and hoop two, the window widening, while the cream turns; back the same way |
+| seed maker | 10 drawn, 16 px | 0 to 9, ms 400 100 100 100 200 400 100 100 100 200 | 1.8 s | a shaker: the tin funnel jiggles a pixel right, the box shivers down a row (row 24 out), the funnel a pixel left, a seed shows in the slot, the tray's seeds jostle; again, and they shuffle back |
+| oil maker | 11 drawn, 20 px | 0 1 2 3 4 5 6 7 8 9 10 2 1, ms 400 200 100 100 100 200 300 400 200 100 100 200 300 | 2.7 s | breathes like the keg: rows 20 then 27 out, the box bulging 1 px, then 2 px centred on the nozzle; the oil sloshes up the flask's left and right sides; the bead stretches at the nozzle, hangs bright at the peak, falls down the strap on the way out and forms again |
+
+Particles: none for the four (spare); the whey and the oil bead are drawn, as the keg's tap
+bead is, since particles only rise.
+
+Judgement calls: the seed maker does not ferment, so it shivers a row and has no bulge (and
+stays in a 16 px cell). The cheese press's bulge widens its inside (the wheel and plate) rather
+than only the posts, so the squash reads as the cheese pressed flat. The handle's end-on frame
+is its lit end face over an outline row, so it reads as the bar pointing at the viewer and not
+as the top of the screw. The oil maker's 2 px bulge first ran down to the strap and made the
+box bottom heavy; it is centred on the nozzle rows instead (2 px over 5 rows at the peak, the
+underside tapering to none). The mayonnaise window widens with the churn, so the cream reads as
+squeezed at the low point.
+
+Review: `art-source/build/review/ir16w-loops-batch2.gif` (a farm corner at 3x on grass with
+ground shadows: the player, 3 cheese presses, 3 mayonnaise machines, 3 oil makers and 3 seed
+makers, each at its own tile phase and speed, 5 s) and
+`art-source/build/review/ir16w-loops-batch2.png` (each loop's frames at 4x on a light floor,
+named, with the play order and timing). Not exported yet: the `--export` list is unchanged
+until the owner looks at the GIF.
