@@ -14,3 +14,5 @@
   floor, a row after on the farm green beside a farm stone and boulder, then the 11 at 1x, into
   `art-source/build/review/ir14a-rocks-3x.png` (or `--out=<name.png>`).
 - `nature-rocks.json` is never changed.
+- `rock-coal.png` was hand edited in IR14a3 (2026-12-08): the PNG now differs from what
+  `draw_rocks.py` draws; the PNG is the source.

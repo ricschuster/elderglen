@@ -1967,3 +1967,6 @@ green beside the farm stone and boulder, then 1x).
 Still weak: the three coal chunks with glints can read a little like a face at 3x; the stone node's
 crack is faint at 1x; the iron's lower blotch is small; the geode's top face is plain (a bun more
 than a crust); all three `ROUND` nodes share one silhouette.
+
+IR14a3 (2026-12-08): hand fix on `rock-coal`: the three small chunks became two big connected
+black `sage` masses with a mid facet and `silver` glints, the rock a step darker; review `ir14a3-rocks-3x.png`.
