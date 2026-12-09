@@ -2564,3 +2564,20 @@ Judgement call: the box face is flat, so no form shadow or reflected light; it m
 
 Review: `art-source/build/review/ir16b1-batch1.png` (the c14 keg and the four at 8x on a light
 floor, then the keg, the player and the four at 3x and 1x on grass and on a wood floor).
+
+**IR16b1 fixes (2026-12-09)**, from an independent review (approved all four with fixes), one
+pass in the same script:
+
+- Cask: the wood moves one step down every ramp (base `hair` 3, form shadow `amber` 0, lit chime
+  `hair` 4) so it reads as the approved dark cask. The lid is a flat dark disc (`amber` 0, seams a
+  step lighter) inside the lit chime. The lit runs of the hoops are 4 px, and the lit half of the
+  staves is one smooth gradient.
+- Dye vat: the row under the back rim is dye in shade, so the handle just dips in and no longer
+  reads as a purple bow; the glint moves to the next row. One drip is left on the right of the
+  rim, and the 2 px form shadow carries down the top section.
+- Worm bin: back to the owner-approved green rib (a lit `crop` 4 row over a `crop` 2 line, ends a
+  row lower), replacing both iron bands. The paint has one seam per zone instead of pinstripes,
+  and the highlight is a 2 by 2 cluster at the upper left. The iron lid grip stays.
+- Bee house: a handhold on each box (a shade dash over a lit row), a lit top edge on the lower
+  box, the entrance slot one row lower with a lit landing board and its shadow, and an eave
+  fringe lit on the left and shaded on the right, with three straws hanging onto the box.
