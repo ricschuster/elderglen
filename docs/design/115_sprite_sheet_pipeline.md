@@ -1942,3 +1942,28 @@ facet and lumpiness would help; the hard rock's cracks vanish on its dark front 
 plum; the geode's opening reads as a cut bowl more than a cracked crust (wants a jagged crack); coal
 seams are faint at 1x; the diamond is small and reads grey white at 1x; quartz's side points are
 thin. Then set `FROZEN = True` in the script.
+
+Package IR14a2 (2026-12-08): the shape pass on the 11 mine rock nodes. Review:
+`art-source/build/review/ir14a2-rocks-3x.png` (IR14a before, after on the cave floor and the farm
+green beside the farm stone and boulder, then 1x).
+
+- **Bodies:** the polygon loaves replaced by three hand maps in `stone` (step 4 top face, step 3,
+  2 and 1 bands, outline step 0 dropped to step 3 on the top left rim, a `cream` glint):
+  `ROUND` a high left shoulder, a notch and a lower right shoulder; `WIDE` a high mass right of
+  centre and a low left lump; `TALL` a lump leaning left with a ledge on its right. About 13 to 14
+  tall, 14 to 15 wide, the lit top left face a third of the body, the shadow at the bottom right.
+- **Ores:** iron three `hair` rust blotches with a light pixel (no stripes); coal three glossy
+  near black chunks (`stone` 0, a `silver` top edge, a `linen` and `silver` glint) on the normal
+  body; diamond a bigger white stone (`linen` and `glass`) on a dimmed body with a `linen` cross
+  glint and an `azure` sparkle; copper, gold, Hearthsilver and gem re-placed on the new bodies, the
+  front ones a step darker.
+- **Own shapes:** hard rock a full cell block in `shoal` (cool blue grey, outline `silver` 0) with
+  a lit top face, a dark right face and a broken top corner, one jagged crack with a `shoal` 4 lip
+  and a short one on the right; the geode a bumpy `timber` crust with a jagged crack across it,
+  `root` purple crystal glinting only inside; quartz three `glass` points two to three px thick
+  with a lit and a shadow side (`point()`).
+- `draw_rocks.py` is FROZEN: the 11 PNGs and their cells are the source.
+
+Still weak: the three coal chunks with glints can read a little like a face at 3x; the stone node's
+crack is faint at 1x; the iron's lower blotch is small; the geode's top face is plain (a bun more
+than a crust); all three `ROUND` nodes share one silhouette.
