@@ -2297,3 +2297,26 @@ player). Rules added:
   the middle higher up; no flat lighter or darker blocks that read as a door panel.
 - **Domed top and bulge:** the top steps 6, 10, 14, 16 wide, and the outline steps in a pixel at
   the top and bottom of the sides, so the body is widest in the middle.
+
+## Package IR15c7 (2026-12-08): the keg locked as the style key
+
+Two polish items on IR15c6 in `art-source/placed-machines/redraw/hand_keg_c7.py`: the middle
+hoop gets the top hoop's light row (`stone` 3, row 10), and the upper stave seams are a shade
+step (`amber` 3), not a shine. Review: `art-source/build/review/ir15c7-keg.png` (c7, c6, c4 at
+8x, then 3x, 1x and beside the player). The keg is now locked; the other 16 tall machines follow
+this style key (it replaces the IR15c1 to IR15c6 rules where they differ):
+
+- **Wood:** honey on `hair` 5 as the base, `amber` 3, 2 and 1 for the shade, `amber` 4 only for
+  two or three small highlight clusters (2 to 3 px) top left. Seams are a shade step, faint,
+  leaning with the form.
+- **Metal:** neutral `stone`: a `stone` 2 line under a `stone` 3 light row (bands, hoops),
+  `stone` 1 for the darkest metal (a tap's shade and tip). No blue ramps.
+- **Outline:** one closed `timber` 0 line, the darkest value in the sprite, darker than any
+  inner line.
+- **Light and shadow:** lit from the top left; each face one smooth gradient, no blotches or
+  pillowing; a 2 px form shadow and a 1 px reflected light down the right side of round bodies;
+  a front face sits in front (a step lighter, the side above it a step darker, a shadow under
+  its top edge).
+- **Silhouette:** bulging (a domed top stepping 6, 10, 14, 16 wide, the sides widest in the
+  middle), at least two hoops or bands arching with the form, and supports open between the
+  legs (lit outer faces, darker inner faces), so the shape reads at 1x on grass and on a floor.
