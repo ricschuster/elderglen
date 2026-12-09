@@ -2581,3 +2581,25 @@ pass in the same script:
 - Bee house: a handhold on each box (a shade dash over a lit row), a lit top edge on the lower
   box, the entrance slot one row lower with a lit landing board and its shadow, and an eave
   fringe lit on the left and shaded on the right, with three straws hanging onto the box.
+
+**Owner approved IR16b1 with its fixes, 2026-12-09:** the cask, dye vat, worm bin and bee house
+are finished. Review images now stand every sprite on the game's ground shadow
+(`art-source/placed-machines/redraw/review_shadow.py`, mirroring `src/core/shadow.ts`).
+
+## Working loops for the tall machines (owner, 2026-12-09)
+
+The owner noted that Stardew's machines move while they work (the keg and the cask for sure).
+Rulings:
+
+- **Every tall machine gets a working loop** (owner chose this over Stardew's set, which is not
+  checked): 2 to 4 frames that show what it does, for example bubbles in the keg and cask,
+  smoke from the kiln, a glow in the furnace, bees at the bee house, a turning grindstone, the
+  loom's beater. Idle machines stay on the still frame; the ready mark is unchanged.
+- **Drawn now, per batch:** first one shape round for all 17 loops (one review sheet, like
+  IR16a, one owner look); then a frame pass for the keg and batch 1, and batches 2 to 4 draw
+  their still and working frames together, so each machine is finished once.
+- The loop changes only a small part of the sprite (the moving bit); outline, silhouette and
+  height stay those of the still frame, so the machine never jumps.
+- Not built yet: the sheet cells for the frames and the renderer playing the loop while a
+  machine works (`src/scenes/farm-draw.ts`, where the ready mark is drawn). Plan that
+  plumbing with the frame pass.
