@@ -2785,3 +2785,20 @@ consecutive frames. The module docstring now describes the current rules.
 **Owner approved IR16w round 6 for the keg and batch 1, 2026-12-09:** the loops, the drawn pulse
 and bulge, the particles and the out-of-step phases are kept for this art pass (a later pass
 may revisit them). Next: the code package that plays them in the game.
+
+## Package IR16w-A (2026-12-09): working loops, export and timing
+
+Built: `shapes_ir16w.py --export` (art-source/placed-machines/redraw) writes
+`art/placed/placed-machines-working.png` and `.json` for the five approved machines only (keg,
+cask, dye vat, worm bin, bee house; the other 12 wait for their stills). Cells are 20 by 32, 16
+to a row, `home` palette, a 16 px frame centred in its cell and the feet on row 31. Names are
+`machine-<id>-work-<n>` for drawn frame n, frame 0 the still frame, so playback never switches
+sheets (39 frames). `src/content/machine-loops.json` has, per machine, `frames`, `order` (the
+play order), `durs` (ms per played frame, expanded to a list), `cellWidth` (20) and `particles`
+(the PARTICLES spec with RGB colours; spawn points moved +2 px in x, from the 16 px spot to cell
+pixels). `src/core/machineloop.ts` (pure, tested in `tests/machineloop.test.ts`) has
+`tileHash(tx, ty)`, the round 4 formula with murmur3's finaliser, matching the Python
+`tile_hash`; `loopPhase` is `hash mod loop_ms` and `loopSpeed` is `0.9 + 0.2 * ((hash >> 8) &
+255) / 255`; `loopFrame(loop, timeMs, tx, ty)` plays from `phase + timeMs * speed` through
+`order` with `durs`, and `loadMachineLoops` validates the JSON. No scene code changed; package B
+wires playback and particles into the game.
