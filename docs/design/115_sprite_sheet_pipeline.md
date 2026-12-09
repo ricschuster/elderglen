@@ -2586,6 +2586,48 @@ pass in the same script:
 are finished. Review images now stand every sprite on the game's ground shadow
 (`art-source/placed-machines/redraw/review_shadow.py`, mirroring `src/core/shadow.ts`).
 
+## Package IR16b2 (2026-12-09): tall machines batch 2
+
+The second finish batch on the approved IR16a shapes, each grid drawn by hand (one character per
+pixel) in `art-source/placed-machines/redraw/hand_ir16b2.py`, to the IR15c7 finish and the c14
+keg lessons. All four use the keg's honey wood (base `hair` 5, `amber` 3 to 1 for the shade,
+`amber` 4 for highlight clusters) and its `stone` iron, with one shared key. The script writes the
+four PNGs in `art-source/placed-machines/tall/` and pastes only their cells into
+`art/placed/placed-machines-tall.png`. Silhouettes, ideas and heights are as approved; feet on
+row 31.
+
+**Built, cheese press (29 px).** A T handle of lit iron (`stone` 4 at its left end) with rounded
+ends, the screw drawn as alternating lit and dark rows for its thread, a crossbeam with a lit top
+and a mid tone front (not a dark band), and two round posts (lit left face, `amber` 1 form shadow
+and reflected light on the right). The press plate has a lit top over a darker underside. The
+cheese wheel on the `cream` ramp (4 to 1): a lit top face upper left, a darker rind below, its
+corners left as the dark back of the press so it reads round. The base box has a lit top edge,
+plank seams as shade steps, a darker underside and the keg's corner legs, short. Judgement call:
+the cheese stays on `cream` as in IR16a, so it reads pale rather than yellow.
+
+**Built, mayonnaise machine (27 px).** The plunger knob and rod in iron, a lid with a lit top and
+a lip, then one shadow row on the body under the lid. Hoop one steps 6, 2 on the narrow upper
+body; hoop two steps 6, 2, 1 on the wider body. The round window is an outlined octagon with wood
+at its corners: one row of `glass` above the cream, the cream lit upper left (`cream` 4) and in
+shade lower right (`cream` 1). Stave seams as shade steps, a darker underside, two short legs.
+
+**Built, seed maker (22 px).** Judgement call: the funnel is tin (`stone`) rather than honey wood,
+as a wooden cone read oddly; seen from above, seeds in its dark mouth, a highlight at the cone's
+upper left. The box has a lit top edge and one seam. The seed tray: a shade row for the slot (an
+outline there read as a framed mail slot at the first look), seeds of `gold` 4 and 3 and `wall`
+2, a lit lip and its shadow on the box. Darker underside, two short legs.
+
+**Built, oil maker (22 px).** The flask: a cork, a `glass` shoulder, then oil on `gold` (4 to 1)
+with a two pixel glass glint and a lit cluster upper left, rows 1, 3, 5, 5, 5, 3 wide so it reads
+round at 1x. The small iron funnel beside it shows a dark mouth and a stem into the box. The box
+has the 2 px form shadow and reflected light, seams at cols 5 and 10, and a short spout in the
+keg's manner (a light fitting, a dark spout two wide, a one pixel tip). Darker underside, the
+keg's corner legs, short.
+
+Review: `art-source/build/review/ir16b2-batch2.png` (the c14 keg and the four at 8x on a light
+floor, then the keg, the player and the four at 3x and 1x on grass and on a wood floor, every
+sprite on its game ground shadow).
+
 ## Working loops for the tall machines (owner, 2026-12-09)
 
 The owner noted that Stardew's machines move while they work (the keg and the cask for sure).
