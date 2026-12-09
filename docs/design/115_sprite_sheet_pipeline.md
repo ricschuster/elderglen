@@ -2628,6 +2628,27 @@ Review: `art-source/build/review/ir16b2-batch2.png` (the c14 keg and the four at
 floor, then the keg, the player and the four at 3x and 1x on grass and on a wood floor, every
 sprite on its game ground shadow).
 
+**IR16b2 fixes (2026-12-09)**, from an independent review (approved all four with fixes; all in
+one honey wood the batch read as one block), one pass in the same script, each machine with its
+own key for the wood characters:
+
+- Cheese press: keeps the keg's honey as the batch's anchor. The cheese moves from `cream` to
+  `gold` (4 lit, 3 rind, 2 and 1 shade, one `cream` 4 glint) so it reads as cheese at 1x and not
+  as the mayonnaise's cream. Its four corners are the dark back instead of wood, so the opening
+  reads as a press with a wheel in it rather than a framed panel. The frame itself stays: it is
+  the approved posts, plate and base, not a door panel.
+- Mayonnaise machine: chestnut, one step darker than the honey (base `hair` 4, `hair` 5
+  highlights, `amber` 2, `hair` 3 and `amber` 1 for the shade). The window drops the `glass` row
+  and the brown `cream` 1: cream on `cream` 4 and 3 with one `glass` 3 glint and one `cream` 2
+  pixel of shade, so it reads cream, not grey.
+- Seed maker: painted barn red on the `cloth` ramp (3 base, 4 highlight, 2, 1 and 0 for the
+  shade), so it no longer twins the oil maker; the gold seeds and the tin funnel read on it. The
+  tin funnel is kept: a metal hopper reads better than a wooden cone.
+- Oil maker: dark walnut (base `post` 3, `post` 2 to 0 for the shade, `siding` 5 highlights), so
+  the gold flask and the iron stand out. The keg style T tap becomes a small iron nozzle with a
+  bead of gold oil under it, so the two are not confused at 1x. A lit iron strap with its shadow
+  under it breaks the large plain front.
+
 ## Working loops for the tall machines (owner, 2026-12-09)
 
 The owner noted that Stardew's machines move while they work (the keg and the cask for sure).
