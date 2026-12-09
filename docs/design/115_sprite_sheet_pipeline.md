@@ -2163,3 +2163,41 @@ A hand fix on two of the 17 tall machines, in `art-source/placed-machines/redraw
   above: a 14 by 6 top face lit top left with one furrow, a dark centre hole holding a short
   wooden axle stub, and a 3 px side band, sitting on the wooden base. The machine is now 23 px
   tall. Gold drip and cup kept.
+
+## Package IR15c1 (2026-12-08): the keg, the style key for the tall machines
+
+The owner rejected the IR15b machines ("certainly not done"): thin straight pillars, flat three
+band shading, no texture, a weak outline and pastel colours, with a generated look. The keg is
+now drawn truly by hand, one character per pixel, in
+`art-source/placed-machines/redraw/hand_keg_c1.py` (a 16 by 32 grid and a legend of home
+palette (ramp, step) values, no shape kit), which writes `tall/machine-keg.png` and pastes only
+the keg cell into `placed-machines-tall.png`. Review: `art-source/build/review/ir15c1-keg.png`
+(new and old at 8x and 3x, at 1x on grass and on a shed floor, at 3x beside the player). The
+other 16 machines follow these five rules, measured on the keg:
+
+1. **Fat and heavy.** 16 px wide at the belly (rows 13 to 23 of 32), 14 px at the bands under
+   the lid and over the foot, 12 px at the lid's far rim and at the foot: narrower by 1 to 2 px
+   each side, stepped every few rows so the body bulges. 29 rows tall (rows 3 to 31), flat foot
+   on the bottom row.
+2. **Round shading, many values.** The wood uses 8 values (seven wood steps and one `cream` 4
+   shine) across the body: dark at both side edges, the light column 2 to 3 px left of centre
+   (columns 5 and 6), the right third two to four steps darker than the left third. Base row,
+   columns 1 to 14: `3 4 2 6 7 8 5 6 6 3 4 3 1 2`. A shade row (one or two steps darker) under
+   each band.
+3. **Texture.** Stave seams every 3 to 4 px as pixels two steps darker than the stave, broken
+   (the seam lightens or shifts by a pixel every few rows), plus single darker grain pixels; no
+   flat run of more than 3 px of one value in a row on the staves (only the lit near chime
+   and the foot shade have one).
+4. **One unbroken outline.** Every pixel on the silhouette edge is `timber` 1, a dark warm
+   brown (checked in the script's look: no edge pixel of another colour). Bands stop inside it.
+   `amber` 0 was tried and read too red. Small parts on the front (the tap, the cup) take the
+   same outline so they read on the lit wood, with a 1 px cast shadow (`amber` 1) on their right.
+5. **Deep, rich ramps from the palette.** Wood, dark to light: `soil` 2, `amber` 1, `wall` 2,
+   `amber` 2, `wall` 3, `amber` 3, `wall` 4, `amber` 4 (the richest warm steps, mixed across
+   two ramps; `hair` 2 read too red as the deepest step). Iron bands: two rows, a lit row
+   (`stone` 3 left of centre, `stone` 2, `stone` 1 to the right) over a dark row (`stone` 1 with
+   a little `stone` 2). Brass: `gold` 1 to 4. No new palette entry was needed.
+
+The keg's own parts: a round lid seen from above (lit far chime, the head in its shadow, a
+wooden plug, a lit near chime), three iron bands, a brass tap low on the front (T key, spigot,
+spout, one drip) over a small brass cup with beer inside.
