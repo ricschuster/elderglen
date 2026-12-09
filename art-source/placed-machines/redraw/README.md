@@ -57,3 +57,10 @@ each hand script's main exit), as the old 25 cell layout would break both sheets
   lifted 16 px, then the 17 at 1x and 2x beside the tool icons, into
   `art-source/build/review/ir15b2-machines-3x.png` (or `--out=<name.png>`).
 - `placed-machines-tall.json` is never changed.
+
+## The style key (IR15c1)
+
+- `hand_keg_c1.py`: the keg drawn truly by hand at 16 by 32 (one character per pixel, a legend
+  of home palette values, no kit), the style key the other tall machines follow (note 115,
+  IR15c1). Writes `tall/machine-keg.png` and pastes only the keg cell; `--review` renders
+  `art-source/build/review/ir15c1-keg.png`. Edit the grid and rerun.
