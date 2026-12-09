@@ -2348,3 +2348,21 @@ Redrawn by hand in `art-source/placed-machines/redraw/hand_keg_c8.py` (c7 kept a
 
 Review: `art-source/build/review/ir15c8-keg.png` (c8 and c7 at 8x, both beside the player at 8x,
 3x and 1x on grass and on a wood floor). The other tall machines follow this size rule.
+
+**IR15c9 (2026-12-09), a fix pass from an independent review** (c8 read as a cabinet at 1x and
+3x), in `art-source/placed-machines/redraw/hand_keg_c9.py`, the 31 px height kept:
+
+- The bulge is back: rows 2 to 4 and 24 to 28 are 14 wide, the full 16 only from row 5 to row
+  23, the top and bottom hoop ends moved in to match.
+- The lid is two rows of wood (rows 2 and 3) with the top hoop under it (rows 4 and 5), so the
+  top no longer reads as a grey cap.
+- The front end loses its iron side rim (a shade step at the sides) and its square corners
+  (wood at rows 14 and 23, cols 2 and 13), so it reads as a lighter face, not a door.
+- The dark band over the end is broken up: row 12 back to the base with only the seams in
+  shade, row 13 a mid shade, one shadow row (14) under the end's top edge.
+- Three highlight clusters (lid, upper body, front end); the 2 px shadow and 1 px reflected
+  light run down the whole right side; the legs stay within cols 1 to 14.
+- The hoop curvature direction is unchanged, for the owner to rule on.
+
+Review: `art-source/build/review/ir15c9-keg.png` (c9, c8 and c7 at 8x, then beside the player
+at 8x, 3x and 1x on grass and on a wood floor).
