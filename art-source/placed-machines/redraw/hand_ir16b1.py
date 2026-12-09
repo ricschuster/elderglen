@@ -40,15 +40,16 @@ HONEY = {
     "c": ("stone", 3),   # iron, the lit part of a hoop
 }
 
-# Cask: a darker, redder wood than the keg, one step down the ramps.
+# Cask: a dark, red wood, two steps below the keg (IR16b1 fixes).
 CASK_KEY = {
     "O": ("timber", 0),
-    "1": ("hair", 2),    # the darkest wood, the underside
-    "2": ("amber", 1),   # form shadow
-    "3": ("hair", 3),    # shade, reflected light, seams in the mid zone
-    "m": ("amber", 2),   # mid shade, seams in the lit zone
-    "4": ("hair", 4),    # base
-    "H": ("amber", 3),   # highlight clusters
+    "1": ("hair", 1),    # the darkest wood, the underside
+    "2": ("amber", 0),   # form shadow, the recessed lid
+    "3": ("hair", 2),    # shade, reflected light, seams in the mid zone
+    "m": ("amber", 1),   # mid shade, seams in the lit zone
+    "4": ("hair", 3),    # base
+    "h": ("amber", 2),   # the smaller highlight pixel
+    "H": ("hair", 4),    # highlight clusters, the lit chime
     "a": ("stone", 2),
     "c": ("stone", 3),
 }
@@ -60,28 +61,28 @@ CASK = [
     "................",  # 3
     "...OOOOOOOOOO...",  # 4  the lid seen from above: 10, 12, then 14 wide
     "..O4HH44444m3O..",  # 5  the back chime, lit; highlight cluster one
-    ".O432232232223O.",  # 6  the recessed lid, darker at the back, board seams at 6 and 9
-    ".O44m3m33m3m23O.",  # 7  the lid's front; the chime curves in at the corners
+    ".O422232232223O.",  # 6  the recessed lid, a dark disc, board seams at 6 and 9
+    ".O4433233233m3O.",  # 7  the lid's front; the chime curves in at the corners
     ".O4444444m3223O.",  # 8  the front chime, lit
-    "O444cccaaaaa223O",  # 9  hoop one: a flat 8 px middle, lit stone 3 on the left
-    "O4ccm4mm3mm3aa3O",  # 10 steps 8, 2, 1 down to the outline; seams at 4, 8, 11
-    "OcHHm4mm3mm322aO",  # 11 highlight cluster two on the upper left of the body
-    "O4H4m4mm3mm3223O",  # 12 2 px form shadow and 1 px reflected light down the right
-    "O444m4mm3mm3223O",  # 13
-    "O444m4mm3mm3223O",  # 14
-    "O444m4mm3mm3223O",  # 15
-    "O444cccaaaaa223O",  # 16 hoop two
-    "O4ccm4mm3mm3aa3O",  # 17
-    "Oc44m4mm3mm322aO",  # 18
-    "O444m4mm3mm3223O",  # 19
-    "O444m4mm3mm3223O",  # 20
-    "O444m4mm3mm3223O",  # 21
-    "O444m4mm3mm3223O",  # 22
-    "O444cccaaaaa223O",  # 23 hoop three
-    "O4ccm4mm3mm3aa3O",  # 24
-    "Oc44m4mm3mm322aO",  # 25
-    "O444m4mm3mm3223O",  # 26
-    "O4m4m4mm3mm3223O",  # 27 the lower body a little darker
+    "O444ccccaaaa223O",  # 9  hoop one: a flat 8 px middle, lit stone 3 on the left
+    "O4ccm4443mm3aa3O",  # 10 steps 8, 2, 1 down to the outline; seams at 4, 8, 11
+    "OcHHm4443mm322aO",  # 11 highlight cluster two on the upper left of the body
+    "O4h4m4443mm3223O",  # 12 2 px form shadow and 1 px reflected light down the right
+    "O444m4443mm3223O",  # 13
+    "O444m4443mm3223O",  # 14
+    "O444m4443mm3223O",  # 15
+    "O444ccccaaaa223O",  # 16 hoop two
+    "O4ccm4443mm3aa3O",  # 17
+    "Oc44m4443mm322aO",  # 18
+    "O444m4443mm3223O",  # 19
+    "O444m4443mm3223O",  # 20
+    "O444m4443mm3223O",  # 21
+    "O444m4443mm3223O",  # 22
+    "O444ccccaaaa223O",  # 23 hoop three
+    "O4ccm4443mm3aa3O",  # 24
+    "Oc44m4443mm322aO",  # 25
+    "O444m4443mm3223O",  # 26
+    "O4m4m44m3mm3223O",  # 27 the lower body a little darker
     "O4mmmmm3mm32223O",  # 28
     ".Omm3mm3m33223O.",  # 29 the bottom chime curving in
     ".O332322222211O.",  # 30 the underside, the darkest wood
@@ -110,10 +111,10 @@ DYE_VAT = [
     ".........O4mO...",  # 10
     "..OOOOOOO4mOOO..",  # 11 the back rim's edge, the handle in front of it
     ".O444444O4Om33O.",  # 12 the back rim seen from above
-    ".O4XLPQOmOQQQmO.",  # 13 the dye: shade by the left rim, a glint, the handle going in
-    ".O4XQQPXPQQQQmO.",  # 14 ripples where the paddle enters the dye
-    ".O4HH444Q44Qm3O.",  # 15 the front rim, lit, highlight cluster, two dye stains
-    ".O44m4mmQm3X23O.",  # 16 the stains run down the rim; seams at 4 and 8
+    ".O4XXXXXmXXXXmO.",  # 13 the dye in shade under the back rim, the handle dipping in
+    ".O4PLPQXQQQQQmO.",  # 14 the dye with a glint on the left
+    ".O4HH44444mQ23O.",  # 15 the front rim, lit, a highlight cluster, one dye stain
+    ".O44m4mm3m3X23O.",  # 16 the stain runs down; the form shadow carried down the right
     ".O44mccaaaa223O.",  # 17 hoop one: 6, 2, 1 down to the outline
     ".O4cc4mm3m3aa3O.",  # 18
     ".Oc4m4mm3m322aO.",  # 19
@@ -158,20 +159,20 @@ WORM_BIN = [
     ".OEEYEEMMMMNNMO.",  # 12
     ".OEEEEEEMMMNNMO.",  # 13 the lid's lip catching the light
     ".OMMNMMNNNNKKNO.",  # 14 the shadow under the lip
-    "OOEYMEMNMMNKKNOO",  # 15 the side grips, cleats standing out 1 px; cluster two
-    "OEMYMEMNMMNKKNMO",  # 16 board seams at 4 and 7 as shade steps
-    "OMNEMEMNMMNKKNNO",  # 17 the cleats' shadow falls on the bin
-    ".OMEMEMNMMNKKNO.",  # 18 2 px form shadow and 1 px reflected light down the right
-    ".OEEMccaaaaKKNO.",  # 19 iron band one: 6, 2, 1 down to the outline
-    ".OEccEMNMMNaaNO.",  # 20
-    ".OcEMEMNMMNKKaO.",  # 21
-    ".OEEMEMNMMNKKNO.",  # 22
-    ".OEMMEMNMMNKKNO.",  # 23
-    ".OMEMMMNMMNKKNO.",  # 24
-    ".OEMMccaaaaKKNO.",  # 25 iron band two
-    ".OEccMMNMMNaaNO.",  # 26
-    ".OcMMMMNMMNKKaO.",  # 27
-    ".OMMNMMNNMNKKNO.",  # 28
+    "OOEEMEEMNMMKKNOO",  # 15 the side grips, cleats standing out 1 px
+    "OEMEMEEMNMMKKNMO",  # 16 one seam in the lit half (col 4), one in the mid zone (col 8)
+    "OMYYMEEMNMMKKNNO",  # 17 highlight cluster two, 2 by 2
+    ".OYYMEEMNMMKKNO.",  # 18 2 px form shadow and 1 px reflected light down the right
+    ".OEEMEEMNMMKKNO.",
+    ".OEEMEEMNMMKKNO.",  # 20
+    ".OEYEEEEEEEMMNO.",  # 21 the green rib: a lit row
+    ".OYNNNNNNNNNNMO.",  # 22 over a shade line, the ends a row lower
+    ".ONEMEEMNMMKKKO.",  # 23
+    ".OEEMEEMNMMKKNO.",  # 24
+    ".OEEMEEMNMMKKNO.",
+    ".OEEMEEMNMMKKNO.",  # 26
+    ".OEEMEEMNMMKKNO.",  # 27
+    ".OEEMEEMNMMKKNO.",  # 28
     ".ONMNNNNNKKKKNO.",  # 29 the underside, darker
     ".OOENOOOOOOKNOO.",  # 30 two low feet, lit outer and darker inner faces
     "..OOOO....OOOO..",  # 31
@@ -195,19 +196,19 @@ BEE_HOUSE = [
     "..OTTtTTtttvuO..",  # 6
     ".OTTtTTttuttvuO.",  # 7
     "OTtTTtTTttuttvuO",  # 8  the eave, 16 wide
-    "OuvuuvuuvuvvuvvO",  # 9  the ragged straw ends of the eave
-    ".Ommmmmmmmm332O.",  # 10 the box in the eave's shadow
+    "OutuututuvuuvuvO",  # 9  the ragged straw ends, lit left, shaded right
+    ".Omummmummmu32O.",  # 10 the box in the eave's shadow, a few straws hanging
     ".O4HH44444mmm3O.",  # 11 highlight cluster two
-    ".O4H444444mmm3O.",  # 12
-    ".O44444444mmm3O.",  # 13
+    ".O4H4mmm44mmm3O.",  # 12 the upper box handhold, a dash over a lit row
+    ".O444HHH44mmm3O.",  # 13
     ".O44444444mmm3O.",  # 14
     ".Ommmmmmmm3332O.",  # 15 the seam between two boxes, a faint shade step
-    ".O44444444mmm3O.",  # 16
-    ".O44444444mmm3O.",  # 17
-    ".O4444OOOO4mm3O.",  # 18 the entrance slot
-    ".O44444444mmm3O.",  # 19
-    ".O44444444mmm3O.",  # 20
-    ".O44444444mmm3O.",  # 21
+    ".OHHHHHHH4mmm3O.",  # 16 the lower box's lit top edge
+    ".O444mmm44mmm3O.",  # 17
+    ".O444HHH44mmm3O.",  # 18 the lower box handhold
+    ".O4444OOOO4mm3O.",  # 19 the entrance slot
+    ".O44HHHHHHHmm3O.",  # 20 the landing board
+    ".O44mmmmmmmmm3O.",  # 21 its shadow
     ".Om33333333222O.",  # 22 the underside, darker
     ".OO42OOOOOO23OO.",  # 23 the bottom edge between the legs
     "..O42O....O23O..",  # 24 two legs, lit outer and darker inner faces
