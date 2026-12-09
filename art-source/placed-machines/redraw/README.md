@@ -77,3 +77,7 @@ each hand script's main exit), as the old 25 cell layout would break both sheets
   through the end's bottom edge, a cradle with two open legs, the `amber` ramp only and a
   `timber` 0 outline. The current keg; c1 to c3 are the record (rerunning any would overwrite
   it). `--review` renders `art-source/build/review/ir15c4-keg.png` (c4, c3, c2 at 8x).
+- `hand_keg_c5.py`: the IR15c5 palette pass on the c4 keg (note 115): neutral `stone` iron,
+  one hoop, honey wood on `hair` 5 with two `amber` 4 highlights, a rounder dome, curved legs.
+  The current keg; c1 to c4 are the record (rerunning any would overwrite it). `--review`
+  renders `art-source/build/review/ir15c5-keg.png` (c5, c4, c3 at 8x).
