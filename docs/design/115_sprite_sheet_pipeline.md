@@ -257,6 +257,10 @@ rules:
 
 Check each icon at 1x and 3x on the slot colour beside its neighbours; it must read alone at 1x.
 
+World objects that double as icons (placed machines, IR15a4) match the icons' finish: the full
+value range (a near white shine down to the darkest outline step), one cream shine on the main
+shape's lit corner, and clean saturated ramps (wood on `hair`, iron on the bright `silver` steps).
+
 Redraw packages, one agent at a time (Opus: a redesign of the whole look):
 
 - **RT1 the main tools:** axe, hoe, pickaxe and watering can with their tiers (t1 to t4),
@@ -2056,3 +2060,32 @@ the farm green).
   post and copper spout are gone.
 
 Still weak: the oil maker's cup is small and sits tight against the base.
+
+Package IR15a4 (2026-12-08): a style match of the 25 placed machines to the redrawn item icons'
+finish (the owner: the machines were less polished than the icons), in
+`redraw/hand_ir15a4.py` (reads the PNGs at the IR15a3 commit, so a rerun gives the same result;
+all 25 pasted into `placed-machines.png`, index 0 transparent). Review:
+`art-source/build/review/ir15a4-machines-3x.png` (16 icons over 16 machines at 6x, the 25 before
+and after at 3x, then the 25 and the icons at 1x).
+
+- **Ramps:** wood (`siding`), frames (`post`) and wicker (`thatch`) moved onto `hair`, the tool
+  handles' orange brown, with the lit face on steps 4 and 5 and the outline on step 0; the bee
+  house hive stays pale on `cream` steps; iron lifted onto `silver` 4 and 5 (the recycler a step
+  more); furnace brick moved from `roof` to `fruit` with `fruit` 1 mortar.
+- **Finish:** an outer corner pixel of every block 3 px or more each way cleared (no hard
+  rectangles); a rim light (the face pixel just inside the outline on the top and left edges one
+  step up); one crisp `cream` 4 shine of 1 or 2 px per machine on the lit top left (the
+  preserves jar, crystalarium and light tapper already had one).
+- **Redrawn whole:** keg an upright bulging barrel (13 to 15 px wide) with stave seams on the lit
+  half, a left to right gradient, two bands lit on the left and a gold tap; charcoal kiln one
+  smooth dark stone dome with a vent and one glowing arched mouth; oil maker a bigger millstone, a
+  lit base and the cup clear of it; dehydrator a 14 px cabinet with one dark window of four big
+  slices.
+- **Simplified:** geode crusher jaws one dark slot with a pale tooth row; loom's doubled side
+  outlines turned into lit and shaded posts; worm bin a low soil heap with one pink worm; cheese
+  press T handle and screw lit instead of solid dark; sprinkler stem lit on the left.
+
+Still weak: the keg's tap can read a little like a mouth; the worm bin's worm is still small at
+1x; the charcoal kiln dome is flat grey beside the warm machines; the shellfish pots and seed
+maker got only the ramp move (no hand pass); the tappers and sprinklers stay narrower than 14 px
+by design (they sit on a tree or in soil).
