@@ -85,3 +85,7 @@ each hand script's main exit), as the old 25 cell layout would break both sheets
   hoop, stave seams leaning inward, a slight bulge. The current keg; c1 to c5 are the record
   (rerunning any would overwrite it). `--review` renders
   `art-source/build/review/ir15c6-keg.png` (c6, c5, c4 at 8x).
+- `hand_keg_c7.py`: the locked keg (IR15c7, note 115), the style key for the other tall
+  machines: c6 with the middle hoop's light row and shade-step upper seams. The current keg; c1
+  to c6 are the record (rerunning any would overwrite it). `--review` renders
+  `art-source/build/review/ir15c7-keg.png` (c7, c6, c4 at 8x).
