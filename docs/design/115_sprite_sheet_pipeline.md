@@ -2147,3 +2147,19 @@ after on a shed floor, five beside the player, three with `machine-ready` lifted
 Still weak: the geode crusher's iron body is cold and its jaw mouth reads as one dark band; the
 oil maker's millstone reads more as a drum than a stone; the dye vat's blue cloth is a small blob;
 the mayonnaise lid is small; the worm is still small at 1x. Not yet checked in game.
+
+## Package IR15b3 (2026-12-08): bee house roof and oil maker wheel
+
+A hand fix on two of the 17 tall machines, in `art-source/placed-machines/redraw/hand_ir15b3.py`
+(named (ramp, step) values at named pixels of the PNGs in `tall/`, then all 17 cells pasted into
+`placed-machines-tall.png`). Review: `art-source/build/review/ir15b3-machines.png` (the two at
+8x, the 17 at 3x on grass).
+
+- **Bee house:** the tall pointed hat roof is now a wide, low gable: 16 px at the eaves (2 px
+  over the body each side), 7 rows, ridge in the middle, the left slope lit, the right shaded,
+  a pale `cream` fascia board along the eaves over a dark under-eave line. Body, slit, landing
+  board, legs and bee kept.
+- **Oil maker:** the drum millstone and tall iron axle are now a flat stone wheel seen from
+  above: a 14 by 6 top face lit top left with one furrow, a dark centre hole holding a short
+  wooden axle stub, and a 3 px side band, sitting on the wooden base. The machine is now 23 px
+  tall. Gold drip and cup kept.
