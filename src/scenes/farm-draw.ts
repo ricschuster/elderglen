@@ -148,6 +148,18 @@ function standing(
   return image;
 }
 
+/** The machines are person height (16 by 32, IR15b): their ready mark sits near the top. */
+const TALL_MACHINE_LIFT = 16;
+
+/** The ready mark over a standing machine, lifted to its top. */
+function readyMark(
+  put: (x: number, y: number, key: string) => Phaser.GameObjects.Image,
+  x: number,
+  y: number,
+): void {
+  put(x, y, MACHINE_READY_KEY).y -= TALL_MACHINE_LIFT;
+}
+
 /** Draw plots, crops and forage on the tiles. */
 export function drawGround(farm: FarmScene): void {
   farm.ground.clear();
@@ -245,12 +257,12 @@ export function drawGround(farm: FarmScene): void {
   }
   for (const c of farm.state.casks.each(farm.mapId)) {
     standing(farm, put(c.x, c.y, machineKey(CASK)));
-    if (caskDone(farm.state, c)) put(c.x, c.y, MACHINE_READY_KEY);
+    if (caskDone(farm.state, c)) readyMark(put, c.x, c.y);
   }
   for (const m of farm.state.indoorMachines.each()) {
     if (m.map !== farm.mapId) continue;
     standing(farm, put(m.x, m.y, machineKey(m.id)));
-    if (jobDone(farm.state, m)) put(m.x, m.y, MACHINE_READY_KEY);
+    if (jobDone(farm.state, m)) readyMark(put, m.x, m.y);
   }
   if (farm.mapId === CAVE_MAP) drawCave(farm, put);
   drawFeastProps(farm);
@@ -565,7 +577,7 @@ export function drawWorld(
   }
   for (const m of farm.state.machines.each()) {
     standing(farm, put(m.x, m.y, machineKey(m.id)));
-    if (jobDone(farm.state, m)) put(m.x, m.y, MACHINE_READY_KEY);
+    if (jobDone(farm.state, m)) readyMark(put, m.x, m.y);
   }
   const ts = farm.map.tileSize;
   const shadows = glimpseShadows(farm);
@@ -705,7 +717,7 @@ export function drawCave(
         .fillRect(s.x * ts + 4, s.y * ts + 5, ts - 8, ts - 9);
     } else if (s.kind === "cave-dehydrator") {
       put(s.x, s.y, machineKey("dehydrator"));
-      if (caveDehydratorDone(farm.state)) put(s.x, s.y, MACHINE_READY_KEY);
+      if (caveDehydratorDone(farm.state)) readyMark(put, s.x, s.y);
     }
   }
 }

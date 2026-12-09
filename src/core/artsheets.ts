@@ -209,3 +209,17 @@ export class ArtSources {
       .sort((a, b) => a.key.localeCompare(b.key));
   }
 }
+
+/**
+ * The size a picture of `w` by `h` shows at inside a square slot `box` pixels
+ * across: scaled to fit whole (a person-height 16 by 32 machine fills the
+ * slot's height), keeping its aspect.
+ */
+export function fitSize(
+  w: number,
+  h: number,
+  box: number,
+): { w: number; h: number } {
+  const s = box / Math.max(w, h, 1);
+  return { w: w * s, h: h * s };
+}

@@ -5,6 +5,7 @@ import { hasButtons } from "../core/controlschemes";
 import { heldAt, rowOf, TOOLBAR_SIZE, type Held } from "../core/toolbar";
 import { SLOT_COUNT } from "../core/inventory";
 import { BAR_MARGIN, barWidth, COL_PAD, SLOT_BIG } from "../core/view";
+import { fitIcon } from "./icon-fit";
 import { iconKey as itemIcon, TOOL_ICONS, toolTierKey } from "./art";
 import { QUALITY_TINT, splitQuality } from "../core/quality";
 import { itemById } from "../core/items";
@@ -623,9 +624,7 @@ export class Hud {
       const icon = this.icons[i]!;
       icon.setVisible(shown && iconKey !== undefined);
       if (iconKey) {
-        icon.setTexture(iconKey);
-        const d = Math.round(this.slot * 0.75);
-        icon.setDisplaySize(d, d);
+        fitIcon(icon, iconKey, Math.round(this.slot * 0.75));
       }
       const quality =
         held.kind === "item" ? splitQuality(held.id).quality : "normal";
