@@ -1,3 +1,7 @@
+import { caskDone, type PlacedCask } from "./cask";
+import { jobDone, restingBees, type PlacedMachine } from "./machines";
+import type { GameState } from "./save";
+
 /**
  * Working loops of placed machines (note 115, IR16w). Pure frame timing: no Phaser, no DOM.
  * A loop plays its drawn frames in `order`, each for its entry in `durs`; each placed
@@ -135,3 +139,53 @@ export function loadMachineLoops(data: unknown): MachineLoops {
   if (problems.length) throw new Error(problems.join("; "));
   return data as MachineLoops;
 }
+
+/** The sheet key of drawn frame `n` of a machine's working loop. */
+export const workKey = (id: string, n: number): string =>
+  `machine-${id}-work-${n}`;
+
+/**
+ * True while a machine works: a job in and not done (a worm bin: not full), and not a bee
+ * house resting in winter. Finished machines show the ready mark and keep the still frame.
+ */
+export function machineWorking(g: GameState, m: PlacedMachine): boolean {
+  if (!m.job) return false;
+  return !jobDone(g, m) && !restingBees(g, m);
+}
+
+/** True while a cask ages: a job in and not yet Hearthsilver. */
+export function caskWorking(g: GameState, c: PlacedCask): boolean {
+  return c.job !== undefined && !caskDone(g, c);
+}
+
+/** One live particle: which spawn point, and how long ago it was born (ms). */
+export interface ParticleNow {
+  spawn: number;
+  age: number;
+}
+
+/**
+ * Pool slot `slot` of `pool` at loop-local time `t`: the particle born every `every` ms, the
+ * nth in slot n mod pool. Null when that slot is between lives. Pure, no allocation but the
+ * result; pass `out` to reuse one.
+ */
+export function particleAt(
+  p: Pick<LoopParticles, "life" | "every" | "spawn">,
+  t: number,
+  slot: number,
+  pool: number,
+  out: ParticleNow = { spawn: 0, age: 0 },
+): ParticleNow | null {
+  const last = Math.floor(t / p.every);
+  const n = last - ((((last - slot) % pool) + pool) % pool);
+  const age = t - n * p.every;
+  if (n < 0 || age >= p.life) return null;
+  out.spawn = n % p.spawn.length;
+  out.age = age;
+  return out;
+}
+
+/** How many pooled particles a spec needs at once. */
+export const particlePool = (
+  p: Pick<LoopParticles, "life" | "every">,
+): number => Math.ceil(p.life / p.every) + 1;

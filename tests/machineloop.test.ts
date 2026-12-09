@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { newGame } from "../src/core/save";
 import { describe, expect, it } from "vitest";
 import {
   checkMachineLoops,
@@ -7,6 +8,10 @@ import {
   loopLength,
   loopPhase,
   loopSpeed,
+  machineWorking,
+  particleAt,
+  particlePool,
+  workKey,
   tileHash,
   type MachineLoop,
 } from "../src/core/machineloop";
@@ -119,5 +124,45 @@ describe("machine-loops.json", () => {
     }
     const total = Object.values(loops).reduce((n, l) => n + l.frames, 0);
     expect(sheet.names).toHaveLength(total);
+  });
+});
+
+describe("what plays, and the particles", () => {
+  const work = (id: string, doneAt?: number) => ({
+    x: 1,
+    y: 1,
+    id,
+    job: doneAt === undefined ? undefined : { output: "x", count: 1, doneAt },
+  });
+
+  it("a machine plays only while a job runs", () => {
+    const g = newGame();
+    const now = (g.day.clock.day - 1) * 1600 + (g.day.clock.minutes - 360);
+    expect(machineWorking(g, work("keg"))).toBe(false);
+    expect(machineWorking(g, work("keg", now + 500))).toBe(true);
+    expect(machineWorking(g, work("keg", now - 10))).toBe(false);
+  });
+
+  it("a bee house stays still in winter", () => {
+    const g = newGame();
+    g.day.clock.day = 28 * 3 + 1;
+    expect(machineWorking(g, work("bee-house", 10 ** 9))).toBe(false);
+    g.day.clock.day = 2;
+    expect(machineWorking(g, work("bee-house", 10 ** 9))).toBe(true);
+  });
+
+  it("names working frames like the sheet", () => {
+    expect(workKey("keg", 3)).toBe("machine-keg-work-3");
+  });
+
+  it("pools a particle per slot, each living its life", () => {
+    const p = { life: 1200, every: 400, spawn: [[0, 0]] as [number, number][] };
+    expect(particlePool(p)).toBe(4);
+    expect(particleAt(p, 1000, 2, 4)).toEqual({ spawn: 0, age: 200 });
+    expect(particleAt(p, 1000, 0, 4)).toEqual({ spawn: 0, age: 200 + 800 });
+    expect(particleAt(p, 1000, 3, 4)).toBeNull();
+    expect(particleAt(p, 100, 3, 4)).toBeNull();
+    const live = [0, 1, 2, 3].filter((i) => particleAt(p, 5000, i, 4));
+    expect(live).toHaveLength(3);
   });
 });

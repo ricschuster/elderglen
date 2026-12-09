@@ -66,6 +66,8 @@ import {
   type ShadowSize,
 } from "./footshadow";
 import { artAnchor } from "./art-sheets";
+import { clearLoops, startLoop } from "./machine-loops";
+import { caskWorking, machineWorking } from "../core/machineloop";
 import { soilLayerOf } from "./soil-layer";
 import { absoluteMinutes } from "../core/furnace";
 import { jobDone } from "../core/machines";
@@ -165,6 +167,7 @@ export function drawGround(farm: FarmScene): void {
   farm.ground.clear();
   for (const image of farm.sprites) image.destroy();
   farm.sprites = [];
+  clearLoops(farm);
   farm.touch.prune();
   farm.canopies.clear();
   const ts = farm.map.tileSize;
@@ -256,12 +259,14 @@ export function drawGround(farm: FarmScene): void {
     if (p.catch) put(p.x, p.y, POT_READY_KEY);
   }
   for (const c of farm.state.casks.each(farm.mapId)) {
-    standing(farm, put(c.x, c.y, machineKey(CASK)));
+    const img = standing(farm, put(c.x, c.y, machineKey(CASK)));
+    if (caskWorking(farm.state, c)) startLoop(farm, img, CASK, c.x, c.y);
     if (caskDone(farm.state, c)) readyMark(put, c.x, c.y);
   }
   for (const m of farm.state.indoorMachines.each()) {
     if (m.map !== farm.mapId) continue;
-    standing(farm, put(m.x, m.y, machineKey(m.id)));
+    const img = standing(farm, put(m.x, m.y, machineKey(m.id)));
+    if (machineWorking(farm.state, m)) startLoop(farm, img, m.id, m.x, m.y);
     if (jobDone(farm.state, m)) readyMark(put, m.x, m.y);
   }
   if (farm.mapId === CAVE_MAP) drawCave(farm, put);
@@ -576,7 +581,8 @@ export function drawWorld(
     if (twigs) nudge(image, t.x, t.y);
   }
   for (const m of farm.state.machines.each()) {
-    standing(farm, put(m.x, m.y, machineKey(m.id)));
+    const img = standing(farm, put(m.x, m.y, machineKey(m.id)));
+    if (machineWorking(farm.state, m)) startLoop(farm, img, m.id, m.x, m.y);
     if (jobDone(farm.state, m)) readyMark(put, m.x, m.y);
   }
   const ts = farm.map.tileSize;
