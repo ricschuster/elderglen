@@ -2646,3 +2646,16 @@ Review: `art-source/build/review/ir16w-loops.png` (one row per machine in two co
 at 4x on a light floor, named, with the idea and timing) and
 `art-source/build/review/ir16w-loops.gif` (the player and all 17 at 3x on grass on the game's
 ground shadows, each looping at its own timing).
+
+**Owner rulings on IR16w, 2026-12-09:**
+
+- **Moving parts may change the outline:** a plunger pumps, a lever pulls, a paddle stirs. The
+  still frame keeps the approved silhouette and height; the working frames may differ where
+  the part moves.
+- **Stronger motion (owner's clip of the Stardew keg, look only, not committed):** there the
+  working keg pulses as a whole, squashing and stretching a little, and bubbles drift up well
+  above its top. Ours: **drawn frames plus a pulse.** The drawn frames keep the moving part; the
+  game adds a gentle whole-sprite squash pulse, anchored at the feet, for the machines that
+  bubble or churn, and particles (bubbles, smoke, steam, sparks) that may rise above the
+  machine's cell. The pulse and particles are code (`src/scenes/`), so they need no extra
+  frames; their sizes and timings are set per machine in the loop table.
