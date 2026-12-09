@@ -2201,3 +2201,24 @@ other 16 machines follow these five rules, measured on the keg:
 The keg's own parts: a round lid seen from above (lit far chime, the head in its shadow, a
 wooden plug, a lit near chime), three iron bands, a brass tap low on the front (T key, spigot,
 spout, one drip) over a small brass cup with beer inside.
+
+## Package IR15c2 (2026-12-08): the keg redrawn lying on a stand
+
+The owner preferred the reference keg to IR15c1, so the keg is redrawn by hand with the same
+grid method in `art-source/placed-machines/redraw/hand_keg_c2.py` (IR15c1's script stays as
+the record). Review: `art-source/build/review/ir15c2-keg.png`. The barrel now lies on its side,
+its round end to the viewer: the top curve above with two iron hoops arching over (lit row in
+the middle, the ends a row lower at the sides), the end a 14 by 14 disc ringed by an iron hoop
+with one plank ring inside and a plain iron spout low in it, on a plank stand with two short
+legs. This updates the IR15c1 finish rules:
+
+1. **Shape:** a clean, simple silhouette (16 px at the body, 14 at the round end, 12 at the
+   stand), few parts; the shape kept, the detail cut.
+2. **Honey wood:** six light warm steps, `amber` 2, `wall` 3, `amber` 3, `wall` 4, `amber` 4,
+   `wall` 5, and one `cream` 4 shine. Dark only at the outline and the deepest edge (`amber` 1,
+   used on the stand only); `soil` 2 and `amber` 1 are gone from the body.
+3. **Calm shading:** broad soft gradients, the big lit area top left of each face (the top
+   curve and the end disc), darker towards the right and bottom edges; no scattered grain
+   pixels, only long quiet lines (the plank ring).
+4. **Outline and bands kept from IR15c1:** one unbroken `timber` 1 outline (checked), iron bands
+   two rows (`stone` 3 lit row over `stone` 1), hoops following the form.
