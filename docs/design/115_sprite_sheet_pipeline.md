@@ -1911,3 +1911,34 @@ How it reads: every pair shows two distinct settings on one hoop with two metals
 stay inside their boxes at 3x. Still weak: the two boxes touch with no gap, so two wide settings
 (sturdy band with a gem, glow with magnet) crowd at the middle; at 1x the small identities
 (fangs, thorns) are faint, as in the singles.
+
+Package IR14a (2026-12-08): the 11 mine rock nodes of `art/nature/nature-rocks.png` (old flat grey
+domes with colour dots) redrawn by the icon drawing rules as world objects, by
+`art-source/nature-rocks/redraw/draw_rocks.py` (`--write` writes `art-source/nature-rocks/<key>.png`
+and pastes the 11 cells; `nature-rocks.json` unchanged). Review:
+`art-source/build/review/ir14a-rocks-3x.png` (before and after at 3x on the cave floor, a row on
+the farm green beside a farm stone and boulder, the 11 at 1x).
+
+- **Body:** one shared lump in the farm's own `stone` ramp, so mine and farm read as one world: a
+  lit top face (step 3, a step 4 shine on its top left rim) over a front face (step 2 left of a
+  crease, step 1 right and on the ground row), outline `stone` 0, a flat contact edge on the bottom
+  row. Three variants: `ROUND` (stone, gold, coal), `WIDE` (copper, Hearthsilver, gem), `TALL`
+  (iron, diamond), about 14 by 11 to 13.
+- **Ores:** copper three `amber` nuggets with a `sage` verdigris touch; iron two `hair` rust streaks
+  (2 px veins); gold three `gold` nuggets with a `cream` glint; Hearthsilver three `azure` crystal
+  flecks; coal the body one step darker with two `sage` near black seams and `silver` glints;
+  diamond a `glass` and `silver` white stone in a darker body with three sparkles; gem a `cloth`
+  red crystal point breaking the top line plus one small red nugget.
+- **Own shapes:** hard rock a blocky slab in `wool` (cooler, darker, mostly front face) with cracks;
+  the geode a round lump with an oval opening of `root` purple crystal; quartz three `glass` points
+  (the middle one tallest) on a small stone base.
+- **Judgement calls:** ores carry a socket in their own darkest step on the rock below and right of
+  them; gem red (`cloth`) and geode purple (`root`) so the two do not share a colour; quartz `glass`
+  is paler and greyer than Hearthsilver's `azure`; hard rock in `wool` for its own hue rather than
+  a darker `stone`, which merged with the outline.
+
+Still weak (for the shape pass IR14a2): the bodies are wide loaves, the top face is only a band, more
+facet and lumpiness would help; the hard rock's cracks vanish on its dark front face and it reads
+plum; the geode's opening reads as a cut bowl more than a cracked crust (wants a jagged crack); coal
+seams are faint at 1x; the diamond is small and reads grey white at 1x; quartz's side points are
+thin. Then set `FROZEN = True` in the script.
