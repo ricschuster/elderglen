@@ -2518,3 +2518,9 @@ farmer and scaled to our 31 px player; feet on row 31 in a 16x32 cell.
 Review: `art-source/build/review/ir16a-shapes.png` (two rows of 8 at 4x on a light floor, each
 named, with the c14 keg and the player at the start of each row; then all 16, the keg and the
 player at 1x on grass and on a wood floor).
+
+**Owner approved IR16a, 2026-12-09:** all 16 shapes and ideas as drawn, including the own takes
+(frame loom, grindstone geode crusher, sage recycler, dye vat tub, green wood worm bin, dark
+upright cask), and the heights; they read as one family with the keg. Next: the finish in
+batches of four (the c14 finish rules and the keg lessons), each batch drawn by one agent,
+checked by an independent reviewer, then one owner look per batch.
