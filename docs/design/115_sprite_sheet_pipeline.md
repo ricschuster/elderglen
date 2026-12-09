@@ -2318,5 +2318,209 @@ this style key (it replaces the IR15c1 to IR15c6 rules where they differ):
   a front face sits in front (a step lighter, the side above it a step darker, a shadow under
   its top edge).
 - **Silhouette:** bulging (a domed top stepping 6, 10, 14, 16 wide, the sides widest in the
-  middle), at least two hoops or bands arching with the form, and supports open between the
+  middle; superseded by IR15c8: a flat lid stepping 12, 14, 16 wide and the full 16 px width
+  for most of the height), at least two hoops or bands arching with the form, and supports open between the
   legs (lit outer faces, darker inner faces), so the shape reads at 1x on grass and on a floor.
+
+## Package IR15c8 (2026-12-09): the keg at player height
+
+Owner ruling 2026-12-09, after comparing our keg with Stardew's at the same scale: **our tall
+machines are as big as Stardew's relative to the player.** A tall machine stands about 29 to 31
+px in its 16 by 32 cell, its top level with the player's head, and uses the full 16 px width
+(outline included) for most of its height. The IR15c7 keg was 28 px (rows 4 to 31), sat at ear
+level and looked thin (a dome stepping 6, 10, 14, 16 wide over four rows, legs with a 4 to 6 px
+gap).
+
+Redrawn by hand in `art-source/placed-machines/redraw/hand_keg_c8.py` (c7 kept as the record):
+
+- **Height:** rows 1 to 31, 31 px, feet on row 31 as before; the top is level with the head
+  top of the human-m player (frame 0 composed from the sprite layers).
+- **Width:** a flat lid, 12 then 14 wide (rows 1 to 3), then the full 16 px from row 4 to
+  row 25; the sides tuck in a pixel at the top hoop and the bottom hoop (rows 3 and 26 to 28)
+  for a slight bulge.
+- **Hoops:** three (top, middle, bottom), each a `stone` 3 light row over a `stone` 2 line,
+  their ends a row lower at the sides; the middle hoop line now runs the full width.
+- **Legs:** stubby, a cradle bar (row 28) and three leg rows with a 4 px gap, so the barrel
+  body carries the mass.
+- Everything else of the IR15c7 style key is unchanged: the honey ramp, the `timber` 0
+  outline, light top left, the 2 px form shadow and 1 px reflected light down the right, the
+  inset front end a step lighter with the tap.
+
+Review: `art-source/build/review/ir15c8-keg.png` (c8 and c7 at 8x, both beside the player at 8x,
+3x and 1x on grass and on a wood floor). The other tall machines follow this size rule.
+
+**IR15c9 (2026-12-09), a fix pass from an independent review** (c8 read as a cabinet at 1x and
+3x), in `art-source/placed-machines/redraw/hand_keg_c9.py`, the 31 px height kept:
+
+- The bulge is back: rows 2 to 4 and 24 to 28 are 14 wide, the full 16 only from row 5 to row
+  23, the top and bottom hoop ends moved in to match.
+- The lid is two rows of wood (rows 2 and 3) with the top hoop under it (rows 4 and 5), so the
+  top no longer reads as a grey cap.
+- The front end loses its iron side rim (a shade step at the sides) and its square corners
+  (wood at rows 14 and 23, cols 2 and 13), so it reads as a lighter face, not a door.
+- The dark band over the end is broken up: row 12 back to the base with only the seams in
+  shade, row 13 a mid shade, one shadow row (14) under the end's top edge.
+- Three highlight clusters (lid, upper body, front end); the 2 px shadow and 1 px reflected
+  light run down the whole right side; the legs stay within cols 1 to 14.
+- The hoop curvature direction is unchanged, for the owner to rule on.
+
+Review: `art-source/build/review/ir15c9-keg.png` (c9, c8 and c7 at 8x, then beside the player
+at 8x, 3x and 1x on grass and on a wood floor).
+
+**IR15c10 (2026-12-09): c7's barrel shape at c9's height.** The owner's look at c9: the 31 px
+size reads well and stays (rows 1 to 31), but c7 looks most like a barrel and c9 still a bit
+like a cabinet (its straight 16 px run over rows 5 to 23). **Hoop ruling (all tall machines):**
+hoops keep their ends a row lower at the sides, as drawn. In
+`art-source/placed-machines/redraw/hand_keg_c10.py`:
+
+- c7's outline stretched over 31 rows: a domed top stepping 8, 12, 14 wide (rows 1 to 3), 14
+  wide to row 10, the full 16 only across the belly (rows 11 to 20), then 14 again from row 21;
+  the top and bottom hoops sit on the narrower parts, the middle hoop's ends wrap onto the belly.
+- c7's splayed legs (a cradle bar, a 4 px gap opening to 6 at the feet, lit outer and darker
+  inner faces), so the legs reach cols 0 and 15 again.
+- The front end and tap as in c7, a lighter face with a shade step at the sides (no iron side
+  rim), an iron bottom edge with wood corners, and a rounded shadow under its top edge (cols 4
+  to 10, not the full width).
+- The c9 fixed points stay: three highlight clusters, the 2 px shadow and 1 px reflected light
+  down the right, the closed `timber` 0 outline.
+
+Review: `art-source/build/review/ir15c10-keg.png` (c10, c9 and c7 at 8x, then beside the player
+at 8x, 3x and 1x on grass and on a wood floor).
+
+**IR15c11 (2026-12-09): a tall barrel with staves.** The owner liked c10 even less than c9 and
+ruled for a tall barrel with staves, the approach of the Stardew keg: no front panel, the lid
+seen from above, the tap low. c8 to c10 read as a cabinet because of big flat honey faces with
+faint seams, straight thick hoops that read as shelves, a framed front panel with the tap as a
+door handle, and (c10) a stepped outline like stacked blocks. A new design in
+`art-source/placed-machines/redraw/hand_keg_c11.py`, still 31 px (rows 1 to 31), the IR15c7
+finish kept:
+
+- One barrel curve and no legs: the lid 8 then 12 wide, 14 from row 5, 16 across the belly
+  (rows 10 to 21), 14 from row 22, 12 at rows 29 and 30, the bottom outline on row 31.
+- The lid as an ellipse from above: the back of the rim in shade, the lit lid face inside it,
+  the near rim's inner shadow.
+- Staves: vertical lines every 2 to 3 px (cols 4, 6, 9 at the narrow parts, the outer ones
+  bowing out to col 3 across the belly), mid shade on the lit left, a darker shade in the
+  middle, merging into the 2 px shadow and 1 px reflected light on the right.
+- Four thin hoops, one `stone` 2 line each (lit `stone` 3 ends on the left), their ends a row
+  lower at the sides; the top and bottom hoops sit on the narrow parts.
+- A small tap low on the body (rows 22 to 25) on a plain wood bung plate where the staves
+  stop; two highlight clusters (lid, upper left band).
+
+Review: `art-source/build/review/ir15c11-keg.png` (c11, c10 and c7 at 8x, then beside the player
+at 8x, 3x and 1x on grass and on a wood floor).
+
+**IR15c12 (2026-12-09): a barrel lying on a stand, seen end-on.** The owner sent reference
+screenshots (look only, nothing copied or sampled, ADR 0002), and the keg now follows the
+approach of the Stardew keg: a barrel lying on its side on a low stand, seen from its end and
+slightly above, about as tall as the player. A new design in
+`art-source/placed-machines/redraw/hand_keg_c12.py`, drawn by hand pixel by pixel, 31 px (rows 1
+to 31), the IR15c7 finish kept:
+
+- Width: 8, 12 and 14 across rows 1 to 3 (the rounded top), the full 16 px from row 4 to row
+  26, then two corner legs (rows 27 to 31) with a 6 px gap between them.
+- The upper part (rows 1 to 12) is the body seen from above, on mid shade (`amber` 3) so the end
+  reads lighter: short plank seams running away from the viewer (cols 4, 7, 10), three thin
+  `stone` 2 hoops arching with the form (middle on rows 3, 7 and 11, ends a row and two rows
+  lower at the sides, lit `stone` 3 on the left), the 2 px form shadow and 1 px reflected light
+  down the right.
+- The lower part (rows 12 to 25) is the round end: a disc on base honey (`hair` 5), 14 px across,
+  with a thin `amber` 1 rim that curves in at the corners (6, 10, 12, then 14 wide), faint boards
+  at cols 6 and 10, and shade growing to the lower right. The lowest hoop hugs its top edge.
+- The tap at the bottom centre of the disc: a light `stone` 3 fitting (rows 20 and 21), then a
+  dark `stone` 1 spout pointing down, two wide and then one, its tip just below the barrel.
+- Three highlight clusters (the top, the upper left band, the disc's upper left); the legs keep
+  c7's lit outer and darker inner faces.
+
+What changed from c11: the barrel lies down instead of standing, the vertical staves become
+short seams on the top, the lid ellipse becomes the round end facing the viewer, the tap moves
+from the side of the body to the bottom of the end, and the legs return.
+
+Review: `art-source/build/review/ir15c12-keg.png` (c12, c11 and c7 at 8x, then beside the player
+at 8x, 3x and 1x on grass and on a wood floor).
+
+**IR15c13 (2026-12-09): polish of the end-on barrel.** The owner approved c12's direction ("much
+better, direction is right"). A polish pass in
+`art-source/placed-machines/redraw/hand_keg_c13.py`, the grid edited by hand, the shape and size
+kept (31 px, 16 wide from row 4 to row 26):
+
+- The round end's rim is one shade step darker than the disc all round, with a lit arc on the
+  upper left (`amber` 3) and a darker arc on the lower right (`amber` 1). The disc is now 12 px
+  across, so 1 px of body wood stands between the rim and the outline on each side (rows 15 to
+  21) and the edge is no longer two dark lines.
+- A lit cradle row (row 25) separates the rim's bottom arc from the dark leg tops, so the
+  disc's bottom curve reads round.
+- The hoops curve in 1 px steps: a flat 6 px middle, then single pixels dropping a row at a time
+  to the outline, three rows lower at the sides.
+- The tap keeps its light fitting, now with a dark edge under it on the left, and the dark spout.
+
+Review: `art-source/build/review/ir15c13-keg.png` (c13 and c12 at 8x, then beside the player at
+8x, 3x and 1x on grass and on a wood floor).
+
+**IR15c14 (2026-12-09): fixes from an independent review of c13** (verdict: approve with small
+fixes), in `art-source/placed-machines/redraw/hand_keg_c14.py`, shape and size unchanged:
+
+- The tap moves down to sit at the disc's bottom: the light fitting on rows 20 and 21 (a dark
+  edge on its left), the two wide spout on row 22 and the tip on row 23. The whole tap is 4 rows
+  and nothing dark reaches row 26; the rim's bottom arc closes where the old spout crossed it.
+- The disc's lower right (rows 20 to 23) moves from `amber` 2 to `amber` 3, so the disc stays a
+  step lighter than the body around it; the `amber` 1 rim is kept.
+- Row 24 is the barrel's underside, darker at the corners, and row 25 stays light as the
+  stand's top rail, so barrel and stand separate.
+- All three hoops step 6, 2, 1, 1 from the middle to the outline.
+- One highlight pixel on the upper left band goes back to base honey.
+
+Review: `art-source/build/review/ir15c14-keg.png` (c14 and c13 at 8x, then beside the player at
+8x, 3x and 1x on grass and on a wood floor).
+
+**Owner approved c14, 2026-12-09: the keg is locked as the tall machine key.** The other 16
+tall machines follow it: about 31 px tall (rows 1 to 31, level with the player's head), full
+16 px width for most of the height, the IR15c7 finish, hoop and band ends lower at the sides,
+and the lessons of c8 to c14: no full width dark bands, no framed door panels, round parts read
+round at 1x, spouts and fittings short (no part hangs into a gap), and the body separates from
+its stand by a darker underside row.
+
+## Package IR16a (2026-12-09): tall machine shapes
+
+A quick shape round before any finish work: all 16 tall machines as blockouts in one sheet,
+judged in one look. Each is a hand drawn character grid (one character per pixel, no scripted
+shapes) in `art-source/placed-machines/redraw/shapes_ir16a.py`, with a closed `timber` 0 outline
+and three flat tones per material (light, mid, dark), light from the top left, and no texture,
+seams or highlights yet. The script writes only the review image; the sheet and
+`art-source/placed-machines/tall/` keep the placeholders until the finish passes.
+
+References: two screenshots from the owner of the Stardew machines beside the farmer (look only,
+not committed, nothing copied, sampled or traced, ADR 0002). The first shows the cheese press,
+charcoal kiln, cask, bee house, mayonnaise machine, loom, geode crusher, furnace, dehydrator and
+crystalarium; the second the seed maker, recycling machine (our `recycler`), preserves jar, oil
+maker and worm bin. The dye vat is ours and has no reference. Heights were measured against the
+farmer and scaled to our 31 px player; feet on row 31 in a 16x32 cell.
+
+| Machine | Height (px) | Idea |
+| --- | --- | --- |
+| cheese-press | 29 | screw press: T handle, crossbeam, two posts, a cheese wheel, a base box |
+| charcoal-kiln | 29 | clay dome, a chimney to the right, a dark arched mouth with embers, stone footing |
+| cask | 28 | upright barrel of darker wood, lid seen from above, three hoops |
+| bee-house | 31 | hive box under a thatched peak, an entrance slot, two legs |
+| mayonnaise-machine | 27 | wooden churn: plunger knob, lid, a round window of cream, two hoops |
+| loom | 26 | upright frame loom: top beam, warp threads, beater bar, red cloth, legs |
+| geode-crusher | 29 | iron housing, a hopper on top, a round grindstone, an output slot |
+| furnace | 28 | stone body with a rounded top, a chimney stub, a glowing mouth |
+| dehydrator | 30 | wooden drying cabinet: vented cap, louvred door (a real cabinet), short legs |
+| crystalarium | 27 | glass dome with a blue crystal on an iron base |
+| seed-maker | 22 | wooden box with a funnel on top and a tray of seeds, short legs |
+| recycler | 22 | sage painted box with a lever up the right and a wide mouth in front |
+| preserves-jar | 26 | big glass jar of fruit under a red cloth lid, on a wooden crate |
+| oil-maker | 22 | wooden press box with a glass flask of oil and an iron funnel on top, a spout |
+| worm-bin | 24 | low green painted wooden bin, domed lid with a handle, side grips |
+| dye-vat | 25 | wooden tub open at the top: purple dye, dye stains on the rim, a paddle |
+
+Review: `art-source/build/review/ir16a-shapes.png` (two rows of 8 at 4x on a light floor, each
+named, with the c14 keg and the player at the start of each row; then all 16, the keg and the
+player at 1x on grass and on a wood floor).
+
+**Owner approved IR16a, 2026-12-09:** all 16 shapes and ideas as drawn, including the own takes
+(frame loom, grindstone geode crusher, sage recycler, dye vat tub, green wood worm bin, dark
+upright cask), and the heights; they read as one family with the keg. Next: the finish in
+batches of four (the c14 finish rules and the keg lessons), each batch drawn by one agent,
+checked by an independent reviewer, then one owner look per batch.
