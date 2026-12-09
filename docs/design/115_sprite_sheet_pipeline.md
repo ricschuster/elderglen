@@ -2781,3 +2781,7 @@ the last steps out (9, 10) are clear. The game's frame pick and the tile phase u
 total time. `check` allows up to 12 drawn and 18 played frames and asserts one timing per
 played frame on the tick; the 1 px silhouette rule still holds between every pair of
 consecutive frames. The module docstring now describes the current rules.
+
+**Owner approved IR16w round 6 for the keg and batch 1, 2026-12-09:** the loops, the drawn pulse
+and bulge, the particles and the out-of-step phases are kept for this art pass (a later pass
+may revisit them). Next: the code package that plays them in the game.
