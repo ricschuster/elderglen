@@ -48,6 +48,10 @@ each hand script's main exit), as the old 25 cell layout would break both sheets
   and `--write` refuses.
 - `hand_ir15b2.py`: the IR15b2 hand pass, kept as a record: named (ramp, step) values at named
   pixels on a fresh draw, then all 17 cells pasted. Already applied; refuses while FROZEN.
+- `hand_ir15b3.py`: the IR15b3 hand fix, kept as a record: edits the bee house and oil maker
+  PNGs in `tall/` in place (the bee roof a wide, low gable with a fascia board; the oil maker's
+  millstone a flat stone wheel round a wooden axle stub), pastes all 17 and renders
+  `art-source/build/review/ir15b3-machines.png`. Already applied.
 - `review_ir15b.py`: the 17 before (git `HEAD`, or `--ref=<commit>`) and after at 3x on grass,
   the after row on a shed floor, five machines beside the player and three with `machine-ready`
   lifted 16 px, then the 17 at 1x and 2x beside the tool icons, into
