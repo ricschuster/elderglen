@@ -2479,3 +2479,42 @@ tall machines follow it: about 31 px tall (rows 1 to 31, level with the player's
 and the lessons of c8 to c14: no full width dark bands, no framed door panels, round parts read
 round at 1x, spouts and fittings short (no part hangs into a gap), and the body separates from
 its stand by a darker underside row.
+
+## Package IR16a (2026-12-09): tall machine shapes
+
+A quick shape round before any finish work: all 16 tall machines as blockouts in one sheet,
+judged in one look. Each is a hand drawn character grid (one character per pixel, no scripted
+shapes) in `art-source/placed-machines/redraw/shapes_ir16a.py`, with a closed `timber` 0 outline
+and three flat tones per material (light, mid, dark), light from the top left, and no texture,
+seams or highlights yet. The script writes only the review image; the sheet and
+`art-source/placed-machines/tall/` keep the placeholders until the finish passes.
+
+References: two screenshots from the owner of the Stardew machines beside the farmer (look only,
+not committed, nothing copied, sampled or traced, ADR 0002). The first shows the cheese press,
+charcoal kiln, cask, bee house, mayonnaise machine, loom, geode crusher, furnace, dehydrator and
+crystalarium; the second the seed maker, recycling machine (our `recycler`), preserves jar, oil
+maker and worm bin. The dye vat is ours and has no reference. Heights were measured against the
+farmer and scaled to our 31 px player; feet on row 31 in a 16x32 cell.
+
+| Machine | Height (px) | Idea |
+| --- | --- | --- |
+| cheese-press | 29 | screw press: T handle, crossbeam, two posts, a cheese wheel, a base box |
+| charcoal-kiln | 29 | clay dome, a chimney to the right, a dark arched mouth with embers, stone footing |
+| cask | 28 | upright barrel of darker wood, lid seen from above, three hoops |
+| bee-house | 31 | hive box under a thatched peak, an entrance slot, two legs |
+| mayonnaise-machine | 27 | wooden churn: plunger knob, lid, a round window of cream, two hoops |
+| loom | 26 | upright frame loom: top beam, warp threads, beater bar, red cloth, legs |
+| geode-crusher | 29 | iron housing, a hopper on top, a round grindstone, an output slot |
+| furnace | 28 | stone body with a rounded top, a chimney stub, a glowing mouth |
+| dehydrator | 30 | wooden drying cabinet: vented cap, louvred door (a real cabinet), short legs |
+| crystalarium | 27 | glass dome with a blue crystal on an iron base |
+| seed-maker | 22 | wooden box with a funnel on top and a tray of seeds, short legs |
+| recycler | 22 | sage painted box with a lever up the right and a wide mouth in front |
+| preserves-jar | 26 | big glass jar of fruit under a red cloth lid, on a wooden crate |
+| oil-maker | 22 | wooden press box with a glass flask of oil and an iron funnel on top, a spout |
+| worm-bin | 24 | low green painted wooden bin, domed lid with a handle, side grips |
+| dye-vat | 25 | wooden tub open at the top: purple dye, dye stains on the rim, a paddle |
+
+Review: `art-source/build/review/ir16a-shapes.png` (two rows of 8 at 4x on a light floor, each
+named, with the c14 keg and the player at the start of each row; then all 16, the keg and the
+player at 1x on grass and on a wood floor).
