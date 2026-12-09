@@ -2672,3 +2672,14 @@ wide and -1 tall. The kiln's smoke and the furnace's spark moved from drawn pixe
 so they rise well above the top; the dehydrator keeps its drawn wisps at the cap and adds rising
 steam, and the bee house keeps its drawn bees and adds bees leaving the slot. The furnace's
 brighter fire was `gold` 4 on `gold` 4 in round 1 (no change); it is now a `cream` 4 core.
+
+**Owner look at IR16w round 2, 2026-12-09:** the particles are right and the kiln smoke and
+the bees read well. Changes:
+
+- The pulse is too faint on the keg, cask, preserves jar and oil maker; the cheese press and
+  the mayonnaise machine want a little more too.
+- The worm bin wants more movement and a pulse.
+- The bees may be a little bigger (the owner is unsure; try it).
+- **Art first, then animation:** the loops of the 12 unfinished machines are hard to judge on
+  blockouts, so batches 2 to 4 finish their still frames first and get their loops after the
+  owner approves the stills. The loops for the keg and batch 1 go ahead now.
