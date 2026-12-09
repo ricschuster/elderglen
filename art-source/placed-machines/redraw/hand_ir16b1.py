@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import draw_machines_tall as dt  # noqa: E402
 import hand_keg_c14 as hk  # noqa: E402
+import review_shadow as rs  # noqa: E402
 
 px = dt.px
 REVIEW = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16b1-batch1.png")
@@ -238,15 +239,18 @@ def build(grid, key):
     return a
 
 
-def scene(items, pal, k, bg):
-    """The keg, the player, then the four at scale k, all feet on one ground row."""
+def scene(items, pal, k, bg, tint):
+    """The keg, the player, then the four at scale k, all feet on one ground row, each on the
+    game's ground shadow (`tint` grass or dirt, review_shadow.py)."""
     ims = [hk.big(items[0], k, pal), hk.player().resize((16 * k, 36 * k), Image.NEAREST)]
     ims += [hk.big(a, k, pal) for a in items[1:]]
     gap = 4 * k
     out = Image.new("RGBA", (16 * k * len(ims) + gap * (len(ims) + 1), 40 * k), bg)
     ground = out.height - 2 * k
     x = gap
-    for im in ims:
+    for i, im in enumerate(ims):
+        size = rs.figure_size() if i == 1 else rs.prop_size(16)
+        rs.under(out, x + 8 * k, ground, size, tint, k)
         out.alpha_composite(im, (x, ground - im.height))
         x += 16 * k + gap
     return out
@@ -262,8 +266,8 @@ def review(built):
     for i, a in enumerate(items):
         strip.alpha_composite(hk.big(a, 8, pal), (pad + i * (16 * 8 + pad), pad))
     rows = [[strip],
-            [scene(items, pal, 3, grass), scene(items, pal, 3, floor)],
-            [scene(items, pal, 1, grass), scene(items, pal, 1, floor)]]
+            [scene(items, pal, 3, grass, "grass"), scene(items, pal, 3, floor, "dirt")],
+            [scene(items, pal, 1, grass, "grass"), scene(items, pal, 1, floor, "dirt")]]
     w = max(sum(p.width + pad for p in r) + pad for r in rows)
     h = sum(max(p.height for p in r) + pad for r in rows) + pad
     out = Image.new("RGBA", (w, h), (60, 60, 60, 255))
