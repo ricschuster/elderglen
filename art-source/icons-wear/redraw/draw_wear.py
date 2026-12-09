@@ -5,15 +5,15 @@ and one telling detail.
 
 Rings (coordinator's ruling): ONE shared band, drawn once as a step map (`BAND`, ramp steps 0 to 4:
 outline, shadow, mid, light, shine) and recoloured per ring with that ring's metal ramp (`METALS`).
-Since IR13a2 the band is a finger ring hoop, 11 wide (x 2 to 12) and 10 tall (y 6 to 15), a thin
-band round a big hole open to the slot colour. Everything that tells a ring apart lives in one fixed
-setting box sitting on the top of the hoop: `BOX` = x 4 to 10, y 2 to 8 (7 by 7), the same for all
+Since IR13a3 the band is a round oval finger ring hoop, 13 wide (x 1 to 13) and 11 tall (y 5 to 15), a
+2 px band round a 7 by 5 hole open to the slot colour, its inner face dark at the back and the left. Everything that tells a ring apart lives in one fixed
+setting box sitting on the top of the hoop: `BOX` = x 4 to 10, y 1 to 7 (7 by 7), the same for all
 14; its lower rows overlap the hoop's far side. Each identity is a 7 by 7 grid (`GEMS`), laid over
 the band; its `.` pixels let the band show through.
 
 Forged pairs (IR13b composes the 91 pair cells later; no pair cell is written here): `PAIR_BAND`, a
-step map, the hoop widened by one column (x 2 to 13) with a seam at x 7 and 8 on the near rim,
-carries two boxes of the same size, `PAIR_BOXES` = A at x 1 to 7 and B at x 8 to 14, both y 2 to 8.
+step map, the hoop widened by one column (x 1 to 14) with a seam at x 7 and 8 on the near rim,
+carries two boxes of the same size, `PAIR_BOXES` = A at x 1 to 7 and B at x 8 to 14, both y 1 to 7.
 Its left half (x < 8) takes A's metal, the right half B's. `pair(a, b)` composes one.
 
 Boots: one shared boot step map (`BOOT`, side view, toe right, the opening showing at the top of the
@@ -22,7 +22,7 @@ shaft) recoloured per boot, then one detail each. The ring box is a hand placed 
 Built on the IR5 shape kit through the misc redraw helpers (`art-source/icons-misc/redraw/
 draw_misc.py`, imported only, that script is frozen).
 
-FROZEN since the shape pass (IR13a2, 2026-12-08): the 21 `icon-<name>.png` and their cells in
+FROZEN since the shape pass (IR13a2, 2026-12-08; refrozen after the hoop fix IR13a3): the 21 `icon-<name>.png` and their cells in
 items-wear.png are the source, edited with px; --write refuses. The script stays as the record of how
 they were built, and `pair()`, `PAIR_BAND`, `PAIR_BOXES`, `SEAM_X` and `METALS` stay importable for
 IR13b (see the README).
@@ -63,27 +63,27 @@ def grid(rows, legend, a=None):
 
 # ---- the shared ring band: steps 0 outline, 1 shadow, 2 mid, 3 light, 4 shine ----
 
-BAND = [  # a finger ring hoop, 11 wide (x 2 to 12), 10 tall (y 6 to 15), centre column x 7
-    "................",
+BAND = [  # a round oval finger ring hoop, 13 wide (x 1 to 13), 11 tall (y 5 to 15), centre column x 7
     "................",
     "................",
     "................",
     "................",
     "................",
     ".....00000......",
-    "...044433220....",
-    "..04311111210...",
-    "..043.....210...",
-    "..043.....210...",
-    "..033.....210...",
-    "..0333...2210...",
-    "..02344433210...",
+    "...044332210....",
+    "..04311111320...",
+    "..031.....320...",
+    ".031.......210..",
+    ".031.......210..",
+    ".021.......110..",
+    "..021.....210...",
+    "..02344332210...",
     "...022221110....",
     ".....00000......",
 ]
-BOX = (4, 2)  # the setting box: x 4 to 10, y 2 to 8, its lower rows sit on the hoop's top
+BOX = (4, 1)  # the setting box: x 4 to 10, y 1 to 7, its lower rows sit on the hoop's top
 
-# the forged pair band: the single hoop widened by one column (x 2 to 13), a seam at x 7 / 8 on the
+# the forged pair band: the single hoop widened by one column (x 1 to 14), a seam at x 7 / 8 on the
 # near rim ("s": step 1 in A's metal on the left, "S": step 0 in B's metal on the right)
 PAIR_BAND = [
     "................",
@@ -91,19 +91,19 @@ PAIR_BAND = [
     "................",
     "................",
     "................",
-    "................",
     ".....000000.....",
-    "...0444433220...",
-    "..043111111210..",
-    "..043......210..",
-    "..043......210..",
-    "..033......210..",
-    "..0333....2210..",
-    "..02344sS33210..",
+    "...0443332210...",
+    "..043111111320..",
+    "..031......320..",
+    ".031........210.",
+    ".031........210.",
+    ".021........110.",
+    "..021......210..",
+    "..02344sS32210..",
     "...02222S1110...",
     ".....000000.....",
 ]
-PAIR_BOXES = ((1, 2), (8, 2))
+PAIR_BOXES = ((1, 1), (8, 1))
 SEAM_X = 8  # x < 8 takes A's metal
 
 METALS = {  # step map 0..4 -> ramp steps
@@ -217,7 +217,7 @@ GEMS = {
         "adccbba",
         ".abbba.",
         ".aWaWa.",
-        ".......",
+        "..W.W..",
     ], {**L("fruit", 0, 1, 2, 3, 4), "W": ("cream", 4)}),
     # a hooked amber claw: a thick root on the left, curving over and thinning to a point at the right
     "icon-forge-savage-ring": ("silver", [
@@ -259,15 +259,15 @@ GEMS = {
         ".aaaaa.",
         "t..t..t",
     ], {**L("leaf", 0, 2, 3, 4, 5), "t": ("meadow", 6)}),
-    # no gem: a wide raised brass boss, ridged, bright against the iron hoop
+    # no gem: a wide ridged brass section wrapping the hoop top, an arch flush with the band
     "icon-forge-sturdy-band": ("iron", [
+        ".......",
         ".......",
         ".......",
         ".aaaaa.",
         "aedcdca",
-        "adbcbca",
         "acbcbba",
-        ".aaaaa.",
+        "ab...ba",
     ], L("gold", 0, 1, 2, 3, 4)),
 }
 
@@ -493,7 +493,7 @@ def write_pair_sources():
 
 if __name__ == "__main__":
     if "--write" in sys.argv:
-        sys.exit("FROZEN since the shape pass (IR13a2, 2026-12-08): the 21 PNGs and their cells in "
+        sys.exit("FROZEN since the shape pass (IR13a2, 2026-12-08; refrozen after the hoop fix IR13a3): the 21 PNGs and their cells in "
                  "items-wear.png are the source, edited with px; --write refuses")
     built = build()
     if "--write" in sys.argv:
