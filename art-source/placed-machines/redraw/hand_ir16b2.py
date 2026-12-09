@@ -31,18 +31,44 @@ REVIEW = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16b2-batch2.p
 # The keg's honey wood and neutral iron for all four, plus the goods each one shows.
 KEY = dict(b1.HONEY, **{
     "i": ("stone", 4),   # iron highlight, knobs
-    "W": ("cream", 4),   # cheese and mayonnaise, lit
-    "C": ("cream", 3),   # cheese and mayonnaise, base
-    "e": ("cream", 2),   # cheese rind, cream in shade
-    "f": ("cream", 1),   # the deepest cream
+    "W": ("cream", 4),   # mayonnaise, lit; the cheese's glint
+    "C": ("cream", 3),   # mayonnaise, base
+    "e": ("cream", 2),   # cream in shade
     "G": ("glass", 3),   # glass glint
     "g": ("glass", 2),   # glass
     "q": ("glass", 1),   # glass in shade
-    "Y": ("gold", 4),    # oil lit, light seeds
-    "y": ("gold", 3),    # oil, seeds
-    "z": ("gold", 2),    # oil in shade
-    "Z": ("gold", 1),    # oil, the deepest
+    "Y": ("gold", 4),    # oil and cheese lit, light seeds
+    "y": ("gold", 3),    # oil, cheese rind, seeds
+    "z": ("gold", 2),    # oil and rind in shade
+    "Z": ("gold", 1),    # the deepest
     "#": ("wall", 2),    # dark seeds
+})
+
+# IR16b2 fixes: one wood or paint per machine so batch 2 is not one honey block. The cheese
+# press keeps the keg's honey; the others change only the wood characters of KEY.
+# Mayonnaise machine: chestnut, one step darker than the honey, so the cream window shows.
+MAYO_KEY = dict(KEY, **{
+    "2": ("amber", 1),
+    "3": ("hair", 3),
+    "m": ("amber", 2),
+    "4": ("hair", 4),
+    "H": ("hair", 5),
+})
+# Seed maker: a box painted barn red on the `cloth` ramp, the gold seeds and tin funnel on it.
+SEED_KEY = dict(KEY, **{
+    "2": ("cloth", 0),
+    "3": ("cloth", 1),
+    "m": ("cloth", 2),
+    "4": ("cloth", 3),
+    "H": ("cloth", 4),
+})
+# Oil maker: dark walnut on the `post` ramp, so the gold flask and the iron read on it.
+OIL_KEY = dict(KEY, **{
+    "2": ("post", 0),
+    "3": ("post", 1),
+    "m": ("post", 2),
+    "4": ("post", 3),
+    "H": ("siding", 5),
 })
 
 CHEESE_PRESS = [
@@ -64,11 +90,11 @@ CHEESE_PRESS = [
     "O4mOHH4444m3O23O",  # 15 lit top
     "O4mOm3333322O23O",  # 16 darker underside
     "O4mOOOOOOOOOO23O",  # 17
-    "O4mO2CWWWCC2O23O",  # 18 the cheese wheel: corners in the dark back, so it reads round
-    "O4mOCWWCCCCeO23O",  # 19 the top face, lit upper left
-    "O4mOeCCCCCeeO23O",  # 20 its front edge curving away
-    "O4mOfCeeeeffO23O",  # 21 the rind, darker, shade to the right
-    "O4mO2feeeff2O23O",  # 22 the bottom curve
+    "O4mOOYYYYYyOO23O",  # 18 a yellow cheese wheel, its corners the dark back, not wood
+    "O4mOYWYYYYyzO23O",  # 19 the top face, a cream glint upper left
+    "O4mOzyyyyyyzO23O",  # 20 the rind's top edge
+    "O4mOyyyyyzzZO23O",  # 21 the rind, shade to the right
+    "O4mOOzzzzzZOO23O",  # 22 the bottom curve
     "O4mOOOOOOOOOO23O",  # 23
     "O4HHH444444m223O",  # 24 the base box, lit top edge, highlight cluster two
     "O4HH4m44443m223O",  # 25 plank seams as shade steps at cols 5 and 10
@@ -98,10 +124,10 @@ MAYONNAISE_MACHINE = [
     "..O4mcccaaa23O..",  # 14 hoop one: a 6 px middle,
     "..Occ44m4m3aaO..",  # 15 then 2 a row lower at the sides
     ".O4H4OOOOm3223O.",  # 16 the shoulder; the round window's top
-    ".OHHOGggqO3223O.",  # 17 the glass above the cream; highlight cluster two on the body
-    ".OHHOWWCCO3223O.",  # 18 the cream, lit upper left
-    ".O44OWCCeO3223O.",  # 19
-    ".O44OCCefO3223O.",  # 20 in shade lower right
+    ".OHHOGWWCO3223O.",  # 17 one glass glint over the cream; highlight cluster two on the body
+    ".OHHOWWWCO3223O.",  # 18 the cream, white and lit upper left
+    ".O44OWWCCO3223O.",  # 19
+    ".O44OCCCeO3223O.",  # 20 one tan pixel of shade lower right
     ".O44mOOOOm3223O.",  # 21 the window's bottom, corners left as wood so it reads round
     ".O44m4444m3223O.",  # 22 stave seams as shade steps at cols 4 and 9
     ".O44m4444m3223O.",  # 23 2 px form shadow and 1 px reflected light down the right
@@ -172,12 +198,12 @@ OIL_MAKER = [
     "O4HHH444444m223O",  # 18 lit top edge, highlight cluster
     "O4HH4m44443m223O",  # 19 board seams as shade steps at cols 5 and 10
     "O4444m44443m223O",  # 20
-    "O4444mccaa3m223O",  # 21 the spout: a light iron fitting,
-    "O4444mmkkm3m223O",  # 22 a short dark spout, two wide, shade under the fitting
-    "O4444m44km3m223O",  # 23 its tip
+    "O4444m4aa43m223O",  # 21 a nozzle, not the keg's T tap: a small iron fitting,
+    "O4444m4km43m223O",  # 22 one dark pixel of nozzle, shade beside it
+    "O4444m4Y443m223O",  # 23 a bead of gold oil under it
     "O4444m44443m223O",  # 24 2 px form shadow and 1 px reflected light down the right
-    "O4444m44443m223O",  # 25
-    "O4444m44443m223O",  # 26
+    "OcccccccccccaaaO",  # 25 an iron strap round the press, lit left, darker right
+    "O3333m33333m223O",  # 26 its shadow on the wood, not a second iron row
     "O4m44m4m443m223O",  # 27 the lower box a little darker
     "O332m332222m223O",  # 28 the underside, darker at the corners
     "O4m2OOOOOOOO2m3O",  # 29 the keg's corner legs, short
@@ -186,10 +212,10 @@ OIL_MAKER = [
 ]
 
 MACHINES = {
-    "machine-cheese-press": CHEESE_PRESS,
-    "machine-mayonnaise-machine": MAYONNAISE_MACHINE,
-    "machine-seed-maker": SEED_MAKER,
-    "machine-oil-maker": OIL_MAKER,
+    "machine-cheese-press": (CHEESE_PRESS, KEY),
+    "machine-mayonnaise-machine": (MAYONNAISE_MACHINE, MAYO_KEY),
+    "machine-seed-maker": (SEED_MAKER, SEED_KEY),
+    "machine-oil-maker": (OIL_MAKER, OIL_KEY),
 }
 
 
@@ -220,7 +246,7 @@ def review(built):
 
 
 def main():
-    built = {n: b1.build(g, KEY) for n, g in MACHINES.items()}
+    built = {n: b1.build(g, k) for n, (g, k) in MACHINES.items()}
     for n, a in built.items():
         px.write_indexed(a, os.path.join(dt.OUT, n + ".png"))
     dt.paste(built)
