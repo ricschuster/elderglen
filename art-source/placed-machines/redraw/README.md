@@ -16,6 +16,11 @@
 - `hand_ir15a3.py`: the IR15a3 hand fix, kept as a record: the bee house and the oil maker
   cleared and redrawn whole as named (ramp, step) values at named pixels, all 25 cells pasted, and
   a review rendered to `art-source/build/review/ir15a3-machines.png`. Already applied.
+- `hand_ir15a4.py`: the IR15a4 style match, kept as a record: reads the 25 PNGs at the IR15a3
+  commit, moves them onto the icons' clean ramps (wood and frames `hair`, iron brighter `silver`,
+  brick `fruit`, wicker `hair`), rounds hard box corners, adds a rim light, then hand edits (one
+  cream shine each; the keg, charcoal kiln, oil maker and dehydrator redrawn whole), pastes all 25
+  and renders `art-source/build/review/ir15a4-machines-3x.png`. Already applied.
 - `review_ir15.py`: the 25 before (git `HEAD`, or `--ref=<commit>`) and after at 3x on the farm
   green, a row after on a shed floor brown, three machines with `machine-ready` over them, the
   tappers over a trunk strip and the shellfish pots on water, then the 25 at 1x, into
