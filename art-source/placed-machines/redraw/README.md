@@ -64,3 +64,7 @@ each hand script's main exit), as the old 25 cell layout would break both sheets
   of home palette values, no kit), the style key the other tall machines follow (note 115,
   IR15c1). Writes `tall/machine-keg.png` and pastes only the keg cell; `--review` renders
   `art-source/build/review/ir15c1-keg.png`. Edit the grid and rerun.
+- `hand_keg_c2.py`: the keg redrawn by hand, lying on its side on a plank stand, in lighter
+  honey wood with calm shading (note 115, IR15c2); supersedes `hand_keg_c1.py`, kept as the
+  record (rerunning c1 would overwrite the keg). `--review` renders
+  `art-source/build/review/ir15c2-keg.png`.
