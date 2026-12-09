@@ -2409,3 +2409,32 @@ finish kept:
 
 Review: `art-source/build/review/ir15c11-keg.png` (c11, c10 and c7 at 8x, then beside the player
 at 8x, 3x and 1x on grass and on a wood floor).
+
+**IR15c12 (2026-12-09): a barrel lying on a stand, seen end-on.** The owner sent reference
+screenshots (look only, nothing copied or sampled, ADR 0002), and the keg now follows the
+approach of the Stardew keg: a barrel lying on its side on a low stand, seen from its end and
+slightly above, about as tall as the player. A new design in
+`art-source/placed-machines/redraw/hand_keg_c12.py`, drawn by hand pixel by pixel, 31 px (rows 1
+to 31), the IR15c7 finish kept:
+
+- Width: 8, 12 and 14 across rows 1 to 3 (the rounded top), the full 16 px from row 4 to row
+  26, then two corner legs (rows 27 to 31) with a 6 px gap between them.
+- The upper part (rows 1 to 12) is the body seen from above, on mid shade (`amber` 3) so the end
+  reads lighter: short plank seams running away from the viewer (cols 4, 7, 10), three thin
+  `stone` 2 hoops arching with the form (middle on rows 3, 7 and 11, ends a row and two rows
+  lower at the sides, lit `stone` 3 on the left), the 2 px form shadow and 1 px reflected light
+  down the right.
+- The lower part (rows 12 to 25) is the round end: a disc on base honey (`hair` 5), 14 px across,
+  with a thin `amber` 1 rim that curves in at the corners (6, 10, 12, then 14 wide), faint boards
+  at cols 6 and 10, and shade growing to the lower right. The lowest hoop hugs its top edge.
+- The tap at the bottom centre of the disc: a light `stone` 3 fitting (rows 20 and 21), then a
+  dark `stone` 1 spout pointing down, two wide and then one, its tip just below the barrel.
+- Three highlight clusters (the top, the upper left band, the disc's upper left); the legs keep
+  c7's lit outer and darker inner faces.
+
+What changed from c11: the barrel lies down instead of standing, the vertical staves become
+short seams on the top, the lid ellipse becomes the round end facing the viewer, the tap moves
+from the side of the body to the bottom of the end, and the legs return.
+
+Review: `art-source/build/review/ir15c12-keg.png` (c12, c11 and c7 at 8x, then beside the player
+at 8x, 3x and 1x on grass and on a wood floor).
