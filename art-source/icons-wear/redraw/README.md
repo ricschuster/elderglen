@@ -32,6 +32,10 @@ fix (IR13a3) rewrote the 14 rings from the script by an outside call of `build()
 - Before the freeze, `--write` wrote `art-source/icons-wear/icon-<name>.png` for the 21 singles, pastes only
   those cells into `items-wear.png`, and writes `pair-band.png` (the pair step map in greys, the two
   boxes as faint red frames) and `pair-preview.png` (4 sample pairs).
+- `compose_pairs.py` (IR13b): composes the 91 pair cells of `items-wear.png` from the single PNGs by the
+  rule above (pair band, A's identity in box A, B's in box B, each clipped to its 7 by 7 box); rewrites
+  only the pair cells, safe to rerun, and writes `art-source/build/review/ir13b-pairs-3x.png` (91 at
+  3x in 13 columns, a 1x strip under).
 - `review_ir13.py`: the 21 cells before (git `HEAD`, or `--ref=<commit>`) and after at 3x on the
   slot colour, the 21 at 1x, then `pair-preview.png` at 3x, into
   `art-source/build/review/ir13a-wear-3x.png` (or `--out=<name.png>`).

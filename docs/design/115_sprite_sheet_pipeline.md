@@ -1898,3 +1898,16 @@ and 1x the rings read as cups). Review: `art-source/build/review/ir13a3-wear-3x.
 Still weak: on silver the dark inner face is only mid grey (silver's step 1 is its step 2); the
 vampire fangs sit on the pale band top and are faint at 1x; the savage claw still reads more as a
 hook than a claw.
+
+Package IR13b (2026-12-08): the 91 forged ring pair cells of `art/items/items-wear.png` composed by
+`art-source/icons-wear/redraw/compose_pairs.py` from the passed single PNGs. Per pair: `PAIR_BAND` in
+A's metal left of the seam and B's right of it; each identity is the single PNG's setting box (x 4 to
+10, y 1 to 7) keeping only pixels that differ from `ring_band(metal)`, laid in box A (x 1 to 7) or box
+B (x 8 to 14), so it is clipped to its own box. Nothing redrawn. Verified by script: exactly the 91
+pair cells differ from HEAD, the 21 singles, the singles' PNGs, `draw_wear.py` and `items-wear.json`
+are unchanged. Review: `art-source/build/review/ir13b-pairs-3x.png`.
+
+How it reads: every pair shows two distinct settings on one hoop with two metals, and the identities
+stay inside their boxes at 3x. Still weak: the two boxes touch with no gap, so two wide settings
+(sturdy band with a gem, glow with magnet) crowd at the middle; at 1x the small identities
+(fangs, thorns) are faint, as in the singles.
