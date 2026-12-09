@@ -2610,37 +2610,34 @@ One shape round for the working loops of all 17 tall machines, judged in one loo
 frame passes. `art-source/placed-machines/redraw/shapes_ir16w.py` reads each still grid from its
 source (the c14 keg and batch 1 in their finished colours, the other 12 as the approved IR16a
 blockouts in flat tones) as frame 0, and every other frame is a hand typed edit of the rows that
-move, one character per pixel. The script asserts the rulings per frame: 2 to 4 frames, the
-outline and silhouette unchanged, and only smoke, steam, sparks and bees outside the silhouette,
-at most 2 px from it. It writes only review images; the sheet, the tall PNGs and `src/` are
+move, one character per pixel. The script asserts the rulings per frame (round 2: see below). It
+writes only review images; the sheet, the tall PNGs and `src/` are
 untouched. Timings are multiples of 100 ms, so all loops meet on one 2400 ms cycle.
 
-| Machine | Frames | ms per frame | What moves |
-| --- | --- | --- | --- |
-| keg | 4 | 300 | a drip at the tap: a bead swells in the tip, hangs below it, falls away |
-| cask | 4 | 300 | ferment bubbles cross the dark lid and pop at the back chime |
-| dye-vat | 4 | 300 | ripples run out from the paddle across the dye; the glint dims |
-| worm-bin | 4 | 300 | a worm peeks out under the lid's lip, raises its head, ducks back |
-| bee-house | 4 | 200 | a bee walks the landing board to the slot; two fly round and under the box |
-| cheese-press | 3 | 400 | the screw turns: light runs along the T handle, thread marks run down |
-| charcoal-kiln | 4 | 300 | a smoke puff leaves the chimney and drifts right; the embers flicker |
-| mayonnaise-machine | 4 | 200 | the cream churns in the window, the light curd swirling clockwise |
-| loom | 4 | 300 | the shuttle crosses the warp, then the beater bar swings down onto the cloth |
-| geode-crusher | 4 | 200 | a dark spoke swings round the grindstone's hub; grit in the output slot |
-| furnace | 4 | 300 | the fire in the mouth swells and settles; a spark rises from the chimney |
-| dehydrator | 4 | 300 | steam wisps rise off the vented cap, left then right |
-| crystalarium | 4 | 200 | a glint on the crystal: a point, a small star, fading |
-| seed-maker | 4 | 300 | a seed drops into the funnel, then the seeds in the tray shuffle along |
-| recycler | 4 | 300 | scrap passes through the mouth; the lever knob rattles |
-| preserves-jar | 4 | 300 | pale bubbles rise slowly through the fruit |
-| oil-maker | 4 | 300 | oil beads at the spout and drips down the box; a bubble rises in the flask |
+| Machine | Frames | ms per frame | What moves | Pulse (w, h / period) | Particles |
+| --- | --- | --- | --- | --- | --- |
+| keg | 4 | 300 | a bead swells in the tap tip, hangs, falls away | +1, -1 / 1200 ms | gold bubbles, 1 px, rise 14 px / 1200 ms, every 400 ms |
+| cask | 4 | 300 | ferment bubbles cross the lid and pop at the chime | +1, -1 / 1200 ms | amber bubbles, 1 px, rise 12 / 1200, every 600 |
+| dye-vat | 4 | 300 | the paddle rocks from its lean to upright and back; ripples | +1, -1 / 1200 ms | dye bubbles, 1 px, rise 10 / 1000, every 600 |
+| worm-bin | 4 | 300 | a worm peeks out under the lid's lip and ducks back | none | none |
+| bee-house | 4 | 200 | a bee walks the board to the slot; two fly round the box | none | bees, 1 px, from the slot, sway, rise 14 / 1600, every 800 |
+| cheese-press | 4 | 300 | the T handle turns (foreshortens to end-on and back); thread marks run down | +1, -1 / 1200 ms | none |
+| charcoal-kiln | 4 | 300 | the embers flicker | none | smoke, 2 px shrinking to 1, drifts right, rise 16 / 1600, every 800 |
+| mayonnaise-machine | 4 | 200 | the plunger pumps down two rows and back; the cream swirls | +1, -1 / 800 ms | none |
+| loom | 4 | 300 | the shuttle crosses the warp, the beater swings down onto the cloth | none | none |
+| geode-crusher | 4 | 200 | a spoke turns round the grindstone's hub; grit in the slot | none | none |
+| furnace | 4 | 300 | the fire swells to a near white core and settles | none | sparks, 1 px, rise 12 / 600, every 800 |
+| dehydrator | 4 | 300 | steam wisps leave the cap, left then right | none | steam, 1 px, sway, rise 10 / 1200, every 600 |
+| crystalarium | 4 | 200 | a glint on the crystal: a point, a small star, fading | none | none |
+| seed-maker | 4 | 200 | the funnel jiggles right and left as a seed drops in; the tray's seeds shuffle | none | none |
+| recycler | 4 | 300 | the lever pulls down two rows and springs back; scrap through the mouth | none | none |
+| preserves-jar | 4 | 300 | pale bubbles rise through the fruit | +1, -1 / 1200 ms | fruit bubbles, 1 px, rise 12 / 1200, every 600 |
+| oil-maker | 4 | 300 | oil beads at the spout and drips; a bubble in the flask | +1, -1 / 1200 ms | none |
 
-Judgement calls: the mayonnaise machine's plunger and the recycler's lever stay still, because
-moving either changes the height or silhouette (the ruling); the churning cream and the scrap
-in the mouth show the work instead. The dye vat's paddle stays put for the same reason, the
-ripples carry the stirring. The loom's beater frame is the largest edit (32 px): the bar moves
+Round 1 judgement calls (the plunger, lever and paddle kept still under the old silhouette
+ruling) are replaced by round 2 below; the table shows round 2. The loom's beater frame is the largest edit (32 px): the bar moves
 down one row over the cloth's top row, inside the frame. Particles (kiln smoke, dehydrator
-steam, furnace sparks, bees) are 1 or 2 px and stay within 2 px of the silhouette.
+steam, furnace sparks, bees) were 1 or 2 px within 2 px of the silhouette in round 1.
 
 Review: `art-source/build/review/ir16w-loops.png` (one row per machine in two columns, the frames
 at 4x on a light floor, named, with the idea and timing) and
@@ -2659,3 +2656,19 @@ ground shadows, each looping at its own timing).
   bubble or churn, and particles (bubbles, smoke, steam, sparks) that may rise above the
   machine's cell. The pulse and particles are code (`src/scenes/`), so they need no extra
   frames; their sizes and timings are set per machine in the loop table.
+
+**Round 2 (2026-12-09)**, on the rulings above, in the same script. Real moving parts: the
+mayonnaise plunger pumps down two rows, the recycler lever pulls down two rows, the dye vat
+paddle rocks upright, the cheese press handle foreshortens to end-on as it turns, and the seed
+maker funnel jiggles a pixel each way; the loom's beater already swung. The checks now assert
+only that the still frame is the approved grid, 2 to 4 frames on the 100 ms tick, and the feet
+on row 31 in every frame. Each machine also has a pulse (`PULSE`: extra width and height in
+whole source pixels at the peak, eased over a period, nearest-neighbour from the bottom centre)
+and a particle spec (`PARTICLES`: kind, colour, size, spawn points, rise, life, interval, up to
+16 px above the cell); both are what the game will do in code and the GIF previews them, with a
+16 px margin above each machine. The pulse goes to the machines that bubble, ferment, churn or
+press (keg, cask, dye vat, mayonnaise machine, preserves jar, oil maker, cheese press), all +1
+wide and -1 tall. The kiln's smoke and the furnace's spark moved from drawn pixels to particles,
+so they rise well above the top; the dehydrator keeps its drawn wisps at the cap and adds rising
+steam, and the bee house keeps its drawn bees and adds bees leaving the slot. The furnace's
+brighter fire was `gold` 4 on `gold` 4 in round 1 (no change); it is now a `cream` 4 core.

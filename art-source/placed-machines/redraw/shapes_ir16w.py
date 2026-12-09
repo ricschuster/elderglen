@@ -1,15 +1,18 @@
 """IR16w (note 115): a shape round for the working loops of all 17 tall machines.
 
-Owner ruling 2026-12-09 ("Working loops for the tall machines"): every tall machine gets a
-working loop of 2 to 4 frames that shows what it does, changing only a small moving part; the
-outline, silhouette and height stay the still frame's, so the machine never jumps. Smoke, steam,
-sparks and bees may go up to 2 px outside the still silhouette, inside the 16x32 cell.
+Owner rulings 2026-12-09 ("Working loops for the tall machines" and "Owner rulings on IR16w"):
+every tall machine gets a working loop of 2 to 4 drawn frames that shows what it does. Round 2:
+moving parts may change the outline (a plunger pumps, a lever pulls, a paddle stirs); the still
+frame keeps the approved silhouette. On top of the frames the game adds, in code, a gentle
+whole-sprite squash pulse anchored at the feet (PULSE) and particles that may rise above the
+cell (PARTICLES); the GIF previews both.
 
 Frame 0 of each loop is the still grid, read from its source script: the c14 keg
 (hand_keg_c14.py) and batch 1 (hand_ir16b1.py) in their finished colours, the other 12 as the
 approved IR16a blockouts (shapes_ir16a.py) in flat tones. Every other frame is a hand drawn edit
 of the still grid: whole rows retyped by hand, one character per pixel, no scripted shapes. The
-extra characters for the moving parts are in EXTRA. `check` asserts the rules above per frame.
+extra characters for the moving parts are in EXTRA. `check` asserts the still frame is the
+approved grid, 2 to 4 frames, the timing, and the feet on row 31 in every frame.
 
 Writes only review images, never the sheet, the tall PNGs or src/:
 
@@ -18,7 +21,8 @@ Writes only review images, never the sheet, the tall PNGs or src/:
 `art-source/build/review/ir16w-loops.png`: one row per machine in two columns, the frames side
 by side at 4x on a light floor, each named, with the idea and the timing under it.
 `art-source/build/review/ir16w-loops.gif`: the player and all 17 at 3x on grass on the game's
-ground shadows, each looping at its own timing, composed on the common 100 ms tick.
+ground shadows, a margin above each for particles, each looping at its own timing with its
+pulse and particles, composed on the common 100 ms tick.
 """
 import math
 import os
@@ -59,12 +63,12 @@ def pad(rows):
     return ["." * dt.W] * (dt.H - len(rows)) + list(rows)
 
 
-# Each machine: the still grid, its key, ms per frame, the idea, whether particles may leave the
-# silhouette, and the frames after the still one as {row: the row retyped by hand}.
+# Each machine: the still grid, its key, ms per frame, the idea, and the frames after the still
+# one as {row: the row retyped by hand}.
 LOOPS = {}
 
 LOOPS["keg"] = dict(
-    still=hk.GRID, key=hk.KEY, ms=300, particles=False,
+    still=hk.GRID, key=hk.KEY, ms=300,
     idea="a drip at the tap: a bead swells in the tip, hangs below it and falls away",
     frames=[
         {23: "O4mm3mm=mmm2333O"},  # the bead in the tap's tip
@@ -74,7 +78,7 @@ LOOPS["keg"] = dict(
     ])
 
 LOOPS["cask"] = dict(
-    still=b1.CASK, key=b1.CASK_KEY, ms=300, particles=False,
+    still=b1.CASK, key=b1.CASK_KEY, ms=300,
     idea="ferment bubbles on the dark lid: one rises across it and pops at the chime, "
          "a second follows",
     frames=[
@@ -86,19 +90,25 @@ LOOPS["cask"] = dict(
     ])
 
 LOOPS["dye-vat"] = dict(
-    still=b1.DYE_VAT, key=b1.DYE_KEY, ms=300, particles=False,
-    idea="ripples run out from the paddle across the dye; the glint dims as they reach it",
+    still=b1.DYE_VAT, key=b1.DYE_KEY, ms=300,
+    idea="the paddle stirs, rocking from its lean to upright and back; ripples run out from it",
     frames=[
-        {13: ".O4XXXXXmQXXXmO.",
-         14: ".O4PLPQXQLQQQmO."},  # a ring beside the paddle
-        {13: ".O4XXXXXmXQXXmO.",
-         14: ".O4PLPLXQQLQQmO."},  # it widens both ways
-        {13: ".O4XXXXXmXXQXmO.",
-         14: ".O4PPPQXQQQLQmO."},  # at the rim; the glint broken by the ripple
+        {7: "...........OOO..",
+         8: "..........O4mO..",
+         13: ".O4XXXXXmQXXXmO.",
+         14: ".O4PLPQXQLQQQmO."},  # the paddle steeper; a ring beside it
+        {7: "..........OOO...",
+         8: ".........O4mO...", 9: ".........O4mO...",
+         13: ".O4XXXXXmXQXXmO.",
+         14: ".O4PLPLXQQLQQmO."},  # upright; the ring widens both ways
+        {7: "...........OOO..",
+         8: "..........O4mO..",
+         13: ".O4XXXXXmXXQXmO.",
+         14: ".O4PPPQXQQQLQmO."},  # rocking back; the ring at the rim breaks the glint
     ])
 
 LOOPS["worm-bin"] = dict(
-    still=b1.WORM_BIN, key=b1.WORM_KEY, ms=300, particles=False,
+    still=b1.WORM_BIN, key=b1.WORM_KEY, ms=300,
     idea="a worm peeks out under the lid's lip, raises its head, looks round and ducks back",
     frames=[
         {14: ".OMMN&MNNNNKKNO."},  # the tip shows under the lip
@@ -109,7 +119,7 @@ LOOPS["worm-bin"] = dict(
     ])
 
 LOOPS["bee-house"] = dict(
-    still=b1.BEE_HOUSE, key=b1.BEE_KEY, ms=200, particles=True,
+    still=b1.BEE_HOUSE, key=b1.BEE_KEY, ms=200,
     idea="bees: one walks the landing board to the slot, two fly round the box and under it",
     frames=[
         {17: ".O444mmm44mmm3O*",   # a bee beside the box
@@ -123,44 +133,44 @@ LOOPS["bee-house"] = dict(
     ])
 
 LOOPS["cheese-press"] = dict(
-    still=pad(s16.SHAPES["cheese-press"]), key=s16.KEY, ms=400, particles=False,
-    idea="the screw turns: the light runs along the T handle and the thread marks run down "
+    still=pad(s16.SHAPES["cheese-press"]), key=s16.KEY, ms=300,
+    idea="the T handle turns: it foreshortens to end-on and back, the thread marks run down "
          "the screw",
     frames=[
-        {4: "...OiIIIIIijO...",
-         6: "......OiiO......", 7: "......OIjO......",
-         9: "OWWWWWWiiWWWWWwO", 10: "OwwwwwwIjwwwwwvO",
-         12: "OWwO..OiiO..OwvO", 13: "OWwO..OIjO..OwvO"},
-        {4: "...OiiIIIIIjO...",
-         7: "......OiiO......", 8: ".OOOOOOIjOOOOOO.",
-         10: "OwwwwwwiiwwwwwvO", 11: "OWwOOOOIjOOOOwvO",
-         13: "OWwO..OiiO..OwvO"},
+        {3: ".....OOOOOO.....", 4: ".....OIIijO.....", 5: ".....OOIiOO.....",
+         6: "......OiiO......", 9: "OWWWWWWiiWWWWWwO", 12: "OWwO..OiiO..OwvO"},
+        {3: "......OOOO......", 4: "......OIjO......", 5: "......OIiO......",
+         7: "......OiiO......", 10: "OwwwwwwiiwwwwwvO", 13: "OWwO..OiiO..OwvO"},
+        {3: ".....OOOOOO.....", 4: ".....OjiIIO.....", 5: ".....OOIiOO.....",
+         8: ".OOOOOOiiOOOOOO.", 11: "OWwOOOOiiOOOOwvO"},
     ])
 
 LOOPS["charcoal-kiln"] = dict(
-    still=pad(s16.SHAPES["charcoal-kiln"]), key=s16.KEY, ms=300, particles=True,
-    idea="a puff of smoke leaves the chimney and drifts off; the embers in the mouth flicker",
+    still=pad(s16.SHAPES["charcoal-kiln"]), key=s16.KEY, ms=300,
+    idea="the embers in the mouth flicker",
     frames=[
-        {2: "...........~~...",
-         19: "OKKKkOjjyjOkkxxO", 20: "OKKKkOyYyyOkkxxO"},
-        {1: "...........~~...", 2: "...........-~~..",
-         19: "OKKKkOjyYjOkkxxO", 20: "OKKKkOYYYyOkkxxO"},
-        {1: "............-~~.", 2: ".............-..",
-         20: "OKKKkOyyYyOkkxxO", 21: "OkkkkO#yY#OkkxxO"},
+        {19: "OKKKkOjjyjOkkxxO", 20: "OKKKkOyYyyOkkxxO"},
+        {19: "OKKKkOjyYjOkkxxO", 20: "OKKKkOYYYyOkkxxO"},
+        {20: "OKKKkOyyYyOkkxxO", 21: "OkkkkO#yY#OkkxxO"},
     ])
 
 LOOPS["mayonnaise-machine"] = dict(
-    still=pad(s16.SHAPES["mayonnaise-machine"]), key=s16.KEY, ms=200, particles=False,
-    idea="the cream churns in the window: the light curd swirls round clockwise "
-         "(plunger kept still, see note)",
+    still=pad(s16.SHAPES["mayonnaise-machine"]), key=s16.KEY, ms=200,
+    idea="the plunger pumps down two rows and back; the cream swirls clockwise in the window",
     frames=[
-        {17: ".OWwOcCCCOwwvvO.", 18: ".OWwOcccCOwwvvO.", 19: ".OWwOecccOwwvvO."},
-        {17: ".OWwOcccCOwwvvO.", 18: ".OWwOeccCOwwvvO.", 19: ".OWwOecCCOwwvvO."},
-        {17: ".OWwOccccOwwvvO.", 18: ".OWwOCcceOwwvvO.", 19: ".OWwOCCceOwwvvO."},
+        {5: "................", 6: "......OOOO......", 7: ".....OIIijO.....",
+         8: "......OOOO......",
+         17: ".OWwOcCCCOwwvvO.", 18: ".OWwOcccCOwwvvO.", 19: ".OWwOecccOwwvvO."},
+        {5: "................", 6: "................",
+         8: ".....OIIijO.....", 9: "......OOOO......",
+         17: ".OWwOcccCOwwvvO.", 18: ".OWwOeccCOwwvvO.", 19: ".OWwOecCCOwwvvO."},
+        {5: "................", 6: "......OOOO......", 7: ".....OIIijO.....",
+         8: "......OOOO......",
+         17: ".OWwOccccOwwvvO.", 18: ".OWwOCcceOwwvvO.", 19: ".OWwOCCceOwwvvO."},
     ])
 
 LOOPS["loom"] = dict(
-    still=pad(s16.SHAPES["loom"]), key=s16.KEY, ms=300, particles=False,
+    still=pad(s16.SHAPES["loom"]), key=s16.KEY, ms=300,
     idea="the shuttle crosses the warp, then the beater bar swings down onto the cloth",
     frames=[
         {15: "OWwOLWL.L.L.OwvO"},  # the shuttle enters on the left
@@ -172,7 +182,7 @@ LOOPS["loom"] = dict(
     ])
 
 LOOPS["geode-crusher"] = dict(
-    still=pad(s16.SHAPES["geode-crusher"]), key=s16.KEY, ms=200, particles=False,
+    still=pad(s16.SHAPES["geode-crusher"]), key=s16.KEY, ms=200,
     idea="the grindstone turns: a dark spoke swings round the hub; grit shows in the output "
          "slot",
     frames=[
@@ -186,19 +196,17 @@ LOOPS["geode-crusher"] = dict(
     ])
 
 LOOPS["furnace"] = dict(
-    still=pad(s16.SHAPES["furnace"]), key=s16.KEY, ms=300, particles=True,
-    idea="the fire in the mouth swells and settles; a spark rises from the chimney and cools",
+    still=pad(s16.SHAPES["furnace"]), key=s16.KEY, ms=300,
+    idea="the fire in the mouth swells and settles",
     frames=[
-        {18: "OIiiO*YYYyyOijjO", 19: "OIiiO*YYYyyOijjO", 21: "OIiiOYYYyy#OijjO"},
-        {3: "........*.......",
-         18: "OIiiO**YYYyOijjO", 19: "OIiiO**YYyyOijjO", 20: "OIiiO*YYYyyOijjO",
+        {18: "OIiiO+YYYyyOijjO", 19: "OIiiO+YYYyyOijjO", 21: "OIiiOYYYyy#OijjO"},
+        {18: "OIiiO++YYYyOijjO", 19: "OIiiO++YYyyOijjO", 20: "OIiiO+YYYyyOijjO",
          21: "OIiiOYYYyy#OijjO", 23: "OIiiOYYyy##OijjO"},
-        {2: ".......=........",
-         18: "OIiiO*YYYyyOijjO"},
+        {18: "OIiiO+YYYyyOijjO"},
     ])
 
 LOOPS["dehydrator"] = dict(
-    still=pad(s16.SHAPES["dehydrator"]), key=s16.KEY, ms=300, particles=True,
+    still=pad(s16.SHAPES["dehydrator"]), key=s16.KEY, ms=300,
     idea="warm steam wisps rise off the vented cap, one at a time, left then right",
     frames=[
         {1: ".....:.........."},
@@ -207,7 +215,7 @@ LOOPS["dehydrator"] = dict(
     ])
 
 LOOPS["crystalarium"] = dict(
-    still=pad(s16.SHAPES["crystalarium"]), key=s16.KEY, ms=200, particles=False,
+    still=pad(s16.SHAPES["crystalarium"]), key=s16.KEY, ms=200,
     idea="a glint on the crystal: a point of light, a small star, then fading",
     frames=[
         {11: ".OGGgO+AasOggqO."},
@@ -216,26 +224,33 @@ LOOPS["crystalarium"] = dict(
     ])
 
 LOOPS["seed-maker"] = dict(
-    still=pad(s16.SHAPES["seed-maker"]), key=s16.KEY, ms=300, particles=False,
-    idea="a seed drops into the funnel, then the seeds in the tray shuffle along",
+    still=pad(s16.SHAPES["seed-maker"]), key=s16.KEY, ms=200,
+    idea="the funnel jiggles right and left on its neck as a seed drops in; the tray's seeds "
+         "shuffle along",
     frames=[
-        {11: "...OvvYvvvvvO..."},
+        {10: "....OOOOOOOOOO..", 11: "....OvvYvvvvvO..", 12: ".....OWWWWwwO..."},
         {20: ".OWwOyYyyy#OvvO."},
-        {20: ".OWwOyyYyy#OvvO."},
+        {10: "..OOOOOOOOOO....", 11: "..OvvvvvvvvO....", 12: "...OWWWWwwO.....",
+         20: ".OWwOyyYyy#OvvO."},
     ])
 
 LOOPS["recycler"] = dict(
-    still=pad(s16.SHAPES["recycler"]), key=s16.KEY, ms=300, particles=False,
-    idea="scrap goes through the mouth left to right; the lever knob rattles "
-         "(lever kept up, see note)",
+    still=pad(s16.SHAPES["recycler"]), key=s16.KEY, ms=300,
+    idea="the lever pulls down two rows and springs back; scrap goes through the mouth",
     frames=[
-        {18: ".OSOIjjjjjOZzzO."},
-        {11: "..........OjIO..", 18: ".OSOjjIijjOZzzO."},
-        {18: ".OSOjjjjIiOZzzO."},
+        {10: "................", 11: "..........OOOO..", 12: "..........OIjO..",
+         13: "..........OOOO..",
+         18: ".OSOIjjjjjOZzzO."},
+        {10: "................", 11: "................",
+         13: "..........OIjO..", 14: ".OOOOOOOOOOOOOO.",
+         18: ".OSOjjIijjOZzzO."},
+        {10: "................", 11: "..........OOOO..", 12: "..........OIjO..",
+         13: "..........OOOO..",
+         18: ".OSOjjjjIiOZzzO."},
     ])
 
 LOOPS["preserves-jar"] = dict(
-    still=pad(s16.SHAPES["preserves-jar"]), key=s16.KEY, ms=300, particles=False,
+    still=pad(s16.SHAPES["preserves-jar"]), key=s16.KEY, ms=300,
     idea="pale bubbles rise slowly through the fruit and vanish at the top",
     frames=[
         {19: ".OGGFFFFff?rrqO."},
@@ -244,7 +259,7 @@ LOOPS["preserves-jar"] = dict(
     ])
 
 LOOPS["oil-maker"] = dict(
-    still=pad(s16.SHAPES["oil-maker"]), key=s16.KEY, ms=300, particles=False,
+    still=pad(s16.SHAPES["oil-maker"]), key=s16.KEY, ms=300,
     idea="oil beads at the spout and drips down the box; a bubble rises in the flask",
     frames=[
         {22: "OwwwwwwO*OwwwvvO"},
@@ -254,10 +269,60 @@ LOOPS["oil-maker"] = dict(
          24: "Owwwwwww=wwwwvvO"},
     ])
 
+SOURCE = dict(
+    {n: pad(s16.SHAPES[n]) for n in s16.SHAPES},
+    **{"keg": hk.GRID, "cask": b1.CASK, "dye-vat": b1.DYE_VAT, "worm-bin": b1.WORM_BIN,
+       "bee-house": b1.BEE_HOUSE})
 ORDER = ["keg", "cask", "dye-vat", "worm-bin", "bee-house", "cheese-press", "charcoal-kiln",
          "mayonnaise-machine", "loom", "geode-crusher", "furnace", "dehydrator", "crystalarium",
          "seed-maker", "recycler", "preserves-jar", "oil-maker"]
 TICK = 100
+
+# The squash pulse the game adds (code, not frames): at the peak the whole sprite is `w` source
+# px wider and `h` px taller (negative: shorter), resized nearest-neighbour from the bottom
+# centre, easing in and out over `period` ms. None for the rest.
+PULSE = {
+    "keg": dict(w=1, h=-1, period=1200),
+    "cask": dict(w=1, h=-1, period=1200),
+    "dye-vat": dict(w=1, h=-1, period=1200),
+    "mayonnaise-machine": dict(w=1, h=-1, period=800),   # squashes with the plunger's stroke
+    "preserves-jar": dict(w=1, h=-1, period=1200),
+    "oil-maker": dict(w=1, h=-1, period=1200),
+    "cheese-press": dict(w=1, h=-1, period=1200),
+}
+
+# Particles the game adds (code, not frames). Spawn points are cell pixels (x, y), used in turn;
+# each particle rises `rise` px over `life` ms (y may go up to 16 px above the cell), a new one
+# every `every` ms. `size` px square; smoke and steam shrink by 1 px in the last third of their
+# life; smoke, steam and bees sway sideways.
+PARTICLES = {
+    "keg": dict(kind="bubble", colour=("gold", 4), size=1, spawn=[(7, 1), (9, 1), (6, 2)],
+                rise=14, life=1200, every=400),
+    "cask": dict(kind="bubble", colour=("amber", 4), size=1, spawn=[(8, 5), (5, 5)],
+                 rise=12, life=1200, every=600),
+    "dye-vat": dict(kind="bubble", colour=("root", 5), size=1, spawn=[(5, 13), (11, 13)],
+                    rise=10, life=1000, every=600),
+    "preserves-jar": dict(kind="bubble", colour=("fruit", 4), size=1, spawn=[(7, 6), (10, 6)],
+                          rise=12, life=1200, every=600),
+    "bee-house": dict(kind="bee", colour=("gold", 4), size=1, spawn=[(8, 19), (9, 19)],
+                      rise=14, life=1600, every=800),
+    "charcoal-kiln": dict(kind="smoke", colour=("stone", 4), size=2, spawn=[(11, 2), (12, 2)],
+                          rise=16, life=1600, every=800),
+    "furnace": dict(kind="spark", colour=("gold", 4), size=1, spawn=[(7, 3), (8, 3)],
+                    rise=12, life=600, every=800),
+    "dehydrator": dict(kind="steam", colour=("glass", 3), size=1, spawn=[(5, 1), (10, 1)],
+                       rise=10, life=1200, every=600),
+}
+
+
+def describe(n):
+    """The pulse and particles of one machine, for the review text."""
+    p, q = PULSE.get(n), PARTICLES.get(n)
+    a = f"pulse {p['w']:+d} w {p['h']:+d} h / {p['period']} ms" if p else "no pulse"
+    b = (f"{q['kind']} {q['size']} px, rise {q['rise']} px / {q['life']} ms, every "
+         f"{q['every']} ms" if q else "no particles")
+    return f"{a}; {b}"
+
 
 
 def grids(m):
@@ -268,8 +333,7 @@ def grids(m):
         g = list(still)
         for y, row in edit.items():
             assert len(row) == dt.W, (y, len(row), row)
-            diff = sum(a != b for a, b in zip(row, still[y]))
-            assert 0 < diff <= 8, (y, diff, row, still[y])  # a moving part, not a moved row
+            assert row != still[y], (y, row)
             g[y] = row
         out.append(g)
     return out
@@ -285,43 +349,22 @@ def build(grid, key):
     return a
 
 
-def outside(a):
-    """Transparent pixels joined to the cell's edge (4-connected): what is not the machine."""
-    out = np.zeros(a.shape, bool)
-    stack = [(y, x) for y in range(dt.H) for x in range(dt.W)
-             if (y in (0, dt.H - 1) or x in (0, dt.W - 1)) and a[y, x] == 0]
-    while stack:
-        y, x = stack.pop()
-        if out[y, x] or a[y, x] != 0:
-            continue
-        out[y, x] = True
-        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            if 0 <= y + dy < dt.H and 0 <= x + dx < dt.W:
-                stack.append((y + dy, x + dx))
-    return out
-
-
-def check(name, m, frames):
-    """The rules: 2 to 4 frames, 150 to 400 ms, the outline and silhouette kept, and only
-    particles leave it, at most 2 px from it."""
+def check(name, m, frames, source):
+    """The rules: the still frame is the approved grid, 2 to 4 frames, the timing on the tick,
+    and the feet on row 31 in every frame."""
+    assert list(m["still"]) == list(source), (name, "still frame differs from the approved grid")
     assert 2 <= len(frames) <= 4, name
     assert 150 <= m["ms"] <= 400 and m["ms"] % TICK == 0, name
-    still = frames[0]
-    out0 = outside(still)
-    solid = ~out0
-    near = np.pad(out0, 1, constant_values=True)
-    edge = solid & (near[:-2, 1:-1] | near[2:, 1:-1] | near[1:-1, :-2] | near[1:-1, 2:])
-    ys, xs = np.nonzero(solid)
-    changed = []
-    for i, f in enumerate(frames[1:], 1):
-        assert (f[edge] == still[edge]).all(), (name, i, "outline changed")
-        new = (f != 0) & out0
-        for y, x in zip(*np.nonzero(new)):
-            assert m["particles"], (name, i, "pixel outside the silhouette", y, x)
-            dist = np.min(np.maximum(abs(ys - y), abs(xs - x)))
-            assert dist <= 2, (name, i, "particle too far", y, x, dist)
-        assert (outside(f) == (out0 & ~new)).all(), (name, i, "silhouette changed")
-        changed.append(int(np.count_nonzero(f != still)))
+    for i, f in enumerate(frames):
+        assert (f[dt.H - 1] == frames[0][dt.H - 1]).all() and f[dt.H - 1].any(), (name, i)
+    for spec in (PULSE.get(name), PARTICLES.get(name)):
+        if spec:
+            assert (spec.get("period") or spec["every"]) % TICK == 0, name
+    q = PARTICLES.get(name)
+    if q:
+        assert all(y - q["rise"] >= -16 for _, y in q["spawn"]), name
+    changed = [int(np.count_nonzero(f != frames[0])) for f in frames[1:]]
+    assert all(changed), (name, changed)
     return changed
 
 
@@ -336,7 +379,7 @@ def review_png(built, pal):
     k, gap = 4, 8
     fw = 16 * k
     lines = {n: textwrap.wrap(
-        f"{LOOPS[n]['idea']}. {len(built[n])} frames x {LOOPS[n]['ms']} ms", 50)
+        f"{LOOPS[n]['idea']}. {len(built[n])} frames x {LOOPS[n]['ms']} ms; {describe(n)}", 50)
         for n in ORDER}
     cw = 4 * (fw + gap) + gap
     ch = 18 + 32 * k + 14 + 14 * max(len(v) for v in lines.values()) + gap
@@ -362,20 +405,58 @@ def review_png(built, pal):
     out.save(REVIEW)
 
 
+def pulsed(f, n, t, pal, k):
+    """The frame at scale k with the machine's squash pulse at time t, and its width at 1x."""
+    im = rgba(f, pal)
+    p = PULSE.get(n)
+    if p:
+        e = (1 - math.cos(2 * math.pi * t / p["period"])) / 2
+        im = im.resize((dt.W + round(p["w"] * e), dt.H + round(p["h"] * e)), Image.NEAREST)
+    return im.resize((im.width * k, im.height * k), Image.NEAREST)
+
+
+def particles(d, n, t, cycle, x0, y0, pal, k):
+    """Draw machine n's particles alive at time t; (x0, y0) is the cell's top left."""
+    q = PARTICLES.get(n)
+    if not q:
+        return
+    rgb = tuple(int(c) for c in pal[dt.I(*q["colour"])][:3])
+    for i in range(cycle // q["every"]):
+        age = (t - i * q["every"]) % cycle
+        if age >= q["life"]:
+            continue
+        u = age / q["life"]
+        sx, sy = q["spawn"][i % len(q["spawn"])]
+        y = sy - round(q["rise"] * u)
+        size = q["size"]
+        if q["kind"] in ("smoke", "steam"):
+            sx += round(math.sin(2 * math.pi * u) + 2 * u)
+            if u > 2 / 3:
+                size = max(1, size - 1)
+        elif q["kind"] == "bee":
+            sx += round(2 * math.sin(2 * math.pi * age / 500) + 3 * u * (1 if i % 2 else -1))
+        d.rectangle((x0 + sx * k, y0 + y * k, x0 + (sx + size) * k - 1, y0 + (y + size) * k - 1),
+                    fill=rgb)
+
+
 def review_gif(built, pal):
-    k, gap = 3, 12
+    k, gap, top = 3, 12, 16
     grass = (120, 140, 70, 255)
     player = hk.player().resize((16 * k, 36 * k), Image.NEAREST)
     rows = [[None] + ORDER[:8], ORDER[8:]]
     per = 9
     w = per * (16 * k + gap) + gap
-    rh = 40 * k
+    rh = (40 + top) * k
     cycle = 1
     for n in ORDER:
         cycle = math.lcm(cycle, LOOPS[n]["ms"] * len(built[n]))
+        for spec in (PULSE.get(n), PARTICLES.get(n)):
+            if spec:
+                cycle = math.lcm(cycle, spec.get("period") or spec["every"])
     frames, durs = [], []
     for t in range(0, cycle, TICK):
         out = Image.new("RGBA", (w, 2 * rh + gap), grass)
+        d = ImageDraw.Draw(out)
         for r, names in enumerate(rows):
             ground = r * (rh + gap) + rh - 2 * k
             for i, n in enumerate(names):
@@ -386,7 +467,9 @@ def review_gif(built, pal):
                     continue
                 f = built[n][(t // LOOPS[n]["ms"]) % len(built[n])]
                 rs.under(out, x + 8 * k, ground, rs.prop_size(16), "grass", k)
-                out.alpha_composite(rgba(f, pal, k), (x, ground - 32 * k))
+                im = pulsed(f, n, t, pal, k)
+                out.alpha_composite(im, (x + 8 * k - im.width // 2, ground - im.height))
+                particles(d, n, t, cycle, x, ground - 32 * k, pal, k)
         rgb = out.convert("RGB")
         if frames and np.array_equal(np.asarray(rgb), np.asarray(frames[-1])):
             durs[-1] += TICK
@@ -413,7 +496,7 @@ def main():
         assert not set(key) & set(EXTRA), (n, set(key) & set(EXTRA))
         key.update(EXTRA)
         built[n] = [build(g, key) for g in grids(m)]
-        changed = check(n, m, built[n])
+        changed = check(n, m, built[n], SOURCE[n])
         print(f"{n}: {len(built[n])} frames x {m['ms']} ms, changed px per frame {changed}")
     review_png(built, pal)
     print("review", REVIEW)
