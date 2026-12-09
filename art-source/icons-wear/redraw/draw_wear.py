@@ -5,14 +5,16 @@ and one telling detail.
 
 Rings (coordinator's ruling): ONE shared band, drawn once as a step map (`BAND`, ramp steps 0 to 4:
 outline, shadow, mid, light, shine) and recoloured per ring with that ring's metal ramp (`METALS`).
-Everything that tells a ring apart lives in one fixed setting box at the top of the band:
-`BOX` = x 4 to 10, y 1 to 7 (7 by 7), the same for all 14. Each identity is a 7 by 7 grid
-(`GEMS`), laid over the band; its `.` pixels let the band show through.
+Since IR13a2 the band is a finger ring hoop, 11 wide (x 2 to 12) and 10 tall (y 6 to 15), a thin
+band round a big hole open to the slot colour. Everything that tells a ring apart lives in one fixed
+setting box sitting on the top of the hoop: `BOX` = x 4 to 10, y 2 to 8 (7 by 7), the same for all
+14; its lower rows overlap the hoop's far side. Each identity is a 7 by 7 grid (`GEMS`), laid over
+the band; its `.` pixels let the band show through.
 
 Forged pairs (IR13b composes the 91 pair cells later; no pair cell is written here): `PAIR_BAND`, a
-16 wide step map with a seam at x 7 and 8, carries two boxes of the same size, `PAIR_BOXES` = A at
-x 1 to 7 and B at x 8 to 14, both y 1 to 7. Its left half (x < 8) takes A's metal, the right half
-B's. `pair(a, b)` composes one.
+step map, the hoop widened by one column (x 2 to 13) with a seam at x 7 and 8 on the near rim,
+carries two boxes of the same size, `PAIR_BOXES` = A at x 1 to 7 and B at x 8 to 14, both y 2 to 8.
+Its left half (x < 8) takes A's metal, the right half B's. `pair(a, b)` composes one.
 
 Boots: one shared boot step map (`BOOT`, side view, toe right, the opening showing at the top of the
 shaft) recoloured per boot, then one detail each. The ring box is a hand placed map.
@@ -20,7 +22,12 @@ shaft) recoloured per boot, then one detail each. The ring box is a hand placed 
 Built on the IR5 shape kit through the misc redraw helpers (`art-source/icons-misc/redraw/
 draw_misc.py`, imported only, that script is frozen).
 
---write writes art-source/icons-wear/icon-<name>.png for the 21 singles, pastes only those cells
+FROZEN since the shape pass (IR13a2, 2026-12-08): the 21 `icon-<name>.png` and their cells in
+items-wear.png are the source, edited with px; --write refuses. The script stays as the record of how
+they were built, and `pair()`, `PAIR_BAND`, `PAIR_BOXES`, `SEAM_X` and `METALS` stay importable for
+IR13b (see the README).
+
+--write wrote art-source/icons-wear/icon-<name>.png for the 21 singles, pastes only those cells
 into art/items/items-wear.png (the 91 pair cells and items-wear.json unchanged), and writes
 art-source/icons-wear/pair-band.png (the pair step map as a grey preview) and pair-preview.png
 (4 sample pairs).
@@ -56,28 +63,28 @@ def grid(rows, legend, a=None):
 
 # ---- the shared ring band: steps 0 outline, 1 shadow, 2 mid, 3 light, 4 shine ----
 
-BAND = [
+BAND = [  # a finger ring hoop, 11 wide (x 2 to 12), 10 tall (y 6 to 15), centre column x 7
     "................",
     "................",
     "................",
     "................",
     "................",
     "................",
-    "...000000000....",
-    ".0444433333220..",
-    "044111111111210.",
-    "0431.......1210.",
-    "033.........210.",
-    "03333.....22210.",
-    "023444333322210.",
-    ".0223333322210..",
-    "..02222221110...",
-    "....0000000.....",
+    ".....00000......",
+    "...044433220....",
+    "..04311111210...",
+    "..043.....210...",
+    "..043.....210...",
+    "..033.....210...",
+    "..0333...2210...",
+    "..02344433210...",
+    "...022221110....",
+    ".....00000......",
 ]
-BOX = (4, 1)  # the setting box: x 4 to 10, y 1 to 7
+BOX = (4, 2)  # the setting box: x 4 to 10, y 2 to 8, its lower rows sit on the hoop's top
 
-# the forged pair band: the single band widened by one column, a seam at x 7 / 8 ("s": step 1 in
-# A's metal on the left, "S": step 0 in B's metal on the right)
+# the forged pair band: the single hoop widened by one column (x 2 to 13), a seam at x 7 / 8 on the
+# near rim ("s": step 1 in A's metal on the left, "S": step 0 in B's metal on the right)
 PAIR_BAND = [
     "................",
     "................",
@@ -85,18 +92,18 @@ PAIR_BAND = [
     "................",
     "................",
     "................",
-    "..000000000000..",
-    ".04444333333220.",
-    "0441111111111210",
-    "0431........1210",
-    "033..........210",
-    "03333......22210",
-    "0234443sS3322210",
-    ".022333sS322210.",
-    "..022222S111100.",
-    "....00000000....",
+    ".....000000.....",
+    "...0444433220...",
+    "..043111111210..",
+    "..043......210..",
+    "..043......210..",
+    "..033......210..",
+    "..0333....2210..",
+    "..02344sS33210..",
+    "...02222S1110...",
+    ".....000000.....",
 ]
-PAIR_BOXES = ((1, 1), (8, 1))
+PAIR_BOXES = ((1, 2), (8, 2))
 SEAM_X = 8  # x < 8 takes A's metal
 
 METALS = {  # step map 0..4 -> ramp steps
@@ -172,14 +179,14 @@ GEMS = {
         "..aba..",
         "...a...",
     ], L("azure", 0, 1, 2, 3, 4)),
-    # a ridged orange red crab shell plate, two eye stalks
+    # a rounded crab shell, ridges fanning down from the crown, no points
     "icon-forge-crabshell-ring": ("gold", [
-        ".a...a.",
+        ".......",
+        "..aaa..",
+        ".aedca.",
+        "aebdbca",
+        "adbcbba",
         ".aaaaa.",
-        "aebdbda",
-        "adbdbca",
-        "acbcbba",
-        ".a.a.a.",
         ".......",
     ], L("wall", 0, 1, 2, 3, 4)),
     # a green drop stone
@@ -202,24 +209,24 @@ GEMS = {
         "...a...",
         ".......",
     ], {**L("root", 0, 1, 2, 3, 4), "a": ("trim", 0), "b": ("stone", 1), "c": ("stone", 2), "Y": ("gold", 4)}),
-    # a crimson round gem, two pale fangs below it
+    # a crimson round gem, two short pale fang points under it
     "icon-forge-vampire-ring": ("silver", [
         "..aaa..",
         ".aedca.",
         "aeddcba",
         "adccbba",
-        ".aWbWa.",
-        "..W.W..",
-        "..V.V..",
-    ], {**L("fruit", 0, 1, 2, 3, 4), "W": ("cream", 4), "V": ("cream", 2)}),
-    # an amber claw, hooked down to the right
+        ".abbba.",
+        ".aWaWa.",
+        ".......",
+    ], {**L("fruit", 0, 1, 2, 3, 4), "W": ("cream", 4)}),
+    # a hooked amber claw: a thick root on the left, curving over and thinning to a point at the right
     "icon-forge-savage-ring": ("silver", [
-        ".aaaa..",
+        ".aaa...",
+        "aeeda..",
         "aeddca.",
-        "aedccba",
-        "adcaaba",
-        "adca.a.",
-        "abba...",
+        "adcbbca",
+        "acba.ba",
+        "abba..a",
         ".aa....",
     ], {**L("amber", 0, 1, 2, 3, 4), **W}),
     # a square red ruby, a cut table
@@ -252,16 +259,16 @@ GEMS = {
         ".aaaaa.",
         "t..t..t",
     ], {**L("leaf", 0, 2, 3, 4, 5), "t": ("meadow", 6)}),
-    # no gem: a raised ridged boss in the band's own metal
+    # no gem: a wide raised brass boss, ridged, bright against the iron hoop
     "icon-forge-sturdy-band": ("iron", [
         ".......",
-        ".00000.",
-        "0434340",
-        "0343430",
-        "0232320",
-        "0121210",
-        ".00000.",
-    ], {}),
+        ".......",
+        ".aaaaa.",
+        "aedcdca",
+        "adbcbca",
+        "acbcbba",
+        ".aaaaa.",
+    ], L("gold", 0, 1, 2, 3, 4)),
 }
 
 
@@ -306,22 +313,22 @@ def pair(a, b):
 
 # ---- boots: one shared form, steps 0..4 of the boot's ramp, `o` the opening, `s` sole ----
 
-BOOT = [
+BOOT = [  # curved heel and toe, the shaft narrowing at the ankle, a rounded opening at the top
     "................",
-    "..00000000......",
-    ".0444444430.....",
-    ".04oooooo30.....",
-    ".0433333320.....",
-    ".0433322210.....",
-    ".0333222210.....",
-    ".0332222210.....",
-    ".03322222100....",
-    ".033222223300...",
-    ".0332222233330..",
-    ".03322222222330.",
-    ".03322222222210.",
-    ".0ssssssssssss0.",
-    "..000000000000..",
+    "...000000.......",
+    "..0oooooo0......",
+    "..04433320......",
+    "..04333210......",
+    "..04332210......",
+    "...0432210......",
+    "...0432210......",
+    "...043222330....",
+    "..04322222330...",
+    "..032222222330..",
+    "..0322222222310.",
+    "..0222222222210.",
+    "...0ssssssssss0.",
+    "....0000000000..",
     "................",
 ]
 
@@ -333,100 +340,99 @@ def boot(ramp, steps, sole=("bark", 1), inner=None):
     return grid(BOOT, leg)
 
 
+def recolour(a, ramp, steps, xs, ys):
+    """Recolour the boot's own steps inside a box with another ramp (a toe cap, a cuff)."""
+    for y in ys:
+        for x in xs:
+            ch = BOOT[y][x]
+            if ch in "01234":
+                a[y, x] = I(ramp, steps[int(ch)])
+    return a
+
+
 def worn_boots():
-    """Faded brown leather, a square patch stitched on the shaft."""
+    """Faded brown leather, a clear lighter square patch stitched on the shaft."""
     a = boot("bark", (1, 3, 4, 5, 6), sole=("bark", 2))
-    put(a, [(x, y) for x in range(4, 8) for y in range(6, 9)], ("siding", 3))
-    put(a, [(4, 6), (5, 6), (4, 7)], ("siding", 4))
-    put(a, [(3, 6), (3, 8), (8, 6), (8, 8), (5, 9), (7, 5)], ("bark", 2))
+    put(a, [(x, y) for x in range(5, 9) for y in range(4, 8)], ("siding", 5))
+    put(a, [(5, 4), (6, 4), (5, 5)], ("siding", 6))
+    put(a, [(8, 6), (8, 7), (7, 7)], ("siding", 4))
+    put(a, [(5, 4), (7, 4), (8, 5), (8, 7), (6, 7), (5, 6)], ("bark", 1))
     return a
 
 
 def padded_boots():
-    """Quilted blue grey cloth, diamond stitches, a cream padded cuff."""
+    """Quilted blue grey cloth, two quiet stitched seams, a cream padded cuff."""
     a = boot("sage", (0, 1, 2, 3, 4), sole=("sage", 0))
-    for y in range(6, 13):
-        for x in range(2, 14):
-            if a[y, x] in (I("sage", 2), I("sage", 3)) and (x + y) % 3 == 0:
+    for y in (6, 9):
+        for x in range(3, 13):
+            if BOOT[y][x] in "23":
                 a[y, x] = I("sage", 1)
-    grid([
-        "",
-        "..00000000",
-        ".0444444430",
-        ".04oooooo30",
-        ".0433333320",
-        ".0322222210",
-    ], {"0": ("cream", 1), "2": ("cream", 2), "3": ("cream", 3), "4": ("cream", 4),
-        "o": ("sage", 0)}, a)
+    recolour(a, "cream", (1, 2, 2, 3, 4), range(2, 10), range(1, 4))
     return a
 
 
 def sturdy_boots():
     """Dark leather, an iron toe cap."""
     a = boot("paint", (0, 2, 3, 4, 5), sole=("paint", 1))
-    grid([""] * 9 + [
-        "..........00....",
-        ".........0430...",
-        "........043320..",
-        "........0322210.",
-    ], {"0": ("shoal", 0), "2": ("shoal", 2), "3": ("shoal", 3), "4": ("shoal", 4)}, a)
+    recolour(a, "shoal", (0, 1, 2, 3, 4), range(10, 15), range(9, 13))
+    put(a, [(10, 10), (10, 11), (10, 12), (11, 9)], ("shoal", 0))
     put(a, [(12, 10)], ("linen", 4))
     return a
 
 
 def delvers_boots():
-    """A miner's boot in tan leather, a dark strap and a brass buckle across the shaft."""
+    """A miner's boot in tan leather, a dark strap and a brass buckle across the ankle."""
     a = boot("siding", (2, 3, 4, 5, 6), sole=("siding", 1))
-    put(a, [(x, 7) for x in range(2, 10)] + [(x, 8) for x in range(2, 10)], ("paint", 1))
-    put(a, [(x, 7) for x in range(2, 6)], ("paint", 2))
-    put(a, [(6, 6), (7, 6), (8, 6), (6, 9), (7, 9), (8, 9), (6, 7), (6, 8), (8, 7), (8, 8)], ("gold", 1))
-    put(a, [(6, 6), (7, 6), (6, 7)], ("gold", 4))
-    put(a, [(7, 7), (7, 8)], ("gold", 2))
+    put(a, [(x, 7) for x in range(4, 9)] + [(x, 8) for x in range(4, 9)], ("paint", 1))
+    put(a, [(4, 7), (5, 7)], ("paint", 2))
+    put(a, [(5, 6), (6, 6), (7, 6), (5, 9), (6, 9), (7, 9), (5, 7), (5, 8), (7, 7), (7, 8)], ("gold", 1))
+    put(a, [(5, 6), (6, 6), (5, 7)], ("gold", 4))
+    put(a, [(6, 7), (6, 8)], ("gold", 2))
     return a
 
 
 def warded_boots():
-    """Deep blue, silver studs down the shaft and a silver ward mark on the instep."""
+    """Deep blue, silver studs down the shaft and a silver ward cross on the instep."""
     a = boot("azure", (0, 1, 2, 3, 4), sole=("silver", 1))
-    put(a, [(3, 6), (3, 8), (3, 10)], ("silver", 5))
-    put(a, [(10, 9), (9, 10), (10, 10), (11, 10), (10, 11)], ("silver", 5))
-    put(a, [(10, 10)], ("azure", 1))
+    put(a, [(5, 4), (5, 6)], ("silver", 5))
+    put(a, [(9, 9), (8, 10), (9, 10), (10, 10), (9, 11)], ("silver", 5))
+    put(a, [(9, 10)], ("azure", 1))
     return a
 
 
 def ember_boots():
     """Red leather, an orange flame trim licking up from the sole."""
     a = boot("cloth", (0, 1, 2, 3, 4), sole=("wet", 2))
-    put(a, [(2, 12), (3, 11), (4, 12), (5, 11), (5, 10), (6, 12), (7, 11), (8, 12), (9, 11),
-            (9, 10), (10, 12), (11, 11), (12, 12), (13, 12)], ("amber", 3))
-    put(a, [(3, 12), (5, 12), (7, 12), (9, 12), (11, 12)], ("bloom", 2))
-    put(a, [(5, 9), (9, 9), (3, 10)], ("amber", 4))
+    put(a, [(x, 12) for x in range(3, 13)] + [(3, 11), (5, 11), (5, 10), (7, 11), (9, 11), (9, 10), (11, 11)],
+        ("amber", 3))
+    put(a, [(4, 12), (6, 12), (8, 12), (10, 12)], ("bloom", 2))
+    put(a, [(5, 9), (9, 9)], ("amber", 4))
     return a
 
 
 def ring_box():
-    """A small hinged wooden box, the lid open behind, a red lining, a gold ring in the slot."""
+    """A small rounded jewellery box in crimson velvet, the domed lid open behind with a dark velvet
+    inside, the gold ring standing in the cushion slot."""
     return grid([
         "................",
-        "..000000000000..",
-        "..0kkLLLLLLLl0..",
-        "..0kLLLxxxxLl0..",
-        "..0kLLxGggyxl0..",
-        "..0kLLxgLLqxl0..",
-        ".00000xgLLqx000.",
-        ".0CCccxyqqqxcl0.",
-        ".0hWWWWdxxdWWv0.",
-        ".0WWwwwwwwwwwv0.",
-        ".0Wwwwwwwwwwvv0.",
-        ".0Wwwwwwwwwwvv0.",
-        ".0wvvvvvvvvvvv0.",
-        "..000000000000..",
+        "................",
+        ".....000000.....",
+        "...00344443200..",
+        "..03dddxxddd20..",
+        "..03ddxGgxdd20..",
+        "..03ddGddqdd20..",
+        "..02DDgDDqDD10..",
+        "..0kkkqKKqkkk0..",
+        "..044444433320..",
+        "..033222222110..",
+        "..022222221110..",
+        "...0111111110...",
+        "....00000000....",
         "................",
         "................",
-    ], {"0": ("siding", 1), "v": ("siding", 2), "w": ("siding", 3), "W": ("siding", 4),
-        "h": ("siding", 6), "k": ("cloth", 3), "L": ("cloth", 2), "l": ("cloth", 1),
-        "C": ("cloth", 4), "c": ("cloth", 3), "d": ("cloth", 0),
-        "x": ("gold", 0), "G": ("gold", 4), "g": ("gold", 3), "y": ("gold", 2), "q": ("gold", 1)})
+    ], {"0": ("fruit", 0), "1": ("fruit", 1), "2": ("fruit", 2), "3": ("fruit", 3), "4": ("fruit", 4),
+        "d": ("fruit", 1), "D": ("fruit", 0), "k": ("fruit", 2), "K": ("fruit", 0),
+        "x": ("gold", 0), "G": ("gold", 4), "g": ("gold", 3), "q": ("gold", 1)})
 
 
 BOOTS = {
@@ -486,6 +492,9 @@ def write_pair_sources():
 
 
 if __name__ == "__main__":
+    if "--write" in sys.argv:
+        sys.exit("FROZEN since the shape pass (IR13a2, 2026-12-08): the 21 PNGs and their cells in "
+                 "items-wear.png are the source, edited with px; --write refuses")
     built = build()
     if "--write" in sys.argv:
         for n, a in built.items():
