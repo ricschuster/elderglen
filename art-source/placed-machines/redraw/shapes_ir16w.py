@@ -233,10 +233,10 @@ LOOPS["bee-house"] = dict(
 # list of the still row's columns to repeat once each (an even count, half a side), for rows
 # whose outline is not at cols 0 and 15 or whose inside should widen (the cheese, the window).
 
-# The cheese press: the T handle turns half round (full, 3/4, half, end-on and back), the
-# screw's thread marks run with it, the plate presses down a pixel and squashes the wheel (its
-# dark top corners fill), the press settles a row and bows out, the cheese widening 2 px at
-# the peak, where a drop of whey runs out under the wheel.
+# The cheese press (round 2, owner: no side bulge): the T handle turns half round (full, 3/4,
+# half, end-on and back), the screw's thread marks running with it; the press settles a row, the
+# plate presses a pixel down and the wheel loses a row (its dark top corners fill); a drop of
+# whey shows at the wheel's foot and runs down; the plate lifts, then the press rises.
 CH1 = {3: ".....OOOOOO.....", 4: "....OiccaakO....", 5: ".....OOcaOO....."}
 CH2 = {3: "......OOOO......", 4: ".....OicakO.....", 5: "......OcaO......"}
 CH3 = {4: "......OiiO......", 5: "......OOOO......"}            # end-on: the bar's lit end
@@ -254,58 +254,48 @@ def cheese_plate(t):
 
 WHEY1 = {22: "O4mOGzzzzzZOO23O"}                                    # whey at the wheel's foot
 WHEY2 = {23: "O4mOGOOOOOOOO23O"}                                    # it runs down
-# Squashed rows (drop 26): posts and screw 12 to 15, plate 15 to 19, wheel 20 to 23, base 25 on.
-CB1 = {y: [1, 13] for y in range(12, 28)}                           # the posts bow 1 px
-CBC = CB1 | {y: [1, 7, 8, 13] for y in range(19, 25)}               # the wheel widens 2 px
-CBP = {y: [1, 13] for y in range(10, 29)} | {y: [1, 7, 8, 13] for y in range(16, 27)}
 
 LOOPS["cheese-press"] = dict(
-    still=b2.CHEESE_PRESS, key=b2.KEY, ms=200, cell=20,
-    seq=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0],
-    durs=[400, 200, 100, 100, 100, 200, 300, 400, 200, 100, 200, 300],
-    idea="the T handle turns half round (end-on in the middle), the thread runs, the plate "
-         "presses a pixel into the wheel; the press settles a row and bows out, the wheel "
-         "widening 2 px at the peak while whey runs out under it",
+    still=b2.CHEESE_PRESS, key=b2.KEY, ms=200,
+    seq=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0],
+    durs=[400, 200, 100, 100, 200, 200, 300, 400, 200, 200, 300],
+    idea="the T handle turns half round (end-on in the middle), the thread runs; the press "
+         "settles a row and the plate presses a pixel into the wheel, whey running out under "
+         "it; the plate lifts and the press rises (no side bulge)",
     frames=[
         dict(edits=CH1 | CT1, drop=[], post={}),                             # 1 the turn starts
         dict(edits=CH2, drop=[26], post={}),                                 # 2 settles a row
         dict(edits=CH3 | CT1 | cheese_plate(1), drop=[26], post={}),         # 3 end-on, pressed
-        dict(edits=CH2 | cheese_plate(0), drop=[26], post={}, bulge=CB1),    # 4 posts bow
-        dict(edits=CH1 | CT1 | cheese_plate(1), drop=[26], post={}, bulge=CBC),  # 5 wheel wide
-        dict(edits=cheese_plate(0) | WHEY1, drop=[26], post={}, bulge=CBP),  # 6 peak, whey
-        dict(edits=cheese_plate(0) | WHEY2, drop=[26], post={}, bulge=CBP),  # 7 held, it runs
-        dict(edits=cheese_plate(0), drop=[26], post={}, bulge=CBC),          # 8 out
-        dict(edits=cheese_plate(0), drop=[26], post={}, bulge=CB1),          # 9
-        dict(edits={}, drop=[26], post={}),                                  # 10 the plate up
+        dict(edits=CH2 | cheese_plate(0), drop=[26], post={}),               # 4 turning back
+        dict(edits=CH1 | CT1 | cheese_plate(1), drop=[26], post={}),         # 5
+        dict(edits=cheese_plate(0) | WHEY1, drop=[26], post={}),             # 6 full, whey
+        dict(edits=cheese_plate(0) | WHEY2, drop=[26], post={}),             # 7 held, it runs
+        dict(edits=cheese_plate(0), drop=[26], post={}),                     # 8 the whey gone
+        dict(edits={}, drop=[26], post={}),                                  # 9 the plate up
     ])
 
-# The mayonnaise machine: the plunger pumps down two rows (knob onto the lid), then the churn
-# squashes two rows and bulges, the window widening at the low point while the cream turns.
+# The mayonnaise machine (round 2, owner: no side bulge, settle at most a row): the plunger
+# pumps down two rows (knob onto the lid), the churn settles a row and the cream turns in the
+# window; then back up.
 MP1 = {5: "................", 6: "......OOOO......", 7: ".....OicakO.....",
        8: "......OOOO......"}
 MP2 = {5: "................", 6: "................", 8: ".....OicakO.....",
        9: "......OOOO......", 10: "...OOOOOOOOOO..."}
 MS1 = {18: ".OHHOCWWWO3223O.", 20: ".O44OCCeCO3223O."}                 # the cream turns
 MS2 = {18: ".OHHOWCWWO3223O.", 19: ".O44OCWWCO3223O."}
-MB1_D1 = {y: [2, 12] for y in range(18, 27)}                        # one row down (drop 23)
-MB1 = {y: [2, 12] for y in range(19, 27)}                           # two rows down (22, 23)
-MBC = MB1 | {y: [2, 7, 8, 12] for y in range(21, 25)}
-MBP = {y: [2, 12] for y in range(18, 28)} | {y: [2, 7, 8, 12] for y in range(20, 26)}
 
 LOOPS["mayonnaise-machine"] = dict(
-    still=b2.MAYONNAISE_MACHINE, key=b2.MAYO_KEY, ms=200, cell=20,
-    seq=[0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1],
-    durs=[300, 200, 100, 100, 100, 100, 200, 300, 200, 100, 100, 100, 100, 200],
-    idea="the plunger pumps down two rows onto the lid; the churn squashes two rows and bulges, "
-         "the window widening 2 px at the low point while the cream turns; then back up",
+    still=b2.MAYONNAISE_MACHINE, key=b2.MAYO_KEY, ms=200,
+    seq=[0, 1, 2, 3, 4, 5, 4, 3, 2, 1],
+    durs=[300, 200, 100, 200, 200, 400, 200, 200, 100, 200],
+    idea="the plunger pumps down two rows onto the lid; the churn settles a row and the cream "
+         "turns in the window at the low point; then back up (no side bulge)",
     frames=[
         dict(edits=MP1, drop=[], post={}),                                   # 1 plunger down 1
         dict(edits=MP1, drop=[23], post={}),                                 # 2 body down 1
         dict(edits=MP2, drop=[23], post={}),                                 # 3 plunger down 2
-        dict(edits=MP2, drop=[23], post={}, bulge=MB1_D1),                   # 4 bulge 1 px
-        dict(edits=MP2, drop=[22, 23], post={}, bulge=MB1),                  # 5 body down 2
-        dict(edits=MP2 | MS1, drop=[22, 23], post={}, bulge=MBC),            # 6 2 px, cream
-        dict(edits=MP2 | MS2, drop=[22, 23], post={}, bulge=MBP),            # 7 the low point
+        dict(edits=MP2 | MS1, drop=[23], post={}),                           # 4 the cream turns
+        dict(edits=MP2 | MS2, drop=[23], post={}),                           # 5 the low point
     ])
 
 # The seed maker: no ferment, so no bulge; a shaker. The tin funnel jiggles a pixel right, the
@@ -333,9 +323,10 @@ LOOPS["seed-maker"] = dict(
         dict(edits=S1 | P1, drop=[], post={}),                               # 9 a seed, then back
     ])
 
-# The oil maker: breathes like the keg (rows out at 20 then 27, 2 px a side at the peak), the
-# oil in the flask sloshes left and right, the bead at the nozzle stretches, hangs bright at the
-# peak and falls down the strap on the way out, then forms again.
+# The oil maker (round 2, owner: a little bulge, at most 1 px a side, settle at most a row):
+# the box settles a row (row 20 out) and bulges 1 px over the nozzle rows, then a little wider,
+# tapering to none at the top and the underside; the oil sloshes in the flask; the bead
+# stretches at the nozzle, hangs bright at the peak, falls down the strap and forms again.
 SL = {12: "..OYgqO.........", 13: ".OGYyyqO.OOOOOO."}                  # oil up the left
 SR = {12: "..OGgzO.........", 13: ".OGgyyzO.OOOOOO."}                  # oil up the right
 B_STRETCH = {24: "O4444m4=443m223O"}
@@ -343,30 +334,25 @@ B_HANG = {23: "O4444m4y443m223O", 24: "O4444m4*443m223O"}
 B_FALL = {23: "O4444m44443m223O", 25: "Occcccc=ccccaaaO"}
 B_GONE = {23: "O4444m44443m223O", 26: "O3333m3=333m223O"}
 B_FORM = {23: "O4444m4z443m223O"}
-OB1_D1 = {y: 1 for y in range(20, 28)}                              # one row down (drop 20)
-OB1 = {y: 1 for y in range(21, 28)}                                 # two rows (20, 27)
-OBC = OB1 | {y: 2 for y in range(23, 26)}                          # centred on the nozzle
-OBM = OB1 | {y: 2 for y in range(22, 27)}
-OBP = {y: 1 for y in range(20, 28)} | {y: 2 for y in range(22, 27)}
+OBA = {y: 1 for y in range(22, 25)}                                 # the nozzle rows (drop 20)
+OBB = {y: 1 for y in range(21, 27)}                                 # a little wider, tapered
 
 LOOPS["oil-maker"] = dict(
     still=b2.OIL_MAKER, key=b2.OIL_KEY, ms=200, cell=20,
-    seq=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 2, 1],
-    durs=[400, 200, 100, 100, 100, 200, 300, 400, 200, 100, 100, 200, 300],
-    idea="it breathes like the keg, 2 rows down and 2 px a side; the oil sloshes in the flask; "
-         "the bead stretches at the nozzle, hangs bright at the peak and falls down the strap, "
-         "then forms again",
+    seq=[0, 1, 2, 3, 4, 5, 6, 7, 8, 0],
+    durs=[400, 200, 100, 200, 300, 400, 200, 100, 200, 300],
+    idea="it settles a row and bulges 1 px a side over the nozzle rows; the oil sloshes in the "
+         "flask; the bead stretches at the nozzle, hangs bright at the peak and falls down the "
+         "strap, then forms again",
     frames=[
         dict(edits=SL, drop=[20], post={}),                                  # 1 one row down
-        dict(edits={}, drop=[20], post={}, bulge=OB1_D1),                    # 2 bulge 1 px
-        dict(edits=SR, drop=[20, 27], post={}, bulge=OB1),                   # 3 second row
-        dict(edits={}, drop=[20, 27], post={}, bulge=OBC),                   # 4 2 px core
-        dict(edits={}, drop=[20, 27], post={}, bulge=OBM),                   # 5 spreading
-        dict(edits=SL | B_STRETCH, drop=[20, 27], post={}, bulge=OBP),       # 6 peak, bead
-        dict(edits=B_HANG, drop=[20, 27], post={}, bulge=OBP),               # 7 it hangs
-        dict(edits=SR | B_FALL, drop=[20, 27], post={}, bulge=OBM),          # 8 out: it falls
-        dict(edits=B_GONE, drop=[20, 27], post={}, bulge=OBC),               # 9 past the strap
-        dict(edits=B_FORM, drop=[20, 27], post={}, bulge=OB1),               # 10 forming again
+        dict(edits={}, drop=[20], post={}, bulge=OBA),                       # 2 1 px, nozzle
+        dict(edits=SR, drop=[20], post={}, bulge=OBB),                       # 3 1 px, wider
+        dict(edits=SL | B_STRETCH, drop=[20], post={}, bulge=OBB),           # 4 peak, bead
+        dict(edits=B_HANG, drop=[20], post={}, bulge=OBB),                   # 5 it hangs
+        dict(edits=SR | B_FALL, drop=[20], post={}, bulge=OBA),              # 6 out: it falls
+        dict(edits=B_GONE, drop=[20], post={}),                              # 7 past the strap
+        dict(edits=B_FORM, drop=[20], post={}),                              # 8 forming again
     ])
 
 LOOPS["charcoal-kiln"] = dict(
