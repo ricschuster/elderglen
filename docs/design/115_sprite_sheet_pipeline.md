@@ -2727,3 +2727,9 @@ and drives its particles. The same tile always gives the same phase and speed.
 shadows: the player, a row of 3 kegs, 2 casks, the dye vat, the worm bin and 2 bee houses, each
 at its own phase and speed, over 5 s. The all-17 GIF plays everything in step and is capped
 at 4.8 s.
+
+**Owner look at IR16w round 4, 2026-12-09:** the pulse is better and the group feels organic.
+Changes: the keg and cask should **bulge at the sides** as they squash (now they only get
+shorter and taller), and the worm bin loop is not long enough. The keg and cask already fill
+the 16 px width, so working frames sit in **18 px wide cells** (1 px spare each side) and the
+body may bulge 1 px past the 16 px still width at the peak; the still frame stays 16 wide.
