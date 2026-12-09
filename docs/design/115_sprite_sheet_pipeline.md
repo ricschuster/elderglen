@@ -2524,3 +2524,296 @@ player at 1x on grass and on a wood floor).
 upright cask), and the heights; they read as one family with the keg. Next: the finish in
 batches of four (the c14 finish rules and the keg lessons), each batch drawn by one agent,
 checked by an independent reviewer, then one owner look per batch.
+
+## Package IR16b1 (2026-12-09): tall machines batch 1, wood barrels and tubs
+
+The first finish batch on the approved IR16a shapes, each grid drawn by hand (one character per
+pixel) in `art-source/placed-machines/redraw/hand_ir16b1.py`, to the IR15c7 finish and the c14
+keg lessons. The script writes the four PNGs in `art-source/placed-machines/tall/` and pastes only
+their cells into `art/placed/placed-machines-tall.png`. Silhouettes, ideas and heights are as
+approved; feet on row 31.
+
+**Built, cask (28 px).** A darker, redder wood than the keg: base `hair` 4, `amber` 2 and `hair` 3
+for the shade, `amber` 1 for the 2 px form shadow, `hair` 2 only on the underside, `amber` 3 for
+two highlight clusters (the back chime and the body's upper left). The lid seen from above is a
+recessed, darker disc with two board seams, inside a lit chime that curves in at the corners.
+Three `stone` hoops with a flat 8 px middle stepping 8, 2, 1 down to the outline (the keg's 6, 2,
+1, 1 is too strong an arch for an upright barrel); stave seams as faint shade steps at cols 4, 8
+and 11; the full 16 px width from row 9 to row 28.
+
+**Built, dye vat (25 px).** The keg's honey wood. The open top: a lit back rim, the dye on `root`
+3 with shade by the left rim, a 2 px glint (`root` 5 and 4) and ripples where the paddle enters;
+the paddle's handle crosses in front of the back rim, two wide outside and one wide inside. The
+lit front rim carries two dye stains that run down the rim band (`root` 3 on lit wood, `root` 2 in
+shade). Hoop one steps 6, 2, 1 on the wide top; hoop two steps 6, 2 on the narrower tub below,
+which starts in shade under the top. A darker underside row, then two short legs, lit outer and
+darker inner faces, open between.
+
+**Built, worm bin (24 px).** Green paint on the `crop` ramp (4 lit, 3 base, 2 shade, 1 form shadow,
+5 for two highlight clusters). A domed lid with a small iron grip, its lip catching the light and
+a shadow row under it. The side grips are cleats standing out 1 px, their shadow on the bin.
+Judgement call: the IR16a green rib became two iron bands (6, 2, 1) so the bin carries the
+family's hoops; board seams as shade steps; two low feet under a darker underside row.
+
+**Built, bee house (31 px).** The thatch on the `thatch` ramp: the left slope lit (6), the right
+slope shaded (5), strands as single darker pixels running down each slope, a 3 px highlight near
+the peak, and a ragged straw fringe (4 and 3) under the 16 px eave instead of a full width
+outline. The honey box sits in the eave's shadow on its top row, with a faint seam between two
+boxes, the dark entrance slot, a darker underside, and two legs (lit outer, darker inner faces).
+Judgement call: the box face is flat, so no form shadow or reflected light; it may read plain.
+
+Review: `art-source/build/review/ir16b1-batch1.png` (the c14 keg and the four at 8x on a light
+floor, then the keg, the player and the four at 3x and 1x on grass and on a wood floor).
+
+**IR16b1 fixes (2026-12-09)**, from an independent review (approved all four with fixes), one
+pass in the same script:
+
+- Cask: the wood moves one step down every ramp (base `hair` 3, form shadow `amber` 0, lit chime
+  `hair` 4) so it reads as the approved dark cask. The lid is a flat dark disc (`amber` 0, seams a
+  step lighter) inside the lit chime. The lit runs of the hoops are 4 px, and the lit half of the
+  staves is one smooth gradient.
+- Dye vat: the row under the back rim is dye in shade, so the handle just dips in and no longer
+  reads as a purple bow; the glint moves to the next row. One drip is left on the right of the
+  rim, and the 2 px form shadow carries down the top section.
+- Worm bin: back to the owner-approved green rib (a lit `crop` 4 row over a `crop` 2 line, ends a
+  row lower), replacing both iron bands. The paint has one seam per zone instead of pinstripes,
+  and the highlight is a 2 by 2 cluster at the upper left. The iron lid grip stays.
+- Bee house: a handhold on each box (a shade dash over a lit row), a lit top edge on the lower
+  box, the entrance slot one row lower with a lit landing board and its shadow, and an eave
+  fringe lit on the left and shaded on the right, with three straws hanging onto the box.
+
+**Owner approved IR16b1 with its fixes, 2026-12-09:** the cask, dye vat, worm bin and bee house
+are finished. Review images now stand every sprite on the game's ground shadow
+(`art-source/placed-machines/redraw/review_shadow.py`, mirroring `src/core/shadow.ts`).
+
+## Working loops for the tall machines (owner, 2026-12-09)
+
+The owner noted that Stardew's machines move while they work (the keg and the cask for sure).
+Rulings:
+
+- **Every tall machine gets a working loop** (owner chose this over Stardew's set, which is not
+  checked): 2 to 4 frames that show what it does, for example bubbles in the keg and cask,
+  smoke from the kiln, a glow in the furnace, bees at the bee house, a turning grindstone, the
+  loom's beater. Idle machines stay on the still frame; the ready mark is unchanged.
+- **Drawn now, per batch:** first one shape round for all 17 loops (one review sheet, like
+  IR16a, one owner look); then a frame pass for the keg and batch 1, and batches 2 to 4 draw
+  their still and working frames together, so each machine is finished once.
+- The loop changes only a small part of the sprite (the moving bit); outline, silhouette and
+  height stay those of the still frame, so the machine never jumps.
+- Not built yet: the sheet cells for the frames and the renderer playing the loop while a
+  machine works (`src/scenes/farm-draw.ts`, where the ready mark is drawn). Plan that
+  plumbing with the frame pass.
+
+## Package IR16w (2026-12-09): working loop shapes
+
+One shape round for the working loops of all 17 tall machines, judged in one look before the
+frame passes. `art-source/placed-machines/redraw/shapes_ir16w.py` reads each still grid from its
+source (the c14 keg and batch 1 in their finished colours, the other 12 as the approved IR16a
+blockouts in flat tones) as frame 0, and every other frame is a hand typed edit of the rows that
+move, one character per pixel. The script asserts the rulings per frame (round 2: see below). It
+writes only review images; the sheet, the tall PNGs and `src/` are
+untouched. Timings are multiples of 100 ms, so all loops meet on one 2400 ms cycle.
+
+| Machine | Frames | ms per frame | What moves | Pulse (w, h / period) | Particles |
+| --- | --- | --- | --- | --- | --- |
+| keg | 9 drawn in 20 px cells, played 0 1 2 3 4 5 6 7 8 4 3 2 1 0 (14, 2.8 s) | 400 200 100 100 100 200 300 400 200 100 100 100 200 300 | drawn squash, one step a frame: the top down a row, the body bulging 1 px a side, the second row, 2 px at the middle, spreading, the 1 px span lengthening, then back in reverse; the tap bead swells while squashed and falls as it rises | drawn (code pulse removed) | gold bubbles, 1 px, rise 14 px / 1200 ms, every 400 ms |
+| cask | 11 drawn in 20 px cells, played 0 1 2 3 4 5 6 7 8 9 10 2 1 0 (14, 2.8 s) | as the keg | drawn squash, one step a frame as the keg: the lid down 2 px, the chime widening 1 px a side, the body bulging up to 2 px a side; bubbles cross the lid and pop while squashed | drawn (code pulse removed) | amber bubbles, 1 px, rise 12 / 1200, every 600 |
+| dye-vat | 5 drawn, played 0 1 2 3 4 0 (6) | 300 | the paddle rocks from its lean to upright and back with ripples; the tub settles 1 px and rises | drawn, 1 px (code pulse removed) | dye bubbles, 1 px, rise 10 / 1000, every 600 |
+| worm-bin | 10 drawn, played 0 5 0 1 2 3 3 4 4 1 6 7 8 9 8 6 (16, 3.2 s) | 200 | the lid lifts 1 px, a worm rises over the lip, looks left, looks right, ducks back; a rest with the lid up; a second worm peeks on the right; the lid settles; the bin settles 1 px on and off throughout | drawn, 1 px (code pulse removed) | none |
+| bee-house | 4 | 200 | a bee walks the board to the slot; two fly round the box (each bee a body and a light wing pixel above) | none | bees, 1 px body and wing, from the slot, sway, rise 14 / 1600, every 800 |
+| cheese-press | 4 | 300 | the T handle turns (foreshortens to end-on and back); thread marks run down | +2, -1 / 1200 ms | none |
+| charcoal-kiln | 4 | 300 | the embers flicker | none | smoke, 2 px shrinking to 1, drifts right, rise 16 / 1600, every 800 |
+| mayonnaise-machine | 4 | 200 | the plunger pumps down two rows and back; the cream swirls | +2, -1 / 800 ms | none |
+| loom | 4 | 300 | the shuttle crosses the warp, the beater swings down onto the cloth | none | none |
+| geode-crusher | 4 | 200 | a spoke turns round the grindstone's hub; grit in the slot | none | none |
+| furnace | 4 | 300 | the fire swells to a near white core and settles | none | sparks, 1 px, rise 12 / 600, every 800 |
+| dehydrator | 4 | 300 | steam wisps leave the cap, left then right | none | steam, 1 px, sway, rise 10 / 1200, every 600 |
+| crystalarium | 4 | 200 | a glint on the crystal: a point, a small star, fading | none | none |
+| seed-maker | 4 | 200 | the funnel jiggles right and left as a seed drops in; the tray's seeds shuffle | none | none |
+| recycler | 4 | 300 | the lever pulls down two rows and springs back; scrap through the mouth | none | none |
+| preserves-jar | 4 | 300 | pale bubbles rise through the fruit | +2, -2 / 1200 ms | fruit bubbles, 1 px, rise 12 / 1200, every 600 |
+| oil-maker | 4 | 300 | oil beads at the spout and drips; a bubble in the flask | +2, -2 / 1200 ms | none |
+
+Round 1 judgement calls (the plunger, lever and paddle kept still under the old silhouette
+ruling) are replaced by round 2 below; the table shows round 2. The loom's beater frame is the largest edit (32 px): the bar moves
+down one row over the cloth's top row, inside the frame. Particles (kiln smoke, dehydrator
+steam, furnace sparks, bees) were 1 or 2 px within 2 px of the silhouette in round 1.
+
+Review: `art-source/build/review/ir16w-loops.png` (one row per machine in two columns, the frames
+at 4x on a light floor, named, with the idea and timing) and
+`art-source/build/review/ir16w-loops.gif` (the player and all 17 at 3x on grass on the game's
+ground shadows, each looping at its own timing).
+
+**Owner rulings on IR16w, 2026-12-09:**
+
+- **Moving parts may change the outline:** a plunger pumps, a lever pulls, a paddle stirs. The
+  still frame keeps the approved silhouette and height; the working frames may differ where
+  the part moves.
+- **Stronger motion (owner's clip of the Stardew keg, look only, not committed):** there the
+  working keg pulses as a whole, squashing and stretching a little, and bubbles drift up well
+  above its top. Ours: **drawn frames plus a pulse.** The drawn frames keep the moving part; the
+  game adds a gentle whole-sprite squash pulse, anchored at the feet, for the machines that
+  bubble or churn, and particles (bubbles, smoke, steam, sparks) that may rise above the
+  machine's cell. The pulse and particles are code (`src/scenes/`), so they need no extra
+  frames; their sizes and timings are set per machine in the loop table.
+
+**Round 2 (2026-12-09)**, on the rulings above, in the same script. Real moving parts: the
+mayonnaise plunger pumps down two rows, the recycler lever pulls down two rows, the dye vat
+paddle rocks upright, the cheese press handle foreshortens to end-on as it turns, and the seed
+maker funnel jiggles a pixel each way; the loom's beater already swung. The checks now assert
+only that the still frame is the approved grid, 2 to 4 frames on the 100 ms tick, and the feet
+on row 31 in every frame. Each machine also has a pulse (`PULSE`: extra width and height in
+whole source pixels at the peak, eased over a period, nearest-neighbour from the bottom centre)
+and a particle spec (`PARTICLES`: kind, colour, size, spawn points, rise, life, interval, up to
+16 px above the cell); both are what the game will do in code and the GIF previews them, with a
+16 px margin above each machine. The pulse goes to the machines that bubble, ferment, churn or
+press (keg, cask, dye vat, mayonnaise machine, preserves jar, oil maker, cheese press), all +1
+wide and -1 tall. The kiln's smoke and the furnace's spark moved from drawn pixels to particles,
+so they rise well above the top; the dehydrator keeps its drawn wisps at the cap and adds rising
+steam, and the bee house keeps its drawn bees and adds bees leaving the slot. The furnace's
+brighter fire was `gold` 4 on `gold` 4 in round 1 (no change); it is now a `cream` 4 core.
+
+**Owner look at IR16w round 2, 2026-12-09:** the particles are right and the kiln smoke and
+the bees read well. Changes:
+
+- The pulse is too faint on the keg, cask, preserves jar and oil maker; the cheese press and
+  the mayonnaise machine want a little more too.
+- The worm bin wants more movement and a pulse.
+- The bees may be a little bigger (the owner is unsure; try it).
+- **Art first, then animation:** the loops of the 12 unfinished machines are hard to judge on
+  blockouts, so batches 2 to 4 finish their still frames first and get their loops after the
+  owner approves the stills. The loops for the keg and batch 1 go ahead now.
+
+**Round 3 (2026-12-09)**, on the owner's look above, in the same script. The pulse is stronger
+on the keg, cask, preserves jar and oil maker (+2 wide, -2 tall at the peak, eased over 1200 ms,
+bottom anchored: it reads as breathing, the steps come one pixel at a time), and in between on
+the cheese press and the mayonnaise machine (+2 wide, -1 tall; the mayonnaise pulse still peaks
+with the plunger's lowest point). The worm bin's lid lifts 1 px on a dark gap while a worm
+looks out, then a second worm peeks under the lip on the right, with a gentle +1, -1 pulse.
+Bees are a 1 px body with a light `cream` 4 wing pixel above it, drawn and as particles. The
+review keeps all 17; `art-source/build/review/ir16w-loops-batch1.gif` shows only the player, the
+keg and batch 1 at 3x on grass for the owner's next look (the other 12 wait for their stills).
+
+**Owner look at IR16w round 3, 2026-12-09:** the bees are right. The pulse on the keg and cask is
+still a bit jumpy, and the worm bin reads but wants more frames. Rulings:
+
+- **More frames, smoother pulse.** The pulse is drawn into the frames by hand (6 to 8 frames a
+  loop, the squash shown by moving rows and hoops a pixel at a time, not by resampling the
+  sprite), so the game plays frames only; this replaces "the pulse is code" above. Particles
+  stay code.
+- **Machines out of step:** each placed machine starts its loop at its own phase, and its
+  speed varies a little, both fixed from its tile so they stay the same between visits. Rows of
+  machines then move like living things, not in lockstep.
+
+**Round 4 (2026-12-09)**, on the rulings above, for the keg and batch 1 only (the other 12 keep
+their round 3 data and wait for their stills). The pulse is drawn into the frames: a squashed
+frame drops hand chosen plain body rows (`drop`: everything above moves down a pixel, so the
+top, lid and hoops come down with the body), then rows are retyped by hand where the form
+widens (`post`), with no resampling. The keg and cask go down 2 px over two frames, hold
+there, come back up and hold at rest (frame order `seq`); the dye vat and worm bin settle 1 px.
+The moving parts ride on the squash (the tap bead, the lid bubbles, the paddle, the worms). The
+code pulse is removed for these five; particles stay code. Checks: the still frame is the
+approved grid, the feet stay on row 31, and between consecutive frames of a loop every
+silhouette pixel lies within 1 px of the other frame's silhouette (bees and beads left out),
+so nothing jumps. The bee house keeps its 4 drawn frames.
+
+Out of step, for the later code package: each placed machine hashes its tile (tx, ty) to 32
+bits, `h = (tx * 0x8DA6B343) xor (ty * 0xD8163841)`, then murmur3's finaliser (`h ^= h >> 16;
+h *= 0x85EBCA6B; h ^= h >> 13; h *= 0xC2B2AE35; h ^= h >> 16`, all mod 2^32). Its phase offset
+is `h mod loop_ms` (the loop's length, ms per frame times the sequence length) and its speed is
+`0.9 + 0.2 * ((h >> 8) & 255) / 255`; local time is `phase + now * speed`, which picks the frame
+and drives its particles. The same tile always gives the same phase and speed.
+`art-source/build/review/ir16w-loops-batch1.gif` now shows a farm corner at 3x on grass with
+shadows: the player, a row of 3 kegs, 2 casks, the dye vat, the worm bin and 2 bee houses, each
+at its own phase and speed, over 5 s. The all-17 GIF plays everything in step and is capped
+at 4.8 s.
+
+**Owner look at IR16w round 4, 2026-12-09:** the pulse is better and the group feels organic.
+Changes: the keg and cask should **bulge at the sides** as they squash (now they only get
+shorter and taller), and the worm bin loop is not long enough. The keg and cask already fill
+the 16 px width, so working frames sit in **18 px wide cells** (1 px spare each side) and the
+body may bulge past the 16 px still width at the peak; the still frame stays 16 wide. Owner,
+later the same day: in Stardew neighbouring machines overlap as they bulge, so there is no
+strict size limit; a bulge may reach into the next machine's tile.
+
+**Round 5 (2026-12-09)**, on the owner's look above, for the keg, cask and worm bin only. The
+keg and cask working frames sit in **20 px wide cells**, the still frame centred in them and
+unchanged. The bulge ended up **2 px a side at the peak**: one row down (frames 1 and 4) the
+middle of the body widens 1 px a side (keg rows 9 to 20, cask rows 14 to 24 of the squashed
+frame); two rows down (frames 2 and 3, the held peak) it widens 1 px a side over a longer span
+and 2 px over the middle (keg 1 px rows 7 to 22, 2 px rows 10 to 19; cask 1 px rows 12 to 26,
+2 px rows 15 to 23), tapering to no change at the top's curve and at the stand or base. A bulged
+row moves its outline out and repeats whole pixels, nothing resampled: the lit edge column on the
+left, and on the right the form shadow 1 px and, at 2 px, the mid tone before it 1 px, so the
+reflected light stays at the edge and the shadow band does not get heavy; the hoop ends widen
+with the staves. Stands and legs do not widen. The play order and timing are unchanged (0 1 2 3
+4 0 0 at 200 ms). The worm bin now has 10 drawn frames played 0 5 0 1 2 3 3 4 4 1 6 7 8 9 8 6,
+16 frames at 200 ms (3.2 s): a rest with the bin breathing (0 5 0), the lid lifts with a head
+in the gap (1), the worm rises (2), looks left (3, held), looks right (4, held), ducks back (1),
+a rest with the lid up and the gap empty (6 7), the second worm peeks on the right and rises
+over the lip (8 9 8), the gap empties (6) and the lid settles back into frame 0. The 1 px settle
+(a row out of the bin's body) comes and goes throughout, and no step moves the lid 2 px at once.
+`check` now asserts the still frame is the approved grid centred in its cell, every row fits
+the cell (16 or 20 px), the feet stay on row 31, and each frame's silhouette lies within 1 px
+of the previous one (bees and beads left out); a loop may have up to 10 drawn frames and 16
+played. The review PNG and both GIFs draw the wide frames centred on the machine's 16 px spot,
+so in the farm corner the bulging kegs and casks reach into the gap and may overlap their
+neighbours.
+
+**Owner look at IR16w round 5, 2026-12-09:** the worm bin is approved, and the keg and cask
+look better with the 2 px bulge. The owner wants more frames, so the squash is smoother and
+slower: one change per frame, the height and width steps interleaved, longer holds, eased.
+
+**Round 6 (2026-12-09)**, for the keg and cask only. Each frame changes one thing: one row down;
+the body bulges 1 px a side over the middle; the second row down; 2 px at the core of the
+middle (keg rows 12 to 17, cask 17 to 21 of the squashed frame); the 2 px spreading outward
+(keg 10 to 19, cask 15 to 23); the 1 px span lengthening to the peak (keg 7 to 22, cask 12 to
+26). The release runs the same steps in reverse. A loop may now carry per frame timings
+(`durs`, one per played frame, multiples of 100 ms, 100 to 400): both play 14 frames over 2.8 s,
+400 ms at rest, 200 on the first step, 100 for the middle steps, 200, 300 and 400 into and at
+the peak, then 200, 100, 100, 100, 200 on the way out and 300 back at rest. The keg has 9 drawn
+frames, played 0 1 2 3 4 5 6 7 8 4 3 2 1 0: the tap bead forms at the peak (6), hangs while it
+holds (7) and falls on the first step out (8, the spreading shape again with the bead below the
+tip). The cask has 11, played 0 1 2 3 4 5 6 7 8 9 10 2 1 0: a bubble shows at the front of the
+lid once the lid is 2 rows down (3, 4), rises and swells as the bulge spreads (5, 6), pops at
+the chime as the second rises at the peak's end (7), lingers on the first step out (8), and
+the last steps out (9, 10) are clear. The game's frame pick and the tile phase use the loop's
+total time. `check` allows up to 12 drawn and 18 played frames and asserts one timing per
+played frame on the tick; the 1 px silhouette rule still holds between every pair of
+consecutive frames. The module docstring now describes the current rules.
+
+**Owner approved IR16w round 6 for the keg and batch 1, 2026-12-09:** the loops, the drawn pulse
+and bulge, the particles and the out-of-step phases are kept for this art pass (a later pass
+may revisit them). Next: the code package that plays them in the game.
+
+## Package IR16w-A (2026-12-09): working loops, export and timing
+
+Built: `shapes_ir16w.py --export` (art-source/placed-machines/redraw) writes
+`art/placed/placed-machines-working.png` and `.json` for the five approved machines only (keg,
+cask, dye vat, worm bin, bee house; the other 12 wait for their stills). Cells are 20 by 32, 16
+to a row, `home` palette, a 16 px frame centred in its cell and the feet on row 31. Names are
+`machine-<id>-work-<n>` for drawn frame n, frame 0 the still frame, so playback never switches
+sheets (39 frames). `src/content/machine-loops.json` has, per machine, `frames`, `order` (the
+play order), `durs` (ms per played frame, expanded to a list), `cellWidth` (20) and `particles`
+(the PARTICLES spec with RGB colours; spawn points moved +2 px in x, from the 16 px spot to cell
+pixels). `src/core/machineloop.ts` (pure, tested in `tests/machineloop.test.ts`) has
+`tileHash(tx, ty)`, the round 4 formula with murmur3's finaliser, matching the Python
+`tile_hash`; `loopPhase` is `hash mod loop_ms` and `loopSpeed` is `0.9 + 0.2 * ((hash >> 8) &
+255) / 255`; `loopFrame(loop, timeMs, tx, ty)` plays from `phase + timeMs * speed` through
+`order` with `durs`, and `loadMachineLoops` validates the JSON. No scene code changed; package B
+wires playback and particles into the game.
+
+## Package IR16w-B (2026-12-09): working loops in the game
+
+Built: the keg, cask, dye vat, worm bin and bee house play their approved loops while they work.
+`drawGround` and `drawWorld` still draw the 16 px still with its shadow and sort, then
+`startLoop` (`src/scenes/machine-loops.ts`) swaps it to the working sheet's frame 0 (a 20 px cell
+with the same bottom centre foot, so depth and position are unchanged) and lists it on
+`farm.loopers`, cleared on each redraw. `FarmScene.update` sets `machine-<id>-work-<n>` from
+`loopFrame` only when the frame changes, and moves a pool of rectangles per machine (`particleAt`
+picks each slot's spawn and age from the loop-local time, so nothing allocates per frame; bees
+sway and carry a wing pixel). Working means `machineWorking` (a job in, not done, and not a bee
+house in winter) or `caskWorking` (a job in, not yet Hearthsilver) in `src/core/machineloop.ts`;
+idle and finished machines keep the still and the ready mark. "Glimpse art off" or a missing
+sheet leaves the still. Tested in `tests/machineloop.test.ts`. Review (a farm with a loaded keg,
+cask, dye vat, worm bin and bee house working, and a finished keg still): `art-source/build/review/ir16w-ingame.png`.

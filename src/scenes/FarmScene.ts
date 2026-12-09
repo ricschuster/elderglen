@@ -356,6 +356,7 @@ import {
   drawCoop,
   drawCoopInside,
 } from "./farm-draw";
+import { updateLoops, type Looper } from "./machine-loops";
 import { drawTracker } from "./farm-tracker";
 import {
   tileAtPointer,
@@ -486,6 +487,8 @@ export class FarmScene extends Phaser.Scene {
   }[] = [];
   /** The pictures of things on the map, redrawn by `drawGround`. */
   sprites: Phaser.GameObjects.Image[] = [];
+  /** Working machines playing their loops, rebuilt by `drawGround` (note 115, IR16w-B). */
+  loopers: Looper[] = [];
   /** The big tree sprites among `sprites` that fade with the player behind them (note 119). */
   /** The faded trees of both lists below, drawn as one see-through picture (note 119 step 10). */
   private fadeLayer = new FadeLayer(
@@ -1248,7 +1251,8 @@ export class FarmScene extends Phaser.Scene {
     };
   }
 
-  update(_time: number, delta: number): void {
+  update(time: number, delta: number): void {
+    updateLoops(this, time);
     this.clampLabels();
     this.fadeLabels(delta);
     drawTracker(this);
