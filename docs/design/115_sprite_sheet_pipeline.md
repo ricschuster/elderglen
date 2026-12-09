@@ -2472,3 +2472,10 @@ fixes), in `art-source/placed-machines/redraw/hand_keg_c14.py`, shape and size u
 
 Review: `art-source/build/review/ir15c14-keg.png` (c14 and c13 at 8x, then beside the player at
 8x, 3x and 1x on grass and on a wood floor).
+
+**Owner approved c14, 2026-12-09: the keg is locked as the tall machine key.** The other 16
+tall machines follow it: about 31 px tall (rows 1 to 31, level with the player's head), full
+16 px width for most of the height, the IR15c7 finish, hoop and band ends lower at the sides,
+and the lessons of c8 to c14: no full width dark bands, no framed door panels, round parts read
+round at 1x, spouts and fittings short (no part hangs into a gap), and the body separates from
+its stand by a darker underside row.
