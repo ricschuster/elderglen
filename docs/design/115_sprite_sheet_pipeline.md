@@ -2113,3 +2113,37 @@ package is code and sheets only; the art is redrawn in IR15b2.
   the chest slots and drag icon, and the gallery shelf and pack cells. Square pictures show as
   before in the pack and toolbar; the chest and gallery used to keep the scale of their blank
   placeholder image, and now size to the slot like the pack.
+
+## Package IR15b2 (2026-12-08): person-height machines, the art
+
+The 17 placed machines of `art/placed/placed-machines-tall.png` redrawn at 16 wide by 32 tall in
+`art-source/placed-machines/redraw/draw_machines_tall.py`, grown from the 16x16 designs (same
+silhouette idea, colours and naming detail), then a hand pass (`redraw/hand_ir15b2.py`) and the
+freeze: the 17 PNGs in `art-source/placed-machines/tall/` are now the source, edited with px.
+Review: `art-source/build/review/ir15b2-machines-3x.png` (the 17 before and after at 3x on grass,
+after on a shed floor, five beside the player, three with `machine-ready` lifted 16 px, the 17 at
+1x and 2x beside the tool icons).
+
+- **Sizes:** most stand 14 to 16 px wide and 24 to 30 tall on a flat foot; the bee house (24),
+  dye vat and worm bin (about 18) and the lying cask (17) lower.
+- **Kit:** parts filled with shaded steps (a lit top face over a front face shaded left to right,
+  round bodies with a five step gradient and a bulge), then one `finish` pass rounds the convex
+  corners, outlines the silhouette in each part's darkest step (stone on its warm step 1, not the
+  cool near black) and lays the rim light on the top and left edges. One `cream` 4 shine each.
+- **The extra part per machine:** keg lid seen from above and a brass tap; furnace chimney and
+  glowing mouth; charcoal kiln iron vent pipe; cheese press tall screw and T handle over a round
+  wheel; crystalarium glass dome over a tall crystal on an iron base; loom warp, woven cloth and
+  roll; preserves jar tall with a tied cloth lid; recycler bin with a rolled rim and arrow loop;
+  seed maker copper hopper of seeds over a drawer box; dehydrator three racks of slices; geode
+  crusher hopper with a geode over one jaw mouth; oil maker millstone disc with an axle handle,
+  the gold drip and cup; mayonnaise churn with crank and egg; bee house on legs under a gable;
+  dye vat with a paddle and a blue cloth over the rim; worm bin a low crate with a soil heap.
+- **Hand pass:** the bee roof's shaded slope lost its rim pixels (pillowing) and a stray wing;
+  the dye vat, geode crusher and recycler rims got back the outline that later details had
+  overwritten; the mayonnaise lid knob lit; the worm bin's heap and worm redrawn bigger.
+- **Old scripts:** `draw_machines.py` and `hand_ir15a2` to `hand_ir15a4` are the record for the 8
+  small cells only and exit before writing; the 8 cells of `placed-machines.png` are unchanged.
+
+Still weak: the geode crusher's iron body is cold and its jaw mouth reads as one dark band; the
+oil maker's millstone reads more as a drum than a stone; the dye vat's blue cloth is a small blob;
+the mayonnaise lid is small; the worm is still small at 1x. Not yet checked in game.
