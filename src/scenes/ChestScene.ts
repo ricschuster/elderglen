@@ -22,6 +22,7 @@ import { QUALITY_TINT, splitQuality } from "../core/quality";
 import { toolOfId } from "../core/toolitems";
 import type { GameState } from "../core/save";
 import { canWaterLine } from "../core/canwater";
+import { fitIcon } from "./icon-fit";
 import { iconKey, toolTierKey } from "./art";
 import { frame } from "./panel";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
@@ -526,7 +527,7 @@ export class ChestScene extends Phaser.Scene {
       this.dragging = { side: this.press.side, slot: this.press.slot };
       const id = this.inv(this.dragging.side).slot(this.dragging.slot)!.id;
       const key = iconKey(id);
-      if (key) this.dragIcon.setTexture(key);
+      if (key) fitIcon(this.dragIcon, key, SLOT - 6);
       this.dragIcon.setVisible(key !== undefined);
     }
     this.dragIcon.setPosition(p.worldX, p.worldY);
@@ -686,7 +687,7 @@ export class ChestScene extends Phaser.Scene {
         const key = plain && toolId ? toolTierKey(plain, tier) : plain;
         c.icon.setVisible(key !== undefined);
         if (key) {
-          c.icon.setTexture(key);
+          fitIcon(c.icon, key, SLOT - 8);
           c.icon.setTint(QUALITY_TINT[splitQuality(stack!.id).quality]);
         }
         c.count.setText(stack && stack.count > 1 ? String(stack.count) : "");

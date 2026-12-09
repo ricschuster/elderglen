@@ -19,6 +19,7 @@ import { canFraction, canWaterLine } from "../core/canwater";
 import { Tooltip } from "./tooltip";
 import { toolOfId } from "../core/toolitems";
 import type { GameState } from "../core/save";
+import { fitIcon } from "./icon-fit";
 import { iconKey, toolTierKey } from "./art";
 import { frame } from "./panel";
 import { STATE_KEY } from "./state";
@@ -273,7 +274,7 @@ export class PackScene extends Phaser.Scene {
       if (!isDrag(p.worldX - this.press.x, p.worldY - this.press.y)) return;
       this.dragging = this.press.slot;
       const key = iconKey(this.state.inventory.slot(this.dragging)!.id);
-      if (key) this.dragIcon.setTexture(key).setDisplaySize(54, 54);
+      if (key) fitIcon(this.dragIcon, key, 54);
       this.dragIcon.setVisible(key !== undefined);
     }
     this.dragIcon.setPosition(p.worldX, p.worldY);
@@ -390,7 +391,7 @@ export class PackScene extends Phaser.Scene {
       const key = plain && toolId ? toolTierKey(plain, tier) : plain;
       c.icon.setVisible(key !== undefined);
       if (key) {
-        c.icon.setTexture(key).setDisplaySize(54, 54);
+        fitIcon(c.icon, key, 54);
         c.icon.setTint(QUALITY_TINT[splitQuality(stack!.id).quality]);
       }
       c.count.setText(stack && stack.count > 1 ? String(stack.count) : "");
@@ -412,7 +413,7 @@ export class PackScene extends Phaser.Scene {
       const def = id ? (ringById(id) ?? bootsById(id)) : undefined;
       const key = id ? iconKey(id) : undefined;
       w.icon.setVisible(key !== undefined);
-      if (key) w.icon.setTexture(key).setDisplaySize(28, 28);
+      if (key) fitIcon(w.icon, key, 28);
       const empty = w.slot === "boots" ? "Boots" : `Ring ${w.slot + 1}`;
       w.label.setText(def?.name ?? empty).setAlpha(def ? 1 : 0.6);
     }

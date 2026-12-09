@@ -53,13 +53,16 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    2026-12-08b:** tools, materials, forage, crop harvest, fish, fish goods, roe, artisan, dishes
    and minerals (IR1 to IR9b, note 115). **Mineral fixes (IR9c), seeds (39, IR10, new
    packet), misc (23, IR11) and artifacts (42, IR12a and IR12b, a shape pass per batch) redrawn
-   2026-12-08c.** Next: wear (112: draw the 14 single rings, 6 boots and ring box, shape pass,
-   then a script composes the 91 forged pairs from the single rings). Owner: draft, Claude
-   reviews, fix passes until good, no owner look between sheets.
+   2026-12-08c.** **Wear (112, IR13), mine rocks (11, IR14) and the 8 small placed things
+   (IR15a) redrawn 2026-12-08d.** Machines grow to 16 by 32, person height (owner 2026-12-08;
+   new sheet `placed-machines-tall`, `fitIcon` for slots). The keg is the hand drawn style key,
+   approved (IR15c7, note 115). Next: draw the other 16 tall machines by hand to the keg's
+   rules, one at a time, each checked by an independent reviewer agent; then decor (37),
+   plants (23), creatures (16), ponds (2); furniture (68) needs a design talk first.
 7. **Map change speed (note 128):** MC1, MC2, MC3 and MC3b built 2026-12-07 (first Hearthwell
    visit about 2.2 s create, returns about 0.8 to 1.1 s; pixels identical). Open: garbage
    collection from the full map float arrays.
-Next: the wear icons (item 6), then the farm home design questions. The season polish is parked in
+Next: the 16 tall machines by hand (item 6), then the farm home design questions. The season polish is parked in
 `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)

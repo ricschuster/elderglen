@@ -6,6 +6,7 @@ import {
   cellRect,
   checkSheet,
   crossSheetDuplicates,
+  fitSize,
   isNameFile,
   PAINTER,
   sheetName,
@@ -198,5 +199,27 @@ describe("art/ sheets", () => {
       .filter((f) => f.endsWith(".json"))
       .filter((f) => !files.includes(f.replace(/\.json$/, ".png")));
     expect(orphans).toEqual([]);
+  });
+
+  it("the placed machines are person height, 16 by 32 cells (IR15b1)", () => {
+    const json = JSON.parse(
+      readFileSync("art/placed/placed-machines-tall.json", "utf8"),
+    ) as { cell: number[]; names: string[] };
+    expect(json.cell).toEqual([16, 32]);
+    expect(json.names).toHaveLength(17);
+    expect(json.names.every((n) => n.startsWith("machine-"))).toBe(true);
+    const small = JSON.parse(
+      readFileSync("art/placed/placed-machines.json", "utf8"),
+    ) as { names: string[] };
+    expect(small.names).toContain("machine-ready");
+    expect(small.names.filter((n) => json.names.includes(n))).toEqual([]);
+  });
+});
+
+describe("fitSize", () => {
+  it("keeps a square picture square and fits a tall one to the height", () => {
+    expect(fitSize(16, 16, 54)).toEqual({ w: 54, h: 54 });
+    expect(fitSize(16, 32, 54)).toEqual({ w: 27, h: 54 });
+    expect(fitSize(32, 16, 54)).toEqual({ w: 54, h: 27 });
   });
 });

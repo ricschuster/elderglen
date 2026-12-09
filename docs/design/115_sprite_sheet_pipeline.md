@@ -257,6 +257,10 @@ rules:
 
 Check each icon at 1x and 3x on the slot colour beside its neighbours; it must read alone at 1x.
 
+World objects that double as icons (placed machines, IR15a4) match the icons' finish: the full
+value range (a near white shine down to the darkest outline step), one cream shine on the main
+shape's lit corner, and clean saturated ramps (wood on `hair`, iron on the bright `silver` steps).
+
 Redraw packages, one agent at a time (Opus: a redesign of the whole look):
 
 - **RT1 the main tools:** axe, hoe, pickaxe and watering can with their tiers (t1 to t4),
@@ -1803,3 +1807,516 @@ plate lying along the bottom left to top right diagonal, its face a broad lit pa
 browns and oranges, a bright bare iron cutting edge along its lower long side and a short round
 socket collar standing up off its upper left corner, the hole dark; review
 `art-source/build/review/ir12b3-hoe-8x.png` (before, after, the tools sheet hoe for reference).
+
+Package IR13a (2026-12-08): the 21 single icons of `items-wear` (14 rings, 6 boots, the ring box)
+redrawn under the icon drawing rules, replacing the coloured placeholder blocks
+(`art-source/icons-wear/redraw/`: the build in `draw_wear.py`, review in `review_ir13.py`). The sheet
+is in name order, so the singles sit among the pair cells; the script finds them by name and pastes
+only those 21 cells. Review: `art-source/build/review/ir13a-wear-3x.png` (before at git HEAD, after,
+a 1x row, then `pair-preview.png` at 3x). Judgement calls:
+
+- **One shared band (coordinator's ruling):** every ring uses the step map `BAND` (outline, shadow,
+  mid, light, shine), a thick band seen a little from above: the far rim lit on the top left, a one
+  row dark inner wall, a 9 by 3 hole open to the slot, the near rim with a glint, a two row front
+  face shaded left to right; it spans x 0 to 14, y 6 to 15. Metals: gold, silver, iron (`shoal`),
+  copper (`amber`); brass (`post`) is in the table but unused (it read as a brown blob at 1x).
+- **Fixed setting box:** x 4 to 10, y 1 to 7 (7 by 7), the same for all 14; its lower rows overlap
+  the far rim, so each stone sits on the band. Identities: small glow and glow pale gold stones
+  (3 wide with two sparks, 5 wide with a corner halo) on silver; small magnet and magnet red
+  horseshoes with silver tips (5 by 4 and 7 by 7) on iron; defense a blue shield stone on gold;
+  crabshell a ridged orange plate with two eye stalks on gold; slime proof a green drop on silver;
+  burglar a dark smoky cut gem with a gold glint on gold; vampire a crimson round gem with two
+  cream fangs on silver; savage an amber claw hooked down to the right on silver; warrior a square
+  faceted ruby on gold; protection a round ice blue stone on copper; thorns a dark green bramble
+  knot with pale thorn points on copper; sturdy band a raised ridged iron boss on iron.
+- **Forged pair band:** `PAIR_BAND`, the single band widened by one column (x 0 to 15) with a seam
+  at x 7 and 8 on the near rim and face; boxes A at x 1 to 7 and B at x 8 to 14 (y 1 to 7); x
+  below 8 takes A's metal. `pair(a, b)` composes a cell for IR13b. Sources:
+  `art-source/icons-wear/pair-band.png` (greys, the boxes as faint red frames) and
+  `pair-preview.png` (glow+magnet, defense+vampire, sturdy band+thorns, crabshell+burglar).
+- **Boots:** one shared step map `BOOT` (side view, toe right, the opening at the top of the shaft,
+  a sole row), recoloured per boot with one detail: worn faded `bark` with a stitched patch; padded
+  quilted `sage` with diamond stitches and a cream cuff; sturdy dark `paint` leather with an iron
+  toe cap; delver's tan `siding` with a dark strap and a brass buckle; warded deep `azure` with
+  silver studs and a ward cross; ember red `cloth` with an orange flame trim off the sole.
+- **Ring box:** a wooden `siding` box with the lid open behind, a red lining, and a gold ring
+  standing in the slot (the purple placeholder dropped).
+
+Still weak (for the shape pass, IR13a2): the boot form is boxy (a square shaft and a flat
+opening rim; the heel and the toe want a curve); the padded quilt is busy at 1x; the worn boots'
+patch reads as a smudge; the sturdy band's iron boss on iron is low contrast; the crabshell reads a
+little like a crown; the vampire fangs read as legs at 1x; the savage claw is a blob at 1x; the
+ring box reads close to a treasure chest.
+
+Package IR13a2 (2026-12-08): the shape pass on the 21 wear singles drawn in IR13a, after the
+coordinator's review. Review: `art-source/build/review/ir13a2-wear-3x.png` (before at IR13a
+`eab7e247`, after, a 1x row, then `pair-preview.png` at 3x). Changes, by fix:
+
+- **Rings read as rings, not bowls:** `BAND` is now a finger ring hoop, 11 wide (x 2 to 12) and 10
+  tall (y 6 to 15): one outline in the metal's darkest step, a 2 px band on the far side and the
+  sides, 2 px at the near front with a glint, a 5 by 4 hole open to the slot, lit top left and
+  shaded bottom right. The setting box moved down one row to x 4 to 10, y 2 to 8, so each stone
+  sits on the hoop's top and overlaps its far side. `PAIR_BAND` matches (x 2 to 13, the seam at x 7
+  and 8 on the near rim), its boxes now A at x 1 to 7 and B at x 8 to 14, y 2 to 8.
+- **Identities:** vampire is a round crimson gem with two one pixel cream fang points framed in dark
+  red under it; savage is an amber crescent claw, a thick root on the left thinning to a point at
+  the right; crabshell is a rounded ridged shell with no points or stalks; the sturdy band carries a
+  wide ridged brass (gold ramp) boss, bright on the iron hoop. Small and full glow and magnet still
+  differ by size.
+- **Ring box:** a small rounded jewellery box, 12 wide, in crimson velvet (`fruit`), the domed lid
+  open behind with a dark velvet inside, a cushion with a slot, the gold ring standing in it; no
+  straps or lock plate.
+- **Boots:** the shared form has a rounded opening at the top, a shaft narrowing at the ankle, a
+  heel that bulges back and rounds into the sole and a rounded toe. Padded has two quiet stitched
+  seams instead of the diamond quilt; worn has a clear lighter 4 by 4 patch with dark stitch dots.
+  The toe cap, strap and buckle, studs and ward cross and flame trim moved to fit the new form.
+- **Hand pass:** none of the 21 needed a `px` edit after the script changes (each judged at 8x
+  and 1x); the PNGs equal the script output. `draw_wear.py` is FROZEN (`--write` refuses); the
+  PNGs are the source. IR13b reads `PAIR_BAND` from the script and each identity from its single
+  PNG's box (the README says how).
+
+Still weak: the hoop is a little square at the sides at 3x (six straight rows); the vampire fangs
+are small at 1x; the savage claw reads as a hook or beak rather than a claw at 1x; the sturdy
+band's boss with the hoop can read as a lidded jar; in pairs the B box overhangs the hoop's right
+side by one column.
+
+IR13a3 (2026-12-08): a fix pass on the ring hoop after the coordinator's review of IR13a2 (at 3x
+and 1x the rings read as cups). Review: `art-source/build/review/ir13a3-wear-3x.png` (before at
+`62c42046`). Changes:
+
+- **Hoop:** `BAND` is a round oval, 13 wide (x 1 to 13) and 11 tall (y 5 to 15), no straight side
+  run longer than 3 px; a 2 px band round a 7 by 5 hole (rounded corners) open to the slot. The
+  inner face is dark (step 1) at the back under the setting and on the left, lit (step 3) on the
+  right; the outer face is lit top left, the near front band 2 px with a short glint, shaded bottom
+  right.
+- **Positions:** `BOX` moved up one row to x 4 to 10, y 1 to 7, so the hole below the stone is
+  clear. `PAIR_BAND` is the hoop widened by one column to x 1 to 14 (seam at x 7 and 8 on the near
+  rim), `PAIR_BOXES` A at x 1 to 7 and B at x 8 to 14, y 1 to 7: both boxes sit inside the hoop's
+  width.
+- **Identities:** the vampire fangs are 2 px long; the sturdy band boss is a ridged brass arch
+  wrapping the hoop top, flush with the band, not a lid.
+- Only the 14 ring cells changed in `items-wear.png`; boots and ring box untouched. No `px` hand
+  edits: the PNGs equal the script output. The rewrite ran through an outside call of `build()`,
+  the script's `--write` guard stayed in place, so the script is still FROZEN.
+
+Still weak: on silver the dark inner face is only mid grey (silver's step 1 is its step 2); the
+vampire fangs sit on the pale band top and are faint at 1x; the savage claw still reads more as a
+hook than a claw.
+
+Package IR13b (2026-12-08): the 91 forged ring pair cells of `art/items/items-wear.png` composed by
+`art-source/icons-wear/redraw/compose_pairs.py` from the passed single PNGs. Per pair: `PAIR_BAND` in
+A's metal left of the seam and B's right of it; each identity is the single PNG's setting box (x 4 to
+10, y 1 to 7) keeping only pixels that differ from `ring_band(metal)`, laid in box A (x 1 to 7) or box
+B (x 8 to 14), so it is clipped to its own box. Nothing redrawn. Verified by script: exactly the 91
+pair cells differ from HEAD, the 21 singles, the singles' PNGs, `draw_wear.py` and `items-wear.json`
+are unchanged. Review: `art-source/build/review/ir13b-pairs-3x.png`.
+
+How it reads: every pair shows two distinct settings on one hoop with two metals, and the identities
+stay inside their boxes at 3x. Still weak: the two boxes touch with no gap, so two wide settings
+(sturdy band with a gem, glow with magnet) crowd at the middle; at 1x the small identities
+(fangs, thorns) are faint, as in the singles.
+
+Package IR14a (2026-12-08): the 11 mine rock nodes of `art/nature/nature-rocks.png` (old flat grey
+domes with colour dots) redrawn by the icon drawing rules as world objects, by
+`art-source/nature-rocks/redraw/draw_rocks.py` (`--write` writes `art-source/nature-rocks/<key>.png`
+and pastes the 11 cells; `nature-rocks.json` unchanged). Review:
+`art-source/build/review/ir14a-rocks-3x.png` (before and after at 3x on the cave floor, a row on
+the farm green beside a farm stone and boulder, the 11 at 1x).
+
+- **Body:** one shared lump in the farm's own `stone` ramp, so mine and farm read as one world: a
+  lit top face (step 3, a step 4 shine on its top left rim) over a front face (step 2 left of a
+  crease, step 1 right and on the ground row), outline `stone` 0, a flat contact edge on the bottom
+  row. Three variants: `ROUND` (stone, gold, coal), `WIDE` (copper, Hearthsilver, gem), `TALL`
+  (iron, diamond), about 14 by 11 to 13.
+- **Ores:** copper three `amber` nuggets with a `sage` verdigris touch; iron two `hair` rust streaks
+  (2 px veins); gold three `gold` nuggets with a `cream` glint; Hearthsilver three `azure` crystal
+  flecks; coal the body one step darker with two `sage` near black seams and `silver` glints;
+  diamond a `glass` and `silver` white stone in a darker body with three sparkles; gem a `cloth`
+  red crystal point breaking the top line plus one small red nugget.
+- **Own shapes:** hard rock a blocky slab in `wool` (cooler, darker, mostly front face) with cracks;
+  the geode a round lump with an oval opening of `root` purple crystal; quartz three `glass` points
+  (the middle one tallest) on a small stone base.
+- **Judgement calls:** ores carry a socket in their own darkest step on the rock below and right of
+  them; gem red (`cloth`) and geode purple (`root`) so the two do not share a colour; quartz `glass`
+  is paler and greyer than Hearthsilver's `azure`; hard rock in `wool` for its own hue rather than
+  a darker `stone`, which merged with the outline.
+
+Still weak (for the shape pass IR14a2): the bodies are wide loaves, the top face is only a band, more
+facet and lumpiness would help; the hard rock's cracks vanish on its dark front face and it reads
+plum; the geode's opening reads as a cut bowl more than a cracked crust (wants a jagged crack); coal
+seams are faint at 1x; the diamond is small and reads grey white at 1x; quartz's side points are
+thin. Then set `FROZEN = True` in the script.
+
+Package IR14a2 (2026-12-08): the shape pass on the 11 mine rock nodes. Review:
+`art-source/build/review/ir14a2-rocks-3x.png` (IR14a before, after on the cave floor and the farm
+green beside the farm stone and boulder, then 1x).
+
+- **Bodies:** the polygon loaves replaced by three hand maps in `stone` (step 4 top face, step 3,
+  2 and 1 bands, outline step 0 dropped to step 3 on the top left rim, a `cream` glint):
+  `ROUND` a high left shoulder, a notch and a lower right shoulder; `WIDE` a high mass right of
+  centre and a low left lump; `TALL` a lump leaning left with a ledge on its right. About 13 to 14
+  tall, 14 to 15 wide, the lit top left face a third of the body, the shadow at the bottom right.
+- **Ores:** iron three `hair` rust blotches with a light pixel (no stripes); coal three glossy
+  near black chunks (`stone` 0, a `silver` top edge, a `linen` and `silver` glint) on the normal
+  body; diamond a bigger white stone (`linen` and `glass`) on a dimmed body with a `linen` cross
+  glint and an `azure` sparkle; copper, gold, Hearthsilver and gem re-placed on the new bodies, the
+  front ones a step darker.
+- **Own shapes:** hard rock a full cell block in `shoal` (cool blue grey, outline `silver` 0) with
+  a lit top face, a dark right face and a broken top corner, one jagged crack with a `shoal` 4 lip
+  and a short one on the right; the geode a bumpy `timber` crust with a jagged crack across it,
+  `root` purple crystal glinting only inside; quartz three `glass` points two to three px thick
+  with a lit and a shadow side (`point()`).
+- `draw_rocks.py` is FROZEN: the 11 PNGs and their cells are the source.
+
+Still weak: the three coal chunks with glints can read a little like a face at 3x; the stone node's
+crack is faint at 1x; the iron's lower blotch is small; the geode's top face is plain (a bun more
+than a crust); all three `ROUND` nodes share one silhouette.
+
+IR14a3 (2026-12-08): hand fix on `rock-coal`: the three small chunks became two big connected
+black `sage` masses with a mid facet and `silver` glints, the rock a step darker; review `ir14a3-rocks-3x.png`.
+
+Package IR15a (2026-12-08): the 25 placed machines of `art/placed/placed-machines.png` redrawn by
+the icon drawing rules, as world objects that also serve as backpack icons
+(`art-source/placed-machines/redraw/draw_machines.py`, PNGs in `art-source/placed-machines/`).
+Review: `art-source/build/review/ir15a-machines-3x.png` (before and after on the farm green, after
+on a shed floor, the use row, then 1x).
+
+- **Materials:** wood `siding` (pale wood a step lighter), frames and legs `post`, iron `silver`,
+  stone `stone`, brick and roof tiles `roof`, copper `amber`, glass `azure` with a `cream` shine,
+  clay pot `wall`. Each part outlined in its own ramp's darkest used step by the shape kit.
+- **Silhouettes:** keg an upright bulging barrel with two bands and a copper tap; cask a barrel
+  on its side on a post cradle with a round head; preserves jar a glass jar of red fruit under a
+  cream cloth lid tied with red; cheese press a post frame, iron screw and T handle over a cream
+  wheel; mayonnaise machine a squat `sage` painted box with a crank arm and a white egg; loom a
+  post frame with blue and gold warp over red cloth; oil maker a stone block with a millstone and
+  a copper spout dripping gold; furnace a tall brick stack on stone with a glowing arched mouth;
+  charcoal kiln a dark stone dome with a vent and red glow; geode crusher an iron hopper over a
+  body with pale steel jaws; crystalarium a glass dome on an iron base with a `root` crystal;
+  dehydrator a tall slatted cabinet with orange and red slices; dye vat a wide tub of purple dye;
+  recycler a dark iron bin with a green turning arrow; seed maker a wooden box under a copper
+  funnel with green seeds; worm bin a low crate of soil with a pink worm; bee house a pale hive
+  box on legs under a red roof with an entry slit and a bee.
+- **Small ones:** garden pot an empty clay pot with a rim ring round dark soil (the crop draws
+  over it); sprinkler a copper stem and head in a soil mound, quality sprinkler wider and iron
+  with four nozzles; shellfish pot a round wicker trap with a dark mouth, a rope to a red and
+  cream float, the ready one with a red claw on top; tappers a spout and hanging bucket mid cell
+  (about 6 by 8 px), the heavy one bigger with an iron spout and two bands.
+- **machine-ready:** a cream bubble with a gold four-point star in rows 0 to 5, shown over the
+  keg, furnace and crystalarium in the review.
+- Judgement calls: the mayonnaise machine is painted `sage` so it does not read as another wood
+  box beside the seed maker and worm bin; wood is `siding`, not the farm props' orange `wall`, so
+  machines read apart from barrels and bins.
+
+Still weak (for the shape pass IR15a2): the garden pot is dark and blobby at 1x; the bee house
+roof is a heavy slab; the oil maker's millstone stub reads a little like a face; the keg's tap
+is faint; the dehydrator's slices are small; the geode crusher's jaws are busy; the light
+tapper's copper spout is hard to see on a trunk; the shellfish float sits apart from the trap.
+Then set `FROZEN = True` in the script.
+
+Package IR15a2 (2026-12-08): the shape pass on the 25 placed machines, then a hand pass, then the
+freeze. Review: `art-source/build/review/ir15a2-machines-3x.png` (same layout as IR15a; the before
+row is the IR15a drawing).
+
+- **Redrawn in `draw_machines.py`:** garden pot a terracotta pot on the `amber` ramp drawn as a
+  role map (a thick rolled rim round dark soil, sides tapering to a narrow foot, 11 by 10); bee
+  house a pale `siding` hive box on two short legs under a pitched `fruit` red gable roof that
+  overhangs it, an entry slit over a light landing board, a gold and dark bee beside it; oil
+  maker a stone block with a pale wooden lever on a post, a copper spout and one gold drip into a
+  cream cup (nothing pairs up like eyes); shellfish pots a rounded wicker cage of crossed light
+  and dark strands, a dark funnel ring on the left end, the float tied on by a short rope that
+  touches the trap, the ready one with a red two-prong claw on top; mayonnaise machine an upright
+  tapered `sage` churn with a lid and knob, a crank on the right and the egg on the front; dye vat
+  a round tub (top ellipse, two curved iron bands, a rounded foot) of bright `azure` dye with a
+  gold cloth dipped over the rim; keg a lit 3 px copper tap with a downturned spout; light tapper
+  a bigger lit copper spout with a cream glint over a pale bucket with a lighter rim; dehydrator
+  open dark racks of 2 by 2 orange and red slices; seed maker a wide copper hopper full of seeds.
+- **Hand fixes (`redraw/hand_ir15a2.py`, the record):** the oil maker lever given a lit top edge,
+  a hole in its block's side face filled, its copper spout given lit and mid pixels; the bee
+  house ridge seam softened to the shadow slope and its legs lit and shaded; the mayonnaise
+  crank handle no longer a solid dark block; the geode crusher's side face hole filled and its
+  jaws calmed to a lit plate, a zigzag bite and a lower plate (the pink stub removed); a stray
+  bright wicker pixel on each shellfish pot's shadow edge.
+- **Freeze:** `FROZEN = True`; the 25 PNGs and their cells in `placed-machines.png` are the
+  source, edited with px, and `--write` refuses. The sheet cells match the PNGs, index 0
+  transparent.
+
+Still weak: the mayonnaise churn's lid and knob can read a little like a kettle; the oil maker
+is busy for its size; the bee house roof is a plain red triangle (no visible gable board); the
+worm bin's worm is faint at 1x.
+
+Package IR15a3 (2026-12-08): a hand fix on two placed machines, each cleared and redrawn whole in
+`redraw/hand_ir15a3.py` (named palette steps at named pixels; the PNGs stay the source, and the
+script pastes all 25 cells into `placed-machines.png`, index 0 transparent). Review:
+`art-source/build/review/ir15a3-machines.png` (the two cells at 6x, the 25 in one row at 3x on
+the farm green).
+
+- **Bee house:** no longer a face under a pointed hat. A pale `siding` hive body 12 by 7 with one
+  board line on two short `post` legs, under a wide low `fruit` red gable roof 14 by 5 that
+  overhangs it by one px each side, lit on the left slope; one dark entry slit 4 by 1 low on the
+  front over a lighter landing board, and one gold and dark bee off to the right of the roof.
+- **Oil maker:** one bold read. A squat round `stone` millstone seen from above (lit top left, a
+  short side band, a dark centre hole with a lit lip) on a low `siding` base, and one bright gold
+  drip from the base's front right corner into a small cream cup at the bottom right. The lever,
+  post and copper spout are gone.
+
+Still weak: the oil maker's cup is small and sits tight against the base.
+
+Package IR15a4 (2026-12-08): a style match of the 25 placed machines to the redrawn item icons'
+finish (the owner: the machines were less polished than the icons), in
+`redraw/hand_ir15a4.py` (reads the PNGs at the IR15a3 commit, so a rerun gives the same result;
+all 25 pasted into `placed-machines.png`, index 0 transparent). Review:
+`art-source/build/review/ir15a4-machines-3x.png` (16 icons over 16 machines at 6x, the 25 before
+and after at 3x, then the 25 and the icons at 1x).
+
+- **Ramps:** wood (`siding`), frames (`post`) and wicker (`thatch`) moved onto `hair`, the tool
+  handles' orange brown, with the lit face on steps 4 and 5 and the outline on step 0; the bee
+  house hive stays pale on `cream` steps; iron lifted onto `silver` 4 and 5 (the recycler a step
+  more); furnace brick moved from `roof` to `fruit` with `fruit` 1 mortar.
+- **Finish:** an outer corner pixel of every block 3 px or more each way cleared (no hard
+  rectangles); a rim light (the face pixel just inside the outline on the top and left edges one
+  step up); one crisp `cream` 4 shine of 1 or 2 px per machine on the lit top left (the
+  preserves jar, crystalarium and light tapper already had one).
+- **Redrawn whole:** keg an upright bulging barrel (13 to 15 px wide) with stave seams on the lit
+  half, a left to right gradient, two bands lit on the left and a gold tap; charcoal kiln one
+  smooth dark stone dome with a vent and one glowing arched mouth; oil maker a bigger millstone, a
+  lit base and the cup clear of it; dehydrator a 14 px cabinet with one dark window of four big
+  slices.
+- **Simplified:** geode crusher jaws one dark slot with a pale tooth row; loom's doubled side
+  outlines turned into lit and shaded posts; worm bin a low soil heap with one pink worm; cheese
+  press T handle and screw lit instead of solid dark; sprinkler stem lit on the left.
+
+Still weak: the keg's tap can read a little like a mouth; the worm bin's worm is still small at
+1x; the charcoal kiln dome is flat grey beside the warm machines; the shellfish pots and seed
+maker got only the ramp move (no hand pass); the tappers and sprinklers stay narrower than 14 px
+by design (they sit on a tree or in soil).
+
+## Package IR15b1 (2026-12-08): person-height machines, the plumbing
+
+Owner ruling (2026-12-08): placed machines are 16 wide by 32 tall, like a person, on a one tile
+footprint, drawn from the tile's bottom centre (a machine rises one tile above its own). This
+package is code and sheets only; the art is redrawn in IR15b2.
+
+- **Sheet split:** the 17 machines (`machine-bee-house` to `machine-worm-bin`, not
+  `machine-ready`) moved to `art/placed/placed-machines-tall.png` and `.json`, cell 16 by 32, 16
+  columns by 2 rows. Placeholder art: each old 16 by 16 picture in the bottom half of its cell,
+  the top half transparent. `placed-machines.png` keeps 8 cells (garden pot, `machine-ready`,
+  shellfish pots, sprinklers, tappers) in an 8 by 1 strip with their pixels unchanged. The
+  sources in `art-source/placed-machines/` are untouched. The a2 to a4 redraw scripts there
+  still write the old 25 cell sheet and need updating before IR15b2.
+- **World:** machines already stand from the tile's bottom centre, so the taller picture
+  rises a tile and sorts by its row like a tree. The ready mark over a standing machine
+  (`readyMark` in `farm-draw.ts`: farm machines, casks, indoor machines, the cave dehydrator) is
+  lifted 16 px to the machine's top; tappers, shellfish pots and the lightning rod keep theirs.
+- **Slot fit helper:** `fitIcon(image, key, box)` (`src/scenes/icon-fit.ts`, math in
+  `fitSize` in `core/artsheets.ts`) sets the texture and scales it to fit a square slot whole,
+  keeping aspect, crisp. Used by the backpack slots, its drag icon and worn slots, the toolbar,
+  the chest slots and drag icon, and the gallery shelf and pack cells. Square pictures show as
+  before in the pack and toolbar; the chest and gallery used to keep the scale of their blank
+  placeholder image, and now size to the slot like the pack.
+
+## Package IR15b2 (2026-12-08): person-height machines, the art
+
+The 17 placed machines of `art/placed/placed-machines-tall.png` redrawn at 16 wide by 32 tall in
+`art-source/placed-machines/redraw/draw_machines_tall.py`, grown from the 16x16 designs (same
+silhouette idea, colours and naming detail), then a hand pass (`redraw/hand_ir15b2.py`) and the
+freeze: the 17 PNGs in `art-source/placed-machines/tall/` are now the source, edited with px.
+Review: `art-source/build/review/ir15b2-machines-3x.png` (the 17 before and after at 3x on grass,
+after on a shed floor, five beside the player, three with `machine-ready` lifted 16 px, the 17 at
+1x and 2x beside the tool icons).
+
+- **Sizes:** most stand 14 to 16 px wide and 24 to 30 tall on a flat foot; the bee house (24),
+  dye vat and worm bin (about 18) and the lying cask (17) lower.
+- **Kit:** parts filled with shaded steps (a lit top face over a front face shaded left to right,
+  round bodies with a five step gradient and a bulge), then one `finish` pass rounds the convex
+  corners, outlines the silhouette in each part's darkest step (stone on its warm step 1, not the
+  cool near black) and lays the rim light on the top and left edges. One `cream` 4 shine each.
+- **The extra part per machine:** keg lid seen from above and a brass tap; furnace chimney and
+  glowing mouth; charcoal kiln iron vent pipe; cheese press tall screw and T handle over a round
+  wheel; crystalarium glass dome over a tall crystal on an iron base; loom warp, woven cloth and
+  roll; preserves jar tall with a tied cloth lid; recycler bin with a rolled rim and arrow loop;
+  seed maker copper hopper of seeds over a drawer box; dehydrator three racks of slices; geode
+  crusher hopper with a geode over one jaw mouth; oil maker millstone disc with an axle handle,
+  the gold drip and cup; mayonnaise churn with crank and egg; bee house on legs under a gable;
+  dye vat with a paddle and a blue cloth over the rim; worm bin a low crate with a soil heap.
+- **Hand pass:** the bee roof's shaded slope lost its rim pixels (pillowing) and a stray wing;
+  the dye vat, geode crusher and recycler rims got back the outline that later details had
+  overwritten; the mayonnaise lid knob lit; the worm bin's heap and worm redrawn bigger.
+- **Old scripts:** `draw_machines.py` and `hand_ir15a2` to `hand_ir15a4` are the record for the 8
+  small cells only and exit before writing; the 8 cells of `placed-machines.png` are unchanged.
+
+Still weak: the geode crusher's iron body is cold and its jaw mouth reads as one dark band; the
+oil maker's millstone reads more as a drum than a stone; the dye vat's blue cloth is a small blob;
+the mayonnaise lid is small; the worm is still small at 1x. Not yet checked in game.
+
+## Package IR15b3 (2026-12-08): bee house roof and oil maker wheel
+
+A hand fix on two of the 17 tall machines, in `art-source/placed-machines/redraw/hand_ir15b3.py`
+(named (ramp, step) values at named pixels of the PNGs in `tall/`, then all 17 cells pasted into
+`placed-machines-tall.png`). Review: `art-source/build/review/ir15b3-machines.png` (the two at
+8x, the 17 at 3x on grass).
+
+- **Bee house:** the tall pointed hat roof is now a wide, low gable: 16 px at the eaves (2 px
+  over the body each side), 7 rows, ridge in the middle, the left slope lit, the right shaded,
+  a pale `cream` fascia board along the eaves over a dark under-eave line. Body, slit, landing
+  board, legs and bee kept.
+- **Oil maker:** the drum millstone and tall iron axle are now a flat stone wheel seen from
+  above: a 14 by 6 top face lit top left with one furrow, a dark centre hole holding a short
+  wooden axle stub, and a 3 px side band, sitting on the wooden base. The machine is now 23 px
+  tall. Gold drip and cup kept.
+
+## Package IR15c1 (2026-12-08): the keg, the style key for the tall machines
+
+The owner rejected the IR15b machines ("certainly not done"): thin straight pillars, flat three
+band shading, no texture, a weak outline and pastel colours, with a generated look. The keg is
+now drawn truly by hand, one character per pixel, in
+`art-source/placed-machines/redraw/hand_keg_c1.py` (a 16 by 32 grid and a legend of home
+palette (ramp, step) values, no shape kit), which writes `tall/machine-keg.png` and pastes only
+the keg cell into `placed-machines-tall.png`. Review: `art-source/build/review/ir15c1-keg.png`
+(new and old at 8x and 3x, at 1x on grass and on a shed floor, at 3x beside the player). The
+other 16 machines follow these five rules, measured on the keg:
+
+1. **Fat and heavy.** 16 px wide at the belly (rows 13 to 23 of 32), 14 px at the bands under
+   the lid and over the foot, 12 px at the lid's far rim and at the foot: narrower by 1 to 2 px
+   each side, stepped every few rows so the body bulges. 29 rows tall (rows 3 to 31), flat foot
+   on the bottom row.
+2. **Round shading, many values.** The wood uses 8 values (seven wood steps and one `cream` 4
+   shine) across the body: dark at both side edges, the light column 2 to 3 px left of centre
+   (columns 5 and 6), the right third two to four steps darker than the left third. Base row,
+   columns 1 to 14: `3 4 2 6 7 8 5 6 6 3 4 3 1 2`. A shade row (one or two steps darker) under
+   each band.
+3. **Texture.** Stave seams every 3 to 4 px as pixels two steps darker than the stave, broken
+   (the seam lightens or shifts by a pixel every few rows), plus single darker grain pixels; no
+   flat run of more than 3 px of one value in a row on the staves (only the lit near chime
+   and the foot shade have one).
+4. **One unbroken outline.** Every pixel on the silhouette edge is `timber` 1, a dark warm
+   brown (checked in the script's look: no edge pixel of another colour). Bands stop inside it.
+   `amber` 0 was tried and read too red. Small parts on the front (the tap, the cup) take the
+   same outline so they read on the lit wood, with a 1 px cast shadow (`amber` 1) on their right.
+5. **Deep, rich ramps from the palette.** Wood, dark to light: `soil` 2, `amber` 1, `wall` 2,
+   `amber` 2, `wall` 3, `amber` 3, `wall` 4, `amber` 4 (the richest warm steps, mixed across
+   two ramps; `hair` 2 read too red as the deepest step). Iron bands: two rows, a lit row
+   (`stone` 3 left of centre, `stone` 2, `stone` 1 to the right) over a dark row (`stone` 1 with
+   a little `stone` 2). Brass: `gold` 1 to 4. No new palette entry was needed.
+
+The keg's own parts: a round lid seen from above (lit far chime, the head in its shadow, a
+wooden plug, a lit near chime), three iron bands, a brass tap low on the front (T key, spigot,
+spout, one drip) over a small brass cup with beer inside.
+
+## Package IR15c2 (2026-12-08): the keg redrawn lying on a stand
+
+The owner preferred the reference keg to IR15c1, so the keg is redrawn by hand with the same
+grid method in `art-source/placed-machines/redraw/hand_keg_c2.py` (IR15c1's script stays as
+the record). Review: `art-source/build/review/ir15c2-keg.png`. The barrel now lies on its side,
+its round end to the viewer: the top curve above with two iron hoops arching over (lit row in
+the middle, the ends a row lower at the sides), the end a 14 by 14 disc ringed by an iron hoop
+with one plank ring inside and a plain iron spout low in it, on a plank stand with two short
+legs. This updates the IR15c1 finish rules:
+
+1. **Shape:** a clean, simple silhouette (16 px at the body, 14 at the round end, 12 at the
+   stand), few parts; the shape kept, the detail cut.
+2. **Honey wood:** six light warm steps, `amber` 2, `wall` 3, `amber` 3, `wall` 4, `amber` 4,
+   `wall` 5, and one `cream` 4 shine. Dark only at the outline and the deepest edge (`amber` 1,
+   used on the stand only); `soil` 2 and `amber` 1 are gone from the body.
+3. **Calm shading:** broad soft gradients, the big lit area top left of each face (the top
+   curve and the end disc), darker towards the right and bottom edges; no scattered grain
+   pixels, only long quiet lines (the plank ring).
+4. **Outline and bands kept from IR15c1:** one unbroken `timber` 1 outline (checked), iron bands
+   two rows (`stone` 3 lit row over `stone` 1), hoops following the form.
+
+## Package IR15c3 (2026-12-08): the keg refined
+
+A refining pass on the IR15c2 keg, by hand in `art-source/placed-machines/redraw/hand_keg_c3.py`
+(from the c2 grid; c1 and c2 stay as the record). Review:
+`art-source/build/review/ir15c3-keg.png` (c2 as the old). Rules added to the IR15c2 set:
+
+- **A front face reads in front.** The end disc has a continuous iron hoop all round (a `stone`
+  1 dark row, with a `stone` 3 lit row inside it on the top left arc); its face is one step
+  lighter than the side wood, and the side wood just above it is one step darker.
+- **One smooth gradient per face.** A soft round light (`wall` 5) top left, the rest `amber` 4
+  and `wall` 4 towards the bottom right, no blotches and no inner plank ring.
+- **Small parts stay clean.** The spout is 2 px wide, a lit pixel on top and a dark tip, with
+  one bright `gold` 4 drip below.
+- **Soft tops.** The dome loses one to two pixels at each top corner, the outline following.
+- **Wooden supports read as wood.** Legs have a lit left edge and a darker right edge; a cross
+  board joins them.
+
+The honey ramp, outline weight and size are unchanged.
+
+## Package IR15c4 (2026-12-08): the keg after an independent review
+
+A reviewer judged IR15c3 a sidegrade (a nicer surface, but it read as an upright honey pot on a
+crate). Redrawn by hand in `art-source/placed-machines/redraw/hand_keg_c4.py` from the c3 grid;
+review `art-source/build/review/ir15c4-keg.png` (c4, c3, c2 at 8x, then 3x, 1x and beside the
+player). The finish rules change as follows:
+
+- **Value order:** the silhouette outline is the darkest value in the sprite (`timber` 0, the
+  deepest warm brown), darker than any inner line.
+- **One wood ramp:** `amber` 1 to 4 only, saturation falling as value rises; no mixed `wall`
+  steps, no near white speck. The lightest step is the only highlight.
+- **Iron:** two colours, a cool dark line (`shoal` 1) under one lighter row (`shoal` 3); the tap
+  adds `shoal` 0 for its shade and tip. The end's rim hoop is the line only.
+- **Form:** a front face sits inside the body (the end disc 12 wide in cols 2 to 13, the side
+  staves showing beside it), flat (one base step, a 1 px chime shadow under its top hoop, a
+  lighter bottom rim, a small light top left), and the body turns with a 2 px form shadow and a
+  1 px reflected light on the right. The end is 10 rows tall, so the top shows fewer rows and
+  the perspective agrees.
+- **Small parts and supports must read at 1x:** the tap is 3 wide with a handle stub and a spout
+  breaking the end's bottom edge; the stand is a cradle with a lighter top plane over a darker
+  front and two legs (lit left, shaded right) curving out, open between them from the cradle
+  down.
+- **Soft tops:** the dome steps 6, 2, 1, 1 px at the corners.
+
+## Package IR15c5 (2026-12-08): the keg's palette pass
+
+The reviewer found IR15c4 the first keg that reads as a keg (structure good, palette not yet).
+A palette pass by hand in `art-source/placed-machines/redraw/hand_keg_c5.py`; review
+`art-source/build/review/ir15c5-keg.png` (c5, c4, c3 at 8x, then 3x, 1x and beside the
+player). Changes to the finish rules:
+
+- **Iron is neutral grey:** `stone` 2 line under a `stone` 3 light row, `stone` 1 for the tap's
+  shade and tip; no blue `shoal`. One hoop over the top; the middle hoop became wood.
+- **Honey wood:** base `hair` 5, shade `amber` 3, 2 and 1, and two small `amber` 4 highlight
+  clusters (2 to 3 px, on the top and on the end, top left). One faint stave seam in `amber` 3.
+- **The end's top edge is wood shadow,** not a hoop line, so the face adds no stripe; the iron
+  rim shows only on its sides and bottom.
+- **Dome:** 8 wide, then 12, then full, the outline following.
+- **Legs:** widen a pixel before they flare, no single jog; inner faces a step darker than the
+  outer faces.
+- **Metal at 1x:** the tap has a light grey handle and a light left column.
+
+## Package IR15c6 (2026-12-08): the keg's form pass
+
+The reviewer found IR15c5's colour right but its form a cupboard. A form pass by hand in
+`art-source/placed-machines/redraw/hand_keg_c6.py` (palette, end face, tap and legs kept);
+review `art-source/build/review/ir15c6-keg.png` (c6, c5, c4 at 8x, then 3x, 1x and beside the
+player). Rules added:
+
+- **A round body needs at least two hoops** arching over it: a second thin `stone` 2 line (row
+  11, its ends a row lower at the sides), so flat wood areas do not read as panels.
+- **Staves lean inward:** faint seams as a lighter step on the base (not darker), a pixel nearer
+  the middle higher up; no flat lighter or darker blocks that read as a door panel.
+- **Domed top and bulge:** the top steps 6, 10, 14, 16 wide, and the outline steps in a pixel at
+  the top and bottom of the sides, so the body is widest in the middle.
+
+## Package IR15c7 (2026-12-08): the keg locked as the style key
+
+Two polish items on IR15c6 in `art-source/placed-machines/redraw/hand_keg_c7.py`: the middle
+hoop gets the top hoop's light row (`stone` 3, row 10), and the upper stave seams are a shade
+step (`amber` 3), not a shine. Review: `art-source/build/review/ir15c7-keg.png` (c7, c6, c4 at
+8x, then 3x, 1x and beside the player). The keg is now locked; the other 16 tall machines follow
+this style key (it replaces the IR15c1 to IR15c6 rules where they differ):
+
+- **Wood:** honey on `hair` 5 as the base, `amber` 3, 2 and 1 for the shade, `amber` 4 only for
+  two or three small highlight clusters (2 to 3 px) top left. Seams are a shade step, faint,
+  leaning with the form.
+- **Metal:** neutral `stone`: a `stone` 2 line under a `stone` 3 light row (bands, hoops),
+  `stone` 1 for the darkest metal (a tap's shade and tip). No blue ramps.
+- **Outline:** one closed `timber` 0 line, the darkest value in the sprite, darker than any
+  inner line.
+- **Light and shadow:** lit from the top left; each face one smooth gradient, no blotches or
+  pillowing; a 2 px form shadow and a 1 px reflected light down the right side of round bodies;
+  a front face sits in front (a step lighter, the side above it a step darker, a shadow under
+  its top edge).
+- **Silhouette:** bulging (a domed top stepping 6, 10, 14, 16 wide, the sides widest in the
+  middle), at least two hoops or bands arching with the form, and supports open between the
+  legs (lit outer faces, darker inner faces), so the shape reads at 1x on grass and on a floor.

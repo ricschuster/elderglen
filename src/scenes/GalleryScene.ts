@@ -21,6 +21,7 @@ import { hasFlag } from "../core/worldflags";
 import { splitQuality } from "../core/quality";
 import { itemTip, type ItemTip } from "../core/itemtip";
 import type { GameState } from "../core/save";
+import { fitIcon } from "./icon-fit";
 import { iconKey } from "./art";
 import { takeEsc } from "./escape";
 import { closeWindow, frame } from "./panel";
@@ -323,7 +324,7 @@ export class GalleryScene extends Phaser.Scene {
       c.icon.setPosition(x + CELL / 2, y + CELL / 2);
       c.icon.setVisible(key !== undefined && on);
       if (key) {
-        c.icon.setTexture(key);
+        fitIcon(c.icon, key, CELL - 8);
         if (s.id) c.icon.clearTint();
         else c.icon.setTint(0x000000);
         c.icon.setAlpha(s.id ? 1 : 0.7);
@@ -336,7 +337,7 @@ export class GalleryScene extends Phaser.Scene {
       const key = stack ? iconKey(stack.id) : undefined;
       c.icon.setVisible(key !== undefined);
       if (key && stack) {
-        c.icon.setTexture(key);
+        fitIcon(c.icon, key, CELL - 8);
         // Items the librarian does not take are dimmed.
         c.icon.setAlpha(canDonate(this.state, stack.id) ? 1 : 0.35);
       }
