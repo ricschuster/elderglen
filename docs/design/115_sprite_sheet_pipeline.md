@@ -3015,3 +3015,28 @@ still not exported.
 press, mayonnaise machine, seed maker and oil maker too (74 frames; the 16 px wide frames sit
 centred in the 20 px cells). The export writes JSON that Prettier reformats, so run
 `npx prettier --write` on the two JSON files after each export.
+
+**Batch 3 loops (2026-12-09)**, IR16w-b3: the working loops of the charcoal kiln, furnace,
+geode crusher and crystalarium, drawn in `shapes_ir16w.py` on their approved IR16b3 grids
+(imported from `hand_ir16b3.py`, so frame 0 is the finished still). Stone and iron do not
+bulge, widen or settle: the script asserts that every frame keeps the still's silhouette
+exactly (16 px cell, 4 to 10 drawn frames, each loop dividing the 2400 ms cycle). The motion is
+in parts, light and particles; the glow stays a few bright pixels.
+
+| Machine | Frames | Play order, ms | Time | What moves | Particles |
+| --- | --- | --- | --- | --- | --- |
+| charcoal kiln | 7 | 0 to 6, ms 400 300 300 300 400 300 400 | 2.4 s | the embers flicker, the hot point wandering left and back; the glow rises into the mouth and lights 3 px of clay under the sill; a spark lifts off the embers, rises a row and goes out; the embers dim and brighten again | smoke from the chimney as the table (2 px shrinking to 1, drifting right, rise 16 / 1600, every 800) |
+| furnace | 7 | 0 to 6, ms 400 300 300 400 400 300 300 | 2.4 s | the fire stirs, rises, swells to a near white core (3 px, then 2) held two frames, and settles low; the sill stone under the mouth lights (2 px, then 4, then back); a spark rises in the dark of the mouth | sparks from the chimney as the table (1 px, rise 12 / 600, every 800) |
+| geode crusher | 6 | 0 to 5, 200 ms each | 1.2 s | the wheel turns 60 degrees a frame (a full turn per loop): its furrow pixels step clockwise round the hub, and a dressing notch runs down its thick edge; a geode drops down the chute behind the wheel, the chute stays empty a beat while the hopper's geodes jostle, and the next one drops in; grit and the amethyst chip slide out along the output slot | none |
+| crystalarium | 6 | 0 1 2 3 4 5 0 0 0, ms 400 100 100 100 300 200 400 400 400 | 2.4 s | a glint (a cream point) runs up the lit facet in three quick steps, opens into a small 5 px star at the crystal's tip while the glass beside the crystal lights faintly, fades to a point with pale arms, and the crystal rests 1.2 s | none |
+
+Judgement calls: the crusher's furrows keep the still's light shade step, so the turn reads as
+a gentle shimmer at 1x rather than a strong spoke; the edge notch is the darker mark that
+carries it. The crystalarium plays its glint fast and rests long, so a row of them twinkles
+rather than flashes. The kiln and furnace keep their table particles unchanged.
+
+Review: `art-source/build/review/ir16w-loops-batch3.gif` (the player and 3 of each at 3x on
+grass with ground shadows, each at its own tile phase and speed, 5 s) and
+`art-source/build/review/ir16w-loops-batch3.png` (each loop's frames at 4x, named, with the
+play order and timing). Not exported: `EXPORT`, `art/placed/placed-machines-working.png` and
+`src/content/machine-loops.json` are unchanged until the owner looks at the GIF.
