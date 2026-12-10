@@ -3478,3 +3478,36 @@ the batch 1 and keg bar, two look and fix cycles in `hand_id5.py`:
   centre and hooks over, its tip curling onto the rind (about twice the green at 1x). The bottom
   outline was open under both corners; now closed.
 - Flame and face characters unchanged: `f g h Y @` on the lamps, `y Y @` on the gourd.
+
+## Package ID6 (2026-12-10): gentle flicker on the lamps and gourd
+
+Owner ruling: the wood lamp post, iron lamp post and gourd lantern get a gentle flicker, slower
+and smaller than the fire, only the core and the glow changing a little; the lightning rod gets no
+loop. They burn all the time (`onlyAtNight: false`), so the loops always play. Built in
+`art-source/decor/hand_id6.py` in the ID4a method: frame 0 is the approved ID5 still, the other
+frames are hand typed rows over it. Asserts: only light pixels change and stay light (lamp `f g h
+Y @`, gourd `y Y @`, so the glass and face keep their shape), at most 4 pixels per frame, the
+core never vanishes, the lamp flame stays connected, no frame repeats, frame 0 equals the still,
+180 to 320 ms, and no two pieces share an order or a loop length. No sparks.
+
+| Piece | Frames | Play order | ms per played frame | Loop |
+| --- | --- | --- | --- | --- |
+| wood lamp post | 4 | 0 1 2 0 3 | 300 220 260 240 200 | 1220 ms |
+| iron lamp post | 3 | 0 1 0 2 | 280 200 240 300 | 1020 ms |
+| gourd lantern | 4 | 0 1 0 3 0 2 | 260 200 300 180 240 220 | 1400 ms |
+
+Movement: the wood lamp's flame tip sways a pixel left, then dips a row while the glass round the
+core dims a step, then the core slides right and the glass above the tip warms a step. The iron
+lamp's tip sways left, then the core slides right with the glass left of the flame a step dimmer.
+The gourd's core shifts left in the mouth, spreads right across it (a bright breath), and shrinks
+to one pixel with the eyes a step dimmer (a dim breath). Frame 0 sits between most frames.
+
+Export: one combined light export. `hand_id4.py` gained `loop_table`, and `export(b, loops)` now
+writes whatever it is given; `hand_id6.export_all` writes the four fire loops first, then the
+three new ones (32 frames). `hand_id4.py --export` and `hand_id6.py --export` both call it. The
+21 fire cells, names and loop entries are identical to before (checked by diffing the cells).
+In game nothing changed: ID4b's `startLoop(..., true)` already picks up the new entries.
+
+Review (`hand_id6.py --review`): `art-source/build/review/id6-glow.gif` (the three at 4x beside
+the player and the campfire at real timing, and a 1x strip on grass) and
+`art-source/build/review/id6-glow-frames.png` (every frame at 8x, one row per piece).
