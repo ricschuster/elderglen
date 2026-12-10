@@ -464,43 +464,48 @@ BLANK = b4.BLANK
 # and the glass jar keep the still's silhouette exactly (the dehydrator's steam above the cap
 # aside); the recycler's box may jolt 1 row and its lever moves (asserted).
 
-# The loom: the shuttle slides out to the right behind the post, the beater swings down a row
-# onto the cloth, comes back with a new row of cloth at the fell, and the shuttle is thrown
-# back from the right; the fell falls back into the beater's shadow as it lands.
+# The loom: the shuttle slides out to the right behind the post, trailing the new red weft
+# across the warp in the shed; the beater swings down a row onto the cloth and beats it in (the
+# weft gone into the fell), comes back, and the shuttle is thrown back from the right. The cloth
+# keeps its length, so the loop has no reset step.
 LOOM_BEAT = {13: "OBbOLdLdLdldObxO", 15: "OBbOLdLdLdldObxO", 16: "OBbOOOOOOOOOObxO",
              17: "OBbOWWBBBBBbObxO", 18: "OBbOpPpPpPpPObxO", 19: "OBbORRrrrrrpObxO"}
-LOOM_NEW = {17: "OBbORRrrrrrpObxO", 18: "OBbORrrrrrrpObxO"}  # the cloth a row longer
 LOOPS["loom"] = dict(
     still=b4.LOOM, key=b4.LOOM_KEY, ms=300,
     durs=[400, 200, 200, 300, 200, 400, 300, 400],
-    idea="the shuttle slides out across the warp, the beater swings down onto the cloth and "
-         "back, the cloth a row longer, and the shuttle is thrown back",
+    idea="the shuttle slides out across the warp trailing the red weft, the beater swings down "
+         "onto the cloth and beats it in, and the shuttle is thrown back",
     frames=[
-        {13: "OBbOLd3HHH44ObxO"},                                                # 1 sliding
-        {13: "OBbOLdLdL3HHObxO"},                                                # 2 nearly out
-        {13: "OBbOLdLdLdldObxO"},                                                # 3 the shed
+        {13: "OBbOLr3HHH44ObxO"},                                                # 1 sliding
+        {13: "OBbOLrLrL3HHObxO"},                                                # 2 nearly out
+        {13: "OBbOLrLrLrlrObxO"},                                                # 3 the weft
         LOOM_BEAT,                                                               # 4 the beat
-        {13: "OBbOLdLdLdldObxO"} | LOOM_NEW,                                     # 5 a new row
-        {13: "OBbOLdLdL3HHObxO"} | LOOM_NEW,                                     # 6 thrown back
-        {13: "OBbOLd3HHH44ObxO"} | LOOM_NEW,                                     # 7 nearly in
+        {13: "OBbOLdLdLdldObxO"},                                                # 5 beaten in
+        {13: "OBbOLdLdL3HHObxO"},                                                # 6 thrown back
+        {13: "OBbOLd3HHH44ObxO"},                                                # 7 nearly in
     ])
 
-# The dehydrator: warm steam wisps leave the cap's vents, left then right then the middle; the
-# fruit's lit tops darken a step as it dries for the second half. Nothing shakes. Rising steam
-# is the particle.
+# The dehydrator: warm steam wisps leave the cap's vents, left then right then the middle; with
+# each puff a warm glow climbs the louvres' faces from the tray to the cap, and the fruit's lit
+# tops darken a step as it dries for the second half. Nothing shakes. Rising steam is the
+# particle.
 DRY_DARK = {18: ".OBxffxggxrfxbO."}
+GLOW16 = {16: ".OBkxb3m3m3bxbO."}
+GLOW14 = {14: ".OBxxb3b3m3bkbO."}
+GLOW12 = {12: ".OBxxbb3b3bbxbO."}
+GLOW10 = {10: ".OBkxbbb3bbbxbO."}
 LOOPS["dehydrator"] = dict(
     still=b4.DEHYDRATOR, key=b4.DRY_KEY, ms=300,
-    idea="warm steam wisps leave the cap's vents, left, right, then the middle; the fruit on "
-         "the tray darkens a step as it dries; rising steam",
+    idea="warm steam wisps leave the cap's vents, left, right, then the middle; a warm glow "
+         "climbs the louvres with each puff; the fruit on the tray darkens a step as it dries",
     frames=[
-        {1: "....:..........."},                                                 # 1 left vent
-        {0: ".....:..........", 1: "....:..........."},                          # 2 rising
-        {0: ".....~.........."},                                                 # 3 thinning
-        {1: "..........:....."} | DRY_DARK,                                      # 4 right vent
-        {0: "...........:....", 1: "..........:....."} | DRY_DARK,               # 5 rising
-        {0: "...........~...."} | DRY_DARK,                                      # 6 thinning
-        {1: ".......:........"} | DRY_DARK,                                      # 7 the middle
+        {1: "....:..........."} | GLOW16,                                        # 1 left vent
+        {0: ".....:..........", 1: "....:..........."} | GLOW14,                 # 2 rising
+        {0: ".....~.........."} | GLOW12 | GLOW10,                               # 3 thinning
+        {1: "..........:....."} | DRY_DARK | GLOW16,                             # 4 right vent
+        {0: "...........:....", 1: "..........:....."} | DRY_DARK | GLOW14,      # 5 rising
+        {0: "...........~...."} | DRY_DARK | GLOW12 | GLOW10,                    # 6 thinning
+        {1: ".......:........"} | DRY_DARK | GLOW16,                             # 7 the middle
     ])
 
 # The recycler: the lever pumps down a row, two rows (the knob on the box's top), the box jolts
@@ -508,7 +513,7 @@ LOOPS["dehydrator"] = dict(
 # lifts with the pull, then the bottle slides back out and the paper's corner swings.
 REC_DOWN1 = {10: BLANK, 11: "...........OO...", 12: "..........OcaO..", 13: "..........OakO.."}
 REC_DOWN2 = {10: BLANK, 11: BLANK, 12: "...........OO...", 13: "..........OcaO..",
-             14: ".OOOOOOOOOOakOO."}
+             14: ".OOOOOOOOOOOOOO."}  # the knob pressed onto the top, its outline clean
 REC_IN = {18: ".OSddddGddddszO.", 19: ".OSdddGgddddszO.", 21: ".OHHHHHHLLlHszO.",
           22: ".OzzzzzzzLlzszO."}                                       # the bottle drawn in
 REC_LIFT = {18: ".OSddddGddddszO.", 19: ".OSdddGgLLldszO.", 21: ".OHHHHHHLLlHszO.",
