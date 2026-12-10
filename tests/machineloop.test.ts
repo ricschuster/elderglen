@@ -100,8 +100,12 @@ describe("machine-loops.json", () => {
     expect(Object.keys(loops).sort()).toEqual([
       "bee-house",
       "cask",
+      "charcoal-kiln",
       "cheese-press",
+      "crystalarium",
       "dye-vat",
+      "furnace",
+      "geode-crusher",
       "keg",
       "mayonnaise-machine",
       "oil-maker",

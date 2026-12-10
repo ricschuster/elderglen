@@ -3040,3 +3040,9 @@ grass with ground shadows, each at its own tile phase and speed, 5 s) and
 `art-source/build/review/ir16w-loops-batch3.png` (each loop's frames at 4x, named, with the
 play order and timing). Not exported: `EXPORT`, `art/placed/placed-machines-working.png` and
 `src/content/machine-loops.json` are unchanged until the owner looks at the GIF.
+
+**Owner approved batch 3 loops, 2026-12-09:** all four as drawn. Exported to the game: `EXPORT`
+in `shapes_ir16w.py` now lists the 13 approved machines, so
+`art/placed/placed-machines-working.png` and `src/content/machine-loops.json` carry the charcoal
+kiln, furnace, geode crusher and crystalarium too (100 frames), with the kiln's smoke and the
+furnace's sparks. `tests/machineloop.test.ts` lists the 13.

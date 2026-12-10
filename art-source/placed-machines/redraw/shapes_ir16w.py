@@ -891,7 +891,8 @@ def review_gif(built, pal, rows=None, path=GIF):
 
 
 EXPORT = ["keg", "cask", "dye-vat", "worm-bin", "bee-house",  # the approved five (IR16w-A)
-          "cheese-press", "mayonnaise-machine", "seed-maker", "oil-maker"]  # batch 2
+          "cheese-press", "mayonnaise-machine", "seed-maker", "oil-maker",  # batch 2
+          "charcoal-kiln", "furnace", "geode-crusher", "crystalarium"]  # batch 3
 CELL_W = 20
 
 
