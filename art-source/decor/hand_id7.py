@@ -1,13 +1,16 @@
 """ID7 (note 115): decor finish batch 3, the eight chests, stills and paint layers.
 
-The owner approved the ID1 shapes, ideas and heights: chest 17, big chest 21 (a domed lid), open
-chest 21, open big chest 25 (the lid tilted back, its lighter inner face, a dark inside); feet on
-row 31 of a 16x32 cell. The four stone chests are the same grids in another KEY (a recolour). This
+ID7c (owner ruling 2026-12-10): upright boxes seen from above at an angle, the lid's top face
+the upper part, the bands the full height, the lock in the middle of the front. Chest 20 tall and
+14 wide, big chest 24 and 15 (a fuller rounded lid, small feet), open chest 24 and open big chest
+28 (the same box, the lid raised up behind showing its inner face in shade, a dark inside); feet
+on row 31 of a 16x32 cell. The four stone chests are the same grids in another KEY (a recolour). This
 pass finishes them by hand in the IR16b1 method: one character per pixel in each GRID, each KEY
 maps a character to a (ramp, step) of the home palette, '.' is index 0.
 
 Paint layers (owner ruling): players paint chests in 20 colours, the paint shows on the body only.
-The body characters (`BODY`) are the lid and box surfaces, the open lid's inner face included;
+The body characters (`BODY`) are the lid and box surfaces, the open lid's inner face and the
+back inner wall included;
 everything else (outline, bands, lock, the dark inside) is trim. From the same grid, by character
 class, each piece also gets:
 
@@ -40,9 +43,9 @@ dt, hk, px = h3.dt, h3.hk, h3.px
 REVIEW = os.path.join(dt.ROOT, "art-source", "build", "review", "id7-chests.png")
 
 # Body tones, light to dark. Paint takes these; every other character is trim.
-BODY = "HLPbsfgV"
+BODY = "HLbsfgV"
 # The paint greys per body tone: lit near white, the form shadow a mid grey.
-PAINT = {"H": 255, "L": 236, "P": 244, "b": 204, "s": 166, "f": 128, "g": 166, "V": 100}
+PAINT = {"H": 255, "L": 236, "b": 204, "s": 166, "f": 128, "g": 166, "V": 100}
 
 # Trim shared by both materials: outline, dark iron bands, a brass lock, the dark inside.
 TRIM = {
@@ -53,7 +56,6 @@ TRIM = {
     "Y": ("gold", 4),    # lock, the glint
     "y": ("gold", 3),    # lock, base brass
     "u": ("gold", 2),    # lock, shade
-    "X": ("trim", 1),    # the inside, deepest under the front rim
 }
 
 # A sturdy warm chest wood: `hair` 3 base, a red brown two steps below the keg's honey
@@ -61,122 +63,139 @@ TRIM = {
 WOOD = dict(TRIM, **{
     "H": ("amber", 3),   # highlight clusters
     "L": ("hair", 4),    # lit
-    "P": ("amber", 3),   # the open lid's inner face, clean wood, lighter than the box
     "b": ("hair", 3),    # base
     "s": ("hair", 2),    # shade
     "f": ("hair", 1),    # form shadow, the underside
     "g": ("hair", 2),    # a grain mark
-    "V": ("hair", 2),    # the back inner wall, body: it takes the paint
-    "B": ("hair", 1),    # the floor inside, a step darker, the left wall's shadow (trim)
+    "V": ("hair", 1),    # the back inner wall, body: it takes the paint
+    "B": ("trim", 1),    # the right inner wall, a step out of the void (trim)
+    "X": ("trim", 0),    # the inside, a near black void (trim)
 })
 
 # Cool grey stone on `wool` (the stone family), bands and lock as the wood chest.
 STONE = dict(TRIM, **{
     "H": ("wool", 5),
     "L": ("wool", 4),
-    "P": ("wool", 5),
     "b": ("wool", 3),
     "s": ("wool", 2),
     "f": ("wool", 1),
     "g": ("wool", 3),    # no grain on stone (it read as a crack): the base
-    "V": ("wool", 2),
-    "B": ("wool", 1),
+    "V": ("wool", 1),
+    "B": ("wool", 0),
+    "X": ("silver", 0),  # a cool near black void, not the wood's maroon
 })
 
-CHEST = [  # 17 px: a box with a rounded lid, two iron bands, a brass lock hung from the seam
-    "..OOOOOOOOOOOO..",  # 15
-    ".OHZHHLLLLLLZsO.",  # 16 the lid's top, a highlight cluster top left
-    "OLLZLLLLLLLbZsfO",  # 17
-    "OLbAbbbbbbbbAsfO",  # 18 the lid's front
-    "ObsAssssssssAffO",  # 19 curving under to the seam
-    "OOOOOOOOOOOOOOOO",  # 20 the seam
-    "OssAssOYyOssAffO",  # 21 the box in the lid's shadow, the lock plate
-    "OLbAbbOyuObbAsfO",  # 22
-    "OLbAbbbOObbbAsfO",  # 23
-    "OHbZbbbbbbbbAsfO",  # 24 a highlight cluster, a glint on the band
-    "OHLAbbbbbbbbAsfO",  # 25
-    "OLbAbbbbbbbbAsfO",  # 26
-    "OLbAbbbbbggbAsfO",  # 27 one grain mark
-    "OLbAbbbbbbbbAsfO",  # 28
-    "ObbAbbbbbbbbAsfO",  # 29
-    "OffKffffffffKffO",  # 30 the form shadow
-    "OOOOOOOOOOOOOOOO",  # 31
+# 20 px, 14 wide: an upright box seen from above, the lid's top face the upper half,
+# two iron bands the full height, the lock in the middle of the front, hung from the seam.
+CHEST = [
+    "...OOOOOOOOOO...",  # 12 the lid's far edge, rounded corners
+    "..OZAHHLLLLZAO..",  # 13 the lid's top face, a highlight cluster top left
+    ".OLZAHHLLLLZAsO.",  # 14
+    ".OLZAHLLLLLZAsO.",  # 15
+    ".OLZALLLLLLZAsO.",  # 16
+    ".OLZALLLLLLZAsO.",  # 17
+    ".OLZALLLLLbZAsO.",  # 18
+    ".OLZALLLLbbZAsO.",  # 19
+    ".ObZAbbbbbbZAsO.",  # 20
+    ".ObAAbbbbbbAAfO.",  # 21 the lid's front
+    ".OsAAssssssAAfO.",  # 22 curving under
+    ".OOOOOOOOOOOOOO.",  # 23 the seam
+    ".OsAAsYyyusAAfO.",  # 24 the box in the lid's shadow, the lock
+    ".OLAAbyOOubAAfO.",  # 25 the keyhole
+    ".OHAAbuuuubAAfO.",  # 26
+    ".OHAAbbbbbbAAfO.",  # 27
+    ".OLAAbbbggbAAfO.",  # 28 one grain mark
+    ".OLAAbbbbbbAAfO.",  # 29
+    ".OfKKffffffKKfO.",  # 30 the form shadow
+    ".OOOOOOOOOOOOOO.",  # 31
 ]
 
-BIG_CHEST = [  # 21 px: a taller box with a domed lid
-    "....OOOOOOOO....",  # 11
-    "..OOHZHHLLZbOO..",  # 12 the dome's crown
-    ".OLHHZHLLLZbbsO.",  # 13
-    "OLHLLZLLLLZbbssO",  # 14
-    "OLLbbAbbbbAbbsfO",  # 15
-    "ObbbbAbbbbAbssfO",  # 16
-    "OssssKssssKsfffO",  # 17 the lid curving under
-    "OOOOOOOOOOOOOOOO",  # 18 the seam
-    "OssssAOYyOAssffO",  # 19 the lock plate hung from the seam
-    "OLbbbAOyuOAbbsfO",  # 20
-    "OHbbbAbOObAbbsfO",  # 21
-    "OHLbbZbbbbAbbsfO",  # 22 a glint on the band
-    "OLbbbAbbbbAbbsfO",  # 23
-    "OLbbbAbbbbAbbsfO",  # 24
-    "OLbbbAbbbbAbbsfO",  # 25
-    "OLbbbAbbggAbbsfO",  # 26 one grain mark
-    "OLbbbAbbbbAbbsfO",  # 27
-    "OLbbbAbbbbAbbsfO",  # 28
-    "ObbbbAbbbbAbbsfO",  # 29
-    "OffffKffffKffffO",  # 30 the form shadow
-    "OOOOOOOOOOOOOOOO",  # 31
+# 24 px, 15 wide (one column right of centre): a fuller rounded lid, small feet.
+BIG_CHEST = [
+    ".....OOOOOOO....",  # 8 the fuller rounded lid's crown
+    "...OOHHHLLLLOO..",  # 9
+    "..OZAHHLLLLLZAO.",  # 10 the lid's top face, bands over it
+    ".OLZAHLLLLLLZAsO",  # 11
+    ".OLZALLLLLLLZAsO",  # 12
+    ".OLZALLLLLLLZAsO",  # 13
+    ".OLZALLLLLLLZAsO",  # 14
+    ".OLZALLLLLLbZAsO",  # 15
+    ".OLZALLLLLbbZAsO",  # 16
+    ".ObZAbbbbbbbZAsO",  # 17
+    ".ObAAbbbbbbbAAfO",  # 18 the lid's front
+    ".OsAAsssssssAAfO",  # 19
+    ".OOOOOOOOOOOOOOO",  # 20 the seam
+    ".OsAAsYyyyusAAfO",  # 21 the lock
+    ".OLAAbyyOyubAAfO",  # 22 the keyhole
+    ".OHAAbuuOuubAAfO",  # 23
+    ".OHAAbbbbbbbAAfO",  # 24
+    ".OLAAbbbbbbbAAfO",  # 25
+    ".OLAAbbbbggbAAfO",  # 26 one grain mark
+    ".OLAAbbbbbbbAAfO",  # 27
+    ".ObAAbbbbbbbAAfO",  # 28
+    ".OfKKfffffffKKfO",  # 29 the form shadow
+    ".OffOOOOOOOOOffO",  # 30 small feet at the corners
+    "..OO.........OO.",  # 31
 ]
 
-OPEN_CHEST = [  # 21 px: the lid hinged at the back and tilted back, the box open below it
-    "..OOOOOOOOOOOO..",  # 11 the lid's far edge, its curve
-    ".OHZLLLLLLLLZsO.",  # 12 the lid's front lip, the band ends wrapping it
-    "OLPPPPPPPPPPPbsO",  # 13 the lid's inner face, lighter than the box
-    "OLPPPPPPPPPPbbsO",  # 14
-    ".OfAffffffffAfO.",  # 15 the hinge line, darker, two iron hinges, the lid's corners
-    "OLLLLLLLLLLLLLsO",  # 16 the box's back rim, lit
-    "OLBVVVVVVVVVVVsO",  # 17 the back inner wall, the left wall's shadow on it
-    "OLBVVVVVVVVVVVsO",  # 18
-    "OLXBBBBBBBBBBVsO",  # 19 the floor, a step darker, the right inner wall lit
-    "OLXXXXXXXXXXXBsO",  # 20 deepest just under the front rim
-    "OHLLLLLLLLLLLbsO",  # 21 the front rim's top edge, lit
-    "OLbZbbbOObbbAsfO",  # 22
-    "OLbAbbOYyObbAsfO",  # 23 the lock plate
-    "OHbAbbOyuObbAsfO",  # 24
-    "OHLAbbbOObbbAsfO",  # 25
-    "OLbAbbbbbbbbAsfO",  # 26
-    "OLbAbbbbbggbAsfO",  # 27 one grain mark
-    "OLbAbbbbbbbbAsfO",  # 28
-    "ObbAbbbbbbbbAsfO",  # 29
-    "OffKffffffffKffO",  # 30
-    "OOOOOOOOOOOOOOOO",  # 31
+# 24 px: the chest's box with the lid raised up behind, a dark inside.
+OPEN_CHEST = [
+    "...OOOOOOOOOO...",  # 8 the raised lid's far edge
+    "..OZAHHLLLLZAO..",  # 9 its rim, the band ends wrapping it
+    ".OLbbbbbbbbbbsO.",  # 10 the lip's underside
+    ".OLssssssssssfO.",  # 11 the lid's inner face, in shade, its lit left edge
+    ".OLssssssssssfO.",  # 12
+    ".OLssssssssssfO.",  # 13
+    ".OLssssssssssfO.",  # 14
+    ".OLffffffffffsO.",  # 15 darker toward the hinge
+    ".ObffffffffffsO.",  # 16
+    "..OAAffffffAAO..",  # 17 the hinge line, two iron hinges, the lid's corners cut in
+    ".OLLLLLLLLLLLsO.",  # 18 the box's back rim, lit
+    ".OLVVVVVVVVVVsO.",  # 19 the back inner wall, dark
+    ".OLXXXXXXXXXBsO.",  # 20 the void, the right inner wall a step out of it
+    ".OLXXXXXXXXXBsO.",  # 21
+    ".OLXXXXXXXXXXsO.",  # 22
+    ".OHZALLLLLLZAsO.",  # 23 the front rim's top edge, lit, the bands
+    ".ObAAbYyyubAAfO.",  # 24 the box front as the closed chest's, the lock
+    ".OLAAbyOOubAAfO.",  # 25
+    ".OHAAbuuuubAAfO.",  # 26
+    ".OHAAbbbbbbAAfO.",  # 27
+    ".OLAAbbbggbAAfO.",  # 28
+    ".OLAAbbbbbbAAfO.",  # 29
+    ".OfKKffffffKKfO.",  # 30 the form shadow
+    ".OOOOOOOOOOOOOO.",  # 31
 ]
 
-OPEN_BIG_CHEST = [  # 25 px: the same for the big chest, the domed lid tilted back
-    "....OOOOOOOO....",  # 7 the dome's far edge
-    "..OOHZLLLLZbOO..",  # 8 the lid's front lip, the band ends wrapping it
-    ".OLHPPPPPPPPbsO.",  # 9 the lid's inner face
-    "OLPPPPPPPPPPPbsO",  # 10
-    "OLPPPPPPPPPPPbsO",  # 11
-    "OLbbbbbbbbbbbssO",  # 12 darker toward the hinge
-    ".OfffAffffAfffO.",  # 13 the hinge line, two iron hinges, the lid's corners
-    "OLLLLLLLLLLLLLsO",  # 14 the box's back rim, lit
-    "OLBVVVVVVVVVVVsO",  # 15 the back inner wall
-    "OLBVVVVVVVVVVVsO",  # 16
-    "OLXBBBBBBBBBBVsO",  # 17 the floor, a step darker
-    "OLXXXXXXXXXXXBsO",  # 18 deepest under the front rim
-    "OHLLLLLLLLLLLbsO",  # 19 the front rim's top edge, lit
-    "OLbbbZbOObAbbsfO",  # 20
-    "OLbbbAOYyOAbbsfO",  # 21 the lock plate
-    "OHbbbAOyuOAbbsfO",  # 22
-    "OHLbbAbOObAbbsfO",  # 23
-    "OLbbbAbbbbAbbsfO",  # 24
-    "OLbbbAbbbbAbbsfO",  # 25
-    "OLbbbAbbggAbbsfO",  # 26 one grain mark
-    "OLbbbAbbbbAbbsfO",  # 27
-    "OLbbbAbbbbAbbsfO",  # 28
-    "ObbbbAbbbbAbbsfO",  # 29
-    "OffffKffffKffffO",  # 30
-    "OOOOOOOOOOOOOOOO",  # 31
+# 28 px: the big chest's box with the dome raised up behind.
+OPEN_BIG_CHEST = [
+    ".....OOOOOOO....",  # 4 the raised dome's far edge
+    "...OOHHLLLLLOO..",  # 5
+    "..OZAHLLLLLLZAO.",  # 6 its rim, the band ends wrapping it
+    ".OLbbbbbbbbbbbsO",  # 7 the lip's underside
+    ".OLsssssssssssfO",  # 8 the lid's inner face, in shade
+    ".OLsssssssssssfO",  # 9
+    ".OLsssssssssssfO",  # 10
+    ".OLsssssssssssfO",  # 11
+    ".OLfffffffffffsO",  # 12 darker toward the hinge
+    ".ObfffffffffffsO",  # 13
+    "..OAAfffffffAAO.",  # 14 the hinge line
+    ".OLLLLLLLLLLLLsO",  # 15 the box's back rim, lit
+    ".OLVVVVVVVVVVVsO",  # 16 the back inner wall
+    ".OLXXXXXXXXXXBsO",  # 17 the void, the right inner wall
+    ".OLXXXXXXXXXXBsO",  # 18
+    ".OLXXXXXXXXXXXsO",  # 19
+    ".OHZALLLLLLLZAsO",  # 20 the front rim's top edge
+    ".ObAAbYyyyubAAfO",  # 21 the box front as the closed big chest's, the lock
+    ".OLAAbyyOyubAAfO",  # 22
+    ".OHAAbuuOuubAAfO",  # 23
+    ".OHAAbbbbbbbAAfO",  # 24
+    ".OLAAbbbbggbAAfO",  # 25
+    ".OLAAbbbbbbbAAfO",  # 26
+    ".OLAAbbbbbbbAAfO",  # 27
+    ".ObAAbbbbbbbAAfO",  # 28
+    ".OfKKfffffffKKfO",  # 29
+    ".OffOOOOOOOOOffO",  # 30 small feet
+    "..OO.........OO.",  # 31
 ]
 
 PIECES = {
@@ -189,8 +208,8 @@ PIECES = {
     "chest-open-stone-chest": (OPEN_CHEST, STONE),
     "chest-open-big-stone-chest": (OPEN_BIG_CHEST, STONE),
 }
-HEIGHTS = {"chest-chest": 17, "chest-big-chest": 21, "chest-open-chest": 21,
-           "chest-open-big-chest": 25}
+HEIGHTS = {"chest-chest": 20, "chest-big-chest": 24, "chest-open-chest": 24,
+           "chest-open-big-chest": 28}
 PAINT_SAMPLES = [0xE05A5A, 0x58A0E8, 0x6CC860, 0xFFFFFF, 0x303038, 0xA07850]
 
 
