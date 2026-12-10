@@ -3522,3 +3522,50 @@ chest is drawn as its normal still (unpainted) plus two layers: a pale grey body
 colour tints, and a trim layer (bands, lock, outline, the dark inside of an open chest) laid on
 top untinted. The game stacks the two when `colour` is set, in place of tinting the whole
 picture. The stone chests are recolours of the wood grids.
+
+**Built, materials (2026-12-10).** Hand finished (one character per pixel) in
+`art-source/decor/hand_id7.py`, which reuses the `hand_id3.py` build, paste and scene helpers. It
+writes `art-source/decor/tall/<key>.png`, `<key>-paint.png` and `<key>-trim.png` for the eight and
+pastes only the eight still cells into `art/placed/placed-decor-tall.png` (every other cell
+checked unchanged). Shapes and heights are the approved ID1 ones (17, 21, 21, 25), feet on row 31.
+The chest wood is a sturdy red brown on `hair`: `amber` 3 highlight clusters, `hair` 4 lit,
+`hair` 3 base, `hair` 2 shade, `hair` 1 form shadow; two steps below the keg's honey (`hair` 5
+base), so a chest never reads as a barrel and the brass pops. The stone is cool grey `wool` (5
+highlight, 4 lit, 3 base, 2 shade, 1 form shadow). Shared trim: `timber` 0 outline, dark iron
+bands on `silver` (3 lit, 2 base, 1 at the foot), a 2 by 2 brass lock plate on `gold` (4 glint,
+3, 2), the inside `timber` 1 with `trim` 1 deepest under the front rim.
+
+**Built, the pieces.**
+
+- Chest (17): a rounded lid with a lit top and a highlight cluster top left, its front curving
+  under to the seam; the box starts in the lid's shadow, lit left edge, shade and form shadow
+  right and below, one grain mark, a glint on the left band. The lock plate hangs from the seam.
+- Big chest (21): the same box under a domed lid (crown, lit upper slope, darker underside), the
+  bands closer in as approved, the lock plate between them.
+- Open chest (21) and open big chest (25): the lid tilted back shows a lit inner rim and a clean
+  wood inner panel (`amber` 3, stone `wool` 5) lighter than the box, darker toward the hinge; the
+  three row dark inside; the box front's top edge lit; the lock plate one row below the rim.
+- Stone chest, big stone chest, open stone chest, open big stone chest: the same four grids with
+  the stone KEY.
+
+**Built, paint layers.** By character class from the same grid: the body characters `H L P b s
+f` (lid and box surfaces, the open lid's inner face included) go to the paint layer as neutral
+greys (`H` 255, `P` 244, `L` 236, `b` 204, `s` 166, `f` 128), so the light and shade survive the
+multiply tint and the form shadow stays a mid grey; every other character goes to the trim layer
+with the still's own index. The paint layer is RGBA (the greys are not palette colours); the trim
+layer is indexed like the still. Wood and stone share the same paint greys, so a painted wood and
+a painted stone chest of one shape look alike in colour. Asserts: paint and trim never overlap,
+their union is exactly the still's opaque pixels, trim pixels equal the still's.
+
+**Judgement calls.** The first wood try (`hair` 4 base, `amber` 3 lit) sat too close to the keg's
+orange; one step deeper gave a brown chest. The open lid's inner face first matched the lit wood
+and did not read as the inside; it went one step lighter. The lock plate is 2 by 2 (no keyhole,
+there is no room) and on the closed chests hangs from the seam, one row higher than the ID1
+blockout. The stone grain mark reads as a small crack; kept.
+
+Review: `art-source/build/review/id7-chests.png` (the c14 keg, the player and the eight at 8x on
+a light floor, then at 3x, then at 1x on grass and on a wood floor, every sprite on the game's
+ground shadow; then at 3x the wood chest and big chest painted in six colours, paint times the
+colour with the trim on top, beside the same six as a whole picture tint). Painted, the bands and
+lock stay iron and brass and white and near black chests keep their form; the whole tint muddies
+the dark colours and tints the bands.
