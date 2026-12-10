@@ -3608,3 +3608,33 @@ squat front-view treasure chests. Measured against the farmer and scaled to our 
 the chest is about 20 px tall and 14 wide, the big chest about 24 tall and 15 wide (a fuller,
 rounded lid and small feet). The open chests become the same boxes with the lid raised up
 behind and a dark inside. Stone chests stay recolours; the paint and trim layers stay.
+
+**ID7c upright redraw (2026-12-10).** The four grids in `art-source/decor/hand_id7.py` redrawn
+after the owner's ruling, measured against the reference beside the farmer and scaled to our 31
+px player. Materials, paint and trim layers, asserts and the paste kept.
+
+- Sizes: chest 20 tall and 14 wide, big chest 24 tall and 15 wide, open chest 24, open big chest
+  28 (the open box matches the closed one row for row; the raised lid adds its height above).
+- Chest: an upright box; the lid's top face takes rows 12 to 20 (lit, a highlight cluster top
+  left, the base creeping in from the front right), then two rows of lid front and the seam. Two
+  iron bands, two columns each, run the full height, lit on the lid and base on the box. The lock
+  is a 4 by 3 brass plate with a 2 px keyhole, centred, hung from the seam.
+- Big chest: the same box with a fuller rounded lid (a 7 px crown, corners stepping out over
+  three rows) and two small feet at the corners on row 31; a 5 by 3 lock with a 1 px keyhole two
+  rows tall.
+- Open chest and open big chest: the box front and lock exactly as closed; above it the front
+  rim lit with the band tops, a near black void three rows deep with the right inner wall one
+  step out of it, one row of dark back wall, the lit back rim, a hinge row with the lid's corners
+  cut in and two iron hinges, then the raised lid: its inner face in shade (`hair` 2, darker to
+  `hair` 1 at the hinge) framed by a lit left edge and a lit rim where the bands wrap over.
+- Stone chests: the same four grids in the stone KEY.
+- Judgement calls: the open lid's inner face is now dark, not the lighter wood of ID7b; a light
+  inner face read as a second closed lid at 1x, the dark face with a lit rim reads as open, as
+  in the reference. The void is `trim` 0 on wood and `silver` 0 on stone (the wood's maroon read
+  as a red stripe in a grey chest); the floor and its left wall shadow are gone, too small to
+  read. The big chest is 15 wide, one column right of centre (an odd width in a 16 px cell). The
+  `P` inner face character is dropped (the inner face uses the body tones `s` and `f`, so it
+  still takes the paint). Two look and fix cycles against the reference crops in scratch.
+
+Review: `art-source/build/review/id7-chests.png` (same layout and painted rows as ID7). Asserts
+pass; only the eight chest cells of `placed-decor-tall.png` changed against HEAD.
