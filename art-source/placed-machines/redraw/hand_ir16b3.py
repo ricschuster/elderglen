@@ -92,7 +92,8 @@ CRYSTAL_KEY = dict(b1.HONEY, **{
     "R": ("stone", 4),   # iron highlight
     "I": ("stone", 3),   # lit iron
     "i": ("stone", 2),   # iron, base
-    "j": ("stone", 1),   # iron in shade
+    "j": ("stone", 1),   # iron in shade, the drum's base
+    "n": ("timber", 1),  # the drum's underside
 })
 
 CHARCOAL_KILN = [
@@ -102,14 +103,14 @@ CHARCOAL_KILN = [
     "..........OOOO..",  # 3  the chimney, its opening dark
     "..........OddO..",  # 4
     "..........OKxO..",  # 5  lit left, shade right
-    ".....OOOOOOKxO..",  # 6
-    "...OOKHHKKOKxO..",  # 7  the dome's crown, highlight cluster one
-    "..OKHHHKKKKkkxO.",  # 8  the chimney joins the dome
-    ".OKHHKKKKKKkxxkO",  # 9  2 px form shadow and 1 px reflected light down the right
-    ".OKHKKKKKKKkxxkO",  # 10
-    "OKKKKKkkkkKkxxkO",  # 11 a clay coil seam as a shade step, arching with the dome
-    "OKKkkKKKKKkkxxkO",  # 12 lower at the sides
-    "OKKKKKKKKKKkxxkO",  # 13
+    "......OOOOOKxO..",  # 6  a narrow crown
+    "....OOHHKKOKxO..",  # 7  highlight cluster upper left
+    "...OHHHKKKKKkxO.",  # 8  the chimney joins the dome
+    "..OKHHKKKKKKkxO.",  # 9  the shoulders step out round on both sides
+    ".OKHKKKKKKKkkxO.",  # 10
+    ".OKKKKKKKKKkxxkO",  # 11 2 px form shadow and 1 px reflected light down the right
+    "OKKKKKkkkkKkxxkO",  # 12 a clay coil seam as a shade step, arching with the dome
+    "OKKkkKKKKKkkxxkO",  # 13 lower at the sides
     "OKKKKKKKKKkkxxkO",  # 14
     "OKKKKkOOOOkkxxkO",  # 15 the arched mouth
     "OKKKkOddddOkxxkO",  # 16 dark inside, not an orange block
@@ -139,28 +140,28 @@ FURNACE = [
     "......OLbO......",  # 5
     "......OBwO......",  # 6
     "...OOOOBwOOOO...",  # 7
-    "..OLLBBbwLBbbO..",  # 8  the rounded top, highlight cluster one
-    ".OLLBBbwwBBBbwO.",  # 9  fieldstones: lit top left, mortar between
-    "OLBBBbwBBBbbwwbO",  # 10 2 px form shadow and 1 px reflected light down the right
-    "OBbbwwLBBbwwwwbO",  # 11
-    "OwwLBBBbbwLbwwbO",  # 12 the courses staggered, no full width mortar band
-    "OLBBBbbwwLBbwWbO",  # 13
-    "OBbbwwLBBBbwwWbO",  # 14
-    "OwLBBBbbbwwLwwbO",  # 15
-    "OLBBbwOOOOwbwWbO",  # 16 the arched mouth
-    "OBbbwOddddOwwWbO",  # 17
-    "OwLBOddddddObwbO",  # 18 dark above the fire
-    "OLBbOdDDDDdOwWbO",  # 19
-    "OBbwOdDDDDdObwbO",  # 20
-    "OwLBOddDDddOwWbO",  # 21
-    "OLBbOdDDeDdObwbO",  # 22 the fire low and small, bright at its core
-    "OBbwODeEYeDOwWbO",  # 23
-    "OwLBOeEYEEeObwbO",  # 24 the coals
-    "OLBbOOOOOOOOwWbO",  # 25 the hearth's sill
-    "OBbwLLBBBBbbwWbO",  # 26 the sill stone, lit
-    "OwLBbbwwLBBbwWbO",  # 27
-    "OLBBbwLBBbbwwWbO",  # 28
-    "OBbbwwBbbbwwwWbO",  # 29
+    "..OLLBBwLLBBwO..",  # 8  fewer, larger stones: lit top left corner, base, shaded bottom row
+    ".OBBBBbwBBBbwWO.",  # 9
+    "OLLBwLLBBBwLbwbO",  # 10 2 px form shadow and 1 px reflected light down the right
+    "OBBBwBBBBBwBwWbO",  # 11
+    "ObbbwbbbbbwbwWbO",  # 12 courses meet shade on light, joints staggered
+    "OLLBBBBwLLBBbwbO",  # 13
+    "OBBBBBbwBBBBwWbO",  # 14
+    "ObbbbbbwbbbbwWbO",  # 15
+    "OLLBBwOOOOwLbwbO",  # 16 the arched mouth
+    "OBBBwOddddOBwWbO",  # 17
+    "ObbbOddddddOwWbO",  # 18 dark above the fire
+    "OLLBOdDDDDdObwbO",  # 19
+    "OBBbOdDDDDdOwWbO",  # 20
+    "ObbbOddDDddOwWbO",  # 21
+    "OLLBOdDDeDdObwbO",  # 22 the fire low and small, bright at its core
+    "OBBbODeEYeDOwWbO",  # 23
+    "ObbbOeEYEEeOwWbO",  # 24 the coals
+    "OLLBOOOOOOOObwbO",  # 25 the hearth's sill
+    "OBBwLLBBBBBBwWbO",  # 26 one long sill stone, lit
+    "ObbwBBBBBBBbwWbO",  # 27
+    "OLLBBBwLLBBBbwbO",  # 28
+    "OBBBBBwBBBBbwWbO",  # 29
     "OwwwwwwwwwwwWWwO",  # 30 the underside, darker
     "OOOOOOOOOOOOOOOO",  # 31
 ]
@@ -175,24 +176,24 @@ GEODE_CRUSHER = [
     "....OIIIIiijO...",  # 6
     ".....OIiijjO....",  # 7
     "OOOOOOOOOOOOOOOO",  # 8  the housing
-    "ORRIIIIIIIIIIjjO",  # 9  lit top edge, highlight at the left
-    "OIiiiiiiiiiiijjO",  # 10 the right side face in shade
-    "OiRiiOOOOOOiRjjO",  # 11 rivets; the grindstone's top
-    "OiiiOPPPpppOijjO",  # 12 the pale grindstone, lit upper left
-    "OiiOPPppppppOjjO",  # 13
-    "OiiOPpppqpppOjjO",  # 14 grit as single shade pixels
-    "OiiOPppIjpppOjjO",  # 15 the iron hub, a glint upper left
-    "OiiOpppjOpqqOjjO",  # 16
-    "OiiOppqpppqqOjjO",  # 17
-    "OiiOpqqqqqqQOjjO",  # 18 shade lower right
+    "ORRIIOjGjOIIIjjO",  # 9  a chute from the hopper, a geode dropping
+    "OIiiiOjgjOiiijjO",  # 10 the right side face in shade
+    "OiRiOOOOOOiiRjjO",  # 11 rivets; the grindstone's top
+    "OiiiOPPppOiiijjO",  # 12 a heavy stone wheel, its face lit upper left
+    "OiiOPPpppqOiijjO",  # 13
+    "OiOPpppqppqOijjO",  # 14 dressed furrows as single shade pixels
+    "OiOPppIjpqqQOIjO",  # 15 the iron hub; its axle's boss on the side face
+    "OiOppqjjpqqQOjjO",  # 16
+    "OiOpqppqpqqQOjjO",  # 17 the wheel's thick edge shows lower right
+    "OiiOqpppqqQQOjjO",  # 18
     "OiiiOqqqqQQOijjO",  # 19
-    "OiRiiOOOOOOiRjjO",  # 20 rivets; the grindstone's bottom
-    "OiiiiiiiiiiiijjO",  # 21
-    "OiiiOOOOOOOOijjO",  # 22 the output slot
-    "OiiiOjvjjjjOijjO",  # 23 a chip of amethyst inside
-    "OiiiOIIIIIIOijjO",  # 24 the slot's lit lip
-    "OiiiijjjjjjiijjO",  # 25 its shadow on the housing
-    "OiiiiiiiiiiiijjO",  # 26
+    "OiiiiOQQQQOiijjO",  # 20
+    "OiRiiiOOOOiiRjjO",  # 21 rivets; the grindstone's bottom
+    "OiiiiiiiiiiiijjO",  # 22
+    "OiiiOOOOOOOOijjO",  # 23 the output slot
+    "OiiiOjvjjjjOijjO",  # 24 a chip of amethyst inside
+    "OiiiOIIIIIIOijjO",  # 25 the slot's lit lip
+    "OiiiijjjjjjiijjO",  # 26 its shadow on the housing
     "OjjjjjjjjjjjjjjO",  # 27 the underside, darker
     "OOOOOOOOOOOOOOOO",  # 28
     "OIjO........OijO",  # 29 two short iron legs, lit outer faces
@@ -221,18 +222,18 @@ CRYSTALARIUM = [
     ".OggqSaasSSqqgO.",  # 17
     ".OgqqSSSSSSqqqO.",  # 18 the glass darker at its foot
     "OOOOOOOOOOOOOOOO",  # 19 the iron base
-    "OIRRIIIIIIIIiijO",  # 20 lit top edge, highlight cluster
-    "OIiiiiiiiiiiijjO",  # 21
-    "OIiiiiiiiiiiijjO",  # 22
-    "OIiiiiSAsSiiijjO",  # 23 a small blue gem set in the base
-    "OIiiiiiSSiiiijjO",  # 24
-    "OIiiiiiiiiiiijjO",  # 25
-    "OIiiiiiiiiiiijjO",  # 26
-    "OijjjjjjjjjjjjjO",  # 27 the underside, darker
+    "OIRRIIIIIIIIiijO",  # 20 the collar under the dome, lit
+    "OiiiiiiiiiiiijjO",  # 21
+    "OjjjjjjjjjjjjjjO",  # 22 its shadow on a dark iron drum
+    "OiIiRjjjRjjjRjiO",  # 23 a band of rivets; the drum lit left, round
+    "OiIijjSAsSjjjjiO",  # 24 a small blue gem set in the front
+    "OiIijjjSSjjjjjiO",  # 25
+    "OiIiRjjjRjjjRjiO",  # 26 the lower rivets
+    "OnnnnnnnnnnnnnnO",  # 27 the underside, darker
     "OOOOOOOOOOOOOOOO",  # 28
-    "OIjO........OijO",  # 29 two short legs
-    "OIjO........OijO",  # 30
-    "OOOO........OOOO",  # 31
+    "OijO........OjjO",  # 29 short round bun feet
+    "OjjO........OjjO",  # 30
+    ".OO..........OO.",  # 31
 ]
 
 MACHINES = {
