@@ -3511,3 +3511,14 @@ In game nothing changed: ID4b's `startLoop(..., true)` already picks up the new 
 Review (`hand_id6.py --review`): `art-source/build/review/id6-glow.gif` (the three at 4x beside
 the player and the campfire at real timing, and a 1x strip on grass) and
 `art-source/build/review/id6-glow-frames.png` (every frame at 8x, one row per piece).
+
+**Owner look on batch 2 (2026-12-10):** the stills and the gentle flicker are approved as built.
+
+## Package ID7 (2026-12-10): decor batch 3, chests
+
+Owner ruling 2026-12-10, chest paint: a painted chest shows the paint on its body only; the bands,
+the lock and the outline keep their own colours (the Stardew way, from memory, not checked). Each
+chest is drawn as its normal still (unpainted) plus two layers: a pale grey body that the paint
+colour tints, and a trim layer (bands, lock, outline, the dark inside of an open chest) laid on
+top untinted. The game stacks the two when `colour` is set, in place of tinting the whole
+picture. The stone chests are recolours of the wood grids.
