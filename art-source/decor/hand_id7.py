@@ -23,7 +23,8 @@ eight still cells into `art/placed/placed-decor-tall.png` (every other cell unto
 `--review` also renders `art-source/build/review/id7-chests.png`: the c14 keg, the player and the
 eight at 8x on a light floor, then at 3x, then at 1x on grass and on a wood floor, every sprite
 on the game's ground shadow; then a 3x row of the wood chest and big chest painted in six colours
-(paint multiplied by the colour, trim on top) beside the same six as a whole picture tint.
+(paint multiplied by the colour, trim on top) beside the same six as a whole picture tint; then
+a 3x row of the four open chests painted in the six colours.
 """
 import os
 import sys

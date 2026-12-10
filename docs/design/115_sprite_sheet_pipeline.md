@@ -3569,3 +3569,33 @@ ground shadow; then at 3x the wood chest and big chest painted in six colours, p
 colour with the trim on top, beside the same six as a whole picture tint). Painted, the bands and
 lock stay iron and brass and white and near black chests keep their form; the whole tint muddies
 the dark colours and tints the bands.
+
+**ID7b review and fixes (2026-12-10).** An independent strict review at 8x, 3x and 1x against the
+batch 1 and 2 bar and the c14 keg. Heights kept (17, 21, 21, 25).
+
+- Chest: pass. The lid curve, the bands at the box's quarters and the lock plate hung from the
+  seam read at every scale. Unchanged.
+- Big chest: pass. The dome, the closer bands and the lock between them read. Unchanged.
+- Open chest: failed (the lid read as a small box stacked on the box, the inside as a flat dark
+  stripe); redrawn. The lid is the box's full width, a front lip with the band ends wrapping it,
+  then its lighter inner face (`amber` 3), darker toward the hinge; the hinge line is a dark row
+  with two iron hinges under the bands and the lid's corners cut in, so the silhouette waists
+  where lid meets box. The lid is four rows, one shorter than the closed lid. The inside: a lit
+  back rim, the back wall (`hair` 2) two rows, the floor a step darker (`hair` 1) with the left
+  wall's shadow down its left side and the right inner wall lit, the deepest dark (`trim` 1)
+  under the lit front rim. No contents hint: it would not stay clean at 1x.
+- Open big chest: failed for the same reasons; redrawn the same way (a domed lid of six rows,
+  one shorter than the closed dome, hinges under the bands).
+- Stone chest, big stone chest: pass on material (cool grey against the red brown wood at 1x;
+  the iron bands are quieter on stone but still read at 3x). The grain mark read as a crack:
+  dropped on stone (a `g` grain character that is the base on stone).
+- Open stone chest, open big stone chest: redrawn with the wood grids; inner face `wool` 5, back
+  wall `wool` 2, floor `wool` 1.
+- The set: the eight share the outline, bands, lock and lighting, and open and closed pairs now
+  match in width and box height.
+
+Paint: the back inner wall joins the body (paint grey 100, under the form shadow's 128), so a
+painted open chest's inside takes the colour; left as trim it showed a red stripe inside a blue
+or green chest. The floor and the deepest dark stay trim, as ruled. The review adds a fourth row:
+the four open chests painted in the six colours. Asserts pass; only chest cells of
+`placed-decor-tall.png` changed (the wood chest and big chest are pixel identical).
