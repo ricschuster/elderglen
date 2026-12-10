@@ -3686,3 +3686,13 @@ Review: `art-source/build/review/id7-lid.gif` (the four at 4x beside the player 
 open 800 ms, closing, held closed 800 ms, at real timing; a second row of the wood chest and big
 chest painted blue and white) and `art-source/build/review/id7-lid-frames.png` (every frame at
 8x, one row per chest); `id7-chests.png` regenerated.
+
+**Owner look on ID7d (2026-12-10):**
+
+- **A slower lid.** More in-between frames so the lid opens more slowly (about half a second
+  to open), closing the same frames backwards.
+- **Stone looks like stone when painted.** Painted, the stone chests read the same as the wood
+  ones, because they share the grids. The stone chests get a look of their own: masonry in the
+  body that survives the paint (the paint layer keeps the block seams and texture as grey
+  steps), and their own trim and feet, as the reference's stone chest has (own drawing, nothing
+  copied).
