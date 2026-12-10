@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { newGame } from "../src/core/save";
+import { isLight } from "../src/core/lights";
 import { describe, expect, it } from "vitest";
 import {
   checkMachineLoops,
@@ -12,6 +13,7 @@ import {
   particleAt,
   particlePool,
   workKey,
+  lightWorkKey,
   tileHash,
   type MachineLoop,
 } from "../src/core/machineloop";
@@ -201,5 +203,11 @@ describe("decor-loops.json (ID4a, fire loops)", () => {
       for (let i = 0; i < l.frames; i++) names.push(`light-${id}-work-${i}`);
     }
     expect(fireSheet.names).toEqual(names);
+  });
+
+  it("keys light frames as light-<id>-work-<n> and every loop is a placeable light", () => {
+    expect(lightWorkKey("campfire", 3)).toBe("light-campfire-work-3");
+    expect(workKey("keg", 3)).toBe("machine-keg-work-3");
+    for (const id of Object.keys(fire)) expect(isLight(id)).toBe(true);
   });
 });

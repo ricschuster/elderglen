@@ -144,6 +144,10 @@ export function loadMachineLoops(data: unknown): MachineLoops {
 export const workKey = (id: string, n: number): string =>
   `machine-${id}-work-${n}`;
 
+/** The sheet key of drawn frame `n` of a placed light's loop (note 115, ID4b). */
+export const lightWorkKey = (id: string, n: number): string =>
+  `light-${id}-work-${n}`;
+
 /**
  * True while a machine works: a job in and not done (a worm bin: not full), and not a bee
  * house resting in winter. Finished machines show the ready mark and keep the still frame.

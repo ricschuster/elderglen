@@ -254,7 +254,11 @@ export function drawGround(farm: FarmScene): void {
       const img = put(l.x, bottom, farmDecorKey(l.id));
       img.x = (l.x + w / 2) * ts;
       standing(farm, img);
-    } else standing(farm, put(l.x, l.y, lightKey(l.id)));
+    } else {
+      const img = standing(farm, put(l.x, l.y, lightKey(l.id)));
+      // The fire lights burn all the time, so their loops always play (ID4b).
+      startLoop(farm, img, l.id, l.x, l.y, true);
+    }
   }
   if (isFarmMap(farm.mapId))
     for (const p of farm.state.placed.each(lightMapKey(farm.mapId)))

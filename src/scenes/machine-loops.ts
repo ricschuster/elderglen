@@ -1,8 +1,10 @@
 import type Phaser from "phaser";
+import decorLoopData from "../content/decor-loops.json";
 import machineLoopData from "../content/machine-loops.json";
 import {
   loadMachineLoops,
   loopFrame,
+  lightWorkKey,
   loopLocalTime,
   particleAt,
   particlePool,
@@ -17,6 +19,9 @@ import type { FarmScene } from "./FarmScene";
 // code particles. A looper is rebuilt on each `drawGround` and played by `updateLoops`.
 
 const LOOPS = loadMachineLoops(machineLoopData);
+/** The always burning fire lights' loops (ID4b), played by the same code as the machines. */
+const LIGHT_LOOPS = loadMachineLoops(decorLoopData);
+type KeyFn = (id: string, n: number) => string;
 const CELL_H = 32;
 
 /** One pooled particle: a body pixel, and a wing pixel for the bees. */
@@ -33,6 +38,7 @@ export interface Looper {
   tx: number;
   ty: number;
   frame: number;
+  key: KeyFn;
   motes: Mote[];
   colour: number;
   wingColour: number;
@@ -45,11 +51,16 @@ const rgb = (c: [number, number, number]): number =>
 const scratch: ParticleNow = { spawn: 0, age: 0 };
 
 /** Whether a machine id has a loop whose sheet is loaded (and "Glimpse art off" is not set). */
-export function hasWorkingLoop(farm: FarmScene, id: string): boolean {
+export function hasWorkingLoop(
+  farm: FarmScene,
+  id: string,
+  loops = LOOPS,
+  key: KeyFn = workKey,
+): boolean {
   return (
     !glimpseArtOff() &&
-    LOOPS[id] !== undefined &&
-    farm.textures.exists(workKey(id, 0))
+    loops[id] !== undefined &&
+    farm.textures.exists(key(id, 0))
   );
 }
 
@@ -73,10 +84,13 @@ export function startLoop(
   id: string,
   tx: number,
   ty: number,
+  light = false,
 ): void {
-  if (!hasWorkingLoop(farm, id)) return;
-  const loop = LOOPS[id]!;
-  image.setTexture(workKey(id, 0));
+  const loops = light ? LIGHT_LOOPS : LOOPS;
+  const key: KeyFn = light ? lightWorkKey : workKey;
+  if (!hasWorkingLoop(farm, id, loops, key)) return;
+  const loop = loops[id]!;
+  image.setTexture(key(id, 0));
   const p = loop.particles;
   const motes: Mote[] = [];
   if (p) {
@@ -102,6 +116,7 @@ export function startLoop(
     tx,
     ty,
     frame: 0,
+    key,
     motes,
     colour: p ? rgb(p.colour) : 0,
     wingColour: p?.wing ? rgb(p.wing) : 0,
@@ -114,7 +129,7 @@ export function updateLoops(farm: FarmScene, timeMs: number): void {
     const f = loopFrame(l.loop, timeMs, l.tx, l.ty);
     if (f !== l.frame) {
       l.frame = f;
-      l.image.setTexture(workKey(l.id, f));
+      l.image.setTexture(l.key(l.id, f));
     }
     const p = l.loop.particles;
     if (!p) continue;
