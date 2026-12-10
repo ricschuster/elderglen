@@ -3643,3 +3643,46 @@ pass; only the eight chest cells of `placed-decor-tall.png` changed against HEAD
 another strict review and to see the lid open: frames between the closed and the open still for
 each chest, shown as a review animation, played in game when a chest is opened (and backwards
 when it closes) in the wiring package.
+
+**ID7d review and lid frames (2026-12-10).** A strict independent review of the ID7c upright
+chests at 8x, 3x and 1x against the reference crops (`chests-room.png`, `open-chest-mine.png`,
+look only) and the c14 keg, then the lid opening frames the owner asked for.
+
+- Chest and big chest: pass. Upright beside the player, the lid's top face takes the upper part,
+  the bands run the full height, the lock hangs mid front from the seam; closed outline.
+- Open chest and open big chest: pass. The raised lid's dark inner face with its lit rim and the
+  near black void over the lit front rim read as open at every scale. Fix: the open big chest's
+  grain mark sat one row above the closed big chest's; moved down, so the box matches row for row.
+- Stone chests (all four): pass. Cool grey against the red brown wood at 1x.
+- Bands, all eight: changed. The light blue grey (`silver` 3 and 2) read as pale steel; one
+  step darker (`silver` 2 lit, 1 base, 0 at the foot) reads as dark iron on both wood and stone,
+  as in the reference, and frames the stone chest better. Painted, the bands stay darker than
+  every paint colour; on the near black paint they sink, but the outline keeps the form.
+- Painted rows: pass, unchanged.
+
+Lid frames, in `art-source/decor/hand_id7.py` (`CHEST_LID`, `BIG_CHEST_LID`, `LIDS`): three
+hand drawn in-betweens per chest, shared by wood and stone, so four animations (chest, big
+chest, stone chest, big stone chest), each five frames: the closed still, 1 the front lifts
+over a one row dark slit above the lit front rim (top face one row shorter), 2 the lid tilted
+back (top face four rows, front one row) over the back inner wall and the void, 3 past upright,
+the inner face one row short of the open still, then the open still. The height grows one row a
+frame (chest 20 to 24, big chest 24 to 28). The box below the seam never moves (asserted); the
+row under the seam keeps the lid's shadow in frame 1 and is the open still's after. Frame 0 and
+the last are asserted equal to the stills; each frame has paint and trim layers by the same
+character class rule and asserts.
+
+Timing: 70 ms per in-between, the stills held; closing plays 3, 2, 1 backwards. A whole open
+takes 210 ms.
+
+Export: `art-source/decor/tall/<key>-lid-<n>.png` with `-paint` and `-trim`, `<key>` the closed
+still's (`chest-chest`, `chest-big-chest`, `chest-stone-chest`, `chest-big-stone-chest`), n 1
+to 3. Not added to `placed-decor-tall.png`: new cells need the sheet json and the cell count in
+`tests/artsheets.test.ts` to grow, left to the wiring package. Planned cell names there:
+`chest-lid-<id>-<n>`, `chest-lid-<id>-<n>-paint`, `chest-lid-<id>-<n>-trim`, and
+`chest-<id>-paint`, `chest-<id>-trim`, `chest-open-<id>-paint`, `chest-open-<id>-trim` for the
+stills. Only the eight chest cells of the sheet changed (the darker bands).
+
+Review: `art-source/build/review/id7-lid.gif` (the four at 4x beside the player opening, held
+open 800 ms, closing, held closed 800 ms, at real timing; a second row of the wood chest and big
+chest painted blue and white) and `art-source/build/review/id7-lid-frames.png` (every frame at
+8x, one row per chest); `id7-chests.png` regenerated.
