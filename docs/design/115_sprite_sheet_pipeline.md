@@ -3310,3 +3310,21 @@ one pass in the same script:
   the right as one ring, so they no longer read as four pillowed tiles.
 - Stone brazier: the lip's 6 px highlight cluster became a lit top edge and a 2 px cluster on the
   bowl; the lip gained a face and a shadow row under it, so the flat grey bowl has a moulding.
+
+**ID3b review and fixes (2026-12-10)**, an independent strict review at 8x, 3x and 1x against
+the keg bar, two look and fix cycles in `hand_id3.py`:
+
+- Fire (all four): the flames read as symmetric spiky crowns. Each fire is now asymmetric: one
+  main tongue leaning right, one or two shorter licks at different heights, red only on one or
+  two tips, the `gold` 4 core low and left of centre. The braziers have their own fires
+  (`FIRE_WOOD`, `FIRE_STONE`), one family, not copies; the wood brazier's right side is one
+  smooth slope (second cycle).
+- Torch: verdict good apart from the flame; only the flame changed.
+- Campfire: the V of log tops read as antlers. Now two logs pointing at the viewer, each ending
+  in a round cut end (lit end grain top left, ringed in outline), the right end higher, the fire
+  rising between them. The stones have rounded (stepped) tops, four different widths and
+  heights, embers showing in the gaps, still a low front ring.
+- Wood brazier: verdict good; only its fire changed.
+- Stone brazier: read as a bird bath. Now a deep straight sided fieldstone bowl with two faint
+  seams (one shade step), a short 8 px pedestal and a wide 14 px stepped base, so the mass sits
+  low; the base is narrower than the bowl so it does not read as an hourglass. Height stays 24.
