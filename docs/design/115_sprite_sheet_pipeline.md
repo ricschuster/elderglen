@@ -2653,6 +2653,48 @@ own key for the wood characters:
 maker and oil maker are finished, including the four woods (honey, chestnut, barn red paint,
 dark walnut) and the barn red seed maker as drawn. Next: their working loops.
 
+## Package IR16b3 (2026-12-09): tall machines batch 3, mining machines
+
+The third finish batch on the approved IR16a shapes, each grid drawn by hand (one character per
+pixel) in `art-source/placed-machines/redraw/hand_ir16b3.py`, to the IR15c7 finish and the c14
+keg lessons. Following the IR16b2 lesson, each machine has its own material key so the batch does
+not read as one block at 1x; all four keep the keg's closed `timber` 0 outline. The script writes
+the four PNGs in `art-source/placed-machines/tall/` and pastes only their cells into
+`art/placed/placed-machines-tall.png`. Silhouettes, ideas and heights are as approved; feet on
+row 31.
+
+**Built, charcoal kiln (29 px).** Warm fired clay on the `roof` ramp (base 4, highlight 5, shade
+3, form shadow 2, underside 1). The chimney shows a dark opening at its top and a lit left face.
+The dome has a highlight cluster at its crown upper left, one clay coil seam as a shade step
+arching lower at the sides, the 2 px form shadow and 1 px reflected light down the right, and a
+darker underside row over the footing. The arched mouth stays dark (`trim` 1 and 3) with small
+embers at its foot (`wall` 2 and 3, one `wall` 5 core pixel), not an orange block. The footing is
+two staggered courses of grey fieldstone on `timber` (lit tops, joints as shade steps).
+
+**Built, furnace (28 px).** Warm grey fieldstone on the `wool` ramp: stones lit top left (`wool`
+5), mortar in `wool` 2, staggered so no mortar line runs the full width, the right side in shade
+with `wool` 1 mortar and a reflected light column. The chimney stub is stone. The arched mouth is
+dark above (`trim` 1 and 3) with the fire low and small: coals in `wall` 2, flame in `wall` 4 and
+a two pixel `bloom` 2 core. A lit sill stone under the hearth, a darker underside row.
+
+**Built, geode crusher (29 px).** Dark iron on `stone` (base 2, shade 1, lit 3, rivets and the
+top edge's highlight 4) so it reads apart from the furnace's warm stone. The hopper is seen from
+above with two geode pixels (`wool`) in its dark mouth and a cone lit left. The pale grindstone
+on `limewash` (5 lit upper left, 4 base, 3 for grit and shade, 2 at the rim lower right) with a
+small iron hub. Four rivets frame the wheel. The output slot shows one chip of amethyst (`root`
+4), a lit lip and its shadow on the housing; a darker underside, two short iron legs.
+
+**Built, crystalarium (27 px).** A clear glass dome on `glass` (3 for a highlight streak down the
+upper left, 2 base, 1 for the form shadow, a reflected light column, darker at its foot). The
+blue crystal inside is outlined in its own darkest step (`azure` 1), not the timber line, so it
+reads through the glass: a pointed prism with a lit facet left (`azure` 4) and a shaded facet
+right. The iron base has a lit top edge and a highlight cluster, a small blue gem set in its
+front, a darker underside and two short legs.
+
+Review: `art-source/build/review/ir16b3-batch3.png` (the c14 keg and the four at 8x on a light
+floor, then the keg, the player and the four at 3x and 1x on grass and on a wood floor, every
+sprite on its game ground shadow).
+
 ## Working loops for the tall machines (owner, 2026-12-09)
 
 The owner noted that Stardew's machines move while they work (the keg and the cask for sure).
