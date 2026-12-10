@@ -59,5 +59,26 @@
         [12, 8]
       ]
     }
+  },
+  "wood-lamp-post": {
+    "frames": 4,
+    "order": [0, 1, 2, 0, 3],
+    "durs": [300, 220, 260, 240, 200],
+    "cellWidth": 16,
+    "particles": null
+  },
+  "iron-lamp-post": {
+    "frames": 3,
+    "order": [0, 1, 0, 2],
+    "durs": [280, 200, 240, 300],
+    "cellWidth": 16,
+    "particles": null
+  },
+  "gourd-lantern": {
+    "frames": 4,
+    "order": [0, 1, 0, 3, 0, 2],
+    "durs": [260, 200, 300, 180, 240, 220],
+    "cellWidth": 16,
+    "particles": null
   }
 }

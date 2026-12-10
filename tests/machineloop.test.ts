@@ -181,7 +181,7 @@ describe("what plays, and the particles", () => {
   });
 });
 
-describe("decor-loops.json (ID4a, fire loops)", () => {
+describe("decor-loops.json (ID4a fire loops, ID6 lamp and gourd glow)", () => {
   const fire = loadMachineLoops(
     JSON.parse(readFileSync("src/content/decor-loops.json", "utf8")),
   );
@@ -192,9 +192,12 @@ describe("decor-loops.json (ID4a, fire loops)", () => {
   it("passes the machine loop loader and matches the working sheet's names", () => {
     expect(Object.keys(fire).sort()).toEqual([
       "campfire",
+      "gourd-lantern",
+      "iron-lamp-post",
       "stone-brazier",
       "torch",
       "wood-brazier",
+      "wood-lamp-post",
     ]);
     expect(fireSheet.cell).toEqual([16, 32]);
     const names: string[] = [];
