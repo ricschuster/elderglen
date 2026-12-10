@@ -164,5 +164,44 @@
     "durs": [400, 100, 100, 100, 300, 200, 400, 400, 400],
     "cellWidth": 20,
     "particles": null
+  },
+  "loom": {
+    "frames": 8,
+    "order": [0, 1, 2, 3, 4, 5, 6, 7],
+    "durs": [400, 200, 200, 300, 200, 400, 300, 400],
+    "cellWidth": 20,
+    "particles": null
+  },
+  "dehydrator": {
+    "frames": 8,
+    "order": [0, 1, 2, 3, 4, 5, 6, 7],
+    "durs": [300, 300, 300, 300, 300, 300, 300, 300],
+    "cellWidth": 20,
+    "particles": {
+      "kind": "steam",
+      "size": 1,
+      "rise": 10,
+      "life": 1200,
+      "every": 600,
+      "colour": [197, 213, 219],
+      "spawn": [
+        [7, 1],
+        [12, 1]
+      ]
+    }
+  },
+  "recycler": {
+    "frames": 5,
+    "order": [0, 1, 2, 3, 2, 4, 0],
+    "durs": [400, 300, 300, 300, 300, 400, 400],
+    "cellWidth": 20,
+    "particles": null
+  },
+  "preserves-jar": {
+    "frames": 8,
+    "order": [0, 1, 2, 3, 4, 5, 6, 7],
+    "durs": [300, 300, 300, 300, 300, 300, 300, 300],
+    "cellWidth": 20,
+    "particles": null
   }
 }

@@ -3173,3 +3173,9 @@ fix round:
   and jolt read at 1x.
 - Preserves jar: approve. The bubbles and the 1 px bob read at 1x; no pulse, no bubbles above
   the lid, the glass and lid exact.
+
+**Owner approved batch 4 loops with the review fixes, 2026-12-09:** all four as drawn. Exported
+to the game: `EXPORT` in `shapes_ir16w.py` now lists all 17 tall machines, so
+`art/placed/placed-machines-working.png` and `src/content/machine-loops.json` carry the loom,
+dehydrator, recycler and preserves jar too (129 frames). `tests/machineloop.test.ts` lists the
+17. Every tall machine now has its finished still and its working loop.
