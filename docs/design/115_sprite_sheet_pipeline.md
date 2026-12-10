@@ -2718,6 +2718,49 @@ materials already read apart at 1x), one pass in the same script; heights, ideas
 and crystalarium are finished as drawn. Next: their working loops. Batch 4 is the farm crafts in
 wood, cloth, paint and glass: loom, dehydrator, recycler and preserves jar.
 
+## Package IR16b4 (2026-12-09): tall machines batch 4, farm crafts
+
+The last finish batch on the approved IR16a shapes, each grid drawn by hand (one character per
+pixel) in `art-source/placed-machines/redraw/hand_ir16b4.py`, to the IR15c7 finish and the c14
+keg lessons. Each machine has its own material key, apart from each other and from the woods
+already used (honey, chestnut, barn red, dark walnut, the cask's red); all four keep the keg's
+closed `timber` 0 outline. The script writes the four PNGs in `art-source/placed-machines/tall/`
+and pastes only their cells into `art/placed/placed-machines-tall.png`. Silhouettes, ideas and
+heights are as approved; feet on row 31.
+
+**Built, loom (26 px).** A pale oak frame on the `siding` ramp (base 5, highlight 6, shade 4,
+form shadow 3). The top beam has a lit top with a highlight cluster upper left and the warp
+wound over it (`linen` 3 pixels on the beam's shaded front). The warp threads hang open between
+them, in the beam's shadow (`linen` 2) for the first row. The beater bar is a lit stick; under it
+the woven cloth on `cloth` (4 lit, 3 base, 2 shade), and the cloth continues wound onto the
+cloth beam, with a darker underside row. Posts lit on the left, the right post in shade; legs
+with lit outer and darker inner faces.
+
+**Built, dehydrator (30 px).** A weathered grey-brown cabinet on the `timber` ramp (base 3,
+highlight 4, shade 2, gaps and underside 1). A vented cap with three slots and a lit top, an
+eave, a shadow row under it. The door has no raised frame: its edges are shade gaps. Four real
+louvres, each a lit slat edge, a shaded slat face and a dark gap, with a few pixels of dried
+fruit (`wall` 3) glimpsed through the gaps; two iron hinges on the left, an iron knob on the
+right. A lit base rail, a darker underside, short legs.
+
+**Built, recycler (22 px).** The approved sage paint (`sage` 3 base, 4 lit top edge and
+highlight, 2 and 1 for the shade). The lever is an iron rod up the right with a round ball knob
+and an iron collar where it enters the box. The wide mouth is dark (`trim` 1) with one scrap
+faintly seen (two seen at the first look read as a pair of eyes), a lit lip under it and the
+lip's shadow on the box. A darker underside, short legs.
+
+**Built, preserves jar (26 px).** A red cloth lid puffed over the neck, tied with a pale string
+(`linen`, the knot on the right), its skirt in folds. Clear glass on `glass` (a highlight streak
+down the left, form shadow and reflected light down the right, darker at its foot). Judgement
+call: the fruit sits in golden syrup (`gold` 2 and 3), not dark red, so the round red fruit (`fruit`
+4 lit upper left, 3, 2) reads as separate fruit at 1x rather than one red block (the first look).
+The light pine crate on `dirt` (2 base, 4 lit, `thatch` 5 seams, 1 shade, 0 underside), two
+planks, short corner legs.
+
+Review: `art-source/build/review/ir16b4-batch4.png` (the c14 keg and the four at 8x on a light
+floor, then the keg, the player and the four at 3x and 1x on grass and on a wood floor, every
+sprite on its game ground shadow).
+
 ## Working loops for the tall machines (owner, 2026-12-09)
 
 The owner noted that Stardew's machines move while they work (the keg and the cask for sure).
