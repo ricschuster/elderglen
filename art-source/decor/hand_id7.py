@@ -57,9 +57,10 @@ LID_GIF = os.path.join(dt.ROOT, "art-source", "build", "review", "id7-lid.gif")
 LID_PNG = os.path.join(dt.ROOT, "art-source", "build", "review", "id7-lid-frames.png")
 
 # Body tones, light to dark. Paint takes these; every other character is trim.
-BODY = "HLbsfgV"
+BODY = "HLbsfgVmcp"
 # The paint greys per body tone: lit near white, the form shadow a mid grey.
-PAINT = {"H": 255, "L": 236, "b": 204, "s": 166, "f": 128, "g": 166, "V": 100}
+PAINT = {"H": 255, "L": 236, "b": 204, "s": 166, "f": 128, "g": 166, "V": 100,
+         "m": 190, "c": 150, "p": 230}  # ID7e stone: slab seam, chip, pale fleck
 
 # Trim shared by both materials: outline, dark iron bands, a brass lock, the dark inside.
 TRIM = {
@@ -86,14 +87,20 @@ WOOD = dict(TRIM, **{
     "X": ("trim", 0),    # the inside, a near black void (trim)
 })
 
-# Cool grey stone on `wool` (the stone family), bands and lock as the wood chest.
+# ID7e: stone has its own grids and trim. Cool grey `wool` (the stone family): pale cut slabs on
+# the lid, a darker rubble box, a dark plinth; brass corner caps and brass capped stubby feet,
+# no iron bands. The seams, chips and flecks are body characters with their own paint greys, so
+# the masonry survives every paint colour.
 STONE = dict(TRIM, **{
-    "H": ("wool", 5),
-    "L": ("wool", 4),
-    "b": ("wool", 3),
-    "s": ("wool", 2),
-    "f": ("wool", 1),
-    "g": ("wool", 3),    # no grain on stone (it read as a crack): the base
+    "H": ("wool", 5),    # highlight
+    "L": ("wool", 4),    # the lit slabs
+    "b": ("wool", 3),    # the rubble base, the slab's front
+    "s": ("wool", 2),    # shade
+    "f": ("wool", 1),    # form shadow, the plinth
+    "g": ("wool", 3),
+    "m": ("wool", 3),    # a slab seam (paint 190)
+    "c": ("wool", 2),    # a chipped or dark speckled stone (paint 150)
+    "p": ("wool", 4),    # a pale fleck (paint 230)
     "V": ("wool", 1),
     "B": ("wool", 0),
     "X": ("silver", 0),  # a cool near black void, not the wood's maroon
@@ -212,6 +219,103 @@ OPEN_BIG_CHEST = [
     "..OO.........OO.",  # 31
 ]
 
+# ID7e stone chest, 20 px, 14 wide: a squared block, flat top and square corners, straight
+# sides. The lid is flat cut slabs with staggered seams and brass corner caps; the box is rough
+# speckled rubble with the brass lock; a dark plinth at the foot on stubby brass capped feet.
+STONE_CHEST = [
+    ".OOOOOOOOOOOOOO.",  # 12 the flat top's far edge, square corners
+    ".OYyHHLLLLLLyuO.",  # 13 brass corner caps
+    ".OyHLLLLmLLLLuO.",  # 14 the far slabs, a seam
+    ".OLLLLLLmLLLLsO.",  # 15
+    ".OmmmmmmmmmmmsO.",  # 16 the seam across
+    ".OLLLmLLLLLLLsO.",  # 17 the near slabs, the seam staggered
+    ".OLLLmLLLLLcbsO.",  # 18 a chipped stone
+    ".OLLLmLLLLbbbsO.",  # 19
+    ".ObbbsbbbbbbbsO.",  # 20
+    ".OyssssssssssuO.",  # 21 the slab's front, brass caps at the ends
+    ".OffffffffffffO.",  # 22 under the slab
+    ".OOOOOOOOOOOOOO.",  # 23 the seam
+    ".OsscsYyyusscfO.",  # 24 the rubble box in the lid's shadow, the lock
+    ".OLpbbyOOubcbfO.",  # 25 the keyhole
+    ".OHbcbuuuubbpfO.",  # 26
+    ".OLbbbpbbcbbbfO.",  # 27
+    ".ObcbbbbpbbcbfO.",  # 28
+    ".OffffffffffffO.",  # 29 the dark plinth
+    ".OyuOOOOOOOOyuO.",  # 30 stubby feet, brass capped
+    ".OOO........OOO.",  # 31
+]
+
+# 24 px, 15 wide: the big stone chest, the same block taller, a flat top (no dome).
+BIG_STONE_CHEST = [
+    ".OOOOOOOOOOOOOOO",  # 8 the flat top's far edge
+    ".OYyHHLLLLLLLyuO",  # 9 brass corner caps
+    ".OyHLLLLLmLLLLuO",  # 10 the far slabs
+    ".OLLLLLLLmLLLLsO",  # 11
+    ".OLLLLLLLmLLLLsO",  # 12
+    ".OmmmmmmmmmmmmsO",  # 13 the seam across
+    ".OLLLmLLLLLLLLsO",  # 14 the near slabs
+    ".OLLLmLLLLLLcLsO",  # 15 a chipped stone
+    ".OLLLmLLLLLLbbsO",  # 16
+    ".ObbbsbbbbbbbbsO",  # 17
+    ".OysssssssssssuO",  # 18 the slab's front, brass caps
+    ".OfffffffffffffO",  # 19 under the slab
+    ".OOOOOOOOOOOOOOO",  # 20 the seam
+    ".OsscsYyyyuscsfO",  # 21 the lock
+    ".OLpbbyyOyubcbfO",  # 22 the keyhole
+    ".OHbcbuuOuubbpfO",  # 23
+    ".OLbbbpbbbcbbbfO",  # 24 rubble
+    ".ObcbbbbbpbbcbfO",  # 25
+    ".OLbbpbcbbbbpbfO",  # 26
+    ".ObbcbbbbpbcbbfO",  # 27
+    ".OLbbbbcbbbbbpfO",  # 28
+    ".OfffffffffffffO",  # 29 the dark plinth
+    ".OyuOOOOOOOOOyuO",  # 30 stubby feet, brass capped
+    ".OOO.........OOO",  # 31
+]
+
+# 24 px: the stone box with the slab raised up behind, its underside in shade with seams.
+OPEN_STONE_CHEST = [
+    ".OOOOOOOOOOOOOO.",  # 8 the raised slab's far edge
+    ".OYyHHLLLLLLyuO.",  # 9 its rim, the brass caps
+    ".OLbbbbbbbbbbsO.",  # 10 the lip
+    ".OLssssfsssssfO.",  # 11 the underside in shade, a seam
+    ".OLssssfsssssfO.",  # 12
+    ".OLfffffffffffO.",  # 13 the seam across
+    ".OLssfsssssssfO.",  # 14
+    ".OLffffffffffsO.",  # 15 darker toward the hinge
+    ".ObffffffffffsO.",  # 16
+    ".OyuffffffffyuO.",  # 17 the hinge line, brass caps, square corners
+    ".OLLLLLLLLLLLsO.",  # 18 the back rim
+    ".OLVVVVVVVVVVsO.",  # 19 the back inner wall
+    ".OLXXXXXXXXXBsO.",  # 20 the void
+    ".OLXXXXXXXXXBsO.",  # 21
+    ".OLXXXXXXXXXXsO.",  # 22
+    ".OyHLLLLLLLLLuO.",  # 23 the front rim, lit, brass caps
+    ".ObpbbYyyubcbfO.",  # 24 the box front lit, the lock
+] + STONE_CHEST[13:]     # 25 to 31 as closed
+
+# 28 px: the big stone box with the slab raised up behind.
+OPEN_BIG_STONE_CHEST = [
+    ".OOOOOOOOOOOOOOO",  # 4
+    ".OYyHHLLLLLLLyuO",  # 5 the rim, brass caps
+    ".OLbbbbbbbbbbbsO",  # 6 the lip
+    ".OLsssssfsssssfO",  # 7 the underside in shade
+    ".OLsssssfsssssfO",  # 8
+    ".OLffffffffffffO",  # 9 the seam across
+    ".OLssfssssssssfO",  # 10
+    ".OLssfssssssssfO",  # 11
+    ".OLfffffffffffsO",  # 12 darker toward the hinge
+    ".ObfffffffffffsO",  # 13
+    ".OyufffffffffyuO",  # 14 the hinge line
+    ".OLLLLLLLLLLLLsO",  # 15 the back rim
+    ".OLVVVVVVVVVVVsO",  # 16
+    ".OLXXXXXXXXXXBsO",  # 17
+    ".OLXXXXXXXXXXBsO",  # 18
+    ".OLXXXXXXXXXXXsO",  # 19
+    ".OyHLLLLLLLLLLuO",  # 20 the front rim
+    ".ObpbbYyyyubcbfO",  # 21 the box front lit, the lock
+] + BIG_STONE_CHEST[14:]  # 22 to 31 as closed
+
 # ID7d lid opening frames: the in-betweens from the closed still (frame 0) to the open still
 # (the last frame). The lid lifts at the front (a dark slit grows over the box's lit front rim),
 # its top face shortens as it tilts back, then it passes upright and shows its inner face in
@@ -249,7 +353,24 @@ CHEST_LID = [
         ".OLXXXXXXXXXXsO.",  # 21
         ".OLXXXXXXXXXXsO.",  # 22
     ] + OPEN_CHEST[15:],     # 23 to 31 as the open still
-    [   # 3, 23 px: past upright, the inner face showing, one row short of open
+    [   # 3 (ID7e), 21 px: nearly upright, the top face two rows, the apron facing up
+        "...OOOOOOOOOO...",  # 11
+        "..OZAHHLLLLZAO..",  # 12
+        ".OLZALLLLbbZAsO.",  # 13 the top face, two rows
+        ".ObZAbbbbbbZAsO.",  # 14
+        ".OsAAssssssAAfO.",  # 15 the lid's front
+        ".OOOOOOOOOOOOOO.",  # 16 the lid's lower edge
+    ] + OPEN_CHEST[9:],      # 17 to 31 as the open still (hinge, back rim)
+    [   # 4 (ID7e), 19 px: edge-on, the lid swings through pointing at the viewer: only its
+        # lit rim and the apron, no face, the box's back rim showing
+        "...OOOOOOOOOO...",  # 13
+        "..OZAHHLLLLZAO..",  # 14 the rim
+        ".OsAAssssssAAfO.",  # 15 the apron
+        ".OOOOOOOOOOOOOO.",  # 16
+    ] + OPEN_CHEST[9:],      # 17 to 31
+    # 5 (ID7e), 21 px: past upright, the inner face one row; 11 to 31
+    OPEN_CHEST[0:4] + OPEN_CHEST[7:],
+    [   # 6, 23 px: past upright, the inner face showing, one row short of open
         "...OOOOOOOOOO...",  # 9
         "..OZAHHLLLLZAO..",  # 10 the rim, the band ends wrapping it
         ".OLbbbbbbbbbbsO.",  # 11 the lip's underside
@@ -292,7 +413,25 @@ BIG_CHEST_LID = [
         ".OLXXXXXXXXXXXsO",  # 18
         ".OLXXXXXXXXXXXsO",  # 19
     ] + OPEN_BIG_CHEST[16:],  # 20 to 31 as the open still
-    [   # 3, 27 px
+    [   # 3 (ID7e), 25 px: nearly upright, the top face two rows
+        ".....OOOOOOO....",  # 7
+        "...OOHHHLLLLOO..",  # 8
+        "..OZAHHLLLLLZAO.",  # 9
+        ".OLZALLLLLbbZAsO",  # 10 the top face, two rows
+        ".ObZAbbbbbbbZAsO",  # 11
+        ".OsAAsssssssAAfO",  # 12 the lid's front
+        ".OOOOOOOOOOOOOOO",  # 13 the lid's lower edge
+    ] + OPEN_BIG_CHEST[10:],  # 14 to 31 as the open still
+    [   # 4 (ID7e), 23 px: edge-on, the dome's crown and rim over the apron
+        ".....OOOOOOO....",  # 9
+        "...OOHHHLLLLOO..",  # 10
+        "..OZAHHLLLLLZAO.",  # 11 the rim
+        ".OsAAsssssssAAfO",  # 12 the apron
+        ".OOOOOOOOOOOOOOO",  # 13
+    ] + OPEN_BIG_CHEST[10:],  # 14 to 31
+    # 5 (ID7e), 25 px: past upright, the inner face one row; 7 to 31
+    OPEN_BIG_CHEST[0:5] + OPEN_BIG_CHEST[8:],
+    [   # 6, 27 px
         ".....OOOOOOO....",  # 5
         "...OOHHLLLLLOO..",  # 6
         "..OZAHLLLLLLZAO.",  # 7 the rim
@@ -303,26 +442,71 @@ BIG_CHEST_LID = [
     ] + OPEN_BIG_CHEST[8:],  # 12 to 31 as the open still
 ]
 
+# ID7e stone lid frames, on the stone grids: the flat slab lifts, tilts, passes edge-on and
+# shows its shaded underside. Closed rows by index (row - 12, big row - 8), open (row - 8, big
+# row - 4).
+EDGE = ".OOOOOOOOOOOOOO."
+BIG_EDGE = ".OOOOOOOOOOOOOOO"
+STONE_LID = [
+    # 1, 21 px: the front lifts, the near slab one row shorter, a one row slit
+    [STONE_CHEST[i] for i in (0, 1, 2, 4, 5, 6, 7, 8, 9, 10)]
+    + [EDGE, ".OLXXXXXXXXXXsO.", OPEN_STONE_CHEST[15]] + STONE_CHEST[12:],
+    # 2, 22 px: tilted back, the slabs short, the back wall and the void under it
+    [STONE_CHEST[i] for i in (0, 1, 2, 4, 6, 8, 9)]
+    + [EDGE, ".OLVVVVVVVVVVsO.",
+       ".OLXXXXXXXXXBsO.", ".OLXXXXXXXXXBsO.", ".OLXXXXXXXXXXsO.", ".OLXXXXXXXXXXsO."]
+    + OPEN_STONE_CHEST[15:],
+    # 3, 21 px: nearly upright, the slab two rows and its front
+    [STONE_CHEST[i] for i in (0, 1, 7, 8, 9)] + [EDGE] + OPEN_STONE_CHEST[9:],
+    # 4, 19 px: edge-on, the rim with its caps and the slab's front only
+    [STONE_CHEST[i] for i in (0, 1, 9)] + [EDGE] + OPEN_STONE_CHEST[9:],
+    # 5, 21 px: past upright, the underside one row
+    OPEN_STONE_CHEST[0:4] + OPEN_STONE_CHEST[7:],
+    # 6, 23 px: the underside three rows (open: five)
+    OPEN_STONE_CHEST[0:4] + [OPEN_STONE_CHEST[i] for i in (5, 6)] + OPEN_STONE_CHEST[7:],
+]
+
+BIG_STONE_LID = [
+    # 1, 25 px
+    [BIG_STONE_CHEST[i] for i in (0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11)]
+    + [BIG_EDGE, ".OLXXXXXXXXXXXsO", OPEN_BIG_STONE_CHEST[16]] + BIG_STONE_CHEST[13:],
+    # 2, 26 px
+    [BIG_STONE_CHEST[i] for i in (0, 1, 2, 5, 8, 9, 10, 11)]
+    + [BIG_EDGE, ".OLVVVVVVVVVVVsO", ".OLXXXXXXXXXXBsO", ".OLXXXXXXXXXXBsO",
+       ".OLXXXXXXXXXXXsO", ".OLXXXXXXXXXXXsO"] + OPEN_BIG_STONE_CHEST[16:],
+    # 3, 25 px
+    [BIG_STONE_CHEST[i] for i in (0, 1, 8, 9, 10, 11)] + [BIG_EDGE] + OPEN_BIG_STONE_CHEST[10:],
+    # 4, 22 px: edge-on
+    [BIG_STONE_CHEST[i] for i in (0, 1, 10)] + [BIG_EDGE] + OPEN_BIG_STONE_CHEST[10:],
+    # 5, 25 px
+    OPEN_BIG_STONE_CHEST[0:4] + [OPEN_BIG_STONE_CHEST[6]] + OPEN_BIG_STONE_CHEST[8:],
+    # 6, 27 px
+    OPEN_BIG_STONE_CHEST[0:4] + [OPEN_BIG_STONE_CHEST[i] for i in (5, 6, 7)]
+    + OPEN_BIG_STONE_CHEST[8:],
+]
+
 # (closed key, open key, closed grid, in-betweens, open grid, the box's first fixed row)
 LIDS = {
     "chest-chest": ("chest-open-chest", CHEST, CHEST_LID, OPEN_CHEST, 25),
     "chest-big-chest": ("chest-open-big-chest", BIG_CHEST, BIG_CHEST_LID, OPEN_BIG_CHEST, 22),
-    "chest-stone-chest": ("chest-open-stone-chest", CHEST, CHEST_LID, OPEN_CHEST, 25),
-    "chest-big-stone-chest": ("chest-open-big-stone-chest", BIG_CHEST, BIG_CHEST_LID,
-                              OPEN_BIG_CHEST, 22),
+    "chest-stone-chest": ("chest-open-stone-chest", STONE_CHEST, STONE_LID, OPEN_STONE_CHEST,
+                          25),
+    "chest-big-stone-chest": ("chest-open-big-stone-chest", BIG_STONE_CHEST, BIG_STONE_LID,
+                              OPEN_BIG_STONE_CHEST, 22),
 }
-# Quick and snappy: each in-between 70 ms, the stills held; closing plays them backwards.
-LID_MS = 70
+# ID7e: six in-betweens of 85 ms, the lid opens in 510 ms; the stills held; closing plays them
+# backwards.
+LID_MS = 85
 
 PIECES = {
     "chest-chest": (CHEST, WOOD),
     "chest-big-chest": (BIG_CHEST, WOOD),
     "chest-open-chest": (OPEN_CHEST, WOOD),
     "chest-open-big-chest": (OPEN_BIG_CHEST, WOOD),
-    "chest-stone-chest": (CHEST, STONE),
-    "chest-big-stone-chest": (BIG_CHEST, STONE),
-    "chest-open-stone-chest": (OPEN_CHEST, STONE),
-    "chest-open-big-stone-chest": (OPEN_BIG_CHEST, STONE),
+    "chest-stone-chest": (STONE_CHEST, STONE),
+    "chest-big-stone-chest": (BIG_STONE_CHEST, STONE),
+    "chest-open-stone-chest": (OPEN_STONE_CHEST, STONE),
+    "chest-open-big-stone-chest": (OPEN_BIG_STONE_CHEST, STONE),
 }
 HEIGHTS = {"chest-chest": 20, "chest-big-chest": 24, "chest-open-chest": 24,
            "chest-open-big-chest": 28}
@@ -382,11 +566,16 @@ def review(built, lay):
             im = tinted(paint, c)
             im.alpha_composite(Image.fromarray(px.to_rgba(trim, pal), "RGBA"))
             opened.append(im)
+    pair = [keg, hk.player()]
+    for c in PAINT_SAMPLES:
+        for n in ("chest-chest", "chest-stone-chest", "chest-big-chest", "chest-big-stone-chest"):
+            pair.append(paint_trim(lay[n], c, pal))
     rows = [[h3.scene(ims, 8, light, "grass", 32)],
             [h3.scene(ims, 3, light, "grass", 12)],
             [h3.scene(ims, 1, grass, "grass", 6), h3.scene(ims, 1, floor, "dirt", 6)],
             [h3.scene(painted, 3, light, "grass", 12), h3.scene(whole, 3, light, "grass", 12)],
-            [h3.scene(opened, 3, light, "grass", 12)]]
+            [h3.scene(opened, 3, light, "grass", 12)],
+            [h3.scene(pair, 3, light, "grass", 12)]]
     pad = 16
     w = max(sum(p.width + pad for p in r) + pad for r in rows)
     h = sum(max(p.height for p in r) + pad for r in rows) + pad
@@ -410,12 +599,14 @@ def lid_frames(n, built, key):
     fr = [h3.build(g, key) for g in grids]
     assert (fr[0] == built[n]).all() and (fr[-1] == built[opened]).all(), n
     tops = [dt.H - len(g) for g in grids]
-    assert tops == sorted(tops, reverse=True) and len(set(tops)) == len(tops), (n, tops)
+    # ID7e: the lid swings, so its top dips at the edge-on frame; steps stay small.
+    assert all(abs(a - b) <= 3 for a, b in zip(tops, tops[1:])), (n, tops)
+    assert all((a != b).any() for a, b in zip(fr, fr[1:])), (n, "two frames the same")
     for i, a in enumerate(fr):
         assert (a[fixed:] == fr[0][fixed:]).all(), (n, i, "the box moved")
         r = a[fixed - 1]
         assert (r == fr[0][fixed - 1]).all() or (r == fr[-1][fixed - 1]).all(), (n, i)
-    return fr, [layers(g, a, key) for g, a in zip(grids, fr)]
+    return fr, [layers(g, a, key) for g, a in zip(grids, fr)], tops
 
 
 def lid_sequence():
@@ -426,7 +617,7 @@ def lid_sequence():
             + [(i, LID_MS) for i in reversed(mids)])
 
 
-def painted(lay, colour, pal):
+def paint_trim(lay, colour, pal):
     paint, trim = lay
     im = tinted(paint, colour)
     im.alpha_composite(Image.fromarray(px.to_rgba(trim, pal), "RGBA"))
@@ -450,7 +641,7 @@ def lid_review(lids, lid_lay):
     # The GIF: the four at 4x beside the player, then the wood chest and big chest painted.
     k = 4
     rows = [[(n, None) for n in lids],
-            [(n, c) for n in ("chest-chest", "chest-big-chest") for c in (0x58A0E8, 0xFFFFFF)]]
+            [(n, c) for c in (0x58A0E8, 0xFFFFFF) for n in lids]]
     frames, durs = [], []
     for i, ms in lid_sequence():
         strips = []
@@ -459,7 +650,7 @@ def lid_review(lids, lid_lay):
             for n, c in row:
                 a = lids[n][i]
                 ims.append(Image.fromarray(px.to_rgba(a, pal), "RGBA") if c is None
-                           else painted(lid_lay[n][i], c, pal))
+                           else paint_trim(lid_lay[n][i], c, pal))
             strips.append(h3.scene(ims, k, light, "grass", 8 * k))
         im = Image.new("RGBA", (max(s.width for s in strips), sum(s.height for s in strips)),
                        light)
@@ -486,7 +677,8 @@ def main():
     lids, lid_lay = {}, {}
     for n in LIDS:
         key = PIECES[n][1]
-        lids[n], lid_lay[n] = lid_frames(n, built, key)
+        lids[n], lid_lay[n], tops = lid_frames(n, built, key)
+        print(n, "tops", tops)
         for i in range(1, len(lids[n]) - 1):
             base = os.path.join(h3.TALL, f"{n}-lid-{i}")
             px.write_indexed(lids[n][i], base + ".png")
