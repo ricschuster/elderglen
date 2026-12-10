@@ -70,11 +70,11 @@ STONE = dict(BASE, **{
 })
 
 TORCH = [  # 11 px: a short stick, an iron cup and a flame
-    ".......R........",  # 21 the tip
-    "......R#R.......",  # 22
-    "......#&#R......",  # 23 a lick on the right
-    ".....R&Y%#......",  # 24 the flame nested: orange round warm round bright round the core
-    ".....#%@Y&......",  # 25 the core low, where the flame leaves the cup
+    "........R.......",  # 21 the main tongue's red tip, leaning right
+    ".......#&#......",  # 22
+    ".....#.&%#......",  # 23 a short lick on the left, no red
+    ".....#&Y%#......",  # 24
+    ".....#@Y%&......",  # 25 the core off centre, low and left, where the flame leaves the cup
     ".....OcaakO.....",  # 26 the iron cup: one lit pixel, the stone 2 line, dark iron right
     "......OakO......",  # 27 the cup tapers onto the stick
     "......O43O......",  # 28 the stick: lit left, shade right
@@ -83,29 +83,38 @@ TORCH = [  # 11 px: a short stick, an iron cup and a flame
     "......OOOO......",  # 31
 ]
 
-CAMPFIRE = [  # 12 px, 16 wide: crossed logs and a fire inside a ring of stones
-    ".......R........",  # 20 the main tongue's tip
-    "......R#R.......",  # 21
-    "......#&#R......",  # 22
-    ".OO..R&%&R...OO.",  # 23 the log ends: an X, its crossing hidden in the fire
-    ".ODtO#%Y%&#OtuO.",  # 24 each log lit on its upper face
-    "..ODtO%@Y%OtuO..",  # 25
-    "...ODte@YetuO...",  # 26 fire light on the logs' inner ends
-    "OOOOOOOOOOOOOOOO",  # 27 the stone ring's top edge
-    "OLBbOLBbOBBbObbO",  # 28 four stones, one lit pixel each, darker to the right
-    "OBBbOBBwOBbwObwO",  # 29
-    "ObbwObbwObwwOwwO",  # 30 each stone darker to its foot
+CAMPFIRE = [  # 12 px, 16 wide: two logs with cut ends, a fire between, a low ring of stones
+    ".........R......",  # 20 the main tongue leans right, red at its tip only
+    "........R#......",  # 21
+    "......#.#&#.....",  # 22 a short lick on the left
+    "......#&#%&#.OO.",  # 23 the right log's cut end, higher
+    ".OO.OO#%&Y%#OH4O",  # 24 end grain lit top left, ringed in outline
+    "OH4ODe#Y@Y%#O43O",  # 25 the left log's cut end, lower; fire light on its body
+    "O43Otu&@YY%edOO.",  # 26 the core low and left of centre
+    ".OOOdeeddOOOddd.",  # 27 embers between the stones; stones with rounded tops
+    "OLBbOOOOOLBbOOO.",  # 28 stones of different heights and widths
+    "OBBbOLBbOBBbObwO",  # 29 each lit top left, darker to the right
+    "ObbwObbwObbwOwwO",  # 30
     "OOOOOOOOOOOOOOOO",  # 31
 ]
 
-# The braziers' fire: one tall middle tongue leaning right, a shorter one each side, the
-# colours nested (orange round warm round bright round the core), red only at the tips.
-FIRE = [
+# The wood brazier's fire: a main tongue leaning right, a shorter lick each side at different
+# heights, red only on the two taller tips, the core low and left of centre.
+FIRE_WOOD = [
+    ".........R......",  # 8
+    "........R#......",  # 9
+    "....R...#&#.....",  # 10
+    "....#&.#%&&#....",  # 11 the right side one smooth slope
+    "...#&%#&Y%%&#...",  # 12
+]
+
+# The stone brazier's fire: the same family, the main tongue left of centre, a taller lick right.
+FIRE_STONE = [
     "........R.......",  # 8
-    ".......R#R......",  # 9
-    ".....R.#&#......",  # 10
-    ".....#R&%&#R....",  # 11
-    "....R&#%Y%&#&R..",  # 12
+    ".......#&R......",  # 9
+    "......#&%#..R...",  # 10
+    ".....#&%Y#.#&...",  # 11
+    "...#.#%YY%&&%#..",  # 12
 ]
 
 # The wood brazier: the cask's dark, fire darkened wood, so the bowl stands apart from the fire.
@@ -117,9 +126,9 @@ DARK = dict(BASE, **{
     "H": ("hair", 4),    # highlight clusters
 })
 
-WOOD_BRAZIER = FIRE + [  # 24 px: a deep wooden bowl of fire with an iron hoop, on a post
-    "..OO#&%YY%&#OO..",  # 13 the back rim's ends, the fire rising from the mouth
-    ".OHd#%Y@@Y%#d3O.",  # 14 the rim's top, the dark inside at each end, the core
+WOOD_BRAZIER = FIRE_WOOD + [  # 24 px: a deep wooden bowl of fire with an iron hoop, on a post
+    "..OO#%Y%YY%&#OO.",  # 13 the back rim's ends, the fire rising from the mouth
+    ".OHd#Y@@Y%%#d3O.",  # 14 the rim's top, the dark inside at each end, the core left
     ".O4HH44444mm32O.",  # 15 the rim band, lit, a highlight cluster
     ".O44mccccaa323O.",  # 16 the hoop: a flat 6 px middle,
     ".Occm4444m3aa3O.",  # 17 the ends 2 and then 1 lower at the sides
@@ -139,26 +148,26 @@ WOOD_BRAZIER = FIRE + [  # 24 px: a deep wooden bowl of fire with an iron hoop, 
     "...OOOOOOOOOOO..",  # 31
 ]
 
-STONE_BRAZIER = FIRE + [  # 24 px: a deep stone bowl of fire on a thick stem and a stepped foot
+STONE_BRAZIER = FIRE_STONE + [  # 24 px: a deep fieldstone fire bowl, a short thick pedestal, a wide foot
     ".OOO#&%YY%&#OOO.",  # 13 the back rim's ends, the fire rising from the mouth
-    "OLBd#%Y@@Y%#dbwO",  # 14 the lip's top, the dark inside at each end, the core
+    "OLBd#Y@YY%%#dbwO",  # 14 the lip's top, the dark inside at each end, the core left
     "OLLBBBBBBBBBbbwO",  # 15 the lip's lit top edge
     "OBBBBBBBBBBbbwwO",  # 16 the lip's face, in front of the bowl
-    ".ObbbbbbbbbbwwO.",  # 17 the shadow under the lip
-    ".OBLLBBBBbbbwbO.",  # 18 a highlight cluster; 2 px form shadow, 1 px reflected light
-    "..OBBBBBbbbwwO..",  # 19
-    "...OwwwwwwwWO...",  # 20 the underside, darker
-    "....OOOOOOOO....",  # 21
-    ".....OwwwWO.....",  # 22 the stem in the bowl's shadow
-    ".....OLBbwO.....",  # 23
-    ".....OLBbwO.....",  # 24
-    ".....OLBbwO.....",  # 25
-    ".....OLBbwO.....",  # 26
-    ".....OLBbwO.....",  # 27
-    "....OOLBbwOO....",  # 28 the foot steps out
-    "...OLLBBBbbwO...",  # 29 the upper step, lit
-    "..OLBBBBBbbbwO..",  # 30 the lower step
-    "..OOOOOOOOOOOO..",  # 31
+    "OwbbbbbbbbbbwwwO",  # 17 the shadow under the lip
+    "OBLLBBBBBBBbbwbO",  # 18 the deep bowl, straight sided, a highlight cluster
+    "OBLBBBbbBBBbbwbO",  # 19 a faint seam between fieldstones (one shade step)
+    "OBBBBBBBBbbbbwbO",  # 20 2 px form shadow, 1 px reflected light
+    ".OBBBbbBBbbbwbO.",  # 21 the bowl curves in, a second seam
+    "..ObbbbbbbbwwO..",  # 22
+    "...OwwwwwwwWO...",  # 23 the underside, darker
+    "....OwwwwwWO....",  # 24 the pedestal, 8 wide, in the bowl's shadow at its top
+    "....OLBBbbwO....",  # 25 short and thick
+    "...OOLBBbbwOO...",  # 26 the foot steps out
+    "..OLLBBBBBbbwO..",  # 27 the foot's lit top
+    ".OLBBBBbbBBbbwO.",  # 28 a wide base, 14 px, narrower than the bowl
+    ".OBBBBBBBBbbwwO.",  # 29
+    ".ObbbbbbbbbwwwO.",  # 30 the base's shaded foot row
+    ".OOOOOOOOOOOOOO.",  # 31
 ]
 
 PIECES = {
