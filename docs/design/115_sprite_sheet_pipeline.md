@@ -3638,3 +3638,8 @@ px player. Materials, paint and trim layers, asserts and the paste kept.
 
 Review: `art-source/build/review/id7-chests.png` (same layout and painted rows as ID7). Asserts
 pass; only the eight chest cells of `placed-decor-tall.png` changed against HEAD.
+
+**Owner ask (2026-12-10): a lid opening animation.** After the ID7c redraw the owner asked for
+another strict review and to see the lid open: frames between the closed and the open still for
+each chest, shown as a review animation, played in game when a chest is opened (and backwards
+when it closes) in the wiring package.
