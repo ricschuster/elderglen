@@ -3696,3 +3696,44 @@ chest painted blue and white) and `art-source/build/review/id7-lid-frames.png` (
   body that survives the paint (the paint layer keeps the block seams and texture as grey
   steps), and their own trim and feet, as the reference's stone chest has (own drawing, nothing
   copied).
+
+**ID7e own stone look and slower lid (2026-12-10).** Both owner asks from the ID7d look, in
+`art-source/decor/hand_id7.py`, plus the owner's mid-package note to look at the stone's shape.
+
+- Stone shape: the two stone chests and their open stills have their own grids
+  (`STONE_CHEST`, `BIG_STONE_CHEST`, `OPEN_STONE_CHEST`, `OPEN_BIG_STONE_CHEST`): a squared
+  block, flat top and square corners, straight sides, no rounded lid or dome. Sizes kept (20 x
+  14 and 24 x 15, open 24 and 28), lock in the middle front, feet on row 31.
+- Stone texture: the lid is pale cut slabs (`wool` 4, lit `wool` 5) with a seam across and
+  staggered upright seams (`m`, `wool` 3) and one chipped stone; the box below the seam is rough
+  rubble (`wool` 3 base, `c` chips `wool` 2, `p` pale flecks `wool` 4); a dark plinth (`wool` 1)
+  at the foot. The open slab's underside is shaded (`wool` 2 and 1) with its seams in the darker
+  step. `m`, `c` and `p` are body characters with their own paint greys (190, 150, 230 beside
+  the lit 236 and base 204), so the slabs and rubble stay as grey steps under every paint colour.
+- Stone trim: no iron bands. Brass corner caps on the lid's top corners, the slab's front
+  ends, the hinge line and the open front rim; stubby feet at the corners under the plinth,
+  brass capped; the brass lock as wood. Wood chests unchanged.
+- Lid frames: six in-betweens per chest (`CHEST_LID`, `BIG_CHEST_LID`, `STONE_LID`,
+  `BIG_STONE_LID`), stone on its own grids: 1 the front lifts over a slit, 2 tilted back over
+  the back wall and the void, 3 nearly upright (top face two rows and the front), 4 edge-on (the
+  lid swings through pointing at the viewer: only the lit rim and the front, the box's back rim
+  showing), 5 past upright with the inner face one row, 6 the inner face one row short of open.
+  ID7d frames 1, 2 and 3 are the new 1, 2 and 6. The sprite top per frame (chest, closed to
+  open): 12, 11, 10, 11, 13, 11, 9, 8; big chest 8, 7, 6, 7, 9, 7, 5, 4; big stone 8, 7, 6, 7,
+  10, 7, 5, 4. The assert on a top that only rises is replaced by steps of at most three rows and
+  no two frames alike; frame 0 and the last equal the stills, the box below the seam never moves,
+  and every frame has paint and trim layers by the same rule and asserts.
+- Timing: 85 ms per in-between, the lid opens in 510 ms; the stills held; closing plays 6 to 1.
+- Export: `art-source/decor/tall/<key>-lid-<n>.png` with `-paint` and `-trim`, n 1 to 6 (no old
+  file to delete: 1 to 3 are rewritten). Planned cell names unchanged (`chest-lid-<id>-<n>`, n
+  now 1 to 6). Only the four stone cells of `placed-decor-tall.png` changed against HEAD.
+- Judgement calls: the edge-on frame is the shortest, so the lid dips and rises again, as a lid
+  hinged at the back looks from above when it points at the viewer; a tall edge-on lid would
+  read as a third face. The stone keeps the shared outline and `wool` family (passed in ID7d);
+  brass on both stone chests (the owner's note asked for metal caps on the big one). One look
+  cycle at 8x, 3x and 1x passed: painted side by side, the squared outline, slab seams, rubble
+  and brass feet tell stone from wood in all six colours.
+
+Review: `art-source/build/review/id7-chests.png` (a new last row: wood chest, stone chest, big
+chest, big stone chest painted in each of the six colours), `id7-lid.gif` (the painted row now
+the four in blue then in white) and `id7-lid-frames.png` (eight frames a row).

@@ -4,7 +4,8 @@ ID7c (owner ruling 2026-12-10): upright boxes seen from above at an angle, the l
 the upper part, the bands the full height, the lock in the middle of the front. Chest 20 tall and
 14 wide, big chest 24 and 15 (a fuller rounded lid, small feet), open chest 24 and open big chest
 28 (the same box, the lid raised up behind showing its inner face in shade, a dark inside); feet
-on row 31 of a 16x32 cell. The four stone chests are the same grids in another KEY (a recolour). This
+on row 31 of a 16x32 cell. ID7e: the four stone chests have their own grids (a squared block,
+cut slabs, rubble, a plinth on brass capped feet), so stone reads as stone when painted. This
 pass finishes them by hand in the IR16b1 method: one character per pixel in each GRID, each KEY
 maps a character to a (ramp, step) of the home palette, '.' is index 0.
 
@@ -21,9 +22,9 @@ class, each piece also gets:
 Writes `art-source/decor/tall/<key>.png` and the two layers for the eight, and pastes only the
 eight still cells into `art/placed/placed-decor-tall.png` (every other cell untouched).
 
-ID7d lid frames: for the chest and the big chest (wood and stone), three in-betweens from the
-closed still to the open still (`LIDS`), each with its paint and trim layers, written as
-`art-source/decor/tall/<key>-lid-<n>.png` (n 1 to 3, `<key>` the closed still's) plus `-paint`
+ID7d and ID7e lid frames: for the chest and the big chest (wood and stone), six in-betweens from
+the closed still to the open still (`LIDS`), each with its paint and trim layers, written as
+`art-source/decor/tall/<key>-lid-<n>.png` (n 1 to 6, `<key>` the closed still's) plus `-paint`
 and `-trim`. Not added to the sheet: that needs the sheet json and its test to grow, left to the
 wiring package. Each in-between plays `LID_MS`, the stills are held; closing plays them backwards.
 
@@ -33,10 +34,11 @@ wiring package. Each in-between plays `LID_MS`, the stills are held; closing pla
 eight at 8x on a light floor, then at 3x, then at 1x on grass and on a wood floor, every sprite
 on the game's ground shadow; then a 3x row of the wood chest and big chest painted in six colours
 (paint multiplied by the colour, trim on top) beside the same six as a whole picture tint; then
-a 3x row of the four open chests painted in the six colours. It also renders
+a 3x row of the four open chests painted in the six colours; then a 3x row of the wood chest,
+stone chest, big chest and big stone chest side by side in each of the six. It also renders
 `art-source/build/review/id7-lid-frames.png` (every lid frame at 8x, one row per chest) and
 `id7-lid.gif` (the four opening, held open, closing, held closed at real timing, beside the
-player at 4x, and a row of the wood chest and big chest painted blue and white).
+player at 4x, and a row of the four painted blue, then the four painted white).
 """
 import os
 import sys
