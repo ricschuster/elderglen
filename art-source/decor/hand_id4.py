@@ -54,10 +54,10 @@ TORCH = [
         23: "......#&%#......",
         25: ".....#Y@%&......",
     },
-    {  # 2 it ducks a row; the left lick stands up, lower, with a red tip
+    {  # 2 it ducks a row; the left lick stands up, lower and dark
         21: "................",
         22: "........R.......",
-        23: ".....R.#&#......",
+        23: ".....#.#&#......",
         24: ".....#&%Y#......",
     },
     {  # 3 the tongue swings back to the middle, the lick merges
@@ -101,68 +101,70 @@ CAMPFIRE = [
         22: ".......#&#......",
         27: ".OOOdeeedOOOddd.",
     },
-    {  # 5 a flick up with licks both sides
+    {  # 5 a flick up with licks both sides, red only on the right one
         20: "........R.......",
         21: "........#&R.....",
-        22: "......R.#%#.....",
+        22: "......#.#%#.....",
     },
 ]
 
 FIRE_WOOD = [
-    {  # 1 the tongue sways left and stretches; the left lick sinks
-        7: "........R.......",
-        8: "........#.......",
-        9: ".......#&R......",
-        10: ".......#%&#.....",
-        11: "....R.#&%&&#....",
+    {  # 1 the tongue sways left and stretches; the left lick sinks to a stub, no red
+        7: ".......R........",
+        8: ".......#........",
+        9: ".......#&.......",
+        10: "......#%&#......",
+        11: "....#.#&%&#.....",
     },
-    {  # 2 short; the left lick goes wide and low, a red lick on the right, the core spreads
+    {  # 2 shorter, leaning right; a low dark stub on the left, the core spreads
         8: "................",
         9: ".........R......",
-        10: "........#&#.R...",
-        11: "...R#%.#%&&#&...",
+        10: "........#&#.....",
+        11: "...#...#%&&#....",
         14: ".OHd#@@YY%%#d3O.",
     },
-    {  # 3 tall and leaning right, red on both tips
-        7: "..........R.....",
-        8: ".........R#.....",
-        9: "........#&#.....",
+    {  # 3 leaning right, one red tip; the left lick low and dark
+        8: "..........R.....",
+        9: ".........#&.....",
+        10: "........#&%#....",
         11: "....#&.#%Y&#....",
     },
-    {  # 4 low and broad
+    {  # 4 low and broad, the tongue left of centre
         8: "................",
-        9: "........R.......",
-        10: ".....R..#&#.....",
+        9: "................",
+        10: ".......R........",
+        11: ".....#&#%&#.#...",
         12: "...#&%#&Y%&&#...",
     },
 ]
 
 FIRE_STONE = [
-    {  # 1 the tongue stretches up, the right lick leans out
+    {  # 1 the tongue stretches up, the right lick drops to a dark stub
         7: ".......R........",
         8: ".......#........",
         9: "......#&#.......",
-        10: "......#&%#...R..",
+        10: "......#&%#......",
         11: ".....#&%Y#..#&..",
     },
-    {  # 2 the main tongue ducks, the right lick takes over; the far left tip reddens
-        8: "...........R....",
-        9: "........R..#....",
-        10: ".......#&#.#&...",
-        12: "...R.#%YY%&&%#..",
+    {  # 2 the main tongue ducks, the right lick takes over and carries the red
+        8: "................",
+        9: "...........R....",
+        10: "........#..#&...",
+        11: ".....#&%&#.#&...",
+        12: ".....#%YY%&&%#..",
         14: "OLBd#@YYY%%#dbwO",
     },
-    {  # 3 a lean right, the two tongues touch
+    {  # 3 a lean right, the two tongues touch; red on the main tip only
         8: ".........R......",
         9: "........#&......",
-        10: ".......#&%#.R...",
+        10: ".......#&%#.#...",
         11: ".....#&%Y%##&...",
     },
-    {  # 4 low; both licks small
+    {  # 4 low; the right lick small and dark
         8: "................",
         9: ".......R........",
         10: "......#&#.......",
-        11: ".....#&%Y#.R&...",
+        11: ".....#&%Y#.#&...",
     },
 ]
 
@@ -174,7 +176,7 @@ PIECES = {
     "torch": ("light-torch", TORCH, [0, 1, 4, 3, 2, 3], [120, 90, 140, 80, 110, 100], None),
     "campfire": ("light-campfire", CAMPFIRE, [0, 3, 1, 5, 2, 4, 1],
                  [130, 90, 110, 80, 150, 100, 90], ([(8, 18), (10, 19)], 700)),
-    "wood-brazier": ("light-wood-brazier", FIRE_WOOD, [0, 2, 4, 1, 3, 1],
+    "wood-brazier": ("light-wood-brazier", FIRE_WOOD, [0, 2, 4, 3, 1, 3],
                      [110, 140, 90, 120, 80, 130], ([(9, 6), (5, 8)], 900)),
     "stone-brazier": ("light-stone-brazier", FIRE_STONE, [0, 4, 2, 3, 1, 2],
                       [140, 80, 120, 100, 90, 160], ([(8, 6), (12, 8)], 1100)),

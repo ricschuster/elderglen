@@ -3348,14 +3348,14 @@ frame goes back to a symmetric crown (ID3b).
 | --- | --- | --- | --- | --- | --- |
 | torch | 5 | 0 1 4 3 2 3 | 120 90 140 80 110 100 | 640 ms | none |
 | campfire | 6 | 0 3 1 5 2 4 1 | 130 90 110 80 150 100 90 | 750 ms | one every 700 ms |
-| wood brazier | 5 | 0 2 4 1 3 1 | 110 140 90 120 80 130 | 670 ms | one every 900 ms |
+| wood brazier | 5 | 0 2 4 3 1 3 | 110 140 90 120 80 130 | 670 ms | one every 900 ms |
 | stone brazier | 5 | 0 4 2 3 1 2 | 140 80 120 100 90 160 | 690 ms | one every 1100 ms |
 
 Frames per piece: the torch leans and stretches, ducks with a low left lick, swings to the
 middle, flicks tall and thin; the campfire stretches with a lick peeling right, ducks with the
 core sliding right, leans hard over the right log, breathes low with the embers flaring, flicks
-up with licks both sides; the wood brazier sways left and tall, goes short and wide with a red
-lick on the right, leans right with two red tips, settles low and broad; the stone brazier
+up with licks both sides; the wood brazier sways left and tall, goes short and leans right with a
+low dark stub on the left, leans further right with one red tip, settles low and broad; the stone brazier
 stretches with the right lick leaning out, hands over to the right lick, leans so the two
 tongues touch, settles low. Timing is fast and uneven (80 to 160 ms, no two pieces share an
 order or a loop length), so it reads as fire, not a pulse; the tile hash adds each placed
@@ -3375,3 +3375,21 @@ a light floor, each on its own tile phase at real timing, and a 1x strip on gras
 pass after the 8x look: three frames still read as crowns (two or three tips at one height: the
 torch's frame 2, the campfire's frame 2, the wood brazier's frame 2); each now has one tip lower
 than the other.
+
+**ID4a review (2026-12-10)**, an independent strict review stepping through each loop in play order
+(text strips of the flame rows, the 8x frame sheet), two look and fix cycles in `hand_id4.py`. Frame
+0 is still the approved still in every piece; only flame pixels move (the asserts hold); timing
+stays 80 to 160 ms; the sparks are 1 px gold and read at 1x as a brief twinkle.
+
+- Wood brazier: most frames still read as crowns, a separate 1 px red dot on two or three peaks
+  across the top (frames 1, 2 and 3). Now each frame has one red tip, on the main tongue; the side
+  licks end in the deep warm step (`#`) and sit low; frame 4 (low and broad) gained a small dark
+  lick on the right so it is no longer a symmetric dome, and its red tip sits on a dark pixel. Play
+  order 0 2 4 3 1 3 (was 0 2 4 1 3 1), so the top no longer jumps three rows from frame 4 to 1.
+- Stone brazier: the same crown read in frames 2 and 3 (red on the far left, the middle and the
+  right lick). Now one red tip per frame, the right lick dark except in frame 2, where it takes
+  over from the ducked main tongue; the left stub is gone from frame 2.
+- Campfire: good apart from frame 5, which had three red tips (both licks and the tongue); the
+  left lick is now dark.
+- Torch: good apart from frame 2, where the left lick and the tongue showed two red tips side by
+  side (a small crown); the lick is now dark.
