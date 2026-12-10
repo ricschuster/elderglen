@@ -39,6 +39,7 @@ LOOM_KEY = dict(b1.HONEY, **{
     "b": ("siding", 4),  # shade
     "x": ("siding", 3),  # form shadow, inner leg faces
     "L": ("linen", 3),   # warp threads, lit
+    "d": ("timber", 1),  # the dark gaps between the warp threads
     "l": ("linen", 2),   # warp in the beam's shadow
     "R": ("cloth", 4),   # the cloth, lit
     "r": ("cloth", 3),   # the cloth, base
@@ -63,10 +64,14 @@ RECYCLE_KEY = dict(b1.HONEY, **{
     "s": ("sage", 2),    # shade
     "z": ("sage", 1),    # form shadow, underside
     "d": ("trim", 1),    # the dark mouth
-    "D": ("trim", 3),    # scraps faintly seen in the mouth
+    "G": ("amber", 3),   # an amber bottle poking out, lit
+    "g": ("amber", 2),   # the bottle in shade
+    "q": ("amber", 1),   # the bottle's neck in shadow
+    "L": ("linen", 3),   # a paper corner poking out
+    "l": ("linen", 2),   # the paper in shade
 })
 
-# Preserves jar: clear glass, round fruit in dark syrup, a red cloth lid tied with string, on a
+# Preserves jar: clear glass, round fruit in golden syrup, a red cloth lid tied with string, on a
 # light pine crate on the `dirt` ramp.
 JAR_KEY = dict(b1.HONEY, **{
     "G": ("glass", 3),   # glass highlight streak
@@ -96,13 +101,13 @@ LOOM = [BLANK] * 6 + [
     ".OOOOOOOOOOOOOO.",  # 6  the top beam, rounded ends
     "OWWWBBBBBBBBBBbO",  # 7  lit top, highlight cluster upper left
     "ObbbLbLbLbLbbbxO",  # 8  the warp wound over the beam
-    "OWbOLOLOLOLOObxO",  # 9
-    "OWbOl.l.l.l.ObxO",  # 10 the warp in the beam's shadow, open between the threads
-    "OBbOL.L.L.l.ObxO",  # 11
-    "OBbOL.L.L.l.ObxO",  # 12
-    "OBbOL.L.L.l.ObxO",  # 13
-    "OBbOL.L.L.l.ObxO",  # 14
-    "OBbOL.L.L.l.ObxO",  # 15
+    "OWbOldldldldObxO",  # 9  the warp in the beam's shadow, dark gaps between the threads
+    "OWbOLdLdLdldObxO",  # 10 separate threads, thread, gap, thread, the full height
+    "OBbOLdLdLdldObxO",  # 11
+    "OBbOLdLdLdldObxO",  # 12
+    "OBbOLdWBBbldObxO",  # 13 the shuttle lying in the shed, a lit stick
+    "OBbOLdLdLdldObxO",  # 14
+    "OBbOLdLdLdldObxO",  # 15
     "OBbOOOOOOOOOObxO",  # 16
     "OBbOWWBBBBBbObxO",  # 17 the beater bar
     "OBbOOOOOOOOOObxO",  # 18
@@ -122,26 +127,26 @@ LOOM = [BLANK] * 6 + [
 ]
 
 DEHYDRATOR = [BLANK] * 2 + [
-    "...OOOOOOOOOO...",  # 2  the vented cap
-    "..OWWWBBBBBBbO..",  # 3  lit top, highlight cluster
-    ".OWBxBBxBBxBbxO.",  # 4  three vent slots
-    "OOOOOOOOOOOOOOOO",  # 5  the eave
-    ".ObbbbbbbbbbbxO.",  # 6  shadow under the eave
-    ".OWxBBBBBBBxbxO.",  # 7  the door's top rail; door gaps as shade, not a frame
-    ".OWxWWBBBBBxbxO.",  # 8  louvre one: lit slat edge
-    ".OBabbbbbbbxbxO.",  # 9  the slat face, an iron hinge
-    ".OBxxfxxxxxxbxO.",  # 10 the gap, dried fruit glimpsed inside
-    ".OBxWBBBBBBxbxO.",  # 11 louvre two
-    ".OBxbbbbbbbxbxO.",  # 12
-    ".OBxxxxxxfxxbxO.",  # 13
-    ".OBxBBBBBBBxbxO.",  # 14 louvre three
-    ".OBxbbbbbbcxbxO.",  # 15 the iron knob
-    ".OBxxxxxxxaxbxO.",  # 16
-    ".OBxBBBBBBBxbxO.",  # 17 louvre four
-    ".OBabbbbbbbxbxO.",  # 18 the lower hinge
-    ".OBxxxfxxxxxbxO.",  # 19
-    ".OBxBBBBBBbxbxO.",  # 20 the bottom rail
-    ".OBxBBBBBbbxbxO.",  # 21
+    "...OOOOOOOOOO...",  # 2  the vented cap, a low hip
+    "..OWWWBBBBBbxO..",  # 3  lit top left, shading to the right
+    ".OWBOBBOBbObxxO.",  # 4  three vent slots
+    "OWWBBBBBBBBbbxxO",  # 5  the eave's front edge, lit on the left
+    "OOxxxxxxxxxxxxOO",  # 6  the eave's underside, its shadow on the body
+    ".OWxWWWWWWbxbxO.",  # 7  the door's top rail, lit; door edges as gaps
+    ".OWaBxxxxxbxbxO.",  # 8  louvres: a dark gap, a lit slat edge, the slat face
+    ".OWxBWWWWBbxbxO.",  # 9
+    ".OBxBbbbbbbxbxO.",  # 10
+    ".OBxBxfxxxbxbxO.",  # 11 dried fruit on the trays inside
+    ".OBxBWWWWBbxbxO.",  # 12
+    ".OBxBbbbbbbcbxO.",  # 13 the iron knob on the door's right stile
+    ".OBxBffxfxbabxO.",  # 14 a drying tray of fruit slices
+    ".OBxBWWWWBbxbxO.",  # 15
+    ".OBxBbbbbbbxbxO.",  # 16
+    ".OBaBxxxfxbxbxO.",  # 17 the lower hinge
+    ".OBxBWWWWBbxbxO.",  # 18
+    ".OBxBbbbbbbxbxO.",  # 19
+    ".OBxBxxxxxbxbxO.",  # 20
+    ".OBxBBBBBbbxbxO.",  # 21 the bottom rail
     ".OBbbbbbbbbbbxO.",  # 22
     ".OWBBBBBBBBBbxO.",  # 23 the base rail, lit
     ".OxxxxxxxxxxxxO.",  # 24 the underside, darker
@@ -162,13 +167,13 @@ RECYCLER = [BLANK] * 10 + [
     ".OOOOOOOOOOOaOO.",  # 14
     ".OHHHHHHHSScakO.",  # 15 lit top edge, the lever's iron collar
     ".OHSSSSSSSSSszO.",  # 16 highlight cluster; the right side in shade
-    ".OSOOOOOOOOOszO.",  # 17 the wide mouth
-    ".OSOdddddddOszO.",  # 18 dark inside
-    ".OSOddDDdddOszO.",  # 19 a scrap faintly seen
-    ".OSOOOOOOOOOszO.",  # 20
-    ".OSHHHHHHHHSszO.",  # 21 the mouth's lit lip
-    ".OSssssssssSszO.",  # 22 its shadow on the box
-    ".OSSSSSSSSSSszO.",  # 23
+    ".OSzzzzzzzzzszO.",  # 17 the hood's shadow over the mouth, no framed screen
+    ".OSdddddddddszO.",  # 18 the mouth, dark and deep
+    ".OSdddGdddddszO.",  # 19 an amber bottle sliding out, its neck first
+    ".OSddGgdLLldszO.",  # 20 a paper sheet spilling over
+    ".OHHGgHHLLlHszO.",  # 21 the chute lip, lit, the scraps hanging over it
+    ".OzkqzzzzLlzszO.",  # 22 the lip's shadow on the box
+    ".OSSSSSSSSlSszO.",  # 23 the paper's corner hanging down
     ".OSSSSSSSSSSszO.",  # 24
     ".OSSSSSSSSSSszO.",  # 25
     ".OzzzzzzzzzzzzO.",  # 26 the underside, darker
@@ -186,14 +191,14 @@ PRESERVES_JAR = [BLANK] * 6 + [
     "..OCCpCCpCCppO..",  # 9  the cloth skirt in folds
     ".OOOOOOOOOOOOOO.",  # 10
     ".OGGggggggggqgO.",  # 11 headspace: clear glass
-    ".OGYFfyyFfyyqgO.",  # 12 round red fruit lit upper left, golden syrup between
-    ".OGFffrFffryqgO.",  # 13
-    ".OGffrrffrryqgO.",  # 14
-    ".OGYrryyrryyqgO.",  # 15
-    ".OGfryFfyyFfqgO.",  # 16 the next layer, staggered
-    ".OGrrFffrFffqgO.",  # 17
-    ".OGyyffrrffrqgO.",  # 18
-    ".OgyyyrryyrrqgO.",  # 19 the glass darker at its foot
+    ".OGYFFfyyyyyqgO.",  # 12 fewer, larger fruit: three round fruit lit upper left, golden syrup
+    ".OGFFffyyFFyqgO.",  # 13
+    ".OGffrryFFffqgO.",  # 14
+    ".OGYrryyffrFqgO.",  # 15
+    ".OGyyyyyyrryqgO.",  # 16
+    ".OGYyFFfyyyyqgO.",  # 17 the third fruit, lower and staggered
+    ".OGyFFffryyyqgO.",  # 18
+    ".OgyyrrryyyyqgO.",  # 19 the glass darker at its foot
     ".OgyyyyyyyyyqqO.",  # 20
     "..OggggggggqqO..",  # 21 the jar's base
     "OOOOOOOOOOOOOOOO",  # 22 the pine crate
