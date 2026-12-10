@@ -58,13 +58,17 @@ IRON = dict(LIGHT, **{
     "C": ("silver", 4),  # a glint
 })
 
-# The rod: grey green glass balls on `silver`, a stand in the cask's dark wood.
+# The rod: grey green glass balls on `sage` (ID5b: on `silver` they read as the iron lamp's
+# metal or as stone), an iron spike and rod on `silver`, a stand in the cask's dark wood.
 ROD = {
     "O": ("timber", 0),
-    "N": ("silver", 1),  # form shadow
-    "n": ("silver", 2),  # shade, reflected light
-    "M": ("silver", 3),  # base, grey green
-    "L": ("silver", 4),  # lit
+    "N": ("sage", 1),    # glass, form shadow
+    "n": ("sage", 2),    # glass, shade, reflected light
+    "M": ("sage", 3),    # glass base, grey green
+    "L": ("sage", 4),    # glass, lit
+    "k": ("silver", 1),  # iron in shade
+    "r": ("silver", 2),  # iron rod
+    "R": ("silver", 4),  # iron rod, lit
     "S": ("silver", 5),  # the spike's lit edge
     "W": ("cream", 4),   # the glass glint, one hard pixel
     "E": ("hair", 5),    # stand, lit edge
@@ -73,13 +77,13 @@ ROD = {
     "b": ("hair", 2),    # stand form shadow
 }
 
-# The gourd: a `wall` rind, a green stem, a face of light (edge `wall` 5, body, gold core).
+# The gourd: a deep `wall` rind, a green stem, a face of light (edge `wall` 5, body, gold core).
 GOURD = {
     "O": ("timber", 0),
-    "G": ("wall", 4),    # lit rind
-    "g": ("wall", 3),    # base rind
-    "q": ("wall", 2),    # shade, rib grooves
-    "Q": ("wall", 1),    # form shadow, the underside
+    "G": ("wall", 3),    # lit rind (ID5b: one step down so the glowing face stands out)
+    "g": ("wall", 2),    # base rind, a deep burnt orange
+    "q": ("wall", 1),    # shade, rib grooves
+    "Q": ("wall", 0),    # form shadow, the underside
     "S": ("crop", 4),    # stem, lit
     "s": ("crop", 2),    # stem
     "y": ("wall", 5),    # face, the glow's deepest warm step (its edge)
@@ -157,16 +161,16 @@ IRON_LAMP = [  # 32 px: a tapered lantern in a thin iron frame under a pointed c
     "...OOOOOOOOOO...",  # 31
 ]
 
-LIGHTNING_ROD = [  # 30 px: a spike, three glass balls growing downwards on a rod, a wooden stand
-    ".......OO.......",  # 2 the spike
-    "......OSnO......",  # 3
-    "......OLnO......",  # 4
+LIGHTNING_ROD = [  # 30 px: an iron spike and rod, three sage glass balls, a wooden stand
+    ".......OO.......",  # 2 the spike, iron
+    "......OSrO......",  # 3
+    "......ORrO......",  # 4
     "......OOOO......",  # 5 the small ball
     ".....OLWMnO.....",  # 6 one hard white glint: glass
     ".....OMMnNO.....",  # 7
     ".....OMnNnO.....",  # 8 reflected light low right
     "......OOOO......",  # 9
-    "......OLnO......",  # 10 the rod
+    "......ORrO......",  # 10 the iron rod
     "......OOOO......",  # 11 the middle ball
     ".....OMLMnO.....",  # 12
     "....OLWLMnNO....",  # 13 the glint top left, a lit halo round it
@@ -174,7 +178,7 @@ LIGHTNING_ROD = [  # 30 px: a spike, three glass balls growing downwards on a ro
     "....OMMnNMnO....",  # 15 a light crescent low right: glass, not a pea
     ".....OnNMnO.....",  # 16
     "......OOOO......",  # 17
-    "......OLnO......",  # 18 the rod
+    "......ORrO......",  # 18 the rod
     ".....OOOOOO.....",  # 19 the big ball
     "....OMLLMMnO....",  # 20
     "...OLLWLMMnNO...",  # 21 the glint, a small lit halo
@@ -182,29 +186,29 @@ LIGHTNING_ROD = [  # 30 px: a spike, three glass balls growing downwards on a ro
     "...OMMMnNNMnO...",  # 23 the form shadow, light gathered low right, the rim
     "....OMnNNMnO....",  # 24 the crescent continues: glass, not a pea
     ".....OOOOOO.....",  # 25
-    "......OnNO......",  # 26 the rod in the ball's shadow
-    "......OLnO......",  # 27
-    "....OOOOOOOO....",  # 28 the stand
-    "...OEDDDDddbO...",  # 29 the plank, lit top left
-    "...ODbO..ODbO...",  # 30 two legs
-    "...OOOO..OOOO...",  # 31
+    "......OrkO......",  # 26 the rod in the ball's shadow
+    "..OOOOOOOOOOOO..",  # 27 the stand: a stout block, wider than the big ball
+    "..OEEEEDDDDdbO..",  # 28 its lit top, seen a little from above
+    "..ODDbDDDDddbO..",  # 29 its face, a grain mark
+    "..ODdOOOOOODbO..",  # 30 two thick legs, the underside between them
+    "..OOOO....OOOO..",  # 31
 ]
 
-GOURD_LANTERN = [  # 14 px, 16 wide: a squat ribbed gourd, a carved glowing face, a curled stem
-    "........OOOO....",  # 18 the stem curls over to the right
-    ".......OSssO....",  # 19
-    "..OOOOOOSsOsOO..",  # 20 its tip drops back to the rind
-    ".OGGGgggqqgggqO.",  # 21 a hollow round the stem
-    "OGGGqGgggggqgqqO",  # 22 rib grooves
-    "OGGGygggggggyqqO",  # 23 the eyes: triangles
-    "OGGyYygggggyYyqO",  # 24
-    "OGggggggyygggqqO",  # 25 the nose
-    "OggygggggggggyqO",  # 26 the lit side ends above the middle the grin's corners
-    "OggyYgY@@YgYyqqO",  # 27 two teeth, the core in the middle
-    "OgggyyYYYYyyqqqO",  # 28
+GOURD_LANTERN = [  # 14 px, 16 wide: a squat ribbed gourd, our own happy face, a curled stem
+    "......OOOO......",  # 18 the stem rises left of centre and hooks over to the right
+    ".....OSsssO.....",  # 19
+    "..OOOOSsOsOOOO..",  # 20 the hook's tip drops past the hole
+    ".OGGGqSsgqsgqqO.",  # 21 a hollow round the stem, the tendril curls onto the rind
+    "OGGGGqgggggsgqqO",  # 22 rib grooves near the stem
+    "OGGGqggggggggqqO",  # 23
+    "OGGyYyggggyYyqqO",  # 24 the eyes: arches, a happy squint (not triangles)
+    "OGGYgYggggYgYqqO",  # 25
+    "OGggggggggggggqO",  # 26 the lit side ends above the middle
+    "OggYgggggggggYqO",  # 27 the smile's corners
+    "OgggyYY@@YYyqqqO",  # 28 a soft toothless smile, the core low in the middle
     "OqgqgggggggqqqQO",  # 29 rib grooves, darker to the right
     ".OgqgggggggqqQO.",  # 30 the underside
-    "...OOOOOOOOOO...",  # 31
+    "..OOOOOOOOOOOO..",  # 31 closed under the corners
 ]
 
 PIECES = {

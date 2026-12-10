@@ -3458,3 +3458,23 @@ ground shadow).
 - Rod: the balls read as grey pebbles. Each gained one hard white glint with a lit halo (in place
   of a large lit area) and the light crescent low right.
 - Gourd: the lit left edge ran the full height as a flat band; it now ends above the middle.
+
+**ID5b review and fixes (2026-12-10)**, an independent strict review at 8x, 3x and 1x against
+the batch 1 and keg bar, two look and fix cycles in `hand_id5.py`:
+
+- Wood lamp post: verdict good (clean cap, eave and tray, lit left, closed outline); unchanged.
+- Iron lamp post: verdict good; blue grey iron with hard glints, never stone. The pair holds as
+  a family (same height, the same glass and flame, own caps and lantern shapes); unchanged.
+- Lightning rod: the balls shared the iron's `silver` ramp, so glass and iron mixed and the balls
+  read as stone beads. The balls are now `sage` glass (1 to 4, the `cream` 4 glint kept); the
+  spike and rod stay `silver` iron (new keys `r R k`). The plank and 1 px legs read as a toy
+  bench: the stand is now a stout block wider than the big ball (a lit top, a face with a grain
+  mark, two 2 px legs, a closed underside). The rod under the big ball went from 2 rows to 1;
+  ball sizes and the total of 30 are kept.
+- Gourd lantern: the triangle eyes and toothy grin read as a generic Halloween pumpkin. Now our
+  own face: two happy arched eyes and a soft toothless smile, the core low in the middle. The
+  pale face on a bright rind faded at 1x, so the rind went one `wall` step deeper (3 lit, 2 base,
+  1 shade, 0 form shadow), a burnt orange that makes the glow pop. The stem now rises left of
+  centre and hooks over, its tip curling onto the rind (about twice the green at 1x). The bottom
+  outline was open under both corners; now closed.
+- Flame and face characters unchanged: `f g h Y @` on the lamps, `y Y @` on the gourd.
