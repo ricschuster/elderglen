@@ -216,6 +216,23 @@ describe("art/ sheets", () => {
   });
 });
 
+describe("the decor sheets (ID2)", () => {
+  const read = (n: string) =>
+    JSON.parse(readFileSync(`art/placed/${n}.json`, "utf8")) as {
+      cell: number[];
+      names: string[];
+    };
+  it("flat pieces are 16 by 16, standing pieces are tall or wide", () => {
+    expect(read("placed-decor").cell).toEqual([16, 16]);
+    expect(read("placed-decor").names).toHaveLength(12);
+    expect(read("placed-decor-tall").cell).toEqual([16, 32]);
+    expect(read("placed-decor-tall").names).toHaveLength(20);
+    expect(read("placed-decor-bird").cell).toEqual([16, 48]);
+    expect(read("placed-decor-wide").cell).toEqual([32, 32]);
+    expect(read("placed-decor-wide").names).toHaveLength(4);
+  });
+});
+
 describe("fitSize", () => {
   it("keeps a square picture square and fits a tall one to the height", () => {
     expect(fitSize(16, 16, 54)).toEqual({ w: 54, h: 54 });

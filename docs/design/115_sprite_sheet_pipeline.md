@@ -3179,3 +3179,235 @@ to the game: `EXPORT` in `shapes_ir16w.py` now lists all 17 tall machines, so
 `art/placed/placed-machines-working.png` and `src/content/machine-loops.json` carry the loom,
 dehydrator, recycler and preserves jar too (129 frames). `tests/machineloop.test.ts` lists the
 17. Every tall machine now has its finished still and its working loop.
+
+## Package ID1 (2026-12-10): decor shapes
+
+A quick shape round before any finish work, in the IR16a method: the 25 standing decor pieces
+of `art/placed/placed-decor.json` as blockouts in one sheet, judged in one look. Each is a hand
+drawn character grid (one character per pixel, no scripted shapes) in
+`art-source/decor/shapes_id1.py`, with a closed `timber` 0 outline and three flat tones per
+material (light, mid, dark), light from the top left, and no texture, seams or highlights yet.
+The stone chests and the dark doghouse and cat tree are the same grids in another material. The
+script writes only the review image; `art/placed/placed-decor.png` and its json keep the
+placeholders until the finish passes. The flat pieces (bombs, fertilizers, floors, wallpapers,
+artifact spot, mine ladder) are not in this round.
+
+References: screenshots from the owner of the Stardew decor beside the farmer (look only, not
+committed, nothing copied, sampled or traced, ADR 0002). Heights were measured against the
+farmer and scaled to our 31 px player; feet on the bottom row. One tile pieces stand in a 16x32
+cell, the bird house in 16x48 (the owner picked the tall post), and the 2x2 doghouses and cat
+trees in 32x32 (they keep their 2x2 footprint; the art is narrower than 32). The keepsake lantern, the hollow lantern and the gourd lantern are our own.
+
+| Piece | Height (px) | Idea |
+| --- | --- | --- |
+| light-torch | 11 | short stick with an iron collar and a flame |
+| light-campfire | 12 | ring of stones, crossed logs, a flame (16 wide) |
+| light-wood-brazier | 24 | deep wooden bowl of fire with a hoop, on a post and a round foot |
+| light-stone-brazier | 24 | deep stone bowl of fire on a thick stem and a stepped foot |
+| light-wood-lamp-post | 32 | honey wood post, a lantern under a wooden cap |
+| light-iron-lamp-post | 32 | dark iron post with collars, a lantern under a pointed cap |
+| light-lightning-rod | 30 | spike and three stacked grey green balls on a rod, a wooden stand |
+| light-gourd-lantern | 14 | squat carved gourd (16 wide), a glowing face, a curled stem |
+| chest-chest, chest-stone-chest | 17 | box with a rounded lid, two bands, a brass lock |
+| chest-big-chest, chest-big-stone-chest | 21 | taller box with a domed lid |
+| chest-open-chest, chest-open-stone-chest | 21 | lid tilted back behind the box, its lighter inner face (rim and panel), a dark inside |
+| chest-open-big-chest, chest-open-big-stone-chest | 25 | the same for the big chest |
+| farmdecor-gravestone | 25 | pale slab, rounded corners, engraved dashes, a darker right edge, a sunk base |
+| farmdecor-ornamental-hay-bale | 22 | three upright straw bundles (vertical strands), two bands, a low board |
+| farmdecor-bird-house | 43 | wooden box under a clay roof, a round hole, a tall dark post and a foot |
+| farmdecor-doghouse | 26 | clay tile roof (side gable) over plank walls, a dark arched door (28 wide) |
+| farmdecor-dark-doghouse | 26 | the same in grey brown wood under a slate roof |
+| farmdecor-cat-tree | 31 | two thick (3 px) cream carpet pads on posts, a toy on a string, a cubby with a round hole (28 wide) |
+| farmdecor-dark-cat-tree | 31 | the same in grey brown wood and grey carpet |
+| farmdecor-keepsake-lantern | 20 | own take: a glowing paper lantern with red caps hung from a wooden crook |
+| farmdecor-hollow-lantern | 20 | own take: a hollowed log with a moon and a star cut out, a lid and an iron bail handle |
+
+Review: `art-source/build/review/id1-shapes.png` (three rows at 4x on a light floor, lights,
+chests and farm decor, each named, with the c14 keg and the player at the start of each row;
+then all 25, the keg and the player at 1x on grass and on a wood floor; the game's ground shadow
+under every standing sprite).
+
+Owner look 2026-12-10: approved except doghouse and cat tree too big; fix round as above. The
+owner approved the own takes (keepsake lantern, hollow lantern, doghouse roof, gourd lantern).
+The fix round: the doghouses and cat trees went from 32x48 (47 and 48 px) to 32x32 (26 and
+31 px, 28 wide), the open chests got a lid tilted back with a lighter inner face and a three
+row dark inside, the hay bale became upright straw bundles, the cat tree pads 3 px thick, and
+the wood brazier a deeper bowl.
+
+## Package ID2 (2026-12-10): standing decor plumbing
+
+Code and sheets only, in the IR15b1 style; the finish art comes later. Owner rulings: standing
+decor is drawn at its own height from the footprint's bottom centre, rising above its tile and
+sorting by its row like the tall machines.
+
+- **Sheet split:** `art/placed/placed-decor.png` and `.json` (37 cells) became four sheets, every
+  cell name unchanged. `placed-decor` keeps the 12 flat cells (artifact spot, 2 floors, 2
+  wallpapers, 3 fertilizers, 3 bombs, mine ladder) at 16 by 16, pixels unchanged.
+  `placed-decor-tall` holds the 20 one tile standing pieces (8 chests, the lights, the gourd and
+  keepsake and hollow lanterns, gravestone, hay bale) at 16 by 32. `placed-decor-bird` is the
+  bird house alone at 16 by 48. `placed-decor-wide` holds the doghouse, dark doghouse, cat tree
+  and dark cat tree at 32 by 32 (still a 2 by 2 footprint).
+- **Placeholder art:** the ID1 shapes, written by `art-source/decor/place_id1.py` (the grids in
+  `shapes_id1.py` are untouched). Each piece is also saved to `art-source/decor/tall/<name>.png`.
+  They stand until the finish batches.
+- **World:** chests (and the camp chest) and lights already stood from the tile's bottom centre,
+  so the taller picture rises. A 2 by 2 decoration is now one picture at the footprint's bottom
+  centre, sorted by its bottom row, instead of one copy per covered tile. The ready mark over a
+  lightning rod is lifted 16 px like the machines' (`readyMark`).
+- **Slots:** the pack, toolbar, chest and gallery already size icons with `fitIcon`, so the tall
+  and wide pictures fit their slots whole. The placement ghost is a footprint, with no art.
+
+## Package ID3 (2026-12-10): decor batch 1, fire pieces
+
+The first decor finish batch on the approved ID1 shapes, each grid drawn by hand (one character
+per pixel) in `art-source/decor/hand_id3.py`, to the IR15c7 finish and the c14 keg lessons. The
+script writes the four PNGs in `art-source/decor/tall/` and pastes only their cells into
+`art/placed/placed-decor-tall.png`. Ideas and heights are as approved (torch 11, campfire 12,
+both braziers 24); feet on row 31. The fire is a static still.
+
+**Built, the fire (shared look).** Real flame shapes: one tall middle tongue with a lick on each
+side at different heights, the colours nested from the outside in (`cloth` 3 at the tips, `wall`
+3, 4 and 5, `bloom` 2, and a 2 to 3 px `gold` 4 core low in the flame where it leaves the cup or
+bowl). Judgement call: the fire has no `timber` outline; its outer edge is its own deepest warm
+step, so it reads as light, not as a solid. On the braziers the fire rises from a mouth narrower
+than the bowl (8 px at the rim, 10 at its widest), with the back rim's ends and the dark inside
+(`trim` 2) showing at each side, so the bowl reads as a bowl of fire and the fire no longer reads
+as a crown or a lampshade.
+
+**Built, torch (11 px).** A 5 row flame in an iron cup (`stone` 3 one lit pixel, `stone` 2 line,
+`stone` 1 on the dark right), on a 2 px honey stick (`hair` 5 lit, `amber` 2 shade, `amber` 1 at
+the foot).
+
+**Built, campfire (12 px, 16 wide).** Two logs in the cask's dark wood (`hair` 4 lit upper face,
+`hair` 3, `hair` 2 in shade), crossing as an X with the crossing hidden in the fire, fire light
+(`wall` 2) on their inner ends and charred wood (`trim` 2). A front ring of four stones in grey
+fieldstone on `wool` (the furnace's stone, so stone never reads as the iron): 5 lit, 4 base, 3
+shade, 2 form shadow.
+
+**Built, wood brazier (24 px).** Judgement call: the bowl and post are the cask's dark, fire
+darkened wood (base `hair` 3, `hair` 2 shade, `amber` 1 seams, `amber` 0 form shadow and underside,
+`hair` 4 highlights) instead of the ID1 honey, so the bowl stands apart from the fire. The lit rim
+band, one iron hoop with a flat 6 px middle stepping down at the sides, a 2 px form shadow and 1 px
+reflected light, a darker underside row. Judgement call: the 2 px stem became a 4 px squared post
+(lit face, shaded face), so the piece reads as a stand, not a goblet; the round foot is as
+approved.
+
+**Built, stone brazier (24 px).** Fieldstone on `wool`. A 16 px lip with a lit top edge, its face
+in front of the bowl and a shadow row under it, a 2 px highlight on the bowl's upper left, a 2 px
+form shadow and 1 px reflected light, a darker underside row; the stem in the bowl's shadow at
+its top, then the stepped foot.
+
+Review: `art-source/build/review/id3-batch1.png` (the c14 keg, the player and the four at 8x on a
+light floor, then at 3x, then at 1x on grass and on a wood floor; every sprite on the game's
+ground shadow).
+
+**ID3 fixes (2026-12-10)**, from one strict self review against the keg bar and the style key,
+one pass in the same script:
+
+- Torch: the flame drops a row so the stick shows three rows; the cup's 4 px lit iron row became
+  one lit pixel, the `stone` 2 line and dark iron on the right (it read as a white band).
+- Campfire: the stones lose their 2 px top left highlights (one lit pixel each) and darken to
+  the right as one ring, so they no longer read as four pillowed tiles.
+- Stone brazier: the lip's 6 px highlight cluster became a lit top edge and a 2 px cluster on the
+  bowl; the lip gained a face and a shadow row under it, so the flat grey bowl has a moulding.
+
+**ID3b review and fixes (2026-12-10)**, an independent strict review at 8x, 3x and 1x against
+the keg bar, two look and fix cycles in `hand_id3.py`:
+
+- Fire (all four): the flames read as symmetric spiky crowns. Each fire is now asymmetric: one
+  main tongue leaning right, one or two shorter licks at different heights, red only on one or
+  two tips, the `gold` 4 core low and left of centre. The braziers have their own fires
+  (`FIRE_WOOD`, `FIRE_STONE`), one family, not copies; the wood brazier's right side is one
+  smooth slope (second cycle).
+- Torch: verdict good apart from the flame; only the flame changed.
+- Campfire: the V of log tops read as antlers. Now two logs pointing at the viewer, each ending
+  in a round cut end (lit end grain top left, ringed in outline), the right end higher, the fire
+  rising between them. The stones have rounded (stepped) tops, four different widths and
+  heights, embers showing in the gaps, still a low front ring.
+- Wood brazier: verdict good; only its fire changed.
+- Stone brazier: read as a bird bath. Now a deep straight sided fieldstone bowl with two faint
+  seams (one shade step), a short 8 px pedestal and a wide 14 px stepped base, so the mass sits
+  low; the base is narrower than the bowl so it does not read as an hourglass. Height stays 24.
+
+## Package ID4a (2026-12-10): fire loops
+
+The owner approved decor batch 1 (torch, campfire, wood brazier, stone brazier) and ruled: "Fire
+needs animation." These lights burn all the time (`onlyAtNight: false`), so their loops always
+play. They reuse the machine working loop system (IR16w-A and IR16w-B): the same sheet layout,
+the same loop table format, the same tile hash phase and speed in `src/core/machineloop.ts`.
+
+Built: `art-source/decor/hand_id4.py` imports the approved still grids from `hand_id3.py` as
+frame 0 and types each other frame by hand as whole cell rows that replace the still's rows. The
+script asserts per frame: only flame pixels (`R # & % Y @`) change, plus charred wood flaring to
+an ember on the campfire; no tongue rises more than 2 rows above the still's top; no flame pixel
+floats (8 neighbour); no frame repeats; frame 0 equals the still. Tongues sway and change height
+by 1 to 2 px, licks appear and vanish, the core slides a pixel, red tips come and go, and no
+frame goes back to a symmetric crown (ID3b).
+
+| Piece | Frames | Play order | ms per played frame | Loop | Sparks |
+| --- | --- | --- | --- | --- | --- |
+| torch | 5 | 0 1 4 3 2 3 | 120 90 140 80 110 100 | 640 ms | none |
+| campfire | 6 | 0 3 1 5 2 4 1 | 130 90 110 80 150 100 90 | 750 ms | one every 700 ms |
+| wood brazier | 5 | 0 2 4 3 1 3 | 110 140 90 120 80 130 | 670 ms | one every 900 ms |
+| stone brazier | 5 | 0 4 2 3 1 2 | 140 80 120 100 90 160 | 690 ms | one every 1100 ms |
+
+Frames per piece: the torch leans and stretches, ducks with a low left lick, swings to the
+middle, flicks tall and thin; the campfire stretches with a lick peeling right, ducks with the
+core sliding right, leans hard over the right log, breathes low with the embers flaring, flicks
+up with licks both sides; the wood brazier sways left and tall, goes short and leans right with a
+low dark stub on the left, leans further right with one red tip, settles low and broad; the stone brazier
+stretches with the right lick leaning out, hands over to the right lick, leans so the two
+tongues touch, settles low. Timing is fast and uneven (80 to 160 ms, no two pieces share an
+order or a loop length), so it reads as fire, not a pulse; the tile hash adds each placed
+piece's own phase and speed. Sparks: `kind` "spark", 1 px, `wall` 5, rising 10 px over 500 ms,
+from two points just above the flame; none on the torch.
+
+Files: `art/placed/placed-decor-working.png` and `.json` (16x32 cells, 16 to a row, `home`
+palette, names `light-<id>-work-<n>`, frame 0 the still, 21 frames) and
+`src/content/decor-loops.json` (the `machine-loops.json` format, `cellWidth` 16), written by
+`python3 art-source/decor/hand_id4.py --export`. Tested in `tests/machineloop.test.ts`: the
+file passes `loadMachineLoops` and its frames match the sheet's names. Not wired into the game;
+ID4b does that (the sheet key is `light-<id>-work-<n>`, not `workKey`'s `machine-` prefix).
+
+Review (`--review`): `art-source/build/review/id4-fire.gif` (the four at 4x beside the player on
+a light floor, each on its own tile phase at real timing, and a 1x strip on grass) and
+`art-source/build/review/id4-fire-frames.png` (every frame at 8x, one row per piece). One fix
+pass after the 8x look: three frames still read as crowns (two or three tips at one height: the
+torch's frame 2, the campfire's frame 2, the wood brazier's frame 2); each now has one tip lower
+than the other.
+
+**ID4a review (2026-12-10)**, an independent strict review stepping through each loop in play order
+(text strips of the flame rows, the 8x frame sheet), two look and fix cycles in `hand_id4.py`. Frame
+0 is still the approved still in every piece; only flame pixels move (the asserts hold); timing
+stays 80 to 160 ms; the sparks are 1 px gold and read at 1x as a brief twinkle.
+
+- Wood brazier: most frames still read as crowns, a separate 1 px red dot on two or three peaks
+  across the top (frames 1, 2 and 3). Now each frame has one red tip, on the main tongue; the side
+  licks end in the deep warm step (`#`) and sit low; frame 4 (low and broad) gained a small dark
+  lick on the right so it is no longer a symmetric dome, and its red tip sits on a dark pixel. Play
+  order 0 2 4 3 1 3 (was 0 2 4 1 3 1), so the top no longer jumps three rows from frame 4 to 1.
+- Stone brazier: the same crown read in frames 2 and 3 (red on the far left, the middle and the
+  right lick). Now one red tip per frame, the right lick dark except in frame 2, where it takes
+  over from the ducked main tongue; the left stub is gone from frame 2.
+- Campfire: good apart from frame 5, which had three red tips (both licks and the tongue); the
+  left lick is now dark.
+- Torch: good apart from frame 2, where the left lick and the tongue showed two red tips side by
+  side (a small crown); the lick is now dark.
+
+## Package ID4b (2026-12-10): fire loops in the game
+
+The four fire lights now animate wherever they are placed. `src/content/decor-loops.json` is loaded
+beside `machine-loops.json` in `src/scenes/machine-loops.ts` through the same
+`loadMachineLoops` validator, and the one `startLoop` and `updateLoops` code plays both: same
+tile hash phase and speed, same pooled particles (the sparks). `startLoop` takes a `light` flag
+that picks the light table and the new pure key helper `lightWorkKey` (`light-<id>-work-<n>`) in
+`src/core/machineloop.ts`; `workKey` is unchanged.
+
+In `farm-draw.ts` every placed non-decor light calls `startLoop(..., true)`. It does nothing for
+lights without a loop (lamp posts, rod, gourd lantern), which keep their still, and when the
+sheet is missing or "Glimpse art off" is set. Placed lights are drawn only on this path (the
+`lightKey` use in `art.ts` is the item icon lookup), so every map that places lights is covered.
+Tested in `tests/machineloop.test.ts`: the key helper, and every id in `decor-loops.json` is a
+placeable light.
+
+**Owner look on the fire loops (2026-12-10):** the movement is approved; "maybe a tad fast". `hand_id4.py` now holds every frame 1.3 times longer (`SLOW`, rounded to 5 ms), so frames run about 105 to 210 ms and the loops 830 to 970 ms. The ID4a table above keeps the drawn timings.

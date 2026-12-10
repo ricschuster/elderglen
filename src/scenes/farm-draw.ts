@@ -245,15 +245,25 @@ export function drawGround(farm: FarmScene): void {
     if (c.colour) img.setTint(CHEST_COLOURS[c.colour - 1]!);
   }
   for (const l of farm.state.placed.each(lightMapKey(farm.mapId))) {
-    if (isFarmDecor(l.id))
-      for (const t of decorTiles(l.id, l.x, l.y))
-        standing(farm, put(t.x, t.y, farmDecorKey(l.id)));
-    else standing(farm, put(l.x, l.y, lightKey(l.id)));
+    if (isFarmDecor(l.id)) {
+      // One picture per piece, from the footprint's bottom centre, sorted by its bottom row
+      // (a 2 by 2 doghouse or cat tree is a 32 by 32 picture, not four tiles).
+      const tiles = decorTiles(l.id, l.x, l.y);
+      const w = Math.max(...tiles.map((t) => t.x)) - l.x + 1;
+      const bottom = Math.max(...tiles.map((t) => t.y));
+      const img = put(l.x, bottom, farmDecorKey(l.id));
+      img.x = (l.x + w / 2) * ts;
+      standing(farm, img);
+    } else {
+      const img = standing(farm, put(l.x, l.y, lightKey(l.id)));
+      // The fire lights burn all the time, so their loops always play (ID4b).
+      startLoop(farm, img, l.id, l.x, l.y, true);
+    }
   }
   if (isFarmMap(farm.mapId))
     for (const p of farm.state.placed.each(lightMapKey(farm.mapId)))
       if (p.id === LIGHTNING_ROD && p.state?.pack === true)
-        put(p.x, p.y, MACHINE_READY_KEY);
+        readyMark(put, p.x, p.y);
   for (const p of farm.state.pots.each(farm.mapId)) {
     put(p.x, p.y, POT_KEY);
     if (p.catch) put(p.x, p.y, POT_READY_KEY);

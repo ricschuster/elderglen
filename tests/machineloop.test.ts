@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { newGame } from "../src/core/save";
+import { isLight } from "../src/core/lights";
 import { describe, expect, it } from "vitest";
 import {
   checkMachineLoops,
@@ -12,6 +13,7 @@ import {
   particleAt,
   particlePool,
   workKey,
+  lightWorkKey,
   tileHash,
   type MachineLoop,
 } from "../src/core/machineloop";
@@ -176,5 +178,36 @@ describe("what plays, and the particles", () => {
     expect(particleAt(p, 100, 3, 4)).toBeNull();
     const live = [0, 1, 2, 3].filter((i) => particleAt(p, 5000, i, 4));
     expect(live).toHaveLength(3);
+  });
+});
+
+describe("decor-loops.json (ID4a, fire loops)", () => {
+  const fire = loadMachineLoops(
+    JSON.parse(readFileSync("src/content/decor-loops.json", "utf8")),
+  );
+  const fireSheet = JSON.parse(
+    readFileSync("art/placed/placed-decor-working.json", "utf8"),
+  ) as { cell: number[]; names: string[] };
+
+  it("passes the machine loop loader and matches the working sheet's names", () => {
+    expect(Object.keys(fire).sort()).toEqual([
+      "campfire",
+      "stone-brazier",
+      "torch",
+      "wood-brazier",
+    ]);
+    expect(fireSheet.cell).toEqual([16, 32]);
+    const names: string[] = [];
+    for (const [id, l] of Object.entries(fire)) {
+      expect(l.cellWidth).toBe(fireSheet.cell[0]);
+      for (let i = 0; i < l.frames; i++) names.push(`light-${id}-work-${i}`);
+    }
+    expect(fireSheet.names).toEqual(names);
+  });
+
+  it("keys light frames as light-<id>-work-<n> and every loop is a placeable light", () => {
+    expect(lightWorkKey("campfire", 3)).toBe("light-campfire-work-3");
+    expect(workKey("keg", 3)).toBe("machine-keg-work-3");
+    for (const id of Object.keys(fire)) expect(isLight(id)).toBe(true);
   });
 });
