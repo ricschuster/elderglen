@@ -3196,13 +3196,13 @@ References: screenshots from the owner of the Stardew decor beside the farmer (l
 committed, nothing copied, sampled or traced, ADR 0002). Heights were measured against the
 farmer and scaled to our 31 px player; feet on the bottom row. One tile pieces stand in a 16x32
 cell, the bird house in 16x48 (the owner picked the tall post), and the 2x2 doghouses and cat
-trees in 32x48. The keepsake lantern, the hollow lantern and the gourd lantern are our own.
+trees in 32x32 (they keep their 2x2 footprint; the art is narrower than 32). The keepsake lantern, the hollow lantern and the gourd lantern are our own.
 
 | Piece | Height (px) | Idea |
 | --- | --- | --- |
 | light-torch | 11 | short stick with an iron collar and a flame |
 | light-campfire | 12 | ring of stones, crossed logs, a flame (16 wide) |
-| light-wood-brazier | 24 | wooden bowl of fire on a post and a round foot |
+| light-wood-brazier | 24 | deep wooden bowl of fire with a hoop, on a post and a round foot |
 | light-stone-brazier | 24 | deep stone bowl of fire on a thick stem and a stepped foot |
 | light-wood-lamp-post | 32 | honey wood post, a lantern under a wooden cap |
 | light-iron-lamp-post | 32 | dark iron post with collars, a lantern under a pointed cap |
@@ -3210,15 +3210,15 @@ trees in 32x48. The keepsake lantern, the hollow lantern and the gourd lantern a
 | light-gourd-lantern | 14 | squat carved gourd (16 wide), a glowing face, a curled stem |
 | chest-chest, chest-stone-chest | 17 | box with a rounded lid, two bands, a brass lock |
 | chest-big-chest, chest-big-stone-chest | 21 | taller box with a domed lid |
-| chest-open-chest, chest-open-stone-chest | 21 | lid upright behind the box showing its darker inner face, a dark interior |
+| chest-open-chest, chest-open-stone-chest | 21 | lid tilted back behind the box, its lighter inner face (rim and panel), a dark inside |
 | chest-open-big-chest, chest-open-big-stone-chest | 25 | the same for the big chest |
 | farmdecor-gravestone | 25 | pale slab, rounded corners, engraved dashes, a darker right edge, a sunk base |
-| farmdecor-ornamental-hay-bale | 22 | golden sheaf tied at the waist, on a low wooden board |
+| farmdecor-ornamental-hay-bale | 22 | three upright straw bundles (vertical strands), two bands, a low board |
 | farmdecor-bird-house | 43 | wooden box under a clay roof, a round hole, a tall dark post and a foot |
-| farmdecor-doghouse | 47 | clay tile roof (side gable) over plank walls, a dark arched door (32 wide) |
-| farmdecor-dark-doghouse | 47 | the same in grey brown wood under a slate roof |
-| farmdecor-cat-tree | 48 | two cream carpet platforms on posts, a toy on a string, a cubby with a round hole (32 wide) |
-| farmdecor-dark-cat-tree | 48 | the same in grey brown wood and grey carpet |
+| farmdecor-doghouse | 26 | clay tile roof (side gable) over plank walls, a dark arched door (28 wide) |
+| farmdecor-dark-doghouse | 26 | the same in grey brown wood under a slate roof |
+| farmdecor-cat-tree | 31 | two thick (3 px) cream carpet pads on posts, a toy on a string, a cubby with a round hole (28 wide) |
+| farmdecor-dark-cat-tree | 31 | the same in grey brown wood and grey carpet |
 | farmdecor-keepsake-lantern | 20 | own take: a glowing paper lantern with red caps hung from a wooden crook |
 | farmdecor-hollow-lantern | 20 | own take: a hollowed log with a moon and a star cut out, a lid and an iron bail handle |
 
@@ -3226,3 +3226,10 @@ Review: `art-source/build/review/id1-shapes.png` (three rows at 4x on a light fl
 chests and farm decor, each named, with the c14 keg and the player at the start of each row;
 then all 25, the keg and the player at 1x on grass and on a wood floor; the game's ground shadow
 under every standing sprite).
+
+Owner look 2026-12-10: approved except doghouse and cat tree too big; fix round as above. The
+owner approved the own takes (keepsake lantern, hollow lantern, doghouse roof, gourd lantern).
+The fix round: the doghouses and cat trees went from 32x48 (47 and 48 px) to 32x32 (26 and
+31 px, 28 wide), the open chests got a lid tilted back with a lighter inner face and a three
+row dark inside, the hay bale became upright straw bundles, the cat tree pads 3 px thick, and
+the wood brazier a deeper bowl.
