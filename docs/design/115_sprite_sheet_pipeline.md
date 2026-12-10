@@ -3128,3 +3128,33 @@ in `shapes_ir16w.py` now lists the 13 approved machines, so
 `art/placed/placed-machines-working.png` and `src/content/machine-loops.json` carry the charcoal
 kiln, furnace, geode crusher and crystalarium too (100 frames), with the kiln's smoke and the
 furnace's sparks. `tests/machineloop.test.ts` lists the 13.
+
+**Batch 4 loops (2026-12-09)**, IR16w-b4: the working loops of the loom, dehydrator, recycler
+and preserves jar, drawn in `shapes_ir16w.py` on their approved IR16b4 grids (imported from
+`hand_ir16b4.py`, so frame 0 is the finished still), to the owner's loop lesson: none of the
+four ferments or breathes, so nothing bulges or widens. The script asserts per frame that the
+loom, the dehydrator and the jar keep the still's silhouette exactly (the dehydrator's steam
+wisps above the cap aside), that outside its lever the recycler is the still or the still with
+one plain row out (a 1 row jolt), that nothing jumps more than 1 px between consecutive frames,
+16 px cells, 4 to 10 drawn frames, and each loop dividing the 2400 ms cycle.
+
+| Machine | Frames | Play order, ms | Time | What moves | Particles |
+| --- | --- | --- | --- | --- | --- |
+| loom | 8 | 0 to 7, ms 400 200 200 300 200 400 300 400 | 2.4 s | the shuttle slides right across the warp and out behind the post; the beater swings down a row onto the cloth (the fell in its shadow) and back, leaving the cloth a row longer; the shuttle is thrown back from the right with the new row showing; the fell drops back into the beater's shadow as it lands | none |
+| dehydrator | 8 | 0 to 7, 300 ms each | 2.4 s | steam wisps (2 px, thinning to a light puff) leave the cap's left vent, then the right, then the middle; for the second half the fruit's lit tops on the tray darken a step as it dries; nothing shakes | steam as the table (1 px, sway, rise 10 / 1200, every 600) |
+| recycler | 5 | 0 1 2 3 2 4 0, ms 400 300 300 300 300 400 400 | 2.4 s | the lever pumps down a row, then two (the knob on the box's top), the box jolts a row and rises, the lever springs back; with the pull the bottle is drawn up the mouth and the paper lifts, then the bottle slides out again and the paper's corner swings | none |
+| preserves jar | 8 | 0 to 7, 300 ms each | 2.4 s | a pale bubble rises slowly up the syrup between the fruit, a second from the lower left; the lowest fruit bobs up 1 px for three frames and settles; the cloth lid's light spreads a pixel as it puffs; the glass never moves | none |
+
+Judgement calls: the jar's code pulse and its bubble particles above the lid are removed (no
+bulge, and the cloth lid is closed, so its bubbles stay in the syrup, drawn); `PULSE` is now
+empty. The jar's lid puffs in its light only, not its outline, so the glass and lid keep the
+silhouette exactly. The dehydrator's fruit darkens and resets each loop rather than drying
+for good, kept to one step on the lit tops so it reads as warmth, not a flicker. The loom's
+cloth grows a row at the beat and resets as the shuttle lands, where the beater's shadow hides
+the step.
+
+Review: `art-source/build/review/ir16w-loops-batch4.gif` (the player and 3 of each at 3x on
+grass with ground shadows, each at its own tile phase and speed, 5 s) and
+`art-source/build/review/ir16w-loops-batch4.png` (each loop's frames at 4x, named, with the
+play order and timing). Not exported: `EXPORT`, `art/placed/placed-machines-working.png` and
+`src/content/machine-loops.json` are unchanged until the owner looks at the GIF.
