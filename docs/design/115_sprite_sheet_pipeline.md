@@ -3411,3 +3411,50 @@ Tested in `tests/machineloop.test.ts`: the key helper, and every id in `decor-lo
 placeable light.
 
 **Owner look on the fire loops (2026-12-10):** the movement is approved; "maybe a tad fast". `hand_id4.py` now holds every frame 1.3 times longer (`SLOW`, rounded to 5 ms), so frames run about 105 to 210 ms and the loops 830 to 970 ms. The ID4a table above keeps the drawn timings.
+
+## Package ID5 (2026-12-10): decor batch 2, lamps, rod and gourd
+
+The second decor finish batch on the approved ID1 shapes, drawn by hand (one character per pixel)
+in `art-source/decor/hand_id5.py`, which reuses the `hand_id3.py` build, paste and scene helpers.
+It writes the four PNGs in `art-source/decor/tall/` and pastes only their cells into
+`art/placed/placed-decor-tall.png`. Ideas and heights are as approved (both lamp posts 32, rod
+30, gourd 14 and 16 wide); feet on row 31. Stills only: the light keeps characters of its own
+for a later flicker (lantern glass `f g h`, lantern flame `Y @`, gourd face `y Y @`).
+
+**Built, the light (shared look).** Glass and the face have no `timber` outline: the glass edge
+is `wall` 3 (its deepest warm step), then `wall` 4 and 5, a 2 by 3 flame in `bloom` 2 leaning
+right and a `gold` 4 core low and left, the batch 1 fire family.
+
+**Built, wood lamp post (32 px).** The keg's honey wood (`hair` 5 base, `amber` 4 highlights,
+`amber` 3, 2, 1 down to the form shadow). A knob on a low hipped cap: a lit upper slope, an
+overhanging eave face and its dark underside; a box lantern between thick wooden corner posts
+(lit left, shaded right), a tray, the post with a highlight cluster under the tray's shadow and
+two grain marks, and a foot seen a little from above.
+
+**Built, iron lamp post (32 px).** Dark iron on `silver` 1 to 3 with `silver` 4 glints: blue grey
+with hard 1 px lights, so it never reads as the warm `wool` stone. A pointed cap with a brim; the
+lantern is a different shape from the wood one: wide glass in a thin 1 px frame tapering to a
+socket collar. Collars on the post and the stepped foot, lit top left.
+
+**Built, lightning rod (30 px).** Three grey green balls on `silver` (3 base, 4 lit, 2 and 1 for
+the shade and form shadow), each with one hard `cream` 4 glint in a small lit halo and a light
+crescent gathered low right inside the shadow, so they read as glass, not peas. The stand is the
+cask's dark wood (`hair` 5 to 2). Judgement call: the rod gaps between balls went from 2 rows to
+1 and the balls grew taller (5, 7 and 7 rows instead of 4, 5 and 6), so they read round, not as
+flat discs; the total height stays 30.
+
+**Built, gourd lantern (14 px).** A `wall` rind (4 lit, 3 base, 2 shade and rib grooves, 1 form
+shadow) with a hollow round the stem, a `crop` stem curling over to the right. The face: two
+triangle eyes, a nose and a grin with two teeth, edge `wall` 5, body `bloom` 2, a 2 px `gold` 4
+core in the mouth.
+
+Review: `art-source/build/review/id5-batch2.png` (the c14 keg, the player and the four at 8x on a
+light floor, then at 3x, then at 1x on grass and on a wood floor; every sprite on the game's
+ground shadow).
+
+**ID5 self review fixes (2026-12-10)**, two look and fix cycles at 8x, 3x and 1x:
+
+- Wood lamp: the lantern's bottom outline ran a pixel past the frame.
+- Rod: the balls read as grey pebbles. Each gained one hard white glint with a lit halo (in place
+  of a large lit area) and the light crescent low right.
+- Gourd: the lit left edge ran the full height as a flat band; it now ends above the middle.
