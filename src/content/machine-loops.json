@@ -114,5 +114,94 @@
     "durs": [400, 200, 100, 200, 300, 400, 200, 100, 200, 300],
     "cellWidth": 20,
     "particles": null
+  },
+  "charcoal-kiln": {
+    "frames": 7,
+    "order": [0, 1, 2, 3, 4, 5, 6],
+    "durs": [400, 300, 300, 300, 400, 300, 400],
+    "cellWidth": 20,
+    "particles": {
+      "kind": "smoke",
+      "size": 2,
+      "rise": 16,
+      "life": 1600,
+      "every": 800,
+      "colour": [197, 194, 177],
+      "spawn": [
+        [13, 2],
+        [14, 2]
+      ]
+    }
+  },
+  "furnace": {
+    "frames": 7,
+    "order": [0, 1, 2, 3, 4, 5, 6],
+    "durs": [400, 300, 300, 400, 400, 300, 300],
+    "cellWidth": 20,
+    "particles": {
+      "kind": "spark",
+      "size": 1,
+      "rise": 12,
+      "life": 600,
+      "every": 800,
+      "colour": [252, 243, 157],
+      "spawn": [
+        [9, 3],
+        [10, 3]
+      ]
+    }
+  },
+  "geode-crusher": {
+    "frames": 6,
+    "order": [0, 1, 2, 3, 4, 5],
+    "durs": [200, 200, 200, 200, 200, 200],
+    "cellWidth": 20,
+    "particles": null
+  },
+  "crystalarium": {
+    "frames": 6,
+    "order": [0, 1, 2, 3, 4, 5, 0, 0, 0],
+    "durs": [400, 100, 100, 100, 300, 200, 400, 400, 400],
+    "cellWidth": 20,
+    "particles": null
+  },
+  "loom": {
+    "frames": 8,
+    "order": [0, 1, 2, 3, 4, 5, 6, 7],
+    "durs": [400, 200, 200, 300, 200, 400, 300, 400],
+    "cellWidth": 20,
+    "particles": null
+  },
+  "dehydrator": {
+    "frames": 8,
+    "order": [0, 1, 2, 3, 4, 5, 6, 7],
+    "durs": [300, 300, 300, 300, 300, 300, 300, 300],
+    "cellWidth": 20,
+    "particles": {
+      "kind": "steam",
+      "size": 1,
+      "rise": 10,
+      "life": 1200,
+      "every": 600,
+      "colour": [197, 213, 219],
+      "spawn": [
+        [7, 1],
+        [12, 1]
+      ]
+    }
+  },
+  "recycler": {
+    "frames": 5,
+    "order": [0, 1, 2, 3, 2, 4, 0],
+    "durs": [400, 300, 300, 300, 300, 400, 400],
+    "cellWidth": 20,
+    "particles": null
+  },
+  "preserves-jar": {
+    "frames": 8,
+    "order": [0, 1, 2, 3, 4, 5, 6, 7],
+    "durs": [300, 300, 300, 300, 300, 300, 300, 300],
+    "cellWidth": 20,
+    "particles": null
   }
 }

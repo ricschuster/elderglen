@@ -7,14 +7,18 @@ approved silhouette. For the keg and batch 1 the squash pulse is drawn into the 
 (`drop` rows out, `bulge` the sides, `post` rows retyped), never resampled; the keg and cask
 work in 20 px cells so they can bulge 2 px a side, the still frame centred and unchanged.
 Batch 2 (cheese press, mayonnaise machine, seed maker, oil maker) is drawn the same way on its
-finished IR16b2 grids (IR16w-b2); a bulge may also list the columns to repeat. The other 8
-keep their round 3 data with a code pulse (PULSE) and wait for their stills. Particles
+finished IR16b2 grids (IR16w-b2); a bulge may also list the columns to repeat. Batch 3
+(charcoal kiln, furnace, geode crusher, crystalarium) is drawn on its finished IR16b3 grids
+(IR16w-b3): stone and iron, so the silhouette never changes (asserted), only parts, light and
+particles move. Batch 4 (loom, dehydrator, recycler, preserves jar) is drawn on its finished
+IR16b4 grids (IR16w-b4): nothing bulges or widens; the loom, the dehydrator and the jar keep
+the still's silhouette, the recycler's box jolts at most 1 row under its pumping lever. Particles
 (PARTICLES) are code for all. A loop plays its frames in `seq` order, each for `ms`, or for its
 own entry in `durs` (eased timing).
 
 Frame 0 of each loop is the still grid, read from its source script: the c14 keg
 (hand_keg_c14.py), batch 1 (hand_ir16b1.py) and batch 2 (hand_ir16b2.py) in their finished
-colours, the other 8 as the approved IR16a blockouts (shapes_ir16a.py) in flat tones. Every
+colours, batch 3 (hand_ir16b3.py) and batch 4 (hand_ir16b4.py) too. Every
 other frame is a hand drawn edit of the still grid, one character per pixel. The extra
 characters for the moving parts are in EXTRA. `check` asserts the still frame is the approved grid centred in its cell, every row fits
 the cell, up to 12 drawn and 18 played frames, the timing on the 100 ms tick, the feet on row 31
@@ -33,6 +37,8 @@ by side at 4x on a light floor, each named, with the idea and the timing under i
 casks, the dye vat, the worm bin and 2 bee houses, each at its own tile phase and speed, 5 s.
 `art-source/build/review/ir16w-loops-batch2.gif`: the same for batch 2, the player and 3 of each
 of the four. `art-source/build/review/ir16w-loops-batch2.png`: batch 2's frames at 4x, named.
+`art-source/build/review/ir16w-loops-batch3.gif` and `ir16w-loops-batch3.png`: the same for
+batch 3; `ir16w-loops-batch4.gif` and `ir16w-loops-batch4.png` for batch 4.
 `art-source/build/review/ir16w-loops.gif`: the player and all 17 at 3x on grass on the game's
 ground shadows, a margin above each for particles, each looping at its own timing with its
 pulse and particles, composed on the common 100 ms tick.
@@ -50,6 +56,8 @@ sys.path.insert(0, HERE)
 import draw_machines_tall as dt  # noqa: E402
 import hand_ir16b1 as b1  # noqa: E402
 import hand_ir16b2 as b2  # noqa: E402
+import hand_ir16b3 as b3  # noqa: E402
+import hand_ir16b4 as b4  # noqa: E402
 import hand_keg_c14 as hk  # noqa: E402
 import review_shadow as rs  # noqa: E402
 import shapes_ir16a as s16  # noqa: E402
@@ -60,6 +68,10 @@ GIF = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16w-loops.gif")
 GIF_B1 = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16w-loops-batch1.gif")
 GIF_B2 = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16w-loops-batch2.gif")
 REVIEW_B2 = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16w-loops-batch2.png")
+GIF_B3 = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16w-loops-batch3.gif")
+REVIEW_B3 = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16w-loops-batch3.png")
+GIF_B4 = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16w-loops-batch4.gif")
+REVIEW_B4 = os.path.join(dt.ROOT, "art-source", "build", "review", "ir16w-loops-batch4.png")
 
 # The moving parts' own colours, shared by every machine (no clash with any source key).
 EXTRA = {
@@ -355,91 +367,188 @@ LOOPS["oil-maker"] = dict(
         dict(edits=B_FORM, drop=[20], post={}),                              # 8 forming again
     ])
 
+# Batch 3 (IR16w-b3, on the finished IR16b3 grids): stone and iron, so nothing bulges, widens
+# or settles; the silhouette is the still's in every frame (asserted). The motion is in parts,
+# light and particles.
+
+# The charcoal kiln: the embers in the mouth flicker, the hot point wandering; the glow rises
+# into the mouth and lights the clay under the sill at its brightest; a spark lifts off the
+# embers and goes out. Smoke from the chimney is the particle.
 LOOPS["charcoal-kiln"] = dict(
-    still=pad(s16.SHAPES["charcoal-kiln"]), key=s16.KEY, ms=300,
-    idea="the embers in the mouth flicker",
+    still=b3.CHARCOAL_KILN, key=b3.KILN_KEY, ms=300,
+    durs=[400, 300, 300, 300, 400, 300, 400],
+    idea="the embers flicker, the hot point wandering; the glow rises into the mouth and lights "
+         "the clay under the sill; a spark lifts off the embers and goes out; smoke from the "
+         "chimney",
     frames=[
-        {19: "OKKKkOjjyjOkkxxO", 20: "OKKKkOyYyyOkkxxO"},
-        {19: "OKKKkOjyYjOkkxxO", 20: "OKKKkOYYYyOkkxxO"},
-        {20: "OKKKkOyyYyOkkxxO", 21: "OkkkkO#yY#OkkxxO"},
+        {19: "OKKkkOdeedOkxxkO", 20: "OKkkkOeYEeOkxxkO", 21: "OkkkkOeDEeOkxxkO"},  # 1 dim, left
+        {18: "OKKKkODDDDOkxxkO", 19: "OKKkkOdEEdOkxxkO", 20: "OKkkkOEYYeOkxxkO",   # 2 the glow
+         21: "OkkkkOeEeEOkxxkO", 23: "OkkkkkKKKkkxxxkO"},
+        {18: "OKKKkOdD*dOkxxkO", 21: "OkkkkOeeeEOkxxkO",                         # 3 a spark
+         23: "OkkkkkkKkkkxxxkO"},
+        {17: "OKKKkOd*DdOkxxkO", 19: "OKKkkOdeddOkxxkO", 20: "OKkkkOeeEeOkxxkO",   # 4 it lifts
+         21: "OkkkkOeDeeOkxxkO"},
+        {19: "OKKkkOddEdOkxxkO", 20: "OKkkkOeEEeOkxxkO"},                        # 5 gone, low
+        {20: "OKkkkOeYYeOkxxkO"},                                                # 6 brightening
     ])
 
-LOOPS["loom"] = dict(
-    still=pad(s16.SHAPES["loom"]), key=s16.KEY, ms=300,
-    idea="the shuttle crosses the warp, then the beater bar swings down onto the cloth",
-    frames=[
-        {15: "OWwOLWL.L.L.OwvO"},  # the shuttle enters on the left
-        {15: "OWwOL.L.LWL.OwvO"},  # and crosses to the right
-        {16: "OWwOL.L.L.L.OwvO",   # the beater down one row, the warp shows above it
-         17: "OWwOOOOOOOOOOwvO",
-         18: "OWwOWWWWWWwvOwvO",
-         19: "OWwOOOOOOOOOOwvO"},  # pressing on the cloth's top row
-    ])
-
-LOOPS["geode-crusher"] = dict(
-    still=pad(s16.SHAPES["geode-crusher"]), key=s16.KEY, ms=200,
-    idea="the grindstone turns: a dark spoke swings round the hub; grit shows in the output "
-         "slot",
-    frames=[
-        {13: "OiiOCCCeCcccOjjO", 14: "OiiOCCCeCcccOjjO",
-         17: "OiiOCcccecceOjjO", 18: "OiiOcccceeeeOjjO"},
-        {13: "OiiOCCCCCcecOjjO", 14: "OiiOCCCCCeccOjjO",
-         17: "OiiOCcecccceOjjO", 18: "OiiOceccceeeOjjO",
-         23: "OiiiOjIjjjjOijjO"},
-        {15: "OiiOCeeOOcccOjjO", 16: "OiiOCCcOOeeeOjjO",
-         23: "OiiiOjjjIjjOijjO"},
-    ])
-
+# The furnace: the fire swells, a near white core (`+`) at the peak, the sill stone lit under
+# the mouth, a spark rising in the dark of the mouth; then it settles low. Sparks from the
+# chimney are the particle.
 LOOPS["furnace"] = dict(
-    still=pad(s16.SHAPES["furnace"]), key=s16.KEY, ms=300,
-    idea="the fire in the mouth swells and settles",
+    still=b3.FURNACE, key=b3.FURNACE_KEY, ms=300,
+    durs=[400, 300, 300, 400, 400, 300, 300],
+    idea="the fire swells to a near white core and settles; its light on the sill stone; a "
+         "spark rises in the mouth; sparks from the chimney",
     frames=[
-        {18: "OIiiO+YYYyyOijjO", 19: "OIiiO+YYYyyOijjO", 21: "OIiiOYYYyy#OijjO"},
-        {18: "OIiiO++YYYyOijjO", 19: "OIiiO++YYyyOijjO", 20: "OIiiO+YYYyyOijjO",
-         21: "OIiiOYYYyy#OijjO", 23: "OIiiOYYyy##OijjO"},
-        {18: "OIiiO+YYYyyOijjO"},
+        {22: "OLLBOdDeEDdObwbO", 23: "OBBbODeEYEDOwWbO", 24: "ObbbOeEYYEeOwWbO"},  # 1 it stirs
+        {21: "ObbbOddDeDdOwWbO", 22: "OLLBOdDEYEdObwbO", 23: "OBBbODEYYEDOwWbO",   # 2 rising
+         24: "ObbbOeYYYEeOwWbO", 26: "OBBwLLLBBBBBwWbO"},
+        {18: "ObbbOdd*dddOwWbO", 20: "OBBbOdDDeDdOwWbO", 21: "ObbbOdDeEDdOwWbO",   # 3 the core
+         22: "OLLBOdEY+EdObwbO", 23: "OBBbODY++YDOwWbO", 24: "ObbbOeYYYEeOwWbO",
+         26: "OBBwLLLLLBBBwWbO"},
+        {17: "OBBBwOd*ddOBwWbO", 20: "OBBbOdDDeDdOwWbO", 21: "ObbbOdDEeDdOwWbO",   # 4 held
+         22: "OLLBOdEY+YdObwbO", 23: "OBBbODY+YEDOwWbO", 24: "ObbbOeYYYEeOwWbO",
+         26: "OBBwLLLLLBBBwWbO"},
+        {21: "ObbbOddDeDdOwWbO", 22: "OLLBOdDEYEdObwbO", 23: "OBBbODeYYEDOwWbO",   # 5 settling
+         26: "OBBwLLLBBBBBwWbO"},
+        {23: "OBBbODeEEeDOwWbO", 24: "ObbbOeEYEeeOwWbO"},                        # 6 low
     ])
 
-LOOPS["dehydrator"] = dict(
-    still=pad(s16.SHAPES["dehydrator"]), key=s16.KEY, ms=300,
-    idea="warm steam wisps rise off the vented cap, one at a time, left then right",
+# The geode crusher: the wheel turns 60 degrees a frame (a full turn in 1.2 s): its furrows
+# (shade pixels) step clockwise round the hub, and a dressing notch runs down the thick edge;
+# a geode drops down the chute behind the wheel, the hopper's geodes jostle, and grit and the
+# chip slide along the output slot.
+LOOPS["geode-crusher"] = dict(
+    still=b3.GEODE_CRUSHER, key=b3.CRUSHER_KEY, ms=200,
+    idea="the heavy wheel turns, its furrows stepping round the hub and a notch running down "
+         "its edge; a geode drops down the chute; grit and a chip slide out along the slot",
     frames=[
-        {1: ".....:.........."},
-        {0: ".....:..........", 1: ".....~....:....."},
-        {0: "..........:.....", 1: "...........~...."},
+        {10: "OIiiiOjGjOiiijjO", 9: "ORRIIOjjjOIIIjjO",                          # 1 it drops
+         14: "OiOPqqppppQOijjO", 15: "OiOPppIjqqqQOIjO", 16: "OiOpppjjpqqQOjjO",
+         17: "OiOppqpppqqQOjjO"},
+        {4: "..OjjGgjjjgjjO..", 9: "ORRIIOjjjOIIIjjO", 10: "OIiiiOjjjOiiijjO",   # 2 crushed
+         13: "OiiOPPqppqOiijjO", 15: "OiOPpqIjpqQQOIjO", 16: "OiOpppjjpqqQOjjO",
+         17: "OiOpppppqqqQOjjO", 24: "OiiiOjqvjjjOijjO"},
+        {4: "..OjjGgjjjgjjO..", 9: "ORRIIOjjjOIIIjjO", 10: "OIiiiOjjjOiiijjO",   # 3 grit
+         14: "OiOPppqppqqOijjO", 15: "OiOPppIjqqqQOIjO", 16: "OiOpppjjpqQQOjjO",
+         17: "OiOpppqppqqQOjjO", 24: "OiiiOjjqvjjOijjO"},
+        {10: "OIiiiOjjjOiiijjO",                                                 # 4 the next
+         14: "OiOPppppqpqOijjO", 17: "OiOpppppqQQQOjjO", 24: "OiiiOjjjqjvOijjO"},
+        {14: "OiOPpqppppqOijjO", 16: "OiOpppjjqqqQOjjO", 17: "OiOpppqppqqQOjjO",  # 5
+         18: "OiiOqppqqqjQOjjO", 24: "OiiiOjjjjqjOijjO"},
     ])
 
+# The crystalarium: a glint runs up the lit facet (a point of light, `+`), opens into a small
+# star at the crystal's tip, its light faintly on the glass, and fades; then a long rest.
 LOOPS["crystalarium"] = dict(
-    still=pad(s16.SHAPES["crystalarium"]), key=s16.KEY, ms=200,
-    idea="a glint on the crystal: a point of light, a small star, then fading",
+    still=b3.CRYSTALARIUM, key=b3.CRYSTAL_KEY, ms=200,
+    seq=[0, 1, 2, 3, 4, 5, 0, 0, 0],
+    durs=[400, 100, 100, 100, 300, 200, 400, 400, 400],
+    idea="a glint runs up the crystal's lit facet, opens into a small star at the tip, its "
+         "light faintly on the glass, and fades; a long rest",
     frames=[
-        {11: ".OGGgO+AasOggqO."},
-        {11: ".OGGgOA+asOggqO.", 12: ".OGGgO+++sOggqO.", 13: ".OGGgOA+asOggqO."},
-        {12: ".OGGgOA+asOggqO."},
+        {16: ".OggqS+assSqqgO."},                                                # 1 low
+        {14: ".OGggS+aasSqqgO."},                                                # 2 rising
+        {12: ".OGggS+AasSqqgO."},                                                # 3 near the tip
+        {9: ".OGGggg+SggqqgO.", 10: ".OGggg+++SgqqgO.", 11: ".OGggSA+asSqqgO.",  # 4 the star
+         12: ".OGgGSAAasSgqgO.", 13: ".OGgGSAaasSgqgO."},
+        {9: ".OGGgggGSggqqgO.", 10: ".OGgggG+GSgqqgO.",                         # 5 fading
+         12: ".OGgGSAAasSqqgO."},
     ])
 
+BLANK = b4.BLANK
+
+# Batch 4 (IR16w-b4, on the finished IR16b4 grids). The owner's loop lesson: only what ferments
+# or breathes bulges, so none of these four bulge or widen. The loom's frame, the dehydrator
+# and the glass jar keep the still's silhouette exactly (the dehydrator's steam above the cap
+# aside); the recycler's box may jolt 1 row and its lever moves (asserted).
+
+# The loom: the shuttle slides out to the right behind the post, trailing the new red weft
+# across the warp in the shed; the beater swings down a row onto the cloth and beats it in (the
+# weft gone into the fell), comes back, and the shuttle is thrown back from the right. The cloth
+# keeps its length, so the loop has no reset step.
+LOOM_BEAT = {13: "OBbOLdLdLdldObxO", 15: "OBbOLdLdLdldObxO", 16: "OBbOOOOOOOOOObxO",
+             17: "OBbOWWBBBBBbObxO", 18: "OBbOpPpPpPpPObxO", 19: "OBbORRrrrrrpObxO"}
+LOOPS["loom"] = dict(
+    still=b4.LOOM, key=b4.LOOM_KEY, ms=300,
+    durs=[400, 200, 200, 300, 200, 400, 300, 400],
+    idea="the shuttle slides out across the warp trailing the red weft, the beater swings down "
+         "onto the cloth and beats it in, and the shuttle is thrown back",
+    frames=[
+        {13: "OBbOLr3HHH44ObxO"},                                                # 1 sliding
+        {13: "OBbOLrLrL3HHObxO"},                                                # 2 nearly out
+        {13: "OBbOLrLrLrlrObxO"},                                                # 3 the weft
+        LOOM_BEAT,                                                               # 4 the beat
+        {13: "OBbOLdLdLdldObxO"},                                                # 5 beaten in
+        {13: "OBbOLdLdL3HHObxO"},                                                # 6 thrown back
+        {13: "OBbOLd3HHH44ObxO"},                                                # 7 nearly in
+    ])
+
+# The dehydrator: warm steam wisps leave the cap's vents, left then right then the middle; with
+# each puff a warm glow climbs the louvres' faces from the tray to the cap, and the fruit's lit
+# tops darken a step as it dries for the second half. Nothing shakes. Rising steam is the
+# particle.
+DRY_DARK = {18: ".OBxffxggxrfxbO."}
+GLOW16 = {16: ".OBkxb3m3m3bxbO."}
+GLOW14 = {14: ".OBxxb3b3m3bkbO."}
+GLOW12 = {12: ".OBxxbb3b3bbxbO."}
+GLOW10 = {10: ".OBkxbbb3bbbxbO."}
+LOOPS["dehydrator"] = dict(
+    still=b4.DEHYDRATOR, key=b4.DRY_KEY, ms=300,
+    idea="warm steam wisps leave the cap's vents, left, right, then the middle; a warm glow "
+         "climbs the louvres with each puff; the fruit on the tray darkens a step as it dries",
+    frames=[
+        {1: "....:..........."} | GLOW16,                                        # 1 left vent
+        {0: ".....:..........", 1: "....:..........."} | GLOW14,                 # 2 rising
+        {0: ".....~.........."} | GLOW12 | GLOW10,                               # 3 thinning
+        {1: "..........:....."} | DRY_DARK | GLOW16,                             # 4 right vent
+        {0: "...........:....", 1: "..........:....."} | DRY_DARK | GLOW14,      # 5 rising
+        {0: "...........~...."} | DRY_DARK | GLOW12 | GLOW10,                    # 6 thinning
+        {1: ".......:........"} | DRY_DARK | GLOW16,                             # 7 the middle
+    ])
+
+# The recycler: the lever pumps down a row, two rows (the knob on the box's top), the box jolts
+# a row and rises, the lever springs back; the bottle is drawn in up the mouth and the paper
+# lifts with the pull, then the bottle slides back out and the paper's corner swings.
+REC_DOWN1 = {10: BLANK, 11: "...........OO...", 12: "..........OcaO..", 13: "..........OakO.."}
+REC_DOWN2 = {10: BLANK, 11: BLANK, 12: "...........OO...", 13: "..........OcaO..",
+             14: ".OOOOOOOOOOOOOO."}  # the knob pressed onto the top, its outline clean
+REC_IN = {18: ".OSddddGddddszO.", 19: ".OSdddGgddddszO.", 21: ".OHHHHHHLLlHszO.",
+          22: ".OzzzzzzzLlzszO."}                                       # the bottle drawn in
+REC_LIFT = {18: ".OSddddGddddszO.", 19: ".OSdddGgLLldszO.", 21: ".OHHHHHHLLlHszO.",
+            22: ".OzzzzzzzzLzszO.", 23: ".OSSSSSSSSSSszO."}             # and the paper lifts
 LOOPS["recycler"] = dict(
-    still=pad(s16.SHAPES["recycler"]), key=s16.KEY, ms=300,
-    idea="the lever pulls down two rows and springs back; scrap goes through the mouth",
+    still=b4.RECYCLER, key=b4.RECYCLE_KEY, ms=300,
+    seq=[0, 1, 2, 3, 2, 4, 0],
+    durs=[400, 300, 300, 300, 300, 400, 400],
+    idea="the lever pumps down two rows and the box jolts a row; the bottle is drawn up the "
+         "mouth and the paper lifts, then the bottle slides out again and the paper swings",
     frames=[
-        {10: "................", 11: "..........OOOO..", 12: "..........OIjO..",
-         13: "..........OOOO..",
-         18: ".OSOIjjjjjOZzzO."},
-        {10: "................", 11: "................",
-         13: "..........OIjO..", 14: ".OOOOOOOOOOOOOO.",
-         18: ".OSOjjIijjOZzzO."},
-        {10: "................", 11: "..........OOOO..", 12: "..........OIjO..",
-         13: "..........OOOO..",
-         18: ".OSOjjjjIiOZzzO."},
+        REC_DOWN1 | REC_IN,                                                      # 1 the pull
+        REC_DOWN2 | REC_LIFT,                                                    # 2 bottomed
+        dict(edits=REC_DOWN2 | REC_LIFT, drop=[24], post={}),                    # 3 the jolt
+        REC_DOWN1 | {22: ".OzkqzzzzLLlszO.", 23: ".OSSSSSSSSSlszO."},            # 4 the swing
     ])
 
+# The preserves jar: slow bubbles rise through the syrup between the fruit, the lowest fruit
+# bobs up a pixel and settles, and the cloth lid's light spreads a pixel as it puffs. The glass
+# never moves; no pulse.
+JAR_BOB = {16: ".OGyyFFfyrryqgO.", 17: ".OGYFFffryyyqgO.", 18: ".OGyyrrryyyyqgO.",
+           19: ".OgyyyyyyyyyqgO."}
+JAR_LID = {7: "...ORRRRCCCpO..."}
 LOOPS["preserves-jar"] = dict(
-    still=pad(s16.SHAPES["preserves-jar"]), key=s16.KEY, ms=300,
-    idea="pale bubbles rise slowly through the fruit and vanish at the top",
+    still=b4.PRESERVES_JAR, key=b4.JAR_KEY, ms=300,
+    idea="slow bubbles rise through the syrup between the fruit, the low fruit bobs up a pixel, "
+         "the cloth lid puffs",
     frames=[
-        {19: ".OGGFFFFff?rrqO."},
-        {17: ".OGGFFFFFf?frqO.", 20: ".OGgfffff?rrqqO."},
-        {15: ".OGGFFFFFf?frqO.", 18: ".OGGFFFFFff?rqO."},
+        {19: ".Ogyyrrr?yyyqgO."},                                                # 1 a bubble
+        {18: ".OGyFFffr?yyqgO."},                                                # 2 rising
+        JAR_BOB | {17: ".OGYFFffr?yyqgO."},                                      # 3 fruit up
+        JAR_BOB | JAR_LID | {16: ".OGyyFFf?rryqgO.", 20: ".Ogy?yyyyyyyqqO."},     # 4 a second
+        JAR_BOB | JAR_LID | {15: ".OGYrry?ffrFqgO.", 19: ".Og?yyyyyyyyqgO."},     # 5
+        {14: ".OGffrr?FFffqgO.", 18: ".OG?FFffryyyqgO."},                        # 6 fruit down
+        {13: ".OGFFffy?FFyqgO.", 17: ".OGY?FFfyyyyqgO."},                        # 7 near the top
     ])
 
 SOURCE = dict(
@@ -447,7 +556,10 @@ SOURCE = dict(
     **{"keg": hk.GRID, "cask": b1.CASK, "dye-vat": b1.DYE_VAT, "worm-bin": b1.WORM_BIN,
        "bee-house": b1.BEE_HOUSE, "cheese-press": b2.CHEESE_PRESS,
        "mayonnaise-machine": b2.MAYONNAISE_MACHINE, "seed-maker": b2.SEED_MAKER,
-       "oil-maker": b2.OIL_MAKER})
+       "oil-maker": b2.OIL_MAKER, "charcoal-kiln": b3.CHARCOAL_KILN, "furnace": b3.FURNACE,
+       "geode-crusher": b3.GEODE_CRUSHER, "crystalarium": b3.CRYSTALARIUM,
+       "loom": b4.LOOM, "dehydrator": b4.DEHYDRATOR, "recycler": b4.RECYCLER,
+       "preserves-jar": b4.PRESERVES_JAR})
 ORDER = ["keg", "cask", "dye-vat", "worm-bin", "bee-house", "cheese-press", "charcoal-kiln",
          "mayonnaise-machine", "loom", "geode-crusher", "furnace", "dehydrator", "crystalarium",
          "seed-maker", "recycler", "preserves-jar", "oil-maker"]
@@ -456,9 +568,7 @@ TICK = 100
 # The squash pulse the game adds (code, not frames): at the peak the whole sprite is `w` source
 # px wider and `h` px taller (negative: shorter), resized nearest-neighbour from the bottom
 # centre, easing in and out over `period` ms. None for the rest.
-PULSE = {
-    "preserves-jar": dict(w=2, h=-2, period=1200),
-}
+PULSE = {}  # none left: the drawn loops carry it (the jar's went with IR16w-b4, no bulge)
 
 # Particles the game adds (code, not frames). Spawn points are cell pixels (x, y), used in turn;
 # each particle rises `rise` px over `life` ms (y may go up to 16 px above the cell), a new one
@@ -471,8 +581,6 @@ PARTICLES = {
                  rise=12, life=1200, every=600),
     "dye-vat": dict(kind="bubble", colour=("root", 5), size=1, spawn=[(5, 13), (11, 13)],
                     rise=10, life=1000, every=600),
-    "preserves-jar": dict(kind="bubble", colour=("fruit", 4), size=1, spawn=[(7, 6), (10, 6)],
-                          rise=12, life=1200, every=600),
     "bee-house": dict(kind="bee", colour=("gold", 3), wing=("cream", 4), size=1,
                       spawn=[(8, 19), (9, 19)],
                       rise=14, life=1600, every=800),
@@ -569,6 +677,10 @@ def build(grid, key):
 
 ROUND4 = ["keg", "cask", "dye-vat", "worm-bin", "bee-house"]
 BATCH2 = ["cheese-press", "mayonnaise-machine", "seed-maker", "oil-maker"]
+BATCH3 = ["charcoal-kiln", "furnace", "geode-crusher", "crystalarium"]
+BATCH4 = ["loom", "dehydrator", "recycler", "preserves-jar"]
+STEAM = ":~-"  # drawn wisps, allowed outside the still's silhouette
+LEVER = (16, 10, 14)  # the recycler's lever: rows above 16, columns 10 to 13
 
 
 def near(a, b):
@@ -602,6 +714,39 @@ def check(name, m, frames, source, rows):
         assert (f[dt.H - 1] == frames[0][dt.H - 1]).all() and f[dt.H - 1].any(), (name, i)
     if name in ROUND4 + BATCH2:
         masks = [np.array([[c not in ".@=+*" for c in r] for r in g]) for g in rows]
+        for a, b in zip(order, order[1:] + order[:1]):
+            assert near(masks[a], masks[b]) and near(masks[b], masks[a]), (name, a, b, "jump")
+    if name in BATCH3:
+        # Stone and iron (owner): no bulge, widening or settle; every frame keeps the still's
+        # silhouette exactly, the motion only in parts, light and particles; 4 to 10 frames.
+        assert 4 <= len(frames) <= 10 and cell(m) == dt.W, name
+        sil = [[c != "." for c in r] for r in rows[0]]
+        for i, g in enumerate(rows):
+            assert [[c != "." for c in r] for r in g] == sil, (name, i, "silhouette changed")
+        assert 2400 % loop_ms(name) == 0, (name, "does not divide the 2400 ms cycle")
+    if name in BATCH4:
+        # Farm crafts (owner): nothing bulges or widens. The loom, the dehydrator and the jar
+        # keep the still's silhouette exactly (steam wisps above the cap aside); the recycler's
+        # box may jolt at most 1 row (one plain row out) and only its lever moves above the box.
+        assert 4 <= len(frames) <= 10 and cell(m) == dt.W, name
+        assert 2400 % loop_ms(name) == 0, (name, "does not divide the 2400 ms cycle")
+        still = rows[0]
+
+        def sil(g):
+            return np.array([[c != "." and not (c in STEAM and still[y][x] == ".")
+                              for x, c in enumerate(r)] for y, r in enumerate(g)])
+        masks = [sil(g) for g in rows]
+        if name == "recycler":
+            ly, lx0, lx1 = LEVER
+            keep = np.ones((dt.H, dt.W), bool)
+            keep[:ly, lx0:lx1] = False
+            # Outside the lever's band the frame is the still or the still with one row out.
+            options = [sil(still)] + [sil(squash(still, [d])) for d in range(ly, dt.H - 4)]
+            for i, mk in enumerate(masks):
+                assert any((mk[keep] == o[keep]).all() for o in options), (name, i, "settle")
+        else:
+            for i, mk in enumerate(masks):
+                assert (mk == masks[0]).all(), (name, i, "silhouette changed")
         for a, b in zip(order, order[1:] + order[:1]):
             assert near(masks[a], masks[b]) and near(masks[b], masks[a]), (name, a, b, "jump")
     for spec in (PULSE.get(name), PARTICLES.get(name)):
@@ -754,6 +899,16 @@ FARM2 = [(None, 1, 3), ("cheese-press", 3, 2), ("cheese-press", 4, 2), ("cheese-
          ("mayonnaise-machine", 7, 2), ("mayonnaise-machine", 8, 2),
          ("mayonnaise-machine", 9, 2), ("oil-maker", 3, 4), ("oil-maker", 4, 4),
          ("oil-maker", 5, 4), ("seed-maker", 7, 4), ("seed-maker", 8, 4), ("seed-maker", 9, 4)]
+# Batch 3's look: the player, 3 charcoal kilns, 3 furnaces, 3 geode crushers, 3 crystalariums.
+FARM3 = [(None, 1, 3), ("charcoal-kiln", 3, 2), ("charcoal-kiln", 4, 2), ("charcoal-kiln", 5, 2),
+         ("furnace", 7, 2), ("furnace", 8, 2), ("furnace", 9, 2), ("geode-crusher", 3, 4),
+         ("geode-crusher", 4, 4), ("geode-crusher", 5, 4), ("crystalarium", 7, 4),
+         ("crystalarium", 8, 4), ("crystalarium", 9, 4)]
+# Batch 4's look: the player, 3 looms, 3 dehydrators, 3 recyclers, 3 preserves jars.
+FARM4 = [(None, 1, 3), ("loom", 3, 2), ("loom", 4, 2), ("loom", 5, 2), ("dehydrator", 7, 2),
+         ("dehydrator", 8, 2), ("dehydrator", 9, 2), ("recycler", 3, 4), ("recycler", 4, 4),
+         ("recycler", 5, 4), ("preserves-jar", 7, 4), ("preserves-jar", 8, 4),
+         ("preserves-jar", 9, 4)]
 
 
 def farm_gif(built, pal, farm=FARM, path=GIF_B1):
@@ -821,7 +976,9 @@ def review_gif(built, pal, rows=None, path=GIF):
 
 
 EXPORT = ["keg", "cask", "dye-vat", "worm-bin", "bee-house",  # the approved five (IR16w-A)
-          "cheese-press", "mayonnaise-machine", "seed-maker", "oil-maker"]  # batch 2
+          "cheese-press", "mayonnaise-machine", "seed-maker", "oil-maker",  # batch 2
+          "charcoal-kiln", "furnace", "geode-crusher", "crystalarium",  # batch 3
+          "loom", "dehydrator", "recycler", "preserves-jar"]  # batch 4
 CELL_W = 20
 
 
@@ -892,7 +1049,13 @@ def main():
     review_png(built, pal, BATCH2, REVIEW_B2)
     print("review", REVIEW_B2)
     print("gif", GIF_B2, f"{FARM_MS} ms, {farm_gif(built, pal, FARM2, GIF_B2)} distinct frames")
-    for n, tx, ty in FARM + FARM2:
+    review_png(built, pal, BATCH3, REVIEW_B3)
+    print("review", REVIEW_B3)
+    print("gif", GIF_B3, f"{FARM_MS} ms, {farm_gif(built, pal, FARM3, GIF_B3)} distinct frames")
+    review_png(built, pal, BATCH4, REVIEW_B4)
+    print("review", REVIEW_B4)
+    print("gif", GIF_B4, f"{FARM_MS} ms, {farm_gif(built, pal, FARM4, GIF_B4)} distinct frames")
+    for n, tx, ty in FARM + FARM2 + FARM3 + FARM4:
         if n:
             ph, sp = tile_phase(n, tx, ty)
             print(f"  {n} at ({tx}, {ty}): phase {ph} ms, speed {sp:.2f}")

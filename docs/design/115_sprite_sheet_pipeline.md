@@ -2653,6 +2653,153 @@ own key for the wood characters:
 maker and oil maker are finished, including the four woods (honey, chestnut, barn red paint,
 dark walnut) and the barn red seed maker as drawn. Next: their working loops.
 
+## Package IR16b3 (2026-12-09): tall machines batch 3, mining machines
+
+The third finish batch on the approved IR16a shapes, each grid drawn by hand (one character per
+pixel) in `art-source/placed-machines/redraw/hand_ir16b3.py`, to the IR15c7 finish and the c14
+keg lessons. Following the IR16b2 lesson, each machine has its own material key so the batch does
+not read as one block at 1x; all four keep the keg's closed `timber` 0 outline. The script writes
+the four PNGs in `art-source/placed-machines/tall/` and pastes only their cells into
+`art/placed/placed-machines-tall.png`. Silhouettes, ideas and heights are as approved; feet on
+row 31.
+
+**Built, charcoal kiln (29 px).** Warm fired clay on the `roof` ramp (base 4, highlight 5, shade
+3, form shadow 2, underside 1). The chimney shows a dark opening at its top and a lit left face.
+The dome has a highlight cluster at its crown upper left, one clay coil seam as a shade step
+arching lower at the sides, the 2 px form shadow and 1 px reflected light down the right, and a
+darker underside row over the footing. The arched mouth stays dark (`trim` 1 and 3) with small
+embers at its foot (`wall` 2 and 3, one `wall` 5 core pixel), not an orange block. The footing is
+two staggered courses of grey fieldstone on `timber` (lit tops, joints as shade steps).
+
+**Built, furnace (28 px).** Warm grey fieldstone on the `wool` ramp: stones lit top left (`wool`
+5), mortar in `wool` 2, staggered so no mortar line runs the full width, the right side in shade
+with `wool` 1 mortar and a reflected light column. The chimney stub is stone. The arched mouth is
+dark above (`trim` 1 and 3) with the fire low and small: coals in `wall` 2, flame in `wall` 4 and
+a two pixel `bloom` 2 core. A lit sill stone under the hearth, a darker underside row.
+
+**Built, geode crusher (29 px).** Dark iron on `stone` (base 2, shade 1, lit 3, rivets and the
+top edge's highlight 4) so it reads apart from the furnace's warm stone. The hopper is seen from
+above with two geode pixels (`wool`) in its dark mouth and a cone lit left. The pale grindstone
+on `limewash` (5 lit upper left, 4 base, 3 for grit and shade, 2 at the rim lower right) with a
+small iron hub. Four rivets frame the wheel. The output slot shows one chip of amethyst (`root`
+4), a lit lip and its shadow on the housing; a darker underside, two short iron legs.
+
+**Built, crystalarium (27 px).** A clear glass dome on `glass` (3 for a highlight streak down the
+upper left, 2 base, 1 for the form shadow, a reflected light column, darker at its foot). The
+blue crystal inside is outlined in its own darkest step (`azure` 1), not the timber line, so it
+reads through the glass: a pointed prism with a lit facet left (`azure` 4) and a shaded facet
+right. The iron base has a lit top edge and a highlight cluster, a small blue gem set in its
+front, a darker underside and two short legs.
+
+Review: `art-source/build/review/ir16b3-batch3.png` (the c14 keg and the four at 8x on a light
+floor, then the keg, the player and the four at 3x and 1x on grass and on a wood floor, every
+sprite on its game ground shadow).
+
+**IR16b3 fixes (2026-12-09)**, from an independent review (approved all four with fixes; the
+materials already read apart at 1x), one pass in the same script; heights, ideas and feet on row
+31 unchanged:
+
+- Charcoal kiln: the dome read boxy (a flat crown and a square right shoulder). The crown narrows
+  to 4 px and the shoulders step out round on both sides (4, 2, 1, 1 on the left; the chimney
+  keeps its place on the right shoulder, the outline stepping out under it); the form shadow
+  starts on the shoulder, not at the top.
+- Furnace: the mottled stonework was busy at 8x. Fewer, larger stones in clear courses, each 3
+  rows (a lit top left corner, base, a shaded bottom row) with staggered joints, one long lit
+  sill stone under the hearth; the right side stays in shade with its reflected light.
+- Geode crusher: the disc in a box read as a washing machine or a clock. The grindstone becomes a
+  heavy wheel: its thick edge shows lower right in deeper shade, dressed furrows as shade pixels,
+  the iron hub with its axle's boss on the housing's side face, and a chute from the hopper
+  dropping a geode onto the wheel. The slot sits one row lower.
+- Crystalarium: its base twinned the crusher's (a plain grey box, the same legs). It is now a lit
+  collar under the dome over a dark iron drum (`stone` 1, lit left and round), with two bands of
+  rivets, the gem in the front, a `timber` 1 underside and short round bun feet.
+
+**Owner approved IR16b3 with its fixes, 2026-12-09:** the charcoal kiln, furnace, geode crusher
+and crystalarium are finished as drawn. Next: their working loops. Batch 4 is the farm crafts in
+wood, cloth, paint and glass: loom, dehydrator, recycler and preserves jar.
+
+## Package IR16b4 (2026-12-09): tall machines batch 4, farm crafts
+
+The last finish batch on the approved IR16a shapes, each grid drawn by hand (one character per
+pixel) in `art-source/placed-machines/redraw/hand_ir16b4.py`, to the IR15c7 finish and the c14
+keg lessons. Each machine has its own material key, apart from each other and from the woods
+already used (honey, chestnut, barn red, dark walnut, the cask's red); all four keep the keg's
+closed `timber` 0 outline. The script writes the four PNGs in `art-source/placed-machines/tall/`
+and pastes only their cells into `art/placed/placed-machines-tall.png`. Silhouettes, ideas and
+heights are as approved; feet on row 31.
+
+**Built, loom (26 px).** A pale oak frame on the `siding` ramp (base 5, highlight 6, shade 4,
+form shadow 3). The top beam has a lit top with a highlight cluster upper left and the warp
+wound over it (`linen` 3 pixels on the beam's shaded front). Four separate pale warp threads run
+from the beam to the beater over the loom's shadow (gaps `siding` 3), in the beam's shadow
+(`linen` 2) for the first row, with a pointed honey shuttle (`amber` 4, `hair` 5, `amber` 3 and 2)
+lying across them. The beater bar is a lit stick over the fell (the newest weft in its shadow);
+under it a tall panel of woven cloth on `cloth` (4 lit, 3 base, 2 shade) with a pale woven stripe
+(`linen`), and the cloth continues wound onto the cloth beam, with a darker underside row. Posts
+lit on the left, the right post in shade; legs with lit outer and darker inner faces.
+
+**Built, dehydrator (30 px).** A weathered grey-brown cabinet on the `timber` ramp (base 3,
+highlight 4, shade 2, gaps and underside 1). A vented cap, a low hip lit top left and shading to
+the right, with three slots; a lit eave front and its dark underside. The louvred door sits in
+dark gaps under a lit top rail: close set slats, each a lit top edge over a darker face that
+tips down into shadow at the hinge end, so they read angled; two dark iron hinge straps on the
+left and an iron knob on the right. Under the door a drying tray is pulled out, with apricot,
+apple and red slices (`wall`, `gold`, `fruit`, lit tops over shaded fronts) on its lit front
+lip. The cabinet's right side in shade, a lit base rail, a darker underside, short legs.
+
+**Built, recycler (22 px).** The approved sage paint (`sage` 3 base, 4 lit top edge and
+highlight, 2 and 1 for the shade). The lever is an iron rod up the right with a round ball knob
+and an iron collar where it enters the box. The wide mouth is dark (`trim` 1) under the
+hood's shadow, with no framed rim, and scraps spill out over its lit chute lip: an amber bottle
+(`amber` 3, 2, 1) sliding out neck first and a paper sheet (`linen` 3, 2) whose corner hangs down
+the box. A darker underside, short legs.
+
+**Built, preserves jar (26 px).** A red cloth lid puffed over the neck, tied with a pale string
+(`linen`, the knot on the right), its skirt in folds. Clear glass on `glass` (a highlight streak
+down the left, form shadow and reflected light down the right, darker at its foot). Judgement
+call: the fruit sits in golden syrup (`gold` 2 and 3), not dark red, so three large round red
+fruit (`fruit` 4 lit upper left, 3, 2) read as separate fruit at 1x rather than one red block
+(the first look).
+The light pine crate on `dirt` (2 base, 4 lit, `thatch` 5 seams, 1 shade, 0 underside), two
+planks, short corner legs.
+
+**IR16b4 fixes (2026-12-09)**, from an independent review (the loom and the recycler approved
+with fixes for what they read as, the dehydrator and the preserves jar approved with small fixes),
+one pass in the same script; heights, ideas, materials and feet on row 31 unchanged:
+
+- Loom: the warp read as a pale panel (a chair back or a window with a curtain), because the
+  gaps between the threads were transparent and the threads pale on a light floor. The gaps are
+  now dark (`timber` 1), so four separate threads run the full height from the beam to the
+  beater, thread, gap, thread, and a lit shuttle lies across them; it reads as a frame loom at 1x.
+- Recycler: the framed dark mouth read as an old television or radio screen. The rim outline is
+  gone: the mouth sits under the hood's shadow and opens onto a lit chute lip, with an amber
+  bottle sliding out neck first and a paper sheet spilling over the lip, its corner hanging down
+  the box, so it reads as an opening things go into. The sage box, the lever and the height stay.
+- Dehydrator: flat and a bit like a bookshelf. The cap is a low hip lit top left and shading to
+  the right, with a lit eave front over a dark underside; the door has visible rails and stiles
+  inside dark edge gaps; every louvre is the same dark gap, lit slat edge and shaded face, with a
+  tray of fruit slices seen through one gap. Still the weakest read of the four at 1x.
+- Preserves jar: the fruit was busy at 8x. Three larger round fruit, staggered in the syrup.
+
+**IR16b4 round 2 (2026-12-09)**, from a second independent review against the batch 3 bar,
+one round in the same script; silhouettes, heights, materials and feet on row 31 unchanged:
+
+- Loom: still read as a chair back with a seat cushion at 3x and 1x. The warp gaps are now a mid
+  shade (`siding` 3), so pale threads lie over the loom's shadow rather than dark cage bars; the
+  shuttle is a pointed honey boat; the boxed cushion is gone: the cloth is a taller woven panel
+  starting at the fell under the beater, with a pale woven stripe, running onto the cloth beam.
+- Dehydrator: still read as a cabinet with shelves. The door now sits in dark gaps with close
+  set louvres (lit top edge over a darker face, darker at the hinge end, so they read angled),
+  dark iron hinge straps and knob that show against the wood, and a drying tray pulled out under
+  the door with apricot, apple and red slices, so it reads at 1x as a drying cabinet at work.
+- Recycler and preserves jar: rechecked at 3x and 1x, they hold; unchanged.
+
+Verdict: all four approved as finished game art, level with batch 3.
+
+Review: `art-source/build/review/ir16b4-batch4.png` (the c14 keg and the four at 8x on a light
+floor, then the keg, the player and the four at 3x and 1x on grass and on a wood floor, every
+sprite on its game ground shadow).
+
 ## Working loops for the tall machines (owner, 2026-12-09)
 
 The owner noted that Stardew's machines move while they work (the keg and the cask for sure).
@@ -2950,3 +3097,85 @@ still not exported.
 press, mayonnaise machine, seed maker and oil maker too (74 frames; the 16 px wide frames sit
 centred in the 20 px cells). The export writes JSON that Prettier reformats, so run
 `npx prettier --write` on the two JSON files after each export.
+
+**Batch 3 loops (2026-12-09)**, IR16w-b3: the working loops of the charcoal kiln, furnace,
+geode crusher and crystalarium, drawn in `shapes_ir16w.py` on their approved IR16b3 grids
+(imported from `hand_ir16b3.py`, so frame 0 is the finished still). Stone and iron do not
+bulge, widen or settle: the script asserts that every frame keeps the still's silhouette
+exactly (16 px cell, 4 to 10 drawn frames, each loop dividing the 2400 ms cycle). The motion is
+in parts, light and particles; the glow stays a few bright pixels.
+
+| Machine | Frames | Play order, ms | Time | What moves | Particles |
+| --- | --- | --- | --- | --- | --- |
+| charcoal kiln | 7 | 0 to 6, ms 400 300 300 300 400 300 400 | 2.4 s | the embers flicker, the hot point wandering left and back; the glow rises into the mouth and lights 3 px of clay under the sill; a spark lifts off the embers, rises a row and goes out; the embers dim and brighten again | smoke from the chimney as the table (2 px shrinking to 1, drifting right, rise 16 / 1600, every 800) |
+| furnace | 7 | 0 to 6, ms 400 300 300 400 400 300 300 | 2.4 s | the fire stirs, rises, swells to a near white core (3 px, then 2) held two frames, and settles low; the sill stone under the mouth lights (2 px, then 4, then back); a spark rises in the dark of the mouth | sparks from the chimney as the table (1 px, rise 12 / 600, every 800) |
+| geode crusher | 6 | 0 to 5, 200 ms each | 1.2 s | the wheel turns 60 degrees a frame (a full turn per loop): its furrow pixels step clockwise round the hub, and a dressing notch runs down its thick edge; a geode drops down the chute behind the wheel, the chute stays empty a beat while the hopper's geodes jostle, and the next one drops in; grit and the amethyst chip slide out along the output slot | none |
+| crystalarium | 6 | 0 1 2 3 4 5 0 0 0, ms 400 100 100 100 300 200 400 400 400 | 2.4 s | a glint (a cream point) runs up the lit facet in three quick steps, opens into a small 5 px star at the crystal's tip while the glass beside the crystal lights faintly, fades to a point with pale arms, and the crystal rests 1.2 s | none |
+
+Judgement calls: the crusher's furrows keep the still's light shade step, so the turn reads as
+a gentle shimmer at 1x rather than a strong spoke; the edge notch is the darker mark that
+carries it. The crystalarium plays its glint fast and rests long, so a row of them twinkles
+rather than flashes. The kiln and furnace keep their table particles unchanged.
+
+Review: `art-source/build/review/ir16w-loops-batch3.gif` (the player and 3 of each at 3x on
+grass with ground shadows, each at its own tile phase and speed, 5 s) and
+`art-source/build/review/ir16w-loops-batch3.png` (each loop's frames at 4x, named, with the
+play order and timing). Not exported: `EXPORT`, `art/placed/placed-machines-working.png` and
+`src/content/machine-loops.json` are unchanged until the owner looks at the GIF.
+
+**Owner approved batch 3 loops, 2026-12-09:** all four as drawn. Exported to the game: `EXPORT`
+in `shapes_ir16w.py` now lists the 13 approved machines, so
+`art/placed/placed-machines-working.png` and `src/content/machine-loops.json` carry the charcoal
+kiln, furnace, geode crusher and crystalarium too (100 frames), with the kiln's smoke and the
+furnace's sparks. `tests/machineloop.test.ts` lists the 13.
+
+**Batch 4 loops (2026-12-09)**, IR16w-b4: the working loops of the loom, dehydrator, recycler
+and preserves jar, drawn in `shapes_ir16w.py` on their approved IR16b4 grids (imported from
+`hand_ir16b4.py`, so frame 0 is the finished still), to the owner's loop lesson: none of the
+four ferments or breathes, so nothing bulges or widens. The script asserts per frame that the
+loom, the dehydrator and the jar keep the still's silhouette exactly (the dehydrator's steam
+wisps above the cap aside), that outside its lever the recycler is the still or the still with
+one plain row out (a 1 row jolt), that nothing jumps more than 1 px between consecutive frames,
+16 px cells, 4 to 10 drawn frames, and each loop dividing the 2400 ms cycle.
+
+| Machine | Frames | Play order, ms | Time | What moves | Particles |
+| --- | --- | --- | --- | --- | --- |
+| loom | 8 | 0 to 7, ms 400 200 200 300 200 400 300 400 | 2.4 s | the shuttle slides right across the warp and out behind the post, trailing the new red weft through the shed; the beater swings down a row onto the cloth (the fell in its shadow), beating the weft in, and back; the shuttle is thrown back from the right; the cloth keeps its length (IR16w-b4 review) | none |
+| dehydrator | 8 | 0 to 7, 300 ms each | 2.4 s | steam wisps (2 px, thinning to a light puff) leave the cap's left vent, then the right, then the middle; with each puff a warm amber glow climbs the louvres' faces from the tray towards the cap (IR16w-b4 review); for the second half the fruit's lit tops on the tray darken a step as it dries; nothing shakes | steam as the table (1 px, sway, rise 10 / 1200, every 600) |
+| recycler | 5 | 0 1 2 3 2 4 0, ms 400 300 300 300 300 400 400 | 2.4 s | the lever pumps down a row, then two (the knob pressed onto the box's top, the outline unbroken), the box jolts a row and rises, the lever springs back; with the pull the bottle is drawn up the mouth and the paper lifts, then the bottle slides out again and the paper's corner swings | none |
+| preserves jar | 8 | 0 to 7, 300 ms each | 2.4 s | a pale bubble rises slowly up the syrup between the fruit, a second from the lower left; the lowest fruit bobs up 1 px for three frames and settles; the cloth lid's light spreads a pixel as it puffs; the glass never moves | none |
+
+Judgement calls: the jar's code pulse and its bubble particles above the lid are removed (no
+bulge, and the cloth lid is closed, so its bubbles stay in the syrup, drawn); `PULSE` is now
+empty. The jar's lid puffs in its light only, not its outline, so the glass and lid keep the
+silhouette exactly. The dehydrator's fruit darkens and resets each loop rather than drying
+for good, kept to one step on the lit tops so it reads as warmth, not a flicker. The loom's
+cloth keeps its length; the new weft shows in the shed and vanishes at the beat (IR16w-b4
+review; first drawn as the cloth growing a row and resetting, which stepped at 1x).
+
+Review: `art-source/build/review/ir16w-loops-batch4.gif` (the player and 3 of each at 3x on
+grass with ground shadows, each at its own tile phase and speed, 5 s) and
+`art-source/build/review/ir16w-loops-batch4.png` (each loop's frames at 4x, named, with the
+play order and timing). Not exported: `EXPORT`, `art/placed/placed-machines-working.png` and
+`src/content/machine-loops.json` are unchanged until the owner looks at the GIF.
+
+**IR16w-b4 review (2026-12-09)**, an independent look at the four loops at 1x, 3x and 8x, one
+fix round:
+
+- Loom: approve with fixes. The cloth's reset (a row longer at the beat, shorter as the shuttle
+  landed) stepped at 1x; the cloth now keeps its length and the new red weft trails the shuttle
+  through the shed (frames 1 to 3) and is beaten in at frame 4. The frame is unchanged.
+- Dehydrator: approve with fixes. It read only by its 1 px wisps; a warm amber glow now climbs
+  the louvres' faces with each puff (row 16, 14, then 12 and 10, fainter as it rises), inside
+  the silhouette, so it reads at 1x without shaking. Wisps and fruit darkening kept.
+- Recycler: approve with fixes. At the lever's low point the knob's iron replaced two pixels of
+  the box's top outline; the outline now stays whole and the knob sits pressed onto it. The pump
+  and jolt read at 1x.
+- Preserves jar: approve. The bubbles and the 1 px bob read at 1x; no pulse, no bubbles above
+  the lid, the glass and lid exact.
+
+**Owner approved batch 4 loops with the review fixes, 2026-12-09:** all four as drawn. Exported
+to the game: `EXPORT` in `shapes_ir16w.py` now lists all 17 tall machines, so
+`art/placed/placed-machines-working.png` and `src/content/machine-loops.json` carry the loom,
+dehydrator, recycler and preserves jar too (129 frames). `tests/machineloop.test.ts` lists the
+17. Every tall machine now has its finished still and its working loop.

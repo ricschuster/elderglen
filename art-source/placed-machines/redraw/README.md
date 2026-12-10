@@ -89,3 +89,5 @@ each hand script's main exit), as the old 25 cell layout would break both sheets
   machines: c6 with the middle hoop's light row and shade-step upper seams. The current keg; c1
   to c6 are the record (rerunning any would overwrite it). `--review` renders
   `art-source/build/review/ir15c7-keg.png` (c7, c6, c4 at 8x).
+- `hand_ir16b3.py`: tall machines batch 3 by hand (IR16b3, note 115), the mining machines; `--review` renders `art-source/build/review/ir16b3-batch3.png`.
+- `hand_ir16b4.py`: tall machines batch 4 by hand (IR16b4, note 115), the farm crafts; `--review` renders `art-source/build/review/ir16b4-batch4.png`.
