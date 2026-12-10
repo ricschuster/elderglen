@@ -70,15 +70,15 @@ STONE = dict(BASE, **{
 })
 
 TORCH = [  # 11 px: a short stick, an iron cup and a flame
-    "........R.......",  # 21 the tip, leaning a touch to the right
-    ".......R#.......",  # 22
-    "......R&#R......",  # 23
-    "......#%&#......",  # 24 the flame nested: orange round warm round bright round the core
-    ".....R&Y%#R.....",  # 25
-    ".....#%@Y&#.....",  # 26 the core low, where the flame leaves the cup
-    ".....OcccaO.....",  # 27 the iron cup's lit rim
-    "......OcaO......",  # 28 the cup tapers onto the stick
-    "......O43O......",  # 29 the stick: lit left, shade right
+    ".......R........",  # 21 the tip
+    "......R#R.......",  # 22
+    "......#&#R......",  # 23 a lick on the right
+    ".....R&Y%#......",  # 24 the flame nested: orange round warm round bright round the core
+    ".....#%@Y&......",  # 25 the core low, where the flame leaves the cup
+    ".....OcaakO.....",  # 26 the iron cup: one lit pixel, the stone 2 line, dark iron right
+    "......OakO......",  # 27 the cup tapers onto the stick
+    "......O43O......",  # 28 the stick: lit left, shade right
+    "......O43O......",  # 29
     "......O32O......",  # 30 a little darker to the foot
     "......OOOO......",  # 31
 ]
@@ -92,9 +92,9 @@ CAMPFIRE = [  # 12 px, 16 wide: crossed logs and a fire inside a ring of stones
     "..ODtO%@Y%OtuO..",  # 25
     "...ODte@YetuO...",  # 26 fire light on the logs' inner ends
     "OOOOOOOOOOOOOOOO",  # 27 the stone ring's top edge
-    "OLLBOLLBOLBbOBbO",  # 28 four stones, lit top left, the right one in shade
-    "OLBbOLBbOBBbObwO",  # 29
-    "OBbwOBbwObbwOwwO",  # 30 each stone darker to its foot
+    "OLBbOLBbOBBbObbO",  # 28 four stones, one lit pixel each, darker to the right
+    "OBBbOBBwOBbwObwO",  # 29
+    "ObbwObbwObwwOwwO",  # 30 each stone darker to its foot
     "OOOOOOOOOOOOOOOO",  # 31
 ]
 
@@ -141,12 +141,12 @@ WOOD_BRAZIER = FIRE + [  # 24 px: a deep wooden bowl of fire with an iron hoop, 
 
 STONE_BRAZIER = FIRE + [  # 24 px: a deep stone bowl of fire on a thick stem and a stepped foot
     ".OOO#&%YY%&#OOO.",  # 13 the back rim's ends, the fire rising from the mouth
-    "OLLd#%Y@@Y%#dbwO",  # 14 the lip's top, the dark inside at each end, the core
-    "OLLLLBBBBBBBbbwO",  # 15 the lip, lit along its top
-    "OBLLBBBBBBbbbwwO",  # 16 a highlight cluster upper left
-    ".OBBBBBBBbbbwbO.",  # 17 2 px form shadow, 1 px reflected light
-    ".OBBBBBBbbbwwbO.",  # 18
-    "..OBBBBbbbbwwO..",  # 19
+    "OLBd#%Y@@Y%#dbwO",  # 14 the lip's top, the dark inside at each end, the core
+    "OLLBBBBBBBBBbbwO",  # 15 the lip's lit top edge
+    "OBBBBBBBBBBbbwwO",  # 16 the lip's face, in front of the bowl
+    ".ObbbbbbbbbbwwO.",  # 17 the shadow under the lip
+    ".OBLLBBBBbbbwbO.",  # 18 a highlight cluster; 2 px form shadow, 1 px reflected light
+    "..OBBBBBbbbwwO..",  # 19
     "...OwwwwwwwWO...",  # 20 the underside, darker
     "....OOOOOOOO....",  # 21
     ".....OwwwWO.....",  # 22 the stem in the bowl's shadow
