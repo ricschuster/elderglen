@@ -1,0 +1,25 @@
+{
+  "cell": [16, 32],
+  "names": [
+    "chest-big-chest",
+    "chest-big-stone-chest",
+    "chest-chest",
+    "chest-open-big-chest",
+    "chest-open-big-stone-chest",
+    "chest-open-chest",
+    "chest-open-stone-chest",
+    "chest-stone-chest",
+    "farmdecor-gravestone",
+    "farmdecor-hollow-lantern",
+    "farmdecor-keepsake-lantern",
+    "farmdecor-ornamental-hay-bale",
+    "light-campfire",
+    "light-gourd-lantern",
+    "light-iron-lamp-post",
+    "light-lightning-rod",
+    "light-stone-brazier",
+    "light-torch",
+    "light-wood-brazier",
+    "light-wood-lamp-post"
+  ]
+}

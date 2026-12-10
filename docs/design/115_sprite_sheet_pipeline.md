@@ -3233,3 +3233,26 @@ The fix round: the doghouses and cat trees went from 32x48 (47 and 48 px) to 32x
 31 px, 28 wide), the open chests got a lid tilted back with a lighter inner face and a three
 row dark inside, the hay bale became upright straw bundles, the cat tree pads 3 px thick, and
 the wood brazier a deeper bowl.
+
+## Package ID2 (2026-12-10): standing decor plumbing
+
+Code and sheets only, in the IR15b1 style; the finish art comes later. Owner rulings: standing
+decor is drawn at its own height from the footprint's bottom centre, rising above its tile and
+sorting by its row like the tall machines.
+
+- **Sheet split:** `art/placed/placed-decor.png` and `.json` (37 cells) became four sheets, every
+  cell name unchanged. `placed-decor` keeps the 12 flat cells (artifact spot, 2 floors, 2
+  wallpapers, 3 fertilizers, 3 bombs, mine ladder) at 16 by 16, pixels unchanged.
+  `placed-decor-tall` holds the 20 one tile standing pieces (8 chests, the lights, the gourd and
+  keepsake and hollow lanterns, gravestone, hay bale) at 16 by 32. `placed-decor-bird` is the
+  bird house alone at 16 by 48. `placed-decor-wide` holds the doghouse, dark doghouse, cat tree
+  and dark cat tree at 32 by 32 (still a 2 by 2 footprint).
+- **Placeholder art:** the ID1 shapes, written by `art-source/decor/place_id1.py` (the grids in
+  `shapes_id1.py` are untouched). Each piece is also saved to `art-source/decor/tall/<name>.png`.
+  They stand until the finish batches.
+- **World:** chests (and the camp chest) and lights already stood from the tile's bottom centre,
+  so the taller picture rises. A 2 by 2 decoration is now one picture at the footprint's bottom
+  centre, sorted by its bottom row, instead of one copy per covered tile. The ready mark over a
+  lightning rod is lifted 16 px like the machines' (`readyMark`).
+- **Slots:** the pack, toolbar, chest and gallery already size icons with `fitIcon`, so the tall
+  and wide pictures fit their slots whole. The placement ghost is a footprint, with no art.
