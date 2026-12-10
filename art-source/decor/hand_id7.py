@@ -39,9 +39,9 @@ dt, hk, px = h3.dt, h3.hk, h3.px
 REVIEW = os.path.join(dt.ROOT, "art-source", "build", "review", "id7-chests.png")
 
 # Body tones, light to dark. Paint takes these; every other character is trim.
-BODY = "HLPbsf"
+BODY = "HLPbsfgV"
 # The paint greys per body tone: lit near white, the form shadow a mid grey.
-PAINT = {"H": 255, "L": 236, "P": 244, "b": 204, "s": 166, "f": 128}
+PAINT = {"H": 255, "L": 236, "P": 244, "b": 204, "s": 166, "f": 128, "g": 166, "V": 100}
 
 # Trim shared by both materials: outline, dark iron bands, a brass lock, the dark inside.
 TRIM = {
@@ -52,7 +52,6 @@ TRIM = {
     "Y": ("gold", 4),    # lock, the glint
     "y": ("gold", 3),    # lock, base brass
     "u": ("gold", 2),    # lock, shade
-    "B": ("timber", 1),  # the inside, dark
     "X": ("trim", 1),    # the inside, deepest under the front rim
 }
 
@@ -65,6 +64,9 @@ WOOD = dict(TRIM, **{
     "b": ("hair", 3),    # base
     "s": ("hair", 2),    # shade
     "f": ("hair", 1),    # form shadow, the underside
+    "g": ("hair", 2),    # a grain mark
+    "V": ("hair", 2),    # the back inner wall, body: it takes the paint
+    "B": ("hair", 1),    # the floor inside, a step darker, the left wall's shadow (trim)
 })
 
 # Cool grey stone on `wool` (the stone family), bands and lock as the wood chest.
@@ -75,6 +77,9 @@ STONE = dict(TRIM, **{
     "b": ("wool", 3),
     "s": ("wool", 2),
     "f": ("wool", 1),
+    "g": ("wool", 3),    # no grain on stone (it read as a crack): the base
+    "V": ("wool", 2),
+    "B": ("wool", 1),
 })
 
 CHEST = [  # 17 px: a box with a rounded lid, two iron bands, a brass lock hung from the seam
@@ -90,7 +95,7 @@ CHEST = [  # 17 px: a box with a rounded lid, two iron bands, a brass lock hung 
     "OHbZbbbbbbbbAsfO",  # 24 a highlight cluster, a glint on the band
     "OHLAbbbbbbbbAsfO",  # 25
     "OLbAbbbbbbbbAsfO",  # 26
-    "OLbAbbbbbssbAsfO",  # 27 one grain mark
+    "OLbAbbbbbggbAsfO",  # 27 one grain mark
     "OLbAbbbbbbbbAsfO",  # 28
     "ObbAbbbbbbbbAsfO",  # 29
     "OffKffffffffKffO",  # 30 the form shadow
@@ -113,7 +118,7 @@ BIG_CHEST = [  # 21 px: a taller box with a domed lid
     "OLbbbAbbbbAbbsfO",  # 23
     "OLbbbAbbbbAbbsfO",  # 24
     "OLbbbAbbbbAbbsfO",  # 25
-    "OLbbbAbbssAbbsfO",  # 26 one grain mark
+    "OLbbbAbbggAbbsfO",  # 26 one grain mark
     "OLbbbAbbbbAbbsfO",  # 27
     "OLbbbAbbbbAbbsfO",  # 28
     "ObbbbAbbbbAbbsfO",  # 29
@@ -121,51 +126,51 @@ BIG_CHEST = [  # 21 px: a taller box with a domed lid
     "OOOOOOOOOOOOOOOO",  # 31
 ]
 
-OPEN_CHEST = [  # 21 px: the lid tilted back, its lighter inner face, a dark inside
-    "...OOOOOOOOOO...",  # 11
-    "..OHLLLLLLLLbO..",  # 12 the inner rim, lit
-    "..OLPZPPPPZPbO..",  # 13 the inner panel
-    "..OLPAPPPPAPbO..",  # 14
-    "..OLbAbbbbAbsO..",  # 15
-    "..ObsKssssKssO..",  # 16 darker toward the hinge
-    ".OOOOOOOOOOOOOO.",  # 17
-    "OBBBBBBBBBBBBBBO",  # 18 the inside
-    "OBBBBBBBBBBBBBBO",  # 19
-    "OXXXXXXXXXXXXXXO",  # 20 deepest under the front rim
-    "OHLLLLLLLLLLLbsO",  # 21 the front's top edge, lit
+OPEN_CHEST = [  # 21 px: the lid hinged at the back and tilted back, the box open below it
+    "..OOOOOOOOOOOO..",  # 11 the lid's far edge, its curve
+    ".OHZLLLLLLLLZsO.",  # 12 the lid's front lip, the band ends wrapping it
+    "OLPPPPPPPPPPPbsO",  # 13 the lid's inner face, lighter than the box
+    "OLPPPPPPPPPPbbsO",  # 14
+    ".OfAffffffffAfO.",  # 15 the hinge line, darker, two iron hinges, the lid's corners
+    "OLLLLLLLLLLLLLsO",  # 16 the box's back rim, lit
+    "OLBVVVVVVVVVVVsO",  # 17 the back inner wall, the left wall's shadow on it
+    "OLBVVVVVVVVVVVsO",  # 18
+    "OLXBBBBBBBBBBVsO",  # 19 the floor, a step darker, the right inner wall lit
+    "OLXXXXXXXXXXXBsO",  # 20 deepest just under the front rim
+    "OHLLLLLLLLLLLbsO",  # 21 the front rim's top edge, lit
     "OLbZbbbOObbbAsfO",  # 22
     "OLbAbbOYyObbAsfO",  # 23 the lock plate
     "OHbAbbOyuObbAsfO",  # 24
     "OHLAbbbOObbbAsfO",  # 25
     "OLbAbbbbbbbbAsfO",  # 26
-    "OLbAbbbbbssbAsfO",  # 27 one grain mark
+    "OLbAbbbbbggbAsfO",  # 27 one grain mark
     "OLbAbbbbbbbbAsfO",  # 28
     "ObbAbbbbbbbbAsfO",  # 29
     "OffKffffffffKffO",  # 30
     "OOOOOOOOOOOOOOOO",  # 31
 ]
 
-OPEN_BIG_CHEST = [  # 25 px: the same for the big chest
-    "....OOOOOOOO....",  # 7
-    "...OHLLLLLLbO...",  # 8 the inner rim, lit
-    "..OLPPZPPZPPbO..",  # 9 the inner panel
-    "..OLPPZPPZPPbO..",  # 10
-    "..OLPPAPPAPbbO..",  # 11
-    "..OLbbAbbAbbsO..",  # 12
-    "..ObbbAbbAbssO..",  # 13
-    "..OsssKssKsssO..",  # 14 darker toward the hinge
-    "OOOOOOOOOOOOOOOO",  # 15
-    "OBBBBBBBBBBBBBBO",  # 16 the inside
-    "OBBBBBBBBBBBBBBO",  # 17
-    "OXXXXXXXXXXXXXXO",  # 18 deepest under the front rim
-    "OHLLLLLLLLLLLbsO",  # 19 the front's top edge, lit
+OPEN_BIG_CHEST = [  # 25 px: the same for the big chest, the domed lid tilted back
+    "....OOOOOOOO....",  # 7 the dome's far edge
+    "..OOHZLLLLZbOO..",  # 8 the lid's front lip, the band ends wrapping it
+    ".OLHPPPPPPPPbsO.",  # 9 the lid's inner face
+    "OLPPPPPPPPPPPbsO",  # 10
+    "OLPPPPPPPPPPPbsO",  # 11
+    "OLbbbbbbbbbbbssO",  # 12 darker toward the hinge
+    ".OfffAffffAfffO.",  # 13 the hinge line, two iron hinges, the lid's corners
+    "OLLLLLLLLLLLLLsO",  # 14 the box's back rim, lit
+    "OLBVVVVVVVVVVVsO",  # 15 the back inner wall
+    "OLBVVVVVVVVVVVsO",  # 16
+    "OLXBBBBBBBBBBVsO",  # 17 the floor, a step darker
+    "OLXXXXXXXXXXXBsO",  # 18 deepest under the front rim
+    "OHLLLLLLLLLLLbsO",  # 19 the front rim's top edge, lit
     "OLbbbZbOObAbbsfO",  # 20
     "OLbbbAOYyOAbbsfO",  # 21 the lock plate
     "OHbbbAOyuOAbbsfO",  # 22
     "OHLbbAbOObAbbsfO",  # 23
     "OLbbbAbbbbAbbsfO",  # 24
     "OLbbbAbbbbAbbsfO",  # 25
-    "OLbbbAbbssAbbsfO",  # 26 one grain mark
+    "OLbbbAbbggAbbsfO",  # 26 one grain mark
     "OLbbbAbbbbAbbsfO",  # 27
     "OLbbbAbbbbAbbsfO",  # 28
     "ObbbbAbbbbAbbsfO",  # 29
@@ -193,15 +198,16 @@ def body_mask(rows):
     return np.array([[ch in BODY for ch in row] for row in grid])
 
 
-def layers(rows, still):
+def layers(rows, still, key):
     """Paint (RGBA greys) and trim (indexed) from the same grid, by character class."""
+    grey = dict(PAINT, g=PAINT["b"] if key["g"] == key["b"] else PAINT["g"])
     body = body_mask(rows)
     grid = ["." * dt.W] * (dt.H - len(rows)) + rows
     paint = np.zeros((dt.H, dt.W, 4), np.uint8)
     for y, row in enumerate(grid):
         for x, ch in enumerate(row):
             if ch in BODY:
-                paint[y, x] = (PAINT[ch],) * 3 + (255,)
+                paint[y, x] = (grey[ch],) * 3 + (255,)
     trim = np.where(body, 0, still).astype(np.uint8)
     p, t, s = paint[..., 3] > 0, trim > 0, still > 0
     assert not (p & t).any(), "paint and trim overlap"
@@ -232,10 +238,19 @@ def review(built, lay):
             im.alpha_composite(Image.fromarray(px.to_rgba(trim, pal), "RGBA"))
             painted.append(im)
             whole.append(tinted(rgba[n], c))
+    opened = [keg, hk.player()]
+    for n in ("chest-open-chest", "chest-open-big-chest", "chest-open-stone-chest",
+              "chest-open-big-stone-chest"):
+        paint, trim = lay[n]
+        for c in PAINT_SAMPLES:
+            im = tinted(paint, c)
+            im.alpha_composite(Image.fromarray(px.to_rgba(trim, pal), "RGBA"))
+            opened.append(im)
     rows = [[h3.scene(ims, 8, light, "grass", 32)],
             [h3.scene(ims, 3, light, "grass", 12)],
             [h3.scene(ims, 1, grass, "grass", 6), h3.scene(ims, 1, floor, "dirt", 6)],
-            [h3.scene(painted, 3, light, "grass", 12), h3.scene(whole, 3, light, "grass", 12)]]
+            [h3.scene(painted, 3, light, "grass", 12), h3.scene(whole, 3, light, "grass", 12)],
+            [h3.scene(opened, 3, light, "grass", 12)]]
     pad = 16
     w = max(sum(p.width + pad for p in r) + pad for r in rows)
     h = sum(max(p.height for p in r) + pad for r in rows) + pad
@@ -256,7 +271,7 @@ def main():
     for n, (g, k) in PIECES.items():
         assert len(g) == HEIGHTS[n.replace("stone-", "")], n
         built[n] = h3.build(g, k)
-        lay[n] = layers(g, built[n])
+        lay[n] = layers(g, built[n], k)
     for n, a in built.items():
         px.write_indexed(a, os.path.join(h3.TALL, n + ".png"))
         Image.fromarray(lay[n][0], "RGBA").save(os.path.join(h3.TALL, n + "-paint.png"))
