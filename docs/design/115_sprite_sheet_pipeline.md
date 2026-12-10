@@ -2730,19 +2730,22 @@ heights are as approved; feet on row 31.
 
 **Built, loom (26 px).** A pale oak frame on the `siding` ramp (base 5, highlight 6, shade 4,
 form shadow 3). The top beam has a lit top with a highlight cluster upper left and the warp
-wound over it (`linen` 3 pixels on the beam's shaded front). Four separate warp threads run the
-full height from the beam to the beater, thread and dark gap (`timber` 1) in turn, in the beam's
-shadow (`linen` 2) for the first row, with a lit shuttle lying across them. The beater bar is a lit stick; under it
-the woven cloth on `cloth` (4 lit, 3 base, 2 shade), and the cloth continues wound onto the
-cloth beam, with a darker underside row. Posts lit on the left, the right post in shade; legs
-with lit outer and darker inner faces.
+wound over it (`linen` 3 pixels on the beam's shaded front). Four separate pale warp threads run
+from the beam to the beater over the loom's shadow (gaps `siding` 3), in the beam's shadow
+(`linen` 2) for the first row, with a pointed honey shuttle (`amber` 4, `hair` 5, `amber` 3 and 2)
+lying across them. The beater bar is a lit stick over the fell (the newest weft in its shadow);
+under it a tall panel of woven cloth on `cloth` (4 lit, 3 base, 2 shade) with a pale woven stripe
+(`linen`), and the cloth continues wound onto the cloth beam, with a darker underside row. Posts
+lit on the left, the right post in shade; legs with lit outer and darker inner faces.
 
 **Built, dehydrator (30 px).** A weathered grey-brown cabinet on the `timber` ramp (base 3,
 highlight 4, shade 2, gaps and underside 1). A vented cap, a low hip lit top left and shading to
-the right, with three slots; a lit eave front and its dark underside. The door is a lit top
-rail, two stiles and a bottom rail, its edges dark gaps. Four louvres, each a dark gap, a lit
-slat edge and a shaded slat face, with dried fruit (`wall` 3) on the trays seen through the gaps;
-two iron hinges on the left, an iron knob on the right stile. A lit base rail, a darker underside, short legs.
+the right, with three slots; a lit eave front and its dark underside. The louvred door sits in
+dark gaps under a lit top rail: close set slats, each a lit top edge over a darker face that
+tips down into shadow at the hinge end, so they read angled; two dark iron hinge straps on the
+left and an iron knob on the right. Under the door a drying tray is pulled out, with apricot,
+apple and red slices (`wall`, `gold`, `fruit`, lit tops over shaded fronts) on its lit front
+lip. The cabinet's right side in shade, a lit base rail, a darker underside, short legs.
 
 **Built, recycler (22 px).** The approved sage paint (`sage` 3 base, 4 lit top edge and
 highlight, 2 and 1 for the shade). The lever is an iron rod up the right with a round ball knob
@@ -2777,6 +2780,21 @@ one pass in the same script; heights, ideas, materials and feet on row 31 unchan
   inside dark edge gaps; every louvre is the same dark gap, lit slat edge and shaded face, with a
   tray of fruit slices seen through one gap. Still the weakest read of the four at 1x.
 - Preserves jar: the fruit was busy at 8x. Three larger round fruit, staggered in the syrup.
+
+**IR16b4 round 2 (2026-12-09)**, from a second independent review against the batch 3 bar,
+one round in the same script; silhouettes, heights, materials and feet on row 31 unchanged:
+
+- Loom: still read as a chair back with a seat cushion at 3x and 1x. The warp gaps are now a mid
+  shade (`siding` 3), so pale threads lie over the loom's shadow rather than dark cage bars; the
+  shuttle is a pointed honey boat; the boxed cushion is gone: the cloth is a taller woven panel
+  starting at the fell under the beater, with a pale woven stripe, running onto the cloth beam.
+- Dehydrator: still read as a cabinet with shelves. The door now sits in dark gaps with close
+  set louvres (lit top edge over a darker face, darker at the hinge end, so they read angled),
+  dark iron hinge straps and knob that show against the wood, and a drying tray pulled out under
+  the door with apricot, apple and red slices, so it reads at 1x as a drying cabinet at work.
+- Recycler and preserves jar: rechecked at 3x and 1x, they hold; unchanged.
+
+Verdict: all four approved as finished game art, level with batch 3.
 
 Review: `art-source/build/review/ir16b4-batch4.png` (the c14 keg and the four at 8x on a light
 floor, then the keg, the player and the four at 3x and 1x on grass and on a wood floor, every
