@@ -3393,3 +3393,19 @@ stays 80 to 160 ms; the sparks are 1 px gold and read at 1x as a brief twinkle.
   left lick is now dark.
 - Torch: good apart from frame 2, where the left lick and the tongue showed two red tips side by
   side (a small crown); the lick is now dark.
+
+## Package ID4b (2026-12-10): fire loops in the game
+
+The four fire lights now animate wherever they are placed. `src/content/decor-loops.json` is loaded
+beside `machine-loops.json` in `src/scenes/machine-loops.ts` through the same
+`loadMachineLoops` validator, and the one `startLoop` and `updateLoops` code plays both: same
+tile hash phase and speed, same pooled particles (the sparks). `startLoop` takes a `light` flag
+that picks the light table and the new pure key helper `lightWorkKey` (`light-<id>-work-<n>`) in
+`src/core/machineloop.ts`; `workKey` is unchanged.
+
+In `farm-draw.ts` every placed non-decor light calls `startLoop(..., true)`. It does nothing for
+lights without a loop (lamp posts, rod, gourd lantern), which keep their still, and when the
+sheet is missing or "Glimpse art off" is set. Placed lights are drawn only on this path (the
+`lightKey` use in `art.ts` is the item icon lookup), so every map that places lights is covered.
+Tested in `tests/machineloop.test.ts`: the key helper, and every id in `decor-loops.json` is a
+placeable light.
