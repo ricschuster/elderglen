@@ -3328,3 +3328,50 @@ the keg bar, two look and fix cycles in `hand_id3.py`:
 - Stone brazier: read as a bird bath. Now a deep straight sided fieldstone bowl with two faint
   seams (one shade step), a short 8 px pedestal and a wide 14 px stepped base, so the mass sits
   low; the base is narrower than the bowl so it does not read as an hourglass. Height stays 24.
+
+## Package ID4a (2026-12-10): fire loops
+
+The owner approved decor batch 1 (torch, campfire, wood brazier, stone brazier) and ruled: "Fire
+needs animation." These lights burn all the time (`onlyAtNight: false`), so their loops always
+play. They reuse the machine working loop system (IR16w-A and IR16w-B): the same sheet layout,
+the same loop table format, the same tile hash phase and speed in `src/core/machineloop.ts`.
+
+Built: `art-source/decor/hand_id4.py` imports the approved still grids from `hand_id3.py` as
+frame 0 and types each other frame by hand as whole cell rows that replace the still's rows. The
+script asserts per frame: only flame pixels (`R # & % Y @`) change, plus charred wood flaring to
+an ember on the campfire; no tongue rises more than 2 rows above the still's top; no flame pixel
+floats (8 neighbour); no frame repeats; frame 0 equals the still. Tongues sway and change height
+by 1 to 2 px, licks appear and vanish, the core slides a pixel, red tips come and go, and no
+frame goes back to a symmetric crown (ID3b).
+
+| Piece | Frames | Play order | ms per played frame | Loop | Sparks |
+| --- | --- | --- | --- | --- | --- |
+| torch | 5 | 0 1 4 3 2 3 | 120 90 140 80 110 100 | 640 ms | none |
+| campfire | 6 | 0 3 1 5 2 4 1 | 130 90 110 80 150 100 90 | 750 ms | one every 700 ms |
+| wood brazier | 5 | 0 2 4 1 3 1 | 110 140 90 120 80 130 | 670 ms | one every 900 ms |
+| stone brazier | 5 | 0 4 2 3 1 2 | 140 80 120 100 90 160 | 690 ms | one every 1100 ms |
+
+Frames per piece: the torch leans and stretches, ducks with a low left lick, swings to the
+middle, flicks tall and thin; the campfire stretches with a lick peeling right, ducks with the
+core sliding right, leans hard over the right log, breathes low with the embers flaring, flicks
+up with licks both sides; the wood brazier sways left and tall, goes short and wide with a red
+lick on the right, leans right with two red tips, settles low and broad; the stone brazier
+stretches with the right lick leaning out, hands over to the right lick, leans so the two
+tongues touch, settles low. Timing is fast and uneven (80 to 160 ms, no two pieces share an
+order or a loop length), so it reads as fire, not a pulse; the tile hash adds each placed
+piece's own phase and speed. Sparks: `kind` "spark", 1 px, `wall` 5, rising 10 px over 500 ms,
+from two points just above the flame; none on the torch.
+
+Files: `art/placed/placed-decor-working.png` and `.json` (16x32 cells, 16 to a row, `home`
+palette, names `light-<id>-work-<n>`, frame 0 the still, 21 frames) and
+`src/content/decor-loops.json` (the `machine-loops.json` format, `cellWidth` 16), written by
+`python3 art-source/decor/hand_id4.py --export`. Tested in `tests/machineloop.test.ts`: the
+file passes `loadMachineLoops` and its frames match the sheet's names. Not wired into the game;
+ID4b does that (the sheet key is `light-<id>-work-<n>`, not `workKey`'s `machine-` prefix).
+
+Review (`--review`): `art-source/build/review/id4-fire.gif` (the four at 4x beside the player on
+a light floor, each on its own tile phase at real timing, and a 1x strip on grass) and
+`art-source/build/review/id4-fire-frames.png` (every frame at 8x, one row per piece). One fix
+pass after the 8x look: three frames still read as crowns (two or three tips at one height: the
+torch's frame 2, the campfire's frame 2, the wood brazier's frame 2); each now has one tip lower
+than the other.
