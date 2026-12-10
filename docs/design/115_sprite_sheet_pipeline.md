@@ -3737,3 +3737,7 @@ chest painted blue and white) and `art-source/build/review/id7-lid-frames.png` (
 Review: `art-source/build/review/id7-chests.png` (a new last row: wood chest, stone chest, big
 chest, big stone chest painted in each of the six colours), `id7-lid.gif` (the painted row now
 the four in blue then in white) and `id7-lid-frames.png` (eight frames a row).
+
+**Owner look on ID7e (2026-12-10):** the stone look is approved ("reads great"), and the lid
+speed is good. The motion must be one smooth swing: today it reads as a two step process (the
+outline rises, dips at the edge-on frame, then rises again, and the wood back rim pops in).
