@@ -231,6 +231,21 @@ describe("the decor sheets (ID2)", () => {
     expect(read("placed-decor-wide").cell).toEqual([32, 32]);
     expect(read("placed-decor-wide").names).toHaveLength(4);
   });
+  it("the chest frames sheet holds the lid frames and the paint and trim layers (ID7g)", () => {
+    const sheet = read("placed-chest-frames");
+    expect(sheet.cell).toEqual([16, 32]);
+    // Per chest: 6 lid frames and 3 each, plus closed and open layers (2 each).
+    expect(sheet.names).toHaveLength(4 * (6 * 3 + 4));
+    for (const id of ["chest", "big-chest", "stone-chest", "big-stone-chest"]) {
+      for (const n of [1, 2, 3, 4, 5, 6])
+        for (const sfx of ["", "-paint", "-trim"])
+          expect(sheet.names).toContain(`chest-lid-${id}-${n}${sfx}`);
+      for (const k of [`chest-${id}`, `chest-open-${id}`])
+        for (const sfx of ["-paint", "-trim"])
+          expect(sheet.names).toContain(k + sfx);
+    }
+    expect(new Set(sheet.names).size).toBe(sheet.names.length);
+  });
 });
 
 describe("fitSize", () => {

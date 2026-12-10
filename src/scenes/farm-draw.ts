@@ -66,6 +66,7 @@ import {
   type ShadowSize,
 } from "./footshadow";
 import { artAnchor } from "./art-sheets";
+import { CAMP_CHEST, chestLidKey, drawChest } from "./chest-lids";
 import { clearLoops, startLoop } from "./machine-loops";
 import { caskWorking, machineWorking } from "../core/machineloop";
 import { soilLayerOf } from "./soil-layer";
@@ -168,6 +169,7 @@ export function drawGround(farm: FarmScene): void {
   for (const image of farm.sprites) image.destroy();
   farm.sprites = [];
   clearLoops(farm);
+  farm.chestDraws = [];
   farm.touch.prune();
   farm.canopies.clear();
   const ts = farm.map.tileSize;
@@ -232,17 +234,30 @@ export function drawGround(farm: FarmScene): void {
     if (s.kind === "camp-chest")
       standing(
         farm,
-        put(
-          s.x,
-          s.y,
+        drawChest(
+          farm,
+          CAMP_CHEST,
+          "big-chest",
+          undefined,
+          (k) => put(s.x, s.y, k),
           farm.campScreenOpen
             ? chestOpenKey("big-chest")
             : chestKey("big-chest"),
-        ),
+        ).base,
       );
   for (const c of farm.state.chests.each(farm.mapId)) {
-    const img = standing(farm, put(c.x, c.y, chestKey(c.id)));
-    if (c.colour) img.setTint(CHEST_COLOURS[c.colour - 1]!);
+    const colour = c.colour ? CHEST_COLOURS[c.colour - 1] : undefined;
+    standing(
+      farm,
+      drawChest(
+        farm,
+        chestLidKey(c.map, c.x, c.y),
+        c.id,
+        colour,
+        (k) => put(c.x, c.y, k),
+        chestKey(c.id),
+      ).base,
+    );
   }
   for (const l of farm.state.placed.each(lightMapKey(farm.mapId))) {
     if (isFarmDecor(l.id)) {

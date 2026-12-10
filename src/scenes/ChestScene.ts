@@ -7,6 +7,7 @@ import { Inventory } from "../core/inventory";
 import { itemById } from "../core/items";
 import { reasonText } from "../core/tools";
 import type { FarmScene } from "./FarmScene";
+import { updateChestLids } from "./chest-lids";
 import {
   TOUCH_CELL,
   clampRowOffset,
@@ -710,6 +711,11 @@ export class ChestScene extends Phaser.Scene {
     this.chest.items.remove(slot.id, 1);
     this.found = `You found ${itemById(slot.id)?.name ?? slot.id}.`;
     this.say(this.found);
+  }
+
+  /** The farm is paused behind this screen, so this drives the chest's lid swing (ID7g). */
+  update(): void {
+    updateChestLids(this.scene.get("farm") as FarmScene, performance.now());
   }
 
   private close(): void {

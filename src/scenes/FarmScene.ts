@@ -356,6 +356,14 @@ import {
   drawCoop,
   drawCoopInside,
 } from "./farm-draw";
+import {
+  CAMP_CHEST,
+  chestLidKey,
+  setChestLid,
+  updateChestLids,
+  type ChestDraw,
+  type ChestLidState,
+} from "./chest-lids";
 import { updateLoops, type Looper } from "./machine-loops";
 import { drawTracker } from "./farm-tracker";
 import {
@@ -489,6 +497,9 @@ export class FarmScene extends Phaser.Scene {
   sprites: Phaser.GameObjects.Image[] = [];
   /** Working machines playing their loops, rebuilt by `drawGround` (note 115, IR16w-B). */
   loopers: Looper[] = [];
+  /** The placed chests on the scene, and the one whose lid is moving (ID7g). */
+  chestDraws: ChestDraw[] = [];
+  chestLid?: ChestLidState;
   /** The big tree sprites among `sprites` that fade with the player behind them (note 119). */
   /** The faded trees of both lists below, drawn as one see-through picture (note 119 step 10). */
   private fadeLayer = new FadeLayer(
@@ -973,6 +984,7 @@ export class FarmScene extends Phaser.Scene {
     this.events.on("resume", () => {
       this.resumedAt = performance.now();
       this.campScreenOpen = false; // never stale: closed unless its screen is up
+      if (this.chestLid?.open) setChestLid(this, this.chestLid.key, false);
     });
     this.input.keyboard?.on("keydown-ESC", () => this.openMenu("pack"));
     this.controls = createControls(
@@ -1253,6 +1265,7 @@ export class FarmScene extends Phaser.Scene {
 
   update(time: number, delta: number): void {
     updateLoops(this, time);
+    updateChestLids(this, performance.now());
     this.clampLabels();
     this.fadeLabels(delta);
     drawTracker(this);
@@ -2429,6 +2442,21 @@ export class FarmScene extends Phaser.Scene {
     if (isGuest() && !guestMayOpen(kind)) {
       this.message = "Only the host can do that for now.";
       return this.render();
+    }
+    if (kind === "chest") {
+      const d = data as {
+        camp?: number;
+        mapId?: string;
+        x?: number;
+        y?: number;
+      };
+      setChestLid(
+        this,
+        d.camp !== undefined
+          ? CAMP_CHEST
+          : chestLidKey(d.mapId ?? "", d.x ?? 0, d.y ?? 0),
+        true,
+      );
     }
     this.scene.launch(kind, data);
     this.scene.pause();
