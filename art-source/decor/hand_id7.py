@@ -22,11 +22,12 @@ class, each piece also gets:
 Writes `art-source/decor/tall/<key>.png` and the two layers for the eight, and pastes only the
 eight still cells into `art/placed/placed-decor-tall.png` (every other cell untouched).
 
-ID7d and ID7e lid frames: for the chest and the big chest (wood and stone), six in-betweens from
+ID7d to ID7f lid frames: for the chest and the big chest (wood and stone), six in-betweens from
 the closed still to the open still (`LIDS`), each with its paint and trim layers, written as
 `art-source/decor/tall/<key>-lid-<n>.png` (n 1 to 6, `<key>` the closed still's) plus `-paint`
 and `-trim`. Not added to the sheet: that needs the sheet json and its test to grow, left to the
-wiring package. Each in-between plays `LID_MS`, the stills are held; closing plays them backwards.
+wiring package. In-between n plays `LID_MS[n - 1]`, the stills are held; closing plays them
+backwards.
 
     python3 art-source/decor/hand_id7.py [--review]
 
@@ -318,174 +319,74 @@ OPEN_BIG_STONE_CHEST = [
     ".ObpbbYyyyubcbfO",  # 21 the box front lit, the lock
 ] + BIG_STONE_CHEST[14:]  # 22 to 31 as closed
 
-# ID7d lid opening frames: the in-betweens from the closed still (frame 0) to the open still
-# (the last frame). The lid lifts at the front (a dark slit grows over the box's lit front rim),
-# its top face shortens as it tilts back, then it passes upright and shows its inner face in
-# shade, one row short of the open still. The box below the seam never moves: its rows are the
-# closed still's (the row under the seam keeps the lid's shadow while the lid is low). Each
-# frame is a whole grid, feet on row 31; the tails are the stills' own rows.
-CHEST_LID = [
-    [   # 1, 21 px: the front lifts, a one row slit
-        "...OOOOOOOOOO...",  # 11 the lid's far edge, one row up
-        "..OZAHHLLLLZAO..",  # 12
-        ".OLZAHHLLLLZAsO.",  # 13 the top face, one row shorter
-        ".OLZAHLLLLLZAsO.",  # 14
-        ".OLZALLLLLLZAsO.",  # 15
-        ".OLZALLLLLbZAsO.",  # 16
-        ".OLZALLLLbbZAsO.",  # 17
-        ".ObZAbbbbbbZAsO.",  # 18
-        ".ObAAbbbbbbAAfO.",  # 19 the lid's front
-        ".OsAAssssssAAfO.",  # 20
-        ".OOOOOOOOOOOOOO.",  # 21 the lid's lower edge
-        ".OLXXXXXXXXXXsO.",  # 22 the slit, the dark inside
-        ".OHZALLLLLLZAsO.",  # 23 the box's front rim, lit, as the open still
-    ] + CHEST[12:],          # 24 to 31, the box as closed
-    [   # 2, 22 px: tilted back, the top face short, the inside showing
-        "...OOOOOOOOOO...",  # 10
-        "..OZAHHLLLLZAO..",  # 11
-        ".OLZAHLLLLLZAsO.",  # 12 the top face, four rows
-        ".OLZALLLLLbZAsO.",  # 13
-        ".OLZALLLLbbZAsO.",  # 14
-        ".ObZAbbbbbbZAsO.",  # 15
-        ".OsAAssssssAAfO.",  # 16 the lid's front, one row
-        ".OOOOOOOOOOOOOO.",  # 17 the lid's lower edge, at the hinge line's height
-        ".OLVVVVVVVVVVsO.",  # 18 the back inner wall under the lid
-        ".OLXXXXXXXXXBsO.",  # 19 the void, the right inner wall
-        ".OLXXXXXXXXXBsO.",  # 20
-        ".OLXXXXXXXXXXsO.",  # 21
-        ".OLXXXXXXXXXXsO.",  # 22
-    ] + OPEN_CHEST[15:],     # 23 to 31 as the open still
-    [   # 3 (ID7e), 21 px: nearly upright, the top face two rows, the apron facing up
-        "...OOOOOOOOOO...",  # 11
-        "..OZAHHLLLLZAO..",  # 12
-        ".OLZALLLLbbZAsO.",  # 13 the top face, two rows
-        ".ObZAbbbbbbZAsO.",  # 14
-        ".OsAAssssssAAfO.",  # 15 the lid's front
-        ".OOOOOOOOOOOOOO.",  # 16 the lid's lower edge
-    ] + OPEN_CHEST[9:],      # 17 to 31 as the open still (hinge, back rim)
-    [   # 4 (ID7e), 19 px: edge-on, the lid swings through pointing at the viewer: only its
-        # lit rim and the apron, no face, the box's back rim showing
-        "...OOOOOOOOOO...",  # 13
-        "..OZAHHLLLLZAO..",  # 14 the rim
-        ".OsAAssssssAAfO.",  # 15 the apron
-        ".OOOOOOOOOOOOOO.",  # 16
-    ] + OPEN_CHEST[9:],      # 17 to 31
-    # 5 (ID7e), 21 px: past upright, the inner face one row; 11 to 31
-    OPEN_CHEST[0:4] + OPEN_CHEST[7:],
-    [   # 6, 23 px: past upright, the inner face showing, one row short of open
-        "...OOOOOOOOOO...",  # 9
-        "..OZAHHLLLLZAO..",  # 10 the rim, the band ends wrapping it
-        ".OLbbbbbbbbbbsO.",  # 11 the lip's underside
-        ".OLssssssssssfO.",  # 12 the inner face, three rows (open: four)
-        ".OLssssssssssfO.",  # 13
-        ".OLssssssssssfO.",  # 14
-    ] + OPEN_CHEST[7:],      # 15 to 31 as the open still
-]
+# ID7f lid opening frames (owner look on ID7e: one smooth swing, not two steps). Each in-between
+# is built from the two stills' own rows by one plan shared by the four chests, so every measure
+# moves one way only: the sprite top rises a row every other frame (never a dip), the lid's outer
+# face (its lit top face, then the front band) shrinks, the inner face in shade grows from the
+# hinge up, and the opening under the lid grows a row a frame (the front rim, then the void from
+# the front, then the back wall, the back rim last). The edge-on moment is frame 6: the outer
+# face is down to its lit front band, a rim strip over the shaded inner face. Swaps that change a
+# row's kind are spread over the frames so nothing pops: the box's front row loses the lid's
+# shadow in frame 3, the lid's lower edge turns into the hinge line in frame 4 (with the big
+# chest's crown, which is drawn a little differently open).
+# Per frame 0 to 7: the sprite top (small chests; the big ones 4 rows higher), the lid's outer
+# face rows, the inner face rows and the opening rows.
+SWING_TOP = [12, 11, 11, 10, 10, 9, 9, 8]
+SWING_OPEN = [0, 1, 2, 3, 3, 4, 5, 6]
+SWING_INNER = {"wood": [0, 1, 2, 3, 4, 5, 6, 7], "big stone": [0, 1, 2, 4, 5, 6, 7, 8]}
+# (lit top face rows, front band rows kept) per in-between; the front band keeps its first rows.
+SWING_OUTER = {"wood": [(6, 2), (4, 2), (3, 2), (2, 2), (1, 2), (0, 1)],
+               "stone": [(5, 3), (4, 2), (3, 2), (2, 2), (1, 2), (0, 1)],
+               "big stone": [(6, 3), (5, 2), (3, 2), (2, 2), (1, 2), (0, 1)]}
+SHADE_FROM, HINGE_FROM = 3, 4  # the frame the box front is lit, the frame the hinge shows
 
-BIG_CHEST_LID = [
-    [   # 1, 25 px
-        ".....OOOOOOO....",  # 7
-        "...OOHHHLLLLOO..",  # 8
-        "..OZAHHLLLLLZAO.",  # 9
-        ".OLZAHLLLLLLZAsO",  # 10 the top face, one row shorter
-        ".OLZALLLLLLLZAsO",  # 11
-        ".OLZALLLLLLLZAsO",  # 12
-        ".OLZALLLLLLbZAsO",  # 13
-        ".OLZALLLLLbbZAsO",  # 14
-        ".ObZAbbbbbbbZAsO",  # 15
-        ".ObAAbbbbbbbAAfO",  # 16 the lid's front
-        ".OsAAsssssssAAfO",  # 17
-        ".OOOOOOOOOOOOOOO",  # 18 the lid's lower edge
-        ".OLXXXXXXXXXXXsO",  # 19 the slit
-        ".OHZALLLLLLLZAsO",  # 20 the front rim
-    ] + BIG_CHEST[13:],      # 21 to 31, the box as closed
-    [   # 2, 26 px
-        ".....OOOOOOO....",  # 6
-        "...OOHHHLLLLOO..",  # 7
-        "..OZAHHLLLLLZAO.",  # 8
-        ".OLZAHLLLLLLZAsO",  # 9 the top face, four rows
-        ".OLZALLLLLLbZAsO",  # 10
-        ".OLZALLLLLbbZAsO",  # 11
-        ".ObZAbbbbbbbZAsO",  # 12
-        ".OsAAsssssssAAfO",  # 13 the lid's front, one row
-        ".OOOOOOOOOOOOOOO",  # 14 the lid's lower edge
-        ".OLVVVVVVVVVVVsO",  # 15 the back inner wall
-        ".OLXXXXXXXXXXBsO",  # 16 the void
-        ".OLXXXXXXXXXXBsO",  # 17
-        ".OLXXXXXXXXXXXsO",  # 18
-        ".OLXXXXXXXXXXXsO",  # 19
-    ] + OPEN_BIG_CHEST[16:],  # 20 to 31 as the open still
-    [   # 3 (ID7e), 25 px: nearly upright, the top face two rows
-        ".....OOOOOOO....",  # 7
-        "...OOHHHLLLLOO..",  # 8
-        "..OZAHHLLLLLZAO.",  # 9
-        ".OLZALLLLLbbZAsO",  # 10 the top face, two rows
-        ".ObZAbbbbbbbZAsO",  # 11
-        ".OsAAsssssssAAfO",  # 12 the lid's front
-        ".OOOOOOOOOOOOOOO",  # 13 the lid's lower edge
-    ] + OPEN_BIG_CHEST[10:],  # 14 to 31 as the open still
-    [   # 4 (ID7e), 23 px: edge-on, the dome's crown and rim over the apron
-        ".....OOOOOOO....",  # 9
-        "...OOHHHLLLLOO..",  # 10
-        "..OZAHHLLLLLZAO.",  # 11 the rim
-        ".OsAAsssssssAAfO",  # 12 the apron
-        ".OOOOOOOOOOOOOOO",  # 13
-    ] + OPEN_BIG_CHEST[10:],  # 14 to 31
-    # 5 (ID7e), 25 px: past upright, the inner face one row; 7 to 31
-    OPEN_BIG_CHEST[0:5] + OPEN_BIG_CHEST[8:],
-    [   # 6, 27 px
-        ".....OOOOOOO....",  # 5
-        "...OOHHLLLLLOO..",  # 6
-        "..OZAHLLLLLLZAO.",  # 7 the rim
-        ".OLbbbbbbbbbbbsO",  # 8 the lip's underside
-        ".OLsssssssssssfO",  # 9 the inner face, three rows (open: four)
-        ".OLsssssssssssfO",  # 10
-        ".OLsssssssssssfO",  # 11
-    ] + OPEN_BIG_CHEST[8:],  # 12 to 31 as the open still
-]
 
-# ID7e stone lid frames, on the stone grids: the flat slab lifts, tilts, passes edge-on and
-# shows its shaded underside. Closed rows by index (row - 12, big row - 8), open (row - 8, big
-# row - 4).
-EDGE = ".OOOOOOOOOOOOOO."
-BIG_EDGE = ".OOOOOOOOOOOOOOO"
-STONE_LID = [
-    # 1, 21 px: the front lifts, the near slab one row shorter, a one row slit
-    [STONE_CHEST[i] for i in (0, 1, 2, 4, 5, 6, 7, 8, 9, 10)]
-    + [EDGE, ".OLXXXXXXXXXXsO.", OPEN_STONE_CHEST[15]] + STONE_CHEST[12:],
-    # 2, 22 px: tilted back, the slabs short, the back wall and the void under it
-    [STONE_CHEST[i] for i in (0, 1, 2, 4, 6, 8, 9)]
-    + [EDGE, ".OLVVVVVVVVVVsO.",
-       ".OLXXXXXXXXXBsO.", ".OLXXXXXXXXXBsO.", ".OLXXXXXXXXXXsO.", ".OLXXXXXXXXXXsO."]
-    + OPEN_STONE_CHEST[15:],
-    # 3, 21 px: nearly upright, the slab two rows and its front
-    [STONE_CHEST[i] for i in (0, 1, 7, 8, 9)] + [EDGE] + OPEN_STONE_CHEST[9:],
-    # 4, 19 px: edge-on, the rim with its caps and the slab's front only
-    [STONE_CHEST[i] for i in (0, 1, 9)] + [EDGE] + OPEN_STONE_CHEST[9:],
-    # 5, 21 px: past upright, the underside one row
-    OPEN_STONE_CHEST[0:4] + OPEN_STONE_CHEST[7:],
-    # 6, 23 px: the underside three rows (open: five)
-    OPEN_STONE_CHEST[0:4] + [OPEN_STONE_CHEST[i] for i in (5, 6)] + OPEN_STONE_CHEST[7:],
-]
+def pick(rows, a):
+    """`a` of the lit top face rows, evenly spaced, keeping the first and the last (one: the
+    last, the face's darkest, as it turns from the light)."""
+    if a <= 0:
+        return []
+    if a == 1:
+        return [rows[-1]]
+    return [rows[round(j * (len(rows) - 1) / (a - 1))] for j in range(a)]
 
-BIG_STONE_LID = [
-    # 1, 25 px
-    [BIG_STONE_CHEST[i] for i in (0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11)]
-    + [BIG_EDGE, ".OLXXXXXXXXXXXsO", OPEN_BIG_STONE_CHEST[16]] + BIG_STONE_CHEST[13:],
-    # 2, 26 px
-    [BIG_STONE_CHEST[i] for i in (0, 1, 2, 5, 8, 9, 10, 11)]
-    + [BIG_EDGE, ".OLVVVVVVVVVVVsO", ".OLXXXXXXXXXXBsO", ".OLXXXXXXXXXXBsO",
-       ".OLXXXXXXXXXXXsO", ".OLXXXXXXXXXXXsO"] + OPEN_BIG_STONE_CHEST[16:],
-    # 3, 25 px
-    [BIG_STONE_CHEST[i] for i in (0, 1, 8, 9, 10, 11)] + [BIG_EDGE] + OPEN_BIG_STONE_CHEST[10:],
-    # 4, 22 px: edge-on
-    [BIG_STONE_CHEST[i] for i in (0, 1, 10)] + [BIG_EDGE] + OPEN_BIG_STONE_CHEST[10:],
-    # 5, 25 px
-    OPEN_BIG_STONE_CHEST[0:4] + [OPEN_BIG_STONE_CHEST[6]] + OPEN_BIG_STONE_CHEST[8:],
-    # 6, 27 px
-    OPEN_BIG_STONE_CHEST[0:4] + [OPEN_BIG_STONE_CHEST[i] for i in (5, 6, 7)]
-    + OPEN_BIG_STONE_CHEST[8:],
-]
+
+def swing(closed, opened, head, lit, front, inner, fixed, outer_plan, big=False):
+    """The six in-betweens from the stills. `head` rows of the lid's far edge (both stills), `lit`
+    the closed top face (index range), `front` the closed front band rows in the order they are
+    kept (the last dropped first), drawn in their own order, `inner` the open lip and inner
+    face; the open still's rows after them are the hinge line, back rim, back wall, the void
+    (three rows) and the front rim, then the box."""
+    h = len(head)
+    lit_rows = closed[lit[0]:lit[1]]
+    edge = closed[max(front) + 1]                       # the lid's lower edge, the seam
+    inner_rows = opened[h:h + inner]
+    hinge, back = opened[h + inner], opened[h + inner + 1:h + inner + 6]   # back rim .. void
+    rim = opened[h + inner + 6]
+    c0, o0 = 32 - len(closed), 32 - len(opened)       # the stills' top rows
+    shade_c, shade_o = closed[fixed - 1 - c0], opened[fixed - 1 - o0]
+    box = closed[fixed - c0:]
+    n_inner = SWING_INNER["big stone" if len(inner_rows) == 8 else "wood"]
+    out = []
+    for i in range(1, 7):
+        a, t = outer_plan[i - 1]
+        top = opened[:h] if big and i >= HINGE_FROM else head
+        o = SWING_OPEN[i]
+        opening = back[len(back) - (o - 1):] + [rim] if o > 1 else [rim]
+        out.append(top + pick(lit_rows, a) + [closed[j] for j in sorted(front[:t])]
+                   + inner_rows[len(inner_rows) - n_inner[i]:]
+                   + [hinge if i >= HINGE_FROM else edge] + opening
+                   + [shade_o if i >= SHADE_FROM else shade_c] + box)
+    return out
+
+
+CHEST_LID = swing(CHEST, OPEN_CHEST, CHEST[0:2], (2, 9), (9, 10), 7, 25, SWING_OUTER["wood"])
+BIG_CHEST_LID = swing(BIG_CHEST, OPEN_BIG_CHEST, BIG_CHEST[0:3], (3, 10), (10, 11), 7, 22,
+                      SWING_OUTER["wood"], big=True)
+STONE_LID = swing(STONE_CHEST, OPEN_STONE_CHEST, STONE_CHEST[0:2], (2, 8), (9, 8, 10), 7, 25,
+                  SWING_OUTER["stone"])
+BIG_STONE_LID = swing(BIG_STONE_CHEST, OPEN_BIG_STONE_CHEST, BIG_STONE_CHEST[0:2], (2, 9),
+                      (10, 9, 11), 8, 22, SWING_OUTER["big stone"])
 
 # (closed key, open key, closed grid, in-betweens, open grid, the box's first fixed row)
 LIDS = {
@@ -496,9 +397,9 @@ LIDS = {
     "chest-big-stone-chest": ("chest-open-big-stone-chest", BIG_STONE_CHEST, BIG_STONE_LID,
                               OPEN_BIG_STONE_CHEST, 22),
 }
-# ID7e: six in-betweens of 85 ms, the lid opens in 510 ms; the stills held; closing plays them
-# backwards.
-LID_MS = 85
+# ID7f: six in-betweens eased in and out (longer first and last, shorter middle), the lid opens in
+# 500 ms (ID7e: 510; GIF frames step in 10 ms); the stills held; closing plays them backwards.
+LID_MS = [100, 80, 70, 70, 80, 100]
 
 PIECES = {
     "chest-chest": (CHEST, WOOD),
@@ -601,8 +502,14 @@ def lid_frames(n, built, key):
     fr = [h3.build(g, key) for g in grids]
     assert (fr[0] == built[n]).all() and (fr[-1] == built[opened]).all(), n
     tops = [dt.H - len(g) for g in grids]
-    # ID7e: the lid swings, so its top dips at the edge-on frame; steps stay small.
-    assert all(abs(a - b) <= 3 for a, b in zip(tops, tops[1:])), (n, tops)
+    # ID7f: one smooth swing: the top only rises, a row at most, and no row held over 3 frames.
+    assert tops == [t - SWING_TOP[0] + tops[0] for t in SWING_TOP], (n, tops)
+    assert all(0 <= a - b <= 1 for a, b in zip(tops, tops[1:])), (n, tops)
+    assert all(len({tops[i], tops[i + 1], tops[i + 2]}) > 1 for i in range(len(tops) - 2)), tops
+    for name, col in swing_measures(n, grids).items():
+        d = [b - a for a, b in zip(col, col[1:])]
+        assert all(x >= 0 for x in d) or all(x <= 0 for x in d), (n, name, col)
+        assert max(abs(x) for x in d) <= 2, (n, name, col)
     assert all((a != b).any() for a, b in zip(fr, fr[1:])), (n, "two frames the same")
     for i, a in enumerate(fr):
         assert (a[fixed:] == fr[0][fixed:]).all(), (n, i, "the box moved")
@@ -611,12 +518,35 @@ def lid_frames(n, built, key):
     return fr, [layers(g, a, key) for g, a in zip(grids, fr)], tops
 
 
+def swing_measures(n, grids):
+    """Per frame, classified by the stills' own rows above the box: the sprite top, the lid's
+    outer face rows (the closed lid's), the inner face rows (the open lid's), the opening rows
+    (the front rim, void, back wall and back rim) and the dark rows among them."""
+    opened, closed_g, _, open_g, fixed = LIDS[n]
+    c0, o0 = 32 - len(closed_g), 32 - len(open_g)
+    h = 3 if n == "chest-big-chest" else 2
+    k = fixed - 8 - o0 - h                       # the open lid's lip and inner face rows
+    outer = set(closed_g[h:fixed - 2 - c0])
+    inner = set(open_g[h:h + k])
+    opening = set(open_g[h + k + 1:fixed - 1 - o0])
+    assert not (outer & inner or outer & opening or inner & opening), n
+    m = {"top": [], "outer": [], "inner": [], "opening": [], "dark": []}
+    for g in grids:
+        lid = g[:len(g) - (32 - fixed) - 1]
+        m["top"].append(32 - len(g))
+        m["outer"].append(sum(r in outer for r in lid))
+        m["inner"].append(sum(r in inner for r in lid))
+        m["opening"].append(sum(r in opening for r in lid))
+        m["dark"].append(sum(r in opening and ("X" in r or "V" in r) for r in lid))
+    return m
+
+
 def lid_sequence():
     """(frame index, ms): closed held, opening, open held, closing (the same frames backwards)."""
     k = len(CHEST_LID) + 1
     mids = list(range(1, k))
-    return ([(0, 800)] + [(i, LID_MS) for i in mids] + [(k, 800)]
-            + [(i, LID_MS) for i in reversed(mids)])
+    return ([(0, 800)] + [(i, LID_MS[i - 1]) for i in mids] + [(k, 800)]
+            + [(i, LID_MS[i - 1]) for i in reversed(mids)])
 
 
 def paint_trim(lay, colour, pal):
@@ -680,7 +610,8 @@ def main():
     for n in LIDS:
         key = PIECES[n][1]
         lids[n], lid_lay[n], tops = lid_frames(n, built, key)
-        print(n, "tops", tops)
+        for name, col in swing_measures(n, [LIDS[n][1]] + LIDS[n][2] + [LIDS[n][3]]).items():
+            print(f"  {n:22} {name:8}", " ".join(f"{v:2}" for v in col))
         for i in range(1, len(lids[n]) - 1):
             base = os.path.join(h3.TALL, f"{n}-lid-{i}")
             px.write_indexed(lids[n][i], base + ".png")
