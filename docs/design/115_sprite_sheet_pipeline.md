@@ -3140,9 +3140,9 @@ one plain row out (a 1 row jolt), that nothing jumps more than 1 px between cons
 
 | Machine | Frames | Play order, ms | Time | What moves | Particles |
 | --- | --- | --- | --- | --- | --- |
-| loom | 8 | 0 to 7, ms 400 200 200 300 200 400 300 400 | 2.4 s | the shuttle slides right across the warp and out behind the post; the beater swings down a row onto the cloth (the fell in its shadow) and back, leaving the cloth a row longer; the shuttle is thrown back from the right with the new row showing; the fell drops back into the beater's shadow as it lands | none |
-| dehydrator | 8 | 0 to 7, 300 ms each | 2.4 s | steam wisps (2 px, thinning to a light puff) leave the cap's left vent, then the right, then the middle; for the second half the fruit's lit tops on the tray darken a step as it dries; nothing shakes | steam as the table (1 px, sway, rise 10 / 1200, every 600) |
-| recycler | 5 | 0 1 2 3 2 4 0, ms 400 300 300 300 300 400 400 | 2.4 s | the lever pumps down a row, then two (the knob on the box's top), the box jolts a row and rises, the lever springs back; with the pull the bottle is drawn up the mouth and the paper lifts, then the bottle slides out again and the paper's corner swings | none |
+| loom | 8 | 0 to 7, ms 400 200 200 300 200 400 300 400 | 2.4 s | the shuttle slides right across the warp and out behind the post, trailing the new red weft through the shed; the beater swings down a row onto the cloth (the fell in its shadow), beating the weft in, and back; the shuttle is thrown back from the right; the cloth keeps its length (IR16w-b4 review) | none |
+| dehydrator | 8 | 0 to 7, 300 ms each | 2.4 s | steam wisps (2 px, thinning to a light puff) leave the cap's left vent, then the right, then the middle; with each puff a warm amber glow climbs the louvres' faces from the tray towards the cap (IR16w-b4 review); for the second half the fruit's lit tops on the tray darken a step as it dries; nothing shakes | steam as the table (1 px, sway, rise 10 / 1200, every 600) |
+| recycler | 5 | 0 1 2 3 2 4 0, ms 400 300 300 300 300 400 400 | 2.4 s | the lever pumps down a row, then two (the knob pressed onto the box's top, the outline unbroken), the box jolts a row and rises, the lever springs back; with the pull the bottle is drawn up the mouth and the paper lifts, then the bottle slides out again and the paper's corner swings | none |
 | preserves jar | 8 | 0 to 7, 300 ms each | 2.4 s | a pale bubble rises slowly up the syrup between the fruit, a second from the lower left; the lowest fruit bobs up 1 px for three frames and settles; the cloth lid's light spreads a pixel as it puffs; the glass never moves | none |
 
 Judgement calls: the jar's code pulse and its bubble particles above the lid are removed (no
@@ -3150,11 +3150,26 @@ bulge, and the cloth lid is closed, so its bubbles stay in the syrup, drawn); `P
 empty. The jar's lid puffs in its light only, not its outline, so the glass and lid keep the
 silhouette exactly. The dehydrator's fruit darkens and resets each loop rather than drying
 for good, kept to one step on the lit tops so it reads as warmth, not a flicker. The loom's
-cloth grows a row at the beat and resets as the shuttle lands, where the beater's shadow hides
-the step.
+cloth keeps its length; the new weft shows in the shed and vanishes at the beat (IR16w-b4
+review; first drawn as the cloth growing a row and resetting, which stepped at 1x).
 
 Review: `art-source/build/review/ir16w-loops-batch4.gif` (the player and 3 of each at 3x on
 grass with ground shadows, each at its own tile phase and speed, 5 s) and
 `art-source/build/review/ir16w-loops-batch4.png` (each loop's frames at 4x, named, with the
 play order and timing). Not exported: `EXPORT`, `art/placed/placed-machines-working.png` and
 `src/content/machine-loops.json` are unchanged until the owner looks at the GIF.
+
+**IR16w-b4 review (2026-12-09)**, an independent look at the four loops at 1x, 3x and 8x, one
+fix round:
+
+- Loom: approve with fixes. The cloth's reset (a row longer at the beat, shorter as the shuttle
+  landed) stepped at 1x; the cloth now keeps its length and the new red weft trails the shuttle
+  through the shed (frames 1 to 3) and is beaten in at frame 4. The frame is unchanged.
+- Dehydrator: approve with fixes. It read only by its 1 px wisps; a warm amber glow now climbs
+  the louvres' faces with each puff (row 16, 14, then 12 and 10, fainter as it rises), inside
+  the silhouette, so it reads at 1x without shaking. Wisps and fruit darkening kept.
+- Recycler: approve with fixes. At the lever's low point the knob's iron replaced two pixels of
+  the box's top outline; the outline now stays whole and the knob sits pressed onto it. The pump
+  and jolt read at 1x.
+- Preserves jar: approve. The bubbles and the 1 px bob read at 1x; no pulse, no bubbles above
+  the lid, the glass and lid exact.
