@@ -2714,6 +2714,10 @@ materials already read apart at 1x), one pass in the same script; heights, ideas
   collar under the dome over a dark iron drum (`stone` 1, lit left and round), with two bands of
   rivets, the gem in the front, a `timber` 1 underside and short round bun feet.
 
+**Owner approved IR16b3 with its fixes, 2026-12-09:** the charcoal kiln, furnace, geode crusher
+and crystalarium are finished as drawn. Next: their working loops. Batch 4 is the farm crafts in
+wood, cloth, paint and glass: loom, dehydrator, recycler and preserves jar.
+
 ## Working loops for the tall machines (owner, 2026-12-09)
 
 The owner noted that Stardew's machines move while they work (the keg and the cask for sure).
