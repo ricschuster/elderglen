@@ -39,7 +39,7 @@ LOOM_KEY = dict(b1.HONEY, **{
     "b": ("siding", 4),  # shade
     "x": ("siding", 3),  # form shadow, inner leg faces
     "L": ("linen", 3),   # warp threads, lit
-    "d": ("timber", 1),  # the dark gaps between the warp threads
+    "d": ("siding", 3),  # the gaps between the warp threads, a mid shade
     "l": ("linen", 2),   # warp in the beam's shadow
     "R": ("cloth", 4),   # the cloth, lit
     "r": ("cloth", 3),   # the cloth, base
@@ -54,7 +54,14 @@ DRY_KEY = dict(b1.HONEY, **{
     "B": ("timber", 3),  # base weathered wood
     "b": ("timber", 2),  # shade, slat faces
     "x": ("timber", 1),  # louvre gaps, form shadow, underside
-    "f": ("wall", 3),    # dried fruit seen through a gap
+    "F": ("wall", 4),    # dried apricot slices, lit
+    "f": ("wall", 3),    # dried apricot slices
+    "G": ("gold", 4),    # apple rings, lit
+    "g": ("gold", 3),    # apple rings
+    "e": ("wall", 2),    # apricot slices in shade
+    "y": ("gold", 2),    # apple rings in shade
+    "r": ("fruit", 3),   # a red slice
+    "q": ("fruit", 2),   # the red slice in shade
 })
 
 # Recycler: the approved sage paint, an iron lever, a dark mouth.
@@ -100,21 +107,21 @@ BLANK = "................"
 LOOM = [BLANK] * 6 + [
     ".OOOOOOOOOOOOOO.",  # 6  the top beam, rounded ends
     "OWWWBBBBBBBBBBbO",  # 7  lit top, highlight cluster upper left
-    "ObbbLbLbLbLbbbxO",  # 8  the warp wound over the beam
-    "OWbOldldldldObxO",  # 9  the warp in the beam's shadow, dark gaps between the threads
-    "OWbOLdLdLdldObxO",  # 10 separate threads, thread, gap, thread, the full height
+    "ObbbLlLlLlLlbbxO",  # 8  the warp wound over the beam
+    "OWbOldldldldObxO",  # 9  the warp in the beam's shadow, the gaps a mid shade
+    "OWbOLdLdLdldObxO",  # 10 pale threads over the loom's shadow, thread, gap, thread
     "OBbOLdLdLdldObxO",  # 11
     "OBbOLdLdLdldObxO",  # 12
-    "OBbOLdWBBbldObxO",  # 13 the shuttle lying in the shed, a lit stick
+    "OBbO3HHH4443ObxO",  # 13 the honey shuttle lying in the shed, pointed ends
     "OBbOLdLdLdldObxO",  # 14
-    "OBbOLdLdLdldObxO",  # 15
-    "OBbOOOOOOOOOObxO",  # 16
-    "OBbOWWBBBBBbObxO",  # 17 the beater bar
-    "OBbOOOOOOOOOObxO",  # 18
-    "OBbOrrrrrrppObxO",  # 19 the woven red cloth
-    "OBbORRRrrrrpObxO",  # 20
-    "OBbORrrrrrppObxO",  # 21
-    "OBbOOOOOOOOOObxO",  # 22
+    "OBbOOOOOOOOOObxO",  # 15
+    "OBbOWWBBBBBbObxO",  # 16 the beater bar, lit
+    "OBbOpPpPpPpPObxO",  # 17 the fell: the newest weft in the beater's shadow
+    "OBbORRrrrrrpObxO",  # 18 the woven red cloth, lit upper left
+    "OBbORrrrrrrpObxO",  # 19
+    "OBbOLLLLLLllObxO",  # 20 a pale woven stripe
+    "OBbORrrrrrrpObxO",  # 21
+    "OBbOrrrrrrppObxO",  # 22
     "OWBBRRrrrrrpBbbO",  # 23 the cloth beam, cloth wound on it
     "ObbbpppppppPbbxO",  # 24 its underside, darker
     "OOOOOOOOOOOOOOOO",  # 25
@@ -132,21 +139,21 @@ DEHYDRATOR = [BLANK] * 2 + [
     ".OWBOBBOBbObxxO.",  # 4  three vent slots
     "OWWBBBBBBBBbbxxO",  # 5  the eave's front edge, lit on the left
     "OOxxxxxxxxxxxxOO",  # 6  the eave's underside, its shadow on the body
-    ".OWxWWWWWWbxbxO.",  # 7  the door's top rail, lit; door edges as gaps
-    ".OWaBxxxxxbxbxO.",  # 8  louvres: a dark gap, a lit slat edge, the slat face
-    ".OWxBWWWWBbxbxO.",  # 9
-    ".OBxBbbbbbbxbxO.",  # 10
-    ".OBxBxfxxxbxbxO.",  # 11 dried fruit on the trays inside
-    ".OBxBWWWWBbxbxO.",  # 12
-    ".OBxBbbbbbbcbxO.",  # 13 the iron knob on the door's right stile
-    ".OBxBffxfxbabxO.",  # 14 a drying tray of fruit slices
-    ".OBxBWWWWBbxbxO.",  # 15
-    ".OBxBbbbbbbxbxO.",  # 16
-    ".OBaBxxxfxbxbxO.",  # 17 the lower hinge
-    ".OBxBWWWWBbxbxO.",  # 18
-    ".OBxBbbbbbbxbxO.",  # 19
-    ".OBxBxxxxxbxbxO.",  # 20
-    ".OBxBBBBBbbxbxO.",  # 21 the bottom rail
+    ".OWxWWWWWWWBxbO.",  # 7  the door's top rail, lit, dark gaps round the door
+    ".OWxxbbbbbbbxbO.",  # 8  louvres: each slat a lit top edge over a darker face
+    ".OWkaWWWWWWBxbO.",  # 9  the upper iron hinge strap
+    ".OBkxbbbbbbbxbO.",  # 10 each face darker at the hinge end, tipping down
+    ".OBxWWWWWWWBxbO.",  # 11
+    ".OBxxbbbbbbbxbO.",  # 12
+    ".OBxWWWWWWckxbO.",  # 13 the iron knob on the right
+    ".OBxxbbbbbbbkbO.",  # 14
+    ".OBkaWWWWWWBxbO.",  # 15 the lower hinge strap
+    ".OBkxbbbbbbbxbO.",  # 16
+    ".OBxBBBBBBBbxbO.",  # 17 the door's bottom rail
+    ".OBxFfxGgxrfxbO.",  # 18 a tray pulled out under the door, fruit slices lit on top
+    ".OBxfexgyxqrxbO.",  # 19 the slices' shaded fronts, dark gaps between them
+    ".OWWWWWWWWWWBbO.",  # 20 the tray's lit front lip
+    ".OxxxxxxxxxxxbO.",  # 21 its shadow
     ".OBbbbbbbbbbbxO.",  # 22
     ".OWBBBBBBBBBbxO.",  # 23 the base rail, lit
     ".OxxxxxxxxxxxxO.",  # 24 the underside, darker
