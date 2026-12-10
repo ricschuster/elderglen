@@ -2695,6 +2695,25 @@ Review: `art-source/build/review/ir16b3-batch3.png` (the c14 keg and the four at
 floor, then the keg, the player and the four at 3x and 1x on grass and on a wood floor, every
 sprite on its game ground shadow).
 
+**IR16b3 fixes (2026-12-09)**, from an independent review (approved all four with fixes; the
+materials already read apart at 1x), one pass in the same script; heights, ideas and feet on row
+31 unchanged:
+
+- Charcoal kiln: the dome read boxy (a flat crown and a square right shoulder). The crown narrows
+  to 4 px and the shoulders step out round on both sides (4, 2, 1, 1 on the left; the chimney
+  keeps its place on the right shoulder, the outline stepping out under it); the form shadow
+  starts on the shoulder, not at the top.
+- Furnace: the mottled stonework was busy at 8x. Fewer, larger stones in clear courses, each 3
+  rows (a lit top left corner, base, a shaded bottom row) with staggered joints, one long lit
+  sill stone under the hearth; the right side stays in shade with its reflected light.
+- Geode crusher: the disc in a box read as a washing machine or a clock. The grindstone becomes a
+  heavy wheel: its thick edge shows lower right in deeper shade, dressed furrows as shade pixels,
+  the iron hub with its axle's boss on the housing's side face, and a chute from the hopper
+  dropping a geode onto the wheel. The slot sits one row lower.
+- Crystalarium: its base twinned the crusher's (a plain grey box, the same legs). It is now a lit
+  collar under the dome over a dark iron drum (`stone` 1, lit left and round), with two bands of
+  rivets, the gem in the front, a `timber` 1 underside and short round bun feet.
+
 ## Working loops for the tall machines (owner, 2026-12-09)
 
 The owner noted that Stardew's machines move while they work (the keg and the cask for sure).
