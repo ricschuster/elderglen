@@ -2730,32 +2730,53 @@ heights are as approved; feet on row 31.
 
 **Built, loom (26 px).** A pale oak frame on the `siding` ramp (base 5, highlight 6, shade 4,
 form shadow 3). The top beam has a lit top with a highlight cluster upper left and the warp
-wound over it (`linen` 3 pixels on the beam's shaded front). The warp threads hang open between
-them, in the beam's shadow (`linen` 2) for the first row. The beater bar is a lit stick; under it
+wound over it (`linen` 3 pixels on the beam's shaded front). Four separate warp threads run the
+full height from the beam to the beater, thread and dark gap (`timber` 1) in turn, in the beam's
+shadow (`linen` 2) for the first row, with a lit shuttle lying across them. The beater bar is a lit stick; under it
 the woven cloth on `cloth` (4 lit, 3 base, 2 shade), and the cloth continues wound onto the
 cloth beam, with a darker underside row. Posts lit on the left, the right post in shade; legs
 with lit outer and darker inner faces.
 
 **Built, dehydrator (30 px).** A weathered grey-brown cabinet on the `timber` ramp (base 3,
-highlight 4, shade 2, gaps and underside 1). A vented cap with three slots and a lit top, an
-eave, a shadow row under it. The door has no raised frame: its edges are shade gaps. Four real
-louvres, each a lit slat edge, a shaded slat face and a dark gap, with a few pixels of dried
-fruit (`wall` 3) glimpsed through the gaps; two iron hinges on the left, an iron knob on the
-right. A lit base rail, a darker underside, short legs.
+highlight 4, shade 2, gaps and underside 1). A vented cap, a low hip lit top left and shading to
+the right, with three slots; a lit eave front and its dark underside. The door is a lit top
+rail, two stiles and a bottom rail, its edges dark gaps. Four louvres, each a dark gap, a lit
+slat edge and a shaded slat face, with dried fruit (`wall` 3) on the trays seen through the gaps;
+two iron hinges on the left, an iron knob on the right stile. A lit base rail, a darker underside, short legs.
 
 **Built, recycler (22 px).** The approved sage paint (`sage` 3 base, 4 lit top edge and
 highlight, 2 and 1 for the shade). The lever is an iron rod up the right with a round ball knob
-and an iron collar where it enters the box. The wide mouth is dark (`trim` 1) with one scrap
-faintly seen (two seen at the first look read as a pair of eyes), a lit lip under it and the
-lip's shadow on the box. A darker underside, short legs.
+and an iron collar where it enters the box. The wide mouth is dark (`trim` 1) under the
+hood's shadow, with no framed rim, and scraps spill out over its lit chute lip: an amber bottle
+(`amber` 3, 2, 1) sliding out neck first and a paper sheet (`linen` 3, 2) whose corner hangs down
+the box. A darker underside, short legs.
 
 **Built, preserves jar (26 px).** A red cloth lid puffed over the neck, tied with a pale string
 (`linen`, the knot on the right), its skirt in folds. Clear glass on `glass` (a highlight streak
 down the left, form shadow and reflected light down the right, darker at its foot). Judgement
-call: the fruit sits in golden syrup (`gold` 2 and 3), not dark red, so the round red fruit (`fruit`
-4 lit upper left, 3, 2) reads as separate fruit at 1x rather than one red block (the first look).
+call: the fruit sits in golden syrup (`gold` 2 and 3), not dark red, so three large round red
+fruit (`fruit` 4 lit upper left, 3, 2) read as separate fruit at 1x rather than one red block
+(the first look).
 The light pine crate on `dirt` (2 base, 4 lit, `thatch` 5 seams, 1 shade, 0 underside), two
 planks, short corner legs.
+
+**IR16b4 fixes (2026-12-09)**, from an independent review (the loom and the recycler approved
+with fixes for what they read as, the dehydrator and the preserves jar approved with small fixes),
+one pass in the same script; heights, ideas, materials and feet on row 31 unchanged:
+
+- Loom: the warp read as a pale panel (a chair back or a window with a curtain), because the
+  gaps between the threads were transparent and the threads pale on a light floor. The gaps are
+  now dark (`timber` 1), so four separate threads run the full height from the beam to the
+  beater, thread, gap, thread, and a lit shuttle lies across them; it reads as a frame loom at 1x.
+- Recycler: the framed dark mouth read as an old television or radio screen. The rim outline is
+  gone: the mouth sits under the hood's shadow and opens onto a lit chute lip, with an amber
+  bottle sliding out neck first and a paper sheet spilling over the lip, its corner hanging down
+  the box, so it reads as an opening things go into. The sage box, the lever and the height stay.
+- Dehydrator: flat and a bit like a bookshelf. The cap is a low hip lit top left and shading to
+  the right, with a lit eave front over a dark underside; the door has visible rails and stiles
+  inside dark edge gaps; every louvre is the same dark gap, lit slat edge and shaded face, with a
+  tray of fruit slices seen through one gap. Still the weakest read of the four at 1x.
+- Preserves jar: the fruit was busy at 8x. Three larger round fruit, staggered in the syrup.
 
 Review: `art-source/build/review/ir16b4-batch4.png` (the c14 keg and the four at 8x on a light
 floor, then the keg, the player and the four at 3x and 1x on grass and on a wood floor, every
