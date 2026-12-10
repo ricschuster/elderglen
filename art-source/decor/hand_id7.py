@@ -21,13 +21,22 @@ class, each piece also gets:
 Writes `art-source/decor/tall/<key>.png` and the two layers for the eight, and pastes only the
 eight still cells into `art/placed/placed-decor-tall.png` (every other cell untouched).
 
+ID7d lid frames: for the chest and the big chest (wood and stone), three in-betweens from the
+closed still to the open still (`LIDS`), each with its paint and trim layers, written as
+`art-source/decor/tall/<key>-lid-<n>.png` (n 1 to 3, `<key>` the closed still's) plus `-paint`
+and `-trim`. Not added to the sheet: that needs the sheet json and its test to grow, left to the
+wiring package. Each in-between plays `LID_MS`, the stills are held; closing plays them backwards.
+
     python3 art-source/decor/hand_id7.py [--review]
 
 `--review` also renders `art-source/build/review/id7-chests.png`: the c14 keg, the player and the
 eight at 8x on a light floor, then at 3x, then at 1x on grass and on a wood floor, every sprite
 on the game's ground shadow; then a 3x row of the wood chest and big chest painted in six colours
 (paint multiplied by the colour, trim on top) beside the same six as a whole picture tint; then
-a 3x row of the four open chests painted in the six colours.
+a 3x row of the four open chests painted in the six colours. It also renders
+`art-source/build/review/id7-lid-frames.png` (every lid frame at 8x, one row per chest) and
+`id7-lid.gif` (the four opening, held open, closing, held closed at real timing, beside the
+player at 4x, and a row of the wood chest and big chest painted blue and white).
 """
 import os
 import sys
@@ -39,8 +48,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import hand_id3 as h3  # noqa: E402
 
+sys.path.insert(0, os.path.join(HERE, "..", "placed-machines", "redraw"))
+import shapes_ir16w as w  # noqa: E402
+
 dt, hk, px = h3.dt, h3.hk, h3.px
 REVIEW = os.path.join(dt.ROOT, "art-source", "build", "review", "id7-chests.png")
+LID_GIF = os.path.join(dt.ROOT, "art-source", "build", "review", "id7-lid.gif")
+LID_PNG = os.path.join(dt.ROOT, "art-source", "build", "review", "id7-lid-frames.png")
 
 # Body tones, light to dark. Paint takes these; every other character is trim.
 BODY = "HLbsfgV"
@@ -198,6 +212,108 @@ OPEN_BIG_CHEST = [
     "..OO.........OO.",  # 31
 ]
 
+# ID7d lid opening frames: the in-betweens from the closed still (frame 0) to the open still
+# (the last frame). The lid lifts at the front (a dark slit grows over the box's lit front rim),
+# its top face shortens as it tilts back, then it passes upright and shows its inner face in
+# shade, one row short of the open still. The box below the seam never moves: its rows are the
+# closed still's (the row under the seam keeps the lid's shadow while the lid is low). Each
+# frame is a whole grid, feet on row 31; the tails are the stills' own rows.
+CHEST_LID = [
+    [   # 1, 21 px: the front lifts, a one row slit
+        "...OOOOOOOOOO...",  # 11 the lid's far edge, one row up
+        "..OZAHHLLLLZAO..",  # 12
+        ".OLZAHHLLLLZAsO.",  # 13 the top face, one row shorter
+        ".OLZAHLLLLLZAsO.",  # 14
+        ".OLZALLLLLLZAsO.",  # 15
+        ".OLZALLLLLbZAsO.",  # 16
+        ".OLZALLLLbbZAsO.",  # 17
+        ".ObZAbbbbbbZAsO.",  # 18
+        ".ObAAbbbbbbAAfO.",  # 19 the lid's front
+        ".OsAAssssssAAfO.",  # 20
+        ".OOOOOOOOOOOOOO.",  # 21 the lid's lower edge
+        ".OLXXXXXXXXXXsO.",  # 22 the slit, the dark inside
+        ".OHZALLLLLLZAsO.",  # 23 the box's front rim, lit, as the open still
+    ] + CHEST[12:],          # 24 to 31, the box as closed
+    [   # 2, 22 px: tilted back, the top face short, the inside showing
+        "...OOOOOOOOOO...",  # 10
+        "..OZAHHLLLLZAO..",  # 11
+        ".OLZAHLLLLLZAsO.",  # 12 the top face, four rows
+        ".OLZALLLLLbZAsO.",  # 13
+        ".OLZALLLLbbZAsO.",  # 14
+        ".ObZAbbbbbbZAsO.",  # 15
+        ".OsAAssssssAAfO.",  # 16 the lid's front, one row
+        ".OOOOOOOOOOOOOO.",  # 17 the lid's lower edge, at the hinge line's height
+        ".OLVVVVVVVVVVsO.",  # 18 the back inner wall under the lid
+        ".OLXXXXXXXXXBsO.",  # 19 the void, the right inner wall
+        ".OLXXXXXXXXXBsO.",  # 20
+        ".OLXXXXXXXXXXsO.",  # 21
+        ".OLXXXXXXXXXXsO.",  # 22
+    ] + OPEN_CHEST[15:],     # 23 to 31 as the open still
+    [   # 3, 23 px: past upright, the inner face showing, one row short of open
+        "...OOOOOOOOOO...",  # 9
+        "..OZAHHLLLLZAO..",  # 10 the rim, the band ends wrapping it
+        ".OLbbbbbbbbbbsO.",  # 11 the lip's underside
+        ".OLssssssssssfO.",  # 12 the inner face, three rows (open: four)
+        ".OLssssssssssfO.",  # 13
+        ".OLssssssssssfO.",  # 14
+    ] + OPEN_CHEST[7:],      # 15 to 31 as the open still
+]
+
+BIG_CHEST_LID = [
+    [   # 1, 25 px
+        ".....OOOOOOO....",  # 7
+        "...OOHHHLLLLOO..",  # 8
+        "..OZAHHLLLLLZAO.",  # 9
+        ".OLZAHLLLLLLZAsO",  # 10 the top face, one row shorter
+        ".OLZALLLLLLLZAsO",  # 11
+        ".OLZALLLLLLLZAsO",  # 12
+        ".OLZALLLLLLbZAsO",  # 13
+        ".OLZALLLLLbbZAsO",  # 14
+        ".ObZAbbbbbbbZAsO",  # 15
+        ".ObAAbbbbbbbAAfO",  # 16 the lid's front
+        ".OsAAsssssssAAfO",  # 17
+        ".OOOOOOOOOOOOOOO",  # 18 the lid's lower edge
+        ".OLXXXXXXXXXXXsO",  # 19 the slit
+        ".OHZALLLLLLLZAsO",  # 20 the front rim
+    ] + BIG_CHEST[13:],      # 21 to 31, the box as closed
+    [   # 2, 26 px
+        ".....OOOOOOO....",  # 6
+        "...OOHHHLLLLOO..",  # 7
+        "..OZAHHLLLLLZAO.",  # 8
+        ".OLZAHLLLLLLZAsO",  # 9 the top face, four rows
+        ".OLZALLLLLLbZAsO",  # 10
+        ".OLZALLLLLbbZAsO",  # 11
+        ".ObZAbbbbbbbZAsO",  # 12
+        ".OsAAsssssssAAfO",  # 13 the lid's front, one row
+        ".OOOOOOOOOOOOOOO",  # 14 the lid's lower edge
+        ".OLVVVVVVVVVVVsO",  # 15 the back inner wall
+        ".OLXXXXXXXXXXBsO",  # 16 the void
+        ".OLXXXXXXXXXXBsO",  # 17
+        ".OLXXXXXXXXXXXsO",  # 18
+        ".OLXXXXXXXXXXXsO",  # 19
+    ] + OPEN_BIG_CHEST[16:],  # 20 to 31 as the open still
+    [   # 3, 27 px
+        ".....OOOOOOO....",  # 5
+        "...OOHHLLLLLOO..",  # 6
+        "..OZAHLLLLLLZAO.",  # 7 the rim
+        ".OLbbbbbbbbbbbsO",  # 8 the lip's underside
+        ".OLsssssssssssfO",  # 9 the inner face, three rows (open: four)
+        ".OLsssssssssssfO",  # 10
+        ".OLsssssssssssfO",  # 11
+    ] + OPEN_BIG_CHEST[8:],  # 12 to 31 as the open still
+]
+
+# (closed key, open key, closed grid, in-betweens, open grid, the box's first fixed row)
+LIDS = {
+    "chest-chest": ("chest-open-chest", CHEST, CHEST_LID, OPEN_CHEST, 25),
+    "chest-big-chest": ("chest-open-big-chest", BIG_CHEST, BIG_CHEST_LID, OPEN_BIG_CHEST, 22),
+    "chest-stone-chest": ("chest-open-stone-chest", CHEST, CHEST_LID, OPEN_CHEST, 25),
+    "chest-big-stone-chest": ("chest-open-big-stone-chest", BIG_CHEST, BIG_CHEST_LID,
+                              OPEN_BIG_CHEST, 22),
+}
+# Quick and snappy: each in-between 70 ms, the stills held; closing plays them backwards.
+LID_MS = 70
+
 PIECES = {
     "chest-chest": (CHEST, WOOD),
     "chest-big-chest": (BIG_CHEST, WOOD),
@@ -286,6 +402,75 @@ def review(built, lay):
     out.save(REVIEW)
 
 
+def lid_frames(n, built, key):
+    """The closed still, the in-betweens and the open still, with their paint and trim layers.
+    Asserts frame 0 and the last are the stills exactly and the box below the seam never moves."""
+    opened, closed_g, mids, open_g, fixed = LIDS[n]
+    grids = [closed_g] + mids + [open_g]
+    fr = [h3.build(g, key) for g in grids]
+    assert (fr[0] == built[n]).all() and (fr[-1] == built[opened]).all(), n
+    tops = [dt.H - len(g) for g in grids]
+    assert tops == sorted(tops, reverse=True) and len(set(tops)) == len(tops), (n, tops)
+    for i, a in enumerate(fr):
+        assert (a[fixed:] == fr[0][fixed:]).all(), (n, i, "the box moved")
+        r = a[fixed - 1]
+        assert (r == fr[0][fixed - 1]).all() or (r == fr[-1][fixed - 1]).all(), (n, i)
+    return fr, [layers(g, a, key) for g, a in zip(grids, fr)]
+
+
+def lid_sequence():
+    """(frame index, ms): closed held, opening, open held, closing (the same frames backwards)."""
+    k = len(CHEST_LID) + 1
+    mids = list(range(1, k))
+    return ([(0, 800)] + [(i, LID_MS) for i in mids] + [(k, 800)]
+            + [(i, LID_MS) for i in reversed(mids)])
+
+
+def painted(lay, colour, pal):
+    paint, trim = lay
+    im = tinted(paint, colour)
+    im.alpha_composite(Image.fromarray(px.to_rgba(trim, pal), "RGBA"))
+    return im
+
+
+def lid_review(lids, lid_lay):
+    pal = px.variant_palette("home")
+    k, gap = 8, 16
+    light = (224, 218, 200, 255)
+    per = max(len(f) for f in lids.values())
+    out = Image.new("RGBA", (gap + per * (dt.W * k + gap), gap + len(lids) * (dt.H * k + gap)),
+                    (60, 60, 60, 255))
+    for r, fr in enumerate(lids.values()):
+        for i, a in enumerate(fr):
+            x, y = gap + i * (dt.W * k + gap), gap + r * (dt.H * k + gap)
+            out.paste(Image.new("RGBA", (dt.W * k, dt.H * k), light), (x, y))
+            im = Image.fromarray(px.to_rgba(a, pal), "RGBA")
+            out.alpha_composite(im.resize((dt.W * k, dt.H * k), Image.NEAREST), (x, y))
+    out.save(LID_PNG)
+    # The GIF: the four at 4x beside the player, then the wood chest and big chest painted.
+    k = 4
+    rows = [[(n, None) for n in lids],
+            [(n, c) for n in ("chest-chest", "chest-big-chest") for c in (0x58A0E8, 0xFFFFFF)]]
+    frames, durs = [], []
+    for i, ms in lid_sequence():
+        strips = []
+        for row in rows:
+            ims = [hk.player()]
+            for n, c in row:
+                a = lids[n][i]
+                ims.append(Image.fromarray(px.to_rgba(a, pal), "RGBA") if c is None
+                           else painted(lid_lay[n][i], c, pal))
+            strips.append(h3.scene(ims, k, light, "grass", 8 * k))
+        im = Image.new("RGBA", (max(s.width for s in strips), sum(s.height for s in strips)),
+                       light)
+        y = 0
+        for st in strips:
+            im.alpha_composite(st, (0, y))
+            y += st.height
+        w.add_frame(frames, durs, im, ms)
+    w.save_gif(frames, durs, LID_GIF)
+
+
 def main():
     built, lay = {}, {}
     for n, (g, k) in PIECES.items():
@@ -298,7 +483,20 @@ def main():
         px.write_indexed(lay[n][1], os.path.join(h3.TALL, n + "-trim.png"))
     h3.paste(built)
     print("wrote and pasted", len(built), "chests with paint and trim layers")
+    lids, lid_lay = {}, {}
+    for n in LIDS:
+        key = PIECES[n][1]
+        lids[n], lid_lay[n] = lid_frames(n, built, key)
+        for i in range(1, len(lids[n]) - 1):
+            base = os.path.join(h3.TALL, f"{n}-lid-{i}")
+            px.write_indexed(lids[n][i], base + ".png")
+            Image.fromarray(lid_lay[n][i][0], "RGBA").save(base + "-paint.png")
+            px.write_indexed(lid_lay[n][i][1], base + "-trim.png")
+    print("wrote", sum(len(f) - 2 for f in lids.values()), "lid frames with paint and trim")
     if "--review" in sys.argv:
+        lid_review(lids, lid_lay)
+        print("review", LID_PNG)
+        print("review", LID_GIF)
         review(built, lay)
         print("review", REVIEW)
         for n, a in built.items():
