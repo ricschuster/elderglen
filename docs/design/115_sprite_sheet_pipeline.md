@@ -3741,3 +3741,43 @@ the four in blue then in white) and `id7-lid-frames.png` (eight frames a row).
 **Owner look on ID7e (2026-12-10):** the stone look is approved ("reads great"), and the lid
 speed is good. The motion must be one smooth swing: today it reads as a two step process (the
 outline rises, dips at the edge-on frame, then rises again, and the wood back rim pops in).
+
+**ID7f one smooth swing (2026-12-10).** The owner's ask from the ID7e look, in
+`art-source/decor/hand_id7.py`: the six in-betweens of all four lids redrawn so the opening reads
+as one swing. Stills, stone look and sheet unchanged.
+
+- Method: the frames are no longer hand grids. One plan (`swing`, `SWING_*`) builds every
+  in-between from the two stills' own rows, top to bottom: the lid's far edge, the lit top face
+  (evenly picked rows, the darkest kept last as the face turns from the light), the front band,
+  the inner face in shade (the open still's rows, growing up from the hinge), the lid's lower
+  edge, then the opening and the box.
+- Per frame: 1 the lid lifts a row over the box's lit front rim; 2 the first void row, the top
+  face shorter; 3 the box front loses the lid's shadow; 4 the lower edge turns into the hinge
+  line (the big chest's crown takes its open shape here); 5 the void reaches three rows; 6 the
+  back wall comes in and the outer face is down to its front band, a lit rim strip over the
+  inner face (the edge-on moment, between its neighbours in height); 7 (the open still) the back
+  rim comes in. Each swap is one row in one frame; nothing pops in as a band.
+- Measured (the script prints and asserts it), frames 0 to 7:
+
+| Chest | Top row | Outer face | Inner face | Opening | Dark |
+| --- | --- | --- | --- | --- | --- |
+| chest, stone chest | 12 11 11 10 10 9 9 8 | 9 8 6 5 4 3 1 0 | 0 1 2 3 4 5 6 7 | 0 1 2 3 3 4 5 6 | 0 0 1 2 2 3 4 4 |
+| big chest | 8 7 7 6 6 5 5 4 | 9 8 6 5 4 3 1 0 | 0 1 2 3 4 5 6 7 | 0 1 2 3 3 4 5 6 | 0 0 1 2 2 3 4 4 |
+| big stone chest | 8 7 7 6 6 5 5 4 | 10 9 7 5 4 3 1 0 | 0 1 2 4 5 6 7 8 | 0 1 2 3 3 4 5 6 | 0 0 1 2 2 3 4 4 |
+
+- Asserts: the top step assert is replaced by a monotonic one (the top only rises, a row at
+  most a frame, no row held over three frames, the shared `SWING_TOP`); every measure above
+  moves one way only, at most two rows a frame; frame 0 and the last equal the stills, the box
+  below the seam never moves, paint and trim layers per frame as before. The top must rise four
+  rows over seven steps, so it holds a row three times (every other frame); the opening holds
+  once (frames 3 to 4), where the lid's faces still change.
+- Timing: eased, 100, 80, 70, 70, 80, 100 ms (`LID_MS`, per in-between), 500 ms in all (ID7e:
+  510); multiples of 10 ms so the GIF plays the game's timing exactly. Closing plays them
+  backwards.
+- Judgement calls: no thin edge-on frame. With the top only rising and the opening only
+  growing, the lid must stay 10 to 12 rows tall, so the edge-on moment is the frame where the
+  outer face has shrunk to its front band. The lid darkens steadily as it turns (lit face rows
+  out, shaded rows in), which carries the swing. Looked at 8x frame by frame and the GIF at 4x in
+  order: one rise, no dip, no pop.
+
+Review: `art-source/build/review/id7-lid-frames.png` (eight frames a row) and `id7-lid.gif`.
