@@ -178,3 +178,28 @@ describe("what plays, and the particles", () => {
     expect(live).toHaveLength(3);
   });
 });
+
+describe("decor-loops.json (ID4a, fire loops)", () => {
+  const fire = loadMachineLoops(
+    JSON.parse(readFileSync("src/content/decor-loops.json", "utf8")),
+  );
+  const fireSheet = JSON.parse(
+    readFileSync("art/placed/placed-decor-working.json", "utf8"),
+  ) as { cell: number[]; names: string[] };
+
+  it("passes the machine loop loader and matches the working sheet's names", () => {
+    expect(Object.keys(fire).sort()).toEqual([
+      "campfire",
+      "stone-brazier",
+      "torch",
+      "wood-brazier",
+    ]);
+    expect(fireSheet.cell).toEqual([16, 32]);
+    const names: string[] = [];
+    for (const [id, l] of Object.entries(fire)) {
+      expect(l.cellWidth).toBe(fireSheet.cell[0]);
+      for (let i = 0; i < l.frames; i++) names.push(`light-${id}-work-${i}`);
+    }
+    expect(fireSheet.names).toEqual(names);
+  });
+});
