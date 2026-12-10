@@ -50,9 +50,9 @@ PAINT = {"H": 255, "L": 236, "b": 204, "s": 166, "f": 128, "g": 166, "V": 100}
 # Trim shared by both materials: outline, dark iron bands, a brass lock, the dark inside.
 TRIM = {
     "O": ("timber", 0),  # outline, the darkest value
-    "Z": ("silver", 3),  # band, lit
-    "A": ("silver", 2),  # band, base
-    "K": ("silver", 1),  # band, in shade at the foot
+    "Z": ("silver", 2),  # band, lit (ID7d: one step darker, dark iron as the reference)
+    "A": ("silver", 1),  # band, base
+    "K": ("silver", 0),  # band, in shade at the foot
     "Y": ("gold", 4),    # lock, the glint
     "y": ("gold", 3),    # lock, base brass
     "u": ("gold", 2),    # lock, shade
@@ -189,8 +189,8 @@ OPEN_BIG_CHEST = [
     ".OLAAbyyOyubAAfO",  # 22
     ".OHAAbuuOuubAAfO",  # 23
     ".OHAAbbbbbbbAAfO",  # 24
-    ".OLAAbbbbggbAAfO",  # 25
-    ".OLAAbbbbbbbAAfO",  # 26
+    ".OLAAbbbbbbbAAfO",  # 25
+    ".OLAAbbbbggbAAfO",  # 26 the grain mark on the closed big chest's row (ID7d)
     ".OLAAbbbbbbbAAfO",  # 27
     ".ObAAbbbbbbbAAfO",  # 28
     ".OfKKfffffffKKfO",  # 29
