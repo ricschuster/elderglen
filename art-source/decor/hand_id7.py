@@ -29,7 +29,10 @@ and `-trim`. Not added to the sheet: that needs the sheet json and its test to g
 wiring package. In-between n plays `LID_MS[n - 1]`, the stills are held; closing plays them
 backwards.
 
-    python3 art-source/decor/hand_id7.py [--review]
+    python3 art-source/decor/hand_id7.py [--export] [--review]
+
+`--export` (ID7g) writes `art/placed/placed-chest-frames.png` and `.json` (16x32 cells, 16 to a row, RGBA
+because the paint layers are greys) and `src/content/chest-lid.json` (the in-between timing).
 
 `--review` also renders `art-source/build/review/id7-chests.png`: the c14 keg, the player and the
 eight at 8x on a light floor, then at 3x, then at 1x on grass and on a wood floor, every sprite
@@ -41,6 +44,7 @@ stone chest, big chest and big stone chest side by side in each of the six. It a
 `id7-lid.gif` (the four opening, held open, closing, held closed at real timing, beside the
 player at 4x, and a row of the four painted blue, then the four painted white).
 """
+import json
 import os
 import sys
 
@@ -594,6 +598,46 @@ def lid_review(lids, lid_lay):
     w.save_gif(frames, durs, LID_GIF)
 
 
+CHEST_SHEET = os.path.join(dt.ROOT, "art", "placed", "placed-chest-frames")
+CHEST_LID_JSON = os.path.join(dt.ROOT, "src", "content", "chest-lid.json")
+
+
+def export(built, lay, lids, lid_lay):
+    """ID7g: the lid frames and the paint and trim layers of the four closed chests, one sheet."""
+    pal = px.variant_palette("home")
+    cells, names = [], []
+
+    def add(name, paint, trim):
+        cells.append(px.to_rgba(trim, pal))
+        names.append(f"{name}-trim")
+        cells.append(paint)
+        names.append(f"{name}-paint")
+
+    for n in LIDS:
+        cid = n.replace("chest-", "", 1)
+        opened = LIDS[n][0]
+        for i in range(1, len(lids[n]) - 1):
+            cells.append(px.to_rgba(lids[n][i], pal))
+            names.append(f"chest-lid-{cid}-{i}")
+            add(f"chest-lid-{cid}-{i}", *lid_lay[n][i])
+        add(n, *lay[n])
+        add(opened, *lay[opened])
+    cols = 16
+    rows = -(-len(cells) // cols)
+    sheet = np.zeros((rows * dt.H, cols * dt.W, 4), np.uint8)
+    for k, c in enumerate(cells):
+        x, y = (k % cols) * dt.W, (k // cols) * dt.H
+        sheet[y:y + dt.H, x:x + dt.W] = c
+    Image.fromarray(sheet, "RGBA").save(CHEST_SHEET + ".png", optimize=False)
+    with open(CHEST_SHEET + ".json", "w") as f:
+        json.dump({"cell": [dt.W, dt.H], "names": names}, f, indent=2)
+        f.write("\n")
+    with open(CHEST_LID_JSON, "w") as f:
+        json.dump({"ms": LID_MS}, f)
+        f.write("\n")
+    print("exported", len(names), "chest cells")
+
+
 def main():
     built, lay = {}, {}
     for n, (g, k) in PIECES.items():
@@ -618,6 +662,8 @@ def main():
             Image.fromarray(lid_lay[n][i][0], "RGBA").save(base + "-paint.png")
             px.write_indexed(lid_lay[n][i][1], base + "-trim.png")
     print("wrote", sum(len(f) - 2 for f in lids.values()), "lid frames with paint and trim")
+    if "--export" in sys.argv:
+        export(built, lay, lids, lid_lay)
     if "--review" in sys.argv:
         lid_review(lids, lid_lay)
         print("review", LID_PNG)
