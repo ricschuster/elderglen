@@ -3781,3 +3781,6 @@ as one swing. Stills, stone look and sheet unchanged.
   order: one rise, no dip, no pop.
 
 Review: `art-source/build/review/id7-lid-frames.png` (eight frames a row) and `id7-lid.gif`.
+
+**Owner look on ID7f (2026-12-10): chests approved**, stills, stone look, paint layers and the
+smooth lid swing.
