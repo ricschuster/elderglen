@@ -3256,3 +3256,57 @@ sorting by its row like the tall machines.
   lightning rod is lifted 16 px like the machines' (`readyMark`).
 - **Slots:** the pack, toolbar, chest and gallery already size icons with `fitIcon`, so the tall
   and wide pictures fit their slots whole. The placement ghost is a footprint, with no art.
+
+## Package ID3 (2026-12-10): decor batch 1, fire pieces
+
+The first decor finish batch on the approved ID1 shapes, each grid drawn by hand (one character
+per pixel) in `art-source/decor/hand_id3.py`, to the IR15c7 finish and the c14 keg lessons. The
+script writes the four PNGs in `art-source/decor/tall/` and pastes only their cells into
+`art/placed/placed-decor-tall.png`. Ideas and heights are as approved (torch 11, campfire 12,
+both braziers 24); feet on row 31. The fire is a static still.
+
+**Built, the fire (shared look).** Real flame shapes: one tall middle tongue with a lick on each
+side at different heights, the colours nested from the outside in (`cloth` 3 at the tips, `wall`
+3, 4 and 5, `bloom` 2, and a 2 to 3 px `gold` 4 core low in the flame where it leaves the cup or
+bowl). Judgement call: the fire has no `timber` outline; its outer edge is its own deepest warm
+step, so it reads as light, not as a solid. On the braziers the fire rises from a mouth narrower
+than the bowl (8 px at the rim, 10 at its widest), with the back rim's ends and the dark inside
+(`trim` 2) showing at each side, so the bowl reads as a bowl of fire and the fire no longer reads
+as a crown or a lampshade.
+
+**Built, torch (11 px).** A 5 row flame in an iron cup (`stone` 3 one lit pixel, `stone` 2 line,
+`stone` 1 on the dark right), on a 2 px honey stick (`hair` 5 lit, `amber` 2 shade, `amber` 1 at
+the foot).
+
+**Built, campfire (12 px, 16 wide).** Two logs in the cask's dark wood (`hair` 4 lit upper face,
+`hair` 3, `hair` 2 in shade), crossing as an X with the crossing hidden in the fire, fire light
+(`wall` 2) on their inner ends and charred wood (`trim` 2). A front ring of four stones in grey
+fieldstone on `wool` (the furnace's stone, so stone never reads as the iron): 5 lit, 4 base, 3
+shade, 2 form shadow.
+
+**Built, wood brazier (24 px).** Judgement call: the bowl and post are the cask's dark, fire
+darkened wood (base `hair` 3, `hair` 2 shade, `amber` 1 seams, `amber` 0 form shadow and underside,
+`hair` 4 highlights) instead of the ID1 honey, so the bowl stands apart from the fire. The lit rim
+band, one iron hoop with a flat 6 px middle stepping down at the sides, a 2 px form shadow and 1 px
+reflected light, a darker underside row. Judgement call: the 2 px stem became a 4 px squared post
+(lit face, shaded face), so the piece reads as a stand, not a goblet; the round foot is as
+approved.
+
+**Built, stone brazier (24 px).** Fieldstone on `wool`. A 16 px lip with a lit top edge, its face
+in front of the bowl and a shadow row under it, a 2 px highlight on the bowl's upper left, a 2 px
+form shadow and 1 px reflected light, a darker underside row; the stem in the bowl's shadow at
+its top, then the stepped foot.
+
+Review: `art-source/build/review/id3-batch1.png` (the c14 keg, the player and the four at 8x on a
+light floor, then at 3x, then at 1x on grass and on a wood floor; every sprite on the game's
+ground shadow).
+
+**ID3 fixes (2026-12-10)**, from one strict self review against the keg bar and the style key,
+one pass in the same script:
+
+- Torch: the flame drops a row so the stick shows three rows; the cup's 4 px lit iron row became
+  one lit pixel, the `stone` 2 line and dark iron on the right (it read as a white band).
+- Campfire: the stones lose their 2 px top left highlights (one lit pixel each) and darken to
+  the right as one ring, so they no longer read as four pillowed tiles.
+- Stone brazier: the lip's 6 px highlight cluster became a lit top edge and a 2 px cluster on the
+  bowl; the lip gained a face and a shadow row under it, so the flat grey bowl has a moulding.
