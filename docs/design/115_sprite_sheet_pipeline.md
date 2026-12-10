@@ -3599,3 +3599,12 @@ painted open chest's inside takes the colour; left as trim it showed a red strip
 or green chest. The floor and the deepest dark stay trim, as ruled. The review adds a fourth row:
 the four open chests painted in the six colours. Asserts pass; only chest cells of
 `placed-decor-tall.png` changed (the wood chest and big chest are pixel identical).
+
+**Owner look on ID7 (2026-12-10): redraw as upright chests.** The owner's Stardew screenshot of
+a room of chests (`docs/reference/stardew/decor/chests-room.png`, git ignored, look only) shows
+chests and tall chests as upright boxes seen from above at an angle: the lid's top face takes the
+upper part, bands run the full height, the lock sits in the middle of the front. Ours read as
+squat front-view treasure chests. Measured against the farmer and scaled to our 31 px player:
+the chest is about 20 px tall and 14 wide, the big chest about 24 tall and 15 wide (a fuller,
+rounded lid and small feet). The open chests become the same boxes with the lid raised up
+behind and a dark inside. Stone chests stay recolours; the paint and trim layers stay.
