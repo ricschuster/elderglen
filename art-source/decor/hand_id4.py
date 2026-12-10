@@ -182,6 +182,11 @@ PIECES = {
                       [140, 80, 120, 100, 90, 160], ([(8, 6), (12, 8)], 1100)),
 }
 
+# Owner, 2026-12-10: "a tad fast". Every frame is held 1.3 times longer (about 105 to 210 ms).
+SLOW = 1.3
+PIECES = {k: (n, e, o, [round(d * SLOW / 5) * 5 for d in ds], sp)
+          for k, (n, e, o, ds, sp) in PIECES.items()}
+
 
 def still_grid(name):
     rows, _ = h3.PIECES[name]
@@ -232,7 +237,7 @@ def frames_of(pid):
     assert 4 <= len(out) <= 6, pid
     assert len(order) == len(durs) and sorted(set(order)) == list(range(len(out))), pid
     assert all(order[k] != order[(k + 1) % len(order)] for k in range(len(order))), pid
-    assert all(80 <= d <= 160 for d in durs) and len(set(durs)) > 2, pid
+    assert all(100 <= d <= 210 for d in durs) and len(set(durs)) > 2, pid
     return out
 
 

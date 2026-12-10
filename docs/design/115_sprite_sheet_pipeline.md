@@ -3409,3 +3409,5 @@ sheet is missing or "Glimpse art off" is set. Placed lights are drawn only on th
 `lightKey` use in `art.ts` is the item icon lookup), so every map that places lights is covered.
 Tested in `tests/machineloop.test.ts`: the key helper, and every id in `decor-loops.json` is a
 placeable light.
+
+**Owner look on the fire loops (2026-12-10):** the movement is approved; "maybe a tad fast". `hand_id4.py` now holds every frame 1.3 times longer (`SLOW`, rounded to 5 ms), so frames run about 105 to 210 ms and the loops 830 to 970 ms. The ID4a table above keeps the drawn timings.
