@@ -8,7 +8,9 @@ are drawn in list order with a cast shade under and to the right of each (FT1e),
 stand up to two pixels past the silhouette (FT1e; a pointed tip one pixel wide stays, a pixel
 joined by a corner only is dropped), then the hand placed tips, the outline and the branch bits.
 Writes
-plants/<species>.png and plants/<species>-fall.png (FT1's fall map). The PNGs are the source
+plants/<species>.png in the warm greens (FT1f: `turf`, `meadow` 1 and the near black `olive`
+for the gaps and the outline) and plants/<species>-fall.png (FT1's gold map, or the apricot's
+orange, with the gaps on the olive too). The PNGs are the source
 after the px cleanup that follows, so this refuses to write over them without --force;
 --out <dir> writes a trial elsewhere.
 
@@ -30,8 +32,15 @@ TONES = {  # o (dark edge), m (body), h (highlight) as `leaf` steps
     "D": (1, 2, 3), "S": (2, 3, 4), "M": (2, 4, 5), "L": (3, 4, 5), "B": (4, 5, 6)}
 GAP = 1  # the tone between leaves
 REACH = 2  # how far a tip may stand past the silhouette
-FALL = {0: ("bark", 0), 1: ("gold", 0), 2: ("gold", 1), 3: ("gold", 2), 4: ("bloom", 1),
-        5: ("gold", 3), 6: ("gold", 4)}  # FT1's map
+# FT1f (owner ruling 2026-12-11): the leaf steps above are written in the warm greens, the
+# gaps and the outline on the near black `olive`, the rest version (b) of FT1e
+WARM = {0: ("olive", 0), 1: ("olive", 0), 2: ("turf", 2), 3: ("meadow", 1), 4: ("turf", 3),
+        5: ("turf", 4), 6: ("turf", 5)}
+# the fall: FT1's gold map with the gaps and the outline on the olive as well (FT1f)
+FALL = {0: ("olive", 0), 1: ("olive", 0), 2: ("gold", 1), 3: ("gold", 2), 4: ("bloom", 1),
+        5: ("gold", 3), 6: ("gold", 4)}
+FALL_BY = {"apricot": {0: ("olive", 0), 1: ("olive", 0), 2: ("amber", 1), 3: ("amber", 2),
+                       4: ("amber", 3), 5: ("bloom", 1), 6: ("amber", 4)}}
 
 
 def read_list(path):
@@ -124,21 +133,20 @@ def main():
             step[y, x + (1 if x < w // 2 else -1)] = 2
         step[y, x] = 2
     filled = (step >= 0) | is_bark
-    res = np.zeros_like(base)
-    for s in range(7):
-        res[step == s] = I[("leaf", s)]
     for y, x in zip(*np.nonzero(step >= 0)):
         for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             yy, xx = y + dy, x + dx
             if not (0 <= yy < h and 0 <= xx < w) or not filled[yy, xx]:
-                res[y, x] = I[("leaf", 0)]
+                step[y, x] = 0
                 break
-    res[is_bark] = base[is_bark]
-    for x, y, s in bark:
-        res[y, x] = I[("bark", s)]
-    fall = res.copy()
-    for s, (ramp, st) in FALL.items():
-        fall[res == I[("leaf", s)]] = I[(ramp, st)]
+    res, fall = np.zeros_like(base), np.zeros_like(base)
+    for s in range(7):
+        res[step == s] = I[WARM[s]]
+        fall[step == s] = I[FALL_BY.get(a.species, FALL)[s]]
+    for pic in (res, fall):
+        pic[is_bark] = base[is_bark]
+        for x, y, s in bark:
+            pic[y, x] = I[("bark", s)]
     os.makedirs(out_dir, exist_ok=True)
     px.write_indexed(res, out)
     px.write_indexed(fall, os.path.join(out_dir, f"{a.species}-fall.png"))

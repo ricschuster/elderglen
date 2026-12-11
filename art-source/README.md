@@ -38,6 +38,7 @@ first user `objects/villager.png` and `villager-side.png`):
 | `cream` | `m` | 227 to 231 | pale roots and tubers (parsnip, potato, garlic, the cauliflower curd) and the bean stake: brown outline, tan, buff, cream, ivory |
 | `sage` | `k` | 232 to 236 | the second crop green, a glaucous blue green (kale, cauliflower, cabbage leaves) |
 | `azure` | `b` | 237 to 241 | blue flowers (the cornflower) |
+| `olive` | `d` | 242 | one near black warm olive (note 115, FT1f): the gaps between leaves and the outline of the fruit trees' warm crowns, which are drawn on `turf` 2 to 5 and `meadow` 1 |
 
 Upper case letters ran out at `meadow` (`I`). Land ramps appended after it take lower case
 letters too, so a lower case letter alone no longer marks a core ramp: the core ramps are

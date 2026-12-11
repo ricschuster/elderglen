@@ -4775,3 +4775,44 @@ Review: `art-source/build/review/ft1e-apple.png` (`review_ft1.py --species apple
 art-source/build/review/ft1e-apple.png`) and `ft1e-apple-warm.png` (`--src` a folder with the
 warm render). The comparison with the Stardew crown at the same scale was looked at in the
 session scratchpad only, never written to the repo.
+
+## Package FT1f (2026-12-11): warm leaves
+
+**Owner ruling (2026-12-11):** the fruit trees' leaves use warm greens, version (b) of FT1e
+(`leaf` steps 2 to 6 as `turf` 2, `meadow` 1, `turf` 3, `turf` 4, `turf` 5), plus one new near
+black olive for the gaps between leaves and the crown's darkest step, so the leaves pop the
+Stardew way. This holds for all six fruit trees.
+
+**Palette:** one entry appended, `olive` 0 (index 242, letter `d`, HSV (66, 80, 12), `#1c1f06`),
+by the append only rule (`make_palette.py`, lock checked, no existing colour changed). A core
+ramp, never in a variant, so the gaps are the same in every season. Its value sits just under
+`turf` 0 (12 against 14), so it reads as near black beside it, and its hue is olive, not teal.
+`materials.txt` gains `turf,meadow,olive,bark` (the crown and wood), `gold,bloom,olive,bark`
+(apple fall), `amber,bloom,olive,bark` (apricot fall) and `fruit,bark,turf,olive` (the fruit's
+leaf). The `README.md` ramp table lists it.
+
+**Mapping (one map, `WARM` in `plants/leaves_hand.py`):** `leaf` 0 (outline) and 1 (gaps) to
+`olive` 0; 2 to `turf` 2; 3 to `meadow` 1; 4 to `turf` 3; 5 to `turf` 4; 6 to `turf` 5. `turf`
+has no variant, so spring and summer differ only where `meadow` 1 sits (the leaves' dark
+edges, a touch more olive in summer).
+
+**Fall:** FT1's gold map with the gaps and the outline on the olive: 0 and 1 to `olive` 0, 2 to
+`gold` 1, 3 to `gold` 2, 4 to `bloom` 1, 5 to `gold` 3, 6 to `gold` 4. Three were compared at 6x
+and 1x: the olive gaps with `gold` 1 for step 2 (chosen: crisp, gold leaves on near black, as
+the green), `bark` 0 gaps (read plum red) and the olive with `gold` 0 for step 2 (muddier).
+Spring and fall come from the same cleaned leaf picture, so they stay in step (checked: the
+FT1e fall equals the cleaned spring through FT1's map).
+
+**Files:** `plants/apple.png`, `apple-fall.png` remapped (pixels otherwise unchanged);
+`fruit-on-apple.png` (its leaf pixels `leaf` 0 and 5 to `olive` 0 and `turf` 4);
+`plants/leaves_hand.py` now writes the warm set and the olive fall directly (`WARM`, `FALL`,
+the apricot's orange in `FALL_BY`); rerun on the FT1b base it reproduces the apple but for the
+41 cleanup pixels.
+
+**Judgement:** at 1x and 8x the leaves now pop on near black gaps, close to the reference's
+read; our greens stay brighter and a little lighter than its, as (b) did. The olive is 37 % of
+the picture's pixels (the old gap and outline share), which is what gives the pop.
+
+Review: `art-source/build/review/ft1f-apple.png` (`review_ft1.py --species apple
+art-source/build/review/ft1f-apple.png`). The side by side with the Stardew crown was looked at
+in the session scratchpad only.

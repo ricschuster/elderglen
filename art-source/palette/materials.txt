@@ -65,7 +65,13 @@ sage,linen
 cream,root
 # The apple's fall crown (note 115, Package FT1): gold and bloom leaves, a bark outline.
 gold,bloom,bark
+# The fruit trees' warm crowns (note 115, Package FT1f): turf and meadow leaves, the near
+# black olive gaps and outline, the bark wood; fall: gold and bloom leaves on the olive.
+turf,meadow,olive,bark
+gold,bloom,olive,bark
+amber,bloom,olive,bark
 # A fruit on its crown: the fruit, its bark stem and its leaf (fruit-on-apple).
 fruit,bark,leaf
+fruit,bark,turf,olive
 amber,bloom,bark
 amber,gold,bark,leaf
