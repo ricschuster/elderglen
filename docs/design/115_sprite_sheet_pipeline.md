@@ -5226,3 +5226,49 @@ for ten rows (y 29 to 38) and at x 9 and 11 for four to five; short runs on the 
 and 43; the far side seam under the left mass is still a dark band; the strands inside the
 crown read as vertical speckle at 1x; the knob and the plates want a px look at 8x. Review:
 `art-source/build/review/ft5-peach.png` (`review_ft1.py --species peach <out.png>`).
+
+## Package FT5b (2026-12-11): peach shape pass
+
+The shape pass on the FT5 peach, shape level only (no single leaves; FT5c draws them), judged at
+1x beside the approved apple and orange and crop by crop at 8x. `art-source/plants/peach.png` and
+`peach-fall.png` (and their `-mass`, `-wood` layers) are now the source; `peach-seed.py` is
+frozen (it refuses to write over them; `--out` for a trial).
+
+**Method:** as FT3b and FT4b, a scratch copy of the seed with new geometry, written once into
+both pictures so they share silhouette and trunk exactly (`stamps/peach.list` rewritten with
+them); the knob and the outline bumps are hand pixel tables in that copy.
+
+**Crown:** the layer cake is gone. The 13 clumps now lie in four masses that run diagonally
+with the lean: a tall back mass top right (y 2 to 28), a left mass that starts lower and hangs
+to y 41, a front right mass over the core, and the low mass (left lobe lowest, right lobe
+highest). The masses overlap, so their undersides step down left to right instead of running
+as flat bands. Undersides softer (the left mass softest), the left mass's far side seam lighter
+(no dark band above the low mass), cast shade lighter. No outline run of four or more: ten one
+pixel bumps (left side at y 5, 20, 29, 33, 41; right at y 19 and 48; top at x 11, 17, 26).
+
+**Strands:** full on the lower rims (the fringe, four rows above the sky); inside the crown
+they thin to a soft half step mottle, so the vertical speckle is gone at 1x.
+
+**Green:** `LIGHT` without `turf` 5 (5 and 6 both `turf` 4), zones 0.3 lower so `turf` 3 and
+the olive gaps show: the apple's warm family, lighter, no lime. `meadow` 2 and 3 were tried and
+dropped: `home-summer` turns them khaki. **Fall:** `cloth` 0 to 3 for depth with olive gaps;
+the lit tips (`cloth` 4, a few `fruit` 3) only on the upper right (the top mass, y < 24,
+x 22 and over); still warmer and brighter than the cherry, which tops out on `fruit` 3.
+
+**Trunk:** elbow, fork and toes kept. The gum knob is now a round lump out of the right side
+at the elbow (x 29 to 30, y 66 to 68) with a lit cap and a dark crease against the trunk. The
+trunk below the fork lost the Bayer checker (flat tones with soft noise) so the plate cracks
+read; the limbs keep it.
+
+**Fruit:** spots unchanged, (24, 7), (11, 25), (30, 38), on lit lumps (zones 5.0, 3.5, 3.9);
+`review_ft1.py` unchanged.
+
+**Judgement calls:** the brief's "lit tips on the upper right" was read as the top mass (which
+the lean puts upper right), lit on its own upper left. A small dark pocket at about (28, 14),
+where the left mass meets the top mass, was kept as an olive gap. Two fix rounds.
+
+**Left over for FT5c:** hand drawn leaves from the peach stamps; the low mass still reads a
+little as its own lighter lobe under a soft step on the left; plate lips at 8x are faint.
+
+Review: `art-source/build/review/ft5b-peach.png` (`review_ft1.py --species peach
+art-source/build/review/ft5b-peach.png`).
