@@ -38,13 +38,17 @@ HONEY = {"H": ("amber", 4), "4": ("hair", 5), "m": ("amber", 3), "3": ("amber", 
          "2": ("amber", 1)}
 GREY_WOOD = {"H": ("bark", 5), "4": ("bark", 4), "m": ("bark", 3), "3": ("bark", 2),
              "2": ("bark", 1)}
-# Clay tiles as on the roofs in use (`roof`), and the slate of the dark doghouse (`shingle`).
-CLAY = {"T": ("roof", 5), "K": ("roof", 4), "k": ("roof", 3), "x": ("roof", 2), "z": ("roof", 1)}
+# Clay tiles on the machines' tile ramp (`fruit`, draw_machines.TILE; ID9b: `roof` read pink),
+# and the slate of the dark doghouse (`shingle`).
+CLAY = {"T": ("fruit", 4), "K": ("fruit", 3), "k": ("fruit", 2), "x": ("fruit", 1),
+        "z": ("fruit", 0)}
 SLATE = {"T": ("shingle", 5), "K": ("shingle", 4), "k": ("shingle", 3), "x": ("shingle", 2),
          "z": ("shingle", 1)}
 # Carpet: cream, and the dark variant's grey `wool` (the ID1 steps).
 CREAM = {"C": ("cream", 4), "c": ("cream", 3), "e": ("cream", 2), "f": ("cream", 1)}
 GREY_CARPET = {"C": ("wool", 4), "c": ("wool", 3), "e": ("wool", 2), "f": ("wool", 1)}
+# ID9b: a sisal rope wrap on the cat tree posts, the same beige on both.
+ROPE = {"S": ("thatch", 6), "s": ("thatch", 5), "u": ("thatch", 4)}
 TOY = {"P": ("cloth", 5), "R": ("cloth", 4), "r": ("cloth", 3), "o": ("cloth", 2)}
 # The bird house post: the cask's dark wood.
 POST = {"E": ("hair", 5), "D": ("hair", 4), "d": ("hair", 3), "b": ("hair", 2), "n": ("hair", 1)}
@@ -52,8 +56,8 @@ POST = {"E": ("hair", 5), "D": ("hair", 4), "d": ("hair", 3), "b": ("hair", 2), 
 BIRD = {**OUT, **CLAY, **HONEY, **POST}
 DOG = {**OUT, **CLAY, **HONEY}
 DARK_DOG = {**OUT, **SLATE, **GREY_WOOD}
-CAT = {**OUT, **CREAM, **HONEY, **TOY}
-DARK_CAT = {**OUT, **GREY_CARPET, **GREY_WOOD, **TOY}
+CAT = {**OUT, **CREAM, **HONEY, **TOY, **ROPE}
+DARK_CAT = {**OUT, **GREY_CARPET, **GREY_WOOD, **TOY, **ROPE}
 
 BIRD_HOUSE = [  # 43 px in 16x48: a clay tile gable over a honey box, a round hole, a tall post
     ".......OO.......",  # 0 the ridge
@@ -65,15 +69,15 @@ BIRD_HOUSE = [  # 43 px in 16x48: a clay tile gable over a honey box, a round ho
     ".OKKTKKkkxkxxxO.",  # 6 the eave flares out
     ".OkxkkxkxxzxzzO.",  # 7 the tile ends
     ".OOOOOOOOOOOOOO.",  # 8
-    "...O33333222O...",  # 9 the eave's shadow on the box
-    "...OH4m44m32O...",  # 10 vertical boards, seams at m
-    "...OH43OO332O...",  # 11 the round hole, dark through
-    "...OH4OOOO32O...",  # 12
-    "...OH4OOOB32O...",  # 13 the inner wall lit low right
-    "...OH43OB332O...",  # 14
-    "...OH4mHH432O...",  # 15 the sill under the hole, lit
-    "...OH4mDd432O...",  # 16 a perch peg
-    "...Om33bb322O...",  # 17 its shadow, the box's foot in shade
+    "...O33333322O...",  # 9 the eave's shadow on the box
+    "...OH43H43m3O...",  # 10 three vertical boards (lit edge, mid, seam), the right in shade
+    "...OH42OO2m3O...",  # 11 the round hole: dark corners round it off (ID9b)
+    "...OH4OOOOm3O...",  # 12
+    "...OH4OOOBm3O...",  # 13 the inner wall lit low right
+    "...OH42OB2m3O...",  # 14
+    "..OHHHHHHHH4mO..",  # 15 a lit sill under the hole, a pixel proud each side (ID9b)
+    "...O23333322O...",  # 16 its shadow on the boards
+    "...Om32m3232O...",  # 17 the boards' foot in shade
     "...OOOOOOOOOO...",  # 18
     "......OdnO......",  # 19 the post in the box's shadow
     "......ODbO......",  # 20
@@ -116,48 +120,48 @@ DOGHOUSE = [  # 26 px, 28 wide: a clay (or slate) tile roof, side gable, plank w
     "....O3333333333333333333222O....",  # 11 the eave's shadow on the wall
     "....OH4mHHH4H44444m4444m232O....",  # 12 plank 1, lit left; corner posts
     "....OH4m4444444444m444mm232O....",  # 13
-    "....O44m3333333333333332232O....",  # 14 a seam
-    "....OH4mHmHH44OOOO44444m232O....",  # 15 plank 2, the arch's top
-    "....OH4m4m444OBBBBO444mm232O....",  # 16
-    "....O44m3333OBBBBBBO3332232O....",  # 17 a seam
-    "....OH4mHH44OBBBBBBO44mm232O....",  # 18 plank 3
-    "....OH4m4444OBBBBBBO44mm232O....",  # 19
-    "....O44m3333OBBBBBBO3332232O....",  # 20 a seam
-    "....OH4mmH44OBBBBBBO444m232O....",  # 21 plank 4
-    "....OH4mm444OBBBBBBO44mm232O....",  # 22
-    "....O44m3333OBBBBBBO3332232O....",  # 23 a seam
-    "....O3223222OBBBBBBO2222222O....",  # 24 the foot board in shade
+    "....O44m333333HHHH333332232O....",  # 14 a seam; the door frame's lit head (ID9b)
+    "....OH4mHmHH4HOOOOH4444m232O....",  # 15 plank 2, the arch's top inside its frame
+    "....OH4m4m44HOOOOOOH44mm232O....",  # 16 the opening dark through, the outline merged
+    "....O44m333HOOOOOOOOH332232O....",  # 17 a seam; lit jambs either side
+    "....OH4mHH4HOOOOOOOOH4mm232O....",  # 18 plank 3
+    "....OH4m444HOOOOOOOOH4mm232O....",  # 19
+    "....O44m333HOOOOOOBOH332232O....",  # 20 a seam; the floor inside lit low right
+    "....OH4mmH4HOOOOOBBOH44m232O....",  # 21 plank 4
+    "....OH4mm44HOOOOBBBOH4mm232O....",  # 22
+    "....O44m333HOOOBBBBOH332232O....",  # 23 a seam
+    "....O322322HOmmmmmmOH222222O....",  # 24 the foot board in shade, a lit threshold
     "....OOOOOOOOOOOOOOOOOOOOOOOO....",  # 25
 ]
 
 CAT_TREE = [  # 31 px, 28 wide: two thick carpet pads on posts, a toy, a cubby, a board
     "...OOOOOOOOOOOO.................",  # 0 rounded corners: soft carpet
-    "..OCCCCcCCCCcCcO................",  # 1 the top pad, lit top
-    "..OCcCcccCcccceO................",  # 2 its face, nap specks
-    "..OceceecceeeefO................",  # 3 its underside edge
+    "..OCCcCCCcCCCCcO................",  # 1 the top pad, lit top, nap specks
+    "..OCeCccCcecCceO................",  # 2 its face, light and dark nap (ID9b)
+    "..OecefeecefeefO................",  # 3 its underside edge
     "...OOOOOOOOOOOO.................",  # 4
     "....O..O32O.....................",  # 5 the string; the post in the pad's shadow
     "....O..OH3O.....................",  # 6
     "....O..O43O.....................",  # 7
     "....O..O4mO.....................",  # 8
     "...OOO.O43O......OOOOOOOOOOOO...",  # 9 the toy
-    "..OPRrOOH3O.....OCCCcCCCCCcCcO..",  # 10 a lit spot on the ball; the lower pad
-    "..ORroOO43O.....OCccCcccCccceO..",  # 11
-    "...OOO.O4mO.....OceeceeceeeefO..",  # 12
-    ".......O43O......OOOOOOOOOOOO...",  # 13
-    ".......OH3O..........O32O.......",  # 14
-    ".......O43O..........OH3O.......",  # 15
+    "..OPRrOOSsO.....OCCcCCCCcCCccO..",  # 10 a sisal rope wrap (ID9b); the lower pad
+    "..ORroOOsuO.....OCceCcCecCeeeO..",  # 11
+    "...OOO.OSsO.....OefeeceefeeefO..",  # 12
+    ".......OsuO......OOOOOOOOOOOO...",  # 13
+    ".......OSsO..........O32O.......",  # 14
+    ".......OsuO..........OH3O.......",  # 15
     ".......O4mO..........O43O.......",  # 16
     ".......O43O..........O43O.......",  # 17
-    "..OOOOOOOOOOOOO......O4mO.......",  # 18 the cubby
-    "..OCCCcCCCCcCcO......OH3O.......",  # 19 its lit top
-    "..OCcccOOOccceO......O43O.......",  # 20 the round hole
-    "..OCccOBBBOcceO......O43O.......",  # 21
-    "..OCcCOBBBOceeO......O4mO.......",  # 22
-    "..OCccOBBBOceeO......OH3O.......",  # 23
-    "..OCcccOOOcceeO......O43O.......",  # 24
-    "..OCcccCCCceeeO......O43O.......",  # 25 the lip under the hole, lit
-    "..OceceeeeeeefO......O32O.......",  # 26
+    "..OOOOOOOOOOOOO......OSsO.......",  # 18 the cubby; the lower post's rope
+    "..OCCCCcCCCCCcO......OsuO.......",  # 19 its lit top
+    "..OcCccecccecfO......OSsO.......",  # 20 the front face, nap specks, shaded right
+    "..OcCceOOOeceeO......OsuO.......",  # 21 the round hole
+    "..OCccOOOOOceeO......OSsO.......",  # 22
+    "..OcceOOOOBceeO......OsuO.......",  # 23 the inner wall lit low right
+    "..OcCcOBBffceeO......O43O.......",  # 24 the carpet floor inside, lit
+    "..OccceOffeceeO......O43O.......",  # 25
+    "..OeeeeCCCeeefO......O32O.......",  # 26 the lit lip under the hole
     "..OOOOOOOOOOOOOOOOOOOOOOOOOOOO..",  # 27 the board
     "..OHH4H44444m44444444444m4m33O..",  # 28 its lit top, joints
     "..Om3333333333333333333322222O..",  # 29 its face
