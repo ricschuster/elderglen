@@ -20,6 +20,12 @@ ft6-pomegranate.png, its summer from pomegranate-summer.png, shown beside the ap
 and peach as well);
 `--src` reads the species' pictures from a trial
 folder instead of plants/.
+
+`--winter` (FT7) reviews the species' own bare winter tree (<species>-winter.png) instead:
+at 4x on a light floor the player, our winter oak (objects/oak-winter.png on `home-winter`),
+the species in summer (`home-summer`), fall (`home-fall`) and winter (`home-winter`), feet on
+one line with the ground shadow; an 8x crop of the winter crown; everything at 1x on winter
+ground. Written to build/review/ft7-<species>-winter.png by default.
 """
 import os
 import sys
@@ -68,9 +74,45 @@ def zoom(im, k):
     return im.resize((im.width * k, im.height * k), Image.NEAREST)
 
 
+def board(rows, path):
+    pad = 16
+    w = max(r.width for r in rows) + 2 * pad
+    h = sum(r.height + pad for r in rows) + pad
+    out = Image.new("RGBA", (w, h), (60, 60, 60, 255))
+    y = pad
+    for r in rows:
+        out.alpha_composite(r, (pad, y))
+        y += r.height + pad
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    out.save(path)
+    print("review", path, out.size)
+
+
+def winter(sp, src):
+    """FT7: the species' own bare winter tree beside its summer and fall and our winter oak."""
+    light = (226, 218, 198, 255)
+    bare = pic(os.path.join(src, f"{sp}-winter.png"), "home-winter")
+    items = [(k14.player(), None, "player"),
+             (pic("objects/oak-winter.png", "home-winter"), 16, "oak (winter)"),
+             (pic(os.path.join(src, f"{sp}.png"), "home-summer"), 16, f"{sp} summer"),
+             (pic(os.path.join(src, f"{sp}-fall.png"), "home-fall"), 16, f"{sp} fall"),
+             (bare, 16, f"{sp} winter")]
+    crop = zoom(bare.crop(CROP.get(sp, (0, 0, 48, 56))), 8)
+    row = Image.new("RGBA", (crop.width + 32, crop.height + 32), light)
+    row.alpha_composite(crop, (16, 16))
+    snow = px.variant_palette("home-winter")[px.NAMES.index("lawn 4")]
+    rows = [p1.strip(items, 4, light, 8, True), row, p1.strip(items, 1, (*snow, 255), 6)]
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
+        SRC, "build", "review", f"ft7-{sp}-winter.png")
+    board(rows, out)
+
+
 def main():
     sp = arg("--species", "apple")
     src = arg("--src", os.path.join(SRC, "plants"))
+    if "--winter" in sys.argv:
+        sys.argv.remove("--winter")
+        return winter(sp, src)
     oak = pic("objects/oak.png", "home-summer")
     # a species whose spring differs from the variant's recolour has a sibling (FT3: the
     # cherry's pink blossom, <species>-spring.png)
