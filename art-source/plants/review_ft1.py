@@ -1,0 +1,78 @@
+"""FT1 (note 115): review image for the apple tree finish, structure pass.
+
+Reads plants/apple.png, apple-fall.png, fruit-on-apple.png and objects/oak.png (the sources,
+never a sheet) and writes art-source/build/review/ft1-apple.png:
+
+- at 4x on a light floor: the player, our grown oak (summer), the apple in spring (`home`),
+  summer (`home-summer`), fall (its own picture on `home-fall`) and summer with three fruit
+  at FRUIT_SPOTS, feet on one line, the game's ground shadow under each (16 px foot);
+- an 8x crop of the apple crown beside an 8x crop of the oak crown (summer), and the fruit;
+- everything at 1x on grass.
+
+    python3 art-source/plants/review_ft1.py
+"""
+import os
+import sys
+
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import shapes_pt1 as p1  # noqa: E402
+
+dt, rs, k14, px = p1.dt, p1.rs, p1.k14, p1.px
+SRC = os.path.join(dt.ROOT, "art-source")
+REVIEW = os.path.join(SRC, "build", "review", "ft1-apple.png")
+FRUIT_SPOTS = [(33, 22), (7, 24), (19, 37)]  # as plants/apple-seed.py
+
+
+def pic(rel, variant):
+    pal = px.variant_palette(variant)
+    return Image.fromarray(px.to_rgba(px.read_indexed(os.path.join(SRC, rel)), pal), "RGBA")
+
+
+def zoom(im, k):
+    return im.resize((im.width * k, im.height * k), Image.NEAREST)
+
+
+def main():
+    oak = pic("objects/oak.png", "home-summer")
+    spring = pic("plants/apple.png", "home")
+    summer = pic("plants/apple.png", "home-summer")
+    fall = pic("plants/apple-fall.png", "home-fall")
+    fruit = pic("plants/fruit-on-apple.png", "home-summer")
+    bearing = summer.copy()
+    for x, y in FRUIT_SPOTS:
+        bearing.alpha_composite(fruit, (x, y))
+    light = (226, 218, 198, 255)
+    items = [(k14.player(), None, "player"), (oak, 16, "oak (summer)"),
+             (spring, 16, "apple spring"), (summer, 16, "apple summer"),
+             (fall, 16, "apple fall"), (bearing, 16, "apple 3 fruit")]
+    rows = [p1.strip(items, 4, light, 8, True)]
+    crops = [zoom(summer.crop((0, 0, 48, 50)), 8), zoom(oak.crop((0, 0, 48, 52)), 8),
+             zoom(fruit, 8)]
+    gap = 16
+    cw = sum(c.width for c in crops) + gap * (len(crops) + 1)
+    ch = max(c.height for c in crops) + 2 * gap
+    row = Image.new("RGBA", (cw, ch), light)
+    x = gap
+    for c in crops:
+        row.alpha_composite(c, (x, gap))
+        x += c.width + gap
+    rows.append(row)
+    rows.append(p1.strip(items, 1, (120, 140, 70, 255), 6))
+    pad = 16
+    w = max(r.width for r in rows) + 2 * pad
+    h = sum(r.height + pad for r in rows) + pad
+    out = Image.new("RGBA", (w, h), (60, 60, 60, 255))
+    y = pad
+    for r in rows:
+        out.alpha_composite(r, (pad, y))
+        y += r.height + pad
+    os.makedirs(os.path.dirname(REVIEW), exist_ok=True)
+    out.save(REVIEW)
+    print("review", REVIEW, out.size)
+
+
+if __name__ == "__main__":
+    main()

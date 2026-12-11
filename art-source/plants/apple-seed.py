@@ -94,8 +94,8 @@ open_edge = np.zeros((H, W), bool)
 for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
     open_edge |= ~pad[1 + dy:H + 1 + dy, 1 + dx:W + 1 + dx]
 inner_line = pt_line & mass_in & ~open_edge
-# PT1b's slit of sky between the left and right masses closes to a dark pocket, but for one
-# small gap low in the crown where the fork's right limb shows
+# PT1b's slit of sky between the left and right masses closes to a dark pocket (a gap left
+# open mid crown read as a hole through a ring at 1x, so the crown is closed: round, dense)
 pt_gap = np.array([[ch == "." for ch in r] for r in GRID]) & (yy <= CROWN_BOT)
 pad = np.pad(mass_in | pt_gap, 1)
 fill = pt_gap & (xx > 0) & (xx < W - 1)
@@ -103,7 +103,6 @@ for dy, dx in ((0, 1), (0, -1)):
     fill &= pad[1 + dy:H + 1 + dy, 1 + dx:W + 1 + dx]
 fill &= np.array([[r[:x].count("O") > 0 and r[x + 1:].count("O") > 0 for x in range(W)]
                   for r in GRID])
-fill &= ~((yy >= 26) & (yy <= 29))
 mass_in |= fill
 inner_line |= fill
 
@@ -112,7 +111,7 @@ inner_line |= fill
 # little right going up (PT1b's), a fork of two limbs at the crown's foot running up and out
 # into the left and right masses, a centre leader into the top mass.
 PARTS = [
-    ("trunk", (24, 80), (22, 66), (26, 53), 4.3, 3.3),
+    ("trunk", (24, 80), (21, 65), (26, 53), 4.9, 3.7),
     ("limb-l", (25, 55), (19, 51), (14, 41), 2.4, 1.1),
     ("limb-r", (27, 55), (33, 51), (36, 41), 2.3, 1.1),
     ("limb-u", (26, 53), (27, 44), (24, 32), 1.9, 1.0),
@@ -145,7 +144,7 @@ segs += [(f"root{k}", *curve(a, ((a[0] + b[0]) / 2, a[1] + 2), b), r0, r2)
 for k, (name, pts, tan, t, r0, r2) in enumerate(segs):
     r = r0 + (r2 - r0) * t
     if name == "trunk":  # flares at the foot, a little swell at the fork
-        r = r + 1.8 * np.clip(1 - t * 5, 0, 1) ** 2 + 0.6 * np.clip(t * 6 - 5, 0, 1)
+        r = r + 2.0 * np.clip(1 - t * 5, 0, 1) ** 2 + 0.7 * np.clip(t * 6 - 5, 0, 1)
     for j in range(len(pts)):
         dx, dy = xx + 0.5 - pts[j, 0], yy + 0.5 - pts[j, 1]
         dist = np.hypot(dx, dy)
