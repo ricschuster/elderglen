@@ -4017,3 +4017,56 @@ Prettier. In game nothing changed: the light branch's `startLoop` picks up the l
 Review (`hand_id8c.py --review`): `art-source/build/review/id8e-glow.gif` (the three lanterns at 4x
 beside the player at real timing, and a 1x strip on grass) and
 `art-source/build/review/id8e-glow-frames.png` (every frame at 8x, one row per lantern).
+
+## Package ID8f (2026-12-10): the lanterns flicker as a candle
+
+Owner look on ID8e: "I think the flicker is off." Independent review, then one fix round.
+
+Diagnosis (mean brightness of the light pixels per played frame, measured in play order): ID8e
+read as a pulse, not a candle. The gourd's curve went 221, 221, 231, 232, 222, 221, 204, 184,
+204, 221, 232, 221, 204: the still sat in the middle, the light swelled about 10 above it for
+half a second and sank up to 37 below it in a slow V of three frames (440 ms), and it changed
+every 130 to 280 ms with no rest longer than 280 ms. Every face pixel stepped together, so each
+change was a whole-face dimmer step, and the constant up and down at about 5 changes a second
+read as breathing with a stutter. The hollow lantern had the same shape (a 600 ms stepped fade).
+A real flame is the other way round: a steady light most of the time, with brief, irregular dips
+and small flutters. Not the cause: the review gif shows each loop at its true timing (20 ms gif
+ticks, none shorter, identical frames merged; phase and speed per tile as in the game), and the
+game's `startLoop` plays order and durs as stepped frames with the same tile phase and speed, no
+easing. The gif's own 6 s loop cut the lantern loops at an odd point once a loop; the new gif is
+10 s.
+
+Fix: the still (frame 0) is the resting light and holds most of each loop in long rests (520 to
+1300 ms). Every other frame is brief (60 to 130 ms): a dip (the light a step down with the core
+holding), a deep dip reached only through a dip (a double dip, as a draught), a flutter of the
+core a pixel, or a one-sided draught (the gourd's core bent left with the face dimmed; the hollow
+lantern's moon dimming while the star holds; the keepsake's glow arm and foot cooling). Nothing
+swells above the still. Shapes, the light-pixels-only rule, the core rule and the one-step rule
+are kept (`check_breaths`, now with a ramp argument), and a new `hand_id6.check_candle` asserts
+the timing: frame 0 at least 70% of the loop with at least two rests of 600 ms or more, other
+frames at most 130 ms, 60 to 1400 ms, and no frame more than 4 ramp steps above the still.
+
+Keepsake: its ID8c flicker moved a few pixels a step (swing 4.2), so beside the two new candles
+it read as unlit, the odd one out. It gets the same kind of flicker on its own ramp `g h Y @`
+(paper `g` at the bottom; the paper's edge `f` never changes): a dip turns the ribs to paper and
+the glow down a step. Its ID8c frame 2 (glow foot to paper, two steps) became one step.
+
+| Piece | Frames | Play order | ms per played frame | Loop |
+| --- | --- | --- | --- | --- |
+| gourd lantern | 6 | 0 3 0 4 0 1 0 1 2 1 0 3 5 3 0 4 0 1 | 1000 80 140 90 760 80 60 100 70 90 1180 90 100 70 620 80 520 90 | 5220 ms |
+| keepsake lantern | 5 | 0 3 0 1 0 1 2 1 0 4 0 3 0 1 | 900 90 1300 80 70 110 70 80 1000 100 160 80 690 100 | 4830 ms |
+| hollow lantern | 6 | 0 4 0 1 2 1 0 1 0 3 0 4 0 5 0 1 | 1150 90 700 90 80 70 130 100 1050 80 110 70 880 120 90 80 | 4890 ms |
+
+Brightness (mean luma of the still's light pixels): gourd rests at 221, dips to 206 and 184,
+flutters at 221 to 222 (swing 38); hollow rests at 221, dips to 204 and 186 (swing 38); keepsake
+rests at 192, dips to 184 and 181 (swing 12, over 45 pixels, the ribs vanishing). The curve
+(gourd, one loop): a 1 s rest, two flutters, a 0.8 s rest, a dip, a double dip, a 1.2 s rest, a
+draught, a 0.6 s rest, a flutter, a 0.5 s rest and a dip into the wrap.
+
+Export: the 28 cells of the fire loops and the lamp posts, frame 0 of each lantern and every other
+loop entry are identical (checked by diffing the cells by name); 45 cells now. In game nothing
+changed beyond the loop data.
+
+Review (`hand_id8c.py --review`): `art-source/build/review/id8f-glow.gif` (the three lanterns at
+4x beside the player at true timing, and a 1x strip on grass, 10 s) and
+`art-source/build/review/id8f-glow-frames.png` (every frame at 8x, one row per lantern).
