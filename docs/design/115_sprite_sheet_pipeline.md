@@ -4325,3 +4325,17 @@ Review: `art-source/build/review/pt1-shapes.png` (four rows at 4x on a light flo
 stages, the four seasons, fruit on the crown with 1 and 3 and the six fruits, the tea bush; each
 row starts with the player and our grown summer oak, every piece named; then everything at 1x
 on grass, and the six fruits at 8x; the game's ground shadow under every standing sprite).
+
+**Owner look on PT1 (2026-12-11), all four the Stardew way:**
+
+- **Silhouettes:** lumpy leaf masses on a flared, slightly gnarled trunk, not a ball on a post;
+  the tea bush a jagged leafy outline, not a smooth blob.
+- **Own crowns per species:** in the references each species has its own crown shape and season
+  colours (apple round and dense, apricot airy and open, cherry tall, orange round and dark,
+  peach tall, pomegranate low and shrubby). Cherry flowers pink in spring and orange shows white
+  blossom in its season; the fall colours differ (cherry deep red, peach red, apricot orange,
+  others yellowing). This corrects "no spring blossom" above. Winter stays one bare tree for all.
+- **Height:** the full 5 tiles, about 78 px in the 48x80 cell.
+- **Winter:** bare branches, no snow.
+- Settled by Claude: each `fruit-on-<id>` is one small fruit that code places at up to three
+  spots on the crown (a small `farm-draw.ts` change in the finish).
