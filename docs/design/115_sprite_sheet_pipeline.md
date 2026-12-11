@@ -5025,6 +5025,30 @@ Review: `art-source/build/review/ft3c-cherry.png` (`review_ft1.py --species cher
 art-source/build/review/ft3c-cherry.png`). The side by side with the Stardew cherry was looked at
 in the session scratchpad only.
 
+## Package FT3d (2026-12-11): cherry spring all blossom
+
+Owner ruling (2026-12-11): cherry blossom comes before the leaves, so the spring crown shows no
+green. Only `cherry-spring.png` changed; summer, fall, the trunk and the limbs are as FT3c left
+them, and the silhouette and every non green pixel are unchanged.
+
+**Method:** a scratch script replaced each of the 425 `turf` and `meadow` pixels. Each pixel's
+light is its old leaf step plus its place in the crown (lit upper left, darker low right). The
+gaps fill first: `p0` where lit, `cloth` 2 (a dark pink brown, the deep pink shade) in the
+middle tones, `olive` 0 deep in the underside. Small blossoms then sit on a staggered three
+pixel lattice inside the old leaf area: a plus of `p1` petals with `p2` on the top and left arms
+where lit, a `p0` heart in the shade, and `p0` petals with a `cloth` 2 heart on the shaded
+underside, so flowers read one by one on the darker gaps. FT3c's hand placed blossoms stay.
+
+**Check:** `px lint` shows bark, cloth, olive and blossom only (no `turf` or `meadow` pixel);
+`materials.txt` gains `olive,bark,blossom,cloth` so the cloth shade is not read as an edge.
+`px check-all` clean.
+
+**Left over:** the lattice is regular in places on the lower left; a hand pass could break it
+up if the owner wants. Fallen petals are still not drawn.
+
+Review: `art-source/build/review/ft3d-cherry.png` (`review_ft1.py --species cherry
+art-source/build/review/ft3d-cherry.png`).
+
 ## Package FT4 (2026-12-11): orange tree finish, structure pass
 
 The fourth fruit tree, structure pass only (cut short at the session's end after two fix
