@@ -81,3 +81,6 @@ amber,gold,bark,turf,olive
 turf,meadow,olive,bark,root,linen
 cloth,fruit,olive,bark
 fruit,bark,turf,olive
+# The cherry's spring blossom (note 115, Package FT3c): the clear cherry pink ramp over the
+# warm greens and the olive gaps.
+turf,meadow,olive,bark,blossom
