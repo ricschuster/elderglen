@@ -3936,3 +3936,26 @@ the player and the gourd lantern at real timing, and a 1x strip on grass) and
 hollow lanterns become lights with a light circle of about 3 tiles, lit only at night, and the
 gourd lantern's light (radius 5) turns night only as well (Stardew's jack-o-lantern lights the
 ground at night, from memory, not checked). Package ID8d.
+
+### Package ID8d: the three lanterns as night lights
+
+`placeables.json`: `keepsake-lantern` and `hollow-lantern` are now kind `light` with light radius 3,
+`onlyAtNight` true (other fields kept); `gourd-lantern` keeps radius 5 and is `onlyAtNight` true. So
+they are placed and lifted by the light path (`placeLight`, `pickUpLight`), no longer by the farm
+decor path (`farmDecorIds` lost the two lanterns; `isFarmDecor` is false for all three).
+
+Drawing: the farm light branch starts the flicker loop (`startLoop(..., true)`), so the ID8c line in
+the decor branch is removed. The two keepsakes have no `light-<id>` still, only `farmdecor-<id>`
+(no art changes), so `art.ts` gained `lightStillKey`, used by the light branch and by `iconKey`.
+
+Flicker by day: no existing light uses `onlyAtNight` true (torch, campfire, braziers, lamp posts all
+have false), and nothing reads the flag: the glow layer is painted only when it is dusk outdoors or
+in a mine (`drawGlow`), which already makes every placed light a night light. The flicker loops are
+sprite frames drawn lit, as the lamp posts and torches are, so they play all the time. Left as is.
+
+Tests: `machineloop.test.ts` checks the three are lights, not decor, with radius 5, 3, 3,
+`onlyAtNight` true, and loop entries; `farmdecor.test.ts` and `lanterns.test.ts` updated.
+
+Checks: format:check, lint, typecheck clean; vitest on lights, lanterns, farmdecor, placeables,
+home-place, interact, machineloop, artsheets, contentshape, showing, decor, screens passes. No
+in-game check (no quick night and place hook used).
