@@ -10,6 +10,9 @@
 # placements stamps/orange.list (the apple's small leaf tufts, reused); and the fruit
 # plants/fruit-on-orange.png (6 by 7, drawn at FRUIT_SPOTS).
 # Run once from the repo root: python3 art-source/plants/orange-seed.py
+# Frozen after FT4b (note 115, Package FT4b): the shape pass reshaped the crown, limbs, bark
+# and outline of orange.png, orange-summer.png and orange-fall.png, which are now the source;
+# do not rerun this over them (--out for a trial only).
 # It refuses to write over plants/orange.png (the PNG is the source once a later pass edits
 # it) unless --force; with --out <path> it writes a trial elsewhere (layers and fruit beside
 # it).
@@ -407,8 +410,8 @@ fruit = np.array([[I[FRUIT_KEY[ch]] if ch != "." else 0 for ch in r] for r in FR
 FRUIT_SPOTS = [(16, 9), (33, 22), (10, 26)]  # on lit lumps of the top, right and left masses
 
 if os.path.exists(OUT) and not FORCE and "--out" not in sys.argv:
-    raise SystemExit(f"{OUT} exists; the PNG is the source once a later pass edits it "
-                     "(--force to overwrite, --out for a trial)")
+    raise SystemExit(f"{OUT} exists; frozen after FT4b: the PNG is the source since the "
+                     "FT4b shape pass (--force would undo it; --out for a trial)")
 px.write_indexed(green, OUT)
 px.write_indexed(remap(mass, DARK), BASE + "-mass.png")
 px.write_indexed(wood_layer, BASE + "-wood.png")
