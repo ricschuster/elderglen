@@ -5364,3 +5364,42 @@ outline with straight sides (the upper wings dropped two rows so it slopes out t
 
 Review: `art-source/build/review/ft5d-peach.png` (`review_ft1.py --species peach
 art-source/build/review/ft5d-peach.png`).
+
+## Package FT5e (2026-12-11): peach hand drawn leaves and season colours
+
+The owner's ruling on FT5c, points 1 and 3, on the FT5d crown (git `c9dd3ac0`): silhouette
+(plus the leaf tips), trunk and fruit spots unchanged.
+
+**Leaves:** `art-source/stamps/peach-leaves.list`, rewritten with a wider library of long
+narrow peach leaves: `d` straight, `d4` and `d5` short, `d7` long, `dl1` and `dr1` a slight
+lean, `dl2` and `dr2` a stronger one, `ldl` and `ldr` arching out, `u`, `ul`, `ur` on the top
+rim, `s` a filler. A scratch script drafted the layers with no lattice: centres scattered at
+random spacing (back, middle and front layers, the front on the lit parts), each hanging
+leaf's lean picked at random and not mirrored by side (the mirrored side leans made FT5c's
+chevrons), rim leaves at irregular steps (arching out on the sides, up and out on top,
+hanging on the lower rims for the fringe), then pocket leaves in 3 by 3 dark pockets; leaves
+changing four pixels or fewer removed: 108 leaves, 16 tips. Tones from FT5d's mass shading
+smoothed, with a little random spread. Olive 48 % of the crown (apple about 44 %).
+
+**Colour:** spring and summer are now two pictures. `GREEN_BY["peach"]` is the spring: steps
+2 to 6 on `turf` 2, `meadow` 3, `turf` 4, `meadow` 4, `meadow` 5 (the soft yellow greens of
+`home`, no `turf` 5). A new `SUMMER_BY` in `leaves_hand.py` writes `peach-summer.png` in
+FT5c's deeper warm green near the apple (`WARM`, step 6 on `turf` 4). Side by side at 1x the
+spring reads lighter and yellower, the summer deeper. `FALL_BY["peach"]` unchanged;
+`FALL_TIPS` moved to the new top mass (x 22 to 39, y 10 to 26). Apple, apricot, cherry and
+orange rerun from their bases with the old and new script are byte identical.
+
+**Cleanup:** FT1d's orphan sweep on the step map (12 uniform orphans, 5 lone holes), then all
+three pictures painted from it, so they stay in step; no 4 by 4 flat area. **Fruit:** spots
+unchanged, (24, 15), (5, 27), (36, 36), each over a B filler and an L leaf.
+
+**Review:** `review_ft1.py` gains `CROP` (the 8x window per species; the peach's is y 8 to
+58) and the fruit view uses the summer sibling unless the species is the orange (its sibling
+is blossom). **Judgement:** at 1x and 8x the leaves read as single hanging leaves at random
+angles, no rows; the crown is a little busier with olive than the apple. One look, no fix
+round beyond the spring map (`meadow` 3 for step 3, lighter than `turf` 3).
+**Left over:** the game does not yet pick a `-summer` sibling (the orange's waits too); until
+it does, `peach.png` on `home-summer` turns its `meadow` khaki.
+
+Review: `art-source/build/review/ft5e-peach.png` (`review_ft1.py --species peach
+art-source/build/review/ft5e-peach.png`).
