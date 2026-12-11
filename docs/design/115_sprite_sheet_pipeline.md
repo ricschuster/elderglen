@@ -3959,3 +3959,8 @@ Tests: `machineloop.test.ts` checks the three are lights, not decor, with radius
 Checks: format:check, lint, typecheck clean; vitest on lights, lanterns, farmdecor, placeables,
 home-place, interact, machineloop, artsheets, contentshape, showing, decor, screens passes. No
 in-game check (no quick night and place hook used).
+
+**Owner look on ID8c (2026-12-10):** no flicker is visible on the gourd lantern, and the hollow
+lantern hardly looks like it flickers. The ID6 cap (at most 4 pixels a frame, one step) is too
+small to read. Package ID8e makes the gourd and hollow flickers clearly visible: the whole lit
+area may brighten and dim together, not only a few pixels.
