@@ -4586,3 +4586,44 @@ other four species take this rule from their structure pass.
 Review: `art-source/build/review/ft1c-apple.png` (`review_ft1.py
 art-source/build/review/ft1c-apple.png`: the apricot beside the apple, an 8x crop of the apple,
 the oak and the apricot crowns).
+
+## Package FT2b (2026-12-11): apricot shape pass
+
+The px shape pass on the FT2 apricot, shape level only, judged at 8x against the oak and the
+finished apple. `art-source/plants/apricot.png` and `apricot-fall.png` are now the source;
+`apricot-seed.py` is frozen (it refuses to write over them; `--out` for a trial).
+
+**Method:** a scratch script over the FT2 PNG: the FT2 leaf pixels kept as they were, the old
+wood removed, its pixels inside a mass filled from their leaf neighbours, the wood redrawn as
+shaded limb curves (lit left, dark right, bark plates) under the masses, then the outlines.
+
+**Trunk:** leans left going up (the apple leans right), a bulge with a knot low on its left
+side, a broken fissure line with a jog down its face, and three toes: a long low toe to the
+right, a medium one to the left and a short front one, split by notches.
+
+**Limbs:** the left limb is thicker and kinks steeper half way; the centre limb kinks right
+then left; a broken twig with a blunt end stands off the right limb in the sky gap. One limb
+glimpse shows through the top mass's low right, where the limb to the top mass enters it. The
+centre leader's square block in the top mass is gone (filled with leaves).
+
+**Masses:** the top mass's low right lobe is pulled in and the right mass's top left corner cut,
+so a clear sky gap opens between them; the top edge gets a notch and small lobes so no flat
+runs are left. The masses stay separate with sky between them and the limbs showing (the airy
+crown, owner's ruling).
+
+**Fall:** the same pixels through FT2's fall map; the wood is the same bark steps in both, so
+the fall limbs stay brown. Fall and spring share silhouette and trunk.
+
+**Fruit:** the three spots moved onto lit leaves: (32, 26) right mass, (4, 26) left mass,
+(14, 7) top mass (were (34, 29), (8, 25), (19, 9)); the first is the one used alone.
+`review_ft1.py` carries the new spots.
+
+**Leaves:** the FT1c leaf push was not applied: the owner judged the apple's FT1c leaves as
+streaks, not single drawn leaves, so the apricot keeps FT2's leaves and waits for the hand drawn
+leaf pass being worked out on the apple first.
+
+**Left over:** the leaf pass; the trunk's bark plates are still placed, not drawn; the knot is
+small at 1x.
+
+Review: `art-source/build/review/ft2b-apricot.png` (`review_ft1.py --species apricot`, the
+finished apple beside it).
