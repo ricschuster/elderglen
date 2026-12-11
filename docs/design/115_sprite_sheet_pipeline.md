@@ -4964,3 +4964,63 @@ thin; the left limb is a 1 px line between crown and fork.
 
 Review: `art-source/build/review/ft3b-cherry.png` (`review_ft1.py --species cherry
 art-source/build/review/ft3b-cherry.png`).
+
+## Package FT3c (2026-12-11): cherry hand drawn leaves and pink ramp
+
+The cherry's leaves by the FT1e method in FT1f's warm colours, composited onto the FT3b picture
+(git `dcece4b8`): silhouette, the two top lumps, trunk and the leader glimpse unchanged.
+
+**Leaves:** `art-source/stamps/cherry-leaves.list` with the apple's library and its own
+placements. A scratch script drafted the back, rim and middle layers by FT1e's rules over eight
+masses (two top lumps, upper middle, left, centre, right, low left, low right), each with its own
+height bands and light (upper left of each mass lit, the crown lit toward the top left, darker
+going down), skipping middle leaves over FT3b's dark seams so the masses still part. Rim leaves
+on the underside hang inside the outline, so the right underside stays higher than the left.
+Pocket leaves went into 4 flat dark pockets; leaves changing two pixels or fewer were removed
+(39), leaving 101, plus three lit leaves set by hand under the fruit spots and 19 pointed tips
+along the top and sides. Cleanup: FT1d's orphan sweep (17 orphans, no lone holes), then the fall
+mapped again from the cleaned summer.
+
+**Fall:** `FALL_BY["cherry"]` in `leaves_hand.py`: steps 0 and 1 to `olive` 0, 2 to 4 `cloth` 0
+to 2, 5 `cloth` 3, 6 `fruit` 3. No leaf uses step 6, so five lit tips on the upper left were set
+to `fruit` 3 by hand (FT3b's few bright tips).
+
+**Pink ramp (owner ruling 2026-12-11):** `blossom`, letter `p`, entries 243 to 245, appended by
+the append only rule (`make_palette.py`, lock checked, no existing colour changed): `p0`
+`#e66594` the saturated cherry pink, `p1` `#faafc3` the light pink, `p2` `#ffe6ea` the near
+white highlight (hues 338 to 350, rose, not lilac or dusty). Core, never in a variant.
+`materials.txt` gains `turf,meadow,olive,bark,blossom`; the README ramp table lists it.
+`root` and `linen` are no longer used in the cherry.
+
+**Spring:** `cherry-spring.png` is the cleaned summer with 95 small blossoms (five shapes of 3
+to 5 px: light petals, a white highlight on the upper left, a saturated pink shade and heart)
+in 13 clumps placed by hand per mass, denser and lighter on the lit upper left, shaded (pink
+heart turns olive) low on the right; the thin right masses now carry clumps too. Each blossom
+casts an olive pixel under and right of it where it overlaps an earlier one, so they part as
+the leaves do; no petal sits on the outline, so the silhouette keeps its dark edge. Green
+leaves and olive pockets show between the clumps.
+
+**Limb:** the left limb between crown and fork (y 52 to 58) is now two pixels of bark (`bark`
+4 lit, 2 and 3 shade) inside its outline in all three pictures.
+
+**Fruit:** spots unchanged, (30, 26), (19, 8), (19, 39), each on a lit leaf (within half a
+step of the best lit spot nearby).
+
+**Files:** `plants/cherry.png`, `cherry-spring.png`, `cherry-fall.png`,
+`stamps/cherry-leaves.list`, `plants/leaves_hand.py`, the palette files and `materials.txt`.
+`stamps/cherry.list` is marked superseded (the frozen seed's input only); the `-mass` and
+`-wood` layers stay as FT3b left them.
+
+**Judgement:** beside the apple at 1x and 8x the leaves read one by one on the olive gaps with
+the apple's size and density; the crown reads more as one leafy mass than FT3b's lumps, as the
+apple does. Beside the Stardew cherry (look only) our spring is greener, by the ruling (green
+pockets between clumps), and a lighter pink. One fix round on the leaves (tone and density) and
+two on the blossom (coverage, then parting and the outline).
+
+**Left over:** the middle right of the summer crown is a little even in tone; the spring could
+take a few more clumps on the lower left if the owner wants it pinker; fallen petals under the
+tree are not drawn (not in scope).
+
+Review: `art-source/build/review/ft3c-cherry.png` (`review_ft1.py --species cherry
+art-source/build/review/ft3c-cherry.png`). The side by side with the Stardew cherry was looked at
+in the session scratchpad only.
