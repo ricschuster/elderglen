@@ -4244,3 +4244,7 @@ Left: the honey doghouse's door frame is barely visible at 1x (fine, the opening
 owner sees the grey cubby as stone, the next step is a warmer grey or a fuzzy edge pixel on the
 cubby top. Sheet diff against HEAD: only the five ID9 cells. Review:
 `art-source/build/review/id9-batch5.png`.
+
+**Owner look on ID9 and ID9b (2026-12-11):** all five approved as built (bird house, doghouse, dark
+doghouse, cat tree, dark cat tree): the grey cubby, the red clay roofs, the honey doghouse door
+and the bird house height stand.
