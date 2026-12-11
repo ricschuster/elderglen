@@ -3931,3 +3931,8 @@ light radius); that would be a separate ruling.
 Review (`hand_id8c.py --review`): `art-source/build/review/id8c-glow.gif` (the two at 4x beside
 the player and the gourd lantern at real timing, and a 1x strip on grass) and
 `art-source/build/review/id8c-glow-frames.png` (every frame at 8x, one row per piece).
+
+**Owner ruling on lantern light (2026-12-10):** "glow" means a night light. The keepsake and
+hollow lanterns become lights with a light circle of about 3 tiles, lit only at night, and the
+gourd lantern's light (radius 5) turns night only as well (Stardew's jack-o-lantern lights the
+ground at night, from memory, not checked). Package ID8d.
