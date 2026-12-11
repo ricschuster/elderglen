@@ -5406,3 +5406,48 @@ art-source/build/review/ft5e-peach.png`).
 
 **Owner look (2026-12-11):** the peach approved as is after FT5e (low wide crown, single
 hanging leaves, spring and summer siblings, red fall).
+
+## Package FT6 (2026-12-11): pomegranate tree finish, structure pass
+
+The sixth and last fruit tree, structure pass only; a px shape pass (FT6b) and hand drawn leaves
+(FT6c) follow; `pomegranate-seed.py` is not frozen yet (it writes over its own pictures).
+**Method:** `art-source/plants/pomegranate-seed.py`, by the peach's method with the owner's
+peach lessons from the start. The crown is one mound, the union of 24 small clumps in five
+masses (top, right, left, low right, and the low left in front, the widest and lowest), small
+bumps all round the rims, sky holes filled. Any outline run of four or more gets a one pixel
+bump at its middle (an automatic check, none left). The underside is uneven: the low left lobe
+hangs to y 67, the low right stops near y 65, the middle lifts over the stems. Each clump is
+shaded a third as itself, a third as its mass and a third as the whole mound, so the five masses
+read as one shrub; seams on the far side only and broken by noise. Two fix rounds: a first
+draft read as two stacked tiers on bare stems (staggered, lowered), then a summer too near spring.
+**Size:** 63 px tall (y 17 to 79), 46 wide, widest near the foot: PT1b's 72 was the shortest,
+and with the peach at 66 since FT5d, 63 keeps the pomegranate the shortest.
+**Wood, its own character:** a short knobby base (y 73 to 79) that splits at once into three
+short stems (a shrub, not a trunk): left out to the low left mass, the middle a little left, the
+right the thickest. Grey brown bark (higher on `bark` than the peach's dark red brown) that
+twists in fine diagonal ribs, a groove and a lit ridge every fourth diagonal; two toes and a
+front knob, notched.
+**Leaves:** new stamps `stamps/pomegranate-u`, `-ul`, `-ur`, `-v` (a V pair, a bunch), `-ol`,
+`-or`, `-s`: small, narrow, glossy, one pixel wide with a bright tip, scattered by dart throw
+(about 2.6 px apart, no lattice; `stamps/pomegranate.list`), the gloss only on lit zones. The
+hand leaf package can reuse them (5 = h, 4 = m, 2 = o).
+**Seasons:** spring `pomegranate.png` on `home` in FT1f's `WARM` (the apple's green). Summer
+the sibling `pomegranate-summer.png`, yellow green on `leaf` 3 to 6 (these keep their hue on
+`home-summer`; `meadow` and `lawn` turn khaki there, `turf` 5 and 6 read lime), a step lighter
+throughout so the two read apart at 1x. Fall `pomegranate-fall.png`, gold orange (`amber` 1 to
+3 and `gold` 2 and 3). No flowers: the rulings give blossom to the cherry and the orange only.
+`materials.txt` gains `leaf,olive,bark`.
+**Fruit:** `fruit-on-pomegranate.png`, 7 by 7, deep red on `cloth` (outline 0, body 2, lit 3, a
+4 fleck, shade 1), a three pointed crown on a lit tube. Spots (18, 21), (32, 45), (9, 42) on lit
+lumps of the top, low right and low left masses (zones 5.7, 4.5, 5.4). `review_ft1.py` gains
+the spots, a `CROP` (y 14 to 72) and shows the orange and peach beside the apple.
+**For the shape pass (FT6b):**
+
+- The gloss dots read as an even speckle at 1x (FT6c's leaves replace them); the far side seams
+  on the left mass still draw short dark strokes at 8x.
+- The three stems are thin straight strokes for about ten rows; a slight twist or a sucker.
+- Spring's lit crest on `turf` 5 is the brightest green of the six; watch it for lime.
+- Check that the bark ribs do not turn into stripes at 1x and that the fruit's crown reads.
+
+Review: `art-source/build/review/ft6-pomegranate.png` (`review_ft1.py --species pomegranate
+art-source/build/review/ft6-pomegranate.png`).
