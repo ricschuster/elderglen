@@ -3863,3 +3863,31 @@ had a 1 px kink at the arm, fixed).
 Review: `art-source/build/review/id8-batch4.png` (the c14 keg, the player and the four at 8x on a
 light floor, then at 3x, then at 1x on grass and on a wood floor; every sprite on the game's
 ground shadow).
+
+## Package ID8b (2026-12-10): decor batch 4 review and fixes
+
+An independent strict review of ID8 at 8x, 3x and 1x on grass and on a wood floor, against the
+c14 keg, the stone chest, the stone brazier, the wood lamp post and the gourd lantern. One fix
+round in `hand_id8.py`, one confirming look. Heights kept (25, 22, 20, 20); light characters
+unchanged.
+
+- Gravestone: material pass (the same `wool` ramp as the stone chest and brazier, so the slight
+  warmth is the family's stone, kept), light pass. Failed on read: the near square top and the
+  left aligned lines made a plain tablet, a phone or a door at 1x. Now an arched top (the top two
+  rows step in by two a side), a centred epitaph (long, short, long), and a small moss patch at
+  the lit foot on `meadow` 4 and 3 (new keys `G g`). A `sage` lichen was tried first and read
+  as a blue stain. The face stays otherwise plain: single pits on stone read as noise or a crack
+  (ID7b).
+- Ornamental hay bale: no longer a crate, but at 3x the straight strands in every row read as
+  the staves of a yellow barrel beside the keg. The highlight strands now wander a pixel between
+  rows, and two stray wisps leave the silhouette (lit on the left, shaded on the right). Bands,
+  rounded tops and the board unchanged.
+- Keepsake lantern: pass, unchanged. The paper reads as light at 1x (the brightest thing in the
+  row with the hollow lantern's cut outs), the crook is lit left like the lamp post.
+- Hollow lantern: pass, unchanged. The crescent and the sparkle read as two light shapes at 3x
+  and as two warm points on the dark bark at 1x; enlarging them would cost the bail or the lid.
+
+Left: the moss is a saturated green at 8x; it reads as a tuft at 1x, so it stays unless the
+owner wants it quieter (`meadow` 3 and 2). The hay bale's band shadow rows still show dark
+slots at 8x; fine at 1x and 3x. Sheet diff against HEAD: only the gravestone and hay bale cells.
+Review: `art-source/build/review/id8-batch4.png`.
