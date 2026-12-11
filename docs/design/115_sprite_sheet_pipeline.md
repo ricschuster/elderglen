@@ -4627,3 +4627,75 @@ small at 1x.
 
 Review: `art-source/build/review/ft2b-apricot.png` (`review_ft1.py --species apricot`, the
 finished apple beside it).
+
+## Package FT1d (2026-12-11): apple hand drawn leaves
+
+**Owner (2026-12-11, on FT1c):** "leaves look like streaks and not like individually drawn
+leaves; worth doing a hand draw pass." FT1c's procedural leaf grid is dropped. This method
+replaces FT1c's leaf rule where they differ; the other five species copy it.
+
+**The leaf rule (looked at beside the Stardew apple at the same scale, look only):**
+
+1. Each leaf is a solid small shape, 4 to 5 px long and 2 to 3 px wide, in three tones: a dark
+   edge on its shaded side, a mid body, a highlight of 1 to 3 px at its lit end or upper edge.
+   No 1 px lines on dark (that is hatching).
+2. The mid tones carry the crown; the darkest leaf tone shows as 1 px gaps under leaves, not as
+   flat areas.
+3. The highlight is the warm end of `leaf` (`leaf` 5, an olive yellow green, `leaf` 6 only on
+   the brightest few); no new colours and no other ramp were needed. Our gaps stay a little
+   cooler than the reference's (the `leaf` ramp's dark end is teal).
+4. Leaves overlap in layers, back leaves darker, lit leaves on top, each placed by hand, not on
+   a lattice; tips stand past the silhouette all round.
+
+**Method (copy per species):**
+
+- `art-source/stamps/<species>-leaves.list`, written by hand in two parts. A leaf library of ten
+  grids (`.` empty, `o` dark edge, `m` body, `h` highlight): `u`, `ur`, `r`, `dr`, `d` and the
+  mirrors `ul`, `l`, `dl`, a small filler `s` and a broad `f`. Then the placements, one line a
+  leaf, `<leaf> <cx> <cy> <tone>` (the leaf's centre in the cell), chosen leaf by leaf: a back
+  layer of deep leaves over the whole crown, a middle layer per mass (mid on the upper left of
+  each mass, shade on the right and underneath), leaves in the dark pockets between masses so
+  they read as leaves, a rim of leaves pointing out all round, then a front layer of lit leaves
+  on the upper left of each mass. Direction follows place: up and out on top, out at the sides,
+  drooping below. Tones give `o`, `m`, `h` as `leaf` steps: D (1, 2, 3), S (2, 3, 4),
+  M (2, 4, 5), L (3, 4, 5), B (4, 5, 6). `tip <x> <y>` adds a one pixel spike past the rim (the
+  outline turns it dark, the saw toothed edge); `bark <x> <y> <step>` a branch bit in a gap.
+  The apple has 213 leaves, 21 tips and six branch bit pixels.
+- `art-source/plants/leaves_hand.py <species> --base <png>` composites the list onto a base
+  picture holding the silhouette and the wood (the apple: the FT1b picture, git `977ed2e1`). The
+  crown is filled with `leaf` 1, each leaf drawn in list order with a cast shade (`leaf` 1) on
+  the pixel under each of its lower pixels, so it parts from the leaves behind it; tips may stand
+  three pixels past the silhouette, lone tip pixels are dropped, a tip joined only by a corner
+  gets an edge neighbour, then the outline, the wood (kept as the base had it) and the branch
+  bits. It writes `<species>.png` and `<species>-fall.png` (FT1's fall map), refusing to write
+  over them without `--force` (`--out` for trials).
+- Cleanup of the PNG (px, at 8x region by region): a sweep turned the pixels whose four
+  neighbours all share one other tone into that tone (7) and lone `leaf` 1 holes among lit leaves
+  into a step below their darkest neighbour (12); by hand, a vertical gap seam in the top mass
+  (x 16, y 7 to 9) was broken. No 4 by 4 flat area is left. Then the fall picture is mapped
+  again from the cleaned spring picture through FT1's map, so the two stay in step (branch bits
+  and wood are `bark`, unchanged).
+
+**Fix round (one used):** the first composite left a flat dark pocket between the masses and a
+flat dark lower right, and leaves merged into each other; the cast shade, three mid leaves in
+the pocket, mid tones for the low right leaves and the rim leaves with tips fixed them.
+
+**Files:** `art-source/plants/apple.png`, `apple-fall.png` (same silhouette and trunk; the
+crown is the FT1b silhouette plus the leaf tips); `art-source/stamps/apple-leaves.list`;
+`art-source/plants/leaves_hand.py`. The old stamps (`apple-a` to `-c`, `apple.list`) and the
+working layers stay as FT1 made them.
+
+**Fruit:** the spots stay (31, 18), (7, 20), (19, 35), each on a lit leaf.
+
+**Judgement:** at 1x and 4x the crown now reads as single small leaves with a saw toothed edge,
+close to the reference's texture; it stays lighter and a little cooler than the reference (our
+`leaf` ramp), and its mass shading is softer than the oak's clumps (the apple's dense crown, as
+the reference). The fall's gold reads busier than the spring at 4x (FT1c's leftover, still).
+
+**Left over:** the fall could take a gold only evening at mass level; the right underside is
+still the darkest part and could take two or three more mid leaves; the other five species take
+this method (the apricot first, its leaves still FT2's).
+
+Review: `art-source/build/review/ft1d-apple.png` (`review_ft1.py --species apple
+art-source/build/review/ft1d-apple.png`). The comparison with the Stardew crown at the same
+scale was looked at in the session scratchpad only, never written to the repo.
