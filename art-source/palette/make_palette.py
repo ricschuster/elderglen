@@ -204,6 +204,17 @@ RAMPS = [
     ("sage", "k", [204, 194, 184, 172, 160], [52, 42, 32, 24, 16], [18, 32, 48, 64, 80]),
     # AZURE, letter b: the cornflower's blue and other blue flowers.
     ("azure", "b", [240, 230, 222, 214, 206], [74, 70, 62, 48, 28], [30, 48, 68, 84, 96]),
+    # OLIVE, letter d (owner ruling 2026-12-11, note 115 Package FT1f): one near black warm
+    # olive for the fruit trees' crowns, the gaps between leaves and the crown's outline, so
+    # the leaves on `turf` and `meadow` pop. Its value sits just under `turf` 0 (12 against 14)
+    # and its luminance about the same, so it reads as near black beside it; hue 66, olive,
+    # not teal. Core, never in a variant: the crowns keep their gaps in every season.
+    ("olive", "d", [66], [80], [12]),
+    # BLOSSOM, letter p (owner ruling 2026-12-11, note 115 Package FT3c): one clear cherry
+    # pink for fruit tree blossom (the cherry's spring first): a saturated cherry pink, a
+    # light pink and a near white pink highlight. Hues 338 to 350 keep it rose, never lilac
+    # (`root` leans violet) nor dusty (`linen`). Core, never in a variant.
+    ("blossom", "p", [338, 344, 350], [56, 30, 10], [90, 98, 100]),
 ]
 
 # Palette variants (note 117, regional palettes): the same entries at the same indices, with

@@ -38,6 +38,8 @@ first user `objects/villager.png` and `villager-side.png`):
 | `cream` | `m` | 227 to 231 | pale roots and tubers (parsnip, potato, garlic, the cauliflower curd) and the bean stake: brown outline, tan, buff, cream, ivory |
 | `sage` | `k` | 232 to 236 | the second crop green, a glaucous blue green (kale, cauliflower, cabbage leaves) |
 | `azure` | `b` | 237 to 241 | blue flowers (the cornflower) |
+| `olive` | `d` | 242 | one near black warm olive (note 115, FT1f): the gaps between leaves and the outline of the fruit trees' warm crowns, which are drawn on `turf` 2 to 5 and `meadow` 1 |
+| `blossom` | `p` | 243 to 245 | clear cherry pink fruit tree blossom (note 115, FT3c): `p0` the saturated cherry pink, `p1` the light pink, `p2` the near white pink highlight; rose, not lilac (`root`) or dusty (`linen`) |
 
 Upper case letters ran out at `meadow` (`I`). Land ramps appended after it take lower case
 letters too, so a lower case letter alone no longer marks a core ramp: the core ramps are
@@ -216,6 +218,32 @@ front with a dark rim under each, a skirt that sweeps down low at the sides, a n
 over the bole), then the crown from `stamps/yew.list` with the flat spray stamps `yew-a`,
 `yew-b`, `yew-c` read as relative steps. Both stand in `style-target/target-v10-trees-4x.png`,
 which now lines up ring 1's four trees, then the ring 2 beech and ash and the landmark oak.
+The fruit tree round, Package FT1 (note 115), adds `plants/apple` (48 by 80, anchor (24, 79)),
+the grown apple, structure pass, on `bark` and `leaf`, seeded by `plants/apple-seed.py` (same
+`--force` and `--out`) by the growable oak's method from the PT1b apple silhouette, with small
+leaf stamps `apple-a`, `apple-b`, `apple-c` (`stamps/apple.list`), a fall sibling `apple-fall`
+on `gold`, `bloom` and `bark`, and the fruit `plants/fruit-on-apple`. Package FT1d redraws its
+crown with hand drawn leaves: a leaf library and a hand placed leaf list in
+`stamps/apple-leaves.list`, composited by `plants/leaves_hand.py` (same `--force` and `--out`,
+the method the other fruit trees copy), then a px cleanup of the PNG. Since FT1f the fruit
+trees' crowns are warm greens, `turf` 2 to 5 and `meadow` 1, on the near black `olive` gaps and
+outline; `leaves_hand.py` writes them directly.
+Package FT2 adds `plants/apricot` (48 by 80, anchor (24, 79)), the grown apricot, structure
+pass, seeded by `plants/apricot-seed.py`: the airy crown of separate masses on drawn limbs, with
+pointed leaf stamps in seven orientations `apricot-d`, `-dr`, `-dl`, `-r`, `-l`, `-ur`, `-ul`
+(`stamps/apricot.list`), a fall sibling `apricot-fall` on `amber`, `bloom` and `bark`, and the
+fruit `plants/fruit-on-apricot`. Package FT2c redraws its leaves by the FT1e method
+(`stamps/apricot-leaves.list`, `leaves_hand.py`), the masses kept apart.
+Package FT3 adds `plants/cherry` (48 by 80, anchor (24, 79)), the grown cherry, structure
+pass, seeded by `plants/cherry-seed.py`: the tall dense crown on a bowed trunk with a central
+leader, the apricot's pointed stamps reused (`stamps/cherry.list`), straight in the warm greens,
+with a spring sibling `cherry-spring` (pink blossom clusters on `root` and `linen`), a fall
+sibling `cherry-fall` (deep red on `cloth` and `fruit`) and the fruit `plants/fruit-on-cherry`.
+Package FT4 adds `plants/orange` (48 by 80, anchor (24, 79)), the grown orange, structure pass,
+seeded by `plants/orange-seed.py`: a round dark ball of three masses and a front lobe on a long
+trunk with a three limb fork, the apple's leaf tufts reused (`stamps/orange.list`), on the dark
+end of the warm greens, with a summer sibling `orange-summer` (white star blossom), a fall
+sibling `orange-fall` (pale yellowing) and the fruit `plants/fruit-on-orange`.
 Version 10's arch round (note 117, "Next" item 3) adds `arch` (40 by 48, anchor bottom
 centre (20, 47)), a broken gateway older than the village, and `arch-block` (12 by 8, anchor
 bottom centre (6, 7), the fallen voussoir, a flat prop), structure pass only, on `stone`,

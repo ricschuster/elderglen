@@ -1,0 +1,229 @@
+# Apple crown, hand drawn leaves (Package FT1e, note 115, 2026-12-11; FT1d's list redrawn).
+# Read by art-source/plants/leaves_hand.py. Two sections.
+#
+# 1. The leaf library: "leaf <name>" then its grid, one row a line, ended by a blank line.
+#    . empty, o the dark edge (the shaded side), m the body, h the highlight streak along the
+#    upper edge toward the tip. Each leaf is 5 to 7 px long and 2 to 3 px wide, a broad base
+#    and a pointed tip, pointing the way its name says (u up, ur up right, r right, dr down
+#    right, d down, and mirrored); s is a small filler.
+# 2. The placements: "<leaf> <cx> <cy> <tone>", the leaf's centre in the 48 by 80 cell, drawn
+#    in list order (back first, front last). Tones map o, m, h to `leaf` steps:
+#    D deep (1, 2, 3), S shade (2, 3, 4), M mid (2, 4, 5), L lit (3, 4, 5), B bright (4, 5, 6).
+#    Flow: each crown sector has one direction, up and out on top, out at the sides, hanging
+#    below. "bark <x> <y> <step>" sets one branch bit pixel (bark ramp) in a gap; "tip <x> <y>"
+#    a one pixel spike just past the rim, which the outline turns dark.
+
+leaf u
+.h.
+.hm
+hmm
+hmo
+.mo
+.o.
+
+leaf ur
+....hh
+..hhm.
+.hmmo.
+mmmo..
+mo....
+
+leaf r
+..hhh..
+mmmmmhh
+.oooom.
+
+leaf dr
+hhh...
+mmmh..
+.ommm.
+..oomm
+....om
+
+leaf d
+hm.
+hmm
+hmo
+mmo
+.mo
+.o.
+
+leaf dl
+...hhh
+..hmmm
+.mmmo.
+mmoo..
+mo....
+
+leaf l
+..hhh..
+hhmmmmm
+.moooo.
+
+leaf ul
+hh....
+.mhh..
+.ommh.
+..ommm
+....om
+
+leaf s
+.hh
+hmm
+mo.
+
+# ---- back layer: deep leaves, the shaded body
+u 23 3 D
+ul 18 4 D
+ur 34 9 D
+ul 13 11 D
+ur 37 13 D
+ul 28 13 D
+l 21 14 D
+dr 31 17 D
+dr 26 18 D
+r 38 18 D
+dl 20 22 D
+l 14 23 D
+dr 25 23 D
+r 35 24 D
+r 40 25 D
+dr 26 29 D
+dr 35 30 D
+dr 41 32 D
+dl 18 33 D
+dl 6 35 D
+dl 10 38 D
+dr 36 44 D
+# ---- rim: leaves pointing out past the silhouette
+u 21 1 M
+u 30 2 S
+u 25 4 M
+ur 34 5 S
+ul 17 5 M
+ul 12 7 M
+ur 36 12 S
+l 14 12 M
+ur 41 14 M
+ul 7 16 M
+l 4 20 M
+r 40 21 S
+ur 44 25 S
+l 4 27 M
+r 44 30 S
+l 8 32 S
+r 43 35 S
+l 5 37 D
+r 31 40 D
+dr 42 42 D
+dl 9 43 D
+dr 37 44 D
+dr 31 45 D
+# ---- middle layer: the body of each mass
+ur 33 6 S
+ul 15 7 M
+ul 21 8 M
+u 27 9 S
+ur 33 12 S
+ul 15 13 M
+ur 38 15 M
+dl 23 16 S
+dr 32 19 M
+dl 15 19 M
+l 9 20 M
+d 21 22 S
+d 30 25 M
+dl 16 26 S
+r 36 26 S
+r 42 27 S
+l 6 29 S
+d 23 31 M
+dl 13 31 S
+dr 32 31 S
+dr 28 36 S
+dl 16 37 M
+dr 35 37 S
+dl 11 41 M
+dl 19 42 S
+dr 25 44 S
+# ---- pocket leaves, by hand: shaded leaves in the flat dark pockets so they read as leaves
+u 21 10 S
+u 25 14 S
+ur 29 9 S
+d 18 29 S
+d 22 31 M
+dl 9 25 S
+dl 9 33 S
+dl 14 35 S
+dl 7 37 D
+dl 25 37 S
+dl 21 40 S
+dr 27 44 S
+dl 19 45 D
+dl 12 45 D
+dr 31 37 M
+dr 33 33 S
+dr 39 29 S
+dr 38 37 S
+dr 41 39 D
+dr 25 41 M
+u 18 12 S
+ur 28 12 S
+ur 34 14 S
+l 13 22 S
+dr 30 42 S
+dl 21 43 S
+# ---- front layer: lit leaves on the upper left of each mass
+ul 19 5 L
+u 25 5 L
+ul 14 9 L
+l 14 18 L
+dr 34 18 L
+l 7 21 L
+dr 29 25 L
+dr 25 32 L
+dl 20 36 L
+dl 11 43 L
+
+# ---- pointed tips past the rim: a two pixel base and a one pixel point (outline)
+tip 15 1
+tip 16 1
+tip 15 0
+tip 34 2
+tip 35 2
+tip 34 1
+tip 9 5
+tip 9 6
+tip 8 5
+tip 39 9
+tip 39 10
+tip 40 9
+tip 10 10
+tip 10 11
+tip 9 10
+tip 40 12
+tip 41 12
+tip 40 11
+tip 4 14
+tip 4 15
+tip 3 14
+tip 43 17
+tip 43 18
+tip 44 17
+tip 46 24
+tip 46 25
+tip 47 24
+tip 2 29
+tip 2 30
+tip 1 29
+tip 44 39
+tip 44 40
+tip 45 39
+
+# ---- branch bits in the gaps
+bark 15 13 4
+bark 16 14 2
+bark 31 25 4
+bark 32 26 2
+bark 12 30 4
+bark 13 31 2

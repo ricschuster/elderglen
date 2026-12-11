@@ -4339,3 +4339,761 @@ on grass, and the six fruits at 8x; the game's ground shadow under every standin
 - **Winter:** bare branches, no snow.
 - Settled by Claude: each `fruit-on-<id>` is one small fruit that code places at up to three
   spots on the crown (a small `farm-draw.ts` change in the finish).
+
+## Package PT1b (2026-12-11): fruit tree and tea bush shapes, second round
+
+The second shape round after the owner's look on PT1, in `art-source/plants/shapes_pt1b.py`
+(PT1 left as it is; its stages 0 to 2, fruit grids and helpers are reused). Same method: hand
+drawn character grids, a closed `timber` 0 outline, three flat tones per material, light from the
+top left, no texture. The crowns were drafted by stamping hand drawn leaf lump grids at hand
+picked spots, then pasted as whole grids that are the source from now on.
+
+A grown tree stands on a shared 10 row root flare 27 px wide. After the coordinator's review
+(cobble walls, box crowns, a post for a trunk) the crowns were redrawn as three to five big
+irregular leaf masses each, shaded per mass (light top left, dark underside), with notches and a
+few sky gaps between them; the trunk is drawn into each crown grid with its own lean and a fork
+of two or three limbs entering the crown. Apricot keeps its first round crown on the shared
+stem. Grown trees are 78 px, except pomegranate at 72 px, the shortest.
+
+| Species | Crown | Spring | Summer | Fall | Fruit spots (top left in the cell) |
+| --- | --- | --- | --- | --- | --- |
+| apple | round and dense: four big masses, a two limb fork, 43 wide | fresh green | mid green | yellowing gold green | (31,20) (7,25) (17,35) |
+| apricot | airy and open: separate clumps on bare limbs, sky between | mid green | dark green | orange | (32,12) (4,26) (27,28) |
+| cherry | tall, tapering to a rounded ragged top: four masses, 40 wide | pink flowers | mid green | deep red | (19,8) (30,26) (19,39) |
+| orange | round and dark: three masses in a ball, three limbs on a long trunk | dark blue green | dark green, white blossom | pale yellowing | (16,9) (33,22) (10,26) |
+| peach | tall and narrow (34 wide), leaning right, hanging strands | light green | light green | red | (23,9) (12,28) (30,40) |
+| pomegranate | low and shrubby: five masses of small lumps, widest near the foot, short trunk, 47 wide | green | yellow green | gold orange | (20,22) (35,30) (18,43) |
+
+Other pieces:
+
+- **Winter:** one bare tree for all six, redrawn at 78 px: two fork limbs and a centre limb,
+  each splitting into forks and a few fine twigs (thinned at the top in the rerun), no snow.
+- **fruit-tree-3:** rescaled, since 37 px no longer read as a step towards a 78 px tree: about
+  50 px (the references' young tree is about that), clumps on three limbs in a 48x56 cell. The
+  finish needs the cell size in `farm-draw.ts`.
+- **Tea bush:** stages 0 to 2 and bearing redrawn jagged, pointed leaf blades standing out of
+  the outline; bearing has pale fresh blades on top. Stages 0 to 2 of the fruit tree and the six
+  fruits stay as PT1.
+
+Judgement calls: orange blossom shows in summer, its fruit season, as the reference does; it is
+a white five pixel flower placed on the summer crown (baked into the summer sprite in the
+finish), and the fruit view uses the summer crown without blossom. The season tones come from
+existing palette ramps (pink from `root`, reds from `cloth`, orange from `amber`, yellowing from
+`gold` and `meadow`). The trunks are 7 px plus outline; a wider trunk is a shape pass call. Mass shading was drafted
+by position within each mass and pasted as grids, so the shape pass should break up the even
+light to dark bands.
+
+Review: `art-source/build/review/pt1b-shapes.png` (at 4x on a light floor, one row per species
+with the player and our grown summer oak, spring, summer, fall, summer with three fruit and the
+fruit; a row of growth stages with the winter tree and PT1's `fruit-tree-3` for comparison; the
+tea bush row; then everything at 1x on grass; the game's ground shadow under every standing
+sprite, a 16 px foot for the grown trees and the oak).
+
+## Package FT1 (2026-12-11): apple tree finish, structure pass
+
+The first of the six fruit trees finished to the stage of the version 10 growable oak
+(`art-source/objects/oak.png`); the method here is the one the other five copy. A px shape pass
+(FT1b) follows; nothing was polished by hand.
+
+**Method:** `art-source/plants/apple-seed.py`, the growable oak's seed
+(`objects/legacy/oak-grown-seed.py`) with its helpers copied. The PT1b apple grid is read as
+the silhouette: its leaf pixels and the outline pixels touching them are the mass map's extent,
+so the finished outline lands where PT1b drew it; PT1b's inner outlines and its slit of sky
+between the left and right masses become dark pockets. Eight clumps, two to each of PT1b's four
+masses, are lit domes with lumps on their upper rims (the oak's bumps), so where a clump in front
+meets the dark underside of the one behind the edge is a row of lumps, not a band; cast shade
+under the clumps in front; a pixel outside every clump takes its nearest. The wood layer is drawn
+by curves: a trunk 10 px wide with a slight S lean, a root flare of three toes, a two limb fork
+into the crown and a centre leader; the bark is broken into short scaly plates rather than the
+oak's long ridges. Then the crown from `stamps/apple.list` read as relative steps, and the
+outline.
+
+**Files:** `art-source/plants/apple.png` (48x80, anchor (24, 79), one tile base),
+`apple-mass.png`, `apple-wood.png`, `apple-fall.png` with `apple-fall-mass.png` and
+`apple-fall-wood.png` (its own gust layers, as `export_glimpse.py` wants of a sibling),
+`fruit-on-apple.png` (6x7); `art-source/stamps/apple-a.png`, `apple-b.png`, `apple-c.png` and
+`apple.list`; review script `art-source/plants/review_ft1.py`. `palette/materials.txt` gains two
+groups, `gold,bloom,bark` (the fall crown) and `fruit,bark,leaf` (the fruit). No new colours.
+
+**Stamps:** new `apple-a` (a pointed tuft of two leaves), `apple-b` (two small leaves split by a
+notch), `apple-c` (one leaf for rims), 3 to 7 px against the oak's 4 to 9, on a 5 by 3 px
+lattice against the oak's 6 by 4: the oak's lobed stamps made clumps too big for an apple's
+small dense leaves.
+
+**Seasons:**
+
+- Spring and summer: the one picture, recoloured by `home` and `home-summer` (the reference
+  shows the apple green in both, no blossom, and the rulings name blossom only for cherry and
+  orange).
+- Fall: its own picture, `apple-fall.png`, the same pixels mapped step for step to core ramps
+  the variants never touch (outline `bark` 0, pockets `gold` 0 and 1, body `gold` 2, `bloom` 1,
+  `gold` 3, lit tips `gold` 4). A recolour cannot do it: `home-fall` turns `leaf` russet and
+  brown (the oak's fall), and the apple yellows (owner's look on PT1). A green core on `crop`
+  was tried and read as holes in the gold. The other yellowing species can share this map.
+
+**Fruit:** `fruit-on-apple` is one 6x7 apple on the `fruit` ramp (outline `r0`, lit upper
+left with an `r4` fleck, dark lower right), a bark stem and a two pixel leaf. Spots for the new
+crown (top left of the fruit in the cell): (33, 22) on the right mass, (7, 24) on the left
+mass's rim, (19, 37) on the low front mass; the first is the one used alone.
+
+**Judgement calls:** the mid crown sky gap PT1b kept was closed (at 1x it read as a hole through
+a ring); the trunk was made 10 px (PT1b's 7 px plus outline looked a post under the crown, the
+reference trunk is stout); fall is all gold with no green left, a little warmer than "yellowing
+gold green"; the left fruit hangs over the crown's rim on purpose.
+
+**For the shape pass (FT1b):** gnarl the trunk (a knot or a bulge, a deeper fissure line; it is
+still straighter than the oak's); a glimpse of a limb through the crown low on the right, the oak
+shows its limbs and the apple does not; break the top mass's dark underside where it still runs
+level for a few pixels at its right end; a few lit leaf tips standing out of the top silhouette;
+check the fork limbs' join to the crown's underside reads as holding it.
+
+Review: `art-source/build/review/ft1-apple.png` (at 4x on a light floor the player, our oak in
+summer and the apple in spring, summer, fall and summer with three fruit, feet on one line, the
+game's ground shadow with a 16 px foot under each; an 8x crop of the apple crown beside the oak
+crown, and the fruit; then all at 1x on grass).
+
+## Package FT1b (2026-12-11): apple shape pass
+
+The px shape pass on the FT1 apple, judged crop by crop at 8x against the growable oak, shape
+level only. `art-source/plants/apple.png` and `apple-fall.png` are now the source;
+`apple-seed.py` is frozen (it refuses to write over them; `--out` for a trial).
+
+**Trunk:** redrawn. It leans a little to the right going up, forks asymmetrically (a thick limb
+forking low and running out left at a shallow angle, a thin upright limb to the right), has a
+knot with a bulge on its right side and a broken fissure line down its face, and stands on three
+toes of different lengths: a long low toe to the left, a short front toe and a steeper middle
+length toe to the right, split by notches. The old centre leader is gone so the fork reads.
+
+**Crown:** the flat top is two lobes with a notch and two lit leaf tips standing out; the left
+and right edges are round lobes with notches between them (the straight runs at the top left,
+the left and the right are gone); the underside hangs in three lobes, the leaves overlap each
+limb where it enters, and a short piece of the right limb shows through the low right of the
+crown. A lit lump of the right mass rises into the level dark underside at the top mass's right
+end. New edge pixels took mirrored tones of the pixels inside them, so no new texture was drawn.
+
+**Fall:** the same pixels through FT1's map, then a mass level evening of the lit gold: a lone
+pixel whose four neighbours all differ takes their most common body tone (167 pixels). Fall and
+spring share silhouette and trunk; only inner tones differ. The fruit was left as it was; the
+three spots still sit on the crown.
+
+**Left for a leaf-level pass:** single leaf shapes along the new lobes (the mirrored fills are
+plain), the highlight rhythm on the top lobes, the knot and bark plates (still placed rather than
+drawn), the limb glimpse's join with the leaves round it, and the fall's gold to bloom rhythm.
+
+Review: `art-source/build/review/ft1b-apple.png` (`review_ft1.py` now takes an output path).
+
+## Package FT2 (2026-12-11): apricot tree finish, structure pass
+
+The second fruit tree, by FT1's method; a px shape pass (FT2b) follows.
+
+**Method:** `art-source/plants/apricot-seed.py`, the apple's seed adapted to the airy crown.
+PT1b's apricot leaf pixels and the outline touching them are the masses (five separate masses
+plus a small one added on the centre leader); each mass grows out one or two pixels with a
+noise edge but never into a neighbour, so a sky gap of three pixels or more stays between
+them. PT1b's thin trunk and limbs are dropped for a drawn wood layer that carries the masses: a
+stout trunk (the apple's 10 px) forking at y 53 into three limbs that branch to each mass
+(eight limb curves), shown in the sky gaps and over each mass's lowest rows; three root toes
+with the long one to the right (the apple's is left). Bark: the apple's plates, longer and
+softer. Nine clumps shade the masses, each lit on its own, with little shade going down.
+
+**Leaves, the Stardew way (owner feedback on the apple, received mid package):** each leaf reads
+on its own. The stamps are one pointed leaf 4 to 5 px long in seven orientations (`apricot-d`,
+`-dr`, `-dl`, `-r`, `-l`, `-ur`, `-ul`; none straight up), each with a lit upper edge (+2), body
+(+1) and a dark lower side (-2), the mass between leaves a step down. Placed on a jittered 4 by
+3 px lattice, each pointing out and down from its clump's centre, top to bottom so lower leaves
+lie in front; tips may poke two pixels past the mass, so the silhouette is saw toothed; lone
+tip pixels are dropped. This replaced first drafted hanging tuft stamps and hanging points.
+
+**Files:** `plants/apricot.png` (48x80, anchor (24, 79)) with `apricot-mass.png`,
+`apricot-wood.png`; `apricot-fall.png` with `apricot-fall-mass.png`, `apricot-fall-wood.png`;
+`fruit-on-apricot.png` (5x6); the seven stamps and `stamps/apricot.list`.
+`palette/materials.txt` gains `amber,bloom,bark` (fall) and `amber,gold,bark,leaf` (fruit).
+`plants/review_ft1.py` takes `--species` (and `--src`) and shows the finished apple beside
+another species. No new colours.
+
+**Seasons:** spring and summer are the one picture through `home` and `home-summer` (PT1b's
+apricot is mid then dark green, which the variants give). Fall is its own picture, `leaf` steps
+mapped to core ramps: outline `bark` 0, steps 1 to 4 `amber` 0 to 3, step 5 `bloom` 1, step 6
+`amber` 4. Winter is the shared bare tree.
+
+**Fruit:** one small pale yellow orange apricot on `amber` (outline a1, body a4, shade a3, lit
+`gold` 3 with a g4 fleck), a bark stem and a leaf pixel. Spots (top left in the cell): (34, 29)
+on the right low mass, (8, 25) on the left mass, (19, 9) on the top mass; the first is used
+alone.
+
+**Judgement calls:** the masses were grown past PT1b's (its balls on sticks read as pompoms on
+a candelabra) and a small centre mass added, but a first try that grew them freely closed the
+crown into the apple's dome, so the gaps are kept by rule; the trunk is the apple's stout one,
+not PT1b's thin stem; two fix rounds were used.
+
+**For the shape pass (FT2b):** the trunk is long, straight and plain below the fork (give it a
+lean, a knot or bulge and a fissure, uneven toes); the centre leader's glimpse in the top mass
+reads as a square block; the limbs run as smooth even curves (kinks, a thicker left limb, a
+broken twig); the top mass and the right mass nearly touch at their join; the top mass's top
+edge still has a few flat runs between tips; even out leaf noise at mass level where leaves
+pile into speckle (the lit top of the top mass).
+
+Review: `art-source/build/review/ft2-apricot.png` (`review_ft1.py --species apricot`: the
+player, our summer oak, the finished apple and the apricot in spring, summer, fall and with three
+fruit at 4x; an 8x crop of the apricot crown beside the oak's; all at 1x on grass).
+
+## Package FT1c (2026-12-11): apple leaves
+
+**Owner ruling (2026-12-11, for all six fruit trees):** "make the leaves more like Stardew;
+there leaves show much more than for us." On the apricot after FT2: "better but not enough,
+make more like Stardew." The leaf rule every species follows, judged at 1x and 4x beside the
+Stardew reference crop at the same scale:
+
+1. Coverage: the whole crown is leaves, edge to centre, every leaf readable; no flat or soft
+   patch anywhere inside.
+2. Contrast: each leaf sits on the darkest leaf tones in the gaps between leaves and has a
+   bright lit edge, so the full leaf ramp is used per leaf (dark gap, mid body, bright edge).
+3. Direction: leaves point outward and downward from the crown centre, an overlapping fan:
+   top leaves up and out, lower leaves hanging down.
+4. Shading by mass still: the lit top left leaves get the brightest edges, the lower right
+   ones sit darker overall but stay readable one by one.
+5. Outline: saw toothed all round from leaf tips, the dark outline following each tip.
+
+**Method:** a scratch script over the FT1b PNG (the seed stays frozen; its docstring notes
+FT1c), so the FT1b trunk, limbs, limb glimpse and silhouette stay. The zone is a one pass 3x3
+blur of the FT1b leaf steps, stretched 1.8 about its mean and shifted 0.6 down (the masses'
+light top left and dark underside kept at mass level). Leaves are the apricot's method with
+smaller stamps: one pointed leaf 3 to 4 px long, 2 px wide, in seven orientations (as
+`apricot-d`, `-dr`, `-dl`, `-r`, `-l`, `-ur`, `-ul`), lit edge +2, body at the zone, dark
+side and gaps 2 to 3 steps down; on a jittered 3 by 2 px lattice (against the apricot's 4 by
+3) for full coverage; direction by `pick()` from the crown centre (24, 24) with a lean down
+growing below the centre; rim leaves added on every third outline pixel, pointing out, so the
+tips poke up to two pixels past the FT1b outline; lone tip pixels dropped; then the outline.
+Four short branch bits (bark 4 into bark 2, a dark leaf pixel under) show in the crown's dark
+pockets. No mass level evening was needed. Fall is the same pixels through FT1's fall map.
+
+**Files:** `art-source/plants/apple.png`, `apple-fall.png` (same silhouette and trunk);
+`review_ft1.py` (new apple fruit spots; for the apple it shows the apricot beside it). The
+working layers (`apple-mass.png` and others) are left as FT1 made them, as after FT1b.
+
+**Fruit:** the three spots moved onto lit leaves: (31, 18) right mass, (7, 20) left mass,
+(19, 35) low front mass (were (33, 22), (7, 24), (19, 37)); the first is the one used alone.
+
+**Judgement calls:** a first pass with the apricot's own stamps and contrast (4 to 5 px
+leaves, gaps one step down) read as streaks on soft masses, softer than the reference, so
+after the owner's second ruling leaves were made smaller and denser and the gaps darker. Our
+crown stays lighter than Stardew's on its lit side (our `leaf` ramp's top is pale); the fall's
+gold reads busier than the spring at 4x; the branch bits read grey in fall (the variant).
+
+**Left over:** the apricot needs the same push (coverage, darker gaps, smaller leaves); the
+other four species take this rule from their structure pass.
+
+Review: `art-source/build/review/ft1c-apple.png` (`review_ft1.py
+art-source/build/review/ft1c-apple.png`: the apricot beside the apple, an 8x crop of the apple,
+the oak and the apricot crowns).
+
+## Package FT2b (2026-12-11): apricot shape pass
+
+The px shape pass on the FT2 apricot, shape level only, judged at 8x against the oak and the
+finished apple. `art-source/plants/apricot.png` and `apricot-fall.png` are now the source;
+`apricot-seed.py` is frozen (it refuses to write over them; `--out` for a trial).
+
+**Method:** a scratch script over the FT2 PNG: the FT2 leaf pixels kept as they were, the old
+wood removed, its pixels inside a mass filled from their leaf neighbours, the wood redrawn as
+shaded limb curves (lit left, dark right, bark plates) under the masses, then the outlines.
+
+**Trunk:** leans left going up (the apple leans right), a bulge with a knot low on its left
+side, a broken fissure line with a jog down its face, and three toes: a long low toe to the
+right, a medium one to the left and a short front one, split by notches.
+
+**Limbs:** the left limb is thicker and kinks steeper half way; the centre limb kinks right
+then left; a broken twig with a blunt end stands off the right limb in the sky gap. One limb
+glimpse shows through the top mass's low right, where the limb to the top mass enters it. The
+centre leader's square block in the top mass is gone (filled with leaves).
+
+**Masses:** the top mass's low right lobe is pulled in and the right mass's top left corner cut,
+so a clear sky gap opens between them; the top edge gets a notch and small lobes so no flat
+runs are left. The masses stay separate with sky between them and the limbs showing (the airy
+crown, owner's ruling).
+
+**Fall:** the same pixels through FT2's fall map; the wood is the same bark steps in both, so
+the fall limbs stay brown. Fall and spring share silhouette and trunk.
+
+**Fruit:** the three spots moved onto lit leaves: (32, 26) right mass, (4, 26) left mass,
+(14, 7) top mass (were (34, 29), (8, 25), (19, 9)); the first is the one used alone.
+`review_ft1.py` carries the new spots.
+
+**Leaves:** the FT1c leaf push was not applied: the owner judged the apple's FT1c leaves as
+streaks, not single drawn leaves, so the apricot keeps FT2's leaves and waits for the hand drawn
+leaf pass being worked out on the apple first.
+
+**Left over:** the leaf pass; the trunk's bark plates are still placed, not drawn; the knot is
+small at 1x.
+
+Review: `art-source/build/review/ft2b-apricot.png` (`review_ft1.py --species apricot`, the
+finished apple beside it).
+
+## Package FT1d (2026-12-11): apple hand drawn leaves
+
+**Owner (2026-12-11, on FT1c):** "leaves look like streaks and not like individually drawn
+leaves; worth doing a hand draw pass." FT1c's procedural leaf grid is dropped. This method
+replaces FT1c's leaf rule where they differ; the other five species copy it.
+
+**The leaf rule (looked at beside the Stardew apple at the same scale, look only):**
+
+1. Each leaf is a solid small shape, 4 to 5 px long and 2 to 3 px wide, in three tones: a dark
+   edge on its shaded side, a mid body, a highlight of 1 to 3 px at its lit end or upper edge.
+   No 1 px lines on dark (that is hatching).
+2. The mid tones carry the crown; the darkest leaf tone shows as 1 px gaps under leaves, not as
+   flat areas.
+3. The highlight is the warm end of `leaf` (`leaf` 5, an olive yellow green, `leaf` 6 only on
+   the brightest few); no new colours and no other ramp were needed. Our gaps stay a little
+   cooler than the reference's (the `leaf` ramp's dark end is teal).
+4. Leaves overlap in layers, back leaves darker, lit leaves on top, each placed by hand, not on
+   a lattice; tips stand past the silhouette all round.
+
+**Method (copy per species):**
+
+- `art-source/stamps/<species>-leaves.list`, written by hand in two parts. A leaf library of ten
+  grids (`.` empty, `o` dark edge, `m` body, `h` highlight): `u`, `ur`, `r`, `dr`, `d` and the
+  mirrors `ul`, `l`, `dl`, a small filler `s` and a broad `f`. Then the placements, one line a
+  leaf, `<leaf> <cx> <cy> <tone>` (the leaf's centre in the cell), chosen leaf by leaf: a back
+  layer of deep leaves over the whole crown, a middle layer per mass (mid on the upper left of
+  each mass, shade on the right and underneath), leaves in the dark pockets between masses so
+  they read as leaves, a rim of leaves pointing out all round, then a front layer of lit leaves
+  on the upper left of each mass. Direction follows place: up and out on top, out at the sides,
+  drooping below. Tones give `o`, `m`, `h` as `leaf` steps: D (1, 2, 3), S (2, 3, 4),
+  M (2, 4, 5), L (3, 4, 5), B (4, 5, 6). `tip <x> <y>` adds a one pixel spike past the rim (the
+  outline turns it dark, the saw toothed edge); `bark <x> <y> <step>` a branch bit in a gap.
+  The apple has 213 leaves, 21 tips and six branch bit pixels.
+- `art-source/plants/leaves_hand.py <species> --base <png>` composites the list onto a base
+  picture holding the silhouette and the wood (the apple: the FT1b picture, git `977ed2e1`). The
+  crown is filled with `leaf` 1, each leaf drawn in list order with a cast shade (`leaf` 1) on
+  the pixel under each of its lower pixels, so it parts from the leaves behind it; tips may stand
+  three pixels past the silhouette, lone tip pixels are dropped, a tip joined only by a corner
+  gets an edge neighbour, then the outline, the wood (kept as the base had it) and the branch
+  bits. It writes `<species>.png` and `<species>-fall.png` (FT1's fall map), refusing to write
+  over them without `--force` (`--out` for trials).
+- Cleanup of the PNG (px, at 8x region by region): a sweep turned the pixels whose four
+  neighbours all share one other tone into that tone (7) and lone `leaf` 1 holes among lit leaves
+  into a step below their darkest neighbour (12); by hand, a vertical gap seam in the top mass
+  (x 16, y 7 to 9) was broken. No 4 by 4 flat area is left. Then the fall picture is mapped
+  again from the cleaned spring picture through FT1's map, so the two stay in step (branch bits
+  and wood are `bark`, unchanged).
+
+**Fix round (one used):** the first composite left a flat dark pocket between the masses and a
+flat dark lower right, and leaves merged into each other; the cast shade, three mid leaves in
+the pocket, mid tones for the low right leaves and the rim leaves with tips fixed them.
+
+**Files:** `art-source/plants/apple.png`, `apple-fall.png` (same silhouette and trunk; the
+crown is the FT1b silhouette plus the leaf tips); `art-source/stamps/apple-leaves.list`;
+`art-source/plants/leaves_hand.py`. The old stamps (`apple-a` to `-c`, `apple.list`) and the
+working layers stay as FT1 made them.
+
+**Fruit:** the spots stay (31, 18), (7, 20), (19, 35), each on a lit leaf.
+
+**Judgement:** at 1x and 4x the crown now reads as single small leaves with a saw toothed edge,
+close to the reference's texture; it stays lighter and a little cooler than the reference (our
+`leaf` ramp), and its mass shading is softer than the oak's clumps (the apple's dense crown, as
+the reference). The fall's gold reads busier than the spring at 4x (FT1c's leftover, still).
+
+**Left over:** the fall could take a gold only evening at mass level; the right underside is
+still the darkest part and could take two or three more mid leaves; the other five species take
+this method (the apricot first, its leaves still FT2's).
+
+Review: `art-source/build/review/ft1d-apple.png` (`review_ft1.py --species apple
+art-source/build/review/ft1d-apple.png`). The comparison with the Stardew crown at the same
+scale was looked at in the session scratchpad only, never written to the repo.
+
+## Package FT1e (2026-12-11): apple leaves, second hand round
+
+**Coordinator's critique of FT1d (beside the Stardew apple at the same scale, look only):** the
+leaves were about 3 px and read as fine mottling; their directions were mixed (noise); the dark
+gaps did not part them; the outline spikes were 2 px L shapes; the `leaf` ramp is teal at the
+dark end. This round replaces FT1d's leaf rule where they differ; the other five species copy
+this one.
+
+**The leaf rule, revised:**
+
+1. Each leaf is 5 to 7 px long and 2 to 3 px wide: a broad base, a pointed tip, a highlight
+   streak along the upper edge toward the tip, the dark edge on the underside. About 100 leaves
+   cover the crown (the apple: 107), not 200.
+2. Flow by band, not a star: on top the leaves point up and out, in the middle out to the side,
+   below they hang (down, leaning a little left or right so they do not stack in columns). The
+   middle column of each band takes the plain direction (`u` on top, `d` below). A first trial
+   pointed every leaf away from one crown centre and read as a starburst.
+3. Each leaf casts the gap tone on the pixel under and the pixel right of each of its pixels
+   (light from the upper left), so every leaf is parted by a crisp dark line.
+4. Rim leaves point along the outward normal of the silhouette and may stand 2 px past it; the
+   outline turns what stands out into dark pointed spikes. Pointed tips (`tip` lines): a 2 px
+   base on the rim and a 1 px point past it, all outline, about every 4 px along the top and
+   sides; never a lone corner joined pixel.
+5. Tones as FT1d (D, S, M, L, B); a D leaf shows only its body and highlight, so pockets take
+   S leaves, not D.
+
+**Method (copy per species):**
+
+- The library in `art-source/stamps/<species>-leaves.list` is redrawn at the new size: `u`,
+  `ur`, `r`, `dr`, `d` and the mirrors `ul`, `l`, `dl` (5 to 7 px), and a small filler `s`.
+- Placements in four layers: a back layer of deep leaves about 4.5 px apart over the crown, a
+  rim layer about 4.5 px apart along the silhouette (S, M on the lit upper left, D below), a
+  middle layer of S and M leaves, then pocket leaves by hand in every flat dark pocket (a 3 by 3
+  area of gap tone), then a front layer of L and B leaves on the upper left of each mass. For
+  the apple a scratch script drafted the back, rim, middle and front layers from these rules
+  (spacing, band direction, light per mass); the pocket leaves, the leaning of the hanging
+  middle column and the tips were then set by hand. Leaves that changed two pixels or fewer
+  when left out were removed (22), which is how the count came down to 107.
+- `leaves_hand.py` (FT1e changes): the cast shade on the right as well as below, `REACH` 2, and
+  a pointed tip joined by one edge is kept (only corner joined pixels are dropped).
+- Cleanup at 8x region by region (px): FT1d's orphan sweep (23 uniform orphans, 13 lone holes),
+  then five pixels by hand breaking two vertical gap seams in the top mass (x 23, y 7 to 18;
+  x 27, y 6 to 9). Then the fall picture is mapped again from the cleaned spring picture through
+  FT1's map, so spring and fall stay in step.
+
+**Colour, two versions for the owner:**
+
+- (a) the source: `art-source/plants/apple.png` and `apple-fall.png` on the `leaf` ramp as
+  before.
+- (b) a warm green review render only, `art-source/build/review/ft1e-apple-warm.png`: `leaf`
+  steps 0 to 6 mapped to `turf` 0, `turf` 1, `turf` 2, `meadow` 1, `turf` 3, `turf` 4,
+  `turf` 5 (existing colours; `turf` and `meadow` are already one material group in
+  `materials.txt`, so no new group was needed). A first mapping up to `turf` 6 was too bright
+  and lime. The olive `meadow` 1 as the dark edge warms the crown; the gaps stay a dark blue
+  green, since the palette has no near black olive.
+
+**Judgement:** at 8x every leaf reads on its own, the flow reads top up, sides out, below
+hanging, and the outline is spiked with pointed tips, close to the reference's texture; the
+masses now read as one leafy mass, as the reference does, softer than FT1b's lobes. Version (a)
+stays cooler and a little lighter than the reference; (b) is nearer its hue but brighter and
+still not as dark; neither is a clear winner, so (a) stays the source and the owner chooses.
+The underside (x 20 to 26 and 36 to 42, y 40 to 47) is the darkest part, flat gap tone in a few
+3 by 3 areas, as the reference's shaded underside.
+
+**Fruit:** the spots stay (31, 18), (7, 20), (19, 35).
+
+**Left over:** if the owner picks (b), map the PNGs to it (a `<species>-warm` variant or the new
+ramp mapping in `leaves_hand.py`) and decide whether the fall keeps FT1's map; a near black
+olive would need a palette addition (an ADR level palette change, not done); the other five
+species take this method.
+
+Review: `art-source/build/review/ft1e-apple.png` (`review_ft1.py --species apple
+art-source/build/review/ft1e-apple.png`) and `ft1e-apple-warm.png` (`--src` a folder with the
+warm render). The comparison with the Stardew crown at the same scale was looked at in the
+session scratchpad only, never written to the repo.
+
+## Package FT1f (2026-12-11): warm leaves
+
+**Owner ruling (2026-12-11):** the fruit trees' leaves use warm greens, version (b) of FT1e
+(`leaf` steps 2 to 6 as `turf` 2, `meadow` 1, `turf` 3, `turf` 4, `turf` 5), plus one new near
+black olive for the gaps between leaves and the crown's darkest step, so the leaves pop the
+Stardew way. This holds for all six fruit trees.
+
+**Palette:** one entry appended, `olive` 0 (index 242, letter `d`, HSV (66, 80, 12), `#1c1f06`),
+by the append only rule (`make_palette.py`, lock checked, no existing colour changed). A core
+ramp, never in a variant, so the gaps are the same in every season. Its value sits just under
+`turf` 0 (12 against 14), so it reads as near black beside it, and its hue is olive, not teal.
+`materials.txt` gains `turf,meadow,olive,bark` (the crown and wood), `gold,bloom,olive,bark`
+(apple fall), `amber,bloom,olive,bark` (apricot fall) and `fruit,bark,turf,olive` (the fruit's
+leaf). The `README.md` ramp table lists it.
+
+**Mapping (one map, `WARM` in `plants/leaves_hand.py`):** `leaf` 0 (outline) and 1 (gaps) to
+`olive` 0; 2 to `turf` 2; 3 to `meadow` 1; 4 to `turf` 3; 5 to `turf` 4; 6 to `turf` 5. `turf`
+has no variant, so spring and summer differ only where `meadow` 1 sits (the leaves' dark
+edges, a touch more olive in summer).
+
+**Fall:** FT1's gold map with the gaps and the outline on the olive: 0 and 1 to `olive` 0, 2 to
+`gold` 1, 3 to `gold` 2, 4 to `bloom` 1, 5 to `gold` 3, 6 to `gold` 4. Three were compared at 6x
+and 1x: the olive gaps with `gold` 1 for step 2 (chosen: crisp, gold leaves on near black, as
+the green), `bark` 0 gaps (read plum red) and the olive with `gold` 0 for step 2 (muddier).
+Spring and fall come from the same cleaned leaf picture, so they stay in step (checked: the
+FT1e fall equals the cleaned spring through FT1's map).
+
+**Files:** `plants/apple.png`, `apple-fall.png` remapped (pixels otherwise unchanged);
+`fruit-on-apple.png` (its leaf pixels `leaf` 0 and 5 to `olive` 0 and `turf` 4);
+`plants/leaves_hand.py` now writes the warm set and the olive fall directly (`WARM`, `FALL`,
+the apricot's orange in `FALL_BY`); rerun on the FT1b base it reproduces the apple but for the
+41 cleanup pixels.
+
+**Judgement:** at 1x and 8x the leaves now pop on near black gaps, close to the reference's
+read; our greens stay brighter and a little lighter than its, as (b) did. The olive is 37 % of
+the picture's pixels (the old gap and outline share), which is what gives the pop.
+
+Review: `art-source/build/review/ft1f-apple.png` (`review_ft1.py --species apple
+art-source/build/review/ft1f-apple.png`). The side by side with the Stardew crown was looked at
+in the session scratchpad only.
+
+## Package FT2c (2026-12-11): apricot hand drawn leaves
+
+The apricot's leaves by the FT1e method, in FT1f's warm colours, composited onto the FT2b
+picture (git `9518f8d8`): trunk, limbs, limb glimpse and the airy masses with their sky gaps
+unchanged.
+
+**Method:** `art-source/stamps/apricot-leaves.list` with the apple's FT1e library (5 to 7 px
+pointed leaves) and its own placements. A scratch script drafted the back, rim, middle and front
+layers by FT1e's rules, per mass: the five masses (top, left, centre, low left, right) each with
+its own height bands (top up and out, middle out to the side, below hanging, the middle column
+plain `u` or `d`) and its own light (upper left lit). Rim leaves point along each mass's outward
+normal, so their tips stand past each mass's outline; the flat dark pockets got hand set pocket
+leaves; leaves that changed two pixels or fewer when left out were removed (25 of 123, leaving
+98). Pointed tips (a 2 px base and a 1 px point) were proposed along the tops and sides and the
+two that reached into the sky gap over the trunk dropped, leaving 13. `leaves_hand.py apricot
+--base <FT2b>` writes the warm spring and the orange fall.
+
+**Cleanup:** FT1d's orphan sweep on the warm picture (17 uniform orphans, 17 lone holes); then
+the fall mapped again from the cleaned spring, so the two stay in step. No vertical gap seams
+were left to break by hand.
+
+**Fall:** FT2's orange map with the gaps and the outline on the olive: steps 0 and 1 to
+`olive` 0, 2 to `amber` 1, 3 to `amber` 2, 4 to `amber` 3, 5 to `bloom` 1, 6 to `amber` 4
+(`FALL_BY` in `leaves_hand.py`).
+
+**Fruit:** the spots stay (32, 26), (4, 26), (14, 7), each on lit leaves (checked: within a
+tenth of a step of the best lit spot nearby). `fruit-on-apricot.png`'s leaf pixels moved to the
+warm set (`leaf` 0 and 5 to `olive` 0 and `turf` 4); `materials.txt` gains
+`amber,gold,bark,turf,olive`.
+
+**Files:** `plants/apricot.png`, `apricot-fall.png`, `fruit-on-apricot.png`,
+`stamps/apricot-leaves.list`. The FT2 stamps (`apricot-d` and the rest, `apricot.list`) and the
+working layers stay as FT2 made them.
+
+**Judgement:** at 1x and 8x every leaf reads on its own on the olive gaps, the masses stay
+separate with the limbs showing, and the fall reads orange with a darker red brown shade. Beside
+the Stardew apricot (look only) ours is airier by the ruling and lighter in its greens, as the
+apple. One fix round used (two tips in the gap dropped, the sweep).
+
+**Left over:** the top mass's middle band is mostly level `r` and `l` leaves, which reads a
+little streaky at 8x; a few more drooping leaves on the masses' undersides would bring it nearer
+the reference's hanging clusters; the other four species take this method.
+
+Review: `art-source/build/review/ft2c-apricot.png` (`review_ft1.py --species apricot
+art-source/build/review/ft2c-apricot.png`). The side by side with the Stardew apricot was looked
+at in the session scratchpad only.
+
+## Package FT3 (2026-12-11): cherry tree finish, structure pass
+
+The third fruit tree, by the apple's and the apricot's method; a px shape pass (FT3b) and hand
+drawn leaves (FT3c) follow.
+
+**Method:** `art-source/plants/cherry-seed.py`. PT1b's cherry leaf pixels and the outline touching
+them are the mass map; its two inner slits of sky are closed to dark pockets (dense, as the
+apple) and three small lumps break the straight right side. Nine clumps shade the four masses
+(top, right, left, low front), lit on the upper left, with a stronger dome contrast than the
+apricot's so the masses part at 1x, and shade going down the tall crown. Leaves: the apricot's
+seven pointed stamps, reused (no new stamps), on its 4 by 3 lattice (`stamps/cherry.list`).
+The crown is written straight in FT1f's warm set (`WARM`: olive gaps and outline, `turf` 2 to
+5, `meadow` 1).
+
+**Trunk, its own character:** it bows right low down and comes back left to a fork at y 61
+(the apple leans right, the apricot left), a tall central leader into the top mass (the
+cherry's upright habit) between two side limbs, a short low limb to the right, a twig into the
+left mass; a wide shallow flare of four short toes (no long toe). Bark: smooth, with the
+cherry's horizontal lenticel bands as short dark dashes every three to four rows, no fissures.
+
+**Seasons:** summer is `cherry.png` through `home-summer` (the mid green; the peach is to be
+the light one). Spring is the sibling `cherry-spring.png`: the same green with small five
+petal clusters (a plus of petals round a darker heart, some with diagonal petals) on a jittered
+3 by 3 lattice, petals `root` 3 to 5 by the zone's light and `linen` 3 on the lit tops, hearts a
+step darker; the deep pockets mostly stay green, about one cluster in twenty is skipped so green
+shows through. `bloom` is the buttercup yellow, so the pink is PT1b's `root` (a land ramp:
+unchanged in the `home` variants, a future region variant would recolour it). Fall is the
+sibling `cherry-fall.png`: 0 and 1 to `olive` 0, 2 to 4 `cloth` 0 to 2, 5 `cloth` 3, 6 `fruit`
+3. Each sibling has its own `-mass` and `-wood` layers. `materials.txt` gains
+`turf,meadow,olive,bark,root,linen`, `cloth,fruit,olive,bark` and `fruit,bark,turf,olive`.
+
+**Fruit:** `fruit-on-cherry.png`, 7 by 7: two dark red cherries (4 by 4 each, `fruit` 0
+outline, 2 body, 1 shade, a 4 fleck), the right in front, on a forked `bark` 1 stem with a
+`turf` 4 and olive leaf. Spots: (30, 26) on the right mass, (19, 8) on the top, (19, 39) on the
+low front (PT1b's, which still sit on the new crown); the first is used alone.
+
+**Judgement calls:** two fix rounds: the first draft's trunk was too pale and plugged into a
+flat crown bottom (fork lowered to y 61, bark darker), its crown read lime and as one cone
+(darker base, stronger dome light), its blossom too sparse (denser lattice, fuller clusters),
+and its leader glimpse a square block mid crown (dropped, a shape pass call).
+`review_ft1.py` gains the cherry's spots and reads a `<species>-spring.png` sibling for spring
+when there is one.
+
+**For the shape pass (FT3b):** the top tapers to a point at rows 2 to 4 (round it into two or
+three lumps, a few lit tips); the left side below the top mass and the bottom edge run straight
+for several pixels; the flare reads as a pale flat triangle (darker toes, notches between them);
+the fork's join to the crown is a flat line (let the leaves overlap the limbs); add a glimpse of
+the leader through the crown; a knot or bulge on the bow. The blossom is procedural speckle at
+8x: in FT3c the clusters should be hand placed with the leaves, clumped by mass. Fall's lit
+tops in `fruit` 3 are a little bright.
+
+Review: `art-source/build/review/ft3-cherry.png` (`review_ft1.py --species cherry`: the player,
+our summer oak, the finished apple and the cherry in spring, summer, fall and with three fruit
+at 4x; an 8x crop of the cherry crown beside the oak's; all at 1x on grass).
+
+## Package FT3b (2026-12-11): cherry shape pass
+
+The shape pass on the FT3 cherry, shape level only (no single leaves; FT3c draws them), judged
+at 8x against the oak and the finished apple. `art-source/plants/cherry.png`,
+`cherry-spring.png` and `cherry-fall.png` (and their `-mass`, `-wood` layers) are now the
+source; `cherry-seed.py` is frozen (it refuses to write over them; `--out` for a trial).
+
+**Method:** a scratch copy of the seed with new geometry (as FT2b, a script, not hand pixels),
+written once into the three pictures so they share silhouette and trunk exactly.
+
+**Crown:** the box on a stick is gone. The silhouette is now the union of fifteen clumps with
+small bumps on their rims, so the outline is lobed all round with no straight runs: a tall
+rounded crown, widest about two thirds down (y 36 to 40), tapering up to a top of two rounded
+lumps (left the higher) with a small third in the dip, carved by three arcs so leaves cannot
+square them off. The underside is uneven: the left clumps hang to y 51, the right ones stop at
+about y 46. Sky holes inside the crown are closed. Cast shade between clumps is broken by noise
+so the masses part without a field of square holes.
+
+**Trunk:** taller below the crown (the crown lifted from y 52 to about 46 on the right). It
+leans left going up from a base at x 25 to an asymmetric fork at y 61: the main limb swings
+back right and up into the crown (its leader shows once through the crown at y 31 to 35), a
+thinner limb goes up left, a twig off the main limb to the right mass. A bulge with a knot on
+the right side at y 68; the lenticel bands kept. Three toes (a longer one left, a short right,
+a front stub), darker, with notches between them.
+
+**Colour (mass level):** summer to the apple's darker warm green: zone 5 now `turf` 3, the lit
+`turf` 4 tips only on the crown's upper left, no `turf` 5. Spring: the blossom clumped by a
+coarse noise over the lit masses (thinning toward the right), `linen` 2 for the pale pink,
+`linen` 3 on the lit top left, `root` 5 the mid pink, `linen` 1 the shade; green and olive
+pockets between. `root` 3 and 4 (the violet steps that read lilac) are no longer used. Fall:
+the deep red kept; the `fruit` 3 tops toned to `cloth` 3 except a few tips on the upper left.
+
+**Fruit:** spots unchanged, (30, 26), (19, 8), (19, 39); they still sit on lit lumps.
+
+**Judgement calls:** the palette has no true cherry pink (`root` leans violet, `linen` is
+dusty); the pass makes do with `linen` 2 and `root` 5 rather than appending a ramp. Fix
+rounds: the first reshape read as a wide dome with square top lumps (leaves past the mass
+squared them; the top arcs had cut the lower sides too), then too pale a spring.
+
+**Left over (FT3c):** the hand leaves and hand placed blossom clusters; `stamps/cherry.list`
+is stale (the FT3 crown) until `cherry-leaves.list` replaces it; the right masses' blossom is
+thin; the left limb is a 1 px line between crown and fork.
+
+Review: `art-source/build/review/ft3b-cherry.png` (`review_ft1.py --species cherry
+art-source/build/review/ft3b-cherry.png`).
+
+## Package FT3c (2026-12-11): cherry hand drawn leaves and pink ramp
+
+The cherry's leaves by the FT1e method in FT1f's warm colours, composited onto the FT3b picture
+(git `dcece4b8`): silhouette, the two top lumps, trunk and the leader glimpse unchanged.
+
+**Leaves:** `art-source/stamps/cherry-leaves.list` with the apple's library and its own
+placements. A scratch script drafted the back, rim and middle layers by FT1e's rules over eight
+masses (two top lumps, upper middle, left, centre, right, low left, low right), each with its own
+height bands and light (upper left of each mass lit, the crown lit toward the top left, darker
+going down), skipping middle leaves over FT3b's dark seams so the masses still part. Rim leaves
+on the underside hang inside the outline, so the right underside stays higher than the left.
+Pocket leaves went into 4 flat dark pockets; leaves changing two pixels or fewer were removed
+(39), leaving 101, plus three lit leaves set by hand under the fruit spots and 19 pointed tips
+along the top and sides. Cleanup: FT1d's orphan sweep (17 orphans, no lone holes), then the fall
+mapped again from the cleaned summer.
+
+**Fall:** `FALL_BY["cherry"]` in `leaves_hand.py`: steps 0 and 1 to `olive` 0, 2 to 4 `cloth` 0
+to 2, 5 `cloth` 3, 6 `fruit` 3. No leaf uses step 6, so five lit tips on the upper left were set
+to `fruit` 3 by hand (FT3b's few bright tips).
+
+**Pink ramp (owner ruling 2026-12-11):** `blossom`, letter `p`, entries 243 to 245, appended by
+the append only rule (`make_palette.py`, lock checked, no existing colour changed): `p0`
+`#e66594` the saturated cherry pink, `p1` `#faafc3` the light pink, `p2` `#ffe6ea` the near
+white highlight (hues 338 to 350, rose, not lilac or dusty). Core, never in a variant.
+`materials.txt` gains `turf,meadow,olive,bark,blossom`; the README ramp table lists it.
+`root` and `linen` are no longer used in the cherry.
+
+**Spring:** `cherry-spring.png` is the cleaned summer with 95 small blossoms (five shapes of 3
+to 5 px: light petals, a white highlight on the upper left, a saturated pink shade and heart)
+in 13 clumps placed by hand per mass, denser and lighter on the lit upper left, shaded (pink
+heart turns olive) low on the right; the thin right masses now carry clumps too. Each blossom
+casts an olive pixel under and right of it where it overlaps an earlier one, so they part as
+the leaves do; no petal sits on the outline, so the silhouette keeps its dark edge. Green
+leaves and olive pockets show between the clumps.
+
+**Limb:** the left limb between crown and fork (y 52 to 58) is now two pixels of bark (`bark`
+4 lit, 2 and 3 shade) inside its outline in all three pictures.
+
+**Fruit:** spots unchanged, (30, 26), (19, 8), (19, 39), each on a lit leaf (within half a
+step of the best lit spot nearby).
+
+**Files:** `plants/cherry.png`, `cherry-spring.png`, `cherry-fall.png`,
+`stamps/cherry-leaves.list`, `plants/leaves_hand.py`, the palette files and `materials.txt`.
+`stamps/cherry.list` is marked superseded (the frozen seed's input only); the `-mass` and
+`-wood` layers stay as FT3b left them.
+
+**Judgement:** beside the apple at 1x and 8x the leaves read one by one on the olive gaps with
+the apple's size and density; the crown reads more as one leafy mass than FT3b's lumps, as the
+apple does. Beside the Stardew cherry (look only) our spring is greener, by the ruling (green
+pockets between clumps), and a lighter pink. One fix round on the leaves (tone and density) and
+two on the blossom (coverage, then parting and the outline).
+
+**Left over:** the middle right of the summer crown is a little even in tone; the spring could
+take a few more clumps on the lower left if the owner wants it pinker; fallen petals under the
+tree are not drawn (not in scope).
+
+Review: `art-source/build/review/ft3c-cherry.png` (`review_ft1.py --species cherry
+art-source/build/review/ft3c-cherry.png`). The side by side with the Stardew cherry was looked at
+in the session scratchpad only.
+
+## Package FT3d (2026-12-11): cherry spring all blossom
+
+Owner ruling (2026-12-11): cherry blossom comes before the leaves, so the spring crown shows no
+green. Only `cherry-spring.png` changed; summer, fall, the trunk and the limbs are as FT3c left
+them, and the silhouette and every non green pixel are unchanged.
+
+**Method:** a scratch script replaced each of the 425 `turf` and `meadow` pixels. Each pixel's
+light is its old leaf step plus its place in the crown (lit upper left, darker low right). The
+gaps fill first: `p0` where lit, `cloth` 2 (a dark pink brown, the deep pink shade) in the
+middle tones, `olive` 0 deep in the underside. Small blossoms then sit on a staggered three
+pixel lattice inside the old leaf area: a plus of `p1` petals with `p2` on the top and left arms
+where lit, a `p0` heart in the shade, and `p0` petals with a `cloth` 2 heart on the shaded
+underside, so flowers read one by one on the darker gaps. FT3c's hand placed blossoms stay.
+
+**Check:** `px lint` shows bark, cloth, olive and blossom only (no `turf` or `meadow` pixel);
+`materials.txt` gains `olive,bark,blossom,cloth` so the cloth shade is not read as an edge.
+`px check-all` clean.
+
+**Left over:** the lattice is regular in places on the lower left; a hand pass could break it
+up if the owner wants. Fallen petals are still not drawn.
+
+Review: `art-source/build/review/ft3d-cherry.png` (`review_ft1.py --species cherry
+art-source/build/review/ft3d-cherry.png`).
+
+## Package FT4 (2026-12-11): orange tree finish, structure pass
+
+The fourth fruit tree, structure pass only (cut short at the session's end after two fix
+rounds); a px shape pass (FT4b) and hand drawn leaves (FT4c) follow.
+
+**Method:** `art-source/plants/orange-seed.py`, by the cherry's method, with FT3's lesson
+applied from the start: the crown is not read off the PT1b grid (its right side runs straight)
+but is the union of eleven clumps with bumps all round their rims (top mass three clumps, right
+three, left three, a low front lobe two), PT1b's ball scaled to the apple's crown size, sky
+holes filled. The underside is uneven: the left mass hangs to about y 46, the right stops near
+y 41. Leaves: the apple's small tufts reused (`stamps/orange.list`, no new stamps; an orange's
+leaves are small, glossy and dense). Colour: FT1f's warm set a step darker (`DARK`: olive gaps
+and outline, `turf` 1 and 2, `meadow` 1, `turf` 3, lit tips `turf` 4), so it reads darker and a
+little bluer than the apple.
+
+**Trunk:** long; it bows left low down and comes back right (apple right, apricot left, cherry
+bows right). Asymmetric fork: the right limb parts low (y 58), the leader and the left limb at
+y 53, a twig into the left mass. Smooth grey brown bark with short fissure strokes and a knot
+on the left of the bow at (21, 64). Three darker toes, a long one right behind, a short left, a
+front stub, notched between.
+
+**Seasons:** spring is `orange.png` on `home` (also the fruit view, PT1b). Summer is the
+sibling `orange-summer.png`: the same crown with 31 small white star flowers (a plus of `linen`
+4 lit and `linen` 3 shaded petals round a `bloom` 2 or `gold` 2 eye) in ten clumps by mass,
+denser on the lit upper left, an olive pixel under each so they part, none on the outline. Fall
+is the sibling `orange-fall.png`, pale yellowing: steps 2 and 3 stay `turf` 2 and 3, 4 to 6
+`gold` 2 to 4 (`FALL_BY["orange"]` in `leaves_hand.py`). `materials.txt` gains
+`turf,meadow,olive,bark,linen,bloom,gold`, `turf,gold,olive,bark` and `amber,bark,olive,turf`.
+
+**Fruit:** `fruit-on-orange.png`, 6 by 7, the apple's layout on `amber` (outline 0, body 3,
+shade 2, a 4 fleck), a bark stem and a dark leaf. Spots PT1b's (16, 9), (33, 22), (10, 26),
+which sit on the new crown's lit top, right and left masses. `review_ft1.py` gains the orange's
+spots and reads a `<species>-summer.png` sibling for the summer look (the fruit view keeps the
+plain crown).
+
+**Fix rounds:** the first draft read as a lollipop on a stick (crown too small, long bare
+limbs): the clumps scaled up and the fork raised; then the right low clump raised for the
+uneven underside and deeper seams between masses.
+
+**For the shape pass (FT4b):** the three masses still part weakly at 1x (one ball with
+speckle): deepen the seams between top, left and right; the limbs between crown and fork are
+long and thin, thicken them a little and let leaves overlap them; the knot reads as a hole,
+soften it; the fissures read as dashes; check the outline for short straight runs on the upper
+right. For FT4c: `leaves_hand.py` writes leaves in `WARM`, so the orange needs a darker per
+species map there (as `DARK` here); blossom to be hand placed with the leaves; fall's lit gold
+may want one step paler.
+
+Review: `art-source/build/review/ft4-orange.png` (`review_ft1.py --species orange`).
