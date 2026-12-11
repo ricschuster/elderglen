@@ -1,0 +1,326 @@
+# Pomegranate crown, hand drawn leaves (Package FT6c, note 115, 2026-12-11; the FT1e method
+# with the FT5e random placement). Base: the FT6b picture (git 7395c10e,
+# plants/pomegranate.png), the low shrub of five masses. Read by
+# art-source/plants/leaves_hand.py (GREEN_BY, SUMMER_BY and FALL_BY "pomegranate").
+#
+# 1. The library: "leaf <name>" then its grid (. empty, o dark edge, m body, h highlight),
+#    ended by a blank line. Small narrow glossy leaves after the FT6 stamps
+#    (stamps/pomegranate-*): 2 to 3 px wide and 3 to 5 long, the highlight on the tip and
+#    the upper edge (the gloss). u and u4 (standing up), ul, ur (up and out), l, r (out to
+#    the side), dl, dr (drooping out), d and d5 (hanging), s a small filler. No V pair (FT6's
+#    `-v` would read as a chevron).
+# 2. Placements: "<leaf> <cx> <cy> <tone>", the centre in the 48 by 80 cell, back first.
+#    Tones D (1, 2, 3), S (2, 3, 4), M (2, 4, 5), L (3, 4, 5), B (4, 5, 6) as leaf steps,
+#    from FT6b's mass shading (so the five masses stay lumps of one shrub). Not a pattern:
+#    centres scattered at random spacing (no rows), each leaf's angle picked at random
+#    within its band (up and out on top, out or any way in the middle, hanging below), not
+#    mirrored by side; rim leaves at irregular steps; then pocket leaves in 3 by 3 and
+#    2 by 2 dark pockets (not in the deepest partings between masses). The last nine sit
+#    round the three fruit spots. "tip <x> <y>" a spike pixel past the rim (two a tip).
+
+leaf u
+.h.
+hhm
+hmo
+.mo
+.o.
+
+leaf u4
+.h.
+hmm
+.mo
+
+leaf ul
+hh..
+hhm.
+.mmo
+..o.
+
+leaf ur
+..hh
+.hhm
+hmo.
+.o..
+
+leaf l
+hhh..
+.mmmo
+..oo.
+
+leaf r
+..hhh
+ommm.
+.oo..
+
+leaf dl
+..hh
+.hmo
+hmo.
+mo..
+
+leaf dr
+hh..
+ohm.
+.ohm
+..om
+
+leaf d
+hh.
+hmm
+.mo
+.m.
+
+leaf d5
+hh.
+hmm
+hmo
+.mo
+.m.
+
+leaf s
+hh
+mo
+
+d5 42 48 D
+d 26 55 D
+ur 37 43 D
+u 43 42 D
+r 40 43 D
+dr 46 54 D
+d 2 58 D
+dl 16 65 D
+d5 28 61 D
+d 43 58 D
+ul 18 36 D
+u 17 19 D
+d 42 62 D
+dr 36 57 D
+ur 41 38 D
+ul 2 41 D
+ul 4 49 L
+ul 6 43 D
+dr 6 65 D
+ul 25 18 D
+ur 44 45 D
+d 3 55 D
+d 1 62 D
+d5 14 62 D
+ur 44 53 D
+r 46 42 D
+u 45 39 D
+d5 13 58 S
+ul 6 33 D
+u 38 45 D
+u 25 42 L
+ul 16 24 B
+dl 37 38 D
+dl 32 55 D
+dr 34 38 M
+dl 11 58 L
+d5 42 54 D
+dr 22 59 D
+ur 21 39 D
+dr 29 52 M
+d 39 54 S
+d 16 58 D
+ur 32 31 L
+ur 34 24 S
+ur 41 31 D
+d 40 49 S
+ul 8 29 D
+ur 29 39 D
+u4 34 44 D
+ul 8 31 B
+d5 7 53 M
+d 12 54 S
+ul 4 36 D
+dl 39 47 S
+dr 2 51 S
+d 39 57 D
+d 12 60 S
+u4 16 40 S
+dl 24 50 D
+ur 24 46 L
+ul 23 40 S
+ul 25 28 S
+u 34 33 M
+u 18 19 S
+dl 26 48 D
+u4 25 32 S
+dr 10 63 D
+u 26 19 M
+dl 7 45 L
+d 28 57 D
+dr 9 57 L
+u 23 30 D
+r 35 40 D
+ur 30 24 M
+dr 38 60 D
+dr 25 56 D
+dl 20 34 S
+ur 40 34 D
+d5 25 38 D
+dl 7 60 S
+l 12 51 S
+dr 4 47 D
+ul 16 49 L
+r 33 42 S
+ul 12 28 M
+ur 38 30 D
+d5 37 52 D
+u 34 29 B
+ul 13 24 S
+l 11 40 L
+dr 18 54 L
+d 37 56 S
+ur 31 43 D
+dr 31 51 M
+ul 13 45 B
+dl 6 49 B
+u4 14 36 B
+u4 15 29 B
+u 28 31 B
+d 15 48 B
+r 23 25 B
+d5 35 49 B
+l 17 44 B
+ul 21 43 B
+ul 33 39 B
+u 17 32 B
+ul 14 31 B
+dl 8 56 B
+u 8 35 B
+u4 27 35 B
+dr 22 46 B
+ul 14 26 B
+dl 24 41 B
+ul 5 39 B
+u 19 20 B
+dr 5 58 B
+d 19 52 B
+u4 7 46 B
+ul 19 27 B
+ul 11 35 B
+u 10 37 B
+r 30 34 B
+u 29 28 B
+ul 27 21 B
+dr 16 55 B
+dr 32 49 B
+ur 10 47 B
+u4 16 24 B
+ul 18 23 B
+ul 11 29 B
+u4 25 24 B
+u 21 22 B
+ur 31 30 B
+u4 30 25 B
+ul 15 33 B
+d 38 48 B
+ul 12 49 B
+ur 40 30 D
+u4 11 25 S
+dr 9 66 D
+ur 37 25 D
+u 24 19 L
+d5 35 62 D
+d5 3 52 S
+dl 5 45 S
+dl 15 64 D
+dr 26 62 D
+r 43 38 D
+ul 20 17 D
+ul 16 21 S
+l 3 37 D
+ur 30 20 D
+l 4 56 S
+dr 40 65 D
+dl 6 33 S
+ur 44 50 D
+dl 32 58 D
+d5 18 60 D
+d5 44 61 D
+u 33 24 L
+d5 5 64 D
+s 21 19 M
+s 29 22 S
+s 35 27 M
+s 22 28 M
+s 18 29 M
+s 10 30 M
+s 25 31 S
+s 37 32 S
+s 23 33 S
+s 13 34 M
+s 5 36 M
+s 40 36 S
+s 13 38 M
+s 27 39 S
+s 8 41 S
+s 15 41 S
+s 23 44 M
+s 32 44 S
+s 36 46 S
+s 18 47 M
+s 29 47 S
+s 21 49 M
+s 27 49 S
+s 6 51 M
+s 25 51 S
+s 11 52 S
+s 40 52 M
+s 35 53 S
+s 21 54 S
+s 44 55 S
+s 23 56 S
+s 34 58 S
+s 4 59 S
+s 26 59 S
+s 10 60 S
+s 21 60 S
+s 37 27 S
+s 20 29 S
+s 12 31 M
+s 9 32 M
+s 39 32 M
+s 22 35 S
+s 5 38 M
+s 29 40 S
+s 10 41 S
+s 13 42 S
+s 8 51 M
+s 11 54 M
+s 4 61 S
+u 19 26 L
+ur 23 26 L
+s 21 23 B
+dr 33 50 L
+dl 37 49 L
+s 34 46 B
+d5 9 46 L
+dl 13 47 L
+s 12 44 B
+tip 7 26
+tip 7 25
+tip 4 30
+tip 4 29
+tip 26 16
+tip 26 15
+tip 44 35
+tip 45 35
+tip 1 37
+tip 0 37
+tip 41 27
+tip 41 26
+tip 1 46
+tip 0 46
+tip 13 22
+tip 13 21
+tip 19 14
+tip 19 13
+tip 31 17
+tip 31 16
+tip 45 47
+tip 45 46
+tip 36 23
+tip 36 22

@@ -21,6 +21,8 @@ after the px cleanup that follows, so this refuses to write over them without --
         the orange writes its greens in `DARK`, GREEN_BY)
     python3 art-source/plants/leaves_hand.py peach --base <ft5d.png> (FT5e, git c9dd3ac0;
         GREEN_BY the spring, SUMMER_BY writes peach-summer.png, FALL_BY and FALL_TIPS)
+    python3 art-source/plants/leaves_hand.py pomegranate --base <ft6b.png> (FT6c, git 7395c10e;
+        GREEN_BY, SUMMER_BY and FALL_BY; the sucker's tuft is restored from the base by hand)
 """
 import argparse
 import os
@@ -50,10 +52,17 @@ GREEN_BY = {"orange": {0: ("olive", 0), 1: ("olive", 0), 2: ("turf", 1), 3: ("tu
             # green (the soft `meadow` 3 to 5 of `home`, no `turf` 5, which read lime); its
             # summer is SUMMER_BY
             "peach": {0: ("olive", 0), 1: ("olive", 0), 2: ("turf", 2), 3: ("meadow", 3),
-                      4: ("turf", 4), 5: ("meadow", 4), 6: ("meadow", 5)}}
+                      4: ("turf", 4), 5: ("meadow", 4), 6: ("meadow", 5)},
+            # FT6c: the pomegranate keeps FT6b's spring (`WARM`, step 6 on `turf` 4, the
+            # `turf` 5 crest read lime); its summer is SUMMER_BY
+            "pomegranate": {**WARM, 6: ("turf", 4)}}
 # FT5e: a species whose summer is its own recolour writes <species>-summer.png in this map
 # (the peach: FT5c's deeper warm green near the apple, `WARM` with step 6 on `turf` 4)
-SUMMER_BY = {"peach": {**WARM, 6: ("turf", 4)}}
+SUMMER_BY = {"peach": {**WARM, 6: ("turf", 4)},
+             # FT6c: FT6b's deeper warm yellow green (`meadow` 0 and 1 stay warm dark greens
+             # on `home-summer`, `leaf` 4 and 5 keep their hue there)
+             "pomegranate": {0: ("olive", 0), 1: ("olive", 0), 2: ("meadow", 0),
+                             3: ("meadow", 1), 4: ("leaf", 4), 5: ("leaf", 4), 6: ("leaf", 5)}}
 # the fall: FT1's gold map with the gaps and the outline on the olive as well (FT1f)
 FALL = {0: ("olive", 0), 1: ("olive", 0), 2: ("gold", 1), 3: ("gold", 2), 4: ("bloom", 1),
         5: ("gold", 3), 6: ("gold", 4)}
@@ -68,7 +77,11 @@ FALL_BY = {"apricot": {0: ("olive", 0), 1: ("olive", 0), 2: ("amber", 1), 3: ("a
                       4: ("gold", 2), 5: ("gold", 3), 6: ("gold", 4)},
            # FT5c: the peach's red (FT5b): cloth on the olive, the brightest on `fruit` 3
            "peach": {0: ("olive", 0), 1: ("olive", 0), 2: ("cloth", 0), 3: ("cloth", 1),
-                     4: ("cloth", 2), 5: ("cloth", 3), 6: ("fruit", 3)}}
+                     4: ("cloth", 2), 5: ("cloth", 3), 6: ("fruit", 3)},
+           # FT6c: the pomegranate's gold orange (FT6, FT6b): `amber` in the shade, `gold`
+           # on the lit leaves
+           "pomegranate": {0: ("olive", 0), 1: ("olive", 0), 2: ("amber", 1), 3: ("amber", 2),
+                           4: ("gold", 2), 5: ("amber", 3), 6: ("gold", 3)}}
 # FT5c: lit tips only on the upper right (the peach's top mass, which its lean puts there):
 # the brightest step inside the box (x0, x1, y0, y1) takes this colour in the fall
 # (FT5e: the FT5d crown's top mass, a little right of the middle)
