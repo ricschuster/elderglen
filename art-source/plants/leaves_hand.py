@@ -1,0 +1,141 @@
+"""Hand drawn leaves on a fruit tree crown (Package FT1d, note 115, 2026-12-11).
+
+Composites a hand authored leaf list (stamps/<species>-leaves.list: a small library of leaf
+grids and a placement for each leaf, back layer first) onto a base picture that holds the
+crown's silhouette and the wood (for the apple the FT1b picture, git 977ed2e1). The wood
+(bark pixels of the base) is kept as it is; the crown is filled with the gap tone, the leaves
+are drawn in list order with a cast shade under each, tips may stand up to three pixels past
+the silhouette (a saw toothed outline), lone tip pixels are dropped, then the hand placed tips,
+the outline and the branch bits. Writes
+plants/<species>.png and plants/<species>-fall.png (FT1's fall map). The PNGs are the source
+after the px cleanup that follows, so this refuses to write over them without --force;
+--out <dir> writes a trial elsewhere.
+
+    python3 art-source/plants/leaves_hand.py apple --base <ft1b.png> [--out dir] [--force]
+"""
+import argparse
+import os
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+A = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(A, "tools"))
+import px  # noqa: E402
+
+I = px.INDEX_OF
+TONES = {  # o (dark edge), m (body), h (highlight) as `leaf` steps
+    "D": (1, 2, 3), "S": (2, 3, 4), "M": (2, 4, 5), "L": (3, 4, 5), "B": (4, 5, 6)}
+GAP = 1  # the tone between leaves
+REACH = 3  # how far a tip may stand past the silhouette
+FALL = {0: ("bark", 0), 1: ("gold", 0), 2: ("gold", 1), 3: ("gold", 2), 4: ("bloom", 1),
+        5: ("gold", 3), 6: ("gold", 4)}  # FT1's map
+
+
+def read_list(path):
+    leaves, places, bark, tips = {}, [], [], []
+    lines = open(path).read().split("\n")
+    k = 0
+    while k < len(lines):
+        ln = lines[k].strip()
+        k += 1
+        if not ln or ln.startswith("#"):
+            continue
+        p = ln.split()
+        if p[0] == "leaf":
+            rows = []
+            while k < len(lines) and lines[k].strip():
+                rows.append(lines[k].strip())
+                k += 1
+            leaves[p[1]] = rows
+        elif p[0] == "tip":
+            tips.append((int(p[1]), int(p[2])))
+        elif p[0] == "bark":
+            bark.append((int(p[1]), int(p[2]), int(p[3])))
+        else:
+            places.append((p[0], int(p[1]), int(p[2]), p[3]))
+    return leaves, places, bark, tips
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("species")
+    ap.add_argument("--base", required=True)
+    ap.add_argument("--out")
+    ap.add_argument("--force", action="store_true")
+    a = ap.parse_args()
+    out_dir = a.out or HERE
+    out = os.path.join(out_dir, f"{a.species}.png")
+    if not a.out and os.path.exists(out) and not a.force:
+        sys.exit(f"{out} is the source now (px cleanup after FT1d); --force or --out")
+    base = px.read_indexed(a.base)
+    leaves, places, bark, tips = read_list(os.path.join(A, "stamps", f"{a.species}-leaves.list"))
+    is_bark = np.isin(base, [I[("bark", s)] for s in range(7)])
+    crown = (base != 0) & ~is_bark
+    h, w = base.shape
+    near = np.zeros_like(crown)
+    ys, xs = np.nonzero(crown)
+    for y, x in zip(ys, xs):
+        near[max(0, y - REACH):y + REACH + 1, max(0, x - REACH):x + REACH + 1] = True
+    low = crown.nonzero()[0].max()
+    near[low + 1:, :] = False
+    near &= ~is_bark
+    step = np.full(base.shape, -1)
+    step[crown] = GAP
+    for name, cx, cy, tone in places:
+        g = leaves[name]
+        o, m, hi = TONES[tone]
+        x0, y0 = cx - len(g[0]) // 2, cy - len(g) // 2
+        for dy, row in enumerate(g):
+            for dx, ch in enumerate(row):
+                x, y = x0 + dx, y0 + dy
+                if ch == "." or not (0 <= x < w and 0 <= y < h) or not near[y, x]:
+                    continue
+                step[y, x] = {"o": o, "m": m, "h": hi}[ch]
+        # its cast shade: the pixel under each leaf pixel, outside the leaf, a step below
+        # the dark edge, so each leaf parts from the ones drawn before it
+        for dy, row in enumerate(g):
+            for dx, ch in enumerate(row):
+                below = g[dy + 1][dx] if dy + 1 < len(g) else "."
+                x, y = x0 + dx, y0 + dy + 1
+                if ch != "." and below == "." and 0 <= x < w and 0 <= y < h and crown[y, x]:
+                    step[y, x] = GAP
+    # lone tip pixels past the silhouette: fewer than two filled four neighbours
+    for _ in range(2):
+        filled = step >= 0
+        for y, x in zip(*np.nonzero(filled & ~crown)):
+            n = sum(filled[y + dy, x + dx] for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                    if 0 <= y + dy < h and 0 <= x + dx < w)
+            if n < 2:
+                step[y, x] = -1
+    for x, y in tips:  # joined to the crown by an edge, not a corner alone
+        f = step >= 0
+        if not any(0 <= y + dy < h and 0 <= x + dx < w and f[y + dy, x + dx]
+                   for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            step[y, x + (1 if x < w // 2 else -1)] = 2
+        step[y, x] = 2
+    filled = (step >= 0) | is_bark
+    res = np.zeros_like(base)
+    for s in range(7):
+        res[step == s] = I[("leaf", s)]
+    for y, x in zip(*np.nonzero(step >= 0)):
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            yy, xx = y + dy, x + dx
+            if not (0 <= yy < h and 0 <= xx < w) or not filled[yy, xx]:
+                res[y, x] = I[("leaf", 0)]
+                break
+    res[is_bark] = base[is_bark]
+    for x, y, s in bark:
+        res[y, x] = I[("bark", s)]
+    fall = res.copy()
+    for s, (ramp, st) in FALL.items():
+        fall[res == I[("leaf", s)]] = I[(ramp, st)]
+    os.makedirs(out_dir, exist_ok=True)
+    px.write_indexed(res, out)
+    px.write_indexed(fall, os.path.join(out_dir, f"{a.species}-fall.png"))
+    print("wrote", out, "and its -fall", len(places), "leaves")
+
+
+if __name__ == "__main__":
+    main()

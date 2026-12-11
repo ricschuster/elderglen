@@ -14,6 +14,8 @@
 # apple-fall.png, which are the source now; do not rerun this over them (--out for trials).
 # FT1c (2026-12-11) rebuilt the crown's leaves in those PNGs the Stardew way (pointed leaves,
 # the apricot's method); the fruit spots moved to (31, 18), (7, 20), (19, 35) (review_ft1.py).
+# FT1d (2026-12-11) redrew the crown with hand drawn leaves over the FT1b picture
+# (stamps/apple-leaves.list by plants/leaves_hand.py, then a px cleanup); the spots stay.
 #
 # Method as the growable oak (objects/legacy/oak-grown-seed.py, whose helpers are copied
 # here): the wood layer, then the crown from the mass map with the stamp list read as steps

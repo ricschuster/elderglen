@@ -220,7 +220,10 @@ The fruit tree round, Package FT1 (note 115), adds `plants/apple` (48 by 80, anc
 the grown apple, structure pass, on `bark` and `leaf`, seeded by `plants/apple-seed.py` (same
 `--force` and `--out`) by the growable oak's method from the PT1b apple silhouette, with small
 leaf stamps `apple-a`, `apple-b`, `apple-c` (`stamps/apple.list`), a fall sibling `apple-fall`
-on `gold`, `bloom` and `bark`, and the fruit `plants/fruit-on-apple`.
+on `gold`, `bloom` and `bark`, and the fruit `plants/fruit-on-apple`. Package FT1d redraws its
+crown with hand drawn leaves: a leaf library and a hand placed leaf list in
+`stamps/apple-leaves.list`, composited by `plants/leaves_hand.py` (same `--force` and `--out`,
+the method the other fruit trees copy), then a px cleanup of the PNG.
 Package FT2 adds `plants/apricot` (48 by 80, anchor (24, 79)), the grown apricot, structure
 pass, seeded by `plants/apricot-seed.py`: the airy crown of separate masses on drawn limbs, with
 pointed leaf stamps in seven orientations `apricot-d`, `-dr`, `-dl`, `-r`, `-l`, `-ur`, `-ul`
