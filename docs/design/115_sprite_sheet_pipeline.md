@@ -4206,3 +4206,41 @@ keeps it apart. Two look and fix cycles (the hole, the pad corners).
 Review: `art-source/build/review/id9-batch5.png` (the c14 keg, the player and the five at 8x on a
 light floor, then at 3x, then at 1x on grass and on a wood floor; every sprite on the game's
 ground shadow).
+
+## Package ID9b (2026-12-11): decor batch 5 review and fixes
+
+An independent strict review of ID9 at 8x, 3x and 1x on grass and on a wood floor, against the
+c14 keg and the batch 1 to 4 decor, with the owner's reference screenshots as look only (ADR
+0002). One fix round in `hand_id9.py`, one confirming look and a carpet trial. Heights, cells,
+silhouettes and feet kept (43, 26, 31); the dark variants still share their grids.
+
+- Bird house box: confirmed flat. The honey square read as one board with a hole. Now three
+  vertical boards (lit edge, mid, a darker seam; the right board in shade), a lit sill under the
+  hole that stands a pixel proud of each side with its shadow on the boards below, and the
+  boards' foot in shade. The hole kept its 4 px shape, but its four corners went to the darkest
+  wood (`amber` 1), which rounds it off: no longer a cross at 8x, a round hole at 3x and 1x. The
+  sill replaced the perch peg, which was a brown blob on the honey boards.
+- Clay roof: confirmed. `roof` reads pink and muted beside the reference's warm tiles. The clay
+  key (bird house and doghouse) is now `fruit` 4 to 0, the tile ramp the machines already use
+  (`draw_machines.TILE`, `hand_ir15a4.py` maps `roof` to `fruit`). No new colours. It reads as
+  warm red clay at every scale and stays clear of the honey walls.
+- Dark doghouse door: confirmed, the door sat on the dark bark. The door (both doghouses) now has
+  a lit frame (`H`: a head over the arch and two jambs), an opening dark through with the outline
+  merged into it, the floor inside lit low right in `timber` 1 for depth, and a lit threshold.
+  On the honey doghouse the frame is quiet (the walls are already light); the dark opening carries
+  it.
+- Cat tree cubby and pads: confirmed. The cubby has a lit top row, a front face of `c` with light
+  and dark nap specks and a shaded right side, a 5 px round hole with a dark back wall, the
+  carpet floor inside lit low right, and a lit lip under it. The pads got more and darker nap
+  specks in each row. The posts took a sisal rope wrap (new keys `S s u` on `thatch` 6 to 4,
+  alternating rows, the same beige on both trees), six rows on each post with wood above and
+  below; it reads as rope at 3x and as a light band at 1x.
+- Grey carpet: checked. With the nap and the rounded pads, the pads read as felt; the cubby box is
+  the closest to a stone block. Tried `wool` one step lighter and `limewash`: both lose the dark
+  variant's contrast with the cream tree at 1x, and `limewash` puts a purple floor in the hole.
+  Kept `wool` 4 to 1, the ID1 steps.
+
+Left: the honey doghouse's door frame is barely visible at 1x (fine, the opening reads). If the
+owner sees the grey cubby as stone, the next step is a warmer grey or a fuzzy edge pixel on the
+cubby top. Sheet diff against HEAD: only the five ID9 cells. Review:
+`art-source/build/review/id9-batch5.png`.
