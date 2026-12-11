@@ -4274,3 +4274,54 @@ a seed packet, four growth stages (small sprout, a taller sapling, a leafy sapli
 tree), the grown tree with three fruit, and a strip of the grown tree in the four seasons, each
 48x80 at 1x (3 tiles wide, 5 tall) on one tile. The tea bush images are about 3x of a 16x24
 bush: three growth stages and a bearing look with pale fresh leaves on top.
+
+## Package PT1 (2026-12-11): fruit tree and tea bush shapes
+
+A shape round before any finish work, in the ID1 method: the fruit tree growth stages, the grown
+tree in four seasons, the six fruits and the tea bush as blockouts, judged in one look. Each is a
+hand drawn character grid in `art-source/plants/shapes_pt1.py`, with a closed `timber` 0
+outline, three flat tones per material, light from the top left, and no texture yet. The script
+writes only the review image; `art/nature/nature-plants` keeps the placeholders until the finish
+passes.
+
+References: the owner's saved Fruit Trees and Tea Bush wiki pages (look only, nothing copied,
+sampled or traced, ADR 0002), for proportions, the stage progression and silhouettes. The grown
+tree stands with our version 10 oak (scale beside it in every review row), not with Stardew's
+tree. Stages follow the game: `stageOf` in `src/core/fruittrees.ts` shows `fruit-tree-0` to
+`-4` (7 days each, grown at 28); the tea bush has stages 0 to 2 (10 days each, mature at 20)
+and a bearing look.
+
+| Piece | Cell | Height (px) | Idea |
+| --- | --- | --- | --- |
+| fruit-tree-0 | 16x32 | 6 | a sprout: a stem and two first leaves |
+| fruit-tree-1 | 16x32 | 14 | a sapling: a thin stem, a small leaf tuft and one side leaf |
+| fruit-tree-2 | 16x32 | 22 | a leafy sapling: two side shoots and a top tuft |
+| fruit-tree-3 | 32x48 | 37 | a young tree: an open crown of five leaf clumps on bare limbs |
+| fruit-tree-4 (spring, summer, fall) | 48x80 | 60 | one round scalloped crown (44 wide) of leaf clumps on a short trunk with a root flare; season tones only: fresh green, deep green, yellowing gold |
+| fruit-tree-4 winter | 48x80 | 60 | its own grid: the same trunk, three bare limbs, two side branches and forked twigs |
+| fruit-on-apple | 6x7 | 7 | round red, a stem and a leaf |
+| fruit-on-apricot | 6x6 | 6 | small, pale yellow orange, a short stem |
+| fruit-on-cherry | 7x7 | 7 | a dark red pair on a forked stem |
+| fruit-on-orange | 7x7 | 7 | larger, round orange, a leaf on top |
+| fruit-on-peach | 6x6 | 6 | rosy, a crease and a leaf |
+| fruit-on-pomegranate | 7x7 | 7 | deep red, a little crown on top |
+| tea-bush-0 | 16x32 | 7 | a cutting: a small tuft of dark blue green leaves |
+| tea-bush-1 | 16x32 | 12 | a young bush of three clumps |
+| tea-bush-2 | 16x32 | 19 | grown: a round dense bush the width of its tile |
+| tea-bush-bearing | 16x32 | 21 | the grown bush with pale fresh leaf tips standing on top |
+
+Species call: one tree for all six species; only the fruit tells them apart. The references
+give cherry a pink crown and pomegranate an orange one, but the rulings say green in spring and
+summer, so a species crown would fight the season looks; the fruit (shown on the crown up to
+three, at three fixed spots) carries the species. The tea bush uses the darker blue green `crop`
+ramp so it never reads as a fruit tree sapling.
+
+For the finish pass: a fruit is one small sprite drawn at up to three fixed spots on the grown
+crown (`FRUIT_SPOTS`), so `fruit-on-<id>` becomes one fruit, not a whole tree overlay. The young
+stages are one look for all seasons. The review shadow uses a 16 px foot for the grown tree and
+the oak (the game draws fruit trees with a 10 px foot).
+
+Review: `art-source/build/review/pt1-shapes.png` (four rows at 4x on a light floor: growth
+stages, the four seasons, fruit on the crown with 1 and 3 and the six fruits, the tea bush; each
+row starts with the player and our grown summer oak, every piece named; then everything at 1x
+on grass, and the six fruits at 8x; the game's ground shadow under every standing sprite).
