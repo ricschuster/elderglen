@@ -63,3 +63,7 @@ sage,cream
 sage,root
 sage,linen
 cream,root
+# The apple's fall crown (note 115, Package FT1): gold and bloom leaves, a bark outline.
+gold,bloom,bark
+# A fruit on its crown: the fruit, its bark stem and its leaf (fruit-on-apple).
+fruit,bark,leaf
