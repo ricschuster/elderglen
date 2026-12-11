@@ -5538,3 +5538,24 @@ art-source/build/review/ft6c-pomegranate.png`).
 
 **Owner look on the pomegranate (2026-12-11):** leaves and shape kept as they are, no flowers;
 wants a bit more colour difference between spring and summer (FT6d, colour only).
+
+## Package FT6d (2026-12-11): pomegranate season colours
+
+The owner's ruling on FT6c: leaves, shape and fall kept, no flowers; spring and summer further
+apart. Colour only: `GREEN_BY` and `SUMMER_BY` "pomegranate" in `leaves_hand.py` changed.
+**Method:** FT6c's cleaned step map recovered from its spring and summer pairs (each pair
+maps to one step), both pictures repainted from it; the step map of each new picture equals
+the old one, wood and every other pixel unchanged. `pomegranate-fall.png` untouched; apple,
+apricot, cherry, orange and peach rerun with the old and new script are byte identical.
+**Spring:** steps 2 to 6 on `meadow` 2, `turf` 3, `turf` 4, `meadow` 4, `meadow` 5, a
+fresher, lighter young green (FT6c's steps 2 and 3 were near one colour on `home`; no
+`turf` 5, which read lime). **Summer:** `meadow` 0, `lawn` 1, `meadow` 1, `leaf` 4, `leaf` 5
+on `home-summer`: deeper, warm in the mid tones (`meadow` 1 on step 4, the largest), and step
+6 a real highlight (FT6c gave 4 and 5 one colour). No khaki, no lime there.
+**Judgement:** at 1x side by side spring reads light and fresh, summer deep and warm green,
+clearly apart; beside the peach's summer the pomegranate summer is darker and warmer. Two
+looks: a first summer with `lawn` 2 and 3 on the lit steps read dusty khaki, so the lit steps
+went to `leaf` 4 and 5 and the warmth to the mid tones.
+
+Review: `art-source/build/review/ft6d-pomegranate.png` (`review_ft1.py --species pomegranate
+art-source/build/review/ft6d-pomegranate.png`).
