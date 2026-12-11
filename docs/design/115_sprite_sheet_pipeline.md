@@ -4076,3 +4076,86 @@ flame itself moves. The lamps and lanterns get the same: a small visible candle 
 through each opening (the gourd's mouth, the hollow lantern's moon, the keepsake's paper, the
 glass of both lamp posts), moving like the torch flame with swaying, licking tips, and the ID8f
 dips kept. The stills may change a little. Package ID8g.
+
+## Package ID8g (2026-12-10): a candle flame in the lamps and lanterns
+
+Owner ruling above: the five lamps and lanterns show a small candle flame through each opening,
+moving like the torch flame, with the ID8f dips kept. Built in the ID4a method: frame 0 is the new
+still, the other frames are hand typed rows over it (the lamps' frames typed as their glass
+window, the gourd's as its smile, the keepsake's as the paper round the flame, the hollow
+lantern's as the moon), plus whole-light dips along each piece's ramp. The frames live in
+`hand_id6.py` (lamps, gourd) and `hand_id8c.py` (keepsake, hollow); the review is the new
+`art-source/decor/hand_id8g.py`.
+
+**The flame (shared look).** A teardrop in the torch's flame colours: `%` (`wall` 5) edge and tip
+where there is room, `Y` (`bloom` 2) body, `@` (`gold` 4) core low in the flame, with a halo a step
+under the flame round it, so the flame is the brightest shape in its opening, not one more glow
+pixel. No red tips and no sparks (enclosed).
+
+- Wood lamp post: a flame 2 wide and 3 rows tall in the 4 wide glass, its tip leaning right, on a
+  2 px candle stub (`cream` 3 and 2) at the bottom of the glass. It leans left with its tip (and
+  from there licks up a row), stands back, licks straight up a row, leans right with the core
+  sliding right.
+- Iron lamp post: the same flame on a stub in the socket, its tip leaning left in the wider glass.
+  It leans right, licks up curling right, leans far left with the core sliding left.
+- Gourd lantern: the flame stands in the middle of an open smile, the core at the bottom, the tip
+  just under the upper lip. It leans left, leans right with the core sliding right, and flicks
+  tall and thin (the halo gone). The tip cannot lick above the lip; the eyes (thin 3 px arches)
+  are too small for a flame and only glow and dip with it.
+- Keepsake lantern: an upright flame shape glowing through the paper (tip, a 3 wide middle with
+  the core, narrowing to the wick), a halo round it on the paper. It leans left, leans right with
+  the core sliding, and stretches (the core lifting) and then licks a row higher.
+- Hollow lantern: the flame stands in the thick of the moon, its tip under the upper horn, the
+  core low. It leans right and from there licks up into the horn, ducks (the core lifting), and
+  leans its base left while the star flutters. The star (5 px) is too small for a flame; it keeps
+  its glow and dips with the flame.
+
+Every piece also has a dip (the whole light a step down, the core holding: the flame shrinks to its
+core) and a deep dip reached only through the dip (a low ember), as in ID8f.
+
+Asserts (`hand_id6.check_flame`, in place of `check_breaths` and `check_candle` for these five):
+frame 0 is the still; every pixel outside the opening never changes and the opening keeps its
+shape; in each window (the glass, the smile, the paper, the moon, the star) the flame is one
+connected mass and never goes out (a pixel at `Y` or above); no frame repeats; no pixel moves more
+than one ramp step from the frame before it in play order, the wrap included; 60 to 320 ms per
+played frame; a dip lasts at most 130 ms and the dips together at most a quarter of the loop; the
+still holds at least a quarter; nothing swells more than 4 steps above the still; no two of the
+nine light loops share an order or a loop length.
+
+| Piece | Frames | Play order | ms per played frame | Loop |
+| --- | --- | --- | --- | --- |
+| wood lamp post | 7 | 0 1 6 1 0 3 0 2 0 4 0 1 0 4 5 4 0 3 0 2 | 280 200 140 160 300 220 260 150 320 80 240 210 290 70 90 60 310 190 230 170 | 3970 ms |
+| iron lamp post | 6 | 0 3 0 1 0 2 0 4 5 4 0 1 0 3 0 2 0 4 | 300 210 260 230 280 140 250 90 70 80 320 200 270 180 300 150 240 100 | 3670 ms |
+| gourd lantern | 6 | 0 1 0 2 0 3 0 4 0 2 0 1 0 4 5 4 0 3 | 310 220 270 240 290 150 260 80 300 200 250 230 280 70 100 60 320 160 | 3790 ms |
+| keepsake lantern | 7 | 0 1 0 3 6 3 0 2 0 4 0 1 0 4 5 4 0 2 | 290 230 250 180 130 170 310 210 270 90 300 240 260 80 60 90 280 200 | 3640 ms |
+| hollow lantern | 7 | 0 2 0 1 6 1 0 4 0 3 0 1 0 4 5 4 0 2 0 3 | 300 200 260 190 140 170 280 90 310 220 250 180 290 70 100 60 270 210 240 160 | 3990 ms |
+
+The still sits between most frames (54 to 60% of each loop), so the flame sways out and back, as
+the torch's does but slower (140 to 320 ms against about 105 to 210); the dips are 60 to 100 ms.
+
+**Stills changed** (in `hand_id5.py` and `hand_id8.py`, characters kept: lamp glass `f g h`, lamp
+flame `Y @`, gourd face `y Y @`, keepsake paper `f g h` and glow `Y @`, hollow cut outs `y Y @`):
+
+- Both lamp posts: the glass one step darker (`f g h` now `wall` 2, 3, 4) so the flame shows
+  against it; a new flame edge `%` (`wall` 5); the glass's bottom row became a candle stub (`v V`,
+  `cream` 3 and 2).
+- Gourd lantern: the soft one-row smile became an open smile three rows deep (10, 8 and 4 px),
+  still toothless, its edge `y`, its inside `e` (`wall` 3, new in the key, the dim step of the
+  dips) behind the flame.
+- Keepsake lantern: the paper is `g` (`wall` 4) with the ribs a new `r` (`wall` 3) and a halo `h`
+  (`wall` 5) only round the flame (the bright paper rows were as bright as the flame); the plus
+  shaped glow became the flame.
+- Hollow lantern: the moon holds the flame and dims to `e` (`wall` 4, new in the key) at its horn
+  ends; the moon's and the star's shapes are unchanged.
+
+Export: `hand_id6.export_all` as before, now 54 cells. The 21 fire cells (torch, campfire, both
+braziers) are byte identical (diffed by name); every lamp and lantern cell changed or is new. In
+`art/placed/placed-decor-tall.png` only the five pieces' cells changed (diffed by name). The
+exported JSON is run through Prettier. In game nothing changed beyond the sheets and loop data.
+
+Review (`hand_id8g.py`): `art-source/build/review/id8g-flames.gif` (the player and the five at 4x
+on the light floor with ground shadows, then the torch to compare, each on its own tile phase at
+true timing, a 1x strip on grass, 10 s) and `art-source/build/review/id8g-flames-frames.png`
+(every frame at 8x, one row per piece, the torch last). One look and fix round: the gourd's mouth
+inside went from `wall` 4 to `wall` 3, as at `wall` 4 the flame hardly stood out from the mouth
+round it.
