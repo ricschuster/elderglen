@@ -9,6 +9,9 @@
 # -mass and -wood layers; the leaf placements stamps/cherry.list (the apricot's pointed leaf
 # stamps, reused); and the fruit plants/fruit-on-cherry.png (7 by 7, drawn at FRUIT_SPOTS).
 # Run once from the repo root: python3 art-source/plants/cherry-seed.py
+# Frozen after FT3b (note 115, Package FT3b): the shape pass reshaped the crown, trunk and
+# colours of cherry.png, cherry-spring.png and cherry-fall.png, which are now the source; do
+# not rerun this over them (--out for a trial only).
 # It refuses to write over plants/cherry.png (the PNG is the source once a later pass edits
 # it) unless --force; with --out <path> it writes a trial elsewhere (layers and fruit beside
 # it).
@@ -460,8 +463,8 @@ fruit = np.array([[I[FRUIT_KEY[ch]] if ch != "." else 0 for ch in r] for r in FR
 FRUIT_SPOTS = [(30, 26), (19, 8), (19, 39)]  # on lit lumps of the right, top and front masses
 
 if os.path.exists(OUT) and not FORCE and "--out" not in sys.argv:
-    raise SystemExit(f"{OUT} exists; the PNG is the source once a later pass edits it "
-                     "(--force to rewrite, --out for a trial)")
+    raise SystemExit(f"{OUT} exists; frozen after FT3b: the PNG is the source since the "
+                     "FT3b shape pass (--force would undo it; --out for a trial)")
 px.write_indexed(green, OUT)
 px.write_indexed(remap(mass, WARM), BASE + "-mass.png")
 px.write_indexed(wood_layer, BASE + "-wood.png")

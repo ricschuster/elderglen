@@ -4918,3 +4918,49 @@ tops in `fruit` 3 are a little bright.
 Review: `art-source/build/review/ft3-cherry.png` (`review_ft1.py --species cherry`: the player,
 our summer oak, the finished apple and the cherry in spring, summer, fall and with three fruit
 at 4x; an 8x crop of the cherry crown beside the oak's; all at 1x on grass).
+
+## Package FT3b (2026-12-11): cherry shape pass
+
+The shape pass on the FT3 cherry, shape level only (no single leaves; FT3c draws them), judged
+at 8x against the oak and the finished apple. `art-source/plants/cherry.png`,
+`cherry-spring.png` and `cherry-fall.png` (and their `-mass`, `-wood` layers) are now the
+source; `cherry-seed.py` is frozen (it refuses to write over them; `--out` for a trial).
+
+**Method:** a scratch copy of the seed with new geometry (as FT2b, a script, not hand pixels),
+written once into the three pictures so they share silhouette and trunk exactly.
+
+**Crown:** the box on a stick is gone. The silhouette is now the union of fifteen clumps with
+small bumps on their rims, so the outline is lobed all round with no straight runs: a tall
+rounded crown, widest about two thirds down (y 36 to 40), tapering up to a top of two rounded
+lumps (left the higher) with a small third in the dip, carved by three arcs so leaves cannot
+square them off. The underside is uneven: the left clumps hang to y 51, the right ones stop at
+about y 46. Sky holes inside the crown are closed. Cast shade between clumps is broken by noise
+so the masses part without a field of square holes.
+
+**Trunk:** taller below the crown (the crown lifted from y 52 to about 46 on the right). It
+leans left going up from a base at x 25 to an asymmetric fork at y 61: the main limb swings
+back right and up into the crown (its leader shows once through the crown at y 31 to 35), a
+thinner limb goes up left, a twig off the main limb to the right mass. A bulge with a knot on
+the right side at y 68; the lenticel bands kept. Three toes (a longer one left, a short right,
+a front stub), darker, with notches between them.
+
+**Colour (mass level):** summer to the apple's darker warm green: zone 5 now `turf` 3, the lit
+`turf` 4 tips only on the crown's upper left, no `turf` 5. Spring: the blossom clumped by a
+coarse noise over the lit masses (thinning toward the right), `linen` 2 for the pale pink,
+`linen` 3 on the lit top left, `root` 5 the mid pink, `linen` 1 the shade; green and olive
+pockets between. `root` 3 and 4 (the violet steps that read lilac) are no longer used. Fall:
+the deep red kept; the `fruit` 3 tops toned to `cloth` 3 except a few tips on the upper left.
+
+**Fruit:** spots unchanged, (30, 26), (19, 8), (19, 39); they still sit on lit lumps.
+
+**Judgement calls:** the palette has no true cherry pink (`root` leans violet, `linen` is
+dusty); the pass makes do with `linen` 2 and `root` 5 rather than appending a ramp. Fix
+rounds: the first reshape read as a wide dome with square top lumps (leaves past the mass
+squared them; the top arcs had cut the lower sides too), then too pale a spring.
+
+**Left over (FT3c):** the hand leaves and hand placed blossom clusters; `stamps/cherry.list`
+is stale (the FT3 crown) until `cherry-leaves.list` replaces it; the right masses' blossom is
+thin; the left limb is a 1 px line between crown and fork.
+
+Review: `art-source/build/review/ft3b-cherry.png` (`review_ft1.py --species cherry
+art-source/build/review/ft3b-cherry.png`).
