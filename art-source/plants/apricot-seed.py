@@ -11,6 +11,10 @@
 # Run once from the repo root: python3 art-source/plants/apricot-seed.py
 # It refuses to write over plants/apricot.png (the PNG is the source once a later pass edits
 # it) unless --force; with --out <path> it writes a trial elsewhere (layers beside it).
+# Frozen after FT2b (2026-12-11): the px shape pass redrew the trunk, limbs and root toes and
+# edited the masses in plants/apricot.png and apricot-fall.png, which are now the source (the
+# working layers stay as FT2 made them); the fruit spots moved to (32, 26), (4, 26), (14, 7)
+# (review_ft1.py).
 #
 # The apricot is the airy, open crown (owner's look on PT1): separate leaf masses at the limb
 # ends with sky between them and the limbs showing, nearer the ash's loose masses than the
@@ -472,7 +476,7 @@ fruit = np.array([[I[FRUIT_KEY[ch]] if ch != "." else 0 for ch in r] for r in FR
 FRUIT_SPOTS = [(34, 29), (8, 25), (19, 9)]  # on lit lumps of the right low, left and top masses
 
 if os.path.exists(OUT) and not FORCE and "--out" not in sys.argv:
-    raise SystemExit(f"{OUT} exists; the PNG is the source once a later pass edits it "
+    raise SystemExit(f"{OUT} exists; the seed is frozen after FT2b, the PNG is the source "
                      "(--force to rewrite, --out for a trial)")
 px.write_indexed(out, OUT)
 px.write_indexed(mass, BASE + "-mass.png")

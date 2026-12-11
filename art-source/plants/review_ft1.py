@@ -30,7 +30,7 @@ SRC = os.path.join(dt.ROOT, "art-source")
 REVIEW = os.path.join(SRC, "build", "review", "ft1-apple.png")
 FRUIT_SPOTS = {  # as each species' seed
     "apple": [(31, 18), (7, 20), (19, 35)],  # moved onto lit leaves in FT1c
-    "apricot": [(34, 29), (8, 25), (19, 9)],
+    "apricot": [(32, 26), (4, 26), (14, 7)],  # moved onto lit leaves in FT2b
 }
 DEFAULT_OUT = {"apricot": os.path.join(SRC, "build", "review", "ft2-apricot.png")}
 
