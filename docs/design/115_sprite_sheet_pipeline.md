@@ -5577,3 +5577,34 @@ on purpose.
 - **Fully bare:** no dead leaves hanging on (Stardew), no snow (PT1).
 - **Order:** the apple first (structure, then a shape pass), the owner's look, then the other
   species in batches by the approved method.
+
+## Package FT7 (2026-12-11): apple winter tree, structure pass
+
+The apple's own bare winter tree, by the winter rulings above; a px shape pass (FT7b) follows.
+
+**Method:** `art-source/plants/apple-winter-seed.py`. The source is `plants/apple.png`
+(`apple-wood.png` predates the FT1b trunk redraw): its bark from row 51 down is kept exactly,
+its leafy pixels are the crown outline to fill. Four main limbs make the vase, curves 5 then
+4 px wide with a closed bark 0 outline: the two visible limbs carried on (the left one out
+left, the right one through its glimpse), one from the crotch and one off the right limb.
+From each limb end and two low side buds, `objects/bare_tree.py`'s `Bare` forks branches
+3, 2, then 1 px wide towards the sky, forking a share of the way to the outline, so the tips
+reach the round 78 px silhouette evenly with sky between. No leaves, snow or fruit.
+
+**Files:** `plants/apple-winter.png` (48x80, anchor (24, 79), one tile base),
+`apple-winter-wood.png` and `apple-winter-mass.png` (the outer 1 px twigs, a leaf 4 mask, as
+the oak's). Deterministic (seed 11); it refuses to overwrite without `--force`, `--out` for a
+trial. Freeze it once FT7b edits the PNGs.
+
+**Judgement calls:** bark stays on the apple's own `bark` ramp, not the oak's pink `paint`:
+`home-winter` leaves bark unchanged, so the winter trunk grades exactly as the summer one. A
+3 px branch is bark 4, 3, 1 across (lit upper left), 2 px bark 3, 1, a twig bark 2; only the
+main limbs carry a bark 0 outline (an outline round 1 and 2 px branches filled the sky).
+Seed 11 of eight tried, for the clearest vase.
+
+**For the shape pass (FT7b):** the left limb and its first branch read as one long post; the
+top right twigs cross into a small scribble; diagonal twigs step as dashes; the low side buds
+barely show; the join where outlined limbs turn into unoutlined branches.
+
+Review: `art-source/build/review/ft7-apple-winter.png` (`review_ft1.py --winter --species
+apple`).
