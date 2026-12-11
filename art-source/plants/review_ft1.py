@@ -9,7 +9,9 @@ never a sheet) and writes art-source/build/review/ft1-apple.png:
 - an 8x crop of the apple crown beside an 8x crop of the oak crown (summer), and the fruit;
 - everything at 1x on grass.
 
-    python3 art-source/plants/review_ft1.py
+    python3 art-source/plants/review_ft1.py [out.png]
+
+An optional path writes the review elsewhere (FT1b: build/review/ft1b-apple.png).
 """
 import os
 import sys
@@ -69,9 +71,10 @@ def main():
     for r in rows:
         out.alpha_composite(r, (pad, y))
         y += r.height + pad
-    os.makedirs(os.path.dirname(REVIEW), exist_ok=True)
-    out.save(REVIEW)
-    print("review", REVIEW, out.size)
+    path = sys.argv[1] if len(sys.argv) > 1 else REVIEW
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    out.save(path)
+    print("review", path, out.size)
 
 
 if __name__ == "__main__":
