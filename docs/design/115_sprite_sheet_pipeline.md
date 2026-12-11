@@ -3964,3 +3964,56 @@ in-game check (no quick night and place hook used).
 lantern hardly looks like it flickers. The ID6 cap (at most 4 pixels a frame, one step) is too
 small to read. Package ID8e makes the gourd and hollow flickers clearly visible: the whole lit
 area may brighten and dim together, not only a few pixels.
+
+## Package ID8e (2026-12-10): the gourd and hollow lanterns breathe
+
+Owner look on ID8c: no flicker visible on the gourd lantern, hardly any on the hollow lantern. The
+cause: their three light steps (`wall` 5, `bloom` 2, `gold` 4) are within 23 of each other in
+brightness, and at most 4 pixels moved a frame. The keepsake lantern was not criticised and is
+unchanged.
+
+Method: whole-light breaths. On some frames every light pixel steps along one ramp together, so
+the whole face or both cut outs swell and fade. The ramp, dimmest first, is `e y Y @`: `e` is a
+new dim step, `wall` 4 (the warm step under the edge `wall` 5), added to the two pieces' keys in
+the scripts only (stills unchanged). Shape moves of the core from ID6 and ID8c are kept as frames
+of their own. Built with `hand_id6.breath` and `breathe`; the hollow lantern in `hand_id8c.py` uses
+the same helpers.
+
+Asserts (`hand_id6.check_breaths`, in place of the ID6 cap of 4 pixels, for these two only): frame
+0 is the still; only light pixels change and stay light, so the face and the moon and star keep
+their shapes; the core never drops below `Y` (the gourd's face, and the moon and the star each);
+no frame repeats; no pixel moves more than one ramp step from the frame before it in play order,
+the wrap included; 120 to 320 ms; no two of the nine light loops share an order or a loop length.
+The lamp posts and the keepsake keep the ID6 asserts.
+
+| Piece | Frames | Play order | ms per played frame | Loop |
+| --- | --- | --- | --- | --- |
+| gourd lantern | 7 | 0 4 6 1 5 0 2 3 2 0 1 0 2 | 260 180 150 220 190 240 160 130 150 280 170 210 140 | 2480 ms |
+| hollow lantern | 7 | 0 1 2 0 6 3 4 3 0 5 0 2 1 0 3 | 250 170 210 190 230 150 140 170 260 200 180 160 220 300 140 | 2970 ms |
+
+Movement: the gourd's core shifts left in the mouth and the face swells a step (edges to glow,
+glow to core), eases back across a mouth spread right, then dims a step, gutters (the whole face
+at the dim step, the core still glowing) and recovers, with a short second swell and a quick dim
+before the loop. The hollow lantern's moon tips warm and the star spreads, the whole light swells,
+settles, the moon dims while the star holds, then the light dims a step, gutters and recovers,
+the moon's core slides down a pixel, and a last swell and dim close the loop. The dips are the
+short frames (130 to 170 ms), the rests the long ones, so it reads as a candle catching a draught,
+not a blink.
+
+Brightness swing (mean luma, 0 to 255, of the still's light pixels per frame, brightest less
+dimmest; `hand_id8c.py --review` prints it):
+
+| Piece | Light pixels | Before (ID6, ID8c) | After (ID8e) |
+| --- | --- | --- | --- |
+| gourd lantern | 20 | 2.2 (220 to 222) | 48.0 (184 to 232) |
+| hollow lantern | 13 | 3.9 (221 to 225) | 44.5 (186 to 231) |
+| keepsake lantern | 45 | 4.2 | 4.2 (unchanged) |
+
+Export: `hand_id6.export_all` as before, now 46 frames. The 32 cells of the fire loops, the lamp
+posts and the keepsake, frame 0 of the gourd and the hollow lantern, and every other loop entry
+are identical (checked by diffing the cells by name). The exported JSON files are run through
+Prettier. In game nothing changed: the light branch's `startLoop` picks up the longer loops.
+
+Review (`hand_id8c.py --review`): `art-source/build/review/id8e-glow.gif` (the three lanterns at 4x
+beside the player at real timing, and a 1x strip on grass) and
+`art-source/build/review/id8e-glow-frames.png` (every frame at 8x, one row per lantern).
