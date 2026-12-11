@@ -75,3 +75,4 @@ fruit,bark,leaf
 fruit,bark,turf,olive
 amber,bloom,bark
 amber,gold,bark,leaf
+amber,gold,bark,turf,olive

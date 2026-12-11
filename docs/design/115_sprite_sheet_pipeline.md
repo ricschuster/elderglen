@@ -4816,3 +4816,50 @@ the picture's pixels (the old gap and outline share), which is what gives the po
 Review: `art-source/build/review/ft1f-apple.png` (`review_ft1.py --species apple
 art-source/build/review/ft1f-apple.png`). The side by side with the Stardew crown was looked at
 in the session scratchpad only.
+
+## Package FT2c (2026-12-11): apricot hand drawn leaves
+
+The apricot's leaves by the FT1e method, in FT1f's warm colours, composited onto the FT2b
+picture (git `9518f8d8`): trunk, limbs, limb glimpse and the airy masses with their sky gaps
+unchanged.
+
+**Method:** `art-source/stamps/apricot-leaves.list` with the apple's FT1e library (5 to 7 px
+pointed leaves) and its own placements. A scratch script drafted the back, rim, middle and front
+layers by FT1e's rules, per mass: the five masses (top, left, centre, low left, right) each with
+its own height bands (top up and out, middle out to the side, below hanging, the middle column
+plain `u` or `d`) and its own light (upper left lit). Rim leaves point along each mass's outward
+normal, so their tips stand past each mass's outline; the flat dark pockets got hand set pocket
+leaves; leaves that changed two pixels or fewer when left out were removed (25 of 123, leaving
+98). Pointed tips (a 2 px base and a 1 px point) were proposed along the tops and sides and the
+two that reached into the sky gap over the trunk dropped, leaving 13. `leaves_hand.py apricot
+--base <FT2b>` writes the warm spring and the orange fall.
+
+**Cleanup:** FT1d's orphan sweep on the warm picture (17 uniform orphans, 17 lone holes); then
+the fall mapped again from the cleaned spring, so the two stay in step. No vertical gap seams
+were left to break by hand.
+
+**Fall:** FT2's orange map with the gaps and the outline on the olive: steps 0 and 1 to
+`olive` 0, 2 to `amber` 1, 3 to `amber` 2, 4 to `amber` 3, 5 to `bloom` 1, 6 to `amber` 4
+(`FALL_BY` in `leaves_hand.py`).
+
+**Fruit:** the spots stay (32, 26), (4, 26), (14, 7), each on lit leaves (checked: within a
+tenth of a step of the best lit spot nearby). `fruit-on-apricot.png`'s leaf pixels moved to the
+warm set (`leaf` 0 and 5 to `olive` 0 and `turf` 4); `materials.txt` gains
+`amber,gold,bark,turf,olive`.
+
+**Files:** `plants/apricot.png`, `apricot-fall.png`, `fruit-on-apricot.png`,
+`stamps/apricot-leaves.list`. The FT2 stamps (`apricot-d` and the rest, `apricot.list`) and the
+working layers stay as FT2 made them.
+
+**Judgement:** at 1x and 8x every leaf reads on its own on the olive gaps, the masses stay
+separate with the limbs showing, and the fall reads orange with a darker red brown shade. Beside
+the Stardew apricot (look only) ours is airier by the ruling and lighter in its greens, as the
+apple. One fix round used (two tips in the gap dropped, the sweep).
+
+**Left over:** the top mass's middle band is mostly level `r` and `l` leaves, which reads a
+little streaky at 8x; a few more drooping leaves on the masses' undersides would bring it nearer
+the reference's hanging clusters; the other four species take this method.
+
+Review: `art-source/build/review/ft2c-apricot.png` (`review_ft1.py --species apricot
+art-source/build/review/ft2c-apricot.png`). The side by side with the Stardew apricot was looked
+at in the session scratchpad only.

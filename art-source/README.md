@@ -224,12 +224,15 @@ leaf stamps `apple-a`, `apple-b`, `apple-c` (`stamps/apple.list`), a fall siblin
 on `gold`, `bloom` and `bark`, and the fruit `plants/fruit-on-apple`. Package FT1d redraws its
 crown with hand drawn leaves: a leaf library and a hand placed leaf list in
 `stamps/apple-leaves.list`, composited by `plants/leaves_hand.py` (same `--force` and `--out`,
-the method the other fruit trees copy), then a px cleanup of the PNG.
+the method the other fruit trees copy), then a px cleanup of the PNG. Since FT1f the fruit
+trees' crowns are warm greens, `turf` 2 to 5 and `meadow` 1, on the near black `olive` gaps and
+outline; `leaves_hand.py` writes them directly.
 Package FT2 adds `plants/apricot` (48 by 80, anchor (24, 79)), the grown apricot, structure
 pass, seeded by `plants/apricot-seed.py`: the airy crown of separate masses on drawn limbs, with
 pointed leaf stamps in seven orientations `apricot-d`, `-dr`, `-dl`, `-r`, `-l`, `-ur`, `-ul`
 (`stamps/apricot.list`), a fall sibling `apricot-fall` on `amber`, `bloom` and `bark`, and the
-fruit `plants/fruit-on-apricot`.
+fruit `plants/fruit-on-apricot`. Package FT2c redraws its leaves by the FT1e method
+(`stamps/apricot-leaves.list`, `leaves_hand.py`), the masses kept apart.
 Version 10's arch round (note 117, "Next" item 3) adds `arch` (40 by 48, anchor bottom
 centre (20, 47)), a broken gateway older than the village, and `arch-block` (12 by 8, anchor
 bottom centre (6, 7), the fallen voussoir, a flat prop), structure pass only, on `stone`,

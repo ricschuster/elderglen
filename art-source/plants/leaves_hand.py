@@ -15,6 +15,7 @@ after the px cleanup that follows, so this refuses to write over them without --
 --out <dir> writes a trial elsewhere.
 
     python3 art-source/plants/leaves_hand.py apple --base <ft1b.png> [--out dir] [--force]
+    python3 art-source/plants/leaves_hand.py apricot --base <ft2b.png> (FT2c, git 9518f8d8)
 """
 import argparse
 import os
