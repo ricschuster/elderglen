@@ -9,9 +9,12 @@ never a sheet) and writes art-source/build/review/ft1-apple.png:
 - an 8x crop of the apple crown beside an 8x crop of the oak crown (summer), and the fruit;
 - everything at 1x on grass.
 
-    python3 art-source/plants/review_ft1.py [out.png]
+    python3 art-source/plants/review_ft1.py [--species apricot] [--src dir] [out.png]
 
 An optional path writes the review elsewhere (FT1b: build/review/ft1b-apple.png).
+`--species` reviews another finished fruit tree the same way (FT2: apricot, written to
+build/review/ft2-apricot.png by default); `--src` reads the species' pictures from a trial
+folder instead of plants/.
 """
 import os
 import sys
@@ -25,7 +28,11 @@ import shapes_pt1 as p1  # noqa: E402
 dt, rs, k14, px = p1.dt, p1.rs, p1.k14, p1.px
 SRC = os.path.join(dt.ROOT, "art-source")
 REVIEW = os.path.join(SRC, "build", "review", "ft1-apple.png")
-FRUIT_SPOTS = [(33, 22), (7, 24), (19, 37)]  # as plants/apple-seed.py
+FRUIT_SPOTS = {  # as each species' seed
+    "apple": [(33, 22), (7, 24), (19, 37)],
+    "apricot": [(34, 29), (8, 25), (19, 9)],
+}
+DEFAULT_OUT = {"apricot": os.path.join(SRC, "build", "review", "ft2-apricot.png")}
 
 
 def pic(rel, variant):
@@ -33,23 +40,36 @@ def pic(rel, variant):
     return Image.fromarray(px.to_rgba(px.read_indexed(os.path.join(SRC, rel)), pal), "RGBA")
 
 
+def arg(name, default):
+    if name in sys.argv:
+        k = sys.argv.index(name)
+        v = sys.argv[k + 1]
+        del sys.argv[k:k + 2]
+        return v
+    return default
+
+
 def zoom(im, k):
     return im.resize((im.width * k, im.height * k), Image.NEAREST)
 
 
 def main():
+    sp = arg("--species", "apple")
+    src = arg("--src", os.path.join(SRC, "plants"))
     oak = pic("objects/oak.png", "home-summer")
-    spring = pic("plants/apple.png", "home")
-    summer = pic("plants/apple.png", "home-summer")
-    fall = pic("plants/apple-fall.png", "home-fall")
-    fruit = pic("plants/fruit-on-apple.png", "home-summer")
+    spring = pic(os.path.join(src, f"{sp}.png"), "home")
+    summer = pic(os.path.join(src, f"{sp}.png"), "home-summer")
+    fall = pic(os.path.join(src, f"{sp}-fall.png"), "home-fall")
+    fruit = pic(f"plants/fruit-on-{sp}.png", "home-summer")
     bearing = summer.copy()
-    for x, y in FRUIT_SPOTS:
+    for x, y in FRUIT_SPOTS[sp]:
         bearing.alpha_composite(fruit, (x, y))
     light = (226, 218, 198, 255)
-    items = [(k14.player(), None, "player"), (oak, 16, "oak (summer)"),
-             (spring, 16, "apple spring"), (summer, 16, "apple summer"),
-             (fall, 16, "apple fall"), (bearing, 16, "apple 3 fruit")]
+    items = [(k14.player(), None, "player"), (oak, 16, "oak (summer)")]
+    if sp != "apple":  # the finished apple beside the new species
+        items.append((pic("plants/apple.png", "home-summer"), 16, "apple summer"))
+    items += [(spring, 16, f"{sp} spring"), (summer, 16, f"{sp} summer"),
+              (fall, 16, f"{sp} fall"), (bearing, 16, f"{sp} 3 fruit")]
     rows = [p1.strip(items, 4, light, 8, True)]
     crops = [zoom(summer.crop((0, 0, 48, 50)), 8), zoom(oak.crop((0, 0, 48, 52)), 8),
              zoom(fruit, 8)]
@@ -71,7 +91,7 @@ def main():
     for r in rows:
         out.alpha_composite(r, (pad, y))
         y += r.height + pad
-    path = sys.argv[1] if len(sys.argv) > 1 else REVIEW
+    path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_OUT.get(sp, REVIEW)
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     out.save(path)
     print("review", path, out.size)

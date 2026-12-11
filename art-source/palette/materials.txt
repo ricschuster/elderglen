@@ -67,3 +67,5 @@ cream,root
 gold,bloom,bark
 # A fruit on its crown: the fruit, its bark stem and its leaf (fruit-on-apple).
 fruit,bark,leaf
+amber,bloom,bark
+amber,gold,bark,leaf
