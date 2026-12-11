@@ -14,6 +14,10 @@ of 4 pixels a frame is replaced for it by `check_breaths` (shape kept, no pixel 
 from the frame before it in play order, the core never below `Y`). `hand_id8c.py` uses the same
 helpers for the hollow lantern. The lamp posts keep the ID6 rules.
 
+ID8f (2026-12-10): the owner found the breathing off (a pulse, not a candle). The gourd, the hollow
+and the keepsake lantern now flicker as a candle: the still is the resting light and holds most of
+the loop, the light only dips briefly and the core flutters a pixel (`check_candle`).
+
     python3 art-source/decor/hand_id6.py [--export] [--review]
 
 `--export` writes the one combined light export, the four ID4 fire loops unchanged followed by
@@ -81,7 +85,7 @@ def breath(rows=None, by=0, core=None):
     return dict(rows=rows or {}, by=by, core=by if core is None else core)
 
 
-def breathe(still, spec):
+def breathe(still, spec, ramp=RAMP):
     g = list(still)
     for y, row in spec["rows"].items():
         assert len(row) == dt.W, (y, row)
@@ -90,54 +94,74 @@ def breathe(still, spec):
     for row in g:
         r = ""
         for ch in row:
-            if ch in RAMP:
-                n = RAMP.index(ch) + (spec["core"] if ch == "@" else spec["by"])
-                ch = RAMP[max(0, min(len(RAMP) - 1, n))]
+            if ch in ramp:
+                n = ramp.index(ch) + (spec["core"] if ch == "@" else spec["by"])
+                ch = ramp[max(0, min(len(ramp) - 1, n))]
             r += ch
         out.append(r)
     return out
 
 
-def check_breaths(pid, still, frames, order, cores):
+def check_breaths(pid, still, frames, order, cores, ramp=RAMP):
     """ID8e asserts for a breathing piece, in place of ID6's cap of 4 pixels: frame 0 is the
     still, only light pixels change and stay light (the face or cut outs keep their shape), the
     core never goes below `Y` in any group of `cores` (rows), no frame repeats, and no pixel jumps
-    more than one RAMP step from the frame before it in play order (the wrap included)."""
+    more than one ramp step from the frame before it in play order (the wrap included)."""
     assert frames[0] == still, pid
     for i, g in enumerate(frames):
         for y in range(dt.H):
             for x in range(dt.W):
                 a, b = still[y][x], g[y][x]
-                assert (a in RAMP) == (b in RAMP), (pid, i, y, x, a, b, "a shape changed")
-                assert a in RAMP or a == b, (pid, i, y, x, a, b)
+                assert (a in ramp) == (b in ramp), (pid, i, y, x, a, b, "a shape changed")
+                assert a in ramp or a == b, (pid, i, y, x, a, b)
         for lo, hi in cores:
-            assert any(RAMP.index(c) >= 2 for r in g[lo:hi] for c in r if c in RAMP), \
-                (pid, i, "a core is gone")
+            assert any(ramp.index(c) >= ramp.index("Y") for r in g[lo:hi] for c in r
+                       if c in ramp), (pid, i, "a core is gone")
         assert g not in frames[:i], (pid, i, "repeats a frame")
     for k in range(len(order)):
         a, b = frames[order[k]], frames[order[(k + 1) % len(order)]]
         for y in range(dt.H):
             for x in range(dt.W):
-                if a[y][x] in RAMP:
-                    step = abs(RAMP.index(a[y][x]) - RAMP.index(b[y][x]))
+                if a[y][x] in ramp:
+                    step = abs(ramp.index(a[y][x]) - ramp.index(b[y][x]))
                     assert step <= 1, (pid, order[k], order[(k + 1) % len(order)], y, x, step)
 
 
+def check_candle(pid, frames, order, durs, ramp=RAMP):
+    """ID8f asserts on the timing of a candle flicker, after `check_breaths`: the still (frame 0)
+    is the resting light and holds most of the loop (at least 70%, with at least two rests of
+    600 ms or more); every other frame is a brief dip or flutter (60 to 130 ms); rests last at
+    most 1400 ms; and no frame is brighter than the still by more than a flutter (the ramp steps
+    of all light pixels together at most 4 above the still), so the light never swells or
+    pulses above its rest."""
+    def level(g):
+        return sum(ramp.index(c) for r in g for c in r if c in ramp)
+
+    assert all(60 <= d <= 1400 for d in durs) and len(set(durs)) > 4, pid
+    rest = [d for i, d in zip(order, durs) if i == 0]
+    assert all(d <= 130 for i, d in zip(order, durs) if i != 0), (pid, "a dip lingers")
+    assert sum(rest) >= 0.7 * sum(durs), (pid, "not steady enough")
+    assert sum(d >= 600 for d in rest) >= 2, (pid, "no long rest")
+    assert all(level(g) <= level(frames[0]) + 4 for g in frames), (pid, "a swell above rest")
+
+
+# ID8f: the owner found the ID8e breathing off. It swelled above the still and sank below it every
+# 130 to 280 ms, the whole face stepping together, so it read as a pulse, not a candle. Now the
+# still is the resting light and holds most of the loop; the light only dips (briefly, 60 to 130
+# ms, sometimes a double dip) and the core flutters a pixel, at uneven gaps.
 GOURD = [
-    breath(by=1),  # 1 a bright swell: the edge to glow, the glow to core
-    breath(by=-1),  # 2 a dim breath: every face pixel a step down, the core to glow
-    breath(by=-2, core=-1),  # 3 guttering: the face to the dim step, the core still glowing
-    breath({  # 4 the core shifts left in the mouth, the right of the smile dims
+    breath(by=-1, core=0),  # 1 a dip: the face a step down, the core holding
+    breath(by=-2, core=-1),  # 2 a deep dip: the face to the dim step, the core to glow
+    breath({  # 3 the core flutters left in the mouth, the right of the smile dims
         28: "OgggyY@@YYyyqqqO",
     }),
-    breath({  # 5 the core spreads right across the mouth
+    breath({  # 4 the core flutters right across the mouth
         28: "OgggyYY@@@YyqqqO",
     }),
-    breath({  # 6 the swell leans left: the core shifted left, the whole face a step up
+    breath({  # 5 a draught: the core bent left and the face a step down (only beside 3)
         28: "OgggyY@@YYyyqqqO",
-    }, by=1),
+    }, by=-1, core=0),
 ]
-
 # id: (still name in hand_id5, frame edits, play order, ms per played frame, sparks).
 # Slower than the fire (180 to 320 ms against about 105 to 210), uneven, and each piece has its
 # own order and loop length, so placed lights never breathe in step even before the tile phase.
@@ -146,8 +170,10 @@ PIECES = {
                        [300, 220, 260, 240, 200], None),
     "iron-lamp-post": ("light-iron-lamp-post", IRON, [0, 1, 0, 2],
                        [280, 200, 240, 300], None),
-    "gourd-lantern": ("light-gourd-lantern", GOURD, [0, 4, 6, 1, 5, 0, 2, 3, 2, 0, 1, 0, 2],
-                      [260, 180, 150, 220, 190, 240, 160, 130, 150, 280, 170, 210, 140], None),
+    "gourd-lantern": ("light-gourd-lantern", GOURD,
+                      [0, 3, 0, 4, 0, 1, 0, 1, 2, 1, 0, 3, 5, 3, 0, 4, 0, 1],
+                      [1000, 80, 140, 90, 760, 80, 60, 100, 70, 90, 1180, 90, 100, 70, 620, 80,
+                       520, 90], None),
 }
 
 
@@ -177,10 +203,10 @@ def frames_of(pid):
     still = still_grid(name)
     assert len(order) == len(durs) and sorted(set(order)) == list(range(len(edits) + 1)), pid
     assert all(order[k] != order[(k + 1) % len(order)] for k in range(len(order))), pid
-    if pid == "gourd-lantern":  # ID8e: breathes (check_breaths, no pixel cap)
+    if pid == "gourd-lantern":  # ID8e, ID8f: a candle flicker (no pixel cap)
         out = [still] + [breathe(still, e) for e in edits]
         check_breaths(pid, still, out, order, [(24, 29)])
-        assert all(120 <= d <= 320 for d in durs) and len(set(durs)) > 2, pid
+        check_candle(pid, out, order, durs)
         return out
     light = LAMP_LIGHT
     out = [still]

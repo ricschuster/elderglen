@@ -11,12 +11,15 @@ equals the still; 180 to 320 ms; no two light loops share an order or a loop len
 ID8e (2026-12-10): the hollow lantern's flicker did not read, so it now breathes like the gourd
 (`hand_id6.breath` and `check_breaths`, 120 to 320 ms, no pixel cap). The keepsake is unchanged.
 
+ID8f (2026-12-10): all three lanterns flicker as a candle (`hand_id6.check_candle`): long rests on
+the still, brief dips (60 to 130 ms) and flutters of the core. The keepsake joins them (`KEEP_RAMP`).
+
     python3 art-source/decor/hand_id8c.py [--export] [--review]
 
 `--export` writes the one combined light export (`hand_id6.export_all`: the four fire loops, the
-three ID6 loops, then these two). `--review` writes (since ID8e)
-`art-source/build/review/id8e-glow.gif` (the three lanterns at 4x beside the player at real timing,
-and a 1x strip on grass) and `art-source/build/review/id8e-glow-frames.png` (every frame at 8x, one
+three ID6 loops, then these two). `--review` writes (since ID8f)
+`art-source/build/review/id8f-glow.gif` (the three lanterns at 4x beside the player at real timing,
+and a 1x strip on grass) and `art-source/build/review/id8f-glow-frames.png` (every frame at 8x, one
 row per lantern), and prints each lantern's mean light brightness per played frame and its swing.
 """
 import os
@@ -32,46 +35,48 @@ import hand_id6 as h6  # noqa: E402
 import hand_id8 as h8  # noqa: E402
 
 dt, hk, px, rs, w = h4.dt, h4.hk, h4.px, h4.rs, h4.w
-GIF = os.path.join(dt.ROOT, "art-source", "build", "review", "id8e-glow.gif")
-FRAMES_PNG = os.path.join(dt.ROOT, "art-source", "build", "review", "id8e-glow-frames.png")
+GIF = os.path.join(dt.ROOT, "art-source", "build", "review", "id8f-glow.gif")
+FRAMES_PNG = os.path.join(dt.ROOT, "art-source", "build", "review", "id8f-glow-frames.png")
 
 PAPER = set("fghY@")
 CUTS = set("yY@")
 
 # Frames 1.. as {cell row: row}. Frame 0 is the still from hand_id8 (cell row = grid row + 12).
+# ID8f: all three lanterns flicker as a candle (see hand_id6.GOURD): the still is the resting
+# light and holds most of the loop; the light only dips briefly and the core flutters a pixel.
+# The keepsake, whose ID8c flicker moved a few pixels a step (a swing of 4 in brightness), now
+# matches: its glow and ribs step along KEEP_RAMP (paper `g` at the bottom, `f` the paper's edge
+# never changes).
+KEEP_RAMP = "ghY@"
+B = h6.breath
 KEEPSAKE = [
-    {  # 1 a bright breath: the ribs warm a step either side of the glow
-        20: "..fghYhgf.O43O..",
-        22: "..fghYhgf.O43O..",
-    },
-    {  # 2 a dim breath: the glow's left arm and its foot cool to paper
-        21: "..fhh@Yhf.O4mO..",
-        22: "..fgggggf.O43O..",
-    },
-    {  # 3 the core rises a pixel, the flame inside lifting
+    B(by=-1, core=0),  # 1 a dip: the ribs and the glow a step down, the core holding
+    B(by=-2, core=-1),  # 2 a deep dip: ribs and glow to paper, the core to glow
+    B({  # 3 the core flutters up a pixel, the flame inside lifting
         20: "..fgg@ggf.O43O..",
         21: "..fhYYYhf.O4mO..",
-    },
+    }),
+    B({  # 4 a draught: the glow's left arm and its foot cool a step
+        21: "..fhh@Yhf.O4mO..",
+        22: "..fgghggf.O43O..",
+    }),
 ]
 
-# ID8e: the hollow lantern breathes as the gourd does (hand_id6.breath): on some frames every cut
-# out pixel steps along h6.RAMP together, so both shapes swell and fade.
-B = h6.breath
+# The hollow lantern: both cut outs step along h6.RAMP together on a dip.
 HOLLOW = [
-    B({  # 1 the moon's tips warm, the star's core spreads right
+    B(by=-1, core=0),  # 1 a dip: the cut outs a step down, the cores holding
+    B(by=-2, core=-1),  # 2 a deep dip: the cut outs to the dim step, the cores to glow
+    B({  # 3 a flutter: the moon's tips warm, the star's core spreads right
         21: "...OHhYYhhmnO...",
         24: "...OHhYYhhmnO...",
         26: "...OHhhmY@@nO...",
     }),
-    B(by=1),  # 2 a bright swell: the edges to glow, the glow to core
-    B(by=-1),  # 3 a dim breath: every cut out pixel a step down, the cores to glow
-    B(by=-2, core=-1),  # 4 guttering: the cut outs to the dim step, the cores still glowing
-    B({  # 5 the moon's core slides down a pixel, the star's top arm brightens
+    B({  # 4 a flutter: the moon's core slides down a pixel, the star's top arm brightens
         22: "...OHYYmhhmnO...",
         23: "...OHY@mhhmnO...",
         25: "...OHhhmhYmnO...",
     }),
-    B({  # 6 the moon dims a step while the star holds (the light leans down)
+    B({  # 5 a draught: the moon dims a step while the star holds
         21: "...OHheYhhmnO...",
         22: "...OHy@mhhmnO...",
         23: "...OHyYmhhmnO...",
@@ -80,13 +85,15 @@ HOLLOW = [
 ]
 
 # id: (still name in hand_id8, frame edits, light characters, play order, ms per played frame).
-# Slow and uneven like ID6; orders and loop lengths differ from every other light loop.
+# Long rests and brief dips (ID8f); orders and loop lengths differ from every other light loop.
 PIECES = {
-    "keepsake-lantern": ("farmdecor-keepsake-lantern", KEEPSAKE, PAPER, [0, 2, 0, 1, 3],
-                         [280, 240, 200, 300, 250]),
+    "keepsake-lantern": ("farmdecor-keepsake-lantern", KEEPSAKE, PAPER,
+                         [0, 3, 0, 1, 0, 1, 2, 1, 0, 4, 0, 3, 0, 1],
+                         [900, 90, 1300, 80, 70, 110, 70, 80, 1000, 100, 160, 80, 690, 100]),
     "hollow-lantern": ("farmdecor-hollow-lantern", HOLLOW, CUTS,
-                       [0, 1, 2, 0, 6, 3, 4, 3, 0, 5, 0, 2, 1, 0, 3],
-                       [250, 170, 210, 190, 230, 150, 140, 170, 260, 200, 180, 160, 220, 300, 140]),
+                       [0, 4, 0, 1, 2, 1, 0, 1, 0, 3, 0, 4, 0, 5, 0, 1],
+                       [1150, 90, 700, 90, 80, 70, 130, 100, 1050, 80, 110, 70, 880, 120, 90,
+                        80]),
 }
 
 
@@ -100,31 +107,13 @@ def frames_of(pid):
     still = still_grid(name)
     assert len(order) == len(durs) and sorted(set(order)) == list(range(len(edits) + 1)), pid
     assert all(order[k] != order[(k + 1) % len(order)] for k in range(len(order))), pid
-    if pid == "hollow-lantern":  # ID8e: breathes (h6.check_breaths, no pixel cap)
-        out = [still] + [h6.breathe(still, e) for e in edits]
-        # the moon (rows 21 to 24) and the star (25 to 27) each keep a core
-        h6.check_breaths(pid, still, out, order, [(21, 25), (25, 28)])
-        assert all(120 <= d <= 320 for d in durs) and len(set(durs)) > 2, pid
-        return out
-    out = [still]
-    for i, e in enumerate(edits, 1):
-        g = list(still)
-        for y, row in e.items():
-            assert len(row) == dt.W, (pid, i, y, row)
-            g[y] = row
-        changed = 0
-        for y in range(dt.H):
-            for x in range(dt.W):
-                a, b = still[y][x], g[y][x]
-                if a != b:
-                    assert a in light and b in light, (pid, i, y, x, a, b)
-                    changed += 1
-        assert changed <= 4, (pid, i, "more than a little changes", changed)
-        assert "@" in "".join(g), (pid, i, "the core is gone")
-        assert g not in out, (pid, i, "repeats a frame")
-        out.append(g)
-    assert 3 <= len(out) <= 4, pid
-    assert all(180 <= d <= 320 for d in durs) and len(set(durs)) > 2, pid
+    # ID8e, ID8f: a candle flicker (h6.check_breaths and check_candle, no pixel cap)
+    ramp = KEEP_RAMP if pid == "keepsake-lantern" else h6.RAMP
+    out = [still] + [h6.breathe(still, e, ramp) for e in edits]
+    # the keepsake's glow keeps a core; the moon (rows 21 to 24) and the star (25 to 27) each do
+    cores = [(19, 24)] if pid == "keepsake-lantern" else [(21, 25), (25, 28)]
+    h6.check_breaths(pid, still, out, order, cores, ramp)
+    h6.check_candle(pid, out, order, durs, ramp)
     return out
 
 
@@ -177,7 +166,7 @@ def frames_png(b, pal):
 
 
 TILES = {"keepsake-lantern": (10, 5), "hollow-lantern": (11, 5)}
-GIF_MS, TICK = 6000, 20
+GIF_MS, TICK = 10000, 20
 
 
 def swing(b, pal):
