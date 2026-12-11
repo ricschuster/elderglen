@@ -17,6 +17,8 @@ after the px cleanup that follows, so this refuses to write over them without --
     python3 art-source/plants/leaves_hand.py apple --base <ft1b.png> [--out dir] [--force]
     python3 art-source/plants/leaves_hand.py apricot --base <ft2b.png> (FT2c, git 9518f8d8)
     python3 art-source/plants/leaves_hand.py cherry --base <ft3b.png> (FT3c, git dcece4b8)
+    python3 art-source/plants/leaves_hand.py orange --base <ft4b.png> (FT4c, git bea82010;
+        the orange writes its greens in `DARK`, GREEN_BY)
 """
 import argparse
 import os
@@ -38,6 +40,10 @@ REACH = 2  # how far a tip may stand past the silhouette
 # gaps and the outline on the near black `olive`, the rest version (b) of FT1e
 WARM = {0: ("olive", 0), 1: ("olive", 0), 2: ("turf", 2), 3: ("meadow", 1), 4: ("turf", 3),
         5: ("turf", 4), 6: ("turf", 5)}
+# FT4c: the orange's greens a step darker and a little bluer than the apple's (FT4's `DARK`):
+# the olive gaps and outline, the leaves on the dark end of turf, `turf` 4 only on the brightest
+GREEN_BY = {"orange": {0: ("olive", 0), 1: ("olive", 0), 2: ("turf", 1), 3: ("turf", 2),
+                       4: ("meadow", 1), 5: ("turf", 3), 6: ("turf", 4)}}
 # the fall: FT1's gold map with the gaps and the outline on the olive as well (FT1f)
 FALL = {0: ("olive", 0), 1: ("olive", 0), 2: ("gold", 1), 3: ("gold", 2), 4: ("bloom", 1),
         5: ("gold", 3), 6: ("gold", 4)}
@@ -90,6 +96,23 @@ def main():
         sys.exit(f"{out} is the source now (px cleanup after FT1d); --force or --out")
     base = px.read_indexed(a.base)
     leaves, places, bark, tips = read_list(os.path.join(A, "stamps", f"{a.species}-leaves.list"))
+    step, is_bark = compose(base, leaves, places, tips)
+    res, fall = np.zeros_like(base), np.zeros_like(base)
+    for s in range(7):
+        res[step == s] = I[GREEN_BY.get(a.species, WARM)[s]]
+        fall[step == s] = I[FALL_BY.get(a.species, FALL)[s]]
+    for pic in (res, fall):
+        pic[is_bark] = base[is_bark]
+        for x, y, s in bark:
+            pic[y, x] = I[("bark", s)]
+    os.makedirs(out_dir, exist_ok=True)
+    px.write_indexed(res, out)
+    px.write_indexed(fall, os.path.join(out_dir, f"{a.species}-fall.png"))
+    print("wrote", out, "and its -fall", len(places), "leaves")
+
+
+def compose(base, leaves, places, tips):
+    """The leaf step map (-1 empty, 0 outline, 1 gap, 2 to 6 leaf steps) and the wood mask."""
     is_bark = np.isin(base, [I[("bark", s)] for s in range(7)])
     crown = (base != 0) & ~is_bark
     h, w = base.shape
@@ -148,19 +171,7 @@ def main():
             if not (0 <= yy < h and 0 <= xx < w) or not filled[yy, xx]:
                 step[y, x] = 0
                 break
-    res, fall = np.zeros_like(base), np.zeros_like(base)
-    for s in range(7):
-        res[step == s] = I[WARM[s]]
-        fall[step == s] = I[FALL_BY.get(a.species, FALL)[s]]
-    for pic in (res, fall):
-        pic[is_bark] = base[is_bark]
-        for x, y, s in bark:
-            pic[y, x] = I[("bark", s)]
-    os.makedirs(out_dir, exist_ok=True)
-    px.write_indexed(res, out)
-    px.write_indexed(fall, os.path.join(out_dir, f"{a.species}-fall.png"))
-    print("wrote", out, "and its -fall", len(places), "leaves")
-
+    return step, is_bark
 
 if __name__ == "__main__":
     main()
