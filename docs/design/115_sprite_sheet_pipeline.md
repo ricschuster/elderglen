@@ -4262,7 +4262,15 @@ the fruit on them (`fruit-on-<id>`, six) and the tea bush (a green tinted fruit 
 - **Size (Stardew):** a grown fruit tree is a big tree picture standing on its one tile, like
   the farm's big wild trees, roughly 3 tiles wide and 4 to 5 tall. Measured from the owner's
   screenshots before drawing.
-- **Seasons (Stardew):** season looks, blossom or leaf in its seasons, bare in winter, and the
-  fruit shown on the crown (up to `MAX_FRUIT`, 3) when ready.
+- **Seasons (Stardew):** season looks, and the fruit shown on the crown (up to `MAX_FRUIT`, 3)
+  when ready. The references show no spring blossom: green in spring and summer, yellowing in
+  fall, bare in winter.
 - Sizes and looks come from the owner's Stardew screenshots in
   `docs/reference/stardew/plants/` (look only, ADR 0002).
+
+**References (2026-12-11):** the owner saved the Fruit Trees and Tea Bush wiki pages, complete,
+in `docs/reference/stardew/plants/` (git ignored, look only). The fruit tree images are 2x:
+a seed packet, four growth stages (small sprout, a taller sapling, a leafy sapling, a young
+tree), the grown tree with three fruit, and a strip of the grown tree in the four seasons, each
+48x80 at 1x (3 tiles wide, 5 tall) on one tile. The tea bush images are about 3x of a 16x24
+bush: three growth stages and a bearing look with pale fresh leaves on top.
