@@ -8,6 +8,12 @@ asserts per frame: only light pixels change (lamp glass and flame `f g h Y @`, t
 `y Y @`) and they stay light, so the glass and the face never change shape; the lamp flame (`Y @`)
 stays one connected mass; no frame repeats; frame 0 equals the still. No sparks.
 
+ID8e (2026-12-10): the owner saw no flicker on the gourd, so it now breathes: on some frames every
+face pixel steps along `RAMP` together (a new dim step `e`, `wall` 4, under the edge), and the cap
+of 4 pixels a frame is replaced for it by `check_breaths` (shape kept, no pixel more than one step
+from the frame before it in play order, the core never below `Y`). `hand_id8c.py` uses the same
+helpers for the hollow lantern. The lamp posts keep the ID6 rules.
+
     python3 art-source/decor/hand_id6.py [--export] [--review]
 
 `--export` writes the one combined light export, the four ID4 fire loops unchanged followed by
@@ -34,7 +40,6 @@ FRAMES_PNG = os.path.join(dt.ROOT, "art-source", "build", "review", "id6-glow-fr
 
 LAMP_LIGHT = set("fghY@")
 LAMP_FLAME = set("Y@")
-FACE = set("yY@")
 
 # Frames 1.. as {cell row: row}. Frame 0 is the still from hand_id5.
 WOOD = [
@@ -62,17 +67,75 @@ IRON = [
     },
 ]
 
+# ID8e: the gourd breathes. The owner could not see the ID6 flicker (2026-12-10): its three light
+# steps are within 23 of each other in brightness and at most 4 pixels moved. Now on some frames
+# every face pixel steps along RAMP together, so the whole face swells and fades. `e` is a new
+# dim step below the face's edge (`wall` 4, the warm step under `wall` 5).
+RAMP = "eyY@"  # dimmest first: wall 4, wall 5, bloom 2, gold 4
+DIM = ("wall", 4)
+
+
+def breath(rows=None, by=0, core=None):
+    """A breathing frame: the still with `rows` typed over it, then every light pixel moved `by`
+    steps along RAMP (clamped), the core (`@`) moved `core` steps if given."""
+    return dict(rows=rows or {}, by=by, core=by if core is None else core)
+
+
+def breathe(still, spec):
+    g = list(still)
+    for y, row in spec["rows"].items():
+        assert len(row) == dt.W, (y, row)
+        g[y] = row
+    out = []
+    for row in g:
+        r = ""
+        for ch in row:
+            if ch in RAMP:
+                n = RAMP.index(ch) + (spec["core"] if ch == "@" else spec["by"])
+                ch = RAMP[max(0, min(len(RAMP) - 1, n))]
+            r += ch
+        out.append(r)
+    return out
+
+
+def check_breaths(pid, still, frames, order, cores):
+    """ID8e asserts for a breathing piece, in place of ID6's cap of 4 pixels: frame 0 is the
+    still, only light pixels change and stay light (the face or cut outs keep their shape), the
+    core never goes below `Y` in any group of `cores` (rows), no frame repeats, and no pixel jumps
+    more than one RAMP step from the frame before it in play order (the wrap included)."""
+    assert frames[0] == still, pid
+    for i, g in enumerate(frames):
+        for y in range(dt.H):
+            for x in range(dt.W):
+                a, b = still[y][x], g[y][x]
+                assert (a in RAMP) == (b in RAMP), (pid, i, y, x, a, b, "a shape changed")
+                assert a in RAMP or a == b, (pid, i, y, x, a, b)
+        for lo, hi in cores:
+            assert any(RAMP.index(c) >= 2 for r in g[lo:hi] for c in r if c in RAMP), \
+                (pid, i, "a core is gone")
+        assert g not in frames[:i], (pid, i, "repeats a frame")
+    for k in range(len(order)):
+        a, b = frames[order[k]], frames[order[(k + 1) % len(order)]]
+        for y in range(dt.H):
+            for x in range(dt.W):
+                if a[y][x] in RAMP:
+                    step = abs(RAMP.index(a[y][x]) - RAMP.index(b[y][x]))
+                    assert step <= 1, (pid, order[k], order[(k + 1) % len(order)], y, x, step)
+
+
 GOURD = [
-    {  # 1 the core shifts left in the mouth, the right of the smile dims
+    breath(by=1),  # 1 a bright swell: the edge to glow, the glow to core
+    breath(by=-1),  # 2 a dim breath: every face pixel a step down, the core to glow
+    breath(by=-2, core=-1),  # 3 guttering: the face to the dim step, the core still glowing
+    breath({  # 4 the core shifts left in the mouth, the right of the smile dims
         28: "OgggyY@@YYyyqqqO",
-    },
-    {  # 2 a dim breath: the core shrinks to one pixel right, the eyes dim a step
-        24: "OGGyyyggggyyyqqO",
-        28: "OgggyYYY@YYyqqqO",
-    },
-    {  # 3 a bright breath: the core spreads right across the mouth
+    }),
+    breath({  # 5 the core spreads right across the mouth
         28: "OgggyYY@@@YyqqqO",
-    },
+    }),
+    breath({  # 6 the swell leans left: the core shifted left, the whole face a step up
+        28: "OgggyY@@YYyyqqqO",
+    }, by=1),
 ]
 
 # id: (still name in hand_id5, frame edits, play order, ms per played frame, sparks).
@@ -83,8 +146,8 @@ PIECES = {
                        [300, 220, 260, 240, 200], None),
     "iron-lamp-post": ("light-iron-lamp-post", IRON, [0, 1, 0, 2],
                        [280, 200, 240, 300], None),
-    "gourd-lantern": ("light-gourd-lantern", GOURD, [0, 1, 0, 3, 0, 2],
-                      [260, 200, 300, 180, 240, 220], None),
+    "gourd-lantern": ("light-gourd-lantern", GOURD, [0, 4, 6, 1, 5, 0, 2, 3, 2, 0, 1, 0, 2],
+                      [260, 180, 150, 220, 190, 240, 160, 130, 150, 280, 170, 210, 140], None),
 }
 
 
@@ -112,8 +175,14 @@ def flame_connected(grid, chars):
 def frames_of(pid):
     name, edits, order, durs, _ = PIECES[pid]
     still = still_grid(name)
-    lamp = pid != "gourd-lantern"
-    light = LAMP_LIGHT if lamp else FACE
+    assert len(order) == len(durs) and sorted(set(order)) == list(range(len(edits) + 1)), pid
+    assert all(order[k] != order[(k + 1) % len(order)] for k in range(len(order))), pid
+    if pid == "gourd-lantern":  # ID8e: breathes (check_breaths, no pixel cap)
+        out = [still] + [breathe(still, e) for e in edits]
+        check_breaths(pid, still, out, order, [(24, 29)])
+        assert all(120 <= d <= 320 for d in durs) and len(set(durs)) > 2, pid
+        return out
+    light = LAMP_LIGHT
     out = [still]
     for i, e in enumerate(edits, 1):
         g = list(still)
@@ -129,13 +198,10 @@ def frames_of(pid):
                     changed += 1
         assert changed <= 4, (pid, i, "more than a little changes", changed)
         assert "@" in "".join(g), (pid, i, "the core is gone")
-        if lamp:
-            assert flame_connected(g, LAMP_FLAME), (pid, i, "a flame pixel floats")
+        assert flame_connected(g, LAMP_FLAME), (pid, i, "a flame pixel floats")
         assert g not in out, (pid, i, "repeats a frame")
         out.append(g)
     assert 3 <= len(out) <= 4, pid
-    assert len(order) == len(durs) and sorted(set(order)) == list(range(len(out))), pid
-    assert all(order[k] != order[(k + 1) % len(order)] for k in range(len(order))), pid
     assert all(180 <= d <= 320 for d in durs) and len(set(durs)) > 2, pid
     return out
 
@@ -147,6 +213,7 @@ def built():
     out = {}
     for pid, (name, *_rest) in PIECES.items():
         _, key = h5.PIECES[name]
+        key = dict(key, e=DIM)  # ID8e's dim step; only breathing frames use it
         fr = [h4.h3.build(g, key) for g in frames_of(pid)]
         assert np.array_equal(fr[0], h4.h3.build(h5.PIECES[name][0], key)), pid  # still
         out[pid] = fr
