@@ -5097,3 +5097,45 @@ species map there (as `DARK` here); blossom to be hand placed with the leaves; f
 may want one step paler.
 
 Review: `art-source/build/review/ft4-orange.png` (`review_ft1.py --species orange`).
+
+## Package FT4b (2026-12-11): orange shape pass
+
+The shape pass on the FT4 orange, shape level only (no single leaves and no hand placed
+blossom; FT4c draws them), judged at 8x against the finished apple. `art-source/plants/orange.png`,
+`orange-summer.png` and `orange-fall.png` (and their `-mass`, `-wood` layers) are now the source;
+`orange-seed.py` is frozen (it refuses to write over them; `--out` for a trial).
+
+**Method:** as FT3b, a scratch copy of the seed with new geometry, written once into the three
+pictures so they share silhouette and trunk exactly (`stamps/orange.list` rewritten with them),
+then one px touch up (a one pixel spike on the top edge).
+
+**Crown:** the three masses and the front lobe now read as separate lumps at 1x. Each mass is
+shaded as one dome as well as by its clumps (half and half), a dark seam band one to two pixels
+wide runs where a mass meets one in front of it, and full cast shade falls only across masses;
+inside a mass the clumps step down softly, so the web of dark lines is gone. The low clumps
+moved down (the left hangs to about y 49, the front lobe to 47, the right still stops highest),
+and a small right lobe hangs over the right limb. No straight outline run of four or more: a
+bump out in the middle of top and side runs, a notch in underside runs (the upper right had
+three).
+
+**Trunk:** the bow, fork heights and toes kept. Limbs thicker (about 2.7 to 1.5 px radius, was
+2.3 to 1.0), and with the lower crown the left limb is hidden and the right one shorter. The
+dashes are now three long wavy fissures along the trunk, broken every few rows, each with a lit
+ridge on its left. The knot at (21, 64) is a small upright dark lens with a lit lip above left,
+not a hole.
+
+**Colour:** `DARK`, `FALL` and the summer flowers unchanged (31 flowers, same placement rule).
+
+**Fruit:** spots unchanged, (16, 9), (33, 22), (10, 26); no lump moved, and they still sit on
+the top, right and left masses (the right one beside the front lobe's seam).
+
+**Judgement calls:** the right mass stays the darkest (away from the light), so the right fruit
+sits near shade; the right limb's outer edge keeps a four pixel straight run (wood, not
+crown). First trial: the seams were two pixels on both sides of every mass edge and the crown
+went near black; cut to the far side only.
+
+**Left over (FT4c):** hand leaves (darker per species map in `leaves_hand.py`), hand placed
+blossom, fall's lit gold one step paler; some single dark pixels from the leaf tufts remain.
+
+Review: `art-source/build/review/ft4b-orange.png` (`review_ft1.py --species orange
+art-source/build/review/ft4b-orange.png`).
