@@ -4348,23 +4348,26 @@ drawn character grids, a closed `timber` 0 outline, three flat tones per materia
 top left, no texture. The crowns were drafted by stamping hand drawn leaf lump grids at hand
 picked spots, then pasted as whole grids that are the source from now on.
 
-A grown tree is 78 px in the 48x80 cell: the species crown (with the trunk fork at its foot),
-the shared stem (plain rows, then a bend and a knot just above the roots) and a shared 10 row
-root flare 27 px wide. The stem length sets each species' crown height.
+A grown tree stands on a shared 10 row root flare 27 px wide. After the coordinator's review
+(cobble walls, box crowns, a post for a trunk) the crowns were redrawn as three to five big
+irregular leaf masses each, shaded per mass (light top left, dark underside), with notches and a
+few sky gaps between them; the trunk is drawn into each crown grid with its own lean and a fork
+of two or three limbs entering the crown. Apricot keeps its first round crown on the shared
+stem. Grown trees are 78 px, except pomegranate at 72 px, the shortest.
 
 | Species | Crown | Spring | Summer | Fall | Fruit spots (top left in the cell) |
 | --- | --- | --- | --- | --- | --- |
-| apple | round and dense: big lumps in four tiers, 45 wide | fresh green | mid green | yellowing gold green | (31,17) (6,29) (20,41) |
+| apple | round and dense: four big masses, a two limb fork, 43 wide | fresh green | mid green | yellowing gold green | (31,20) (7,25) (17,35) |
 | apricot | airy and open: separate clumps on bare limbs, sky between | mid green | dark green | orange | (32,12) (4,26) (27,28) |
-| cherry | tall: upright leaf strands, a rounded top, 40 wide | pink flowers | dark olive | deep red | (17,13) (34,34) (10,45) |
-| orange | round and dark: smaller lumps in a ball on a long straight trunk | dark blue green | dark green, white blossom | pale yellowing | (18,16) (34,22) (11,37) |
-| peach | tall: a flat topped block of hanging strands, 43 wide | light green | light green | red | (22,17) (5,28) (31,41) |
-| pomegranate | low and shrubby: many small lumps, widest near the foot, a short trunk | teal green | yellow green | gold orange | (20,18) (33,42) (5,34) |
+| cherry | tall, tapering to a rounded ragged top: four masses, 40 wide | pink flowers | mid green | deep red | (19,8) (30,26) (19,39) |
+| orange | round and dark: three masses in a ball, three limbs on a long trunk | dark blue green | dark green, white blossom | pale yellowing | (16,9) (33,22) (10,26) |
+| peach | tall and narrow (34 wide), leaning right, hanging strands | light green | light green | red | (23,9) (12,28) (30,40) |
+| pomegranate | low and shrubby: five masses of small lumps, widest near the foot, short trunk, 47 wide | green | yellow green | gold orange | (20,22) (35,30) (18,43) |
 
 Other pieces:
 
 - **Winter:** one bare tree for all six, redrawn at 78 px: two fork limbs and a centre limb,
-  each splitting into forks and fine twigs over the crown's spread, no snow.
+  each splitting into forks and a few fine twigs (thinned at the top in the rerun), no snow.
 - **fruit-tree-3:** rescaled, since 37 px no longer read as a step towards a 78 px tree: about
   50 px (the references' young tree is about that), clumps on three limbs in a 48x56 cell. The
   finish needs the cell size in `farm-draw.ts`.
@@ -4376,7 +4379,9 @@ Judgement calls: orange blossom shows in summer, its fruit season, as the refere
 a white five pixel flower placed on the summer crown (baked into the summer sprite in the
 finish), and the fruit view uses the summer crown without blossom. The season tones come from
 existing palette ramps (pink from `root`, reds from `cloth`, orange from `amber`, yellowing from
-`gold` and `meadow`). The trunk is 8 px wide for all six; a wider trunk is a shape pass call.
+`gold` and `meadow`). The trunks are 7 px plus outline; a wider trunk is a shape pass call. Mass shading was drafted
+by position within each mass and pasted as grids, so the shape pass should break up the even
+light to dark bands.
 
 Review: `art-source/build/review/pt1b-shapes.png` (at 4x on a light floor, one row per species
 with the player and our grown summer oak, spring, summer, fall, summer with three fruit and the
