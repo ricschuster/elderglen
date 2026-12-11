@@ -5181,3 +5181,55 @@ art-source/build/review/ft4c-orange.png`).
 
 **Owner look (2026-12-11):** the orange approved as is (leaves, darker green, summer blossom,
 fall gold, one leafy crown).
+
+## Package FT5 (2026-12-11): peach tree finish, structure pass
+
+The fifth fruit tree, structure pass only; a px shape pass (FT5b) and hand drawn leaves (FT5c)
+follow. `peach-seed.py` is not frozen yet.
+
+**Method:** `art-source/plants/peach-seed.py`, by the orange's method with FT3's and FT4's
+lessons from the start: the crown is the union of 13 clumps in four masses (top, set right for
+the lean; right; left; a low front mass over the limbs), bumps all round the rims, narrow
+strands (tall thin ellipses) hanging from every lower rim so the underside is an uneven fringe,
+sky holes filled. Each mass is shaded half as one dome and half by its clumps (FT4b), undersides
+softened so they shade rather than go black, a dark seam on the far side only where a mass meets
+one in front, cast shade only across masses. Crown about 35 wide (39 with bumps), y 2 to 56.
+
+**Leaves:** a new stamp set, `stamps/peach-d.png`, `-dl`, `-dr` and `-s`: one long narrow
+drooping leaf each (2 px wide, 4 to 6 long, lit upper edge, dark lower side), on a jittered 4
+by 3 lattice (`stamps/peach.list`), pointing down and out by side; the zone drops a step
+between them. FT5c can reuse the shapes as the peach's library (5 = h, 4 = m, 2 = o).
+
+**Trunk:** it rises straight from the foot and turns right at an elbow at y 68, so the crown
+leans right (apple leans right all along, apricot left, cherry bows right, orange bows left
+low). A low asymmetric fork: a thick right limb at y 61, the left limb and a short leader at y
+59, overlapped by the low mass so only about five rows of limb show. Dark red brown bark in
+small scaly plates (short cracks in a brick pattern with a lit lip above) and a gum knob on the
+right of the elbow. Three dark toes, the long one to the left front, notched at x 20 and 28.
+
+**Colour:** FT1f's `WARM` map unchanged; the peach reads lighter than the apple through its
+zones (about half a step higher, shallower pockets). A first map one `turf` step up read lime.
+Fall is red (`FALL` in the seed: `cloth` 1 to 3, `fruit` 3, lit tips `cloth` 4), brighter and
+warmer than the cherry's deep red. Spring and summer are `peach.png` on `home` and
+`home-summer` (no blossom; the rulings give it to the cherry and the orange only).
+
+**Fruit:** `fruit-on-peach.png`, 6 by 6: `fruit` 4 body lit upper left, `fruit` 3 rosy blush,
+a `fruit` 2 crease from the stem, `fruit` 1 outline, a bark stem and a two pixel leaf. Spots
+(24, 7), (11, 25), (30, 38) on lit lumps of the top, left and low masses (PT1b's moved with
+the new crown); `review_ft1.py` gains them. `materials.txt` needs no new line (the warm green,
+red fall and fruit groups already cover it).
+
+**Fix rounds:** two. The first had a near black core where the masses met and read lime: an
+inner clump fills the core, seams and cast shade lighter, `WARM` restored. The second moved
+the top mass right for the lean, lifted the low mass's top into the masses and softened the
+undersides (a dark shelf ran across the crown); then the top clump was lowered so the tree is
+78 px.
+
+**For the shape pass (FT5b):** the crown reads as three stacked tiers (top, middle pair, low):
+let the masses overlap more so it reads as one leaning tree; the left side runs straight at x 7
+for ten rows (y 29 to 38) and at x 9 and 11 for four to five; short runs on the right at x 41
+and 43; the far side seam under the left mass is still a dark band; the strands inside the
+crown read as vertical speckle at 1x; the knob and the plates want a px look at 8x.
+
+Review: `art-source/build/review/ft5-peach.png` (`review_ft1.py --species peach
+art-source/build/review/ft5-peach.png`).
