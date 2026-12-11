@@ -53,16 +53,18 @@ GREEN_BY = {"orange": {0: ("olive", 0), 1: ("olive", 0), 2: ("turf", 1), 3: ("tu
             # summer is SUMMER_BY
             "peach": {0: ("olive", 0), 1: ("olive", 0), 2: ("turf", 2), 3: ("meadow", 3),
                       4: ("turf", 4), 5: ("meadow", 4), 6: ("meadow", 5)},
-            # FT6c: the pomegranate keeps FT6b's spring (`WARM`, step 6 on `turf` 4, the
-            # `turf` 5 crest read lime); its summer is SUMMER_BY
-            "pomegranate": {**WARM, 6: ("turf", 4)}}
+            # FT6d (owner 2026-12-11): the pomegranate's spring a fresher, lighter young
+            # green, further from its summer (no `turf` 5, which read lime); summer SUMMER_BY
+            "pomegranate": {0: ("olive", 0), 1: ("olive", 0), 2: ("meadow", 2),
+                            3: ("turf", 3), 4: ("turf", 4), 5: ("meadow", 4),
+                            6: ("meadow", 5)}}
 # FT5e: a species whose summer is its own recolour writes <species>-summer.png in this map
 # (the peach: FT5c's deeper warm green near the apple, `WARM` with step 6 on `turf` 4)
 SUMMER_BY = {"peach": {**WARM, 6: ("turf", 4)},
-             # FT6c: FT6b's deeper warm yellow green (`meadow` 0 and 1 stay warm dark greens
-             # on `home-summer`, `leaf` 4 and 5 keep their hue there)
+             # FT6d: deeper and warmer than FT6c's (`meadow` 0 and 1 stay warm dark greens on
+             # `home-summer`, `lawn` 2 and `leaf` 5 keep their hue there), a real highlight
              "pomegranate": {0: ("olive", 0), 1: ("olive", 0), 2: ("meadow", 0),
-                             3: ("meadow", 1), 4: ("leaf", 4), 5: ("leaf", 4), 6: ("leaf", 5)}}
+                             3: ("lawn", 1), 4: ("meadow", 1), 5: ("leaf", 4), 6: ("leaf", 5)}}
 # the fall: FT1's gold map with the gaps and the outline on the olive as well (FT1f)
 FALL = {0: ("olive", 0), 1: ("olive", 0), 2: ("gold", 1), 3: ("gold", 2), 4: ("bloom", 1),
         5: ("gold", 3), 6: ("gold", 4)}
