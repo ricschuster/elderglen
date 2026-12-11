@@ -1,0 +1,246 @@
+# Peach crown, hand drawn leaves (Package FT5e, note 115, 2026-12-11; the FT1e method, the
+# owner's ruling on FT5c). Base: the FT5d picture (git c9dd3ac0, plants/peach.png), the low
+# wide crown. Read by art-source/plants/leaves_hand.py (GREEN_BY the spring, SUMMER_BY the
+# summer sibling, FALL_BY and FALL_TIPS "peach").
+#
+# 1. The library: "leaf <name>" then its grid (. empty, o dark edge, m body, h highlight),
+#    ended by a blank line. Long narrow peach leaves, single and hanging: d (straight), d4
+#    and d5 (short), d7 (long), dl1 and dr1 (a slight lean), dl2 and dr2 (a stronger lean),
+#    ldl and ldr (arching out and down), u, ul, ur (standing up and out on the top rim), s a
+#    small filler.
+# 2. Placements: "<leaf> <cx> <cy> <tone>", the centre in the 48 by 80 cell, back first.
+#    Tones D (1, 2, 3), S (2, 3, 4), M (2, 4, 5), L (3, 4, 5), B (4, 5, 6) as leaf steps.
+#    Not a pattern (FT5c's chevrons were rejected): centres scattered at random spacing
+#    (no rows, no even steps), the lean of each hanging leaf picked at random, not mirrored
+#    by side; arching out on the side rims, up and out on the top rim, hanging on the lower
+#    rims (the fringe). The last six before the pocket leaves sit under the three fruit
+#    spots. "tip <x> <y>" a one pixel spike past the rim.
+
+leaf d
+hh.
+hmm
+hmo
+hmo
+.mo
+.o.
+
+leaf d4
+hh.
+hmm
+.mo
+.o.
+
+leaf d5
+h.
+hm
+hm
+mo
+.o
+
+leaf d7
+hh.
+hmm
+hmm
+hmo
+.mo
+.mo
+.o.
+
+leaf dl1
+.hh
+.hm
+hmm
+hmo
+mo.
+o..
+
+leaf dr1
+hh.
+hm.
+hmm
+.mo
+.mo
+..o
+
+leaf dl2
+...hh
+..hmm
+.hmmo
+.mmo.
+mmo..
+mo...
+
+leaf dr2
+hh..
+hmm.
+.hmo
+.hmo
+..mo
+...o
+
+leaf ldl
+...hhh
+.hhmmm
+hmmoo.
+mmo...
+mo....
+
+leaf ldr
+hhh...
+mmmhh.
+.oommh
+...omm
+....om
+
+leaf ul
+hh...
+mhh..
+.mmh.
+.ommh
+..omm
+
+leaf ur
+...hh
+..hhm
+.hmm.
+hmmo.
+mmo..
+
+leaf u
+.h.
+hhm
+hmm
+hmo
+mmo
+.o.
+
+leaf s
+hh
+hm
+mo
+.o
+
+dr2 28 49 D
+d7 32 51 D
+d 22 24 S
+d7 30 37 D
+d 33 31 S
+dl1 19 39 S
+d4 16 28 S
+dl1 9 27 L
+dl1 27 25 S
+dl1 24 29 B
+d 11 38 M
+d 4 28 M
+d4 22 16 M
+dl1 2 34 M
+d 43 22 S
+dr2 44 52 S
+dl1 30 42 S
+d5 2 41 S
+dr2 26 34 M
+dr2 35 50 D
+dl1 19 45 L
+d7 12 29 B
+dl1 40 45 S
+dr2 25 44 M
+u 6 29 B
+d7 33 39 M
+dr2 34 26 M
+d4 10 41 M
+d 17 38 S
+dl2 6 52 D
+u 13 19 M
+dl1 4 40 L
+d 31 31 M
+u 38 20 M
+d 42 40 M
+dr1 30 50 D
+dl2 18 32 B
+dl1 16 24 L
+dr2 42 27 D
+d 7 47 D
+dl1 46 43 S
+dr2 23 49 S
+d 27 28 L
+u 30 14 L
+dl1 46 37 D
+dl1 41 53 S
+d7 31 45 S
+dr2 2 48 S
+d 18 52 S
+ur 45 31 S
+d7 28 39 D
+dl2 23 38 M
+d 14 44 M
+ldr 43 22 S
+ldr 34 17 M
+u 8 27 L
+u 37 22 M
+ldr 39 29 M
+ldr 25 50 D
+d 44 39 D
+d 3 47 D
+ldr 43 23 S
+ul 4 29 M
+d7 2 34 S
+u 24 15 M
+ur 30 15 L
+dl1 13 50 D
+dl1 4 42 M
+dr1 47 32 D
+ul 16 19 B
+dl1 32 51 D
+d7 7 51 D
+ldr 33 16 S
+dr2 44 50 D
+u 46 44 S
+dr1 23 53 D
+dl1 6 37 L
+d7 10 46 D
+d4 20 18 B
+d4 10 23 M
+d7 22 30 B
+u 26 17 L
+d4 18 19 L
+dr1 8 38 L
+dr1 5 33 L
+d 36 32 L
+d 10 31 L
+dr2 32 23 L
+dl1 13 36 L
+dr1 18 34 L
+dr1 23 22 L
+dl2 13 22 M
+d4 27 18 L
+s 26 18 B
+d 8 30 L
+s 7 30 B
+d 39 39 L
+s 38 39 B
+dr1 34 20 L
+d5 19 22 L
+dl1 19 26 S
+d 39 33 M
+dr1 21 35 L
+dr2 22 44 M
+dr1 36 46 S
+d7 16 47 S
+dr1 19 48 D
+d7 39 49 D
+tip 4 27
+tip 4 26
+tip 11 19
+tip 11 18
+tip 18 16
+tip 19 15
+tip 24 13
+tip 28 14
+tip 28 13
+tip 32 14
+tip 33 13
+tip 37 20
+tip 37 19
+tip 41 19
+tip 44 23
+tip 44 22

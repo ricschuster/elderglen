@@ -5097,3 +5097,467 @@ species map there (as `DARK` here); blossom to be hand placed with the leaves; f
 may want one step paler.
 
 Review: `art-source/build/review/ft4-orange.png` (`review_ft1.py --species orange`).
+
+## Package FT4b (2026-12-11): orange shape pass
+
+The shape pass on the FT4 orange, shape level only (no single leaves and no hand placed
+blossom; FT4c draws them), judged at 8x against the finished apple. `art-source/plants/orange.png`,
+`orange-summer.png` and `orange-fall.png` (and their `-mass`, `-wood` layers) are now the source;
+`orange-seed.py` is frozen (it refuses to write over them; `--out` for a trial).
+
+**Method:** as FT3b, a scratch copy of the seed with new geometry, written once into the three
+pictures so they share silhouette and trunk exactly (`stamps/orange.list` rewritten with them),
+then one px touch up (a one pixel spike on the top edge).
+
+**Crown:** the three masses and the front lobe now read as separate lumps at 1x. Each mass is
+shaded as one dome as well as by its clumps (half and half), a dark seam band one to two pixels
+wide runs where a mass meets one in front of it, and full cast shade falls only across masses;
+inside a mass the clumps step down softly, so the web of dark lines is gone. The low clumps
+moved down (the left hangs to about y 49, the front lobe to 47, the right still stops highest),
+and a small right lobe hangs over the right limb. No straight outline run of four or more: a
+bump out in the middle of top and side runs, a notch in underside runs (the upper right had
+three).
+
+**Trunk:** the bow, fork heights and toes kept. Limbs thicker (about 2.7 to 1.5 px radius, was
+2.3 to 1.0), and with the lower crown the left limb is hidden and the right one shorter. The
+dashes are now three long wavy fissures along the trunk, broken every few rows, each with a lit
+ridge on its left. The knot at (21, 64) is a small upright dark lens with a lit lip above left,
+not a hole.
+
+**Colour:** `DARK`, `FALL` and the summer flowers unchanged (31 flowers, same placement rule).
+
+**Fruit:** spots unchanged, (16, 9), (33, 22), (10, 26); no lump moved, and they still sit on
+the top, right and left masses (the right one beside the front lobe's seam).
+
+**Judgement calls:** the right mass stays the darkest (away from the light), so the right fruit
+sits near shade; the right limb's outer edge keeps a four pixel straight run (wood, not
+crown). First trial: the seams were two pixels on both sides of every mass edge and the crown
+went near black; cut to the far side only.
+
+**Left over (FT4c):** hand leaves (darker per species map in `leaves_hand.py`), hand placed
+blossom, fall's lit gold one step paler; some single dark pixels from the leaf tufts remain.
+
+Review: `art-source/build/review/ft4b-orange.png` (`review_ft1.py --species orange
+art-source/build/review/ft4b-orange.png`).
+
+## Package FT4c (2026-12-11): orange hand drawn leaves
+
+The orange's leaves by the FT1e method on the FT4b picture (git `bea82010`): silhouette (plus
+the leaf tips), trunk, limbs and the fruit spots unchanged.
+
+**Leaves:** `art-source/stamps/orange-leaves.list`, the apple's library with its own placements.
+A scratch script drafted the back, rim, middle and front layers over the four masses (top, left,
+right, low front lobe), each with its own height bands and a light half FT4b's mass shading and
+half a dome per mass (lit upper left, the right mass and the underside darker); middle leaves
+skip FT4b's seams. Leaves changing two pixels or fewer were removed (38; three lit leaves set
+under the fruit spots stay), then 13 pocket leaves went by hand into the flat dark pockets:
+102 leaves (6 B, 19 L, 33 M, 24 S, 20 D, more lit than the apple so the darker map reads
+glossy) and about 12 pointed tips, sparser than the apple's so the round crown does not bristle.
+
+**Colour:** `GREEN_BY["orange"]` in `leaves_hand.py`, FT4's `DARK` (steps 0 and 1 `olive` 0,
+then `turf` 1, `turf` 2, `meadow` 1, `turf` 3, `turf` 4). The composite is now a `compose()`
+function; apple, apricot and cherry rerun from their bases to a scratch path are byte identical.
+
+**Cleanup:** FT1d's orphan sweep (6 uniform orphans, 9 lone holes); no 4 by 4 flat area, two 3
+by 3 dark pockets left on the rim only. The crown is redrawn from the gap tone, so FT4b's single
+dark tuft pixels are gone. The fall is mapped again from the cleaned spring.
+
+**Summer:** FT4's flowers dropped; 30 white star flowers (FT4's flower: `linen` petals, a `bloom`
+2 or `gold` 2 eye, an olive pixel under the right petal) in 14 clumps on the cleaned spring,
+denser on the lit upper left, none touching the outline.
+
+**Fall:** `FALL_BY["orange"]` kept: beside the apple's fall the pale gold reads light, not heavy,
+so the lit gold was not made paler. **Fruit:** spots unchanged, (16, 9), (33, 22), (10, 26),
+each on a lit leaf; the right one nearer shade (the right mass is the darkest, as FT4b).
+
+**Judgement:** at 1x and 8x the leaves read one by one on the olive gaps at the apple's size and
+density, darker and bluer than the apple, round and glossy. As with the apple and cherry the
+masses read more as one leafy mass than FT4b's lumps. One fix round (pocket leaves, fewer tips).
+**Left over:** a darker seam pass if the owner wants FT4b's lumps back; the `-mass` and `-wood`
+layers stay as FT4b left them.
+
+Review: `art-source/build/review/ft4c-orange.png` (`review_ft1.py --species orange
+art-source/build/review/ft4c-orange.png`).
+
+**Owner look (2026-12-11):** the orange approved as is (leaves, darker green, summer blossom,
+fall gold, one leafy crown).
+
+## Package FT5 (2026-12-11): peach tree finish, structure pass
+
+The fifth fruit tree, structure pass only; a px shape pass (FT5b) and hand drawn leaves (FT5c)
+follow; `peach-seed.py` is not frozen yet. **Method:** `art-source/plants/peach-seed.py`, by the orange's method with FT3's and FT4's
+lessons from the start: the crown is the union of 13 clumps in four masses (top, set right for
+the lean; right; left; a low front mass over the limbs), bumps all round the rims, narrow
+strands (tall thin ellipses) hanging from every lower rim so the underside is an uneven fringe,
+sky holes filled. Each mass is shaded half as one dome and half by its clumps (FT4b), undersides
+softened so they shade rather than go black, a dark seam on the far side only where a mass meets
+one in front, cast shade only across masses. Crown about 35 wide (39 with bumps), y 2 to 56.
+
+**Leaves:** new stamps `stamps/peach-d.png`, `-dl`, `-dr`, `-s`: one long narrow drooping leaf
+each (2 px wide, 4 to 6 long, lit upper edge, dark lower side) on a jittered 4 by 3 lattice
+(`stamps/peach.list`); FT5c can reuse them as the peach's library (5 = h, 4 = m, 2 = o).
+
+**Trunk:** it rises straight from the foot and turns right at an elbow at y 68, so the crown
+leans right (apple leans right all along, apricot left, cherry bows right, orange bows left
+low). A low asymmetric fork: a thick right limb at y 61, the left limb and a short leader at y
+59, overlapped by the low mass so only about five rows of limb show. Dark red brown bark in
+small scaly plates (short cracks in a brick pattern with a lit lip above) and a gum knob on the
+right of the elbow. Three dark toes, the long one to the left front, notched at x 20 and 28.
+
+**Colour:** FT1f's `WARM` map unchanged; the peach reads lighter than the apple through its
+zones (about half a step higher, shallower pockets). A first map one `turf` step up read lime.
+Fall is red (`FALL` in the seed: `cloth` 1 to 3, `fruit` 3, lit tips `cloth` 4), brighter and
+warmer than the cherry's deep red. Spring and summer are `peach.png` on `home` and
+`home-summer` (no blossom; the rulings give it to the cherry and the orange only).
+
+**Fruit:** `fruit-on-peach.png`, 6 by 6: `fruit` 4 body lit upper left, `fruit` 3 rosy blush,
+a `fruit` 2 crease from the stem, `fruit` 1 outline, a bark stem and a two pixel leaf. Spots
+(24, 7), (11, 25), (30, 38) on lit lumps of the top, left and low masses (PT1b's moved with
+the new crown); `review_ft1.py` gains them. `materials.txt` needs no new line (the warm green,
+red fall and fruit groups already cover it).
+
+**Fix rounds:** two. A near black core and a lime first map (an inner clump fills the core,
+lighter seams, `WARM` back); then a dark shelf across the crown (softer undersides, the top mass
+moved right for the lean, the top lowered so the tree is 78 px).
+
+**For the shape pass (FT5b):** the crown reads as three stacked tiers (top, middle pair, low):
+let the masses overlap more so it reads as one leaning tree; the left side runs straight at x 7
+for ten rows (y 29 to 38) and at x 9 and 11 for four to five; short runs on the right at x 41
+and 43; the far side seam under the left mass is still a dark band; the strands inside the
+crown read as vertical speckle at 1x; the knob and the plates want a px look at 8x. Review:
+`art-source/build/review/ft5-peach.png` (`review_ft1.py --species peach <out.png>`).
+
+## Package FT5b (2026-12-11): peach shape pass
+
+The shape pass on the FT5 peach, shape level only (no single leaves; FT5c draws them), judged at
+1x beside the approved apple and orange and crop by crop at 8x. `art-source/plants/peach.png` and
+`peach-fall.png` (and their `-mass`, `-wood` layers) are now the source; `peach-seed.py` is
+frozen (it refuses to write over them; `--out` for a trial).
+
+**Method:** as FT3b and FT4b, a scratch copy of the seed with new geometry, written once into
+both pictures so they share silhouette and trunk exactly (`stamps/peach.list` rewritten with
+them); the knob and the outline bumps are hand pixel tables in that copy.
+
+**Crown:** the layer cake is gone. The 13 clumps now lie in four masses that run diagonally
+with the lean: a tall back mass top right (y 2 to 28), a left mass that starts lower and hangs
+to y 41, a front right mass over the core, and the low mass (left lobe lowest, right lobe
+highest). The masses overlap, so their undersides step down left to right instead of running
+as flat bands. Undersides softer (the left mass softest), the left mass's far side seam lighter
+(no dark band above the low mass), cast shade lighter. No outline run of four or more: ten one
+pixel bumps (left side at y 5, 20, 29, 33, 41; right at y 19 and 48; top at x 11, 17, 26).
+
+**Strands:** full on the lower rims (the fringe, four rows above the sky); inside the crown
+they thin to a soft half step mottle, so the vertical speckle is gone at 1x.
+
+**Green:** `LIGHT` without `turf` 5 (5 and 6 both `turf` 4), zones 0.3 lower so `turf` 3 and
+the olive gaps show: the apple's warm family, lighter, no lime. `meadow` 2 and 3 were tried and
+dropped: `home-summer` turns them khaki. **Fall:** `cloth` 0 to 3 for depth with olive gaps;
+the lit tips (`cloth` 4, a few `fruit` 3) only on the upper right (the top mass, y < 24,
+x 22 and over); still warmer and brighter than the cherry, which tops out on `fruit` 3.
+
+**Trunk:** elbow, fork and toes kept. The gum knob is now a round lump out of the right side
+at the elbow (x 29 to 30, y 66 to 68) with a lit cap and a dark crease against the trunk. The
+trunk below the fork lost the Bayer checker (flat tones with soft noise) so the plate cracks
+read; the limbs keep it.
+
+**Fruit:** spots unchanged, (24, 7), (11, 25), (30, 38), on lit lumps (zones 5.0, 3.5, 3.9);
+`review_ft1.py` unchanged.
+
+**Judgement calls:** the brief's "lit tips on the upper right" was read as the top mass (which
+the lean puts upper right), lit on its own upper left. A small dark pocket at about (28, 14),
+where the left mass meets the top mass, was kept as an olive gap. Two fix rounds.
+
+**Left over for FT5c:** hand drawn leaves from the peach stamps; the low mass still reads a
+little as its own lighter lobe under a soft step on the left; plate lips at 8x are faint.
+
+Review: `art-source/build/review/ft5b-peach.png` (`review_ft1.py --species peach
+art-source/build/review/ft5b-peach.png`).
+
+## Package FT5c (2026-12-11): peach hand drawn leaves
+
+The peach's leaves by the FT1e method on the FT5b picture (git `d85cfe3e`): silhouette (plus
+the leaf tips), trunk, limbs and the fruit spots unchanged.
+
+**Leaves:** `art-source/stamps/peach-leaves.list` with its own library after the FT5 stamps
+(`peach-d`, `-dl`, `-dr`, `-s`): long narrow drooping leaves, 2 to 3 px wide and 5 to 6 long,
+plus `d3` (a broader hanging leaf), `ldl` and `ldr` (long leaves arching out and down on the side
+rims) and narrow `u`, `ul`, `ur` on the top rim only. Flow: up and out on the top rim, drooping
+everywhere else, leaning out at the sides, hanging on the lower rims (the fringe, with hanging
+points under it). A scratch script drafted the back, rim, middle and front layers, lit from the
+FT5b tones smoothed; leaves changing four pixels or fewer were removed, then pocket leaves went
+into 3 by 3 dark pockets and long gap seams: 104 leaves, 18 pointed tips. The peach reads as
+drooping chevrons, not the apple's round tufts.
+
+**Colour:** `GREEN_BY["peach"]` in `leaves_hand.py`, `WARM` with step 6 on `turf` 4 (no `turf`
+5, FT5b's lime finding). Because a B leaf's body and highlight are then one colour, B leaves
+(blobs in green) are kept to the top mass and the fruit spots; the crown reads lighter than the
+apple through more M and L leaves. Gap share 41 % (apple 47 %, orange 45 %). **Fall:**
+`FALL_BY["peach"]` (`cloth` 0 to 3, `fruit` 3 on the brightest, olive gaps) and a new
+`FALL_TIPS["peach"]`: step 6 in the top mass (x 22 and over, y under 24) is `cloth` 4, the lit
+tips on the upper right. Apple, apricot, cherry and orange rerun from their bases to a scratch
+path with the old and new script are byte identical.
+
+**Cleanup:** FT1d's orphan sweep (12 uniform orphans, 29 lone holes); no 4 by 4 flat area. The
+fall is mapped again from the cleaned spring. **FT5b leftovers:** the low mass now takes the
+same leaves as the rest, its light lowered by half a step and more toward the bottom, so it no
+longer reads as its own lighter lobe; the bark plate lips at 8x got darker cracks (`bark` 1)
+and a brighter lip (`bark` 5) on the lit left of four plates (19 pixels by hand, both pictures).
+
+**Fruit:** spots unchanged, (24, 7), (11, 25), (30, 38), each over a B leaf between two L leaves
+(the top spot sits on the rim, so its left side meets the outline).
+
+**Judgement:** at 1x and 8x the leaves read one by one on the olive gaps, a little denser than
+the apple's (narrow leaves), lighter and warmer, and different in kind (hanging). Two fix
+rounds: wider leaves and lighter tones (the first draft was 2 px streaks, 55 % gaps), then a
+sparser back layer and fewer seam fillers (the gaps had closed to 39 %).
+**Left over:** the lower right underside is the darkest part, as the apple's; the `-mass` and
+`-wood` layers stay as FT5b left them.
+
+Review: `art-source/build/review/ft5c-peach.png` (`review_ft1.py --species peach
+art-source/build/review/ft5c-peach.png`).
+
+**Owner look on the peach (2026-12-11):** not approved. (1) The leaves line up into regular
+chevrons and read like a feather or a fir: break them up so they read as single hanging leaves,
+not a pattern. (2) The crown goes lower and wider (replaces the PT1b row's "tall and narrow"): a
+spreading peach, not a column. (3) More colour difference between spring and summer. Rework in
+FT5d (crown) and FT5e (leaves and season colours).
+
+## Package FT5d (2026-12-11): peach crown lower and wider
+
+The owner's ruling on the peach (point 2): the crown goes lower and wider, a spreading peach,
+not a column (replaces PT1b's "tall and narrow"). Shape level only, masses shaded, no single
+leaves: FT5c's chevron leaves are gone from `art-source/plants/peach.png` and `peach-fall.png`
+(and their `-mass`, `-wood` layers), now FT5d and the source; `peach-seed.py` stays frozen
+(its header says so).
+
+**Method:** a scratch copy of the FT5b script with new geometry, written once into both
+pictures so they share silhouette and trunk exactly, the outline fixes as pixel tables in it.
+
+**Crown:** 12 clumps in four masses: a broad, slightly flat top set a little right (the lean),
+a left and a right wing that slope out and droop at the edges (the right one lowest), and a
+front mass over the open centre with two low lobes. About 45 wide (x 2 to 46) and 39 tall
+(y 14 to 53): wider than tall, the top 14 rows lower than the apple's, so the tree is 66 px.
+Bumps all round, no outline run of four or more, sky holes and two deep sky channels in the
+underside filled, seams on the far side only, the drooping strand fringe kept on the lower
+rims; inside the crown a soft mottle only.
+
+**Trunk:** the foot, toes, elbow, gum knob and FT5c's hand plate lips (15 of 19 pixels, y 64
+down) kept; above the elbow a short rise to a low fork at y 63 into three spreading limbs (a
+vase): left to x 12, a leader, a thicker right one to x 39, overlapped by the crown so about
+eight rows of limb show.
+
+**Colour:** `GREEN_BY["peach"]`, `FALL_BY["peach"]` and `FALL_TIPS["peach"]` from
+`leaves_hand.py`, unchanged. **Fruit:** spots (24, 15), (5, 27), (36, 36) on lit lumps of the
+top, the left wing and the right wing (zones 5.0, 5.4, 4.3); `review_ft1.py` updated.
+
+**Judgement:** at 1x beside the apple and orange it reads as a low dome on a vase of limbs, not
+a lollipop. Fix rounds: the first crown sat high on long bare limbs (lowered), then a boxy
+outline with straight sides (the upper wings dropped two rows so it slopes out to the droop).
+
+**For FT5e:**
+
+- Hand leaves on this crown (the peach library); `stamps/peach-leaves.list` and
+  `stamps/peach.list` are stale (FT5c and FT5 crowns).
+- Break the leaves up into single hanging leaves, not chevron rows (owner point 1).
+- More colour difference between spring and summer (owner point 3).
+- The right wing is the darkest mass, so its fruit sits nearer shade.
+
+Review: `art-source/build/review/ft5d-peach.png` (`review_ft1.py --species peach
+art-source/build/review/ft5d-peach.png`).
+
+## Package FT5e (2026-12-11): peach hand drawn leaves and season colours
+
+The owner's ruling on FT5c, points 1 and 3, on the FT5d crown (git `c9dd3ac0`): silhouette
+(plus the leaf tips), trunk and fruit spots unchanged.
+
+**Leaves:** `art-source/stamps/peach-leaves.list`, rewritten with a wider library of long
+narrow peach leaves: `d` straight, `d4` and `d5` short, `d7` long, `dl1` and `dr1` a slight
+lean, `dl2` and `dr2` a stronger one, `ldl` and `ldr` arching out, `u`, `ul`, `ur` on the top
+rim, `s` a filler. A scratch script drafted the layers with no lattice: centres scattered at
+random spacing (back, middle and front layers, the front on the lit parts), each hanging
+leaf's lean picked at random and not mirrored by side (the mirrored side leans made FT5c's
+chevrons), rim leaves at irregular steps (arching out on the sides, up and out on top,
+hanging on the lower rims for the fringe), then pocket leaves in 3 by 3 dark pockets; leaves
+changing four pixels or fewer removed: 108 leaves, 16 tips. Tones from FT5d's mass shading
+smoothed, with a little random spread. Olive 48 % of the crown (apple about 44 %).
+
+**Colour:** spring and summer are now two pictures. `GREEN_BY["peach"]` is the spring: steps
+2 to 6 on `turf` 2, `meadow` 3, `turf` 4, `meadow` 4, `meadow` 5 (the soft yellow greens of
+`home`, no `turf` 5). A new `SUMMER_BY` in `leaves_hand.py` writes `peach-summer.png` in
+FT5c's deeper warm green near the apple (`WARM`, step 6 on `turf` 4). Side by side at 1x the
+spring reads lighter and yellower, the summer deeper. `FALL_BY["peach"]` unchanged;
+`FALL_TIPS` moved to the new top mass (x 22 to 39, y 10 to 26). Apple, apricot, cherry and
+orange rerun from their bases with the old and new script are byte identical.
+
+**Cleanup:** FT1d's orphan sweep on the step map (12 uniform orphans, 5 lone holes), then all
+three pictures painted from it, so they stay in step; no 4 by 4 flat area. **Fruit:** spots
+unchanged, (24, 15), (5, 27), (36, 36), each over a B filler and an L leaf.
+
+**Review:** `review_ft1.py` gains `CROP` (the 8x window per species; the peach's is y 8 to
+58) and the fruit view uses the summer sibling unless the species is the orange (its sibling
+is blossom). **Judgement:** at 1x and 8x the leaves read as single hanging leaves at random
+angles, no rows; the crown is a little busier with olive than the apple. One look, no fix
+round beyond the spring map (`meadow` 3 for step 3, lighter than `turf` 3).
+**Left over:** the game does not yet pick a `-summer` sibling (the orange's waits too); until
+it does, `peach.png` on `home-summer` turns its `meadow` khaki.
+
+Review: `art-source/build/review/ft5e-peach.png` (`review_ft1.py --species peach
+art-source/build/review/ft5e-peach.png`).
+
+**Owner look (2026-12-11):** the peach approved as is after FT5e (low wide crown, single
+hanging leaves, spring and summer siblings, red fall).
+
+## Package FT6 (2026-12-11): pomegranate tree finish, structure pass
+
+The sixth and last fruit tree, structure pass only; a px shape pass (FT6b) and hand drawn leaves
+(FT6c) follow; `pomegranate-seed.py` is not frozen yet (it writes over its own pictures).
+**Method:** `art-source/plants/pomegranate-seed.py`, by the peach's method with the owner's
+peach lessons from the start. The crown is one mound, the union of 24 small clumps in five
+masses (top, right, left, low right, and the low left in front, the widest and lowest), small
+bumps all round the rims, sky holes filled. Any outline run of four or more gets a one pixel
+bump at its middle (an automatic check, none left). The underside is uneven: the low left lobe
+hangs to y 67, the low right stops near y 65, the middle lifts over the stems. Each clump is
+shaded a third as itself, a third as its mass and a third as the whole mound, so the five masses
+read as one shrub; seams on the far side only and broken by noise. Two fix rounds: a first
+draft read as two stacked tiers on bare stems (staggered, lowered), then a summer too near spring.
+**Size:** 63 px tall (y 17 to 79), 46 wide, widest near the foot: PT1b's 72 was the shortest,
+and with the peach at 66 since FT5d, 63 keeps the pomegranate the shortest.
+**Wood, its own character:** a short knobby base (y 73 to 79) that splits at once into three
+short stems (a shrub, not a trunk): left out to the low left mass, the middle a little left, the
+right the thickest. Grey brown bark (higher on `bark` than the peach's dark red brown) that
+twists in fine diagonal ribs, a groove and a lit ridge every fourth diagonal; two toes and a
+front knob, notched.
+**Leaves:** new stamps `stamps/pomegranate-u`, `-ul`, `-ur`, `-v` (a V pair, a bunch), `-ol`,
+`-or`, `-s`: small, narrow, glossy, one pixel wide with a bright tip, scattered by dart throw
+(about 2.6 px apart, no lattice; `stamps/pomegranate.list`), the gloss only on lit zones. The
+hand leaf package can reuse them (5 = h, 4 = m, 2 = o).
+**Seasons:** spring `pomegranate.png` on `home` in FT1f's `WARM` (the apple's green). Summer
+the sibling `pomegranate-summer.png`, yellow green on `leaf` 3 to 6 (these keep their hue on
+`home-summer`; `meadow` and `lawn` turn khaki there, `turf` 5 and 6 read lime), a step lighter
+throughout so the two read apart at 1x. Fall `pomegranate-fall.png`, gold orange (`amber` 1 to
+3 and `gold` 2 and 3). No flowers: the rulings give blossom to the cherry and the orange only.
+`materials.txt` gains `leaf,olive,bark`.
+**Fruit:** `fruit-on-pomegranate.png`, 7 by 7, deep red on `cloth` (outline 0, body 2, lit 3, a
+4 fleck, shade 1), a three pointed crown on a lit tube. Spots (18, 21), (32, 45), (9, 42) on lit
+lumps of the top, low right and low left masses (zones 5.7, 4.5, 5.4). `review_ft1.py` gains
+the spots, a `CROP` (y 14 to 72) and shows the orange and peach beside the apple.
+**For the shape pass (FT6b):**
+
+- The gloss dots read as an even speckle at 1x (FT6c's leaves replace them); the far side seams
+  on the left mass still draw short dark strokes at 8x.
+- The three stems are thin straight strokes for about ten rows; a slight twist or a sucker.
+- Spring's lit crest on `turf` 5 is the brightest green of the six; watch it for lime.
+- Check that the bark ribs do not turn into stripes at 1x and that the fruit's crown reads.
+
+Review: `art-source/build/review/ft6-pomegranate.png` (`review_ft1.py --species pomegranate
+art-source/build/review/ft6-pomegranate.png`).
+
+## Package FT6b (2026-12-11): pomegranate shape pass
+
+The shape pass on the FT6 pomegranate, shape level only (no single leaves; FT6c draws them),
+judged at 1x beside the approved apple, orange and peach and crop by crop at 8x.
+`art-source/plants/pomegranate.png`, `pomegranate-summer.png` and `pomegranate-fall.png` (and
+their `-mass`, `-wood` layers) are now the source; `pomegranate-seed.py` is frozen (it refuses
+to write over them; `--out` for a trial, `--force` would undo the pass).
+
+**Method:** as FT5b, a scratch copy of the seed with new shading and stems, written once into
+all three pictures, so they share silhouette and trunk exactly. Silhouette unchanged: 63 px
+(y 17 to 79), x 1 to 46, no outline run of four or more.
+
+**Crown:** the gloss tips are gone (the even speckle at 1x). In their place small lumps of
+about 4 px, each lit on its upper left and shaded on its lower right, with darker gaps between,
+the bright step only on the lit side of the crown; then an orphan sweep. Each clump is now
+shaded more by its mass (0.48) and less by the whole mound (0.22), so the five masses read as
+lumps of one shrub. Far side seams deeper (`2` and under) except the top mass's (softer) and
+the left mass's (soft, no dark strokes at 8x).
+
+**Colour:** summer to a deeper warm yellow green with dark gaps: steps 2 to 6 on `meadow` 0,
+`meadow` 1, `leaf` 4, `leaf` 4, `leaf` 5 (on `home-summer` `meadow` 0 and 1 are warm dark
+greens, not khaki; `leaf` 6, the pale sage, dropped). Spring's step 6 to `turf` 4 (the large
+`turf` 5 crest read lime). At 1x spring reads brighter and purer, summer deeper and yellower.
+Fall map unchanged: with the lumps it shows `amber` 1 and 2 gaps under the gold.
+
+**Stems:** each bows a little (the middle one swings right then back left) and tapers from
+about 2.5 to 1.5 px radius; the bark ribs are softer (groove -0.9, ridge +0.4), broken by
+noise and stepped every five rows, so they twist without stripes at 1x. A short sucker leaves
+the base on the left with a three leaf tuft.
+
+**Fruit:** spots unchanged, (18, 21), (32, 45), (9, 42), on lit lumps (zones 5.6, 4.7, 5.5);
+the fruit's crown reads at 1x; `review_ft1.py` unchanged.
+
+**Judgement calls:** the masses' parting is a broken one pixel dark line under the top mass
+(kept: it reads as the parting, not a stroke). The sucker is small at 1x (a green fleck at the
+foot); kept, as it reads at 4x. One fix round (a first smooth draft read as plastic).
+
+**Left over for FT6c:** the hand leaves on these lumps (the FT6 stamps are the library;
+`stamps/pomegranate.list` is stale, the FT6 crown); the game does not yet pick a `-summer`
+sibling (as the peach and orange).
+
+Review: `art-source/build/review/ft6b-pomegranate.png` (`review_ft1.py --species pomegranate
+art-source/build/review/ft6b-pomegranate.png`).
+
+## Package FT6c (2026-12-11): pomegranate hand drawn leaves
+
+The pomegranate's leaves by the FT1e method with FT5e's random placement, on the FT6b picture
+(git `7395c10e`): silhouette (plus the leaf tips), stems, sucker and fruit spots unchanged.
+
+**Leaves:** `art-source/stamps/pomegranate-leaves.list`, its library after the FT6 stamps
+(`stamps/pomegranate-*`): small, narrow, glossy leaves 2 to 3 px wide and 3 to 5 long, the
+highlight on the tip and upper edge: `u`, `u4`, `ul`, `ur`, `l`, `r`, `dl`, `dr`, `d`, `d5` and
+a filler `s`. FT6's `-v` pair was left out (a V reads as a chevron). A scratch script drafted
+the layers with no lattice: centres scattered at random spacing (a little wider in the shade),
+each leaf's angle picked at random within its band (up and out on top, out or any way in the
+middle, hanging below), never mirrored by side; rim leaves at irregular steps; pocket leaves in
+3 by 3 and then 2 by 2 dark pockets, but not in the deepest partings between masses; leaves
+changing three pixels or fewer removed; nine lit leaves round the fruit spots drawn last:
+219 leaves, 12 tips (two pixels each). Tones from FT6b's mass shading (smoothed one pixel,
+contrast 2.2, a little random spread), so the five masses stay lumps of one shrub, lit on
+their upper left. Olive 49 % of the crown (apple 47 %, peach 48 %).
+
+**Colour:** FT6b's season maps as `GREEN_BY`, `SUMMER_BY` and `FALL_BY` entries
+"pomegranate" in `leaves_hand.py` (spring `WARM` with step 6 on `turf` 4; summer `meadow` 0,
+1, `leaf` 4, 4, 5; fall `amber` 1, 2, `gold` 2, `amber` 3, `gold` 3). Apple, apricot,
+cherry, orange and peach rerun from their bases with the old and new script are byte
+identical. At 1x spring reads brighter and purer, summer deeper and yellower.
+
+**Cleanup:** FT1d's orphan sweep on the step map (25 uniform orphans, 17 lone holes), then all
+three pictures painted from it, so they stay in step; the sucker's tuft (x under 20, y 67 on)
+restored from FT6b (the composite fills it with the gap tone). No 4 by 4 flat area. **Fruit:** spots unchanged, (18, 21), (32, 45), (9, 42); round each, 41 to 55 % of the pixels
+are lit leaves (steps 4 to 6); the fruit's crown reads at 1x.
+
+**Judgement:** at 1x beside the apple, orange and peach the leaves are finer (small leaves, as
+the species), single, with no rows or chevrons; the top mass reads lit, the right and low right
+in shade. Summer shows its highlight only on B leaves (FT6b's map gives steps 4 and 5 one
+colour), so it reads a little flatter than spring; kept, as the rulings keep the maps. Two
+looks; the fix went to tone contrast for the masses and lit leaves round the low right fruit.
+**Left over:** the five masses part less sharply than in FT6b (the gap runs through all of
+them now); the game does not yet pick a `-summer` sibling (as the peach and orange).
+
+Review: `art-source/build/review/ft6c-pomegranate.png` (`review_ft1.py --species pomegranate
+art-source/build/review/ft6c-pomegranate.png`).
+
+**Owner look on the pomegranate (2026-12-11):** leaves and shape kept as they are, no flowers;
+wants a bit more colour difference between spring and summer (FT6d, colour only).
+
+## Package FT6d (2026-12-11): pomegranate season colours
+
+The owner's ruling on FT6c: leaves, shape and fall kept, no flowers; spring and summer further
+apart. Colour only: `GREEN_BY` and `SUMMER_BY` "pomegranate" in `leaves_hand.py` changed.
+**Method:** FT6c's cleaned step map recovered from its spring and summer pairs (each pair
+maps to one step), both pictures repainted from it; the step map of each new picture equals
+the old one, wood and every other pixel unchanged. `pomegranate-fall.png` untouched; apple,
+apricot, cherry, orange and peach rerun with the old and new script are byte identical.
+**Spring:** steps 2 to 6 on `meadow` 2, `turf` 3, `turf` 4, `meadow` 4, `meadow` 5, a
+fresher, lighter young green (FT6c's steps 2 and 3 were near one colour on `home`; no
+`turf` 5, which read lime). **Summer:** `meadow` 0, `lawn` 1, `meadow` 1, `leaf` 4, `leaf` 5
+on `home-summer`: deeper, warm in the mid tones (`meadow` 1 on step 4, the largest), and step
+6 a real highlight (FT6c gave 4 and 5 one colour). No khaki, no lime there.
+**Judgement:** at 1x side by side spring reads light and fresh, summer deep and warm green,
+clearly apart; beside the peach's summer the pomegranate summer is darker and warmer. Two
+looks: a first summer with `lawn` 2 and 3 on the lit steps read dusty khaki, so the lit steps
+went to `leaf` 4 and 5 and the warmth to the mid tones.
+
+Review: `art-source/build/review/ft6d-pomegranate.png` (`review_ft1.py --species pomegranate
+art-source/build/review/ft6d-pomegranate.png`).
+
+**Owner look (2026-12-11):** the pomegranate approved as is after FT6d.

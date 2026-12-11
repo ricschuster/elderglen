@@ -17,6 +17,12 @@ after the px cleanup that follows, so this refuses to write over them without --
     python3 art-source/plants/leaves_hand.py apple --base <ft1b.png> [--out dir] [--force]
     python3 art-source/plants/leaves_hand.py apricot --base <ft2b.png> (FT2c, git 9518f8d8)
     python3 art-source/plants/leaves_hand.py cherry --base <ft3b.png> (FT3c, git dcece4b8)
+    python3 art-source/plants/leaves_hand.py orange --base <ft4b.png> (FT4c, git bea82010;
+        the orange writes its greens in `DARK`, GREEN_BY)
+    python3 art-source/plants/leaves_hand.py peach --base <ft5d.png> (FT5e, git c9dd3ac0;
+        GREEN_BY the spring, SUMMER_BY writes peach-summer.png, FALL_BY and FALL_TIPS)
+    python3 art-source/plants/leaves_hand.py pomegranate --base <ft6b.png> (FT6c, git 7395c10e;
+        GREEN_BY, SUMMER_BY and FALL_BY; the sucker's tuft is restored from the base by hand)
 """
 import argparse
 import os
@@ -38,6 +44,27 @@ REACH = 2  # how far a tip may stand past the silhouette
 # gaps and the outline on the near black `olive`, the rest version (b) of FT1e
 WARM = {0: ("olive", 0), 1: ("olive", 0), 2: ("turf", 2), 3: ("meadow", 1), 4: ("turf", 3),
         5: ("turf", 4), 6: ("turf", 5)}
+# FT4c: the orange's greens a step darker and a little bluer than the apple's (FT4's `DARK`):
+# the olive gaps and outline, the leaves on the dark end of turf, `turf` 4 only on the brightest
+GREEN_BY = {"orange": {0: ("olive", 0), 1: ("olive", 0), 2: ("turf", 1), 3: ("turf", 2),
+                       4: ("meadow", 1), 5: ("turf", 3), 6: ("turf", 4)},
+            # FT5e (owner 2026-12-11): the peach's spring a fresh, lighter, yellower young
+            # green (the soft `meadow` 3 to 5 of `home`, no `turf` 5, which read lime); its
+            # summer is SUMMER_BY
+            "peach": {0: ("olive", 0), 1: ("olive", 0), 2: ("turf", 2), 3: ("meadow", 3),
+                      4: ("turf", 4), 5: ("meadow", 4), 6: ("meadow", 5)},
+            # FT6d (owner 2026-12-11): the pomegranate's spring a fresher, lighter young
+            # green, further from its summer (no `turf` 5, which read lime); summer SUMMER_BY
+            "pomegranate": {0: ("olive", 0), 1: ("olive", 0), 2: ("meadow", 2),
+                            3: ("turf", 3), 4: ("turf", 4), 5: ("meadow", 4),
+                            6: ("meadow", 5)}}
+# FT5e: a species whose summer is its own recolour writes <species>-summer.png in this map
+# (the peach: FT5c's deeper warm green near the apple, `WARM` with step 6 on `turf` 4)
+SUMMER_BY = {"peach": {**WARM, 6: ("turf", 4)},
+             # FT6d: deeper and warmer than FT6c's (`meadow` 0 and 1 stay warm dark greens on
+             # `home-summer`, `lawn` 2 and `leaf` 5 keep their hue there), a real highlight
+             "pomegranate": {0: ("olive", 0), 1: ("olive", 0), 2: ("meadow", 0),
+                             3: ("lawn", 1), 4: ("meadow", 1), 5: ("leaf", 4), 6: ("leaf", 5)}}
 # the fall: FT1's gold map with the gaps and the outline on the olive as well (FT1f)
 FALL = {0: ("olive", 0), 1: ("olive", 0), 2: ("gold", 1), 3: ("gold", 2), 4: ("bloom", 1),
         5: ("gold", 3), 6: ("gold", 4)}
@@ -49,7 +76,18 @@ FALL_BY = {"apricot": {0: ("olive", 0), 1: ("olive", 0), 2: ("amber", 1), 3: ("a
                       4: ("cloth", 2), 5: ("cloth", 3), 6: ("fruit", 3)},
            # FT4: the orange's pale yellowing (orange-seed.py): green shade, gold lit leaves
            "orange": {0: ("olive", 0), 1: ("olive", 0), 2: ("turf", 2), 3: ("turf", 3),
-                      4: ("gold", 2), 5: ("gold", 3), 6: ("gold", 4)}}
+                      4: ("gold", 2), 5: ("gold", 3), 6: ("gold", 4)},
+           # FT5c: the peach's red (FT5b): cloth on the olive, the brightest on `fruit` 3
+           "peach": {0: ("olive", 0), 1: ("olive", 0), 2: ("cloth", 0), 3: ("cloth", 1),
+                     4: ("cloth", 2), 5: ("cloth", 3), 6: ("fruit", 3)},
+           # FT6c: the pomegranate's gold orange (FT6, FT6b): `amber` in the shade, `gold`
+           # on the lit leaves
+           "pomegranate": {0: ("olive", 0), 1: ("olive", 0), 2: ("amber", 1), 3: ("amber", 2),
+                           4: ("gold", 2), 5: ("amber", 3), 6: ("gold", 3)}}
+# FT5c: lit tips only on the upper right (the peach's top mass, which its lean puts there):
+# the brightest step inside the box (x0, x1, y0, y1) takes this colour in the fall
+# (FT5e: the FT5d crown's top mass, a little right of the middle)
+FALL_TIPS = {"peach": ((22, 40, 10, 27), ("cloth", 4))}
 
 
 def read_list(path):
@@ -90,6 +128,33 @@ def main():
         sys.exit(f"{out} is the source now (px cleanup after FT1d); --force or --out")
     base = px.read_indexed(a.base)
     leaves, places, bark, tips = read_list(os.path.join(A, "stamps", f"{a.species}-leaves.list"))
+    step, is_bark = compose(base, leaves, places, tips)
+    res, fall = np.zeros_like(base), np.zeros_like(base)
+    summer = np.zeros_like(base) if a.species in SUMMER_BY else None
+    for s in range(7):
+        res[step == s] = I[GREEN_BY.get(a.species, WARM)[s]]
+        fall[step == s] = I[FALL_BY.get(a.species, FALL)[s]]
+        if summer is not None:
+            summer[step == s] = I[SUMMER_BY[a.species][s]]
+    if a.species in FALL_TIPS:
+        (x0, x1, y0, y1), c = FALL_TIPS[a.species]
+        box = np.zeros_like(step, dtype=bool)
+        box[y0:y1, x0:x1] = True
+        fall[box & (step == 6)] = I[c]
+    for pic in (res, fall) if summer is None else (res, fall, summer):
+        pic[is_bark] = base[is_bark]
+        for x, y, s in bark:
+            pic[y, x] = I[("bark", s)]
+    os.makedirs(out_dir, exist_ok=True)
+    px.write_indexed(res, out)
+    px.write_indexed(fall, os.path.join(out_dir, f"{a.species}-fall.png"))
+    if summer is not None:
+        px.write_indexed(summer, os.path.join(out_dir, f"{a.species}-summer.png"))
+    print("wrote", out, "and its -fall", len(places), "leaves")
+
+
+def compose(base, leaves, places, tips):
+    """The leaf step map (-1 empty, 0 outline, 1 gap, 2 to 6 leaf steps) and the wood mask."""
     is_bark = np.isin(base, [I[("bark", s)] for s in range(7)])
     crown = (base != 0) & ~is_bark
     h, w = base.shape
@@ -148,19 +213,7 @@ def main():
             if not (0 <= yy < h and 0 <= xx < w) or not filled[yy, xx]:
                 step[y, x] = 0
                 break
-    res, fall = np.zeros_like(base), np.zeros_like(base)
-    for s in range(7):
-        res[step == s] = I[WARM[s]]
-        fall[step == s] = I[FALL_BY.get(a.species, FALL)[s]]
-    for pic in (res, fall):
-        pic[is_bark] = base[is_bark]
-        for x, y, s in bark:
-            pic[y, x] = I[("bark", s)]
-    os.makedirs(out_dir, exist_ok=True)
-    px.write_indexed(res, out)
-    px.write_indexed(fall, os.path.join(out_dir, f"{a.species}-fall.png"))
-    print("wrote", out, "and its -fall", len(places), "leaves")
-
+    return step, is_bark
 
 if __name__ == "__main__":
     main()
