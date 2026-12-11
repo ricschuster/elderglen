@@ -9,8 +9,9 @@
 # their placements stamps/pomegranate.list; and the fruit plants/fruit-on-pomegranate.png
 # (7 by 7, drawn at FRUIT_SPOTS).
 # Run from the repo root: python3 art-source/plants/pomegranate-seed.py
-# Not frozen yet: FT6b (the px shape pass) freezes it once it edits the PNGs. Until then it
-# writes over its own pictures; --out <path> writes a trial elsewhere (layers and fruit beside).
+# Frozen after FT6b (the px shape pass, note 115): the PNGs are the source since then. It
+# refuses to write over plants/pomegranate.png; --out <path> writes a trial elsewhere (layers
+# and fruit beside); --force would undo the shape pass.
 #
 # The pomegranate is low and shrubby (PT1b): five masses of small lumps (top, right, left, and
 # two low masses that make it widest near the foot), about 47 wide, the shortest of the six at
@@ -471,6 +472,9 @@ if __name__ == "__main__" and "--check" in sys.argv:
     for x, y in FRUIT_SPOTS:
         print("spot", (x, y), "zone", round(float(zone[y + 3, x + 3]), 1))
     raise SystemExit
+if os.path.exists(OUT) and "--force" not in sys.argv and "--out" not in sys.argv:
+    raise SystemExit(f"{OUT} exists; frozen after FT6b: the PNG is the source since the "
+                     "FT6b shape pass (--force would undo it; --out for a trial)")
 for suffix, cmap in (("", SPRING), ("-summer", SUMMER), ("-fall", FALL)):
     px.write_indexed(remap(out, cmap), f"{BASE}{suffix}.png")
     px.write_indexed(remap(mass, cmap), f"{BASE}{suffix}-mass.png")
