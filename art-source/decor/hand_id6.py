@@ -18,20 +18,22 @@ ID8f (2026-12-10): the owner found the breathing off (a pulse, not a candle). Th
 and the keepsake lantern now flicker as a candle: the still is the resting light and holds most of
 the loop, the light only dips briefly and the core flutters a pixel (`check_candle`).
 
+ID8g (2026-12-10): a candle flame shows through each opening and moves like the torch flame (the
+tip sways and licks up, the body leans), with the ID8f dips kept (`check_flame`, in place of
+`check_breaths` and `check_candle`). The lamps' frames are typed as their glass window
+(`wood`, `iron`), the gourd's as its open smile (`gourd`).
+
     python3 art-source/decor/hand_id6.py [--export] [--review]
 
 `--export` writes the one combined light export, the four ID4 fire loops unchanged followed by
 these three, then the ID8c lanterns: `art/placed/placed-decor-working.png` and `.json` and
-`src/content/decor-loops.json`
-(`hand_id4.py --export` writes the same). `--review` writes `art-source/build/review/id6-glow.gif`
-(the three at 4x beside the player and the campfire at real timing, and a 1x strip on grass) and
-`art-source/build/review/id6-glow-frames.png` (every frame at 8x, one row per piece).
+`src/content/decor-loops.json` (`hand_id4.py --export` writes the same). `--review` writes the
+ID8g review (`hand_id8g.py`).
 """
 import os
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -39,49 +41,17 @@ import hand_id4 as h4  # noqa: E402
 import hand_id5 as h5  # noqa: E402
 
 dt, hk, px, rs, w = h4.dt, h4.hk, h4.px, h4.rs, h4.w
-GIF = os.path.join(dt.ROOT, "art-source", "build", "review", "id6-glow.gif")
-FRAMES_PNG = os.path.join(dt.ROOT, "art-source", "build", "review", "id6-glow-frames.png")
 
-LAMP_LIGHT = set("fghY@")
-LAMP_FLAME = set("Y@")
-
-# Frames 1.. as {cell row: row}. Frame 0 is the still from hand_id5.
-WOOD = [
-    {  # 1 the flame's tip sways upright, a pixel left
-        7: "...O4OfYggO3O...",
-    },
-    {  # 2 it dips a row; the glass dims a step round the core
-        7: "...O4OfggfO3O...",
-        9: "...O4Og@YgO2O...",
-        10: "...O4OfghfO2O...",
-    },
-    {  # 3 the core slides right, the glass above the tip warms a step
-        6: "...OHOfghfO3O...",
-        9: "...O4OgY@hO2O...",
-    },
-]
-
-IRON = [
-    {  # 1 the tip sways upright, a pixel left
-        7: "...OaghYggfkO...",
-    },
-    {  # 2 the core slides right, the glass left of the flame dims a step
-        8: "...OaggYYhfkO...",
-        9: "....OahY@gkO....",
-    },
-]
-
-# ID8e: the gourd breathes. The owner could not see the ID6 flicker (2026-12-10): its three light
-# steps are within 23 of each other in brightness and at most 4 pixels moved. Now on some frames
-# every face pixel steps along RAMP together, so the whole face swells and fades. `e` is a new
-# dim step below the face's edge (`wall` 4, the warm step under `wall` 5).
-RAMP = "eyY@"  # dimmest first: wall 4, wall 5, bloom 2, gold 4
+# ID8e (kept): a frame is the still with rows typed over it, then every light pixel moved `by`
+# steps along the piece's ramp (clamped), the core (`@`) moved `core` steps if given. A dip is a
+# whole-light step down with the core holding.
+RAMP = "eyY@"  # the gourd's face, dimmest first: wall 4, wall 5, bloom 2, gold 4
 DIM = ("wall", 4)
 
 
 def breath(rows=None, by=0, core=None):
-    """A breathing frame: the still with `rows` typed over it, then every light pixel moved `by`
-    steps along RAMP (clamped), the core (`@`) moved `core` steps if given."""
+    """A frame: the still with `rows` typed over it, then every light pixel moved `by` steps along
+    the ramp (clamped), the core (`@`) moved `core` steps if given."""
     return dict(rows=rows or {}, by=by, core=by if core is None else core)
 
 
@@ -102,88 +72,8 @@ def breathe(still, spec, ramp=RAMP):
     return out
 
 
-def check_breaths(pid, still, frames, order, cores, ramp=RAMP):
-    """ID8e asserts for a breathing piece, in place of ID6's cap of 4 pixels: frame 0 is the
-    still, only light pixels change and stay light (the face or cut outs keep their shape), the
-    core never goes below `Y` in any group of `cores` (rows), no frame repeats, and no pixel jumps
-    more than one ramp step from the frame before it in play order (the wrap included)."""
-    assert frames[0] == still, pid
-    for i, g in enumerate(frames):
-        for y in range(dt.H):
-            for x in range(dt.W):
-                a, b = still[y][x], g[y][x]
-                assert (a in ramp) == (b in ramp), (pid, i, y, x, a, b, "a shape changed")
-                assert a in ramp or a == b, (pid, i, y, x, a, b)
-        for lo, hi in cores:
-            assert any(ramp.index(c) >= ramp.index("Y") for r in g[lo:hi] for c in r
-                       if c in ramp), (pid, i, "a core is gone")
-        assert g not in frames[:i], (pid, i, "repeats a frame")
-    for k in range(len(order)):
-        a, b = frames[order[k]], frames[order[(k + 1) % len(order)]]
-        for y in range(dt.H):
-            for x in range(dt.W):
-                if a[y][x] in ramp:
-                    step = abs(ramp.index(a[y][x]) - ramp.index(b[y][x]))
-                    assert step <= 1, (pid, order[k], order[(k + 1) % len(order)], y, x, step)
-
-
-def check_candle(pid, frames, order, durs, ramp=RAMP):
-    """ID8f asserts on the timing of a candle flicker, after `check_breaths`: the still (frame 0)
-    is the resting light and holds most of the loop (at least 70%, with at least two rests of
-    600 ms or more); every other frame is a brief dip or flutter (60 to 130 ms); rests last at
-    most 1400 ms; and no frame is brighter than the still by more than a flutter (the ramp steps
-    of all light pixels together at most 4 above the still), so the light never swells or
-    pulses above its rest."""
-    def level(g):
-        return sum(ramp.index(c) for r in g for c in r if c in ramp)
-
-    assert all(60 <= d <= 1400 for d in durs) and len(set(durs)) > 4, pid
-    rest = [d for i, d in zip(order, durs) if i == 0]
-    assert all(d <= 130 for i, d in zip(order, durs) if i != 0), (pid, "a dip lingers")
-    assert sum(rest) >= 0.7 * sum(durs), (pid, "not steady enough")
-    assert sum(d >= 600 for d in rest) >= 2, (pid, "no long rest")
-    assert all(level(g) <= level(frames[0]) + 4 for g in frames), (pid, "a swell above rest")
-
-
-# ID8f: the owner found the ID8e breathing off. It swelled above the still and sank below it every
-# 130 to 280 ms, the whole face stepping together, so it read as a pulse, not a candle. Now the
-# still is the resting light and holds most of the loop; the light only dips (briefly, 60 to 130
-# ms, sometimes a double dip) and the core flutters a pixel, at uneven gaps.
-GOURD = [
-    breath(by=-1, core=0),  # 1 a dip: the face a step down, the core holding
-    breath(by=-2, core=-1),  # 2 a deep dip: the face to the dim step, the core to glow
-    breath({  # 3 the core flutters left in the mouth, the right of the smile dims
-        28: "OgggyY@@YYyyqqqO",
-    }),
-    breath({  # 4 the core flutters right across the mouth
-        28: "OgggyYY@@@YyqqqO",
-    }),
-    breath({  # 5 a draught: the core bent left and the face a step down (only beside 3)
-        28: "OgggyY@@YYyyqqqO",
-    }, by=-1, core=0),
-]
-# id: (still name in hand_id5, frame edits, play order, ms per played frame, sparks).
-# Slower than the fire (180 to 320 ms against about 105 to 210), uneven, and each piece has its
-# own order and loop length, so placed lights never breathe in step even before the tile phase.
-PIECES = {
-    "wood-lamp-post": ("light-wood-lamp-post", WOOD, [0, 1, 2, 0, 3],
-                       [300, 220, 260, 240, 200], None),
-    "iron-lamp-post": ("light-iron-lamp-post", IRON, [0, 1, 0, 2],
-                       [280, 200, 240, 300], None),
-    "gourd-lantern": ("light-gourd-lantern", GOURD,
-                      [0, 3, 0, 4, 0, 1, 0, 1, 2, 1, 0, 3, 5, 3, 0, 4, 0, 1],
-                      [1000, 80, 140, 90, 760, 80, 60, 100, 70, 90, 1180, 90, 100, 70, 620, 80,
-                       520, 90], None),
-}
-
-
-def still_grid(name):
-    rows, _ = h5.PIECES[name]
-    return ["." * dt.W] * (dt.H - len(rows)) + rows
-
-
-def flame_connected(grid, chars):
-    cells = {(x, y) for y, r in enumerate(grid) for x, c in enumerate(r) if c in chars}
+def flame_connected(grid, cells_of):
+    cells = {(x, y) for y, r in enumerate(grid) for x, c in enumerate(r) if cells_of(x, y, c)}
     if not cells:
         return True
     seen, stack = set(), [next(iter(cells))]
@@ -198,37 +88,141 @@ def flame_connected(grid, chars):
     return seen == cells
 
 
-def frames_of(pid):
-    name, edits, order, durs, _ = PIECES[pid]
-    still = still_grid(name)
-    assert len(order) == len(durs) and sorted(set(order)) == list(range(len(edits) + 1)), pid
-    assert all(order[k] != order[(k + 1) % len(order)] for k in range(len(order))), pid
-    if pid == "gourd-lantern":  # ID8e, ID8f: a candle flicker (no pixel cap)
-        out = [still] + [breathe(still, e) for e in edits]
-        check_breaths(pid, still, out, order, [(24, 29)])
-        check_candle(pid, out, order, durs)
-        return out
-    light = LAMP_LIGHT
-    out = [still]
-    for i, e in enumerate(edits, 1):
-        g = list(still)
-        for y, row in e.items():
-            assert len(row) == dt.W, (pid, i, y, row)
-            g[y] = row
-        changed = 0
+def check_flame(pid, still, frames, order, durs, ramp, flame, windows):
+    """ID8g asserts for a candle flame seen through an opening (the five lamps and lanterns).
+
+    The opening is every pixel on `ramp` in the still (glass, face, paper or cut out, and the
+    flame). Frame 0 is the still; every pixel outside the opening never changes and the opening
+    keeps its shape (light stays light); in each window (rows lo to hi) the flame (ramp steps from
+    `flame` up) is one connected mass and never goes out (at least one pixel at `Y` or above); no
+    frame repeats; no pixel moves more than one ramp step from the frame before it in play order,
+    the wrap included. Timing: 60 to 320 ms per played frame; a dip (the light more than 4 ramp
+    steps under the still in all) lasts at most 130 ms and all dips together at most a quarter of
+    the loop; the still (the resting flame) holds at least a quarter; nothing swells more than 4
+    steps above the still."""
+    lo_flame = ramp.index(flame)
+
+    def level(g):
+        return sum(ramp.index(c) for r in g for c in r if c in ramp)
+
+    assert frames[0] == still, pid
+    for i, g in enumerate(frames):
         for y in range(dt.H):
             for x in range(dt.W):
                 a, b = still[y][x], g[y][x]
-                if a != b:
-                    assert a in light and b in light, (pid, i, y, x, a, b)
-                    changed += 1
-        assert changed <= 4, (pid, i, "more than a little changes", changed)
-        assert "@" in "".join(g), (pid, i, "the core is gone")
-        assert flame_connected(g, LAMP_FLAME), (pid, i, "a flame pixel floats")
-        assert g not in out, (pid, i, "repeats a frame")
-        out.append(g)
-    assert 3 <= len(out) <= 4, pid
-    assert all(180 <= d <= 320 for d in durs) and len(set(durs)) > 2, pid
+                assert (a in ramp) == (b in ramp), (pid, i, y, x, a, b, "the opening changed")
+                assert a in ramp or a == b, (pid, i, y, x, a, b, "a shape changed")
+        for lo, hi in windows:
+            assert any(c in ramp and ramp.index(c) >= ramp.index("Y") for r in g[lo:hi]
+                       for c in r), (pid, i, lo, "the flame went out")
+            assert flame_connected(g, lambda x, y, c: lo <= y < hi and c in ramp
+                                   and ramp.index(c) >= lo_flame), (pid, i, lo, "flame floats")
+        assert g not in frames[:i], (pid, i, "repeats a frame")
+        assert level(g) <= level(still) + 4, (pid, i, "a swell above rest")
+    for k in range(len(order)):
+        a, b = frames[order[k]], frames[order[(k + 1) % len(order)]]
+        for y in range(dt.H):
+            for x in range(dt.W):
+                if a[y][x] in ramp:
+                    step = abs(ramp.index(a[y][x]) - ramp.index(b[y][x]))
+                    assert step <= 1, (pid, order[k], order[(k + 1) % len(order)], y, x, step)
+    assert len(order) == len(durs) and all(60 <= d <= 320 for d in durs), pid
+    dips = [d for i, d in zip(order, durs) if level(frames[i]) < level(still) - 4]
+    assert all(d <= 130 for d in dips), (pid, "a dip lingers")
+    assert sum(dips) <= 0.25 * sum(durs), (pid, "too many dips")
+    assert sum(d for i, d in zip(order, durs) if i == 0) >= 0.25 * sum(durs), (pid, "unsteady")
+
+
+# ID8g (2026-12-10): owner ruling, the lamps and lanterns show a small candle flame through each
+# opening that moves like the torch flame (the tip sways and licks up, the body leans), with the
+# ID8f dips kept. Frame 0 is the new still (hand_id5): a flame of `%` (wall 5), `Y` and `@` on a
+# candle stub, a halo `h` round it on darker glass `f g`. Frames are typed as the glass window
+# only (rows 6 to 9), as `wood(...)` and `iron(...)` build the whole rows.
+LAMP_RAMP = "fgh%Y@"  # glass edge, glass, halo, flame edge, flame body, core
+
+
+def wood(r6, r7, r8, r9, by=0, core=None):
+    """The wood lamp's glass window (x 6 to 9, rows 6 to 9) between its corner posts."""
+    return breath({6: "...OHO" + r6 + "O3O...", 7: "...O4O" + r7 + "O3O...",
+                   8: "...O4O" + r8 + "O3O...", 9: "...O4O" + r9 + "O2O..."}, by, core)
+
+
+def iron(r6, r7, r8, r9, by=0, core=None):
+    """The iron lamp's glass window (x 5 to 10, rows 6 to 8; x 6 to 9, row 9) in its frame."""
+    return breath({6: "...Oa" + r6 + "kO...", 7: "...Oa" + r7 + "kO...",
+                   8: "...Oa" + r8 + "kO...", 9: "....Oa" + r9 + "kO...."}, by, core)
+
+
+WOOD = [  # still: fghf gh%h g%Yh h@Yh, the tip leaning right
+    wood("fhgf", "h%hg", "hY%g", "h@%g"),  # 1 the body leans left, the tip with it
+    wood("fg%f", "ghYh", "g%Yh", "h@Yh"),  # 2 the tip licks up a row
+    wood("fghg", "ggh%", "ghY%", "gY@h"),  # 3 the body leans right, the core slides right
+    breath(by=-1, core=0),  # 4 a dip: the flame shrinks to its core, the glass a step down
+    breath(by=-2, core=-1),  # 5 a deep dip (only through 4): a low ember of a flame
+    wood("f%gf", "hYhg", "hY%g", "h@%g"),  # 6 leaning left, the tip licks up (only beside 1)
+]
+
+IRON = [  # still: fgghgf gh%hgf gh%Yhf hY@h, the tip leaning left
+    iron("fggghf", "ggh%hf", "ghhY%f", "hY@%"),  # 1 the body leans right
+    iron("fgg%gf", "ghYhgf", "gh%Yhf", "hY@h"),  # 2 the tip licks up, curling right
+    iron("fhgggf", "h%hggf", "g%Y%gf", "%@Yh"),  # 3 a lean far left, the core slides left
+    breath(by=-1, core=0),  # 4 a dip
+    breath(by=-2, core=-1),  # 5 a deep dip (only through 4)
+]
+
+
+def gourd(r27, r28, r29, by=0, core=None):
+    """The gourd's open smile (row 27 x 3 to 12, row 28 x 4 to 11, row 29 x 6 to 9)."""
+    return breath({27: "Ogg" + r27 + "qqO", 28: "Oggg" + r28 + "qqqO",
+                   29: "Oqgqgg" + r29 + "gqqqQO"}, by, core)
+
+
+GOURD = [  # still: yeeeyYyeey yeyYYyey y@@y, the tip right of centre under the lip
+    gourd("yeeyYyeeey", "yyYYyeey", "Y@Yy"),  # 1 the flame leans left
+    gourd("yeeeeyYyey", "yeeyYYyy", "yY@Y"),  # 2 it leans right, the core slides right
+    gourd("yeeeeYeeey", "yeeYYeey", "y@@y"),  # 3 a tall thin flick, the halo gone
+    breath(by=-1, core=0),  # 4 a dip: the face and the flame a step down, the core holding
+    breath(by=-2, core=-1),  # 5 a deep dip (only through 4)
+]
+
+# id: (still name in hand_id5, frame edits, play order, ms per played frame, sparks).
+# A candle: slower than the fire (60 to 320 ms against about 105 to 210), the still between most
+# frames (the tip sways out and back), brief dips, and each piece its own order and loop length.
+PIECES = {
+    "wood-lamp-post": ("light-wood-lamp-post", WOOD,
+                       [0, 1, 6, 1, 0, 3, 0, 2, 0, 4, 0, 1, 0, 4, 5, 4, 0, 3, 0, 2],
+                       [280, 200, 140, 160, 300, 220, 260, 150, 320, 80, 240, 210, 290, 70, 90,
+                        60, 310, 190, 230, 170], None),
+    "iron-lamp-post": ("light-iron-lamp-post", IRON,
+                       [0, 3, 0, 1, 0, 2, 0, 4, 5, 4, 0, 1, 0, 3, 0, 2, 0, 4],
+                       [300, 210, 260, 230, 280, 140, 250, 90, 70, 80, 320, 200, 270, 180, 300,
+                        150, 240, 100], None),
+    "gourd-lantern": ("light-gourd-lantern", GOURD,
+                      [0, 1, 0, 2, 0, 3, 0, 4, 0, 2, 0, 1, 0, 4, 5, 4, 0, 3],
+                      [310, 220, 270, 240, 290, 150, 260, 80, 300, 200, 250, 230, 280, 70, 100,
+                       60, 320, 160], None),
+}
+# ramp, the flame's lowest step, windows (cell rows lo to hi) that each keep a flame.
+FLAMES = {
+    "wood-lamp-post": (LAMP_RAMP, "%", [(6, 10)]),
+    "iron-lamp-post": (LAMP_RAMP, "%", [(6, 10)]),
+    "gourd-lantern": (RAMP, "Y", [(27, 30)]),
+}
+
+
+def still_grid(name):
+    rows, _ = h5.PIECES[name]
+    return ["." * dt.W] * (dt.H - len(rows)) + rows
+
+
+def frames_of(pid):
+    name, edits, order, durs, _ = PIECES[pid]
+    still = still_grid(name)
+    assert sorted(set(order)) == list(range(len(edits) + 1)), pid
+    assert all(order[k] != order[(k + 1) % len(order)] for k in range(len(order))), pid
+    ramp, flame, windows = FLAMES[pid]
+    out = [still] + [breathe(still, e, ramp) for e in edits]
+    check_flame(pid, still, out, order, durs, ramp, flame, windows)
     return out
 
 
@@ -239,7 +233,6 @@ def built():
     out = {}
     for pid, (name, *_rest) in PIECES.items():
         _, key = h5.PIECES[name]
-        key = dict(key, e=DIM)  # ID8e's dim step; only breathing frames use it
         fr = [h4.h3.build(g, key) for g in frames_of(pid)]
         assert np.array_equal(fr[0], h4.h3.build(h5.PIECES[name][0], key)), pid  # still
         out[pid] = fr
@@ -274,67 +267,12 @@ def frame_at(fr, pid, local):
     return fr[order[-1]]
 
 
-def frames_png(b, pal):
-    k, gap = 8, 16
-    light = (224, 218, 200, 255)
-    per = max(len(f) for f in b.values())
-    out = Image.new("RGBA", (gap + per * (dt.W * k + gap), gap + len(b) * (dt.H * k + gap)),
-                    (60, 60, 60, 255))
-    for r, fr in enumerate(b.values()):
-        for i, a in enumerate(fr):
-            x, y = gap + i * (dt.W * k + gap), gap + r * (dt.H * k + gap)
-            out.paste(Image.new("RGBA", (dt.W * k, dt.H * k), light), (x, y))
-            out.alpha_composite(w.rgba(a, pal, k), (x, y))
-    out.save(FRAMES_PNG)
-
-
 TILES = {"wood-lamp-post": (7, 5), "iron-lamp-post": (8, 5), "gourd-lantern": (9, 5)}
-GIF_MS, TICK = 4200, 20
 
 
 def phase_speed(tile, loop):
     hsh = w.tile_hash(*tile)
     return hsh % loop, 0.9 + 0.2 * ((hsh >> 8) & 0xFF) / 255
-
-
-def review_gif(b, pal):
-    big, small = 4, 1
-    light, grass = (224, 218, 200, 255), (120, 140, 70, 255)
-    player = hk.player()
-    fire = h4.built()["campfire"]
-    fire_spec = h4.spark_spec("campfire", pal)
-    gap = 8 * big
-    w4 = gap + 5 * (dt.W * big + gap)
-    h4_ = 40 * big
-    strip_h = 48
-    frames, durs = [], []
-    for t in range(0, GIF_MS, TICK):
-        out = Image.new("RGBA", (w4, h4_ + strip_h), light)
-        d = ImageDraw.Draw(out)
-        d.rectangle((0, h4_, w4, h4_ + strip_h), fill=grass)
-        for k, ground in [(big, h4_ - 2 * big), (small, h4_ + strip_h - 6)]:
-            x = gap if k == big else 8
-            step = dt.W * k + (gap if k == big else 8)
-            pl = player.resize((player.width * k, player.height * k), Image.NEAREST)
-            rs.under(out, x + pl.width // 2, ground, rs.figure_size(), "grass", k)
-            out.alpha_composite(pl, (x, ground - pl.height))
-            x += step
-            ph, sp = phase_speed(h4.TILES["campfire"], h4.loop_ms("campfire"))
-            local = ph + t * sp
-            rs.under(out, x + dt.W * k // 2, ground, rs.prop_size(16), "grass", k)
-            out.alpha_composite(w.rgba(h4.frame_at(fire, "campfire", local), pal, k),
-                                (x, ground - dt.H * k))
-            h4.sparks(d, fire_spec, local, x, ground - dt.H * k, k)
-            x += step
-            for pid, fr in b.items():
-                ph, sp = phase_speed(TILES[pid], loop_ms(pid))
-                rs.under(out, x + dt.W * k // 2, ground, rs.prop_size(16), "grass", k)
-                out.alpha_composite(w.rgba(frame_at(fr, pid, ph + t * sp), pal, k),
-                                    (x, ground - dt.H * k))
-                x += step
-        w.add_frame(frames, durs, out, TICK)
-    w.save_gif(frames, durs, GIF)
-    return len(frames)
 
 
 def main():
@@ -345,10 +283,9 @@ def main():
     if "--export" in sys.argv:
         export_all(pal)
     if "--review" in sys.argv:
-        os.makedirs(os.path.dirname(GIF), exist_ok=True)
-        frames_png(b, pal)
-        print("review", FRAMES_PNG)
-        print("review", GIF, review_gif(b, pal), "gif frames")
+        import hand_id8g  # ID8g: one review of the five flames and the torch
+
+        hand_id8g.review(pal)
 
 
 if __name__ == "__main__":

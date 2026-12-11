@@ -34,11 +34,14 @@ REVIEW = os.path.join(dt.ROOT, "art-source", "build", "review", "id5-batch2.png"
 # The light, shared by both lamp posts: glass glow (edge, body, bright) and the flame inside.
 LIGHT = {
     "O": ("timber", 0),  # outline, the darkest value
-    "f": ("wall", 3),    # glass, the glow's deepest warm step (its edge)
-    "g": ("wall", 4),    # glass, warm
-    "h": ("wall", 5),    # glass, bright near the flame
+    "f": ("wall", 2),    # glass, the glow's deepest warm step (its edge; ID8g: a step down)
+    "g": ("wall", 3),    # glass, warm (ID8g: a step down, so the flame shows against it)
+    "h": ("wall", 4),    # glass, the halo round the flame (ID8g: a step down)
+    "%": ("wall", 5),    # flame, its bright edge and tip (ID8g)
     "Y": ("bloom", 2),   # flame body
     "@": ("gold", 4),    # flame, the white hot core
+    "v": ("cream", 3),   # the candle stub, lit (ID8g)
+    "V": ("cream", 2),   # the candle stub in shade (ID8g)
 }
 
 # The keg's honey wood (as the torch stick).
@@ -86,8 +89,9 @@ GOURD = {
     "Q": ("wall", 0),    # form shadow, the underside
     "S": ("crop", 4),    # stem, lit
     "s": ("crop", 2),    # stem
+    "e": ("wall", 3),    # face, the mouth's inside, behind the flame (ID8g)
     "y": ("wall", 5),    # face, the glow's deepest warm step (its edge)
-    "Y": ("bloom", 2),   # face, glow
+    "Y": ("bloom", 2),   # face, glow (in the mouth: the flame)
     "@": ("gold", 4),    # face, the core
 }
 
@@ -98,11 +102,11 @@ WOOD_LAMP = [  # 32 px: a box lantern with thick wooden corner posts under a low
     "...OHH444m32O...",  # 3 the cap's upper slope, lit top left
     "..O4444mmm322O..",  # 4 the eave's face, overhanging
     "..OOOOOOOOOOOO..",  # 5 the eave's dark underside
-    "...OHOfggfO3O...",  # 6 corner posts: lit left, shaded right
-    "...O4OfgYgO3O...",  # 7 the flame's tip leans right
-    "...O4OgYYgO3O...",  # 8
-    "...O4Og@YhO2O...",  # 9 the core low and left
-    "...O4OfhhfO2O...",  # 10
+    "...OHOfghfO3O...",  # 6 corner posts: lit left, shaded right
+    "...O4Ogh%hO3O...",  # 7 ID8g: a candle flame, its tip leaning right, a halo round it
+    "...O4Og%YhO3O...",  # 8
+    "...O4Oh@YhO2O...",  # 9 the core low and left
+    "...O4OfvVfO2O...",  # 10 the candle stub
     "...OOOOOOOOOO...",  # 11
     "...OH444m332O...",  # 12 the tray under the lantern
     "....OOOOOOOO....",  # 13
@@ -133,11 +137,11 @@ IRON_LAMP = [  # 32 px: a tapered lantern in a thin iron frame under a pointed c
     "....OCcaakkO....",  # 3 a glint top left
     "..OcaaaaaakkkO..",  # 4 the brim
     "...OOOOOOOOOO...",  # 5
-    "...OafggggfkO...",  # 6 wide glass at the top, a 1 px frame
-    "...OagghYgfkO...",  # 7 the flame's tip leans right
-    "...OaghYYhfkO...",  # 8
-    "....Oah@YgkO....",  # 9 the lantern tapers, the core low and left
-    ".....OaffkO.....",  # 10
+    "...OafgghgfkO...",  # 6 wide glass at the top, a 1 px frame
+    "...Oagh%hgfkO...",  # 7 ID8g: a candle flame, its tip leaning left, a halo round it
+    "...Oagh%YhfkO...",  # 8
+    "....OahY@hkO....",  # 9 the lantern tapers, the core low and right
+    ".....OavVkO.....",  # 10 the candle stub in the socket
     ".....OcaakO.....",  # 11 the socket collar
     "......OakO......",  # 12 the post in the collar's shadow
     "......OckO......",  # 13 a hard glint, iron not stone
@@ -204,9 +208,9 @@ GOURD_LANTERN = [  # 14 px, 16 wide: a squat ribbed gourd, our own happy face, a
     "OGGyYyggggyYyqqO",  # 24 the eyes: arches, a happy squint (not triangles)
     "OGGYgYggggYgYqqO",  # 25
     "OGggggggggggggqO",  # 26 the lit side ends above the middle
-    "OggYgggggggggYqO",  # 27 the smile's corners
-    "OgggyYY@@YYyqqqO",  # 28 a soft toothless smile, the core low in the middle
-    "OqgqgggggggqqqQO",  # 29 rib grooves, darker to the right
+    "OggyeeeyYyeeyqqO",  # 27 ID8g: an open smile, a candle flame seen inside it
+    "OgggyeyYYyeyqqqO",  # 28
+    "Oqgqggy@@ygqqqQO",  # 29 the core low in the middle, rib grooves darker to the right
     ".OgqgggggggqqQO.",  # 30 the underside
     "..OOOOOOOOOOOO..",  # 31 closed under the corners
 ]

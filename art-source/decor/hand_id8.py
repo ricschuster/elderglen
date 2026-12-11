@@ -68,6 +68,9 @@ HAY = {
 # paper lantern lit from inside with red `cloth` caps.
 KEEPSAKE = dict(h5.WOOD, **{
     "f": ("wall", 4),    # paper edge (ID8c: a step up from the lamp glass, so it reads lit)
+    "r": ("wall", 3),    # paper ribs (ID8g)
+    "g": ("wall", 4),    # paper (ID8g: its own key; one step under the halo)
+    "h": ("wall", 5),    # paper, the halo round the flame (ID8g)
     "C": ("cloth", 4),   # cap, lit
     "R": ("cloth", 3),   # cap
     "c": ("cloth", 2),   # cap in shade
@@ -89,8 +92,9 @@ HOLLOW = {
     "c": ("silver", 3),  # bail, lit
     "a": ("silver", 2),  # bail base
     "k": ("silver", 1),  # bail in shade
+    "e": ("wall", 4),    # cut out, the dim inside beside the flame (ID8g)
     "y": ("wall", 5),    # cut out, the glow's deepest warm step (its edge)
-    "Y": ("bloom", 2),   # cut out, glow
+    "Y": ("bloom", 2),   # cut out, glow (in the moon: the flame)
     "@": ("gold", 4),    # cut out, the core
 }
 
@@ -154,12 +158,12 @@ KEEPSAKE_LANTERN = [  # 20 px: a paper lantern hung from the arm of a wooden cro
     "..OOOOOOOOO43O..",  # 3
     ".....O....O43O..",  # 4 the cord
     "...OCRcO..OH3O..",  # 5 the red top cap
-    "...fgggf..OH3O..",  # 6 paper lit from inside: no outline, edge `wall` 3
-    "..fhhhhgf.O43O..",  # 7
-    "..fggYggf.O43O..",  # 8 a rib, broken by the glow
-    "..fhY@Yhf.O4mO..",  # 9 the core in the middle
-    "..fggYggf.O43O..",  # 10 a rib
-    "..fhhhhgf.O43O..",  # 11
+    "...fgggf..OH3O..",  # 6 paper lit from inside: no outline
+    "..fghYhgf.O43O..",  # 7 ID8g: a candle flame shows through the paper, its tip
+    "..frhYhrf.O43O..",  # 8 a rib, broken by the flame's halo
+    "..fgY@Ygf.O4mO..",  # 9 the flame at its widest, the core
+    "..frhYhrf.O43O..",  # 10 a rib; the flame narrows to the wick
+    "..fgggggf.O43O..",  # 11
     "...fgggf..O43O..",  # 12
     "...ORRcO..O43O..",  # 13 the bottom cap
     "....OcO...O43O..",  # 14 a tassel
@@ -180,10 +184,10 @@ HOLLOW_LANTERN = [  # 20 px: a hollowed log, a moon and a star cut out, a lid, a
     "..ODddddddbbbO..",  # 6 its edge
     "..OOOOOOOOOOOO..",  # 7
     "...OmmmnmmnnO...",  # 8 the bark in the lid's shadow
-    "...OHhyYhhmnO...",  # 9 the moon, a crescent opening right
-    "...OHY@mhhmnO...",  # 10
-    "...OHYYmhhmnO...",  # 11
-    "...OHhyyhhmnO...",  # 12
+    "...OHhYehhmnO...",  # 9 the moon, a crescent opening right; ID8g: a flame's tip
+    "...OHYYmhhmnO...",  # 10 the flame's body
+    "...OH@YmhhmnO...",  # 11 its core low in the moon
+    "...OHhyehhmnO...",  # 12
     "...OHhhmhymnO...",  # 13 the star, a four point sparkle
     "...OHhhmY@YnO...",  # 14
     "...OHhhmhymnO...",  # 15
