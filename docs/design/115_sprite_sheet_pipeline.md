@@ -3813,3 +3813,53 @@ wired into the game.
   chest, then a painted big chest and big stone chest on the farm house wall) and
   `id7g-open.png` (the painted chest early in the swing and open, screen hidden for the shot).
   Captured in the running game with a throwaway playwright probe (not committed).
+
+## Package ID8 (2026-12-10): decor batch 4, gravestone, hay bale, two lanterns
+
+The fourth decor finish batch on the approved ID1 shapes, drawn by hand (one character per pixel)
+in `art-source/decor/hand_id8.py`, which reuses the `hand_id3.py` build and paste helpers and the
+`hand_id5.py` review layout. It writes the four PNGs in `art-source/decor/tall/` and pastes only
+their cells into `art/placed/placed-decor-tall.png`. Ideas and heights are as approved
+(gravestone 25, hay bale 22, both lanterns 20); feet on row 31. Stills only: the light keeps
+characters of its own for a later flicker (keepsake paper `f g h`, keepsake glow `Y @`, hollow
+lantern cut outs `y Y @`).
+
+**Built, ramps.** The gravestone is the stone chest's cool grey `wool` (5 to 1), a slab, not
+masonry. The hay bale is `gold` straw (4 to 0) with bands of the cask's dark wood (`hair` 4 to 2)
+on a board of the keg's honey wood. The keepsake crook is the wood lamp post's honey wood
+(`hand_id5.WOOD`) with red `cloth` caps (4 to 2). The hollow lantern is a grey brown `bark` log
+(5 to 2), a lid and foot of the cask's dark wood (`hair` 5 to 2) and a dark iron bail on `silver`
+(4 to 1).
+
+**Built, the light.** Both lanterns follow the ID5 rules: no `timber` outline round the light,
+the deepest warm step as its edge, a small `gold` 4 core. The keepsake paper is edged `wall` 3,
+then `wall` 4 (two ribs) and `wall` 5, the glow `bloom` 2 down the middle with a 1 px core. The
+hollow lantern cut outs are the gourd face's set: edge `wall` 5, body `bloom` 2, a `gold` 4 core.
+
+**Built, gravestone (25 px).** A pale slab with rounded top corners, a lit top and left edge, three
+engraved lines (a `wool` 2 groove over a `wool` 5 lit lower lip, so they read carved), the form
+shadow gathering low right, a 2 px darker right side face, sunk into a darker plinth.
+
+**Built, ornamental hay bale (22 px).** Three upright bundles with rounded tops (the middle one a
+row higher, a dip between), vertical strands with one highlight strand per bundle and a few strand
+gaps, a crease between bundles, two bands pinched in by a pixel each side with a shadow row under
+each, the straw's foot darker on a honey board.
+
+**Built, keepsake lantern (20 px).** A 2 px wooden arm on a post with highlight clusters and a
+foot, a cord, a red top cap, a round paper lantern lit from inside with two ribs broken by the
+glow, a red bottom cap and a tassel.
+
+**Built, hollow lantern (20 px).** An iron bail with a glint, a lid seen a little from above (lit
+top, an edge), a bark log lit left with a ridge and a dark right side, the bark under the lid in
+shadow, a crescent moon opening right and a four point star sparkle, on a wooden foot.
+
+**Judgement calls.** The hollow lantern's bail took a row (an arc, shoulders and legs with a hole)
+and the lid an outline, so the body is 9 rows, not 11; the moon and star still fit, one above the
+other. The star is a four point sparkle, not five points: at 3 px a five point star read as an
+"A". The hay bale's flat bundles with straight bands read as a crate, so the bands now pinch the
+bundles in and the tops are rounded. One look and fix cycle was enough (the keepsake post also
+had a 1 px kink at the arm, fixed).
+
+Review: `art-source/build/review/id8-batch4.png` (the c14 keg, the player and the four at 8x on a
+light floor, then at 3x, then at 1x on grass and on a wood floor; every sprite on the game's
+ground shadow).
