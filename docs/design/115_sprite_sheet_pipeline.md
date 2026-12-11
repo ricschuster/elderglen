@@ -4070,3 +4070,9 @@ changed beyond the loop data.
 Review (`hand_id8c.py --review`): `art-source/build/review/id8f-glow.gif` (the three lanterns at
 4x beside the player at true timing, and a 1x strip on grass, 10 s) and
 `art-source/build/review/id8f-glow-frames.png` (every frame at 8x, one row per lantern).
+
+**Owner ruling on lamp flames (2026-12-10):** the fire in `id4-fire.gif` reads well because the
+flame itself moves. The lamps and lanterns get the same: a small visible candle flame showing
+through each opening (the gourd's mouth, the hollow lantern's moon, the keepsake's paper, the
+glass of both lamp posts), moving like the torch flame with swaying, licking tips, and the ID8f
+dips kept. The stills may change a little. Package ID8g.
