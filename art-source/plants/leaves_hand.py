@@ -19,6 +19,8 @@ after the px cleanup that follows, so this refuses to write over them without --
     python3 art-source/plants/leaves_hand.py cherry --base <ft3b.png> (FT3c, git dcece4b8)
     python3 art-source/plants/leaves_hand.py orange --base <ft4b.png> (FT4c, git bea82010;
         the orange writes its greens in `DARK`, GREEN_BY)
+    python3 art-source/plants/leaves_hand.py peach --base <ft5b.png> (FT5c, git d85cfe3e;
+        GREEN_BY, FALL_BY and FALL_TIPS)
 """
 import argparse
 import os
@@ -43,7 +45,10 @@ WARM = {0: ("olive", 0), 1: ("olive", 0), 2: ("turf", 2), 3: ("meadow", 1), 4: (
 # FT4c: the orange's greens a step darker and a little bluer than the apple's (FT4's `DARK`):
 # the olive gaps and outline, the leaves on the dark end of turf, `turf` 4 only on the brightest
 GREEN_BY = {"orange": {0: ("olive", 0), 1: ("olive", 0), 2: ("turf", 1), 3: ("turf", 2),
-                       4: ("meadow", 1), 5: ("turf", 3), 6: ("turf", 4)}}
+                       4: ("meadow", 1), 5: ("turf", 3), 6: ("turf", 4)},
+            # FT5c: the peach's warm greens without `turf` 5 (FT5b: it reads lime), so the
+            # brightest leaves stay on `turf` 4; the peach reads lighter by its tones
+            "peach": {**WARM, 6: ("turf", 4)}}
 # the fall: FT1's gold map with the gaps and the outline on the olive as well (FT1f)
 FALL = {0: ("olive", 0), 1: ("olive", 0), 2: ("gold", 1), 3: ("gold", 2), 4: ("bloom", 1),
         5: ("gold", 3), 6: ("gold", 4)}
@@ -55,7 +60,13 @@ FALL_BY = {"apricot": {0: ("olive", 0), 1: ("olive", 0), 2: ("amber", 1), 3: ("a
                       4: ("cloth", 2), 5: ("cloth", 3), 6: ("fruit", 3)},
            # FT4: the orange's pale yellowing (orange-seed.py): green shade, gold lit leaves
            "orange": {0: ("olive", 0), 1: ("olive", 0), 2: ("turf", 2), 3: ("turf", 3),
-                      4: ("gold", 2), 5: ("gold", 3), 6: ("gold", 4)}}
+                      4: ("gold", 2), 5: ("gold", 3), 6: ("gold", 4)},
+           # FT5c: the peach's red (FT5b): cloth on the olive, the brightest on `fruit` 3
+           "peach": {0: ("olive", 0), 1: ("olive", 0), 2: ("cloth", 0), 3: ("cloth", 1),
+                     4: ("cloth", 2), 5: ("cloth", 3), 6: ("fruit", 3)}}
+# FT5c: lit tips only on the upper right (the peach's top mass, which its lean puts there):
+# the brightest step inside the box (x0, x1, y0, y1) takes this colour in the fall
+FALL_TIPS = {"peach": ((22, 48, 0, 24), ("cloth", 4))}
 
 
 def read_list(path):
@@ -101,6 +112,11 @@ def main():
     for s in range(7):
         res[step == s] = I[GREEN_BY.get(a.species, WARM)[s]]
         fall[step == s] = I[FALL_BY.get(a.species, FALL)[s]]
+    if a.species in FALL_TIPS:
+        (x0, x1, y0, y1), c = FALL_TIPS[a.species]
+        box = np.zeros_like(step, dtype=bool)
+        box[y0:y1, x0:x1] = True
+        fall[box & (step == 6)] = I[c]
     for pic in (res, fall):
         pic[is_bark] = base[is_bark]
         for x, y, s in bark:

@@ -1,0 +1,251 @@
+# Peach crown, hand drawn leaves (Package FT5c, note 115, 2026-12-11; the FT1e method).
+# Base: the FT5b picture (git d85cfe3e, plants/peach.png). The library is the peach's
+# own: long narrow drooping leaves after the FT5 stamps (peach-d, -dl, -dr, -s), 2 px
+# wide and 4 to 6 long, plus d3 (a broader hanging leaf), ldl and ldr (long leaves
+# arching out and down for the side rims) and u, ul, ur (narrow leaves standing up on the
+# top rim). Read by art-source/plants/leaves_hand.py (GREEN_BY and FALL_BY "peach").
+#
+# 1. The library: "leaf <name>" then its grid (. empty, o dark edge, m body,
+#    h highlight), ended by a blank line.
+# 2. Placements: "<leaf> <cx> <cy> <tone>", the centre in the 48 by 80 cell, back first.
+#    Tones D (1, 2, 3), S (2, 3, 4), M (2, 4, 5), L (3, 4, 5), B (4, 5, 6) as leaf steps.
+#    Flow: up and out on the top rim, drooping everywhere else, leaning out at the sides,
+#    hanging on the lower rims (the fringe). "tip <x> <y>" a one pixel spike past the rim.
+
+leaf d
+hh.
+hmm
+hmo
+.mo
+.mo
+.o.
+
+leaf d3
+.hh.
+hhmm
+hmmo
+.mmo
+.mo.
+..o.
+
+leaf dl
+...hh
+..hmm
+.hmmo
+.mmo.
+mmo..
+mo...
+
+leaf dr
+hh...
+mmh..
+ommh.
+.ommm
+..omm
+...om
+
+leaf ldl
+...hhh
+.hhmmm
+hmmoo.
+mmo...
+mo....
+
+leaf ldr
+hhh...
+mmmhh.
+.oommh
+...omm
+....om
+
+leaf u
+.h.
+hhm
+hmm
+hmo
+mmo
+.o.
+
+leaf ul
+hh...
+mhh..
+.mmh.
+.ommh
+..omm
+
+leaf ur
+...hh
+..hhm
+.hmm.
+hmmo.
+mmo..
+
+leaf s
+hh
+hm
+mo
+.o
+
+# ---- back, rim and middle layers
+ur 30 3 S
+dl 27 17 D
+dr 40 22 D
+dl 20 31 D
+dr 41 32 D
+dr 38 36 D
+d3 21 41 S
+dr 35 42 D
+dl 14 48 D
+dr 32 47 D
+dr 16 52 D
+dr 21 51 D
+u 26 3 M
+ur 35 6 S
+ur 39 10 D
+u 17 11 S
+ur 42 13 D
+ul 15 15 M
+ldr 39 18 D
+ul 11 20 M
+dr 38 23 S
+dr 40 29 D
+ldl 10 29 D
+ldr 40 33 S
+dr 36 37 S
+ldl 12 39 D
+dr 37 43 D
+dl 10 44 D
+d3 28 44 S
+dr 23 47 S
+d3 35 47 S
+dl 10 49 D
+ldl 16 49 S
+dr 29 49 S
+dl 13 52 S
+ur 28 3 M
+ur 37 8 S
+ur 39 13 S
+dr 25 19 S
+dr 31 19 M
+dl 10 25 M
+dr 30 23 M
+dl 12 29 M
+dr 35 30 M
+dl 9 35 S
+dl 15 33 M
+d3 20 34 S
+d3 25 35 S
+dr 29 34 M
+dr 35 34 S
+d 27 38 S
+dl 14 44 M
+d3 24 43 S
+# ---- pocket leaves: shaded leaves in the flat dark pockets so they read as leaves
+dl 27 12 S
+d 14 25 M
+d 25 40 M
+dr 31 43 M
+dr 17 45 S
+dr 19 29 M
+s 22 34 S
+dl 23 34 S
+dl 24 15 S
+dr 28 22 M
+d 30 14 M
+dr 31 10 M
+dr 32 37 S
+# ---- front: lit leaves on the upper left of each mass, the last nine (a B between two L) under the three fruit spots
+dl 26 8 L
+ur 32 8 B
+ul 21 12 L
+d 29 10 B
+dr 36 12 B
+dl 17 16 L
+ul 21 14 L
+dr 33 15 B
+ul 14 20 L
+dl 19 20 L
+dr 35 19 L
+ul 11 22 L
+dl 18 24 L
+dl 21 24 L
+d3 26 22 B
+dr 33 22 L
+dr 36 24 L
+dl 16 27 L
+d3 24 27 L
+dr 31 26 L
+dr 34 27 L
+dl 11 32 L
+dl 16 32 L
+dr 28 30 L
+d3 33 30 L
+dr 26 34 L
+dl 17 38 L
+d 22 40 L
+dl 21 42 L
+dl 25 10 L
+d 27 9 B
+dr 29 10 L
+dl 12 28 L
+d 14 27 B
+dr 16 28 L
+dl 31 41 L
+d 33 40 B
+dr 35 41 L
+# ---- pointed tips past the rim (top and sides) and hanging points under the fringe
+tip 12 18
+tip 13 18
+tip 12 17
+tip 17 9
+tip 18 9
+tip 17 8
+tip 27 2
+tip 28 2
+tip 27 1
+tip 32 3
+tip 33 3
+tip 32 2
+tip 37 7
+tip 38 7
+tip 37 6
+tip 16 10
+tip 16 11
+tip 15 11
+tip 42 10
+tip 42 11
+tip 43 11
+tip 42 16
+tip 42 17
+tip 43 17
+tip 9 22
+tip 9 23
+tip 8 23
+tip 9 28
+tip 9 29
+tip 8 29
+tip 43 28
+tip 43 29
+tip 44 29
+tip 8 34
+tip 8 35
+tip 7 35
+tip 41 34
+tip 41 35
+tip 42 35
+tip 10 40
+tip 10 41
+tip 9 41
+tip 38 40
+tip 38 41
+tip 39 41
+tip 10 53
+tip 10 54
+tip 13 55
+tip 13 56
+tip 16 54
+tip 16 55
+tip 30 48
+tip 30 49
+tip 38 46
+tip 38 47
