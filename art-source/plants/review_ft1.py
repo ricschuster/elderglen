@@ -14,7 +14,8 @@ never a sheet) and writes art-source/build/review/ft1-apple.png:
 An optional path writes the review elsewhere (FT1b: build/review/ft1b-apple.png).
 `--species` reviews another finished fruit tree the same way (FT2: apricot, written to
 build/review/ft2-apricot.png by default; FT3: cherry, ft3-cherry.png, its spring from the
-sibling cherry-spring.png); `--src` reads the species' pictures from a trial
+sibling cherry-spring.png; FT4: orange, ft4-orange.png, its summer from orange-summer.png);
+`--src` reads the species' pictures from a trial
 folder instead of plants/.
 """
 import os
@@ -33,9 +34,11 @@ FRUIT_SPOTS = {  # as each species' seed
     "apple": [(31, 18), (7, 20), (19, 35)],  # moved onto lit leaves in FT1c
     "apricot": [(32, 26), (4, 26), (14, 7)],  # moved onto lit leaves in FT2b
     "cherry": [(30, 26), (19, 8), (19, 39)],  # FT3
+    "orange": [(16, 9), (33, 22), (10, 26)],  # FT4
 }
 DEFAULT_OUT = {"apricot": os.path.join(SRC, "build", "review", "ft2-apricot.png"),
-               "cherry": os.path.join(SRC, "build", "review", "ft3-cherry.png")}
+               "cherry": os.path.join(SRC, "build", "review", "ft3-cherry.png"),
+               "orange": os.path.join(SRC, "build", "review", "ft4-orange.png")}
 
 
 def pic(rel, variant):
@@ -65,6 +68,10 @@ def main():
     sib = os.path.join(src, f"{sp}-spring.png")
     spring = pic(sib if os.path.exists(sib) else os.path.join(src, f"{sp}.png"), "home")
     summer = pic(os.path.join(src, f"{sp}.png"), "home-summer")
+    # FT4: the orange's summer blossom is a sibling <species>-summer.png; the fruit view keeps
+    # the plain crown (PT1b)
+    sib = os.path.join(src, f"{sp}-summer.png")
+    bloom = pic(sib, "home-summer") if os.path.exists(sib) else summer
     fall = pic(os.path.join(src, f"{sp}-fall.png"), "home-fall")
     fr = os.path.join(src, f"fruit-on-{sp}.png")
     fruit = pic(fr if os.path.exists(fr) else f"plants/fruit-on-{sp}.png", "home-summer")
@@ -77,10 +84,10 @@ def main():
         items.append((pic("plants/apple.png", "home-summer"), 16, "apple summer"))
     else:  # FT1c: the apricot's leaves beside the apple's
         items.append((pic("plants/apricot.png", "home-summer"), 16, "apricot summer"))
-    items += [(spring, 16, f"{sp} spring"), (summer, 16, f"{sp} summer"),
+    items += [(spring, 16, f"{sp} spring"), (bloom, 16, f"{sp} summer"),
               (fall, 16, f"{sp} fall"), (bearing, 16, f"{sp} 3 fruit")]
     rows = [p1.strip(items, 4, light, 8, True)]
-    crops = [zoom(summer.crop((0, 0, 48, 50)), 8), zoom(oak.crop((0, 0, 48, 52)), 8),
+    crops = [zoom(bloom.crop((0, 0, 48, 50)), 8), zoom(oak.crop((0, 0, 48, 52)), 8),
              zoom(fruit, 8)]
     if sp == "apple":
         crops.insert(2, zoom(pic("plants/apricot.png", "home-summer").crop((0, 0, 48, 50)), 8))

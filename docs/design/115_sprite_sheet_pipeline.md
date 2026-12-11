@@ -5024,3 +5024,52 @@ tree are not drawn (not in scope).
 Review: `art-source/build/review/ft3c-cherry.png` (`review_ft1.py --species cherry
 art-source/build/review/ft3c-cherry.png`). The side by side with the Stardew cherry was looked at
 in the session scratchpad only.
+
+## Package FT4 (2026-12-11): orange tree finish, structure pass
+
+The fourth fruit tree, structure pass only (cut short at the session's end after two fix
+rounds); a px shape pass (FT4b) and hand drawn leaves (FT4c) follow.
+
+**Method:** `art-source/plants/orange-seed.py`, by the cherry's method, with FT3's lesson
+applied from the start: the crown is not read off the PT1b grid (its right side runs straight)
+but is the union of eleven clumps with bumps all round their rims (top mass three clumps, right
+three, left three, a low front lobe two), PT1b's ball scaled to the apple's crown size, sky
+holes filled. The underside is uneven: the left mass hangs to about y 46, the right stops near
+y 41. Leaves: the apple's small tufts reused (`stamps/orange.list`, no new stamps; an orange's
+leaves are small, glossy and dense). Colour: FT1f's warm set a step darker (`DARK`: olive gaps
+and outline, `turf` 1 and 2, `meadow` 1, `turf` 3, lit tips `turf` 4), so it reads darker and a
+little bluer than the apple.
+
+**Trunk:** long; it bows left low down and comes back right (apple right, apricot left, cherry
+bows right). Asymmetric fork: the right limb parts low (y 58), the leader and the left limb at
+y 53, a twig into the left mass. Smooth grey brown bark with short fissure strokes and a knot
+on the left of the bow at (21, 64). Three darker toes, a long one right behind, a short left, a
+front stub, notched between.
+
+**Seasons:** spring is `orange.png` on `home` (also the fruit view, PT1b). Summer is the
+sibling `orange-summer.png`: the same crown with 31 small white star flowers (a plus of `linen`
+4 lit and `linen` 3 shaded petals round a `bloom` 2 or `gold` 2 eye) in ten clumps by mass,
+denser on the lit upper left, an olive pixel under each so they part, none on the outline. Fall
+is the sibling `orange-fall.png`, pale yellowing: steps 2 and 3 stay `turf` 2 and 3, 4 to 6
+`gold` 2 to 4 (`FALL_BY["orange"]` in `leaves_hand.py`). `materials.txt` gains
+`turf,meadow,olive,bark,linen,bloom,gold`, `turf,gold,olive,bark` and `amber,bark,olive,turf`.
+
+**Fruit:** `fruit-on-orange.png`, 6 by 7, the apple's layout on `amber` (outline 0, body 3,
+shade 2, a 4 fleck), a bark stem and a dark leaf. Spots PT1b's (16, 9), (33, 22), (10, 26),
+which sit on the new crown's lit top, right and left masses. `review_ft1.py` gains the orange's
+spots and reads a `<species>-summer.png` sibling for the summer look (the fruit view keeps the
+plain crown).
+
+**Fix rounds:** the first draft read as a lollipop on a stick (crown too small, long bare
+limbs): the clumps scaled up and the fork raised; then the right low clump raised for the
+uneven underside and deeper seams between masses.
+
+**For the shape pass (FT4b):** the three masses still part weakly at 1x (one ball with
+speckle): deepen the seams between top, left and right; the limbs between crown and fork are
+long and thin, thicken them a little and let leaves overlap them; the knot reads as a hole,
+soften it; the fissures read as dashes; check the outline for short straight runs on the upper
+right. For FT4c: `leaves_hand.py` writes leaves in `WARM`, so the orange needs a darker per
+species map there (as `DARK` here); blossom to be hand placed with the leaves; fall's lit gold
+may want one step paler.
+
+Review: `art-source/build/review/ft4-orange.png` (`review_ft1.py --species orange`).

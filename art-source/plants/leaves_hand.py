@@ -46,7 +46,10 @@ FALL_BY = {"apricot": {0: ("olive", 0), 1: ("olive", 0), 2: ("amber", 1), 3: ("a
            # FT3c: the cherry's deep red (FT3, FT3b): cloth on the olive, `fruit` 3 only on
            # the brightest tips
            "cherry": {0: ("olive", 0), 1: ("olive", 0), 2: ("cloth", 0), 3: ("cloth", 1),
-                      4: ("cloth", 2), 5: ("cloth", 3), 6: ("fruit", 3)}}
+                      4: ("cloth", 2), 5: ("cloth", 3), 6: ("fruit", 3)},
+           # FT4: the orange's pale yellowing (orange-seed.py): green shade, gold lit leaves
+           "orange": {0: ("olive", 0), 1: ("olive", 0), 2: ("turf", 2), 3: ("turf", 3),
+                      4: ("gold", 2), 5: ("gold", 3), 6: ("gold", 4)}}
 
 
 def read_list(path):

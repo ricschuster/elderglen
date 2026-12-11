@@ -84,3 +84,8 @@ fruit,bark,turf,olive
 # The cherry's spring blossom (note 115, Package FT3c): the clear cherry pink ramp over the
 # warm greens and the olive gaps.
 turf,meadow,olive,bark,blossom
+# The orange (note 115, Package FT4): white star blossom on the dark greens, the pale
+# yellowing fall, the fruit on amber.
+turf,meadow,olive,bark,linen,bloom,gold
+turf,gold,olive,bark
+amber,bark,olive,turf

@@ -239,6 +239,11 @@ pass, seeded by `plants/cherry-seed.py`: the tall dense crown on a bowed trunk w
 leader, the apricot's pointed stamps reused (`stamps/cherry.list`), straight in the warm greens,
 with a spring sibling `cherry-spring` (pink blossom clusters on `root` and `linen`), a fall
 sibling `cherry-fall` (deep red on `cloth` and `fruit`) and the fruit `plants/fruit-on-cherry`.
+Package FT4 adds `plants/orange` (48 by 80, anchor (24, 79)), the grown orange, structure pass,
+seeded by `plants/orange-seed.py`: a round dark ball of three masses and a front lobe on a long
+trunk with a three limb fork, the apple's leaf tufts reused (`stamps/orange.list`), on the dark
+end of the warm greens, with a summer sibling `orange-summer` (white star blossom), a fall
+sibling `orange-fall` (pale yellowing) and the fruit `plants/fruit-on-orange`.
 Version 10's arch round (note 117, "Next" item 3) adds `arch` (40 by 48, anchor bottom
 centre (20, 47)), a broken gateway older than the village, and `arch-block` (12 by 8, anchor
 bottom centre (6, 7), the fallen voussoir, a flat prop), structure pass only, on `stone`,
