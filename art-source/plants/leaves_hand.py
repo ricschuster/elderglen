@@ -4,9 +4,10 @@ Composites a hand authored leaf list (stamps/<species>-leaves.list: a small libr
 grids and a placement for each leaf, back layer first) onto a base picture that holds the
 crown's silhouette and the wood (for the apple the FT1b picture, git 977ed2e1). The wood
 (bark pixels of the base) is kept as it is; the crown is filled with the gap tone, the leaves
-are drawn in list order with a cast shade under each, tips may stand up to three pixels past
-the silhouette (a saw toothed outline), lone tip pixels are dropped, then the hand placed tips,
-the outline and the branch bits. Writes
+are drawn in list order with a cast shade under and to the right of each (FT1e), tips may
+stand up to two pixels past the silhouette (FT1e; a pointed tip one pixel wide stays, a pixel
+joined by a corner only is dropped), then the hand placed tips, the outline and the branch bits.
+Writes
 plants/<species>.png and plants/<species>-fall.png (FT1's fall map). The PNGs are the source
 after the px cleanup that follows, so this refuses to write over them without --force;
 --out <dir> writes a trial elsewhere.
@@ -28,7 +29,7 @@ I = px.INDEX_OF
 TONES = {  # o (dark edge), m (body), h (highlight) as `leaf` steps
     "D": (1, 2, 3), "S": (2, 3, 4), "M": (2, 4, 5), "L": (3, 4, 5), "B": (4, 5, 6)}
 GAP = 1  # the tone between leaves
-REACH = 3  # how far a tip may stand past the silhouette
+REACH = 2  # how far a tip may stand past the silhouette
 FALL = {0: ("bark", 0), 1: ("gold", 0), 2: ("gold", 1), 3: ("gold", 2), 4: ("bloom", 1),
         5: ("gold", 3), 6: ("gold", 4)}  # FT1's map
 
@@ -93,21 +94,28 @@ def main():
                 if ch == "." or not (0 <= x < w and 0 <= y < h) or not near[y, x]:
                     continue
                 step[y, x] = {"o": o, "m": m, "h": hi}[ch]
-        # its cast shade: the pixel under each leaf pixel, outside the leaf, a step below
-        # the dark edge, so each leaf parts from the ones drawn before it
+        # its cast shade: the pixel under and the pixel right of each leaf pixel, outside
+        # the leaf, in the gap tone (light from the upper left), so each leaf parts from the
+        # ones drawn before it
+        def cell(r, c):
+            return g[r][c] if 0 <= r < len(g) and 0 <= c < len(g[0]) else "."
         for dy, row in enumerate(g):
             for dx, ch in enumerate(row):
-                below = g[dy + 1][dx] if dy + 1 < len(g) else "."
-                x, y = x0 + dx, y0 + dy + 1
-                if ch != "." and below == "." and 0 <= x < w and 0 <= y < h and crown[y, x]:
-                    step[y, x] = GAP
-    # lone tip pixels past the silhouette: fewer than two filled four neighbours
+                if ch == ".":
+                    continue
+                for ry, rx in ((1, 0), (0, 1)):
+                    x, y = x0 + dx + rx, y0 + dy + ry
+                    if cell(dy + ry, dx + rx) == "." and 0 <= x < w and 0 <= y < h \
+                            and crown[y, x]:
+                        step[y, x] = GAP
+    # lone tip pixels past the silhouette: joined by a corner only (a pointed tip one pixel
+    # wide, joined by one edge, stays)
     for _ in range(2):
         filled = step >= 0
         for y, x in zip(*np.nonzero(filled & ~crown)):
             n = sum(filled[y + dy, x + dx] for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1))
                     if 0 <= y + dy < h and 0 <= x + dx < w)
-            if n < 2:
+            if n < 1:
                 step[y, x] = -1
     for x, y in tips:  # joined to the crown by an edge, not a corner alone
         f = step >= 0
