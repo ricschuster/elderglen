@@ -5495,3 +5495,43 @@ sibling (as the peach and orange).
 
 Review: `art-source/build/review/ft6b-pomegranate.png` (`review_ft1.py --species pomegranate
 art-source/build/review/ft6b-pomegranate.png`).
+
+## Package FT6c (2026-12-11): pomegranate hand drawn leaves
+
+The pomegranate's leaves by the FT1e method with FT5e's random placement, on the FT6b picture
+(git `7395c10e`): silhouette (plus the leaf tips), stems, sucker and fruit spots unchanged.
+
+**Leaves:** `art-source/stamps/pomegranate-leaves.list`, its library after the FT6 stamps
+(`stamps/pomegranate-*`): small, narrow, glossy leaves 2 to 3 px wide and 3 to 5 long, the
+highlight on the tip and upper edge: `u`, `u4`, `ul`, `ur`, `l`, `r`, `dl`, `dr`, `d`, `d5` and
+a filler `s`. FT6's `-v` pair was left out (a V reads as a chevron). A scratch script drafted
+the layers with no lattice: centres scattered at random spacing (a little wider in the shade),
+each leaf's angle picked at random within its band (up and out on top, out or any way in the
+middle, hanging below), never mirrored by side; rim leaves at irregular steps; pocket leaves in
+3 by 3 and then 2 by 2 dark pockets, but not in the deepest partings between masses; leaves
+changing three pixels or fewer removed; nine lit leaves round the fruit spots drawn last:
+219 leaves, 12 tips (two pixels each). Tones from FT6b's mass shading (smoothed one pixel,
+contrast 2.2, a little random spread), so the five masses stay lumps of one shrub, lit on
+their upper left. Olive 49 % of the crown (apple 47 %, peach 48 %).
+
+**Colour:** FT6b's season maps as `GREEN_BY`, `SUMMER_BY` and `FALL_BY` entries
+"pomegranate" in `leaves_hand.py` (spring `WARM` with step 6 on `turf` 4; summer `meadow` 0,
+1, `leaf` 4, 4, 5; fall `amber` 1, 2, `gold` 2, `amber` 3, `gold` 3). Apple, apricot,
+cherry, orange and peach rerun from their bases with the old and new script are byte
+identical. At 1x spring reads brighter and purer, summer deeper and yellower.
+
+**Cleanup:** FT1d's orphan sweep on the step map (25 uniform orphans, 17 lone holes), then all
+three pictures painted from it, so they stay in step; the sucker's tuft (x under 20, y 67 on)
+restored from FT6b (the composite fills it with the gap tone). No 4 by 4 flat area. **Fruit:** spots unchanged, (18, 21), (32, 45), (9, 42); round each, 41 to 55 % of the pixels
+are lit leaves (steps 4 to 6); the fruit's crown reads at 1x.
+
+**Judgement:** at 1x beside the apple, orange and peach the leaves are finer (small leaves, as
+the species), single, with no rows or chevrons; the top mass reads lit, the right and low right
+in shade. Summer shows its highlight only on B leaves (FT6b's map gives steps 4 and 5 one
+colour), so it reads a little flatter than spring; kept, as the rulings keep the maps. Two
+looks; the fix went to tone contrast for the masses and lit leaves round the low right fruit.
+**Left over:** the five masses part less sharply than in FT6b (the gap runs through all of
+them now); the game does not yet pick a `-summer` sibling (as the peach and orange).
+
+Review: `art-source/build/review/ft6c-pomegranate.png` (`review_ft1.py --species pomegranate
+art-source/build/review/ft6c-pomegranate.png`).
