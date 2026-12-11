@@ -91,3 +91,5 @@ olive,bark,blossom,cloth
 turf,meadow,olive,bark,linen,bloom,gold
 turf,gold,olive,bark
 amber,bark,olive,turf
+# The pomegranate's yellow green summer (note 115, Package FT6): leaf on the olive, the bark wood.
+leaf,olive,bark

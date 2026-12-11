@@ -15,7 +15,9 @@ An optional path writes the review elsewhere (FT1b: build/review/ft1b-apple.png)
 `--species` reviews another finished fruit tree the same way (FT2: apricot, written to
 build/review/ft2-apricot.png by default; FT3: cherry, ft3-cherry.png, its spring from the
 sibling cherry-spring.png; FT4: orange, ft4-orange.png, its summer from orange-summer.png;
-FT5: peach, ft5-peach.png, its summer from peach-summer.png since FT5e);
+FT5: peach, ft5-peach.png, its summer from peach-summer.png since FT5e; FT6: pomegranate,
+ft6-pomegranate.png, its summer from pomegranate-summer.png, shown beside the approved orange
+and peach as well);
 `--src` reads the species' pictures from a trial
 folder instead of plants/.
 """
@@ -37,13 +39,15 @@ FRUIT_SPOTS = {  # as each species' seed
     "cherry": [(30, 26), (19, 8), (19, 39)],  # FT3
     "orange": [(16, 9), (33, 22), (10, 26)],  # FT4
     "peach": [(24, 15), (5, 27), (36, 36)],  # FT5d
+    "pomegranate": [(18, 21), (32, 45), (9, 42)],  # FT6
 }
 # FT5e: the 8x crop window per species (x0, y0, x1, y1); the peach's low crown sits lower
-CROP = {"peach": (0, 8, 48, 58)}
+CROP = {"peach": (0, 8, 48, 58), "pomegranate": (0, 14, 48, 72)}  # FT6: the low shrub
 DEFAULT_OUT = {"apricot": os.path.join(SRC, "build", "review", "ft2-apricot.png"),
                "cherry": os.path.join(SRC, "build", "review", "ft3-cherry.png"),
                "orange": os.path.join(SRC, "build", "review", "ft4-orange.png"),
-               "peach": os.path.join(SRC, "build", "review", "ft5-peach.png")}
+               "peach": os.path.join(SRC, "build", "review", "ft5-peach.png"),
+               "pomegranate": os.path.join(SRC, "build", "review", "ft6-pomegranate.png")}
 
 
 def pic(rel, variant):
@@ -88,7 +92,10 @@ def main():
     items = [(k14.player(), None, "player"), (oak, 16, "oak (summer)")]
     if sp != "apple":  # the finished apple beside the new species
         items.append((pic("plants/apple.png", "home-summer"), 16, "apple summer"))
-    else:  # FT1c: the apricot's leaves beside the apple's
+    if sp == "pomegranate":  # FT6: the last tree beside all the approved ones
+        items.append((pic("plants/orange.png", "home-summer"), 16, "orange"))
+        items.append((pic("plants/peach-summer.png", "home-summer"), 16, "peach summer"))
+    if sp == "apple":  # FT1c: the apricot's leaves beside the apple's
         items.append((pic("plants/apricot.png", "home-summer"), 16, "apricot summer"))
     items += [(spring, 16, f"{sp} spring"), (bloom, 16, f"{sp} summer"),
               (fall, 16, f"{sp} fall"), (bearing, 16, f"{sp} 3 fruit")]
