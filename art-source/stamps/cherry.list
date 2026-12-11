@@ -1,3 +1,4 @@
+# Superseded by cherry-leaves.list (FT3c, note 115): kept only as the frozen FT3 seed's input.
 # Cherry crown (plants/cherry-seed.py): the apricot's pointed leaves (apricot-d, -dr,
 # -dl, -r, -l, -ur, -ul) on a jittered 4 by 3 px lattice over the crown, each pointing
 # out and down from its clump's centre, top to bottom (lower leaves in front), as

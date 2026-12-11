@@ -1,0 +1,248 @@
+# Cherry crown, hand drawn leaves (Package FT3c, note 115, 2026-12-11; the FT1e method).
+# Base: the FT3b picture (git dcece4b8, plants/cherry.png); the library is the apple's.
+# Read by art-source/plants/leaves_hand.py. Two sections.
+#
+# 1. The leaf library: "leaf <name>" then its grid, one row a line, ended by a blank line.
+#    . empty, o the dark edge (the shaded side), m the body, h the highlight streak along the
+#    upper edge toward the tip. Each leaf is 5 to 7 px long and 2 to 3 px wide, a broad base
+#    and a pointed tip, pointing the way its name says (u up, ur up right, r right, dr down
+#    right, d down, and mirrored); s is a small filler.
+# 2. The placements: "<leaf> <cx> <cy> <tone>", the leaf's centre in the 48 by 80 cell, drawn
+#    in list order (back first, front last). Tones map o, m, h to `leaf` steps:
+#    D deep (1, 2, 3), S shade (2, 3, 4), M mid (2, 4, 5), L lit (3, 4, 5), B bright (4, 5, 6).
+#    Flow: by height band within each of the cherry's eight masses (two top lumps, the upper
+#    middle, left, centre, right, low left, low right): up and out on top, out at the sides,
+#    hanging below. "bark <x> <y> <step>" sets one branch bit pixel (bark ramp) in a gap;
+#    "tip <x> <y>" a one pixel spike just past the rim, which the outline turns dark.
+
+
+leaf u
+.h.
+.hm
+hmm
+hmo
+.mo
+.o.
+
+leaf ur
+....hh
+..hhm.
+.hmmo.
+mmmo..
+mo....
+
+leaf r
+..hhh..
+mmmmmhh
+.oooom.
+
+leaf dr
+hhh...
+mmmh..
+.ommm.
+..oomm
+....om
+
+leaf d
+hm.
+hmm
+hmo
+mmo
+.mo
+.o.
+
+leaf dl
+...hhh
+..hmmm
+.mmmo.
+mmoo..
+mo....
+
+leaf l
+..hhh..
+hhmmmmm
+.moooo.
+
+leaf ul
+hh....
+.mhh..
+.ommh.
+..ommm
+....om
+
+leaf s
+.hh
+hmm
+mo.
+
+
+# ---- back layer
+ul 16 2 D
+l 15 19 D
+dr 36 17 D
+ul 6 23 D
+ul 34 24 D
+l 3 28 D
+r 14 28 D
+l 31 29 D
+r 42 29 D
+dl 1 35 D
+dl 3 40 D
+dl 19 39 D
+ur 41 40 D
+l 12 45 D
+r 22 45 D
+dl 33 45 D
+dr 39 45 D
+dl 9 50 D
+d 14 51 D
+
+# ---- rim layer
+ul 5 23 M
+r 35 10 D
+d 27 30 D
+ur 39 23 S
+u 27 36 D
+l 3 31 S
+ur 20 4 M
+l 2 43 M
+l 1 38 S
+d 16 48 D
+r 36 18 D
+dl 8 49 D
+dr 21 47 D
+dl 28 46 D
+u 31 4 M
+l 13 9 M
+r 43 31 D
+l 10 17 S
+d 25 42 S
+dl 5 45 S
+r 46 37 D
+ul 14 3 M
+d 40 44 D
+d 35 46 D
+dr 45 41 D
+u 25 6 M
+ul 10 22 M
+
+# ---- mid layer
+r 24 9 S
+ur 32 7 S
+l 15 13 S
+r 21 11 S
+u 24 14 M
+r 31 12 S
+dl 14 16 S
+ul 19 16 M
+ur 27 17 S
+dr 32 17 S
+l 15 20 M
+dl 21 22 S
+r 25 21 S
+r 30 21 S
+u 9 27 M
+ur 15 25 S
+dl 18 25 S
+dl 22 25 S
+dr 28 26 S
+ul 32 25 M
+u 37 27 S
+r 10 30 S
+r 15 31 S
+ul 20 31 S
+ur 24 31 S
+l 34 30 S
+r 39 31 S
+dl 4 35 S
+d 9 36 S
+dr 14 35 S
+l 19 34 S
+r 22 35 S
+dl 32 35 S
+d 37 36 S
+dr 45 34 S
+ul 7 40 M
+ul 11 40 S
+ur 16 40 S
+ul 29 40 S
+u 35 39 S
+ur 43 40 S
+r 19 45 S
+ur 22 43 S
+
+# ---- pocket layer
+ur 24 27 S
+dr 40 34 S
+ul 32 39 S
+ur 19 41 S
+
+# ---- front layer
+ul 16 8 L
+ul 16 5 L
+ul 14 8 L
+ul 27 8 L
+ul 27 6 L
+ul 22 14 L
+ul 21 17 L
+ul 5 27 L
+ur 30 26 L
+ul 19 8 L
+dl 19 39 L
+
+# ---- pointed tips past the rim
+tip 3 20
+tip 4 20
+tip 3 19
+tip 7 19
+tip 8 19
+tip 7 18
+tip 11 5
+tip 12 5
+tip 11 4
+tip 15 0
+tip 16 0
+tip 23 5
+tip 24 5
+tip 23 4
+tip 27 4
+tip 28 4
+tip 27 3
+tip 31 1
+tip 32 1
+tip 31 0
+tip 35 6
+tip 35 7
+tip 36 6
+tip 10 10
+tip 10 11
+tip 9 10
+tip 38 10
+tip 38 11
+tip 39 10
+tip 12 14
+tip 12 15
+tip 11 14
+tip 37 14
+tip 37 15
+tip 38 14
+tip 2 22
+tip 2 23
+tip 1 22
+tip 41 22
+tip 41 23
+tip 42 22
+tip 2 26
+tip 2 27
+tip 1 26
+tip 42 26
+tip 42 27
+tip 43 26
+tip 1 30
+tip 1 31
+tip 0 30
+tip 45 30
+tip 45 31
+tip 46 30
+tip 47 34
+tip 47 35

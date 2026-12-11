@@ -16,6 +16,7 @@ after the px cleanup that follows, so this refuses to write over them without --
 
     python3 art-source/plants/leaves_hand.py apple --base <ft1b.png> [--out dir] [--force]
     python3 art-source/plants/leaves_hand.py apricot --base <ft2b.png> (FT2c, git 9518f8d8)
+    python3 art-source/plants/leaves_hand.py cherry --base <ft3b.png> (FT3c, git dcece4b8)
 """
 import argparse
 import os
@@ -41,7 +42,11 @@ WARM = {0: ("olive", 0), 1: ("olive", 0), 2: ("turf", 2), 3: ("meadow", 1), 4: (
 FALL = {0: ("olive", 0), 1: ("olive", 0), 2: ("gold", 1), 3: ("gold", 2), 4: ("bloom", 1),
         5: ("gold", 3), 6: ("gold", 4)}
 FALL_BY = {"apricot": {0: ("olive", 0), 1: ("olive", 0), 2: ("amber", 1), 3: ("amber", 2),
-                       4: ("amber", 3), 5: ("bloom", 1), 6: ("amber", 4)}}
+                       4: ("amber", 3), 5: ("bloom", 1), 6: ("amber", 4)},
+           # FT3c: the cherry's deep red (FT3, FT3b): cloth on the olive, `fruit` 3 only on
+           # the brightest tips
+           "cherry": {0: ("olive", 0), 1: ("olive", 0), 2: ("cloth", 0), 3: ("cloth", 1),
+                      4: ("cloth", 2), 5: ("cloth", 3), 6: ("fruit", 3)}}
 
 
 def read_list(path):
