@@ -33,9 +33,9 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
 6. **Item icons by the new drawing rules (note 115).** Every icon sheet, wear, rocks, small placed
    things and all 17 tall machines done 2026-12-07 to 09; all 25 standing decor finished and
    approved 2026-12-10 to 11 (ID1 to ID9b). **Now: plants** (note 115, "Plants round"): the fruit
-   trees, their fruit and the tea bush; the other 15 plant cells use the farm's pictures off the
-   farm. PT1 blockouts looked at 2026-12-11; owner ruled the Stardew way (own crowns per species,
-   lumpy silhouettes, 78 px, bare winter). Next: PT1b, the second shape round. Then creatures
+   trees, their fruit and the tea bush. Hand leaf method and warm greens with olive settled
+   2026-12-11b; apple, apricot approved, cherry done (all blossom spring), orange structure only.
+   Next: orange FT4b, FT4c, then peach, pomegranate, winter tree, tea bush, sheets. Then creatures
    (16), ponds (2); furniture (68) needs a design talk.
 7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
    map float arrays.
@@ -44,7 +44,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
    night, and the glow is four flat rings of `0xffd27a` (`paintGlow`). Wanted: flames and lit
    faces bright above the wash, a smooth falloff; check Stardew's look first. Also `onlyAtNight`
    is stored but unread (lanterns light at dusk). Seen in a throwaway night render, 2026-12-11.
-Next: PT1b plants shapes (item 6), the night lights design (item 8), or the farm home design
+Next: the fruit tree finish (item 6), the night lights design (item 8), or the farm home design
 questions. The season polish is parked in `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
