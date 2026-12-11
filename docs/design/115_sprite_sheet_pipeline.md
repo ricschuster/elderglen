@@ -5403,3 +5403,6 @@ it does, `peach.png` on `home-summer` turns its `meadow` khaki.
 
 Review: `art-source/build/review/ft5e-peach.png` (`review_ft1.py --species peach
 art-source/build/review/ft5e-peach.png`).
+
+**Owner look (2026-12-11):** the peach approved as is after FT5e (low wide crown, single
+hanging leaves, spring and summer siblings, red fall).
