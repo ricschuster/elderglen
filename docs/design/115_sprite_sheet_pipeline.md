@@ -3894,3 +3894,40 @@ Review: `art-source/build/review/id8-batch4.png`.
 
 **Owner look on ID8b (2026-12-10):** the gravestone and the ornamental hay bale are approved. The
 keepsake and hollow lanterns need light and a flicker, in the ID6 way (package ID8c).
+
+## Package ID8c (2026-12-10): gentle flicker on the keepsake and hollow lanterns
+
+Owner ruling: the two batch 4 lanterns need light and a flicker, in the ID6 way. Built in
+`art-source/decor/hand_id8c.py`: frame 0 is the approved ID8 still, the other frames are hand
+typed rows over it. Asserts as ID6: only light pixels change and stay light (keepsake paper and
+glow `f g h Y @`, hollow cut outs `y Y @`, so the paper and the moon and star keep their shapes),
+at most 4 pixels per frame, the core never vanishes (the hollow lantern keeps a core in the moon
+and in the star), no frame repeats, frame 0 equals the still, 180 to 320 ms, and no two of the
+nine light loops (fire, ID6, ID8c) share an order or a loop length. No sparks.
+
+| Piece | Frames | Play order | ms per played frame | Loop |
+| --- | --- | --- | --- | --- |
+| keepsake lantern | 4 | 0 2 0 1 3 | 280 240 200 300 250 | 1270 ms |
+| hollow lantern | 4 | 0 3 1 0 2 | 320 220 260 240 300 | 1340 ms |
+
+Movement: the keepsake's glow cools on its left arm and foot (a dim breath), then the ribs warm a
+step either side of the glow (a bright breath), then the core rises a pixel, the flame inside
+lifting. The hollow lantern's moon tips warm and the star's core spreads right (a bright breath),
+then the star dims to its core while the moon's lower tip warms, then the moon's core slides down
+a pixel and the star's top arm brightens.
+
+Still: the keepsake paper's edge `f` went one step up (`wall` 3 to `wall` 4, in `hand_id8.py`'s
+keepsake key only, shapes unchanged): beside the gourd lantern at 1x the paper sat too close to
+the honey crook. The hollow lantern's cut outs are already the three brightest warm steps
+(`wall` 5, `bloom` 2, `gold` 4), so no step up was possible without merging them; unchanged.
+
+Export: `hand_id6.export_all` now writes the fire loops, the ID6 loops, then these two (40
+frames); `hand_id4.py`, `hand_id6.py` and `hand_id8c.py --export` all call it. The 32 earlier
+cells, names and loop entries are identical (checked by diffing the cells). In game the two are
+decor, not lights, so the decor branch of the farm drawing gained one `startLoop(..., true)` call;
+it is a no-op for decor without a loop entry. They still cast no light at night (decor has no
+light radius); that would be a separate ruling.
+
+Review (`hand_id8c.py --review`): `art-source/build/review/id8c-glow.gif` (the two at 4x beside
+the player and the gourd lantern at real timing, and a 1x strip on grass) and
+`art-source/build/review/id8c-glow-frames.png` (every frame at 8x, one row per piece).
