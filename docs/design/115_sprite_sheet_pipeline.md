@@ -3891,3 +3891,6 @@ Left: the moss is a saturated green at 8x; it reads as a tuft at 1x, so it stays
 owner wants it quieter (`meadow` 3 and 2). The hay bale's band shadow rows still show dark
 slots at 8x; fine at 1x and 3x. Sheet diff against HEAD: only the gravestone and hay bale cells.
 Review: `art-source/build/review/id8-batch4.png`.
+
+**Owner look on ID8b (2026-12-10):** the gravestone and the ornamental hay bale are approved. The
+keepsake and hollow lanterns need light and a flicker, in the ID6 way (package ID8c).
