@@ -5559,3 +5559,5 @@ went to `leaf` 4 and 5 and the warmth to the mid tones.
 
 Review: `art-source/build/review/ft6d-pomegranate.png` (`review_ft1.py --species pomegranate
 art-source/build/review/ft6d-pomegranate.png`).
+
+**Owner look (2026-12-11):** the pomegranate approved as is after FT6d.
