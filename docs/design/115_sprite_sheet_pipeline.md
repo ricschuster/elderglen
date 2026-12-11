@@ -4162,3 +4162,47 @@ round it.
 
 **Owner look on ID8g (2026-12-10):** the candle flames in the two lamp posts and three lanterns
 are approved. Decor batch 4 is done.
+
+## Package ID9 (2026-12-11): decor batch 5, bird house, doghouses, cat trees
+
+The fifth and last standing decor finish batch on the approved ID1 shapes, drawn by hand (one
+character per pixel) in `art-source/decor/hand_id9.py`, in the ID8 method with its own build,
+paste and review scene for the 16 by 48 and 32 by 32 cells. It writes the five PNGs in
+`art-source/decor/tall/` and pastes only their cells into `art/placed/placed-decor-bird.png` and
+`art/placed/placed-decor-wide.png` (json unchanged). Heights as approved: bird house 43 (the tall
+post), doghouse 26 and cat tree 31 (28 wide); feet on the bottom row. Stills only. The dark
+doghouse and dark cat tree are the same grids with a second key: one grid, two materials.
+
+**Built, ramps.** Wood is the keg's honey wood (`h5.WOOD`'s steps: `amber` 4, `hair` 5, `amber`
+3 to 1), its dark variant the grey brown `bark` (5 to 1, the ID1 offset). Roofs are clay `roof`
+(5 to 1) and, on the dark doghouse, `shingle` slate (5 to 1). Carpet is `cream` (4 to 1), grey
+`wool` (4 to 1) on the dark cat tree. The bird house post is the cask's dark wood (`hair` 5 to 1);
+the toy is red `cloth` (5 to 2) on both cat trees; holes and the door are `timber` 0 and 1.
+
+**Built, bird house (43 px).** A front gable of clay tiles lit on the left slope, one course line
+with staggered joints, an eave that flares a pixel each side and a row of tile ends, the eave's
+shadow on a box of vertical boards (seams, lit left, shaded right), a round hole dark through
+with its inner wall lit low right, a lit sill and a perch peg with its shadow, the post in the
+box's shadow with highlight clusters, grain and a knot, darker at a two step foot.
+
+**Built, doghouse and dark doghouse (26 px).** A side gable roof of four tile courses, joints
+every 4 px staggered per course, each course with a darker lower edge, a lighter ridge cap, the
+right end in shade and tile ends at the eave. Walls of horizontal planks (two rows and a seam each,
+staggered board joints, highlight clusters on the left), corner posts lit left and shaded right,
+the eave's shadow along the top, a foot board in shade and a dark arched door.
+
+**Built, cat tree and dark cat tree (31 px).** Two 3 px carpet pads with rounded corners (lit top,
+a face with nap specks, a darker underside edge), wooden posts with the pad's shadow at the top and
+highlight clusters, a red ball with a lit spot on a string, a carpet cubby with a lit top, a round
+hole dark through and a lit lip under it, on a honey board with board joints.
+
+**Judgement calls.** The bird house roof took two rows (the flared eave and the tile ends), so the
+box is one row taller and the post two rows shorter (20 rows); the height stays 43. The pads got
+rounded corners, as square ones read as boards, not carpet. The hole of the bird house is a 4 px
+pixel circle with shaded corners; at 8x it reads a little as a cross, at 1x as a dark round hole.
+The dark doghouse door sits close in value to the darkest bark at its right side; the outline
+keeps it apart. Two look and fix cycles (the hole, the pad corners).
+
+Review: `art-source/build/review/id9-batch5.png` (the c14 keg, the player and the five at 8x on a
+light floor, then at 3x, then at 1x on grass and on a wood floor; every sprite on the game's
+ground shadow).
