@@ -29,7 +29,7 @@ dt, rs, k14, px = p1.dt, p1.rs, p1.k14, p1.px
 SRC = os.path.join(dt.ROOT, "art-source")
 REVIEW = os.path.join(SRC, "build", "review", "ft1-apple.png")
 FRUIT_SPOTS = {  # as each species' seed
-    "apple": [(33, 22), (7, 24), (19, 37)],
+    "apple": [(31, 18), (7, 20), (19, 35)],  # moved onto lit leaves in FT1c
     "apricot": [(34, 29), (8, 25), (19, 9)],
 }
 DEFAULT_OUT = {"apricot": os.path.join(SRC, "build", "review", "ft2-apricot.png")}
@@ -68,11 +68,15 @@ def main():
     items = [(k14.player(), None, "player"), (oak, 16, "oak (summer)")]
     if sp != "apple":  # the finished apple beside the new species
         items.append((pic("plants/apple.png", "home-summer"), 16, "apple summer"))
+    else:  # FT1c: the apricot's leaves beside the apple's
+        items.append((pic("plants/apricot.png", "home-summer"), 16, "apricot summer"))
     items += [(spring, 16, f"{sp} spring"), (summer, 16, f"{sp} summer"),
               (fall, 16, f"{sp} fall"), (bearing, 16, f"{sp} 3 fruit")]
     rows = [p1.strip(items, 4, light, 8, True)]
     crops = [zoom(summer.crop((0, 0, 48, 50)), 8), zoom(oak.crop((0, 0, 48, 52)), 8),
              zoom(fruit, 8)]
+    if sp == "apple":
+        crops.insert(2, zoom(pic("plants/apricot.png", "home-summer").crop((0, 0, 48, 50)), 8))
     gap = 16
     cw = sum(c.width for c in crops) + gap * (len(crops) + 1)
     ch = max(c.height for c in crops) + 2 * gap

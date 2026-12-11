@@ -12,6 +12,8 @@
 # it) unless --force; with --out <path> it writes a trial elsewhere (layers beside it).
 # Frozen after FT1b (note 115, 2026-12-11): the px shape pass edited plants/apple.png and
 # apple-fall.png, which are the source now; do not rerun this over them (--out for trials).
+# FT1c (2026-12-11) rebuilt the crown's leaves in those PNGs the Stardew way (pointed leaves,
+# the apricot's method); the fruit spots moved to (31, 18), (7, 20), (19, 35) (review_ft1.py).
 #
 # Method as the growable oak (objects/legacy/oak-grown-seed.py, whose helpers are copied
 # here): the wood layer, then the crown from the mass map with the stamp list read as steps
