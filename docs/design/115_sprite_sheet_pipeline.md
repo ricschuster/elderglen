@@ -4699,3 +4699,79 @@ this method (the apricot first, its leaves still FT2's).
 Review: `art-source/build/review/ft1d-apple.png` (`review_ft1.py --species apple
 art-source/build/review/ft1d-apple.png`). The comparison with the Stardew crown at the same
 scale was looked at in the session scratchpad only, never written to the repo.
+
+## Package FT1e (2026-12-11): apple leaves, second hand round
+
+**Coordinator's critique of FT1d (beside the Stardew apple at the same scale, look only):** the
+leaves were about 3 px and read as fine mottling; their directions were mixed (noise); the dark
+gaps did not part them; the outline spikes were 2 px L shapes; the `leaf` ramp is teal at the
+dark end. This round replaces FT1d's leaf rule where they differ; the other five species copy
+this one.
+
+**The leaf rule, revised:**
+
+1. Each leaf is 5 to 7 px long and 2 to 3 px wide: a broad base, a pointed tip, a highlight
+   streak along the upper edge toward the tip, the dark edge on the underside. About 100 leaves
+   cover the crown (the apple: 107), not 200.
+2. Flow by band, not a star: on top the leaves point up and out, in the middle out to the side,
+   below they hang (down, leaning a little left or right so they do not stack in columns). The
+   middle column of each band takes the plain direction (`u` on top, `d` below). A first trial
+   pointed every leaf away from one crown centre and read as a starburst.
+3. Each leaf casts the gap tone on the pixel under and the pixel right of each of its pixels
+   (light from the upper left), so every leaf is parted by a crisp dark line.
+4. Rim leaves point along the outward normal of the silhouette and may stand 2 px past it; the
+   outline turns what stands out into dark pointed spikes. Pointed tips (`tip` lines): a 2 px
+   base on the rim and a 1 px point past it, all outline, about every 4 px along the top and
+   sides; never a lone corner joined pixel.
+5. Tones as FT1d (D, S, M, L, B); a D leaf shows only its body and highlight, so pockets take
+   S leaves, not D.
+
+**Method (copy per species):**
+
+- The library in `art-source/stamps/<species>-leaves.list` is redrawn at the new size: `u`,
+  `ur`, `r`, `dr`, `d` and the mirrors `ul`, `l`, `dl` (5 to 7 px), and a small filler `s`.
+- Placements in four layers: a back layer of deep leaves about 4.5 px apart over the crown, a
+  rim layer about 4.5 px apart along the silhouette (S, M on the lit upper left, D below), a
+  middle layer of S and M leaves, then pocket leaves by hand in every flat dark pocket (a 3 by 3
+  area of gap tone), then a front layer of L and B leaves on the upper left of each mass. For
+  the apple a scratch script drafted the back, rim, middle and front layers from these rules
+  (spacing, band direction, light per mass); the pocket leaves, the leaning of the hanging
+  middle column and the tips were then set by hand. Leaves that changed two pixels or fewer
+  when left out were removed (22), which is how the count came down to 107.
+- `leaves_hand.py` (FT1e changes): the cast shade on the right as well as below, `REACH` 2, and
+  a pointed tip joined by one edge is kept (only corner joined pixels are dropped).
+- Cleanup at 8x region by region (px): FT1d's orphan sweep (23 uniform orphans, 13 lone holes),
+  then five pixels by hand breaking two vertical gap seams in the top mass (x 23, y 7 to 18;
+  x 27, y 6 to 9). Then the fall picture is mapped again from the cleaned spring picture through
+  FT1's map, so spring and fall stay in step.
+
+**Colour, two versions for the owner:**
+
+- (a) the source: `art-source/plants/apple.png` and `apple-fall.png` on the `leaf` ramp as
+  before.
+- (b) a warm green review render only, `art-source/build/review/ft1e-apple-warm.png`: `leaf`
+  steps 0 to 6 mapped to `turf` 0, `turf` 1, `turf` 2, `meadow` 1, `turf` 3, `turf` 4,
+  `turf` 5 (existing colours; `turf` and `meadow` are already one material group in
+  `materials.txt`, so no new group was needed). A first mapping up to `turf` 6 was too bright
+  and lime. The olive `meadow` 1 as the dark edge warms the crown; the gaps stay a dark blue
+  green, since the palette has no near black olive.
+
+**Judgement:** at 8x every leaf reads on its own, the flow reads top up, sides out, below
+hanging, and the outline is spiked with pointed tips, close to the reference's texture; the
+masses now read as one leafy mass, as the reference does, softer than FT1b's lobes. Version (a)
+stays cooler and a little lighter than the reference; (b) is nearer its hue but brighter and
+still not as dark; neither is a clear winner, so (a) stays the source and the owner chooses.
+The underside (x 20 to 26 and 36 to 42, y 40 to 47) is the darkest part, flat gap tone in a few
+3 by 3 areas, as the reference's shaded underside.
+
+**Fruit:** the spots stay (31, 18), (7, 20), (19, 35).
+
+**Left over:** if the owner picks (b), map the PNGs to it (a `<species>-warm` variant or the new
+ramp mapping in `leaves_hand.py`) and decide whether the fall keeps FT1's map; a near black
+olive would need a palette addition (an ADR level palette change, not done); the other five
+species take this method.
+
+Review: `art-source/build/review/ft1e-apple.png` (`review_ft1.py --species apple
+art-source/build/review/ft1e-apple.png`) and `ft1e-apple-warm.png` (`--src` a folder with the
+warm render). The comparison with the Stardew crown at the same scale was looked at in the
+session scratchpad only, never written to the repo.
