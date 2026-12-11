@@ -221,6 +221,11 @@ the grown apple, structure pass, on `bark` and `leaf`, seeded by `plants/apple-s
 `--force` and `--out`) by the growable oak's method from the PT1b apple silhouette, with small
 leaf stamps `apple-a`, `apple-b`, `apple-c` (`stamps/apple.list`), a fall sibling `apple-fall`
 on `gold`, `bloom` and `bark`, and the fruit `plants/fruit-on-apple`.
+Package FT2 adds `plants/apricot` (48 by 80, anchor (24, 79)), the grown apricot, structure
+pass, seeded by `plants/apricot-seed.py`: the airy crown of separate masses on drawn limbs, with
+pointed leaf stamps in seven orientations `apricot-d`, `-dr`, `-dl`, `-r`, `-l`, `-ur`, `-ul`
+(`stamps/apricot.list`), a fall sibling `apricot-fall` on `amber`, `bloom` and `bark`, and the
+fruit `plants/fruit-on-apricot`.
 Version 10's arch round (note 117, "Next" item 3) adds `arch` (40 by 48, anchor bottom
 centre (20, 47)), a broken gateway older than the village, and `arch-block` (12 by 8, anchor
 bottom centre (6, 7), the fallen voussoir, a flat prop), structure pass only, on `stone`,

@@ -4481,3 +4481,58 @@ plain), the highlight rhythm on the top lobes, the knot and bark plates (still p
 drawn), the limb glimpse's join with the leaves round it, and the fall's gold to bloom rhythm.
 
 Review: `art-source/build/review/ft1b-apple.png` (`review_ft1.py` now takes an output path).
+
+## Package FT2 (2026-12-11): apricot tree finish, structure pass
+
+The second fruit tree, by FT1's method; a px shape pass (FT2b) follows.
+
+**Method:** `art-source/plants/apricot-seed.py`, the apple's seed adapted to the airy crown.
+PT1b's apricot leaf pixels and the outline touching them are the masses (five separate masses
+plus a small one added on the centre leader); each mass grows out one or two pixels with a
+noise edge but never into a neighbour, so a sky gap of three pixels or more stays between
+them. PT1b's thin trunk and limbs are dropped for a drawn wood layer that carries the masses: a
+stout trunk (the apple's 10 px) forking at y 53 into three limbs that branch to each mass
+(eight limb curves), shown in the sky gaps and over each mass's lowest rows; three root toes
+with the long one to the right (the apple's is left). Bark: the apple's plates, longer and
+softer. Nine clumps shade the masses, each lit on its own, with little shade going down.
+
+**Leaves, the Stardew way (owner feedback on the apple, received mid package):** each leaf reads
+on its own. The stamps are one pointed leaf 4 to 5 px long in seven orientations (`apricot-d`,
+`-dr`, `-dl`, `-r`, `-l`, `-ur`, `-ul`; none straight up), each with a lit upper edge (+2), body
+(+1) and a dark lower side (-2), the mass between leaves a step down. Placed on a jittered 4 by
+3 px lattice, each pointing out and down from its clump's centre, top to bottom so lower leaves
+lie in front; tips may poke two pixels past the mass, so the silhouette is saw toothed; lone
+tip pixels are dropped. This replaced first drafted hanging tuft stamps and hanging points.
+
+**Files:** `plants/apricot.png` (48x80, anchor (24, 79)) with `apricot-mass.png`,
+`apricot-wood.png`; `apricot-fall.png` with `apricot-fall-mass.png`, `apricot-fall-wood.png`;
+`fruit-on-apricot.png` (5x6); the seven stamps and `stamps/apricot.list`.
+`palette/materials.txt` gains `amber,bloom,bark` (fall) and `amber,gold,bark,leaf` (fruit).
+`plants/review_ft1.py` takes `--species` (and `--src`) and shows the finished apple beside
+another species. No new colours.
+
+**Seasons:** spring and summer are the one picture through `home` and `home-summer` (PT1b's
+apricot is mid then dark green, which the variants give). Fall is its own picture, `leaf` steps
+mapped to core ramps: outline `bark` 0, steps 1 to 4 `amber` 0 to 3, step 5 `bloom` 1, step 6
+`amber` 4. Winter is the shared bare tree.
+
+**Fruit:** one small pale yellow orange apricot on `amber` (outline a1, body a4, shade a3, lit
+`gold` 3 with a g4 fleck), a bark stem and a leaf pixel. Spots (top left in the cell): (34, 29)
+on the right low mass, (8, 25) on the left mass, (19, 9) on the top mass; the first is used
+alone.
+
+**Judgement calls:** the masses were grown past PT1b's (its balls on sticks read as pompoms on
+a candelabra) and a small centre mass added, but a first try that grew them freely closed the
+crown into the apple's dome, so the gaps are kept by rule; the trunk is the apple's stout one,
+not PT1b's thin stem; two fix rounds were used.
+
+**For the shape pass (FT2b):** the trunk is long, straight and plain below the fork (give it a
+lean, a knot or bulge and a fissure, uneven toes); the centre leader's glimpse in the top mass
+reads as a square block; the limbs run as smooth even curves (kinks, a thicker left limb, a
+broken twig); the top mass and the right mass nearly touch at their join; the top mass's top
+edge still has a few flat runs between tips; even out leaf noise at mass level where leaves
+pile into speckle (the lit top of the top mass).
+
+Review: `art-source/build/review/ft2-apricot.png` (`review_ft1.py --species apricot`: the
+player, our summer oak, the finished apple and the apricot in spring, summer, fall and with three
+fruit at 4x; an 8x crop of the apricot crown beside the oak's; all at 1x on grass).
