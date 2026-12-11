@@ -15,7 +15,7 @@ An optional path writes the review elsewhere (FT1b: build/review/ft1b-apple.png)
 `--species` reviews another finished fruit tree the same way (FT2: apricot, written to
 build/review/ft2-apricot.png by default; FT3: cherry, ft3-cherry.png, its spring from the
 sibling cherry-spring.png; FT4: orange, ft4-orange.png, its summer from orange-summer.png;
-FT5: peach, ft5-peach.png, spring and summer from peach.png);
+FT5: peach, ft5-peach.png, its summer from peach-summer.png since FT5e);
 `--src` reads the species' pictures from a trial
 folder instead of plants/.
 """
@@ -38,6 +38,8 @@ FRUIT_SPOTS = {  # as each species' seed
     "orange": [(16, 9), (33, 22), (10, 26)],  # FT4
     "peach": [(24, 15), (5, 27), (36, 36)],  # FT5d
 }
+# FT5e: the 8x crop window per species (x0, y0, x1, y1); the peach's low crown sits lower
+CROP = {"peach": (0, 8, 48, 58)}
 DEFAULT_OUT = {"apricot": os.path.join(SRC, "build", "review", "ft2-apricot.png"),
                "cherry": os.path.join(SRC, "build", "review", "ft3-cherry.png"),
                "orange": os.path.join(SRC, "build", "review", "ft4-orange.png"),
@@ -78,7 +80,8 @@ def main():
     fall = pic(os.path.join(src, f"{sp}-fall.png"), "home-fall")
     fr = os.path.join(src, f"fruit-on-{sp}.png")
     fruit = pic(fr if os.path.exists(fr) else f"plants/fruit-on-{sp}.png", "home-summer")
-    bearing = summer.copy()
+    # FT5e: a summer sibling that is only a recolour (the peach) also carries the fruit
+    bearing = (summer if sp == "orange" else bloom).copy()
     for x, y in FRUIT_SPOTS[sp]:
         bearing.alpha_composite(fruit, (x, y))
     light = (226, 218, 198, 255)
@@ -90,7 +93,7 @@ def main():
     items += [(spring, 16, f"{sp} spring"), (bloom, 16, f"{sp} summer"),
               (fall, 16, f"{sp} fall"), (bearing, 16, f"{sp} 3 fruit")]
     rows = [p1.strip(items, 4, light, 8, True)]
-    crops = [zoom(bloom.crop((0, 0, 48, 50)), 8), zoom(oak.crop((0, 0, 48, 52)), 8),
+    crops = [zoom(bloom.crop(CROP.get(sp, (0, 0, 48, 50))), 8), zoom(oak.crop((0, 0, 48, 52)), 8),
              zoom(fruit, 8)]
     if sp == "apple":
         crops.insert(2, zoom(pic("plants/apricot.png", "home-summer").crop((0, 0, 48, 50)), 8))
