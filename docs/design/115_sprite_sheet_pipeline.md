@@ -4248,3 +4248,21 @@ cubby top. Sheet diff against HEAD: only the five ID9 cells. Review:
 **Owner look on ID9 and ID9b (2026-12-11):** all five approved as built (bird house, doghouse, dark
 doghouse, cat tree, dark cat tree): the grey cubby, the red clay roofs, the honey doghouse door
 and the bird house height stand.
+
+## Plants round (2026-12-11): owner rulings
+
+What the 23 cells of `art/nature/nature-plants` still draw: on the farm, the wild tree stages,
+stumps, log, grass, weed and twig already have the version 10 pictures in all four seasons, so
+their 16x16 cells show only on the other maps. Only the fruit trees (`fruit-tree-0` to `-4`),
+the fruit on them (`fruit-on-<id>`, six) and the tea bush (a green tinted fruit tree,
+`farm-draw.ts`) are old art everywhere.
+
+- **Scope:** the fruit trees, their fruit and the tea bush. Off the farm the other 15 use the
+  farm's pictures (a small code change); they get their own art with each map.
+- **Size (Stardew):** a grown fruit tree is a big tree picture standing on its one tile, like
+  the farm's big wild trees, roughly 3 tiles wide and 4 to 5 tall. Measured from the owner's
+  screenshots before drawing.
+- **Seasons (Stardew):** season looks, blossom or leaf in its seasons, bare in winter, and the
+  fruit shown on the crown (up to `MAX_FRUIT`, 3) when ready.
+- Sizes and looks come from the owner's Stardew screenshots in
+  `docs/reference/stardew/plants/` (look only, ADR 0002).
