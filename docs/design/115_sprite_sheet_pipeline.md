@@ -5139,3 +5139,42 @@ blossom, fall's lit gold one step paler; some single dark pixels from the leaf t
 
 Review: `art-source/build/review/ft4b-orange.png` (`review_ft1.py --species orange
 art-source/build/review/ft4b-orange.png`).
+
+## Package FT4c (2026-12-11): orange hand drawn leaves
+
+The orange's leaves by the FT1e method on the FT4b picture (git `bea82010`): silhouette (plus
+the leaf tips), trunk, limbs and the fruit spots unchanged.
+
+**Leaves:** `art-source/stamps/orange-leaves.list`, the apple's library with its own placements.
+A scratch script drafted the back, rim, middle and front layers over the four masses (top, left,
+right, low front lobe), each with its own height bands and a light half FT4b's mass shading and
+half a dome per mass (lit upper left, the right mass and the underside darker); middle leaves
+skip FT4b's seams. Leaves changing two pixels or fewer were removed (38; three lit leaves set
+under the fruit spots stay), then 13 pocket leaves went by hand into the flat dark pockets:
+102 leaves (6 B, 19 L, 33 M, 24 S, 20 D, more lit than the apple so the darker map reads
+glossy) and about 12 pointed tips, sparser than the apple's so the round crown does not bristle.
+
+**Colour:** `GREEN_BY["orange"]` in `leaves_hand.py`, FT4's `DARK` (steps 0 and 1 `olive` 0,
+then `turf` 1, `turf` 2, `meadow` 1, `turf` 3, `turf` 4). The composite is now a `compose()`
+function; apple, apricot and cherry rerun from their bases to a scratch path are byte identical.
+
+**Cleanup:** FT1d's orphan sweep (6 uniform orphans, 9 lone holes); no 4 by 4 flat area, two 3
+by 3 dark pockets left on the rim only. The crown is redrawn from the gap tone, so FT4b's single
+dark tuft pixels are gone. The fall is mapped again from the cleaned spring.
+
+**Summer:** FT4's flowers dropped; 30 white star flowers (FT4's flower: `linen` petals, a `bloom`
+2 or `gold` 2 eye, an olive pixel under the right petal) in 14 clumps on the cleaned spring,
+denser on the lit upper left, none touching the outline.
+
+**Fall:** `FALL_BY["orange"]` kept: beside the apple's fall the pale gold reads light, not heavy,
+so the lit gold was not made paler. **Fruit:** spots unchanged, (16, 9), (33, 22), (10, 26),
+each on a lit leaf; the right one nearer shade (the right mass is the darkest, as FT4b).
+
+**Judgement:** at 1x and 8x the leaves read one by one on the olive gaps at the apple's size and
+density, darker and bluer than the apple, round and glossy. As with the apple and cherry the
+masses read more as one leafy mass than FT4b's lumps. One fix round (pocket leaves, fewer tips).
+**Left over:** a darker seam pass if the owner wants FT4b's lumps back; the `-mass` and `-wood`
+layers stay as FT4b left them.
+
+Review: `art-source/build/review/ft4c-orange.png` (`review_ft1.py --species orange
+art-source/build/review/ft4c-orange.png`).
