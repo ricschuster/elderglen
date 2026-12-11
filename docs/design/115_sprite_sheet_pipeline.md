@@ -4451,3 +4451,33 @@ Review: `art-source/build/review/ft1-apple.png` (at 4x on a light floor the play
 summer and the apple in spring, summer, fall and summer with three fruit, feet on one line, the
 game's ground shadow with a 16 px foot under each; an 8x crop of the apple crown beside the oak
 crown, and the fruit; then all at 1x on grass).
+
+## Package FT1b (2026-12-11): apple shape pass
+
+The px shape pass on the FT1 apple, judged crop by crop at 8x against the growable oak, shape
+level only. `art-source/plants/apple.png` and `apple-fall.png` are now the source;
+`apple-seed.py` is frozen (it refuses to write over them; `--out` for a trial).
+
+**Trunk:** redrawn. It leans a little to the right going up, forks asymmetrically (a thick limb
+forking low and running out left at a shallow angle, a thin upright limb to the right), has a
+knot with a bulge on its right side and a broken fissure line down its face, and stands on three
+toes of different lengths: a long low toe to the left, a short front toe and a steeper middle
+length toe to the right, split by notches. The old centre leader is gone so the fork reads.
+
+**Crown:** the flat top is two lobes with a notch and two lit leaf tips standing out; the left
+and right edges are round lobes with notches between them (the straight runs at the top left,
+the left and the right are gone); the underside hangs in three lobes, the leaves overlap each
+limb where it enters, and a short piece of the right limb shows through the low right of the
+crown. A lit lump of the right mass rises into the level dark underside at the top mass's right
+end. New edge pixels took mirrored tones of the pixels inside them, so no new texture was drawn.
+
+**Fall:** the same pixels through FT1's map, then a mass level evening of the lit gold: a lone
+pixel whose four neighbours all differ takes their most common body tone (167 pixels). Fall and
+spring share silhouette and trunk; only inner tones differ. The fruit was left as it was; the
+three spots still sit on the crown.
+
+**Left for a leaf-level pass:** single leaf shapes along the new lobes (the mirrored fills are
+plain), the highlight rhythm on the top lobes, the knot and bark plates (still placed rather than
+drawn), the limb glimpse's join with the leaves round it, and the fall's gold to bloom rhythm.
+
+Review: `art-source/build/review/ft1b-apple.png` (`review_ft1.py` now takes an output path).
