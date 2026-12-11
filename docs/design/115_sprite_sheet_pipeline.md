@@ -5178,3 +5178,6 @@ layers stay as FT4b left them.
 
 Review: `art-source/build/review/ft4c-orange.png` (`review_ft1.py --species orange
 art-source/build/review/ft4c-orange.png`).
+
+**Owner look (2026-12-11):** the orange approved as is (leaves, darker green, summer blossom,
+fall gold, one leafy crown).
