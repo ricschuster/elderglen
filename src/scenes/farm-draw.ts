@@ -251,7 +251,7 @@ export function drawGround(farm: FarmScene): void {
       farm,
       drawChest(
         farm,
-        chestLidKey(c.map, c.x, c.y),
+        chestLidKey(farm.mapId, c.x, c.y),
         c.id,
         colour,
         (k) => put(c.x, c.y, k),

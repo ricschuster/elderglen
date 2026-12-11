@@ -3784,3 +3784,32 @@ Review: `art-source/build/review/id7-lid-frames.png` (eight frames a row) and `i
 
 **Owner look on ID7f (2026-12-10): chests approved**, stills, stone look, paint layers and the
 smooth lid swing.
+
+**ID7g chests in the game (2026-12-10).** The approved chests, paint layers and lid swing are
+wired into the game.
+
+- Sheet: `hand_id7.py --export` writes `art/placed/placed-chest-frames.png` and `.json` (16 by 32
+  cells, 16 to a row, 88 cells). The sheet is RGBA, not indexed, because the paint layers are
+  greys that are not palette colours; the trim and still cells are the palette's colours
+  converted to RGBA. `placed-decor-tall` is unchanged. The sheets load by the `/art/**` glob in
+  `art-sheets.ts`, so the new one needed no registration. The lid timing is exported to
+  `src/content/chest-lid.json` (`{"ms": [100, 80, 70, 70, 80, 100]}`), read by `src/core/chestlid.ts`.
+- Cells, for each closed id (`chest`, `big-chest`, `stone-chest`, `big-stone-chest`):
+  `chest-lid-<id>-<n>`, `-paint` and `-trim` for n 1 to 6, and `chest-<id>-paint`,
+  `chest-<id>-trim`, `chest-open-<id>-paint`, `chest-open-<id>-trim`.
+- Painted chests: `src/scenes/chest-lids.ts` draws a chest with `colour` set as the `-paint`
+  layer tinted with `CHEST_COLOURS[colour - 1]` and the `-trim` layer above it (depth +0.01)
+  untinted. Unpainted chests draw the normal still. Without the sheet, or with "Glimpse art
+  off", it falls back to the old whole picture tint.
+- The swing: `lidFrame(open, elapsed)` in `core/chestlid.ts` (pure, `tests/chestlid.test.ts`) gives
+  frame 0 closed, 1 to 6 the in-betweens, 7 the open still; closing plays 6 to 1 then 0 with the
+  same timings. `FarmScene.chestLid` holds which chest moved last (`key`, `open`, `since`): set
+  open in `FarmScene.open("chest")`, set closing in the farm's `resume` event. The farm is
+  paused behind the chest screen, so `ChestScene.update` drives `updateChestLids`; the farm's own
+  `update` drives it once the screen is shut. Painted layers move in step.
+- Camp chest: uses the same swing (key `camp`, the big chest still), simple enough; it keeps the
+  old open picture if the sheet is missing.
+- Review: `art-source/build/review/id7g-painted.png` (painted wood, stone, an unpainted wood
+  chest, then a painted big chest and big stone chest on the farm house wall) and
+  `id7g-open.png` (the painted chest early in the swing and open, screen hidden for the shot).
+  Captured in the running game with a throwaway playwright probe (not committed).
