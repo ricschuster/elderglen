@@ -5321,3 +5321,46 @@ chevrons and read like a feather or a fir: break them up so they read as single 
 not a pattern. (2) The crown goes lower and wider (replaces the PT1b row's "tall and narrow"): a
 spreading peach, not a column. (3) More colour difference between spring and summer. Rework in
 FT5d (crown) and FT5e (leaves and season colours).
+
+## Package FT5d (2026-12-11): peach crown lower and wider
+
+The owner's ruling on the peach (point 2): the crown goes lower and wider, a spreading peach,
+not a column (replaces PT1b's "tall and narrow"). Shape level only, masses shaded, no single
+leaves: FT5c's chevron leaves are gone from `art-source/plants/peach.png` and `peach-fall.png`
+(and their `-mass`, `-wood` layers), now FT5d and the source; `peach-seed.py` stays frozen
+(its header says so).
+
+**Method:** a scratch copy of the FT5b script with new geometry, written once into both
+pictures so they share silhouette and trunk exactly, the outline fixes as pixel tables in it.
+
+**Crown:** 12 clumps in four masses: a broad, slightly flat top set a little right (the lean),
+a left and a right wing that slope out and droop at the edges (the right one lowest), and a
+front mass over the open centre with two low lobes. About 45 wide (x 2 to 46) and 39 tall
+(y 14 to 53): wider than tall, the top 14 rows lower than the apple's, so the tree is 66 px.
+Bumps all round, no outline run of four or more, sky holes and two deep sky channels in the
+underside filled, seams on the far side only, the drooping strand fringe kept on the lower
+rims; inside the crown a soft mottle only.
+
+**Trunk:** the foot, toes, elbow, gum knob and FT5c's hand plate lips (15 of 19 pixels, y 64
+down) kept; above the elbow a short rise to a low fork at y 63 into three spreading limbs (a
+vase): left to x 12, a leader, a thicker right one to x 39, overlapped by the crown so about
+eight rows of limb show.
+
+**Colour:** `GREEN_BY["peach"]`, `FALL_BY["peach"]` and `FALL_TIPS["peach"]` from
+`leaves_hand.py`, unchanged. **Fruit:** spots (24, 15), (5, 27), (36, 36) on lit lumps of the
+top, the left wing and the right wing (zones 5.0, 5.4, 4.3); `review_ft1.py` updated.
+
+**Judgement:** at 1x beside the apple and orange it reads as a low dome on a vase of limbs, not
+a lollipop. Fix rounds: the first crown sat high on long bare limbs (lowered), then a boxy
+outline with straight sides (the upper wings dropped two rows so it slopes out to the droop).
+
+**For FT5e:**
+
+- Hand leaves on this crown (the peach library); `stamps/peach-leaves.list` and
+  `stamps/peach.list` are stale (FT5c and FT5 crowns).
+- Break the leaves up into single hanging leaves, not chevron rows (owner point 1).
+- More colour difference between spring and summer (owner point 3).
+- The right wing is the darkest mass, so its fruit sits nearer shade.
+
+Review: `art-source/build/review/ft5d-peach.png` (`review_ft1.py --species peach
+art-source/build/review/ft5d-peach.png`).
