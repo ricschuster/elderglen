@@ -14,7 +14,8 @@ never a sheet) and writes art-source/build/review/ft1-apple.png:
 An optional path writes the review elsewhere (FT1b: build/review/ft1b-apple.png).
 `--species` reviews another finished fruit tree the same way (FT2: apricot, written to
 build/review/ft2-apricot.png by default; FT3: cherry, ft3-cherry.png, its spring from the
-sibling cherry-spring.png; FT4: orange, ft4-orange.png, its summer from orange-summer.png);
+sibling cherry-spring.png; FT4: orange, ft4-orange.png, its summer from orange-summer.png;
+FT5: peach, ft5-peach.png, spring and summer from peach.png);
 `--src` reads the species' pictures from a trial
 folder instead of plants/.
 """
@@ -35,10 +36,12 @@ FRUIT_SPOTS = {  # as each species' seed
     "apricot": [(32, 26), (4, 26), (14, 7)],  # moved onto lit leaves in FT2b
     "cherry": [(30, 26), (19, 8), (19, 39)],  # FT3
     "orange": [(16, 9), (33, 22), (10, 26)],  # FT4
+    "peach": [(24, 7), (11, 25), (30, 38)],  # FT5
 }
 DEFAULT_OUT = {"apricot": os.path.join(SRC, "build", "review", "ft2-apricot.png"),
                "cherry": os.path.join(SRC, "build", "review", "ft3-cherry.png"),
-               "orange": os.path.join(SRC, "build", "review", "ft4-orange.png")}
+               "orange": os.path.join(SRC, "build", "review", "ft4-orange.png"),
+               "peach": os.path.join(SRC, "build", "review", "ft5-peach.png")}
 
 
 def pic(rel, variant):
