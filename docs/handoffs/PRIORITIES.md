@@ -54,12 +54,14 @@ painted placeholders (note 115 counts). The sheet pipeline (note 115) is not bui
    Tall machines (16 by 32): **all 17 done 2026-12-09**, finished stills and working loops in
    the game (keg c14 key, batches 1 to 4, note 115). Not yet watched in the running game.
    Decor (25 standing, 2026-12-10): shapes approved (ID1), own sheets by size (ID2), batch 1 fire
-   pieces finished with flicker loops in the game (ID3, ID4). Next: decor batches 2 to 5 (lamp
-   posts, rod, gourd lantern; chests; gravestone, hay bale, two lanterns; bird house, doghouses,
-   cat trees). Then plants (23), creatures (16), ponds (2); furniture (68) needs a design talk.
+   pieces finished with flicker loops in the game (ID3, ID4). **Batches 2 to 4 done and approved
+   2026-12-10** (ID5 to ID8g): lamp posts, rod, gourd; upright chests with paint layers and a
+   lid swing; gravestone, hay bale, two lanterns; candle flames in all lamps, lanterns as night
+   lights. Next: batch 5 (bird house, doghouses, cat trees). Then plants (23), creatures (16),
+   ponds (2); furniture (68) needs a design talk.
 7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
    map float arrays.
-Next: decor batch 2 (item 6), or the farm home design questions. The season polish is parked in
+Next: decor batch 5 (item 6), or the farm home design questions. The season polish is parked in
 `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)

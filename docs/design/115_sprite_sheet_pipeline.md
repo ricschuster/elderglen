@@ -3411,3 +3411,754 @@ Tested in `tests/machineloop.test.ts`: the key helper, and every id in `decor-lo
 placeable light.
 
 **Owner look on the fire loops (2026-12-10):** the movement is approved; "maybe a tad fast". `hand_id4.py` now holds every frame 1.3 times longer (`SLOW`, rounded to 5 ms), so frames run about 105 to 210 ms and the loops 830 to 970 ms. The ID4a table above keeps the drawn timings.
+
+## Package ID5 (2026-12-10): decor batch 2, lamps, rod and gourd
+
+The second decor finish batch on the approved ID1 shapes, drawn by hand (one character per pixel)
+in `art-source/decor/hand_id5.py`, which reuses the `hand_id3.py` build, paste and scene helpers.
+It writes the four PNGs in `art-source/decor/tall/` and pastes only their cells into
+`art/placed/placed-decor-tall.png`. Ideas and heights are as approved (both lamp posts 32, rod
+30, gourd 14 and 16 wide); feet on row 31. Stills only: the light keeps characters of its own
+for a later flicker (lantern glass `f g h`, lantern flame `Y @`, gourd face `y Y @`).
+
+**Built, the light (shared look).** Glass and the face have no `timber` outline: the glass edge
+is `wall` 3 (its deepest warm step), then `wall` 4 and 5, a 2 by 3 flame in `bloom` 2 leaning
+right and a `gold` 4 core low and left, the batch 1 fire family.
+
+**Built, wood lamp post (32 px).** The keg's honey wood (`hair` 5 base, `amber` 4 highlights,
+`amber` 3, 2, 1 down to the form shadow). A knob on a low hipped cap: a lit upper slope, an
+overhanging eave face and its dark underside; a box lantern between thick wooden corner posts
+(lit left, shaded right), a tray, the post with a highlight cluster under the tray's shadow and
+two grain marks, and a foot seen a little from above.
+
+**Built, iron lamp post (32 px).** Dark iron on `silver` 1 to 3 with `silver` 4 glints: blue grey
+with hard 1 px lights, so it never reads as the warm `wool` stone. A pointed cap with a brim; the
+lantern is a different shape from the wood one: wide glass in a thin 1 px frame tapering to a
+socket collar. Collars on the post and the stepped foot, lit top left.
+
+**Built, lightning rod (30 px).** Three grey green balls on `silver` (3 base, 4 lit, 2 and 1 for
+the shade and form shadow), each with one hard `cream` 4 glint in a small lit halo and a light
+crescent gathered low right inside the shadow, so they read as glass, not peas. The stand is the
+cask's dark wood (`hair` 5 to 2). Judgement call: the rod gaps between balls went from 2 rows to
+1 and the balls grew taller (5, 7 and 7 rows instead of 4, 5 and 6), so they read round, not as
+flat discs; the total height stays 30.
+
+**Built, gourd lantern (14 px).** A `wall` rind (4 lit, 3 base, 2 shade and rib grooves, 1 form
+shadow) with a hollow round the stem, a `crop` stem curling over to the right. The face: two
+triangle eyes, a nose and a grin with two teeth, edge `wall` 5, body `bloom` 2, a 2 px `gold` 4
+core in the mouth.
+
+Review: `art-source/build/review/id5-batch2.png` (the c14 keg, the player and the four at 8x on a
+light floor, then at 3x, then at 1x on grass and on a wood floor; every sprite on the game's
+ground shadow).
+
+**ID5 self review fixes (2026-12-10)**, two look and fix cycles at 8x, 3x and 1x:
+
+- Wood lamp: the lantern's bottom outline ran a pixel past the frame.
+- Rod: the balls read as grey pebbles. Each gained one hard white glint with a lit halo (in place
+  of a large lit area) and the light crescent low right.
+- Gourd: the lit left edge ran the full height as a flat band; it now ends above the middle.
+
+**ID5b review and fixes (2026-12-10)**, an independent strict review at 8x, 3x and 1x against
+the batch 1 and keg bar, two look and fix cycles in `hand_id5.py`:
+
+- Wood lamp post: verdict good (clean cap, eave and tray, lit left, closed outline); unchanged.
+- Iron lamp post: verdict good; blue grey iron with hard glints, never stone. The pair holds as
+  a family (same height, the same glass and flame, own caps and lantern shapes); unchanged.
+- Lightning rod: the balls shared the iron's `silver` ramp, so glass and iron mixed and the balls
+  read as stone beads. The balls are now `sage` glass (1 to 4, the `cream` 4 glint kept); the
+  spike and rod stay `silver` iron (new keys `r R k`). The plank and 1 px legs read as a toy
+  bench: the stand is now a stout block wider than the big ball (a lit top, a face with a grain
+  mark, two 2 px legs, a closed underside). The rod under the big ball went from 2 rows to 1;
+  ball sizes and the total of 30 are kept.
+- Gourd lantern: the triangle eyes and toothy grin read as a generic Halloween pumpkin. Now our
+  own face: two happy arched eyes and a soft toothless smile, the core low in the middle. The
+  pale face on a bright rind faded at 1x, so the rind went one `wall` step deeper (3 lit, 2 base,
+  1 shade, 0 form shadow), a burnt orange that makes the glow pop. The stem now rises left of
+  centre and hooks over, its tip curling onto the rind (about twice the green at 1x). The bottom
+  outline was open under both corners; now closed.
+- Flame and face characters unchanged: `f g h Y @` on the lamps, `y Y @` on the gourd.
+
+## Package ID6 (2026-12-10): gentle flicker on the lamps and gourd
+
+Owner ruling: the wood lamp post, iron lamp post and gourd lantern get a gentle flicker, slower
+and smaller than the fire, only the core and the glow changing a little; the lightning rod gets no
+loop. They burn all the time (`onlyAtNight: false`), so the loops always play. Built in
+`art-source/decor/hand_id6.py` in the ID4a method: frame 0 is the approved ID5 still, the other
+frames are hand typed rows over it. Asserts: only light pixels change and stay light (lamp `f g h
+Y @`, gourd `y Y @`, so the glass and face keep their shape), at most 4 pixels per frame, the
+core never vanishes, the lamp flame stays connected, no frame repeats, frame 0 equals the still,
+180 to 320 ms, and no two pieces share an order or a loop length. No sparks.
+
+| Piece | Frames | Play order | ms per played frame | Loop |
+| --- | --- | --- | --- | --- |
+| wood lamp post | 4 | 0 1 2 0 3 | 300 220 260 240 200 | 1220 ms |
+| iron lamp post | 3 | 0 1 0 2 | 280 200 240 300 | 1020 ms |
+| gourd lantern | 4 | 0 1 0 3 0 2 | 260 200 300 180 240 220 | 1400 ms |
+
+Movement: the wood lamp's flame tip sways a pixel left, then dips a row while the glass round the
+core dims a step, then the core slides right and the glass above the tip warms a step. The iron
+lamp's tip sways left, then the core slides right with the glass left of the flame a step dimmer.
+The gourd's core shifts left in the mouth, spreads right across it (a bright breath), and shrinks
+to one pixel with the eyes a step dimmer (a dim breath). Frame 0 sits between most frames.
+
+Export: one combined light export. `hand_id4.py` gained `loop_table`, and `export(b, loops)` now
+writes whatever it is given; `hand_id6.export_all` writes the four fire loops first, then the
+three new ones (32 frames). `hand_id4.py --export` and `hand_id6.py --export` both call it. The
+21 fire cells, names and loop entries are identical to before (checked by diffing the cells).
+In game nothing changed: ID4b's `startLoop(..., true)` already picks up the new entries.
+
+Review (`hand_id6.py --review`): `art-source/build/review/id6-glow.gif` (the three at 4x beside
+the player and the campfire at real timing, and a 1x strip on grass) and
+`art-source/build/review/id6-glow-frames.png` (every frame at 8x, one row per piece).
+
+**Owner look on batch 2 (2026-12-10):** the stills and the gentle flicker are approved as built.
+
+## Package ID7 (2026-12-10): decor batch 3, chests
+
+Owner ruling 2026-12-10, chest paint: a painted chest shows the paint on its body only; the bands,
+the lock and the outline keep their own colours (the Stardew way, from memory, not checked). Each
+chest is drawn as its normal still (unpainted) plus two layers: a pale grey body that the paint
+colour tints, and a trim layer (bands, lock, outline, the dark inside of an open chest) laid on
+top untinted. The game stacks the two when `colour` is set, in place of tinting the whole
+picture. The stone chests are recolours of the wood grids.
+
+**Built, materials (2026-12-10).** Hand finished (one character per pixel) in
+`art-source/decor/hand_id7.py`, which reuses the `hand_id3.py` build, paste and scene helpers. It
+writes `art-source/decor/tall/<key>.png`, `<key>-paint.png` and `<key>-trim.png` for the eight and
+pastes only the eight still cells into `art/placed/placed-decor-tall.png` (every other cell
+checked unchanged). Shapes and heights are the approved ID1 ones (17, 21, 21, 25), feet on row 31.
+The chest wood is a sturdy red brown on `hair`: `amber` 3 highlight clusters, `hair` 4 lit,
+`hair` 3 base, `hair` 2 shade, `hair` 1 form shadow; two steps below the keg's honey (`hair` 5
+base), so a chest never reads as a barrel and the brass pops. The stone is cool grey `wool` (5
+highlight, 4 lit, 3 base, 2 shade, 1 form shadow). Shared trim: `timber` 0 outline, dark iron
+bands on `silver` (3 lit, 2 base, 1 at the foot), a 2 by 2 brass lock plate on `gold` (4 glint,
+3, 2), the inside `timber` 1 with `trim` 1 deepest under the front rim.
+
+**Built, the pieces.**
+
+- Chest (17): a rounded lid with a lit top and a highlight cluster top left, its front curving
+  under to the seam; the box starts in the lid's shadow, lit left edge, shade and form shadow
+  right and below, one grain mark, a glint on the left band. The lock plate hangs from the seam.
+- Big chest (21): the same box under a domed lid (crown, lit upper slope, darker underside), the
+  bands closer in as approved, the lock plate between them.
+- Open chest (21) and open big chest (25): the lid tilted back shows a lit inner rim and a clean
+  wood inner panel (`amber` 3, stone `wool` 5) lighter than the box, darker toward the hinge; the
+  three row dark inside; the box front's top edge lit; the lock plate one row below the rim.
+- Stone chest, big stone chest, open stone chest, open big stone chest: the same four grids with
+  the stone KEY.
+
+**Built, paint layers.** By character class from the same grid: the body characters `H L P b s
+f` (lid and box surfaces, the open lid's inner face included) go to the paint layer as neutral
+greys (`H` 255, `P` 244, `L` 236, `b` 204, `s` 166, `f` 128), so the light and shade survive the
+multiply tint and the form shadow stays a mid grey; every other character goes to the trim layer
+with the still's own index. The paint layer is RGBA (the greys are not palette colours); the trim
+layer is indexed like the still. Wood and stone share the same paint greys, so a painted wood and
+a painted stone chest of one shape look alike in colour. Asserts: paint and trim never overlap,
+their union is exactly the still's opaque pixels, trim pixels equal the still's.
+
+**Judgement calls.** The first wood try (`hair` 4 base, `amber` 3 lit) sat too close to the keg's
+orange; one step deeper gave a brown chest. The open lid's inner face first matched the lit wood
+and did not read as the inside; it went one step lighter. The lock plate is 2 by 2 (no keyhole,
+there is no room) and on the closed chests hangs from the seam, one row higher than the ID1
+blockout. The stone grain mark reads as a small crack; kept.
+
+Review: `art-source/build/review/id7-chests.png` (the c14 keg, the player and the eight at 8x on
+a light floor, then at 3x, then at 1x on grass and on a wood floor, every sprite on the game's
+ground shadow; then at 3x the wood chest and big chest painted in six colours, paint times the
+colour with the trim on top, beside the same six as a whole picture tint). Painted, the bands and
+lock stay iron and brass and white and near black chests keep their form; the whole tint muddies
+the dark colours and tints the bands.
+
+**ID7b review and fixes (2026-12-10).** An independent strict review at 8x, 3x and 1x against the
+batch 1 and 2 bar and the c14 keg. Heights kept (17, 21, 21, 25).
+
+- Chest: pass. The lid curve, the bands at the box's quarters and the lock plate hung from the
+  seam read at every scale. Unchanged.
+- Big chest: pass. The dome, the closer bands and the lock between them read. Unchanged.
+- Open chest: failed (the lid read as a small box stacked on the box, the inside as a flat dark
+  stripe); redrawn. The lid is the box's full width, a front lip with the band ends wrapping it,
+  then its lighter inner face (`amber` 3), darker toward the hinge; the hinge line is a dark row
+  with two iron hinges under the bands and the lid's corners cut in, so the silhouette waists
+  where lid meets box. The lid is four rows, one shorter than the closed lid. The inside: a lit
+  back rim, the back wall (`hair` 2) two rows, the floor a step darker (`hair` 1) with the left
+  wall's shadow down its left side and the right inner wall lit, the deepest dark (`trim` 1)
+  under the lit front rim. No contents hint: it would not stay clean at 1x.
+- Open big chest: failed for the same reasons; redrawn the same way (a domed lid of six rows,
+  one shorter than the closed dome, hinges under the bands).
+- Stone chest, big stone chest: pass on material (cool grey against the red brown wood at 1x;
+  the iron bands are quieter on stone but still read at 3x). The grain mark read as a crack:
+  dropped on stone (a `g` grain character that is the base on stone).
+- Open stone chest, open big stone chest: redrawn with the wood grids; inner face `wool` 5, back
+  wall `wool` 2, floor `wool` 1.
+- The set: the eight share the outline, bands, lock and lighting, and open and closed pairs now
+  match in width and box height.
+
+Paint: the back inner wall joins the body (paint grey 100, under the form shadow's 128), so a
+painted open chest's inside takes the colour; left as trim it showed a red stripe inside a blue
+or green chest. The floor and the deepest dark stay trim, as ruled. The review adds a fourth row:
+the four open chests painted in the six colours. Asserts pass; only chest cells of
+`placed-decor-tall.png` changed (the wood chest and big chest are pixel identical).
+
+**Owner look on ID7 (2026-12-10): redraw as upright chests.** The owner's Stardew screenshot of
+a room of chests (`docs/reference/stardew/decor/chests-room.png`, git ignored, look only) shows
+chests and tall chests as upright boxes seen from above at an angle: the lid's top face takes the
+upper part, bands run the full height, the lock sits in the middle of the front. Ours read as
+squat front-view treasure chests. Measured against the farmer and scaled to our 31 px player:
+the chest is about 20 px tall and 14 wide, the big chest about 24 tall and 15 wide (a fuller,
+rounded lid and small feet). The open chests become the same boxes with the lid raised up
+behind and a dark inside. Stone chests stay recolours; the paint and trim layers stay.
+
+**ID7c upright redraw (2026-12-10).** The four grids in `art-source/decor/hand_id7.py` redrawn
+after the owner's ruling, measured against the reference beside the farmer and scaled to our 31
+px player. Materials, paint and trim layers, asserts and the paste kept.
+
+- Sizes: chest 20 tall and 14 wide, big chest 24 tall and 15 wide, open chest 24, open big chest
+  28 (the open box matches the closed one row for row; the raised lid adds its height above).
+- Chest: an upright box; the lid's top face takes rows 12 to 20 (lit, a highlight cluster top
+  left, the base creeping in from the front right), then two rows of lid front and the seam. Two
+  iron bands, two columns each, run the full height, lit on the lid and base on the box. The lock
+  is a 4 by 3 brass plate with a 2 px keyhole, centred, hung from the seam.
+- Big chest: the same box with a fuller rounded lid (a 7 px crown, corners stepping out over
+  three rows) and two small feet at the corners on row 31; a 5 by 3 lock with a 1 px keyhole two
+  rows tall.
+- Open chest and open big chest: the box front and lock exactly as closed; above it the front
+  rim lit with the band tops, a near black void three rows deep with the right inner wall one
+  step out of it, one row of dark back wall, the lit back rim, a hinge row with the lid's corners
+  cut in and two iron hinges, then the raised lid: its inner face in shade (`hair` 2, darker to
+  `hair` 1 at the hinge) framed by a lit left edge and a lit rim where the bands wrap over.
+- Stone chests: the same four grids in the stone KEY.
+- Judgement calls: the open lid's inner face is now dark, not the lighter wood of ID7b; a light
+  inner face read as a second closed lid at 1x, the dark face with a lit rim reads as open, as
+  in the reference. The void is `trim` 0 on wood and `silver` 0 on stone (the wood's maroon read
+  as a red stripe in a grey chest); the floor and its left wall shadow are gone, too small to
+  read. The big chest is 15 wide, one column right of centre (an odd width in a 16 px cell). The
+  `P` inner face character is dropped (the inner face uses the body tones `s` and `f`, so it
+  still takes the paint). Two look and fix cycles against the reference crops in scratch.
+
+Review: `art-source/build/review/id7-chests.png` (same layout and painted rows as ID7). Asserts
+pass; only the eight chest cells of `placed-decor-tall.png` changed against HEAD.
+
+**Owner ask (2026-12-10): a lid opening animation.** After the ID7c redraw the owner asked for
+another strict review and to see the lid open: frames between the closed and the open still for
+each chest, shown as a review animation, played in game when a chest is opened (and backwards
+when it closes) in the wiring package.
+
+**ID7d review and lid frames (2026-12-10).** A strict independent review of the ID7c upright
+chests at 8x, 3x and 1x against the reference crops (`chests-room.png`, `open-chest-mine.png`,
+look only) and the c14 keg, then the lid opening frames the owner asked for.
+
+- Chest and big chest: pass. Upright beside the player, the lid's top face takes the upper part,
+  the bands run the full height, the lock hangs mid front from the seam; closed outline.
+- Open chest and open big chest: pass. The raised lid's dark inner face with its lit rim and the
+  near black void over the lit front rim read as open at every scale. Fix: the open big chest's
+  grain mark sat one row above the closed big chest's; moved down, so the box matches row for row.
+- Stone chests (all four): pass. Cool grey against the red brown wood at 1x.
+- Bands, all eight: changed. The light blue grey (`silver` 3 and 2) read as pale steel; one
+  step darker (`silver` 2 lit, 1 base, 0 at the foot) reads as dark iron on both wood and stone,
+  as in the reference, and frames the stone chest better. Painted, the bands stay darker than
+  every paint colour; on the near black paint they sink, but the outline keeps the form.
+- Painted rows: pass, unchanged.
+
+Lid frames, in `art-source/decor/hand_id7.py` (`CHEST_LID`, `BIG_CHEST_LID`, `LIDS`): three
+hand drawn in-betweens per chest, shared by wood and stone, so four animations (chest, big
+chest, stone chest, big stone chest), each five frames: the closed still, 1 the front lifts
+over a one row dark slit above the lit front rim (top face one row shorter), 2 the lid tilted
+back (top face four rows, front one row) over the back inner wall and the void, 3 past upright,
+the inner face one row short of the open still, then the open still. The height grows one row a
+frame (chest 20 to 24, big chest 24 to 28). The box below the seam never moves (asserted); the
+row under the seam keeps the lid's shadow in frame 1 and is the open still's after. Frame 0 and
+the last are asserted equal to the stills; each frame has paint and trim layers by the same
+character class rule and asserts.
+
+Timing: 70 ms per in-between, the stills held; closing plays 3, 2, 1 backwards. A whole open
+takes 210 ms.
+
+Export: `art-source/decor/tall/<key>-lid-<n>.png` with `-paint` and `-trim`, `<key>` the closed
+still's (`chest-chest`, `chest-big-chest`, `chest-stone-chest`, `chest-big-stone-chest`), n 1
+to 3. Not added to `placed-decor-tall.png`: new cells need the sheet json and the cell count in
+`tests/artsheets.test.ts` to grow, left to the wiring package. Planned cell names there:
+`chest-lid-<id>-<n>`, `chest-lid-<id>-<n>-paint`, `chest-lid-<id>-<n>-trim`, and
+`chest-<id>-paint`, `chest-<id>-trim`, `chest-open-<id>-paint`, `chest-open-<id>-trim` for the
+stills. Only the eight chest cells of the sheet changed (the darker bands).
+
+Review: `art-source/build/review/id7-lid.gif` (the four at 4x beside the player opening, held
+open 800 ms, closing, held closed 800 ms, at real timing; a second row of the wood chest and big
+chest painted blue and white) and `art-source/build/review/id7-lid-frames.png` (every frame at
+8x, one row per chest); `id7-chests.png` regenerated.
+
+**Owner look on ID7d (2026-12-10):**
+
+- **A slower lid.** More in-between frames so the lid opens more slowly (about half a second
+  to open), closing the same frames backwards.
+- **Stone looks like stone when painted.** Painted, the stone chests read the same as the wood
+  ones, because they share the grids. The stone chests get a look of their own: masonry in the
+  body that survives the paint (the paint layer keeps the block seams and texture as grey
+  steps), and their own trim and feet, as the reference's stone chest has (own drawing, nothing
+  copied).
+
+**ID7e own stone look and slower lid (2026-12-10).** Both owner asks from the ID7d look, in
+`art-source/decor/hand_id7.py`, plus the owner's mid-package note to look at the stone's shape.
+
+- Stone shape: the two stone chests and their open stills have their own grids
+  (`STONE_CHEST`, `BIG_STONE_CHEST`, `OPEN_STONE_CHEST`, `OPEN_BIG_STONE_CHEST`): a squared
+  block, flat top and square corners, straight sides, no rounded lid or dome. Sizes kept (20 x
+  14 and 24 x 15, open 24 and 28), lock in the middle front, feet on row 31.
+- Stone texture: the lid is pale cut slabs (`wool` 4, lit `wool` 5) with a seam across and
+  staggered upright seams (`m`, `wool` 3) and one chipped stone; the box below the seam is rough
+  rubble (`wool` 3 base, `c` chips `wool` 2, `p` pale flecks `wool` 4); a dark plinth (`wool` 1)
+  at the foot. The open slab's underside is shaded (`wool` 2 and 1) with its seams in the darker
+  step. `m`, `c` and `p` are body characters with their own paint greys (190, 150, 230 beside
+  the lit 236 and base 204), so the slabs and rubble stay as grey steps under every paint colour.
+- Stone trim: no iron bands. Brass corner caps on the lid's top corners, the slab's front
+  ends, the hinge line and the open front rim; stubby feet at the corners under the plinth,
+  brass capped; the brass lock as wood. Wood chests unchanged.
+- Lid frames: six in-betweens per chest (`CHEST_LID`, `BIG_CHEST_LID`, `STONE_LID`,
+  `BIG_STONE_LID`), stone on its own grids: 1 the front lifts over a slit, 2 tilted back over
+  the back wall and the void, 3 nearly upright (top face two rows and the front), 4 edge-on (the
+  lid swings through pointing at the viewer: only the lit rim and the front, the box's back rim
+  showing), 5 past upright with the inner face one row, 6 the inner face one row short of open.
+  ID7d frames 1, 2 and 3 are the new 1, 2 and 6. The sprite top per frame (chest, closed to
+  open): 12, 11, 10, 11, 13, 11, 9, 8; big chest 8, 7, 6, 7, 9, 7, 5, 4; big stone 8, 7, 6, 7,
+  10, 7, 5, 4. The assert on a top that only rises is replaced by steps of at most three rows and
+  no two frames alike; frame 0 and the last equal the stills, the box below the seam never moves,
+  and every frame has paint and trim layers by the same rule and asserts.
+- Timing: 85 ms per in-between, the lid opens in 510 ms; the stills held; closing plays 6 to 1.
+- Export: `art-source/decor/tall/<key>-lid-<n>.png` with `-paint` and `-trim`, n 1 to 6 (no old
+  file to delete: 1 to 3 are rewritten). Planned cell names unchanged (`chest-lid-<id>-<n>`, n
+  now 1 to 6). Only the four stone cells of `placed-decor-tall.png` changed against HEAD.
+- Judgement calls: the edge-on frame is the shortest, so the lid dips and rises again, as a lid
+  hinged at the back looks from above when it points at the viewer; a tall edge-on lid would
+  read as a third face. The stone keeps the shared outline and `wool` family (passed in ID7d);
+  brass on both stone chests (the owner's note asked for metal caps on the big one). One look
+  cycle at 8x, 3x and 1x passed: painted side by side, the squared outline, slab seams, rubble
+  and brass feet tell stone from wood in all six colours.
+
+Review: `art-source/build/review/id7-chests.png` (a new last row: wood chest, stone chest, big
+chest, big stone chest painted in each of the six colours), `id7-lid.gif` (the painted row now
+the four in blue then in white) and `id7-lid-frames.png` (eight frames a row).
+
+**Owner look on ID7e (2026-12-10):** the stone look is approved ("reads great"), and the lid
+speed is good. The motion must be one smooth swing: today it reads as a two step process (the
+outline rises, dips at the edge-on frame, then rises again, and the wood back rim pops in).
+
+**ID7f one smooth swing (2026-12-10).** The owner's ask from the ID7e look, in
+`art-source/decor/hand_id7.py`: the six in-betweens of all four lids redrawn so the opening reads
+as one swing. Stills, stone look and sheet unchanged.
+
+- Method: the frames are no longer hand grids. One plan (`swing`, `SWING_*`) builds every
+  in-between from the two stills' own rows, top to bottom: the lid's far edge, the lit top face
+  (evenly picked rows, the darkest kept last as the face turns from the light), the front band,
+  the inner face in shade (the open still's rows, growing up from the hinge), the lid's lower
+  edge, then the opening and the box.
+- Per frame: 1 the lid lifts a row over the box's lit front rim; 2 the first void row, the top
+  face shorter; 3 the box front loses the lid's shadow; 4 the lower edge turns into the hinge
+  line (the big chest's crown takes its open shape here); 5 the void reaches three rows; 6 the
+  back wall comes in and the outer face is down to its front band, a lit rim strip over the
+  inner face (the edge-on moment, between its neighbours in height); 7 (the open still) the back
+  rim comes in. Each swap is one row in one frame; nothing pops in as a band.
+- Measured (the script prints and asserts it), frames 0 to 7:
+
+| Chest | Top row | Outer face | Inner face | Opening | Dark |
+| --- | --- | --- | --- | --- | --- |
+| chest, stone chest | 12 11 11 10 10 9 9 8 | 9 8 6 5 4 3 1 0 | 0 1 2 3 4 5 6 7 | 0 1 2 3 3 4 5 6 | 0 0 1 2 2 3 4 4 |
+| big chest | 8 7 7 6 6 5 5 4 | 9 8 6 5 4 3 1 0 | 0 1 2 3 4 5 6 7 | 0 1 2 3 3 4 5 6 | 0 0 1 2 2 3 4 4 |
+| big stone chest | 8 7 7 6 6 5 5 4 | 10 9 7 5 4 3 1 0 | 0 1 2 4 5 6 7 8 | 0 1 2 3 3 4 5 6 | 0 0 1 2 2 3 4 4 |
+
+- Asserts: the top step assert is replaced by a monotonic one (the top only rises, a row at
+  most a frame, no row held over three frames, the shared `SWING_TOP`); every measure above
+  moves one way only, at most two rows a frame; frame 0 and the last equal the stills, the box
+  below the seam never moves, paint and trim layers per frame as before. The top must rise four
+  rows over seven steps, so it holds a row three times (every other frame); the opening holds
+  once (frames 3 to 4), where the lid's faces still change.
+- Timing: eased, 100, 80, 70, 70, 80, 100 ms (`LID_MS`, per in-between), 500 ms in all (ID7e:
+  510); multiples of 10 ms so the GIF plays the game's timing exactly. Closing plays them
+  backwards.
+- Judgement calls: no thin edge-on frame. With the top only rising and the opening only
+  growing, the lid must stay 10 to 12 rows tall, so the edge-on moment is the frame where the
+  outer face has shrunk to its front band. The lid darkens steadily as it turns (lit face rows
+  out, shaded rows in), which carries the swing. Looked at 8x frame by frame and the GIF at 4x in
+  order: one rise, no dip, no pop.
+
+Review: `art-source/build/review/id7-lid-frames.png` (eight frames a row) and `id7-lid.gif`.
+
+**Owner look on ID7f (2026-12-10): chests approved**, stills, stone look, paint layers and the
+smooth lid swing.
+
+**ID7g chests in the game (2026-12-10).** The approved chests, paint layers and lid swing are
+wired into the game.
+
+- Sheet: `hand_id7.py --export` writes `art/placed/placed-chest-frames.png` and `.json` (16 by 32
+  cells, 16 to a row, 88 cells). The sheet is RGBA, not indexed, because the paint layers are
+  greys that are not palette colours; the trim and still cells are the palette's colours
+  converted to RGBA. `placed-decor-tall` is unchanged. The sheets load by the `/art/**` glob in
+  `art-sheets.ts`, so the new one needed no registration. The lid timing is exported to
+  `src/content/chest-lid.json` (`{"ms": [100, 80, 70, 70, 80, 100]}`), read by `src/core/chestlid.ts`.
+- Cells, for each closed id (`chest`, `big-chest`, `stone-chest`, `big-stone-chest`):
+  `chest-lid-<id>-<n>`, `-paint` and `-trim` for n 1 to 6, and `chest-<id>-paint`,
+  `chest-<id>-trim`, `chest-open-<id>-paint`, `chest-open-<id>-trim`.
+- Painted chests: `src/scenes/chest-lids.ts` draws a chest with `colour` set as the `-paint`
+  layer tinted with `CHEST_COLOURS[colour - 1]` and the `-trim` layer above it (depth +0.01)
+  untinted. Unpainted chests draw the normal still. Without the sheet, or with "Glimpse art
+  off", it falls back to the old whole picture tint.
+- The swing: `lidFrame(open, elapsed)` in `core/chestlid.ts` (pure, `tests/chestlid.test.ts`) gives
+  frame 0 closed, 1 to 6 the in-betweens, 7 the open still; closing plays 6 to 1 then 0 with the
+  same timings. `FarmScene.chestLid` holds which chest moved last (`key`, `open`, `since`): set
+  open in `FarmScene.open("chest")`, set closing in the farm's `resume` event. The farm is
+  paused behind the chest screen, so `ChestScene.update` drives `updateChestLids`; the farm's own
+  `update` drives it once the screen is shut. Painted layers move in step.
+- Camp chest: uses the same swing (key `camp`, the big chest still), simple enough; it keeps the
+  old open picture if the sheet is missing.
+- Review: `art-source/build/review/id7g-painted.png` (painted wood, stone, an unpainted wood
+  chest, then a painted big chest and big stone chest on the farm house wall) and
+  `id7g-open.png` (the painted chest early in the swing and open, screen hidden for the shot).
+  Captured in the running game with a throwaway playwright probe (not committed).
+
+## Package ID8 (2026-12-10): decor batch 4, gravestone, hay bale, two lanterns
+
+The fourth decor finish batch on the approved ID1 shapes, drawn by hand (one character per pixel)
+in `art-source/decor/hand_id8.py`, which reuses the `hand_id3.py` build and paste helpers and the
+`hand_id5.py` review layout. It writes the four PNGs in `art-source/decor/tall/` and pastes only
+their cells into `art/placed/placed-decor-tall.png`. Ideas and heights are as approved
+(gravestone 25, hay bale 22, both lanterns 20); feet on row 31. Stills only: the light keeps
+characters of its own for a later flicker (keepsake paper `f g h`, keepsake glow `Y @`, hollow
+lantern cut outs `y Y @`).
+
+**Built, ramps.** The gravestone is the stone chest's cool grey `wool` (5 to 1), a slab, not
+masonry. The hay bale is `gold` straw (4 to 0) with bands of the cask's dark wood (`hair` 4 to 2)
+on a board of the keg's honey wood. The keepsake crook is the wood lamp post's honey wood
+(`hand_id5.WOOD`) with red `cloth` caps (4 to 2). The hollow lantern is a grey brown `bark` log
+(5 to 2), a lid and foot of the cask's dark wood (`hair` 5 to 2) and a dark iron bail on `silver`
+(4 to 1).
+
+**Built, the light.** Both lanterns follow the ID5 rules: no `timber` outline round the light,
+the deepest warm step as its edge, a small `gold` 4 core. The keepsake paper is edged `wall` 3,
+then `wall` 4 (two ribs) and `wall` 5, the glow `bloom` 2 down the middle with a 1 px core. The
+hollow lantern cut outs are the gourd face's set: edge `wall` 5, body `bloom` 2, a `gold` 4 core.
+
+**Built, gravestone (25 px).** A pale slab with rounded top corners, a lit top and left edge, three
+engraved lines (a `wool` 2 groove over a `wool` 5 lit lower lip, so they read carved), the form
+shadow gathering low right, a 2 px darker right side face, sunk into a darker plinth.
+
+**Built, ornamental hay bale (22 px).** Three upright bundles with rounded tops (the middle one a
+row higher, a dip between), vertical strands with one highlight strand per bundle and a few strand
+gaps, a crease between bundles, two bands pinched in by a pixel each side with a shadow row under
+each, the straw's foot darker on a honey board.
+
+**Built, keepsake lantern (20 px).** A 2 px wooden arm on a post with highlight clusters and a
+foot, a cord, a red top cap, a round paper lantern lit from inside with two ribs broken by the
+glow, a red bottom cap and a tassel.
+
+**Built, hollow lantern (20 px).** An iron bail with a glint, a lid seen a little from above (lit
+top, an edge), a bark log lit left with a ridge and a dark right side, the bark under the lid in
+shadow, a crescent moon opening right and a four point star sparkle, on a wooden foot.
+
+**Judgement calls.** The hollow lantern's bail took a row (an arc, shoulders and legs with a hole)
+and the lid an outline, so the body is 9 rows, not 11; the moon and star still fit, one above the
+other. The star is a four point sparkle, not five points: at 3 px a five point star read as an
+"A". The hay bale's flat bundles with straight bands read as a crate, so the bands now pinch the
+bundles in and the tops are rounded. One look and fix cycle was enough (the keepsake post also
+had a 1 px kink at the arm, fixed).
+
+Review: `art-source/build/review/id8-batch4.png` (the c14 keg, the player and the four at 8x on a
+light floor, then at 3x, then at 1x on grass and on a wood floor; every sprite on the game's
+ground shadow).
+
+## Package ID8b (2026-12-10): decor batch 4 review and fixes
+
+An independent strict review of ID8 at 8x, 3x and 1x on grass and on a wood floor, against the
+c14 keg, the stone chest, the stone brazier, the wood lamp post and the gourd lantern. One fix
+round in `hand_id8.py`, one confirming look. Heights kept (25, 22, 20, 20); light characters
+unchanged.
+
+- Gravestone: material pass (the same `wool` ramp as the stone chest and brazier, so the slight
+  warmth is the family's stone, kept), light pass. Failed on read: the near square top and the
+  left aligned lines made a plain tablet, a phone or a door at 1x. Now an arched top (the top two
+  rows step in by two a side), a centred epitaph (long, short, long), and a small moss patch at
+  the lit foot on `meadow` 4 and 3 (new keys `G g`). A `sage` lichen was tried first and read
+  as a blue stain. The face stays otherwise plain: single pits on stone read as noise or a crack
+  (ID7b).
+- Ornamental hay bale: no longer a crate, but at 3x the straight strands in every row read as
+  the staves of a yellow barrel beside the keg. The highlight strands now wander a pixel between
+  rows, and two stray wisps leave the silhouette (lit on the left, shaded on the right). Bands,
+  rounded tops and the board unchanged.
+- Keepsake lantern: pass, unchanged. The paper reads as light at 1x (the brightest thing in the
+  row with the hollow lantern's cut outs), the crook is lit left like the lamp post.
+- Hollow lantern: pass, unchanged. The crescent and the sparkle read as two light shapes at 3x
+  and as two warm points on the dark bark at 1x; enlarging them would cost the bail or the lid.
+
+Left: the moss is a saturated green at 8x; it reads as a tuft at 1x, so it stays unless the
+owner wants it quieter (`meadow` 3 and 2). The hay bale's band shadow rows still show dark
+slots at 8x; fine at 1x and 3x. Sheet diff against HEAD: only the gravestone and hay bale cells.
+Review: `art-source/build/review/id8-batch4.png`.
+
+**Owner look on ID8b (2026-12-10):** the gravestone and the ornamental hay bale are approved. The
+keepsake and hollow lanterns need light and a flicker, in the ID6 way (package ID8c).
+
+## Package ID8c (2026-12-10): gentle flicker on the keepsake and hollow lanterns
+
+Owner ruling: the two batch 4 lanterns need light and a flicker, in the ID6 way. Built in
+`art-source/decor/hand_id8c.py`: frame 0 is the approved ID8 still, the other frames are hand
+typed rows over it. Asserts as ID6: only light pixels change and stay light (keepsake paper and
+glow `f g h Y @`, hollow cut outs `y Y @`, so the paper and the moon and star keep their shapes),
+at most 4 pixels per frame, the core never vanishes (the hollow lantern keeps a core in the moon
+and in the star), no frame repeats, frame 0 equals the still, 180 to 320 ms, and no two of the
+nine light loops (fire, ID6, ID8c) share an order or a loop length. No sparks.
+
+| Piece | Frames | Play order | ms per played frame | Loop |
+| --- | --- | --- | --- | --- |
+| keepsake lantern | 4 | 0 2 0 1 3 | 280 240 200 300 250 | 1270 ms |
+| hollow lantern | 4 | 0 3 1 0 2 | 320 220 260 240 300 | 1340 ms |
+
+Movement: the keepsake's glow cools on its left arm and foot (a dim breath), then the ribs warm a
+step either side of the glow (a bright breath), then the core rises a pixel, the flame inside
+lifting. The hollow lantern's moon tips warm and the star's core spreads right (a bright breath),
+then the star dims to its core while the moon's lower tip warms, then the moon's core slides down
+a pixel and the star's top arm brightens.
+
+Still: the keepsake paper's edge `f` went one step up (`wall` 3 to `wall` 4, in `hand_id8.py`'s
+keepsake key only, shapes unchanged): beside the gourd lantern at 1x the paper sat too close to
+the honey crook. The hollow lantern's cut outs are already the three brightest warm steps
+(`wall` 5, `bloom` 2, `gold` 4), so no step up was possible without merging them; unchanged.
+
+Export: `hand_id6.export_all` now writes the fire loops, the ID6 loops, then these two (40
+frames); `hand_id4.py`, `hand_id6.py` and `hand_id8c.py --export` all call it. The 32 earlier
+cells, names and loop entries are identical (checked by diffing the cells). In game the two are
+decor, not lights, so the decor branch of the farm drawing gained one `startLoop(..., true)` call;
+it is a no-op for decor without a loop entry. They still cast no light at night (decor has no
+light radius); that would be a separate ruling.
+
+Review (`hand_id8c.py --review`): `art-source/build/review/id8c-glow.gif` (the two at 4x beside
+the player and the gourd lantern at real timing, and a 1x strip on grass) and
+`art-source/build/review/id8c-glow-frames.png` (every frame at 8x, one row per piece).
+
+**Owner ruling on lantern light (2026-12-10):** "glow" means a night light. The keepsake and
+hollow lanterns become lights with a light circle of about 3 tiles, lit only at night, and the
+gourd lantern's light (radius 5) turns night only as well (Stardew's jack-o-lantern lights the
+ground at night, from memory, not checked). Package ID8d.
+
+### Package ID8d: the three lanterns as night lights
+
+`placeables.json`: `keepsake-lantern` and `hollow-lantern` are now kind `light` with light radius 3,
+`onlyAtNight` true (other fields kept); `gourd-lantern` keeps radius 5 and is `onlyAtNight` true. So
+they are placed and lifted by the light path (`placeLight`, `pickUpLight`), no longer by the farm
+decor path (`farmDecorIds` lost the two lanterns; `isFarmDecor` is false for all three).
+
+Drawing: the farm light branch starts the flicker loop (`startLoop(..., true)`), so the ID8c line in
+the decor branch is removed. The two keepsakes have no `light-<id>` still, only `farmdecor-<id>`
+(no art changes), so `art.ts` gained `lightStillKey`, used by the light branch and by `iconKey`.
+
+Flicker by day: no existing light uses `onlyAtNight` true (torch, campfire, braziers, lamp posts all
+have false), and nothing reads the flag: the glow layer is painted only when it is dusk outdoors or
+in a mine (`drawGlow`), which already makes every placed light a night light. The flicker loops are
+sprite frames drawn lit, as the lamp posts and torches are, so they play all the time. Left as is.
+
+Tests: `machineloop.test.ts` checks the three are lights, not decor, with radius 5, 3, 3,
+`onlyAtNight` true, and loop entries; `farmdecor.test.ts` and `lanterns.test.ts` updated.
+
+Checks: format:check, lint, typecheck clean; vitest on lights, lanterns, farmdecor, placeables,
+home-place, interact, machineloop, artsheets, contentshape, showing, decor, screens passes. No
+in-game check (no quick night and place hook used).
+
+**Owner look on ID8c (2026-12-10):** no flicker is visible on the gourd lantern, and the hollow
+lantern hardly looks like it flickers. The ID6 cap (at most 4 pixels a frame, one step) is too
+small to read. Package ID8e makes the gourd and hollow flickers clearly visible: the whole lit
+area may brighten and dim together, not only a few pixels.
+
+## Package ID8e (2026-12-10): the gourd and hollow lanterns breathe
+
+Owner look on ID8c: no flicker visible on the gourd lantern, hardly any on the hollow lantern. The
+cause: their three light steps (`wall` 5, `bloom` 2, `gold` 4) are within 23 of each other in
+brightness, and at most 4 pixels moved a frame. The keepsake lantern was not criticised and is
+unchanged.
+
+Method: whole-light breaths. On some frames every light pixel steps along one ramp together, so
+the whole face or both cut outs swell and fade. The ramp, dimmest first, is `e y Y @`: `e` is a
+new dim step, `wall` 4 (the warm step under the edge `wall` 5), added to the two pieces' keys in
+the scripts only (stills unchanged). Shape moves of the core from ID6 and ID8c are kept as frames
+of their own. Built with `hand_id6.breath` and `breathe`; the hollow lantern in `hand_id8c.py` uses
+the same helpers.
+
+Asserts (`hand_id6.check_breaths`, in place of the ID6 cap of 4 pixels, for these two only): frame
+0 is the still; only light pixels change and stay light, so the face and the moon and star keep
+their shapes; the core never drops below `Y` (the gourd's face, and the moon and the star each);
+no frame repeats; no pixel moves more than one ramp step from the frame before it in play order,
+the wrap included; 120 to 320 ms; no two of the nine light loops share an order or a loop length.
+The lamp posts and the keepsake keep the ID6 asserts.
+
+| Piece | Frames | Play order | ms per played frame | Loop |
+| --- | --- | --- | --- | --- |
+| gourd lantern | 7 | 0 4 6 1 5 0 2 3 2 0 1 0 2 | 260 180 150 220 190 240 160 130 150 280 170 210 140 | 2480 ms |
+| hollow lantern | 7 | 0 1 2 0 6 3 4 3 0 5 0 2 1 0 3 | 250 170 210 190 230 150 140 170 260 200 180 160 220 300 140 | 2970 ms |
+
+Movement: the gourd's core shifts left in the mouth and the face swells a step (edges to glow,
+glow to core), eases back across a mouth spread right, then dims a step, gutters (the whole face
+at the dim step, the core still glowing) and recovers, with a short second swell and a quick dim
+before the loop. The hollow lantern's moon tips warm and the star spreads, the whole light swells,
+settles, the moon dims while the star holds, then the light dims a step, gutters and recovers,
+the moon's core slides down a pixel, and a last swell and dim close the loop. The dips are the
+short frames (130 to 170 ms), the rests the long ones, so it reads as a candle catching a draught,
+not a blink.
+
+Brightness swing (mean luma, 0 to 255, of the still's light pixels per frame, brightest less
+dimmest; `hand_id8c.py --review` prints it):
+
+| Piece | Light pixels | Before (ID6, ID8c) | After (ID8e) |
+| --- | --- | --- | --- |
+| gourd lantern | 20 | 2.2 (220 to 222) | 48.0 (184 to 232) |
+| hollow lantern | 13 | 3.9 (221 to 225) | 44.5 (186 to 231) |
+| keepsake lantern | 45 | 4.2 | 4.2 (unchanged) |
+
+Export: `hand_id6.export_all` as before, now 46 frames. The 32 cells of the fire loops, the lamp
+posts and the keepsake, frame 0 of the gourd and the hollow lantern, and every other loop entry
+are identical (checked by diffing the cells by name). The exported JSON files are run through
+Prettier. In game nothing changed: the light branch's `startLoop` picks up the longer loops.
+
+Review (`hand_id8c.py --review`): `art-source/build/review/id8e-glow.gif` (the three lanterns at 4x
+beside the player at real timing, and a 1x strip on grass) and
+`art-source/build/review/id8e-glow-frames.png` (every frame at 8x, one row per lantern).
+
+## Package ID8f (2026-12-10): the lanterns flicker as a candle
+
+Owner look on ID8e: "I think the flicker is off." Independent review, then one fix round.
+
+Diagnosis (mean brightness of the light pixels per played frame, measured in play order): ID8e
+read as a pulse, not a candle. The gourd's curve went 221, 221, 231, 232, 222, 221, 204, 184,
+204, 221, 232, 221, 204: the still sat in the middle, the light swelled about 10 above it for
+half a second and sank up to 37 below it in a slow V of three frames (440 ms), and it changed
+every 130 to 280 ms with no rest longer than 280 ms. Every face pixel stepped together, so each
+change was a whole-face dimmer step, and the constant up and down at about 5 changes a second
+read as breathing with a stutter. The hollow lantern had the same shape (a 600 ms stepped fade).
+A real flame is the other way round: a steady light most of the time, with brief, irregular dips
+and small flutters. Not the cause: the review gif shows each loop at its true timing (20 ms gif
+ticks, none shorter, identical frames merged; phase and speed per tile as in the game), and the
+game's `startLoop` plays order and durs as stepped frames with the same tile phase and speed, no
+easing. The gif's own 6 s loop cut the lantern loops at an odd point once a loop; the new gif is
+10 s.
+
+Fix: the still (frame 0) is the resting light and holds most of each loop in long rests (520 to
+1300 ms). Every other frame is brief (60 to 130 ms): a dip (the light a step down with the core
+holding), a deep dip reached only through a dip (a double dip, as a draught), a flutter of the
+core a pixel, or a one-sided draught (the gourd's core bent left with the face dimmed; the hollow
+lantern's moon dimming while the star holds; the keepsake's glow arm and foot cooling). Nothing
+swells above the still. Shapes, the light-pixels-only rule, the core rule and the one-step rule
+are kept (`check_breaths`, now with a ramp argument), and a new `hand_id6.check_candle` asserts
+the timing: frame 0 at least 70% of the loop with at least two rests of 600 ms or more, other
+frames at most 130 ms, 60 to 1400 ms, and no frame more than 4 ramp steps above the still.
+
+Keepsake: its ID8c flicker moved a few pixels a step (swing 4.2), so beside the two new candles
+it read as unlit, the odd one out. It gets the same kind of flicker on its own ramp `g h Y @`
+(paper `g` at the bottom; the paper's edge `f` never changes): a dip turns the ribs to paper and
+the glow down a step. Its ID8c frame 2 (glow foot to paper, two steps) became one step.
+
+| Piece | Frames | Play order | ms per played frame | Loop |
+| --- | --- | --- | --- | --- |
+| gourd lantern | 6 | 0 3 0 4 0 1 0 1 2 1 0 3 5 3 0 4 0 1 | 1000 80 140 90 760 80 60 100 70 90 1180 90 100 70 620 80 520 90 | 5220 ms |
+| keepsake lantern | 5 | 0 3 0 1 0 1 2 1 0 4 0 3 0 1 | 900 90 1300 80 70 110 70 80 1000 100 160 80 690 100 | 4830 ms |
+| hollow lantern | 6 | 0 4 0 1 2 1 0 1 0 3 0 4 0 5 0 1 | 1150 90 700 90 80 70 130 100 1050 80 110 70 880 120 90 80 | 4890 ms |
+
+Brightness (mean luma of the still's light pixels): gourd rests at 221, dips to 206 and 184,
+flutters at 221 to 222 (swing 38); hollow rests at 221, dips to 204 and 186 (swing 38); keepsake
+rests at 192, dips to 184 and 181 (swing 12, over 45 pixels, the ribs vanishing). The curve
+(gourd, one loop): a 1 s rest, two flutters, a 0.8 s rest, a dip, a double dip, a 1.2 s rest, a
+draught, a 0.6 s rest, a flutter, a 0.5 s rest and a dip into the wrap.
+
+Export: the 28 cells of the fire loops and the lamp posts, frame 0 of each lantern and every other
+loop entry are identical (checked by diffing the cells by name); 45 cells now. In game nothing
+changed beyond the loop data.
+
+Review (`hand_id8c.py --review`): `art-source/build/review/id8f-glow.gif` (the three lanterns at
+4x beside the player at true timing, and a 1x strip on grass, 10 s) and
+`art-source/build/review/id8f-glow-frames.png` (every frame at 8x, one row per lantern).
+
+**Owner ruling on lamp flames (2026-12-10):** the fire in `id4-fire.gif` reads well because the
+flame itself moves. The lamps and lanterns get the same: a small visible candle flame showing
+through each opening (the gourd's mouth, the hollow lantern's moon, the keepsake's paper, the
+glass of both lamp posts), moving like the torch flame with swaying, licking tips, and the ID8f
+dips kept. The stills may change a little. Package ID8g.
+
+## Package ID8g (2026-12-10): a candle flame in the lamps and lanterns
+
+Owner ruling above: the five lamps and lanterns show a small candle flame through each opening,
+moving like the torch flame, with the ID8f dips kept. Built in the ID4a method: frame 0 is the new
+still, the other frames are hand typed rows over it (the lamps' frames typed as their glass
+window, the gourd's as its smile, the keepsake's as the paper round the flame, the hollow
+lantern's as the moon), plus whole-light dips along each piece's ramp. The frames live in
+`hand_id6.py` (lamps, gourd) and `hand_id8c.py` (keepsake, hollow); the review is the new
+`art-source/decor/hand_id8g.py`.
+
+**The flame (shared look).** A teardrop in the torch's flame colours: `%` (`wall` 5) edge and tip
+where there is room, `Y` (`bloom` 2) body, `@` (`gold` 4) core low in the flame, with a halo a step
+under the flame round it, so the flame is the brightest shape in its opening, not one more glow
+pixel. No red tips and no sparks (enclosed).
+
+- Wood lamp post: a flame 2 wide and 3 rows tall in the 4 wide glass, its tip leaning right, on a
+  2 px candle stub (`cream` 3 and 2) at the bottom of the glass. It leans left with its tip (and
+  from there licks up a row), stands back, licks straight up a row, leans right with the core
+  sliding right.
+- Iron lamp post: the same flame on a stub in the socket, its tip leaning left in the wider glass.
+  It leans right, licks up curling right, leans far left with the core sliding left.
+- Gourd lantern: the flame stands in the middle of an open smile, the core at the bottom, the tip
+  just under the upper lip. It leans left, leans right with the core sliding right, and flicks
+  tall and thin (the halo gone). The tip cannot lick above the lip; the eyes (thin 3 px arches)
+  are too small for a flame and only glow and dip with it.
+- Keepsake lantern: an upright flame shape glowing through the paper (tip, a 3 wide middle with
+  the core, narrowing to the wick), a halo round it on the paper. It leans left, leans right with
+  the core sliding, and stretches (the core lifting) and then licks a row higher.
+- Hollow lantern: the flame stands in the thick of the moon, its tip under the upper horn, the
+  core low. It leans right and from there licks up into the horn, ducks (the core lifting), and
+  leans its base left while the star flutters. The star (5 px) is too small for a flame; it keeps
+  its glow and dips with the flame.
+
+Every piece also has a dip (the whole light a step down, the core holding: the flame shrinks to its
+core) and a deep dip reached only through the dip (a low ember), as in ID8f.
+
+Asserts (`hand_id6.check_flame`, in place of `check_breaths` and `check_candle` for these five):
+frame 0 is the still; every pixel outside the opening never changes and the opening keeps its
+shape; in each window (the glass, the smile, the paper, the moon, the star) the flame is one
+connected mass and never goes out (a pixel at `Y` or above); no frame repeats; no pixel moves more
+than one ramp step from the frame before it in play order, the wrap included; 60 to 320 ms per
+played frame; a dip lasts at most 130 ms and the dips together at most a quarter of the loop; the
+still holds at least a quarter; nothing swells more than 4 steps above the still; no two of the
+nine light loops share an order or a loop length.
+
+| Piece | Frames | Play order | ms per played frame | Loop |
+| --- | --- | --- | --- | --- |
+| wood lamp post | 7 | 0 1 6 1 0 3 0 2 0 4 0 1 0 4 5 4 0 3 0 2 | 280 200 140 160 300 220 260 150 320 80 240 210 290 70 90 60 310 190 230 170 | 3970 ms |
+| iron lamp post | 6 | 0 3 0 1 0 2 0 4 5 4 0 1 0 3 0 2 0 4 | 300 210 260 230 280 140 250 90 70 80 320 200 270 180 300 150 240 100 | 3670 ms |
+| gourd lantern | 6 | 0 1 0 2 0 3 0 4 0 2 0 1 0 4 5 4 0 3 | 310 220 270 240 290 150 260 80 300 200 250 230 280 70 100 60 320 160 | 3790 ms |
+| keepsake lantern | 7 | 0 1 0 3 6 3 0 2 0 4 0 1 0 4 5 4 0 2 | 290 230 250 180 130 170 310 210 270 90 300 240 260 80 60 90 280 200 | 3640 ms |
+| hollow lantern | 7 | 0 2 0 1 6 1 0 4 0 3 0 1 0 4 5 4 0 2 0 3 | 300 200 260 190 140 170 280 90 310 220 250 180 290 70 100 60 270 210 240 160 | 3990 ms |
+
+The still sits between most frames (54 to 60% of each loop), so the flame sways out and back, as
+the torch's does but slower (140 to 320 ms against about 105 to 210); the dips are 60 to 100 ms.
+
+**Stills changed** (in `hand_id5.py` and `hand_id8.py`, characters kept: lamp glass `f g h`, lamp
+flame `Y @`, gourd face `y Y @`, keepsake paper `f g h` and glow `Y @`, hollow cut outs `y Y @`):
+
+- Both lamp posts: the glass one step darker (`f g h` now `wall` 2, 3, 4) so the flame shows
+  against it; a new flame edge `%` (`wall` 5); the glass's bottom row became a candle stub (`v V`,
+  `cream` 3 and 2).
+- Gourd lantern: the soft one-row smile became an open smile three rows deep (10, 8 and 4 px),
+  still toothless, its edge `y`, its inside `e` (`wall` 3, new in the key, the dim step of the
+  dips) behind the flame.
+- Keepsake lantern: the paper is `g` (`wall` 4) with the ribs a new `r` (`wall` 3) and a halo `h`
+  (`wall` 5) only round the flame (the bright paper rows were as bright as the flame); the plus
+  shaped glow became the flame.
+- Hollow lantern: the moon holds the flame and dims to `e` (`wall` 4, new in the key) at its horn
+  ends; the moon's and the star's shapes are unchanged.
+
+Export: `hand_id6.export_all` as before, now 54 cells. The 21 fire cells (torch, campfire, both
+braziers) are byte identical (diffed by name); every lamp and lantern cell changed or is new. In
+`art/placed/placed-decor-tall.png` only the five pieces' cells changed (diffed by name). The
+exported JSON is run through Prettier. In game nothing changed beyond the sheets and loop data.
+
+Review (`hand_id8g.py`): `art-source/build/review/id8g-flames.gif` (the player and the five at 4x
+on the light floor with ground shadows, then the torch to compare, each on its own tile phase at
+true timing, a 1x strip on grass, 10 s) and `art-source/build/review/id8g-flames-frames.png`
+(every frame at 8x, one row per piece, the torch last). One look and fix round: the gourd's mouth
+inside went from `wall` 4 to `wall` 3, as at `wall` 4 the flame hardly stood out from the mouth
+round it.
+
+**Owner look on ID8g (2026-12-10):** the candle flames in the two lamp posts and three lanterns
+are approved. Decor batch 4 is done.

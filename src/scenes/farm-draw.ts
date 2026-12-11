@@ -66,6 +66,7 @@ import {
   type ShadowSize,
 } from "./footshadow";
 import { artAnchor } from "./art-sheets";
+import { CAMP_CHEST, chestLidKey, drawChest } from "./chest-lids";
 import { clearLoops, startLoop } from "./machine-loops";
 import { caskWorking, machineWorking } from "../core/machineloop";
 import { soilLayerOf } from "./soil-layer";
@@ -94,7 +95,7 @@ import {
   chestKey,
   chestOpenKey,
   farmDecorKey,
-  lightKey,
+  lightStillKey,
   GARDEN_POT_KEY,
   POND_KEY,
   POND_PIT_KEY,
@@ -168,6 +169,7 @@ export function drawGround(farm: FarmScene): void {
   for (const image of farm.sprites) image.destroy();
   farm.sprites = [];
   clearLoops(farm);
+  farm.chestDraws = [];
   farm.touch.prune();
   farm.canopies.clear();
   const ts = farm.map.tileSize;
@@ -232,17 +234,30 @@ export function drawGround(farm: FarmScene): void {
     if (s.kind === "camp-chest")
       standing(
         farm,
-        put(
-          s.x,
-          s.y,
+        drawChest(
+          farm,
+          CAMP_CHEST,
+          "big-chest",
+          undefined,
+          (k) => put(s.x, s.y, k),
           farm.campScreenOpen
             ? chestOpenKey("big-chest")
             : chestKey("big-chest"),
-        ),
+        ).base,
       );
   for (const c of farm.state.chests.each(farm.mapId)) {
-    const img = standing(farm, put(c.x, c.y, chestKey(c.id)));
-    if (c.colour) img.setTint(CHEST_COLOURS[c.colour - 1]!);
+    const colour = c.colour ? CHEST_COLOURS[c.colour - 1] : undefined;
+    standing(
+      farm,
+      drawChest(
+        farm,
+        chestLidKey(farm.mapId, c.x, c.y),
+        c.id,
+        colour,
+        (k) => put(c.x, c.y, k),
+        chestKey(c.id),
+      ).base,
+    );
   }
   for (const l of farm.state.placed.each(lightMapKey(farm.mapId))) {
     if (isFarmDecor(l.id)) {
@@ -255,8 +270,8 @@ export function drawGround(farm: FarmScene): void {
       img.x = (l.x + w / 2) * ts;
       standing(farm, img);
     } else {
-      const img = standing(farm, put(l.x, l.y, lightKey(l.id)));
-      // The fire lights burn all the time, so their loops always play (ID4b).
+      const img = standing(farm, put(l.x, l.y, lightStillKey(l.id)));
+      // Lights flicker all the time, whatever onlyAtNight says: the stills are drawn lit (ID4b, ID8d).
       startLoop(farm, img, l.id, l.x, l.y, true);
     }
   }

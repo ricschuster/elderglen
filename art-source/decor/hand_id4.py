@@ -12,7 +12,8 @@ the campfire's embers); outline, base and height never move. The script asserts 
     python3 art-source/decor/hand_id4.py [--export] [--review]
 
 `--export` writes `art/placed/placed-decor-working.png` and `.json` (16x32 cells, 16 to a row,
-names `light-<id>-work-<n>`) and `src/content/decor-loops.json` (the machine-loops.json format).
+names `light-<id>-work-<n>`) and `src/content/decor-loops.json` (the machine-loops.json format),
+the fire loops first and then the ID6 lamp and gourd loops from `hand_id6.py`.
 `--review` writes `art-source/build/review/id4-fire.gif` (the four at 4x beside the player on a
 light floor at real timing, each on its own tile phase, and a 1x strip on grass) and
 `art-source/build/review/id4-fire-frames.png` (every frame at 8x, one row per piece).
@@ -291,15 +292,19 @@ def sparks(d, q, t, x0, y0, k):
                     fill=tuple(q["colour"]))
 
 
-def export(b, pal):
-    cells, names, loops = [], [], {}
+def loop_table(b, pal):
+    return {pid: dict(frames=len(fr), order=PIECES[pid][2], durs=PIECES[pid][3], cellWidth=dt.W,
+                      particles=spark_spec(pid, pal)) for pid, fr in b.items()}
+
+
+def export(b, loops):
+    """Writes the light sheet and loop table for every piece in `b` (fire first, then ID6)."""
+    cells, names = [], []
     for pid, fr in b.items():
         for i, a in enumerate(fr):
             cells.append(a)
             names.append(f"light-{pid}-work-{i}")
-        _, _, order, durs, _ = PIECES[pid]
-        loops[pid] = dict(frames=len(fr), order=order, durs=durs, cellWidth=dt.W,
-                          particles=spark_spec(pid, pal))
+    pal = px.variant_palette("home")
     cols = 16
     rows = -(-len(cells) // cols)
     sheet = np.zeros((rows * dt.H, cols * dt.W, 4), np.uint8)
@@ -313,7 +318,7 @@ def export(b, pal):
     with open(LOOPS, "w") as f:
         json.dump(loops, f, indent=2)
         f.write("\n")
-    print("exported", len(names), "frames of", len(loops), "fire pieces")
+    print("exported", len(names), "frames of", len(loops), "lights")
 
 
 def frames_png(b, pal):
@@ -377,7 +382,9 @@ def main():
     for pid, fr in b.items():
         print(pid, len(fr), "frames, loop", loop_ms(pid), "ms")
     if "--export" in sys.argv:
-        export(b, pal)
+        import hand_id6  # the one light export also holds the ID6 lamp and gourd loops
+
+        hand_id6.export_all(pal)
     if "--review" in sys.argv:
         os.makedirs(os.path.dirname(GIF), exist_ok=True)
         frames_png(b, pal)
