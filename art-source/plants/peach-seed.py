@@ -9,6 +9,10 @@
 # and -s and their placements stamps/peach.list; and the fruit plants/fruit-on-peach.png
 # (6 by 6, drawn at FRUIT_SPOTS).
 # Run once from the repo root: python3 art-source/plants/peach-seed.py
+# Frozen after FT5b (note 115, Package FT5b): the shape pass recut the crown (new clumps
+# leaning in diagonal masses), the outline, the colour maps, the strands and the gum knob of
+# peach.png and peach-fall.png, which are now the source; do not rerun this over them (--out
+# for a trial only).
 # It refuses to write over plants/peach.png (the PNG is the source once a later pass edits it)
 # unless --force; with --out <path> it writes a trial elsewhere (layers and fruit beside it).
 #
@@ -413,8 +417,8 @@ if __name__ == "__main__" and "--check" in sys.argv:
         print("spot", (x, y), "zone", round(float(zone[y + 3, x + 3]), 1))
     raise SystemExit
 if os.path.exists(OUT) and not FORCE and "--out" not in sys.argv:
-    raise SystemExit(f"{OUT} exists; the PNG is the source once a later pass edits it "
-                     "(--force to rewrite, --out for a trial)")
+    raise SystemExit(f"{OUT} exists; frozen after FT5b: the PNG is the source since the "
+                     "FT5b shape pass (--force would undo it; --out for a trial)")
 px.write_indexed(green, OUT)
 px.write_indexed(remap(mass, LIGHT), BASE + "-mass.png")
 px.write_indexed(wood_layer, BASE + "-wood.png")
