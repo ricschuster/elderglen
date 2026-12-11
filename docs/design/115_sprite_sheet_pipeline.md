@@ -4162,3 +4162,180 @@ round it.
 
 **Owner look on ID8g (2026-12-10):** the candle flames in the two lamp posts and three lanterns
 are approved. Decor batch 4 is done.
+
+## Package ID9 (2026-12-11): decor batch 5, bird house, doghouses, cat trees
+
+The fifth and last standing decor finish batch on the approved ID1 shapes, drawn by hand (one
+character per pixel) in `art-source/decor/hand_id9.py`, in the ID8 method with its own build,
+paste and review scene for the 16 by 48 and 32 by 32 cells. It writes the five PNGs in
+`art-source/decor/tall/` and pastes only their cells into `art/placed/placed-decor-bird.png` and
+`art/placed/placed-decor-wide.png` (json unchanged). Heights as approved: bird house 43 (the tall
+post), doghouse 26 and cat tree 31 (28 wide); feet on the bottom row. Stills only. The dark
+doghouse and dark cat tree are the same grids with a second key: one grid, two materials.
+
+**Built, ramps.** Wood is the keg's honey wood (`h5.WOOD`'s steps: `amber` 4, `hair` 5, `amber`
+3 to 1), its dark variant the grey brown `bark` (5 to 1, the ID1 offset). Roofs are clay `roof`
+(5 to 1) and, on the dark doghouse, `shingle` slate (5 to 1). Carpet is `cream` (4 to 1), grey
+`wool` (4 to 1) on the dark cat tree. The bird house post is the cask's dark wood (`hair` 5 to 1);
+the toy is red `cloth` (5 to 2) on both cat trees; holes and the door are `timber` 0 and 1.
+
+**Built, bird house (43 px).** A front gable of clay tiles lit on the left slope, one course line
+with staggered joints, an eave that flares a pixel each side and a row of tile ends, the eave's
+shadow on a box of vertical boards (seams, lit left, shaded right), a round hole dark through
+with its inner wall lit low right, a lit sill and a perch peg with its shadow, the post in the
+box's shadow with highlight clusters, grain and a knot, darker at a two step foot.
+
+**Built, doghouse and dark doghouse (26 px).** A side gable roof of four tile courses, joints
+every 4 px staggered per course, each course with a darker lower edge, a lighter ridge cap, the
+right end in shade and tile ends at the eave. Walls of horizontal planks (two rows and a seam each,
+staggered board joints, highlight clusters on the left), corner posts lit left and shaded right,
+the eave's shadow along the top, a foot board in shade and a dark arched door.
+
+**Built, cat tree and dark cat tree (31 px).** Two 3 px carpet pads with rounded corners (lit top,
+a face with nap specks, a darker underside edge), wooden posts with the pad's shadow at the top and
+highlight clusters, a red ball with a lit spot on a string, a carpet cubby with a lit top, a round
+hole dark through and a lit lip under it, on a honey board with board joints.
+
+**Judgement calls.** The bird house roof took two rows (the flared eave and the tile ends), so the
+box is one row taller and the post two rows shorter (20 rows); the height stays 43. The pads got
+rounded corners, as square ones read as boards, not carpet. The hole of the bird house is a 4 px
+pixel circle with shaded corners; at 8x it reads a little as a cross, at 1x as a dark round hole.
+The dark doghouse door sits close in value to the darkest bark at its right side; the outline
+keeps it apart. Two look and fix cycles (the hole, the pad corners).
+
+Review: `art-source/build/review/id9-batch5.png` (the c14 keg, the player and the five at 8x on a
+light floor, then at 3x, then at 1x on grass and on a wood floor; every sprite on the game's
+ground shadow).
+
+## Package ID9b (2026-12-11): decor batch 5 review and fixes
+
+An independent strict review of ID9 at 8x, 3x and 1x on grass and on a wood floor, against the
+c14 keg and the batch 1 to 4 decor, with the owner's reference screenshots as look only (ADR
+0002). One fix round in `hand_id9.py`, one confirming look and a carpet trial. Heights, cells,
+silhouettes and feet kept (43, 26, 31); the dark variants still share their grids.
+
+- Bird house box: confirmed flat. The honey square read as one board with a hole. Now three
+  vertical boards (lit edge, mid, a darker seam; the right board in shade), a lit sill under the
+  hole that stands a pixel proud of each side with its shadow on the boards below, and the
+  boards' foot in shade. The hole kept its 4 px shape, but its four corners went to the darkest
+  wood (`amber` 1), which rounds it off: no longer a cross at 8x, a round hole at 3x and 1x. The
+  sill replaced the perch peg, which was a brown blob on the honey boards.
+- Clay roof: confirmed. `roof` reads pink and muted beside the reference's warm tiles. The clay
+  key (bird house and doghouse) is now `fruit` 4 to 0, the tile ramp the machines already use
+  (`draw_machines.TILE`, `hand_ir15a4.py` maps `roof` to `fruit`). No new colours. It reads as
+  warm red clay at every scale and stays clear of the honey walls.
+- Dark doghouse door: confirmed, the door sat on the dark bark. The door (both doghouses) now has
+  a lit frame (`H`: a head over the arch and two jambs), an opening dark through with the outline
+  merged into it, the floor inside lit low right in `timber` 1 for depth, and a lit threshold.
+  On the honey doghouse the frame is quiet (the walls are already light); the dark opening carries
+  it.
+- Cat tree cubby and pads: confirmed. The cubby has a lit top row, a front face of `c` with light
+  and dark nap specks and a shaded right side, a 5 px round hole with a dark back wall, the
+  carpet floor inside lit low right, and a lit lip under it. The pads got more and darker nap
+  specks in each row. The posts took a sisal rope wrap (new keys `S s u` on `thatch` 6 to 4,
+  alternating rows, the same beige on both trees), six rows on each post with wood above and
+  below; it reads as rope at 3x and as a light band at 1x.
+- Grey carpet: checked. With the nap and the rounded pads, the pads read as felt; the cubby box is
+  the closest to a stone block. Tried `wool` one step lighter and `limewash`: both lose the dark
+  variant's contrast with the cream tree at 1x, and `limewash` puts a purple floor in the hole.
+  Kept `wool` 4 to 1, the ID1 steps.
+
+Left: the honey doghouse's door frame is barely visible at 1x (fine, the opening reads). If the
+owner sees the grey cubby as stone, the next step is a warmer grey or a fuzzy edge pixel on the
+cubby top. Sheet diff against HEAD: only the five ID9 cells. Review:
+`art-source/build/review/id9-batch5.png`.
+
+**Owner look on ID9 and ID9b (2026-12-11):** all five approved as built (bird house, doghouse, dark
+doghouse, cat tree, dark cat tree): the grey cubby, the red clay roofs, the honey doghouse door
+and the bird house height stand.
+
+## Plants round (2026-12-11): owner rulings
+
+What the 23 cells of `art/nature/nature-plants` still draw: on the farm, the wild tree stages,
+stumps, log, grass, weed and twig already have the version 10 pictures in all four seasons, so
+their 16x16 cells show only on the other maps. Only the fruit trees (`fruit-tree-0` to `-4`),
+the fruit on them (`fruit-on-<id>`, six) and the tea bush (a green tinted fruit tree,
+`farm-draw.ts`) are old art everywhere.
+
+- **Scope:** the fruit trees, their fruit and the tea bush. Off the farm the other 15 use the
+  farm's pictures (a small code change); they get their own art with each map.
+- **Size (Stardew):** a grown fruit tree is a big tree picture standing on its one tile, like
+  the farm's big wild trees, roughly 3 tiles wide and 4 to 5 tall. Measured from the owner's
+  screenshots before drawing.
+- **Seasons (Stardew):** season looks, and the fruit shown on the crown (up to `MAX_FRUIT`, 3)
+  when ready. The references show no spring blossom: green in spring and summer, yellowing in
+  fall, bare in winter.
+- Sizes and looks come from the owner's Stardew screenshots in
+  `docs/reference/stardew/plants/` (look only, ADR 0002).
+
+**References (2026-12-11):** the owner saved the Fruit Trees and Tea Bush wiki pages, complete,
+in `docs/reference/stardew/plants/` (git ignored, look only). The fruit tree images are 2x:
+a seed packet, four growth stages (small sprout, a taller sapling, a leafy sapling, a young
+tree), the grown tree with three fruit, and a strip of the grown tree in the four seasons, each
+48x80 at 1x (3 tiles wide, 5 tall) on one tile. The tea bush images are about 3x of a 16x24
+bush: three growth stages and a bearing look with pale fresh leaves on top.
+
+## Package PT1 (2026-12-11): fruit tree and tea bush shapes
+
+A shape round before any finish work, in the ID1 method: the fruit tree growth stages, the grown
+tree in four seasons, the six fruits and the tea bush as blockouts, judged in one look. Each is a
+hand drawn character grid in `art-source/plants/shapes_pt1.py`, with a closed `timber` 0
+outline, three flat tones per material, light from the top left, and no texture yet. The script
+writes only the review image; `art/nature/nature-plants` keeps the placeholders until the finish
+passes.
+
+References: the owner's saved Fruit Trees and Tea Bush wiki pages (look only, nothing copied,
+sampled or traced, ADR 0002), for proportions, the stage progression and silhouettes. The grown
+tree stands with our version 10 oak (scale beside it in every review row), not with Stardew's
+tree. Stages follow the game: `stageOf` in `src/core/fruittrees.ts` shows `fruit-tree-0` to
+`-4` (7 days each, grown at 28); the tea bush has stages 0 to 2 (10 days each, mature at 20)
+and a bearing look.
+
+| Piece | Cell | Height (px) | Idea |
+| --- | --- | --- | --- |
+| fruit-tree-0 | 16x32 | 6 | a sprout: a stem and two first leaves |
+| fruit-tree-1 | 16x32 | 14 | a sapling: a thin stem, a small leaf tuft and one side leaf |
+| fruit-tree-2 | 16x32 | 22 | a leafy sapling: two side shoots and a top tuft |
+| fruit-tree-3 | 32x48 | 37 | a young tree: an open crown of five leaf clumps on bare limbs |
+| fruit-tree-4 (spring, summer, fall) | 48x80 | 60 | one round scalloped crown (44 wide) of leaf clumps on a short trunk with a root flare; season tones only: fresh green, deep green, yellowing gold |
+| fruit-tree-4 winter | 48x80 | 60 | its own grid: the same trunk, three bare limbs, two side branches and forked twigs |
+| fruit-on-apple | 6x7 | 7 | round red, a stem and a leaf |
+| fruit-on-apricot | 6x6 | 6 | small, pale yellow orange, a short stem |
+| fruit-on-cherry | 7x7 | 7 | a dark red pair on a forked stem |
+| fruit-on-orange | 7x7 | 7 | larger, round orange, a leaf on top |
+| fruit-on-peach | 6x6 | 6 | rosy, a crease and a leaf |
+| fruit-on-pomegranate | 7x7 | 7 | deep red, a little crown on top |
+| tea-bush-0 | 16x32 | 7 | a cutting: a small tuft of dark blue green leaves |
+| tea-bush-1 | 16x32 | 12 | a young bush of three clumps |
+| tea-bush-2 | 16x32 | 19 | grown: a round dense bush the width of its tile |
+| tea-bush-bearing | 16x32 | 21 | the grown bush with pale fresh leaf tips standing on top |
+
+Species call: one tree for all six species; only the fruit tells them apart. The references
+give cherry a pink crown and pomegranate an orange one, but the rulings say green in spring and
+summer, so a species crown would fight the season looks; the fruit (shown on the crown up to
+three, at three fixed spots) carries the species. The tea bush uses the darker blue green `crop`
+ramp so it never reads as a fruit tree sapling.
+
+For the finish pass: a fruit is one small sprite drawn at up to three fixed spots on the grown
+crown (`FRUIT_SPOTS`), so `fruit-on-<id>` becomes one fruit, not a whole tree overlay. The young
+stages are one look for all seasons. The review shadow uses a 16 px foot for the grown tree and
+the oak (the game draws fruit trees with a 10 px foot).
+
+Review: `art-source/build/review/pt1-shapes.png` (four rows at 4x on a light floor: growth
+stages, the four seasons, fruit on the crown with 1 and 3 and the six fruits, the tea bush; each
+row starts with the player and our grown summer oak, every piece named; then everything at 1x
+on grass, and the six fruits at 8x; the game's ground shadow under every standing sprite).
+
+**Owner look on PT1 (2026-12-11), all four the Stardew way:**
+
+- **Silhouettes:** lumpy leaf masses on a flared, slightly gnarled trunk, not a ball on a post;
+  the tea bush a jagged leafy outline, not a smooth blob.
+- **Own crowns per species:** in the references each species has its own crown shape and season
+  colours (apple round and dense, apricot airy and open, cherry tall, orange round and dark,
+  peach tall, pomegranate low and shrubby). Cherry flowers pink in spring and orange shows white
+  blossom in its season; the fall colours differ (cherry deep red, peach red, apricot orange,
+  others yellowing). This corrects "no spring blossom" above. Winter stays one bare tree for all.
+- **Height:** the full 5 tiles, about 78 px in the 48x80 cell.
+- **Winter:** bare branches, no snow.
+- Settled by Claude: each `fruit-on-<id>` is one small fruit that code places at up to three
+  spots on the crown (a small `farm-draw.ts` change in the finish).

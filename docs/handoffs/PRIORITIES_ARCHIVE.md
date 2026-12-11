@@ -619,3 +619,46 @@ minerals (69) 2026-12-07c (I8 to I11b). Tools redrawn by the new rules 2026-12-0
 ## Moved 2026-12-08c
 
 Item 6 icon history: drawing (detail in the archive and note 115). **Tools (51) redrawn as solid, lit items 2026-12-07d** (RT1 to RT5; Hearthsilver now `azure` everywhere). **Materials (24), forage goods (7) and crop harvest icons (27) redrawn 2026-12-07e** (IR1, IR2 with fix passes). **Forage pickups (39), fish (52, shared fish kit), fish goods (18) and roe redrawn 2026-12-08** (IR3 to IR6 with fix passes). **Artisan (43, IR7), dishes (30, IR8) and minerals (69, IR9a and IR9b) redrawn 2026-12-08b.**
+
+## FOCUS NOW items moved 2026-12-11
+
+Item 0: **Screen polish first (note 125, owner 2026-12-05):** the gap to Stardew is the whole
+   screen (value range, ground shapes, shadows, detail), not single pieces. Colour version 3
+   (earthy, rich shade), key frame 1 (farm yard) approved. Build order in note 125: colour
+   ramps, ground shapes, shadows, woods floor, detail clumps, tree masses; then the whole
+   number default zoom. Every place's build starts from an approved key frame.
+   Steps 1 to 6, the cottage tiers and key frame 1 built 2026-12-05i to m (detail in the
+   archive); **tiers and key frame 1 lights approved 2026-12-06** (CH1 chimney fix built).
+   **Farm wood margin 2 to 3 trees deep: built and approved 2026-12-07 (K6b).**
+
+Item 1: **Sheet pipeline: built 2026-12-04** (#1055, handoff 2026-12-04d): 963 keys seeded into
+   20 sheets under `art/`, their painters deleted. Next pipeline step is the land (note 115
+   step 3) when the map art comes up.
+
+Item 2: **The player on the note 15 body: built 2026-12-04** (#1056): layered 16 by 32 sheets in
+   `art/people/`, four facings, walk, hat on the body. Owner approved the look 2026-12-04;
+   the walk was loosened (package 2c) and a diagonal walk shows the side view. **Villagers on
+   the shared bodies built 2026-12-05b** (rulings 19, 20: child bodies, colours until garments);
+   left the owner's look and edits to `src/content/villager-looks.json`.
+
+Item 3: **Crops: built 2026-12-05d** (note 123): all 27 crops' stages, icons and seed packets in
+   the new art, shape passed; the generic sets retired. Left the owner's look.
+
+Item 4: **UI: built 2026-12-05f** (note 124, handoff 2026-12-05f): oak, vellum and knotwork kit on
+   every screen, HUD, dialogue box with initial and portrait. Owner's first comments built
+   2026-12-05g (top right in Stardew's layout, contrast, can meter, tooltip, look at start,
+   stump, fade). **P1b (top right shape pass, season icons) and D1 (more lines in the box,
+   the dialogue key from the bindings) built 2026-12-05m.** Left: the owner's look.
+
+Item 6: **Item icons by the new drawing rules (note 115, owner 2026-12-07).** All sheets have a first
+   drawing; **every icon sheet, wear, rocks and small placed things redrawn by the rules
+   2026-12-07d to 2026-12-08d** (IR1 to IR15a; detail in note 115 and the archive).
+   Tall machines (16 by 32): **all 17 done 2026-12-09**, finished stills and working loops in
+   the game (keg c14 key, batches 1 to 4, note 115). Not yet watched in the running game.
+   Decor (25 standing, 2026-12-10): shapes approved (ID1), own sheets by size (ID2), batch 1 fire
+   pieces finished with flicker loops in the game (ID3, ID4). **Batches 2 to 4 done and approved
+   2026-12-10** (ID5 to ID8g): lamp posts, rod, gourd; upright chests with paint layers and a
+   lid swing; gravestone, hay bale, two lanterns; candle flames in all lamps, lanterns as night
+   lights. **Batch 5 done and approved 2026-12-11** (ID9, ID9b): bird house, doghouses, cat
+   trees; all 25 standing decor finished. Next: plants (23), creatures (16), ponds (2); furniture
+   (68) needs a design talk.
