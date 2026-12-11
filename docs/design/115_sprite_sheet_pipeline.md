@@ -5315,3 +5315,9 @@ sparser back layer and fewer seam fillers (the gaps had closed to 39 %).
 
 Review: `art-source/build/review/ft5c-peach.png` (`review_ft1.py --species peach
 art-source/build/review/ft5c-peach.png`).
+
+**Owner look on the peach (2026-12-11):** not approved. (1) The leaves line up into regular
+chevrons and read like a feather or a fir: break them up so they read as single hanging leaves,
+not a pattern. (2) The crown goes lower and wider (replaces the PT1b row's "tall and narrow"): a
+spreading peach, not a column. (3) More colour difference between spring and summer. Rework in
+FT5d (crown) and FT5e (leaves and season colours).
