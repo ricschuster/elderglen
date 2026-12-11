@@ -5535,3 +5535,6 @@ them now); the game does not yet pick a `-summer` sibling (as the peach and oran
 
 Review: `art-source/build/review/ft6c-pomegranate.png` (`review_ft1.py --species pomegranate
 art-source/build/review/ft6c-pomegranate.png`).
+
+**Owner look on the pomegranate (2026-12-11):** leaves and shape kept as they are, no flowers;
+wants a bit more colour difference between spring and summer (FT6d, colour only).
