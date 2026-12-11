@@ -76,3 +76,8 @@ fruit,bark,turf,olive
 amber,bloom,bark
 amber,gold,bark,leaf
 amber,gold,bark,turf,olive
+# The cherry (note 115, Package FT3): its spring blossom (root and linen petals over the warm
+# greens), its deep red fall (cloth and fruit on the olive), its fruit pair.
+turf,meadow,olive,bark,root,linen
+cloth,fruit,olive,bark
+fruit,bark,turf,olive

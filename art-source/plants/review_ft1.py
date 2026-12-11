@@ -13,7 +13,8 @@ never a sheet) and writes art-source/build/review/ft1-apple.png:
 
 An optional path writes the review elsewhere (FT1b: build/review/ft1b-apple.png).
 `--species` reviews another finished fruit tree the same way (FT2: apricot, written to
-build/review/ft2-apricot.png by default); `--src` reads the species' pictures from a trial
+build/review/ft2-apricot.png by default; FT3: cherry, ft3-cherry.png, its spring from the
+sibling cherry-spring.png); `--src` reads the species' pictures from a trial
 folder instead of plants/.
 """
 import os
@@ -31,8 +32,10 @@ REVIEW = os.path.join(SRC, "build", "review", "ft1-apple.png")
 FRUIT_SPOTS = {  # as each species' seed
     "apple": [(31, 18), (7, 20), (19, 35)],  # moved onto lit leaves in FT1c
     "apricot": [(32, 26), (4, 26), (14, 7)],  # moved onto lit leaves in FT2b
+    "cherry": [(30, 26), (19, 8), (19, 39)],  # FT3
 }
-DEFAULT_OUT = {"apricot": os.path.join(SRC, "build", "review", "ft2-apricot.png")}
+DEFAULT_OUT = {"apricot": os.path.join(SRC, "build", "review", "ft2-apricot.png"),
+               "cherry": os.path.join(SRC, "build", "review", "ft3-cherry.png")}
 
 
 def pic(rel, variant):
@@ -57,10 +60,14 @@ def main():
     sp = arg("--species", "apple")
     src = arg("--src", os.path.join(SRC, "plants"))
     oak = pic("objects/oak.png", "home-summer")
-    spring = pic(os.path.join(src, f"{sp}.png"), "home")
+    # a species whose spring differs from the variant's recolour has a sibling (FT3: the
+    # cherry's pink blossom, <species>-spring.png)
+    sib = os.path.join(src, f"{sp}-spring.png")
+    spring = pic(sib if os.path.exists(sib) else os.path.join(src, f"{sp}.png"), "home")
     summer = pic(os.path.join(src, f"{sp}.png"), "home-summer")
     fall = pic(os.path.join(src, f"{sp}-fall.png"), "home-fall")
-    fruit = pic(f"plants/fruit-on-{sp}.png", "home-summer")
+    fr = os.path.join(src, f"fruit-on-{sp}.png")
+    fruit = pic(fr if os.path.exists(fr) else f"plants/fruit-on-{sp}.png", "home-summer")
     bearing = summer.copy()
     for x, y in FRUIT_SPOTS[sp]:
         bearing.alpha_composite(fruit, (x, y))

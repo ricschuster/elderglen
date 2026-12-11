@@ -233,6 +233,11 @@ pointed leaf stamps in seven orientations `apricot-d`, `-dr`, `-dl`, `-r`, `-l`,
 (`stamps/apricot.list`), a fall sibling `apricot-fall` on `amber`, `bloom` and `bark`, and the
 fruit `plants/fruit-on-apricot`. Package FT2c redraws its leaves by the FT1e method
 (`stamps/apricot-leaves.list`, `leaves_hand.py`), the masses kept apart.
+Package FT3 adds `plants/cherry` (48 by 80, anchor (24, 79)), the grown cherry, structure
+pass, seeded by `plants/cherry-seed.py`: the tall dense crown on a bowed trunk with a central
+leader, the apricot's pointed stamps reused (`stamps/cherry.list`), straight in the warm greens,
+with a spring sibling `cherry-spring` (pink blossom clusters on `root` and `linen`), a fall
+sibling `cherry-fall` (deep red on `cloth` and `fruit`) and the fruit `plants/fruit-on-cherry`.
 Version 10's arch round (note 117, "Next" item 3) adds `arch` (40 by 48, anchor bottom
 centre (20, 47)), a broken gateway older than the village, and `arch-block` (12 by 8, anchor
 bottom centre (6, 7), the fallen voussoir, a flat prop), structure pass only, on `stone`,

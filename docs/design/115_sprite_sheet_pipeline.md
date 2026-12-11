@@ -4863,3 +4863,58 @@ the reference's hanging clusters; the other four species take this method.
 Review: `art-source/build/review/ft2c-apricot.png` (`review_ft1.py --species apricot
 art-source/build/review/ft2c-apricot.png`). The side by side with the Stardew apricot was looked
 at in the session scratchpad only.
+
+## Package FT3 (2026-12-11): cherry tree finish, structure pass
+
+The third fruit tree, by the apple's and the apricot's method; a px shape pass (FT3b) and hand
+drawn leaves (FT3c) follow.
+
+**Method:** `art-source/plants/cherry-seed.py`. PT1b's cherry leaf pixels and the outline touching
+them are the mass map; its two inner slits of sky are closed to dark pockets (dense, as the
+apple) and three small lumps break the straight right side. Nine clumps shade the four masses
+(top, right, left, low front), lit on the upper left, with a stronger dome contrast than the
+apricot's so the masses part at 1x, and shade going down the tall crown. Leaves: the apricot's
+seven pointed stamps, reused (no new stamps), on its 4 by 3 lattice (`stamps/cherry.list`).
+The crown is written straight in FT1f's warm set (`WARM`: olive gaps and outline, `turf` 2 to
+5, `meadow` 1).
+
+**Trunk, its own character:** it bows right low down and comes back left to a fork at y 61
+(the apple leans right, the apricot left), a tall central leader into the top mass (the
+cherry's upright habit) between two side limbs, a short low limb to the right, a twig into the
+left mass; a wide shallow flare of four short toes (no long toe). Bark: smooth, with the
+cherry's horizontal lenticel bands as short dark dashes every three to four rows, no fissures.
+
+**Seasons:** summer is `cherry.png` through `home-summer` (the mid green; the peach is to be
+the light one). Spring is the sibling `cherry-spring.png`: the same green with small five
+petal clusters (a plus of petals round a darker heart, some with diagonal petals) on a jittered
+3 by 3 lattice, petals `root` 3 to 5 by the zone's light and `linen` 3 on the lit tops, hearts a
+step darker; the deep pockets mostly stay green, about one cluster in twenty is skipped so green
+shows through. `bloom` is the buttercup yellow, so the pink is PT1b's `root` (a land ramp:
+unchanged in the `home` variants, a future region variant would recolour it). Fall is the
+sibling `cherry-fall.png`: 0 and 1 to `olive` 0, 2 to 4 `cloth` 0 to 2, 5 `cloth` 3, 6 `fruit`
+3. Each sibling has its own `-mass` and `-wood` layers. `materials.txt` gains
+`turf,meadow,olive,bark,root,linen`, `cloth,fruit,olive,bark` and `fruit,bark,turf,olive`.
+
+**Fruit:** `fruit-on-cherry.png`, 7 by 7: two dark red cherries (4 by 4 each, `fruit` 0
+outline, 2 body, 1 shade, a 4 fleck), the right in front, on a forked `bark` 1 stem with a
+`turf` 4 and olive leaf. Spots: (30, 26) on the right mass, (19, 8) on the top, (19, 39) on the
+low front (PT1b's, which still sit on the new crown); the first is used alone.
+
+**Judgement calls:** two fix rounds: the first draft's trunk was too pale and plugged into a
+flat crown bottom (fork lowered to y 61, bark darker), its crown read lime and as one cone
+(darker base, stronger dome light), its blossom too sparse (denser lattice, fuller clusters),
+and its leader glimpse a square block mid crown (dropped, a shape pass call).
+`review_ft1.py` gains the cherry's spots and reads a `<species>-spring.png` sibling for spring
+when there is one.
+
+**For the shape pass (FT3b):** the top tapers to a point at rows 2 to 4 (round it into two or
+three lumps, a few lit tips); the left side below the top mass and the bottom edge run straight
+for several pixels; the flare reads as a pale flat triangle (darker toes, notches between them);
+the fork's join to the crown is a flat line (let the leaves overlap the limbs); add a glimpse of
+the leader through the crown; a knot or bulge on the bow. The blossom is procedural speckle at
+8x: in FT3c the clusters should be hand placed with the leaves, clumped by mass. Fall's lit
+tops in `fruit` 3 are a little bright.
+
+Review: `art-source/build/review/ft3-cherry.png` (`review_ft1.py --species cherry`: the player,
+our summer oak, the finished apple and the cherry in spring, summer, fall and with three fruit
+at 4x; an 8x crop of the cherry crown beside the oak's; all at 1x on grass).
