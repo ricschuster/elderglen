@@ -5561,3 +5561,19 @@ Review: `art-source/build/review/ft6d-pomegranate.png` (`review_ft1.py --species
 art-source/build/review/ft6d-pomegranate.png`).
 
 **Owner look (2026-12-11):** the pomegranate approved as is after FT6d.
+
+## Winter fruit trees: owner rulings (2026-12-11d)
+
+The owner, 2026-12-11d, replacing "Winter stays one bare tree for all" (PT1) and the shared
+PT1b winter grid: our six fruit trees have their own crowns, so one shared bare tree would not
+work. Stardew uses one shared bare tree (checked in the saved wiki season strips); ours differ
+on purpose.
+
+- **Own winter tree per species:** built from that species' finished trunk and limbs (its
+  `-wood.png`), with bare branches forking up to fill its own crown outline, so the bare apple is
+  round, the peach low and wide, the pomegranate a short three stem shrub.
+- **Orange stays leafy:** a darker, duller winter crown, no fruit and no blossom. The other five
+  go bare.
+- **Fully bare:** no dead leaves hanging on (Stardew), no snow (PT1).
+- **Order:** the apple first (structure, then a shape pass), the owner's look, then the other
+  species in batches by the approved method.
