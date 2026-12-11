@@ -4339,3 +4339,47 @@ on grass, and the six fruits at 8x; the game's ground shadow under every standin
 - **Winter:** bare branches, no snow.
 - Settled by Claude: each `fruit-on-<id>` is one small fruit that code places at up to three
   spots on the crown (a small `farm-draw.ts` change in the finish).
+
+## Package PT1b (2026-12-11): fruit tree and tea bush shapes, second round
+
+The second shape round after the owner's look on PT1, in `art-source/plants/shapes_pt1b.py`
+(PT1 left as it is; its stages 0 to 2, fruit grids and helpers are reused). Same method: hand
+drawn character grids, a closed `timber` 0 outline, three flat tones per material, light from the
+top left, no texture. The crowns were drafted by stamping hand drawn leaf lump grids at hand
+picked spots, then pasted as whole grids that are the source from now on.
+
+A grown tree is 78 px in the 48x80 cell: the species crown (with the trunk fork at its foot),
+the shared stem (plain rows, then a bend and a knot just above the roots) and a shared 10 row
+root flare 27 px wide. The stem length sets each species' crown height.
+
+| Species | Crown | Spring | Summer | Fall | Fruit spots (top left in the cell) |
+| --- | --- | --- | --- | --- | --- |
+| apple | round and dense: big lumps in four tiers, 45 wide | fresh green | mid green | yellowing gold green | (31,17) (6,29) (20,41) |
+| apricot | airy and open: separate clumps on bare limbs, sky between | mid green | dark green | orange | (32,12) (4,26) (27,28) |
+| cherry | tall: upright leaf strands, a rounded top, 40 wide | pink flowers | dark olive | deep red | (17,13) (34,34) (10,45) |
+| orange | round and dark: smaller lumps in a ball on a long straight trunk | dark blue green | dark green, white blossom | pale yellowing | (18,16) (34,22) (11,37) |
+| peach | tall: a flat topped block of hanging strands, 43 wide | light green | light green | red | (22,17) (5,28) (31,41) |
+| pomegranate | low and shrubby: many small lumps, widest near the foot, a short trunk | teal green | yellow green | gold orange | (20,18) (33,42) (5,34) |
+
+Other pieces:
+
+- **Winter:** one bare tree for all six, redrawn at 78 px: two fork limbs and a centre limb,
+  each splitting into forks and fine twigs over the crown's spread, no snow.
+- **fruit-tree-3:** rescaled, since 37 px no longer read as a step towards a 78 px tree: about
+  50 px (the references' young tree is about that), clumps on three limbs in a 48x56 cell. The
+  finish needs the cell size in `farm-draw.ts`.
+- **Tea bush:** stages 0 to 2 and bearing redrawn jagged, pointed leaf blades standing out of
+  the outline; bearing has pale fresh blades on top. Stages 0 to 2 of the fruit tree and the six
+  fruits stay as PT1.
+
+Judgement calls: orange blossom shows in summer, its fruit season, as the reference does; it is
+a white five pixel flower placed on the summer crown (baked into the summer sprite in the
+finish), and the fruit view uses the summer crown without blossom. The season tones come from
+existing palette ramps (pink from `root`, reds from `cloth`, orange from `amber`, yellowing from
+`gold` and `meadow`). The trunk is 8 px wide for all six; a wider trunk is a shape pass call.
+
+Review: `art-source/build/review/pt1b-shapes.png` (at 4x on a light floor, one row per species
+with the player and our grown summer oak, spring, summer, fall, summer with three fruit and the
+fruit; a row of growth stages with the winter tree and PT1's `fruit-tree-3` for comparison; the
+tea bush row; then everything at 1x on grass; the game's ground shadow under every standing
+sprite, a 16 px foot for the grown trees and the oak).
