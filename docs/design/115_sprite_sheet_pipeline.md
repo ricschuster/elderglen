@@ -4388,3 +4388,66 @@ with the player and our grown summer oak, spring, summer, fall, summer with thre
 fruit; a row of growth stages with the winter tree and PT1's `fruit-tree-3` for comparison; the
 tea bush row; then everything at 1x on grass; the game's ground shadow under every standing
 sprite, a 16 px foot for the grown trees and the oak).
+
+## Package FT1 (2026-12-11): apple tree finish, structure pass
+
+The first of the six fruit trees finished to the stage of the version 10 growable oak
+(`art-source/objects/oak.png`); the method here is the one the other five copy. A px shape pass
+(FT1b) follows; nothing was polished by hand.
+
+**Method:** `art-source/plants/apple-seed.py`, the growable oak's seed
+(`objects/legacy/oak-grown-seed.py`) with its helpers copied. The PT1b apple grid is read as
+the silhouette: its leaf pixels and the outline pixels touching them are the mass map's extent,
+so the finished outline lands where PT1b drew it; PT1b's inner outlines and its slit of sky
+between the left and right masses become dark pockets. Eight clumps, two to each of PT1b's four
+masses, are lit domes with lumps on their upper rims (the oak's bumps), so where a clump in front
+meets the dark underside of the one behind the edge is a row of lumps, not a band; cast shade
+under the clumps in front; a pixel outside every clump takes its nearest. The wood layer is drawn
+by curves: a trunk 10 px wide with a slight S lean, a root flare of three toes, a two limb fork
+into the crown and a centre leader; the bark is broken into short scaly plates rather than the
+oak's long ridges. Then the crown from `stamps/apple.list` read as relative steps, and the
+outline.
+
+**Files:** `art-source/plants/apple.png` (48x80, anchor (24, 79), one tile base),
+`apple-mass.png`, `apple-wood.png`, `apple-fall.png` with `apple-fall-mass.png` and
+`apple-fall-wood.png` (its own gust layers, as `export_glimpse.py` wants of a sibling),
+`fruit-on-apple.png` (6x7); `art-source/stamps/apple-a.png`, `apple-b.png`, `apple-c.png` and
+`apple.list`; review script `art-source/plants/review_ft1.py`. `palette/materials.txt` gains two
+groups, `gold,bloom,bark` (the fall crown) and `fruit,bark,leaf` (the fruit). No new colours.
+
+**Stamps:** new `apple-a` (a pointed tuft of two leaves), `apple-b` (two small leaves split by a
+notch), `apple-c` (one leaf for rims), 3 to 7 px against the oak's 4 to 9, on a 5 by 3 px
+lattice against the oak's 6 by 4: the oak's lobed stamps made clumps too big for an apple's
+small dense leaves.
+
+**Seasons:**
+
+- Spring and summer: the one picture, recoloured by `home` and `home-summer` (the reference
+  shows the apple green in both, no blossom, and the rulings name blossom only for cherry and
+  orange).
+- Fall: its own picture, `apple-fall.png`, the same pixels mapped step for step to core ramps
+  the variants never touch (outline `bark` 0, pockets `gold` 0 and 1, body `gold` 2, `bloom` 1,
+  `gold` 3, lit tips `gold` 4). A recolour cannot do it: `home-fall` turns `leaf` russet and
+  brown (the oak's fall), and the apple yellows (owner's look on PT1). A green core on `crop`
+  was tried and read as holes in the gold. The other yellowing species can share this map.
+
+**Fruit:** `fruit-on-apple` is one 6x7 apple on the `fruit` ramp (outline `r0`, lit upper
+left with an `r4` fleck, dark lower right), a bark stem and a two pixel leaf. Spots for the new
+crown (top left of the fruit in the cell): (33, 22) on the right mass, (7, 24) on the left
+mass's rim, (19, 37) on the low front mass; the first is the one used alone.
+
+**Judgement calls:** the mid crown sky gap PT1b kept was closed (at 1x it read as a hole through
+a ring); the trunk was made 10 px (PT1b's 7 px plus outline looked a post under the crown, the
+reference trunk is stout); fall is all gold with no green left, a little warmer than "yellowing
+gold green"; the left fruit hangs over the crown's rim on purpose.
+
+**For the shape pass (FT1b):** gnarl the trunk (a knot or a bulge, a deeper fissure line; it is
+still straighter than the oak's); a glimpse of a limb through the crown low on the right, the oak
+shows its limbs and the apple does not; break the top mass's dark underside where it still runs
+level for a few pixels at its right end; a few lit leaf tips standing out of the top silhouette;
+check the fork limbs' join to the crown's underside reads as holding it.
+
+Review: `art-source/build/review/ft1-apple.png` (at 4x on a light floor the player, our oak in
+summer and the apple in spring, summer, fall and summer with three fruit, feet on one line, the
+game's ground shadow with a 16 px foot under each; an 8x crop of the apple crown beside the oak
+crown, and the fruit; then all at 1x on grass).

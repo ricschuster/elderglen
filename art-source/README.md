@@ -216,6 +216,11 @@ front with a dark rim under each, a skirt that sweeps down low at the sides, a n
 over the bole), then the crown from `stamps/yew.list` with the flat spray stamps `yew-a`,
 `yew-b`, `yew-c` read as relative steps. Both stand in `style-target/target-v10-trees-4x.png`,
 which now lines up ring 1's four trees, then the ring 2 beech and ash and the landmark oak.
+The fruit tree round, Package FT1 (note 115), adds `plants/apple` (48 by 80, anchor (24, 79)),
+the grown apple, structure pass, on `bark` and `leaf`, seeded by `plants/apple-seed.py` (same
+`--force` and `--out`) by the growable oak's method from the PT1b apple silhouette, with small
+leaf stamps `apple-a`, `apple-b`, `apple-c` (`stamps/apple.list`), a fall sibling `apple-fall`
+on `gold`, `bloom` and `bark`, and the fruit `plants/fruit-on-apple`.
 Version 10's arch round (note 117, "Next" item 3) adds `arch` (40 by 48, anchor bottom
 centre (20, 47)), a broken gateway older than the village, and `arch-block` (12 by 8, anchor
 bottom centre (6, 7), the fallen voussoir, a flat prop), structure pass only, on `stone`,
