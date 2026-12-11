@@ -5272,3 +5272,46 @@ little as its own lighter lobe under a soft step on the left; plate lips at 8x a
 
 Review: `art-source/build/review/ft5b-peach.png` (`review_ft1.py --species peach
 art-source/build/review/ft5b-peach.png`).
+
+## Package FT5c (2026-12-11): peach hand drawn leaves
+
+The peach's leaves by the FT1e method on the FT5b picture (git `d85cfe3e`): silhouette (plus
+the leaf tips), trunk, limbs and the fruit spots unchanged.
+
+**Leaves:** `art-source/stamps/peach-leaves.list` with its own library after the FT5 stamps
+(`peach-d`, `-dl`, `-dr`, `-s`): long narrow drooping leaves, 2 to 3 px wide and 5 to 6 long,
+plus `d3` (a broader hanging leaf), `ldl` and `ldr` (long leaves arching out and down on the side
+rims) and narrow `u`, `ul`, `ur` on the top rim only. Flow: up and out on the top rim, drooping
+everywhere else, leaning out at the sides, hanging on the lower rims (the fringe, with hanging
+points under it). A scratch script drafted the back, rim, middle and front layers, lit from the
+FT5b tones smoothed; leaves changing four pixels or fewer were removed, then pocket leaves went
+into 3 by 3 dark pockets and long gap seams: 104 leaves, 18 pointed tips. The peach reads as
+drooping chevrons, not the apple's round tufts.
+
+**Colour:** `GREEN_BY["peach"]` in `leaves_hand.py`, `WARM` with step 6 on `turf` 4 (no `turf`
+5, FT5b's lime finding). Because a B leaf's body and highlight are then one colour, B leaves
+(blobs in green) are kept to the top mass and the fruit spots; the crown reads lighter than the
+apple through more M and L leaves. Gap share 41 % (apple 47 %, orange 45 %). **Fall:**
+`FALL_BY["peach"]` (`cloth` 0 to 3, `fruit` 3 on the brightest, olive gaps) and a new
+`FALL_TIPS["peach"]`: step 6 in the top mass (x 22 and over, y under 24) is `cloth` 4, the lit
+tips on the upper right. Apple, apricot, cherry and orange rerun from their bases to a scratch
+path with the old and new script are byte identical.
+
+**Cleanup:** FT1d's orphan sweep (12 uniform orphans, 29 lone holes); no 4 by 4 flat area. The
+fall is mapped again from the cleaned spring. **FT5b leftovers:** the low mass now takes the
+same leaves as the rest, its light lowered by half a step and more toward the bottom, so it no
+longer reads as its own lighter lobe; the bark plate lips at 8x got darker cracks (`bark` 1)
+and a brighter lip (`bark` 5) on the lit left of four plates (19 pixels by hand, both pictures).
+
+**Fruit:** spots unchanged, (24, 7), (11, 25), (30, 38), each over a B leaf between two L leaves
+(the top spot sits on the rim, so its left side meets the outline).
+
+**Judgement:** at 1x and 8x the leaves read one by one on the olive gaps, a little denser than
+the apple's (narrow leaves), lighter and warmer, and different in kind (hanging). Two fix
+rounds: wider leaves and lighter tones (the first draft was 2 px streaks, 55 % gaps), then a
+sparser back layer and fewer seam fillers (the gaps had closed to 39 %).
+**Left over:** the lower right underside is the darkest part, as the apple's; the `-mass` and
+`-wood` layers stay as FT5b left them.
+
+Review: `art-source/build/review/ft5c-peach.png` (`review_ft1.py --species peach
+art-source/build/review/ft5c-peach.png`).
