@@ -10,6 +10,8 @@
 # Run once from the repo root: python3 art-source/plants/apple-seed.py
 # It refuses to write over plants/apple.png (the PNG is the source once a later pass edits
 # it) unless --force; with --out <path> it writes a trial elsewhere (layers beside it).
+# Frozen after FT1b (note 115, 2026-12-11): the px shape pass edited plants/apple.png and
+# apple-fall.png, which are the source now; do not rerun this over them (--out for trials).
 #
 # Method as the growable oak (objects/legacy/oak-grown-seed.py, whose helpers are copied
 # here): the wood layer, then the crown from the mass map with the stamp list read as steps
@@ -368,7 +370,8 @@ fruit = np.array([[I[FRUIT_KEY[ch]] if ch != "." else 0 for ch in r] for r in FR
 FRUIT_SPOTS = [(33, 22), (7, 24), (19, 37)]  # on lit lumps of the right, left and front masses
 
 if os.path.exists(OUT) and not FORCE and "--out" not in sys.argv:
-    raise SystemExit(f"{OUT} exists; the PNG is the source now (use --force or --out)")
+    raise SystemExit(f"{OUT} exists; the seed is frozen after FT1b, the PNG is the source "
+                     "(--out for a trial)")
 px.write_indexed(out, OUT)
 px.write_indexed(mass, BASE + "-mass.png")
 px.write_indexed(wood_layer, BASE + "-wood.png")
