@@ -4536,3 +4536,53 @@ pile into speckle (the lit top of the top mass).
 Review: `art-source/build/review/ft2-apricot.png` (`review_ft1.py --species apricot`: the
 player, our summer oak, the finished apple and the apricot in spring, summer, fall and with three
 fruit at 4x; an 8x crop of the apricot crown beside the oak's; all at 1x on grass).
+
+## Package FT1c (2026-12-11): apple leaves
+
+**Owner ruling (2026-12-11, for all six fruit trees):** "make the leaves more like Stardew;
+there leaves show much more than for us." On the apricot after FT2: "better but not enough,
+make more like Stardew." The leaf rule every species follows, judged at 1x and 4x beside the
+Stardew reference crop at the same scale:
+
+1. Coverage: the whole crown is leaves, edge to centre, every leaf readable; no flat or soft
+   patch anywhere inside.
+2. Contrast: each leaf sits on the darkest leaf tones in the gaps between leaves and has a
+   bright lit edge, so the full leaf ramp is used per leaf (dark gap, mid body, bright edge).
+3. Direction: leaves point outward and downward from the crown centre, an overlapping fan:
+   top leaves up and out, lower leaves hanging down.
+4. Shading by mass still: the lit top left leaves get the brightest edges, the lower right
+   ones sit darker overall but stay readable one by one.
+5. Outline: saw toothed all round from leaf tips, the dark outline following each tip.
+
+**Method:** a scratch script over the FT1b PNG (the seed stays frozen; its docstring notes
+FT1c), so the FT1b trunk, limbs, limb glimpse and silhouette stay. The zone is a one pass 3x3
+blur of the FT1b leaf steps, stretched 1.8 about its mean and shifted 0.6 down (the masses'
+light top left and dark underside kept at mass level). Leaves are the apricot's method with
+smaller stamps: one pointed leaf 3 to 4 px long, 2 px wide, in seven orientations (as
+`apricot-d`, `-dr`, `-dl`, `-r`, `-l`, `-ur`, `-ul`), lit edge +2, body at the zone, dark
+side and gaps 2 to 3 steps down; on a jittered 3 by 2 px lattice (against the apricot's 4 by
+3) for full coverage; direction by `pick()` from the crown centre (24, 24) with a lean down
+growing below the centre; rim leaves added on every third outline pixel, pointing out, so the
+tips poke up to two pixels past the FT1b outline; lone tip pixels dropped; then the outline.
+Four short branch bits (bark 4 into bark 2, a dark leaf pixel under) show in the crown's dark
+pockets. No mass level evening was needed. Fall is the same pixels through FT1's fall map.
+
+**Files:** `art-source/plants/apple.png`, `apple-fall.png` (same silhouette and trunk);
+`review_ft1.py` (new apple fruit spots; for the apple it shows the apricot beside it). The
+working layers (`apple-mass.png` and others) are left as FT1 made them, as after FT1b.
+
+**Fruit:** the three spots moved onto lit leaves: (31, 18) right mass, (7, 20) left mass,
+(19, 35) low front mass (were (33, 22), (7, 24), (19, 37)); the first is the one used alone.
+
+**Judgement calls:** a first pass with the apricot's own stamps and contrast (4 to 5 px
+leaves, gaps one step down) read as streaks on soft masses, softer than the reference, so
+after the owner's second ruling leaves were made smaller and denser and the gaps darker. Our
+crown stays lighter than Stardew's on its lit side (our `leaf` ramp's top is pale); the fall's
+gold reads busier than the spring at 4x; the branch bits read grey in fall (the variant).
+
+**Left over:** the apricot needs the same push (coverage, darker gaps, smaller leaves); the
+other four species take this rule from their structure pass.
+
+Review: `art-source/build/review/ft1c-apple.png` (`review_ft1.py
+art-source/build/review/ft1c-apple.png`: the apricot beside the apple, an 8x crop of the apple,
+the oak and the apricot crowns).
