@@ -41,6 +41,8 @@ GRAVE = {
     "P": ("wool", 3),    # plinth, lit top
     "p": ("wool", 2),    # plinth face
     "q": ("wool", 1),    # plinth, shaded end
+    "G": ("meadow", 4),  # moss, lit
+    "g": ("meadow", 3),  # moss
 }
 
 # The hay bale: `gold` straw (the ID1 golden straw), bands of the cask's dark wood, a board of the
@@ -91,28 +93,28 @@ HOLLOW = {
     "@": ("gold", 4),    # cut out, the core
 }
 
-GRAVESTONE = [  # 25 px: a pale slab, rounded top corners, engraved lines, a sunk plinth
-    "....OOOOOOOO....",  # 0
-    "...OHHHHHHHsO...",  # 1 the lit top edge
+GRAVESTONE = [  # 25 px: a pale slab, an arched top, a centred epitaph, moss, a sunk plinth
+    ".....OOOOOOO....",  # 0 the arch
+    "...OOHHHHHHsOO..",  # 1 the lit top edge
     "..OHHLLLLLLLsfO.",  # 2
     "..OHLLLLLLLLsfO.",  # 3
-    "..OHLeeeeeLLsfO.",  # 4 a name line, engraved
-    "..OHLLHHHHLLsfO.",  # 5 the groove's lit lower lip
+    "..OHLeeeeeeLsfO.",  # 4 a name line, engraved, centred
+    "..OHLLHHHHHHsfO.",  # 5 the groove's lit lower lip
     "..OHLLLLLLLLsfO.",  # 6
-    "..OHLeeeLLLLsfO.",  # 7
-    "..OHLLHHLLLLsfO.",  # 8
+    "..OHLLeeeeLLsfO.",  # 7 a short line
+    "..OHLLLHHHHLsfO.",  # 8
     "..OHLLLLLLLLsfO.",  # 9
-    "..OHLeeeeLLLsfO.",  # 10
-    "..OHLLHHHLLLsfO.",  # 11
+    "..OHLeeeeeeLsfO.",  # 10
+    "..OHLLHHHHHHsfO.",  # 11
     "..OHLLLLLLLLsfO.",  # 12
     "..OHLLLLLLLbsfO.",  # 13 the form shadow gathers low right
     "..OLLLLLLLLbsfO.",  # 14
     "..OLLLLLLLbbsfO.",  # 15
     "..OLLLLLLbbbsfO.",  # 16
-    "..OLLLLLbbbbsfO.",  # 17
-    "..OLLLLbbbbbsfO.",  # 18
-    "..OLbbbbbbbbsfO.",  # 19
-    "..ObbbbbbbbsffO.",  # 20 sunk into the plinth
+    "..OLGLLLbbbbsfO.",  # 17 a moss spot
+    "..OGLLLbbbbbsfO.",  # 18
+    "..OgGLbbbbbbsfO.",  # 19 moss creeping up from the foot
+    "..OggGbbbbbsffO.",  # 20 sunk into the plinth
     ".OOOOOOOOOOOOOOO",  # 21
     ".OLPPPPPPPPPPpqO",  # 22 the plinth's lit top
     ".OppppppppppppqO",  # 23 its face
@@ -123,16 +125,16 @@ HAY_BALE = [  # 22 px: three upright straw bundles, two bands, a low board
     ".......OO.......",  # 0 the middle bundle's rounded top, a row higher
     "...OO.OWWO.OO...",  # 1
     "..OWTOTWTuOTtO..",  # 2 the outer bundles' tops, a dip between
-    ".OWTtuTWTuTTtuO.",  # 3 vertical strands, a highlight strand per bundle
-    ".OWTtuTWtuTTtuO.",  # 4
-    ".OWTuuTWtuTtTuO.",  # 5 a gap between strands, a lit strand on the right
-    ".OTTuuTTtuTtTuO.",  # 6
+    ".OWTtuTWTuTTtuO.",  # 3 strands, a highlight strand per bundle
+    ".OTWtuTWtuTtTuO.",  # 4 the strands wander a pixel: straw, not staves
+    "TOTWuuTtWuTtTuO.",  # 5 a stray wisp out the left side
+    ".OTTuuTtWuTTtuO.",  # 6
     "..ODDDDDDDddbO..",  # 7 the upper band ties the bundles in
     ".OttuutuuuttuvO.",  # 8 its shadow on the straw
-    ".OWTtuTTtuTttuO.",  # 9
-    ".OWTtuTWtuTttuO.",  # 10
-    ".OTTtuTWuuTtTuO.",  # 11
-    ".OTtuuTTuuTtTuO.",  # 12
+    ".OWTtuTTtuTWtuO.",  # 9
+    ".OWTtuTWtuTTtuOu",  # 10 a wisp out the right side, in shade
+    ".OTWtuTWuuTtTuO.",  # 11
+    ".OTWuuTtWuTtTuO.",  # 12
     ".OTttuttuuttuvO.",  # 13
     "..ODDDDDDDddbO..",  # 14 the lower band
     ".OttuutuuuttuvO.",  # 15 its shadow
