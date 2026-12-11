@@ -80,5 +80,19 @@
     "durs": [260, 200, 300, 180, 240, 220],
     "cellWidth": 16,
     "particles": null
+  },
+  "keepsake-lantern": {
+    "frames": 4,
+    "order": [0, 2, 0, 1, 3],
+    "durs": [280, 240, 200, 300, 250],
+    "cellWidth": 16,
+    "particles": null
+  },
+  "hollow-lantern": {
+    "frames": 4,
+    "order": [0, 3, 1, 0, 2],
+    "durs": [320, 220, 260, 240, 300],
+    "cellWidth": 16,
+    "particles": null
   }
 }

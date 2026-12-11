@@ -67,6 +67,7 @@ HAY = {
 # The keepsake lantern: the lamp post's honey wood crook (h5.WOOD) and its light characters, a
 # paper lantern lit from inside with red `cloth` caps.
 KEEPSAKE = dict(h5.WOOD, **{
+    "f": ("wall", 4),    # paper edge (ID8c: a step up from the lamp glass, so it reads lit)
     "C": ("cloth", 4),   # cap, lit
     "R": ("cloth", 3),   # cap
     "c": ("cloth", 2),   # cap in shade

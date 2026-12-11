@@ -11,7 +11,8 @@ stays one connected mass; no frame repeats; frame 0 equals the still. No sparks.
     python3 art-source/decor/hand_id6.py [--export] [--review]
 
 `--export` writes the one combined light export, the four ID4 fire loops unchanged followed by
-these three: `art/placed/placed-decor-working.png` and `.json` and `src/content/decor-loops.json`
+these three, then the ID8c lanterns: `art/placed/placed-decor-working.png` and `.json` and
+`src/content/decor-loops.json`
 (`hand_id4.py --export` writes the same). `--review` writes `art-source/build/review/id6-glow.gif`
 (the three at 4x beside the player and the campfire at real timing, and a 1x strip on grass) and
 `art-source/build/review/id6-glow-frames.png` (every frame at 8x, one row per piece).
@@ -158,9 +159,12 @@ def loop_table(b):
 
 
 def export_all(pal):
-    """The one light export: the ID4 fire loops first (unchanged), then these three."""
-    fire, glow = h4.built(), built()
-    h4.export({**fire, **glow}, {**h4.loop_table(fire, pal), **loop_table(glow)})
+    """The one light export: the ID4 fire loops first (unchanged), these three, then ID8c's two."""
+    import hand_id8c  # the batch 4 lanterns (ID8c) join the same export
+
+    fire, glow, more = h4.built(), built(), hand_id8c.built()
+    h4.export({**fire, **glow, **more},
+              {**h4.loop_table(fire, pal), **loop_table(glow), **hand_id8c.loop_table(more)})
 
 
 def loop_ms(pid):
