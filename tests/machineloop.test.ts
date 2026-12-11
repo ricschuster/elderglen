@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { newGame } from "../src/core/save";
 import { isLight } from "../src/core/lights";
 import { isFarmDecor } from "../src/core/farmdecor";
+import { placeableById } from "../src/core/placeables";
 import { describe, expect, it } from "vitest";
 import {
   checkMachineLoops,
@@ -214,7 +215,23 @@ describe("decor-loops.json (ID4a fire loops, ID6 and ID8c lamp and lantern glow)
   it("keys light frames as light-<id>-work-<n> and every loop is a light or decor lantern", () => {
     expect(lightWorkKey("campfire", 3)).toBe("light-campfire-work-3");
     expect(workKey("keg", 3)).toBe("machine-keg-work-3");
-    for (const id of Object.keys(fire))
-      expect(isLight(id) || isFarmDecor(id)).toBe(true);
+    for (const id of Object.keys(fire)) expect(isLight(id)).toBe(true);
+  });
+
+  it("makes the three lanterns lights that glow only at night (ID8d), with loops", () => {
+    const radius = {
+      "gourd-lantern": 5,
+      "keepsake-lantern": 3,
+      "hollow-lantern": 3,
+    };
+    for (const [id, r] of Object.entries(radius)) {
+      expect(isLight(id)).toBe(true);
+      expect(isFarmDecor(id)).toBe(false);
+      expect(placeableById(id)?.light).toEqual({
+        radius: r,
+        onlyAtNight: true,
+      });
+      expect(fire[id]).toBeDefined();
+    }
   });
 });

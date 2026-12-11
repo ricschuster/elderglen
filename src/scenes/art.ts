@@ -420,6 +420,14 @@ export const chestOpenKey = (id: string) => `chest-open-${id}`;
 export const lightKey = (id: string) => `light-${id}`;
 /** A farm decoration, drawn per covered tile (note 89). */
 export const farmDecorKey = (id: string) => `farmdecor-${id}`;
+/** The two keepsake lanterns are lights now (ID8d) but their still art is still drawn under the decor keys. */
+const DECOR_ART_LIGHTS: readonly string[] = [
+  "keepsake-lantern",
+  "hollow-lantern",
+];
+/** The still picture of a light: the lantern keepsakes keep their decor art, the rest are `light-<id>`. */
+export const lightStillKey = (id: string) =>
+  DECOR_ART_LIGHTS.includes(id) ? farmDecorKey(id) : lightKey(id);
 /** The shellfish pot standing in the water, and the mark on one that holds a catch. */
 export const POT_KEY = "shellfish-pot";
 export const POT_READY_KEY = "shellfish-pot-ready";
@@ -448,8 +456,8 @@ export function iconKey(itemId: string): string | undefined {
   if (decorById(base)) return `decor-${base}`;
   if (chestById(base)) return chestKey(base);
   if (isFarmDecor(base)) return farmDecorKey(base);
-  if (isLight(base) || isBomb(base) || base === LIGHTNING_ROD)
-    return lightKey(base);
+  if (isLight(base)) return lightStillKey(base);
+  if (isBomb(base) || base === LIGHTNING_ROD) return lightKey(base);
   if (base === "tapper" || base === "heavy-tapper") return `icon-${base}`;
   const tailored = tailoredParts(base);
   if (tailored) return forgeKey(tailored[0]);

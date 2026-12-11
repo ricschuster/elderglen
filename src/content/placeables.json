@@ -383,19 +383,27 @@
   },
   {
     "id": "keepsake-lantern",
-    "kind": "decor",
+    "kind": "light",
     "places": ["farm"],
     "footprint": [1, 1],
     "blocksWalking": true,
-    "pickUp": "hand"
+    "pickUp": "hand",
+    "light": {
+      "radius": 3,
+      "onlyAtNight": true
+    }
   },
   {
     "id": "hollow-lantern",
-    "kind": "decor",
+    "kind": "light",
     "places": ["farm"],
     "footprint": [1, 1],
     "blocksWalking": true,
-    "pickUp": "hand"
+    "pickUp": "hand",
+    "light": {
+      "radius": 3,
+      "onlyAtNight": true
+    }
   },
   {
     "id": "gravestone",
@@ -414,7 +422,7 @@
     "pickUp": "hand",
     "light": {
       "radius": 5,
-      "onlyAtNight": false
+      "onlyAtNight": true
     }
   }
 ]

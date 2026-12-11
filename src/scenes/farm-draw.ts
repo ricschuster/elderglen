@@ -95,7 +95,7 @@ import {
   chestKey,
   chestOpenKey,
   farmDecorKey,
-  lightKey,
+  lightStillKey,
   GARDEN_POT_KEY,
   POND_KEY,
   POND_PIT_KEY,
@@ -269,11 +269,9 @@ export function drawGround(farm: FarmScene): void {
       const img = put(l.x, bottom, farmDecorKey(l.id));
       img.x = (l.x + w / 2) * ts;
       standing(farm, img);
-      // The keepsake and hollow lanterns flicker (ID8c); other decor has no loop, so no-op.
-      startLoop(farm, img, l.id, l.x, l.y, true);
     } else {
-      const img = standing(farm, put(l.x, l.y, lightKey(l.id)));
-      // The fire lights burn all the time, so their loops always play (ID4b).
+      const img = standing(farm, put(l.x, l.y, lightStillKey(l.id)));
+      // Lights flicker all the time, whatever onlyAtNight says: the stills are drawn lit (ID4b, ID8d).
       startLoop(farm, img, l.id, l.x, l.y, true);
     }
   }
