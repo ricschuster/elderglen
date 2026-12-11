@@ -4159,3 +4159,6 @@ true timing, a 1x strip on grass, 10 s) and `art-source/build/review/id8g-flames
 (every frame at 8x, one row per piece, the torch last). One look and fix round: the gourd's mouth
 inside went from `wall` 4 to `wall` 3, as at `wall` 4 the flame hardly stood out from the mouth
 round it.
+
+**Owner look on ID8g (2026-12-10):** the candle flames in the two lamp posts and three lanterns
+are approved. Decor batch 4 is done.
