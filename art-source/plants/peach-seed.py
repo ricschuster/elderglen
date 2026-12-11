@@ -13,6 +13,9 @@
 # leaning in diagonal masses), the outline, the colour maps, the strands and the gum knob of
 # peach.png and peach-fall.png, which are now the source; do not rerun this over them (--out
 # for a trial only).
+# FT5d (note 115, 2026-12-11): peach.png and peach-fall.png (and their -mass, -wood layers)
+# are now FT5d's low, wide, spreading crown on a short vase trunk, at mass level; this seed's
+# tall narrow crown and its stamps/peach.list no longer match them.
 # It refuses to write over plants/peach.png (the PNG is the source once a later pass edits it)
 # unless --force; with --out <path> it writes a trial elsewhere (layers and fruit beside it).
 #

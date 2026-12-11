@@ -36,7 +36,7 @@ FRUIT_SPOTS = {  # as each species' seed
     "apricot": [(32, 26), (4, 26), (14, 7)],  # moved onto lit leaves in FT2b
     "cherry": [(30, 26), (19, 8), (19, 39)],  # FT3
     "orange": [(16, 9), (33, 22), (10, 26)],  # FT4
-    "peach": [(24, 7), (11, 25), (30, 38)],  # FT5
+    "peach": [(24, 15), (5, 27), (36, 36)],  # FT5d
 }
 DEFAULT_OUT = {"apricot": os.path.join(SRC, "build", "review", "ft2-apricot.png"),
                "cherry": os.path.join(SRC, "build", "review", "ft3-cherry.png"),
