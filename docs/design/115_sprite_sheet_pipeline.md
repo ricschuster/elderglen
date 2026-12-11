@@ -5451,3 +5451,47 @@ the spots, a `CROP` (y 14 to 72) and shows the orange and peach beside the apple
 
 Review: `art-source/build/review/ft6-pomegranate.png` (`review_ft1.py --species pomegranate
 art-source/build/review/ft6-pomegranate.png`).
+
+## Package FT6b (2026-12-11): pomegranate shape pass
+
+The shape pass on the FT6 pomegranate, shape level only (no single leaves; FT6c draws them),
+judged at 1x beside the approved apple, orange and peach and crop by crop at 8x.
+`art-source/plants/pomegranate.png`, `pomegranate-summer.png` and `pomegranate-fall.png` (and
+their `-mass`, `-wood` layers) are now the source; `pomegranate-seed.py` is frozen (it refuses
+to write over them; `--out` for a trial, `--force` would undo the pass).
+
+**Method:** as FT5b, a scratch copy of the seed with new shading and stems, written once into
+all three pictures, so they share silhouette and trunk exactly. Silhouette unchanged: 63 px
+(y 17 to 79), x 1 to 46, no outline run of four or more.
+
+**Crown:** the gloss tips are gone (the even speckle at 1x). In their place small lumps of
+about 4 px, each lit on its upper left and shaded on its lower right, with darker gaps between,
+the bright step only on the lit side of the crown; then an orphan sweep. Each clump is now
+shaded more by its mass (0.48) and less by the whole mound (0.22), so the five masses read as
+lumps of one shrub. Far side seams deeper (`2` and under) except the top mass's (softer) and
+the left mass's (soft, no dark strokes at 8x).
+
+**Colour:** summer to a deeper warm yellow green with dark gaps: steps 2 to 6 on `meadow` 0,
+`meadow` 1, `leaf` 4, `leaf` 4, `leaf` 5 (on `home-summer` `meadow` 0 and 1 are warm dark
+greens, not khaki; `leaf` 6, the pale sage, dropped). Spring's step 6 to `turf` 4 (the large
+`turf` 5 crest read lime). At 1x spring reads brighter and purer, summer deeper and yellower.
+Fall map unchanged: with the lumps it shows `amber` 1 and 2 gaps under the gold.
+
+**Stems:** each bows a little (the middle one swings right then back left) and tapers from
+about 2.5 to 1.5 px radius; the bark ribs are softer (groove -0.9, ridge +0.4), broken by
+noise and stepped every five rows, so they twist without stripes at 1x. A short sucker leaves
+the base on the left with a three leaf tuft.
+
+**Fruit:** spots unchanged, (18, 21), (32, 45), (9, 42), on lit lumps (zones 5.6, 4.7, 5.5);
+the fruit's crown reads at 1x; `review_ft1.py` unchanged.
+
+**Judgement calls:** the masses' parting is a broken one pixel dark line under the top mass
+(kept: it reads as the parting, not a stroke). The sucker is small at 1x (a green fleck at the
+foot); kept, as it reads at 4x. One fix round (a first smooth draft read as plastic).
+
+**Left over for FT6c:** the hand leaves on these lumps (the FT6 stamps are the library;
+`stamps/pomegranate.list` is stale, the FT6 crown); the game does not yet pick a `-summer`
+sibling (as the peach and orange).
+
+Review: `art-source/build/review/ft6b-pomegranate.png` (`review_ft1.py --species pomegranate
+art-source/build/review/ft6b-pomegranate.png`).
