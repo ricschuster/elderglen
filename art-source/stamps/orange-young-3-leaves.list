@@ -1,0 +1,141 @@
+# Orange young stage 3 crown, hand placed leaves (Package YT5, note 115, 2026-12-12).
+# Read by art-source/plants/orange-young-seed.py through leaves_hand.py's read_list and compose,
+# on a base holding the YT1 silhouette (a round dark ball) and the YT5 wood. The library is the
+# grown orange's (orange-leaves.list, the apple's library), so the young crown's leaves are the
+# grown tree's leaves; the placements start from the apple's young crown (the same size and a
+# dense overlapping crown) and are moved to the orange's two top and two low lumps by hand:
+# "<leaf> <cx> <cy> <tone>" in the 48 by 56 cell, back first, front last. Tones D (1, 2, 3),
+# S (2, 3, 4), M (2, 4, 5), L (3, 4, 5), B (4, 5, 6) as `leaf` steps, written in the orange's
+# darker greens (GREEN_BY). "tip <x> <y>" a one pixel spike past the rim.
+
+leaf u
+.h.
+.hm
+hmm
+hmo
+.mo
+.o.
+
+leaf ur
+....hh
+..hhm.
+.hmmo.
+mmmo..
+mo....
+
+leaf r
+..hhh..
+mmmmmhh
+.oooom.
+
+leaf dr
+hhh...
+mmmh..
+.ommm.
+..oomm
+....om
+
+leaf d
+hm.
+hmm
+hmo
+mmo
+.mo
+.o.
+
+leaf dl
+...hhh
+..hmmm
+.mmmo.
+mmoo..
+mo....
+
+leaf l
+..hhh..
+hhmmmmm
+.moooo.
+
+leaf ul
+hh....
+.mhh..
+.ommh.
+..ommm
+....om
+
+leaf s
+.hh
+hmm
+mo.
+
+
+# ---- back layer: deep leaves, the shaded body
+u 19 8 D
+ur 28 9 D
+u 23 11 D
+ul 14 14 D
+u 32 13 D
+r 36 16 D
+l 12 18 D
+d 19 18 D
+d 28 19 D
+dl 13 23 D
+d 22 24 D
+dr 33 23 D
+d 15 29 D
+d 33 29 D
+
+# ---- rim: along the outward normal, lit upper left, deep below
+ul 17 7 M
+u 20 6 M
+u 24 7 M
+ur 29 7 S
+ur 33 9 S
+r 37 13 S
+r 38 17 D
+dr 37 21 D
+dr 35 25 D
+ul 12 12 M
+l 10 15 M
+l 10 20 S
+dl 11 25 S
+dl 13 31 D
+d 16 32 D
+d 32 32 D
+dr 35 31 D
+dl 21 27 D
+
+# ---- middle: shade and mid leaves per mass
+ur 27 12 S
+ul 18 12 M
+dr 30 18 S
+dl 16 20 S
+d 25 21 S
+r 34 20 S
+u 13 28 M
+ur 32 27 S
+
+# ---- pockets: shade and mid leaves in the flat dark pockets
+r 14 17 S
+s 24 17 S
+r 25 17 M
+l 35 18 S
+dr 36 23 S
+dl 18 24 M
+d 16 25 S
+s 19 26 S
+d 27 25 S
+s 13 10 M
+
+# ---- front: lit leaves on the upper left of each mass
+ul 18 8 L
+u 21 9 L
+ur 28 8 L
+ul 12 14 L
+u 22 14 L
+s 20 14 L
+ur 32 14 L
+ul 13 22 L
+u 21 21 L
+ur 30 22 M
+s 13 28 L
+s 32 28 L
