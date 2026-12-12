@@ -457,7 +457,7 @@ export function ensureFurnitureBox(
   ctx.fillStyle = def.color;
   ctx.fillRect(0, 0, W, H);
   if ((def.turns ?? 0) > 0) {
-    ctx.fillStyle = shade(def.color, 0.65);
+    ctx.fillStyle = shade(def.color, 0.55);
     const face = TURN_FACING[rot % 4];
     if (face === "down") ctx.fillRect(0, H - 3, W, 3);
     else if (face === "up") ctx.fillRect(0, 0, W, 3);

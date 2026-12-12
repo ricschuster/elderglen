@@ -133,6 +133,14 @@ sets the anchor from the faced tile. A guest's `home-place` intent may carry `fa
 Drawing, rotate input and the overlap check against the floor in `Furniture.load` (it checks piece
 overlap only, as it has no map) are left to F2.
 
+F2 (2026-12-12): placed pieces draw as a placeholder block over the whole turned footprint (def colour, 1 px
+outline, a 3 px darker strip on the facing side; rugs flat at decal depth, other pieces sorted by their bottom
+row). The turn is the rules' `rot`, clockwise from the front: 0 faces down (south), 1 left, 2 up, 3 right
+(`TURN_FACING`; a 2 turn piece uses 0 and 1). Q (`rotate`) or the touch Turn button steps the held piece
+(`nextTurn`), the aim highlight becomes the whole footprint (green fits, red not), and `rot` rides the use
+context and the `home-place` intent. Renovation refund, bed move and divorce checks test every footprint tile.
+Look: `scripts/playtest/furniture-look.mjs` writes `art-source/build/review/furniture-f2.png`.
+
 ## Open
 
 - SC-243 and SC-244: the owner's screenshots of a furnished Stardew house would answer both
