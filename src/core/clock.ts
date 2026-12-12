@@ -33,15 +33,18 @@ export function clockText(minutes: number): string {
   return `${h12}:${String(m).padStart(2, "0")} ${suffix}`;
 }
 
-/** Minutes since midnight when night falls, by season: 8 pm, 8 pm, 7 pm, 6 pm (note 07). */
+/**
+ * Minutes since midnight when night falls, by season: 7 pm, 7 pm, 6 pm, 4 pm (notes 07 and 129).
+ * The fade starts an hour before this (18:00, 18:00, 17:00, 15:00), as Stardew's measured curve.
+ */
 export const NIGHTFALL: Record<string, number> = {
-  spring: 20 * 60,
-  summer: 20 * 60,
-  fall: 19 * 60,
-  winter: 18 * 60,
+  spring: 19 * 60,
+  summer: 19 * 60,
+  fall: 18 * 60,
+  winter: 16 * 60,
 };
 
-/** Minutes over which the light fades, ending at nightfall plus this much. */
+/** Minutes over which `darkness` (audio, windows, lamps) fades in from the fade start. */
 export const DUSK_MINUTES = 90;
 
 /** How dark it is outdoors, 0 (day) to 1 (full night), fading in from an hour before nightfall. */
@@ -54,31 +57,94 @@ export function darkness(season: string, minutes: number): number {
 /** Night colour at full night: red, green and blue keep this much of day (note 129, ruling 3, F wine lean). Placeholders. */
 export const NIGHT_MULT: readonly [number, number, number] = [0.13, 0.09, 0.3];
 
+/** Night colour at full night while it rains outdoors: a lighter, greyer teal (note 129, ruling 8). Placeholders. */
+export const NIGHT_MULT_RAIN: readonly [number, number, number] = [
+  0.18, 0.22, 0.32,
+];
+
+/** Night colour at full night indoors: a blue violet (note 131, ruling 2). Placeholders. */
+export const NIGHT_MULT_INDOORS: readonly [number, number, number] = [
+  0.37, 0.1, 1.0,
+];
+
+/**
+ * The rainy day cast, outdoors only (note 129, ruling 9): each channel is scaled and offset,
+ * out = in * scale + offset, with offset in 0..255 units (Stardew's measured rain day, placeholders).
+ */
+export const RAIN_CAST = {
+  scale: [0.73, 0.79, 0.78],
+  offset: [-29, -3, 52],
+} as const;
+
 /** The constant night depth on a mine floor (note 129 step 6, placeholder, an owner-look item). */
 export const MINE_DEPTH = 0.55;
 
+/** Minutes from the fade start to full night outdoors (Stardew, measured, note 129 ruling 4). */
+export const FULL_DARK_MINUTES = 285;
+
+/** Minutes from the fade start to full night indoors (note 131, ruling 1). */
+export const INDOOR_FADE_MINUTES = 120;
+
 /**
- * How deep the night is, 0 (day) to 1 (02:00): nothing until an hour before nightfall,
- * a smooth rise to 0.6 an hour after it, then a straight climb to the day's end (note 129).
+ * How deep the night is outdoors, 0 (day) to 1: nothing until an hour before nightfall (the
+ * fade start), a smooth rise to 1 over `FULL_DARK_MINUTES`, then flat to the day's end (note 129).
  */
 export function nightDepth(season: string, minutes: number): number {
   const fall = NIGHTFALL[season] ?? NIGHTFALL.spring!;
-  const start = fall - 60;
-  const mid = fall + 60;
-  if (minutes <= start) return 0;
-  if (minutes < mid) {
-    const t = (minutes - start) / (mid - start);
-    return 0.6 * t * t * (3 - 2 * t);
-  }
-  return Math.min(0.6 + (0.4 * (minutes - mid)) / (DAY_END - mid), 1);
+  const t = Math.min(
+    Math.max((minutes - (fall - 60)) / FULL_DARK_MINUTES, 0),
+    1,
+  );
+  return t * t * (3 - 2 * t);
+}
+
+/**
+ * How deep the night is inside a room: 0 until the outdoor fade starts, a straight rise to 1
+ * two hours later, then flat (note 131, ruling 1).
+ */
+export function darknessIndoors(season: string, minutes: number): number {
+  const fall = NIGHTFALL[season] ?? NIGHTFALL.spring!;
+  return Math.min(
+    Math.max((minutes - (fall - 60)) / INDOOR_FADE_MINUTES, 0),
+    1,
+  );
 }
 
 /** The per-channel multiplier (red, green, blue) for a night depth: `1 - d * (1 - m)`. */
-export function nightTint(depth: number): [number, number, number] {
+export function nightTint(
+  depth: number,
+  mult: readonly [number, number, number] = NIGHT_MULT,
+): [number, number, number] {
   const d = Math.min(Math.max(depth, 0), 1);
-  return [
-    1 - d * (1 - NIGHT_MULT[0]),
-    1 - d * (1 - NIGHT_MULT[1]),
-    1 - d * (1 - NIGHT_MULT[2]),
+  return [1 - d * (1 - mult[0]), 1 - d * (1 - mult[1]), 1 - d * (1 - mult[2])];
+}
+
+/** The night colour multiplier for a depth: rain colour while it rains outdoors, else the clear one. */
+export function outdoorNightTint(
+  depth: number,
+  raining: boolean,
+): [number, number, number] {
+  return nightTint(depth, raining ? NIGHT_MULT_RAIN : NIGHT_MULT);
+}
+
+/**
+ * The rain cast as two full-view layers: a multiply colour and an additive colour (0..255 each).
+ * Scale and offset are not a plain multiply, so the negative offsets (red, green) are folded into
+ * the multiply as if at mid brightness (about 0.6 of full), and only the positive blue offset is added.
+ */
+export function rainLayers(): {
+  mul: [number, number, number];
+  add: [number, number, number];
+} {
+  const mid = 0.6 * 255;
+  const mul = RAIN_CAST.scale.map((s, i) => {
+    const o = RAIN_CAST.offset[i]!;
+    return Math.min(Math.max(s + Math.min(o, 0) / mid, 0), 1);
+  }) as [number, number, number];
+  const add = RAIN_CAST.offset.map((o) => Math.max(o, 0)) as [
+    number,
+    number,
+    number,
   ];
+  return { mul, add };
 }

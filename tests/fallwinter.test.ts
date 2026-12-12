@@ -28,13 +28,13 @@ describe("the four seasons", () => {
   });
 
   it("falls dark earlier each season, with no darkness by day", () => {
-    expect(NIGHTFALL.fall).toBe(19 * 60);
-    expect(NIGHTFALL.winter).toBe(18 * 60);
+    expect(NIGHTFALL.fall).toBe(18 * 60);
+    expect(NIGHTFALL.winter).toBe(16 * 60);
     expect(darkness("spring", 12 * 60)).toBe(0);
     expect(darkness("winter", 18 * 60)).toBeGreaterThan(
       darkness("spring", 18 * 60),
     );
-    expect(darkness("winter", 20 * 60)).toBe(1);
+    expect(darkness("winter", 17 * 60)).toBe(1);
   });
 
   it("snows in winter and never rains", () => {

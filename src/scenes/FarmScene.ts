@@ -62,7 +62,17 @@ import {
 import { pendingChoice } from "../core/professions";
 import { eat, unbuiltDoor, type Outcome } from "../core/actions";
 import { dateOf } from "../core/calendar";
-import { darkness, MINE_DEPTH, nightDepth, nightTint } from "../core/clock";
+import {
+  darkness,
+  darknessIndoors,
+  MINE_DEPTH,
+  NIGHT_MULT_INDOORS,
+  nightDepth,
+  nightTint,
+  outdoorNightTint,
+  rainLayers,
+} from "../core/clock";
+import { isRaining } from "../core/weather";
 import {
   festivalOfMap,
   festivalDayToday,
@@ -553,6 +563,9 @@ export class FarmScene extends Phaser.Scene {
   trackerGfx!: Phaser.GameObjects.Graphics;
   /** Dusk over the farm: fades in toward nightfall, which moves by season. */
   private night!: Phaser.GameObjects.RenderTexture;
+  /** The rain cast layers (note 129 ruling 9): a multiply and an additive full-view rectangle. */
+  private rainMul?: Phaser.GameObjects.Rectangle;
+  private rainAdd?: Phaser.GameObjects.Rectangle;
   map!: FarmMap;
   /** The building tier the map was loaded at: the house rooms built so far. */
   private tier = 0;
@@ -984,6 +997,26 @@ export class FarmScene extends Phaser.Scene {
       .setVisible(false)
       .setDepth(DEPTH.night);
     world.push(this.night);
+    {
+      const { mul, add } = rainLayers();
+      const hex = (c: number[]) => (c[0]! << 16) | (c[1]! << 8) | c[2]!;
+      const layer = (c: number[], mode: number, depth: number) => {
+        const r = this.add
+          .rectangle(0, 0, 16, 16, hex(c))
+          .setOrigin(0)
+          .setBlendMode(mode)
+          .setVisible(false)
+          .setDepth(depth);
+        world.push(r);
+        return r;
+      };
+      this.rainMul = layer(
+        mul.map((m) => Math.round(255 * m)),
+        Phaser.BlendModes.MULTIPLY,
+        DEPTH.night - 2,
+      );
+      this.rainAdd = layer(add, Phaser.BlendModes.ADD, DEPTH.night - 1);
+    }
     this.halos = [];
     this.poolStamp = undefined;
 
@@ -3906,12 +3939,15 @@ export class FarmScene extends Phaser.Scene {
       this.render();
     this.lampsWereOn = on;
     const maze = festivalOfMap(this.mapId)?.activity === "maze";
-    const depth =
-      this.outdoorSoil || maze
-        ? nightDepth(dateOf(clock.day).season, clock.minutes)
-        : this.floor !== undefined
-          ? MINE_DEPTH
-          : 0;
+    const season = dateOf(clock.day).season;
+    const outdoors = this.outdoorSoil || maze;
+    const raining = outdoors && isRaining(this.state.weather);
+    const depth = outdoors
+      ? nightDepth(season, clock.minutes)
+      : this.floor !== undefined
+        ? MINE_DEPTH
+        : darknessIndoors(season, clock.minutes);
+    this.drawRainCast(raining);
     if (depth <= 0) {
       this.night.setVisible(false);
       for (const h of this.halos) h.setVisible(false);
@@ -3927,7 +3963,11 @@ export class FarmScene extends Phaser.Scene {
     const ox = Math.floor(view.x) - 1;
     const oy = Math.floor(view.y) - 1;
     this.night.setPosition(ox, oy).setVisible(true);
-    const [r, g, b] = nightTint(depth);
+    const [r, g, b] = outdoors
+      ? outdoorNightTint(depth, raining)
+      : this.floor !== undefined
+        ? nightTint(depth)
+        : nightTint(depth, NIGHT_MULT_INDOORS);
     this.night.fill(
       (Math.round(255 * r) << 16) |
         (Math.round(255 * g) << 8) |
@@ -3950,7 +3990,26 @@ export class FarmScene extends Phaser.Scene {
     this.drawHalos(depth, ts);
   }
 
-  /** True when placed lamps burn: dusk or later outdoors, and always indoors (mines are handled by the rule). */
+  /** The rainy day cast over the outdoor view (note 129 ruling 9): a multiply and an additive layer under the night. */
+  private drawRainCast(on: boolean): void {
+    const mul = this.rainMul;
+    const add = this.rainAdd;
+    if (!mul || !add) return;
+    if (!on) {
+      mul.setVisible(false);
+      add.setVisible(false);
+      return;
+    }
+    const view = this.cameras.main.worldView;
+    const w = Math.ceil(view.width) + 2;
+    const h = Math.ceil(view.height) + 2;
+    for (const r of [mul, add])
+      r.setPosition(Math.floor(view.x) - 1, Math.floor(view.y) - 1)
+        .setSize(w, h)
+        .setVisible(true);
+  }
+
+  /** True when placed lamps burn: dusk or later outdoors, and always indoors (they light themselves, note 131 ruling 3; the indoor dark map fades their pools in). */
   lampsOn(): boolean {
     const clock = this.state.day.clock;
     return (

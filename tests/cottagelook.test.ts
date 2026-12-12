@@ -105,7 +105,7 @@ describe("chimney smoke", () => {
 
 describe("lit windows", () => {
   it("are dark by day and until the dusk wash begins", () => {
-    for (const m of [6 * 60, 12 * 60, 18 * 60, 19 * 60])
+    for (const m of [6 * 60, 12 * 60, 17 * 60, 18 * 60])
       expect(windowGlow(darkness("spring", m))).toBe(0);
     expect(windowGlow(0)).toBe(0);
     expect(windowGlow(WINDOW_GLOW.from)).toBe(0);
@@ -125,10 +125,10 @@ describe("lit windows", () => {
     expect(windowGlow(1)).toBe(1);
   });
 
-  it("follow the dusk wash by the clock: lit by 20:00, full at night", () => {
-    expect(windowGlow(darkness("spring", 19 * 60 + 15))).toBeGreaterThan(0);
-    expect(windowGlow(darkness("spring", 20 * 60))).toBeGreaterThan(0.4);
-    expect(windowGlow(darkness("spring", 21 * 60 + 30))).toBe(1);
+  it("follow the dusk wash by the clock: lit by 18:30, full at night", () => {
+    expect(windowGlow(darkness("spring", 18 * 60 + 15))).toBeGreaterThan(0);
+    expect(windowGlow(darkness("spring", 18 * 60 + 30))).toBeGreaterThan(0.4);
+    expect(windowGlow(darkness("spring", 19 * 60 + 30))).toBe(1);
     expect(windowGlow(darkness("spring", 25 * 60))).toBe(1);
   });
 });

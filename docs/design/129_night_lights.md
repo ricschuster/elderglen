@@ -60,8 +60,7 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    02:00. Measured in the owner's game in all four seasons (SC-246, note 131). First ruled
    "deepens until 02:00" from the owner's night screenshots, which only showed it still
    deepening at 22:00; the all-day runs show it stops. Considered: Stardew's start with the
-   deepening to 02:00; keeping our older nightfall times. **Build pending** (see Build
-   outline, item 2).
+   deepening to 02:00; keeping our older nightfall times. Built (see Built).
 5. **By day:** lamp posts and lanterns are unlit by day and light at dusk (`onlyAtNight` true,
    and read). They need an unlit picture each.
 6. **Fires by hand (Stardew).** Campfires and braziers are placed unlit; using one lights it
@@ -75,7 +74,7 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    lean F, blended in while it rains (SC-247, `rain-night-stardew.png` in the review folder).
    Placeholder `NIGHT_MULT_RAIN` about 0.18, 0.22 and 0.32 of day, tuned in game. Pools keep
    their size; Stardew's weaker pools in rain are not copied unless they look wrong in game.
-   Considered: the same night as a clear day. **Build pending.**
+   Considered: the same night as a clear day. Built (see Built).
 9. **Rain by day: Stardew's grey-blue cast (Stardew; added 2026-12-12).** While it rains the
    whole outdoor view takes a grey-blue cast from morning to dusk, at Stardew's measured
    strength (SC-248): each channel scaled and offset, about red x 0.73 - 29, green x 0.79 - 3,
@@ -83,7 +82,7 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    The rain night colour (ruling 8) sits on top of it after dusk, as Stardew's night ratios
    were measured against its rainy day. Indoors and the mines take no rain cast. Chosen from
    `rain-day-mock.png` (our farm at none, half and Stardew strength). Considered: half
-   strength; no tint by day. **Build pending.**
+   strength; no tint by day. Built (see Built).
 
 ## Build outline (built 2026-12-12, see Built)
 
@@ -94,7 +93,7 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    blend is picked from the mock. Replaces the `night` rectangle and `paintGlow`.
 2. **Curve.** `darkness()` returns a value that keeps rising to 02:00; the night colour per
    step is a small table (placeholder numbers in `docs/design/07_tuning_numbers.md`).
-   Pending after the ruling 4 change: the fade start per season becomes 18:00, 18:00, 17:00,
+   Built after the ruling 4 change: the fade start per season becomes 18:00, 18:00, 17:00,
    15:00 (`NIGHTFALL` moves to one hour later than that, as `darkness()` and `nightDepth()`
    start an hour before it), and `nightDepth` rises to 1 over about 285 minutes, then holds.
 3. **Radius.** A light's `radius` is the outer edge of its fade; full lift inside about a third
@@ -130,3 +129,14 @@ Rulings 5 and 6 and the unlit pictures followed the same day (bullets below).
 - NL5 halo check: `HALO_HEADS` offsets for the three lanterns fixed from the real pictures (keepsake also needs a 3 px left shift, `dx`). Look sheet `art-source/build/review/nl5-lit-state.png`.
 - Follow-up: guests cannot light or put out a fire (the guest action path has no intent kind for it, and a new kind is out of scope). Follow-up: the shot script's day crop of the gourd lantern is hidden by the horse naming screen on day one.
 - Left: the mine darkness (`MINE_DEPTH` 0.55, not rendered yet), colour tuning in game, guest fire toggle, the look script's horse screen.
+
+## Built (N1, 2026-12-12)
+
+- Ruling 4: `NIGHTFALL` is 19:00, 19:00, 18:00, 16:00 (fade start 18:00, 18:00, 17:00, 15:00);
+  `nightDepth` eases to 1 at start plus 285 minutes, then holds flat. `darkness()` keeps its 90
+  minute fade from the new start (audio, windows, lamps follow). Fishing keeps its own old
+  night times (`FISH_NIGHTFALL`).
+- Ruling 8: `NIGHT_MULT_RAIN` (0.18, 0.22, 0.32) replaces `NIGHT_MULT` while it rains outdoors.
+- Ruling 9: `RAIN_CAST` in `clock.ts`, drawn outdoors only as two full-view layers under the dark: a
+  multiply (the scales, with the small negative red and green offsets folded in at mid
+  brightness) and an additive blue lift of 52. An approximation of scale and offset.

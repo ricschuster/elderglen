@@ -79,3 +79,11 @@ winter), a rainy day.
 3. Lamps and hearths from note 130 F5 feed the same light map (`isLitNow` indoors).
 4. Window light (ruling 4): a soft day patch under each window piece and wall window, faded
    out by the same indoor value.
+
+## Built (N1, 2026-12-12)
+
+Items 1 to 3. `darknessIndoors()` and `NIGHT_MULT_INDOORS` (0.37, 0.10, 1.0) are in `clock.ts`.
+`drawGlow` draws the light map on interior maps (not mines, which keep `MINE_DEPTH` and the
+outdoor colour) with the indoor depth and colour. `lampsOn()` stays true indoors: lamps always
+burn and the dark map, which is hidden at depth 0, fades their pools in. Item 4 (window shafts)
+is not built.
