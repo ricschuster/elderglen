@@ -33,6 +33,12 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
   night. Town street lamps are unlit by day and lit at night.
 - **Campfires and braziers are placed unlit** and the player lights them. The torch is lit.
 - **Mines:** near black away from the lights, with soft yellow green pools.
+- **Rain (added 2026-12-12, SC-247, Claude's run in the owner's game):** a rainy spring day
+  starts and finishes its fade at the same times as a clear one (about 18:00 to 23:00), but
+  the night is a different colour: open ground keeps about 0.0, 0.28 and 0.8 of its rainy
+  day red, green and blue, a lighter grey teal, where the clear night goes to about 0.0, 0.0
+  and 1.0, a deep blue violet. Light pools look weaker in the rain. Our night ignores rain;
+  open below.
 
 ## Rulings (owner, 2026-12-12)
 
@@ -48,9 +54,14 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    our farm at 3x beside the Stardew shots. **Owner picked F, dark with a wine lean:** at full night
    red, green and blue fall to about 0.13, 0.09 and 0.30 of day (multiply), so the shade bends plum
    and brown and the warm pools sit in it. D, E and F look close in a still; tune in game.
-4. **Darkness curve: deepens until 02:00 (Stardew).** Slight at the season's nightfall, strong
-   about three hours later, darkest at 02:00. Nightfall still moves with the season
-   (`NIGHTFALL` in `src/core/clock.ts`).
+4. **Darkness curve: Stardew's times, then flat (Stardew; changed 2026-12-12).** The fade
+   starts at 18:00 in spring and summer, 17:00 in fall and 15:00 in winter, rises over about
+   4 hours 45 minutes (full dark about 22:45, 22:45, 21:45 and 19:45), then holds flat to
+   02:00. Measured in the owner's game in all four seasons (SC-246, note 131). First ruled
+   "deepens until 02:00" from the owner's night screenshots, which only showed it still
+   deepening at 22:00; the all-day runs show it stops. Considered: Stardew's start with the
+   deepening to 02:00; keeping our older nightfall times. **Build pending** (see Build
+   outline, item 2).
 5. **By day:** lamp posts and lanterns are unlit by day and light at dusk (`onlyAtNight` true,
    and read). They need an unlit picture each.
 6. **Fires by hand (Stardew).** Campfires and braziers are placed unlit; using one lights it
@@ -59,6 +70,12 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    picture each.
 7. **Pool size: Stardew size** (owner, from `nl2-pool-size.png`). About twice our data radii:
    torch 6, campfire and braziers 8, lamp post 12, worn ring 10 tiles (placeholders).
+8. **Rain at night: its own colour (Stardew; added 2026-12-12).** On a rainy day the fade
+   keeps the same times, but the night colour is a lighter, greyer teal than the clear wine
+   lean F, blended in while it rains (SC-247, `rain-night-stardew.png` in the review folder).
+   Placeholder `NIGHT_MULT_RAIN` about 0.18, 0.22 and 0.32 of day, tuned in game. Pools keep
+   their size; Stardew's weaker pools in rain are not copied unless they look wrong in game.
+   Considered: the same night as a clear day. **Build pending.**
 
 ## Build outline (built 2026-12-12, see Built)
 
@@ -69,6 +86,9 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    blend is picked from the mock. Replaces the `night` rectangle and `paintGlow`.
 2. **Curve.** `darkness()` returns a value that keeps rising to 02:00; the night colour per
    step is a small table (placeholder numbers in `docs/design/07_tuning_numbers.md`).
+   Pending after the ruling 4 change: the fade start per season becomes 18:00, 18:00, 17:00,
+   15:00 (`NIGHTFALL` moves to one hour later than that, as `darkness()` and `nightDepth()`
+   start an hour before it), and `nightDepth` rises to 1 over about 285 minutes, then holds.
 3. **Radius.** A light's `radius` is the outer edge of its fade; full lift inside about a third
    of it. The `radius` values in `placeables.json` and the worn ring double (ruling 7).
 4. **Halo.** A small soft sprite above the dark at the lamp's head, for lamp posts and
