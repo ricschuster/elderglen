@@ -1,0 +1,53 @@
+import { describe, expect, it } from "vitest";
+import { FRUIT_TREES, MAX_FRUIT } from "../src/core/fruittrees";
+import {
+  FRUIT_SPOTS,
+  fruitOnKey,
+  fruitSpots,
+  fruitTreeGrownKey,
+  teaBushKey,
+} from "../src/core/fruittreeart";
+
+describe("fruit tree art keys", () => {
+  it("has spots for every species, at least MAX_FRUIT each", () => {
+    for (const t of FRUIT_TREES)
+      expect(FRUIT_SPOTS[t.id]?.length ?? 0).toBeGreaterThanOrEqual(MAX_FRUIT);
+  });
+
+  it("gives the first n spots, capped at MAX_FRUIT", () => {
+    expect(fruitSpots("apple", 0)).toEqual([]);
+    expect(fruitSpots("apple", 2)).toEqual([
+      [31, 18],
+      [7, 20],
+    ]);
+    expect(fruitSpots("apple", 9)).toHaveLength(MAX_FRUIT);
+    expect(fruitSpots("nope", 2)).toEqual([]);
+  });
+
+  it("names the grown picture by species and season", () => {
+    expect(fruitTreeGrownKey("cherry", "spring", 0)).toBe(
+      "tree-fruit-cherry-grown-spring",
+    );
+    expect(fruitOnKey("peach", "fall")).toBe("fruit-on-peach-fall");
+  });
+
+  it("draws the orange in summer without blossom only when it bears", () => {
+    expect(fruitTreeGrownKey("orange", "summer", 1)).toBe(
+      "tree-fruit-orange-plain-summer",
+    );
+    expect(fruitTreeGrownKey("orange", "summer", 0)).toBe(
+      "tree-fruit-orange-grown-summer",
+    );
+    expect(fruitTreeGrownKey("orange", "fall", 2)).toBe(
+      "tree-fruit-orange-grown-fall",
+    );
+  });
+
+  it("draws the bearing tea bush only when grown with leaves", () => {
+    expect(teaBushKey(0, 0, "spring")).toBe("tea-bush-0-spring");
+    expect(teaBushKey(1, 0, "summer")).toBe("tea-bush-1-summer");
+    expect(teaBushKey(2, 0, "fall")).toBe("tea-bush-2-fall");
+    expect(teaBushKey(2, 3, "fall")).toBe("tea-bush-bearing-fall");
+    expect(teaBushKey(1, 3, "fall")).toBe("tea-bush-1-fall");
+  });
+});

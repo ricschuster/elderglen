@@ -1,0 +1,15 @@
+{
+  "cell": [16, 32],
+  "names": [
+    "tea-bush-0-winter",
+    "tea-bush-1-winter",
+    "tea-bush-2-winter",
+    "tea-bush-bearing-winter"
+  ],
+  "anchors": {
+    "tea-bush-0-winter": [8, 31],
+    "tea-bush-1-winter": [8, 31],
+    "tea-bush-2-winter": [8, 31],
+    "tea-bush-bearing-winter": [8, 31]
+  }
+}

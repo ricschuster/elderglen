@@ -1,0 +1,19 @@
+{
+  "cell": [7, 7],
+  "names": [
+    "fruit-on-apple-fall",
+    "fruit-on-apricot-fall",
+    "fruit-on-cherry-fall",
+    "fruit-on-orange-fall",
+    "fruit-on-peach-fall",
+    "fruit-on-pomegranate-fall"
+  ],
+  "anchors": {
+    "fruit-on-apple-fall": [0, 0],
+    "fruit-on-apricot-fall": [1, 1],
+    "fruit-on-cherry-fall": [0, 0],
+    "fruit-on-orange-fall": [0, 0],
+    "fruit-on-peach-fall": [0, 1],
+    "fruit-on-pomegranate-fall": [0, 0]
+  }
+}

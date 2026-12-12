@@ -39,10 +39,12 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   the plain crown), always from plants/orange.png; a sheet of
                                   its own so the trees sheet's layout stays as it is. No gust
                                   parts yet: the fruit trees do not sway
-  art/objects/fruit-tea-spring    fruit-on-<species>-spring (the six single fruits, anchored at
-                                  the bottom centre) and tea-bush-<0|1|2|bearing>-spring (TB1,
-                                  16 by 32, anchored at the foot (8, 31)); the tea bush has one
-                                  look all year, still written per season like everything else
+  art/objects/fruit-on-spring     fruit-on-<species>-spring, the six single fruits in 7 by 7
+                                  cells, each anchored at its picture's top left (the game
+                                  hangs it at the tree's fruit spot)
+  art/objects/tea-bush-spring     tea-bush-<0|1|2|bearing>-spring (TB1), 16 by 32 cells anchored
+                                  at the foot (8, 31); the bush has one look all year, still
+                                  written per season like everything else
   art/trees/young-spring.png      tree-<kind>-<seed|sprout|sapling|bush>-spring (note 119
                                   step 12.9): the young stages 1 to 4 of the four trees,
                                   28 by 40 cells, each picture bottom centre, anchored there;
@@ -1080,14 +1082,16 @@ def export(pal):
         young.append((key, src, (w // 2, h - 1)))
     objects("trees", "young-spring", young, pal)
     objects("trees", "fruit-trees-spring", FRUIT_TREES, pal, shared=FRUIT_SHARED)
-    small = []
-    for key, src in ([(f"fruit-on-{sp}-spring", f"plants/fruit-on-{sp}.png")
-                      for sp in FRUIT_SPECIES]
-                     + [(f"tea-bush-{n}-spring", f"plants/tea-bush-{n}.png")
-                        for n in TEA_STAGES]):
-        h, w = px.read_indexed(source(src)).shape
-        small.append((key, src, (w // 2, h - 1)))
-    objects("objects", "fruit-tea-spring", small, pal)
+    # The fruits anchor at their picture's top left (the game places them by the tree's
+    # fruit spots); the tea bush at its foot.
+    objects("objects", "fruit-on-spring",
+            [(f"fruit-on-{sp}-spring", f"plants/fruit-on-{sp}.png", (0, 0))
+             for sp in FRUIT_SPECIES], pal)
+    tea = []
+    for n in TEA_STAGES:
+        h, w = px.read_indexed(source(f"plants/tea-bush-{n}.png")).shape
+        tea.append((f"tea-bush-{n}-spring", f"plants/tea-bush-{n}.png", (w // 2, h - 1)))
+    objects("objects", "tea-bush-spring", tea, pal)
     objects("buildings", "buildings-spring", BUILDINGS, pal)
     objects("buildings", "greenhouse-spring", GREENHOUSE, pal)
     objects("buildings", "mill-wheel-spring", WHEEL, pal)

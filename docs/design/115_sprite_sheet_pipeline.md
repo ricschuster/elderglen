@@ -5892,3 +5892,31 @@ four at 1x on winter ground; the game's ground shadow under every standing sprit
 
 **Owner look (2026-12-12):** the tea bush approved as drawn, one look for all four seasons
 (no winter picture of its own).
+
+## Package TS1 (2026-12-12): fruit trees and tea bush in game
+
+The approved fruit tree and tea bush art replaces the placeholders. **Sheets** (all four
+seasons, `export_glimpse.py`): `art/trees/fruit-trees-<season>` holds
+`tree-fruit-<species>-grown-<season>` (48 by 80, anchor (24, 79)) through the sibling mechanism
+(`cherry-spring`, `orange-summer`, `peach-summer`, `pomegranate-summer`, and every `-fall` and
+`-winter`), plus `tree-fruit-orange-plain-<season>` (always `orange.png`, the crown without
+blossom). `art/objects/fruit-on-<season>` holds `fruit-on-<species>-<season>` (7 by 7 cells,
+anchored at the picture's top left) and `art/objects/tea-bush-<season>` the four
+`tea-bush-<0|1|2|bearing>-<season>` (16 by 32, foot anchor).
+
+**Draw:** `src/core/fruittreeart.ts` (pure, tested) gives the keys and the fruit spots from
+`review_ft1.py`. A stage 4 fruit tree draws its species picture for the season with the foot
+shadow as before, and one fruit sprite per `t.fruit` at the spots in order. An orange with fruit
+in summer takes the plain key (FT4). The tea bush draws `tea-bush-<stage>` untinted, the
+bearing look when grown with leaves to pick; pots too (`potLook` now carries `leaves`).
+Touch registration, blocking and the tree's touch area are unchanged. Where a sheet is missing
+("Glimpse art off") the old placeholders draw.
+
+**Judgement calls:** a sheet of its own for the fruit trees keeps the trees sheet's layout;
+no `trees-parts` (the fruit trees do not sway, the fruit is separate sprites, and
+`peach-summer` has no gust layers); the greenhouse draws summer looks all year; fruit shows
+whenever `t.fruit > 0`, in any season.
+
+**Follow-ups:** finished young stages 0 to 3 (the `fruit-tree-<n>` placeholders still draw);
+gust sway for fruit trees (parts plus fruit following the crown); a mass layer for
+`peach-summer`.

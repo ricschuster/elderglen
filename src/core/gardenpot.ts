@@ -77,11 +77,11 @@ export type PotLook =
       ripe: boolean;
       regrown: boolean;
     }
-  | { kind: "tea"; age: number };
+  | { kind: "tea"; age: number; leaves: number };
 
 export function potLook(p: PlacedItem): PotLook | undefined {
   const st = stateOf(p);
-  if (st.tea) return { kind: "tea", age: st.tea.age };
+  if (st.tea) return { kind: "tea", age: st.tea.age, leaves: st.tea.leaves };
   const crop = st.plot?.crop;
   if (!crop) return undefined;
   const def = cropById(crop.id);
