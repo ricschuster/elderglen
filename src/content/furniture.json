@@ -172,7 +172,9 @@
     "price": 210,
     "color": "#4f9a52",
     "catalogue": true,
-    "kind": "plant"
+    "kind": "plant",
+    "wall": true,
+    "size": [1, 1]
   },
   {
     "id": "stone-hearth-screen",

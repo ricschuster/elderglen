@@ -464,6 +464,12 @@ export function ensureFurnitureBox(
     else if (face === "left") ctx.fillRect(0, 0, 3, H);
     else ctx.fillRect(W - 3, 0, 3, H);
   }
+  if (def.wall) {
+    // A lighter inner frame so it reads as hung.
+    ctx.strokeStyle = shade(def.color, 1.5);
+    ctx.lineWidth = 2;
+    ctx.strokeRect(3, 3, W - 6, H - 6);
+  }
   ctx.strokeStyle = shade(def.color, 0.45);
   ctx.lineWidth = 1;
   ctx.strokeRect(0.5, 0.5, W - 1, H - 1);

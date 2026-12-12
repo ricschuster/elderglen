@@ -20,6 +20,8 @@ export interface FurnitureDef {
   price: number;
   /** Placeholder colour as `#rrggbb`. */
   color: string;
+  /** A wall piece hangs on the back wall row of a room, never turns and never blocks (note 130 F3). */
+  wall?: boolean;
   /** A rug is walked on and does not block. */
   rug?: boolean;
   /** Sold only at a festival counter, never by the carpenter. */
@@ -104,7 +106,9 @@ export function anchorFromFaced(
 /** True when the piece can take this turn. */
 export function canTurnTo(def: FurnitureDef | undefined, rot: number): boolean {
   return (
-    Number.isInteger(rot) && rot >= 0 && rot < Math.max(def?.turns ?? 0, 1)
+    Number.isInteger(rot) &&
+    rot >= 0 &&
+    rot < (def?.wall ? 1 : Math.max(def?.turns ?? 0, 1))
   );
 }
 
@@ -136,6 +140,8 @@ export class Furniture {
   /** Every covered tile to its piece, one index for pieces and one for rugs (a piece may stand on a rug). */
   private pieceIdx = new Map<string, PlacedFurniture>();
   private rugIdx = new Map<string, PlacedFurniture>();
+  /** Wall pieces on their own layer, so a hung piece never clashes with the floor. */
+  private wallIdx = new Map<string, PlacedFurniture>();
   /** Pieces waiting for room in the backpack after a house upgrade. */
   stash: string[] = [];
 
@@ -145,13 +151,17 @@ export class Furniture {
     );
   }
 
+  private layer(id: string): Map<string, PlacedFurniture> {
+    const def = furnitureById(id);
+    return def?.wall ? this.wallIdx : def?.rug ? this.rugIdx : this.pieceIdx;
+  }
+
   private reindex(): void {
     this.pieceIdx.clear();
     this.rugIdx.clear();
-    for (const p of this.list) {
-      const idx = furnitureById(p.id)?.rug ? this.rugIdx : this.pieceIdx;
-      for (const k of this.covered(p)) idx.set(k, p);
-    }
+    this.wallIdx.clear();
+    for (const p of this.list)
+      for (const k of this.covered(p)) this.layer(p.id).set(k, p);
   }
 
   save(): FurnitureSave {
@@ -193,10 +203,15 @@ export class Furniture {
     for (const p of this.list) if (p.map === map) yield p;
   }
 
-  /** The piece covering a tile (a piece before a rug), with its anchor and turn. */
+  /** The piece covering a tile (a piece, then a wall piece, then a rug), with its anchor and turn. */
   recordAt(map: string, x: number, y: number): PlacedFurniture | undefined {
     const k = key(map, x, y);
-    return this.pieceIdx.get(k) ?? this.rugIdx.get(k);
+    return this.pieceIdx.get(k) ?? this.wallIdx.get(k) ?? this.rugIdx.get(k);
+  }
+
+  /** The wall piece hung on a tile, if any. */
+  wallAt(map: string, x: number, y: number): PlacedFurniture | undefined {
+    return this.wallIdx.get(key(map, x, y));
   }
 
   /** The rug covering a tile, if any. */
@@ -232,9 +247,9 @@ export class Furniture {
   add(map: string, x: number, y: number, id: string, rot = 0): boolean {
     const def = furnitureById(id);
     if (!def) return false;
-    const idx = def.rug ? this.rugIdx : this.pieceIdx;
+    const idx = this.layer(id);
     const p: PlacedFurniture = { map, x, y, id };
-    if (rot) p.rot = rot;
+    if (rot && !def.wall) p.rot = rot;
     if (this.covered(p).some((k) => idx.has(k))) return false;
     this.list.push(p);
     for (const k of this.covered(p)) idx.set(k, p);
@@ -282,6 +297,16 @@ export function canStand(
 ): boolean {
   const def = furnitureById(id);
   const tiles = id ? footprintTiles(x, y, def, rot) : [{ x, y }];
+  // A wall piece hangs on back wall tiles (blocked, with floor below), free of other wall pieces.
+  if (def?.wall)
+    return tiles.every(
+      (t) =>
+        map.isBackWall(t.x, t.y) &&
+        !map.exitAt(t.x, t.y) &&
+        !map.entries.some((e) => e.x === t.x && e.y === t.y) &&
+        !map.serviceAt(t.x, t.y) &&
+        !g.furniture.wallAt(mapId, t.x, t.y),
+    );
   return tiles.every(
     (t) =>
       !map.isBlocked(t.x, t.y) &&

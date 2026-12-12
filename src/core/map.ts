@@ -437,7 +437,14 @@ export class FarmMap {
     readonly litter: Litter = { weeds: [], twigs: [] },
     /** Gated doors: shut until the player's hearts allow (`core/gates.ts`). */
     readonly gates: GateRect[] = [],
+    /** Back wall tiles by cell index: a wall tile of the ground layer with floor directly below (note 130 F3). */
+    private readonly wallRow: boolean[] = [],
   ) {}
+
+  /** True for a back wall tile, where a wall piece may hang. */
+  isBackWall(x: number, y: number): boolean {
+    return this.inside(x, y) && this.wallRow[y * this.width + x] === true;
+  }
 
   /** Whether the horse can be ridden on this map (the map property `rideable`). */
   get rideable(): boolean {
@@ -577,6 +584,16 @@ export class FarmMap {
     const trees: TreeSpot[] = [];
     const rocks: RockSpot[] = [];
     const litter: Litter = { weeds: [], twigs: [] };
+    // Back wall row (note 130 F3): the ground's wall tile (7) with the floor tile (3) directly below.
+    const ground: number[] = new Array<number>(cells).fill(0);
+    for (const layer of layers)
+      if (layerBase(layer.name) === GROUND_LAYER && layer.data)
+        layer.data.forEach((id, i) => {
+          if (id !== 0) ground[i] = id;
+        });
+    const wallRow: boolean[] = ground.map(
+      (id, i) => id === 7 && ground[i + width] === 3,
+    );
     const waterZones: WaterZone[] = [];
     const logs: LogSpot[] = [];
     const gates: GateRect[] = [];
@@ -705,6 +722,7 @@ export class FarmMap {
       traitsOf(json),
       litter,
       gates,
+      wallRow,
     );
   }
 
@@ -749,6 +767,7 @@ export class FarmMap {
       this.traits,
       this.litter,
       this.gates,
+      this.wallRow,
     );
   }
 
@@ -788,6 +807,7 @@ export class FarmMap {
       this.traits,
       this.litter,
       this.gates,
+      this.wallRow,
     );
   }
 
@@ -823,6 +843,7 @@ export class FarmMap {
       this.traits,
       this.litter,
       this.gates,
+      this.wallRow,
     );
   }
 
@@ -868,6 +889,7 @@ export class FarmMap {
       this.traits,
       this.litter,
       this.gates,
+      this.wallRow,
     );
   }
 
@@ -920,6 +942,7 @@ export class FarmMap {
       this.traits,
       this.litter,
       this.gates,
+      this.wallRow,
     );
   }
 

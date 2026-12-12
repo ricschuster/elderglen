@@ -539,3 +539,85 @@ describe("footprint checks beyond the anchor (note 130 F2)", () => {
     );
   });
 });
+
+describe("wall pieces (note 130 F3)", () => {
+  const spots = (() => {
+    const out: { x: number; y: number }[] = [];
+    for (let y = 0; y < room.height; y++)
+      for (let x = 0; x < room.width; x++)
+        if (room.isBackWall(x, y)) out.push({ x, y });
+    return out;
+  })();
+  const wall = spots[0]!;
+  const withPlanter = () => {
+    const g = newGame();
+    g.inventory.add("hanging-planter");
+    g.inventory.add("hanging-planter");
+    return g;
+  };
+
+  it("hangs on a back wall tile and never turns", () => {
+    expect(spots.length).toBeGreaterThan(0);
+    const g = withPlanter();
+    expect(
+      placeFurniture(g, room, "house", wall.x, wall.y, "hanging-planter").ok,
+    ).toBe(true);
+    expect(g.furniture.at("house", wall.x, wall.y)).toBe("hanging-planter");
+    expect(
+      placeFurniture(
+        g,
+        room,
+        "house",
+        spots[1]!.x,
+        spots[1]!.y,
+        "hanging-planter",
+        1,
+      ).ok,
+    ).toBe(false);
+  });
+
+  it("is refused on the floor", () => {
+    const g = withPlanter();
+    expect(
+      placeFurniture(g, room, "house", free.x, free.y, "hanging-planter").ok,
+    ).toBe(false);
+  });
+
+  it("is refused on a wall tile with no floor below", () => {
+    const g = withPlanter();
+    const bad = (() => {
+      for (let y = 0; y < room.height; y++)
+        for (let x = 0; x < room.width; x++)
+          if (room.isBlocked(x, y) && !room.isBackWall(x, y)) return { x, y };
+      throw new Error("none");
+    })();
+    expect(
+      placeFurniture(g, room, "house", bad.x, bad.y, "hanging-planter").ok,
+    ).toBe(false);
+  });
+
+  it("is refused where another hangs, but a floor piece fits below", () => {
+    const g = withPlanter();
+    placeFurniture(g, room, "house", wall.x, wall.y, "hanging-planter");
+    expect(canStand(g, room, "house", wall.x, wall.y, "hanging-planter")).toBe(
+      false,
+    );
+    g.inventory.add("wooden-stool");
+    expect(
+      placeFurniture(g, room, "house", wall.x, wall.y + 1, "wooden-stool").ok,
+    ).toBe(true);
+  });
+
+  it("is picked up by facing the wall tile, and saves", () => {
+    const g = withPlanter();
+    placeFurniture(g, room, "house", wall.x, wall.y, "hanging-planter");
+    const back = deserialize(serialize(g));
+    expect(back.furniture.at("house", wall.x, wall.y)).toBe("hanging-planter");
+    expect(back.furniture.recordAt("house", wall.x, wall.y)?.rot).toBe(
+      undefined,
+    );
+    expect(back.furniture.blocks("house", wall.x, wall.y)).toBe(false);
+    expect(pickUpFurniture(g, "house", wall.x, wall.y).ok).toBe(true);
+    expect(g.furniture.at("house", wall.x, wall.y)).toBeUndefined();
+  });
+});

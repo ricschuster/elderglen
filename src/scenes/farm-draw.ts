@@ -235,6 +235,20 @@ export function drawGround(farm: FarmScene): void {
   if (isHouseMap(farm.mapId)) farm.drawDecor();
   for (const p of farm.state.furniture.each(farm.mapId)) {
     const def = furnitureById(p.id);
+    if (def?.wall) {
+      // A wall piece hangs on the wall tile, over the wall and under anything standing (note 130 F3).
+      const image = farm.add
+        .image(
+          (p.x + 0.5) * ts,
+          (p.y + 1) * ts,
+          ensureFurnitureBox(farm, def, 0),
+        )
+        .setOrigin(0.5, 1)
+        .setDepth(tileDepth(p.y, ts) - 0.5);
+      farm.uiCamera.ignore(image);
+      farm.sprites.push(image);
+      continue;
+    }
     if (!def || !furnitureIsBlock(def)) {
       standing(farm, put(p.x, p.y, furnitureKey(p.id)));
       continue;
