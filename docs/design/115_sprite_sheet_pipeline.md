@@ -5982,3 +5982,9 @@ Review: `art-source/build/review/yt1-shapes.png` (at 4x on a light floor, one ro
 the player, stages 0 to 3 and the approved grown summer tree; then all 24 at 1x on grass; the
 game's ground shadow under every standing sprite, foot 8 for stage 0, 10 for the others, 16 for
 the grown trees).
+
+**Owner look on YT1 (2026-12-12):** all 24 shapes approved as drawn ("all good"). The
+coordinator's notes go to the finish and shape pass: ragged leafy crown edges, the grown trees'
+warm bark ramp on the young trunks (apricot most), stage 3 trunks thicker towards the grown
+trunk, crown tones matching the grown pictures. Finish order: apple, apricot, cherry, orange,
+peach, pomegranate, one species a package (YT2 to YT7), each followed by its shape pass.
