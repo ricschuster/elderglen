@@ -1147,3 +1147,16 @@ on the first petting of a day, one item from the kind's list (placeholder lists 
 - Pool: full lift inside 0.35 of the radius, smoothstep to 0 at the radius; warm white
   (255, 245, 180). Lamp halo: sigma 0.45 tile, (255, 225, 160), alpha 0.55 times
   `min(1, depth * 1.5)`.
+
+## Night and light (notes 129 and 131)
+
+Built numbers (`src/core/clock.ts`), all placeholders:
+
+- Fade start 18:00 spring and summer, 17:00 fall, 15:00 winter (`NIGHTFALL` is an hour later).
+  `nightDepth` eases to 1 over 285 minutes from the start, then holds flat to 02:00.
+  `darkness()` (audio, windows, lamps) fades over 90 minutes from the same start.
+- Night colour at full night (red, green, blue of day): clear 0.13, 0.09, 0.30; rain 0.18, 0.22,
+  0.32 (`NIGHT_MULT_RAIN`); indoors 0.37, 0.10, 1.0 (`NIGHT_MULT_INDOORS`). Mines depth 0.55.
+- Indoors: 0 until the fade start, straight rise to 1 over 120 minutes, then flat.
+- Rain cast by day, outdoors only (`RAIN_CAST`): red x0.73 - 29, green x0.79 - 3, blue x0.78 + 52.
+
