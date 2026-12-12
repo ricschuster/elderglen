@@ -98,6 +98,16 @@ export function nightDepth(season: string, minutes: number): number {
   return t * t * (3 - 2 * t);
 }
 
+/** The outdoor night depth from which placed lamps burn (note 129, N3; placeholder): the sky is dim by then. */
+export const LAMPS_ON_DEPTH = 0.1;
+
+/** Window patches keep this share of their strength while it rains (placeholder, N3): the day is grey. */
+export const WINDOW_RAIN = 0.4;
+
+/** True when outdoor lamps burn: the night is `LAMPS_ON_DEPTH` deep. */
+export const lampsLit = (season: string, minutes: number): boolean =>
+  nightDepth(season, minutes) >= LAMPS_ON_DEPTH;
+
 /**
  * How deep the night is inside a room: 0 until the outdoor fade starts, a straight rise to 1
  * two hours later, then flat (note 131, ruling 1).

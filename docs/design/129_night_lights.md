@@ -104,7 +104,7 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    toggled by use; unlit stills for the five lamps and lanterns and the three fires.
 6. **Mines.** The same light map at full darkness, near black, with the floor's lights as
    pools. The mine's own tint is checked in the mock.
-7. **Not changed:** cottage windows (they keep drawing above the dark), indoor maps (no night).
+7. **Not changed:** cottage windows (they keep drawing above the dark). Indoor maps get their own night (note 131).
 
 ## Next
 
@@ -128,7 +128,7 @@ Rulings 5 and 6 and the unlit pictures followed the same day (bullets below).
 - NL5, ruling 6: campfire, wood brazier and stone brazier are placed unlit. The Action key toggles `state.lit` (`toggleFire`, wired in `actOn`, lines "You light the campfire." and "You put out the campfire."); Use still lifts, and a lifted fire goes back down unlit. Saves from before NL5 with a placed campfire or brazier now load unlit.
 - NL5 halo check: `HALO_HEADS` offsets for the three lanterns fixed from the real pictures (keepsake also needs a 3 px left shift, `dx`). Look sheet `art-source/build/review/nl5-lit-state.png`.
 - Follow-up: guests cannot light or put out a fire (the guest action path has no intent kind for it, and a new kind is out of scope). Follow-up: the shot script's day crop of the gourd lantern is hidden by the horse naming screen on day one.
-- Left: the mine darkness (`MINE_DEPTH` 0.55, not rendered yet), colour tuning in game, guest fire toggle, the look script's horse screen.
+- Left: the mine darkness tuning (the mines render at `MINE_DEPTH` 0.55 with the clear colour; the look is the owner's), colour tuning in game, guest fire toggle, the look script's horse screen.
 
 ## Built (N1, 2026-12-12)
 
@@ -140,3 +140,4 @@ Rulings 5 and 6 and the unlit pictures followed the same day (bullets below).
 - Ruling 9: `RAIN_CAST` in `clock.ts`, drawn outdoors only as two full-view layers under the dark: a
   multiply (the scales, with the small negative red and green offsets folded in at mid
   brightness) and an additive blue lift of 52. An approximation of scale and offset.
+- N3 (2026-12-12): fixes from a lighting review. `isOutdoorMap(map, mapId)` in `src/core/blocking.ts` is the one outdoors rule: not `indoors`, not a mine floor, and either soil, `wild`, or a listed village or festival open map (`green`, `hedge`, `hedge-even`, `hearthwell`, `outpost`), because Tiled maps mark only the greenhouse `indoors`, so interiors carry no marker. `FarmScene.openAir` uses it for the night depth, colour, rain, the rain cast and `lampsOn()`, so the village and the wild maps get the farm's night, not the indoor violet. Lamps and lamp halos burn from `nightDepth >= LAMPS_ON_DEPTH` (0.1), not from the fade start (`lampsLit` in `clock.ts`). Window patches are scaled by `WINDOW_RAIN` (0.4) in rain. `poolStamp` is destroyed on each map setup; `lampsOn()` is read once per frame and lamp head offsets are cached per texture; `lampsWereOn` resets on a map change so the flip does not redraw twice. Tests: `tests/outdoors.test.ts`. Look: `scripts/playtest/n3-look.mjs`, `art-source/build/review/n3-village.png`. Follow-up: dirty-flag redraws for the light map; ambient audio still keys on `outdoorSoil`.

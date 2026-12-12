@@ -69,6 +69,8 @@ import {
   MINE_DEPTH,
   NIGHT_MULT_INDOORS,
   nightDepth,
+  lampsLit,
+  WINDOW_RAIN,
   nightTint,
   outdoorNightTint,
   rainLayers,
@@ -357,6 +359,7 @@ import {
 import {
   gateShut,
   outdoorSoil,
+  isOutdoorMap,
   outdoorWorld,
   tileBlocked,
   tileBlockedNoHorse,
@@ -1021,7 +1024,10 @@ export class FarmScene extends Phaser.Scene {
       this.rainAdd = layer(add, Phaser.BlendModes.ADD, DEPTH.night - 1);
     }
     this.halos = [];
+    this.poolStamp?.destroy();
     this.poolStamp = undefined;
+    this.lampsWereOn = undefined;
+    this.headOffsets.clear();
 
     // UI objects, drawn by a second camera that does not zoom.
     const settings = loadDeviceSettings();
@@ -1697,6 +1703,11 @@ export class FarmScene extends Phaser.Scene {
   /** True on a map with the farm's soil: its trees, weeds, forage and machines live here. The greenhouse has its own soil. */
   get outdoorSoil(): boolean {
     return outdoorSoil(this.map);
+  }
+
+  /** True on a map open to the sky (`isOutdoorMap`): the outdoor night, rain and dusk lamps. */
+  get openAir(): boolean {
+    return isOutdoorMap(this.map, this.mapId);
   }
 
   /** True outdoors on the farm or an area map: the map whose trees, rocks and forage are the state's. */
@@ -3938,12 +3949,12 @@ export class FarmScene extends Phaser.Scene {
     const clock = this.state.day.clock;
     // Lamps change picture when it turns dusk, without the player leaving the map.
     const on = this.lampsOn();
+    this.lampsNow = on;
     if (this.lampsWereOn !== undefined && this.lampsWereOn !== on)
       this.render();
     this.lampsWereOn = on;
-    const maze = festivalOfMap(this.mapId)?.activity === "maze";
     const season = dateOf(clock.day).season;
-    const outdoors = this.outdoorSoil || maze;
+    const outdoors = this.openAir;
     const raining = outdoors && isRaining(this.state.weather);
     const depth = outdoors
       ? nightDepth(season, clock.minutes)
@@ -3952,7 +3963,8 @@ export class FarmScene extends Phaser.Scene {
         : darknessIndoors(season, clock.minutes);
     this.drawRainCast(raining);
     const shaft = windowLight(season, clock.minutes);
-    for (const w of this.windowPatches) w.setAlpha(shaft).setVisible(shaft > 0);
+    const patch = raining ? shaft * WINDOW_RAIN : shaft;
+    for (const w of this.windowPatches) w.setAlpha(patch).setVisible(patch > 0);
     if (depth <= 0) {
       this.night.setVisible(false);
       for (const h of this.halos) h.setVisible(false);
@@ -3980,7 +3992,7 @@ export class FarmScene extends Phaser.Scene {
       1,
     );
     const at = { x: this.pos.x / ts, y: (this.pos.y - ts / 2) / ts };
-    const lights = lightLayer(this.state, this.mapId, at, this.lampsOn());
+    const lights = lightLayer(this.state, this.mapId, at, on);
     const stamp = (this.poolStamp ??= this.make
       .image({ add: false })
       .setTexture(POOL_KEY)
@@ -4017,21 +4029,27 @@ export class FarmScene extends Phaser.Scene {
   /** True when placed lamps burn: dusk or later outdoors, and always indoors (they light themselves, note 131 ruling 3; the indoor dark map fades their pools in). */
   lampsOn(): boolean {
     const clock = this.state.day.clock;
-    return (
-      !this.outdoorSoil || darkness(dateOf(clock.day).season, clock.minutes) > 0
-    );
+    return !this.openAir || lampsLit(dateOf(clock.day).season, clock.minutes);
   }
   private lampsWereOn: boolean | undefined;
+  /** `lampsOn()` as drawGlow found it this frame. */
+  private lampsNow = true;
+  /** Each lamp texture's head offset above its foot, by texture key. */
+  private headOffsets = new Map<string, number>();
 
   /** The soft halo at each lit lamp head, above the dark. */
   private drawHalos(depth: number, ts: number): void {
     const heads: { x: number; y: number }[] = [];
     for (const p of this.state.placed.each(lightMapKey(this.mapId))) {
       const spec = HALO_HEADS[p.id];
-      if (!spec || !isLitNow(this.state, p, this.mapId, this.lampsOn()))
+      if (!spec || !isLitNow(this.state, p, this.mapId, this.lampsNow))
         continue;
-      const tex = this.textures.get(lightStillKey(p.id));
-      const ph = tex.getSourceImage().height;
+      const key = lightStillKey(p.id);
+      let ph = this.headOffsets.get(key);
+      if (ph === undefined) {
+        ph = this.textures.get(key).getSourceImage().height;
+        this.headOffsets.set(key, ph);
+      }
       const up =
         spec.top !== undefined ? ph - spec.top : ph * (1 - (spec.frac ?? 0.5));
       heads.push({

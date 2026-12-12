@@ -1158,4 +1158,6 @@ Built numbers (`src/core/clock.ts`), all placeholders:
 - Night colour at full night (red, green, blue of day): clear 0.13, 0.09, 0.30; rain 0.18, 0.22,
   0.32 (`NIGHT_MULT_RAIN`); indoors 0.37, 0.10, 1.0 (`NIGHT_MULT_INDOORS`). Mines depth 0.55.
 - Indoors: 0 until the fade start, straight rise to 1 over 120 minutes, then flat.
+- Lamps and lamp halos burn outdoors from night depth 0.1 (`LAMPS_ON_DEPTH`); window patches keep 0.4 of
+  their strength in rain (`WINDOW_RAIN`). Both placeholders.
 - Rain cast by day, outdoors only (`RAIN_CAST`): red x0.73 - 29, green x0.79 - 3, blue x0.78 + 52.
