@@ -63,7 +63,6 @@ import { pendingChoice } from "../core/professions";
 import { eat, unbuiltDoor, type Outcome } from "../core/actions";
 import { dateOf } from "../core/calendar";
 import {
-  darkness,
   darknessIndoors,
   windowLight,
   MINE_DEPTH,
@@ -2054,8 +2053,8 @@ export class FarmScene extends Phaser.Scene {
       this.state.day.clock.minutes,
       this.pos.x,
       this.pos.y,
-      this.outdoorSoil
-        ? darkness(
+      this.openAir
+        ? nightDepth(
             dateOf(this.state.day.clock.day).season,
             this.state.day.clock.minutes,
           )
