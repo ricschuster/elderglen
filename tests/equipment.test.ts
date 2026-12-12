@@ -42,7 +42,7 @@ describe("rings", () => {
     inv.add("glow-ring");
     eq.wear(inv, 0, "small-glow-ring");
     eq.wear(inv, 1, "glow-ring");
-    expect(eq.lightRadius()).toBe(15);
+    expect(eq.lightRadius()).toBe(30);
     expect(ringById("small-magnet-ring")?.magnet).toBe(1);
   });
 

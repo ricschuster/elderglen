@@ -220,9 +220,9 @@ describe("decor-loops.json (ID4a fire loops, ID6 and ID8c lamp and lantern glow)
 
   it("makes the three lanterns lights that glow only at night (ID8d), with loops", () => {
     const radius = {
-      "gourd-lantern": 5,
-      "keepsake-lantern": 3,
-      "hollow-lantern": 3,
+      "gourd-lantern": 10,
+      "keepsake-lantern": 6,
+      "hollow-lantern": 6,
     };
     for (const [id, r] of Object.entries(radius)) {
       expect(isLight(id)).toBe(true);

@@ -36,7 +36,7 @@ describe("ring combining", () => {
     if (!r.ok) throw new Error(r.reason);
     const eq = new Equipment();
     expect(eq.wear(inv, 0, r.id)).toBe(true);
-    expect(eq.lightRadius()).toBe(10);
+    expect(eq.lightRadius()).toBe(20);
     expect(eq.defense()).toBe(5);
     expect(itemById(r.id)?.keep).toBe(true);
     expect(ringById(r.id)?.name).toContain("glow ring");
