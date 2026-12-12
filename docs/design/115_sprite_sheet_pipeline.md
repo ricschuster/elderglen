@@ -5647,3 +5647,21 @@ fixed by px, after the FT7 review found a candelabra with a flat top; the trunk 
 Layers: `-mass` the bark 1 tips above row 51, `-wood` the rest. Review:
 `art-source/build/review/ft7c-apple-winter.png`. Left: three thin leaders close together at the
 top centre; the owner's look decides.
+
+## Package FT7e (2026-12-11): apple winter from its own wood
+
+The owner after FT7c: "Can you just try to remove the leaves? Looks a bit odd right now. Not
+like the same wood." The FT7 to FT7c crown (thin dark branches, not grown from the apple's own
+limbs) is dropped; its history stays in git.
+
+**Method:** start from `plants/apple.png` with the leaves stripped: every bark pixel from row 40
+down kept exactly (trunk, left stub, right stub and its glimpse). The two stubs grow on from a
+scratch script of hand placed strokes (not kept): same width at the stubs (6 and 4 px), the
+trunk's bark shading (closed bark 0 outline, lit 4 and 5 upper left, 1 and 2 on the shade
+side), tapering 6, 5, 4, 3 px through two or three outward forks, 2 px branches bark 3 or 4
+with a bark 1 shade side, 1 px bark 1 tips only at the rim. A third limb rises off the left
+stub into the middle; the right stub sends one inner branch up left. The tips fan out to fill
+the leafy round outline with a domed top. No leaves, snow or fruit.
+
+**Layers:** `-mass` the 1 px tips (leaf 4 mask), `-wood` the rest. Review:
+`art-source/build/review/ft7e-apple-winter.png`, strip `ft7e-apple-strip.png`.
