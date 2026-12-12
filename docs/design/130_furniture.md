@@ -98,6 +98,32 @@ wants the whole picture first (note 17), so this note sets the system before any
 - **Art flow** as for the decor: the owner's Stardew interior screenshots first, one shape
   round, the owner's look, then batches of four, each with a separate shape pass.
 
+## Build plan (Claude, 2026-12-12)
+
+The system first, with placeholder rectangles at the new sizes, one work package each:
+
+- **F1, footprints and rotation in the rules** (`src/core/`): each piece gets a kind, a
+  footprint and how many ways it turns; a placed piece keeps its turn and covers every tile of
+  its footprint; rugs lie on their own layer so pieces stand on them; saves keep working.
+- **F2, in the game:** pieces drawn at their footprint, a preview of the footprint before
+  placing, a rotate key and a touch button, guests too.
+- **F3, wall pieces:** placing on the back wall row and drawing there.
+- **F4, sitting and the table slot.**
+- **F5, lamps and fireplaces** through the note 129 light map.
+- **F6, the five core sets** as placeholders, the catalogues at each people's seller, the
+  daily stock across styles and Oriel's start set.
+
+Then the art, human country first, after the owner's screenshots (SC-243, SC-244).
+
+### Footprint rules for F1
+
+- The anchor is the footprint's top left tile. A turn of 1 or 3 swaps width and depth.
+- From the faced tile, the footprint runs away from the player: facing up, the faced tile is
+  its bottom left; facing down or right, its top left; facing left, its top right.
+- A rug needs free floor and no other rug; pieces may stand on a rug and a rug may go under
+  pieces already standing. A rug with a piece on it cannot be picked up.
+- An older save's piece that no longer fits at its tile goes to the stash, as after an upgrade.
+
 ## Open
 
 - SC-243 and SC-244: the owner's screenshots of a furnished Stardew house would answer both
