@@ -5988,3 +5988,56 @@ coordinator's notes go to the finish and shape pass: ragged leafy crown edges, t
 warm bark ramp on the young trunks (apricot most), stage 3 trunks thicker towards the grown
 trunk, crown tones matching the grown pictures. Finish order: apple, apricot, cherry, orange,
 peach, pomegranate, one species a package (YT2 to YT7), each followed by its shape pass.
+
+## Package YT2 (2026-12-12): apple young stages finish
+
+The apple's four young stages finished from the approved YT1 blockouts to the grown apple's
+(FT1d to FT1f) and the tea bush's (TB1) standard, keeping each stage's silhouette, height, cell
+and foot: `apple-young-0` (16x32, 7 px), `-1` (16x32, 15 px), `-2` (16x32, 26 px), `-3` (48x56,
+50 px). One look all year, the grown apple's summer greens. Nothing goes into `art/` or the
+game yet.
+
+**Method (the other five species copy it):**
+
+- `art-source/plants/apple-young-seed.py` writes the four PNGs and refuses to write over them
+  without `--force` (the PNGs are the source after the shape pass; `--out` for trials).
+- Stages 0 to 2 are hand drawn grids, one character a pixel, as the tea bush: a digit is a
+  `leaf` step as `leaves_hand.py` writes them (0 the closed outline and the gaps, 2 to 6 the
+  tones), mapped through the species' greens (`WARM` for the apple: the near black `olive` 0,
+  `turf` 2, `meadow` 1, `turf` 3, `turf` 4); `a` to `f` are `bark` 0 to 5, the grown trunk's
+  warm ramp (`a` its outline, `f` the lit left). Each leaf is a pointed lens lit on its upper
+  left, shaded right and below, its tip one pixel capped by the outline, so the crown edges are
+  ragged, not bubbles. Stage 0 two leaves; stage 1 five leaves in a tuft and the side leaf;
+  stage 2 four leafy masses, tips on top, drooping below.
+- Stage 3 uses `leaves_hand.compose` on a base, not a hand grid: at 48x56 a pixel grid would
+  either shrink the leaves below the grown tree's 5 to 7 px or take far longer, and the
+  composer gives the same leaf library, cast shade and tips as the grown apple, so stage 3
+  reads as a smaller version of it. The base is the YT1 crown silhouette (read from
+  `shapes_yt1.py`) and the hand drawn wood `WOOD3`; the leaves are
+  `art-source/stamps/apple-young-3-leaves.list` (the grown apple's library, 62 hand placed
+  leaves in back, rim, middle, pocket and front layers, flow up on top, out at the sides,
+  hanging below).
+- Wood: the trunk is 8 px with its outline (YT1's 7, the grown trunk's 10), with a few knots
+  and a root flare 20 px wide; the limbs fork into the crown's lower gaps as YT1's do.
+
+**Judgement calls:** no `turf` 5 (step 6): the grown apple has none and a first round's bright
+front leaves read lime, so they became L. The first round's grids carried too much `turf` 4;
+the bodies went to `turf` 3 with `turf` 4 only on the lit tips. Tone shares now sit beside the
+grown picture's (olive about 40 to 50 %, `meadow` 1 14 to 15 %, `turf` 3 17 to 24 %, `turf` 4
+7 to 8 % against 47, 18, 16, 5). Ten pocket leaves were added after the first look to break flat
+olive pockets in stage 3. The root flare's open gap between the roots read as legs, so it was
+closed into a crease. One fix round used.
+
+**For the shape pass (YT2b):** stage 3's trunk is plain vertical bands; it wants the grown
+trunk's mottling and a little gnarl, and the root crease at y 52 to 54 could part more softly.
+Stage 3's low side lumps (y 27 to 33) read faintly; one or two more hanging leaves each would
+lift them. Stage 2's masses still read a little as rounded clusters; a tip or notch on the
+sides of the middle masses would roughen them. Stage 1's side leaf is a blob at 1x.
+
+**Files:** `art-source/plants/apple-young-0.png` to `-3.png`, `apple-young-seed.py`,
+`review_yt.py` (reusable: `python3 art-source/plants/review_yt.py <species>`),
+`art-source/stamps/apple-young-3-leaves.list`.
+
+Review: `art-source/build/review/yt2-apple.png` (at 4x on a light floor the player, the four
+finished stages, the YT1 blockouts of the same stages and the grown apple; the four at 8x;
+everything at 1x on grass; the game's ground shadow under every standing sprite).
