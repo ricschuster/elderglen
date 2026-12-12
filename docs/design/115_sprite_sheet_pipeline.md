@@ -6582,3 +6582,45 @@ in every season (`fixed=` in `objects`); the grown trees are unchanged.
 Review: `art-source/build/review/yt8-in-game.png` (summer, one row a species: stages 0 to 3 and
 the grown tree, the player at the left) and `yt8-in-game-winter.png` (winter, stage 0 above and
 stage 3 below, six species across; the crop shows the first four or five).
+
+**Owner look on YT4b to YT7b (2026-12-12):** cherry stage 3 mirrored, its trunk bent the wrong way against the grown tree, then re-lit from the upper left; orange stage 3 trunk too big against the grown tree; peach stage 3 trunk shortened so the main branches sit no higher than the grown tree's; pomegranate stage 3 wants a third main branch as the grown tree. Fixed in YT4c to YT7c below; the fruit tree sheets re-exported after them.
+
+## Package YT4c (2026-12-12): cherry stage 3 mirror and re-light
+
+At the owner's request the coordinator first mirrored `cherry-young-3.png` horizontally so the
+trunk bends the same way as the grown cherry. That put the light on the upper right, so this
+package moves it back to the upper left, per the owner ("re-light cherry please just to be
+consistent"). Silhouette, trunk curve, height, cell, foot and outline are unchanged.
+
+- **Method:** a small script reversed the colour order inside every horizontal run of same-class
+  pixels (leaf tones or bark tones), runs bounded by the outline, transparency or the other class.
+  Existing palette colours only, no new colours, no pixel moved off its run.
+- **Trunk and limbs:** the lit `bark` 5 and 4 edge is on the left again, dark `bark` 2 and 1 on the
+  right, as the grown cherry.
+- **Leaves:** within each leaf mass the lit `turf` 4 and 3 tips sit on the left of each run, shade
+  (`turf` 2 and olive) to the right.
+- Judged at 8x beside stage 2 and the grown tree, and at 1x on grass; one pass, no second fix.
+  `cherry-young-seed.py` stays frozen.
+
+## Package YT5c (2026-12-12): orange stage 3 trunk
+
+Owner fix: the stage 3 trunk was too big beside the grown tree. In `orange-young-3.png` the trunk and root flare (rows 35 to 55) were resampled row by row from the existing pixels: the trunk went from 7 px to 5 px wide (6 px at the knot rows), centred on x 24, and the flare was narrowed to about 78 percent of its width (foot row 17 to 13 px). Dark ramp, mottling, knot, the three limbs, crown, height, cell and foot centre are unchanged. Edited in place; the seed stays frozen. Review: `art-source/build/review/yt5c-orange.png`.
+
+## Package YT6c (2026-12-12): peach stage 3 fork
+
+Owner fix: the stage 3 main branches left the trunk higher than the grown peach's. In `peach-young-3.png` four plain trunk rows (old rows 37 to 40) were cut and the crown and limbs shifted down 4 px, so the fork now sits lower in proportion. The picture is 4 px shorter (48 px of art, top row 8), the foot row stays at the bottom of the 48x56 cell. Crown, strands, lean and bark are unchanged (trunk x stays 24 to 28 across the cut). Edited in place; the seed stays frozen. Review: `art-source/build/review/yt6c-peach.png`.
+
+## Package YT7c (2026-12-12): pomegranate third branch
+
+Owner fix on `pomegranate-young-3.png`: "stage 3 needs a third main branch showing
+to match the grown tree." The grown pomegranate shows three main stems leaving the
+base (left, centre, right, the right one leaning out under the crown). Stage 3 had
+two stems in a V.
+
+- Added a third stem on the right, rising from the shared trunk at about y47 and
+  leaning right into the crown at y39 to y40 (cols 28 to 35). It is 5 px wide with the
+  same outline, bark ramp and light-left, dark-right shading as the other two, and a
+  sky gap shows between it and the centre stem, as in the grown tree.
+- Edited in place with a small script on existing palette indices only (rows 40 to 47).
+  Crown, height, cell (48x56) and foot unchanged. Seed stays frozen.
+- Review: `art-source/build/review/yt7c-pomegranate.png`; judged at 8x and 1x beside the grown tree.
