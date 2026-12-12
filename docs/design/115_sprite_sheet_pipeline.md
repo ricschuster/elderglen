@@ -5608,3 +5608,22 @@ barely show; the join where outlined limbs turn into unoutlined branches.
 
 Review: `art-source/build/review/ft7-apple-winter.png` (`review_ft1.py --winter --species
 apple`).
+
+## Package FT7b (2026-12-11): apple winter shape pass
+
+The crown of `plants/apple-winter.png` above row 51 was redrawn bold by px, to the winter
+oak's weight; the trunk from row 51 down is unchanged.
+
+**What changed:** a clear vase of four limbs (left out, two inner, right out), 5 px with the
+closed bark 0 outline and lit bark 4 on the upper left, staying thick up to about row 25.
+Each forks into two outlined branches, 4 px at the fork tapering to 3 px (bark 0, 4, 0
+across), then short 2 px twigs (bark 3, 0) and 1 px tips (bark 1) only at the rim. The
+outline opens where a branch flows into its twig, so the joins are smooth. Diagonals step
+1:1 or 2:1; one low bud each side. The tips reach the leafy apple's round outline evenly
+(rows 1 to 46, x 1 to 46). No leaves, dead leaves, snow or fruit.
+
+**Layers:** `-mass` is the 1 px bark 1 tips (as a leaf 4 mask), `-wood` the rest.
+`apple-winter-seed.py` is frozen: it refuses to write into `plants/`, `--out` for a trial.
+
+**Left:** the top is a fan of near vertical tips, a little flatter than the leafy crown's
+dome; the owner's look decides. Review: `art-source/build/review/ft7b-apple-winter.png`.
