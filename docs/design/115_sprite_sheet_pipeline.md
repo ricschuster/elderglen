@@ -5925,3 +5925,22 @@ gust sway for fruit trees (parts plus fruit following the crown); a mass layer f
 Review: `art-source/build/review/ts1-in-game.png` and `ts1-in-game-winter.png` (the six
 grown trees with three fruit each and the four tea bush stages on the farm; fruit forced on in
 winter for the look).
+
+## Young fruit trees (2026-12-12): plan and rulings
+
+The young stages 0 to 3 (`stageOf` in `src/core/fruittrees.ts`, 7 days each) still draw the old
+`fruit-tree-<n>` placeholders. PT1 planned one look for all six species; the saved wiki pages
+(`docs/reference/stardew/plants/`, look only) show each species with its own four young stages,
+growing towards its own grown crown.
+
+**Owner rulings (2026-12-12):**
+
+1. **Own young stages per species (Stardew):** six species times four stages, 24 pictures. Each
+   species' stages grow towards its approved grown tree: its crown shape, its leaf greens, its
+   trunk (the orange round and dark, the peach tall and thin, the pomegranate low and shrubby).
+2. **One look all year (Stardew, unchecked, SC-238):** no season pictures and no bare winter
+   stages; the young trees use their species' summer leaf greens in every season.
+
+**Packages:** YT1, a shape round of all 24 as blockouts in one review (Opus: a full set of growth
+stages); the owner's look; then the finish in batches of four, one species a package, each with
+its shape pass; then the stages in game (keys like TS1).
