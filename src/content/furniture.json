@@ -224,10 +224,47 @@
   },
   {
     "id": "furniture-catalogue",
-    "name": "Furniture Catalogue",
+    "name": "Brimmer Catalogue",
     "price": 200000,
     "color": "#c8a24a",
     "catalogueBook": true,
+    "kind": "book",
+    "catalogueStyle": "brimmer"
+  },
+  {
+    "id": "human-catalogue",
+    "name": "Human Country Catalogue",
+    "price": 100000,
+    "color": "#b8935a",
+    "catalogueBook": true,
+    "catalogueStyle": "human",
+    "kind": "book"
+  },
+  {
+    "id": "elf-catalogue",
+    "name": "Elf Catalogue",
+    "price": 150000,
+    "color": "#8fb8a0",
+    "catalogueBook": true,
+    "catalogueStyle": "elf",
+    "kind": "book"
+  },
+  {
+    "id": "dwarf-catalogue",
+    "name": "Dwarf Catalogue",
+    "price": 180000,
+    "color": "#8a8f98",
+    "catalogueBook": true,
+    "catalogueStyle": "dwarf",
+    "kind": "book"
+  },
+  {
+    "id": "wizard-catalogue",
+    "name": "Wizard Catalogue",
+    "price": 250000,
+    "color": "#6a5aa8",
+    "catalogueBook": true,
+    "catalogueStyle": "wizard",
     "kind": "book"
   },
   {
@@ -235,6 +272,14 @@
     "name": "Steadfast lamp",
     "price": 0,
     "color": "#e0a830",
+    "keepsake": true,
+    "kind": "keepsake"
+  },
+  {
+    "id": "oriel-keepsake",
+    "name": "Oriel's keepsake",
+    "price": 0,
+    "color": "#c9a86a",
     "keepsake": true,
     "kind": "keepsake"
   },

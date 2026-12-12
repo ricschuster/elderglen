@@ -10,6 +10,7 @@ import {
 } from "../src/core/interact";
 import { CAVE_MAP } from "../src/core/cave";
 import { LEVER_KIND } from "../src/core/danger";
+import { Furniture } from "../src/core/furniture";
 import { maps } from "../src/content/maps";
 import { START } from "../src/core/maps";
 import { canStand } from "../src/core/furniture";
@@ -573,6 +574,7 @@ describe("resolveAction: as another player", () => {
   it("stands a turned piece with the context's turn", () => {
     const house = maps.get("house");
     const g = newGame();
+    g.furniture = new Furniture(); // a bare cottage, without Oriel's start set
     g.inventory.add("writing-desk");
     let placed = false;
     for (let y = 0; y < house.height && !placed; y++)

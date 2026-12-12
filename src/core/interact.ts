@@ -24,7 +24,7 @@ import {
 import { isFarmMap } from "./farmtypes";
 import { rodById } from "./fishing";
 import {
-  CATALOGUE_ITEM,
+  catalogueStyleOf,
   furnitureById,
   anchorFromFaced,
   footprintSize,
@@ -500,7 +500,10 @@ function actOn(
     const piece = g.furniture.at(mapId, x, y);
     if (furnitureById(piece)?.station === "workbench")
       return open("crafting", { bench: { mapId, x, y } });
-    if (piece === CATALOGUE_ITEM) return open("catalogue");
+    if (furnitureById(piece)?.catalogueBook)
+      return open("catalogue", {
+        style: catalogueStyleOf(piece) ?? "brimmer",
+      });
     if (isHearth(piece) && toggleHearth(g, mapId, x, y).ok)
       return say(
         g.furniture.pieceAt(mapId, x, y)?.lit
