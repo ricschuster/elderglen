@@ -5665,3 +5665,12 @@ the leafy round outline with a domed top. No leaves, snow or fruit.
 
 **Layers:** `-mass` the 1 px tips (leaf 4 mask), `-wood` the rest. Review:
 `art-source/build/review/ft7e-apple-winter.png`, strip `ft7e-apple-strip.png`.
+
+## Package FT7f (2026-12-11): apple winter small fixes
+
+Pixel edits on FT7e, same wood and method; rows 40 down and the left limbs kept. The dome tips
+now fan: the outer ones lean out 30 to 45 degrees and stop on the shoulders, two in the middle
+reach rows 1 and 2, lengths varied. Two short twigs (2 px body, 1 px tip) grow into the middle
+gap, one off the right limb and one off the left stub. The right side Y and the flat 2 px caps
+taper to single pixels. `-wood` and `-mass` rebuilt. Review: `ft7f-apple-winter.png`, strip
+`ft7f-apple-strip.png`.
