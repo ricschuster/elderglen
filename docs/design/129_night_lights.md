@@ -33,6 +33,12 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
   night. Town street lamps are unlit by day and lit at night.
 - **Campfires and braziers are placed unlit** and the player lights them. The torch is lit.
 - **Mines:** near black away from the lights, with soft yellow green pools.
+- **Rain (added 2026-12-12, SC-247, Claude's run in the owner's game):** a rainy spring day
+  starts and finishes its fade at the same times as a clear one (about 18:00 to 23:00), but
+  the night is a different colour: open ground keeps about 0.0, 0.28 and 0.8 of its rainy
+  day red, green and blue, a lighter grey teal, where the clear night goes to about 0.0, 0.0
+  and 1.0, a deep blue violet. Light pools look weaker in the rain. Our night ignores rain;
+  open below.
 
 ## Rulings (owner, 2026-12-12)
 
@@ -91,6 +97,12 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
 
 The build, one sub-agent package for the light map, curve and radii, one for the lit state
 and the unlit pictures. Then the owner's look in game, and the colour tuned there.
+
+## Open
+
+- **Rain at night (SC-247).** Stardew's rainy night is a lighter grey teal, not the clear
+  blue violet. Whether ours changes colour in the rain is an owner question, to ask before the
+  curve retune is built.
 
 ## Built (2026-12-12)
 
