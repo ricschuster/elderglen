@@ -156,10 +156,10 @@ const exit = (name, x, y, w, h, map, to, requires) =>
 entry("start", 62, 13);
 entry("from_house", 62, 12);
 exit("house", DOOR.x, DOOR.y, 1, 1, "house", "door");
-service("bin", "bin", 66, 13);
-objects[idx(66, 13)] = R.BIN;
-collision[idx(66, 13)] = 1;
-service("mailbox", "mailbox", 68, 13);
+service("bin", "bin", 66, 12);
+objects[idx(66, 12)] = R.BIN;
+collision[idx(66, 12)] = 1;
+service("mailbox", "mailbox", 64, 12);
 service("furnace", "furnace", 60, 13);
 // The Hearth room's cart stop (note 16): the service tile and where a rider steps off.
 service("cart-farm", "cart", 76, 12);
