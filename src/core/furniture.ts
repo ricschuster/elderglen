@@ -108,6 +108,18 @@ export function canTurnTo(def: FurnitureDef | undefined, rot: number): boolean {
   );
 }
 
+/**
+ * The way a piece faces at each turn, clockwise from the front: turn 0 faces down (south, towards
+ * the viewer), 1 left (west), 2 up (north), 3 right (east). A piece that turns 2 ways uses the first two.
+ */
+export const TURN_FACING: readonly Facing[] = ["down", "left", "up", "right"];
+
+/** The turn after `rot` that the piece can take (0 for one that does not turn). */
+export function nextTurn(def: FurnitureDef | undefined, rot: number): number {
+  const n = Math.max(def?.turns ?? 0, 1);
+  return (rot + 1) % n;
+}
+
 const key = (map: string, x: number, y: number) => `${map}:${x},${y}`;
 
 /** The Furniture Catalogue item (note 10): bought once at the carpenter's after house tier 1, then placed in the house. */

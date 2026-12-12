@@ -102,6 +102,8 @@ export interface UseContext {
   /** The mine floor, if in the mine. */
   floor?: number;
   facing: Facing;
+  /** The turn of the held furniture piece (note 130), default 0. */
+  rot?: number;
   /** A rock or boulder stands here (the mine's rocks are scene state). */
   rockAt: (x: number, y: number) => boolean;
   /** A lit bomb sits here. */
@@ -250,9 +252,10 @@ function useOn(
     if (held.kind === "item" && decorById(held.id))
       return report(applyDecor(g, mapId, x, y, held.id));
     if (held.kind === "item" && furnitureById(held.id)) {
-      const [w, d] = footprintSize(furnitureById(held.id), 0);
+      const rot = ctx.rot ?? 0;
+      const [w, d] = footprintSize(furnitureById(held.id), rot);
       const a = anchorFromFaced({ x, y }, ctx.facing, w, d);
-      return report(placeFurniture(g, map, mapId, a.x, a.y, held.id));
+      return report(placeFurniture(g, map, mapId, a.x, a.y, held.id, rot));
     }
     if (isLiftTool(held) && g.furniture.at(mapId, x, y))
       return report(pickUpFurniture(g, mapId, x, y));

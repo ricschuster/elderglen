@@ -59,6 +59,7 @@ export const ACTIONS: readonly ActionInfo[] = [
     label: `Toolbar slot ${i + 1}`,
     key,
   })),
+  { id: "rotate", label: "Turn the held furniture", key: "KeyQ" },
   { id: "eat", label: "Eat the held food", key: "KeyF" },
   { id: "skills", label: "Skills", key: "KeyK" },
   { id: "craft", label: "Crafting", key: "KeyR" },

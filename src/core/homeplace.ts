@@ -92,9 +92,10 @@ export function applyHomePlace(
       const f = intent.facing;
       const facing: Facing =
         f === "up" || f === "left" || f === "right" ? f : "down";
-      const [w, d] = footprintSize(furnitureById(item), 0);
+      const rot = typeof intent.rot === "number" ? intent.rot : 0;
+      const [w, d] = footprintSize(furnitureById(item), rot);
       const a = anchorFromFaced({ x, y }, facing, w, d);
-      return outcome(placeFurniture(g, map, mapId, a.x, a.y, item));
+      return outcome(placeFurniture(g, map, mapId, a.x, a.y, item, rot));
     }
     return "That cannot be placed.";
   });

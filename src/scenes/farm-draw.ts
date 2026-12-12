@@ -84,6 +84,7 @@ import { CHEST_COLOURS } from "../core/chestdefs";
 import { isLitNow, lightMapKey } from "../core/lights";
 import { LIGHTNING_ROD } from "../core/lightning";
 import { decorTiles, isFarmDecor } from "../core/farmdecor";
+import { footprintSize, furnitureById } from "../core/furniture";
 import { CAVE_MAP, caveDehydratorDone } from "../core/cave";
 import {
   GREENHOUSE_FADE_ROW,
@@ -99,6 +100,8 @@ import {
   fruitTreeKey,
   sprinklerKey,
   furnitureKey,
+  furnitureIsBlock,
+  ensureFurnitureBox,
   chestKey,
   chestOpenKey,
   farmDecorKey,
@@ -230,8 +233,28 @@ export function drawGround(farm: FarmScene): void {
     if (down) put(down.x, down.y, LADDER_KEY).setDepth(DEPTH.decal);
   }
   if (isHouseMap(farm.mapId)) farm.drawDecor();
-  for (const p of farm.state.furniture.each(farm.mapId))
-    standing(farm, put(p.x, p.y, furnitureKey(p.id)));
+  for (const p of farm.state.furniture.each(farm.mapId)) {
+    const def = furnitureById(p.id);
+    if (!def || !furnitureIsBlock(def)) {
+      standing(farm, put(p.x, p.y, furnitureKey(p.id)));
+      continue;
+    }
+    // A block over the whole turned footprint (note 130 F2): a rug flat on the ground, any other piece
+    // sorted by its bottom footprint row like the other standing things.
+    const rot = p.rot ?? 0;
+    const [w, d] = footprintSize(def, rot);
+    const image = farm.add
+      .image(
+        (p.x + w / 2) * ts,
+        (p.y + d) * ts,
+        ensureFurnitureBox(farm, def, rot),
+      )
+      .setOrigin(0.5, 1)
+      .setDepth(def.rug ? DEPTH.decal : tileDepth(p.y + d - 1, ts));
+    farm.uiCamera.ignore(image);
+    farm.sprites.push(image);
+    if (!def.rug) standing(farm, image, Math.min(w * 16 - 2, 40));
+  }
   // The lever of dangerous mode: a ladder-like post, red while the mode is on (placeholder art).
   for (const s of farm.map.services)
     if (s.kind === LEVER_KIND)

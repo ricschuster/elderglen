@@ -17,9 +17,15 @@ import {
   carryFurniture,
   dailyStock,
   furnitureProblem,
+  nextTurn,
+  furnitureById,
   pickUpFurniture,
   placeFurniture,
 } from "../src/core/furniture";
+import { HOUSE_MAP, renoArea, renoRefundProblem } from "../src/core/house";
+import { bedMoveProblem } from "../src/core/homes";
+import { LOCAL_PLAYER } from "../src/core/players";
+import { orderRenovation } from "../src/core/house";
 import { itemById } from "../src/core/items";
 import { deserialize, newGame, serialize } from "../src/core/save";
 import { sell } from "../src/core/shop";
@@ -484,5 +490,52 @@ describe("footprints and turns (note 130 F1)", () => {
     f.load(raw);
     expect(f.count).toBe(1);
     expect(f.stash).toEqual(["rag-rug"]);
+  });
+});
+
+describe("footprint checks beyond the anchor (note 130 F2)", () => {
+  it("steps a turn through only the turns the piece can take", () => {
+    const chair = furnitureById("oak-chair");
+    expect([0, 1, 2, 3, 0].map((r) => nextTurn(chair, r))).toEqual([
+      1, 2, 3, 0, 1,
+    ]);
+    const rug = furnitureById("rag-rug");
+    expect(nextTurn(rug, 0)).toBe(1);
+    expect(nextTurn(rug, 1)).toBe(0);
+    expect(nextTurn(furnitureById("round-table"), 0)).toBe(0);
+    expect(nextTurn(undefined, 0)).toBe(0);
+  });
+
+  it("a renovation is not taken back while a piece covers its area with a far tile", () => {
+    const g = newGame();
+    g.houseTier = 2;
+    g.money = 100000;
+    expect(orderRenovation(g, "cubby")).toBe(true);
+    const area = renoArea("cubby");
+    const tiles = [...area].map(
+      (k) => k.split(",").map(Number) as [number, number],
+    );
+    const at = tiles.find(([x, y]) => !area.has(`${x - 1},${y}`))!;
+    // A 2 by 1 piece anchored just outside the area, reaching into it.
+    g.furniture.add(HOUSE_MAP, at[0] - 1, at[1], "bookshelf");
+    expect(renoRefundProblem(g, "cubby")).toMatch(/Clear your furniture/);
+  });
+
+  it("a bed is not moved onto the far tile of a piece", () => {
+    const g = newGame();
+    let found: [number, number] | undefined;
+    for (let y = 25; y < 36 && !found; y++)
+      for (let x = 37; x < 46 && !found; x++)
+        if (
+          bedMoveProblem(g, LOCAL_PLAYER, "house", x, y) === undefined &&
+          bedMoveProblem(g, LOCAL_PLAYER, "house", x - 1, y) === undefined
+        )
+          found = [x, y];
+    expect(found).toBeDefined();
+    const [x, y] = found!;
+    g.furniture.add("house", x - 1, y, "bookshelf");
+    expect(bedMoveProblem(g, LOCAL_PLAYER, "house", x, y)).toBe(
+      "Something is in the way.",
+    );
   });
 });

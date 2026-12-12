@@ -1,3 +1,4 @@
+import { footprintTiles, furnitureById } from "./furniture";
 import { HOUSE_MAP, DIVORCE_CHEST_TILE, spouseRoomArea } from "./house";
 import { childDivorceLine } from "./children";
 import { DIVORCE_FEE } from "./marriage";
@@ -92,7 +93,12 @@ export function clearSpouseRoom(g: GameState): number {
   };
   let moved = 0;
   for (const f of [...g.furniture.each(HOUSE_MAP)]) {
-    if (!area.has(tileKey(f.x, f.y))) continue;
+    if (
+      !footprintTiles(f.x, f.y, furnitureById(f.id), f.rot ?? 0).some((t) =>
+        area.has(tileKey(t.x, t.y)),
+      )
+    )
+      continue;
     g.furniture.removeRecord(f);
     if (store(f.id, 1) > 0) g.furniture.stash.push(f.id);
     moved += 1;

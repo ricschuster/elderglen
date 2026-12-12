@@ -107,6 +107,7 @@ export class Hud {
   private useParts: Phaser.GameObjects.GameObject[] = [];
   private actionParts: Phaser.GameObjects.GameObject[] = [];
   private useLabel?: Phaser.GameObjects.Text;
+  private turnButton?: UiButton;
   private buttonKey = "";
   /** Objects shifted with a window edge, and where they sit in the base layout. */
   private readonly pinned: {
@@ -150,6 +151,7 @@ export class Hud {
     onJournal: () => void,
     onRow: () => void,
     onDebug: (() => void) | undefined,
+    onTurn: () => void,
     settings: Settings,
   ) {
     this.touch = settings.profile === "touch";
@@ -353,6 +355,20 @@ export class Hud {
     if (!this.touch)
       for (const o of [...parts(use), ...parts(eat), ...topRight])
         o.setVisible(false).disableInteractive();
+    // The Turn button of held furniture (note 130 F2): touch only, shown by `setTurnShown`.
+    if (this.touch) {
+      const turn = this.hudButton(
+        scene,
+        ux - 2 * USE_R - 100,
+        uy - USE_R - 44 - EAT_R,
+        "Turn",
+        onTurn,
+      );
+      turn.setVisible(false);
+      this.turnButton = turn;
+      this.objects.push(...parts(turn));
+      this.pin("r", "b", parts(turn));
+    }
     // Dev builds only: the debug menu's touch button (`42_debug_menu.md`).
     if (onDebug && this.touch && DEBUG_TOOLS) {
       const dbg = this.hudButton(
@@ -488,6 +504,13 @@ export class Hud {
     set(this.useParts, use);
     set(this.actionParts, action);
     this.useLabel?.setText(one ? "Do" : "Use");
+  }
+
+  /** Show or hide the Turn button (touch only): on while a turnable furniture piece is held in a house. */
+  setTurnShown(on: boolean): void {
+    this.turnButton?.setVisible(on);
+    const hit = this.turnButton?.hit;
+    if (hit?.input) hit.input.enabled = on;
   }
 
   /** True while a finger or the mouse holds the Use button. */

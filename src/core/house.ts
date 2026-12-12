@@ -6,6 +6,7 @@ import { HARDWOOD } from "./items";
 import { visibleTier } from "./map";
 import { pondDigging } from "./pondsite";
 import type { GameState } from "./save";
+import { footprintTiles, furnitureById } from "./furniture";
 import { tileKey } from "./tilekey";
 
 /**
@@ -239,8 +240,11 @@ export function renoRefundProblem(
     return `Take back the ${on.name.toLowerCase()} first, it is built on this.`;
   const area = renoArea(id);
   const full =
-    [...g.furniture.each(map)].some((f) => area.has(tileKey(f.x, f.y))) ||
-    [...g.chests.each(map)].some((c) => area.has(tileKey(c.x, c.y)));
+    [...g.furniture.each(map)].some((f) =>
+      footprintTiles(f.x, f.y, furnitureById(f.id), f.rot ?? 0).some((t) =>
+        area.has(tileKey(t.x, t.y)),
+      ),
+    ) || [...g.chests.each(map)].some((c) => area.has(tileKey(c.x, c.y)));
   return full
     ? "Clear your furniture and chests out of the new area first."
     : undefined;

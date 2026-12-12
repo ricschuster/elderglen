@@ -511,4 +511,26 @@ describe("resolveAction: as another player", () => {
       before,
     );
   });
+
+  it("stands a turned piece with the context's turn", () => {
+    const house = maps.get("house");
+    const g = newGame();
+    g.inventory.add("writing-desk");
+    let placed = false;
+    for (let y = 0; y < house.height && !placed; y++)
+      for (let x = 0; x < house.width && !placed; x++) {
+        use(
+          g,
+          item("writing-desk"),
+          { ...ctx({ mapId: "house", map: house }), rot: 1 },
+          { x, y },
+        );
+        const rec = g.furniture.recordAt("house", x, y);
+        if (rec) {
+          placed = true;
+          expect(rec.rot).toBe(1);
+        }
+      }
+    expect(placed).toBe(true);
+  });
 });
