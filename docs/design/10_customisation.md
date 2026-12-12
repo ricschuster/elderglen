@@ -75,6 +75,11 @@ Parts to consider, each a separate slice:
 - Placeholder art first. Furniture is many small sprites, so it is an art cost
   to budget for the art pass (#58).
 
+Settled 2026-12-12 in note 130 (furniture): Stardew footprints at our scale, rotation by kind,
+wall pieces, five people styles with a core set each, each people's catalogue sold by its
+people, sitting, items on tables, lamps and fireplaces, and Oriel's starting furniture. Where
+note 130 and the lines below differ, note 130 wins.
+
 ## Decisions (2026-10-31)
 
 Each was a choice with a Stardew option, checked against the saved Furniture
