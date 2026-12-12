@@ -37,7 +37,17 @@ day run, fixed camera). Measured on plain floor away from any light:
   just gets there faster. The flat outdoor night after 20:00 differs from note 129 ruling 4
   (deepens to 02:00); it may be winter or the snow, and is recorded here only, not reopened.
 
-Not measured: other seasons (the fade likely moves with nightfall), a clear winter day.
+- **Outdoors in every season (a later run the same day, `seasons/<season>/f_*`, open ground
+  away from lights, one shot per about 10 game minutes from 06:30 to 02:00):** the fade
+  starts about 18:00 in spring and summer, 17:00 in fall and 15:00 in winter (clear and snowy
+  alike), takes about 4 hours 45 minutes, then holds flat to 02:00. Full dark is about 22:45
+  in spring and summer, 21:45 in fall, 19:50 in winter. Our `NIGHTFALL` puts the start of the
+  fade an hour later than Stardew in spring, summer and fall and two hours later in winter.
+  Recorded here (SC-246); whether to retune `NIGHTFALL` and the outdoor curve is an owner
+  question for note 129, not reopened here.
+
+Not measured: indoors in seasons other than winter (assumed to start with outdoors, as in
+winter), a rainy day.
 
 ## Owner rulings (2026-12-12)
 
