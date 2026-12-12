@@ -5707,3 +5707,32 @@ apricot`), strip `ft8-apricot-strip.png` (apple and apricot winter beside the fo
 4x and 1x).
 
 **Owner look (2026-12-12):** the apricot winter tree approved as drawn.
+
+## Package FT9 (2026-12-12): cherry winter tree
+
+The cherry's own bare tree by the approved apple and apricot method (FT7e, FT7f, FT8).
+
+**Method:** `plants/cherry.png` (summer, not the blossom sibling) with the leaves stripped;
+every bark pixel from row 52 down kept exactly (trunk and left stub), and the leader from row
+43 where it shows below the leaves, with the side branch's B0 underside at rows 47 to 51. The
+stubs grow on from a scratch script of hand placed strokes (not kept): the leader at 4 px
+(closed bark 0 outline) to row 34, then 3 px (bark 3, 4, 0) and 2 px (bark 4 over bark 1) to
+a top fork at rows 5 to 12; the left limb at 4 px to row 40 and 3 px to row 35, forking into a rising inner
+branch and two outward laterals; the right side branch at 2 px (its summer wood lit tones over
+the kept underside) out to the low right lobe; tiers off the leader, two to the right and two
+to the left, as a cherry's whorls. Long tips run as 2 px first, 1 px bark 1 for the last two
+or three pixels at the rim. Then two px rounds at 8x: the flat 2 px bars and flat tip runs
+(top left fork, right at rows 28 and 41, left at rows 24 and 36) made single leaning tips,
+the striped fork base below the top widened (bark 3), a long droop shortened.
+
+**Files:** `plants/cherry-winter.png` (48x80, anchor as the apple), `cherry-winter-mass.png`
+(the 1 px tips, leaf 4 mask) and `cherry-winter-wood.png` (the rest).
+
+**Judgement calls:** the cherry's limbs are 4 px at most (its summer stubs), so it is the
+slimmest of the three bare trees, as in summer. The crown follows the leafy outline: the
+narrow tall top, the wide middle out to both edges, the low left lobe to row 49. The middle
+between left limb and leader keeps a gap with two short twigs, as the apple's.
+
+Review: `art-source/build/review/ft9-cherry-winter.png` (`review_ft1.py --winter --species
+cherry`), strip `ft9-cherry-strip.png` (apple, apricot and cherry winter beside the leafy
+cherry, 4x and 1x).
