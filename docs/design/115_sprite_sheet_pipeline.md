@@ -6170,3 +6170,42 @@ fix round used.
 
 Review: `art-source/build/review/yt2c-apple.png` and `yt2c-apricot.png` (`review_yt.py apple`
 and `apricot`, copied).
+
+## Package YT3b (2026-12-12): apricot young wood and shape pass
+
+The apricot stage 3 wood redrawn and the px shape pass on the four young apricot stages. The
+PNGs were edited in place by small scripts on the token grid (the seed was not re-run);
+`apricot-young-seed.py` is frozen now and must not be re-run with `--force`. Heights, cells and
+feet are kept; only existing palette colours are used.
+
+- **Stage 3 wood:** the 8 px post is gone. The trunk is 6 px with outline (interior x 23 to 26)
+  from the ground to a low fork at y 38, about a third of the height as on the grown apricot,
+  with the grown trunk's warm bark (a lit `bark` 5 left edge broken by `bark` 4, `bark` 3 and 1
+  flecks, a `bark` 2 right side) and a soft concave root flare (6 to 12 px interior over y 50
+  to 54, a 14 px foot row) with no leg gap. Three slender limbs leave the fork: left and right
+  2 px interior at the crotch tapering to 1 px, slightly crooked, up to the bottoms of the two
+  low clumps; the centre limb 2 px tapering to 1 px with a one pixel jog at y 28, into the
+  centre clump. All three show in the sky under the crown; the old limb glimpses inside the
+  clumps above y 22 are kept. The leaf tuft on the old post (y 31 to 35) was removed, since
+  the right limb now runs there.
+- **Stage 3 crown:** the lit upper left broken with a sky notch on the left clump's rim (y 14),
+  a darker under leaf below it and a darker seam in its flat lit block (x 5, y 12), and a notch
+  and darker seam on the centre clump's upper left (x 17 to 21, y 11 to 12). Hanging leaves
+  under the low clumps are set apart by an olive seam above them (left x 13 to 14, y 25; right
+  x 33 to 34, y 26), the left one relit with a lit tip. Leaves touching new sky were closed
+  with olive; two lone holes in the crown filled.
+- **Stage 2:** the left clump's top left corner rounded, a notch on its left edge (y 12 to 13)
+  so a small hanging leaf sits apart below it, the limb shown one pixel further into the clump
+  and its right side outlined. The trunk base slimmed by one pixel a side (foot row 10 px, was
+  12) and the root crease pixel removed. A lone hole and two gaps in the trunk's right outline
+  beside the side tuft closed.
+- **Stage 1:** a one pixel `bark` 2 twig joins the low side leaf to the trunk.
+- **Stage 0:** unchanged.
+
+**Judgement calls:** the limbs end at the low clumps' undersides rather than running visibly
+to the top clumps, since the low clumps sit in front; the old glimpses inside the crown carry
+the rest. The fork height follows the grown apricot's proportion, not YT1's (which forked at
+y 28, under the crown). Limbs are 3 to 4 px with outline, under the grown tree's 4 to 5. The
+stage 1 and 2 leaves of YT2c are kept as they are. One fix round (holes) used.
+
+Review: `art-source/build/review/yt3b-apricot.png` (`review_yt.py apricot`, copied).
