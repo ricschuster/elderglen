@@ -1,0 +1,146 @@
+# Cherry young stage 3 crown, hand placed leaves (Package YT4, note 115, 2026-12-12).
+# Read by art-source/plants/cherry-young-seed.py through leaves_hand.py's read_list and compose,
+# on a base holding the YT1 silhouette and the YT4 wood. The library is the grown cherry's
+# (cherry-leaves.list, the apple's), so the young crown's leaves are the grown tree's leaves;
+# only the placements are new: "<leaf> <cx> <cy> <tone>" in the 48 by 56 cell, back first, front
+# last. Tones D (1, 2, 3), S (2, 3, 4), M (2, 4, 5), L (3, 4, 5) as `leaf` steps, written in the
+# warm greens (WARM). The cherry's tall crown, widest low, in five masses (top, upper middle,
+# the wide middle, the low left and low right lobes, sky between the lobes): leaves overlap less
+# than the apple's, so olive seams part the masses. "tip <x> <y>" a one pixel spike past the rim,
+# "bark <x> <y> <step>" a limb glimpse in a gap.
+
+leaf u
+.h.
+.hm
+hmm
+hmo
+.mo
+.o.
+
+leaf ur
+....hh
+..hhm.
+.hmmo.
+mmmo..
+mo....
+
+leaf r
+..hhh..
+mmmmmhh
+.oooom.
+
+leaf dr
+hhh...
+mmmh..
+.ommm.
+..oomm
+....om
+
+leaf d
+hm.
+hmm
+hmo
+mmo
+.mo
+.o.
+
+leaf dl
+...hhh
+..hmmm
+.mmmo.
+mmoo..
+mo....
+
+leaf l
+..hhh..
+hhmmmmm
+.moooo.
+
+leaf ul
+hh....
+.mhh..
+.ommh.
+..ommm
+....om
+
+leaf s
+.hh
+hmm
+mo.
+
+
+# ---- back layer
+u 23 8 D
+u 19 12 D
+u 27 12 D
+ul 17 16 D
+ur 30 16 D
+l 13 21 D
+d 19 20 D
+d 26 20 D
+r 34 21 D
+dl 15 27 D
+d 18 30 D
+d 27 29 D
+dr 31 29 D
+
+# ---- rim layer
+u 22 7 M
+ul 19 8 M
+ur 27 8 S
+ur 30 11 S
+ul 16 12 S
+l 14 16 S
+r 33 15 S
+l 11 21 S
+r 36 19 S
+dr 36 23 D
+dr 35 26 S
+l 12 26 S
+dl 13 30 D
+d 16 32 D
+d 20 31 D
+r 33 28 S
+dr 32 31 D
+d 29 32 D
+d 26 30 D
+
+# ---- mid layer
+s 22 10 S
+u 25 10 S
+ul 21 14 S
+u 26 15 S
+dl 18 18 S
+r 23 18 S
+d 31 20 S
+ur 30 23 S
+dl 16 23 S
+u 18 26 S
+d 20 27 S
+u 28 26 S
+d 25 27 S
+s 31 25 S
+s 15 29 S
+s 29 30 S
+
+u 20 19 S
+ur 24 20 S
+d 22 23 S
+l 18 22 S
+r 27 22 S
+s 23 17 L
+
+# ---- front layer
+ul 20 6 L
+u 24 9 L
+ul 16 13 L
+u 22 14 M
+ur 29 14 S
+ul 12 19 L
+s 18 21 L
+u 26 19 L
+ur 32 19 S
+ul 14 25 L
+u 27 25 M
+s 17 28 S
+s 30 28 S
