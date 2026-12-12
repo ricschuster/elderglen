@@ -153,6 +153,9 @@ F5 (2026-12-12): `FurnitureDef.light` is a glow radius in tiles through the note
 
 ## Open
 
+- Night indoors: the house draws no night layer, so lamp and hearth glows (F5) do not show.
+  When and how dark the house gets at night is a design call for the owner (note 129 covers
+  outdoors only).
 - SC-243 and SC-244: the owner's screenshots of a furnished Stardew house would answer both
   and give the art references.
 - Prices for each catalogue and piece (note 07 placeholders).
