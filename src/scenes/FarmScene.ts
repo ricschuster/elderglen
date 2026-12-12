@@ -2693,7 +2693,7 @@ export class FarmScene extends Phaser.Scene {
     const map = this.mapId;
     // In any house a guest stands down furniture and paper and lifts a piece with the axe or pickaxe (note 110).
     if (isHouseMap(map)) {
-      const home = { map, x: front.x, y: front.y };
+      const home = { map, x: front.x, y: front.y, facing: this.facing };
       if (
         held.kind === "item" &&
         (decorById(held.id) ||

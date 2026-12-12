@@ -93,7 +93,7 @@ export function clearSpouseRoom(g: GameState): number {
   let moved = 0;
   for (const f of [...g.furniture.each(HOUSE_MAP)]) {
     if (!area.has(tileKey(f.x, f.y))) continue;
-    g.furniture.remove(HOUSE_MAP, f.x, f.y);
+    g.furniture.removeRecord(f);
     if (store(f.id, 1) > 0) g.furniture.stash.push(f.id);
     moved += 1;
   }

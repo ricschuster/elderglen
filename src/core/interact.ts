@@ -26,6 +26,8 @@ import { rodById } from "./fishing";
 import {
   CATALOGUE_ITEM,
   furnitureById,
+  anchorFromFaced,
+  footprintSize,
   pickUpFurniture,
   placeFurniture,
 } from "./furniture";
@@ -247,8 +249,11 @@ function useOn(
     // In the house the held piece is stood down, and the axe or pickaxe takes one up.
     if (held.kind === "item" && decorById(held.id))
       return report(applyDecor(g, mapId, x, y, held.id));
-    if (held.kind === "item" && furnitureById(held.id))
-      return report(placeFurniture(g, map, mapId, x, y, held.id));
+    if (held.kind === "item" && furnitureById(held.id)) {
+      const [w, d] = footprintSize(furnitureById(held.id), 0);
+      const a = anchorFromFaced({ x, y }, ctx.facing, w, d);
+      return report(placeFurniture(g, map, mapId, a.x, a.y, held.id));
+    }
     if (isLiftTool(held) && g.furniture.at(mapId, x, y))
       return report(pickUpFurniture(g, mapId, x, y));
   }

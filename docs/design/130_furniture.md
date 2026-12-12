@@ -124,6 +124,15 @@ Then the art, human country first, after the owner's screenshots (SC-243, SC-244
   pieces already standing. A rug with a piece on it cannot be picked up.
 - An older save's piece that no longer fits at its tile goes to the stash, as after an upgrade.
 
+### Built
+
+F1 (2026-12-12): `FurnitureDef` has `kind`, `size` and `turns`; a placed piece keeps `rot` (omitted at 0)
+and the `Furniture` class indexes every covered tile, with rugs on their own layer. `canStand`,
+`placeFurniture`, `pickUpFurniture` and `carryFurniture` work on whole footprints; `anchorFromFaced`
+sets the anchor from the faced tile. A guest's `home-place` intent may carry `facing` (default down).
+Drawing, rotate input and the overlap check against the floor in `Furniture.load` (it checks piece
+overlap only, as it has no map) are left to F2.
+
 ## Open
 
 - SC-243 and SC-244: the owner's screenshots of a furnished Stardew house would answer both

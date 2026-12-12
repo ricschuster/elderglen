@@ -210,4 +210,15 @@ describe("chests and lights for any player in any house", () => {
     expect(lightAt(back, "house@p2", TILE2.x, TILE2.y)?.id).toBe("torch");
     expect(back.chests.at("house", TILE.x, TILE.y)).toBeUndefined();
   });
+
+  it("a guest's wide piece runs away from the facing, so facing left puts the faced tile at its right end", () => {
+    const { g, ann } = hosted();
+    g.players.get(ann).inventory.add("bookshelf");
+    const intent = { ...place("house@p2", TILE, "bookshelf"), facing: "left" };
+    expect(applyHomePlace(g, ann, intent)).toBeUndefined();
+    expect(g.furniture.recordAt("house@p2", TILE.x, TILE.y)).toMatchObject({
+      x: TILE.x - 1,
+      y: TILE.y,
+    });
+  });
 });

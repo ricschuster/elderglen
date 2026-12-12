@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { maps } from "../src/content/maps";
 import {
+  anchorFromFaced,
+  canStand,
+  footprintSize,
+  footprintTiles,
+  Furniture,
   CATALOGUE_ITEM,
   CATALOGUE_PRICE,
   takeCatalogueCopy,
@@ -342,5 +347,142 @@ describe("furniture catalogue", () => {
     const raw = JSON.parse(serialize(newGame()));
     delete raw.catalogue;
     expect(deserialize(JSON.stringify(raw))?.catalogue).toBe(false);
+  });
+});
+
+describe("footprints and turns (note 130 F1)", () => {
+  const def = (id: string) => FURNITURE.find((f) => f.id === id)!;
+  /** A run of open floor tiles wide enough for the biggest rug, found by trying the placement. */
+  const spot = (() => {
+    for (let y = 2; y < 44; y++)
+      for (let x = 2; x < 70; x++) {
+        const g = newGame();
+        g.inventory.add("braided-rug");
+        g.inventory.add("round-table");
+        if (
+          placeFurniture(g, room, "house", x, y, "braided-rug").ok &&
+          canStand(g, room, "house", x, y, "round-table")
+        )
+          return { x, y };
+      }
+    throw new Error("no room");
+  })();
+  const { x, y } = spot;
+  const pack = (...ids: string[]) => {
+    const g = newGame();
+    for (const id of ids) g.inventory.add(id);
+    return g;
+  };
+
+  it("lists footprint tiles and swaps them on an odd turn", () => {
+    expect(footprintSize(def("rag-rug"), 0)).toEqual([3, 2]);
+    expect(footprintSize(def("rag-rug"), 1)).toEqual([2, 3]);
+    expect(footprintTiles(5, 5, def("writing-desk"), 0)).toEqual([
+      { x: 5, y: 5 },
+      { x: 6, y: 5 },
+    ]);
+    expect(footprintTiles(5, 5, def("writing-desk"), 1)).toEqual([
+      { x: 5, y: 5 },
+      { x: 5, y: 6 },
+    ]);
+    expect(footprintSize(def("oak-chair"), 3)).toEqual([1, 1]);
+  });
+
+  it("puts the anchor by the facing", () => {
+    const f = { x: 10, y: 10 };
+    expect(anchorFromFaced(f, "up", 3, 2)).toEqual({ x: 10, y: 9 });
+    expect(anchorFromFaced(f, "down", 3, 2)).toEqual({ x: 10, y: 10 });
+    expect(anchorFromFaced(f, "right", 3, 2)).toEqual({ x: 10, y: 10 });
+    expect(anchorFromFaced(f, "left", 3, 2)).toEqual({ x: 8, y: 10 });
+  });
+
+  it("covers every tile, refuses overlap and lifts from any tile", () => {
+    const g = pack("round-table", "oak-chair");
+    expect(placeFurniture(g, room, "house", x, y, "round-table").ok).toBe(true);
+    for (const [dx = 0, dy = 0] of [
+      [0, 0],
+      [1, 0],
+      [0, 1],
+      [1, 1],
+    ]) {
+      expect(g.furniture.at("house", x + dx, y + dy)).toBe("round-table");
+      expect(g.furniture.blocks("house", x + dx, y + dy)).toBe(true);
+    }
+    expect(g.furniture.recordAt("house", x + 1, y + 1)).toMatchObject({ x, y });
+    expect(placeFurniture(g, room, "house", x + 1, y + 1, "oak-chair")).toEqual(
+      { ok: false, reason: "cannot place here" },
+    );
+    expect(pickUpFurniture(g, "house", x + 1, y + 1).ok).toBe(true);
+    expect(g.furniture.count).toBe(0);
+    expect(g.inventory.count("round-table")).toBe(1);
+  });
+
+  it("lets a piece stand on a rug and a rug go under a piece", () => {
+    const g = pack("rag-rug", "oak-chair", "braided-rug", "round-table");
+    expect(placeFurniture(g, room, "house", x, y, "rag-rug").ok).toBe(true);
+    expect(placeFurniture(g, room, "house", x + 1, y, "oak-chair").ok).toBe(
+      true,
+    );
+    expect(g.furniture.at("house", x + 1, y)).toBe("oak-chair");
+    expect(g.furniture.blocks("house", x, y)).toBe(false);
+  });
+
+  it("will not lift a rug with a piece on it", () => {
+    const g = pack("rag-rug", "oak-chair");
+    placeFurniture(g, room, "house", x, y, "rag-rug");
+    placeFurniture(g, room, "house", x + 1, y, "oak-chair");
+    expect(pickUpFurniture(g, "house", x, y)).toEqual({
+      ok: false,
+      reason: "clear the rug first",
+    });
+    expect(g.furniture.count).toBe(2);
+    pickUpFurniture(g, "house", x + 1, y);
+    expect(pickUpFurniture(g, "house", x, y).ok).toBe(true);
+  });
+
+  it("allows a rug under a piece already standing, and one rug only", () => {
+    const g = pack("round-table", "rag-rug", "reed-mat");
+    placeFurniture(g, room, "house", x + 1, y + 1, "round-table");
+    expect(placeFurniture(g, room, "house", x, y, "rag-rug").ok).toBe(true);
+    expect(placeFurniture(g, room, "house", x + 2, y, "reed-mat").ok).toBe(
+      false,
+    );
+  });
+
+  it("refuses a turn the piece cannot take", () => {
+    const g = pack("round-table", "oak-chair");
+    expect(placeFurniture(g, room, "house", x, y, "round-table", 1).ok).toBe(
+      false,
+    );
+    expect(placeFurniture(g, room, "house", x, y, "oak-chair", 4).ok).toBe(
+      false,
+    );
+    expect(placeFurniture(g, room, "house", x, y, "oak-chair", 3).ok).toBe(
+      true,
+    );
+  });
+
+  it("keeps the turn through a save and sends a piece that no longer fits to the stash", () => {
+    const g = pack("writing-desk");
+    expect(placeFurniture(g, room, "house", x, y, "writing-desk", 1).ok).toBe(
+      true,
+    );
+    const back = deserialize(serialize(g));
+    expect(back!.furniture.recordAt("house", x, y + 1)).toMatchObject({
+      id: "writing-desk",
+      rot: 1,
+    });
+    // An older save: 1 by 1 rugs side by side, now 3 by 2 and overlapping.
+    const raw = {
+      placed: [
+        { map: "house", x, y, id: "rag-rug" },
+        { map: "house", x: x + 1, y, id: "rag-rug" },
+      ],
+      stash: [],
+    };
+    const f = new Furniture();
+    f.load(raw);
+    expect(f.count).toBe(1);
+    expect(f.stash).toEqual(["rag-rug"]);
   });
 });

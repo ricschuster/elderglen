@@ -3,63 +3,82 @@
     "id": "wooden-stool",
     "name": "Wooden stool",
     "price": 60,
-    "color": "#a8784a"
+    "color": "#a8784a",
+    "kind": "seat"
   },
   {
     "id": "oak-chair",
     "name": "Oak chair",
     "price": 90,
-    "color": "#8a5a32"
+    "color": "#8a5a32",
+    "kind": "chair",
+    "turns": 4
   },
   {
     "id": "round-table",
     "name": "Round table",
     "price": 250,
-    "color": "#b88a58"
+    "color": "#b88a58",
+    "kind": "table",
+    "size": [2, 2]
   },
   {
     "id": "bookshelf",
     "name": "Bookshelf",
     "price": 350,
-    "color": "#6a4a2a"
+    "color": "#6a4a2a",
+    "kind": "shelf",
+    "size": [2, 1]
   },
   {
     "id": "armchair",
     "name": "Armchair",
     "price": 400,
-    "color": "#a04a3a"
+    "color": "#a04a3a",
+    "kind": "chair",
+    "turns": 4
   },
   {
     "id": "clothes-chest",
     "name": "Clothes chest",
     "price": 300,
-    "color": "#7a5a3a"
+    "color": "#7a5a3a",
+    "kind": "dresser",
+    "size": [2, 1]
   },
   {
     "id": "potted-fern",
     "name": "Potted fern",
     "price": 110,
-    "color": "#3f8a4a"
+    "color": "#3f8a4a",
+    "kind": "plant"
   },
   {
     "id": "oil-lamp",
     "name": "Standing lamp",
     "price": 150,
-    "color": "#e8c050"
+    "color": "#e8c050",
+    "kind": "lamp"
   },
   {
     "id": "rag-rug",
     "name": "Rag rug",
     "price": 120,
     "color": "#c06a5a",
-    "rug": true
+    "rug": true,
+    "kind": "rug",
+    "size": [3, 2],
+    "turns": 2
   },
   {
     "id": "reed-mat",
     "name": "Reed mat",
     "price": 80,
     "color": "#c8b070",
-    "rug": true
+    "rug": true,
+    "kind": "rug",
+    "size": [2, 1],
+    "turns": 2
   },
   {
     "id": "gourd-lamp",
@@ -123,35 +142,46 @@
     "name": "Pine wardrobe",
     "price": 520,
     "color": "#b08a58",
-    "catalogue": true
+    "catalogue": true,
+    "kind": "dresser",
+    "size": [2, 1]
   },
   {
     "id": "writing-desk",
     "name": "Writing desk",
     "price": 480,
     "color": "#7a5230",
-    "catalogue": true
+    "catalogue": true,
+    "kind": "table",
+    "size": [2, 1],
+    "turns": 2
   },
   {
     "id": "window-bench",
     "name": "Window bench",
     "price": 340,
     "color": "#a87a4a",
-    "catalogue": true
+    "catalogue": true,
+    "kind": "seat",
+    "size": [2, 1],
+    "turns": 4
   },
   {
     "id": "hanging-planter",
     "name": "Hanging planter",
     "price": 210,
     "color": "#4f9a52",
-    "catalogue": true
+    "catalogue": true,
+    "kind": "plant"
   },
   {
     "id": "stone-hearth-screen",
     "name": "Hearth screen",
     "price": 460,
     "color": "#6a6a72",
-    "catalogue": true
+    "catalogue": true,
+    "kind": "hearth",
+    "size": [2, 1]
   },
   {
     "id": "braided-rug",
@@ -159,275 +189,316 @@
     "price": 260,
     "color": "#8a5a7a",
     "catalogue": true,
-    "rug": true
+    "rug": true,
+    "kind": "rug",
+    "size": [3, 3]
   },
   {
     "id": "workbench",
     "name": "Workbench",
     "price": 2000,
     "color": "#8a6a3a",
-    "station": "workbench"
+    "station": "workbench",
+    "kind": "station"
   },
   {
     "id": "furniture-catalogue",
     "name": "Furniture Catalogue",
     "price": 200000,
     "color": "#c8a24a",
-    "catalogueBook": true
+    "catalogueBook": true,
+    "kind": "book"
   },
   {
     "id": "steadfast-lamp",
     "name": "Steadfast lamp",
     "price": 0,
     "color": "#e0a830",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "green-glass-lantern",
     "name": "Green-glass lantern",
     "price": 0,
     "color": "#5fa87a",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "spinning-top",
     "name": "Spinning top",
     "price": 120,
-    "color": "#d9a441"
+    "color": "#d9a441",
+    "kind": "deco"
   },
   {
     "id": "feather-jar",
     "name": "Feather jar",
     "price": 120,
-    "color": "#9ec3d6"
+    "color": "#9ec3d6",
+    "kind": "deco"
   },
   {
     "id": "poetry-book-stand",
     "name": "Poetry book stand",
     "price": 120,
-    "color": "#6b4f7a"
+    "color": "#6b4f7a",
+    "kind": "deco"
   },
   {
     "id": "shell-dish",
     "name": "Shell dish",
     "price": 120,
-    "color": "#e8c9b0"
+    "color": "#e8c9b0",
+    "kind": "deco"
   },
   {
     "id": "tide-bowl",
     "name": "Tide bowl",
     "price": 120,
-    "color": "#5b9fb0"
+    "color": "#5b9fb0",
+    "kind": "deco"
   },
   {
     "id": "alder-token",
     "name": "Alder's Token",
     "price": 120,
     "color": "#b8a446",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "aldreth-token",
     "name": "Aldreth's Token",
     "price": 120,
     "color": "#6eb846",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "aurelle-token",
     "name": "Aurelle's Token",
     "price": 120,
     "color": "#46b87b",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "barnaby-token",
     "name": "Barnaby's Token",
     "price": 120,
     "color": "#4697b8",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "bramwell-token",
     "name": "Bramwell's Token",
     "price": 120,
     "color": "#5246b8",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "cordelia-token",
     "name": "Cordelia's Token",
     "price": 120,
     "color": "#b146b8",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "cuthbert-token",
     "name": "Cuthbert's Token",
     "price": 120,
     "color": "#b84662",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "dilly-token",
     "name": "Dilly's Token",
     "price": 120,
     "color": "#b88846",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "dorrie-token",
     "name": "Dorrie's Token",
     "price": 120,
     "color": "#8bb846",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "dunmar-token",
     "name": "Dunmar's Token",
     "price": 120,
     "color": "#46b85f",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "fitch-token",
     "name": "Fitch's Token",
     "price": 120,
     "color": "#46b4b8",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "hattie-token",
     "name": "Hattie's Token",
     "price": 120,
     "color": "#4655b8",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "hester-token",
     "name": "Hester's Token",
     "price": 120,
     "color": "#9446b8",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "korvi-token",
     "name": "Korvi's Token",
     "price": 120,
     "color": "#b8467e",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "linnet-token",
     "name": "Linnet's Token",
     "price": 120,
     "color": "#b86b46",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "maren-token",
     "name": "Maren's Token",
     "price": 120,
     "color": "#a7b846",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "marl-token",
     "name": "Marl's Token",
     "price": 120,
     "color": "#49b846",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "odette-token",
     "name": "Odette's Token",
     "price": 120,
     "color": "#46b8a1",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "pim-token",
     "name": "Pim's Token",
     "price": 120,
     "color": "#4671b8",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "podge-token",
     "name": "Podge's Token",
     "price": 120,
     "color": "#7846b8",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "rosmarin-token",
     "name": "Rosmarin's Token",
     "price": 120,
     "color": "#b8469a",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "rufus-token",
     "name": "Rufus's Token",
     "price": 120,
     "color": "#b84f46",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "rundahl-token",
     "name": "Rundahl's Token",
     "price": 120,
     "color": "#b8ae46",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "rushie-token",
     "name": "Rushie's Token",
     "price": 120,
     "color": "#65b846",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "thalwen-token",
     "name": "Thalwen's Token",
     "price": 120,
     "color": "#46b885",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "thistle-token",
     "name": "Thistle's Token",
     "price": 120,
     "color": "#468eb8",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "tilda-token",
     "name": "Tilda's Token",
     "price": 120,
     "color": "#5c46b8",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "toby-token",
     "name": "Toby's Token",
     "price": 120,
     "color": "#b846b7",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "walter-token",
     "name": "Walter's Token",
     "price": 120,
     "color": "#b84658",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "wren-token",
     "name": "Wren's Token",
     "price": 120,
     "color": "#b89146",
-    "keepsake": true
+    "keepsake": true,
+    "kind": "keepsake"
   },
   {
     "id": "lantern-string",

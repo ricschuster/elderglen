@@ -96,11 +96,10 @@ export function evictToLostFound(
     addLost(g, key, c.id, 1);
     g.chests.remove(c.map, c.x, c.y);
   }
-  for (const p of g.furniture.save().placed)
-    if (p.map === homeMap) {
-      g.furniture.remove(p.map, p.x, p.y);
-      addLost(g, key, p.id, 1);
-    }
+  for (const p of [...g.furniture.each(homeMap)]) {
+    g.furniture.removeRecord(p);
+    addLost(g, key, p.id, 1);
+  }
 }
 
 /** The saved box, or undefined when empty. */

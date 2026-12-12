@@ -10,7 +10,14 @@ import { CASK, handOnCask, placeCask } from "./cask";
 import { handOnMachine, placeMachine } from "./machines";
 import { machineById } from "./processing";
 import { applyDecor, decorById } from "./decor";
-import { furnitureById, pickUpFurniture, placeFurniture } from "./furniture";
+import {
+  anchorFromFaced,
+  footprintSize,
+  furnitureById,
+  pickUpFurniture,
+  placeFurniture,
+} from "./furniture";
+import type { Facing } from "./movement";
 import {
   HOUSE_MAP,
   houseHolds,
@@ -80,8 +87,15 @@ export function applyHomePlace(
     if (item === CASK) return outcome(placeCask(g, map, x, y, mapId));
     if (machineById(item))
       return outcome(placeMachine(g, map, x, y, item, mapId));
-    if (furnitureById(item))
-      return outcome(placeFurniture(g, map, mapId, x, y, item));
+    if (furnitureById(item)) {
+      // The faced tile is sent; the facing (optional, default down) puts the footprint away from the player.
+      const f = intent.facing;
+      const facing: Facing =
+        f === "up" || f === "left" || f === "right" ? f : "down";
+      const [w, d] = footprintSize(furnitureById(item), 0);
+      const a = anchorFromFaced({ x, y }, facing, w, d);
+      return outcome(placeFurniture(g, map, mapId, a.x, a.y, item));
+    }
     return "That cannot be placed.";
   });
 }

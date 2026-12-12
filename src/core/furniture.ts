@@ -2,6 +2,7 @@ import furnitureData from "../content/furniture.json";
 import type { Outcome } from "./actions";
 import { HOUSE_LAYOUT, isHouseMap, legacyHouseTile } from "./house";
 import type { FarmMap } from "./map";
+import type { Facing } from "./movement";
 import type { GameState } from "./save";
 
 /**
@@ -31,6 +32,12 @@ export interface FurnitureDef {
   catalogueBook?: boolean;
   /** A keepsake that only mail brings (note 39): never sold, never in the catalogue. */
   keepsake?: boolean;
+  /** What the piece is: chair, seat, table, bed, rug, lamp, plant, shelf, dresser, hearth, deco, station, book, keepsake (note 130). */
+  kind?: string;
+  /** Width and depth in tiles at turn 0 (default 1 by 1). */
+  size?: [number, number];
+  /** How many ways it turns: 0 one way (default), 2 or 4 (note 130). */
+  turns?: 0 | 2 | 4;
 }
 
 export const FURNITURE = furnitureData as FurnitureDef[];
@@ -46,6 +53,59 @@ export interface PlacedFurniture {
   x: number;
   y: number;
   id: string;
+  /** Quarter turns, 1 to 3; omitted at 0 so older saves read the same. */
+  rot?: number;
+}
+
+export interface Tile {
+  x: number;
+  y: number;
+}
+
+/** Width and depth of a piece at a turn: an odd turn swaps them. */
+export function footprintSize(
+  def: FurnitureDef | undefined,
+  rot: number,
+): [number, number] {
+  const [w, d] = def?.size ?? [1, 1];
+  return rot % 2 === 1 ? [d, w] : [w, d];
+}
+
+/** Every tile a piece covers; (x, y) is the top left tile. */
+export function footprintTiles(
+  x: number,
+  y: number,
+  def: FurnitureDef | undefined,
+  rot: number,
+): Tile[] {
+  const [w, d] = footprintSize(def, rot);
+  const out: Tile[] = [];
+  for (let dy = 0; dy < d; dy++)
+    for (let dx = 0; dx < w; dx++) out.push({ x: x + dx, y: y + dy });
+  return out;
+}
+
+/**
+ * The anchor (top left tile) of a footprint of `w` by `d` (already turned) that
+ * runs away from the player: facing up the faced tile is its bottom left, facing
+ * down or right its top left, facing left its top right.
+ */
+export function anchorFromFaced(
+  faced: Tile,
+  facing: Facing,
+  w: number,
+  d: number,
+): Tile {
+  if (facing === "up") return { x: faced.x, y: faced.y - (d - 1) };
+  if (facing === "left") return { x: faced.x - (w - 1), y: faced.y };
+  return { x: faced.x, y: faced.y };
+}
+
+/** True when the piece can take this turn. */
+export function canTurnTo(def: FurnitureDef | undefined, rot: number): boolean {
+  return (
+    Number.isInteger(rot) && rot >= 0 && rot < Math.max(def?.turns ?? 0, 1)
+  );
 }
 
 const key = (map: string, x: number, y: number) => `${map}:${x},${y}`;
@@ -60,20 +120,39 @@ export const DAILY_STOCK = 4;
 
 /** Furniture placed in the house maps, and pieces that had nowhere to go. */
 export class Furniture {
-  private placed = new Map<string, PlacedFurniture>();
+  private list: PlacedFurniture[] = [];
+  /** Every covered tile to its piece, one index for pieces and one for rugs (a piece may stand on a rug). */
+  private pieceIdx = new Map<string, PlacedFurniture>();
+  private rugIdx = new Map<string, PlacedFurniture>();
   /** Pieces waiting for room in the backpack after a house upgrade. */
   stash: string[] = [];
 
+  private covered(p: PlacedFurniture): string[] {
+    return footprintTiles(p.x, p.y, furnitureById(p.id), p.rot ?? 0).map((t) =>
+      key(p.map, t.x, t.y),
+    );
+  }
+
+  private reindex(): void {
+    this.pieceIdx.clear();
+    this.rugIdx.clear();
+    for (const p of this.list) {
+      const idx = furnitureById(p.id)?.rug ? this.rugIdx : this.pieceIdx;
+      for (const k of this.covered(p)) idx.set(k, p);
+    }
+  }
+
   save(): FurnitureSave {
     return {
-      placed: [...this.placed.values()].map((p) => ({ ...p })),
+      placed: this.list.map((p) => ({ ...p })),
       stash: [...this.stash],
     };
   }
 
-  /** `layout` is the save's `houseLayout`; an older frame is moved (`legacyHouseTile`). */
+  /** `layout` is the save's `houseLayout`; an older frame is moved (`legacyHouseTile`). A piece that overlaps another goes to the stash. */
   load(raw: unknown, layout = HOUSE_LAYOUT): void {
-    this.placed.clear();
+    this.list = [];
+    this.reindex();
     this.stash = [];
     if (typeof raw !== "object" || raw === null) return;
     const data = raw as Partial<FurnitureSave>;
@@ -89,53 +168,83 @@ export class Furniture {
           furnitureById(p.id);
         if (!ok) continue;
         const at = legacyHouseTile(p.map, p.x, p.y, layout);
-        this.add(at.map, at.x, at.y, p.id);
+        const rot = canTurnTo(furnitureById(p.id), p.rot ?? 0)
+          ? (p.rot ?? 0)
+          : 0;
+        if (!this.add(at.map, at.x, at.y, p.id, rot)) this.stash.push(p.id);
       }
     if (Array.isArray(data.stash))
-      this.stash = data.stash.filter((id) => furnitureById(id));
+      this.stash.push(...data.stash.filter((id) => furnitureById(id)));
   }
 
   *each(map: string): Generator<PlacedFurniture> {
-    for (const p of this.placed.values()) if (p.map === map) yield p;
+    for (const p of this.list) if (p.map === map) yield p;
   }
 
-  /** The piece id on a tile, if any. */
+  /** The piece covering a tile (a piece before a rug), with its anchor and turn. */
+  recordAt(map: string, x: number, y: number): PlacedFurniture | undefined {
+    const k = key(map, x, y);
+    return this.pieceIdx.get(k) ?? this.rugIdx.get(k);
+  }
+
+  /** The rug covering a tile, if any. */
+  rugAt(map: string, x: number, y: number): PlacedFurniture | undefined {
+    return this.rugIdx.get(key(map, x, y));
+  }
+
+  /** The non-rug piece covering a tile, if any. */
+  pieceAt(map: string, x: number, y: number): PlacedFurniture | undefined {
+    return this.pieceIdx.get(key(map, x, y));
+  }
+
+  /** The piece id on a tile, if any (a piece before a rug). */
   at(map: string, x: number, y: number): string | undefined {
-    return this.placed.get(key(map, x, y))?.id;
+    return this.recordAt(map, x, y)?.id;
   }
 
-  /** True if a piece that blocks movement stands on the tile. */
+  /** True if a piece that blocks movement covers the tile. */
   blocks(map: string, x: number, y: number): boolean {
-    return (
-      !furnitureById(this.at(map, x, y))?.rug &&
-      this.at(map, x, y) !== undefined
-    );
+    return this.pieceIdx.has(key(map, x, y));
   }
 
   /** True if a piece with this id stands anywhere. */
   has(id: string): boolean {
-    return [...this.placed.values()].some((p) => p.id === id);
+    return this.list.some((p) => p.id === id);
   }
 
   get count(): number {
-    return this.placed.size;
+    return this.list.length;
   }
 
-  add(map: string, x: number, y: number, id: string): boolean {
-    if (!furnitureById(id) || this.placed.has(key(map, x, y))) return false;
-    this.placed.set(key(map, x, y), { map, x, y, id });
+  /** Stand a piece: refused if it overlaps another piece (or another rug, for a rug). Floor is the caller's check. */
+  add(map: string, x: number, y: number, id: string, rot = 0): boolean {
+    const def = furnitureById(id);
+    if (!def) return false;
+    const idx = def.rug ? this.rugIdx : this.pieceIdx;
+    const p: PlacedFurniture = { map, x, y, id };
+    if (rot) p.rot = rot;
+    if (this.covered(p).some((k) => idx.has(k))) return false;
+    this.list.push(p);
+    for (const k of this.covered(p)) idx.set(k, p);
     return true;
   }
 
+  /** Take up the piece covering a tile (a piece before a rug); returns its id. */
   remove(map: string, x: number, y: number): string | undefined {
-    const id = this.at(map, x, y);
-    this.placed.delete(key(map, x, y));
-    return id;
+    const rec = this.recordAt(map, x, y);
+    if (rec) this.removeRecord(rec);
+    return rec?.id;
+  }
+
+  /** Take up exactly this placed record. */
+  removeRecord(rec: PlacedFurniture): void {
+    this.list = this.list.filter((p) => p !== rec);
+    this.reindex();
   }
 
   /** Every piece standing on a map other than `map`, with its tile. */
   elsewhere(map: string): PlacedFurniture[] {
-    return [...this.placed.values()].filter((p) => p.map !== map);
+    return this.list.filter((p) => p.map !== map);
   }
 }
 
@@ -144,29 +253,43 @@ export interface FurnitureSave {
   stash: string[];
 }
 
-/** True when the tile can hold a piece: open floor, not a door, entry or service. */
+/**
+ * True when the tile can hold a piece: open floor, not a door, entry or service.
+ * With `id` the whole footprint at `rot` (x, y the anchor) must fit: a piece needs
+ * no other piece and a rug no other rug, but a piece may stand on a rug. Without
+ * `id` the tile must be bare, for machines, chests and casks.
+ */
 export function canStand(
   g: GameState,
   map: FarmMap,
   mapId: string,
   x: number,
   y: number,
+  id?: string,
+  rot = 0,
 ): boolean {
-  return (
-    !map.isBlocked(x, y) &&
-    !map.exitAt(x, y) &&
-    !map.entries.some((e) => e.x === x && e.y === y) &&
-    !map.serviceAt(x, y) &&
-    g.furniture.at(mapId, x, y) === undefined &&
-    // A machine or cask on the floor (owner 2026-11-25) takes the tile.
-    g.indoorMachines.get(x, y, mapId) === undefined &&
-    !g.casks.at(x, y, mapId)
+  const def = furnitureById(id);
+  const tiles = id ? footprintTiles(x, y, def, rot) : [{ x, y }];
+  return tiles.every(
+    (t) =>
+      !map.isBlocked(t.x, t.y) &&
+      !map.exitAt(t.x, t.y) &&
+      !map.entries.some((e) => e.x === t.x && e.y === t.y) &&
+      !map.serviceAt(t.x, t.y) &&
+      (id
+        ? def?.rug
+          ? !g.furniture.rugAt(mapId, t.x, t.y)
+          : !g.furniture.pieceAt(mapId, t.x, t.y)
+        : g.furniture.at(mapId, t.x, t.y) === undefined) &&
+      // A machine or cask on the floor (owner 2026-11-25) takes the tile.
+      g.indoorMachines.get(t.x, t.y, mapId) === undefined &&
+      !g.casks.at(t.x, t.y, mapId),
   );
 }
 
 const fail = (reason: string): Outcome => ({ ok: false, reason });
 
-/** Stand a piece from the backpack on the faced tile of a house map. Free. */
+/** Stand a piece from the backpack with its anchor (top left) at x, y. Free. */
 export function placeFurniture(
   g: GameState,
   map: FarmMap,
@@ -174,35 +297,46 @@ export function placeFurniture(
   x: number,
   y: number,
   id: string,
+  rot = 0,
 ): Outcome {
   if (!isHouseMap(mapId)) return fail("furniture needs the house");
-  if (!furnitureById(id)) return fail("not furniture");
+  const def = furnitureById(id);
+  if (!def) return fail("not furniture");
   if (g.inventory.count(id) < 1) return fail("no furniture");
-  if (!canStand(g, map, mapId, x, y)) return fail("cannot place here");
+  if (!canTurnTo(def, rot)) return fail("cannot turn that way");
+  if (!canStand(g, map, mapId, x, y, id, rot)) return fail("cannot place here");
   g.inventory.remove(id);
-  g.furniture.add(mapId, x, y, id);
+  g.furniture.add(mapId, x, y, id, rot);
   return { ok: true };
 }
 
-/** Take a piece up into the backpack. If the pack is full it stays. */
+/** Take a piece up into the backpack from any tile it covers. If the pack is full it stays. A rug with a piece on it stays. */
 export function pickUpFurniture(
   g: GameState,
   mapId: string,
   x: number,
   y: number,
 ): Outcome {
-  const id = g.furniture.at(mapId, x, y);
-  if (!id) return fail("nothing to act on");
-  if (g.inventory.room(id) < 1) return fail("backpack full");
-  g.furniture.remove(mapId, x, y);
-  g.inventory.add(id);
-  return { ok: true, item: id };
+  const rec = g.furniture.recordAt(mapId, x, y);
+  if (!rec) return fail("nothing to act on");
+  const def = furnitureById(rec.id);
+  if (
+    def?.rug &&
+    footprintTiles(rec.x, rec.y, def, rec.rot ?? 0).some((t) =>
+      g.furniture.pieceAt(mapId, t.x, t.y),
+    )
+  )
+    return fail("clear the rug first");
+  if (g.inventory.room(rec.id) < 1) return fail("backpack full");
+  g.furniture.removeRecord(rec);
+  g.inventory.add(rec.id);
+  return { ok: true, item: rec.id };
 }
 
 /**
  * Move furniture from other house maps onto this one after an upgrade. A piece
- * keeps its tile if it fits, else goes to the backpack, else waits in the
- * stash. Also tries to empty the stash into the backpack. Safe to repeat.
+ * keeps its tile and turn if its footprint fits, else goes to the backpack, else
+ * waits in the stash. Also tries to empty the stash into the backpack. Safe to repeat.
  */
 export function carryFurniture(
   g: GameState,
@@ -210,9 +344,9 @@ export function carryFurniture(
   mapId: string,
 ): void {
   for (const p of g.furniture.elsewhere(mapId)) {
-    g.furniture.remove(p.map, p.x, p.y);
-    if (canStand(g, map, mapId, p.x, p.y))
-      g.furniture.add(mapId, p.x, p.y, p.id);
+    g.furniture.removeRecord(p);
+    if (canStand(g, map, mapId, p.x, p.y, p.id, p.rot ?? 0))
+      g.furniture.add(mapId, p.x, p.y, p.id, p.rot ?? 0);
     else g.furniture.stash.push(p.id);
   }
   g.furniture.stash = g.furniture.stash.filter((id) => !g.inventory.add(id));
