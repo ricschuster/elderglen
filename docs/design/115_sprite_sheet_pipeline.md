@@ -5854,3 +5854,38 @@ and 1x).
 
 **Owner look (2026-12-12):** the orange winter tree approved as drawn; all six winter fruit
 trees are now approved.
+
+## Package TB1 (2026-12-12): tea bush finish
+
+The four tea bush pictures finished from the PT1b blockouts to the approved fruit trees'
+standard, each in a 16x32 cell standing on one tile: `tea-bush-0` (a cutting, 7 px), `-1`
+(young, three clumps, 12 px), `-2` (grown, the width of its tile, 20 px) and `-bearing` (22
+px), as PT1b's grids.
+
+**Method:** FT1d's hand placed leaves at bush scale, drawn as one digit a pixel grids
+(`crop` steps) in `art-source/plants/tea-bush-seed.py`, which refuses to write over the PNGs
+without `--force`. Each blade is a pointed lens two pixels wide and three to five long, its
+lit left a step above its shaded right, a crisp `crop` 0 parting under it and `crop` 1 in the
+deep gaps; blades stand up on top, point out at the sides with notches between, droop at the
+foot; each tip is one pixel capped by the closed `crop` 0 outline (the jagged edge). The
+layouts were drafted with a scratch blade line script (not kept, it read as streaks), then
+drawn by hand at 8x in two look rounds: round 1 the blade layouts; round 2 notches on the
+grown bush's right side, deeper notches between the young bush's three clumps, and a stronger
+bearing top (the bush under the fresh blades a step darker). The PNGs are the source now.
+
+**Files:** `art-source/plants/tea-bush-0.png`, `-1.png`, `-2.png`, `-bearing.png`,
+`tea-bush-seed.py`, `review_tb1.py`. No `-mass` or `-wood` layers: they are working layers of
+the seeded trees, which `export_sheets.py` skips, and the bush has no wood and no seed layers.
+
+**Judgement calls:** only the `crop` ramp (`crop` 4 the brightest on the body). The bearing's
+fresh blades are `crop` 5 with a `crop` 4 shade, the only `crop` 5 pixels, rather than PT1's
+`emerald`, which turns gold in `home-fall` and beige in `home-winter` while the bush bears in
+fall too. `crop` is a core ramp, so the bush looks the same in all four variants: an
+evergreen, which tea is. It reads on the snow ground as a dark blue green bush; a winter look
+needs no own picture (a snow dusting could come later as a sibling if the owner wants one).
+The grown bush keeps PT1b's oval bulk with a dark three row foot; no stem shows.
+
+Review: `art-source/build/review/tb1-tea-bush.png` (`review_tb1.py`: at 4x on a light floor
+the player, the grown apple and the four stages; the grown and bearing bushes under `home`,
+`home-summer`, `home-fall` and `home-winter`; the four at 8x; everything at 1x on grass and the
+four at 1x on winter ground; the game's ground shadow under every standing sprite).
