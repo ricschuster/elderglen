@@ -32,14 +32,13 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
    (F1) built 2026-12-07b.** Next: the **farm home** (design questions first, note 126).
 6. **Item icons by the new drawing rules (note 115).** Every icon sheet, wear, rocks, small placed
    things and all 17 tall machines done 2026-12-07 to 09; all 25 standing decor finished and
-   approved 2026-12-10 to 11 (ID1 to ID9b). **Now: plants** (note 115, "Plants round"): the fruit
-   trees, their fruit and the tea bush. All six fruit trees approved by 2026-12-11c (apple,
-   apricot, cherry, orange, peach low and wide, pomegranate; peach and pomegranate have
-   `-summer` siblings, as the orange). Winter: each species its own tree (owner, 2026-12-11d);
-   the apple's approved (FT7e/f, leaves removed, own limbs grown on in the same wood). Next: the
-   other five winter trees (orange keeps a dull leafy crown), the tea bush, then the sheets and
-   `farm-draw.ts` (pick up `-summer` and `-winter` siblings). Then creatures (16), ponds (2); furniture (68)
-   needs a design talk.
+   approved 2026-12-10 to 11 (ID1 to ID9b). **Plants** (note 115, "Plants round"): all six fruit
+   trees approved 2026-12-11c (peach, pomegranate and orange have `-summer` siblings); all six own
+   bare winter trees approved by 2026-12-12 (FT7f to FT12; the orange bare too, owner
+   2026-12-12); the tea bush's four stages approved 2026-12-12 (TB1, one look all year). **Next:
+   the tree sheets and `farm-draw.ts`** (pick up the `-summer` and `-winter` siblings, the tea
+   bush pictures instead of the tinted fruit tree; fix `review_ft1.py`'s peach summer label).
+   Then creatures (16), ponds (2); furniture (68) needs a design talk.
 7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
    map float arrays.
 8. **Night lights look (found 2026-12-11, design first):** the night wash (`0x0a1030` at 0.5,
@@ -47,7 +46,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
    night, and the glow is four flat rings of `0xffd27a` (`paintGlow`). Wanted: flames and lit
    faces bright above the wash, a smooth falloff; check Stardew's look first. Also `onlyAtNight`
    is stored but unread (lanterns light at dusk). Seen in a throwaway night render, 2026-12-11.
-Next: the other winter trees, tea bush and tree sheets (item 6), the night lights design (item 8), or the farm home design
+Next: the tree sheets and `farm-draw.ts` (item 6), the night lights design (item 8), or the farm home design
 questions. The season polish is parked in `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
