@@ -5813,3 +5813,5 @@ open (the summer crown's underside). The narrow notches in the leafy outline (ro
 Review: `art-source/build/review/ft11-pomegranate-winter.png` (`review_ft1.py --winter
 --species pomegranate`), strip `ft11-pomegranate-strip.png` (apple, apricot, cherry, peach and
 pomegranate winter beside the leafy pomegranate, 4x and 1x).
+
+**Owner look (2026-12-12):** the pomegranate winter tree approved as drawn.
