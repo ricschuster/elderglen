@@ -81,7 +81,7 @@ import { absoluteMinutes } from "../core/furnace";
 import { jobDone } from "../core/machines";
 import { CASK, caskDone } from "../core/cask";
 import { CHEST_COLOURS } from "../core/chestdefs";
-import { lightMapKey } from "../core/lights";
+import { isLitNow, lightMapKey } from "../core/lights";
 import { LIGHTNING_ROD } from "../core/lightning";
 import { decorTiles, isFarmDecor } from "../core/farmdecor";
 import { CAVE_MAP, caveDehydratorDone } from "../core/cave";
@@ -103,6 +103,7 @@ import {
   chestOpenKey,
   farmDecorKey,
   lightStillKey,
+  lightUnlitKey,
   GARDEN_POT_KEY,
   POND_KEY,
   POND_PIT_KEY,
@@ -277,9 +278,13 @@ export function drawGround(farm: FarmScene): void {
       img.x = (l.x + w / 2) * ts;
       standing(farm, img);
     } else {
-      const img = standing(farm, put(l.x, l.y, lightStillKey(l.id)));
-      // Lights flicker all the time, whatever onlyAtNight says: the stills are drawn lit (ID4b, ID8d).
-      startLoop(farm, img, l.id, l.x, l.y, true);
+      // An unlit lamp or fire draws its unlit still and does not flicker (note 129, rulings 5 and 6).
+      const lit = isLitNow(farm.state, l, farm.mapId, farm.lampsOn());
+      const img = standing(
+        farm,
+        put(l.x, l.y, lit ? lightStillKey(l.id) : lightUnlitKey(l.id)),
+      );
+      if (lit) startLoop(farm, img, l.id, l.x, l.y, true);
     }
   }
   if (isFarmMap(farm.mapId))

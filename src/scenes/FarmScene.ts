@@ -242,7 +242,13 @@ import { jobDone, statusText } from "../core/machines";
 import { caskStatus } from "../core/cask";
 
 import { chestById } from "../core/chests";
-import { isLight, lightAt, lightLayer, lightMapKey } from "../core/lights";
+import {
+  isLight,
+  isLitNow,
+  lightAt,
+  lightLayer,
+  lightMapKey,
+} from "../core/lights";
 import { drink, isDrink } from "../core/elixirs";
 
 import { type LitBomb } from "../core/bombs";
@@ -434,13 +440,14 @@ const WHEEL_STEP = 100;
 /** Fade time when the player walks through an exit, in milliseconds. */
 const FADE_MS = 200;
 /** Lamps that draw a soft halo at their lit head, with the head's height as a fraction down the picture or pixels from its top (note 129, ruling 2). */
-const HALO_HEADS: Record<string, { top?: number; frac?: number }> = {
-  "wood-lamp-post": { top: 5 },
-  "iron-lamp-post": { top: 5 },
-  "keepsake-lantern": { frac: 0.45 },
-  "hollow-lantern": { frac: 0.45 },
-  "gourd-lantern": { frac: 0.5 },
-};
+const HALO_HEADS: Record<string, { top?: number; frac?: number; dx?: number }> =
+  {
+    "wood-lamp-post": { top: 5 },
+    "iron-lamp-post": { top: 5 },
+    "keepsake-lantern": { frac: 0.66, dx: -3 },
+    "hollow-lantern": { frac: 0.68 },
+    "gourd-lantern": { frac: 0.77 },
+  };
 const POOL_KEY = "night-pool";
 const HALO_KEY = "night-halo";
 
@@ -3785,6 +3792,11 @@ export class FarmScene extends Phaser.Scene {
    */
   private drawGlow(): void {
     const clock = this.state.day.clock;
+    // Lamps change picture when it turns dusk, without the player leaving the map.
+    const on = this.lampsOn();
+    if (this.lampsWereOn !== undefined && this.lampsWereOn !== on)
+      this.render();
+    this.lampsWereOn = on;
     const maze = festivalOfMap(this.mapId)?.activity === "maze";
     const depth =
       this.outdoorSoil || maze
@@ -3815,7 +3827,7 @@ export class FarmScene extends Phaser.Scene {
       1,
     );
     const at = { x: this.pos.x / ts, y: (this.pos.y - ts / 2) / ts };
-    const lights = lightLayer(this.state, this.mapId, at);
+    const lights = lightLayer(this.state, this.mapId, at, this.lampsOn());
     const stamp = (this.poolStamp ??= this.make
       .image({ add: false })
       .setTexture(POOL_KEY)
@@ -3830,17 +3842,30 @@ export class FarmScene extends Phaser.Scene {
     this.drawHalos(depth, ts);
   }
 
+  /** True when placed lamps burn: dusk or later outdoors, and always indoors (mines are handled by the rule). */
+  lampsOn(): boolean {
+    const clock = this.state.day.clock;
+    return (
+      !this.outdoorSoil || darkness(dateOf(clock.day).season, clock.minutes) > 0
+    );
+  }
+  private lampsWereOn: boolean | undefined;
+
   /** The soft halo at each lit lamp head, above the dark. */
   private drawHalos(depth: number, ts: number): void {
     const heads: { x: number; y: number }[] = [];
     for (const p of this.state.placed.each(lightMapKey(this.mapId))) {
       const spec = HALO_HEADS[p.id];
-      if (!spec) continue;
+      if (!spec || !isLitNow(this.state, p, this.mapId, this.lampsOn()))
+        continue;
       const tex = this.textures.get(lightStillKey(p.id));
       const ph = tex.getSourceImage().height;
       const up =
         spec.top !== undefined ? ph - spec.top : ph * (1 - (spec.frac ?? 0.5));
-      heads.push({ x: (p.x + 0.5) * ts, y: (p.y + 1) * ts - up });
+      heads.push({
+        x: (p.x + 0.5) * ts + (spec.dx ?? 0),
+        y: (p.y + 1) * ts - up,
+      });
     }
     while (this.halos.length < heads.length) {
       const img = this.add

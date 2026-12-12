@@ -240,7 +240,7 @@
     "pickUp": "hand",
     "light": {
       "radius": 12,
-      "onlyAtNight": false
+      "onlyAtNight": true
     }
   },
   {
@@ -252,7 +252,7 @@
     "pickUp": "hand",
     "light": {
       "radius": 12,
-      "onlyAtNight": false
+      "onlyAtNight": true
     }
   },
   {
