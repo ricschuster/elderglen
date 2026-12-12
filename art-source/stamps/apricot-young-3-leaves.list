@@ -1,0 +1,198 @@
+# Apricot young stage 3 crown, hand placed leaves (Package YT3, note 115, 2026-12-12).
+# Read by art-source/plants/apricot-young-seed.py through leaves_hand.py's read_list and compose,
+# on a base holding the YT1 silhouette and the YT3 wood. The library is the grown apricot's
+# (apricot-leaves.list, the apple's), so the young crowns' leaves are the grown tree's leaves;
+# only the placements are new: "<leaf> <cx> <cy> <tone>" in the 48 by 56 cell, back first, front
+# last. Tones D (1, 2, 3), S (2, 3, 4), M (2, 4, 5), L (3, 4, 5) as `leaf` steps, written in the
+# warm greens (WARM). Five leaf clumps with sky between them, laid per clump from the centre
+# out: deep leaves in the body, mid leaves along the rim pointing outward, lit leaves on the
+# upper left, a few hanging leaves under the low edges ("tip <x> <y>" a one pixel spike).
+leaf u
+.h.
+.hm
+hmm
+hmo
+.mo
+.o.
+
+leaf ur
+....hh
+..hhm.
+.hmmo.
+mmmo..
+mo....
+
+leaf r
+..hhh..
+mmmmmhh
+.oooom.
+
+leaf dr
+hhh...
+mmmh..
+.ommm.
+..oomm
+....om
+
+leaf d
+hm.
+hmm
+hmo
+mmo
+.mo
+.o.
+
+leaf dl
+...hhh
+..hmmm
+.mmmo.
+mmoo..
+mo....
+
+leaf l
+..hhh..
+hhmmmmm
+.moooo.
+
+leaf ul
+hh....
+.mhh..
+.ommh.
+..ommm
+....om
+
+leaf s
+.hh
+hmm
+mo.
+
+
+
+# ---- back layer
+d 25 13 D
+d 7 16 D
+u 15 23 D
+d 31 25 D
+
+# ---- rim
+ul 22 9 M
+u 25 9 M
+ur 28 9 M
+l 20 11 M
+r 29 11 S
+l 19 13 M
+r 28 13 S
+dl 20 15 M
+dr 29 15 S
+dr 28 17 S
+u 9 10 M
+ur 12 10 M
+ul 4 12 M
+u 7 12 M
+ur 10 12 M
+l 3 14 M
+r 12 14 S
+l 4 16 M
+dl 3 18 M
+dr 12 18 S
+ul 34 12 M
+ul 37 12 M
+ur 40 12 M
+l 35 14 M
+r 41 14 S
+l 34 16 M
+r 43 16 S
+dl 35 18 M
+u 14 21 M
+ur 17 21 M
+l 12 23 M
+r 18 23 S
+dl 11 25 M
+ul 28 21 M
+u 31 21 M
+ur 34 21 M
+l 26 23 M
+r 35 23 S
+l 25 25 M
+dr 34 25 S
+dl 26 27 M
+dr 35 27 S
+ul 25 32 M
+ur 28 32 M
+
+# ---- middle
+ul 23 11 M
+ur 26 11 S
+l 22 13 S
+dl 23 15 M
+dr 26 15 S
+dl 22 17 S
+d 25 17 S
+l 6 14 M
+u 9 14 S
+dr 10 16 M
+dl 6 18 S
+d 9 18 S
+u 38 14 M
+dl 37 16 S
+dr 40 16 M
+d 38 18 S
+dr 41 18 S
+d 14 25 S
+dr 17 25 S
+l 29 23 M
+ur 32 23 S
+dl 28 25 M
+dl 29 27 S
+d 32 27 S
+dl 26 34 M
+dr 29 34 S
+
+# ---- front
+ul 22 8 L
+u 25 8 L
+l 20 10 L
+ul 23 10 L
+l 19 12 L
+l 22 12 L
+dl 20 14 L
+u 9 9 L
+ur 12 9 L
+ul 4 11 L
+u 7 11 L
+ur 10 11 L
+l 3 13 L
+l 6 13 L
+l 4 15 L
+dl 3 17 L
+dl 6 18 M
+ul 34 11 L
+ul 37 11 L
+ur 40 11 L
+l 35 13 L
+u 38 13 L
+l 34 15 L
+dr 40 16 M
+u 14 20 L
+l 12 22 L
+dl 11 24 L
+ul 28 20 L
+u 31 20 L
+l 26 22 L
+l 29 22 L
+l 25 24 L
+dl 28 24 L
+d 31 25 M
+dl 26 26 L
+ul 25 31 L
+
+# ---- hanging: a few leaves under the low edges
+d 8 20 S
+d 11 21 M
+d 5 21 S
+d 14 28 S
+d 18 27 M
+d 28 29 S
+d 33 28 M
+d 36 20 S
+d 40 19 M

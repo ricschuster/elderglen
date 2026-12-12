@@ -6071,3 +6071,36 @@ was attempted.
 
 Review: `art-source/build/review/yt2b-apple.png` (the same sheet as YT2's, `review_yt.py
 apple`).
+
+## Package YT3 (2026-12-12): apricot young stages finish
+
+The apricot's four young stages finished from the approved YT1 blockouts by the YT2 method,
+keeping each stage's silhouette, height, cell and foot: `apricot-young-0` (16x32, 7 px), `-1`
+(16x32, 15 px), `-2` (16x32, 28 px), `-3` (48x56, 48 px). One look all year, the grown
+apricot's summer greens. Nothing goes into `art/` or the game yet.
+
+**Method:** `art-source/plants/apricot-young-seed.py` (frozen after the shape pass, `--force`
+to overwrite) as the apple's: stages 0 to 2 are hand grids with digit leaf steps and `a` to `f`
+bark (the grown apricot's paler ramp, `bark` 3 and 4 the body, a lit left, `a` the outline);
+stage 3 is `leaves_hand.compose` on a base of the YT1 crown silhouette plus the YT1 limbs and a
+hand drawn trunk, with `art-source/stamps/apricot-young-3-leaves.list` (the grown library; 119
+leaves in five clumps, deep body, outward rim, lit upper left, a few hanging leaves; the
+placements were laid out per clump by a script and then fixed in the file).
+
+**Owner ruling 2026-12-12 (leaf size):** the leaves of stages 1 and 2 are no bigger than
+stage 3's. They are hand grid leaves of 2 by 3 pixels (a lit tip, a shaded lower right), so a
+clump holds several small leaves; stage 0 keeps its two larger leaves. The apple stages 1 and
+2 get the same fix in another package.
+
+**Judgement calls:** stage 3 trunk 8 px (YT1's 6) with a root flare 20 px wide closed to a soft
+crease, mottled with `bark` 1 to 5 flecks and a knot with a one pixel bulge at y 41 to 42.
+Stage 2 trunk 3 px interior with a bulge and a side tuft. The five stage 3 clumps keep YT1's
+sky between; leaves may stand two pixels past the YT1 silhouette (the composer's reach), so
+the clumps are a little fuller. Tones were not measured against the grown picture's shares.
+
+**For the shape pass (YT3b):** stage 3 crown reads a little heavy and flat on the lit upper
+left, and the hanging leaves merge into the low clumps; stage 3 limbs are one pixel and the
+left limb's join to the trunk is thin; stage 2's right clump top is ragged but busy; stage 1's
+left tuft and low leaf touch; trunk flecks could be rhythmically placed.
+
+Review: `art-source/build/review/yt3-apricot.png` (the same sheet as YT2's).
