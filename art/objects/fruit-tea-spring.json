@@ -1,0 +1,27 @@
+{
+  "cell": [16, 32],
+  "names": [
+    "fruit-on-apple-spring",
+    "fruit-on-apricot-spring",
+    "fruit-on-cherry-spring",
+    "fruit-on-orange-spring",
+    "fruit-on-peach-spring",
+    "fruit-on-pomegranate-spring",
+    "tea-bush-0-spring",
+    "tea-bush-1-spring",
+    "tea-bush-2-spring",
+    "tea-bush-bearing-spring"
+  ],
+  "anchors": {
+    "fruit-on-apple-spring": [8, 31],
+    "fruit-on-apricot-spring": [7, 31],
+    "fruit-on-cherry-spring": [7, 31],
+    "fruit-on-orange-spring": [8, 31],
+    "fruit-on-peach-spring": [8, 31],
+    "fruit-on-pomegranate-spring": [7, 31],
+    "tea-bush-0-spring": [8, 31],
+    "tea-bush-1-spring": [8, 31],
+    "tea-bush-2-spring": [8, 31],
+    "tea-bush-bearing-spring": [8, 31]
+  }
+}

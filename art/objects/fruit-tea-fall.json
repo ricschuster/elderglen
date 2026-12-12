@@ -1,0 +1,27 @@
+{
+  "cell": [16, 32],
+  "names": [
+    "fruit-on-apple-fall",
+    "fruit-on-apricot-fall",
+    "fruit-on-cherry-fall",
+    "fruit-on-orange-fall",
+    "fruit-on-peach-fall",
+    "fruit-on-pomegranate-fall",
+    "tea-bush-0-fall",
+    "tea-bush-1-fall",
+    "tea-bush-2-fall",
+    "tea-bush-bearing-fall"
+  ],
+  "anchors": {
+    "fruit-on-apple-fall": [8, 31],
+    "fruit-on-apricot-fall": [7, 31],
+    "fruit-on-cherry-fall": [7, 31],
+    "fruit-on-orange-fall": [8, 31],
+    "fruit-on-peach-fall": [8, 31],
+    "fruit-on-pomegranate-fall": [7, 31],
+    "tea-bush-0-fall": [8, 31],
+    "tea-bush-1-fall": [8, 31],
+    "tea-bush-2-fall": [8, 31],
+    "tea-bush-bearing-fall": [8, 31]
+  }
+}

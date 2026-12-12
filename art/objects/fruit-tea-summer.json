@@ -1,0 +1,27 @@
+{
+  "cell": [16, 32],
+  "names": [
+    "fruit-on-apple-summer",
+    "fruit-on-apricot-summer",
+    "fruit-on-cherry-summer",
+    "fruit-on-orange-summer",
+    "fruit-on-peach-summer",
+    "fruit-on-pomegranate-summer",
+    "tea-bush-0-summer",
+    "tea-bush-1-summer",
+    "tea-bush-2-summer",
+    "tea-bush-bearing-summer"
+  ],
+  "anchors": {
+    "fruit-on-apple-summer": [8, 31],
+    "fruit-on-apricot-summer": [7, 31],
+    "fruit-on-cherry-summer": [7, 31],
+    "fruit-on-orange-summer": [8, 31],
+    "fruit-on-peach-summer": [8, 31],
+    "fruit-on-pomegranate-summer": [7, 31],
+    "tea-bush-0-summer": [8, 31],
+    "tea-bush-1-summer": [8, 31],
+    "tea-bush-2-summer": [8, 31],
+    "tea-bush-bearing-summer": [8, 31]
+  }
+}
