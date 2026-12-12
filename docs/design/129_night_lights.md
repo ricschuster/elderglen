@@ -1,6 +1,6 @@
 # 129 Night lights look
 
-Status: settled 2026-12-12 (owner), not built. PRIORITIES item 8.
+Status: settled and built 2026-12-12 (owner). PRIORITIES item 8.
 
 ## The problem
 
@@ -60,7 +60,7 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
 7. **Pool size: Stardew size** (owner, from `nl2-pool-size.png`). About twice our data radii:
    torch 6, campfire and braziers 8, lamp post 12, worn ring 10 tiles (placeholders).
 
-## Build outline (not started)
+## Build outline (built 2026-12-12, see Built)
 
 1. **Light map.** A render texture the size of the camera view, filled each frame (or when
    the clock step or lights change) with the night colour for the darkness value, with each
@@ -94,11 +94,11 @@ Lamp halos at the head of the five lamps and lanterns (`HALO_HEADS`, estimated o
 doubled in `placeables.json` and `rings.json`. Numbers in `07_tuning_numbers.md`; tests in
 `tests/nightlight.test.ts`. Look script: `scripts/playtest/night-look.mjs`.
 
-Left: rulings 5 and 6 (lamps unlit by day, fires lit by hand, unlit pictures), the mine tint
-look, colour tuning in game, checking the halo offsets against the real pictures.
+Rulings 5 and 6 and the unlit pictures followed the same day (bullets below).
 
-- Unlit pictures for the five lamps and lanterns and the three fires: `art-source/decor/hand_unlit.py`, keys `<lit key>-unlit` in `placed-decor-tall`, `lightUnlitKey(id)` in `src/scenes/art.ts` (not yet drawn). A shape pass is due.
+- Unlit pictures for the five lamps and lanterns and the three fires: `art-source/decor/hand_unlit.py`, keys `<lit key>-unlit` in `placed-decor-tall`, `lightUnlitKey(id)` in `src/scenes/art.ts`. Shape pass NL4b (campfire logs, brazier back rims), seed frozen. Owner approved the night look and the unlit pictures, 2026-12-12.
 - NL5, ruling 5: `onlyAtNight` is now true on all five lamps and lanterns and is read. `isLitNow(g, placed, mapId, darkOutdoors)` in `src/core/lights.ts` is the one rule: a lamp burns from dusk outdoors (`darkness > 0`, as the windows), always on a mine floor and indoors; the torch is always lit. `lightLayer` takes `darkOutdoors` and lists only lights that burn, `drawHalos` skips unlit lamps, and `farm-draw` draws `lightUnlitKey` with no flicker loop for an unlit light. `FarmScene.lampsOn()` is tracked each frame and the farm redraws when it flips at dusk.
 - NL5, ruling 6: campfire, wood brazier and stone brazier are placed unlit. The Action key toggles `state.lit` (`toggleFire`, wired in `actOn`, lines "You light the campfire." and "You put out the campfire."); Use still lifts, and a lifted fire goes back down unlit. Saves from before NL5 with a placed campfire or brazier now load unlit.
 - NL5 halo check: `HALO_HEADS` offsets for the three lanterns fixed from the real pictures (keepsake also needs a 3 px left shift, `dx`). Look sheet `art-source/build/review/nl5-lit-state.png`.
 - Follow-up: guests cannot light or put out a fire (the guest action path has no intent kind for it, and a new kind is out of scope). Follow-up: the shot script's day crop of the gourd lantern is hidden by the horse naming screen on day one.
+- Left: the mine darkness (`MINE_DEPTH` 0.55, not rendered yet), colour tuning in game, guest fire toggle, the look script's horse screen.
