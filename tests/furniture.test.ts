@@ -19,6 +19,7 @@ import {
   furnitureProblem,
   nextTurn,
   furnitureById,
+  CORE_KINDS,
   pickUpFurniture,
   placeFurniture,
   putOnTable,
@@ -65,6 +66,49 @@ describe("furniture data", () => {
     expect(sell(g.inventory, g, "oak-chair")).toBe(0);
     expect(new ShippingBin().ship(g.inventory, "oak-chair", 1)).toBe(0);
     expect(g.inventory.count("oak-chair")).toBe(1);
+  });
+});
+
+describe("the five core sets (note 130 F6a)", () => {
+  const STYLES = ["human", "brimmer", "elf", "dwarf", "wizard"] as const;
+  it("covers the ten core kinds in every style", () => {
+    for (const st of STYLES) {
+      const kinds = new Set(
+        FURNITURE.filter((f) => f.style === st && f.catalogue).map(
+          (f) => f.kind,
+        ),
+      );
+      for (const k of CORE_KINDS) expect(kinds.has(k), `${st} ${k}`).toBe(true);
+    }
+  });
+
+  it("keeps footprints, turns and light valid", () => {
+    for (const f of FURNITURE.filter((f) => f.style)) {
+      const [w, d] = f.size ?? [1, 1];
+      expect(Number.isInteger(w) && Number.isInteger(d), f.id).toBe(true);
+      expect(w >= 1 && d >= 1 && w <= 4 && d <= 3, f.id).toBe(true);
+      if (f.wall) expect(f.turns ?? 0, f.id).toBe(0);
+      if (f.kind === "chair") expect(f.turns, f.id).toBe(4);
+      // The older round table stays one way (earlier tests rely on it).
+      if (
+        (f.kind === "table" || f.kind === "bed" || f.kind === "rug") &&
+        f.id !== "round-table"
+      )
+        expect(f.turns, f.id).toBe(2);
+      if (f.kind === "lamp" || f.kind === "hearth")
+        expect(f.light, f.id).toBeGreaterThan(0);
+      if (f.kind === "lamp") expect(f.light, f.id).toBe(f.wall ? 2 : 6);
+      if (f.kind === "hearth") expect(f.light, f.id).toBe(4);
+      if (f.kind === "window" || f.kind === "painting")
+        expect(f.wall, f.id).toBe(true);
+      if (f.kind === "rug") expect(f.rug, f.id).toBe(true);
+    }
+  });
+
+  it("leaves festival pieces, keepsakes and stations unstyled", () => {
+    for (const f of FURNITURE)
+      if (f.festival || f.keepsake || f.station || f.catalogueBook)
+        expect(f.style, f.id).toBeUndefined();
   });
 });
 

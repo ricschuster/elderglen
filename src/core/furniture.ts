@@ -37,7 +37,7 @@ export interface FurnitureDef {
   catalogueBook?: boolean;
   /** A keepsake that only mail brings (note 39): never sold, never in the catalogue. */
   keepsake?: boolean;
-  /** What the piece is: chair, seat, table, bed, rug, lamp, plant, shelf, dresser, hearth, deco, station, book, keepsake (note 130). */
+  /** What the piece is: chair, seat, table, bed, rug, lamp, window, painting, plant, shelf, dresser, hearth, deco, station, book, keepsake (note 130). */
   kind?: string;
   /** Width and depth in tiles at turn 0 (default 1 by 1). */
   size?: [number, number];
@@ -45,7 +45,29 @@ export interface FurnitureDef {
   turns?: 0 | 2 | 4;
   /** Glow radius in tiles through the light map: a lamp burns at night, a hearth only while lit by hand (note 130, ruling 8). */
   light?: number;
+  /**
+   * The people whose look the piece has (note 130, ruling 5): human country, Brimmer, elf, dwarf or wizard.
+   * Unset on festival pieces, the workbench, keepsakes and the catalogue book.
+   */
+  style?: FurnitureStyle;
 }
+
+/** The five furniture styles, one per people (note 130, ruling 5). */
+export type FurnitureStyle = "human" | "brimmer" | "elf" | "dwarf" | "wizard";
+
+/** The ten kinds every style's core set covers (note 130, ruling 6). */
+export const CORE_KINDS = [
+  "chair",
+  "table",
+  "bed",
+  "rug",
+  "lamp",
+  "window",
+  "painting",
+  "shelf",
+  "plant",
+  "hearth",
+] as const;
 
 export const FURNITURE = furnitureData as FurnitureDef[];
 

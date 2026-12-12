@@ -151,6 +151,17 @@ Action on a table (`kind: table`) with a plain item held puts one on it (`Placed
 F5 (2026-12-12): `FurnitureDef.light` is a glow radius in tiles through the note 129 light map (`lightLayer`, house maps only), from the middle of the turned footprint. The standing lamp has 6 and burns when it is dark; a wall lamp will have 2 (F6); a hearth has 4 and burns only while lit by hand
 (`PlacedFurniture.lit`, kept by save, load and moving house). Action on a hearth lights it or puts it out (`toggleHearth`); the axe or pickaxe still lifts it, and it goes out. A lit hearth draws a small flame block. The house map draws no night layer yet, so the glow itself does not show indoors (follow-up).
 
+F6a (2026-12-12): the five core sets as placeholder data. `FurnitureDef.style` (`human`, `brimmer`, `elf`, `dwarf`,
+`wizard`, ruling 5) and `CORE_KINDS` in `furniture.ts`. Each style has the ten core kinds (chair, table, bed, rug, floor
+lamp, window, painting, shelf, plant, hearth) plus a wall lamp (`light: 2`), 11 new pieces a style and 55 in all, each
+`catalogue: true` for now (not in the daily pick; F6b moves each style to its people's seller and opens the carpenter's
+stock). Windows and paintings are `wall: true`; floor lamps `light: 6`, hearths `light: 4`; the colour is one family per
+style. The 16 general pieces were re-sorted by `style` with ids unchanged (human: stool, oak chair, bookshelf, chest, oil
+lamp, rag rug, reed mat, pine wardrobe, writing desk; Brimmer: round table, armchair, braided rug; elf: fern, window bench,
+hanging planter; dwarf: hearth screen); the braided rug now turns 2 ways (the round table stays one way). Festival pieces, the workbench,
+keepsakes and the catalogue book have no style. Prices are placeholders (note 07 has no furniture price list). Item table
+refreshed. Left for F6b: the catalogues at each seller, the daily stock across styles, Oriel's start set.
+
 ## Open
 
 - Night indoors: settled in note 131 (2026-12-12); build pending, so lamp and hearth glows

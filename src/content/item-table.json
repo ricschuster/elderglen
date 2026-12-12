@@ -162,6 +162,12 @@
     "energy": 90
   },
   {
+    "id": "bark-painting",
+    "name": "Bark-paper painting",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "barley-calcite",
     "name": "Barley calcite",
     "sellPrice": 35
@@ -303,6 +309,12 @@
     "keep": true
   },
   {
+    "id": "book-shelf",
+    "name": "Tall book shelf",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "bookshelf",
     "name": "Bookshelf",
     "sellPrice": 0,
@@ -361,10 +373,28 @@
     "sellPrice": 60
   },
   {
+    "id": "brass-hearth",
+    "name": "Brass hearth",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "brass-table",
+    "name": "Brass-legged table",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "bread",
     "name": "Bread",
     "sellPrice": 60,
     "energy": 60
+  },
+  {
+    "id": "brimmer-wall-lamp",
+    "name": "Brimmer wall lamp",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "bronze-buckle",
@@ -423,6 +453,30 @@
     "keep": true
   },
   {
+    "id": "burrow-chair",
+    "name": "Burrow chair",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "burrow-hearth",
+    "name": "Burrow hearth",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "burrow-plant",
+    "name": "Window-box greens",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "burrow-rug",
+    "name": "Round burrow rug",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "camp-scramble",
     "name": "Camp scramble",
     "sellPrice": 170,
@@ -438,6 +492,12 @@
     "id": "candle",
     "name": "Candle",
     "sellPrice": 60
+  },
+  {
+    "id": "canopy-bed",
+    "name": "Star canopy bed",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "carp",
@@ -506,6 +566,12 @@
     "name": "Cauliflower seeds",
     "sellPrice": 40,
     "buyPrice": 80
+  },
+  {
+    "id": "cave-moss-plant",
+    "name": "Cave-moss trough",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "cave-mushroom",
@@ -772,6 +838,24 @@
     "buyPrice": 30
   },
   {
+    "id": "cottage-hearth",
+    "name": "Cottage hearth",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "cottage-window",
+    "name": "Cottage window",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "country-painting",
+    "name": "Country painting",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "cove-lantern",
     "name": "Cove Lantern",
     "sellPrice": 450
@@ -916,6 +1000,18 @@
     "id": "crystalarium",
     "name": "Crystalarium",
     "sellPrice": 500
+  },
+  {
+    "id": "curved-shelf",
+    "name": "Curved shelf",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "curved-table",
+    "name": "Curved pale table",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "cuthbert-supper",
@@ -1110,6 +1206,12 @@
     "sellPrice": 40
   },
   {
+    "id": "dwarf-wall-lamp",
+    "name": "Dwarf wall lamp",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "dye-vat",
     "name": "Dye vat",
     "sellPrice": 250
@@ -1166,6 +1268,12 @@
   {
     "id": "elf-letter",
     "name": "Letter to the elves",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "elf-wall-lamp",
+    "name": "Elf wall lamp",
     "sellPrice": 0,
     "keep": true
   },
@@ -1227,6 +1335,18 @@
     "name": "Farmhouse stew",
     "sellPrice": 180,
     "energy": 150
+  },
+  {
+    "id": "farmhouse-table",
+    "name": "Farmhouse table",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "favour-shelf",
+    "name": "Favour shelf",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "feather",
@@ -1366,9 +1486,27 @@
     "keep": true
   },
   {
+    "id": "forge-hearth",
+    "name": "Forge hearth",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "forge-jasper",
     "name": "Forge jasper",
     "sellPrice": 180
+  },
+  {
+    "id": "forge-lamp",
+    "name": "Forge lamp",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "forged-rug",
+    "name": "Forge-pattern rug",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "fox-tooth-whistle",
@@ -1546,6 +1684,18 @@
     "sellPrice": 45
   },
   {
+    "id": "glass-orb-lamp",
+    "name": "Glass orb lamp",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "glass-window",
+    "name": "Stained-glass window",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "glassy-elver",
     "name": "Glassy Elver",
     "sellPrice": 300
@@ -1581,6 +1731,12 @@
     "id": "glow-jelly",
     "name": "Glow jelly",
     "sellPrice": 180
+  },
+  {
+    "id": "glow-plant",
+    "name": "Glow-bloom plant",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "glow-ring",
@@ -1751,6 +1907,24 @@
     "sellPrice": 100
   },
   {
+    "id": "grown-bed",
+    "name": "Grown-timber bed",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "grown-chair",
+    "name": "Grown-timber chair",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "grown-hearth",
+    "name": "Grown-stone hearth",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "hanging-planter",
     "name": "Hanging planter",
     "sellPrice": 0,
@@ -1787,6 +1961,12 @@
     "name": "Harvest hotpot",
     "sellPrice": 240,
     "energy": 170
+  },
+  {
+    "id": "hat-peg-lamp",
+    "name": "Hat-peg lamp",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "hattie-supper",
@@ -2089,6 +2269,12 @@
     "sellPrice": 120
   },
   {
+    "id": "human-wall-lamp",
+    "name": "Human country wall lamp",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "hush",
     "name": "Hush",
     "sellPrice": 650
@@ -2160,6 +2346,12 @@
   {
     "id": "iron-rolling-pin",
     "name": "Iron Rolling Pin",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "iron-shelf",
+    "name": "Iron shelf",
     "sellPrice": 0,
     "keep": true
   },
@@ -2298,6 +2490,18 @@
     "sellPrice": 160
   },
   {
+    "id": "leaf-rug",
+    "name": "Leaf-weave rug",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "ledger-painting",
+    "name": "Ledger painting",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "leek",
     "name": "Wild leek",
     "sellPrice": 60,
@@ -2330,6 +2534,12 @@
   {
     "id": "linnet-token",
     "name": "Linnet's Token",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "living-vine",
+    "name": "Living vine",
     "sellPrice": 0,
     "keep": true
   },
@@ -2587,6 +2797,12 @@
     "sellPrice": 80
   },
   {
+    "id": "moonpetal-lamp",
+    "name": "Moonpetal lamp",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "moonwool",
     "name": "Moonwool",
     "sellPrice": 1200
@@ -2682,6 +2898,12 @@
     "sellPrice": 160
   },
   {
+    "id": "oak-bed",
+    "name": "Oak bed",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "oak-chair",
     "name": "Oak chair",
     "sellPrice": 0,
@@ -2691,6 +2913,12 @@
     "id": "oak-resin",
     "name": "Oak resin",
     "sellPrice": 150
+  },
+  {
+    "id": "oak-shelf",
+    "name": "Oak shelf",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "odette-token",
@@ -3111,6 +3339,12 @@
     "keep": true
   },
   {
+    "id": "pottery-plant",
+    "name": "Pot of herbs",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "preserves-jar",
     "name": "Preserves jar",
     "sellPrice": 150
@@ -3191,6 +3425,12 @@
     "id": "quartz-crystal",
     "name": "Quartz crystal",
     "sellPrice": 25
+  },
+  {
+    "id": "quilt-bed",
+    "name": "Quilted bed",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "radish",
@@ -3400,8 +3640,20 @@
     "keep": true
   },
   {
+    "id": "round-burrow-table",
+    "name": "Round burrow table",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "round-table",
     "name": "Round table",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "round-window",
+    "name": "Round window",
     "sellPrice": 0,
     "keep": true
   },
@@ -3430,10 +3682,28 @@
     "keep": true
   },
   {
+    "id": "rune-painting",
+    "name": "Rune plate",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "runners-porridge",
     "name": "Runner's porridge",
     "sellPrice": 150,
     "energy": 160
+  },
+  {
+    "id": "rush-chair",
+    "name": "Rush-seat chair",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "rush-lamp",
+    "name": "Rushlight stand",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "rushie-supper",
@@ -3641,6 +3911,12 @@
     "sellPrice": 20
   },
   {
+    "id": "slab-table",
+    "name": "Slab table",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "slag-figurine",
     "name": "Slag figurine",
     "sellPrice": 300
@@ -3669,6 +3945,12 @@
   {
     "id": "slime-proof-ring",
     "name": "Slime proof ring",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "slit-window",
+    "name": "Smithed slit window",
     "sellPrice": 0,
     "keep": true
   },
@@ -3806,6 +4088,24 @@
     "sellPrice": 100
   },
   {
+    "id": "star-painting",
+    "name": "Star map",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "star-rug",
+    "name": "Star-chart rug",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "starry-chair",
+    "name": "Starlit chair",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "steadfast-lamp",
     "name": "Steadfast lamp",
     "sellPrice": 0,
@@ -3832,8 +4132,20 @@
     "sellPrice": 2
   },
   {
+    "id": "stone-bed",
+    "name": "Stone-frame bed",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "stone-brazier",
     "name": "Stone brazier",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "stone-chair",
+    "name": "Dressed-stone chair",
     "sellPrice": 0,
     "keep": true
   },
@@ -4299,6 +4611,12 @@
     "keep": true
   },
   {
+    "id": "wizard-wall-lamp",
+    "name": "Wizard wall lamp",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "wood",
     "name": "Wood",
     "sellPrice": 2
@@ -4332,6 +4650,12 @@
     "sellPrice": 340
   },
   {
+    "id": "wool-rug",
+    "name": "Wool rug",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "workbench",
     "name": "Workbench",
     "sellPrice": 0,
@@ -4345,6 +4669,12 @@
   {
     "id": "worn-boots",
     "name": "Worn boots",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "woven-screen-window",
+    "name": "Woven-screen window",
     "sellPrice": 0,
     "keep": true
   },
