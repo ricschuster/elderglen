@@ -6115,3 +6115,58 @@ wide), the stage 1 and 2 leaves read as a grid of square tiles, and the stage 3 
 straight post where the grown apricot forks low into slender limbs. Next: YT2c, a hand drawn
 small leaf pass on apple 1 and 2 and apricot 0 to 2 (Opus: it sets the small leaf method after a
 Sonnet miss); then YT3b, the apricot stage 3 wood and the apricot shape pass.
+
+## Package YT2c (2026-12-12): small leaf hand pass
+
+A hand placed small leaf pass on apple stages 1 and 2 and apricot stages 0 to 2, after the
+owner's leaf size ruling on YT2b. Heights, cells, feet and the trunks' bark are kept; the stage
+3 pictures are unchanged.
+
+**Stage 3's leaf size (measured):** the grown library in `apple-young-3-leaves.list` is 5 to 7 px
+long and 2 to 3 px wide, 12 to 17 px a leaf (the filler `s` 7 px). As placed, overlap and the
+cast shade leave about 2 to 3 px by 3 to 4 px of each leaf showing. The old apple stage 1 and 2
+clumps were 4 by 5 px solid lumps (13 to 46 px joined), the old apricot stage 0 leaves 6 by 5 px
+each (14 px across), the apricot stage 1 and 2 leaves 2 by 3 px blocks on a grid.
+
+**The small leaf recipe (cherry, orange, peach and pomegranate copy it):**
+
+1. Draw the stage's wood only (trunk, limbs, twigs) as a hand grid in the seed's letters.
+2. Place leaves from the small library in `art-source/plants/leaves_small.py`: 3 to 4 px long, 2
+   px wide, 3 to 6 px, a lens or teardrop with a one pixel tip: `u`, `ul` (up, leaning), `U`,
+   `UL` (up and out), `r`, `l` (out), `dr`, `dl`, `d`, `dd` (hanging) and the filler `s`. Each
+   leaf is lit on its upper left (`h`), shaded on its lower right (`o`).
+3. Order: back leaves (S, D only low down) first, then mid leaves (M), then a few lit leaves
+   (L) on the upper left of each clump. Direction follows place: up on top, out at the sides,
+   hanging below. Tones as FT1d: D (1, 2, 3), S (2, 3, 4), M (2, 4, 5), L (3, 4, 5); no B.
+4. `compose(base, places)` casts the gap tone under and right of each leaf onto the leaves
+   behind it, then closes an olive outline round the sky, so each tip on the rim becomes a one
+   pixel spike past the closed outline.
+5. Finish by hand at 8x: limbs into the clumps, the fork, flat olive pockets. The PNG is the
+   source. Check the leaf size beside stage 3 at the same zoom and at 1x on grass.
+
+Apple: dense and round, leaves overlap with olive only as thin gaps. Apricot: small clumps of
+four to six leaves at limb tips with sky between. Stage 1 a handful of leaves (about ten), stage
+0 two or three.
+
+**Per picture:**
+
+- `apple-young-1`: the two 4 by 5 lumps and the side leaf become a round tuft of 12 small
+  leaves on the stem, 11 px across (was 14 with the side leaf), top still y 17.
+- `apple-young-2`: the four masses become 35 small leaves in layers (tips up on top, out at the
+  sides, hanging below); the bottom rows were redrawn by hand with a two limb fork into the
+  crown's dark underside and hanging leaves on both sides. The trunk below y 21 is unchanged.
+- `apricot-young-0`: the two big leaves become three small ones (up left, up, up right) on the
+  stem, 9 px across (was 14), 7 px tall.
+- `apricot-young-1`: the grid tiles become two airy clumps of six leaves on the old twigs and a
+  low side clump of three; bark unchanged.
+- `apricot-young-2`: two clumps of nine and twelve leaves, sky between; the two limbs of the V
+  were extended by hand up into the clumps (rows 12 to 15), and the side tuft on the trunk is
+  three small leaves.
+
+**Judgement calls:** two of the four tones (S, M) carry the crowns; a first round with D
+backs read darker and busier than stage 3, so the apricot backs went S and the lit leaves L.
+Apple stage 1 stays a flat topped tuft rather than a ball, so it reads as a sapling at 1x. One
+fix round used.
+
+Review: `art-source/build/review/yt2c-apple.png` and `yt2c-apricot.png` (`review_yt.py apple`
+and `apricot`, copied).
