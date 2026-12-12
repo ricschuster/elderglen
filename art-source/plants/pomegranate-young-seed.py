@@ -25,6 +25,9 @@ Stage 3 uses `leaves_hand.compose` on a base of the YT1 crown silhouette and the
 `art-source/stamps/pomegranate-young-3-leaves.list` (the grown pomegranate's small glossy leaf
 library).
 
+FROZEN after the px shape pass (YT7b, 2026-12-12): the PNGs were edited in place and are the
+source now; do not re-run with --force.
+
 The PNGs are the source after this seed (the px shape pass edits them), so it refuses to write
 over them without --force; --out <dir> writes a trial elsewhere.
 
