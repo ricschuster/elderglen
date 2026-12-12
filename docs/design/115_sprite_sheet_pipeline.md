@@ -5774,3 +5774,42 @@ peach`), strip `ft10-peach-strip.png` (apple, apricot, cherry and peach winter b
 peach, 4x and 1x).
 
 **Owner look (2026-12-12):** the peach winter tree approved as drawn.
+
+## Package FT11 (2026-12-12): pomegranate winter tree
+
+The pomegranate's own bare tree by the approved method (FT7e, FT7f, FT8 to FT10), a short
+three stem shrub as the ruling asks, not a single trunk vase.
+
+**Method:** `plants/pomegranate.png` (the plain leafy tree; `pomegranate-summer.png` is its
+recolour) with the leaves stripped; every visible bark pixel kept exactly (all from row 59
+down), the stems' hidden wood under the leaves (rows 53 to 64) and the sucker's tuft at the
+base filled from `pomegranate-wood.png` with the outer edges closed in bark 0. The three stems
+grow on from a scratch script of hand placed strokes (not kept) at their own 4 px (bark 0, 4,
+3, 0), then 3 px (bark 3, 4, 0), 2 px (bark 4 over bark 1) and 1 px bark 1 tips at the rim;
+side branches drawn after their parent keep its pixels, and a parent's bark 0 edge between
+two bark pixels opens to bark 3 at the joint. The left stem leans out: a low droop and an
+outer lateral into the low left lobe, a shoulder limb that bows out to the left rim, an inner
+limb forking into the upper left. The middle stem forks at row 45: a left limb to the top
+left, the leader to the top (row 14), a twig to the right top that splits into a fanning Y,
+a short twig into the gap. The right stem forks at row 48: a droop and an outer lateral into
+the low right lobe, a shoulder limb, an inner limb that forks to the top right bump and the
+right shoulder. Twigs (1 px) off each stem into the middle gaps. Then two px rounds at 8x:
+the doubled 2 px strands at the top left, the leader's right fork and the left shoulder split
+apart, the three near parallel uprights at the top broken by a Y and a later fork, the
+shoulder limb bowed, flat 1 px tip runs made single leaning tips, the low left twig removed,
+a fork base closed, and tips kept inside the leafy outline (none outside).
+
+**Files:** `plants/pomegranate-winter.png` (48x80, anchor as the apple),
+`pomegranate-winter-mass.png` (the 1 px tips, leaf 4 mask) and `pomegranate-winter-wood.png`
+(the rest).
+
+**Judgement calls:** the stems are 4 px at their stubs (3 inner in places), so the bare
+pomegranate is the slimmest of the five and reads as a shrub of many thin stems, as in
+summer. The crown fills the wide low mound: the top to row 14, both shoulders and the low
+lobes out to the edges; the underside below row 60 and the middle between the stems stay
+open (the summer crown's underside). The narrow notches in the leafy outline (rows 20, 27 and
+31 to 33 on the right) bend a few tips inward rather than poke out.
+
+Review: `art-source/build/review/ft11-pomegranate-winter.png` (`review_ft1.py --winter
+--species pomegranate`), strip `ft11-pomegranate-strip.png` (apple, apricot, cherry, peach and
+pomegranate winter beside the leafy pomegranate, 4x and 1x).
