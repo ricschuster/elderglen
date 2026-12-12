@@ -110,6 +110,11 @@ export function darknessIndoors(season: string, minutes: number): number {
   );
 }
 
+/** How strong a window's day patch on the floor is: full by day, gone at full indoor night (note 131, ruling 4). */
+export function windowLight(season: string, minutes: number): number {
+  return 1 - darknessIndoors(season, minutes);
+}
+
 /** The per-channel multiplier (red, green, blue) for a night depth: `1 - d * (1 - m)`. */
 export function nightTint(
   depth: number,

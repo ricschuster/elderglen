@@ -175,10 +175,34 @@ function readyMark(
 }
 
 /** Draw plots, crops and forage on the tiles. */
+const WINDOW_PATCH_KEY = "window-patch";
+
+/** A soft warm-pale patch, bright under the window and fading down and to the sides, stretched over the floor. */
+function makeWindowPatch(farm: FarmScene): void {
+  const t = farm.textures.createCanvas(WINDOW_PATCH_KEY, 32, 32);
+  const c = t?.getContext();
+  if (!t || !c) return;
+  const img = c.createImageData(32, 32);
+  for (let y = 0; y < 32; y++)
+    for (let x = 0; x < 32; x++) {
+      const fy = 1 - y / 32;
+      const fx = Math.min(x + 0.5, 32 - x - 0.5) / 16;
+      const a = fy * fy * Math.min(1, fx * 2.5);
+      const i = (y * 32 + x) * 4;
+      img.data[i] = 255;
+      img.data[i + 1] = 238;
+      img.data[i + 2] = 190;
+      img.data[i + 3] = Math.round(255 * 0.6 * a);
+    }
+  c.putImageData(img, 0, 0);
+  t.refresh();
+}
+
 export function drawGround(farm: FarmScene): void {
   farm.ground.clear();
   for (const image of farm.sprites) image.destroy();
   farm.sprites = [];
+  farm.windowPatches = [];
   clearLoops(farm);
   farm.chestDraws = [];
   farm.touch.prune();
@@ -247,6 +271,20 @@ export function drawGround(farm: FarmScene): void {
         .setDepth(tileDepth(p.y, ts) - 0.5);
       farm.uiCamera.ignore(image);
       farm.sprites.push(image);
+      // A window casts a soft day patch on the floor below it, faded by the scene with the indoor night (note 131 ruling 4).
+      if (def.kind === "window") {
+        if (!farm.textures.exists(WINDOW_PATCH_KEY)) makeWindowPatch(farm);
+        const [ww] = footprintSize(def, 0);
+        const patch = farm.add
+          .image((p.x + ww / 2) * ts, (p.y + 1) * ts, WINDOW_PATCH_KEY)
+          .setOrigin(0.5, 0)
+          .setDisplaySize(ww * ts, 2 * ts)
+          .setBlendMode(Phaser.BlendModes.ADD)
+          .setDepth(DEPTH.decal + 0.5);
+        farm.uiCamera.ignore(patch);
+        farm.sprites.push(patch);
+        farm.windowPatches.push(patch);
+      }
       continue;
     }
     if (!def || !furnitureIsBlock(def)) {

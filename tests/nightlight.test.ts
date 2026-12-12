@@ -6,6 +6,7 @@ import {
   NIGHT_MULT_RAIN,
   RAIN_CAST,
   darknessIndoors,
+  windowLight,
   nightDepth,
   nightTint,
   outdoorNightTint,
@@ -87,5 +88,17 @@ describe("rain cast", () => {
     expect(mul[1]).toBeLessThan(0.79);
     expect(mul[2]).toBe(0.78);
     for (const m of mul) expect(m).toBeGreaterThan(0);
+  });
+});
+
+describe("windowLight", () => {
+  it("is full by day, gone at full indoor night, and mirrors the indoor dark between", () => {
+    expect(windowLight("winter", 12 * 60)).toBe(1);
+    expect(windowLight("winter", 18 * 60)).toBe(0);
+    expect(windowLight("winter", 16 * 60)).toBeCloseTo(
+      1 - darknessIndoors("winter", 16 * 60),
+    );
+    expect(windowLight("winter", 16 * 60)).toBeGreaterThan(0);
+    expect(windowLight("winter", 16 * 60)).toBeLessThan(1);
   });
 });

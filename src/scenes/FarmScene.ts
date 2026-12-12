@@ -65,6 +65,7 @@ import { dateOf } from "../core/calendar";
 import {
   darkness,
   darknessIndoors,
+  windowLight,
   MINE_DEPTH,
   NIGHT_MULT_INDOORS,
   nightDepth,
@@ -510,6 +511,8 @@ export class FarmScene extends Phaser.Scene {
   uiCamera!: Phaser.Cameras.Scene2D.Camera;
   /** The placeholder map labels and the world x each is centred on. */
   private halos: Phaser.GameObjects.Image[] = [];
+  /** The floor patch under each window piece, drawn with the room and faded in `drawGlow`. */
+  windowPatches: Phaser.GameObjects.Image[] = [];
   private poolStamp?: Phaser.GameObjects.Image;
   private labelView = "";
   private hatTint = { id: "", color: 0 };
@@ -3948,6 +3951,8 @@ export class FarmScene extends Phaser.Scene {
         ? MINE_DEPTH
         : darknessIndoors(season, clock.minutes);
     this.drawRainCast(raining);
+    const shaft = windowLight(season, clock.minutes);
+    for (const w of this.windowPatches) w.setAlpha(shaft).setVisible(shaft > 0);
     if (depth <= 0) {
       this.night.setVisible(false);
       for (const h of this.halos) h.setVisible(false);
