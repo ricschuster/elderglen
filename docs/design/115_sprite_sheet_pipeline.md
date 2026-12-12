@@ -5561,3 +5561,120 @@ Review: `art-source/build/review/ft6d-pomegranate.png` (`review_ft1.py --species
 art-source/build/review/ft6d-pomegranate.png`).
 
 **Owner look (2026-12-11):** the pomegranate approved as is after FT6d.
+
+## Winter fruit trees: owner rulings (2026-12-11d)
+
+The owner, 2026-12-11d, replacing "Winter stays one bare tree for all" (PT1) and the shared
+PT1b winter grid: our six fruit trees have their own crowns, so one shared bare tree would not
+work. Stardew uses one shared bare tree (checked in the saved wiki season strips); ours differ
+on purpose.
+
+- **Own winter tree per species:** built from that species' finished trunk and limbs (its
+  `-wood.png`), with bare branches forking up to fill its own crown outline, so the bare apple is
+  round, the peach low and wide, the pomegranate a short three stem shrub.
+- **Orange stays leafy:** a darker, duller winter crown, no fruit and no blossom. The other five
+  go bare.
+- **Fully bare:** no dead leaves hanging on (Stardew), no snow (PT1).
+- **Order:** the apple first (structure, then a shape pass), the owner's look, then the other
+  species in batches by the approved method.
+
+## Package FT7 (2026-12-11): apple winter tree, structure pass
+
+The apple's own bare winter tree, by the winter rulings above; a px shape pass (FT7b) follows.
+
+**Method:** `art-source/plants/apple-winter-seed.py`. The source is `plants/apple.png`
+(`apple-wood.png` predates the FT1b trunk redraw): its bark from row 51 down is kept exactly,
+its leafy pixels are the crown outline to fill. Four main limbs make the vase, curves 5 then
+4 px wide with a closed bark 0 outline: the two visible limbs carried on (the left one out
+left, the right one through its glimpse), one from the crotch and one off the right limb.
+From each limb end and two low side buds, `objects/bare_tree.py`'s `Bare` forks branches
+3, 2, then 1 px wide towards the sky, forking a share of the way to the outline, so the tips
+reach the round 78 px silhouette evenly with sky between. No leaves, snow or fruit.
+
+**Files:** `plants/apple-winter.png` (48x80, anchor (24, 79), one tile base),
+`apple-winter-wood.png` and `apple-winter-mass.png` (the outer 1 px twigs, a leaf 4 mask, as
+the oak's). Deterministic (seed 11); it refuses to overwrite without `--force`, `--out` for a
+trial. Freeze it once FT7b edits the PNGs.
+
+**Judgement calls:** bark stays on the apple's own `bark` ramp, not the oak's pink `paint`:
+`home-winter` leaves bark unchanged, so the winter trunk grades exactly as the summer one. A
+3 px branch is bark 4, 3, 1 across (lit upper left), 2 px bark 3, 1, a twig bark 2; only the
+main limbs carry a bark 0 outline (an outline round 1 and 2 px branches filled the sky).
+Seed 11 of eight tried, for the clearest vase.
+
+**For the shape pass (FT7b):** the left limb and its first branch read as one long post; the
+top right twigs cross into a small scribble; diagonal twigs step as dashes; the low side buds
+barely show; the join where outlined limbs turn into unoutlined branches.
+
+Review: `art-source/build/review/ft7-apple-winter.png` (`review_ft1.py --winter --species
+apple`).
+
+## Package FT7b (2026-12-11): apple winter shape pass
+
+The crown of `plants/apple-winter.png` above row 51 was redrawn bold by px, to the winter
+oak's weight; the trunk from row 51 down is unchanged.
+
+**What changed:** a clear vase of four limbs (left out, two inner, right out), 5 px with the
+closed bark 0 outline and lit bark 4 on the upper left, staying thick up to about row 25.
+Each forks into two outlined branches, 4 px at the fork tapering to 3 px (bark 0, 4, 0
+across), then short 2 px twigs (bark 3, 0) and 1 px tips (bark 1) only at the rim. The
+outline opens where a branch flows into its twig, so the joins are smooth. Diagonals step
+1:1 or 2:1; one low bud each side. The tips reach the leafy apple's round outline evenly
+(rows 1 to 46, x 1 to 46). No leaves, dead leaves, snow or fruit.
+
+**Layers:** `-mass` is the 1 px bark 1 tips (as a leaf 4 mask), `-wood` the rest.
+`apple-winter-seed.py` is frozen: it refuses to write into `plants/`, `--out` for a trial.
+
+**Left:** the top is a fan of near vertical tips, a little flatter than the leafy crown's
+dome; the owner's look decides. Review: `art-source/build/review/ft7b-apple-winter.png`.
+
+## Package FT7c (2026-12-11): apple winter fix pass
+
+The crown above row 51 was redrawn from hand placed strokes (a scratch script, not kept) and
+fixed by px, after the FT7 review found a candelabra with a flat top; the trunk is unchanged.
+
+- **1, 2 limbs:** the outer limbs leave low to x 5 and x 42, then bend up; the inner left
+  leans left with an elbow at row 34, the inner right bends right at row 28. No posts.
+- **3 dome:** two leaders reach rows 1 to 3 in the middle; outer tips lean out, stop lower.
+- **4, 9 laterals:** staggered 2 then 1 px tiers fill the V and side holes (no sky gap of 60 px
+  or more inside the leafy outline); the low buds became one low lateral each side.
+- **5, 6 taper and crotch:** 5 px at the crotch to 1 px at the rim; the inner left leaves at
+  row 50, the right outer off the inner right at row 47.
+- **7 outline:** closed bark 0 below row 35; above it shadow side only, bark 3 lit edge.
+- **8, 10 rhythm:** tip gaps of 2 to 6 px, one twig crossing behind at row 22; at 1x it sits
+  inside the leafy apple's round outline, wider than tall below.
+
+Layers: `-mass` the bark 1 tips above row 51, `-wood` the rest. Review:
+`art-source/build/review/ft7c-apple-winter.png`. Left: three thin leaders close together at the
+top centre; the owner's look decides.
+
+## Package FT7e (2026-12-11): apple winter from its own wood
+
+The owner after FT7c: "Can you just try to remove the leaves? Looks a bit odd right now. Not
+like the same wood." The FT7 to FT7c crown (thin dark branches, not grown from the apple's own
+limbs) is dropped; its history stays in git.
+
+**Method:** start from `plants/apple.png` with the leaves stripped: every bark pixel from row 40
+down kept exactly (trunk, left stub, right stub and its glimpse). The two stubs grow on from a
+scratch script of hand placed strokes (not kept): same width at the stubs (6 and 4 px), the
+trunk's bark shading (closed bark 0 outline, lit 4 and 5 upper left, 1 and 2 on the shade
+side), tapering 6, 5, 4, 3 px through two or three outward forks, 2 px branches bark 3 or 4
+with a bark 1 shade side, 1 px bark 1 tips only at the rim. A third limb rises off the left
+stub into the middle; the right stub sends one inner branch up left. The tips fan out to fill
+the leafy round outline with a domed top. No leaves, snow or fruit.
+
+**Layers:** `-mass` the 1 px tips (leaf 4 mask), `-wood` the rest. Review:
+`art-source/build/review/ft7e-apple-winter.png`, strip `ft7e-apple-strip.png`.
+
+## Package FT7f (2026-12-11): apple winter small fixes
+
+Pixel edits on FT7e, same wood and method; rows 40 down and the left limbs kept. The dome tips
+now fan: the outer ones lean out 30 to 45 degrees and stop on the shoulders, two in the middle
+reach rows 1 and 2, lengths varied. Two short twigs (2 px body, 1 px tip) grow into the middle
+gap, one off the right limb and one off the left stub. The right side Y and the flat 2 px caps
+taper to single pixels. `-wood` and `-mass` rebuilt. Review: `ft7f-apple-winter.png`, strip
+`ft7f-apple-strip.png`.
+
+**Owner look (2026-12-11d):** the apple winter tree approved after FT7f. The method for the other
+species: start from the leafy tree with its leaves removed and grow its own limb stubs on in the
+same wood (width, light bark tones, outline), not thin dark branches (FT7 to FT7c, dropped).
