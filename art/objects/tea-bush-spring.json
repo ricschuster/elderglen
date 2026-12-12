@@ -1,0 +1,15 @@
+{
+  "cell": [16, 32],
+  "names": [
+    "tea-bush-0-spring",
+    "tea-bush-1-spring",
+    "tea-bush-2-spring",
+    "tea-bush-bearing-spring"
+  ],
+  "anchors": {
+    "tea-bush-0-spring": [8, 31],
+    "tea-bush-1-spring": [8, 31],
+    "tea-bush-2-spring": [8, 31],
+    "tea-bush-bearing-spring": [8, 31]
+  }
+}

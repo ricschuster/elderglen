@@ -1,0 +1,21 @@
+{
+  "cell": [48, 80],
+  "names": [
+    "tree-fruit-apple-grown-winter",
+    "tree-fruit-apricot-grown-winter",
+    "tree-fruit-cherry-grown-winter",
+    "tree-fruit-orange-grown-winter",
+    "tree-fruit-peach-grown-winter",
+    "tree-fruit-pomegranate-grown-winter",
+    "tree-fruit-orange-plain-winter"
+  ],
+  "anchors": {
+    "tree-fruit-apple-grown-winter": [24, 79],
+    "tree-fruit-apricot-grown-winter": [24, 79],
+    "tree-fruit-cherry-grown-winter": [24, 79],
+    "tree-fruit-orange-grown-winter": [24, 79],
+    "tree-fruit-peach-grown-winter": [24, 79],
+    "tree-fruit-pomegranate-grown-winter": [24, 79],
+    "tree-fruit-orange-plain-winter": [24, 79]
+  }
+}

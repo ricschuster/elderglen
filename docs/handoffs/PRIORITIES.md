@@ -35,10 +35,9 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
    approved 2026-12-10 to 11 (ID1 to ID9b). **Plants** (note 115, "Plants round"): all six fruit
    trees approved 2026-12-11c (peach, pomegranate and orange have `-summer` siblings); all six own
    bare winter trees approved by 2026-12-12 (FT7f to FT12; the orange bare too, owner
-   2026-12-12); the tea bush's four stages approved 2026-12-12 (TB1, one look all year). **Next:
-   the tree sheets and `farm-draw.ts`** (pick up the `-summer` and `-winter` siblings, the tea
-   bush pictures instead of the tinted fruit tree; fix `review_ft1.py`'s peach summer label).
-   Then creatures (16), ponds (2); furniture (68) needs a design talk.
+   2026-12-12); the tea bush's four stages approved 2026-12-12 (TB1, one look all year); **all in game 2026-12-12b** (TS1: own sheets, season
+   siblings, single fruits on the crown, the wild trees' shadow). Left: finished young fruit tree
+   stages 0 to 3 (placeholders still draw), fruit tree sway. Then creatures (16), ponds (2); furniture (68) needs a design talk.
 7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
    map float arrays.
 8. **Night lights look (found 2026-12-11, design first):** the night wash (`0x0a1030` at 0.5,
@@ -46,7 +45,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
    night, and the glow is four flat rings of `0xffd27a` (`paintGlow`). Wanted: flames and lit
    faces bright above the wash, a smooth falloff; check Stardew's look first. Also `onlyAtNight`
    is stored but unread (lanterns light at dusk). Seen in a throwaway night render, 2026-12-11.
-Next: the tree sheets and `farm-draw.ts` (item 6), the night lights design (item 8), or the farm home design
+Next: creatures and ponds (item 6), the night lights design (item 8), or the farm home design
 questions. The season polish is parked in `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)

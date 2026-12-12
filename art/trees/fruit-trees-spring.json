@@ -1,0 +1,21 @@
+{
+  "cell": [48, 80],
+  "names": [
+    "tree-fruit-apple-grown-spring",
+    "tree-fruit-apricot-grown-spring",
+    "tree-fruit-cherry-grown-spring",
+    "tree-fruit-orange-grown-spring",
+    "tree-fruit-peach-grown-spring",
+    "tree-fruit-pomegranate-grown-spring",
+    "tree-fruit-orange-plain-spring"
+  ],
+  "anchors": {
+    "tree-fruit-apple-grown-spring": [24, 79],
+    "tree-fruit-apricot-grown-spring": [24, 79],
+    "tree-fruit-cherry-grown-spring": [24, 79],
+    "tree-fruit-orange-grown-spring": [24, 79],
+    "tree-fruit-peach-grown-spring": [24, 79],
+    "tree-fruit-pomegranate-grown-spring": [24, 79],
+    "tree-fruit-orange-plain-spring": [24, 79]
+  }
+}

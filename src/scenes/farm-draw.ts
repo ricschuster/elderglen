@@ -23,6 +23,12 @@ import { animalKey } from "./art-animals";
 import { areaOf } from "../core/areas";
 import { stageOf as fruitStageOf } from "../core/fruittrees";
 import { teaStageOf } from "../core/teabush";
+import {
+  fruitOnKey,
+  fruitSpots,
+  fruitTreeGrownKey,
+  teaBushKey,
+} from "../core/fruittreeart";
 import { potLook, potsOf } from "../core/gardenpot";
 import { festivalDayToday, isFestivalMap } from "../core/festivals";
 import { cropById } from "../core/crops";
@@ -40,7 +46,7 @@ import {
 } from "../core/cabins";
 import { tapReady } from "../core/tapper";
 import { logCleared } from "../core/logs";
-import { dateOf } from "../core/calendar";
+import { dateOf, type Season } from "../core/calendar";
 import {
   MATURE_STAGE,
   SEED_STAGE,
@@ -436,8 +442,39 @@ function touchOf(farm: FarmScene): TouchMotion | undefined {
   return isFarmMap(farm.mapId) && glimpseShadows(farm) ? farm.touch : undefined;
 }
 
+/** A tree's or stump's soft ground shadow under the trunk base (x, y), as the wild trees have. */
+function groundShadow(
+  farm: FarmScene,
+  x: number,
+  y: number,
+  size: ShadowSize,
+  crownWidth?: number,
+): Phaser.GameObjects.Image {
+  const image = farm.add
+    .image(
+      x,
+      y + SHADOW_DROP,
+      footShadowKey(farm, size, crownWidth, { x, y: y + SHADOW_DROP }),
+    )
+    .setDepth(DEPTH.decal);
+  farm.uiCamera.ignore(image);
+  farm.sprites.push(image);
+  return image;
+}
+
 /** The rules' stage drawn as a sapling (step 12.9); from it on a young tree has a foot shadow. */
 const SAPLING_STAGE = 3;
+
+/**
+ * The season the drawn fruit trees and tea bushes show (package TS1): the calendar's, or
+ * summer in the greenhouse; undefined where the glimpse art has none ("Glimpse art off").
+ */
+function fruitArtSeason(farm: FarmScene): Season | undefined {
+  const season = farm.map.indoors
+    ? "summer"
+    : dateOf(farm.state.day.clock.day).season;
+  return hasGlimpseArt(season) ? season : undefined;
+}
 
 /** Pixels from a tile's bottom edge up to a placeholder stump's base. */
 const STUMP_BASE_UP = 0;
@@ -512,22 +549,52 @@ export function drawSoil(
   // Each map shows its own sprinklers and fruit trees.
   const here = farm.store;
   for (const s of here.sprinklers.each()) put(s.x, s.y, sprinklerKey(s.id));
+  // The drawn fruit trees and tea bushes (package TS1) in the season's look; the placeholders
+  // draw where a sheet gave none (young stages, "Glimpse art off"). The greenhouse has no
+  // winter, so its trees and bushes draw in summer.
+  const season = fruitArtSeason(farm);
   for (const t of here.fruitTrees.each()) {
-    standing(farm, put(t.x, t.y, fruitTreeKey(fruitStageOf(t.age))), 10);
+    const stage = fruitStageOf(t.age);
+    const key =
+      season && stage === 4 && fruitTreeGrownKey(t.id, season, t.fruit);
+    if (key && farm.textures.exists(key)) {
+      // The grown tree's ground shadow is the wild trees' (owner, 2026-12-12).
+      const tree = put(t.x, t.y, key);
+      const base = trunkBase(tree, key);
+      groundShadow(farm, base.x, base.y, "tree", tree.displayWidth);
+      const fruit = fruitOnKey(t.id, season);
+      if (farm.textures.exists(fruit)) {
+        const ts = farm.map.tileSize;
+        const left = (t.x + 0.5) * ts - tree.width / 2;
+        const top = (t.y + 1) * ts - tree.height;
+        const [ax, ay] = artAnchor(fruit) ?? [0, 0]; // the fruit's top left in its cell
+        for (const [fx, fy] of fruitSpots(t.id, t.fruit)) {
+          const image = farm.add
+            .image(left + fx - ax, top + fy - ay, fruit)
+            .setOrigin(0, 0)
+            .setDepth(tree.depth);
+          farm.uiCamera.ignore(image);
+          farm.sprites.push(image);
+        }
+      }
+      continue;
+    }
+    standing(farm, put(t.x, t.y, fruitTreeKey(stage)), 10);
     if (t.fruit > 0) put(t.x, t.y, fruitOnTreeKey(t.id));
   }
-  // Placeholder art: the fruit tree sprites, tinted green (note 97).
   const touch = farm.map.indoors ? undefined : touchOf(farm);
-  for (const b of here.teaBushes.each())
+  for (const b of here.teaBushes.each()) {
+    const key = season && teaBushKey(teaStageOf(b.age), b.leaves, season);
+    const drawn = !!key && farm.textures.exists(key);
+    const image = drawn
+      ? put(b.x, b.y, key)
+      : put(b.x, b.y, fruitTreeKey(teaStageOf(b.age) * 2)).setTint(0x7fd66a);
     touch?.register(
       `b:${tileKey(b.x, b.y)}`,
-      standing(
-        farm,
-        put(b.x, b.y, fruitTreeKey(teaStageOf(b.age) * 2)).setTint(0x7fd66a),
-        10,
-      ),
+      standing(farm, image, 10),
       "bush",
     );
+  }
   drawGardenPots(farm, put);
 }
 
@@ -539,9 +606,14 @@ export function drawGardenPots(
   for (const p of potsOf(farm.state, farm.map)) {
     put(p.x, p.y, GARDEN_POT_KEY);
     const look = potLook(p);
-    if (look?.kind === "tea")
-      put(p.x, p.y, fruitTreeKey(teaStageOf(look.age) * 2)).setTint(0x7fd66a);
-    else if (look?.kind === "crop") {
+    if (look?.kind === "tea") {
+      const season = fruitArtSeason(farm);
+      const key =
+        season && teaBushKey(teaStageOf(look.age), look.leaves, season);
+      if (key && farm.textures.exists(key)) put(p.x, p.y, key);
+      else
+        put(p.x, p.y, fruitTreeKey(teaStageOf(look.age) * 2)).setTint(0x7fd66a);
+    } else if (look?.kind === "crop") {
       const def = cropById(look.id);
       if (def) {
         const pic = growthPicture(def, look.daysGrown, look.ripe, look.regrown);
@@ -617,18 +689,7 @@ export function drawWorld(
     y: number,
     size: ShadowSize,
     crownWidth?: number,
-  ) => {
-    const image = farm.add
-      .image(
-        x,
-        y + SHADOW_DROP,
-        footShadowKey(farm, size, crownWidth, { x, y: y + SHADOW_DROP }),
-      )
-      .setDepth(DEPTH.decal);
-    farm.uiCamera.ignore(image);
-    farm.sprites.push(image);
-    return image;
-  };
+  ) => groundShadow(farm, x, y, size, crownWidth);
   const wood = woodLooks(farm);
   for (const t of farm.state.trees.each()) {
     const big = bigTreeKey(farm, t);

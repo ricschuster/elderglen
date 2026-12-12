@@ -92,9 +92,12 @@ def winter(sp, src):
     """FT7: the species' own bare winter tree beside its summer and fall and our winter oak."""
     light = (226, 218, 198, 255)
     bare = pic(os.path.join(src, f"{sp}-winter.png"), "home-winter")
+    # the species' summer is its own sibling where it has one (peach-summer.png)
+    sib = os.path.join(src, f"{sp}-summer.png")
+    summer = sib if os.path.exists(sib) else os.path.join(src, f"{sp}.png")
     items = [(k14.player(), None, "player"),
              (pic("objects/oak-winter.png", "home-winter"), 16, "oak (winter)"),
-             (pic(os.path.join(src, f"{sp}.png"), "home-summer"), 16, f"{sp} summer"),
+             (pic(summer, "home-summer"), 16, f"{sp} summer"),
              (pic(os.path.join(src, f"{sp}-fall.png"), "home-fall"), 16, f"{sp} fall"),
              (bare, 16, f"{sp} winter")]
     crop = zoom(bare.crop(CROP.get(sp, (0, 0, 48, 56))), 8)

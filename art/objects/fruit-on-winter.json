@@ -1,0 +1,19 @@
+{
+  "cell": [7, 7],
+  "names": [
+    "fruit-on-apple-winter",
+    "fruit-on-apricot-winter",
+    "fruit-on-cherry-winter",
+    "fruit-on-orange-winter",
+    "fruit-on-peach-winter",
+    "fruit-on-pomegranate-winter"
+  ],
+  "anchors": {
+    "fruit-on-apple-winter": [0, 0],
+    "fruit-on-apricot-winter": [1, 1],
+    "fruit-on-cherry-winter": [0, 0],
+    "fruit-on-orange-winter": [0, 0],
+    "fruit-on-peach-winter": [0, 1],
+    "fruit-on-pomegranate-winter": [0, 0]
+  }
+}

@@ -31,6 +31,20 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   rest with the wood layer filled in under the crown (seen
                                   only when the crown bends); the two over each other are
                                   the full picture, pixel for pixel
+  art/trees/fruit-trees-spring    tree-fruit-<species>-grown-spring for the six fruit trees (apple,
+                                  apricot, cherry, orange, peach, pomegranate; note 115 PT1,
+                                  FT1 to FT7), 48 by 80 cells anchored at (24, 79) like the
+                                  grown trees, and tree-fruit-orange-plain-spring, the orange's
+                                  crown without its summer blossom (FT4: the fruit view keeps
+                                  the plain crown), always from plants/orange.png; a sheet of
+                                  its own so the trees sheet's layout stays as it is. No gust
+                                  parts yet: the fruit trees do not sway
+  art/objects/fruit-on-spring     fruit-on-<species>-spring, the six single fruits in 7 by 7
+                                  cells, each anchored at its picture's top left (the game
+                                  hangs it at the tree's fruit spot)
+  art/objects/tea-bush-spring     tea-bush-<0|1|2|bearing>-spring (TB1), 16 by 32 cells anchored
+                                  at the foot (8, 31); the bush has one look all year, still
+                                  written per season like everything else
   art/trees/young-spring.png      tree-<kind>-<seed|sprout|sapling|bush>-spring (note 119
                                   step 12.9): the young stages 1 to 4 of the four trees,
                                   28 by 40 cells, each picture bottom centre, anchored there;
@@ -195,6 +209,15 @@ TREES = [
     ("tree-pine-grown-spring", "objects/pine.png", (24, 79)),
     ("tree-yew-grown-spring", "objects/yew.png", (24, 63)),
 ]
+# The fruit trees (note 115 PT1 and FT1 to FT7): the six species' grown pictures. A season's
+# sibling (cherry-spring.png, orange-summer.png, peach-fall.png, ...) replaces the base one.
+FRUIT_SPECIES = ["apple", "apricot", "cherry", "orange", "peach", "pomegranate"]
+FRUIT_TREES = [
+    (f"tree-fruit-{sp}-grown-spring", f"plants/{sp}.png", (24, 79))
+    for sp in FRUIT_SPECIES
+] + [("tree-fruit-orange-plain-spring", "plants/orange.png", (24, 79))]
+FRUIT_SHARED = {"tree-fruit-orange-plain-spring"}  # read plants/orange.png, never a sibling
+TEA_STAGES = ["0", "1", "2", "bearing"]
 # Young trees (step 12.9): the rules' stages 1 to 4 drawn as seed, sprout, sapling and bush
 # (young-trees-seed.py), anchored at the bottom centre.
 YOUNG = [
@@ -466,10 +489,12 @@ def write(family, name, rgba, cell, names, anchors=None, sizes=None, extra=None)
     print(f"wrote art/{family}/{name}.png ({len(names)} keys)")
 
 
-def objects(family, name, items, pal):
+def objects(family, name, items, pal, shared=()):
     """One sheet of objects with a common cell (the largest picture), anchors moved
-    into cell coordinates."""
-    pics = [px.read_indexed(source(p)) for _, p, _ in items]
+    into cell coordinates. A key in `shared` reads its source as is, never a season's
+    sibling."""
+    pics = [px.read_indexed(os.path.join(SRC, p) if k in shared else source(p))
+            for k, p, _ in items]
     cell = (max(p.shape[1] for p in pics), max(p.shape[0] for p in pics))
     sheet, offsets = pack(pics, cell)
     anchors = {key: [ax + ox, ay + oy]
@@ -1056,6 +1081,17 @@ def export(pal):
         h, w = px.read_indexed(source(src)).shape
         young.append((key, src, (w // 2, h - 1)))
     objects("trees", "young-spring", young, pal)
+    objects("trees", "fruit-trees-spring", FRUIT_TREES, pal, shared=FRUIT_SHARED)
+    # The fruits anchor at their picture's top left (the game places them by the tree's
+    # fruit spots); the tea bush at its foot.
+    objects("objects", "fruit-on-spring",
+            [(f"fruit-on-{sp}-spring", f"plants/fruit-on-{sp}.png", (0, 0))
+             for sp in FRUIT_SPECIES], pal)
+    tea = []
+    for n in TEA_STAGES:
+        h, w = px.read_indexed(source(f"plants/tea-bush-{n}.png")).shape
+        tea.append((f"tea-bush-{n}-spring", f"plants/tea-bush-{n}.png", (w // 2, h - 1)))
+    objects("objects", "tea-bush-spring", tea, pal)
     objects("buildings", "buildings-spring", BUILDINGS, pal)
     objects("buildings", "greenhouse-spring", GREENHOUSE, pal)
     objects("buildings", "mill-wheel-spring", WHEEL, pal)
