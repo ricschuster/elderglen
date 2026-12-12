@@ -1,4 +1,7 @@
-"""The peach's young stages finish (Package YT6, note 115, 2026-12-12).
+"""FROZEN after the shape pass YT6b (2026-12-12): the PNGs are the source now; do not re-run with
+`--force`.
+
+The peach's young stages finish (Package YT6, note 115, 2026-12-12).
 
 Seeds the four young peach pictures from the approved YT1 blockouts (`shapes_yt1.py`): the
 silhouette, height, cell and foot of each stage kept, finished to the grown peach's standard
