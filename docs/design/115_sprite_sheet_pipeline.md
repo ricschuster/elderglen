@@ -6209,3 +6209,355 @@ y 28, under the crown). Limbs are 3 to 4 px with outline, under the grown tree's
 stage 1 and 2 leaves of YT2c are kept as they are. One fix round (holes) used.
 
 Review: `art-source/build/review/yt3b-apricot.png` (`review_yt.py apricot`, copied).
+
+## Package YT4 (2026-12-12): cherry young stages finish
+
+The cherry's four young stages finished from the approved YT1 blockouts by the YT2 method and
+the YT2c small leaf recipe, keeping each stage's silhouette, height, cell and foot:
+`cherry-young-0` (16x32, 8 px), `-1` (16x32, 15 px), `-2` (16x32, 27 px), `-3` (48x56, 52 px).
+One look all year, the grown cherry's summer greens (`WARM`: `olive` 0, `turf` 2, `meadow` 1,
+`turf` 3, `turf` 4) and its warm bark ramp. Nothing goes into `art/` or the game yet.
+
+**Per picture:**
+
+- `cherry-young-0`: a pointed top leaf and two side leaves angled up and out on a short stem,
+  a small cross as YT1's.
+- `cherry-young-1`: a tall tuft of about ten small leaves (`leaves_small` library) on the stem,
+  a low hanging leaf on the right; the stem steps right towards the foot (YT1's curve).
+- `cherry-young-2`: about 35 small leaves in a crown tapering to a single tip on top, widest
+  low, tips up on top, out at the sides, hanging below; the stem curves left then right to a
+  small flare. Olive pockets in the composed draft were filled by hand (rows 3 to 4 and 8 to 10).
+- `cherry-young-3`: `leaves_hand.compose` with the grown cherry's library, 67 hand placed leaves
+  in `art-source/stamps/cherry-young-3-leaves.list` (back, rim, mid and pocket, front). The YT1
+  seam between the two low lobes is cleared to sky (`LOBE_GAP`), and the two limbs show in it
+  from a fork at y 32. The trunk is new wood (`WOOD3`): 4 px interior at the fork, 5 px by y 41,
+  an S curve (out to the right at y 37 to 41, back left below) as the grown cherry's, a root
+  flare to the right, the grown trunk's warm bark (lit `bark` 5 left, `bark` 4 and 3 body,
+  `bark` 2 and 1 flecks).
+
+**Judgement calls:** leaf tones mostly S (body `meadow` 1, highlight `turf` 3) with M and L
+only on the upper left, since a first round with M bodies read too bright: stage 3's tone shares
+now sit on the grown cherry's (olive 46 %, `meadow` 1 18, `turf` 3 18, `turf` 2 13, `turf` 4 5
+against 46, 20, 16, 13, 4). The small stages keep more olive (48 to 62 %), as outline and cast
+shade dominate at that size. Density: leaves overlap less than the apple's, with olive seams
+between masses and the sky gap between the low lobes, but no open clumps as the apricot's. A
+first round left a flat olive hole in the middle of stage 3; six pocket leaves fill it. Two fix
+rounds used.
+
+**For the shape pass (YT4b):**
+
+- Stage 3 crown reads rounder than the grown cherry's tall crown; lift the top mass with a few
+  up leaves and roughen the left and right rims so the widest part sits low.
+- Stage 3's lobe undersides are flat dark bands; one or two lit hanging leaves each, and the
+  lobe gap could open a pixel wider.
+- Stage 3 trunk: plain vertical bands in places; mottle as the grown trunk and soften the
+  step at y 41 to 42 on the right edge; the flare may be a little wide.
+- Stage 2 stem: the 1 px shifts of the curve leave notches in the outline; smooth into a
+  rounder curve. Stage 2's crown top spike could be a small rounded leaf pair.
+- Stage 1: the tuft is a little flat topped and the right hanging leaf reads as a blob at 1x.
+- Stage 0: side leaves read a bit chunky; thin their outer tips.
+
+**Files:** `art-source/plants/cherry-young-0.png` to `-3.png`, `cherry-young-seed.py`,
+`art-source/stamps/cherry-young-3-leaves.list`.
+
+Review: `art-source/build/review/yt4-cherry.png` (`review_yt.py cherry`).
+
+## Package YT4b (2026-12-12): cherry young stages shape pass
+
+The px shape pass on the four finished young cherry stages, judged crop by crop at 8x and at 1x
+on grass, shape level only. The PNGs were edited in place by small scripts on the token grid
+(existing palette colours only); `cherry-young-seed.py` is frozen now and must not be re-run with
+`--force`. Heights, cells and feet are kept.
+
+- **Stage 3 crown:** now a tall crown widest low, not a round ball. The upper left rim (y 10 to 14)
+  and upper right rim (y 9 to 13) were cut back so the crown is 13 px wide at y 10 to 13 and 28 px
+  wide at y 26, with stepped shoulders between. The lobe gap is one pixel wider on the left
+  (x 21 to 24 at y 28 to 31, the left limb's outline kept). Four lit hanging leaves under the
+  lobes (a lit `turf` 4 top left, `turf` 3 and 2 body, olive point): two under the left lobe,
+  two under the right.
+- **Stage 3 trunk:** the lit `bark` 5 left edge is broken by `bark` 4 in four rows, with a few
+  `bark` 5 flecks inside, `bark` 3 and `bark` 1 flecks in the body; the right edge bump at
+  y 39 to 42 is shortened by a pixel at y 43; the root flare is one pixel narrower a side on
+  its last two rows (foot row 16 px, was 18).
+- **Stage 2:** the stem's zigzag of one pixel shifts is replaced by monotone edges (right edge
+  7, 8, 9 down to the flare, left edge 5, 6, then 5, 4 into the foot), so the outline has no
+  notches; the crown top is a two pixel rounded tip with a lit leaf, not a one pixel spike.
+- **Stage 1:** the right hanging leaf is redrawn as a clean diagonal pointed leaf (lit top left,
+  `turf` 2 right) hanging from the crown, and the tuft gets a second small tip on the upper
+  right so the top is no longer flat.
+- **Stage 0:** the side leaves are thinner: the underside slants up to the outer tip, and the
+  outermost outline pixel is gone on each side, so they read as angled leaves, not blobs.
+
+**Judgement calls:** the top of stage 3 was not lifted with new up leaves, since the height
+is kept; narrowing the shoulders below it does the work. The trunk keeps its 5 px width, only the
+bump and the flare edge were softened. No leaf-level work was attempted. One round used.
+
+Review: `art-source/build/review/yt4b-cherry.png` (`review_yt.py cherry`).
+
+## Package YT5 (2026-12-12): orange young stages finish
+
+The orange's four young stages finished from the approved YT1 blockouts by the YT2 method and
+the YT2c small leaf recipe, keeping each stage's silhouette, cell and foot: `orange-young-0`
+(16x32, 8 px), `-1` (16x32, 16 px), `-2` (16x32, 28 px), `-3` (48x56, 53 px; the top tips stand
+one or two pixels over YT1's 15, 27 and 51, as the apple's stage 3 does). One look all year:
+the grown orange's darker summer greens (`GREEN_BY`: olive gaps, `turf` 1, `turf` 2, `meadow` 1,
+`turf` 3, `turf` 4 only if a B tone is used, none is). Nothing goes into `art/` or the game yet.
+
+- **Method:** `art-source/plants/orange-young-seed.py`. Stages 0 to 2 are a hand drawn wood
+  grid (`WOOD`) with small leaves from `leaves_small.py` placed by hand (`PLACES`, back first)
+  and composed by `leaves_small.compose`; a `FIX` table holds hand fixes (empty so far). Stage 3
+  is `leaves_hand.compose` on the YT1 crown silhouette and the hand drawn wood `WOOD3`, with
+  `art-source/stamps/orange-young-3-leaves.list` (the grown orange's library, which is the
+  apple's; 62 placements started from the apple's young crown, moved one pixel right and up to
+  the orange's crown, which has the same bounds).
+- **Stage 0:** a tiny dark ball of five small leaves (two shaded fillers behind, two up leaves,
+  one lit filler) on a one pixel stem.
+- **Stage 1:** a small dark ball of 16 small leaves: a back row of out and filler leaves so no
+  sky shows through, up leaves on top, hanging dark leaves below; a thin stem widening to the
+  foot.
+- **Stage 2:** a compact dense ball of 36 small leaves on a long straight 2 px stem (`bark` 4
+  lit, 2 shade), with a short flare at the foot; a back fill of shaded out leaves under the
+  others closes the sky holes a first round had.
+- **Stage 3:** the round dense crown (overlapping leaves, olive only as thin gaps and the dark
+  underside); three slender limbs (one pixel bark inside their outline) fan from a crotch at y 34
+  into the crown's underside; a long straight round trunk 5 px inside its outline (YT1's 4),
+  from the grown orange's dark ramp (`bark` 4 lit left edge, 3 and 2 body, 1 shade right, small
+  mottling), and a soft root flare on both sides with no leg gap.
+
+**Judgement calls:** YT1's dark V under the stage 3 ball (rows 30 to 34) is cleared to sky from
+y 32, so the three limbs show as the brief asks; the ball itself keeps its outline. The trunk
+stays darker than the apple's (no `bark` 5, `bark` 4 only on the left edge) for "round and
+dark". Stage 3's tone shares sit at the grown orange's (olive 49 %, `meadow` 1 17, `turf` 2 14,
+`turf` 1 11, `turf` 3 9 against 45, 17, 15, 12, 10). One fix round used (stage 2 holes, stage 0
+shape, darker trunk, symmetric flare).
+
+**For the shape pass (YT5b):**
+
+- Stage 3: the limbs are short one pixel posts under a flat dark underside and read a little as
+  a comb; thicken them (2 px inside) and let the underside hang a few leaves between them. The
+  crown's lower left edge (x 9 to 13, y 18 to 27) is bitty; round it into the ball. The trunk
+  is plain vertical bands; add the grown trunk's mottling and a slight lean or knot.
+- Stages 0 to 2 carry more olive (54 to 61 %) and less `turf` 2 than the grown tree; move a few
+  M leaves to S so the bodies sit on `turf` 2.
+- Stage 1's crown is flat topped with two lumps; round its top a little towards the ball.
+- Stages 1 and 2 stand one pixel over YT1 at the top tips; trim if the shape pass wants the
+  exact heights.
+
+Review: `art-source/build/review/yt5-orange.png` (`review_yt.py orange`).
+
+## Package YT5b (2026-12-12): orange young stages shape pass
+
+The px shape pass on the four young orange stages, judged at 8x beside the grown orange and at 1x
+on grass. The PNGs were edited in place by small scripts on the token grid (the seed was not
+re-run); `orange-young-seed.py` is frozen now and must not be re-run with `--force`. Heights,
+cells and feet of every stage are kept; only existing palette colours are used.
+
+- **Stage 3 limbs:** the three one pixel posts are now 2 px interior limbs with outline, leaving
+  the crotch (a flared join row at y 33 to 34) and fanning to the crown's underside: left to
+  x 17 to 18, centre straight at x 24 to 25, right to x 31 to 32 at y 29. Lit `bark` 4 on the
+  left, `bark` 3 and 2 on the right. The gaps between the limbs are filled with hanging leaves
+  (`meadow` 1, `turf` 3, 2, 1, a small triangle each side), so the flat dark underside no longer
+  shows a comb.
+- **Stage 3 crown:** the bitty lower left edge (x 9 to 12, y 15 to 27) is rounded into the ball:
+  two spur pixels at y 15 and y 20 removed, the concave bite at y 22 to 27 filled with outlined
+  leaf tones.
+- **Stage 3 trunk:** the plain bands are broken: a knot with a three pixel bulge on the right
+  (y 40 to 42) and a dark `bark` 1 eye on it, `bark` 4 flecks in the body, `bark` 1 and 2 crack
+  pixels, and the lit left edge broken by `bark` 3 pixels at three rows.
+- **Stage 2:** olive leaf share cut from 54 % to 50 % (the grown orange's is 45 %): six dark
+  interior gap pixels became `turf` 2 or `meadow` 1.
+- **Stage 1:** the flat top with two lumps is rounded into a ball (a four pixel top row, then a
+  seven pixel row, over the existing nine pixel row); four interior gap pixels lightened as
+  above (54 % to 49 %).
+- **Stage 0:** one olive gap pixel became `meadow` 1, one outline pixel `turf` 2 (61 % to 57 %).
+
+**Judgement calls:** the limb gaps are enclosed triangles, so the hanging leaves read as
+leaf fill between the limbs, not as a fringe below them. Stage 0 has too few pixels to reach the
+grown share without losing its dark outline, so it stays a little darker. Tops of stages 1 and 2
+were not trimmed (stage 1's top row is the same y as before). The trunk keeps no `bark` 5 and no
+lean, only the knot. One round used, plus a stage 0 fix (a misplaced pixel, redrawn).
+
+Review: `art-source/build/review/yt5b-orange.png` (`review_yt.py orange`).
+
+## Package YT6 (2026-12-12): peach young stages finish
+
+The peach's four young stages finished from the approved YT1 blockouts by the YT2c small leaf
+recipe, keeping each stage's silhouette, height, cell and foot: `peach-young-0` (16x32, 9 px),
+`-1` (16x32, 15 px), `-2` (16x32, 28 px), `-3` (48x56, 52 px). Tall and thin (ruling 1), one look
+all year. Nothing goes into `art/` or the game yet.
+
+- **Stage 0:** a slim one pixel stem (`bark` 3 with a lit `bark` 4 fleck), one narrow upright
+  leaf on its tip, a drooping leaf out to the left and a small filler low on the right.
+- **Stage 1:** a thin stem leaning right (one pixel inside its outline, two at the foot), small
+  leaves along it: an upright top pair, drooping leaves out right and left, a low left leaf with
+  a hanging leaf under it and an outward leaf on the right; ten leaves.
+- **Stage 2:** a slim stem leaning right (two pixels below the crown, one inside it, a small
+  flare at the foot) running up through the crown; an upright tuft on top, drooping leaves
+  along the stem, and two hanging strands of three leaves each at the sides, hanging lower than
+  the middle; 17 placements.
+- **Stage 3:** `leaves_hand.compose` on a base of the YT1 crown silhouette and the hand drawn
+  wood `WOOD3`, with the grown peach's long narrow leaf library (`peach-leaves.list`, FT5e) in
+  `art-source/stamps/peach-young-3-leaves.list`: up and out on the top rim, arching out at the
+  sides, hanging below, and hand placed hanging leaves on the four strands and the lower rim.
+  The sky between the strands is kept to YT1's gaps: the seed clears leaf pixels the composer
+  let reach into it and closes the leaves beside it with the outline. Wood: a trunk 3 px inside
+  its outline (YT1's 3 to 4), leaning right, forking low at y 34 into two slim limbs (the grown
+  peach's Y) that reach the crown's underside in the sky beside the middle strand, and a small
+  root flare widening from y 49 to a 15 px foot row; the grown trunk's warm ramp (`bark` 0
+  outline, `bark` 4 lit left with `bark` 5 flecks, `bark` 3 body, `bark` 2 right, `bark` 1
+  flecks).
+
+**Judgement calls:** the greens are the grown peach's summer as the game shows it
+(`peach-summer.png`, `SUMMER_BY["peach"]`: the warm set, `turf` 2, `meadow` 1, `turf` 3, `turf`
+4), not `peach.png`'s spring greens that YT1 read (`meadow` 4, `turf` 4, `turf` 2): on
+`home-summer` the spring picture's `meadow` tones turn tan, and the rulings give the young trees
+the summer greens. So the young peach shares the apple's greens and its shape tells it apart.
+Note `review_yt.py` shows `peach.png` as the grown tree, so the review's grown peach looks tan;
+the summer peach is `peach-summer.png`. Stage 3's placements were drafted once by a script (a
+jittered scatter over the silhouette, leaf kind by place) and then edited by hand: the strand
+and lower rim leaves placed by hand, back leaves on the right and low down moved to D and mid
+leaves there to S, so the tone shares sit by the grown summer peach (olive 45 %, `meadow` 1
+13 %, `turf` 3 22 %, `turf` 4 11 %, `turf` 2 6 % against 47, 13, 15, 11, 11). One top leaf was
+moved down a row to keep the height at 52. Two fix rounds used (stage 2 trunk nubs and its
+missing outline pixel; stage 3 trunk thinner and the root flare made less one sided).
+
+**For the shape pass (YT6b):**
+
+- Stage 3: the four strands read only faintly at 4x; olive seams above each strand and a lit
+  tip or two on the strands would part them from the crown. The crown is a little even and
+  round on top; a notch or two would let it lean right more as YT1 does.
+- Stage 3: the trunk bark is regular bands; it wants the grown trunk's mottling and a crease or
+  two at the root flare, which is still heavier on the left.
+- Stage 2: the strands blend into the middle at 1x; a pixel of sky between each strand and the
+  stem low down would show them. The crown sits a little dark at its foot.
+- Stage 1: the low left leaves read as a blob at 1x; one sky pixel between them and the stem.
+- Stage 0: fine; the right filler leaf could go if it reads as noise.
+
+**Files:** `art-source/plants/peach-young-0.png` to `-3.png`, `peach-young-seed.py`,
+`art-source/stamps/peach-young-3-leaves.list`.
+
+Review: `art-source/build/review/yt6-peach.png` (`review_yt.py peach`).
+
+## Package YT6b (2026-12-12): peach young stages shape pass
+
+The px shape pass on the four young peach stages, judged at 8x beside the grown summer peach
+and at 1x on grass. The PNGs were edited in place by small token scripts (existing palette
+colours only); `peach-young-seed.py` is frozen and must not be re-run with `--force`. Heights,
+cells, feet and silhouettes are kept.
+
+- **Stage 3 crown:** a notch on the upper left shoulder (y 11 to 12, x 15 to 16) so the crown
+  leans right. The four strands are parted from the crown by olive seams above them (x 14 at
+  y 25, x 20 at y 26, x 28 to 29 at y 26) and given lit tips (`turf` 4 at the foot of the left,
+  second and third strands and the small leaf beside them).
+- **Stage 3 trunk:** the regular bands are broken with `bark` 5 and `bark` 3 flecks in the lit
+  left edge, `bark` 1 flecks in the body and `bark` 3 breaks in the right side (y 36 to 47).
+  The root flare now has a lighter left (a `bark` 5 edge stepping down y 50 to 54) and
+  `bark` 1 and 2 creases on its right, so it is no longer heavier on the left.
+- **Stage 2:** sky between the left and right side strands and the stem low down (the left
+  strand's inner pixels at y 16 and the right strand's at y 16 to 17 cleared and re-outlined),
+  and a stray outline pixel at the right strand's foot removed.
+- **Stage 1:** a one pixel notch of sky between the low left leaves and the stem (x 5, y 28),
+  the leaf re-outlined, and a lit pixel (`turf` 4) on its top so it reads as a leaf at 1x.
+- **Stage 0:** unchanged (the right filler leaf kept, it reads as a leaf).
+
+**Judgement calls:** one fix round (a first attempt put flare edits four pixels off and was
+redone from the backup). The crown notch is a single shoulder bite, not a full redraw of the
+top rim. Stage 2's dark foot was left as it is. The review's grown tree is `peach.png`
+(spring tones, tan); judge greens against `peach-summer.png`.
+
+Review: `art-source/build/review/yt6b-peach.png` (`review_yt.py peach`).
+
+## Package YT7 (2026-12-12): pomegranate young stages finish
+
+The pomegranate's four young stages finished from the approved YT1 blockouts by the YT2 method
+and the YT2c small leaf recipe, keeping each stage's silhouette, height, cell and foot:
+`pomegranate-young-0` (16x32, 6 px), `-1` (16x32, 12 px), `-2` (16x32, 23 px), `-3` (48x56,
+44 px), the shortest at every stage. One look all year. Nothing goes into `art/` or the game yet.
+
+**Greens:** the grown pomegranate's summer (`SUMMER_BY["pomegranate"]`, as
+`pomegranate-summer.png`: the olive gaps and outline, `meadow` 0, `lawn` 1, `meadow` 1, `leaf` 4,
+`leaf` 5 the gloss), not YT1's `meadow` 5, `turf` 4, `meadow` 2, which are the grown tree's
+spring (`GREEN_BY`, `pomegranate.png`) and render pale and yellow on `home-summer`.
+
+**Per picture:**
+
+- `pomegranate-young-0`: three small leaves low and wide (out left, a small filler in the
+  middle, out right) on a one pixel stem, 14 px across.
+- `pomegranate-young-1`: two short stems that part into a small V and lean out, a clump of
+  small leaves on each top (up leaves, a lit filler, a drooping leaf on the outer side) and a
+  low side leaf on each side at y 25 to 26; 11 leaves.
+- `pomegranate-young-2`: 25 small leaves in layers over the YT1 crown (up on top, out at the
+  sides, hanging below), widest low; two stems of 2 px interior that stand apart under the
+  crown (sky at x 8, y 22 to 25) and join above a soft flare, foot row 12 px.
+- `pomegranate-young-3`: `leaves_hand.compose` on the YT1 crown with the grown pomegranate's
+  small glossy leaf library, 62 leaves and 15 pocket fillers in
+  `art-source/stamps/pomegranate-young-3-leaves.list`, placed as FT6c (random spacing, tone
+  from the YT1 shading, angle by band) plus 13 tip pixels on the top rim. Wood: two stems of
+  3 px interior on the grown trunk's lighter ramp (`bark` 4 and 3 bodies, `bark` 2 shade, a
+  `bark` 5 fleck, `bark` 0 seam and outline), parting into a V under the two low masses (sky
+  between them, y 32 to 41), joined from y 42 down into a soft root flare 18 px wide with no leg
+  gap. Above y 40 the wood stays behind the crown, so the stems come out from under the masses.
+
+**Judgement calls:** the summer greens above. Stages 0 to 2 carry a `soften` step in the seed:
+an olive pixel inside a crown with no sky beside it and three or more leaf neighbours goes to
+`meadow` 0, so the crowns are not darker than the grown tree; tone shares (greens only, olive
+first) now stage 0 61 %, stage 1 58 %, stage 2 49 %, stage 3 51 % against the grown summer's
+49 %, with `leaf` 4 at 3, 14, 9 and 10 % (grown 9). Stages 0 and 1 stay high on olive since
+nearly every pixel at that size is a rim pixel. Stage 3's `leaf` 5 gloss is 3 % (grown 5).
+The stems are thicker than YT1's (3 px interior each at stage 3, YT1's 2) towards the grown
+trunk cluster. One fix round used (stems parted, lighter bark, more glossy leaves, tips, the
+soften step).
+
+**For the shape pass (YT7b):**
+
+- Stage 2: the crown's bottom edge reads as a straight line above the stems and its sides as
+  squared corners; break both with a hanging leaf or a notch. The stems still read a little as
+  one dark block at 1x; a lit `bark` 4 pixel or two and a softer seam would part them.
+- Stage 3: the trunk below the V (y 42 to 49) is plain parallel bands; it wants the grown
+  trunk's mottling and a little twist. The tip pixels on the top rim could be checked one by
+  one (some read as stray pixels at 8x). A few more `leaf` 5 glossy highlights on the upper left
+  of the masses would bring the gloss to the grown tree's share.
+- Stage 1: the two stems meet in a short block at y 27 to 30; a pixel of sky or a seam would keep
+  the "two stems" read. The left clump's lit leaf sits a little flat.
+- Stage 0: the middle filler could stand one pixel taller as an up leaf, if the height allows.
+
+**Files:** `art-source/plants/pomegranate-young-0.png` to `-3.png`, `pomegranate-young-seed.py`,
+`art-source/stamps/pomegranate-young-3-leaves.list`.
+
+Review: `art-source/build/review/yt7-pomegranate.png` (`review_yt.py pomegranate`, with the
+grown tree shown as `pomegranate-summer.png`, the summer the young stages follow; the stock
+script shows `pomegranate.png`, the spring).
+
+## Package YT7b (2026-12-12): pomegranate young stages shape pass
+
+The px shape pass on the four young pomegranate stages, by small scripts on the existing palette
+colours (the seed was not re-run; `pomegranate-young-seed.py` is frozen now and must not be re-run
+with `--force`). Heights, cells and feet are kept.
+
+- **Stage 3:** the trunk below the V (y 44 to 47) now jogs one pixel right and back, so it reads
+  as a slight twist, with a lit `bark` 5 fleck, a `bark` 1 fleck at y 43 and the seam between the
+  two stems softened to `bark` 2 on two rows. A stray tip pixel above the crown (x 28, y 12) was
+  removed. Seven `leaf` 5 gloss pixels were added on the upper left of the masses.
+- **Stage 2:** the squared corners are rounded (the four corner pixels at y 14 and 20 to 21 cut),
+  and a small two by two hanging leaf now sits under each low side, so the crown's bottom edge is
+  no longer one straight line. The stems got lit `bark` 4 and 3 pixels and the seam between
+  them alternates dark and `bark` 2 at y 26 to 28, so they part at 1x.
+- **Stage 1:** the stems now stay apart one row longer: the V's seam is two pixels wide at y 27 and
+  the join is at y 28, a diagonal instead of a four row block. The left clump's lit leaf has a
+  `leaf` 5 gloss pixel.
+- **Stage 0:** unchanged. The middle filler cannot stand a pixel taller: the stage is held at
+  6 px (ruling 1).
+
+**Judgement calls:** stage 2's right hanging leaf touches the stem outline at x 12 to 13, accepted
+at 1x. The crown sides of stage 2 stay near the cell width, so the rounding is one pixel only.
+One round used; no leaf-level work.
+
+Review: `art-source/build/review/yt7b-pomegranate.png` (`review_yt.py pomegranate`).
+
+**Coordinator's look on YT4 to YT7b (2026-12-12):** all four species pass for the owner's look.
+For the owner to judge: the orange stage 3 trunk is stout under the ball; the cherry stage 3
+shoulders step a little square at the top; the pomegranate stage 2 is still boxy (a square crown
+on a stem block). `review_yt.py` now shows the grown summer picture (`<species>-summer.png`)
+where the summer is its own recolour (peach, pomegranate); the peach and pomegranate young
+stages use `SUMMER_BY`, the others their grown greens. Reviews: `yt4b-cherry.png`,
+`yt5b-orange.png`, `yt6b-peach.png`, `yt7b-pomegranate.png`.
