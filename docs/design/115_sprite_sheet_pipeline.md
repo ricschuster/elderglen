@@ -5705,3 +5705,5 @@ wide low sides, the empty top right corner left empty.
 Review: `art-source/build/review/ft8-apricot-winter.png` (`review_ft1.py --winter --species
 apricot`), strip `ft8-apricot-strip.png` (apple and apricot winter beside the four leafy trees,
 4x and 1x).
+
+**Owner look (2026-12-12):** the apricot winter tree approved as drawn.
