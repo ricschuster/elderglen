@@ -1,0 +1,83 @@
+# 129 Night lights look
+
+Status: settled 2026-12-12 (owner), not built. PRIORITIES item 8. Mock of the night colour
+still to show the owner before the build.
+
+## The problem
+
+Found 2026-12-11 in a throwaway night render. The night is a flat `0x0a1030` rectangle at
+up to 0.5 alpha over the whole map (`FarmScene`, depth 1000). It greys colours out, and
+flames and lit lantern faces under it go dull. The glow is four flat rings of `0xffd27a`
+painted over the wash (`paintGlow`), so the dark stays under the light and it looks hazy.
+`onlyAtNight` is stored on every light but never read, and is false on all of them. The
+darkness stops deepening 30 minutes after nightfall. Cottage windows already draw their lit
+panes and spill above the wash (`src/scenes/ambient.ts`) and are not part of this change.
+
+## Stardew reference (owner's screenshots, 2026-12-12)
+
+Eleven shots in the git-ignored `docs/reference/stardew/screenshots/night/`: the farm at
+09:10, 15:20, 19:00, 20:00, 22:00 and 01:00 with a lamp post, brazier, campfire and torch;
+the town at 10:40 and 21:00; a mine floor; the glow ring on and off at 22:50. Measured as a
+black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242):
+
+- **Darkness takes away red and green, not blue.** House wall (173, 89, 58) by day,
+  (44, 8, 61) at 22:00, (18, 1, 59) at 01:00; bare ground the same way. Shade turns a
+  saturated blue and purple, never grey.
+- **It deepens all night.** 19:00 is barely darker than day (red 0.9, green 0.85), 22:00 is
+  strong (0.3, 0.15), 01:00 close to black blue (0.2, 0.03).
+- **Lights lift the darkness and warm the ground.** Inside a pool the ground is back to its
+  day red and green, and blue drops to near zero, so lit ground reads warmer than by day.
+  Overlapping pools merge into one. The glow ring lifts fully to about 3 tiles and fades out
+  by about 9.
+- **Flames are not drawn over the dark.** They sit at the centre of their own pool, so they
+  look as by day. The farm lamp post's globe is lit day and night, with a small soft halo at
+  night. Town street lamps are unlit by day and lit at night.
+- **Campfires and braziers are placed unlit** and the player lights them. The torch is lit.
+- **Mines:** near black away from the lights, with soft yellow green pools.
+
+## Rulings (owner, 2026-12-12)
+
+1. **Glow model: cut-out plus warm tint.** A light lifts the darkness in a smooth falloff,
+   with a faint warm centre (blue taken down a little more than red and green). The night
+   becomes a light map, not a flat rectangle.
+2. **Bright parts: pool plus lamp halo (Stardew).** No emissive pictures. The pool lifts the
+   dark at a light's centre, so its flame keeps its day colours. Lamp posts and lanterns add a
+   small soft halo around the lit head when lit.
+3. **Night colour: a blue shift tuned to our look.** Red and green drop more than blue, as
+   Stardew, but gentler, so the night stays an earthy blue teal (note 125, version 3) rather
+   than a strong purple. Shown as a mock on our farm key frame beside Stardew's before the build.
+4. **Darkness curve: deepens until 02:00 (Stardew).** Slight at the season's nightfall, strong
+   about three hours later, darkest at 02:00. Nightfall still moves with the season
+   (`NIGHTFALL` in `src/core/clock.ts`).
+5. **By day:** lamp posts and lanterns are unlit by day and light at dusk (`onlyAtNight` true,
+   and read). They need an unlit picture each.
+6. **Fires by hand (Stardew).** Campfires and braziers are placed unlit; using one lights it
+   or puts it out, and the state is saved with the placed item. Lit, they burn day and night,
+   and their pool shows only as it darkens. The torch is always lit. They need an unlit
+   picture each.
+
+## Build outline (not started)
+
+1. **Light map.** A render texture the size of the camera view, filled each frame (or when
+   the clock step or lights change) with the night colour for the darkness value, with each
+   light's pool erased in a soft radial gradient and its warm centre drawn in. Composited over
+   the world with a multiply style blend so blue holds while red and green fall. The exact
+   blend is picked from the mock. Replaces the `night` rectangle and `paintGlow`.
+2. **Curve.** `darkness()` returns a value that keeps rising to 02:00; the night colour per
+   step is a small table (placeholder numbers in `docs/design/07_tuning_numbers.md`).
+3. **Radius.** A light's `radius` is the outer edge of its fade; full lift inside about a third
+   of it. Starting numbers from the shots: the worn ring fades out at about 9 tiles.
+4. **Halo.** A small soft sprite above the dark at the lamp's head, for lamp posts and
+   lanterns, only when lit.
+5. **Lit state.** `onlyAtNight` read for lamps; a `lit` flag on placed campfires and braziers,
+   toggled by use; unlit stills for the five lamps and lanterns and the three fires.
+6. **Mines.** The same light map at full darkness, near black, with the floor's lights as
+   pools. The mine's own tint is checked in the mock.
+7. **Not changed:** cottage windows (they keep drawing above the dark), indoor maps (no night).
+
+## Next
+
+1. The night colour mock: our farm key frame at 19:00, 22:00 and 01:00 with three lights,
+   beside the matching Stardew shots. The owner picks the strength.
+2. Then the build, one sub-agent package for the light map and curve, one for the lit state
+   and the unlit pictures.
