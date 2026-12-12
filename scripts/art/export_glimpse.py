@@ -38,7 +38,11 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   crown without its summer blossom (FT4: the fruit view keeps
                                   the plain crown), always from plants/orange.png; a sheet of
                                   its own so the trees sheet's layout stays as it is. No gust
-                                  parts yet: the fruit trees do not sway
+                                  parts yet: the fruit trees do not sway. Also
+                                  tree-fruit-<species>-young-<0..3>-spring (package YT8): the
+                                  young stages, one look all year (the same source, drawn on the
+                                  summer palette in every season's sheet); stages 0 to 2 are 16
+                                  by 32 anchored at the foot (8, 31), stage 3 is 48 by 56 at (24, 55)
   art/objects/fruit-on-spring     fruit-on-<species>-spring, the six single fruits in 7 by 7
                                   cells, each anchored at its picture's top left (the game
                                   hangs it at the tree's fruit spot)
@@ -216,6 +220,15 @@ FRUIT_TREES = [
     (f"tree-fruit-{sp}-grown-spring", f"plants/{sp}.png", (24, 79))
     for sp in FRUIT_SPECIES
 ] + [("tree-fruit-orange-plain-spring", "plants/orange.png", (24, 79))]
+# The young stages 0 to 3 (package YT8): one look all year, so the same source in every
+# season's sheet (no siblings are read: the young pictures have none). Stages 0 to 2 are 16 by
+# 32, stage 3 is 48 by 56; the anchor is the foot, bottom centre.
+FRUIT_YOUNG = [
+    (f"tree-fruit-{sp}-young-{n}-spring", f"plants/{sp}-young-{n}.png",
+     (24, 55) if n == 3 else (8, 31))
+    for sp in FRUIT_SPECIES for n in range(4)
+]
+FRUIT_TREES = FRUIT_TREES + FRUIT_YOUNG
 FRUIT_SHARED = {"tree-fruit-orange-plain-spring"}  # read plants/orange.png, never a sibling
 TEA_STAGES = ["0", "1", "2", "bearing"]
 # Young trees (step 12.9): the rules' stages 1 to 4 drawn as seed, sprout, sapling and bush
@@ -489,17 +502,27 @@ def write(family, name, rgba, cell, names, anchors=None, sizes=None, extra=None)
     print(f"wrote art/{family}/{name}.png ({len(names)} keys)")
 
 
-def objects(family, name, items, pal, shared=()):
+def objects(family, name, items, pal, shared=(), fixed=None):
     """One sheet of objects with a common cell (the largest picture), anchors moved
     into cell coordinates. A key in `shared` reads its source as is, never a season's
-    sibling."""
+    sibling. A key in `fixed` (a set) is drawn on the summer palette in every season (one
+    look all year: the young fruit trees keep their summer leaf greens)."""
     pics = [px.read_indexed(os.path.join(SRC, p) if k in shared else source(p))
             for k, p, _ in items]
     cell = (max(p.shape[1] for p in pics), max(p.shape[0] for p in pics))
     sheet, offsets = pack(pics, cell)
     anchors = {key: [ax + ox, ay + oy]
                for (key, _, (ax, ay)), (ox, oy) in zip(items, offsets)}
-    write(family, name, px.to_rgba(sheet, pal), cell, [k for k, _, _ in items], anchors)
+    rgba = px.to_rgba(sheet, pal)
+    if fixed:
+        summer = px.to_rgba(sheet, px.variant_palette("home-summer"))
+        cols = min(COLUMNS, len(pics))
+        for n, ((key, _, _), pic, (ox, oy)) in enumerate(zip(items, pics, offsets)):
+            if key in fixed:
+                h, w = pic.shape
+                x, y = (n % cols) * cell[0] + ox, (n // cols) * cell[1] + oy
+                rgba[y:y + h, x:x + w] = summer[y:y + h, x:x + w]
+    write(family, name, rgba, cell, [k for k, _, _ in items], anchors)
 
 
 def tree_parts(pal):
@@ -1081,7 +1104,8 @@ def export(pal):
         h, w = px.read_indexed(source(src)).shape
         young.append((key, src, (w // 2, h - 1)))
     objects("trees", "young-spring", young, pal)
-    objects("trees", "fruit-trees-spring", FRUIT_TREES, pal, shared=FRUIT_SHARED)
+    objects("trees", "fruit-trees-spring", FRUIT_TREES, pal, shared=FRUIT_SHARED,
+            fixed={k for k, _, _ in FRUIT_YOUNG})
     # The fruits anchor at their picture's top left (the game places them by the tree's
     # fruit spots); the tea bush at its foot.
     objects("objects", "fruit-on-spring",

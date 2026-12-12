@@ -4,6 +4,7 @@ import {
   FRUIT_SPOTS,
   fruitOnKey,
   fruitSpots,
+  fruitTreeYoungKey,
   fruitTreeGrownKey,
   teaBushKey,
 } from "../src/core/fruittreeart";
@@ -40,6 +41,21 @@ describe("fruit tree art keys", () => {
     );
     expect(fruitTreeGrownKey("orange", "fall", 2)).toBe(
       "tree-fruit-orange-grown-fall",
+    );
+  });
+
+  it("names the young pictures by species, stage and season, clamped to 0 to 3", () => {
+    expect(fruitTreeYoungKey("apple", 0, "spring")).toBe(
+      "tree-fruit-apple-young-0-spring",
+    );
+    expect(fruitTreeYoungKey("pomegranate", 3, "winter")).toBe(
+      "tree-fruit-pomegranate-young-3-winter",
+    );
+    expect(fruitTreeYoungKey("peach", 5, "fall")).toBe(
+      "tree-fruit-peach-young-3-fall",
+    );
+    expect(fruitTreeYoungKey("peach", -1, "fall")).toBe(
+      "tree-fruit-peach-young-0-fall",
     );
   });
 

@@ -1,0 +1,194 @@
+# Peach young stage 3 crown, hand placed leaves (Package YT6, note 115, 2026-12-12).
+# Read by art-source/plants/peach-young-seed.py through leaves_hand.py's read_list and compose,
+# on a base holding the YT1 silhouette and the YT6 wood. The library is the grown peach's
+# (peach-leaves.list, FT5e): long narrow leaves, single and hanging. Placements "<leaf> <cx>
+# <cy> <tone>" in the 48 by 56 cell, back first, front last; tones D, S, M, L as `leaf` steps in
+# the peach's summer greens (SUMMER_BY). Up and out on the top rim, arching out on the sides,
+# hanging below and on the strands. "tip <x> <y>" a one pixel spike past the rim.
+
+leaf d
+hh.
+hmm
+hmo
+hmo
+.mo
+.o.
+
+leaf d4
+hh.
+hmm
+.mo
+.o.
+
+leaf d5
+h.
+hm
+hm
+mo
+.o
+
+leaf d7
+hh.
+hmm
+hmm
+hmo
+.mo
+.mo
+.o.
+
+leaf dl1
+.hh
+.hm
+hmm
+hmo
+mo.
+o..
+
+leaf dr1
+hh.
+hm.
+hmm
+.mo
+.mo
+..o
+
+leaf dl2
+...hh
+..hmm
+.hmmo
+.mmo.
+mmo..
+mo...
+
+leaf dr2
+hh..
+hmm.
+.hmo
+.hmo
+..mo
+...o
+
+leaf ldl
+...hhh
+.hhmmm
+hmmoo.
+mmo...
+mo....
+
+leaf ldr
+hhh...
+mmmhh.
+.oommh
+...omm
+....om
+
+leaf ul
+hh...
+mhh..
+.mmh.
+.ommh
+..omm
+
+leaf ur
+...hh
+..hhm
+.hmm.
+hmmo.
+mmo..
+
+leaf u
+.h.
+hhm
+hmm
+hmo
+mmo
+.o.
+
+leaf s
+hh
+hm
+mo
+.o
+
+# back
+ldl 22 9 S
+dr1 24 9 S
+d 28 9 D
+ur 29 8 D
+ul 19 12 S
+u 20 11 D
+d5 25 11 D
+dr1 28 12 D
+dl1 30 11 D
+d5 18 16 D
+dr1 21 17 D
+d5 23 15 D
+dl1 28 17 D
+dl1 31 15 D
+dr1 32 17 D
+ur 37 16 D
+ur 39 17 D
+ul 15 19 D
+d 17 21 D
+dl1 20 21 D
+dl1 25 19 D
+d4 26 19 D
+d 29 21 D
+dl1 33 21 D
+dr2 37 21 D
+# mid
+u 23 7 M
+u 25 7 M
+d5 23 11 S
+d 25 10 S
+d4 30 10 S
+dr1 31 10 S
+dr1 18 14 M
+ul 19 13 M
+s 24 15 S
+d4 25 15 S
+d4 28 13 M
+dr1 33 14 S
+u 35 15 S
+ur 37 15 S
+d 18 17 S
+d4 19 19 S
+s 24 18 S
+d5 27 18 S
+d4 29 19 S
+dr1 31 19 S
+dr1 34 17 S
+ldr 38 18 S
+d4 21 21 S
+s 28 21 S
+# lit, the upper left of each mass
+ur 26 6 L
+ur 31 8 L
+dl2 21 10 L
+s 29 12 L
+ul 17 13 L
+d4 26 15 L
+ur 35 16 L
+d4 28 19 L
+s 17 21 L
+dl1 24 21 L
+
+# the hanging strands and the crown's lower rim, by hand
+d 17 22 S
+d 23 22 S
+dr1 33 22 S
+d 35 21 M
+d 14 25 S
+d5 15 27 M
+d4 14 28 M
+d7 20 26 S
+d 21 28 M
+dl1 20 25 L
+d7 26 26 S
+d 29 27 S
+d7 28 28 M
+d 26 29 M
+dr1 30 25 L
+d 37 25 S
+d5 38 27 M
+d4 37 26 L

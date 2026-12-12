@@ -1,0 +1,169 @@
+# Pomegranate young stage 3 crown, hand placed leaves (Package YT7, note 115, 2026-12-12).
+# Read by art-source/plants/pomegranate-young-seed.py through leaves_hand.py's read_list and
+# compose, on a base holding the YT1 silhouette (a low wide shrub of five small masses) and the
+# YT7 wood. The library is the grown pomegranate's (pomegranate-leaves.list: small narrow glossy
+# leaves, 2 to 3 px wide and 3 to 5 long), so the young crown's leaves are the grown tree's.
+# Placed as FT6c: centres scattered at random spacing over the YT1 crown, the tone from the YT1
+# shading under each centre, the angle by band (up on top, out at the sides, hanging below),
+# then pocket fillers, then the lit and glossy front leaves; tips on the top rim.
+# "<leaf> <cx> <cy> <tone>" the centre in the 48 by 56 cell, back first. Tones D (1, 2, 3),
+# S (2, 3, 4), M (2, 4, 5), L (3, 4, 5), B (4, 5, 6) as `leaf` steps, written in the grown
+# pomegranate's summer greens (SUMMER_BY). "tip <x> <y>" a one pixel spike past the rim.
+
+leaf u
+.h.
+hhm
+hmo
+.mo
+.o.
+
+leaf u4
+.h.
+hmm
+.mo
+
+leaf ul
+hh..
+hhm.
+.mmo
+..o.
+
+leaf ur
+..hh
+.hhm
+hmo.
+.o..
+
+leaf l
+hhh..
+.mmmo
+..oo.
+
+leaf r
+..hhh
+ommm.
+.oo..
+
+leaf dl
+..hh
+.hmo
+hmo.
+mo..
+
+leaf dr
+hh..
+ohm.
+.ohm
+..om
+
+leaf d
+hh.
+hmm
+.mo
+.m.
+
+leaf d5
+hh.
+hmm
+hmo
+.mo
+.m.
+
+leaf s
+hh
+mo
+
+# ---- back layer: deep and shade leaves
+dl 13 38 D
+ur 15 19 D
+d5 22 29 D
+d5 28 36 D
+d5 17 37 D
+dl 12 30 D
+u4 15 32 D
+dr 33 24 D
+ur 37 24 D
+d 20 31 D
+dl 18 20 D
+u4 19 24 D
+d 41 36 D
+dr 9 35 D
+l 35 32 D
+r 29 28 S
+u 10 25 S
+r 13 25 S
+u4 30 16 S
+dr 38 36 S
+dl 22 22 S
+ul 35 21 S
+dr 31 26 S
+d 8 31 S
+r 18 34 S
+dr 22 15 S
+u4 42 33 S
+ur 28 21 S
+u4 24 13 S
+dr 19 28 S
+ul 32 30 S
+dr 32 38 S
+u 38 30 S
+# ---- pockets: fillers in the flat dark pockets
+s 21 17 S
+s 29 32 S
+s 24 24 S
+s 11 32 S
+s 20 14 S
+s 29 18 S
+s 17 23 S
+s 24 28 S
+s 13 28 S
+s 42 30 S
+s 40 31 S
+s 17 31 S
+s 33 28 S
+s 19 36 S
+s 36 34 S
+# ---- front: mid and lit leaves on the upper left of each mass
+d 23 26 M
+dl 15 35 M
+d 16 25 M
+dl 41 28 M
+r 27 30 M
+l 38 33 M
+dr 12 34 M
+u4 26 19 M
+u 16 28 M
+l 18 17 M
+ur 15 22 M
+dr 6 35 M
+u4 35 36 M
+dr 25 22 M
+u 28 14 L
+d 28 24 B
+ul 31 19 L
+r 25 16 B
+ul 33 34 L
+l 35 26 B
+s 31 22 L
+u 30 34 B
+dr 23 19 L
+u 8 28 B
+r 35 29 B
+r 26 26 B
+d 38 27 B
+ul 11 21 B
+ul 6 26 B
+# ---- tips: one or two pixel spikes past the rim
+tip 22 12
+tip 17 14
+tip 31 13
+tip 12 18
+tip 12 17
+tip 37 19
+tip 7 24
+tip 7 23
+tip 42 25
+tip 42 24
+tip 5 31
+tip 30 19
+tip 30 18

@@ -40,7 +40,10 @@ def main():
     young = [ft.pic(os.path.join(src, f"{sp}-young-{s}.png"), VARIANT) for s in range(4)]
     fin = [(young[s], yt.FOOT[s], f"{sp}-young-{s}") for s in range(4)]
     blk = [(p1.rgba(yt.picture(sp, s), pal), yt.FOOT[s], f"YT1 {s}") for s in range(4)]
-    grown = (ft.pic(os.path.join("plants", f"{sp}.png"), VARIANT), 16, f"{sp} (grown)")
+    # the grown summer picture: <species>-summer.png where the summer is its own recolour
+    gname = f"{sp}-summer.png" if os.path.exists(
+        os.path.join(ft.SRC, "plants", f"{sp}-summer.png")) else f"{sp}.png"
+    grown = (ft.pic(os.path.join("plants", gname), VARIANT), 16, f"{sp} (grown)")
     rows = [p1.strip([player] + fin + blk + [grown], 4, light, 8, True)]
     crops = [ft.zoom(im, 8) for im in young]
     gap = 16
