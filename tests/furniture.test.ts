@@ -473,7 +473,7 @@ describe("footprints and turns (note 130 F1)", () => {
     expect(placeFurniture(g, room, "house", x, y, "writing-desk", 1).ok).toBe(
       true,
     );
-    const back = deserialize(serialize(g));
+    const back = deserialize(serialize(g))!;
     expect(back!.furniture.recordAt("house", x, y + 1)).toMatchObject({
       id: "writing-desk",
       rot: 1,
@@ -611,7 +611,7 @@ describe("wall pieces (note 130 F3)", () => {
   it("is picked up by facing the wall tile, and saves", () => {
     const g = withPlanter();
     placeFurniture(g, room, "house", wall.x, wall.y, "hanging-planter");
-    const back = deserialize(serialize(g));
+    const back = deserialize(serialize(g))!;
     expect(back.furniture.at("house", wall.x, wall.y)).toBe("hanging-planter");
     expect(back.furniture.recordAt("house", wall.x, wall.y)?.rot).toBe(
       undefined,

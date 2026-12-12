@@ -141,6 +141,9 @@ row). The turn is the rules' `rot`, clockwise from the front: 0 faces down (sout
 context and the `home-place` intent. Renovation refund, bed move and divorce checks test every footprint tile.
 Look: `scripts/playtest/furniture-look.mjs` writes `art-source/build/review/furniture-f2.png`.
 
+F3 (2026-12-12): `FurnitureDef.wall` pieces (the hanging planter) hang on a back wall tile (`FarmMap.isBackWall`: ground
+wall tile with floor below), on their own layer in `Furniture`, never turn and never block; facing up at the wall tile places them and picking up works the same way. They draw above the wall and under standing things, a placeholder box with a lighter inner frame.
+
 ## Open
 
 - SC-243 and SC-244: the owner's screenshots of a furnished Stardew house would answer both
