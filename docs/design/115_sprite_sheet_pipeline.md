@@ -5938,9 +5938,47 @@ growing towards its own grown crown.
 1. **Own young stages per species (Stardew):** six species times four stages, 24 pictures. Each
    species' stages grow towards its approved grown tree: its crown shape, its leaf greens, its
    trunk (the orange round and dark, the peach tall and thin, the pomegranate low and shrubby).
-2. **One look all year (Stardew, unchecked, SC-238):** no season pictures and no bare winter
+2. **One look all year (Stardew, SC-238):** no season pictures and no bare winter
    stages; the young trees use their species' summer leaf greens in every season.
 
 **Packages:** YT1, a shape round of all 24 as blockouts in one review (Opus: a full set of growth
 stages); the owner's look; then the finish in batches of four, one species a package, each with
 its shape pass; then the stages in game (keys like TS1).
+
+## Package YT1 (2026-12-12): young fruit tree shapes
+
+A shape round of the 24 young stages (six species, stages 0 to 3) as blockouts, in
+`art-source/plants/shapes_yt1.py`; nothing goes into `art/` or the game, and the old
+`fruit-tree-<n>` placeholders keep drawing. Method as PT1 and PT1b: a closed `timber` 0
+outline, three flat tones per material, light from the top left, no texture. Stages 0 and 1 are
+hand drawn grids. Stages 2 and 3 are drafted the PT1b way: a hand drawn wood grid per species
+(trunk, limbs, root flare), then hand drawn leaf lump grids stamped top to bottom at hand picked
+spots; outline pixels inside a crown and small enclosed holes become the dark tone, and any open
+edge gets the outline. `--dump` prints the composed grids to paste as plain grids for the shape
+pass. Cells and feet as PT1b: stages 0 to 2 in 16x32, stage 3 in 48x56.
+
+Leaf greens are each species' approved grown summer picture's own (read from its pixels): apple,
+apricot and cherry `turf` 4, 3, 2; orange the darker `turf` 3, 2, 1; peach `meadow` 4, `turf`
+4, `turf` 2; pomegranate `meadow` 5, `turf` 4, `meadow` 2. Bark `bark` 4, 3, 2, apricot a step
+paler (`bark` 5, 4, 3) for its open wood.
+
+| Species | Stage 2 | Stage 3 | Heights 0, 1, 2, 3 (px) |
+| --- | --- | --- | --- |
+| apple | a wide lumpy crown on a two limb fork, a stout flared stem | a round dense crown of big masses, a thick slightly gnarled trunk, a root flare | 7, 15, 26, 50 |
+| apricot | a V of two bare limbs, a clump at each tip, sky between | three bare limbs with clumps at their tips and along them, sky between, a pale trunk | 7, 15, 28, 48 |
+| cherry | a tall crown tapering to a rounded top on a curving stem | a tall crown, widest low, on a curving trunk | 8, 15, 27, 52 |
+| orange | a compact dark ball on a long straight stem | a round dark ball on three limbs and a long straight trunk | 8, 15, 27, 51 |
+| peach | a slim stem leaning right, leaves and hanging strands along it | a narrow crown leaning right with hanging strands, a slim trunk | 9, 15, 28, 52 |
+| pomegranate | two short stems under a low crown, widest near the foot | a low wide shrubby crown of small masses on two short stems | 6, 12, 23, 44 |
+
+Judgement calls: stage 2 is about 26 px rather than PT1's 22, so the heights climb steadily
+(about 7, 15, 26, 50); pomegranate is the shortest at every stage, as its grown tree is. Apple,
+apricot and cherry share their grown trees' greens, so shape tells them apart. Peach stays tall
+and thin (ruling 1) and only starts to widen at stage 3 towards its lower, wider grown crown.
+For the shape pass: the stamped crowns still read as round bubbles in places and want ragged
+leafy edges; the stage 3 trunks are thinner than the grown trunks; apricot 3 may want more leaf.
+
+Review: `art-source/build/review/yt1-shapes.png` (at 4x on a light floor, one row per species:
+the player, stages 0 to 3 and the approved grown summer tree; then all 24 at 1x on grass; the
+game's ground shadow under every standing sprite, foot 8 for stage 0, 10 for the others, 16 for
+the grown trees).
