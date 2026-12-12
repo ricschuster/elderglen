@@ -76,6 +76,14 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    Placeholder `NIGHT_MULT_RAIN` about 0.18, 0.22 and 0.32 of day, tuned in game. Pools keep
    their size; Stardew's weaker pools in rain are not copied unless they look wrong in game.
    Considered: the same night as a clear day. **Build pending.**
+9. **Rain by day: Stardew's grey-blue cast (Stardew; added 2026-12-12).** While it rains the
+   whole outdoor view takes a grey-blue cast from morning to dusk, at Stardew's measured
+   strength (SC-248): each channel scaled and offset, about red x 0.73 - 29, green x 0.79 - 3,
+   blue x 0.78 + 52 (0 to 255; placeholders, tuned in game). Dirt turns slate, greens go teal.
+   The rain night colour (ruling 8) sits on top of it after dusk, as Stardew's night ratios
+   were measured against its rainy day. Indoors and the mines take no rain cast. Chosen from
+   `rain-day-mock.png` (our farm at none, half and Stardew strength). Considered: half
+   strength; no tint by day. **Build pending.**
 
 ## Build outline (built 2026-12-12, see Built)
 
