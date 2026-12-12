@@ -1,5 +1,7 @@
 """The orange's young stages finish (Package YT5, note 115, 2026-12-12).
 
+FROZEN after the YT5b shape pass: the PNGs are the source now; do not re-run with --force.
+
 Seeds the four young orange pictures from the approved YT1 blockouts (`shapes_yt1.py`): the
 silhouette, height, cell and foot of each stage kept, finished to the grown orange's standard
 (`orange.png`, FT4c) by the method of `apple-young-seed.py` (YT2) and the small leaf recipe of
