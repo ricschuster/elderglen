@@ -97,7 +97,7 @@ describe("the light layer", () => {
     const g = holding("torch");
     placeLight(g, farm, "farm", tile.x, tile.y, "torch");
     expect(lightLayer(g, "farm")).toEqual([
-      { x: tile.x, y: tile.y, radius: 3, onlyAtNight: false },
+      { x: tile.x, y: tile.y, radius: 6, onlyAtNight: false },
     ]);
     g.inventory.add("small-glow-ring");
     expect(g.equipment.wear(g.inventory, 0, "small-glow-ring")).toBe(true);
@@ -105,7 +105,7 @@ describe("the light layer", () => {
     expect(layer.find((l) => l.worn)).toMatchObject({
       x: 1,
       y: 1,
-      radius: 5,
+      radius: 10,
     });
   });
 
@@ -160,9 +160,9 @@ describe("lamp-posts", () => {
     ).toBe(true);
     const glows = lightLayer(g, "farm");
     expect(glows).toHaveLength(1);
-    expect(glows[0]!.radius).toBe(6);
-    expect(isLit(glows, tile.x + 6, tile.y)).toBe(true);
-    expect(isLit(glows, tile.x + 7, tile.y)).toBe(false);
+    expect(glows[0]!.radius).toBe(12);
+    expect(isLit(glows, tile.x + 12, tile.y)).toBe(true);
+    expect(isLit(glows, tile.x + 13, tile.y)).toBe(false);
     expect(pickUpLight(g, "farm", tile.x, tile.y).ok).toBe(true);
     expect(g.inventory.count("wood-lamp-post")).toBe(1);
   });

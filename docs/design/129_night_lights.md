@@ -83,3 +83,18 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
 
 The build, one sub-agent package for the light map, curve and radii, one for the lit state
 and the unlit pictures. Then the owner's look in game, and the colour tuned there.
+
+## Built (2026-12-12)
+
+Rulings 1 to 4 and 7, build steps 1 to 4 and 6. `nightDepth`, `nightTint`, `NIGHT_MULT` and
+`MINE_DEPTH` in `src/core/clock.ts` (`darkness()` unchanged, still drives audio and the cottage
+windows). `FarmScene.drawGlow` fills a camera-sized multiply render texture with the night
+colour and adds a warm pool per light; it replaces the rectangle, `NIGHT_ALPHA` and `paintGlow`.
+Lamp halos at the head of the five lamps and lanterns (`HALO_HEADS`, estimated offsets). Radii
+doubled in `placeables.json` and `rings.json`. Numbers in `07_tuning_numbers.md`; tests in
+`tests/nightlight.test.ts`. Look script: `scripts/playtest/night-look.mjs`.
+
+Left: rulings 5 and 6 (lamps unlit by day, fires lit by hand, unlit pictures), the mine tint
+look, colour tuning in game, checking the halo offsets against the real pictures.
+
+- Unlit pictures for the five lamps and lanterns and the three fires: `art-source/decor/hand_unlit.py`, keys `<lit key>-unlit` in `placed-decor-tall`, `lightUnlitKey(id)` in `src/scenes/art.ts` (not yet drawn). A shape pass is due.

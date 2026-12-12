@@ -2,13 +2,13 @@
   {
     "id": "small-glow-ring",
     "name": "Small glow ring",
-    "light": 5,
+    "light": 10,
     "magnet": 0
   },
   {
     "id": "glow-ring",
     "name": "Glow ring",
-    "light": 10,
+    "light": 20,
     "magnet": 0
   },
   {
