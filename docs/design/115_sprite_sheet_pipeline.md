@@ -5772,3 +5772,5 @@ picture (its summer is `peach-summer.png`); the script is unchanged.
 Review: `art-source/build/review/ft10-peach-winter.png` (`review_ft1.py --winter --species
 peach`), strip `ft10-peach-strip.png` (apple, apricot, cherry and peach winter beside the leafy
 peach, 4x and 1x).
+
+**Owner look (2026-12-12):** the peach winter tree approved as drawn.
