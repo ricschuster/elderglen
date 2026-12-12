@@ -126,10 +126,13 @@ describe("the cottage farmhouse (note 119 step 7)", () => {
       const x = Math.floor(o.x / TS);
       const y = Math.floor(o.y / TS);
       if (x < x0 || x > x1 || y < y0 || y > y1) continue;
-      // Only the house door and the entry just below it stand here.
-      expect(["house", "from_house"], `${o.name} at ${x},${y}`).toContain(
-        o.name,
-      );
+      // Only the house door and the entry just below it stand here, and the bin and the
+      // mailbox on the front row, off the path (owner, 2026-12-12).
+      const allowed =
+        y === y1
+          ? ["house", "from_house", "bin", "mailbox"]
+          : ["house", "from_house"];
+      expect(allowed, `${o.name} at ${x},${y}`).toContain(o.name);
     }
   });
 

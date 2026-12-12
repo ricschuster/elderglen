@@ -84,6 +84,7 @@ import { CHEST_COLOURS } from "../core/chestdefs";
 import { isLitNow, lightMapKey } from "../core/lights";
 import { LIGHTNING_ROD } from "../core/lightning";
 import { decorTiles, isFarmDecor } from "../core/farmdecor";
+import { footprintSize, furnitureById } from "../core/furniture";
 import { CAVE_MAP, caveDehydratorDone } from "../core/cave";
 import {
   GREENHOUSE_FADE_ROW,
@@ -99,6 +100,8 @@ import {
   fruitTreeKey,
   sprinklerKey,
   furnitureKey,
+  furnitureIsBlock,
+  ensureFurnitureBox,
   chestKey,
   chestOpenKey,
   farmDecorKey,
@@ -230,8 +233,72 @@ export function drawGround(farm: FarmScene): void {
     if (down) put(down.x, down.y, LADDER_KEY).setDepth(DEPTH.decal);
   }
   if (isHouseMap(farm.mapId)) farm.drawDecor();
-  for (const p of farm.state.furniture.each(farm.mapId))
-    standing(farm, put(p.x, p.y, furnitureKey(p.id)));
+  for (const p of farm.state.furniture.each(farm.mapId)) {
+    const def = furnitureById(p.id);
+    if (def?.wall) {
+      // A wall piece hangs on the wall tile, over the wall and under anything standing (note 130 F3).
+      const image = farm.add
+        .image(
+          (p.x + 0.5) * ts,
+          (p.y + 1) * ts,
+          ensureFurnitureBox(farm, def, 0),
+        )
+        .setOrigin(0.5, 1)
+        .setDepth(tileDepth(p.y, ts) - 0.5);
+      farm.uiCamera.ignore(image);
+      farm.sprites.push(image);
+      continue;
+    }
+    if (!def || !furnitureIsBlock(def)) {
+      standing(farm, put(p.x, p.y, furnitureKey(p.id)));
+      continue;
+    }
+    // A block over the whole turned footprint (note 130 F2): a rug flat on the ground, any other piece
+    // sorted by its bottom footprint row like the other standing things.
+    const rot = p.rot ?? 0;
+    const [w, d] = footprintSize(def, rot);
+    const image = farm.add
+      .image(
+        (p.x + w / 2) * ts,
+        (p.y + d) * ts,
+        ensureFurnitureBox(farm, def, rot),
+      )
+      .setOrigin(0.5, 1)
+      .setDepth(def.rug ? DEPTH.decal : tileDepth(p.y + d - 1, ts));
+    farm.uiCamera.ignore(image);
+    farm.sprites.push(image);
+    if (!def.rug) standing(farm, image, Math.min(w * 16 - 2, 40));
+    // A lit hearth: a small flame placeholder low on the footprint, above the box (note 130 F5).
+    if (p.lit && def.light) {
+      if (!farm.textures.exists("hearth-flame")) {
+        const t = farm.textures.createCanvas("hearth-flame", 6, 6);
+        const c = t?.getContext();
+        if (t && c) {
+          c.fillStyle = "#ff8a1e";
+          c.fillRect(0, 0, 6, 6);
+          c.fillStyle = "#ffe060";
+          c.fillRect(2, 2, 3, 4);
+          t.refresh();
+        }
+      }
+      const flame = farm.add
+        .image((p.x + w / 2) * ts, (p.y + d) * ts - 3, "hearth-flame")
+        .setOrigin(0.5, 1)
+        .setDepth(tileDepth(p.y + d - 1, ts) + 0.1);
+      farm.uiCamera.ignore(flame);
+      farm.sprites.push(flame);
+    }
+    // A table that shows an item: its icon centred on the top, just above the table (note 130 F4).
+    const shown = p.item && iconKey(p.item);
+    if (shown) {
+      const icon = farm.add
+        .image((p.x + w / 2) * ts, (p.y + d / 2) * ts - 2, shown)
+        .setOrigin(0.5, 0.5)
+        .setDepth(tileDepth(p.y + d - 1, ts) + 0.1);
+      farm.uiCamera.ignore(icon);
+      farm.sprites.push(icon);
+    }
+  }
   // The lever of dangerous mode: a ladder-like post, red while the mode is on (placeholder art).
   for (const s of farm.map.services)
     if (s.kind === LEVER_KIND)

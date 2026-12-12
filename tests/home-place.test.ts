@@ -210,4 +210,33 @@ describe("chests and lights for any player in any house", () => {
     expect(lightAt(back, "house@p2", TILE2.x, TILE2.y)?.id).toBe("torch");
     expect(back.chests.at("house", TILE.x, TILE.y)).toBeUndefined();
   });
+
+  it("a guest's wide piece runs away from the facing, so facing left puts the faced tile at its right end", () => {
+    const { g, ann } = hosted();
+    g.players.get(ann).inventory.add("bookshelf");
+    const intent = { ...place("house@p2", TILE, "bookshelf"), facing: "left" };
+    expect(applyHomePlace(g, ann, intent)).toBeUndefined();
+    expect(g.furniture.recordAt("house@p2", TILE.x, TILE.y)).toMatchObject({
+      x: TILE.x - 1,
+      y: TILE.y,
+    });
+  });
+});
+
+describe("a turned piece from a guest (note 130 F2)", () => {
+  it("places a 2 by 1 desk at turn 1 as 1 by 2 facing away, and refuses a turn it cannot take", () => {
+    const { g, ann } = hosted();
+    g.players.get(ann).inventory.add("writing-desk", 2);
+    const T = { x: 38, y: 29 };
+    const intent = (rot: number) => ({
+      ...place("house@p2", T, "writing-desk"),
+      facing: "down",
+      rot,
+    });
+    expect(applyHomePlace(g, ann, intent(1))).toBeUndefined();
+    expect(g.furniture.at("house@p2", T.x, T.y)).toBe("writing-desk");
+    expect(g.furniture.at("house@p2", T.x, T.y + 1)).toBe("writing-desk");
+    expect(g.furniture.at("house@p2", T.x + 1, T.y)).toBeUndefined();
+    expect(applyHomePlace(g, ann, intent(2))).toBeTruthy();
+  });
 });

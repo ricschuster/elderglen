@@ -12,6 +12,7 @@ import { CAVE_MAP } from "../src/core/cave";
 import { LEVER_KIND } from "../src/core/danger";
 import { maps } from "../src/content/maps";
 import { START } from "../src/core/maps";
+import { canStand } from "../src/core/furniture";
 import { LOCAL_PLAYER } from "../src/core/players";
 import { POT_ITEM } from "../src/core/pots";
 import { GameRoomWorld } from "../src/core/roomworld";
@@ -469,9 +470,9 @@ describe("resolveAction: things on the ground", () => {
       for (let y = 0; y < house.height; y++)
         for (let x = 0; x < house.width; x++) {
           const t = newGame();
-          t.inventory.add("oak-chair");
+          t.inventory.add("potted-fern");
           if (
-            use(t, item("oak-chair"), ctx({ mapId: "house", map: house }), {
+            use(t, item("potted-fern"), ctx({ mapId: "house", map: house }), {
               x,
               y,
             }).kind === "report" &&
@@ -481,11 +482,68 @@ describe("resolveAction: things on the ground", () => {
         }
       throw new Error("no spot");
     })();
-    g.inventory.add("oak-chair");
+    g.inventory.add("potted-fern");
     const c = actCtx({ mapId: "house", map: house });
-    use(g, item("oak-chair"), c, spot);
+    use(g, item("potted-fern"), c, spot);
     expect(act(g, empty, c, spot)).toMatchObject({ kind: "report" });
     expect(g.furniture.at("house", spot.x, spot.y)).toBeUndefined();
+  });
+});
+
+describe("act on furniture (note 130 F4)", () => {
+  const house = maps.get("house");
+  const c = actCtx({ mapId: "house", map: house });
+  const spot = (() => {
+    for (let y = 0; y < house.height; y++)
+      for (let x = 0; x < house.width; x++)
+        if (canStand(newGame(), house, "house", x, y, "round-table", 0))
+          return { x, y };
+    throw new Error("no spot");
+  })();
+
+  it("lights a hearth with Action and a tool still lifts it", () => {
+    const g = newGame();
+    g.furniture.add("house", spot.x, spot.y, "stone-hearth-screen", 0);
+    expect(act(g, empty, c, { x: spot.x + 1, y: spot.y })).toMatchObject({
+      kind: "message",
+    });
+    expect(g.furniture.pieceAt("house", spot.x, spot.y)?.lit).toBe(true);
+    expect(act(g, empty, c, spot)).toMatchObject({ kind: "message" });
+    expect(g.furniture.pieceAt("house", spot.x, spot.y)?.lit).toBeUndefined();
+    act(g, empty, c, spot);
+    const lift = use(g, { kind: "tool", tool: "axe" } as Held, c, spot);
+    expect(lift).toMatchObject({ kind: "report", result: { ok: true } });
+    expect(g.furniture.has("stone-hearth-screen")).toBe(false);
+  });
+
+  it("sits on a chair, facing the way it turns", () => {
+    const g = newGame();
+    g.furniture.add("house", spot.x, spot.y, "oak-chair", 2);
+    expect(act(g, empty, c, spot)).toEqual({
+      kind: "sit",
+      x: spot.x,
+      y: spot.y,
+      facing: "up",
+    });
+    expect(g.furniture.at("house", spot.x, spot.y)).toBe("oak-chair");
+  });
+
+  it("puts a held item on a table, takes it back, and picks an empty table up", () => {
+    const g = newGame();
+    g.furniture.add("house", spot.x, spot.y, "round-table", 0);
+    g.inventory.add("parsnip");
+    const t = { x: spot.x + 1, y: spot.y + 1 };
+    expect(act(g, item("parsnip"), c, t)).toMatchObject({ kind: "report" });
+    expect(g.furniture.pieceAt("house", t.x, t.y)?.item).toBe("parsnip");
+    // A tool cannot lift it while it shows an item.
+    const lift = use(g, { kind: "tool", tool: "axe" } as Held, c, t);
+    expect(lift).toMatchObject({ kind: "report", result: { ok: false } });
+    expect(g.furniture.has("round-table")).toBe(true);
+    expect(act(g, empty, c, t)).toMatchObject({ kind: "report" });
+    expect(g.inventory.count("parsnip")).toBe(1);
+    expect(g.furniture.pieceAt("house", t.x, t.y)?.item).toBeUndefined();
+    act(g, empty, c, t);
+    expect(g.furniture.has("round-table")).toBe(false);
   });
 });
 
@@ -510,5 +568,27 @@ describe("resolveAction: as another player", () => {
     expect(packHas(g.players.get(LOCAL_PLAYER).inventory, "parsnip")).toBe(
       before,
     );
+  });
+
+  it("stands a turned piece with the context's turn", () => {
+    const house = maps.get("house");
+    const g = newGame();
+    g.inventory.add("writing-desk");
+    let placed = false;
+    for (let y = 0; y < house.height && !placed; y++)
+      for (let x = 0; x < house.width && !placed; x++) {
+        use(
+          g,
+          item("writing-desk"),
+          { ...ctx({ mapId: "house", map: house }), rot: 1 },
+          { x, y },
+        );
+        const rec = g.furniture.recordAt("house", x, y);
+        if (rec) {
+          placed = true;
+          expect(rec.rot).toBe(1);
+        }
+      }
+    expect(placed).toBe(true);
   });
 });

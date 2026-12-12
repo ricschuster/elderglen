@@ -14,6 +14,7 @@ import { HOUSE_MAP, houseHolds, houseVisibleTier, validRenos } from "./house";
 import { LOCAL_PLAYER, type PlayerId } from "./players";
 import { bondOf } from "./playermarriage";
 import type { GameState } from "./save";
+import { footprintTiles, furnitureById } from "./furniture";
 import { tileKey } from "./tilekey";
 
 /** The instance id of an owner's home: the host's is `house`, a guest's `house@<their id>`. */
@@ -169,8 +170,11 @@ export function bedMoveProblem(
     return "The bed will not go there.";
   const key = tileKey(x, y);
   const taken =
-    [...g.furniture.each(mapId)].some((f) => tileKey(f.x, f.y) === key) ||
-    [...g.chests.each(mapId)].some((c) => tileKey(c.x, c.y) === key);
+    [...g.furniture.each(mapId)].some((f) =>
+      footprintTiles(f.x, f.y, furnitureById(f.id), f.rot ?? 0).some(
+        (t) => tileKey(t.x, t.y) === key,
+      ),
+    ) || [...g.chests.each(mapId)].some((c) => tileKey(c.x, c.y) === key);
   return taken ? "Something is in the way." : undefined;
 }
 

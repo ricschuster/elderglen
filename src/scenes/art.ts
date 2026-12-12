@@ -9,7 +9,12 @@ import { LIGHTNING_ROD } from "../core/lightning";
 import { chestById } from "../core/chestdefs";
 import { MAHOGANY_SEED } from "../core/mahogany";
 import { decorById } from "../core/decor";
-import { furnitureById } from "../core/furniture";
+import {
+  footprintSize,
+  furnitureById,
+  TURN_FACING,
+  type FurnitureDef,
+} from "../core/furniture";
 import { fertilizerById } from "../core/fertilizer";
 import { sprinklerById } from "../core/sprinklers";
 import { GEODE_ITEMS } from "../core/geodes";
@@ -414,6 +419,63 @@ const MINE_ICON_IDS = [
 ];
 
 export const furnitureKey = (id: string) => `furniture-${id}`;
+
+/** The placeholder block of a furniture piece at a turn (note 130 F2): `furniture-box-<id>-<rot>`. */
+export const furnitureBoxKey = (id: string, rot: number) =>
+  `furniture-box-${id}-${rot}`;
+
+/** True when a piece draws as a block over its footprint (bigger than a tile or turning) rather than its tile picture. */
+export function furnitureIsBlock(def: FurnitureDef): boolean {
+  const [w, d] = def.size ?? [1, 1];
+  return w * d > 1 || (def.turns ?? 0) > 0;
+}
+
+function shade(hex: string, k: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  const c = (v: number) => Math.max(0, Math.min(255, Math.round(v * k)));
+  return `rgb(${c(n >> 16)},${c((n >> 8) & 255)},${c(n & 255)})`;
+}
+
+/**
+ * Make (once) the block texture of a piece at a turn: its whole turned footprint in the def's colour, a 1 px
+ * darker outline and a darker 3 px strip on the side it faces. Turn 0 faces down, 1 left, 2 up, 3 right
+ * (`TURN_FACING` in core/furniture.ts). Rugs lie flat and carry no strip.
+ */
+export function ensureFurnitureBox(
+  scene: Phaser.Scene,
+  def: FurnitureDef,
+  rot: number,
+): string {
+  const key = furnitureBoxKey(def.id, rot);
+  if (scene.textures.exists(key)) return key;
+  const [w, d] = footprintSize(def, rot);
+  const W = w * 16;
+  const H = d * 16;
+  const tex = scene.textures.createCanvas(key, W, H);
+  if (!tex) return key;
+  const ctx = tex.getContext();
+  ctx.fillStyle = def.color;
+  ctx.fillRect(0, 0, W, H);
+  if ((def.turns ?? 0) > 0) {
+    ctx.fillStyle = shade(def.color, 0.55);
+    const face = TURN_FACING[rot % 4];
+    if (face === "down") ctx.fillRect(0, H - 3, W, 3);
+    else if (face === "up") ctx.fillRect(0, 0, W, 3);
+    else if (face === "left") ctx.fillRect(0, 0, 3, H);
+    else ctx.fillRect(W - 3, 0, 3, H);
+  }
+  if (def.wall) {
+    // A lighter inner frame so it reads as hung.
+    ctx.strokeStyle = shade(def.color, 1.5);
+    ctx.lineWidth = 2;
+    ctx.strokeRect(3, 3, W - 6, H - 6);
+  }
+  ctx.strokeStyle = shade(def.color, 0.45);
+  ctx.lineWidth = 1;
+  ctx.strokeRect(0.5, 0.5, W - 1, H - 1);
+  tex.refresh();
+  return key;
+}
 export const chestKey = (id: string) => `chest-${id}`;
 /** A chest with its lid up (the mine camp chest while open or emptied). Placeholder. */
 export const chestOpenKey = (id: string) => `chest-open-${id}`;

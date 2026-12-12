@@ -277,9 +277,13 @@ import {
 import type { Rocks } from "../core/rocks";
 import { DECOR_ROOMS, decorById, decorKey, roomTiles } from "../core/decor";
 import {
+  anchorFromFaced,
+  canStand,
   carryFurniture,
   CATALOGUE_ITEM,
+  footprintSize,
   furnitureById,
+  nextTurn,
 } from "../core/furniture";
 import { hatById } from "../core/hats";
 import { greenhouseHolds } from "../core/greenhouse";
@@ -568,6 +572,11 @@ export class FarmScene extends Phaser.Scene {
   private cardQuiet = 0;
   private remote: RemotePlayerLayer | undefined;
   private target!: Phaser.GameObjects.Rectangle;
+  /** The held furniture piece's whole footprint, green where it fits and red where not (note 130 F2). */
+  private preview!: Phaser.GameObjects.Rectangle;
+  /** The turn of the held furniture piece, and the item it was set for (reset when the held thing changes). */
+  private heldRot = 0;
+  private heldRotFor = "";
   /** Placeholder hat drawn on the player. */
   private hat!: Phaser.GameObjects.Image;
   /** One placeholder block per creature on this floor, by creature id. */
@@ -607,6 +616,8 @@ export class FarmScene extends Phaser.Scene {
   private wheelDelta = 0;
   /** Tap-to-move (note 27): the route still to walk, and what to do at the end. */
   tapPath: Vec[] = [];
+  /** Sitting on a seat (not saved): the seat tile and the tile sat down from. */
+  sitting?: { seat: Vec; from: Vec };
   /** A tapped spot in the world the sling shoots at, for a moment. */
   scheme: TouchScheme = DEFAULT_SCHEME;
   tapShot?: { x: number; y: number; until: number };
@@ -891,7 +902,13 @@ export class FarmScene extends Phaser.Scene {
       .setOrigin(0)
       .setStrokeStyle(1, 0xffffff, 0.6)
       .setDepth(DEPTH.decal + 2);
-    world.push(this.player, this.hat, this.target);
+    this.preview = this.add
+      .rectangle(0, 0, ts, ts, 0x40ff60, 0.3)
+      .setOrigin(0)
+      .setStrokeStyle(1, 0xffffff, 0.8)
+      .setDepth(DEPTH.decal + 1)
+      .setVisible(false);
+    world.push(this.player, this.hat, this.target, this.preview);
     this.remote = this.net
       ? new RemotePlayerLayer(this, this.net, this.mapId, (o) =>
           this.uiCamera.ignore(o),
@@ -984,6 +1001,7 @@ export class FarmScene extends Phaser.Scene {
       () => this.openJournal(),
       () => this.select(nextRow(this.state, this.selected)),
       () => this.open("debug"),
+      () => this.rotateHeld(),
       settings,
     );
     // Esc opens the menu (fixed key, note 45).
@@ -1000,6 +1018,7 @@ export class FarmScene extends Phaser.Scene {
         use: () => (this.keyAim(), this.use()),
         action: () => (this.keyAim(), this.action()),
         eat: () => this.eatHeld(),
+        rotate: () => this.rotateHeld(),
         openSkills: () => this.openMenu("skills"),
         openCraft: () => this.openMenu("crafting"),
         openMenu: () => this.openMenu("pack"),
@@ -1294,7 +1313,8 @@ export class FarmScene extends Phaser.Scene {
     // A push on the stick overrides a tap route (tap and stick schemes).
     if (stick.x !== 0 || stick.y !== 0) cancelTap(this);
     const walking = !marching && this.tapPath.length > 0;
-    const v = marching ? { x: 0, y: 0 } : walking ? tapVector(this, dt) : stick;
+    let v = marching ? { x: 0, y: 0 } : walking ? tapVector(this, dt) : stick;
+    if (this.sitting) v = this.sitStep(v);
     updateAttack(this, parts);
     if (!walking && (v.x !== 0 || v.y !== 0)) cancelTap(this);
     // A diagonal walk shows the side view (owner, 2026-12-04).
@@ -1377,7 +1397,10 @@ export class FarmScene extends Phaser.Scene {
     this.bodyName = frame.name;
     if (this.player.frame.name !== frame.name) this.player.setFrame(frame.name);
     this.player
-      .setPosition(this.pos.x, this.pos.y - (riding ? RIDER_LIFT : 0))
+      .setPosition(
+        this.pos.x,
+        this.pos.y - (riding ? RIDER_LIFT : 0) + (this.sitting ? 3 : 0),
+      )
       .setDepth(depth);
     this.hat.setDepth(depth);
     this.playerShadow?.place(this.pos.x, this.pos.y, this.player.visible);
@@ -1398,6 +1421,7 @@ export class FarmScene extends Phaser.Scene {
     if (mark && this.time.now > mark.until) this.tapMark = undefined;
     const front = this.tapMark ?? this.aimTile();
     this.target.setPosition(front.x * ts, front.y * ts);
+    this.showFootprint(front);
     // Red when the mouse points at a tile that can never be used (note 46),
     // or a tap found no route (note 27).
     const blocked = this.tapMark
@@ -1424,6 +1448,80 @@ export class FarmScene extends Phaser.Scene {
       this.exitArmed = false;
       this.useDoor(onExit);
     }
+  }
+
+  /** The held furniture piece in a house, if any. */
+  /** Sit on a seat: move onto its tile (the seat blocks walking, so no block check), face its way. */
+  private sitDown(seat: { x: number; y: number; facing: Facing }): void {
+    const ts = this.map.tileSize;
+    const from = tileOf(this.pos, PLAYER, ts);
+    cancelTap(this);
+    this.sitting = { seat: { x: seat.x, y: seat.y }, from };
+    this.pos = { x: (seat.x + 0.5) * ts, y: (seat.y + 1) * ts - 2 };
+    this.facing = seat.facing;
+  }
+
+  /** While sitting any move input stands up: one tile that way if free, else back where they sat down from. */
+  private sitStep(v: Vec): Vec {
+    const sit = this.sitting!;
+    if (v.x === 0 && v.y === 0) return v;
+    const ts = this.map.tileSize;
+    const dx = Math.abs(v.x) >= Math.abs(v.y) ? Math.sign(v.x) : 0;
+    const dy = dx === 0 ? Math.sign(v.y) : 0;
+    let to = { x: sit.seat.x + dx, y: sit.seat.y + dy };
+    if (this.tileBlocked(to.x, to.y)) to = sit.from;
+    this.pos = { x: (to.x + 0.5) * ts, y: (to.y + 1) * ts - 2 };
+    this.sitting = undefined;
+    cancelTap(this);
+    return { x: 0, y: 0 };
+  }
+
+  private heldPiece() {
+    if (!isHouseMap(this.mapId)) return undefined;
+    const held = heldAt(this.state, this.selected);
+    return held.kind === "item" ? furnitureById(held.id) : undefined;
+  }
+
+  /** Show the held piece's footprint at its turn on the aimed tile, green where it fits and red where not. */
+  private showFootprint(front: { x: number; y: number }): void {
+    const def = this.heldPiece();
+    const id = def?.id ?? "";
+    if (id !== this.heldRotFor) {
+      this.heldRotFor = id;
+      this.heldRot = 0;
+    }
+    this.hud.setTurnShown((def?.turns ?? 0) > 1);
+    if (!def) {
+      this.preview.setVisible(false);
+      this.target.setVisible(true);
+      return;
+    }
+    const ts = this.map.tileSize;
+    const [w, d] = footprintSize(def, this.heldRot);
+    const a = anchorFromFaced(front, this.facing, w, d);
+    const fits = canStand(
+      this.state,
+      this.map,
+      this.mapId,
+      a.x,
+      a.y,
+      def.id,
+      this.heldRot,
+    );
+    this.preview
+      .setPosition(a.x * ts, a.y * ts)
+      .setSize(w * ts, d * ts)
+      .setFillStyle(fits ? 0x40ff60 : 0xff4040, 0.3)
+      .setVisible(true);
+    this.target.setVisible(false);
+  }
+
+  /** Turn the held furniture piece to its next turn (the Rotate key and the touch Turn button). */
+  rotateHeld(): void {
+    const def = this.heldPiece();
+    if (!def || (def.turns ?? 0) < 2) return;
+    this.heldRot = nextTurn(def, this.heldRot);
+    audio.sfx("ui.click");
   }
 
   /** The distance walked since the last footstep sound, in pixels. */
@@ -2316,6 +2414,7 @@ export class FarmScene extends Phaser.Scene {
   select(index: number): void {
     if (index < 0 || index >= toolbarSize(this.state)) return;
     this.selected = index;
+    this.heldRot = 0;
     this.registry.set(SELECTED_KEY, index);
     this.message = "";
     this.render();
@@ -2693,7 +2792,13 @@ export class FarmScene extends Phaser.Scene {
     const map = this.mapId;
     // In any house a guest stands down furniture and paper and lifts a piece with the axe or pickaxe (note 110).
     if (isHouseMap(map)) {
-      const home = { map, x: front.x, y: front.y };
+      const home = {
+        map,
+        x: front.x,
+        y: front.y,
+        facing: this.facing,
+        rot: this.heldRot,
+      };
       if (
         held.kind === "item" &&
         (decorById(held.id) ||
@@ -2873,6 +2978,7 @@ export class FarmScene extends Phaser.Scene {
       map: this.map,
       ...(this.floor !== undefined ? { floor: this.floor } : {}),
       facing: this.facing,
+      rot: this.heldRot,
       rockAt: (x, y) => !!this.rocks()?.at(x, y),
       litBombAt: (x, y) => this.litBombs.some((b) => b.x === x && b.y === y),
       personAt: (x, y) => !!presentAt(this.villagers, x, y),
@@ -3146,6 +3252,8 @@ export class FarmScene extends Phaser.Scene {
         return this.eatHeld();
       case "ride-cart":
         return this.rideCart(intent.id);
+      case "sit":
+        return this.sitDown(intent);
       case "pier-keeper":
         return pierKeeper(this);
       case "pier-float":

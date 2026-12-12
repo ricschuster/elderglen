@@ -26,8 +26,15 @@ import { rodById } from "./fishing";
 import {
   CATALOGUE_ITEM,
   furnitureById,
+  anchorFromFaced,
+  footprintSize,
   pickUpFurniture,
+  isHearth,
+  toggleHearth,
   placeFurniture,
+  putOnTable,
+  seatAt,
+  takeFromTable,
 } from "./furniture";
 import { CELLAR_MAP, isHouseMap } from "./house";
 import {
@@ -100,6 +107,8 @@ export interface UseContext {
   /** The mine floor, if in the mine. */
   floor?: number;
   facing: Facing;
+  /** The turn of the held furniture piece (note 130), default 0. */
+  rot?: number;
   /** A rock or boulder stands here (the mine's rocks are scene state). */
   rockAt: (x: number, y: number) => boolean;
   /** A lit bomb sits here. */
@@ -247,8 +256,12 @@ function useOn(
     // In the house the held piece is stood down, and the axe or pickaxe takes one up.
     if (held.kind === "item" && decorById(held.id))
       return report(applyDecor(g, mapId, x, y, held.id));
-    if (held.kind === "item" && furnitureById(held.id))
-      return report(placeFurniture(g, map, mapId, x, y, held.id));
+    if (held.kind === "item" && furnitureById(held.id)) {
+      const rot = ctx.rot ?? 0;
+      const [w, d] = footprintSize(furnitureById(held.id), rot);
+      const a = anchorFromFaced({ x, y }, ctx.facing, w, d);
+      return report(placeFurniture(g, map, mapId, a.x, a.y, held.id, rot));
+    }
     if (isLiftTool(held) && g.furniture.at(mapId, x, y))
       return report(pickUpFurniture(g, mapId, x, y));
   }
@@ -302,6 +315,8 @@ export type ActionIntent =
   | { kind: "eat" }
   /** Scene-owned follow-ups: they move the player, run a minigame or read the scene's own state. */
   | { kind: "ride-cart"; id: string }
+  /** Sit on the seat at this tile, facing this way (the scene moves the player). */
+  | { kind: "sit"; x: number; y: number; facing: Facing }
   | { kind: "pier-keeper" }
   | { kind: "pier-float" }
   | { kind: "shrine" }
@@ -486,6 +501,23 @@ function actOn(
     if (furnitureById(piece)?.station === "workbench")
       return open("crafting", { bench: { mapId, x, y } });
     if (piece === CATALOGUE_ITEM) return open("catalogue");
+    if (isHearth(piece) && toggleHearth(g, mapId, x, y).ok)
+      return say(
+        g.furniture.pieceAt(mapId, x, y)?.lit
+          ? "You light the hearth."
+          : "You put out the hearth.",
+      );
+    const seat = seatAt(g, mapId, x, y);
+    if (seat) return { kind: "sit", ...seat };
+    const table = g.furniture.pieceAt(mapId, x, y);
+    if (furnitureById(piece)?.kind === "table" && table) {
+      if (table.item) return reported(takeFromTable(g, mapId, x, y));
+      if (held.kind === "item" && !furnitureById(held.id)) {
+        const put = putOnTable(g, mapId, x, y, held.id);
+        if (put.ok || put.reason !== "that cannot go on a table")
+          return reported(put);
+      }
+    }
     if (piece) return reported(pickUpFurniture(g, mapId, x, y));
   }
   const pond = isFarmMap(mapId) ? pondCovering(g, x, y) : undefined;

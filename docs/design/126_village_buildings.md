@@ -38,7 +38,7 @@ labels (#136).
   is the look of the past.
 - **The farm cottage** (thatch on cob, approved 2026-11-30 and 2026-12-05) is Oriel's, a
   gardener who went adventuring. Note 41 decision 1 called the player's home a burrow; the
-  approved art is a cottage. Flagged for the owner, not changed here.
+  approved art is a cottage. Settled 2026-12-12: the cottage stays (note 41 rulings).
 
 ## The list
 
@@ -83,8 +83,8 @@ Footprints in tiles (width by depth), from note 77.
 3. **Shop and home:** a built shopfront at the street before the family's burrow in a turf
    bank (store, smithy, hatter, inn, sawmill).
 4. **The inn's front:** tall for road folk, two storeys of timber, the family burrow behind.
-5. **The farm home:** open. The owner wants mock-ups to decide: the approved cottage as
-   Oriel's house (note 41 decision 1 updated), or a burrow home for the player.
+5. **The farm home: settled 2026-12-12,** the approved cottage as Oriel's house (note 41,
+   "Owner rulings (2026-12-12)"; decision 1 updated).
 
 6. **Sizes (2026-12-06, the whole map review):** the library, healer, store, hatter,
    smithy, sawmill and Long Table are right. The inn a little less tall (about 1.5 to 2
@@ -202,6 +202,8 @@ Judgement calls:
 - **Library:** L1, the pitched stone roof with a carved gable and a banded arched door.
 - **Farm home:** parked; picked up again after the village houses (A, B, D and E stay on the
   table).
+- **Farm home, settled 2026-12-12:** A, the cottage (now the bigger note 125 cottage), as
+  Oriel's house. Recorded in note 41, "Owner rulings (2026-12-12)".
 
 ### Mock-ups MB3 (2026-12-06)
 

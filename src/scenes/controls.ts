@@ -19,6 +19,7 @@ export interface Intents {
   use?: () => void;
   action?: () => void;
   eat?: () => void;
+  rotate?: () => void;
   openMenu?: () => void;
   openSkills?: () => void;
   openCraft?: () => void;
@@ -84,6 +85,7 @@ class DesktopControls implements Controls {
         use: intents.use,
         action: intents.action,
         eat: intents.eat,
+        rotate: intents.rotate,
         menu: intents.openMenu,
         skills: intents.openSkills,
         craft: intents.openCraft,
@@ -312,7 +314,7 @@ export function desktopHint(b: Bindings): string {
   const k = (a: string) => keyLabel(b[a]!);
   return [
     `Move: ${k("moveUp")}${k("moveLeft")}${k("moveDown")}${k("moveRight")} or arrows`,
-    `Use: ${k("use")}   Action: ${k("action")}   Eat: ${k("eat")}`,
+    `Use: ${k("use")}   Action: ${k("action")}   Eat: ${k("eat")}   Turn furniture: ${k("rotate")}`,
     `Skills: ${k("skills")}   Craft: ${k("craft")}   Hats: ${k("hats")}   Journal: ${k("journal")}`,
     `Tools: 1-9, ${k("nextSlot")}: next, ${k("nextRow")}: row`,
     `Sleep: bed or ${k("endDay")}`,

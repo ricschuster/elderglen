@@ -89,7 +89,8 @@ describe("reset", () => {
 describe("actionFor", () => {
   it("finds the action of a key", () => {
     expect(actionFor(defaultBindings(), "KeyK")).toBe("skills");
-    expect(actionFor(defaultBindings(), "KeyQ")).toBeUndefined();
+    expect(actionFor(defaultBindings(), "KeyQ")).toBe("rotate");
+    expect(actionFor(defaultBindings(), "KeyV")).toBeUndefined();
   });
 });
 

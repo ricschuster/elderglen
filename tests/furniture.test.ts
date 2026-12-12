@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { maps } from "../src/content/maps";
 import {
+  anchorFromFaced,
+  canStand,
+  footprintSize,
+  footprintTiles,
+  Furniture,
   CATALOGUE_ITEM,
   CATALOGUE_PRICE,
   takeCatalogueCopy,
@@ -12,9 +17,20 @@ import {
   carryFurniture,
   dailyStock,
   furnitureProblem,
+  nextTurn,
+  furnitureById,
   pickUpFurniture,
   placeFurniture,
+  putOnTable,
+  seatAt,
+  takeFromTable,
+  toggleHearth,
 } from "../src/core/furniture";
+import { lightLayer } from "../src/core/lights";
+import { HOUSE_MAP, renoArea, renoRefundProblem } from "../src/core/house";
+import { bedMoveProblem } from "../src/core/homes";
+import { LOCAL_PLAYER } from "../src/core/players";
+import { orderRenovation } from "../src/core/house";
 import { itemById } from "../src/core/items";
 import { deserialize, newGame, serialize } from "../src/core/save";
 import { sell } from "../src/core/shop";
@@ -342,5 +358,429 @@ describe("furniture catalogue", () => {
     const raw = JSON.parse(serialize(newGame()));
     delete raw.catalogue;
     expect(deserialize(JSON.stringify(raw))?.catalogue).toBe(false);
+  });
+});
+
+describe("footprints and turns (note 130 F1)", () => {
+  const def = (id: string) => FURNITURE.find((f) => f.id === id)!;
+  /** A run of open floor tiles wide enough for the biggest rug, found by trying the placement. */
+  const spot = (() => {
+    for (let y = 2; y < 44; y++)
+      for (let x = 2; x < 70; x++) {
+        const g = newGame();
+        g.inventory.add("braided-rug");
+        g.inventory.add("round-table");
+        if (
+          placeFurniture(g, room, "house", x, y, "braided-rug").ok &&
+          canStand(g, room, "house", x, y, "round-table")
+        )
+          return { x, y };
+      }
+    throw new Error("no room");
+  })();
+  const { x, y } = spot;
+  const pack = (...ids: string[]) => {
+    const g = newGame();
+    for (const id of ids) g.inventory.add(id);
+    return g;
+  };
+
+  it("lists footprint tiles and swaps them on an odd turn", () => {
+    expect(footprintSize(def("rag-rug"), 0)).toEqual([3, 2]);
+    expect(footprintSize(def("rag-rug"), 1)).toEqual([2, 3]);
+    expect(footprintTiles(5, 5, def("writing-desk"), 0)).toEqual([
+      { x: 5, y: 5 },
+      { x: 6, y: 5 },
+    ]);
+    expect(footprintTiles(5, 5, def("writing-desk"), 1)).toEqual([
+      { x: 5, y: 5 },
+      { x: 5, y: 6 },
+    ]);
+    expect(footprintSize(def("oak-chair"), 3)).toEqual([1, 1]);
+  });
+
+  it("puts the anchor by the facing", () => {
+    const f = { x: 10, y: 10 };
+    expect(anchorFromFaced(f, "up", 3, 2)).toEqual({ x: 10, y: 9 });
+    expect(anchorFromFaced(f, "down", 3, 2)).toEqual({ x: 10, y: 10 });
+    expect(anchorFromFaced(f, "right", 3, 2)).toEqual({ x: 10, y: 10 });
+    expect(anchorFromFaced(f, "left", 3, 2)).toEqual({ x: 8, y: 10 });
+  });
+
+  it("covers every tile, refuses overlap and lifts from any tile", () => {
+    const g = pack("round-table", "oak-chair");
+    expect(placeFurniture(g, room, "house", x, y, "round-table").ok).toBe(true);
+    for (const [dx = 0, dy = 0] of [
+      [0, 0],
+      [1, 0],
+      [0, 1],
+      [1, 1],
+    ]) {
+      expect(g.furniture.at("house", x + dx, y + dy)).toBe("round-table");
+      expect(g.furniture.blocks("house", x + dx, y + dy)).toBe(true);
+    }
+    expect(g.furniture.recordAt("house", x + 1, y + 1)).toMatchObject({ x, y });
+    expect(placeFurniture(g, room, "house", x + 1, y + 1, "oak-chair")).toEqual(
+      { ok: false, reason: "cannot place here" },
+    );
+    expect(pickUpFurniture(g, "house", x + 1, y + 1).ok).toBe(true);
+    expect(g.furniture.count).toBe(0);
+    expect(g.inventory.count("round-table")).toBe(1);
+  });
+
+  it("lets a piece stand on a rug and a rug go under a piece", () => {
+    const g = pack("rag-rug", "oak-chair", "braided-rug", "round-table");
+    expect(placeFurniture(g, room, "house", x, y, "rag-rug").ok).toBe(true);
+    expect(placeFurniture(g, room, "house", x + 1, y, "oak-chair").ok).toBe(
+      true,
+    );
+    expect(g.furniture.at("house", x + 1, y)).toBe("oak-chair");
+    expect(g.furniture.blocks("house", x, y)).toBe(false);
+  });
+
+  it("will not lift a rug with a piece on it", () => {
+    const g = pack("rag-rug", "oak-chair");
+    placeFurniture(g, room, "house", x, y, "rag-rug");
+    placeFurniture(g, room, "house", x + 1, y, "oak-chair");
+    expect(pickUpFurniture(g, "house", x, y)).toEqual({
+      ok: false,
+      reason: "clear the rug first",
+    });
+    expect(g.furniture.count).toBe(2);
+    pickUpFurniture(g, "house", x + 1, y);
+    expect(pickUpFurniture(g, "house", x, y).ok).toBe(true);
+  });
+
+  it("allows a rug under a piece already standing, and one rug only", () => {
+    const g = pack("round-table", "rag-rug", "reed-mat");
+    placeFurniture(g, room, "house", x + 1, y + 1, "round-table");
+    expect(placeFurniture(g, room, "house", x, y, "rag-rug").ok).toBe(true);
+    expect(placeFurniture(g, room, "house", x + 2, y, "reed-mat").ok).toBe(
+      false,
+    );
+  });
+
+  it("refuses a turn the piece cannot take", () => {
+    const g = pack("round-table", "oak-chair");
+    expect(placeFurniture(g, room, "house", x, y, "round-table", 1).ok).toBe(
+      false,
+    );
+    expect(placeFurniture(g, room, "house", x, y, "oak-chair", 4).ok).toBe(
+      false,
+    );
+    expect(placeFurniture(g, room, "house", x, y, "oak-chair", 3).ok).toBe(
+      true,
+    );
+  });
+
+  it("keeps the turn through a save and sends a piece that no longer fits to the stash", () => {
+    const g = pack("writing-desk");
+    expect(placeFurniture(g, room, "house", x, y, "writing-desk", 1).ok).toBe(
+      true,
+    );
+    const back = deserialize(serialize(g))!;
+    expect(back!.furniture.recordAt("house", x, y + 1)).toMatchObject({
+      id: "writing-desk",
+      rot: 1,
+    });
+    // An older save: 1 by 1 rugs side by side, now 3 by 2 and overlapping.
+    const raw = {
+      placed: [
+        { map: "house", x, y, id: "rag-rug" },
+        { map: "house", x: x + 1, y, id: "rag-rug" },
+      ],
+      stash: [],
+    };
+    const f = new Furniture();
+    f.load(raw);
+    expect(f.count).toBe(1);
+    expect(f.stash).toEqual(["rag-rug"]);
+  });
+});
+
+describe("footprint checks beyond the anchor (note 130 F2)", () => {
+  it("steps a turn through only the turns the piece can take", () => {
+    const chair = furnitureById("oak-chair");
+    expect([0, 1, 2, 3, 0].map((r) => nextTurn(chair, r))).toEqual([
+      1, 2, 3, 0, 1,
+    ]);
+    const rug = furnitureById("rag-rug");
+    expect(nextTurn(rug, 0)).toBe(1);
+    expect(nextTurn(rug, 1)).toBe(0);
+    expect(nextTurn(furnitureById("round-table"), 0)).toBe(0);
+    expect(nextTurn(undefined, 0)).toBe(0);
+  });
+
+  it("a renovation is not taken back while a piece covers its area with a far tile", () => {
+    const g = newGame();
+    g.houseTier = 2;
+    g.money = 100000;
+    expect(orderRenovation(g, "cubby")).toBe(true);
+    const area = renoArea("cubby");
+    const tiles = [...area].map(
+      (k) => k.split(",").map(Number) as [number, number],
+    );
+    const at = tiles.find(([x, y]) => !area.has(`${x - 1},${y}`))!;
+    // A 2 by 1 piece anchored just outside the area, reaching into it.
+    g.furniture.add(HOUSE_MAP, at[0] - 1, at[1], "bookshelf");
+    expect(renoRefundProblem(g, "cubby")).toMatch(/Clear your furniture/);
+  });
+
+  it("a bed is not moved onto the far tile of a piece", () => {
+    const g = newGame();
+    let found: [number, number] | undefined;
+    for (let y = 25; y < 36 && !found; y++)
+      for (let x = 37; x < 46 && !found; x++)
+        if (
+          bedMoveProblem(g, LOCAL_PLAYER, "house", x, y) === undefined &&
+          bedMoveProblem(g, LOCAL_PLAYER, "house", x - 1, y) === undefined
+        )
+          found = [x, y];
+    expect(found).toBeDefined();
+    const [x, y] = found!;
+    g.furniture.add("house", x - 1, y, "bookshelf");
+    expect(bedMoveProblem(g, LOCAL_PLAYER, "house", x, y)).toBe(
+      "Something is in the way.",
+    );
+  });
+});
+
+describe("wall pieces (note 130 F3)", () => {
+  const spots = (() => {
+    const out: { x: number; y: number }[] = [];
+    for (let y = 0; y < room.height; y++)
+      for (let x = 0; x < room.width; x++)
+        if (room.isBackWall(x, y)) out.push({ x, y });
+    return out;
+  })();
+  const wall = spots[0]!;
+  const withPlanter = () => {
+    const g = newGame();
+    g.inventory.add("hanging-planter");
+    g.inventory.add("hanging-planter");
+    return g;
+  };
+
+  it("hangs on a back wall tile and never turns", () => {
+    expect(spots.length).toBeGreaterThan(0);
+    const g = withPlanter();
+    expect(
+      placeFurniture(g, room, "house", wall.x, wall.y, "hanging-planter").ok,
+    ).toBe(true);
+    expect(g.furniture.at("house", wall.x, wall.y)).toBe("hanging-planter");
+    expect(
+      placeFurniture(
+        g,
+        room,
+        "house",
+        spots[1]!.x,
+        spots[1]!.y,
+        "hanging-planter",
+        1,
+      ).ok,
+    ).toBe(false);
+  });
+
+  it("is refused on the floor", () => {
+    const g = withPlanter();
+    expect(
+      placeFurniture(g, room, "house", free.x, free.y, "hanging-planter").ok,
+    ).toBe(false);
+  });
+
+  it("is refused on a wall tile with no floor below", () => {
+    const g = withPlanter();
+    const bad = (() => {
+      for (let y = 0; y < room.height; y++)
+        for (let x = 0; x < room.width; x++)
+          if (room.isBlocked(x, y) && !room.isBackWall(x, y)) return { x, y };
+      throw new Error("none");
+    })();
+    expect(
+      placeFurniture(g, room, "house", bad.x, bad.y, "hanging-planter").ok,
+    ).toBe(false);
+  });
+
+  it("is refused where another hangs, but a floor piece fits below", () => {
+    const g = withPlanter();
+    placeFurniture(g, room, "house", wall.x, wall.y, "hanging-planter");
+    expect(canStand(g, room, "house", wall.x, wall.y, "hanging-planter")).toBe(
+      false,
+    );
+    g.inventory.add("wooden-stool");
+    expect(
+      placeFurniture(g, room, "house", wall.x, wall.y + 1, "wooden-stool").ok,
+    ).toBe(true);
+  });
+
+  it("is picked up by facing the wall tile, and saves", () => {
+    const g = withPlanter();
+    placeFurniture(g, room, "house", wall.x, wall.y, "hanging-planter");
+    const back = deserialize(serialize(g))!;
+    expect(back.furniture.at("house", wall.x, wall.y)).toBe("hanging-planter");
+    expect(back.furniture.recordAt("house", wall.x, wall.y)?.rot).toBe(
+      undefined,
+    );
+    expect(back.furniture.blocks("house", wall.x, wall.y)).toBe(false);
+    expect(pickUpFurniture(g, "house", wall.x, wall.y).ok).toBe(true);
+    expect(g.furniture.at("house", wall.x, wall.y)).toBeUndefined();
+  });
+});
+
+describe("tables show an item and seats are sat on (note 130 F4)", () => {
+  const spot = (() => {
+    for (let y = 0; y < 44; y++)
+      for (let x = 0; x < 74; x++)
+        if (canStand(newGame(), room, "house", x, y, "round-table", 0))
+          return { x, y };
+    throw new Error("no table spot");
+  })();
+  const withTable = () => {
+    const g = newGame();
+    g.furniture.add("house", spot.x, spot.y, "round-table", 0);
+    return g;
+  };
+
+  it("puts an item on a 2 by 2 table from a non-anchor tile and takes it back", () => {
+    const g = withTable();
+    g.inventory.add("parsnip", 2);
+    expect(putOnTable(g, "house", spot.x + 1, spot.y + 1, "parsnip").ok).toBe(
+      true,
+    );
+    expect(g.inventory.count("parsnip")).toBe(1);
+    expect(g.furniture.pieceAt("house", spot.x, spot.y)?.item).toBe("parsnip");
+    expect(putOnTable(g, "house", spot.x, spot.y, "parsnip").ok).toBe(false);
+    expect(takeFromTable(g, "house", spot.x + 1, spot.y).ok).toBe(true);
+    expect(g.inventory.count("parsnip")).toBe(2);
+    expect(g.furniture.pieceAt("house", spot.x, spot.y)?.item).toBeUndefined();
+  });
+
+  it("refuses furniture and tools, and lifting a table that shows an item", () => {
+    const g = withTable();
+    g.inventory.add("oak-chair");
+    g.inventory.add("parsnip");
+    expect(putOnTable(g, "house", spot.x, spot.y, "oak-chair").ok).toBe(false);
+    expect(putOnTable(g, "house", spot.x, spot.y, "axe").ok).toBe(false);
+    putOnTable(g, "house", spot.x, spot.y, "parsnip");
+    expect(pickUpFurniture(g, "house", spot.x, spot.y).ok).toBe(false);
+    expect(g.furniture.has("round-table")).toBe(true);
+    takeFromTable(g, "house", spot.x, spot.y);
+    expect(pickUpFurniture(g, "house", spot.x, spot.y).ok).toBe(true);
+  });
+
+  it("keeps the item through a save, and drops an unknown one", () => {
+    const g = withTable();
+    g.inventory.add("parsnip");
+    putOnTable(g, "house", spot.x, spot.y, "parsnip");
+    const back = deserialize(serialize(g))!;
+    expect(back.furniture.pieceAt("house", spot.x, spot.y)?.item).toBe(
+      "parsnip",
+    );
+    const f = new Furniture();
+    f.load({
+      placed: [
+        { map: "house", ...spot, id: "round-table", item: "nonsense-item" },
+      ],
+      stash: [],
+    });
+    expect(f.pieceAt("house", spot.x, spot.y)?.item).toBeUndefined();
+  });
+
+  it("sends the item to the stash with a table that has no room", () => {
+    const g = withTable();
+    g.inventory.add("parsnip");
+    putOnTable(g, "house", spot.x, spot.y, "parsnip");
+    const rec = g.furniture.pieceAt("house", spot.x, spot.y)!;
+    rec.map = "house-1";
+    while (g.inventory.room("parsnip") > 0) g.inventory.add("wood", 99);
+    const wall = maps.get("house", 1);
+    g.furniture.removeRecord(rec);
+    g.furniture.add("house-1", 0, 0, "round-table", 0);
+    g.furniture.pieceAt("house-1", 0, 0)!.item = "parsnip";
+    carryFurniture(g, wall, "house");
+    expect(g.furniture.stash.sort()).toEqual(["parsnip", "round-table"]);
+    const back = deserialize(serialize(g))!;
+    expect(back.furniture.stash.sort()).toEqual(["parsnip", "round-table"]);
+  });
+
+  it("finds the seat tile and its facing from the turn", () => {
+    const g = newGame();
+    g.furniture.add("house", spot.x, spot.y, "oak-chair", 2);
+    expect(seatAt(g, "house", spot.x, spot.y)).toEqual({
+      x: spot.x,
+      y: spot.y,
+      facing: "up",
+    });
+    expect(seatAt(g, "house", spot.x + 1, spot.y)).toBeUndefined();
+  });
+});
+
+describe("furniture light (note 130 F5)", () => {
+  const spot = (() => {
+    for (let y = 2; y < 44; y++)
+      for (let x = 2; x < 70; x++)
+        if (canStand(newGame(), room, "house", x, y, "stone-hearth-screen", 0))
+          return { x, y };
+    throw new Error("no spot");
+  })();
+
+  it("glows a lamp from its footprint middle, only when dark", () => {
+    const g = newGame();
+    g.furniture.add("house", spot.x, spot.y, "oak-chair", 0);
+    expect(lightLayer(g, "house", undefined, true)).toEqual([]);
+    g.furniture.add("house", spot.x + 2, spot.y, "oil-lamp", 0);
+    expect(lightLayer(g, "house", undefined, false)).toEqual([]);
+    expect(lightLayer(g, "house", undefined, true)).toEqual([
+      { x: spot.x + 2, y: spot.y, radius: 6, onlyAtNight: true },
+    ]);
+  });
+
+  it("lights a 2 by 1 hearth only when lit, toggled from its right tile, and keeps it in saves", () => {
+    const g = newGame();
+    g.furniture.add("house", spot.x, spot.y, "stone-hearth-screen", 0);
+    expect(lightLayer(g, "house", undefined, true)).toEqual([]);
+    expect(toggleHearth(g, "house", spot.x + 1, spot.y).ok).toBe(true);
+    expect(lightLayer(g, "house", undefined, false)).toEqual([
+      { x: spot.x + 1, y: spot.y, radius: 4, onlyAtNight: false },
+    ]);
+    const back = deserialize(serialize(g))!;
+    expect(back.furniture.pieceAt("house", spot.x, spot.y)?.lit).toBe(true);
+    expect(toggleHearth(g, "house", spot.x, spot.y).ok).toBe(true);
+    expect(lightLayer(g, "house", undefined, false)).toEqual([]);
+    expect(toggleHearth(g, "house", spot.x + 9, spot.y).ok).toBe(false);
+  });
+
+  it("puts a lifted hearth out", () => {
+    const g = newGame();
+    g.furniture.add("house", spot.x, spot.y, "stone-hearth-screen", 0);
+    toggleHearth(g, "house", spot.x, spot.y);
+    expect(pickUpFurniture(g, "house", spot.x + 1, spot.y).ok).toBe(true);
+    expect(
+      placeFurniture(g, room, "house", spot.x, spot.y, "stone-hearth-screen")
+        .ok,
+    ).toBe(true);
+    expect(g.furniture.pieceAt("house", spot.x, spot.y)?.lit).toBeUndefined();
+  });
+
+  it("glows a wall piece with a light", () => {
+    const def = {
+      id: "test-wall-lamp",
+      name: "t",
+      price: 1,
+      color: "#fff",
+      wall: true,
+      kind: "lamp",
+      light: 2,
+    };
+    FURNITURE.push(def);
+    try {
+      const g = newGame();
+      g.furniture.add("house", 5, 5, def.id, 0);
+      expect(lightLayer(g, "house", undefined, true)).toEqual([
+        { x: 5, y: 5, radius: 2, onlyAtNight: true },
+      ]);
+    } finally {
+      FURNITURE.pop();
+    }
   });
 });
