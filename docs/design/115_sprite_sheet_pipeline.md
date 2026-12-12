@@ -5851,3 +5851,6 @@ stay. The ragged leafy outline bends a few tips inward at its notches rather tha
 Review: `art-source/build/review/ft12-orange-winter.png` (`review_ft1.py --winter --species
 orange`), strip `ft12-orange-strip.png` (all six winter trees beside the leafy orange, 4x
 and 1x).
+
+**Owner look (2026-12-12):** the orange winter tree approved as drawn; all six winter fruit
+trees are now approved.
