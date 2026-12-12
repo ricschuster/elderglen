@@ -428,6 +428,8 @@ const DECOR_ART_LIGHTS: readonly string[] = [
 /** The still picture of a light: the lantern keepsakes keep their decor art, the rest are `light-<id>`. */
 export const lightStillKey = (id: string) =>
   DECOR_ART_LIGHTS.includes(id) ? farmDecorKey(id) : lightKey(id);
+/** The unlit picture of a light (note 129, rulings 5 and 6): the lit still's key plus `-unlit`. */
+export const lightUnlitKey = (id: string) => `${lightStillKey(id)}-unlit`;
 /** The shellfish pot standing in the water, and the mark on one that holds a catch. */
 export const POT_KEY = "shellfish-pot";
 export const POT_READY_KEY = "shellfish-pot-ready";

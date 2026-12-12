@@ -20,6 +20,14 @@
     "light-stone-brazier",
     "light-torch",
     "light-wood-brazier",
-    "light-wood-lamp-post"
+    "light-wood-lamp-post",
+    "light-wood-lamp-post-unlit",
+    "light-iron-lamp-post-unlit",
+    "farmdecor-keepsake-lantern-unlit",
+    "farmdecor-hollow-lantern-unlit",
+    "light-gourd-lantern-unlit",
+    "light-campfire-unlit",
+    "light-wood-brazier-unlit",
+    "light-stone-brazier-unlit"
   ]
 }
