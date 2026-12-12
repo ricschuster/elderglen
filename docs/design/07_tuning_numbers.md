@@ -1139,6 +1139,7 @@ on the first petting of a day, one item from the kind's list (placeholder lists 
   linear to 1.0 at 02:00 (`nightDepth`, `src/core/clock.ts`).
   Ruled 2026-12-12, build pending (note 129 ruling 4): the fade starts at 18:00 spring and
   summer, 17:00 fall, 15:00 winter, rises to 1.0 over about 285 minutes, then holds flat.
+  Rain night colour (note 129 ruling 8, pending): red 0.18, green 0.22, blue 0.32.
 - Colour at full night, multiplier on day: red 0.13, green 0.09, blue 0.30 (`NIGHT_MULT`),
   scaled by depth as `1 - d * (1 - m)`.
 - Mine floor: constant depth 0.55 (`MINE_DEPTH`), same colour. An owner-look item.

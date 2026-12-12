@@ -70,6 +70,12 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    picture each.
 7. **Pool size: Stardew size** (owner, from `nl2-pool-size.png`). About twice our data radii:
    torch 6, campfire and braziers 8, lamp post 12, worn ring 10 tiles (placeholders).
+8. **Rain at night: its own colour (Stardew; added 2026-12-12).** On a rainy day the fade
+   keeps the same times, but the night colour is a lighter, greyer teal than the clear wine
+   lean F, blended in while it rains (SC-247, `rain-night-stardew.png` in the review folder).
+   Placeholder `NIGHT_MULT_RAIN` about 0.18, 0.22 and 0.32 of day, tuned in game. Pools keep
+   their size; Stardew's weaker pools in rain are not copied unless they look wrong in game.
+   Considered: the same night as a clear day. **Build pending.**
 
 ## Build outline (built 2026-12-12, see Built)
 
@@ -97,12 +103,6 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
 
 The build, one sub-agent package for the light map, curve and radii, one for the lit state
 and the unlit pictures. Then the owner's look in game, and the colour tuned there.
-
-## Open
-
-- **Rain at night (SC-247).** Stardew's rainy night is a lighter grey teal, not the clear
-  blue violet. Whether ours changes colour in the rain is an owner question, to ask before the
-  curve retune is built.
 
 ## Built (2026-12-12)
 
