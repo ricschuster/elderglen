@@ -29,7 +29,9 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
 5. **The village map in the new art.** Pictures in game, ground, roads as the mock, winter
    track and meandering rivers built and approved 2026-12-07 (notes 127, 128; handoff
    2026-12-07). **RV6 bank wiggle, walkers' nearer Mountain exit (W1) and the hall wing fade
-   (F1) built 2026-12-07b.** Next: the **farm home** (design questions first, note 126).
+   (F1) built 2026-12-07b.** **Farm home settled 2026-12-12:** the cottage as Oriel's house,
+   two floors on one map (note 85), inside follows the outside (note 41 rulings); its
+   interior art waits for the furniture talk.
 6. **Item icons by the new drawing rules (note 115).** Every icon sheet, wear, rocks, small placed
    things and all 17 tall machines done 2026-12-07 to 09; all 25 standing decor finished and
    approved 2026-12-10 to 11 (ID1 to ID9b). **Plants** (note 115, "Plants round"): all six fruit
@@ -41,8 +43,8 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
    map float arrays.
 8. **Night lights look: built 2026-12-12** (note 129; owner approved the look and the unlit pictures). Left:
    the mine darkness look (`MINE_DEPTH`), colour tuning in game, guests lighting fires.
-Next: creatures and ponds (item 6), the farm home design questions, or the owner's look at the
-young trees in game. The season polish is parked in `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
+Next: creatures and ponds (item 6), the furniture design talk (with the cottage interior), or
+the owner's look at the young trees in game. The season polish is parked in `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
 

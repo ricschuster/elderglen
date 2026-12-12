@@ -1,4 +1,4 @@
-# 41 The player's house: a burrow home that grows inward
+# 41 The player's house: Oriel's cottage that grows inward
 
 Status: decided with the owner on 2026-10-31 (style, growth rule, scope, spouse
 room, cellar). Details
@@ -35,7 +35,9 @@ cozy hobbit home. This note settles both.
 
 ## Decisions (2026-10-31)
 
-1. **The player's home is a burrow house**, dug into a hillside on the farm: a
+1. **Superseded 2026-12-12: the player's home is Oriel's thatched cottage** (see "Owner
+   rulings (2026-12-12)" below). The original decision, kept for the record: **the player's
+   home is a burrow house**, dug into a hillside on the farm: a
    round door, a mound roof with a chimney, small round windows. This lifts the
    "no hillside burrows" line in `09_story_and_lore.md` for the player's home
    only. The other hobbit specifics stay avoided (hairy feet, pipe-weed, second
@@ -258,6 +260,29 @@ rest is mine and open to change.
   mid-build resumes. Old saves have none.
 - Placeholder art: the carpenter is a plain sprite and the scaffold is
   rectangles, until #58 and the art pass.
+
+## Owner rulings (2026-12-12)
+
+The farm home question parked in note 126 (MB2b, options A, B, D and E) is settled.
+
+1. **The farm home is the thatched cob cottage** now in game (note 125 step 6, approved
+   2026-11-30 and 2026-12-05): Oriel's house, which the player inherits. It replaces
+   decision 1's burrow. The player picks one of five peoples (note 121), and Oriel's
+   cottage suits every one of them; a Brimmer burrow suits one. Decision 4 stands: the
+   village's Brimmer homes are burrows. The other decisions stand as written: the paid
+   tiers (2), one footprint (3), the spouse room (5) and the cellar (6). Considered: the
+   cottage set into a grassy bank (E), the burrow (B), the turf roof cottage (D) and a plain
+   timber farmhouse (Stardew).
+2. **The inside follows Stardew: two floors drawn on one map.** The tier 2 spare room
+   and nursery sit above the ground floor on the same map, up the stairs, as in the
+   owner's Stardew upgrade screenshot (2026-12-12) and as note 85 already lays it out. No
+   change to the built map. The cottage's roof storey and its lit dormers at tier 2
+   (note 125 step 6 tiers) are that upper floor seen from outside.
+3. **The inside looks like the outside:** whitewashed cob walls, timber beams, a flagstone
+   floor and a hearth (Stardew too: its wooden house is wood inside). The interior art
+   itself waits for the furniture design talk (note 115, furniture, 68 pieces).
+4. **The yard (2026-12-12):** the mailbox stands two tiles right of the door with the bin
+   two tiles further right, both on the grass row in front of the house, off the path.
 
 ## Open
 
