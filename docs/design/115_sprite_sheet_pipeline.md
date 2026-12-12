@@ -5925,3 +5925,287 @@ gust sway for fruit trees (parts plus fruit following the crown); a mass layer f
 Review: `art-source/build/review/ts1-in-game.png` and `ts1-in-game-winter.png` (the six
 grown trees with three fruit each and the four tea bush stages on the farm; fruit forced on in
 winter for the look).
+
+## Young fruit trees (2026-12-12): plan and rulings
+
+The young stages 0 to 3 (`stageOf` in `src/core/fruittrees.ts`, 7 days each) still draw the old
+`fruit-tree-<n>` placeholders. PT1 planned one look for all six species; the saved wiki pages
+(`docs/reference/stardew/plants/`, look only) show each species with its own four young stages,
+growing towards its own grown crown.
+
+**Owner rulings (2026-12-12):**
+
+1. **Own young stages per species (Stardew):** six species times four stages, 24 pictures. Each
+   species' stages grow towards its approved grown tree: its crown shape, its leaf greens, its
+   trunk (the orange round and dark, the peach tall and thin, the pomegranate low and shrubby).
+2. **One look all year (Stardew, SC-238):** no season pictures and no bare winter
+   stages; the young trees use their species' summer leaf greens in every season.
+
+**Packages:** YT1, a shape round of all 24 as blockouts in one review (Opus: a full set of growth
+stages); the owner's look; then the finish in batches of four, one species a package, each with
+its shape pass; then the stages in game (keys like TS1).
+
+## Package YT1 (2026-12-12): young fruit tree shapes
+
+A shape round of the 24 young stages (six species, stages 0 to 3) as blockouts, in
+`art-source/plants/shapes_yt1.py`; nothing goes into `art/` or the game, and the old
+`fruit-tree-<n>` placeholders keep drawing. Method as PT1 and PT1b: a closed `timber` 0
+outline, three flat tones per material, light from the top left, no texture. Stages 0 and 1 are
+hand drawn grids. Stages 2 and 3 are drafted the PT1b way: a hand drawn wood grid per species
+(trunk, limbs, root flare), then hand drawn leaf lump grids stamped top to bottom at hand picked
+spots; outline pixels inside a crown and small enclosed holes become the dark tone, and any open
+edge gets the outline. `--dump` prints the composed grids to paste as plain grids for the shape
+pass. Cells and feet as PT1b: stages 0 to 2 in 16x32, stage 3 in 48x56.
+
+Leaf greens are each species' approved grown summer picture's own (read from its pixels): apple,
+apricot and cherry `turf` 4, 3, 2; orange the darker `turf` 3, 2, 1; peach `meadow` 4, `turf`
+4, `turf` 2; pomegranate `meadow` 5, `turf` 4, `meadow` 2. Bark `bark` 4, 3, 2, apricot a step
+paler (`bark` 5, 4, 3) for its open wood.
+
+| Species | Stage 2 | Stage 3 | Heights 0, 1, 2, 3 (px) |
+| --- | --- | --- | --- |
+| apple | a wide lumpy crown on a two limb fork, a stout flared stem | a round dense crown of big masses, a thick slightly gnarled trunk, a root flare | 7, 15, 26, 50 |
+| apricot | a V of two bare limbs, a clump at each tip, sky between | three bare limbs with clumps at their tips and along them, sky between, a pale trunk | 7, 15, 28, 48 |
+| cherry | a tall crown tapering to a rounded top on a curving stem | a tall crown, widest low, on a curving trunk | 8, 15, 27, 52 |
+| orange | a compact dark ball on a long straight stem | a round dark ball on three limbs and a long straight trunk | 8, 15, 27, 51 |
+| peach | a slim stem leaning right, leaves and hanging strands along it | a narrow crown leaning right with hanging strands, a slim trunk | 9, 15, 28, 52 |
+| pomegranate | two short stems under a low crown, widest near the foot | a low wide shrubby crown of small masses on two short stems | 6, 12, 23, 44 |
+
+Judgement calls: stage 2 is about 26 px rather than PT1's 22, so the heights climb steadily
+(about 7, 15, 26, 50); pomegranate is the shortest at every stage, as its grown tree is. Apple,
+apricot and cherry share their grown trees' greens, so shape tells them apart. Peach stays tall
+and thin (ruling 1) and only starts to widen at stage 3 towards its lower, wider grown crown.
+For the shape pass: the stamped crowns still read as round bubbles in places and want ragged
+leafy edges; the stage 3 trunks are thinner than the grown trunks; apricot 3 may want more leaf.
+
+Review: `art-source/build/review/yt1-shapes.png` (at 4x on a light floor, one row per species:
+the player, stages 0 to 3 and the approved grown summer tree; then all 24 at 1x on grass; the
+game's ground shadow under every standing sprite, foot 8 for stage 0, 10 for the others, 16 for
+the grown trees).
+
+**Owner look on YT1 (2026-12-12):** all 24 shapes approved as drawn ("all good"). The
+coordinator's notes go to the finish and shape pass: ragged leafy crown edges, the grown trees'
+warm bark ramp on the young trunks (apricot most), stage 3 trunks thicker towards the grown
+trunk, crown tones matching the grown pictures. Finish order: apple, apricot, cherry, orange,
+peach, pomegranate, one species a package (YT2 to YT7), each followed by its shape pass.
+
+## Package YT2 (2026-12-12): apple young stages finish
+
+The apple's four young stages finished from the approved YT1 blockouts to the grown apple's
+(FT1d to FT1f) and the tea bush's (TB1) standard, keeping each stage's silhouette, height, cell
+and foot: `apple-young-0` (16x32, 7 px), `-1` (16x32, 15 px), `-2` (16x32, 26 px), `-3` (48x56,
+50 px). One look all year, the grown apple's summer greens. Nothing goes into `art/` or the
+game yet.
+
+**Method (the other five species copy it):**
+
+- `art-source/plants/apple-young-seed.py` writes the four PNGs and refuses to write over them
+  without `--force` (the PNGs are the source after the shape pass; `--out` for trials).
+- Stages 0 to 2 are hand drawn grids, one character a pixel, as the tea bush: a digit is a
+  `leaf` step as `leaves_hand.py` writes them (0 the closed outline and the gaps, 2 to 6 the
+  tones), mapped through the species' greens (`WARM` for the apple: the near black `olive` 0,
+  `turf` 2, `meadow` 1, `turf` 3, `turf` 4); `a` to `f` are `bark` 0 to 5, the grown trunk's
+  warm ramp (`a` its outline, `f` the lit left). Each leaf is a pointed lens lit on its upper
+  left, shaded right and below, its tip one pixel capped by the outline, so the crown edges are
+  ragged, not bubbles. Stage 0 two leaves; stage 1 five leaves in a tuft and the side leaf;
+  stage 2 four leafy masses, tips on top, drooping below.
+- Stage 3 uses `leaves_hand.compose` on a base, not a hand grid: at 48x56 a pixel grid would
+  either shrink the leaves below the grown tree's 5 to 7 px or take far longer, and the
+  composer gives the same leaf library, cast shade and tips as the grown apple, so stage 3
+  reads as a smaller version of it. The base is the YT1 crown silhouette (read from
+  `shapes_yt1.py`) and the hand drawn wood `WOOD3`; the leaves are
+  `art-source/stamps/apple-young-3-leaves.list` (the grown apple's library, 62 hand placed
+  leaves in back, rim, middle, pocket and front layers, flow up on top, out at the sides,
+  hanging below).
+- Wood: the trunk is 8 px with its outline (YT1's 7, the grown trunk's 10), with a few knots
+  and a root flare 20 px wide; the limbs fork into the crown's lower gaps as YT1's do.
+
+**Judgement calls:** no `turf` 5 (step 6): the grown apple has none and a first round's bright
+front leaves read lime, so they became L. The first round's grids carried too much `turf` 4;
+the bodies went to `turf` 3 with `turf` 4 only on the lit tips. Tone shares now sit beside the
+grown picture's (olive about 40 to 50 %, `meadow` 1 14 to 15 %, `turf` 3 17 to 24 %, `turf` 4
+7 to 8 % against 47, 18, 16, 5). Ten pocket leaves were added after the first look to break flat
+olive pockets in stage 3. The root flare's open gap between the roots read as legs, so it was
+closed into a crease. One fix round used.
+
+**For the shape pass (YT2b):** stage 3's trunk is plain vertical bands; it wants the grown
+trunk's mottling and a little gnarl, and the root crease at y 52 to 54 could part more softly.
+Stage 3's low side lumps (y 27 to 33) read faintly; one or two more hanging leaves each would
+lift them. Stage 2's masses still read a little as rounded clusters; a tip or notch on the
+sides of the middle masses would roughen them. Stage 1's side leaf is a blob at 1x.
+
+**Files:** `art-source/plants/apple-young-0.png` to `-3.png`, `apple-young-seed.py`,
+`review_yt.py` (reusable: `python3 art-source/plants/review_yt.py <species>`),
+`art-source/stamps/apple-young-3-leaves.list`.
+
+Review: `art-source/build/review/yt2-apple.png` (at 4x on a light floor the player, the four
+finished stages, the YT1 blockouts of the same stages and the grown apple; the four at 8x;
+everything at 1x on grass; the game's ground shadow under every standing sprite).
+
+## Package YT2b (2026-12-12): apple young stages shape pass
+
+The px shape pass on the four finished young apple stages, judged crop by crop at 8x and at 1x
+on grass, shape level only. `art-source/plants/apple-young-0.png` to `-3.png` are now the
+source; `apple-young-seed.py` is frozen and must not be re-run with `--force`. Silhouette size,
+height, cell and foot of every stage are kept; only existing palette colours are used.
+
+- **Stage 3:** the trunk keeps its 8 px width and 20 px flare but is redrawn with the grown
+  trunk's warmer, mottled bark (a lit `bark` 5 left edge, `bark` 3 and 1 flecks in the body), a
+  slight right jog through y 38 to 43 and a knot with a one pixel bulge on its right at y 41 to
+  42. The root crease at y 51 to 54 now tapers from one pixel to two, with `bark` 1 and 2 edges,
+  instead of a three to four pixel open wedge. The two low side lumps (y 27 to 33) gain hanging
+  leaves: two on the left, two on the right, each a lit left, shaded right pointed leaf one to
+  two pixels below the lump.
+- **Stage 2:** the middle masses are roughened: a bite in the left mass's outline (y 15), a
+  hanging tip under the left mass (x 3, y 19) and a side tip on the right mass (x 15, y 18). The
+  trunk is warmed and mottled (lit `bark` 5 left, flecks), with a one pixel bulge on its right
+  at y 24 to 25 and a darker fleck in the flare.
+- **Stage 1:** the side leaf is redrawn as a diagonal pointed leaf (lit upper left, shaded lower
+  right) reaching up and out from the stem, so it reads as a leaf at 1x, not a blob.
+- **Stage 0:** unchanged.
+
+**Judgement calls:** a trunk of 3 px interior (stage 2) can only be mottled, not gnarled, so it
+gets a bulge and flecks. Stage 3's bend is a one pixel jog, not a lean, to keep the limb join
+at y 33 untouched. One round only; no leaf-level work (single leaf shapes, highlight rhythm)
+was attempted.
+
+Review: `art-source/build/review/yt2b-apple.png` (the same sheet as YT2's, `review_yt.py
+apple`).
+
+## Package YT3 (2026-12-12): apricot young stages finish
+
+The apricot's four young stages finished from the approved YT1 blockouts by the YT2 method,
+keeping each stage's silhouette, height, cell and foot: `apricot-young-0` (16x32, 7 px), `-1`
+(16x32, 15 px), `-2` (16x32, 28 px), `-3` (48x56, 48 px). One look all year, the grown
+apricot's summer greens. Nothing goes into `art/` or the game yet.
+
+**Method:** `art-source/plants/apricot-young-seed.py` (frozen after the shape pass, `--force`
+to overwrite) as the apple's: stages 0 to 2 are hand grids with digit leaf steps and `a` to `f`
+bark (the grown apricot's paler ramp, `bark` 3 and 4 the body, a lit left, `a` the outline);
+stage 3 is `leaves_hand.compose` on a base of the YT1 crown silhouette plus the YT1 limbs and a
+hand drawn trunk, with `art-source/stamps/apricot-young-3-leaves.list` (the grown library; 119
+leaves in five clumps, deep body, outward rim, lit upper left, a few hanging leaves; the
+placements were laid out per clump by a script and then fixed in the file).
+
+**Owner ruling 2026-12-12 (leaf size):** the leaves of stages 1 and 2 are no bigger than
+stage 3's. They are hand grid leaves of 2 by 3 pixels (a lit tip, a shaded lower right), so a
+clump holds several small leaves; stage 0 keeps its two larger leaves. The apple stages 1 and
+2 get the same fix in another package.
+
+**Judgement calls:** stage 3 trunk 8 px (YT1's 6) with a root flare 20 px wide closed to a soft
+crease, mottled with `bark` 1 to 5 flecks and a knot with a one pixel bulge at y 41 to 42.
+Stage 2 trunk 3 px interior with a bulge and a side tuft. The five stage 3 clumps keep YT1's
+sky between; leaves may stand two pixels past the YT1 silhouette (the composer's reach), so
+the clumps are a little fuller. Tones were not measured against the grown picture's shares.
+
+**For the shape pass (YT3b):** stage 3 crown reads a little heavy and flat on the lit upper
+left, and the hanging leaves merge into the low clumps; stage 3 limbs are one pixel and the
+left limb's join to the trunk is thin; stage 2's right clump top is ragged but busy; stage 1's
+left tuft and low leaf touch; trunk flecks could be rhythmically placed.
+
+Review: `art-source/build/review/yt3-apricot.png` (the same sheet as YT2's).
+
+**Owner look on YT2b (2026-12-12):** the apple stages approved as stages ("look good and
+work"), except the leaves: on stages 1 and 2 they are too big. Ruling: young stage leaves are
+the size of stage 3's (the grown tree's leaf library) or smaller, drawn as single hand placed
+leaves (the grown trees' FT1d hand drawn leaf pass), for every species.
+
+**Coordinator's look on YT3 (2026-12-12):** the apricot stage 0 leaves grew past YT1 (14 px
+wide), the stage 1 and 2 leaves read as a grid of square tiles, and the stage 3 trunk is a thick
+straight post where the grown apricot forks low into slender limbs. Next: YT2c, a hand drawn
+small leaf pass on apple 1 and 2 and apricot 0 to 2 (Opus: it sets the small leaf method after a
+Sonnet miss); then YT3b, the apricot stage 3 wood and the apricot shape pass.
+
+## Package YT2c (2026-12-12): small leaf hand pass
+
+A hand placed small leaf pass on apple stages 1 and 2 and apricot stages 0 to 2, after the
+owner's leaf size ruling on YT2b. Heights, cells, feet and the trunks' bark are kept; the stage
+3 pictures are unchanged.
+
+**Stage 3's leaf size (measured):** the grown library in `apple-young-3-leaves.list` is 5 to 7 px
+long and 2 to 3 px wide, 12 to 17 px a leaf (the filler `s` 7 px). As placed, overlap and the
+cast shade leave about 2 to 3 px by 3 to 4 px of each leaf showing. The old apple stage 1 and 2
+clumps were 4 by 5 px solid lumps (13 to 46 px joined), the old apricot stage 0 leaves 6 by 5 px
+each (14 px across), the apricot stage 1 and 2 leaves 2 by 3 px blocks on a grid.
+
+**The small leaf recipe (cherry, orange, peach and pomegranate copy it):**
+
+1. Draw the stage's wood only (trunk, limbs, twigs) as a hand grid in the seed's letters.
+2. Place leaves from the small library in `art-source/plants/leaves_small.py`: 3 to 4 px long, 2
+   px wide, 3 to 6 px, a lens or teardrop with a one pixel tip: `u`, `ul` (up, leaning), `U`,
+   `UL` (up and out), `r`, `l` (out), `dr`, `dl`, `d`, `dd` (hanging) and the filler `s`. Each
+   leaf is lit on its upper left (`h`), shaded on its lower right (`o`).
+3. Order: back leaves (S, D only low down) first, then mid leaves (M), then a few lit leaves
+   (L) on the upper left of each clump. Direction follows place: up on top, out at the sides,
+   hanging below. Tones as FT1d: D (1, 2, 3), S (2, 3, 4), M (2, 4, 5), L (3, 4, 5); no B.
+4. `compose(base, places)` casts the gap tone under and right of each leaf onto the leaves
+   behind it, then closes an olive outline round the sky, so each tip on the rim becomes a one
+   pixel spike past the closed outline.
+5. Finish by hand at 8x: limbs into the clumps, the fork, flat olive pockets. The PNG is the
+   source. Check the leaf size beside stage 3 at the same zoom and at 1x on grass.
+
+Apple: dense and round, leaves overlap with olive only as thin gaps. Apricot: small clumps of
+four to six leaves at limb tips with sky between. Stage 1 a handful of leaves (about ten), stage
+0 two or three.
+
+**Per picture:**
+
+- `apple-young-1`: the two 4 by 5 lumps and the side leaf become a round tuft of 12 small
+  leaves on the stem, 11 px across (was 14 with the side leaf), top still y 17.
+- `apple-young-2`: the four masses become 35 small leaves in layers (tips up on top, out at the
+  sides, hanging below); the bottom rows were redrawn by hand with a two limb fork into the
+  crown's dark underside and hanging leaves on both sides. The trunk below y 21 is unchanged.
+- `apricot-young-0`: the two big leaves become three small ones (up left, up, up right) on the
+  stem, 9 px across (was 14), 7 px tall.
+- `apricot-young-1`: the grid tiles become two airy clumps of six leaves on the old twigs and a
+  low side clump of three; bark unchanged.
+- `apricot-young-2`: two clumps of nine and twelve leaves, sky between; the two limbs of the V
+  were extended by hand up into the clumps (rows 12 to 15), and the side tuft on the trunk is
+  three small leaves.
+
+**Judgement calls:** two of the four tones (S, M) carry the crowns; a first round with D
+backs read darker and busier than stage 3, so the apricot backs went S and the lit leaves L.
+Apple stage 1 stays a flat topped tuft rather than a ball, so it reads as a sapling at 1x. One
+fix round used.
+
+Review: `art-source/build/review/yt2c-apple.png` and `yt2c-apricot.png` (`review_yt.py apple`
+and `apricot`, copied).
+
+## Package YT3b (2026-12-12): apricot young wood and shape pass
+
+The apricot stage 3 wood redrawn and the px shape pass on the four young apricot stages. The
+PNGs were edited in place by small scripts on the token grid (the seed was not re-run);
+`apricot-young-seed.py` is frozen now and must not be re-run with `--force`. Heights, cells and
+feet are kept; only existing palette colours are used.
+
+- **Stage 3 wood:** the 8 px post is gone. The trunk is 6 px with outline (interior x 23 to 26)
+  from the ground to a low fork at y 38, about a third of the height as on the grown apricot,
+  with the grown trunk's warm bark (a lit `bark` 5 left edge broken by `bark` 4, `bark` 3 and 1
+  flecks, a `bark` 2 right side) and a soft concave root flare (6 to 12 px interior over y 50
+  to 54, a 14 px foot row) with no leg gap. Three slender limbs leave the fork: left and right
+  2 px interior at the crotch tapering to 1 px, slightly crooked, up to the bottoms of the two
+  low clumps; the centre limb 2 px tapering to 1 px with a one pixel jog at y 28, into the
+  centre clump. All three show in the sky under the crown; the old limb glimpses inside the
+  clumps above y 22 are kept. The leaf tuft on the old post (y 31 to 35) was removed, since
+  the right limb now runs there.
+- **Stage 3 crown:** the lit upper left broken with a sky notch on the left clump's rim (y 14),
+  a darker under leaf below it and a darker seam in its flat lit block (x 5, y 12), and a notch
+  and darker seam on the centre clump's upper left (x 17 to 21, y 11 to 12). Hanging leaves
+  under the low clumps are set apart by an olive seam above them (left x 13 to 14, y 25; right
+  x 33 to 34, y 26), the left one relit with a lit tip. Leaves touching new sky were closed
+  with olive; two lone holes in the crown filled.
+- **Stage 2:** the left clump's top left corner rounded, a notch on its left edge (y 12 to 13)
+  so a small hanging leaf sits apart below it, the limb shown one pixel further into the clump
+  and its right side outlined. The trunk base slimmed by one pixel a side (foot row 10 px, was
+  12) and the root crease pixel removed. A lone hole and two gaps in the trunk's right outline
+  beside the side tuft closed.
+- **Stage 1:** a one pixel `bark` 2 twig joins the low side leaf to the trunk.
+- **Stage 0:** unchanged.
+
+**Judgement calls:** the limbs end at the low clumps' undersides rather than running visibly
+to the top clumps, since the low clumps sit in front; the old glimpses inside the crown carry
+the rest. The fork height follows the grown apricot's proportion, not YT1's (which forked at
+y 28, under the crown). Limbs are 3 to 4 px with outline, under the grown tree's 4 to 5. The
+stage 1 and 2 leaves of YT2c are kept as they are. One fix round (holes) used.
+
+Review: `art-source/build/review/yt3b-apricot.png` (`review_yt.py apricot`, copied).

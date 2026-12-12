@@ -1,0 +1,140 @@
+# Apple young stage 3 crown, hand placed leaves (Package YT2, note 115, 2026-12-12).
+# Read by art-source/plants/apple-young-seed.py through leaves_hand.py's read_list and compose,
+# on a base holding the YT1 silhouette and the YT2 wood. The library is the grown apple's
+# (apple-leaves.list, FT1e) so the young crown's leaves are the grown tree's leaves; only the
+# placements are new: "<leaf> <cx> <cy> <tone>" in the 48 by 56 cell, back first, front last.
+# Tones D (1, 2, 3), S (2, 3, 4), M (2, 4, 5), L (3, 4, 5), B (4, 5, 6) as `leaf` steps, written
+# in the warm greens (WARM). "tip <x> <y>" a one pixel spike past the rim.
+#    Flow: each crown sector has one direction, up and out on top, out at the sides, hanging
+
+leaf u
+.h.
+.hm
+hmm
+hmo
+.mo
+.o.
+
+leaf ur
+....hh
+..hhm.
+.hmmo.
+mmmo..
+mo....
+
+leaf r
+..hhh..
+mmmmmhh
+.oooom.
+
+leaf dr
+hhh...
+mmmh..
+.ommm.
+..oomm
+....om
+
+leaf d
+hm.
+hmm
+hmo
+mmo
+.mo
+.o.
+
+leaf dl
+...hhh
+..hmmm
+.mmmo.
+mmoo..
+mo....
+
+leaf l
+..hhh..
+hhmmmmm
+.moooo.
+
+leaf ul
+hh....
+.mhh..
+.ommh.
+..ommm
+....om
+
+leaf s
+.hh
+hmm
+mo.
+
+
+# ---- back layer: deep leaves, the shaded body
+u 18 9 D
+ur 27 10 D
+u 22 12 D
+ul 13 15 D
+u 31 14 D
+r 35 17 D
+l 11 19 D
+d 18 19 D
+d 27 20 D
+dl 12 24 D
+d 21 25 D
+dr 32 24 D
+d 14 30 D
+d 32 30 D
+
+# ---- rim: along the outward normal, lit upper left, deep below
+ul 16 8 M
+u 19 7 M
+u 23 8 M
+ur 28 8 S
+ur 32 10 S
+r 36 14 S
+r 37 18 D
+dr 36 22 D
+dr 34 26 D
+ul 11 13 M
+l 9 16 M
+l 9 21 S
+dl 10 26 S
+dl 12 32 D
+d 15 33 D
+d 31 33 D
+dr 34 32 D
+dl 20 28 D
+
+# ---- middle: shade and mid leaves per mass
+ur 26 13 S
+ul 17 13 M
+dr 29 19 S
+dl 15 21 S
+d 24 22 S
+r 33 21 S
+u 12 29 M
+ur 31 28 S
+
+# ---- pockets: shade and mid leaves in the flat dark pockets
+r 13 18 S
+s 23 18 S
+r 24 18 M
+l 34 19 S
+dr 35 24 S
+dl 17 25 M
+d 15 26 S
+s 18 27 S
+d 26 26 S
+s 12 11 M
+
+# ---- front: lit leaves on the upper left of each mass
+ul 17 9 L
+u 20 10 L
+ur 27 9 L
+ul 11 15 L
+u 21 15 L
+s 19 15 L
+ur 31 15 L
+ul 12 23 L
+u 20 22 L
+ur 29 23 M
+s 12 29 L
+s 31 29 L

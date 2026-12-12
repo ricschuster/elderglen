@@ -36,8 +36,9 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
    trees approved 2026-12-11c (peach, pomegranate and orange have `-summer` siblings); all six own
    bare winter trees approved by 2026-12-12 (FT7f to FT12; the orange bare too, owner
    2026-12-12); the tea bush's four stages approved 2026-12-12 (TB1, one look all year); **all in game 2026-12-12b** (TS1: own sheets, season
-   siblings, single fruits on the crown, the wild trees' shadow). Left: finished young fruit tree
-   stages 0 to 3 (placeholders still draw), fruit tree sway. Then creatures (16), ponds (2); furniture (68) needs a design talk.
+   siblings, single fruits on the crown, the wild trees' shadow). **Young stages (2026-12-12c):** own
+   per species, one look all year; YT1 shapes approved; apple and apricot finished (YT2 to YT3b). Left:
+   cherry, orange, peach, pomegranate (YT4 to YT7, recipe in note 115 YT2c), then in game; fruit tree sway. Then creatures (16), ponds (2); furniture (68) needs a design talk.
 7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
    map float arrays.
 8. **Night lights look (found 2026-12-11, design first):** the night wash (`0x0a1030` at 0.5,
