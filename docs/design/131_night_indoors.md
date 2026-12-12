@@ -30,15 +30,23 @@ day run, fixed camera). Measured on plain floor away from any light:
   with curtains and give no light.
 - **One value per map:** every room of the house darkens together.
 
-Not measured: whether the house darkens before the yard does (Stardew's outdoor winter
-fade was not shot the same day), and other seasons (the fade likely moves with nightfall).
+- **Outdoors the same season (a snowy winter day, `outdoor/out_*`, open ground away from
+  lights):** the yard starts fading at 15:10 too, the same moment as the house, and reaches
+  full dark about 20:00 (five hours), then holds flat to 02:00. Blue stays at day value while
+  red and green fall almost to nothing. So the house and the yard start together; the house
+  just gets there faster. The flat outdoor night after 20:00 differs from note 129 ruling 4
+  (deepens to 02:00); it may be winter or the snow, and is recorded here only, not reopened.
+
+Not measured: other seasons (the fade likely moves with nightfall), a clear winter day.
 
 ## Owner rulings (2026-12-12)
 
-1. **When: the fade ends at nightfall (Stardew).** Rooms fade evenly over two hours that end
-   at the season's nightfall (`NIGHTFALL`, winter 16:00 to 18:00), then hold flat to 02:00.
-   Rooms go dark before the yard does. Considered: our outdoor start with a two hour fade;
-   the outdoor curve to 02:00.
+1. **When: start with outdoors, a two hour fade, then flat (Stardew).** Rooms start fading
+   when our outdoors does (an hour before the season's nightfall, `NIGHTFALL`; winter 17:00),
+   reach full depth two hours later (winter 19:00), then hold flat to 02:00. First ruled as
+   "the fade ends at nightfall"; changed the same day once the outdoor run showed Stardew's
+   house and yard start fading together. Considered: the fade ending at nightfall; the outdoor
+   curve to 02:00.
 2. **Depth and colour: a quarter of day, blue violet (Stardew).** At full night a room keeps
    red, green and blue at about 0.37, 0.10 and 1.0 of day (multiply, placeholders, tuned in
    game). This is its own indoor colour, not the outdoor F wine lean of note 129. Considered:
@@ -52,7 +60,8 @@ fade was not shot the same day), and other seasons (the fade likely moves with n
 ## Build outline (after the rulings)
 
 1. `darknessIndoors(season, minutes)` in `src/core/clock.ts`, beside `darkness()`: 0 until
-   nightfall minus two hours, a straight rise to 1 at nightfall, then 1. `NIGHT_MULT_INDOORS`
+   nightfall minus one hour (where `darkness()` starts), a straight rise to 1 two hours later,
+   then 1. `NIGHT_MULT_INDOORS`
    (0.37, 0.10, 1.0).
 2. The note 129 light map on interior maps, with the indoor value; the mines keep
    `MINE_DEPTH`.
