@@ -153,11 +153,9 @@ F5 (2026-12-12): `FurnitureDef.light` is a glow radius in tiles through the note
 
 ## Open
 
-- Night indoors: the house draws no night layer, so lamp and hearth glows (F5) do not show.
-  When and how dark the house gets at night is a design call for the owner (note 129 covers
-  outdoors only).
-- SC-243 and SC-244: the owner's screenshots of a furnished Stardew house would answer both
-  and give the art references.
+- Night indoors: settled in note 131 (2026-12-12); build pending, so lamp and hearth glows
+  (F5) do not show indoors yet.
+- SC-243 and SC-244: answered 2026-12-12 from shots in the owner's game (beds not checked).
 - Prices for each catalogue and piece (note 07 placeholders).
 - What each villager's token is (31 objects); written with each person's heart events.
 - Oriel's keepsake piece, tied to the story (note 09).
