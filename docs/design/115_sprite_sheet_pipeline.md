@@ -5627,3 +5627,23 @@ outline opens where a branch flows into its twig, so the joins are smooth. Diago
 
 **Left:** the top is a fan of near vertical tips, a little flatter than the leafy crown's
 dome; the owner's look decides. Review: `art-source/build/review/ft7b-apple-winter.png`.
+
+## Package FT7c (2026-12-11): apple winter fix pass
+
+The crown above row 51 was redrawn from hand placed strokes (a scratch script, not kept) and
+fixed by px, after the FT7 review found a candelabra with a flat top; the trunk is unchanged.
+
+- **1, 2 limbs:** the outer limbs leave low to x 5 and x 42, then bend up; the inner left
+  leans left with an elbow at row 34, the inner right bends right at row 28. No posts.
+- **3 dome:** two leaders reach rows 1 to 3 in the middle; outer tips lean out, stop lower.
+- **4, 9 laterals:** staggered 2 then 1 px tiers fill the V and side holes (no sky gap of 60 px
+  or more inside the leafy outline); the low buds became one low lateral each side.
+- **5, 6 taper and crotch:** 5 px at the crotch to 1 px at the rim; the inner left leaves at
+  row 50, the right outer off the inner right at row 47.
+- **7 outline:** closed bark 0 below row 35; above it shadow side only, bark 3 lit edge.
+- **8, 10 rhythm:** tip gaps of 2 to 6 px, one twig crossing behind at row 22; at 1x it sits
+  inside the leafy apple's round outline, wider than tall below.
+
+Layers: `-mass` the bark 1 tips above row 51, `-wood` the rest. Review:
+`art-source/build/review/ft7c-apple-winter.png`. Left: three thin leaders close together at the
+top centre; the owner's look decides.
