@@ -87,4 +87,3 @@ Items 1 to 3. `darknessIndoors()` and `NIGHT_MULT_INDOORS` (0.37, 0.10, 1.0) are
 outdoor colour) with the indoor depth and colour. `lampsOn()` stays true indoors: lamps always
 burn and the dark map, which is hidden at depth 0, fades their pools in. Item 4 (window shafts)
 is not built.
-

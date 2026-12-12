@@ -1159,4 +1159,3 @@ Built numbers (`src/core/clock.ts`), all placeholders:
   0.32 (`NIGHT_MULT_RAIN`); indoors 0.37, 0.10, 1.0 (`NIGHT_MULT_INDOORS`). Mines depth 0.55.
 - Indoors: 0 until the fade start, straight rise to 1 over 120 minutes, then flat.
 - Rain cast by day, outdoors only (`RAIN_CAST`): red x0.73 - 29, green x0.79 - 3, blue x0.78 + 52.
-
