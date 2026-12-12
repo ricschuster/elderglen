@@ -5918,7 +5918,7 @@ no `trees-parts` (the fruit trees do not sway, the fruit is separate sprites, an
 `peach-summer` has no gust layers); the greenhouse draws summer looks all year; fruit shows
 whenever `t.fruit > 0`, in any season.
 
-**Follow-ups:** finished young stages 0 to 3 (the `fruit-tree-<n>` placeholders still draw);
+**Follow-ups:** finished young stages 0 to 3 (done in package YT8, below);
 gust sway for fruit trees (parts plus fruit following the crown); a mass layer for
 `peach-summer`.
 
@@ -6561,3 +6561,24 @@ on a stem block). `review_yt.py` now shows the grown summer picture (`<species>-
 where the summer is its own recolour (peach, pomegranate); the peach and pomegranate young
 stages use `SUMMER_BY`, the others their grown greens. Reviews: `yt4b-cherry.png`,
 `yt5b-orange.png`, `yt6b-peach.png`, `yt7b-pomegranate.png`.
+
+## Package YT8 (2026-12-12): young fruit trees in game
+
+The 24 finished young stages (six species, stages 0 to 3) replace the `fruit-tree-<n>`
+placeholders. **Sheets:** `art/trees/fruit-trees-<season>` now also holds
+`tree-fruit-<species>-young-<0..3>-<season>` in every season's sheet: stages 0 to 2 are 16 by 32
+with the foot anchor (8, 31), stage 3 is 48 by 56 with (24, 55), sources
+`art-source/plants/<species>-young-<n>.png`. **Draw:** `fruitTreeYoungKey` in
+`src/core/fruittreeart.ts` (pure, tested); `farm-draw.ts` draws it for stages 0 to 3 when the
+texture exists, else the old placeholder ("Glimpse art off"). Stages 0 to 2 keep the foot shadow
+(foot 8 for stage 0, 10 for 1 and 2); stage 3 takes the wild trees' ground shadow like the grown
+tree (owner, 2026-12-12). Young trees show no fruit. Touch, blocking and touch area unchanged.
+
+**Judgement calls:** the season palette variants recolour the leaf ramp (fall brown, winter
+white), unlike the tea bush, whose greens sit outside the recoloured ramps and so look the same
+all year. To keep the one-look ruling the exporter draws the young pictures on the summer palette
+in every season (`fixed=` in `objects`); the grown trees are unchanged.
+
+Review: `art-source/build/review/yt8-in-game.png` (summer, one row a species: stages 0 to 3 and
+the grown tree, the player at the left) and `yt8-in-game-winter.png` (winter, stage 0 above and
+stage 3 below, six species across; the crop shows the first four or five).
