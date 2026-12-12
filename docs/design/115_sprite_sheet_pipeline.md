@@ -5736,3 +5736,5 @@ between left limb and leader keeps a gap with two short twigs, as the apple's.
 Review: `art-source/build/review/ft9-cherry-winter.png` (`review_ft1.py --winter --species
 cherry`), strip `ft9-cherry-strip.png` (apple, apricot and cherry winter beside the leafy
 cherry, 4x and 1x).
+
+**Owner look (2026-12-12):** the cherry winter tree approved as drawn.
