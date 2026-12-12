@@ -144,6 +144,10 @@ Look: `scripts/playtest/furniture-look.mjs` writes `art-source/build/review/furn
 F3 (2026-12-12): `FurnitureDef.wall` pieces (the hanging planter) hang on a back wall tile (`FarmMap.isBackWall`: ground
 wall tile with floor below), on their own layer in `Furniture`, never turn and never block; facing up at the wall tile places them and picking up works the same way. They draw above the wall and under standing things, a placeholder box with a lighter inner frame.
 
+F4 (2026-12-12): sitting and table items. Action on a seat (`chair` or `seat`) sits: the player moves onto the seat tile, faces its turn
+(`seatAt`), draws 3 px lower, and any move input stands up one tile that way if free, else back where they sat from (scene state, not saved). Seats are lifted with the axe or pickaxe.
+Action on a table (`kind: table`) with a plain item held puts one on it (`PlacedFurniture.item`, drawn as the item icon on the top); Action on a table that shows an item takes it back (pack room needed); Action on an empty table with nothing to put picks it up as before. A table showing an item cannot be lifted by Action or tool. A table that moves house keeps its item; one sent to the stash, the lost and found box or the divorce chest takes its item along.
+
 ## Open
 
 - SC-243 and SC-244: the owner's screenshots of a furnished Stardew house would answer both

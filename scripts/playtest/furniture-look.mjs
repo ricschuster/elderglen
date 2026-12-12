@@ -157,6 +157,34 @@ await p.screenshot({
     height: wallShot.h * 0.6,
   },
 });
+// F4: a parsnip on the round table, the player sat on the oak chair turned up.
+const sit = await p.evaluate((pl) => {
+  const f = window.__game.scene.getScene("farm");
+  const t = f.state.furniture.pieceAt("house", pl.table.x, pl.table.y);
+  if (t) t.item = "parsnip";
+  const c = pl.chair2;
+  if (c) f.sitDown({ x: c.x, y: c.y, facing: "up" });
+  f.render();
+  const cam = f.cameras.main;
+  const ts = f.map.tileSize;
+  cam.setZoom(2.5);
+  cam.centerOn(
+    (((t?.x ?? 0) + (c?.x ?? 0)) / 2 + 1) * ts,
+    (((t?.y ?? 0) + (c?.y ?? 0)) / 2 + 1) * ts,
+  );
+  const rect = document.querySelector("canvas").getBoundingClientRect();
+  return { x: rect.left, y: rect.top, w: rect.width, h: rect.height };
+}, r);
+await sleepMs(600);
+await p.screenshot({
+  path: "art-source/build/review/furniture-f4.png",
+  clip: {
+    x: sit.x + sit.w * 0.25,
+    y: sit.y + sit.h * 0.2,
+    width: sit.w * 0.5,
+    height: sit.h * 0.6,
+  },
+});
 console.log(
   `furniture-look: placed ${Object.keys(r)
     .filter((k) => r[k] && k !== "held" && k !== "map" && k !== "size")
