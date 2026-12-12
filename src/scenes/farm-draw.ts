@@ -268,6 +268,16 @@ export function drawGround(farm: FarmScene): void {
     farm.uiCamera.ignore(image);
     farm.sprites.push(image);
     if (!def.rug) standing(farm, image, Math.min(w * 16 - 2, 40));
+    // A table that shows an item: its icon centred on the top, just above the table (note 130 F4).
+    const shown = p.item && iconKey(p.item);
+    if (shown) {
+      const icon = farm.add
+        .image((p.x + w / 2) * ts, (p.y + d / 2) * ts - 2, shown)
+        .setOrigin(0.5, 0.5)
+        .setDepth(tileDepth(p.y + d - 1, ts) + 0.1);
+      farm.uiCamera.ignore(icon);
+      farm.sprites.push(icon);
+    }
   }
   // The lever of dangerous mode: a ladder-like post, red while the mode is on (placeholder art).
   for (const s of farm.map.services)

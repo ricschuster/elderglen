@@ -21,6 +21,9 @@ import {
   furnitureById,
   pickUpFurniture,
   placeFurniture,
+  putOnTable,
+  seatAt,
+  takeFromTable,
 } from "../src/core/furniture";
 import { HOUSE_MAP, renoArea, renoRefundProblem } from "../src/core/house";
 import { bedMoveProblem } from "../src/core/homes";
@@ -619,5 +622,93 @@ describe("wall pieces (note 130 F3)", () => {
     expect(back.furniture.blocks("house", wall.x, wall.y)).toBe(false);
     expect(pickUpFurniture(g, "house", wall.x, wall.y).ok).toBe(true);
     expect(g.furniture.at("house", wall.x, wall.y)).toBeUndefined();
+  });
+});
+
+describe("tables show an item and seats are sat on (note 130 F4)", () => {
+  const spot = (() => {
+    for (let y = 0; y < 44; y++)
+      for (let x = 0; x < 74; x++)
+        if (canStand(newGame(), room, "house", x, y, "round-table", 0))
+          return { x, y };
+    throw new Error("no table spot");
+  })();
+  const withTable = () => {
+    const g = newGame();
+    g.furniture.add("house", spot.x, spot.y, "round-table", 0);
+    return g;
+  };
+
+  it("puts an item on a 2 by 2 table from a non-anchor tile and takes it back", () => {
+    const g = withTable();
+    g.inventory.add("parsnip", 2);
+    expect(putOnTable(g, "house", spot.x + 1, spot.y + 1, "parsnip").ok).toBe(
+      true,
+    );
+    expect(g.inventory.count("parsnip")).toBe(1);
+    expect(g.furniture.pieceAt("house", spot.x, spot.y)?.item).toBe("parsnip");
+    expect(putOnTable(g, "house", spot.x, spot.y, "parsnip").ok).toBe(false);
+    expect(takeFromTable(g, "house", spot.x + 1, spot.y).ok).toBe(true);
+    expect(g.inventory.count("parsnip")).toBe(2);
+    expect(g.furniture.pieceAt("house", spot.x, spot.y)?.item).toBeUndefined();
+  });
+
+  it("refuses furniture and tools, and lifting a table that shows an item", () => {
+    const g = withTable();
+    g.inventory.add("oak-chair");
+    g.inventory.add("parsnip");
+    expect(putOnTable(g, "house", spot.x, spot.y, "oak-chair").ok).toBe(false);
+    expect(putOnTable(g, "house", spot.x, spot.y, "axe").ok).toBe(false);
+    putOnTable(g, "house", spot.x, spot.y, "parsnip");
+    expect(pickUpFurniture(g, "house", spot.x, spot.y).ok).toBe(false);
+    expect(g.furniture.has("round-table")).toBe(true);
+    takeFromTable(g, "house", spot.x, spot.y);
+    expect(pickUpFurniture(g, "house", spot.x, spot.y).ok).toBe(true);
+  });
+
+  it("keeps the item through a save, and drops an unknown one", () => {
+    const g = withTable();
+    g.inventory.add("parsnip");
+    putOnTable(g, "house", spot.x, spot.y, "parsnip");
+    const back = deserialize(serialize(g))!;
+    expect(back.furniture.pieceAt("house", spot.x, spot.y)?.item).toBe(
+      "parsnip",
+    );
+    const f = new Furniture();
+    f.load({
+      placed: [
+        { map: "house", ...spot, id: "round-table", item: "nonsense-item" },
+      ],
+      stash: [],
+    });
+    expect(f.pieceAt("house", spot.x, spot.y)?.item).toBeUndefined();
+  });
+
+  it("sends the item to the stash with a table that has no room", () => {
+    const g = withTable();
+    g.inventory.add("parsnip");
+    putOnTable(g, "house", spot.x, spot.y, "parsnip");
+    const rec = g.furniture.pieceAt("house", spot.x, spot.y)!;
+    rec.map = "house-1";
+    while (g.inventory.room("parsnip") > 0) g.inventory.add("wood", 99);
+    const wall = maps.get("house", 1);
+    g.furniture.removeRecord(rec);
+    g.furniture.add("house-1", 0, 0, "round-table", 0);
+    g.furniture.pieceAt("house-1", 0, 0)!.item = "parsnip";
+    carryFurniture(g, wall, "house");
+    expect(g.furniture.stash.sort()).toEqual(["parsnip", "round-table"]);
+    const back = deserialize(serialize(g))!;
+    expect(back.furniture.stash.sort()).toEqual(["parsnip", "round-table"]);
+  });
+
+  it("finds the seat tile and its facing from the turn", () => {
+    const g = newGame();
+    g.furniture.add("house", spot.x, spot.y, "oak-chair", 2);
+    expect(seatAt(g, "house", spot.x, spot.y)).toEqual({
+      x: spot.x,
+      y: spot.y,
+      facing: "up",
+    });
+    expect(seatAt(g, "house", spot.x + 1, spot.y)).toBeUndefined();
   });
 });

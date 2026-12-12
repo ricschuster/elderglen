@@ -99,6 +99,7 @@ export function evictToLostFound(
   for (const p of [...g.furniture.each(homeMap)]) {
     g.furniture.removeRecord(p);
     addLost(g, key, p.id, 1);
+    if (p.item) addLost(g, key, p.item, 1);
   }
 }
 

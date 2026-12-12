@@ -101,6 +101,7 @@ export function clearSpouseRoom(g: GameState): number {
       continue;
     g.furniture.removeRecord(f);
     if (store(f.id, 1) > 0) g.furniture.stash.push(f.id);
+    if (f.item && store(f.item, 1) > 0) g.furniture.stash.push(f.item);
     moved += 1;
   }
   for (const c of [...g.chests.each(HOUSE_MAP)]) {

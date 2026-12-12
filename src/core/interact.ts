@@ -30,6 +30,9 @@ import {
   footprintSize,
   pickUpFurniture,
   placeFurniture,
+  putOnTable,
+  seatAt,
+  takeFromTable,
 } from "./furniture";
 import { CELLAR_MAP, isHouseMap } from "./house";
 import {
@@ -310,6 +313,8 @@ export type ActionIntent =
   | { kind: "eat" }
   /** Scene-owned follow-ups: they move the player, run a minigame or read the scene's own state. */
   | { kind: "ride-cart"; id: string }
+  /** Sit on the seat at this tile, facing this way (the scene moves the player). */
+  | { kind: "sit"; x: number; y: number; facing: Facing }
   | { kind: "pier-keeper" }
   | { kind: "pier-float" }
   | { kind: "shrine" }
@@ -494,6 +499,17 @@ function actOn(
     if (furnitureById(piece)?.station === "workbench")
       return open("crafting", { bench: { mapId, x, y } });
     if (piece === CATALOGUE_ITEM) return open("catalogue");
+    const seat = seatAt(g, mapId, x, y);
+    if (seat) return { kind: "sit", ...seat };
+    const table = g.furniture.pieceAt(mapId, x, y);
+    if (furnitureById(piece)?.kind === "table" && table) {
+      if (table.item) return reported(takeFromTable(g, mapId, x, y));
+      if (held.kind === "item" && !furnitureById(held.id)) {
+        const put = putOnTable(g, mapId, x, y, held.id);
+        if (put.ok || put.reason !== "that cannot go on a table")
+          return reported(put);
+      }
+    }
     if (piece) return reported(pickUpFurniture(g, mapId, x, y));
   }
   const pond = isFarmMap(mapId) ? pondCovering(g, x, y) : undefined;

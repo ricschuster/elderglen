@@ -616,6 +616,8 @@ export class FarmScene extends Phaser.Scene {
   private wheelDelta = 0;
   /** Tap-to-move (note 27): the route still to walk, and what to do at the end. */
   tapPath: Vec[] = [];
+  /** Sitting on a seat (not saved): the seat tile and the tile sat down from. */
+  sitting?: { seat: Vec; from: Vec };
   /** A tapped spot in the world the sling shoots at, for a moment. */
   scheme: TouchScheme = DEFAULT_SCHEME;
   tapShot?: { x: number; y: number; until: number };
@@ -1311,7 +1313,8 @@ export class FarmScene extends Phaser.Scene {
     // A push on the stick overrides a tap route (tap and stick schemes).
     if (stick.x !== 0 || stick.y !== 0) cancelTap(this);
     const walking = !marching && this.tapPath.length > 0;
-    const v = marching ? { x: 0, y: 0 } : walking ? tapVector(this, dt) : stick;
+    let v = marching ? { x: 0, y: 0 } : walking ? tapVector(this, dt) : stick;
+    if (this.sitting) v = this.sitStep(v);
     updateAttack(this, parts);
     if (!walking && (v.x !== 0 || v.y !== 0)) cancelTap(this);
     // A diagonal walk shows the side view (owner, 2026-12-04).
@@ -1394,7 +1397,10 @@ export class FarmScene extends Phaser.Scene {
     this.bodyName = frame.name;
     if (this.player.frame.name !== frame.name) this.player.setFrame(frame.name);
     this.player
-      .setPosition(this.pos.x, this.pos.y - (riding ? RIDER_LIFT : 0))
+      .setPosition(
+        this.pos.x,
+        this.pos.y - (riding ? RIDER_LIFT : 0) + (this.sitting ? 3 : 0),
+      )
       .setDepth(depth);
     this.hat.setDepth(depth);
     this.playerShadow?.place(this.pos.x, this.pos.y, this.player.visible);
@@ -1445,6 +1451,31 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /** The held furniture piece in a house, if any. */
+  /** Sit on a seat: move onto its tile (the seat blocks walking, so no block check), face its way. */
+  private sitDown(seat: { x: number; y: number; facing: Facing }): void {
+    const ts = this.map.tileSize;
+    const from = tileOf(this.pos, PLAYER, ts);
+    cancelTap(this);
+    this.sitting = { seat: { x: seat.x, y: seat.y }, from };
+    this.pos = { x: (seat.x + 0.5) * ts, y: (seat.y + 1) * ts - 2 };
+    this.facing = seat.facing;
+  }
+
+  /** While sitting any move input stands up: one tile that way if free, else back where they sat down from. */
+  private sitStep(v: Vec): Vec {
+    const sit = this.sitting!;
+    if (v.x === 0 && v.y === 0) return v;
+    const ts = this.map.tileSize;
+    const dx = Math.abs(v.x) >= Math.abs(v.y) ? Math.sign(v.x) : 0;
+    const dy = dx === 0 ? Math.sign(v.y) : 0;
+    let to = { x: sit.seat.x + dx, y: sit.seat.y + dy };
+    if (this.tileBlocked(to.x, to.y)) to = sit.from;
+    this.pos = { x: (to.x + 0.5) * ts, y: (to.y + 1) * ts - 2 };
+    this.sitting = undefined;
+    cancelTap(this);
+    return { x: 0, y: 0 };
+  }
+
   private heldPiece() {
     if (!isHouseMap(this.mapId)) return undefined;
     const held = heldAt(this.state, this.selected);
@@ -3221,6 +3252,8 @@ export class FarmScene extends Phaser.Scene {
         return this.eatHeld();
       case "ride-cart":
         return this.rideCart(intent.id);
+      case "sit":
+        return this.sitDown(intent);
       case "pier-keeper":
         return pierKeeper(this);
       case "pier-float":

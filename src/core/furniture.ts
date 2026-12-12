@@ -2,7 +2,10 @@ import furnitureData from "../content/furniture.json";
 import type { Outcome } from "./actions";
 import { HOUSE_LAYOUT, isHouseMap, legacyHouseTile } from "./house";
 import type { FarmMap } from "./map";
+import { itemById } from "./items";
 import type { Facing } from "./movement";
+import { splitQuality } from "./quality";
+import { isToolId } from "./toolitems";
 import type { GameState } from "./save";
 
 /**
@@ -57,6 +60,8 @@ export interface PlacedFurniture {
   id: string;
   /** Quarter turns, 1 to 3; omitted at 0 so older saves read the same. */
   rot?: number;
+  /** The backpack item shown on a table, if any (note 130, ruling 8). */
+  item?: string;
 }
 
 export interface Tile {
@@ -122,6 +127,13 @@ export const TURN_FACING: readonly Facing[] = ["down", "left", "up", "right"];
 export function nextTurn(def: FurnitureDef | undefined, rot: number): number {
   const n = Math.max(def?.turns ?? 0, 1);
   return (rot + 1) % n;
+}
+
+/** True for an item id a table may show: a known item that is not furniture or a tool. */
+function validShown(id: string): boolean {
+  return (
+    !!itemById(splitQuality(id).base) && !furnitureById(id) && !isToolId(id)
+  );
 }
 
 const key = (map: string, x: number, y: number) => `${map}:${x},${y}`;
@@ -193,10 +205,23 @@ export class Furniture {
         const rot = canTurnTo(furnitureById(p.id), p.rot ?? 0)
           ? (p.rot ?? 0)
           : 0;
-        if (!this.add(at.map, at.x, at.y, p.id, rot)) this.stash.push(p.id);
+        const shown =
+          typeof p.item === "string" && validShown(p.item) ? p.item : undefined;
+        if (!this.add(at.map, at.x, at.y, p.id, rot)) {
+          this.stash.push(p.id);
+          if (shown) this.stash.push(shown);
+        } else if (shown && furnitureById(p.id)?.kind === "table") {
+          this.recordAt(at.map, at.x, at.y)!.item = shown;
+        } else if (shown) this.stash.push(shown);
       }
+    // The stash holds furniture and the items that sat on a table that had to move.
     if (Array.isArray(data.stash))
-      this.stash.push(...data.stash.filter((id) => furnitureById(id)));
+      this.stash.push(
+        ...data.stash.filter(
+          (id) =>
+            typeof id === "string" && (furnitureById(id) || validShown(id)),
+        ),
+      );
   }
 
   *each(map: string): Generator<PlacedFurniture> {
@@ -364,10 +389,69 @@ export function pickUpFurniture(
     )
   )
     return fail("clear the rug first");
+  if (rec.item) return fail("take the item off first");
   if (g.inventory.room(rec.id) < 1) return fail("backpack full");
   g.furniture.removeRecord(rec);
   g.inventory.add(rec.id);
   return { ok: true, item: rec.id };
+}
+
+/** The table covering a tile, if the piece there is a table. */
+function tableAt(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+): PlacedFurniture | undefined {
+  const rec = g.furniture.pieceAt(mapId, x, y);
+  return furnitureById(rec?.id)?.kind === "table" ? rec : undefined;
+}
+
+/** Put one of a held plain item on the table covering a tile, if the table shows nothing. */
+export function putOnTable(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+  id: string,
+): Outcome {
+  const t = tableAt(g, mapId, x, y);
+  if (!t) return fail("no table here");
+  if (!validShown(id)) return fail("that cannot go on a table");
+  if (t.item) return fail("the table is taken");
+  if (g.inventory.count(id) < 1) return fail("nothing to put down");
+  g.inventory.remove(id);
+  t.item = id;
+  return { ok: true };
+}
+
+/** Take the item off the table covering a tile into the backpack. */
+export function takeFromTable(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+): Outcome {
+  const t = tableAt(g, mapId, x, y);
+  if (!t?.item) return fail("nothing on the table");
+  if (g.inventory.room(t.item) < 1) return fail("backpack full");
+  const id = t.item;
+  g.inventory.add(id);
+  delete t.item;
+  return { ok: true, item: id };
+}
+
+/** The seat a faced tile belongs to: its tile and the way it faces (from the turn), or undefined if not a seat. */
+export function seatAt(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+): { x: number; y: number; facing: Facing } | undefined {
+  const rec = g.furniture.pieceAt(mapId, x, y);
+  const kind = furnitureById(rec?.id)?.kind;
+  if (!rec || (kind !== "chair" && kind !== "seat")) return undefined;
+  return { x, y, facing: TURN_FACING[(rec.rot ?? 0) % 4] ?? "down" };
 }
 
 /**
@@ -382,9 +466,13 @@ export function carryFurniture(
 ): void {
   for (const p of g.furniture.elsewhere(mapId)) {
     g.furniture.removeRecord(p);
-    if (canStand(g, map, mapId, p.x, p.y, p.id, p.rot ?? 0))
+    if (canStand(g, map, mapId, p.x, p.y, p.id, p.rot ?? 0)) {
       g.furniture.add(mapId, p.x, p.y, p.id, p.rot ?? 0);
-    else g.furniture.stash.push(p.id);
+      if (p.item) g.furniture.pieceAt(mapId, p.x, p.y)!.item = p.item;
+    } else {
+      g.furniture.stash.push(p.id);
+      if (p.item) g.furniture.stash.push(p.item);
+    }
   }
   g.furniture.stash = g.furniture.stash.filter((id) => !g.inventory.add(id));
 }
