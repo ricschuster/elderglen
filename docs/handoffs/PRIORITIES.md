@@ -41,8 +41,8 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
    map float arrays.
 8. **Night lights look: designed 2026-12-12** (note 129, from the owner's Stardew night shots): a light
    map with a blue shift that deepens to 02:00, pools that lift the dark with a warm centre, a halo on
-   lamps, lamps unlit by day, campfires and braziers lit by hand. Next: the night colour mock, then the build.
-Next: the night colour mock (item 8), creatures and ponds (item 6), or the farm home design
+   lamps, lamps unlit by day, campfires and braziers lit by hand; night colour F (wine lean) and Stardew size pools from the mocks. Next: the build.
+Next: the night lights build (item 8), creatures and ponds (item 6), or the farm home design
 questions. The season polish is parked in `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
