@@ -6104,3 +6104,14 @@ left limb's join to the trunk is thin; stage 2's right clump top is ragged but b
 left tuft and low leaf touch; trunk flecks could be rhythmically placed.
 
 Review: `art-source/build/review/yt3-apricot.png` (the same sheet as YT2's).
+
+**Owner look on YT2b (2026-12-12):** the apple stages approved as stages ("look good and
+work"), except the leaves: on stages 1 and 2 they are too big. Ruling: young stage leaves are
+the size of stage 3's (the grown tree's leaf library) or smaller, drawn as single hand placed
+leaves (the grown trees' FT1d hand drawn leaf pass), for every species.
+
+**Coordinator's look on YT3 (2026-12-12):** the apricot stage 0 leaves grew past YT1 (14 px
+wide), the stage 1 and 2 leaves read as a grid of square tiles, and the stage 3 trunk is a thick
+straight post where the grown apricot forks low into slender limbs. Next: YT2c, a hand drawn
+small leaf pass on apple 1 and 2 and apricot 0 to 2 (Opus: it sets the small leaf method after a
+Sonnet miss); then YT3b, the apricot stage 3 wood and the apricot shape pass.
