@@ -5678,3 +5678,30 @@ taper to single pixels. `-wood` and `-mass` rebuilt. Review: `ft7f-apple-winter.
 **Owner look (2026-12-11d):** the apple winter tree approved after FT7f. The method for the other
 species: start from the leafy tree with its leaves removed and grow its own limb stubs on in the
 same wood (width, light bark tones, outline), not thin dark branches (FT7 to FT7c, dropped).
+
+## Package FT8 (2026-12-12): apricot winter tree
+
+The apricot's own bare tree by the approved apple method (FT7e, FT7f).
+
+**Method:** `plants/apricot.png` with the leaves stripped; every bark pixel from row 42 down
+kept exactly, and the middle and right stubs from row 38 (where they show below the leaves).
+The three stubs (left, middle, right, each 4 px with the closed bark 0 outline) grow on from a
+scratch script of hand placed strokes (not kept): 4 px, then 3 px (bark 3, 4, 0), 2 px (bark
+3 or 4 over bark 1) and 1 px bark 1 tips at the rim. The left limb leans out to the low left
+lobe, the right limb out to the right lobe, the middle leader leans right as the summer glimpse
+does and forks into the top lobe; the small right stub at row 46 grows into a low lateral. Then
+two px rounds at 8x: a clean 1 px droop and limb outline at the low left lateral, a tidier twig
+off the right outer branch, a tip into the low left gap, flat 2 px tops tapered to single
+pixels, doubled diagonal tips made single.
+
+**Files:** `plants/apricot-winter.png` (48x80, anchor as the apple), `apricot-winter-mass.png`
+(the 1 px tips, leaf 4 mask) and `apricot-winter-wood.png` (the rest).
+
+**Judgement calls:** the stubs are 4 px, not the apple's 6 and 4, so the apricot is lighter in
+limb than the bare apple, as its summer tree is. The kept stub pixels keep their bark 1 left
+edges (leaf shade in summer). Tips fill the apricot's outline: the narrower top lobe, the
+wide low sides, the empty top right corner left empty.
+
+Review: `art-source/build/review/ft8-apricot-winter.png` (`review_ft1.py --winter --species
+apricot`), strip `ft8-apricot-strip.png` (apple and apricot winter beside the four leafy trees,
+4x and 1x).
