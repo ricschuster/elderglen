@@ -5674,3 +5674,7 @@ reach rows 1 and 2, lengths varied. Two short twigs (2 px body, 1 px tip) grow i
 gap, one off the right limb and one off the left stub. The right side Y and the flat 2 px caps
 taper to single pixels. `-wood` and `-mass` rebuilt. Review: `ft7f-apple-winter.png`, strip
 `ft7f-apple-strip.png`.
+
+**Owner look (2026-12-11d):** the apple winter tree approved after FT7f. The method for the other
+species: start from the leafy tree with its leaves removed and grow its own limb stubs on in the
+same wood (width, light bark tones, outline), not thin dark branches (FT7 to FT7c, dropped).
