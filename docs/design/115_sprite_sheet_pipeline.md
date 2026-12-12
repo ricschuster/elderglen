@@ -5738,3 +5738,37 @@ cherry`), strip `ft9-cherry-strip.png` (apple, apricot and cherry winter beside 
 cherry, 4x and 1x).
 
 **Owner look (2026-12-12):** the cherry winter tree approved as drawn.
+
+## Package FT10 (2026-12-12): peach winter tree
+
+The peach's own bare tree by the approved method (FT7e, FT7f, FT8, FT9).
+
+**Method:** `plants/peach.png` (the plain leafy tree; `peach-summer.png` is its deeper green
+recolour, the fruit is an overlay) with the leaves stripped; every visible bark pixel kept
+exactly (all from row 47 down), and the three stubs' hidden wood under the summer leaves (rows
+44 to 55) filled from `peach-wood.png` with the outer edges closed in bark 0. The stubs grow on
+from a scratch script of hand placed strokes (not kept): the left and right limbs at 5 px
+(bark 0, 4, 4, 3, 0) to 4 px, the leader at 4 px, then 3 px (bark 3, 4, 0) and 2 px (bark 4
+over bark 1), 1 px bark 1 tips at the rim. Low and wide: the left limb forks at row 41 into an
+outer lateral to the left edge, a rising branch up the left shoulder and an inner branch to the
+top left; the leader splits three ways at row 40 (left, centre to the top, right); the right
+limb forks at row 42 into an outer lateral, a rising branch to the right top and a twig; a
+droop off each outer limb into the low lobes. Then two px rounds at 8x: the striped three way
+fork base of the leader made one solid flare (bark 3 and 4, shade side 2 and 0), the doubled
+2 px strands at the left and right forks and at the top right single, the crossing tips at
+the right edge and the low left droop untangled into one Y each, flat 1 px tip runs leaning
+out, a lost lit pixel on the leader's left fork restored.
+
+**Files:** `plants/peach-winter.png` (48x80, anchor as the apple), `peach-winter-mass.png`
+(the 1 px tips, leaf 4 mask) and `peach-winter-wood.png` (the rest).
+
+**Judgement calls:** the peach's stubs are 5, 4 and 5 px, so its limbs are a little heavier
+than the cherry's and lighter than the apple's, and the bare crown spreads from a low vase
+fork as the leafy one does. Tips fill the whole outline, the top to row 13 and both wings to
+the edges; the lower middle between the limbs stays open (the summer crown's underside). The
+`--winter` review labels `peach.png` "summer", but for the peach that file is the spring
+picture (its summer is `peach-summer.png`); the script is unchanged.
+
+Review: `art-source/build/review/ft10-peach-winter.png` (`review_ft1.py --winter --species
+peach`), strip `ft10-peach-strip.png` (apple, apricot, cherry and peach winter beside the leafy
+peach, 4x and 1x).
