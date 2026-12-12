@@ -25,10 +25,13 @@ Method:
   not needed here). A 3 px branch is bark 4, 3, 1 across (lit upper left), 2 px bark 3, 1,
   a 1 px twig bark 2.
 
-Deterministic (fixed seed). A px shape pass (FT7b) follows; then the PNGs are the source.
-It refuses to write over plants/apple-winter.png unless --force; --out <dir> writes a trial.
+Deterministic (fixed seed).
 
-    python3 art-source/plants/apple-winter-seed.py [--force] [--out dir]
+FROZEN (2026-12-11, FT7b): plants/apple-winter.png and its -wood and -mass layers are now the
+source. The shape pass redrew the crown above row 51 by hand (four bold limbs forking into
+outlined branches, short tips only at the rim), so this script no longer makes them. It
+refuses to write into plants/ at all; to try a change, give another folder:
+    python3 art-source/plants/apple-winter-seed.py --out /tmp/apple-test
 """
 import os
 import sys
@@ -41,9 +44,8 @@ sys.path.insert(0, os.path.join(A, "objects"))
 from bare_tree import Bare, px  # noqa: E402
 
 OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else HERE
-if (os.path.abspath(OUT) == HERE and os.path.exists(os.path.join(HERE, "apple-winter.png"))
-        and "--force" not in sys.argv):
-    sys.exit("plants/apple-winter.png exists; --force to rewrite it, --out <dir> for a trial")
+if os.path.abspath(OUT) == HERE:
+    sys.exit("frozen: plants/apple-winter.png has hand edits (FT7b); give --out <another dir>")
 os.makedirs(OUT, exist_ok=True)
 
 B = px.NAMES.index("bark 0")
