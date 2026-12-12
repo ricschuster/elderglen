@@ -4,7 +4,6 @@ import rodData from "../content/rods.json";
 import tableData from "../content/fish-tables.json";
 import marketPier from "../content/market-pier.json";
 import { dateOf, type Season } from "./calendar";
-import { NIGHTFALL } from "./clock";
 import { QUALITIES, withQuality, type Quality } from "./quality";
 import { harvestXp } from "./skills";
 import type { WaterKind } from "./map";
@@ -134,8 +133,16 @@ export type TimeSlot = "dawn" | "day" | "dusk" | "night";
 export const DAWN_END = 8 * 60;
 export const DUSK_LENGTH = 120;
 
+/** When the fishing night begins, by season: the old 8 pm, 8 pm, 7 pm, 6 pm, kept apart from the sky's `NIGHTFALL`. */
+export const FISH_NIGHTFALL: Record<string, number> = {
+  spring: 20 * 60,
+  summer: 20 * 60,
+  fall: 19 * 60,
+  winter: 18 * 60,
+};
+
 export function timeSlot(season: Season, minutes: number): TimeSlot {
-  const fall = NIGHTFALL[season] ?? NIGHTFALL.spring!;
+  const fall = FISH_NIGHTFALL[season] ?? FISH_NIGHTFALL.spring!;
   if (minutes >= fall) return "night";
   if (minutes >= fall - DUSK_LENGTH) return "dusk";
   if (minutes < DAWN_END) return "dawn";
