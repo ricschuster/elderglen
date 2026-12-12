@@ -4,13 +4,15 @@ three fires, as siblings of their lit stills.
 Each unlit picture starts as the lit still (`tall/<lit name>.png`) and only the lit pixels change;
 the body, outline, size and anchor stay. Lamps and lanterns: the glass goes dark and cool (silver
 and glass steps, one pale highlight). Fires: no flame, charred logs in the campfire's stone ring,
-dark coals and grey ash in each brazier's bowl. A shape pass by a separate agent follows.
+dark coals and grey ash in each brazier's bowl. The shape pass (NL4b) hand-edited the campfire and
+both braziers: the seed is FROZEN, the PNGs are the source.
 
     python3 art-source/decor/hand_unlit.py [--review]
 
-Writes `tall/<lit name>-unlit.png` and appends the cells to `art/placed/placed-decor-tall.png`
-and `.json` under the name `<lit name>-unlit` (the key `lightUnlitKey(id)` in `src/scenes/art.ts`).
-Safe to rerun: an existing name keeps its cell. `--review` writes `build/review/nl4-unlit.png`.
+First run wrote `tall/<lit name>-unlit.png`; it now refuses to overwrite them. `--review` reads the
+edited PNGs, re-pastes their cells into `art/placed/placed-decor-tall.png` and `.json` under the
+name `<lit name>-unlit` (the key `lightUnlitKey(id)` in `src/scenes/art.ts`), and writes
+`build/review/nl4b-unlit.png`.
 """
 import json
 import os
@@ -25,7 +27,7 @@ import hand_id3 as h3  # noqa: E402
 
 dt, px = h3.dt, h3.px
 I = dt.I
-REVIEW = os.path.join(dt.ROOT, "art-source", "build", "review", "nl4-unlit.png")
+REVIEW = os.path.join(dt.ROOT, "art-source", "build", "review", "nl4b-unlit.png")
 
 S1, S2, G0, G1 = I("silver", 1), I("silver", 2), I("glass", 0), I("glass", 1)
 
@@ -162,11 +164,18 @@ def review(built):
 
 
 def main():
-    built = build()
-    for name, a in built.items():
-        px.write_indexed(a, os.path.join(h3.TALL, name + "-unlit.png"))
+    files = {n: os.path.join(h3.TALL, n + "-unlit.png") for n in PIECES}
+    if any(os.path.exists(f) for f in files.values()):
+        if "--review" not in sys.argv:
+            sys.exit("frozen: the -unlit.png files are the source now (shape pass NL4b); "
+                     "use --review to re-paste and review them")
+        built = {n: np.array(Image.open(f)) for n, f in files.items()}
+    else:
+        built = build()
+        for name, a in built.items():
+            px.write_indexed(a, files[name])
     paste(built)
-    print("wrote", len(built), "unlit pictures")
+    print("pasted", len(built), "unlit pictures")
     if "--review" in sys.argv:
         review(built)
         print("review", REVIEW)
