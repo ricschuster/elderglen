@@ -67,6 +67,17 @@ export function fruitTreeGrownKey(
   return `tree-fruit-${id}-grown-${season}`;
 }
 
+/**
+ * The sheet key of a young fruit tree at a growth stage 0 to 3 (package YT8). One look all
+ * year, so the key follows the season only because every season's sheet holds the picture.
+ */
+export const fruitTreeYoungKey = (
+  id: string,
+  stage: number,
+  season: Season,
+): string =>
+  `tree-fruit-${id}-young-${Math.max(0, Math.min(stage, 3))}-${season}`;
+
 /** The sheet key of one fruit hanging on a grown tree. */
 export const fruitOnKey = (id: string, season: Season): string =>
   `fruit-on-${id}-${season}`;

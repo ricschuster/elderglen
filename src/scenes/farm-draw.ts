@@ -27,6 +27,7 @@ import {
   fruitOnKey,
   fruitSpots,
   fruitTreeGrownKey,
+  fruitTreeYoungKey,
   teaBushKey,
 } from "../core/fruittreeart";
 import { potLook, potsOf } from "../core/gardenpot";
@@ -550,20 +551,29 @@ export function drawSoil(
   const here = farm.store;
   for (const s of here.sprinklers.each()) put(s.x, s.y, sprinklerKey(s.id));
   // The drawn fruit trees and tea bushes (package TS1) in the season's look; the placeholders
-  // draw where a sheet gave none (young stages, "Glimpse art off"). The greenhouse has no
+  // draw where a sheet gave none ("Glimpse art off"). The greenhouse has no
   // winter, so its trees and bushes draw in summer.
   const season = fruitArtSeason(farm);
   for (const t of here.fruitTrees.each()) {
     const stage = fruitStageOf(t.age);
     const key =
-      season && stage === 4 && fruitTreeGrownKey(t.id, season, t.fruit);
-    if (key && farm.textures.exists(key)) {
-      // The grown tree's ground shadow is the wild trees' (owner, 2026-12-12).
+      season &&
+      (stage === 4
+        ? fruitTreeGrownKey(t.id, season, t.fruit)
+        : fruitTreeYoungKey(t.id, stage, season));
+    if (season && key && farm.textures.exists(key)) {
       const tree = put(t.x, t.y, key);
+      if (stage < 3) {
+        // The small young stages keep the foot shadow (foot 8 for the sprout, 10 after).
+        standing(farm, tree, stage === 0 ? 8 : 10);
+        continue;
+      }
+      // The big young crown and the grown tree cast the wild trees' ground shadow (owner,
+      // 2026-12-12). Young trees never show fruit.
       const base = trunkBase(tree, key);
       groundShadow(farm, base.x, base.y, "tree", tree.displayWidth);
       const fruit = fruitOnKey(t.id, season);
-      if (farm.textures.exists(fruit)) {
+      if (stage === 4 && farm.textures.exists(fruit)) {
         const ts = farm.map.tileSize;
         const left = (t.x + 0.5) * ts - tree.width / 2;
         const top = (t.y + 1) * ts - tree.height;
