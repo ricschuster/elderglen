@@ -5905,8 +5905,9 @@ anchored at the picture's top left) and `art/objects/tea-bush-<season>` the four
 `tea-bush-<0|1|2|bearing>-<season>` (16 by 32, foot anchor).
 
 **Draw:** `src/core/fruittreeart.ts` (pure, tested) gives the keys and the fruit spots from
-`review_ft1.py`. A stage 4 fruit tree draws its species picture for the season with the foot
-shadow as before, and one fruit sprite per `t.fruit` at the spots in order. An orange with fruit
+`review_ft1.py`. A stage 4 fruit tree draws its species picture for the season with the wild
+trees' wide soft ground shadow (owner, 2026-12-12, after the first look showed the
+placeholder's 10 px foot shadow too small under a 48 px crown), and one fruit sprite per `t.fruit` at the spots in order. An orange with fruit
 in summer takes the plain key (FT4). The tea bush draws `tea-bush-<stage>` untinted, the
 bearing look when grown with leaves to pick; pots too (`potLook` now carries `leaves`).
 Touch registration, blocking and the tree's touch area are unchanged. Where a sheet is missing
@@ -5920,3 +5921,7 @@ whenever `t.fruit > 0`, in any season.
 **Follow-ups:** finished young stages 0 to 3 (the `fruit-tree-<n>` placeholders still draw);
 gust sway for fruit trees (parts plus fruit following the crown); a mass layer for
 `peach-summer`.
+
+Review: `art-source/build/review/ts1-in-game.png` and `ts1-in-game-winter.png` (the six
+grown trees with three fruit each and the four tea bush stages on the farm; fruit forced on in
+winter for the look).

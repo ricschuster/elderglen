@@ -442,6 +442,26 @@ function touchOf(farm: FarmScene): TouchMotion | undefined {
   return isFarmMap(farm.mapId) && glimpseShadows(farm) ? farm.touch : undefined;
 }
 
+/** A tree's or stump's soft ground shadow under the trunk base (x, y), as the wild trees have. */
+function groundShadow(
+  farm: FarmScene,
+  x: number,
+  y: number,
+  size: ShadowSize,
+  crownWidth?: number,
+): Phaser.GameObjects.Image {
+  const image = farm.add
+    .image(
+      x,
+      y + SHADOW_DROP,
+      footShadowKey(farm, size, crownWidth, { x, y: y + SHADOW_DROP }),
+    )
+    .setDepth(DEPTH.decal);
+  farm.uiCamera.ignore(image);
+  farm.sprites.push(image);
+  return image;
+}
+
 /** The rules' stage drawn as a sapling (step 12.9); from it on a young tree has a foot shadow. */
 const SAPLING_STAGE = 3;
 
@@ -538,7 +558,10 @@ export function drawSoil(
     const key =
       season && stage === 4 && fruitTreeGrownKey(t.id, season, t.fruit);
     if (key && farm.textures.exists(key)) {
-      const tree = standing(farm, put(t.x, t.y, key), 10);
+      // The grown tree's ground shadow is the wild trees' (owner, 2026-12-12).
+      const tree = put(t.x, t.y, key);
+      const base = trunkBase(tree, key);
+      groundShadow(farm, base.x, base.y, "tree", tree.displayWidth);
       const fruit = fruitOnKey(t.id, season);
       if (farm.textures.exists(fruit)) {
         const ts = farm.map.tileSize;
@@ -666,18 +689,7 @@ export function drawWorld(
     y: number,
     size: ShadowSize,
     crownWidth?: number,
-  ) => {
-    const image = farm.add
-      .image(
-        x,
-        y + SHADOW_DROP,
-        footShadowKey(farm, size, crownWidth, { x, y: y + SHADOW_DROP }),
-      )
-      .setDepth(DEPTH.decal);
-    farm.uiCamera.ignore(image);
-    farm.sprites.push(image);
-    return image;
-  };
+  ) => groundShadow(farm, x, y, size, crownWidth);
   const wood = woodLooks(farm);
   for (const t of farm.state.trees.each()) {
     const big = bigTreeKey(farm, t);
