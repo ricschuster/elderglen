@@ -5572,8 +5572,8 @@ on purpose.
 - **Own winter tree per species:** built from that species' finished trunk and limbs (its
   `-wood.png`), with bare branches forking up to fill its own crown outline, so the bare apple is
   round, the peach low and wide, the pomegranate a short three stem shrub.
-- **Orange stays leafy:** a darker, duller winter crown, no fruit and no blossom. The other five
-  go bare.
+- **All six go bare (owner, 2026-12-12):** the orange too, by the same method; this replaces
+  the earlier "orange stays leafy" ruling (a darker, duller winter crown).
 - **Fully bare:** no dead leaves hanging on (Stardew), no snow (PT1).
 - **Order:** the apple first (structure, then a shape pass), the owner's look, then the other
   species in batches by the approved method.
