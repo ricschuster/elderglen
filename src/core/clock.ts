@@ -44,16 +44,6 @@ export const NIGHTFALL: Record<string, number> = {
   winter: 16 * 60,
 };
 
-/** Minutes over which `darkness` (audio, windows, lamps) fades in from the fade start. */
-export const DUSK_MINUTES = 90;
-
-/** How dark it is outdoors, 0 (day) to 1 (full night), fading in from an hour before nightfall. */
-export function darkness(season: string, minutes: number): number {
-  const fall = NIGHTFALL[season] ?? NIGHTFALL.spring!;
-  const start = fall - 60;
-  return Math.min(Math.max((minutes - start) / DUSK_MINUTES, 0), 1);
-}
-
 /** Night colour at full night: red, green and blue keep this much of day (note 129, ruling 3, F wine lean). Placeholders. */
 export const NIGHT_MULT: readonly [number, number, number] = [0.13, 0.09, 0.3];
 
@@ -103,6 +93,34 @@ export const LAMPS_ON_DEPTH = 0.1;
 
 /** Window patches keep this share of their strength while it rains (placeholder, N3): the day is grey. */
 export const WINDOW_RAIN = 0.4;
+
+/** Night depth from which the music turns to its night track (note 129, ruling 10; placeholder). */
+export const MUSIC_NIGHT_DEPTH = 0.5;
+
+/** Night depth where the cottage windows start to glow and where they glow fully (ruling 10; placeholders). */
+export const WINDOWS_LIT_DEPTH = { from: 0.05, full: 0.3 } as const;
+
+/** Night depth from which the pet goes in for the night (ruling 10; placeholder). */
+export const PET_IN_DEPTH = 0.3;
+
+/**
+ * The first whole minute at which `nightDepth` reaches `depth` (0 to 1) in a season: the inverse
+ * of the smoothstep, for callers that need a clock time (the pet's arrival cut-off).
+ */
+export function depthMinute(season: string, depth: number): number {
+  const fall = NIGHTFALL[season] ?? NIGHTFALL.spring!;
+  const d = Math.min(Math.max(depth, 0), 1);
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2;
+    if (mid * mid * (3 - 2 * mid) < d) lo = mid;
+    else hi = mid;
+  }
+  let m = Math.ceil(fall - 60 + hi * FULL_DARK_MINUTES - 1e-9);
+  while (nightDepth(season, m) < d) m++;
+  return m;
+}
 
 /** True when outdoor lamps burn: the night is `LAMPS_ON_DEPTH` deep. */
 export const lampsLit = (season: string, minutes: number): boolean =>

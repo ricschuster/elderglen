@@ -1159,7 +1159,9 @@ Built numbers (`src/core/clock.ts`), all placeholders:
 
 - Fade start 18:00 spring and summer, 17:00 fall, 15:00 winter (`NIGHTFALL` is an hour later).
   `nightDepth` eases to 1 over 285 minutes from the start, then holds flat to 02:00.
-  `darkness()` (audio, windows, lamps) fades over 90 minutes from the same start.
+  Music, windows, lamps and the pet all key on `nightDepth` (note 129 ruling 10): music night from 0.5
+  (`MUSIC_NIGHT_DEPTH`), windows glow from 0.05 to full at 0.3 (`WINDOWS_LIT_DEPTH`), the pet goes in at
+  0.3 (`PET_IN_DEPTH`). `depthMinute(season, depth)` gives the clock time. Placeholders.
 - Night colour at full night (red, green, blue of day): clear 0.13, 0.09, 0.30; rain 0.18, 0.22,
   0.32 (`NIGHT_MULT_RAIN`); indoors 0.37, 0.10, 1.0 (`NIGHT_MULT_INDOORS`). Mines depth 0.55.
 - Indoors: 0 until the fade start, straight rise to 1 over 120 minutes, then flat.

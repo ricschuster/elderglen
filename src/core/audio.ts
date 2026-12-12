@@ -10,7 +10,7 @@ import { GEODE_KINDS } from "./geodes";
 import { isOre } from "./ore";
 import type { Season } from "./calendar";
 import type { Weather } from "./weather";
-import { darkness } from "./clock";
+import { MUSIC_NIGHT_DEPTH, nightDepth } from "./clock";
 import { festivalDayToday, festivalOfMap } from "./festivals";
 import { marketOpen } from "./nightmarket";
 import { MIXED_SEED } from "./weeds";
@@ -229,8 +229,6 @@ export function festivalForAudio(
   return undefined;
 }
 
-const NIGHT_DARK = 0.6;
-
 /** The music slot for a situation. First match wins: scene, festival, place, then night, rain, season. */
 export function chooseMusic(info: AudioInfo): string {
   const sceneMusic = (rules.sceneMusic as Record<string, string>)[info.scene];
@@ -239,7 +237,8 @@ export function chooseMusic(info: AudioInfo): string {
   if (info.festival) return "festival";
   const cls = areaOf(info.mapId, info.floor);
   if (cls.music !== "season") return cls.music;
-  if (darkness(info.season, info.minutes) >= NIGHT_DARK) return "night";
+  if (nightDepth(info.season, info.minutes) >= MUSIC_NIGHT_DEPTH)
+    return "night";
   if (info.weather === "rainy" || info.weather === "stormy") return "rain";
   return info.season === "fall" ? "fall" : info.season;
 }
@@ -256,7 +255,7 @@ export function chooseAmbient(info: AudioInfo): AmbientLayer[] {
   const L = rules.ambientLevels;
   const out: AmbientLayer[] = [];
   const raining = info.weather === "rainy" || info.weather === "stormy";
-  const night = darkness(info.season, info.minutes) >= NIGHT_DARK;
+  const night = nightDepth(info.season, info.minutes) >= MUSIC_NIGHT_DEPTH;
   if (cls.outdoors) {
     if (!raining && !night && info.season !== "winter")
       out.push({ id: "birds", level: L.birds });

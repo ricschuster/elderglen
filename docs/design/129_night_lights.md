@@ -83,6 +83,12 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    were measured against its rainy day. Indoors and the mines take no rain cast. Chosen from
    `rain-day-mock.png` (our farm at none, half and Stardew strength). Considered: half
    strength; no tint by day. Built (see Built).
+10. **One dark reference for the sky, music, windows and pet** (owner, 2026-12-12). Music,
+    cottage windows, lamps and pets switch at set points on the sky's darkness (`nightDepth`), so
+    they move with season and the new curve. Fishing keeps its own times (`FISH_NIGHTFALL`) so
+    fish odds do not change. Indoors keeps `darknessIndoors` for the room's own light (note 131).
+    Considered: fixed clock times per season (Stardew, not checked); leaving the separate clocks.
+    Built (see Built, N4).
 
 ## Build outline (built 2026-12-12, see Built)
 
@@ -141,3 +147,4 @@ Rulings 5 and 6 and the unlit pictures followed the same day (bullets below).
   multiply (the scales, with the small negative red and green offsets folded in at mid
   brightness) and an additive blue lift of 52. An approximation of scale and offset.
 - N3 (2026-12-12): fixes from a lighting review. `isOutdoorMap(map, mapId)` in `src/core/blocking.ts` is the one outdoors rule: not `indoors`, not a mine floor, and either soil, `wild`, or a listed village or festival open map (`green`, `hedge`, `hedge-even`, `hearthwell`, `outpost`), because Tiled maps mark only the greenhouse `indoors`, so interiors carry no marker. `FarmScene.openAir` uses it for the night depth, colour, rain, the rain cast and `lampsOn()`, so the village and the wild maps get the farm's night, not the indoor violet. Lamps and lamp halos burn from `nightDepth >= LAMPS_ON_DEPTH` (0.1), not from the fade start (`lampsLit` in `clock.ts`). Window patches are scaled by `WINDOW_RAIN` (0.4) in rain. `poolStamp` is destroyed on each map setup; `lampsOn()` is read once per frame and lamp head offsets are cached per texture; `lampsWereOn` resets on a map change so the flip does not redraw twice. Tests: `tests/outdoors.test.ts`. Look: `scripts/playtest/n3-look.mjs`, `art-source/build/review/n3-village.png`. Follow-up: dirty-flag redraws for the light map; ambient audio still keys on `outdoorSoil`.
+- N4 (2026-12-12): ruling 10. `clock.ts` gains `MUSIC_NIGHT_DEPTH` (0.5), `WINDOWS_LIT_DEPTH` (glow from 0.05 to full at 0.3), `PET_IN_DEPTH` (0.3) beside `LAMPS_ON_DEPTH` (0.1), and `depthMinute(season, depth)`, the first minute a depth is reached. `darkness()` and `DUSK_MINUTES` are removed. Audio (`chooseMusic`, `chooseAmbient`), `windowGlow` input (read in `FarmScene` from `nightDepth`, outdoors by `openAir`, so village maps get it too) and the pet (`farm-pet.ts`, in at `PET_IN_DEPTH`, arrival cut-off two hours before `depthMinute(season, PET_IN_DEPTH)`) use them. Crossing times, spring and summer / fall / winter: music 20:23 / 19:23 / 17:23; windows start 18:39 / 17:39 / 15:39, full 19:44 / 18:44 / 16:44; pet in 19:44 / 18:44 / 16:44. Tests: `tests/outdoors.test.ts`.
