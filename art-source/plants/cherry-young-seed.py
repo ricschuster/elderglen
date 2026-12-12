@@ -27,7 +27,8 @@ hand placed leaf list `art-source/stamps/cherry-young-3-leaves.list` (the grown 
 library), composed by `leaves_hand.compose` (cast shade, tips past the rim, outline).
 
 The PNGs are the source after this seed (the px shape pass edits them), so it refuses to write
-over them without --force; --out <dir> writes a trial elsewhere.
+over them without --force; --out <dir> writes a trial elsewhere. FROZEN after the YT4b shape pass
+(2026-12-12): the PNGs were edited by hand and must not be re-run with --force.
 
     python3 art-source/plants/cherry-young-seed.py [--out dir] [--force]
 """
