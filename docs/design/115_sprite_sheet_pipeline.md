@@ -5889,3 +5889,6 @@ Review: `art-source/build/review/tb1-tea-bush.png` (`review_tb1.py`: at 4x on a 
 the player, the grown apple and the four stages; the grown and bearing bushes under `home`,
 `home-summer`, `home-fall` and `home-winter`; the four at 8x; everything at 1x on grass and the
 four at 1x on winter ground; the game's ground shadow under every standing sprite).
+
+**Owner look (2026-12-12):** the tea bush approved as drawn, one look for all four seasons
+(no winter picture of its own).
