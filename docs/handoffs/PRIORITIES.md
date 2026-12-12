@@ -39,13 +39,10 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
    siblings, single fruits on the crown, the wild trees' shadow). **Young stages (2026-12-12c, d):** own per species, one look all year; all six finished, shape passed and owner fixed (YT1 to YT7c), **in game** (YT8, summer palette every season). Left: the owner's look at the in-game young trees; fruit tree sway. Then creatures (16), ponds (2); furniture (68) needs a design talk.
 7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
    map float arrays.
-8. **Night lights look (found 2026-12-11, design first):** the night wash (`0x0a1030` at 0.5,
-   depth 1000, `FarmScene`) draws over the sprites, so flames and lit lantern faces go dull at
-   night, and the glow is four flat rings of `0xffd27a` (`paintGlow`). Wanted: flames and lit
-   faces bright above the wash, a smooth falloff; check Stardew's look first. Also `onlyAtNight`
-   is stored but unread (lanterns light at dusk). Seen in a throwaway night render, 2026-12-11.
-Next: creatures and ponds (item 6), the night lights design (item 8), or the farm home design
-questions. The season polish is parked in `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
+8. **Night lights look: built 2026-12-12** (note 129; owner approved the look and the unlit pictures). Left:
+   the mine darkness look (`MINE_DEPTH`), colour tuning in game, guests lighting fires.
+Next: creatures and ponds (item 6), the farm home design questions, or the owner's look at the
+young trees in game. The season polish is parked in `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
 

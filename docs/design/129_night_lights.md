@@ -1,0 +1,104 @@
+# 129 Night lights look
+
+Status: settled and built 2026-12-12 (owner). PRIORITIES item 8.
+
+## The problem
+
+Found 2026-12-11 in a throwaway night render. The night is a flat `0x0a1030` rectangle at
+up to 0.5 alpha over the whole map (`FarmScene`, depth 1000). It greys colours out, and
+flames and lit lantern faces under it go dull. The glow is four flat rings of `0xffd27a`
+painted over the wash (`paintGlow`), so the dark stays under the light and it looks hazy.
+`onlyAtNight` is stored on every light but never read, and is false on all of them. The
+darkness stops deepening 30 minutes after nightfall. Cottage windows already draw their lit
+panes and spill above the wash (`src/scenes/ambient.ts`) and are not part of this change.
+
+## Stardew reference (owner's screenshots, 2026-12-12)
+
+Eleven shots in the git-ignored `docs/reference/stardew/screenshots/night/`: the farm at
+09:10, 15:20, 19:00, 20:00, 22:00 and 01:00 with a lamp post, brazier, campfire and torch;
+the town at 10:40 and 21:00; a mine floor; the glow ring on and off at 22:50. Measured as a
+black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242):
+
+- **Darkness takes away red and green, not blue.** House wall (173, 89, 58) by day,
+  (44, 8, 61) at 22:00, (18, 1, 59) at 01:00; bare ground the same way. Shade turns a
+  saturated blue and purple, never grey.
+- **It deepens all night.** 19:00 is barely darker than day (red 0.9, green 0.85), 22:00 is
+  strong (0.3, 0.15), 01:00 close to black blue (0.2, 0.03).
+- **Lights lift the darkness and warm the ground.** Inside a pool the ground is back to its
+  day red and green, and blue drops to near zero, so lit ground reads warmer than by day.
+  Overlapping pools merge into one. The glow ring lifts fully to about 3 tiles and fades out
+  by about 9.
+- **Flames are not drawn over the dark.** They sit at the centre of their own pool, so they
+  look as by day. The farm lamp post's globe is lit day and night, with a small soft halo at
+  night. Town street lamps are unlit by day and lit at night.
+- **Campfires and braziers are placed unlit** and the player lights them. The torch is lit.
+- **Mines:** near black away from the lights, with soft yellow green pools.
+
+## Rulings (owner, 2026-12-12)
+
+1. **Glow model: cut-out plus warm tint.** A light lifts the darkness in a smooth falloff,
+   with a faint warm centre (blue taken down a little more than red and green). The night
+   becomes a light map, not a flat rectangle.
+2. **Bright parts: pool plus lamp halo (Stardew).** No emissive pictures. The pool lifts the
+   dark at a light's centre, so its flame keeps its day colours. Lamp posts and lanterns add a
+   small soft halo around the lit head when lit.
+3. **Night colour: a blue shift tuned to our look.** Red and green drop more than blue, as
+   Stardew, but gentler, so the night stays an earthy blue teal (note 125, version 3) rather
+   than a strong purple. Mocks `nl1-night-colour.png` and `nl2-night-colour.png` (review folder),
+   our farm at 3x beside the Stardew shots. **Owner picked F, dark with a wine lean:** at full night
+   red, green and blue fall to about 0.13, 0.09 and 0.30 of day (multiply), so the shade bends plum
+   and brown and the warm pools sit in it. D, E and F look close in a still; tune in game.
+4. **Darkness curve: deepens until 02:00 (Stardew).** Slight at the season's nightfall, strong
+   about three hours later, darkest at 02:00. Nightfall still moves with the season
+   (`NIGHTFALL` in `src/core/clock.ts`).
+5. **By day:** lamp posts and lanterns are unlit by day and light at dusk (`onlyAtNight` true,
+   and read). They need an unlit picture each.
+6. **Fires by hand (Stardew).** Campfires and braziers are placed unlit; using one lights it
+   or puts it out, and the state is saved with the placed item. Lit, they burn day and night,
+   and their pool shows only as it darkens. The torch is always lit. They need an unlit
+   picture each.
+7. **Pool size: Stardew size** (owner, from `nl2-pool-size.png`). About twice our data radii:
+   torch 6, campfire and braziers 8, lamp post 12, worn ring 10 tiles (placeholders).
+
+## Build outline (built 2026-12-12, see Built)
+
+1. **Light map.** A render texture the size of the camera view, filled each frame (or when
+   the clock step or lights change) with the night colour for the darkness value, with each
+   light's pool erased in a soft radial gradient and its warm centre drawn in. Composited over
+   the world with a multiply style blend so blue holds while red and green fall. The exact
+   blend is picked from the mock. Replaces the `night` rectangle and `paintGlow`.
+2. **Curve.** `darkness()` returns a value that keeps rising to 02:00; the night colour per
+   step is a small table (placeholder numbers in `docs/design/07_tuning_numbers.md`).
+3. **Radius.** A light's `radius` is the outer edge of its fade; full lift inside about a third
+   of it. The `radius` values in `placeables.json` and the worn ring double (ruling 7).
+4. **Halo.** A small soft sprite above the dark at the lamp's head, for lamp posts and
+   lanterns, only when lit.
+5. **Lit state.** `onlyAtNight` read for lamps; a `lit` flag on placed campfires and braziers,
+   toggled by use; unlit stills for the five lamps and lanterns and the three fires.
+6. **Mines.** The same light map at full darkness, near black, with the floor's lights as
+   pools. The mine's own tint is checked in the mock.
+7. **Not changed:** cottage windows (they keep drawing above the dark), indoor maps (no night).
+
+## Next
+
+The build, one sub-agent package for the light map, curve and radii, one for the lit state
+and the unlit pictures. Then the owner's look in game, and the colour tuned there.
+
+## Built (2026-12-12)
+
+Rulings 1 to 4 and 7, build steps 1 to 4 and 6. `nightDepth`, `nightTint`, `NIGHT_MULT` and
+`MINE_DEPTH` in `src/core/clock.ts` (`darkness()` unchanged, still drives audio and the cottage
+windows). `FarmScene.drawGlow` fills a camera-sized multiply render texture with the night
+colour and adds a warm pool per light; it replaces the rectangle, `NIGHT_ALPHA` and `paintGlow`.
+Lamp halos at the head of the five lamps and lanterns (`HALO_HEADS`, estimated offsets). Radii
+doubled in `placeables.json` and `rings.json`. Numbers in `07_tuning_numbers.md`; tests in
+`tests/nightlight.test.ts`. Look script: `scripts/playtest/night-look.mjs`.
+
+Rulings 5 and 6 and the unlit pictures followed the same day (bullets below).
+
+- Unlit pictures for the five lamps and lanterns and the three fires: `art-source/decor/hand_unlit.py`, keys `<lit key>-unlit` in `placed-decor-tall`, `lightUnlitKey(id)` in `src/scenes/art.ts`. Shape pass NL4b (campfire logs, brazier back rims), seed frozen. Owner approved the night look and the unlit pictures, 2026-12-12.
+- NL5, ruling 5: `onlyAtNight` is now true on all five lamps and lanterns and is read. `isLitNow(g, placed, mapId, darkOutdoors)` in `src/core/lights.ts` is the one rule: a lamp burns from dusk outdoors (`darkness > 0`, as the windows), always on a mine floor and indoors; the torch is always lit. `lightLayer` takes `darkOutdoors` and lists only lights that burn, `drawHalos` skips unlit lamps, and `farm-draw` draws `lightUnlitKey` with no flicker loop for an unlit light. `FarmScene.lampsOn()` is tracked each frame and the farm redraws when it flips at dusk.
+- NL5, ruling 6: campfire, wood brazier and stone brazier are placed unlit. The Action key toggles `state.lit` (`toggleFire`, wired in `actOn`, lines "You light the campfire." and "You put out the campfire."); Use still lifts, and a lifted fire goes back down unlit. Saves from before NL5 with a placed campfire or brazier now load unlit.
+- NL5 halo check: `HALO_HEADS` offsets for the three lanterns fixed from the real pictures (keepsake also needs a 3 px left shift, `dx`). Look sheet `art-source/build/review/nl5-lit-state.png`.
+- Follow-up: guests cannot light or put out a fire (the guest action path has no intent kind for it, and a new kind is out of scope). Follow-up: the shot script's day crop of the gourd lantern is hidden by the horse naming screen on day one.
+- Left: the mine darkness (`MINE_DEPTH` 0.55, not rendered yet), colour tuning in game, guest fire toggle, the look script's horse screen.

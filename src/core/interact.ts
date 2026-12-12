@@ -30,7 +30,14 @@ import {
   placeFurniture,
 } from "./furniture";
 import { CELLAR_MAP, isHouseMap } from "./house";
-import { isLight, lightAt, pickUpLight, placeLight } from "./lights";
+import {
+  isHandLit,
+  isLight,
+  lightAt,
+  pickUpLight,
+  placeLight,
+  toggleFire,
+} from "./lights";
 import { LIGHTNING_ROD, pickUpRod, placeRod, rodAt } from "./lightning";
 import type { FarmMap } from "./map";
 import { FACING_STEP, type Facing } from "./movement";
@@ -446,6 +453,13 @@ function actOn(
     if (done) return done;
   } else if (mapId === CAVE_MAP) return { kind: "cave" };
   if (ctx.ladderAt(x, y)) return { kind: "descend" };
+  // Action lights a campfire or brazier, or puts it out (note 129, ruling 6); Use still lifts it.
+  const fire = lightAt(g, mapId, x, y);
+  if (!service && isHandLit(fire?.id) && toggleFire(g, mapId, x, y).ok) {
+    const on = lightAt(g, mapId, x, y)?.state?.lit === true;
+    const name = fire!.id.replace(/-/g, " ");
+    return say(on ? `You light the ${name}.` : `You put out the ${name}.`);
+  }
   if (service)
     return open(
       service.kind,

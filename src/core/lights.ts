@@ -70,6 +70,48 @@ export function placeLight(
   return { ok: true };
 }
 
+/** Fires the player lights and puts out by hand (note 129, ruling 6). The torch is always lit. */
+const HAND_LIT = new Set(["campfire", "wood-brazier", "stone-brazier"]);
+
+/** True for a campfire or brazier, which is placed unlit and lit by hand. */
+export const isHandLit = (id: string | undefined): boolean =>
+  id !== undefined && HAND_LIT.has(id);
+
+/**
+ * Whether a placed light burns now (note 129, rulings 5 and 6). A campfire or brazier burns when
+ * its `lit` state is set. A lamp (`onlyAtNight`) burns once it is dusk outdoors, and always on a
+ * mine floor. Anything else, the torch, is always lit. `darkOutdoors` is true from dusk, and
+ * indoors, where there is no day to tell.
+ */
+export function isLitNow(
+  g: GameState,
+  placed: PlacedItem,
+  mapId: string,
+  darkOutdoors: boolean,
+): boolean {
+  void g;
+  const light = placeableById(placed.id)?.light;
+  if (!light) return false;
+  if (isHandLit(placed.id)) return placed.state?.lit === true;
+  if (!light.onlyAtNight) return true;
+  return mineFloorOf(mapId) !== undefined || darkOutdoors;
+}
+
+/** Light a campfire or brazier, or put it out. The torch and lamps have no switch. */
+export function toggleFire(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+): Outcome {
+  const fire = lightAt(g, mapId, x, y);
+  if (!fire || !isHandLit(fire.id)) return fail("nothing to light");
+  if (fire.state?.lit === true) delete fire.state.lit;
+  else fire.state = { ...fire.state, lit: true };
+  if (fire.state && Object.keys(fire.state).length === 0) delete fire.state;
+  return { ok: true, item: fire.id };
+}
+
 /** Take a light up into the backpack. It stays if the pack is full. */
 export function pickUpLight(
   g: GameState,
@@ -98,17 +140,19 @@ export interface Glow {
 
 /**
  * The light layer of a map: every placed light on it, plus the glow of the
- * worn ring around the player at `at`. The scene draws these.
+ * worn ring around the player at `at`. Only lights that burn now are in it. The scene draws these.
  */
 export function lightLayer(
   g: GameState,
   mapId: string,
   at?: { x: number; y: number },
+  darkOutdoors = true,
 ): Glow[] {
   const out: Glow[] = [];
   for (const p of g.placed.each(lightMapKey(mapId))) {
     const light = placeableById(p.id)?.light;
-    if (light) out.push({ x: p.x, y: p.y, ...light });
+    if (light && isLitNow(g, p, mapId, darkOutdoors))
+      out.push({ x: p.x, y: p.y, ...light });
   }
   const ring = g.equipment.lightRadius();
   if (at && ring > 0)

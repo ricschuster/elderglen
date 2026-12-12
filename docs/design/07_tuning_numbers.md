@@ -1132,3 +1132,14 @@ Arrival the first morning without rain from day 3. Friendship 0 to 1,000: +12 fo
 first petting of a day, +6 the next morning for a bowl filled the day before (not on a
 rainy morning), no loss for neglect (Stardew's numbers). Gifts at 1,000 only: 20 percent
 on the first petting of a day, one item from the kind's list (placeholder lists in note 122).
+
+## Night colour and depth (note 129, built 2026-12-12, placeholders)
+
+- Depth: 0 until nightfall minus 60 minutes, smoothstep to 0.6 at nightfall plus 60, then
+  linear to 1.0 at 02:00 (`nightDepth`, `src/core/clock.ts`).
+- Colour at full night, multiplier on day: red 0.13, green 0.09, blue 0.30 (`NIGHT_MULT`),
+  scaled by depth as `1 - d * (1 - m)`.
+- Mine floor: constant depth 0.55 (`MINE_DEPTH`), same colour. An owner-look item.
+- Pool: full lift inside 0.35 of the radius, smoothstep to 0 at the radius; warm white
+  (255, 245, 180). Lamp halo: sigma 0.45 tile, (255, 225, 160), alpha 0.55 times
+  `min(1, depth * 1.5)`.

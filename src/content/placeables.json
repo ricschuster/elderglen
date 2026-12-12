@@ -183,7 +183,7 @@
     "blocksWalking": true,
     "pickUp": "hand",
     "light": {
-      "radius": 3,
+      "radius": 6,
       "onlyAtNight": false
     }
   },
@@ -195,7 +195,7 @@
     "blocksWalking": true,
     "pickUp": "hand",
     "light": {
-      "radius": 4,
+      "radius": 8,
       "onlyAtNight": false
     }
   },
@@ -207,7 +207,7 @@
     "blocksWalking": true,
     "pickUp": "hand",
     "light": {
-      "radius": 4,
+      "radius": 8,
       "onlyAtNight": false
     }
   },
@@ -219,7 +219,7 @@
     "blocksWalking": true,
     "pickUp": "hand",
     "light": {
-      "radius": 4,
+      "radius": 8,
       "onlyAtNight": false
     }
   },
@@ -239,8 +239,8 @@
     "blocksWalking": true,
     "pickUp": "hand",
     "light": {
-      "radius": 6,
-      "onlyAtNight": false
+      "radius": 12,
+      "onlyAtNight": true
     }
   },
   {
@@ -251,8 +251,8 @@
     "blocksWalking": true,
     "pickUp": "hand",
     "light": {
-      "radius": 6,
-      "onlyAtNight": false
+      "radius": 12,
+      "onlyAtNight": true
     }
   },
   {
@@ -389,7 +389,7 @@
     "blocksWalking": true,
     "pickUp": "hand",
     "light": {
-      "radius": 3,
+      "radius": 6,
       "onlyAtNight": true
     }
   },
@@ -401,7 +401,7 @@
     "blocksWalking": true,
     "pickUp": "hand",
     "light": {
-      "radius": 3,
+      "radius": 6,
       "onlyAtNight": true
     }
   },
@@ -421,7 +421,7 @@
     "blocksWalking": true,
     "pickUp": "hand",
     "light": {
-      "radius": 5,
+      "radius": 10,
       "onlyAtNight": true
     }
   }

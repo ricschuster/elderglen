@@ -226,7 +226,7 @@ describe("the decor sheets (ID2)", () => {
     expect(read("placed-decor").cell).toEqual([16, 16]);
     expect(read("placed-decor").names).toHaveLength(12);
     expect(read("placed-decor-tall").cell).toEqual([16, 32]);
-    expect(read("placed-decor-tall").names).toHaveLength(20);
+    expect(read("placed-decor-tall").names).toHaveLength(28);
     expect(read("placed-decor-bird").cell).toEqual([16, 48]);
     expect(read("placed-decor-wide").cell).toEqual([32, 32]);
     expect(read("placed-decor-wide").names).toHaveLength(4);

@@ -3,6 +3,8 @@ import { maps } from "../src/content/maps";
 import {
   clearMineLights,
   isLit,
+  isLitNow,
+  toggleFire,
   lightLayer,
   pickUpLight,
   placeLight,
@@ -97,7 +99,7 @@ describe("the light layer", () => {
     const g = holding("torch");
     placeLight(g, farm, "farm", tile.x, tile.y, "torch");
     expect(lightLayer(g, "farm")).toEqual([
-      { x: tile.x, y: tile.y, radius: 3, onlyAtNight: false },
+      { x: tile.x, y: tile.y, radius: 6, onlyAtNight: false },
     ]);
     g.inventory.add("small-glow-ring");
     expect(g.equipment.wear(g.inventory, 0, "small-glow-ring")).toBe(true);
@@ -105,7 +107,7 @@ describe("the light layer", () => {
     expect(layer.find((l) => l.worn)).toMatchObject({
       x: 1,
       y: 1,
-      radius: 5,
+      radius: 10,
     });
   });
 
@@ -160,9 +162,9 @@ describe("lamp-posts", () => {
     ).toBe(true);
     const glows = lightLayer(g, "farm");
     expect(glows).toHaveLength(1);
-    expect(glows[0]!.radius).toBe(6);
-    expect(isLit(glows, tile.x + 6, tile.y)).toBe(true);
-    expect(isLit(glows, tile.x + 7, tile.y)).toBe(false);
+    expect(glows[0]!.radius).toBe(12);
+    expect(isLit(glows, tile.x + 12, tile.y)).toBe(true);
+    expect(isLit(glows, tile.x + 13, tile.y)).toBe(false);
     expect(pickUpLight(g, "farm", tile.x, tile.y).ok).toBe(true);
     expect(g.inventory.count("wood-lamp-post")).toBe(1);
   });
@@ -175,5 +177,61 @@ describe("lamp-posts", () => {
     placeLight(g, farm, "farm", tile.x, tile.y, "iron-lamp-post");
     const back = deserialize(serialize(g))!;
     expect(back.placed.get("farm", tile.x, tile.y)?.id).toBe("iron-lamp-post");
+  });
+});
+
+describe("lit by hand and lit at dusk (note 129, rulings 5 and 6)", () => {
+  it("lights a lamp from dusk outdoors, and always on a mine floor", () => {
+    const g = holding("wood-lamp-post");
+    placeLight(g, farm, "farm", tile.x, tile.y, "wood-lamp-post");
+    const lamp = g.placed.get("farm", tile.x, tile.y)!;
+    expect(isLitNow(g, lamp, "farm", false)).toBe(false);
+    expect(isLitNow(g, lamp, "farm", true)).toBe(true);
+    expect(isLitNow(g, lamp, mineMapId(1), false)).toBe(true);
+  });
+
+  it("keeps the torch always lit", () => {
+    const g = holding("torch");
+    placeLight(g, farm, "farm", tile.x, tile.y, "torch");
+    expect(
+      isLitNow(g, g.placed.get("farm", tile.x, tile.y)!, "farm", false),
+    ).toBe(true);
+  });
+
+  it("places a campfire unlit, lights it, puts it out, and loses the flame when lifted", () => {
+    const g = holding("campfire");
+    placeLight(g, farm, "farm", tile.x, tile.y, "campfire");
+    const burns = () =>
+      isLitNow(g, g.placed.get("farm", tile.x, tile.y)!, "farm", true);
+    expect(burns()).toBe(false);
+    expect(toggleFire(g, "farm", tile.x, tile.y).ok).toBe(true);
+    expect(burns()).toBe(true);
+    expect(lightLayer(g, "farm", undefined, false)).toHaveLength(1);
+    const back = deserialize(serialize(g))!;
+    expect(back.placed.get("farm", tile.x, tile.y)?.state?.lit).toBe(true);
+    expect(toggleFire(g, "farm", tile.x, tile.y).ok).toBe(true);
+    expect(burns()).toBe(false);
+    toggleFire(g, "farm", tile.x, tile.y);
+    pickUpLight(g, "farm", tile.x, tile.y);
+    placeLight(g, farm, "farm", tile.x, tile.y, "campfire");
+    expect(burns()).toBe(false);
+  });
+
+  it("refuses to toggle a torch or an empty tile", () => {
+    const g = holding("torch");
+    placeLight(g, farm, "farm", tile.x, tile.y, "torch");
+    expect(toggleFire(g, "farm", tile.x, tile.y).ok).toBe(false);
+    expect(toggleFire(g, "farm", next.x, next.y).ok).toBe(false);
+  });
+
+  it("feeds the light layer only lights that burn now", () => {
+    const g = holding("wood-lamp-post");
+    g.inventory.add("wood-brazier");
+    placeLight(g, farm, "farm", tile.x, tile.y, "wood-lamp-post");
+    placeLight(g, farm, "farm", next.x, next.y, "wood-brazier");
+    expect(lightLayer(g, "farm", undefined, false)).toHaveLength(0);
+    expect(lightLayer(g, "farm", undefined, true)).toHaveLength(1);
+    toggleFire(g, "farm", next.x, next.y);
+    expect(lightLayer(g, "farm", undefined, true)).toHaveLength(2);
   });
 });

@@ -50,3 +50,35 @@ export function darkness(season: string, minutes: number): number {
   const start = fall - 60;
   return Math.min(Math.max((minutes - start) / DUSK_MINUTES, 0), 1);
 }
+
+/** Night colour at full night: red, green and blue keep this much of day (note 129, ruling 3, F wine lean). Placeholders. */
+export const NIGHT_MULT: readonly [number, number, number] = [0.13, 0.09, 0.3];
+
+/** The constant night depth on a mine floor (note 129 step 6, placeholder, an owner-look item). */
+export const MINE_DEPTH = 0.55;
+
+/**
+ * How deep the night is, 0 (day) to 1 (02:00): nothing until an hour before nightfall,
+ * a smooth rise to 0.6 an hour after it, then a straight climb to the day's end (note 129).
+ */
+export function nightDepth(season: string, minutes: number): number {
+  const fall = NIGHTFALL[season] ?? NIGHTFALL.spring!;
+  const start = fall - 60;
+  const mid = fall + 60;
+  if (minutes <= start) return 0;
+  if (minutes < mid) {
+    const t = (minutes - start) / (mid - start);
+    return 0.6 * t * t * (3 - 2 * t);
+  }
+  return Math.min(0.6 + (0.4 * (minutes - mid)) / (DAY_END - mid), 1);
+}
+
+/** The per-channel multiplier (red, green, blue) for a night depth: `1 - d * (1 - m)`. */
+export function nightTint(depth: number): [number, number, number] {
+  const d = Math.min(Math.max(depth, 0), 1);
+  return [
+    1 - d * (1 - NIGHT_MULT[0]),
+    1 - d * (1 - NIGHT_MULT[1]),
+    1 - d * (1 - NIGHT_MULT[2]),
+  ];
+}

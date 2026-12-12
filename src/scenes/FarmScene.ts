@@ -62,7 +62,7 @@ import {
 import { pendingChoice } from "../core/professions";
 import { eat, unbuiltDoor, type Outcome } from "../core/actions";
 import { dateOf } from "../core/calendar";
-import { darkness } from "../core/clock";
+import { darkness, MINE_DEPTH, nightDepth, nightTint } from "../core/clock";
 import {
   festivalOfMap,
   festivalDayToday,
@@ -242,7 +242,13 @@ import { jobDone, statusText } from "../core/machines";
 import { caskStatus } from "../core/cask";
 
 import { chestById } from "../core/chests";
-import { type Glow, isLight, lightAt, lightLayer } from "../core/lights";
+import {
+  isLight,
+  isLitNow,
+  lightAt,
+  lightLayer,
+  lightMapKey,
+} from "../core/lights";
 import { drink, isDrink } from "../core/elixirs";
 
 import { type LitBomb } from "../core/bombs";
@@ -280,7 +286,7 @@ import { greenhouseHolds } from "../core/greenhouse";
 import { houseHolds, houseSpouse, isHouseMap } from "../core/house";
 import { SELECTED_KEY, STATE_KEY } from "./state";
 import { placedChestTip } from "../core/itemtip";
-import { paintLook } from "./art";
+import { lightStillKey, paintLook } from "./art";
 import { paintPet } from "./art-pet";
 import {
   type PetActor,
@@ -433,8 +439,17 @@ const WHEEL_STEP = 100;
 
 /** Fade time when the player walks through an exit, in milliseconds. */
 const FADE_MS = 200;
-/** Most the night overlay darkens the farm. */
-const NIGHT_ALPHA = 0.5;
+/** Lamps that draw a soft halo at their lit head, with the head's height as a fraction down the picture or pixels from its top (note 129, ruling 2). */
+const HALO_HEADS: Record<string, { top?: number; frac?: number; dx?: number }> =
+  {
+    "wood-lamp-post": { top: 5 },
+    "iron-lamp-post": { top: 5 },
+    "keepsake-lantern": { frac: 0.66, dx: -3 },
+    "hollow-lantern": { frac: 0.68 },
+    "gourd-lantern": { frac: 0.77 },
+  };
+const POOL_KEY = "night-pool";
+const HALO_KEY = "night-halo";
 
 /** Where the scene starts. Game state lives in the game registry, not here. */
 interface SceneData {
@@ -480,8 +495,8 @@ export class FarmScene extends Phaser.Scene {
   hud!: Hud;
   uiCamera!: Phaser.Cameras.Scene2D.Camera;
   /** The placeholder map labels and the world x each is centred on. */
-  private glowDark = -1;
-  private glowLights: Glow[] = [];
+  private halos: Phaser.GameObjects.Image[] = [];
+  private poolStamp?: Phaser.GameObjects.Image;
   private labelView = "";
   private hatTint = { id: "", color: 0 };
   labelTags: {
@@ -522,7 +537,6 @@ export class FarmScene extends Phaser.Scene {
   millWheel = new MillWheel((image) => this.uiCamera.ignore(image));
   ground!: Phaser.GameObjects.Graphics;
   /** The light layer: glow rings of placed lights and the worn ring (note 89). */
-  private glow!: Phaser.GameObjects.Graphics;
   /** Bombs lit and counting down on this map. Never saved: they go off at once on leaving (note 89). */
   litBombs: LitBomb[] = [];
   bombFx!: Phaser.GameObjects.Graphics;
@@ -534,7 +548,7 @@ export class FarmScene extends Phaser.Scene {
   /** Tracker arrows at the screen edge, on the UI camera (note 07). */
   trackerGfx!: Phaser.GameObjects.Graphics;
   /** Dusk over the farm: fades in toward nightfall, which moves by season. */
-  private night!: Phaser.GameObjects.Rectangle;
+  private night!: Phaser.GameObjects.RenderTexture;
   map!: FarmMap;
   /** The building tier the map was loaded at: the house rooms built so far. */
   private tier = 0;
@@ -944,25 +958,17 @@ export class FarmScene extends Phaser.Scene {
     this.walkers = new WalkState();
     this.villagerStamp = -1;
     this.syncVillagers(world);
-    // The whole map and a wide margin, not only the camera bounds: a wide screen
-    // shows the rim of edge trees past the bounds, and it must darken too.
-    const pad = 64;
+    // The light map (note 129): a camera-sized multiply layer, refilled each frame at night.
     this.night = this.add
-      .rectangle(
-        -pad * ts,
-        -pad * ts,
-        (this.map.width + 2 * pad) * ts,
-        (this.map.height + 2 * pad) * ts,
-        0x0a1030,
-      )
+      .renderTexture(0, 0, 16, 16)
       .setOrigin(0)
-      .setAlpha(0)
-      .setDepth(1000);
+      .setRenderMode("all")
+      .setBlendMode(Phaser.BlendModes.MULTIPLY)
+      .setVisible(false)
+      .setDepth(DEPTH.night);
     world.push(this.night);
-    this.glow = this.add.graphics().setDepth(1001);
-    this.glowDark = -1;
-    this.glowLights = [];
-    world.push(this.glow);
+    this.halos = [];
+    this.poolStamp = undefined;
 
     // UI objects, drawn by a second camera that does not zoom.
     const settings = loadDeviceSettings();
@@ -1271,15 +1277,6 @@ export class FarmScene extends Phaser.Scene {
     drawTracker(this);
     // Cap the step so a stalled frame cannot throw the player across the map.
     const dt = Math.min(delta, 50) / 1000;
-    this.night.setAlpha(
-      this.outdoorSoil || festivalOfMap(this.mapId)?.activity === "maze"
-        ? NIGHT_ALPHA *
-            darkness(
-              dateOf(this.state.day.clock.day).season,
-              this.state.day.clock.minutes,
-            )
-        : 0,
-    );
     this.drawGlow();
     updateBombs(this, dt);
     this.syncVillagers(undefined, dt);
@@ -3747,52 +3744,143 @@ export class FarmScene extends Phaser.Scene {
     }
   }
 
-  /**
-   * The light layer (note 89): a soft warm ring for each placed light and the
-   * worn ring. Placed lights show once it is dusk outdoors, and always in the
-   * mines, where it is dark all day.
-   */
-  private drawGlow(): void {
-    const dusk = this.outdoorSoil
-      ? darkness(
-          dateOf(this.state.day.clock.day).season,
-          this.state.day.clock.minutes,
-        )
-      : 0;
-    const dark = this.floor !== undefined ? 1 : dusk;
-    const ts = this.map.tileSize;
-    const at = { x: this.pos.x / ts, y: (this.pos.y - ts / 2) / ts };
-    const lights = dark > 0 ? lightLayer(this.state, this.mapId, at) : [];
-    // Redrawing the circles is the cost, so skip it while nothing about them changed.
-    const same =
-      this.glowDark === dark &&
-      this.glowLights.length === lights.length &&
-      lights.every((l, i) => {
-        const o = this.glowLights[i]!;
-        return (
-          o.x === l.x &&
-          o.y === l.y &&
-          o.radius === l.radius &&
-          o.worn === l.worn
-        );
-      });
-    if (same) return;
-    this.glowDark = dark;
-    this.glowLights = lights;
-    this.glow.clear();
-    if (dark <= 0) return;
-    this.paintGlow(lights, dark, ts);
+  /** The pool and halo textures, made once. */
+  private nightTextures(): void {
+    if (!this.textures.exists(POOL_KEY)) {
+      const n = 128;
+      const c = this.textures.createCanvas(POOL_KEY, n, n)!;
+      const ctx = c.getContext();
+      const img = ctx.createImageData(n, n);
+      for (let y = 0; y < n; y++)
+        for (let x = 0; x < n; x++) {
+          const r = Math.hypot(x + 0.5 - n / 2, y + 0.5 - n / 2) / (n / 2);
+          const t = Math.min(Math.max((r - 0.35) / 0.65, 0), 1);
+          const v = 1 - t * t * (3 - 2 * t);
+          const i = (y * n + x) * 4;
+          img.data[i] = 255 * v;
+          img.data[i + 1] = 245 * v;
+          img.data[i + 2] = 180 * v;
+          img.data[i + 3] = 255;
+        }
+      ctx.putImageData(img, 0, 0);
+      c.refresh();
+    }
+    if (!this.textures.exists(HALO_KEY)) {
+      const n = 64;
+      const sigma = 7.2;
+      const c = this.textures.createCanvas(HALO_KEY, n, n)!;
+      const ctx = c.getContext();
+      const img = ctx.createImageData(n, n);
+      for (let y = 0; y < n; y++)
+        for (let x = 0; x < n; x++) {
+          const d2 = (x + 0.5 - n / 2) ** 2 + (y + 0.5 - n / 2) ** 2;
+          const i = (y * n + x) * 4;
+          img.data[i] = 255;
+          img.data[i + 1] = 225;
+          img.data[i + 2] = 160;
+          img.data[i + 3] = 255 * Math.exp(-d2 / (2 * sigma * sigma));
+        }
+      ctx.putImageData(img, 0, 0);
+      c.refresh();
+    }
   }
 
-  private paintGlow(lights: Glow[], dark: number, ts: number): void {
+  /**
+   * The light map (notes 89 and 129): the night colour over the camera's view, multiplied
+   * onto the world, with a pool lifted at each placed light and the worn ring, plus a soft
+   * halo at lamp heads. Placed lights show once it is dusk outdoors, and always in the mines.
+   */
+  private drawGlow(): void {
+    const clock = this.state.day.clock;
+    // Lamps change picture when it turns dusk, without the player leaving the map.
+    const on = this.lampsOn();
+    if (this.lampsWereOn !== undefined && this.lampsWereOn !== on)
+      this.render();
+    this.lampsWereOn = on;
+    const maze = festivalOfMap(this.mapId)?.activity === "maze";
+    const depth =
+      this.outdoorSoil || maze
+        ? nightDepth(dateOf(clock.day).season, clock.minutes)
+        : this.floor !== undefined
+          ? MINE_DEPTH
+          : 0;
+    if (depth <= 0) {
+      this.night.setVisible(false);
+      for (const h of this.halos) h.setVisible(false);
+      return;
+    }
+    this.nightTextures();
+    const ts = this.map.tileSize;
+    const view = this.cameras.main.worldView;
+    const w = Math.ceil(view.width) + 2;
+    const h = Math.ceil(view.height) + 2;
+    if (this.night.width !== w || this.night.height !== h)
+      this.night.resize(w, h);
+    const ox = Math.floor(view.x) - 1;
+    const oy = Math.floor(view.y) - 1;
+    this.night.setPosition(ox, oy).setVisible(true);
+    const [r, g, b] = nightTint(depth);
+    this.night.fill(
+      (Math.round(255 * r) << 16) |
+        (Math.round(255 * g) << 8) |
+        Math.round(255 * b),
+      1,
+    );
+    const at = { x: this.pos.x / ts, y: (this.pos.y - ts / 2) / ts };
+    const lights = lightLayer(this.state, this.mapId, at, this.lampsOn());
+    const stamp = (this.poolStamp ??= this.make
+      .image({ add: false })
+      .setTexture(POOL_KEY)
+      .setOrigin(0.5)
+      .setBlendMode(Phaser.BlendModes.ADD));
     for (const l of lights) {
       const cx = (l.worn ? l.x : l.x + 0.5) * ts;
       const cy = (l.worn ? l.y : l.y + 0.5) * ts;
-      for (let i = 4; i >= 1; i--) {
-        this.glow.fillStyle(0xffd27a, 0.06 * dark);
-        this.glow.fillCircle(cx, cy, (l.radius * ts * i) / 4);
-      }
+      stamp.setDisplaySize(l.radius * 2 * ts, l.radius * 2 * ts);
+      this.night.draw(stamp, cx - ox, cy - oy);
     }
+    this.drawHalos(depth, ts);
+  }
+
+  /** True when placed lamps burn: dusk or later outdoors, and always indoors (mines are handled by the rule). */
+  lampsOn(): boolean {
+    const clock = this.state.day.clock;
+    return (
+      !this.outdoorSoil || darkness(dateOf(clock.day).season, clock.minutes) > 0
+    );
+  }
+  private lampsWereOn: boolean | undefined;
+
+  /** The soft halo at each lit lamp head, above the dark. */
+  private drawHalos(depth: number, ts: number): void {
+    const heads: { x: number; y: number }[] = [];
+    for (const p of this.state.placed.each(lightMapKey(this.mapId))) {
+      const spec = HALO_HEADS[p.id];
+      if (!spec || !isLitNow(this.state, p, this.mapId, this.lampsOn()))
+        continue;
+      const tex = this.textures.get(lightStillKey(p.id));
+      const ph = tex.getSourceImage().height;
+      const up =
+        spec.top !== undefined ? ph - spec.top : ph * (1 - (spec.frac ?? 0.5));
+      heads.push({
+        x: (p.x + 0.5) * ts + (spec.dx ?? 0),
+        y: (p.y + 1) * ts - up,
+      });
+    }
+    while (this.halos.length < heads.length) {
+      const img = this.add
+        .image(0, 0, HALO_KEY)
+        .setBlendMode(Phaser.BlendModes.ADD)
+        .setDepth(DEPTH.glow);
+      this.uiCamera.ignore(img);
+      this.halos.push(img);
+    }
+    const alpha = 0.55 * Math.min(1, depth * 1.5);
+    this.halos.forEach((img, i) => {
+      const hd = heads[i];
+      if (!hd) return img.setVisible(false);
+      img.setPosition(hd.x, hd.y).setAlpha(alpha).setVisible(true);
+    });
   }
 
   render(): void {
