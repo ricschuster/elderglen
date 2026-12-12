@@ -24,7 +24,9 @@ import {
   putOnTable,
   seatAt,
   takeFromTable,
+  toggleHearth,
 } from "../src/core/furniture";
+import { lightLayer } from "../src/core/lights";
 import { HOUSE_MAP, renoArea, renoRefundProblem } from "../src/core/house";
 import { bedMoveProblem } from "../src/core/homes";
 import { LOCAL_PLAYER } from "../src/core/players";
@@ -710,5 +712,75 @@ describe("tables show an item and seats are sat on (note 130 F4)", () => {
       facing: "up",
     });
     expect(seatAt(g, "house", spot.x + 1, spot.y)).toBeUndefined();
+  });
+});
+
+describe("furniture light (note 130 F5)", () => {
+  const spot = (() => {
+    for (let y = 2; y < 44; y++)
+      for (let x = 2; x < 70; x++)
+        if (canStand(newGame(), room, "house", x, y, "stone-hearth-screen", 0))
+          return { x, y };
+    throw new Error("no spot");
+  })();
+
+  it("glows a lamp from its footprint middle, only when dark", () => {
+    const g = newGame();
+    g.furniture.add("house", spot.x, spot.y, "oak-chair", 0);
+    expect(lightLayer(g, "house", undefined, true)).toEqual([]);
+    g.furniture.add("house", spot.x + 2, spot.y, "oil-lamp", 0);
+    expect(lightLayer(g, "house", undefined, false)).toEqual([]);
+    expect(lightLayer(g, "house", undefined, true)).toEqual([
+      { x: spot.x + 2, y: spot.y, radius: 6, onlyAtNight: true },
+    ]);
+  });
+
+  it("lights a 2 by 1 hearth only when lit, toggled from its right tile, and keeps it in saves", () => {
+    const g = newGame();
+    g.furniture.add("house", spot.x, spot.y, "stone-hearth-screen", 0);
+    expect(lightLayer(g, "house", undefined, true)).toEqual([]);
+    expect(toggleHearth(g, "house", spot.x + 1, spot.y).ok).toBe(true);
+    expect(lightLayer(g, "house", undefined, false)).toEqual([
+      { x: spot.x + 1, y: spot.y, radius: 4, onlyAtNight: false },
+    ]);
+    const back = deserialize(serialize(g))!;
+    expect(back.furniture.pieceAt("house", spot.x, spot.y)?.lit).toBe(true);
+    expect(toggleHearth(g, "house", spot.x, spot.y).ok).toBe(true);
+    expect(lightLayer(g, "house", undefined, false)).toEqual([]);
+    expect(toggleHearth(g, "house", spot.x + 9, spot.y).ok).toBe(false);
+  });
+
+  it("puts a lifted hearth out", () => {
+    const g = newGame();
+    g.furniture.add("house", spot.x, spot.y, "stone-hearth-screen", 0);
+    toggleHearth(g, "house", spot.x, spot.y);
+    expect(pickUpFurniture(g, "house", spot.x + 1, spot.y).ok).toBe(true);
+    expect(
+      placeFurniture(g, room, "house", spot.x, spot.y, "stone-hearth-screen")
+        .ok,
+    ).toBe(true);
+    expect(g.furniture.pieceAt("house", spot.x, spot.y)?.lit).toBeUndefined();
+  });
+
+  it("glows a wall piece with a light", () => {
+    const def = {
+      id: "test-wall-lamp",
+      name: "t",
+      price: 1,
+      color: "#fff",
+      wall: true,
+      kind: "lamp",
+      light: 2,
+    };
+    FURNITURE.push(def);
+    try {
+      const g = newGame();
+      g.furniture.add("house", 5, 5, def.id, 0);
+      expect(lightLayer(g, "house", undefined, true)).toEqual([
+        { x: 5, y: 5, radius: 2, onlyAtNight: true },
+      ]);
+    } finally {
+      FURNITURE.pop();
+    }
   });
 });

@@ -43,6 +43,8 @@ export interface FurnitureDef {
   size?: [number, number];
   /** How many ways it turns: 0 one way (default), 2 or 4 (note 130). */
   turns?: 0 | 2 | 4;
+  /** Glow radius in tiles through the light map: a lamp burns at night, a hearth only while lit by hand (note 130, ruling 8). */
+  light?: number;
 }
 
 export const FURNITURE = furnitureData as FurnitureDef[];
@@ -62,6 +64,8 @@ export interface PlacedFurniture {
   rot?: number;
   /** The backpack item shown on a table, if any (note 130, ruling 8). */
   item?: string;
+  /** A hearth lit by hand; omitted when out. */
+  lit?: boolean;
 }
 
 export interface Tile {
@@ -136,6 +140,30 @@ function validShown(id: string): boolean {
   );
 }
 
+/** True for a hearth, a piece lit and put out by hand. */
+export const isHearth = (id: string | undefined): boolean =>
+  furnitureById(id)?.kind === "hearth" && !!furnitureById(id)?.light;
+
+/** Light the hearth covering a tile, or put it out. */
+export function toggleHearth(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+): Outcome {
+  const rec = g.furniture.pieceAt(mapId, x, y);
+  if (!rec || !isHearth(rec.id)) return fail("nothing to light");
+  if (rec.lit) delete rec.lit;
+  else rec.lit = true;
+  return { ok: true, item: rec.id };
+}
+
+/** The tile a piece glows from: the middle of its turned footprint. */
+export function glowTile(p: PlacedFurniture): Tile {
+  const [w, d] = footprintSize(furnitureById(p.id), p.rot ?? 0);
+  return { x: p.x + Math.floor(w / 2), y: p.y + Math.floor(d / 2) };
+}
+
 const key = (map: string, x: number, y: number) => `${map}:${x},${y}`;
 
 /** The Furniture Catalogue item (note 10): bought once at the carpenter's after house tier 1, then placed in the house. */
@@ -207,7 +235,10 @@ export class Furniture {
           : 0;
         const shown =
           typeof p.item === "string" && validShown(p.item) ? p.item : undefined;
-        if (!this.add(at.map, at.x, at.y, p.id, rot)) {
+        const added = this.add(at.map, at.x, at.y, p.id, rot);
+        if (added && p.lit === true && isHearth(p.id))
+          this.recordAt(at.map, at.x, at.y)!.lit = true;
+        if (!added) {
           this.stash.push(p.id);
           if (shown) this.stash.push(shown);
         } else if (shown && furnitureById(p.id)?.kind === "table") {
@@ -469,6 +500,7 @@ export function carryFurniture(
     if (canStand(g, map, mapId, p.x, p.y, p.id, p.rot ?? 0)) {
       g.furniture.add(mapId, p.x, p.y, p.id, p.rot ?? 0);
       if (p.item) g.furniture.pieceAt(mapId, p.x, p.y)!.item = p.item;
+      if (p.lit) g.furniture.pieceAt(mapId, p.x, p.y)!.lit = true;
     } else {
       g.furniture.stash.push(p.id);
       if (p.item) g.furniture.stash.push(p.item);

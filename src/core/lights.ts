@@ -1,5 +1,6 @@
 import { isFarmMap } from "./farmtypes";
-import { canStand } from "./furniture";
+import { canStand, furnitureById, glowTile, isHearth } from "./furniture";
+import { isHouseMap } from "./house";
 import type { Outcome } from "./actions";
 import { isClear } from "./actions";
 import type { FarmMap } from "./map";
@@ -154,6 +155,14 @@ export function lightLayer(
     if (light && isLitNow(g, p, mapId, darkOutdoors))
       out.push({ x: p.x, y: p.y, ...light });
   }
+  if (isHouseMap(mapId))
+    for (const p of g.furniture.each(mapId)) {
+      const radius = furnitureById(p.id)?.light;
+      if (!radius) continue;
+      const hearth = isHearth(p.id);
+      if (hearth ? p.lit === true : darkOutdoors)
+        out.push({ ...glowTile(p), radius, onlyAtNight: !hearth });
+    }
   const ring = g.equipment.lightRadius();
   if (at && ring > 0)
     out.push({

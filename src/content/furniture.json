@@ -58,7 +58,8 @@
     "name": "Standing lamp",
     "price": 150,
     "color": "#e8c050",
-    "kind": "lamp"
+    "kind": "lamp",
+    "light": 6
   },
   {
     "id": "rag-rug",
@@ -183,7 +184,8 @@
     "color": "#6a6a72",
     "catalogue": true,
     "kind": "hearth",
-    "size": [2, 1]
+    "size": [2, 1],
+    "light": 4
   },
   {
     "id": "braided-rug",

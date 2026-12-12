@@ -185,6 +185,61 @@ await p.screenshot({
     height: sit.h * 0.6,
   },
 });
+// F5: an oil lamp and a lit hearth screen at 21:00 (minutes in tens).
+const lit = await p.evaluate(() => {
+  const f = window.__game.scene.getScene("farm");
+  f.state.day.clock.minutes = 1260;
+  f.stand?.();
+  const m = f.map;
+  const ok = (x, y) =>
+    !m.isBlocked(x, y) &&
+    !m.exitAt(x, y) &&
+    !m.serviceAt(x, y) &&
+    !m.entries.some((e) => e.x === x && e.y === y) &&
+    !f.state.furniture.recordAt("house", x, y);
+  const px = Math.floor(f.pos.x / 16);
+  const py = Math.floor(f.pos.y / 16);
+  let found;
+  for (let dy = -12; dy <= 12 && !found; dy++)
+    for (let dx = -12; dx <= 12 && !found; dx++) {
+      const x = px + dx,
+        y = py + dy;
+      if (
+        [0, 1, 2, 3].every((i) => ok(x + i, y)) &&
+        ok(x + 3, y + 1) &&
+        ok(x + 1, y + 1)
+      )
+        found = { x, y };
+    }
+  if (!found) return undefined;
+  f.state.furniture.add("house", found.x, found.y, "stone-hearth-screen", 0);
+  f.state.furniture.add("house", found.x + 3, found.y, "oil-lamp", 0);
+  f.state.furniture.pieceAt("house", found.x, found.y).lit = true;
+  f.render();
+  const cam = f.cameras.main;
+  cam.setZoom(4);
+  cam.centerOn((found.x + 2) * 16, (found.y + 1) * 16);
+  const rect = document.querySelector("canvas").getBoundingClientRect();
+  return {
+    x: rect.left,
+    y: rect.top,
+    w: rect.width,
+    h: rect.height,
+    at: found,
+  };
+});
+await sleepMs(600);
+if (lit)
+  await p.screenshot({
+    path: "art-source/build/review/furniture-f5.png",
+    clip: {
+      x: lit.x + lit.w * 0.25,
+      y: lit.y + lit.h * 0.25,
+      width: lit.w * 0.5,
+      height: lit.h * 0.5,
+    },
+  });
+console.log(`furniture-look F5: ${JSON.stringify(lit?.at)}`);
 console.log(
   `furniture-look: placed ${Object.keys(r)
     .filter((k) => r[k] && k !== "held" && k !== "map" && k !== "size")

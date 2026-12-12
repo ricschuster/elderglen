@@ -148,6 +148,9 @@ F4 (2026-12-12): sitting and table items. Action on a seat (`chair` or `seat`) s
 (`seatAt`), draws 3 px lower, and any move input stands up one tile that way if free, else back where they sat from (scene state, not saved). Seats are lifted with the axe or pickaxe.
 Action on a table (`kind: table`) with a plain item held puts one on it (`PlacedFurniture.item`, drawn as the item icon on the top); Action on a table that shows an item takes it back (pack room needed); Action on an empty table with nothing to put picks it up as before. A table showing an item cannot be lifted by Action or tool. A table that moves house keeps its item; one sent to the stash, the lost and found box or the divorce chest takes its item along.
 
+F5 (2026-12-12): `FurnitureDef.light` is a glow radius in tiles through the note 129 light map (`lightLayer`, house maps only), from the middle of the turned footprint. The standing lamp has 6 and burns when it is dark; a wall lamp will have 2 (F6); a hearth has 4 and burns only while lit by hand
+(`PlacedFurniture.lit`, kept by save, load and moving house). Action on a hearth lights it or puts it out (`toggleHearth`); the axe or pickaxe still lifts it, and it goes out. A lit hearth draws a small flame block. The house map draws no night layer yet, so the glow itself does not show indoors (follow-up).
+
 ## Open
 
 - SC-243 and SC-244: the owner's screenshots of a furnished Stardew house would answer both

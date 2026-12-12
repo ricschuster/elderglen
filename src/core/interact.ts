@@ -29,6 +29,8 @@ import {
   anchorFromFaced,
   footprintSize,
   pickUpFurniture,
+  isHearth,
+  toggleHearth,
   placeFurniture,
   putOnTable,
   seatAt,
@@ -499,6 +501,12 @@ function actOn(
     if (furnitureById(piece)?.station === "workbench")
       return open("crafting", { bench: { mapId, x, y } });
     if (piece === CATALOGUE_ITEM) return open("catalogue");
+    if (isHearth(piece) && toggleHearth(g, mapId, x, y).ok)
+      return say(
+        g.furniture.pieceAt(mapId, x, y)?.lit
+          ? "You light the hearth."
+          : "You put out the hearth.",
+      );
     const seat = seatAt(g, mapId, x, y);
     if (seat) return { kind: "sit", ...seat };
     const table = g.furniture.pieceAt(mapId, x, y);

@@ -501,6 +501,21 @@ describe("act on furniture (note 130 F4)", () => {
     throw new Error("no spot");
   })();
 
+  it("lights a hearth with Action and a tool still lifts it", () => {
+    const g = newGame();
+    g.furniture.add("house", spot.x, spot.y, "stone-hearth-screen", 0);
+    expect(act(g, empty, c, { x: spot.x + 1, y: spot.y })).toMatchObject({
+      kind: "message",
+    });
+    expect(g.furniture.pieceAt("house", spot.x, spot.y)?.lit).toBe(true);
+    expect(act(g, empty, c, spot)).toMatchObject({ kind: "message" });
+    expect(g.furniture.pieceAt("house", spot.x, spot.y)?.lit).toBeUndefined();
+    act(g, empty, c, spot);
+    const lift = use(g, { kind: "tool", tool: "axe" } as Held, c, spot);
+    expect(lift).toMatchObject({ kind: "report", result: { ok: true } });
+    expect(g.furniture.has("stone-hearth-screen")).toBe(false);
+  });
+
   it("sits on a chair, facing the way it turns", () => {
     const g = newGame();
     g.furniture.add("house", spot.x, spot.y, "oak-chair", 2);
