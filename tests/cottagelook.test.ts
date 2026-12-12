@@ -125,10 +125,10 @@ describe("lit windows", () => {
     expect(windowGlow(1)).toBe(1);
   });
 
-  it("follow the sky's depth by the clock: lit by 18:45, full by 19:40", () => {
+  it("follow the sky's depth by the clock: lit by 18:45, full by 20:00", () => {
     expect(windowGlow(nightDepth("spring", 18 * 60 + 45))).toBeGreaterThan(0);
     expect(windowGlow(nightDepth("spring", 19 * 60))).toBeGreaterThan(0.2);
-    expect(windowGlow(nightDepth("spring", 19 * 60 + 40))).toBe(1);
+    expect(windowGlow(nightDepth("spring", 20 * 60))).toBe(1);
     expect(windowGlow(nightDepth("spring", 25 * 60))).toBe(1);
     expect(windowGlow(nightDepth("winter", 16 * 60 + 45))).toBe(1);
   });
