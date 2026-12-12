@@ -5815,3 +5815,39 @@ Review: `art-source/build/review/ft11-pomegranate-winter.png` (`review_ft1.py --
 pomegranate winter beside the leafy pomegranate, 4x and 1x).
 
 **Owner look (2026-12-12):** the pomegranate winter tree approved as drawn.
+
+## Package FT12 (2026-12-12): orange winter tree
+
+The orange's own bare tree by the approved method (FT7e, FT7f, FT8 to FT11); the orange goes
+bare too (owner, 2026-12-12).
+
+**Method:** `plants/orange.png` (the plain leafy tree; `orange-summer.png` is its blossom
+sibling) with the leaves stripped; every visible bark pixel kept exactly (all from row 40
+down), and the limbs' hidden wood under the leaves (rows 38 to 49) filled from
+`orange-wood.png` with the outer edges closed in bark 0. The limbs grow on from a scratch
+script of hand placed strokes (not kept): the leader at its own 5 px (bark 0, 4, 4, 3, 0),
+the right limb at 4 px, the left limb's two strands (it forks low, as in the wood) at 4 and 3
+px, then 3 px (bark 3, 4, 0), 2 px (bark 4 over bark 1) and 1 px bark 1 tips at the rim. Tall
+egg crown: the leader forks in stages (left at row 30, right at row 26, the centre on to a Y
+at row 19); the left strands lean out to the left rim and up into the top left lobe; the
+right limb sends an outer lateral, a rising branch to the right shoulder and a droop into the
+low right edge; a droop and a low twig fill the low left lobe. Then two px rounds at 8x: the
+four parallel uprights at the narrow top broken into a left lean and two Ys, a crowded fork
+on the left (A and B tips) untangled, two twig pairs that crossed or merged into a branch
+separated, flat 1 px runs made single leaning tips, two short twigs (2 px body, 1 px tip, the
+leader's bark 0 opened to bark 3 at the joint) into the gaps either side of the leader, and
+every tip kept inside the leafy outline.
+
+**Files:** `plants/orange-winter.png` (48x80, anchor as the apple), `orange-winter-mass.png`
+(the 1 px tips, leaf 4 mask) and `orange-winter-wood.png` (the rest).
+
+**Judgement calls:** the limbs keep the orange's own widths (leader 5, right 4, left strands 4
+and 3), so the bare orange sits between the apple and the cherry in weight, with the long
+leader showing as in summer. The crown is the tallest and narrowest of the six: the top's
+straight sides (x 14 to 36, rows 2 to 9) force near upright outer tips, so the fan comes from
+the Ys between them. The left limb's two close strands (rows 33 to 44) come from its wood and
+stay. The ragged leafy outline bends a few tips inward at its notches rather than poke out.
+
+Review: `art-source/build/review/ft12-orange-winter.png` (`review_ft1.py --winter --species
+orange`), strip `ft12-orange-strip.png` (all six winter trees beside the leafy orange, 4x
+and 1x).
