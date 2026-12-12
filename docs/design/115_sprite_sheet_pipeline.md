@@ -5572,8 +5572,8 @@ on purpose.
 - **Own winter tree per species:** built from that species' finished trunk and limbs (its
   `-wood.png`), with bare branches forking up to fill its own crown outline, so the bare apple is
   round, the peach low and wide, the pomegranate a short three stem shrub.
-- **Orange stays leafy:** a darker, duller winter crown, no fruit and no blossom. The other five
-  go bare.
+- **All six go bare (owner, 2026-12-12):** the orange too, by the same method; this replaces
+  the earlier "orange stays leafy" ruling (a darker, duller winter crown).
 - **Fully bare:** no dead leaves hanging on (Stardew), no snow (PT1).
 - **Order:** the apple first (structure, then a shape pass), the owner's look, then the other
   species in batches by the approved method.
@@ -5678,3 +5678,217 @@ taper to single pixels. `-wood` and `-mass` rebuilt. Review: `ft7f-apple-winter.
 **Owner look (2026-12-11d):** the apple winter tree approved after FT7f. The method for the other
 species: start from the leafy tree with its leaves removed and grow its own limb stubs on in the
 same wood (width, light bark tones, outline), not thin dark branches (FT7 to FT7c, dropped).
+
+## Package FT8 (2026-12-12): apricot winter tree
+
+The apricot's own bare tree by the approved apple method (FT7e, FT7f).
+
+**Method:** `plants/apricot.png` with the leaves stripped; every bark pixel from row 42 down
+kept exactly, and the middle and right stubs from row 38 (where they show below the leaves).
+The three stubs (left, middle, right, each 4 px with the closed bark 0 outline) grow on from a
+scratch script of hand placed strokes (not kept): 4 px, then 3 px (bark 3, 4, 0), 2 px (bark
+3 or 4 over bark 1) and 1 px bark 1 tips at the rim. The left limb leans out to the low left
+lobe, the right limb out to the right lobe, the middle leader leans right as the summer glimpse
+does and forks into the top lobe; the small right stub at row 46 grows into a low lateral. Then
+two px rounds at 8x: a clean 1 px droop and limb outline at the low left lateral, a tidier twig
+off the right outer branch, a tip into the low left gap, flat 2 px tops tapered to single
+pixels, doubled diagonal tips made single.
+
+**Files:** `plants/apricot-winter.png` (48x80, anchor as the apple), `apricot-winter-mass.png`
+(the 1 px tips, leaf 4 mask) and `apricot-winter-wood.png` (the rest).
+
+**Judgement calls:** the stubs are 4 px, not the apple's 6 and 4, so the apricot is lighter in
+limb than the bare apple, as its summer tree is. The kept stub pixels keep their bark 1 left
+edges (leaf shade in summer). Tips fill the apricot's outline: the narrower top lobe, the
+wide low sides, the empty top right corner left empty.
+
+Review: `art-source/build/review/ft8-apricot-winter.png` (`review_ft1.py --winter --species
+apricot`), strip `ft8-apricot-strip.png` (apple and apricot winter beside the four leafy trees,
+4x and 1x).
+
+**Owner look (2026-12-12):** the apricot winter tree approved as drawn.
+
+## Package FT9 (2026-12-12): cherry winter tree
+
+The cherry's own bare tree by the approved apple and apricot method (FT7e, FT7f, FT8).
+
+**Method:** `plants/cherry.png` (summer, not the blossom sibling) with the leaves stripped;
+every bark pixel from row 52 down kept exactly (trunk and left stub), and the leader from row
+43 where it shows below the leaves, with the side branch's B0 underside at rows 47 to 51. The
+stubs grow on from a scratch script of hand placed strokes (not kept): the leader at 4 px
+(closed bark 0 outline) to row 34, then 3 px (bark 3, 4, 0) and 2 px (bark 4 over bark 1) to
+a top fork at rows 5 to 12; the left limb at 4 px to row 40 and 3 px to row 35, forking into a rising inner
+branch and two outward laterals; the right side branch at 2 px (its summer wood lit tones over
+the kept underside) out to the low right lobe; tiers off the leader, two to the right and two
+to the left, as a cherry's whorls. Long tips run as 2 px first, 1 px bark 1 for the last two
+or three pixels at the rim. Then two px rounds at 8x: the flat 2 px bars and flat tip runs
+(top left fork, right at rows 28 and 41, left at rows 24 and 36) made single leaning tips,
+the striped fork base below the top widened (bark 3), a long droop shortened.
+
+**Files:** `plants/cherry-winter.png` (48x80, anchor as the apple), `cherry-winter-mass.png`
+(the 1 px tips, leaf 4 mask) and `cherry-winter-wood.png` (the rest).
+
+**Judgement calls:** the cherry's limbs are 4 px at most (its summer stubs), so it is the
+slimmest of the three bare trees, as in summer. The crown follows the leafy outline: the
+narrow tall top, the wide middle out to both edges, the low left lobe to row 49. The middle
+between left limb and leader keeps a gap with two short twigs, as the apple's.
+
+Review: `art-source/build/review/ft9-cherry-winter.png` (`review_ft1.py --winter --species
+cherry`), strip `ft9-cherry-strip.png` (apple, apricot and cherry winter beside the leafy
+cherry, 4x and 1x).
+
+**Owner look (2026-12-12):** the cherry winter tree approved as drawn.
+
+## Package FT10 (2026-12-12): peach winter tree
+
+The peach's own bare tree by the approved method (FT7e, FT7f, FT8, FT9).
+
+**Method:** `plants/peach.png` (the plain leafy tree; `peach-summer.png` is its deeper green
+recolour, the fruit is an overlay) with the leaves stripped; every visible bark pixel kept
+exactly (all from row 47 down), and the three stubs' hidden wood under the summer leaves (rows
+44 to 55) filled from `peach-wood.png` with the outer edges closed in bark 0. The stubs grow on
+from a scratch script of hand placed strokes (not kept): the left and right limbs at 5 px
+(bark 0, 4, 4, 3, 0) to 4 px, the leader at 4 px, then 3 px (bark 3, 4, 0) and 2 px (bark 4
+over bark 1), 1 px bark 1 tips at the rim. Low and wide: the left limb forks at row 41 into an
+outer lateral to the left edge, a rising branch up the left shoulder and an inner branch to the
+top left; the leader splits three ways at row 40 (left, centre to the top, right); the right
+limb forks at row 42 into an outer lateral, a rising branch to the right top and a twig; a
+droop off each outer limb into the low lobes. Then two px rounds at 8x: the striped three way
+fork base of the leader made one solid flare (bark 3 and 4, shade side 2 and 0), the doubled
+2 px strands at the left and right forks and at the top right single, the crossing tips at
+the right edge and the low left droop untangled into one Y each, flat 1 px tip runs leaning
+out, a lost lit pixel on the leader's left fork restored.
+
+**Files:** `plants/peach-winter.png` (48x80, anchor as the apple), `peach-winter-mass.png`
+(the 1 px tips, leaf 4 mask) and `peach-winter-wood.png` (the rest).
+
+**Judgement calls:** the peach's stubs are 5, 4 and 5 px, so its limbs are a little heavier
+than the cherry's and lighter than the apple's, and the bare crown spreads from a low vase
+fork as the leafy one does. Tips fill the whole outline, the top to row 13 and both wings to
+the edges; the lower middle between the limbs stays open (the summer crown's underside). The
+`--winter` review labels `peach.png` "summer", but for the peach that file is the spring
+picture (its summer is `peach-summer.png`); the script is unchanged.
+
+Review: `art-source/build/review/ft10-peach-winter.png` (`review_ft1.py --winter --species
+peach`), strip `ft10-peach-strip.png` (apple, apricot, cherry and peach winter beside the leafy
+peach, 4x and 1x).
+
+**Owner look (2026-12-12):** the peach winter tree approved as drawn.
+
+## Package FT11 (2026-12-12): pomegranate winter tree
+
+The pomegranate's own bare tree by the approved method (FT7e, FT7f, FT8 to FT10), a short
+three stem shrub as the ruling asks, not a single trunk vase.
+
+**Method:** `plants/pomegranate.png` (the plain leafy tree; `pomegranate-summer.png` is its
+recolour) with the leaves stripped; every visible bark pixel kept exactly (all from row 59
+down), the stems' hidden wood under the leaves (rows 53 to 64) and the sucker's tuft at the
+base filled from `pomegranate-wood.png` with the outer edges closed in bark 0. The three stems
+grow on from a scratch script of hand placed strokes (not kept) at their own 4 px (bark 0, 4,
+3, 0), then 3 px (bark 3, 4, 0), 2 px (bark 4 over bark 1) and 1 px bark 1 tips at the rim;
+side branches drawn after their parent keep its pixels, and a parent's bark 0 edge between
+two bark pixels opens to bark 3 at the joint. The left stem leans out: a low droop and an
+outer lateral into the low left lobe, a shoulder limb that bows out to the left rim, an inner
+limb forking into the upper left. The middle stem forks at row 45: a left limb to the top
+left, the leader to the top (row 14), a twig to the right top that splits into a fanning Y,
+a short twig into the gap. The right stem forks at row 48: a droop and an outer lateral into
+the low right lobe, a shoulder limb, an inner limb that forks to the top right bump and the
+right shoulder. Twigs (1 px) off each stem into the middle gaps. Then two px rounds at 8x:
+the doubled 2 px strands at the top left, the leader's right fork and the left shoulder split
+apart, the three near parallel uprights at the top broken by a Y and a later fork, the
+shoulder limb bowed, flat 1 px tip runs made single leaning tips, the low left twig removed,
+a fork base closed, and tips kept inside the leafy outline (none outside).
+
+**Files:** `plants/pomegranate-winter.png` (48x80, anchor as the apple),
+`pomegranate-winter-mass.png` (the 1 px tips, leaf 4 mask) and `pomegranate-winter-wood.png`
+(the rest).
+
+**Judgement calls:** the stems are 4 px at their stubs (3 inner in places), so the bare
+pomegranate is the slimmest of the five and reads as a shrub of many thin stems, as in
+summer. The crown fills the wide low mound: the top to row 14, both shoulders and the low
+lobes out to the edges; the underside below row 60 and the middle between the stems stay
+open (the summer crown's underside). The narrow notches in the leafy outline (rows 20, 27 and
+31 to 33 on the right) bend a few tips inward rather than poke out.
+
+Review: `art-source/build/review/ft11-pomegranate-winter.png` (`review_ft1.py --winter
+--species pomegranate`), strip `ft11-pomegranate-strip.png` (apple, apricot, cherry, peach and
+pomegranate winter beside the leafy pomegranate, 4x and 1x).
+
+**Owner look (2026-12-12):** the pomegranate winter tree approved as drawn.
+
+## Package FT12 (2026-12-12): orange winter tree
+
+The orange's own bare tree by the approved method (FT7e, FT7f, FT8 to FT11); the orange goes
+bare too (owner, 2026-12-12).
+
+**Method:** `plants/orange.png` (the plain leafy tree; `orange-summer.png` is its blossom
+sibling) with the leaves stripped; every visible bark pixel kept exactly (all from row 40
+down), and the limbs' hidden wood under the leaves (rows 38 to 49) filled from
+`orange-wood.png` with the outer edges closed in bark 0. The limbs grow on from a scratch
+script of hand placed strokes (not kept): the leader at its own 5 px (bark 0, 4, 4, 3, 0),
+the right limb at 4 px, the left limb's two strands (it forks low, as in the wood) at 4 and 3
+px, then 3 px (bark 3, 4, 0), 2 px (bark 4 over bark 1) and 1 px bark 1 tips at the rim. Tall
+egg crown: the leader forks in stages (left at row 30, right at row 26, the centre on to a Y
+at row 19); the left strands lean out to the left rim and up into the top left lobe; the
+right limb sends an outer lateral, a rising branch to the right shoulder and a droop into the
+low right edge; a droop and a low twig fill the low left lobe. Then two px rounds at 8x: the
+four parallel uprights at the narrow top broken into a left lean and two Ys, a crowded fork
+on the left (A and B tips) untangled, two twig pairs that crossed or merged into a branch
+separated, flat 1 px runs made single leaning tips, two short twigs (2 px body, 1 px tip, the
+leader's bark 0 opened to bark 3 at the joint) into the gaps either side of the leader, and
+every tip kept inside the leafy outline.
+
+**Files:** `plants/orange-winter.png` (48x80, anchor as the apple), `orange-winter-mass.png`
+(the 1 px tips, leaf 4 mask) and `orange-winter-wood.png` (the rest).
+
+**Judgement calls:** the limbs keep the orange's own widths (leader 5, right 4, left strands 4
+and 3), so the bare orange sits between the apple and the cherry in weight, with the long
+leader showing as in summer. The crown is the tallest and narrowest of the six: the top's
+straight sides (x 14 to 36, rows 2 to 9) force near upright outer tips, so the fan comes from
+the Ys between them. The left limb's two close strands (rows 33 to 44) come from its wood and
+stay. The ragged leafy outline bends a few tips inward at its notches rather than poke out.
+
+Review: `art-source/build/review/ft12-orange-winter.png` (`review_ft1.py --winter --species
+orange`), strip `ft12-orange-strip.png` (all six winter trees beside the leafy orange, 4x
+and 1x).
+
+**Owner look (2026-12-12):** the orange winter tree approved as drawn; all six winter fruit
+trees are now approved.
+
+## Package TB1 (2026-12-12): tea bush finish
+
+The four tea bush pictures finished from the PT1b blockouts to the approved fruit trees'
+standard, each in a 16x32 cell standing on one tile: `tea-bush-0` (a cutting, 7 px), `-1`
+(young, three clumps, 12 px), `-2` (grown, the width of its tile, 20 px) and `-bearing` (22
+px), as PT1b's grids.
+
+**Method:** FT1d's hand placed leaves at bush scale, drawn as one digit a pixel grids
+(`crop` steps) in `art-source/plants/tea-bush-seed.py`, which refuses to write over the PNGs
+without `--force`. Each blade is a pointed lens two pixels wide and three to five long, its
+lit left a step above its shaded right, a crisp `crop` 0 parting under it and `crop` 1 in the
+deep gaps; blades stand up on top, point out at the sides with notches between, droop at the
+foot; each tip is one pixel capped by the closed `crop` 0 outline (the jagged edge). The
+layouts were drafted with a scratch blade line script (not kept, it read as streaks), then
+drawn by hand at 8x in two look rounds: round 1 the blade layouts; round 2 notches on the
+grown bush's right side, deeper notches between the young bush's three clumps, and a stronger
+bearing top (the bush under the fresh blades a step darker). The PNGs are the source now.
+
+**Files:** `art-source/plants/tea-bush-0.png`, `-1.png`, `-2.png`, `-bearing.png`,
+`tea-bush-seed.py`, `review_tb1.py`. No `-mass` or `-wood` layers: they are working layers of
+the seeded trees, which `export_sheets.py` skips, and the bush has no wood and no seed layers.
+
+**Judgement calls:** only the `crop` ramp (`crop` 4 the brightest on the body). The bearing's
+fresh blades are `crop` 5 with a `crop` 4 shade, the only `crop` 5 pixels, rather than PT1's
+`emerald`, which turns gold in `home-fall` and beige in `home-winter` while the bush bears in
+fall too. `crop` is a core ramp, so the bush looks the same in all four variants: an
+evergreen, which tea is. It reads on the snow ground as a dark blue green bush; a winter look
+needs no own picture (a snow dusting could come later as a sibling if the owner wants one).
+The grown bush keeps PT1b's oval bulk with a dark three row foot; no stem shows.
+
+Review: `art-source/build/review/tb1-tea-bush.png` (`review_tb1.py`: at 4x on a light floor
+the player, the grown apple and the four stages; the grown and bearing bushes under `home`,
+`home-summer`, `home-fall` and `home-winter`; the four at 8x; everything at 1x on grass and the
+four at 1x on winter ground; the game's ground shadow under every standing sprite).
+
+**Owner look (2026-12-12):** the tea bush approved as drawn, one look for all four seasons
+(no winter picture of its own).
