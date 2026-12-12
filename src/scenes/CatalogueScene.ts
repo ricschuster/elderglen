@@ -1,6 +1,11 @@
 import Phaser from "phaser";
 import type { GameState } from "../core/save";
-import { catalogueStock, takeCatalogueCopy } from "../core/furniture";
+import {
+  catalogueStock,
+  takeCatalogueCopy,
+  STYLE_NAMES,
+  type FurnitureStyle,
+} from "../core/furniture";
 import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
 import { TEXT, INK } from "./ui-kit";
@@ -11,6 +16,7 @@ import { TEXT, INK } from "./ui-kit";
  */
 export class CatalogueScene extends Phaser.Scene {
   private state!: GameState;
+  private style: FurnitureStyle = "brimmer";
   private menu!: Menu;
   private message!: Phaser.GameObjects.Text;
 
@@ -18,12 +24,17 @@ export class CatalogueScene extends Phaser.Scene {
     super("catalogue");
   }
 
-  init(): void {
+  init(data?: { style?: FurnitureStyle }): void {
+    this.style = data?.style ?? "brimmer";
     this.state = this.registry.get(STATE_KEY) as GameState;
   }
 
   create(): void {
-    const { message } = frame(this, "Furniture Catalogue", () => this.close());
+    const { message } = frame(
+      this,
+      `${STYLE_NAMES[this.style]} Furniture Catalogue`,
+      () => this.close(),
+    );
     this.message = message;
     this.add.text(24, 500, "Arrows: move   Enter: take a copy   Esc: close", {
       ...TEXT.body,
@@ -42,7 +53,7 @@ export class CatalogueScene extends Phaser.Scene {
     kb?.on("keydown-DOWN", () => this.menu.move(1));
     kb?.on("keydown-ENTER", () => this.menu.press(0));
     kb?.on("keydown-ESC", () => this.close());
-    const rows: Row[] = catalogueStock().map((f) => ({
+    const rows: Row[] = catalogueStock(this.style).map((f) => ({
       label: f.name,
       detail: `0g${f.rug ? "  (rug)" : ""}`,
       buttons: [{ text: "Take", run: () => this.take(f.id) }],
@@ -51,7 +62,7 @@ export class CatalogueScene extends Phaser.Scene {
   }
 
   private take(id: string): void {
-    const r = takeCatalogueCopy(this.state, id);
+    const r = takeCatalogueCopy(this.state, id, this.style);
     this.message.setText(
       r.ok
         ? "Taken. Hold it in the house and press Use to place it."

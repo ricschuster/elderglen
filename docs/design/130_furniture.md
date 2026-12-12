@@ -162,11 +162,27 @@ hanging planter; dwarf: hearth screen); the braided rug now turns 2 ways (the ro
 keepsakes and the catalogue book have no style. Prices are placeholders (note 07 has no furniture price list). Item table
 refreshed. Left for F6b: the catalogues at each seller, the daily stock across styles, Oriel's start set.
 
+F6b (2026-12-12): five catalogues, one per style. `FurnitureDef.catalogueStyle` marks a catalogue book; `furniture-catalogue`
+keeps its id and is now the Brimmer Catalogue, and `human-catalogue`, `elf-catalogue`, `dwarf-catalogue` and
+`wizard-catalogue` are new. Action on a placed book opens the catalogue screen for its style (`open("catalogue", { style })`),
+which gives free copies of that style only (`catalogueStock(style)`); the Brimmer book also gives the pieces with no style
+that the old book gave. Ownership of the non-Brimmer books is where the item is (pack, stash or placed), so the save is
+unchanged; `g.catalogue` stays the Brimmer flag. No seller has a catalogue shop yet (the healer, library and witch have
+buildings but no stock screen, and the Outpost trader sells a fixed table), so all four sit at the carpenter as
+"(placeholder seller)" rows after house tier 1 (`carp-catalogue` takes a `style`); moving each to its seller is a follow-up.
+Prices are in note 07. The daily stock now draws from every style's core pieces: `inDailyPool` is any piece that is not
+festival, keepsake, station or a book, and, if marked `catalogue`, is a styled piece of a core kind (`isCorePiece`); a
+dresser or other later kind stays catalogue only. A new game's cottage starts with Oriel's leftovers (`giveStartFurniture`):
+oak bed, cottage hearth, farmhouse table, rush chair, wool rug, cottage window, pottery plant and the new unstyled keepsake
+`oriel-keepsake` (placeholder, never sold, story open in note 09), placed on fixed free tiles of the start room, or stashed
+if one does not fit. Existing saves are not changed.
+
 ## Open
 
 - Night indoors: built (note 131, N1 and N2); lamp and hearth glows show indoors.
 - SC-243 and SC-244: answered 2026-12-12 from shots in the owner's game (beds not checked).
-- Prices for each catalogue and piece (note 07 placeholders).
+- Prices for each piece (note 07 placeholders); the catalogue prices are set (note 07).
+- Move the four placeholder catalogues from the carpenter to the healer, librarian, witch and Outpost traders.
 - What each villager's token is (31 objects); written with each person's heart events.
 - Oriel's keepsake piece, tied to the story (note 09).
 - The interior shell art (cob walls, beams, flagstone floor, hearth; note 41 ruling 3) and

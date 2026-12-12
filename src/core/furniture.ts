@@ -35,6 +35,8 @@ export interface FurnitureDef {
   station?: "workbench";
   /** The Furniture Catalogue itself: placed in the house, Action on it gives copies at 0g. Bought once, never listed. */
   catalogueBook?: boolean;
+  /** Which people's catalogue a catalogue book is (note 130, ruling 7); the Brimmer one is the original `furniture-catalogue`. */
+  catalogueStyle?: FurnitureStyle;
   /** A keepsake that only mail brings (note 39): never sold, never in the catalogue. */
   keepsake?: boolean;
   /** What the piece is: chair, seat, table, bed, rug, lamp, window, painting, plant, shelf, dresser, hearth, deco, station, book, keepsake (note 130). */
@@ -188,10 +190,44 @@ export function glowTile(p: PlacedFurniture): Tile {
 
 const key = (map: string, x: number, y: number) => `${map}:${x},${y}`;
 
-/** The Furniture Catalogue item (note 10): bought once at the carpenter's after house tier 1, then placed in the house. */
+/** The Brimmer Furniture Catalogue item (note 10): bought once at the carpenter's after house tier 1, then placed in the house. Its id is kept so saves work. */
 export const CATALOGUE_ITEM = "furniture-catalogue";
 export const CATALOGUE_PRICE = 200_000;
 export const CATALOGUE_MIN_TIER = 1;
+
+/** The catalogue item of each people's style (note 130, ruling 7). */
+export const catalogueItemOf = (style: FurnitureStyle): string =>
+  style === "brimmer" ? CATALOGUE_ITEM : `${style}-catalogue`;
+
+/** The style a catalogue book item holds, if the id is one. */
+export const catalogueStyleOf = (
+  id: string | undefined,
+): FurnitureStyle | undefined => furnitureById(id)?.catalogueStyle;
+
+/** The people whose catalogue the carpenter sells for now (placeholder until each seller has a shop, note 130 F6b). */
+export const FURNITURE_STYLES: readonly FurnitureStyle[] = [
+  "brimmer",
+  "human",
+  "elf",
+  "dwarf",
+  "wizard",
+];
+
+/** A people's name for display. */
+export const STYLE_NAMES: Record<FurnitureStyle, string> = {
+  brimmer: "Brimmer",
+  human: "Human country",
+  elf: "Elf",
+  dwarf: "Dwarf",
+  wizard: "Wizard",
+};
+
+export const isFurnitureStyle = (v: unknown): v is FurnitureStyle =>
+  typeof v === "string" && (FURNITURE_STYLES as readonly string[]).includes(v);
+
+/** What a catalogue costs (placeholders, note 07). */
+export const cataloguePrice = (style: FurnitureStyle): number =>
+  furnitureById(catalogueItemOf(style))?.price ?? CATALOGUE_PRICE;
 
 /** What the carpenter shows each day. */
 export const DAILY_STOCK = 4;
@@ -531,19 +567,28 @@ export function carryFurniture(
   g.furniture.stash = g.furniture.stash.filter((id) => !g.inventory.add(id));
 }
 
+/** True for a piece of a style's core set (note 130, ruling 6): a styled piece of a core kind. */
+export const isCorePiece = (f: FurnitureDef): boolean =>
+  f.style !== undefined &&
+  (CORE_KINDS as readonly string[]).includes(f.kind ?? "");
+
+/**
+ * The daily pool: the ordinary pieces and every style's core pieces. Festival, keepsake, station and
+ * book pieces stay out, and a piece marked `catalogue` that is not core (a dresser) is catalogue only.
+ */
+export const inDailyPool = (f: FurnitureDef): boolean =>
+  !f.festival &&
+  !f.station &&
+  !f.catalogueBook &&
+  !f.keepsake &&
+  (!f.catalogue || isCorePiece(f));
+
 /**
  * The carpenter's pieces for a day: the same for the whole day, a different
  * pick on other days. `DAILY_STOCK` of the pool, chosen by a hash of the day.
  */
 export function dailyStock(day: number): FurnitureDef[] {
-  const scored = FURNITURE.filter(
-    (f) =>
-      !f.festival &&
-      !f.station &&
-      !f.catalogue &&
-      !f.catalogueBook &&
-      !f.keepsake,
-  ).map((f, i) => ({
+  const scored = FURNITURE.filter(inDailyPool).map((f, i) => ({
     f,
     score: Math.imul(day * 7919 + i * 104729 + 13, 2654435761) >>> 0,
   }));
@@ -555,18 +600,31 @@ export function dailyStock(day: number): FurnitureDef[] {
 export const stationStock = (): FurnitureDef[] =>
   FURNITURE.filter((f) => f.station);
 
-/** Every piece the catalogue sells: the daily pool and the catalogue-only pieces. */
-export const catalogueStock = (): FurnitureDef[] =>
+/**
+ * Every piece a people's catalogue gives: that style's pieces. The Brimmer one also gives the
+ * pieces with no style that the old catalogue gave, so nothing is lost.
+ */
+export const catalogueStock = (
+  style: FurnitureStyle = "brimmer",
+): FurnitureDef[] =>
   FURNITURE.filter(
-    (f) => !f.festival && !f.station && !f.catalogueBook && !f.keepsake,
+    (f) =>
+      !f.festival &&
+      !f.station &&
+      !f.catalogueBook &&
+      !f.keepsake &&
+      (f.style === style || (style === "brimmer" && f.style === undefined)),
   );
 
 /** True when the player's catalogue item is somewhere we can find it. */
-function hasCatalogueItem(g: GameState): boolean {
+function hasCatalogueItem(
+  g: GameState,
+  item: string = CATALOGUE_ITEM,
+): boolean {
   return (
-    g.inventory.count(CATALOGUE_ITEM) > 0 ||
-    g.furniture.stash.includes(CATALOGUE_ITEM) ||
-    g.furniture.has(CATALOGUE_ITEM)
+    g.inventory.count(item) > 0 ||
+    g.furniture.stash.includes(item) ||
+    g.furniture.has(item)
   );
 }
 
@@ -580,31 +638,97 @@ export function migrateCatalogue(g: GameState): void {
 }
 
 /** Take a free copy of a catalogue piece into the backpack (0g). Needs a catalogue placed in the house, which the caller checks. */
-export function takeCatalogueCopy(g: GameState, id: string): Outcome {
-  if (!catalogueStock().some((f) => f.id === id))
+export function takeCatalogueCopy(
+  g: GameState,
+  id: string,
+  style: FurnitureStyle = "brimmer",
+): Outcome {
+  if (!catalogueStock(style).some((f) => f.id === id))
     return fail("not in the catalogue");
   if (g.inventory.room(id) < 1) return fail("backpack full");
   g.inventory.add(id);
   return { ok: true, item: id };
 }
 
-/** Why the catalogue cannot be bought now, or undefined if it can. */
-export function catalogueProblem(g: GameState): string | undefined {
-  if (g.catalogue) return "You already own the catalogue.";
+/** Why a people's catalogue cannot be bought now, or undefined if it can. */
+export function catalogueProblem(
+  g: GameState,
+  style: FurnitureStyle = "brimmer",
+): string | undefined {
+  const owned =
+    style === "brimmer"
+      ? g.catalogue
+      : hasCatalogueItem(g, catalogueItemOf(style));
+  if (owned) return "You already own that catalogue.";
   if (g.houseTier < CATALOGUE_MIN_TIER)
     return "The carpenter offers it after your first house upgrade.";
-  if (g.money < CATALOGUE_PRICE)
-    return `You need ${CATALOGUE_PRICE - g.money}g more.`;
+  const price = cataloguePrice(style);
+  if (g.money < price) return `You need ${price - g.money}g more.`;
   return undefined;
 }
 
-/** Buy the catalogue once. */
-export function buyCatalogue(g: GameState): boolean {
-  if (catalogueProblem(g) !== undefined) return false;
-  g.money -= CATALOGUE_PRICE;
-  g.catalogue = true;
-  if (!g.inventory.add(CATALOGUE_ITEM)) g.furniture.stash.push(CATALOGUE_ITEM);
+/** Buy a people's catalogue once. Brimmer keeps its flag, the others are found by where the book is. */
+export function buyCatalogue(
+  g: GameState,
+  style: FurnitureStyle = "brimmer",
+): boolean {
+  if (catalogueProblem(g, style) !== undefined) return false;
+  g.money -= cataloguePrice(style);
+  if (style === "brimmer") g.catalogue = true;
+  const item = catalogueItemOf(style);
+  if (!g.inventory.add(item)) g.furniture.stash.push(item);
   return true;
+}
+
+/** Oriel's leftovers: the human country pieces a new game's cottage starts with, each with tiles to try in turn (note 130, ruling 9). */
+const START_SET: { id: string; at: [number, number][] }[] = [
+  { id: "oak-bed", at: [[38, 24]] },
+  { id: "cottage-hearth", at: [[32, 24]] },
+  { id: "farmhouse-table", at: [[34, 27]] },
+  {
+    id: "rush-chair",
+    at: [
+      [36, 27],
+      [33, 29],
+    ],
+  },
+  {
+    id: "wool-rug",
+    at: [
+      [34, 28],
+      [35, 28],
+    ],
+  },
+  { id: "cottage-window", at: [[35, 23]] },
+  {
+    id: "pottery-plant",
+    at: [
+      [40, 26],
+      [40, 27],
+    ],
+  },
+  {
+    id: "oriel-keepsake",
+    at: [
+      [40, 29],
+      [39, 30],
+    ],
+  },
+];
+
+/** Stand Oriel's start set in the cottage; a piece that does not fit goes to the stash. Not for existing saves. */
+export function giveStartFurniture(
+  g: GameState,
+  map: FarmMap,
+  mapId: string,
+): void {
+  for (const piece of START_SET) {
+    const spot = piece.at.find(([x, y]) =>
+      canStand(g, map, mapId, x, y, piece.id),
+    );
+    if (spot) g.furniture.add(mapId, spot[0], spot[1], piece.id, 0);
+    else g.furniture.stash.push(piece.id);
+  }
 }
 
 /** Why a piece cannot be bought today, or undefined if it can. */

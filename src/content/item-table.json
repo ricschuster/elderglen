@@ -1201,6 +1201,12 @@
     "sellPrice": 310
   },
   {
+    "id": "dwarf-catalogue",
+    "name": "Dwarf Catalogue",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "dwarf-cup",
     "name": "Old dwarf cup",
     "sellPrice": 40
@@ -1262,6 +1268,12 @@
   {
     "id": "elderfruit",
     "name": "Elderfruit",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "elf-catalogue",
+    "name": "Elf Catalogue",
     "sellPrice": 0,
     "keep": true
   },
@@ -1580,7 +1592,7 @@
   },
   {
     "id": "furniture-catalogue",
-    "name": "Furniture Catalogue",
+    "name": "Brimmer Catalogue",
     "sellPrice": 0,
     "keep": true
   },
@@ -2267,6 +2279,12 @@
     "id": "hot-pepper-wine",
     "name": "Hot pepper wine",
     "sellPrice": 120
+  },
+  {
+    "id": "human-catalogue",
+    "name": "Human Country Catalogue",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "human-wall-lamp",
@@ -3021,6 +3039,12 @@
     "id": "orange-wine",
     "name": "Orange wine",
     "sellPrice": 300
+  },
+  {
+    "id": "oriel-keepsake",
+    "name": "Oriel's keepsake",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "ornamental-hay-bale",
@@ -4607,6 +4631,12 @@
   {
     "id": "winter-wreath",
     "name": "Winter wreath",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "wizard-catalogue",
+    "name": "Wizard Catalogue",
     "sellPrice": 0,
     "keep": true
   },

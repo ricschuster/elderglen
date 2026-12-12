@@ -293,7 +293,6 @@ import {
   anchorFromFaced,
   canStand,
   carryFurniture,
-  CATALOGUE_ITEM,
   footprintSize,
   furnitureById,
   nextTurn,
@@ -3172,7 +3171,7 @@ export class FarmScene extends Phaser.Scene {
       if (
         piece &&
         !def?.station &&
-        piece !== CATALOGUE_ITEM &&
+        !def?.catalogueBook &&
         this.net instanceof GuestSession
       ) {
         this.net.sendIntent({

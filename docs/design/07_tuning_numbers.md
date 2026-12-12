@@ -922,7 +922,12 @@ Source: `src/content/furniture.json`, `src/core/furniture.ts`.
   tier 1, placed in the house, and Action on it gives copies of catalogue pieces
   at 0g (`furniture.ts`).
 - Wallpaper and floors are built (`decor.ts`). Not built: bundle furniture
-  rewards (no bundle names one yet), the per-people catalogues.
+  rewards (no bundle names one yet).
+- Per-people catalogues (note 130 F6b, placeholders, bought once, after house
+  tier 1; all four sit at the carpenter until each seller has a shop): Brimmer
+  200,000g (the original), human country 100,000g (Outpost traders), elf
+  150,000g (healer), dwarf 180,000g (librarian), wizard 250,000g (witch). The
+  daily pick now draws from every style's core pieces.
 
 ## Dehydrator (build 5, 2026-11-07, note 66, placeholders)
 

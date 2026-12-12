@@ -8,6 +8,7 @@ import {
   Furniture,
   CATALOGUE_ITEM,
   CATALOGUE_PRICE,
+  catalogueStock,
   takeCatalogueCopy,
   DAILY_STOCK,
   buyCatalogue,
@@ -16,6 +17,8 @@ import {
   buyFurniture,
   carryFurniture,
   dailyStock,
+  inDailyPool,
+  isCorePiece,
   furnitureProblem,
   nextTurn,
   furnitureById,
@@ -38,13 +41,23 @@ import { sell } from "../src/core/shop";
 import { ShippingBin } from "../src/core/shipping";
 
 const room = maps.get("house");
+/** A new game with the cottage bare: Oriel's start set (note 130 F6b) is cleared for tests that place their own. */
+const bare = () => {
+  const g = newGame();
+  g.furniture = new Furniture();
+  return g;
+};
 /** An open floor tile in the start room, away from the door and bed. */
 const free = (() => {
   for (let y = 0; y < 44; y++)
     for (let x = 0; x < 74; x++) {
-      const g = newGame();
+      const g = bare();
       g.inventory.add("oak-chair");
-      if (placeFurniture(g, room, "house", x, y, "oak-chair").ok)
+      g.inventory.add("rag-rug");
+      if (
+        placeFurniture(g, room, "house", x, y, "rag-rug").ok &&
+        placeFurniture(g, room, "house", x, y, "oak-chair").ok
+      )
         return { x, y };
     }
   throw new Error("no free tile");
@@ -61,7 +74,7 @@ describe("furniture data", () => {
   });
 
   it("cannot be sold or shipped", () => {
-    const g = newGame();
+    const g = bare();
     g.inventory.add("oak-chair");
     expect(sell(g.inventory, g, "oak-chair")).toBe(0);
     expect(new ShippingBin().ship(g.inventory, "oak-chair", 1)).toBe(0);
@@ -114,7 +127,7 @@ describe("the five core sets (note 130 F6a)", () => {
 
 describe("placing", () => {
   const stocked = () => {
-    const g = newGame();
+    const g = bare();
     g.inventory.add("oak-chair", 2);
     g.inventory.add("rag-rug");
     return g;
@@ -175,16 +188,7 @@ describe("the carpenter", () => {
     expect(dailyStock(5)).toHaveLength(DAILY_STOCK);
     const seen = new Set<string>();
     for (let d = 1; d <= 30; d++) for (const f of dailyStock(d)) seen.add(f.id);
-    expect(seen.size).toBe(
-      FURNITURE.filter(
-        (f) =>
-          !f.festival &&
-          !f.station &&
-          !f.catalogue &&
-          !f.catalogueBook &&
-          !f.keepsake,
-      ).length,
-    );
+    expect(seen.size).toBe(FURNITURE.filter(inDailyPool).length);
     const differs = [2, 3, 4, 5].some(
       (d) =>
         dailyStock(d)
@@ -198,7 +202,7 @@ describe("the carpenter", () => {
   });
 
   it("sells today's stock for coin, and nothing else", () => {
-    const g = newGame();
+    const g = bare();
     const pick = dailyStock(g.day.clock.day)[0]!;
     const other = FURNITURE.find(
       (f) => !dailyStock(g.day.clock.day).includes(f),
@@ -217,7 +221,7 @@ describe("the carpenter", () => {
 
 describe("house upgrade and save", () => {
   it("leaves furniture where it is when the house grows", () => {
-    const g = newGame();
+    const g = bare();
     g.furniture.add("house", free.x, free.y, "oak-chair");
     g.houseTier = 1;
     carryFurniture(g, maps.get("house", 1), "house");
@@ -227,7 +231,7 @@ describe("house upgrade and save", () => {
   });
 
   it("carries pieces from the old tier 1 map, or the pack, or the stash", () => {
-    const g = newGame();
+    const g = bare();
     const big = maps.get("house", 1);
     g.furniture.add("house-1", free.x, free.y, "oak-chair");
     g.furniture.add("house-1", 0, 0, "bookshelf"); // a wall tile
@@ -241,7 +245,7 @@ describe("house upgrade and save", () => {
   });
 
   it("keeps a piece in the stash while the pack is full", () => {
-    const g = newGame();
+    const g = bare();
     g.furniture.add("house-1", 0, 0, "bookshelf");
     while (g.inventory.room("bookshelf") > 0) g.inventory.add("wood", 99);
     carryFurniture(g, maps.get("house", 1), "house");
@@ -253,7 +257,7 @@ describe("house upgrade and save", () => {
   });
 
   it("moves a save from before the merged house map into its frame", () => {
-    const g = newGame();
+    const g = bare();
     g.furniture.add("house", 3, 3, "armchair");
     g.furniture.add("house-1", 12, 6, "oak-chair");
     g.chests.add("house", 4, 3, "chest");
@@ -270,7 +274,7 @@ describe("house upgrade and save", () => {
   });
 
   it("moves a save in the 12 row frame (layout 2) down by the band and right by the widening", () => {
-    const g = newGame();
+    const g = bare();
     g.furniture.add("house", 12, 5, "armchair");
     g.chests.add("house", 13, 5, "chest");
     const raw = JSON.parse(serialize(g));
@@ -285,7 +289,7 @@ describe("house upgrade and save", () => {
   });
 
   it("moves a layout 3 save right by the widening", () => {
-    const g = newGame();
+    const g = bare();
     g.furniture.add("house", 12, 15, "armchair");
     g.chests.add("house", 13, 15, "chest");
     const raw = JSON.parse(serialize(g));
@@ -296,7 +300,7 @@ describe("house upgrade and save", () => {
   });
 
   it("moves a layout 4 save by (20, 11)", () => {
-    const g = newGame();
+    const g = bare();
     g.furniture.add("house", 12, 15, "armchair");
     g.chests.add("house", 13, 15, "chest");
     const raw = JSON.parse(serialize(g));
@@ -308,14 +312,14 @@ describe("house upgrade and save", () => {
   });
 
   it("does not move a save already in the new frame", () => {
-    const g = newGame();
+    const g = bare();
     g.furniture.add("house", 12, 15, "armchair");
     const back = deserialize(serialize(g))!;
     expect(back.furniture.at("house", 12, 15)).toBe("armchair");
   });
 
   it("round trips, and old or bad saves load with none", () => {
-    const g = newGame();
+    const g = bare();
     g.furniture.add("house", free.x, free.y, "armchair");
     g.furniture.stash.push("bookshelf");
     const back = deserialize(serialize(g))!;
@@ -340,7 +344,7 @@ describe("house upgrade and save", () => {
 
 describe("furniture catalogue", () => {
   it("needs house tier 1 and the money, once", () => {
-    const g = newGame();
+    const g = bare();
     g.money = CATALOGUE_PRICE;
     expect(catalogueProblem(g)).toMatch(/first house upgrade/);
     g.houseTier = 1;
@@ -351,7 +355,7 @@ describe("furniture catalogue", () => {
     expect(catalogueProblem(g)).toMatch(/already/);
   });
   it("buying gives the placeable catalogue item", () => {
-    const g = newGame();
+    const g = bare();
     g.money = CATALOGUE_PRICE;
     g.houseTier = 1;
     expect(buyCatalogue(g)).toBe(true);
@@ -363,27 +367,29 @@ describe("furniture catalogue", () => {
     expect(g.furniture.at("house", free.x, free.y)).toBe(CATALOGUE_ITEM);
   });
   it("the shop never lists catalogue-only pieces or the book", () => {
-    const g = newGame();
+    const g = bare();
     g.money = 10_000;
-    const only = FURNITURE.find((f) => f.catalogue)!;
-    expect(dailyStock(1).some((f) => f.catalogue || f.catalogueBook)).toBe(
-      false,
-    );
+    const only = FURNITURE.find((f) => f.catalogue && !isCorePiece(f))!;
+    expect(
+      dailyStock(1).some(
+        (f) => (f.catalogue && !isCorePiece(f)) || f.catalogueBook,
+      ),
+    ).toBe(false);
     expect(buyFurniture(g, only.id)).toBe(false);
     expect(buyFurniture(g, CATALOGUE_ITEM)).toBe(false);
   });
   it("copies are free, repeatable, and stop when the pack is full", () => {
-    const g = newGame();
-    const only = FURNITURE.find((f) => f.catalogue)!;
-    expect(takeCatalogueCopy(g, only.id).ok).toBe(true);
-    expect(takeCatalogueCopy(g, only.id).ok).toBe(true);
+    const g = bare();
+    const only = FURNITURE.find((f) => f.catalogue && !isCorePiece(f))!;
+    expect(takeCatalogueCopy(g, only.id, only.style).ok).toBe(true);
+    expect(takeCatalogueCopy(g, only.id, only.style).ok).toBe(true);
     expect(g.inventory.count(only.id)).toBe(2);
-    expect(g.money).toBe(newGame().money);
+    expect(g.money).toBe(bare().money);
     expect(takeCatalogueCopy(g, CATALOGUE_ITEM).ok).toBe(false);
     expect(takeCatalogueCopy(g, "wood").ok).toBe(false);
   });
   it("an old save with the flag is given the item once", () => {
-    const g = newGame();
+    const g = bare();
     g.catalogue = true;
     const raw = JSON.parse(serialize(g));
     const loaded = deserialize(JSON.stringify(raw))!;
@@ -396,10 +402,10 @@ describe("furniture catalogue", () => {
     expect(deserialize(serialize(loaded))!.furniture.stash.length).toBe(0);
   });
   it("saves, and an old save has no catalogue", () => {
-    const g = newGame();
+    const g = bare();
     g.catalogue = true;
     expect(deserialize(serialize(g))?.catalogue).toBe(true);
-    const raw = JSON.parse(serialize(newGame()));
+    const raw = JSON.parse(serialize(bare()));
     delete raw.catalogue;
     expect(deserialize(JSON.stringify(raw))?.catalogue).toBe(false);
   });
@@ -411,7 +417,7 @@ describe("footprints and turns (note 130 F1)", () => {
   const spot = (() => {
     for (let y = 2; y < 44; y++)
       for (let x = 2; x < 70; x++) {
-        const g = newGame();
+        const g = bare();
         g.inventory.add("braided-rug");
         g.inventory.add("round-table");
         if (
@@ -424,7 +430,7 @@ describe("footprints and turns (note 130 F1)", () => {
   })();
   const { x, y } = spot;
   const pack = (...ids: string[]) => {
-    const g = newGame();
+    const g = bare();
     for (const id of ids) g.inventory.add(id);
     return g;
   };
@@ -556,7 +562,7 @@ describe("footprint checks beyond the anchor (note 130 F2)", () => {
   });
 
   it("a renovation is not taken back while a piece covers its area with a far tile", () => {
-    const g = newGame();
+    const g = bare();
     g.houseTier = 2;
     g.money = 100000;
     expect(orderRenovation(g, "cubby")).toBe(true);
@@ -571,7 +577,7 @@ describe("footprint checks beyond the anchor (note 130 F2)", () => {
   });
 
   it("a bed is not moved onto the far tile of a piece", () => {
-    const g = newGame();
+    const g = bare();
     let found: [number, number] | undefined;
     for (let y = 25; y < 36 && !found; y++)
       for (let x = 37; x < 46 && !found; x++)
@@ -599,7 +605,7 @@ describe("wall pieces (note 130 F3)", () => {
   })();
   const wall = spots[0]!;
   const withPlanter = () => {
-    const g = newGame();
+    const g = bare();
     g.inventory.add("hanging-planter");
     g.inventory.add("hanging-planter");
     return g;
@@ -675,12 +681,12 @@ describe("tables show an item and seats are sat on (note 130 F4)", () => {
   const spot = (() => {
     for (let y = 0; y < 44; y++)
       for (let x = 0; x < 74; x++)
-        if (canStand(newGame(), room, "house", x, y, "round-table", 0))
+        if (canStand(bare(), room, "house", x, y, "round-table", 0))
           return { x, y };
     throw new Error("no table spot");
   })();
   const withTable = () => {
-    const g = newGame();
+    const g = bare();
     g.furniture.add("house", spot.x, spot.y, "round-table", 0);
     return g;
   };
@@ -748,7 +754,7 @@ describe("tables show an item and seats are sat on (note 130 F4)", () => {
   });
 
   it("finds the seat tile and its facing from the turn", () => {
-    const g = newGame();
+    const g = bare();
     g.furniture.add("house", spot.x, spot.y, "oak-chair", 2);
     expect(seatAt(g, "house", spot.x, spot.y)).toEqual({
       x: spot.x,
@@ -763,13 +769,13 @@ describe("furniture light (note 130 F5)", () => {
   const spot = (() => {
     for (let y = 2; y < 44; y++)
       for (let x = 2; x < 70; x++)
-        if (canStand(newGame(), room, "house", x, y, "stone-hearth-screen", 0))
+        if (canStand(bare(), room, "house", x, y, "stone-hearth-screen", 0))
           return { x, y };
     throw new Error("no spot");
   })();
 
   it("glows a lamp from its footprint middle, only when dark", () => {
-    const g = newGame();
+    const g = bare();
     g.furniture.add("house", spot.x, spot.y, "oak-chair", 0);
     expect(lightLayer(g, "house", undefined, true)).toEqual([]);
     g.furniture.add("house", spot.x + 2, spot.y, "oil-lamp", 0);
@@ -780,7 +786,7 @@ describe("furniture light (note 130 F5)", () => {
   });
 
   it("lights a 2 by 1 hearth only when lit, toggled from its right tile, and keeps it in saves", () => {
-    const g = newGame();
+    const g = bare();
     g.furniture.add("house", spot.x, spot.y, "stone-hearth-screen", 0);
     expect(lightLayer(g, "house", undefined, true)).toEqual([]);
     expect(toggleHearth(g, "house", spot.x + 1, spot.y).ok).toBe(true);
@@ -795,7 +801,7 @@ describe("furniture light (note 130 F5)", () => {
   });
 
   it("puts a lifted hearth out", () => {
-    const g = newGame();
+    const g = bare();
     g.furniture.add("house", spot.x, spot.y, "stone-hearth-screen", 0);
     toggleHearth(g, "house", spot.x, spot.y);
     expect(pickUpFurniture(g, "house", spot.x + 1, spot.y).ok).toBe(true);
@@ -818,7 +824,7 @@ describe("furniture light (note 130 F5)", () => {
     };
     FURNITURE.push(def);
     try {
-      const g = newGame();
+      const g = bare();
       g.furniture.add("house", 5, 5, def.id, 0);
       expect(lightLayer(g, "house", undefined, true)).toEqual([
         { x: 5, y: 5, radius: 2, onlyAtNight: true },
@@ -826,5 +832,86 @@ describe("furniture light (note 130 F5)", () => {
     } finally {
       FURNITURE.pop();
     }
+  });
+});
+
+describe("per-people catalogues and the start set (note 130 F6b)", () => {
+  it("gives each style only its own pieces, Brimmer also the unstyled", () => {
+    for (const style of [
+      "human",
+      "brimmer",
+      "elf",
+      "dwarf",
+      "wizard",
+    ] as const) {
+      const stock = catalogueStock(style);
+      expect(stock.length, style).toBeGreaterThanOrEqual(11);
+      for (const f of stock)
+        expect(
+          f.style === style || (style === "brimmer" && !f.style),
+          f.id,
+        ).toBe(true);
+      expect(
+        stock.some((f) => f.style === style),
+        style,
+      ).toBe(true);
+      expect(
+        stock.every((f) => !f.keepsake && !f.festival && !f.catalogueBook),
+      ).toBe(true);
+    }
+    expect(catalogueStock("elf").some((f) => !f.style)).toBe(false);
+    expect(catalogueStock("brimmer").some((f) => !f.style)).toBe(true);
+  });
+
+  it("sells a catalogue once per style", () => {
+    const g = newGame();
+    g.houseTier = 1;
+    g.money = 1_000_000;
+    expect(buyCatalogue(g, "elf")).toBe(true);
+    expect(g.inventory.count("elf-catalogue")).toBe(1);
+    expect(catalogueProblem(g, "elf")).toMatch(/already/);
+    expect(g.catalogue).toBe(false);
+    expect(takeCatalogueCopy(g, "oak-chair", "elf").ok).toBe(false);
+    expect(buyCatalogue(g)).toBe(true);
+    expect(g.catalogue).toBe(true);
+  });
+
+  it("draws the daily pick from core pieces too, never festival, keepsake or token", () => {
+    const seen = new Set<string>();
+    for (let d = 1; d <= 400; d++)
+      for (const f of dailyStock(d)) seen.add(f.id);
+    const ids = [...seen].map((id) => furnitureById(id)!);
+    expect(ids.some((f) => f.style && f.catalogue)).toBe(true);
+    for (const f of ids) {
+      expect(
+        f.festival || f.keepsake || f.station || f.catalogueBook,
+        f.id,
+      ).toBeFalsy();
+      if (f.catalogue)
+        expect(CORE_KINDS as readonly string[]).toContain(f.kind);
+    }
+  });
+
+  it("starts a new game with Oriel's eight pieces placed and none sellable", () => {
+    const g = newGame();
+    const want = [
+      "oak-bed",
+      "cottage-hearth",
+      "farmhouse-table",
+      "rush-chair",
+      "wool-rug",
+      "cottage-window",
+      "pottery-plant",
+      "oriel-keepsake",
+    ];
+    for (const id of want)
+      expect(g.furniture.has(id) || g.furniture.stash.includes(id), id).toBe(
+        true,
+      );
+    expect(g.furniture.stash).toEqual([]);
+    expect(g.furniture.count).toBe(8);
+    expect(itemById("oriel-keepsake")?.keep).toBe(true);
+    g.inventory.add("oriel-keepsake");
+    expect(sell(g.inventory, g, "oriel-keepsake")).toBe(0);
   });
 });
