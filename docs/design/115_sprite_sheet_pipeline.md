@@ -6041,3 +6041,33 @@ sides of the middle masses would roughen them. Stage 1's side leaf is a blob at 
 Review: `art-source/build/review/yt2-apple.png` (at 4x on a light floor the player, the four
 finished stages, the YT1 blockouts of the same stages and the grown apple; the four at 8x;
 everything at 1x on grass; the game's ground shadow under every standing sprite).
+
+## Package YT2b (2026-12-12): apple young stages shape pass
+
+The px shape pass on the four finished young apple stages, judged crop by crop at 8x and at 1x
+on grass, shape level only. `art-source/plants/apple-young-0.png` to `-3.png` are now the
+source; `apple-young-seed.py` is frozen and must not be re-run with `--force`. Silhouette size,
+height, cell and foot of every stage are kept; only existing palette colours are used.
+
+- **Stage 3:** the trunk keeps its 8 px width and 20 px flare but is redrawn with the grown
+  trunk's warmer, mottled bark (a lit `bark` 5 left edge, `bark` 3 and 1 flecks in the body), a
+  slight right jog through y 38 to 43 and a knot with a one pixel bulge on its right at y 41 to
+  42. The root crease at y 51 to 54 now tapers from one pixel to two, with `bark` 1 and 2 edges,
+  instead of a three to four pixel open wedge. The two low side lumps (y 27 to 33) gain hanging
+  leaves: two on the left, two on the right, each a lit left, shaded right pointed leaf one to
+  two pixels below the lump.
+- **Stage 2:** the middle masses are roughened: a bite in the left mass's outline (y 15), a
+  hanging tip under the left mass (x 3, y 19) and a side tip on the right mass (x 15, y 18). The
+  trunk is warmed and mottled (lit `bark` 5 left, flecks), with a one pixel bulge on its right
+  at y 24 to 25 and a darker fleck in the flare.
+- **Stage 1:** the side leaf is redrawn as a diagonal pointed leaf (lit upper left, shaded lower
+  right) reaching up and out from the stem, so it reads as a leaf at 1x, not a blob.
+- **Stage 0:** unchanged.
+
+**Judgement calls:** a trunk of 3 px interior (stage 2) can only be mottled, not gnarled, so it
+gets a bulge and flecks. Stage 3's bend is a one pixel jog, not a lean, to keep the limb join
+at y 33 untouched. One round only; no leaf-level work (single leaf shapes, highlight rhythm)
+was attempted.
+
+Review: `art-source/build/review/yt2b-apple.png` (the same sheet as YT2's, `review_yt.py
+apple`).
