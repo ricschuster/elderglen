@@ -435,9 +435,9 @@ def room(built, lit):
             else:
                 fy, fx = y - 32, x
                 seam = fy % 16 == 15 or fx % 16 == 15
-                c = col("shoal", 1) if seam else col("shoal", 2)
+                c = col("wool", 2) if seam else col("wool", 3)
                 if not seam and (fx + fy) % 11 == 0:
-                    c = col("shoal", 3)
+                    c = col("wool", 4)
             out.putpixel((x, y), (*c, 255))
     sfx = "-lit" if lit else ""
 
