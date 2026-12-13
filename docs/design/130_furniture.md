@@ -177,6 +177,80 @@ oak bed, cottage hearth, farmhouse table, rush chair, wool rug, cottage window, 
 `oriel-keepsake` (placeholder, never sold, story open in note 09), placed on fixed free tiles of the start room, or stashed
 if one does not fit. Existing saves are not changed.
 
+FW1 (2026-12-12): furniture pictures are wired in. `art-source/furniture/export.py` packs `art-source/furniture/<style>/<id>-<rot>.png`
+and `<id>-<rot>-lit.png` into `art/placed/furniture-<W>x<H>` sheets by picture size (cells named `<id>-<rot>` and `<id>-<rot>-lit`; it
+writes nothing without pictures and drops sheets it wrote before; `FURNITURE_SRC` points it at a test folder). A placed piece draws its
+`<id>-<rot>` picture when one exists, else its F2 block; turn 3 with no picture mirrors turn 1 (`furnitureFrame` in `core/furnitureart.ts`).
+The picture's bottom sits on the footprint's bottom edge and its left on the footprint's left; depth, rugs at decal depth and wall pieces on
+the wall tile are as in F2 and F3, and a standing piece (not rug, not wall) gets the ground shadow. A hearth while lit, and a lamp while it
+burns (the F5 conditions), show the `-lit` picture; a lit hearth with a lit picture draws no flame block. The held piece's preview shows its
+picture over the footprint. The pack and shop icon of a piece with a turn 0 picture is `furniture-icon-<id>`, the picture scaled to fit 16 by
+16 at boot (`makeFurnitureIcons`). Look: `scripts/playtest/furniture-fw1-look.mjs` writes `art-source/build/review/fw1-wired.png`.
+
+## Art plan: human country set (Claude, 2026-12-12)
+
+The first art set, by the flow in Proposed: reference look, one shape round for the whole set,
+then finish with a separate shape pass. Owner's rulings above stand; the sizes here are Claude's.
+
+- **View:** the game's three quarter top down view, light from the top left, as the decor (ID1 to
+  ID9) and the machines. Materials (ruling 5): pale and mid oak, rush seats, wool in muted
+  madder red, woad blue and undyed cream, glazed brown and green pottery, whitewashed plaster,
+  iron only for small fittings. Solid warm outline, rounded shading, deep colour (the
+  2026-12-08 hand pass rule).
+- **Picture size:** width is the turned footprint width times 16. Height is the footprint depth
+  times 16 plus how far the piece rises above its footprint, drawn to person height (human about
+  31 px): the bottom row of the picture is the bottom edge of the footprint. Sizes per turn 0:
+
+| Piece | Footprint | Picture (turn 0) | Turns drawn |
+| --- | --- | --- | --- |
+| rush chair, oak chair | 1x1 | 16x32 | 0, 1, 2 (3 is 1 mirrored) |
+| wooden stool | 1x1 | 16x32 | 0 |
+| farmhouse table | 2x2 | 32x48 | 0, 1 |
+| writing desk | 2x1 | 32x32 | 0, 1 (16x48) |
+| oak bed | 2x2 | 32x48 | 0, 1 |
+| wool rug, rag rug, reed mat | 4x3, 3x2, 2x1 | flat, the footprint exactly | 0, 1 |
+| rushlight stand, standing lamp | 1x1 | 16x32 | 0, plus lit |
+| oak shelf, bookshelf | 2x1 | 32x32, 32x48 | 0 |
+| clothes chest, pine wardrobe | 2x1 | 32x32, 32x48 | 0 |
+| pot of herbs | 1x1 | 16x32 | 0 |
+| cottage hearth | 2x1 | 32x48 | 0, plus lit |
+| cottage window, country painting, wall lamp | 1x1 on the back wall | 16x32 | 0, wall lamp plus lit |
+| Oriel's keepsake | 1x1 | 16x16 | 0 |
+
+- **Files:** sources in `art-source/furniture/human/<id>-<rot>.png` and `<id>-<rot>-lit.png`;
+  the export script packs them into `art/placed/furniture-<W>x<H>` sheets named `<id>-<rot>`.
+  A piece or turn with no picture keeps its F2 block, so art lands piece by piece.
+
+### The other four styles (Claude, 2026-12-12)
+
+Drawn after the human set, one package per people, each followed by its shape pass, with the
+same view, outline and sizing rule. Sizes not in the table above: a 3x2 bed 48x48 (turn 1
+32x64), a 3x3 rug 48x48, a 2x1 seat 32x32 (turns 0 and 2; turn 1 16x48, 3 mirrored), a 2x2
+table that does not turn 32x48. Each package also draws its style's older pieces (F6a sort).
+
+- **Brimmer:** burrow homely and low, round and soft shapes, honey oak and walnut, patchwork
+  quilts, brass hat pegs, ledgers and favour boards, round windows. Pieces sit a little lower
+  than human ones (Brimmer height, about 30 px, with a round build).
+  Reviewer pass FBr done 2026-12-12. Hand draw round FBh done 2026-12-12 in two parts (bed,
+  armchair, table tops; then FBh2: the bed's side turn, the rugs, hearth, burrow chair, shelf
+  and plant box).
+- **Elf:** grown pale timber (ash and birch tones) with curved, branching lines, living leaves
+  and vines, woven reed screens, moonpetal glow in cool silver green.
+  FE first draw 2026-12-12; shape pass FEb done 2026-12-12.
+  Reviewer pass FEr done 2026-12-12.
+  Hand draw round FEh done 2026-12-12 (bed and bench side turns redrawn as tops; potted fern
+  leaflet pass left).
+- **Dwarf:** dressed grey and slate stone, smithed dark iron with brass rivets, square and
+  exact, forge red glow, rune plates.
+  FD first draw 2026-12-12; shape pass FDb done 2026-12-12.
+  Reviewer pass FDr done 2026-12-12.
+  Hand draw round FDh done 2026-12-12.
+- **Wizard:** deep blue and violet cloth with stars, brass and glass, books, odd tilted shapes,
+  a glass orb's soft cyan light.
+  FW first draw 2026-12-12; shape pass FWb done 2026-12-12.
+  Reviewer pass FWr done 2026-12-12.
+  Hand draw round FWh done 2026-12-12.
+
 ## Open
 
 - Night indoors: built (note 131, N1 and N2); lamp and hearth glows show indoors.

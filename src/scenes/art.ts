@@ -9,7 +9,9 @@ import { LIGHTNING_ROD } from "../core/lightning";
 import { chestById } from "../core/chestdefs";
 import { MAHOGANY_SEED } from "../core/mahogany";
 import { decorById } from "../core/decor";
+import { furnitureFrameKey } from "../core/furnitureart";
 import {
+  FURNITURE,
   footprintSize,
   furnitureById,
   TURN_FACING,
@@ -420,6 +422,47 @@ const MINE_ICON_IDS = [
 
 export const furnitureKey = (id: string) => `furniture-${id}`;
 
+/** Furniture ids whose pack and shop icon was made from their turn 0 picture (note 130 FW1). */
+const pictureIcons = new Set<string>();
+
+/**
+ * Once at boot, after the sheets: for each furniture piece with a turn 0 picture (`<id>-0`), make a
+ * 16 by 16 icon `furniture-icon-<id>` by scaling the picture to fit (nearest, centred). `iconKey` uses it.
+ */
+export function makeFurnitureIcons(scene: Phaser.Scene): void {
+  for (const def of FURNITURE) {
+    const src = furnitureFrameKey(def.id, 0);
+    const key = `furniture-icon-${def.id}`;
+    if (!scene.textures.exists(src) || scene.textures.exists(key)) continue;
+    const img = scene.textures
+      .get(src)
+      .getSourceImage() as CanvasImageSource & {
+      width: number;
+      height: number;
+    };
+    const tex = scene.textures.createCanvas(key, 16, 16);
+    if (!tex) continue;
+    const k = Math.min(16 / img.width, 16 / img.height);
+    const w = Math.max(1, Math.round(img.width * k));
+    const h = Math.max(1, Math.round(img.height * k));
+    const ctx = tex.getContext();
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(
+      img,
+      0,
+      0,
+      img.width,
+      img.height,
+      (16 - w) >> 1,
+      (16 - h) >> 1,
+      w,
+      h,
+    );
+    tex.refresh();
+    pictureIcons.add(def.id);
+  }
+}
+
 /** The placeholder block of a furniture piece at a turn (note 130 F2): `furniture-box-<id>-<rot>`. */
 export const furnitureBoxKey = (id: string, rot: number) =>
   `furniture-box-${id}-${rot}`;
@@ -516,7 +559,10 @@ export function iconKey(itemId: string): string | undefined {
   if (base === MAHOGANY_SEED) return "icon-mahogany-seed";
   if (sprinklerById(base)) return sprinklerKey(base);
   if (machineById(base)) return machineKey(base);
-  if (furnitureById(base)) return furnitureKey(base);
+  if (furnitureById(base))
+    return pictureIcons.has(base)
+      ? `furniture-icon-${base}`
+      : furnitureKey(base);
   if (decorById(base)) return `decor-${base}`;
   if (chestById(base)) return chestKey(base);
   if (isFarmDecor(base)) return farmDecorKey(base);

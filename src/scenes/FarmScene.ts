@@ -1,3 +1,4 @@
+import { furnitureFrame } from "../core/furnitureart";
 import { feastGive, lanternOn } from "../core/feastexchange";
 import { playFeastReveal } from "./farm-feast-reveal";
 import {
@@ -592,6 +593,8 @@ export class FarmScene extends Phaser.Scene {
   private target!: Phaser.GameObjects.Rectangle;
   /** The held furniture piece's whole footprint, green where it fits and red where not (note 130 F2). */
   private preview!: Phaser.GameObjects.Rectangle;
+  /** The held furniture piece's picture over its footprint preview, when it has one (note 130 FW1). */
+  private previewPic!: Phaser.GameObjects.Image;
   /** The turn of the held furniture piece, and the item it was set for (reset when the held thing changes). */
   private heldRot = 0;
   private heldRotFor = "";
@@ -926,7 +929,19 @@ export class FarmScene extends Phaser.Scene {
       .setStrokeStyle(1, 0xffffff, 0.8)
       .setDepth(DEPTH.decal + 1)
       .setVisible(false);
-    world.push(this.player, this.hat, this.target, this.preview);
+    this.previewPic = this.add
+      .image(0, 0, "__DEFAULT")
+      .setOrigin(0.5, 1)
+      .setAlpha(0.75)
+      .setDepth(DEPTH.decal + 1.5)
+      .setVisible(false);
+    world.push(
+      this.player,
+      this.hat,
+      this.target,
+      this.preview,
+      this.previewPic,
+    );
     this.remote = this.net
       ? new RemotePlayerLayer(this, this.net, this.mapId, (o) =>
           this.uiCamera.ignore(o),
@@ -1534,6 +1549,7 @@ export class FarmScene extends Phaser.Scene {
     this.hud.setTurnShown((def?.turns ?? 0) > 1);
     if (!def) {
       this.preview.setVisible(false);
+      this.previewPic.setVisible(false);
       this.target.setVisible(true);
       return;
     }
@@ -1554,6 +1570,17 @@ export class FarmScene extends Phaser.Scene {
       .setSize(w * ts, d * ts)
       .setFillStyle(fits ? 0x40ff60 : 0xff4040, 0.3)
       .setVisible(true);
+    const frame = furnitureFrame(def.id, this.heldRot, (k) =>
+      this.textures.exists(k),
+    );
+    if (frame) {
+      const pic = this.textures.get(frame.key).getSourceImage();
+      this.previewPic
+        .setTexture(frame.key)
+        .setFlipX(frame.flipX)
+        .setPosition(a.x * ts + pic.width / 2, (a.y + d) * ts)
+        .setVisible(true);
+    } else this.previewPic.setVisible(false);
     this.target.setVisible(false);
   }
 

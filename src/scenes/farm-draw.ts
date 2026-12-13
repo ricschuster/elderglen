@@ -84,7 +84,8 @@ import { CHEST_COLOURS } from "../core/chestdefs";
 import { isLitNow, lightMapKey } from "../core/lights";
 import { LIGHTNING_ROD } from "../core/lightning";
 import { decorTiles, isFarmDecor } from "../core/farmdecor";
-import { footprintSize, furnitureById } from "../core/furniture";
+import { footprintSize, furnitureById, isHearth } from "../core/furniture";
+import { furnitureFrame } from "../core/furnitureart";
 import { CAVE_MAP, caveDehydratorDone } from "../core/cave";
 import {
   GREENHOUSE_FADE_ROW,
@@ -160,6 +161,51 @@ function standing(
   farm.uiCamera.ignore(shadow);
   farm.sprites.push(shadow);
   return image;
+}
+
+/** A lit hearth with no lit picture: a small flame placeholder low on the footprint, above the box (note 130 F5). */
+function drawHearthFlame(
+  farm: FarmScene,
+  p: { x: number; y: number },
+  w: number,
+  d: number,
+): void {
+  const ts = farm.map.tileSize;
+  if (!farm.textures.exists("hearth-flame")) {
+    const t = farm.textures.createCanvas("hearth-flame", 6, 6);
+    const c = t?.getContext();
+    if (t && c) {
+      c.fillStyle = "#ff8a1e";
+      c.fillRect(0, 0, 6, 6);
+      c.fillStyle = "#ffe060";
+      c.fillRect(2, 2, 3, 4);
+      t.refresh();
+    }
+  }
+  const flame = farm.add
+    .image((p.x + w / 2) * ts, (p.y + d) * ts - 3, "hearth-flame")
+    .setOrigin(0.5, 1)
+    .setDepth(tileDepth(p.y + d - 1, ts) + 0.1);
+  farm.uiCamera.ignore(flame);
+  farm.sprites.push(flame);
+}
+
+/** A table that shows an item: its icon centred on the top, just above the table (note 130 F4). */
+function drawTableItem(
+  farm: FarmScene,
+  p: { x: number; y: number; item?: string },
+  w: number,
+  d: number,
+): void {
+  const ts = farm.map.tileSize;
+  const shown = p.item && iconKey(p.item);
+  if (!shown) return;
+  const icon = farm.add
+    .image((p.x + w / 2) * ts, (p.y + d / 2) * ts - 2, shown)
+    .setOrigin(0.5, 0.5)
+    .setDepth(tileDepth(p.y + d - 1, ts) + 0.1);
+  farm.uiCamera.ignore(icon);
+  farm.sprites.push(icon);
 }
 
 /** The machines are person height (16 by 32, IR15b): their ready mark sits near the top. */
@@ -259,15 +305,28 @@ export function drawGround(farm: FarmScene): void {
   if (isHouseMap(farm.mapId)) farm.drawDecor();
   for (const p of farm.state.furniture.each(farm.mapId)) {
     const def = furnitureById(p.id);
+    const lampLit = !!def?.light && (isHearth(p.id) ? !!p.lit : farm.lampsOn());
+    const frame = def
+      ? furnitureFrame(
+          def.id,
+          p.rot ?? 0,
+          (k) => farm.textures.exists(k),
+          lampLit,
+        )
+      : undefined;
     if (def?.wall) {
       // A wall piece hangs on the wall tile, over the wall and under anything standing (note 130 F3).
+      const pic = frame
+        ? farm.textures.get(frame.key).getSourceImage()
+        : undefined;
       const image = farm.add
         .image(
-          (p.x + 0.5) * ts,
+          pic ? p.x * ts + pic.width / 2 : (p.x + 0.5) * ts,
           (p.y + 1) * ts,
-          ensureFurnitureBox(farm, def, 0),
+          frame?.key ?? ensureFurnitureBox(farm, def, 0),
         )
         .setOrigin(0.5, 1)
+        .setFlipX(frame?.flipX ?? false)
         .setDepth(tileDepth(p.y, ts) - 0.5);
       farm.uiCamera.ignore(image);
       farm.sprites.push(image);
@@ -285,6 +344,23 @@ export function drawGround(farm: FarmScene): void {
         farm.sprites.push(patch);
         farm.windowPatches.push(patch);
       }
+      continue;
+    }
+    if (def && frame) {
+      // The piece's picture (note 130 FW1): bottom on the footprint's bottom edge, left on its left edge.
+      const rot = p.rot ?? 0;
+      const [w, d] = footprintSize(def, rot);
+      const pic = farm.textures.get(frame.key).getSourceImage();
+      const image = farm.add
+        .image(p.x * ts + pic.width / 2, (p.y + d) * ts, frame.key)
+        .setOrigin(0.5, 1)
+        .setFlipX(frame.flipX)
+        .setDepth(def.rug ? DEPTH.decal : tileDepth(p.y + d - 1, ts));
+      farm.uiCamera.ignore(image);
+      farm.sprites.push(image);
+      if (!def.rug) standing(farm, image, Math.min(w * 16 - 2, 40));
+      if (p.lit && def.light && !frame.lit) drawHearthFlame(farm, p, w, d);
+      drawTableItem(farm, p, w, d);
       continue;
     }
     if (!def || !furnitureIsBlock(def)) {
@@ -306,36 +382,8 @@ export function drawGround(farm: FarmScene): void {
     farm.uiCamera.ignore(image);
     farm.sprites.push(image);
     if (!def.rug) standing(farm, image, Math.min(w * 16 - 2, 40));
-    // A lit hearth: a small flame placeholder low on the footprint, above the box (note 130 F5).
-    if (p.lit && def.light) {
-      if (!farm.textures.exists("hearth-flame")) {
-        const t = farm.textures.createCanvas("hearth-flame", 6, 6);
-        const c = t?.getContext();
-        if (t && c) {
-          c.fillStyle = "#ff8a1e";
-          c.fillRect(0, 0, 6, 6);
-          c.fillStyle = "#ffe060";
-          c.fillRect(2, 2, 3, 4);
-          t.refresh();
-        }
-      }
-      const flame = farm.add
-        .image((p.x + w / 2) * ts, (p.y + d) * ts - 3, "hearth-flame")
-        .setOrigin(0.5, 1)
-        .setDepth(tileDepth(p.y + d - 1, ts) + 0.1);
-      farm.uiCamera.ignore(flame);
-      farm.sprites.push(flame);
-    }
-    // A table that shows an item: its icon centred on the top, just above the table (note 130 F4).
-    const shown = p.item && iconKey(p.item);
-    if (shown) {
-      const icon = farm.add
-        .image((p.x + w / 2) * ts, (p.y + d / 2) * ts - 2, shown)
-        .setOrigin(0.5, 0.5)
-        .setDepth(tileDepth(p.y + d - 1, ts) + 0.1);
-      farm.uiCamera.ignore(icon);
-      farm.sprites.push(icon);
-    }
+    if (p.lit && def.light) drawHearthFlame(farm, p, w, d);
+    drawTableItem(farm, p, w, d);
   }
   // The lever of dangerous mode: a ladder-like post, red while the mode is on (placeholder art).
   for (const s of farm.map.services)
