@@ -100,7 +100,14 @@ def shell(ground, exits):
         return STRIPS.get(gx, "plain-0" if gx % 2 else "plain-1")
 
     tiles = seed.load()
-    out = seed.render(grid, face_at=face_at, floor_at=lambda x, y: flag_at(tiles, x + x0, y + y0),
+
+    def floor_at(x, y):
+        # a floor cell between two walls is the door passage through the thick wall (I1c)
+        if 0 < x < len(grid[0]) - 1 and grid[y][x - 1] == "W" and grid[y][x + 1] == "W":
+            return tiles["passage"]
+        return flag_at(tiles, x + x0, y + y0)
+
+    out = seed.render(grid, face_at=face_at, floor_at=floor_at,
                       door_at=lambda x, y: (x, y) in doors, tiles=tiles)
     return hand_caps(out, tiles)
 
@@ -219,7 +226,7 @@ def main():
     pw, ph = panels[0].width * Z, panels[0].height * Z
     pad, lab = 16, 18
     W = pad + pw + pad + sh.width + pad
-    H = pad + 2 * (lab + ph + pad)
+    H = max(pad + 2 * (lab + ph + pad), pad + lab + sh.height + pad + lab + 3 * TS * 4 + pad)
     canvas = Image.new("RGBA", (W, H), (50, 46, 44, 255))
     for i, (p, name) in enumerate(zip(panels, ("human start set", "Brimmer start set"))):
         y = pad + i * (lab + ph + pad)
@@ -230,6 +237,15 @@ def main():
     bg = Image.new("RGBA", sh.size, (122, 108, 94, 255))
     bg.alpha_composite(sh)
     canvas.alpha_composite(bg, (sx, pad + lab))
+    # a stair sample (the map has no stairs): left stringer, treads, right stringer, 3 tiles
+    st = np.zeros((3 * TS, 3 * TS), np.uint8)
+    for r in range(3):
+        for c, n in enumerate(("stair-left", "stair-tread", "stair-right")):
+            st[r * TS:(r + 1) * TS, c * TS:(c + 1) * TS] = tiles[n]
+    st = Image.fromarray(px.to_rgba(st, pal), "RGBA").resize((3 * TS * 4, 3 * TS * 4), Image.NEAREST)
+    sy = pad + lab + sh.height + pad
+    label(canvas, "Stair sample (4x)", sx, sy)
+    canvas.alpha_composite(st, (sx, sy + lab))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     canvas.save(OUT)
     print(f"keyframe {os.path.relpath(OUT, ROOT)} {W}x{H}: {len(tiles)} tiles, "

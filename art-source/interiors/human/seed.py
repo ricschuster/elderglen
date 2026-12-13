@@ -494,7 +494,7 @@ SHEET_ROWS = [
     ["cap-top", "cap-left", "cap-right", "cap-bottom", "corner-out-tl", "corner-out-tr",
      "corner-out-bl", "corner-out-br"],
     ["notch-left", "notch-right", "stub-top", "face-end-left", "face-end-right", "void"],
-    ["flag-a", "flag-b", "flag-c", "flag-d", "doorway"],
+    ["flag-a", "flag-b", "flag-c", "flag-d", "passage", "doorway"],
     ["stair-tread", "stair-left", "stair-right", "counter", "sink", "larder"],
 ]
 
