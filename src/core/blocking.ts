@@ -8,6 +8,7 @@ import {
   stableBlocks,
 } from "./animals";
 import { LEVER_KIND } from "./danger";
+import { furnitureById } from "./furniture";
 import { potAt } from "./gardenpot";
 import { gateOpen, parseGate } from "./gates";
 import { horseBlocks } from "./horse";
@@ -84,6 +85,17 @@ function furnaceAt(state: GameState, map: FarmMap, x: number, y: number) {
   return state.furnace.gifted && map.serviceAt(x, y)?.kind === "furnace";
 }
 
+/** A placed piece blocks movement, except a bed, which is walked into (note 134 ruling 2). */
+function furnitureBlocks(
+  state: BlockWorld["state"],
+  mapId: string,
+  x: number,
+  y: number,
+): boolean {
+  const piece = state.furniture.pieceAt(mapId, x, y);
+  return !!piece && furnitureById(piece.id)?.kind !== "bed";
+}
+
 /**
  * True if the farmer cannot stand on the tile: a wall, tree, rock, machine or
  * a horse left standing there (never one that is ridden or at the stable).
@@ -119,7 +131,7 @@ export function tileBlockedNoHorse(
       animalSlots(state, mapId === COOP_MAP ? "coop" : "barn").some(
         (s) => s.x === x && s.y === y,
       )) ||
-    state.furniture.blocks(mapId, x, y) ||
+    furnitureBlocks(state, mapId, x, y) ||
     !!state.casks.at(x, y, mapId) ||
     !!state.chests.at(mapId, x, y) ||
     !!state.placed.covering(lightMapKey(mapId), x, y) ||
