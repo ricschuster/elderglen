@@ -24,12 +24,13 @@ export const interiorsPass: MapArtPass = {
 
 const ALL_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const SET = "int-human-";
-/** Built-in fixtures with art in the set; the rest (the TV, the hearth, beds) stay placeholder. */
+/** Built-in fixtures with art in the set; the rest (beds) stay placeholder. */
 const FIXTURE_ART: Readonly<Record<string, string>> = {
   "counter-1": "counter",
   "counter-2": "counter",
   sink: "sink",
   fridge: "larder",
+  "weather-glass": "weather-glass",
 };
 /** The shade over floor pixels by a wall: a stand in for the key frame's one palette step down. */
 const SHADE_ALPHA = 0.3;
@@ -114,14 +115,11 @@ function paintHouse(env: MapArtEnv): void {
         ctx.globalAlpha = 1;
       }
     }
-  // Worn hollows: inside the door, and in front of the built-in hearth (I1c key frame).
+  // Worn hollows: inside the door (I1c key frame).
   const wear = img("wear");
   if (wear) {
     for (const e of shell.entries)
       if (mine(e.x, e.y)) ctx.drawImage(wear, e.x * TS, e.y * TS);
-    for (const f of shell.fixtures)
-      if (f.name === "hearth" && mine(f.x, f.y + 1))
-        ctx.drawImage(wear, f.x * TS + (f.w - 1) * 8, (f.y + 1) * TS - 2);
   }
   // Built-in fixtures with art: the set's picture standing on the cell's foot.
   for (const f of shell.fixtures) {

@@ -225,7 +225,7 @@ export function flagBlock(x: number, y: number): string {
 export const HOUSE_STRIPS: Readonly<Record<number, string>> = {
   26: "post",
   33: "post",
-  35: "window",
+  34: "window",
   38: "post",
   42: "post",
   47: "post",

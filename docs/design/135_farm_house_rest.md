@@ -92,3 +92,16 @@ floors (ruling 2)".
 ## Built
 
 - **I2a stairs (2026-12-13):** see note 133 Built, "I2a stairs".
+- **I2b weather glass and one hearth (2026-12-13):** the `tv` fixture is a `weather-glass`
+  fixture on the same tile (35,30), with a `weather-glass` service point on it so Action says
+  the forecast (`forecastLine`, as the board). The TV had no Action before, only the bed
+  screen's forecast, so the service is new. The built-in hearth object, its collision cells
+  and fixture tile ids (36 and 37, row 30) are gone; the start hearth piece stands at
+  (36,30) in the current frame, the old built-in tile (the old tile 32 stays as a fallback).
+  Old saves keep a placed hearth where it is; the built-in was never saved, so no migration.
+  The art is `human/weather-glass.png` (16 by 32, seeded once by `seed_weather_glass.py`,
+  structure pass only; a shape pass is next), packed by `export.py` into
+  `interior-human-16x32` and drawn on the fixture like the counter. Judgement calls: the
+  start window and its lintel strip moved from column 35 to 34 (the glass hangs on column 35's
+  face); the worn hollow before the built-in hearth is dropped (the hearth is furniture
+  now). Review: `art-source/build/review/i2b-weather-glass.png` (`review_i2b.py`).

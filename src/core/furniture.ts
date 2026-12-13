@@ -724,7 +724,8 @@ const startSlots = (): { kind: string; at: [number, number][] }[] => [
   // The old tier 0 bed tile (40,37) sits in a one tile niche at the south wall, so no 2x2 bed can cover it
   // (note 134 B2). The bed stands in the south east corner of the room beside it, with floor below its foot.
   { kind: "bed", at: at5([38, 29], [38, 24]) },
-  { kind: "hearth", at: at5([32, 24]) },
+  // Under the chimney, where the built-in hearth stood (note 135 I2b); the old tile is the fallback.
+  { kind: "hearth", at: at5([36, 24], [32, 24]) },
   { kind: "table", at: at5([34, 27]) },
   {
     kind: "chair",
@@ -734,7 +735,7 @@ const startSlots = (): { kind: string; at: [number, number][] }[] => [
     kind: "rug",
     at: at5([34, 28], [35, 28]),
   },
-  { kind: "window", at: at5([35, 23]) },
+  { kind: "window", at: at5([34, 23]) },
   {
     kind: "plant",
     at: at5([40, 26], [40, 27]),

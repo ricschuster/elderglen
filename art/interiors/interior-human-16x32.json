@@ -1,4 +1,9 @@
 {
   "cell": [16, 32],
-  "names": ["int-human-counter", "int-human-sink", "int-human-larder"]
+  "names": [
+    "int-human-counter",
+    "int-human-sink",
+    "int-human-larder",
+    "int-human-weather-glass"
+  ]
 }

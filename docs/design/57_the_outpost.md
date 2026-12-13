@@ -48,7 +48,7 @@ Rules that keep them apart:
 - **Forecast:** tomorrow's weather. It is a rule in `src/core/` that reads the
   same roll the overnight step uses, so it is never wrong. A festival heads-up
   the day before is also posted.
-- **The farmhouse TV gives the same forecast (Stardew, decided 2026-11-06).** The
+- **The farmhouse weather glass gives the same forecast (Stardew's TV, decided 2026-11-06; it became a weather glass in note 135 ruling 4, 2026-12-13).** The
   owner confirmed the forecast and says the real TV also has a luck report and a
   cooking show, which we do not copy yet (SC-33). It reads the same rule, so the TV, the board and
   the steward never disagree. The bed forecast already in

@@ -4,7 +4,7 @@ Reads the hand drawn PNGs of `art-source/interiors/human/` (`seed.load()`) and w
 `home` palette variant as RGBA, 16 cells to a row:
 
     art/interiors/interior-human-16x16.png/.json   the shell pieces, cut to 16 by 16 cells
-    art/interiors/interior-human-16x32.png/.json   the kitchen fixtures (counter, sink, larder)
+    art/interiors/interior-human-16x32.png/.json   the fixtures (counter, sink, larder, weather-glass)
 
 Keys are `int-human-<piece>`. A face strip (16 by 48) gives `int-human-face-<kind>-<row>` for
 rows 0 (top) to 2; a flag block (48 by 48) gives `int-human-flag-<block>-<i>`, i = row * 3 +
@@ -30,7 +30,7 @@ from seed import px, TS  # noqa: E402
 OUT = os.path.join(ROOT, "art", "interiors")
 COLS = 16
 PREFIX = "int-human-"
-TALL = ["counter", "sink", "larder"]
+TALL = ["counter", "sink", "larder", "weather-glass"]
 
 
 def cells(tiles):

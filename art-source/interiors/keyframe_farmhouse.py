@@ -36,18 +36,18 @@ Z = 3
 
 # The start set (a new game, layout 6): id, tile x, y. The same tiles for every people.
 START = {
-    "human": [("oak-bed", 38, 30), ("cottage-hearth", 32, 30), ("farmhouse-table", 34, 33),
-              ("rush-chair", 36, 33), ("wool-rug", 34, 34), ("cottage-window", 35, 29),
+    "human": [("oak-bed", 38, 30), ("cottage-hearth", 36, 30), ("farmhouse-table", 34, 33),
+              ("rush-chair", 36, 33), ("wool-rug", 34, 34), ("cottage-window", 34, 29),
               ("pottery-plant", 40, 32), ("oriel-keepsake", 40, 35)],
-    "brimmer": [("quilt-bed", 38, 30), ("burrow-hearth", 32, 30), ("round-table", 34, 33),
-                ("armchair", 36, 33), ("braided-rug", 34, 34), ("round-window", 35, 29),
+    "brimmer": [("quilt-bed", 38, 30), ("burrow-hearth", 36, 30), ("round-table", 34, 33),
+                ("armchair", 36, 33), ("braided-rug", 34, 34), ("round-window", 34, 29),
                 ("burrow-plant", 40, 32), ("oriel-keepsake", 40, 35)],
 }
 # Which face strip each top wall column takes (the rest plain, alternating by column).
-STRIPS = {26: "post", 33: "post", 35: "window", 38: "post", 42: "post", 47: "post",
+STRIPS = {26: "post", 33: "post", 34: "window", 38: "post", 42: "post", 47: "post",
           29: "patch", 50: "patch"}
 FIXTURE_ART = {"counter-1": "counter", "counter-2": "counter", "sink": "sink",
-               "fridge": "larder"}
+               "fridge": "larder", "weather-glass": "weather-glass"}
 
 
 def load_map():
@@ -197,7 +197,7 @@ def compose(style, base, fixtures, pal, fdefs):
         if art:
             im = Image.fromarray(px.to_rgba(seed.load()[art], pal), "RGBA")
             stand.append((im, (tx - x0) * TS, (ty + 1 - y0) * TS, True))
-        else:  # no art yet (the TV and the built-in hearth): a dotted box
+        else:  # no art yet (none left in the start room since I2b): a dotted box
             bx, by = (tx - x0) * TS, (ty - y0) * TS
             for i in range(0, tw * TS, 2):
                 d.point([(bx + i, by), (bx + i, by + TS - 1)], fill=(120, 100, 80, 255))
