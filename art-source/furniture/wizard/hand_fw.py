@@ -527,13 +527,14 @@ def room(built, lit):
         return tuple(pal[I(r, s)])
     W, H = 14 * 16, 8 * 16
     out = Image.new("RGBA", (W, H))
-    rng = np.random.default_rng(7)
     for y in range(H):
         for x in range(W):
-            if y < 30:
-                c = col("azure", 1) if rng.random() > 0.1 else col("azure", 2)
-                if y % 8 == 7:
-                    c = col("azure", 0)
+            if y < 30:   # a calm dusky plaster wall over a walnut wainscot
+                c = col("wool", 1) if y < 20 else col("soil", 2)
+                if y == 20:
+                    c = col("soil", 3)
+                elif y > 20 and x % 16 == 15:
+                    c = col("soil", 1)
             elif y < 32:
                 c = col("soil", 0)
             else:
@@ -556,8 +557,8 @@ def room(built, lit):
     flip = rgba["starry-chair-1"].transpose(Image.FLIP_LEFT_RIGHT)
     stand = [("brass-hearth-0", 8, 48), ("book-shelf-0", 128, 48), ("glow-plant-0", 174, 50),
              ("glass-orb-lamp-0", 150, 56), ("canopy-bed-0", 170, 112),
-             ("brass-table-0", 72, 112), ("starry-chair-0", 48, 112),
-             (flip, 60, 100), ("starry-chair-1", 106, 100), ("starry-chair-2", 82, 78),
+             ("brass-table-0", 72, 112), ("starry-chair-0", 80, 78),
+             (flip, 56, 104), ("starry-chair-1", 104, 104), ("starry-chair-2", 30, 84),
              (human, 4, 124), (brim, 22, 124)]
     for n, x, ground in sorted(stand, key=lambda t: t[2]):
         im = n if isinstance(n, Image.Image) else pic(n)
