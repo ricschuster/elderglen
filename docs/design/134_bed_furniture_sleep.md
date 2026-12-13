@@ -57,3 +57,24 @@ the game, 2026-12-13).
 - **B2, scene and maps:** bed footprints walkable, the bed prompt on stepping in, the markers
   out of `house.json` (all tiers and cabins), `BedScene`'s move button out, the start bed
   placed on the old marker tiles; the touch and restart-day playtests.
+
+## Built
+
+### B1 rules (2026-12-13)
+
+- `src/core/homes.ts`: `bedsIn`, `bedAt`, `bedHead` (the pillow tile), `bedPromptAt` (true inside a bed
+  footprint of any home), `bedOwnerProblem`. `bedOf(g, owner, sleptAt?)` and `wakeSpot(g, map, sleptAt?)`
+  wake on the head of the bed slept in (held as the bed's anchor tile) while it stands, else the owner's bed
+  nearest the door entry, else `defaultBed(tier)`, kept as a plain no-bed coordinate.
+- Removed: `bedMoveProblem`, `moveBed`, `applyBedMove`, the `bed-move` intent (room world and guest apply),
+  `CabinBook.beds`, and the "Move my bed here" button in `BedScene`. An old save's `beds` is read and dropped.
+- Owner rule (ruling 3): `home-pickup` and the local lift refuse a bed that is not the player's home, with
+  "Only the one who lives here can move their bed." The last bed may be picked up (ruling 4).
+- The room world's slept-in record is now the bed's anchor tile per player (map and tile), not just the map.
+- Judgement calls: the head tile is top row and left column at turn 0, and turns by `TURN_FACING` (beds do
+  not turn today, `turns` 0). The start bed's first slot tile is the anchor (40,36) so it covers the old tier 0
+  tile (40,37, the `defaultBed(0)` tile; the marker object sits at y 36.x), but the `bed` service marker still
+  blocks `canStand` there until B2 removes it, so for now the start bed lands on its old fallback (38,30).
+- B2 must: remove the markers (then the first slot places the bed on the old tile; add a test that it covers
+  `defaultBed(0)`), walkable bed footprints and the prompt via `bedPromptAt`, single-player slept-in tile into
+  `wakeSpot`'s third argument, the lying-in-bed wake fade, and the playtests.
