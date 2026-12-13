@@ -4,6 +4,7 @@ import {
   DECOR,
   DECOR_ROOMS,
   applyDecor,
+  decorById,
   buyDecor,
   decorProblem,
   roomAt,
@@ -17,10 +18,28 @@ import { RENOVATIONS, houseHolds } from "../src/core/house";
 import { deserialize, newGame, serialize } from "../src/core/save";
 
 describe("decor data", () => {
-  it("has unique items that cannot be sold, two wallpapers and two floors", () => {
+  it("has unique items that cannot be sold, two wallpapers and two floors a people", () => {
     expect(new Set(DECOR.map((d) => d.id)).size).toBe(DECOR.length);
-    expect(DECOR.filter((d) => d.kind === "wallpaper")).toHaveLength(2);
-    expect(DECOR.filter((d) => d.kind === "floor")).toHaveLength(2);
+    expect(DECOR.filter((d) => d.kind === "wallpaper")).toHaveLength(10);
+    expect(DECOR.filter((d) => d.kind === "floor")).toHaveLength(10);
+    for (const people of ["human", "elf", "wizard", "halfling", "dwarf"])
+      for (const kind of ["wallpaper", "floor"])
+        expect(
+          DECOR.filter((d) => d.people === people && d.kind === kind),
+          `${people} ${kind}`,
+        ).toHaveLength(2);
+    // the built four keep their ids (saves hold them) and stay at the carpenter
+    for (const id of [
+      "wallpaper-linen",
+      "wallpaper-moss",
+      "floor-planks",
+      "floor-slate",
+    ])
+      expect(decorById(id)?.seller, id).toBe("carpenter");
+    // a corner sells its own people's pieces and the carpenter the halfling (Brimmer) ones
+    for (const d of DECOR)
+      if (d.people === "halfling") expect(d.seller, d.id).toBe("carpenter");
+      else expect(["carpenter", d.people], d.id).toContain(d.seller);
     for (const d of DECOR) expect(itemById(d.id)?.keep, d.id).toBe(true);
   });
 

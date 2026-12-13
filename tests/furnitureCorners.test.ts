@@ -110,3 +110,20 @@ describe("furniture corners on the maps (note 132 S2)", () => {
     expect(counterShutLine(when(1, 8), "hermit-tower", "hermit")).toBe("");
   });
 });
+
+describe("coverings at the corners (note 135 ruling 3)", () => {
+  it("each corner lists its own coverings and sells them into the pack", async () => {
+    const { offerIds, shopBuy } = await import("../src/core/shopoffers");
+    const { DECOR } = await import("../src/core/decor");
+    for (const [style, , , stock] of CORNERS) {
+      const own = DECOR.filter((d) => d.seller === style).map((d) => d.id);
+      expect(own.length, style).toBeGreaterThan(0);
+      const g = newGame();
+      g.money = 10000;
+      expect(offerIds(g, stock)).toEqual(expect.arrayContaining(own));
+      expect(shopBuy(g, stock, own[0]!, 1)).toBeUndefined();
+      expect(g.inventory.count(own[0]!)).toBe(1);
+      expect(g.money).toBe(10000 - DECOR.find((d) => d.id === own[0])!.price);
+    }
+  });
+});

@@ -3,28 +3,180 @@
     "id": "wallpaper-linen",
     "name": "Linen wallpaper",
     "kind": "wallpaper",
+    "people": "human",
+    "seller": "carpenter",
     "price": 200,
     "color": "#d8c9a3"
+  },
+  {
+    "id": "wallpaper-sprig",
+    "name": "Sprig wallpaper",
+    "kind": "wallpaper",
+    "people": "human",
+    "seller": "human",
+    "price": 200,
+    "color": "#e3d3b0"
   },
   {
     "id": "wallpaper-moss",
     "name": "Mossy wallpaper",
     "kind": "wallpaper",
+    "people": "elf",
+    "seller": "carpenter",
     "price": 200,
     "color": "#6f8f5a"
+  },
+  {
+    "id": "wallpaper-fern",
+    "name": "Fern wallpaper",
+    "kind": "wallpaper",
+    "people": "elf",
+    "seller": "elf",
+    "price": 200,
+    "color": "#a9bf8a"
+  },
+  {
+    "id": "wallpaper-stars",
+    "name": "Starry wallpaper",
+    "kind": "wallpaper",
+    "people": "wizard",
+    "seller": "wizard",
+    "price": 200,
+    "color": "#3f3560"
+  },
+  {
+    "id": "wallpaper-runes",
+    "name": "Runed wallpaper",
+    "kind": "wallpaper",
+    "people": "wizard",
+    "seller": "wizard",
+    "price": 200,
+    "color": "#5a4a7a"
+  },
+  {
+    "id": "wallpaper-burrow",
+    "name": "Burrow wallpaper",
+    "kind": "wallpaper",
+    "people": "halfling",
+    "seller": "carpenter",
+    "price": 200,
+    "color": "#9a7a52"
+  },
+  {
+    "id": "wallpaper-daisy",
+    "name": "Daisy wallpaper",
+    "kind": "wallpaper",
+    "people": "halfling",
+    "seller": "carpenter",
+    "price": 200,
+    "color": "#e0c878"
+  },
+  {
+    "id": "wallpaper-ashlar",
+    "name": "Ashlar wallpaper",
+    "kind": "wallpaper",
+    "people": "dwarf",
+    "seller": "dwarf",
+    "price": 200,
+    "color": "#8a8478"
+  },
+  {
+    "id": "wallpaper-ironband",
+    "name": "Iron band wallpaper",
+    "kind": "wallpaper",
+    "people": "dwarf",
+    "seller": "dwarf",
+    "price": 200,
+    "color": "#55504c"
   },
   {
     "id": "floor-planks",
     "name": "Plank flooring",
     "kind": "floor",
+    "people": "human",
+    "seller": "carpenter",
     "price": 200,
     "color": "#a67c52"
+  },
+  {
+    "id": "floor-checker",
+    "name": "Checkered flooring",
+    "kind": "floor",
+    "people": "human",
+    "seller": "human",
+    "price": 200,
+    "color": "#c9b48a"
+  },
+  {
+    "id": "floor-birch",
+    "name": "Birch flooring",
+    "kind": "floor",
+    "people": "elf",
+    "seller": "elf",
+    "price": 200,
+    "color": "#d6c49c"
+  },
+  {
+    "id": "floor-leaf",
+    "name": "Leaf mould flooring",
+    "kind": "floor",
+    "people": "elf",
+    "seller": "elf",
+    "price": 200,
+    "color": "#6b7a4a"
+  },
+  {
+    "id": "floor-starlit",
+    "name": "Starlit flooring",
+    "kind": "floor",
+    "people": "wizard",
+    "seller": "wizard",
+    "price": 200,
+    "color": "#382f52"
+  },
+  {
+    "id": "floor-rune",
+    "name": "Runed flooring",
+    "kind": "floor",
+    "people": "wizard",
+    "seller": "wizard",
+    "price": 200,
+    "color": "#64557f"
+  },
+  {
+    "id": "floor-earth",
+    "name": "Packed earth flooring",
+    "kind": "floor",
+    "people": "halfling",
+    "seller": "carpenter",
+    "price": 200,
+    "color": "#8a6a48"
+  },
+  {
+    "id": "floor-rush",
+    "name": "Rush matting",
+    "kind": "floor",
+    "people": "halfling",
+    "seller": "carpenter",
+    "price": 200,
+    "color": "#b8934f"
   },
   {
     "id": "floor-slate",
     "name": "Slate flooring",
     "kind": "floor",
+    "people": "dwarf",
+    "seller": "carpenter",
     "price": 200,
     "color": "#6d7480"
+  },
+  {
+    "id": "floor-ironplate",
+    "name": "Iron plate flooring",
+    "kind": "floor",
+    "people": "dwarf",
+    "seller": "dwarf",
+    "price": 200,
+    "color": "#5c5f66"
   }
 ]

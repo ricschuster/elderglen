@@ -18,6 +18,7 @@ import {
   furnitureById,
   type FurnitureStyle,
 } from "./furniture";
+import { buyDecor, decorById, decorProblem, decorSoldBy } from "./decor";
 import { itemById } from "./items";
 import { potPrice } from "./professions";
 import { POT_ITEM } from "./pots";
@@ -90,6 +91,7 @@ export function offerIds(g: GameState, stock?: ShopStock): string[] {
   if (style)
     return [
       ...coreSet(style).map((f) => f.id),
+      ...decorSoldBy(style).map((d) => d.id),
       ...(catalogueListed(g, style) ? [catalogueItemOf(style)] : []),
     ];
   switch (stock) {
@@ -121,7 +123,8 @@ export function offerPrice(
   stock: ShopStock | undefined,
   id: string,
 ): number {
-  if (furnStyle(stock)) return furnitureById(id)?.price ?? 0;
+  if (furnStyle(stock))
+    return decorById(id)?.price ?? furnitureById(id)?.price ?? 0;
   switch (stock) {
     case "herb":
       return herbPrice(id);
@@ -167,6 +170,11 @@ export function shopBuy(
       return (
         catalogueProblem(g, style) ??
         (buyCatalogue(g, style) ? undefined : "You cannot buy that.")
+      );
+    if (decorById(id))
+      return (
+        decorProblem(g, id) ??
+        (buyDecor(g, id) ? undefined : "You cannot buy that.")
       );
     return buySellerPiece(g, id)
       ? undefined
