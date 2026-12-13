@@ -93,9 +93,10 @@ The sellers, from note 130 ruling 7 with ruling 3 here:
   keep their own services. Each map has one stand (a solid fixture tile with a service marker) and
   two or three solid shelf tiles beside it as fixed scenery, from the maps' own placeholder
   fixtures (the stand is the counter tile, the pieces the shelf tile; real art is S3). Stand tiles:
-  general store (3,26) with pieces at (4,26) to (6,26); healer (1,18) with pieces at (1,16) and
-  (2,16); library (2,21) with pieces at (3,21) and (4,21); hermit's tower (1,13) with pieces at
-  (2,13) and (2,12). Hours: the store, healer and library corners keep their shop's counter
+  general store (6,26) with pieces at (3,26) to (5,26), the shelf run down to (3,25); healer
+  (3,18) with pieces at (1,18) and (2,18); library (2,20) with pieces at (2,21) to (4,21);
+  hermit's tower (2,14) on its shelf, with pieces at (1,14), (1,15) and (2,15). Each stand has
+  two player tiles and leaves every aisle 2 wide (the interior reach gate). Hours: the store, healer and library corners keep their shop's counter
   hours and festival closures (`COUNTERS`); the hermit's corner has its own shop row,
   `hermit-corner` (keeper Rosmarin, 9:00 to 17:00, no closed day, open in rain), and her
   elderfruit counter keeps no hours.
