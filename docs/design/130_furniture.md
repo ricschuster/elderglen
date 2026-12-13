@@ -237,6 +237,7 @@ table that does not turn 32x48. Each package also draws its style's older pieces
 - **Elf:** grown pale timber (ash and birch tones) with curved, branching lines, living leaves
   and vines, woven reed screens, moonpetal glow in cool silver green.
   FE first draw 2026-12-12; shape pass FEb done 2026-12-12.
+  Reviewer pass FEr done 2026-12-12.
 - **Dwarf:** dressed grey and slate stone, smithed dark iron with brass rivets, square and
   exact, forge red glow, rune plates.
   FD first draw 2026-12-12; shape pass FDb done 2026-12-12.
