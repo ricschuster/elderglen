@@ -688,8 +688,8 @@ if (atDoor.map !== "house")
     `Action on the house door did not enter the house (map ${atDoor.map}, tile ${atDoor.tile.x},${atDoor.tile.y}, pos ${atDoor.pos.x.toFixed(1)},${atDoor.pos.y.toFixed(1)}, exit ${atDoor.exit})`,
   );
 else {
-  // The bed is at 40,30 on the house map; stand below it.
-  await walkTo(40, 31);
+  // defaultBed(0): the tier 0 bed is at 40,36 (layout 6); stand below it.
+  await walkTo(40, 37);
   await faceTo("up");
   const day = (await bot.snap()).day;
   await actTool();
