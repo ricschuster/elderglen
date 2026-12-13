@@ -120,6 +120,9 @@ Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
 - **I1, the farm house key frame:** the human cottage set (top wall, caps, corners, floor,
   door notch, window, hearth, stove, stairs) for the tier 1 ground floor, with the approved
   furniture placed; references first, shape pass, reviewer, hand draw round, owner's look.
+- **I1e, the set in game:** the human cottage set packed into a sheet, a pure shell picker
+  (caps from the neighbours, floor blocks by position) and the interiors pass painting
+  `house.json` with it; the other interiors keep the placeholder.
 - **I2, the rest of the farm house:** tier 2 upper floor, spouse room, renovations, cellar;
   wallpaper and flooring redrawn as wall faces and floors (ruling 2).
 - **I3 onwards, one set a package:** Brimmer, then elf, dwarf, wizard and kingdom stone with
@@ -222,3 +225,34 @@ Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
       `cream` 1 joints, as `bark` 3 read as red brick. The worn hollows are a key frame
       overlay, as a per-position block cannot know where the door and hearth are; the game
       will need the same placement when the interior renderer is built.
+- **I1e set in game (2026-12-13):** the owner's instruction: put the set into the game
+  before the owner's look; the I1c floor stays as it is.
+  - **Sheet:** `art-source/interiors/export.py` packs the PNGs on the `home` palette into
+    `art/interiors/interior-human-16x16` (76 cells: the face strips cut to rows
+    `int-human-face-<kind>-<row>`, the flag blocks to ninths `int-human-flag-<block>-<i>`, the
+    wall tops, passage, doorway, wear, stairs, void, and `int-human-rim`, a swatch of the rim
+    rule's six colours) and `interior-human-16x32` (counter, sink, larder).
+  - **Picker:** `src/core/interior-shell.ts`, free of Phaser, tested in
+    `tests/interior-shell.test.ts`. It ports the seed's rim rule (a distance from the room in
+    the 3 by 3 neighbourhood, room rectangles per cell) and names the cell when its rule
+    pixels equal a named piece, as the key frame's `hand_caps` does; a cell no piece covers
+    (thick walls at tier 2) is drawn by the rule in the swatch colours. Checked against the
+    seed's own render of tier 1 and tier 2: every wall top the same. Floor blocks use the key
+    frame's hash and weighting; face strips the key frame's columns (`HOUSE_STRIPS`).
+  - **Drawn:** every ground layer combination the game composes (tiers 0 to 2, spouse and
+    renovation layers), each cell painted on the topmost ground layer holding it; doorways on
+    exit cells, the passage between walls, the contact shade, the counter, sink and larder on
+    their markers, worn hollows inside the door entry and in front of the built-in hearth.
+    Night (note 131) draws over it unchanged. Review: `art-source/build/review/i1e-house-t0.png`,
+    `i1e-house-t1.png`, `i1e-house-t1-night.png`.
+  - **Still placeholder:** the TV, the built-in hearth, the crib and child beds, the divorce
+    chest, the tier 2 corner stairs (drawn as floor; the set's stairs are not placed yet) and
+    every other indoor map.
+  - **Judgement calls:** the contact shade is a 30 percent warm dark over the floor, not the
+    key frame's palette step; the wear overlay is laid whole, not on plain flag pixels only.
+    Wallpaper covers the face below the cap line and between the wall ends, never the cap;
+    flooring stays the flat tint over the whole floor, on top of the flags, until I2 redraws
+    both (ruling 2). Collision layers on the house are no longer stamped (`collision-t2` is
+    visible in the map, so its ids 1 and 2 were stamped as grass and flowers at tier 2). The shell is
+    composed when the map is drawn, so a conditional layer that changes while the player
+    stands in the house shows on the next draw.
