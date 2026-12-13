@@ -87,3 +87,15 @@ The sellers, from note 130 ruling 7 with ruling 3 here:
   placeholder rows, `carp-catalogue` accepts only `brimmer`, and the Brimmer fixed pieces join
   her furniture list. `ShopScene` titles each corner ("Odette's furniture corner" and so on),
   with one Buy button a row. S2 wires the stands on the maps.
+- **S2 (the corners on the maps, 2026-12-13):** four service kinds, `furn-stand-human`,
+  `furn-stand-elf`, `furn-stand-dwarf` and `furn-stand-wizard` (`src/core/furniturecorners.ts`,
+  the kind to the S1 stock). Action on a stand opens that seller's furniture shop; the counters
+  keep their own services. Each map has one stand (a solid fixture tile with a service marker) and
+  two or three solid shelf tiles beside it as fixed scenery, from the maps' own placeholder
+  fixtures (the stand is the counter tile, the pieces the shelf tile; real art is S3). Stand tiles:
+  general store (3,26) with pieces at (4,26) to (6,26); healer (1,18) with pieces at (1,16) and
+  (2,16); library (2,21) with pieces at (3,21) and (4,21); hermit's tower (1,13) with pieces at
+  (2,13) and (2,12). Hours: the store, healer and library corners keep their shop's counter
+  hours and festival closures (`COUNTERS`); the hermit's corner has its own shop row,
+  `hermit-corner` (keeper Rosmarin, 9:00 to 17:00, no closed day, open in rain), and her
+  elderfruit counter keeps no hours.
