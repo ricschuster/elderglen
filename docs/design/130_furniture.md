@@ -211,6 +211,23 @@ then finish with a separate shape pass. Owner's rulings above stand; the sizes h
   the export script packs them into `art/placed/furniture-<W>x<H>` sheets named `<id>-<rot>`.
   A piece or turn with no picture keeps its F2 block, so art lands piece by piece.
 
+### The other four styles (Claude, 2026-12-12)
+
+Drawn after the human set, one package per people, each followed by its shape pass, with the
+same view, outline and sizing rule. Sizes not in the table above: a 3x2 bed 48x48 (turn 1
+32x64), a 3x3 rug 48x48, a 2x1 seat 32x32 (turns 0 and 2; turn 1 16x48, 3 mirrored), a 2x2
+table that does not turn 32x48. Each package also draws its style's older pieces (F6a sort).
+
+- **Brimmer:** burrow homely and low, round and soft shapes, honey oak and walnut, patchwork
+  quilts, brass hat pegs, ledgers and favour boards, round windows. Pieces sit a little lower
+  than human ones (Brimmer height, about 30 px, with a round build).
+- **Elf:** grown pale timber (ash and birch tones) with curved, branching lines, living leaves
+  and vines, woven reed screens, moonpetal glow in cool silver green.
+- **Dwarf:** dressed grey and slate stone, smithed dark iron with brass rivets, square and
+  exact, forge red glow, rune plates.
+- **Wizard:** deep blue and violet cloth with stars, brass and glass, books, odd tilted shapes,
+  a glass orb's soft cyan light.
+
 ## Open
 
 - Night indoors: built (note 131, N1 and N2); lamp and hearth glows show indoors.
