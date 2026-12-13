@@ -165,3 +165,27 @@ floors (ruling 2)".
   palette, the earth floor is pale, the iron plate floor greenish): I2d2 shape pass follows.
   Known gap: a covered floor no longer shows the wall shade the bare flags carry (the tint
   never did either). Review: `art-source/build/review/i2d-coverings.png`.
+- **I2d2 shape pass (2026-12-13):** all twenty coverings pulled toward the warm, muted `home`
+  palette of the farm house (sandstone flags and cob faces), with floors kept calm and low in
+  contrast so furniture reads on them. Human: linen is now a cream cloth paper with a fine
+  weave of light dots and two rose ticking stripes (no longer boards); sprig keeps its motif in
+  muted needle green with a dull red bud; planks are long boards running left to right, 6 rows
+  tall, one staggered butt joint a board in 48, grain runs and the odd knot, two tones of oak;
+  checker is a quarry floor of 12 pixel terracotta and sandstone squares with a dark grout line
+  (was a bright red 8 pixel check). Elf: moss is a muted sage green with wavering darker bands
+  and pale flecks; fern stands on pale birch, not green; birch is pale vertical boards with
+  staggered joints and dark lenticel dashes (stronger than the washed out seed); leaf is a calm
+  moss floor in soft mounds with nine fallen leaves. Wizard: stars and starlit keep their look
+  with dimmer gold (floor stars small and soft); runes and rune floor unchanged. Halfling:
+  burrow is now plaster with trowel marks over an oak dado rail and peg panelled wainscot (was
+  plain); daisy is white daisies on straw, not orange; earth is darker packed earth with a few
+  worn pale patches, cracks and pebbles; rush is a basket weave mat of 8 pixel cells (was
+  coursed brick). Dwarf: slate is irregular flags (wrapped Voronoi cells, blue grey, dark
+  joints, a lit upper edge), apart from the coursed ashlar wall; iron plate is warm dark iron
+  with lit and shaded edges and silver rivets (was greenish); ashlar and iron band unchanged.
+  Calls: slate stays cool blue grey as the one cool floor (slate is that colour, and it marks
+  the dwarf pair); the wizard pair is left near the seed because it was not flagged and already
+  sat in the muted range. Every floor tiles 3 by 3 and every strip 4 wide with no seam by eye;
+  `px wrap` flags the board, grout and joint lines that fall on a block edge, which is the
+  pattern, not a seam. The PNGs are now the source (`seed_coverings.py` is frozen and says so).
+  Review: `art-source/build/review/i2d2-before-after.png` and the refreshed `i2d-coverings.png`.
