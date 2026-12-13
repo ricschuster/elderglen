@@ -24,13 +24,24 @@ export const interiorsPass: MapArtPass = {
 
 const ALL_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const SET = "int-human-";
-/** Built-in fixtures with art in the set; the rest (beds) stay placeholder. */
+/** Built-in fixtures with art in the set (I2c: every built-in fixture has art now). */
 const FIXTURE_ART: Readonly<Record<string, string>> = {
   "counter-1": "counter",
   "counter-2": "counter",
   sink: "sink",
-  fridge: "larder",
+  fridge: "fridge",
+  stove: "stove",
+  crib: "crib",
+  "child-bed-1": "child-bed",
+  "child-bed-2": "child-bed",
+  "chest-divorce": "divorce-chest",
   "weather-glass": "weather-glass",
+};
+/** Rows a fixture's footprint covers when it is more than one (the 2 by 2 nursery pieces). */
+const FIXTURE_ROWS: Readonly<Record<string, number>> = {
+  crib: 2,
+  "child-bed-1": 2,
+  "child-bed-2": 2,
 };
 /** Pixels a wall piece is lifted off the cell's foot, so it hangs clear of the worn base (I2b2). */
 const HUNG_LIFT: Readonly<Record<string, number>> = { "weather-glass": 8 };
@@ -56,7 +67,9 @@ function paintHouse(env: MapArtEnv): void {
     const drawn = new Set<number>();
     for (const f of shell.fixtures)
       if (f.layer === layer.name && FIXTURE_ART[f.name])
-        for (let x = f.x; x < f.x + f.w; x++) drawn.add(f.y * env.width + x);
+        for (let r = 0; r < (FIXTURE_ROWS[f.name] ?? 1); r++)
+          for (let x = f.x; x < f.x + f.w; x++)
+            drawn.add((f.y + r) * env.width + x);
     const source = scene.textures.get(TILES_KEY).getSourceImage() as
       HTMLCanvasElement | HTMLImageElement;
     for (let y = 0; y < env.height; y++)
@@ -131,7 +144,9 @@ function paintHouse(env: MapArtEnv): void {
       ctx.drawImage(
         pic,
         f.x * TS,
-        (f.y + 1) * TS - 2 * TS - (HUNG_LIFT[f.name] ?? 0),
+        (f.y + (FIXTURE_ROWS[f.name] ?? 1)) * TS -
+          (pic as HTMLImageElement).height -
+          (HUNG_LIFT[f.name] ?? 0),
       );
   }
 }

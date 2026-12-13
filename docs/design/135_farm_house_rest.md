@@ -117,3 +117,17 @@ floors (ruling 2)".
   Judgement calls: shadow drawn into the picture in limewash 2 (no alpha in the set); the
   needle points up-left with a tail so it does not read as a clock hand. Review:
   `art-source/build/review/i2b2-weather-glass-before-after.png`.
+- **I2c fixtures art (2026-12-13):** five new pieces in the human set, structure pass only
+  (`human/seed_fixtures.py`, which refuses to overwrite a PNG without `--force`; a shape pass
+  is next): `stove` (cast iron range, brass rail, hob, oven door), `fridge` (oak cupboard with
+  a meshed vent over a plain door, no longer the slatted `larder`, which stays in the set),
+  `divorce-chest` (oak with iron bands and a brass lock), all 16 by 32 in
+  `interior-human-16x32`, and `crib` and `child-bed` (both child beds), 32 by 32 in the new
+  `interior-human-32x32` sheet. `FIXTURE_ART` in `art-interiors.ts` draws each on its fixture;
+  `FIXTURE_ROWS` makes the 2 by 2 pieces stand on their second row and the placeholder tile
+  skip both rows. Judgement calls: the stove had only a `cooking` service marker, no fixture
+  tile, so it gets one placeholder tile (id 9) at (25,28) and a `stove` fixture object (the
+  tile already blocked movement, so collision and the service are unchanged); the chest's
+  marker is named `chest-divorce`, which is the art key; pieces stand on row 31 and the game
+  draws the ground shadow, as for the counter. Review: `art-source/build/review/i2c-fixtures.png`
+  (`review_i2c.py`).

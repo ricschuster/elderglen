@@ -47,20 +47,27 @@ START = {
 STRIPS = {26: "post", 33: "post", 34: "window", 38: "post", 42: "post", 47: "post",
           29: "patch", 50: "patch"}
 FIXTURE_ART = {"counter-1": "counter", "counter-2": "counter", "sink": "sink",
-               "fridge": "larder", "weather-glass": "weather-glass"}
+               "fridge": "fridge", "stove": "stove", "crib": "crib", "child-bed-1": "child-bed",
+               "child-bed-2": "child-bed", "chest-divorce": "divorce-chest",
+               "weather-glass": "weather-glass"}
+FIXTURE_ROWS = {"crib": 2, "child-bed-1": 2, "child-bed-2": 2}  # footprint rows (I2c)
 # Pixels a fixture picture is lifted off the cell's foot (mirrors art-interiors.ts, I2b2).
 HUNG_LIFT = {"weather-glass": 8}
 
 
-def load_map():
+def load_map(extra=(), tier=None):
     m = json.load(open(MAP))
     w, h = m["width"], m["height"]
     lay = {l["name"]: l for l in m["layers"]}
     ground = np.array(lay["ground"]["data"]).reshape(h, w)
     t1 = np.array(lay["ground-t1"]["data"]).reshape(h, w)
     ground = np.where(t1 > 0, t1, ground)
+    if tier:  # a tier layer's non empty cell wins (the I2c review: nursery and chest)
+        for n in tier:
+            t = np.array(lay[n]["data"]).reshape(h, w)
+            ground = np.where(t > 0, t, ground)
     fixtures = []
-    for n in ("markers-fixtures", "markers-fixtures-t1"):
+    for n in ("markers-fixtures", "markers-fixtures-t1") + tuple(extra):
         for o in lay[n]["objects"]:
             fixtures.append((o["name"], int(o["x"] // TS), int(o["y"] // TS),
                              int(o["width"] // TS)))
@@ -199,7 +206,8 @@ def compose(style, base, fixtures, pal, fdefs):
         if art:
             im = Image.fromarray(px.to_rgba(seed.load()[art], pal), "RGBA")
             lift = HUNG_LIFT.get(name, 0)  # a wall piece hangs clear of the worn foot
-            stand.append((im, (tx - x0) * TS, (ty + 1 - y0) * TS - lift, True))
+            rows = FIXTURE_ROWS.get(name, 1)
+            stand.append((im, (tx - x0) * TS, (ty + rows - y0) * TS - lift, True))
         else:  # no art yet (none left in the start room since I2b): a dotted box
             bx, by = (tx - x0) * TS, (ty - y0) * TS
             for i in range(0, tw * TS, 2):

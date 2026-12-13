@@ -4,7 +4,8 @@ Reads the hand drawn PNGs of `art-source/interiors/human/` (`seed.load()`) and w
 `home` palette variant as RGBA, 16 cells to a row:
 
     art/interiors/interior-human-16x16.png/.json   the shell pieces, cut to 16 by 16 cells
-    art/interiors/interior-human-16x32.png/.json   the fixtures (counter, sink, larder, weather-glass)
+    art/interiors/interior-human-16x32.png/.json   the fixtures (counter, sink, larder, weather-glass, stove, fridge, divorce-chest)
+    art/interiors/interior-human-32x32.png/.json   the 2 by 2 nursery pieces (crib, child-bed)
 
 Keys are `int-human-<piece>`. A face strip (16 by 48) gives `int-human-face-<kind>-<row>` for
 rows 0 (top) to 2; a flag block (48 by 48) gives `int-human-flag-<block>-<i>`, i = row * 3 +
@@ -30,7 +31,8 @@ from seed import px, TS  # noqa: E402
 OUT = os.path.join(ROOT, "art", "interiors")
 COLS = 16
 PREFIX = "int-human-"
-TALL = ["counter", "sink", "larder", "weather-glass"]
+TALL = ["counter", "sink", "larder", "weather-glass", "stove", "fridge", "divorce-chest"]
+WIDE = ["crib", "child-bed"]  # 32 by 32: the 2 by 2 nursery pieces (I2c)
 
 
 def cells(tiles):
@@ -38,7 +40,7 @@ def cells(tiles):
     out = {}
     for row in seed.SHEET_ROWS:
         for n in row:
-            if n in TALL:
+            if n in TALL or n in WIDE:
                 continue
             a = tiles[n]
             if n.startswith("face-"):
@@ -78,6 +80,7 @@ def main():
     tiles = seed.load()
     write("interior-human-16x16", cells(tiles), TS, TS, pal)
     write("interior-human-16x32", {n: tiles[n] for n in TALL}, TS, 2 * TS, pal)
+    write("interior-human-32x32", {n: tiles[n] for n in WIDE}, 2 * TS, 2 * TS, pal)
 
 
 if __name__ == "__main__":
