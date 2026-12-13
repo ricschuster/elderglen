@@ -23,6 +23,10 @@ const COUNTERS: Record<string, string> = {
   "forest-farmstead:keeper": "farmstead",
   "fisher-hut:fisher-shop": "delta-fisher",
   "beach-elf-house:pin-stall": "beach-stall",
+  "general-store:furn-stand-human": "store",
+  "healer:furn-stand-elf": "healer",
+  "library:furn-stand-dwarf": "library",
+  "hermit-tower:furn-stand-wizard": "hermit-corner",
 };
 
 /** A Hearthwell lot's exit id to the shop whose door hours it keeps. */

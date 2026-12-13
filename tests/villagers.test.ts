@@ -113,7 +113,7 @@ describe("villager data", () => {
     for (const x of VILLAGERS) {
       if (x.shop) expect(SHOPS.find((s) => s.id === x.shop)?.keeper).toBe(x.id);
     }
-    expect(SHOPS).toHaveLength(13);
+    expect(SHOPS).toHaveLength(14);
   });
 
   it("sends the six area residents to town on one weekday each, never the loners", () => {

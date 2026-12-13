@@ -189,6 +189,7 @@ import {
   type TiledLayer,
 } from "../core/map";
 import { counterShutLine, doorShopId, doorShutLine } from "../core/shophours";
+import { FURN_STAND_STOCK } from "../core/furniturecorners";
 
 import { traderProblem } from "../core/trader";
 import { sellerProblem } from "../core/courtship";
@@ -2657,6 +2658,7 @@ export class FarmScene extends Phaser.Scene {
         hermit: "hermit",
         trader: "trader",
         "rain-seller": "rain",
+        ...FURN_STAND_STOCK,
       };
       if (service.kind in stock) {
         if (shut) return closed(shut);

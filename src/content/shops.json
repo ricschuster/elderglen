@@ -134,6 +134,17 @@
       "dailyAfterHall": false
     },
     {
+      "id": "hermit-corner",
+      "name": "Hermit's corner",
+      "keeper": "rosmarin",
+      "open": "9:00",
+      "close": "17:00",
+      "doorClose": null,
+      "closedDay": null,
+      "rainOpen": true,
+      "dailyAfterHall": false
+    },
+    {
       "id": "quarry-dwarf",
       "name": "Quarry dwarf",
       "keeper": "marl",
