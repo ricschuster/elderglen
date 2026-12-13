@@ -1,10 +1,4 @@
 {
-  "cell": [
-    32,
-    64
-  ],
-  "names": [
-    "canopy-bed-1",
-    "quilt-bed-1"
-  ]
+  "cell": [32, 64],
+  "names": ["canopy-bed-1", "quilt-bed-1"]
 }

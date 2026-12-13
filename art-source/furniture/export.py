@@ -26,6 +26,16 @@ NAME = re.compile(r"^(?P<id>.+)-(?P<rot>[0-3])(?P<lit>-lit)?\.png$")
 SHEET = re.compile(r"^furniture-\d+x\d+\.(png|json)$")
 
 
+
+def prettier_json(w, h, names):
+    """The sheet index in Prettier's JSON layout (arrays inline when they fit 80 columns)."""
+    inline = "  \"names\": [" + ", ".join(json.dumps(n) for n in names) + "]"
+    if len(inline) <= 80:
+        body = inline
+    else:
+        body = "  \"names\": [\n" + ",\n".join("    " + json.dumps(n) for n in names) + "\n  ]"
+    return "{\n  \"cell\": [%d, %d],\n%s\n}\n" % (w, h, body)
+
 def main():
     groups = {}
     seen = {}
@@ -53,8 +63,7 @@ def main():
         stem = f"furniture-{w}x{h}"
         sheet.save(os.path.join(PLACED, stem + ".png"))
         with open(os.path.join(PLACED, stem + ".json"), "w") as f:
-            json.dump({"cell": [w, h], "names": [n for n, _ in items]}, f, indent=2)
-            f.write("\n")
+            f.write(prettier_json(w, h, [n for n, _ in items]))
         written.update({stem + ".png", stem + ".json"})
         print(stem, sheet.size, len(items))
 
