@@ -1,6 +1,7 @@
 # 135 The rest of the farm house (I2)
 
-Status: Claude's draft, 2026-12-13, waiting on the owner's rulings (questions Q1 to Q5).
+Status: owner rulings 2026-12-13 (Q1 to Q4, Q5 folded into Q4); proposals 4 to 7 are Claude's,
+not yet asked.
 Follows note 133 (interior art: rulings 1 to 5, I0 to I1e built) and note 85 (the farm
 house plan, tiers, renovations, the cellar). I2 is note 133's build plan item: "tier 2 upper
 floor, spouse room, renovations, cellar; wallpaper and flooring redrawn as wall faces and
@@ -30,7 +31,7 @@ floors (ruling 2)".
 - The start fireplace is a furniture piece the player can move (from memory, unchecked).
 - The TV gives the forecast, a luck report and a cooking show (note 57, SC-33).
 
-## Proposed (Claude)
+## Proposed (Claude; 1 to 3 settled by the rulings below)
 
 1. **One set, three surfaces.** The human cottage set gains an upper floor variant and the
    cellar gets its own small set; everything else (spouse room, southern room, cubby,
@@ -53,36 +54,40 @@ floors (ruling 2)".
 6. **The spouse room** stays the shared room with a 4 by 4 prop block per spouse (note 12,
    settled). I2 draws the room's shell only; the 14 prop blocks are drawn with each
    villager's art batch, not here.
-7. **Packages,** one item each: I2a stairs (built); I2b upper floor and attic faces and
-   boards; I2c fixtures; I2d wallpaper and flooring art and the drawing of coverings; I2e
-   the cellar set. Each art package gets the shape pass and the reviewer, and the owner's
-   look comes after I2d with a render of every room.
+7. **Packages:** see Build plan (superseded by the rulings).
 
-## Questions for the owner
+## Owner rulings (2026-12-13)
 
-- **Q1. The upper floor's walls.** (a, Recommended) The roof storey: rafters and a purlin
-  over cob, dormer windows. (b) The ground floor's cob faces unchanged upstairs. (c,
-  Stardew) The same walls upstairs as downstairs (from memory, unchecked), which here is
-  (b).
-- **Q2. Which floors start how.** (a, Recommended) Flags on the whole ground floor (the
-  kitchen included, not the draft's checker), oak boards upstairs and in the attic, stone
-  in the cellar. (b) The draft swatches from note 85: checkered kitchen, dark attic, wood
-  dining room, violet corner room. (c, Stardew) One default floor in every room (from
-  memory, unchecked).
-- **Q3. How many wallpapers and floors in I2.** (a, Recommended) Ten of each: two a people
-  style, sold where that people's furniture is sold (note 132 corners), plus the two built
-  ones redrawn at the carpenter. (b) Redraw the two of each only; more later. (c, Stardew)
-  A random one a day at the general store, over a hundred of each in the catalogues
-  (checked, saved pages).
-- **Q4. The TV.** It gives tomorrow's forecast (note 57). (a, Recommended) A weather glass on
-  the start room's back wall (a barometer with a dial), the same forecast; luck and recipes
-  stay out (SC-33). (b) An almanac on a lectern, with room for a weekly recipe page later.
-  (c, Stardew) A television (checked, note 57).
-- **Q5. Two hearths.** The built-in hearth fixture and the start hearth piece (note 133
-  ruling 4) stand two tiles apart. (a, Recommended, Stardew) No built-in hearth: the start
-  hearth piece stands under the chimney, on the back wall where the fixture was, and can be
-  moved (Stardew from memory, unchecked). (b) The built-in hearth stays as the chimney
-  breast; the start set loses its hearth piece. (c) Keep both.
+1. **The upper floor's walls are the ground floor's cob (Stardew, from memory).** The spare
+   room, the nursery and the attic use the human cottage faces as built; no roof storey art.
+   This drops proposal 2. Considered: the roof storey (rafters, purlin, dormers), the cob as a
+   choice of ours.
+2. **One floor in every room (Stardew, from memory):** the sandstone flags, upstairs and in
+   the attic too, until the player lays flooring. Considered: flags down and boards up, the
+   note 85 draft swatches (checkered kitchen, dark attic, wood dining, violet corner).
+3. **Ten wallpapers and ten floors, two a people style,** each sold at that people's
+   furniture corner (note 132), plus the two built ones redrawn and kept at the carpenter.
+   Drawn as 16 by 48 face strips and 48 by 48 floor blocks (proposal 3). Considered: the two
+   only, Stardew's daily random one and over a hundred in catalogues.
+4. **A weather glass, one hearth.** The TV becomes a weather glass on the start room's back
+   wall, giving the same forecast (note 57; luck and recipes stay out, SC-33). The built-in
+   hearth fixture goes; the start hearth piece stands under the chimney where it was and
+   moves like any furniture (Stardew from memory, unchecked). Considered: an almanac on a
+   lectern, Stardew's TV and a fixed hearth.
+
+## Build plan
+
+- **I2a stairs:** built (note 133).
+- **I2b weather glass and hearth:** the `tv` fixture becomes `weather-glass` (art in the
+  human set, 16 by 32, a wall piece); the built-in hearth fixture and its map marker go; the
+  start hearth piece's tile moves under the chimney; saves keep working (a placed hearth
+  stays where it is).
+- **I2c fixtures art:** crib, two child beds, divorce chest, fridge as the larder cupboard,
+  stove as an iron range; seed, shape pass, reviewer.
+- **I2d coverings:** ten wallpapers and ten floors (ruling 3), data in `decor.json` with a
+  people style and seller, the tint replaced by drawn faces and floors in the shell
+  renderer; shape pass and reviewer; the owner's look with a render of every room.
+- **I2e the cellar set** (proposal 5, to be asked with the I2d look).
 
 ## Built
 
