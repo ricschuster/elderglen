@@ -37,7 +37,8 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
     wallpaper and flooring sit on it; (2) the village interiors on the shared shells (note 58),
     by people style, from the checked layouts (note 86); (3) the furniture stands drawn as part of
     each shop's interior. Note 133 (2026-12-13): 3 row top walls, wallpaper covers the whole
-    wall, warm near-black outside; build I0 (maps gain a row), I1 farm house key frame, I2 onwards.
+    wall, warm near-black outside; I0 built (house 3 row walls, layout 6), I1 key frame structure pass built
+    2026-12-13c; next I1b shape pass, then the owner's look, then I2.
 6. **Item icons by the new drawing rules (note 115).** Icons, machines, decor, fruit trees,
    young stages and all five furniture sets done and approved by 2026-12-13 (detail in
    `PRIORITIES_ARCHIVE.md`). Left: the owner's look at the in-game young trees; fruit tree sway;

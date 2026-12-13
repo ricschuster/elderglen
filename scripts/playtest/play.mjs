@@ -990,8 +990,9 @@ async function visitHouse() {
   await bot.walkTo(62, 12);
   await walkThrough("up", 0, "house");
   await bot.shot("house-inside");
-  // Out again by the door at the bottom of the house map (entry tile 33,31).
-  await bot.walkTo(33, 31);
+  // Out again by the door at the bottom of the house map: the door passage is 3 rows since
+  // house layout 6 (note 133 ruling 5); stand above the exit tile (33,40).
+  await bot.walkTo(33, 39);
   await walkThrough("down", 0, "farm");
   const d = await bot.dbg();
   log("after leaving the house: map", d.map, JSON.stringify(d.tile));
