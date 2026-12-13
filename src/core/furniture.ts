@@ -31,6 +31,8 @@ export interface FurnitureDef {
   festival?: boolean;
   /** Sold only from the Furniture Catalogue (note 41), never in the daily pick. */
   catalogue?: boolean;
+  /** A fixed piece a people's seller always stocks (note 132): not in the daily pick and not in any catalogue. */
+  seller?: boolean;
   /** A crafting station: Action on it opens crafting with the chests beside it (note 34). Always sold, never in the daily pick. */
   station?: "workbench";
   /** The Furniture Catalogue itself: placed in the house, Action on it gives copies at 0g. Bought once, never listed. */
@@ -578,6 +580,7 @@ export const isCorePiece = (f: FurnitureDef): boolean =>
  */
 export const inDailyPool = (f: FurnitureDef): boolean =>
   !f.festival &&
+  !f.seller &&
   !f.station &&
   !f.catalogueBook &&
   !f.keepsake &&
@@ -596,6 +599,10 @@ export function dailyStock(day: number): FurnitureDef[] {
   return scored.slice(0, DAILY_STOCK).map((s) => s.f);
 }
 
+/** The fixed pieces a people's seller always stocks (note 132). */
+export const sellerPieces = (style: FurnitureStyle): FurnitureDef[] =>
+  FURNITURE.filter((f) => f.seller && f.style === style);
+
 /** Crafting stations the carpenter always sells, whatever the day. */
 export const stationStock = (): FurnitureDef[] =>
   FURNITURE.filter((f) => f.station);
@@ -610,6 +617,7 @@ export const catalogueStock = (
   FURNITURE.filter(
     (f) =>
       !f.festival &&
+      !f.seller &&
       !f.station &&
       !f.catalogueBook &&
       !f.keepsake &&
@@ -665,6 +673,20 @@ export function catalogueProblem(
   const price = cataloguePrice(style);
   if (g.money < price) return `You need ${price - g.money}g more.`;
   return undefined;
+}
+
+/** A seller's furniture piece into the backpack at its own price, for any seller (the stock is checked by the caller). */
+export function buySellerPiece(g: GameState, id: string): boolean {
+  const def = furnitureById(id);
+  if (!def || g.money < def.price || g.inventory.room(id) < 1) return false;
+  g.money -= def.price;
+  return g.inventory.add(id);
+}
+
+/** True when a seller still lists a people's catalogue: the house is at tier 1 and it is not owned (money does not matter). */
+export function catalogueListed(g: GameState, style: FurnitureStyle): boolean {
+  const why = catalogueProblem(g, style);
+  return why === undefined || why.startsWith("You need");
 }
 
 /** Buy a people's catalogue once. Brimmer keeps its flag, the others are found by where the book is. */
@@ -733,9 +755,11 @@ export function giveStartFurniture(
 
 /** Why a piece cannot be bought today, or undefined if it can. */
 export function furnitureProblem(g: GameState, id: string): string | undefined {
-  const def = [...stationStock(), ...dailyStock(g.day.clock.day)].find(
-    (f) => f.id === id,
-  );
+  const def = [
+    ...stationStock(),
+    ...dailyStock(g.day.clock.day),
+    ...sellerPieces("brimmer"),
+  ].find((f) => f.id === id);
   if (!def) return "The carpenter does not have that today.";
   if (g.money < def.price) return `You need ${def.price - g.money}g more.`;
   if (g.inventory.room(id) < 1) return "Your pack is full.";

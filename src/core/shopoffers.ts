@@ -8,6 +8,16 @@ import {
   buyElderfruit,
   hermitStock,
 } from "./elderfruit";
+import {
+  buyCatalogue,
+  buySellerPiece,
+  catalogueItemOf,
+  catalogueListed,
+  catalogueProblem,
+  furnitureById,
+  sellerPieces,
+  type FurnitureStyle,
+} from "./furniture";
 import { itemById } from "./items";
 import { potPrice } from "./professions";
 import { POT_ITEM } from "./pots";
@@ -27,7 +37,29 @@ import { buyFromTrader, traderPrice, traderStock } from "./trader";
 
 /** The special counters a shop screen can show; absent is the general store. */
 export type ShopStock =
-  "fisher" | "pin" | "trader" | "hermit" | "herb" | "rain";
+  | "fisher"
+  | "pin"
+  | "trader"
+  | "hermit"
+  | "herb"
+  | "rain"
+  | "furn-human"
+  | "furn-elf"
+  | "furn-dwarf"
+  | "furn-wizard";
+
+/** The people whose furniture corner a stock is (note 132); the Brimmer one is the carpenter's counter. */
+export const FURN_STOCK_STYLE: Record<string, FurnitureStyle> = {
+  "furn-human": "human",
+  "furn-elf": "elf",
+  "furn-dwarf": "dwarf",
+  "furn-wizard": "wizard",
+};
+
+/** A furniture corner's style, if the stock is one. */
+export const furnStyle = (
+  stock: ShopStock | undefined,
+): FurnitureStyle | undefined => (stock ? FURN_STOCK_STYLE[stock] : undefined);
 
 export const SHOP_STOCKS: readonly string[] = [
   "fisher",
@@ -36,6 +68,10 @@ export const SHOP_STOCKS: readonly string[] = [
   "hermit",
   "herb",
   "rain",
+  "furn-human",
+  "furn-elf",
+  "furn-dwarf",
+  "furn-wizard",
 ];
 
 export const isShopStock = (v: unknown): v is ShopStock =>
@@ -50,6 +86,12 @@ export function unitPrice(g: GameState, id: string): number {
 /** The ids a counter offers today, in shelf order. */
 export function offerIds(g: GameState, stock?: ShopStock): string[] {
   const day = g.day.clock.day;
+  const style = furnStyle(stock);
+  if (style)
+    return [
+      ...sellerPieces(style).map((f) => f.id),
+      ...(catalogueListed(g, style) ? [catalogueItemOf(style)] : []),
+    ];
   switch (stock) {
     case "herb":
       return herbStock(day);
@@ -79,6 +121,7 @@ export function offerPrice(
   stock: ShopStock | undefined,
   id: string,
 ): number {
+  if (furnStyle(stock)) return furnitureById(id)?.price ?? 0;
   switch (stock) {
     case "herb":
       return herbPrice(id);
@@ -117,6 +160,20 @@ export function shopBuy(
 ): string | undefined {
   if (!offerIds(g, stock).includes(id)) return "That is not on sale here.";
   const price = offerPrice(g, stock, id);
+  const style = furnStyle(stock);
+  if (style) {
+    if (n !== 1) return "She sells those one at a time.";
+    if (id === catalogueItemOf(style))
+      return (
+        catalogueProblem(g, style) ??
+        (buyCatalogue(g, style) ? undefined : "You cannot buy that.")
+      );
+    return buySellerPiece(g, id)
+      ? undefined
+      : g.money < price
+        ? "Not enough money."
+        : "Your backpack is full.";
+  }
   if (stock === "hermit") return buyElderfruit(g, SOURCE_FLAGS.hermit, price);
   const ok =
     stock === "herb"

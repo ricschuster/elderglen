@@ -25,7 +25,6 @@ import {
   buyCatalogue,
   buyFurniture,
   catalogueProblem,
-  isFurnitureStyle,
   furnitureProblem,
 } from "./furniture";
 import { claimRewards, donate, placeOnShelf } from "./gallery";
@@ -308,7 +307,7 @@ function applyCarpenter(
       case "carp-catalogue": {
         if (homeBuild(g, by)) return "The carpenter is busy with your house.";
         const style = intent.style ?? "brimmer";
-        if (!isFurnitureStyle(style)) return "bad carp-catalogue";
+        if (style !== "brimmer") return "bad carp-catalogue";
         const why = catalogueProblem(g, style);
         if (why !== undefined) return why;
         return buyCatalogue(g, style) ? undefined : "You cannot buy that.";

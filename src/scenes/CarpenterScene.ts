@@ -9,7 +9,7 @@ import {
 import { HARDWOOD } from "../core/items";
 import { DECOR, decorProblem } from "../core/decor";
 import {
-  FURNITURE_STYLES,
+  sellerPieces,
   STYLE_NAMES,
   catalogueProblem,
   cataloguePrice,
@@ -304,24 +304,23 @@ export class CarpenterScene extends Phaser.Scene {
       buttons: [{ text: "Place", run: () => this.placePond() }],
     });
     if (!h.build && h.tier >= 1) {
-      // Brimmer is the carpenter's own. The other peoples' catalogues sit here as placeholders
-      // until the healer, librarian, witch and Outpost traders sell theirs (note 130 F6b).
-      for (const style of FURNITURE_STYLES) {
-        if (catalogueProblem(g, style) === "You already own that catalogue.")
-          continue;
-        const placeholder = style === "brimmer" ? "" : " (placeholder seller)";
+      // Brimmer is the carpenter's own; the other peoples' catalogues are sold at their sellers (note 132).
+      if (catalogueProblem(g, "brimmer") !== "You already own that catalogue.")
         rows.push({
-          label: `${STYLE_NAMES[style]} Catalogue${placeholder}`,
-          detail: `${cataloguePrice(style)}g, every ${STYLE_NAMES[style]} piece, free to copy once placed`,
-          dim: catalogueProblem(g, style) !== undefined,
-          buttons: [{ text: "Buy", run: () => this.buyCat(style) }],
+          label: `${STYLE_NAMES.brimmer} Catalogue`,
+          detail: `${cataloguePrice("brimmer")}g, every ${STYLE_NAMES.brimmer} piece, free to copy once placed`,
+          dim: catalogueProblem(g, "brimmer") !== undefined,
+          buttons: [{ text: "Buy", run: () => this.buyCat("brimmer") }],
         });
-      }
     }
     if (!h.build) {
       const owned = dailyStock(g.day.clock.day);
       // Today's furniture: a random pick that changes each day.
-      for (const f of [...stationStock(), ...owned]) {
+      for (const f of [
+        ...stationStock(),
+        ...sellerPieces("brimmer"),
+        ...owned,
+      ]) {
         rows.push({
           label: f.name,
           detail: `${f.price}g${f.rug ? "  (rug)" : ""}`,

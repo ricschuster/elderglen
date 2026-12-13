@@ -9,6 +9,7 @@ import { sellMultiplier } from "../core/professions";
 import { byName, sell, sellAll } from "../core/shop";
 import { SELLER_NAME } from "../core/courtship";
 import {
+  furnStyle,
   offerIds,
   offerPrice,
   shopBuy,
@@ -24,6 +25,14 @@ import { TEXT, INK } from "./ui-kit";
  * backpack holds on the right. The farm is paused while it is open, so the
  * day clock stands still.
  */
+/** The title of each furniture corner (note 132). */
+const FURN_TITLES: Record<string, string> = {
+  "furn-human": "Odette's furniture corner",
+  "furn-elf": "Aurelle's furniture corner",
+  "furn-dwarf": "Dunmar's furniture corner",
+  "furn-wizard": "Rosmarin's furniture corner",
+};
+
 export class ShopScene extends Phaser.Scene {
   private state!: GameState;
   private buyMenu!: Menu;
@@ -70,19 +79,21 @@ export class ShopScene extends Phaser.Scene {
     closeWhenDone(this);
     const { money, message } = frame(
       this,
-      this.fisher
-        ? "Fisher"
-        : this.pin
-          ? "Thalwen"
-          : this.rain
-            ? SELLER_NAME
-            : this.trader
-              ? "Road trader"
-              : this.hermit
-                ? "Hermit"
-                : this.herb
-                  ? "Old Greencoat"
-                  : "Shop",
+      furnStyle(this.stockName)
+        ? (FURN_TITLES[this.stockName ?? ""] ?? "Furniture")
+        : this.fisher
+          ? "Fisher"
+          : this.pin
+            ? "Thalwen"
+            : this.rain
+              ? SELLER_NAME
+              : this.trader
+                ? "Road trader"
+                : this.hermit
+                  ? "Hermit"
+                  : this.herb
+                    ? "Old Greencoat"
+                    : "Shop",
       () => this.close(),
     );
     this.money = money;
@@ -176,10 +187,12 @@ export class ShopScene extends Phaser.Scene {
       return {
         label: def.name,
         detail: `${price}g  have ${g.inventory.count(id)}`,
-        buttons: [
-          { text: "Buy 1", run: tryBuy(1) },
-          { text: "Buy 5", run: tryBuy(5) },
-        ],
+        buttons: furnStyle(this.stockName)
+          ? [{ text: "Buy", run: tryBuy(1) }]
+          : [
+              { text: "Buy 1", run: tryBuy(1) },
+              { text: "Buy 5", run: tryBuy(5) },
+            ],
       };
     });
     const pack = nextBackpack(g.inventory);
@@ -207,7 +220,8 @@ export class ShopScene extends Phaser.Scene {
           buttons: [],
         };
     this.buyMenu.setRows(
-      this.fisher ||
+      furnStyle(this.stockName) ||
+        this.fisher ||
         this.pin ||
         this.trader ||
         this.rain ||
