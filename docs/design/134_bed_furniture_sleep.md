@@ -1,6 +1,6 @@
 # 134 The bed furniture holds the sleep spot
 
-Status: settled 2026-12-13 (owner). Not built.
+Status: settled 2026-12-13 (owner). Built 2026-12-13 (B1, B2).
 
 ## What we have (2026-12-13)
 
@@ -78,3 +78,26 @@ the game, 2026-12-13).
 - B2 must: remove the markers (then the first slot places the bed on the old tile; add a test that it covers
   `defaultBed(0)`), walkable bed footprints and the prompt via `bedPromptAt`, single-player slept-in tile into
   `wakeSpot`'s third argument, the lying-in-bed wake fade, and the playtests.
+
+### B2 scene and maps (2026-12-13)
+
+- `src/core/blocking.ts`: a bed piece does not block movement; every other piece still does.
+- `FarmScene`: stepping onto a tile where `bedPromptAt` is true opens `BedScene` once. It does not ask again while
+  the player stays on the bed; stepping off and on asks again. Arriving on a bed (a new map, a restored spot) does not
+  ask. Action on a bed tile opens it too. The old `bed` service path is gone.
+- `house.json`: both `bed` markers (`markers` and `markers-t1`) removed; no map has a `bed` service now (no cabin
+  map had one of its own, cabins use the house map).
+- Start bed: the old tier 0 tile (40,37) is a one tile niche at the south wall, so no 2x2 bed can cover it. The
+  first start slot is now the south east corner of the room (anchor 38,35), with floor below its foot, then the old
+  top left fallback. The test checks it stands within two tiles of `defaultBed(0)`.
+- Morning: `standBelowBed`, `wakeStand` and `ownWakeStand` (`homes.ts`) give the tile below the foot of the bed
+  (bottom row plus one, the head column), or the head tile when that is blocked. The single player records the
+  anchor of the bed under them when they say Yes (`endDay`), stands there facing down, and the night record
+  (`saveNight`) and the room world (`startOf`, pass-out, `sleptIn` wake, drop) use the same tile. A pass-out has no
+  slept-in bed, so it uses the owner's bed nearest the door.
+- Spouse: `spouse.ts` uses its own `SPOUSE_BED` route stop, not the removed marker or `defaultBed`, so it is left as
+  it was.
+- Playtests: `touch.mjs` and `restart-day.mjs` read the bed piece from the furniture state and walk onto its foot
+  tile from below.
+- Follow-ups: the lying-in-bed pose and wake fade (no new sprite pose yet); at tier 1 the start bed still stands in the
+  start room, as before.
