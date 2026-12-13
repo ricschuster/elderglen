@@ -49,7 +49,7 @@ fb.KEY.update({
     "b": ("gold", 2),        # a twinkle's mid tone
     "q": ("gold", 3),        # rivet
     "=": ("cream", 4), "-": ("cream", 3), "~": ("timber", 1),
-    "#": ("stone", 0), "`": ("trim", 1),
+    "#": ("stone", 0), "`": ("trim", 1), ",": ("cream", 2),
 })
 shade = fb.shade
 # a material letter must not share its capital with a direct colour (shade() folds case)
@@ -221,27 +221,42 @@ def orb_lamp(lit):
 
 
 # ---------------------------------------------------------------- walnut table, 32x48
-def astrolabe(g, cx, cy):
-    rot_ellipse(g, cx, cy, 3.6, 3.0, 0.0, "M")
-    rot_ellipse(g, cx, cy, 1.8, 1.4, 0.0, "W")
-    put(g, [(round(cx), round(cy) - 3)], "O")
-    put(g, [(round(cx) - 1, round(cy) - 4), (round(cx), round(cy) - 4), (round(cx) + 1, round(cy) - 4)], "X")
-    line(g, round(cx) - 1, round(cy) + 1, round(cx) + 1, round(cy) - 1, "X")
+ASTROLABE = [   # a brass ring on a little stand, its rete and pointer inside
+    "..OXO..",
+    ".OMMMO.",
+    "OMOWWMO",
+    "OMWaXMO",
+    "OMWXWmO",
+    ".OmmmO.",
+    "..OXO..",
+    ".OXXXO.",
+]
+
+OPEN_BOOK = [   # an open book: two pages bowing up from the spine, a few lines of writing
+    ".OO...OO..",
+    "O==O.O--OO",
+    "O=,,O-,,-O",
+    "O===O----O",
+    "O,,=O-,,-O",
+    "O===O----O",
+    "ORRRORRRRO",
+    ".OOOOOOOO.",
+]
+
+
+def stamp(g, rows, x0, y0):
+    for dy, r in enumerate(rows):
+        for dx, c in enumerate(r):
+            if c != ".":
+                put(g, [(x0 + dx, y0 + dy)], c)
+
+
+def astrolabe(g, x, y):
+    stamp(g, ASTROLABE, x, y)
 
 
 def open_book(g, x, y):
-    """An open book about 11 wide and 6 tall, its top left at x, y."""
-    for yy in range(y, y + 6):
-        for xx in range(x, x + 11):
-            g[yy][xx] = "O" if yy in (y, y + 5) or xx in (x, x + 10) else ("=" if xx < x + 5 else "-")
-    for yy in range(y, y + 6):
-        g[yy][x + 5] = "O"
-    for xx in range(x - 1, x + 12):
-        g[y + 6][xx] = "R" if x <= xx <= x + 10 else "O"
-    put(g, [(x - 1, y + 5), (x + 11, y + 5)], "O")
-    for yy, xx in ((y + 2, x + 1), (y + 3, x + 1), (y + 2, x + 6), (y + 3, x + 7)):
-        for k in range(3):
-            g[yy][xx + k] = "~" if (xx + k + yy) % 4 else g[yy][xx + k]
+    stamp(g, OPEN_BOOK, x, y)
 
 
 def table(turn):
@@ -282,10 +297,10 @@ def table(turn):
         star(g, 27, 22, 2)
         star(g, 21, 29, 3, (0, 1))
         star(g, 26, 38, 2)
-        open_book(g, 2, 15)
-        astrolabe(g, 23.5, 22)
-        put(g, [(4, 26), (5, 26), (6, 26), (5, 25)], "C")    # a candle stub
-        put(g, [(5, 24)], "&")
+        line(g, 16, 27, 22, 31, "w")                        # a drape wrinkle
+        open_book(g, 2, 16)
+        astrolabe(g, 21, 17)
+        box(g, 4, 27, 10, 29, "G")                          # a closed book
     else:           # cloth down the left side, the book on the right
         cl = poly_mask(32, 48, [(0, 11), (16, 11), (16, 33), (15, 34), (15, 41), (12, 42),
                                 (9, 41), (6, 42), (3, 41), (0, 42)])
@@ -304,9 +319,10 @@ def table(turn):
         star(g, 11, 23, 2)
         star(g, 5, 29, 3, (0, 1))
         star(g, 10, 38, 2)
-        astrolabe(g, 8.5, 20)
-        open_book(g, 19, 20)
-        box(g, 21, 13, 28, 15, "G")                         # a closed book
+        line(g, 9, 27, 3, 31, "w")
+        astrolabe(g, 5, 16)
+        open_book(g, 19, 19)
+        box(g, 20, 13, 27, 15, "G")                         # a closed book
     return text(g)
 
 
@@ -325,8 +341,8 @@ def bk(g, x, yb, w, h, ch, lean=0):
 def shelf():
     g = canvas(32, 48)
 
-    def off(y):   # the lean: one pixel at each board, so the jog hides behind the board
-        return 2 if y < 16 else 1 if y < 30 else 0
+    def off(y):   # a slight lean: one clean pixel jog, carried through by the outline
+        return 1 if y < 24 else 0
 
     rows = []
     for y in range(48):
@@ -338,13 +354,20 @@ def shelf():
                                                                  else "Z")
         for x in (x0 + 3, x1 - 3):
             g[y][x] = "O" if y > 4 else g[y][x]
-    for y in range(1, 5):                                     # the crest
+    for y in range(1, 5):                                     # the crest, its top tilted
         x0, x1 = rows[y]
         for x in range(x0 + 1, x1):
             g[y][x] = "N"
+    for x in range(0, 32):
+        top = 2 - (x * 3) // 31
+        for y in range(0, 5):
+            if y < top:
+                g[y][x] = "."
+            elif y == top and g[y][x] != ".":
+                g[y][x] = "O"
     for x in range(rows[5][0], rows[5][1] + 1):
         g[5][x] = "O"
-    star(g, rows[2][0] + 14, 2)
+    star(g, 15, 3, 2)
     for yb in (16, 30, 44):                                    # boards
         x0, x1 = rows[yb][0], rows[yb][1]
         for x in range(x0, x1 + 1):
@@ -356,32 +379,29 @@ def shelf():
                 g[yb + 3][x] = "`"
     for x in range(rows[6][0] + 4, rows[6][1] - 3):
         g[6][x] = "`"
-    # top shelf (back x 4..25, floor y 15): books of varied heights, one leaning
-    s = 2
+    s = 1   # top shelf: books of varied heights, one leaning, a potion bottle
     for x, w, h, c, ln in ((4, 3, 9, "R", 0), (7, 2, 7, "G", 0), (9, 3, 10, "W", 0),
                            (12, 2, 8, "C", 0), (14, 3, 6, "P", 2), (19, 2, 9, "T", 0)):
         bk(g, x + s, 15, w, h, c, ln)
-    rot_ellipse(g, 24.5 + s, 13, 1.8, 2.2, 0, "Y")              # a potion bottle
+    rot_ellipse(g, 24.5 + s, 13, 1.8, 2.2, 0, "Y")
     put(g, [(24 + s, 10), (25 + s, 10)], "N")
-    # middle shelf: a stack lying flat, a small orb, a scroll
-    s = 1
+    # middle shelf: a stack lying flat, a small orb, a rolled scroll
+    s = 1 if True else 0
     box(g, 4 + s, 26, 12 + s, 29, "R")
     box(g, 5 + s, 23, 11 + s, 25, "W")
     box(g, 4 + s, 20, 10 + s, 22, "G")
     orb(g, 17 + s, 25.5, 2.6, False)
     box(g, 15 + s, 28, 19 + s, 29, "M")
-    box(g, 21 + s, 26, 25 + s, 29, "C")                         # a rolled scroll, end on
-    put(g, [(23 + s, 27), (23 + s, 28)], "~")
+    box(g, 20, 26, 26, 29, "C")
+    put(g, [(20, 27), (20, 28), (26, 27), (26, 28)], "O")
+    put(g, [(21, 27), (25, 28)], "-")
     # bottom shelf: books, one leaning on the telescope
-    s = 0
     for x, w, h, c, ln in ((4, 3, 10, "T", 0), (7, 2, 8, "P", 0), (9, 3, 6, "G", 2)):
-        bk(g, x + s, 43, w, h, c, ln)
-    box(g, 14, 39, 24, 42, "X")                                  # a brass telescope
-    box(g, 12, 40, 14, 41, "M")
-    put(g, [(18, 39), (22, 39)], "M")
-    for y in range(37, 44):
-        if g[y][25] in "Z`":
-            pass
+        bk(g, x, 43, w, h, c, ln)
+    box(g, 15, 39, 24, 42, "X")                                  # a brass telescope
+    box(g, 13, 40, 15, 41, "m")
+    put(g, [(19, 40), (19, 41)], "m")
+    box(g, 17, 43, 22, 43, "O")
     return text(g)
 
 
@@ -407,29 +427,25 @@ def leaf_mask(w, h, base, tip, width, bend):
 
 def plant():
     g = canvas(16, 32)
-    for (b, t, wd, bend) in (((7, 19), (1, 12), 2.2, 2.0), ((8, 19), (14, 13), 2.2, -2.0),
-                             ((7, 18), (3, 6), 1.8, -1.5), ((9, 18), (13, 7), 1.6, 1.5),
-                             ((8, 19), (8, 9), 1.6, 0.8)):
-        mask_draw(g, leaf_mask(16, 32, b, t, wd, bend), "L")
-    for (x0, y0, x1, y1) in ((8, 20, 8, 5), (7, 18, 4, 4), (9, 18, 12, 4)):   # stems
+    for (x0, y0, x1, y1) in ((8, 20, 8, 5), (7, 19, 4, 5), (9, 19, 12, 5)):   # stems first
         line(g, x0, y0, x1, y1, "G")
-    for cx, cy in ((4, 3), (8.5, 3), (12, 3)):
+    for (b, t, wd, bend) in (((7, 19), (1, 7), 2.9, -1.6), ((9, 19), (14, 8), 2.9, 1.6),
+                             ((7, 20), (0, 16), 2.5, 2.0), ((9, 20), (15, 17), 2.5, -2.0)):
+        mask_draw(g, leaf_mask(16, 32, b, t, wd, bend), "L")
+    for cx, cy in ((4, 3), (8.5, 3), (12.5, 3.5)):
         g2 = canvas(16, 32)
         orb(g2, cx, cy, 2.2, True)
         for y in range(32):
             for x in range(16):
                 if g2[y][x] != ".":
                     g[y][x] = g2[y][x]
-    for cx, cy in ((4, 3), (8.5, 3), (12, 3)):
         put(g, [(round(cx - 0.6), round(cy - 0.6))], "a")
-    # the pot: walnut with a brass rim, sitting on the bottom row
+    # the pot: plum glaze with a brass rim, a walnut foot on the bottom row
     box(g, 3, 20, 12, 22, "X")
     m = poly_mask(16, 32, [(4, 23), (11, 23), (11, 27), (10, 30), (5, 30), (4, 27)])
     mask_draw(g, m, "P")
-    fill(g, 5, 31, 10, 31, "O")
-    box(g, 5, 30, 10, 31, "N")
+    box(g, 5, 29, 10, 31, "N")
     star(g, 6, 25)
-    put(g, [(9, 27)], "b")
     return text(g)
 
 
