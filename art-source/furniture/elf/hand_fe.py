@@ -326,7 +326,8 @@ def chair(turn):
     if turn == 0:
         for x in (5, 10):  # the far legs
             part(g, tube(W, H, [(x, 22), (x, 28)], 1.0), DWOOD)
-        leaf_back(g, 3, 7.5, [1, 2, 3, 4, 5, 5.5, 6, 6, 6, 6, 6, 6, 5.5, 5, 5, 5, 4.5])
+        leaf_back(g, 3, 7.5, [1, 2, 3, 4, 5, 5.5, 6, 6, 6, 6, 6, 6, 5.5, 5, 5, 5, 4.5],
+                  veins=False)
         put(g, SPROUT, 3, 0)
         reed_seat(g, 1, 17, 14, 22)
         part(g, tube(W, H, [(1.5, 23), (14, 23)], 1.0), WOOD)
