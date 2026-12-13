@@ -59,6 +59,7 @@ const SERVICES: Record<string, string> = {
   mailbox: "Mailbox",
   bed: "Bed",
   cooking: "Stove",
+  "weather-glass": "Weather Glass",
   carpenter: "Carpenter",
   "coop-bench": "Feeding Bench",
   "barn-bench": "Feeding Bench",
