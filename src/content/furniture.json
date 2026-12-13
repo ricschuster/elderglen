@@ -212,7 +212,7 @@
     "kind": "rug",
     "size": [3, 3],
     "style": "brimmer",
-    "turns": 2
+    "turns": 0
   },
   {
     "id": "workbench",
@@ -620,7 +620,7 @@
     "style": "human",
     "kind": "table",
     "size": [2, 2],
-    "turns": 2
+    "turns": 0
   },
   {
     "id": "oak-bed",
@@ -631,7 +631,7 @@
     "style": "human",
     "kind": "bed",
     "size": [2, 2],
-    "turns": 2
+    "turns": 0
   },
   {
     "id": "wool-rug",
@@ -735,7 +735,7 @@
     "style": "brimmer",
     "kind": "table",
     "size": [2, 2],
-    "turns": 2
+    "turns": 0
   },
   {
     "id": "quilt-bed",
@@ -850,7 +850,7 @@
     "style": "elf",
     "kind": "table",
     "size": [2, 2],
-    "turns": 2
+    "turns": 0
   },
   {
     "id": "grown-bed",
@@ -861,7 +861,7 @@
     "style": "elf",
     "kind": "bed",
     "size": [2, 2],
-    "turns": 2
+    "turns": 0
   },
   {
     "id": "leaf-rug",
@@ -965,7 +965,7 @@
     "style": "dwarf",
     "kind": "table",
     "size": [2, 2],
-    "turns": 2
+    "turns": 0
   },
   {
     "id": "stone-bed",
@@ -976,7 +976,7 @@
     "style": "dwarf",
     "kind": "bed",
     "size": [2, 2],
-    "turns": 2
+    "turns": 0
   },
   {
     "id": "forged-rug",
@@ -1080,7 +1080,7 @@
     "style": "wizard",
     "kind": "table",
     "size": [2, 2],
-    "turns": 2
+    "turns": 0
   },
   {
     "id": "canopy-bed",

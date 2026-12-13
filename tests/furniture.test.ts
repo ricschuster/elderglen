@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { furnitureFrame } from "../src/core/furnitureart";
 import { maps } from "../src/content/maps";
 import {
   anchorFromFaced,
@@ -6,6 +7,7 @@ import {
   footprintSize,
   footprintTiles,
   Furniture,
+  canTurnTo,
   CATALOGUE_ITEM,
   CATALOGUE_PRICE,
   catalogueStock,
@@ -102,12 +104,10 @@ describe("the five core sets (note 130 F6a)", () => {
       expect(w >= 1 && d >= 1 && w <= 4 && d <= 3, f.id).toBe(true);
       if (f.wall) expect(f.turns ?? 0, f.id).toBe(0);
       if (f.kind === "chair") expect(f.turns, f.id).toBe(4);
-      // The older round table stays one way (earlier tests rely on it).
-      if (
-        (f.kind === "table" || f.kind === "bed" || f.kind === "rug") &&
-        f.id !== "round-table"
-      )
-        expect(f.turns, f.id).toBe(2);
+      // Square pieces stay one way; only a piece whose footprint changes turns
+      // (note 130 ruling 2, amended 2026-12-13). The older round table is one way too.
+      if (f.kind === "table" || f.kind === "bed" || f.kind === "rug")
+        expect(f.turns ?? 0, f.id).toBe(w === d ? 0 : 2);
       if (f.kind === "lamp" || f.kind === "hearth")
         expect(f.light, f.id).toBeGreaterThan(0);
       if (f.kind === "lamp") expect(f.light, f.id).toBe(f.wall ? 2 : 6);
@@ -521,6 +521,29 @@ describe("footprints and turns (note 130 F1)", () => {
     expect(placeFurniture(g, room, "house", x, y, "oak-chair", 3).ok).toBe(
       true,
     );
+  });
+
+  it("a square piece placed with a turn in a save loads and draws as turn 0", () => {
+    const g = pack("farmhouse-table");
+    expect(placeFurniture(g, room, "house", x, y, "farmhouse-table").ok).toBe(
+      true,
+    );
+    const f = new Furniture();
+    f.load({
+      placed: [{ map: "house", x, y, id: "farmhouse-table", rot: 1 }],
+      stash: [],
+    });
+    expect(f.recordAt("house", x, y)?.rot).toBeUndefined();
+    expect(f.stash).toEqual([]);
+    expect(canTurnTo(furnitureById("farmhouse-table"), 1)).toBe(false);
+    const has = (k: string) => k === "farmhouse-table-0";
+    expect(
+      furnitureFrame(
+        "farmhouse-table",
+        f.recordAt("house", x, y)?.rot ?? 0,
+        has,
+      )?.key,
+    ).toBe("farmhouse-table-0");
   });
 
   it("keeps the turn through a save and sends a piece that no longer fits to the stash", () => {

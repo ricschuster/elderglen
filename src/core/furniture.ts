@@ -363,7 +363,7 @@ export class Furniture {
     if (!def) return false;
     const idx = this.layer(id);
     const p: PlacedFurniture = { map, x, y, id };
-    if (rot && !def.wall) p.rot = rot;
+    if (rot && canTurnTo(def, rot)) p.rot = rot;
     if (this.covered(p).some((k) => idx.has(k))) return false;
     this.list.push(p);
     for (const k of this.covered(p)) idx.set(k, p);
