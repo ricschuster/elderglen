@@ -238,6 +238,8 @@ table that does not turn 32x48. Each package also draws its style's older pieces
   and vines, woven reed screens, moonpetal glow in cool silver green.
   FE first draw 2026-12-12; shape pass FEb done 2026-12-12.
   Reviewer pass FEr done 2026-12-12.
+  Hand draw round FEh done 2026-12-12 (bed and bench side turns redrawn as tops; potted fern
+  leaflet pass left).
 - **Dwarf:** dressed grey and slate stone, smithed dark iron with brass rivets, square and
   exact, forge red glow, rune plates.
   FD first draw 2026-12-12; shape pass FDb done 2026-12-12.
