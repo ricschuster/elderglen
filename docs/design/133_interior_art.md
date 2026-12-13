@@ -1,7 +1,7 @@
 # 133 Interior art: the shells inside every building
 
 Status: owner rulings 2026-12-13 (three questions); the rest is Claude's proposal, not yet
-asked. Nothing here is built.
+asked. I0a, I0 and I1 are built (see Built).
 
 Every interior is built as a shell with placeholder tiles (notes 58, 86). Its layout is
 checked, but it has no art: flat floor and wall colours, grey fixture blocks. The furniture
@@ -152,3 +152,36 @@ Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
   doorways. `legacyHouseTile` moves a layout 5 tile down by `houseRowsAbove`; the start
   furniture, `defaultBed`, the divorce chest tile, `interiorSpots` in `villagers.json` and the
   rects in `house-rooms.json` moved with it.
+- **I1, the human cottage set and the farm house key frame (2026-12-13), structure pass:**
+  `art-source/interiors/human/seed.py` writes the set as separate PNGs and `set-sheet.png`;
+  `art-source/interiors/keyframe_farmhouse.py` writes
+  `art-source/build/review/keyframe-farmhouse.png` (the tier 1 ground floor from `house.json`,
+  `ground` with `ground-t1` over it, human start set above, Brimmer start set below, 3x, the raw
+  set at 4x on the right). The palette gained `void` 0 (index 246, a warm near black, ruling 3).
+  - **Tiles:** `face-plain-0`, `face-plain-1`, `face-post`, `face-window`, `face-patch` are the
+    16 by 48 top wall strips (limewash cob on `limewash` 3 to 6, an oak wall plate on `siding`
+    under the cap, an ochre worn foot on `dirt`); `cap-top` is the cap line, an overlay on a
+    face's top 7 px, so wallpaper never covers it; `cap-left`, `cap-right`, `cap-bottom`,
+    `corner-out-tl`, `-tr`, `-bl`, `-br`, `notch-left`, `notch-right` (the door notch
+    shoulders), `stub-top` (a partition's end) and `face-end-left`, `-right` (a face's end seen
+    beside a floor, an overlay) are the wall tops seen from above; `flag-0` to `flag-4` the
+    floor; `doorway` the exit cell (flags, oak threshold, then the dark); `stair-tread`,
+    `stair-left`, `stair-right`; `counter`, `sink`, `larder` the kitchen fixtures; `void`.
+  - **Judgement calls:** wallpaper is one 16 by 48 strip repeated (the Open item, settled
+    here), with two plain mottlings so the repeat does not show. The rim is 7 px of the 1 tile
+    wall next to the room, the rest of the tile is void, as Stardew's; one rule (`rim` in the
+    seed, a distance from the room) draws every cap from a cell's 3 by 3 neighbourhood, so
+    rounded outer corners, the door notch and thick walls (the 3 wide partition, the 3 row
+    bottom wall) come out alike; a wall more than a rim from a room is void, so the partition
+    shows two rims with the dark between, as Stardew's tier 1 house does. Floor next to a wall
+    is one step darker (2 px contact shade). The window strip carries a lintel above the place
+    the `cottage-window` hangs; which column takes which strip is the key frame's choice
+    (posts, the window over the start window, patches). The TV and the built-in hearth
+    fixtures have no art and show as dotted boxes; the start hearth stands two tiles from the
+    built-in one, so whether the built-in hearth stays is a question for the owner's look.
+  - **For the shape pass:** the flags are rectangles on a 16 px grid (make them irregular,
+    joints that cross tile edges); the home `stone` ramp makes the floor cool grey against the
+    warm walls (check the temperature, perhaps more sandstone); the cap rim is flat cream
+    (bevel, a lit outer edge that reads); the cob lumps, the crack and the flake are seed
+    marks; the posts and plate are straight bars (adze marks, a joint peg); the counter, sink
+    and larder are blocks; the doorway's fade and the 3 row door channel.
