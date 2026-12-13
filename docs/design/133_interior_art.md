@@ -246,8 +246,8 @@ Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
     Night (note 131) draws over it unchanged. Review: `art-source/build/review/i1e-house-t0.png`,
     `i1e-house-t1.png`, `i1e-house-t1-night.png`.
   - **Still placeholder:** the TV, the built-in hearth, the crib and child beds, the divorce
-    chest, the tier 2 corner stairs (drawn as floor; the set's stairs are not placed yet) and
-    every other indoor map.
+    chest and
+    every other indoor map (the stairs were drawn in I2a, below).
   - **Judgement calls:** the contact shade is a 30 percent warm dark over the floor, not the
     key frame's palette step; the wear overlay is laid whole, not on plain flag pixels only.
     Wallpaper covers the face below the cap line and between the wall ends, never the cap;
@@ -256,3 +256,22 @@ Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
     visible in the map, so its ids 1 and 2 were stamped as grass and flowers at tier 2). The shell is
     composed when the map is drawn, so a conditional layer that changes while the player
     stands in the house shows on the next draw.
+- **I2a stairs (2026-12-13):** the six farm house stairs drawn in the human cottage set
+  (`int-human-stair-left`, `-tread`, `-right`: the left and right columns, the treads between).
+  - **What marks them:** a `stairs` object rect (3 wide) per stair in `markers-t2` of
+    `house.json` (A at 32, 25 for 5 rows, B at 38, 25 for 5, C at 50, 25 for 3, the attic stair
+    at 27, 12 for 4, the southern stair at 47, 38 for 4, the corner stair at 60, 25 for 3).
+    `composeShell` turns a rect cell into a stair only while the topmost ground layer holding it
+    has tile 9 (the door tile) there, so each stair exists exactly while its tier or renovation
+    layer is drawn, with no `when` on the markers. Chosen over a new tile id because ids 9, 11
+    and 12 are read as other things elsewhere (id 9 is also the door channel and the cellar
+    door), and no tile, collision or decor code changes: the cells stay tile 9 and `OPEN_TILE`.
+    `Shell.stairs` holds them; `pickCell` draws a stair before a doorway or a floor, with no
+    contact shade. `drawDecor` skips stair cells, so flooring never tints a stair (note 85).
+  - **Judgement calls:** stair C is only 3 rows of door tile (the wall band, 25 to 27); the
+    two rows under it are the side hall's own floor, so it is drawn 3 rows, unlike A and B
+    which are 5. The ends use the art as it is: a stair meets the floor with no end cap, and
+    the cob walls read as bright bars beside the treads; if the owner's look wants a landing
+    step or darker walls that is new art and a shape pass. Review:
+    `art-source/build/review/i2a-house-t2-stairs.png` (`art-source/interiors/review_house_t2.py`
+    with `dump-shell.ts`, which runs the game's picker through rolldown).
