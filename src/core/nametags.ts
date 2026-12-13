@@ -58,6 +58,15 @@ const GLIMPSE_ART = new Set([
   "service:mailbox", // the post box (step 11.8a)
 ]);
 
+/**
+ * Interior fixtures whose picture draws on every map that holds them, whatever the
+ * glimpse art: their tags hide everywhere so the picture shows (owner, 2026-12-13).
+ */
+const ALWAYS_DRAWN = new Set(["weather-glass"]);
+
+/** Whether a service's picture always draws, so its tag never shows. */
+export const isAlwaysDrawn = (kind: string): boolean => ALWAYS_DRAWN.has(kind);
+
 /** Whether a door (`exit`, by id) or counter (`service`, by kind) has glimpse art. */
 export const hasGlimpseArt = (what: "exit" | "service", key: string): boolean =>
   GLIMPSE_ART.has(`${what}:${key}`);

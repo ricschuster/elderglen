@@ -564,14 +564,18 @@ describe("cellar map", () => {
     expect(exitOpen(stairs, new Set(houseHolds(3)))).toBe(true);
   });
 
-  it("makes the stairs tap targets of 40 px or more", () => {
-    for (const [map, exit] of [
-      [tier2(), stairsDown()],
-      [maps.get(CELLAR_MAP), maps.get(CELLAR_MAP).exits[0]!],
-    ] as const) {
-      expect(exit.w * map.tileSize).toBeGreaterThanOrEqual(40);
-      expect(exit.h * map.tileSize).toBeGreaterThanOrEqual(40);
-    }
+  it("makes the cellar stairs a tap target of 40 px or more", () => {
+    const map = maps.get(CELLAR_MAP);
+    const exit = map.exits[0]!;
+    expect(exit.w * map.tileSize).toBeGreaterThanOrEqual(40);
+    expect(exit.h * map.tileSize).toBeGreaterThanOrEqual(40);
+  });
+
+  it("goes down through a one tile doorway, as the front door (owner, 2026-12-13)", () => {
+    const s = stairsDown();
+    expect([s.w, s.h]).toEqual([1, 1]);
+    const door = tier2().exits.find((e) => e.map === "farm")!;
+    expect(s.y).toBe(door.y);
   });
 
   it("is empty and waiting: open floor, no services", () => {
@@ -586,7 +590,7 @@ describe("cellar map", () => {
     const map = tier2();
     const walkable = map.reachable(map.entry("door")!);
     const s = stairsDown();
-    expect(walkable.has(`${s.x + 1},${s.y + 1}`)).toBe(true);
+    expect(walkable.has(`${s.x},${s.y}`)).toBe(true);
   });
 
   it("loads a save made in the cellar back into the cellar", () => {

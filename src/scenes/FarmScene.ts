@@ -226,6 +226,7 @@ import {
   edgeTagAnchor,
   fadeAlpha,
   hasGlimpseArt,
+  isAlwaysDrawn,
   isEdgeExit,
   isWayService,
   tagMode,
@@ -3797,6 +3798,8 @@ export class FarmScene extends Phaser.Scene {
     for (const s of this.map.services) {
       // The furnace is only there once the smith has given it.
       if (s.kind === "furnace" && !this.state.furnace.gifted) continue;
+      // A fixture drawn on every map (the weather glass) has no tag.
+      if (isAlwaysDrawn(s.kind)) continue;
       const text = this.cabinLabel(s.id) ?? serviceLabel(s.kind, s.id);
       if (!text) continue;
       const rect = { x: s.x, y: s.y, w: 1, h: 1 };
