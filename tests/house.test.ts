@@ -3,7 +3,8 @@ import {
   BUILD_DAYS,
   CELLAR_MAP,
   houseHolds,
-  HOUSE_SHIFT,
+  houseFrame,
+  houseTile5,
   resumeAt,
   houseHasCellar,
   houseVisibleTier,
@@ -81,13 +82,15 @@ const FIXTURE_CELLS = new Set([
   ...[19, 20, 26, 27, 30, 31].flatMap((x) => [`${x},1`, `${x},2`]),
 ]);
 
-describe("house frame shift (layout 5, note 85)", () => {
+/** A layout 5 row in the current frame (two rows inserted above each band, layout 6). */
+const Y = (y: number) => houseTile5(0, y).y;
+
+describe("house frame shift (layouts 5 and 6, notes 85 and 133)", () => {
   const walk = (tier: number) => {
     const m = maps.get("house", tier);
     return m.reachable(m.entry("door")!);
   };
-  const at = (x: number, y: number) =>
-    `${x + HOUSE_SHIFT.x},${y + HOUSE_SHIFT.y}`;
+  const at = (x: number, y: number) => houseFrame(x, y).join(",");
 
   it("loses nothing walkable at tiers 0 and 1, shifted by (20, 11)", () => {
     for (const tier of [0, 1]) {
@@ -104,7 +107,7 @@ describe("house frame shift (layout 5, note 85)", () => {
       if (!(x === 6 && y === 10) && !FIXTURE_CELLS.has(`${x},${y}`))
         expect(now.has(at(x, y))).toBe(true);
     expect(now.has(at(6, 10))).toBe(false);
-    expect(maps.get("house", 2).isBlocked(6 + 20, 10 + 11)).toBe(true);
+    expect(maps.get("house", 2).isBlocked(...houseFrame(6, 10))).toBe(true);
   });
 
   it("opens the kitchen wall from tier 1, x 10 to 11 and y 13 to 20", () => {
@@ -112,7 +115,7 @@ describe("house frame shift (layout 5, note 85)", () => {
     for (let y = 13; y <= 20; y++)
       for (const x of [10, 11]) expect(t1.has(at(x, y))).toBe(true);
     expect(walk(0).has(at(10, 13))).toBe(false);
-    expect(maps.get("house", 0).isBlocked(11 + 20, 13 + 11)).toBe(true);
+    expect(maps.get("house", 0).isBlocked(...houseFrame(11, 13))).toBe(true);
   });
 
   it("widens the bedroom passage to 4 rows, x 21 to 23 and y 14 to 17", () => {
@@ -132,12 +135,12 @@ describe("house frame shift (layout 5, note 85)", () => {
   it("makes the front door 1 wide at every tier", () => {
     for (const tier of [0, 1, 2]) {
       const m = maps.get("house", tier);
-      expect(m.isBlocked(13 + 20, 21 + 11)).toBe(false);
-      expect(m.isBlocked(14 + 20, 21 + 11)).toBe(true);
-      expect(m.isBlocked(12 + 20, 21 + 11)).toBe(true);
-      expect(m.isBlocked(15 + 20, 21 + 11)).toBe(true);
+      expect(m.isBlocked(...houseFrame(13, 21))).toBe(false);
+      expect(m.isBlocked(...houseFrame(14, 21))).toBe(true);
+      expect(m.isBlocked(...houseFrame(12, 21))).toBe(true);
+      expect(m.isBlocked(...houseFrame(15, 21))).toBe(true);
       const door = m.exits.find((e) => e.map === "farm")!;
-      expect([door.x, door.y, door.w, door.h]).toEqual([33, 32, 1, 1]);
+      expect([door.x, door.y, door.w, door.h]).toEqual([33, Y(32), 1, 1]);
     }
   });
 
@@ -163,10 +166,10 @@ describe("house frame shift (layout 5, note 85)", () => {
 
   it("shifts the markers by (20, 11)", () => {
     const m = maps.get("house", 1);
-    expect(m.entry("door")).toMatchObject({ x: 33, y: 31 });
+    expect(m.entry("door")).toMatchObject({ x: 33, y: Y(31) });
     expect(m.services.find((s) => s.kind === "cooking")).toMatchObject({
       x: 25,
-      y: 22,
+      y: Y(22),
     });
   });
 });
@@ -202,15 +205,15 @@ describe("house maps", () => {
   const bed = (m: ReturnType<typeof start>) =>
     m.services.find((s) => s.kind === "bed")!;
 
-  it("is one 74 by 44 map at every tier, with the start room 11 by 10 in it", () => {
+  it("is one 74 by 52 map at every tier, with the start room 11 by 14 in it", () => {
     for (const m of [start(), tier1(), tier2(), maps.get("house", 3)])
-      expect([m.width, m.height]).toEqual([74, 44]);
-    expect(start().bounds).toEqual({ x: 31, y: 23, w: 11, h: 10 });
-    expect(tier1().bounds).toEqual({ x: 22, y: 21, w: 31, h: 12 });
+      expect([m.width, m.height]).toEqual([74, 52]);
+    expect(start().bounds).toEqual({ x: 31, y: 27, w: 11, h: 14 });
+    expect(tier1().bounds).toEqual({ x: 22, y: 25, w: 31, h: 16 });
   });
 
   it("clamps the camera to the whole house at tiers 2 and 3", () => {
-    const whole = { x: 20, y: 11, w: 35, h: 22 };
+    const whole = { x: 20, y: 13, w: 35, h: 28 };
     expect(tier2().bounds).toEqual(whole);
     expect(maps.get("house", 3).bounds).toEqual(whole);
   });
@@ -220,9 +223,9 @@ describe("house maps", () => {
     const b = tier1().reachable(tier1().entry("door")!);
     expect(start().entry("door")).toEqual(tier1().entry("door"));
     // Everything the start room offers is still there at tier 1.
-    for (let y = 24; y <= 31; y++)
+    for (let y = Y(24); y <= Y(31); y++)
       for (let x = 32; x <= 40; x++)
-        if (a.has(`${x},${y}`) && !(x === 40 && y === 30))
+        if (a.has(`${x},${y}`) && !(x === 40 && y === Y(30)))
           expect(b.has(`${x},${y}`)).toBe(true);
   });
 
@@ -231,25 +234,25 @@ describe("house maps", () => {
     const walkable = m.reachable(m.entry("door")!);
     for (const t of walkable) {
       const [x, y] = t.split(",").map(Number) as [number, number];
-      expect(x >= 31 && x < 42 && y >= 23 && y < 33).toBe(true);
+      expect(x >= 31 && x < 42 && y >= Y(23) - 2 && y < Y(33)).toBe(true);
     }
-    expect(m.isBlocked(26, 26)).toBe(true); // where the kitchen will be
-    expect(m.isBlocked(47, 26)).toBe(true); // where the bedroom will be
-    expect(m.isBlocked(26, 16)).toBe(true); // where the upper band will be
-    expect(walkable.has("26,26")).toBe(false);
+    expect(m.isBlocked(26, Y(26))).toBe(true); // where the kitchen will be
+    expect(m.isBlocked(47, Y(26))).toBe(true); // where the bedroom will be
+    expect(m.isBlocked(26, Y(16))).toBe(true); // where the upper band will be
+    expect(walkable.has(`26,${Y(26)}`)).toBe(false);
   });
 
   it("moves the bed to the bedroom at tier 1", () => {
-    expect(bed(start())).toMatchObject({ x: 40, y: 30 });
-    expect(bed(tier1())).toMatchObject({ x: 47, y: 23 });
+    expect(bed(start())).toMatchObject({ x: 40, y: Y(30) });
+    expect(bed(tier1())).toMatchObject({ x: 47, y: Y(23) });
     expect(tier1().services.filter((s) => s.kind === "bed")).toHaveLength(1);
   });
 
   it("cuts doorways through the start room's walls at tier 1 only", () => {
-    expect(start().isBlocked(31, 26)).toBe(true);
-    expect(start().isBlocked(41, 26)).toBe(true);
-    expect(tier1().isBlocked(31, 26)).toBe(false);
-    expect(tier1().isBlocked(39, 26)).toBe(false);
+    expect(start().isBlocked(31, Y(26))).toBe(true);
+    expect(start().isBlocked(41, Y(26))).toBe(true);
+    expect(tier1().isBlocked(31, Y(26))).toBe(false);
+    expect(tier1().isBlocked(39, Y(26))).toBe(false);
   });
 
   it("has no problems on either map", () => {
@@ -282,8 +285,8 @@ describe("house maps", () => {
 
   it("lets the player walk from the door into the kitchen and bedroom at tier 1", () => {
     const walkable = tier1().reachable(tier1().entry("door")!);
-    expect(walkable.has("26,26")).toBe(true); // kitchen
-    expect(walkable.has("47,26")).toBe(true); // bedroom
+    expect(walkable.has(`26,${Y(26)}`)).toBe(true); // kitchen
+    expect(walkable.has(`47,${Y(26)}`)).toBe(true); // bedroom
   });
 });
 
@@ -302,18 +305,18 @@ describe("house tiers 2 and 3", () => {
 
   it("is still black void above at tier 1", () => {
     const t1 = maps.get("house", 1);
-    expect(t1.isBlocked(26, 16)).toBe(true);
-    expect(walk(t1).has("26,16")).toBe(false);
+    expect(t1.isBlocked(26, Y(16))).toBe(true);
+    expect(walk(t1).has(`26,${Y(16)}`)).toBe(false);
   });
 
   it("lets the player climb the stairs into the spare room and on to the nursery", () => {
     const w = walk();
-    expect(w.has("32,21")).toBe(true); // stairs A
-    expect(w.has("38,21")).toBe(true); // stairs B
-    expect(w.has("50,21")).toBe(true); // stairs C
-    expect(w.has("26,16")).toBe(true); // spare room
-    expect(w.has("36,16")).toBe(true); // doorway between the rooms
-    expect(w.has("44,16")).toBe(true); // nursery
+    expect(w.has(`32,${Y(21)}`)).toBe(true); // stairs A
+    expect(w.has(`38,${Y(21)}`)).toBe(true); // stairs B
+    expect(w.has(`50,${Y(21)}`)).toBe(true); // stairs C
+    expect(w.has(`26,${Y(16)}`)).toBe(true); // spare room
+    expect(w.has(`36,${Y(16)}`)).toBe(true); // doorway between the rooms
+    expect(w.has(`44,${Y(16)}`)).toBe(true); // nursery
   });
 
   it("widens the kitchen to 9 and the bedroom to 10 at tier 2, and the band to match", () => {
@@ -323,24 +326,26 @@ describe("house tiers 2 and 3", () => {
         (x) => !t2.isBlocked(x, y),
       );
     // Kitchen interior x 1 to 9 at tier 2 (was 3 to 9), bedroom 24 to 33 (was 24 to 31).
-    expect(row(24, 20, 29)).toEqual([21, 22, 23, 24, 25, 26, 27, 28, 29]);
-    expect(row(24, 44, 54)).toEqual([44, 45, 46, 47, 48, 49, 50, 51, 52, 53]);
+    expect(row(Y(24), 20, 29)).toEqual([21, 22, 23, 24, 25, 26, 27, 28, 29]);
+    expect(row(Y(24), 44, 54)).toEqual([
+      44, 45, 46, 47, 48, 49, 50, 51, 52, 53,
+    ]);
     // Spare room and nursery gain 2 columns each, the divider stays at 16.
-    expect(t2.isBlocked(21, 14)).toBe(false);
-    expect(t2.isBlocked(36, 12)).toBe(true);
-    expect(t2.isBlocked(53, 14)).toBe(false);
-    expect(t2.isBlocked(54, 14)).toBe(true);
+    expect(t2.isBlocked(21, Y(14))).toBe(false);
+    expect(t2.isBlocked(36, Y(12))).toBe(true);
+    expect(t2.isBlocked(53, Y(14))).toBe(false);
+    expect(t2.isBlocked(54, Y(14))).toBe(true);
   });
 
   it("keeps the tier 1 view the same at tier 2 apart from the wider rooms", () => {
     const t1 = maps.get("house", 1);
     const t2 = tier2();
-    for (let y = 0; y < 44; y++)
+    for (let y = 0; y < 52; y++)
       for (let x = 0; x < 74; x++)
         if (!t1.isBlocked(x, y)) expect(t2.isBlocked(x, y)).toBe(false);
     // Tier 1 itself does not show the widened columns.
-    expect(t1.isBlocked(21, 24)).toBe(true);
-    expect(t1.isBlocked(53, 24)).toBe(true);
+    expect(t1.isBlocked(21, Y(24))).toBe(true);
+    expect(t1.isBlocked(53, Y(24))).toBe(true);
   });
 
   it("has no problems at any tier", () => {

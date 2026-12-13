@@ -14,8 +14,8 @@ import {
   catalogueItemOf,
   catalogueListed,
   catalogueProblem,
+  coreSet,
   furnitureById,
-  sellerPieces,
   type FurnitureStyle,
 } from "./furniture";
 import { itemById } from "./items";
@@ -89,7 +89,7 @@ export function offerIds(g: GameState, stock?: ShopStock): string[] {
   const style = furnStyle(stock);
   if (style)
     return [
-      ...sellerPieces(style).map((f) => f.id),
+      ...coreSet(style).map((f) => f.id),
       ...(catalogueListed(g, style) ? [catalogueItemOf(style)] : []),
     ];
   switch (stock) {

@@ -27,6 +27,13 @@ Per ADR 0002 this follows the idea of Stardew's sellers, not their names or data
    visit days, Cuthbert's post counter.
 4. **Every catalogue opens after house tier 1,** as the Brimmer one does. Considered: from the
    start at every seller but the carpenter (Stardew), a friendship step with the seller.
+5. **Each corner always sells its own style's core set (2026-12-13, revisited after the five
+   core sets were approved).** Full price at the corner; the catalogue after house tier 1 still
+   gives free copies. The 15 fixed seller pieces are dropped: a style's seats, dressers and
+   signature pieces wait for its later batch (note 130 ruling 6). S3 shrinks to the five stands.
+   This replaces the "three fixed pieces" in Proposed and amends ruling 1. Considered: the
+   catalogue only (nothing to buy before tier 1), the fixed pieces (Stardew: Krobus sells a few
+   pieces of his own beside the Wizard Catalogue).
 
 The sellers, from note 130 ruling 7 with ruling 3 here:
 
@@ -42,7 +49,7 @@ The sellers, from note 130 ruling 7 with ruling 3 here:
 
 - **The carpenter needs no corner.** Her counter is already the furniture shop: the mixed
   daily stock, the Brimmer catalogue and the Brimmer fixed pieces in one list.
-- **Three fixed pieces a people,** always in stock at its seller. They are the first pieces of
+- **Superseded by ruling 5:** ~~Three fixed pieces a people,~~ always in stock at its seller. They are the first pieces of
   that style's later batch (note 130 ruling 6: couches, dressers, banners and small
   decorations), so they are new pieces, not core set ones: for each style a couch or bench, a
   dresser or chest, and one signature piece of the people (for example a Brimmer favour
@@ -67,17 +74,20 @@ The sellers, from note 130 ruling 7 with ruling 3 here:
   note 07, tests.
 - **S2, the corners on the maps:** a stand and its service kind in the general store,
   healer, library and hermit's tower, the scenery pieces beside it, the hours check.
-- **S3, the art:** the five stands and the 15 fixed pieces, by people, with the usual shape
-  pass, reviewer and hand draw rounds.
+- **S1b, core stock (ruling 5):** each corner stock lists the style's core set, then its
+  catalogue at tier 1; the 15 fixed pieces leave `furniture.json`, note 07 and the tests. The
+  carpenter keeps the mixed daily stock and the Brimmer catalogue and also lists the Brimmer
+  core set (Claude, for the same rule at every seller; not asked).
+- **S3, the art:** the five stands, by people, with the usual shape pass, reviewer and hand
+  draw rounds; the corners drawn with the core pieces beside them.
 
 ## Open
 
-- The fixed pieces' names and kinds, settled with their art.
-- Whether a fixed piece joins its catalogue later (for example after the bundles finish).
+- None. (The fixed pieces' names and kinds were dropped with them, ruling 5.)
 
 ## Built
 
-- **S1 (rules and data, 2026-12-13):** 15 fixed pieces are in `furniture.json` as placeholder
+- **S1 (rules and data, 2026-12-13; the fixed pieces were removed in S1b):** 15 fixed pieces were in `furniture.json` as placeholder
   blocks, three per style, marked `seller: true` (with `style` set, no `catalogue`). The flag
   keeps them out of `inDailyPool` and `catalogueStock`. `sellerPieces(style)` lists a style's
   three. `shopoffers.ts` has four new stocks, `furn-human`, `furn-elf`, `furn-dwarf` and
@@ -87,6 +97,11 @@ The sellers, from note 130 ruling 7 with ruling 3 here:
   placeholder rows, `carp-catalogue` accepts only `brimmer`, and the Brimmer fixed pieces join
   her furniture list. `ShopScene` titles each corner ("Odette's furniture corner" and so on),
   with one Buy button a row. S2 wires the stands on the maps.
+- **S1b (core stock, 2026-12-13):** the 15 `seller: true` pieces and the `seller` field are gone.
+  `sellerPieces` became `coreSet(style)` (the style's core pieces, not festival, keepsake, station
+  or book), which `offerIds` uses for each corner stock, in data file order, before the catalogue.
+  `carpenterStock(day)` lists stations, the Brimmer `coreSet`, then `dailyStock`, without repeats;
+  `furnitureProblem` and `CarpenterScene` use it. `item-table.json` was regenerated.
 - **S2 (the corners on the maps, 2026-12-13):** four service kinds, `furn-stand-human`,
   `furn-stand-elf`, `furn-stand-dwarf` and `furn-stand-wizard` (`src/core/furniturecorners.ts`,
   the kind to the S1 stock). Action on a stand opens that seller's furniture shop; the counters

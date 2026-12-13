@@ -18,7 +18,7 @@ import { GameRoomWorld } from "../src/core/roomworld";
 import { deserialize, newGame, serialize } from "../src/core/save";
 import { tileBlocked } from "../src/core/blocking";
 
-const TILE = { x: 38, y: 31 };
+const TILE = { x: 38, y: 37 };
 const CABIN = "house@p2";
 
 function hosted() {

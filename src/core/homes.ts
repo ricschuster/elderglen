@@ -10,7 +10,13 @@ import {
   type CabinBook,
   type CabinBuild,
 } from "./cabins";
-import { HOUSE_MAP, houseHolds, houseVisibleTier, validRenos } from "./house";
+import {
+  HOUSE_MAP,
+  houseHolds,
+  houseTile5,
+  houseVisibleTier,
+  validRenos,
+} from "./house";
 import { LOCAL_PLAYER, type PlayerId } from "./players";
 import { bondOf } from "./playermarriage";
 import type { GameState } from "./save";
@@ -119,7 +125,7 @@ export function cabinOfHome(g: GameState, mapId: string): Cabin | undefined {
 /** The house map's bed tile at a tier when the owner has not moved it (the bed service the tier shows). */
 export function defaultBed(tier: number): { x: number; y: number } {
   const t = houseVisibleTier(tier);
-  return t >= 1 ? { x: 46, y: 24 } : { x: 40, y: 31 };
+  return t >= 1 ? houseTile5(46, 24) : houseTile5(40, 31);
 }
 
 /** Where an owner's bed stands in their home: the moved tile, else the default for their tier. */

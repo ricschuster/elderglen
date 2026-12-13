@@ -116,7 +116,7 @@ describe("host and guest session", () => {
     const { host, guest, state } = await pair();
     expect(host.role).toBe("host");
     expect(guest.localId).toBe("p2");
-    expect(guest.spawnTile()).toEqual({ map: "house@p2", x: 40, y: 31 });
+    expect(guest.spawnTile()).toEqual({ map: "house@p2", x: 40, y: 37 });
     // The cabin itself still stands on the farm, and its door tile is beside the old spawn tile.
     expect(guest.client.home).toEqual(
       expect.objectContaining({ x: host.world.cabinOf("p2")!.x }),

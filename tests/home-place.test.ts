@@ -10,8 +10,8 @@ import { newGame } from "../src/core/save";
 import { deserialize, serialize } from "../src/core/save";
 
 const CHAIR = "oak-chair";
-const TILE = { x: 38, y: 31 };
-const TILE2 = { x: 37, y: 31 };
+const TILE = { x: 38, y: 37 };
+const TILE2 = { x: 37, y: 37 };
 
 function hosted() {
   const g = newGame("standard", "separate");
@@ -227,7 +227,7 @@ describe("a turned piece from a guest (note 130 F2)", () => {
   it("places a 2 by 1 desk at turn 1 as 1 by 2 facing away, and refuses a turn it cannot take", () => {
     const { g, ann } = hosted();
     g.players.get(ann).inventory.add("writing-desk", 2);
-    const T = { x: 38, y: 29 };
+    const T = { x: 38, y: 35 };
     const intent = (rot: number) => ({
       ...place("house@p2", T, "writing-desk"),
       facing: "down",

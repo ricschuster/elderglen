@@ -101,7 +101,7 @@ describe("the cabin book in the save", () => {
     c.tier = 2;
     c.renos = ["south"];
     c.build = { tier: 3, daysLeft: 2 };
-    g.cabins = { ...g.cabins!, beds: { p2: { x: 41, y: 31 } } };
+    g.cabins = { ...g.cabins!, beds: { p2: { x: 41, y: 37 } } };
     const back = deserialize(serialize(g))!;
     expect(back.cabins).toEqual(g.cabins);
     expect(back.players.has("p2")).toBe(true);
@@ -248,7 +248,7 @@ describe("beds", () => {
 
   it("a moved bed is the owner's alone, on free floor, and is where they wake", () => {
     const { g, ann, bo } = hosted();
-    const to = { x: 38, y: 31 };
+    const to = { x: 38, y: 37 };
     const ok = applyBedMove(g, ann, {
       kind: "bed-move",
       map: "house@p2",
@@ -259,13 +259,13 @@ describe("beds", () => {
     expect(wakeSpot(g, "house@p2")).toEqual({ map: "house@p2", ...to });
     // A visitor, a wall, a service tile, a bad shape and a furniture tile are all refused.
     expect(
-      applyBedMove(g, bo, { kind: "bed-move", map: "house@p2", x: 37, y: 31 }),
+      applyBedMove(g, bo, { kind: "bed-move", map: "house@p2", x: 37, y: 37 }),
     ).toMatch(/Only the one who lives here/);
     expect(
       applyBedMove(g, ann, { kind: "bed-move", map: "house@p2", x: 0, y: 0 }),
     ).toBe("The bed will not go there.");
     expect(
-      applyBedMove(g, ann, { kind: "bed-move", map: "house@p2", x: 40, y: 30 }),
+      applyBedMove(g, ann, { kind: "bed-move", map: "house@p2", x: 40, y: 36 }),
     ).toBe("The bed will not go there.");
     expect(
       applyBedMove(g, ann, { kind: "bed-move", map: "farm", x: 1, y: 1 }),
@@ -273,9 +273,9 @@ describe("beds", () => {
     expect(
       applyBedMove(g, ann, { kind: "bed-move", map: "house@p2", x: 1.5, y: 1 }),
     ).toBe("bad bed-move");
-    g.furniture.add("house@p2", 37, 31, "oak-chair");
+    g.furniture.add("house@p2", 37, 37, "oak-chair");
     expect(
-      applyBedMove(g, ann, { kind: "bed-move", map: "house@p2", x: 37, y: 31 }),
+      applyBedMove(g, ann, { kind: "bed-move", map: "house@p2", x: 37, y: 37 }),
     ).toBe("Something is in the way.");
   });
 
@@ -287,10 +287,10 @@ describe("beds", () => {
         kind: "bed-move",
         map: "house",
         x: 38,
-        y: 31,
+        y: 37,
       }),
     ).toBeUndefined();
-    expect(bedOf(g, LOCAL_PLAYER)).toEqual({ x: 38, y: 31 });
+    expect(bedOf(g, LOCAL_PLAYER)).toEqual({ x: 38, y: 37 });
   });
 });
 

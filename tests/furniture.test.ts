@@ -33,7 +33,12 @@ import {
   toggleHearth,
 } from "../src/core/furniture";
 import { lightLayer } from "../src/core/lights";
-import { HOUSE_MAP, renoArea, renoRefundProblem } from "../src/core/house";
+import {
+  HOUSE_MAP,
+  legacyHouseTile,
+  renoArea,
+  renoRefundProblem,
+} from "../src/core/house";
 import { bedMoveProblem } from "../src/core/homes";
 import { LOCAL_PLAYER } from "../src/core/players";
 import { orderRenovation } from "../src/core/house";
@@ -265,12 +270,12 @@ describe("house upgrade and save", () => {
     delete raw.houseLayout;
     const back = deserialize(JSON.stringify(raw))!;
     // The old start room sat at the corner; it now sits at (31, 23).
-    expect(back.furniture.at("house", 34, 26)).toBe("armchair");
+    expect(back.furniture.at("house", 34, 32)).toBe("armchair");
     expect(back.furniture.at("house", 3, 3)).toBeUndefined();
-    expect(back.chests.at("house", 35, 26)).toBe("chest");
+    expect(back.chests.at("house", 35, 32)).toBe("chest");
     // The old tier 1 map moves right by the widening and down by the band.
     carryFurniture(back, maps.get("house", 1), "house");
-    expect(back.furniture.at("house", 34, 27)).toBe("oak-chair");
+    expect(back.furniture.at("house", 34, 33)).toBe("oak-chair");
   });
 
   it("moves a save in the 12 row frame (layout 2) down by the band and right by the widening", () => {
@@ -280,12 +285,12 @@ describe("house upgrade and save", () => {
     const raw = JSON.parse(serialize(g));
     raw.houseLayout = 2;
     const back = deserialize(JSON.stringify(raw))!;
-    expect(back.furniture.at("house", 34, 26)).toBe("armchair");
+    expect(back.furniture.at("house", 34, 32)).toBe("armchair");
     expect(back.furniture.at("house", 12, 5)).toBeUndefined();
-    expect(back.chests.at("house", 35, 26)).toBe("chest");
+    expect(back.chests.at("house", 35, 32)).toBe("chest");
     // Saving writes the current layout, so loading again does not move it twice.
     const again = deserialize(serialize(back))!;
-    expect(again.furniture.at("house", 34, 26)).toBe("armchair");
+    expect(again.furniture.at("house", 34, 32)).toBe("armchair");
   });
 
   it("moves a layout 3 save right by the widening", () => {
@@ -295,20 +300,54 @@ describe("house upgrade and save", () => {
     const raw = JSON.parse(serialize(g));
     raw.houseLayout = 3;
     const back = deserialize(JSON.stringify(raw))!;
-    expect(back.furniture.at("house", 34, 26)).toBe("armchair");
-    expect(back.chests.at("house", 35, 26)).toBe("chest");
+    expect(back.furniture.at("house", 34, 32)).toBe("armchair");
+    expect(back.chests.at("house", 35, 32)).toBe("chest");
   });
 
-  it("moves a layout 4 save by (20, 11)", () => {
+  it("moves a layout 4 save by (20, 11) and the layout 6 rows", () => {
     const g = bare();
     g.furniture.add("house", 12, 15, "armchair");
     g.chests.add("house", 13, 15, "chest");
     const raw = JSON.parse(serialize(g));
     raw.houseLayout = 4;
     const back = deserialize(JSON.stringify(raw))!;
-    expect(back.furniture.at("house", 32, 26)).toBe("armchair");
+    expect(back.furniture.at("house", 32, 32)).toBe("armchair");
     expect(back.furniture.at("house", 12, 15)).toBeUndefined();
-    expect(back.chests.at("house", 33, 26)).toBe("chest");
+    expect(back.chests.at("house", 33, 32)).toBe("chest");
+  });
+
+  it("moves a layout 5 save down by the rows inserted above each tile (layout 6)", () => {
+    const g = bare();
+    // Layout 5 tiles: start room (34, 26), kitchen (26, 23), upper floor (30, 15), attic (30, 3), south (47, 36).
+    const spots: [number, number, string][] = [
+      [34, 26, "armchair"],
+      [26, 23, "oak-chair"],
+      [30, 15, "bookshelf"],
+      [30, 3, "oak-bed"],
+      [47, 36, "armchair"],
+    ];
+    for (const [x, y, id] of spots) g.furniture.add("house", x, y, id);
+    g.chests.add("house", 35, 26, "chest");
+    const raw = JSON.parse(serialize(g));
+    raw.houseLayout = 5;
+    const back = deserialize(JSON.stringify(raw))!;
+    // Rows inserted before layout 5 rows 0, 11, 21 and 32: 2, 4, 6 and 8 rows down.
+    expect(back.furniture.at("house", 34, 32)).toBe("armchair");
+    expect(back.furniture.at("house", 26, 29)).toBe("oak-chair");
+    expect(back.furniture.at("house", 30, 19)).toBe("bookshelf");
+    expect(back.furniture.at("house", 30, 5)).toBe("oak-bed");
+    expect(back.furniture.at("house", 47, 44)).toBe("armchair");
+    expect(back.chests.at("house", 35, 32)).toBe("chest");
+    expect(legacyHouseTile("house", 34, 26, 5)).toEqual({
+      map: "house",
+      x: 34,
+      y: 32,
+    });
+    expect(legacyHouseTile("house", 34, 26, 6)).toEqual({
+      map: "house",
+      x: 34,
+      y: 26,
+    });
   });
 
   it("does not move a save already in the new frame", () => {

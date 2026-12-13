@@ -9,12 +9,13 @@ import {
   renovationById,
 } from "../src/core/house";
 
+// The stairs are in the layout 6 frame (two rows inserted above each floor band, note 133 ruling 5).
 // Reachability over every tier, spouse and renovation combination (note 85,
 // build plan item 7). The house is one map with conditional layers, so the
 // combinations are read through `houseHolds`, the way the game builds it.
 
 const W = 74;
-const H = 44;
+const H = 52;
 const IDS = RENOVATIONS.map((r) => r.id);
 
 /** Every valid set of renovations: an expansion only with its base room. */
@@ -70,44 +71,44 @@ interface Stair {
 const STAIRS: Stair[] = [
   {
     name: "A",
-    cells: rect(32, 21, 3, 3),
-    above: "33,20",
-    below: "33,24",
+    cells: rect(32, 25, 3, 5),
+    above: "33,24",
+    below: "33,30",
     present: (t) => t >= 2,
   },
   {
     name: "B",
-    cells: rect(38, 21, 3, 3),
-    above: "39,20",
-    below: "39,24",
+    cells: rect(38, 25, 3, 5),
+    above: "39,24",
+    below: "39,30",
     present: (t) => t >= 2,
   },
   {
     name: "C",
-    cells: rect(50, 21, 3, 1),
-    above: "51,20",
-    below: "51,22",
+    cells: rect(50, 25, 3, 3),
+    above: "51,24",
+    below: "51,28",
     present: (t) => t >= 2,
   },
   {
     name: "attic",
-    cells: rect(27, 10, 3, 2),
-    above: "28,9",
-    below: "28,12",
+    cells: rect(27, 12, 3, 4),
+    above: "28,11",
+    below: "28,16",
     present: (t, _s, r) => t >= 2 && r.includes("attic"),
   },
   {
     name: "southern",
-    cells: rect(47, 32, 3, 2),
-    above: "48,31",
-    below: "48,34",
+    cells: rect(47, 38, 3, 4),
+    above: "48,37",
+    below: "48,42",
     present: (t, _s, r) => t >= 2 && r.includes("south"),
   },
   {
     name: "corner",
-    cells: rect(60, 21, 3, 1),
-    above: "61,20",
-    below: "61,22",
+    cells: rect(60, 25, 3, 3),
+    above: "61,24",
+    below: "61,28",
     present: (t, s, r) => t >= 2 && s && r.includes("corner"),
   },
 ];

@@ -1,8 +1,9 @@
 import furnitureData from "../content/furniture.json";
 import type { Outcome } from "./actions";
-import { HOUSE_LAYOUT, isHouseMap, legacyHouseTile } from "./house";
+import { HOUSE_LAYOUT, houseTile5, isHouseMap, legacyHouseTile } from "./house";
 import type { FarmMap } from "./map";
 import { itemById } from "./items";
+import { peopleOf, type People } from "./look";
 import type { Facing } from "./movement";
 import { splitQuality } from "./quality";
 import { isToolId } from "./toolitems";
@@ -31,8 +32,6 @@ export interface FurnitureDef {
   festival?: boolean;
   /** Sold only from the Furniture Catalogue (note 41), never in the daily pick. */
   catalogue?: boolean;
-  /** A fixed piece a people's seller always stocks (note 132): not in the daily pick and not in any catalogue. */
-  seller?: boolean;
   /** A crafting station: Action on it opens crafting with the chests beside it (note 34). Always sold, never in the daily pick. */
   station?: "workbench";
   /** The Furniture Catalogue itself: placed in the house, Action on it gives copies at 0g. Bought once, never listed. */
@@ -580,7 +579,6 @@ export const isCorePiece = (f: FurnitureDef): boolean =>
  */
 export const inDailyPool = (f: FurnitureDef): boolean =>
   !f.festival &&
-  !f.seller &&
   !f.station &&
   !f.catalogueBook &&
   !f.keepsake &&
@@ -599,9 +597,25 @@ export function dailyStock(day: number): FurnitureDef[] {
   return scored.slice(0, DAILY_STOCK).map((s) => s.f);
 }
 
-/** The fixed pieces a people's seller always stocks (note 132). */
-export const sellerPieces = (style: FurnitureStyle): FurnitureDef[] =>
-  FURNITURE.filter((f) => f.seller && f.style === style);
+/** A style's core set (note 130, ruling 6), which that people's seller always stocks (note 132, ruling 5). */
+export const coreSet = (style: FurnitureStyle): FurnitureDef[] =>
+  FURNITURE.filter(
+    (f) =>
+      f.style === style &&
+      isCorePiece(f) &&
+      !f.festival &&
+      !f.keepsake &&
+      !f.station &&
+      !f.catalogueBook,
+  );
+
+/** The carpenter's list for a day: stations, the Brimmer core set, then the daily pick without repeats. */
+export function carpenterStock(day: number): FurnitureDef[] {
+  const seen = new Set<string>();
+  return [...stationStock(), ...coreSet("brimmer"), ...dailyStock(day)].filter(
+    (f) => !seen.has(f.id) && !!seen.add(f.id),
+  );
+}
 
 /** Crafting stations the carpenter always sells, whatever the day. */
 export const stationStock = (): FurnitureDef[] =>
@@ -617,7 +631,6 @@ export const catalogueStock = (
   FURNITURE.filter(
     (f) =>
       !f.festival &&
-      !f.seller &&
       !f.station &&
       !f.catalogueBook &&
       !f.keepsake &&
@@ -702,64 +715,79 @@ export function buyCatalogue(
   return true;
 }
 
-/** Oriel's leftovers: the human country pieces a new game's cottage starts with, each with tiles to try in turn (note 130, ruling 9). */
-const START_SET: { id: string; at: [number, number][] }[] = [
-  { id: "oak-bed", at: [[38, 24]] },
-  { id: "cottage-hearth", at: [[32, 24]] },
-  { id: "farmhouse-table", at: [[34, 27]] },
+/** Tiles given in the layout 5 frame, moved to the current one. */
+const at5 = (...at: [number, number][]): [number, number][] =>
+  at.map(([x, y]) => [x, houseTile5(x, y).y]);
+
+/** Where each start slot's piece goes: the kind, and tiles to try in turn (note 130, ruling 9; note 133, ruling 4). */
+const startSlots = (): { kind: string; at: [number, number][] }[] => [
+  { kind: "bed", at: at5([38, 24]) },
+  { kind: "hearth", at: at5([32, 24]) },
+  { kind: "table", at: at5([34, 27]) },
   {
-    id: "rush-chair",
-    at: [
-      [36, 27],
-      [33, 29],
-    ],
+    kind: "chair",
+    at: at5([36, 27], [33, 29]),
   },
   {
-    id: "wool-rug",
-    at: [
-      [34, 28],
-      [35, 28],
-    ],
+    kind: "rug",
+    at: at5([34, 28], [35, 28]),
   },
-  { id: "cottage-window", at: [[35, 23]] },
+  { kind: "window", at: at5([35, 23]) },
   {
-    id: "pottery-plant",
-    at: [
-      [40, 26],
-      [40, 27],
-    ],
-  },
-  {
-    id: "oriel-keepsake",
-    at: [
-      [40, 29],
-      [39, 30],
-    ],
+    kind: "plant",
+    at: at5([40, 26], [40, 27]),
   },
 ];
 
-/** Stand Oriel's start set in the cottage; a piece that does not fit goes to the stash. Not for existing saves. */
+/** Oriel's keepsake, the same for every people. */
+const startKeepsake = () => ({
+  id: "oriel-keepsake",
+  at: at5([40, 29], [39, 30]),
+});
+
+/** The furniture style of a people: the halflings are the Brimmer style. */
+export const styleOfPeople = (p: People): FurnitureStyle =>
+  p === "halfling" ? "brimmer" : p;
+
+/** The human start pieces Oriel always left (note 130, ruling 9): preferred where a style has two of a kind. */
+const START_PREFERRED = new Set(["rush-chair", "farmhouse-table", "wool-rug"]);
+
+/** The start piece of a kind in a style's core set: the preferred one, else the first in data order. */
+function startPiece(style: FurnitureStyle, kind: string): string | undefined {
+  // A wall piece belongs to the window slot only (the elf's hanging planter is not the plant).
+  const of = coreSet(style).filter(
+    (f) => f.kind === kind && !!f.wall === (kind === "window"),
+  );
+  return (of.find((f) => START_PREFERRED.has(f.id)) ?? of[0])?.id;
+}
+
+/**
+ * Stand the start set in the cottage, in the player's people's style (note 133, ruling 4); a piece
+ * that does not fit goes to the stash. Not for existing saves.
+ */
 export function giveStartFurniture(
   g: GameState,
   map: FarmMap,
   mapId: string,
 ): void {
-  for (const piece of START_SET) {
-    const spot = piece.at.find(([x, y]) =>
-      canStand(g, map, mapId, x, y, piece.id),
-    );
-    if (spot) g.furniture.add(mapId, spot[0], spot[1], piece.id, 0);
-    else g.furniture.stash.push(piece.id);
+  const style = styleOfPeople(peopleOf(g.look.body));
+  const pieces = startSlots().map((s) => ({
+    id: startPiece(style, s.kind),
+    at: s.at,
+  }));
+  pieces.push(startKeepsake());
+  for (const piece of pieces) {
+    if (!piece.id) continue;
+    const id = piece.id;
+    const spot = piece.at.find(([x, y]) => canStand(g, map, mapId, x, y, id));
+    if (spot) g.furniture.add(mapId, spot[0], spot[1], id, 0);
+    else g.furniture.stash.push(id);
   }
 }
 
 /** Why a piece cannot be bought today, or undefined if it can. */
 export function furnitureProblem(g: GameState, id: string): string | undefined {
-  const def = [
-    ...stationStock(),
-    ...dailyStock(g.day.clock.day),
-    ...sellerPieces("brimmer"),
-  ].find((f) => f.id === id);
+  const def = carpenterStock(g.day.clock.day).find((f) => f.id === id);
   if (!def) return "The carpenter does not have that today.";
   if (g.money < def.price) return `You need ${def.price - g.money}g more.`;
   if (g.inventory.room(id) < 1) return "Your pack is full.";

@@ -106,8 +106,8 @@ describe("the guest's cabin, over real sockets", () => {
     const { g, world, host, join } = await room();
     const ann = await join("Ann");
     const bo = await join("Bo");
-    expect(ann.c.start).toEqual({ map: "house@p2", x: 40, y: 31 });
-    expect(bo.c.start).toEqual({ map: "house@p3", x: 40, y: 31 });
+    expect(ann.c.start).toEqual({ map: "house@p2", x: 40, y: 37 });
+    expect(bo.c.start).toEqual({ map: "house@p3", x: 40, y: 37 });
     // The cabin book rode in with the farm; Bo's cabin reaches Ann by broadcast, so wait for it.
     await until(() => (ann.copy.cabins?.cabins.length ?? 0) >= 2);
     expect(ann.copy.cabins?.cabins.map((c) => c.ownerKey)).toEqual([
@@ -124,7 +124,7 @@ describe("the guest's cabin, over real sockets", () => {
     expect(g.cabins?.cabins).toHaveLength(2);
     const back = await join("Ann", "p2");
     expect(back.c.id).toBe("p2");
-    expect(back.c.start).toEqual({ map: "house@p2", x: 40, y: 31 });
+    expect(back.c.start).toEqual({ map: "house@p2", x: 40, y: 37 });
     expect(world.cabinOf("p2")?.ownerKey).toBe("p2");
   });
 
@@ -132,8 +132,8 @@ describe("the guest's cabin, over real sockets", () => {
     const { g, world, host, join } = await room();
     const ann = await join("Ann");
     const bo = await join("Bo");
-    await stand(ann.c, "house@p3", 38, 31);
-    await stand(bo.c, "house@p3", 39, 31);
+    await stand(ann.c, "house@p3", 38, 37);
+    await stand(bo.c, "house@p3", 39, 37);
     const bed = freeTile(g, "house@p3", "p3");
     // A visitor cannot move the owner's bed; the owner can.
     expect(
@@ -171,7 +171,7 @@ describe("the guest's cabin, over real sockets", () => {
     const ann = await join("Ann");
     const bo = await join("Bo");
     await stand(ann.c, "forest", 10, 10);
-    await stand(bo.c, "house@p2", 38, 31);
+    await stand(bo.c, "house@p2", 38, 37);
     expect(await ask(bo.c, { kind: "sleep" })).toBeUndefined();
     world.apply("p1", { kind: "sleep" });
     g.day.clock.advance(24 * 60);
@@ -181,7 +181,7 @@ describe("the guest's cabin, over real sockets", () => {
       t: "wake",
       map: "house@p2",
       x: 40,
-      y: 31,
+      y: 37,
     });
     expect(host.room.position("p2")?.map).toBe("house@p2");
     // Bo slept in Ann's home, so he wakes there too, though it is not his own.
@@ -189,7 +189,7 @@ describe("the guest's cabin, over real sockets", () => {
       t: "wake",
       map: "house@p2",
       x: 40,
-      y: 31,
+      y: 37,
     });
     expect(world.lastPassOuts.p2).toBeDefined();
   });
@@ -208,8 +208,8 @@ describe("the guest's cabin, over real sockets", () => {
       "There is no such letter.",
     );
     await ask(ann.c, { kind: "close" });
-    await stand(ann.c, "house@p2", 38, 31);
-    await stand(bo.c, "house@p3", 38, 31);
+    await stand(ann.c, "house@p2", 38, 37);
+    await stand(bo.c, "house@p3", 38, 37);
     expect(await ask(ann.c, { kind: "sleep" })).toBeUndefined();
     expect(await ask(bo.c, { kind: "sleep" })).toBeUndefined();
     world.apply("p1", { kind: "sleep" });
