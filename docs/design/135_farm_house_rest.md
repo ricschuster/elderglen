@@ -200,10 +200,23 @@ floors (ruling 2)".
   the human structure rule with the faces, flags and door swapped; the `wear` hollow is left
   out (bare room). The cellar stairs tap target test (40 px) is replaced by a one tile doorway
   test. Review: `art-source/build/review/i2e-cellar.png` (review_i2e.py). I2e2 shape pass
-  follows (the seed floor mortar is too busy and dark, the notch cells use a flat floor).
+  below.
   Calls: slate stays cool blue grey as the one cool floor (slate is that colour, and it marks
   the dwarf pair); the wizard pair is left near the seed because it was not flagged and already
   sat in the muted range. Every floor tiles 3 by 3 and every strip 4 wide with no seam by eye;
   `px wrap` flags the board, grout and joint lines that fall on a block edge, which is the
   pattern, not a seam. The PNGs are now the source (`seed_coverings.py` is frozen and says so).
   Review: `art-source/build/review/i2d2-before-after.png` and the refreshed `i2d-coverings.png`.
+- **I2e2 shape pass (2026-12-13):** the cellar's stone set redrawn by `px` edits, recorded in
+  `art-source/interiors/stone/hand_i2e2.py` (the PNGs are now the source; `seed_stone.py` is
+  frozen). Flags: a few large irregular flags a block, one pixel joints one step darker than the
+  stone with a gentle jog or two, the odd flag lit along its upper edge, almost no speckle; the
+  joint crossings on every block edge are unchanged, so the four blocks still join in any order.
+  Faces: three courses of large dressed blocks per 48 px face, lit top edges, dithered shaded
+  block bottoms, soft joints. Stairs up: clean treads with a lit nose and a shaded riser,
+  `doorway` darkest and lost in the dark at the top, `stair-tread` lighter toward the floor, in
+  the one tile slot of the house's front door. Calls and limits: the notch cells still use the
+  flat floor (the picker draws them from the flat `flag` in the shared cap rule, so cutting them
+  from the flag blocks is a picker change, left); the two `stair-tread` rows share one piece, so
+  the light to dark ramp repeats in each row rather than running unbroken. Review:
+  `art-source/build/review/i2e2-before-after.png` and the refreshed `i2e-cellar.png`.
