@@ -5,16 +5,22 @@ import { launch, Bot, log, sleepMs, finding, findings } from "./lib.mjs";
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
 
-// Sleep in the farmhouse bed (the bed service is the tile above the bed's spot), close the report.
+// Sleep in the farmhouse bed (a furniture piece, note 134: walk onto its foot tile from below), close the report.
 await p.evaluate(() => {
   window.__game.scene
     .getScenes(true)[0]
     .scene.restart({ map: "house", entry: "door" });
 });
 await sleepMs(2000);
-await bot.walkTo(40, 37);
-await bot.face("up");
-await bot.key("KeyX", 600);
+const foot = await p.evaluate(() => {
+  const f = window.__game.registry.get("state").furniture;
+  const piece = [...f.each("house")].find((x) => x.id.includes("bed"));
+  return piece ? { x: piece.x, y: piece.y + 1 } : null;
+});
+if (!foot) finding("no bed piece in the house furniture");
+await bot.walkTo(foot.x, foot.y + 1);
+await bot.walkTo(foot.x, foot.y);
+await sleepMs(600);
 await bot.key("Enter", 600);
 await bot.key("Enter", 400);
 await bot.key("Enter", 400);

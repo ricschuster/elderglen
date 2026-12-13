@@ -688,14 +688,19 @@ if (atDoor.map !== "house")
     `Action on the house door did not enter the house (map ${atDoor.map}, tile ${atDoor.tile.x},${atDoor.tile.y}, pos ${atDoor.pos.x.toFixed(1)},${atDoor.pos.y.toFixed(1)}, exit ${atDoor.exit})`,
   );
 else {
-  // defaultBed(0): the tier 0 bed is at 40,36 (layout 6); stand below it.
-  await walkTo(40, 37);
-  await faceTo("up");
+  // The bed is a furniture piece (note 134): read its footprint, walk to the tile below its foot, then step on.
+  const bedFoot = await p.evaluate(() => {
+    const f = window.__game.registry.get("state").furniture;
+    const piece = [...f.each("house")].find((x) => x.id.includes("bed"));
+    return piece ? { x: piece.x, y: piece.y + 1 } : null;
+  });
+  if (!bedFoot) finding("no bed piece in the house furniture");
+  await walkTo(bedFoot.x, bedFoot.y + 1);
   const day = (await bot.snap()).day;
-  await actTool();
-  await sleepMs(300);
+  await walkTo(bedFoot.x, bedFoot.y);
+  await sleepMs(400);
   if (!(await sceneNow()).includes("bed"))
-    finding("Action facing the bed did not ask about sleeping");
+    finding("Stepping onto the bed did not ask about sleeping");
   else {
     await checkSizes("bed");
     // No first: the day must go on, then ask again and say Yes.
@@ -703,6 +708,9 @@ else {
     await sleepMs(300);
     if ((await sceneNow()).includes("report") || (await bot.snap()).day !== day)
       finding("answering No to the bed ended the day");
+    // Staying on the bed does not ask again; Action on it does.
+    if ((await sceneNow()).includes("bed"))
+      finding("the bed asked again while the player stayed on it");
     await actTool();
     await sleepMs(300);
     await tapLabel("bed", "Yes");
