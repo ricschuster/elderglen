@@ -9,6 +9,8 @@ import {
   layersAtTier,
   type TiledMapJson,
 } from "./map";
+import type { FurnitureStyle } from "./furniture";
+import type { People } from "./look";
 import { homeData, homeOwnerOf } from "./homes";
 import { LOCAL_PLAYER } from "./playerid";
 import type { GameState } from "./save";
@@ -25,7 +27,11 @@ export interface DecorDef {
   kind: "wallpaper" | "floor";
   /** The carpenter's price, a placeholder (Stardew's is 200g). */
   price: number;
-  /** Placeholder colour as `#rrggbb`. */
+  /** The people whose style it is (note 135 ruling 3). */
+  people: People;
+  /** Where it is sold: the carpenter, or a people's furniture corner (note 132). */
+  seller: "carpenter" | FurnitureStyle;
+  /** Fallback swatch colour as `#rrggbb`, for menus and when the pictures are missing. */
   color: string;
 }
 
@@ -64,6 +70,10 @@ export const WALL_TILE = 7;
 
 export const decorById = (id: string | undefined): DecorDef | undefined =>
   DECOR.find((d) => d.id === id);
+
+/** The coverings a seller keeps: the carpenter's, or one furniture corner's. */
+export const decorSoldBy = (seller: DecorDef["seller"]): DecorDef[] =>
+  DECOR.filter((d) => d.seller === seller);
 
 export const roomById = (id: string | undefined): DecorRoomDef | undefined =>
   DECOR_ROOMS.find((r) => r.id === id);

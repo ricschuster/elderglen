@@ -1486,14 +1486,62 @@
     "sellPrice": 70
   },
   {
+    "id": "floor-birch",
+    "name": "Birch flooring",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "floor-checker",
+    "name": "Checkered flooring",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "floor-earth",
+    "name": "Packed earth flooring",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "floor-ironplate",
+    "name": "Iron plate flooring",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "floor-leaf",
+    "name": "Leaf mould flooring",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "floor-planks",
     "name": "Plank flooring",
     "sellPrice": 0,
     "keep": true
   },
   {
+    "id": "floor-rune",
+    "name": "Runed flooring",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "floor-rush",
+    "name": "Rush matting",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "floor-slate",
     "name": "Slate flooring",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "floor-starlit",
+    "name": "Starlit flooring",
     "sellPrice": 0,
     "keep": true
   },
@@ -4490,6 +4538,36 @@
     "sellPrice": 120
   },
   {
+    "id": "wallpaper-ashlar",
+    "name": "Ashlar wallpaper",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "wallpaper-burrow",
+    "name": "Burrow wallpaper",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "wallpaper-daisy",
+    "name": "Daisy wallpaper",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "wallpaper-fern",
+    "name": "Fern wallpaper",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "wallpaper-ironband",
+    "name": "Iron band wallpaper",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "wallpaper-linen",
     "name": "Linen wallpaper",
     "sellPrice": 0,
@@ -4498,6 +4576,24 @@
   {
     "id": "wallpaper-moss",
     "name": "Mossy wallpaper",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "wallpaper-runes",
+    "name": "Runed wallpaper",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "wallpaper-sprig",
+    "name": "Sprig wallpaper",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "wallpaper-stars",
+    "name": "Starry wallpaper",
     "sellPrice": 0,
     "keep": true
   },

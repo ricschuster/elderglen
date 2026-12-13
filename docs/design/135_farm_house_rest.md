@@ -74,6 +74,15 @@ floors (ruling 2)".
    hearth fixture goes; the start hearth piece stands under the chimney where it was and
    moves like any furniture (Stardew from memory, unchecked). Considered: an almanac on a
    lectern, Stardew's TV and a fixed hearth.
+5. **The owner's look at I2a to I2c (2026-12-13): approved,** with two changes, built the same
+   day: the weather glass loses its placeholder name tag (`isAlwaysDrawn` in
+   `core/nametags.ts`), and the way down to the cellar is a one tile doorway through the
+   kitchen's south wall at (24, 38 to 40), drawn and entered as the front door, not a 3 by 3
+   opening in the floor ("one slot is enough").
+6. **The cellar is a cool stone room (Stardew, from memory, unchecked):** dim grey stone walls
+   and floor, plain, bare until casks stand in it; no barrel vault rib. Its stairs up are one
+   slot, as the house side. This replaces proposal 5. Considered: our own set with a vault rib
+   and packed earth (proposal 5), and the house cob and flags.
 
 ## Build plan
 
@@ -87,7 +96,7 @@ floors (ruling 2)".
 - **I2d coverings:** ten wallpapers and ten floors (ruling 3), data in `decor.json` with a
   people style and seller, the tint replaced by drawn faces and floors in the shell
   renderer; shape pass and reviewer; the owner's look with a render of every room.
-- **I2e the cellar set** (proposal 5, to be asked with the I2d look).
+- **I2e the cellar set** (ruling 6: cool stone room, one slot stairs up).
 
 ## Built
 
@@ -138,3 +147,85 @@ floors (ruling 2)".
   and a hob of two plates; fridge and chest get a bevel and brass highlight. The PNGs are now
   the source (`human/hand_i2c2.py` is the record). Review:
   `art-source/build/review/i2c2-before-after.png`.
+- **I2d1 coverings (2026-12-13):** the flat tint goes; wallpaper and flooring are drawn.
+  `decor.json` now holds 20 coverings (10 wallpapers, 10 floors) with a `people` and a
+  `seller`. Call: the four built ones count inside the 10 + 10 (linen and planks human, moss
+  elf, slate dwarf), keep their ids (saves hold them), are redrawn, and stay at the carpenter
+  (`seller: carpenter`); six new of each kind are added. The halfling pairs are the Brimmer
+  people's and there is no halfling corner (note 132), so the carpenter sells those four too;
+  the human, elf, wizard and dwarf corners each sell their own pieces beside their furniture
+  (`offerIds`, `offerPrice` and `shopBuy` in `core/shopoffers.ts`, 200g still a placeholder).
+  Art: `art-source/interiors/coverings/` (`seed_coverings.py`, refuses to overwrite;
+  `export_coverings.py`) gives `art/interiors/interior-wallpaper-16x48` (face strips, tile left
+  to right) and `interior-floor-48x48` (blocks, periodic so any joins any), keys `int-<id>`.
+  Renderer: `drawDecor()` composes the covered cells on one canvas texture (floor ninth by the
+  cell's place in its 3 by 3 group, wall strip row by `faceRow()` clipped to `wallpaperRect()`,
+  stairs left bare), rules in `core/coverings.ts`; the tint stays as the fallback when the
+  textures are missing. Seeds only (greens and the daisy orange read loud on the `home`
+  palette, the earth floor is pale, the iron plate floor greenish): I2d2 shape pass follows.
+  Known gap: a covered floor no longer shows the wall shade the bare flags carry (the tint
+  never did either). Review: `art-source/build/review/i2d-coverings.png`.
+- **I2d2 shape pass (2026-12-13):** all twenty coverings pulled toward the warm, muted `home`
+  palette of the farm house (sandstone flags and cob faces), with floors kept calm and low in
+  contrast so furniture reads on them. Human: linen is now a cream cloth paper with a fine
+  weave of light dots and two rose ticking stripes (no longer boards); sprig keeps its motif in
+  muted needle green with a dull red bud; planks are long boards running left to right, 6 rows
+  tall, one staggered butt joint a board in 48, grain runs and the odd knot, two tones of oak;
+  checker is a quarry floor of 12 pixel terracotta and sandstone squares with a dark grout line
+  (was a bright red 8 pixel check). Elf: moss is a muted sage green with wavering darker bands
+  and pale flecks; fern stands on pale birch, not green; birch is pale vertical boards with
+  staggered joints and dark lenticel dashes (stronger than the washed out seed); leaf is a calm
+  moss floor in soft mounds with nine fallen leaves. Wizard: stars and starlit keep their look
+  with dimmer gold (floor stars small and soft); runes and rune floor unchanged. Halfling:
+  burrow is now plaster with trowel marks over an oak dado rail and peg panelled wainscot (was
+  plain); daisy is white daisies on straw, not orange; earth is darker packed earth with a few
+  worn pale patches, cracks and pebbles; rush is a basket weave mat of 8 pixel cells (was
+  coursed brick). Dwarf: slate is irregular flags (wrapped Voronoi cells, blue grey, dark
+  joints, a lit upper edge), apart from the coursed ashlar wall; iron plate is warm dark iron
+  with lit and shaded edges and silver rivets (was greenish); ashlar and iron band unchanged.
+  The owner approved I2d, the twenty coverings, on 2026-12-13 (ruling 3 stands as built).
+- **I2e cellar (2026-12-13):** the cellar is a cool stone room in its own set,
+  `int-stone-*` (`art-source/interiors/stone/seed_stone.py`, exported by `export.py` to
+  `art/interiors/interior-stone-16x16.png/.json`): dim grey ashlar faces in courses, grey
+  irregular flags (`flag-a` to `flag-d`), the same wall tops as the house from the human
+  `render` rule in stone steps, no barrel vault rib, no fixtures, bare until casks stand in it.
+  The map is reshaped to 19 by 17: a 3 row top wall like the house, and the stairs up are one
+  slot, a 1 tile doorway through it at (2, 0 to 2) built as the house's front door (tile 9
+  column, collision open, exit 1 by 1 on the far row, entry `from_above` at (2, 3)); the floor
+  area is about the same (221 tiles, was 238). Drawn as `doorway` (treads rising into the dark)
+  over `stair-tread` rows, by a 1 wide `stairs` marker. The renderer takes a set per map
+  (`setOf` in `src/scenes/art-interiors.ts`: house `int-human-`, cellar `int-stone-`), falling
+  back to the placeholders when the textures are missing. Judgement calls: a cask may not stand
+  in the stair slot (`placeCask` refuses the exit's column two tiles on); the stone caps reuse
+  the human structure rule with the faces, flags and door swapped; the `wear` hollow is left
+  out (bare room). The cellar stairs tap target test (40 px) is replaced by a one tile doorway
+  test. Review: `art-source/build/review/i2e-cellar.png` (review_i2e.py). I2e2 shape pass
+  below.
+  Calls: slate stays cool blue grey as the one cool floor (slate is that colour, and it marks
+  the dwarf pair); the wizard pair is left near the seed because it was not flagged and already
+  sat in the muted range. Every floor tiles 3 by 3 and every strip 4 wide with no seam by eye;
+  `px wrap` flags the board, grout and joint lines that fall on a block edge, which is the
+  pattern, not a seam. The PNGs are now the source (`seed_coverings.py` is frozen and says so).
+  Review: `art-source/build/review/i2d2-before-after.png` and the refreshed `i2d-coverings.png`.
+- **I2e2 shape pass (2026-12-13):** the cellar's stone set redrawn by `px` edits, recorded in
+  `art-source/interiors/stone/hand_i2e2.py` (the PNGs are now the source; `seed_stone.py` is
+  frozen). Flags: a few large irregular flags a block, one pixel joints one step darker than the
+  stone with a gentle jog or two, the odd flag lit along its upper edge, almost no speckle; the
+  joint crossings on every block edge are unchanged, so the four blocks still join in any order.
+  Faces: three courses of large dressed blocks per 48 px face, lit top edges, dithered shaded
+  block bottoms, soft joints. Stairs up: clean treads with a lit nose and a shaded riser,
+  `doorway` darkest and lost in the dark at the top, `stair-tread` lighter toward the floor, in
+  the one tile slot of the house's front door. Calls and limits: the notch cells still use the
+  flat floor (the picker draws them from the flat `flag` in the shared cap rule, so cutting them
+  from the flag blocks is a picker change, left); the two `stair-tread` rows share one piece, so
+  the light to dark ramp repeats in each row rather than running unbroken. Review:
+  `art-source/build/review/i2e2-before-after.png` and the refreshed `i2e-cellar.png`.
+- **I2f cellar casks (2026-12-13):** owner ruling: "Put casks into the cellar as Stardew does."
+  Stardew's cellar comes with 33 casks in 3 rows of 11 and has no cap (SC-144, saved Cask page),
+  ours has no cap either (note 24). `stockCellar` (`src/core/cask.ts`) stands 33 empty casks once
+  per save when the house reaches the cellar tier (`cellarStocked` in the save, absent in old
+  saves). Layout on the 19 by 17 cellar: x 4 to 14, rows y 7, 9 and 11, so a clear walking row
+  sits between each pair and the stairs entry (2, 3), the stair cells and columns 1 to 3 stay
+  open. Called from `advanceBuild`'s caller (`sleep.ts`), the debug tier steps, the multiplayer
+  state patches (tier, marriage and nursery raises) and on load, so an old save already at tier 3
+  gets them once. Casks the player picks up are not put back. Tests: `tests/cellar-casks.test.ts`.

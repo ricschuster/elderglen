@@ -197,9 +197,11 @@ import {
 } from "../core/map";
 import {
   composeShell,
+  faceRow,
   type Shell,
   wallpaperRect,
 } from "../core/interior-shell";
+import { coveringKey, floorSource, wallSource } from "../core/coverings";
 import { counterShutLine, doorShopId, doorShutLine } from "../core/shophours";
 import { FURN_STAND_STOCK } from "../core/furniturecorners";
 
@@ -226,6 +228,7 @@ import {
   edgeTagAnchor,
   fadeAlpha,
   hasGlimpseArt,
+  isAlwaysDrawn,
   isEdgeExit,
   isWayService,
   tagMode,
@@ -479,6 +482,8 @@ const HALO_HEADS: Record<string, { top?: number; frac?: number; dx?: number }> =
     "hollow-lantern": { frac: 0.68 },
     "gourd-lantern": { frac: 0.77 },
   };
+/** The one canvas texture the drawn wallpaper and flooring of a map are composed on. */
+const DECOR_CANVAS = "decor-coverings";
 const POOL_KEY = "night-pool";
 const HALO_KEY = "night-halo";
 
@@ -3797,6 +3802,8 @@ export class FarmScene extends Phaser.Scene {
     for (const s of this.map.services) {
       // The furnace is only there once the smith has given it.
       if (s.kind === "furnace" && !this.state.furnace.gifted) continue;
+      // A fixture drawn on every map (the weather glass) has no tag.
+      if (isAlwaysDrawn(s.kind)) continue;
       const text = this.cabinLabel(s.id) ?? serviceLabel(s.kind, s.id);
       if (!text) continue;
       const rect = { x: s.x, y: s.y, w: 1, h: 1 };
@@ -3954,13 +3961,27 @@ export class FarmScene extends Phaser.Scene {
     return out;
   }
 
-  /** Tint each built room's floor and walls with its wallpaper and flooring (note 10). */
+  /** Cover each built room's floor and walls with its wallpaper and flooring (note 10, 135): the drawn pictures, or the tint without them. */
   drawDecor(): void {
     const json = mapFiles[this.mapId];
     if (!json) return;
     const ts = this.map.tileSize;
     const holds = new Set(this.houseHoldsHere(this.mapId));
     let shell: Shell | null | undefined;
+    // One canvas of the drawn coverings for the whole map, an image over the ground.
+    let canvas: Phaser.Textures.CanvasTexture | undefined;
+    const canvasOf = (): CanvasRenderingContext2D => {
+      if (!canvas) {
+        if (this.textures.exists(DECOR_CANVAS))
+          this.textures.remove(DECOR_CANVAS);
+        canvas = this.textures.createCanvas(
+          DECOR_CANVAS,
+          json.width * ts,
+          json.height * ts,
+        )!;
+      }
+      return canvas.getContext();
+    };
     for (const room of DECOR_ROOMS) {
       const cover = this.state.decor.get(decorKey(this.mapId, room.id));
       const floor = decorById(cover.floor);
@@ -3982,27 +4003,64 @@ export class FarmScene extends Phaser.Scene {
         [wall, tiles.wall],
       ] as const) {
         if (!def) continue;
-        this.ground.fillStyle(
-          Phaser.Display.Color.HexStringToColor(def.color).color,
-          1,
-        );
+        // The drawn picture (note 135 ruling 3) when its texture is loaded, else the tint.
+        const key = coveringKey(def.id);
+        const src = this.textures.exists(key)
+          ? (this.textures.get(key).getSourceImage() as CanvasImageSource)
+          : null;
+        const tint = Phaser.Display.Color.HexStringToColor(def.color).color;
         for (const c of cells) {
-          // stairs are not tinted (note 85)
+          // stairs are not covered (note 85)
           if (shell?.stairs.has(c.y * json.width + c.x)) continue;
           if (!shell || cells === tiles.floor) {
-            this.ground.fillRect(c.x * ts, c.y * ts, ts, ts);
+            if (src && cells === tiles.floor) {
+              const [sx, sy] = floorSource(c.x, c.y);
+              canvasOf().drawImage(
+                src,
+                sx,
+                sy,
+                ts,
+                ts,
+                c.x * ts,
+                c.y * ts,
+                ts,
+                ts,
+              );
+            } else {
+              this.ground.fillStyle(tint, 1);
+              this.ground.fillRect(c.x * ts, c.y * ts, ts, ts);
+            }
             continue;
           }
           const r = wallpaperRect(shell.grid, c.x, c.y);
-          if (r)
-            this.ground.fillRect(
+          if (!r) continue;
+          const w = r[2] - r[0];
+          const h = r[3] - r[1];
+          if (src) {
+            const [sx, sy] = wallSource(faceRow(shell.grid, c.x, c.y));
+            canvasOf().drawImage(
+              src,
+              sx + r[0],
+              sy + r[1],
+              w,
+              h,
               c.x * ts + r[0],
               c.y * ts + r[1],
-              r[2] - r[0],
-              r[3] - r[1],
+              w,
+              h,
             );
+          } else {
+            this.ground.fillStyle(tint, 1);
+            this.ground.fillRect(c.x * ts + r[0], c.y * ts + r[1], w, h);
+          }
         }
       }
+    }
+    if (canvas) {
+      canvas.refresh();
+      this.sprites.push(
+        this.add.image(0, 0, DECOR_CANVAS).setOrigin(0).setDepth(DEPTH.decal),
+      );
     }
   }
 

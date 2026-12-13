@@ -1,4 +1,4 @@
-import { isHouseMap } from "../core/house";
+import { CELLAR_MAP, isHouseMap } from "../core/house";
 import { composeShell, NO_RIM, TS, type Shell } from "../core/interior-shell";
 import { GROUND_LAYER, layerBase, type TiledLayer } from "../core/map";
 import { stampPlaceholder, type MapArtEnv, type MapArtPass } from "./mapart";
@@ -7,6 +7,7 @@ import { TILES_KEY } from "./placeholder-textures";
 /**
  * Indoors and underground: rooms, floors, wall faces, doors, fixtures, caves and the
  * mines (note 99). It paints every tile id on maps that are not under the sky.
+ * The cellar is drawn the same way in its stone set (`int-stone-*`, note 135 I2e).
  * The farm house is drawn in the human cottage set (note 133 I1e, `int-human-*` from
  * `art/interiors/`) with the shell picker (`src/core/interior-shell.ts`); every other
  * indoor map still stamps the old one picture tiles.
@@ -14,8 +15,9 @@ import { TILES_KEY } from "./placeholder-textures";
 export const interiorsPass: MapArtPass = {
   paint(env) {
     if (env.outdoors) return;
-    if (isHouseMap(env.mapId) && env.scene.textures.exists(`${SET}rim`)) {
-      paintHouse(env);
+    const set = setOf(env.mapId);
+    if (set && env.scene.textures.exists(`${set}rim`)) {
+      paintHouse(env, set);
       return;
     }
     stampPlaceholder(env, TILES_KEY, ALL_IDS);
@@ -23,7 +25,12 @@ export const interiorsPass: MapArtPass = {
 };
 
 const ALL_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-const SET = "int-human-";
+/** The art set of a map painted by the shell picker: a set per map (house, cellar); others have none. */
+function setOf(mapId: string): string | undefined {
+  if (isHouseMap(mapId)) return "int-human-";
+  if (mapId === CELLAR_MAP) return "int-stone-";
+  return undefined;
+}
 /** Built-in fixtures with art in the set (I2c: every built-in fixture has art now). */
 const FIXTURE_ART: Readonly<Record<string, string>> = {
   "counter-1": "counter",
@@ -52,7 +59,7 @@ const VOID_CLASS = 5;
 /** One shell per drawn map: every layer of a draw shares the same `layers` list. */
 const shells = new WeakMap<readonly TiledLayer[], Shell>();
 
-function paintHouse(env: MapArtEnv): void {
+function paintHouse(env: MapArtEnv, set: string): void {
   const { ctx, scene, layer } = env;
   const base = layerBase(layer.name);
   // Collision grids are not pictures.
@@ -85,7 +92,7 @@ function paintHouse(env: MapArtEnv): void {
     return;
   }
   const img = (name: string) => {
-    const key = SET + name;
+    const key = set + name;
     return scene.textures.exists(key)
       ? (scene.textures.get(key).getSourceImage() as CanvasImageSource)
       : undefined;

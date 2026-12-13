@@ -13,6 +13,7 @@ import { isRaining, rollWeather, type Weather } from "./weather";
 import type { Spot } from "./forage";
 import type { GameState } from "./save";
 import type { FarmMap } from "./map";
+import { stockCellar } from "./cask";
 import { advanceBuild } from "./house";
 import { horseEndDay } from "./horse";
 import {
@@ -362,6 +363,7 @@ export function sleep(
     noJunk: g.skills.has("mariner"),
   });
   const houseFinished = advanceBuild(g);
+  if (houseFinished) stockCellar(g);
   const animalJob = advanceBuilding(g);
   const siloFinished = advanceSilo(g);
   const pondsFinished = advancePonds(g);

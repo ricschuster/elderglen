@@ -9,6 +9,7 @@ import {
   isCorePiece,
   type FurnitureStyle,
 } from "../src/core/furniture";
+import { decorSoldBy } from "../src/core/decor";
 import { newGame } from "../src/core/save";
 import { offerIds, offerPrice, shopBuy } from "../src/core/shopoffers";
 import { applyRestIntent } from "../src/core/restintents";
@@ -37,10 +38,14 @@ describe("furniture sellers (note 132)", () => {
   });
 
   it.each(CORNERS)(
-    "%s offers its core set, then the catalogue at tier 1",
+    "%s offers its core set and its coverings, then the catalogue at tier 1",
     (stock, style) => {
       const g = newGame();
-      const pieces = coreSet(style).map((f) => f.id);
+      // The people's wallpaper and flooring follow the core set (note 135 ruling 3).
+      const pieces = [
+        ...coreSet(style).map((f) => f.id),
+        ...decorSoldBy(style).map((d) => d.id),
+      ];
       expect(offerIds(g, stock)).toEqual(pieces);
       g.houseTier = 1;
       expect(offerIds(g, stock)).toEqual([...pieces, catalogueItemOf(style)]);

@@ -4,6 +4,7 @@ import {
   edgeTagAnchor,
   fadeAlpha,
   hasGlimpseArt,
+  isAlwaysDrawn,
   isEdgeExit,
   isWayService,
   TAG_FADE_MS,
@@ -102,5 +103,12 @@ describe("name tags (note 119 step 12.5)", () => {
       { x: 200, y: 0, text: "Stall" },
       { x: 8, y: 0, text: "Bin" },
     ]);
+  });
+});
+
+describe("isAlwaysDrawn", () => {
+  it("hides the weather glass tag everywhere, not the placeholders", () => {
+    expect(isAlwaysDrawn("weather-glass")).toBe(true);
+    expect(isAlwaysDrawn("bin")).toBe(false);
   });
 });

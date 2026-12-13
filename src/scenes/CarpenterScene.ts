@@ -7,7 +7,7 @@ import {
   type CabinStyle,
 } from "../core/cabins";
 import { HARDWOOD } from "../core/items";
-import { DECOR, decorProblem } from "../core/decor";
+import { decorProblem, decorSoldBy } from "../core/decor";
 import {
   STYLE_NAMES,
   catalogueProblem,
@@ -323,7 +323,7 @@ export class CarpenterScene extends Phaser.Scene {
       }
     }
     if (!h.build)
-      for (const d of DECOR)
+      for (const d of decorSoldBy("carpenter"))
         rows.push({
           label: d.name,
           detail: `${d.price}g  (${d.kind === "floor" ? "covers a room's floor" : "covers a room's walls"})`,
