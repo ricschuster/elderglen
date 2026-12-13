@@ -451,7 +451,7 @@ class Bot {
 
   /** Sleep: go to the bed, then let the core end the day. */
   endDay() {
-    if (!this.g.day.over) this.walker.goToService("house", "bed");
+    if (!this.g.day.over) this.walker.goToBed();
     const moneyBefore = this.g.money;
     const binLines = this.g.bin.each().map((l) => ({ ...l }));
     const report = sleep(

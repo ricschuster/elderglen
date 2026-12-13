@@ -1,15 +1,8 @@
 // Homes in a game with several players (note 110): the host's farmhouse and each guest's cabin are the one
 // `house` map, held once per owner under the instance id `house@<owner>` (the host's is plain `house`).
-// This file reads a home's data, finds where a player wakes and checks a bed move. Free of Phaser and the DOM.
+// This file reads a home's data, finds where a player wakes (the bed pieces, note 134). Free of Phaser and the DOM.
 import { maps } from "../content/maps";
-import {
-  cabinOf,
-  cabinSpawnTile,
-  type Cabin,
-  newCabinBook,
-  type CabinBook,
-  type CabinBuild,
-} from "./cabins";
+import { cabinOf, cabinSpawnTile, type Cabin, type CabinBuild } from "./cabins";
 import {
   HOUSE_MAP,
   houseHolds,
@@ -20,8 +13,7 @@ import {
 import { LOCAL_PLAYER, type PlayerId } from "./players";
 import { bondOf } from "./playermarriage";
 import type { GameState } from "./save";
-import { footprintTiles, furnitureById } from "./furniture";
-import { tileKey } from "./tilekey";
+import { footprintTiles, furnitureById, TURN_FACING } from "./furniture";
 
 /** The instance id of an owner's home: the host's is `house`, a guest's `house@<their id>`. */
 export function homeMapId(owner: PlayerId): string {
@@ -122,76 +114,210 @@ export function cabinOfHome(g: GameState, mapId: string): Cabin | undefined {
     : cabinOf(g.cabins, owner);
 }
 
-/** The house map's bed tile at a tier when the owner has not moved it (the bed service the tier shows). */
+/**
+ * The wake tile a home has when it holds no bed piece (note 134 ruling 4): the old default bed tile of the tier.
+ * A plain coordinate, not a service.
+ */
 export function defaultBed(tier: number): { x: number; y: number } {
   const t = houseVisibleTier(tier);
   return t >= 1 ? houseTile5(46, 24) : houseTile5(40, 31);
 }
 
-/** Where an owner's bed stands in their home: the moved tile, else the default for their tier. */
-export function bedOf(g: GameState, owner: PlayerId): { x: number; y: number } {
-  const moved = g.cabins?.beds?.[owner];
-  if (moved) return { ...moved };
-  const d = homeData(g, homeMapId(owner));
-  return defaultBed(d?.tier ?? 0);
+/** A bed piece standing in a home: its anchor (top left), turn and the tiles it covers. */
+export interface BedPiece {
+  id: string;
+  x: number;
+  y: number;
+  rot: number;
+  tiles: { x: number; y: number }[];
 }
 
-/** Where a player wakes after sleeping in a home: that home owner's bed tile (note 110 rule 1). */
+/** The bed pieces standing in a home instance (note 134): furniture whose kind is `bed`. */
+export function bedsIn(g: GameState, mapId: string): BedPiece[] {
+  const out: BedPiece[] = [];
+  for (const f of g.furniture.each(mapId)) {
+    const def = furnitureById(f.id);
+    if (def?.kind !== "bed") continue;
+    const rot = f.rot ?? 0;
+    out.push({
+      id: f.id,
+      x: f.x,
+      y: f.y,
+      rot,
+      tiles: footprintTiles(f.x, f.y, def, rot),
+    });
+  }
+  return out;
+}
+
+/** The bed piece whose footprint covers a tile of a home, or undefined. */
+export function bedAt(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+): BedPiece | undefined {
+  return bedsIn(g, mapId).find((b) =>
+    b.tiles.some((t) => t.x === x && t.y === y),
+  );
+}
+
+/**
+ * True when stepping on this tile of a home asks "Go to bed?" (note 134 ruling 2): it lies inside a bed
+ * footprint. Any home counts; a visitor may sleep in any bed (note 110).
+ */
+export function bedPromptAt(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+): boolean {
+  return (
+    homeData(g, mapId) !== undefined && bedAt(g, mapId, x, y) !== undefined
+  );
+}
+
+/**
+ * The tile a player lies on in a bed: the pillow end. The head is away from the way the piece faces
+ * (`TURN_FACING`): top row, left column at turn 0; right column when facing left, bottom row facing up,
+ * left column facing right.
+ */
+export function bedHead(b: BedPiece): { x: number; y: number } {
+  const xs = b.tiles.map((t) => t.x);
+  const ys = b.tiles.map((t) => t.y);
+  const facing = TURN_FACING[b.rot % 4] ?? "down";
+  const left = Math.min(...xs);
+  const right = Math.max(...xs);
+  const top = Math.min(...ys);
+  const bottom = Math.max(...ys);
+  if (facing === "left") return { x: right, y: top };
+  if (facing === "up") return { x: left, y: bottom };
+  return { x: left, y: top };
+}
+
+/** The tile of a home's door the player comes in by, for "nearest the door". */
+function doorTile(g: GameState, mapId: string): { x: number; y: number } {
+  const d = homeData(g, mapId);
+  const holds = new Set(
+    houseHolds(d?.tier ?? 0, false, validRenos(d?.tier ?? 0, d?.renos ?? [])),
+  );
+  const map = maps.getWith(HOUSE_MAP, holds, houseVisibleTier(d?.tier ?? 0));
+  const e = map.entries.find((n) => n.name === "door") ?? map.entries[0];
+  return e ? { x: e.x, y: e.y } : defaultBed(d?.tier ?? 0);
+}
+
+/**
+ * The wake tile in an owner's home (note 134): the head of the bed anchored at `sleptAt` when it still stands,
+ * else the head of the owner's bed nearest the door, else the plain default tile of their tier.
+ */
+export function bedOf(
+  g: GameState,
+  owner: PlayerId,
+  sleptAt?: { x: number; y: number },
+): { x: number; y: number } {
+  const mapId = homeMapId(owner);
+  const beds = bedsIn(g, mapId);
+  const slept = sleptAt
+    ? beds.find((b) => b.x === sleptAt.x && b.y === sleptAt.y)
+    : undefined;
+  if (slept) return bedHead(slept);
+  if (beds.length) {
+    const door = doorTile(g, mapId);
+    const dist = (b: BedPiece) => {
+      const h = bedHead(b);
+      return (h.x - door.x) ** 2 + (h.y - door.y) ** 2;
+    };
+    const first = beds.reduce((a, b) => (dist(b) < dist(a) ? b : a));
+    return bedHead(first);
+  }
+  return defaultBed(homeData(g, mapId)?.tier ?? 0);
+}
+
+/** Where a player wakes after sleeping in a home: that home owner's bed tile (note 110 rule 1, note 134). */
 export function wakeSpot(
   g: GameState,
   mapId: string,
+  sleptAt?: { x: number; y: number },
 ): { map: string; x: number; y: number } | undefined {
   const d = homeData(g, mapId);
   if (!d) return undefined;
-  return { map: homeMapId(d.owner), ...bedOf(g, d.owner) };
+  return { map: homeMapId(d.owner), ...bedOf(g, d.owner, sleptAt) };
+}
+
+/**
+ * The tile a player stands on in the morning (note 134): below the foot of the bed whose head is at `spot`
+ * (bottom row plus one, the head column), or the head tile itself when that tile is blocked or `spot` is
+ * not a bed head (the no-bed default tile).
+ */
+export function standBelowBed(
+  g: GameState,
+  mapId: string,
+  spot: { x: number; y: number },
+): { x: number; y: number } {
+  const bed = bedsIn(g, mapId).find((b) => {
+    const h = bedHead(b);
+    return h.x === spot.x && h.y === spot.y;
+  });
+  const d = homeData(g, mapId);
+  if (!bed || !d) return { x: spot.x, y: spot.y };
+  const below = {
+    x: spot.x,
+    y: Math.max(...bed.tiles.map((t) => t.y)) + 1,
+  };
+  const holds = new Set(houseHolds(d.tier, false, validRenos(d.tier, d.renos)));
+  const map = maps.getWith(HOUSE_MAP, holds, houseVisibleTier(d.tier));
+  const blocked =
+    map.isBlocked(below.x, below.y) ||
+    !!map.serviceAt(below.x, below.y) ||
+    g.furniture.blocks(mapId, below.x, below.y);
+  return blocked ? { x: spot.x, y: spot.y } : below;
+}
+
+/** `wakeSpot` as the tile the player stands on in the morning: below the foot of the bed (note 134). */
+export function wakeStand(
+  g: GameState,
+  mapId: string,
+  sleptAt?: { x: number; y: number },
+): { map: string; x: number; y: number } | undefined {
+  const w = wakeSpot(g, mapId, sleptAt);
+  return w ? { map: w.map, ...standBelowBed(g, w.map, w) } : undefined;
 }
 
 /** Where a player wakes after passing out: their own home (note 110 rule 1). Undefined without one. */
 export function ownWakeSpot(
   g: GameState,
   key: PlayerId,
+  sleptAt?: { x: number; y: number },
 ): { map: string; x: number; y: number } | undefined {
   const map = ownHomeMap(g, key);
-  return map ? wakeSpot(g, map) : undefined;
+  return map ? wakeSpot(g, map, sleptAt) : undefined;
+}
+
+/** `ownWakeSpot` as the morning standing tile, below the foot of the bed (note 134). */
+export function ownWakeStand(
+  g: GameState,
+  key: PlayerId,
+  sleptAt?: { x: number; y: number },
+): { map: string; x: number; y: number } | undefined {
+  const map = ownHomeMap(g, key);
+  return map ? wakeStand(g, map, sleptAt) : undefined;
 }
 
 /**
- * Why a bed cannot be put on a tile of a home, or undefined if it can. Only the owner moves it (note 110, note
- * 85, Stardew checked); the tile must be floor in the owner's rooms at their tier, free of furniture and chests.
+ * Why a player may not pick up or move a bed piece at a tile of a home, or undefined (note 134 ruling 3, note
+ * 110): only the one who lives there. Other pieces and tiles are not this rule's business.
  */
-export function bedMoveProblem(
+export function bedOwnerProblem(
   g: GameState,
   by: PlayerId,
   mapId: string,
   x: number,
   y: number,
 ): string | undefined {
+  if (!bedAt(g, mapId, x, y)) return undefined;
   const d = homeData(g, mapId);
-  if (!d) return "There is no home here.";
-  if (homeOwnerFor(g, by) !== d.owner && d.owner !== by)
-    return "Only the one who lives here can move their bed.";
-  const holds = new Set(houseHolds(d.tier, false, validRenos(d.tier, d.renos)));
-  const map = maps.getWith(HOUSE_MAP, holds, houseVisibleTier(d.tier));
-  if (map.isBlocked(x, y) || map.serviceAt(x, y) || map.exitAt(x, y))
-    return "The bed will not go there.";
-  const key = tileKey(x, y);
-  const taken =
-    [...g.furniture.each(mapId)].some((f) =>
-      footprintTiles(f.x, f.y, furnitureById(f.id), f.rot ?? 0).some(
-        (t) => tileKey(t.x, t.y) === key,
-      ),
-    ) || [...g.chests.each(mapId)].some((c) => tileKey(c.x, c.y) === key);
-  return taken ? "Something is in the way." : undefined;
-}
-
-/** Put an owner's bed on a tile. The caller has checked `bedMoveProblem`. */
-export function moveBed(
-  book: CabinBook,
-  owner: PlayerId,
-  x: number,
-  y: number,
-): CabinBook {
-  return { ...book, beds: { ...book.beds, [owner]: { x, y } } };
+  if (!d || homeOwnerFor(g, by) === d.owner || d.owner === by) return undefined;
+  return "Only the one who lives here can move their bed.";
 }
 
 /** A spot on a home map as the tile a player stands on, and the pixels the scene stands them at. */
@@ -209,23 +335,4 @@ export interface HomeSpot {
 export function spotPixels(s: { map: string; x: number; y: number }): HomeSpot {
   const ts = maps.get(HOUSE_MAP).tileSize;
   return { ...s, px: (s.x + 0.5) * ts, py: (s.y + 1) * ts - 2 };
-}
-
-/**
- * Apply a `bed-move` intent: put the sender's bed on a tile of the home the intent names. Only in the home they
- * live in (note 110 rule 1). The host and a guest's copy both run it.
- */
-export function applyBedMove(
-  g: GameState,
-  by: PlayerId,
-  intent: { kind: string; [key: string]: unknown },
-): string | undefined {
-  const { map, x, y } = intent;
-  if (typeof map !== "string" || !Number.isInteger(x) || !Number.isInteger(y))
-    return "bad bed-move";
-  const why = bedMoveProblem(g, by, map, x as number, y as number);
-  if (why !== undefined) return why;
-  const book = g.cabins ?? newCabinBook("multiplayer-start");
-  g.cabins = moveBed(book, homeOwnerFor(g, by), x as number, y as number);
-  return undefined;
 }

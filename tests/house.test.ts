@@ -16,6 +16,7 @@ import {
   houseOrderUpgrade,
   WOOD,
 } from "../src/core/house";
+import { defaultBed } from "../src/core/homes";
 import { maps } from "../src/content/maps";
 import oldWalkable from "./fixtures/house-layout4-walkable.json";
 import { exitOpen } from "../src/core/map";
@@ -202,8 +203,6 @@ describe("house maps", () => {
   const start = () => maps.get("house", 0);
   const tier1 = () => maps.get("house", 1);
   const tier2 = () => maps.get("house", 2);
-  const bed = (m: ReturnType<typeof start>) =>
-    m.services.find((s) => s.kind === "bed")!;
 
   it("is one 74 by 52 map at every tier, with the start room 11 by 14 in it", () => {
     for (const m of [start(), tier1(), tier2(), maps.get("house", 3)])
@@ -242,10 +241,15 @@ describe("house maps", () => {
     expect(walkable.has(`26,${Y(26)}`)).toBe(false);
   });
 
-  it("moves the bed to the bedroom at tier 1", () => {
-    expect(bed(start())).toMatchObject({ x: 40, y: Y(30) });
-    expect(bed(tier1())).toMatchObject({ x: 47, y: Y(23) });
-    expect(tier1().services.filter((s) => s.kind === "bed")).toHaveLength(1);
+  it("has no bed marker; the plain wake tile of each tier is floor (note 134)", () => {
+    for (const [m, tier] of [
+      [start(), 0],
+      [tier1(), 1],
+    ] as const) {
+      expect(m.services.filter((s) => s.kind === "bed")).toHaveLength(0);
+      const d = defaultBed(tier);
+      expect(m.isBlocked(d.x, d.y)).toBe(false);
+    }
   });
 
   it("cuts doorways through the start room's walls at tier 1 only", () => {
@@ -269,17 +273,13 @@ describe("house maps", () => {
     }
   });
 
-  it("keeps the bed reachable from the door on both maps", () => {
-    for (const m of [start(), tier1()]) {
-      const b = bed(m);
-      const walkable = m.reachable(m.entry("door")!);
-      const sides = [
-        [0, 1],
-        [0, -1],
-        [1, 0],
-        [-1, 0],
-      ].some(([dx, dy]) => walkable.has(`${b.x + dx!},${b.y + dy!}`));
-      expect(sides).toBe(true);
+  it("keeps the plain wake tile reachable from the door on both maps", () => {
+    for (const [m, tier] of [
+      [start(), 0],
+      [tier1(), 1],
+    ] as const) {
+      const d = defaultBed(tier);
+      expect(m.reachable(m.entry("door")!).has(`${d.x},${d.y}`)).toBe(true);
     }
   });
 
@@ -300,7 +300,7 @@ describe("house tiers 2 and 3", () => {
     const after = walk();
     for (const t of before) expect(after.has(t)).toBe(true);
     expect(t1.entry("door")).toEqual(tier2().entry("door"));
-    expect(tier2().services.filter((s) => s.kind === "bed")).toHaveLength(1);
+    expect(tier2().services.filter((s) => s.kind === "bed")).toHaveLength(0);
   });
 
   it("is still black void above at tier 1", () => {

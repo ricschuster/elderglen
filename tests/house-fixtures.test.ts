@@ -194,7 +194,8 @@ describe("house fixtures (note 85)", () => {
       ]),
     );
     expect(find(0, NONE, "player-wake")).toBeUndefined();
-    const bed = house(1).services.find((s) => s.kind === "bed")!;
+    // The tier 1 double bed fixture, where its bed marker stood before note 134 took the markers out.
+    const bed = { x: 47, y: 29 };
     for (const name of ["player-wake", "spouse-bed"]) {
       const m = find(1, NONE, name)!;
       expect(m.y).toBe(bed.y + 1);

@@ -9,7 +9,6 @@ import { applyWorldFx } from "../core/worldfx";
 import { applyScreenIntent } from "../core/screenintents";
 import type { GameState } from "../core/save";
 import { loadCreature } from "../core/creatures";
-import { applyBedMove } from "../core/homes";
 import { syncPlayer } from "../core/players";
 import { floorOf, groundOfMap, viewOf } from "../core/roommaps";
 
@@ -68,8 +67,6 @@ export function applyServerMsg(
   if (!g.players.has(m.by)) return false;
   // The tools, seeds and machines roll on the host: the result came in a `worldfx` and a `player` before this.
   if (MAPPED_KINDS.has(m.intent.kind)) return false;
-  if (m.intent.kind === "bed-move")
-    return applyBedMove(g, m.by, m.intent) === undefined;
   const mr = applyMarriageIntent(g, m.by, m.intent);
   if (mr !== null) return mr === undefined;
   const sr = applyScreenIntent(g, m.by, m.intent);

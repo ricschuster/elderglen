@@ -39,8 +39,6 @@ import {
   renoArea,
   renoRefundProblem,
 } from "../src/core/house";
-import { bedMoveProblem } from "../src/core/homes";
-import { LOCAL_PLAYER } from "../src/core/players";
 import { orderRenovation } from "../src/core/house";
 import { itemById } from "../src/core/items";
 import { deserialize, newGame, serialize } from "../src/core/save";
@@ -636,24 +634,6 @@ describe("footprint checks beyond the anchor (note 130 F2)", () => {
     // A 2 by 1 piece anchored just outside the area, reaching into it.
     g.furniture.add(HOUSE_MAP, at[0] - 1, at[1], "bookshelf");
     expect(renoRefundProblem(g, "cubby")).toMatch(/Clear your furniture/);
-  });
-
-  it("a bed is not moved onto the far tile of a piece", () => {
-    const g = bare();
-    let found: [number, number] | undefined;
-    for (let y = 25; y < 36 && !found; y++)
-      for (let x = 37; x < 46 && !found; x++)
-        if (
-          bedMoveProblem(g, LOCAL_PLAYER, "house", x, y) === undefined &&
-          bedMoveProblem(g, LOCAL_PLAYER, "house", x - 1, y) === undefined
-        )
-          found = [x, y];
-    expect(found).toBeDefined();
-    const [x, y] = found!;
-    g.furniture.add("house", x - 1, y, "bookshelf");
-    expect(bedMoveProblem(g, LOCAL_PLAYER, "house", x, y)).toBe(
-      "Something is in the way.",
-    );
   });
 });
 

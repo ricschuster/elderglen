@@ -4,11 +4,10 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { maps } from "../src/content/maps";
 import { cabinMailboxTile } from "../src/core/cabins";
-import { bedMoveProblem } from "../src/core/homes";
 import type { LetterDef } from "../src/core/mail";
 import type { ServerMsg } from "../src/core/protocol";
 import { GameRoomWorld } from "../src/core/roomworld";
-import { deserialize, newGame, type GameState } from "../src/core/save";
+import { deserialize, newGame } from "../src/core/save";
 import { applyServerMsg } from "../src/net/guestapply";
 import { GuestClient } from "../src/net/client";
 import { NodeHost } from "../src/net/host-node";
@@ -89,18 +88,6 @@ async function room() {
   return { g, world, host, url, join };
 }
 
-/** The first tile of a home a bed may go on that is not the default, for the owner `by`. */
-function freeTile(g: GameState, map: string, by: string) {
-  for (let y = 25; y < 36; y++)
-    for (let x = 36; x < 46; x++)
-      if (
-        (x !== 40 || y !== 31) &&
-        bedMoveProblem(g, by, map, x, y) === undefined
-      )
-        return { x, y };
-  throw new Error("no free tile");
-}
-
 describe("the guest's cabin, over real sockets", () => {
   it("starts each guest in their own cabin by their bed, a dropped one is put there and rejoins there", async () => {
     const { g, world, host, join } = await room();
@@ -128,26 +115,20 @@ describe("the guest's cabin, over real sockets", () => {
     expect(world.cabinOf("p2")?.ownerKey).toBe("p2");
   });
 
-  it("sleeps in any home and wakes there; the owner alone moves a bed", async () => {
+  it("sleeps in any home and wakes there; the owner alone picks up a bed", async () => {
     const { g, world, host, join } = await room();
     const ann = await join("Ann");
     const bo = await join("Bo");
     await stand(ann.c, "house@p3", 38, 37);
     await stand(bo.c, "house@p3", 39, 37);
-    const bed = freeTile(g, "house@p3", "p3");
-    // A visitor cannot move the owner's bed; the owner can.
+    // Bo's home has a bed; Ann stands off it and Bo on it, so each sleeps in a bed or the nearest.
+    g.furniture.add("house@p3", 40, 36, "oak-bed");
+    const bed = { x: 40, y: 36 };
+    // A visitor cannot pick up the owner's bed.
     expect(
-      await ask(ann.c, { kind: "bed-move", map: "house@p3", ...bed }),
+      await ask(ann.c, { kind: "home-pickup", map: "house@p3", x: 40, y: 36 }),
     ).toMatch(/Only the one who lives here/);
-    expect(
-      await ask(bo.c, { kind: "bed-move", map: "house@p3", ...bed }),
-    ).toBeUndefined();
-    expect(g.cabins?.beds?.p3).toEqual(bed);
-    expect(bo.copy.cabins?.beds?.p3).toEqual(bed);
-    // From the wrong map the move is refused.
-    expect(
-      await ask(bo.c, { kind: "bed-move", map: "house@p2", ...bed }),
-    ).toBeDefined();
+    expect(g.furniture.at("house@p3", 40, 36)).toBe("oak-bed");
 
     // Ann sleeps in Bo's home, Bo in his own, the host in the farmhouse.
     expect(await ask(ann.c, { kind: "sleep" })).toBeUndefined();
@@ -160,7 +141,7 @@ describe("the guest's cabin, over real sockets", () => {
         bo.c.log.some((m) => m.t === "wake"),
     );
     const wake = (c: GuestClient) => c.log.find((m) => m.t === "wake");
-    // Ann woke in Bo's home, at Bo's moved bed.
+    // Ann woke in Bo's home, at Bo's bed.
     expect(wake(ann.c)).toEqual({ t: "wake", map: "house@p3", ...bed });
     expect(wake(bo.c)).toEqual({ t: "wake", map: "house@p3", ...bed });
     expect(host.room.position("p2")?.map).toBe("house@p3");

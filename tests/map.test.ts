@@ -265,11 +265,11 @@ describe("the maps in use", () => {
     expect(farm.exits.length).toBeGreaterThan(0);
   });
 
-  it("have a bed to sleep in", () => {
+  it("have no bed service marker: the bed is the placed furniture (note 134)", () => {
     const beds = maps.ids.flatMap((id) =>
       maps.get(id).services.filter((s) => s.kind === "bed"),
     );
-    expect(beds.length).toBeGreaterThan(0);
+    expect(beds).toHaveLength(0);
   });
 
   it("have one file per map id", () => {

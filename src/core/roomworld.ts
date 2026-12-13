@@ -20,12 +20,12 @@ import {
 } from "./cabins";
 import { advanceCabinBuilds } from "./cabinhome";
 import {
-  applyBedMove,
+  bedAt,
   homeData,
   homeMapId,
-  ownWakeSpot,
+  ownWakeStand,
+  wakeStand,
   spotPixels,
-  wakeSpot,
 } from "./homes";
 import { maps } from "../content/maps";
 import { HOME_PLACE_KINDS } from "./homeplace";
@@ -114,7 +114,10 @@ export class GameRoomWorld implements RoomWorld {
     this.g.cabins = b;
   }
   /** The home each player went to bed in tonight, by instance id (note 110 rule 1). */
-  private readonly sleptIn = new Map<PlayerId, string>();
+  private readonly sleptIn = new Map<
+    PlayerId,
+    { map: string; at?: { x: number; y: number } }
+  >();
   private readonly placements: Placement[] = [];
   private readonly wakeNotices: Notice[] = [];
   /** Cabin upgrades that landed this morning, by owner, for the report. */
@@ -180,7 +183,7 @@ export class GameRoomWorld implements RoomWorld {
         return p !== "dropped" && p !== "asleep";
       },
       random: this.o.random,
-      home: (id) => ownWakeSpot(g, id),
+      home: (id) => ownWakeStand(g, id),
       place: (p) => this.placements.push(p),
       onHoleCatch: (id) => this.festival.iceCatch(id),
     });
@@ -287,7 +290,7 @@ export class GameRoomWorld implements RoomWorld {
 
   /** A joining or returning guest starts in their own cabin, by their bed (note 110). */
   startOf(id: PlayerId): { map: string; x: number; y: number } | undefined {
-    return id === LOCAL_PLAYER ? undefined : ownWakeSpot(this.g, id);
+    return id === LOCAL_PLAYER ? undefined : ownWakeStand(this.g, id);
   }
 
   takePlacements(): Placement[] {
@@ -299,7 +302,7 @@ export class GameRoomWorld implements RoomWorld {
     this.screens.release(id);
     this.tracker.drop(id);
     this.sleptIn.delete(id);
-    const home = ownWakeSpot(this.g, id);
+    const home = ownWakeStand(this.g, id);
     if (home) {
       const s = spotPixels(home);
       this.placements.push({ id, map: s.map, x: s.px, y: s.py });
@@ -383,8 +386,20 @@ export class GameRoomWorld implements RoomWorld {
         // Any bed in any home counts, and the player wakes in the home they slept in (note 110 rule 1).
         const at = this.o.where?.(by);
         const here = at && isHouseMap(at.map) ? at.map : undefined;
-        if (here && homeData(this.g, here)) this.sleptIn.set(by, here);
-        else this.sleptIn.delete(by);
+        if (here && at && homeData(this.g, here)) {
+          // The bed slept in is held by its anchor tile; none under the player means the nearest bed on waking.
+          const ts = maps.get(HOUSE_MAP).tileSize;
+          const bed = bedAt(
+            this.g,
+            here,
+            Math.floor(at.x / ts),
+            Math.floor(at.y / ts),
+          );
+          this.sleptIn.set(by, {
+            map: here,
+            ...(bed ? { at: { x: bed.x, y: bed.y } } : {}),
+          });
+        } else this.sleptIn.delete(by);
         // A wed pair share a bed but each must get in it: the day ends when every player is
         // in bed, as in normal multiplayer (note 12 and 53, decided 2026-11-19).
         this.tracker.setAsleep(by);
@@ -394,8 +409,6 @@ export class GameRoomWorld implements RoomWorld {
         this.sleptIn.delete(by);
         this.tracker.wake(by);
         return undefined;
-      case "bed-move":
-        return this.moveBed(by, intent);
       case "open": {
         const ref = parseRef(intent.screen);
         if (!ref) return "bad open";
@@ -442,14 +455,6 @@ export class GameRoomWorld implements RoomWorld {
         return r === null ? `unknown intent ${intent.kind}` : r;
       }
     }
-  }
-
-  /** Move the sender's bed: only in the home they live in, from where they stand (note 110 rule 1). */
-  private moveBed(by: PlayerId, intent: Intent): string | undefined {
-    const at = this.o.where?.(by);
-    if (at && by !== LOCAL_PLAYER && at.map !== intent.map)
-      return "There is no home here.";
-    return applyBedMove(this.g, by, intent);
   }
 
   /**
@@ -654,10 +659,11 @@ export class GameRoomWorld implements RoomWorld {
       this.villagerMorning(id);
       if (this.tracker.presence(id) === "dropped") continue;
       const slept = this.sleptIn.get(id);
-      const own = ownWakeSpot(g, id);
+      const own = ownWakeStand(g, id);
       const spot =
-        (!d.passOut.includes(id) && slept ? wakeSpot(g, slept) : undefined) ??
-        own;
+        (!d.passOut.includes(id) && slept
+          ? wakeStand(g, slept.map, slept.at)
+          : undefined) ?? own;
       if (!spot) continue;
       const s = spotPixels(spot);
       this.placements.push({ id, map: s.map, x: s.px, y: s.py });

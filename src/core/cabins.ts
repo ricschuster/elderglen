@@ -74,8 +74,6 @@ export interface CabinBook {
   origin: CabinOrigin;
   cabins: Cabin[];
   nextId: number;
-  /** Where each owner's bed stands in their home, when moved from the default (note 110 rule 1). Keyed by player id. */
-  beds?: Record<string, { x: number; y: number }>;
 }
 
 /** Tells the rules whether a tile cannot hold a building (water, cliff, house, other buildings). */
@@ -232,12 +230,6 @@ export function demolishCabin(
     ...book,
     cabins: book.cabins.filter((c) => c.id !== id),
   };
-  if (cabin.ownerKey !== null && book.beds?.[cabin.ownerKey]) {
-    const beds = { ...book.beds };
-    delete beds[cabin.ownerKey];
-    if (Object.keys(beds).length) next.beds = beds;
-    else delete next.beds;
-  }
   return { book: next, evictedKey: cabin.ownerKey };
 }
 
@@ -325,14 +317,7 @@ export function loadCabinBook(raw: unknown): CabinBook | undefined {
       cabin.build = { tier: b.tier as number, daysLeft: b.daysLeft as number };
     cabins.push(cabin);
   }
-  const beds: Record<string, { x: number; y: number }> = {};
-  if (typeof o.beds === "object" && o.beds !== null)
-    for (const [k, v] of Object.entries(o.beds)) {
-      const bed = v as Record<string, unknown>;
-      const x = int(bed?.x);
-      const y = int(bed?.y);
-      if (x !== undefined && y !== undefined) beds[k] = { x, y };
-    }
+  // An old save's `beds` (the moved bed tiles, note 110) is dropped: the bed pieces hold the place (note 134).
   const nextId = Math.max(
     int(o.nextId, 1) ?? 1,
     ...cabins.map((c) => c.id + 1),
@@ -341,6 +326,5 @@ export function loadCabinBook(raw: unknown): CabinBook | undefined {
     origin: o.origin === "converted" ? "converted" : "multiplayer-start",
     cabins,
     nextId,
-    ...(Object.keys(beds).length ? { beds } : {}),
   };
 }

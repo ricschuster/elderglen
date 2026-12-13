@@ -165,7 +165,14 @@ import { storeOf } from "../core/mapstore";
 import { mapWithDoors } from "../core/placement";
 import { cabinOwnerOfId, mapWithCabins } from "../core/cabinmap";
 import { cabinSpawnTile } from "../core/cabins";
-import { cabinOfHome, homeHoldsOf, homeVisibleTier } from "../core/homes";
+import {
+  bedAt,
+  bedPromptAt,
+  cabinOfHome,
+  homeHoldsOf,
+  homeVisibleTier,
+  ownWakeStand,
+} from "../core/homes";
 import { farmMapOf, isFarmMap, resolveMapId } from "../core/farmtypes";
 import { pondCovering, pondStep } from "../core/pond";
 import {
@@ -728,6 +735,7 @@ export class FarmScene extends Phaser.Scene {
       (this.registry.get(SELECTED_KEY) as number | undefined) ?? 0;
     this.leaving = false;
     this.marching = false;
+    this.onBed = undefined;
     this.petActor = undefined;
     this.petBowl = undefined;
     this.petScene = false;
@@ -1414,6 +1422,7 @@ export class FarmScene extends Phaser.Scene {
       this.passList = r.pass;
     }
     this.stepSound(Math.hypot(this.pos.x - before.x, this.pos.y - before.y));
+    this.checkBedStep();
     const ahead = facingTile(this.pos, PLAYER, this.facing, ts);
     if (
       (v.x !== 0 || v.y !== 0) &&
@@ -3191,6 +3200,8 @@ export class FarmScene extends Phaser.Scene {
     if (this.leaving || this.marching) return;
     if (this.useDoor()) return;
     if (this.getOutOfBed()) return;
+    // Action on a bed tile asks the same question as walking onto it (note 134).
+    if (this.onBedHere()) return this.open("bed");
     if (isGuest()) {
       // A guest's Action opens only the screens a guest may use: the bed, the shop, the bin, the ledger.
       const at = this.aimTile();
@@ -3628,6 +3639,27 @@ export class FarmScene extends Phaser.Scene {
       c.drawn.setVisible(layerShows(c.layer, this.holds));
   }
 
+  /** True while the player stands on a bed tile they were already asked about; undefined until the map is entered. */
+  private onBed: boolean | undefined;
+
+  private onBedHere(): boolean {
+    if (!isHouseMap(this.mapId)) return false;
+    const t = tileOf(this.pos, PLAYER, this.map.tileSize);
+    return bedPromptAt(this.state, this.mapId, t.x, t.y);
+  }
+
+  /** Stepping onto a bed asks "Go to bed?" once; stepping off and on asks again (note 134 ruling 2). */
+  private checkBedStep(): void {
+    const on = this.onBedHere();
+    const was = this.onBed;
+    this.onBed = on;
+    // Arriving on a bed (a restored position) does not ask.
+    if (!on || was !== false) return;
+    if (this.leaving || this.marching || this.inBed || this.scene.isPaused())
+      return;
+    this.open("bed");
+  }
+
   /** True once this player is in bed in a session, until they get up or the night passes. */
   private inBed = false;
   private bedLine = "";
@@ -3671,6 +3703,12 @@ export class FarmScene extends Phaser.Scene {
     if (this.net instanceof HostSession) return this.getInBed(this.net);
     const g = this.state;
     const farmMap = farmMapOf(g);
+    // The bed slept in is held by its anchor tile (note 134); none under the player means a pass-out.
+    const here = tileOf(this.pos, PLAYER, this.map.tileSize);
+    const bed = isHouseMap(this.mapId)
+      ? bedAt(g, this.mapId, here.x, here.y)
+      : undefined;
+    const sleptAt = bed ? { x: bed.x, y: bed.y } : undefined;
     this.finishNight(
       sleep(
         g,
@@ -3679,16 +3717,26 @@ export class FarmScene extends Phaser.Scene {
         farmMap,
         isHouseMap(this.mapId),
       ),
+      sleptAt,
     );
   }
 
   /** The morning after: redraw, save, and open the report (the steps after sleep()). */
-  private finishNight(report: SleepReport): void {
+  private finishNight(
+    report: SleepReport,
+    sleptAt?: { x: number; y: number },
+  ): void {
     audio.sfx("day.end");
     const g = this.state;
     this.refreshHolds();
     this.message = "";
-    nightSave(g);
+    // The morning stands below the foot of the bed slept in, facing down (note 134).
+    const wake = ownWakeStand(g, LOCAL_PLAYER, sleptAt);
+    if (wake && wake.map === this.mapId) {
+      this.facing = "down";
+      this.placeAt(wake.x, wake.y);
+    }
+    nightSave(g, sleptAt);
     this.noteSaveFailure();
     this.render();
     // The shipping summary comes first when the bin paid; it opens the report.
