@@ -457,11 +457,9 @@ def bed(w, h):
             for x in range(x0 + 1, x0 + 3):
                 g[y][x] = "N"
             g[y][x0] = g[y][x0 + 3] = "O"
-    box(g, 4, 9, w - 5, 25, "P")                             # headboard, cloth panel
-    for y in range(9, 26):
+    box(g, 4, 4, w - 5, 25, "P")                             # headboard, cloth panel, up
+    for y in range(4, 26):                                   # under the valance (no gap)
         g[y][4] = g[y][w - 5] = "N"
-    for x in range(4, w - 4):
-        g[9][x] = "N"
     star(g, w // 2 - 1, 15)
     star(g, w // 2 - 8, 19, 2)
     star(g, w // 2 + 7, 13, 2)
@@ -498,9 +496,6 @@ def bed(w, h):
         mask_draw(g, m, "X")
         box(g, x0, h - 4, x0 + 3, h - 1, "X")
     # the valance: a soft scalloped edge, one region of plum
-    for y in range(0, 11):
-        for x in range(0, w):
-            g[y][x] = "."
     for y in range(0, 4):                                    # top rail and post finials
         for x in range(0, w):
             g[y][x] = "O" if y in (0, 3) or x in (0, w - 1) else "N"
@@ -545,6 +540,24 @@ def bed(w, h):
 
 
 # ---------------------------------------------------------------- star rug
+JIT = (1.0, 0.93, 0.97, 1.04, 0.95, 0.9, 1.02, 0.96)   # hand variation in the points
+
+
+def star_px(r, th, rr):
+    """The rug's eight-point star: long and short points, each lit on its top-left facet."""
+    k = round(th / (math.pi / 4)) % 8
+    a = k * math.pi / 4
+    tip = rr * (0.86 if k % 2 == 0 else 0.52) * JIT[k]
+    d = (th - a + math.pi) % (2 * math.pi) - math.pi
+    w = abs(d) / (math.pi / 8)                      # 0 on the axis, 1 at the valley
+    edge = tip * (1 - w) + rr * 0.2 * w
+    if r > edge:
+        return "W"
+    side = 1 if d > 0 else -1
+    n = a + side * math.pi / 2
+    return "C" if -(math.cos(n) + math.sin(n)) > -0.2 else "c"
+
+
 def rug(w, h):
     g = canvas(w, h)
     cx, cy = (w - 1) / 2, (h - 1) / 2
@@ -564,10 +577,7 @@ def rug(w, h):
             elif abs(r - rr) < 0.85:
                 g[y][x] = "M"
             elif r < rr:
-                ray = (0.95 if round(th / (math.pi / 4)) % 2 == 0 else 0.6) + \
-                    0.08 * math.sin(5 * th + 1)
-                f = abs(math.cos(4 * th)) ** 4
-                g[y][x] = "C" if r < 2.2 + (rr - 3) * f * ray else "W"
+                g[y][x] = star_px(r, th, rr)
             else:
                 g[y][x] = "W"
     for (x0, y0) in ((4, 4), (w - 7, 4), (4, h - 7), (w - 7, h - 7)):   # corner knots
