@@ -117,3 +117,24 @@ Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
   wallpaper and flooring redrawn as wall faces and floors (ruling 2).
 - **I3 onwards, one set a package:** Brimmer, then elf, dwarf, wizard and kingdom stone with
   the furniture stands (note 132 S3), then the small sets.
+
+## Built
+
+- **I0a, the start set by people (2026-12-13):** `giveStartFurniture` in `src/core/furniture.ts`
+  now reads `START_SLOTS` (bed, hearth, table, chair, rug, window, plant, each with its tiles to
+  try) and picks each piece from `coreSet(styleOfPeople(people))`: the first of that kind in
+  data order, except the human pieces Oriel always left (`START_PREFERRED`: rush chair, farmhouse
+  table, wool rug), and wall pieces only for the window slot (the elf's hanging planter is not
+  its plant). The elf plant is the potted fern, the dwarf hearth the stone hearth screen, the
+  Brimmer pieces are the first listed (round table, armchair, braided rug). A piece that does
+  not stand goes to the stash as before; the keepsake is the same for all. Test:
+  `tests/start-furniture.test.ts`.
+- **I0, the farm house top walls (2026-12-13), partly built:** `scripts/interiors/grow-top-walls.mjs
+  <mapId> [--rows 3] [--write]` grows each top wall run upward into empty cells of every ground
+  layer, the same tiles in the matching `collision*` layer. Measured on the house: every top wall
+  is 1 row, not 2, so three rows needs two added. Built: the dining reno (x4-19 and x0-3) and
+  the big corner reno (x68-73). Left at 1 row because a room, floor or the map edge sits right
+  above: base room x31-41 y23, tier 1 rooms x22-30 and x42-52 y21 and the spouse hall rooms
+  (x55-66 y21, x53-54 y26), all under the upper floor; the upper floor x20-54 y11 and the corner
+  reno x55-67 y11, under the attic and corner-big rooms; the attic x21-35 y0 and corner-big
+  x55-67 y0, at the top edge of the map. These need a shift or a taller map, still to decide.
