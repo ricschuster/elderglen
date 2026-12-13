@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 45,
-  "nextobjectid": 140,
+  "nextobjectid": 146,
   "properties": [
     {
       "name": "placeholder",
@@ -1208,6 +1208,78 @@
               "value": "cellar-open"
             }
           ]
+        },
+        {
+          "id": 140,
+          "name": "stairs-a",
+          "class": "stairs",
+          "type": "stairs",
+          "x": 512,
+          "y": 400,
+          "rotation": 0,
+          "visible": true,
+          "width": 48,
+          "height": 80
+        },
+        {
+          "id": 141,
+          "name": "stairs-b",
+          "class": "stairs",
+          "type": "stairs",
+          "x": 608,
+          "y": 400,
+          "rotation": 0,
+          "visible": true,
+          "width": 48,
+          "height": 80
+        },
+        {
+          "id": 142,
+          "name": "stairs-c",
+          "class": "stairs",
+          "type": "stairs",
+          "x": 800,
+          "y": 400,
+          "rotation": 0,
+          "visible": true,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "id": 143,
+          "name": "stairs-attic",
+          "class": "stairs",
+          "type": "stairs",
+          "x": 432,
+          "y": 192,
+          "rotation": 0,
+          "visible": true,
+          "width": 48,
+          "height": 64
+        },
+        {
+          "id": 144,
+          "name": "stairs-south",
+          "class": "stairs",
+          "type": "stairs",
+          "x": 752,
+          "y": 608,
+          "rotation": 0,
+          "visible": true,
+          "width": 48,
+          "height": 64
+        },
+        {
+          "id": 145,
+          "name": "stairs-corner",
+          "class": "stairs",
+          "type": "stairs",
+          "x": 960,
+          "y": 400,
+          "rotation": 0,
+          "visible": true,
+          "width": 48,
+          "height": 48
         }
       ]
     },
