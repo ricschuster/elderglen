@@ -17,9 +17,9 @@ moss on `leaf` (L). Direct colours: runes and soot, brass rivets (r), pale glowi
 
     python3 art-source/furniture/dwarf/hand_fd.py [--review] [--force]
 
-First draw: a separate shape pass (FDb) follows. After it the PNGs are the source and the
-script refuses to overwrite an existing PNG unless given `--force`. `--review` renders
-`art-source/build/review/fd-room.png` from the PNGs on disk.
+Frozen since the FDb shape pass: the PNGs are the source and the script refuses to overwrite
+an existing PNG unless given `--force` (which redraws the seed over the hand pass).
+`--review` renders `art-source/build/review/fdb-room.png` from the PNGs on disk.
 """
 import math
 import os
@@ -403,7 +403,7 @@ def pieces():
     return out
 
 
-REVIEW = os.path.join(ROOT, "art-source", "build", "review", "fd-room.png")
+REVIEW = os.path.join(ROOT, "art-source", "build", "review", "fdb-room.png")
 LIGHTS = (  # (lit picture, its x, its top, glow centre in the room, radius)
     ("forge-hearth-0-lit", 8, 0, (24, 36), 64),
     ("stone-hearth-screen-0-lit", 48, 0, (64, 36), 64),
@@ -518,16 +518,24 @@ def review(built):
     out.save(REVIEW)
 
 
+NAMES = ("stone-chair-0", "stone-chair-1", "stone-chair-2", "slab-table-0", "stone-bed-0",
+         "slab-table-1", "stone-bed-1", "forged-rug-0", "forged-rug-1", "forge-lamp-0",
+         "forge-lamp-0-lit", "dwarf-wall-lamp-0", "dwarf-wall-lamp-0-lit", "forge-hearth-0",
+         "forge-hearth-0-lit", "stone-hearth-screen-0", "stone-hearth-screen-0-lit",
+         "slit-window-0", "rune-painting-0", "iron-shelf-0", "cave-moss-plant-0")
+
+
 def main():
-    names = list(pieces().keys())
-    paths = {n: os.path.join(HERE, n + ".png") for n in names}
+    paths = {n: os.path.join(HERE, n + ".png") for n in NAMES}
     frozen = [n for n, p in paths.items() if os.path.exists(p)]
     if frozen and "--force" not in sys.argv:
-        print("not overwriting", len(frozen), "pictures (--force redraws the seed)")
+        print("frozen: the PNGs are the source since the FDb shape pass; not overwriting",
+              len(frozen), "pictures (--force redraws the seed)")
     else:
-        for n, a in pieces().items():
+        built = pieces()
+        for n, a in built.items():
             px.write_indexed(a, paths[n])
-        print("wrote", len(names))
+        print("wrote", len(built))
     if "--review" in sys.argv:
         review({n: px.read_indexed(p) for n, p in paths.items()})
         print("review", REVIEW)
