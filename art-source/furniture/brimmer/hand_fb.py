@@ -22,9 +22,11 @@ in madder (`fruit`), teal (`sage`), plum (`root`), woad (`azure`) and green (`cr
 cloth and paper on `cream` and `linen`, brick on `roof`, hearth stone on `wool`, cork on
 `thatch`, copper on `amber`, plaster on `dirt`, leaves on `leaf`.
 
-    python3 art-source/furniture/brimmer/hand_fb.py [--review]
+    python3 art-source/furniture/brimmer/hand_fb.py [--review] [--force]
 
-`--review` renders `art-source/build/review/fb-room.png`.
+Frozen since the FBb shape pass: the PNGs are the source and the script refuses to overwrite
+an existing PNG unless given `--force` (which redraws the seed over the hand pass).
+`--review` renders `art-source/build/review/fb-room.png` from the PNGs on disk.
 """
 import os
 import sys
@@ -1269,13 +1271,27 @@ def review(built):
     out.save(REVIEW)
 
 
+NAMES = ("burrow-chair-0", "burrow-chair-1", "burrow-chair-2", "armchair-0", "armchair-1",
+         "armchair-2", "round-burrow-table-0", "round-burrow-table-1", "round-table-0",
+         "quilt-bed-0", "quilt-bed-1", "braided-rug-0", "braided-rug-1", "burrow-rug-0",
+         "burrow-rug-1", "hat-peg-lamp-0", "hat-peg-lamp-0-lit", "favour-shelf-0",
+         "burrow-plant-0", "burrow-hearth-0", "burrow-hearth-0-lit", "round-window-0",
+         "ledger-painting-0", "brimmer-wall-lamp-0", "brimmer-wall-lamp-0-lit")
+
+
 def main():
-    built = pieces()
-    for n, a in built.items():
-        px.write_indexed(a, os.path.join(HERE, n + ".png"))
-    print("wrote", len(built))
+    paths = {n: os.path.join(HERE, n + ".png") for n in NAMES}
+    frozen = [n for n, p in paths.items() if os.path.exists(p)]
+    if frozen and "--force" not in sys.argv:
+        print("frozen: the PNGs are the source since the FBb shape pass; not overwriting",
+              len(frozen), "pictures (--force redraws the seed)")
+    else:
+        built = pieces()
+        for n, a in built.items():
+            px.write_indexed(a, paths[n])
+        print("wrote", len(built))
     if "--review" in sys.argv:
-        review(built)
+        review({n: px.read_indexed(p) for n, p in paths.items()})
         print("review", REVIEW)
 
 
