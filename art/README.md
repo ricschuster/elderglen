@@ -125,6 +125,8 @@ still load.
 | `placed/placed-machines` | 16 by 16 | 25 | `machine-*`, `tapper-*`, `sprinkler-*`, `shellfish-*`, `garden-pot-*` |
 | `placed/placed-machines-working` | 20 by 32 | 39 | `machine-<id>-work-<n>`: working loop frames of the keg, cask, dye vat, worm bin and bee house (frame 0 is the still); timing in `src/content/machine-loops.json` |
 | `placed/placed-furniture` | 16 by 16 | 68 | `furniture-*` |
+| `interiors/interior-human-16x16` | 16 by 16 | 76 | `int-human-*`: the human cottage shell (note 133 I1e), from `art-source/interiors/export.py` |
+| `interiors/interior-human-16x32` | 16 by 32 | 3 | `int-human-counter`, `-sink`, `-larder` |
 | `placed/placed-decor` | 16 by 16 | 37 | `farmdecor-*`, `decor-*`, `light-*`, `chest-*`, `fert-*`, `artifact-spot`, `mine-ladder` |
 | `placed/placed-ponds` | 80 by 80 | 2 | `fish-pond`, `fish-pond-pit` |
 | `nature/nature-forage` | 16 by 16 | 39 | `forage-*` |

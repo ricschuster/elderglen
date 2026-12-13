@@ -12,7 +12,7 @@ await p.evaluate(() => {
     .scene.restart({ map: "house", entry: "door" });
 });
 await sleepMs(2000);
-await bot.walkTo(40, 31);
+await bot.walkTo(40, 37);
 await bot.face("up");
 await bot.key("KeyX", 600);
 await bot.key("Enter", 600);

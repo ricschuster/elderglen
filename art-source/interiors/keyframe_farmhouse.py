@@ -76,9 +76,18 @@ def grid_of(ground):
     return rows
 
 
-def flag_at(x, y):
-    h = (x * 73856093 ^ y * 19349663 ^ (x * y * 83492791)) & 0xFFFF
-    return [0, 0, 0, 1, 2, 1, 2, 3, 4, 0][h % 10]
+# flag-d carries the one grey flag: it comes up once in seven groups, so the grey stays rare
+FLAG_BLOCKS = ("flag-a", "flag-b", "flag-c", "flag-a", "flag-b", "flag-c", "flag-d")
+
+
+def flag_at(tiles, x, y):
+    """The floor cell at map tile x, y: a 48x48 flag block picked per 3 by 3 tile group (any
+    block joins any other), then the cell's third of it."""
+    bx, by = x // 3, y // 3
+    h = (bx * 73856093 ^ by * 19349663 ^ (bx * by * 83492791)) & 0xFFFF
+    b = tiles[FLAG_BLOCKS[h % len(FLAG_BLOCKS)]]
+    cx, cy = (x % 3) * TS, (y % 3) * TS
+    return b[cy:cy + TS, cx:cx + TS]
 
 
 def shell(ground, exits):
@@ -91,9 +100,33 @@ def shell(ground, exits):
         return STRIPS.get(gx, "plain-0" if gx % 2 else "plain-1")
 
     tiles = seed.load()
-    out = seed.render(grid, face_at=face_at, floor_at=lambda x, y: flag_at(x + x0, y + y0),
+
+    def floor_at(x, y):
+        # a floor cell between two walls is the door passage through the thick wall (I1c)
+        if 0 < x < len(grid[0]) - 1 and grid[y][x - 1] == "W" and grid[y][x + 1] == "W":
+            return tiles["passage"]
+        return flag_at(tiles, x + x0, y + y0)
+
+    out = seed.render(grid, face_at=face_at, floor_at=floor_at,
                       door_at=lambda x, y: (x, y) in doors, tiles=tiles)
+    wear(out, tiles["wear"])
     return hand_caps(out, tiles)
+
+
+# Worn hollows (I1c hand round): map tile x, y and a pixel nudge. Inside the door, and in
+# front of the start hearth (2 tiles wide, so the hollow sits under its middle).
+WEAR = [(33, 37, 0, 0), (32, 31, 8, -2)]
+
+
+def wear(out, w):
+    """Lay the `wear` overlay on plain flag pixels only: joints and shade stay."""
+    x0, y0, _, _ = CROP
+    flat = {seed.I("bark", 5), seed.I("thatch", 5), seed.I("cream", 2)}
+    for tx, ty, dx, dy in WEAR:
+        ox, oy = (tx - x0) * TS + dx, (ty - y0) * TS + dy
+        for yy, xx in zip(*np.nonzero(w)):
+            if out[oy + yy, ox + xx] in flat:
+                out[oy + yy, ox + xx] = w[yy, xx]
 
 
 def hand_caps(out, tiles):
@@ -146,7 +179,7 @@ def window_light(idx, tx, ty):
             if fade > 0.6 and (xx + yy) % 2:
                 continue
             i = idx[yy, xx]
-            if i and px.RAMP_OF[i] in ("stone", "cream", "wool"):
+            if i and px.RAMP_OF[i] in ("bark", "thatch", "timber", "cream"):
                 idx[yy, xx] = seed.step_up(i)
 
 
@@ -210,7 +243,7 @@ def main():
     pw, ph = panels[0].width * Z, panels[0].height * Z
     pad, lab = 16, 18
     W = pad + pw + pad + sh.width + pad
-    H = pad + 2 * (lab + ph + pad)
+    H = max(pad + 2 * (lab + ph + pad), pad + lab + sh.height + pad + lab + 3 * TS * 4 + pad)
     canvas = Image.new("RGBA", (W, H), (50, 46, 44, 255))
     for i, (p, name) in enumerate(zip(panels, ("human start set", "Brimmer start set"))):
         y = pad + i * (lab + ph + pad)
@@ -221,6 +254,16 @@ def main():
     bg = Image.new("RGBA", sh.size, (122, 108, 94, 255))
     bg.alpha_composite(sh)
     canvas.alpha_composite(bg, (sx, pad + lab))
+    # a stair sample (the map has no stairs): left stringer, treads, right stringer, 3 tiles
+    st = np.zeros((3 * TS, 3 * TS), np.uint8)
+    for r in range(3):
+        for c, n in enumerate(("stair-left", "stair-tread", "stair-right")):
+            st[r * TS:(r + 1) * TS, c * TS:(c + 1) * TS] = tiles[n]
+    st = Image.fromarray(px.to_rgba(st, pal), "RGBA")
+    st = st.resize((3 * TS * 4, 3 * TS * 4), Image.NEAREST)
+    sy = pad + lab + sh.height + pad
+    label(canvas, "Stair sample (4x)", sx, sy)
+    canvas.alpha_composite(st, (sx, sy + lab))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     canvas.save(OUT)
     print(f"keyframe {os.path.relpath(OUT, ROOT)} {W}x{H}: {len(tiles)} tiles, "

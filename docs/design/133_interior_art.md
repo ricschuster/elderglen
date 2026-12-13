@@ -120,6 +120,9 @@ Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
 - **I1, the farm house key frame:** the human cottage set (top wall, caps, corners, floor,
   door notch, window, hearth, stove, stairs) for the tier 1 ground floor, with the approved
   furniture placed; references first, shape pass, reviewer, hand draw round, owner's look.
+- **I1e, the set in game:** the human cottage set packed into a sheet, a pure shell picker
+  (caps from the neighbours, floor blocks by position) and the interiors pass painting
+  `house.json` with it; the other interiors keep the placeholder.
 - **I2, the rest of the farm house:** tier 2 upper floor, spouse room, renovations, cellar;
   wallpaper and flooring redrawn as wall faces and floors (ruling 2).
 - **I3 onwards, one set a package:** Brimmer, then elf, dwarf, wizard and kingdom stone with
@@ -195,3 +198,61 @@ Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
     showing cob and straw, a wavy worn foot; adze facets on plate and post, a peg at the joint.
     Counter, sink, larder: worktop with nosing, framed panel doors, a stone basin with a rim,
     a slatted larder, plinth shadow. Doorway: an oak sill, then a dithered step into the dark.
+  - **I1c reviewer round (2026-12-13):** after the coordinator's review of I1b. Floor: four
+    48 by 48 blocks (`flag-a` to `flag-d`, replacing `flag-0` to `flag-4`), big warm
+    sandstone (`bark` 5) flags from hand placed joint graphs, mixed sizes, some long slabs,
+    no even courses; the renderer picks a block per 3 by 3 tile group and cuts the cell's
+    third. Join rule: joints cross the top and bottom block edges at x 8 and 29 and the left
+    and right edges at y 14 and 35, square to the edge for 2 px, then wander, so flags
+    straddle the block edges and any block joins any other; only flags inside a block take a
+    variant, so a straddling flag never changes colour at a seam. Fill is quiet: a faint lit
+    top edge, a few inner flags in `cream` 2, single chips and pits. The one grey flag
+    (`timber` 3, own joint outline, lit top, shaded foot) is in `flag-d`, which the key frame
+    picks once in seven groups. Plate: one long grain line and one adze facet a strip, a dark
+    knot in `face-plain-1`. Knobs on counter, sink and larder are brass (`gold`). Doorway: a
+    new `passage` tile floors the door channel in shade (the left jamb's shadow over it), the
+    `doorway` keeps the passage flags, then an oak sill with a nosing and the step down into
+    the dark. Stairs: two treads a tile (back, tread, nosing, the shadow under it, riser),
+    cob dwarf walls with an oak stringer and pegs; the key frame shows a 3 by 3 stair sample
+    beside the raw set (the map has no stairs). A new `wear` overlay (a polished hollow) is
+    laid by the key frame inside the door and before the start hearth, on plain flag pixels
+    only. Review: `art-source/build/review/i1c-keyframe-before-after.png`.
+    - **Judgement calls:** two crossings an edge, not more: more would mean more joints,
+      and moving joints quickly off the crossings hides the 48 px repeat well enough. The
+      flags are polygonal rather than near square, closer to a laid cottage floor than to
+      courses. The olive (`thatch` 5) and honey (`dirt` 2) variant flags were tried and
+      dropped as too loud; the inner variants are the near-value `cream` 2. The passage uses
+      `cream` 1 joints, as `bark` 3 read as red brick. The worn hollows are a key frame
+      overlay, as a per-position block cannot know where the door and hearth are; the game
+      will need the same placement when the interior renderer is built.
+- **I1e set in game (2026-12-13):** the owner's instruction: put the set into the game
+  before the owner's look; the I1c floor stays as it is.
+  - **Sheet:** `art-source/interiors/export.py` packs the PNGs on the `home` palette into
+    `art/interiors/interior-human-16x16` (76 cells: the face strips cut to rows
+    `int-human-face-<kind>-<row>`, the flag blocks to ninths `int-human-flag-<block>-<i>`, the
+    wall tops, passage, doorway, wear, stairs, void, and `int-human-rim`, a swatch of the rim
+    rule's six colours) and `interior-human-16x32` (counter, sink, larder).
+  - **Picker:** `src/core/interior-shell.ts`, free of Phaser, tested in
+    `tests/interior-shell.test.ts`. It ports the seed's rim rule (a distance from the room in
+    the 3 by 3 neighbourhood, room rectangles per cell) and names the cell when its rule
+    pixels equal a named piece, as the key frame's `hand_caps` does; a cell no piece covers
+    (thick walls at tier 2) is drawn by the rule in the swatch colours. Checked against the
+    seed's own render of tier 1 and tier 2: every wall top the same. Floor blocks use the key
+    frame's hash and weighting; face strips the key frame's columns (`HOUSE_STRIPS`).
+  - **Drawn:** every ground layer combination the game composes (tiers 0 to 2, spouse and
+    renovation layers), each cell painted on the topmost ground layer holding it; doorways on
+    exit cells, the passage between walls, the contact shade, the counter, sink and larder on
+    their markers, worn hollows inside the door entry and in front of the built-in hearth.
+    Night (note 131) draws over it unchanged. Review: `art-source/build/review/i1e-house-t0.png`,
+    `i1e-house-t1.png`, `i1e-house-t1-night.png`.
+  - **Still placeholder:** the TV, the built-in hearth, the crib and child beds, the divorce
+    chest, the tier 2 corner stairs (drawn as floor; the set's stairs are not placed yet) and
+    every other indoor map.
+  - **Judgement calls:** the contact shade is a 30 percent warm dark over the floor, not the
+    key frame's palette step; the wear overlay is laid whole, not on plain flag pixels only.
+    Wallpaper covers the face below the cap line and between the wall ends, never the cap;
+    flooring stays the flat tint over the whole floor, on top of the flags, until I2 redraws
+    both (ruling 2). Collision layers on the house are no longer stamped (`collision-t2` is
+    visible in the map, so its ids 1 and 2 were stamped as grass and flowers at tier 2). The shell is
+    composed when the map is drawn, so a conditional layer that changes while the player
+    stands in the house shows on the next draw.

@@ -25,10 +25,19 @@ What the tiles are:
   cell's 3x3 neighbourhood (floor, face, wall, void), so the game can use the named tiles or
   the rule. `cap-top` is an overlay for the top row of a face (its top 7 px are the cap line,
   the rest is transparent), so wallpaper never covers the cap.
-- `flag-0` to `flag-4` (16x16): flagstone floor, a soft mortar on each tile's top and left
-  edge so the tiles join; grey stone flags (0 to 2), a warm sandstone flag (3), one of each (4).
-- `doorway` (16x16): the exit cell of the door notch: flags, an oak threshold, then the dark.
-- `stair-tread`, `stair-left`, `stair-right` (16x16): oak treads between cob stringers.
+- `flag-a`, `flag-b`, `flag-c`, `flag-d` (48x48, I1c): the flagstone floor as 3 by 3 tile
+  blocks, big warm sandstone flags of mixed sizes, hand placed joints. Any block joins any
+  other on every edge: joints cross the top and bottom edges at x 8 and 29, the left and right
+  edges at y 14 and 35, square to the edge for 2 px, then wander; flags straddle the block
+  edges. `flag-d` holds the one grey flag and the renderer picks it less often. The renderer
+  picks a block per 3 by 3 cell group and the cell's third of it. (The seed's own 16x16
+  `flag(v)` below is the I1 structure pass.)
+- `passage` (16x16, I1c): the floor of the door channel through the thick wall, flags in shade.
+- `wear` (16x16, an overlay, I1c): a worn hollow in the flags, laid by hand where feet
+  wear the floor (inside the door, before the hearth); only plain flag pixels take it.
+- `doorway` (16x16): the exit cell: the passage flags, an oak sill, then the step into the dark.
+- `stair-tread`, `stair-left`, `stair-right` (16x16): two oak treads a tile (nosing, the
+  shadow under it, the riser); the side cells are cob dwarf walls with an oak stringer.
 - `counter`, `sink`, `larder` (16x32): the kitchen's built-in fixtures (Proposed item 2).
 - `void` (16x16): the void colour, `void` 0.
 """
@@ -388,7 +397,7 @@ def render(grid, face_at=None, floor_at=None, door_at=None, tiles=None):
     out = np.full((h * TS, w * TS), VOID, np.uint8)
     if tiles:
         strips = {f: tiles["face-" + f] for f in FACES}
-        flags = [tiles[f"flag-{v}"] for v in range(len(FLAGS))]
+        flags = [flag(v) for v in range(len(FLAGS))]  # floor_at hands in the hand drawn cells
         door = tiles["doorway"]
     else:
         strips = {f: face(f) for f in FACES}
@@ -401,7 +410,8 @@ def render(grid, face_at=None, floor_at=None, door_at=None, tiles=None):
                 if door_at and door_at(x, y):
                     out[sl] = door
                 else:
-                    out[sl] = flags[floor_at(x, y) if floor_at else 0]
+                    v = floor_at(x, y) if floor_at else 0
+                    out[sl] = v if isinstance(v, np.ndarray) else flags[v]
             elif k[y, x] >= 0:
                 s = strips[face_at(x, y) if face_at else "plain-0"]
                 out[sl] = s[k[y, x] * TS:(k[y, x] + 1) * TS]
@@ -486,14 +496,14 @@ SHEET_ROWS = [
     ["cap-top", "cap-left", "cap-right", "cap-bottom", "corner-out-tl", "corner-out-tr",
      "corner-out-bl", "corner-out-br"],
     ["notch-left", "notch-right", "stub-top", "face-end-left", "face-end-right", "void"],
-    ["flag-0", "flag-1", "flag-2", "flag-3", "flag-4", "doorway"],
+    ["flag-a", "flag-b", "flag-c", "flag-d", "passage", "doorway", "wear"],
     ["stair-tread", "stair-left", "stair-right", "counter", "sink", "larder"],
 ]
 
 
 def sheet(tiles, gap=2):
     """The raw set, rows as SHEET_ROWS, each picture top left in its slot, 1x."""
-    rows = [[tiles[n] for n in r] for r in SHEET_ROWS]
+    rows = [[tiles[n] for n in r if n in tiles] for r in SHEET_ROWS]
     wd = max(sum(t.shape[1] + gap for t in r) for r in rows) + gap
     ht = sum(max(t.shape[0] for t in r) + gap for r in rows) + gap
     out = np.zeros((ht, wd), np.uint8)
