@@ -2,10 +2,6 @@ import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { festivalToday } from "../core/festivals";
 import type { GameState } from "../core/save";
-import { homeOwnerFor, homeOwnerOf } from "../core/homes";
-import { currentSession } from "../net/session";
-import type { FarmScene } from "./FarmScene";
-import { dispatch } from "./guestlive";
 import { STATE_KEY } from "./state";
 import { fullPanel } from "./panel";
 import { button, TEXT, INK } from "./ui-kit";
@@ -35,7 +31,6 @@ export class BedScene extends Phaser.Scene {
     button(this, 510, 310, 220, 60, "No", () => this.close(false), {
       danger: true,
     });
-    this.moveBedButton();
     this.add
       .text(480, 484, "Enter: yes   Esc: no", {
         ...TEXT.body,
@@ -45,27 +40,6 @@ export class BedScene extends Phaser.Scene {
     const kb = this.input.keyboard;
     kb?.on("keydown-ENTER", () => this.close(true));
     kb?.on("keydown-ESC", () => this.close(false));
-  }
-
-  /**
-   * In a session, the one who lives here can set their bed where they stand: it is the tile they wake on
-   * (note 110 rule 1). A visitor sees no button, and the host would refuse them anyway.
-   */
-  private moveBedButton(): void {
-    if (!currentSession()) return;
-    const g = this.registry.get(STATE_KEY) as GameState;
-    const farm = this.scene.get("farm") as FarmScene;
-    const at = farm.hereTile();
-    if (homeOwnerOf(at.map) !== homeOwnerFor(g, g.players.localId)) return;
-    const say = this.add
-      .text(480, 440, "", { ...TEXT.body, color: INK.gold })
-      .setOrigin(0.5);
-    button(this, 370, 378, 220, 44, "Move my bed here", () => {
-      const why = dispatch(g, { kind: "bed-move", ...at });
-      say.setText(
-        why === "sent" ? "Asked the host." : (why ?? "Your bed is here now."),
-      );
-    });
   }
 
   /** Tomorrow's weather, as Stardew's TV forecast gives it. */

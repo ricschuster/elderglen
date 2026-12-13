@@ -30,8 +30,11 @@ import {
   ownHomeMap,
   ownWakeSpot,
   wakeSpot,
-  applyBedMove,
+  bedOwnerProblem,
+  bedPromptAt,
+  bedsIn,
 } from "../src/core/homes";
+import { applyHomePlace } from "../src/core/homeplace";
 import { festivalDayToday } from "../src/core/festivals";
 import { isHouseMap } from "../src/core/house";
 import type { LetterDef } from "../src/core/mail";
@@ -94,14 +97,13 @@ describe("home instances", () => {
 });
 
 describe("the cabin book in the save", () => {
-  it("round trips cabins, styles, tiers, builds and moved beds", () => {
+  it("round trips cabins, styles, tiers and builds", () => {
     const { g } = hosted();
     const c = cabinOf(g.cabins!, "p2")!;
     c.style = "stone";
     c.tier = 2;
     c.renos = ["south"];
     c.build = { tier: 3, daysLeft: 2 };
-    g.cabins = { ...g.cabins!, beds: { p2: { x: 41, y: 37 } } };
     const back = deserialize(serialize(g))!;
     expect(back.cabins).toEqual(g.cabins);
     expect(back.players.has("p2")).toBe(true);
@@ -115,7 +117,7 @@ describe("the cabin book in the save", () => {
     expect(deserialize(JSON.stringify(raw))!.cabins).toBeUndefined();
   });
 
-  it("fills defaults for cabins saved before styles and tiers, and drops bad rows", () => {
+  it("fills defaults for cabins saved before styles and tiers, drops bad rows and an old save's moved beds (note 134)", () => {
     const book = loadCabinBook({
       origin: "converted",
       nextId: 1,
@@ -146,7 +148,7 @@ describe("the cabin book in the save", () => {
       renos: ["a"],
     });
     expect(book.nextId).toBe(5);
-    expect(book.beds).toEqual({ p2: { x: 3, y: 4 } });
+    expect(book).not.toHaveProperty("beds");
     expect(loadCabinBook(undefined)).toBeUndefined();
     expect(loadCabinBook({ cabins: "x" })).toBeUndefined();
   });
@@ -217,18 +219,21 @@ describe("beds", () => {
     }
   });
 
-  it("wakes in the owner's bed of the home slept in, and passes out to the player's own home", () => {
+  it("wakes at the default tile with no bed, and passes out to the player's own home", () => {
     const { g, ann, bo } = hosted();
     expect(wakeSpot(g, "house@p3")).toEqual({
       map: "house@p3",
       ...defaultBed(0),
     });
-    expect(wakeSpot(g, "house")).toEqual({ map: "house", ...defaultBed(0) });
     expect(wakeSpot(g, "house@p8")).toBeUndefined();
     expect(ownHomeMap(g, ann)).toBe("house@p2");
     expect(ownHomeMap(g, LOCAL_PLAYER)).toBe("house");
     expect(ownWakeSpot(g, bo)?.map).toBe("house@p3");
     expect(ownWakeSpot(g, "p9")).toBeUndefined();
+    // The host with the start bed taken up has no bed either.
+    for (const b of bedsIn(g, "house"))
+      g.furniture.removeRecord(g.furniture.recordAt("house", b.x, b.y)!);
+    expect(wakeSpot(g, "house")).toEqual({ map: "house", ...defaultBed(0) });
   });
 
   it("going home from a festival lands each player at their own door on the farm (note 14, Stardew)", () => {
@@ -246,51 +251,86 @@ describe("beds", () => {
     expect(homeDoor(g, "p9")).toEqual({ map: "farm", entry: "from_house" });
   });
 
-  it("a moved bed is the owner's alone, on free floor, and is where they wake", () => {
-    const { g, ann, bo } = hosted();
-    const to = { x: 38, y: 37 };
-    const ok = applyBedMove(g, ann, {
-      kind: "bed-move",
-      map: "house@p2",
-      ...to,
+  it("the start bed is the host's wake tile", () => {
+    const g = newGame();
+    const [bed] = bedsIn(g, "house");
+    expect(bed?.id).toMatch(/bed/);
+    expect(wakeSpot(g, "house")).toEqual({
+      map: "house",
+      x: bed!.x,
+      y: bed!.y,
     });
-    expect(ok).toBeUndefined();
-    expect(bedOf(g, ann)).toEqual(to);
-    expect(wakeSpot(g, "house@p2")).toEqual({ map: "house@p2", ...to });
-    // A visitor, a wall, a service tile, a bad shape and a furniture tile are all refused.
-    expect(
-      applyBedMove(g, bo, { kind: "bed-move", map: "house@p2", x: 37, y: 37 }),
-    ).toMatch(/Only the one who lives here/);
-    expect(
-      applyBedMove(g, ann, { kind: "bed-move", map: "house@p2", x: 0, y: 0 }),
-    ).toBe("The bed will not go there.");
-    expect(
-      applyBedMove(g, ann, { kind: "bed-move", map: "house@p2", x: 40, y: 36 }),
-    ).toBe("The bed will not go there.");
-    expect(
-      applyBedMove(g, ann, { kind: "bed-move", map: "farm", x: 1, y: 1 }),
-    ).toBe("There is no home here.");
-    expect(
-      applyBedMove(g, ann, { kind: "bed-move", map: "house@p2", x: 1.5, y: 1 }),
-    ).toBe("bad bed-move");
-    g.furniture.add("house@p2", 37, 37, "oak-chair");
-    expect(
-      applyBedMove(g, ann, { kind: "bed-move", map: "house@p2", x: 37, y: 37 }),
-    ).toBe("Something is in the way.");
   });
 
-  it("a host without a book can still move their bed", () => {
-    const g = newGame();
-    g.cabins = undefined;
+  it("wakes in the bed slept in when it stands, else the bed nearest the door", () => {
+    const { g } = hosted();
+    g.furniture.add("house@p2", 36, 33, "oak-bed");
+    g.furniture.add("house@p2", 41, 30, "oak-bed");
+    const door = { x: 33, y: 37 };
+    const near = (a: { x: number; y: number }) =>
+      (a.x - door.x) ** 2 + (a.y - door.y) ** 2;
+    const far = near({ x: 36, y: 33 }) > near({ x: 41, y: 30 });
+    // After a pass-out: the owner's bed nearest the door.
+    const nearest = far ? { x: 41, y: 30 } : { x: 36, y: 33 };
+    expect(bedOf(g, "p2")).toEqual(nearest);
+    // After sleeping: the bed slept in, by its anchor tile.
+    const other = far ? { x: 36, y: 33 } : { x: 41, y: 30 };
+    expect(wakeSpot(g, "house@p2", other)).toEqual({
+      map: "house@p2",
+      ...other,
+    });
+    // A slept bed that was picked up falls back to the nearest.
+    g.furniture.removeRecord(
+      g.furniture.recordAt("house@p2", other.x, other.y)!,
+    );
+    expect(wakeSpot(g, "house@p2", other)).toEqual({
+      map: "house@p2",
+      ...nearest,
+    });
+  });
+
+  it("stepping on a bed footprint asks to go to bed, off it does not, in any home", () => {
+    const { g } = hosted();
+    g.furniture.add("house@p2", 36, 33, "oak-bed");
+    for (const [x, y] of [
+      [36, 33],
+      [37, 33],
+      [36, 34],
+      [37, 34],
+    ] as const)
+      expect(bedPromptAt(g, "house@p2", x, y)).toBe(true);
+    expect(bedPromptAt(g, "house@p2", 38, 33)).toBe(false);
+    expect(bedPromptAt(g, "house@p2", 36, 35)).toBe(false);
+    expect(bedPromptAt(g, "farm", 36, 33)).toBe(false);
+    expect(bedPromptAt(g, "house@p8", 36, 33)).toBe(false);
+  });
+
+  it("only the one who lives in a home moves its bed", () => {
+    const { g, ann, bo } = hosted();
+    g.furniture.add("house@p2", 36, 33, "oak-bed");
+    expect(bedOwnerProblem(g, bo, "house@p2", 37, 34)).toBe(
+      "Only the one who lives here can move their bed.",
+    );
+    expect(bedOwnerProblem(g, ann, "house@p2", 37, 34)).toBeUndefined();
+    // Not a bed tile, so not this rule.
+    expect(bedOwnerProblem(g, bo, "house@p2", 30, 30)).toBeUndefined();
+    const refused = applyHomePlace(g, bo, {
+      kind: "home-pickup",
+      map: "house@p2",
+      x: 36,
+      y: 33,
+    });
+    expect(refused).toMatch(/Only the one who lives here/);
+    expect(g.furniture.at("house@p2", 36, 33)).toBe("oak-bed");
     expect(
-      applyBedMove(g, LOCAL_PLAYER, {
-        kind: "bed-move",
-        map: "house",
-        x: 38,
-        y: 37,
+      applyHomePlace(g, ann, {
+        kind: "home-pickup",
+        map: "house@p2",
+        x: 36,
+        y: 33,
       }),
     ).toBeUndefined();
-    expect(bedOf(g, LOCAL_PLAYER)).toEqual({ x: 38, y: 37 });
+    expect(g.furniture.at("house@p2", 36, 33)).toBeUndefined();
   });
 });
 
