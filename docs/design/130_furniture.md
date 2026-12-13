@@ -177,6 +177,16 @@ oak bed, cottage hearth, farmhouse table, rush chair, wool rug, cottage window, 
 `oriel-keepsake` (placeholder, never sold, story open in note 09), placed on fixed free tiles of the start room, or stashed
 if one does not fit. Existing saves are not changed.
 
+FW1 (2026-12-12): furniture pictures are wired in. `art-source/furniture/export.py` packs `art-source/furniture/<style>/<id>-<rot>.png`
+and `<id>-<rot>-lit.png` into `art/placed/furniture-<W>x<H>` sheets by picture size (cells named `<id>-<rot>` and `<id>-<rot>-lit`; it
+writes nothing without pictures and drops sheets it wrote before; `FURNITURE_SRC` points it at a test folder). A placed piece draws its
+`<id>-<rot>` picture when one exists, else its F2 block; turn 3 with no picture mirrors turn 1 (`furnitureFrame` in `core/furnitureart.ts`).
+The picture's bottom sits on the footprint's bottom edge and its left on the footprint's left; depth, rugs at decal depth and wall pieces on
+the wall tile are as in F2 and F3, and a standing piece (not rug, not wall) gets the ground shadow. A hearth while lit, and a lamp while it
+burns (the F5 conditions), show the `-lit` picture; a lit hearth with a lit picture draws no flame block. The held piece's preview shows its
+picture over the footprint. The pack and shop icon of a piece with a turn 0 picture is `furniture-icon-<id>`, the picture scaled to fit 16 by
+16 at boot (`makeFurnitureIcons`). Look: `scripts/playtest/furniture-fw1-look.mjs` writes `art-source/build/review/fw1-wired.png`.
+
 ## Open
 
 - Night indoors: built (note 131, N1 and N2); lamp and hearth glows show indoors.
