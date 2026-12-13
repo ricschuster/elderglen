@@ -41,6 +41,10 @@ wants the whole picture first (note 17), so this note sets the system before any
 2. **Rotation by kind (Stardew).** Chairs, armchairs and couches face 4 ways; tables, beds and
    rugs turn 2 ways; lamps, plants and small things do not turn. Up to 4 drawings a seat.
    Considered: two ways (mirrored), none.
+   **Amended 2026-12-13 (owner, Stardew):** square pieces stay one way, as Stardew's square
+   small table and rugs did (SC-244). Only pieces whose footprint changes when turned keep
+   their turns; square beds, tables and rugs (2x2, 3x3) do not turn. Considered: keep turning
+   square pieces (turn 1 a quarter turn drawing), no furniture turns at all.
 3. **Wall pieces (Stardew).** Windows, paintings, wall lamps, banners and hanging plants go on
    the back wall above the floor. Needs wall placement in the game. Considered: floor only.
 4. **A first set that covers every kind,** then more in batches. Considered: Stardew's 250
@@ -177,6 +181,8 @@ oak bed, cottage hearth, farmhouse table, rush chair, wool rug, cottage window, 
 `oriel-keepsake` (placeholder, never sold, story open in note 09), placed on fixed free tiles of the start room, or stashed
 if one does not fit. Existing saves are not changed.
 
+F7 (2026-12-13): square pieces one way (ruling 2 amended). `turns` is 0 for the nine square tables, beds and rugs (braided rug, farmhouse table, oak bed, round burrow table, curved table, grown bed, slab table, stone bed, brass table); chairs keep four turns. `Furniture.add` and `load` keep a turn only when `canTurnTo` allows it, so an old save with `rot` 1 reads as turn 0. The nine turn 1 source pictures are gone and the sheets are re-exported.
+
 FW1 (2026-12-12): furniture pictures are wired in. `art-source/furniture/export.py` packs `art-source/furniture/<style>/<id>-<rot>.png`
 and `<id>-<rot>-lit.png` into `art/placed/furniture-<W>x<H>` sheets by picture size (cells named `<id>-<rot>` and `<id>-<rot>-lit`; it
 writes nothing without pictures and drops sheets it wrote before; `FURNITURE_SRC` points it at a test folder). A placed piece draws its
@@ -205,9 +211,9 @@ then finish with a separate shape pass. Owner's rulings above stand; the sizes h
 | --- | --- | --- | --- |
 | rush chair, oak chair | 1x1 | 16x32 | 0, 1, 2 (3 is 1 mirrored) |
 | wooden stool | 1x1 | 16x32 | 0 |
-| farmhouse table | 2x2 | 32x48 | 0, 1 |
+| farmhouse table | 2x2 | 32x48 | 0 (square, no turn) |
 | writing desk | 2x1 | 32x32 | 0, 1 (16x48) |
-| oak bed | 2x2 | 32x48 | 0, 1 |
+| oak bed | 2x2 | 32x48 | 0 (square, no turn) |
 | wool rug, rag rug, reed mat | 4x3, 3x2, 2x1 | flat, the footprint exactly | 0, 1 |
 | rushlight stand, standing lamp | 1x1 | 16x32 | 0, plus lit |
 | oak shelf, bookshelf | 2x1 | 32x32, 32x48 | 0 |
@@ -217,9 +223,22 @@ then finish with a separate shape pass. Owner's rulings above stand; the sizes h
 | cottage window, country painting, wall lamp | 1x1 on the back wall | 16x32 | 0, wall lamp plus lit |
 | Oriel's keepsake | 1x1 | 16x16 | 0 |
 
+- **Turned beds (Claude, 2026-12-13):** only beds that are not square turn (ruling 2 as
+  amended). Their turn 1 picture is tall, so the bed lies top to bottom, seen from above: the
+  headboard low across the TOP, the pillows just under it, the cover flat with its fold and
+  pattern seen from above, the foot board at the BOTTOM, and only a thin near side rail down one
+  side. It must not read as a tall cabinet. The Brimmer quilt bed (FBt) is the reference.
 - **Files:** sources in `art-source/furniture/human/<id>-<rot>.png` and `<id>-<rot>-lit.png`;
   the export script packs them into `art/placed/furniture-<W>x<H>` sheets named `<id>-<rot>`.
   A piece or turn with no picture keeps its F2 block, so art lands piece by piece.
+  Human reviewer pass FAr done 2026-12-13 (`hand_far.py`: farmhouse table and writing desk tops
+  lifted to scrubbed pale oak seen from above, the table's double seams made single, the turned
+  oak bed redrawn by the turned bed rule as the reference for the Brimmer and elf beds).
+  Hand draw round FAh done 2026-12-13 (`hand_fah.py`: grain, knots and plank ends placed by
+  hand on the table and desk tops, a cast shadow under the desk paper, soft pillow surrounds and
+  a stitched patch hem on both bed turns, turned bed headboard and foot board grain, braid,
+  weave, fringe and reed flecks on the rugs and mat, hearth brick courses, small marks on the
+  chairs, stool, chest, wardrobe, shelves and pot); FAh2 softened the quilt patch band.
 
 ### The other four styles (Claude, 2026-12-12)
 
@@ -234,6 +253,7 @@ table that does not turn 32x48. Each package also draws its style's older pieces
   Reviewer pass FBr done 2026-12-12. Hand draw round FBh done 2026-12-12 in two parts (bed,
   armchair, table tops; then FBh2: the bed's side turn, the rugs, hearth, burrow chair, shelf
   and plant box).
+  Turned bed FBt redrawn 2026-12-13 by the turned bed rule.
 - **Elf:** grown pale timber (ash and birch tones) with curved, branching lines, living leaves
   and vines, woven reed screens, moonpetal glow in cool silver green.
   FE first draw 2026-12-12; shape pass FEb done 2026-12-12.
