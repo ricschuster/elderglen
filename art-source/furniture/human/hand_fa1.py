@@ -3,8 +3,9 @@ and the oak bed, the first pieces of the human country furniture set.
 
 Seed for the shape pass: one character per pixel in each GRID, each KEY maps a character to a
 (ramp, step) of the home palette, '.' is index 0. Grids are bottom aligned in their picture, so
-the last row is the bottom edge of the footprint. After this script has run once the PNGs are
-the source and this seed is frozen (art-source/README.md, "Who does what").
+the last row is the bottom edge of the footprint. FROZEN since the FA1b shape pass: the PNGs are
+the source (art-source/README.md, "Who does what"), edited by hand with px; this script refuses
+to overwrite an existing PNG unless given `--force`.
 
 Materials (ruling 5): oak on `siding` (scrubbed pale on the table top), rush on `thatch`, wool
 blanket in madder red on `fruit` with a woad stripe on `azure`, cream pillow and sheet on
@@ -12,11 +13,12 @@ blanket in madder red on `fruit` with a woad stripe on `azure`, cream pillow and
 Light from the top left. Turns: 0 faces down, 1 faces left, 2 faces up (seen from behind);
 turn 3 is 1 mirrored in the game.
 
-    python3 art-source/furniture/human/hand_fa1.py [--review]
+    python3 art-source/furniture/human/hand_fa1.py [--review] [--force]
 
-`--review` renders `art-source/build/review/fa1-seats.png`: a furnished plank floor at 1x with
-a human and a Brimmer, a 4x crop of the table set, and every picture at 4x, each standing
-sprite on the game's ground shadow.
+`--review` renders `art-source/build/review/fa1-seats.png` from the PNGs on disk: a furnished
+plank floor at 1x with a human and a Brimmer, a 4x crop of the table set, and every picture at
+4x, each standing sprite on the game's ground shadow. `--force` redraws the seed over the
+hand edited PNGs (do not, unless the shape pass is to be thrown away).
 """
 import os
 import sys
@@ -687,11 +689,17 @@ def review(built):
 
 
 def main():
-    built = {n: build(g, k, w, h) for n, (g, k, w, h) in PIECES.items()}
-    for n, a in built.items():
-        px.write_indexed(a, os.path.join(HERE, n + ".png"))
-    print("wrote", ", ".join(built))
+    paths = {n: os.path.join(HERE, n + ".png") for n in PIECES}
+    frozen = [n for n, p in paths.items() if os.path.exists(p)]
+    if frozen and "--force" not in sys.argv:
+        print("frozen: the PNGs are the source since the FA1b shape pass; not overwriting",
+              len(frozen), "pictures (--force redraws the seed)")
+    else:
+        for n, (g, k, w, h) in PIECES.items():
+            px.write_indexed(build(g, k, w, h), paths[n])
+        print("wrote", ", ".join(PIECES))
     if "--review" in sys.argv:
+        built = {n: px.read_indexed(p) for n, p in paths.items()}
         review(built)
         print("review", REVIEW)
 
