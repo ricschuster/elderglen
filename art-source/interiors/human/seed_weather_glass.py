@@ -67,7 +67,11 @@ def weather_glass():
 
 
 def main():
-    px.write_indexed(weather_glass(), os.path.join(HERE, "weather-glass.png"))
+    out = os.path.join(HERE, "weather-glass.png")
+    if os.path.exists(out) and "--force" not in sys.argv:
+        sys.exit("weather-glass.png exists and is the source now (I2b2 shape pass); "
+                 "use --force to reseed and lose the hand edits")
+    px.write_indexed(weather_glass(), out)
     print("wrote weather-glass.png")
 
 

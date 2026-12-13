@@ -32,6 +32,8 @@ const FIXTURE_ART: Readonly<Record<string, string>> = {
   fridge: "larder",
   "weather-glass": "weather-glass",
 };
+/** Pixels a wall piece is lifted off the cell's foot, so it hangs clear of the worn base (I2b2). */
+const HUNG_LIFT: Readonly<Record<string, number>> = { "weather-glass": 8 };
 /** The shade over floor pixels by a wall: a stand in for the key frame's one palette step down. */
 const SHADE_ALPHA = 0.3;
 const VOID_CLASS = 5;
@@ -125,6 +127,11 @@ function paintHouse(env: MapArtEnv): void {
   for (const f of shell.fixtures) {
     const art = FIXTURE_ART[f.name];
     const pic = art && mine(f.x, f.y) ? img(art) : undefined;
-    if (pic) ctx.drawImage(pic, f.x * TS, (f.y + 1) * TS - 2 * TS);
+    if (pic)
+      ctx.drawImage(
+        pic,
+        f.x * TS,
+        (f.y + 1) * TS - 2 * TS - (HUNG_LIFT[f.name] ?? 0),
+      );
   }
 }

@@ -105,3 +105,15 @@ floors (ruling 2)".
   start window and its lintel strip moved from column 35 to 34 (the glass hangs on column 35's
   face); the worn hollow before the built-in hearth is dropped (the hearth is furniture
   now). Review: `art-source/build/review/i2b-weather-glass.png` (`review_i2b.py`).
+- **I2b2 shape pass on the weather glass (2026-12-13):** redrawn by hand with `px` as a banjo
+  barometer: a small brass finial and oak hood, a narrow neck with a thermometer tube, a
+  round dial as the widest part (oak ring, brass bezel, cream face with rim ticks, one
+  needle with a short tail, two lettering marks), and a small drop below. The case outline
+  is continuous oak. The art now sits in rows 5 to 29 of its 16 by 32 cell with a one pixel
+  cast shadow on the cob to the lower right, and the picture is lifted 8 px off the
+  fixture's foot (`HUNG_LIFT` in `art-interiors.ts` and `keyframe_farmhouse.py`; the map
+  object stays), so it hangs in the middle of the face above the ochre worn foot. The PNG is
+  the source now: `seed_weather_glass.py` refuses to overwrite it without `--force`.
+  Judgement calls: shadow drawn into the picture in limewash 2 (no alpha in the set); the
+  needle points up-left with a tail so it does not read as a clock hand. Review:
+  `art-source/build/review/i2b2-weather-glass-before-after.png`.

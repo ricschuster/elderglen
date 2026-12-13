@@ -48,6 +48,8 @@ STRIPS = {26: "post", 33: "post", 34: "window", 38: "post", 42: "post", 47: "pos
           29: "patch", 50: "patch"}
 FIXTURE_ART = {"counter-1": "counter", "counter-2": "counter", "sink": "sink",
                "fridge": "larder", "weather-glass": "weather-glass"}
+# Pixels a fixture picture is lifted off the cell's foot (mirrors art-interiors.ts, I2b2).
+HUNG_LIFT = {"weather-glass": 8}
 
 
 def load_map():
@@ -196,7 +198,8 @@ def compose(style, base, fixtures, pal, fdefs):
         art = FIXTURE_ART.get(name)
         if art:
             im = Image.fromarray(px.to_rgba(seed.load()[art], pal), "RGBA")
-            stand.append((im, (tx - x0) * TS, (ty + 1 - y0) * TS, True))
+            lift = HUNG_LIFT.get(name, 0)  # a wall piece hangs clear of the worn foot
+            stand.append((im, (tx - x0) * TS, (ty + 1 - y0) * TS - lift, True))
         else:  # no art yet (none left in the start room since I2b): a dotted box
             bx, by = (tx - x0) * TS, (ty - y0) * TS
             for i in range(0, tw * TS, 2):
