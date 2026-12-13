@@ -16,40 +16,61 @@ STYLE = "elf"
 L = lambda s: fl.I("leaf", s)  # noqa: E731
 T = lambda s: fl.I("thatch", s)  # noqa: E731
 
-# Each frond: its stem as the column at each row (a lean outward every few rows), the top row,
-# then the leaflet pairs from the bottom up as (row, reach). A leaflet is a run of L4 along the row
-# with its tip one row higher in lit L5 and a step darker L2 under the run, so the pairs read as
-# small leaflets stepping smaller to the tip. The side fronds lean out and are shorter.
-def lean(x0, step, every, top):
-    return {y: x0 + step * ((21 - y) // every) for y in range(top, 22)}
-
-
+# Five fronds, each a hand placed stem (x, y points, bottom first) that arches out and droops at the
+# tip, with leaflet pairs as (stem point index, reach) stepping smaller to the tip. A leaflet is a
+# run of L4 across the stem (horizontal where the stem climbs, vertical where it runs sideways) with
+# a lit L5 tip and a step darker L2 under it. The gaps between fronds get a deeper L1, and the whole
+# silhouette gets the timber outline round it (the pot rim below is left alone).
 FRONDS = [
-    (lean(4, -1, 4, 8), 8, [(18, 2), (15, 2), (12, 1), (10, 1)]),
-    (lean(12, 1, 4, 6), 6, [(19, 2), (16, 2), (13, 2), (11, 1), (9, 1)]),
-    (lean(8, 0, 1, 0), 0, [(20, 2), (18, 2), (16, 2), (14, 2), (12, 2), (10, 1), (8, 1), (6, 1), (4, 1), (2, 1)]),
+    ([(8, y) for y in range(21, 1, -1)] + [(9, 2), (9, 3)],
+     [(2, 3), (4, 3), (6, 3), (8, 2), (10, 2), (12, 2), (14, 1), (16, 1), (18, 1)]),
+    ([(6, 21), (5, 20), (5, 19), (4, 18), (4, 17), (3, 16), (3, 15), (2, 14), (2, 13), (1, 12), (0, 12),
+      (0, 13)], [(2, 2), (5, 2), (8, 2), (10, 1)]),
+    ([(10, 21), (11, 20), (11, 19), (12, 18), (12, 17), (13, 16), (13, 15), (14, 14), (14, 13), (15, 12),
+      (15, 13)], [(2, 2), (5, 2), (8, 2), (9, 1)]),
+    ([(5, 21), (4, 20), (3, 20), (2, 20), (1, 20), (0, 21)], [(1, 1), (3, 2), (4, 1)]),
+    ([(11, 21), (12, 20), (13, 20), (14, 20), (15, 20)], [(1, 1), (3, 2), (4, 1)]),
 ]
 
 
 def fern(a):
     a = a.copy()
+    out = fl.I("timber", 0)
     a[0:22, :] = 0
-    for stem, top, pairs in FRONDS:
-        for y, x in stem.items():
+    for stem, pairs in FRONDS:
+        for x, y in stem:
             a[y, x] = L(3)
-        a[top, stem[top]] = L(5)
-        a[21, stem[21]] = L(2)
-        for y, n in pairs:
-            x = stem[y]
-            for s in (-1, 1):
+        a[stem[-1][1], stem[-1][0]] = L(5)
+        for i, n in pairs:
+            x, y = stem[i]
+            px_, py_ = stem[i - 1]
+            vertical = py_ == y  # the stem runs sideways here, so the leaflets run up and down
+            for sd in (-1, 1):
                 for k in range(1, n + 1):
-                    xx = x + s * k
-                    if not 0 <= xx < 16:
-                        continue
                     last = k == n
-                    a[y - 1 if last else y, xx] = L(5) if last else L(4)
-                    if not last and a[y + 1, xx] == 0:
-                        a[y + 1, xx] = L(2)
+                    if vertical:
+                        xx, yy = x + (1 if last and x > 7 else 0), y + sd * k
+                        if last:
+                            xx = x + (1 if x > 7 else -1)
+                    else:
+                        xx, yy = x + sd * k, y - (1 if last else 0)
+                    if not (0 <= xx < 16 and 0 <= yy < 22):
+                        continue
+                    a[yy, xx] = L(5) if last else L(4)
+                    if not last and yy + 1 < 22 and a[yy + 1, xx] == 0:
+                        a[yy + 1, xx] = L(2)
+    mass = a[0:22] != 0
+    for y in range(4, 22):  # deeper step in the gaps between fronds
+        for x in range(16):
+            if a[y, x] == 0 and mass[y, max(0, x - 2):x].any() and mass[y, x + 1:x + 3].any():
+                a[y, x] = L(1)
+    mass = a[0:22] != 0
+    for y in range(22):
+        for x in range(16):
+            if a[y, x] == 0 and any(
+                    0 <= y + dy < 22 and 0 <= x + dx < 16 and mass[y + dy, x + dx]
+                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                a[y, x] = out
     return a
 
 
