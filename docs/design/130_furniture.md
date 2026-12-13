@@ -217,6 +217,11 @@ then finish with a separate shape pass. Owner's rulings above stand; the sizes h
 | cottage window, country painting, wall lamp | 1x1 on the back wall | 16x32 | 0, wall lamp plus lit |
 | Oriel's keepsake | 1x1 | 16x16 | 0 |
 
+- **Turned beds (Claude, 2026-12-13):** a bed's turn 1 picture is tall, so the bed lies top to
+  bottom, seen from above: the headboard low across the TOP, the pillows just under it, the cover
+  flat with its fold and pattern seen from above, the foot board at the BOTTOM, and only a thin
+  near side rail down one side. It must not read as a tall cabinet, and the headboard never runs
+  down the left or right side. The human oak bed is the reference; the Brimmer and elf beds follow.
 - **Files:** sources in `art-source/furniture/human/<id>-<rot>.png` and `<id>-<rot>-lit.png`;
   the export script packs them into `art/placed/furniture-<W>x<H>` sheets named `<id>-<rot>`.
   A piece or turn with no picture keeps its F2 block, so art lands piece by piece.
