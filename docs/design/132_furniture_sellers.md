@@ -74,3 +74,16 @@ The sellers, from note 130 ruling 7 with ruling 3 here:
 
 - The fixed pieces' names and kinds, settled with their art.
 - Whether a fixed piece joins its catalogue later (for example after the bundles finish).
+
+## Built
+
+- **S1 (rules and data, 2026-12-13):** 15 fixed pieces are in `furniture.json` as placeholder
+  blocks, three per style, marked `seller: true` (with `style` set, no `catalogue`). The flag
+  keeps them out of `inDailyPool` and `catalogueStock`. `sellerPieces(style)` lists a style's
+  three. `shopoffers.ts` has four new stocks, `furn-human`, `furn-elf`, `furn-dwarf` and
+  `furn-wizard`: the style's three pieces, then its catalogue once the house is tier 1 and while
+  not owned (`catalogueListed`). Buying runs through `shopBuy` (so guests buy as at any shop);
+  a catalogue goes through `buyCatalogue`, the same as the carpenter. The carpenter lost the four
+  placeholder rows, `carp-catalogue` accepts only `brimmer`, and the Brimmer fixed pieces join
+  her furniture list. `ShopScene` titles each corner ("Odette's furniture corner" and so on),
+  with one Buy button a row. S2 wires the stands on the maps.
