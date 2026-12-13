@@ -246,6 +246,7 @@ table that does not turn 32x48. Each package also draws its style's older pieces
   a glass orb's soft cyan light.
   FW first draw 2026-12-12; shape pass FWb done 2026-12-12.
   Reviewer pass FWr done 2026-12-12.
+  Hand draw round FWh done 2026-12-12.
 
 ## Open
 
