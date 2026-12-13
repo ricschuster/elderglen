@@ -42,7 +42,7 @@ export class BedScene extends Phaser.Scene {
     kb?.on("keydown-ESC", () => this.close(false));
   }
 
-  /** Tomorrow's weather, as Stardew's TV forecast gives it. */
+  /** Tomorrow's weather, as the weather glass gives it. */
   private forecast(): string {
     const g = this.registry.get(STATE_KEY) as GameState;
     const f = festivalToday(g.day.clock.day + 1);

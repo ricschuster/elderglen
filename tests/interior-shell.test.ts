@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
+import house from "../src/content/maps/house.json";
+import { layersAtTier, type TiledMapJson } from "../src/core/map";
 import {
+  composeShell,
   flagBlock,
   gridFromRows,
   pickCell,
@@ -89,5 +92,62 @@ describe("interior shell picker (note 133 I1e)", () => {
     expect(wallpaperRect(ROOM, 3, 1)).toEqual([0, 7, 16, 16]);
     expect(wallpaperRect(ROOM, 3, 3)).toEqual([0, 0, 16, 16]);
     expect(wallpaperRect(ROOM, 0, 4)).toBeNull();
+  });
+
+  describe("the house stairs (note 133 I2a)", () => {
+    const json = house as unknown as TiledMapJson;
+    // Every condition on: the renovations, the spouse and the corner stairs.
+    const holds = new Set<string>();
+    for (const l of json.layers)
+      for (const p of (l as { properties?: { name: string; value: unknown }[] })
+        .properties ?? [])
+        if (p.name === "when") holds.add(String(p.value));
+    const tiles = (tier: number, h: ReadonlySet<string>) =>
+      layersAtTier(json, tier, h).filter((l) => l.type === "tilelayer");
+    const shell = composeShell(json, tiles(2, holds));
+    const w = json.width;
+    // x of the left column, first row, rows, the layer that holds the stair.
+    const STAIRS = [
+      ["A", 32, 25, 5, "ground-t2"],
+      ["B", 38, 25, 5, "ground-t2"],
+      ["C", 50, 25, 3, "ground-t2"],
+      ["attic", 27, 12, 4, "ground-reno-attic-t2"],
+      ["south", 47, 38, 4, "ground-reno-south-t2"],
+      ["corner", 60, 25, 3, "ground-corner-stairs-t2"],
+    ] as const;
+
+    it("draws every cell of the six stairs as a stair piece, wall, treads, wall", () => {
+      for (const [name, x0, y0, rows, layer] of STAIRS)
+        for (let y = y0; y < y0 + rows; y++) {
+          const got = [0, 1, 2].map((i) => shell.pick(x0 + i, y)?.base);
+          expect({ name, y, got }).toEqual({
+            name,
+            y,
+            got: ["stair-left", "stair-tread", "stair-right"],
+          });
+          const owner = shell.owner[y * w + x0];
+          expect(tiles(2, holds)[owner!]!.name).toBe(layer);
+        }
+    });
+
+    it("draws the cells beside a stair as floor or wall, not stair", () => {
+      for (const [, x0, y0, rows] of STAIRS)
+        for (let y = y0 - 1; y <= y0 + rows; y++)
+          for (const x of [x0 - 1, x0 + 3])
+            expect(shell.pick(x, y)?.base ?? "").not.toMatch(/^stair/);
+      // the rows above and below a stair are floor, not stair
+      expect(shell.pick(33, 24)?.base).toMatch(/^flag/);
+      expect(shell.stairs.size).toBe(STAIRS.reduce((n, s) => n + 3 * s[3], 0));
+    });
+
+    it("knows a stair only while its layer is drawn", () => {
+      const t1 = composeShell(json, tiles(1, new Set()));
+      expect(t1.stairs.size).toBe(0);
+      expect(t1.pick(33, 26)?.base ?? "").not.toMatch(/^stair/);
+      const bare = composeShell(json, tiles(2, new Set()));
+      expect(bare.pick(33, 26)?.base).toBe("stair-tread");
+      expect(bare.pick(61, 26)?.base ?? "").not.toMatch(/^stair/);
+      expect(bare.pick(28, 13)?.base ?? "").not.toMatch(/^stair/);
+    });
   });
 });

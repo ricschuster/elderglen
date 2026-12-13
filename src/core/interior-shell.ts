@@ -31,6 +31,11 @@ export interface ShellGrid {
 }
 
 const WALL_TILE = 7;
+/** The tile id of a door or stair cell in the placeholder tileset (`TILE.door`). */
+const DOOR_TILE = 9;
+
+/** Which column of a stair a cell is: the dwarf wall on the left, the right, or the treads. */
+export type StairRole = "left" | "tread" | "right";
 
 /** A grid from tile ids: 0 is outside, 7 a wall, anything else a floor. */
 export function gridFromIds(
@@ -220,7 +225,7 @@ export function flagBlock(x: number, y: number): string {
 export const HOUSE_STRIPS: Readonly<Record<number, string>> = {
   26: "post",
   33: "post",
-  35: "window",
+  34: "window",
   38: "post",
   42: "post",
   47: "post",
@@ -247,6 +252,8 @@ export interface PickOptions {
   doors?: ReadonlySet<number>;
   /** The face strip of a map column. */
   strip?: (x: number) => string;
+  /** Stair cells (y * width + x) and their column; drawn before a doorway or a floor. */
+  stairs?: ReadonlyMap<number, StairRole>;
 }
 
 function contactShade(
@@ -293,6 +300,8 @@ export function pickCell(
   const c = at(g, x, y);
   if (c === ".") return null;
   if (c === "F") {
+    const stair = options.stairs?.get(y * g.width + x);
+    if (stair) return { base: `stair-${stair}`, overlays: [] };
     if (options.doors?.has(y * g.width + x))
       return { base: "doorway", overlays: [] };
     const shade = contactShade(g, x, y);
@@ -345,6 +354,8 @@ export interface Shell {
   /** Per cell, the index in `layers` of the topmost ground layer holding it; -1 if none. */
   owner: Int16Array;
   doors: Set<number>;
+  /** Stair cells (y * width + x) with their column, on the topmost layer holding the cell. */
+  stairs: Map<number, StairRole>;
   /** Entry points (cells) inside the doors. */
   entries: { x: number; y: number }[];
   fixtures: ShellFixture[];
@@ -374,6 +385,7 @@ export function composeShell(
   });
   const grid = gridFromIds(ids, width, height);
   const doors = new Set<number>();
+  const stairs = new Map<number, StairRole>();
   const entries: { x: number; y: number }[] = [];
   const floor = (x: number, y: number) => at(grid, x, y) === "F";
   for (const l of json.layers) {
@@ -389,6 +401,25 @@ export function composeShell(
         for (let y = y0; y < y0 + h; y++)
           for (let x = x0; x < x0 + w; x++)
             if (floor(x, y)) doors.add(y * width + x);
+      } else if (kind === "stairs") {
+        // A `stairs` rect marks the run; a cell counts only while the topmost ground layer
+        // holding it has the door tile there, so a stair of a tier or renovation layer is
+        // a stair only while that layer is drawn.
+        const w = Math.max(1, Math.round((o.width ?? TS) / TS));
+        const h = Math.max(1, Math.round((o.height ?? TS) / TS));
+        for (let y = y0; y < y0 + h; y++)
+          for (let x = x0; x < x0 + w; x++)
+            if (ids[y * width + x] === DOOR_TILE)
+              stairs.set(
+                y * width + x,
+                w === 1
+                  ? "tread"
+                  : x === x0
+                    ? "left"
+                    : x === x0 + w - 1
+                      ? "right"
+                      : "tread",
+              );
       } else if (kind === "entry" && floor(x0, y0))
         entries.push({ x: x0, y: y0 });
     }
@@ -411,11 +442,13 @@ export function composeShell(
     grid,
     owner,
     doors,
+    stairs,
     entries,
     fixtures,
     pick(x, y) {
       const i = y * width + x;
-      if (!cache.has(i)) cache.set(i, pickCell(grid, x, y, { doors, strip }));
+      if (!cache.has(i))
+        cache.set(i, pickCell(grid, x, y, { doors, strip, stairs }));
       return cache.get(i)!;
     },
   };

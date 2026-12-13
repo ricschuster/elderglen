@@ -69,7 +69,7 @@ import { CART_KIND, type Service } from "./map";
 import { PIER_FLOAT_KIND, PIER_KEEPER_KIND } from "./marketpier";
 import { stallOf } from "./nightmarket";
 import { QUARRY_BRIDGE_LINE } from "./quarry";
-import { roadNews } from "./roadnews";
+import { forecastLine, roadNews } from "./roadnews";
 import { sellerProblem } from "./courtship";
 import { herbStallProblem } from "./roomrewards";
 import { SHRINE_SERVICE } from "./shrine";
@@ -421,6 +421,8 @@ function serviceAction(
   if (kind === "tide-bridge") return { kind: "mend-bridge" };
   if (kind === "quarry-bridge") return say(QUARRY_BRIDGE_LINE);
   if (kind === "board-news") return say(roadNews(g.day.clock.day, g.tomorrow));
+  if (kind === "weather-glass")
+    return say(forecastLine(g.day.clock.day, g.tomorrow));
   if (kind === "rain-seller")
     return gated(sellerProblem(g), "shop", { stock: "rain" });
   if (kind === "trader")

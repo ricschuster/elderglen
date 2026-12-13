@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 45,
-  "nextobjectid": 140,
+  "nextobjectid": 148,
   "properties": [
     {
       "name": "placeholder",
@@ -485,7 +485,7 @@
         1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1,
-        1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -1122,6 +1122,26 @@
               "value": "from_house"
             }
           ]
+        },
+        {
+          "id": 146,
+          "name": "weather-glass",
+          "class": "service",
+          "type": "service",
+          "x": 568,
+          "y": 488,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "weather-glass"
+            }
+          ]
         }
       ]
     },
@@ -1208,6 +1228,78 @@
               "value": "cellar-open"
             }
           ]
+        },
+        {
+          "id": 140,
+          "name": "stairs-a",
+          "class": "stairs",
+          "type": "stairs",
+          "x": 512,
+          "y": 400,
+          "rotation": 0,
+          "visible": true,
+          "width": 48,
+          "height": 80
+        },
+        {
+          "id": 141,
+          "name": "stairs-b",
+          "class": "stairs",
+          "type": "stairs",
+          "x": 608,
+          "y": 400,
+          "rotation": 0,
+          "visible": true,
+          "width": 48,
+          "height": 80
+        },
+        {
+          "id": 142,
+          "name": "stairs-c",
+          "class": "stairs",
+          "type": "stairs",
+          "x": 800,
+          "y": 400,
+          "rotation": 0,
+          "visible": true,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "id": 143,
+          "name": "stairs-attic",
+          "class": "stairs",
+          "type": "stairs",
+          "x": 432,
+          "y": 192,
+          "rotation": 0,
+          "visible": true,
+          "width": 48,
+          "height": 64
+        },
+        {
+          "id": 144,
+          "name": "stairs-south",
+          "class": "stairs",
+          "type": "stairs",
+          "x": 752,
+          "y": 608,
+          "rotation": 0,
+          "visible": true,
+          "width": 48,
+          "height": 64
+        },
+        {
+          "id": 145,
+          "name": "stairs-corner",
+          "class": "stairs",
+          "type": "stairs",
+          "x": 960,
+          "y": 400,
+          "rotation": 0,
+          "visible": true,
+          "width": 48,
+          "height": 48
         }
       ]
     },
@@ -5298,7 +5390,7 @@
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9,
-        9, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -5465,7 +5557,7 @@
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 9, 9, 0, 0, 9, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 9, 9, 9, 0, 9, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -6089,7 +6181,7 @@
       "objects": [
         {
           "id": 122,
-          "name": "tv",
+          "name": "weather-glass",
           "class": "fixture",
           "type": "fixture",
           "x": 560,
@@ -6102,26 +6194,7 @@
             {
               "name": "kind",
               "type": "string",
-              "value": "tv"
-            }
-          ]
-        },
-        {
-          "id": 123,
-          "name": "hearth",
-          "class": "fixture",
-          "type": "fixture",
-          "x": 576,
-          "y": 480,
-          "rotation": 0,
-          "visible": true,
-          "width": 32,
-          "height": 16,
-          "properties": [
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "hearth"
+              "value": "weather-glass"
             }
           ]
         }
@@ -6210,6 +6283,25 @@
               "name": "kind",
               "type": "string",
               "value": "fridge"
+            }
+          ]
+        },
+        {
+          "id": 147,
+          "name": "stove",
+          "class": "fixture",
+          "type": "fixture",
+          "x": 400,
+          "y": 448,
+          "rotation": 0,
+          "visible": true,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "stove"
             }
           ]
         }

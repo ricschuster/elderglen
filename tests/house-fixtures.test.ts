@@ -128,18 +128,19 @@ describe("house fixtures (note 85)", () => {
   const kinds = (tier: number, h: ReadonlySet<string> = NONE) =>
     maps.marksWith("house", h, tier).fixtures.map((f) => f.kind);
 
-  it("stands the TV and hearth in the start room from tier 0, and they block", () => {
-    expect(kinds(0)).toEqual(expect.arrayContaining(["tv", "hearth"]));
-    for (const x of [15, 16, 17])
-      expect(house(0).isBlocked(...at(x, 13))).toBe(true);
-    const hearth = maps
+  it("stands the weather glass in the start room from tier 0, blocks, and has no built-in hearth (note 135 I2b)", () => {
+    expect(kinds(0)).toContain("weather-glass");
+    expect(kinds(0)).not.toContain("tv");
+    expect(kinds(0)).not.toContain("hearth");
+    expect(house(0).isBlocked(...at(15, 13))).toBe(true);
+    // The old hearth cells are free floor now, for the start hearth piece.
+    for (const x of [16, 17])
+      expect(house(0).isBlocked(...at(x, 13))).toBe(false);
+    const glass = maps
       .marksWith("house", NONE, 0)
-      .fixtures.find((f) => f.kind === "hearth")!;
-    expect([hearth.x, hearth.y, hearth.w, hearth.h]).toEqual([
-      ...at(16, 13),
-      2,
-      1,
-    ]);
+      .fixtures.find((f) => f.kind === "weather-glass")!;
+    expect([glass.x, glass.y, glass.w, glass.h]).toEqual([...at(15, 13), 1, 1]);
+    expect(house(0).serviceAt(...at(15, 13))?.kind).toBe("weather-glass");
   });
 
   it("adds the counters, sink and fridge at tier 1 and blocks them", () => {

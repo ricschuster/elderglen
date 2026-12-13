@@ -39,6 +39,10 @@ What the tiles are:
 - `stair-tread`, `stair-left`, `stair-right` (16x16): two oak treads a tile (nosing, the
   shadow under it, the riser); the side cells are cob dwarf walls with an oak stringer.
 - `counter`, `sink`, `larder` (16x32): the kitchen's built-in fixtures (Proposed item 2).
+- `weather-glass` (16x32, I2b): the start room's wall piece; seeded once by `seed_weather_glass.py`
+  (not by `--force`, which would fail without its PNG: the build skips it).
+- `stove`, `fridge`, `divorce-chest` (16x32), `crib`, `child-bed` (32x32) (I2c): the other farm house
+  fixtures, seeded once by `seed_fixtures.py` (like the weather glass, not by `--force` here).
 - `void` (16x16): the void colour, `void` 0.
 """
 import os
@@ -497,7 +501,8 @@ SHEET_ROWS = [
      "corner-out-bl", "corner-out-br"],
     ["notch-left", "notch-right", "stub-top", "face-end-left", "face-end-right", "void"],
     ["flag-a", "flag-b", "flag-c", "flag-d", "passage", "doorway", "wear"],
-    ["stair-tread", "stair-left", "stair-right", "counter", "sink", "larder"],
+    ["stair-tread", "stair-left", "stair-right", "counter", "sink", "larder", "weather-glass"],
+    ["stove", "fridge", "divorce-chest", "crib", "child-bed"],
 ]
 
 

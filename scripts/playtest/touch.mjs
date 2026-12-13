@@ -636,7 +636,7 @@ if ((await bot.dbg()).map !== "farm")
   finding("Action on the Hearthwell farm exit did not return to the farm");
 
 // 5b. Shipping bin by touch: tap a row to ship the stack, the prompt for part.
-await walkTo(66, 14);
+await walkTo(66, 13);
 await faceTo("up");
 await p.evaluate(() => {
   window.farmGive("parsnip", 6);

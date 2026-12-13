@@ -1,0 +1,140 @@
+# 135 The rest of the farm house (I2)
+
+Status: owner rulings 2026-12-13 (Q1 to Q4, Q5 folded into Q4); proposals 4 to 7 are Claude's,
+not yet asked.
+Follows note 133 (interior art: rulings 1 to 5, I0 to I1e built) and note 85 (the farm
+house plan, tiers, renovations, the cellar). I2 is note 133's build plan item: "tier 2 upper
+floor, spouse room, renovations, cellar; wallpaper and flooring redrawn as wall faces and
+floors (ruling 2)".
+
+## What is built (2026-12-13)
+
+- I1e paints every ground layer of `house.json` with the human cottage set: cob faces, caps,
+  the sandstone flag blocks, doorways and the passage, at every tier, with the spouse room
+  and all eight renovations. So the shells of the upper floor, the spouse room and the
+  renovations already draw, all in the ground floor's look.
+- The stairs (A, B, C, attic, southern, corner) drew as plain floor until I2a (built this
+  session, see Built).
+- Still placeholder: the TV, the built-in hearth, the crib and two child beds, the divorce
+  chest, the fridge and stove, the spouse prop block (note 12, 4 by 4), and the cellar
+  (`cellar.json`, its own map, no art).
+- Wallpaper and flooring are 2 each (`src/content/decor.json`), drawn as a flat tint over
+  the art.
+
+## What Stardew does (saved pages and memory)
+
+- Wallpaper and flooring cover the whole room; hall walls take only their upper part. A
+  random one a day at the general store for 200g; the rest from catalogues. Over a hundred
+  of each. (Saved `Wallpaper.html` and `Flooring.html`, checked.)
+- The upstairs of the tier 2 house uses the same wood walls and floor as downstairs (from
+  memory, SC-250 style check on the owner's 2026-12-12 upgrade screenshot).
+- The start fireplace is a furniture piece the player can move (from memory, unchecked).
+- The TV gives the forecast, a luck report and a cooking show (note 57, SC-33).
+
+## Proposed (Claude; 1 to 3 settled by the rulings below)
+
+1. **One set, three surfaces.** The human cottage set gains an upper floor variant and the
+   cellar gets its own small set; everything else (spouse room, southern room, cubby,
+   dining room, corner room) is ground floor cob and flags, as built.
+2. **The upper floor is the roof storey** seen from outside (note 41 ruling 2: the dormers):
+   the top wall face shows the slope of the roof as rafters and a purlin over the cob, the
+   windows are dormers where the outside has them, and the floor is oak boards (an upper
+   floor is boards on joists). The attic is the same storey's loft: rafters, the thatch
+   underside between them, rough boards. (Q1, Q2)
+3. **Wallpaper and flooring are drawn** as 16 by 48 face strips (I1 settled the repeat) and
+   48 by 48 floor blocks cut in ninths, as the cob and the flags are, so a covering is a
+   real change of look (ruling 2). The tint goes. (Q3 for how many)
+4. **The fixed pieces in the set:** fridge as a cold larder cupboard (the I1 larder), stove
+   as a cast iron range on the hearth wall, crib and child beds in oak, divorce chest as an
+   oak chest, all as 16 by 32 or 32 by 32 pieces. The TV and the built-in hearth are Q4
+   and Q5.
+5. **The cellar is its own small set:** rough dressed stone walls with a barrel vault rib in
+   the top wall, a stone and packed earth floor, cool against the warm house, so going down
+   reads. Its stairs are the house set's stairs in stone.
+6. **The spouse room** stays the shared room with a 4 by 4 prop block per spouse (note 12,
+   settled). I2 draws the room's shell only; the 14 prop blocks are drawn with each
+   villager's art batch, not here.
+7. **Packages:** see Build plan (superseded by the rulings).
+
+## Owner rulings (2026-12-13)
+
+1. **The upper floor's walls are the ground floor's cob (Stardew, from memory).** The spare
+   room, the nursery and the attic use the human cottage faces as built; no roof storey art.
+   This drops proposal 2. Considered: the roof storey (rafters, purlin, dormers), the cob as a
+   choice of ours.
+2. **One floor in every room (Stardew, from memory):** the sandstone flags, upstairs and in
+   the attic too, until the player lays flooring. Considered: flags down and boards up, the
+   note 85 draft swatches (checkered kitchen, dark attic, wood dining, violet corner).
+3. **Ten wallpapers and ten floors, two a people style,** each sold at that people's
+   furniture corner (note 132), plus the two built ones redrawn and kept at the carpenter.
+   Drawn as 16 by 48 face strips and 48 by 48 floor blocks (proposal 3). Considered: the two
+   only, Stardew's daily random one and over a hundred in catalogues.
+4. **A weather glass, one hearth.** The TV becomes a weather glass on the start room's back
+   wall, giving the same forecast (note 57; luck and recipes stay out, SC-33). The built-in
+   hearth fixture goes; the start hearth piece stands under the chimney where it was and
+   moves like any furniture (Stardew from memory, unchecked). Considered: an almanac on a
+   lectern, Stardew's TV and a fixed hearth.
+
+## Build plan
+
+- **I2a stairs:** built (note 133).
+- **I2b weather glass and hearth:** the `tv` fixture becomes `weather-glass` (art in the
+  human set, 16 by 32, a wall piece); the built-in hearth fixture and its map marker go; the
+  start hearth piece's tile moves under the chimney; saves keep working (a placed hearth
+  stays where it is).
+- **I2c fixtures art:** crib, two child beds, divorce chest, fridge as the larder cupboard,
+  stove as an iron range; seed, shape pass, reviewer.
+- **I2d coverings:** ten wallpapers and ten floors (ruling 3), data in `decor.json` with a
+  people style and seller, the tint replaced by drawn faces and floors in the shell
+  renderer; shape pass and reviewer; the owner's look with a render of every room.
+- **I2e the cellar set** (proposal 5, to be asked with the I2d look).
+
+## Built
+
+- **I2a stairs (2026-12-13):** see note 133 Built, "I2a stairs".
+- **I2b weather glass and one hearth (2026-12-13):** the `tv` fixture is a `weather-glass`
+  fixture on the same tile (35,30), with a `weather-glass` service point on it so Action says
+  the forecast (`forecastLine`, as the board). The TV had no Action before, only the bed
+  screen's forecast, so the service is new. The built-in hearth object, its collision cells
+  and fixture tile ids (36 and 37, row 30) are gone; the start hearth piece stands at
+  (36,30) in the current frame, the old built-in tile (the old tile 32 stays as a fallback).
+  Old saves keep a placed hearth where it is; the built-in was never saved, so no migration.
+  The art is `human/weather-glass.png` (16 by 32, seeded once by `seed_weather_glass.py`,
+  structure pass only; a shape pass is next), packed by `export.py` into
+  `interior-human-16x32` and drawn on the fixture like the counter. Judgement calls: the
+  start window and its lintel strip moved from column 35 to 34 (the glass hangs on column 35's
+  face); the worn hollow before the built-in hearth is dropped (the hearth is furniture
+  now). Review: `art-source/build/review/i2b-weather-glass.png` (`review_i2b.py`).
+- **I2b2 shape pass on the weather glass (2026-12-13):** redrawn by hand with `px` as a banjo
+  barometer: a small brass finial and oak hood, a narrow neck with a thermometer tube, a
+  round dial as the widest part (oak ring, brass bezel, cream face with rim ticks, one
+  needle with a short tail, two lettering marks), and a small drop below. The case outline
+  is continuous oak. The art now sits in rows 5 to 29 of its 16 by 32 cell with a one pixel
+  cast shadow on the cob to the lower right, and the picture is lifted 8 px off the
+  fixture's foot (`HUNG_LIFT` in `art-interiors.ts` and `keyframe_farmhouse.py`; the map
+  object stays), so it hangs in the middle of the face above the ochre worn foot. The PNG is
+  the source now: `seed_weather_glass.py` refuses to overwrite it without `--force`.
+  Judgement calls: shadow drawn into the picture in limewash 2 (no alpha in the set); the
+  needle points up-left with a tail so it does not read as a clock hand. Review:
+  `art-source/build/review/i2b2-weather-glass-before-after.png`.
+- **I2c fixtures art (2026-12-13):** five new pieces in the human set, structure pass only
+  (`human/seed_fixtures.py`, which refuses to overwrite a PNG without `--force`; a shape pass
+  is next): `stove` (cast iron range, brass rail, hob, oven door), `fridge` (oak cupboard with
+  a meshed vent over a plain door, no longer the slatted `larder`, which stays in the set),
+  `divorce-chest` (oak with iron bands and a brass lock), all 16 by 32 in
+  `interior-human-16x32`, and `crib` and `child-bed` (both child beds), 32 by 32 in the new
+  `interior-human-32x32` sheet. `FIXTURE_ART` in `art-interiors.ts` draws each on its fixture;
+  `FIXTURE_ROWS` makes the 2 by 2 pieces stand on their second row and the placeholder tile
+  skip both rows. Judgement calls: the stove had only a `cooking` service marker, no fixture
+  tile, so it gets one placeholder tile (id 9) at (25,28) and a `stove` fixture object (the
+  tile already blocked movement, so collision and the service are unchanged); the chest's
+  marker is named `chest-divorce`, which is the art key; pieces stand on row 31 and the game
+  draws the ground shadow, as for the counter. Review: `art-source/build/review/i2c-fixtures.png`
+  (`review_i2c.py`).
+- **I2c2 shape pass (2026-12-13):** crib and child bed redrawn in the oak bed's view (head at
+  the wall, foot at the bottom, filling the 32 by 32 cell, so they stand on both footprint rows
+  with no code change); the child bed has a blue and green patch quilt, the crib a hood, slatted
+  sides, a green blanket and rockers. The stove is a range with a black flue pipe up the wall
+  and a hob of two plates; fridge and chest get a bevel and brass highlight. The PNGs are now
+  the source (`human/hand_i2c2.py` is the record). Review:
+  `art-source/build/review/i2c2-before-after.png`.

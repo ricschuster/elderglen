@@ -36,29 +36,38 @@ Z = 3
 
 # The start set (a new game, layout 6): id, tile x, y. The same tiles for every people.
 START = {
-    "human": [("oak-bed", 38, 30), ("cottage-hearth", 32, 30), ("farmhouse-table", 34, 33),
-              ("rush-chair", 36, 33), ("wool-rug", 34, 34), ("cottage-window", 35, 29),
+    "human": [("oak-bed", 38, 30), ("cottage-hearth", 36, 30), ("farmhouse-table", 34, 33),
+              ("rush-chair", 36, 33), ("wool-rug", 34, 34), ("cottage-window", 34, 29),
               ("pottery-plant", 40, 32), ("oriel-keepsake", 40, 35)],
-    "brimmer": [("quilt-bed", 38, 30), ("burrow-hearth", 32, 30), ("round-table", 34, 33),
-                ("armchair", 36, 33), ("braided-rug", 34, 34), ("round-window", 35, 29),
+    "brimmer": [("quilt-bed", 38, 30), ("burrow-hearth", 36, 30), ("round-table", 34, 33),
+                ("armchair", 36, 33), ("braided-rug", 34, 34), ("round-window", 34, 29),
                 ("burrow-plant", 40, 32), ("oriel-keepsake", 40, 35)],
 }
 # Which face strip each top wall column takes (the rest plain, alternating by column).
-STRIPS = {26: "post", 33: "post", 35: "window", 38: "post", 42: "post", 47: "post",
+STRIPS = {26: "post", 33: "post", 34: "window", 38: "post", 42: "post", 47: "post",
           29: "patch", 50: "patch"}
 FIXTURE_ART = {"counter-1": "counter", "counter-2": "counter", "sink": "sink",
-               "fridge": "larder"}
+               "fridge": "fridge", "stove": "stove", "crib": "crib", "child-bed-1": "child-bed",
+               "child-bed-2": "child-bed", "chest-divorce": "divorce-chest",
+               "weather-glass": "weather-glass"}
+FIXTURE_ROWS = {"crib": 2, "child-bed-1": 2, "child-bed-2": 2}  # footprint rows (I2c)
+# Pixels a fixture picture is lifted off the cell's foot (mirrors art-interiors.ts, I2b2).
+HUNG_LIFT = {"weather-glass": 8}
 
 
-def load_map():
+def load_map(extra=(), tier=None):
     m = json.load(open(MAP))
     w, h = m["width"], m["height"]
     lay = {l["name"]: l for l in m["layers"]}
     ground = np.array(lay["ground"]["data"]).reshape(h, w)
     t1 = np.array(lay["ground-t1"]["data"]).reshape(h, w)
     ground = np.where(t1 > 0, t1, ground)
+    if tier:  # a tier layer's non empty cell wins (the I2c review: nursery and chest)
+        for n in tier:
+            t = np.array(lay[n]["data"]).reshape(h, w)
+            ground = np.where(t > 0, t, ground)
     fixtures = []
-    for n in ("markers-fixtures", "markers-fixtures-t1"):
+    for n in ("markers-fixtures", "markers-fixtures-t1") + tuple(extra):
         for o in lay[n]["objects"]:
             fixtures.append((o["name"], int(o["x"] // TS), int(o["y"] // TS),
                              int(o["width"] // TS)))
@@ -196,8 +205,10 @@ def compose(style, base, fixtures, pal, fdefs):
         art = FIXTURE_ART.get(name)
         if art:
             im = Image.fromarray(px.to_rgba(seed.load()[art], pal), "RGBA")
-            stand.append((im, (tx - x0) * TS, (ty + 1 - y0) * TS, True))
-        else:  # no art yet (the TV and the built-in hearth): a dotted box
+            lift = HUNG_LIFT.get(name, 0)  # a wall piece hangs clear of the worn foot
+            rows = FIXTURE_ROWS.get(name, 1)
+            stand.append((im, (tx - x0) * TS, (ty + rows - y0) * TS - lift, True))
+        else:  # no art yet (none left in the start room since I2b): a dotted box
             bx, by = (tx - x0) * TS, (ty - y0) * TS
             for i in range(0, tw * TS, 2):
                 d.point([(bx + i, by), (bx + i, by + TS - 1)], fill=(120, 100, 80, 255))

@@ -71,15 +71,13 @@ const oldCells = (tier: number) => {
   return out;
 };
 
-/** Old frame cells that fixtures now stand on (note 85, "Fixtures"): the counters, sink and fridge, the TV and hearth, and the nursery's crib and child beds. */
+/** Old frame cells that fixtures now stand on (note 85, "Fixtures"): the counters, sink and fridge, the weather glass, and the nursery's crib and child beds. */
 const FIXTURE_CELLS = new Set([
   "3,11",
   "4,11",
   "7,11",
   "8,11",
   "15,13",
-  "16,13",
-  "17,13",
   ...[19, 20, 26, 27, 30, 31].flatMap((x) => [`${x},1`, `${x},2`]),
 ]);
 

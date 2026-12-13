@@ -3987,6 +3987,8 @@ export class FarmScene extends Phaser.Scene {
           1,
         );
         for (const c of cells) {
+          // stairs are not tinted (note 85)
+          if (shell?.stairs.has(c.y * json.width + c.x)) continue;
           if (!shell || cells === tiles.floor) {
             this.ground.fillRect(c.x * ts, c.y * ts, ts, ts);
             continue;
