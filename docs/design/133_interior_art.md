@@ -93,6 +93,13 @@ Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
    2). This amends note 130 ruling 9. Considered: walls and floor following the people too
    (five farm house sets), Oriel's human set for everyone, a set per farm type (Stardew).
 
+5. **The farm house frame shifts once more for the walls (2026-12-13).** Its top walls are
+   1 row and its floors are stacked with no room to grow, so 2 rows go in above each floor
+   band: every room gets a 3 row wall, the map grows taller, and saves are converted once
+   (`HOUSE_LAYOUT` 6), as for #550 and note 85. This replaces note 85's "the last shift".
+   Considered: walls growing into the rooms (the checked layouts lose 2 floor rows), keeping 1
+   row until the key frame.
+
 ## Open
 
 - Proposed items 1 to 6 (shell sets and their buildings, built-in fixtures, windows, art flow,
