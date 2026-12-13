@@ -14,9 +14,11 @@ closed moonpetals on `sage`; reed on `thatch`; grown stone on `shoal`; birch she
 `limewash`; bark paper on `bark`; moonpetal glow on `water` 5 to 7, `shingle` 7 and `linen` 4;
 fire on `wall`.
 
-    python3 art-source/furniture/elf/hand_fe.py [--review]
+    python3 art-source/furniture/elf/hand_fe.py [--review] [--force]
 
-`--review` renders `art-source/build/review/fe-room.png`.
+Frozen since the FEb shape pass: the PNGs are the source and the script refuses to overwrite
+an existing PNG unless given `--force` (which redraws the seed over the hand pass).
+`--review` renders `art-source/build/review/feb-room.png` from the PNGs on disk.
 """
 import math
 import os
@@ -939,7 +941,7 @@ def pieces():
     return out
 
 
-REVIEW = os.path.join(ROOT, "art-source", "build", "review", "fe-room.png")
+REVIEW = os.path.join(ROOT, "art-source", "build", "review", "feb-room.png")
 PEOPLE = os.path.join(ROOT, "art", "people")
 
 
@@ -1060,13 +1062,29 @@ def review(built):
     out.save(REVIEW)
 
 
+NAMES = tuple(
+    [f"grown-chair-{t}" for t in range(3)] + [f"window-bench-{t}" for t in range(3)]
+    + [f"curved-table-{t}" for t in range(2)] + [f"grown-bed-{t}" for t in range(2)]
+    + [f"leaf-rug-{t}" for t in range(2)]
+    + ["moonpetal-lamp-0", "moonpetal-lamp-0-lit", "curved-shelf-0", "potted-fern-0",
+       "living-vine-0", "grown-hearth-0", "grown-hearth-0-lit", "woven-screen-window-0",
+       "bark-painting-0", "hanging-planter-0", "elf-wall-lamp-0", "elf-wall-lamp-0-lit"])
+
+
 def main():
-    built = pieces()
-    for n, a in built.items():
-        px.write_indexed(a, os.path.join(HERE, n + ".png"))
-    print("wrote", len(built))
+    paths = {n: os.path.join(HERE, n + ".png") for n in NAMES}
+    existing = [n for n, p in paths.items() if os.path.exists(p)]
+    if existing and "--force" not in sys.argv:
+        print("frozen: the PNGs are the source since the FEb shape pass; not overwriting",
+              len(existing), "pictures (--force redraws the seed)")
+    else:
+        built = pieces()
+        assert set(built) == set(NAMES), set(built) ^ set(NAMES)
+        for n, a in built.items():
+            px.write_indexed(a, paths[n])
+        print("wrote", len(built))
     if "--review" in sys.argv:
-        review(built)
+        review({n: px.read_indexed(p) for n, p in paths.items()})
         print("review", REVIEW)
 
 
