@@ -183,6 +183,24 @@ floors (ruling 2)".
   coursed brick). Dwarf: slate is irregular flags (wrapped Voronoi cells, blue grey, dark
   joints, a lit upper edge), apart from the coursed ashlar wall; iron plate is warm dark iron
   with lit and shaded edges and silver rivets (was greenish); ashlar and iron band unchanged.
+  The owner approved I2d, the twenty coverings, on 2026-12-13 (ruling 3 stands as built).
+- **I2e cellar (2026-12-13):** the cellar is a cool stone room in its own set,
+  `int-stone-*` (`art-source/interiors/stone/seed_stone.py`, exported by `export.py` to
+  `art/interiors/interior-stone-16x16.png/.json`): dim grey ashlar faces in courses, grey
+  irregular flags (`flag-a` to `flag-d`), the same wall tops as the house from the human
+  `render` rule in stone steps, no barrel vault rib, no fixtures, bare until casks stand in it.
+  The map is reshaped to 19 by 17: a 3 row top wall like the house, and the stairs up are one
+  slot, a 1 tile doorway through it at (2, 0 to 2) built as the house's front door (tile 9
+  column, collision open, exit 1 by 1 on the far row, entry `from_above` at (2, 3)); the floor
+  area is about the same (221 tiles, was 238). Drawn as `doorway` (treads rising into the dark)
+  over `stair-tread` rows, by a 1 wide `stairs` marker. The renderer takes a set per map
+  (`setOf` in `src/scenes/art-interiors.ts`: house `int-human-`, cellar `int-stone-`), falling
+  back to the placeholders when the textures are missing. Judgement calls: a cask may not stand
+  in the stair slot (`placeCask` refuses the exit's column two tiles on); the stone caps reuse
+  the human structure rule with the faces, flags and door swapped; the `wear` hollow is left
+  out (bare room). The cellar stairs tap target test (40 px) is replaced by a one tile doorway
+  test. Review: `art-source/build/review/i2e-cellar.png` (review_i2e.py). I2e2 shape pass
+  follows (the seed floor mortar is too busy and dark, the notch cells use a flat floor).
   Calls: slate stays cool blue grey as the one cool floor (slate is that colour, and it marks
   the dwarf pair); the wizard pair is left near the seed because it was not flagged and already
   sat in the muted range. Every floor tiles 3 by 3 and every strip 4 wide with no seam by eye;
