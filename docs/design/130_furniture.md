@@ -238,7 +238,7 @@ table that does not turn 32x48. Each package also draws its style's older pieces
   FD first draw 2026-12-12; shape pass FDb done 2026-12-12.
 - **Wizard:** deep blue and violet cloth with stars, brass and glass, books, odd tilted shapes,
   a glass orb's soft cyan light.
-  FW first draw 2026-12-12, shape pass to follow.
+  FW first draw 2026-12-12; shape pass FWb done 2026-12-12.
 
 ## Open
 
