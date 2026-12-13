@@ -41,6 +41,10 @@ wants the whole picture first (note 17), so this note sets the system before any
 2. **Rotation by kind (Stardew).** Chairs, armchairs and couches face 4 ways; tables, beds and
    rugs turn 2 ways; lamps, plants and small things do not turn. Up to 4 drawings a seat.
    Considered: two ways (mirrored), none.
+   **Amended 2026-12-13 (owner, Stardew):** square pieces stay one way, as Stardew's square
+   small table and rugs did (SC-244). Only pieces whose footprint changes when turned keep
+   their turns; square beds, tables and rugs (2x2, 3x3) do not turn. Considered: keep turning
+   square pieces (turn 1 a quarter turn drawing), no furniture turns at all.
 3. **Wall pieces (Stardew).** Windows, paintings, wall lamps, banners and hanging plants go on
    the back wall above the floor. Needs wall placement in the game. Considered: floor only.
 4. **A first set that covers every kind,** then more in batches. Considered: Stardew's 250
@@ -205,9 +209,9 @@ then finish with a separate shape pass. Owner's rulings above stand; the sizes h
 | --- | --- | --- | --- |
 | rush chair, oak chair | 1x1 | 16x32 | 0, 1, 2 (3 is 1 mirrored) |
 | wooden stool | 1x1 | 16x32 | 0 |
-| farmhouse table | 2x2 | 32x48 | 0, 1 |
+| farmhouse table | 2x2 | 32x48 | 0 (square, no turn) |
 | writing desk | 2x1 | 32x32 | 0, 1 (16x48) |
-| oak bed | 2x2 | 32x48 | 0, 1 |
+| oak bed | 2x2 | 32x48 | 0 (square, no turn) |
 | wool rug, rag rug, reed mat | 4x3, 3x2, 2x1 | flat, the footprint exactly | 0, 1 |
 | rushlight stand, standing lamp | 1x1 | 16x32 | 0, plus lit |
 | oak shelf, bookshelf | 2x1 | 32x32, 32x48 | 0 |
@@ -217,11 +221,11 @@ then finish with a separate shape pass. Owner's rulings above stand; the sizes h
 | cottage window, country painting, wall lamp | 1x1 on the back wall | 16x32 | 0, wall lamp plus lit |
 | Oriel's keepsake | 1x1 | 16x16 | 0 |
 
-- **Turned beds (Claude, 2026-12-13):** a bed's turn 1 picture is tall, so the bed lies top to
-  bottom, seen from above: the headboard low across the TOP, the pillows just under it, the cover
-  flat with its fold and pattern seen from above, the foot board at the BOTTOM, and only a thin
-  near side rail down one side. It must not read as a tall cabinet, and the headboard never runs
-  down the left or right side. The human oak bed is the reference; the Brimmer and elf beds follow.
+- **Turned beds (Claude, 2026-12-13):** only beds that are not square turn (ruling 2 as
+  amended). Their turn 1 picture is tall, so the bed lies top to bottom, seen from above: the
+  headboard low across the TOP, the pillows just under it, the cover flat with its fold and
+  pattern seen from above, the foot board at the BOTTOM, and only a thin near side rail down one
+  side. It must not read as a tall cabinet. The Brimmer quilt bed (FBt) is the reference.
 - **Files:** sources in `art-source/furniture/human/<id>-<rot>.png` and `<id>-<rot>-lit.png`;
   the export script packs them into `art/placed/furniture-<W>x<H>` sheets named `<id>-<rot>`.
   A piece or turn with no picture keeps its F2 block, so art lands piece by piece.
