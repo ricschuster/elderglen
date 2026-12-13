@@ -76,9 +76,18 @@ def grid_of(ground):
     return rows
 
 
-def flag_at(x, y):
-    h = (x * 73856093 ^ y * 19349663 ^ (x * y * 83492791)) & 0xFFFF
-    return [0, 0, 0, 1, 2, 1, 2, 3, 4, 0][h % 10]
+# flag-d carries the one grey flag: it comes up once in seven groups, so the grey stays rare
+FLAG_BLOCKS = ("flag-a", "flag-b", "flag-c", "flag-a", "flag-b", "flag-c", "flag-d")
+
+
+def flag_at(tiles, x, y):
+    """The floor cell at map tile x, y: a 48x48 flag block picked per 3 by 3 tile group (any
+    block joins any other), then the cell's third of it."""
+    bx, by = x // 3, y // 3
+    h = (bx * 73856093 ^ by * 19349663 ^ (bx * by * 83492791)) & 0xFFFF
+    b = tiles[FLAG_BLOCKS[h % len(FLAG_BLOCKS)]]
+    cx, cy = (x % 3) * TS, (y % 3) * TS
+    return b[cy:cy + TS, cx:cx + TS]
 
 
 def shell(ground, exits):
@@ -91,7 +100,7 @@ def shell(ground, exits):
         return STRIPS.get(gx, "plain-0" if gx % 2 else "plain-1")
 
     tiles = seed.load()
-    out = seed.render(grid, face_at=face_at, floor_at=lambda x, y: flag_at(x + x0, y + y0),
+    out = seed.render(grid, face_at=face_at, floor_at=lambda x, y: flag_at(tiles, x + x0, y + y0),
                       door_at=lambda x, y: (x, y) in doors, tiles=tiles)
     return hand_caps(out, tiles)
 
@@ -146,7 +155,7 @@ def window_light(idx, tx, ty):
             if fade > 0.6 and (xx + yy) % 2:
                 continue
             i = idx[yy, xx]
-            if i and px.RAMP_OF[i] in ("stone", "cream", "wool"):
+            if i and px.RAMP_OF[i] in ("bark", "thatch", "timber", "cream"):
                 idx[yy, xx] = seed.step_up(i)
 
 
