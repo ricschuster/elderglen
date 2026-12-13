@@ -177,6 +177,40 @@ oak bed, cottage hearth, farmhouse table, rush chair, wool rug, cottage window, 
 `oriel-keepsake` (placeholder, never sold, story open in note 09), placed on fixed free tiles of the start room, or stashed
 if one does not fit. Existing saves are not changed.
 
+## Art plan: human country set (Claude, 2026-12-12)
+
+The first art set, by the flow in Proposed: reference look, one shape round for the whole set,
+then finish with a separate shape pass. Owner's rulings above stand; the sizes here are Claude's.
+
+- **View:** the game's three quarter top down view, light from the top left, as the decor (ID1 to
+  ID9) and the machines. Materials (ruling 5): pale and mid oak, rush seats, wool in muted
+  madder red, woad blue and undyed cream, glazed brown and green pottery, whitewashed plaster,
+  iron only for small fittings. Solid warm outline, rounded shading, deep colour (the
+  2026-12-08 hand pass rule).
+- **Picture size:** width is the turned footprint width times 16. Height is the footprint depth
+  times 16 plus how far the piece rises above its footprint, drawn to person height (human about
+  31 px): the bottom row of the picture is the bottom edge of the footprint. Sizes per turn 0:
+
+| Piece | Footprint | Picture (turn 0) | Turns drawn |
+| --- | --- | --- | --- |
+| rush chair, oak chair | 1x1 | 16x32 | 0, 1, 2 (3 is 1 mirrored) |
+| wooden stool | 1x1 | 16x32 | 0 |
+| farmhouse table | 2x2 | 32x48 | 0, 1 |
+| writing desk | 2x1 | 32x32 | 0, 1 (16x48) |
+| oak bed | 2x2 | 32x48 | 0, 1 |
+| wool rug, rag rug, reed mat | 4x3, 3x2, 2x1 | flat, the footprint exactly | 0, 1 |
+| rushlight stand, standing lamp | 1x1 | 16x32 | 0, plus lit |
+| oak shelf, bookshelf | 2x1 | 32x32, 32x48 | 0 |
+| clothes chest, pine wardrobe | 2x1 | 32x32, 32x48 | 0 |
+| pot of herbs | 1x1 | 16x32 | 0 |
+| cottage hearth | 2x1 | 32x48 | 0, plus lit |
+| cottage window, country painting, wall lamp | 1x1 on the back wall | 16x32 | 0, wall lamp plus lit |
+| Oriel's keepsake | 1x1 | 16x16 | 0 |
+
+- **Files:** sources in `art-source/furniture/human/<id>-<rot>.png` and `<id>-<rot>-lit.png`;
+  the export script packs them into `art/placed/furniture-<W>x<H>` sheets named `<id>-<rot>`.
+  A piece or turn with no picture keeps its F2 block, so art lands piece by piece.
+
 ## Open
 
 - Night indoors: built (note 131, N1 and N2); lamp and hearth glows show indoors.
