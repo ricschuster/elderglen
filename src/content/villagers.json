@@ -341,35 +341,35 @@
     },
     "spouse-bed": {
       "x": 48,
-      "y": 24
+      "y": 30
     },
     "spouse-kitchen": {
       "x": 25,
-      "y": 23
+      "y": 29
     },
     "spouse-room": {
       "x": 63,
-      "y": 27
+      "y": 33
     },
     "child-crib": {
       "x": 39,
-      "y": 14
+      "y": 18
     },
     "child-bed-1": {
       "x": 46,
-      "y": 14
+      "y": 18
     },
     "child-bed-2": {
       "x": 50,
-      "y": 14
+      "y": 18
     },
     "nursery-1": {
       "x": 43,
-      "y": 16
+      "y": 20
     },
     "nursery-2": {
       "x": 48,
-      "y": 16
+      "y": 20
     }
   },
   "idleKeys": [

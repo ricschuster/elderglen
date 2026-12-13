@@ -1,6 +1,6 @@
 import furnitureData from "../content/furniture.json";
 import type { Outcome } from "./actions";
-import { HOUSE_LAYOUT, isHouseMap, legacyHouseTile } from "./house";
+import { HOUSE_LAYOUT, houseTile5, isHouseMap, legacyHouseTile } from "./house";
 import type { FarmMap } from "./map";
 import { itemById } from "./items";
 import { peopleOf, type People } from "./look";
@@ -715,43 +715,35 @@ export function buyCatalogue(
   return true;
 }
 
+/** Tiles given in the layout 5 frame, moved to the current one. */
+const at5 = (...at: [number, number][]): [number, number][] =>
+  at.map(([x, y]) => [x, houseTile5(x, y).y]);
+
 /** Where each start slot's piece goes: the kind, and tiles to try in turn (note 130, ruling 9; note 133, ruling 4). */
-const START_SLOTS: { kind: string; at: [number, number][] }[] = [
-  { kind: "bed", at: [[38, 24]] },
-  { kind: "hearth", at: [[32, 24]] },
-  { kind: "table", at: [[34, 27]] },
+const startSlots = (): { kind: string; at: [number, number][] }[] => [
+  { kind: "bed", at: at5([38, 24]) },
+  { kind: "hearth", at: at5([32, 24]) },
+  { kind: "table", at: at5([34, 27]) },
   {
     kind: "chair",
-    at: [
-      [36, 27],
-      [33, 29],
-    ],
+    at: at5([36, 27], [33, 29]),
   },
   {
     kind: "rug",
-    at: [
-      [34, 28],
-      [35, 28],
-    ],
+    at: at5([34, 28], [35, 28]),
   },
-  { kind: "window", at: [[35, 23]] },
+  { kind: "window", at: at5([35, 23]) },
   {
     kind: "plant",
-    at: [
-      [40, 26],
-      [40, 27],
-    ],
+    at: at5([40, 26], [40, 27]),
   },
 ];
 
 /** Oriel's keepsake, the same for every people. */
-const START_KEEPSAKE = {
+const startKeepsake = () => ({
   id: "oriel-keepsake",
-  at: [
-    [40, 29],
-    [39, 30],
-  ] as [number, number][],
-};
+  at: at5([40, 29], [39, 30]),
+});
 
 /** The furniture style of a people: the halflings are the Brimmer style. */
 export const styleOfPeople = (p: People): FurnitureStyle =>
@@ -779,11 +771,11 @@ export function giveStartFurniture(
   mapId: string,
 ): void {
   const style = styleOfPeople(peopleOf(g.look.body));
-  const pieces = START_SLOTS.map((s) => ({
+  const pieces = startSlots().map((s) => ({
     id: startPiece(style, s.kind),
     at: s.at,
   }));
-  pieces.push(START_KEEPSAKE);
+  pieces.push(startKeepsake());
   for (const piece of pieces) {
     if (!piece.id) continue;
     const id = piece.id;

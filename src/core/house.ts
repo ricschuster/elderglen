@@ -36,10 +36,34 @@ export function houseVisibleTier(tier: number): number {
  * the map with the tier 2 band above, 22 rows, so everything moved down by
  * `TIER_2_BAND` (#286). 4 widens the map from 31 to 35 columns, so everything
  * moved right by `TIER_2_WIDEN` (the larger tier 2 kitchen and bedroom, note 68).
- * 5 is the final frame, 74 by 44, so everything moved by `HOUSE_SHIFT` (note 85).
+ * 5 is the frame of 74 by 44, so everything moved by `HOUSE_SHIFT` (note 85).
+ * 6 is the final frame, 74 by 52: two rows inserted above each floor band so every top wall is
+ * three rows (note 133 ruling 5), so everything moved down by `houseRowsAbove`.
  * See `legacyHouseTile`.
  */
-export const HOUSE_LAYOUT = 5;
+export const HOUSE_LAYOUT = 6;
+
+/** The layout 5 rows before which `HOUSE_INSERT_ROWS` empty rows were inserted for layout 6 (the attic, upper floor, ground floor and the south band). */
+export const HOUSE_INSERT_AT = [0, 11, 21, 32] as const;
+
+/** Rows inserted at each of `HOUSE_INSERT_AT` in layout 6 (`scripts/interiors/insert-house-rows.mjs`). */
+export const HOUSE_INSERT_ROWS = 2;
+
+/** Rows a layout 5 row `y` moves down by in layout 6: the inserted rows above it. */
+export function houseRowsAbove(y: number): number {
+  return HOUSE_INSERT_AT.filter((r) => r <= y).length * HOUSE_INSERT_ROWS;
+}
+
+/** A house tile of the layout 5 frame in the current frame. */
+export function houseTile5(x: number, y: number): { x: number; y: number } {
+  return { x, y: y + houseRowsAbove(y) };
+}
+
+/** A house tile in the local frame of layout 4 (before `HOUSE_SHIFT`) in the current frame. */
+export function houseFrame(x: number, y: number): readonly [number, number] {
+  const t = houseTile5(x + HOUSE_SHIFT.x, y + HOUSE_SHIFT.y);
+  return [t.x, t.y];
+}
 
 /** Tiles every house piece moved by in layout 5: right by x and down by y (note 85, "Frame and saves"). */
 export const HOUSE_SHIFT = { x: 20, y: 11 } as const;
@@ -56,7 +80,7 @@ export const TIER_2_BAND = 10;
  * map moves by the start room's offset, and a piece on the old tier 1 map
  * (`house-1`) moves down by the band and goes to the one house map. From
  * layout 2 the house pieces move down by the band. Every older layout then
- * moves right by the widening (layout 4), and every layout below 5 then moves by `HOUSE_SHIFT` (layout 5, current).
+ * moves right by the widening (layout 4), and every layout below 5 then moves by `HOUSE_SHIFT` (layout 5) and the inserted rows (layout 6, current).
  */
 export function legacyHouseTile(
   map: string,
@@ -65,6 +89,7 @@ export function legacyHouseTile(
   layout = 1,
 ): { map: string; x: number; y: number } {
   if (layout >= HOUSE_LAYOUT) return { map, x, y };
+  if (layout === 5) return { map, ...houseTile5(x, y) };
   let at = { map, x, y };
   if (layout === 1) {
     at =
@@ -73,7 +98,10 @@ export function legacyHouseTile(
         : { map: HOUSE_MAP, x, y: y + TIER_2_BAND };
   } else if (layout === 2) at = { map: HOUSE_MAP, x, y: y + TIER_2_BAND };
   if (layout < 4) at = { ...at, x: at.x + TIER_2_WIDEN };
-  return { ...at, x: at.x + HOUSE_SHIFT.x, y: at.y + HOUSE_SHIFT.y };
+  return {
+    ...at,
+    ...houseTile5(at.x + HOUSE_SHIFT.x, at.y + HOUSE_SHIFT.y),
+  };
 }
 
 /** True once the house has its cellar stairs: tier 3. */
