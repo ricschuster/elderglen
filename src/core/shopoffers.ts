@@ -162,7 +162,7 @@ export function shopBuy(
   const price = offerPrice(g, stock, id);
   const style = furnStyle(stock);
   if (style) {
-    if (n !== 1) return "She sells those one at a time.";
+    if (n !== 1) return "Those are sold one at a time.";
     if (id === catalogueItemOf(style))
       return (
         catalogueProblem(g, style) ??
