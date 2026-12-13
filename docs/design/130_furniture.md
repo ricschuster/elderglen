@@ -232,7 +232,7 @@ then finish with a separate shape pass. Owner's rulings above stand; the sizes h
   hand on the table and desk tops, a cast shadow under the desk paper, soft pillow surrounds and
   a stitched patch hem on both bed turns, turned bed headboard and foot board grain, braid,
   weave, fringe and reed flecks on the rugs and mat, hearth brick courses, small marks on the
-  chairs, stool, chest, wardrobe, shelves and pot).
+  chairs, stool, chest, wardrobe, shelves and pot); FAh2 softened the quilt patch band.
 
 ### The other four styles (Claude, 2026-12-12)
 
