@@ -240,6 +240,7 @@ table that does not turn 32x48. Each package also draws its style's older pieces
 - **Dwarf:** dressed grey and slate stone, smithed dark iron with brass rivets, square and
   exact, forge red glow, rune plates.
   FD first draw 2026-12-12; shape pass FDb done 2026-12-12.
+  Reviewer pass FDr done 2026-12-12.
 - **Wizard:** deep blue and violet cloth with stars, brass and glass, books, odd tilted shapes,
   a glass orb's soft cyan light.
   FW first draw 2026-12-12; shape pass FWb done 2026-12-12.
