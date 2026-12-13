@@ -188,6 +188,11 @@ import {
   type Exit,
   type TiledLayer,
 } from "../core/map";
+import {
+  composeShell,
+  type Shell,
+  wallpaperRect,
+} from "../core/interior-shell";
 import { counterShutLine, doorShopId, doorShutLine } from "../core/shophours";
 import { FURN_STAND_STOCK } from "../core/furniturecorners";
 
@@ -3907,12 +3912,23 @@ export class FarmScene extends Phaser.Scene {
     if (!json) return;
     const ts = this.map.tileSize;
     const holds = new Set(this.houseHoldsHere(this.mapId));
+    let shell: Shell | null | undefined;
     for (const room of DECOR_ROOMS) {
       const cover = this.state.decor.get(decorKey(this.mapId, room.id));
       const floor = decorById(cover.floor);
       const wall = decorById(cover.wallpaper);
       if (!floor && !wall) continue;
       const tiles = roomTiles(json, this.tier, room, holds);
+      // With the interior set drawn (note 133 I1e) the wallpaper covers the faces only,
+      // never the cap or the wall tops; I2 redraws both as faces and floors (ruling 2).
+      shell ??= this.textures.exists("int-human-rim")
+        ? composeShell(
+            json,
+            layersAtTier(json, this.tier, holds).filter(
+              (l) => l.type === "tilelayer",
+            ),
+          )
+        : null;
       for (const [def, cells] of [
         [floor, tiles.floor],
         [wall, tiles.wall],
@@ -3922,7 +3938,20 @@ export class FarmScene extends Phaser.Scene {
           Phaser.Display.Color.HexStringToColor(def.color).color,
           1,
         );
-        for (const c of cells) this.ground.fillRect(c.x * ts, c.y * ts, ts, ts);
+        for (const c of cells) {
+          if (!shell || cells === tiles.floor) {
+            this.ground.fillRect(c.x * ts, c.y * ts, ts, ts);
+            continue;
+          }
+          const r = wallpaperRect(shell.grid, c.x, c.y);
+          if (r)
+            this.ground.fillRect(
+              c.x * ts + r[0],
+              c.y * ts + r[1],
+              r[2] - r[0],
+              r[3] - r[1],
+            );
+        }
       }
     }
   }
