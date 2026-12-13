@@ -1,4 +1,7 @@
 {
   "cell": [32, 32],
-  "names": ["int-human-crib", "int-human-child-bed"]
+  "names": [
+    "int-human-crib",
+    "int-human-child-bed"
+  ]
 }

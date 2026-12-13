@@ -131,3 +131,10 @@ floors (ruling 2)".
   marker is named `chest-divorce`, which is the art key; pieces stand on row 31 and the game
   draws the ground shadow, as for the counter. Review: `art-source/build/review/i2c-fixtures.png`
   (`review_i2c.py`).
+- **I2c2 shape pass (2026-12-13):** crib and child bed redrawn in the oak bed's view (head at
+  the wall, foot at the bottom, filling the 32 by 32 cell, so they stand on both footprint rows
+  with no code change); the child bed has a blue and green patch quilt, the crib a hood, slatted
+  sides, a green blanket and rockers. The stove is a range with a black flue pipe up the wall
+  and a hob of two plates; fridge and chest get a bevel and brass highlight. The PNGs are now
+  the source (`human/hand_i2c2.py` is the record). Review:
+  `art-source/build/review/i2c2-before-after.png`.
