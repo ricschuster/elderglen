@@ -3,6 +3,8 @@
 import { holdsOf } from "../../src/core/worldflags";
 import { maps } from "../../src/content/maps";
 import { HOUSE_MAP, houseVisibleTier, isHouseMap } from "../../src/core/house";
+import { bedOf } from "../../src/core/homes";
+import { LOCAL_PLAYER } from "../../src/core/players";
 import { FarmMap } from "../../src/core/map";
 import {
   floorLayout,
@@ -102,7 +104,7 @@ export class Walker {
 
   constructor(private readonly g: GameState) {
     this.mapId = HOUSE_MAP;
-    this.pos = this.adjacentTo(this.map, bed(this.map));
+    this.pos = this.adjacentTo(this.map, bed(this.g));
   }
 
   private floorMaps = new Map<string, FarmMap>();
@@ -350,7 +352,17 @@ export class Walker {
     }
   }
 
-  /** Walk to a service tile (the shop counter, the bin, a bed) and face it. */
+  /** Walk next to the player's bed piece in the house (note 134). */
+  goToBed(): boolean {
+    try {
+      this.enter(HOUSE_MAP);
+    } catch {
+      return false;
+    }
+    return this.goNextTo(bed(this.g));
+  }
+
+  /** Walk to a service tile (the shop counter, the bin) and face it. */
   goToService(mapId: string, id: string): boolean {
     try {
       this.enter(mapId);
@@ -366,12 +378,11 @@ export class Walker {
   wake(): void {
     leaveArea(this.g);
     this.mapId = HOUSE_MAP;
-    this.pos = this.adjacentTo(this.map, bed(this.map));
+    this.pos = this.adjacentTo(this.map, bed(this.g));
   }
 }
 
-function bed(map: FarmMap): Spot {
-  const s = map.services.find((x) => x.kind === "bed");
-  if (!s) throw new Error("the house has no bed");
-  return s;
+/** The player's bed: the bed piece they wake on (note 134), or the no-bed fallback tile. */
+function bed(g: GameState): Spot {
+  return bedOf(g, LOCAL_PLAYER);
 }
