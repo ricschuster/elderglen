@@ -225,6 +225,9 @@ then finish with a separate shape pass. Owner's rulings above stand; the sizes h
 - **Files:** sources in `art-source/furniture/human/<id>-<rot>.png` and `<id>-<rot>-lit.png`;
   the export script packs them into `art/placed/furniture-<W>x<H>` sheets named `<id>-<rot>`.
   A piece or turn with no picture keeps its F2 block, so art lands piece by piece.
+  Human reviewer pass FAr done 2026-12-13 (`hand_far.py`: farmhouse table and writing desk tops
+  lifted to scrubbed pale oak seen from above, the table's double seams made single, the turned
+  oak bed redrawn by the turned bed rule as the reference for the Brimmer and elf beds).
 
 ### The other four styles (Claude, 2026-12-12)
 
