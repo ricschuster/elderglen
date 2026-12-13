@@ -69,6 +69,8 @@ wants the whole picture first (note 17), so this note sets the system before any
    traders, each at its own price (placeholders, note 07). This settles note 10's open
    "where each per-people catalogue comes from". Considered: by friendship mail, one
    catalogue with every style.
+   **Amended 2026-12-13:** the general store sells the human country set, and each seller also
+   sells a few fixed pieces from a furniture corner (note 132).
 8. **All four uses (Stardew):** sit on seats; put an item on a table to show it (lifts note
    10's "later"); floor lamps light at night (about 6 tiles) and wall lamps (about 2) through
    the note 129 light map; fireplaces light and go out with Action, as campfires and braziers
@@ -261,7 +263,7 @@ table that does not turn 32x48. Each package also draws its style's older pieces
   Reviewer pass FEr done 2026-12-12.
   Hand draw round FEh done 2026-12-12 (bed and bench side turns redrawn as tops; potted fern
   leaflet pass left).
-  Leftovers FL done 2026-12-13 (`hand_fel.py`: fern leaflets placed along each frond, hand placed tassels on both leaf rugs).
+  Leftovers FL done 2026-12-13 (`hand_fel.py`: hand placed tassels on both leaf rugs; the fern redraw read worse in two tries and was put back, a follow-up).
 - **Dwarf:** dressed grey and slate stone, smithed dark iron with brass rivets, square and
   exact, forge red glow, rune plates.
   FD first draw 2026-12-12; shape pass FDb done 2026-12-12.
