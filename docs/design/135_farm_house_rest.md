@@ -220,3 +220,12 @@ floors (ruling 2)".
   from the flag blocks is a picker change, left); the two `stair-tread` rows share one piece, so
   the light to dark ramp repeats in each row rather than running unbroken. Review:
   `art-source/build/review/i2e2-before-after.png` and the refreshed `i2e-cellar.png`.
+- **I2f cellar casks (2026-12-13):** owner ruling: "Put casks into the cellar as Stardew does."
+  Stardew's cellar comes with 33 casks in 3 rows of 11 and has no cap (SC-144, saved Cask page),
+  ours has no cap either (note 24). `stockCellar` (`src/core/cask.ts`) stands 33 empty casks once
+  per save when the house reaches the cellar tier (`cellarStocked` in the save, absent in old
+  saves). Layout on the 19 by 17 cellar: x 4 to 14, rows y 7, 9 and 11, so a clear walking row
+  sits between each pair and the stairs entry (2, 3), the stair cells and columns 1 to 3 stay
+  open. Called from `advanceBuild`'s caller (`sleep.ts`), the debug tier steps, the multiplayer
+  state patches (tier, marriage and nursery raises) and on load, so an old save already at tier 3
+  gets them once. Casks the player picks up are not put back. Tests: `tests/cellar-casks.test.ts`.

@@ -1,7 +1,7 @@
 import type { Outcome } from "./actions";
 import { categoryOf, type ArtisanCategory } from "./artisan";
 import { isFarmMap } from "./farmtypes";
-import { CELLAR_MAP } from "./house";
+import { CELLAR_MAP, houseHasCellar } from "./house";
 import { itemById } from "./items";
 import type { FarmMap } from "./map";
 import { isClear } from "./actions";
@@ -22,8 +22,27 @@ export const CASK = "cask";
 /*
  * There is no cap on the number of casks: floor space is the limit, as in
  * Stardew (its cellar comes with 33 but takes up to 125 with paths left, saved
- * Cask page, read 2026-11-11, SC-144). Ours has 229 free tiles.
+ * Cask page, read 2026-11-11, SC-144). Ours comes with 33 too (`stockCellar`,
+ * owner 2026-12-13) and has 229 free tiles.
  */
+
+/** The cellar's own casks: 3 rows of 11, centred on the floor (x 4 to 14, rows 7, 9 and 11). */
+export const CELLAR_CASK_COLUMNS = 11;
+export const CELLAR_CASK_X0 = 4;
+export const CELLAR_CASK_ROWS = [7, 9, 11] as const;
+
+/**
+ * Stand the cellar's 33 empty casks, once per save (`cellarStocked`), when the
+ * house has its cellar. Skips a tile that already holds a cask. Safe to call
+ * on any path that raises the house tier and on load.
+ */
+export function stockCellar(g: GameState): void {
+  if (g.cellarStocked || !houseHasCellar(g.houseTier)) return;
+  g.cellarStocked = true;
+  for (const y of CELLAR_CASK_ROWS)
+    for (let i = 0; i < CELLAR_CASK_COLUMNS; i++)
+      g.casks.add({ x: CELLAR_CASK_X0 + i, y, map: CELLAR_MAP });
+}
 
 /**
  * Days in the cask before a good reaches silver and gold, counted from the day

@@ -32,7 +32,7 @@ import { TeaBushes, type PlacedTeaBush } from "./teabush";
 import { LIGHTNING_ROD } from "./lightning";
 import { Sprinklers, sprinklerById, type PlacedSprinkler } from "./sprinklers";
 import { QUALITIES, type Quality } from "./quality";
-import { Casks, caskTakes, type PlacedCask } from "./cask";
+import { Casks, caskTakes, stockCellar, type PlacedCask } from "./cask";
 import { Machines, type MachineJob, type PlacedMachine } from "./machines";
 import { FarmCave, type CaveSave } from "./cave";
 import { machineById } from "./processing";
@@ -194,6 +194,8 @@ export interface WorldState {
   greenhouse: Farm;
   /** The casks in the cellar (note 24). */
   casks: Casks;
+  /** The cellar has been given its 33 casks (`stockCellar`). */
+  cellarStocked: boolean;
   /** The machines on house and shed floors, by map and tile (owner 2026-11-25). */
   indoorMachines: Machines;
   /** The furnace the smith gives. */
@@ -350,6 +352,7 @@ export function newGame(
     placed: new PlacedStore(),
     machines: new Machines(),
     casks: new Casks(),
+    cellarStocked: false,
     indoorMachines: new Machines(),
     furnace: new Furnace(),
     bin: new ShippingBin(),
@@ -502,6 +505,8 @@ interface SaveData {
   greenhouse?: ReturnType<Farm["save"]>;
   /** Absent in saves made before casks. */
   casks?: PlacedCask[];
+  /** Absent in saves made before the cellar came with casks. */
+  cellarStocked?: boolean;
   /** Absent in saves made before machines could stand indoors. */
   indoorMachines?: PlacedMachine[];
   /** Absent in saves made before the mines. */
@@ -807,6 +812,7 @@ export function serialize(
       ]),
     ),
     casks: g.casks.save(),
+    cellarStocked: g.cellarStocked,
     indoorMachines: g.indoorMachines.save(),
     furnace: g.furnace.save(),
     bin: g.bin.save(),
@@ -1341,6 +1347,8 @@ export function deserialize(text: string): GameState | undefined {
     };
   if (isCount(raw.houseTier))
     g.houseTier = Math.min(Math.floor(raw.houseTier), MAX_HOUSE_TIER);
+  g.cellarStocked = raw.cellarStocked === true;
+  stockCellar(g);
   g.houseRenos = validRenos(
     g.houseTier,
     Array.isArray(raw.houseRenos) ? raw.houseRenos : [],

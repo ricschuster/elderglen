@@ -1,5 +1,6 @@
 import { DAYS_PER_SEASON, SEASONS, type Season } from "./calendar";
 import { DAY_START } from "./clock";
+import { stockCellar } from "./cask";
 import { giveItem } from "./debug";
 import { allItems, itemById } from "./items";
 import { BUILT_FLOORS, minesOpen } from "./mines";
@@ -260,7 +261,10 @@ export function applyStatePatch(g: GameState, p: StatePatch): PatchResult {
       p.houseTier > MAX_HOUSE_TIER
     )
       problems.push(`bad houseTier ${p.houseTier}`);
-    else g.houseTier = Math.max(g.houseTier, p.houseTier);
+    else {
+      g.houseTier = Math.max(g.houseTier, p.houseTier);
+      stockCellar(g);
+    }
   }
 
   if (p.minesDeepest !== undefined) {
@@ -373,6 +377,7 @@ function applyMarriage(
   const m = g.marriage;
   // The token needs the first house upgrade (courtship.ts), so a patched marriage has it too.
   g.houseTier = Math.max(g.houseTier, MARRIAGE_HOUSE_TIER);
+  stockCellar(g);
   if (!isCandidate(spouse) || m.stage !== "none") {
     problems.push(`marriage: cannot court ${spouse}`);
     return;
@@ -409,6 +414,7 @@ function applyMarriage(
   g.friendship.setSpouse(spouse);
   if (kids > 0) {
     g.houseTier = Math.max(g.houseTier, NURSERY_TIER);
+    stockCellar(g);
     for (let i = 0; i < kids; i++) m.addChild(today);
   }
 }

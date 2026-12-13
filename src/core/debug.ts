@@ -1,3 +1,4 @@
+import { stockCellar } from "./cask";
 import { MAX_HOUSE_TIER } from "./house";
 import { itemById } from "./items";
 import type { GameState } from "./save";
@@ -42,12 +43,14 @@ export function setWeather(g: GameState, weather: Weather): void {
 /** Move the house tier up or down, within range. Any build is left as is. */
 export function stepHouseTier(g: GameState, step: number): void {
   g.houseTier = Math.min(Math.max(g.houseTier + step, 0), MAX_HOUSE_TIER);
+  stockCellar(g);
 }
 
 /** Finish the carpenter's build now. Returns false if none was under way. */
 export function finishBuild(g: GameState): boolean {
   if (!g.houseBuild) return false;
   g.houseTier = g.houseBuild.tier;
+  stockCellar(g);
   g.houseBuild = undefined;
   return true;
 }
