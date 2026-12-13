@@ -34,8 +34,8 @@ fb.FAM.update({
     "N": (ramp("soil", 1, 4) + [("siding", 4)], 2),          # walnut
     "X": (ramp("gold", 0, 3), 1),                            # muted brass
     "M": (ramp("gold", 0, 3), 1),
-    "H": (ramp("gold", 1, 4), 2),                            # brass lit by an orb
-    "B": ([("post", 0), ("post", 1), ("post", 2)], 0),       # dark walnut shelf back
+    "U": (ramp("gold", 1, 4), 2),                            # brass lit by an orb (not H: h is glow)
+    "Z": ([("post", 0), ("post", 1), ("post", 2)], 0),       # dark walnut shelf back (not B: b is a star)
     "S": ([("stone", 1), ("wool", 1), ("wool", 2), ("wool", 3)], 2),   # warm dark stone
     "L": (ramp("leaf", 2, 6), 2),                            # glow-plant leaves
     "G": (ramp("crop", 1, 5), 1),
@@ -52,6 +52,8 @@ fb.KEY.update({
     "#": ("stone", 0), "`": ("trim", 1),
 })
 shade = fb.shade
+# a material letter must not share its capital with a direct colour (shade() folds case)
+assert not {k.upper() for k in fb.KEY if k.islower()} & set(fb.FAM), "letter clash"
 
 
 def star(g, x, y, k=3, arm=(1, 0)):
@@ -157,14 +159,15 @@ def hearth(lit):
     put(g, [(0, 20), (31, 20), (0, 21), (31, 21)], "O")
     fill(g, 1, 22, 30, 22, "O")
     # the brass hood: tapered, a rim band with rivets
-    hood = poly_mask(32, 48, [(11, 8), (20, 8), (26, 16), (26, 18), (5, 18), (5, 16)])
+    hood = poly_mask(32, 48, [(12, 8), (19, 8), (24, 16), (24, 18), (7, 18), (7, 16)])
     mask_draw(g, hood, "X")
-    for x in range(6, 26):
-        g[16][x] = "O" if x in (6, 25) else "M"
-        g[17][x] = "M"
-    put(g, [(8, 17), (12, 17), (16, 17), (20, 17), (24, 17)], "q")
+    for x in range(8, 24):
+        g[16][x] = "m"
+        g[17][x] = "m"
+    g[16][7] = g[16][24] = "O"
+    put(g, [(9, 17), (13, 17), (18, 17), (22, 17)], "q")
     for y in range(9, 16):                                  # a shadowed right flank
-        xr = 20 + (y - 8) * 6 // 8
+        xr = 19 + (y - 8) * 5 // 8
         put(g, [(xr - 1, y)], "x")
     # round pipe with two bands
     for y in range(0, 9):
@@ -172,14 +175,14 @@ def hearth(lit):
             g[y][x] = "O" if x in (13, 18) or y == 0 else "X"
     for y in (3, 7):
         for x in range(13, 19):
-            g[y][x] = "O" if x in (13, 18) else "M"
-    # mantel things: a small orb on a stand, two books, a candle
-    orb(g, 3.5, 15, 2.4, lit)
-    box(g, 2, 17, 5, 18, "M")
-    box(g, 26, 11, 28, 18, "R")
-    box(g, 28, 12, 30, 18, "T")
-    put(g, [(27, 13), (29, 14)], "b")
-    put(g, [(27, 16), (29, 16)], "b")
+            g[y][x] = "O" if x in (13, 18) else "m"
+    # mantel things: a small orb on a brass stand, a stack of books with one leaning
+    orb(g, 3.5, 13.5, 3.0, lit)
+    box(g, 1, 17, 6, 18, "M")
+    box(g, 26, 9, 28, 18, "R")
+    box(g, 29, 11, 31, 18, "T")
+    put(g, [(27, 12), (30, 14)], "b")
+    put(g, [(27, 15), (30, 16)], "~")
     # the hearth slab
     fill(g, 0, 44, 31, 44, "O")
     for y in range(45, 48):
@@ -193,7 +196,7 @@ def hearth(lit):
 # ---------------------------------------------------------------- wizard wall lamp, 16x32
 def wall_lamp(lit):
     g = canvas(16, 32)
-    b = "H" if lit else "X"
+    b = "U" if lit else "X"
     # backplate: a tall brass shield with a twinkle
     m = poly_mask(16, 32, [(5, 1), (10, 1), (11, 3), (11, 9), (8, 12), (7, 12), (4, 9), (4, 3)])
     mask_draw(g, m, b)
@@ -203,7 +206,7 @@ def wall_lamp(lit):
     for x, y in ((8, 12), (8, 13)):
         g[y][x] = b
     orb(g, 7.5, 18.5, 5.0, lit)
-    for x, y in ((2, 21), (13, 21), (3, 22), (12, 22)):      # brass claws
+    for x, y in ((3, 22), (12, 22)):                         # brass claws
         g[y][x] = b
     box(g, 3, 23, 12, 25, b)
     box(g, 6, 26, 9, 27, b)
@@ -332,7 +335,7 @@ def shelf():
         rows.append((x0, x1))
         for x in range(x0, x1 + 1):
             g[y][x] = "O" if x in (x0, x1) or y in (0, 47) else ("N" if x <= x0 + 2 or x >= x1 - 2
-                                                                 else "B")
+                                                                 else "Z")
         for x in (x0 + 3, x1 - 3):
             g[y][x] = "O" if y > 4 else g[y][x]
     for y in range(1, 5):                                     # the crest
@@ -377,7 +380,7 @@ def shelf():
     box(g, 12, 40, 14, 41, "M")
     put(g, [(18, 39), (22, 39)], "M")
     for y in range(37, 44):
-        if g[y][25] in "B`":
+        if g[y][25] in "Z`":
             pass
     return text(g)
 
