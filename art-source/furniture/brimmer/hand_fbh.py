@@ -33,7 +33,8 @@ After the list, an orphan sweep: a pixel a relative mark changed that touches no
 pixel is put back, unless an `m` or `p` op placed it (knots, tufts and stitches are meant to
 stand alone; a lone bit of a line is not).
 
-`--view` writes 8x crops to `FBH_VIEW` (default `art-source/build/review/fbh-crops`).
+`--fbh2` points `--view` and `--review` at the FBh2 pictures (`fbh2-crops`, `fbh2-room.png`,
+`fbh2-before-after.png`, FBh part 1 as the before row). `--view` writes 8x crops to `FBH_VIEW` (default `art-source/build/review/fbh-crops`).
 `--review` writes `art-source/build/review/fbh-room.png` (every piece and turn on the floor,
 unlit and lit, a human and a Brimmer) and `fbh-before-after.png` (3x, FBr above FBh).
 """
@@ -50,6 +51,7 @@ import hand_fbr as fbr  # noqa: E402
 from hand_fb import px  # noqa: E402
 
 FBR = "26b83996"  # the commit holding the FBr reviewer pass pictures
+FBH = "5b9ae40a"  # the commit holding the FBh part 1 pictures (the FBh2 before row)
 REVIEW_DIR = fbr.REVIEW_DIR
 VIEW = os.environ.get("FBH_VIEW", os.path.join(REVIEW_DIR, "fbh-crops"))
 INV = {v: k for k, v in px.INDEX_OF.items()}
@@ -71,8 +73,8 @@ MARKS = {
 }
 
 
-def fbr_pic(name):
-    old, fbr.FBB = fbr.FBB, FBR
+def fbr_pic(name, commit=FBR):
+    old, fbr.FBB = fbr.FBB, commit
     try:
         return fbr.fbb(name)
     finally:
@@ -138,8 +140,8 @@ class Pic:
     def op_flat(self, x0, y0, x1, y1, step, frm):
         frm = {int(v) for v in frm.split(",")}
         hit = []
-        for y in range(int(y0), int(y1) + 1):
-            for x in range(int(x0), int(x1) + 1):
+        for y in range(int(y0), min(int(y1), self.h - 1) + 1):
+            for x in range(int(x0), min(int(x1), self.w - 1) + 1):
                 r, s = self.rs(x, y)
                 if r in self.ramps and s in frm and self.inner(x, y):
                     hit.append((x, y, r))
@@ -193,6 +195,89 @@ class Pic:
                 if yy < self.h and self.a[yy, x] != 0 and self.rs(x, yy)[0] != "fruit" \
                         and (k == 0 or self.a[yy, x] != OUTLINE):
                     self.set(x, yy, r, s)
+
+    def op_block(self, name, x0, y0):
+        """Hand drawn rows from `BLOCKS`, one character a pixel (`.` leaves the pixel)."""
+        key, rows = BLOCKS[name]
+        for dy, row in enumerate(rows):
+            for dx, ch in enumerate(row):
+                if ch == ".":
+                    continue
+                x, y = int(x0) + dx, int(y0) + dy
+                if ch == " ":
+                    self.a[y, x] = 0
+                else:
+                    self.set(x, y, *key[ch])
+
+    def depth(self, geom, x, y):
+        """Depth in from the rug's edge and the arc length round it, for a round or oval rug."""
+        cx, cy = (self.w - 1) / 2, (self.h - 1) / 2
+        u, v = (x - cx, y - cy) if self.w >= self.h else (y - cy, x - cx)
+        A, B = max(self.w, self.h) / 2, min(self.w, self.h) / 2
+        if geom == "braid":
+            dist = np.hypot(u, v)
+            return B - dist, np.arctan2(v, u) * max(dist, 1)
+        rr = np.hypot(u / A, v / B)
+        return (1.0 - rr) * B, np.arctan2(v / B, u / A) * ((A + B) / 2 - (1.0 - rr) * B)
+
+    def op_coil(self, geom, d0, d1, r, lo, mid, hi, lay, phase):
+        """One coil of braid between depths D0 and D1: slanted strand marks along it, lit, body,
+        shade, three pixels a strand, leaning LAY (the next coil leans the other way), the
+        shade dropping a step on the coil's inner row where strands meet (the gap)."""
+        d0, d1, lo, mid, hi = float(d0), float(d1), int(lo), int(mid), int(hi)
+        lay, phase = float(lay), float(phase)
+        for y in range(self.h):
+            for x in range(self.w):
+                c = self.a[y, x]
+                if c in (0, OUTLINE) or (geom == "oval" and self.rs(x, y)[0] != r):
+                    continue
+                d, s = self.depth(geom, x, y)
+                if not d0 <= d < d1:
+                    continue
+                u = (d - d0) / (d1 - d0)
+                t = (s + lay * u * 2 + phase) % 3
+                st = hi if t < 1.1 else mid if t < 2.1 else lo
+                if st == lo and u > 0.62:
+                    st = lo - 1
+                self.set(x, y, r, st)
+
+    def op_dash(self, d, y, *spans):
+        """Hooked loops on row Y: short dashes X0-X1, each pixel moved D steps."""
+        for sp in spans:
+            a, b = (int(v) for v in sp.split("-"))
+            for x in range(a, b + 1):
+                self.shift(x, int(y), int(d), keep=True)
+
+    def op_dashv(self, d, x, *spans):
+        for sp in spans:
+            a, b = (int(v) for v in sp.split("-"))
+            for y in range(a, b + 1):
+                self.shift(int(x), y, int(d), keep=True)
+
+    def op_course(self, y, h, x, *bricks):
+        """A course of bricks from column X, row Y, H rows tall: each brick a width (its mortar
+        joint included) with an optional mark: `d` a darker brick, `l` a lighter one, `c` a
+        chipped top corner. Mortar under the course. Only roof and dirt pixels are touched."""
+        y, h, x = int(y), int(h), int(x)
+        steps = {2: (3, 1), 3: (3, 2, 1)}[h]
+
+        def put(xx, yy, r, st):
+            if 0 <= xx < self.w and 0 <= yy < self.h and self.rs(xx, yy)[0] in ("roof", "dirt"):
+                self.set(xx, yy, r, st)
+        for b in bricks:
+            w, mark = int(b.rstrip("dlc")), b.lstrip("0123456789")
+            k = -1 if "d" in mark else 1 if "l" in mark else 0
+            for dx in range(w):
+                for dy in range(h + 1):
+                    if dy == h:
+                        put(x + dx, y + dy, "dirt", 3 if dx < w - 1 else 2)
+                    elif dx == w - 1:
+                        put(x + dx, y + dy, "dirt", 2)
+                    else:
+                        put(x + dx, y + dy, "roof", max(1, steps[dy] + k))
+            if "c" in mark:
+                put(x + w - 2, y, "dirt", 3)
+            x += w
 
     def sweep(self):
         for (x, y), old in list(self.moved.items()):
@@ -349,9 +434,28 @@ line -1 34,29 33,31 32,33 32,35 30,38
 line 1 33,29 32,31 31,33 31,35 29,38
 """
 
+# the side turn's pillow end, drawn by hand (FBh2): two soft pillow lumps on the sheet, no
+# boxes round them; the sheet turned down over the quilt; a low frame under the near side
+_PIL = ["vwuuuuww", "vuWWWwuw", "uWWWwwvu", "uWWwwwvu", "uWwwwwvu", "uWwwvwvu", "uWwvvwvu",
+        "uWwwvwvu", "uWwwwwvu", "uWwwwwvu", "uWwwwvvu", "uwwwwvvO", "vuwwvvvO", "vuvvvvOw",
+        "vvOOOOvw"]
+_PIL2 = [_PIL[i] for i in (0, 1, 2, 5, 6, 7, 3, 4, 8, 9, 10, 11, 12, 13, 14)]
+_SHEET, _SHADOW = "vwwwwwwwWwu", "vwvvvvvwWwu"
+BED_KEY = {"O": ("timber", 0), "W": ("cream", 4), "w": ("cream", 3), "v": ("cream", 2),
+           "u": ("cream", 1), "F": ("fruit", 2), "f": ("fruit", 1), "r": ("paint", 2),
+           "q": ("paint", 1)}
+BLOCKS = {
+    "bed1-head": (BED_KEY, ["vvvvvvvvvWu", _SHEET] + [r + "Wwu" for r in _PIL] + [_SHADOW]
+                  + [_SHEET] * 3 + [r + "Wwu" for r in _PIL2] + [_SHADOW] + [_SHEET] * 5
+                  + ["vvvvvvvvWvu", "vvvvvvvvvvu", "uuuuuuuuuuu", "F" * 11]),
+    "bed1-foot": (BED_KEY, ["rO."] + ["rqO"] * 45),
+}
+
 # the side turn: the quilt's rows run down the bed (head on the left); squares of three to five
 # with seams that never line up, two folds across, the near edge rolled over the side
 BED_1 = """
+block bed1-head 6 15
+block bed1-foot 29 15
 patch 19 16 21 20 thatch
 patch 22 16 26 20 needle
 patch 19 21 23 24 paint
@@ -379,11 +483,177 @@ p 17 57 paint 3
 p 18 57 paint 2
 p 27 57 paint 1
 p 28 57 paint 1
+# the hem: a madder binding hanging below the frame, dipping twice
+p 17 61 paint 2
+p 18 61 paint 1
+p 19 61 paint 1
+p 20 61 paint 1
+p 21 61 paint 1
+p 22 61 paint 1
+p 23 61 paint 1
+p 24 61 paint 1
+p 25 61 paint 1
+p 26 61 paint 1
+p 27 61 paint 1
+p 28 61 paint 1
+p 29 61 paint 1
+p 30 61 paint 1
+p 17 62 timber 0
+p 18 62 timber 0
+p 19 62 timber 0
+p 20 62 timber 0
+p 21 62 timber 0
+p 22 62 timber 0
+p 23 62 timber 0
+p 24 62 timber 0
+p 25 62 timber 0
+p 30 62 timber 0
+p 18 62 paint 1
+p 19 62 paint 1
+p 20 62 paint 1
+p 22 62 paint 1
+p 23 62 paint 1
+p 18 63 timber 0
+p 19 63 timber 0
+p 20 63 timber 0
+p 22 63 timber 0
+p 23 63 timber 0
+p 31 61 timber 0
 on paint,thatch,needle,azure,cream
 line -1 19,27 22,28 26,30
 line 1 19,26 22,27 26,29
 line -1 19,45 23,44 26,43
 line 1 19,44 23,43 26,42
+"""
+
+# the braided rug: one braid coiled round, each coil its own strand colour, strand marks
+# leaning one way on a coil and the other on the next (FBh2, in place of the dithered rings)
+BRAID_RUG = """
+coil braid 1 4 paint 2 3 4 1 0
+coil braid 4 7 cream 1 2 3 -1 1
+coil braid 7 10 hair 1 2 3 1 0.5
+coil braid 10 13 thatch 3 4 5 -1 2
+coil braid 13 16 paint 2 3 4 1 1.5
+coil braid 16 19 needle 2 3 4 -1 0
+coil braid 19 22 cream 1 2 3 1 2.5
+coil braid 22 25 hair 2 3 4 -1 0
+"""
+
+# the burrow rug: the woad border plaited, the madder field hooked in rows of loops placed by
+# hand (FBh2, in place of the checker weave); the turn is the same list on its side
+BURROW_RUG = """
+coil oval 1.4 3.4 azure 1 2 3 1 0
+on fruit
+flat 0 0 47 47 2 1,2,3
+dash -1 5 14-15 18-20 24-25 29-31
+dash -1 7 8-9 12-14 17-18 22-24 28-29 33-35 38-39
+dash -1 9 6-8 11-12 15-17 30-31 35-37 40-41
+dash -1 11 5-6 9-11 14-15 33-34 37-39 42-43
+dash -1 13 4-5 8-9 12-13 35-37 40-41
+dash -1 15 5-7 10-11 37-38 41-43
+dash -1 17 4-5 8-10 36-38 41-42
+dash -1 19 5-6 9-10 13-14 34-35 38-40 43-44
+dash -1 21 6-8 11-12 16-17 31-33 36-37 40-41
+dash -1 23 8-9 12-14 18-19 23-25 28-29 33-34 38-39
+dash -1 25 11-12 15-17 21-22 26-28 32-33 36-37
+dash -1 27 16-18 22-23 28-30
+dash 1 6 10-10 25-25
+dash 1 12 7-7
+dash 1 20 39-39
+dash 1 24 20-20 30-30
+"""
+
+
+def on_side(ops):
+    """The same marks for the rug turned on its side: rows become columns."""
+    out = []
+    for ln in ops.strip().split("\n"):
+        p = ln.split()
+        if p[0] == "dash":
+            p[0] = "dashv"
+        elif p[0] == "flat":
+            p[1:5] = [p[2], p[1], p[4], p[3]]
+        out.append(" ".join(p))
+    return "\n".join(out)
+
+
+# the hearth: courses of hand laid bricks, each its own width, some darker, lighter or chipped,
+# courses two and three rows tall; the chimney plaster's specks cleared for a crack, trowel
+# sweeps and nicks (FBh2, in place of the even brick grid and the seed's specks)
+HEARTH = """
+course 20 2 2 5 4 6d 3 5 6c
+course 23 2 2 3 6 4l 5 6 5d
+course 26 3 2 6c 4 5 5d 4 5
+course 30 2 2 4 5d 3 6 4 7
+course 33 3 2 5 4l 6 4 5c 5
+course 37 2 2 3 6 5d 4 6 5
+course 40 2 2 6 4 5 3l 6 5
+on dirt
+flat 7 1 26 14 3 1,2
+line -1 22,2 21,4 22,6 21,7
+line 1 9,6 13,5
+line 1 16,9 20,8
+line 1 10,3 12,3
+m nick 12 11
+m nick 25 5
+m nick 18 3
+m nick 15 12
+"""
+
+# the burrow chair: grain on the back and rails, the seat cushion of odd sized patches
+CHAIR_0 = """
+patch 2 20 6 22 thatch
+patch 7 20 9 21 azure
+patch 10 20 13 22 needle
+patch 7 22 9 24 paint
+patch 2 23 6 24 cream
+patch 10 23 13 24 azure
+on hair
+line -1 4,15 4,17
+line -1 11,13 11,15
+line -1 6,13 8,13
+line -1 3,27 5,27
+p 10 26 hair 4
+"""
+
+CHAIR_1 = """
+patch 2 20 5 21 needle
+patch 6 20 9 22 thatch
+patch 2 22 5 24 paint
+patch 6 23 9 24 azure
+on hair
+line -1 10,14 10,17
+line -1 10,22 10,24
+line -1 3,27 5,27
+"""
+
+CHAIR_2 = """
+on hair
+line -1 6,18 6,20 7,22 7,24
+line -1 9,19 9,21 10,23
+line 1 5,19 5,22
+line -1 4,15 4,17
+line -1 11,13 11,15
+"""
+
+SHELF = """
+on hair
+line -1 3,15 7,15
+line -1 18,15 23,15
+m nick 12 15
+line -1 4,27 9,27
+line -1 20,27 26,27
+line -1 2,19 2,22
+line -1 29,19 29,23
+line 1 17,14 20,14
+"""
+
+PLANT = """
+on hair
+line -1 3,26 6,26 8,27 11,27
+line -1 5,25 8,25
+m knot-s 11 25
+line 1 9,26 12,26
 """
 
 LISTS = {
@@ -395,7 +665,21 @@ LISTS = {
     "armchair-2": ARMCHAIR_2,
     "quilt-bed-0": BED_0,
     "quilt-bed-1": BED_1,
+    "braided-rug-0": BRAID_RUG,
+    "braided-rug-1": BRAID_RUG.replace(" 1 0\n", " -1 0\n", 1),
+    "burrow-rug-0": BURROW_RUG,
+    "burrow-rug-1": on_side(BURROW_RUG),
+    "burrow-hearth-0": HEARTH,
+    "burrow-hearth-0-lit": HEARTH,
+    "burrow-chair-0": CHAIR_0,
+    "burrow-chair-1": CHAIR_1,
+    "burrow-chair-2": CHAIR_2,
+    "favour-shelf-0": SHELF,
+    "burrow-plant-0": PLANT,
 }
+FBH2 = ("quilt-bed-1", "braided-rug-0", "braided-rug-1", "burrow-rug-0", "burrow-rug-1",
+        "burrow-hearth-0", "burrow-hearth-0-lit", "burrow-chair-0", "burrow-chair-1",
+        "burrow-chair-2", "favour-shelf-0", "burrow-plant-0")
 
 
 def draw(name):
@@ -404,9 +688,10 @@ def draw(name):
     return pic.a
 
 
-def review(built):
-    """fbh-room.png and fbh-before-after.png, as FBr's (fbr.review) with the FBh names."""
-    names = list(LISTS)
+def review(built, tag="fbh", names=None, before_commit=FBR):
+    """<tag>-room.png and <tag>-before-after.png, as FBr's (fbr.review): FBh against FBr, or
+    with `--fbh2` the FBh2 pictures against FBh part 1."""
+    names = list(names or LISTS)
     unlit, lit = fb.room(built, False), fb.room(built, True)
     stand = list(fb.NAMES)
     half = len(stand) // 2 + 1
@@ -424,15 +709,15 @@ def review(built):
             out.alpha_composite(p, (x, y))
             x += p.width + pad
         y += max(p.height for p in r) + pad
-    out.save(os.path.join(REVIEW_DIR, "fbh-room.png"))
-    before = {n: fbr_pic(n) for n in fb.NAMES}
+    out.save(os.path.join(REVIEW_DIR, tag + "-room.png"))
+    before = {n: fbr_pic(n, before_commit) for n in names}
     wid = 6 + sum(built[n].shape[1] + 4 for n in ["armchair-0"] * 2 + names)
     strips = [fbr.floor_strip(before, names, wid), fbr.floor_strip(built, names, wid)]
     ba = Image.new("RGBA", (wid * 3 + 24, 96 * 6 + 36), (50, 46, 44, 255))
     ba.alpha_composite(fbr.big(strips[0], 3), (12, 12))
     ba.alpha_composite(fbr.big(strips[1], 3), (12, 24 + 288))
-    ba.save(os.path.join(REVIEW_DIR, "fbh-before-after.png"))
-    print("review", os.path.join(REVIEW_DIR, "fbh-room.png"), "and fbh-before-after.png")
+    ba.save(os.path.join(REVIEW_DIR, tag + "-before-after.png"))
+    print("review", os.path.join(REVIEW_DIR, tag + "-room.png"), "and the before-after")
 
 
 def main():
@@ -446,11 +731,16 @@ def main():
         px.write_indexed(a.astype(old.dtype), path)
         built[n] = a
     print("wrote", len(built))
+    two = "--fbh2" in sys.argv
     if "--view" in sys.argv:
-        fbr.VIEW = VIEW
+        fbr.VIEW = os.path.join(REVIEW_DIR, "fbh2-crops") if two else VIEW
         fbr.view(built)
     if "--review" in sys.argv:
-        review({n: px.read_indexed(os.path.join(HERE, n + ".png")) for n in fb.NAMES})
+        now = {n: px.read_indexed(os.path.join(HERE, n + ".png")) for n in fb.NAMES}
+        if two:
+            review(now, "fbh2", [n for n in FBH2 if not n.endswith("-lit")], FBH)
+        else:
+            review(now)
 
 
 if __name__ == "__main__":
