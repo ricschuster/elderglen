@@ -90,6 +90,7 @@ KEY = {
     "+": ("azure", 3), "?": ("azure", 4),     # sky in the panes
 }
 FLAME = set("&^*%$@")
+SHINE = set("HNXKV")  # wood, brass, copper and glass may take a second lit step
 
 
 def rows_of(rows):
@@ -155,6 +156,8 @@ def shade(grid, q=(7, 5, 0)):
                 t -= 1
             if right and not top and x1 > x0:
                 t -= 1
+            if up[y][x] not in SHINE:
+                t = min(t, base + 1)  # cloth, stone and leaves never go pale
             if ch.islower():
                 t -= 1
             a[y, x] = I(*steps[max(0, min(len(steps) - 1, t))])
@@ -733,13 +736,13 @@ HATLAMP = [
     "....OOXXXXOO....",  # 8 the brass cup
     "....OXXXXXXO....",
     ".....OOXXOO.....",
-    "......ONNO......",  # 11 the walnut pole
-    "..OOOOONNO......",  # 12 a green felt hat on the top peg
-    ".OGGGGONNOOOO...",
-    ".OGGGGONNOXXO...",  # 14 a brass peg
-    ".ORRRRONNOOOO...",
-    "OGGGGGGONO......",
-    ".OOOOOOONO......",
+    "..OOO.ONNO......",  # 11 a green felt hat on the top peg
+    ".OGGGOONNO......",
+    "OGGGGGONNOOOO...",
+    "OGGgGGONNOXXO...",  # 14 a brass peg
+    "ORRRRRONNOOOO...",
+    "OGGGGGGGOO......",  # 16 its brim in front of the pole
+    ".OOOOOOOOO......",
     "......ONNO......",
     "......ONnO......",
     "......ONNOOOO...",
