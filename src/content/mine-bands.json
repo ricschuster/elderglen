@@ -3,6 +3,8 @@
   "bands": [
     {
       "name": "The Upper Galleries",
+      "light": [0.35, 0.28, 0.24],
+      "late": { "floors": [31, 39], "light": [0.08, 0.08, 0.1] },
       "floors": [1, 40],
       "ores": [
         { "kind": "copper", "share": 0.22 },
@@ -11,6 +13,8 @@
     },
     {
       "name": "The Cold Deeps",
+      "light": [0.8, 0.9, 1.0],
+      "late": { "floors": [71, 79], "light": [0.6, 0.7, 0.8] },
       "floors": [41, 80],
       "ores": [
         { "kind": "iron", "share": 0.22 },
@@ -19,6 +23,8 @@
     },
     {
       "name": "The Ember Deeps",
+      "light": [0.28, 0.12, 0.55],
+      "late": { "floors": [111, 119], "light": [0.38, 0.1, 0.2] },
       "floors": [81, 120],
       "ores": [
         { "kind": "gold", "share": 0.2 },

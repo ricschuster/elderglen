@@ -55,6 +55,8 @@ export const QUARTZ_SHARE = 0.06;
 /** The three bands of 40 floors and the ore nodes each one shows (placeholders, `mine-bands.json`). */
 export const BANDS = bandData.bands as {
   name: string;
+  light: [number, number, number];
+  late: { floors: [number, number]; light: [number, number, number] };
   floors: [number, number];
   ores: { kind: RockKind; share: number; fromFloor?: number }[];
 }[];

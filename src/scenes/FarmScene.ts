@@ -65,7 +65,7 @@ import { dateOf } from "../core/calendar";
 import {
   darknessIndoors,
   windowLight,
-  MINE_DEPTH,
+  POOL_WARM,
   NIGHT_MULT_INDOORS,
   nightDepth,
   lampsLit,
@@ -74,6 +74,7 @@ import {
   outdoorNightTint,
   rainLayers,
 } from "../core/clock";
+import { mineLight } from "../core/minelight";
 import { isRaining } from "../core/weather";
 import {
   festivalOfMap,
@@ -3910,9 +3911,9 @@ export class FarmScene extends Phaser.Scene {
           const t = Math.min(Math.max((r - 0.35) / 0.65, 0), 1);
           const v = 1 - t * t * (3 - 2 * t);
           const i = (y * n + x) * 4;
-          img.data[i] = 255 * v;
-          img.data[i + 1] = 245 * v;
-          img.data[i + 2] = 180 * v;
+          img.data[i] = POOL_WARM[0] * v;
+          img.data[i + 1] = POOL_WARM[1] * v;
+          img.data[i + 2] = POOL_WARM[2] * v;
           img.data[i + 3] = 255;
         }
       ctx.putImageData(img, 0, 0);
@@ -3928,9 +3929,9 @@ export class FarmScene extends Phaser.Scene {
         for (let x = 0; x < n; x++) {
           const d2 = (x + 0.5 - n / 2) ** 2 + (y + 0.5 - n / 2) ** 2;
           const i = (y * n + x) * 4;
-          img.data[i] = 255;
-          img.data[i + 1] = 225;
-          img.data[i + 2] = 160;
+          img.data[i] = POOL_WARM[0];
+          img.data[i + 1] = POOL_WARM[1];
+          img.data[i + 2] = POOL_WARM[2];
           img.data[i + 3] = 255 * Math.exp(-d2 / (2 * sigma * sigma));
         }
       ctx.putImageData(img, 0, 0);
@@ -3957,7 +3958,7 @@ export class FarmScene extends Phaser.Scene {
     const depth = outdoors
       ? nightDepth(season, clock.minutes)
       : this.floor !== undefined
-        ? MINE_DEPTH
+        ? 1
         : darknessIndoors(season, clock.minutes);
     this.drawRainCast(raining);
     const shaft = windowLight(season, clock.minutes);
@@ -3981,7 +3982,7 @@ export class FarmScene extends Phaser.Scene {
     const [r, g, b] = outdoors
       ? outdoorNightTint(depth, raining)
       : this.floor !== undefined
-        ? nightTint(depth)
+        ? mineLight(this.floor)
         : nightTint(depth, NIGHT_MULT_INDOORS);
     this.night.fill(
       (Math.round(255 * r) << 16) |
