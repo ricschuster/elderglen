@@ -5,7 +5,8 @@ import {
   houseHolds,
   houseSpouse,
   SPOUSE_HOLD,
-  HOUSE_SHIFT,
+  houseFrame,
+  houseTile5,
 } from "../src/core/house";
 import { layerBase, layerTier } from "../src/core/map";
 import { holdsOf } from "../src/core/worldflags";
@@ -49,8 +50,7 @@ describe("houseHolds with a spouse (note 85)", () => {
 });
 
 describe("spouse room and hall (note 85)", () => {
-  const at = (x: number, y: number) =>
-    [x + HOUSE_SHIFT.x, y + HOUSE_SHIFT.y] as const;
+  const at = houseFrame;
 
   it("is void and walled off without a spouse, at every tier", () => {
     for (const tier of [0, 1, 2]) {
@@ -124,8 +124,7 @@ describe("spouse room and hall (note 85)", () => {
 });
 
 describe("house fixtures (note 85)", () => {
-  const at = (x: number, y: number) =>
-    [x + HOUSE_SHIFT.x, y + HOUSE_SHIFT.y] as const;
+  const at = houseFrame;
   const kinds = (tier: number, h: ReadonlySet<string> = NONE) =>
     maps.marksWith("house", h, tier).fixtures.map((f) => f.kind);
 
@@ -157,9 +156,9 @@ describe("house fixtures (note 85)", () => {
     const m = house(1);
     expect(m.services.find((s) => s.kind === "cooking")).toMatchObject({
       x: 25,
-      y: 22,
+      y: houseTile5(25, 22).y,
     });
-    expect(walk(1, NONE, 25, 23)).toBe(true);
+    expect(walk(1, NONE, 25, houseTile5(25, 23).y)).toBe(true);
     expect(walk(1, NONE, ...at(6, 11))).toBe(true);
     expect(walk(1, NONE, ...at(9, 11))).toBe(true);
   });

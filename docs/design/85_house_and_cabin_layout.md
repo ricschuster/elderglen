@@ -344,12 +344,13 @@ it. Unbuilt space is black void and the camera is clamped to the built cells (no
 
 - **The shift** is a one-off script over `house.json`, as the #550 shift was:
   every tile and object moves by (20, 11). It is the last one, because the frame now
-  holds every Stardew room. (Superseded 2026-12-13: note 133 ruling 5 shifts the floor bands
-  once more for 3 row walls, `HOUSE_LAYOUT` 6.) This replaces the "one allowed break, and the last one"
+  holds every Stardew room. (Superseded 2026-12-13: note 133 ruling 5 inserts 2 rows above each floor band
+  for 3 row top walls, `HOUSE_LAYOUT` 6, map 74 by 52; a layout 5 tile moves down by `houseRowsAbove`.) This replaces the "one allowed break, and the last one"
   of #550 by one more break, to be done once and never again.
 - **Saves.** `HOUSE_LAYOUT` becomes 5. A layout 4 save moves every house piece
   (furniture and chests, map `house`) by (20, 11). Older layouts go through the
-  existing steps first, so one chain covers all of them.
+  existing steps first, so one chain covers all of them. `HOUSE_LAYOUT` 6 (note 133 ruling 5):
+  a layout 5 tile moves down by 2, 4, 6 or 8 rows (inserts before rows 0, 11, 21, 32).
 - **Camera bounds.** The loader already falls back to the box around the built
   cells when no `bounds` property exists. The new layers need no bounds properties,
   and the old ones (`bounds`, `bounds-t1`, `bounds-t2`) are removed or moved.

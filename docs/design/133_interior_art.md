@@ -136,12 +136,19 @@ Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
   Brimmer pieces are the first listed (round table, armchair, braided rug). A piece that does
   not stand goes to the stash as before; the keepsake is the same for all. Test:
   `tests/start-furniture.test.ts`.
-- **I0, the farm house top walls (2026-12-13), partly built:** `scripts/interiors/grow-top-walls.mjs
-  <mapId> [--rows 3] [--write]` grows each top wall run upward into empty cells of every ground
-  layer, the same tiles in the matching `collision*` layer. Measured on the house: every top wall
-  is 1 row, not 2, so three rows needs two added. Built: the dining reno (x4-19 and x0-3) and
-  the big corner reno (x68-73). Left at 1 row because a room, floor or the map edge sits right
-  above: base room x31-41 y23, tier 1 rooms x22-30 and x42-52 y21 and the spouse hall rooms
-  (x55-66 y21, x53-54 y26), all under the upper floor; the upper floor x20-54 y11 and the corner
-  reno x55-67 y11, under the attic and corner-big rooms; the attic x21-35 y0 and corner-big
-  x55-67 y0, at the top edge of the map. These need a shift or a taller map, still to decide.
+- **I0, the farm house top walls (2026-12-13), built, `HOUSE_LAYOUT` 6:** every room's top wall is
+  3 rows at every tier and in every renovation layer (`tests/house-top-walls.test.ts`).
+  `scripts/interiors/grow-top-walls.mjs <mapId> [--rows 3] [--write]` grows a top wall run
+  upward into empty cells (own layer and the always-on layers at or below its tier; a higher
+  tier or reno layer draws over the new wall as a doorway does). `scripts/interiors/insert-house-rows.mjs`
+  inserted 2 empty rows before layout 5 rows 0 (attic, corner-big), 11 (upper floor, corner reno),
+  21 (tier 1 rooms, spouse rooms, dining) and 32 (south room and cubby, under the base room's
+  bottom wall) in every tile and object layer, so the map is 74 by 52. A new row copies the
+  cell below it where wall meets wall, floor meets floor (stairs, doorways, with their `OPEN_TILE`
+  collision) or a floor sits over a wall (the wall thickens downward, which is the upper floor's
+  bottom wall and the base room's bottom wall); the rest was void and grown. Consequences: stairs A, B and C
+  are now 5 rows long, the attic stair 4, the southern stair 4 and the corner stair 3; the
+  base room's top wall grew up into the rows under the tier 2 walls, drawn over by the tier 2
+  doorways. `legacyHouseTile` moves a layout 5 tile down by `houseRowsAbove`; the start
+  furniture, `defaultBed`, the divorce chest tile, `interiorSpots` in `villagers.json` and the
+  rects in `house-rooms.json` moved with it.

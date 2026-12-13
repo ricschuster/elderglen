@@ -7,6 +7,7 @@ import {
   RENOVATIONS,
   SPOUSE_HOLD,
   WAITING_ROOMS_LINE,
+  houseFrame,
   houseHolds,
   orderRenovation,
   refundRenovation,
@@ -26,7 +27,7 @@ import {
 } from "../src/core/save";
 
 const W = 74;
-const H = 44;
+const H = 52;
 const IDS = RENOVATIONS.map((r) => r.id);
 const house = (holds: string[], tier = 2) =>
   maps.getWith(HOUSE_MAP, new Set(holds), tier);
@@ -230,14 +231,14 @@ describe("renovation layers on the house map", () => {
     // Note 85: x 34 to 35, y 3 to 7, in the old frame, shifted by (20, 11).
     for (let y = 3; y <= 7; y++)
       for (const x of [34, 35])
-        expect(reach.has(`${x + 20},${y + 11}`)).toBe(true);
-    expect(m.isBlocked(54, 2 + 11)).toBe(true);
-    expect(m.isBlocked(54, 8 + 11)).toBe(true);
+        expect(reach.has(houseFrame(x, y).join(","))).toBe(true);
+    expect(m.isBlocked(...houseFrame(34, 2))).toBe(true);
+    expect(m.isBlocked(...houseFrame(34, 8))).toBe(true);
   });
 
   it("shows the corner stairs only with a spouse and the corner room", () => {
     const stairs = renoArea("corner");
-    const key = "60,21";
+    const key = "60,27";
     expect(stairs.has(key)).toBe(true);
     const open = (holds: string[]) => {
       const m = house(holds);
@@ -252,11 +253,11 @@ describe("renovation layers on the house map", () => {
     const bed = house(holdsFor(["open-bedroom"]));
     for (let y = 13; y <= 20; y++)
       for (let x = 21; x <= 23; x++)
-        expect(bed.isBlocked(x + 20, y + 11)).toBe(false);
+        expect(bed.isBlocked(...houseFrame(x, y))).toBe(false);
     const dining = house(holdsFor(["dining", "dining-open"]));
     const cut = house(holdsFor(["dining"]));
-    expect(dining.isBlocked(-1 + 20, 12 + 11)).toBe(false);
-    expect(cut.isBlocked(-1 + 20, 12 + 11)).toBe(true);
+    expect(dining.isBlocked(...houseFrame(-1, 12))).toBe(false);
+    expect(cut.isBlocked(...houseFrame(-1, 12))).toBe(true);
   });
 
   it("keeps the map problem-free with every condition true and false", () => {

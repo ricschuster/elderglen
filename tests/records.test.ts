@@ -64,8 +64,8 @@ describe("restart this day", () => {
       y: 61,
     });
     const night = restartDay(s)!;
-    expect(night.at).toEqual({ map: "house", x: 40, y: 31 });
-    expect(resumeAt(night)).toMatchObject({ map: "house", x: 40, y: 31 });
+    expect(night.at).toEqual({ map: "house", x: 40, y: 37 });
+    expect(resumeAt(night)).toMatchObject({ map: "house", x: 40, y: 37 });
     const old = gameOn(3, 100);
     expect(resumeAt(old)).toBeUndefined();
   });

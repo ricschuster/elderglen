@@ -257,7 +257,7 @@ describe("the spouse's evening walk", () => {
       const leg = legTo(dw, i);
       expect(leg, `${weather}: leg to the room`).not.toBeNull();
       const last = leg!.steps[leg!.steps.length - 1]!;
-      expect([last.map, last.x, last.y]).toEqual([HOUSE_MAP, 63, 27]);
+      expect([last.map, last.x, last.y]).toEqual([HOUSE_MAP, 63, 33]);
     }
   });
 });

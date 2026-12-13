@@ -87,43 +87,43 @@ describe("renovation zones", () => {
 
   it("exist only while their renovation is built", () => {
     const s = g();
-    expect(roomAt(2, 28, 5, zoneHolds(s))).toBeUndefined();
+    expect(roomAt(2, 28, 7, zoneHolds(s))).toBeUndefined();
     s.houseRenos = ["attic"];
-    expect(roomAt(2, 28, 5, zoneHolds(s))?.id).toBe("attic");
+    expect(roomAt(2, 28, 7, zoneHolds(s))?.id).toBe("attic");
     s.houseRenos = [];
-    expect(roomAt(2, 28, 5, zoneHolds(s))).toBeUndefined();
+    expect(roomAt(2, 28, 7, zoneHolds(s))).toBeUndefined();
   });
 
   it("need the house tier", () => {
     const s = g();
     s.houseRenos = ["cubby"];
     s.houseTier = 1;
-    expect(roomAt(1, 38, 34, zoneHolds(s))).toBeUndefined();
+    expect(roomAt(1, 38, 42, zoneHolds(s))).toBeUndefined();
   });
 
   it("covers the spouse room only while married", () => {
     const s = g();
-    expect(roomAt(2, 60, 26, zoneHolds(s))).toBeUndefined();
+    expect(roomAt(2, 60, 32, zoneHolds(s))).toBeUndefined();
     s.flags = ["spouse"];
-    expect(roomAt(2, 60, 26, zoneHolds(s))?.id).toBe("spouse");
+    expect(roomAt(2, 60, 32, zoneHolds(s))?.id).toBe("spouse");
   });
 
   it("adds the corner room's wings only with the expansion", () => {
     const s = g();
     s.houseRenos = ["corner"];
-    expect(roomAt(2, 60, 5, zoneHolds(s))).toBeUndefined();
-    expect(roomAt(2, 60, 15, zoneHolds(s))?.id).toBe("corner");
+    expect(roomAt(2, 60, 7, zoneHolds(s))).toBeUndefined();
+    expect(roomAt(2, 60, 19, zoneHolds(s))?.id).toBe("corner");
     s.houseRenos = ["corner", "corner-big"];
-    expect(roomAt(2, 60, 5, zoneHolds(s))?.id).toBe("corner");
-    expect(roomAt(2, 70, 15, zoneHolds(s))?.id).toBe("corner");
+    expect(roomAt(2, 60, 7, zoneHolds(s))?.id).toBe("corner");
+    expect(roomAt(2, 70, 19, zoneHolds(s))?.id).toBe("corner");
   });
 
   it("applies a covering to a built renovation room, and refuses an unbuilt one", () => {
     const s = g();
     s.inventory.add("floor-slate");
-    expect(applyDecor(s, "house", 5, 26, "floor-slate").ok).toBe(false);
+    expect(applyDecor(s, "house", 5, 32, "floor-slate").ok).toBe(false);
     s.houseRenos = ["dining"];
-    expect(applyDecor(s, "house", 5, 26, "floor-slate").ok).toBe(true);
+    expect(applyDecor(s, "house", 5, 32, "floor-slate").ok).toBe(true);
     expect(s.decor.get("dining").floor).toBe("floor-slate");
   });
 
@@ -135,7 +135,7 @@ describe("renovation zones", () => {
     const s = g();
     s.houseRenos = ["open-bedroom"];
     s.inventory.add("wallpaper-moss");
-    expect(applyDecor(s, "house", 35, 26, "wallpaper-moss").ok).toBe(true);
+    expect(applyDecor(s, "house", 35, 32, "wallpaper-moss").ok).toBe(true);
     expect(s.decor.get("start").wallpaper).toBe("wallpaper-moss");
     expect(s.decor.get("bedroom").wallpaper).toBe("wallpaper-moss");
     expect(s.decor.get("kitchen").wallpaper).toBeUndefined();
@@ -156,8 +156,8 @@ describe("buying and applying", () => {
   it("covers the room under the faced tile and uses the item up", () => {
     const g = newGame();
     g.inventory.add("wallpaper-moss");
-    expect(roomAt(0, 35, 26)?.id).toBe("start");
-    expect(applyDecor(g, "house", 35, 26, "wallpaper-moss").ok).toBe(true);
+    expect(roomAt(0, 35, 32)?.id).toBe("start");
+    expect(applyDecor(g, "house", 35, 32, "wallpaper-moss").ok).toBe(true);
     expect(g.decor.get("start").wallpaper).toBe("wallpaper-moss");
     expect(g.inventory.count("wallpaper-moss")).toBe(0);
   });
@@ -168,7 +168,7 @@ describe("buying and applying", () => {
     g.inventory.add("floor-planks");
     g.inventory.add("floor-slate");
     for (const id of ["wallpaper-moss", "floor-planks", "floor-slate"])
-      applyDecor(g, "house", 35, 26, id);
+      applyDecor(g, "house", 35, 32, id);
     expect(g.decor.get("start")).toEqual({
       wallpaper: "wallpaper-moss",
       floor: "floor-slate",
@@ -178,11 +178,11 @@ describe("buying and applying", () => {
   it("refuses outside a built room, outside the house and without the item", () => {
     const g = newGame();
     g.inventory.add("floor-slate");
-    expect(applyDecor(g, "house", 23, 26, "floor-slate").ok).toBe(false);
-    expect(applyDecor(g, "farm", 35, 26, "floor-slate").ok).toBe(false);
-    expect(applyDecor(g, "house", 35, 26, "floor-planks").ok).toBe(false);
+    expect(applyDecor(g, "house", 23, 32, "floor-slate").ok).toBe(false);
+    expect(applyDecor(g, "farm", 35, 32, "floor-slate").ok).toBe(false);
+    expect(applyDecor(g, "house", 35, 32, "floor-planks").ok).toBe(false);
     g.houseTier = 1;
-    expect(applyDecor(g, "house", 23, 26, "floor-slate").ok).toBe(true);
+    expect(applyDecor(g, "house", 23, 32, "floor-slate").ok).toBe(true);
     expect(g.decor.get("kitchen").floor).toBe("floor-slate");
   });
 });
@@ -191,7 +191,7 @@ describe("saving", () => {
   it("round trips and loads old saves without the field", () => {
     const g = newGame();
     g.inventory.add("floor-slate");
-    applyDecor(g, "house", 35, 26, "floor-slate");
+    applyDecor(g, "house", 35, 32, "floor-slate");
     const back = deserialize(serialize(g));
     expect(back?.decor.get("start").floor).toBe("floor-slate");
     const raw = JSON.parse(serialize(g));
