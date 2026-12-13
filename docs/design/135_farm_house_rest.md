@@ -147,3 +147,21 @@ floors (ruling 2)".
   and a hob of two plates; fridge and chest get a bevel and brass highlight. The PNGs are now
   the source (`human/hand_i2c2.py` is the record). Review:
   `art-source/build/review/i2c2-before-after.png`.
+- **I2d1 coverings (2026-12-13):** the flat tint goes; wallpaper and flooring are drawn.
+  `decor.json` now holds 20 coverings (10 wallpapers, 10 floors) with a `people` and a
+  `seller`. Call: the four built ones count inside the 10 + 10 (linen and planks human, moss
+  elf, slate dwarf), keep their ids (saves hold them), are redrawn, and stay at the carpenter
+  (`seller: carpenter`); six new of each kind are added. The halfling pairs are the Brimmer
+  people's and there is no halfling corner (note 132), so the carpenter sells those four too;
+  the human, elf, wizard and dwarf corners each sell their own pieces beside their furniture
+  (`offerIds`, `offerPrice` and `shopBuy` in `core/shopoffers.ts`, 200g still a placeholder).
+  Art: `art-source/interiors/coverings/` (`seed_coverings.py`, refuses to overwrite;
+  `export_coverings.py`) gives `art/interiors/interior-wallpaper-16x48` (face strips, tile left
+  to right) and `interior-floor-48x48` (blocks, periodic so any joins any), keys `int-<id>`.
+  Renderer: `drawDecor()` composes the covered cells on one canvas texture (floor ninth by the
+  cell's place in its 3 by 3 group, wall strip row by `faceRow()` clipped to `wallpaperRect()`,
+  stairs left bare), rules in `core/coverings.ts`; the tint stays as the fallback when the
+  textures are missing. Seeds only (greens and the daisy orange read loud on the `home`
+  palette, the earth floor is pale, the iron plate floor greenish): I2d2 shape pass follows.
+  Known gap: a covered floor no longer shows the wall shade the bare flags carry (the tint
+  never did either). Review: `art-source/build/review/i2d-coverings.png`.
