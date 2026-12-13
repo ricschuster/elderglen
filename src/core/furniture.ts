@@ -3,6 +3,7 @@ import type { Outcome } from "./actions";
 import { HOUSE_LAYOUT, isHouseMap, legacyHouseTile } from "./house";
 import type { FarmMap } from "./map";
 import { itemById } from "./items";
+import { peopleOf, type People } from "./look";
 import type { Facing } from "./movement";
 import { splitQuality } from "./quality";
 import { isToolId } from "./toolitems";
@@ -714,54 +715,81 @@ export function buyCatalogue(
   return true;
 }
 
-/** Oriel's leftovers: the human country pieces a new game's cottage starts with, each with tiles to try in turn (note 130, ruling 9). */
-const START_SET: { id: string; at: [number, number][] }[] = [
-  { id: "oak-bed", at: [[38, 24]] },
-  { id: "cottage-hearth", at: [[32, 24]] },
-  { id: "farmhouse-table", at: [[34, 27]] },
+/** Where each start slot's piece goes: the kind, and tiles to try in turn (note 130, ruling 9; note 133, ruling 4). */
+const START_SLOTS: { kind: string; at: [number, number][] }[] = [
+  { kind: "bed", at: [[38, 24]] },
+  { kind: "hearth", at: [[32, 24]] },
+  { kind: "table", at: [[34, 27]] },
   {
-    id: "rush-chair",
+    kind: "chair",
     at: [
       [36, 27],
       [33, 29],
     ],
   },
   {
-    id: "wool-rug",
+    kind: "rug",
     at: [
       [34, 28],
       [35, 28],
     ],
   },
-  { id: "cottage-window", at: [[35, 23]] },
+  { kind: "window", at: [[35, 23]] },
   {
-    id: "pottery-plant",
+    kind: "plant",
     at: [
       [40, 26],
       [40, 27],
     ],
   },
-  {
-    id: "oriel-keepsake",
-    at: [
-      [40, 29],
-      [39, 30],
-    ],
-  },
 ];
 
-/** Stand Oriel's start set in the cottage; a piece that does not fit goes to the stash. Not for existing saves. */
+/** Oriel's keepsake, the same for every people. */
+const START_KEEPSAKE = {
+  id: "oriel-keepsake",
+  at: [
+    [40, 29],
+    [39, 30],
+  ] as [number, number][],
+};
+
+/** The furniture style of a people: the halflings are the Brimmer style. */
+export const styleOfPeople = (p: People): FurnitureStyle =>
+  p === "halfling" ? "brimmer" : p;
+
+/** The human start pieces Oriel always left (note 130, ruling 9): preferred where a style has two of a kind. */
+const START_PREFERRED = new Set(["rush-chair", "farmhouse-table", "wool-rug"]);
+
+/** The start piece of a kind in a style's core set: the preferred one, else the first in data order. */
+function startPiece(style: FurnitureStyle, kind: string): string | undefined {
+  // A wall piece belongs to the window slot only (the elf's hanging planter is not the plant).
+  const of = coreSet(style).filter(
+    (f) => f.kind === kind && !!f.wall === (kind === "window"),
+  );
+  return (of.find((f) => START_PREFERRED.has(f.id)) ?? of[0])?.id;
+}
+
+/**
+ * Stand the start set in the cottage, in the player's people's style (note 133, ruling 4); a piece
+ * that does not fit goes to the stash. Not for existing saves.
+ */
 export function giveStartFurniture(
   g: GameState,
   map: FarmMap,
   mapId: string,
 ): void {
-  for (const piece of START_SET) {
-    const spot = piece.at.find(([x, y]) =>
-      canStand(g, map, mapId, x, y, piece.id),
-    );
-    if (spot) g.furniture.add(mapId, spot[0], spot[1], piece.id, 0);
-    else g.furniture.stash.push(piece.id);
+  const style = styleOfPeople(peopleOf(g.look.body));
+  const pieces = START_SLOTS.map((s) => ({
+    id: startPiece(style, s.kind),
+    at: s.at,
+  }));
+  pieces.push(START_KEEPSAKE);
+  for (const piece of pieces) {
+    if (!piece.id) continue;
+    const id = piece.id;
+    const spot = piece.at.find(([x, y]) => canStand(g, map, mapId, x, y, id));
+    if (spot) g.furniture.add(mapId, spot[0], spot[1], id, 0);
+    else g.furniture.stash.push(id);
   }
 }
 

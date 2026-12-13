@@ -402,7 +402,7 @@ export function newGame(
     world,
     Object.getOwnPropertyDescriptors(localView(players)),
   );
-  // Oriel's leftovers furnish the cottage (note 130, ruling 9).
+  // The cottage starts furnished in the player's people's style, plus Oriel's keepsake (note 130, ruling 9; note 133, ruling 4).
   giveStartFurniture(
     world as unknown as GameState,
     maps.get(HOUSE_MAP),
