@@ -36,8 +36,8 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
     shell art (cob walls, beams, flagstone floor, hearth; note 41 ruling 3, note 85 plan) and how
     wallpaper and flooring sit on it; (2) the village interiors on the shared shells (note 58),
     by people style, from the checked layouts (note 86); (3) the furniture stands drawn as part of
-    each shop's interior. Design first: an interior art note (shell, wall height, per-people
-    materials, built-in fixtures, a farm house key frame).
+    each shop's interior. Note 133 (2026-12-13): 3 row top walls, wallpaper covers the whole
+    wall, warm near-black outside; build I0 (maps gain a row), I1 farm house key frame, I2 onwards.
 6. **Item icons by the new drawing rules (note 115).** Icons, machines, decor, fruit trees,
    young stages and all five furniture sets done and approved by 2026-12-13 (detail in
    `PRIORITIES_ARCHIVE.md`). Left: the owner's look at the in-game young trees; fruit tree sway;

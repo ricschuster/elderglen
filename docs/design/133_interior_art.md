@@ -1,0 +1,109 @@
+# 133 Interior art: the shells inside every building
+
+Status: owner rulings 2026-12-13 (three questions); the rest is Claude's proposal, not yet
+asked. Nothing here is built.
+
+Every interior is built as a shell with placeholder tiles (notes 58, 86). Its layout is
+checked, but it has no art: flat floor and wall colours, grey fixture blocks. The furniture
+(note 130, five sets approved 2026-12-13) now stands in rooms that have no walls of their
+own. The owner set the order on 2026-12-13 (PRIORITIES item 5b): the farm house inside first,
+then the village interiors on shared shells, then the furniture stands (note 132 S3) drawn as
+part of each shop's interior.
+
+This note settles what an interior is made of, so every building is drawn from one system.
+Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
+
+## What we have
+
+- **Layouts:** every interior plan is checked by the owner (note 86, 2026-11-11); the farm house
+  and its tiers, spouse room and renovations are in note 85 (one map, two floors, note 41
+  ruling 2). The maps are the source (ADR 0014).
+- **Tiles:** the placeholder tileset marks floor (3) and wall (7) in the `ground` layer, plus a
+  few fixture ids; fixtures (counters, shelves, beds, hearths) sit in `fixtures` layers.
+  `decor.ts` reads floor and wall tiles per room for wallpaper and flooring, now a flat tint.
+- **Wall height:** the village maps draw the top wall mostly 2 rows tall (measured
+  2026-12-13: about 70% of the wall runs above a floor in the general store, healer, burrow and
+  library are 2 rows), with 1 row walls on the sides and bottom.
+- **Night indoors** (note 131) is built: lamps and hearths light the room; window pictures wait
+  for this art.
+- **References:** the owner's 13 Stardew interior images (note 86 table) in
+  `docs/reference/stardew/`, and the farm house upgrade screenshot of 2026-12-12.
+
+## What Stardew shows (from the saved images, note 86 pattern 6)
+
+- The top wall is 2 to 3 rows, the side and bottom walls 1 tile; windows and pictures sit in
+  the top wall; the back row of floor holds shelves, a stove, a bed head or a hearth.
+- Outside the walls is black.
+- The wallpaper covers the top wall of a room, and the flooring its floor (from memory, the
+  farm house; to check against the owner's screenshots in the key frame round).
+
+## Proposed (Claude, not yet asked)
+
+1. **One shell set a people, shared across buildings** (note 41 ruling 3, note 126: the inside
+   follows the outside and its residents). A set is the top wall face (plain, with a beam or
+   trim, a window, a doorway), the wall caps for the sides and bottom, the corners, the floor
+   with its variants, and the door notch. The sets and their buildings:
+
+   | Set | Material, from its outside | Buildings |
+   | --- | --- | --- |
+   | Human cottage | Whitewashed cob, oak beams, flagstone | Farm house, guest cabin (note 110), fisher's hut and loft, farmstead keeper |
+   | Brimmer | Timber front rooms, earth and plaster burrow rooms, plank floors | General store, smithy, hatter, inn, sawmill, the three burrows |
+   | Elf | Pale grown timber, living wood ribs, leaf matting | Healer, elf's house |
+   | Dwarf | Dressed stone, carved lintels, stone flags | Library, forge hut |
+   | Wizard | Tower stone, curved walls, star tiles | Hermit's tower |
+   | Kingdom stone | Old dressed stone, heavy timber | Outpost and its rooms, the hall |
+
+   The barn, coop, greenhouse, cellar, mine room and quarry tent get their own small sets later,
+   in the order of payoff. Which set a building takes is checked against note 126 per building
+   in its batch.
+2. **Built-in fixtures are the building's, not furniture:** counters, shop shelves, the hearth,
+   the stove, stairs and the kitchen strip are drawn per set and placed on the map as now. The
+   furniture stands (note 132) are built-in fixtures of their shop.
+3. **Windows match the outside:** each top wall window sits where the outside picture has one,
+   in the set's style, with a night picture for note 131.
+4. **Art flow as for the furniture:** the owner's Stardew references first, then a key frame of
+   the farm house ground floor at tier 1 for the owner's look, then a shape pass, the reviewer
+   and a hand draw round. Every later set starts from that approved key frame.
+5. **Order:** (a) the farm house ground floor key frame; (b) the rest of the farm house: the
+   tier 2 upper floor, spouse room, renovations, the cellar; (c) the Brimmer set, which covers
+   eight buildings; (d) elf, dwarf, wizard and kingdom stone, each with its buildings, the
+   furniture stands drawn into the four shop corners; (e) the small sets.
+6. **Review images** show a human and a Brimmer in the room (rooms taller than a person), with
+   the approved furniture placed.
+
+## Owner rulings (2026-12-13)
+
+1. **The top wall is 3 rows (48 px) in every interior (Stardew, from memory, SC-250).** Rooms
+   read taller than a person, with windows, shelves and pictures above head height. Every
+   interior map gains a row on its top walls; the layouts stay as checked. Considered: keep the
+   built 2 rows, 3 rows in public rooms and 2 in small homes.
+2. **Wallpaper covers the whole wall face (Stardew, from memory, SC-250),** beams and trim
+   included; flooring covers the whole floor. The cob and beam wall is the farm house's own
+   wall until the player papers it, so the house starts as the outside (note 41 ruling 3) and
+   wallpaper is a real change of look. Considered: wallpaper between the beams, below a dado
+   rail only.
+3. **Outside the walls is a warm near-black** from our palette (a slight brown lean), so it sits
+   with the night colours and the oak and vellum UI. Considered: pure black (Stardew), the
+   building's outside drawn round the rooms as a cutaway.
+
+## Open
+
+- Proposed items 1 to 6 (shell sets and their buildings, built-in fixtures, windows, art flow,
+  order, review images): the owner's look at the key frame settles them.
+- How a wallpaper is drawn: one 16 by 48 strip repeated (Stardew, from memory, SC-250), or
+  wider repeats. Settled in I1.
+
+## Build plan
+
+- **I0, the maps:** add one row to every interior's top walls (ruling 1), all maps in one
+  package with the converter (`scripts/interiors/tmj-to-map.mjs`) or a script over the map
+  JSON; markers, fixtures, exits and saves (placed furniture, `decor` rooms) shift with it;
+  `tests/interior-reach.test.ts` and the contract checks pass. The farm house first, as its own
+  commit.
+- **I1, the farm house key frame:** the human cottage set (top wall, caps, corners, floor,
+  door notch, window, hearth, stove, stairs) for the tier 1 ground floor, with the approved
+  furniture placed; references first, shape pass, reviewer, hand draw round, owner's look.
+- **I2, the rest of the farm house:** tier 2 upper floor, spouse room, renovations, cellar;
+  wallpaper and flooring redrawn as wall faces and floors (ruling 2).
+- **I3 onwards, one set a package:** Brimmer, then elf, dwarf, wizard and kingdom stone with
+  the furniture stands (note 132 S3), then the small sets.
