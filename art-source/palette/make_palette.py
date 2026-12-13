@@ -215,6 +215,11 @@ RAMPS = [
     # light pink and a near white pink highlight. Hues 338 to 350 keep it rose, never lilac
     # (`root` leans violet) nor dusty (`linen`). Core, never in a variant.
     ("blossom", "p", [338, 344, 350], [56, 30, 10], [90, 98, 100]),
+    # VOID, letter u (note 133 ruling 3, I1): the warm near black outside an interior's walls,
+    # with a slight brown lean so it sits with the night colours and the oak and vellum UI.
+    # Its value sits under `olive` (9 against 12). Core, never in a variant: the void is the
+    # same in every region and season.
+    ("void", "u", [18], [52], [9]),
 ]
 
 # Palette variants (note 117, regional palettes): the same entries at the same indices, with
