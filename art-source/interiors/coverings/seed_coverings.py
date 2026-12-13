@@ -4,9 +4,9 @@ Wallpapers are 16 by 48 face strips (3 rows tall, tile left to right: wallpaper 
 face, never the cap, note 133). Floors are 48 by 48 blocks cut in ninths like the sandstone
 flags, and tile on every edge (every pattern is periodic, so any block joins any other). One
 indexed PNG each in this folder, named by decor id (`src/content/decor.json`). Structure pass
-from a seed only: a shape pass (I2d2) follows as its own package, after which the PNGs are the
-source and this seed is frozen (it refuses to overwrite, `--force` reseeds and loses the hand
-pass).
+from a seed only. The I2d2 shape pass (2026-12-13) has since redrawn the PNGs by hand: the PNGs
+in this folder are now the source and this seed is frozen (it refuses to overwrite; `--force`
+reseeds and loses the shape pass, so do not use it). The functions below are the I2d1 seed only.
 
     python3 art-source/interiors/coverings/seed_coverings.py
     python3 art-source/interiors/coverings/export_coverings.py   # into art/interiors/
@@ -25,7 +25,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "art-source", "tools"))
 import px  # noqa: E402
 
-FROZEN = False  # the seed refuses to overwrite PNGs that exist; --force reseeds and loses the hand pass
+FROZEN = True  # I2d2 done, the PNGs are the source; the seed refuses to overwrite PNGs that exist; --force reseeds and loses the hand pass
 
 
 def I(ramp, step):
