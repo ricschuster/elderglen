@@ -2,6 +2,7 @@
 // the occupant's carpenter orders and builds, and the per-player mailbox.
 import { describe, expect, it } from "vitest";
 import { maps } from "../src/content/maps";
+import { tileBlockedNoHorse } from "../src/core/blocking";
 import {
   CABIN_STYLES,
   cabinDoorTile,
@@ -21,6 +22,7 @@ import {
 } from "../src/core/cabinhome";
 import {
   bedOf,
+  wakeStand,
   defaultBed,
   homeData,
   homeDoor,
@@ -260,6 +262,45 @@ describe("beds", () => {
       x: bed!.x,
       y: bed!.y,
     });
+  });
+
+  it("the start bed stands in the south east corner by the old default bed tile of tier 0 (note 134)", () => {
+    const g = newGame();
+    const bed = bedsIn(g, "house")[0]!;
+    const d = defaultBed(0);
+    // The old tile is a one tile niche no 2x2 bed can cover, so the bed is the nearest that fits.
+    const near = bed.tiles.some(
+      (t) => Math.abs(t.x - d.x) <= 2 && Math.abs(t.y - d.y) <= 2,
+    );
+    expect(near).toBe(true);
+    expect(bedPromptAt(g, "house", bed.x, bed.y)).toBe(true);
+  });
+
+  it("the morning stands below the foot of the bed, a bed does not block, other pieces do", () => {
+    const g = newGame();
+    const bed = bedsIn(g, "house")[0]!;
+    const head = { x: bed.x, y: bed.y };
+    const foot = Math.max(...bed.tiles.map((t) => t.y));
+    expect(wakeStand(g, "house")).toEqual({
+      map: "house",
+      x: head.x,
+      y: foot + 1,
+    });
+    const w = {
+      state: g,
+      map: maps.get("house"),
+      mapId: "house",
+      festivalShut: () => false,
+    } as unknown as Parameters<typeof tileBlockedNoHorse>[0];
+    for (const t of bed.tiles)
+      expect(g.furniture.blocks("house", t.x, t.y)).toBe(true);
+    for (const t of bed.tiles)
+      expect(tileBlockedNoHorse(w, t.x, t.y)).toBe(false);
+    // Another piece still blocks.
+    const other = [...g.furniture.each("house")].find(
+      (f) => !f.id.includes("bed") && f.id.includes("table"),
+    )!;
+    expect(tileBlockedNoHorse(w, other.x, other.y)).toBe(true);
   });
 
   it("wakes in the bed slept in when it stands, else the bed nearest the door", () => {

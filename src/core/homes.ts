@@ -244,13 +244,63 @@ export function wakeSpot(
   return { map: homeMapId(d.owner), ...bedOf(g, d.owner, sleptAt) };
 }
 
+/**
+ * The tile a player stands on in the morning (note 134): below the foot of the bed whose head is at `spot`
+ * (bottom row plus one, the head column), or the head tile itself when that tile is blocked or `spot` is
+ * not a bed head (the no-bed default tile).
+ */
+export function standBelowBed(
+  g: GameState,
+  mapId: string,
+  spot: { x: number; y: number },
+): { x: number; y: number } {
+  const bed = bedsIn(g, mapId).find((b) => {
+    const h = bedHead(b);
+    return h.x === spot.x && h.y === spot.y;
+  });
+  const d = homeData(g, mapId);
+  if (!bed || !d) return { x: spot.x, y: spot.y };
+  const below = {
+    x: spot.x,
+    y: Math.max(...bed.tiles.map((t) => t.y)) + 1,
+  };
+  const holds = new Set(houseHolds(d.tier, false, validRenos(d.tier, d.renos)));
+  const map = maps.getWith(HOUSE_MAP, holds, houseVisibleTier(d.tier));
+  const blocked =
+    map.isBlocked(below.x, below.y) ||
+    !!map.serviceAt(below.x, below.y) ||
+    g.furniture.blocks(mapId, below.x, below.y);
+  return blocked ? { x: spot.x, y: spot.y } : below;
+}
+
+/** `wakeSpot` as the tile the player stands on in the morning: below the foot of the bed (note 134). */
+export function wakeStand(
+  g: GameState,
+  mapId: string,
+  sleptAt?: { x: number; y: number },
+): { map: string; x: number; y: number } | undefined {
+  const w = wakeSpot(g, mapId, sleptAt);
+  return w ? { map: w.map, ...standBelowBed(g, w.map, w) } : undefined;
+}
+
 /** Where a player wakes after passing out: their own home (note 110 rule 1). Undefined without one. */
 export function ownWakeSpot(
   g: GameState,
   key: PlayerId,
+  sleptAt?: { x: number; y: number },
 ): { map: string; x: number; y: number } | undefined {
   const map = ownHomeMap(g, key);
-  return map ? wakeSpot(g, map) : undefined;
+  return map ? wakeSpot(g, map, sleptAt) : undefined;
+}
+
+/** `ownWakeSpot` as the morning standing tile, below the foot of the bed (note 134). */
+export function ownWakeStand(
+  g: GameState,
+  key: PlayerId,
+  sleptAt?: { x: number; y: number },
+): { map: string; x: number; y: number } | undefined {
+  const map = ownHomeMap(g, key);
+  return map ? wakeStand(g, map, sleptAt) : undefined;
 }
 
 /**

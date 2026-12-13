@@ -1,4 +1,4 @@
-import { ownWakeSpot } from "./homes";
+import { ownWakeStand } from "./homes";
 import { LOCAL_PLAYER } from "./players";
 import {
   deserialize,
@@ -44,12 +44,16 @@ const done = (took: boolean): WriteResult =>
  * resume record is cleared only then too, so a failed night write never
  * leaves an old resume paired with a night that looks current.
  */
-export function saveNight(stores: SlotStores, g: GameState): WriteResult {
+export function saveNight(
+  stores: SlotStores,
+  g: GameState,
+  sleptAt?: { x: number; y: number },
+): WriteResult {
   const old = stores.night.read();
   // A save from a newer game is never overwritten by this older build.
   if (old !== null && isNewerSave(old)) return { ok: false, reason: "refused" };
   // The morning stands beside the bed slept in; Restart this day and Continue from the night record go there.
-  const at = ownWakeSpot(g, LOCAL_PLAYER);
+  const at = ownWakeStand(g, LOCAL_PLAYER, sleptAt);
   if (
     !stores.night.write(serialize(g, { kind: "night", ...(at ? { at } : {}) }))
   )

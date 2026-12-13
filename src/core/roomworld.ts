@@ -23,9 +23,9 @@ import {
   bedAt,
   homeData,
   homeMapId,
-  ownWakeSpot,
+  ownWakeStand,
+  wakeStand,
   spotPixels,
-  wakeSpot,
 } from "./homes";
 import { maps } from "../content/maps";
 import { HOME_PLACE_KINDS } from "./homeplace";
@@ -183,7 +183,7 @@ export class GameRoomWorld implements RoomWorld {
         return p !== "dropped" && p !== "asleep";
       },
       random: this.o.random,
-      home: (id) => ownWakeSpot(g, id),
+      home: (id) => ownWakeStand(g, id),
       place: (p) => this.placements.push(p),
       onHoleCatch: (id) => this.festival.iceCatch(id),
     });
@@ -290,7 +290,7 @@ export class GameRoomWorld implements RoomWorld {
 
   /** A joining or returning guest starts in their own cabin, by their bed (note 110). */
   startOf(id: PlayerId): { map: string; x: number; y: number } | undefined {
-    return id === LOCAL_PLAYER ? undefined : ownWakeSpot(this.g, id);
+    return id === LOCAL_PLAYER ? undefined : ownWakeStand(this.g, id);
   }
 
   takePlacements(): Placement[] {
@@ -302,7 +302,7 @@ export class GameRoomWorld implements RoomWorld {
     this.screens.release(id);
     this.tracker.drop(id);
     this.sleptIn.delete(id);
-    const home = ownWakeSpot(this.g, id);
+    const home = ownWakeStand(this.g, id);
     if (home) {
       const s = spotPixels(home);
       this.placements.push({ id, map: s.map, x: s.px, y: s.py });
@@ -659,10 +659,10 @@ export class GameRoomWorld implements RoomWorld {
       this.villagerMorning(id);
       if (this.tracker.presence(id) === "dropped") continue;
       const slept = this.sleptIn.get(id);
-      const own = ownWakeSpot(g, id);
+      const own = ownWakeStand(g, id);
       const spot =
         (!d.passOut.includes(id) && slept
-          ? wakeSpot(g, slept.map, slept.at)
+          ? wakeStand(g, slept.map, slept.at)
           : undefined) ?? own;
       if (!spot) continue;
       const s = spotPixels(spot);

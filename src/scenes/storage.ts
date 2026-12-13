@@ -122,9 +122,12 @@ export const tabGuard = new TabGuard(
 const BLOCKED: WriteResult = { ok: false, reason: "refused" };
 
 /** Write the night record (after sleeping, a new game, start over). */
-export function nightSave(g: GameState): WriteResult {
+export function nightSave(
+  g: GameState,
+  sleptAt?: { x: number; y: number },
+): WriteResult {
   if (tabGuard.blocked || isGuest()) return BLOCKED;
-  return noted(saveNight(browserStores(), g));
+  return noted(saveNight(browserStores(), g, sleptAt));
 }
 
 /** Write the resume record, with the player's tile where the farm gives one. */
