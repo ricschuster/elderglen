@@ -1122,26 +1122,6 @@
               "value": "from_house"
             }
           ]
-        },
-        {
-          "id": 75,
-          "name": "bed",
-          "class": "service",
-          "type": "service",
-          "x": 648,
-          "y": 576,
-          "width": 0,
-          "height": 0,
-          "point": true,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "bed"
-            }
-          ]
         }
       ]
     },
@@ -1155,26 +1135,6 @@
       "x": 0,
       "y": 0,
       "objects": [
-        {
-          "id": 76,
-          "name": "bed",
-          "class": "service",
-          "type": "service",
-          "x": 760,
-          "y": 472,
-          "width": 0,
-          "height": 0,
-          "point": true,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "kind",
-              "type": "string",
-              "value": "bed"
-            }
-          ]
-        },
         {
           "id": 90,
           "name": "stove",

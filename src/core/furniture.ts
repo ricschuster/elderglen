@@ -721,8 +721,9 @@ const at5 = (...at: [number, number][]): [number, number][] =>
 
 /** Where each start slot's piece goes: the kind, and tiles to try in turn (note 130, ruling 9; note 133, ruling 4). */
 const startSlots = (): { kind: string; at: [number, number][] }[] => [
-  // The bed covers the old tier 0 bed tile (note 134), with fallbacks that still cover or sit beside it.
-  { kind: "bed", at: at5([40, 30], [39, 30], [40, 29], [39, 29], [38, 24]) },
+  // The old tier 0 bed tile (40,37) sits in a one tile niche at the south wall, so no 2x2 bed can cover it
+  // (note 134 B2). The bed stands in the south east corner of the room beside it, with floor below its foot.
+  { kind: "bed", at: at5([38, 29], [38, 24]) },
   { kind: "hearth", at: at5([32, 24]) },
   { kind: "table", at: at5([34, 27]) },
   {
