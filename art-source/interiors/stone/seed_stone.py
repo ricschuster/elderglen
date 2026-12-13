@@ -10,8 +10,9 @@ cell, treads rising into the dark) and `stair-tread` (the wall rows below it).
     python3 art-source/interiors/stone/seed_stone.py          # seeds the PNGs once
     python3 art-source/interiors/stone/seed_stone.py --sheet  # the raw set sheet from the PNGs
 
-Frozen like the human seed: it refuses to overwrite the PNGs (a shape pass by a separate agent
-owns them after the first run); `--force` reseeds and loses the hand pass.
+Frozen like the human seed: the I2e2 shape pass (2026-12-13, `hand_i2e2.py`) has redrawn the flags,
+faces and stairs, so the PNGs are now the source. It refuses to overwrite them; `--force` reseeds and
+loses the shape pass, so do not use it. The functions below are the I2e seed only.
 """
 import os
 import sys
