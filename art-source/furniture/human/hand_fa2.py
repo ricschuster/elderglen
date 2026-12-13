@@ -4,13 +4,14 @@ pieces and Oriel's keepsake of the human country furniture style.
 Seed script in the ID5 method: one character per pixel in each GRID, `KEY` maps a character to
 a (ramp, step) of the home palette, '.' is index 0. '|' in a row is only a reading aid every 8
 pixels and is dropped. Rugs are woven, so their weave and braid are laid by rule over a hand
-drawn colour map. After the first write the PNGs are the source (the shape pass edits them).
+drawn colour map. Since the FA2b shape pass the PNGs are the source: the script refuses to
+overwrite an existing PNG unless given `--force`, and `--review` reads the PNGs on disk.
 
 Materials (note 130): mid oak on `siding`, pale pine on `thatch`, iron on `silver`, brass on
 `gold`, brown glaze on `hair`, green glaze on `crop`, whitewash on `limewash`, hearth stone on
 `wool`, madder wool on `fruit`, woad wool on `azure`, undyed wool and candles on `cream`.
 
-    python3 art-source/furniture/human/hand_fa2.py [--review]
+    python3 art-source/furniture/human/hand_fa2.py [--review] [--force]
 
 `--review` renders `art-source/build/review/fa2-room.png`.
 """
@@ -865,11 +866,18 @@ def review(built):
 
 
 def main():
-    built = pieces()
-    for n, a in built.items():
-        px.write_indexed(a, os.path.join(HERE, n + ".png"))
-    print("wrote", len(built))
+    names = list(pieces())
+    paths = {n: os.path.join(HERE, n + ".png") for n in names}
+    frozen = [n for n, p in paths.items() if os.path.exists(p)]
+    if frozen and "--force" not in sys.argv:
+        print("frozen: the PNGs are the source since the FA2b shape pass; not overwriting",
+              len(frozen), "pictures (--force redraws the seed)")
+    else:
+        for n, a in pieces().items():
+            px.write_indexed(a, paths[n])
+        print("wrote", len(names))
     if "--review" in sys.argv:
+        built = {n: px.read_indexed(p) for n, p in paths.items()}
         review(built)
         print("review", REVIEW)
 
