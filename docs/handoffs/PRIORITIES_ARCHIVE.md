@@ -662,3 +662,10 @@ Item 6: **Item icons by the new drawing rules (note 115, owner 2026-12-07).** Al
    lights. **Batch 5 done and approved 2026-12-11** (ID9, ID9b): bird house, doghouses, cat
    trees; all 25 standing decor finished. Next: plants (23), creatures (16), ponds (2); furniture
    (68) needs a design talk.
+
+Item 6 and 8 detail moved 2026-12-12h: plants (all six fruit trees approved 2026-12-11c, with
+`-summer` siblings for peach, pomegranate and orange; own bare winter trees FT7f to FT12, orange
+bare too; tea bush four stages TB1, one look all year; TS1 own sheets, season siblings, single
+fruits on the crown, wild trees' shadow). Young stages YT1 to YT7c own per species, one look all
+year, in game as YT8 with the summer palette every season. Night lights (note 129) left list
+before 2026-12-12h: mine darkness look (`MINE_DEPTH`), colour tuning, guests lighting fires.
