@@ -46,6 +46,12 @@
     "keep": true
   },
   {
+    "id": "anvil-table",
+    "name": "Anvil table",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "apple",
     "name": "Apple",
     "sellPrice": 100,
@@ -1355,6 +1361,12 @@
     "keep": true
   },
   {
+    "id": "favour-board",
+    "name": "Favour board",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "favour-shelf",
     "name": "Favour shelf",
     "sellPrice": 0,
@@ -1919,8 +1931,20 @@
     "sellPrice": 100
   },
   {
+    "id": "grown-arch",
+    "name": "Grown arch",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "grown-bed",
     "name": "Grown-timber bed",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "grown-bench",
+    "name": "Grown bench",
     "sellPrice": 0,
     "keep": true
   },
@@ -2230,6 +2254,12 @@
     "energy": 120
   },
   {
+    "id": "honey-oak-dresser",
+    "name": "Honey oak dresser",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "honeyed-milk",
     "name": "Honeyed milk",
     "sellPrice": 140,
@@ -2348,6 +2378,12 @@
     "id": "iron-bar",
     "name": "Iron bar",
     "sellPrice": 120
+  },
+  {
+    "id": "iron-bound-chest",
+    "name": "Iron-bound chest",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "iron-lamp-post",
@@ -2933,6 +2969,12 @@
     "sellPrice": 150
   },
   {
+    "id": "oak-settle",
+    "name": "Oak settle",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "oak-shelf",
     "name": "Oak shelf",
     "sellPrice": 0,
@@ -3053,8 +3095,20 @@
     "keep": true
   },
   {
+    "id": "orrery",
+    "name": "Orrery",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "padded-boots",
     "name": "Padded boots",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "painted-dresser",
+    "name": "Painted dresser",
     "sellPrice": 0,
     "keep": true
   },
@@ -3100,6 +3154,12 @@
     "name": "Parsnip seeds",
     "sellPrice": 10,
     "buyPrice": 20
+  },
+  {
+    "id": "patchwork-settee",
+    "name": "Patchwork settee",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "peach",
@@ -4081,6 +4141,12 @@
     "keep": true
   },
   {
+    "id": "spinning-wheel",
+    "name": "Spinning wheel",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "spiny-shrimp",
     "name": "Spiny Shrimp",
     "sellPrice": 100
@@ -4110,6 +4176,12 @@
     "id": "sprinkler",
     "name": "Sprinkler",
     "sellPrice": 100
+  },
+  {
+    "id": "star-chest",
+    "name": "Star chest",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "star-painting",
@@ -4158,6 +4230,12 @@
   {
     "id": "stone-bed",
     "name": "Stone-frame bed",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "stone-bench",
+    "name": "Stone bench",
     "sellPrice": 0,
     "keep": true
   },
@@ -4485,6 +4563,12 @@
     "sellPrice": 300
   },
   {
+    "id": "velvet-settee",
+    "name": "Velvet settee",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "violet-dye",
     "name": "Violet dye",
     "sellPrice": 120
@@ -4699,6 +4783,12 @@
   {
     "id": "worn-boots",
     "name": "Worn boots",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "woven-chest",
+    "name": "Woven chest",
     "sellPrice": 0,
     "keep": true
   },

@@ -106,6 +106,10 @@ const SERVICES: Record<string, string> = {
   "sewing-machine": "Sewing Machine",
   "dye-pots": "Dye Pots",
   "counter-outpost": "Post Counter",
+  "furn-stand-human": "Odette's Furniture Stand",
+  "furn-stand-elf": "Aurelle's Furniture Stand",
+  "furn-stand-dwarf": "Dunmar's Furniture Stand",
+  "furn-stand-wizard": "Rosmarin's Furniture Stand",
 };
 
 /** Festival map counters and villagers share kinds, so they are named by id. */

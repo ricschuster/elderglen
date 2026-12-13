@@ -2,6 +2,7 @@
 // one-at-a-time locks, and the "where the player stands" check. Held on the host, never saved.
 // Free of Phaser and the DOM.
 import { counterShutLine } from "./shophours";
+import { FURN_STAND_KINDS } from "./furniturecorners";
 import { maps } from "../content/maps";
 import { resolveMapId, farmMapOf, isFarmMap } from "./farmtypes";
 import { furnitureById } from "./furniture";
@@ -55,6 +56,7 @@ const SERVICES: Record<string, string[]> = {
     "hermit",
     "trader",
     "rain-seller",
+    ...FURN_STAND_KINDS,
   ],
   market: ["market-stall"],
   bin: ["bin", "ore-bin"],

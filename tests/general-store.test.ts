@@ -42,7 +42,10 @@ describe("the general store", () => {
   it("has a counter service on a solid tile with a shop kind", () => {
     const m = maps.get("general-store");
     expect(m.services.length).toBeGreaterThanOrEqual(2);
-    for (const s of m.services) {
+    // The furniture stand is the corner's own service (note 132 S2).
+    for (const s of m.services.filter(
+      (x) => !x.kind.startsWith("furn-stand"),
+    )) {
       expect(s.kind).toBe("shop");
       expect(m.isBlocked(s.x, s.y)).toBe(true);
     }

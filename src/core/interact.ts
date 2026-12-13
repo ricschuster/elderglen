@@ -73,6 +73,7 @@ import { sellerProblem } from "./courtship";
 import { herbStallProblem } from "./roomrewards";
 import { SHRINE_SERVICE } from "./shrine";
 import { counterShopId, counterShutLine } from "./shophours";
+import { furnStandStock } from "./furniturecorners";
 import { DYE_POTS_SERVICE, SEWING_SERVICE, tailoringLine } from "./tailoring";
 import { traderProblem } from "./trader";
 import { standInLine } from "./labels";
@@ -389,6 +390,8 @@ function serviceAction(
   }
   if (kind === "herb-stall")
     return gated(herbStallProblem(g), "shop", { stock: "herb" });
+  const corner = furnStandStock(kind);
+  if (corner) return open("shop", { stock: corner });
   if (kind === "fisher-shop") return open("shop", { stock: "fisher" });
   if (kind === "pin-stall") return open("shop", { stock: "pin" });
   if (kind === PIER_KEEPER_KIND) return { kind: "pier-keeper" };

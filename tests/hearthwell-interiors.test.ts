@@ -33,6 +33,11 @@ const REBUILT: Record<string, [number, number]> = {
   "fisher-hut": [12, 13],
   "fisher-loft": [11, 11],
 };
+const STANDS: Record<string, string> = {
+  "general-store": "furn-stand-human",
+  healer: "furn-stand-elf",
+  library: "furn-stand-dwarf",
+};
 const BURROWS = ["burrow-gardener", "burrow-retired", "burrow-young"];
 const ALL = [...Object.keys(SHOPS), "outpost", "outpost-rooms", ...BURROWS];
 
@@ -98,7 +103,10 @@ describe("the Hearthwell interiors", () => {
       const m = maps.get(id);
       // A wide counter has one service per tile it is served from (all the same kind).
       // The hatter also has the sewing machine and the dye pots (note 96).
-      const extra = id === "hatter" ? ["sewing-machine", "dye-pots"] : [];
+      // The store, healer and library also have a furniture stand (note 132).
+      const stand = STANDS[id];
+      const extra =
+        id === "hatter" ? ["sewing-machine", "dye-pots"] : stand ? [stand] : [];
       expect([...new Set(m.services.map((s) => s.kind))], id).toEqual([
         kind,
         ...extra,

@@ -1175,5 +1175,155 @@
     "kind": "lamp",
     "wall": true,
     "light": 2
+  },
+  {
+    "id": "patchwork-settee",
+    "name": "Patchwork settee",
+    "price": 1500,
+    "color": "#a8643c",
+    "seller": true,
+    "kind": "seat",
+    "size": [2, 1],
+    "turns": 2,
+    "style": "brimmer"
+  },
+  {
+    "id": "honey-oak-dresser",
+    "name": "Honey oak dresser",
+    "price": 3000,
+    "color": "#c8923c",
+    "seller": true,
+    "kind": "dresser",
+    "size": [2, 1],
+    "style": "brimmer"
+  },
+  {
+    "id": "favour-board",
+    "name": "Favour board",
+    "price": 5000,
+    "color": "#8a5a32",
+    "seller": true,
+    "kind": "deco",
+    "wall": true,
+    "style": "brimmer"
+  },
+  {
+    "id": "oak-settle",
+    "name": "Oak settle",
+    "price": 1500,
+    "color": "#8a5a32",
+    "seller": true,
+    "kind": "seat",
+    "size": [2, 1],
+    "turns": 2,
+    "style": "human"
+  },
+  {
+    "id": "painted-dresser",
+    "name": "Painted dresser",
+    "price": 3000,
+    "color": "#5a86a8",
+    "seller": true,
+    "kind": "dresser",
+    "size": [2, 1],
+    "style": "human"
+  },
+  {
+    "id": "spinning-wheel",
+    "name": "Spinning wheel",
+    "price": 5000,
+    "color": "#b88a58",
+    "seller": true,
+    "kind": "deco",
+    "style": "human"
+  },
+  {
+    "id": "grown-bench",
+    "name": "Grown bench",
+    "price": 1500,
+    "color": "#6f9a62",
+    "seller": true,
+    "kind": "seat",
+    "size": [2, 1],
+    "turns": 2,
+    "style": "elf"
+  },
+  {
+    "id": "woven-chest",
+    "name": "Woven chest",
+    "price": 3000,
+    "color": "#a8b878",
+    "seller": true,
+    "kind": "dresser",
+    "style": "elf"
+  },
+  {
+    "id": "grown-arch",
+    "name": "Grown arch",
+    "price": 5000,
+    "color": "#4f8a5a",
+    "seller": true,
+    "kind": "deco",
+    "size": [2, 1],
+    "style": "elf"
+  },
+  {
+    "id": "stone-bench",
+    "name": "Stone bench",
+    "price": 1500,
+    "color": "#8a8f98",
+    "seller": true,
+    "kind": "seat",
+    "size": [2, 1],
+    "turns": 2,
+    "style": "dwarf"
+  },
+  {
+    "id": "iron-bound-chest",
+    "name": "Iron-bound chest",
+    "price": 3000,
+    "color": "#5a5f68",
+    "seller": true,
+    "kind": "dresser",
+    "style": "dwarf"
+  },
+  {
+    "id": "anvil-table",
+    "name": "Anvil table",
+    "price": 5000,
+    "color": "#3a3e48",
+    "seller": true,
+    "kind": "deco",
+    "size": [2, 1],
+    "style": "dwarf"
+  },
+  {
+    "id": "velvet-settee",
+    "name": "Velvet settee",
+    "price": 1500,
+    "color": "#6a3a7a",
+    "seller": true,
+    "kind": "seat",
+    "size": [2, 1],
+    "turns": 2,
+    "style": "wizard"
+  },
+  {
+    "id": "star-chest",
+    "name": "Star chest",
+    "price": 3000,
+    "color": "#3a3a8a",
+    "seller": true,
+    "kind": "dresser",
+    "style": "wizard"
+  },
+  {
+    "id": "orrery",
+    "name": "Orrery",
+    "price": 5000,
+    "color": "#c8a84a",
+    "seller": true,
+    "kind": "deco",
+    "style": "wizard"
   }
 ]

@@ -73,7 +73,11 @@ describe("the Forest's farmstead, tower and camp (note 72, part 2)", () => {
     expect([...new Set(farmstead.services.map((s) => s.kind))]).toEqual([
       "keeper",
     ]);
-    expect([...new Set(tower.services.map((s) => s.kind))]).toEqual(["hermit"]);
+    // Besides the furniture stand in her corner (note 132 S2).
+    expect([...new Set(tower.services.map((s) => s.kind))]).toEqual([
+      "hermit",
+      "furn-stand-wizard",
+    ]);
     const fire = forest.services.find((s) => s.kind === "camp")!;
     expect(fire).toMatchObject({ x: 85, y: 83 });
     expect(forest.isBlocked(fire.x, fire.y)).toBe(true);

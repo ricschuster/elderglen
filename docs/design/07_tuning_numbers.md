@@ -927,7 +927,17 @@ Source: `src/content/furniture.json`, `src/core/furniture.ts`.
   tier 1; all four sit at the carpenter until each seller has a shop): Brimmer
   200,000g (the original), human country 100,000g (Outpost traders), elf
   150,000g (healer), dwarf 180,000g (librarian), wizard 250,000g (witch). The
-  daily pick now draws from every style's core pieces.
+  daily pick now draws from every style's core pieces. Note 132 moves the four
+  non-Brimmer catalogues to their sellers (furniture corners); the carpenter
+  keeps only the Brimmer one.
+- Fixed seller pieces (note 132 S1, placeholder blocks, field `seller: true`,
+  not in the daily pick or any catalogue): three per people, always in stock at
+  that seller. Bench or settee 1,500g, dresser or chest 3,000g, signature
+  piece 5,000g. Brimmer (carpenter): patchwork settee, honey oak dresser,
+  favour board. Human (Odette): oak settle, painted dresser, spinning wheel.
+  Elf (Aurelle): grown bench, woven chest, grown arch. Dwarf (Dunmar): stone
+  bench, iron-bound chest, anvil table. Wizard (Rosmarin): velvet settee, star
+  chest, orrery.
 
 ## Dehydrator (build 5, 2026-11-07, note 66, placeholders)
 
