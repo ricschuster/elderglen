@@ -11,6 +11,7 @@ import {
   sheetTextureKey,
   type Sheet,
 } from "./art-sheets";
+import { makeFurnitureIcons } from "./art";
 
 /**
  * The first scene (note 119 step 1): load the art sheets under `art/`,
@@ -33,6 +34,7 @@ export class BootScene extends Phaser.Scene {
 
   create(): void {
     registerSheets(this, this.sheets);
+    makeFurnitureIcons(this);
     // The hairstyles the villagers wear load on demand, then the game goes on.
     void hairSheets(villagerHairPairs())
       .then((extra) => {
