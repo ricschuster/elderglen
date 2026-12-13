@@ -37,6 +37,7 @@ import {
   takeFromTable,
 } from "./furniture";
 import { CELLAR_MAP, isHouseMap } from "./house";
+import { bedOwnerProblem } from "./homes";
 import {
   isHandLit,
   isLight,
@@ -136,6 +137,19 @@ export type UseIntent =
   | { kind: "report"; result: Outcome; bomb?: LitBomb }
   /** A tool or item worked the tile: `cue` is the sound, and the world's holds may have changed. */
   | { kind: "tool"; result: Outcome; cue?: string };
+
+/** Pick a furniture piece up, but a bed only by the one who lives in the home (note 134 ruling 3). */
+function pickUpBedChecked(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+): Outcome {
+  const why = bedOwnerProblem(g, g.players.localId, mapId, x, y);
+  return why === undefined
+    ? pickUpFurniture(g, mapId, x, y)
+    : { ok: false, reason: why };
+}
 
 const report = (result: Outcome, bomb?: LitBomb): UseIntent =>
   bomb ? { kind: "report", result, bomb } : { kind: "report", result };
@@ -264,7 +278,7 @@ function useOn(
       return report(placeFurniture(g, map, mapId, a.x, a.y, held.id, rot));
     }
     if (isLiftTool(held) && g.furniture.at(mapId, x, y))
-      return report(pickUpFurniture(g, mapId, x, y));
+      return report(pickUpBedChecked(g, mapId, x, y));
   }
   const treeBefore = g.trees.at(x, y)?.stump === false;
   const machineBefore = !!g.machines.at(x, y);
@@ -524,7 +538,7 @@ function actOn(
           return reported(put);
       }
     }
-    if (piece) return reported(pickUpFurniture(g, mapId, x, y));
+    if (piece) return reported(pickUpBedChecked(g, mapId, x, y));
   }
   const pond = isFarmMap(mapId) ? pondCovering(g, x, y) : undefined;
   if (pond) {

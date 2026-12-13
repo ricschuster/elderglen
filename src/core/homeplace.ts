@@ -28,7 +28,7 @@ import {
 import { isLight, lightAt, pickUpLight, placeLight } from "./lights";
 import type { FarmMap } from "./map";
 import type { Intent } from "./protocol";
-import { homeData } from "./homes";
+import { bedOwnerProblem, homeData } from "./homes";
 import { LOCAL_PLAYER, type PlayerId } from "./players";
 import type { GameState } from "./save";
 
@@ -67,7 +67,10 @@ export function applyHomePlace(
   if (!isTile(x) || !isTile(y)) return `bad ${intent.kind}`;
   const map = homeMapOf(g, mapId);
   if (!map) return "There is no home here.";
-  if (intent.kind === "home-pickup")
+  if (intent.kind === "home-pickup") {
+    // Only the one who lives here moves their bed (note 134 ruling 3).
+    const notYours = bedOwnerProblem(g, by, mapId, x, y);
+    if (notYours !== undefined) return notYours;
     return asPlayer(g, by, () => {
       // A light, then a chest (the host's rule: empty only), then a furniture piece.
       if (isLight(lightAt(g, mapId, x, y)?.id))
@@ -79,6 +82,7 @@ export function applyHomePlace(
       if (g.casks.at(x, y, mapId)) return outcome(handOnCask(g, x, y, mapId));
       return outcome(pickUpFurniture(g, mapId, x, y));
     });
+  }
   if (typeof item !== "string") return "bad home-place";
   return asPlayer(g, by, () => {
     if (decorById(item)) return outcome(applyDecor(g, mapId, x, y, item));
