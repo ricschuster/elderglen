@@ -239,6 +239,7 @@ then finish with a separate shape pass. Owner's rulings above stand; the sizes h
   a stitched patch hem on both bed turns, turned bed headboard and foot board grain, braid,
   weave, fringe and reed flecks on the rugs and mat, hearth brick courses, small marks on the
   chairs, stool, chest, wardrobe, shelves and pot); FAh2 softened the quilt patch band.
+  Leftovers FL done 2026-12-13 (`hand_fal.py`: the wool rug border's every-6-rows side dots laid again by hand).
 
 ### The other four styles (Claude, 2026-12-12)
 
@@ -260,6 +261,7 @@ table that does not turn 32x48. Each package also draws its style's older pieces
   Reviewer pass FEr done 2026-12-12.
   Hand draw round FEh done 2026-12-12 (bed and bench side turns redrawn as tops; potted fern
   leaflet pass left).
+  Leftovers FL done 2026-12-13 (`hand_fel.py`: fern leaflets placed along each frond, hand placed tassels on both leaf rugs).
 - **Dwarf:** dressed grey and slate stone, smithed dark iron with brass rivets, square and
   exact, forge red glow, rune plates.
   FD first draw 2026-12-12; shape pass FDb done 2026-12-12.
@@ -270,6 +272,7 @@ table that does not turn 32x48. Each package also draws its style's older pieces
   FW first draw 2026-12-12; shape pass FWb done 2026-12-12.
   Reviewer pass FWr done 2026-12-12.
   Hand draw round FWh done 2026-12-12.
+  Leftovers FL done 2026-12-13 (`hand_fwl.py`: pleats in the canopy valance and drape on both bed turns, books on the middle and bottom shelves).
 
 ## Open
 
