@@ -185,3 +185,13 @@ Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
     (bevel, a lit outer edge that reads); the cob lumps, the crack and the flake are seed
     marks; the posts and plate are straight bars (adze marks, a joint peg); the counter, sink
     and larder are blocks; the doorway's fade and the 3 row door channel.
+  - **I1b shape pass (2026-12-13):** the PNGs are now the source; `seed.py` is frozen
+    (`--force` reseeds, `--sheet` rebuilds `set-sheet.png` from the PNGs), and the key frame
+    reads the PNGs. Flags: hand drawn irregular stones of mixed sizes on warm grey `wool`,
+    joints wander and cross the tile edges at fixed points (rows 5 and 12, columns 4 and 11)
+    so any two flags join; the warm colour is two single sandstone flags (`flag-3`, `flag-4`).
+    Rim: a bevel in `cream` browns (lit outer edge, shaded inner lip, no violet), under the
+    furniture in value, a worn chip on the straight caps. Faces: soft lumps, one crack, a flake
+    showing cob and straw, a wavy worn foot; adze facets on plate and post, a peg at the joint.
+    Counter, sink, larder: worktop with nosing, framed panel doors, a stone basin with a rim,
+    a slatted larder, plinth shadow. Doorway: an oak sill, then a dithered step into the dark.
