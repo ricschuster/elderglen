@@ -5,9 +5,11 @@ floor, and a warm near black (`void` 0) outside the walls (note 133 rulings 1 to
 the structure pass from a seed: shapes, values and materials; a shape pass follows as its own
 package, after which the PNGs are the source and this seed is frozen.
 
-    python3 art-source/interiors/human/seed.py
+    python3 art-source/interiors/human/seed.py --sheet
 
-Writes the separate PNGs into this folder and `set-sheet.png` (the raw set, 1x).
+Frozen since the I1b shape pass (2026-12-13): the PNGs are the source. `--sheet` rebuilds
+`set-sheet.png` (the raw set, 1x) from them; `--force` reseeds every PNG and loses the hand
+pass. The functions stay importable: the key frame uses `render` for the rim rule.
 
 What the tiles are:
 
@@ -366,25 +368,32 @@ def distance(inside, reach):
 
 
 def rim_colour(d):
+    # I1b: a bevel in warm browns, under the furniture in value (no violet limewash steps)
     if d <= 1.0:
-        return L(2)  # the lip where the wall top drops to the room
+        return C(0)  # the lip where the wall top drops to the room, in shade
     if d <= 2.0:
-        return L(4)
+        return C(1)  # the inner bevel
     if d <= R - 1.5:
-        return L(5)
+        return C(2)
     if d <= R - 0.6:
-        return L(6)  # the outer edge catches the light
+        return C(3)  # the outer edge catches the light
     return O
 
 
-def render(grid, face_at=None, floor_at=None, door_at=None):
-    """The shell of a grid as palette indices: floors, faces, rims, void, contact shade."""
+def render(grid, face_at=None, floor_at=None, door_at=None, tiles=None):
+    """The shell of a grid as palette indices: floors, faces, rims, void, contact shade.
+    `tiles` (name to array, the hand drawn PNGs) replaces the seed's faces, flags and door."""
     h, w = len(grid), len(grid[0])
     k, inside, rimable, floorpx = masks(grid)
     out = np.full((h * TS, w * TS), VOID, np.uint8)
-    strips = {f: face(f) for f in FACES}
-    flags = [flag(v) for v in range(len(FLAGS))]
-    door = doorway()
+    if tiles:
+        strips = {f: tiles["face-" + f] for f in FACES}
+        flags = [tiles[f"flag-{v}"] for v in range(len(FLAGS))]
+        door = tiles["doorway"]
+    else:
+        strips = {f: face(f) for f in FACES}
+        flags = [flag(v) for v in range(len(FLAGS))]
+        door = doorway()
     for y in range(h):
         for x in range(w):
             sl = (slice(y * TS, y * TS + TS), slice(x * TS, x * TS + TS))
@@ -498,7 +507,22 @@ def sheet(tiles, gap=2):
     return out
 
 
+FROZEN = True  # I1b: the PNGs are the source now (the shape pass); --force reseeds
+
+
+def load():
+    """The hand drawn set: every tile PNG in this folder, by name."""
+    return {n: px.read_indexed(os.path.join(HERE, n + ".png")) for r in SHEET_ROWS for n in r}
+
+
 def main():
+    if "--sheet" in sys.argv:  # the set sheet from the PNGs, not from the seed
+        px.write_indexed(sheet(load()), os.path.join(HERE, "set-sheet.png"))
+        print("wrote set-sheet.png from the PNGs")
+        return
+    if FROZEN and "--force" not in sys.argv:
+        sys.exit("%s is frozen; the shape pass owns the pictures (use --force to reseed, "
+                 "--sheet to rebuild set-sheet.png from them)" % os.path.basename(__file__))
     tiles = build()
     for n, a in tiles.items():
         px.write_indexed(a, os.path.join(HERE, n + ".png"))

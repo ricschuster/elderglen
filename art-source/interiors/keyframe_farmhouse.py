@@ -90,8 +90,29 @@ def shell(ground, exits):
         gx = x + x0
         return STRIPS.get(gx, "plain-0" if gx % 2 else "plain-1")
 
-    return seed.render(grid, face_at=face_at, floor_at=lambda x, y: flag_at(x + x0, y + y0),
-                       door_at=lambda x, y: (x, y) in doors)
+    tiles = seed.load()
+    out = seed.render(grid, face_at=face_at, floor_at=lambda x, y: flag_at(x + x0, y + y0),
+                      door_at=lambda x, y: (x, y) in doors, tiles=tiles)
+    return hand_caps(out, tiles)
+
+
+def hand_caps(out, tiles):
+    """Swap in the hand drawn wall tops: a cell the rim rule drew exactly as the seed drew a
+    named piece takes that piece's PNG (overlays compare and paste their opaque pixels only).
+    Cells no named piece covers (thick walls) keep the rule."""
+    ref = seed.build()
+    names = list(seed.CAPS) + ["cap-top", "face-end-left", "face-end-right"]
+    for cy in range(out.shape[0] // TS):
+        for cx in range(out.shape[1] // TS):
+            cell = out[cy * TS:(cy + 1) * TS, cx * TS:(cx + 1) * TS]
+            for n in names:
+                m = ref[n] != 0
+                if np.array_equal(cell[m], ref[n][m]):
+                    hand = tiles[n]
+                    cell[m] = hand[m]
+                    if n in seed.CAPS:
+                        break
+    return out
 
 
 def defs():
@@ -125,7 +146,7 @@ def window_light(idx, tx, ty):
             if fade > 0.6 and (xx + yy) % 2:
                 continue
             i = idx[yy, xx]
-            if i and px.RAMP_OF[i] in ("stone", "cream"):
+            if i and px.RAMP_OF[i] in ("stone", "cream", "wool"):
                 idx[yy, xx] = seed.step_up(i)
 
 
@@ -141,7 +162,7 @@ def compose(style, base, fixtures, pal, fdefs):
     for name, tx, ty, tw in fixtures:
         art = FIXTURE_ART.get(name)
         if art:
-            im = Image.fromarray(px.to_rgba(seed.build()[art], pal), "RGBA")
+            im = Image.fromarray(px.to_rgba(seed.load()[art], pal), "RGBA")
             stand.append((im, (tx - x0) * TS, (ty + 1 - y0) * TS, True))
         else:  # no art yet (the TV and the built-in hearth): a dotted box
             bx, by = (tx - x0) * TS, (ty - y0) * TS
@@ -183,7 +204,7 @@ def main():
     base = shell(ground, exits)
     fdefs = defs()
     panels = [compose(s, base, fixtures, pal, fdefs) for s in ("human", "brimmer")]
-    tiles = seed.build()
+    tiles = seed.load()
     sh = Image.fromarray(px.to_rgba(seed.sheet(tiles), pal), "RGBA")
     sh = sh.resize((sh.width * 4, sh.height * 4), Image.NEAREST)
     pw, ph = panels[0].width * Z, panels[0].height * Z
