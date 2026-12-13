@@ -669,3 +669,10 @@ bare too; tea bush four stages TB1, one look all year; TS1 own sheets, season si
 fruits on the crown, wild trees' shadow). Young stages YT1 to YT7c own per species, one look all
 year, in game as YT8 with the summer palette every season. Night lights (note 129) left list
 before 2026-12-12h: mine darkness look (`MINE_DEPTH`), colour tuning, guests lighting fires.
+
+## Moved 2026-12-13c: item 6 built detail
+
+Item 6: **Item icons by the new drawing rules (note 115).** Every icon sheet, wear, rocks, small placed
+   things and all 17 tall machines done 2026-12-07 to 09; all 25 standing decor finished and
+   approved 2026-12-10 to 11 (ID1 to ID9b). **Plants** (note 115, "Plants round"): all six fruit
+   trees approved 2026-12-11c; own bare winter trees and the tea bush approved 2026-12-12; **all in game 2026-12-12b** (TS1). **Young stages (2026-12-12c, d):** all six in game (YT8). Left: the owner's look at the in-game young trees; fruit tree sway. Then creatures (16), ponds (2); **furniture (note 130):** system F1 to F5 built 2026-12-12f; **F6 core sets (55 placeholder pieces), five catalogues and Oriel's start set built 2026-12-12h.** **Art 2026-12-12i, j:** all five sets drawn and in game; human, Brimmer, dwarf and wizard shape passed. **2026-12-12k, 2026-12-13:** reviewer and hand draw rounds done for all five sets; Brimmer turned bed redrawn; square pieces stay one way (ruling 2 amended, F7). **All five sets approved by the owner 2026-12-13**; leftovers done (fern left). **Sellers (note 132):** S1 stocks and S2 corners built 2026-12-13b; ruling 5 (2026-12-13c): corners sell their own core set, the 15 fixed pieces dropped (S1b built); the stands (S3) are drawn inside the interiors pass (item 5b).
