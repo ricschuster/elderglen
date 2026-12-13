@@ -109,7 +109,24 @@ def shell(ground, exits):
 
     out = seed.render(grid, face_at=face_at, floor_at=floor_at,
                       door_at=lambda x, y: (x, y) in doors, tiles=tiles)
+    wear(out, tiles["wear"])
     return hand_caps(out, tiles)
+
+
+# Worn hollows (I1c hand round): map tile x, y and a pixel nudge. Inside the door, and in
+# front of the start hearth (2 tiles wide, so the hollow sits under its middle).
+WEAR = [(33, 37, 0, 0), (32, 31, 8, -2)]
+
+
+def wear(out, w):
+    """Lay the `wear` overlay on plain flag pixels only: joints and shade stay."""
+    x0, y0, _, _ = CROP
+    flat = {seed.I("bark", 5), seed.I("thatch", 5), seed.I("cream", 2)}
+    for tx, ty, dx, dy in WEAR:
+        ox, oy = (tx - x0) * TS + dx, (ty - y0) * TS + dy
+        for yy, xx in zip(*np.nonzero(w)):
+            if out[oy + yy, ox + xx] in flat:
+                out[oy + yy, ox + xx] = w[yy, xx]
 
 
 def hand_caps(out, tiles):

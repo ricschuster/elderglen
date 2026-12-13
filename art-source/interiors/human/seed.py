@@ -33,6 +33,8 @@ What the tiles are:
   picks a block per 3 by 3 cell group and the cell's third of it. (The seed's own 16x16
   `flag(v)` below is the I1 structure pass.)
 - `passage` (16x16, I1c): the floor of the door channel through the thick wall, flags in shade.
+- `wear` (16x16, an overlay, I1c): a worn hollow in the flags, laid by hand where feet
+  wear the floor (inside the door, before the hearth); only plain flag pixels take it.
 - `doorway` (16x16): the exit cell: the passage flags, an oak sill, then the step into the dark.
 - `stair-tread`, `stair-left`, `stair-right` (16x16): two oak treads a tile (nosing, the
   shadow under it, the riser); the side cells are cob dwarf walls with an oak stringer.
@@ -494,7 +496,7 @@ SHEET_ROWS = [
     ["cap-top", "cap-left", "cap-right", "cap-bottom", "corner-out-tl", "corner-out-tr",
      "corner-out-bl", "corner-out-br"],
     ["notch-left", "notch-right", "stub-top", "face-end-left", "face-end-right", "void"],
-    ["flag-a", "flag-b", "flag-c", "flag-d", "passage", "doorway"],
+    ["flag-a", "flag-b", "flag-c", "flag-d", "passage", "doorway", "wear"],
     ["stair-tread", "stair-left", "stair-right", "counter", "sink", "larder"],
 ]
 
