@@ -1,13 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
-  FURNITURE,
   catalogueItemOf,
-  catalogueStock,
-  dailyStock,
   furnitureById,
   furnitureProblem,
-  inDailyPool,
-  sellerPieces,
+  FURNITURE,
+  carpenterStock,
+  coreSet,
+  isCorePiece,
   type FurnitureStyle,
 } from "../src/core/furniture";
 import { newGame } from "../src/core/save";
@@ -24,28 +23,24 @@ const CORNERS: [ShopStock, FurnitureStyle][] = [
 ];
 
 describe("furniture sellers (note 132)", () => {
-  it("has three fixed pieces for each of the five peoples", () => {
-    for (const style of ["brimmer", "human", "elf", "dwarf", "wizard"] as const)
-      expect(sellerPieces(style)).toHaveLength(3);
-    expect(FURNITURE.filter((f) => f.seller)).toHaveLength(15);
+  it("has no fixed seller pieces left", () => {
+    expect(FURNITURE.some((f) => "seller" in f)).toBe(false);
   });
 
-  it("keeps fixed pieces out of the daily pool and every catalogue", () => {
-    for (const f of FURNITURE.filter((p) => p.seller)) {
-      expect(f.catalogue).toBeUndefined();
-      expect(inDailyPool(f)).toBe(false);
-      for (const s of ["brimmer", "human", "elf", "dwarf", "wizard"] as const)
-        expect(catalogueStock(s).some((c) => c.id === f.id)).toBe(false);
+  it.each(CORNERS)("%s core set is its style's core pieces", (_s, style) => {
+    const set = coreSet(style);
+    expect(set.length).toBeGreaterThan(0);
+    for (const f of set) {
+      expect(f.style).toBe(style);
+      expect(isCorePiece(f)).toBe(true);
     }
-    for (let day = 1; day < 60; day++)
-      expect(dailyStock(day).some((f) => f.seller)).toBe(false);
   });
 
   it.each(CORNERS)(
-    "%s offers its pieces, then the catalogue at tier 1",
+    "%s offers its core set, then the catalogue at tier 1",
     (stock, style) => {
       const g = newGame();
-      const pieces = sellerPieces(style).map((f) => f.id);
+      const pieces = coreSet(style).map((f) => f.id);
       expect(offerIds(g, stock)).toEqual(pieces);
       g.houseTier = 1;
       expect(offerIds(g, stock)).toEqual([...pieces, catalogueItemOf(style)]);
@@ -67,16 +62,17 @@ describe("furniture sellers (note 132)", () => {
     );
   });
 
-  it("sells a fixed piece for its price and refuses without money", () => {
+  it("sells a core piece at its price and refuses another style's", () => {
     const g = newGame();
-    const id = sellerPieces("elf")[0]!.id;
-    g.money = 100;
+    const id = coreSet("elf")[0]!.id;
+    const price = furnitureById(id)!.price;
+    g.money = price - 1;
     expect(shopBuy(g, "furn-elf", id, 1)).toBe("Not enough money.");
-    g.money = 5000;
+    g.money = price + 5000;
     expect(shopBuy(g, "furn-elf", id, 1)).toBeUndefined();
-    expect(g.money).toBe(5000 - furnitureById(id)!.price);
+    expect(g.money).toBe(5000);
     expect(g.inventory.count(id)).toBe(1);
-    expect(shopBuy(g, "furn-elf", sellerPieces("dwarf")[0]!.id, 1)).toBe(
+    expect(shopBuy(g, "furn-elf", coreSet("dwarf")[0]!.id, 1)).toBe(
       "That is not on sale here.",
     );
   });
@@ -108,11 +104,17 @@ describe("furniture sellers (note 132)", () => {
     expect(carp.inventory.count("furniture-catalogue")).toBe(1);
   });
 
-  it("the carpenter sells the Brimmer fixed pieces only", () => {
+  it("the carpenter lists the Brimmer core set once", () => {
     const g = newGame();
-    g.money = 100_000;
-    expect(furnitureProblem(g, "patchwork-settee")).toBeUndefined();
-    expect(furnitureProblem(g, "oak-settle")).toBe(
+    g.money = 1_000_000;
+    for (const day of [1, 2, 30]) {
+      const ids = carpenterStock(day).map((f) => f.id);
+      expect(new Set(ids).size).toBe(ids.length);
+      for (const f of coreSet("brimmer")) expect(ids).toContain(f.id);
+    }
+    const id = coreSet("brimmer")[0]!.id;
+    expect(furnitureProblem(g, id)).toBeUndefined();
+    expect(furnitureProblem(g, coreSet("elf")[0]!.id)).toBe(
       "The carpenter does not have that today.",
     );
   });

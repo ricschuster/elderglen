@@ -9,14 +9,12 @@ import {
 import { HARDWOOD } from "../core/items";
 import { DECOR, decorProblem } from "../core/decor";
 import {
-  sellerPieces,
   STYLE_NAMES,
   catalogueProblem,
   cataloguePrice,
-  dailyStock,
+  carpenterStock,
   type FurnitureStyle,
   furnitureProblem,
-  stationStock,
 } from "../core/furniture";
 import {
   HOUSE_UPGRADE_NAMES,
@@ -314,13 +312,8 @@ export class CarpenterScene extends Phaser.Scene {
         });
     }
     if (!h.build) {
-      const owned = dailyStock(g.day.clock.day);
-      // Today's furniture: a random pick that changes each day.
-      for (const f of [
-        ...stationStock(),
-        ...sellerPieces("brimmer"),
-        ...owned,
-      ]) {
+      // Stations, the Brimmer core set, then today's random pick.
+      for (const f of carpenterStock(g.day.clock.day)) {
         rows.push({
           label: f.name,
           detail: `${f.price}g${f.rug ? "  (rug)" : ""}`,

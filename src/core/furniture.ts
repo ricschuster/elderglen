@@ -31,8 +31,6 @@ export interface FurnitureDef {
   festival?: boolean;
   /** Sold only from the Furniture Catalogue (note 41), never in the daily pick. */
   catalogue?: boolean;
-  /** A fixed piece a people's seller always stocks (note 132): not in the daily pick and not in any catalogue. */
-  seller?: boolean;
   /** A crafting station: Action on it opens crafting with the chests beside it (note 34). Always sold, never in the daily pick. */
   station?: "workbench";
   /** The Furniture Catalogue itself: placed in the house, Action on it gives copies at 0g. Bought once, never listed. */
@@ -580,7 +578,6 @@ export const isCorePiece = (f: FurnitureDef): boolean =>
  */
 export const inDailyPool = (f: FurnitureDef): boolean =>
   !f.festival &&
-  !f.seller &&
   !f.station &&
   !f.catalogueBook &&
   !f.keepsake &&
@@ -599,9 +596,25 @@ export function dailyStock(day: number): FurnitureDef[] {
   return scored.slice(0, DAILY_STOCK).map((s) => s.f);
 }
 
-/** The fixed pieces a people's seller always stocks (note 132). */
-export const sellerPieces = (style: FurnitureStyle): FurnitureDef[] =>
-  FURNITURE.filter((f) => f.seller && f.style === style);
+/** A style's core set (note 130, ruling 6), which that people's seller always stocks (note 132, ruling 5). */
+export const coreSet = (style: FurnitureStyle): FurnitureDef[] =>
+  FURNITURE.filter(
+    (f) =>
+      f.style === style &&
+      isCorePiece(f) &&
+      !f.festival &&
+      !f.keepsake &&
+      !f.station &&
+      !f.catalogueBook,
+  );
+
+/** The carpenter's list for a day: stations, the Brimmer core set, then the daily pick without repeats. */
+export function carpenterStock(day: number): FurnitureDef[] {
+  const seen = new Set<string>();
+  return [...stationStock(), ...coreSet("brimmer"), ...dailyStock(day)].filter(
+    (f) => !seen.has(f.id) && !!seen.add(f.id),
+  );
+}
 
 /** Crafting stations the carpenter always sells, whatever the day. */
 export const stationStock = (): FurnitureDef[] =>
@@ -617,7 +630,6 @@ export const catalogueStock = (
   FURNITURE.filter(
     (f) =>
       !f.festival &&
-      !f.seller &&
       !f.station &&
       !f.catalogueBook &&
       !f.keepsake &&
@@ -755,11 +767,7 @@ export function giveStartFurniture(
 
 /** Why a piece cannot be bought today, or undefined if it can. */
 export function furnitureProblem(g: GameState, id: string): string | undefined {
-  const def = [
-    ...stationStock(),
-    ...dailyStock(g.day.clock.day),
-    ...sellerPieces("brimmer"),
-  ].find((f) => f.id === id);
+  const def = carpenterStock(g.day.clock.day).find((f) => f.id === id);
   if (!def) return "The carpenter does not have that today.";
   if (g.money < def.price) return `You need ${def.price - g.money}g more.`;
   if (g.inventory.room(id) < 1) return "Your pack is full.";

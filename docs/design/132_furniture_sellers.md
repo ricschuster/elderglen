@@ -87,7 +87,7 @@ The sellers, from note 130 ruling 7 with ruling 3 here:
 
 ## Built
 
-- **S1 (rules and data, 2026-12-13):** 15 fixed pieces are in `furniture.json` as placeholder
+- **S1 (rules and data, 2026-12-13; the fixed pieces were removed in S1b):** 15 fixed pieces were in `furniture.json` as placeholder
   blocks, three per style, marked `seller: true` (with `style` set, no `catalogue`). The flag
   keeps them out of `inDailyPool` and `catalogueStock`. `sellerPieces(style)` lists a style's
   three. `shopoffers.ts` has four new stocks, `furn-human`, `furn-elf`, `furn-dwarf` and
@@ -97,6 +97,11 @@ The sellers, from note 130 ruling 7 with ruling 3 here:
   placeholder rows, `carp-catalogue` accepts only `brimmer`, and the Brimmer fixed pieces join
   her furniture list. `ShopScene` titles each corner ("Odette's furniture corner" and so on),
   with one Buy button a row. S2 wires the stands on the maps.
+- **S1b (core stock, 2026-12-13):** the 15 `seller: true` pieces and the `seller` field are gone.
+  `sellerPieces` became `coreSet(style)` (the style's core pieces, not festival, keepsake, station
+  or book), which `offerIds` uses for each corner stock, in data file order, before the catalogue.
+  `carpenterStock(day)` lists stations, the Brimmer `coreSet`, then `dailyStock`, without repeats;
+  `furnitureProblem` and `CarpenterScene` use it. `item-table.json` was regenerated.
 - **S2 (the corners on the maps, 2026-12-13):** four service kinds, `furn-stand-human`,
   `furn-stand-elf`, `furn-stand-dwarf` and `furn-stand-wizard` (`src/core/furniturecorners.ts`,
   the kind to the S1 stock). Action on a stand opens that seller's furniture shop; the counters
