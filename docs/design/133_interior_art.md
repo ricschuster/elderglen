@@ -195,3 +195,30 @@ Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
     showing cob and straw, a wavy worn foot; adze facets on plate and post, a peg at the joint.
     Counter, sink, larder: worktop with nosing, framed panel doors, a stone basin with a rim,
     a slatted larder, plinth shadow. Doorway: an oak sill, then a dithered step into the dark.
+  - **I1c reviewer round (2026-12-13):** after the coordinator's review of I1b. Floor: four
+    48 by 48 blocks (`flag-a` to `flag-d`, replacing `flag-0` to `flag-4`), big warm
+    sandstone (`bark` 5) flags from hand placed joint graphs, mixed sizes, some long slabs,
+    no even courses; the renderer picks a block per 3 by 3 tile group and cuts the cell's
+    third. Join rule: joints cross the top and bottom block edges at x 8 and 29 and the left
+    and right edges at y 14 and 35, square to the edge for 2 px, then wander, so flags
+    straddle the block edges and any block joins any other; only flags inside a block take a
+    variant, so a straddling flag never changes colour at a seam. Fill is quiet: a faint lit
+    top edge, a few inner flags in `cream` 2, single chips and pits. The one grey flag
+    (`timber` 3, own joint outline, lit top, shaded foot) is in `flag-d`, which the key frame
+    picks once in seven groups. Plate: one long grain line and one adze facet a strip, a dark
+    knot in `face-plain-1`. Knobs on counter, sink and larder are brass (`gold`). Doorway: a
+    new `passage` tile floors the door channel in shade (the left jamb's shadow over it), the
+    `doorway` keeps the passage flags, then an oak sill with a nosing and the step down into
+    the dark. Stairs: two treads a tile (back, tread, nosing, the shadow under it, riser),
+    cob dwarf walls with an oak stringer and pegs; the key frame shows a 3 by 3 stair sample
+    beside the raw set (the map has no stairs). A new `wear` overlay (a polished hollow) is
+    laid by the key frame inside the door and before the start hearth, on plain flag pixels
+    only. Review: `art-source/build/review/i1c-keyframe-before-after.png`.
+    - **Judgement calls:** two crossings an edge, not more: more would mean more joints,
+      and moving joints quickly off the crossings hides the 48 px repeat well enough. The
+      flags are polygonal rather than near square, closer to a laid cottage floor than to
+      courses. The olive (`thatch` 5) and honey (`dirt` 2) variant flags were tried and
+      dropped as too loud; the inner variants are the near-value `cream` 2. The passage uses
+      `cream` 1 joints, as `bark` 3 read as red brick. The worn hollows are a key frame
+      overlay, as a per-position block cannot know where the door and hearth are; the game
+      will need the same placement when the interior renderer is built.

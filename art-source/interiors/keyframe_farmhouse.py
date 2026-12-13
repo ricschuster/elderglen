@@ -259,7 +259,8 @@ def main():
     for r in range(3):
         for c, n in enumerate(("stair-left", "stair-tread", "stair-right")):
             st[r * TS:(r + 1) * TS, c * TS:(c + 1) * TS] = tiles[n]
-    st = Image.fromarray(px.to_rgba(st, pal), "RGBA").resize((3 * TS * 4, 3 * TS * 4), Image.NEAREST)
+    st = Image.fromarray(px.to_rgba(st, pal), "RGBA")
+    st = st.resize((3 * TS * 4, 3 * TS * 4), Image.NEAREST)
     sy = pad + lab + sh.height + pad
     label(canvas, "Stair sample (4x)", sx, sy)
     canvas.alpha_composite(st, (sx, sy + lab))
