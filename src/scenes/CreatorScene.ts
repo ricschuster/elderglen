@@ -21,6 +21,8 @@ import {
   skinTonesFor,
   withBody,
 } from "../core/look";
+import { ownWakeStand } from "../core/homes";
+import { LOCAL_PLAYER } from "../core/playerid";
 import { startGame } from "../core/toolbar";
 import { maps } from "../content/maps";
 import { paintLook } from "./art";
@@ -524,7 +526,12 @@ export class CreatorScene extends Phaser.Scene {
     respawnAreaForage(state, Math.random);
     nightSave(state);
     this.registry.set(STATE_KEY, state);
-    this.scene.start("farm");
+    // The first morning starts in the house, below the foot of the bed (owner, 2026-12-13; Stardew).
+    const bed = ownWakeStand(state, LOCAL_PLAYER);
+    this.scene.start(
+      "farm",
+      bed ? { map: bed.map, entry: "door", x: bed.x, y: bed.y } : undefined,
+    );
   }
 
   /** A kit button centred on (x, y), 128 by 36, with a ring for the keyboard cursor. */

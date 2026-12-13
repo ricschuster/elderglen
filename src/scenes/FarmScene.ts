@@ -1681,7 +1681,9 @@ export class FarmScene extends Phaser.Scene {
       e.x + e.w >= this.map.width ||
       e.y + e.h >= this.map.height;
     // Rebuilt interiors keep their door a tile inside the walls, so the way out is the exit named "door".
-    if (!this.outdoorWorld && e.id === "door") return true;
+    // The farm house's cellar doorway is walked through the same way (owner, 2026-12-13).
+    if (!this.outdoorWorld && (e.id === "door" || e.id === "cellar"))
+      return true;
     return edge && (!this.outdoorWorld || Math.max(e.w, e.h) >= 3);
   }
 
