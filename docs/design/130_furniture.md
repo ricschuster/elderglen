@@ -247,6 +247,7 @@ table that does not turn 32x48. Each package also draws its style's older pieces
   Reviewer pass FBr done 2026-12-12. Hand draw round FBh done 2026-12-12 in two parts (bed,
   armchair, table tops; then FBh2: the bed's side turn, the rugs, hearth, burrow chair, shelf
   and plant box).
+  Turned bed FBt redrawn 2026-12-13 by the turned bed rule.
 - **Elf:** grown pale timber (ash and birch tones) with curved, branching lines, living leaves
   and vines, woven reed screens, moonpetal glow in cool silver green.
   FE first draw 2026-12-12; shape pass FEb done 2026-12-12.
