@@ -66,8 +66,8 @@ export const RAIN_CAST = {
   offset: [-29, -3, 52],
 } as const;
 
-/** The constant night depth on a mine floor (note 129 step 6, placeholder, an owner-look item). */
-export const MINE_DEPTH = 0.55;
+/** The warm yellow at the centre of a light pool, red, green, blue of 255 (note 129, ruling 12, Stardew measured). */
+export const POOL_WARM: readonly [number, number, number] = [250, 190, 116];
 
 /** Minutes from the fade start to full night outdoors (Stardew, measured, note 129 ruling 4). */
 export const FULL_DARK_MINUTES = 285;
