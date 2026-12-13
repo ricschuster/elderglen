@@ -8,7 +8,7 @@
 // and that has floor directly below it. A run whose wall is shorter than --rows (default 3)
 // grows upward by the missing rows, the same tiles in the layer and as blocked cells (1) in the
 // matching `collision*` layer, so floors, fixtures, marks, exits and furniture never move. A run
-// whose new cells are not all empty in every ground layer of every tier is left alone and listed:
+// whose new cells are not empty in its own layer and the always-on layers at or below its tier is left alone and listed:
 // something else stands right above it. Without --write the file is not changed. Run
 // `npm run format` after a write.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -58,6 +58,11 @@ for (const L of grounds) {
     x < 0 || y < 0 || x >= W || y >= json.height ? 0 : comp[y * W + x];
   const colName = L.name.replace(/^ground/, "collision");
   const col = json.layers.find((l) => l.name === colName);
+  // Cells that block growth: this layer and the always-on layers at or below its tier. A higher
+  // tier or a renovation layer draws on top of the new wall, as a doorway does over the base wall.
+  const blockers = grounds.filter(
+    (g) => g === L || (tierOf(g.name) <= tier && !conditional(g)),
+  );
   const plans = [];
   for (let y = 0; y < json.height; y++) {
     let x = 0;
@@ -107,7 +112,7 @@ for (const L of grounds) {
     for (let r = 1; r <= p.need && free; r++)
       for (let c = p.x; c <= p.x1; c++) {
         const y = p.y - r;
-        if (y < 0 || grounds.some((g) => g.data[y * W + c])) free = false;
+        if (y < 0 || blockers.some((g) => g.data[y * W + c])) free = false;
       }
     if (!free) {
       report.skipped.push(`${where} (${p.h} rows, needs ${p.need} above)`);
