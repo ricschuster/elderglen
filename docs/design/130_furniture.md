@@ -181,6 +181,8 @@ oak bed, cottage hearth, farmhouse table, rush chair, wool rug, cottage window, 
 `oriel-keepsake` (placeholder, never sold, story open in note 09), placed on fixed free tiles of the start room, or stashed
 if one does not fit. Existing saves are not changed.
 
+F7 (2026-12-13): square pieces one way (ruling 2 amended). `turns` is 0 for the nine square tables, beds and rugs (braided rug, farmhouse table, oak bed, round burrow table, curved table, grown bed, slab table, stone bed, brass table); chairs keep four turns. `Furniture.add` and `load` keep a turn only when `canTurnTo` allows it, so an old save with `rot` 1 reads as turn 0. The nine turn 1 source pictures are gone and the sheets are re-exported.
+
 FW1 (2026-12-12): furniture pictures are wired in. `art-source/furniture/export.py` packs `art-source/furniture/<style>/<id>-<rot>.png`
 and `<id>-<rot>-lit.png` into `art/placed/furniture-<W>x<H>` sheets by picture size (cells named `<id>-<rot>` and `<id>-<rot>-lit`; it
 writes nothing without pictures and drops sheets it wrote before; `FURNITURE_SRC` points it at a test folder). A placed piece draws its
