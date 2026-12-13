@@ -1,5 +1,7 @@
 import type Phaser from "phaser";
 import { isFarmMap } from "../core/farmtypes";
+import { dateOf } from "../core/calendar";
+import { PET_IN_DEPTH, depthMinute, nightDepth } from "../core/clock";
 import { HOUSE_MAP } from "../core/house";
 import { bowlTile, petArrivesNow, petPet } from "../core/pet";
 import { isRaining } from "../core/weather";
@@ -15,8 +17,15 @@ import type { FarmScene } from "./FarmScene";
 // in the rain, can be petted, and arrives with the animal keeper on the first dry morning from day 3.
 
 const WALK_SPEED = 22; // pixels per second
-const NIGHT_MINUTES = 18 * 60;
 const WANDER_RADIUS = 4;
+
+/** True once the night is `PET_IN_DEPTH` deep, so the pet goes in with the sky (note 129, ruling 10). */
+function petNight(g: FarmScene["state"]): boolean {
+  const { day } = g;
+  return (
+    nightDepth(dateOf(day.clock.day).season, day.clock.minutes) >= PET_IN_DEPTH
+  );
+}
 
 export interface PetActor {
   sprite: Phaser.GameObjects.Image;
@@ -43,7 +52,7 @@ type PetWhere = "farm" | "house" | "away";
 function whereNow(farm: FarmScene): PetWhere {
   const g = farm.state;
   if (!g.pet.arrived || farm.net) return "away";
-  const indoors = isRaining(g.weather) || g.day.clock.minutes >= NIGHT_MINUTES;
+  const indoors = isRaining(g.weather) || petNight(g);
   if (indoors) return farm.mapId === HOUSE_MAP ? "house" : "away";
   return isFarmMap(farm.mapId) ? "farm" : "away";
 }
@@ -191,7 +200,7 @@ export function syncPet(farm: FarmScene, dt: number): void {
   const now = farm.time.now;
   const frame = Math.floor(now / 160) % 4;
   if (where === "house") {
-    const night = g.day.clock.minutes >= NIGHT_MINUTES;
+    const night = petNight(g);
     a.sprite.setFlipX(false);
     a.sprite.setFrame(
       night
@@ -307,7 +316,8 @@ export function petAtTile(
 export function maybeStartArrival(farm: FarmScene): void {
   const g = farm.state;
   if (farm.net || !isFarmMap(farm.mapId) || !petArrivesNow(g)) return;
-  if (g.day.clock.minutes >= NIGHT_MINUTES - 120) return;
+  const season = dateOf(g.day.clock.day).season;
+  if (g.day.clock.minutes >= depthMinute(season, PET_IN_DEPTH) - 120) return;
   const ts = farm.map.tileSize;
   const me = farm.hereTile();
   // Walk along the player's row from the side with the longer open run.

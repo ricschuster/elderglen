@@ -922,7 +922,12 @@ Source: `src/content/furniture.json`, `src/core/furniture.ts`.
   tier 1, placed in the house, and Action on it gives copies of catalogue pieces
   at 0g (`furniture.ts`).
 - Wallpaper and floors are built (`decor.ts`). Not built: bundle furniture
-  rewards (no bundle names one yet), the per-people catalogues.
+  rewards (no bundle names one yet).
+- Per-people catalogues (note 130 F6b, placeholders, bought once, after house
+  tier 1; all four sit at the carpenter until each seller has a shop): Brimmer
+  200,000g (the original), human country 100,000g (Outpost traders), elf
+  150,000g (healer), dwarf 180,000g (librarian), wizard 250,000g (witch). The
+  daily pick now draws from every style's core pieces.
 
 ## Dehydrator (build 5, 2026-11-07, note 66, placeholders)
 
@@ -1147,3 +1152,23 @@ on the first petting of a day, one item from the kind's list (placeholder lists 
 - Pool: full lift inside 0.35 of the radius, smoothstep to 0 at the radius; warm white
   (255, 245, 180). Lamp halo: sigma 0.45 tile, (255, 225, 160), alpha 0.55 times
   `min(1, depth * 1.5)`.
+
+## Night and light (notes 129 and 131)
+
+Built numbers (`src/core/clock.ts`), all placeholders:
+
+- Fade start 18:00 spring and summer, 17:00 fall, 15:00 winter (`NIGHTFALL` is an hour later).
+  `nightDepth` eases to 1 over 285 minutes from the start, then holds flat to 02:00.
+  Music, windows, lamps and the pet all key on `nightDepth` (note 129 ruling 10): music night from 0.5
+  (`MUSIC_NIGHT_DEPTH`), windows glow from 0.05 to full at 0.3 (`WINDOWS_LIT_DEPTH`), the pet goes in at
+  0.3 (`PET_IN_DEPTH`). `depthMinute(season, depth)` gives the clock time. Placeholders.
+- Night colour at full night (red, green, blue of day): clear 0.13, 0.09, 0.30; rain 0.18, 0.22,
+  0.32 (`NIGHT_MULT_RAIN`); indoors 0.37, 0.10, 1.0 (`NIGHT_MULT_INDOORS`).
+- Mines (`mine-bands.json`, `mineLight`, note 129 ruling 11): a multiply colour at full strength per band,
+  upper 0.35, 0.28, 0.24; ice 0.80, 0.90, 1.0; lava 0.28, 0.12, 0.55. Darker last floors: 31 to 39
+  0.08, 0.08, 0.10 (shadow); 71 to 79 0.60, 0.70, 0.80 (castle, unmeasured); 111 to 119 0.38, 0.10, 0.20 (crimson).
+- Light pool centre `POOL_WARM` 250, 190, 116 (note 129 ruling 12), the pool and the lamp halo.
+- Indoors: 0 until the fade start, straight rise to 1 over 120 minutes, then flat.
+- Lamps and lamp halos burn outdoors from night depth 0.1 (`LAMPS_ON_DEPTH`); window patches keep 0.4 of
+  their strength in rain (`WINDOW_RAIN`). Both placeholders.
+- Rain cast by day, outdoors only (`RAIN_CAST`): red x0.73 - 29, green x0.79 - 3, blue x0.78 + 52.

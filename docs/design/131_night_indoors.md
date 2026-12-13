@@ -79,3 +79,24 @@ winter), a rainy day.
 3. Lamps and hearths from note 130 F5 feed the same light map (`isLitNow` indoors).
 4. Window light (ruling 4): a soft day patch under each window piece and wall window, faded
    out by the same indoor value.
+
+## Built (N1, 2026-12-12)
+
+Items 1 to 3. `darknessIndoors()` and `NIGHT_MULT_INDOORS` (0.37, 0.10, 1.0) are in `clock.ts`.
+`drawGlow` draws the light map on interior maps (not mines, which keep `MINE_DEPTH` and the
+outdoor colour) with the indoor depth and colour. `lampsOn()` stays true indoors: lamps always
+burn and the dark map, which is hidden at depth 0, fades their pools in. Item 4 (window shafts)
+is not built.
+
+## Built (N2, 2026-12-12)
+
+Item 4, and the lamp pools. The lamps did show in N1's code path; the N1 look script put its
+`oil-lamp` pieces on tiles 2 to 14 of map `house`, but the tier 2 cottage floor starts about
+row 12, so the pools sat off screen. `scripts/playtest/n2-look.mjs` places them beside the
+player and lights a hearth, and both pools show at 21:00 winter. Window light:
+`windowLight(season, minutes)` in `clock.ts` is `1 - darknessIndoors`. Each window furniture
+piece (`kind: "window"`, `wall: true`) gets one additive image, a soft warm-pale gradient two
+tiles deep and the window's width, under the standing things and above the floor. `drawGlow`
+sets its alpha each frame and hides it at full indoor night. The house map has no window tiles
+or property, so windows are furniture pieces only. The patch strength and colour are
+placeholders. Look: `art-source/build/review/n2-indoors.png` (10:00 and 21:00 winter).

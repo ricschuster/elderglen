@@ -9,9 +9,12 @@ import {
 import { HARDWOOD } from "../core/items";
 import { DECOR, decorProblem } from "../core/decor";
 import {
-  CATALOGUE_PRICE,
+  FURNITURE_STYLES,
+  STYLE_NAMES,
   catalogueProblem,
+  cataloguePrice,
   dailyStock,
+  type FurnitureStyle,
   furnitureProblem,
   stationStock,
 } from "../core/furniture";
@@ -300,13 +303,20 @@ export class CarpenterScene extends Phaser.Scene {
       dim: pondOrderProblem(g) !== undefined,
       buttons: [{ text: "Place", run: () => this.placePond() }],
     });
-    if (!h.build && !g.catalogue && h.tier >= 1) {
-      rows.push({
-        label: "Furniture Catalogue",
-        detail: `${CATALOGUE_PRICE}g, a book of every piece, free to copy once placed`,
-        dim: catalogueProblem(g) !== undefined,
-        buttons: [{ text: "Buy", run: () => this.buyCat() }],
-      });
+    if (!h.build && h.tier >= 1) {
+      // Brimmer is the carpenter's own. The other peoples' catalogues sit here as placeholders
+      // until the healer, librarian, witch and Outpost traders sell theirs (note 130 F6b).
+      for (const style of FURNITURE_STYLES) {
+        if (catalogueProblem(g, style) === "You already own that catalogue.")
+          continue;
+        const placeholder = style === "brimmer" ? "" : " (placeholder seller)";
+        rows.push({
+          label: `${STYLE_NAMES[style]} Catalogue${placeholder}`,
+          detail: `${cataloguePrice(style)}g, every ${STYLE_NAMES[style]} piece, free to copy once placed`,
+          dim: catalogueProblem(g, style) !== undefined,
+          buttons: [{ text: "Buy", run: () => this.buyCat(style) }],
+        });
+      }
     }
     if (!h.build) {
       const owned = dailyStock(g.day.clock.day);
@@ -477,9 +487,9 @@ export class CarpenterScene extends Phaser.Scene {
     );
   }
 
-  private buyCat(): void {
+  private buyCat(style: FurnitureStyle): void {
     this.act(
-      { kind: "carp-catalogue" },
+      { kind: "carp-catalogue", style },
       "Bought. Place it in the house, then press Action on it for copies.",
     );
   }

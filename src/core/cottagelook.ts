@@ -1,4 +1,5 @@
 import { hash01 } from "./ambient";
+import { WINDOWS_LIT_DEPTH } from "./clock";
 
 /**
  * Cottage details (note 119 step 12.15, look only): the chimney's smoke and the lit
@@ -76,10 +77,10 @@ export function smokePuff(
 
 /** Where a window's lit panes are, and the glow's steps, in the cottage picture's pixels. */
 export const WINDOW_GLOW = {
-  /** Darkness (0 to 1, `darkness` in `clock.ts`) at which the panes start to glow. */
-  from: 0.1,
-  /** Darkness at which they glow fully. */
-  full: 0.6,
+  /** Night depth (`WINDOWS_LIT_DEPTH` in `clock.ts`) at which the panes start to glow. */
+  from: WINDOWS_LIT_DEPTH.from,
+  /** Night depth at which they glow fully. */
+  full: WINDOWS_LIT_DEPTH.full,
   /** The glow is set in steps of 1 over this many, so a frame sets it only when it moves. */
   steps: 16,
 } as const;

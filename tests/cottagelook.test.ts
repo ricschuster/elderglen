@@ -7,7 +7,7 @@ import {
   WINDOW_GLOW,
   windowGlow,
 } from "../src/core/cottagelook";
-import { darkness } from "../src/core/clock";
+import { nightDepth } from "../src/core/clock";
 import { shadowShape } from "../src/core/shadow";
 
 const SEED = seedOf("farm");
@@ -105,8 +105,8 @@ describe("chimney smoke", () => {
 
 describe("lit windows", () => {
   it("are dark by day and until the dusk wash begins", () => {
-    for (const m of [6 * 60, 12 * 60, 18 * 60, 19 * 60])
-      expect(windowGlow(darkness("spring", m))).toBe(0);
+    for (const m of [6 * 60, 12 * 60, 17 * 60, 18 * 60])
+      expect(windowGlow(nightDepth("spring", m))).toBe(0);
     expect(windowGlow(0)).toBe(0);
     expect(windowGlow(WINDOW_GLOW.from)).toBe(0);
   });
@@ -120,16 +120,17 @@ describe("lit windows", () => {
       expect(g).toBeLessThanOrEqual(1);
       last = g;
     }
-    expect(windowGlow(0.3)).toBeGreaterThan(0);
-    expect(windowGlow(0.3)).toBeLessThan(windowGlow(0.5));
+    expect(windowGlow(0.1)).toBeGreaterThan(0);
+    expect(windowGlow(0.1)).toBeLessThan(windowGlow(0.2));
     expect(windowGlow(1)).toBe(1);
   });
 
-  it("follow the dusk wash by the clock: lit by 20:00, full at night", () => {
-    expect(windowGlow(darkness("spring", 19 * 60 + 15))).toBeGreaterThan(0);
-    expect(windowGlow(darkness("spring", 20 * 60))).toBeGreaterThan(0.4);
-    expect(windowGlow(darkness("spring", 21 * 60 + 30))).toBe(1);
-    expect(windowGlow(darkness("spring", 25 * 60))).toBe(1);
+  it("follow the sky's depth by the clock: lit by 18:45, full by 20:00", () => {
+    expect(windowGlow(nightDepth("spring", 18 * 60 + 45))).toBeGreaterThan(0);
+    expect(windowGlow(nightDepth("spring", 19 * 60))).toBeGreaterThan(0.2);
+    expect(windowGlow(nightDepth("spring", 20 * 60))).toBe(1);
+    expect(windowGlow(nightDepth("spring", 25 * 60))).toBe(1);
+    expect(windowGlow(nightDepth("winter", 16 * 60 + 45))).toBe(1);
   });
 });
 

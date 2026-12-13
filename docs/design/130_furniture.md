@@ -149,14 +149,40 @@ F4 (2026-12-12): sitting and table items. Action on a seat (`chair` or `seat`) s
 Action on a table (`kind: table`) with a plain item held puts one on it (`PlacedFurniture.item`, drawn as the item icon on the top); Action on a table that shows an item takes it back (pack room needed); Action on an empty table with nothing to put picks it up as before. A table showing an item cannot be lifted by Action or tool. A table that moves house keeps its item; one sent to the stash, the lost and found box or the divorce chest takes its item along.
 
 F5 (2026-12-12): `FurnitureDef.light` is a glow radius in tiles through the note 129 light map (`lightLayer`, house maps only), from the middle of the turned footprint. The standing lamp has 6 and burns when it is dark; a wall lamp will have 2 (F6); a hearth has 4 and burns only while lit by hand
-(`PlacedFurniture.lit`, kept by save, load and moving house). Action on a hearth lights it or puts it out (`toggleHearth`); the axe or pickaxe still lifts it, and it goes out. A lit hearth draws a small flame block. The house map draws no night layer yet, so the glow itself does not show indoors (follow-up).
+(`PlacedFurniture.lit`, kept by save, load and moving house). Action on a hearth lights it or puts it out (`toggleHearth`); the axe or pickaxe still lifts it, and it goes out. A lit hearth draws a small flame block.
+
+F6a (2026-12-12): the five core sets as placeholder data. `FurnitureDef.style` (`human`, `brimmer`, `elf`, `dwarf`,
+`wizard`, ruling 5) and `CORE_KINDS` in `furniture.ts`. Each style has the ten core kinds (chair, table, bed, rug, floor
+lamp, window, painting, shelf, plant, hearth) plus a wall lamp (`light: 2`), 11 new pieces a style and 55 in all, each
+`catalogue: true` for now (not in the daily pick; F6b moves each style to its people's seller and opens the carpenter's
+stock). Windows and paintings are `wall: true`; floor lamps `light: 6`, hearths `light: 4`; the colour is one family per
+style. The 16 general pieces were re-sorted by `style` with ids unchanged (human: stool, oak chair, bookshelf, chest, oil
+lamp, rag rug, reed mat, pine wardrobe, writing desk; Brimmer: round table, armchair, braided rug; elf: fern, window bench,
+hanging planter; dwarf: hearth screen); the braided rug now turns 2 ways (the round table stays one way). Festival pieces, the workbench,
+keepsakes and the catalogue book have no style. Prices are placeholders (note 07 has no furniture price list). Item table
+refreshed. Left for F6b: the catalogues at each seller, the daily stock across styles, Oriel's start set.
+
+F6b (2026-12-12): five catalogues, one per style. `FurnitureDef.catalogueStyle` marks a catalogue book; `furniture-catalogue`
+keeps its id and is now the Brimmer Catalogue, and `human-catalogue`, `elf-catalogue`, `dwarf-catalogue` and
+`wizard-catalogue` are new. Action on a placed book opens the catalogue screen for its style (`open("catalogue", { style })`),
+which gives free copies of that style only (`catalogueStock(style)`); the Brimmer book also gives the pieces with no style
+that the old book gave. Ownership of the non-Brimmer books is where the item is (pack, stash or placed), so the save is
+unchanged; `g.catalogue` stays the Brimmer flag. No seller has a catalogue shop yet (the healer, library and witch have
+buildings but no stock screen, and the Outpost trader sells a fixed table), so all four sit at the carpenter as
+"(placeholder seller)" rows after house tier 1 (`carp-catalogue` takes a `style`); moving each to its seller is a follow-up.
+Prices are in note 07. The daily stock now draws from every style's core pieces: `inDailyPool` is any piece that is not
+festival, keepsake, station or a book, and, if marked `catalogue`, is a styled piece of a core kind (`isCorePiece`); a
+dresser or other later kind stays catalogue only. A new game's cottage starts with Oriel's leftovers (`giveStartFurniture`):
+oak bed, cottage hearth, farmhouse table, rush chair, wool rug, cottage window, pottery plant and the new unstyled keepsake
+`oriel-keepsake` (placeholder, never sold, story open in note 09), placed on fixed free tiles of the start room, or stashed
+if one does not fit. Existing saves are not changed.
 
 ## Open
 
-- Night indoors: settled in note 131 (2026-12-12); build pending, so lamp and hearth glows
-  (F5) do not show indoors yet.
+- Night indoors: built (note 131, N1 and N2); lamp and hearth glows show indoors.
 - SC-243 and SC-244: answered 2026-12-12 from shots in the owner's game (beds not checked).
-- Prices for each catalogue and piece (note 07 placeholders).
+- Prices for each piece (note 07 placeholders); the catalogue prices are set (note 07).
+- Move the four placeholder catalogues from the carpenter to the healer, librarian, witch and Outpost traders.
 - What each villager's token is (31 objects); written with each person's heart events.
 - Oriel's keepsake piece, tied to the story (note 09).
 - The interior shell art (cob walls, beams, flagstone floor, hearth; note 41 ruling 3) and

@@ -35,16 +35,11 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
 6. **Item icons by the new drawing rules (note 115).** Every icon sheet, wear, rocks, small placed
    things and all 17 tall machines done 2026-12-07 to 09; all 25 standing decor finished and
    approved 2026-12-10 to 11 (ID1 to ID9b). **Plants** (note 115, "Plants round"): all six fruit
-   trees approved 2026-12-11c (peach, pomegranate and orange have `-summer` siblings); all six own
-   bare winter trees approved by 2026-12-12 (FT7f to FT12; the orange bare too, owner
-   2026-12-12); the tea bush's four stages approved 2026-12-12 (TB1, one look all year); **all in game 2026-12-12b** (TS1: own sheets, season
-   siblings, single fruits on the crown, the wild trees' shadow). **Young stages (2026-12-12c, d):** own per species, one look all year; all six finished, shape passed and owner fixed (YT1 to YT7c), **in game** (YT8, summer palette every season). Left: the owner's look at the in-game young trees; fruit tree sway. Then creatures (16), ponds (2); **furniture (note 130):** designed 2026-12-12; system F1 to F5 built 2026-12-12f (footprints, turns, rugs, wall pieces, sitting, table slot, lamps, hearths). Left: F6 core sets and catalogues (placeholders), the night indoors build (note 131, settled 2026-12-12) with the outdoor curve retune and rain colours by night and day (note 129 rulings 4, 8 and 9, 2026-12-12), then the art, human country first.
+   trees approved 2026-12-11c; own bare winter trees and the tea bush approved 2026-12-12; **all in game 2026-12-12b** (TS1). **Young stages (2026-12-12c, d):** all six in game (YT8). Left: the owner's look at the in-game young trees; fruit tree sway. Then creatures (16), ponds (2); **furniture (note 130):** system F1 to F5 built 2026-12-12f; **F6 core sets (55 placeholder pieces), five catalogues and Oriel's start set built 2026-12-12h.** Left: per-people seller shops, then the art, human country first.
 7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
    map float arrays.
-8. **Night lights look: built 2026-12-12** (note 129; owner approved the look and the unlit pictures). Left:
-   the mine darkness look (`MINE_DEPTH`), colour tuning in game, guests lighting fires.
-Next: the night indoors build with the outdoor curve retune (notes 131, 129) and furniture F6 (note 130), creatures and ponds (item 6), or the owner's look at
-the young trees in game. The season polish is parked in `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
+8. **Night lights look: built 2026-12-12** (note 129, approved). **Night indoors build, outdoor curve retune, rain colours, mine light per band built 2026-12-12h** (note 131, rulings 10 to 12). Left: the owner's look in game, indoor look with the cottage art, window and lamp night pictures, dirty-flag light map redraw, guests lighting fires, the castle sub-band light.
+Next: the owner's look at night outdoors, indoors, rain and the mines (handoff 2026-12-12h); then furniture art (note 130), creatures and ponds (item 6). The season polish is parked in `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
 

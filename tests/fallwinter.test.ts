@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { harvest, till, WINTER_DIG_CHANCE } from "../src/core/actions";
 import { DAYS_PER_SEASON, SEASONS, dateOf } from "../src/core/calendar";
 import { BUNDLES } from "../src/core/bundles";
-import { NIGHTFALL, darkness } from "../src/core/clock";
+import { NIGHTFALL, nightDepth } from "../src/core/clock";
 import { cropById } from "../src/core/crops";
 import { FORAGE, ForageField, RARE_CHANCE } from "../src/core/forage";
 import { itemById, seedId } from "../src/core/items";
@@ -28,13 +28,13 @@ describe("the four seasons", () => {
   });
 
   it("falls dark earlier each season, with no darkness by day", () => {
-    expect(NIGHTFALL.fall).toBe(19 * 60);
-    expect(NIGHTFALL.winter).toBe(18 * 60);
-    expect(darkness("spring", 12 * 60)).toBe(0);
-    expect(darkness("winter", 18 * 60)).toBeGreaterThan(
-      darkness("spring", 18 * 60),
+    expect(NIGHTFALL.fall).toBe(18 * 60);
+    expect(NIGHTFALL.winter).toBe(16 * 60);
+    expect(nightDepth("spring", 12 * 60)).toBe(0);
+    expect(nightDepth("winter", 18 * 60)).toBeGreaterThan(
+      nightDepth("spring", 18 * 60),
     );
-    expect(darkness("winter", 20 * 60)).toBe(1);
+    expect(nightDepth("winter", 20 * 60)).toBe(1);
   });
 
   it("snows in winter and never rains", () => {

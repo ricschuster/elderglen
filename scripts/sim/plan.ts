@@ -7,13 +7,13 @@ import {
   Fight,
   fishAvailable,
   fishWeight,
+  FISH_NIGHTFALL,
   timeSlot,
   type Conditions,
   type FightSetup,
   type Water,
 } from "../../src/core/fishing";
 import type { PotKind } from "../../src/core/fishing";
-import { NIGHTFALL } from "../../src/core/clock";
 import type { Season } from "../../src/core/calendar";
 import { CROPS } from "../../src/core/crops";
 import { itemById, seedId } from "../../src/core/items";
@@ -150,7 +150,7 @@ export function bestCast(
   latest: number,
   waters: readonly Water[] = Object.keys(WATER_MAPS) as Water[],
 ): CastPlan | undefined {
-  const fall = NIGHTFALL[season] ?? NIGHTFALL.spring!;
+  const fall = FISH_NIGHTFALL[season] ?? FISH_NIGHTFALL.spring!;
   // The moments the time slot can change, then now.
   const times = [now, 8 * 60, fall - 120, fall].filter(
     (t) => t >= now && t <= latest,

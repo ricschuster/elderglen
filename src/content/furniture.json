@@ -4,7 +4,8 @@
     "name": "Wooden stool",
     "price": 60,
     "color": "#a8784a",
-    "kind": "seat"
+    "kind": "seat",
+    "style": "human"
   },
   {
     "id": "oak-chair",
@@ -12,7 +13,8 @@
     "price": 90,
     "color": "#8a5a32",
     "kind": "chair",
-    "turns": 4
+    "turns": 4,
+    "style": "human"
   },
   {
     "id": "round-table",
@@ -20,7 +22,8 @@
     "price": 250,
     "color": "#b88a58",
     "kind": "table",
-    "size": [2, 2]
+    "size": [2, 2],
+    "style": "brimmer"
   },
   {
     "id": "bookshelf",
@@ -28,7 +31,8 @@
     "price": 350,
     "color": "#6a4a2a",
     "kind": "shelf",
-    "size": [2, 1]
+    "size": [2, 1],
+    "style": "human"
   },
   {
     "id": "armchair",
@@ -36,7 +40,8 @@
     "price": 400,
     "color": "#a04a3a",
     "kind": "chair",
-    "turns": 4
+    "turns": 4,
+    "style": "brimmer"
   },
   {
     "id": "clothes-chest",
@@ -44,14 +49,16 @@
     "price": 300,
     "color": "#7a5a3a",
     "kind": "dresser",
-    "size": [2, 1]
+    "size": [2, 1],
+    "style": "human"
   },
   {
     "id": "potted-fern",
     "name": "Potted fern",
     "price": 110,
     "color": "#3f8a4a",
-    "kind": "plant"
+    "kind": "plant",
+    "style": "elf"
   },
   {
     "id": "oil-lamp",
@@ -59,7 +66,8 @@
     "price": 150,
     "color": "#e8c050",
     "kind": "lamp",
-    "light": 6
+    "light": 6,
+    "style": "human"
   },
   {
     "id": "rag-rug",
@@ -69,7 +77,8 @@
     "rug": true,
     "kind": "rug",
     "size": [3, 2],
-    "turns": 2
+    "turns": 2,
+    "style": "human"
   },
   {
     "id": "reed-mat",
@@ -79,7 +88,8 @@
     "rug": true,
     "kind": "rug",
     "size": [2, 1],
-    "turns": 2
+    "turns": 2,
+    "style": "human"
   },
   {
     "id": "gourd-lamp",
@@ -145,7 +155,8 @@
     "color": "#b08a58",
     "catalogue": true,
     "kind": "dresser",
-    "size": [2, 1]
+    "size": [2, 1],
+    "style": "human"
   },
   {
     "id": "writing-desk",
@@ -155,7 +166,8 @@
     "catalogue": true,
     "kind": "table",
     "size": [2, 1],
-    "turns": 2
+    "turns": 2,
+    "style": "human"
   },
   {
     "id": "window-bench",
@@ -165,7 +177,8 @@
     "catalogue": true,
     "kind": "seat",
     "size": [2, 1],
-    "turns": 4
+    "turns": 4,
+    "style": "elf"
   },
   {
     "id": "hanging-planter",
@@ -175,7 +188,8 @@
     "catalogue": true,
     "kind": "plant",
     "wall": true,
-    "size": [1, 1]
+    "size": [1, 1],
+    "style": "elf"
   },
   {
     "id": "stone-hearth-screen",
@@ -185,7 +199,8 @@
     "catalogue": true,
     "kind": "hearth",
     "size": [2, 1],
-    "light": 4
+    "light": 4,
+    "style": "dwarf"
   },
   {
     "id": "braided-rug",
@@ -195,7 +210,9 @@
     "catalogue": true,
     "rug": true,
     "kind": "rug",
-    "size": [3, 3]
+    "size": [3, 3],
+    "style": "brimmer",
+    "turns": 2
   },
   {
     "id": "workbench",
@@ -207,10 +224,47 @@
   },
   {
     "id": "furniture-catalogue",
-    "name": "Furniture Catalogue",
+    "name": "Brimmer Catalogue",
     "price": 200000,
     "color": "#c8a24a",
     "catalogueBook": true,
+    "kind": "book",
+    "catalogueStyle": "brimmer"
+  },
+  {
+    "id": "human-catalogue",
+    "name": "Human Country Catalogue",
+    "price": 100000,
+    "color": "#b8935a",
+    "catalogueBook": true,
+    "catalogueStyle": "human",
+    "kind": "book"
+  },
+  {
+    "id": "elf-catalogue",
+    "name": "Elf Catalogue",
+    "price": 150000,
+    "color": "#8fb8a0",
+    "catalogueBook": true,
+    "catalogueStyle": "elf",
+    "kind": "book"
+  },
+  {
+    "id": "dwarf-catalogue",
+    "name": "Dwarf Catalogue",
+    "price": 180000,
+    "color": "#8a8f98",
+    "catalogueBook": true,
+    "catalogueStyle": "dwarf",
+    "kind": "book"
+  },
+  {
+    "id": "wizard-catalogue",
+    "name": "Wizard Catalogue",
+    "price": 250000,
+    "color": "#6a5aa8",
+    "catalogueBook": true,
+    "catalogueStyle": "wizard",
     "kind": "book"
   },
   {
@@ -218,6 +272,14 @@
     "name": "Steadfast lamp",
     "price": 0,
     "color": "#e0a830",
+    "keepsake": true,
+    "kind": "keepsake"
+  },
+  {
+    "id": "oriel-keepsake",
+    "name": "Oriel's keepsake",
+    "price": 0,
+    "color": "#c9a86a",
     "keepsake": true,
     "kind": "keepsake"
   },
@@ -538,5 +600,580 @@
     "price": 15000,
     "color": "#c8602a",
     "festival": true
+  },
+  {
+    "id": "rush-chair",
+    "name": "Rush-seat chair",
+    "price": 90,
+    "color": "#8a5a32",
+    "catalogue": true,
+    "style": "human",
+    "kind": "chair",
+    "turns": 4
+  },
+  {
+    "id": "farmhouse-table",
+    "name": "Farmhouse table",
+    "price": 260,
+    "color": "#b88a58",
+    "catalogue": true,
+    "style": "human",
+    "kind": "table",
+    "size": [2, 2],
+    "turns": 2
+  },
+  {
+    "id": "oak-bed",
+    "name": "Oak bed",
+    "price": 450,
+    "color": "#c8a070",
+    "catalogue": true,
+    "style": "human",
+    "kind": "bed",
+    "size": [2, 2],
+    "turns": 2
+  },
+  {
+    "id": "wool-rug",
+    "name": "Wool rug",
+    "price": 180,
+    "color": "#c8a050",
+    "catalogue": true,
+    "style": "human",
+    "kind": "rug",
+    "rug": true,
+    "size": [4, 3],
+    "turns": 2
+  },
+  {
+    "id": "rush-lamp",
+    "name": "Rushlight stand",
+    "price": 160,
+    "color": "#e8c050",
+    "catalogue": true,
+    "style": "human",
+    "kind": "lamp",
+    "light": 6
+  },
+  {
+    "id": "cottage-window",
+    "name": "Cottage window",
+    "price": 190,
+    "color": "#d8d0b0",
+    "catalogue": true,
+    "style": "human",
+    "kind": "window",
+    "wall": true
+  },
+  {
+    "id": "country-painting",
+    "name": "Country painting",
+    "price": 210,
+    "color": "#a07a50",
+    "catalogue": true,
+    "style": "human",
+    "kind": "painting",
+    "wall": true
+  },
+  {
+    "id": "oak-shelf",
+    "name": "Oak shelf",
+    "price": 320,
+    "color": "#6a4a2a",
+    "catalogue": true,
+    "style": "human",
+    "kind": "shelf",
+    "size": [2, 1]
+  },
+  {
+    "id": "pottery-plant",
+    "name": "Pot of herbs",
+    "price": 110,
+    "color": "#4f8a4a",
+    "catalogue": true,
+    "style": "human",
+    "kind": "plant"
+  },
+  {
+    "id": "cottage-hearth",
+    "name": "Cottage hearth",
+    "price": 480,
+    "color": "#8a6a50",
+    "catalogue": true,
+    "style": "human",
+    "kind": "hearth",
+    "size": [2, 1],
+    "light": 4
+  },
+  {
+    "id": "human-wall-lamp",
+    "name": "Human country wall lamp",
+    "price": 140,
+    "color": "#e8c050",
+    "catalogue": true,
+    "style": "human",
+    "kind": "lamp",
+    "wall": true,
+    "light": 2
+  },
+  {
+    "id": "burrow-chair",
+    "name": "Burrow chair",
+    "price": 90,
+    "color": "#b87a4a",
+    "catalogue": true,
+    "style": "brimmer",
+    "kind": "chair",
+    "turns": 4
+  },
+  {
+    "id": "round-burrow-table",
+    "name": "Round burrow table",
+    "price": 260,
+    "color": "#c8905a",
+    "catalogue": true,
+    "style": "brimmer",
+    "kind": "table",
+    "size": [2, 2],
+    "turns": 2
+  },
+  {
+    "id": "quilt-bed",
+    "name": "Quilted bed",
+    "price": 450,
+    "color": "#c06a5a",
+    "catalogue": true,
+    "style": "brimmer",
+    "kind": "bed",
+    "size": [3, 2],
+    "turns": 2
+  },
+  {
+    "id": "burrow-rug",
+    "name": "Round burrow rug",
+    "price": 180,
+    "color": "#d08a6a",
+    "catalogue": true,
+    "style": "brimmer",
+    "kind": "rug",
+    "rug": true,
+    "size": [3, 2],
+    "turns": 2
+  },
+  {
+    "id": "hat-peg-lamp",
+    "name": "Hat-peg lamp",
+    "price": 160,
+    "color": "#f0b060",
+    "catalogue": true,
+    "style": "brimmer",
+    "kind": "lamp",
+    "light": 6
+  },
+  {
+    "id": "round-window",
+    "name": "Round window",
+    "price": 190,
+    "color": "#e8c890",
+    "catalogue": true,
+    "style": "brimmer",
+    "kind": "window",
+    "wall": true
+  },
+  {
+    "id": "ledger-painting",
+    "name": "Ledger painting",
+    "price": 210,
+    "color": "#b0805a",
+    "catalogue": true,
+    "style": "brimmer",
+    "kind": "painting",
+    "wall": true
+  },
+  {
+    "id": "favour-shelf",
+    "name": "Favour shelf",
+    "price": 320,
+    "color": "#8a5a3a",
+    "catalogue": true,
+    "style": "brimmer",
+    "kind": "shelf",
+    "size": [2, 1]
+  },
+  {
+    "id": "burrow-plant",
+    "name": "Window-box greens",
+    "price": 110,
+    "color": "#6a9a4a",
+    "catalogue": true,
+    "style": "brimmer",
+    "kind": "plant"
+  },
+  {
+    "id": "burrow-hearth",
+    "name": "Burrow hearth",
+    "price": 480,
+    "color": "#a8603a",
+    "catalogue": true,
+    "style": "brimmer",
+    "kind": "hearth",
+    "size": [2, 1],
+    "light": 4
+  },
+  {
+    "id": "brimmer-wall-lamp",
+    "name": "Brimmer wall lamp",
+    "price": 140,
+    "color": "#f0b060",
+    "catalogue": true,
+    "style": "brimmer",
+    "kind": "lamp",
+    "wall": true,
+    "light": 2
+  },
+  {
+    "id": "grown-chair",
+    "name": "Grown-timber chair",
+    "price": 90,
+    "color": "#d8c8a0",
+    "catalogue": true,
+    "style": "elf",
+    "kind": "chair",
+    "turns": 4
+  },
+  {
+    "id": "curved-table",
+    "name": "Curved pale table",
+    "price": 260,
+    "color": "#e0d4b0",
+    "catalogue": true,
+    "style": "elf",
+    "kind": "table",
+    "size": [2, 2],
+    "turns": 2
+  },
+  {
+    "id": "grown-bed",
+    "name": "Grown-timber bed",
+    "price": 450,
+    "color": "#d8d0b8",
+    "catalogue": true,
+    "style": "elf",
+    "kind": "bed",
+    "size": [2, 2],
+    "turns": 2
+  },
+  {
+    "id": "leaf-rug",
+    "name": "Leaf-weave rug",
+    "price": 180,
+    "color": "#9ab88a",
+    "catalogue": true,
+    "style": "elf",
+    "kind": "rug",
+    "rug": true,
+    "size": [3, 2],
+    "turns": 2
+  },
+  {
+    "id": "moonpetal-lamp",
+    "name": "Moonpetal lamp",
+    "price": 160,
+    "color": "#c8e0a0",
+    "catalogue": true,
+    "style": "elf",
+    "kind": "lamp",
+    "light": 6
+  },
+  {
+    "id": "woven-screen-window",
+    "name": "Woven-screen window",
+    "price": 190,
+    "color": "#c0d8c0",
+    "catalogue": true,
+    "style": "elf",
+    "kind": "window",
+    "wall": true
+  },
+  {
+    "id": "bark-painting",
+    "name": "Bark-paper painting",
+    "price": 210,
+    "color": "#b8c8a0",
+    "catalogue": true,
+    "style": "elf",
+    "kind": "painting",
+    "wall": true
+  },
+  {
+    "id": "curved-shelf",
+    "name": "Curved shelf",
+    "price": 320,
+    "color": "#d0c098",
+    "catalogue": true,
+    "style": "elf",
+    "kind": "shelf",
+    "size": [2, 1]
+  },
+  {
+    "id": "living-vine",
+    "name": "Living vine",
+    "price": 110,
+    "color": "#5fae6a",
+    "catalogue": true,
+    "style": "elf",
+    "kind": "plant"
+  },
+  {
+    "id": "grown-hearth",
+    "name": "Grown-stone hearth",
+    "price": 480,
+    "color": "#c0b090",
+    "catalogue": true,
+    "style": "elf",
+    "kind": "hearth",
+    "size": [2, 1],
+    "light": 4
+  },
+  {
+    "id": "elf-wall-lamp",
+    "name": "Elf wall lamp",
+    "price": 140,
+    "color": "#c8e0a0",
+    "catalogue": true,
+    "style": "elf",
+    "kind": "lamp",
+    "wall": true,
+    "light": 2
+  },
+  {
+    "id": "stone-chair",
+    "name": "Dressed-stone chair",
+    "price": 90,
+    "color": "#7a7a82",
+    "catalogue": true,
+    "style": "dwarf",
+    "kind": "chair",
+    "turns": 4
+  },
+  {
+    "id": "slab-table",
+    "name": "Slab table",
+    "price": 260,
+    "color": "#8a8a92",
+    "catalogue": true,
+    "style": "dwarf",
+    "kind": "table",
+    "size": [2, 2],
+    "turns": 2
+  },
+  {
+    "id": "stone-bed",
+    "name": "Stone-frame bed",
+    "price": 450,
+    "color": "#6a6a78",
+    "catalogue": true,
+    "style": "dwarf",
+    "kind": "bed",
+    "size": [2, 2],
+    "turns": 2
+  },
+  {
+    "id": "forged-rug",
+    "name": "Forge-pattern rug",
+    "price": 180,
+    "color": "#5a5a6a",
+    "catalogue": true,
+    "style": "dwarf",
+    "kind": "rug",
+    "rug": true,
+    "size": [3, 2],
+    "turns": 2
+  },
+  {
+    "id": "forge-lamp",
+    "name": "Forge lamp",
+    "price": 160,
+    "color": "#d89a40",
+    "catalogue": true,
+    "style": "dwarf",
+    "kind": "lamp",
+    "light": 6
+  },
+  {
+    "id": "slit-window",
+    "name": "Smithed slit window",
+    "price": 190,
+    "color": "#4a4a58",
+    "catalogue": true,
+    "style": "dwarf",
+    "kind": "window",
+    "wall": true
+  },
+  {
+    "id": "rune-painting",
+    "name": "Rune plate",
+    "price": 210,
+    "color": "#8a7a62",
+    "catalogue": true,
+    "style": "dwarf",
+    "kind": "painting",
+    "wall": true
+  },
+  {
+    "id": "iron-shelf",
+    "name": "Iron shelf",
+    "price": 320,
+    "color": "#6a6a72",
+    "catalogue": true,
+    "style": "dwarf",
+    "kind": "shelf",
+    "size": [2, 1]
+  },
+  {
+    "id": "cave-moss-plant",
+    "name": "Cave-moss trough",
+    "price": 110,
+    "color": "#5a7a5a",
+    "catalogue": true,
+    "style": "dwarf",
+    "kind": "plant"
+  },
+  {
+    "id": "forge-hearth",
+    "name": "Forge hearth",
+    "price": 480,
+    "color": "#4a4a52",
+    "catalogue": true,
+    "style": "dwarf",
+    "kind": "hearth",
+    "size": [2, 1],
+    "light": 4
+  },
+  {
+    "id": "dwarf-wall-lamp",
+    "name": "Dwarf wall lamp",
+    "price": 140,
+    "color": "#d89a40",
+    "catalogue": true,
+    "style": "dwarf",
+    "kind": "lamp",
+    "wall": true,
+    "light": 2
+  },
+  {
+    "id": "starry-chair",
+    "name": "Starlit chair",
+    "price": 90,
+    "color": "#5a4a8a",
+    "catalogue": true,
+    "style": "wizard",
+    "kind": "chair",
+    "turns": 4
+  },
+  {
+    "id": "brass-table",
+    "name": "Brass-legged table",
+    "price": 260,
+    "color": "#6a5a9a",
+    "catalogue": true,
+    "style": "wizard",
+    "kind": "table",
+    "size": [2, 2],
+    "turns": 2
+  },
+  {
+    "id": "canopy-bed",
+    "name": "Star canopy bed",
+    "price": 450,
+    "color": "#4a3a7a",
+    "catalogue": true,
+    "style": "wizard",
+    "kind": "bed",
+    "size": [3, 2],
+    "turns": 2
+  },
+  {
+    "id": "star-rug",
+    "name": "Star-chart rug",
+    "price": 180,
+    "color": "#3a3a8a",
+    "catalogue": true,
+    "style": "wizard",
+    "kind": "rug",
+    "rug": true,
+    "size": [4, 3],
+    "turns": 2
+  },
+  {
+    "id": "glass-orb-lamp",
+    "name": "Glass orb lamp",
+    "price": 160,
+    "color": "#80c0e0",
+    "catalogue": true,
+    "style": "wizard",
+    "kind": "lamp",
+    "light": 6
+  },
+  {
+    "id": "glass-window",
+    "name": "Stained-glass window",
+    "price": 190,
+    "color": "#2a2a5a",
+    "catalogue": true,
+    "style": "wizard",
+    "kind": "window",
+    "wall": true
+  },
+  {
+    "id": "star-painting",
+    "name": "Star map",
+    "price": 210,
+    "color": "#7a5a9a",
+    "catalogue": true,
+    "style": "wizard",
+    "kind": "painting",
+    "wall": true
+  },
+  {
+    "id": "book-shelf",
+    "name": "Tall book shelf",
+    "price": 320,
+    "color": "#5a4a6a",
+    "catalogue": true,
+    "style": "wizard",
+    "kind": "shelf",
+    "size": [2, 1]
+  },
+  {
+    "id": "glow-plant",
+    "name": "Glow-bloom plant",
+    "price": 110,
+    "color": "#4a9a8a",
+    "catalogue": true,
+    "style": "wizard",
+    "kind": "plant"
+  },
+  {
+    "id": "brass-hearth",
+    "name": "Brass hearth",
+    "price": 480,
+    "color": "#6a4a7a",
+    "catalogue": true,
+    "style": "wizard",
+    "kind": "hearth",
+    "size": [2, 1],
+    "light": 4
+  },
+  {
+    "id": "wizard-wall-lamp",
+    "name": "Wizard wall lamp",
+    "price": 140,
+    "color": "#80c0e0",
+    "catalogue": true,
+    "style": "wizard",
+    "kind": "lamp",
+    "wall": true,
+    "light": 2
   }
 ]

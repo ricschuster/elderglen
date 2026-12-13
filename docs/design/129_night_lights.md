@@ -60,8 +60,7 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    02:00. Measured in the owner's game in all four seasons (SC-246, note 131). First ruled
    "deepens until 02:00" from the owner's night screenshots, which only showed it still
    deepening at 22:00; the all-day runs show it stops. Considered: Stardew's start with the
-   deepening to 02:00; keeping our older nightfall times. **Build pending** (see Build
-   outline, item 2).
+   deepening to 02:00; keeping our older nightfall times. Built (see Built).
 5. **By day:** lamp posts and lanterns are unlit by day and light at dusk (`onlyAtNight` true,
    and read). They need an unlit picture each.
 6. **Fires by hand (Stardew).** Campfires and braziers are placed unlit; using one lights it
@@ -75,7 +74,7 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    lean F, blended in while it rains (SC-247, `rain-night-stardew.png` in the review folder).
    Placeholder `NIGHT_MULT_RAIN` about 0.18, 0.22 and 0.32 of day, tuned in game. Pools keep
    their size; Stardew's weaker pools in rain are not copied unless they look wrong in game.
-   Considered: the same night as a clear day. **Build pending.**
+   Considered: the same night as a clear day. Built (see Built).
 9. **Rain by day: Stardew's grey-blue cast (Stardew; added 2026-12-12).** While it rains the
    whole outdoor view takes a grey-blue cast from morning to dusk, at Stardew's measured
    strength (SC-248): each channel scaled and offset, about red x 0.73 - 29, green x 0.79 - 3,
@@ -83,7 +82,26 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    The rain night colour (ruling 8) sits on top of it after dusk, as Stardew's night ratios
    were measured against its rainy day. Indoors and the mines take no rain cast. Chosen from
    `rain-day-mock.png` (our farm at none, half and Stardew strength). Considered: half
-   strength; no tint by day. **Build pending.**
+   strength; no tint by day. Built (see Built).
+10. **One dark reference for the sky, music, windows and pet** (owner, 2026-12-12). Music,
+    cottage windows, lamps and pets switch at set points on the sky's darkness (`nightDepth`), so
+    they move with season and the new curve. Fishing keeps its own times (`FISH_NIGHTFALL`) so
+    fish odds do not change. Indoors keeps `darknessIndoors` for the room's own light (note 131).
+    Considered: fixed clock times per season (Stardew, not checked); leaving the separate clocks.
+    Built (see Built, N4).
+11. **Mine light per band, with a darker variant on each band's last ten floors (Stardew)** (owner,
+    2026-12-12). Measured in the owner's Stardew (normal mines, shots in the git-ignored
+    `docs/reference/stardew/screenshots/mines/`): each band of 40 floors has its own light. Upper
+    (floors 1 to 40): dark and warm, about 48, 25, 16 of 255 away from lights. Ice (41 to 80): bright,
+    nearly daylight, cool, about 110, 165, 185. Lava (81 to 120): very dark, blue holds while red and
+    green fall, about 35, 15, 57. The darker variants are fixed themes, not random, per the Stardew
+    wiki's Mines page: 31 to 39 shadow floors (near black, about 23, 23, 26), 71 to 79 castle (not
+    measured), 111 to 119 darker crimson (about 48, 14, 28). Considered: random dark floors (the
+    first reading, wrong); one light for all floors (ours until now, `MINE_DEPTH` 0.55 grey purple).
+    Built (see Built, N5).
+12. **Light pools warm yellow (Stardew)** (owner, 2026-12-12). Lamps and torches read warm yellow at
+    the centre, about 250, 190, 116, not salmon pink. Every pool (outdoors, indoors, mines) moves
+    toward that. Considered: indoors only; leave as is. Built (see Built, N5).
 
 ## Build outline (built 2026-12-12, see Built)
 
@@ -94,7 +112,7 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    blend is picked from the mock. Replaces the `night` rectangle and `paintGlow`.
 2. **Curve.** `darkness()` returns a value that keeps rising to 02:00; the night colour per
    step is a small table (placeholder numbers in `docs/design/07_tuning_numbers.md`).
-   Pending after the ruling 4 change: the fade start per season becomes 18:00, 18:00, 17:00,
+   Built after the ruling 4 change: the fade start per season becomes 18:00, 18:00, 17:00,
    15:00 (`NIGHTFALL` moves to one hour later than that, as `darkness()` and `nightDepth()`
    start an hour before it), and `nightDepth` rises to 1 over about 285 minutes, then holds.
 3. **Radius.** A light's `radius` is the outer edge of its fade; full lift inside about a third
@@ -105,7 +123,7 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    toggled by use; unlit stills for the five lamps and lanterns and the three fires.
 6. **Mines.** The same light map at full darkness, near black, with the floor's lights as
    pools. The mine's own tint is checked in the mock.
-7. **Not changed:** cottage windows (they keep drawing above the dark), indoor maps (no night).
+7. **Not changed:** cottage windows (they keep drawing above the dark). Indoor maps get their own night (note 131).
 
 ## Next
 
@@ -129,4 +147,25 @@ Rulings 5 and 6 and the unlit pictures followed the same day (bullets below).
 - NL5, ruling 6: campfire, wood brazier and stone brazier are placed unlit. The Action key toggles `state.lit` (`toggleFire`, wired in `actOn`, lines "You light the campfire." and "You put out the campfire."); Use still lifts, and a lifted fire goes back down unlit. Saves from before NL5 with a placed campfire or brazier now load unlit.
 - NL5 halo check: `HALO_HEADS` offsets for the three lanterns fixed from the real pictures (keepsake also needs a 3 px left shift, `dx`). Look sheet `art-source/build/review/nl5-lit-state.png`.
 - Follow-up: guests cannot light or put out a fire (the guest action path has no intent kind for it, and a new kind is out of scope). Follow-up: the shot script's day crop of the gourd lantern is hidden by the horse naming screen on day one.
-- Left: the mine darkness (`MINE_DEPTH` 0.55, not rendered yet), colour tuning in game, guest fire toggle, the look script's horse screen.
+- Left: the mine light numbers are placeholders for the owner's look (N5 built the per band light), colour tuning in game, guest fire toggle, the look script's horse screen.
+
+## Built (N1, 2026-12-12)
+
+- Ruling 4: `NIGHTFALL` is 19:00, 19:00, 18:00, 16:00 (fade start 18:00, 18:00, 17:00, 15:00);
+  `nightDepth` eases to 1 at start plus 285 minutes, then holds flat. `darkness()` keeps its 90
+  minute fade from the new start (audio, windows, lamps follow). Fishing keeps its own old
+  night times (`FISH_NIGHTFALL`).
+- Ruling 8: `NIGHT_MULT_RAIN` (0.18, 0.22, 0.32) replaces `NIGHT_MULT` while it rains outdoors.
+- Ruling 9: `RAIN_CAST` in `clock.ts`, drawn outdoors only as two full-view layers under the dark: a
+  multiply (the scales, with the small negative red and green offsets folded in at mid
+  brightness) and an additive blue lift of 52. An approximation of scale and offset.
+- N3 (2026-12-12): fixes from a lighting review. `isOutdoorMap(map, mapId)` in `src/core/blocking.ts` is the one outdoors rule: not `indoors`, not a mine floor, and either soil, `wild`, or a listed village or festival open map (`green`, `hedge`, `hedge-even`, `hearthwell`, `outpost`), because Tiled maps mark only the greenhouse `indoors`, so interiors carry no marker. `FarmScene.openAir` uses it for the night depth, colour, rain, the rain cast and `lampsOn()`, so the village and the wild maps get the farm's night, not the indoor violet. Lamps and lamp halos burn from `nightDepth >= LAMPS_ON_DEPTH` (0.1), not from the fade start (`lampsLit` in `clock.ts`). Window patches are scaled by `WINDOW_RAIN` (0.4) in rain. `poolStamp` is destroyed on each map setup; `lampsOn()` is read once per frame and lamp head offsets are cached per texture; `lampsWereOn` resets on a map change so the flip does not redraw twice. Tests: `tests/outdoors.test.ts`. Look: `scripts/playtest/n3-look.mjs`, `art-source/build/review/n3-village.png`. Follow-up: dirty-flag redraws for the light map; ambient audio still keys on `outdoorSoil`.
+- N4 (2026-12-12): ruling 10. `clock.ts` gains `MUSIC_NIGHT_DEPTH` (0.5), `WINDOWS_LIT_DEPTH` (glow from 0.05 to full at 0.3), `PET_IN_DEPTH` (0.3) beside `LAMPS_ON_DEPTH` (0.1), and `depthMinute(season, depth)`, the first minute a depth is reached. `darkness()` and `DUSK_MINUTES` are removed. Audio (`chooseMusic`, `chooseAmbient`), `windowGlow` input (read in `FarmScene` from `nightDepth`, outdoors by `openAir`, so village maps get it too) and the pet (`farm-pet.ts`, in at `PET_IN_DEPTH`, arrival cut-off two hours before `depthMinute(season, PET_IN_DEPTH)`) use them. Crossing times, spring and summer / fall / winter: music 20:23 / 19:23 / 17:23; windows start 18:39 / 17:39 / 15:39, full 19:44 / 18:44 / 16:44; pet in 19:44 / 18:44 / 16:44. Tests: `tests/outdoors.test.ts`.
+- N5 (2026-12-12): rulings 11 and 12. `src/core/minelight.ts` `mineLight(floor)` returns the band's
+  `light` from `mine-bands.json`, or its `late` light on the band's floors 31 to 39, 71 to 79, 111 to
+  119, as a multiply at full strength in `drawGlow` (`MINE_DEPTH` removed). Chosen: upper [0.35, 0.28,
+  0.24], ice [0.80, 0.90, 1.0], lava [0.28, 0.12, 0.55]; late: shadow [0.08, 0.08, 0.10], castle
+  [0.60, 0.70, 0.80] (no measurement, the ice light darkened, placeholder), crimson [0.38, 0.10,
+  0.20]. `POOL_WARM` (250, 190, 116) in `clock.ts` colours the pool and the halo. Tests:
+  `tests/minelight.test.ts`. Look: `scripts/playtest/n5-look.mjs`. Follow-up: no on-enter message hook
+  was trivial to reuse, so no line shows on entering a shadow floor.

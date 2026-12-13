@@ -15,6 +15,7 @@ import { logCleared } from "./logs";
 import { isAreaMap } from "./areas";
 import { isFarmMap } from "./farmtypes";
 import { lightMapKey } from "./lights";
+import { mineFloorOf } from "./mines";
 import type { FarmMap } from "./map";
 import { storeOf } from "./mapstore";
 import { pondBlocks } from "./pond";
@@ -36,6 +37,26 @@ export interface BlockWorld {
 /** True on a map with the farm's soil: its trees, weeds, forage and machines live here. */
 export function outdoorSoil(map: FarmMap): boolean {
   return map.hasSoil && !map.indoors;
+}
+
+/** Outdoor maps with no soil and no `wild` property: the village outdoors and the festival hedge (note 129, N3). */
+const OPEN_AIR_MAPS: ReadonlySet<string> = new Set([
+  "green",
+  "hedge",
+  "hedge-even",
+  "hearthwell",
+  "outpost",
+]);
+
+/**
+ * True when the map is open to the sky, so the outdoor night, the rain and the dusk lamps apply.
+ * Tiled maps only mark `indoors` on the greenhouse and `wild` on the areas, so interiors have no
+ * marker; the test is positive: a farm soil map, a `wild` area, or a listed village or festival
+ * outdoor map. A mine floor is never open air.
+ */
+export function isOutdoorMap(map: FarmMap, mapId: string): boolean {
+  if (map.indoors || mineFloorOf(mapId) !== undefined) return false;
+  return map.hasSoil || map.wild || OPEN_AIR_MAPS.has(mapId);
 }
 
 /** True outdoors on the farm or an area map: the map whose trees, rocks and forage are the state's. */

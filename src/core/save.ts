@@ -70,7 +70,12 @@ import {
   type PlayerSave,
   type WalletMode,
 } from "./players";
-import { Furniture, migrateCatalogue, type FurnitureSave } from "./furniture";
+import {
+  Furniture,
+  giveStartFurniture,
+  migrateCatalogue,
+  type FurnitureSave,
+} from "./furniture";
 import type { Mailbox, MailEntry } from "./mail";
 import { loadCabinBook, type CabinBook } from "./cabins";
 import { loadLostFound, saveLostFound, type LostFound } from "./lostfound";
@@ -97,6 +102,7 @@ import type { Wardrobe, WardrobeSave } from "./hats";
 import {
   BUILD_DAYS,
   HOUSE_LAYOUT,
+  HOUSE_MAP,
   MAX_HOUSE_TIER,
   CELLAR_MAP,
   type HouseBuild,
@@ -395,6 +401,12 @@ export function newGame(
   Object.defineProperties(
     world,
     Object.getOwnPropertyDescriptors(localView(players)),
+  );
+  // Oriel's leftovers furnish the cottage (note 130, ruling 9).
+  giveStartFurniture(
+    world as unknown as GameState,
+    maps.get(HOUSE_MAP),
+    HOUSE_MAP,
   );
   return world as unknown as GameState;
 }
