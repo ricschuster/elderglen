@@ -539,7 +539,7 @@ describe("cellar map", () => {
     const cellar = maps.get(CELLAR_MAP);
     expect(isHouseMap(CELLAR_MAP)).toBe(false);
     expect(maps.maxTier(CELLAR_MAP)).toBe(0);
-    expect([cellar.width, cellar.height]).toEqual([19, 16]);
+    expect([cellar.width, cellar.height]).toEqual([19, 17]);
     expect(maps.problems()).toEqual([]);
   });
 
@@ -564,11 +564,19 @@ describe("cellar map", () => {
     expect(exitOpen(stairs, new Set(houseHolds(3)))).toBe(true);
   });
 
-  it("makes the cellar stairs a tap target of 40 px or more", () => {
+  it("goes up through a one tile doorway in a 3 row top wall, as the house door (ruling 5)", () => {
     const map = maps.get(CELLAR_MAP);
     const exit = map.exits[0]!;
-    expect(exit.w * map.tileSize).toBeGreaterThanOrEqual(40);
-    expect(exit.h * map.tileSize).toBeGreaterThanOrEqual(40);
+    expect([exit.w, exit.h]).toEqual([1, 1]);
+    expect(exit.y).toBe(0);
+    const from = map.entry("from_above")!;
+    expect(from.x).toBe(exit.x);
+    expect(from.y).toBe(3);
+    // the doorway runs through all three wall rows and the room below it is walkable
+    const walkable = map.reachable(from);
+    for (const y of [0, 1, 2])
+      expect(walkable.has(`${exit.x},${y}`)).toBe(true);
+    expect(walkable.has(`${exit.x - 1},1`)).toBe(false);
   });
 
   it("goes down through a one tile doorway, as the front door (owner, 2026-12-13)", () => {

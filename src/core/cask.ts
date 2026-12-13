@@ -228,6 +228,10 @@ export function placeCask(
     if (
       map.isBlocked(x, y) ||
       map.exitAt(x, y) ||
+      // the stair's slot runs two tiles on from the exit through the wall
+      map.exits.some(
+        (e) => x >= e.x && x < e.x + e.w && Math.abs(y - e.y) <= 2,
+      ) ||
       map.entries.some((e) => e.x === x && e.y === y) ||
       map.serviceAt(x, y) ||
       g.casks.at(x, y, mapId)
