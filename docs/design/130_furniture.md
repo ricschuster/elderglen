@@ -228,6 +228,11 @@ then finish with a separate shape pass. Owner's rulings above stand; the sizes h
   Human reviewer pass FAr done 2026-12-13 (`hand_far.py`: farmhouse table and writing desk tops
   lifted to scrubbed pale oak seen from above, the table's double seams made single, the turned
   oak bed redrawn by the turned bed rule as the reference for the Brimmer and elf beds).
+  Hand draw round FAh done 2026-12-13 (`hand_fah.py`: grain, knots and plank ends placed by
+  hand on the table and desk tops, a cast shadow under the desk paper, soft pillow surrounds and
+  a stitched patch hem on both bed turns, turned bed headboard and foot board grain, braid,
+  weave, fringe and reed flecks on the rugs and mat, hearth brick courses, small marks on the
+  chairs, stool, chest, wardrobe, shelves and pot).
 
 ### The other four styles (Claude, 2026-12-12)
 
