@@ -74,6 +74,15 @@ floors (ruling 2)".
    hearth fixture goes; the start hearth piece stands under the chimney where it was and
    moves like any furniture (Stardew from memory, unchecked). Considered: an almanac on a
    lectern, Stardew's TV and a fixed hearth.
+5. **The owner's look at I2a to I2c (2026-12-13): approved,** with two changes, built the same
+   day: the weather glass loses its placeholder name tag (`isAlwaysDrawn` in
+   `core/nametags.ts`), and the way down to the cellar is a one tile doorway through the
+   kitchen's south wall at (24, 38 to 40), drawn and entered as the front door, not a 3 by 3
+   opening in the floor ("one slot is enough").
+6. **The cellar is a cool stone room (Stardew, from memory, unchecked):** dim grey stone walls
+   and floor, plain, bare until casks stand in it; no barrel vault rib. Its stairs up are one
+   slot, as the house side. This replaces proposal 5. Considered: our own set with a vault rib
+   and packed earth (proposal 5), and the house cob and flags.
 
 ## Build plan
 
@@ -87,7 +96,7 @@ floors (ruling 2)".
 - **I2d coverings:** ten wallpapers and ten floors (ruling 3), data in `decor.json` with a
   people style and seller, the tint replaced by drawn faces and floors in the shell
   renderer; shape pass and reviewer; the owner's look with a render of every room.
-- **I2e the cellar set** (proposal 5, to be asked with the I2d look).
+- **I2e the cellar set** (ruling 6: cool stone room, one slot stairs up).
 
 ## Built
 
