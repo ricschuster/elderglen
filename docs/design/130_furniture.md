@@ -231,6 +231,7 @@ table that does not turn 32x48. Each package also draws its style's older pieces
 - **Brimmer:** burrow homely and low, round and soft shapes, honey oak and walnut, patchwork
   quilts, brass hat pegs, ledgers and favour boards, round windows. Pieces sit a little lower
   than human ones (Brimmer height, about 30 px, with a round build).
+  Reviewer pass FBr done 2026-12-12.
 - **Elf:** grown pale timber (ash and birch tones) with curved, branching lines, living leaves
   and vines, woven reed screens, moonpetal glow in cool silver green.
   FE first draw 2026-12-12; shape pass FEb done 2026-12-12.
