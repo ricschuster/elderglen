@@ -14,6 +14,9 @@
     "curved-table-1",
     "farmhouse-table-0",
     "farmhouse-table-1",
+    "forge-hearth-0",
+    "forge-hearth-0-lit",
+    "forged-rug-1",
     "grown-bed-0",
     "grown-bed-1",
     "grown-hearth-0",
@@ -25,6 +28,12 @@
     "rag-rug-1",
     "round-burrow-table-0",
     "round-burrow-table-1",
-    "round-table-0"
+    "round-table-0",
+    "slab-table-0",
+    "slab-table-1",
+    "stone-bed-0",
+    "stone-bed-1",
+    "stone-hearth-screen-0",
+    "stone-hearth-screen-0-lit"
   ]
 }
