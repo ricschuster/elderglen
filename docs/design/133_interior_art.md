@@ -86,6 +86,13 @@ Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
    with the night colours and the oak and vellum UI. Considered: pure black (Stardew), the
    building's outside drawn round the rooms as a cutaway.
 
+4. **The farm house furniture follows the player's people.** The start set (bed, hearth,
+   table, chair, rug, window, plant) comes in the style of the people the player picked (note
+   121), as things they brought along; Oriel's keepsake stays. The walls and floor stay
+   Oriel's cob, beams and flagstone (one farm house set) until the player papers them (ruling
+   2). This amends note 130 ruling 9. Considered: walls and floor following the people too
+   (five farm house sets), Oriel's human set for everyone, a set per farm type (Stardew).
+
 ## Open
 
 - Proposed items 1 to 6 (shell sets and their buildings, built-in fixtures, windows, art flow,
@@ -95,6 +102,9 @@ Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
 
 ## Build plan
 
+- **I0a, the start set by people (ruling 4):** `giveStartFurniture` picks the start pieces
+  from the player's people's core set (every style has a bed, hearth, table, chair, rug, window
+  and plant); tests per people.
 - **I0, the maps:** add one row to every interior's top walls (ruling 1), all maps in one
   package with the converter (`scripts/interiors/tmj-to-map.mjs`) or a script over the map
   JSON; markers, fixtures, exits and saves (placed furniture, `decor` rooms) shift with it;

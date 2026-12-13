@@ -80,6 +80,8 @@ wants the whole picture first (note 17), so this note sets the system before any
    Oriel's. They are ordinary furniture: moved and picked up, never sold (note 10).
    Considered: a set per farm type (Stardew), an empty house; the player's people's style,
    pieces mixed from Oriel's travels.
+   **Amended 2026-12-13 (note 133 ruling 4):** the start pieces come in the player's people
+   style, as things the player brought along; Oriel's keepsake stays.
 10. **Each villager keepsake token is its own small object** that says whose it is, 1 by 1,
     for a table or shelf: 31 small drawings. Considered: one token shape recoloured. Stardew
     has no known match (not checked).
