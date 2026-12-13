@@ -16,9 +16,9 @@ a (bright) and b (pale), orb glow f h i j k (pale cyan to deep), brass rivet q, 
 
     python3 art-source/furniture/wizard/hand_fw.py [--review] [--force]
 
-Writes every PNG, but refuses to overwrite an existing PNG unless given `--force` (the shape
-pass FWb edits the PNGs, after which they are the source). `--review` renders
-`art-source/build/review/fw-room.png` from the PNGs on disk.
+Frozen since the FWb shape pass: the PNGs are the source and the script refuses to overwrite
+an existing PNG unless given `--force` (which redraws the seed over the hand pass).
+`--review` renders `art-source/build/review/fwb-room.png` from the PNGs on disk.
 """
 import math
 import os
@@ -508,7 +508,7 @@ def pieces():
     return out
 
 
-REVIEW = os.path.join(ROOT, "art-source", "build", "review", "fw-room.png")
+REVIEW = os.path.join(ROOT, "art-source", "build", "review", "fwb-room.png")
 WARM, CYAN = (200, 100, 50), (60, 170, 200)
 LIGHTS = (  # (lit picture, its x, its top, glow centre in the room, radius, glow colour)
     ("brass-hearth-0-lit", 8, 0, (24, 36), 64, WARM),
@@ -631,7 +631,8 @@ def main():
     paths = {n: os.path.join(HERE, n + ".png") for n in NAMES}
     existing = [n for n, p in paths.items() if os.path.exists(p)]
     if existing and "--force" not in sys.argv:
-        print("not overwriting", len(existing), "existing pictures (--force redraws the seed)")
+        print("frozen: the PNGs are the source since the FWb shape pass; not overwriting",
+              len(existing), "pictures (--force redraws the seed)")
     else:
         built = pieces()
         assert set(built) == set(NAMES), set(built) ^ set(NAMES)
