@@ -38,7 +38,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
     by people style, from the checked layouts (note 86); (3) the furniture stands drawn as part of
     each shop's interior. Note 133 (2026-12-13): 3 row top walls, wallpaper covers the whole
     wall, warm near-black outside; I0 built (house 3 row walls, layout 6), I1 key frame structure pass built
-    2026-12-13c; I1b shape pass 2026-12-13d; I1c and I1e (the set in game, farm house only) built 2026-12-13e; next the owner's look at the house in game, then I2.
+    2026-12-13c; I1b shape pass 2026-12-13d; I1c and I1e (the set in game, farm house only) built 2026-12-13e; next the owner's look at the house in game, then I2. Note 134 (bed piece is the sleep spot) built 2026-12-13f.
 6. **Item icons by the new drawing rules (note 115).** Icons, machines, decor, fruit trees,
    young stages and all five furniture sets done and approved by 2026-12-13 (detail in
    `PRIORITIES_ARCHIVE.md`). Left: the owner's look at the in-game young trees; fruit tree sway;
