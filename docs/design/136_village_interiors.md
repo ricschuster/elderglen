@@ -573,3 +573,47 @@ get a plan of their own**, shaped by who lives there, and their own furnishing.
   the playtest targets.
 - **P3 furnishing:** per household (rule 3), with the shape pass, the independent review,
   fixes and the hand draw round before the owner's look.
+
+### Built: P1 (2026-12-14)
+
+Plans drafted in `docs/design/drafts/interiors-draft/plans.py` (the plan ASCII is in each
+`.txt`), checked with `gen.py`, shown on one sheet by `sheet_p1.py`. Review image:
+`art-source/build/review/p1-plans.png` (shop rooms greyed, family rooms named).
+
+- **Store** (`general-store-v2`, 36 by 37): chain shop, stockroom, kitchen-diner; signature
+  the long table with benches both sides and a small hearth, no living room; Fitch's room
+  off the stockroom, Odette and Dorrie's room north of the diner.
+- **Smithy** (22 by 24): one room on the forge's north wall; signature the kitchen run and
+  hearth sharing the forge chimney wall, with a box-bed alcove behind the gate.
+- **Hatter** (22 by 36): corridor; signature the workroom (hat blocks, dye pots, a stove)
+  between shop and hall, Cordelia west, kitchen east, Barnaby's sketching room at the north
+  end.
+- **Inn** (42 by 32): kitchen hub; signature the big hearth the family sits round, pantry
+  north, parents south, Pim's small nook east; tap room, guest wing and courier stay.
+- **Sawmill** (30 by 30): open plan, split level; signature the carved hearth in one
+  timbered hall, stairs up to a gallery with a bedroom at each end.
+- **Gardener's burrow** (33 by 15): long, east to west; entry into the garden room (window
+  run), then kitchen-sitting in one small room, then the bedroom.
+- **Retired burrow** (32 by 24): hub and spokes; signature the round parlour with a central
+  stove, entry straight into it, kitchen, pantry, couple's room, Toby's room, sunroom off it.
+- **Young burrow** (24 by 22): winding warren; entry straight into the kitchen, a crooked
+  passage, Linnet NW and Thistle E at opposite ends, a shared nook (no living room).
+
+Gates and marks: gate ids unchanged per map (`parents`/`child` at the store, sawmill and
+inn, plus `courier` at the inn; `smith`; `cordelia`, `barnaby`; `gardener`; `couple`,
+`grandchild`; `young-a`, `young-b`). Every old mark name is kept; the store gets the
+pilot's marks including `door-kitchen-1/2`, now on the stockroom to diner opening. Marks
+that moved with their rooms: `spot-home-*`, `bed-*`, `spot-potting`, `spot-sunroom`. Shop
+marks are at their old plan coordinates. All checks pass (every tile and mark reachable
+with gates open, only bedrooms behind gates).
+
+Judgement calls:
+
+- Shop rooms keep their plan coordinates, but the generator re-bases on the plan's
+  top-left, so tile coordinates shift in P2 where a plan grows north (hatter, sawmill).
+- Stairs (sawmill "step up") are an ordinary 2 wide floor opening; the step is for art in P3.
+- The smithy hearth and kitchen run sit on the room's south row against the forge's back
+  wall; the hatter's family sits by the workroom stove, the inn's by the kitchen hearth.
+- Bedrooms are gated along the wall; Barnaby's and the parents' (store, inn) gates are
+  2 wide horizontal doors in the north or south wall.
+- The store is output as `general-store-v2`; `general-store.tmj` is untouched.
