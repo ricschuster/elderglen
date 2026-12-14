@@ -8,7 +8,7 @@ import {
   cornerScroll,
   hudScale,
   hudSlot,
-  hudContentW,
+  topRowW,
   barWidth,
   marginPad,
   menuZoom,
@@ -194,16 +194,18 @@ describe("pinch zoom", () => {
 });
 
 describe("hudSlot (note 102)", () => {
-  it("is 64 on a wide desktop window and 48 when it does not fit", () => {
+  it("is 64 on a desktop window wide enough for the top row, else 48", () => {
     expect(barWidth(64)).toBe(812);
-    expect(hudSlot(100, false, 1280)).toBe(64);
-    expect(hudSlot(100, false, hudContentW(64))).toBe(64);
-    expect(hudSlot(100, false, hudContentW(64) - 1)).toBe(48);
+    expect(topRowW(64)).toBe(1152);
+    expect(topRowW(48)).toBe(960);
+    expect(hudSlot(100, false, 1920)).toBe(64);
+    expect(hudSlot(100, false, topRowW(64))).toBe(64);
+    expect(hudSlot(100, false, topRowW(64) - 1)).toBe(48);
   });
   it("needs a wider window at a bigger UI size", () => {
-    expect(hudSlot(150, false, 1200)).toBe(48);
-    expect(hudSlot(150, false, 1250)).toBe(64);
-    expect(hudSlot(75, false, 700)).toBe(64);
+    expect(hudSlot(150, false, 1700)).toBe(48);
+    expect(hudSlot(150, false, 1728)).toBe(64);
+    expect(hudSlot(75, false, 900)).toBe(64);
   });
   it("is 64 on touch, and 48 only in a window too short for six slots", () => {
     expect(hudSlot(100, true, 3000)).toBe(64);
@@ -214,11 +216,11 @@ describe("hudSlot (note 102)", () => {
     expect(hudSlot(150, true, 1280, 800)).toBe(64);
     expect(hudSlot(150, true, 1280, 600)).toBe(48);
   });
-  it("the chosen bar always fits at the scale used", () => {
+  it("the chosen top row always fits at the scale used", () => {
     for (const w of [500, 700, 900, 1280, 1920]) {
       const slot = hudSlot(100, false, w);
       expect(
-        hudContentW(slot) * hudScale(100, false, w, hudContentW(slot)),
+        topRowW(slot) * hudScale(100, false, w, topRowW(slot)),
       ).toBeLessThanOrEqual(w + 1e-6);
     }
   });

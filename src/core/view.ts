@@ -122,6 +122,17 @@ export function hudContentW(slot: number): number {
   return barWidth(slot) + BAR_MARGINS;
 }
 
+/**
+ * Desktop HUD units beside the bar on the top row: the clock panel (300), its margin from the
+ * window's right edge (16), and a 12 unit gap each side of the bar (note 102).
+ */
+export const TOP_ROW_EXTRA = 300 + 16 + 2 * 12;
+
+/** Desktop: the top row's width for a slot size, the bar left of the clock panel. It must fit the window. */
+export function topRowW(slot: number): number {
+  return barWidth(slot) + TOP_ROW_EXTRA;
+}
+
 /** Touch column: padding beside the slots and above the first (HUD units). */
 export const COL_PAD = 8;
 
@@ -129,8 +140,9 @@ export const COL_PAD = 8;
 const MIN_BIG_COLUMN = 6;
 
 /**
- * The base slot size. Desktop: 64 on a window wide enough to show the whole
- * bar at the UI size set, otherwise 48. Touch: 64 as well (settled 2026-11-20,
+ * The base slot size. Desktop: 64 on a window wide enough for the whole top row (the
+ * bar left of the clock panel, `topRowW`) at the UI size set, otherwise 48 (note 102,
+ * 2026-12-14). Touch: 64 (settled 2026-11-20,
  * the 44 slots were too small on tablets), unless the window is so short that
  * fewer than six big slots fit in the column, then 48.
  */
@@ -146,7 +158,7 @@ export function hudSlot(
     return uh >= need ? SLOT_BIG : SLOT_SMALL;
   }
   const scale = hudScale(percent, false);
-  return windowW >= hudContentW(SLOT_BIG) * scale ? SLOT_BIG : SLOT_SMALL;
+  return windowW >= topRowW(SLOT_BIG) * scale ? SLOT_BIG : SLOT_SMALL;
 }
 
 /**

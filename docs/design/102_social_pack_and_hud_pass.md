@@ -88,6 +88,30 @@ Status: draft, owner feedback 2026-11-16. Design before build. Extends notes 49
 
 The pack stays at 12 slots including the four tools (Stardew).
 
+### The desktop toolbar moves to the top (owner, 2026-12-14)
+
+Near the bottom edge of a map the camera stops scrolling, so the player walks down the
+screen and under the bottom bar. Stardew moves its toolbar to the top of the screen then
+(its "Lock Toolbar" option keeps it at the bottom, see-through; saved Options page). We
+do the same on desktop, with no lock option for now. Touch keeps its left column, which
+never covers the map.
+
+- **When:** the bar goes up when the player's feet are below 60% of the screen's height,
+  as happens where the camera stops at a map's south edge, and back down once they are above
+  55%, so it does not flicker on one row. Owner's Stardew shots: down with the feet at about
+  47%, up at about 62%. A first rule (two tiles from the bar) fired too late on maps with
+  woods drawn past the south edge, such as the farm (owner, 2026-12-14).
+- **Size:** the big 64 unit slot when the whole top row fits the window (the bar, 12 unit
+  gaps each side, the clock panel and its margin: 1152 units, `topRowW`), else the 48 slot.
+  In a 1920 wide window the big bar is about 42% of the width, Stardew's share.
+- **Where:** at the top, the bar sits in the room left of the clock panel. The HUD scale
+  is cut, as it already was for the bar alone, until that top row fits the window, so in a
+  small window the whole HUD shrinks a little and the bar never slides under the panel (it
+  does in Stardew, owner's check 2026-12-14).
+- **What moves with it:** the held item's name goes under the bar, and the top left
+  status, message and hint texts move down below the bar while it is up.
+- The bar's black room under outdoor maps (note 119 step 12.22) stays as built.
+
 ## Built status
 
 - **Batch A, Social tab: built (2026-11-16).** `socialRows` returns the whole
