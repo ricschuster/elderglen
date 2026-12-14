@@ -266,3 +266,45 @@ order (e)).
     untouched (no marker moves) and V3 adds its maps to the same file. Built-ins are drawn
     into the ground picture, as the house's counter is, so a person stands over them, not
     behind; the contact shade is the house's 30 percent dark.
+- **V3a the other seven Brimmer maps (2026-12-14):** plans in `src/content/interior-rooms.json`
+  for smithy, hatter, inn, sawmill and the three burrows; the picker and the painter are
+  unchanged (a map with a plan is composed by `paintRooms`). Data, tests
+  (`tests/interior-brimmer.test.ts`: every floor cell in a room or passage, every map
+  composes, no matching neighbour shelves or bins) and the review tool
+  (`brimmer/review_v3a.py`, `dump-rooms.ts` takes `MAP`). Review:
+  `art-source/build/review/v3a-maps.png` (all seven at 2x).
+  - **Smithy:** shop and forge timber; kitchen, living room and Bramwell's bedroom plaster.
+    Bramwell (smith, forge by 16:00) takes `wallpaper-ironband` and `floor-ironplate`. Built-ins:
+    counter, kitchen strip, crates. Placeholders: forge, anvil and quench cluster, grinder
+    bench, tool racks and ore bin, hearth, table, sofa, bed, wardrobes, pantry shelves.
+  - **Hatter:** hat shop timber; kitchen, living room and two bedrooms plaster. Cordelia (tidy,
+    sews) `wallpaper-linen` and `floor-planks`; Barnaby (sketches on the green) `wallpaper-fern`
+    and `floor-leaf`. Built-ins: two runs of shelves, counter, a display, kitchen strip.
+    Placeholders: sewing table, dye pots, hat block tables, second display pair, beds, hearth,
+    living room table, kitchen table and stove.
+  - **Inn:** tap room timber; guest rooms, pantry, kitchen, family room and bedrooms plaster.
+    Hattie and Podge share `wallpaper-burrow` and `floor-earth`; Pim (travellers' tales)
+    `wallpaper-stars` and `floor-starlit`; the courier Aldreth (roads and waystations)
+    `wallpaper-ashlar` and `floor-slate`; the guest rooms and family room keep the set.
+    Built-ins: bar counter (9 cells), kitchen strip. Placeholders: bar front row, bottle racks,
+    six tables, hearth, eight guest beds and cabinets, kitchen island, the pantry shelves,
+    both beds and wardrobes.
+  - **Sawmill:** shop and workshop timber; kitchen, living room, pantry, Wren's room and the
+    parents' bedroom plaster. Tilda and Rufus (timber) `wallpaper-moss` and `floor-birch`;
+    Wren (plays on the green and river) `wallpaper-daisy` and `floor-rush`. Built-ins: counter,
+    three crate stacks (the lumber), kitchen strip. Placeholders: lumber rack, saw bench, mill
+    gearing, log racks, big bed, child bed, wardrobes, hearth, tables.
+  - **Burrow gardener, retired, young:** all plaster. Alder `wallpaper-moss` and `floor-earth`
+    (garden soil); Hester and Walter (early to bed, tidy) `wallpaper-linen` and `floor-rush`;
+    Toby `wallpaper-sprig` and `floor-checker`; Linnet (runs the river path) `wallpaper-fern`
+    and `floor-birch`; Thistle (kitchen, errands) `wallpaper-sprig` and `floor-leaf`. Built-ins:
+    kitchen strip. Placeholders: pantry shelves, hearths, tables, beds, wardrobes, potting
+    benches, the retired sunroom pieces.
+  - **Judgement calls:** no window strips anywhere, as the outsides' windows are not checked
+    (to add with the next art step); no round windows. Strips are posts on the shop faces and
+    patches on the plaster, at columns picked by eye. East to west passages (inn tap room to
+    kitchen, sawmill shop to workshop, retired sunroom) have no step, as the step piece is
+    drawn across a north to south passage. The inn's back room is called pantry and the
+    guest rooms are one big room, no resident rooms; the bar counter stands on the bar's
+    back row with the front row left grey. Crates stand over the fixture cells and overlap
+    the unmarked cell above, as the shelves do.
