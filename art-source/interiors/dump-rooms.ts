@@ -1,12 +1,15 @@
-// Dumps the rooms picker's picks of a map (MAP, default general-store) as JSON on stdout, for
+// Dumps the rooms picker's picks of a map (env MAP, default general-store, run from the repo root) as JSON on stdout, for
 // `brimmer/review_v2.py` (note 136 V2). Bundled and run by that script; not part of the game.
-import store from "../../src/content/maps/general-store.json";
+import { readFileSync } from "node:fs";
 import { composeRooms, roomsOf } from "../../src/core/interior-rooms";
 import { composeShell } from "../../src/core/interior-shell";
 import { layersAtTier, type TiledMapJson } from "../../src/core/map";
 
-const json = store as unknown as TiledMapJson;
-const { plan, set } = roomsOf("general-store")!;
+const mapId = process.env.MAP ?? "general-store";
+const json = JSON.parse(
+  readFileSync(`src/content/maps/${mapId}.json`, "utf8"),
+) as TiledMapJson;
+const { plan, set } = roomsOf(mapId)!;
 const layers = layersAtTier(json, 0, new Set()).filter(
   (l) => l.type === "tilelayer",
 );
