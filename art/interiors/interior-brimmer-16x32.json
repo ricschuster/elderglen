@@ -1,0 +1,22 @@
+{
+  "cell": [16, 32],
+  "names": [
+    "int-brimmer-counter-left",
+    "int-brimmer-counter-mid",
+    "int-brimmer-counter-mid-b",
+    "int-brimmer-counter-scales",
+    "int-brimmer-counter-right",
+    "int-brimmer-bin-0",
+    "int-brimmer-bin-1",
+    "int-brimmer-bin-2",
+    "int-brimmer-bin-3",
+    "int-brimmer-bin-4",
+    "int-brimmer-kcounter",
+    "int-brimmer-ksink",
+    "int-brimmer-stand-human",
+    "int-brimmer-ore-bin-0",
+    "int-brimmer-ore-bin-1",
+    "int-brimmer-sewing-machine",
+    "int-brimmer-dye-pots"
+  ]
+}

@@ -229,3 +229,172 @@ order (e)).
   - **Timber wall boards:** `tface-plain-0` and `-1` move one seam (wider boards), one board a darker
     tone, a few lit edge runs; `post`, `patch` and `window` take a darker board and lit runs. Strip
     edge columns unchanged so the faces still join.
+- **V2 Brimmer in game (2026-12-14):** the approved set packed and the general store drawn.
+  - **Sheet:** `art-source/interiors/export.py` packs the frozen PNGs into
+    `art/interiors/interior-brimmer-16x16` (135 cells: face strips cut to rows
+    `int-brimmer-tface-<kind>-<row>`, plank and quarry blocks to ninths, doorway, passage,
+    `bpassage`, step, `void`, the named rim pieces and `int-brimmer-rim`, a swatch of the
+    timber rim, void and cream rim), `-16x48` (whole face strips for the vault, shelves,
+    island, range, larder, child bed), `-16x32` (counters incl. `counter-mid-b`, bins, kitchen
+    strip, stand) and `-32x48` (display, crates); tall pieces sit on the cell's foot. Named
+    rim pieces (`tcap-*`, `tcorner-out-*`, `bcorner-<corner>-<0..3>`, `bvault-left`,
+    `-right`, `bcap-*`) are the seed's `render` on its sample rooms, transparent off the rim.
+  - **Picker:** `src/core/interior-rooms.ts`, free of Phaser. A map with a plan in
+    `src/content/interior-rooms.json` names its set; each room takes a look and may take a
+    covering. It ports `render` whole: the rim rule, the vault per face segment and the
+    rounded corners (a disk opening, so a 2 cell reach: one pixel pass over the map, exact
+    distance transform). A cell whose rim equals a named piece is named, else drawn by rule.
+    The house picker (`interior-shell.ts`) is unchanged. Tested in
+    `tests/interior-brimmer.test.ts`: the store's wall tops and rims equal the key frame's
+    render in every cell (`tests/fixtures/brimmer-store-rims.json`, made by
+    `brimmer/rims_fixture.py`).
+  - **Floor mixing:** planks take one of the four blocks per 3 by 3 group by hash and flip
+    across on a hash bit (the edge columns of every block are equal, so joins hold); no flip
+    down, as the lit board edges would face the wrong way. Quarry grout repeats every tile and
+    sits on the left and top, so a flip would double it: each quarry cell takes its own block
+    and ninth by hash instead, which breaks the grid more than a flip.
+  - **Drawn:** the store, both looks, the two coverings, doorway and step; built-ins on the
+    plan's `builtins` (the map has no fixture markers, so the key frame's table moved to the
+    data): shelves, counter, bins, island, displays, crates, kitchen strip, child bed, the
+    human stand; shelf and bin neighbours never match. Night (note 131) draws over unchanged.
+    Review: `art-source/build/review/v2-store-game.png` (in game beside the key frame, 3x).
+  - **Still placeholder:** the household furniture blocks (parents' bed, favour shelves,
+    hearth, armchairs, tables and chairs, the human corner's shelf and plant), wall pieces
+    (round window, lamps, painting) and the other seven Brimmer maps (V3). The two stretched V0
+    bed blocks (store parents, healer ward) stay as they are.
+  - **Judgement calls:** the room table is content data, not map objects, so the maps stay
+    untouched (no marker moves) and V3 adds its maps to the same file. Built-ins are drawn
+    into the ground picture, as the house's counter is, so a person stands over them, not
+    behind; the contact shade is the house's 30 percent dark.
+- **V3a the other seven Brimmer maps (2026-12-14):** plans in `src/content/interior-rooms.json`
+  for smithy, hatter, inn, sawmill and the three burrows; the picker and the painter are
+  unchanged (a map with a plan is composed by `paintRooms`). Data, tests
+  (`tests/interior-brimmer.test.ts`: every floor cell in a room or passage, every map
+  composes, no matching neighbour shelves or bins) and the review tool
+  (`brimmer/review_v3a.py`, `dump-rooms.ts` takes `MAP`). Review:
+  `art-source/build/review/v3a-maps.png` (all seven at 2x).
+  - **Smithy:** shop and forge timber; kitchen, living room and Bramwell's bedroom plaster.
+    Bramwell (smith, forge by 16:00) takes `wallpaper-ironband` and `floor-ironplate`. Built-ins:
+    counter, kitchen strip, crates. Placeholders: forge, anvil and quench cluster, grinder
+    bench, tool racks and ore bin, hearth, table, sofa, bed, wardrobes, pantry shelves.
+  - **Hatter:** hat shop timber; kitchen, living room and two bedrooms plaster. Cordelia (tidy,
+    sews) `wallpaper-linen` and `floor-planks`; Barnaby (sketches on the green) `wallpaper-fern`
+    and `floor-leaf`. Built-ins: two runs of shelves, counter, a display, kitchen strip.
+    Placeholders: sewing table, dye pots, hat block tables, second display pair, beds, hearth,
+    living room table, kitchen table and stove.
+  - **Inn:** tap room timber; guest rooms, pantry, kitchen, family room and bedrooms plaster.
+    Hattie and Podge share `wallpaper-burrow` and `floor-earth`; Pim (travellers' tales)
+    `wallpaper-stars` and `floor-starlit`; the courier Aldreth (roads and waystations)
+    `wallpaper-ashlar` and `floor-slate`; the guest rooms and family room keep the set.
+    Built-ins: bar counter (9 cells), kitchen strip. Placeholders: bar front row, bottle racks,
+    six tables, hearth, eight guest beds and cabinets, kitchen island, the pantry shelves,
+    both beds and wardrobes.
+  - **Sawmill:** shop and workshop timber; kitchen, living room, pantry, Wren's room and the
+    parents' bedroom plaster. Tilda and Rufus (timber) `wallpaper-moss` and `floor-birch`;
+    Wren (plays on the green and river) `wallpaper-daisy` and `floor-rush`. Built-ins: counter,
+    three crate stacks (the lumber), kitchen strip. Placeholders: lumber rack, saw bench, mill
+    gearing, log racks, big bed, child bed, wardrobes, hearth, tables.
+  - **Burrow gardener, retired, young:** all plaster. Alder `wallpaper-moss` and `floor-earth`
+    (garden soil); Hester and Walter (early to bed, tidy) `wallpaper-linen` and `floor-rush`;
+    Toby `wallpaper-sprig` and `floor-checker`; Linnet (runs the river path) `wallpaper-fern`
+    and `floor-birch`; Thistle (kitchen, errands) `wallpaper-sprig` and `floor-leaf`. Built-ins:
+    kitchen strip. Placeholders: pantry shelves, hearths, tables, beds, wardrobes, potting
+    benches, the retired sunroom pieces.
+  - **Judgement calls:** no window strips anywhere, as the outsides' windows are not checked
+    (to add with the next art step); no round windows. Strips are posts on the shop faces and
+    patches on the plaster, at columns picked by eye. East to west passages (inn tap room to
+    kitchen, sawmill shop to workshop, retired sunroom) have no step, as the step piece is
+    drawn across a north to south passage. The inn's back room is called pantry and the
+    guest rooms are one big room, no resident rooms; the bar counter stands on the bar's
+    back row with the front row left grey. Crates stand over the fixture cells and overlap
+    the unmarked cell above, as the shelves do.
+- **V3b (2026-12-14), seed:** the trade pieces of the smithy, hatter, inn and sawmill, drawn in the
+  Brimmer timber shop look (oak ramp, lit top edges, iron in the silver ramp) and placed on their
+  fixture cells. `art-source/interiors/brimmer/seed_trades.py` writes 34 PNGs beside the set (no
+  overwrite without `--force`; existing PNGs untouched); `export.py` packs them behind the old
+  cells (`TRADES`): the 16x16, 16x32, 16x48 and 32x48 sheets grow at the end, and new sheets
+  `interior-brimmer-32x32`, `-48x48` and `-64x48` hold the rest (the human and stone sheets are
+  byte for byte the same). Review: `art-source/build/review/v3b-trades.png` (each piece at 4x with
+  a human and a Brimmer on the ground shadow, the four shop rooms in game at 2x;
+  `brimmer/review_v3b.py`).
+  - **Smithy:** forge 48x48 (hood, flue, coal bed), tool-rack-3 48x40 and tool-rack-2 32x40 (wall
+    boards with hung tools over a low bench), ore-bin-0/1 16x32 (ore, coal), anvil 32x32 on a
+    stump, quench-tub 32x32, grinder 32x48 (stone wheel in a frame on a trestle), bar-rack 16x48.
+  - **Hatter:** hat-display-0/1 32x32 (trestle with hats on wooden heads), sewing-table 32x32,
+    sewing-machine 16x32 (treadle), dye-pots 16x32, hat-table 32x48, hat-bench 48x32.
+  - **Inn:** bar-front-left, -mid, -mid-b, -right 16x16 (panel skirt, kick board, brass foot rail on
+    the front row), bottle-rack-0/1 48x40 (wall), inn-table-0/1 64x40 (a 4 by 2 block: back bench,
+    table with tankards, front bench; the core set only has a 2 by 2 round table, so no fit),
+    cask-stack 32x48 (three casks and a keg, brass taps) in the pantry's 2 by 2 block.
+  - **Sawmill:** lumber-rack-0/1 48x48 (wall, plank layers on posts), lumber-rack-side 16x48,
+    lumber-stack 32x32, saw-bench 64x48 (frame saw over a log carriage), mill-gear-top 32x48 and
+    mill-gear-base 32x32 (two pieces stacked on the 2 by 4 block: shaft and wooden cogs),
+    log-rack-low 48x32 and log-rack-tall 32x48.
+  - **Judgement calls:** the map markers carry no piece names, so each block was matched by its
+    cell shape and the nearest spot or marker (forge in the alcove's 3 wide row, saw bench beside
+    `spot-workshop-saw`, sewing machine and dye pots on their marker cells). A block is drawn by
+    one picture covering it: a 1 by 2 block is a 16x32, a 4 by 2 table a 64x40, tall pieces
+    reach one cell up. The 1 by 3 smithy block on the west wall is a bar rack and the 1 by 4
+    column on the east wall two ore bins (not in the brief). The hatter's old `display` (fruit
+    baskets) became `hat-display-0` so the shop does not sell hats from fruit stands. The inn's
+    4 by 2 gid 11 block in the kitchen and the three wide hearth row stay grey (household).
+    The test `has every built-in the trade maps name in a sheet` is in
+    `tests/interior-brimmer.test.ts`.
+  - **For the shape pass:** hats on the hat blocks are saturated cones with little head showing;
+    the inn tables read as two benches and a slab, the table needs legs and a lit edge; log ends
+    and cogs are low contrast on the oak floor; the forge hood is a plain trapezoid and the coal
+    glow is a stripe; the saw blade and carriage are thin; the casks are boxes with hoops (need
+    bulge and stave shading); sewing machine and dye pots are small; tool silhouettes are
+    seed marks; the mill gear pair needs a shaft that lines up across the join.
+- **V3c (2026-12-14) shape pass, smithy and inn:** the 18 smithy and inn trade PNGs redrawn with
+  marks placed by hand coordinates (no scatter, no regeneration), sizes and footprints kept, and
+  judged at 8x; they are now the source (`seed_trades.py` keeps `SHAPED` even with `--force`).
+  Sheets re-exported; only these 18 cells changed. Review:
+  `art-source/build/review/v3c-before-after.png` (each piece before and after at 4x with a human
+  and a Brimmer on the ground shadow, the smithy and inn in game at 2x; `brimmer/review_v3c.py`).
+  - **Smithy:** forge with a stone flue, a flared hood (lit left slope, soot over the fire, an
+    iron lip band lit amber from below), a stone slab with a coal bed in ember steps round a hot
+    core, and a brick front of lit courses with quoins and an arched ash mouth; tool racks with
+    tongs (ring, arms to a pivot, jaws), hammers, a saw and a file, lit metal, a bench with a lit
+    nosing; ore bins in the store bins' slatted box with heaped lumps (stone and copper; coal with
+    a steel sheen); anvil with a lit face and horn, hardy hole and a hammer on a bark stump; quench
+    tub of bulging staves, two lit hoops, water with a lit back rim and tongs; grinder wheel with a
+    lit rim on an axle and crank, dipping in a trough; `bar-rack` is iron, steel and copper rods of
+    varied height in a trough under a pegged rail.
+  - **Inn:** bar front continues the counter's front down (bead moulding, one raised panel a
+    cell, kick board, brass foot rail on brackets, end caps); bottle racks with lit shelf lips and
+    wine bottles, tall bottles, jugs, flasks, vials, pewter mugs and lying bottles in green, amber,
+    brown, wine and clear (one blue each); inn tables with an oak top, lit nosing and legs between
+    a back and a front bench, tankards, plates, a candle or a jug; cask stack of three casks with
+    stave heads, lit hoops and brass taps, the keg on top with bulging staves.
+  - **Left:** in the inn the bar front block is 7 cells (x 3 to 9) under a 9 cell counter (x 3 to
+    11), so the lower tier stops short; widening it is a content change in `interior-rooms.json`.
+    The hatter and sawmill pieces are the next shape pass.
+- **V3d (2026-12-14) shape pass, hatter and sawmill:** the 16 hatter and sawmill trade PNGs
+  redrawn with marks placed by hand coordinates (no scatter, no regeneration), sizes and
+  footprints kept, judged at 8x in two rounds; they are now the source (added to `SHAPED`).
+  Sheets re-exported; only these 16 cells changed. Review:
+  `art-source/build/review/v3d-before-after.png` (each piece before and after at 4x with a human
+  and a Brimmer on the ground shadow, the hatter and sawmill in game at 2x;
+  `brimmer/review_v3d.py`).
+  - **Hatter:** pale wooden hat blocks (lit crown, chin, peg and foot) carrying felt hats in
+    brown, moss, wine, slate and one straw: bowler, wide brim, cloche, top hat and boater, each
+    brim with a lit edge and a shadow row on the block; one bare block on `hat-display-1`;
+    ribbons over the table edges. Sewing table with folded felts, spools, a pin cushion, shears
+    and a tape over the edge. The `sewing-machine` cell is now a tall spool and thread stand
+    (three shelves of spools, a skein on a side peg): this world has no machines of that age,
+    so the cell keeps its name but not the machine. Dye pots: two earthen pots, indigo at the
+    back with a stirring stick, weld yellow in front with madder cloth hung over the rim, liquid
+    lit along the back rim. Hat table: a moss hood tied on a block, a ribbon reel, a pin cushion
+    and a hat stand with a boater and a bowler.
+  - **Sawmill:** lumber racks of 3 row boards in five woods with lit end grain where a board
+    stops short, arms under each layer, a top rail with no post above it; the side rack and the
+    floor stack show board ends (end grain) in layers on stickers and bearers. Saw bench: a frame
+    saw (uprights, top beam, sash) with a steel blade and teeth, a log with bark and a ringed end
+    on the carriage, a cut slab past the blade, sawdust at the foot. Mill gearing: a face-on spur
+    wheel (16 wooden teeth, 8 spokes, iron hub, axle in bearing blocks) driving a lantern pinion
+    on a vertical shaft that runs across the join into a millstone tun in the base (stone in the
+    lid, staves, iron hoops); checked in the composed room. Log racks: pale ringed log ends with
+    bark rims, a clear value step on the oak floor.
+  - **Left:** the hats are small at 32 px wide (three a table); the lumber stack's top face is
+    plain; a leaf-level pass (owner, optional) could add felt texture and grain.
