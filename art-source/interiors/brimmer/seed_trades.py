@@ -1,7 +1,10 @@
 """V3b (note 136): the Brimmer trade pieces, seed (structure pass).
 
     python3 art-source/interiors/brimmer/seed_trades.py            # first seed; refuses once PNGs exist
-    python3 art-source/interiors/brimmer/seed_trades.py --force    # reseed every trade PNG (loses hand work)
+    python3 art-source/interiors/brimmer/seed_trades.py --force    # reseed the trade PNGs not yet shape passed
+
+After the V3c shape pass the smithy and inn PNGs (`SHAPED`) are the source: this script never
+rewrites them, not even with `--force`.
 
 Built-in working pieces of the smithy, hatter, inn and sawmill, in the Brimmer timber shop look
 (oak `H` ramp, lit top edges, the set's `O` outline; iron is the `silver` ramp). Each is sized to
@@ -770,6 +773,10 @@ PIECES = {
     "log-rack-low": lambda: log_stack(48, 32, 2, 0), "log-rack-tall": lambda: log_stack(32, 48, 3, 1),
 }
 NAMES = list(PIECES)
+# shape passed (V3c, 2026-12-14): the PNGs are the source, frozen against reseeding
+SHAPED = {"forge", "tool-rack-3", "tool-rack-2", "ore-bin-0", "ore-bin-1", "anvil", "quench-tub", "grinder",
+          "bar-rack", "bar-front-left", "bar-front-mid", "bar-front-mid-b", "bar-front-right", "bottle-rack-0",
+          "bottle-rack-1", "inn-table-0", "inn-table-1", "cask-stack"}
 
 
 def load():
@@ -782,9 +789,11 @@ def main():
     if there and "--force" not in sys.argv:
         sys.exit("%s: %d PNGs already exist and are the source now (use --force to reseed)"
                  % (os.path.basename(__file__), len(there)))
-    for n, fn in PIECES.items():
+    todo = {n: fn for n, fn in PIECES.items() if n not in SHAPED}
+    for n, fn in todo.items():
         px.write_indexed(fn(), os.path.join(HERE, n + ".png"))
-    print(f"wrote {len(PIECES)} trade pictures to {os.path.relpath(HERE, bs.ROOT)}")
+    print(f"wrote {len(todo)} trade pictures to {os.path.relpath(HERE, bs.ROOT)} "
+          f"({len(SHAPED)} shape passed pieces kept)")
 
 
 if __name__ == "__main__":
