@@ -83,7 +83,7 @@ await bot.shot("hearthwell-arrive");
 
 // The hall and back.
 await door(87, 16, "up", "hall", "the hall door");
-await door(23, 18, "down", "hearthwell", "the hall's own door");
+await door(23, 23, "down", "hearthwell", "the hall's own door");
 
 // The sawmill and the carpenter's counter, and back.
 await door(49, 88, "up", "sawmill", "the sawmill door");
@@ -163,7 +163,7 @@ for (const [id, x, doorX, doorY, cx] of [
 
 // The Outpost: the post room, the steward's rooms behind it, and back.
 await door(103, 60, "up", "outpost", "the Outpost door");
-await door(8, 3, "up", "outpost-rooms", "the steward's rooms door");
+await door(8, 4, "up", "outpost-rooms", "the steward's rooms door");
 await door(
   ...interior("outpost-rooms").exit,
   "down",

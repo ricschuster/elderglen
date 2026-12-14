@@ -8,7 +8,7 @@
 // an inserted row in a ground or collision layer copies the cell below it (or above it) when the
 // picture above and below the insertion line is the same kind there (wall over wall, floor over
 // floor, a floor under a wall thickens the wall downward): side walls, stair openings and doorways
-// continue through. Row 0 (the top of the map) never copies: one uniform shift. Everything else
+// continue through, and a wall over a floor grows down (a room's top wall thickens). Row 0 (the top of the map) never copies: one uniform shift. Everything else
 // stays empty, and `grow-top-walls.mjs <mapId> --write` then grows the top walls into the new
 // rows. Run `npm run format` after a write. `insert-house-rows.mjs` calls `insertRowsAt` here.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 const WALL = 7;
 
 /** Insert `n` rows before old row R of a parsed map (mutates it). */
-export function insertRowsAt(json, R, n) {
+export function insertRowsAt(json, R, n, opts = {}) {
   const W = json.width;
   const TILE = json.tileheight ?? 16;
   const grounds = json.layers.filter(
@@ -32,10 +32,14 @@ export function insertRowsAt(json, R, n) {
   };
   const H = json.height;
   const same = [];
+  const wallUp = [];
   for (let x = 0; x < W; x++) {
     const a = R > 0 ? kindAt(R - 1, x) : 0;
     const b = kindAt(R, x);
     same.push(a !== 0 && (a === b || (a === 2 && b === 1)));
+    // A wall over a floor (a room's top wall, seen from the room below): the wall grows downward
+    // when `wallOverFloor` is set, so the room below moves down and its top wall gets thicker.
+    wallUp.push(!!opts.wallOverFloor && a === 1 && b === 2);
   }
   const copied = new Map();
   for (const l of json.layers) {
@@ -50,13 +54,28 @@ export function insertRowsAt(json, R, n) {
       for (let r = 0; r < n; r++)
         for (let x = 0; x < W; x++) {
           let v = 0;
-          if (R > 0 && (isGround || isCol) && same[x]) {
+          if (R > 0 && (isGround || isCol) && wallUp[x]) {
+            if (isGround) v = l.data[(R - 1) * W + x];
+            else if (pair?.[x]) v = l.data[(R - 1) * W + x];
+          } else if (R > 0 && (isGround || isCol) && same[x]) {
             const dn = l.data[R * W + x];
             const up =
               kindAt(R - 1, x) === kindAt(R, x) ? l.data[(R - 1) * W + x] : 0;
             if (isGround) v = dn || up;
             else if (pair?.[x]) v = dn || up;
           }
+          // A tall piece on a stretched floor (fixtures on both sides of the line) is continued.
+          if (
+            R > 0 &&
+            !isGround &&
+            !isCol &&
+            l.name === "fixtures" &&
+            same[x] &&
+            !wallUp[x] &&
+            l.data[(R - 1) * W + x] &&
+            l.data[R * W + x]
+          )
+            v = l.data[R * W + x];
           rows.push(v);
           if (r === 0) flags.push(v !== 0);
         }
@@ -86,7 +105,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
   const file = join(root, "src/content/maps", `${mapId}.json`);
   const json = JSON.parse(readFileSync(file, "utf8"));
-  for (const R of [...at].sort((a, b) => b - a)) insertRowsAt(json, R, n);
+  for (const R of [...at].sort((a, b) => b - a))
+    insertRowsAt(json, R, n, { wallOverFloor: true });
   console.log(
     `${mapId}: inserted ${n} row(s) at ${at.join(", ")}; height ${json.height}`,
   );

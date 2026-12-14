@@ -142,7 +142,7 @@ export function narrowAisles(id: string): string[] {
  * says why. A gated bedroom door or a ladder is one tile wide on purpose, for
  * example. Add a map's tiles only for spots the owner checked draft draws 1 wide.
  */
-export const AISLE_EXCEPTIONS: Record<
+const RAW_AISLE_EXCEPTIONS: Record<
   string,
   { tiles: string[]; reason: string }
 > = {
@@ -425,3 +425,56 @@ export const AISLE_EXCEPTIONS: Record<
       "owner-checked draft (note 86, 2026-11-11): the bar and stool strips, the bedroom and kitchen doorways of the inn's home wing and the corner nooks are one tile wide",
   },
 };
+
+/**
+ * Rows added to the maps by note 136 V0 (3 row top walls): the rows added at the top, then each
+ * insert as [old row, rows] in the order they were done (each row in the numbering at that point).
+ * Tile and marker numbers written against the earlier maps move with `v0Row`.
+ */
+const V0_INSERTS: Record<string, [number, ...[number, number][]]> = {
+  "general-store": [1, [8, 2]],
+  smithy: [1, [14, 1], [7, 2]],
+  hatter: [1, [14, 1], [7, 1], [7, 1]],
+  inn: [1, [21, 1], [13, 1]],
+  sawmill: [1, [14, 1], [14, 1], [8, 2]],
+  "burrow-gardener": [1, [8, 1]],
+  "burrow-retired": [1, [10, 2]],
+  "burrow-young": [1, [8, 1]],
+  healer: [1, [13, 2], [10, 1], [7, 2]],
+  library: [1, [13, 1], [6, 2]],
+  outpost: [1],
+  "outpost-rooms": [1, [8, 1]],
+  hall: [2, [14, 1], [14, 1], [10, 1]],
+};
+
+/**
+ * The rows an earlier tile stands on now. A tile beside an insert line gains the inserted rows too:
+ * the floor there was stretched, and the narrow spot stretched with it.
+ */
+export function v0Rows(id: string, y: number): number[] {
+  const [top, ...ins] = V0_INSERTS[id] ?? [0];
+  let rows = [y + top];
+  for (const [at, n] of ins) {
+    const next = new Set<number>();
+    for (const r of rows) {
+      next.add(r >= at ? r + n : r);
+      if (r === at - 1 || r === at)
+        for (let i = 0; i < n; i++) next.add(at + i);
+    }
+    rows = [...next];
+  }
+  return rows;
+}
+
+export const AISLE_EXCEPTIONS: typeof RAW_AISLE_EXCEPTIONS = Object.fromEntries(
+  Object.entries(RAW_AISLE_EXCEPTIONS).map(([id, e]) => [
+    id,
+    {
+      ...e,
+      tiles: e.tiles.flatMap((t) => {
+        const [x, y] = t.split(",").map(Number) as [number, number];
+        return v0Rows(id, y).map((r) => key(x, r));
+      }),
+    },
+  ]),
+);
