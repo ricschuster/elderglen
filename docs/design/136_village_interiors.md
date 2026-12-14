@@ -370,3 +370,31 @@ order (e)).
   - **Left:** in the inn the bar front block is 7 cells (x 3 to 9) under a 9 cell counter (x 3 to
     11), so the lower tier stops short; widening it is a content change in `interior-rooms.json`.
     The hatter and sawmill pieces are the next shape pass.
+- **V3d (2026-12-14) shape pass, hatter and sawmill:** the 16 hatter and sawmill trade PNGs
+  redrawn with marks placed by hand coordinates (no scatter, no regeneration), sizes and
+  footprints kept, judged at 8x in two rounds; they are now the source (added to `SHAPED`).
+  Sheets re-exported; only these 16 cells changed. Review:
+  `art-source/build/review/v3d-before-after.png` (each piece before and after at 4x with a human
+  and a Brimmer on the ground shadow, the hatter and sawmill in game at 2x;
+  `brimmer/review_v3d.py`).
+  - **Hatter:** pale wooden hat blocks (lit crown, chin, peg and foot) carrying felt hats in
+    brown, moss, wine, slate and one straw: bowler, wide brim, cloche, top hat and boater, each
+    brim with a lit edge and a shadow row on the block; one bare block on `hat-display-1`;
+    ribbons over the table edges. Sewing table with folded felts, spools, a pin cushion, shears
+    and a tape over the edge. The `sewing-machine` cell is now a tall spool and thread stand
+    (three shelves of spools, a skein on a side peg): this world has no machines of that age,
+    so the cell keeps its name but not the machine. Dye pots: two earthen pots, indigo at the
+    back with a stirring stick, weld yellow in front with madder cloth hung over the rim, liquid
+    lit along the back rim. Hat table: a moss hood tied on a block, a ribbon reel, a pin cushion
+    and a hat stand with a boater and a bowler.
+  - **Sawmill:** lumber racks of 3 row boards in five woods with lit end grain where a board
+    stops short, arms under each layer, a top rail with no post above it; the side rack and the
+    floor stack show board ends (end grain) in layers on stickers and bearers. Saw bench: a frame
+    saw (uprights, top beam, sash) with a steel blade and teeth, a log with bark and a ringed end
+    on the carriage, a cut slab past the blade, sawdust at the foot. Mill gearing: a face-on spur
+    wheel (16 wooden teeth, 8 spokes, iron hub, axle in bearing blocks) driving a lantern pinion
+    on a vertical shaft that runs across the join into a millstone tun in the base (stone in the
+    lid, staves, iron hoops); checked in the composed room. Log racks: pale ringed log ends with
+    bark rims, a clear value step on the oak floor.
+  - **Left:** the hats are small at 32 px wide (three a table); the lumber stack's top face is
+    plain; a leaf-level pass (owner, optional) could add felt texture and grain.
