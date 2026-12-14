@@ -1,0 +1,154 @@
+import { describe, expect, it } from "vitest";
+import store from "../src/content/maps/general-store.json";
+import rims from "./fixtures/brimmer-store-rims.json";
+import sheet16 from "../art/interiors/interior-brimmer-16x16.json";
+import sheet32 from "../art/interiors/interior-brimmer-16x32.json";
+import sheet48 from "../art/interiors/interior-brimmer-16x48.json";
+import sheetW from "../art/interiors/interior-brimmer-32x48.json";
+import { layersAtTier, type TiledMapJson } from "../src/core/map";
+import { composeShell, NO_RIM } from "../src/core/interior-shell";
+import {
+  composeRooms,
+  dropAt,
+  edt,
+  roomsOf,
+  vaultRuns,
+} from "../src/core/interior-rooms";
+
+const json = store as unknown as TiledMapJson;
+const { plan, set } = roomsOf("general-store")!;
+const layers = layersAtTier(json, 0, new Set()).filter(
+  (l) => l.type === "tilelayer",
+);
+const base = composeShell(json, layers);
+const rooms = composeRooms(base.grid, plan, set, base.doors);
+const { width: w, height: h } = json;
+const CODE = "abcdovABCDo";
+const decode = (rle: string) =>
+  [...rle.matchAll(/(\D)(\d+)/g)].map(([, c, n]) => c!.repeat(+n!)).join("");
+const names = new Set(
+  [sheet16, sheet32, sheet48, sheetW].flatMap((s) => s.names),
+);
+
+describe("Brimmer rooms picker (note 136 V2)", () => {
+  it("draws every wall top and rim of the store as the key frame does, cell by cell", () => {
+    const cells = rims.cells as Record<string, string>;
+    const bad: string[] = [];
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        // outside cells are not drawn (the key frame fills them with void)
+        if (base.grid.cells[y * w + x] === ".") continue;
+        const want = cells[`${x},${y}`]
+          ? decode(cells[`${x},${y}`]!)
+          : ".".repeat(256);
+        const got = Array.from(rooms.classes(x, y), (v) =>
+          v === NO_RIM ? "." : CODE[v],
+        ).join("");
+        if (got !== want) bad.push(`${x},${y}`);
+      }
+    expect(bad).toEqual([]);
+  });
+
+  it("puts every floor cell in a room or a passage", () => {
+    const loose: string[] = [];
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        if (base.grid.cells[y * w + x] !== "F") continue;
+        const inside = (r: number[]) =>
+          r[0]! <= x && x <= r[2]! && r[1]! <= y && y <= r[3]!;
+        if (
+          !plan.rooms.some((r) => inside(r.rect)) &&
+          !plan.passages.some((p) => inside(p.rect))
+        )
+          loose.push(`${x},${y}`);
+      }
+    expect(loose).toEqual([]);
+  });
+
+  it("names the rounded corners and vault ends, and every piece it names is in the sheets", () => {
+    const used = new Set<string>();
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const a = rooms.pick(x, y);
+        if (!a) continue;
+        if (a.base) used.add(a.base);
+        a.overlays.forEach((o) => used.add(o));
+        if (a.face && !a.face.cover)
+          for (let r = 0; r < 3; r++) used.add(`${a.face.strip}-${r}`);
+      }
+    expect([...used].filter((n) => !names.has(`int-brimmer-${n}`))).toEqual([]);
+    expect(used).toContain("bvault-left");
+    expect([...used].some((n) => n.startsWith("bcorner-"))).toBe(true);
+    expect(used).toContain("tcap-top");
+    for (const [piece] of plan.builtins)
+      expect(names.has(`int-brimmer-${piece}`)).toBe(true);
+  });
+
+  it("papers and floors the private rooms in their coverings", () => {
+    expect(rooms.pick(5, 9)!.cover?.key).toBe("int-floor-rush");
+    expect(rooms.pick(15, 4)!.cover?.key).toBe("int-floor-checker");
+    // the parents' top wall: face rows above floor row 7
+    expect(rooms.pick(5, 6)!.face?.strip).toBe("int-wallpaper-sprig");
+    expect(rooms.pick(5, 22)!.base).toMatch(/^plank-[abcd]-\d$/);
+    expect(rooms.pick(12, 12)!.base).toMatch(/^quarry-[abcd]-\d$/);
+  });
+
+  it("mixes the plank blocks with flips and the quarry per cell", () => {
+    const flips = new Set<boolean>();
+    const blocks = new Set<string>();
+    for (let y = 19; y <= 29; y++)
+      for (let x = 3; x <= 18; x++) {
+        const a = rooms.pick(x, y)!;
+        if (!a.base.startsWith("plank")) continue;
+        flips.add(!!a.flipX);
+        blocks.add(a.base.slice(0, 7));
+      }
+    expect(flips.size).toBe(2);
+    expect(blocks.size).toBe(4);
+    // a plank block is one block over its 3 by 3 group
+    const g = [0, 1, 2].map((d) => rooms.pick(6 + d, 21 + 1)!);
+    expect(new Set(g.map((a) => a.base.slice(0, 7))).size).toBe(1);
+  });
+
+  it("places shelves and bins so no two neighbours match", () => {
+    const row = (p: string) => plan.builtins.filter(([n]) => n.startsWith(p));
+    for (const p of ["shelf-", "bin-"]) {
+      const list = row(p);
+      for (const a of list)
+        for (const b of list)
+          if (a !== b && Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) === 1)
+            expect(a[0]).not.toBe(b[0]);
+    }
+  });
+
+  it("drops the vault 14 px at a room's end and none past the haunch", () => {
+    expect(dropAt(0.5)).toBe(14);
+    expect(dropAt(40)).toBe(0);
+    // the top row at the end drop: empty rows above the shifted cap, then the strip
+    expect(vaultRuns(0, 14)).toEqual([[14, 0, 2]]);
+    expect(vaultRuns(1, 14)).toEqual([
+      [0, 2, 13],
+      [13, 29, 3],
+    ]);
+    expect(vaultRuns(1, 0)).toEqual([[0, 16, 16]]);
+  });
+
+  it("measures distances as the brute force does", () => {
+    const W = 23;
+    const H = 17;
+    const m = new Uint8Array(W * H);
+    for (let i = 0; i < m.length; i++) m[i] = (i * 7919) % 13 === 0 ? 1 : 0;
+    const d = edt(m, W, H);
+    for (let y = 0; y < H; y++)
+      for (let x = 0; x < W; x++) {
+        let best = 1e20;
+        for (let j = 0; j < m.length; j++)
+          if (m[j])
+            best = Math.min(
+              best,
+              (x - (j % W)) ** 2 + (y - Math.floor(j / W)) ** 2,
+            );
+        expect(d[y * W + x]).toBe(best);
+      }
+  });
+});
