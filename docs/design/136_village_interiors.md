@@ -217,3 +217,15 @@ order (e)).
     counter tile; two knots and nail pairs on `tface-plain-0` and `-1`.
   - **Left:** shop shelves and bins still repeat; knots read as dots at 3x and could vary in shape;
     timber wall boards are only lightly varied; `seed.py` is stale (PNGs are the source).
+- **V1e final fixes (2026-12-14):** owner looked at the store key frame on 2026-12-14: looks great;
+  approved the set look with these three fixes. Before and after (shop only, 3x):
+  `art-source/build/review/v1e-before-after.png`.
+  - **Shelves and bins:** `shelf-4` to `-8` mix the twelve shelf rows of `shelf-0` to `-3` (flipped,
+    fruit and amber swapped, leaf and thatch swapped), so nine shelves are all different; new bins
+    `bin-3` (potatoes) and `bin-4` (beets), hand placed heaps on a mound; `keyframe_store.py` places
+    them so no two neighbours match.
+  - **Planks:** the old cross knots are gone; each block has one oval knot (darker ring, grain lines
+    bending round it) at a different spot per block. Block edge pixels unchanged.
+  - **Timber wall boards:** `tface-plain-0` and `-1` move one seam (wider boards), one board a darker
+    tone, a few lit edge runs; `post`, `patch` and `window` take a darker board and lit runs. Strip
+    edge columns unchanged so the faces still join.

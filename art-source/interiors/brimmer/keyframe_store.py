@@ -68,13 +68,13 @@ T_STRIPS = {10: "post", 14: "post", 17: "window", 18: "patch", 20: "window", 21:
 B_STRIPS = {26: "window", 11: "patch", 21: "patch"}
 
 # built-ins on the fixtures blocks: picture, tile x, foot row (the cell row the foot stands on)
-BUILT = [("shelf-0", 4, 19), ("shelf-2", 5, 19), ("shelf-1", 6, 19), ("shelf-3", 7, 19),
-         ("shelf-2", 8, 19), ("shelf-0", 9, 19), ("shelf-3", 11, 19), ("shelf-1", 12, 19),
-         ("shelf-2", 13, 19),
+BUILT = [("shelf-0", 4, 19), ("shelf-5", 5, 19), ("shelf-2", 6, 19), ("shelf-7", 7, 19),
+         ("shelf-4", 8, 19), ("shelf-1", 9, 19), ("shelf-8", 11, 19), ("shelf-3", 12, 19),
+         ("shelf-6", 13, 19),
          ("counter-left", 4, 21), ("counter-mid", 5, 21), ("counter-mid-b", 6, 21),
          ("counter-scales", 7, 21), ("counter-mid", 8, 21), ("counter-right", 9, 21),
-         ("bin-0", 3, 23), ("bin-1", 3, 24), ("bin-2", 3, 25), ("bin-0", 3, 26), ("bin-2", 3, 27),
-         ("bin-1", 3, 28),
+         ("bin-0", 3, 23), ("bin-3", 3, 24), ("bin-1", 3, 25), ("bin-4", 3, 26), ("bin-2", 3, 27),
+         ("bin-3", 3, 28),
          ("island-left", 7, 26), ("island-mid", 8, 26), ("island-mid-b", 9, 26),
          ("island-mid", 10, 26), ("island-mid-b", 11, 26), ("island-right", 12, 26),
          ("display", 20, 24), ("display", 21, 27), ("crates", 17, 29),
