@@ -398,3 +398,26 @@ order (e)).
     bark rims, a clear value step on the oak floor.
   - **Left:** the hats are small at 32 px wide (three a table); the lumber stack's top face is
     plain; a leaf-level pass (owner, optional) could add felt texture and grain.
+- **H1 household furniture (2026-12-14):** the approved Brimmer core furniture
+  (`art-source/furniture/brimmer/`, unchanged) is packed into the Brimmer sheets by `export.py`
+  (`HOUSEHOLD`, read from the furniture PNGs, which stay the single source; new sheets
+  `interior-brimmer-48x32` and `-32x64`) and placed as built-ins on the fixture blocks of all eight
+  Brimmer maps (`src/content/interior-rooms.json`). A built-in may now carry a fourth number, px to
+  lift it (wall pieces). Review: `art-source/build/review/h1-household.png` (`brimmer/review_h1.py`;
+  home rooms at 2x, a human and a Brimmer in the store's living room).
+  - **Placed:** beds (`quilt-bed-1` on 2 wide blocks, `quilt-bed-0` on 3 wide ones, the inn's eight
+    guest beds as pairs), hearths with a plant beside, 2 wide shelf and desk blocks in bedrooms as
+    `favour-shelf` (as the V1 key frame did), tables with a chair, sofa blocks as two armchairs between
+    a plant and a hat-peg lamp, rugs in home rooms (`burrow-rug-0`, `braided-rug-0`), wall lamps and a
+    painting in living rooms, lamps in bedrooms, round windows only in the store and at the burrows'
+    west and east rooms.
+  - **Judgement calls:** the two stretched bed blocks (store parents, 2 by 4) take `quilt-bed-1`,
+    which fits the block exactly, so no grey or invisible blocker is left (the key frame's `quilt-bed-0`
+    at the top would leave two blocked rows). The healer's ward beds are not in this package (V4).
+    Single row table blocks stand with the picture one row lower. Round windows of the other shop homes
+    wait for their outsides to be checked. Hearths and lamps use the unlit pictures; lit ones (`-lit`)
+    are a follow-up (they need the note 131 light map to pick per piece, more than a few lines).
+  - **Still grey (the core set lacks them):** pantry and kitchen shelf runs, crate blocks in
+    kitchens and bedrooms (toy crates, cabinets, guest cabinets), the inn pantry shelves, living room
+    bookcases, potting benches and sheds, the retired sunroom's display and shelf blocks, and the
+    smithy and sawmill pantry shelves.
