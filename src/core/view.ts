@@ -129,8 +129,9 @@ export const COL_PAD = 8;
 const MIN_BIG_COLUMN = 6;
 
 /**
- * The base slot size. Desktop: 64 on a window wide enough to show the whole
- * bar at the UI size set, otherwise 48. Touch: 64 as well (settled 2026-11-20,
+ * The base slot size. Desktop: always 48 (owner, 2026-12-14, note 102: about
+ * Stardew's share of the screen, and it fits left of the clock panel when it moves to
+ * the top). Touch: 64 (settled 2026-11-20,
  * the 44 slots were too small on tablets), unless the window is so short that
  * fewer than six big slots fit in the column, then 48.
  */
@@ -145,8 +146,7 @@ export function hudSlot(
     const need = 2 * COL_PAD + MIN_BIG_COLUMN * (SLOT_BIG + BAR_GAP) - BAR_GAP;
     return uh >= need ? SLOT_BIG : SLOT_SMALL;
   }
-  const scale = hudScale(percent, false);
-  return windowW >= hudContentW(SLOT_BIG) * scale ? SLOT_BIG : SLOT_SMALL;
+  return SLOT_SMALL;
 }
 
 /**

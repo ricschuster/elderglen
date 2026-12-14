@@ -4,7 +4,13 @@ import { DEBUG_TOOLS } from "../core/debugtools";
 import { hasButtons } from "../core/controlschemes";
 import { heldAt, rowOf, TOOLBAR_SIZE, type Held } from "../core/toolbar";
 import { SLOT_COUNT } from "../core/inventory";
-import { BAR_MARGIN, barWidth, COL_PAD, SLOT_BIG } from "../core/view";
+import {
+  BAR_MARGIN,
+  barWidth,
+  COL_PAD,
+  SLOT_BIG,
+  SLOT_SMALL,
+} from "../core/view";
 import { fitIcon } from "./icon-fit";
 import { iconKey as itemIcon, TOOL_ICONS, toolTierKey } from "./art";
 import { QUALITY_TINT, splitQuality } from "../core/quality";
@@ -13,7 +19,7 @@ import type { GameState } from "../core/save";
 import { weaponById } from "../core/combat";
 import type { Settings } from "../core/bindings";
 import { desktopHint } from "./controls";
-import { HudPanel, PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
+import { HudPanel, PANEL_BOTTOM, PANEL_LEFT_BASE, PANEL_W } from "./hudpanel";
 import { itemTip, type ItemTip } from "../core/itemtip";
 import { canFraction, canWaterLine } from "../core/canwater";
 import { Tooltip } from "./tooltip";
@@ -54,6 +60,14 @@ const COL_W_BIG = SLOT_BIG + 2 * COL_X;
 /** A drag moves the column when the finger travels this far, in HUD units. */
 const DRAG_MIN = 6;
 const USE_R = 52;
+/** Desktop: the bar goes up when the player's feet come within this many tiles of its top edge (note 102). */
+const BAR_UP_TILES = 2;
+/** ...and back down once they are this many tiles clear of it, so it does not flicker on one row. */
+const BAR_DOWN_TILES = 4;
+/** HUD units between the top bar and the clock panel, and the window's left edge. */
+const TOP_GAP = 12;
+/** The clock panel's margin from the window's right edge (`hudpanel.ts`). */
+const PANEL_MARGIN = 16;
 const EAT_R = 36;
 
 /** The pieces of a kit button, for lists of objects. */
@@ -132,6 +146,12 @@ export class Hud {
   private lastAt = -1;
   /** Desktop bar slot size in HUD units (note 102): 64, or 44 in a small window. */
   private slot = SLOT;
+  /** Desktop: the bar is at the top while the player is low on the screen (note 102). */
+  private barUp = false;
+  /** Desktop: where the bar's slots are, in HUD units, for `covers`. */
+  private barBox = { x: 0, y: 0, w: 0, h: 0 };
+  /** The top left texts' first heights, so they can move under a top bar and back. */
+  private sideBaseY: number[] = [];
   /** Touch: how far the column width has moved from COL_W_BIG so far. */
   private colShifted = COL_W_BIG;
   private sideObjects: Phaser.GameObjects.Components.Transform[] = [];
@@ -191,6 +211,7 @@ export class Hud {
       this.message,
     );
     this.sideObjects = [this.status, this.hintBox, this.hint, this.message];
+    this.sideBaseY = this.sideObjects.map((o) => o.y);
 
     const BAR_W = barWidth(SLOT);
     const BAR_Y = BASE_H - SLOT - BAR_MARGIN;
@@ -440,15 +461,56 @@ export class Hud {
     if (!this.touch) this.placeBar();
   }
 
-  /** Desktop: size and place the bottom bar for the slot size and window. */
+  /** Desktop: the slot size the bar has at the top, left of the clock panel, or undefined if none fits. */
+  private topSlot(): number | undefined {
+    const room = this.uw - PANEL_MARGIN - PANEL_W - 2 * TOP_GAP;
+    return [this.slot, SLOT_SMALL].find((s) => barWidth(s) <= room);
+  }
+
+  /**
+   * Desktop: move the bar to the top while the player is low on the screen, and back
+   * (note 102, Stardew). `feetY` and `tile` are screen pixels.
+   */
+  followPlayer(feetY: number, tile: number): void {
+    if (this.touch) return;
+    const feet = feetY / this.scale;
+    const t = tile / this.scale;
+    const bottomTop = this.uh - this.slot - BAR_MARGIN;
+    const up = this.barUp
+      ? feet > bottomTop - BAR_DOWN_TILES * t
+      : feet > bottomTop - BAR_UP_TILES * t;
+    const want = up && this.topSlot() !== undefined;
+    if (want === this.barUp) return;
+    this.barUp = want;
+    this.placeBar();
+  }
+
+  /** Desktop: size and place the bar for the slot size and window, at the bottom or the top. */
   private placeBar(): void {
-    const s = this.slot;
-    const left = (this.uw - barWidth(s)) / 2;
-    const barY = this.uh - s - BAR_MARGIN;
-    this.heldName.setPosition(this.uw / 2, barY - 14);
+    const top = this.barUp ? this.topSlot() : undefined;
+    if (top === undefined) this.barUp = false;
+    const s = top ?? this.slot;
+    const w = barWidth(s);
+    const left =
+      top === undefined
+        ? (this.uw - w) / 2
+        : TOP_GAP + (this.uw - PANEL_MARGIN - PANEL_W - 2 * TOP_GAP - w) / 2;
+    const barY = top === undefined ? this.uh - s - BAR_MARGIN : BAR_MARGIN;
+    // A bottom bar owns its margin down to the window's edge too.
+    this.barBox = {
+      x: left,
+      y: barY,
+      w,
+      h: top === undefined ? s + BAR_MARGIN : s,
+    };
+    // The held name rides above a bottom bar and under a top one.
+    if (top === undefined)
+      this.heldName.setOrigin(0.5, 1).setPosition(left + w / 2, barY - 14);
+    else
+      this.heldName.setOrigin(0.5, 0).setPosition(left + w / 2, barY + s + 14);
     this.rowButton.move(left, barY - 46);
     this.strip.setPosition(left - RIM, barY - RIM);
-    resizeBox(this.strip, barWidth(s) + 2 * RIM, s + 2 * RIM);
+    resizeBox(this.strip, w + 2 * RIM, s + 2 * RIM);
     this.slotUis.forEach((ui, i) => {
       const x = left + i * (s + GAP);
       ui.move(x, barY, s / 16);
@@ -458,6 +520,9 @@ export class Hud {
       const d = Math.round(s * 0.75);
       this.icons[i]!.setPosition(x + s / 2, barY + s / 2).setDisplaySize(d, d);
     });
+    // The top left texts step down under a top bar and its held name.
+    const drop = top === undefined ? 0 : barY + s + RIM + 28;
+    this.sideObjects.forEach((o, i) => o.setY(this.sideBaseY[i]! + drop));
   }
 
   /** Touch column: the slot step and the column width for the slot size. */
@@ -559,11 +624,8 @@ export class Hud {
     const uy = y / this.scale;
     // On touch the whole left strip is the toolbar's; the map starts beside it.
     if (this.touch) return ux <= this.colW();
-    const bar = barWidth(this.slot);
-    const left = (this.uw - bar) / 2;
-    return (
-      uy >= this.uh - this.slot - BAR_MARGIN && ux >= left && ux <= left + bar
-    );
+    const b = this.barBox;
+    return uy >= b.y && uy <= b.y + b.h && ux >= b.x && ux <= b.x + b.w;
   }
 
   update(
