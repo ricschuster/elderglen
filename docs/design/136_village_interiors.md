@@ -308,3 +308,41 @@ order (e)).
     guest rooms are one big room, no resident rooms; the bar counter stands on the bar's
     back row with the front row left grey. Crates stand over the fixture cells and overlap
     the unmarked cell above, as the shelves do.
+- **V3b (2026-12-14), seed:** the trade pieces of the smithy, hatter, inn and sawmill, drawn in the
+  Brimmer timber shop look (oak ramp, lit top edges, iron in the silver ramp) and placed on their
+  fixture cells. `art-source/interiors/brimmer/seed_trades.py` writes 34 PNGs beside the set (no
+  overwrite without `--force`; existing PNGs untouched); `export.py` packs them behind the old
+  cells (`TRADES`): the 16x16, 16x32, 16x48 and 32x48 sheets grow at the end, and new sheets
+  `interior-brimmer-32x32`, `-48x48` and `-64x48` hold the rest (the human and stone sheets are
+  byte for byte the same). Review: `art-source/build/review/v3b-trades.png` (each piece at 4x with
+  a human and a Brimmer on the ground shadow, the four shop rooms in game at 2x;
+  `brimmer/review_v3b.py`).
+  - **Smithy:** forge 48x48 (hood, flue, coal bed), tool-rack-3 48x40 and tool-rack-2 32x40 (wall
+    boards with hung tools over a low bench), ore-bin-0/1 16x32 (ore, coal), anvil 32x32 on a
+    stump, quench-tub 32x32, grinder 32x48 (stone wheel in a frame on a trestle), bar-rack 16x48.
+  - **Hatter:** hat-display-0/1 32x32 (trestle with hats on wooden heads), sewing-table 32x32,
+    sewing-machine 16x32 (treadle), dye-pots 16x32, hat-table 32x48, hat-bench 48x32.
+  - **Inn:** bar-front-left, -mid, -mid-b, -right 16x16 (panel skirt, kick board, brass foot rail on
+    the front row), bottle-rack-0/1 48x40 (wall), inn-table-0/1 64x40 (a 4 by 2 block: back bench,
+    table with tankards, front bench; the core set only has a 2 by 2 round table, so no fit),
+    cask-stack 32x48 (three casks and a keg, brass taps) in the pantry's 2 by 2 block.
+  - **Sawmill:** lumber-rack-0/1 48x48 (wall, plank layers on posts), lumber-rack-side 16x48,
+    lumber-stack 32x32, saw-bench 64x48 (frame saw over a log carriage), mill-gear-top 32x48 and
+    mill-gear-base 32x32 (two pieces stacked on the 2 by 4 block: shaft and wooden cogs),
+    log-rack-low 48x32 and log-rack-tall 32x48.
+  - **Judgement calls:** the map markers carry no piece names, so each block was matched by its
+    cell shape and the nearest spot or marker (forge in the alcove's 3 wide row, saw bench beside
+    `spot-workshop-saw`, sewing machine and dye pots on their marker cells). A block is drawn by
+    one picture covering it: a 1 by 2 block is a 16x32, a 4 by 2 table a 64x40, tall pieces
+    reach one cell up. The 1 by 3 smithy block on the west wall is a bar rack and the 1 by 4
+    column on the east wall two ore bins (not in the brief). The hatter's old `display` (fruit
+    baskets) became `hat-display-0` so the shop does not sell hats from fruit stands. The inn's
+    4 by 2 gid 11 block in the kitchen and the three wide hearth row stay grey (household).
+    The test `has every built-in the trade maps name in a sheet` is in
+    `tests/interior-brimmer.test.ts`.
+  - **For the shape pass:** hats on the hat blocks are saturated cones with little head showing;
+    the inn tables read as two benches and a slab, the table needs legs and a lit edge; log ends
+    and cogs are low contrast on the oak floor; the forge hood is a plain trapezoid and the coal
+    glow is a stripe; the saw blade and carriage are thin; the casks are boxes with hoops (need
+    bulge and stave shading); sewing machine and dye pots are small; tool silhouettes are
+    seed marks; the mill gear pair needs a shaft that lines up across the join.
