@@ -86,7 +86,7 @@ BUILT = [("shelf-0", 4, 19), ("shelf-1", 5, 19), ("shelf-0", 6, 19), ("shelf-1",
 FURN = [("brimmer", "quilt-bed", 5, 7),  # the stretched 6..7 x 7..10 block: the real bed at its top
         ("brimmer", "favour-shelf", 3, 7), ("brimmer", "burrow-rug", 4, 13),
         ("brimmer", "burrow-plant", 8, 14), ("brimmer", "hat-peg-lamp", 3, 10),
-        ("brimmer", "favour-shelf", 16, 3), ("brimmer", "burrow-rug", 15, 5),
+        ("brimmer", "favour-shelf", 16, 3), ("brimmer", "burrow-rug@1", 15, 5),
         ("brimmer", "burrow-chair", 18, 4),
         ("brimmer", "burrow-hearth", 18.5, 11), ("brimmer", "armchair", 13, 13),
         ("brimmer", "armchair", 14, 13), ("brimmer", "burrow-plant", 12, 13),
@@ -95,7 +95,6 @@ FURN = [("brimmer", "quilt-bed", 5, 7),  # the stretched 6..7 x 7..10 block: the
         ("brimmer", "burrow-chair", 22, 14), ("brimmer", "burrow-plant", 10, 11),
         ("brimmer", "round-burrow-table", 26.5, 13), ("brimmer", "burrow-chair", 25, 13),
         ("brimmer", "burrow-chair", 29, 13),
-        ("brimmer", "burrow-rug", 9, 28),
         # the human corner (note 132 S3): the stand above, its pieces beside it
         ("human", "oak-shelf", 3, 29), ("human", "pottery-plant", 5, 29),
         ("human", "rag-rug", 4, 27)]
@@ -179,8 +178,10 @@ def compose(base, tiles, pal, fdefs):
         im = Image.fromarray(px.to_rgba(tiles[name], pal), "RGBA")
         stand.append((im, tx * TS, (row + 1) * TS, True))
     for style, fid, tx, ty in FURN:
+        fid, _, var = fid.partition("@")  # "id@1": the turned variant file, one rug not three
         f = fdefs[fid]
-        im = kf.pic(style, fid, pal)
+        im = kf.pic(style, fid, pal) if not var else Image.fromarray(
+            px.to_rgba(px.read_indexed(os.path.join(kf.FURN, style, f"{fid}-{var}.png")), pal), "RGBA")
         fw, fh = f.get("size", [1, 1])
         if f.get("rug"):
             out.alpha_composite(im, (int(tx * TS), int(ty * TS)))

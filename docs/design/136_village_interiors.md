@@ -169,3 +169,21 @@ order (e)).
   - **For the shape pass:** shop boards and planks close in value; quarry grout reads as brick
     in passages; bins, counter, island, shelves, range, larder and stand are blocks with seed
     goods; the `step` hardly reads; plaster lumps and patch are seed marks.
+- **V1b shape pass (2026-12-14):** the PNGs in `art-source/interiors/brimmer/` are now the source.
+  - **Shop timber:** planks redrawn in darker, warmer bark and thatch tones (about 100 against the
+    wall's 140), adze lit edges, grain runs, two knots a block, butts staggered, the board that
+    crosses a block edge fixed per row so any block still joins. Wall boards got lit adze slivers,
+    knots and a lit dado rail.
+  - **Quarry:** 1 px light stone grout, 11 px tiles with lit and shaded edges, per tile value, one wear
+    patch, chipped corners; passages and `step` rebuilt from the new crops.
+  - **Plaster faces:** soft limewash lumps, a hairline crack, a flaked earth patch; ribs oak with a lit
+    edge and two rim pegs.
+  - **Built-ins:** counter (lit top, nosing, one raised panel and brass pull a tile), shelves and
+    island (jars, sacks, tins, bottles, loaves of varied height), bins (slatted box, tag, heaped
+    produce), range (lit brick courses, flue, hob), larder (panelled doors), crates (rope, posts),
+    lectern (turned post, book). `kcounter` and `ksink` are untouched.
+  - **Step:** lit nosing, dark riser and a cast shadow on the planks. **Key frame:** shop rug gone
+    (human rag rug stays), child's room takes `burrow-rug@1`, living room `braided-rug`. Face
+    segments cut by a passage vault separately (`render` in `seed.py`).
+  - **For the reviewer:** shelf rows repeat in pairs, island baskets read as fruit on a rail, the
+    plaster lumps are faint, the 1 px grout chips read grey at 3x, the `step` is in shade and small.

@@ -663,9 +663,16 @@ def render(grid, info, face_at, floor_at, tiles, wallpaper_at=None):
                 band = np.zeros((TS, TS), bool)
                 top = R
                 if look == "b" and span is not None:
-                    strip = vault(strip, (x - span[0]) * TS, (span[1] - span[0] + 1) * TS)
-                    offs = (x - span[0]) * TS + np.arange(TS) + 0.5
-                    e = np.minimum(offs, (span[1] - span[0] + 1) * TS - offs)
+                    # a passage cuts a face into segments: each is a vault of its own
+                    # (V1b), so the curve reads as that segment's end
+                    s0, s1 = x, x
+                    while s0 - 1 >= span[0] and grid[y][s0 - 1] == "W" and k[y, s0 - 1] >= 0:
+                        s0 -= 1
+                    while s1 + 1 <= span[1] and grid[y][s1 + 1] == "W" and k[y, s1 + 1] >= 0:
+                        s1 += 1
+                    strip = vault(strip, (x - s0) * TS, (s1 - s0 + 1) * TS)
+                    offs = (x - s0) * TS + np.arange(TS) + 0.5
+                    e = np.minimum(offs, (s1 - s0 + 1) * TS - offs)
                     drops = np.array([drop(v) for v in e])
                 else:
                     drops = np.zeros(TS, int)
