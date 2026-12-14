@@ -150,3 +150,22 @@ order (e)).
   back to the door if the tile is now blocked (`resumeAt`).
 - Scripts: `scripts/interiors/insert-rows.mjs <mapId> --at <rows> [--rows N] [--write]` (the house
   script now calls its `insertRowsAt`); review plot `art-source/interiors/v0_top_walls_plot.py`.
+- **V1, the Brimmer set and the store key frame (2026-12-14), seed:** `art-source/interiors/brimmer/seed.py`
+  writes the PNGs and `set-sheet.png` (no overwrite without `--force`); `keyframe_store.py` writes
+  `art-source/build/review/v1-keyframe-store.png` (the whole store at 3x, the raw set at 4x).
+  - **Tiles:** timber `tface-*` (upright oak boards, low dado rail), `plank-a` to `-d` (fixed
+    board rows, butts inside a block), square oak rim `tcap-*`; burrow `bface-*` (two oak ribs,
+    plaster about three quarters of the face, low skirting), `quarry-a` to `-d`, cream rim with
+    `bcorner-*`; shared `doorway`, `passage`, `bpassage`, `step`; built-ins counter, shelves,
+    bins, island, display, crates, kitchen strip, `child-bed`, `stand-human`.
+  - **Rooms** (`ROOMS` rectangles): shop and bay timber, living room, kitchen and both bedrooms
+    burrow; other floor cells are `PASSAGES` (shop side timber with a `step` into the living room).
+  - **Coverings:** parents (tidy, bakes) `wallpaper-sprig` and `floor-rush`; Fitch (magpie
+    minded, plays outdoors) `wallpaper-daisy` and `floor-checker`.
+  - **Judgement calls:** vault and rounded rim are rules in code (cap and ribs drop up to 14 px
+    over the last 40 px of a room, rooms 6 wide or more; 16 px disk opening). Round windows only
+    on the mound's two sides (kitchen strip, a `round-window` piece on the parents' paper). The
+    stretched bed block takes `quilt-bed` at its top; sofa block two armchairs.
+  - **For the shape pass:** shop boards and planks close in value; quarry grout reads as brick
+    in passages; bins, counter, island, shelves, range, larder and stand are blocks with seed
+    goods; the `step` hardly reads; plaster lumps and patch are seed marks.
