@@ -229,3 +229,40 @@ order (e)).
   - **Timber wall boards:** `tface-plain-0` and `-1` move one seam (wider boards), one board a darker
     tone, a few lit edge runs; `post`, `patch` and `window` take a darker board and lit runs. Strip
     edge columns unchanged so the faces still join.
+- **V2 Brimmer in game (2026-12-14):** the approved set packed and the general store drawn.
+  - **Sheet:** `art-source/interiors/export.py` packs the frozen PNGs into
+    `art/interiors/interior-brimmer-16x16` (135 cells: face strips cut to rows
+    `int-brimmer-tface-<kind>-<row>`, plank and quarry blocks to ninths, doorway, passage,
+    `bpassage`, step, `void`, the named rim pieces and `int-brimmer-rim`, a swatch of the
+    timber rim, void and cream rim), `-16x48` (whole face strips for the vault, shelves,
+    island, range, larder, child bed), `-16x32` (counters incl. `counter-mid-b`, bins, kitchen
+    strip, stand) and `-32x48` (display, crates); tall pieces sit on the cell's foot. Named
+    rim pieces (`tcap-*`, `tcorner-out-*`, `bcorner-<corner>-<0..3>`, `bvault-left`,
+    `-right`, `bcap-*`) are the seed's `render` on its sample rooms, transparent off the rim.
+  - **Picker:** `src/core/interior-rooms.ts`, free of Phaser. A map with a plan in
+    `src/content/interior-rooms.json` names its set; each room takes a look and may take a
+    covering. It ports `render` whole: the rim rule, the vault per face segment and the
+    rounded corners (a disk opening, so a 2 cell reach: one pixel pass over the map, exact
+    distance transform). A cell whose rim equals a named piece is named, else drawn by rule.
+    The house picker (`interior-shell.ts`) is unchanged. Tested in
+    `tests/interior-brimmer.test.ts`: the store's wall tops and rims equal the key frame's
+    render in every cell (`tests/fixtures/brimmer-store-rims.json`, made by
+    `brimmer/rims_fixture.py`).
+  - **Floor mixing:** planks take one of the four blocks per 3 by 3 group by hash and flip
+    across on a hash bit (the edge columns of every block are equal, so joins hold); no flip
+    down, as the lit board edges would face the wrong way. Quarry grout repeats every tile and
+    sits on the left and top, so a flip would double it: each quarry cell takes its own block
+    and ninth by hash instead, which breaks the grid more than a flip.
+  - **Drawn:** the store, both looks, the two coverings, doorway and step; built-ins on the
+    plan's `builtins` (the map has no fixture markers, so the key frame's table moved to the
+    data): shelves, counter, bins, island, displays, crates, kitchen strip, child bed, the
+    human stand; shelf and bin neighbours never match. Night (note 131) draws over unchanged.
+    Review: `art-source/build/review/v2-store-game.png` (in game beside the key frame, 3x).
+  - **Still placeholder:** the household furniture blocks (parents' bed, favour shelves,
+    hearth, armchairs, tables and chairs, the human corner's shelf and plant), wall pieces
+    (round window, lamps, painting) and the other seven Brimmer maps (V3). The two stretched V0
+    bed blocks (store parents, healer ward) stay as they are.
+  - **Judgement calls:** the room table is content data, not map objects, so the maps stay
+    untouched (no marker moves) and V3 adds its maps to the same file. Built-ins are drawn
+    into the ground picture, as the house's counter is, so a person stands over them, not
+    behind; the contact shade is the house's 30 percent dark.
