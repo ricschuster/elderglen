@@ -134,9 +134,22 @@ HOUSEHOLD = {
 }
 
 
+# the household pieces the core set lacks (H2, `brimmer/seed_household.py`), packed behind HOUSEHOLD
+HOUSEHOLD_SEED = {
+    (16, 32): ["pantry-shelf-0", "pantry-shelf-1", "pantry-shelf-2", "sun-shelf"],
+    (16, 48): ["bookcase-0", "bookcase-1"],
+    (32, 32): ["drawers", "toy-crate", "potting-bench-0", "potting-bench-1", "sun-display"],
+    (32, 48): ["dresser", "guest-cabinet", "garden-shed"],
+}
+
+
 def household_tiles():
     src = os.path.join(HERE, "..", "furniture", "brimmer")
-    return {n: px.read_indexed(os.path.join(src, n + ".png")) for names in HOUSEHOLD.values() for n in names}
+    out = {n: px.read_indexed(os.path.join(src, n + ".png")) for names in HOUSEHOLD.values() for n in names}
+    spec = importlib.util.spec_from_file_location("bhouse", os.path.join(HERE, "brimmer", "seed_household.py"))
+    bh = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bh)
+    return {**out, **bh.load()}
 
 
 def brimmer_seed():
@@ -205,7 +218,8 @@ def brimmer(pal):
     pre = "int-brimmer-"
 
     def more(size):
-        return {n: trades[n] for n in TRADES.get(size, []) + HOUSEHOLD.get(size, [])}
+        return {n: trades[n] for n in TRADES.get(size, []) + HOUSEHOLD.get(size, [])
+                + HOUSEHOLD_SEED.get(size, [])}
     write("interior-brimmer-16x16", {**out, **more((16, 16))}, TS, TS, pal, pre)
     write("interior-brimmer-16x48", {**{n: tiles[n] for n in faces}, **{n: tiles[n] for n in B16_48},
                                      **more((16, 48))}, TS, 3 * TS, pal, pre, foot=True)

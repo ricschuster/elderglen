@@ -421,3 +421,24 @@ order (e)).
     kitchens and bedrooms (toy crates, cabinets, guest cabinets), the inn pantry shelves, living room
     bookcases, potting benches and sheds, the retired sunroom's display and shelf blocks, and the
     smithy and sawmill pantry shelves.
+- **H2 household pieces seed (2026-12-14):** the pieces the core set lacks, drawn per set in the Brimmer
+  look (same oak ramp, outline, lit top and left edges as the approved furniture, which is untouched) by
+  `art-source/interiors/brimmer/seed_household.py` (14 PNGs, no overwrite without `--force`), packed by
+  `export.py` (`HOUSEHOLD_SEED`, appended after the older cells so sheet ids stay stable) and placed on every
+  formerly grey block of the eight Brimmer maps. No grey fixture block is left.
+  - **Pieces:** pantry-shelf-0/1/2 16x32 (jars, sacks, crocks), sun-shelf 16x32 (seed trays, pressed flower
+    frame), bookcase-0/1 16x48, dresser 32x48 (plates and cups over cupboard doors), drawers 32x32,
+    toy-crate 32x32, guest-cabinet 32x48, potting-bench-0/1 32x32, garden-shed 32x48, sun-display 32x32.
+  - **Placed:** pantry shelf runs one per cell (never two alike side by side) in the kitchens, the inn and
+    sawmill pantries; dressers on the 2 by 2 kitchen blocks; bookcases on the living room runs of the retired
+    and young burrows; toy crates in Wren's and Toby's rooms; drawers in the other bedrooms; guest cabinets
+    between the inn's bed pairs; potting benches and garden sheds in the gardener's shed; sun-shelf and
+    sun-display in the retired sunroom. Review: `art-source/build/review/h2-seed.png`
+    (`brimmer/review_h2.py`: the eight maps at 2x, every new piece at 4x with the ground shadow, a human
+    and a Brimmer).
+  - **Judgement calls:** runs use one 16 px piece per cell, so a block of any width is covered without extra
+    cells; a 2 by 2 block takes one 32 px piece standing on its lower row; the pantry shelf is 16x32 (the
+    kitchen strip's height) not the 16x48 of a shop shelf; the garden shed front is a free-standing piece, not
+    a wall build. Markers, exits and fixture cells are unmoved.
+  - **Next:** the H3 shape pass on these seeds (nothing is polished: shelf contents are even, the shed and
+    toy crate are plain).
