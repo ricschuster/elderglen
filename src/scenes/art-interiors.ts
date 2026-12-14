@@ -1,4 +1,13 @@
 import { CELLAR_MAP, isHouseMap } from "../core/house";
+import {
+  composeRooms,
+  roomsOf,
+  vaultRuns,
+  ROOMS_VOID,
+  type RoomSetDef,
+  type RoomsPlan,
+  type RoomsShell,
+} from "../core/interior-rooms";
 import { composeShell, NO_RIM, TS, type Shell } from "../core/interior-shell";
 import { GROUND_LAYER, layerBase, type TiledLayer } from "../core/map";
 import { stampPlaceholder, type MapArtEnv, type MapArtPass } from "./mapart";
@@ -9,12 +18,19 @@ import { TILES_KEY } from "./placeholder-textures";
  * mines (note 99). It paints every tile id on maps that are not under the sky.
  * The cellar is drawn the same way in its stone set (`int-stone-*`, note 135 I2e).
  * The farm house is drawn in the human cottage set (note 133 I1e, `int-human-*` from
- * `art/interiors/`) with the shell picker (`src/core/interior-shell.ts`); every other
- * indoor map still stamps the old one picture tiles.
+ * `art/interiors/`) with the shell picker (`src/core/interior-shell.ts`); a map with a room
+ * plan in `src/content/interior-rooms.json` (the general store, note 136 V2) in its set with
+ * the rooms picker (`src/core/interior-rooms.ts`); every other indoor map still stamps the
+ * old one picture tiles.
  */
 export const interiorsPass: MapArtPass = {
   paint(env) {
     if (env.outdoors) return;
+    const rooms = roomsOf(env.mapId);
+    if (rooms && env.scene.textures.exists(`${rooms.set.prefix}rim`)) {
+      paintRooms(env, rooms.plan, rooms.set);
+      return;
+    }
     const set = setOf(env.mapId);
     if (set && env.scene.textures.exists(`${set}rim`)) {
       paintHouse(env, set);
@@ -77,14 +93,7 @@ function paintHouse(env: MapArtEnv, set: string): void {
         for (let r = 0; r < (FIXTURE_ROWS[f.name] ?? 1); r++)
           for (let x = f.x; x < f.x + f.w; x++)
             drawn.add((f.y + r) * env.width + x);
-    const source = scene.textures.get(TILES_KEY).getSourceImage() as
-      HTMLCanvasElement | HTMLImageElement;
-    for (let y = 0; y < env.height; y++)
-      for (let x = 0; x < env.width; x++) {
-        const id = env.tile(x, y);
-        if (!id || drawn.has(y * env.width + x)) continue;
-        ctx.drawImage(source, (id - 1) * TS, 0, TS, TS, x * TS, y * TS, TS, TS);
-      }
+    stampFixtures(env, drawn);
     return;
   }
   if (base !== GROUND_LAYER) {
@@ -156,4 +165,166 @@ function paintHouse(env: MapArtEnv, set: string): void {
           (HUNG_LIFT[f.name] ?? 0),
       );
   }
+}
+
+/** The placeholder tiles of a fixture layer, but for the cells a drawn piece stands on. */
+function stampFixtures(env: MapArtEnv, drawn: ReadonlySet<number>): void {
+  const source = env.scene.textures.get(TILES_KEY).getSourceImage() as
+    HTMLCanvasElement | HTMLImageElement;
+  for (let y = 0; y < env.height; y++)
+    for (let x = 0; x < env.width; x++) {
+      const id = env.tile(x, y);
+      if (!id || drawn.has(y * env.width + x)) continue;
+      env.ctx.drawImage(
+        source,
+        (id - 1) * TS,
+        0,
+        TS,
+        TS,
+        x * TS,
+        y * TS,
+        TS,
+        TS,
+      );
+    }
+}
+
+/** One rooms shell per drawn map (note 136 V2). */
+const roomShells = new WeakMap<
+  readonly TiledLayer[],
+  { shell: Shell; rooms: RoomsShell }
+>();
+
+/** A map drawn by the rooms picker: two looks, coverings per room, built-ins from the plan. */
+function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
+  const { ctx, scene, layer } = env;
+  const base = layerBase(layer.name);
+  if (base === "collision") return;
+  let entry = roomShells.get(env.layers);
+  if (!entry) {
+    const shell = composeShell(env.json, env.layers);
+    entry = {
+      shell,
+      rooms: composeRooms(shell.grid, plan, set, shell.doors),
+    };
+    roomShells.set(env.layers, entry);
+  }
+  const { shell, rooms } = entry;
+  const tex = (key: string) =>
+    scene.textures.exists(key)
+      ? (scene.textures.get(key).getSourceImage() as HTMLImageElement)
+      : undefined;
+  const img = (name: string) => tex(set.prefix + name);
+  // The built-ins' pictures, standing on their foot cells.
+  const built = plan.builtins.map(([name, x, foot]) => ({
+    pic: img(name),
+    x,
+    foot,
+  }));
+  if (layer.name.startsWith("fixtures")) {
+    const drawn = new Set<number>();
+    for (const b of built) {
+      if (!b.pic) continue;
+      const cw = Math.ceil(b.pic.width / TS);
+      const ch = Math.ceil(b.pic.height / TS);
+      for (let y = b.foot - ch + 1; y <= b.foot; y++)
+        for (let x = b.x; x < b.x + cw; x++) drawn.add(y * env.width + x);
+    }
+    stampFixtures(env, drawn);
+    return;
+  }
+  if (base !== GROUND_LAYER) {
+    stampPlaceholder(env, TILES_KEY, ALL_IDS);
+    return;
+  }
+  const rim = img("rim")!;
+  const mine = (x: number, y: number) =>
+    shell.owner[y * env.width + x] === env.index;
+  for (let y = 0; y < env.height; y++)
+    for (let x = 0; x < env.width; x++) {
+      if (!mine(x, y)) continue;
+      const art = rooms.pick(x, y);
+      if (!art) continue;
+      const ox = x * TS;
+      const oy = y * TS;
+      if (art.cover) {
+        const pic = tex(art.cover.key);
+        if (pic)
+          ctx.drawImage(
+            pic,
+            art.cover.sx,
+            art.cover.sy,
+            TS,
+            TS,
+            ox,
+            oy,
+            TS,
+            TS,
+          );
+      } else if (art.face) {
+        const f = art.face;
+        // a face row: the cell of the set's strip, or the covering's 16 by 48 strip
+        const row = (r: number): [HTMLImageElement | undefined, number] =>
+          f.cover ? [tex(f.strip), r * TS] : [img(`${f.strip}-${r}`), 0];
+        if (!f.drops) {
+          const [pic, sy] = row(f.row);
+          if (pic) ctx.drawImage(pic, 0, sy, TS, TS, ox, oy, TS, TS);
+        } else
+          for (let c = 0; c < TS; c++)
+            for (const [dst, src, len] of vaultRuns(f.row, f.drops[c]!)) {
+              const [pic, sy] = row(src >> 4);
+              if (pic)
+                ctx.drawImage(
+                  pic,
+                  c,
+                  sy + (src & 15),
+                  1,
+                  len,
+                  ox + c,
+                  oy + dst,
+                  1,
+                  len,
+                );
+            }
+      } else if (art.base) {
+        const pic = img(art.base);
+        if (pic && art.flipX) {
+          ctx.save();
+          ctx.translate(ox + TS, oy);
+          ctx.scale(-1, 1);
+          ctx.drawImage(pic, 0, 0);
+          ctx.restore();
+        } else if (pic) ctx.drawImage(pic, ox, oy);
+      }
+      if (art.rule)
+        art.rule.forEach((v, i) => {
+          if (v === NO_RIM) return;
+          ctx.drawImage(rim, v, 0, 1, 1, ox + (i % TS), oy + (i >> 4), 1, 1);
+        });
+      for (const o of art.overlays) {
+        const p = img(o);
+        if (p) ctx.drawImage(p, ox, oy);
+      }
+      if (art.shade) {
+        ctx.globalAlpha = SHADE_ALPHA;
+        art.shade.forEach((v, i) => {
+          if (v)
+            ctx.drawImage(
+              rim,
+              ROOMS_VOID,
+              0,
+              1,
+              1,
+              ox + (i % TS),
+              oy + (i >> 4),
+              1,
+              1,
+            );
+        });
+        ctx.globalAlpha = 1;
+      }
+    }
+  for (const b of built)
+    if (b.pic && mine(b.x, b.foot))
+      ctx.drawImage(b.pic, b.x * TS, (b.foot + 1) * TS - b.pic.height);
 }
