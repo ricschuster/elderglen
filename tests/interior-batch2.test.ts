@@ -4,8 +4,8 @@ import { mapFiles, maps } from "../src/content/maps";
 // The rebuilt library, hatter and forest farmstead (note 86, #857): sizes, a 2 wide
 // door back to the lot by the same entry name, and the gated bedroom doors.
 const PLANS = {
-  library: { size: [35, 30], lot: "hearthwell", gates: ["librarian"] },
-  hatter: { size: [27, 27], lot: "hearthwell", gates: ["barnaby", "cordelia"] },
+  library: { size: [35, 34], lot: "hearthwell", gates: ["librarian"] },
+  hatter: { size: [27, 31], lot: "hearthwell", gates: ["barnaby", "cordelia"] },
   "forest-farmstead": { size: [32, 22], lot: "forest", gates: ["keeper"] },
 } as const;
 
