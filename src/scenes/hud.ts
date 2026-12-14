@@ -10,6 +10,7 @@ import {
   COL_PAD,
   SLOT_BIG,
   SLOT_SMALL,
+  TOP_ROW_EXTRA,
 } from "../core/view";
 import { fitIcon } from "./icon-fit";
 import { iconKey as itemIcon, TOOL_ICONS, toolTierKey } from "./art";
@@ -19,7 +20,7 @@ import type { GameState } from "../core/save";
 import { weaponById } from "../core/combat";
 import type { Settings } from "../core/bindings";
 import { desktopHint } from "./controls";
-import { HudPanel, PANEL_BOTTOM, PANEL_LEFT_BASE, PANEL_W } from "./hudpanel";
+import { HudPanel, PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
 import { itemTip, type ItemTip } from "../core/itemtip";
 import { canFraction, canWaterLine } from "../core/canwater";
 import { Tooltip } from "./tooltip";
@@ -60,14 +61,12 @@ const COL_W_BIG = SLOT_BIG + 2 * COL_X;
 /** A drag moves the column when the finger travels this far, in HUD units. */
 const DRAG_MIN = 6;
 const USE_R = 52;
-/** Desktop: the bar goes up when the player's feet come within this many tiles of its top edge (note 102). */
-const BAR_UP_TILES = 2;
-/** ...and back down once they are this many tiles clear of it, so it does not flicker on one row. */
-const BAR_DOWN_TILES = 4;
+/** Desktop: the bar goes up when the player's feet are below this share of the screen's height (note 102). */
+const BAR_UP_AT = 0.6;
+/** ...and back down once they are above this one, so it does not flicker on one row. */
+const BAR_DOWN_AT = 0.55;
 /** HUD units between the top bar and the clock panel, and the window's left edge. */
 const TOP_GAP = 12;
-/** The clock panel's margin from the window's right edge (`hudpanel.ts`). */
-const PANEL_MARGIN = 16;
 const EAT_R = 36;
 
 /** The pieces of a kit button, for lists of objects. */
@@ -463,22 +462,18 @@ export class Hud {
 
   /** Desktop: the slot size the bar has at the top, left of the clock panel, or undefined if none fits. */
   private topSlot(): number | undefined {
-    const room = this.uw - PANEL_MARGIN - PANEL_W - 2 * TOP_GAP;
+    const room = this.uw - TOP_ROW_EXTRA;
     return [this.slot, SLOT_SMALL].find((s) => barWidth(s) <= room);
   }
 
   /**
-   * Desktop: move the bar to the top while the player is low on the screen, and back
-   * (note 102, Stardew). `feetY` and `tile` are screen pixels.
+   * Desktop: move the bar to the top while the player is low on the screen, as where the
+   * camera stops at a map's south edge, and back (note 102, Stardew). `feetY` is in screen pixels.
    */
-  followPlayer(feetY: number, tile: number): void {
+  followPlayer(feetY: number): void {
     if (this.touch) return;
-    const feet = feetY / this.scale;
-    const t = tile / this.scale;
-    const bottomTop = this.uh - this.slot - BAR_MARGIN;
-    const up = this.barUp
-      ? feet > bottomTop - BAR_DOWN_TILES * t
-      : feet > bottomTop - BAR_UP_TILES * t;
+    const share = feetY / this.scale / this.uh;
+    const up = share > (this.barUp ? BAR_DOWN_AT : BAR_UP_AT);
     const want = up && this.topSlot() !== undefined;
     if (want === this.barUp) return;
     this.barUp = want;
@@ -494,7 +489,7 @@ export class Hud {
     const left =
       top === undefined
         ? (this.uw - w) / 2
-        : TOP_GAP + (this.uw - PANEL_MARGIN - PANEL_W - 2 * TOP_GAP - w) / 2;
+        : TOP_GAP + (this.uw - TOP_ROW_EXTRA - w) / 2;
     const barY = top === undefined ? this.uh - s - BAR_MARGIN : BAR_MARGIN;
     // A bottom bar owns its margin down to the window's edge too.
     this.barBox = {

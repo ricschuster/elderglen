@@ -340,6 +340,7 @@ import {
   hudSlot,
   SLOT_SMALL,
   hudContentW,
+  topRowW,
   marginPad,
   padRect,
   pinchPercent,
@@ -1371,10 +1372,7 @@ export class FarmScene extends Phaser.Scene {
     drawTracker(this);
     // Desktop: the toolbar goes to the top while the player is low on the screen (note 102).
     const cam = this.cameras.main;
-    this.hud.followPlayer(
-      cam.y + (this.pos.y - cam.worldView.y) * cam.zoom,
-      this.map.tileSize * cam.zoom,
-    );
+    this.hud.followPlayer(cam.y + (this.pos.y - cam.worldView.y) * cam.zoom);
     // Cap the step so a stalled frame cannot throw the player across the map.
     const dt = Math.min(delta, 50) / 1000;
     this.drawGlow();
@@ -2356,8 +2354,9 @@ export class FarmScene extends Phaser.Scene {
       uiPercent,
       touchProfile,
       width,
-      // The touch column is not a bar: keep the small bar width as the limit.
-      hudContentW(touchProfile ? SLOT_SMALL : slot),
+      // The touch column is not a bar: keep the small bar width as the limit. Desktop
+      // fits the top row, so the bar can move up beside the clock panel (note 102).
+      touchProfile ? hudContentW(SLOT_SMALL) : topRowW(slot),
     );
     // On touch the toolbar is a column down the left, and the map is drawn
     // beside it, so no tile is ever under a button.
