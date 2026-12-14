@@ -346,3 +346,27 @@ order (e)).
     glow is a stripe; the saw blade and carriage are thin; the casks are boxes with hoops (need
     bulge and stave shading); sewing machine and dye pots are small; tool silhouettes are
     seed marks; the mill gear pair needs a shaft that lines up across the join.
+- **V3c (2026-12-14) shape pass, smithy and inn:** the 18 smithy and inn trade PNGs redrawn with
+  marks placed by hand coordinates (no scatter, no regeneration), sizes and footprints kept, and
+  judged at 8x; they are now the source (`seed_trades.py` keeps `SHAPED` even with `--force`).
+  Sheets re-exported; only these 18 cells changed. Review:
+  `art-source/build/review/v3c-before-after.png` (each piece before and after at 4x with a human
+  and a Brimmer on the ground shadow, the smithy and inn in game at 2x; `brimmer/review_v3c.py`).
+  - **Smithy:** forge with a stone flue, a flared hood (lit left slope, soot over the fire, an
+    iron lip band lit amber from below), a stone slab with a coal bed in ember steps round a hot
+    core, and a brick front of lit courses with quoins and an arched ash mouth; tool racks with
+    tongs (ring, arms to a pivot, jaws), hammers, a saw and a file, lit metal, a bench with a lit
+    nosing; ore bins in the store bins' slatted box with heaped lumps (stone and copper; coal with
+    a steel sheen); anvil with a lit face and horn, hardy hole and a hammer on a bark stump; quench
+    tub of bulging staves, two lit hoops, water with a lit back rim and tongs; grinder wheel with a
+    lit rim on an axle and crank, dipping in a trough; `bar-rack` is iron, steel and copper rods of
+    varied height in a trough under a pegged rail.
+  - **Inn:** bar front continues the counter's front down (bead moulding, one raised panel a
+    cell, kick board, brass foot rail on brackets, end caps); bottle racks with lit shelf lips and
+    wine bottles, tall bottles, jugs, flasks, vials, pewter mugs and lying bottles in green, amber,
+    brown, wine and clear (one blue each); inn tables with an oak top, lit nosing and legs between
+    a back and a front bench, tankards, plates, a candle or a jug; cask stack of three casks with
+    stave heads, lit hoops and brass taps, the keg on top with bulging staves.
+  - **Left:** in the inn the bar front block is 7 cells (x 3 to 9) under a 9 cell counter (x 3 to
+    11), so the lower tier stops short; widening it is a content change in `interior-rooms.json`.
+    The hatter and sawmill pieces are the next shape pass.
