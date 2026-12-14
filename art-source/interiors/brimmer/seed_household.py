@@ -10,6 +10,9 @@ stands on (`src/content/interior-rooms.json` `builtins`): the block's width (or 
 16 px piece), height the block's rows plus up to one cell of overhang. The H3 shape pass follows, so
 nothing here is polished.
 
+After the H3 shape pass the household PNGs (`SHAPED`, all 14) are the source: this script never
+rewrites them, not even with `--force`.
+
     pantry-shelf-0/1/2  16x32  jars, sacks, crocks (a run: one per cell, never two alike side by side)
     sun-shelf           16x32  seed trays and a pressed flower frame (retired burrow sunroom)
     bookcase-0/1        16x48  living room bookcase run, books of every colour
@@ -312,6 +315,8 @@ PIECES = {
     "garden-shed": garden_shed, "sun-display": sun_display,
 }
 NAMES = list(PIECES)
+# H3 (note 136): shape passed by hand; the PNGs are the source and are never rewritten
+SHAPED = set(NAMES)
 
 
 def load():
@@ -324,9 +329,11 @@ def main():
     if there and "--force" not in sys.argv:
         sys.exit("%s: %d PNGs already exist and are the source now (use --force to reseed)"
                  % (os.path.basename(__file__), len(there)))
-    for n, fn in PIECES.items():
+    todo = {n: fn for n, fn in PIECES.items() if n not in SHAPED}
+    for n, fn in todo.items():
         px.write_indexed(fn(), os.path.join(HERE, n + ".png"))
-    print(f"wrote {len(PIECES)} household pictures to {os.path.relpath(HERE, bs.ROOT)}")
+    print(f"wrote {len(todo)} household pictures to {os.path.relpath(HERE, bs.ROOT)} "
+          f"({len(SHAPED)} shape passed pieces kept)")
 
 
 if __name__ == "__main__":
