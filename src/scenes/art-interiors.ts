@@ -216,10 +216,11 @@ function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
       : undefined;
   const img = (name: string) => tex(set.prefix + name);
   // The built-ins' pictures, standing on their foot cells.
-  const built = plan.builtins.map(([name, x, foot]) => ({
+  const built = plan.builtins.map(([name, x, foot, lift]) => ({
     pic: img(name),
     x,
     foot,
+    lift: lift ?? 0,
   }));
   if (layer.name.startsWith("fixtures")) {
     const drawn = new Set<number>();
@@ -326,5 +327,5 @@ function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
     }
   for (const b of built)
     if (b.pic && mine(b.x, b.foot))
-      ctx.drawImage(b.pic, b.x * TS, (b.foot + 1) * TS - b.pic.height);
+      ctx.drawImage(b.pic, b.x * TS, (b.foot + 1) * TS - b.pic.height - b.lift);
 }

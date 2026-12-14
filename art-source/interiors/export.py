@@ -121,6 +121,36 @@ TRADES = {
     (64, 48): ["inn-table-0", "inn-table-1", "saw-bench"],
 }
 
+# the household furniture (H1, note 136 proposal 5): the approved core set of
+# `art-source/furniture/brimmer/<stem>.png` (the single source) packed behind the trade pieces
+HOUSEHOLD = {
+    (16, 32): ["armchair-0", "armchair-1", "armchair-2", "burrow-chair-0", "burrow-chair-1", "burrow-chair-2",
+               "burrow-plant-0", "round-window-0", "brimmer-wall-lamp-0", "hat-peg-lamp-0", "ledger-painting-0"],
+    (32, 32): ["favour-shelf-0"],
+    (32, 48): ["round-table-0", "round-burrow-table-0", "burrow-hearth-0", "burrow-rug-1"],
+    (48, 48): ["quilt-bed-0", "braided-rug-0"],
+    (48, 32): ["burrow-rug-0"],
+    (32, 64): ["quilt-bed-1"],
+}
+
+
+# the household pieces the core set lacks (H2, `brimmer/seed_household.py`), packed behind HOUSEHOLD
+HOUSEHOLD_SEED = {
+    (16, 32): ["pantry-shelf-0", "pantry-shelf-1", "pantry-shelf-2", "sun-shelf"],
+    (16, 48): ["bookcase-0", "bookcase-1"],
+    (32, 32): ["drawers", "toy-crate", "potting-bench-0", "potting-bench-1", "sun-display"],
+    (32, 48): ["dresser", "guest-cabinet", "garden-shed"],
+}
+
+
+def household_tiles():
+    src = os.path.join(HERE, "..", "furniture", "brimmer")
+    out = {n: px.read_indexed(os.path.join(src, n + ".png")) for names in HOUSEHOLD.values() for n in names}
+    spec = importlib.util.spec_from_file_location("bhouse", os.path.join(HERE, "brimmer", "seed_household.py"))
+    bh = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bh)
+    return {**out, **bh.load()}
+
 
 def brimmer_seed():
     spec = importlib.util.spec_from_file_location("bseed", os.path.join(HERE, "brimmer", "seed.py"))
@@ -152,7 +182,7 @@ def trade_tiles():
 def brimmer(pal):
     bs = brimmer_seed()
     tiles = bs.load()
-    trades = trade_tiles()
+    trades = {**trade_tiles(), **household_tiles()}
     data = json.load(open(os.path.join(ROOT, "src", "content", "interior-rooms.json")))["sets"]["brimmer"]
     out = {}
     faces = [n for n in tiles if n[1:].startswith("face-")]
@@ -188,7 +218,8 @@ def brimmer(pal):
     pre = "int-brimmer-"
 
     def more(size):
-        return {n: trades[n] for n in TRADES.get(size, [])}
+        return {n: trades[n] for n in TRADES.get(size, []) + HOUSEHOLD.get(size, [])
+                + HOUSEHOLD_SEED.get(size, [])}
     write("interior-brimmer-16x16", {**out, **more((16, 16))}, TS, TS, pal, pre)
     write("interior-brimmer-16x48", {**{n: tiles[n] for n in faces}, **{n: tiles[n] for n in B16_48},
                                      **more((16, 48))}, TS, 3 * TS, pal, pre, foot=True)
@@ -196,7 +227,7 @@ def brimmer(pal):
           pre, foot=True)
     write("interior-brimmer-32x48", {**{n: tiles[n] for n in B32_48}, **more((32, 48))}, 2 * TS, 3 * TS,
           pal, pre, foot=True)
-    for size in ((32, 32), (48, 48), (64, 48)):
+    for size in ((32, 32), (48, 48), (64, 48), (48, 32), (32, 64)):
         write(f"interior-brimmer-{size[0]}x{size[1]}", more(size), size[0], size[1], pal, pre, foot=True)
 
 

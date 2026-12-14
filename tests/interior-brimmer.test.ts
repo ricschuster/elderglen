@@ -15,6 +15,8 @@ import sheetW from "../art/interiors/interior-brimmer-32x48.json";
 import sheet3232 from "../art/interiors/interior-brimmer-32x32.json";
 import sheet4848 from "../art/interiors/interior-brimmer-48x48.json";
 import sheet6448 from "../art/interiors/interior-brimmer-64x48.json";
+import sheet4832 from "../art/interiors/interior-brimmer-48x32.json";
+import sheet3264 from "../art/interiors/interior-brimmer-32x64.json";
 import { layersAtTier, type TiledMapJson } from "../src/core/map";
 import { composeShell, NO_RIM } from "../src/core/interior-shell";
 import {
@@ -37,9 +39,17 @@ const CODE = "abcdovABCDo";
 const decode = (rle: string) =>
   [...rle.matchAll(/(\D)(\d+)/g)].map(([, c, n]) => c!.repeat(+n!)).join("");
 const names = new Set(
-  [sheet16, sheet32, sheet48, sheetW, sheet3232, sheet4848, sheet6448].flatMap(
-    (s) => s.names,
-  ),
+  [
+    sheet16,
+    sheet32,
+    sheet48,
+    sheetW,
+    sheet3232,
+    sheet4848,
+    sheet6448,
+    sheet4832,
+    sheet3264,
+  ].flatMap((s) => s.names),
 );
 
 describe("Brimmer rooms picker (note 136 V2)", () => {

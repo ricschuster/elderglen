@@ -37,7 +37,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
     wallpaper and flooring sit on it; (2) the village interiors on the shared shells (note 58),
     by people style, from the checked layouts (note 86); (3) the furniture stands drawn as part of
     each shop's interior. Note 133 (2026-12-13): 3 row top walls, wallpaper covers the whole
-    wall, warm near-black outside; Notes 133 to 135 (farm house shell, bed, I2 cellar and coverings) built and approved 2026-12-13 to 14 (detail in `PRIORITIES_ARCHIVE.md`). The farm house is done. Village interiors (2): note 136 settled 2026-12-14 (Brimmer timber shop and plaster burrow, rooms per resident, rounded burrows); V0 (3 row top walls in 13 maps) and V1 to V1e (Brimmer set, store key frame, approved) built 2026-12-14b. V2 (store in game, approved) and V3a to V3d (seven Brimmer maps, 34 trade pieces shape passed) built 2026-12-14c; left the owner's look at the four shops, household furniture and windows.
+    wall, warm near-black outside; Notes 133 to 135 (farm house shell, bed, I2 cellar and coverings) built and approved 2026-12-13 to 14 (detail in `PRIORITIES_ARCHIVE.md`). The farm house is done. Village interiors (2): note 136 settled 2026-12-14 (Brimmer timber shop and plaster burrow, rooms per resident, rounded burrows); V0 (3 row top walls in 13 maps) and V1 to V1e (Brimmer set, store key frame, approved) built 2026-12-14b. V2 (store in game, approved) and V3a to V3d (seven Brimmer maps, 34 trade pieces shape passed) built 2026-12-14c, the shops approved 2026-12-14d. H1 to H5 (household furniture, 14 new pieces, shape pass, independent review, hand draw round) built 2026-12-14d; left the owner's look at the household, then windows (outsides to check first).
 6. **Item icons by the new drawing rules (note 115).** Icons, machines, decor, fruit trees,
    young stages and all five furniture sets done and approved by 2026-12-13 (detail in
    `PRIORITIES_ARCHIVE.md`). Left: the owner's look at the in-game young trees; fruit tree sway;
@@ -46,7 +46,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
 7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
    map float arrays.
 8. **Night lights look: built 2026-12-12** (note 129, approved). **Night indoors build, outdoor curve retune, rain colours, mine light per band built 2026-12-12h** (note 131, rulings 10 to 12). Left: the owner's look in game, indoor look with the cottage art, window and lamp night pictures, dirty-flag light map redraw, guests lighting fires, the castle sub-band light.
-Next: the owner's look at the V3 trade pieces, then the Brimmer household furniture and windows, then V4 to V6 (healer, library, Outpost and hall) with the stands; creatures and ponds (item 6) after. Owner's looks still waiting: night outdoors, indoors, rain and the mines (handoff 2026-12-12h). The season polish is parked in `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
+Next: the owner's look at the Brimmer household (`h5-hand.png`, `h2-seed.png`), then Brimmer windows, then V4 to V6 (healer, library, Outpost and hall) with the stands; creatures and ponds (item 6) after. Owner's looks still waiting: night outdoors, indoors, rain and the mines (handoff 2026-12-12h). The season polish is parked in `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
 

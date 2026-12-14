@@ -398,3 +398,130 @@ order (e)).
     bark rims, a clear value step on the oak floor.
   - **Left:** the hats are small at 32 px wide (three a table); the lumber stack's top face is
     plain; a leaf-level pass (owner, optional) could add felt texture and grain.
+- **H1 household furniture (2026-12-14):** the approved Brimmer core furniture
+  (`art-source/furniture/brimmer/`, unchanged) is packed into the Brimmer sheets by `export.py`
+  (`HOUSEHOLD`, read from the furniture PNGs, which stay the single source; new sheets
+  `interior-brimmer-48x32` and `-32x64`) and placed as built-ins on the fixture blocks of all eight
+  Brimmer maps (`src/content/interior-rooms.json`). A built-in may now carry a fourth number, px to
+  lift it (wall pieces). Review: `art-source/build/review/h1-household.png` (`brimmer/review_h1.py`;
+  home rooms at 2x, a human and a Brimmer in the store's living room).
+  - **Placed:** beds (`quilt-bed-1` on 2 wide blocks, `quilt-bed-0` on 3 wide ones, the inn's eight
+    guest beds as pairs), hearths with a plant beside, 2 wide shelf and desk blocks in bedrooms as
+    `favour-shelf` (as the V1 key frame did), tables with a chair, sofa blocks as two armchairs between
+    a plant and a hat-peg lamp, rugs in home rooms (`burrow-rug-0`, `braided-rug-0`), wall lamps and a
+    painting in living rooms, lamps in bedrooms, round windows only in the store and at the burrows'
+    west and east rooms.
+  - **Judgement calls:** the two stretched bed blocks (store parents, 2 by 4) take `quilt-bed-1`,
+    which fits the block exactly, so no grey or invisible blocker is left (the key frame's `quilt-bed-0`
+    at the top would leave two blocked rows). The healer's ward beds are not in this package (V4).
+    Single row table blocks stand with the picture one row lower. Round windows of the other shop homes
+    wait for their outsides to be checked. Hearths and lamps use the unlit pictures; lit ones (`-lit`)
+    are a follow-up (they need the note 131 light map to pick per piece, more than a few lines).
+  - **Still grey (the core set lacks them):** pantry and kitchen shelf runs, crate blocks in
+    kitchens and bedrooms (toy crates, cabinets, guest cabinets), the inn pantry shelves, living room
+    bookcases, potting benches and sheds, the retired sunroom's display and shelf blocks, and the
+    smithy and sawmill pantry shelves.
+- **H2 household pieces seed (2026-12-14):** the pieces the core set lacks, drawn per set in the Brimmer
+  look (same oak ramp, outline, lit top and left edges as the approved furniture, which is untouched) by
+  `art-source/interiors/brimmer/seed_household.py` (14 PNGs, no overwrite without `--force`), packed by
+  `export.py` (`HOUSEHOLD_SEED`, appended after the older cells so sheet ids stay stable) and placed on every
+  formerly grey block of the eight Brimmer maps. No grey fixture block is left.
+  - **Pieces:** pantry-shelf-0/1/2 16x32 (jars, sacks, crocks), sun-shelf 16x32 (seed trays, pressed flower
+    frame), bookcase-0/1 16x48, dresser 32x48 (plates and cups over cupboard doors), drawers 32x32,
+    toy-crate 32x32, guest-cabinet 32x48, potting-bench-0/1 32x32, garden-shed 32x48, sun-display 32x32.
+  - **Placed:** pantry shelf runs one per cell (never two alike side by side) in the kitchens, the inn and
+    sawmill pantries; dressers on the 2 by 2 kitchen blocks; bookcases on the living room runs of the retired
+    and young burrows; toy crates in Wren's and Toby's rooms; drawers in the other bedrooms; guest cabinets
+    between the inn's bed pairs; potting benches and garden sheds in the gardener's shed; sun-shelf and
+    sun-display in the retired sunroom. Review: `art-source/build/review/h2-seed.png`
+    (`brimmer/review_h2.py`: the eight maps at 2x, every new piece at 4x with the ground shadow, a human
+    and a Brimmer).
+  - **Judgement calls:** runs use one 16 px piece per cell, so a block of any width is covered without extra
+    cells; a 2 by 2 block takes one 32 px piece standing on its lower row; the pantry shelf is 16x32 (the
+    kitchen strip's height) not the 16x48 of a shop shelf; the garden shed front is a free-standing piece, not
+    a wall build. Markers, exits and fixture cells are unmoved.
+  - **Next:** the H3 shape pass on these seeds (nothing is polished: shelf contents are even, the shed and
+    toy crate are plain).
+- **H3 shape pass, household pieces (2026-12-14):** the 14 H2 seeds redrawn with marks placed by hand
+  coordinates (no scatter, no random numbers), sizes kept, judged at 8x and in game at 2x in two rounds;
+  they are now the source (`seed_household.py` keeps `SHAPED`, all 14, even with `--force`). Sheets
+  re-exported; only the household cells changed. Review: `art-source/build/review/h3-before-after.png`
+  (each piece before and after at 4x with a human and a Brimmer on the ground shadow, the retired
+  burrow kitchen and living room in game at 2x; `brimmer/review_h3.py`).
+  - **Shelves:** every shelf piece now has the shop shelf frame (rounded cornice, dark back with a shade
+    under the cornice, lit left side, lit lips, plinth with a contact shade). Pantry shelves carry honey,
+    jam and pickle jars of different heights, slumped grain sacks with a red tie, glazed crocks, eggs in a
+    bowl, a cheese, a loaf, onions, a bottle and herb bundles hung from the cornice; gaps on every shelf
+    and no two variants alike. The sun shelf has a pressed flower frame, a potted sprig, seed trays and
+    seed packets. Bookcases: books of uneven height, a book leaning on its neighbour, flat stacks with
+    page edges, a potted plant on one, a brass ornament on the other.
+  - **Cabinets:** dresser with an arched crest and a brass boss, plates and a stack of bowls standing on
+    the top shelf, cups on hooks, a jug and a teapot, a worktop and round topped raised panels with brass
+    knobs. Guest cabinet the same carving, four round topped panels, hinges, a hat box and a folded
+    blanket on top. Drawers on bun feet with two knobs a drawer, a jug in a wash bowl, a folded cloth and
+    a candle on top. Toy crate of planks with corner posts, nails and a rope handle, a ball, a rag doll, a
+    hobby horse and a wooden block poking out. Sun display: glazed doors with glazing bars and light
+    streaks over pressed flowers, a pot, a seed tray and packets.
+  - **Garden:** potting benches with pots of seedlings, a tipped pot with spilled soil and a trowel, or a
+    seed tray, a flower and a watering can; a sack and pots on the lower shelf. Garden shed of uneven
+    planks with nails, a Z braced door, a rake and a spade hung on the wall, a hoop of twine.
+  - **Judgement calls:** the shed keeps its pitched tile roof (lower slopes, a lit barge board) rather than
+    only a roof edge, since it stands free in the shed room and reads as a shed by its roof; shelf goods
+    have no outline on the dark back (as the shop shelves), cabinets and toys keep the set outline; the
+    pantry shelf is still read as three repeating variants in a long run (the run order in the maps is
+    unchanged).
+- **H4 independent review (2026-12-14):** the 14 shaped pieces and every household placement in the eight
+  Brimmer maps judged fresh at 2x in game (`review_h2.py` rerun) against the approved furniture and the V2
+  store key frame. Review: `art-source/build/review/h4-review.png` (`brimmer/review_h4.py`: each changed room
+  before, at the H3 commit, and after, 2x in game, a human and a Brimmer on the ground shadow).
+  - **Findings, ranked:** (1) the gardener's potting shed stood three garden sheds in the room, two side by
+    side on the worktable block where the potting spot faces, so it read as a row of huts indoors; (2) the
+    retired sunroom had five identical sun shelves, in a pair and a triple, and a lone one at the south wall,
+    so it read as a second pantry; (3) the young burrow showed the same favour shelf four times, twice in
+    Thistle's room; (4) the store child's room held the shop's storage crates, so it read as a box room;
+    (5) every pantry run repeated its variants in a fixed 0, 1, 2 order, a visible period in long runs; (6) the
+    committed Brimmer sheets lagged the H3 source PNGs by a few top rows (potting benches, sun display, two
+    32x48 cells).
+  - **Fixed:** (1) the worktable block takes the two potting benches, one garden shed stays in the corner,
+    the wall run reads sun shelf, bench, sun shelf, planter, bench, sun shelf, and the south block takes
+    two produce bins (greens, roots); (2) planters between single sun shelves, a planter at the south
+    wall; (3) a glazed display case (sun display) in the living room and drawers on Thistle's floor block;
+    (4) a toy crate for the crates; (5) each run reordered without a period (never two alike side by side,
+    columns included); (6) re-exported. Markers, exits and fixture cells unmoved; no grey block.
+  - **Left, and why:** the pantry shelf variants share frame and fill, so long runs still read as a grid of
+    alike shelves; that is a mark level matter for the H5 hand round (vary the goods' masses), not placement.
+    The bookcase pair alternates in the retired living room for the same reason. The sun display's pale blue
+    glass is cool against warm plaster, but it matches the approved round window's glass value, so kept. The
+    smithy bedroom is large and sparse; it has only a bed, a shelf and a rug block, and filling it needs new
+    fixture cells (a map change, outside this package). Drawers against a south wall show their front, as
+    every top down south wall piece in the set does.
+  - **Second round:** not needed for placement. The pieces themselves had no shape or value fault worth a
+    redraw; the H5 hand round covers the remaining sameness.
+- **H5 hand draw round (2026-12-14):** the 14 household pieces get FBh's method (note 130): every texture mark
+  placed one by one from a hand written list in `art-source/interiors/brimmer/hand_household.py` (FBh's ops
+  plus `fill`, `row` and `book`), on the H4 pictures as committed (`d3f71e6d`), judged at 8x crop by crop.
+  Sizes, outlines, top left light and the foot shades kept. Review: `art-source/build/review/h5-hand.png`
+  (`brimmer/review_h5.py`: each piece H4 and H5 at 4x with a human and a Brimmer, the retired burrow
+  kitchen, the inn pantry and the retired living room in game at 2x).
+  - **Pantry shelves:** the frame stays shared; each variant has its own goods and fill lines. Shelf 0: onions
+    on a string, a honey jar under a cloth, a lidded crock; a burlap sack slumped over the lip, a cheese wheel;
+    a loaf, a green bottle, a herb bunch hung head down. Shelf 1: a blue banded stoneware jug, a bottle, a
+    honey pot, garlic on a string; a jam jar and a pickle jar, a cheese wedge; a potato basket and a stamped
+    flour sack. Shelf 2: dried sage hung head down, eggs in a footed bowl, a banded crock; a cob loaf, a
+    brown bottle, a bean jar; a cut cheese in red wax, a small crock, apples in a basket. Gaps sit at
+    different heights, so the top edges no longer line up along a run.
+  - **Bookcases:** each spine hand placed, 1 or 2 px, its own height, colour and band; bookcase 0 has a
+    leaner on its top shelf and two flat stacks, bookcase 1 a potted plant on a flat stack, a leaner against
+    the post, a keepsake box in a gap and a second leaner below.
+  - **Sun shelf, sun display, potting benches:** seed packets of mixed heights and colours, a packet crate,
+    uneven sprout clumps in the trays (the even tufts gone), pots no two alike (a cream banded pot, an open
+    soil sack in place of the copied sack on bench 1, a small stack of upturned pots), three different
+    pressed flowers in the display frames.
+  - **Grain:** short hand lines on every wood face (dresser cornice, top and doors, guest cabinet doors and
+    rails, drawer fronts, toy crate planks with one knot, shed walls and door, bench tops and shelves), one
+    dark line and one lit streak per door panel, kept off the bevels. The first try ran jogged lines into the
+    bevels and read as letters; redrawn straight and shorter. The shed roof shingles get uneven widths in
+    place of the fixed three pixel pattern. Dresser: the second blue plate has a green sprig, the third
+    hanging bowl is a red cup.
+  - **Left:** the pantry basket weave is still a two tone check (it is weave, 6 px wide). No px cleanup ops
+    were needed beyond the lists after the 8x read back; px lint is clean on all 14.

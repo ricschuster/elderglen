@@ -94,7 +94,7 @@ def game(data, pics):
             cell.alpha_composite(sh)
         img.alpha_composite(cell, (x * TS, y * TS))
     drawn = set()
-    for name, bx, foot in data["builtins"]:
+    for name, bx, foot, *_ in data["builtins"]:
         p = pics[pre + name]
         for yy in range(foot - p.height // TS + 1, foot + 1):
             for xx in range(bx, bx + p.width // TS):
@@ -105,9 +105,9 @@ def game(data, pics):
         if v and (x, y) not in drawn:
             d.rectangle((x * TS + 1, y * TS + 1, x * TS + TS - 2, y * TS + TS - 2), fill=(150, 150, 160, 255),
                         outline=(60, 60, 70, 255))
-    for name, bx, foot in data["builtins"]:
+    for name, bx, foot, *lift in data["builtins"]:
         p = pics[pre + name]
-        img.alpha_composite(p, (bx * TS, (foot + 1) * TS - p.height))
+        img.alpha_composite(p, (bx * TS, (foot + 1) * TS - p.height - (lift[0] if lift else 0)))
     return img
 
 
