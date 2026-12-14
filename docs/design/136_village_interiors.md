@@ -1,0 +1,124 @@
+# 136 Village interiors: the shells by people (5b part 2)
+
+Status: settled 2026-12-14. Claude's proposal; Q1, Q2 and Q4 settled by the owner the same
+day (Q3, the hall, was already settled by note 40).
+Follows note 133 (interior art: rulings 1 to 5, the human cottage set built for the farm house),
+note 126 (the look follows the residents, with the owner's rulings of 2026-12-06), note 86 (the
+checked layouts) and note 132 (the furniture corners, S3 stands). PRIORITIES item 5b part 2.
+Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
+
+## Scope
+
+The twelve Hearthwell interiors whose outsides are drawn and approved (note 126), plus the hall:
+
+| Set | Maps | Outside (note 126) |
+| --- | --- | --- |
+| Brimmer | `general-store`, `smithy`, `hatter`, `inn`, `sawmill`, `burrow-gardener`, `burrow-retired`, `burrow-young` | Shopfront before a burrow; three home burrows |
+| Elf | `healer` | Grown pale timber |
+| Dwarf | `library` | Dressed stone, carved lintel |
+| Kingdom stone | `outpost`, `outpost-rooms`, `hall` | Road station; the old waystation |
+
+Not in this round: the tower, forge, elf's house, fisher's hut and loft, farmstead, mine room and
+quarry tent. Their outsides are not drawn yet, and the inside follows the outside (note 41 ruling
+3), so each comes with its own outside. The barn, coop and greenhouse are the small sets (note 133
+order (e)).
+
+## What is there now
+
+- Every map above is a checked layout with placeholder tiles (floor 3, wall 7, grey fixtures).
+- Top walls are mostly 2 rows (measured 2026-12-14: 26 to 74 runs of 2 rows a map, a few of 1
+  in the store, sawmill, healer and retired burrow). Note 133 ruling 1 (3 rows everywhere) is
+  built only in the farm house (I0). `scripts/interiors/grow-top-walls.mjs` does the rest.
+- The shell picker (`src/core/interior-shell.ts`) and the human set work for `house.json` only.
+
+## What Stardew shows (the owner's saved images, checked 2026-12-14)
+
+- **Pierre's:** the shop, the passages and the family's living room share one shell (honey
+  plank floor, a pale panelled wall over a wainscot). Each private room has its own wallpaper
+  and floor for its resident: a dark starry room, a violet bedroom, a chequered kitchen.
+- Rooms are square cornered with straight walls; the outline is stepped (note 86 pattern 9).
+- The trade shows in fixed pieces: Clint's furnace and anvil, Robin's workbench and lumber, the
+  Saloon's bar and barrels. Furniture in villager rooms is the same kind of art the player buys.
+
+## Proposed (Claude)
+
+1. **One shell set a people, drawn on the human set's system:** 16 by 48 face strips (plain
+   variants, a post or trim, a window, a patch), the rim rule for caps and corners, 48 by 48
+   floor blocks cut in ninths, doorway, passage, stairs where a map has them. The picker
+   becomes per map: a map names its set, and a room may name another (Q1, Q2).
+2. **The Brimmer set has two looks (Q1):** the **shopfront rooms** (shop floor, workshop, tap
+   room) in timber: plank floor, boarded wall with posts, the shop windows where the outside
+   has them; the **burrow rooms** behind (living room, kitchen, bedrooms, the three home
+   burrows) in limewashed earth plaster on a timber frame, a curved top to the wall face, round
+   windows only where the mound shows them, a brick or quarry tile floor. Q4 sets how round.
+3. **Private rooms show their resident (Q2):** the bedroom shells take one of the 20 drawn
+   coverings (note 135 ruling 3) or a covering of their own, picked for the person, as
+   Pierre's family rooms are; the shared rooms keep the set.
+4. **Built-in pieces belong to the building and are drawn per set:** counters, shop shelves,
+   the kitchen strip, hearths, the bar, and each trade's working pieces (forge, anvil and
+   quench tub; saw bench and mill gearing; hat blocks and the sewing table; the ward beds and
+   screens; the library's shelf blocks). The four furniture stands (note 132 S3) are drawn in
+   their shops in the same package as the shell.
+5. **Villager furniture is the approved furniture art** (beds, tables, chairs, rugs, lamps):
+   each home is furnished from its people's core set (note 130), placed as fixed scenery on the
+   map's `fixtures` markers. A piece the core set lacks (a double bed for three in a room, a
+   cradle) is a built-in.
+6. **Windows and lights:** each window strip sits where the outside picture has a window, with a
+   night picture for note 131; lamps and hearths light the rooms as built.
+7. **The hall** uses the kingdom stone set, each room ruined and restored as note 40 decisions
+   3 and 6 already settle (two tile layers a room, one footprint).
+8. **Maps first:** every map in scope gets its top walls grown to 3 rows in one package before
+   any art (note 133 I0 for the village); markers, fixtures, exits, villager spots and the
+   reach tests move with it.
+
+## Order and packages
+
+- **V0, the maps:** 3 row top walls in the 13 maps (proposal 8).
+- **V1, the Brimmer key frame:** the general store (shop and home in one map, the human corner
+  and its stand, the most visited room): references, seed, shape pass, reviewer, hand draw
+  round, the owner's look. Review images show a human and a Brimmer (rooms taller than a
+  person) and the ground shadow.
+- **V2, Brimmer in game:** the set packed into a sheet, the picker per map, the store drawn.
+- **V3, the other seven Brimmer maps:** smithy, hatter, inn, sawmill, three burrows, with
+  their trade pieces.
+- **V4, elf (healer with its stand), V5 dwarf (library with its stand), V6 kingdom stone
+  (Outpost and its rooms, then the hall).** Each starts with a key frame of its own map.
+
+## Questions for the owner (2026-12-14)
+
+- **Q1** Brimmer shop and home: two looks (timber front rooms, plastered burrow rooms behind),
+  or one shell for the whole building (Stardew, Pierre's).
+- **Q2** Private rooms: a covering per resident (Stardew), or the set's shell everywhere.
+- **Q4** Burrow rooms: rounded wall tops and rounded corners, or square rooms (Stardew).
+
+## Owner rulings (2026-12-14)
+
+1. **Brimmer shop and home: two looks.** The shop rooms (shop floor, workshop, tap room) are
+   timber, the family's rooms behind are the burrow: limewashed earth plaster, a brick or tile
+   floor, round windows only where the mound shows them (proposal 2). Considered: one shell for
+   the whole building (Stardew, Pierre's, checked in the saved image).
+2. **Private rooms show their resident (Stardew, Pierre's, checked).** Each private room takes
+   one of the 20 drawn coverings picked for its resident, and a covering of its own only where
+   none fits (proposal 3). Considered: the set's shell everywhere.
+3. **Burrow rooms are rounded (Q4, after the MK1 mock-ups).** The top wall face is a barrel
+   vault: its top edge curves down toward each end of a room, with timber ribs following the
+   curve, and the rim rounds at a room's inner and outer corners (about one tile). This covers
+   the three home burrows and the family rooms behind the shops; the timber shop rooms stay
+   square. Considered: half round (vault face, square corners), square rooms (Stardew, every
+   saved interior).
+
+## Mock-ups
+
+- **MK1 burrow shape (2026-12-14):** `art-source/interiors/brimmer/mockup_mk1.py` writes
+  `art-source/build/review/mk1-burrow-shape.png`: the young adults' burrow's south band (two
+  bedrooms and the living room, top walls grown to 3 rows in the render only), drawn rounded,
+  half round and square with the same plaster, oak plate and wainscot, quarry tile floor and
+  Brimmer core pieces, a human and a Brimmer on the ground shadow, and the outside at 2x. A
+  decision aid only: no shape pass, rough tiles and doorways. Reference: Leah's Cottage (a wide
+  bevelled rim, a two band face, furniture on the walls with open floor). For V1, also study
+  the saved 1 and 2 Willow Lane, 1 River Road and Mayor's Manor interiors, and note that the
+  plaster band must read taller than in MK1 (the wainscot and plate took half the face).
+
+## Open
+
+- None for the design. V0 is next.
