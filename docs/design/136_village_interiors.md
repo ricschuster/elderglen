@@ -497,3 +497,31 @@ order (e)).
     every top down south wall piece in the set does.
   - **Second round:** not needed for placement. The pieces themselves had no shape or value fault worth a
     redraw; the H5 hand round covers the remaining sameness.
+- **H5 hand draw round (2026-12-14):** the 14 household pieces get FBh's method (note 130): every texture mark
+  placed one by one from a hand written list in `art-source/interiors/brimmer/hand_household.py` (FBh's ops
+  plus `fill`, `row` and `book`), on the H4 pictures as committed (`d3f71e6d`), judged at 8x crop by crop.
+  Sizes, outlines, top left light and the foot shades kept. Review: `art-source/build/review/h5-hand.png`
+  (`brimmer/review_h5.py`: each piece H4 and H5 at 4x with a human and a Brimmer, the retired burrow
+  kitchen, the inn pantry and the retired living room in game at 2x).
+  - **Pantry shelves:** the frame stays shared; each variant has its own goods and fill lines. Shelf 0: onions
+    on a string, a honey jar under a cloth, a lidded crock; a burlap sack slumped over the lip, a cheese wheel;
+    a loaf, a green bottle, a herb bunch hung head down. Shelf 1: a blue banded stoneware jug, a bottle, a
+    honey pot, garlic on a string; a jam jar and a pickle jar, a cheese wedge; a potato basket and a stamped
+    flour sack. Shelf 2: dried sage hung head down, eggs in a footed bowl, a banded crock; a cob loaf, a
+    brown bottle, a bean jar; a cut cheese in red wax, a small crock, apples in a basket. Gaps sit at
+    different heights, so the top edges no longer line up along a run.
+  - **Bookcases:** each spine hand placed, 1 or 2 px, its own height, colour and band; bookcase 0 has a
+    leaner on its top shelf and two flat stacks, bookcase 1 a potted plant on a flat stack, a leaner against
+    the post, a keepsake box in a gap and a second leaner below.
+  - **Sun shelf, sun display, potting benches:** seed packets of mixed heights and colours, a packet crate,
+    uneven sprout clumps in the trays (the even tufts gone), pots no two alike (a cream banded pot, an open
+    soil sack in place of the copied sack on bench 1, a small stack of upturned pots), three different
+    pressed flowers in the display frames.
+  - **Grain:** short hand lines on every wood face (dresser cornice, top and doors, guest cabinet doors and
+    rails, drawer fronts, toy crate planks with one knot, shed walls and door, bench tops and shelves), one
+    dark line and one lit streak per door panel, kept off the bevels. The first try ran jogged lines into the
+    bevels and read as letters; redrawn straight and shorter. The shed roof shingles get uneven widths in
+    place of the fixed three pixel pattern. Dresser: the second blue plate has a green sprig, the third
+    hanging bowl is a red cup.
+  - **Left:** the pantry basket weave is still a two tone check (it is weave, 6 px wide). No px cleanup ops
+    were needed beyond the lists after the 8x read back; px lint is clean on all 14.
