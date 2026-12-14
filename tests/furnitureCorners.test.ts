@@ -57,9 +57,9 @@ describe("furniture corners on the maps (note 132 S2)", () => {
   }
 
   it("keeps the counters' own services", () => {
-    expect(maps.get("library").serviceAt(19, 22)?.kind).toBe("counter-library");
-    expect(maps.get("healer").serviceAt(4, 15)?.kind).toBe("counter-healer");
-    expect(maps.get("general-store").serviceAt(6, 18)?.kind).toBe("shop");
+    expect(maps.get("library").serviceAt(19, 26)?.kind).toBe("counter-library");
+    expect(maps.get("healer").serviceAt(4, 21)?.kind).toBe("counter-healer");
+    expect(maps.get("general-store").serviceAt(6, 21)?.kind).toBe("shop");
     expect(maps.get("hermit-tower").serviceAt(11, 20)?.kind).toBe("hermit");
   });
 

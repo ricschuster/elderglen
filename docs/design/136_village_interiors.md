@@ -1,0 +1,231 @@
+# 136 Village interiors: the shells by people (5b part 2)
+
+Status: settled 2026-12-14. Claude's proposal; Q1, Q2 and Q4 settled by the owner the same
+day (Q3, the hall, was already settled by note 40).
+Follows note 133 (interior art: rulings 1 to 5, the human cottage set built for the farm house),
+note 126 (the look follows the residents, with the owner's rulings of 2026-12-06), note 86 (the
+checked layouts) and note 132 (the furniture corners, S3 stands). PRIORITIES item 5b part 2.
+Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
+
+## Scope
+
+The twelve Hearthwell interiors whose outsides are drawn and approved (note 126), plus the hall:
+
+| Set | Maps | Outside (note 126) |
+| --- | --- | --- |
+| Brimmer | `general-store`, `smithy`, `hatter`, `inn`, `sawmill`, `burrow-gardener`, `burrow-retired`, `burrow-young` | Shopfront before a burrow; three home burrows |
+| Elf | `healer` | Grown pale timber |
+| Dwarf | `library` | Dressed stone, carved lintel |
+| Kingdom stone | `outpost`, `outpost-rooms`, `hall` | Road station; the old waystation |
+
+Not in this round: the tower, forge, elf's house, fisher's hut and loft, farmstead, mine room and
+quarry tent. Their outsides are not drawn yet, and the inside follows the outside (note 41 ruling
+3), so each comes with its own outside. The barn, coop and greenhouse are the small sets (note 133
+order (e)).
+
+## What is there now
+
+- Every map above is a checked layout with placeholder tiles (floor 3, wall 7, grey fixtures).
+- Top walls are mostly 2 rows (measured 2026-12-14: 26 to 74 runs of 2 rows a map, a few of 1
+  in the store, sawmill, healer and retired burrow). Note 133 ruling 1 (3 rows everywhere) is
+  built only in the farm house (I0). `scripts/interiors/grow-top-walls.mjs` does the rest.
+- The shell picker (`src/core/interior-shell.ts`) and the human set work for `house.json` only.
+
+## What Stardew shows (the owner's saved images, checked 2026-12-14)
+
+- **Pierre's:** the shop, the passages and the family's living room share one shell (honey
+  plank floor, a pale panelled wall over a wainscot). Each private room has its own wallpaper
+  and floor for its resident: a dark starry room, a violet bedroom, a chequered kitchen.
+- Rooms are square cornered with straight walls; the outline is stepped (note 86 pattern 9).
+- The trade shows in fixed pieces: Clint's furnace and anvil, Robin's workbench and lumber, the
+  Saloon's bar and barrels. Furniture in villager rooms is the same kind of art the player buys.
+
+## Proposed (Claude)
+
+1. **One shell set a people, drawn on the human set's system:** 16 by 48 face strips (plain
+   variants, a post or trim, a window, a patch), the rim rule for caps and corners, 48 by 48
+   floor blocks cut in ninths, doorway, passage, stairs where a map has them. The picker
+   becomes per map: a map names its set, and a room may name another (Q1, Q2).
+2. **The Brimmer set has two looks (Q1):** the **shopfront rooms** (shop floor, workshop, tap
+   room) in timber: plank floor, boarded wall with posts, the shop windows where the outside
+   has them; the **burrow rooms** behind (living room, kitchen, bedrooms, the three home
+   burrows) in limewashed earth plaster on a timber frame, a curved top to the wall face, round
+   windows only where the mound shows them, a brick or quarry tile floor. Q4 sets how round.
+3. **Private rooms show their resident (Q2):** the bedroom shells take one of the 20 drawn
+   coverings (note 135 ruling 3) or a covering of their own, picked for the person, as
+   Pierre's family rooms are; the shared rooms keep the set.
+4. **Built-in pieces belong to the building and are drawn per set:** counters, shop shelves,
+   the kitchen strip, hearths, the bar, and each trade's working pieces (forge, anvil and
+   quench tub; saw bench and mill gearing; hat blocks and the sewing table; the ward beds and
+   screens; the library's shelf blocks). The four furniture stands (note 132 S3) are drawn in
+   their shops in the same package as the shell.
+5. **Villager furniture is the approved furniture art** (beds, tables, chairs, rugs, lamps):
+   each home is furnished from its people's core set (note 130), placed as fixed scenery on the
+   map's `fixtures` markers. A piece the core set lacks (a double bed for three in a room, a
+   cradle) is a built-in.
+6. **Windows and lights:** each window strip sits where the outside picture has a window, with a
+   night picture for note 131; lamps and hearths light the rooms as built.
+7. **The hall** uses the kingdom stone set, each room ruined and restored as note 40 decisions
+   3 and 6 already settle (two tile layers a room, one footprint).
+8. **Maps first:** every map in scope gets its top walls grown to 3 rows in one package before
+   any art (note 133 I0 for the village); markers, fixtures, exits, villager spots and the
+   reach tests move with it.
+
+## Order and packages
+
+- **V0, the maps:** 3 row top walls in the 13 maps (proposal 8).
+- **V1, the Brimmer key frame:** the general store (shop and home in one map, the human corner
+  and its stand, the most visited room): references, seed, shape pass, reviewer, hand draw
+  round, the owner's look. Review images show a human and a Brimmer (rooms taller than a
+  person) and the ground shadow.
+- **V2, Brimmer in game:** the set packed into a sheet, the picker per map, the store drawn.
+- **V3, the other seven Brimmer maps:** smithy, hatter, inn, sawmill, three burrows, with
+  their trade pieces.
+- **V4, elf (healer with its stand), V5 dwarf (library with its stand), V6 kingdom stone
+  (Outpost and its rooms, then the hall).** Each starts with a key frame of its own map.
+
+## Questions for the owner (2026-12-14)
+
+- **Q1** Brimmer shop and home: two looks (timber front rooms, plastered burrow rooms behind),
+  or one shell for the whole building (Stardew, Pierre's).
+- **Q2** Private rooms: a covering per resident (Stardew), or the set's shell everywhere.
+- **Q4** Burrow rooms: rounded wall tops and rounded corners, or square rooms (Stardew).
+
+## Owner rulings (2026-12-14)
+
+1. **Brimmer shop and home: two looks.** The shop rooms (shop floor, workshop, tap room) are
+   timber, the family's rooms behind are the burrow: limewashed earth plaster, a brick or tile
+   floor, round windows only where the mound shows them (proposal 2). Considered: one shell for
+   the whole building (Stardew, Pierre's, checked in the saved image).
+2. **Private rooms show their resident (Stardew, Pierre's, checked).** Each private room takes
+   one of the 20 drawn coverings picked for its resident, and a covering of its own only where
+   none fits (proposal 3). Considered: the set's shell everywhere.
+3. **Burrow rooms are rounded (Q4, after the MK1 mock-ups).** The top wall face is a barrel
+   vault: its top edge curves down toward each end of a room, with timber ribs following the
+   curve, and the rim rounds at a room's inner and outer corners (about one tile). This covers
+   the three home burrows and the family rooms behind the shops; the timber shop rooms stay
+   square. Considered: half round (vault face, square corners), square rooms (Stardew, every
+   saved interior).
+
+## Mock-ups
+
+- **MK1 burrow shape (2026-12-14):** `art-source/interiors/brimmer/mockup_mk1.py` writes
+  `art-source/build/review/mk1-burrow-shape.png`: the young adults' burrow's south band (two
+  bedrooms and the living room, top walls grown to 3 rows in the render only), drawn rounded,
+  half round and square with the same plaster, oak plate and wainscot, quarry tile floor and
+  Brimmer core pieces, a human and a Brimmer on the ground shadow, and the outside at 2x. A
+  decision aid only: no shape pass, rough tiles and doorways. Reference: Leah's Cottage (a wide
+  bevelled rim, a two band face, furniture on the walls with open floor). For V1, also study
+  the saved 1 and 2 Willow Lane, 1 River Road and Mayor's Manor interiors, and note that the
+  plaster band must read taller than in MK1 (the wainscot and plate took half the face).
+
+## Open
+
+- None for the design. V0 is next.
+
+## Built
+
+- **V0, the maps (2026-12-14):** every top wall in the 13 maps is 3 rows or more
+  (`tests/village-top-walls.test.ts`). One empty row was inserted at the top of each map (two in
+  the hall), then `grow-top-walls.mjs` grew the walls into it. Walls boxed in by a room above
+  got rows inserted mid-map (old row, rows, in the order done, numbering at that point):
+  store 8+2; smithy 14+1, 7+2; hatter 14+1, 7+1, 7+1; inn 21+1, 13+1; sawmill 14+1, 14+1, 8+2;
+  healer 13+2, 10+1, 7+2; library 13+1, 6+2; gardener's and young adults' burrows 8+1; retired
+  burrow 10+2; steward's rooms 8+1; hall 14+1, 14+1, 10+1; the Outpost only the top row.
+- New sizes (width by height): store 31 by 34, smithy 21 by 30, hatter 27 by 31, inn 44 by 35,
+  sawmill 31 by 32, gardener 30 by 22, retired 32 by 24, young 28 by 22, healer 22 by 29,
+  library 35 by 34, Outpost 18 by 24, steward's rooms 19 by 21, hall 48 by 25.
+- A mid-map insert moves the rooms below the line down. A wall over a floor grows downward (the
+  lower room's top wall thickens); floor over floor is stretched (a room that crosses the line
+  gets taller by the inserted rows, and a tall fixture there is continued, so the store's
+  parents' bed and the healer's ward beds are 2 rows longer). Rooms lost nothing; check the
+  stretched rooms in the V1 key frame.
+- References moved: `orders.json` places (7), the hall's `festival-spots.json` layout (starts,
+  spots, props), `tests/helpers/interior.ts` aisle exceptions (by `V0_INSERTS`), literal numbers
+  in `townfolk`, `furnitureCorners`, `festivalroutes` and `hearthwell-interiors` tests, and two
+  doors in `scripts/playtest/hearthwell.mjs`. Villagers, gates, heart events and corners use
+  marker names, so they moved with the maps.
+- Saves: no conversion. Nothing is placed in these maps (`placeableById` gives them no tag, so no
+  chests, furniture or machines), and only the resume position `at` can point inside one; it falls
+  back to the door if the tile is now blocked (`resumeAt`).
+- Scripts: `scripts/interiors/insert-rows.mjs <mapId> --at <rows> [--rows N] [--write]` (the house
+  script now calls its `insertRowsAt`); review plot `art-source/interiors/v0_top_walls_plot.py`.
+- **V1, the Brimmer set and the store key frame (2026-12-14), seed:** `art-source/interiors/brimmer/seed.py`
+  writes the PNGs and `set-sheet.png` (no overwrite without `--force`); `keyframe_store.py` writes
+  `art-source/build/review/v1-keyframe-store.png` (the whole store at 3x, the raw set at 4x).
+  - **Tiles:** timber `tface-*` (upright oak boards, low dado rail), `plank-a` to `-d` (fixed
+    board rows, butts inside a block), square oak rim `tcap-*`; burrow `bface-*` (two oak ribs,
+    plaster about three quarters of the face, low skirting), `quarry-a` to `-d`, cream rim with
+    `bcorner-*`; shared `doorway`, `passage`, `bpassage`, `step`; built-ins counter, shelves,
+    bins, island, display, crates, kitchen strip, `child-bed`, `stand-human`.
+  - **Rooms** (`ROOMS` rectangles): shop and bay timber, living room, kitchen and both bedrooms
+    burrow; other floor cells are `PASSAGES` (shop side timber with a `step` into the living room).
+  - **Coverings:** parents (tidy, bakes) `wallpaper-sprig` and `floor-rush`; Fitch (magpie
+    minded, plays outdoors) `wallpaper-daisy` and `floor-checker`.
+  - **Judgement calls:** vault and rounded rim are rules in code (cap and ribs drop up to 14 px
+    over the last 40 px of a room, rooms 6 wide or more; 16 px disk opening). Round windows only
+    on the mound's two sides (kitchen strip, a `round-window` piece on the parents' paper). The
+    stretched bed block takes `quilt-bed` at its top; sofa block two armchairs.
+  - **For the shape pass:** shop boards and planks close in value; quarry grout reads as brick
+    in passages; bins, counter, island, shelves, range, larder and stand are blocks with seed
+    goods; the `step` hardly reads; plaster lumps and patch are seed marks.
+- **V1b shape pass (2026-12-14):** the PNGs in `art-source/interiors/brimmer/` are now the source.
+  - **Shop timber:** planks redrawn in darker, warmer bark and thatch tones (about 100 against the
+    wall's 140), adze lit edges, grain runs, two knots a block, butts staggered, the board that
+    crosses a block edge fixed per row so any block still joins. Wall boards got lit adze slivers,
+    knots and a lit dado rail.
+  - **Quarry:** 1 px light stone grout, 11 px tiles with lit and shaded edges, per tile value, one wear
+    patch, chipped corners; passages and `step` rebuilt from the new crops.
+  - **Plaster faces:** soft limewash lumps, a hairline crack, a flaked earth patch; ribs oak with a lit
+    edge and two rim pegs.
+  - **Built-ins:** counter (lit top, nosing, one raised panel and brass pull a tile), shelves and
+    island (jars, sacks, tins, bottles, loaves of varied height), bins (slatted box, tag, heaped
+    produce), range (lit brick courses, flue, hob), larder (panelled doors), crates (rope, posts),
+    lectern (turned post, book). `kcounter` and `ksink` are untouched.
+  - **Step:** lit nosing, dark riser and a cast shadow on the planks. **Key frame:** shop rug gone
+    (human rag rug stays), child's room takes `burrow-rug@1`, living room `braided-rug`. Face
+    segments cut by a passage vault separately (`render` in `seed.py`).
+  - **For the reviewer:** shelf rows repeat in pairs, island baskets read as fruit on a rail, the
+    plaster lumps are faint, the 1 px grout chips read grey at 3x, the `step` is in shade and small.
+- **V1c review round (2026-12-14):** read at 3x against the Pierre's and River Road references for value
+  and readability, and fixed. Before and after: `art-source/build/review/v1c-before-after.png`.
+  - **Found and fixed:** shop planks read as brick (short, red, dark, busy); now long boards (at most
+    one butt a row, three rows of six, butts 12 px or more apart), warm `post` browns, one seam tone
+    and sparse grain, the row tone fixed so any block joins any other. Quarry grout was grey and noisy;
+    now 8 px tiles (two to a cell), warm grout from the tile's own ramp, four chips and one scuff a
+    block, no per tile jitter. Passages are the room floor carried on (the edge shade alone darkens
+    them), not a dark boxed tile; `doorway`, `passage`, `bpassage` follow the new floors. `step` redrawn
+    larger (lit nosing, riser, shadow). Shelves are four variants (`shelf-0` to `-3`) of twelve
+    different rows, the island has two mids (`island-mid-b`) and wicker baskets under heaped goods and
+    varied lower shelves; `kcounter` and `ksink` redrawn as panelled oak with a lit top to sit beside
+    the range and larder; plaster lumps stronger. Floor logic for passages is in `render` and the key
+    frame's `floor_at`.
+  - **Left:** the plank floor is only about 28 levels darker than the wall (no step between `post 3`
+    and `post 2` that is calmer); quarry grout is faint at 3x and could take a lit tile edge; plaster
+    lumps are still soft; the island's lower shelf goods are small; `seed.py` is stale for these
+    pictures (the PNGs are the source).
+- **V1d hand-draw round (2026-12-14):** marks placed one by one with `px`-style pixel edits (no
+  scatter, no regeneration); block edge rows and columns checked unchanged so every block still
+  joins. Before and after: `art-source/build/review/v1d-before-after.png` (shop on top, rooms below;
+  `v1d-before.png` is the old key frame).
+  - **Planks:** per block three nail pairs at butts, two knots, four lit board edge runs and three
+    darker worn runs. **Quarry:** nine lit top-left tile edges, three chips and two or three
+    stippled darker tiles a block; grout unchanged and warm. **Plaster faces:** two or three clear
+    lumps a face (lit top, shadow below), cracks kept. **Island lower shelves** (`island-mid`,
+    `island-mid-b`): bigger jars, sacks, bolts of cloth (red, green), a jam jar.
+  - **Also:** new `counter-mid-b` (pull on the other door, worn top, nicks) used for the second mid
+    counter tile; two knots and nail pairs on `tface-plain-0` and `-1`.
+  - **Left:** shop shelves and bins still repeat; knots read as dots at 3x and could vary in shape;
+    timber wall boards are only lightly varied; `seed.py` is stale (PNGs are the source).
+- **V1e final fixes (2026-12-14):** owner looked at the store key frame on 2026-12-14: looks great;
+  approved the set look with these three fixes. Before and after (shop only, 3x):
+  `art-source/build/review/v1e-before-after.png`.
+  - **Shelves and bins:** `shelf-4` to `-8` mix the twelve shelf rows of `shelf-0` to `-3` (flipped,
+    fruit and amber swapped, leaf and thatch swapped), so nine shelves are all different; new bins
+    `bin-3` (potatoes) and `bin-4` (beets), hand placed heaps on a mound; `keyframe_store.py` places
+    them so no two neighbours match.
+  - **Planks:** the old cross knots are gone; each block has one oval knot (darker ring, grain lines
+    bending round it) at a different spot per block. Block edge pixels unchanged.
+  - **Timber wall boards:** `tface-plain-0` and `-1` move one seam (wider boards), one board a darker
+    tone, a few lit edge runs; `post`, `patch` and `window` take a darker board and lit runs. Strip
+    edge columns unchanged so the faces still join.

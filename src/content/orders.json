@@ -131,7 +131,7 @@
       "place": {
         "map": "inn",
         "x": 7,
-        "y": 5,
+        "y": 6,
         "name": "the inn kitchen"
       }
     },
@@ -162,7 +162,7 @@
       "place": {
         "map": "inn",
         "x": 5,
-        "y": 5,
+        "y": 6,
         "name": "the inn pantry"
       }
     },
@@ -193,7 +193,7 @@
       "place": {
         "map": "smithy",
         "x": 6,
-        "y": 8,
+        "y": 11,
         "name": "the smithy"
       }
     },
@@ -224,7 +224,7 @@
       "place": {
         "map": "library",
         "x": 22,
-        "y": 21,
+        "y": 25,
         "name": "the library"
       }
     },
@@ -255,7 +255,7 @@
       "place": {
         "map": "smithy",
         "x": 8,
-        "y": 8,
+        "y": 11,
         "name": "the smithy"
       }
     },
@@ -338,7 +338,7 @@
       "place": {
         "map": "library",
         "x": 23,
-        "y": 21,
+        "y": 25,
         "name": "the library"
       }
     },
@@ -366,7 +366,7 @@
       "place": {
         "map": "sawmill",
         "x": 6,
-        "y": 8,
+        "y": 11,
         "name": "the carpenter's"
       }
     },

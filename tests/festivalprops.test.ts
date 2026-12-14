@@ -32,7 +32,7 @@ describe("Midwinter Feast props", () => {
   it("moves to the hall table once the hall is restored", () => {
     expect(festivalPropsOn(winter(25), "hearthwell", true)).toBeUndefined();
     expect(festivalPropsOn(winter(25), "hall", true)!.table).toEqual([
-      18, 29, 11,
+      18, 29, 14,
     ]);
   });
 });
