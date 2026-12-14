@@ -12,6 +12,9 @@ import sheet16 from "../art/interiors/interior-brimmer-16x16.json";
 import sheet32 from "../art/interiors/interior-brimmer-16x32.json";
 import sheet48 from "../art/interiors/interior-brimmer-16x48.json";
 import sheetW from "../art/interiors/interior-brimmer-32x48.json";
+import sheet3232 from "../art/interiors/interior-brimmer-32x32.json";
+import sheet4848 from "../art/interiors/interior-brimmer-48x48.json";
+import sheet6448 from "../art/interiors/interior-brimmer-64x48.json";
 import { layersAtTier, type TiledMapJson } from "../src/core/map";
 import { composeShell, NO_RIM } from "../src/core/interior-shell";
 import {
@@ -34,7 +37,9 @@ const CODE = "abcdovABCDo";
 const decode = (rle: string) =>
   [...rle.matchAll(/(\D)(\d+)/g)].map(([, c, n]) => c!.repeat(+n!)).join("");
 const names = new Set(
-  [sheet16, sheet32, sheet48, sheetW].flatMap((s) => s.names),
+  [sheet16, sheet32, sheet48, sheetW, sheet3232, sheet4848, sheet6448].flatMap(
+    (s) => s.names,
+  ),
 );
 
 describe("Brimmer rooms picker (note 136 V2)", () => {
@@ -210,6 +215,17 @@ describe.each(Object.keys(V3A))("Brimmer map %s (note 136 V3a)", (id) => {
         for (const b of list)
           if (a !== b && Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) === 1)
             expect(a[0]).not.toBe(b[0]);
+    }
+  });
+
+  it("has every built-in the trade maps name in a sheet (note 136 V3b)", () => {
+    for (const id of ["smithy", "hatter", "inn", "sawmill"]) {
+      const { plan: p } = roomsOf(id)!;
+      const missing = p.builtins
+        .map(([n]) => n)
+        .filter((n) => !names.has(`int-brimmer-${n}`));
+      expect(missing).toEqual([]);
+      expect(p.builtins.length).toBeGreaterThan(14);
     }
   });
 });

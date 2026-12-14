@@ -278,7 +278,17 @@
         ["kcounter", 8, 3],
         ["krange", 9, 3],
         ["klarder", 10, 3],
-        ["crates", 11, 20]
+        ["crates", 11, 20],
+        ["forge", 16, 17],
+        ["tool-rack-3", 4, 19],
+        ["tool-rack-2", 9, 19],
+        ["ore-bin-1", 13, 20],
+        ["ore-bin-0", 19, 20],
+        ["anvil", 16, 20],
+        ["ore-bin-1", 19, 22],
+        ["quench-tub", 15, 22],
+        ["grinder", 12, 24],
+        ["bar-rack", 4, 25]
       ]
     },
     "hatter": {
@@ -366,7 +376,7 @@
         ["counter-mid", 10, 21],
         ["counter-mid-b", 11, 21],
         ["counter-right", 12, 21],
-        ["display", 2, 23],
+        ["hat-display-0", 2, 23],
         ["kcounter", 10, 3],
         ["ksink", 11, 3],
         ["kcounter", 12, 3],
@@ -374,7 +384,13 @@
         ["krange", 14, 3],
         ["kcounter", 15, 3],
         ["kcounter", 16, 3],
-        ["klarder", 17, 3]
+        ["klarder", 17, 3],
+        ["hat-display-1", 5, 22],
+        ["hat-table", 15, 24],
+        ["sewing-machine", 8, 24],
+        ["dye-pots", 9, 24],
+        ["sewing-table", 2, 25],
+        ["hat-bench", 16, 26]
       ]
     },
     "inn": {
@@ -493,7 +509,24 @@
         ["kcounter", 27, 16],
         ["kcounter", 28, 16],
         ["krange", 29, 16],
-        ["klarder", 30, 16]
+        ["klarder", 30, 16],
+        ["bottle-rack-0", 3, 15],
+        ["bottle-rack-1", 6, 15],
+        ["bottle-rack-0", 9, 15],
+        ["bar-front-left", 3, 19],
+        ["bar-front-mid", 4, 19],
+        ["bar-front-mid-b", 5, 19],
+        ["bar-front-mid", 6, 19],
+        ["bar-front-mid-b", 7, 19],
+        ["bar-front-mid", 8, 19],
+        ["bar-front-right", 9, 19],
+        ["inn-table-0", 3, 24],
+        ["inn-table-1", 9, 24],
+        ["inn-table-0", 15, 24],
+        ["inn-table-1", 3, 28],
+        ["inn-table-0", 9, 28],
+        ["inn-table-1", 15, 28],
+        ["cask-stack", 36, 11]
       ]
     },
     "sawmill": {
@@ -600,7 +633,20 @@
         ["kcounter", 22, 7],
         ["krange", 23, 7],
         ["kcounter", 24, 7],
-        ["klarder", 25, 7]
+        ["klarder", 25, 7],
+        ["lumber-rack-0", 17, 19],
+        ["lumber-rack-1", 20, 19],
+        ["lumber-rack-0", 23, 19],
+        ["lumber-rack-1", 26, 19],
+        ["lumber-rack-1", 4, 20],
+        ["lumber-rack-0", 7, 20],
+        ["saw-bench", 20, 22],
+        ["mill-gear-top", 28, 22],
+        ["lumber-stack", 13, 23],
+        ["mill-gear-base", 28, 24],
+        ["lumber-rack-side", 4, 26],
+        ["log-rack-tall", 26, 26],
+        ["log-rack-low", 19, 27]
       ]
     },
     "burrow-gardener": {
