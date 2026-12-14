@@ -122,3 +122,31 @@ order (e)).
 ## Open
 
 - None for the design. V0 is next.
+
+## Built
+
+- **V0, the maps (2026-12-14):** every top wall in the 13 maps is 3 rows or more
+  (`tests/village-top-walls.test.ts`). One empty row was inserted at the top of each map (two in
+  the hall), then `grow-top-walls.mjs` grew the walls into it. Walls boxed in by a room above
+  got rows inserted mid-map (old row, rows, in the order done, numbering at that point):
+  store 8+2; smithy 14+1, 7+2; hatter 14+1, 7+1, 7+1; inn 21+1, 13+1; sawmill 14+1, 14+1, 8+2;
+  healer 13+2, 10+1, 7+2; library 13+1, 6+2; gardener's and young adults' burrows 8+1; retired
+  burrow 10+2; steward's rooms 8+1; hall 14+1, 14+1, 10+1; the Outpost only the top row.
+- New sizes (width by height): store 31 by 34, smithy 21 by 30, hatter 27 by 31, inn 44 by 35,
+  sawmill 31 by 32, gardener 30 by 22, retired 32 by 24, young 28 by 22, healer 22 by 29,
+  library 35 by 34, Outpost 18 by 24, steward's rooms 19 by 21, hall 48 by 25.
+- A mid-map insert moves the rooms below the line down. A wall over a floor grows downward (the
+  lower room's top wall thickens); floor over floor is stretched (a room that crosses the line
+  gets taller by the inserted rows, and a tall fixture there is continued, so the store's
+  parents' bed and the healer's ward beds are 2 rows longer). Rooms lost nothing; check the
+  stretched rooms in the V1 key frame.
+- References moved: `orders.json` places (7), the hall's `festival-spots.json` layout (starts,
+  spots, props), `tests/helpers/interior.ts` aisle exceptions (by `V0_INSERTS`), literal numbers
+  in `townfolk`, `furnitureCorners`, `festivalroutes` and `hearthwell-interiors` tests, and two
+  doors in `scripts/playtest/hearthwell.mjs`. Villagers, gates, heart events and corners use
+  marker names, so they moved with the maps.
+- Saves: no conversion. Nothing is placed in these maps (`placeableById` gives them no tag, so no
+  chests, furniture or machines), and only the resume position `at` can point inside one; it falls
+  back to the door if the tile is now blocked (`resumeAt`).
+- Scripts: `scripts/interiors/insert-rows.mjs <mapId> --at <rows> [--rows N] [--write]` (the house
+  script now calls its `insertRowsAt`); review plot `art-source/interiors/v0_top_walls_plot.py`.
