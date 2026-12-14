@@ -68,15 +68,15 @@ T_STRIPS = {10: "post", 14: "post", 17: "window", 18: "patch", 20: "window", 21:
 B_STRIPS = {26: "window", 11: "patch", 21: "patch"}
 
 # built-ins on the fixtures blocks: picture, tile x, foot row (the cell row the foot stands on)
-BUILT = [("shelf-0", 4, 19), ("shelf-1", 5, 19), ("shelf-0", 6, 19), ("shelf-1", 7, 19),
-         ("shelf-0", 8, 19), ("shelf-1", 9, 19), ("shelf-1", 11, 19), ("shelf-0", 12, 19),
-         ("shelf-1", 13, 19),
+BUILT = [("shelf-0", 4, 19), ("shelf-2", 5, 19), ("shelf-1", 6, 19), ("shelf-3", 7, 19),
+         ("shelf-2", 8, 19), ("shelf-0", 9, 19), ("shelf-3", 11, 19), ("shelf-1", 12, 19),
+         ("shelf-2", 13, 19),
          ("counter-left", 4, 21), ("counter-mid", 5, 21), ("counter-mid", 6, 21),
          ("counter-scales", 7, 21), ("counter-mid", 8, 21), ("counter-right", 9, 21),
          ("bin-0", 3, 23), ("bin-1", 3, 24), ("bin-2", 3, 25), ("bin-0", 3, 26), ("bin-2", 3, 27),
          ("bin-1", 3, 28),
-         ("island-left", 7, 26), ("island-mid", 8, 26), ("island-mid", 9, 26),
-         ("island-mid", 10, 26), ("island-mid", 11, 26), ("island-right", 12, 26),
+         ("island-left", 7, 26), ("island-mid", 8, 26), ("island-mid-b", 9, 26),
+         ("island-mid", 10, 26), ("island-mid-b", 11, 26), ("island-right", 12, 26),
          ("display", 20, 24), ("display", 21, 27), ("crates", 17, 29),
          ("stand-human", 6, 29),
          ("kcounter", 25, 10), ("ksink", 26, 10), ("kcounter", 27, 10), ("krange", 28, 10),
@@ -156,12 +156,13 @@ def shell(g, w, h, tiles):
 
     def floor_at(x, y):
         r = room_of(x, y)
-        if r[3]:
+        if r and r[3]:
             b = cov[r[3][1]]
         else:
+            look = r[2] if r else passage_of(x, y)
             bx, by = x // 3, y // 3
             hh = (bx * 73856093 ^ by * 19349663 ^ (bx * by * 83492791)) & 0xFFFF
-            b = tiles[("quarry-" if r[2] == "b" else "plank-") + WEIGHTS[hh % len(WEIGHTS)]]
+            b = tiles[("quarry-" if look == "b" else "plank-") + WEIGHTS[hh % len(WEIGHTS)]]
         return b[(y % 3) * TS:(y % 3 + 1) * TS, (x % 3) * TS:(x % 3 + 1) * TS]
 
     def wallpaper_at(x, fy):

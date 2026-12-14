@@ -187,3 +187,20 @@ order (e)).
     segments cut by a passage vault separately (`render` in `seed.py`).
   - **For the reviewer:** shelf rows repeat in pairs, island baskets read as fruit on a rail, the
     plaster lumps are faint, the 1 px grout chips read grey at 3x, the `step` is in shade and small.
+- **V1c review round (2026-12-14):** read at 3x against the Pierre's and River Road references for value
+  and readability, and fixed. Before and after: `art-source/build/review/v1c-before-after.png`.
+  - **Found and fixed:** shop planks read as brick (short, red, dark, busy); now long boards (at most
+    one butt a row, three rows of six, butts 12 px or more apart), warm `post` browns, one seam tone
+    and sparse grain, the row tone fixed so any block joins any other. Quarry grout was grey and noisy;
+    now 8 px tiles (two to a cell), warm grout from the tile's own ramp, four chips and one scuff a
+    block, no per tile jitter. Passages are the room floor carried on (the edge shade alone darkens
+    them), not a dark boxed tile; `doorway`, `passage`, `bpassage` follow the new floors. `step` redrawn
+    larger (lit nosing, riser, shadow). Shelves are four variants (`shelf-0` to `-3`) of twelve
+    different rows, the island has two mids (`island-mid-b`) and wicker baskets under heaped goods and
+    varied lower shelves; `kcounter` and `ksink` redrawn as panelled oak with a lit top to sit beside
+    the range and larder; plaster lumps stronger. Floor logic for passages is in `render` and the key
+    frame's `floor_at`.
+  - **Left:** the plank floor is only about 28 levels darker than the wall (no step between `post 3`
+    and `post 2` that is calmer); quarry grout is faint at 3x and could take a lit tile edge; plaster
+    lumps are still soft; the island's lower shelf goods are small; `seed.py` is stale for these
+    pictures (the PNGs are the source).

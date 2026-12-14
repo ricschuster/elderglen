@@ -649,7 +649,8 @@ def render(grid, info, face_at, floor_at, tiles, wallpaper_at=None):
                     out[sl] = tiles["step"]
                     noshade[sl] = True
                 elif span is None:
-                    out[sl] = tiles["bpassage" if look == "b" else "passage"]
+                    # V1c: a passage is the room floor carried on (the edge shade darkens it)
+                    out[sl] = floor_at(x, y)
                 else:
                     out[sl] = floor_at(x, y)
             elif c == "W" and k[y, x] >= 0:
@@ -783,8 +784,8 @@ SHEET_ROWS = [
      "tcorner-out-bl", "tcorner-out-br", "bcorner-tl", "bcorner-tr", "bcorner-bl", "bcorner-br"],
     ["plank-a", "plank-b", "plank-c", "plank-d", "quarry-a", "quarry-b", "quarry-c", "quarry-d"],
     ["doorway", "passage", "bpassage", "step", "counter-left", "counter-mid", "counter-scales",
-     "counter-right", "shelf-0", "shelf-1", "bin-0", "bin-1", "bin-2"],
-    ["island-left", "island-mid", "island-right", "display", "crates", "kcounter", "ksink", "krange",
+     "counter-right", "shelf-0", "shelf-1", "shelf-2", "shelf-3", "bin-0", "bin-1", "bin-2"],
+    ["island-left", "island-mid", "island-mid-b", "island-right", "display", "crates", "kcounter", "ksink", "krange",
      "klarder", "child-bed", "stand-human"],
     ["sample-timber", "sample-burrow"],
 ]
