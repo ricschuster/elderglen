@@ -108,6 +108,18 @@ B16_32 = ["counter-left", "counter-mid", "counter-mid-b", "counter-scales", "cou
 B16_48 = [f"shelf-{i}" for i in range(9)] + ["island-left", "island-mid", "island-mid-b", "island-right",
                                              "krange", "klarder", "child-bed"]
 B32_48 = ["display", "crates"]
+# the trade pieces (V3b, `brimmer/seed_trades.py`) packed behind the above: sheet size -> names
+TRADES = {
+    (16, 16): ["bar-front-left", "bar-front-mid", "bar-front-mid-b", "bar-front-right"],
+    (16, 32): ["ore-bin-0", "ore-bin-1", "sewing-machine", "dye-pots"],
+    (16, 48): ["bar-rack", "lumber-rack-side"],
+    (32, 32): ["anvil", "quench-tub", "hat-display-0", "hat-display-1", "sewing-table", "lumber-stack",
+               "mill-gear-base"],
+    (32, 48): ["grinder", "hat-table", "tool-rack-2", "cask-stack", "log-rack-tall", "mill-gear-top"],
+    (48, 48): ["forge", "tool-rack-3", "bottle-rack-0", "bottle-rack-1", "lumber-rack-0", "lumber-rack-1",
+               "hat-bench", "log-rack-low"],
+    (64, 48): ["inn-table-0", "inn-table-1", "saw-bench"],
+}
 
 
 def brimmer_seed():
@@ -130,9 +142,17 @@ def sentinel_render(bs, grid, info, face_at):
     return out, s
 
 
+def trade_tiles():
+    spec = importlib.util.spec_from_file_location("btrades", os.path.join(HERE, "brimmer", "seed_trades.py"))
+    bt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bt)
+    return bt.load()
+
+
 def brimmer(pal):
     bs = brimmer_seed()
     tiles = bs.load()
+    trades = trade_tiles()
     data = json.load(open(os.path.join(ROOT, "src", "content", "interior-rooms.json")))["sets"]["brimmer"]
     out = {}
     faces = [n for n in tiles if n[1:].startswith("face-")]
@@ -166,11 +186,18 @@ def brimmer(pal):
     out["rim"] = rim
     out["void"] = np.full((TS, TS), bs.VOID, np.uint8)
     pre = "int-brimmer-"
-    write("interior-brimmer-16x16", out, TS, TS, pal, pre)
-    write("interior-brimmer-16x48", {**{n: tiles[n] for n in faces}, **{n: tiles[n] for n in B16_48}},
-          TS, 3 * TS, pal, pre, foot=True)
-    write("interior-brimmer-16x32", {n: tiles[n] for n in B16_32}, TS, 2 * TS, pal, pre, foot=True)
-    write("interior-brimmer-32x48", {n: tiles[n] for n in B32_48}, 2 * TS, 3 * TS, pal, pre, foot=True)
+
+    def more(size):
+        return {n: trades[n] for n in TRADES.get(size, [])}
+    write("interior-brimmer-16x16", {**out, **more((16, 16))}, TS, TS, pal, pre)
+    write("interior-brimmer-16x48", {**{n: tiles[n] for n in faces}, **{n: tiles[n] for n in B16_48},
+                                     **more((16, 48))}, TS, 3 * TS, pal, pre, foot=True)
+    write("interior-brimmer-16x32", {**{n: tiles[n] for n in B16_32}, **more((16, 32))}, TS, 2 * TS, pal,
+          pre, foot=True)
+    write("interior-brimmer-32x48", {**{n: tiles[n] for n in B32_48}, **more((32, 48))}, 2 * TS, 3 * TS,
+          pal, pre, foot=True)
+    for size in ((32, 32), (48, 48), (64, 48)):
+        write(f"interior-brimmer-{size[0]}x{size[1]}", more(size), size[0], size[1], pal, pre, foot=True)
 
 
 if __name__ == "__main__":

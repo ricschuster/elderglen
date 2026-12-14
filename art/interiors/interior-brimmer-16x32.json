@@ -13,6 +13,10 @@
     "int-brimmer-bin-4",
     "int-brimmer-kcounter",
     "int-brimmer-ksink",
-    "int-brimmer-stand-human"
+    "int-brimmer-stand-human",
+    "int-brimmer-ore-bin-0",
+    "int-brimmer-ore-bin-1",
+    "int-brimmer-sewing-machine",
+    "int-brimmer-dye-pots"
   ]
 }

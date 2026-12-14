@@ -135,6 +135,10 @@
     "int-brimmer-bcap-right",
     "int-brimmer-bcap-bottom",
     "int-brimmer-rim",
-    "int-brimmer-void"
+    "int-brimmer-void",
+    "int-brimmer-bar-front-left",
+    "int-brimmer-bar-front-mid",
+    "int-brimmer-bar-front-mid-b",
+    "int-brimmer-bar-front-right"
   ]
 }
