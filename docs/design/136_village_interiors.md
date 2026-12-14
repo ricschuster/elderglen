@@ -442,3 +442,31 @@ order (e)).
     a wall build. Markers, exits and fixture cells are unmoved.
   - **Next:** the H3 shape pass on these seeds (nothing is polished: shelf contents are even, the shed and
     toy crate are plain).
+- **H3 shape pass, household pieces (2026-12-14):** the 14 H2 seeds redrawn with marks placed by hand
+  coordinates (no scatter, no random numbers), sizes kept, judged at 8x and in game at 2x in two rounds;
+  they are now the source (`seed_household.py` keeps `SHAPED`, all 14, even with `--force`). Sheets
+  re-exported; only the household cells changed. Review: `art-source/build/review/h3-before-after.png`
+  (each piece before and after at 4x with a human and a Brimmer on the ground shadow, the retired
+  burrow kitchen and living room in game at 2x; `brimmer/review_h3.py`).
+  - **Shelves:** every shelf piece now has the shop shelf frame (rounded cornice, dark back with a shade
+    under the cornice, lit left side, lit lips, plinth with a contact shade). Pantry shelves carry honey,
+    jam and pickle jars of different heights, slumped grain sacks with a red tie, glazed crocks, eggs in a
+    bowl, a cheese, a loaf, onions, a bottle and herb bundles hung from the cornice; gaps on every shelf
+    and no two variants alike. The sun shelf has a pressed flower frame, a potted sprig, seed trays and
+    seed packets. Bookcases: books of uneven height, a book leaning on its neighbour, flat stacks with
+    page edges, a potted plant on one, a brass ornament on the other.
+  - **Cabinets:** dresser with an arched crest and a brass boss, plates and a stack of bowls standing on
+    the top shelf, cups on hooks, a jug and a teapot, a worktop and round topped raised panels with brass
+    knobs. Guest cabinet the same carving, four round topped panels, hinges, a hat box and a folded
+    blanket on top. Drawers on bun feet with two knobs a drawer, a jug in a wash bowl, a folded cloth and
+    a candle on top. Toy crate of planks with corner posts, nails and a rope handle, a ball, a rag doll, a
+    hobby horse and a wooden block poking out. Sun display: glazed doors with glazing bars and light
+    streaks over pressed flowers, a pot, a seed tray and packets.
+  - **Garden:** potting benches with pots of seedlings, a tipped pot with spilled soil and a trowel, or a
+    seed tray, a flower and a watering can; a sack and pots on the lower shelf. Garden shed of uneven
+    planks with nails, a Z braced door, a rake and a spade hung on the wall, a hoop of twine.
+  - **Judgement calls:** the shed keeps its pitched tile roof (lower slopes, a lit barge board) rather than
+    only a roof edge, since it stands free in the shed room and reads as a shed by its roof; shelf goods
+    have no outline on the dark back (as the shop shelves), cabinets and toys keep the set outline; the
+    pantry shelf is still read as three repeating variants in a long run (the run order in the maps is
+    unchanged).
