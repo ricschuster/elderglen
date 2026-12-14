@@ -3,7 +3,7 @@
     python3 art-source/interiors/brimmer/seed_trades.py            # first seed; refuses once PNGs exist
     python3 art-source/interiors/brimmer/seed_trades.py --force    # reseed the trade PNGs not yet shape passed
 
-After the V3c shape pass the smithy and inn PNGs (`SHAPED`) are the source: this script never
+After the V3c and V3d shape passes the trade PNGs (`SHAPED`) are the source: this script never
 rewrites them, not even with `--force`.
 
 Built-in working pieces of the smithy, hatter, inn and sawmill, in the Brimmer timber shop look
@@ -776,7 +776,10 @@ NAMES = list(PIECES)
 # shape passed (V3c, 2026-12-14): the PNGs are the source, frozen against reseeding
 SHAPED = {"forge", "tool-rack-3", "tool-rack-2", "ore-bin-0", "ore-bin-1", "anvil", "quench-tub", "grinder",
           "bar-rack", "bar-front-left", "bar-front-mid", "bar-front-mid-b", "bar-front-right", "bottle-rack-0",
-          "bottle-rack-1", "inn-table-0", "inn-table-1", "cask-stack"}
+          "bottle-rack-1", "inn-table-0", "inn-table-1", "cask-stack", "hat-display-0", "hat-display-1",
+          "sewing-table", "sewing-machine", "dye-pots", "hat-table", "hat-bench", "lumber-rack-0",
+          "lumber-rack-1", "lumber-rack-side", "lumber-stack", "saw-bench", "mill-gear-top", "mill-gear-base",
+          "log-rack-low", "log-rack-tall"}
 
 
 def load():
