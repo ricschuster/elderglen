@@ -204,3 +204,16 @@ order (e)).
     and `post 2` that is calmer); quarry grout is faint at 3x and could take a lit tile edge; plaster
     lumps are still soft; the island's lower shelf goods are small; `seed.py` is stale for these
     pictures (the PNGs are the source).
+- **V1d hand-draw round (2026-12-14):** marks placed one by one with `px`-style pixel edits (no
+  scatter, no regeneration); block edge rows and columns checked unchanged so every block still
+  joins. Before and after: `art-source/build/review/v1d-before-after.png` (shop on top, rooms below;
+  `v1d-before.png` is the old key frame).
+  - **Planks:** per block three nail pairs at butts, two knots, four lit board edge runs and three
+    darker worn runs. **Quarry:** nine lit top-left tile edges, three chips and two or three
+    stippled darker tiles a block; grout unchanged and warm. **Plaster faces:** two or three clear
+    lumps a face (lit top, shadow below), cracks kept. **Island lower shelves** (`island-mid`,
+    `island-mid-b`): bigger jars, sacks, bolts of cloth (red, green), a jam jar.
+  - **Also:** new `counter-mid-b` (pull on the other door, worn top, nicks) used for the second mid
+    counter tile; two knots and nail pairs on `tface-plain-0` and `-1`.
+  - **Left:** shop shelves and bins still repeat; knots read as dots at 3x and could vary in shape;
+    timber wall boards are only lightly varied; `seed.py` is stale (PNGs are the source).

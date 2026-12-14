@@ -71,7 +71,7 @@ B_STRIPS = {26: "window", 11: "patch", 21: "patch"}
 BUILT = [("shelf-0", 4, 19), ("shelf-2", 5, 19), ("shelf-1", 6, 19), ("shelf-3", 7, 19),
          ("shelf-2", 8, 19), ("shelf-0", 9, 19), ("shelf-3", 11, 19), ("shelf-1", 12, 19),
          ("shelf-2", 13, 19),
-         ("counter-left", 4, 21), ("counter-mid", 5, 21), ("counter-mid", 6, 21),
+         ("counter-left", 4, 21), ("counter-mid", 5, 21), ("counter-mid-b", 6, 21),
          ("counter-scales", 7, 21), ("counter-mid", 8, 21), ("counter-right", 9, 21),
          ("bin-0", 3, 23), ("bin-1", 3, 24), ("bin-2", 3, 25), ("bin-0", 3, 26), ("bin-2", 3, 27),
          ("bin-1", 3, 28),

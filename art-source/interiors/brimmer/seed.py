@@ -783,7 +783,7 @@ SHEET_ROWS = [
     ["tcap-top", "tcap-left", "tcap-right", "tcap-bottom", "tcorner-out-tl", "tcorner-out-tr",
      "tcorner-out-bl", "tcorner-out-br", "bcorner-tl", "bcorner-tr", "bcorner-bl", "bcorner-br"],
     ["plank-a", "plank-b", "plank-c", "plank-d", "quarry-a", "quarry-b", "quarry-c", "quarry-d"],
-    ["doorway", "passage", "bpassage", "step", "counter-left", "counter-mid", "counter-scales",
+    ["doorway", "passage", "bpassage", "step", "counter-left", "counter-mid", "counter-mid-b", "counter-scales",
      "counter-right", "shelf-0", "shelf-1", "shelf-2", "shelf-3", "bin-0", "bin-1", "bin-2"],
     ["island-left", "island-mid", "island-mid-b", "island-right", "display", "crates", "kcounter", "ksink", "krange",
      "klarder", "child-bed", "stand-human"],
