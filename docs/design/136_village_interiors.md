@@ -470,3 +470,30 @@ order (e)).
     have no outline on the dark back (as the shop shelves), cabinets and toys keep the set outline; the
     pantry shelf is still read as three repeating variants in a long run (the run order in the maps is
     unchanged).
+- **H4 independent review (2026-12-14):** the 14 shaped pieces and every household placement in the eight
+  Brimmer maps judged fresh at 2x in game (`review_h2.py` rerun) against the approved furniture and the V2
+  store key frame. Review: `art-source/build/review/h4-review.png` (`brimmer/review_h4.py`: each changed room
+  before, at the H3 commit, and after, 2x in game, a human and a Brimmer on the ground shadow).
+  - **Findings, ranked:** (1) the gardener's potting shed stood three garden sheds in the room, two side by
+    side on the worktable block where the potting spot faces, so it read as a row of huts indoors; (2) the
+    retired sunroom had five identical sun shelves, in a pair and a triple, and a lone one at the south wall,
+    so it read as a second pantry; (3) the young burrow showed the same favour shelf four times, twice in
+    Thistle's room; (4) the store child's room held the shop's storage crates, so it read as a box room;
+    (5) every pantry run repeated its variants in a fixed 0, 1, 2 order, a visible period in long runs; (6) the
+    committed Brimmer sheets lagged the H3 source PNGs by a few top rows (potting benches, sun display, two
+    32x48 cells).
+  - **Fixed:** (1) the worktable block takes the two potting benches, one garden shed stays in the corner,
+    the wall run reads sun shelf, bench, sun shelf, planter, bench, sun shelf, and the south block takes
+    two produce bins (greens, roots); (2) planters between single sun shelves, a planter at the south
+    wall; (3) a glazed display case (sun display) in the living room and drawers on Thistle's floor block;
+    (4) a toy crate for the crates; (5) each run reordered without a period (never two alike side by side,
+    columns included); (6) re-exported. Markers, exits and fixture cells unmoved; no grey block.
+  - **Left, and why:** the pantry shelf variants share frame and fill, so long runs still read as a grid of
+    alike shelves; that is a mark level matter for the H5 hand round (vary the goods' masses), not placement.
+    The bookcase pair alternates in the retired living room for the same reason. The sun display's pale blue
+    glass is cool against warm plaster, but it matches the approved round window's glass value, so kept. The
+    smithy bedroom is large and sparse; it has only a bed, a shelf and a rug block, and filling it needs new
+    fixture cells (a map change, outside this package). Drawers against a south wall show their front, as
+    every top down south wall piece in the set does.
+  - **Second round:** not needed for placement. The pieces themselves had no shape or value fault worth a
+    redraw; the H5 hand round covers the remaining sameness.
