@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
 import store from "../src/content/maps/general-store.json";
+import smithy from "../src/content/maps/smithy.json";
+import hatter from "../src/content/maps/hatter.json";
+import inn from "../src/content/maps/inn.json";
+import sawmill from "../src/content/maps/sawmill.json";
+import burrowGardener from "../src/content/maps/burrow-gardener.json";
+import burrowRetired from "../src/content/maps/burrow-retired.json";
+import burrowYoung from "../src/content/maps/burrow-young.json";
 import rims from "./fixtures/brimmer-store-rims.json";
 import sheet16 from "../art/interiors/interior-brimmer-16x16.json";
 import sheet32 from "../art/interiors/interior-brimmer-16x32.json";
@@ -150,5 +157,59 @@ describe("Brimmer rooms picker (note 136 V2)", () => {
             );
         expect(d[y * W + x]).toBe(best);
       }
+  });
+});
+
+const V3A: Record<string, unknown> = {
+  smithy,
+  hatter,
+  inn,
+  sawmill,
+  "burrow-gardener": burrowGardener,
+  "burrow-retired": burrowRetired,
+  "burrow-young": burrowYoung,
+};
+
+describe.each(Object.keys(V3A))("Brimmer map %s (note 136 V3a)", (id) => {
+  const mj = V3A[id] as unknown as TiledMapJson;
+  const mlayers = layersAtTier(mj, 0, new Set()).filter(
+    (l) => l.type === "tilelayer",
+  );
+  const shell = composeShell(mj, mlayers);
+  const mp = roomsOf(id)!;
+
+  it("composes with the Brimmer set without throwing and draws every cell", () => {
+    const r = composeRooms(shell.grid, mp.plan, mp.set, shell.doors);
+    for (let y = 0; y < mj.height; y++)
+      for (let x = 0; x < mj.width; x++) r.pick(x, y);
+    expect(mp.plan.set).toBe("brimmer");
+  });
+
+  it("puts every floor cell in a room or a passage", () => {
+    const loose: string[] = [];
+    for (let y = 0; y < mj.height; y++)
+      for (let x = 0; x < mj.width; x++) {
+        if (shell.grid.cells[y * mj.width + x] !== "F") continue;
+        const inside = (r: number[]) =>
+          r[0]! <= x && x <= r[2]! && r[1]! <= y && y <= r[3]!;
+        if (
+          !mp.plan.rooms.some((r) => inside(r.rect)) &&
+          !mp.plan.passages.some((p) => inside(p.rect))
+        )
+          loose.push(`${x},${y}`);
+      }
+    expect(loose).toEqual([]);
+  });
+
+  it("names only pieces in the sheets and places no two neighbouring shelves or bins alike", () => {
+    for (const [piece] of mp.plan.builtins)
+      expect(names.has(`int-brimmer-${piece}`)).toBe(true);
+    for (const p of ["shelf-", "bin-"]) {
+      const list = mp.plan.builtins.filter(([n]) => n.startsWith(p));
+      for (const a of list)
+        for (const b of list)
+          if (a !== b && Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) === 1)
+            expect(a[0]).not.toBe(b[0]);
+    }
   });
 });
