@@ -525,3 +525,51 @@ order (e)).
     hanging bowl is a red cup.
   - **Left:** the pantry basket weave is still a two tone check (it is weave, 6 px wide). No px cleanup ops
     were needed beyond the lists after the 8x read back; px lint is clean on all 14.
+
+## Addendum: a plan of its own per house (owner, 2026-12-14)
+
+After the look at `h2-seed.png` the owner found the household look good but the burrows too
+alike. Cause: note 86 batch 3 drew all three from one template (kitchen and pantry north
+through a 2 wide passage, living room in the middle, a bedroom each side, door south), and the
+shops' family rooms follow it too; H1 then gave every living room the same hearth, settee,
+plant, lamp and rug. Ruling (owner, option "unique plan per house", as Stardew's villager
+homes are each their own map; not checked against the saved pages): **all eight Brimmer maps
+get a plan of their own**, shaped by who lives there, and their own furnishing.
+
+### Rules for the new plans
+
+1. **A different spine per house.** No two houses share the way rooms hang together (chain,
+   corridor, hub, open plan, winding passage, one room). The entry also varies: straight into a
+   kitchen, into a hall, into a parlour.
+2. **One signature room or feature per house** that no other house has.
+3. **No standard living room.** Hearth place, seating and rug differ per house; some homes
+   live in the kitchen and have no living room.
+4. **Shop rooms stay** (approved V3): store floor and human corner, smithy shop and forge, hat
+   shop, inn tap room and guest rooms, sawmill shop and workshop. Only the family rooms behind
+   are re-planned (judgement call; the owner can widen it).
+5. **Kept from note 86 and 61:** the outdoor warp and entry tile, gated bedrooms, 2 wide public
+   aisles, every floor tile and mark reachable, 3 row top walls (note 133), wallpaper and
+   floor per resident (V3a). The map size may change; the inside need not match the outside.
+
+### The eight plans (briefs)
+
+| Map | People | Spine | Signature |
+| --- | --- | --- | --- |
+| Store | Odette, Dorrie, Fitch | Chain: shop, stockroom, kitchen | The family lives in a big kitchen-diner (one long table, no living room); Fitch's room off the stockroom |
+| Smithy | Bramwell alone | One room | Kitchen and sitting corner in one room against the warm forge wall, the bed in a box-bed alcove |
+| Hatter | Cordelia, Barnaby (siblings) | Corridor | A workroom between shop and home (hat blocks, dye pots); a hall with the rooms off it; Barnaby's sketching corner under a north window |
+| Inn | Hattie, Podge, Pim, Aldreth lodging | Kitchen hub | The family sits round the big kitchen hearth (no separate family room); Pim's room a small nook off it |
+| Sawmill | Tilda, Rufus, Wren | Open plan, split level | Carpenters built their own home: one big timbered room with a carved hearth, a step up to the bedrooms |
+| Gardener's burrow | Alder alone | Long, east to west | The potting room grows into a garden room with a window run; kitchen and sitting in one small room |
+| Retired burrow | Hester, Walter, Toby | Hub and spokes | A round parlour in the middle, every room off it (kitchen, pantry, couple's room, Toby's room, sunroom) |
+| Young adults' burrow | Linnet, Thistle (both at the inn) | Winding warren | Entry straight into the kitchen (Thistle cooks), a crooked passage, two small bedrooms at opposite ends, a shared nook instead of a living room |
+
+### Steps
+
+- **P1 plans:** new plan functions in `docs/design/drafts/interiors-draft/plans.py`, run
+  `gen.py` checks, previews for the owner's look (all eight on one sheet).
+- **P2 maps:** `tmj-to-map.mjs`, grow the top walls, then the rooms
+  (`interior-rooms.json`), built-ins, gates, villager marks and `interior-plans.ts`; tests and
+  the playtest targets.
+- **P3 furnishing:** per household (rule 3), with the shape pass, the independent review,
+  fixes and the hand draw round before the owner's look.
