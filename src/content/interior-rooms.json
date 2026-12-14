@@ -1,0 +1,207 @@
+{
+  "sets": {
+    "brimmer": {
+      "prefix": "int-brimmer-",
+      "looks": {
+        "t": {
+          "face": "tface",
+          "floor": "plank",
+          "floorMix": "block",
+          "rim": 0
+        },
+        "b": {
+          "face": "bface",
+          "floor": "quarry",
+          "floorMix": "cell",
+          "rim": 6,
+          "vault": true,
+          "round": true
+        }
+      },
+      "blocks": ["a", "b", "c", "d"],
+      "samples": {
+        "t": [
+          "........",
+          ".WWWWWW.",
+          ".WWWWWW.",
+          ".WWWWWW.",
+          ".WWWWWW.",
+          ".WFFFFW.",
+          ".WFFFFW.",
+          ".WWWWWW.",
+          "........"
+        ],
+        "b": [
+          "..........",
+          ".WWWWWWWW.",
+          ".WWWWWWWW.",
+          ".WWWWWWWW.",
+          ".WWWWWWWW.",
+          ".WFFFFFFW.",
+          ".WFFFFFFW.",
+          ".WFFFFFFW.",
+          ".WWWWWWWW.",
+          ".........."
+        ]
+      },
+      "named": {
+        "tcap-top": ["t", 3, 2],
+        "tcap-left": ["t", 1, 5],
+        "tcap-right": ["t", 6, 5],
+        "tcap-bottom": ["t", 3, 7],
+        "tcorner-out-tl": ["t", 1, 2],
+        "tcorner-out-tr": ["t", 6, 2],
+        "tcorner-out-bl": ["t", 1, 7],
+        "tcorner-out-br": ["t", 6, 7],
+        "bcorner-tl-0": ["b", 1, 2],
+        "bcorner-tl-1": ["b", 2, 2],
+        "bcorner-tl-2": ["b", 1, 3],
+        "bcorner-tl-3": ["b", 2, 3],
+        "bcorner-tr-0": ["b", 7, 2],
+        "bcorner-tr-1": ["b", 8, 2],
+        "bcorner-tr-2": ["b", 7, 3],
+        "bcorner-tr-3": ["b", 8, 3],
+        "bcorner-bl-0": ["b", 1, 7],
+        "bcorner-bl-1": ["b", 2, 7],
+        "bcorner-bl-2": ["b", 1, 8],
+        "bcorner-bl-3": ["b", 2, 8],
+        "bcorner-br-0": ["b", 7, 7],
+        "bcorner-br-1": ["b", 8, 7],
+        "bcorner-br-2": ["b", 7, 8],
+        "bcorner-br-3": ["b", 8, 8],
+        "bvault-left": ["b", 3, 2],
+        "bvault-right": ["b", 6, 2],
+        "bcap-top": ["b", 4, 2],
+        "bcap-left": ["b", 1, 5],
+        "bcap-right": ["b", 8, 5],
+        "bcap-bottom": ["b", 4, 8]
+      }
+    }
+  },
+  "maps": {
+    "general-store": {
+      "set": "brimmer",
+      "rooms": [
+        {
+          "name": "shop",
+          "rect": [3, 19, 18, 29],
+          "look": "t"
+        },
+        {
+          "name": "shop bay",
+          "rect": [19, 24, 22, 29],
+          "look": "t"
+        },
+        {
+          "name": "living room",
+          "rect": [10, 11, 22, 15],
+          "look": "b"
+        },
+        {
+          "name": "kitchen",
+          "rect": [24, 10, 29, 15],
+          "look": "b"
+        },
+        {
+          "name": "parents' bedroom",
+          "rect": [3, 7, 8, 15],
+          "look": "b",
+          "wallpaper": "wallpaper-sprig",
+          "floor": "floor-rush"
+        },
+        {
+          "name": "child's room",
+          "rect": [13, 3, 19, 7],
+          "look": "b",
+          "wallpaper": "wallpaper-daisy",
+          "floor": "floor-checker"
+        }
+      ],
+      "passages": [
+        {
+          "rect": [9, 30, 10, 31],
+          "look": "t"
+        },
+        {
+          "rect": [9, 32, 9, 32],
+          "look": "t"
+        },
+        {
+          "rect": [15, 16, 16, 18],
+          "look": "t"
+        },
+        {
+          "rect": [9, 12, 9, 13],
+          "look": "b"
+        },
+        {
+          "rect": [15, 8, 16, 10],
+          "look": "b"
+        },
+        {
+          "rect": [23, 13, 23, 14],
+          "look": "b"
+        }
+      ],
+      "steps": [
+        [15, 16],
+        [16, 16]
+      ],
+      "strips": {
+        "t": {
+          "10": "post",
+          "14": "post",
+          "17": "window",
+          "18": "patch",
+          "20": "window",
+          "21": "window"
+        },
+        "b": {
+          "26": "window",
+          "11": "patch",
+          "21": "patch"
+        }
+      },
+      "builtins": [
+        ["shelf-0", 4, 19],
+        ["shelf-5", 5, 19],
+        ["shelf-2", 6, 19],
+        ["shelf-7", 7, 19],
+        ["shelf-4", 8, 19],
+        ["shelf-1", 9, 19],
+        ["shelf-8", 11, 19],
+        ["shelf-3", 12, 19],
+        ["shelf-6", 13, 19],
+        ["counter-left", 4, 21],
+        ["counter-mid", 5, 21],
+        ["counter-mid-b", 6, 21],
+        ["counter-scales", 7, 21],
+        ["counter-mid", 8, 21],
+        ["counter-right", 9, 21],
+        ["bin-0", 3, 23],
+        ["bin-3", 3, 24],
+        ["bin-1", 3, 25],
+        ["bin-4", 3, 26],
+        ["bin-2", 3, 27],
+        ["bin-3", 3, 28],
+        ["island-left", 7, 26],
+        ["island-mid", 8, 26],
+        ["island-mid-b", 9, 26],
+        ["island-mid", 10, 26],
+        ["island-mid-b", 11, 26],
+        ["island-right", 12, 26],
+        ["display", 20, 24],
+        ["display", 21, 27],
+        ["crates", 17, 29],
+        ["stand-human", 6, 29],
+        ["kcounter", 25, 10],
+        ["ksink", 26, 10],
+        ["kcounter", 27, 10],
+        ["krange", 28, 10],
+        ["klarder", 29, 10],
+        ["child-bed", 13, 4],
+        ["crates", 18, 7]
+      ]
+    }
+  }
+}

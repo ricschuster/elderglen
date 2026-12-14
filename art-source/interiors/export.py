@@ -7,6 +7,14 @@ Reads the hand drawn PNGs of `art-source/interiors/human/` (`seed.load()`) and w
     art/interiors/interior-human-16x32.png/.json   the fixtures (counter, sink, larder, weather-glass, stove, fridge, divorce-chest)
     art/interiors/interior-human-32x32.png/.json   the 2 by 2 nursery pieces (crib, child-bed)
 
+The Brimmer set (note 136 V2, `brimmer/*.png`, frozen) packs the same way as `int-brimmer-<piece>`:
+`interior-brimmer-16x16` (face strips cut to rows, plank and quarry blocks to ninths, doorway,
+passage, step, the named rim pieces of `src/content/interior-rooms.json` drawn by the seed's
+`render` on its sample rooms, transparent off the rim, and `int-brimmer-rim`, the swatch of
+the timber rim, void and cream rim), `-16x48` (the whole face strips for the vault, shelves,
+island, range, larder, child bed), `-16x32` (counters, bins, kitchen strip, stand) and
+`-32x48` (display, crates); tall pieces sit on the cell's foot.
+
 Keys are `int-human-<piece>`; the cellar's stone set (`stone/seed_stone.py`) is `interior-stone-16x16`, keys
 `int-stone-<piece>`. A face strip (16 by 48) gives `int-human-face-<kind>-<row>` for
 rows 0 (top) to 2; a flag block (48 by 48) gives `int-human-flag-<block>-<i>`, i = row * 3 +
@@ -16,6 +24,7 @@ named piece covers (`src/core/interior-shell.ts`).
 
     python3 art-source/interiors/export.py
 """
+import importlib.util
 import json
 import os
 import sys
@@ -62,14 +71,15 @@ def cells(tiles, rows=None, rim_ids=None):
     return out
 
 
-def write(name, pics, cw, ch, pal, prefix=PREFIX):
+def write(name, pics, cw, ch, pal, prefix=PREFIX, foot=False):
     n = len(pics)
     cols = min(COLS, n)
     rows = (n + cols - 1) // cols
     sheet = np.zeros((rows * ch, cols * cw), np.uint8)
     for i, a in enumerate(pics.values()):
         r, c = divmod(i, cols)
-        sheet[r * ch:r * ch + a.shape[0], c * cw:c * cw + a.shape[1]] = a
+        y0 = r * ch + (ch - a.shape[0] if foot else 0)
+        sheet[y0:y0 + a.shape[0], c * cw:c * cw + a.shape[1]] = a
     Image.fromarray(px.to_rgba(sheet, pal), "RGBA").save(os.path.join(OUT, name + ".png"))
     names = ",\n".join("    " + json.dumps(prefix + k) for k in pics)
     with open(os.path.join(OUT, name + ".json"), "w") as f:
@@ -88,6 +98,79 @@ def main():
     stone = seed_stone.load()
     write("interior-stone-16x16", cells(stone, seed_stone.ROWS, seed_stone.RIM), TS, TS, pal,
           "int-stone-")
+    # the Brimmer set (note 136 V2)
+    brimmer(pal)
+
+
+
+B16_32 = ["counter-left", "counter-mid", "counter-mid-b", "counter-scales", "counter-right",
+          "bin-0", "bin-1", "bin-2", "bin-3", "bin-4", "kcounter", "ksink", "stand-human"]
+B16_48 = [f"shelf-{i}" for i in range(9)] + ["island-left", "island-mid", "island-mid-b", "island-right",
+                                             "krange", "klarder", "child-bed"]
+B32_48 = ["display", "crates"]
+
+
+def brimmer_seed():
+    spec = importlib.util.spec_from_file_location("bseed", os.path.join(HERE, "brimmer", "seed.py"))
+    bs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bs)
+    return bs
+
+
+def sentinel_render(bs, grid, info, face_at):
+    """The seed's `render` with every picture one plain colour: what is not that colour is rim."""
+    s = bs.I("stone", 0)
+
+    class Plain(dict):
+        def __missing__(self, k):
+            return np.full((3 * TS, TS), s, np.uint8)
+
+    tiles = Plain(doorway=np.full((TS, TS), s, np.uint8), step=np.full((TS, TS), s, np.uint8))
+    out = bs.render(grid, info, face_at, lambda x, y: np.full((TS, TS), s, np.uint8), tiles)
+    return out, s
+
+
+def brimmer(pal):
+    bs = brimmer_seed()
+    tiles = bs.load()
+    data = json.load(open(os.path.join(ROOT, "src", "content", "interior-rooms.json")))["sets"]["brimmer"]
+    out = {}
+    faces = [n for n in tiles if n[1:].startswith("face-")]
+    for n in faces:
+        for r in range(3):
+            out[f"{n}-{r}"] = tiles[n][r * TS:(r + 1) * TS]
+    for fam in ("plank", "quarry"):
+        for b in data["blocks"]:
+            a = tiles[f"{fam}-{b}"]
+            for i in range(9):
+                r, c = divmod(i, 3)
+                out[f"{fam}-{b}-{i}"] = a[r * TS:(r + 1) * TS, c * TS:(c + 1) * TS]
+    for n in ("doorway", "passage", "bpassage", "step"):
+        out[n] = tiles[n]
+    renders = {}
+    for look, rows in data["samples"].items():
+        cols = [x for r in rows for x, ch in enumerate(r) if ch == "F"]
+        span = (min(cols), max(cols))
+        face = "bface-plain-0" if look == "b" else "tface-plain-0"
+        renders[look] = sentinel_render(bs, rows, lambda x, y, lk=look, sp=span: (lk, sp, None),
+                                        lambda x, y, f=face: f)
+    for name, (look, cx, cy) in data["named"].items():
+        a, s = renders[look]
+        cell = a[cy * TS:(cy + 1) * TS, cx * TS:(cx + 1) * TS].copy()
+        cell[cell == s] = 0
+        out[name] = cell
+    rim = np.zeros((TS, TS), np.uint8)
+    H, C = bs.H, bs.C
+    for c, i in enumerate([H(2), H(3), H(4), H(5), bs.O, bs.VOID, C(0), C(1), C(2), C(3), bs.O]):
+        rim[:, c] = i
+    out["rim"] = rim
+    out["void"] = np.full((TS, TS), bs.VOID, np.uint8)
+    pre = "int-brimmer-"
+    write("interior-brimmer-16x16", out, TS, TS, pal, pre)
+    write("interior-brimmer-16x48", {**{n: tiles[n] for n in faces}, **{n: tiles[n] for n in B16_48}},
+          TS, 3 * TS, pal, pre, foot=True)
+    write("interior-brimmer-16x32", {n: tiles[n] for n in B16_32}, TS, 2 * TS, pal, pre, foot=True)
+    write("interior-brimmer-32x48", {n: tiles[n] for n in B32_48}, 2 * TS, 3 * TS, pal, pre, foot=True)
 
 
 if __name__ == "__main__":
