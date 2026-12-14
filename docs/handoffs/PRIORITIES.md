@@ -37,7 +37,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
     wallpaper and flooring sit on it; (2) the village interiors on the shared shells (note 58),
     by people style, from the checked layouts (note 86); (3) the furniture stands drawn as part of
     each shop's interior. Note 133 (2026-12-13): 3 row top walls, wallpaper covers the whole
-    wall, warm near-black outside; I0 to I1e (walls, key frame, the set in game) built 2026-12-13 to 13e. Note 134 (bed piece is the sleep spot) built 2026-12-13f. Note 135 (I2) settled 2026-12-13g; I2a to I2c approved 2026-12-13h, I2d coverings (20, two a people) built and approved, I2e stone cellar (one slot doors both ways) and I2f 33 casks built 2026-12-13h; left the owner's look at the cellar and the casks in game. The farm house is then done; next the village interiors (2).
+    wall, warm near-black outside; I0 to I1e (walls, key frame, the set in game) built 2026-12-13 to 13e. Note 134 (bed piece is the sleep spot) built 2026-12-13f. Note 135 (I2) settled 2026-12-13g; I2a to I2c approved 2026-12-13h, I2d coverings (20, two a people) built and approved, I2e stone cellar (one slot doors both ways) and I2f 33 casks built 2026-12-13h; the cellar approved in game 2026-12-14. The farm house is done; next the village interiors (2).
 6. **Item icons by the new drawing rules (note 115).** Icons, machines, decor, fruit trees,
    young stages and all five furniture sets done and approved by 2026-12-13 (detail in
    `PRIORITIES_ARCHIVE.md`). Left: the owner's look at the in-game young trees; fruit tree sway;
