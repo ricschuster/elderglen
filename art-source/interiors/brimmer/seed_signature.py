@@ -604,9 +604,9 @@ def rag_runner():
     body = np.zeros((32, 48), bool)
     for y in range(4, 28):
         for x in range(4, 44):
-            dx = max(5 - x, x - 42, 0)
-            dy = max(7 - y, y - 24, 0)
-            if dx * dx + dy * dy <= 4 or (dx == 0 and dy == 0):
+            dx = max(11 - x, x - 36, 0)  # a rounded rectangle, corner radius 7
+            dy = max(11 - y, y - 20, 0)
+            if dx * dx + dy * dy <= 7.5 ** 2:
                 body[y, x] = True
     a[:] = 0
     for y in range(32):
@@ -617,13 +617,11 @@ def rag_runner():
                 a[y, x] = pair[1] if (y + x // 2) % 3 else pair[0]  # the woven weft
     edge = body & ~(np.roll(body, 1, 0) & np.roll(body, -1, 0) & np.roll(body, 1, 1) & np.roll(body, -1, 1))
     a[edge] = O
-    for y in range(7, 25, 2):  # fringe on the short ends
+    for y in range(10, 22, 2):  # fringe on the short ends
         a[y, 1:4] = CL(3)
         a[y, 0] = CL(2)
         a[y, 44:47] = CL(3)
         a[y, 47] = CL(2)
-    for y in (6, 25):
-        a[y, 3:5] = O
     return a
 
 

@@ -1019,3 +1019,23 @@ the owner's look.
   merged with the pot and crane (iron is stone 1 to 3), so the soot went darker than the iron; void 0 would have
   erased the brick mortar lines, timber 0 keeps them faintly. Specks of stone 0 in the forge chimney brick, outside the
   firebox, stay. Sheets re-exported: only those four cells differ. Review: `art-source/build/review/p3f1-soot.png`.
+
+### Built: P3f2 (2026-12-15)
+
+Six new Brimmer pieces seeded (structure pass only; the shape pass is P3f3), in
+`art-source/interiors/brimmer/seed_signature.py` (the six are in `PIECES`, not in `SHAPED`):
+
+- `settle-2` 32x32: high panelled oak back, arms at both ends, a wine seat cushion seen from above.
+- `kitchen-bench-5` 80x16: a plain scrubbed bench, three legs, lit near edge.
+- `smithy-table` 48x32: the darkest oak, thick top, riveted iron straps, a deep apron, thick legs, tongs and a mug.
+- `hatter-table` 48x32: the lightest oak, a wine runner with cream fringe, a teapot, a ribbon and pins.
+- `young-table` 48x32: plain pale pine (the `thatch` ramp), scuffs, a bowl, a cup, a child's drawing, crumbs.
+- `rag-runner` 48x32: a rounded rectangle of wine, cream and one muted sage band in woven stripes, fringed
+  short ends (the other rugs are ovals).
+
+Packing: `export.py` `SIGNATURE` gains `settle-2` in 32x32, four pieces in 48x32 and a new 80x16 sheet
+(`interior-brimmer-80x16`, added to the sheet list in `tests/interior-brimmer.test.ts`). Names are appended at
+each sheet's end; a cell by cell compare against `HEAD` found no changed old cell. The exporter reformats
+untouched JSON manifests, so those were reverted. Judgement calls: wine is the `cloth` ramp (the palette has no
+`wine` ramp); `seed_signature.py` now seeds only missing PNGs without `--force`; the review image
+(`review_p3f2.py`) uses the shaped `turned-chair` as the 16x32 chair. Nothing is placed in a map (P3f4).
