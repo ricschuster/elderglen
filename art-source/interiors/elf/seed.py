@@ -4,7 +4,9 @@
     python3 art-source/interiors/elf/seed.py --force    # reseed every PNG (loses hand work)
     python3 art-source/interiors/elf/seed.py --sheet    # rebuild set-sheet.png from the PNGs
 
-FROZEN = False: the V4b shape pass follows; after it the PNGs are the source.
+FROZEN = True since V4b1: the shell PNGs (faces, floors, mats, windows) are hand edited and are the
+source; the rim, rib and arch rules in `render` stay code (the cap pieces are cut from them). The
+built-ins are still seeded until V4b2 (then edit PNGs; `--force` is refused).
 
 One grown look for the whole building (owner rulings 2026-12-15d), drawn on the human set's
 system (note 133: 16 by 48 face strips, the rim rule, 48 by 48 floor blocks cut in ninths):
@@ -37,7 +39,7 @@ import sys
 
 import numpy as np
 
-FROZEN = False
+FROZEN = True  # V4b1: the shell PNGs are the source now; `render` (rim, ribs, arches) stays a rule
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -178,15 +180,24 @@ def arch_strip(strip, drops):
 
 
 def rib(face_px, c0, ribs, drops, top_row):
-    """Draw the ribs (absolute px columns of bay edges) on a face run picture (48 rows)."""
+    """Draw the ribs (absolute px columns of bay edges) on a face run picture (48 rows).
+    A grown rib: round, lit on the left and shaded on the right, a knot or two, a root flare."""
     w = face_px.shape[1]
     for b in ribs:
+        kn = [(10 + (b * 7) % 9), (24 + (b * 5) % 8)]  # knot rows, per rib
         for y in range(top_row, 47):
-            flare = 1 if y >= 42 else 0  # a root flare at the foot
-            cols = [O] + [S(3)] + [S(2)] * (2 + 2 * flare) + [S(1), O]
+            flare = 2 if y >= 44 else 1 if y >= 41 else 0  # a root flare that spreads at the foot
+            cols = [O, S(4)] + [S(3)] * (1 + flare) + [S(2)] * (1 + flare) + [S(2), S(1), O]
+            if flare:
+                cols[1] = S(4)
             for i, col in enumerate(cols):
-                x = b - 3 - flare + i - c0
+                x = b - 4 - flare + i - c0
                 if 0 <= x < w and y >= drops[x] + 8:
+                    face_px[y, x] = col
+        for ky in kn:  # a small knot: a dark eye in a lit ring
+            for dy, dx, col in ((0, 0, S(1)), (0, 1, S(1)), (1, 0, S(2)), (-1, 0, S(2)), (1, 1, S(2)), (-1, 1, S(2))):
+                x, y = b - 2 + dx - c0, ky + dy
+                if 0 <= x < w and y >= drops[min(max(x, 0), w - 1)] + 10:
                     face_px[y, x] = col
     return face_px
 
@@ -599,13 +610,13 @@ def stand_elf():
 
 def rim_colour(d):
     if d <= 1.0:
-        return S(1)  # the lip
+        return S(2)  # the lip (V4b1: one step lighter than the seed)
     if d <= 2.0:
-        return S(2)
-    if d <= R - 1.5:
         return S(3)
+    if d <= R - 1.5:
+        return S(4)
     if d <= R - 0.6:
-        return S(4)  # the outer edge catches the light
+        return S(5)  # the outer edge catches the light
     return O
 
 
@@ -782,6 +793,8 @@ def main():
         px.write_indexed(sheet(load()), os.path.join(HERE, "set-sheet.png"))
         print("wrote set-sheet.png from the PNGs")
         return
+    if FROZEN and "--force" in sys.argv:
+        sys.exit("FROZEN: the PNGs are the source now (V4b1); --force would lose hand work")
     there = [n for n in NAMES if os.path.exists(os.path.join(HERE, n + ".png"))]
     if there and "--force" not in sys.argv:
         sys.exit("%s: %d PNGs already exist and are the source now (use --force to reseed, "
