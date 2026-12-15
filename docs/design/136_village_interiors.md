@@ -1332,3 +1332,26 @@ no flower box (the inn's outside has one, but a run of them repeated it); the si
 For the shape pass: the painted ring's step balance against the hatter's flatter red; the night indigo (warm or
 not enough?); the timber window's two dark columns at joins in a run and the lit left post; whether the mullion
 and rail need a seam highlight; the 3 px light band in the panes versus the round window's diagonal glint.
+
+### Built: W1b (2026-12-15)
+
+W1b was the shape pass on the new windows, by hand with `px`, one round. The approved `round-window-0` and its night
+picture are untouched. Review: `art-source/build/review/w1b-shape.png` (8x, before on top, after below, day and
+night) and the regenerated `w1-windows.png`.
+
+- **`timber-window-0`:** the outer frame columns are now mid wood (left h3, right h2, inner right edge h4) instead
+  of the dark outline, so a run of four reads as one run with the thin mullions between; a single window keeps its
+  dark head and sill lines. Lit head (timber 4 run on the left, a small knot at the right), a lit lower rail, a nick
+  in each outer edge at row 9, grain in the left post. Glass: a shade row under the head and under the rail (azure
+  2), then azure 3, with a diagonal sky glint (azure 4) in the upper left pane and a short one in the lower right
+  pane only. Still 16x32, the sill on the same rows.
+- **`round-window-painted-0`:** compared at 8x with the hatter's outside ring; the outline stays dark. The right
+  side of the ring was a heavy dark red, so every other row there is now the ring red, which matches the hatter's
+  flatter ring. Nothing else changed.
+- **Night pictures:** the frames are identical to day (checked). Glass is azure 0 on the upper rows and azure 1 on
+  the bottom row of each pane (a faint depth), and the timber window has one dim glint (azure 1) in the upper left
+  pane. The round windows get the same depth: azure 1 on the two lowest glass rows.
+- **Judgement calls:** the night indigo stays the azure ramp (no warmer dark blue exists); next to the warm plaster
+  in `w1-windows.png` it reads as deep glass, not cold. The four windows of a run repeat the same glint; breaking
+  that is a placement matter for W2.
+- **What remains:** the independent review and the hand draw round (W1 as P3f5), then W2.
