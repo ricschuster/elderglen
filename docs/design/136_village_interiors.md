@@ -1288,6 +1288,14 @@ pictures show the street face. So a window cannot sit opposite its outside windo
    faded on the indoor night curve; at night the glass shows a dark night blue picture and the lamps and hearths
    carry the light. Stardew does the same (SC-251, checked from the owner's indoor shots).
 
+4. **Bedrooms take their window back, lit by a table lamp** (owner, 2026-12-15, after W2b). W2b dropped the windows of the
+   five small bedrooms for a wall lamp and put them in kitchens and the sawmill hall and gallery. Ruling 1 stands
+   (bedrooms take windows, kitchens do not), and the lamp changes: a bedroom's light is a small table lamp standing
+   on its desk, shelf or table, not a wall lamp, so the window and the lamp no longer fight for the 2 clear columns.
+   The windows W2b moved to kitchens go back out, and the sawmill's two as well, since its bedrooms get theirs
+   back. Gallery lamps stay if the checker passes them. Considered: keeping both kitchens and bedrooms windowed
+   (the count would pass the outside's).
+
 Outside counts read from the picture (mound round windows / timber or shop windows): inn 4 / 6 (4 upper, 2 ground
 bays), sawmill 2 / 0 (open workshop front), store 2 / the bay, hatter 3 painted / the bay, smithy 2 / 0 (stone),
 gardener 2 / 0, retired 2 (one behind the tree) / 0, young 2 / 0. The sawmill has no outside timber window; it
@@ -1505,3 +1513,48 @@ Judgement calls:
   spot on top of the pipe. The inn kitchen's lamp stays at x30 between the range and the inglenook (3 px clear).
 - The sawmill hall's timber window hangs over a panel post column; the post shows above and below it. No `tface-window`
   strip: that strip is a painted shop window of its own and would show in the workshop's column 21 too.
+
+### Built: W4 (2026-12-15)
+
+W4 is ruling 4: a new `brimmer-table-lamp`, the five bedrooms back to a window and a table lamp, and the kitchen,
+gallery and hall windows out. Review: `art-source/build/review/w4-table-lamp.png` (the lamp unlit and lit at 8x and
+Cordelia's bedroom at 4x) and `w4-bedrooms.png` (all five at 4x). `check_hung.py` reports 0 flags; one look round.
+
+- **The lamp:** `brimmer-table-lamp-0` and `-0-lit` (16x16 cell, 10 px wide, 15 px tall, foot on the bottom row),
+  seeded by `art-source/furniture/brimmer/seed_table_lamp.py` (frozen after the first write). A small brass shade, a
+  cream glass chimney, a brass collar, oil font, stem and foot, on the wall lamp's brass ramp; lit is the wall
+  lamp's treatment (chimney glass on the `wall` ramp, a `bloom` flame, a spark above the shade). Piece
+  `brimmer-table-lamp` in `furniture.json` (`style: brimmer`, `kind: lamp`, not `wall`, `catalogue: false`, `light:
+  6`, the floor lamp radius the furniture test asks of a lamp that is not `wall`; unused for a built-in), a `keep`
+  row in `item-table.json`, and `(16, 16)` in `HOUSEHOLD` in `export.py` (the 16x16 interior sheet
+  only; the other sheets' manifests were reformatted by the export and reverted). The `-lit` picture is not in the
+  sheet, as the wall lamp's is not.
+- **No light pool:** built-in lamps of the village (the wall lamps too) have no light pool or lit swap in the scene:
+  they are painted into the map art, and the `light` pools run only on player placed furniture
+  (`farm-draw.ts`). A pool for built-ins is more than a few lines (a lamp list from the plan, a pool and halo per
+  entry), so it stays a follow-up for wall and table lamps together.
+- **Placement** (built-ins `["brimmer-table-lamp-0", x, foot, lift]`, listed right after the furniture so it draws
+  over it; the lift puts the foot on the top surface, 17 px above the foot row for a `favour-shelf-0`):
+  hatter Cordelia on the shelf x8, window painted x6 between the bed and the shelf; sawmill Tilda and Rufus on the
+  shelf x5, window x3; sawmill Wren on a shelf x21 (the `bookcase-0` at x20 became a `favour-shelf-0`, the room had no
+  desk or shelf, bookcases have no top), window x22; young Linnet on the round table x6 (lift 24), window x3; inn
+  Hattie and Podge on the drawers x38 (lift 19, over the cloth), window x36 over the bed head.
+- **Windows now:** store 2, smithy 2, hatter 2 painted (Barnaby, Cordelia; at the outside's 3 it is one short),
+  sawmill 2 round (the two bedrooms), inn 4 (two guest rooms, courier's room, Hattie and Podge's), gardener 1 and the
+  run of 6, retired 2, young 2 (shared nook, Linnet). Gone: hatter kitchen x16, inn kitchen x27 (its strip back to
+  `patch`), young kitchen x4, sawmill gallery x12 (its `window` strip removed) and hall `timber-window-0` x21. Gallery
+  lamps x10 and x14 kept, the checker passes them. The sawmill has no timber window again.
+- **Checker:** `check_hung.py` treats `brimmer-table-lamp` as a third class (rule f): its foot must be inside
+  exactly one standing piece's picture box, and its box may overlap no other standing or hung piece. Rule (b) takes 1
+  face column, not 2, where a run ends at a passage opening (no rounded corner there); Hattie and Podge's two wall
+  runs (3 and 4 columns, split by the stairs passage) have no spot else, so the window sits at x36 with one column to
+  the passage. `review_w2.py` now also writes `w4-bedrooms.png` and `w4-table-lamp.png`.
+
+Judgement calls: the lamp has a brass shade, not cream, so it reads against the cream chimney; the lamp stands over the
+back board of a `favour-shelf-0` (its pictures), at the right end; on the inn drawers it covers the cloth and stands
+beside the candle; on the young table it is 8 px left of the table's middle (tile steps); Wren's bookcase swap is the one
+furniture change.
+
+For the shape pass: the shade against the chimney (a cream shade, or a smaller one); whether the lamp reads on the shelf
+over the picture board; the lit flame and the spark; the 10 px width against the wall lamp's; the inn drawers (jug,
+cloth, candle and lamp are crowded); and a light pool for built-ins as a follow-up.

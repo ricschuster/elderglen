@@ -95,7 +95,7 @@ def main():
         rows.append((m, pair))
         full = v2.game(data, new_pics)
         seen = set()
-        hung, _ = chk.hung_pieces(data, now[m], new_pics)
+        hung, *_ = chk.hung_pieces(data, now[m], new_pics)
         for _i, name, bx, foot, *_r in hung:
             room = next((r for r in now[m]["rooms"] if r["rect"][0] <= bx <= r["rect"][2] and r["rect"][1] - 1 == foot),
                         None)
@@ -114,9 +114,30 @@ def main():
                     im.alpha_composite(who, (int((tx - rx0 + 1) * TS + TS / 2 - who.width / 2), 4 * TS + 14 - who.height))
             crops.append((m, f"{m}: {room['name']}", im))
     sheet(rows, OUT, Z, True)
+    beds = [(t, [im]) for _m, t, im in crops if any(n in t for n in BEDROOMS)]  # W4: the five bedrooms
+    sheet(beds, OUT.replace("w2-houses.png", "w4-bedrooms.png"), 4, False)
+    lamp_sheet(OUT.replace("w2-houses.png", "w4-table-lamp.png"), next(im for _m, t, im in crops if "Cordelia" in t))
     sheet([(t, [im]) for _m, t, im in crops], OUT.replace("w2-houses.png", "w2-houses-crops.png"), 4, False)
     for m in MAPS:  # one sheet per house too, small enough to look at
         sheet([(t, [im]) for mm, t, im in crops if mm == m], OUT.replace("w2-houses.png", f"w2-crops-{m}.png"), 4, False)
+
+
+BEDROOMS = ("Cordelia", "Tilda", "Wren", "Linnet", "Hattie")
+
+
+def lamp_sheet(out_path, crop):
+    """W4: the table lamp unlit and lit at 8x on a plain ground, and one bedroom crop at 4x."""
+    fur = os.path.join(ROOT, "art-source", "furniture", "brimmer")
+    lamps = [Image.open(os.path.join(fur, n)).convert("RGBA") for n in ("brimmer-table-lamp-0.png", "brimmer-table-lamp-0-lit.png")]
+    big = crop.resize((crop.width * 4, crop.height * 4), Image.NEAREST)
+    out = Image.new("RGBA", (max(big.width, 2 * 16 * 8 + 3 * 14), 16 * 8 + big.height + 3 * 14), (50, 46, 44, 255))
+    for i, im in enumerate(lamps):
+        ground = Image.new("RGBA", (16, 16), (150, 120, 90, 255))
+        ground.alpha_composite(im)
+        out.alpha_composite(ground.resize((128, 128), Image.NEAREST), (14 + i * (128 + 14), 14))
+    out.alpha_composite(big, (0, 128 + 2 * 14))
+    out.save(out_path)
+    print(f"wrote {os.path.relpath(out_path, ROOT)} {out.size}")
 
 
 def sheet(rows, out_path, z, tags):
