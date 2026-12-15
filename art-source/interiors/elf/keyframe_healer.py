@@ -6,8 +6,8 @@ Draws the whole `src/content/maps/healer.json` (22 by 29, 3 row top walls since 
 the elf set (`seed.py` PNGs, `render` for the rims, the arches and the ribs), with the built-ins
 on the `fixtures` layer's blocks, Aurelle's own rooms furnished from the elf core set (note
 130), the elf furniture corner (the grown arch stand), and a human and a Brimmer standing in it
-on the game's ground shadow. Writes `art-source/build/review/v4a-healer-3x.png` and the raw set
-at 8x as `v4a-set-8x.png`.
+on the game's ground shadow. Writes `art-source/build/review/v4b2-healer-3x.png` and the raw set
+at 8x as `v4b2-set-8x.png`.
 
 One look for the whole building (ruling 1), so no room table: every floor cell takes the pale
 boards. Reed mats lie on the ward's and the waiting room's rug cells (ruling 2); the living
@@ -145,15 +145,15 @@ def main():
     pad, lab = 16, 18
     canvas = Image.new("RGBA", (pad + pw + pad, pad + lab + ph + pad), (50, 46, 44, 255))
     d = ImageDraw.Draw(canvas)
-    d.text((pad, pad), "Healer in the elf set: one grown look, V4a seed (3x)", fill=(235, 225, 205, 255))
+    d.text((pad, pad), "Healer in the elf set: one grown look, V4b2 built-ins shape pass (3x)", fill=(235, 225, 205, 255))
     canvas.alpha_composite(pic.resize((pw, ph), Image.NEAREST), (pad, pad + lab))
     os.makedirs(REVIEW, exist_ok=True)
-    out = os.path.join(REVIEW, "v4a-healer-3x.png")
+    out = os.path.join(REVIEW, "v4b2-healer-3x.png")
     canvas.save(out)
     sh = rgba(es.sheet(tiles), pal)
     bg = Image.new("RGBA", sh.size, (122, 108, 94, 255))
     bg.alpha_composite(sh)
-    bg.resize((sh.width * 8, sh.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v4a-set-8x.png"))
+    bg.resize((sh.width * 8, sh.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v4b2-set-8x.png"))
     print(f"keyframe {os.path.relpath(out, ROOT)} {canvas.width}x{canvas.height}: {len(BUILT)} built-ins, "
           f"{len(FURN)} furniture, {len(WALLP)} wall pieces; set sheet {sh.width}x{sh.height} at 8x")
 
