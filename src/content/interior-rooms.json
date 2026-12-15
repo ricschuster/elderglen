@@ -160,10 +160,13 @@
           "4": "patch",
           "11": "patch",
           "23": "patch",
-          "31": "patch"
+          "31": "patch",
+          "25": "window"
         }
       },
       "builtins": [
+        ["round-window-0", 25, 12, 6],
+        ["round-window-0", 31, 2, 6],
         ["shelf-0", 2, 26],
         ["shelf-5", 3, 26],
         ["shelf-2", 4, 26],
@@ -241,8 +244,7 @@
         ["diner-bench-0", 27, 19],
         ["armchair-1", 34, 16],
         ["bookcase-0", 34, 21],
-        ["brimmer-wall-lamp-0", 29, 12, 10],
-        ["brimmer-wall-lamp-0", 21, 12, 10]
+        ["brimmer-wall-lamp-0", 23, 12, 10]
       ]
     },
     "smithy": {
@@ -296,10 +298,14 @@
         },
         "b": {
           "3": "patch",
-          "9": "patch"
+          "9": "patch",
+          "13": "window",
+          "17": "window"
         }
       },
       "builtins": [
+        ["round-window-0", 13, 2, 6],
+        ["round-window-0", 17, 2, 6],
         ["counter-left", 6, 18],
         ["counter-mid", 7, 18],
         ["counter-scales", 8, 18],
@@ -409,6 +415,8 @@
         }
       },
       "builtins": [
+        ["round-window-painted-0", 6, 11, 6],
+        ["round-window-painted-0", 9, 2, 6],
         ["shelf-0", 6, 29],
         ["shelf-5", 7, 29],
         ["shelf-2", 8, 29],
@@ -442,8 +450,8 @@
         ["brimmer-wall-lamp-0", 11, 2, 10],
         ["quilt-bed-1", 4, 13],
         ["favour-shelf-0", 7, 12],
+        ["brimmer-table-lamp-0", 8, 12, 17],
         ["drawers", 8, 17],
-        ["brimmer-wall-lamp-0", 6, 11, 10],
         ["klarder", 14, 14],
         ["kcounter", 15, 14],
         ["ksink", 16, 14],
@@ -465,8 +473,7 @@
         ["pantry-shelf-0", 9, 25],
         ["hat-display-0", 14, 25],
         ["hat-display-1", 16, 25],
-        ["brimmer-wall-lamp-0", 10, 21, 10],
-        ["brimmer-wall-lamp-0", 13, 21, 10]
+        ["brimmer-wall-lamp-0", 8, 21, 10]
       ]
     },
     "inn": {
@@ -558,10 +565,16 @@
         "b": {
           "8": "patch",
           "27": "patch",
-          "38": "patch"
+          "38": "patch",
+          "9": "window",
+          "15": "window"
         }
       },
       "builtins": [
+        ["round-window-0", 36, 27, 6],
+        ["round-window-0", 27, 3, 6],
+        ["round-window-0", 9, 2, 6],
+        ["round-window-0", 15, 2, 6],
         ["counter-left", 3, 18],
         ["counter-mid", 4, 18],
         ["counter-mid-b", 5, 18],
@@ -589,8 +602,8 @@
         ["inn-table-1", 15, 28],
         ["burrow-rug-0", 12, 8],
         ["burrow-rug-2", 26, 8],
-        ["brimmer-wall-lamp-0", 15, 14, 10],
-        ["brimmer-wall-lamp-0", 6, 14, 10],
+        ["brimmer-wall-lamp-0", 10, 14, 10],
+        ["brimmer-wall-lamp-0", 4, 14, 10],
         ["quilt-bed-1", 5, 4],
         ["quilt-bed-1", 7, 4],
         ["quilt-bed-1", 11, 4],
@@ -633,13 +646,12 @@
         ["bookcase-1", 40, 19],
         ["burrow-rug-1", 37, 23],
         ["toy-crate", 39, 22],
-        ["brimmer-wall-lamp-0", 39, 17, 10],
         ["quilt-bed-0", 36, 29],
         ["dresser", 30, 28],
         ["bookcase-0", 32, 28],
         ["rag-runner", 33, 31],
         ["drawers", 37, 32],
-        ["brimmer-wall-lamp-0", 35, 27, 10]
+        ["brimmer-table-lamp-0", 38, 32, 19]
       ]
     },
     "sawmill": {
@@ -723,6 +735,8 @@
         }
       },
       "builtins": [
+        ["round-window-0", 22, 2, 6],
+        ["round-window-0", 3, 2, 6],
         ["counter-left", 5, 24],
         ["counter-mid", 6, 24],
         ["counter-mid-b", 7, 24],
@@ -749,16 +763,16 @@
         ["braided-rug-0", 15, 15],
         ["quilt-bed-1", 1, 4],
         ["favour-shelf-0", 4, 3],
+        ["brimmer-table-lamp-0", 5, 3, 17],
         ["dresser", 1, 8],
-        ["brimmer-wall-lamp-0", 3, 2, 10],
         ["quilt-bed-1", 23, 4],
         ["bookcase-1", 19, 3],
-        ["bookcase-0", 20, 3],
+        ["favour-shelf-0", 20, 3],
+        ["brimmer-table-lamp-0", 21, 3, 17],
         ["toy-crate", 19, 8],
-        ["brimmer-wall-lamp-0", 21, 2, 10],
         ["sun-display", 9, 5],
         ["favour-shelf-0", 15, 5],
-        ["brimmer-wall-lamp-0", 11, 4, 10],
+        ["brimmer-wall-lamp-0", 10, 4, 10],
         ["brimmer-wall-lamp-0", 14, 4, 10],
         ["pantry-shelf-0", 3, 12],
         ["pantry-shelf-1", 4, 12],
@@ -780,9 +794,7 @@
         ["trestle-table", 20, 16],
         ["burrow-chair-1", 19, 16, 0, 1],
         ["burrow-chair-1", 24, 16],
-        ["brimmer-wall-lamp-0", 9, 11, 10],
-        ["brimmer-wall-lamp-0", 13, 11, 10],
-        ["brimmer-wall-lamp-0", 19, 11, 10]
+        ["brimmer-wall-lamp-0", 6, 11, 10]
       ]
     },
     "burrow-gardener": {
@@ -825,11 +837,23 @@
         "t": {},
         "b": {
           "11": "patch",
-          "21": "patch",
-          "28": "patch"
+          "21": "window",
+          "28": "patch",
+          "22": "window",
+          "23": "window",
+          "24": "window",
+          "25": "window",
+          "26": "window"
         }
       },
       "builtins": [
+        ["round-window-0", 5, 2, 6],
+        ["timber-window-0", 21, 4, 6],
+        ["timber-window-1", 22, 4, 6],
+        ["timber-window-0", 23, 4, 6],
+        ["timber-window-1", 24, 4, 6],
+        ["timber-window-0", 25, 4, 6],
+        ["timber-window-1", 26, 4, 6],
         ["quilt-bed-1", 1, 4],
         ["favour-shelf-0", 4, 3],
         ["drawers", 6, 7],
@@ -933,6 +957,8 @@
         }
       },
       "builtins": [
+        ["round-window-0", 28, 9, 6],
+        ["round-window-0", 5, 12, 6],
         ["klarder", 6, 3],
         ["kcounter", 7, 3],
         ["ksink", 8, 3],
@@ -973,7 +999,7 @@
         ["round-burrow-table-0", 29, 10],
         ["toy-crate", 29, 16],
         ["burrow-rug-0", 26, 14],
-        ["brimmer-wall-lamp-0", 27, 9, 10],
+        ["brimmer-wall-lamp-0", 26, 9, 10],
         ["sun-display", 29, 21],
         ["armchair-1", 26, 22, 0, 1],
         ["burrow-chair-1", 27, 22],
@@ -1042,11 +1068,13 @@
         }
       },
       "builtins": [
+        ["round-window-0", 3, 2, 6],
+        ["round-window-0", 14, 3, 6],
         ["quilt-bed-1", 1, 4],
         ["round-burrow-table-0", 5, 3],
+        ["brimmer-table-lamp-0", 6, 3, 24],
         ["dresser", 1, 9],
         ["braided-rug-0", 3, 8],
-        ["brimmer-wall-lamp-0", 3, 2, 10],
         ["favour-shelf-0", 9, 4],
         ["bookcase-1", 11, 4],
         ["window-seat", 14, 4],

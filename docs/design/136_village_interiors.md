@@ -1267,3 +1267,294 @@ changed (checked cell by cell against `HEAD`), reformatted manifests reverted. E
   posts and the two front legs differ (the right ring sits a row higher).
 - **rag-runner:** stripes of uneven width with a one pixel wobble at each boundary, 12 small rag ends in neighbouring stripe tones, none dark, (the `% 7` dashes are gone), the fringe repainted as uneven tassels (left 7, right 6, of 2 to 4 px).
 - **Left:** the cushion seam is subtle at 1x (it reads at 2x); the runner flecks are deliberately few.
+
+### W: Brimmer windows (owner rulings 2026-12-15c)
+
+The windows step promised in V2, V3 and P3 item 3, outsides first. The inside plans are bigger than the
+outside lots (note 136 addendum), and inside only the 3 row top wall can carry a window, while the outside
+pictures show the street face. So a window cannot sit opposite its outside window. Rulings:
+
+1. **Match kind, not spot.** Each house takes the window kinds its outside picture shows (`mb3-brimmer-variety-3x.png`):
+   round on the burrow (plaster) rooms, square timber on the timber shop rooms, the hatter's painted frames. Living
+   rooms and bedrooms get windows on the top wall; pantries, passages, store and work rooms get none. The count
+   stays close to the outside's: where a plan has more home rooms than the outside shows windows, the main rooms
+   take them and the rest stay without (rooms deep in the mound). Considered: free placement by look (Stardew,
+   from memory); changing the outsides first to match spot by spot.
+2. **Three kinds.** `round-window` (approved, kept); `round-window-painted`, the hatter's painted frame (the red
+   ring of its outside); `timber-window`, a square mullioned timber window for the timber rooms of the inn, the
+   sawmill, the store and the hatter. The gardener's north window run is a row of `timber-window`. Considered:
+   one picture per house (Stardew, from memory); round only.
+3. **Day pools, dark night** (note 131 ruling 4, confirmed): a soft patch on the floor below each window by day,
+   faded on the indoor night curve; at night the glass shows a dark night blue picture and the lamps and hearths
+   carry the light. Stardew does the same (SC-251, checked from the owner's indoor shots).
+
+4. **Bedrooms take their window back, lit by a table lamp** (owner, 2026-12-15, after W2b). W2b dropped the windows of the
+   five small bedrooms for a wall lamp and put them in kitchens and the sawmill hall and gallery. Ruling 1 stands
+   (bedrooms take windows, kitchens do not), and the lamp changes: a bedroom's light is a small table lamp standing
+   on its desk, shelf or table, not a wall lamp, so the window and the lamp no longer fight for the 2 clear columns.
+   The windows W2b moved to kitchens go back out, and the sawmill's two as well, since its bedrooms get theirs
+   back. Gallery lamps stay if the checker passes them. Considered: keeping both kitchens and bedrooms windowed
+   (the count would pass the outside's).
+
+Outside counts read from the picture (mound round windows / timber or shop windows): inn 4 / 6 (4 upper, 2 ground
+bays), sawmill 2 / 0 (open workshop front), store 2 / the bay, hatter 3 painted / the bay, smithy 2 / 0 (stone),
+gardener 2 / 0, retired 2 (one behind the tree) / 0, young 2 / 0. The sawmill has no outside timber window; it
+takes `timber-window` in its workshop only if a home room is timber, else none (judgement in W2).
+
+Packages, one agent at a time:
+
+- **W1 pictures:** seed `round-window-painted` and `timber-window` from the `round-window` frame and the inn's
+  outside windows, with `-night` pictures for all three (glass only changes). Shape pass, independent reviewer,
+  hand draw round (as P3f5). Review at 4x on a top wall strip with a human and a Brimmer, day and night.
+- **W2 placement:** a window list per house by ruling 1, placed on the eight maps; the `bface-window` and
+  `tface-window` strips carry the lintel behind each piece, as the farm house's start window. Review all eight.
+- **W3 in game:** village window pieces get the day patch and the night swap the farm house pieces have
+  (`farm-draw.ts`, `windowLight`), so built-in windows painted into map art are not left out. Then the owner's look.
+
+### Built: W1 (2026-12-15)
+
+W1 seeded the pictures for the three Brimmer windows; no game code. Files are in `art-source/furniture/brimmer/`,
+made by `seed_windows.py` (frozen after the first write like `hand_fb.py`: the PNGs are the source).
+
+- **`round-window-painted-0`** (16x32): the approved `round-window-0` with the ring on the fruit ramp, the hatter's
+  red (top left lit, right side dark), the glazing bars dark wood as on the hatter's outside, the glass and the oak
+  sill unchanged.
+- **`timber-window-0`** (16x32, one tile wide): four panes (4x4 px each, a light band under the head), a 2 px
+  mullion and rail, a lit head and left post, an outline all round, and the round window's own sill on rows 17 to 20,
+  so both sit on the same top wall row. A run of them reads as posts (two dark columns at each join) with one
+  continuous sill.
+- **`round-window-0-night`, `round-window-painted-0-night`, `timber-window-0-night`**: only the glass changes,
+  azure 3 to azure 0 and azure 4 to azure 1 (the glints). Frames unchanged. Not a warm black: the azure ramp has
+  no warmer dark blue, so the night glass is a deep indigo.
+- **Data and sheets:** `round-window-painted` and `timber-window` in `src/content/furniture.json` (`catalogue:
+  false`, `style: brimmer`, `kind: window`, `wall: true`, price 190 as `round-window`) and `keep` rows in
+  `item-table.json`; the five pictures are the new `WINDOWS` list in `art-source/interiors/export.py`, appended to
+  the end of `art/interiors/interior-brimmer-16x32` (names `int-brimmer-<name>`, the nights as `...-0-night`).
+- **Review:** `art-source/interiors/brimmer/review_w1.py` writes `art-source/build/review/w1-windows.png` (4x,
+  plaster strip with the two round windows day and night, timber strip with singles and runs of four, a human and a
+  Brimmer on the ground shadow, the hatter's outside window at the right).
+
+Judgement calls: the painted ring has no dark plum outline (the approved outline stays); the timber window has
+no flower box (the inn's outside has one, but a run of them repeated it); the sill is shared with the round window.
+
+For the shape pass: the painted ring's step balance against the hatter's flatter red; the night indigo (warm or
+not enough?); the timber window's two dark columns at joins in a run and the lit left post; whether the mullion
+and rail need a seam highlight; the 3 px light band in the panes versus the round window's diagonal glint.
+
+### Built: W1b (2026-12-15)
+
+W1b was the shape pass on the new windows, by hand with `px`, one round. The approved `round-window-0` and its night
+picture are untouched. Review: `art-source/build/review/w1b-shape.png` (8x, before on top, after below, day and
+night) and the regenerated `w1-windows.png`.
+
+- **`timber-window-0`:** the outer frame columns are now mid wood (left h3, right h2, inner right edge h4) instead
+  of the dark outline, so a run of four reads as one run with the thin mullions between; a single window keeps its
+  dark head and sill lines. Lit head (timber 4 run on the left, a small knot at the right), a lit lower rail, a nick
+  in each outer edge at row 9, grain in the left post. Glass: a shade row under the head and under the rail (azure
+  2), then azure 3, with a diagonal sky glint (azure 4) in the upper left pane and a short one in the lower right
+  pane only. Still 16x32, the sill on the same rows.
+- **`round-window-painted-0`:** compared at 8x with the hatter's outside ring; the outline stays dark. The right
+  side of the ring was a heavy dark red, so every other row there is now the ring red, which matches the hatter's
+  flatter ring. Nothing else changed.
+- **Night pictures:** the frames are identical to day (checked). Glass is azure 0 on the upper rows and azure 1 on
+  the bottom row of each pane (a faint depth), and the timber window has one dim glint (azure 1) in the upper left
+  pane. The round windows get the same depth: azure 1 on the two lowest glass rows.
+- **Judgement calls:** the night indigo stays the azure ramp (no warmer dark blue exists); next to the warm plaster
+  in `w1-windows.png` it reads as deep glass, not cold. The four windows of a run repeat the same glint; breaking
+  that is a placement matter for W2.
+- **What remains:** the independent review and the hand draw round (W1 as P3f5), then W2.
+
+### Built: W1c and W1d (2026-12-15)
+
+W1c was the independent review of the W1 and W1b pictures, W1d the fixes and the hand draw round. Reviewer's
+verdicts: the painted day window is approved; the rest needed fixes 1 to 5 below. Review images:
+`art-source/build/review/w1d-hand.png` (8x before above after, day and night, and runs of four at 4x on the timber
+wall strip, before left and after right) and the regenerated `w1-windows.png`, whose timber run now alternates 0
+and 1. `round-window-0` (day) is untouched.
+
+- **Fix 1, sill:** `timber-window-0` now has a full width sill (x0 to x15 on rows 18 to 20), so a run has no notch at
+  the joins.
+- **Fix 2, nicks:** (0,9) and (15,9) are `hair 3`; (14,13) and (15,13) are `hair 3` too, leaving (0,13) as the only
+  dark nick, so no joint makes a dark spot.
+- **Fix 3, timber night:** `azure 1` on rows 8 to 9 and 14 to 15 of each pane, `azure 0` above, dim glints at (4,7)
+  and (5,7) and (10,13).
+- **Fix 4, night glass:** the palette has no warm dark blue. I rendered the `wool` ramp (plum grey) as the glass: it
+  read as dead brown, not glass, so the nights stay on azure, lifted as in fix 3 (rows 8 to 9 and 13 to 14 on the
+  round ones, glints `azure 2`). The painted night no longer reads near black. Frames match day pixel for pixel
+  (checked on all four pairs).
+- **Fix 5, second variant:** `timber-window-1` and `timber-window-1-night`, glint in the upper right pane only (the
+  night one has dim glints at (10,7), (11,7) and (5,13)). Same furniture id `timber-window`: like `armchair-1`
+  the `-1` picture is only a name in the sheet (`WINDOWS` in `export.py`) and in the room lists, so no new id.
+- **Hand marks (few, longer, no lit edge touched):** `timber-window-0`: a two pixel knot in the left post (2,13) and
+  (2,14). `timber-window-1`: a three pixel grain streak down the right post (14,12 to 14) and one nick in the rail
+  shade (6,11). `round-window-painted-0`: a two pixel lighter brush streak on the left of the ring (2,9) and (2,10).
+  One look and fix round was enough; the marks are meant to be quiet.
+
+Judgement calls: the wool ramp was rejected for the night glass (above); the hand marks stay few so a run of four
+does not read as noise; the `-1` night glass has its own glints so the run alternates at night too.
+
+What remains: W2 (placement, alternating `timber-window-0` and `-1` along a run), W3 (in game day patch and night swap),
+then the owner's look.
+
+### Built: W2 (2026-12-15)
+
+W2 placed the windows by hand on the eight maps (`src/content/interior-rooms.json`): `[name, x, y0 - 1, 6]` built-ins,
+drawn first so lamps and furniture stand over them (the 32 px picture hangs 6 px above the wall foot, its glass on
+the 3 row wall as in `review_w1.py`). Review: `art-source/interiors/brimmer/review_w2.py` writes
+`art-source/build/review/w2-houses.png` (before and after at 2x) and `w2-houses-crops.png` (top walls at 4x).
+
+Rim rule (coordinator review): the vault cap drops up to 14 px over the last 40 px of a room, so no window sits
+within 2 columns of a room's left or right side wall (`x0 + 2 <= x <= x1 - 2`, asserted in `review_w2.py`); judged by
+eye in the 4x crops that none touches the curved rim. A first round at 3 columns left too many rooms bare. Only wall
+lamps moved, never standing furniture or markers, and never into the same or an adjacent column to a window.
+
+- **Store (2 round):** kitchen-diner x28 (lamp x29 to x30), parents' bedroom x31.
+- **Smithy (2 round):** kitchen and sitting room x13 and x17, the lamps at x11 and x15 between them.
+- **Hatter (2 painted, one short of 3):** Barnaby's sketching room x9 (over the desk, x8 to 9); Cordelia's bedroom x7
+  (lamp x6 to x9). Barnaby's room has no second clean column (the bookcases and bed reach the glass) and there is
+  no living room, so it stays at 2.
+- **Inn (4 round):** guest rooms x9 and x15 over the two cabinets between the bed pairs; Hattie and Podge's bedroom x36
+  (lamp x35 to x38); courier's room x27.
+- **Sawmill (2 round):** Tilda and Rufus's bedroom x4 (lamp x3 to x6), Wren's room x21 (lamp x21 to x23). The hall has
+  none (shelves, hearth, kitchen run, doorway to the gallery).
+- **Gardener (1 round, run of 6):** Alder's bedroom x5; garden room x21 to 26, `timber-window-0` and `-1` alternating,
+  over the six staging benches (x18 to 29).
+- **Retired (2 round):** Hester and Walter's bedroom x5; Toby's room x28 (lamp x27 to x26). The parlour has no top
+  wall (passages and floor).
+- **Young (2 round):** shared nook x14, over the window seat (x14 to 15); Linnet's bedroom x4 (lamp x3 to x2).
+
+Judgement calls:
+
+- No house went over its count. The hatter is one short; the rooms left bare are Fitch's room, Bramwell's bedroom
+  (3 wide), Thistle's bedroom, Pim's room, the kitchens and the sunroom (not living rooms or bedrooms, or full walls).
+- Windows over a 4 row bed (`quilt-bed-1`) were avoided; Linnet's and Wren's lamps now hang over a bed head, as
+  other lamps already do.
+- The `window` face strip is set only where the room takes the plain strip (kitchen-diner x28, smithy x13 and x17,
+  inn guest rooms x9 and x15, garden room x21 to 26, young shared nook x14). Wallpapered rooms draw their own covering
+  and ignore the strip, and strips are by look and column, so setting it there only made the painted grey window of
+  `bface-window` show in other rooms of the same column.
+
+What remains: W3 in game (the day patch and the night swap for built-in windows, `farm-draw.ts` `windowLight`), then
+the owner's look.
+
+### Built: W3 (2026-12-15)
+
+Village window built-ins get the farm house window's day patch and a night glass. No ruling changed.
+
+- **Pure helpers** in `src/core/interior-rooms.ts`: `windowBuiltins(plan)` (names holding `window`, not `seat`) and
+  `windowPatchRect(window, picWidth, ts)` (the window's width, two tiles deep, from the lower edge of the foot row).
+  Tests: `tests/interior-windows.test.ts`.
+- **Scene:** `drawRoomWindows` in `src/scenes/farm-draw.ts`, called from `drawGround` after the decor. Per window it
+  adds the additive `window-patch` image to `farm.windowPatches` (the existing per-frame alpha drives it) and the
+  `int-brimmer-<name>-night` picture exactly over the painted window into the new `farm.windowNights`. The existing loop
+  in `FarmScene.ts` sets its alpha to `1 - windowLight(...)`, so the glass darkens as the patch fades.
+- **Judgement calls:** the list comes from the plan, not from the painted layer, so a window whose foot cell no layer
+  owns would still get a patch (none does today). Both images sit at `DEPTH.decal + 0.5` and `+ 0.4`, under standing
+  things. The night picture is a plain overlay, so it is also covered by the dark map at night, as the painted glass was.
+  The patch keeps the farm house's rain dimming.
+- **Look:** `scripts/playtest/w3-look.mjs` writes `art-source/build/review/w3-day-night.png` (smithy, 10:00 and 22:00
+  winter; the patches show under the two round windows by day).
+- **Remains:** the owner's look at the patch strength and the night glass against the dark map, on all eight houses.
+
+### Built: W2b (2026-12-15)
+
+The owner's look at `w2-houses-crops.png` found hung pieces in the wrong places (the store's kitchen-diner: a lamp in
+the rounded corner, the window against the side wall by the tall cupboard, a lamp over the open passage). The W2 rim
+rule counted columns from the room's `rect`, not from the wall face actually painted, and lamps were never checked.
+W2b is a placement pass on every hung piece of the eight maps; only hung pieces moved, never standing furniture or
+markers.
+
+**Checker:** `art-source/interiors/brimmer/check_hung.py` (the rooms picker's real cells through `dump-rooms.ts`, as
+`review_v3a.py`). A hung piece is a built-in with a lift or with its foot on the bottom row of a top wall face. It
+finds the continuous run of bottom row face cells the piece hangs on, inside one room's top wall (a passage gap,
+doorway, void, cap or the front face of a partition end breaks the run), and flags: (a) not on a room's top wall
+face; (b) fewer than 2 face columns between the piece and either end of its run, or the vault cap dropping below the
+picture's top; (c) its opaque picture box overlapping a standing piece's; (d) another hung piece in the same or an
+adjacent column (touching `timber-window` pieces are a run, ruling 2, and pass); (e) a `bface-window` strip cell on a
+bottom face row with no window on it (strips go by column, so a stray shows a painted window in other plain rooms and
+passages). Flags: 23 on the W2 maps, 0 now.
+
+`review_w2.py` now crops every room with a hung piece (a column either side, three floor rows) into
+`w2-houses-crops.png` and one sheet a house, `w2-crops-<map>.png`; its rect based assert is gone (the checker
+replaces it). Two look and fix rounds.
+
+- **Store:** kitchen-diner window x28 to x25 (between the sink and the range; the window strip moves with it), lamps
+  x21 (corner) to x23 and x30 (passage) dropped; the bedroom, Fitch's room and the stockroom were clean.
+- **Smithy:** clean, unchanged.
+- **Hatter:** Cordelia's window dropped, her lamp x9 to x6 (between the bed and the shelf); a new painted window over
+  the kitchen sink x16 (no strip: column 16 is plain in the workroom too); workroom lamps x10 and x13 (run ends) become
+  one lamp at x8 over the shelves.
+- **Sawmill:** Tilda and Rufus's and Wren's windows dropped, their lamps to x3 and x22 (bare wall beside the beds);
+  gallery lamps x11 and x14 to x10 and x14 with a new round window x12 between them (window strip set); hall lamps x9,
+  x13 and x19 become one at x6 over the shelves, and a `timber-window-0` hangs at x21, centred over the sink, counter
+  and range.
+- **Inn:** tap room lamps x6 and x15 (passage) to x4 and x10, over the outer bottle racks; a new round window over the
+  kitchen sink x27 (strip `patch` to `window`), its lamp stays at x30; Pim's lamp and Hattie and Podge's window and lamp
+  dropped. Guest rooms and the courier's room were clean.
+- **Gardener, retired:** clean, unchanged.
+- **Young:** Linnet's window dropped, her lamp x2 to x3; a new round window over the kitchen sink x4 (no strip: a
+  passage wall shares the column); the shared nook's window strip at x14 removed (it showed a painted window in the
+  passage below), the window stays.
+
+Window counts now: store 2, smithy 2, hatter 2 painted, sawmill 1 round and 1 timber, inn 4, gardener 1 and the run of
+6, retired 2, young 2. Rooms left without a window that had one: Cordelia's bedroom, Tilda and Rufus's bedroom, Wren's
+room, Linnet's bedroom, Hattie and Podge's bedroom. Rooms left without a lamp that had one: Pim's room, Hattie and
+Podge's bedroom.
+
+Judgement calls:
+
+- A 6 wide bedroom has only 2 clear columns, room for one piece. The lamp rule wins, so those bedrooms keep their lamp
+  and lose the window, and the house's count moves to its kitchen (window over the sink) or a living room (the sawmill
+  gallery). Kitchens taking windows is a stretch of ruling 1 (living rooms and bedrooms); here the kitchen is the main
+  living room of a small house.
+- Pim's room (4 wide) and Hattie and Podge's two short wall runs (3 and 4 columns, split by the passage) have no legal
+  spot at all; their pieces are gone rather than kept on the curve.
+- The store's kitchen-diner window sits beside the range's pipe, not over the sink: over the sink left the only lamp
+  spot on top of the pipe. The inn kitchen's lamp stays at x30 between the range and the inglenook (3 px clear).
+- The sawmill hall's timber window hangs over a panel post column; the post shows above and below it. No `tface-window`
+  strip: that strip is a painted shop window of its own and would show in the workshop's column 21 too.
+
+### Built: W4 (2026-12-15)
+
+W4 is ruling 4: a new `brimmer-table-lamp`, the five bedrooms back to a window and a table lamp, and the kitchen,
+gallery and hall windows out. Review: `art-source/build/review/w4-table-lamp.png` (the lamp unlit and lit at 8x and
+Cordelia's bedroom at 4x) and `w4-bedrooms.png` (all five at 4x). `check_hung.py` reports 0 flags; one look round.
+
+- **The lamp:** `brimmer-table-lamp-0` and `-0-lit` (16x16 cell, 10 px wide, 15 px tall, foot on the bottom row),
+  seeded by `art-source/furniture/brimmer/seed_table_lamp.py` (frozen after the first write). A small brass shade, a
+  cream glass chimney, a brass collar, oil font, stem and foot, on the wall lamp's brass ramp; lit is the wall
+  lamp's treatment (chimney glass on the `wall` ramp, a `bloom` flame, a spark above the shade). Piece
+  `brimmer-table-lamp` in `furniture.json` (`style: brimmer`, `kind: lamp`, not `wall`, `catalogue: false`, `light:
+  6`, the floor lamp radius the furniture test asks of a lamp that is not `wall`; unused for a built-in), a `keep`
+  row in `item-table.json`, and `(16, 16)` in `HOUSEHOLD` in `export.py` (the 16x16 interior sheet
+  only; the other sheets' manifests were reformatted by the export and reverted). The `-lit` picture is not in the
+  sheet, as the wall lamp's is not.
+- **No light pool:** built-in lamps of the village (the wall lamps too) have no light pool or lit swap in the scene:
+  they are painted into the map art, and the `light` pools run only on player placed furniture
+  (`farm-draw.ts`). A pool for built-ins is more than a few lines (a lamp list from the plan, a pool and halo per
+  entry), so it stays a follow-up for wall and table lamps together.
+- **Placement** (built-ins `["brimmer-table-lamp-0", x, foot, lift]`, listed right after the furniture so it draws
+  over it; the lift puts the foot on the top surface, 17 px above the foot row for a `favour-shelf-0`):
+  hatter Cordelia on the shelf x8, window painted x6 between the bed and the shelf; sawmill Tilda and Rufus on the
+  shelf x5, window x3; sawmill Wren on a shelf x21 (the `bookcase-0` at x20 became a `favour-shelf-0`, the room had no
+  desk or shelf, bookcases have no top), window x22; young Linnet on the round table x6 (lift 24), window x3; inn
+  Hattie and Podge on the drawers x38 (lift 19, over the cloth), window x36 over the bed head.
+- **Windows now:** store 2, smithy 2, hatter 2 painted (Barnaby, Cordelia; at the outside's 3 it is one short),
+  sawmill 2 round (the two bedrooms), inn 4 (two guest rooms, courier's room, Hattie and Podge's), gardener 1 and the
+  run of 6, retired 2, young 2 (shared nook, Linnet). Gone: hatter kitchen x16, inn kitchen x27 (its strip back to
+  `patch`), young kitchen x4, sawmill gallery x12 (its `window` strip removed) and hall `timber-window-0` x21. Gallery
+  lamps x10 and x14 kept, the checker passes them. The sawmill has no timber window again.
+- **Checker:** `check_hung.py` treats `brimmer-table-lamp` as a third class (rule f): its foot must be inside
+  exactly one standing piece's picture box, and its box may overlap no other standing or hung piece. Rule (b) takes 1
+  face column, not 2, where a run ends at a passage opening (no rounded corner there); Hattie and Podge's two wall
+  runs (3 and 4 columns, split by the stairs passage) have no spot else, so the window sits at x36 with one column to
+  the passage. `review_w2.py` now also writes `w4-bedrooms.png` and `w4-table-lamp.png`.
+
+Judgement calls: the lamp has a brass shade, not cream, so it reads against the cream chimney; the lamp stands over the
+back board of a `favour-shelf-0` (its pictures), at the right end; on the inn drawers it covers the cloth and stands
+beside the candle; on the young table it is 8 px left of the table's middle (tile steps); Wren's bookcase swap is the one
+furniture change.
+
+For the shape pass: the shade against the chimney (a cream shade, or a smaller one); whether the lamp reads on the shelf
+over the picture board; the lit flame and the spark; the 10 px width against the wall lamp's; the inn drawers (jug,
+cloth, candle and lamp are crowded); and a light pool for built-ins as a follow-up.
