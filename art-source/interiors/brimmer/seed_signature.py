@@ -18,6 +18,7 @@ in `SHAPED` it is never redrawn.
     gardener staging-bench-0/1 32x32, cook-hearth 32x48
     retired  round-stove 32x48
     young    window-seat 32x32, floor-cushion 16x16, cook-range 32x48
+    P3f2     settle-2 32x32, kitchen-bench-5 80x16, smithy-table/hatter-table/young-table/rag-runner 48x32
 
 `export.py` packs these (`SIGNATURE`).
 """
@@ -463,6 +464,169 @@ def cook_range():
     return a
 
 
+# ---- P3f2 (note 136): six new pieces, structure pass ------------------------------------------------
+def HC(s):
+    return I("siding", s)  # oak, clamped
+
+
+def WI(s):
+    return I("cloth", s)  # the wine ramp
+
+
+def top_planks(a, x0, x1, y0, y1, mid, ramp=HC, seam=2, every=16, off=10):
+    """Lengthwise plank lines on a table top, with a few butt joints."""
+    for y in range(y0 + 3, y1 - 1, 3):
+        a[y, x0 + 2:x1 - 1] = ramp(mid - 1)
+    for x in range(x0 + off, x1 - 2, every):
+        a[y0 + 2:y1 - 1, x] = ramp(mid - seam)
+
+
+def settle2():
+    a = new(32, 32)
+    obox(a, 0, 0, 31, 12, 3)  # the high panelled back, seen from the front
+    a[1:12, 1:31][1] = HC(6)
+    for x0 in (4, 17):
+        a[3:11, x0:x0 + 11] = O
+        a[4:10, x0 + 1:x0 + 10] = HC(2)
+        a[4:10, x0 + 1] = HC(3)
+        a[4, x0 + 1:x0 + 10] = HC(3)
+    for x0 in (0, 27):  # arms at both ends, running front to back
+        obox(a, x0, 8, x0 + 4, 27, 3)
+        a[9, x0 + 1:x0 + 4] = HC(6)
+    obox(a, 5, 13, 26, 23, 3, ramp=lambda s: I("cloth", min(s, 5)))  # the seat, from above
+    a[14, 6:26] = WI(5)
+    a[18, 7:25:3] = WI(2)  # a worn dip
+    a[15:23, 15] = WI(2)  # the join of the two cushions
+    a[24, 5:27] = HC(6)  # the front rail, lit
+    a[25:28, 5:27] = HC(3)
+    a[28, 5:27] = O
+    legs(a, (1, 27), 27, 31)
+    return a
+
+
+def kitchen_bench5():
+    a = new(80, 16)
+    obox(a, 0, 3, 79, 8, 4)
+    a[5, 2:78:1][::3] = HC(5)  # scrub lines
+    a[8, 1:79] = HC(6)
+    a[9:11, 1:79] = HC(3)
+    a[11, 1:79] = O
+    for x in range(14, 78, 16):
+        a[4:8, x] = HC(2)
+    legs(a, (4, 38, 72), 11, 15)
+    return a
+
+
+def smithy_table():
+    a = new(48, 32)
+    obox(a, 0, 6, 47, 18, 2)  # thick planks, dark oak
+    top_planks(a, 0, 47, 6, 18, 2, seam=1, every=12, off=8)
+    for x in (8, 38):  # iron straps with rivets
+        a[7:18, x:x + 3] = O
+        a[8:17, x + 1] = S(3)
+        a[8:17, x + 2] = S(2)
+        a[9:17:3, x + 1] = S(5)
+    a[18, 1:47] = HC(4)
+    a[19:23, 1:47] = HC(1)  # the deep apron
+    a[19:23, 8:11] = S(2)
+    a[19:23, 38:41] = S(2)
+    a[23, 1:47] = O
+    legs(a, (2, 42), 23, 31, w=5)
+    a[24:31, 3:6] = HC(2)
+    a[24:31, 43:46] = HC(2)
+    a[10:12, 16:30] = O  # tongs laid across
+    a[10, 17:29] = S(4)
+    a[11, 17:29] = S(2)
+    a[9, 28:31] = S(3)
+    ell(a, 35, 12, 2, 2, lambda s: I("cream", min(s, 4)), 3)  # a mug
+    a[11:13, 37:39] = O
+    return a
+
+
+def hatter_table():
+    a = new(48, 32)
+    obox(a, 0, 6, 47, 17, 5, ramp=HC)  # lighter wood
+    top_planks(a, 0, 47, 6, 17, 5, seam=1, every=14, off=6)
+    a[8:16, 6:42] = O  # the cloth runner, wine with cream edges and fringe
+    a[9:15, 7:41] = WI(3)
+    a[9, 7:41] = WI(4)
+    a[9:15, 7] = WI(4)
+    a[10, 8:40:2] = CL(4)
+    a[13, 8:40:2] = CL(4)
+    a[9:15, 3:6] = CL(3)
+    a[9:15:2, 3:5] = CL(2)
+    a[9:15, 42:45] = CL(3)
+    a[10:15:2, 43:45] = CL(2)
+    ell(a, 21, 11, 4, 2, lambda s: I("cream", min(s, 4)), 3)  # teapot body
+    a[8:10, 20:23] = CL(4)
+    a[10, 25:27] = CL(2)  # spout
+    a[10:12, 16:18] = CL(2)  # handle
+    a[11, 30:36] = I("blossom", 1)  # a ribbon, and pins
+    a[12, 33:37] = I("blossom", 0)
+    a[10, 37] = S(5)
+    a[12, 38] = S(5)
+    a[17, 1:47] = HC(7)
+    a[18:22, 1:47] = HC(4)
+    a[22, 1:47] = O
+    legs(a, (3, 42), 22, 31)
+    return a
+
+
+def young_table():
+    a = new(48, 32)
+    pine = lambda s: I("thatch", min(s, 7))  # noqa: E731  plain pale pine
+    obox(a, 0, 6, 47, 17, 5, ramp=pine)
+    top_planks(a, 0, 47, 6, 17, 5, ramp=pine, seam=1, every=15, off=9)
+    a[9, 20:24] = pine(3)  # scuffs and a ring stain
+    a[14, 8:13] = pine(3)
+    a[13, 29:35] = pine(3)
+    ell(a, 11, 11, 4, 2, lambda s: I("azure", min(s, 4)), 3)  # a bowl
+    ell(a, 24, 11, 2, 2, lambda s: I("cream", min(s, 4)), 3)  # a cup
+    a[10:13, 27] = O
+    a[9:11, 31:40] = CL(4)  # the child's drawing, with scribbles
+    a[8, 31:40] = O
+    a[11, 31:40] = O
+    a[9, 32:35] = I("fruit", 3)
+    a[10, 35:38] = I("azure", 3)
+    a[13, 38:42:2] = H(6)  # crumbs
+    a[15, 17:21:2] = H(6)
+    a[17, 1:47] = pine(7)
+    a[18:22, 1:47] = pine(3)
+    a[22, 1:47] = O
+    legs(a, (3, 42), 22, 31)
+    return a
+
+
+def rag_runner():
+    a = new(48, 32)
+    cols = [(WI(2), WI(3)), (CL(3), CL(4)), (WI(2), WI(3)), (I("sage", 2), I("sage", 3)), (WI(2), WI(3)),
+            (CL(3), CL(4))]
+    body = np.zeros((32, 48), bool)
+    for y in range(4, 28):
+        for x in range(4, 44):
+            dx = max(5 - x, x - 42, 0)
+            dy = max(7 - y, y - 24, 0)
+            if dx * dx + dy * dy <= 4 or (dx == 0 and dy == 0):
+                body[y, x] = True
+    a[:] = 0
+    for y in range(32):
+        for x in range(48):
+            if body[y, x]:
+                band = ((x - 4) // 4) % len(cols)
+                pair = cols[band]
+                a[y, x] = pair[1] if (y + x // 2) % 3 else pair[0]  # the woven weft
+    edge = body & ~(np.roll(body, 1, 0) & np.roll(body, -1, 0) & np.roll(body, 1, 1) & np.roll(body, -1, 1))
+    a[edge] = O
+    for y in range(7, 25, 2):  # fringe on the short ends
+        a[y, 1:4] = CL(3)
+        a[y, 0] = CL(2)
+        a[y, 44:47] = CL(3)
+        a[y, 47] = CL(2)
+    for y in (6, 25):
+        a[y, 3:5] = O
+    return a
+
+
 PIECES = {
     "diner-table-l": lambda: diner(0), "diner-table-r": lambda: diner(1),
     "diner-bench-0": lambda: bench(0), "diner-bench-1": lambda: bench(1),
@@ -472,6 +636,8 @@ PIECES = {
     "staging-bench-0": lambda: staging_bench(0), "staging-bench-1": lambda: staging_bench(1),
     "cook-hearth": cook_hearth, "round-stove": round_stove, "window-seat": window_seat,
     "floor-cushion": floor_cushion, "cook-range": cook_range,
+    "settle-2": settle2, "kitchen-bench-5": kitchen_bench5, "smithy-table": smithy_table,
+    "hatter-table": hatter_table, "young-table": young_table, "rag-runner": rag_runner,
 }
 NAMES = list(PIECES)
 SHAPED = {"forge-hearth", "work-stove", "inglenook", "carved-hearth", "cook-hearth", "round-stove",
@@ -488,10 +654,13 @@ def load():
 
 def main():
     there = [n for n in NAMES if os.path.exists(os.path.join(HERE, n + ".png"))]
-    if there and "--force" not in sys.argv:
-        sys.exit("%s: %d PNGs already exist and are the source now (use --force to reseed)"
-                 % (os.path.basename(__file__), len(there)))
-    todo = {n: fn for n, fn in PIECES.items() if n not in SHAPED}
+    if "--force" not in sys.argv:  # P3f2: without --force only the pictures that do not exist yet are seeded
+        todo = {n: fn for n, fn in PIECES.items() if n not in there}
+        if not todo:
+            sys.exit("%s: %d PNGs already exist and are the source now (use --force to reseed)"
+                     % (os.path.basename(__file__), len(there)))
+    else:
+        todo = {n: fn for n, fn in PIECES.items() if n not in SHAPED}
     for n, fn in todo.items():
         px.write_indexed(fn(), os.path.join(HERE, n + ".png"))
     print(f"wrote {len(todo)} signature pictures to {os.path.relpath(HERE, bs.ROOT)} "
