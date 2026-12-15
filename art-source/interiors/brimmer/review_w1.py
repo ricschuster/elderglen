@@ -48,10 +48,11 @@ def main():
                                   "hair-short-front"])
     brim = kf.person("halfling-m", ["hair-curls-short-back", "body", "eyes", "trousers", "shirt", "boots",
                                     "hair-curls-short-front"])
-    r, p, t = pic("round-window-0"), pic("round-window-painted-0"), pic("timber-window-0")
-    rn, pn, tn = pic("round-window-0-night"), pic("round-window-painted-0-night"), pic("timber-window-0-night")
+    r, p, t, t1 = pic("round-window-0"), pic("round-window-painted-0"), pic("timber-window-0"), pic("timber-window-1")
+    rn, pn, tn, tn1 = (pic("round-window-0-night"), pic("round-window-painted-0-night"),
+                       pic("timber-window-0-night"), pic("timber-window-1-night"))
     plaster = wall("bface-plain-0", {1: r, 3: p, 5: rn, 7: pn})
-    timber = wall("tface-plain-0", {0: t, 1: tn, 3: t, 4: t, 5: t, 6: t, 8: tn, 9: tn, 10: tn, 11: tn})
+    timber = wall("tface-plain-0", {0: t, 1: tn, 3: t, 4: t1, 5: t, 6: t1, 8: tn, 9: tn1, 10: tn, 11: tn1})
     gap = 8
     strips = []
     for i, s in enumerate((plaster, timber)):

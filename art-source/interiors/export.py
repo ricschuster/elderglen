@@ -164,7 +164,7 @@ SIGNATURE = {
 # the Brimmer window pictures (W1, `furniture/brimmer/seed_windows.py`) and their night glass, packed last
 WINDOWS = {
     (16, 32): ["round-window-painted-0", "timber-window-0", "round-window-0-night", "round-window-painted-0-night",
-               "timber-window-0-night"],
+               "timber-window-0-night", "timber-window-1", "timber-window-1-night"],
 }
 
 
