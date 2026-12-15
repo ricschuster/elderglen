@@ -474,7 +474,8 @@ PIECES = {
     "floor-cushion": floor_cushion, "cook-range": cook_range,
 }
 NAMES = list(PIECES)
-SHAPED = set()  # P3b adds names here as the shape pass lands
+SHAPED = {"forge-hearth", "work-stove", "inglenook", "carved-hearth", "cook-hearth", "round-stove",
+          "cook-range", "box-bed"}  # P3b1 shape passed; P3b adds names here as the shape pass lands
 
 
 def load():
