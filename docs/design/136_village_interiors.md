@@ -1558,3 +1558,346 @@ furniture change.
 For the shape pass: the shade against the chimney (a cream shade, or a smaller one); whether the lamp reads on the shelf
 over the picture board; the lit flame and the spark; the 10 px width against the wall lamp's; the inn drawers (jug,
 cloth, candle and lamp are crowded); and a light pool for built-ins as a follow-up.
+
+### Built: W4b (2026-12-15)
+
+W4b was the shape pass on the table lamp, by hand with `px`, one round. Review: `art-source/build/review/w4b-shape.png`
+(8x, before on top, after below, unlit and lit, and the five bedroom lamp spots at 4x) and the regenerated
+`w4-table-lamp.png` and `w4-bedrooms.png`. `check_hung.py` still reports 0 flags; the 16x16 interior sheet is
+re-exported.
+
+- **Shade against chimney:** the brass shade stays (it reads against the cream chimney on the shelf board, the
+  desk, the drawers and the table). The chimney's top row under the shade rim is now shaded (cream 2, 1; wall 4, 3
+  lit), so the shade casts a soft shadow on the glass and the two parts separate.
+- **Lit flame and spark:** the spark sat on the shade's top outline and broke the dome; the outline is restored and
+  the spark is one pixel above the shade (row 0). The flame gets a one pixel tip above its 2x2 body. Unlit and lit
+  differ only in the chimney glass, the flame and the spark (checked).
+- **Width:** 10 px wide like the wall lamp's shade; kept.
+- **Placements:** the lamp reads on the favour shelf over its picture board; on the inn drawers the jug, cloth and
+  lamp stay readable, so x38 is unchanged.
+- **What remains:** the independent review and the hand draw round (W4c), and the built-in light pool follow-up.
+
+### Review: W4c (2026-12-15)
+
+Independent review of `brimmer-table-lamp-0` and `-lit` at 8x beside the wall lamp and hat peg lamp, and in the
+five bedroom spots at 4x. Verdict: **approve with three small fixes; one must, two nice.** It is the right family
+and reads at 1x as a lamp.
+
+- **Silhouette and read:** a 10x15 lamp with dome shade, cream chimney, collar, font and foot reads at 1x and 4x on
+  the favour shelf, the desk and the round table. On the inn drawers it stands clear of the jug (a gap of about
+  3 px) and reads; not crowded, x38 stays. Scale against the bed and window is right (a lamp, not a lantern).
+- **Family:** same dark brown outline `4c1f14`, same brass ramp `fcf39d`, `e8cc5d`, `c79c38`, `946221`, same chimney
+  and flame treatment as the wall lamp. It belongs. Light is top left (cream glass highlight on the left, step 4
+  shading on the right of shade, font and foot).
+- **Fix 1 (must, rows 5 and 15):** the shade rim (row 5, x3 to x12) and the foot base (row 15, x4 to x11) are ten
+  and eight pixels of flat outline brown with no brass in them. The wall lamp keeps a brass lip inside its outline.
+  Lift the rim to a visible brass edge: on row 5 make x4 and x5 `e8cc5d` (top left lip catching light), and x10, x11
+  `946221`; keep the others outline. This stops the shade reading as a hat brim and gives the shade its edge.
+- **Fix 2 (nice, rows 3 and 4, hand placed marks):** the shade and the foot are too even. The ramp steps run as a clean
+  diagonal staircase on both, and the foot (row 14) mirrors the shade's shading. Break it: on row 3 swap x6 from
+  `e8cc5d` to `fcf39d` (a stray highlight), on row 4 x9 from `c79c38` to `e8cc5d`, and on row 14 x6 to `c79c38`
+  so the foot is not a copy of the shade. The approved pieces carry two or three such stray pixels; this has none.
+- **Fix 3 (nice, row 12 and 13):** the font (row 12, 6 px) drops to a 3 px stem with a hard step; the stem's
+  `e8cc5d` at x7 sits on the dark side. Set row 13 x7 to `c79c38` so the stem is shaded left to right.
+- **Chimney and flame (no change):** glass is bright on the left, shadow strip right, the soft top row from W4b
+  separates it from the shade. Lit flame (2x2 with a tip) and the one pixel spark above the dome are clear and match
+  the wall lamp; unlit and lit differ only where they should.
+- **Contexts:** on the shelf over the picture board the cream chimney sits against the dark board and reads best; on
+  Wren's cream wall (daisy paper) it is the weakest, still readable thanks to the outline. No clutter flag anywhere.
+
+### Built: W4d (2026-12-15)
+
+W4d applied the W4c fixes by hand with `px` to both frames and re-exported the 16x16 interior sheet. Review:
+`art-source/build/review/w4d-hand.png` (8x, W4b on top, after below, unlit and lit, with 4x crops of the bedroom
+lamps). `check_hung.py` reports 0 flags.
+
+- **Fix 1 (must):** the shade rim (row 5) has a brass lip: x4, x5 `e8cc5d`, x10, x11 `946221`, the rest outline.
+- **Fix 2 (nice):** row 4 x9 to `e8cc5d`, row 14 x6 to `c79c38` as described. One pixel relocated: the review named
+  row 3 x6 as `e8cc5d`, but it is already `fcf39d` there, so the stray highlight went to the nearest `e8cc5d`
+  pixel, row 3 x7, now `fcf39d`.
+- **Fix 3 (nice):** row 13 x7 to `c79c38`, so the stem shades left to right.
+- **Hand draw round:** looked again at 8x, no further marks added; the rest reads as drawn, not placed.
+- **Unlit against lit:** identical outside the glass, flame and spark (same edits in both frames, no new colours).
+- **Review sheet:** the bedroom crops show four of the five lamp spots (matched by pixels); the fifth did not match.
+- **What remains:** the owner's look at the houses (`w2-houses-crops.png`, `w4-bedrooms.png`) and the built-in light
+  pool follow-up.
+
+## V4: the elf healer (owner rulings 2026-12-15d)
+
+The healer (`healer`, 22 by 29, Aurelle alone: waiting room with a 4 wide counter, a ward of four
+beds in pairs with a screen between each pair, the flat with living area, kitchen and herb
+pantry, the gated bedroom; note 86) is the first map of the elf set. Stardew's clinic was checked
+in the saved pictures (`Clinic_Interior.png`, `Clinic_Upstairs.png`): pale tile floor, white and
+green walls, green cloth screens on wheeled stands, and the flat upstairs in warm wood, a second
+look.
+
+1. **One grown look for the whole building.** Pale silver timber walls with curved ribs, woven
+   panels and living plants; the clinic rooms are a lighter, airier take on the same shell, not a
+   second look. Considered: a bright clean clinic and a grown flat (Stardew, two looks).
+2. **Floor: pale boards with reed mats.** Pale curved grain boards everywhere, woven reed mats in
+   the ward and the waiting room. Considered: flat stones in moss; pale tile (Stardew).
+3. **Ward screens: woven willow** on a grown curved frame (the weaving lore, the outside's woven
+   screens). Considered: cloth on wheeled stands (Stardew); planted hedges in troughs.
+4. **Walls: curved ribs.** Square rooms; a grown timber rib arches up the wall face every few
+   columns, with a curved top edge between the ribs. Considered: rounded tops and corners as the
+   Brimmer burrows; straight walls with cut corners (Stardew).
+
+Still by the general rulings: 3 row top walls (note 133), windows where the outside shows them
+with night pictures (section W), the elf furniture stand (note 132, the grown arch) drawn in the
+same package as the shell, the elf core set for Aurelle's own rooms (note 130), the ward beds and
+screens as built-ins. Packages: **V4a** references and the seed of the shell and built-ins with the
+key frame; **V4b** shape pass; **V4c** independent review; **V4d** fixes and the hand draw round;
+then the owner's look (a human and a Brimmer in the review, ground shadows).
+
+### Built: V4a (2026-12-15)
+
+- **Files:** `art-source/interiors/elf/seed.py` (FROZEN = False; V4b follows) writes 43 PNGs and
+  `set-sheet.png` into `art-source/interiors/elf/` (no overwrite without `--force`);
+  `keyframe_healer.py` draws the whole `healer.json` map (22 by 29) and writes
+  `art-source/build/review/v4a-healer-3x.png` and `v4a-set-8x.png` (not committed).
+- **Shell:** `face-plain-0`, `-1`, `-vine` (a living vine with leaf pairs), `-patch` (a knot
+  whorl): pale silver grown boards two to a cell under an arch trim, a woven reed dado panel, a
+  silver skirting. The ribs and arches are a rule in `render` (ruling 4): each face run is cut
+  into bays of 2 to 4 cells (aiming at 3), a 6 px rib with a root flare stands on every bay edge
+  and the room corners, and the top edge with its trim drops 12 px to the ribs in a round arch
+  (`arcade-sample`). Square rooms with a silver bevel rim (`cap-*`, `corner-out-*`).
+- **Floors:** `board-a` to `-d`, pale boards 8 px tall with shallow curved grain, butts inside a
+  block; `reed-mat` (3 by 2, the ward) and `reed-runner` (4 by 1, the waiting room) on the
+  map's rug cells; the living area and the bedroom take the elf `leaf-rug`. `doorway`,
+  `passage`.
+- **Window:** `window` and `window-night` (16x32 wall pieces), the outside's pointed lens window
+  with a pale frame and a mullion cross; six hung where the faces are free (kitchen, living
+  area, bedroom, waiting room).
+- **Built-ins:** the 4 wide counter (`counter-left`, `-mid` with a mortar, `-mid-b` with an open
+  herbal, `-right`: pale top, curved woven front panels), `ward-bed` (2 by 2, curved headboard,
+  sage blanket), `willow-screen` (woven willow on a grown curved frame, ruling 3),
+  `herb-shelf-0` to `-2` and `herb-rack` (the pantry's side run), `remedy-shelf-0`, `-1`,
+  `linen-shelf`, `kcounter`, `ksink`, `kstove`, `klarder`, `plant-stand` (the plan's `L`, a
+  living plant from a woven trough) and `stand-elf` (the grown arch for `furn-stand-elf`).
+- **Palette:** the outside's ramps only: `silver` for the walls, ribs and rim, `cream`,
+  `timber` and `thatch` for frames, wicker and the floor (as the elf core set), `needle`,
+  `turf` and `sage` for plants and linen, `glass` for the day window, `stone` for the stove.
+  No new hues; the night glass borrows `azure` 0 and 1 from the Brimmer night windows (section
+  W) so all night windows match.
+- **Judgement calls:** one look, so the key frame has no room table. The ward's 2 by 4 bed
+  blocks take the bed at their top, as the Brimmer stretched bed block. Aurelle's bedroom keeps
+  the grown shell rather than a covering (the shell is already hers). The ward has no window:
+  its shelf row fills the whole north face. Aurelle's rooms use the elf core set: grown bed,
+  curved shelf, leaf rugs, grown hearth, window benches (also the waiting room seats), curved
+  tables, chair, lamps, ferns, vine, bark painting, woven screen window. A human calls at the
+  counter and a Brimmer stands in the ward aisle, both on the ground shadow.
+- **For the shape pass:** shelves read as bookcases (dark backs, upright bottles); herbs, jars
+  and linen need their own shapes and fewer upright blocks. Ribs are flat columns; they could
+  taper, twist and show grain, and the arch trim could thin away from the ribs. The floor's two
+  board tones make a patchwork at 3x; calm them and keep the grain. The woven dado is busy next
+  to the boards. The counter front panels and the screen weave are checker patterns, not
+  weaving. The stove and larder are blocks. The ward bed linen is plain. The rim reads heavy in
+  silver at 3x. `seed.py` will be stale after V4b (the PNGs become the source).
+
+### Built: V4b1 (2026-12-15)
+
+- **Process:** `seed.py` ran once more for the rules (ribs, rim), then `FROZEN = True` (`--force` is
+  refused). The shell PNGs (faces, floors, mats, doorway, passage, windows) were then edited by
+  hand scripts. The rim, rib and arch rules stay code in `render` (the key frame needs them); the
+  `cap-*` and `corner-out-*` pieces are cut from that rule, so they were changed there, not by
+  pixel. The built-ins are still seeded; V4b2 edits their PNGs directly.
+- **Ribs:** 8 px round timber post, lit left edge, body in `silver` 3, shaded right in 2 and 1, two
+  small knots a rib at hashed heights, a root flare in two steps at the foot.
+- **Rim:** one step lighter all through (lip 2, then 3, body 4, edge 5).
+- **Arch trim:** thinned from 5 rows to 3 plus one shadow row.
+- **Floor:** one quiet pale tone (`cream` 3, lit row 4, seams 2), the two-tone patchwork gone;
+  one or two shallow curved grain marks on some boards from four hand shapes. Butts and seam rows
+  keep their places, so blocks still join. `doorway` and `passage` rebuilt from it.
+- **Weave:** the dado and both mats are now over-under: strands float over four (mat) or six
+  (dado) px and dive under two, rows offset, a lit top row on each strand.
+- **Window:** a pointed lens like the outside (`healer.png`): narrower, tapering to points, pale
+  frame, mullion cross, day glass in three bands, night glass as before.
+- **Judgement calls:** the floor is now paler than the cream furniture, so the furniture reads
+  less; a V4c reviewer should judge a half step warmer (`timber` lit). The ribs sit behind the
+  counters and shelves for most of their height, so the face of a rib shows mainly in the
+  kitchen and waiting room. The dado weave still reads a little like brickwork at 3x. One round
+  and one window fix; no other fix round.
+- **Remains:** V4b2 shape pass of the built-ins (counter, beds, screen, shelves, kitchen, stand,
+  plant stand: checker panels, blocky stove and larder, plain linen); then V4c review, V4d fixes.
+- **Review images (not committed):** `art-source/build/review/v4b1-shell.png` (8x before and
+  after), `v4b1-healer-3x.png`.
+
+### Built: V4b2 (2026-12-15)
+
+- **Process:** the built-in PNGs were redrawn pixel by pixel from a scratch hand script (not
+  committed; `seed.py` stays frozen), shapes first, then one look at 8x and the key frame. One
+  round, no fix round.
+- **Stand off the floor:** every built-in now has a full dark outline, a lit top edge, a body one
+  step darker than the floor (`cream` 2) and a dark foot row. The floor was not lowered.
+- **Shelves:** `herb-shelf-0` to `-2`, `herb-rack`, `remedy-shelf-0`, `-1`, `linen-shelf`: grown
+  pale frames with a curved top and a leaf at the crown, a warm timber back, three tiers. Herb
+  shelves hang dried bundles from a rail over jars, pots and baskets; remedy shelves hold corked
+  bottles, jars, a mortar and baskets; the linen shelf holds folded stacks, rolled linen with a
+  sage band and baskets. No book spines.
+- **Counter and kitchen strip:** `counter-*`, `kcounter`, `ksink`: a pale lipped top over arched
+  doors of vertical reed with binding bands (no checker). `kstove`: stone with a hood and
+  chimney, mortar lines, a pot on the top, an arched firebox with a lit fire. `klarder`: a tall
+  grown frame with two round headed woven doors and a vent row.
+- **Ward bed:** curved grown headboard with a carved leaf, two shaded pillows, a sage quilt with
+  large diamond stitching and a turned back sheet with a slanted fold, footboard and dark feet.
+- **Willow screen:** over-under willow weave (rods float over three, dive under one, rows
+  offset) in the lighter `thatch` steps, inside a curved grown frame. `plant-stand`: woven trough
+  and fuller leaves with pale flowers. `stand-elf`: darker inner back, firmer outline and foot.
+- **Floor grain:** the boards, `doorway` and `passage` keep tone, butts and seams; the repeated
+  tilde marks were cut by hash to a mix of kept, short (2 to 3 px), single pixel and removed.
+- **Judgement calls:** the floor stays as it was (outlines and darker bodies were enough); the
+  counter's panel top is a plain arch, not a carving; shelf rows run edge to edge in the pantry,
+  so their outlines read as one dark line between cases.
+- **Remains:** V4c independent review; V4d fixes and the hand draw round (shelf item variety,
+  stove hood size, the quilt and pillow shading, willow frame knots); then the owner's look.
+- **Review images (not committed):** `art-source/build/review/v4b2-builtins.png` (8x before
+  above, after below), `v4b2-healer-3x.png`.
+
+### Review: V4c (2026-12-15)
+
+Read at 3x (rooms cropped) and 8x against `healer.png`, the Brimmer store key frame and the V1c
+entry. Review only, nothing edited. Measured: median grey of lit pixels is 176 for the healer
+and 111 for the Brimmer store; the healer's 75th percentile is 203, so three quarters of the
+frame sits in the top fifth of the range.
+
+**Verdict: good shapes, wrong value.** The set reads as one grown elf house (ribs, willow, leaf
+motifs, lens windows) and the pieces are well drawn, but the frame is washed out. Agreed on the
+coordinator's two points: the floor is the whole problem (one pale tone over about 60 percent of
+the picture, with cream furniture on it), and the blue-grey stone hearth is the coldest, darkest
+thing in the room and reads as a different building. The outside is deep green leaf, warm timber
+door, mid silver; the inside has almost none of that green weight, so it does not read as the
+inside of that house. Scale is fine (human and Brimmer sit well against beds, counter and
+shelves). Light from the top left holds on shelves and beds. Floor grain is now calm and uneven
+enough. Willow screens, bed quilt, counter doors and the kitchen strip are clear shapes.
+
+1. **Must: floor two steps darker and a half step warmer.** Move the board body from `cream` 3
+   to `cream` 2 (lit row 3, seams 1), keep grain; target median grey near 140. This restores
+   the room for the built-ins, which then stand off it without needing a heavy outline.
+2. **Must: built-in bodies off the floor by tone, not outline.** After fix 1, keep counter, bed,
+   shelf frames at `cream` 3 to 4 so they read lighter than the floor, as the Brimmer pieces read
+   darker than theirs; the frames now merge with the boards at 3x (shelf bottoms, counter doors).
+3. **Must: warm the hearth.** Stone is cold blue-grey; shift its ramp to `stone` warm steps (or
+   `silver` 2 to 4 with a timber lintel), lit left edge, keep the fire as the warm accent; add a
+   timber mantel row on top so it joins the cream pieces.
+4. **Must: carry the outside's green and timber inside.** The leaf-rug, plants and sage quilt are
+   the only green. Add a 1 px dark `needle` vine run on the rib faces (not only `face-vine`
+   cells), darken the dado band to `timber`, and give the wall faces `silver` 2 to 3 so walls
+   are darker than the floor again (they are within about 20 levels of it now).
+5. **Must: ribs and wall faces.** Ribs are 8 px and fine in the kitchen and waiting room but
+   vanish behind the ward and pantry shelves; in those rooms the wall above the shelves is a
+   sliver, so the arch reads as a bare cap. Drop the arch trim row on runs with shelves, and
+   give those bays a rib every 3 cells at full height above the shelf tops.
+6. **Nice: pantry and ward shelf variety.** Fourteen shelf cases in a row repeat the same three
+   tiers and the same crown leaf; vary crown (leaf, none, bundle, hanging basket), swap two
+   shelf contents per case, and break the continuous dark line between cases with a 1 px gap of
+   wall.
+7. **Nice: ward beds.** Four identical beds; give the pillow shading and quilt stitching two
+   variants (one turned back corner, one sage fold) and a small woven mat under each pair; the
+   ward's reed mat is the largest warm dark patch and works, but is too regular (checker repeat
+   at 3x), break it with two hand placed missing strands and a frayed end.
+8. **Nice: counter and stand.** The counter reads, but its doors are four near copies; vary two
+   bands and move the mortar and herbal to differ in height. The stand and the 4 wide counter are
+   the same cream as the floor; add a lit top lip one step lighter and a 1 px dark shadow row
+   under it.
+9. **Nice: lighting cue.** Add a soft one step darker floor shade under each wall face (2 rows)
+   and one pale lit pool beneath each window, so rooms have depth; the floor is flat now.
+10. **Nice: round tops.** The kitchen and waiting room arches repeat the same radius per bay;
+    vary bay width (2 to 4 cells, already a rule) so adjacent arches differ by 1 cell more often.
+
+Order: fix 1 first, then judge again before 2 to 5, since a darker floor changes what 2 and 5
+need.
+
+### Built: V4d1 (2026-12-15)
+
+The value pass: the V4c must fixes 1 to 5, in order, the key frame judged after fix 1. Existing
+ramps only; `seed.py` stays frozen for tiles (rule code in `render` and `rib` changed).
+
+- **1, floor:** boards, `doorway` and `passage` one ramp step down (body `cream` 2, seams and
+  grain `cream` 1); the lit row is `thatch` 6 for the half step warmer. Judged after this: the
+  built-ins already stood off the floor by tone, so fix 2 stayed small.
+- **2, built-ins:** the `cream` 2 base strip above the dark foot of the counters, shelves, rack
+  and kitchen pieces is lifted to `cream` 3; frames were already `cream` 3 to 4.
+- **3, hearth:** the approved `furniture/elf/grown-hearth-0.png` is not edited. An elf set
+  variant `interiors/elf/hearth-healer.png` (and `-lit`) recolours it to `stone` 1 to 4 (body 2,
+  a lit left edge on each stone) with a cream mantel row across the shoulders (outline, `cream`
+  4 lip, `cream` 3 body, grain marks, dark underside). The key frame uses it through `SETVAR`.
+  The unlit picture's fire is only embers, as approved.
+- **4, walls:** face strips one `silver` step down (body 3, board lines 2, lit 4, cap zone and
+  skirting 2); the woven dado in `timber` 1 to 3. Ribs (rule) one step lighter than before (lit
+  5, body 4, shade 3) so they stand on the darker wall; a 1 px `needle` 1 vine with `needle` 2
+  to 4 leaf pairs winds up every rib, two in three to full height, the rest to a hashed height.
+- **5, shelf runs:** `render` takes `plain(fy, x0, n)`; the key frame marks runs with shelves
+  standing in front. There the arch trim rows are filled with wall boards (`no_trim`), drops
+  are flat and a full height rib stands every 3 cells. `cap-top`, `arcade-sample`,
+  `sample-room` and `set-sheet` re-cut from the rule with the new PNGs.
+- **Measured** (median and 75th percentile grey of the 3x key frame's non void pixels, grey over
+  30, the method that gives the Brimmer store 111): V4b2 187 and 203; V4d1 153 and 176. (V4c
+  quoted 176 for the healer with a slightly different mask; the 75th percentile, 203, agrees.)
+- **Judgement calls:** the median stops at 153, not 140: it sits on the board body, `cream` 2
+  (grey 152), and the next ramp step, `cream` 1, is 102. Reaching 140 needs a darker board mix,
+  which would bring back the two tone patchwork V4b1 removed. Walls (`silver` 3, 141) now sit
+  just under the floor; ribs read lighter than the wall. The `stone` ramp is olive grey rather
+  than warm brown, so the hearth is neutral warm, not hot; the mantel is cream, not `timber`,
+  because this palette's `timber` 3 and 4 are pale grey and the review asked it to join the cream
+  pieces. One look and fix round after fix 1 (the dado top was still light; one step down).
+- **Remains (V4d2):** the nice fixes 6 to 10 (shelf variety, ward beds and mat, counter and stand,
+  lighting cue, arch radii) and the hand draw round; then the owner's look.
+- **Review images (not committed):** `art-source/build/review/v4d1-healer-3x.png`,
+  `v4d1-values.png` (V4b2 and V4d1 at 1.5x; 8x crops of floor, wall face with rib and hearth,
+  before over after).
+
+### Built: V4d2 (2026-12-15)
+
+The nice fixes 6 to 10 and the hand draw round. Existing ramps only; the PNGs in
+`art-source/interiors/elf/` are the source, rule code changed only in `bays` (seed.py) and the
+key frame.
+
+- **6, shelves:** tier contents cycled between the six case pictures (a different shift per tier),
+  so no two neighbours match; crowns vary (leaf, none, tied reed bundle, small planter, single
+  curled leaf); a 1 px column of the tier faces is knocked out so the wall shows as a slit between
+  cases instead of a double dark line (in the PNGs, as the cleaner place). Two ward cases changed
+  to other pictures so the nine cases use all six.
+- **7, ward beds:** new `ward-bed-b.png` (one long pillow, striped sage quilt, fold turned on the
+  other side), used for two of the four beds, added to the set sheet. `reed-mat.png` has six runs
+  of missing strands and a frayed right end.
+- **8, counters:** door bands moved to different rows on each of the four counter pictures, the
+  herbal dish on a small stand so it sits higher than the mortar, a lighter lip row and a shadow
+  row under it.
+- **9, lighting:** the 2 px floor shade under wall faces already exists in `render` (step down
+  within 2 px of a non floor cell, V4a), so it is unchanged; added a pale lit pool under each day
+  window in the key frame (cream or thatch floor pixels one step lighter, dithered edge).
+- **10, arches:** `bays(n, salt)` picks bay widths 2 to 4 cells from a hash of the run, adjacent
+  bays differ where the run allows; shelf runs and short runs unchanged.
+- **Hand round:** the floor boards already carried hand marks; a few nail heads added to
+  `board-a` and `board-d`. No even repeat left worth more marks at 8x.
+- **Measured** (same method as V4d1, 3x frame): median grey 152.6 against 152.6 before, so the
+  value is kept.
+- **Judgement calls:** the kitchen `kcounter` doors (four in a row) were not varied (the fix names
+  the waiting room counter); the mat fray removes its right outline column on some rows; azure
+  quilts were tried and dropped as too bright.
+- **Remains:** the owner's look at `art-source/build/review/v4d2-healer-3x.png` (and
+  `v4d2-hand.png`), then the in-game wiring (V4e: sheet, picker, the ward collision rows 15 to 17
+  that block the bed aisles, the `hearth-healer` variant).
+
+## V5: the dwarf library and built-in lamp light (owner rulings 2026-12-15d)
+
+The library (`library`, 35 by 34; note 86) is the dwarf set's first map. The outside is fine
+dressed stone with a carved lintel and a lamp by the door that stays lit (note 126). Stardew's
+museum was checked in the saved picture (`Stardew_Museum_Interior.png`): warm wood panelling with
+a row of high windows, wood boards in the shelf hall, stone flags at a brick hearth, tile under the
+displays.
+
+1. **Walls: dressed stone, carved.** Pale dressed stone blocks, a carved band along the top, square
+   pilasters every few columns. Considered: a stone base with dark oak above; wood panelling
+   (Stardew).
+2. **Floor: stone flags, a rug in the hall.** Square dressed flags throughout, a woven dwarf rug down
+   the main hall and in the librarian's rooms. Considered: mixed zones (Stardew); dark oak boards.
+3. **Light: brass lamps on the pilasters,** a big hearth in the reading corner, few windows: the
+   lamp makers' showpiece. Considered: high windows (Stardew); hanging lamps over the aisles.
+4. **Built-in lamps light up (all sets).** Every built-in lamp (Brimmer wall and table lamps, the
+   library's pilaster lamps, later sets) swaps to its lit picture at dusk and casts a light pool and
+   halo as a placed lamp does (notes 129, 131). Considered: the lit picture only; a Stardew night
+   check first (not checked).
+
+Packages: **L1** built-in lamp light (a lamp list from each map's built-ins, the lit swap and the
+pool), then **V5a** the library seed and key frame, with the V4 flow after it.
