@@ -933,6 +933,8 @@ SHEET_ROWS = [
     ["counter-left", "counter-mid", "counter-mid-b", "counter-right", "reading-table", "display-case",
      "stand-dwarf"],
     ["kcounter", "ksink", "kstove", "klarder", "pantry-shelf-0", "pantry-shelf-1", "sample-room"],
+    # V5d2: hand composed from the drawn pictures (hand_v5d2.py), not by this seed
+    ["shelf-mixed", "shelf-half", "shelf-door", "stack-candle", "stack-slab", "rug-runner"],
 ]
 NAMES = [n for r in SHEET_ROWS for n in r]
 
