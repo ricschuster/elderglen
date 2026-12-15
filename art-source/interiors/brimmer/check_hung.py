@@ -12,7 +12,10 @@ the front face of a partition end breaks the run) and flags:
         piece column where the vault cap drops below the picture's top (the curve);
     (c) its picture box (opaque pixels) overlapping a standing piece's picture box;
     (d) another hung piece in the same or an adjacent column on the same wall (touching `timber-window` pieces
-        are a window run, W ruling 2, and pass).
+        are a window run, W ruling 2, and pass);
+    (e) a `bface-window` strip cell (a painted window, set by column for the lintel behind a hung window) on a
+        bottom face row with no window hung on it: strips go by column, so a stray shows in every plain room and
+        passage of that column.
 
 Prints one line per flag and a total; exits 1 when there are flags.
 """
@@ -112,6 +115,16 @@ def check(m, data, plan, pics):
             run = name.startswith("timber-window") and oname.startswith("timber-window")  # a window run (ruling 2)
             if j > i and ofoot == foot and ocols[0] <= cols[-1] + 1 and cols[0] <= ocols[-1] + 1 and not run:
                 flags.append(f"{tag} (d) next to {oname} x{ox}")
+    wins = {(c, h[3]) for h in hung if "window" in h[1] for c in h[5]}
+    for key, v in data["cells"].items():
+        f = v.get("face")
+        if not f or f["row"] != 2 or f["cover"]:
+            continue
+        x, y = map(int, key.split(","))
+        if not f["strip"].startswith("bface-"):  # timber faces: `tface-window` is a painted shop window of its own
+            continue
+        if f["strip"] == "bface-window" and (x, y) not in wins:
+            flags.append(f"{m}: x{x} y{y} (e) window strip with no window")
     return flags
 
 
