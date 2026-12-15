@@ -1753,6 +1753,60 @@ then the owner's look (a human and a Brimmer in the review, ground shadows).
 - **Review images (not committed):** `art-source/build/review/v4b2-builtins.png` (8x before
   above, after below), `v4b2-healer-3x.png`.
 
+### Review: V4c (2026-12-15)
+
+Read at 3x (rooms cropped) and 8x against `healer.png`, the Brimmer store key frame and the V1c
+entry. Review only, nothing edited. Measured: median grey of lit pixels is 176 for the healer
+and 111 for the Brimmer store; the healer's 75th percentile is 203, so three quarters of the
+frame sits in the top fifth of the range.
+
+**Verdict: good shapes, wrong value.** The set reads as one grown elf house (ribs, willow, leaf
+motifs, lens windows) and the pieces are well drawn, but the frame is washed out. Agreed on the
+coordinator's two points: the floor is the whole problem (one pale tone over about 60 percent of
+the picture, with cream furniture on it), and the blue-grey stone hearth is the coldest, darkest
+thing in the room and reads as a different building. The outside is deep green leaf, warm timber
+door, mid silver; the inside has almost none of that green weight, so it does not read as the
+inside of that house. Scale is fine (human and Brimmer sit well against beds, counter and
+shelves). Light from the top left holds on shelves and beds. Floor grain is now calm and uneven
+enough. Willow screens, bed quilt, counter doors and the kitchen strip are clear shapes.
+
+1. **Must: floor two steps darker and a half step warmer.** Move the board body from `cream` 3
+   to `cream` 2 (lit row 3, seams 1), keep grain; target median grey near 140. This restores
+   the room for the built-ins, which then stand off it without needing a heavy outline.
+2. **Must: built-in bodies off the floor by tone, not outline.** After fix 1, keep counter, bed,
+   shelf frames at `cream` 3 to 4 so they read lighter than the floor, as the Brimmer pieces read
+   darker than theirs; the frames now merge with the boards at 3x (shelf bottoms, counter doors).
+3. **Must: warm the hearth.** Stone is cold blue-grey; shift its ramp to `stone` warm steps (or
+   `silver` 2 to 4 with a timber lintel), lit left edge, keep the fire as the warm accent; add a
+   timber mantel row on top so it joins the cream pieces.
+4. **Must: carry the outside's green and timber inside.** The leaf-rug, plants and sage quilt are
+   the only green. Add a 1 px dark `needle` vine run on the rib faces (not only `face-vine`
+   cells), darken the dado band to `timber`, and give the wall faces `silver` 2 to 3 so walls
+   are darker than the floor again (they are within about 20 levels of it now).
+5. **Must: ribs and wall faces.** Ribs are 8 px and fine in the kitchen and waiting room but
+   vanish behind the ward and pantry shelves; in those rooms the wall above the shelves is a
+   sliver, so the arch reads as a bare cap. Drop the arch trim row on runs with shelves, and
+   give those bays a rib every 3 cells at full height above the shelf tops.
+6. **Nice: pantry and ward shelf variety.** Fourteen shelf cases in a row repeat the same three
+   tiers and the same crown leaf; vary crown (leaf, none, bundle, hanging basket), swap two
+   shelf contents per case, and break the continuous dark line between cases with a 1 px gap of
+   wall.
+7. **Nice: ward beds.** Four identical beds; give the pillow shading and quilt stitching two
+   variants (one turned back corner, one sage fold) and a small woven mat under each pair; the
+   ward's reed mat is the largest warm dark patch and works, but is too regular (checker repeat
+   at 3x), break it with two hand placed missing strands and a frayed end.
+8. **Nice: counter and stand.** The counter reads, but its doors are four near copies; vary two
+   bands and move the mortar and herbal to differ in height. The stand and the 4 wide counter are
+   the same cream as the floor; add a lit top lip one step lighter and a 1 px dark shadow row
+   under it.
+9. **Nice: lighting cue.** Add a soft one step darker floor shade under each wall face (2 rows)
+   and one pale lit pool beneath each window, so rooms have depth; the floor is flat now.
+10. **Nice: round tops.** The kitchen and waiting room arches repeat the same radius per bay;
+    vary bay width (2 to 4 cells, already a rule) so adjacent arches differ by 1 cell more often.
+
+Order: fix 1 first, then judge again before 2 to 5, since a darker floor changes what 2 and 5
+need.
+
 ## V5: the dwarf library and built-in lamp light (owner rulings 2026-12-15d)
 
 The library (`library`, 35 by 34; note 86) is the dwarf set's first map. The outside is fine
