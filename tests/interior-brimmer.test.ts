@@ -17,6 +17,10 @@ import sheet4848 from "../art/interiors/interior-brimmer-48x48.json";
 import sheet6448 from "../art/interiors/interior-brimmer-64x48.json";
 import sheet4832 from "../art/interiors/interior-brimmer-48x32.json";
 import sheet3264 from "../art/interiors/interior-brimmer-32x64.json";
+import sheet6416 from "../art/interiors/interior-brimmer-64x16.json";
+import sheet6432 from "../art/interiors/interior-brimmer-64x32.json";
+import sheet8032 from "../art/interiors/interior-brimmer-80x32.json";
+import sheet8048 from "../art/interiors/interior-brimmer-80x48.json";
 import { layersAtTier, type TiledMapJson } from "../src/core/map";
 import { composeShell, NO_RIM } from "../src/core/interior-shell";
 import {
@@ -49,6 +53,10 @@ const names = new Set(
     sheet6448,
     sheet4832,
     sheet3264,
+    sheet6416,
+    sheet6432,
+    sheet8032,
+    sheet8048,
   ].flatMap((s) => s.names),
 );
 

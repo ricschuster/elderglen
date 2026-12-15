@@ -750,3 +750,175 @@ after side by side).
   `tests/helpers/interior.ts` and its one wide tile list is in new coordinates (the shop's staff
   aisle as before, plus the stockroom gap by the table, its west edge and the diner's edge strips);
   `townfolk` and `furnitureCorners` use the shifted counter tiles.
+
+### P3 furnishing (owner ruling 2026-12-14: signature pieces only)
+
+Approved by the owner (option "signature pieces only"; considered: a shared set (Stardew, not
+checked) and everything per house). Each house is furnished on its own plan's fixture blocks: the everyday pieces are
+reused, and each house gets its own new signature pieces.
+
+1. **Reuse the approved everyday pieces** (core set, H2 to H5 household pieces, kitchen pieces):
+   beds, bedroom chairs, drawers, shelves, pantry runs, dresser, rugs, lamps, toy crates. No two
+   rooms get the same set in the same order (H4 rule: never two alike side by side).
+2. **Each house's hearth, seating and table are its own** (rule 3), drawn new:
+
+   | House | New pieces |
+   | --- | --- |
+   | Store | Long diner table (4 by 2) and two benches; the small hearth is the core burrow hearth (its only use) |
+   | Smithy | Box bed (panelled, curtain); a brick hearth with a pot crane on the forge wall (4 wide) |
+   | Hatter | Iron work stove (3 wide) in the workroom (hat table, hat bench, dye pots reused); Barnaby's sketching desk with an easel |
+   | Inn | Inglenook hearth (3 wide) with a high backed settle; a scrubbed kitchen table (5 by 2) |
+   | Sawmill | Carved hearth (5 wide, carved mantel); a trestle table (4 by 2) with turned chairs; the stair step and a gallery rail |
+   | Gardener | Low staging bench of potted plants under the north window run (two variants); a small cooking hearth (2 wide) |
+   | Retired | Round pot bellied stove on a round hearth stone (2 by 2) in the parlour middle, armchairs round it |
+   | Young | Window seat with cushions and floor cushions in the shared nook; a cook's range with hanging pans (Thistle) |
+
+3. **Windows stay for the windows step** (outsides first): the gardener's window run is drawn
+   there, the staging bench stands under it now.
+4. **Hearths and lamps unlit** as before; the lit pictures follow with the windows.
+
+Packages, one agent at a time: **P3a** seed the new pieces (about 16; the shape pass follows,
+so no polish); **P3b** shape pass; **P3c** place the shops' households (store, smithy, hatter,
+sawmill); **P3d** place the inn and the three burrows; **P3e** independent review and fixes, as
+often as the reviewer calls for; **P3f** hand draw round on the new pieces; then the owner's look.
+
+### Built: P3a (2026-12-14)
+
+The 21 household signature pieces are seeded (structure pass, no polish) by
+`art-source/interiors/brimmer/seed_signature.py`, in the style of the H2 seeds (oak ramp, set outline, lit
+top and left edges; iron is the silver ramp, brick the terracotta ramp). Pieces: `diner-table-l/r`
+(64x32 halves cut from one drawn 128x32 table, so the boards and apron join seamlessly) and
+`diner-bench-0/1` (64x16, one cushioned, one worn); `box-bed` 32x48, `forge-hearth` 64x48; `work-stove`
+48x48, `sketch-desk` 32x32; `inglenook` 48x48, `settle` 16x32, `kitchen-table` 80x32; `carved-hearth`
+80x48 (oak leaves and a beaver tail, no Stardew motifs), `trestle-table` 64x32, `turned-chair` 16x32;
+`staging-bench-0/1` 32x32, `cook-hearth` 32x48; `round-stove` 32x48; `window-seat` 32x32 (no
+window), `floor-cushion` 16x16, `cook-range` 32x48. `SHAPED` is empty; P3b adds names as the shape pass lands.
+
+- **Packing:** `export.py` `SIGNATURE`, appended after `HOUSEHOLD_SEED`. Checked cell by cell
+  against `HEAD`: no existing cell changed, names only appended. Four new Brimmer sheet sizes: 64x16
+  (benches), 64x32 (diner halves, trestle table), 80x32 (kitchen table) and 80x48 (carved hearth),
+  the way 48x32 and 32x64 were added; no piece was split except the diner table. The sheet JSON
+  files are now Prettier formatted (one name per line), which is why the older small sheets show
+  a formatting diff.
+- **Judgement calls:** the diner table is two 64x32 cells, not a new 128x32 sheet; ramp lengths differ, so the
+  script clamps a shade to the lightest step a ramp has; the cook range's hanging pans are
+  drawn on the rail above the range and leave a clear gap where the wall shows.
+- Review image: `art-source/build/review/p3a-seed.png` (`review_p3a.py`).
+
+### Built: P3b1 (2026-12-14)
+
+Shape pass on 8 of the 21 P3a seeds, redrawn from hand coordinates by
+`art-source/interiors/brimmer/hand_signature.py` (boxes, rows and small sprite maps, no scatter, no random
+numbers), judged at 8x and in a 2x view, two rounds. Sizes kept. The 8 PNGs are the source now: `SHAPED` in
+`seed_signature.py` holds them, even with `--force`. Sheets re-exported; only those 8 cells changed (checked
+cell by cell against `HEAD`). Review: `art-source/build/review/p3b1-before-after.png` (`review_p3b1.py`).
+
+- **Iron** is now blackened: `silver` 0 body, `void` shade, `silver` 1 and 2 only on lit edges.
+- **work-stove:** a cast iron box stove on legs with a stove pipe and collar, a fire door with an unlit
+  glow slot, a damper dial, two flat irons on the top plate, on a stone pad.
+- **cook-range:** a black iron range set in a brick surround, hob lids, an oven door with a brass knob, an
+  ash drawer; the pan and ladle rail is bracketed to the brick.
+- **round-stove:** a pot bellied stove on three feet with a door, a neck and a pipe; the round hearth stone is
+  kept from P3a.
+- **forge-hearth:** the tiled roof is gone: a sooty brick chimney breast rises straight up to a mantel
+  shelf (crock, candlestick); dark iron pot crane and kettle.
+- **inglenook:** a deeper opening (soot back, shaded side reveals, an oak seat at each side), an iron bread
+  oven door in the right jamb, a dark iron pot on a chain.
+- **carved-hearth:** the frieze is a sunk panel with a carved leaf trail either side and a scaled beaver tail
+  in the middle, done as lit and shaded shapes.
+- **cook-hearth, box-bed:** joins, outline and depth; the cook hearth has a stone stack, a mantel ledge and a
+  roast on a spit inside the opening; the box bed has finials, a raised back panel, a quilt with a turned
+  sheet, a gathered curtain with rings and two raised drawer panels.
+- **Judgement call:** the hearth logs keep the P3a log shape (cold, a few dull embers) in all five hearths.
+
+### Built: P3b2 (2026-12-14)
+
+Shape pass on the other 13 P3a seeds, added to `hand_signature.py` (hand placed boxes, rows and small
+sprite maps, no scatter, no random numbers), judged at 8x and in a 2x view, one fix round. Sizes kept. All 21
+signature PNGs are now the source: `SHAPED` in `seed_signature.py` holds all of them. Sheets re-exported; only
+those 13 cells changed (checked cell by cell against `HEAD`). Review:
+`art-source/build/review/p3b2-before-after.png` (`review_p3b2.py`), with the two diner halves and their
+benches composed as one set.
+
+- **Tables** (diner halves, kitchen, trestle) now show the top surface as the main mass: lengthwise planks
+  with seams, butt joins and grain, a lit near edge, a dark apron and short legs. The diner is drawn as one
+  128x32 picture and split, so the halves join with no seam. Tops carry bowls, a jug and loaves; the kitchen
+  table a cutting board and knife; the trestle table a plane, shavings and a mug on splayed trestle ends.
+- **Benches** show the seat from above with a lit near edge; bench 0 a plump piped cushion, bench 1 worn
+  hollows, a knot and a split. **Settle:** a panelled high back, arms and a seat. **Turned chair:** ball
+  finials, spindle back, seat seen from above, turned front legs.
+- **Window seat:** a built-in cushioned seat (buttoned cushion, a pillow, a throw with a cream fringe line)
+  over three panelled drawers. **Sketch desk:** a slanted top with a sheet and a pencil on the ledge, a drawer,
+  the easel with a small painted canvas. **Staging benches:** four different pots and plants each, a seed
+  tray and a sack below. **Floor cushion:** a round drum with a dimple, button and tassel.
+- **Judgement call:** the throw and the cushion colours stay within the set ramps (azure, cloth, cream).
+
+### Built: P3c (2026-12-14)
+
+The family rooms of the four shop houses are furnished (`maps.<id>.builtins` in
+`src/content/interior-rooms.json`, 148 built-ins added; trade built-ins, markers, exits, gates and fixture cells
+unmoved). Every fixture cell in the family rooms is covered (checked by script: no grey block is left in the
+four maps). Review image: `art-source/build/review/p3c-shops.png` (`brimmer/review_p3c.py`: the family part of
+each map as composed in game at 2x, a human and a Brimmer on the ground shadow in the store diner).
+
+- **Store:** Odette and Dorrie's bedroom: `quilt-bed-0`, `drawers` and `bookcase-0` on the shelf block, a
+  `guest-cabinet` on the 2 by 2 block, rug and lamp. Fitch's room: `quilt-bed-1`, `favour-shelf-0`, `dresser`,
+  rug and lamp. Stockroom: two pantry shelf runs (never two alike side by side), a packing table of the
+  counter pieces, `crates` and `drawers`, two lamps. Diner: `diner-table-l/r` on the 8 by 2 block,
+  `diner-bench-0/1` mixed on the rows above and below (0,1 over 1,0), core `burrow-hearth-0` with a plant (its only
+  use), a hearth rug, an armchair and a bookcase on the east strips, a kitchen run with pantry shelf, sink,
+  range and larder.
+- **Smithy:** `box-bed` in the alcove with `drawers` on the row block; `forge-hearth` on the 4 wide block,
+  armchairs on the two seat cells at its ends (listed after the hearth, so they stand in front of its jambs), a rug
+  in front; the table block is a plank table of counter pieces with a chair at each end; kitchen run, a pantry
+  run of four different shelves and a `dresser`.
+- **Hatter:** workroom: `work-stove` on the hearth block, `hat-bench` on the seat cells, `hat-table`, `dye-pots`
+  and a pantry shelf on the workbench block, `hat-display-0/1` on the display block, a shelf run on the north wall.
+  Hall: no fixtures. Cordelia: `quilt-bed-1`, `favour-shelf-0`, `drawers`, braided rug. Kitchen: run of larder,
+  counters, sink, range and two pantry shelves; the 3 by 2 table block is the kitchen `island` pieces. Barnaby:
+  `sketch-desk` with a chair as its stool, two bookcases, `quilt-bed-1`, `dresser` on the 2 by 2 block.
+- **Sawmill:** hall: `carved-hearth` on the 5 wide block, four armchairs (three variants, none alike side by
+  side) on the seat cells in front, one braided rug under them, `trestle-table` with a `turned-chair` at each end,
+  a six cell pantry shelf run, kitchen run, `dresser` on the 2 by 2 block. Tilda and Rufus: `quilt-bed-1`,
+  `favour-shelf-0`, `dresser`. Wren: `quilt-bed-1`, two bookcases, `toy-crate`. Gallery: `sun-display` and
+  `favour-shelf-0` on the two display blocks; the step is drawn by the step entry, so no extra piece.
+- **Rule 3:** hearth, seating and rug differ per house: store core burrow hearth, plain bench seating and
+  `burrow-rug-0`; smithy brick forge hearth, two armchairs and a chair pair, `burrow-rug-0`; hatter iron stove
+  and one bench, `burrow-rug-0` in the workroom; sawmill carved hearth, four armchairs, `braided-rug-0`.
+- **Judgement calls:** no 3 by 2 table piece exists, so the stockroom and smithy tables are counter pieces and the
+  hatter kitchen table is the island; a table or hearth block with a tall picture on a bottom wall row (smithy,
+  hatter workroom) rises over the floor rows above it, as the other houses do. The smithy armchairs overlap the
+  forge hearth jambs by one row. Lamps are wall lamps lifted 10 px on the wall row above each room.
+
+### Built: P3d (2026-12-14)
+
+The family rooms of the inn and the three burrows are furnished (`maps.<id>.builtins` in
+`src/content/interior-rooms.json`; markers, exits, gates and fixture cells unmoved; the inn's tap room, guest wing
+and courier's room keep their built-ins). Every fixture cell in these rooms is covered (checked by script from the
+plan drafts and the map cells: no grey block is left). Review image:
+`art-source/build/review/p3d-inn-burrows.png` (`brimmer/review_p3d.py`: the family part of each map as composed in
+game at 2x, a human and a Brimmer on the ground shadow in the retired parlour).
+
+- **Inn:** pantry shelf run of seven (1,0,2,1,2,0,1) and `crates`; kitchen hub: run of larder, counter, sink,
+  counter and range, `inglenook` on the 3 wide hearth block, `settle` on the seat cells either side of the rug, the
+  5 by 2 `kitchen-table` with a counter run behind its third row and two core chairs a side. Pim's nook: `quilt-bed-1`,
+  `bookcase-1`, lamp. Hattie and Podge: `quilt-bed-0`, `dresser` with a `bookcase-0`, `drawers`, lamp.
+- **Gardener:** bedroom `quilt-bed-1`, `favour-shelf-0`, `drawers`. Kitchen: run of four, `cook-hearth` on the 2 wide
+  block, `round-table-0` with two chairs. Garden room: `staging-bench-0/1` alternating along the north run (six),
+  two potting benches, a `sun-display`, a `sun-shelf` with a planter on the east column, one `garden-shed`.
+- **Retired:** kitchen run and three pantry shelves, island pieces on the table block; pantry shelf run and column,
+  `dresser`; parlour `round-stove` with `armchair-0/1/2` on the ring of seat cells, `favour-shelf-0` and two
+  bookcases; Hester and Walter `quilt-bed-0`, `favour-shelf-0`, `drawers`; Toby `quilt-bed-1`, `round-burrow-table-0`,
+  `toy-crate`; sunroom `sun-display`, a sun shelf at each end of the south wall with a planter, two chairs.
+- **Young:** kitchen run with `cook-range` (2 wide), counter pieces on the table block, pantry shelves on the west
+  column; Linnet `quilt-bed-1`, `round-burrow-table-0`, `dresser`; nook `window-seat`, four `floor-cushion`, a
+  `favour-shelf-0` and `bookcase-1` run, no living room set; Thistle `quilt-bed-1`, `favour-shelf-0`, `drawers`.
+- **Rugs** (the rug cells of each map are the truth): inn kitchen `burrow-rug-0`, Pim `burrow-rug-1` (fits 2 by 3),
+  parents `braided-rug-0`; gardener `burrow-rug-0`, `braided-rug-0`, `burrow-rug-1`; retired parlour `burrow-rug-1`,
+  Hester `braided-rug-0`, Toby and sunroom `burrow-rug-0` (the one repeat: three rug pieces, four rooms); young
+  `braided-rug-0`, `burrow-rug-1`, `burrow-rug-0`. No rug repeats within the inn, gardener or young burrow.
+- **Rule 3:** inn inglenook and settles; gardener cook hearth and round table; retired round stove and armchair ring;
+  young cook range, window seat and floor cushions.
+- **Judgement calls:** the kitchen table block is 5 by 3, so counters stand behind the table as a worktop edge; the
+  inn's 2 wide passage north of the kitchen got no plant or lamp; 1 by 3 columns are two overlapping 16 by 32 pieces;
+  2 by 1 desk blocks take a round table or drawers; lamps stand on wall rows above free floor cells.
