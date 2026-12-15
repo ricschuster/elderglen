@@ -80,6 +80,53 @@
         "bcap-right": ["b", 8, 5],
         "bcap-bottom": ["b", 4, 8]
       }
+    },
+    "elf": {
+      "prefix": "int-elf-",
+      "lamps": {
+        "elf-wall-lamp-0": "elf-wall-lamp",
+        "moonpetal-lamp-0": "moonpetal-lamp",
+        "hearth-healer": "grown-hearth"
+      },
+      "looks": {
+        "e": {
+          "face": "face",
+          "floor": "board",
+          "floorMix": "weighted",
+          "weights": ["a", "b", "c", "a", "b", "c", "d"],
+          "rim": 0,
+          "arcade": {
+            "drop": 12,
+            "shift": 13,
+            "bay": 3,
+            "shelves": ["herb-shelf", "remedy-shelf", "linen-shelf"]
+          }
+        }
+      },
+      "blocks": ["a", "b", "c", "d"],
+      "samples": {
+        "e": [
+          "..........",
+          ".WWWWWWWW.",
+          ".WWWWWWWW.",
+          ".WWWWWWWW.",
+          ".WWWWWWWW.",
+          ".WFFFFFFW.",
+          ".WFFFFFFW.",
+          ".WWWWWWWW.",
+          ".........."
+        ]
+      },
+      "named": {
+        "cap-top": ["e", 3, 2],
+        "cap-left": ["e", 1, 5],
+        "cap-right": ["e", 8, 5],
+        "cap-bottom": ["e", 3, 7],
+        "corner-out-tl": ["e", 1, 2],
+        "corner-out-tr": ["e", 8, 2],
+        "corner-out-bl": ["e", 1, 7],
+        "corner-out-br": ["e", 8, 7]
+      }
     }
   },
   "maps": {
@@ -1105,6 +1152,100 @@
         ["drawers", 21, 17],
         ["burrow-rug-0", 18, 17],
         ["brimmer-wall-lamp-0", 20, 11, 10]
+      ]
+    },
+    "healer": {
+      "set": "elf",
+      "rooms": [
+        {
+          "name": "healer",
+          "rect": [0, 0, 21, 28],
+          "look": "e"
+        }
+      ],
+      "passages": [],
+      "steps": [],
+      "strips": {
+        "e": {
+          "1": "vine",
+          "6": "patch",
+          "10": "vine",
+          "14": "patch",
+          "18": "vine",
+          "20": "vine"
+        }
+      },
+      "builtins": [
+        ["reed-mat", 15, 22],
+        ["reed-runner", 4, 23],
+        ["leaf-rug-0", 15, 9],
+        ["leaf-rug-0", 4.5, 15],
+        ["window", 9, 9, 6],
+        ["window", 10, 9, 6],
+        ["window", 16, 4, 6],
+        ["window", 10, 18, 6],
+        ["window", 1, 18, 6],
+        ["window", 2, 2, 12],
+        ["elf-wall-lamp-0", 12, 4, 8],
+        ["elf-wall-lamp-0", 8, 9, 8],
+        ["bark-painting-0", 18, 4, 8],
+        ["woven-screen-window-0", 3, 9, 8],
+        ["kcounter", 1, 3],
+        ["ksink", 2, 3],
+        ["kcounter", 3, 3],
+        ["kstove", 4, 3],
+        ["kcounter", 5, 3],
+        ["kcounter", 6, 3],
+        ["klarder", 7, 3],
+        ["herb-shelf-0", 9, 3],
+        ["herb-shelf-1", 10, 3],
+        ["herb-shelf-2", 11, 3],
+        ["herb-rack", 11, 4],
+        ["herb-rack", 11, 5],
+        ["curved-shelf-0", 17, 5],
+        ["moonpetal-lamp-0", 15, 5],
+        ["herb-rack", 11, 6],
+        ["curved-table-0", 1, 6],
+        ["grown-chair-0", 3, 6],
+        ["grown-bed-0", 13, 6],
+        ["potted-fern-0", 18, 10],
+        ["hearth-healer", 5.5, 10],
+        ["potted-fern-0", 2, 10],
+        ["moonpetal-lamp-0", 9, 10],
+        ["window-bench-0", 3, 13],
+        ["window-bench-0", 5, 13],
+        ["curved-table-0", 8, 13],
+        ["linen-shelf", 12, 15],
+        ["remedy-shelf-1", 13, 15],
+        ["herb-shelf-0", 14, 15],
+        ["herb-shelf-1", 15, 15],
+        ["remedy-shelf-0", 16, 15],
+        ["remedy-shelf-1", 17, 15],
+        ["herb-shelf-2", 18, 15],
+        ["remedy-shelf-0", 19, 15],
+        ["linen-shelf", 20, 15],
+        ["living-vine-0", 10, 15],
+        ["ward-bed", 13, 17],
+        ["ward-bed-b", 19, 17],
+        ["willow-screen", 17, 17],
+        ["remedy-shelf-0", 2, 19],
+        ["herb-shelf-1", 3, 19],
+        ["remedy-shelf-1", 4, 19],
+        ["linen-shelf", 5, 19],
+        ["remedy-shelf-0", 6, 19],
+        ["herb-shelf-2", 7, 19],
+        ["counter-left", 3, 21],
+        ["counter-mid", 4, 21],
+        ["counter-mid-b", 5, 21],
+        ["counter-right", 6, 21],
+        ["plant-stand", 9, 22],
+        ["ward-bed-b", 13, 24],
+        ["ward-bed", 19, 24],
+        ["willow-screen", 17, 24],
+        ["stand-elf", 3, 24],
+        ["window-bench-0", 1, 24],
+        ["window-bench-0", 8, 24],
+        ["potted-fern-0", 4, 24]
       ]
     }
   }

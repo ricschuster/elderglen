@@ -1,0 +1,25 @@
+{
+  "cell": [16, 32],
+  "names": [
+    "int-elf-counter-left",
+    "int-elf-counter-mid",
+    "int-elf-counter-mid-b",
+    "int-elf-counter-right",
+    "int-elf-herb-rack",
+    "int-elf-kcounter",
+    "int-elf-ksink",
+    "int-elf-kstove",
+    "int-elf-stand-elf",
+    "int-elf-window",
+    "int-elf-window-night",
+    "int-elf-grown-chair-0",
+    "int-elf-moonpetal-lamp-0",
+    "int-elf-moonpetal-lamp-0-lit",
+    "int-elf-potted-fern-0",
+    "int-elf-living-vine-0",
+    "int-elf-elf-wall-lamp-0",
+    "int-elf-elf-wall-lamp-0-lit",
+    "int-elf-bark-painting-0",
+    "int-elf-woven-screen-window-0"
+  ]
+}
