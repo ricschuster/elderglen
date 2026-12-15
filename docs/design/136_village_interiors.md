@@ -2284,3 +2284,26 @@ The healer in game, in the elf set (rulings 1 to 4 unchanged).
   always lit indoors as a built-in lamp, not by hand; the key frame's day pools under windows are
   the game's own window patches.
 - **Remains:** the owner's look at `art-source/build/review/v4e-healer-game.png`; V5e (library).
+
+### Built: V5e (2026-12-15)
+
+The library in game, in the dwarf set (rulings 1 to 4 and the V5d2 art unchanged).
+
+- **Sheet:** `export.py` `dwarf()` packs the frozen `dwarf/*.png` as `int-dwarf-*`: `interior-dwarf-16x16`
+  (face rows, `<face>-dn-<row>`, flag ninths, doorway, passage, eight named rim pieces, `rim`, `void`)
+  and 13 sheets by size (lamps, cases, stacks, hearths, rugs, runner, counter, display, table, kitchen,
+  stand, the core set pieces the key frame places). No picture changed.
+- **Picker:** a `dwarf` set (look `d`, weighted flags) and a `library` plan, built-ins in the key
+  frame's draw order (rugs, wall pieces, standing pieces by foot, 13 pilaster lamps last), `HALLW`,
+  `STACK22`, `STACK26` as placed. `interior-rooms.ts` ports the pilasters (`pilastersOf`) as rim
+  swatch columns; the shade they throw is drawn from `-dn-` cells (the face one ramp step down).
+  `tests/interior-dwarf.test.ts`: all 730 rule cells equal the key frame
+  (`dwarf/rims_fixture.py`), the lamps sit on its pilasters.
+- **Marks:** floor specks and cracks are baked in the flag cells and come through. The dusk gold wash
+  is not drawn (per pixel ramp swaps at night would be a new system); the L1 pool and halo stand in.
+- **Lamps:** `lamp`, `dwarf-wall-lamp-0` radius 2, `forge-lamp-0` 6, both hearths `stone-hearth-screen` 4.
+- **Collision:** the nook hearth, bedroom shelf, forge lamp and two moss plants were walk through; now
+  blocked, with the 1 wide pockets in front of the shelf and east plant. Doors, markers and the counter
+  stay reachable, no narrow aisle.
+- **Look:** `art-source/build/review/v5e-library-game.png`. Judgement calls: lamps lit by day indoors
+  (built-in lamp rule); chairs at half tiles beside tables stay walk through.

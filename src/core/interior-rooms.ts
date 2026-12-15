@@ -17,7 +17,8 @@ import {
  * pixels, the barrel vault on a burrow face (`vault`, `drop`) and the rounded burrow corners
  * (a disk opening of the rooms, `R_ROUND`). The elf set (note 136 V4e) adds its own rule, the
  * arcade of `art-source/interiors/elf/seed.py` `render`: each face run cut into bays, the face's
- * top curving down to a grown rib on every bay edge (`arcadeOf`). Free of Phaser and the DOM; the painter is
+ * top curving down to a grown rib on every bay edge (`arcadeOf`); the dwarf set (V5e) its pilasters of
+ * `art-source/interiors/dwarf/seed.py` (`pilastersOf`). Free of Phaser and the DOM; the painter is
  * `src/scenes/art-interiors.ts`, the tables are `src/content/interior-rooms.json`.
  */
 
