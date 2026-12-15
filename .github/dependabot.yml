@@ -16,9 +16,18 @@ updates:
     commit-message:
       prefix: chore
     groups:
+      # Capacitor packages move together: core and the android and cli tools must share a major.
+      capacitor:
+        patterns:
+          - '@capacitor/*'
       dev-dependencies:
         dependency-type: development
+        exclude-patterns:
+          - '@capacitor/*'
     ignore:
       # typescript-eslint does not yet accept TypeScript 7 as a peer.
       - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Capacitor majors need a planned migration (Android Gradle and SDK, a tablet check).
+      - dependency-name: '@capacitor/*'
         update-types: ['version-update:semver-major']
