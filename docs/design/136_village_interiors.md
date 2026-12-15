@@ -1558,3 +1558,21 @@ furniture change.
 For the shape pass: the shade against the chimney (a cream shade, or a smaller one); whether the lamp reads on the shelf
 over the picture board; the lit flame and the spark; the 10 px width against the wall lamp's; the inn drawers (jug,
 cloth, candle and lamp are crowded); and a light pool for built-ins as a follow-up.
+
+### Built: W4b (2026-12-15)
+
+W4b was the shape pass on the table lamp, by hand with `px`, one round. Review: `art-source/build/review/w4b-shape.png`
+(8x, before on top, after below, unlit and lit, and the five bedroom lamp spots at 4x) and the regenerated
+`w4-table-lamp.png` and `w4-bedrooms.png`. `check_hung.py` still reports 0 flags; the 16x16 interior sheet is
+re-exported.
+
+- **Shade against chimney:** the brass shade stays (it reads against the cream chimney on the shelf board, the
+  desk, the drawers and the table). The chimney's top row under the shade rim is now shaded (cream 2, 1; wall 4, 3
+  lit), so the shade casts a soft shadow on the glass and the two parts separate.
+- **Lit flame and spark:** the spark sat on the shade's top outline and broke the dome; the outline is restored and
+  the spark is one pixel above the shade (row 0). The flame gets a one pixel tip above its 2x2 body. Unlit and lit
+  differ only in the chimney glass, the flame and the spark (checked).
+- **Width:** 10 px wide like the wall lamp's shade; kept.
+- **Placements:** the lamp reads on the favour shelf over its picture board; on the inn drawers the jug, cloth and
+  lamp stay readable, so x38 is unchanged.
+- **What remains:** the independent review and the hand draw round (W4c), and the built-in light pool follow-up.
