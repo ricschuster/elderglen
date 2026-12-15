@@ -714,3 +714,39 @@ the tap room, before (the commit before P2c) and after side by side).
   (the P1 draft is 42 by 32), now pinned to that; the inn left the V0 row table in
   `tests/helpers/interior.ts` and its one wide tile list is in new coordinates (the draft's kitchen
   edge strips beside the table and hearth, pantry corners, Pim's nook and the parents' bed ends).
+
+### Built: P2d (2026-12-14)
+
+The general store plan is a game map. Review image: `art-source/build/review/p2d-store.png`
+(`brimmer/review_p2d.py`: the store at 2x, and the approved shop part before (commit 849584ec) and
+after side by side).
+
+- **Map:** `tmj-to-map.mjs general-store-v2=general-store`, one row at the top, rows inserted where a
+  wall was boxed in (numbering at that step): 22+1 (the shop's top wall under the stockroom) and 10+2
+  (the diner's top wall under the parents' room), then `grow-top-walls.mjs`. Size 36 by 41 (was 31 by
+  34). `general-store.tmj` (the template) is untouched. The door exit is one tile again (the draft's
+  second door cell is wall). The shop part moved by (-2, +7).
+- **Approved parts (rule 4):** every ground, fixture and collision cell of the shop, bay and door
+  passage equals the old map after the offset (checked cell by cell), except two wall cells at the
+  corner beside the new rooms. The human corner (the stand and its shelf and crates) is in the old map
+  but not in the draft, so its five fixture and collision cells were carried by hand, with the
+  `furn-stand` service (kind `furn-stand-human`). Services `shop`, `shop-2` and their kinds, 33 trade
+  `builtins` (those inside the old shop rects, plus the human corner's shelf and plant), the timber
+  strips (moved 2 columns) and the passage with its step are carried. Rendered, the shop part differs
+  only in the plank block hash (it depends on the column and row of a 3 by 3 group, so any shift
+  changes which block lands where), as at P2b.
+- **Family part:** stockroom (household set, plaster, a step from the timber passage), Fitch's room
+  (`wallpaper-daisy`, `floor-checker`, as before), the kitchen-diner (household set) and Odette and
+  Dorrie's bedroom (`wallpaper-sprig`, `floor-rush`, as before). No living room. Household built-ins
+  dropped (P3). Gates keep their ids (`parents`, `child`); `interior-plans.ts` has the new plan.
+- **Marks:** all names kept. `bed-parents` split into `bed-odette` (31,5) and `bed-dorrie` (33,5),
+  south of the bed, the names `villagers.json` uses. `door-kitchen-1/2` sit on the stockroom to diner
+  opening. The `stage` layer (heart events) is carried: shop marks and the four paths shifted by the
+  offset, `back` re-placed in Fitch's room (4,19). `orders.json` has no store place; no coordinate in
+  `src/content` named a store tile.
+- **Tests:** pinned sizes (`hearthwell-interiors`, `general-store`); `interior-brimmer` compares the
+  key frame rims for the shop part only (old cells to new by the offset, five edge cells skipped) and
+  has the coverings and plank checks in new coordinates; the store left the V0 table in
+  `tests/helpers/interior.ts` and its one wide tile list is in new coordinates (the shop's staff
+  aisle as before, plus the stockroom gap by the table, its west edge and the diner's edge strips);
+  `townfolk` and `furnitureCorners` use the shifted counter tiles.
