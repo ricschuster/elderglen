@@ -957,3 +957,28 @@ game at 2x, a human and a Brimmer on the ground shadow in the retired parlour).
   - **Second round:** the first look at the smithy found the armchairs floating either side of an uncovered rug and
     one half hidden by the other; a second placement pass fixed it; the hatter and young rug colours were changed
     after the second look (green on green).
+- **P3e2 second review (2026-12-14):** a fresh look (Opus) at all eight houses at 2x in game, after the first P3e
+  round; `brimmer/review_p3e.py` rerun (no uncovered fixture cell in any map). Placement only, no new pictures;
+  markers, exits, gates and fixture cells unmoved. The chair pictures have three views (front, a side facing west,
+  a back facing north) and no mirror, so a seat east of a group can face it and a seat west of it cannot.
+  - **Findings, ranked:** (1) sawmill hall: four armchairs shoulder to shoulder facing south, backs to the carved
+    hearth, a row off it over the rug's top edge; (2) inn kitchen: the rug and both settles floated mid-floor away
+    from the inglenook, and a counter run behind the kitchen table read as a low wall; (3) smithy: the east
+    armchair showed its back to the forge hearth (it faced north, the hearth is south); (4) retired sunroom: a side
+    chair and a back chair side by side facing nowhere; (5) young nook: the rug sat apart from the window seat and
+    cushions; (6) gardener garden room: a rug floating mid-room; (7) inn: the braided rug in kitchen and bedroom in
+    one view.
+  - **Fixed:** (1) the braided rug meets the hearth; a back-view armchair and a small chair face the fire from the
+    rug, a side armchair faces in from the east, a plant at the west jamb; (2) the braided rug lies before the
+    inglenook, the settle at its west side, a side armchair at the east wall facing in (the signature asks for one
+    settle); the counter run became a bench on the table's north side, a toy crate (Pim) and a plant take the
+    corners, the end chairs face the table; (3) a side armchair facing the rug; (4) an armchair with a chair turned
+    to it; (5) the rug under the window seat beside the cushions; (6) a green work mat before the potting benches;
+    (7) the bedroom takes the round rug.
+  - **Left, and why:** the west seat of every hearth group faces south or north, as there is no east-facing chair;
+    an east-facing armchair and chair (or a mirror flag on built-ins) is a P3f item. The settle reads as a single
+    high-backed chair; a two-wide settle picture is a P3f item. The bench at the inn table is the store's plain
+    diner bench (four wide, so a toy crate fills the fifth cell); a five-wide bench would be cleaner. Hatter kitchen
+    island (a stall) and the counter-piece tables in the smithy, stockroom and young kitchen still want a 3 by 2
+    table (first round). The hatter workroom rug lies in the aisle between the bench and the hat table; kept, it is
+    the work floor.
