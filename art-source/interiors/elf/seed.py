@@ -181,24 +181,39 @@ def arch_strip(strip, drops):
 
 def rib(face_px, c0, ribs, drops, top_row):
     """Draw the ribs (absolute px columns of bay edges) on a face run picture (48 rows).
-    A grown rib: round, lit on the left and shaded on the right, a knot or two, a root flare."""
+    A grown rib: round, lit on the left and shaded on the right, a knot or two, a root flare.
+    V4d1: one step lighter than the walls (which went one step down), and a dark needle vine
+    climbs each rib face from the foot to a hashed height (the outside's green, review fix 4)."""
     w = face_px.shape[1]
     for b in ribs:
         kn = [(10 + (b * 7) % 9), (24 + (b * 5) % 8)]  # knot rows, per rib
         for y in range(top_row, 47):
             flare = 2 if y >= 44 else 1 if y >= 41 else 0  # a root flare that spreads at the foot
-            cols = [O, S(4)] + [S(3)] * (1 + flare) + [S(2)] * (1 + flare) + [S(2), S(1), O]
-            if flare:
-                cols[1] = S(4)
+            cols = [O, S(5)] + [S(4)] * (1 + flare) + [S(3)] * (1 + flare) + [S(3), S(2), O]
             for i, col in enumerate(cols):
                 x = b - 4 - flare + i - c0
                 if 0 <= x < w and y >= drops[x] + 8:
                     face_px[y, x] = col
-        for ky in kn:  # a small knot: a dark eye in a lit ring
-            for dy, dx, col in ((0, 0, S(1)), (0, 1, S(1)), (1, 0, S(2)), (-1, 0, S(2)), (1, 1, S(2)), (-1, 1, S(2))):
+        for ky in kn:  # a small knot: a dark eye in a ring
+            for dy, dx, col in ((0, 0, S(2)), (0, 1, S(2)), (1, 0, S(3)), (-1, 0, S(3)), (1, 1, S(3)), (-1, 1, S(3))):
                 x, y = b - 2 + dx - c0, ky + dy
                 if 0 <= x < w and y >= drops[min(max(x, 0), w - 1)] + 10:
                     face_px[y, x] = col
+        h = (b * 2654435761) & 0xFFFF
+        vtop = top_row + 2 if h % 3 else 18 + h % 12  # two in three climb the full height
+        side = 1 if h & 4 else -1
+        for y in range(46, vtop - 1, -1):  # the vine: 1 px dark needle, winding over the rib face
+            x = b - 1 + int(round(1.2 * np.sin((y + h % 7) / 3.1))) - c0
+            if not (0 <= x < w) or y < drops[x] + 9:
+                continue
+            face_px[y, x] = N(1)
+            if y % 6 == h % 6 and y < 44:  # a leaf pair, sides alternating
+                side = -side
+                for dx, col in ((side, N(3)), (2 * side, N(4))):
+                    if 0 <= x + dx < w:
+                        face_px[y - 1, x + dx] = col
+                if 0 <= x + side < w:
+                    face_px[y, x + side] = N(2)
     return face_px
 
 
