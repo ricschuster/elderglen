@@ -1428,3 +1428,22 @@ Judgement calls:
 
 What remains: W3 in game (the day patch and the night swap for built-in windows, `farm-draw.ts` `windowLight`), then
 the owner's look.
+
+### Built: W3 (2026-12-15)
+
+Village window built-ins get the farm house window's day patch and a night glass. No ruling changed.
+
+- **Pure helpers** in `src/core/interior-rooms.ts`: `windowBuiltins(plan)` (names holding `window`, not `seat`) and
+  `windowPatchRect(window, picWidth, ts)` (the window's width, two tiles deep, from the lower edge of the foot row).
+  Tests: `tests/interior-windows.test.ts`.
+- **Scene:** `drawRoomWindows` in `src/scenes/farm-draw.ts`, called from `drawGround` after the decor. Per window it
+  adds the additive `window-patch` image to `farm.windowPatches` (the existing per-frame alpha drives it) and the
+  `int-brimmer-<name>-night` picture exactly over the painted window into the new `farm.windowNights`. The existing loop
+  in `FarmScene.ts` sets its alpha to `1 - windowLight(...)`, so the glass darkens as the patch fades.
+- **Judgement calls:** the list comes from the plan, not from the painted layer, so a window whose foot cell no layer
+  owns would still get a patch (none does today). Both images sit at `DEPTH.decal + 0.5` and `+ 0.4`, under standing
+  things. The night picture is a plain overlay, so it is also covered by the dark map at night, as the painted glass was.
+  The patch keeps the farm house's rain dimming.
+- **Look:** `scripts/playtest/w3-look.mjs` writes `art-source/build/review/w3-day-night.png` (smithy, 10:00 and 22:00
+  winter; the patches show under the two round windows by day).
+- **Remains:** the owner's look at the patch strength and the night glass against the dark map, on all eight houses.
