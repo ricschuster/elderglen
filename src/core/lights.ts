@@ -1,6 +1,7 @@
 import { isFarmMap } from "./farmtypes";
 import { canStand, furnitureById, glowTile, isHearth } from "./furniture";
 import { isHouseMap } from "./house";
+import { lampBuiltins, roomsOf } from "./interior-rooms";
 import type { Outcome } from "./actions";
 import { isClear } from "./actions";
 import type { FarmMap } from "./map";
@@ -163,6 +164,20 @@ export function lightLayer(
       if (hearth ? p.lit === true : darkOutdoors)
         out.push({ ...glowTile(p), radius, onlyAtNight: !hearth });
     }
+  const rooms = darkOutdoors ? roomsOf(mapId) : undefined;
+  if (rooms)
+    // Built-in lamps light themselves at dusk, centred where a wall piece hangs (note 136 V5).
+    for (const l of lampBuiltins(
+      rooms.plan,
+      rooms.set,
+      (id) => furnitureById(id)?.light,
+    ))
+      out.push({
+        x: l.x,
+        y: l.foot - l.lift / 16,
+        radius: l.radius,
+        onlyAtNight: true,
+      });
   const ring = g.equipment.lightRadius();
   if (at && ring > 0)
     out.push({

@@ -1901,3 +1901,348 @@ displays.
 
 Packages: **L1** built-in lamp light (a lamp list from each map's built-ins, the lit swap and the
 pool), then **V5a** the library seed and key frame, with the V4 flow after it.
+
+### Built: V5a (2026-12-15)
+
+- **Files:** `art-source/interiors/dwarf/seed.py` (FROZEN = False; V5b follows) writes 53 PNGs and
+  `set-sheet.png` into `art-source/interiors/dwarf/` (no overwrite without `--force`);
+  `keyframe_library.py` draws the whole `library.json` (35 by 34) and writes
+  `art-source/build/review/v5a-library-3x.png`, a dusk variant `v5a-library-dusk-3x.png` and
+  `v5a-set-8x.png` (not committed).
+- **Shell:** `face-plain-0`, `-1`, `-carved` (a carved roundel with a lamp rune): pale dressed
+  stone in four staggered courses with lit top arrises, a carved band along the top (a running
+  key, ruling 1), a dark plinth. The square pilasters are a rule in `render`: each face run is
+  cut into bays of about 3 cells, and an 8 px pilaster with a capital under the band, a sunk
+  panel shaft and a stepped base stands on every bay edge and room corner (`pilaster-sample`).
+  `render` returns the pilaster positions. Square rooms with a warm stone bevel rim (`cap-*`,
+  `corner-out-*`).
+- **Floors:** `flag-a` to `-d`, square dressed flags one a cell, mostly warm grey `wool` 3 with a
+  few `stone` and pale flags, lit top left arrises, specks and a rare hairline crack. The woven
+  dwarf rug on the map's rug cells (ruling 2): `rug-hall` (4 by 4, the hall), `rug-long` (5 by 2,
+  Dunmar's living area), `rug-room` (3 by 2, the bedroom and the nook): deep red field, gold key
+  border, lozenges, two tone weft rows. `doorway` (a worn threshold), `passage`.
+- **Windows:** `window` and `window-night` (16x32), a tall round headed window in a pale dressed
+  surround with lead lights and a sill; four only, in Dunmar's kitchen, living area and bedroom
+  (ruling 3). The hall has none: its north face is all book cases.
+- **Lamps:** `lamp`, `lamp-lit` (16x20): a brass back plate, a curled arm, a glass chimney (lit: a
+  gold chimney, a pale flame and a dithered glow on the stone). The key frame hangs one on every
+  inner pilaster (13), high on the face above the wall cases. `hearth`, `hearth-lit` (32x48, the
+  reading nook) and `hearth-wide`, `-wide-lit` (48x48, the living area's 3 wide block): a
+  mantel, a carved lintel, a brass rail and fender, a deep firebox with logs (lit: a fire).
+- **Built-ins:** wall cases (16x36) `shelf-books-0`, `-1`, `shelf-scrolls`, `shelf-ledgers` and
+  free standing two deep cases (16x48, an oak top then the front) `stack-books-0`, `-1` (a brass
+  globe on top), `stack-scrolls`, `stack-ledgers`: dark oak, a brass cornice line, books of
+  mixed heights and colours, scroll ends stacked, ledgers lying in piles. `shelf-side` (the
+  nook's west run end on), `low-shelf` (the nook's book chest), the 5 wide counter (`counter-left`,
+  `-mid` with a brass bell, `-mid-b` with the open lending ledger, `-right`: a pale stone slab
+  over oak with brass strapped panels), `reading-table` (64x40, open books, a small lamp),
+  `display-case` (a brass framed glass case of finds on a stone plinth), `kcounter`, `ksink`,
+  `kstove` (an iron range), `klarder`, `pantry-shelf-0`, `-1` (jars, sacks, cheeses), and
+  `stand-dwarf` (a stone plinth, a brass lectern, the catalogue).
+- **Palette:** the outside's ramps only: `stone` and `limewash` for the dressed walls, pilasters
+  and rim, `wool` for the flags, `siding` for oak, `gold` and `amber` for brass and fire, `cloth`
+  for the rugs, the book spines from `cloth`, `azure`, `sage`, `needle`, `gold`, `amber`, `bark`,
+  `wool`, `linen`, `fruit`. Night glass from `azure` 0 and 1 (section W). Median grey of the day
+  key frame (lit pixels, the void left out): **130**, quartiles 68 to 149 (V4a was 187; the
+  Brimmer store 111).
+- **Judgement calls:** the nook's hearth stands on the free cells beside the armchair block
+  (cols 3 and 4, not a fixtures block), so it is 2 wide; the living area's `HHH` block takes a 3
+  wide hearth. The nook's `QQ` block takes two dwarf stone chairs, its west column run takes cases
+  end on, the low block a book chest, and the stand stands on the `furn-stand` cell. The
+  reading table block (`QTTTTQ`) is a 4 wide table with a stone chair at each end. The pantry's
+  2 wide block is a pair of free standing pantry cases. Wall cases are 36 px tall (not the elf
+  40) so the pilaster capitals and lamps show above them. Dunmar's rooms use the dwarf core set:
+  stone bed, slab table, stone chairs, forge lamps, iron shelf, cave moss, rune paintings, a
+  wall lamp. A human calls at the counter and a Brimmer reads in the aisle, both on the ground
+  shadow. The dusk variant is a stand in for L1: every pixel one ramp step down, lamps and hearths
+  lit, night glass; no light pools.
+- **For the shape pass:** the free standing cases' oak tops read as slatted bars; give them a
+  plank top with an end grain and a moulded edge. Book fills still repeat at 3x across 18 wall
+  cases; hand place a few gaps, leaning books, a skull or globe. The lamps are small at 3x and sit
+  right of the pilaster centre; make them read as brass at a glance (a bigger plate, a hanging
+  chimney). The carved roundel shows as a lone arch above the cases where the shelf covers it;
+  move it to faces with no cases. The `stone` 3 flags go olive next to `wool` and read as
+  patches at dusk; swap them for `wool` with a different speck. The rug lozenges are regular;
+  the border key could be a real woven key. The hearths' lintel key is busy; the stove and
+  larder are blocks. The display finds are coloured squares. The pilaster shafts are as pale as
+  the wall at the top; a shade line on the wall to the right of each would lift them.
+  `seed.py` will be stale after V5b (the PNGs become the source).
+
+### Built: V5b1 (2026-12-15)
+
+- **Process:** `seed.py` ran once more (`--force`, nothing hand edited yet) for the changes below,
+  then `FROZEN = True`: the shell PNGs are the source now. The pilaster and rim rules stay code in
+  `render`. The built-ins are still seeded (V5b2).
+- **Flags:** one dressed warm grey (`wool` 4, joints 2, lit top left arrises); the `stone` olive
+  flags and the pale flags are gone. Variation is only specks, a worn patch of lit and dark
+  flecks on half the flags, and a rare hairline crack. `doorway` and `passage` rebuilt from it.
+- **Pilasters:** a two step capital (an abacus one px wider, a block with a shadow row), a pale
+  outlined shaft (`limewash` 5, lit left, shaded right), neck and foot rings, and a shade line
+  on the wall to the right (two columns, one dithered), so the pilaster reads on the 20 px of
+  wall the cases leave.
+- **Carved band:** the roundel is gone. Every face carries a second carved band under the key, a
+  row of lozenges every 8 px, so the band runs continuous along the wall; `face-carved` adds two
+  gold lamp runes. The lozenge cut reads a little like a ring at 8x.
+- **Lamps:** `lamp`, `lamp-lit` are 16x24 and symmetric about the pilaster centre (the key frame
+  places them at the pilaster column, no offset): a brass plate with a rivet, a brass cup, a
+  tall outlined glass chimney under a cap and finial; lit, a warm chimney, a bright flame core and
+  a dithered glow. The key frame now draws them after the cases, hanging over the case tops (the
+  brass shows against dark oak).
+- **Rugs:** a woven key border (6 px meander, gold on dark), lozenges that alternate large and
+  small, a half row drop in the hall rug, and about 5 percent dropped or doubled weft threads.
+- **Windows:** checked against the elf and human sets, unchanged (night glass is `azure` 0 and 1).
+- **Key frame:** the Brimmer (`halfling-m`, curls) stands in the hall aisle at (15, 22) and the
+  human at the counter, both on the review shadow. Median grey of the day frame: **130** (quartiles
+  81 to 169). Images (not committed): `art-source/build/review/v5b1-library-3x.png`,
+  `v5b1-library-dusk-3x.png`, `v5b1-set-8x.png`.
+- **Judgement calls:** the shell changes were made in the seed once more, not by hand scripts,
+  because they were whole-rule changes; no hand pass beyond that. The human and the Brimmer share
+  the same red outfit layers, so they read alike at 3x (the Brimmer by curls only).
+- **For V5b2 (built-ins):** the stack tops still read as slatted bars; book fills repeat across the
+  18 wall cases; the hearth lintel key is busy; the stove and larder are blocks; the display
+  finds are coloured squares; the case cornice could echo the new pilaster capitals.
+
+### Built: V5b2 (2026-12-15)
+
+- **Process:** a one-off hand script, `art-source/interiors/dwarf/hand_v5b2.py` (run once, kept
+  for the record; `seed.py` stays frozen and its built-in functions are no longer the source),
+  redrew the built-ins with hand placed pieces. Two looks at 8x and the key frame, one fix
+  (the stove's navy iron to warm near black, a candle spilling over a case outline).
+- **Wall cases and stacks:** the cornice echoes the pilaster capital (a lit abacus, a brass
+  line, a stepped in block, a shadow row). Every shelf has its own plan: gaps, leaning books,
+  a clasped box, upright and flat scroll tubes, a brass armillary, a candle, a globe. The four
+  kinds stay apart (books, books with instruments, scroll pyramids and tubes, flat ledger piles).
+  Stack tops are a solid oak top with grain flecks, a lit front edge and a brass line, with
+  something lying on each (two flat books, a globe, a scroll tube, a ledger and a bell).
+  Pantry shelves got the new cornice only.
+- **Shelf side, low shelf:** solid slab top, varied spine ends, a book and candle on the chest.
+- **Counter:** raised brass cornered panels; left a stack of flat books, mid a brass dome bell and
+  quill pot, mid-b the open lending ledger with text lines and a ribbon, right a candle and a
+  slip box.
+- **Hearths:** a clean lintel (a framed sunk panel, one brass rune boss, studs). The firebox is
+  soot, `timber` 0 and 1 (no navy), with iron dogs. Lit: flame tongues (3, or 5 in the wide
+  one) in `bloom`, `gold`, `amber` steps, embers under the logs, a dithered glow on the sides.
+- **Kitchen:** `kstove` has a flue pipe with a brass collar, two hot plates, an oven door with
+  hinges, handle and glass, a towel rail and an ash drawer. `klarder` has two raised panel doors
+  with hinges and pulls and a vent slot rail. `kcounter`, `ksink`: drawer, hinged door, pulls,
+  a loaf, a brass tap with spout.
+- **Display case:** finds on a red cloth with folds: a faceted gem, a painted pottery shard, a
+  coin and an ammonite fossil.
+- **`stand-dwarf`:** brass band and lamp rune on the stone plinth, brass collar, text lines on
+  the catalogue.
+- **Median grey** of the day key frame: **130** (quartiles 68 to 169), unchanged from V5b1.
+  Images (not committed): `v5b2-library-3x.png`, `v5b2-library-dusk-3x.png`, `v5b2-set-8x.png`
+  in `art-source/build/review/`; `set-sheet.png` regenerated.
+- **Left for the review:** only four wall case pictures exist, so the 18 cases still repeat at
+  the picture level (more variants need map and key frame changes); the pantry shelves repeat
+  their two pictures; `reading-table` was not touched (its top still has board lines); the stove
+  is dark at 3x and its oven glass is small.
+
+### Review: V5c (2026-12-15)
+
+Read at 3x (rooms cropped) and 8x (`v5b2-set-8x.png`, the case row) against the V5 rulings, the elf
+healer key frame (`v4d2-healer-3x.png`) and the V4c review. Review only, nothing edited. Measured
+on the day key frame (non void pixels, grey over 30): median grey **132**, quartiles 93 to 166;
+38 percent of pixels above 150, 25 percent below 90 (the cases). The V5 tiles themselves: `flag-a`
+median 166, `face-plain-0` 146, case interiors about 40. The healer was 153 after V4d1.
+
+**Verdict: right ideas, wrong value balance.** The set does read as the rulings (dressed stone
+with a carved band, pilasters with brass lamps, flags with a woven rug, a big hearth, four
+windows) and it is clearly its own set: a dwarf lamp makers' hall, stone and brass and deep red,
+nothing like the elf grown cream house or the Brimmer timber. Piece shapes are good (hearth,
+display case, stand, counter, case cornices, the rug key). The trouble is the value split, which
+is the V4c lesson again: the median looks fine (132) only because two extremes average out. The
+floor is the pale 166 over about half the picture, the walls sit at 146 right beside it, and the
+cases are a near black maroon mass (about 40) with 18 wall cases in one row. Nothing sits in the
+middle, so the room reads as pale grey plane plus dark blocks.
+
+1. **Must: floor two ramp steps darker, a touch warmer.** `flag-a` to `-d` body from `wool` 4 to
+   `wool` 3 (joints and specks one step down with it), target flag median near 135 and frame
+   median near 120. Today the flags are the palest large area and are flat (one tone, scattered
+   specks, no flag to flag difference at 3x); the dusk frame shows the same plane with a mauve
+   cast. Keep the lit top left arrises, which are what makes the flags read as dressed stone.
+2. **Must: walls off the floor.** Wall faces (146) are within 20 of the floor, so the north runs
+   and the lit pilasters only separate by outline. Drop `face-plain-0`, `-1`, `-carved` one step
+   (body about 120, keep the lit arrises and the carved band at its present value so it still
+   catches light) and keep the pilaster shafts at `limewash` 5 so they stand off the wall. After
+   fix 1 the order floor, wall, pilaster should be dark, mid, light.
+3. **Must: case interiors lighter and warmer.** The backing is near black maroon in all 18 wall
+   cases, 12 free stacks and both pantry cases; they read as one dark band across the whole hall.
+   Lift the back panel two steps (about 60 to 75 grey, `bark` or `amber` dark, not maroon) and
+   keep the books bright against it. The oak frame and cornice already read well; only the void
+   behind the books is too heavy. This also stops the hall from looking like a shelf wall cut
+   from the floor plan.
+4. **Must: the lamps read as glass, not brass.** At 3x the pilaster lamps are a pale blue white
+   tube on a thin gold foot; the brass plate and arm (ruling 3, brass lamps) are small and the
+   tube dominates. Make the chimney a warmer clear (`linen` or pale `amber` tint) with a clear
+   brass plate (4 px wider, a lit left edge), so the day picture says brass lamp. Lit version is
+   good (flame core, gold chimney) and needs no change beyond the plate.
+5. **Must: dusk is only a ramp shift, so L1 needs a real light pool.** The V5a dusk stand in
+   darkens everything one step, which leaves the stone `table` (the palest object in the room),
+   the rugs and the kitchen oak as bright as by day. In the game the lit swap and the pool do
+   this; check at L1 that the pool takes the floor and wall toward warm gold near each lamp and
+   leaves the cases dark. For the picture: the lit lamp glow on the wall is a 2 px dither either
+   side of the chimney, small beside a 16 px lamp; widen it to about 3 px on each side with a
+   gold wash on the pilaster shaft and the band above it.
+6. **Nice: free stack tops.** The 12 stack tops cycle four prop pictures (two flat books, globe,
+   scroll tube, ledger with bell), so in the left block of six the same three props alternate
+   twice and the right block repeats the first four. Add two more top variants (a candle on a
+   lit ledger, a skull or a plain empty slab) and place them off the pattern so no two touching
+   tops match and the six block does not repeat after three.
+7. **Nice: 18 wall cases from 4 pictures.** The V5b2 hand work made each picture good, but the
+   long north run still shows the same pair of frames about every fifth case (the plain white
+   ledger boxes and the armillary one are the memorable ones). Add two or three more case
+   pictures (one half empty with a ladder rail, one all scrolls, one with a closed door) and a
+   cornice gap or a 1 px wall slit between cases as V4d2 did for the elf.
+8. **Nice: the Brimmer and the human look alike.** Both stand in the same red coat; at 3x the
+   Brimmer (curls, in the hall aisle) is the same height as the human at the counter, so the
+   scale test the ruling asks for does not show. Put the Brimmer on a tint other than red (sage or
+   azure, as in the Brimmer reviews) and check in the review that it stands a head shorter. Scale
+   against the pieces is fine: cases and counter are a head above a person, the counter is chest
+   high, chairs and beds suit both.
+9. **Nice: the living area hearth is a black slot.** The 48 wide hearth is the biggest dark shape
+   in the picture, and unlit its firebox is almost the same as the case backing. Lift the firebox
+   back wall to a dark brick (about 50 to 60 grey, `stone` 1 with a mortar course) and keep the
+   fire as the warm accent; the lit picture is good. The nook hearth (32 wide) is fine.
+10. **Nice: slab table and stone chairs.** The kitchen slab table is the lightest large piece
+    and has the faintest outline; give it a one step darker slab (about `stone` 3) and a lit top
+    lip, so it stands off the flags. The two chairs per table read as one stone block; add a
+    brass or leather seat cushion on one chair of each pair.
+11. **Nice: rugs.** Good and clearly dwarf (key border, alternating lozenges). The hall rug
+    (4 by 4) and the other rugs are the only red in the room, so they carry the colour; keep.
+    One more small rug or a runner along the north case run would tie the colour into the wall
+    side; optional.
+12. **Pixel quality.** No banding, no script look: the case spines, rug, hearth flames, ledger
+    text and cornice are hand placed and varied. Spots to fix: the stove and the larder at the
+    west end of the kitchen still read as dark rectangles at 3x (dark iron and dark red against
+    dark red counters; lift the larder doors one step and give the stove a lit left edge); the
+    carved lozenge row on the wall faces looks like a chain of rings at 3x (an even rhythm), so
+    break it with two plain lozenges per face run; flag specks are all the same 1 px, so add a
+    few 2 px chips and one lit flake per cell group.
+
+**For L1, where the built-in lights sit** (approximate tiles, column and row of the 35 by 34 map):
+13 pilaster lamps (`lamp`, `lamp-lit`, 16 by 24): the high north run of the hall at the top of the
+wall cases (about 6 across), the two kitchen and storeroom runs (2 and 2 in the upper west
+rooms), the north wall of the living area (3, one each side of the wide hearth and one over it),
+the bedroom (1) and the north cell at the top of the narrow tower (1). Two hearths: the wide one
+(`hearth-wide`, `-wide-lit`, 48 by 48) on the living area's north wall about cols 20 to 22, rows
+9 to 11, and the nook hearth (`hearth`, `-lit`, 32 by 48) on the west nook's north wall about
+cols 3 to 4, rows 19 to 20. Also lamp like but outside the L1 list: the two iron floor lanterns
+in the living area (about col 19 row 12 and col 28 row 9), the wall lamp in the bedroom (about
+col 31 row 6), the small lamp on the reading table (art `reading-table`) and the table lamp on
+the counter end stand (`stand-dwarf`). Windows (4, `window`, `-night`) are light sources too:
+kitchen (1), living area north wall (2), bedroom (1). L1 should key the swap and the pool off the
+map's built-in names (`lamp`, `hearth*`, `window`) and set the pool radius to about 3 cells for
+a pilaster lamp, 5 for a hearth.
+
+Order: 1, then 2 and 3 together judged on the next key frame (fix 1 changes what they need), then
+4 and 5, then the nice fixes and the hand round.
+
+### Built: V5d1 (2026-12-15)
+
+The value pass: V5c fixes 1, 2, 3, 4 (plate and glow only), 9, 10 and 12, with hand marks. Pure
+value shifts were small palette remaps on the PNGs; every changed piece then got hand placed
+marks. `seed.py` stays frozen (no `render` change was needed: the pilaster rule already draws
+`limewash` 4 and 5 over any face). `hand_v5b2.py` was not rerun. Greys below are in the key
+frame's `home` palette.
+
+- **1, flags:** `flag-a` to `-d` one `wool` step down (body 3, shade 2), lit top left arrises
+  kept at `wool` 4, joints to warm `stone` 1 (no mauve grid). Each block got its own hand marks:
+  two foot polished hollows (loose lit flecks with a dark far lip), two dark stains, one
+  knocked arris chip, one hairline crack (lit only at two points), 2 px chips with a lit lower
+  lip, a lit flake per block, some specks warm `cream` 1, a 2 px warm catch on two arrises.
+  `doorway` (threshold `stone` 3) and `passage` (one step under the flags) moved with them.
+- **2, walls:** courses one step down and shaped: each course is a lit top arris (`stone` 4), three
+  lit rows (`stone` 3) and two shaded rows (`stone` 2) with a hand broken edge (teeth and pits),
+  joints `stone` 1, plinth `stone` 1. The carved band and the pilasters are unchanged, so the
+  band and the pilasters are the lightest parts of the wall. The lozenge row: `face-plain-0`
+  has a sunk plain diamond in place of its first ring, `face-plain-1` a small drilled boss in
+  place of its second, so a run reads ring, boss, diamond, ring and repeats every 32 px, not 8.
+  Chips, mica glints and a tooling score per face.
+- **3, case backs:** the void behind the books in the 4 wall cases, 4 stacks, `shelf-side`,
+  `low-shelf` and both pantry cases is `bark` 3 (76), with `bark` 2 under each shelf board; the
+  shadow rows under cornices stay dark. Hand marks: `amber` 1 grain flecks, a board seam and a
+  chipped lit side post per case, all in different places.
+- **4, lamps:** `lamp` chimney is warm clear (`linen` 3 lit edge, `cream` 3 body, `cream` 2 shade,
+  a `linen` 4 glint); the brass plate is 10 px (was 6), lit left edge, two rivets and a boss.
+  `lamp-lit` takes the same plate and a glow dither to 3 px each side, densest at the chimney.
+- **9, hearths:** both fireboxes (wide and nook) are dark brick: 6 px bricks in `cream` 0,
+  `stone` 1 and a few `bark` 3, darker mortar, soot at the top fading into the brick, short soot
+  licks. Firebox median 53. Lit pictures untouched.
+- **10, slab table:** the approved `furniture/dwarf/slab-table-0.png` is not edited; an interior set
+  variant `interiors/dwarf/slab-table-library.png` (top `stone` 3, was 4; slab joints `stone` 4; the
+  front lip kept `silver` 5; a chip and a cup ring) is used by the key frame through a new
+  `SETVAR` (as V4d1 did for the healer hearth). Slab top median 149 (was 193). Whether the game
+  uses the variant or the core piece changes is the owner's call.
+- **12, kitchen:** `kstove` body and panels one step up (`stone` 2 body, `stone` 3 panels), a lit
+  left edge, a glint on the oven glass and the rail; `klarder` doors one step up, a lit corner and
+  a scuff on each. Stove median 99, larder 84.
+- **Measured** (3x day key frame): non void median **103** (quartiles 53 to 134); with the V5c mask
+  (grey over 30) **130** (quartiles 84 to 134; V5c 132, 93 to 166). Flags 134, wall courses mean
+  118, case interiors 76 (were about 18 in `home`), firebox 53.
+- **Judgement calls:** the 120 frame target and the 135 flag target cannot both hold: the flags
+  are about half the picture, so the median sits on the flag body, and the next `wool` step (99)
+  would make the floor darker than the wall. The value spread is the gain: the upper quartile
+  fell from 166 to 134 and the 90 to 150 band is now the largest. The face rows were remapped
+  inside the PNGs (no seed change). `pilaster-sample`, `sample-room` and `set-sheet` were re-cut
+  from the rule; the cap and corner pieces did not change.
+- **Left for V5d2:** fixes 6 (stack top variants), 7 (more wall case pictures, a gap between
+  cases), 8 (the Brimmer's tint and scale), 11 (an optional runner), the chair cushions from 10, the
+  pilaster shaft and band gold wash from 5; light pools are L1.
+- **Review images (not committed):** `art-source/build/review/v5d1-library-3x.png`,
+  `v5d1-library-dusk-3x.png`, `v5d1-set-8x.png`.
+
+### Built: V5d2 (2026-12-15)
+
+Variety and the hand round. Marks are placed by hand in `interiors/dwarf/hand_v5d2.py` (explicit
+coordinates, steps `floor`, `cases`, `runner`); `seed.py` stays frozen (only a sheet row was added
+so `--sheet` and the key frame load the new pictures); `hand_v5b2.py` was not rerun.
+
+- **A, floor calm:** each flag block keeps one hairline crack (one flag in nine) and one softly
+  polished flag (lit flecks only, a third of them taken out, no dark lip); the other seven flags
+  are wiped to the `wool` 3 body and carry 0 to 2 hand placed specks. Stains and interior chips are
+  gone; the arrises, joints, arris chips and warm catches are kept. `doorway` (one lit and one dark
+  speck under the threshold) and `passage` (one of each, a step under) match.
+- **B, stack tops:** `stack-candle` (a ledger and a brass candlestick) and `stack-slab` (an empty
+  slab with an inkpot and a quill); their fronts are mirrored compartments. The 16 stacks are placed
+  by hand (`STACK22`, `STACK26`): no two touching tops match and neither block of six repeats.
+- **C, wall cases:** `shelf-mixed`, `shelf-half` (a near empty middle shelf, a lying pair and one
+  leaning book) and `shelf-door` (a closed oak cupboard below, two leaves, brass knobs), composed
+  from the drawn compartments plus new marks. The 18 north cases are placed by hand (`HALLW`) from
+  seven pictures, no two neighbours alike, the box and armillary cases kept apart. The wall slit
+  was not added: the cases already part by a 2 px dark joint and their cornice breaks.
+- **D, the Brimmer:** coat recoloured red to `sage` step for step (`sage_coat`), moved to stand
+  beside the human at the counter. Measured: the Brimmer is 30 px to the human's 31 (body top 9 px
+  against 6), so not a head shorter; that is the approved people art (`art/people/halfling-m`),
+  not the key frame, and is left for the owner (note 130 asks about 30 px).
+- **E, cushions:** `interiors/dwarf/stone-chair-cushion.png`, a leather cushion with a brass
+  button on the approved chair (not edited), used on one chair of each pair through `SETVAR`
+  (`stone-chair+cushion`).
+- **F, runner:** `rug-runner` (192 by 14, cut from `rug-long`'s border and lozenge row) in the
+  aisle under the north case run; kept, it carries the red to the wall side.
+- **G, dusk gold wash:** a gold dither on the pilaster shaft and carved band by each lit lamp, dense
+  at the chimney and thinning out, `limewash` and `stone` pixels only, not into the cap. The pool
+  is still L1.
+- **Measured** (3x day key frame): non void median **106** (quartiles 53 to 134); V5c mask
+  (grey over 30) **130** (quartiles 84 to 134), as V5d1.
+- **For the owner's look:** the calmer floor, the case and stack variety, the runner (keep or
+  drop), the cushion colour, and the Brimmer height (people art).
+- **Review images (not committed):** `art-source/build/review/v5d2-library-3x.png`,
+  `v5d2-library-dusk-3x.png`, `v5d2-set-8x.png`.
+
+### Built: L1 (2026-12-15)
+
+Built-in lamps light up (V5 ruling 4). Lamps are found by data: a set in
+`src/content/interior-rooms.json` has an optional `lamps` map of built-in picture name to the
+furniture id whose `light` radius it casts (the Brimmer set lists `brimmer-wall-lamp-0` and
+`brimmer-table-lamp-0`), so the dwarf library joins by adding its set entry only. `lampBuiltins`
+(`src/core/interior-rooms.ts`) returns them from a plan; the radius is the matching furniture
+piece's (2 for the wall lamp, 6 for the table lamp), 3 if it has none. `lightLayer` adds one
+`onlyAtNight` glow per lamp on a rooms map, centred at the foot row minus the lift in tiles.
+The scene (`drawRoomLamps` in `farm-draw.ts`) lays the `<picture>-lit` image over the plain one
+whenever lamps are on (always indoors), redrawn on the existing lamp change. Maps covered: every
+map in `interior-rooms.json` (the Brimmer village interiors). Hearths stay by hand. Missing lit
+art: `brimmer-table-lamp-0-lit` is drawn in `seed_table_lamp.py` but not in the placed or
+interior sheets, so table lamps glow without a lit picture until it is exported. Look:
+`art-source/build/review/l1-lamps.png` (general store, 12:00 and 21:00 winter; script
+`scripts/playtest/l1-look.mjs`).

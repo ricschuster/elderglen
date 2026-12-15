@@ -54,6 +54,8 @@ export interface RoomSetDef {
   samples: Record<string, string[]>;
   /** Named rim pieces: the sample's look and the cell. */
   named: Record<string, [string, number, number]>;
+  /** Built-in lamp pictures of the set, each to the furniture id whose `light` radius it casts (note 136 V5). */
+  lamps?: Record<string, string>;
 }
 
 export type Rect4 = [number, number, number, number];
@@ -549,4 +551,34 @@ export function windowPatchRect(
   ts: number,
 ): { x: number; y: number; width: number; height: number } {
   return { x: w.x * ts, y: (w.foot + 1) * ts, width: picWidth, height: 2 * ts };
+}
+
+/** A lamp built-in of a plan: its picture, tile x, foot row, lift in px, flip, and its light radius in tiles. */
+export interface LampBuiltin extends WindowBuiltin {
+  radius: number;
+}
+
+/** Radius of a lamp whose furniture piece has no `light` (the placed oil lamp's). */
+const DEFAULT_LAMP_RADIUS = 3;
+
+/**
+ * The plan's lamp built-ins: those whose picture is in the set's `lamps` data (picture name to
+ * furniture id, so the radius is the matching placed lamp's). A new set joins by data only.
+ */
+export function lampBuiltins(
+  plan: RoomsPlan,
+  set: RoomSetDef,
+  radiusOf: (furnitureId: string) => number | undefined,
+): LampBuiltin[] {
+  const lamps = set.lamps ?? {};
+  return plan.builtins
+    .filter(([name]) => name in lamps)
+    .map(([name, x, foot, lift, flip]) => ({
+      name,
+      x,
+      foot,
+      lift: lift ?? 0,
+      flip: flip === 1,
+      radius: radiusOf(lamps[name]!) ?? DEFAULT_LAMP_RADIUS,
+    }));
 }

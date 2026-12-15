@@ -22,6 +22,7 @@ import Phaser from "phaser";
 import {
   roomsOf,
   windowBuiltins,
+  lampBuiltins,
   windowPatchRect,
 } from "../core/interior-rooms";
 import { animalKey } from "./art-animals";
@@ -282,6 +283,27 @@ function drawRoomWindows(farm: FarmScene, ts: number): void {
   }
 }
 
+/** The built-in lamps of a rooms map: the lit picture over each plain one while lamps burn (note 136 V5). */
+function drawRoomLamps(farm: FarmScene, ts: number): void {
+  const rooms = roomsOf(farm.mapId);
+  if (!rooms || !farm.lampsOn()) return;
+  for (const l of lampBuiltins(rooms.plan, rooms.set, () => undefined)) {
+    // The set's own lit picture first (as the plain one, `art-interiors.ts`), else the furniture sheet's.
+    const key = [`${rooms.set.prefix}${l.name}-lit`, `${l.name}-lit`].find(
+      (k) => farm.textures.exists(k),
+    );
+    if (!key) continue;
+    const pic = farm.textures.get(key).getSourceImage();
+    const lit = farm.add
+      .image(l.x * ts, (l.foot + 1) * ts - pic.height - l.lift, key)
+      .setOrigin(0, 0)
+      .setFlipX(l.flip)
+      .setDepth(DEPTH.decal + 0.45);
+    farm.uiCamera.ignore(lit);
+    farm.sprites.push(lit);
+  }
+}
+
 export function drawGround(farm: FarmScene): void {
   farm.ground.clear();
   for (const image of farm.sprites) image.destroy();
@@ -343,6 +365,7 @@ export function drawGround(farm: FarmScene): void {
   }
   if (isHouseMap(farm.mapId)) farm.drawDecor();
   drawRoomWindows(farm, ts);
+  drawRoomLamps(farm, ts);
   for (const p of farm.state.furniture.each(farm.mapId)) {
     const def = furnitureById(p.id);
     const lampLit = !!def?.light && (isHearth(p.id) ? !!p.lit : farm.lampsOn());
