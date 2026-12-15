@@ -1447,3 +1447,61 @@ Village window built-ins get the farm house window's day patch and a night glass
 - **Look:** `scripts/playtest/w3-look.mjs` writes `art-source/build/review/w3-day-night.png` (smithy, 10:00 and 22:00
   winter; the patches show under the two round windows by day).
 - **Remains:** the owner's look at the patch strength and the night glass against the dark map, on all eight houses.
+
+### Built: W2b (2026-12-15)
+
+The owner's look at `w2-houses-crops.png` found hung pieces in the wrong places (the store's kitchen-diner: a lamp in
+the rounded corner, the window against the side wall by the tall cupboard, a lamp over the open passage). The W2 rim
+rule counted columns from the room's `rect`, not from the wall face actually painted, and lamps were never checked.
+W2b is a placement pass on every hung piece of the eight maps; only hung pieces moved, never standing furniture or
+markers.
+
+**Checker:** `art-source/interiors/brimmer/check_hung.py` (the rooms picker's real cells through `dump-rooms.ts`, as
+`review_v3a.py`). A hung piece is a built-in with a lift or with its foot on the bottom row of a top wall face. It
+finds the continuous run of bottom row face cells the piece hangs on, inside one room's top wall (a passage gap,
+doorway, void, cap or the front face of a partition end breaks the run), and flags: (a) not on a room's top wall
+face; (b) fewer than 2 face columns between the piece and either end of its run, or the vault cap dropping below the
+picture's top; (c) its opaque picture box overlapping a standing piece's; (d) another hung piece in the same or an
+adjacent column (touching `timber-window` pieces are a run, ruling 2, and pass); (e) a `bface-window` strip cell on a
+bottom face row with no window on it (strips go by column, so a stray shows a painted window in other plain rooms and
+passages). Flags: 23 on the W2 maps, 0 now.
+
+`review_w2.py` now crops every room with a hung piece (a column either side, three floor rows) into
+`w2-houses-crops.png` and one sheet a house, `w2-crops-<map>.png`; its rect based assert is gone (the checker
+replaces it). Two look and fix rounds.
+
+- **Store:** kitchen-diner window x28 to x25 (between the sink and the range; the window strip moves with it), lamps
+  x21 (corner) to x23 and x30 (passage) dropped; the bedroom, Fitch's room and the stockroom were clean.
+- **Smithy:** clean, unchanged.
+- **Hatter:** Cordelia's window dropped, her lamp x9 to x6 (between the bed and the shelf); a new painted window over
+  the kitchen sink x16 (no strip: column 16 is plain in the workroom too); workroom lamps x10 and x13 (run ends) become
+  one lamp at x8 over the shelves.
+- **Sawmill:** Tilda and Rufus's and Wren's windows dropped, their lamps to x3 and x22 (bare wall beside the beds);
+  gallery lamps x11 and x14 to x10 and x14 with a new round window x12 between them (window strip set); hall lamps x9,
+  x13 and x19 become one at x6 over the shelves, and a `timber-window-0` hangs at x21, centred over the sink, counter
+  and range.
+- **Inn:** tap room lamps x6 and x15 (passage) to x4 and x10, over the outer bottle racks; a new round window over the
+  kitchen sink x27 (strip `patch` to `window`), its lamp stays at x30; Pim's lamp and Hattie and Podge's window and lamp
+  dropped. Guest rooms and the courier's room were clean.
+- **Gardener, retired:** clean, unchanged.
+- **Young:** Linnet's window dropped, her lamp x2 to x3; a new round window over the kitchen sink x4 (no strip: a
+  passage wall shares the column); the shared nook's window strip at x14 removed (it showed a painted window in the
+  passage below), the window stays.
+
+Window counts now: store 2, smithy 2, hatter 2 painted, sawmill 1 round and 1 timber, inn 4, gardener 1 and the run of
+6, retired 2, young 2. Rooms left without a window that had one: Cordelia's bedroom, Tilda and Rufus's bedroom, Wren's
+room, Linnet's bedroom, Hattie and Podge's bedroom. Rooms left without a lamp that had one: Pim's room, Hattie and
+Podge's bedroom.
+
+Judgement calls:
+
+- A 6 wide bedroom has only 2 clear columns, room for one piece. The lamp rule wins, so those bedrooms keep their lamp
+  and lose the window, and the house's count moves to its kitchen (window over the sink) or a living room (the sawmill
+  gallery). Kitchens taking windows is a stretch of ruling 1 (living rooms and bedrooms); here the kitchen is the main
+  living room of a small house.
+- Pim's room (4 wide) and Hattie and Podge's two short wall runs (3 and 4 columns, split by the passage) have no legal
+  spot at all; their pieces are gone rather than kept on the curve.
+- The store's kitchen-diner window sits beside the range's pipe, not over the sink: over the sink left the only lamp
+  spot on top of the pipe. The inn kitchen's lamp stays at x30 between the range and the inglenook (3 px clear).
+- The sawmill hall's timber window hangs over a panel post column; the post shows above and below it. No `tface-window`
+  strip: that strip is a painted shop window of its own and would show in the workshop's column 21 too.
