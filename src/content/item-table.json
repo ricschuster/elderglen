@@ -3730,6 +3730,12 @@
     "keep": true
   },
   {
+    "id": "round-window-painted",
+    "name": "Painted round window",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "rufus-supper",
     "name": "Rufus's Pie",
     "sellPrice": 150,
@@ -4400,6 +4406,12 @@
   {
     "id": "tilda-token",
     "name": "Tilda's Token",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "timber-window",
+    "name": "Timber window",
     "sellPrice": 0,
     "keep": true
   },

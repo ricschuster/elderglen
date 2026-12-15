@@ -161,9 +161,17 @@ SIGNATURE = {
 }
 
 
+# the Brimmer window pictures (W1, `furniture/brimmer/seed_windows.py`) and their night glass, packed last
+WINDOWS = {
+    (16, 32): ["round-window-painted-0", "timber-window-0", "round-window-0-night", "round-window-painted-0-night",
+               "timber-window-0-night"],
+}
+
+
 def household_tiles():
     src = os.path.join(HERE, "..", "furniture", "brimmer")
-    out = {n: px.read_indexed(os.path.join(src, n + ".png")) for names in HOUSEHOLD.values() for n in names}
+    out = {n: px.read_indexed(os.path.join(src, n + ".png"))
+           for names in (*HOUSEHOLD.values(), *WINDOWS.values()) for n in names}
     spec = importlib.util.spec_from_file_location("bhouse", os.path.join(HERE, "brimmer", "seed_household.py"))
     bh = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bh)
@@ -240,7 +248,7 @@ def brimmer(pal):
 
     def more(size):
         return {n: trades[n] for n in TRADES.get(size, []) + HOUSEHOLD.get(size, [])
-                + HOUSEHOLD_SEED.get(size, []) + SIGNATURE.get(size, [])}
+                + HOUSEHOLD_SEED.get(size, []) + SIGNATURE.get(size, []) + WINDOWS.get(size, [])}
     write("interior-brimmer-16x16", {**out, **more((16, 16))}, TS, TS, pal, pre)
     write("interior-brimmer-16x48", {**{n: tiles[n] for n in faces}, **{n: tiles[n] for n in B16_48},
                                      **more((16, 48))}, TS, 3 * TS, pal, pre, foot=True)

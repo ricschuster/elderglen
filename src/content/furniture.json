@@ -781,6 +781,26 @@
     "wall": true
   },
   {
+    "id": "round-window-painted",
+    "name": "Painted round window",
+    "price": 190,
+    "color": "#c0392f",
+    "catalogue": false,
+    "style": "brimmer",
+    "kind": "window",
+    "wall": true
+  },
+  {
+    "id": "timber-window",
+    "name": "Timber window",
+    "price": 190,
+    "color": "#c89a5a",
+    "catalogue": false,
+    "style": "brimmer",
+    "kind": "window",
+    "wall": true
+  },
+  {
     "id": "ledger-painting",
     "name": "Ledger painting",
     "price": 210,

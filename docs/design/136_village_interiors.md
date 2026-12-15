@@ -1302,3 +1302,33 @@ Packages, one agent at a time:
   `tface-window` strips carry the lintel behind each piece, as the farm house's start window. Review all eight.
 - **W3 in game:** village window pieces get the day patch and the night swap the farm house pieces have
   (`farm-draw.ts`, `windowLight`), so built-in windows painted into map art are not left out. Then the owner's look.
+
+### Built: W1 (2026-12-15)
+
+W1 seeded the pictures for the three Brimmer windows; no game code. Files are in `art-source/furniture/brimmer/`,
+made by `seed_windows.py` (frozen after the first write like `hand_fb.py`: the PNGs are the source).
+
+- **`round-window-painted-0`** (16x32): the approved `round-window-0` with the ring on the fruit ramp, the hatter's
+  red (top left lit, right side dark), the glazing bars dark wood as on the hatter's outside, the glass and the oak
+  sill unchanged.
+- **`timber-window-0`** (16x32, one tile wide): four panes (4x4 px each, a light band under the head), a 2 px
+  mullion and rail, a lit head and left post, an outline all round, and the round window's own sill on rows 17 to 20,
+  so both sit on the same top wall row. A run of them reads as posts (two dark columns at each join) with one
+  continuous sill.
+- **`round-window-0-night`, `round-window-painted-0-night`, `timber-window-0-night`**: only the glass changes,
+  azure 3 to azure 0 and azure 4 to azure 1 (the glints). Frames unchanged. Not a warm black: the azure ramp has
+  no warmer dark blue, so the night glass is a deep indigo.
+- **Data and sheets:** `round-window-painted` and `timber-window` in `src/content/furniture.json` (`catalogue:
+  false`, `style: brimmer`, `kind: window`, `wall: true`, price 190 as `round-window`) and `keep` rows in
+  `item-table.json`; the five pictures are the new `WINDOWS` list in `art-source/interiors/export.py`, appended to
+  the end of `art/interiors/interior-brimmer-16x32` (names `int-brimmer-<name>`, the nights as `...-0-night`).
+- **Review:** `art-source/interiors/brimmer/review_w1.py` writes `art-source/build/review/w1-windows.png` (4x,
+  plaster strip with the two round windows day and night, timber strip with singles and runs of four, a human and a
+  Brimmer on the ground shadow, the hatter's outside window at the right).
+
+Judgement calls: the painted ring has no dark plum outline (the approved outline stays); the timber window has
+no flower box (the inn's outside has one, but a run of them repeated it); the sill is shared with the round window.
+
+For the shape pass: the painted ring's step balance against the hatter's flatter red; the night indigo (warm or
+not enough?); the timber window's two dark columns at joins in a run and the lit left post; whether the mullion
+and rail need a seam highlight; the 3 px light band in the panes versus the round window's diagonal glint.
