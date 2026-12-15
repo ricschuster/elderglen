@@ -1222,7 +1222,8 @@ ramp only, never an outline or a prop of another ramp). Each table's formula mar
 grain tone by `(x + y) % 2`, butt joins from a list) are cleared to the plank body tone and placed again by hand: seams
 broken and darkened in places, grain dashes each their own place, length and tone, knots, butt joins, legs and aprons
 with their own nicks. Sizes, outlines, silhouettes, the top left light, the props (bowls, jug, loaf, teapot) and each
-house's own wood are unchanged. Judged at 8x and 2x, one fix round (the smithy, hatter and young grain thinned). Review:
+house's own wood are unchanged. Judged at 8x and 2x. A rerun thinned the grain by more than half after the first look read as speckled dirt: only
+longer dashes (4 px and up), some planks bare, no dark dots in mid plank, dark tones kept for seams, joins, knots and nicks. Review:
 `art-source/build/review/p3f5c1-hand.png` (`brimmer/review_p3f5c1.py`, before and after at 4x with a human and a Brimmer,
 the diner pair shown joined). Sheets re-exported: only the 7 cells changed (checked cell by cell against `HEAD`),
 reformatted manifests reverted.
@@ -1238,7 +1239,7 @@ reformatted manifests reverted.
 - **hatter-table:** light oak grain and joins above and below the runner, the border dashes and woven dashes placed
   at uneven lengths and gaps, the fringe repainted as tassels at their own rows and lengths (left 4, right 5).
 - **young-table:** pine grain, knots, the scuffs, cup ring and gouge redrawn at new places, seams with gaps, own leg nicks.
-- **Judgement calls:** grain is kept lighter than the first pass (the dark smithy and the pine looked busy at 1x), so
+- **Judgement calls:** grain is sparse (see above), so
   seams and joins carry the plank read; marks on the lit top row of a plank are avoided so the lit edge stays whole.
 - **Left:** the props (bowls, jug, loaf, teapot, tongs, plane) are the P3f5a pictures untouched; the crumbs and the child's
   drawing on the young table were not redrawn.
