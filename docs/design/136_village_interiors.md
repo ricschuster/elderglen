@@ -686,3 +686,31 @@ shop part before and after side by side, the old one rendered from the commit be
   plaster; the hatter workroom is plaster with the timber passage to the shop stepping into it.
   The smithy's passage to the shop is 5 rows (was 3), because the plan puts the corridor beside
   the forge; the shop itself is unchanged.
+
+### Built: P2c (2026-12-14)
+
+The inn plan is a game map. Review image: `art-source/build/review/p2c-inn.png`
+(`brimmer/review_p2c.py`: the inn at 2x, and the approved parts, guest wing with the courier's room and
+the tap room, before (the commit before P2c) and after side by side).
+
+- **Map:** `tmj-to-map.mjs` from the P1 draft, one row at the top, then rows 13 and 21 (as V0 did,
+  so the tap room and guest wing sit at their old coordinates, offset 0 by 0), then two rows at 25
+  where the parents' room was boxed in. Size 42 by 37. That last insert also stretched the tap room,
+  so the tap room side (columns 0 to 24) was moved back up two rows; the two bottom rows under it are
+  void. The door exit is one tile again. The `stage` layer (heart events) is copied unchanged: every
+  mark and path is in the tap room or guest wing.
+- **Approved parts:** every ground, fixture and collision cell of the tap room, guest wing and
+  courier's room equals the old map (checked cell by cell; two east wall cells of the tap room and one
+  door cell were set back to the old wall). Rooms, passages, steps, strips, services, marks and 43
+  carried `builtins` are unchanged. Rendered, the parts differ only on the wall edge beside the new
+  family rooms (about 1400 pixels, 323 and 1104 in the review).
+- **Family part:** pantry (north), kitchen as the hearth hub (household set), Pim's room (`wallpaper-stars`,
+  `floor-starlit`) and Hattie and Podge's bedroom (`wallpaper-burrow`, `floor-earth`); no family room.
+  Household built-ins dropped (P3). Gates keep their ids (`parents`, `child`, `courier`).
+- **Marks:** `bed-parents` split into `bed-hattie` (36,30) and `bed-podge` (38,30), the names
+  `villagers.json` uses. The special orders' hand-in tiles (`orders.json`) moved from the guest wing
+  into the new rooms: the inn kitchen (7,6) to (33,17), the pantry (5,6) to (34,10).
+- **Tests:** pinned size (`hearthwell-interiors`); `layoutpair.test.ts` only read the draft width
+  (the P1 draft is 42 by 32), now pinned to that; the inn left the V0 row table in
+  `tests/helpers/interior.ts` and its one wide tile list is in new coordinates (the draft's kitchen
+  edge strips beside the table and hearth, pantry corners, Pim's nook and the parents' bed ends).
