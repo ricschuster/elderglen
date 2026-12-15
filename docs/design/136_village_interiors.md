@@ -1621,3 +1621,30 @@ lamps). `check_hung.py` reports 0 flags.
 - **Review sheet:** the bedroom crops show four of the five lamp spots (matched by pixels); the fifth did not match.
 - **What remains:** the owner's look at the houses (`w2-houses-crops.png`, `w4-bedrooms.png`) and the built-in light
   pool follow-up.
+
+## V4: the elf healer (owner rulings 2026-12-15d)
+
+The healer (`healer`, 22 by 29, Aurelle alone: waiting room with a 4 wide counter, a ward of four
+beds in pairs with a screen between each pair, the flat with living area, kitchen and herb
+pantry, the gated bedroom; note 86) is the first map of the elf set. Stardew's clinic was checked
+in the saved pictures (`Clinic_Interior.png`, `Clinic_Upstairs.png`): pale tile floor, white and
+green walls, green cloth screens on wheeled stands, and the flat upstairs in warm wood, a second
+look.
+
+1. **One grown look for the whole building.** Pale silver timber walls with curved ribs, woven
+   panels and living plants; the clinic rooms are a lighter, airier take on the same shell, not a
+   second look. Considered: a bright clean clinic and a grown flat (Stardew, two looks).
+2. **Floor: pale boards with reed mats.** Pale curved grain boards everywhere, woven reed mats in
+   the ward and the waiting room. Considered: flat stones in moss; pale tile (Stardew).
+3. **Ward screens: woven willow** on a grown curved frame (the weaving lore, the outside's woven
+   screens). Considered: cloth on wheeled stands (Stardew); planted hedges in troughs.
+4. **Walls: curved ribs.** Square rooms; a grown timber rib arches up the wall face every few
+   columns, with a curved top edge between the ribs. Considered: rounded tops and corners as the
+   Brimmer burrows; straight walls with cut corners (Stardew).
+
+Still by the general rulings: 3 row top walls (note 133), windows where the outside shows them
+with night pictures (section W), the elf furniture stand (note 132, the grown arch) drawn in the
+same package as the shell, the elf core set for Aurelle's own rooms (note 130), the ward beds and
+screens as built-ins. Packages: **V4a** references and the seed of the shell and built-ins with the
+key frame; **V4b** shape pass; **V4c** independent review; **V4d** fixes and the hand draw round;
+then the owner's look (a human and a Brimmer in the review, ground shadows).
