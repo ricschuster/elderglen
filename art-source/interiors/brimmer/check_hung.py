@@ -8,7 +8,7 @@ continuous run of bottom row face cells the piece hangs on (a room's top wall; a
 the front face of a partition end breaks the run) and flags:
 
     (a) a piece column that is not on a room's top wall face;
-    (b) fewer than 2 face columns between the piece and either end of its run (rounded corners and rims), or a
+    (b) fewer than 2 face columns between the piece and either end of its run (1 where the end meets a passage opening, W4) (rounded corners and rims), or a
         piece column where the vault cap drops below the picture's top (the curve);
     (c) its picture box (opaque pixels) overlapping a standing piece's picture box;
     (d) another hung piece in the same or an adjacent column on the same wall (touching `timber-window` pieces
@@ -16,6 +16,9 @@ the front face of a partition end breaks the run) and flags:
     (e) a `bface-window` strip cell (a painted window, set by column for the lintel behind a hung window) on a
         bottom face row with no window hung on it: strips go by column, so a stray shows in every plain room and
         passage of that column.
+
+A `brimmer-table-lamp` (W4) is neither: it must stand with its foot inside exactly one standing piece's picture
+box and overlap no other standing or hung piece (f).
 
 Prints one line per flag and a total; exits 1 when there are flags.
 """
@@ -54,8 +57,8 @@ def box(pic, x, foot, lift, flip):
 
 
 def hung_pieces(data, plan, pics):
-    """Split a map's built-ins into hung and standing, each (index, name, x, foot, lift, cols, box)."""
-    hung, standing = [], []
+    """Split a map's built-ins into hung, standing and table lamps (W4), each (index, name, x, foot, lift, cols, box)."""
+    hung, standing, lamps = [], [], []
     for i, b in enumerate(plan["builtins"]):
         name, x, foot = b[:3]
         lift = b[3] if len(b) > 3 else 0
@@ -64,8 +67,11 @@ def hung_pieces(data, plan, pics):
         cols = range(x, x + (pic.width + TS - 1) // TS)
         f = face(data["cells"], x, foot)
         item = (i, name, x, foot, lift, cols, box(pic, x, foot, lift, flip))
-        (hung if lift or (f and f[0] == 2) else standing).append(item)
-    return hung, standing
+        if name.startswith("brimmer-table-lamp"):
+            lamps.append(item)
+        else:
+            (hung if lift or (f and f[0] == 2) else standing).append(item)
+    return hung, standing, lamps
 
 
 def run_of(data, plan, x, y):
@@ -89,7 +95,20 @@ def run_of(data, plan, x, y):
 
 def check(m, data, plan, pics):
     flags = []
-    hung, standing = hung_pieces(data, plan, pics)
+    hung, standing, lamps = hung_pieces(data, plan, pics)
+    for i, name, x, foot, lift, cols, bx in lamps:  # W4: a table lamp stands on one furniture top and touches nothing else
+        tag = f"{m}: {name} x{x} y{foot}"
+        cx, by = (bx[0] + bx[2]) // 2, bx[3] - 1  # the middle of the foot
+        under = [s for s in standing if s[6][0] <= cx < s[6][2] and s[6][1] <= by < s[6][3]]
+        if len(under) != 1:
+            flags.append(f"{tag} (f) foot at ({cx}, {by}) is on {len(under)} furniture pieces, not one")
+        for _, sname, sx, sfoot, *_r, sb in standing:
+            if (sname, sx, sfoot) not in {(u[1], u[2], u[3]) for u in under}:
+                if bx[0] < sb[2] and sb[0] < bx[2] and bx[1] < sb[3] and sb[1] < bx[3]:
+                    flags.append(f"{tag} (f) overlaps {sname} x{sx} y{sfoot}, not the piece it stands on")
+        for _, hname, hx, _hf, _hl, _hc, hb in hung:
+            if bx[0] < hb[2] and hb[0] < bx[2] and bx[1] < hb[3] and hb[1] < bx[3]:
+                flags.append(f"{tag} (f) overlaps hung {hname} x{hx}")
     for i, name, x, foot, lift, cols, bx in hung:
         tag = f"{m}: {name} x{x} y{foot}"
         runs = [run_of(data, plan, c, foot) for c in cols]
@@ -98,7 +117,12 @@ def check(m, data, plan, pics):
         else:
             a, b = runs[0]
             left, right = cols[0] - a, b - cols[-1]
-            if left < 2 or right < 2:
+
+            def open_end(c):  # a run end that meets a passage opening has no rounded corner (W4)
+                return any(r["rect"][0] <= c <= r["rect"][2] and r["rect"][1] <= foot <= r["rect"][3]
+                           for r in plan["passages"])
+
+            if left < (1 if open_end(a - 1) else 2) or right < (1 if open_end(b + 1) else 2):
                 flags.append(f"{tag} (b) run x{a} to x{b}: {left} column(s) left, {right} right")
             top = bx[1] - (foot - 2) * TS  # px below the top of the 3 row face
             for c in cols:
