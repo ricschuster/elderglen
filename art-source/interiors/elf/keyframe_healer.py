@@ -73,6 +73,9 @@ WALLP = [(None, "window", 9, 9, 6), (None, "window", 10, 9, 6), (None, "window",
          ("elf", "elf-wall-lamp", 12, 4, 8), ("elf", "elf-wall-lamp", 8, 9, 8),
          ("elf", "bark-painting", 18, 4, 8), ("elf", "woven-screen-window", 3, 9, 8)]
 WEIGHTS = ("a", "b", "c", "a", "b", "c", "d")
+# elf set variants of approved furniture drawn in this folder (V4d1: the warm stone hearth with a
+# timber mantel; the approved `furniture/elf/grown-hearth-0.png` is left as it is)
+SETVAR = {"grown-hearth": "hearth-healer"}
 
 
 def load():
@@ -112,7 +115,8 @@ def compose(base, tiles, pal, fdefs, night=False):
         stand.append((im, tx * TS, (row + 1) * TS, True))
     for style, fid, tx, ty in FURN:
         f = fdefs[fid]
-        im = kf.pic(style, fid, pal)
+        im = rgba(px.read_indexed(os.path.join(HERE, SETVAR[fid] + ".png")), pal) if fid in SETVAR \
+            else kf.pic(style, fid, pal)
         fw, fh = f.get("size") or [1, 1]
         if f.get("rug"):
             out.alpha_composite(im, (int(tx * TS), int(ty * TS)))
