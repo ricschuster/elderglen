@@ -2137,3 +2137,57 @@ a pilaster lamp, 5 for a hearth.
 
 Order: 1, then 2 and 3 together judged on the next key frame (fix 1 changes what they need), then
 4 and 5, then the nice fixes and the hand round.
+
+### Built: V5d1 (2026-12-15)
+
+The value pass: V5c fixes 1, 2, 3, 4 (plate and glow only), 9, 10 and 12, with hand marks. Pure
+value shifts were small palette remaps on the PNGs; every changed piece then got hand placed
+marks. `seed.py` stays frozen (no `render` change was needed: the pilaster rule already draws
+`limewash` 4 and 5 over any face). `hand_v5b2.py` was not rerun. Greys below are in the key
+frame's `home` palette.
+
+- **1, flags:** `flag-a` to `-d` one `wool` step down (body 3, shade 2), lit top left arrises
+  kept at `wool` 4, joints to warm `stone` 1 (no mauve grid). Each block got its own hand marks:
+  two foot polished hollows (loose lit flecks with a dark far lip), two dark stains, one
+  knocked arris chip, one hairline crack (lit only at two points), 2 px chips with a lit lower
+  lip, a lit flake per block, some specks warm `cream` 1, a 2 px warm catch on two arrises.
+  `doorway` (threshold `stone` 3) and `passage` (one step under the flags) moved with them.
+- **2, walls:** courses one step down and shaped: each course is a lit top arris (`stone` 4), three
+  lit rows (`stone` 3) and two shaded rows (`stone` 2) with a hand broken edge (teeth and pits),
+  joints `stone` 1, plinth `stone` 1. The carved band and the pilasters are unchanged, so the
+  band and the pilasters are the lightest parts of the wall. The lozenge row: `face-plain-0`
+  has a sunk plain diamond in place of its first ring, `face-plain-1` a small drilled boss in
+  place of its second, so a run reads ring, boss, diamond, ring and repeats every 32 px, not 8.
+  Chips, mica glints and a tooling score per face.
+- **3, case backs:** the void behind the books in the 4 wall cases, 4 stacks, `shelf-side`,
+  `low-shelf` and both pantry cases is `bark` 3 (76), with `bark` 2 under each shelf board; the
+  shadow rows under cornices stay dark. Hand marks: `amber` 1 grain flecks, a board seam and a
+  chipped lit side post per case, all in different places.
+- **4, lamps:** `lamp` chimney is warm clear (`linen` 3 lit edge, `cream` 3 body, `cream` 2 shade,
+  a `linen` 4 glint); the brass plate is 10 px (was 6), lit left edge, two rivets and a boss.
+  `lamp-lit` takes the same plate and a glow dither to 3 px each side, densest at the chimney.
+- **9, hearths:** both fireboxes (wide and nook) are dark brick: 6 px bricks in `cream` 0,
+  `stone` 1 and a few `bark` 3, darker mortar, soot at the top fading into the brick, short soot
+  licks. Firebox median 53. Lit pictures untouched.
+- **10, slab table:** the approved `furniture/dwarf/slab-table-0.png` is not edited; an interior set
+  variant `interiors/dwarf/slab-table-library.png` (top `stone` 3, was 4; slab joints `stone` 4; the
+  front lip kept `silver` 5; a chip and a cup ring) is used by the key frame through a new
+  `SETVAR` (as V4d1 did for the healer hearth). Slab top median 149 (was 193). Whether the game
+  uses the variant or the core piece changes is the owner's call.
+- **12, kitchen:** `kstove` body and panels one step up (`stone` 2 body, `stone` 3 panels), a lit
+  left edge, a glint on the oven glass and the rail; `klarder` doors one step up, a lit corner and
+  a scuff on each. Stove median 99, larder 84.
+- **Measured** (3x day key frame): non void median **103** (quartiles 53 to 134); with the V5c mask
+  (grey over 30) **130** (quartiles 84 to 134; V5c 132, 93 to 166). Flags 134, wall courses mean
+  118, case interiors 76 (were about 18 in `home`), firebox 53.
+- **Judgement calls:** the 120 frame target and the 135 flag target cannot both hold: the flags
+  are about half the picture, so the median sits on the flag body, and the next `wool` step (99)
+  would make the floor darker than the wall. The value spread is the gain: the upper quartile
+  fell from 166 to 134 and the 90 to 150 band is now the largest. The face rows were remapped
+  inside the PNGs (no seed change). `pilaster-sample`, `sample-room` and `set-sheet` were re-cut
+  from the rule; the cap and corner pieces did not change.
+- **Left for V5d2:** fixes 6 (stack top variants), 7 (more wall case pictures, a gap between
+  cases), 8 (the Brimmer's tint and scale), 11 (an optional runner), the chair cushions from 10, the
+  pilaster shaft and band gold wash from 5; light pools are L1.
+- **Review images (not committed):** `art-source/build/review/v5d1-library-3x.png`,
+  `v5d1-library-dusk-3x.png`, `v5d1-set-8x.png`.
