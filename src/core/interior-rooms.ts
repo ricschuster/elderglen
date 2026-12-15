@@ -15,7 +15,10 @@ import {
  * and may take a covering (wallpaper and floor, note 135 ruling 3). A port of the Brimmer
  * seed's `render` (`art-source/interiors/brimmer/seed.py`): the rim rule over the whole map in
  * pixels, the barrel vault on a burrow face (`vault`, `drop`) and the rounded burrow corners
- * (a disk opening of the rooms, `R_ROUND`). Free of Phaser and the DOM; the painter is
+ * (a disk opening of the rooms, `R_ROUND`). The elf set (note 136 V4e) adds its own rule, the
+ * arcade of `art-source/interiors/elf/seed.py` `render`: each face run cut into bays, the face's
+ * top curving down to a grown rib on every bay edge (`arcadeOf`); the dwarf set (V5e) its pilasters of
+ * `art-source/interiors/dwarf/seed.py` (`pilastersOf`). Free of Phaser and the DOM; the painter is
  * `src/scenes/art-interiors.ts`, the tables are `src/content/interior-rooms.json`.
  */
 
@@ -34,14 +37,38 @@ export interface LookDef {
   face: string;
   /** The floor block family (`plank` gives `plank-a` to `-d`). */
   floor: string;
-  /** `block`: a 3 by 3 block per hash, flipped across; `cell`: each cell its own ninth. */
-  floorMix: "block" | "cell";
+  /**
+   * `block`: a 3 by 3 block per hash, flipped across; `cell`: each cell its own ninth;
+   * `weighted`: a 3 by 3 block per the elf key frame's hash from `weights`, never flipped.
+   */
+  floorMix: "block" | "cell" | "weighted";
+  /** The block list `weighted` picks from (a block named twice is picked twice as often). */
+  weights?: string[];
   /** The first rim swatch column of this look's rim (five classes). */
   rim: number;
   /** A barrel vault on the faces of a room (the cap and ribs drop toward its ends). */
   vault?: boolean;
   /** Rounded room corners (a disk opening of the room pixels). */
   round?: boolean;
+  /** The elf arcade: grown ribs on bay edges, the face top curving down between them. */
+  arcade?: ArcadeDef;
+  /** The dwarf pilasters: a square pilaster on every bay edge and room corner of a face run. */
+  pilasters?: { bay: number };
+}
+
+/** The elf arcade rule (`art-source/interiors/elf/seed.py`: `DROP`, `SHIFT`, `BAY`). */
+export interface ArcadeDef {
+  /** Px the face top drops at a rib. */
+  drop: number;
+  /** Face rows (cap zone and arch trim) the arch moves down. */
+  shift: number;
+  /** Cells a bay aims at; also the rib spacing of a shelf run. */
+  bay: number;
+  /**
+   * Built-in name prefixes of tall shelves: a face run with one standing on its floor row has no
+   * arch and no trim, a full height rib every `bay` cells (V4d1 review fix 5).
+   */
+  shelves: string[];
 }
 
 export interface RoomSetDef {
@@ -92,6 +119,10 @@ export interface FaceArt {
   cover: boolean;
   row: number;
   drops?: Uint8Array;
+  /** The rows the drop moves down (the vault's `SHIFT` if unset). */
+  shift?: number;
+  /** A shelf run of the arcade: the trim rows (8 to 12) show the boards of rows 14 to 18. */
+  noTrim?: boolean;
 }
 
 /** What to draw in one cell, bottom to top: base or face, rule pixels, overlays, shade. */
@@ -105,6 +136,10 @@ export interface RoomCellArt {
   face?: FaceArt;
   /** Rim swatch columns (0 to 10) the rule draws where no named piece covers; NO_RIM leaves the pixel. */
   rule?: Uint8Array;
+  /** The arcade's rib pixels on a face, as rim swatch columns (NO_RIM elsewhere), drawn as `rule`. */
+  rib?: Uint8Array;
+  /** Pixels (1) of a face where the strip's `-dn-<row>` cell (one step down) shows: a pilaster's shade. */
+  dim?: Uint8Array;
   overlays: string[];
   /** Floor pixels in the contact shade, 1 per pixel. */
   shade?: Uint8Array;
@@ -115,12 +150,285 @@ export interface RoomsShell {
   /** The rim swatch column per pixel of a cell (NO_RIM off the rim). */
   classes(x: number, y: number): Uint8Array;
   pick(x: number, y: number): RoomCellArt | null;
+  /** The pilasters of the map: px column of the bay edge and the floor row of its face run. */
+  pilasters: { px: number; fy: number }[];
 }
 
 export const dropAt = (e: number): number =>
   Math.round(DROP * Math.max(0, 1 - e / RUN) ** 2);
 
 const INF = 1e20;
+
+/** Python's `round` (half to even), so the ports of the seeds' rules round as they do. */
+export function pyRound(v: number): number {
+  const f = Math.floor(v);
+  const d = v - f;
+  if (d !== 0.5) return d < 0.5 ? f : f + 1;
+  return f % 2 === 0 ? f : f + 1;
+}
+
+/**
+ * Cell boundaries of the bays of an n cell face run (the elf seed's `bays`, V4d2 fix 10): widths
+ * 2 to 4 picked by a hash of the run, neighbours differing where the run allows; else even bays.
+ */
+export function bays(n: number, salt: number, bay: number): number[] {
+  if (salt && n >= 4)
+    for (let tries = 0; tries < 24; tries++) {
+      const h = (salt * 2654435761 + tries * 40503) % 4294967296;
+      const parts: number[] = [];
+      let left = n;
+      while (left > 0) {
+        let wd = 2 + (Math.floor(h / 4 ** parts.length) % 3);
+        if (left - wd === 1) wd += wd < 4 ? 1 : -1;
+        wd = Math.min(wd, left);
+        if (wd === 1 && parts.length) {
+          parts[parts.length - 1]! += 1;
+          break;
+        }
+        parts.push(wd);
+        left -= wd;
+      }
+      if (
+        parts.every((p) => p >= 2 && p <= 5) &&
+        parts.every((p, i) => i === 0 || p !== parts[i - 1])
+      ) {
+        const b = [0];
+        for (const p of parts) b.push(b[b.length - 1]! + p);
+        return b;
+      }
+    }
+  const nb = Math.max(1, pyRound(n / bay));
+  return Array.from({ length: nb + 1 }, (_, i) => pyRound((i * n) / nb));
+}
+
+/** The drop at px column centre c of a bay from px b0 to b1: a round arch (`arch_drop`). */
+export function archDrop(
+  c: number,
+  b0: number,
+  b1: number,
+  drop: number,
+): number {
+  const m = (b0 + b1) / 2;
+  const h = (b1 - b0) / 2;
+  const u = Math.min(1, Math.abs(c - m) / h);
+  return pyRound(drop * (1 - Math.sqrt(Math.max(0, 1 - u * u))));
+}
+
+/** Rim swatch columns of the rib colours: silver 2 to 5 and the outline (as the rim), the vine greens. */
+const RIB = { S2: 0, S3: 1, S4: 2, S5: 3, O: 4, N1: 6, N2: 7, N3: 8, N4: 9 };
+const KNOT: [number, number, number][] = [
+  [0, 0, RIB.S2],
+  [0, 1, RIB.S2],
+  [1, 0, RIB.S3],
+  [-1, 0, RIB.S3],
+  [1, 1, RIB.S3],
+  [-1, 1, RIB.S3],
+];
+
+/**
+ * The ribs of one face run (the elf seed's `rib`), into `out` (map px, `W` wide, swatch columns):
+ * `ribs` are the absolute px columns of the bay edges, `drops` the arch per run column.
+ */
+function paintRibs(
+  out: Uint8Array,
+  W: number,
+  x0p: number,
+  y0: number,
+  ribs: number[],
+  drops: Uint8Array,
+  top = 8,
+): void {
+  const wd = drops.length;
+  const inRun = (x: number) => x >= 0 && x < wd;
+  const put = (x: number, y: number, v: number) => {
+    out[(y0 + y) * W + x0p + x] = v;
+  };
+  for (const b of ribs) {
+    for (let y = top; y < 47; y++) {
+      const flare = y >= 44 ? 2 : y >= 41 ? 1 : 0;
+      const cols = [
+        RIB.O,
+        RIB.S5,
+        ...Array<number>(1 + flare).fill(RIB.S4),
+        ...Array<number>(1 + flare).fill(RIB.S3),
+        RIB.S3,
+        RIB.S2,
+        RIB.O,
+      ];
+      cols.forEach((col, i) => {
+        const x = b - 4 - flare + i - x0p;
+        if (inRun(x) && y >= drops[x]! + 8) put(x, y, col);
+      });
+    }
+    for (const ky of [10 + ((b * 7) % 9), 24 + ((b * 5) % 8)])
+      for (const [dy, dx, col] of KNOT) {
+        const x = b - 2 + dx - x0p;
+        const y = ky + dy;
+        if (inRun(x) && y >= drops[Math.min(Math.max(x, 0), wd - 1)]! + 10)
+          put(x, y, col);
+      }
+    const h = (b * 2654435761) % 65536;
+    const vtop = h % 3 ? top + 2 : 18 + (h % 12);
+    let side = h & 4 ? 1 : -1;
+    for (let y = 46; y >= vtop; y--) {
+      const x = b - 1 + pyRound(1.2 * Math.sin((y + (h % 7)) / 3.1)) - x0p;
+      if (!inRun(x) || y < drops[x]! + 9) continue;
+      put(x, y, RIB.N1);
+      if (y % 6 === h % 6 && y < 44) {
+        side = -side;
+        if (inRun(x + side)) put(x + side, y - 1, RIB.N3);
+        if (inRun(x + 2 * side)) put(x + 2 * side, y - 1, RIB.N4);
+        if (inRun(x + side)) put(x + side, y, RIB.N2);
+      }
+    }
+  }
+}
+
+/** Rim swatch columns of the dwarf pilaster colours (`export.py` `dwarf()`): K2, K3, outline, Lw5, Lw4, K1. */
+const PIL = { K2: 0, K3: 1, O: 4, L5: 6, L4: 7, K1: 8 };
+
+/**
+ * The pilasters of a map (the dwarf seed's `pilaster` on every face run, `bays` of the look's
+ * `bay`): `body` the shaft, capital and base pixels as rim swatch columns, `dim` the shade each
+ * throws on the wall to its right, drawn from the face strip one ramp step down.
+ */
+function pilastersOf(
+  w: number,
+  h: number,
+  k: Int8Array,
+  lookAt: (x: number, fy: number) => LookDef,
+): {
+  body: Uint8Array;
+  dim: Uint8Array;
+  cols: { px: number; fy: number }[];
+} {
+  const W = w * TS;
+  const body = new Uint8Array(W * h * TS).fill(NO_RIM);
+  const dim = new Uint8Array(W * h * TS);
+  const cols: { px: number; fy: number }[] = [];
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w;) {
+      if (k[y * w + x] !== 2) {
+        x++;
+        continue;
+      }
+      const x0 = x;
+      while (x < w && k[y * w + x] === 2) x++;
+      const n = x - x0;
+      const fy = y + 1;
+      const pil = lookAt(x0, fy).pilasters;
+      if (!pil) continue;
+      const x0p = x0 * TS;
+      const y0 = (fy - 3) * TS;
+      const at = (ax: number, ry: number) =>
+        ax >= x0p && ax < x0p + n * TS ? (y0 + ry) * W + ax : -1;
+      for (const c of bays(n, 0, pil.bay)) {
+        const b = (x0 + c) * TS;
+        cols.push({ px: b, fy });
+        for (let ry = 8; ry < 47; ry++)
+          for (let j = 0; j < 3; j++) {
+            if (ry < 13 && j === 2) continue;
+            const ax = b + (ry < 13 ? 6 : 4) + j;
+            const p = at(ax, ry);
+            if (p >= 0 && (j < 2 || (ax + ry) % 2)) dim[p] = 1;
+          }
+        for (let ry = 8; ry < 47; ry++) {
+          let half = TS / 4;
+          let col = -1;
+          if (ry < 10) {
+            half = 6;
+            col = ry === 8 ? PIL.L5 : PIL.L4;
+          } else if (ry < 15) {
+            half = 5;
+            col = ry < 13 ? PIL.L4 : PIL.K1;
+          } else if (ry >= 42) {
+            half = 4 + (ry >= 44 ? 2 : 1);
+            col = ry === 42 || ry === 44 ? PIL.L4 : PIL.K2;
+          }
+          for (let i = -half; i < half; i++) {
+            const kk = i + half;
+            let v = col;
+            if (i === -half || i === half - 1) v = PIL.O;
+            else if (ry < 15 && kk === 1) v = PIL.L5;
+            else if (ry < 13 && i === half - 2) v = PIL.K3;
+            else if (col < 0) {
+              v = kk < 5 ? PIL.L5 : kk === 5 ? PIL.L4 : PIL.K2;
+              if (ry === 17 || ry === 39) v = PIL.K2;
+            }
+            const p = at(b + i, ry);
+            if (p >= 0) {
+              body[p] = v;
+              dim[p] = 0;
+            }
+          }
+        }
+      }
+    }
+  return { body, dim, cols };
+}
+
+/** The arcade of a map: per face cell (floor row, column) its drops and shelf flag; the rib pixels. */
+function arcadeOf(
+  w: number,
+  h: number,
+  k: Int8Array,
+  lookAt: (x: number, fy: number) => LookDef,
+  builtins: RoomsPlan["builtins"],
+): {
+  cells: Map<number, { drops: Uint8Array; flat: boolean }>;
+  rib: Uint8Array;
+} {
+  const W = w * TS;
+  const rib = new Uint8Array(W * h * TS).fill(NO_RIM);
+  const cells = new Map<number, { drops: Uint8Array; flat: boolean }>();
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w;) {
+      if (k[y * w + x] !== 2) {
+        x++;
+        continue;
+      }
+      const x0 = x;
+      while (x < w && k[y * w + x] === 2) x++;
+      const n = x - x0;
+      const fy = y + 1;
+      const arc = lookAt(x0, fy).arcade;
+      if (!arc) continue;
+      const drops = new Uint8Array(n * TS);
+      const flat = builtins.some(
+        ([name, bx, foot]) =>
+          foot === fy &&
+          bx >= x0 &&
+          bx < x0 + n &&
+          arc.shelves.some((p) => name.startsWith(p)),
+      );
+      let b: number[];
+      if (flat) {
+        b = [];
+        for (let c = 0; c < n; c += arc.bay) b.push(c);
+        if (n - b[b.length - 1]! < 2 && b.length > 1) b.pop();
+        b.push(n);
+      } else {
+        b = bays(n, fy * 37 + x0 * 11 + n, arc.bay);
+        for (let i = 0; i + 1 < b.length; i++)
+          for (let c = b[i]! * TS; c < b[i + 1]! * TS; c++)
+            drops[c] = archDrop(c + 0.5, b[i]! * TS, b[i + 1]! * TS, arc.drop);
+      }
+      for (let c = 0; c < n; c++)
+        cells.set(fy * w + x0 + c, {
+          drops: drops.slice(c * TS, (c + 1) * TS),
+          flat,
+        });
+      paintRibs(
+        rib,
+        W,
+        x0 * TS,
+        (fy - 3) * TS,
+        b.map((c) => (x0 + c) * TS),
+        drops,
+      );
+    }
+  return { cells, rib };
+}
 
 /** Squared Euclid distance to the nearest set pixel of `mask` (Felzenszwalb), INF if none. */
 export function edt(mask: Uint8Array, w: number, h: number): Float64Array {
@@ -266,6 +574,12 @@ export function composeRooms(
   const floorpx = new Uint8Array(N);
   const noshade = new Uint8Array(N);
   const drops = new Map<number, Uint8Array>();
+  const arcade = looks.some((l) => set.looks[l]!.arcade)
+    ? arcadeOf(w, h, k, (x, fy) => set.looks[info(x, fy).look]!, plan.builtins)
+    : undefined;
+  const pil = looks.some((l) => set.looks[l]!.pilasters)
+    ? pilastersOf(w, h, k, (x, fy) => set.looks[info(x, fy).look]!)
+    : undefined;
   const fill = (m: Uint8Array, x: number, y: number) => {
     for (let py = 0; py < TS; py++)
       m.fill(1, (y * TS + py) * W + x * TS, (y * TS + py) * W + x * TS + TS);
@@ -283,8 +597,12 @@ export function composeRooms(
       } else if (c === "W" && k[i]! >= 0) {
         const kk = k[i]!;
         const inf = info(x, y + 3 - kk);
-        const dr = new Uint8Array(TS);
-        if (set.looks[inf.look]?.vault && inf.span) {
+        let dr: Uint8Array = new Uint8Array(TS);
+        const arc = arcade?.cells.get((y + 3 - kk) * w + x);
+        if (set.looks[inf.look]?.arcade && arc) {
+          dr = arc.drops;
+          if (dr.some((v) => v)) drops.set(i, dr);
+        } else if (set.looks[inf.look]?.vault && inf.span) {
           // a passage cuts a face into segments: each is a vault of its own (V1b)
           let s0 = x;
           let s1 = x;
@@ -374,6 +692,37 @@ export function composeRooms(
       }
     return out;
   };
+  /** The arcade's rib pixels of a cell, off the rim (the seed draws them where the rim is not). */
+  const ribOf = (x: number, y: number): Uint8Array | undefined => {
+    const src = arcade?.rib ?? pil?.body;
+    if (!src) return undefined;
+    const m = new Uint8Array(TS * TS).fill(NO_RIM);
+    let any = false;
+    for (let py = 0; py < TS; py++)
+      for (let px = 0; px < TS; px++) {
+        const p = (y * TS + py) * W + x * TS + px;
+        if (!rimable[p] && src[p] !== NO_RIM) {
+          m[py * TS + px] = src[p]!;
+          any = true;
+        }
+      }
+    return any ? m : undefined;
+  };
+  /** A pilaster's shade on a face cell, off the rim. */
+  const dimOf = (x: number, y: number): Uint8Array | undefined => {
+    if (!pil) return undefined;
+    const m = new Uint8Array(TS * TS);
+    let any = false;
+    for (let py = 0; py < TS; py++)
+      for (let px = 0; px < TS; px++) {
+        const p = (y * TS + py) * W + x * TS + px;
+        if (!rimable[p] && pil.dim[p]) {
+          m[py * TS + px] = 1;
+          any = true;
+        }
+      }
+    return any ? m : undefined;
+  };
   const shadeOf = (x: number, y: number): Uint8Array | undefined => {
     const m = new Uint8Array(TS * TS);
     let any = false;
@@ -402,6 +751,21 @@ export function composeRooms(
     }
     const look = set.looks[inf.look]!;
     const n = set.blocks.length;
+    if (look.floorMix === "weighted") {
+      // the elf key frame's block per 3 by 3 group (`keyframe_healer.shell`), no flip
+      const bx = Math.floor(x / 3);
+      const by = Math.floor(y / 3);
+      const hh =
+        (Math.imul(bx, 73856093) ^
+          Math.imul(by, 19349663) ^
+          Math.imul(bx * by, 83492791)) &
+        0xffff;
+      const ws = look.weights ?? set.blocks;
+      return {
+        base: `${look.floor}-${ws[hh % ws.length]}-${(y % 3) * 3 + (x % 3)}`,
+        overlays: [],
+      };
+    }
     if (look.floorMix === "cell") {
       // the quarry grout repeats every tile, so any ninth of any block joins any other
       const hh = cellHash(x, y);
@@ -459,6 +823,18 @@ export function composeRooms(
         },
         overlays: [],
       };
+      if (look.arcade) {
+        art.face!.shift = look.arcade.shift;
+        if (arcade?.cells.get(fy * w + x)?.flat) art.face!.noTrim = true;
+        const rib = ribOf(x, y);
+        if (rib) art.rib = rib;
+      }
+      if (look.pilasters) {
+        const rib = ribOf(x, y);
+        if (rib) art.rib = rib;
+        const dim = dimOf(x, y);
+        if (dim) art.dim = dim;
+      }
     } else {
       if (cls.every((v) => v === ROOMS_VOID))
         return { base: "void", overlays: [] };
@@ -476,6 +852,7 @@ export function composeRooms(
   };
   return {
     grid: g,
+    pilasters: pil?.cols ?? [],
     classes,
     pick(x, y) {
       const i = y * w + x;
@@ -485,16 +862,23 @@ export function composeRooms(
   };
 }
 
-/** The rows a vaulted face cell shows: per column, runs of (dst row, strip row, length) in the 48 px strip. */
+/**
+ * The rows a vaulted face cell shows: per column, runs of (dst row, strip row, length) in the 48 px
+ * strip. `shift` rows move down by the drop; `noTrim` shows rows 14 to 18 in the trim rows 8 to 12
+ * (the elf arcade's shelf runs, the seed's `no_trim`).
+ */
 export function vaultRuns(
   row: number,
   drop: number,
+  shift = SHIFT,
+  noTrim = false,
 ): [number, number, number][] {
   const runs: [number, number, number][] = [];
   let cur: [number, number, number] | null = null;
   for (let r = 0; r < TS; r++) {
     const R = row * TS + r;
-    const src = R < drop ? -1 : R < drop + SHIFT ? R - drop : R;
+    let src = R < drop ? -1 : R < drop + shift ? R - drop : R;
+    if (noTrim && src >= 8 && src <= 12) src += 6;
     if (src < 0) {
       cur = null;
       continue;
@@ -528,10 +912,15 @@ export interface WindowBuiltin {
   flip: boolean;
 }
 
-/** The plan's window built-ins: names holding `window`, not the window seats. */
+/** The plan's window built-ins: names holding `window`, not the window seats or benches. */
 export function windowBuiltins(plan: RoomsPlan): WindowBuiltin[] {
   return plan.builtins
-    .filter(([name]) => name.includes("window") && !name.includes("seat"))
+    .filter(
+      ([name]) =>
+        name.includes("window") &&
+        !name.includes("seat") &&
+        !name.includes("bench"),
+    )
     .map(([name, x, foot, lift, flip]) => ({
       name,
       x,

@@ -2246,3 +2246,64 @@ art: `brimmer-table-lamp-0-lit` is drawn in `seed_table_lamp.py` but not in the 
 interior sheets, so table lamps glow without a lit picture until it is exported. Look:
 `art-source/build/review/l1-lamps.png` (general store, 12:00 and 21:00 winter; script
 `scripts/playtest/l1-look.mjs`).
+
+### Owner's look: V4d2 and V5d2 approved (2026-12-15f)
+
+The owner approved the healer (`v4d2-healer-3x.png`) and the library (`v5d2-library-3x.png`, dusk)
+as drawn: the runner and the cushions stay, the Brimmer height stays as the people art sets it.
+Next: V4e and V5e, each set in game with its `lamps` entry, then V6.
+
+### Built: V4e (2026-12-15)
+
+The healer in game, in the elf set (rulings 1 to 4 unchanged).
+
+- **Sheet:** `export.py` `elf()` packs the frozen `elf/*.png` as `int-elf-*` into
+  `art/interiors/interior-elf-16x16` (60 cells: face rows, board ninths, doorway, passage, the
+  eight named rim pieces, `rim`, `void`), `-16x32`, `-16x48`, `-32x48`, `-32x32`, `-48x32` and
+  `-64x16`, tall pieces on the cell's foot. The rim swatch holds the silver rim classes, void, then
+  the rib vine greens (needle 1 to 4). `hearth-healer` and `-lit`, the window and its night
+  picture and the elf core set pieces the key frame places (`furniture/elf/<id>-0.png`, lit lamps
+  too) are packed as they are; no picture was cut or changed.
+- **Picker:** an `elf` set (one look `e`, `floorMix: "weighted"`, the key frame's block hash) and a
+  `healer` plan (one room, the key frame's face strips, its built-ins, mats, rugs, wall pieces and
+  furniture in the key frame's draw order). `interior-rooms.ts` ports the arcade of `render` whole:
+  `bays`, `arch_drop`, the arch shift (`vaultRuns` takes the shift and `noTrim`), shelf runs with
+  no trim and a rib every 3 cells (`arcade.shelves` prefixes), and `rib` (knots, vines, leaves) as
+  a per pixel `rib` layer drawn like the rim rule. Python's half to even rounding is ported
+  (`pyRound`). The Brimmer path is unchanged (its test passes).
+- **Measured:** the healer's rim, arch tops and ribs equal the key frame in all 292 rule cells
+  (`tests/fixtures/elf-healer-rims.json`, made by `elf/rims_fixture.py`).
+- **Lamps:** `lamps` maps `elf-wall-lamp-0`, `moonpetal-lamp-0` and `hearth-healer` (to
+  `grown-hearth`, radius 4), so the hearth glows and shows its lit picture whenever lamps are on.
+- **Collision:** the ward's upper beds and screen are drawn at rows 16 and 17, so rows 15 to 17
+  stay solid (the bed aisles blocked) and the old stretched blocks at rows 18 and 19 are open. The
+  lower beds and screen moved to where they are drawn (13 and 14, 17, 19 and 20), the 1 wide gap
+  at 18 blocked; fixture tiles follow. Every door, the counter and both private rooms stay
+  reachable, no new narrow aisle.
+- **Judgement calls:** window benches are no longer taken for windows (no day patch); the hearth is
+  always lit indoors as a built-in lamp, not by hand; the key frame's day pools under windows are
+  the game's own window patches.
+- **Remains:** the owner's look at `art-source/build/review/v4e-healer-game.png`; V5e (library).
+
+### Built: V5e (2026-12-15)
+
+The library in game, in the dwarf set (rulings 1 to 4 and the V5d2 art unchanged).
+
+- **Sheet:** `export.py` `dwarf()` packs the frozen `dwarf/*.png` as `int-dwarf-*`: `interior-dwarf-16x16`
+  (face rows, `<face>-dn-<row>`, flag ninths, doorway, passage, eight named rim pieces, `rim`, `void`)
+  and 13 sheets by size (lamps, cases, stacks, hearths, rugs, runner, counter, display, table, kitchen,
+  stand, the core set pieces the key frame places). No picture changed.
+- **Picker:** a `dwarf` set (look `d`, weighted flags) and a `library` plan, built-ins in the key
+  frame's draw order (rugs, wall pieces, standing pieces by foot, 13 pilaster lamps last), `HALLW`,
+  `STACK22`, `STACK26` as placed. `interior-rooms.ts` ports the pilasters (`pilastersOf`) as rim
+  swatch columns; the shade they throw is drawn from `-dn-` cells (the face one ramp step down).
+  `tests/interior-dwarf.test.ts`: all 730 rule cells equal the key frame
+  (`dwarf/rims_fixture.py`), the lamps sit on its pilasters.
+- **Marks:** floor specks and cracks are baked in the flag cells and come through. The dusk gold wash
+  is not drawn (per pixel ramp swaps at night would be a new system); the L1 pool and halo stand in.
+- **Lamps:** `lamp`, `dwarf-wall-lamp-0` radius 2, `forge-lamp-0` 6, both hearths `stone-hearth-screen` 4.
+- **Collision:** the nook hearth, bedroom shelf, forge lamp and two moss plants were walk through; now
+  blocked, with the 1 wide pockets in front of the shelf and east plant. Doors, markers and the counter
+  stay reachable, no narrow aisle.
+- **Look:** `art-source/build/review/v5e-library-game.png`. Judgement calls: lamps lit by day indoors
+  (built-in lamp rule); chairs at half tiles beside tables stay walk through.

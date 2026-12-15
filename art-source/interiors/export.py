@@ -15,6 +15,20 @@ the timber rim, void and cream rim), `-16x48` (the whole face strips for the vau
 island, range, larder, child bed), `-16x32` (counters, bins, kitchen strip, stand) and
 `-32x48` (display, crates); tall pieces sit on the cell's foot.
 
+The elf set (note 136 V4e, `elf/*.png`, frozen) packs the same way as `int-elf-<piece>`: face strips
+cut to rows, board blocks to ninths, doorway, passage, the named rim pieces (the seed's `render`
+on its sample room with the ribs left out, transparent off the rim), `int-elf-rim` (the swatch: the
+silver rim classes, void, then the rib vine greens) and `void`; the built-ins, the healer hearth and
+the elf core set pieces the healer plan places (`furniture/elf/<id>-0.png`), tall pieces on the
+cell's foot.
+
+The dwarf set (note 136 V5e, `dwarf/*.png`, frozen) packs as `int-dwarf-<piece>`: face strips cut to
+rows plus `<face>-dn-<row>` (the same rows one ramp step down, clear where the strip is the outline,
+for the shade a pilaster throws), flag blocks to ninths, doorway, passage, the named rim pieces (the
+seed's `render` on its sample room without pilasters, transparent off the rim), `int-dwarf-rim` (the
+swatch: the rim classes, void, then the pilaster colours) and `void`; the built-ins and the dwarf core
+set pieces the key frame places (`furniture/dwarf/<id>-0.png`) by their own size, tall ones on the foot.
+
 Keys are `int-human-<piece>`; the cellar's stone set (`stone/seed_stone.py`) is `interior-stone-16x16`, keys
 `int-stone-<piece>`. A face strip (16 by 48) gives `int-human-face-<kind>-<row>` for
 rows 0 (top) to 2; a flag block (48 by 48) gives `int-human-flag-<block>-<i>`, i = row * 3 +
@@ -100,6 +114,10 @@ def main():
           "int-stone-")
     # the Brimmer set (note 136 V2)
     brimmer(pal)
+    # the elf set (note 136 V4e)
+    elf(pal)
+    # the dwarf set (note 136 V5e)
+    dwarf(pal)
 
 
 
@@ -260,6 +278,171 @@ def brimmer(pal):
     for size in ((32, 32), (48, 48), (64, 48), (48, 32), (32, 64), (64, 32), (64, 16), (80, 32), (80, 48),
                  (80, 16)):
         write(f"interior-brimmer-{size[0]}x{size[1]}", more(size), size[0], size[1], pal, pre, foot=True)
+
+
+# the elf set (V4e): sheet size -> names, from `elf/*.png`; `-0` names are the elf core set pieces
+# of `art-source/furniture/elf/` the healer plan places as built-ins
+ELF = {
+    (16, 32): ["counter-left", "counter-mid", "counter-mid-b", "counter-right", "herb-rack", "kcounter", "ksink",
+               "kstove", "stand-elf", "window", "window-night", "grown-chair-0", "moonpetal-lamp-0",
+               "moonpetal-lamp-0-lit", "potted-fern-0", "living-vine-0", "elf-wall-lamp-0", "elf-wall-lamp-0-lit",
+               "bark-painting-0", "woven-screen-window-0"],
+    (16, 48): ["herb-shelf-0", "herb-shelf-1", "herb-shelf-2", "remedy-shelf-0", "remedy-shelf-1", "linen-shelf",
+               "klarder", "plant-stand", "willow-screen"],
+    (32, 48): ["ward-bed", "ward-bed-b", "hearth-healer", "hearth-healer-lit", "curved-table-0", "grown-bed-0"],
+    (32, 32): ["curved-shelf-0", "window-bench-0"],
+    (48, 32): ["reed-mat", "leaf-rug-0"],
+    (64, 16): ["reed-runner"],
+}
+
+
+def elf_seed():
+    spec = importlib.util.spec_from_file_location("eseed", os.path.join(HERE, "elf", "seed.py"))
+    es = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(es)
+    return es
+
+
+def elf(pal):
+    es = elf_seed()
+    tiles = es.load()
+    furn = os.path.join(HERE, "..", "furniture", "elf")
+    for names in ELF.values():
+        for n in names:
+            if n not in tiles:
+                src = os.path.join(HERE, "elf", n + ".png")
+                tiles[n] = px.read_indexed(src if os.path.exists(src) else os.path.join(furn, n + ".png"))
+    data = json.load(open(os.path.join(ROOT, "src", "content", "interior-rooms.json")))["sets"]["elf"]
+    out = {}
+    faces = [n for n in tiles if n.startswith("face-")]
+    for n in faces:
+        for r in range(3):
+            out[f"{n}-{r}"] = tiles[n][r * TS:(r + 1) * TS]
+    for b in data["blocks"]:
+        a = tiles[f"board-{b}"]
+        for i in range(9):
+            r, c = divmod(i, 3)
+            out[f"board-{b}-{i}"] = a[r * TS:(r + 1) * TS, c * TS:(c + 1) * TS]
+    for n in ("doorway", "passage"):
+        out[n] = tiles[n]
+    # the named rim pieces: the sample room's rim only (the ribs left out, every picture plain)
+    s = es.I("stone", 0)
+
+    class Plain(dict):
+        def __missing__(self, k):
+            return np.full((3 * TS, 3 * TS) if k.startswith("board-") else (3 * TS, TS), s, np.uint8)
+
+    rib, es.rib = es.rib, lambda face_px, *a: face_px
+    renders = {}
+    for look, rows in data["samples"].items():
+        renders[look] = es.render(rows, lambda x, y: "face-plain-0", lambda x, y: np.full((TS, TS), s, np.uint8),
+                                  Plain(doorway=np.full((TS, TS), s, np.uint8)))
+    es.rib = rib
+    for name, (look, cx, cy) in data["named"].items():
+        cell = renders[look][cy * TS:(cy + 1) * TS, cx * TS:(cx + 1) * TS].copy()
+        cell[cell == s] = 0
+        out[name] = cell
+    rim = np.zeros((TS, TS), np.uint8)
+    S, N = es.S, es.N
+    for c, i in enumerate([S(2), S(3), S(4), S(5), es.O, es.VOID, N(1), N(2), N(3), N(4)]):
+        rim[:, c] = i
+    out["rim"] = rim
+    out["void"] = np.full((TS, TS), es.VOID, np.uint8)
+    pre = "int-elf-"
+    write("interior-elf-16x16", out, TS, TS, pal, pre)
+    write("interior-elf-16x48", {**{n: tiles[n] for n in faces}, **{n: tiles[n] for n in ELF[(16, 48)]}}, TS,
+          3 * TS, pal, pre, foot=True)
+    for size, names in ELF.items():
+        if size != (16, 48):
+            write(f"interior-elf-{size[0]}x{size[1]}", {n: tiles[n] for n in names}, size[0], size[1], pal, pre,
+                  foot=True)
+
+
+# the dwarf set (V5e): sheet size -> names, from `dwarf/*.png`; `-0` names are dwarf core set pieces of
+# `art-source/furniture/dwarf/` the library plan places; `slab-table-library` and `stone-chair-cushion`
+# are the key frame's interior variants (in `dwarf/`)
+DWARF = {
+    (16, 24): ["lamp", "lamp-lit"],
+    (16, 32): ["counter-left", "counter-mid", "counter-mid-b", "counter-right", "kcounter", "ksink", "kstove",
+               "low-shelf", "shelf-side", "stand-dwarf", "window", "window-night", "stone-chair-0",
+               "stone-chair-cushion", "forge-lamp-0", "forge-lamp-0-lit", "cave-moss-plant-0", "rune-painting-0",
+               "dwarf-wall-lamp-0", "dwarf-wall-lamp-0-lit"],
+    (16, 36): ["shelf-books-0", "shelf-books-1", "shelf-scrolls", "shelf-ledgers", "shelf-mixed", "shelf-half",
+               "shelf-door", "pantry-shelf-0", "pantry-shelf-1"],
+    (16, 48): ["klarder", "stack-books-0", "stack-books-1", "stack-scrolls", "stack-ledgers", "stack-candle",
+               "stack-slab"],
+    (32, 32): ["iron-shelf-0"],
+    (32, 44): ["display-case"],
+    (32, 48): ["hearth", "hearth-lit", "slab-table-library", "stone-bed-0"],
+    (48, 32): ["rug-room"],
+    (48, 48): ["hearth-wide", "hearth-wide-lit"],
+    (64, 40): ["reading-table"],
+    (64, 64): ["rug-hall"],
+    (80, 32): ["rug-long"],
+    (192, 14): ["rug-runner"],
+}
+
+
+def dwarf_seed():
+    spec = importlib.util.spec_from_file_location("dseed", os.path.join(HERE, "dwarf", "seed.py"))
+    ds = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ds)
+    return ds
+
+
+def dwarf(pal):
+    ds = dwarf_seed()
+    tiles = ds.load()
+    furn = os.path.join(HERE, "..", "furniture", "dwarf")
+    for names in DWARF.values():
+        for n in names:
+            if n not in tiles:
+                src = os.path.join(HERE, "dwarf", n + ".png")
+                tiles[n] = px.read_indexed(src if os.path.exists(src) else os.path.join(furn, n + ".png"))
+    data = json.load(open(os.path.join(ROOT, "src", "content", "interior-rooms.json")))["sets"]["dwarf"]
+    out = {}
+    faces = [n for n in tiles if n.startswith("face-")]
+    for n in faces:
+        dn = np.vectorize(ds.step_down)(tiles[n]).astype(np.uint8)
+        dn[tiles[n] == ds.O] = 0
+        for r in range(3):
+            out[f"{n}-{r}"] = tiles[n][r * TS:(r + 1) * TS]
+            out[f"{n}-dn-{r}"] = dn[r * TS:(r + 1) * TS]
+    for b in data["blocks"]:
+        a = tiles[f"flag-{b}"]
+        for i in range(9):
+            r, c = divmod(i, 3)
+            out[f"flag-{b}-{i}"] = a[r * TS:(r + 1) * TS, c * TS:(c + 1) * TS]
+    for n in ("doorway", "passage"):
+        out[n] = tiles[n]
+    # the named rim pieces: the sample room's rim only (no pilasters, every picture plain)
+    s = ds.I("stone", 0)
+
+    class Plain(dict):
+        def __missing__(self, k):
+            return np.full((3 * TS, TS), s, np.uint8)
+
+    keep, ds.pilaster = ds.pilaster, lambda face_px, c0, cols: face_px
+    renders = {}
+    for look, rows in data["samples"].items():
+        renders[look], _ = ds.render(rows, lambda x, y: "face-plain-0", lambda x, y: np.full((TS, TS), s, np.uint8),
+                                     Plain(doorway=np.full((TS, TS), s, np.uint8)))
+    ds.pilaster = keep
+    for name, (look, cx, cy) in data["named"].items():
+        cell = renders[look][cy * TS:(cy + 1) * TS, cx * TS:(cx + 1) * TS].copy()
+        cell[cell == s] = 0
+        out[name] = cell
+    rim = np.zeros((TS, TS), np.uint8)
+    K, Lw = ds.K, ds.Lw
+    for c, i in enumerate([K(2), K(3), K(2), K(4), ds.O, ds.VOID, Lw(5), Lw(4), K(1)]):
+        rim[:, c] = i
+    out["rim"] = rim
+    out["void"] = np.full((TS, TS), ds.VOID, np.uint8)
+    pre = "int-dwarf-"
+    write("interior-dwarf-16x16", out, TS, TS, pal, pre)
+    for size, names in DWARF.items():
+        write(f"interior-dwarf-{size[0]}x{size[1]}", {n: tiles[n] for n in names}, size[0], size[1], pal, pre,
+              foot=True)
 
 
 if __name__ == "__main__":
