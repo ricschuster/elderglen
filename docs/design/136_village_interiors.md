@@ -804,3 +804,29 @@ window), `floor-cushion` 16x16, `cook-range` 32x48. `SHAPED` is empty; P3b adds 
   script clamps a shade to the lightest step a ramp has; the cook range's hanging pans are
   drawn on the rail above the range and leave a clear gap where the wall shows.
 - Review image: `art-source/build/review/p3a-seed.png` (`review_p3a.py`).
+
+### Built: P3b1 (2026-12-14)
+
+Shape pass on 8 of the 21 P3a seeds, redrawn from hand coordinates by
+`art-source/interiors/brimmer/hand_signature.py` (boxes, rows and small sprite maps, no scatter, no random
+numbers), judged at 8x and in a 2x view, two rounds. Sizes kept. The 8 PNGs are the source now: `SHAPED` in
+`seed_signature.py` holds them, even with `--force`. Sheets re-exported; only those 8 cells changed (checked
+cell by cell against `HEAD`). Review: `art-source/build/review/p3b1-before-after.png` (`review_p3b1.py`).
+
+- **Iron** is now blackened: `silver` 0 body, `void` shade, `silver` 1 and 2 only on lit edges.
+- **work-stove:** a cast iron box stove on legs with a stove pipe and collar, a fire door with an unlit
+  glow slot, a damper dial, two flat irons on the top plate, on a stone pad.
+- **cook-range:** a black iron range set in a brick surround, hob lids, an oven door with a brass knob, an
+  ash drawer; the pan and ladle rail is bracketed to the brick.
+- **round-stove:** a pot bellied stove on three feet with a door, a neck and a pipe; the round hearth stone is
+  kept from P3a.
+- **forge-hearth:** the tiled roof is gone: a sooty brick chimney breast rises straight up to a mantel
+  shelf (crock, candlestick); dark iron pot crane and kettle.
+- **inglenook:** a deeper opening (soot back, shaded side reveals, an oak seat at each side), an iron bread
+  oven door in the right jamb, a dark iron pot on a chain.
+- **carved-hearth:** the frieze is a sunk panel with a carved leaf trail either side and a scaled beaver tail
+  in the middle, done as lit and shaded shapes.
+- **cook-hearth, box-bed:** joins, outline and depth; the cook hearth has a stone stack, a mantel ledge and a
+  roast on a spit inside the opening; the box bed has finials, a raised back panel, a quilt with a turned
+  sheet, a gathered curtain with rings and two raised drawer panels.
+- **Judgement call:** the hearth logs keep the P3a log shape (cold, a few dull embers) in all five hearths.
