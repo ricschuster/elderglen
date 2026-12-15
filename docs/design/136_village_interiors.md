@@ -781,3 +781,26 @@ Packages, one agent at a time: **P3a** seed the new pieces (about 16; the shape 
 so no polish); **P3b** shape pass; **P3c** place the shops' households (store, smithy, hatter,
 sawmill); **P3d** place the inn and the three burrows; **P3e** independent review and fixes, as
 often as the reviewer calls for; **P3f** hand draw round on the new pieces; then the owner's look.
+
+### Built: P3a (2026-12-14)
+
+The 21 household signature pieces are seeded (structure pass, no polish) by
+`art-source/interiors/brimmer/seed_signature.py`, in the style of the H2 seeds (oak ramp, set outline, lit
+top and left edges; iron is the silver ramp, brick the terracotta ramp). Pieces: `diner-table-l/r`
+(64x32 halves cut from one drawn 128x32 table, so the boards and apron join seamlessly) and
+`diner-bench-0/1` (64x16, one cushioned, one worn); `box-bed` 32x48, `forge-hearth` 64x48; `work-stove`
+48x48, `sketch-desk` 32x32; `inglenook` 48x48, `settle` 16x32, `kitchen-table` 80x32; `carved-hearth`
+80x48 (oak leaves and a beaver tail, no Stardew motifs), `trestle-table` 64x32, `turned-chair` 16x32;
+`staging-bench-0/1` 32x32, `cook-hearth` 32x48; `round-stove` 32x48; `window-seat` 32x32 (no
+window), `floor-cushion` 16x16, `cook-range` 32x48. `SHAPED` is empty; P3b adds names as the shape pass lands.
+
+- **Packing:** `export.py` `SIGNATURE`, appended after `HOUSEHOLD_SEED`. Checked cell by cell
+  against `HEAD`: no existing cell changed, names only appended. Four new Brimmer sheet sizes: 64x16
+  (benches), 64x32 (diner halves, trestle table), 80x32 (kitchen table) and 80x48 (carved hearth),
+  the way 48x32 and 32x64 were added; no piece was split except the diner table. The sheet JSON
+  files are now Prettier formatted (one name per line), which is why the older small sheets show
+  a formatting diff.
+- **Judgement calls:** the diner table is two 64x32 cells, not a new 128x32 sheet; ramp lengths differ, so the
+  script clamps a shade to the lightest step a ramp has; the cook range's hanging pans are
+  drawn on the rail above the range and leave a clear gap where the wall shows.
+- Review image: `art-source/build/review/p3a-seed.png` (`review_p3a.py`).
