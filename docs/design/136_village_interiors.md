@@ -2229,3 +2229,20 @@ so `--sheet` and the key frame load the new pictures); `hand_v5b2.py` was not re
   drop), the cushion colour, and the Brimmer height (people art).
 - **Review images (not committed):** `art-source/build/review/v5d2-library-3x.png`,
   `v5d2-library-dusk-3x.png`, `v5d2-set-8x.png`.
+
+### Built: L1 (2026-12-15)
+
+Built-in lamps light up (V5 ruling 4). Lamps are found by data: a set in
+`src/content/interior-rooms.json` has an optional `lamps` map of built-in picture name to the
+furniture id whose `light` radius it casts (the Brimmer set lists `brimmer-wall-lamp-0` and
+`brimmer-table-lamp-0`), so the dwarf library joins by adding its set entry only. `lampBuiltins`
+(`src/core/interior-rooms.ts`) returns them from a plan; the radius is the matching furniture
+piece's (2 for the wall lamp, 6 for the table lamp), 3 if it has none. `lightLayer` adds one
+`onlyAtNight` glow per lamp on a rooms map, centred at the foot row minus the lift in tiles.
+The scene (`drawRoomLamps` in `farm-draw.ts`) lays the `<picture>-lit` image over the plain one
+whenever lamps are on (always indoors), redrawn on the existing lamp change. Maps covered: every
+map in `interior-rooms.json` (the Brimmer village interiors). Hearths stay by hand. Missing lit
+art: `brimmer-table-lamp-0-lit` is drawn in `seed_table_lamp.py` but not in the placed or
+interior sheets, so table lamps glow without a lit picture until it is exported. Look:
+`art-source/build/review/l1-lamps.png` (general store, 12:00 and 21:00 winter; script
+`scripts/playtest/l1-look.mjs`).

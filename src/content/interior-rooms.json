@@ -2,6 +2,10 @@
   "sets": {
     "brimmer": {
       "prefix": "int-brimmer-",
+      "lamps": {
+        "brimmer-wall-lamp-0": "brimmer-wall-lamp",
+        "brimmer-table-lamp-0": "brimmer-table-lamp"
+      },
       "looks": {
         "t": {
           "face": "tface",
