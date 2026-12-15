@@ -23,7 +23,7 @@ describe("villagersOn", () => {
     const g = newGame();
     const list = villagersOn(g, "general-store", MON, at(10));
     const odette = list.find((p) => p.id === "odette");
-    expect(odette).toMatchObject({ x: 6, y: 20 });
+    expect(odette).toMatchObject({ x: 4, y: 27 });
     expect(
       villagersOn(g, "healer", MON, at(10)).some((p) => p.id === "odette"),
     ).toBe(false);
@@ -57,7 +57,7 @@ describe("villagersOn", () => {
   it("finds a person by tile", () => {
     const g = newGame();
     const list = villagersOn(g, "general-store", MON, at(10));
-    expect(presentAt(list, 6, 20)?.id).toBe("odette");
+    expect(presentAt(list, 4, 27)?.id).toBe("odette");
     expect(presentAt(list, 0, 0)).toBeUndefined();
   });
 });

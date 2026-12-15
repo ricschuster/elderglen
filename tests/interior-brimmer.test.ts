@@ -53,15 +53,22 @@ const names = new Set(
 );
 
 describe("Brimmer rooms picker (note 136 V2)", () => {
-  it("draws every wall top and rim of the store as the key frame does, cell by cell", () => {
+  it("draws every wall top and rim of the store shop as the key frame does, cell by cell", () => {
+    // The key frame is the approved store (V1) in its old coordinates; the shop part moved by
+    // (-2, +7) when the family part was re-planned (note 136 P2d). Cells outside the old shop
+    // block are not compared: five wall cells beside the new rooms (the bay's top corner and the
+    // west wall end), whose neighbours changed.
+    const edge = new Set(["19,23", "20,23", "21,23", "0,24", "17,24"]);
     const cells = rims.cells as Record<string, string>;
     const bad: string[] = [];
-    for (let y = 0; y < h; y++)
-      for (let x = 0; x < w; x++) {
-        // outside cells are not drawn (the key frame fills them with void)
+    for (let oy = 16; oy < 34; oy++)
+      for (let ox = 2; ox < 24; ox++) {
+        const x = ox - 2;
+        const y = oy + 7;
         if (base.grid.cells[y * w + x] === ".") continue;
-        const want = cells[`${x},${y}`]
-          ? decode(cells[`${x},${y}`]!)
+        if (edge.has(`${x},${y}`)) continue;
+        const want = cells[`${ox},${oy}`]
+          ? decode(cells[`${ox},${oy}`]!)
           : ".".repeat(256);
         const got = Array.from(rooms.classes(x, y), (v) =>
           v === NO_RIM ? "." : CODE[v],
@@ -107,19 +114,19 @@ describe("Brimmer rooms picker (note 136 V2)", () => {
   });
 
   it("papers and floors the private rooms in their coverings", () => {
-    expect(rooms.pick(5, 9)!.cover?.key).toBe("int-floor-rush");
-    expect(rooms.pick(15, 4)!.cover?.key).toBe("int-floor-checker");
-    // the parents' top wall: face rows above floor row 7
-    expect(rooms.pick(5, 6)!.face?.strip).toBe("int-wallpaper-sprig");
-    expect(rooms.pick(5, 22)!.base).toMatch(/^plank-[abcd]-\d$/);
-    expect(rooms.pick(12, 12)!.base).toMatch(/^quarry-[abcd]-\d$/);
+    expect(rooms.pick(30, 6)!.cover?.key).toBe("int-floor-rush");
+    expect(rooms.pick(3, 19)!.cover?.key).toBe("int-floor-checker");
+    // the parents' top wall: face rows above floor row 3
+    expect(rooms.pick(30, 2)!.face?.strip).toBe("int-wallpaper-sprig");
+    expect(rooms.pick(3, 29)!.base).toMatch(/^plank-[abcd]-\d$/);
+    expect(rooms.pick(12, 19)!.base).toMatch(/^quarry-[abcd]-\d$/);
   });
 
   it("mixes the plank blocks with flips and the quarry per cell", () => {
     const flips = new Set<boolean>();
     const blocks = new Set<string>();
-    for (let y = 19; y <= 29; y++)
-      for (let x = 3; x <= 18; x++) {
+    for (let y = 26; y <= 36; y++)
+      for (let x = 1; x <= 16; x++) {
         const a = rooms.pick(x, y)!;
         if (!a.base.startsWith("plank")) continue;
         flips.add(!!a.flipX);
@@ -128,7 +135,7 @@ describe("Brimmer rooms picker (note 136 V2)", () => {
     expect(flips.size).toBe(2);
     expect(blocks.size).toBe(4);
     // a plank block is one block over its 3 by 3 group
-    const g = [0, 1, 2].map((d) => rooms.pick(6 + d, 21 + 1)!);
+    const g = [0, 1, 2].map((d) => rooms.pick(3 + d, 28)!);
     expect(new Set(g.map((a) => a.base.slice(0, 7))).size).toBe(1);
   });
 

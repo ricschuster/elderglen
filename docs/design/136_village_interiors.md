@@ -525,3 +525,228 @@ order (e)).
     hanging bowl is a red cup.
   - **Left:** the pantry basket weave is still a two tone check (it is weave, 6 px wide). No px cleanup ops
     were needed beyond the lists after the 8x read back; px lint is clean on all 14.
+
+## Addendum: a plan of its own per house (owner, 2026-12-14)
+
+After the look at `h2-seed.png` the owner found the household look good but the burrows too
+alike. Cause: note 86 batch 3 drew all three from one template (kitchen and pantry north
+through a 2 wide passage, living room in the middle, a bedroom each side, door south), and the
+shops' family rooms follow it too; H1 then gave every living room the same hearth, settee,
+plant, lamp and rug. Ruling (owner, option "unique plan per house", as Stardew's villager
+homes are each their own map; not checked against the saved pages): **all eight Brimmer maps
+get a plan of their own**, shaped by who lives there, and their own furnishing.
+
+### Rules for the new plans
+
+1. **A different spine per house.** No two houses share the way rooms hang together (chain,
+   corridor, hub, open plan, winding passage, one room). The entry also varies: straight into a
+   kitchen, into a hall, into a parlour.
+2. **One signature room or feature per house** that no other house has.
+3. **No standard living room.** Hearth place, seating and rug differ per house; some homes
+   live in the kitchen and have no living room.
+4. **Shop rooms stay** (approved V3): store floor and human corner, smithy shop and forge, hat
+   shop, inn tap room and guest rooms, sawmill shop and workshop. Only the family rooms behind
+   are re-planned (judgement call; the owner can widen it).
+5. **Kept from note 86 and 61:** the outdoor warp and entry tile, gated bedrooms, 2 wide public
+   aisles, every floor tile and mark reachable, 3 row top walls (note 133), wallpaper and
+   floor per resident (V3a). The map size may change; the inside need not match the outside.
+
+### The eight plans (briefs)
+
+| Map | People | Spine | Signature |
+| --- | --- | --- | --- |
+| Store | Odette, Dorrie, Fitch | Chain: shop, stockroom, kitchen | The family lives in a big kitchen-diner (one long table, no living room); Fitch's room off the stockroom |
+| Smithy | Bramwell alone | One room | Kitchen and sitting corner in one room against the warm forge wall, the bed in a box-bed alcove |
+| Hatter | Cordelia, Barnaby (siblings) | Corridor | A workroom between shop and home (hat blocks, dye pots); a hall with the rooms off it; Barnaby's sketching corner under a north window |
+| Inn | Hattie, Podge, Pim, Aldreth lodging | Kitchen hub | The family sits round the big kitchen hearth (no separate family room); Pim's room a small nook off it |
+| Sawmill | Tilda, Rufus, Wren | Open plan, split level | Carpenters built their own home: one big timbered room with a carved hearth, a step up to the bedrooms |
+| Gardener's burrow | Alder alone | Long, east to west | The potting room grows into a garden room with a window run; kitchen and sitting in one small room |
+| Retired burrow | Hester, Walter, Toby | Hub and spokes | A round parlour in the middle, every room off it (kitchen, pantry, couple's room, Toby's room, sunroom) |
+| Young adults' burrow | Linnet, Thistle (both at the inn) | Winding warren | Entry straight into the kitchen (Thistle cooks), a crooked passage, two small bedrooms at opposite ends, a shared nook instead of a living room |
+
+### Steps
+
+- **P1 plans:** new plan functions in `docs/design/drafts/interiors-draft/plans.py`, run
+  `gen.py` checks, previews for the owner's look (all eight on one sheet).
+- **P2 maps:** `tmj-to-map.mjs`, grow the top walls, then the rooms
+  (`interior-rooms.json`), built-ins, gates, villager marks and `interior-plans.ts`; tests and
+  the playtest targets.
+- **P3 furnishing:** per household (rule 3), with the shape pass, the independent review,
+  fixes and the hand draw round before the owner's look.
+
+### Built: P1 (2026-12-14)
+
+Plans drafted in `docs/design/drafts/interiors-draft/plans.py` (the plan ASCII is in each
+`.txt`), checked with `gen.py`, shown on one sheet by `sheet_p1.py`. Review image:
+`art-source/build/review/p1-plans.png` (shop rooms greyed, family rooms named).
+
+- **Store** (`general-store-v2`, 36 by 37): chain shop, stockroom, kitchen-diner; signature
+  the long table with benches both sides and a small hearth, no living room; Fitch's room
+  off the stockroom, Odette and Dorrie's room north of the diner.
+- **Smithy** (22 by 24): one room on the forge's north wall; signature the kitchen run and
+  hearth sharing the forge chimney wall, with a box-bed alcove behind the gate.
+- **Hatter** (22 by 36): corridor; signature the workroom (hat blocks, dye pots, a stove)
+  between shop and hall, Cordelia west, kitchen east, Barnaby's sketching room at the north
+  end.
+- **Inn** (42 by 32): kitchen hub; signature the big hearth the family sits round, pantry
+  north, parents south, Pim's small nook east; tap room, guest wing and courier stay.
+- **Sawmill** (30 by 30): open plan, split level; signature the carved hearth in one
+  timbered hall, stairs up to a gallery with a bedroom at each end.
+- **Gardener's burrow** (33 by 15): long, east to west; entry into the garden room (window
+  run), then kitchen-sitting in one small room, then the bedroom.
+- **Retired burrow** (32 by 24): hub and spokes; signature the round parlour with a central
+  stove, entry straight into it, kitchen, pantry, couple's room, Toby's room, sunroom off it.
+- **Young burrow** (24 by 22): winding warren; entry straight into the kitchen, a crooked
+  passage, Linnet NW and Thistle E at opposite ends, a shared nook (no living room).
+
+Gates and marks: gate ids unchanged per map (`parents`/`child` at the store, sawmill and
+inn, plus `courier` at the inn; `smith`; `cordelia`, `barnaby`; `gardener`; `couple`,
+`grandchild`; `young-a`, `young-b`). Every old mark name is kept; the store gets the
+pilot's marks including `door-kitchen-1/2`, now on the stockroom to diner opening. Marks
+that moved with their rooms: `spot-home-*`, `bed-*`, `spot-potting`, `spot-sunroom`. Shop
+marks are at their old plan coordinates. All checks pass (every tile and mark reachable
+with gates open, only bedrooms behind gates).
+
+Judgement calls:
+
+- Shop rooms keep their plan coordinates, but the generator re-bases on the plan's
+  top-left, so tile coordinates shift in P2 where a plan grows north (hatter, sawmill).
+- Stairs (sawmill "step up") are an ordinary 2 wide floor opening; the step is for art in P3.
+- The smithy hearth and kitchen run sit on the room's south row against the forge's back
+  wall; the hatter's family sits by the workroom stove, the inn's by the kitchen hearth.
+- Bedrooms are gated along the wall; Barnaby's and the parents' (store, inn) gates are
+  2 wide horizontal doors in the north or south wall.
+- The store is output as `general-store-v2`; `general-store.tmj` is untouched.
+
+### Built: P2a (2026-12-14)
+
+The three burrow plans are game maps. Review image: `art-source/build/review/p2a-burrows.png`
+(`brimmer/review_p2a.py`, as composed in game at 2x, rooms empty; grey blocks are the drafts'
+placeholder fixtures).
+
+- **Maps:** `tmj-to-map.mjs` from the drafts, one row inserted at the top, then
+  `grow-top-walls.mjs`. The retired burrow also needed rows inserted mid-map (old row 16 plus 2,
+  then old row 9 plus 1) where a wall was boxed in. New sizes: gardener 33 by 16, retired 32 by
+  28, young 24 by 23. The door exit is one tile (the converter wrote 2 wide; set to 16 by 16 as
+  before); the exit still leads to `hearthwell:from_<id>`, the hearthwell map is untouched.
+- **`interior-plans.ts`:** only the three burrow entries changed (the generator output for the
+  shops and the other maps was discarded; P2b).
+- **Rooms** (`interior-rooms.json`): gardener has Alder's bedroom (`wallpaper-moss`,
+  `floor-earth`), the kitchen and sitting room and the garden room (near the potting shed kind).
+  Retired has kitchen, pantry, round parlour, Hester and Walter's bedroom (`wallpaper-linen`,
+  `floor-rush`), Toby's room (`wallpaper-sprig`, `floor-checker`) and the sunroom. Young has
+  Linnet's bedroom (`wallpaper-fern`, `floor-birch`), the shared nook, the kitchen and Thistle's
+  bedroom (`wallpaper-sprig`, `floor-leaf`). Passages follow each gate, corridor and the entry;
+  no steps; a few wall patch strips.
+- **Builtins:** all dropped (empty lists); no test needs them for the burrows. P3 refurnishes.
+- **Marks:** P1 gave the retired burrow one `bed-couple` mark, but `villagers.json` names
+  `bed-hester` and `bed-walter`; replaced it by those two marks at (1,15) and (3,15), south of
+  the double bed. No other coordinate moved; `villagers.json`, `gates.json` and the schedules
+  hold no interior coordinates (only mark names), and all resolve.
+- **Tests:** `tests/hearthwell-interiors.test.ts` size pins updated to the new sizes. In
+  `tests/helpers/interior.ts` the burrows left the V0 row table and their by-design one wide
+  tile lists were rewritten for the new plans (bedroom gates, kitchen edges, bench and window
+  run edges, parlour rim). `tests/layoutpair.test.ts` fails on the inn draft width (44 vs 42,
+  from the P1 inn draft); it is outside P2a and waits for P2b.
+
+### Built: P2b (2026-12-14)
+
+The smithy, hatter and sawmill plans are game maps. Review image:
+`art-source/build/review/p2b-shops.png` (`brimmer/review_p2b.py`: the three at 2x, and per map the
+shop part before and after side by side, the old one rendered from the commit before P2b).
+
+- **Maps:** `tmj-to-map.mjs`, one row at the top, `grow-top-walls.mjs`, then rows inserted where a
+  wall was boxed in (current numbering at that step): smithy 12+2; hatter 19+2, 11+1, 28+1;
+  sawmill 11+1, 19+2. New sizes: smithy 22 by 27, hatter 22 by 41, sawmill 30 by 34. The door exit
+  is one tile again. The `stage` layer (heart event marks and paths, note 62) is carried: shop
+  marks shifted, `centre`, `left`, `right`, `back` re-placed in the family rooms, and the four
+  paths re-routed as shortest walks between their marks (the old detours do not fit the new rooms).
+- **Shop part:** every shop room, floor, fixture and collision cell is identical to the old map
+  after the offset (smithy +1, -3; hatter -1, +10; sawmill -1, +2; checked cell by cell). Services
+  and marks in the shop moved by the same offset and keep ids and kinds. Carried `builtins` (the
+  V3 trade pieces, those inside the old shop rects): smithy 16 of 41, hatter 21 of 54, sawmill 21
+  of 54. Household built-ins dropped (P3). Rendered, the shop parts match except the floor plank
+  hash, the face strip alternation (both depend on the column, so a one column shift changes them)
+  and the passage and wall rows beside the family rooms.
+- **Rooms** (`interior-rooms.json`): smithy kitchen and sitting room (one room) and Bramwell's
+  alcove (`wallpaper-ironband`, `floor-ironplate`); hatter Barnaby's sketching room (`wallpaper-fern`,
+  `floor-leaf`), Cordelia (`wallpaper-linen`, `floor-planks`), kitchen, workroom and the hall as a
+  passage; sawmill Tilda and Rufus (`wallpaper-moss`, `floor-birch`), Wren (`wallpaper-daisy`,
+  `floor-rush`), the gallery and the hall. Gates keep their ids; the tile `strips` keys of the
+  timber look moved by the shop offset.
+- **Marks:** all names kept. Sawmill: `bed-parents` replaced by `bed-tilda` (3,4) and `bed-rufus`
+  (3,3), the names `villagers.json` uses. The special orders' hand-in tiles (`orders.json`) moved
+  into the new family rooms: smithy (6,11) to (7,8) and (8,11) to (9,8), sawmill (6,11) to (6,16).
+- **Tests:** pinned sizes updated (`hearthwell-interiors`, `interior-batch2`); the three maps
+  left the V0 row table in `tests/helpers/interior.ts` and their one wide tile lists were rewritten
+  in new coordinates. `layoutpair.test.ts` still fails on the inn draft width (P2c).
+- **Judgement calls:** the sawmill step up to the gallery is a `steps` entry at the north end of
+  the 2 wide timber stair passage (it meets the plaster gallery, as the old step met the living
+  room); the sawmill hall is timber (the P1 brief says one timbered room), the gallery and bedrooms
+  plaster; the hatter workroom is plaster with the timber passage to the shop stepping into it.
+  The smithy's passage to the shop is 5 rows (was 3), because the plan puts the corridor beside
+  the forge; the shop itself is unchanged.
+
+### Built: P2c (2026-12-14)
+
+The inn plan is a game map. Review image: `art-source/build/review/p2c-inn.png`
+(`brimmer/review_p2c.py`: the inn at 2x, and the approved parts, guest wing with the courier's room and
+the tap room, before (the commit before P2c) and after side by side).
+
+- **Map:** `tmj-to-map.mjs` from the P1 draft, one row at the top, then rows 13 and 21 (as V0 did,
+  so the tap room and guest wing sit at their old coordinates, offset 0 by 0), then two rows at 25
+  where the parents' room was boxed in. Size 42 by 37. That last insert also stretched the tap room,
+  so the tap room side (columns 0 to 24) was moved back up two rows; the two bottom rows under it are
+  void. The door exit is one tile again. The `stage` layer (heart events) is copied unchanged: every
+  mark and path is in the tap room or guest wing.
+- **Approved parts:** every ground, fixture and collision cell of the tap room, guest wing and
+  courier's room equals the old map (checked cell by cell; two east wall cells of the tap room and one
+  door cell were set back to the old wall). Rooms, passages, steps, strips, services, marks and 43
+  carried `builtins` are unchanged. Rendered, the parts differ only on the wall edge beside the new
+  family rooms (about 1400 pixels, 323 and 1104 in the review).
+- **Family part:** pantry (north), kitchen as the hearth hub (household set), Pim's room (`wallpaper-stars`,
+  `floor-starlit`) and Hattie and Podge's bedroom (`wallpaper-burrow`, `floor-earth`); no family room.
+  Household built-ins dropped (P3). Gates keep their ids (`parents`, `child`, `courier`).
+- **Marks:** `bed-parents` split into `bed-hattie` (36,30) and `bed-podge` (38,30), the names
+  `villagers.json` uses. The special orders' hand-in tiles (`orders.json`) moved from the guest wing
+  into the new rooms: the inn kitchen (7,6) to (33,17), the pantry (5,6) to (34,10).
+- **Tests:** pinned size (`hearthwell-interiors`); `layoutpair.test.ts` only read the draft width
+  (the P1 draft is 42 by 32), now pinned to that; the inn left the V0 row table in
+  `tests/helpers/interior.ts` and its one wide tile list is in new coordinates (the draft's kitchen
+  edge strips beside the table and hearth, pantry corners, Pim's nook and the parents' bed ends).
+
+### Built: P2d (2026-12-14)
+
+The general store plan is a game map. Review image: `art-source/build/review/p2d-store.png`
+(`brimmer/review_p2d.py`: the store at 2x, and the approved shop part before (commit 849584ec) and
+after side by side).
+
+- **Map:** `tmj-to-map.mjs general-store-v2=general-store`, one row at the top, rows inserted where a
+  wall was boxed in (numbering at that step): 22+1 (the shop's top wall under the stockroom) and 10+2
+  (the diner's top wall under the parents' room), then `grow-top-walls.mjs`. Size 36 by 41 (was 31 by
+  34). `general-store.tmj` (the template) is untouched. The door exit is one tile again (the draft's
+  second door cell is wall). The shop part moved by (-2, +7).
+- **Approved parts (rule 4):** every ground, fixture and collision cell of the shop, bay and door
+  passage equals the old map after the offset (checked cell by cell), except two wall cells at the
+  corner beside the new rooms. The human corner (the stand and its shelf and crates) is in the old map
+  but not in the draft, so its five fixture and collision cells were carried by hand, with the
+  `furn-stand` service (kind `furn-stand-human`). Services `shop`, `shop-2` and their kinds, 33 trade
+  `builtins` (those inside the old shop rects, plus the human corner's shelf and plant), the timber
+  strips (moved 2 columns) and the passage with its step are carried. Rendered, the shop part differs
+  only in the plank block hash (it depends on the column and row of a 3 by 3 group, so any shift
+  changes which block lands where), as at P2b.
+- **Family part:** stockroom (household set, plaster, a step from the timber passage), Fitch's room
+  (`wallpaper-daisy`, `floor-checker`, as before), the kitchen-diner (household set) and Odette and
+  Dorrie's bedroom (`wallpaper-sprig`, `floor-rush`, as before). No living room. Household built-ins
+  dropped (P3). Gates keep their ids (`parents`, `child`); `interior-plans.ts` has the new plan.
+- **Marks:** all names kept. `bed-parents` split into `bed-odette` (31,5) and `bed-dorrie` (33,5),
+  south of the bed, the names `villagers.json` uses. `door-kitchen-1/2` sit on the stockroom to diner
+  opening. The `stage` layer (heart events) is carried: shop marks and the four paths shifted by the
+  offset, `back` re-placed in Fitch's room (4,19). `orders.json` has no store place; no coordinate in
+  `src/content` named a store tile.
+- **Tests:** pinned sizes (`hearthwell-interiors`, `general-store`); `interior-brimmer` compares the
+  key frame rims for the shop part only (old cells to new by the offset, five edge cells skipped) and
+  has the coverings and plank checks in new coordinates; the store left the V0 table in
+  `tests/helpers/interior.ts` and its one wide tile list is in new coordinates (the shop's staff
+  aisle as before, plus the stockroom gap by the table, its west edge and the diner's edge strips);
+  `townfolk` and `furnitureCorners` use the shifted counter tiles.

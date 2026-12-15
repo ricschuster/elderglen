@@ -114,8 +114,8 @@ describe("draft viewer", () => {
     const inn = parseDraft(
       store.readDraftFile(list.find((p) => p.endsWith("/inn.tmj"))!),
     );
-    expect(inn.width).toBe(44);
-    expect(draftInfo(inn)).toContain("44 by 32");
+    expect(inn.width).toBe(42);
+    expect(draftInfo(inn)).toContain("42 by 32");
     expect(draftLabel(`${DRAFTS_DIR}/interiors-draft/inn.tmj`)).toBe(
       "interiors-draft/inn",
     );

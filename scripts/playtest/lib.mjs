@@ -256,6 +256,13 @@ export async function launch({
     .join("&");
   await p.goto(GAME_URL + (q ? `?${q}` : ""));
   await sleepMs(1500);
+  // The dev hooks install when the farm scene is up, which takes several
+  // seconds on a cold load; wait for them instead of a fixed sleep.
+  await p
+    .waitForFunction(() => typeof window.farmDebug === "function", null, {
+      timeout: 60000,
+    })
+    .catch(() => {});
   // `--stage <name>` or STAGE=<name>: start at a named stage (docs/design/42_debug_menu.md).
   const stage = stageArg();
   if (stage) await toStage(p, stage);

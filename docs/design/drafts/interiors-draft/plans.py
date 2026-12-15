@@ -5,70 +5,145 @@ Coordinates are plan tiles with no walls (gen.py adds them). Each building has i
 own shape: a public room at the front with the 2 wide door notch, the household
 behind it off a living area, bedrooms behind gates.
 """
+from pathlib import Path
+
 from gen import Plan
+
+HERE = Path(__file__).parent
+
+
+def room(p, label, x0, y0, x1, y1, shop=False):
+    """Name a room for the P1 review sheet (plan coordinates; shop rooms are greyed)."""
+    p.__dict__.setdefault("rooms", []).append((label, x0, y0, x1, y1, shop))
+
+
+def general_store_v2():
+    """Chain: shop, stockroom, kitchen-diner. Shop part is read from general-store.txt."""
+    p = Plan("general-store-v2", "general store v2, chain plan: shop, stockroom, kitchen-diner")
+    rows = (HERE / "general-store.txt").read_text().split("\n")
+    for y in range(16, 29):
+        for x, ch in enumerate(rows[y]):
+            if ch in ".rSCXLTWKHQB":
+                p.cells[(x, y)] = ch
+    p.door(9, 29, 28)
+    room(p, "store floor", 3, 16, 20, 26, True)
+    room(p, "", 9, 27, 10, 28, True)
+    # home: passage north, stockroom, Fitch's room west, kitchen-diner east, parents north of it
+    p.floor(15, 14, 16, 15)           # passage from the shop
+    p.floor(10, 8, 21, 13)            # stockroom
+    p.floor(3, 8, 8, 13)              # Fitch's room
+    p.floor(22, 10, 22, 11)           # opening to the kitchen-diner
+    p.floor(23, 4, 36, 13)            # kitchen-diner
+    p.floor(28, -4, 35, 2)            # Odette and Dorrie's room
+    p.gate("child", 9, 10, 9, 11)
+    p.gate("parents", 31, 3, 32, 3)
+    # stockroom
+    p.put("S", 10, 8, 13, 8)
+    p.put("S", 17, 8, 21, 8)
+    p.put("X", 11, 12, 12, 13)
+    p.put("X", 20, 12, 21, 13)
+    p.put("T", 17, 10, 19, 11)        # packing table
+    # Fitch's room
+    p.put("B", 3, 8, 4, 9)
+    p.put("T", 7, 8, 8, 8)
+    p.put("X", 3, 12, 4, 13)
+    p.put("r", 5, 10, 7, 12)
+    # kitchen-diner: one long table, benches both sides, a small hearth, no living room
+    p.put("K", 24, 4, 29, 4)
+    p.put("H", 33, 4, 35, 4)
+    p.put("r", 33, 6, 35, 7)
+    p.put("Q", 36, 6, 36, 7)
+    p.put("T", 25, 8, 32, 9)
+    p.put("Q", 25, 7, 32, 7)
+    p.put("Q", 25, 10, 32, 10)
+    p.put("S", 36, 10, 36, 12)
+    # parents' room
+    p.put("B", 33, -4, 35, -3)
+    p.put("S", 28, -4, 30, -4)
+    p.put("r", 29, -1, 33, 0)
+    p.put("X", 28, 1, 29, 2)
+    room(p, "stockroom", 10, 8, 21, 13)
+    room(p, "Fitch's room", 3, 8, 8, 13)
+    room(p, "kitchen-diner", 23, 4, 36, 13)
+    room(p, "Odette and Dorrie", 28, -4, 35, 2)
+    # marks: shop marks as in the pilot
+    for n, x, y in (("service-shop-1", 6, 19), ("service-shop-2", 7, 19), ("spot-counter-serve", 6, 17),
+                    ("spot-counter-stock", 12, 17), ("spot-home-sit", 34, 6), ("spot-home-cook", 26, 5),
+                    ("door-kitchen-1", 22, 10), ("door-kitchen-2", 22, 11),
+                    ("bed-parents", 32, -3), ("bed-child", 5, 9)):
+        p.mark(n, x, y)
+    return p
 
 
 def sawmill():
-    p = Plan("sawmill", "sawmill and carpenter, Stardew sized")
-    # shop at the front, workshop stepping out to the south-east, home behind
+    p = Plan("sawmill", "sawmill and carpenter, one timbered hall and a gallery up")
+    # shop and workshop stay as drawn in batch 1
     p.floor(3, 14, 14, 21)            # shop
     p.floor(16, 13, 28, 22)           # workshop
     p.floor(15, 17, 15, 18)           # opening shop to workshop
-    p.floor(9, 12, 10, 13)            # passage north
-    p.floor(7, 7, 16, 11)             # living area
-    p.floor(0, 5, 5, 11)              # parents' bedroom
-    p.floor(9, 1, 14, 5)              # Wren's room
-    p.floor(18, 5, 24, 11)            # kitchen
-    p.floor(17, 9, 17, 10)            # kitchen opening
-    p.floor(26, 6, 28, 10)            # pantry
-    p.floor(25, 8, 25, 9)             # pantry opening
     p.floor(6, 22, 7, 23)             # door notch
     p.door(6, 24, 23)
-    # shop
-    p.put("S", 3, 14, 8, 14)          # plank and blueprint shelves
-    p.put("C", 5, 16, 9, 16)          # counter, 5 wide
+    p.put("S", 3, 14, 8, 14)
+    p.put("C", 5, 16, 9, 16)
     p.put("r", 4, 18, 8, 19)
-    p.put("S", 9, 19, 12, 20)         # timber sample island
-    p.put("L", 12, 17, 13, 17)        # model display
+    p.put("S", 9, 19, 12, 20)
+    p.put("L", 12, 17, 13, 17)
     p.put("X", 3, 18, 3, 20)
     p.put("X", 13, 20, 14, 21)
-    # workshop
-    p.put("S", 16, 13, 27, 13)        # log racks on the back wall
-    p.put("W", 19, 15, 22, 16)        # saw bench
-    p.put("W", 25, 19, 26, 20)        # planer
-    p.put("X", 27, 15, 28, 18)        # log stack by the mill wheel
-    p.put("T", 18, 20, 20, 21)        # work table
+    p.put("S", 16, 13, 27, 13)
+    p.put("W", 19, 15, 22, 16)
+    p.put("W", 25, 19, 26, 20)
+    p.put("X", 27, 15, 28, 18)
+    p.put("T", 18, 20, 20, 21)
     p.put("r", 21, 18, 23, 19)
-    # living area
-    p.put("H", 14, 7, 16, 7)
-    p.put("Q", 8, 9, 11, 9)
-    p.put("r", 10, 10, 13, 11)
-    # parents' room
-    p.gate("parents", 6, 8, 6, 9)
-    p.put("B", 1, 5, 2, 6)
-    p.put("S", 4, 5, 5, 5)
-    p.put("r", 2, 9, 4, 10)
-    # Wren's room
-    p.gate("child", 11, 6, 12, 6)
-    p.put("B", 9, 1, 10, 2)
-    p.put("T", 13, 1, 14, 1)
-    p.put("X", 13, 4, 14, 5)
-    # kitchen and pantry
-    p.put("K", 18, 5, 24, 5)
-    p.put("T", 20, 8, 22, 9)
-    p.put("S", 26, 6, 28, 6)
-    p.put("S", 28, 7, 28, 9)
-    p.put("X", 26, 10)
+    room(p, "shop", 3, 14, 14, 23, True)
+    room(p, "workshop", 16, 13, 28, 22, True)
+    # home: one big timbered hall, stairs up to a gallery with a bedroom at each end
+    p.floor(3, 6, 24, 11)             # the hall
+    p.floor(9, 12, 10, 13)            # passage from the shop
+    p.floor(11, 4, 12, 5)             # the step up (stairs)
+    p.floor(8, 0, 17, 3)              # gallery
+    p.floor(1, -2, 6, 3)              # Tilda and Rufus
+    p.floor(19, -2, 24, 3)            # Wren
+    p.gate("parents", 7, 1, 7, 2)
+    p.gate("child", 18, 1, 18, 2)
+    # hall: carved hearth, sitting, long table, kitchen run, all one room
+    p.put("S", 3, 6, 8, 6)
+    p.put("H", 14, 6, 18, 6)
+    p.put("Q", 14, 8, 15, 8)
+    p.put("Q", 17, 8, 18, 8)
+    p.put("r", 14, 9, 18, 10)
+    p.put("K", 20, 6, 24, 6)
+    p.put("T", 20, 9, 23, 10)
+    p.put("Q", 19, 9, 19, 10)
+    p.put("Q", 24, 9, 24, 10)
+    p.put("X", 3, 9, 4, 10)
+    # gallery and bedrooms
+    p.put("L", 9, 0, 10, 0)
+    p.put("L", 15, 0, 16, 0)
+    p.put("B", 1, -2, 2, -1)
+    p.put("S", 4, -2, 5, -2)
+    p.put("r", 2, 1, 4, 2)
+    p.put("X", 1, 2, 2, 3)
+    p.put("B", 23, -2, 24, -1)
+    p.put("T", 19, -2, 20, -2)
+    p.put("X", 19, 2, 20, 3)
+    p.put("r", 21, 1, 23, 2)
+    room(p, "hall: hearth, table, kitchen", 3, 6, 24, 11)
+    room(p, "the step up", 11, 4, 12, 5)
+    room(p, "gallery", 8, 0, 17, 3)
+    room(p, "Tilda and Rufus", 1, -2, 6, 3)
+    room(p, "Wren", 19, -2, 24, 3)
     # marks
     p.mark("service-sawmill-1", 6, 17)
     p.mark("service-sawmill-2", 7, 17)
     p.mark("spot-counter-serve", 6, 15)
     p.mark("spot-counter-stock", 10, 15)
     p.mark("spot-workshop-saw", 20, 17)
-    p.mark("spot-home-sit", 9, 10)
-    p.mark("spot-home-cook", 21, 6)
-    p.mark("bed-parents", 3, 7)
-    p.mark("bed-child", 11, 3)
+    p.mark("spot-home-sit", 16, 8)
+    p.mark("spot-home-cook", 22, 7)
+    p.mark("bed-parents", 3, -1)
+    p.mark("bed-child", 22, -1)
     return p
 
 
@@ -129,57 +204,53 @@ def healer():
 
 
 def smithy():
-    p = Plan("smithy", "smithy and mender, tall plan")
+    p = Plan("smithy", "smithy and mender, one room against the forge wall")
     p.floor(2, 14, 11, 20)            # shop room
-    p.floor(12, 12, 17, 18)           # forge wing stepping east
-    p.floor(5, 12, 6, 13)             # passage north
-    p.floor(2, 6, 9, 11)              # living area
-    p.floor(10, 7, 10, 8)             # gate cells
-    p.floor(11, 2, 17, 9)             # bedroom
-    p.floor(3, 1, 8, 4)               # kitchen
-    p.floor(5, 5, 6, 5)               # kitchen opening
-    p.floor(-1, 1, 1, 4)              # pantry
-    p.floor(2, 2, 2, 3)               # pantry opening
+    p.floor(12, 12, 17, 18)           # forge wing
+    p.floor(12, 14, 12, 15)
     p.floor(5, 21, 6, 22)             # door notch
     p.door(5, 23, 22)
-    # shop room
-    p.put("S", 2, 14, 4, 14)          # tool and ore shelves
+    p.put("S", 2, 14, 4, 14)
     p.put("S", 7, 14, 8, 14)
-    p.put("C", 3, 16, 7, 16)          # counter, 5 wide
+    p.put("C", 3, 16, 7, 16)
     p.put("r", 3, 18, 7, 19)
-    p.put("X", 9, 15, 11, 15)         # ore bins
+    p.put("X", 9, 15, 11, 15)
     p.put("X", 2, 18, 2, 20)
-    p.put("L", 10, 18, 11, 19)        # display of tools
-    # forge wing: open to the shop along the shared edge
-    p.floor(12, 14, 12, 15)
-    p.put("H", 14, 12, 16, 12)        # furnace on the back wall
-    p.put("W", 14, 15, 15, 15)        # anvil
-    p.put("X", 17, 14, 17, 17)        # coal
-    p.put("W", 13, 17, 14, 17)        # grindstone
+    p.put("L", 10, 18, 11, 19)
+    p.put("H", 14, 12, 16, 12)
+    p.put("W", 14, 15, 15, 15)
+    p.put("X", 17, 14, 17, 17)
+    p.put("W", 13, 17, 14, 17)
     p.put("r", 15, 17, 16, 18)
-    # living area
-    p.put("H", 7, 6, 9, 6)
-    p.put("Q", 3, 8, 5, 8)
-    p.put("r", 4, 9, 7, 10)
-    # bedroom
-    p.gate("smith", 10, 7, 10, 8)
-    p.put("B", 12, 2, 13, 3)
-    p.put("S", 16, 2, 17, 2)
-    p.put("r", 13, 6, 16, 8)
-    # kitchen and pantry
-    p.put("K", 3, 1, 8, 1)
-    p.put("T", 4, 3, 6, 3)
-    p.put("S", -1, 1, 1, 1)
-    p.put("X", -1, 4, 0, 4)
-    # marks
+    room(p, "shop", 2, 14, 11, 22, True)
+    room(p, "forge", 12, 12, 17, 18, True)
+    # home: one room on the forge's north wall, kitchen run and hearth share its chimney
+    p.floor(5, 11, 6, 13)             # stair from the shop
+    p.floor(2, 3, 16, 10)             # the room
+    p.floor(-2, 5, 0, 8)              # box-bed alcove
+    p.gate("smith", 1, 6, 1, 7)
+    p.put("S", 3, 3, 6, 3)
+    p.put("X", 15, 3, 16, 4)
+    p.put("T", 7, 5, 9, 6)
+    p.put("Q", 6, 5, 6, 6)
+    p.put("Q", 10, 5, 10, 6)
+    p.put("K", 8, 10, 11, 10)
+    p.put("H", 13, 10, 16, 10)
+    p.put("r", 14, 8, 15, 9)
+    p.put("Q", 13, 8, 13, 8)
+    p.put("Q", 16, 8, 16, 8)
+    p.put("B", -2, 5, -1, 6)
+    p.put("X", -2, 8, -1, 8)
+    room(p, "kitchen, table and hearth corner", 2, 3, 16, 10)
+    room(p, "bed", -2, 5, 0, 8)
     p.mark("service-smithy-1", 4, 17)
     p.mark("service-smithy-2", 5, 17)
     p.mark("spot-counter-serve", 4, 15)
     p.mark("spot-counter-stock", 9, 16)
     p.mark("spot-forge", 15, 16)
-    p.mark("spot-home-sit", 6, 9)
-    p.mark("spot-home-cook", 5, 2)
-    p.mark("bed-smith", 14, 5)
+    p.mark("spot-home-sit", 14, 9)
+    p.mark("spot-home-cook", 9, 9)
+    p.mark("bed-smith", -1, 7)
     return p
 
 
@@ -242,20 +313,11 @@ def library():
 
 
 def hatter():
-    p = Plan("hatter", "hatter's shop and home, two bedrooms")
+    p = Plan("hatter", "hatter's shop and home, a corridor with the rooms off it")
     p.floor(6, 14, 17, 21)            # shop room
     p.floor(1, 16, 5, 20)             # hat bay
-    p.floor(11, 12, 12, 13)           # passage north
-    p.floor(7, 7, 17, 11)             # living area
-    p.floor(0, 6, 5, 10)              # Cordelia's room
-    p.floor(19, 6, 24, 10)            # Barnaby's room
-    p.floor(9, 1, 16, 4)              # kitchen
-    p.floor(11, 5, 12, 6)             # kitchen opening
-    p.floor(18, 1, 22, 4)             # pantry
-    p.floor(17, 2, 17, 3)             # pantry opening
     p.floor(11, 22, 12, 23)           # door notch
     p.door(11, 24, 23)
-    # shop
     p.put("S", 6, 14, 10, 14)
     p.put("S", 13, 14, 17, 14)
     p.put("C", 8, 16, 11, 16)
@@ -263,37 +325,57 @@ def hatter():
     p.put("L", 7, 19, 8, 19)
     p.put("T", 15, 21, 17, 21)
     p.put("r", 10, 18, 12, 19)
-    p.put("W", 1, 17, 2, 18)          # sewing table
+    p.put("W", 1, 17, 2, 18)
     p.put("L", 4, 17, 5, 17)
     p.put("X", 1, 20, 2, 20)
-    # living
-    p.put("H", 12, 7, 14, 7)
-    p.put("Q", 8, 9, 11, 9)
-    p.put("r", 13, 9, 16, 10)
-    # bedrooms
-    p.gate("cordelia", 6, 8, 6, 9)
-    p.put("B", 1, 6, 2, 7)
-    p.put("S", 4, 6, 5, 6)
-    p.put("r", 2, 9, 4, 10)
-    p.gate("barnaby", 18, 8, 18, 9)
-    p.put("B", 23, 6, 24, 7)
-    p.put("T", 19, 6, 20, 6)
-    p.put("r", 20, 9, 22, 10)
-    # kitchen and pantry
-    p.put("K", 9, 1, 16, 1)
-    p.put("T", 13, 3, 15, 4)
-    p.put("S", 18, 1, 22, 1)
-    p.put("X", 21, 3, 22, 4)
-    # marks
+    room(p, "hat shop", 6, 14, 17, 23, True)
+    room(p, "hat bay", 1, 16, 5, 20, True)
+    # home: the workroom between shop and home, then a hall north with a room off each side
+    p.floor(11, 12, 12, 13)           # passage from the shop
+    p.floor(6, 8, 17, 11)             # workroom
+    p.floor(11, -1, 12, 7)            # the hall
+    p.floor(14, 2, 20, 6)             # kitchen
+    p.floor(13, 3, 13, 4)             # kitchen opening
+    p.floor(4, 0, 9, 5)               # Cordelia's room
+    p.floor(7, -8, 16, -3)            # Barnaby's room
+    p.gate("cordelia", 10, 2, 10, 3)
+    p.gate("barnaby", 11, -2, 12, -2)
+    # workroom: hat blocks, dye pots, a stove to sit by
+    p.put("S", 6, 8, 9, 8)
+    p.put("H", 15, 8, 17, 8)
+    p.put("W", 6, 11, 9, 11)
+    p.put("L", 14, 11, 17, 11)
+    p.put("r", 14, 9, 17, 9)
+    p.put("Q", 15, 10, 17, 10)
+    # kitchen
+    p.put("K", 14, 2, 20, 2)
+    p.put("T", 16, 4, 18, 5)
+    # Cordelia
+    p.put("B", 4, 0, 5, 1)
+    p.put("S", 7, 0, 8, 0)
+    p.put("r", 5, 3, 8, 4)
+    p.put("X", 8, 5, 9, 5)
+    # Barnaby: sketching corner under the north window
+    p.put("W", 8, -8, 9, -7)
+    p.put("T", 10, -8, 10, -8)
+    p.put("S", 12, -8, 13, -8)
+    p.put("B", 14, -8, 15, -7)
+    p.put("r", 9, -6, 12, -4)
+    p.put("X", 7, -4, 8, -3)
+    room(p, "workroom", 6, 8, 17, 11)
+    room(p, "hall", 11, -1, 12, 7)
+    room(p, "kitchen", 14, 2, 20, 6)
+    room(p, "Cordelia", 4, 0, 9, 5)
+    room(p, "Barnaby: sketching", 7, -8, 16, -3)
     p.mark("service-hatter-1", 9, 17)
     p.mark("service-hatter-2", 10, 17)
     p.mark("spot-counter-serve", 9, 15)
     p.mark("spot-counter-stock", 15, 15)
     p.mark("spot-sewing", 3, 19)
-    p.mark("spot-home-sit", 9, 10)
-    p.mark("spot-home-cook", 11, 2)
-    p.mark("bed-cordelia", 3, 8)
-    p.mark("bed-barnaby", 22, 8)
+    p.mark("spot-home-sit", 16, 9)
+    p.mark("spot-home-cook", 16, 3)
+    p.mark("bed-cordelia", 6, 2)
+    p.mark("bed-barnaby", 14, -5)
     return p
 
 
@@ -352,138 +434,151 @@ def farmstead():
 
 
 def burrow_gardener():
-    p = Plan("burrow-gardener", "gardener's burrow, one bedroom and a potting room")
-    p.floor(3, 9, 14, 15)             # living room
-    p.floor(8, 16, 9, 17)             # door notch
-    p.door(8, 18, 17)
-    p.floor(16, 10, 23, 15)           # potting room
-    p.floor(15, 12, 15, 13)           # potting room opening
-    p.floor(6, 7, 7, 8)               # passage north
-    p.floor(3, 2, 10, 6)              # kitchen
-    p.floor(12, 2, 16, 6)             # pantry
-    p.floor(11, 3, 11, 4)             # pantry opening
-    p.floor(-4, 9, 1, 14)             # bedroom
-    # living room
-    p.put("H", 7, 9, 9, 9)
-    p.put("Q", 5, 11, 8, 11)
-    p.put("r", 6, 13, 10, 14)
-    p.put("L", 12, 10, 13, 11)        # window planters
-    # kitchen and pantry
-    p.put("K", 3, 2, 10, 2)
-    p.put("T", 4, 4, 6, 5)
-    p.put("S", 12, 2, 16, 2)
-    p.put("X", 15, 4, 16, 5)
-    # potting room
-    p.put("S", 16, 10, 23, 10)        # seed shelves
-    p.put("W", 18, 12, 21, 13)        # potting bench
-    p.put("X", 22, 14, 23, 15)        # soil bags
-    p.put("L", 17, 15, 18, 15)        # seedling trays
+    p = Plan("burrow-gardener", "gardener's burrow, east to west: garden room, kitchen-sitting, bedroom")
+    p.floor(13, 9, 27, 15)            # garden room (entry)
+    p.floor(20, 16, 21, 17)           # door notch
+    p.door(20, 18, 17)
+    p.floor(11, 12, 12, 13)           # opening west
+    p.floor(5, 10, 10, 15)            # kitchen and sitting, one small room
+    p.floor(-3, 7, 3, 12)             # bedroom
+    p.gate("gardener", 4, 11, 4, 12)
+    # garden room: the window run along the north wall, potting bench, seed shelves
+    p.put("L", 14, 9, 25, 9)
+    p.put("W", 22, 11, 25, 12)
+    p.put("S", 27, 10, 27, 12)
+    p.put("X", 26, 14, 27, 15)
+    p.put("L", 14, 14, 15, 15)
+    p.put("r", 17, 12, 20, 13)
+    # kitchen and sitting
+    p.put("K", 5, 10, 8, 10)
+    p.put("H", 9, 10, 10, 10)
+    p.put("T", 6, 12, 7, 13)
+    p.put("Q", 5, 12, 5, 13)
+    p.put("Q", 8, 12, 8, 13)
+    p.put("r", 6, 14, 9, 15)
     # bedroom
-    p.gate("gardener", 2, 11, 2, 12)
-    p.put("B", -4, 9, -3, 10)
-    p.put("S", -1, 9, 0, 9)
-    p.put("r", -3, 12, -1, 13)
-    # marks
-    p.mark("spot-home-sit", 6, 12)
-    p.mark("spot-home-cook", 6, 3)
-    p.mark("spot-potting", 20, 14)
-    p.mark("bed-gardener", -2, 11)
+    p.put("B", -3, 7, -2, 8)
+    p.put("S", 0, 7, 1, 7)
+    p.put("r", -2, 10, 0, 11)
+    p.put("X", 2, 10, 3, 11)
+    room(p, "garden room (potting)", 13, 9, 27, 15)
+    room(p, "kitchen + sitting", 5, 10, 10, 15)
+    room(p, "bedroom", -3, 7, 3, 12)
+    p.mark("spot-home-sit", 9, 13)
+    p.mark("spot-home-cook", 6, 11)
+    p.mark("spot-potting", 21, 12)
+    p.mark("bed-gardener", -1, 9)
     return p
 
 
 def burrow_retired():
-    p = Plan("burrow-retired", "retired couple's burrow, two bedrooms and a sunroom")
-    p.floor(6, 12, 19, 19)            # living room
-    p.floor(12, 20, 13, 21)           # door notch
-    p.door(12, 22, 21)
-    p.floor(22, 13, 28, 19)           # sunroom
-    p.floor(20, 15, 21, 16)           # sunroom opening
-    p.floor(12, 10, 13, 11)           # passage north
-    p.floor(8, 5, 17, 9)              # kitchen
-    p.floor(1, 5, 6, 9)               # pantry
-    p.floor(7, 6, 7, 7)               # pantry opening
-    p.floor(-1, 12, 4, 18)            # couple's bedroom
-    p.floor(22, 6, 28, 11)            # grandchild's bedroom
-    # living room
-    p.put("S", 6, 12, 9, 12)          # shelves
-    p.put("H", 15, 12, 17, 12)
-    p.put("Q", 8, 14, 11, 14)
-    p.put("r", 9, 16, 13, 17)
-    p.put("T", 15, 15, 17, 16)        # dining table
-    p.put("Q", 18, 15, 18, 16)
-    # kitchen and pantry
-    p.put("K", 8, 5, 17, 5)
-    p.put("T", 11, 7, 14, 8)
-    p.put("S", 1, 5, 6, 5)
-    p.put("S", 1, 6, 1, 9)
-    p.put("X", 5, 8, 6, 9)
-    # couple's bedroom
-    p.gate("couple", 5, 14, 5, 15)
-    p.put("B", -1, 12, 1, 13)         # one double bed
-    p.put("S", 3, 12, 4, 12)
-    p.put("r", 1, 16, 3, 17)
-    p.put("X", 3, 18, 4, 18)
+    p = Plan("burrow-retired", "retired couple's burrow, a round parlour with every room off it")
+    # the round parlour, rows widening to the middle
+    p.floor(12, 8, 17, 8)
+    p.floor(10, 9, 19, 9)
+    p.floor(8, 10, 21, 15)
+    p.floor(10, 16, 19, 16)
+    p.floor(12, 17, 17, 17)
+    p.floor(14, 18, 15, 19)           # door notch
+    p.door(14, 20, 19)
+    # spokes
+    p.floor(12, 6, 13, 7)             # to the kitchen
+    p.floor(5, 0, 14, 5)              # kitchen
+    p.floor(16, 6, 17, 7)             # to the pantry
+    p.floor(16, 0, 22, 5)             # pantry
+    p.floor(0, 9, 6, 14)              # couple's room
+    p.gate("couple", 7, 11, 7, 12)
+    p.floor(23, 6, 29, 12)            # Toby's room
+    p.gate("grandchild", 22, 11, 22, 12)
+    p.floor(22, 14, 22, 15)           # to the sunroom
+    p.floor(23, 14, 29, 19)           # sunroom
+    # the parlour: a round stove in the middle, seats and rug round it
+    p.put("r", 12, 10, 17, 13)
+    p.put("H", 14, 11, 15, 12)
+    p.put("Q", 12, 11, 12, 12)
+    p.put("Q", 17, 11, 17, 12)
+    p.put("Q", 13, 13, 13, 13)
+    p.put("S", 10, 9, 11, 9)
+    p.put("L", 18, 9, 19, 9)
+    # kitchen, pantry
+    p.put("K", 5, 0, 10, 0)
+    p.put("T", 7, 3, 9, 4)
+    p.put("S", 12, 0, 14, 0)
+    p.put("S", 16, 0, 22, 0)
+    p.put("S", 22, 1, 22, 3)
+    p.put("X", 19, 3, 20, 4)
+    # couple's room
+    p.put("B", 0, 9, 2, 10)
+    p.put("S", 4, 9, 5, 9)
+    p.put("r", 1, 12, 3, 13)
+    p.put("X", 3, 14, 4, 14)
+    # Toby's room
+    p.put("B", 23, 6, 24, 7)
+    p.put("T", 28, 6, 29, 6)
+    p.put("X", 28, 11, 29, 12)
+    p.put("r", 25, 9, 27, 10)
     # sunroom
-    p.put("S", 22, 13, 23, 13)
-    p.put("S", 26, 13, 28, 13)
-    p.put("Q", 24, 16, 25, 16)
-    p.put("L", 27, 15, 28, 16)        # keepsakes
-    p.put("r", 23, 17, 26, 18)
-    p.put("X", 27, 19)
-    # grandchild's bedroom
-    p.gate("grandchild", 24, 12, 25, 12)
-    p.put("B", 22, 6, 23, 7)
-    p.put("T", 27, 6, 28, 6)          # desk
-    p.put("X", 27, 10, 28, 11)        # toys
-    p.put("r", 24, 9, 26, 10)
-    # marks
-    p.mark("spot-home-sit", 10, 15)
-    p.mark("spot-home-cook", 12, 6)
-    p.mark("spot-sunroom", 24, 17)
-    p.mark("bed-couple", 0, 15)
-    p.mark("bed-grandchild", 24, 8)
+    p.put("S", 23, 19, 24, 19)
+    p.put("L", 28, 14, 29, 15)
+    p.put("Q", 25, 16, 26, 16)
+    p.put("r", 24, 17, 27, 18)
+    p.put("X", 29, 19)
+    room(p, "round parlour", 8, 8, 21, 17)
+    room(p, "kitchen", 5, 0, 14, 5)
+    room(p, "pantry", 16, 0, 22, 5)
+    room(p, "couple's room", 0, 9, 6, 14)
+    room(p, "Toby's room", 23, 6, 29, 12)
+    room(p, "sunroom", 23, 14, 29, 19)
+    p.mark("spot-home-sit", 14, 14)
+    p.mark("spot-home-cook", 7, 1)
+    p.mark("spot-sunroom", 25, 17)
+    p.mark("bed-couple", 2, 12)
+    p.mark("bed-grandchild", 25, 8)
     return p
 
 
 def burrow_young():
-    p = Plan("burrow-young", "young adults' burrow, a bedroom each")
-    p.floor(5, 9, 16, 15)             # living room
-    p.floor(10, 16, 11, 17)           # door notch
-    p.door(10, 18, 17)
-    p.floor(8, 7, 9, 8)               # passage north
-    p.floor(5, 2, 12, 6)              # kitchen
-    p.floor(14, 2, 18, 6)             # pantry
-    p.floor(13, 3, 13, 4)             # pantry opening
-    p.floor(-2, 9, 3, 15)             # first bedroom
-    p.floor(18, 9, 23, 15)            # second bedroom
-    # living room
-    p.put("S", 5, 9, 7, 9)
-    p.put("H", 11, 9, 13, 9)
-    p.put("Q", 7, 12, 10, 12)
-    p.put("r", 7, 13, 11, 14)
-    p.put("L", 15, 13, 16, 14)
-    # kitchen and pantry
-    p.put("K", 5, 2, 12, 2)
-    p.put("T", 7, 4, 9, 5)
-    p.put("S", 14, 2, 18, 2)
-    p.put("X", 17, 4, 18, 5)
-    # first bedroom
-    p.gate("young-a", 4, 11, 4, 12)
-    p.put("B", -2, 9, -1, 10)
-    p.put("T", 2, 9, 3, 9)            # desk
-    p.put("X", -2, 14, -1, 15)
-    p.put("r", 0, 13, 2, 14)
-    # second bedroom
-    p.gate("young-b", 17, 11, 17, 12)
-    p.put("B", 22, 9, 23, 10)
-    p.put("S", 19, 9, 20, 9)
-    p.put("T", 22, 14, 23, 14)
-    p.put("r", 19, 13, 21, 14)
-    # marks
-    p.mark("spot-home-sit", 8, 13)
-    p.mark("spot-home-cook", 8, 3)
-    p.mark("bed-young-a", 0, 12)
-    p.mark("bed-young-b", 20, 11)
+    p = Plan("burrow-young", "young adults' burrow, a winding warren from the kitchen")
+    p.floor(3, 12, 10, 17)            # kitchen (entry)
+    p.floor(5, 18, 6, 19)             # door notch
+    p.door(5, 20, 19)
+    p.floor(11, 13, 16, 14)           # passage east
+    p.floor(13, 9, 14, 12)            # passage north, the crook
+    p.floor(9, 3, 17, 8)              # shared nook
+    p.floor(2, 2, 7, 8)               # Linnet's room
+    p.floor(18, 11, 23, 17)           # Thistle's room
+    p.gate("young-a", 8, 5, 8, 6)
+    p.gate("young-b", 17, 13, 17, 14)
+    # kitchen: Thistle cooks, a small table
+    p.put("K", 3, 12, 10, 12)
+    p.put("T", 7, 15, 9, 16)
+    p.put("S", 3, 14, 3, 16)
+    p.put("X", 3, 17, 4, 17)
+    # nook
+    p.put("S", 10, 3, 12, 3)
+    p.put("L", 15, 3, 16, 3)
+    p.put("Q", 10, 4, 11, 4)
+    p.put("Q", 16, 7, 16, 8)
+    p.put("r", 11, 5, 15, 7)
+    # Linnet
+    p.put("B", 2, 2, 3, 3)
+    p.put("T", 6, 2, 7, 2)
+    p.put("X", 2, 7, 3, 8)
+    p.put("r", 4, 5, 6, 7)
+    # Thistle
+    p.put("B", 22, 11, 23, 12)
+    p.put("S", 19, 11, 20, 11)
+    p.put("T", 22, 16, 23, 16)
+    p.put("r", 19, 15, 21, 16)
+    room(p, "kitchen", 3, 12, 10, 17)
+    room(p, "crooked passage", 11, 9, 16, 14)
+    room(p, "shared nook", 9, 3, 17, 8)
+    room(p, "Linnet", 2, 2, 7, 8)
+    room(p, "Thistle", 18, 11, 23, 17)
+    p.mark("spot-home-sit", 13, 6)
+    p.mark("spot-home-cook", 5, 13)
+    p.mark("bed-young-a", 4, 4)
+    p.mark("bed-young-b", 20, 13)
     return p
 
 
@@ -654,7 +749,7 @@ def elf_house():
 
 
 def inn_home():
-    p = Plan("inn", "inn and kitchen with the innkeeper's home, the guest wing and the courier's room")
+    p = Plan("inn", "inn and kitchen hub, the family round the big kitchen hearth")
     p.floor(0, 12, 21, 26)            # tap room
     p.floor(9, 27, 10, 28)            # door notch
     p.door(9, 29, 28)
@@ -662,19 +757,10 @@ def inn_home():
     p.floor(3, 1, 21, 9)              # guest wing
     p.floor(23, 2, 28, 8)             # courier's room
     p.floor(22, 4, 22, 5)             # (gate cells below)
-    p.floor(22, 15, 23, 16)           # opening to the kitchen
-    p.floor(24, 13, 31, 18)           # kitchen
-    p.floor(30, 11, 31, 12)           # passage to the pantry
-    p.floor(30, 6, 36, 10)            # pantry
-    p.floor(27, 19, 28, 20)           # passage south to the family's living room
-    p.floor(24, 21, 33, 27)           # living room
-    p.floor(35, 21, 41, 27)           # parents' bedroom
-    p.floor(33, 13, 38, 18)           # child's bedroom
-    # tap room
-    p.put("S", 2, 12, 10, 12)         # bottles
+    p.put("S", 2, 12, 10, 12)
     p.put("H", 17, 12, 19, 12)
-    p.put("C", 2, 15, 10, 15)         # bar, 9 wide
-    p.put("Q", 2, 16, 8, 16)          # stools, service at the right end
+    p.put("C", 2, 15, 10, 15)
+    p.put("Q", 2, 16, 8, 16)
     for x0 in (2, 8, 14):
         p.put("Q", x0, 19, x0, 20)
         p.put("T", x0 + 1, 19, x0 + 2, 20)
@@ -683,37 +769,49 @@ def inn_home():
         p.put("T", x0 + 1, 23, x0 + 2, 24)
         p.put("Q", x0 + 3, 23, x0 + 3, 24)
     p.put("r", 18, 21, 21, 22)
-    # guest wing: four pairs of beds
     for x0, y0 in ((4, 1), (10, 1), (16, 1), (4, 8)):
         p.put("B", x0, y0, x0 + 1, y0 + 1)
         p.put("B", x0 + 2, y0, x0 + 3, y0 + 1)
     p.put("X", 8, 1, 9, 2)
     p.put("X", 14, 1, 15, 2)
     p.put("r", 10, 5, 15, 6)
-    # courier's room
     p.gate("courier", 22, 4, 22, 5)
     p.put("B", 24, 2, 25, 3)
     p.put("S", 27, 2, 28, 2)
     p.put("r", 25, 5, 27, 6)
-    # kitchen, pantry
-    p.put("K", 24, 13, 29, 13)
-    p.put("T", 26, 15, 29, 16)
+    room(p, "tap room", 0, 12, 21, 28, True)
+    room(p, "guest wing", 3, 1, 21, 9, True)
+    room(p, "courier (Aldreth)", 23, 2, 28, 8, True)
+    # home: the big kitchen is the hub; pantry north, parents south, Pim's nook east
+    p.floor(22, 15, 23, 16)           # opening to the kitchen
+    p.floor(24, 13, 34, 20)           # kitchen hub
+    p.floor(33, 11, 34, 12)           # passage to the pantry
+    p.floor(30, 6, 36, 10)            # pantry
+    p.floor(29, 22, 37, 27)           # parents' room
+    p.floor(36, 15, 39, 19)           # Pim's nook
+    p.gate("parents", 32, 21, 33, 21)
+    p.gate("child", 35, 17, 35, 18)
+    p.put("K", 24, 13, 28, 13)
+    p.put("H", 30, 13, 32, 13)
+    p.put("r", 30, 15, 33, 16)
+    p.put("Q", 29, 15, 29, 16)
+    p.put("Q", 34, 15, 34, 16)
+    p.put("T", 26, 18, 30, 19)
+    p.put("Q", 25, 18, 25, 19)
+    p.put("Q", 31, 18, 31, 19)
     p.put("S", 30, 6, 36, 6)
     p.put("X", 35, 8, 36, 9)
-    # family living room
-    p.put("H", 30, 21, 32, 21)
-    p.put("Q", 25, 23, 28, 23)
-    p.put("r", 26, 25, 31, 26)
-    # bedrooms
-    p.gate("parents", 34, 23, 34, 24)
-    p.put("B", 36, 21, 38, 22)        # one double bed
-    p.put("S", 40, 21, 41, 21)
-    p.put("r", 36, 25, 39, 26)
-    p.gate("child", 32, 15, 32, 16)
-    p.put("B", 34, 13, 35, 14)
-    p.put("T", 37, 13, 38, 13)
-    p.put("r", 35, 16, 37, 17)
-    # marks
+    p.put("B", 35, 22, 37, 23)
+    p.put("S", 29, 22, 31, 22)
+    p.put("r", 31, 25, 35, 26)
+    p.put("X", 36, 26, 37, 26)
+    p.put("B", 36, 15, 37, 16)
+    p.put("T", 39, 15, 39, 16)
+    p.put("r", 37, 18, 38, 19)
+    room(p, "big kitchen (hearth hub)", 24, 13, 34, 20)
+    room(p, "pantry", 30, 6, 36, 10)
+    room(p, "Hattie and Podge", 29, 22, 37, 27)
+    room(p, "Pim's nook", 36, 15, 39, 19)
     p.mark("service-inn-1", 9, 16)
     p.mark("service-inn-2", 10, 16)
     p.mark("spot-counter-serve", 9, 14)
@@ -722,10 +820,10 @@ def inn_home():
     p.mark("spot-table-1", 5, 21)
     p.mark("spot-table-2", 11, 21)
     p.mark("spot-table-3", 17, 21)
-    p.mark("spot-home-cook", 27, 14)
-    p.mark("spot-home-sit", 26, 24)
-    p.mark("bed-parents", 37, 24)
-    p.mark("bed-child", 36, 15)
+    p.mark("spot-home-cook", 26, 14)
+    p.mark("spot-home-sit", 31, 16)
+    p.mark("bed-parents", 36, 25)
+    p.mark("bed-child", 38, 17)
     p.mark("bed-courier", 25, 6)
     p.mark("bed-guest-1", 5, 4)
     p.mark("bed-guest-2", 11, 4)
@@ -772,7 +870,7 @@ def hut_fisher_loft():
     return p
 
 
-ALL = [sawmill(), healer(), smithy(), library(), hatter(), farmstead(),
+ALL = [general_store_v2(), sawmill(), healer(), smithy(), library(), hatter(), farmstead(),
        burrow_gardener(), burrow_retired(), burrow_young(),
        hermit_tower(), outpost(), outpost_rooms(), forge(), elf_house(), inn_home(),
        hut_fisher(), hut_fisher_loft()]

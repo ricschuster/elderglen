@@ -10,9 +10,9 @@ const prop = (o: (typeof objects)[number], n: string) =>
   o.properties?.find((p) => p.name === n)?.value;
 
 describe("the general store", () => {
-  it("is 31 by 31 with ground, collision and marker layers", () => {
+  it("is 36 by 41 with ground, collision and marker layers", () => {
     const m = maps.get("general-store");
-    expect([m.width, m.height]).toEqual([31, 34]);
+    expect([m.width, m.height]).toEqual([36, 41]);
     for (const n of ["ground", "collision", "markers"])
       expect(
         store.layers.some((l) => l.name === n),
