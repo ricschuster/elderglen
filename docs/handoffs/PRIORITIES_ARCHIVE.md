@@ -680,3 +680,5 @@ Item 6: **Item icons by the new drawing rules (note 115).** Every icon sheet, we
 ## Moved 2026-12-14b
 
 - Item 5b farm house detail: I0 to I1e (walls, key frame, the set in game) built 2026-12-13 to 13e. Note 134 (bed piece is the sleep spot) built 2026-12-13f. Note 135 (I2) settled 2026-12-13g; I2a to I2c approved 2026-12-13h, I2d coverings (20, two a people) built and approved, I2e stone cellar (one slot doors both ways) and I2f 33 casks built 2026-12-13h; the cellar approved in game 2026-12-14.
+
+- 2026-12-14d: note 136 H1 to H5 built (household furniture placed in eight Brimmer maps, 14 new pieces, shape pass, independent review, hand draw round); the owner found the burrow plans too alike, so 2026-12-14e re-planned all eight houses.
