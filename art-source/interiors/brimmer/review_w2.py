@@ -101,6 +101,7 @@ def main():
             if room["name"] in seen:
                 continue
             seen.add(room["name"])
+            assert room["rect"][0] + 2 <= bx <= room["rect"][2] - 2, (m, bx)  # rim: 2 columns from each side wall
             rx0, ry0, rx1, _ = room["rect"]
             im = full.crop((rx0 * TS, (ry0 - 3) * TS, (rx1 + 1) * TS, (ry0 + 2) * TS))
             if m == "burrow-retired" and room["name"] == "round parlour":

@@ -1396,32 +1396,35 @@ the 3 row wall as in `review_w1.py`). Review: `art-source/interiors/brimmer/revi
 `art-source/build/review/w2-houses.png` (before and after at 2x) and `w2-houses-crops.png` (top walls at 4x).
 
 Rim rule (coordinator review): the vault cap drops up to 14 px over the last 40 px of a room, so no window sits
-within 3 columns of a room's left or right side wall (`x0 + 3 <= x <= x1 - 3`); the script's data asserts it.
+within 2 columns of a room's left or right side wall (`x0 + 2 <= x <= x1 - 2`, asserted in `review_w2.py`); judged by
+eye in the 4x crops that none touches the curved rim. A first round at 3 columns left too many rooms bare. Only wall
+lamps moved, never standing furniture or markers, and never into the same or an adjacent column to a window.
 
-- **Store (2 round):** kitchen-diner x28, parents' bedroom x30 (beside the bed; x32 was in the corner).
-- **Smithy (2 round):** kitchen and sitting room x13 and x16 (x17 was in the corner), the lamp at x15 between them.
-- **Hatter (1 painted):** Barnaby's sketching room x10, by the desk and chair. Cordelia's bedroom has no column that
-  clears the rim and the shelf, lamp and bed, so no window.
-- **Inn (2 round):** guest rooms x9 and x15, over the two cabinets between the bed pairs. Courier's room and Hattie and
-  Podge's bedroom: no clear column, none.
-- **Sawmill (0):** Tilda and Rufus's bedroom and Wren's room have no clear column. The hall has none either
-  (shelves, hearth, kitchen run, doorway to the gallery).
-- **Gardener (run of 6):** garden room x21 to 26, `timber-window-0` and `-1` alternating, over the six staging
-  benches (x18 to 29). Alder's bedroom has no clear column (the shelf fills it).
-- **Retired (1 round):** Hester and Walter's bedroom x4. Toby's room has no clear column; the parlour has no top wall
-  (passages and floor).
-- **Young (1 round):** shared nook x13, beside the window seat. Linnet's bedroom: no clear column.
+- **Store (2 round):** kitchen-diner x28 (lamp x29 to x30), parents' bedroom x31.
+- **Smithy (2 round):** kitchen and sitting room x13 and x17, the lamps at x11 and x15 between them.
+- **Hatter (2 painted, one short of 3):** Barnaby's sketching room x9 (over the desk, x8 to 9); Cordelia's bedroom x7
+  (lamp x6 to x9). Barnaby's room has no second clean column (the bookcases and bed reach the glass) and there is
+  no living room, so it stays at 2.
+- **Inn (4 round):** guest rooms x9 and x15 over the two cabinets between the bed pairs; Hattie and Podge's bedroom x36
+  (lamp x35 to x38); courier's room x27.
+- **Sawmill (2 round):** Tilda and Rufus's bedroom x4 (lamp x3 to x6), Wren's room x21 (lamp x21 to x23). The hall has
+  none (shelves, hearth, kitchen run, doorway to the gallery).
+- **Gardener (1 round, run of 6):** Alder's bedroom x5; garden room x21 to 26, `timber-window-0` and `-1` alternating,
+  over the six staging benches (x18 to 29).
+- **Retired (2 round):** Hester and Walter's bedroom x5; Toby's room x28 (lamp x27 to x26). The parlour has no top
+  wall (passages and floor).
+- **Young (2 round):** shared nook x14, over the window seat (x14 to 15); Linnet's bedroom x4 (lamp x3 to x2).
 
 Judgement calls:
 
-- The rim rule thins the count well below the outside's (hatter 1 of 3, sawmill 0 of 2, inn 2 of 4, gardener 0 round,
-  retired 1 of 2, young 1 of 2): the small bedrooms are only 5 to 6 columns wide. No house went over. A later round can
-  widen the rooms or take the rule per room if the owner wants more.
-- Beds 4 rows tall (`quilt-bed-1`) reach the window's rows; the 3 row `quilt-bed-0` does not.
-- The `window` face strip is set only where the room takes the plain strip (kitchen-diner x28, smithy x13 and x16,
-  inn guest rooms x9 and x15, garden room x21 to 26, young shared nook x13). Wallpapered rooms draw their own covering
+- No house went over its count. The hatter is one short; the rooms left bare are Fitch's room, Bramwell's bedroom
+  (3 wide), Thistle's bedroom, Pim's room, the kitchens and the sunroom (not living rooms or bedrooms, or full walls).
+- Windows over a 4 row bed (`quilt-bed-1`) were avoided; Linnet's and Wren's lamps now hang over a bed head, as
+  other lamps already do.
+- The `window` face strip is set only where the room takes the plain strip (kitchen-diner x28, smithy x13 and x17,
+  inn guest rooms x9 and x15, garden room x21 to 26, young shared nook x14). Wallpapered rooms draw their own covering
   and ignore the strip, and strips are by look and column, so setting it there only made the painted grey window of
-  `bface-window` show in other rooms of the same column. No lamp moved.
+  `bface-window` show in other rooms of the same column.
 
 What remains: W3 in game (the day patch and the night swap for built-in windows, `farm-draw.ts` `windowLight`), then
 the owner's look.
