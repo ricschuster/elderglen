@@ -397,6 +397,12 @@
     "keep": true
   },
   {
+    "id": "brimmer-table-lamp",
+    "name": "Brimmer table lamp",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "bronze-buckle",
     "name": "Bronze buckle",
     "sellPrice": 160

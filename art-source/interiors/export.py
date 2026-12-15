@@ -124,6 +124,7 @@ TRADES = {
 # the household furniture (H1, note 136 proposal 5): the approved core set of
 # `art-source/furniture/brimmer/<stem>.png` (the single source) packed behind the trade pieces
 HOUSEHOLD = {
+    (16, 16): ["brimmer-table-lamp-0"],
     (16, 32): ["armchair-0", "armchair-1", "armchair-2", "burrow-chair-0", "burrow-chair-1", "burrow-chair-2",
                "burrow-plant-0", "round-window-0", "brimmer-wall-lamp-0", "hat-peg-lamp-0", "ledger-painting-0"],
     (32, 32): ["favour-shelf-0"],

@@ -852,6 +852,16 @@
     "light": 2
   },
   {
+    "id": "brimmer-table-lamp",
+    "name": "Brimmer table lamp",
+    "price": 100,
+    "color": "#f0b060",
+    "catalogue": false,
+    "style": "brimmer",
+    "kind": "lamp",
+    "light": 2
+  },
+  {
     "id": "grown-chair",
     "name": "Grown-timber chair",
     "price": 90,
