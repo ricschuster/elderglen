@@ -1807,6 +1807,45 @@ enough. Willow screens, bed quilt, counter doors and the kitchen strip are clear
 Order: fix 1 first, then judge again before 2 to 5, since a darker floor changes what 2 and 5
 need.
 
+### Built: V4d1 (2026-12-15)
+
+The value pass: the V4c must fixes 1 to 5, in order, the key frame judged after fix 1. Existing
+ramps only; `seed.py` stays frozen for tiles (rule code in `render` and `rib` changed).
+
+- **1, floor:** boards, `doorway` and `passage` one ramp step down (body `cream` 2, seams and
+  grain `cream` 1); the lit row is `thatch` 6 for the half step warmer. Judged after this: the
+  built-ins already stood off the floor by tone, so fix 2 stayed small.
+- **2, built-ins:** the `cream` 2 base strip above the dark foot of the counters, shelves, rack
+  and kitchen pieces is lifted to `cream` 3; frames were already `cream` 3 to 4.
+- **3, hearth:** the approved `furniture/elf/grown-hearth-0.png` is not edited. An elf set
+  variant `interiors/elf/hearth-healer.png` (and `-lit`) recolours it to `stone` 1 to 4 (body 2,
+  a lit left edge on each stone) with a cream mantel row across the shoulders (outline, `cream`
+  4 lip, `cream` 3 body, grain marks, dark underside). The key frame uses it through `SETVAR`.
+  The unlit picture's fire is only embers, as approved.
+- **4, walls:** face strips one `silver` step down (body 3, board lines 2, lit 4, cap zone and
+  skirting 2); the woven dado in `timber` 1 to 3. Ribs (rule) one step lighter than before (lit
+  5, body 4, shade 3) so they stand on the darker wall; a 1 px `needle` 1 vine with `needle` 2
+  to 4 leaf pairs winds up every rib, two in three to full height, the rest to a hashed height.
+- **5, shelf runs:** `render` takes `plain(fy, x0, n)`; the key frame marks runs with shelves
+  standing in front. There the arch trim rows are filled with wall boards (`no_trim`), drops
+  are flat and a full height rib stands every 3 cells. `cap-top`, `arcade-sample`,
+  `sample-room` and `set-sheet` re-cut from the rule with the new PNGs.
+- **Measured** (median and 75th percentile grey of the 3x key frame's non void pixels, grey over
+  30, the method that gives the Brimmer store 111): V4b2 187 and 203; V4d1 153 and 176. (V4c
+  quoted 176 for the healer with a slightly different mask; the 75th percentile, 203, agrees.)
+- **Judgement calls:** the median stops at 153, not 140: it sits on the board body, `cream` 2
+  (grey 152), and the next ramp step, `cream` 1, is 102. Reaching 140 needs a darker board mix,
+  which would bring back the two tone patchwork V4b1 removed. Walls (`silver` 3, 141) now sit
+  just under the floor; ribs read lighter than the wall. The `stone` ramp is olive grey rather
+  than warm brown, so the hearth is neutral warm, not hot; the mantel is cream, not `timber`,
+  because this palette's `timber` 3 and 4 are pale grey and the review asked it to join the cream
+  pieces. One look and fix round after fix 1 (the dado top was still light; one step down).
+- **Remains (V4d2):** the nice fixes 6 to 10 (shelf variety, ward beds and mat, counter and stand,
+  lighting cue, arch radii) and the hand draw round; then the owner's look.
+- **Review images (not committed):** `art-source/build/review/v4d1-healer-3x.png`,
+  `v4d1-values.png` (V4b2 and V4d1 at 1.5x; 8x crops of floor, wall face with rib and hearth,
+  before over after).
+
 ## V5: the dwarf library and built-in lamp light (owner rulings 2026-12-15d)
 
 The library (`library`, 35 by 34; note 86) is the dwarf set's first map. The outside is fine
