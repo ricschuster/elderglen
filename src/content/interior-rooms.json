@@ -335,7 +335,7 @@
         ["klarder", 14, 10],
         ["forge-hearth", 16, 10],
         ["armchair-0", 15, 7],
-        ["armchair-2", 19, 7],
+        ["armchair-1", 19, 7],
         ["brimmer-wall-lamp-0", 11, 2, 10],
         ["brimmer-wall-lamp-0", 15, 2, 10]
       ]
@@ -638,7 +638,7 @@
         ["quilt-bed-0", 36, 29],
         ["dresser", 30, 28],
         ["bookcase-0", 32, 28],
-        ["braided-rug-0", 33, 32],
+        ["burrow-rug-0", 33, 31],
         ["drawers", 37, 32],
         ["brimmer-wall-lamp-0", 35, 27, 10]
       ]
@@ -857,7 +857,7 @@
         ["sun-shelf", 31, 7],
         ["burrow-plant-0", 31, 8],
         ["garden-shed", 30, 11],
-        ["burrow-rug-1", 22, 9]
+        ["burrow-rug-2", 26, 10]
       ]
     },
     "burrow-retired": {
@@ -976,8 +976,8 @@
         ["burrow-rug-0", 26, 14],
         ["brimmer-wall-lamp-0", 27, 9, 10],
         ["sun-display", 29, 21],
-        ["burrow-chair-1", 26, 22],
-        ["burrow-chair-2", 27, 22],
+        ["armchair-0", 26, 22],
+        ["burrow-chair-1", 27, 22],
         ["sun-shelf", 24, 25],
         ["burrow-plant-0", 25, 25],
         ["sun-shelf", 30, 25],
@@ -1055,7 +1055,7 @@
         ["floor-cushion", 10, 5],
         ["floor-cushion", 15, 8],
         ["floor-cushion", 15, 9],
-        ["burrow-rug-1", 12, 8],
+        ["burrow-rug-1", 13, 7],
         ["klarder", 2, 13],
         ["kcounter", 3, 13],
         ["ksink", 4, 13],
