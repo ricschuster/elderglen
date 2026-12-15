@@ -1169,3 +1169,47 @@ re-exported: only the six fixed cells changed (checked cell by cell against `HEA
   hand, so the code is the honest record of the source again; the stone slab under the round stove is a step lighter
   than the iron (stone 3 top, stone 2 face) so the stove and slab separate at 1x; the box bed quilt is sage (the
   curtain is the cloth red; azure is the young burrow's throw).
+
+### Built: P3f5b (2026-12-15)
+
+The hand draw round on 13 of the 27 signature pieces (the other 14 are P3f5c). `hand_signature.py --hand [NAME ...]`
+redraws a piece from its P3f5a picture as committed (`HAND_BASE`, read with `git show`, so the P3e hand pixels of the
+inglenook and the cook hearth carry over without being copied by hand and the `recolour` step is not needed). The mark
+lists are inline (`HAND`), with hand_household's ops (`fill`, `row`, `p`) and new ones: `brk` (one course of bricks or
+stones, each brick its own width and tone, only pixels of its own ramp touched), `ro`, `col`, `colr`, `swap`, `hl`,
+`vl` and `alt`. Sizes, outlines, silhouettes, the top left light, foot shades and the P3f5a fixes are unchanged. Judged
+at 8x crop by crop and at 2x, two rounds (the carved hearth vines took the second). Review:
+`art-source/build/review/p3f5b-hand.png` (`brimmer/review_p3f5b.py`, each piece before and after at 4x with a human and
+a Brimmer). Sheets re-exported: only the 13 cells changed (checked cell by cell against `HEAD`), reformatted manifests
+reverted. The smithy, sawmill and inn in game at 2x print no uncovered fixture cells and the hearths read as before.
+
+- **forge-hearth:** three chimney courses (4, 5 and 5 rows) of bricks 3 to 9 wide, some lighter, some duller; eleven soot
+  dabs of 1 to 3 pixels at their own places; each jamb six courses of its own heights and widths; the firebox back has
+  hand placed dry stone joints in a lighter soot tone, none on a fixed step.
+- **work-stove:** the five mirrored rivets are seven placed by hand; the right iron is a lid of its own with a knob (the
+  copied sprite is gone) and the gap in the left lid is filled.
+- **inglenook:** band courses of 3, 5 and 4 rows, jamb courses of 2 to 5 rows, block widths 2 to 12; the back joints are
+  hand placed lines with gaps; the 13 P3e pixels (niche, gold spark, hearth) are kept because they sit outside the courses.
+- **carved-hearth:** two different vines (left one wave of stem with leaves above and below, right one a rising and
+  falling stem with its own leaves and a bud), the paddle tail scales scattered by hand, both jambs 6 and 7 courses of
+  uneven heights and block widths, back joints by hand.
+- **cook-hearth:** stack, mantel band and the two narrow jambs each course its own height and width (its 3 P3e pixels
+  kept); back joints by hand.
+- **round-stove:** six rivets scattered (none mirrored), the shaded flank broken up with hand pixels, the stone slab
+  with chips and cracks and a lit edge here and there in place of the clean ellipse.
+- **cook-range:** brick surround in courses of 4 or 5 rows with bricks of mixed width and tone; the two jamb columns each
+  their own course rhythm; the three pan hooks no longer match.
+- **box-bed:** each of the nine curtain columns has its own run of lit, body and shade folds drifting down (the 3, 4, 2
+  cycle is gone); the two drawer panels differ in handle place, nicks and crack.
+- **window-seat:** the three tufts at their own heights, the throw woven by hand (no checker), a fringe of uneven
+  tassels, three drawer fronts with the handle in a different place and their own panel tones.
+- **sketch-desk:** the easel leg lit and dark along its own run (the row parity alternation is gone).
+- **staging-bench-0 and 1:** hand placed grain dashes on the top and the lower shelf, a knot on each left leg and a nick
+  on the right (the mirrored legs differ).
+- **floor-cushion:** three hand placed creases from the tuft (it had no loop marks).
+- **Judgement calls:** a lighter brick (`l`) raises the body tone on brick only; on stone the top tone is the highlight
+  of the lit row, so stone blocks differ by width and by dull (`d`) blocks instead. The firebox back joints are
+  deliberately faint so the fire and the kettle stay the focus. The first carved hearth vine read as a faint line at 1x,
+  so the leaves were made larger and lighter.
+- **Left:** the stoves' chimney pipes and the forge's mantel crock and candlestick are the P3f5a pictures untouched
+  (drawn by hand already); the staging bench plants and pots were not redrawn.
