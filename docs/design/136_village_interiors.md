@@ -1722,6 +1722,37 @@ then the owner's look (a human and a Brimmer in the review, ground shadows).
 - **Review images (not committed):** `art-source/build/review/v4b1-shell.png` (8x before and
   after), `v4b1-healer-3x.png`.
 
+### Built: V4b2 (2026-12-15)
+
+- **Process:** the built-in PNGs were redrawn pixel by pixel from a scratch hand script (not
+  committed; `seed.py` stays frozen), shapes first, then one look at 8x and the key frame. One
+  round, no fix round.
+- **Stand off the floor:** every built-in now has a full dark outline, a lit top edge, a body one
+  step darker than the floor (`cream` 2) and a dark foot row. The floor was not lowered.
+- **Shelves:** `herb-shelf-0` to `-2`, `herb-rack`, `remedy-shelf-0`, `-1`, `linen-shelf`: grown
+  pale frames with a curved top and a leaf at the crown, a warm timber back, three tiers. Herb
+  shelves hang dried bundles from a rail over jars, pots and baskets; remedy shelves hold corked
+  bottles, jars, a mortar and baskets; the linen shelf holds folded stacks, rolled linen with a
+  sage band and baskets. No book spines.
+- **Counter and kitchen strip:** `counter-*`, `kcounter`, `ksink`: a pale lipped top over arched
+  doors of vertical reed with binding bands (no checker). `kstove`: stone with a hood and
+  chimney, mortar lines, a pot on the top, an arched firebox with a lit fire. `klarder`: a tall
+  grown frame with two round headed woven doors and a vent row.
+- **Ward bed:** curved grown headboard with a carved leaf, two shaded pillows, a sage quilt with
+  large diamond stitching and a turned back sheet with a slanted fold, footboard and dark feet.
+- **Willow screen:** over-under willow weave (rods float over three, dive under one, rows
+  offset) in the lighter `thatch` steps, inside a curved grown frame. `plant-stand`: woven trough
+  and fuller leaves with pale flowers. `stand-elf`: darker inner back, firmer outline and foot.
+- **Floor grain:** the boards, `doorway` and `passage` keep tone, butts and seams; the repeated
+  tilde marks were cut by hash to a mix of kept, short (2 to 3 px), single pixel and removed.
+- **Judgement calls:** the floor stays as it was (outlines and darker bodies were enough); the
+  counter's panel top is a plain arch, not a carving; shelf rows run edge to edge in the pantry,
+  so their outlines read as one dark line between cases.
+- **Remains:** V4c independent review; V4d fixes and the hand draw round (shelf item variety,
+  stove hood size, the quilt and pillow shading, willow frame knots); then the owner's look.
+- **Review images (not committed):** `art-source/build/review/v4b2-builtins.png` (8x before
+  above, after below), `v4b2-healer-3x.png`.
+
 ## V5: the dwarf library and built-in lamp light (owner rulings 2026-12-15d)
 
 The library (`library`, 35 by 34; note 86) is the dwarf set's first map. The outside is fine
