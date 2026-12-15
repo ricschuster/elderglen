@@ -197,8 +197,8 @@
         ["stand-human", 4, 36],
         ["favour-shelf-0", 1, 36],
         ["burrow-plant-0", 3, 36],
-        ["burrow-rug-0", 28, 6],
-        ["burrow-rug-0", 3, 20],
+        ["burrow-rug-2", 28, 6],
+        ["burrow-rug-2", 3, 20],
         ["burrow-rug-0", 30, 15],
         ["quilt-bed-0", 31, 4],
         ["drawers", 26, 3],
@@ -316,7 +316,7 @@
         ["quench-tub", 16, 19],
         ["grinder", 13, 21],
         ["bar-rack", 5, 22],
-        ["burrow-rug-0", 15, 7],
+        ["burrow-rug-0", 16, 7],
         ["box-bed", 1, 6],
         ["drawers", 1, 8],
         ["dresser", 18, 4],
@@ -334,8 +334,8 @@
         ["krange", 13, 10],
         ["klarder", 14, 10],
         ["forge-hearth", 16, 10],
-        ["armchair-0", 16, 8],
-        ["armchair-2", 19, 8],
+        ["armchair-0", 15, 7],
+        ["armchair-2", 19, 7],
         ["brimmer-wall-lamp-0", 11, 2, 10],
         ["brimmer-wall-lamp-0", 15, 2, 10]
       ]
@@ -434,7 +434,7 @@
         ["hat-bench", 15, 36],
         ["burrow-rug-0", 9, 6],
         ["braided-rug-0", 5, 16],
-        ["burrow-rug-0", 11, 24],
+        ["burrow-rug-2", 11, 24],
         ["sketch-desk", 8, 4],
         ["burrow-chair-1", 10, 3],
         ["bookcase-0", 12, 3],
@@ -590,7 +590,7 @@
         ["inn-table-0", 9, 28],
         ["inn-table-1", 15, 28],
         ["burrow-rug-0", 12, 8],
-        ["burrow-rug-0", 26, 8],
+        ["burrow-rug-2", 26, 8],
         ["brimmer-wall-lamp-0", 15, 14, 10],
         ["brimmer-wall-lamp-0", 6, 14, 10],
         ["quilt-bed-1", 5, 4],
@@ -750,7 +750,7 @@
         ["log-rack-tall", 25, 28],
         ["log-rack-low", 18, 29],
         ["burrow-rug-0", 3, 6],
-        ["burrow-rug-0", 20, 6],
+        ["burrow-rug-2", 20, 6],
         ["braided-rug-0", 15, 16],
         ["quilt-bed-1", 1, 4],
         ["favour-shelf-0", 4, 3],
@@ -985,7 +985,7 @@
         ["sun-shelf", 24, 25],
         ["burrow-plant-0", 25, 25],
         ["sun-shelf", 30, 25],
-        ["burrow-rug-0", 25, 24]
+        ["burrow-rug-2", 25, 24]
       ]
     },
     "burrow-young": {
