@@ -2191,3 +2191,41 @@ frame's `home` palette.
   pilaster shaft and band gold wash from 5; light pools are L1.
 - **Review images (not committed):** `art-source/build/review/v5d1-library-3x.png`,
   `v5d1-library-dusk-3x.png`, `v5d1-set-8x.png`.
+
+### Built: V5d2 (2026-12-15)
+
+Variety and the hand round. Marks are placed by hand in `interiors/dwarf/hand_v5d2.py` (explicit
+coordinates, steps `floor`, `cases`, `runner`); `seed.py` stays frozen (only a sheet row was added
+so `--sheet` and the key frame load the new pictures); `hand_v5b2.py` was not rerun.
+
+- **A, floor calm:** each flag block keeps one hairline crack (one flag in nine) and one softly
+  polished flag (lit flecks only, a third of them taken out, no dark lip); the other seven flags
+  are wiped to the `wool` 3 body and carry 0 to 2 hand placed specks. Stains and interior chips are
+  gone; the arrises, joints, arris chips and warm catches are kept. `doorway` (one lit and one dark
+  speck under the threshold) and `passage` (one of each, a step under) match.
+- **B, stack tops:** `stack-candle` (a ledger and a brass candlestick) and `stack-slab` (an empty
+  slab with an inkpot and a quill); their fronts are mirrored compartments. The 16 stacks are placed
+  by hand (`STACK22`, `STACK26`): no two touching tops match and neither block of six repeats.
+- **C, wall cases:** `shelf-mixed`, `shelf-half` (a near empty middle shelf, a lying pair and one
+  leaning book) and `shelf-door` (a closed oak cupboard below, two leaves, brass knobs), composed
+  from the drawn compartments plus new marks. The 18 north cases are placed by hand (`HALLW`) from
+  seven pictures, no two neighbours alike, the box and armillary cases kept apart. The wall slit
+  was not added: the cases already part by a 2 px dark joint and their cornice breaks.
+- **D, the Brimmer:** coat recoloured red to `sage` step for step (`sage_coat`), moved to stand
+  beside the human at the counter. Measured: the Brimmer is 30 px to the human's 31 (body top 9 px
+  against 6), so not a head shorter; that is the approved people art (`art/people/halfling-m`),
+  not the key frame, and is left for the owner (note 130 asks about 30 px).
+- **E, cushions:** `interiors/dwarf/stone-chair-cushion.png`, a leather cushion with a brass
+  button on the approved chair (not edited), used on one chair of each pair through `SETVAR`
+  (`stone-chair+cushion`).
+- **F, runner:** `rug-runner` (192 by 14, cut from `rug-long`'s border and lozenge row) in the
+  aisle under the north case run; kept, it carries the red to the wall side.
+- **G, dusk gold wash:** a gold dither on the pilaster shaft and carved band by each lit lamp, dense
+  at the chimney and thinning out, `limewash` and `stone` pixels only, not into the cap. The pool
+  is still L1.
+- **Measured** (3x day key frame): non void median **106** (quartiles 53 to 134); V5c mask
+  (grey over 30) **130** (quartiles 84 to 134), as V5d1.
+- **For the owner's look:** the calmer floor, the case and stack variety, the runner (keep or
+  drop), the cushion colour, and the Brimmer height (people art).
+- **Review images (not committed):** `art-source/build/review/v5d2-library-3x.png`,
+  `v5d2-library-dusk-3x.png`, `v5d2-set-8x.png`.
