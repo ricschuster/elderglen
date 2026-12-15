@@ -19,7 +19,8 @@ import { TILES_KEY } from "./placeholder-textures";
  * The cellar is drawn the same way in its stone set (`int-stone-*`, note 135 I2e).
  * The farm house is drawn in the human cottage set (note 133 I1e, `int-human-*` from
  * `art/interiors/`) with the shell picker (`src/core/interior-shell.ts`); a map with a room
- * plan in `src/content/interior-rooms.json` (the general store, note 136 V2) in its set with
+ * plan in `src/content/interior-rooms.json` (the Brimmer houses, note 136 V2; the healer in the
+ * elf set, V4e) in its set with
  * the rooms picker (`src/core/interior-rooms.ts`); every other indoor map still stamps the
  * old one picture tiles.
  */
@@ -227,10 +228,11 @@ function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
     const drawn = new Set<number>();
     for (const b of built) {
       if (!b.pic) continue;
-      const cw = Math.ceil(b.pic.width / TS);
+      // a piece may stand on a half tile (the healer hearth): every cell it overlaps
+      const x1 = Math.ceil(b.x + b.pic.width / TS);
       const ch = Math.ceil(b.pic.height / TS);
       for (let y = b.foot - ch + 1; y <= b.foot; y++)
-        for (let x = b.x; x < b.x + cw; x++) drawn.add(y * env.width + x);
+        for (let x = Math.floor(b.x); x < x1; x++) drawn.add(y * env.width + x);
     }
     stampFixtures(env, drawn);
     return;
@@ -268,12 +270,17 @@ function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
         // a face row: the cell of the set's strip, or the covering's 16 by 48 strip
         const row = (r: number): [HTMLImageElement | undefined, number] =>
           f.cover ? [tex(f.strip), r * TS] : [img(`${f.strip}-${r}`), 0];
-        if (!f.drops) {
+        if (!f.drops && !f.noTrim) {
           const [pic, sy] = row(f.row);
           if (pic) ctx.drawImage(pic, 0, sy, TS, TS, ox, oy, TS, TS);
         } else
           for (let c = 0; c < TS; c++)
-            for (const [dst, src, len] of vaultRuns(f.row, f.drops[c]!)) {
+            for (const [dst, src, len] of vaultRuns(
+              f.row,
+              f.drops?.[c] ?? 0,
+              f.shift,
+              f.noTrim,
+            )) {
               const [pic, sy] = row(src >> 4);
               if (pic)
                 ctx.drawImage(
@@ -298,8 +305,9 @@ function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
           ctx.restore();
         } else if (pic) ctx.drawImage(pic, ox, oy);
       }
-      if (art.rule)
-        art.rule.forEach((v, i) => {
+      // the rim rule and the elf arcade's ribs: rim swatch columns per pixel
+      for (const px of [art.rule, art.rib])
+        px?.forEach((v, i) => {
           if (v === NO_RIM) return;
           ctx.drawImage(rim, v, 0, 1, 1, ox + (i % TS), oy + (i >> 4), 1, 1);
         });
