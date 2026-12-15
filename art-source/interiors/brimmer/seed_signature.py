@@ -475,7 +475,10 @@ PIECES = {
 }
 NAMES = list(PIECES)
 SHAPED = {"forge-hearth", "work-stove", "inglenook", "carved-hearth", "cook-hearth", "round-stove",
-          "cook-range", "box-bed"}  # P3b1 shape passed; P3b adds names here as the shape pass lands
+          "cook-range", "box-bed",  # P3b1
+          "diner-table-l", "diner-table-r", "diner-bench-0", "diner-bench-1", "sketch-desk", "settle",
+          "kitchen-table", "trestle-table", "turned-chair", "staging-bench-0", "staging-bench-1",
+          "window-seat", "floor-cushion"}  # P3b2: all 21 shape passed
 
 
 def load():

@@ -830,3 +830,25 @@ cell by cell against `HEAD`). Review: `art-source/build/review/p3b1-before-after
   roast on a spit inside the opening; the box bed has finials, a raised back panel, a quilt with a turned
   sheet, a gathered curtain with rings and two raised drawer panels.
 - **Judgement call:** the hearth logs keep the P3a log shape (cold, a few dull embers) in all five hearths.
+
+### Built: P3b2 (2026-12-14)
+
+Shape pass on the other 13 P3a seeds, added to `hand_signature.py` (hand placed boxes, rows and small
+sprite maps, no scatter, no random numbers), judged at 8x and in a 2x view, one fix round. Sizes kept. All 21
+signature PNGs are now the source: `SHAPED` in `seed_signature.py` holds all of them. Sheets re-exported; only
+those 13 cells changed (checked cell by cell against `HEAD`). Review:
+`art-source/build/review/p3b2-before-after.png` (`review_p3b2.py`), with the two diner halves and their
+benches composed as one set.
+
+- **Tables** (diner halves, kitchen, trestle) now show the top surface as the main mass: lengthwise planks
+  with seams, butt joins and grain, a lit near edge, a dark apron and short legs. The diner is drawn as one
+  128x32 picture and split, so the halves join with no seam. Tops carry bowls, a jug and loaves; the kitchen
+  table a cutting board and knife; the trestle table a plane, shavings and a mug on splayed trestle ends.
+- **Benches** show the seat from above with a lit near edge; bench 0 a plump piped cushion, bench 1 worn
+  hollows, a knot and a split. **Settle:** a panelled high back, arms and a seat. **Turned chair:** ball
+  finials, spindle back, seat seen from above, turned front legs.
+- **Window seat:** a built-in cushioned seat (buttoned cushion, a pillow, a throw with a cream fringe line)
+  over three panelled drawers. **Sketch desk:** a slanted top with a sheet and a pencil on the ledge, a drawer,
+  the easel with a small painted canvas. **Staging benches:** four different pots and plants each, a seed
+  tray and a sack below. **Floor cushion:** a round drum with a dimple, button and tassel.
+- **Judgement call:** the throw and the cushion colours stay within the set ramps (azure, cloth, cream).
