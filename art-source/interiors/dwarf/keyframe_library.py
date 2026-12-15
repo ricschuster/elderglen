@@ -6,9 +6,9 @@ Draws the whole `src/content/maps/library.json` (35 by 34, 3 row top walls) at 3
 set (`seed.py` PNGs, `render` for the rims and the pilasters), with the built-ins on the
 `fixtures` layer's blocks, Dunmar's rooms furnished from the dwarf core set (note 130), the
 dwarf furniture stand in the nook, brass lamps on the pilasters, and a human and a Brimmer on the
-game's ground shadow. Writes `art-source/build/review/v5b2-library-3x.png` (day), a dusk variant
-`v5b2-library-dusk-3x.png` (every pixel one ramp step down, the lamps and hearths lit, night
-glass) and the raw set at 8x as `v5b2-set-8x.png`.
+game's ground shadow. Writes `art-source/build/review/v5d1-library-3x.png` (day), a dusk variant
+`v5d1-library-dusk-3x.png` (every pixel one ramp step down, the lamps and hearths lit, night
+glass) and the raw set at 8x as `v5d1-set-8x.png`.
 """
 import importlib.util
 import json
@@ -118,6 +118,11 @@ def lamps(pils):
     return out
 
 
+# V5d1: interior set variants of approved furniture, used in this key frame only (the approved
+# `furniture/dwarf/slab-table-0.png` is left as it is)
+SETVAR = {"slab-table": "slab-table-library"}
+
+
 def compose(base, tiles, pal, fdefs, pils, dusk=False):
     if dusk:
         base = np.vectorize(ds.step_down)(base).astype(np.uint8)
@@ -144,7 +149,9 @@ def compose(base, tiles, pal, fdefs, pils, dusk=False):
         stand.append((rgba(tiles[name + ("-lit" if dusk else "")], pal), tx * TS, (row + 1) * TS, True))
     for fid, tx, ty in FURN:
         f = fdefs[fid]
-        im = rgba(dim(px.read_indexed(os.path.join(ROOT, "art-source", "furniture", "dwarf", fid + "-0.png"))), pal)
+        src = os.path.join(HERE, SETVAR[fid] + ".png") if fid in SETVAR else \
+            os.path.join(ROOT, "art-source", "furniture", "dwarf", fid + "-0.png")
+        im = rgba(dim(px.read_indexed(src)), pal)
         if dusk and fdefs[fid].get("light"):
             p = os.path.join(ROOT, "art-source", "furniture", "dwarf", fid + "-0-lit.png")
             if os.path.exists(p):
@@ -194,14 +201,14 @@ def main():
     day = compose(base, tiles, pal, fdefs, pils)
     dusk = compose(base, tiles, pal, fdefs, pils, dusk=True)
     os.makedirs(REVIEW, exist_ok=True)
-    out = os.path.join(REVIEW, "v5b2-library-3x.png")
-    framed(day, "Library in the dwarf set, V5b2 (3x)").save(out)
-    framed(dusk, "Library at dusk: lamps and hearths lit, night glass, V5b2 (3x)").save(
-        os.path.join(REVIEW, "v5b2-library-dusk-3x.png"))
+    out = os.path.join(REVIEW, "v5d1-library-3x.png")
+    framed(day, "Library in the dwarf set, V5d1 (3x)").save(out)
+    framed(dusk, "Library at dusk: lamps and hearths lit, night glass, V5d1 (3x)").save(
+        os.path.join(REVIEW, "v5d1-library-dusk-3x.png"))
     sh = rgba(ds.sheet(tiles), pal)
     bg = Image.new("RGBA", sh.size, (122, 108, 94, 255))
     bg.alpha_composite(sh)
-    bg.resize((sh.width * 8, sh.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v5b2-set-8x.png"))
+    bg.resize((sh.width * 8, sh.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v5d1-set-8x.png"))
     med, q1, q3 = median_grey(day, pal)
     print(f"keyframe {os.path.relpath(out, ROOT)}: {len(BUILT)} built-ins, {len(FURN)} furniture, "
           f"{len(WALLP)} wall pieces, {len(lamps(pils))} pilaster lamps; median grey {med:.0f} "
