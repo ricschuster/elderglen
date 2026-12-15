@@ -1355,3 +1355,35 @@ night) and the regenerated `w1-windows.png`.
   in `w1-windows.png` it reads as deep glass, not cold. The four windows of a run repeat the same glint; breaking
   that is a placement matter for W2.
 - **What remains:** the independent review and the hand draw round (W1 as P3f5), then W2.
+
+### Built: W1c and W1d (2026-12-15)
+
+W1c was the independent review of the W1 and W1b pictures, W1d the fixes and the hand draw round. Reviewer's
+verdicts: the painted day window is approved; the rest needed fixes 1 to 5 below. Review images:
+`art-source/build/review/w1d-hand.png` (8x before above after, day and night, and runs of four at 4x on the timber
+wall strip, before left and after right) and the regenerated `w1-windows.png`, whose timber run now alternates 0
+and 1. `round-window-0` (day) is untouched.
+
+- **Fix 1, sill:** `timber-window-0` now has a full width sill (x0 to x15 on rows 18 to 20), so a run has no notch at
+  the joins.
+- **Fix 2, nicks:** (0,9) and (15,9) are `hair 3`; (14,13) and (15,13) are `hair 3` too, leaving (0,13) as the only
+  dark nick, so no joint makes a dark spot.
+- **Fix 3, timber night:** `azure 1` on rows 8 to 9 and 14 to 15 of each pane, `azure 0` above, dim glints at (4,7)
+  and (5,7) and (10,13).
+- **Fix 4, night glass:** the palette has no warm dark blue. I rendered the `wool` ramp (plum grey) as the glass: it
+  read as dead brown, not glass, so the nights stay on azure, lifted as in fix 3 (rows 8 to 9 and 13 to 14 on the
+  round ones, glints `azure 2`). The painted night no longer reads near black. Frames match day pixel for pixel
+  (checked on all four pairs).
+- **Fix 5, second variant:** `timber-window-1` and `timber-window-1-night`, glint in the upper right pane only (the
+  night one has dim glints at (10,7), (11,7) and (5,13)). Same furniture id `timber-window`: like `armchair-1`
+  the `-1` picture is only a name in the sheet (`WINDOWS` in `export.py`) and in the room lists, so no new id.
+- **Hand marks (few, longer, no lit edge touched):** `timber-window-0`: a two pixel knot in the left post (2,13) and
+  (2,14). `timber-window-1`: a three pixel grain streak down the right post (14,12 to 14) and one nick in the rail
+  shade (6,11). `round-window-painted-0`: a two pixel lighter brush streak on the left of the ring (2,9) and (2,10).
+  One look and fix round was enough; the marks are meant to be quiet.
+
+Judgement calls: the wool ramp was rejected for the night glass (above); the hand marks stay few so a run of four
+does not read as noise; the `-1` night glass has its own glints so the run alternates at night too.
+
+What remains: W2 (placement, alternating `timber-window-0` and `-1` along a run), W3 (in game day patch and night swap),
+then the owner's look.
