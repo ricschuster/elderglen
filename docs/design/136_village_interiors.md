@@ -1694,6 +1694,34 @@ then the owner's look (a human and a Brimmer in the review, ground shadows).
   weaving. The stove and larder are blocks. The ward bed linen is plain. The rim reads heavy in
   silver at 3x. `seed.py` will be stale after V4b (the PNGs become the source).
 
+### Built: V4b1 (2026-12-15)
+
+- **Process:** `seed.py` ran once more for the rules (ribs, rim), then `FROZEN = True` (`--force` is
+  refused). The shell PNGs (faces, floors, mats, doorway, passage, windows) were then edited by
+  hand scripts. The rim, rib and arch rules stay code in `render` (the key frame needs them); the
+  `cap-*` and `corner-out-*` pieces are cut from that rule, so they were changed there, not by
+  pixel. The built-ins are still seeded; V4b2 edits their PNGs directly.
+- **Ribs:** 8 px round timber post, lit left edge, body in `silver` 3, shaded right in 2 and 1, two
+  small knots a rib at hashed heights, a root flare in two steps at the foot.
+- **Rim:** one step lighter all through (lip 2, then 3, body 4, edge 5).
+- **Arch trim:** thinned from 5 rows to 3 plus one shadow row.
+- **Floor:** one quiet pale tone (`cream` 3, lit row 4, seams 2), the two-tone patchwork gone;
+  one or two shallow curved grain marks on some boards from four hand shapes. Butts and seam rows
+  keep their places, so blocks still join. `doorway` and `passage` rebuilt from it.
+- **Weave:** the dado and both mats are now over-under: strands float over four (mat) or six
+  (dado) px and dive under two, rows offset, a lit top row on each strand.
+- **Window:** a pointed lens like the outside (`healer.png`): narrower, tapering to points, pale
+  frame, mullion cross, day glass in three bands, night glass as before.
+- **Judgement calls:** the floor is now paler than the cream furniture, so the furniture reads
+  less; a V4c reviewer should judge a half step warmer (`timber` lit). The ribs sit behind the
+  counters and shelves for most of their height, so the face of a rib shows mainly in the
+  kitchen and waiting room. The dado weave still reads a little like brickwork at 3x. One round
+  and one window fix; no other fix round.
+- **Remains:** V4b2 shape pass of the built-ins (counter, beds, screen, shelves, kitchen, stand,
+  plant stand: checker panels, blocky stove and larder, plain linen); then V4c review, V4d fixes.
+- **Review images (not committed):** `art-source/build/review/v4b1-shell.png` (8x before and
+  after), `v4b1-healer-3x.png`.
+
 ## V5: the dwarf library and built-in lamp light (owner rulings 2026-12-15d)
 
 The library (`library`, 35 by 34; note 86) is the dwarf set's first map. The outside is fine
