@@ -1213,3 +1213,57 @@ reverted. The smithy, sawmill and inn in game at 2x print no uncovered fixture c
   so the leaves were made larger and lighter.
 - **Left:** the stoves' chimney pipes and the forge's mantel crock and candlestick are the P3f5a pictures untouched
   (drawn by hand already); the staging bench plants and pots were not redrawn.
+
+### Built: P3f5c1 (2026-12-15)
+
+The hand draw round on 7 more signature pieces, the tables (the 7 seats and the runner are P3f5c2), the same method
+as P3f5b from the same base (`HAND_BASE`). One new op, `wd X Y TOKS` (a row of marks over wood pixels of the token's own
+ramp only, never an outline or a prop of another ramp). Each table's formula marks (plank seams at a fixed spacing,
+grain tone by `(x + y) % 2`, butt joins from a list) are cleared to the plank body tone and placed again by hand: seams
+broken and darkened in places, grain dashes each their own place, length and tone, knots, butt joins, legs and aprons
+with their own nicks. Sizes, outlines, silhouettes, the top left light, the props (bowls, jug, loaf, teapot) and each
+house's own wood are unchanged. Judged at 8x and 2x. A rerun thinned the grain by more than half after the first look read as speckled dirt: only
+longer dashes (4 px and up), some planks bare, no dark dots in mid plank, dark tones kept for seams, joins, knots and nicks. Review:
+`art-source/build/review/p3f5c1-hand.png` (`brimmer/review_p3f5c1.py`, before and after at 4x with a human and a Brimmer,
+the diner pair shown joined). Sheets re-exported: only the 7 cells changed (checked cell by cell against `HEAD`),
+reformatted manifests reverted.
+
+- **diner-table-l and r:** one list in whole table coordinates (`diner_hand` splits it to the halves); nothing crosses
+  the shared edge (x 62 to 65), so the joined pair shows no seam; joins at their own places per plank, about 60 grain
+  dashes, three knots, seams with gaps and dark spots, no two of the four legs alike.
+- **kitchen-table:** the same, around its board and iron; own joins and grain, two knots, own leg and apron nicks.
+- **trestle-table:** grain and joins placed round the plane and shavings, seam breaks, a knot, nicks on the four splayed
+  legs (none alike) and grain on the brace.
+- **smithy-table:** dark oak grain in H1 dashes on H2, the scorch mark redrawn irregular, the strap rivets placed by hand
+  (left 4, right 4, at their own rows, no 5 row rhythm) with chips in the iron, own joins and leg nicks.
+- **hatter-table:** light oak grain and joins above and below the runner, the border dashes and woven dashes placed
+  at uneven lengths and gaps, the fringe repainted as tassels at their own rows and lengths (left 4, right 5).
+- **young-table:** pine grain, knots, the scuffs, cup ring and gouge redrawn at new places, seams with gaps, own leg nicks.
+- **Judgement calls:** grain is sparse (see above), so
+  seams and joins carry the plank read; marks on the lit top row of a plank are avoided so the lit edge stays whole.
+- **Left:** the props (bowls, jug, loaf, teapot, tongs, plane) are the P3f5a pictures untouched; the crumbs and the child's
+  drawing on the young table were not redrawn.
+
+### Built: P3f5c2 (2026-12-15)
+
+The hand draw round on the last 7 signature pieces, the seats and the runner (with P3f5b and P3f5c1 all 27 are done),
+the same method from the same base (`HAND_BASE`), marks as inline lists in `HAND`. The P3f5c1 lesson was applied from the
+start: few grain lines of 4 to 10 px, mostly mid tone, dark only at joins, knots, hollows and nicks, boards partly bare,
+the same restraint on cloth. Judged at 8x and 2x, one fix round (the runner's stripe wobble was too big and merged the
+stripes, so a boundary now moves one pixel over three rows, on seven of the nine). Review: `art-source/build/review/p3f5c2-hand.png`
+(`brimmer/review_p3f5c2.py`, before and after at 4x with a human and a Brimmer). Sheets re-exported: only the 7 cells
+changed (checked cell by cell against `HEAD`), reformatted manifests reverted. East seats are still flipped at placement.
+
+- **diner-bench-0:** the grain dashes are hand placed (5 lines), the cushion seam wanders over two columns and stops
+  short, two buttons off centre at different heights, two soft creases and no scattered marks (a second round cleared the dashes); the legs each have their own nicks.
+- **diner-bench-1:** grain by hand, the P3f5a worn hollows kept in `siding` 3, a lighter ring round the knot, leg nicks.
+- **kitchen-bench-5:** nine grain dashes over the three planks, a knot with a lighter ring, a broken lit row, the three
+  legs each their own nicks (positions unchanged, the footprint is the same).
+- **settle:** the two raised panels differ (a broken lit top, a crack in the left, a knot with a ring in the right),
+  nicks on the rail, a worn seat, the arms and feet no longer mirror.
+- **settle-2:** the same on its own marks (a crack, a knot, a broken lit edge, grain on the centre stile); the shape is
+  still the mirrored partner.
+- **turned-chair:** the three spindles each a lit and shade run of their own (the 1 px alternation is gone), finials,
+  posts and the two front legs differ (the right ring sits a row higher).
+- **rag-runner:** stripes of uneven width with a one pixel wobble at each boundary, 12 small rag ends in neighbouring stripe tones, none dark, (the `% 7` dashes are gone), the fringe repainted as uneven tassels (left 7, right 6, of 2 to 4 px).
+- **Left:** the cushion seam is subtle at 1x (it reads at 2x); the runner flecks are deliberately few.
