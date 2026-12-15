@@ -391,14 +391,14 @@
     "energy": 60
   },
   {
-    "id": "brimmer-wall-lamp",
-    "name": "Brimmer wall lamp",
+    "id": "brimmer-table-lamp",
+    "name": "Brimmer table lamp",
     "sellPrice": 0,
     "keep": true
   },
   {
-    "id": "brimmer-table-lamp",
-    "name": "Brimmer table lamp",
+    "id": "brimmer-wall-lamp",
+    "name": "Brimmer wall lamp",
     "sellPrice": 0,
     "keep": true
   },
