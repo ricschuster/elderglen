@@ -136,9 +136,9 @@ def forge_hearth():
     a = new(64, 48)
     # chimney breast rising straight up, sooty brick
     R(a, 12, 0, 51, 13, O)
-    bricks(a, 13, 0, 50, 13, 2, soot=[(16, 1), (17, 5), (22, 2), (28, 4), (35, 1), (40, 6), (44, 3),
-                                      (19, 9), (26, 10), (33, 8), (38, 12), (46, 9), (21, 12), (30, 13),
-                                      (14, 11), (49, 5), (24, 6), (42, 11), (36, 4), (47, 13)])
+    bricks(a, 13, 0, 50, 13, 2)
+    for x, y in ((17, 2), (22, 3), (29, 2), (36, 3), (41, 2), (47, 3), (25, 6), (39, 7)):  # P3f5a: soot as
+        a[y, x:x + 2] = BR(0)  # dark brick in the lit course rows, not grey and black holes
     R(a, 13, 0, 13, 13, BR(3))  # lit left edge
     R(a, 14, 0, 14, 13, BR(2))
     # mantel shelf
@@ -152,7 +152,7 @@ def forge_hearth():
     # a crock and a candlestick on the mantel
     sprite(a, 18, 9, [".OOOOO.", "OcCCCmO", "OcCCCmO", "OcCCCmO", ".OOOOO."],
            {"O": O, "c": CL(4), "C": CL(3), "m": CL(2)})
-    sprite(a, 44, 6, ["..g..", "..I..", "..I..", ".III.", "..I.."], {"g": AM(4), "I": IL})
+    sprite(a, 44, 9, ["..g..", "..I..", "..I..", ".III.", "OOOOO"], {"g": AM(4), "I": IL, "O": O})
     # the hearth body, brick, with the dark opening
     R(a, 4, 20, 59, 47, O)
     bricks(a, 5, 20, 58, 44, 3)
@@ -384,28 +384,29 @@ def carved_hearth():
     R(a, 6, 4, 73, 12, H(2))
     R(a, 7, 5, 72, 11, H(3))
     a[4, 7:73] = H(1)
-    # a leaf trail either side of the beaver tail: stem, leaves above and below in turn, mirrored
-    up = ["..LLL.", ".LLLLD", "DDDDD."]
-    down = ["LLLLD.", ".LLLDD", "..DDD."]
-    for x0, rows in ((9, up), (15, down), (21, up), (26, down)):
-        sprite(a, x0, 5 if rows is up else 9, rows, {"L": H(6), "D": H(1)})
-        sprite(a, 74 - x0, 5 if rows is up else 9, [r[::-1] for r in rows], {"L": H(6), "D": H(1)})
-    R(a, 8, 8, 31, 8, H(5))
-    R(a, 48, 8, 71, 8, H(5))
-    sprite(a, 29, 7, ["LL", ".L"], {"L": H(5)})  # curled ends toward the tail
-    sprite(a, 49, 7, ["LL", "L."], {"L": H(5)})
-    # the beaver tail in the middle: a broad oval, scaled by diagonal grooves, a stalk below it
-    sprite(a, 32, 3, [
-        "....OOOOOOOO....",
-        "..OOLLLLLLLLOO..",
-        ".OLHhHhHhHhHHDO.",
-        "OLHhdHhdHhdHhDDO",
-        "OHhdHhdHhdHhdHDO",
-        "OHdHhdHhdHhdHhDO",
-        ".OHhHhHhHhHhHDO.",
-        "..OODDDDDDDDOO..",
-        "....OOOOOOOO....",
-    ], {"O": O, "L": H(6), "H": H(4), "h": H(5), "d": H(2), "D": H(1)})
+    # P3f5a: a running vine either side of the beaver tail, carved in relief (lit top left, shadow
+    # under), and the tail as a paddle on a stalk, set on a lighter boss so it reads at 1x
+    for x0 in (8, 18, 52, 62):
+        sprite(a, x0, 5, [
+            ".LL.......",
+            "LllD......",
+            ".DSSS.....",
+            "S...dSS..S",
+            ".......SS.",
+            "......LlD.",
+            "......lDD.",
+        ], {"L": H(6), "l": H(5), "S": H(5), "d": H(2), "D": H(1)})
+    sprite(a, 28, 3, [
+        ".....OOOOOOOOOOOOO.......",
+        "...OOLLLLLLLLLLLLLOO.....",
+        "..OLhhhhhhhhhhhhhhhDO....",
+        ".OLhhdhhhdhhhdhhhdhhDO...",
+        "OLhhhhhhhhhhhhhhhhhhhDOOO",
+        ".OLhhdhhhdhhhdhhhdhhDOLLO",
+        "..OhhhhhhhhhhhhhhhhDOOOO.",
+        "...ODDhhhhhhhhhhhDDO.....",
+        ".....OOOOOOOOOOOOOO......",
+    ], {"O": O, "L": H(6), "h": H(5), "d": H(3), "D": H(2)})
     # corbels at the ends of the mantel
     for x0 in (3, 70):
         R(a, x0, 15, x0 + 6, 17, O)
@@ -487,10 +488,21 @@ def cook_hearth():
 # ---------------------------------------------------------------- round-stove 32x48
 def round_stove():
     a = new(32, 48)
-    old = p3a_pic("round-stove")
     key = {"O": O, "I": IB, "L": IL, "H": IH, "D": ID}
-    a[38:47] = old[38:47]  # the round hearth stone stays
-    # the stone's top row under the belly
+    # P3f5a: the round hearth stone redrawn: outlined, mid stone, a lit back rim and a shaded front face
+    for y in range(36, 48):
+        for x in range(32):
+            top = ((x - 15.5) / 15.0) ** 2 + ((y - 41.0) / 4.5) ** 2 <= 1.0
+            face = ((x - 15.5) / 15.0) ** 2 + ((y - 43.0) / 4.5) ** 2 <= 1.0
+            if top:
+                a[y, x] = ST(4) if y <= 38 and x < 16 else ST(3)
+            elif face:
+                a[y, x] = ST(2)
+    body = a != 0
+    edge = body & ~(np.roll(body, 1, 0) & np.roll(body, -1, 0) & np.roll(body, 1, 1) & np.roll(body, -1, 1))
+    edge[:, 0] |= body[:, 0]
+    edge[:, 31] |= body[:, 31]
+    a[edge] = O
     # pipe rising
     R(a, 13, 0, 18, 11, O)
     R(a, 14, 0, 17, 11, IB)
@@ -632,29 +644,25 @@ def box_bed():
         R(a, x + 2, 7, x + 2, 39, H(2))
     # the bed opening: dark back panel with a raised panel, the mattress
     R(a, 4, 8, 27, 38, O)
-    R(a, 5, 9, 26, 22, H(1))
-    R(a, 6, 10, 15, 21, H(2))
-    R(a, 6, 10, 15, 10, H(3))
-    R(a, 6, 10, 6, 21, H(3))
-    R(a, 6, 21, 15, 21, H(1))
+    R(a, 5, 9, 26, 22, H(2))
+    R(a, 7, 11, 15, 20, H(3))  # P3f5a: a raised back panel a step up, lit top and left, so it is not a hole
+    R(a, 7, 11, 15, 11, H(4))
+    R(a, 7, 11, 7, 20, H(4))
+    R(a, 7, 20, 15, 20, H(1))
+    R(a, 15, 11, 15, 20, H(1))
     # the pillow and the quilt, folds by hand rows
-    R(a, 5, 22, 26, 37, WO(3))
+    R(a, 5, 22, 26, 37, SG(3))  # P3f5a: a sage quilt (the grey wool read as gravel)
     R(a, 5, 22, 13, 26, CL(4))  # the pillow
     R(a, 5, 22, 13, 22, CL(4))
     R(a, 6, 23, 12, 25, CL(3))
     R(a, 13, 23, 13, 26, CL(2))
-    R(a, 5, 27, 26, 27, WO(5))  # the turned back sheet
+    R(a, 5, 27, 26, 27, CL(4))  # the turned back sheet
     R(a, 5, 28, 26, 28, CL(3))
-    a[28, 5:27] = CL(3)
-    a[29, 5:27] = WO(4)
-    for y, xs in ((31, range(5, 27)), (34, range(5, 27))):
-        for x in xs:
-            a[y, x] = WO(2)
-    for x, y in ((8, 32), (13, 32), (19, 32), (24, 32), (6, 35), (11, 35), (17, 35), (22, 35)):
-        a[y, x] = WO(5)
-    for y, x0 in ((30, 9), (33, 14), (36, 8)):  # hand drawn quilt stitch marks
-        a[y, x0:x0 + 5] = WO(4)
-    R(a, 5, 37, 26, 37, WO(1))
+    a[29, 5:27] = SG(4)  # the quilt's lit fold
+    for x0, x1, y in ((7, 13, 31), (15, 24, 34), (6, 10, 35)):  # soft folds by hand, a lit ridge over each
+        a[y, x0:x1 + 1] = SG(2)
+        a[y - 1, x0 + 1:x1] = SG(4)
+    R(a, 5, 37, 26, 37, SG(1))
     # the curtain, gathered to the right: folds by column
     cx = 17
     for i, (x, step) in enumerate(zip(range(cx, 27), (3, 4, 2, 3, 4, 2, 3, 4, 2))):
@@ -890,9 +898,9 @@ def bench(v):
         R(a, 17, 10, 44, 10, O)
         R(a, 18, 10, 43, 10, H(3))
     else:  # a worn plank: dark hollows, a knot, a split
-        R(a, 12, 5, 21, 6, H(2))
-        R(a, 28, 5, 34, 5, H(2))
-        R(a, 44, 7, 52, 8, H(2))
+        R(a, 12, 5, 21, 6, H(3))  # P3f5a: hollows one step down, the H(2) read as dirt
+        R(a, 28, 5, 34, 5, H(3))
+        R(a, 44, 7, 52, 8, H(3))
         R(a, 24, 4, 26, 4, H(5))
         sprite(a, 38, 4, ["OOO", "OHO", "OOO"], {"O": O, "H": H(2)})
         a[3:9, 55] = H(2)
@@ -1055,15 +1063,14 @@ def window_seat():
     R(a, 2, 17, 29, 17, O)
     # a small pillow at the left, a throw over the right end
     sprite(a, 2, 1, [
-        "..OOOOOO..",
-        ".OccccccO.",
-        "OcCcCccCdO",
-        "OcCCdCdddO",
-        "OdCCCddddO",
-        ".OddddddO.",
-        "..OOOOOO..",
+        "OO......OO",
+        "OcOOOOOOdO",
+        ".OccccCCdO",
+        ".OcCCCCddO",
+        ".OCCCCdddO",
+        "OdOOOOOOdO",
+        "OO......OO",
     ], KEYS)
-    sprite(a, 3, 3, ["...", ".y."], {"y": AZ(2)})
     sprite(a, 19, 5, [
         "OOOOOOOOOOOO",
         "OWWwWWwWWWWO",
@@ -1640,10 +1647,30 @@ P3B1 = ["forge-hearth", "work-stove", "inglenook", "carved-hearth", "cook-hearth
 P3F3 = ["settle-2", "kitchen-bench-5", "smithy-table", "hatter-table", "young-table", "rag-runner"]
 
 
+# P3e and P3f1 recoloured the PNGs by hand after these functions were written: the iron went warm dark grey
+# (silver 0 to 2 became stone 1 to 3) and the firebox soot warm near-black (stone 0 became timber 0). P3f5a
+# folds both into the output, so a regenerated piece matches the source PNGs.
+IRONED = {"forge-hearth", "work-stove", "inglenook", "cook-hearth", "round-stove", "cook-range"}
+SOOTED = {"forge-hearth", "inglenook", "carved-hearth", "cook-hearth"}
+
+
+def recolour(n, a):
+    a = a.copy()
+    if n in SOOTED:
+        keep = a[43, 29] if n == "carved-hearth" else None  # one log end P3f1 left in stone 0
+        a[a == ST(0)] = px.INDEX_OF[("timber", 0)]
+        if keep is not None:
+            a[43, 29] = keep
+    if n in IRONED:
+        for k in (2, 1, 0):
+            a[a == I("silver", k)] = ST(k + 1)
+    return a
+
+
 def main():
     names = [n for n in sys.argv[1:] if not n.startswith("--")] or [n for n in FUNCS if n not in P3B1 and n not in P3F3]
     for n in names:
-        px.write_indexed(FUNCS[n](), os.path.join(HERE, n + ".png"))
+        px.write_indexed(recolour(n, FUNCS[n]()), os.path.join(HERE, n + ".png"))
     print("wrote", ", ".join(names))
 
 
