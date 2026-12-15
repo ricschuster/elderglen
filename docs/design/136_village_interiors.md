@@ -617,3 +617,34 @@ Judgement calls:
 - Bedrooms are gated along the wall; Barnaby's and the parents' (store, inn) gates are
   2 wide horizontal doors in the north or south wall.
 - The store is output as `general-store-v2`; `general-store.tmj` is untouched.
+
+### Built: P2a (2026-12-14)
+
+The three burrow plans are game maps. Review image: `art-source/build/review/p2a-burrows.png`
+(`brimmer/review_p2a.py`, as composed in game at 2x, rooms empty; grey blocks are the drafts'
+placeholder fixtures).
+
+- **Maps:** `tmj-to-map.mjs` from the drafts, one row inserted at the top, then
+  `grow-top-walls.mjs`. The retired burrow also needed rows inserted mid-map (old row 16 plus 2,
+  then old row 9 plus 1) where a wall was boxed in. New sizes: gardener 33 by 16, retired 32 by
+  28, young 24 by 23. The door exit is one tile (the converter wrote 2 wide; set to 16 by 16 as
+  before); the exit still leads to `hearthwell:from_<id>`, the hearthwell map is untouched.
+- **`interior-plans.ts`:** only the three burrow entries changed (the generator output for the
+  shops and the other maps was discarded; P2b).
+- **Rooms** (`interior-rooms.json`): gardener has Alder's bedroom (`wallpaper-moss`,
+  `floor-earth`), the kitchen and sitting room and the garden room (near the potting shed kind).
+  Retired has kitchen, pantry, round parlour, Hester and Walter's bedroom (`wallpaper-linen`,
+  `floor-rush`), Toby's room (`wallpaper-sprig`, `floor-checker`) and the sunroom. Young has
+  Linnet's bedroom (`wallpaper-fern`, `floor-birch`), the shared nook, the kitchen and Thistle's
+  bedroom (`wallpaper-sprig`, `floor-leaf`). Passages follow each gate, corridor and the entry;
+  no steps; a few wall patch strips.
+- **Builtins:** all dropped (empty lists); no test needs them for the burrows. P3 refurnishes.
+- **Marks:** P1 gave the retired burrow one `bed-couple` mark, but `villagers.json` names
+  `bed-hester` and `bed-walter`; replaced it by those two marks at (1,15) and (3,15), south of
+  the double bed. No other coordinate moved; `villagers.json`, `gates.json` and the schedules
+  hold no interior coordinates (only mark names), and all resolve.
+- **Tests:** `tests/hearthwell-interiors.test.ts` size pins updated to the new sizes. In
+  `tests/helpers/interior.ts` the burrows left the V0 row table and their by-design one wide
+  tile lists were rewritten for the new plans (bedroom gates, kitchen edges, bench and window
+  run edges, parlour rim). `tests/layoutpair.test.ts` fails on the inn draft width (44 vs 42,
+  from the P1 inn draft); it is outside P2a and waits for P2b.
