@@ -1005,3 +1005,17 @@ six new pieces (settle, bench, three tables, runner); **P3f3** their shape pass;
 eight houses (east seats, new pieces) with an independent look; **P3f5** the hand draw round on the 21
 signature pieces and the six new ones (shape check, independent reviewer, fixes, hand placed marks); then
 the owner's look.
+
+### Built: P3f1 (2026-12-15)
+
+- **`flipX` for built-ins:** a fifth tuple element, `1` for mirrored (`["armchair-1", 5, 7, 0, 1]`), typed
+  `[string, number, number, number?, number?]` in `src/core/interior-rooms.ts`. A tuple suits the loader best: every
+  existing four element entry stays valid, the picture name stays a plain sheet key (the tests look names up in the
+  sheet), and nothing needs parsing. The mirror is drawn in `src/scenes/art-interiors.ts` inside the picture's own
+  footprint (translate by the picture width, scale -1), so the tile x stays the left edge; collision, sort order and
+  fixture cover read only the picture's size and are unchanged. No existing built-in is flipped; placement is P3f4.
+- **Soot:** the firebox fill (stone 0) of the forge hearth, inglenook, cook hearth and carved hearth is now timber 0
+  (warm near-black, 35 10 9 in the home palette), colour only. Judgement call: the iron's stone 1 was tried first and
+  merged with the pot and crane (iron is stone 1 to 3), so the soot went darker than the iron; void 0 would have
+  erased the brick mortar lines, timber 0 keeps them faintly. Specks of stone 0 in the forge chimney brick, outside the
+  firebox, stay. Sheets re-exported: only those four cells differ. Review: `art-source/build/review/p3f1-soot.png`.
