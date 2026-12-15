@@ -1066,3 +1066,37 @@ turned chair and a human. Nothing is placed in a map (P3f4).
 - **Judgement calls:** the iron is warm dark grey, not navy; the smithy hammer head idea was dropped (tongs and
   mug only) to keep the top readable; the teapot is cream on the wine runner, which is low contrast at 1x but
   reads as a pot in the 2x view.
+
+### Built: P3f4 (2026-12-15)
+
+Placement of the P3f pieces and the flipped seats in the eight Brimmer houses, `maps.<id>.builtins` in
+`src/content/interior-rooms.json` only. Markers, exits, gates and fixture cells unmoved; no uncovered fixture cell in
+any map. Review: `art-source/build/review/p3f4-review.png` (`brimmer/review_p3f4.py`, before at `6be88ab9`, after the
+working tree, 2x in game, a human and a Brimmer in the retired parlour); `review_v2.py` now draws the flip flag.
+
+- **Placed, per house:**
+  - **Store:** the stockroom packing table is `smithy-table` with a flipped side chair at its west end and a side
+    chair at its east end; Fitch's rug is the `rag-runner` (store rugs now runner, green, blue).
+  - **Smithy:** `smithy-table` in the kitchen with a flipped side chair west and a side chair east; the west hearth
+    armchair is the flipped side view, so both armchairs face across the rug.
+  - **Hatter:** `hatter-table` in the kitchen in place of the island, a side chair at each end, the west one flipped.
+  - **Inn:** `settle-2` west of the inglenook rug; `kitchen-bench-5` on the kitchen table's north side, a plant at
+    each end of the bench; the west table chair flipped; the toy crate moved to Pim's room beside his rug (rug one
+    cell west); the Hattie and Podge bedroom has the `rag-runner` (it repeated the guest rooms' blue).
+  - **Sawmill:** the hearth group is a flipped armchair west of the braided rug, the small back chair on the rug
+    facing the fire and the side armchair east (the second back armchair is gone, three seats for three people);
+    the plant stands at the west jamb against the wall; the trestle end chairs are side chairs, the west one flipped.
+  - **Gardener:** the west kitchen chair is the flipped side view, facing the round table.
+  - **Retired:** the west armchair of the round stove ring is flipped, so west and east face the stove; the sunroom
+    armchair is flipped and faces the turned chair (a pair talking over the rug).
+  - **Young:** `young-table` in the kitchen, a side chair at each end, the west one flipped.
+- **Findings, ranked (first look):** (1) the sawmill trestle chairs, moved to the table's north side as front views,
+  left four chair fixture cells uncovered; (2) removing the inn toy crate left one fixture cell (32, 21) uncovered;
+  (3) the sunroom armchair moved one cell west left its fixture cell uncovered.
+- **Fixed:** (1) side chairs back at the trestle ends; (2) a second plant at the bench's east end, matching the west
+  one; (3) the sunroom armchair back on its cell, flipped. Second look: every flipped seat faces its group, the new
+  tables read as tables, no overlap or floating piece, and no two rooms of one house seen together share a rug.
+- **Left, and why:** the sunroom pair sits knee to knee (two fixture cells side by side; there is no side table
+  piece to put between them). The sawmill's own `turned-chair` is no longer placed (it has no side view). The
+  retired ring's south armchair still sits beside the rug, not on it (its fixture cell). The settle faces south
+  beside the inglenook rug, as there is no side view settle. The sparse rooms wait for a map change (ruling 6).
