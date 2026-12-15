@@ -1693,3 +1693,26 @@ then the owner's look (a human and a Brimmer in the review, ground shadows).
   to the boards. The counter front panels and the screen weave are checker patterns, not
   weaving. The stove and larder are blocks. The ward bed linen is plain. The rim reads heavy in
   silver at 3x. `seed.py` will be stale after V4b (the PNGs become the source).
+
+## V5: the dwarf library and built-in lamp light (owner rulings 2026-12-15d)
+
+The library (`library`, 35 by 34; note 86) is the dwarf set's first map. The outside is fine
+dressed stone with a carved lintel and a lamp by the door that stays lit (note 126). Stardew's
+museum was checked in the saved picture (`Stardew_Museum_Interior.png`): warm wood panelling with
+a row of high windows, wood boards in the shelf hall, stone flags at a brick hearth, tile under the
+displays.
+
+1. **Walls: dressed stone, carved.** Pale dressed stone blocks, a carved band along the top, square
+   pilasters every few columns. Considered: a stone base with dark oak above; wood panelling
+   (Stardew).
+2. **Floor: stone flags, a rug in the hall.** Square dressed flags throughout, a woven dwarf rug down
+   the main hall and in the librarian's rooms. Considered: mixed zones (Stardew); dark oak boards.
+3. **Light: brass lamps on the pilasters,** a big hearth in the reading corner, few windows: the
+   lamp makers' showpiece. Considered: high windows (Stardew); hanging lamps over the aisles.
+4. **Built-in lamps light up (all sets).** Every built-in lamp (Brimmer wall and table lamps, the
+   library's pilaster lamps, later sets) swaps to its lit picture at dusk and casts a light pool and
+   halo as a placed lamp does (notes 129, 131). Considered: the lit picture only; a Stardew night
+   check first (not checked).
+
+Packages: **L1** built-in lamp light (a lamp list from each map's built-ins, the lit swap and the
+pool), then **V5a** the library seed and key frame, with the V4 flow after it.
