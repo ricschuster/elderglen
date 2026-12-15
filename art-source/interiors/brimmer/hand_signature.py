@@ -2596,13 +2596,9 @@ fill 29 3 29 3 c3
 fill 32 2 32 4 c2
 fill 31 5 31 6 c2
 p 25 4 cloth 1
-p 24 3 cloth 5
 p 38 6 cloth 1
-p 37 5 cloth 5
 p 21 6 cloth 2
 p 22 6 cloth 2
-p 41 4 cloth 2
-p 41 5 cloth 2
 wd 4 13 H3
 wd 5 14 H1
 wd 58 12 H3
@@ -2736,35 +2732,25 @@ swap 5 5 42 26 c4 c3
 swap 5 5 42 26 m3 m4
 swap 5 5 42 26 k2 k3
 swap 5 5 42 26 k4 k3
-fill 8 13 8 16 c3
-fill 12 6 12 10 m4
-fill 16 15 16 19 c3
-fill 19 8 19 12 c3
-fill 24 18 24 22 c3
-fill 27 8 27 12 c3
-fill 32 14 32 18 c3
-fill 35 20 35 24 c3
-fill 40 14 40 17 c3
-row 13 17 c2c2
-row 21 6 c4c4
-row 29 22 c2c2c2
-row 37 9 c2c2
-row 37 15 c4c4
-row 29 11 m4m4
-row 21 20 m4m4m4
-row 37 24 k3k3
-row 13 12 k3k3
-row 25 10 c3c3
-row 33 18 c3c3c3
-row 9 6 c3c3
-row 26 24 c3c3
-row 9 16 m3m3
-row 33 21 m3m3m3
-row 17 8 k2k2
-row 18 17 k4k4
-row 17 23 k2
-row 41 9 k4k4
-row 41 20 k2k2
+fill 12 8 12 10 m4
+fill 16 16 16 18 c3
+fill 19 7 19 9 c3
+fill 24 15 24 17 c3
+fill 28 20 28 22 m4
+fill 32 9 32 11 c3
+fill 35 18 35 20 c3
+row 13 17 m4m4
+row 21 7 m4m4
+row 29 22 m4m4
+row 37 10 m4m4
+row 37 16 k3k3
+row 25 11 c3c3
+row 33 19 c3c3
+row 9 14 c3c3
+row 26 24 c3
+row 17 9 c3c3
+row 18 18 m4m4
+row 41 11 m4m4
 fill 0 9 3 21 __
 fill 3 9 3 21 H0
 fill 44 9 47 21 __

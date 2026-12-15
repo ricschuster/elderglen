@@ -1250,12 +1250,12 @@ The hand draw round on the last 7 signature pieces, the seats and the runner (wi
 the same method from the same base (`HAND_BASE`), marks as inline lists in `HAND`. The P3f5c1 lesson was applied from the
 start: few grain lines of 4 to 10 px, mostly mid tone, dark only at joins, knots, hollows and nicks, boards partly bare,
 the same restraint on cloth. Judged at 8x and 2x, one fix round (the runner's stripe wobble was too big and merged the
-stripes, so each boundary moves one pixel over about five rows). Review: `art-source/build/review/p3f5c2-hand.png`
+stripes, so a boundary now moves one pixel over three rows, on seven of the nine). Review: `art-source/build/review/p3f5c2-hand.png`
 (`brimmer/review_p3f5c2.py`, before and after at 4x with a human and a Brimmer). Sheets re-exported: only the 7 cells
 changed (checked cell by cell against `HEAD`), reformatted manifests reverted. East seats are still flipped at placement.
 
 - **diner-bench-0:** the grain dashes are hand placed (5 lines), the cushion seam wanders over two columns and stops
-  short, two buttons off centre at different heights, two creases; the legs each have their own nicks.
+  short, two buttons off centre at different heights, two soft creases and no scattered marks (a second round cleared the dashes); the legs each have their own nicks.
 - **diner-bench-1:** grain by hand, the P3f5a worn hollows kept in `siding` 3, a lighter ring round the knot, leg nicks.
 - **kitchen-bench-5:** nine grain dashes over the three planks, a knot with a lighter ring, a broken lit row, the three
   legs each their own nicks (positions unchanged, the footprint is the same).
@@ -1265,6 +1265,5 @@ changed (checked cell by cell against `HEAD`), reformatted manifests reverted. E
   still the mirrored partner.
 - **turned-chair:** the three spindles each a lit and shade run of their own (the 1 px alternation is gone), finials,
   posts and the two front legs differ (the right ring sits a row higher).
-- **rag-runner:** stripes of uneven width with a one pixel wobble at each boundary, about twenty hand placed rag ends and
-  slubs (the `% 7` dashes are gone), the fringe repainted as uneven tassels (left 7, right 6, of 2 to 4 px).
+- **rag-runner:** stripes of uneven width with a one pixel wobble at each boundary, 12 small rag ends in neighbouring stripe tones, none dark, (the `% 7` dashes are gone), the fringe repainted as uneven tassels (left 7, right 6, of 2 to 4 px).
 - **Left:** the cushion seam is subtle at 1x (it reads at 2x); the runner flecks are deliberately few.
