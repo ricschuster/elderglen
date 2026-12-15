@@ -3,8 +3,8 @@
     python3 art-source/interiors/brimmer/review_w2.py
 
 Writes `art-source/build/review/w2-houses.png` (all eight, before and after side by side) and
-`w2-houses-crops.png` (the top wall of every room that got a window at 4x, a human and a Brimmer standing in
-the retired parlour crop). Prints any fixture cell left with no art.
+`w2-houses-crops.png` (the top wall of every room with a hung piece at 4x, a column either side, a human and a Brimmer standing in
+the retired parlour crop), and the same crops one house a sheet as `w2-crops-<map>.png`. Prints any fixture cell left with no art.
 """
 import importlib.util
 import io
@@ -71,6 +71,7 @@ def uncovered(data, pics):
 
 def main():
     v3a = mod("rv3a", os.path.join(HERE, "review_v3a.py"))
+    chk = mod("chk", os.path.join(HERE, "check_hung.py"))
     v2 = v3a.load_v2()
     v3a.MAPS = MAPS
     new_pics, old_pics = v2.pictures(), old_pictures()
@@ -94,24 +95,28 @@ def main():
         rows.append((m, pair))
         full = v2.game(data, new_pics)
         seen = set()
-        for name, bx, foot, *_ in now[m]["builtins"]:
-            if "window" not in name or "seat" in name:
+        hung, _ = chk.hung_pieces(data, now[m], new_pics)
+        for _i, name, bx, foot, *_r in hung:
+            room = next((r for r in now[m]["rooms"] if r["rect"][0] <= bx <= r["rect"][2] and r["rect"][1] - 1 == foot),
+                        None)
+            if room is None:
+                print(m, name, bx, foot, "hangs over no room's top wall")
                 continue
-            room = next(r for r in now[m]["rooms"] if r["rect"][0] <= bx <= r["rect"][2] and r["rect"][1] - 1 == foot)
             if room["name"] in seen:
                 continue
             seen.add(room["name"])
-            assert room["rect"][0] + 2 <= bx <= room["rect"][2] - 2, (m, bx)  # rim: 2 columns from each side wall
             rx0, ry0, rx1, _ = room["rect"]
-            im = full.crop((rx0 * TS, (ry0 - 3) * TS, (rx1 + 1) * TS, (ry0 + 2) * TS))
+            im = full.crop((rx0 * TS - TS, (ry0 - 3) * TS, (rx1 + 2) * TS, (ry0 + 3) * TS))
             if m == "burrow-retired" and room["name"] == "round parlour":
                 ground = (ry0 + 1) * TS - 2
                 for who, tx in ((human, rx0 + 3), (brim, rx0 + 5)):
-                    rs.under(im, (tx - rx0) * TS + TS / 2, 4 * TS + 14, rs.figure_size(), "dirt", 1)
-                    im.alpha_composite(who, (int((tx - rx0) * TS + TS / 2 - who.width / 2), 4 * TS + 14 - who.height))
-            crops.append((f"{m}: {room['name']}", im))
+                    rs.under(im, (tx - rx0 + 1) * TS + TS / 2, 4 * TS + 14, rs.figure_size(), "dirt", 1)
+                    im.alpha_composite(who, (int((tx - rx0 + 1) * TS + TS / 2 - who.width / 2), 4 * TS + 14 - who.height))
+            crops.append((m, f"{m}: {room['name']}", im))
     sheet(rows, OUT, Z, True)
-    sheet([(t, [im]) for t, im in crops], OUT.replace("w2-houses.png", "w2-houses-crops.png"), 4, False)
+    sheet([(t, [im]) for _m, t, im in crops], OUT.replace("w2-houses.png", "w2-houses-crops.png"), 4, False)
+    for m in MAPS:  # one sheet per house too, small enough to look at
+        sheet([(t, [im]) for mm, t, im in crops if mm == m], OUT.replace("w2-houses.png", f"w2-crops-{m}.png"), 4, False)
 
 
 def sheet(rows, out_path, z, tags):
