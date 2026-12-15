@@ -642,7 +642,8 @@ SHAPED = {"forge-hearth", "work-stove", "inglenook", "carved-hearth", "cook-hear
           "cook-range", "box-bed",  # P3b1
           "diner-table-l", "diner-table-r", "diner-bench-0", "diner-bench-1", "sketch-desk", "settle",
           "kitchen-table", "trestle-table", "turned-chair", "staging-bench-0", "staging-bench-1",
-          "window-seat", "floor-cushion"}  # P3b2: all 21 shape passed
+          "window-seat", "floor-cushion",  # P3b2: all 21 shape passed
+          "settle-2", "kitchen-bench-5", "smithy-table", "hatter-table", "young-table", "rag-runner"}  # P3f3
 
 
 def load():

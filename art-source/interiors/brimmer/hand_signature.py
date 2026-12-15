@@ -1321,6 +1321,309 @@ def floor_cushion():
     return a
 
 
+# ---------------------------------------------------------------- P3f3: the six new pieces
+def ttop(a, x0, x1, y0, planks, joins, grain, r, thick=3):
+    """tabletop() with a ramp: the same 3/4 top (back edge, lengthwise planks, seams, butt joins, grain, lit
+    near edge, thickness) in any wood. Returns the row below the top."""
+    R(a, x0, y0, x1, y0, O)
+    y = y0 + 1
+    for i, h in enumerate(planks):
+        R(a, x0, y, x1, y + h - 1, r(4))
+        R(a, x0 + 1, y, x1 - 1, y, r(5))
+        a[y:y + h, x0] = O
+        a[y:y + h, x1] = O
+        for jx in joins[i]:
+            a[y + 1:y + h, jx] = r(3)
+        y += h
+        if i < len(planks) - 1:
+            R(a, x0 + 1, y, x1 - 1, y, r(2))
+            a[y, x0] = O
+            a[y, x1] = O
+            y += 1
+    for gx, gy, gl in grain:
+        a[gy, gx:gx + gl] = r(3) if (gx + gy) % 2 else r(5)
+    R(a, x0, y, x1, y, O)
+    R(a, x0 + 1, y, x1 - 1, y, r(6))
+    for k in range(thick - 1):
+        R(a, x0, y + 1 + k, x1, y + 1 + k, O)
+        R(a, x0 + 1, y + 1 + k, x1 - 1, y + 1 + k, r(4) if k == 0 and thick > 2 else r(3))
+    R(a, x0, y + thick, x1, y + thick, O)
+    a[y, x0 + 1:x0 + 3] = r(6)
+    return y + thick + 1
+
+
+def leg2(a, x, y0, y1, w, r):
+    R(a, x, y0, x + w - 1, y1, O)
+    R(a, x + 1, y0, x + 1, y1 - 1, r(5))
+    R(a, x + 2, y0, x + w - 2, y1 - 1, r(3))
+    R(a, x + w - 2, y0, x + w - 2, y1 - 1, r(2))
+
+
+def apron2(a, x0, x1, y, r):
+    R(a, x0, y, x1, y + 1, r(2))
+    R(a, x0, y + 2, x1, y + 2, O)
+    R(a, x0, y, x1, y, r(3))
+
+
+def settle2():
+    a = new(32, 32)
+    # the high back: a panelled board for two, a top rail with a small capping
+    R(a, 1, 1, 30, 20, O)
+    R(a, 3, 0, 28, 0, O)
+    R(a, 2, 1, 29, 1, H(6))
+    R(a, 3, 1, 28, 1, H(6))
+    R(a, 2, 2, 29, 3, H(4))
+    R(a, 2, 4, 29, 19, H(3))
+    R(a, 2, 4, 2, 19, H(5))
+    R(a, 29, 4, 29, 19, H(2))
+    R(a, 2, 4, 29, 4, H(2))
+    for x0, x1 in ((4, 14), (17, 27)):  # two raised panels side by side
+        R(a, x0, 6, x1, 17, O)
+        R(a, x0 + 1, 7, x1 - 1, 16, H(4))
+        R(a, x0 + 1, 7, x1 - 1, 7, H(6))
+        R(a, x0 + 1, 7, x0 + 1, 16, H(5))
+        a[16, x0 + 1:x1] = H(2)
+    R(a, 15, 5, 16, 19, H(4))  # the centre stile
+    a[2, 14:18] = H(6)
+    # arms at both ends with lit tops
+    for x0 in (0, 28):
+        R(a, x0, 15, x0 + 3, 25, O)
+        R(a, x0 + 1, 16, x0 + 2, 24, H(3))
+        R(a, x0 + 1, 15, x0 + 2, 15, H(6))
+        a[16:24, x0 + 1] = H(5)
+    # the seat seen from above: two plump wine cushions on a plank, a lit front edge
+    R(a, 3, 20, 28, 24, O)
+    R(a, 4, 21, 27, 22, H(4))
+    R(a, 4, 23, 27, 23, H(6))
+    R(a, 4, 24, 27, 24, H(3))
+    cushion(a, 4, 18, 15, 22, CO)
+    cushion(a, 16, 18, 27, 22, CO)
+    # the front panel with two sunk panels, and feet
+    R(a, 3, 25, 28, 29, O)
+    R(a, 4, 26, 27, 28, H(3))
+    a[26, 4:28] = H(4)
+    a[26:29, 4] = H(5)
+    a[26:29, 27] = H(2)
+    for x0, x1 in ((6, 14), (17, 25)):
+        R(a, x0, 26, x1, 28, O)
+        R(a, x0 + 1, 27, x1 - 1, 27, H(4))
+        a[27, x0 + 1] = H(5)
+    for lx in (1, 27):
+        R(a, lx, 26, lx + 3, 31, O)
+        R(a, lx + 1, 26, lx + 2, 30, H(3))
+        R(a, lx + 1, 26, lx + 1, 30, H(5))
+    return a
+
+
+def kitchen_bench5():
+    a = new(80, 16)
+    R(a, 0, 2, 79, 2, O)  # a seat with depth: back edge, three plank rows with seams, a worn spot
+    R(a, 0, 3, 79, 11, O)
+    for y0, y1, c in ((3, 4, 4), (6, 7, 4), (9, 9, 4)):
+        R(a, 1, y0, 78, y1, H(c))
+    R(a, 1, 3, 78, 3, H(5))
+    R(a, 1, 6, 78, 6, H(5))
+    R(a, 1, 5, 78, 5, H(2))
+    R(a, 1, 8, 78, 8, H(2))
+    for jx, y0, y1 in ((22, 3, 4), (57, 3, 4), (10, 6, 7), (41, 6, 7), (68, 6, 7), (30, 9, 9), (63, 9, 9)):
+        a[y0:y1 + 1, jx] = H(3)
+    for gx, gy, gl in ((4, 4, 9), (32, 4, 8), (46, 3, 7), (14, 7, 8), (50, 7, 9), (4, 9, 6), (40, 9, 10),
+                       (70, 9, 6)):
+        a[gy, gx:gx + gl] = H(3) if gy % 2 else H(5)
+    R(a, 30, 6, 40, 7, H(3))  # the worn spot where most people sit
+    R(a, 33, 6, 37, 7, H(2))
+    a[6, 31:33] = H(4)
+    R(a, 1, 10, 78, 10, H(6))  # lit near edge
+    a[3:12, 0] = O
+    a[3:12, 79] = O
+    R(a, 1, 11, 78, 11, H(3))
+    R(a, 0, 12, 79, 12, O)
+    R(a, 1, 12, 78, 12, H(2))
+    R(a, 0, 12, 79, 12, O)
+    a[10, 1:3] = H(6)
+    for lx in (4, 38, 72):  # three short legs
+        leg2(a, lx, 12, 15, 4, H)
+    return a
+
+
+def oak_table(r, planks, joins, grain):
+    a = new(48, 32)
+    yb = ttop(a, 0, 47, 2, planks, joins, grain, r, 3)
+    return a, yb
+
+
+def smithy_table():
+    D = lambda s: H(max(s - 2, 1))  # noqa: E731  the darkest oak
+    a = new(48, 32)
+    joins = [(20, 33), (10, 28, 42), (24, 38), (14, 31)]
+    grain = [(4, 4, 8), (36, 5, 7), (18, 9, 9), (3, 14, 8), (26, 15, 10), (38, 19, 7), (12, 20, 7),
+             (30, 21, 6), (16, 4, 5)]
+    yb = ttop(a, 0, 47, 2, [4, 4, 4, 4], joins, grain, D, 3)
+    for lx in (3, 40):
+        leg2(a, lx, yb, 31, 5, D)
+        R(a, lx, 29, lx + 4, 29, O)
+        R(a, lx + 1, 30, lx + 3, 30, ST(2))
+    apron2(a, 8, 39, yb, D)
+    # riveted iron straps over the top and down the face, warm dark grey (stone 1 to 3)
+    for x in (7, 35):
+        R(a, x, 2, x + 4, 25, O)
+        a[3:25, x + 1] = ST(3)
+        a[3:25, x + 2] = ST(2)
+        a[3:25, x + 3] = ST(1)
+        a[22, x + 1:x + 4] = ST(4)
+        for y in (5, 10, 15, 19):
+            a[y, x + 2] = ST(4)
+            a[y + 1, x + 2] = ST(1)
+        a[24, x + 2] = ST(4)
+    # a scorch mark and filings
+    R(a, 14, 17, 21, 19, D(2))
+    a[18, 15:20] = D(1)
+    a[7, 23:26] = D(2)
+    a[20, 40:42] = D(2)
+    # tongs laid across (splayed handles, a pivot rivet, closed jaws) and a mug
+    sprite(a, 13, 9, [
+        "OO..............",
+        "OLOOOOOOOOOOOOO.",
+        ".OLLLLLLLLLLLLLO",
+        "..OSSSSSSkSSSSSO",
+        ".OLSOOOOOOOOOOO.",
+        "OLOO............",
+        "OO..............",
+    ], {"O": O, "L": ST(3), "S": ST(2), "k": ST(4)})
+    put(a, 28, 4, MUG)
+    return a
+
+
+def hatter_table():
+    L = lambda s: H(s + 1)  # noqa: E731  the lightest oak
+    a = new(48, 32)
+    joins = [(18, 34), (9, 27, 41), (22, 37), (13, 30)]
+    grain = [(4, 4, 8), (28, 3, 9), (38, 5, 6), (3, 19, 9), (20, 20, 8), (34, 21, 10), (10, 21, 6)]
+    yb = ttop(a, 0, 47, 2, [4, 4, 4, 4], joins, grain, L, 3)
+    for lx in (3, 41):
+        leg2(a, lx, yb, 31, 4, L)
+    apron2(a, 8, 39, yb, L)
+    # the wine runner (cloth ramp) with a cream border line, woven dashes and a cream fringe
+    R(a, 7, 6, 40, 18, O)
+    R(a, 8, 7, 39, 17, CC(3))
+    R(a, 8, 7, 39, 7, CC(4))
+    R(a, 8, 17, 39, 17, CC(2))
+    R(a, 8, 8, 8, 16, CC(4))
+    R(a, 39, 8, 39, 16, CC(2))
+    for x in range(9, 39, 2):
+        a[9, x] = CL(3)
+        a[15, x] = CL(3)
+    for x in range(10, 38, 5):
+        a[12, x:x + 2] = CC(2)
+    for y in range(8, 17, 2):
+        for x0, x1 in ((4, 6), (41, 43)):
+            a[y, x0:x1 + 1] = CL(4) if y % 4 == 0 else CL(3)
+        a[y, 4] = CL(2)
+        a[y, 43] = CL(2)
+    # teapot: cream body, gold lid knob, a spout and a handle
+    sprite(a, 12, 9, [
+        "....OGO.....",
+        "...OcCCO....",
+        "OOOcccCCdO.O",
+        ".OcccCCCdOOO",
+        "..OCCCCCddO.",
+        "...OddddO...",
+        "....OOOO....",
+    ], {"O": O, "G": GD(4), "c": CL(4), "C": CL(3), "d": CL(2)})
+    # a ribbon reel with the ribbon trailing, and a pin cushion with pins
+    sprite(a, 25, 9, [
+        "OOOOO.....",
+        "OzZZzO....",
+        "OzyyzOOOOO",
+        "OzZZzyyyyO",
+        "OOOOOOOOO.",
+    ], {"O": O, "z": AZ(3), "Z": AZ(4), "y": AZ(2)})
+    sprite(a, 34, 8, [
+        "..g.s",
+        "s.OOO",
+        ".OCCCO",
+        "OCCDDO",
+        "ODDDDO",
+        ".OOOO.",
+    ], {"O": O, "g": GD(4), "s": ST(4), "C": CC(5), "D": CC(3)})
+    return a
+
+
+def young_table():
+    P = lambda s: TH(min(s + 1, 7))  # noqa: E731  plain pale pine
+    a = new(48, 32)
+    joins = [(21, 35), (11, 30), (25, 40), (15, 33)]
+    grain = [(4, 4, 7), (26, 5, 8), (3, 9, 6), (33, 9, 9), (5, 14, 9), (24, 15, 7), (36, 14, 6),
+             (8, 19, 8), (30, 20, 9)]
+    yb = ttop(a, 0, 47, 2, [4, 4, 4, 4], joins, grain, P, 3)
+    for lx in (3, 41):
+        leg2(a, lx, yb, 31, 4, P)
+    apron2(a, 8, 39, yb, P)
+    # scuffs, a cup ring and a gouge, by hand
+    for x0, y, ln in ((14, 6, 4), (36, 4, 5), (7, 12, 3), (40, 10, 4), (17, 17, 5), (4, 20, 3)):
+        a[y, x0:x0 + ln] = P(2)
+    a[18, 33:35] = P(2)
+    sprite(a, 31, 16, [".PP.", "P..P", ".PP."], {"P": P(2)})
+    # a bowl and spoon, a cup, a child's drawing and crumbs
+    put(a, 6, 7, BOWL2)
+    a[9, 15:18] = O
+    a[8, 17:20] = TH(6)
+    a[7, 19] = O
+    put(a, 24, 8, MUG)
+    sprite(a, 33, 6, [
+        "OOOOOOOOOO.",
+        "OcccccccCcO",
+        "OcgGcccffcO",
+        "OcGGcdAfccO",
+        "OccgccAAccO",
+        "OcZZZZZZZcO",
+        "OCCCCCCCCCO",
+        ".OOOOOOOOOO",
+    ], {"O": O, "c": CL(4), "C": CL(3), "d": FR(3), "g": GD(4), "G": GD(3), "f": FR(3), "A": AZ(3),
+        "Z": SG(3)})
+    for x, y in ((20, 14), (22, 15), (13, 17), (27, 19), (44, 14), (10, 20)):
+        a[y, x] = CL(3)
+    a[16, 38] = CL(2)
+    return a
+
+
+def rag_runner():
+    a = new(48, 32)
+    cols = [(CC(2), CC(3), CC(4)), (CL(3), CL(4), CL(4)), (CC(2), CC(3), CC(4)),
+            (SG(2), SG(3), SG(4)), (CC(2), CC(3), CC(4)), (CL(3), CL(4), CL(4))]
+    body = np.zeros((32, 48), bool)
+    for y in range(4, 28):
+        for x in range(4, 44):
+            dx = max(11 - x, x - 36, 0)  # a rounded rectangle, corner radius 7
+            dy = max(11 - y, y - 20, 0)
+            if dx * dx + dy * dy <= 7.5 ** 2:
+                body[y, x] = True
+    for y in range(32):
+        for x in range(48):
+            if body[y, x]:
+                band, c = divmod(x - 4, 4)
+                dark, mid, lit = cols[band % len(cols)]
+                a[y, x] = mid
+                p = (y + c * 3 + band * 2) % 7  # short rag dashes along each stripe, a hand set rhythm
+                if p in (0, 1):
+                    a[y, x] = dark
+                elif p == 4 and c % 2 == 0:
+                    a[y, x] = lit
+    inner = body & ~(np.roll(body, 1, 0) & np.roll(body, -1, 0) & np.roll(body, 1, 1) & np.roll(body, -1, 1))
+    a[inner] = CC(1)  # a dark binding all round
+    body2 = body & ~inner
+    edge = inner | (np.roll(body, 1, 0) & ~body) | (np.roll(body, -1, 0) & ~body) | \
+        (np.roll(body, 1, 1) & ~body) | (np.roll(body, -1, 1) & ~body)
+    a[edge & ~body] = O
+    a[inner] = CC(1)
+    for y in range(10, 22, 2):  # fringe on the short ends
+        a[y, 1:4] = CL(3)
+        a[y, 0] = CL(2)
+        a[y, 44:47] = CL(3)
+        a[y, 47] = CL(2)
+    return a
+
+
 FUNCS = {"forge-hearth": forge_hearth, "work-stove": work_stove, "inglenook": inglenook,
          "carved-hearth": carved_hearth, "cook-hearth": cook_hearth, "round-stove": round_stove,
          "cook-range": cook_range, "box-bed": box_bed,
@@ -1329,13 +1632,16 @@ FUNCS = {"forge-hearth": forge_hearth, "work-stove": work_stove, "inglenook": in
          "settle": settle, "kitchen-table": kitchen_table, "trestle-table": trestle_table,
          "turned-chair": turned_chair, "staging-bench-0": lambda: staging_bench(0),
          "staging-bench-1": lambda: staging_bench(1), "window-seat": window_seat,
-         "floor-cushion": floor_cushion}
+         "floor-cushion": floor_cushion, "settle-2": settle2, "kitchen-bench-5": kitchen_bench5,
+         "smithy-table": smithy_table, "hatter-table": hatter_table, "young-table": young_table,
+         "rag-runner": rag_runner}
 P3B1 = ["forge-hearth", "work-stove", "inglenook", "carved-hearth", "cook-hearth", "round-stove", "cook-range",
         "box-bed"]
+P3F3 = ["settle-2", "kitchen-bench-5", "smithy-table", "hatter-table", "young-table", "rag-runner"]
 
 
 def main():
-    names = [n for n in sys.argv[1:] if not n.startswith("--")] or [n for n in FUNCS if n not in P3B1]
+    names = [n for n in sys.argv[1:] if not n.startswith("--")] or [n for n in FUNCS if n not in P3B1 and n not in P3F3]
     for n in names:
         px.write_indexed(FUNCS[n](), os.path.join(HERE, n + ".png"))
     print("wrote", ", ".join(names))
