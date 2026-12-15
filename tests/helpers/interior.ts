@@ -148,28 +148,26 @@ const RAW_AISLE_EXCEPTIONS: Record<
 > = {
   "general-store": {
     tiles: [
-      // the keeper's aisle behind the counter, its west gap and the stock gap
-      ...[3, 4, 5, 6, 7, 8, 9].map((x) => key(x, 17)),
-      key(3, 16),
-      key(3, 18),
-      key(3, 19),
-      key(10, 16),
+      // the keeper's aisle behind the counter, its west gap and the stock gap (shop, as approved)
+      ...[1, 2, 3, 4, 5, 6, 7].map((x) => key(x, 27)),
+      key(1, 26),
+      key(1, 28),
+      key(1, 29),
+      key(8, 26),
       // the display bay's corner beside the display
-      key(22, 21),
-      // the parents' bedroom, beside the double bed
-      key(5, 6),
-      key(8, 6),
-      key(8, 7),
-      // the living area's corner behind the dining table, and the kitchen: the
-      // row before the strip and the ring round the table
-      key(22, 12),
-      key(24, 7),
-      ...[26, 27, 28, 29].map((x) => key(x, 12)),
-      key(29, 10),
-      key(29, 11),
+      key(20, 31),
+      // the family part (note 136 P1 plan): the stockroom's gap between the shelves and the
+      // table, its west edge by the crates, and the diner's corners and east edge
+      ...[15, 16, 17].map((x) => key(x, 18)),
+      key(8, 21),
+      key(8, 22),
+      key(21, 13),
+      key(34, 13),
+      key(34, 14),
+      key(34, 22),
     ],
     reason:
-      "owner-checked draft (note 86, 2026-11-11): staff aisle, bedside nooks and the kitchen table ring are one tile wide; the public aisles are 2 wide",
+      "owner-checked draft (note 86, 2026-11-11) for the shop and its keeper's aisle, note 136 P1 plan for the family part (P2d): the staff aisle, display corner, stockroom gaps and the diner's edge strips are one tile wide; the public aisles are 2 wide",
   },
   "fisher-hut": {
     tiles: ["3,3", "4,3", "5,3", "5,2", "1,4", "10,2", "10,6", "8,8", "9,8"],
@@ -471,7 +469,6 @@ const RAW_AISLE_EXCEPTIONS: Record<
  * Tile and marker numbers written against the earlier maps move with `v0Row`.
  */
 const V0_INSERTS: Record<string, [number, ...[number, number][]]> = {
-  "general-store": [1, [8, 2]],
   healer: [1, [13, 2], [10, 1], [7, 2]],
   library: [1, [13, 1], [6, 2]],
   outpost: [1],
