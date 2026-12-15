@@ -796,10 +796,15 @@ export interface WindowBuiltin {
   flip: boolean;
 }
 
-/** The plan's window built-ins: names holding `window`, not the window seats. */
+/** The plan's window built-ins: names holding `window`, not the window seats or benches. */
 export function windowBuiltins(plan: RoomsPlan): WindowBuiltin[] {
   return plan.builtins
-    .filter(([name]) => name.includes("window") && !name.includes("seat"))
+    .filter(
+      ([name]) =>
+        name.includes("window") &&
+        !name.includes("seat") &&
+        !name.includes("bench"),
+    )
     .map(([name, x, foot, lift, flip]) => ({
       name,
       x,
