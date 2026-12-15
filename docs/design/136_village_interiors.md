@@ -2001,3 +2001,39 @@ pool), then **V5a** the library seed and key frame, with the V4 flow after it.
 - **For V5b2 (built-ins):** the stack tops still read as slatted bars; book fills repeat across the
   18 wall cases; the hearth lintel key is busy; the stove and larder are blocks; the display
   finds are coloured squares; the case cornice could echo the new pilaster capitals.
+
+### Built: V5b2 (2026-12-15)
+
+- **Process:** a one-off hand script, `art-source/interiors/dwarf/hand_v5b2.py` (run once, kept
+  for the record; `seed.py` stays frozen and its built-in functions are no longer the source),
+  redrew the built-ins with hand placed pieces. Two looks at 8x and the key frame, one fix
+  (the stove's navy iron to warm near black, a candle spilling over a case outline).
+- **Wall cases and stacks:** the cornice echoes the pilaster capital (a lit abacus, a brass
+  line, a stepped in block, a shadow row). Every shelf has its own plan: gaps, leaning books,
+  a clasped box, upright and flat scroll tubes, a brass armillary, a candle, a globe. The four
+  kinds stay apart (books, books with instruments, scroll pyramids and tubes, flat ledger piles).
+  Stack tops are a solid oak top with grain flecks, a lit front edge and a brass line, with
+  something lying on each (two flat books, a globe, a scroll tube, a ledger and a bell).
+  Pantry shelves got the new cornice only.
+- **Shelf side, low shelf:** solid slab top, varied spine ends, a book and candle on the chest.
+- **Counter:** raised brass cornered panels; left a stack of flat books, mid a brass dome bell and
+  quill pot, mid-b the open lending ledger with text lines and a ribbon, right a candle and a
+  slip box.
+- **Hearths:** a clean lintel (a framed sunk panel, one brass rune boss, studs). The firebox is
+  soot, `timber` 0 and 1 (no navy), with iron dogs. Lit: flame tongues (3, or 5 in the wide
+  one) in `bloom`, `gold`, `amber` steps, embers under the logs, a dithered glow on the sides.
+- **Kitchen:** `kstove` has a flue pipe with a brass collar, two hot plates, an oven door with
+  hinges, handle and glass, a towel rail and an ash drawer. `klarder` has two raised panel doors
+  with hinges and pulls and a vent slot rail. `kcounter`, `ksink`: drawer, hinged door, pulls,
+  a loaf, a brass tap with spout.
+- **Display case:** finds on a red cloth with folds: a faceted gem, a painted pottery shard, a
+  coin and an ammonite fossil.
+- **`stand-dwarf`:** brass band and lamp rune on the stone plinth, brass collar, text lines on
+  the catalogue.
+- **Median grey** of the day key frame: **130** (quartiles 68 to 169), unchanged from V5b1.
+  Images (not committed): `v5b2-library-3x.png`, `v5b2-library-dusk-3x.png`, `v5b2-set-8x.png`
+  in `art-source/build/review/`; `set-sheet.png` regenerated.
+- **Left for the review:** only four wall case pictures exist, so the 18 cases still repeat at
+  the picture level (more variants need map and key frame changes); the pantry shelves repeat
+  their two pictures; `reading-table` was not touched (its top still has board lines); the stove
+  is dark at 3x and its oven glass is small.
