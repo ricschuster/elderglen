@@ -105,9 +105,11 @@ def game(data, pics):
         if v and (x, y) not in drawn:
             d.rectangle((x * TS + 1, y * TS + 1, x * TS + TS - 2, y * TS + TS - 2), fill=(150, 150, 160, 255),
                         outline=(60, 60, 70, 255))
-    for name, bx, foot, *lift in data["builtins"]:
+    for name, bx, foot, *rest in data["builtins"]:
         p = pics[pre + name]
-        img.alpha_composite(p, (bx * TS, (foot + 1) * TS - p.height - (lift[0] if lift else 0)))
+        if len(rest) > 1 and rest[1] == 1:  # P3f1 flipX: mirrored inside its own footprint
+            p = p.transpose(Image.FLIP_LEFT_RIGHT)
+        img.alpha_composite(p, (bx * TS, (foot + 1) * TS - p.height - (rest[0] if rest else 0)))
     return img
 
 
