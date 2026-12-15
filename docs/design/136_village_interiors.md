@@ -1039,3 +1039,30 @@ each sheet's end; a cell by cell compare against `HEAD` found no changed old cel
 untouched JSON manifests, so those were reverted. Judgement calls: wine is the `cloth` ramp (the palette has no
 `wine` ramp); `seed_signature.py` now seeds only missing PNGs without `--force`; the review image
 (`review_p3f2.py`) uses the shaped `turned-chair` as the 16x32 chair. Nothing is placed in a map (P3f4).
+
+### Built: P3f3 (2026-12-15)
+
+Shape pass on the six P3f2 seeds, added to `art-source/interiors/brimmer/hand_signature.py` (hand placed boxes,
+rows and small sprite maps, no scatter, no random numbers), judged at 8x and in a 2x view, one round. Sizes kept.
+The six PNGs are the source now: `SHAPED` in `seed_signature.py` holds them. Sheets re-exported; only those six
+cells changed (checked cell by cell against `HEAD`), reformatted JSON manifests reverted. Review:
+`art-source/build/review/p3f3-before-after.png` (`review_p3f3.py`), before and after, each table beside the
+turned chair and a human. Nothing is placed in a map (P3f4).
+
+- **Tables:** the top is the main mass now (24 of 32 rows: lengthwise planks with seams, butt joins and grain, a
+  lit near edge, a short dark apron, six rows of leg), as the P3b2 tables. One shared top helper takes a ramp, so
+  the three differ by wood: **smithy** the darkest oak with two riveted iron straps (stone 1 to 3) running over
+  the top and down the face, iron capped feet, a scorch mark, tongs and a mug; **hatter** the lightest oak with
+  the wine runner (cloth ramp, cream border dashes, woven dashes, cream fringe), a teapot, a ribbon reel with
+  its ribbon and a pin cushion with pins; **young** pale pine (`thatch` ramp) with scuffs, a cup ring, a bowl and
+  spoon, a cup, a child's drawing (sun, house, grass) and crumbs.
+- **settle-2:** a high panelled back (two panels, a centre stile, a top rail with a small capping), arms at both
+  ends, two plump wine cushions on a plank seat with a lit front edge, a front panel with two sunk panels and
+  feet; it shares the panel, arm and foot drawing of `settle` so they read as one family.
+- **kitchen-bench-5:** a seat three planks deep with seams and butt joins, a worn spot in the middle, a lit near
+  edge and three short legs.
+- **rag-runner:** the rounded body and fringed ends kept; the teal band is a soft sage, each stripe has short
+  vertical rag dashes (dark and light) on a fixed rhythm, and a dark wine binding runs inside the outline.
+- **Judgement calls:** the iron is warm dark grey, not navy; the smithy hammer head idea was dropped (tongs and
+  mug only) to keep the top readable; the teapot is cream on the wine runner, which is low contrast at 1x but
+  reads as a pot in the 2x view.
