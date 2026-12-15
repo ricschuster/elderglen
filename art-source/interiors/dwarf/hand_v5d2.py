@@ -47,12 +47,16 @@ def mark(a, y0, x0, specks):
         a[y0 + y, x0 + x] = T[t]
 
 
-def main():
+def floor():
     for n, (crack, polish, specks) in PLAN.items():
         p = os.path.join(HERE, f"flag-{n}.png")
         a = px.read_indexed(p)
         wipe(a, crack[0] * 16, crack[1] * 16, O3, (K1, M1))  # the crack line and its two lit points
         wipe(a, polish[0] * 16, polish[1] * 16, O3, (O4,))  # soft polish, no dark lip
+        py, pxx = polish[0] * 16, polish[1] * 16  # thinned to every other fleck, so it reads as sheen
+        s = a[py + 1:py + 14, pxx + 1:pxx + 14]
+        yy, xx = np.indices(s.shape)
+        s[(s == O4) & ((yy + xx) % 3 == 0)] = O3
         for (cy, cx), sp in specks.items():
             wipe(a, cy * 16, cx * 16, O3)
             mark(a, cy * 16, cx * 16, sp)
@@ -69,6 +73,92 @@ def main():
     a[10, 4] = O3
     px.write_indexed(a, p)
     print("V5d2 floor calm: flag-a to -d, doorway, passage")
+
+
+def t(tok):
+    return px.TOKEN_INDEX[tok]
+
+
+# the wall case compartments (rows) and their inner columns
+COMP = ((5, 13), (15, 23), (25, 32))
+IN = (2, 14)
+
+
+def comp(name, k, flip=False):
+    a = px.read_indexed(os.path.join(HERE, name + ".png"))
+    c = a[COMP[k][0]:COMP[k][1], IN[0]:IN[1]].copy()
+    return c[:, ::-1] if flip else c
+
+
+def cases():
+    """Three more wall case pictures, composed by hand from the drawn compartments plus new marks:
+    a mixed case, a half empty case with a leaning book, a case with a closed oak cupboard below."""
+    base = px.read_indexed(os.path.join(HERE, "shelf-books-0.png"))
+    made = {
+        "shelf-mixed": [comp("shelf-scrolls", 0), comp("shelf-books-0", 2, True), comp("shelf-ledgers", 1)],
+        "shelf-half": [comp("shelf-books-1", 1, True), None, comp("shelf-scrolls", 2, True)],
+        "shelf-door": [comp("shelf-ledgers", 0, True), comp("shelf-books-0", 0), None],
+    }
+    for name, parts in made.items():
+        a = base.copy()
+        for k, c in enumerate(parts):
+            if c is not None:  # a 7 row compartment sits under a row of shelf shade; an 8 row one drops its top
+                h = COMP[k][1] - COMP[k][0]
+                if len(c) < h:
+                    c = np.vstack([np.full((h - len(c), c.shape[1]), t("B2"), np.uint8), c])
+                a[COMP[k][0]:COMP[k][1], IN[0]:IN[1]] = c[len(c) - h:]
+        if name == "shelf-half":  # all but empty: a lying pair and one book leaning on the right post
+            y0 = COMP[1][0]
+            a[y0, 2:14] = t("B2")
+            a[y0 + 1:y0 + 8, 2:14] = t("B3")
+            a[y0 + 4, 3] = t("a1")  # a grain fleck
+            a[y0 + 5, 2:7] = t("b1")
+            a[y0 + 6, 2:7] = t("m4")
+            a[y0 + 6, 6] = t("b1")
+            a[y0 + 7, 2:7] = t("b2")
+            for y, x in ((7, 8), (6, 8), (5, 9), (4, 9), (3, 10), (2, 10), (1, 11)):
+                a[y0 + y, x] = t("r1")
+                a[y0 + y, x + 1] = t("r0")
+            a[y0 + 2, 10] = t("g2")  # the gilt band on the spine
+        if name == "shelf-door":  # a closed oak cupboard under the books, two leaves, a brass knob
+            y0, y1 = COMP[2]
+            a[y0:y1, 2:14] = t("H3")
+            a[y0, 2:14] = t("H4")
+            a[y0:y1, 2] = t("H4")
+            a[y0:y1, 8] = t("H4")
+            a[y0:y1, 7] = t("H1")
+            a[y1 - 1, 2:14] = t("H2")
+            for x0 in (4, 10):  # sunk panels
+                a[y0 + 2, x0:x0 + 2] = t("H2")
+                a[y0 + 2:y1 - 2, x0] = t("H2")
+            a[y0 + 3, 6] = t("g4")
+            a[y0 + 3, 9] = t("g4")
+            a[y0 + 4, 6] = t("g2")
+            a[y0 + 4, 9] = t("g2")
+            a[y1 - 3, 12] = t("H4")  # a scuff on the right leaf
+        px.write_indexed(a, os.path.join(HERE, name + ".png"))
+    print("V5d2 cases: " + ", ".join(made))
+
+
+def runner():
+    """A 14 px runner for the aisle under the north case run, cut by hand from `rug-long`: its
+    border rows, a two row field with the gold lozenge row, the border again; the left end, the
+    field columns repeated, the right end."""
+    src = px.read_indexed(os.path.join(HERE, "rug-long.png"))
+    rows = list(range(0, 6)) + [8, 9] + list(range(26, 32))
+    band = src[rows]
+    length = 192
+    mid = band[:, 6:74]
+    reps = int(np.ceil((length - 12) / mid.shape[1]))
+    a = np.hstack([band[:, :6], np.hstack([mid] * reps)[:, :length - 12], band[:, 74:]])
+    px.write_indexed(a, os.path.join(HERE, "rug-runner.png"))
+    print("V5d2 runner:", a.shape)
+
+
+def main():
+    steps = sys.argv[1:] or ["floor", "cases", "runner"]
+    for s in steps:
+        {"floor": floor, "cases": cases, "runner": runner}[s]()
 
 
 if __name__ == "__main__":
