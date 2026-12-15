@@ -1967,3 +1967,37 @@ pool), then **V5a** the library seed and key frame, with the V4 flow after it.
   larder are blocks. The display finds are coloured squares. The pilaster shafts are as pale as
   the wall at the top; a shade line on the wall to the right of each would lift them.
   `seed.py` will be stale after V5b (the PNGs become the source).
+
+### Built: V5b1 (2026-12-15)
+
+- **Process:** `seed.py` ran once more (`--force`, nothing hand edited yet) for the changes below,
+  then `FROZEN = True`: the shell PNGs are the source now. The pilaster and rim rules stay code in
+  `render`. The built-ins are still seeded (V5b2).
+- **Flags:** one dressed warm grey (`wool` 4, joints 2, lit top left arrises); the `stone` olive
+  flags and the pale flags are gone. Variation is only specks, a worn patch of lit and dark
+  flecks on half the flags, and a rare hairline crack. `doorway` and `passage` rebuilt from it.
+- **Pilasters:** a two step capital (an abacus one px wider, a block with a shadow row), a pale
+  outlined shaft (`limewash` 5, lit left, shaded right), neck and foot rings, and a shade line
+  on the wall to the right (two columns, one dithered), so the pilaster reads on the 20 px of
+  wall the cases leave.
+- **Carved band:** the roundel is gone. Every face carries a second carved band under the key, a
+  row of lozenges every 8 px, so the band runs continuous along the wall; `face-carved` adds two
+  gold lamp runes. The lozenge cut reads a little like a ring at 8x.
+- **Lamps:** `lamp`, `lamp-lit` are 16x24 and symmetric about the pilaster centre (the key frame
+  places them at the pilaster column, no offset): a brass plate with a rivet, a brass cup, a
+  tall outlined glass chimney under a cap and finial; lit, a warm chimney, a bright flame core and
+  a dithered glow. The key frame now draws them after the cases, hanging over the case tops (the
+  brass shows against dark oak).
+- **Rugs:** a woven key border (6 px meander, gold on dark), lozenges that alternate large and
+  small, a half row drop in the hall rug, and about 5 percent dropped or doubled weft threads.
+- **Windows:** checked against the elf and human sets, unchanged (night glass is `azure` 0 and 1).
+- **Key frame:** the Brimmer (`halfling-m`, curls) stands in the hall aisle at (15, 22) and the
+  human at the counter, both on the review shadow. Median grey of the day frame: **130** (quartiles
+  81 to 169). Images (not committed): `art-source/build/review/v5b1-library-3x.png`,
+  `v5b1-library-dusk-3x.png`, `v5b1-set-8x.png`.
+- **Judgement calls:** the shell changes were made in the seed once more, not by hand scripts,
+  because they were whole-rule changes; no hand pass beyond that. The human and the Brimmer share
+  the same red outfit layers, so they read alike at 3x (the Brimmer by curls only).
+- **For V5b2 (built-ins):** the stack tops still read as slatted bars; book fills repeat across the
+  18 wall cases; the hearth lintel key is busy; the stove and larder are blocks; the display
+  finds are coloured squares; the case cornice could echo the new pilaster capitals.

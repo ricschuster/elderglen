@@ -1,4 +1,4 @@
-"""V5a (note 136, V5): the library key frame in the dwarf set.
+"""V5b1 (note 136, V5): the library key frame in the dwarf set.
 
     python3 art-source/interiors/dwarf/keyframe_library.py
 
@@ -6,9 +6,9 @@ Draws the whole `src/content/maps/library.json` (35 by 34, 3 row top walls) at 3
 set (`seed.py` PNGs, `render` for the rims and the pilasters), with the built-ins on the
 `fixtures` layer's blocks, Dunmar's rooms furnished from the dwarf core set (note 130), the
 dwarf furniture stand in the nook, brass lamps on the pilasters, and a human and a Brimmer on the
-game's ground shadow. Writes `art-source/build/review/v5a-library-3x.png` (day), a dusk variant
-`v5a-library-dusk-3x.png` (every pixel one ramp step down, the lamps and hearths lit, night
-glass) and the raw set at 8x as `v5a-set-8x.png`.
+game's ground shadow. Writes `art-source/build/review/v5b1-library-3x.png` (day), a dusk variant
+`v5b1-library-dusk-3x.png` (every pixel one ramp step down, the lamps and hearths lit, night
+glass) and the raw set at 8x as `v5b1-set-8x.png`.
 """
 import importlib.util
 import json
@@ -137,9 +137,6 @@ def compose(base, tiles, pal, fdefs, pils, dusk=False):
                 p = os.path.join(ROOT, "art-source", "furniture", style, fid + "-0.png")
             im = rgba(px.read_indexed(p), pal)
         out.alpha_composite(im, (tx * TS, (row + 1) * TS - im.height - lift))
-    for c, fy in lamps(pils):
-        im = rgba(tiles["lamp-lit" if dusk else "lamp"], pal)
-        out.alpha_composite(im, (c - 8 + 3, (fy - 3) * TS + 8))
     stand = []
     for name, tx, row in BUILT:
         stand.append((rgba(dim(tiles[name]), pal), tx * TS, (row + 1) * TS, True))
@@ -160,11 +157,14 @@ def compose(base, tiles, pal, fdefs, pils, dusk=False):
     brim = kf.person("halfling-m", ["hair-curls-short-back", "body", "eyes", "trousers", "shirt",
                                     "boots", "hair-curls-short-front"])
     stand.append((human, 19 * TS, 28 * TS - 2, False))  # a caller at the counter
-    stand.append((brim, 15 * TS, 24 * TS - 2, False))  # a reader in the aisle, by the hall rug
+    stand.append((brim, 15 * TS, 23 * TS - 2, False))  # a Brimmer reader in the hall aisle
     for im, x, ground, prop in sorted(stand, key=lambda t: t[2]):
         size = rs.prop_size(im.width) if prop else rs.figure_size()
         rs.under(out, x + im.width / 2, ground, size, "dirt", 1)
         out.alpha_composite(im, (x, ground - im.height))
+    for c, fy in lamps(pils):  # the brass lamps hang over the case tops, centred on the pilaster
+        im = rgba(tiles["lamp-lit" if dusk else "lamp"], pal)
+        out.alpha_composite(im, (c - 8, (fy - 3) * TS + 14))
     return out
 
 
@@ -194,14 +194,14 @@ def main():
     day = compose(base, tiles, pal, fdefs, pils)
     dusk = compose(base, tiles, pal, fdefs, pils, dusk=True)
     os.makedirs(REVIEW, exist_ok=True)
-    out = os.path.join(REVIEW, "v5a-library-3x.png")
-    framed(day, "Library in the dwarf set, V5a seed (3x)").save(out)
-    framed(dusk, "Library at dusk: lamps and hearths lit, night glass, V5a (3x)").save(
-        os.path.join(REVIEW, "v5a-library-dusk-3x.png"))
+    out = os.path.join(REVIEW, "v5b1-library-3x.png")
+    framed(day, "Library in the dwarf set, V5b1 seed (3x)").save(out)
+    framed(dusk, "Library at dusk: lamps and hearths lit, night glass, V5b1 (3x)").save(
+        os.path.join(REVIEW, "v5b1-library-dusk-3x.png"))
     sh = rgba(ds.sheet(tiles), pal)
     bg = Image.new("RGBA", sh.size, (122, 108, 94, 255))
     bg.alpha_composite(sh)
-    bg.resize((sh.width * 8, sh.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v5a-set-8x.png"))
+    bg.resize((sh.width * 8, sh.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v5b1-set-8x.png"))
     med, q1, q3 = median_grey(day, pal)
     print(f"keyframe {os.path.relpath(out, ROOT)}: {len(BUILT)} built-ins, {len(FURN)} furniture, "
           f"{len(WALLP)} wall pieces, {len(lamps(pils))} pilaster lamps; median grey {med:.0f} "

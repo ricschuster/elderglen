@@ -4,7 +4,8 @@
     python3 art-source/interiors/dwarf/seed.py --force    # reseed every PNG (loses hand work)
     python3 art-source/interiors/dwarf/seed.py --sheet    # rebuild set-sheet.png from the PNGs
 
-FROZEN = False: the shape pass (V5b) follows; after it the PNGs become the source.
+FROZEN = True since V5b1: the shell PNGs are hand edited and are the source; the built-ins still
+seed (V5b2). `render` (pilasters, rim) stays a rule.
 
 The lamp makers' library (owner rulings 2026-12-15d), drawn on the human set's system (note 133:
 16 by 48 face strips, the rim rule, 48 by 48 floor blocks cut in ninths):
@@ -40,7 +41,7 @@ import sys
 
 import numpy as np
 
-FROZEN = False  # V5b (shape pass) follows; then the PNGs are the source
+FROZEN = True  # V5b1: the shell PNGs are the source now; `render` (pilasters, rim) stays a rule
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -140,22 +141,21 @@ def face(kind):
     a[43] = K(3)  # the plinth
     a[44:47] = K(2)
     a[47] = O1
-    if kind == "carved":  # a carved roundel in a block: a ring and a lamp rune
-        for y in range(16, 35):
-            for x in range(1, 16):
-                e = ((x - 8) / 6.2) ** 2 + ((y - 25) / 7.6) ** 2
-                if 0.62 < e < 1.0:
-                    a[y, x] = K(2) if (x + y) % 5 else K(1)
-                elif 0.5 < e <= 0.62:
-                    a[y, x] = Lw(4)
-                elif e <= 0.5:
-                    a[y, x] = K(3)
-        for y in range(20, 31):
-            a[y, 8] = K(1)
-        for d in range(3):
-            a[22 + d, 6 - d], a[22 + d, 10 + d] = K(1), K(1)
-        a[19, 7:10] = K(1)
-        a[20, 8] = Au(2)
+    if True:  # a second carved band under the key on every face: a row of lozenges, continuous
+        a[15] = Lw(4)  # a lit fillet
+        a[16:22] = K(2)
+        a[21] = K(1)
+        for x in range(16):
+            m = x % 8
+            for r in range(4):  # a small lozenge: a dark cut line round a lit face, 8 px repeat
+                dd = abs(m - 2) + abs(r - 1.5)
+                if m < 5 and dd in (1.5, 2.5) and dd < 3:
+                    a[17 + r, x] = K(1)
+                elif m < 5 and dd < 1.5:
+                    a[17 + r, x] = K(4) if r < 2 else K(3)
+        if kind == "carved":
+            a[18, 6] = Au(2)  # a gold lamp rune on the carved faces
+            a[18, 14] = Au(2)
     return a
 
 
@@ -166,42 +166,54 @@ def bays(n):
 
 def pilaster(face_px, c0, cols):
     """Square pilasters (ruling 1) on a 48 row face run picture at the absolute px columns
-    `cols` (bay edges): a capital under the carved band, a lit shaft, a stepped base."""
+    `cols` (bay edges): a two step capital under the carved band, a pale outlined shaft, a stepped
+    base, and a shade line on the wall to the right (V5b1: the wall cases hide all but the top
+    20 px, so the capital, the shaft head and the shade must read there)."""
     w = face_px.shape[1]
+
+    def put(y, x, v):
+        if 0 <= x < w:
+            face_px[y, x] = v
+
     for b in cols:
+        for y in range(8, 47):  # the shade the pilaster throws on the wall to its right
+            for j, n in ((0, 1), (1, 1), (2, 2)):
+                if y < 13 and j == 2:
+                    continue
+                x = b + (6 if y < 13 else 4) + j - c0
+                if 0 <= x < w and face_px[y, x] != O and (j < 2 or (x + y) % 2):
+                    face_px[y, x] = step_down(face_px[y, x])
         for y in range(8, 47):
-            if y < 15:  # the capital: one px wider each side, a lit top, a shadow under
-                half = PW // 2 + 1
-                col = Lw(5) if y == 8 else Lw(4) if y < 11 else K(4) if y < 13 else K(1)
+            if y < 10:  # the abacus, one step wider than the capital
+                half, col = 6, Lw(5) if y == 8 else Lw(4)
+            elif y < 15:  # the capital block, its shadow row under
+                half, col = 5, Lw(4) if y < 13 else K(1)
             elif y >= 42:  # the base steps out
                 half = PW // 2 + (2 if y >= 44 else 1)
-                col = K(4) if y in (42, 44) else K(2)
+                col = Lw(4) if y in (42, 44) else K(2)
             else:
-                half = PW // 2
-                col = None
+                half, col = PW // 2, None
             for i in range(-half, half):
-                x = b + i - c0
-                if not (0 <= x < w):
-                    continue
+                k = i + half
+                v = col
                 if i == -half or i == half - 1:
-                    face_px[y, x] = O if y >= 13 else K(1)
-                elif col is not None:
-                    face_px[y, x] = col
-                else:  # the shaft: lit left, shaded right, a sunk panel in the middle
-                    k = i + half
-                    face_px[y, x] = Lw(5) if k == 1 else Lw(4) if k < 3 else K(2) if k >= PW - 2 else \
-                        (K(3) if 18 <= y <= 38 else Lw(4))
-            if y in (17, 39):
-                for i in range(-half + 2, half - 2):
-                    if 0 <= b + i - c0 < w:
-                        face_px[y, b + i - c0] = K(2)
+                    v = O
+                elif y < 15 and k == 1:
+                    v = Lw(5)  # lit left edge of the capital
+                elif y < 13 and i == half - 2:
+                    v = K(3)
+                elif col is None:  # the shaft: lit left, pale body, shaded right
+                    v = Lw(5) if k < 5 else Lw(4) if k == 5 else K(2)
+                    if y in (17, 39):
+                        v = K(2)  # the shaft's neck and foot rings
+                put(y, b + i - c0, v)
     return face_px
 
 
 # ---------------------------------------------------------------- floors
 
 
-TONES = [(Wo, 3)] * 6 + [(K, 3), (Wo, 4), (Wo, 4)]  # mostly warm grey, a few stone and pale flags
+TONES = [(Wo, 4)] * 9  # one dressed warm grey (V5b1: no stone olive, no pale flags)
 
 
 def flags(seed_):
@@ -214,8 +226,8 @@ def flags(seed_):
             body = ramp(s)
             y0, x0 = cy * 16, cx * 16
             a[y0:y0 + 16, x0:x0 + 16] = body
-            a[y0 + 15, x0:x0 + 16] = Wo(1)
-            a[y0:y0 + 16, x0 + 15] = Wo(1)
+            a[y0 + 15, x0:x0 + 16] = Wo(2)
+            a[y0:y0 + 16, x0 + 15] = Wo(2)
             a[y0, x0:x0 + 15] = lit(body)
             a[y0:y0 + 15, x0] = lit(body)
             a[y0 + 14, x0 + 1:x0 + 15] = step_down(body)
@@ -223,6 +235,12 @@ def flags(seed_):
             for _ in range(int(rng.integers(2, 6))):  # tooling specks and wear
                 y, x = int(rng.integers(y0 + 2, y0 + 13)), int(rng.integers(x0 + 2, x0 + 13))
                 a[y, x] = step_down(body) if rng.random() < 0.6 else lit(body)
+            if rng.random() < 0.5:  # a worn patch: a short walk of lit and dark flecks, one stone dressed
+                y, x = int(rng.integers(y0 + 3, y0 + 12)), int(rng.integers(x0 + 3, x0 + 12))
+                for _ in range(int(rng.integers(5, 10))):
+                    a[y, x] = lit(body) if rng.random() < 0.6 else step_down(body)
+                    x = min(max(x + int(rng.integers(-1, 2)), x0 + 2), x0 + 12)
+                    y = min(max(y + int(rng.integers(-1, 2)), y0 + 2), y0 + 12)
             if rng.random() < 0.15:  # a hairline crack
                 y, x = int(rng.integers(y0 + 3, y0 + 8)), x0 + 2
                 for _ in range(int(rng.integers(5, 10))):
@@ -234,8 +252,10 @@ def flags(seed_):
 
 
 def rug(w, h, seed_):
-    """The woven dwarf rug: a dark binding, a gold key border, a deep red field with lozenges,
-    weft rows in two tones so it reads woven."""
+    """The woven dwarf rug: a dark binding, a gold key border (a real woven meander), a deep red
+    field of lozenges that alternate in size and drop half a row, weft rows in two tones with a few
+    dropped and doubled threads, so it reads woven and not stamped (V5b1)."""
+    rng = np.random.default_rng(seed_)
     a = np.full((h, w), Cl(1), np.uint8)
     for y in range(h):
         for x in range(w):
@@ -246,21 +266,33 @@ def rug(w, h, seed_):
                 a[y, x] = Cl(0)
             elif e in (2, 4):
                 a[y, x] = Au(1)
-            elif e == 3:
-                a[y, x] = Au(2) if (x + y) % 4 < 2 else Cl(0)
+            elif e == 3:  # the woven key: 6 px repeat, gold on dark
+                m = (x if min(y, h - 1 - y) < min(x, w - 1 - x) else y) % 6
+                a[y, x] = Au(2) if m in (0, 1, 2) else Cl(0)
+                if m == 3:
+                    a[y, x] = Au(1)
             elif e == 5:
                 a[y, x] = Cl(0)
             else:
-                cx, cy = (x - 6) % 16 - 8, (y - 6) % 16 - 8 if h > 20 else y - (h - 1) / 2
+                ix, iy = (x - 6) // 16, (y - 6) // 16
+                big = (ix + iy) % 2 == 0
+                cx = (x - 6) % 16 - 8
+                if h > 20:
+                    cy = ((y - 6 + (8 if ix % 2 else 0)) % 16) - 8
+                else:
+                    cy = y - (h - 1) / 2
                 d = abs(cx) + abs(cy)
-                if d in (5, 6):
-                    a[y, x] = Au(2)
-                elif d < 3:
-                    a[y, x] = Am(2)
-                elif d == 3:
+                rr = 6 if big else 5
+                if rr - 1 <= d <= rr:
+                    a[y, x] = Au(2) if (d == rr or not big) else Au(1)
+                elif d < rr - 3:
+                    a[y, x] = Am(2) if big else Au(1)
+                elif d == rr - 3:
                     a[y, x] = Cl(0)
                 else:
                     a[y, x] = Cl(2) if y % 2 else Cl(1)
+                    if rng.random() < 0.05:  # a dropped or doubled thread
+                        a[y, x] = Cl(1) if y % 2 else Cl(2)
     return a
 
 
@@ -310,39 +342,61 @@ def window(night):
 
 
 def lamp(on):
-    """16x20: the brass pilaster lamp: a round back plate, a curled arm, a glass chimney."""
-    a = np.zeros((20, 16), np.uint8)
-    for y, x0, x1 in ((7, 6, 10), (8, 5, 11), (9, 5, 11), (10, 6, 10)):  # back plate
-        a[y, x0:x1] = Au(1)
-        a[y, x0 + 1] = Au(3)
-    a[8:10, 7:9] = Au(2)
-    for x in range(2, 7):  # the arm out to the left, curling up
-        a[9 + (1 if x < 4 else 0), x] = Au(2)
-    a[11, 2:5] = Au(1)
-    # the lamp: brass crown, glass chimney, brass font
-    a[1, 3] = Au(3)
-    a[2, 2:5] = Au(2)
-    a[3, 1:6] = Au(3)
-    a[3, 1], a[3, 5] = O, O
-    for y in range(4, 11):
-        a[y, 1] = O
-        a[y, 5] = O
-        a[y, 2:5] = (Gl(2), Gl(3), Gl(1)) if not on else (Au(4), I("bloom", 2), Am(4))
-    if not on:
-        a[8, 3] = O1  # the wick
+    """16x24, symmetric about the pilaster centre (between px columns 7 and 8): a brass wall
+    plate and a curled bracket, a brass cup, a tall glass chimney under a brass cap (lit: a warm
+    chimney, a pale flame, and a dithered glow on the stone) (V5b1)."""
+    a = np.zeros((24, 16), np.uint8)
+
+    def mir(y, x0, x1, v):
+        a[y, x0:x1 + 1] = v
+        a[y, 15 - x1:15 - x0 + 1] = v
+
+    for y in range(18, 23):  # the back plate on the shaft
+        mir(y, 5, 7, Au(1))
+        mir(y, 5, 5, O)
+    a[18, 6:10] = Au(3)
+    a[20, 7:9] = Au(3)  # a rivet
+    a[23, 6:10] = O
+    for y, x in ((17, 4), (16, 3)):
+        a[y, x], a[y, 15 - x] = Au(2), Au(2)
+    a[17, 5:11] = Au(2)
+    mir(15, 3, 7, Au(3))  # the cup: lit rim, body, shadow
+    mir(16, 4, 7, Au(2))
+    a[16, 3], a[16, 12] = Au(1), Au(1)
+    mir(17, 5, 7, Au(1))
+    a[15, 3], a[15, 12] = O, O
+    for y in range(5, 15):  # the chimney, outlined; lit: warm
+        a[y, 4], a[y, 11] = O, O
+        if on:
+            a[y, 5:11] = Am(4) if y < 12 else Au(4)
+            a[y, 5], a[y, 10] = Am(3), Am(3)
+        else:
+            a[y, 5:11] = Gl(2)
+            a[y, 5] = Gl(3)
+            a[y, 10] = Gl(1)
+    if on:
+        a[5:14, 7:9] = I("bloom", 2)  # the flame, a bright core
+        a[6:11, 7:9] = Au(4)
+        a[5, 7:9] = I("bloom", 1)
+        a[4, 7:9] = Au(2)
+        a[13, 6:10] = Au(3)
     else:
-        a[6:9, 3] = I("bloom", 2)
-        a[5, 3] = Au(4)
-    a[11, 1:6] = Au(1)
-    a[12, 1:6] = Au(2)
-    a[12, 1] = Au(3)
-    a[13, 2:5] = Au(1)
-    a[14, 3] = O
+        a[9:13, 7:9] = Gl(3)  # a glint, a dark wick
+        a[12, 7:9] = O1
+        a[7, 6] = Gl(3)
+    mir(4, 4, 6, Au(2))  # the brass cap and finial
+    mir(3, 5, 6, Au(3))
+    a[4, 4], a[4, 11] = O, O
+    mir(2, 7, 7, Au(2))
+    a[1, 7:9] = O
+    a[2, 6:10] = Au(2)
     if on:  # a soft dithered glow on the stone round the chimney
-        for y in range(0, 16):
-            for x in range(0, 9):
-                if a[y, x] == 0 and (x - 3) ** 2 + ((y - 7) * 0.8) ** 2 < 14 and (x + y) % 2 == 0:
-                    a[y, x] = Au(4)
+        for y in range(24):
+            for x in range(16):
+                if a[y, x] == 0:
+                    d = (x - 7.5) ** 2 + ((y - 9) * 0.85) ** 2
+                    if d < 30 and ((x + y) % 2 == 0 or d < 16):
+                        a[y, x] = Au(4) if d < 16 else Au(3) if d < 24 else Am(3)
     return a
 
 
