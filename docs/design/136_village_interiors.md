@@ -648,3 +648,41 @@ placeholder fixtures).
   tile lists were rewritten for the new plans (bedroom gates, kitchen edges, bench and window
   run edges, parlour rim). `tests/layoutpair.test.ts` fails on the inn draft width (44 vs 42,
   from the P1 inn draft); it is outside P2a and waits for P2b.
+
+### Built: P2b (2026-12-14)
+
+The smithy, hatter and sawmill plans are game maps. Review image:
+`art-source/build/review/p2b-shops.png` (`brimmer/review_p2b.py`: the three at 2x, and per map the
+shop part before and after side by side, the old one rendered from the commit before P2b).
+
+- **Maps:** `tmj-to-map.mjs`, one row at the top, `grow-top-walls.mjs`, then rows inserted where a
+  wall was boxed in (current numbering at that step): smithy 12+2; hatter 19+2, 11+1, 28+1;
+  sawmill 11+1, 19+2. New sizes: smithy 22 by 27, hatter 22 by 41, sawmill 30 by 34. The door exit
+  is one tile again. The `stage` layer (heart event marks and paths, note 62) is carried: shop
+  marks shifted, `centre`, `left`, `right`, `back` re-placed in the family rooms, and the four
+  paths re-routed as shortest walks between their marks (the old detours do not fit the new rooms).
+- **Shop part:** every shop room, floor, fixture and collision cell is identical to the old map
+  after the offset (smithy +1, -3; hatter -1, +10; sawmill -1, +2; checked cell by cell). Services
+  and marks in the shop moved by the same offset and keep ids and kinds. Carried `builtins` (the
+  V3 trade pieces, those inside the old shop rects): smithy 16 of 41, hatter 21 of 54, sawmill 21
+  of 54. Household built-ins dropped (P3). Rendered, the shop parts match except the floor plank
+  hash, the face strip alternation (both depend on the column, so a one column shift changes them)
+  and the passage and wall rows beside the family rooms.
+- **Rooms** (`interior-rooms.json`): smithy kitchen and sitting room (one room) and Bramwell's
+  alcove (`wallpaper-ironband`, `floor-ironplate`); hatter Barnaby's sketching room (`wallpaper-fern`,
+  `floor-leaf`), Cordelia (`wallpaper-linen`, `floor-planks`), kitchen, workroom and the hall as a
+  passage; sawmill Tilda and Rufus (`wallpaper-moss`, `floor-birch`), Wren (`wallpaper-daisy`,
+  `floor-rush`), the gallery and the hall. Gates keep their ids; the tile `strips` keys of the
+  timber look moved by the shop offset.
+- **Marks:** all names kept. Sawmill: `bed-parents` replaced by `bed-tilda` (3,4) and `bed-rufus`
+  (3,3), the names `villagers.json` uses. The special orders' hand-in tiles (`orders.json`) moved
+  into the new family rooms: smithy (6,11) to (7,8) and (8,11) to (9,8), sawmill (6,11) to (6,16).
+- **Tests:** pinned sizes updated (`hearthwell-interiors`, `interior-batch2`); the three maps
+  left the V0 row table in `tests/helpers/interior.ts` and their one wide tile lists were rewritten
+  in new coordinates. `layoutpair.test.ts` still fails on the inn draft width (P2c).
+- **Judgement calls:** the sawmill step up to the gallery is a `steps` entry at the north end of
+  the 2 wide timber stair passage (it meets the plaster gallery, as the old step met the living
+  room); the sawmill hall is timber (the P1 brief says one timbered room), the gallery and bedrooms
+  plaster; the hatter workroom is plaster with the timber passage to the shop stepping into it.
+  The smithy's passage to the shop is 5 rows (was 3), because the plan puts the corridor beside
+  the forge; the shop itself is unchanged.
