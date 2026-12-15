@@ -1901,3 +1901,69 @@ displays.
 
 Packages: **L1** built-in lamp light (a lamp list from each map's built-ins, the lit swap and the
 pool), then **V5a** the library seed and key frame, with the V4 flow after it.
+
+### Built: V5a (2026-12-15)
+
+- **Files:** `art-source/interiors/dwarf/seed.py` (FROZEN = False; V5b follows) writes 53 PNGs and
+  `set-sheet.png` into `art-source/interiors/dwarf/` (no overwrite without `--force`);
+  `keyframe_library.py` draws the whole `library.json` (35 by 34) and writes
+  `art-source/build/review/v5a-library-3x.png`, a dusk variant `v5a-library-dusk-3x.png` and
+  `v5a-set-8x.png` (not committed).
+- **Shell:** `face-plain-0`, `-1`, `-carved` (a carved roundel with a lamp rune): pale dressed
+  stone in four staggered courses with lit top arrises, a carved band along the top (a running
+  key, ruling 1), a dark plinth. The square pilasters are a rule in `render`: each face run is
+  cut into bays of about 3 cells, and an 8 px pilaster with a capital under the band, a sunk
+  panel shaft and a stepped base stands on every bay edge and room corner (`pilaster-sample`).
+  `render` returns the pilaster positions. Square rooms with a warm stone bevel rim (`cap-*`,
+  `corner-out-*`).
+- **Floors:** `flag-a` to `-d`, square dressed flags one a cell, mostly warm grey `wool` 3 with a
+  few `stone` and pale flags, lit top left arrises, specks and a rare hairline crack. The woven
+  dwarf rug on the map's rug cells (ruling 2): `rug-hall` (4 by 4, the hall), `rug-long` (5 by 2,
+  Dunmar's living area), `rug-room` (3 by 2, the bedroom and the nook): deep red field, gold key
+  border, lozenges, two tone weft rows. `doorway` (a worn threshold), `passage`.
+- **Windows:** `window` and `window-night` (16x32), a tall round headed window in a pale dressed
+  surround with lead lights and a sill; four only, in Dunmar's kitchen, living area and bedroom
+  (ruling 3). The hall has none: its north face is all book cases.
+- **Lamps:** `lamp`, `lamp-lit` (16x20): a brass back plate, a curled arm, a glass chimney (lit: a
+  gold chimney, a pale flame and a dithered glow on the stone). The key frame hangs one on every
+  inner pilaster (13), high on the face above the wall cases. `hearth`, `hearth-lit` (32x48, the
+  reading nook) and `hearth-wide`, `-wide-lit` (48x48, the living area's 3 wide block): a
+  mantel, a carved lintel, a brass rail and fender, a deep firebox with logs (lit: a fire).
+- **Built-ins:** wall cases (16x36) `shelf-books-0`, `-1`, `shelf-scrolls`, `shelf-ledgers` and
+  free standing two deep cases (16x48, an oak top then the front) `stack-books-0`, `-1` (a brass
+  globe on top), `stack-scrolls`, `stack-ledgers`: dark oak, a brass cornice line, books of
+  mixed heights and colours, scroll ends stacked, ledgers lying in piles. `shelf-side` (the
+  nook's west run end on), `low-shelf` (the nook's book chest), the 5 wide counter (`counter-left`,
+  `-mid` with a brass bell, `-mid-b` with the open lending ledger, `-right`: a pale stone slab
+  over oak with brass strapped panels), `reading-table` (64x40, open books, a small lamp),
+  `display-case` (a brass framed glass case of finds on a stone plinth), `kcounter`, `ksink`,
+  `kstove` (an iron range), `klarder`, `pantry-shelf-0`, `-1` (jars, sacks, cheeses), and
+  `stand-dwarf` (a stone plinth, a brass lectern, the catalogue).
+- **Palette:** the outside's ramps only: `stone` and `limewash` for the dressed walls, pilasters
+  and rim, `wool` for the flags, `siding` for oak, `gold` and `amber` for brass and fire, `cloth`
+  for the rugs, the book spines from `cloth`, `azure`, `sage`, `needle`, `gold`, `amber`, `bark`,
+  `wool`, `linen`, `fruit`. Night glass from `azure` 0 and 1 (section W). Median grey of the day
+  key frame (lit pixels, the void left out): **130**, quartiles 68 to 149 (V4a was 187; the
+  Brimmer store 111).
+- **Judgement calls:** the nook's hearth stands on the free cells beside the armchair block
+  (cols 3 and 4, not a fixtures block), so it is 2 wide; the living area's `HHH` block takes a 3
+  wide hearth. The nook's `QQ` block takes two dwarf stone chairs, its west column run takes cases
+  end on, the low block a book chest, and the stand stands on the `furn-stand` cell. The
+  reading table block (`QTTTTQ`) is a 4 wide table with a stone chair at each end. The pantry's
+  2 wide block is a pair of free standing pantry cases. Wall cases are 36 px tall (not the elf
+  40) so the pilaster capitals and lamps show above them. Dunmar's rooms use the dwarf core set:
+  stone bed, slab table, stone chairs, forge lamps, iron shelf, cave moss, rune paintings, a
+  wall lamp. A human calls at the counter and a Brimmer reads in the aisle, both on the ground
+  shadow. The dusk variant is a stand in for L1: every pixel one ramp step down, lamps and hearths
+  lit, night glass; no light pools.
+- **For the shape pass:** the free standing cases' oak tops read as slatted bars; give them a
+  plank top with an end grain and a moulded edge. Book fills still repeat at 3x across 18 wall
+  cases; hand place a few gaps, leaning books, a skull or globe. The lamps are small at 3x and sit
+  right of the pilaster centre; make them read as brass at a glance (a bigger plate, a hanging
+  chimney). The carved roundel shows as a lone arch above the cases where the shelf covers it;
+  move it to faces with no cases. The `stone` 3 flags go olive next to `wool` and read as
+  patches at dusk; swap them for `wool` with a different speck. The rug lozenges are regular;
+  the border key could be a real woven key. The hearths' lintel key is busy; the stove and
+  larder are blocks. The display finds are coloured squares. The pilaster shafts are as pale as
+  the wall at the top; a shade line on the wall to the right of each would lift them.
+  `seed.py` will be stale after V5b (the PNGs become the source).
