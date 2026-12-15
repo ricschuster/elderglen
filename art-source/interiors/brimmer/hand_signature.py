@@ -1667,10 +1667,497 @@ def recolour(n, a):
     return a
 
 
+# ---------------------------------------------------------------- P3f5b: the hand draw round (note 136)
+# Thirteen pieces get their texture marks placed one by one from the lists below, on the P3f5a pictures as
+# committed (`HAND_BASE`, read with `git show`, so a rerun gives the same result and the hand edited pixels of
+# P3e stay). Ops are hand_household's (`fill`, `row`, `p`, `line`, `m`) and these, coordinates in picture pixels,
+# tokens as in px (`R3` brick 3, `K2` stone 2, `H4` oak 4, `u0` void, `..` leaves the pixel):
+#   brk TOK X0 X1 Y H W..  one course of bricks or stones, rows Y to Y+H-1, columns X0 to X1: a mortar row, a lit
+#                          row, then body; each brick W wide (`l` a lighter brick, none on stone; `d` duller), its joint down the right
+#                          column. TOK is the body tone; only pixels already of its ramp are touched.
+#   ro X Y TOKS            a row of marks over pixels of the same ramp only (soot, chips, cracks)
+#   col X Y TOKS           a column of pixels going down from Y
+#   colr X Y T N T N ..    a column in runs of token T for N rows
+#   swap X0 Y0 X1 Y1 A B   the box's pixels of token A to token B
+#   hl X0 X1 Y TOK / vl X Y0 Y1 TOK   a joint line over timber or void pixels only
+#   alt Y0 Y1 X0 X1 TOKS   one token a row down the box on oak pixels of steps 4 and 5 (a worn leg)
+HAND_BASE = "7fffdc45"  # HEAD at the start of P3f5b
+
+
+def base_pic(name):
+    import tempfile
+    rel = os.path.relpath(os.path.join(HERE, name + ".png"), ROOT)
+    with tempfile.NamedTemporaryFile(suffix=".png") as f:
+        f.write(subprocess.run(["git", "show", f"{HAND_BASE}:{rel}"], cwd=ROOT, check=True,
+                               capture_output=True).stdout)
+        f.flush()
+        return np.array(px.read_indexed(f.name))
+
+
+def hand_pic(name):
+    import hand_household as hh
+
+    class SPic(hh.Pic):
+        def ramp_at(self, x, y):
+            return self.rs(x, y)[0]
+
+        def op_brk(self, tok, x0, x1, y, h, *widths):
+            ramp, mid = hh.RAMP[tok[0]], int(tok[1])
+            x0, x1, y, h = int(x0), int(x1), int(y), int(h)
+            stone = ramp == "stone"
+            x = x0
+            for wd in widths:
+                w, mark = int(wd.rstrip("dl")), wd.lstrip("0123456789")
+                body = mid + (1 if mark == "l" and not stone else 0)
+                lit = mid if mark == "d" else mid + 1
+                for dx in range(w):
+                    xx = x + dx
+                    if xx > x1:
+                        break
+                    for dy in range(h):
+                        yy = y + dy
+                        if not (0 <= yy < self.h and 0 <= xx < self.w) or self.rs(xx, yy)[0] != ramp:
+                            continue
+                        if dy == 0:
+                            s = mid - 1
+                        elif dx == w - 1 and dy >= (2 if stone else 1):
+                            s = mid - 1
+                        elif dy == 1:
+                            s = lit
+                        else:
+                            s = body
+                        self.set(xx, yy, ramp, s)
+                x += w
+
+        def op_ro(self, x, y, toks):
+            for k in range(0, len(toks), 2):
+                xx, yy = int(x) + k // 2, int(y)
+                if self.rs(xx, yy)[0] == hh.RAMP[toks[k]]:
+                    self.put(xx, yy, toks[k:k + 2])
+
+        def op_col(self, x, y, toks):
+            for k in range(0, len(toks), 2):
+                self.put(int(x), int(y) + k // 2, toks[k:k + 2])
+
+        def op_colr(self, x, y, *runs):
+            y = int(y)
+            for t, n in zip(runs[::2], runs[1::2]):
+                for _ in range(int(n)):
+                    self.put(int(x), y, t)
+                    y += 1
+
+        def op_swap(self, x0, y0, x1, y1, a, b):
+            for yy in range(int(y0), int(y1) + 1):
+                for xx in range(int(x0), int(x1) + 1):
+                    r, s = self.rs(xx, yy)
+                    if r is not None and (px.LETTER[r] + str(s)) == a:
+                        self.put(xx, yy, b)
+
+        def _over(self, xx, yy, tok):
+            if self.rs(xx, yy)[0] in ("timber", "void"):
+                self.put(xx, yy, tok)
+
+        def op_hl(self, x0, x1, y, tok):
+            for xx in range(int(x0), int(x1) + 1):
+                self._over(xx, int(y), tok)
+
+        def op_vl(self, x, y0, y1, tok):
+            for yy in range(int(y0), int(y1) + 1):
+                self._over(int(x), yy, tok)
+
+        def op_alt(self, y0, y1, x0, x1, toks):
+            for k, yy in enumerate(range(int(y0), int(y1) + 1)):
+                for xx in range(int(x0), int(x1) + 1):
+                    r, s = self.rs(xx, yy)
+                    if r == "siding" and s in (4, 5):
+                        self.put(xx, yy, toks[2 * k:2 * k + 2])
+
+    pic = SPic(base_pic(name))
+    pic.run(HAND[name])
+    return pic.a
+
+
+
+# forge hearth: sooty chimney courses of uneven bricks, soot dabs of 1 to 3 pixels, jambs of their own courses
+FORGE_HEARTH = """
+brk R2 15 51 0 4 7 5l 8 6d 4 9l 6
+brk R2 15 51 4 5 3 9 6l 7 5d 8 8
+brk R2 15 51 9 5 8d 6 4l 9 5 7 7
+ro 17 2 R0R0
+ro 20 3 R0
+ro 33 2 R0R0R0
+ro 47 3 R0R0
+ro 27 6 R0R0
+ro 44 7 R0
+ro 21 7 R0R0R0
+ro 38 8 R0R0
+ro 40 12 R0R0
+ro 31 11 R0
+ro 17 13 R0
+brk R3 6 12 20 4 4 5
+brk R3 6 12 24 5 6 3
+brk R3 6 12 29 4 3 5
+brk R3 6 12 33 4 5 4d
+brk R3 6 12 37 3 4l 5
+brk R3 6 12 40 5 3 6
+brk R3 51 58 20 5 5 6
+brk R3 51 58 25 4 3l 7
+brk R3 51 58 29 4 6d 4
+brk R3 51 58 33 5 4 6
+brk R3 51 58 38 3 7 3
+brk R3 51 58 41 4 2 8
+ro 9 22 R2
+ro 55 23 R2R2
+ro 8 31 R2
+ro 54 41 R2R2R2
+hl 17 26 30 M1
+hl 29 40 30 M1
+hl 17 21 34 M1
+hl 24 45 34 M1
+hl 17 30 38 M1
+hl 33 44 38 M1
+vl 20 31 33 M1
+vl 41 31 33 M1
+vl 25 35 37 M1
+vl 43 35 37 M1
+vl 19 39 41 M1
+"""
+
+# inglenook: the band and jambs in courses of their own heights and block widths; the back joints by hand
+INGLENOOK = """
+brk K3 1 46 0 3 9 7l 6 11d 8 5
+brk K3 1 46 3 5 5 10 7d 6 9l 8 12
+brk K3 1 46 8 4 12 6 8l 5 9 7d 8
+fill 1 11 46 11 K2
+brk K3 1 7 18 4 4 5
+brk K3 1 7 22 5 6 2
+brk K3 1 7 27 3 3 6
+brk K3 1 7 30 5 5 3d
+brk K3 1 7 35 4 2 7l
+brk K3 1 7 39 4 6 3
+brk K3 1 7 43 2 7
+brk K3 40 46 18 4 3 5
+brk K3 40 46 32 4 5 3
+brk K3 40 46 36 5 2 6
+brk K3 40 46 41 4 4 4
+swap 12 30 34 36 u0 M0
+hl 13 21 32 u0
+hl 25 31 32 u0
+hl 14 24 35 u0
+hl 27 34 35 u0
+vl 19 33 34 u0
+vl 30 33 34 u0
+vl 16 30 31 u0
+"""
+
+# carved hearth: two vines of their own, the paddle tail with scales placed unevenly, jambs of uneven courses
+CARVED_HEARTH = """
+swap 7 5 27 11 H1 H3
+swap 7 5 27 11 H5 H3
+swap 7 5 27 11 H6 H3
+swap 7 5 27 11 H2 H3
+swap 50 5 72 11 H1 H3
+swap 50 5 72 11 H5 H3
+swap 50 5 72 11 H6 H3
+swap 50 5 72 11 H2 H3
+row 11 5 H6
+row 10 6 H5H6H5
+row 11 7 H6
+row 21 5 H6H6
+row 20 6 H5H6H6H5
+row 21 7 H6H6
+row 7 7 H5
+row 27 7 H6
+row 7 8 H5H5H5H5H5H5H5H5H5H5H5H5H5H5H5H5H5H5H5H5H5
+row 8 9 H1
+row 13 9 H1H1
+row 16 9 H5H6H5
+row 17 10 H6
+row 18 10 H1
+row 19 9 H1
+row 24 9 H1H5H6
+row 26 10 H1
+row 62 5 H6
+row 62 6 H5H6H5
+row 63 7 H6
+row 52 7 H5H6H5
+row 53 5 H6
+row 53 6 H5H6H5
+row 70 7 H6
+row 69 8 H5H6H5
+row 50 9 H5H5H5H5H5H5H5
+row 51 10 H1
+row 57 8 H5H5H5H5
+row 61 7 H5H5H5H5
+row 65 8 H5H5H5H5
+row 69 9 H5H5H5H5
+row 58 9 H5H6
+row 59 10 H1
+row 66 9 H5H6H5
+row 67 10 H1
+row 72 7 H6
+row 55 10 H1
+swap 31 6 47 9 H3 H5
+row 34 6 H3
+row 39 6 H3
+row 43 6 H3
+row 36 7 H3
+row 41 7 H3
+row 33 8 H3
+row 38 8 H3
+row 42 8 H3
+row 45 8 H3
+row 35 9 H3
+row 40 9 H3
+row 44 9 H3
+brk K3 1 16 15 4 9 7
+brk K3 1 16 19 5 4 8 6
+brk K3 1 16 24 4 10 8
+brk K3 1 16 28 5 6 5 7
+brk K3 1 16 33 3 3 9 6
+brk K3 1 16 36 5 8 10
+brk K3 1 16 41 4 5 5 8
+brk K3 63 78 15 3 8 8
+brk K3 63 78 18 5 5 6 5
+brk K3 63 78 23 4 11 7
+brk K3 63 78 27 4 3 7 8
+brk K3 63 78 31 5 9 9
+brk K3 63 78 36 3 6 5 7
+brk K3 63 78 39 6 4 9 5
+swap 24 29 56 38 u0 M0
+hl 24 36 29 u0
+hl 40 56 29 u0
+hl 24 31 34 u0
+hl 34 50 34 u0
+hl 53 56 34 u0
+vl 33 30 33 u0
+vl 46 30 33 u0
+vl 53 30 32 u0
+vl 28 35 38 u0
+vl 40 35 38 u0
+vl 50 35 38 u0
+"""
+
+# cook hearth: stack, mantel band and the two narrow jambs in courses of their own
+COOK_HEARTH = """
+brk K3 11 21 -1 4 6 7
+brk K3 11 21 3 3 3 9
+brk K3 11 21 6 3 8 5
+brk K3 2 29 8 4 9 7l 8 6d
+brk K3 2 29 12 3 6 8 5l 11
+fill 2 14 29 14 K2
+brk K3 2 4 18 5 2 4
+brk K3 2 4 23 4 4
+brk K3 2 4 27 5 3 3
+brk K3 2 4 32 4 4
+brk K3 2 4 36 4 2 4
+brk K3 2 4 40 5 3 3
+brk K3 27 29 18 4 3
+brk K3 27 29 22 5 2 3
+brk K3 27 29 27 4 3
+brk K3 27 29 31 5 2 3
+brk K3 27 29 36 4 3
+brk K3 27 29 40 5 1 4
+swap 9 32 22 38 u0 M0
+vl 11 32 34 u0
+vl 17 32 33 u0
+vl 20 34 34 u0
+hl 9 14 35 u0
+hl 17 22 35 u0
+vl 14 36 38 u0
+vl 19 36 37 u0
+"""
+
+# cook range: the brick surround in uneven courses, the two jamb columns by hand, the pan hooks each its own
+COOK_RANGE = """
+brk R3 2 30 0 4 5 7 6 4l 8d 5
+brk R3 2 30 7 5 7 4d 9 6 5 4l
+brk R3 2 30 12 4 4 8 5l 6 9
+brk R3 2 30 16 4 9 5l 7 6 4
+col 2 20 R2R4R3R3R3R2R4R3R2R4R3R3R3R3R2R4R3R3R2R4R3R3R3R2R4R3R3
+col 29 20 R2R4R3R3R2R4R3R2R4R3R3R3R3R2R4R3R3R3R2R4R3R3R2R4R3R3R3
+row 16 9 K1
+row 24 8 K1
+row 7 9 K2
+"""
+
+# work stove: the rivets scattered, the right iron a lid of its own with a knob
+WORK_STOVE = """
+p 30 22 stone 1
+p 38 22 stone 1
+p 9 36 stone 1
+p 21 21 stone 3
+p 37 23 stone 3
+p 10 29 stone 3
+p 14 36 stone 3
+p 28 37 stone 3
+row 9 12 K1K2
+row 34 9 H0H0
+row 32 10 H0H0K3K2H0H0
+row 32 11 H0K2K2K1K2u0H0
+row 32 12 H0K2K1K1u0u0H0
+row 31 13 H0K2K1K1K2K1K1H0H0H0H0
+row 31 14 H0K1K1K2K1K1K1H0K2u0H0
+"""
+
+# round stove: rivets scattered, the shaded side broken up by hand, chips and a crack in the stone slab
+ROUND_STOVE = """
+p 21 21 stone 1
+p 8 26 stone 1
+p 23 26 stone 1
+p 9 31 stone 1
+p 22 31 void 0
+p 7 25 stone 3
+p 11 30 stone 3
+p 22 22 stone 3
+p 24 29 stone 3
+p 22 27 void 0
+p 21 30 void 0
+p 21 29 stone 1
+p 19 33 stone 1
+p 18 34 void 0
+p 14 35 stone 1
+p 10 34 stone 2
+p 8 32 stone 2
+row 6 43 K2K3K3K2K3
+row 21 44 K2K2K3K2
+row 14 41 K4K3
+row 24 41 K3K4
+row 3 42 K2
+row 27 43 K2K2
+row 17 45 K2K2
+p 9 40 stone 4
+p 20 42 stone 4
+p 23 44 stone 2
+p 12 43 stone 4
+"""
+
+# box bed: the curtain folds drift down each column, drawer panels each their own
+BOX_BED = """
+colr 17 10 c3 6 c4 4 c3 7 c4 3 c3 2
+colr 18 10 c4 8 c3 3 c4 6 c3 5
+colr 19 10 c2 5 c3 3 c2 9 c3 2 c2 3
+colr 20 10 c3 9 c4 4 c3 9
+colr 21 10 c4 6 c3 4 c4 7 c3 5
+colr 22 10 c2 12 c3 3 c2 7
+colr 23 10 c3 4 c2 3 c3 15
+colr 24 10 c4 10 c3 3 c4 9
+colr 25 10 c2 7 c3 2 c2 13
+row 17 32 c3c2c3c4c2c2
+row 5 41 H5H6H6H6H5H6H6H6H6
+row 5 42 H4H3g3g2H3H3H3H4H4
+row 5 43 H4H3H3H3H3H3H4H3H4
+row 5 44 H2H2H2H1H2H2H2H2H2
+row 19 41 H6H6H5H6H6H6H6H6H6
+row 19 42 H4H3H3H3H3g3g2H4H4
+row 19 43 H4H3H3H4H3H3H3H3H4
+row 19 44 H2H2H2H2H2H2H2H1H2
+"""
+
+# window seat: tufts placed by hand, the throw woven by hand, the three drawer fronts each their own
+WINDOW_SEAT = """
+swap 1 10 19 12 c5 c3
+swap 1 10 19 12 c1 c3
+swap 1 10 19 12 c2 c3
+row 4 9 c5
+row 4 10 c1
+row 4 11 c2
+row 11 10 c5
+row 11 11 c1
+row 11 12 c2
+row 17 9 c5
+row 17 10 c1
+row 17 11 c2
+row 20 6 b3b2b3b3b3b2b2b3b3b3
+row 20 7 b3b3b2b3b3b3b2b3b2b3
+row 20 8 b2b3b3b3b2b3b3b3b3b2
+row 20 9 b3b3b2b3b3b2b3b3b2b2
+row 20 10 b3m4b3b3m4b3b3m4b2b3
+row 20 11 b2b3b2m4b3b2b3b3m4b2
+row 24 12 H0
+row 21 12 m4
+row 23 12 m4
+row 27 12 m4
+row 29 12 m4
+row 19 13 m4b2b2m4b2m4b2b2m4b2m4b2
+row 4 22 H5H6H6H6H6H6
+row 4 23 H5H3H3H3H3H4
+row 4 24 H5H3g3g2H3H4
+row 4 25 H5H3H3H3H3H4
+row 4 26 H5H3H3H3H3H4
+row 4 27 H5H4H4H4H4H4
+row 13 22 H5H6H5H6H6H6
+row 13 23 H5H3H4H3H3H4
+row 13 24 H5H3H3g3g2H4
+row 13 25 H5H3H3H4H3H4
+row 13 26 H5H3H3H3H3H4
+row 13 27 H5H4H4H3H4H4
+row 22 22 H5H6H6H6H5H6
+row 22 23 H5H3H3H3H4H4
+row 22 24 H5H3H3H3g3g2
+row 22 25 H5H3H3H3H3H4
+row 22 26 H5H3H4H3H3H4
+row 22 27 H5H4H4H4H3H4
+"""
+
+SKETCH_DESK = """
+alt 19 31 20 23 H5H4H4H5H5H4H5H4H4H5H4H4H5
+"""
+
+STAGING_0 = """
+row 4 22 H5H5H5
+row 12 22 H5H5
+row 19 22 H5H5H5H5
+row 27 22 H5H5
+row 7 23 H2H2H2
+row 15 23 H2H2H2H2
+row 24 23 H2H2
+row 3 27 H4
+row 12 28 H5H5H5
+row 24 28 H5H5
+row 10 29 H1H1
+row 20 29 H1H1H1
+row 29 28 H3
+"""
+
+STAGING_1 = """
+row 2 22 H5H5
+row 9 22 H5H5H5H5
+row 17 22 H5H5
+row 25 22 H5H5H5
+row 5 23 H2H2
+row 12 23 H2H2H2
+row 21 23 H2H2H2H2
+row 28 23 H2
+row 4 26 H3
+row 14 28 H5H5
+row 26 28 H5H5H5
+row 13 29 H1H1H1
+row 22 29 H1H1
+row 29 27 H3
+"""
+
+# floor cushion: hand placed creases running from the tuft
+FLOOR_CUSHION = """
+p 5 8 cloth 2
+p 6 9 cloth 2
+p 12 6 cloth 2
+"""
+
+HAND = {"floor-cushion": FLOOR_CUSHION, "forge-hearth": FORGE_HEARTH, "work-stove": WORK_STOVE, "inglenook": INGLENOOK,
+        "carved-hearth": CARVED_HEARTH, "cook-hearth": COOK_HEARTH, "round-stove": ROUND_STOVE,
+        "cook-range": COOK_RANGE, "box-bed": BOX_BED, "sketch-desk": SKETCH_DESK,
+        "staging-bench-0": STAGING_0, "staging-bench-1": STAGING_1, "window-seat": WINDOW_SEAT}
+
+
 def main():
-    names = [n for n in sys.argv[1:] if not n.startswith("--")] or [n for n in FUNCS if n not in P3B1 and n not in P3F3]
+    names = [n for n in sys.argv[1:] if not n.startswith("--")] or (
+        list(HAND) if "--hand" in sys.argv else [n for n in FUNCS if n not in P3B1 and n not in P3F3])
     for n in names:
-        px.write_indexed(recolour(n, FUNCS[n]()), os.path.join(HERE, n + ".png"))
+        if "--hand" in sys.argv:
+            px.write_indexed(hand_pic(n), os.path.join(HERE, n + ".png"))
+        else:
+            px.write_indexed(recolour(n, FUNCS[n]()), os.path.join(HERE, n + ".png"))
     print("wrote", ", ".join(names))
 
 
