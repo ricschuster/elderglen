@@ -335,7 +335,7 @@ function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
       }
     }
   for (const b of built) {
-    if (!b.pic || !mine(b.x, b.foot)) continue;
+    if (!b.pic || !mine(Math.floor(b.x), b.foot)) continue;
     const dy = (b.foot + 1) * TS - b.pic.height - b.lift;
     if (b.flip) {
       // mirrored inside its own footprint: the tile x stays the left edge
