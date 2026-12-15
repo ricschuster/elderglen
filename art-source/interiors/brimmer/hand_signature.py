@@ -136,9 +136,9 @@ def forge_hearth():
     a = new(64, 48)
     # chimney breast rising straight up, sooty brick
     R(a, 12, 0, 51, 13, O)
-    bricks(a, 13, 0, 50, 13, 2, soot=[(16, 1), (17, 5), (22, 2), (28, 4), (35, 1), (40, 6), (44, 3),
-                                      (19, 9), (26, 10), (33, 8), (38, 12), (46, 9), (21, 12), (30, 13),
-                                      (14, 11), (49, 5), (24, 6), (42, 11), (36, 4), (47, 13)])
+    bricks(a, 13, 0, 50, 13, 2)
+    for x, y in ((17, 2), (22, 3), (29, 2), (36, 3), (41, 2), (47, 3), (25, 6), (39, 7)):  # P3f5a: soot as
+        a[y, x:x + 2] = BR(0)  # dark brick in the lit course rows, not grey and black holes
     R(a, 13, 0, 13, 13, BR(3))  # lit left edge
     R(a, 14, 0, 14, 13, BR(2))
     # mantel shelf
@@ -152,7 +152,7 @@ def forge_hearth():
     # a crock and a candlestick on the mantel
     sprite(a, 18, 9, [".OOOOO.", "OcCCCmO", "OcCCCmO", "OcCCCmO", ".OOOOO."],
            {"O": O, "c": CL(4), "C": CL(3), "m": CL(2)})
-    sprite(a, 44, 6, ["..g..", "..I..", "..I..", ".III.", "..I.."], {"g": AM(4), "I": IL})
+    sprite(a, 44, 9, ["..g..", "..I..", "..I..", ".III.", "OOOOO"], {"g": AM(4), "I": IL, "O": O})
     # the hearth body, brick, with the dark opening
     R(a, 4, 20, 59, 47, O)
     bricks(a, 5, 20, 58, 44, 3)
@@ -384,28 +384,29 @@ def carved_hearth():
     R(a, 6, 4, 73, 12, H(2))
     R(a, 7, 5, 72, 11, H(3))
     a[4, 7:73] = H(1)
-    # a leaf trail either side of the beaver tail: stem, leaves above and below in turn, mirrored
-    up = ["..LLL.", ".LLLLD", "DDDDD."]
-    down = ["LLLLD.", ".LLLDD", "..DDD."]
-    for x0, rows in ((9, up), (15, down), (21, up), (26, down)):
-        sprite(a, x0, 5 if rows is up else 9, rows, {"L": H(6), "D": H(1)})
-        sprite(a, 74 - x0, 5 if rows is up else 9, [r[::-1] for r in rows], {"L": H(6), "D": H(1)})
-    R(a, 8, 8, 31, 8, H(5))
-    R(a, 48, 8, 71, 8, H(5))
-    sprite(a, 29, 7, ["LL", ".L"], {"L": H(5)})  # curled ends toward the tail
-    sprite(a, 49, 7, ["LL", "L."], {"L": H(5)})
-    # the beaver tail in the middle: a broad oval, scaled by diagonal grooves, a stalk below it
-    sprite(a, 32, 3, [
-        "....OOOOOOOO....",
-        "..OOLLLLLLLLOO..",
-        ".OLHhHhHhHhHHDO.",
-        "OLHhdHhdHhdHhDDO",
-        "OHhdHhdHhdHhdHDO",
-        "OHdHhdHhdHhdHhDO",
-        ".OHhHhHhHhHhHDO.",
-        "..OODDDDDDDDOO..",
-        "....OOOOOOOO....",
-    ], {"O": O, "L": H(6), "H": H(4), "h": H(5), "d": H(2), "D": H(1)})
+    # P3f5a: a running vine either side of the beaver tail, carved in relief (lit top left, shadow
+    # under), and the tail as a paddle on a stalk, set on a lighter boss so it reads at 1x
+    for x0 in (8, 18, 52, 62):
+        sprite(a, x0, 5, [
+            ".LL.......",
+            "LllD......",
+            ".DSSS.....",
+            "S...dSS..S",
+            ".......SS.",
+            "......LlD.",
+            "......lDD.",
+        ], {"L": H(6), "l": H(5), "S": H(5), "d": H(2), "D": H(1)})
+    sprite(a, 28, 3, [
+        ".....OOOOOOOOOOOOO.......",
+        "...OOLLLLLLLLLLLLLOO.....",
+        "..OLhhhhhhhhhhhhhhhDO....",
+        ".OLhhdhhhdhhhdhhhdhhDO...",
+        "OLhhhhhhhhhhhhhhhhhhhDOOO",
+        ".OLhhdhhhdhhhdhhhdhhDOLLO",
+        "..OhhhhhhhhhhhhhhhhDOOOO.",
+        "...ODDhhhhhhhhhhhDDO.....",
+        ".....OOOOOOOOOOOOOO......",
+    ], {"O": O, "L": H(6), "h": H(5), "d": H(3), "D": H(2)})
     # corbels at the ends of the mantel
     for x0 in (3, 70):
         R(a, x0, 15, x0 + 6, 17, O)
@@ -487,10 +488,21 @@ def cook_hearth():
 # ---------------------------------------------------------------- round-stove 32x48
 def round_stove():
     a = new(32, 48)
-    old = p3a_pic("round-stove")
     key = {"O": O, "I": IB, "L": IL, "H": IH, "D": ID}
-    a[38:47] = old[38:47]  # the round hearth stone stays
-    # the stone's top row under the belly
+    # P3f5a: the round hearth stone redrawn: outlined, mid stone, a lit back rim and a shaded front face
+    for y in range(36, 48):
+        for x in range(32):
+            top = ((x - 15.5) / 15.0) ** 2 + ((y - 41.0) / 4.5) ** 2 <= 1.0
+            face = ((x - 15.5) / 15.0) ** 2 + ((y - 43.0) / 4.5) ** 2 <= 1.0
+            if top:
+                a[y, x] = ST(4) if y <= 38 and x < 16 else ST(3)
+            elif face:
+                a[y, x] = ST(2)
+    body = a != 0
+    edge = body & ~(np.roll(body, 1, 0) & np.roll(body, -1, 0) & np.roll(body, 1, 1) & np.roll(body, -1, 1))
+    edge[:, 0] |= body[:, 0]
+    edge[:, 31] |= body[:, 31]
+    a[edge] = O
     # pipe rising
     R(a, 13, 0, 18, 11, O)
     R(a, 14, 0, 17, 11, IB)
@@ -632,29 +644,25 @@ def box_bed():
         R(a, x + 2, 7, x + 2, 39, H(2))
     # the bed opening: dark back panel with a raised panel, the mattress
     R(a, 4, 8, 27, 38, O)
-    R(a, 5, 9, 26, 22, H(1))
-    R(a, 6, 10, 15, 21, H(2))
-    R(a, 6, 10, 15, 10, H(3))
-    R(a, 6, 10, 6, 21, H(3))
-    R(a, 6, 21, 15, 21, H(1))
+    R(a, 5, 9, 26, 22, H(2))
+    R(a, 7, 11, 15, 20, H(3))  # P3f5a: a raised back panel a step up, lit top and left, so it is not a hole
+    R(a, 7, 11, 15, 11, H(4))
+    R(a, 7, 11, 7, 20, H(4))
+    R(a, 7, 20, 15, 20, H(1))
+    R(a, 15, 11, 15, 20, H(1))
     # the pillow and the quilt, folds by hand rows
-    R(a, 5, 22, 26, 37, WO(3))
+    R(a, 5, 22, 26, 37, SG(3))  # P3f5a: a sage quilt (the grey wool read as gravel)
     R(a, 5, 22, 13, 26, CL(4))  # the pillow
     R(a, 5, 22, 13, 22, CL(4))
     R(a, 6, 23, 12, 25, CL(3))
     R(a, 13, 23, 13, 26, CL(2))
-    R(a, 5, 27, 26, 27, WO(5))  # the turned back sheet
+    R(a, 5, 27, 26, 27, CL(4))  # the turned back sheet
     R(a, 5, 28, 26, 28, CL(3))
-    a[28, 5:27] = CL(3)
-    a[29, 5:27] = WO(4)
-    for y, xs in ((31, range(5, 27)), (34, range(5, 27))):
-        for x in xs:
-            a[y, x] = WO(2)
-    for x, y in ((8, 32), (13, 32), (19, 32), (24, 32), (6, 35), (11, 35), (17, 35), (22, 35)):
-        a[y, x] = WO(5)
-    for y, x0 in ((30, 9), (33, 14), (36, 8)):  # hand drawn quilt stitch marks
-        a[y, x0:x0 + 5] = WO(4)
-    R(a, 5, 37, 26, 37, WO(1))
+    a[29, 5:27] = SG(4)  # the quilt's lit fold
+    for x0, x1, y in ((7, 13, 31), (15, 24, 34), (6, 10, 35)):  # soft folds by hand, a lit ridge over each
+        a[y, x0:x1 + 1] = SG(2)
+        a[y - 1, x0 + 1:x1] = SG(4)
+    R(a, 5, 37, 26, 37, SG(1))
     # the curtain, gathered to the right: folds by column
     cx = 17
     for i, (x, step) in enumerate(zip(range(cx, 27), (3, 4, 2, 3, 4, 2, 3, 4, 2))):
@@ -890,9 +898,9 @@ def bench(v):
         R(a, 17, 10, 44, 10, O)
         R(a, 18, 10, 43, 10, H(3))
     else:  # a worn plank: dark hollows, a knot, a split
-        R(a, 12, 5, 21, 6, H(2))
-        R(a, 28, 5, 34, 5, H(2))
-        R(a, 44, 7, 52, 8, H(2))
+        R(a, 12, 5, 21, 6, H(3))  # P3f5a: hollows one step down, the H(2) read as dirt
+        R(a, 28, 5, 34, 5, H(3))
+        R(a, 44, 7, 52, 8, H(3))
         R(a, 24, 4, 26, 4, H(5))
         sprite(a, 38, 4, ["OOO", "OHO", "OOO"], {"O": O, "H": H(2)})
         a[3:9, 55] = H(2)
@@ -1055,15 +1063,14 @@ def window_seat():
     R(a, 2, 17, 29, 17, O)
     # a small pillow at the left, a throw over the right end
     sprite(a, 2, 1, [
-        "..OOOOOO..",
-        ".OccccccO.",
-        "OcCcCccCdO",
-        "OcCCdCdddO",
-        "OdCCCddddO",
-        ".OddddddO.",
-        "..OOOOOO..",
+        "OO......OO",
+        "OcOOOOOOdO",
+        ".OccccCCdO",
+        ".OcCCCCddO",
+        ".OCCCCdddO",
+        "OdOOOOOOdO",
+        "OO......OO",
     ], KEYS)
-    sprite(a, 3, 3, ["...", ".y."], {"y": AZ(2)})
     sprite(a, 19, 5, [
         "OOOOOOOOOOOO",
         "OWWwWWwWWWWO",
@@ -1321,6 +1328,309 @@ def floor_cushion():
     return a
 
 
+# ---------------------------------------------------------------- P3f3: the six new pieces
+def ttop(a, x0, x1, y0, planks, joins, grain, r, thick=3):
+    """tabletop() with a ramp: the same 3/4 top (back edge, lengthwise planks, seams, butt joins, grain, lit
+    near edge, thickness) in any wood. Returns the row below the top."""
+    R(a, x0, y0, x1, y0, O)
+    y = y0 + 1
+    for i, h in enumerate(planks):
+        R(a, x0, y, x1, y + h - 1, r(4))
+        R(a, x0 + 1, y, x1 - 1, y, r(5))
+        a[y:y + h, x0] = O
+        a[y:y + h, x1] = O
+        for jx in joins[i]:
+            a[y + 1:y + h, jx] = r(3)
+        y += h
+        if i < len(planks) - 1:
+            R(a, x0 + 1, y, x1 - 1, y, r(2))
+            a[y, x0] = O
+            a[y, x1] = O
+            y += 1
+    for gx, gy, gl in grain:
+        a[gy, gx:gx + gl] = r(3) if (gx + gy) % 2 else r(5)
+    R(a, x0, y, x1, y, O)
+    R(a, x0 + 1, y, x1 - 1, y, r(6))
+    for k in range(thick - 1):
+        R(a, x0, y + 1 + k, x1, y + 1 + k, O)
+        R(a, x0 + 1, y + 1 + k, x1 - 1, y + 1 + k, r(4) if k == 0 and thick > 2 else r(3))
+    R(a, x0, y + thick, x1, y + thick, O)
+    a[y, x0 + 1:x0 + 3] = r(6)
+    return y + thick + 1
+
+
+def leg2(a, x, y0, y1, w, r):
+    R(a, x, y0, x + w - 1, y1, O)
+    R(a, x + 1, y0, x + 1, y1 - 1, r(5))
+    R(a, x + 2, y0, x + w - 2, y1 - 1, r(3))
+    R(a, x + w - 2, y0, x + w - 2, y1 - 1, r(2))
+
+
+def apron2(a, x0, x1, y, r):
+    R(a, x0, y, x1, y + 1, r(2))
+    R(a, x0, y + 2, x1, y + 2, O)
+    R(a, x0, y, x1, y, r(3))
+
+
+def settle2():
+    a = new(32, 32)
+    # the high back: a panelled board for two, a top rail with a small capping
+    R(a, 1, 1, 30, 20, O)
+    R(a, 3, 0, 28, 0, O)
+    R(a, 2, 1, 29, 1, H(6))
+    R(a, 3, 1, 28, 1, H(6))
+    R(a, 2, 2, 29, 3, H(4))
+    R(a, 2, 4, 29, 19, H(3))
+    R(a, 2, 4, 2, 19, H(5))
+    R(a, 29, 4, 29, 19, H(2))
+    R(a, 2, 4, 29, 4, H(2))
+    for x0, x1 in ((4, 14), (17, 27)):  # two raised panels side by side
+        R(a, x0, 6, x1, 17, O)
+        R(a, x0 + 1, 7, x1 - 1, 16, H(4))
+        R(a, x0 + 1, 7, x1 - 1, 7, H(6))
+        R(a, x0 + 1, 7, x0 + 1, 16, H(5))
+        a[16, x0 + 1:x1] = H(2)
+    R(a, 15, 5, 16, 19, H(4))  # the centre stile
+    a[2, 14:18] = H(6)
+    # arms at both ends with lit tops
+    for x0 in (0, 28):
+        R(a, x0, 15, x0 + 3, 25, O)
+        R(a, x0 + 1, 16, x0 + 2, 24, H(3))
+        R(a, x0 + 1, 15, x0 + 2, 15, H(6))
+        a[16:24, x0 + 1] = H(5)
+    # the seat seen from above: two plump wine cushions on a plank, a lit front edge
+    R(a, 3, 20, 28, 24, O)
+    R(a, 4, 21, 27, 22, H(4))
+    R(a, 4, 23, 27, 23, H(6))
+    R(a, 4, 24, 27, 24, H(3))
+    cushion(a, 4, 18, 15, 22, CO)
+    cushion(a, 16, 18, 27, 22, CO)
+    # the front panel with two sunk panels, and feet
+    R(a, 3, 25, 28, 29, O)
+    R(a, 4, 26, 27, 28, H(3))
+    a[26, 4:28] = H(4)
+    a[26:29, 4] = H(5)
+    a[26:29, 27] = H(2)
+    for x0, x1 in ((6, 14), (17, 25)):
+        R(a, x0, 26, x1, 28, O)
+        R(a, x0 + 1, 27, x1 - 1, 27, H(4))
+        a[27, x0 + 1] = H(5)
+    for lx in (1, 27):
+        R(a, lx, 26, lx + 3, 31, O)
+        R(a, lx + 1, 26, lx + 2, 30, H(3))
+        R(a, lx + 1, 26, lx + 1, 30, H(5))
+    return a
+
+
+def kitchen_bench5():
+    a = new(80, 16)
+    R(a, 0, 2, 79, 2, O)  # a seat with depth: back edge, three plank rows with seams, a worn spot
+    R(a, 0, 3, 79, 11, O)
+    for y0, y1, c in ((3, 4, 4), (6, 7, 4), (9, 9, 4)):
+        R(a, 1, y0, 78, y1, H(c))
+    R(a, 1, 3, 78, 3, H(5))
+    R(a, 1, 6, 78, 6, H(5))
+    R(a, 1, 5, 78, 5, H(2))
+    R(a, 1, 8, 78, 8, H(2))
+    for jx, y0, y1 in ((22, 3, 4), (57, 3, 4), (10, 6, 7), (41, 6, 7), (68, 6, 7), (30, 9, 9), (63, 9, 9)):
+        a[y0:y1 + 1, jx] = H(3)
+    for gx, gy, gl in ((4, 4, 9), (32, 4, 8), (46, 3, 7), (14, 7, 8), (50, 7, 9), (4, 9, 6), (40, 9, 10),
+                       (70, 9, 6)):
+        a[gy, gx:gx + gl] = H(3) if gy % 2 else H(5)
+    R(a, 30, 6, 40, 7, H(3))  # the worn spot where most people sit
+    R(a, 33, 6, 37, 7, H(2))
+    a[6, 31:33] = H(4)
+    R(a, 1, 10, 78, 10, H(6))  # lit near edge
+    a[3:12, 0] = O
+    a[3:12, 79] = O
+    R(a, 1, 11, 78, 11, H(3))
+    R(a, 0, 12, 79, 12, O)
+    R(a, 1, 12, 78, 12, H(2))
+    R(a, 0, 12, 79, 12, O)
+    a[10, 1:3] = H(6)
+    for lx in (4, 38, 72):  # three short legs
+        leg2(a, lx, 12, 15, 4, H)
+    return a
+
+
+def oak_table(r, planks, joins, grain):
+    a = new(48, 32)
+    yb = ttop(a, 0, 47, 2, planks, joins, grain, r, 3)
+    return a, yb
+
+
+def smithy_table():
+    D = lambda s: H(max(s - 2, 1))  # noqa: E731  the darkest oak
+    a = new(48, 32)
+    joins = [(20, 33), (10, 28, 42), (24, 38), (14, 31)]
+    grain = [(4, 4, 8), (36, 5, 7), (18, 9, 9), (3, 14, 8), (26, 15, 10), (38, 19, 7), (12, 20, 7),
+             (30, 21, 6), (16, 4, 5)]
+    yb = ttop(a, 0, 47, 2, [4, 4, 4, 4], joins, grain, D, 3)
+    for lx in (3, 40):
+        leg2(a, lx, yb, 31, 5, D)
+        R(a, lx, 29, lx + 4, 29, O)
+        R(a, lx + 1, 30, lx + 3, 30, ST(2))
+    apron2(a, 8, 39, yb, D)
+    # riveted iron straps over the top and down the face, warm dark grey (stone 1 to 3)
+    for x in (7, 35):
+        R(a, x, 2, x + 4, 25, O)
+        a[3:25, x + 1] = ST(3)
+        a[3:25, x + 2] = ST(2)
+        a[3:25, x + 3] = ST(1)
+        a[22, x + 1:x + 4] = ST(4)
+        for y in (5, 10, 15, 19):
+            a[y, x + 2] = ST(4)
+            a[y + 1, x + 2] = ST(1)
+        a[24, x + 2] = ST(4)
+    # a scorch mark and filings
+    R(a, 14, 17, 21, 19, D(2))
+    a[18, 15:20] = D(1)
+    a[7, 23:26] = D(2)
+    a[20, 40:42] = D(2)
+    # tongs laid across (splayed handles, a pivot rivet, closed jaws) and a mug
+    sprite(a, 13, 9, [
+        "OO..............",
+        "OLOOOOOOOOOOOOO.",
+        ".OLLLLLLLLLLLLLO",
+        "..OSSSSSSkSSSSSO",
+        ".OLSOOOOOOOOOOO.",
+        "OLOO............",
+        "OO..............",
+    ], {"O": O, "L": ST(3), "S": ST(2), "k": ST(4)})
+    put(a, 28, 4, MUG)
+    return a
+
+
+def hatter_table():
+    L = lambda s: H(s + 1)  # noqa: E731  the lightest oak
+    a = new(48, 32)
+    joins = [(18, 34), (9, 27, 41), (22, 37), (13, 30)]
+    grain = [(4, 4, 8), (28, 3, 9), (38, 5, 6), (3, 19, 9), (20, 20, 8), (34, 21, 10), (10, 21, 6)]
+    yb = ttop(a, 0, 47, 2, [4, 4, 4, 4], joins, grain, L, 3)
+    for lx in (3, 41):
+        leg2(a, lx, yb, 31, 4, L)
+    apron2(a, 8, 39, yb, L)
+    # the wine runner (cloth ramp) with a cream border line, woven dashes and a cream fringe
+    R(a, 7, 6, 40, 18, O)
+    R(a, 8, 7, 39, 17, CC(3))
+    R(a, 8, 7, 39, 7, CC(4))
+    R(a, 8, 17, 39, 17, CC(2))
+    R(a, 8, 8, 8, 16, CC(4))
+    R(a, 39, 8, 39, 16, CC(2))
+    for x in range(9, 39, 2):
+        a[9, x] = CL(3)
+        a[15, x] = CL(3)
+    for x in range(10, 38, 5):
+        a[12, x:x + 2] = CC(2)
+    for y in range(8, 17, 2):
+        for x0, x1 in ((4, 6), (41, 43)):
+            a[y, x0:x1 + 1] = CL(4) if y % 4 == 0 else CL(3)
+        a[y, 4] = CL(2)
+        a[y, 43] = CL(2)
+    # teapot: cream body, gold lid knob, a spout and a handle
+    sprite(a, 12, 9, [
+        "....OGO.....",
+        "...OcCCO....",
+        "OOOcccCCdO.O",
+        ".OcccCCCdOOO",
+        "..OCCCCCddO.",
+        "...OddddO...",
+        "....OOOO....",
+    ], {"O": O, "G": GD(4), "c": CL(4), "C": CL(3), "d": CL(2)})
+    # a ribbon reel with the ribbon trailing, and a pin cushion with pins
+    sprite(a, 25, 9, [
+        "OOOOO.....",
+        "OzZZzO....",
+        "OzyyzOOOOO",
+        "OzZZzyyyyO",
+        "OOOOOOOOO.",
+    ], {"O": O, "z": AZ(3), "Z": AZ(4), "y": AZ(2)})
+    sprite(a, 34, 8, [
+        "..g.s",
+        "s.OOO",
+        ".OCCCO",
+        "OCCDDO",
+        "ODDDDO",
+        ".OOOO.",
+    ], {"O": O, "g": GD(4), "s": ST(4), "C": CC(5), "D": CC(3)})
+    return a
+
+
+def young_table():
+    P = lambda s: TH(min(s + 1, 7))  # noqa: E731  plain pale pine
+    a = new(48, 32)
+    joins = [(21, 35), (11, 30), (25, 40), (15, 33)]
+    grain = [(4, 4, 7), (26, 5, 8), (3, 9, 6), (33, 9, 9), (5, 14, 9), (24, 15, 7), (36, 14, 6),
+             (8, 19, 8), (30, 20, 9)]
+    yb = ttop(a, 0, 47, 2, [4, 4, 4, 4], joins, grain, P, 3)
+    for lx in (3, 41):
+        leg2(a, lx, yb, 31, 4, P)
+    apron2(a, 8, 39, yb, P)
+    # scuffs, a cup ring and a gouge, by hand
+    for x0, y, ln in ((14, 6, 4), (36, 4, 5), (7, 12, 3), (40, 10, 4), (17, 17, 5), (4, 20, 3)):
+        a[y, x0:x0 + ln] = P(2)
+    a[18, 33:35] = P(2)
+    sprite(a, 31, 16, [".PP.", "P..P", ".PP."], {"P": P(2)})
+    # a bowl and spoon, a cup, a child's drawing and crumbs
+    put(a, 6, 7, BOWL2)
+    a[9, 15:18] = O
+    a[8, 17:20] = TH(6)
+    a[7, 19] = O
+    put(a, 24, 8, MUG)
+    sprite(a, 33, 6, [
+        "OOOOOOOOOO.",
+        "OcccccccCcO",
+        "OcgGcccffcO",
+        "OcGGcdAfccO",
+        "OccgccAAccO",
+        "OcZZZZZZZcO",
+        "OCCCCCCCCCO",
+        ".OOOOOOOOOO",
+    ], {"O": O, "c": CL(4), "C": CL(3), "d": FR(3), "g": GD(4), "G": GD(3), "f": FR(3), "A": AZ(3),
+        "Z": SG(3)})
+    for x, y in ((20, 14), (22, 15), (13, 17), (27, 19), (44, 14), (10, 20)):
+        a[y, x] = CL(3)
+    a[16, 38] = CL(2)
+    return a
+
+
+def rag_runner():
+    a = new(48, 32)
+    cols = [(CC(2), CC(3), CC(4)), (CL(3), CL(4), CL(4)), (CC(2), CC(3), CC(4)),
+            (SG(2), SG(3), SG(4)), (CC(2), CC(3), CC(4)), (CL(3), CL(4), CL(4))]
+    body = np.zeros((32, 48), bool)
+    for y in range(4, 28):
+        for x in range(4, 44):
+            dx = max(11 - x, x - 36, 0)  # a rounded rectangle, corner radius 7
+            dy = max(11 - y, y - 20, 0)
+            if dx * dx + dy * dy <= 7.5 ** 2:
+                body[y, x] = True
+    for y in range(32):
+        for x in range(48):
+            if body[y, x]:
+                band, c = divmod(x - 4, 4)
+                dark, mid, lit = cols[band % len(cols)]
+                a[y, x] = mid
+                p = (y + c * 3 + band * 2) % 7  # short rag dashes along each stripe, a hand set rhythm
+                if p in (0, 1):
+                    a[y, x] = dark
+                elif p == 4 and c % 2 == 0:
+                    a[y, x] = lit
+    inner = body & ~(np.roll(body, 1, 0) & np.roll(body, -1, 0) & np.roll(body, 1, 1) & np.roll(body, -1, 1))
+    a[inner] = CC(1)  # a dark binding all round
+    body2 = body & ~inner
+    edge = inner | (np.roll(body, 1, 0) & ~body) | (np.roll(body, -1, 0) & ~body) | \
+        (np.roll(body, 1, 1) & ~body) | (np.roll(body, -1, 1) & ~body)
+    a[edge & ~body] = O
+    a[inner] = CC(1)
+    for y in range(10, 22, 2):  # fringe on the short ends
+        a[y, 1:4] = CL(3)
+        a[y, 0] = CL(2)
+        a[y, 44:47] = CL(3)
+        a[y, 47] = CL(2)
+    return a
+
+
 FUNCS = {"forge-hearth": forge_hearth, "work-stove": work_stove, "inglenook": inglenook,
          "carved-hearth": carved_hearth, "cook-hearth": cook_hearth, "round-stove": round_stove,
          "cook-range": cook_range, "box-bed": box_bed,
@@ -1329,15 +1639,525 @@ FUNCS = {"forge-hearth": forge_hearth, "work-stove": work_stove, "inglenook": in
          "settle": settle, "kitchen-table": kitchen_table, "trestle-table": trestle_table,
          "turned-chair": turned_chair, "staging-bench-0": lambda: staging_bench(0),
          "staging-bench-1": lambda: staging_bench(1), "window-seat": window_seat,
-         "floor-cushion": floor_cushion}
+         "floor-cushion": floor_cushion, "settle-2": settle2, "kitchen-bench-5": kitchen_bench5,
+         "smithy-table": smithy_table, "hatter-table": hatter_table, "young-table": young_table,
+         "rag-runner": rag_runner}
 P3B1 = ["forge-hearth", "work-stove", "inglenook", "carved-hearth", "cook-hearth", "round-stove", "cook-range",
         "box-bed"]
+P3F3 = ["settle-2", "kitchen-bench-5", "smithy-table", "hatter-table", "young-table", "rag-runner"]
+
+
+# P3e and P3f1 recoloured the PNGs by hand after these functions were written: the iron went warm dark grey
+# (silver 0 to 2 became stone 1 to 3) and the firebox soot warm near-black (stone 0 became timber 0). P3f5a
+# folds both into the output, so a regenerated piece matches the source PNGs.
+IRONED = {"forge-hearth", "work-stove", "inglenook", "cook-hearth", "round-stove", "cook-range"}
+SOOTED = {"forge-hearth", "inglenook", "carved-hearth", "cook-hearth"}
+
+
+def recolour(n, a):
+    a = a.copy()
+    if n in SOOTED:
+        keep = a[43, 29] if n == "carved-hearth" else None  # one log end P3f1 left in stone 0
+        a[a == ST(0)] = px.INDEX_OF[("timber", 0)]
+        if keep is not None:
+            a[43, 29] = keep
+    if n in IRONED:
+        for k in (2, 1, 0):
+            a[a == I("silver", k)] = ST(k + 1)
+    return a
+
+
+# ---------------------------------------------------------------- P3f5b: the hand draw round (note 136)
+# Thirteen pieces get their texture marks placed one by one from the lists below, on the P3f5a pictures as
+# committed (`HAND_BASE`, read with `git show`, so a rerun gives the same result and the hand edited pixels of
+# P3e stay). Ops are hand_household's (`fill`, `row`, `p`, `line`, `m`) and these, coordinates in picture pixels,
+# tokens as in px (`R3` brick 3, `K2` stone 2, `H4` oak 4, `u0` void, `..` leaves the pixel):
+#   brk TOK X0 X1 Y H W..  one course of bricks or stones, rows Y to Y+H-1, columns X0 to X1: a mortar row, a lit
+#                          row, then body; each brick W wide (`l` a lighter brick, none on stone; `d` duller), its joint down the right
+#                          column. TOK is the body tone; only pixels already of its ramp are touched.
+#   ro X Y TOKS            a row of marks over pixels of the same ramp only (soot, chips, cracks)
+#   col X Y TOKS           a column of pixels going down from Y
+#   colr X Y T N T N ..    a column in runs of token T for N rows
+#   swap X0 Y0 X1 Y1 A B   the box's pixels of token A to token B
+#   hl X0 X1 Y TOK / vl X Y0 Y1 TOK   a joint line over timber or void pixels only
+#   alt Y0 Y1 X0 X1 TOKS   one token a row down the box on oak pixels of steps 4 and 5 (a worn leg)
+HAND_BASE = "7fffdc45"  # HEAD at the start of P3f5b
+
+
+def base_pic(name):
+    import tempfile
+    rel = os.path.relpath(os.path.join(HERE, name + ".png"), ROOT)
+    with tempfile.NamedTemporaryFile(suffix=".png") as f:
+        f.write(subprocess.run(["git", "show", f"{HAND_BASE}:{rel}"], cwd=ROOT, check=True,
+                               capture_output=True).stdout)
+        f.flush()
+        return np.array(px.read_indexed(f.name))
+
+
+def hand_pic(name):
+    import hand_household as hh
+
+    class SPic(hh.Pic):
+        def ramp_at(self, x, y):
+            return self.rs(x, y)[0]
+
+        def op_brk(self, tok, x0, x1, y, h, *widths):
+            ramp, mid = hh.RAMP[tok[0]], int(tok[1])
+            x0, x1, y, h = int(x0), int(x1), int(y), int(h)
+            stone = ramp == "stone"
+            x = x0
+            for wd in widths:
+                w, mark = int(wd.rstrip("dl")), wd.lstrip("0123456789")
+                body = mid + (1 if mark == "l" and not stone else 0)
+                lit = mid if mark == "d" else mid + 1
+                for dx in range(w):
+                    xx = x + dx
+                    if xx > x1:
+                        break
+                    for dy in range(h):
+                        yy = y + dy
+                        if not (0 <= yy < self.h and 0 <= xx < self.w) or self.rs(xx, yy)[0] != ramp:
+                            continue
+                        if dy == 0:
+                            s = mid - 1
+                        elif dx == w - 1 and dy >= (2 if stone else 1):
+                            s = mid - 1
+                        elif dy == 1:
+                            s = lit
+                        else:
+                            s = body
+                        self.set(xx, yy, ramp, s)
+                x += w
+
+        def op_ro(self, x, y, toks):
+            for k in range(0, len(toks), 2):
+                xx, yy = int(x) + k // 2, int(y)
+                if self.rs(xx, yy)[0] == hh.RAMP[toks[k]]:
+                    self.put(xx, yy, toks[k:k + 2])
+
+        def op_col(self, x, y, toks):
+            for k in range(0, len(toks), 2):
+                self.put(int(x), int(y) + k // 2, toks[k:k + 2])
+
+        def op_colr(self, x, y, *runs):
+            y = int(y)
+            for t, n in zip(runs[::2], runs[1::2]):
+                for _ in range(int(n)):
+                    self.put(int(x), y, t)
+                    y += 1
+
+        def op_swap(self, x0, y0, x1, y1, a, b):
+            for yy in range(int(y0), int(y1) + 1):
+                for xx in range(int(x0), int(x1) + 1):
+                    r, s = self.rs(xx, yy)
+                    if r is not None and (px.LETTER[r] + str(s)) == a:
+                        self.put(xx, yy, b)
+
+        def _over(self, xx, yy, tok):
+            if self.rs(xx, yy)[0] in ("timber", "void"):
+                self.put(xx, yy, tok)
+
+        def op_hl(self, x0, x1, y, tok):
+            for xx in range(int(x0), int(x1) + 1):
+                self._over(xx, int(y), tok)
+
+        def op_vl(self, x, y0, y1, tok):
+            for yy in range(int(y0), int(y1) + 1):
+                self._over(int(x), yy, tok)
+
+        def op_alt(self, y0, y1, x0, x1, toks):
+            for k, yy in enumerate(range(int(y0), int(y1) + 1)):
+                for xx in range(int(x0), int(x1) + 1):
+                    r, s = self.rs(xx, yy)
+                    if r == "siding" and s in (4, 5):
+                        self.put(xx, yy, toks[2 * k:2 * k + 2])
+
+    pic = SPic(base_pic(name))
+    pic.run(HAND[name])
+    return pic.a
+
+
+
+# forge hearth: sooty chimney courses of uneven bricks, soot dabs of 1 to 3 pixels, jambs of their own courses
+FORGE_HEARTH = """
+brk R2 15 51 0 4 7 5l 8 6d 4 9l 6
+brk R2 15 51 4 5 3 9 6l 7 5d 8 8
+brk R2 15 51 9 5 8d 6 4l 9 5 7 7
+ro 17 2 R0R0
+ro 20 3 R0
+ro 33 2 R0R0R0
+ro 47 3 R0R0
+ro 27 6 R0R0
+ro 44 7 R0
+ro 21 7 R0R0R0
+ro 38 8 R0R0
+ro 40 12 R0R0
+ro 31 11 R0
+ro 17 13 R0
+brk R3 6 12 20 4 4 5
+brk R3 6 12 24 5 6 3
+brk R3 6 12 29 4 3 5
+brk R3 6 12 33 4 5 4d
+brk R3 6 12 37 3 4l 5
+brk R3 6 12 40 5 3 6
+brk R3 51 58 20 5 5 6
+brk R3 51 58 25 4 3l 7
+brk R3 51 58 29 4 6d 4
+brk R3 51 58 33 5 4 6
+brk R3 51 58 38 3 7 3
+brk R3 51 58 41 4 2 8
+ro 9 22 R2
+ro 55 23 R2R2
+ro 8 31 R2
+ro 54 41 R2R2R2
+hl 17 26 30 M1
+hl 29 40 30 M1
+hl 17 21 34 M1
+hl 24 45 34 M1
+hl 17 30 38 M1
+hl 33 44 38 M1
+vl 20 31 33 M1
+vl 41 31 33 M1
+vl 25 35 37 M1
+vl 43 35 37 M1
+vl 19 39 41 M1
+"""
+
+# inglenook: the band and jambs in courses of their own heights and block widths; the back joints by hand
+INGLENOOK = """
+brk K3 1 46 0 3 9 7l 6 11d 8 5
+brk K3 1 46 3 5 5 10 7d 6 9l 8 12
+brk K3 1 46 8 4 12 6 8l 5 9 7d 8
+fill 1 11 46 11 K2
+brk K3 1 7 18 4 4 5
+brk K3 1 7 22 5 6 2
+brk K3 1 7 27 3 3 6
+brk K3 1 7 30 5 5 3d
+brk K3 1 7 35 4 2 7l
+brk K3 1 7 39 4 6 3
+brk K3 1 7 43 2 7
+brk K3 40 46 18 4 3 5
+brk K3 40 46 32 4 5 3
+brk K3 40 46 36 5 2 6
+brk K3 40 46 41 4 4 4
+swap 12 30 34 36 u0 M0
+hl 13 21 32 u0
+hl 25 31 32 u0
+hl 14 24 35 u0
+hl 27 34 35 u0
+vl 19 33 34 u0
+vl 30 33 34 u0
+vl 16 30 31 u0
+"""
+
+# carved hearth: two vines of their own, the paddle tail with scales placed unevenly, jambs of uneven courses
+CARVED_HEARTH = """
+swap 7 5 27 11 H1 H3
+swap 7 5 27 11 H5 H3
+swap 7 5 27 11 H6 H3
+swap 7 5 27 11 H2 H3
+swap 50 5 72 11 H1 H3
+swap 50 5 72 11 H5 H3
+swap 50 5 72 11 H6 H3
+swap 50 5 72 11 H2 H3
+row 11 5 H6
+row 10 6 H5H6H5
+row 11 7 H6
+row 21 5 H6H6
+row 20 6 H5H6H6H5
+row 21 7 H6H6
+row 7 7 H5
+row 27 7 H6
+row 7 8 H5H5H5H5H5H5H5H5H5H5H5H5H5H5H5H5H5H5H5H5H5
+row 8 9 H1
+row 13 9 H1H1
+row 16 9 H5H6H5
+row 17 10 H6
+row 18 10 H1
+row 19 9 H1
+row 24 9 H1H5H6
+row 26 10 H1
+row 62 5 H6
+row 62 6 H5H6H5
+row 63 7 H6
+row 52 7 H5H6H5
+row 53 5 H6
+row 53 6 H5H6H5
+row 70 7 H6
+row 69 8 H5H6H5
+row 50 9 H5H5H5H5H5H5H5
+row 51 10 H1
+row 57 8 H5H5H5H5
+row 61 7 H5H5H5H5
+row 65 8 H5H5H5H5
+row 69 9 H5H5H5H5
+row 58 9 H5H6
+row 59 10 H1
+row 66 9 H5H6H5
+row 67 10 H1
+row 72 7 H6
+row 55 10 H1
+swap 31 6 47 9 H3 H5
+row 34 6 H3
+row 39 6 H3
+row 43 6 H3
+row 36 7 H3
+row 41 7 H3
+row 33 8 H3
+row 38 8 H3
+row 42 8 H3
+row 45 8 H3
+row 35 9 H3
+row 40 9 H3
+row 44 9 H3
+brk K3 1 16 15 4 9 7
+brk K3 1 16 19 5 4 8 6
+brk K3 1 16 24 4 10 8
+brk K3 1 16 28 5 6 5 7
+brk K3 1 16 33 3 3 9 6
+brk K3 1 16 36 5 8 10
+brk K3 1 16 41 4 5 5 8
+brk K3 63 78 15 3 8 8
+brk K3 63 78 18 5 5 6 5
+brk K3 63 78 23 4 11 7
+brk K3 63 78 27 4 3 7 8
+brk K3 63 78 31 5 9 9
+brk K3 63 78 36 3 6 5 7
+brk K3 63 78 39 6 4 9 5
+swap 24 29 56 38 u0 M0
+hl 24 36 29 u0
+hl 40 56 29 u0
+hl 24 31 34 u0
+hl 34 50 34 u0
+hl 53 56 34 u0
+vl 33 30 33 u0
+vl 46 30 33 u0
+vl 53 30 32 u0
+vl 28 35 38 u0
+vl 40 35 38 u0
+vl 50 35 38 u0
+"""
+
+# cook hearth: stack, mantel band and the two narrow jambs in courses of their own
+COOK_HEARTH = """
+brk K3 11 21 -1 4 6 7
+brk K3 11 21 3 3 3 9
+brk K3 11 21 6 3 8 5
+brk K3 2 29 8 4 9 7l 8 6d
+brk K3 2 29 12 3 6 8 5l 11
+fill 2 14 29 14 K2
+brk K3 2 4 18 5 2 4
+brk K3 2 4 23 4 4
+brk K3 2 4 27 5 3 3
+brk K3 2 4 32 4 4
+brk K3 2 4 36 4 2 4
+brk K3 2 4 40 5 3 3
+brk K3 27 29 18 4 3
+brk K3 27 29 22 5 2 3
+brk K3 27 29 27 4 3
+brk K3 27 29 31 5 2 3
+brk K3 27 29 36 4 3
+brk K3 27 29 40 5 1 4
+swap 9 32 22 38 u0 M0
+vl 11 32 34 u0
+vl 17 32 33 u0
+vl 20 34 34 u0
+hl 9 14 35 u0
+hl 17 22 35 u0
+vl 14 36 38 u0
+vl 19 36 37 u0
+"""
+
+# cook range: the brick surround in uneven courses, the two jamb columns by hand, the pan hooks each its own
+COOK_RANGE = """
+brk R3 2 30 0 4 5 7 6 4l 8d 5
+brk R3 2 30 7 5 7 4d 9 6 5 4l
+brk R3 2 30 12 4 4 8 5l 6 9
+brk R3 2 30 16 4 9 5l 7 6 4
+col 2 20 R2R4R3R3R3R2R4R3R2R4R3R3R3R3R2R4R3R3R2R4R3R3R3R2R4R3R3
+col 29 20 R2R4R3R3R2R4R3R2R4R3R3R3R3R2R4R3R3R3R2R4R3R3R2R4R3R3R3
+row 16 9 K1
+row 24 8 K1
+row 7 9 K2
+"""
+
+# work stove: the rivets scattered, the right iron a lid of its own with a knob
+WORK_STOVE = """
+p 30 22 stone 1
+p 38 22 stone 1
+p 9 36 stone 1
+p 21 21 stone 3
+p 37 23 stone 3
+p 10 29 stone 3
+p 14 36 stone 3
+p 28 37 stone 3
+row 9 12 K1K2
+row 34 9 H0H0
+row 32 10 H0H0K3K2H0H0
+row 32 11 H0K2K2K1K2u0H0
+row 32 12 H0K2K1K1u0u0H0
+row 31 13 H0K2K1K1K2K1K1H0H0H0H0
+row 31 14 H0K1K1K2K1K1K1H0K2u0H0
+"""
+
+# round stove: rivets scattered, the shaded side broken up by hand, chips and a crack in the stone slab
+ROUND_STOVE = """
+p 21 21 stone 1
+p 8 26 stone 1
+p 23 26 stone 1
+p 9 31 stone 1
+p 22 31 void 0
+p 7 25 stone 3
+p 11 30 stone 3
+p 22 22 stone 3
+p 24 29 stone 3
+p 22 27 void 0
+p 21 30 void 0
+p 21 29 stone 1
+p 19 33 stone 1
+p 18 34 void 0
+p 14 35 stone 1
+p 10 34 stone 2
+p 8 32 stone 2
+row 6 43 K2K3K3K2K3
+row 21 44 K2K2K3K2
+row 14 41 K4K3
+row 24 41 K3K4
+row 3 42 K2
+row 27 43 K2K2
+row 17 45 K2K2
+p 9 40 stone 4
+p 20 42 stone 4
+p 23 44 stone 2
+p 12 43 stone 4
+"""
+
+# box bed: the curtain folds drift down each column, drawer panels each their own
+BOX_BED = """
+colr 17 10 c3 6 c4 4 c3 7 c4 3 c3 2
+colr 18 10 c4 8 c3 3 c4 6 c3 5
+colr 19 10 c2 5 c3 3 c2 9 c3 2 c2 3
+colr 20 10 c3 9 c4 4 c3 9
+colr 21 10 c4 6 c3 4 c4 7 c3 5
+colr 22 10 c2 12 c3 3 c2 7
+colr 23 10 c3 4 c2 3 c3 15
+colr 24 10 c4 10 c3 3 c4 9
+colr 25 10 c2 7 c3 2 c2 13
+row 17 32 c3c2c3c4c2c2
+row 5 41 H5H6H6H6H5H6H6H6H6
+row 5 42 H4H3g3g2H3H3H3H4H4
+row 5 43 H4H3H3H3H3H3H4H3H4
+row 5 44 H2H2H2H1H2H2H2H2H2
+row 19 41 H6H6H5H6H6H6H6H6H6
+row 19 42 H4H3H3H3H3g3g2H4H4
+row 19 43 H4H3H3H4H3H3H3H3H4
+row 19 44 H2H2H2H2H2H2H2H1H2
+"""
+
+# window seat: tufts placed by hand, the throw woven by hand, the three drawer fronts each their own
+WINDOW_SEAT = """
+swap 1 10 19 12 c5 c3
+swap 1 10 19 12 c1 c3
+swap 1 10 19 12 c2 c3
+row 4 9 c5
+row 4 10 c1
+row 4 11 c2
+row 11 10 c5
+row 11 11 c1
+row 11 12 c2
+row 17 9 c5
+row 17 10 c1
+row 17 11 c2
+row 20 6 b3b2b3b3b3b2b2b3b3b3
+row 20 7 b3b3b2b3b3b3b2b3b2b3
+row 20 8 b2b3b3b3b2b3b3b3b3b2
+row 20 9 b3b3b2b3b3b2b3b3b2b2
+row 20 10 b3m4b3b3m4b3b3m4b2b3
+row 20 11 b2b3b2m4b3b2b3b3m4b2
+row 24 12 H0
+row 21 12 m4
+row 23 12 m4
+row 27 12 m4
+row 29 12 m4
+row 19 13 m4b2b2m4b2m4b2b2m4b2m4b2
+row 4 22 H5H6H6H6H6H6
+row 4 23 H5H3H3H3H3H4
+row 4 24 H5H3g3g2H3H4
+row 4 25 H5H3H3H3H3H4
+row 4 26 H5H3H3H3H3H4
+row 4 27 H5H4H4H4H4H4
+row 13 22 H5H6H5H6H6H6
+row 13 23 H5H3H4H3H3H4
+row 13 24 H5H3H3g3g2H4
+row 13 25 H5H3H3H4H3H4
+row 13 26 H5H3H3H3H3H4
+row 13 27 H5H4H4H3H4H4
+row 22 22 H5H6H6H6H5H6
+row 22 23 H5H3H3H3H4H4
+row 22 24 H5H3H3H3g3g2
+row 22 25 H5H3H3H3H3H4
+row 22 26 H5H3H4H3H3H4
+row 22 27 H5H4H4H4H3H4
+"""
+
+SKETCH_DESK = """
+alt 19 31 20 23 H5H4H4H5H5H4H5H4H4H5H4H4H5
+"""
+
+STAGING_0 = """
+row 4 22 H5H5H5
+row 12 22 H5H5
+row 19 22 H5H5H5H5
+row 27 22 H5H5
+row 7 23 H2H2H2
+row 15 23 H2H2H2H2
+row 24 23 H2H2
+row 3 27 H4
+row 12 28 H5H5H5
+row 24 28 H5H5
+row 10 29 H1H1
+row 20 29 H1H1H1
+row 29 28 H3
+"""
+
+STAGING_1 = """
+row 2 22 H5H5
+row 9 22 H5H5H5H5
+row 17 22 H5H5
+row 25 22 H5H5H5
+row 5 23 H2H2
+row 12 23 H2H2H2
+row 21 23 H2H2H2H2
+row 28 23 H2
+row 4 26 H3
+row 14 28 H5H5
+row 26 28 H5H5H5
+row 13 29 H1H1H1
+row 22 29 H1H1
+row 29 27 H3
+"""
+
+# floor cushion: hand placed creases running from the tuft
+FLOOR_CUSHION = """
+p 5 8 cloth 2
+p 6 9 cloth 2
+p 12 6 cloth 2
+"""
+
+HAND = {"floor-cushion": FLOOR_CUSHION, "forge-hearth": FORGE_HEARTH, "work-stove": WORK_STOVE, "inglenook": INGLENOOK,
+        "carved-hearth": CARVED_HEARTH, "cook-hearth": COOK_HEARTH, "round-stove": ROUND_STOVE,
+        "cook-range": COOK_RANGE, "box-bed": BOX_BED, "sketch-desk": SKETCH_DESK,
+        "staging-bench-0": STAGING_0, "staging-bench-1": STAGING_1, "window-seat": WINDOW_SEAT}
 
 
 def main():
-    names = [n for n in sys.argv[1:] if not n.startswith("--")] or [n for n in FUNCS if n not in P3B1]
+    names = [n for n in sys.argv[1:] if not n.startswith("--")] or (
+        list(HAND) if "--hand" in sys.argv else [n for n in FUNCS if n not in P3B1 and n not in P3F3])
     for n in names:
-        px.write_indexed(FUNCS[n](), os.path.join(HERE, n + ".png"))
+        if "--hand" in sys.argv:
+            px.write_indexed(hand_pic(n), os.path.join(HERE, n + ".png"))
+        else:
+            px.write_indexed(recolour(n, FUNCS[n]()), os.path.join(HERE, n + ".png"))
     print("wrote", ", ".join(names))
 
 

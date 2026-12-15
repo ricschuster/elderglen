@@ -982,3 +982,234 @@ game at 2x, a human and a Brimmer on the ground shadow in the retired parlour).
     island (a stall) and the counter-piece tables in the smithy, stockroom and young kitchen still want a 3 by 2
     table (first round). The hatter workroom rug lies in the aisle between the bench and the hat table; kept, it is
     the work floor.
+
+### P3f new pieces and hand draw round (owner rulings 2026-12-15)
+
+1. **East-facing seats are flipped pictures**, the rule note 130 set for player furniture (turn 3 is turn 1
+   flipped): a built-in gets an optional `flipX`, so the side view armchair and chair can face east. No new
+   seat pictures. (Coordinator's call, following the approved player furniture rule.)
+2. **3 by 2 tables, one per house** (owner; considered: one shared table, and Stardew's shared catalogue,
+   from memory, not checked): the smithy, the hatter kitchen and the young burrow kitchen each get their own
+   48x32 table in their house's own style (rule 3). The store stockroom packing table reuses the smithy table.
+3. **Fifth rug: a new shape** (owner; considered: a wine recolour, and Stardew's many distinct rugs, from
+   memory, not checked): a striped rag runner in wine and cream that fits the existing rug cells. It breaks
+   the store and inn repeats by shape as well as colour.
+4. **A 2 wide settle** (32x32, a high backed bench for two) replaces the single settle at the inn inglenook,
+   and **a 5 wide bench** (80x16) replaces the diner bench and toy crate at the inn kitchen table.
+5. **Hearth firebox soot** is warm near-black (stone 0 out, the iron's warm dark grey or darker in), on the
+   forge hearth, inglenook, cook hearth and carved hearth. Colour only, no shape pass.
+6. **Sparse rooms** (smithy bedroom, sawmill hall middle, retired parlour) wait for a map change; not P3f.
+
+Packages, one agent at a time: **P3f1** the `flipX` built-in flag and the soot recolour; **P3f2** seed the
+six new pieces (settle, bench, three tables, runner); **P3f3** their shape pass; **P3f4** placement in all
+eight houses (east seats, new pieces) with an independent look; **P3f5** the hand draw round on the 21
+signature pieces and the six new ones (shape check, independent reviewer, fixes, hand placed marks); then
+the owner's look.
+
+### Built: P3f1 (2026-12-15)
+
+- **`flipX` for built-ins:** a fifth tuple element, `1` for mirrored (`["armchair-1", 5, 7, 0, 1]`), typed
+  `[string, number, number, number?, number?]` in `src/core/interior-rooms.ts`. A tuple suits the loader best: every
+  existing four element entry stays valid, the picture name stays a plain sheet key (the tests look names up in the
+  sheet), and nothing needs parsing. The mirror is drawn in `src/scenes/art-interiors.ts` inside the picture's own
+  footprint (translate by the picture width, scale -1), so the tile x stays the left edge; collision, sort order and
+  fixture cover read only the picture's size and are unchanged. No existing built-in is flipped; placement is P3f4.
+- **Soot:** the firebox fill (stone 0) of the forge hearth, inglenook, cook hearth and carved hearth is now timber 0
+  (warm near-black, 35 10 9 in the home palette), colour only. Judgement call: the iron's stone 1 was tried first and
+  merged with the pot and crane (iron is stone 1 to 3), so the soot went darker than the iron; void 0 would have
+  erased the brick mortar lines, timber 0 keeps them faintly. Specks of stone 0 in the forge chimney brick, outside the
+  firebox, stay. Sheets re-exported: only those four cells differ. Review: `art-source/build/review/p3f1-soot.png`.
+
+### Built: P3f2 (2026-12-15)
+
+Six new Brimmer pieces seeded (structure pass only; the shape pass is P3f3), in
+`art-source/interiors/brimmer/seed_signature.py` (the six are in `PIECES`, not in `SHAPED`):
+
+- `settle-2` 32x32: high panelled oak back, arms at both ends, a wine seat cushion seen from above.
+- `kitchen-bench-5` 80x16: a plain scrubbed bench, three legs, lit near edge.
+- `smithy-table` 48x32: the darkest oak, thick top, riveted iron straps, a deep apron, thick legs, tongs and a mug.
+- `hatter-table` 48x32: the lightest oak, a wine runner with cream fringe, a teapot, a ribbon and pins.
+- `young-table` 48x32: plain pale pine (the `thatch` ramp), scuffs, a bowl, a cup, a child's drawing, crumbs.
+- `rag-runner` 48x32: a rounded rectangle of wine, cream and one muted sage band in woven stripes, fringed
+  short ends (the other rugs are ovals).
+
+Packing: `export.py` `SIGNATURE` gains `settle-2` in 32x32, four pieces in 48x32 and a new 80x16 sheet
+(`interior-brimmer-80x16`, added to the sheet list in `tests/interior-brimmer.test.ts`). Names are appended at
+each sheet's end; a cell by cell compare against `HEAD` found no changed old cell. The exporter reformats
+untouched JSON manifests, so those were reverted. Judgement calls: wine is the `cloth` ramp (the palette has no
+`wine` ramp); `seed_signature.py` now seeds only missing PNGs without `--force`; the review image
+(`review_p3f2.py`) uses the shaped `turned-chair` as the 16x32 chair. Nothing is placed in a map (P3f4).
+
+### Built: P3f3 (2026-12-15)
+
+Shape pass on the six P3f2 seeds, added to `art-source/interiors/brimmer/hand_signature.py` (hand placed boxes,
+rows and small sprite maps, no scatter, no random numbers), judged at 8x and in a 2x view, one round. Sizes kept.
+The six PNGs are the source now: `SHAPED` in `seed_signature.py` holds them. Sheets re-exported; only those six
+cells changed (checked cell by cell against `HEAD`), reformatted JSON manifests reverted. Review:
+`art-source/build/review/p3f3-before-after.png` (`review_p3f3.py`), before and after, each table beside the
+turned chair and a human. Nothing is placed in a map (P3f4).
+
+- **Tables:** the top is the main mass now (24 of 32 rows: lengthwise planks with seams, butt joins and grain, a
+  lit near edge, a short dark apron, six rows of leg), as the P3b2 tables. One shared top helper takes a ramp, so
+  the three differ by wood: **smithy** the darkest oak with two riveted iron straps (stone 1 to 3) running over
+  the top and down the face, iron capped feet, a scorch mark, tongs and a mug; **hatter** the lightest oak with
+  the wine runner (cloth ramp, cream border dashes, woven dashes, cream fringe), a teapot, a ribbon reel with
+  its ribbon and a pin cushion with pins; **young** pale pine (`thatch` ramp) with scuffs, a cup ring, a bowl and
+  spoon, a cup, a child's drawing (sun, house, grass) and crumbs.
+- **settle-2:** a high panelled back (two panels, a centre stile, a top rail with a small capping), arms at both
+  ends, two plump wine cushions on a plank seat with a lit front edge, a front panel with two sunk panels and
+  feet; it shares the panel, arm and foot drawing of `settle` so they read as one family.
+- **kitchen-bench-5:** a seat three planks deep with seams and butt joins, a worn spot in the middle, a lit near
+  edge and three short legs.
+- **rag-runner:** the rounded body and fringed ends kept; the teal band is a soft sage, each stripe has short
+  vertical rag dashes (dark and light) on a fixed rhythm, and a dark wine binding runs inside the outline.
+- **Judgement calls:** the iron is warm dark grey, not navy; the smithy hammer head idea was dropped (tongs and
+  mug only) to keep the top readable; the teapot is cream on the wine runner, which is low contrast at 1x but
+  reads as a pot in the 2x view.
+
+### Built: P3f4 (2026-12-15)
+
+Placement of the P3f pieces and the flipped seats in the eight Brimmer houses, `maps.<id>.builtins` in
+`src/content/interior-rooms.json` only. Markers, exits, gates and fixture cells unmoved; no uncovered fixture cell in
+any map. Review: `art-source/build/review/p3f4-review.png` (`brimmer/review_p3f4.py`, before at `6be88ab9`, after the
+working tree, 2x in game, a human and a Brimmer in the retired parlour); `review_v2.py` now draws the flip flag.
+
+- **Placed, per house:**
+  - **Store:** the stockroom packing table is `smithy-table` with a flipped side chair at its west end and a side
+    chair at its east end; Fitch's rug is the `rag-runner` (store rugs now runner, green, blue).
+  - **Smithy:** `smithy-table` in the kitchen with a flipped side chair west and a side chair east; the west hearth
+    armchair is the flipped side view, so both armchairs face across the rug.
+  - **Hatter:** `hatter-table` in the kitchen in place of the island, a side chair at each end, the west one flipped.
+  - **Inn:** `settle-2` west of the inglenook rug; `kitchen-bench-5` on the kitchen table's north side, a plant at
+    each end of the bench; the west table chair flipped; the toy crate moved to Pim's room beside his rug (rug one
+    cell west); the Hattie and Podge bedroom has the `rag-runner` (it repeated the guest rooms' blue).
+  - **Sawmill:** the hearth group is a flipped armchair west of the braided rug, the small back chair on the rug
+    facing the fire and the side armchair east (the second back armchair is gone, three seats for three people);
+    the plant stands at the west jamb against the wall; the trestle end chairs are side chairs, the west one flipped.
+  - **Gardener:** the west kitchen chair is the flipped side view, facing the round table.
+  - **Retired:** the west armchair of the round stove ring is flipped, so west and east face the stove; the sunroom
+    armchair is flipped and faces the turned chair (a pair talking over the rug).
+  - **Young:** `young-table` in the kitchen, a side chair at each end, the west one flipped.
+- **Findings, ranked (first look):** (1) the sawmill trestle chairs, moved to the table's north side as front views,
+  left four chair fixture cells uncovered; (2) removing the inn toy crate left one fixture cell (32, 21) uncovered;
+  (3) the sunroom armchair moved one cell west left its fixture cell uncovered.
+- **Fixed:** (1) side chairs back at the trestle ends; (2) a second plant at the bench's east end, matching the west
+  one; (3) the sunroom armchair back on its cell, flipped. Second look: every flipped seat faces its group, the new
+  tables read as tables, no overlap or floating piece, and no two rooms of one house seen together share a rug.
+- **Left, and why:** the sunroom pair sits knee to knee (two fixture cells side by side; there is no side table
+  piece to put between them). The sawmill's own `turned-chair` is no longer placed (it has no side view). The
+  retired ring's south armchair still sits beside the rug, not on it (its fixture cell). The settle faces south
+  beside the inglenook rug, as there is no side view settle. The sparse rooms wait for a map change (ruling 6).
+
+### Built: P3f5a (2026-12-15)
+
+An independent review of the 27 Brimmer signature pieces, then fixes in `hand_signature.py`, two rounds, each piece
+regenerated on its own (`hand_signature.py NAME`; `SHAPED` is untouched). Judged at 8x, 2x and 1x, against the H2 to
+H5 household pieces (`dresser`, `bookcase-0`, `pantry-shelf-0`) and in game at 2x (smithy, sawmill, retired burrow).
+Review: `art-source/build/review/p3f5a-pieces.png` (every piece at 4x with a human and a Brimmer on the ground
+shadow) and `p3f5a-before-after.png` (`brimmer/review_p3f5a.py`, `--before`, against `f1362599`). Sheets
+re-exported: only the six fixed cells changed (checked cell by cell against `HEAD`), reformatted manifests reverted.
+
+- **Found first:** `hand_signature.py` no longer drew the source PNGs. P3e recoloured the iron by hand (silver 0 to 2
+  became stone 1 to 3) and P3f1 the firebox soot (stone 0 became timber 0), so regenerating any hearth or stove
+  turned the iron navy. A `recolour` step in `main` now folds both into the output (`IRONED`, `SOOTED`; one carved
+  hearth log end P3f1 left in stone 0 is kept); with it the old code rebuilds every iron and soot PNG except the few
+  P3e hand pixels (inglenook 13, cook hearth 3, the carved hearth tail), and those pieces were not regenerated.
+- **Findings, ranked:**
+  1. **carved-hearth:** the sawmill's signature frieze read as scattered cream blobs at 1x and the beaver tail as a
+     brick patch. Fixed: a running vine either side (a wave of stem with a leaf above at each crest and below at
+     each trough, carved: lit top left, shadow under) and the tail as a paddle boss on a stalk, a step lighter than
+     the panel, with its scale marks.
+  2. **box-bed:** the grey wool quilt with rows of dots read as gravel and the dark back panel as a hole. Fixed: a
+     sage quilt with a lit fold under the turned sheet and three soft hand folds; the back panel a step lighter with
+     a raised panel lit top and left.
+  3. **round-stove:** the P3a hearth stone was the brightest value in the piece, had no outline and a ragged top edge,
+     so it read as a white puddle. Fixed: a drawn slab, outlined, mid stone with a lit back rim and a shaded front
+     face.
+  4. **window-seat:** the pillow's blue dot read as an eye (a sheep on the seat). Fixed: the dot is gone, the pillow
+     has tufted corners and a seam shade.
+  5. **forge-hearth:** the chimney soot specks (stone 0 and 1 on brick) read as grey and black holes; the candlestick
+     floated three rows above the mantel. Fixed: eight soot dabs in dark brick on the lit course rows, the
+     candlestick on the mantel with a foot.
+  6. **diner-bench-1:** the worn hollows in `siding` 2 read as dirt. Fixed: one step down from the plank (`siding` 3).
+- **Left, and why:** the hatter table teapot is cream on the wine runner, low contrast at 1x (P3f3 call, reads at 2x);
+  the store diner and the inn kitchen table carry the same bowls, jug and loaf (different houses, never seen
+  together); the sketch desk's slanted top reads more as a framed picture than a desk top at 1x (the easel beside it
+  carries the read); the work stove's two flat irons read as domed lids at 1x (small, the stove reads); the inglenook's
+  plain stone band over the lintel is a large flat area (the texture round fills it). Scale against people holds for
+  all 27; each house's pieces keep their own wood and material (dark oak and iron smithy, light oak hatter, pine
+  young burrow, stone and carving sawmill).
+- **Texture marks for P3f5b and c** (marks made by a loop, a formula or one repeated sprite, not placed one by one):
+  - **forge-hearth:** brick courses from `bricks` (4 row courses, joints every 8, staggered by 4); firebox back joints
+    on a fixed 8 step; the soot dabs sit on the lit course rows.
+  - **inglenook:** `stones` joints in the band and both jambs (hand x lists but a 4 row course rhythm); firebox back
+    joints on an 8 step.
+  - **carved-hearth:** `stones` jambs on a 4 row rhythm with the joint x pattern repeated every second course; firebox
+    back joints on a 10 step; the vine is one sprite repeated four times; the tail scale dots on a 4 pixel grid.
+  - **cook-hearth:** `stones` stack, mantel band and jambs on 4 and 5 row courses; firebox back joints.
+  - **cook-range:** `bricks` surround (the full loop); three identical pan hooks.
+  - **work-stove, round-stove:** rivets placed symmetrically (mirror pairs); the work stove's two flat irons are one
+    sprite twice; the round stove's belly shade and slab are formula ellipses.
+  - **box-bed:** curtain folds by a repeating 3, 4, 2 column cycle; the two drawer panels identical.
+  - **diner-table-l/r, kitchen-table, trestle-table, smithy, hatter and young tables:** `tabletop`/`ttop` plank seams at
+    fixed spacing; grain dash tone set by `(x + y) % 2`; butt joins from hand lists. Smithy straps: rivets every 5
+    rows. Hatter runner: border dashes every 2 and woven dashes every 5, fringe every 2 rows.
+  - **diner-bench-0/1, kitchen-bench-5:** grain dash tone by row parity; bench 0 cushion seam and buttons centred;
+    bench 5 legs evenly spaced.
+  - **settle, settle-2:** paired identical raised panels (settle-2 mirrored); feet and arms mirrored.
+  - **turned-chair:** five spindles on a 1 pixel alternation; mirrored finials and legs.
+  - **window-seat:** buttons every 6 pixels; the throw a regular azure checker with cream fringe every 2; three
+    identical drawer panels.
+  - **sketch-desk:** easel leg lit and dark alternating by row parity.
+  - **staging-bench-0/1:** pots and plants placed by hand (no loop marks); the bench legs mirrored.
+  - **floor-cushion:** placed by hand (no loop marks).
+  - **rag-runner:** stripes every 4 pixels cycling six colours, rag dashes from `(y + 3c + 2band) % 7`, fringe every
+    2 rows.
+- **Judgement calls:** the recolour step went into `hand_signature.py` rather than editing the regenerated PNGs by
+  hand, so the code is the honest record of the source again; the stone slab under the round stove is a step lighter
+  than the iron (stone 3 top, stone 2 face) so the stove and slab separate at 1x; the box bed quilt is sage (the
+  curtain is the cloth red; azure is the young burrow's throw).
+
+### Built: P3f5b (2026-12-15)
+
+The hand draw round on 13 of the 27 signature pieces (the other 14 are P3f5c). `hand_signature.py --hand [NAME ...]`
+redraws a piece from its P3f5a picture as committed (`HAND_BASE`, read with `git show`, so the P3e hand pixels of the
+inglenook and the cook hearth carry over without being copied by hand and the `recolour` step is not needed). The mark
+lists are inline (`HAND`), with hand_household's ops (`fill`, `row`, `p`) and new ones: `brk` (one course of bricks or
+stones, each brick its own width and tone, only pixels of its own ramp touched), `ro`, `col`, `colr`, `swap`, `hl`,
+`vl` and `alt`. Sizes, outlines, silhouettes, the top left light, foot shades and the P3f5a fixes are unchanged. Judged
+at 8x crop by crop and at 2x, two rounds (the carved hearth vines took the second). Review:
+`art-source/build/review/p3f5b-hand.png` (`brimmer/review_p3f5b.py`, each piece before and after at 4x with a human and
+a Brimmer). Sheets re-exported: only the 13 cells changed (checked cell by cell against `HEAD`), reformatted manifests
+reverted. The smithy, sawmill and inn in game at 2x print no uncovered fixture cells and the hearths read as before.
+
+- **forge-hearth:** three chimney courses (4, 5 and 5 rows) of bricks 3 to 9 wide, some lighter, some duller; eleven soot
+  dabs of 1 to 3 pixels at their own places; each jamb six courses of its own heights and widths; the firebox back has
+  hand placed dry stone joints in a lighter soot tone, none on a fixed step.
+- **work-stove:** the five mirrored rivets are seven placed by hand; the right iron is a lid of its own with a knob (the
+  copied sprite is gone) and the gap in the left lid is filled.
+- **inglenook:** band courses of 3, 5 and 4 rows, jamb courses of 2 to 5 rows, block widths 2 to 12; the back joints are
+  hand placed lines with gaps; the 13 P3e pixels (niche, gold spark, hearth) are kept because they sit outside the courses.
+- **carved-hearth:** two different vines (left one wave of stem with leaves above and below, right one a rising and
+  falling stem with its own leaves and a bud), the paddle tail scales scattered by hand, both jambs 6 and 7 courses of
+  uneven heights and block widths, back joints by hand.
+- **cook-hearth:** stack, mantel band and the two narrow jambs each course its own height and width (its 3 P3e pixels
+  kept); back joints by hand.
+- **round-stove:** six rivets scattered (none mirrored), the shaded flank broken up with hand pixels, the stone slab
+  with chips and cracks and a lit edge here and there in place of the clean ellipse.
+- **cook-range:** brick surround in courses of 4 or 5 rows with bricks of mixed width and tone; the two jamb columns each
+  their own course rhythm; the three pan hooks no longer match.
+- **box-bed:** each of the nine curtain columns has its own run of lit, body and shade folds drifting down (the 3, 4, 2
+  cycle is gone); the two drawer panels differ in handle place, nicks and crack.
+- **window-seat:** the three tufts at their own heights, the throw woven by hand (no checker), a fringe of uneven
+  tassels, three drawer fronts with the handle in a different place and their own panel tones.
+- **sketch-desk:** the easel leg lit and dark along its own run (the row parity alternation is gone).
+- **staging-bench-0 and 1:** hand placed grain dashes on the top and the lower shelf, a knot on each left leg and a nick
+  on the right (the mirrored legs differ).
+- **floor-cushion:** three hand placed creases from the tuft (it had no loop marks).
+- **Judgement calls:** a lighter brick (`l`) raises the body tone on brick only; on stone the top tone is the highlight
+  of the lit row, so stone blocks differ by width and by dull (`d`) blocks instead. The firebox back joints are
+  deliberately faint so the fire and the kettle stay the focus. The first carved hearth vine read as a faint line at 1x,
+  so the leaves were made larger and lighter.
+- **Left:** the stoves' chimney pipes and the forge's mantel crock and candlestick are the P3f5a pictures untouched
+  (drawn by hand already); the staging bench plants and pots were not redrawn.

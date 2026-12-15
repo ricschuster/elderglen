@@ -144,16 +144,18 @@ HOUSEHOLD_SEED = {
 
 
 # the household signature pieces (P3a, `brimmer/seed_signature.py`), packed behind HOUSEHOLD_SEED; the
-# 64x16, 64x32, 80x32 and 80x48 sheets are new, every older sheet only gains cells at its end
+# 64x16, 64x32, 80x32 and 80x48 sheets are new (80x16 came with P3f2), every older sheet only gains cells at its end
 SIGNATURE = {
     (16, 16): ["floor-cushion"],
     (16, 32): ["settle", "turned-chair"],
-    (32, 32): ["sketch-desk", "staging-bench-0", "staging-bench-1", "window-seat"],
+    (32, 32): ["sketch-desk", "staging-bench-0", "staging-bench-1", "window-seat", "settle-2"],
     (32, 48): ["box-bed", "cook-hearth", "round-stove", "cook-range"],
     (48, 48): ["work-stove", "inglenook"],
     (64, 48): ["forge-hearth"],
     (64, 32): ["diner-table-l", "diner-table-r", "trestle-table"],
     (64, 16): ["diner-bench-0", "diner-bench-1"],
+    (48, 32): ["smithy-table", "hatter-table", "young-table", "rag-runner"],
+    (80, 16): ["kitchen-bench-5"],
     (80, 32): ["kitchen-table"],
     (80, 48): ["carved-hearth"],
 }
@@ -246,7 +248,8 @@ def brimmer(pal):
           pre, foot=True)
     write("interior-brimmer-32x48", {**{n: tiles[n] for n in B32_48}, **more((32, 48))}, 2 * TS, 3 * TS,
           pal, pre, foot=True)
-    for size in ((32, 32), (48, 48), (64, 48), (48, 32), (32, 64), (64, 32), (64, 16), (80, 32), (80, 48)):
+    for size in ((32, 32), (48, 48), (64, 48), (48, 32), (32, 64), (64, 32), (64, 16), (80, 32), (80, 48),
+                 (80, 16)):
         write(f"interior-brimmer-{size[0]}x{size[1]}", more(size), size[0], size[1], pal, pre, foot=True)
 
 

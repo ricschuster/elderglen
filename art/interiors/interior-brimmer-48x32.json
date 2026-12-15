@@ -1,4 +1,11 @@
 {
   "cell": [48, 32],
-  "names": ["int-brimmer-burrow-rug-0", "int-brimmer-burrow-rug-2"]
+  "names": [
+    "int-brimmer-burrow-rug-0",
+    "int-brimmer-burrow-rug-2",
+    "int-brimmer-smithy-table",
+    "int-brimmer-hatter-table",
+    "int-brimmer-young-table",
+    "int-brimmer-rag-runner"
+  ]
 }
