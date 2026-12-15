@@ -2571,6 +2571,222 @@ HAND.update({"diner-table-l": diner_hand(0), "diner-table-r": diner_hand(1), "ki
 P3F5C1 = ["diner-table-l", "diner-table-r", "kitchen-table", "trestle-table", "smithy-table", "hatter-table",
           "young-table"]
 
+# ---------------------------------------------------------------- P3f5c2: the seats and the runner (note 136)
+# The last 7 pieces. The grain dash loops (tone by row parity), the paired panels, the 1 px spindle alternation and
+# the runner's every 4 pixel stripes and (y + 3c + 2band) % 7 dashes are cleared and placed by hand. Grain is few
+# and long (4 to 10 px), mid tone; dark only at joins, knots and nicks; boards left partly bare.
+BENCH_CLEAR = """
+swap 4 4 11 4 H5 H4
+swap 47 4 53 4 H5 H4
+swap 12 7 19 7 H3 H4
+"""
+BENCH_0 = BENCH_CLEAR + """
+wd 2 5 H3H3H3H3H3H3
+wd 12 7 H3H3H3H3H3
+wd 3 8 H5H5H5H5
+wd 49 4 H3H3H3H3H3H3H3
+wd 47 5 H5H5H5H5
+wd 56 7 H3H3H3H3H3H3H3
+wd 52 8 H5H5H5
+p 31 1 cloth 5
+p 31 2 cloth 4
+fill 31 3 31 7 c3
+fill 30 4 30 4 c3
+fill 29 3 29 3 c3
+fill 32 2 32 4 c2
+fill 31 5 31 6 c2
+p 25 4 cloth 1
+p 24 3 cloth 5
+p 38 6 cloth 1
+p 37 5 cloth 5
+p 21 6 cloth 2
+p 22 6 cloth 2
+p 41 4 cloth 2
+p 41 5 cloth 2
+wd 4 13 H3
+wd 5 14 H1
+wd 58 12 H3
+wd 59 13 H1
+wd 58 14 H3
+"""
+BENCH_1 = BENCH_CLEAR + """
+swap 22 5 27 5 H3 H4
+swap 41 8 43 8 H5 H4
+wd 2 5 H3H3H3H3H3H3H3
+wd 13 8 H3H3H3H3H3H3
+wd 21 4 H3H3H3H3H3H3
+wd 30 8 H3H3H3H3H3H3H3
+wd 43 4 H5H5H5H5
+wd 57 5 H3H3H3H3H3
+wd 37 5 H5
+wd 41 5 H5
+wd 4 12 H3
+wd 5 14 H1
+wd 59 12 H3
+wd 58 14 H3
+wd 59 13 H1
+"""
+KITCHEN_BENCH_5 = """
+swap 4 4 12 4 H5 H4
+swap 32 4 39 4 H5 H4
+swap 46 3 52 3 H3 H5
+swap 14 7 21 7 H3 H4
+swap 50 7 58 7 H3 H4
+swap 4 9 9 9 H3 H4
+swap 40 9 49 9 H3 H4
+swap 70 9 75 9 H3 H4
+wd 6 4 H3H3H3H3H3H3H3
+wd 33 4 H3H3H3H3H3
+wd 62 4 H3H3H3H3H3H3H3H3
+wd 12 7 H3H3H3H3H3H3
+wd 47 7 H3H3H3H3H3H3H3H3
+wd 72 7 H3H3H3H3H3
+wd 7 9 H3H3H3H3H3H3H3
+wd 44 9 H3H3H3H3H3H3
+wd 66 9 H3H3H3H3
+wd 16 3 H4H4H4
+wd 74 7 H2H2
+wd 73 7 H5
+wd 76 7 H5
+wd 5 13 H3
+wd 6 14 H1
+wd 39 14 H3
+wd 40 13 H1
+wd 73 12 H3
+wd 74 13 H3
+wd 73 14 H4
+"""
+SETTLE = """
+wd 6 7 H5
+wd 6 10 H2
+wd 6 11 H3
+wd 10 9 H4
+wd 11 12 H2
+wd 11 11 H5
+wd 10 3 H3H3
+wd 3 3 H5H5
+wd 4 2 H3H3H3
+wd 7 21 H5H5
+wd 5 22 H3H3H3
+wd 2 15 H5
+wd 2 21 H2
+wd 1 19 H4
+wd 14 16 H3
+wd 13 17 H2
+wd 14 20 H5
+wd 3 29 H2
+wd 2 28 H3
+wd 13 27 H4
+wd 12 30 H3
+wd 13 30 H2
+"""
+SETTLE_2 = """
+wd 9 7 H5
+wd 9 11 H2
+wd 9 12 H2
+wd 10 13 H3
+wd 6 15 H3
+wd 22 11 H2
+wd 21 11 H5
+wd 24 9 H3
+wd 24 10 H3
+wd 20 7 H5
+col 15 9 H3H3H3H3
+col 16 13 H5H5
+wd 4 2 H3H3H3
+wd 22 3 H3H3H3H3H3H3H3
+wd 8 3 H5H5
+wd 8 23 H5H5H5
+wd 20 23 H5
+wd 2 15 H5
+wd 2 20 H2
+wd 29 21 H2
+wd 30 16 H3
+wd 30 22 H2
+wd 3 28 H2
+wd 2 30 H3
+wd 28 27 H3
+wd 29 29 H2
+wd 11 27 H3H3
+wd 20 27 H3
+"""
+TURNED_CHAIR = """
+col 6 8 H5H5H4H4H4H4H3H3
+col 8 8 H4H5H6H6H5H4H4H3
+col 10 8 H4H4H4H5H4H4H6H4
+wd 3 1 H6
+wd 12 2 H4
+wd 3 9 H4H4H4
+wd 4 12 H2
+wd 4 5 H4
+wd 12 6 H4H4
+wd 13 14 H2
+wd 6 5 H5H5
+wd 9 6 H3H3H3
+wd 11 23 H5H5
+wd 2 30 H3
+wd 2 27 H5
+wd 13 27 H2
+wd 13 28 H4
+wd 13 30 H5
+"""
+RAG_RUNNER = """
+swap 5 5 42 26 c2 c3
+swap 5 5 42 26 c4 c3
+swap 5 5 42 26 m3 m4
+swap 5 5 42 26 k2 k3
+swap 5 5 42 26 k4 k3
+fill 8 13 8 16 c3
+fill 12 6 12 10 m4
+fill 16 15 16 19 c3
+fill 19 8 19 12 c3
+fill 24 18 24 22 c3
+fill 27 8 27 12 c3
+fill 32 14 32 18 c3
+fill 35 20 35 24 c3
+fill 40 14 40 17 c3
+row 13 17 c2c2
+row 21 6 c4c4
+row 29 22 c2c2c2
+row 37 9 c2c2
+row 37 15 c4c4
+row 29 11 m4m4
+row 21 20 m4m4m4
+row 37 24 k3k3
+row 13 12 k3k3
+row 25 10 c3c3
+row 33 18 c3c3c3
+row 9 6 c3c3
+row 26 24 c3c3
+row 9 16 m3m3
+row 33 21 m3m3m3
+row 17 8 k2k2
+row 18 17 k4k4
+row 17 23 k2
+row 41 9 k4k4
+row 41 20 k2k2
+fill 0 9 3 21 __
+fill 3 9 3 21 H0
+fill 44 9 47 21 __
+fill 44 9 44 21 H0
+row 1 9 m2m3m3
+row 0 11 m2m3m3m3
+row 2 13 m2m3
+row 0 15 m2m3m3m3
+row 1 17 m2m3m3
+row 2 19 m2m3
+row 0 21 m2m3m3m3
+row 44 10 m3m3m2
+row 44 12 m3m3m3m2
+row 44 14 m3m2
+row 44 16 m3m3m3m2
+row 44 18 m3m3m2
+row 44 20 m3m2
+"""
+HAND.update({"diner-bench-0": BENCH_0, "diner-bench-1": BENCH_1, "kitchen-bench-5": KITCHEN_BENCH_5,
+             "settle": SETTLE, "settle-2": SETTLE_2, "turned-chair": TURNED_CHAIR, "rag-runner": RAG_RUNNER})
+P3F5C2 = ["diner-bench-0", "diner-bench-1", "kitchen-bench-5", "settle", "settle-2", "turned-chair", "rag-runner"]
+
 
 def main():
     names = [n for n in sys.argv[1:] if not n.startswith("--")] or (
