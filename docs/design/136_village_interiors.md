@@ -750,3 +750,34 @@ after side by side).
   `tests/helpers/interior.ts` and its one wide tile list is in new coordinates (the shop's staff
   aisle as before, plus the stockroom gap by the table, its west edge and the diner's edge strips);
   `townfolk` and `furnitureCorners` use the shifted counter tiles.
+
+### P3 furnishing (owner ruling 2026-12-14: signature pieces only)
+
+Approved by the owner (option "signature pieces only"; considered: a shared set (Stardew, not
+checked) and everything per house). Each house is furnished on its own plan's fixture blocks: the everyday pieces are
+reused, and each house gets its own new signature pieces.
+
+1. **Reuse the approved everyday pieces** (core set, H2 to H5 household pieces, kitchen pieces):
+   beds, bedroom chairs, drawers, shelves, pantry runs, dresser, rugs, lamps, toy crates. No two
+   rooms get the same set in the same order (H4 rule: never two alike side by side).
+2. **Each house's hearth, seating and table are its own** (rule 3), drawn new:
+
+   | House | New pieces |
+   | --- | --- |
+   | Store | Long diner table (4 by 2) and two benches; the small hearth is the core burrow hearth (its only use) |
+   | Smithy | Box bed (panelled, curtain); a brick hearth with a pot crane on the forge wall (4 wide) |
+   | Hatter | Iron work stove (3 wide) in the workroom (hat table, hat bench, dye pots reused); Barnaby's sketching desk with an easel |
+   | Inn | Inglenook hearth (3 wide) with a high backed settle; a scrubbed kitchen table (5 by 2) |
+   | Sawmill | Carved hearth (5 wide, carved mantel); a trestle table (4 by 2) with turned chairs; the stair step and a gallery rail |
+   | Gardener | Low staging bench of potted plants under the north window run (two variants); a small cooking hearth (2 wide) |
+   | Retired | Round pot bellied stove on a round hearth stone (2 by 2) in the parlour middle, armchairs round it |
+   | Young | Window seat with cushions and floor cushions in the shared nook; a cook's range with hanging pans (Thistle) |
+
+3. **Windows stay for the windows step** (outsides first): the gardener's window run is drawn
+   there, the staging bench stands under it now.
+4. **Hearths and lamps unlit** as before; the lit pictures follow with the windows.
+
+Packages, one agent at a time: **P3a** seed the new pieces (about 16; the shape pass follows,
+so no polish); **P3b** shape pass; **P3c** place the shops' households (store, smithy, hatter,
+sawmill); **P3d** place the inn and the three burrows; **P3e** independent review and fixes, as
+often as the reviewer calls for; **P3f** hand draw round on the new pieces; then the owner's look.
