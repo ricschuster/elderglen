@@ -852,3 +852,40 @@ benches composed as one set.
   the easel with a small painted canvas. **Staging benches:** four different pots and plants each, a seed
   tray and a sack below. **Floor cushion:** a round drum with a dimple, button and tassel.
 - **Judgement call:** the throw and the cushion colours stay within the set ramps (azure, cloth, cream).
+
+### Built: P3c (2026-12-14)
+
+The family rooms of the four shop houses are furnished (`maps.<id>.builtins` in
+`src/content/interior-rooms.json`, 148 built-ins added; trade built-ins, markers, exits, gates and fixture cells
+unmoved). Every fixture cell in the family rooms is covered (checked by script: no grey block is left in the
+four maps). Review image: `art-source/build/review/p3c-shops.png` (`brimmer/review_p3c.py`: the family part of
+each map as composed in game at 2x, a human and a Brimmer on the ground shadow in the store diner).
+
+- **Store:** Odette and Dorrie's bedroom: `quilt-bed-0`, `drawers` and `bookcase-0` on the shelf block, a
+  `guest-cabinet` on the 2 by 2 block, rug and lamp. Fitch's room: `quilt-bed-1`, `favour-shelf-0`, `dresser`,
+  rug and lamp. Stockroom: two pantry shelf runs (never two alike side by side), a packing table of the
+  counter pieces, `crates` and `drawers`, two lamps. Diner: `diner-table-l/r` on the 8 by 2 block,
+  `diner-bench-0/1` mixed on the rows above and below (0,1 over 1,0), core `burrow-hearth-0` with a plant (its only
+  use), a hearth rug, an armchair and a bookcase on the east strips, a kitchen run with pantry shelf, sink,
+  range and larder.
+- **Smithy:** `box-bed` in the alcove with `drawers` on the row block; `forge-hearth` on the 4 wide block,
+  armchairs on the two seat cells at its ends (listed after the hearth, so they stand in front of its jambs), a rug
+  in front; the table block is a plank table of counter pieces with a chair at each end; kitchen run, a pantry
+  run of four different shelves and a `dresser`.
+- **Hatter:** workroom: `work-stove` on the hearth block, `hat-bench` on the seat cells, `hat-table`, `dye-pots`
+  and a pantry shelf on the workbench block, `hat-display-0/1` on the display block, a shelf run on the north wall.
+  Hall: no fixtures. Cordelia: `quilt-bed-1`, `favour-shelf-0`, `drawers`, braided rug. Kitchen: run of larder,
+  counters, sink, range and two pantry shelves; the 3 by 2 table block is the kitchen `island` pieces. Barnaby:
+  `sketch-desk` with a chair as its stool, two bookcases, `quilt-bed-1`, `dresser` on the 2 by 2 block.
+- **Sawmill:** hall: `carved-hearth` on the 5 wide block, four armchairs (three variants, none alike side by
+  side) on the seat cells in front, one braided rug under them, `trestle-table` with a `turned-chair` at each end,
+  a six cell pantry shelf run, kitchen run, `dresser` on the 2 by 2 block. Tilda and Rufus: `quilt-bed-1`,
+  `favour-shelf-0`, `dresser`. Wren: `quilt-bed-1`, two bookcases, `toy-crate`. Gallery: `sun-display` and
+  `favour-shelf-0` on the two display blocks; the step is drawn by the step entry, so no extra piece.
+- **Rule 3:** hearth, seating and rug differ per house: store core burrow hearth, plain bench seating and
+  `burrow-rug-0`; smithy brick forge hearth, two armchairs and a chair pair, `burrow-rug-0`; hatter iron stove
+  and one bench, `burrow-rug-0` in the workroom; sawmill carved hearth, four armchairs, `braided-rug-0`.
+- **Judgement calls:** no 3 by 2 table piece exists, so the stockroom and smithy tables are counter pieces and the
+  hatter kitchen table is the island; a table or hearth block with a tall picture on a bottom wall row (smithy,
+  hatter workroom) rises over the floor rows above it, as the other houses do. The smithy armchairs overlap the
+  forge hearth jambs by one row. Lamps are wall lamps lifted 10 px on the wall row above each room.
