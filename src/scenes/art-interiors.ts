@@ -20,7 +20,7 @@ import { TILES_KEY } from "./placeholder-textures";
  * The farm house is drawn in the human cottage set (note 133 I1e, `int-human-*` from
  * `art/interiors/`) with the shell picker (`src/core/interior-shell.ts`); a map with a room
  * plan in `src/content/interior-rooms.json` (the Brimmer houses, note 136 V2; the healer in the
- * elf set, V4e) in its set with
+ * elf set, V4e; the library in the dwarf set, V5e) in its set with
  * the rooms picker (`src/core/interior-rooms.ts`); every other indoor map still stamps the
  * old one picture tiles.
  */
@@ -304,6 +304,25 @@ function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
           ctx.drawImage(pic, 0, 0);
           ctx.restore();
         } else if (pic) ctx.drawImage(pic, ox, oy);
+      }
+      // a dwarf pilaster's shade: pixels of the face one ramp step down (clear where it is outline)
+      if (art.dim && art.face && !art.face.cover) {
+        const dn = img(`${art.face.strip}-dn-${art.face.row}`);
+        if (dn)
+          art.dim.forEach((v, i) => {
+            if (v)
+              ctx.drawImage(
+                dn,
+                i % TS,
+                i >> 4,
+                1,
+                1,
+                ox + (i % TS),
+                oy + (i >> 4),
+                1,
+                1,
+              );
+          });
       }
       // the rim rule and the elf arcade's ribs: rim swatch columns per pixel
       for (const px of [art.rule, art.rib])

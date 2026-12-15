@@ -51,6 +51,8 @@ export interface LookDef {
   round?: boolean;
   /** The elf arcade: grown ribs on bay edges, the face top curving down between them. */
   arcade?: ArcadeDef;
+  /** The dwarf pilasters: a square pilaster on every bay edge and room corner of a face run. */
+  pilasters?: { bay: number };
 }
 
 /** The elf arcade rule (`art-source/interiors/elf/seed.py`: `DROP`, `SHIFT`, `BAY`). */
@@ -135,6 +137,8 @@ export interface RoomCellArt {
   rule?: Uint8Array;
   /** The arcade's rib pixels on a face, as rim swatch columns (NO_RIM elsewhere), drawn as `rule`. */
   rib?: Uint8Array;
+  /** Pixels (1) of a face where the strip's `-dn-<row>` cell (one step down) shows: a pilaster's shade. */
+  dim?: Uint8Array;
   overlays: string[];
   /** Floor pixels in the contact shade, 1 per pixel. */
   shade?: Uint8Array;
@@ -145,6 +149,8 @@ export interface RoomsShell {
   /** The rim swatch column per pixel of a cell (NO_RIM off the rim). */
   classes(x: number, y: number): Uint8Array;
   pick(x: number, y: number): RoomCellArt | null;
+  /** The pilasters of the map: px column of the bay edge and the floor row of its face run. */
+  pilasters: { px: number; fy: number }[];
 }
 
 export const dropAt = (e: number): number =>
@@ -275,6 +281,89 @@ function paintRibs(
       }
     }
   }
+}
+
+/** Rim swatch columns of the dwarf pilaster colours (`export.py` `dwarf()`): K2, K3, outline, Lw5, Lw4, K1. */
+const PIL = { K2: 0, K3: 1, O: 4, L5: 6, L4: 7, K1: 8 };
+
+/**
+ * The pilasters of a map (the dwarf seed's `pilaster` on every face run, `bays` of the look's
+ * `bay`): `body` the shaft, capital and base pixels as rim swatch columns, `dim` the shade each
+ * throws on the wall to its right, drawn from the face strip one ramp step down.
+ */
+function pilastersOf(
+  w: number,
+  h: number,
+  k: Int8Array,
+  lookAt: (x: number, fy: number) => LookDef,
+): {
+  body: Uint8Array;
+  dim: Uint8Array;
+  cols: { px: number; fy: number }[];
+} {
+  const W = w * TS;
+  const body = new Uint8Array(W * h * TS).fill(NO_RIM);
+  const dim = new Uint8Array(W * h * TS);
+  const cols: { px: number; fy: number }[] = [];
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w;) {
+      if (k[y * w + x] !== 2) {
+        x++;
+        continue;
+      }
+      const x0 = x;
+      while (x < w && k[y * w + x] === 2) x++;
+      const n = x - x0;
+      const fy = y + 1;
+      const pil = lookAt(x0, fy).pilasters;
+      if (!pil) continue;
+      const x0p = x0 * TS;
+      const y0 = (fy - 3) * TS;
+      const at = (ax: number, ry: number) =>
+        ax >= x0p && ax < x0p + n * TS ? (y0 + ry) * W + ax : -1;
+      for (const c of bays(n, 0, pil.bay)) {
+        const b = (x0 + c) * TS;
+        cols.push({ px: b, fy });
+        for (let ry = 8; ry < 47; ry++)
+          for (let j = 0; j < 3; j++) {
+            if (ry < 13 && j === 2) continue;
+            const ax = b + (ry < 13 ? 6 : 4) + j;
+            const p = at(ax, ry);
+            if (p >= 0 && (j < 2 || (ax + ry) % 2)) dim[p] = 1;
+          }
+        for (let ry = 8; ry < 47; ry++) {
+          let half = TS / 4;
+          let col = -1;
+          if (ry < 10) {
+            half = 6;
+            col = ry === 8 ? PIL.L5 : PIL.L4;
+          } else if (ry < 15) {
+            half = 5;
+            col = ry < 13 ? PIL.L4 : PIL.K1;
+          } else if (ry >= 42) {
+            half = 4 + (ry >= 44 ? 2 : 1);
+            col = ry === 42 || ry === 44 ? PIL.L4 : PIL.K2;
+          }
+          for (let i = -half; i < half; i++) {
+            const kk = i + half;
+            let v = col;
+            if (i === -half || i === half - 1) v = PIL.O;
+            else if (ry < 15 && kk === 1) v = PIL.L5;
+            else if (ry < 13 && i === half - 2) v = PIL.K3;
+            else if (col < 0) {
+              v = kk < 5 ? PIL.L5 : kk === 5 ? PIL.L4 : PIL.K2;
+              if (ry === 17 || ry === 39) v = PIL.K2;
+            }
+            const p = at(b + i, ry);
+            if (p >= 0) {
+              body[p] = v;
+              dim[p] = 0;
+            }
+          }
+        }
+      }
+    }
+  return { body, dim, cols };
 }
 
 /** The arcade of a map: per face cell (floor row, column) its drops and shelf flag; the rib pixels. */
@@ -487,6 +576,9 @@ export function composeRooms(
   const arcade = looks.some((l) => set.looks[l]!.arcade)
     ? arcadeOf(w, h, k, (x, fy) => set.looks[info(x, fy).look]!, plan.builtins)
     : undefined;
+  const pil = looks.some((l) => set.looks[l]!.pilasters)
+    ? pilastersOf(w, h, k, (x, fy) => set.looks[info(x, fy).look]!)
+    : undefined;
   const fill = (m: Uint8Array, x: number, y: number) => {
     for (let py = 0; py < TS; py++)
       m.fill(1, (y * TS + py) * W + x * TS, (y * TS + py) * W + x * TS + TS);
@@ -601,14 +693,30 @@ export function composeRooms(
   };
   /** The arcade's rib pixels of a cell, off the rim (the seed draws them where the rim is not). */
   const ribOf = (x: number, y: number): Uint8Array | undefined => {
-    if (!arcade) return undefined;
+    const src = arcade?.rib ?? pil?.body;
+    if (!src) return undefined;
     const m = new Uint8Array(TS * TS).fill(NO_RIM);
     let any = false;
     for (let py = 0; py < TS; py++)
       for (let px = 0; px < TS; px++) {
         const p = (y * TS + py) * W + x * TS + px;
-        if (!rimable[p] && arcade.rib[p] !== NO_RIM) {
-          m[py * TS + px] = arcade.rib[p]!;
+        if (!rimable[p] && src[p] !== NO_RIM) {
+          m[py * TS + px] = src[p]!;
+          any = true;
+        }
+      }
+    return any ? m : undefined;
+  };
+  /** A pilaster's shade on a face cell, off the rim. */
+  const dimOf = (x: number, y: number): Uint8Array | undefined => {
+    if (!pil) return undefined;
+    const m = new Uint8Array(TS * TS);
+    let any = false;
+    for (let py = 0; py < TS; py++)
+      for (let px = 0; px < TS; px++) {
+        const p = (y * TS + py) * W + x * TS + px;
+        if (!rimable[p] && pil.dim[p]) {
+          m[py * TS + px] = 1;
           any = true;
         }
       }
@@ -720,6 +828,12 @@ export function composeRooms(
         const rib = ribOf(x, y);
         if (rib) art.rib = rib;
       }
+      if (look.pilasters) {
+        const rib = ribOf(x, y);
+        if (rib) art.rib = rib;
+        const dim = dimOf(x, y);
+        if (dim) art.dim = dim;
+      }
     } else {
       if (cls.every((v) => v === ROOMS_VOID))
         return { base: "void", overlays: [] };
@@ -737,6 +851,7 @@ export function composeRooms(
   };
   return {
     grid: g,
+    pilasters: pil?.cols ?? [],
     classes,
     pick(x, y) {
       const i = y * w + x;
