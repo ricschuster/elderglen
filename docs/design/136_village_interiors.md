@@ -922,3 +922,63 @@ game at 2x, a human and a Brimmer on the ground shadow in the retired parlour).
 - **Judgement calls:** the kitchen table block is 5 by 3, so counters stand behind the table as a worktop edge; the
   inn's 2 wide passage north of the kitchen got no plant or lamp; 1 by 3 columns are two overlapping 16 by 32 pieces;
   2 by 1 desk blocks take a round table or drawers; lamps stand on wall rows above free floor cells.
+
+### Built: P3e (2026-12-14)
+
+- **P3e independent review (2026-12-14):** all eight Brimmer houses judged fresh at 2x in game (`review_p3c.py` and
+  `review_p3d.py` rerun) as a player would see them. Review: `art-source/build/review/p3e-review.png`
+  (`brimmer/review_p3e.py`: each family part before, at the P3d commit with its sheets and built-ins, and after, 2x in
+  game, a human and a Brimmer on the ground shadow in the retired parlour; it also prints any uncovered fixture cell,
+  none in any map).
+  - **Findings, ranked:** (1) one blue rug stood in up to four rooms of a house (store three, inn two, sawmill two,
+    hatter two, retired two): the strongest sameness between rooms; (2) the iron of the stoves, range, forge crane and
+    inglenook pot was navy, cold against warm plaster and brick; (3) the smithy armchairs stood over the forge hearth
+    jambs by one row and the rug sat away from them; (4) the sawmill carved hearth tail read as a round woven pie;
+    (5) the trestle shavings were four loose specks; (6) the inglenook oven door lost its right frame at the cell edge;
+    (7) the smithy and stockroom tables read as chests (counter pieces), the hatter kitchen island as a market stall.
+  - **Fixed:** (1) a fourth rug picture, `burrow-rug-2`, a green recolour of `burrow-rug-0` (azure border to the needle
+    ramp, no new shape), packed in the 48x32 sheet; spread so no room pair of one house shows two alike where a third
+    picture helps (store bedroom and Fitch green, diner blue; hatter workroom green, Barnaby blue because his floor is
+    green; sawmill Wren; inn courier; retired sunroom; smithy, gardener and young keep the blue), the young burrow's
+    Thistle room stays blue on her green floor; (2) iron is now a warm dark grey (stone 1 to 3 in place of silver 0 to
+    2) on the work stove, cook range, round stove, forge hearth, inglenook and cook hearth; (3) smithy: the armchairs
+    stand flanking a shifted rug (x 15 and 19, rug x 16) in front of the breast, no overlap; (4) the tail is a flat
+    scaled paddle in a squared outline; (5) the shavings are one curled pile; (6) the oven door has its frame. The
+    changed cells were re-exported (only the cells above and the new rug differ). Markers, exits, gates and fixture
+    cells unmoved; no grey block.
+  - **Left, and why:** three rug pictures plus one recolour still repeat in the store (three rooms) and the inn
+    (guest rooms, kitchen); a fifth picture (a wine recolour, or a new rug shape) is a P3f job. The hearth firebox
+    soot (stone 0) is still navy in the forge hearth, inglenook, cook hearth and carved hearth: it is masonry and
+    reads as cold soot, not iron, so left for the hand round. There is still no 3 by 2 table piece: the smithy and
+    stockroom tables (counter pieces) read as low chests with chairs at the ends and the hatter island as a stall;
+    that needs a new piece, a follow-up for P3f or later. The smithy bedroom and the sawmill hall middle stay
+    sparse (a map change). The sawmill armchairs fan over the top of the braided rug rather than sitting on its
+    centre; kept, it reads as a hearth group.
+  - **Second round:** the first look at the smithy found the armchairs floating either side of an uncovered rug and
+    one half hidden by the other; a second placement pass fixed it; the hatter and young rug colours were changed
+    after the second look (green on green).
+- **P3e2 second review (2026-12-14):** a fresh look (Opus) at all eight houses at 2x in game, after the first P3e
+  round; `brimmer/review_p3e.py` rerun (no uncovered fixture cell in any map). Placement only, no new pictures;
+  markers, exits, gates and fixture cells unmoved. The chair pictures have three views (front, a side facing west,
+  a back facing north) and no mirror, so a seat east of a group can face it and a seat west of it cannot.
+  - **Findings, ranked:** (1) sawmill hall: four armchairs shoulder to shoulder facing south, backs to the carved
+    hearth, a row off it over the rug's top edge; (2) inn kitchen: the rug and both settles floated mid-floor away
+    from the inglenook, and a counter run behind the kitchen table read as a low wall; (3) smithy: the east
+    armchair showed its back to the forge hearth (it faced north, the hearth is south); (4) retired sunroom: a side
+    chair and a back chair side by side facing nowhere; (5) young nook: the rug sat apart from the window seat and
+    cushions; (6) gardener garden room: a rug floating mid-room; (7) inn: the braided rug in kitchen and bedroom in
+    one view.
+  - **Fixed:** (1) the braided rug meets the hearth; a back-view armchair and a small chair face the fire from the
+    rug, a side armchair faces in from the east, a plant at the west jamb; (2) the braided rug lies before the
+    inglenook, the settle at its west side, a side armchair at the east wall facing in (the signature asks for one
+    settle); the counter run became a bench on the table's north side, a toy crate (Pim) and a plant take the
+    corners, the end chairs face the table; (3) a side armchair facing the rug; (4) an armchair with a chair turned
+    to it; (5) the rug under the window seat beside the cushions; (6) a green work mat before the potting benches;
+    (7) the bedroom takes the round rug.
+  - **Left, and why:** the west seat of every hearth group faces south or north, as there is no east-facing chair;
+    an east-facing armchair and chair (or a mirror flag on built-ins) is a P3f item. The settle reads as a single
+    high-backed chair; a two-wide settle picture is a P3f item. The bench at the inn table is the store's plain
+    diner bench (four wide, so a toy crate fills the fifth cell); a five-wide bench would be cleaner. Hatter kitchen
+    island (a stall) and the counter-piece tables in the smithy, stockroom and young kitchen still want a 3 by 2
+    table (first round). The hatter workroom rug lies in the aisle between the bench and the hat table; kept, it is
+    the work floor.
