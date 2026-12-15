@@ -2246,3 +2246,9 @@ art: `brimmer-table-lamp-0-lit` is drawn in `seed_table_lamp.py` but not in the 
 interior sheets, so table lamps glow without a lit picture until it is exported. Look:
 `art-source/build/review/l1-lamps.png` (general store, 12:00 and 21:00 winter; script
 `scripts/playtest/l1-look.mjs`).
+
+### Owner's look: V4d2 and V5d2 approved (2026-12-15f)
+
+The owner approved the healer (`v4d2-healer-3x.png`) and the library (`v5d2-library-3x.png`, dusk)
+as drawn: the runner and the cushions stay, the Brimmer height stays as the people art sets it.
+Next: V4e and V5e, each set in game with its `lamps` entry, then V6.
