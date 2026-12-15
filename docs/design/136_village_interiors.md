@@ -982,3 +982,26 @@ game at 2x, a human and a Brimmer on the ground shadow in the retired parlour).
     island (a stall) and the counter-piece tables in the smithy, stockroom and young kitchen still want a 3 by 2
     table (first round). The hatter workroom rug lies in the aisle between the bench and the hat table; kept, it is
     the work floor.
+
+### P3f new pieces and hand draw round (owner rulings 2026-12-15)
+
+1. **East-facing seats are flipped pictures**, the rule note 130 set for player furniture (turn 3 is turn 1
+   flipped): a built-in gets an optional `flipX`, so the side view armchair and chair can face east. No new
+   seat pictures. (Coordinator's call, following the approved player furniture rule.)
+2. **3 by 2 tables, one per house** (owner; considered: one shared table, and Stardew's shared catalogue,
+   from memory, not checked): the smithy, the hatter kitchen and the young burrow kitchen each get their own
+   48x32 table in their house's own style (rule 3). The store stockroom packing table reuses the smithy table.
+3. **Fifth rug: a new shape** (owner; considered: a wine recolour, and Stardew's many distinct rugs, from
+   memory, not checked): a striped rag runner in wine and cream that fits the existing rug cells. It breaks
+   the store and inn repeats by shape as well as colour.
+4. **A 2 wide settle** (32x32, a high backed bench for two) replaces the single settle at the inn inglenook,
+   and **a 5 wide bench** (80x16) replaces the diner bench and toy crate at the inn kitchen table.
+5. **Hearth firebox soot** is warm near-black (stone 0 out, the iron's warm dark grey or darker in), on the
+   forge hearth, inglenook, cook hearth and carved hearth. Colour only, no shape pass.
+6. **Sparse rooms** (smithy bedroom, sawmill hall middle, retired parlour) wait for a map change; not P3f.
+
+Packages, one agent at a time: **P3f1** the `flipX` built-in flag and the soot recolour; **P3f2** seed the
+six new pieces (settle, bench, three tables, runner); **P3f3** their shape pass; **P3f4** placement in all
+eight houses (east seats, new pieces) with an independent look; **P3f5** the hand draw round on the 21
+signature pieces and the six new ones (shape check, independent reviewer, fixes, hand placed marks); then
+the owner's look.
