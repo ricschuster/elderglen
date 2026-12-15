@@ -129,7 +129,7 @@ HOUSEHOLD = {
     (32, 32): ["favour-shelf-0"],
     (32, 48): ["round-table-0", "round-burrow-table-0", "burrow-hearth-0", "burrow-rug-1"],
     (48, 48): ["quilt-bed-0", "braided-rug-0"],
-    (48, 32): ["burrow-rug-0"],
+    (48, 32): ["burrow-rug-0", "burrow-rug-2"],
     (32, 64): ["quilt-bed-1"],
 }
 
