@@ -1648,3 +1648,48 @@ same package as the shell, the elf core set for Aurelle's own rooms (note 130), 
 screens as built-ins. Packages: **V4a** references and the seed of the shell and built-ins with the
 key frame; **V4b** shape pass; **V4c** independent review; **V4d** fixes and the hand draw round;
 then the owner's look (a human and a Brimmer in the review, ground shadows).
+
+### Built: V4a (2026-12-15)
+
+- **Files:** `art-source/interiors/elf/seed.py` (FROZEN = False; V4b follows) writes 43 PNGs and
+  `set-sheet.png` into `art-source/interiors/elf/` (no overwrite without `--force`);
+  `keyframe_healer.py` draws the whole `healer.json` map (22 by 29) and writes
+  `art-source/build/review/v4a-healer-3x.png` and `v4a-set-8x.png` (not committed).
+- **Shell:** `face-plain-0`, `-1`, `-vine` (a living vine with leaf pairs), `-patch` (a knot
+  whorl): pale silver grown boards two to a cell under an arch trim, a woven reed dado panel, a
+  silver skirting. The ribs and arches are a rule in `render` (ruling 4): each face run is cut
+  into bays of 2 to 4 cells (aiming at 3), a 6 px rib with a root flare stands on every bay edge
+  and the room corners, and the top edge with its trim drops 12 px to the ribs in a round arch
+  (`arcade-sample`). Square rooms with a silver bevel rim (`cap-*`, `corner-out-*`).
+- **Floors:** `board-a` to `-d`, pale boards 8 px tall with shallow curved grain, butts inside a
+  block; `reed-mat` (3 by 2, the ward) and `reed-runner` (4 by 1, the waiting room) on the
+  map's rug cells; the living area and the bedroom take the elf `leaf-rug`. `doorway`,
+  `passage`.
+- **Window:** `window` and `window-night` (16x32 wall pieces), the outside's pointed lens window
+  with a pale frame and a mullion cross; six hung where the faces are free (kitchen, living
+  area, bedroom, waiting room).
+- **Built-ins:** the 4 wide counter (`counter-left`, `-mid` with a mortar, `-mid-b` with an open
+  herbal, `-right`: pale top, curved woven front panels), `ward-bed` (2 by 2, curved headboard,
+  sage blanket), `willow-screen` (woven willow on a grown curved frame, ruling 3),
+  `herb-shelf-0` to `-2` and `herb-rack` (the pantry's side run), `remedy-shelf-0`, `-1`,
+  `linen-shelf`, `kcounter`, `ksink`, `kstove`, `klarder`, `plant-stand` (the plan's `L`, a
+  living plant from a woven trough) and `stand-elf` (the grown arch for `furn-stand-elf`).
+- **Palette:** the outside's ramps only: `silver` for the walls, ribs and rim, `cream`,
+  `timber` and `thatch` for frames, wicker and the floor (as the elf core set), `needle`,
+  `turf` and `sage` for plants and linen, `glass` for the day window, `stone` for the stove.
+  No new hues; the night glass borrows `azure` 0 and 1 from the Brimmer night windows (section
+  W) so all night windows match.
+- **Judgement calls:** one look, so the key frame has no room table. The ward's 2 by 4 bed
+  blocks take the bed at their top, as the Brimmer stretched bed block. Aurelle's bedroom keeps
+  the grown shell rather than a covering (the shell is already hers). The ward has no window:
+  its shelf row fills the whole north face. Aurelle's rooms use the elf core set: grown bed,
+  curved shelf, leaf rugs, grown hearth, window benches (also the waiting room seats), curved
+  tables, chair, lamps, ferns, vine, bark painting, woven screen window. A human calls at the
+  counter and a Brimmer stands in the ward aisle, both on the ground shadow.
+- **For the shape pass:** shelves read as bookcases (dark backs, upright bottles); herbs, jars
+  and linen need their own shapes and fewer upright blocks. Ribs are flat columns; they could
+  taper, twist and show grain, and the arch trim could thin away from the ribs. The floor's two
+  board tones make a patchwork at 3x; calm them and keep the grain. The woven dado is busy next
+  to the boards. The counter front panels and the screen weave are checker patterns, not
+  weaving. The stove and larder are blocks. The ward bed linen is plain. The rim reads heavy in
+  silver at 3x. `seed.py` will be stale after V4b (the PNGs become the source).
