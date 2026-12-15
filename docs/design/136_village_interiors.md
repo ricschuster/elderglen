@@ -2037,3 +2037,103 @@ pool), then **V5a** the library seed and key frame, with the V4 flow after it.
   the picture level (more variants need map and key frame changes); the pantry shelves repeat
   their two pictures; `reading-table` was not touched (its top still has board lines); the stove
   is dark at 3x and its oven glass is small.
+
+### Review: V5c (2026-12-15)
+
+Read at 3x (rooms cropped) and 8x (`v5b2-set-8x.png`, the case row) against the V5 rulings, the elf
+healer key frame (`v4d2-healer-3x.png`) and the V4c review. Review only, nothing edited. Measured
+on the day key frame (non void pixels, grey over 30): median grey **132**, quartiles 93 to 166;
+38 percent of pixels above 150, 25 percent below 90 (the cases). The V5 tiles themselves: `flag-a`
+median 166, `face-plain-0` 146, case interiors about 40. The healer was 153 after V4d1.
+
+**Verdict: right ideas, wrong value balance.** The set does read as the rulings (dressed stone
+with a carved band, pilasters with brass lamps, flags with a woven rug, a big hearth, four
+windows) and it is clearly its own set: a dwarf lamp makers' hall, stone and brass and deep red,
+nothing like the elf grown cream house or the Brimmer timber. Piece shapes are good (hearth,
+display case, stand, counter, case cornices, the rug key). The trouble is the value split, which
+is the V4c lesson again: the median looks fine (132) only because two extremes average out. The
+floor is the pale 166 over about half the picture, the walls sit at 146 right beside it, and the
+cases are a near black maroon mass (about 40) with 18 wall cases in one row. Nothing sits in the
+middle, so the room reads as pale grey plane plus dark blocks.
+
+1. **Must: floor two ramp steps darker, a touch warmer.** `flag-a` to `-d` body from `wool` 4 to
+   `wool` 3 (joints and specks one step down with it), target flag median near 135 and frame
+   median near 120. Today the flags are the palest large area and are flat (one tone, scattered
+   specks, no flag to flag difference at 3x); the dusk frame shows the same plane with a mauve
+   cast. Keep the lit top left arrises, which are what makes the flags read as dressed stone.
+2. **Must: walls off the floor.** Wall faces (146) are within 20 of the floor, so the north runs
+   and the lit pilasters only separate by outline. Drop `face-plain-0`, `-1`, `-carved` one step
+   (body about 120, keep the lit arrises and the carved band at its present value so it still
+   catches light) and keep the pilaster shafts at `limewash` 5 so they stand off the wall. After
+   fix 1 the order floor, wall, pilaster should be dark, mid, light.
+3. **Must: case interiors lighter and warmer.** The backing is near black maroon in all 18 wall
+   cases, 12 free stacks and both pantry cases; they read as one dark band across the whole hall.
+   Lift the back panel two steps (about 60 to 75 grey, `bark` or `amber` dark, not maroon) and
+   keep the books bright against it. The oak frame and cornice already read well; only the void
+   behind the books is too heavy. This also stops the hall from looking like a shelf wall cut
+   from the floor plan.
+4. **Must: the lamps read as glass, not brass.** At 3x the pilaster lamps are a pale blue white
+   tube on a thin gold foot; the brass plate and arm (ruling 3, brass lamps) are small and the
+   tube dominates. Make the chimney a warmer clear (`linen` or pale `amber` tint) with a clear
+   brass plate (4 px wider, a lit left edge), so the day picture says brass lamp. Lit version is
+   good (flame core, gold chimney) and needs no change beyond the plate.
+5. **Must: dusk is only a ramp shift, so L1 needs a real light pool.** The V5a dusk stand in
+   darkens everything one step, which leaves the stone `table` (the palest object in the room),
+   the rugs and the kitchen oak as bright as by day. In the game the lit swap and the pool do
+   this; check at L1 that the pool takes the floor and wall toward warm gold near each lamp and
+   leaves the cases dark. For the picture: the lit lamp glow on the wall is a 2 px dither either
+   side of the chimney, small beside a 16 px lamp; widen it to about 3 px on each side with a
+   gold wash on the pilaster shaft and the band above it.
+6. **Nice: free stack tops.** The 12 stack tops cycle four prop pictures (two flat books, globe,
+   scroll tube, ledger with bell), so in the left block of six the same three props alternate
+   twice and the right block repeats the first four. Add two more top variants (a candle on a
+   lit ledger, a skull or a plain empty slab) and place them off the pattern so no two touching
+   tops match and the six block does not repeat after three.
+7. **Nice: 18 wall cases from 4 pictures.** The V5b2 hand work made each picture good, but the
+   long north run still shows the same pair of frames about every fifth case (the plain white
+   ledger boxes and the armillary one are the memorable ones). Add two or three more case
+   pictures (one half empty with a ladder rail, one all scrolls, one with a closed door) and a
+   cornice gap or a 1 px wall slit between cases as V4d2 did for the elf.
+8. **Nice: the Brimmer and the human look alike.** Both stand in the same red coat; at 3x the
+   Brimmer (curls, in the hall aisle) is the same height as the human at the counter, so the
+   scale test the ruling asks for does not show. Put the Brimmer on a tint other than red (sage or
+   azure, as in the Brimmer reviews) and check in the review that it stands a head shorter. Scale
+   against the pieces is fine: cases and counter are a head above a person, the counter is chest
+   high, chairs and beds suit both.
+9. **Nice: the living area hearth is a black slot.** The 48 wide hearth is the biggest dark shape
+   in the picture, and unlit its firebox is almost the same as the case backing. Lift the firebox
+   back wall to a dark brick (about 50 to 60 grey, `stone` 1 with a mortar course) and keep the
+   fire as the warm accent; the lit picture is good. The nook hearth (32 wide) is fine.
+10. **Nice: slab table and stone chairs.** The kitchen slab table is the lightest large piece
+    and has the faintest outline; give it a one step darker slab (about `stone` 3) and a lit top
+    lip, so it stands off the flags. The two chairs per table read as one stone block; add a
+    brass or leather seat cushion on one chair of each pair.
+11. **Nice: rugs.** Good and clearly dwarf (key border, alternating lozenges). The hall rug
+    (4 by 4) and the other rugs are the only red in the room, so they carry the colour; keep.
+    One more small rug or a runner along the north case run would tie the colour into the wall
+    side; optional.
+12. **Pixel quality.** No banding, no script look: the case spines, rug, hearth flames, ledger
+    text and cornice are hand placed and varied. Spots to fix: the stove and the larder at the
+    west end of the kitchen still read as dark rectangles at 3x (dark iron and dark red against
+    dark red counters; lift the larder doors one step and give the stove a lit left edge); the
+    carved lozenge row on the wall faces looks like a chain of rings at 3x (an even rhythm), so
+    break it with two plain lozenges per face run; flag specks are all the same 1 px, so add a
+    few 2 px chips and one lit flake per cell group.
+
+**For L1, where the built-in lights sit** (approximate tiles, column and row of the 35 by 34 map):
+13 pilaster lamps (`lamp`, `lamp-lit`, 16 by 24): the high north run of the hall at the top of the
+wall cases (about 6 across), the two kitchen and storeroom runs (2 and 2 in the upper west
+rooms), the north wall of the living area (3, one each side of the wide hearth and one over it),
+the bedroom (1) and the north cell at the top of the narrow tower (1). Two hearths: the wide one
+(`hearth-wide`, `-wide-lit`, 48 by 48) on the living area's north wall about cols 20 to 22, rows
+9 to 11, and the nook hearth (`hearth`, `-lit`, 32 by 48) on the west nook's north wall about
+cols 3 to 4, rows 19 to 20. Also lamp like but outside the L1 list: the two iron floor lanterns
+in the living area (about col 19 row 12 and col 28 row 9), the wall lamp in the bedroom (about
+col 31 row 6), the small lamp on the reading table (art `reading-table`) and the table lamp on
+the counter end stand (`stand-dwarf`). Windows (4, `window`, `-night`) are light sources too:
+kitchen (1), living area north wall (2), bedroom (1). L1 should key the swap and the pool off the
+map's built-in names (`lamp`, `hearth*`, `window`) and set the pool radius to about 3 cells for
+a pilaster lamp, 5 for a hearth.
+
+Order: 1, then 2 and 3 together judged on the next key frame (fix 1 changes what they need), then
+4 and 5, then the nice fixes and the hand round.
