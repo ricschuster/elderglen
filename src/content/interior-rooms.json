@@ -127,6 +127,52 @@
         "corner-out-bl": ["e", 1, 7],
         "corner-out-br": ["e", 8, 7]
       }
+    },
+    "dwarf": {
+      "prefix": "int-dwarf-",
+      "lamps": {
+        "lamp": "dwarf-wall-lamp",
+        "dwarf-wall-lamp-0": "dwarf-wall-lamp",
+        "forge-lamp-0": "forge-lamp",
+        "hearth": "stone-hearth-screen",
+        "hearth-wide": "stone-hearth-screen"
+      },
+      "looks": {
+        "d": {
+          "face": "face",
+          "floor": "flag",
+          "floorMix": "weighted",
+          "weights": ["a", "b", "c", "a", "b", "d"],
+          "rim": 0,
+          "pilasters": {
+            "bay": 3
+          }
+        }
+      },
+      "blocks": ["a", "b", "c", "d"],
+      "samples": {
+        "d": [
+          "..........",
+          ".WWWWWWWW.",
+          ".WWWWWWWW.",
+          ".WWWWWWWW.",
+          ".WWWWWWWW.",
+          ".WFFFFFFW.",
+          ".WFFFFFFW.",
+          ".WWWWWWWW.",
+          ".........."
+        ]
+      },
+      "named": {
+        "cap-top": ["d", 3, 2],
+        "cap-left": ["d", 1, 5],
+        "cap-right": ["d", 8, 5],
+        "cap-bottom": ["d", 3, 7],
+        "corner-out-tl": ["d", 1, 2],
+        "corner-out-tr": ["d", 8, 2],
+        "corner-out-bl": ["d", 1, 7],
+        "corner-out-br": ["d", 8, 7]
+      }
     }
   },
   "maps": {
@@ -1246,6 +1292,134 @@
         ["window-bench-0", 1, 24],
         ["window-bench-0", 8, 24],
         ["potted-fern-0", 4, 24]
+      ]
+    },
+    "library": {
+      "set": "dwarf",
+      "rooms": [
+        {
+          "name": "library",
+          "rect": [0, 0, 34, 33],
+          "look": "d"
+        }
+      ],
+      "passages": [],
+      "steps": [],
+      "strips": {
+        "d": {
+          "3": "carved",
+          "9": "carved",
+          "13": "carved",
+          "24": "carved",
+          "31": "carved"
+        }
+      },
+      "builtins": [
+        ["rug-runner", 6.5, 19, 1],
+        ["rug-hall", 14.0, 27],
+        ["rug-room", 2.0, 24],
+        ["rug-long", 18.0, 14],
+        ["rug-room", 30.0, 13],
+        ["window", 17, 9, 8],
+        ["window", 25, 9, 8],
+        ["window", 12, 8, 14],
+        ["window", 28, 8, 8],
+        ["rune-painting-0", 23, 9, 8],
+        ["dwarf-wall-lamp-0", 31, 8, 8],
+        ["rune-painting-0", 1, 19, 10],
+        ["pantry-shelf-0", 7, 3],
+        ["pantry-shelf-1", 8, 3],
+        ["pantry-shelf-0", 9, 3],
+        ["pantry-shelf-1", 10, 3],
+        ["pantry-shelf-0", 11, 3],
+        ["pantry-shelf-1", 7, 5],
+        ["pantry-shelf-0", 8, 5],
+        ["kcounter", 7, 9],
+        ["ksink", 8, 9],
+        ["kstove", 11, 9],
+        ["kcounter", 12, 9],
+        ["klarder", 13, 9],
+        ["shelf-books-1", 32, 9],
+        ["shelf-ledgers", 33, 9],
+        ["forge-lamp-0", 28, 9],
+        ["hearth-wide", 20, 10],
+        ["cave-moss-plant-0", 16, 10],
+        ["stone-bed-0", 29, 10],
+        ["stone-chair-cushion", 8.5, 12, 8],
+        ["stone-chair-0", 11.5, 12, 8],
+        ["slab-table-library", 9.5, 12],
+        ["stone-chair-0", 17, 12],
+        ["stone-chair-cushion", 20, 12],
+        ["forge-lamp-0", 18.5, 12],
+        ["iron-shelf-0", 28, 13],
+        ["cave-moss-plant-0", 33, 13],
+        ["shelf-mixed", 6, 18],
+        ["shelf-books-0", 7, 18],
+        ["shelf-door", 8, 18],
+        ["shelf-scrolls", 9, 18],
+        ["shelf-books-1", 10, 18],
+        ["shelf-half", 11, 18],
+        ["shelf-ledgers", 12, 18],
+        ["shelf-books-0", 13, 18],
+        ["shelf-door", 14, 18],
+        ["shelf-mixed", 15, 18],
+        ["shelf-books-1", 16, 18],
+        ["shelf-half", 17, 18],
+        ["shelf-scrolls", 18, 18],
+        ["shelf-ledgers", 21, 18],
+        ["shelf-door", 22, 18],
+        ["shelf-books-0", 23, 18],
+        ["shelf-scrolls", 24, 18],
+        ["shelf-half", 25, 18],
+        ["hearth", 3, 20],
+        ["stone-chair-0", 1, 20],
+        ["stone-chair-cushion", 2, 20],
+        ["stack-books-0", 8, 22],
+        ["stack-candle", 9, 22],
+        ["stack-scrolls", 10, 22],
+        ["stack-books-1", 11, 22],
+        ["stack-slab", 12, 22],
+        ["stack-ledgers", 13, 22],
+        ["stack-scrolls", 18, 22],
+        ["stack-slab", 19, 22],
+        ["stack-books-0", 20, 22],
+        ["stack-ledgers", 21, 22],
+        ["stack-candle", 22, 22],
+        ["stack-books-1", 23, 22],
+        ["shelf-side", 1, 22],
+        ["shelf-side", 1, 23],
+        ["shelf-side", 1, 24],
+        ["stand-dwarf", 2, 24],
+        ["display-case", 24, 25],
+        ["shelf-side", 1, 25],
+        ["low-shelf", 2, 25],
+        ["low-shelf", 3, 25],
+        ["low-shelf", 4, 25],
+        ["stack-ledgers", 8, 26],
+        ["stack-slab", 9, 26],
+        ["stack-books-0", 10, 26],
+        ["stack-scrolls", 11, 26],
+        ["counter-left", 18, 26],
+        ["counter-mid", 19, 26],
+        ["counter-mid-b", 20, 26],
+        ["counter-mid", 21, 26],
+        ["counter-right", 22, 26],
+        ["stone-chair-cushion", 7, 29, 8],
+        ["stone-chair-0", 12, 29, 8],
+        ["reading-table", 8, 29],
+        ["lamp", 8.5, 2, 10],
+        ["lamp", 8.5, 8, 10],
+        ["lamp", 10.5, 8, 10],
+        ["lamp", 30.5, 8, 10],
+        ["lamp", 18.5, 9, 10],
+        ["lamp", 21.5, 9, 10],
+        ["lamp", 23.5, 9, 10],
+        ["lamp", 8.5, 17, 10],
+        ["lamp", 11.5, 17, 10],
+        ["lamp", 15.5, 17, 10],
+        ["lamp", 18.5, 17, 10],
+        ["lamp", 20.5, 17, 10],
+        ["lamp", 22.5, 17, 10]
       ]
     }
   }

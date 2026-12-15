@@ -1,0 +1,25 @@
+{
+  "cell": [16, 32],
+  "names": [
+    "int-dwarf-counter-left",
+    "int-dwarf-counter-mid",
+    "int-dwarf-counter-mid-b",
+    "int-dwarf-counter-right",
+    "int-dwarf-kcounter",
+    "int-dwarf-ksink",
+    "int-dwarf-kstove",
+    "int-dwarf-low-shelf",
+    "int-dwarf-shelf-side",
+    "int-dwarf-stand-dwarf",
+    "int-dwarf-window",
+    "int-dwarf-window-night",
+    "int-dwarf-stone-chair-0",
+    "int-dwarf-stone-chair-cushion",
+    "int-dwarf-forge-lamp-0",
+    "int-dwarf-forge-lamp-0-lit",
+    "int-dwarf-cave-moss-plant-0",
+    "int-dwarf-rune-painting-0",
+    "int-dwarf-dwarf-wall-lamp-0",
+    "int-dwarf-dwarf-wall-lamp-0-lit"
+  ]
+}
