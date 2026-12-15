@@ -1387,3 +1387,39 @@ does not read as noise; the `-1` night glass has its own glints so the run alter
 
 What remains: W2 (placement, alternating `timber-window-0` and `-1` along a run), W3 (in game day patch and night swap),
 then the owner's look.
+
+### Built: W2 (2026-12-15)
+
+W2 placed the windows by hand on the eight maps (`src/content/interior-rooms.json`): `[name, x, y0 - 1, 6]` built-ins,
+drawn first so lamps and furniture stand over them (the 32 px picture hangs 6 px above the wall foot, its glass on
+the 3 row wall as in `review_w1.py`). Review: `art-source/interiors/brimmer/review_w2.py` writes
+`art-source/build/review/w2-houses.png` (before and after at 2x) and `w2-houses-crops.png` (top walls at 4x, a human
+and a Brimmer in the retired parlour crop).
+
+- **Store (2 round):** kitchen-diner x28, parents' bedroom x32 (over the bed).
+- **Smithy (2 round):** kitchen and sitting room x13 and x17 (between the lamps, over the table and an armchair).
+- **Hatter (3 painted):** Barnaby's sketching room x7 and x9 (the desk is x8 to 9), Cordelia's bedroom x9.
+- **Inn (4 round):** courier's room x24, Hattie and Podge's bedroom x37 (over the bed), guest rooms x4 and x21.
+- **Sawmill (2 round):** Tilda and Rufus's bedroom x6, Wren's room x22. No timber window: the hall has shelves, the
+  carved hearth and the kitchen run on its wall and a doorway to the gallery, so no free wall.
+- **Gardener (1 round, 1 run):** Alder's bedroom x6 (round); garden room a run of 6 `timber-window` x21 to 26,
+  alternating `-0` and `-1`, centred over the six staging benches (x18 to 29).
+- **Retired (2 round):** Hester and Walter's bedroom x2 (over the bed), Toby's room x26.
+- **Young (2 round):** shared nook x14 (over the window seat), Linnet's bedroom x4.
+
+Judgement calls:
+
+- The inn is on its count but with no timber window: its home rooms are all plaster, and the tap room is a public
+  room. The gardener is one round window short (its kitchen wall is all counter), the run makes up for it.
+- No house went over. Not given windows: the retired parlour (its top wall is passages and floor, deep in the mound),
+  Fitch's room, Bramwell's bedroom (3 wide), Thistle's bedroom, Pim's room, the inn kitchen and the hatter's kitchen
+  (their walls are full or doorways), the sunroom (not a living room or bedroom).
+- Beds that are 4 rows tall (`quilt-bed-1`) reach the window's rows, so windows sit beside them; the 3 row
+  `quilt-bed-0` leaves the glass clear, so windows centre over those.
+- The `window` face strip is set only where the room takes the plain strip (kitchen-diner x28, smithy x13 and x17,
+  inn guest rooms x4 and x21, gardener garden room x21 to 26, young shared nook x14). Wallpapered rooms draw their
+  own covering and ignore the strip, and strips are by look and column, so setting it there only made the painted
+  grey window of `bface-window` show in other rooms of the same column (seen in the first review). No lamp moved.
+
+What remains: W3 in game (the day patch and the night swap for built-in windows, `farm-draw.ts` `windowLight`), then
+the owner's look.
