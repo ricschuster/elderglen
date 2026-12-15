@@ -889,3 +889,36 @@ each map as composed in game at 2x, a human and a Brimmer on the ground shadow i
   hatter kitchen table is the island; a table or hearth block with a tall picture on a bottom wall row (smithy,
   hatter workroom) rises over the floor rows above it, as the other houses do. The smithy armchairs overlap the
   forge hearth jambs by one row. Lamps are wall lamps lifted 10 px on the wall row above each room.
+
+### Built: P3d (2026-12-14)
+
+The family rooms of the inn and the three burrows are furnished (`maps.<id>.builtins` in
+`src/content/interior-rooms.json`; markers, exits, gates and fixture cells unmoved; the inn's tap room, guest wing
+and courier's room keep their built-ins). Every fixture cell in these rooms is covered (checked by script from the
+plan drafts and the map cells: no grey block is left). Review image:
+`art-source/build/review/p3d-inn-burrows.png` (`brimmer/review_p3d.py`: the family part of each map as composed in
+game at 2x, a human and a Brimmer on the ground shadow in the retired parlour).
+
+- **Inn:** pantry shelf run of seven (1,0,2,1,2,0,1) and `crates`; kitchen hub: run of larder, counter, sink,
+  counter and range, `inglenook` on the 3 wide hearth block, `settle` on the seat cells either side of the rug, the
+  5 by 2 `kitchen-table` with a counter run behind its third row and two core chairs a side. Pim's nook: `quilt-bed-1`,
+  `bookcase-1`, lamp. Hattie and Podge: `quilt-bed-0`, `dresser` with a `bookcase-0`, `drawers`, lamp.
+- **Gardener:** bedroom `quilt-bed-1`, `favour-shelf-0`, `drawers`. Kitchen: run of four, `cook-hearth` on the 2 wide
+  block, `round-table-0` with two chairs. Garden room: `staging-bench-0/1` alternating along the north run (six),
+  two potting benches, a `sun-display`, a `sun-shelf` with a planter on the east column, one `garden-shed`.
+- **Retired:** kitchen run and three pantry shelves, island pieces on the table block; pantry shelf run and column,
+  `dresser`; parlour `round-stove` with `armchair-0/1/2` on the ring of seat cells, `favour-shelf-0` and two
+  bookcases; Hester and Walter `quilt-bed-0`, `favour-shelf-0`, `drawers`; Toby `quilt-bed-1`, `round-burrow-table-0`,
+  `toy-crate`; sunroom `sun-display`, a sun shelf at each end of the south wall with a planter, two chairs.
+- **Young:** kitchen run with `cook-range` (2 wide), counter pieces on the table block, pantry shelves on the west
+  column; Linnet `quilt-bed-1`, `round-burrow-table-0`, `dresser`; nook `window-seat`, four `floor-cushion`, a
+  `favour-shelf-0` and `bookcase-1` run, no living room set; Thistle `quilt-bed-1`, `favour-shelf-0`, `drawers`.
+- **Rugs** (the rug cells of each map are the truth): inn kitchen `burrow-rug-0`, Pim `burrow-rug-1` (fits 2 by 3),
+  parents `braided-rug-0`; gardener `burrow-rug-0`, `braided-rug-0`, `burrow-rug-1`; retired parlour `burrow-rug-1`,
+  Hester `braided-rug-0`, Toby and sunroom `burrow-rug-0` (the one repeat: three rug pieces, four rooms); young
+  `braided-rug-0`, `burrow-rug-1`, `burrow-rug-0`. No rug repeats within the inn, gardener or young burrow.
+- **Rule 3:** inn inglenook and settles; gardener cook hearth and round table; retired round stove and armchair ring;
+  young cook range, window seat and floor cushions.
+- **Judgement calls:** the kitchen table block is 5 by 3, so counters stand behind the table as a worktop edge; the
+  inn's 2 wide passage north of the kitchen got no plant or lamp; 1 by 3 columns are two overlapping 16 by 32 pieces;
+  2 by 1 desk blocks take a round table or drawers; lamps stand on wall rows above free floor cells.
