@@ -11,13 +11,7 @@
   "tileheight": 16,
   "nextlayerid": 5,
   "nextobjectid": 18,
-  "properties": [
-    {
-      "name": "placeholder",
-      "type": "bool",
-      "value": true
-    }
-  ],
+  "properties": [{ "name": "placeholder", "type": "bool", "value": true }],
   "tilesets": [
     {
       "firstgid": 1,
@@ -218,14 +212,10 @@
           "type": "exit",
           "x": 240,
           "y": 416,
-          "width": 32,
+          "width": 16,
           "height": 16,
           "properties": [
-            {
-              "name": "map",
-              "type": "string",
-              "value": "hearthwell"
-            },
+            { "name": "map", "type": "string", "value": "hearthwell" },
             {
               "name": "entry",
               "type": "string",
@@ -245,11 +235,7 @@
           "width": 16,
           "height": 32,
           "properties": [
-            {
-              "name": "gate",
-              "type": "string",
-              "value": "friendship:couple:2"
-            }
+            { "name": "gate", "type": "string", "value": "friendship:couple:2" }
           ]
         },
         {
@@ -415,19 +401,6 @@
           "point": true
         },
         {
-          "id": 16,
-          "rotation": 0,
-          "visible": true,
-          "name": "bed-couple",
-          "class": "mark",
-          "type": "mark",
-          "x": 48,
-          "y": 256,
-          "width": 0,
-          "height": 0,
-          "point": true
-        },
-        {
           "id": 17,
           "rotation": 0,
           "visible": true,
@@ -436,6 +409,32 @@
           "type": "mark",
           "x": 416,
           "y": 192,
+          "width": 0,
+          "height": 0,
+          "point": true
+        },
+        {
+          "id": 18,
+          "rotation": 0,
+          "visible": true,
+          "name": "bed-hester",
+          "class": "mark",
+          "type": "mark",
+          "x": 16,
+          "y": 240,
+          "width": 0,
+          "height": 0,
+          "point": true
+        },
+        {
+          "id": 19,
+          "rotation": 0,
+          "visible": true,
+          "name": "bed-walter",
+          "class": "mark",
+          "type": "mark",
+          "x": 48,
+          "y": 240,
           "width": 0,
           "height": 0,
           "point": true

@@ -11,13 +11,7 @@
   "tileheight": 16,
   "nextlayerid": 5,
   "nextobjectid": 17,
-  "properties": [
-    {
-      "name": "placeholder",
-      "type": "bool",
-      "value": true
-    }
-  ],
+  "properties": [{ "name": "placeholder", "type": "bool", "value": true }],
   "tilesets": [
     {
       "firstgid": 1,
@@ -173,19 +167,11 @@
           "type": "exit",
           "x": 64,
           "y": 336,
-          "width": 32,
+          "width": 16,
           "height": 16,
           "properties": [
-            {
-              "name": "map",
-              "type": "string",
-              "value": "hearthwell"
-            },
-            {
-              "name": "entry",
-              "type": "string",
-              "value": "from_burrow-young"
-            }
+            { "name": "map", "type": "string", "value": "hearthwell" },
+            { "name": "entry", "type": "string", "value": "from_burrow-young" }
           ]
         },
         {
