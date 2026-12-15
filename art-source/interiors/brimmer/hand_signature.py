@@ -1680,6 +1680,8 @@ def recolour(n, a):
 #   colr X Y T N T N ..    a column in runs of token T for N rows
 #   swap X0 Y0 X1 Y1 A B   the box's pixels of token A to token B
 #   hl X0 X1 Y TOK / vl X Y0 Y1 TOK   a joint line over timber or void pixels only
+#   wd X Y TOKS            a row of marks over wood pixels of the token's own ramp only (steps 1 and up; never an
+#                          outline or a prop of another ramp): grain dashes, seams, knots
 #   alt Y0 Y1 X0 X1 TOKS   one token a row down the box on oak pixels of steps 4 and 5 (a worn leg)
 HAND_BASE = "7fffdc45"  # HEAD at the start of P3f5b
 
@@ -1764,6 +1766,13 @@ def hand_pic(name):
         def op_vl(self, x, y0, y1, tok):
             for yy in range(int(y0), int(y1) + 1):
                 self._over(int(x), yy, tok)
+
+        def op_wd(self, x, y, toks):
+            for k in range(0, len(toks), 2):
+                xx, yy = int(x) + k // 2, int(y)
+                r, st = self.rs(xx, yy)
+                if r == hh.RAMP[toks[k]] and st >= 1:
+                    self.put(xx, yy, toks[k:k + 2])
 
         def op_alt(self, y0, y1, x0, x1, toks):
             for k, yy in enumerate(range(int(y0), int(y1) + 1)):
@@ -2148,6 +2157,529 @@ HAND = {"floor-cushion": FLOOR_CUSHION, "forge-hearth": FORGE_HEARTH, "work-stov
         "carved-hearth": CARVED_HEARTH, "cook-hearth": COOK_HEARTH, "round-stove": ROUND_STOVE,
         "cook-range": COOK_RANGE, "box-bed": BOX_BED, "sketch-desk": SKETCH_DESK,
         "staging-bench-0": STAGING_0, "staging-bench-1": STAGING_1, "window-seat": WINDOW_SEAT}
+
+# ---------------------------------------------------------------- P3f5c1: the tables (note 136)
+# Each table's loop and formula marks (plank seams at a fixed spacing, grain tone by (x + y) % 2, butt joins from a
+# list, strap rivets every 5 rows, runner dashes every 2 and 5, fringe every 2 rows) are cleared to the body tone
+# of the plank rows and placed again by hand: seams broken and darkened here and there, grain dashes each their own
+# place, length and tone, knots, joins, legs and aprons with their own nicks.
+_BAND = "swap 0 {a} {w} {b} {t} {body}\n"
+
+
+def _clear(w, bands, toks, body, rows=(5, 18), first=None):
+    """swap lines: the one tone over the rows, others only on the body rows of each plank."""
+    out = ""
+    for t in toks[:1]:
+        out += _BAND.format(a=rows[0], b=rows[1], w=w, t=t, body=body)
+    for t in toks[1:]:
+        for a, b in bands:
+            out += _BAND.format(a=a, b=b, w=w, t=t, body=body)
+    return out
+
+
+DINER_CLEAR = _clear(63, [(5, 6), (9, 10), (13, 14), (17, 18)], ["H3", "H5"], "H4")
+DINER = """
+colr 18 5 H3 2
+colr 55 5 H3 2
+colr 90 5 H3 2
+colr 123 5 H3 2
+colr 14 9 H3 2
+colr 38 9 H3 2
+colr 72 9 H3 2
+colr 109 9 H3 2
+colr 23 13 H3 2
+colr 44 13 H3 2
+colr 83 13 H3 2
+colr 108 13 H3 2
+colr 12 17 H3 2
+colr 40 17 H3 2
+colr 74 17 H3 2
+colr 118 17 H3 2
+wd 3 5 H3H3H5H3
+wd 21 5 H5H5H3H3H3H5H3H3
+wd 40 5 H3H5H3
+wd 55 5 H5H5H3H3H3
+wd 67 5 H3H3H5H3H3
+wd 85 5 H5H3H3H3H3H5H5H3
+wd 110 5 H3H5H3H3
+wd 121 5 H3H3H3
+wd 26 6 H3H5H3H3H3H5H5H3H3H3H3
+wd 47 6 H3H3H5H3H3
+wd 70 6 H3H3H3H5H3H3H3
+wd 90 6 H5H3H3
+wd 111 6 H3H3H5H5H3H3H3H3
+wd 2 9 H3H5H3H3H3H5H5
+wd 18 9 H3H3H3H5H3
+wd 36 9 H5H3H3H3H3H3H5
+wd 56 9 H3H3H5
+wd 66 9 H3H3H3H5H3
+wd 85 9 H3H3H3H3H5H5H3H3H3
+wd 104 9 H3H5H3
+wd 117 9 H3H3H3H3H5
+wd 9 10 H3H3H5H3H3H3
+wd 30 10 H3H3H3
+wd 46 10 H5H3H3H3H5H5H3
+wd 73 10 H3H3H5H5H3H3H3
+wd 95 10 H3H3H3H5H3H3
+wd 121 10 H3H5H3H3
+wd 4 13 H3H3H5H5H3H3H3H3
+wd 25 13 H3H5H3
+wd 38 13 H3H3H3H3H5H3H3H3H3
+wd 55 13 H3H3H5H3H3
+wd 67 13 H3H3H3H3H5H3
+wd 93 13 H5H3H3H3
+wd 110 13 H3H3H5H3H3H3H3
+wd 122 13 H3H3H3
+wd 13 14 H3H3H3H5
+wd 33 14 H5H3H3H3H3H3H5H5
+wd 47 14 H3H3H3
+wd 70 14 H3H3H5H3H3H3H3H3
+wd 98 14 H3H3H3
+wd 114 14 H5H5H3H3H3
+wd 3 17 H3H3H3H3H5H3H3
+wd 20 17 H5H5H3H3H3H3H3H3H5H3
+wd 44 17 H3H3H5H3
+wd 56 17 H3H3H3H5
+wd 66 17 H3H3H3H3
+wd 80 17 H3H5H3H3H3H3H3H5
+wd 102 17 H3H3H3H5H3H3H3H3H3
+wd 8 18 H3H3H3H5H3
+wd 28 18 H3H3H5H5H3H3H3
+wd 50 18 H3H3H5
+wd 69 18 H3H3H5H3
+wd 87 18 H3H3H3H3H5H5H3H3
+wd 108 18 H3H5H3H3
+wd 120 18 H3H3H3H3
+wd 25 7 H3H3
+wd 41 7 H1
+wd 75 7 H3H3
+wd 110 7 H1H1H1
+wd 9 11 H3H3H3
+wd 33 11 H1H1
+wd 52 11 H3H4
+wd 84 11 H1
+wd 119 11 H4H3
+wd 17 15 H3H3
+wd 46 15 H1
+wd 58 15 H3H3H3
+wd 98 15 H3H3H3
+wd 116 15 H1H1
+wd 30 9 H3H2H3
+wd 30 10 H2H2H2
+wd 97 13 H3H3
+wd 96 14 H3H2H2H3
+wd 101 18 H3H2H3
+wd 3 26 H3
+wd 4 29 H3
+wd 59 24 H4
+wd 60 27 H3
+wd 59 30 H4
+wd 67 25 H4
+wd 68 28 H3
+wd 67 29 H3
+wd 123 24 H3
+wd 124 27 H4
+wd 123 30 H4
+wd 14 23 H4H4
+wd 31 24 H3H3
+wd 47 23 H4
+wd 55 24 H3H3H3
+wd 78 23 H4H4H4
+wd 91 24 H3H3
+wd 105 23 H4
+wd 114 24 H3H3
+"""
+
+
+def diner_hand(side):
+    out = DINER_CLEAR
+    for line in DINER.strip().splitlines():
+        op, x, y, rest = line.split(" ", 3)
+        x, n = int(x), (2 if op == "colr" else len(rest) // 2)
+        w = 1 if op == "colr" else n
+        if side == 0 and x + w <= 62:
+            out += line + "\n"
+        elif side == 1 and x >= 66:
+            out += f"{op} {x - 64} {y} {rest}\n"
+    return out
+
+
+KITCHEN_TABLE = _clear(79, [(5, 6), (9, 10), (13, 14), (17, 18)], ["H3", "H5"], "H4") + """
+colr 17 5 H3 2
+colr 47 5 H3 2
+colr 70 5 H3 2
+colr 19 9 H3 2
+colr 32 9 H3 2
+colr 64 9 H3 2
+colr 17 13 H3 2
+colr 40 13 H3 2
+colr 61 13 H3 2
+colr 76 13 H3 2
+colr 10 17 H3 2
+colr 31 17 H3 2
+colr 52 17 H3 2
+colr 71 17 H3 2
+wd 3 5 H3H3H5H3H3
+wd 20 5 H5H3H3H3H3H5H3
+wd 54 5 H3H3H3H5
+wd 66 5 H5H3H3H3H3H3
+wd 9 6 H3H3H5
+wd 28 6 H3H3H3H3H3H5
+wd 46 6 H3H5H3
+wd 70 6 H3H3H3H3H5H3
+wd 2 9 H3H3H5H3H3H3
+wd 24 9 H3H3H3H3H5H3H3
+wd 44 9 H5H3H3H3
+wd 6 10 H3H3H3H5H5H3
+wd 30 10 H3H5H3H3H3H3
+wd 62 10 H3H3H3
+wd 74 10 H3H3H5
+wd 3 13 H3H3H5H3H3
+wd 29 13 H5H3H3H3H3H3H5
+wd 44 13 H3H3H3H3H5H3H3H3
+wd 66 13 H3H5H3H3H3
+wd 20 14 H3H3H3H5
+wd 45 14 H3H3H5H5H3
+wd 63 14 H3H3H3H3H3H5H5
+wd 3 17 H3H3H5H3
+wd 15 17 H3H3H3H3H5H3H3H3
+wd 34 17 H5H3H3H3H3H3H5
+wd 58 17 H3H3H3H5
+wd 18 18 H3H3H3H5H5H3
+wd 41 18 H3H5H3H3H3H3H3H3
+wd 64 18 H3H3H5H3
+wd 28 7 H3H3H3
+wd 62 7 H1
+wd 14 11 H3H3
+wd 55 11 H1H1H1
+wd 36 15 H3
+wd 69 15 H3H3H3H4
+wd 46 10 H3H2H2H3
+wd 47 9 H3H3
+wd 13 18 H3H2H3
+wd 3 25 H4
+wd 4 29 H3
+wd 76 27 H3
+wd 75 30 H4
+wd 20 23 H4H4
+wd 34 24 H3H3
+wd 52 23 H4
+wd 63 24 H3H3H3
+"""
+
+TRESTLE_TABLE = _clear(62, [(5, 7), (10, 12), (15, 17)], ["H3", "H5"], "H4", rows=(5, 17)) + """
+colr 13 5 H3 2
+colr 36 5 H3 3
+colr 58 5 H3 3
+colr 30 10 H3 3
+colr 46 10 H3 3
+colr 11 15 H3 3
+colr 24 15 H3 3
+colr 54 15 H3 3
+wd 3 5 H3H3H5H3
+wd 19 5 H5H3H3H3H3H5H3H3H3
+wd 41 5 H3H3H5H3
+wd 52 5 H3H3H3H3H5
+wd 9 6 H3H3H3
+wd 28 6 H3H5H3H3H3H3H5
+wd 49 6 H3H3H3H5H3
+wd 22 7 H3H3H5H3H3
+wd 38 7 H3H3H3
+wd 55 7 H3H5H3H3
+wd 3 10 H3H3H5
+wd 26 10 H3H3H3H3H5H3
+wd 37 10 H5H3H3H3
+wd 31 11 H3H3H3H5H3H3H3
+wd 48 11 H3H3H5
+wd 57 11 H3H3H3H5H3
+wd 4 12 H3H3H3H3H5H3
+wd 17 12 H3H5H3H3
+wd 36 12 H3H3H3H3H3H5H5H3
+wd 56 12 H3H3H5
+wd 3 15 H3H3H5H3H3H3
+wd 21 15 H5H3H3H3
+wd 42 15 H3H3H3H3H5
+wd 56 15 H3H3H3
+wd 8 16 H3H3H3H3H5H3H3
+wd 30 16 H3H3H5H3H3
+wd 47 16 H3H5H3H3H3H3
+wd 4 17 H3H3H5
+wd 18 17 H3H3H3H3H3H5H3
+wd 39 17 H3H3H3
+wd 52 17 H5H3H3H3H3
+wd 33 16 H3H2H2H3
+wd 34 15 H3H3
+wd 14 12 H3H2H3
+wd 24 8 H3H3
+wd 44 8 H1H1
+wd 60 8 H3
+wd 12 13 H3H3H3
+wd 35 13 H1
+wd 51 13 H3H3
+wd 8 25 H3
+wd 7 29 H2
+wd 15 24 H5
+wd 16 28 H4
+wd 49 26 H3
+wd 48 30 H4
+wd 56 25 H4
+wd 57 29 H5
+wd 18 27 H4H4
+wd 30 27 H3H3H4
+wd 41 27 H4H4H4
+wd 14 28 H2H2
+wd 36 28 H4H4H4
+wd 47 28 H2
+"""
+
+SMITHY_TABLE = _clear(46, [(4, 6), (9, 11), (14, 16), (19, 21)], ["H1", "H3"], "H2", rows=(4, 21)).replace(
+    "swap 0 4 46 21 H1 H2\n", "") + "".join(
+    f"swap 0 {a} 46 {b} H1 H2\n" for a, b in ((4, 6), (9, 11), (14, 16), (19, 21))) + """
+wd 15 18 H3H3H3H3H3
+colr 9 5 K2 2
+colr 9 10 K2 2
+colr 9 15 K2 2
+colr 9 19 K2 2
+colr 37 5 K2 2
+colr 37 10 K2 2
+colr 37 15 K2 2
+colr 37 19 K2 2
+col 9 3 K4K1
+col 9 9 K4K1
+col 9 14 K4K1
+col 9 20 K4K1
+col 37 6 K4K1
+col 37 11 K4K1
+col 37 17 K4K1
+col 37 20 K4K1
+p 8 13 stone 2
+p 8 16 stone 2
+p 10 7 stone 2
+p 10 18 stone 2
+p 36 9 stone 2
+p 36 15 stone 2
+p 38 13 stone 3
+p 38 20 stone 3
+colr 18 4 H1 3
+colr 45 4 H1 3
+colr 31 9 H1 3
+colr 42 9 H1 3
+colr 4 14 H1 3
+colr 32 14 H1 3
+colr 16 19 H1 3
+colr 28 19 H1 3
+wd 2 4 H1H1H3H1
+wd 13 4 H1H1H1H3H1H1
+wd 41 4 H3H1H1H1H3H1
+wd 19 5 H3H1H1H1H1H3
+wd 14 6 H1H3H1H1H1
+wd 26 6 H1H1H3H1H1H1H1
+wd 2 9 H1H1H3H1H1
+wd 30 9 H3H1H1H1H3H1H1
+wd 41 9 H1H1H1H1
+wd 30 10 H1H1H3H1H1H1
+wd 29 11 H1H1H1H3H1H1H1
+wd 2 14 H1H3H1
+wd 18 14 H1H1H3H1H1H1H3
+wd 30 14 H1H1H1H1
+wd 28 15 H1H3H1H1H1H1
+wd 16 16 H1H1H1H1H3H1H1H1H1
+wd 2 19 H1H1H1H3H1
+wd 22 19 H1H1H3H1H1H1
+wd 30 19 H1H1H1H1H1H3H1
+wd 24 20 H1H1H1H3H1H1H1H1
+wd 20 21 H3H1H1H1H1H1
+wd 41 21 H1H3H1H1H1
+wd 20 7 H2H2
+wd 41 7 H2H3H2
+wd 14 12 H2H2H2
+wd 28 12 H2
+wd 44 12 H2H2
+wd 30 17 H2H2
+wd 6 17 H2
+wd 15 17 H1H1H1H1
+wd 16 18 H1H1H1
+wd 14 19 H1H1H1H1H1
+wd 16 20 H1H1H1H1H1H1
+wd 18 21 H1H1
+wd 43 10 H3H3
+wd 43 11 H1H1H1
+wd 21 6 H3H1H1H3
+wd 41 21 H3
+wd 4 27 H2
+wd 6 26 H3
+wd 41 28 H2
+wd 43 27 H3
+wd 42 26 H2
+wd 14 26 H2H2
+wd 12 27 H2
+wd 22 26 H2H2H2
+wd 31 27 H2H2
+"""
+
+HATTER_TABLE = (
+    "swap 1 3 46 3 H4 H6\n" + "".join(f"swap 1 {a} 46 {b} {t} H5\n" for a, b in ((4, 6), (9, 11), (14, 16), (19, 21))
+                                       for t in ("H4", "H6")) + """
+swap 9 9 38 9 m3 c3
+swap 9 15 38 15 m3 c3
+swap 9 12 38 12 c2 c3
+fill 4 8 6 8 H6
+fill 4 9 6 11 H5
+fill 4 12 6 12 H3
+fill 4 13 6 13 H6
+fill 4 14 6 16 H5
+fill 41 8 43 8 H6
+fill 41 9 43 11 H5
+fill 41 12 43 12 H3
+fill 41 13 43 13 H6
+fill 41 14 43 16 H5
+wd 2 4 H4H4H6H4
+wd 33 4 H6H4H4
+wd 42 4 H4H4H4H6
+wd 22 5 H4H4H4H4H6
+wd 38 5 H4H6H4H4H4
+wd 12 3 H5H5
+wd 30 3 H5H5H5
+wd 43 3 H5
+colr 12 4 H4 2
+colr 31 4 H4 2
+colr 2 9 H4 3
+colr 44 9 H4 3
+colr 3 14 H4 3
+colr 45 14 H4 2
+wd 1 9 H4H4H6
+wd 44 10 H4H4H4
+wd 2 15 H4H4H4H6
+wd 44 15 H4H6H4
+wd 2 7 H4
+wd 44 7 H2H2
+wd 3 17 H2H2
+wd 45 17 H4
+wd 2 19 H4H4H4H6H4H4
+wd 30 19 H4H4H4H4H6H4H4H4
+wd 42 19 H4H4H6
+wd 22 20 H4H4H6H4H4H4
+wd 2 21 H4H4H6H4
+wd 31 21 H4H6H4H4H4
+colr 6 19 H4 2
+colr 21 19 H4 3
+colr 38 19 H4 3
+row 9 9 m3m3c3m3c3c3m3
+row 19 9 m3c3c3m3m3c3
+row 30 9 c3m3m3c3
+row 9 15 m3m3c3c3m3c3m3
+row 20 15 m3m3c3m3c3c3m3m3m3c3m3c3c3c3m3m3c3m3
+ro 10 12 c2c2
+ro 16 12 c2
+ro 9 10 c2
+ro 31 10 c2c2
+ro 11 14 c2
+ro 20 14 c2c2
+ro 29 14 c2
+ro 36 14 c2c2c2
+ro 11 16 c2
+ro 22 16 c2c2c2
+ro 33 16 c2c2
+ro 15 8 c2c2
+ro 24 8 c2
+row 4 8 m2m3m4
+row 5 10 m2m3
+row 3 12 m2m3m4m3
+row 4 15 m2m3m3
+row 41 9 m4m3
+row 41 11 m4m3m2m2
+row 41 13 m3m2
+row 41 14 m4
+row 41 16 m3m3m2
+wd 5 28 H4
+wd 4 30 H5
+wd 5 27 H2
+wd 43 27 H4
+wd 42 29 H5
+wd 43 30 H2
+wd 14 27 H2H2
+wd 28 26 H5H5
+wd 34 27 H4H4H4
+""")
+
+YOUNG_TABLE = "".join(f"swap 1 {a} 46 {b} {t} t5\n" for a, b in ((4, 6), (9, 11), (14, 16), (19, 21))
+                      for t in ("t3", "t4", "t6")) + """
+row 32 18 t6t6t6
+colr 11 4 t4 3
+colr 30 4 t4 3
+colr 16 9 t4 3
+colr 45 9 t4 3
+colr 7 14 t4 3
+colr 34 14 t4 3
+colr 24 19 t4 3
+colr 43 19 t4 3
+wd 2 4 t4t4t6t4
+wd 14 4 t4t4t4t6
+wd 27 4 t4t6t4t4t4
+wd 41 4 t4t4t6
+wd 21 5 t4t4t6
+wd 33 5 t6t4t4t4t4t4
+wd 17 6 t4t4t4t4t6t4
+wd 28 6 t4t4t4
+wd 2 9 t4t4t4t6t4
+wd 20 9 t6t4t4t4t4t4t6
+wd 16 10 t4t4t6t4t4
+wd 1 11 t4t6t4
+wd 31 11 t6t4t4
+wd 2 14 t4t4t4t6t4t4
+wd 24 14 t6t4t4t4t4
+wd 38 14 t4t4t6t4t4t4
+wd 5 15 t4t4t6t4
+wd 20 15 t4t4t4t4t4t6
+wd 2 16 t4t4t4
+wd 14 16 t6t4t4t4t4t4t4
+wd 38 16 t4t4t4t4t6
+wd 3 19 t4t4t6t4t4t4t4t4
+wd 18 19 t4t4t4t6
+wd 30 19 t4t4t4t4t4
+wd 40 19 t6t4t4t4
+wd 12 20 t4t4t4t4t4t6t4
+wd 27 20 t4t6t4t4
+wd 4 21 t4t4t6t4t4
+wd 25 21 t6t4t4t4t4t4t4
+wd 17 5 t4t3t3t4
+wd 28 20 t3t3
+wd 18 6 t3t3t3
+wd 38 5 t3t3
+wd 2 10 t3t3t3
+wd 44 10 t3t3
+wd 22 15 t3t3t3t3
+wd 5 19 t3t3
+wd 33 21 t3t3t3
+wd 11 7 t4t4
+wd 31 7 t4
+wd 25 7 t5
+wd 41 12 t4t4t4
+wd 18 12 t5t5
+wd 36 17 t5t5t5
+wd 9 17 t4
+wd 32 16 t3t3
+wd 31 17 t3
+wd 34 17 t3
+row 32 18 t4t4
+wd 40 18 t4t4t3
+wd 5 27 t4
+wd 4 29 t4
+wd 5 30 t4
+wd 42 26 t4
+wd 43 28 t4
+wd 42 30 t5
+wd 14 27 t4t4
+wd 24 26 t6t6
+wd 31 27 t4t4t4
+wd 20 26 t3
+"""
+
+HAND.update({"diner-table-l": diner_hand(0), "diner-table-r": diner_hand(1), "kitchen-table": KITCHEN_TABLE,
+             "trestle-table": TRESTLE_TABLE, "smithy-table": SMITHY_TABLE, "hatter-table": HATTER_TABLE,
+             "young-table": YOUNG_TABLE})
+P3F5C1 = ["diner-table-l", "diner-table-r", "kitchen-table", "trestle-table", "smithy-table", "hatter-table",
+          "young-table"]
 
 
 def main():
