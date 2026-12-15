@@ -82,26 +82,10 @@
     "general-store": {
       "set": "brimmer",
       "rooms": [
-        {
-          "name": "shop",
-          "rect": [3, 19, 18, 29],
-          "look": "t"
-        },
-        {
-          "name": "shop bay",
-          "rect": [19, 24, 22, 29],
-          "look": "t"
-        },
-        {
-          "name": "living room",
-          "rect": [10, 11, 22, 15],
-          "look": "b"
-        },
-        {
-          "name": "kitchen",
-          "rect": [24, 10, 29, 15],
-          "look": "b"
-        },
+        { "name": "shop", "rect": [3, 19, 18, 29], "look": "t" },
+        { "name": "shop bay", "rect": [19, 24, 22, 29], "look": "t" },
+        { "name": "living room", "rect": [10, 11, 22, 15], "look": "b" },
+        { "name": "kitchen", "rect": [24, 10, 29, 15], "look": "b" },
         {
           "name": "parents' bedroom",
           "rect": [3, 7, 8, 15],
@@ -118,30 +102,12 @@
         }
       ],
       "passages": [
-        {
-          "rect": [9, 30, 10, 31],
-          "look": "t"
-        },
-        {
-          "rect": [9, 32, 9, 32],
-          "look": "t"
-        },
-        {
-          "rect": [15, 16, 16, 18],
-          "look": "t"
-        },
-        {
-          "rect": [9, 12, 9, 13],
-          "look": "b"
-        },
-        {
-          "rect": [15, 8, 16, 10],
-          "look": "b"
-        },
-        {
-          "rect": [23, 13, 23, 14],
-          "look": "b"
-        }
+        { "rect": [9, 30, 10, 31], "look": "t" },
+        { "rect": [9, 32, 9, 32], "look": "t" },
+        { "rect": [15, 16, 16, 18], "look": "t" },
+        { "rect": [9, 12, 9, 13], "look": "b" },
+        { "rect": [15, 8, 16, 10], "look": "b" },
+        { "rect": [23, 13, 23, 14], "look": "b" }
       ],
       "steps": [
         [15, 16],
@@ -156,11 +122,7 @@
           "20": "window",
           "21": "window"
         },
-        "b": {
-          "11": "patch",
-          "21": "patch",
-          "26": "window"
-        }
+        "b": { "11": "patch", "21": "patch", "26": "window" }
       },
       "builtins": [
         ["shelf-0", 4, 19],
@@ -228,250 +190,118 @@
     "smithy": {
       "set": "brimmer",
       "rooms": [
+        { "name": "smithy shop", "rect": [5, 16, 20, 22], "look": "t" },
+        { "name": "forge", "rect": [15, 14, 20, 15], "look": "t" },
         {
-          "name": "smithy shop",
-          "rect": [4, 19, 19, 25],
-          "look": "t"
-        },
-        {
-          "name": "forge",
-          "rect": [14, 17, 19, 18],
-          "look": "t"
-        },
-        {
-          "name": "kitchen",
-          "rect": [1, 3, 10, 6],
-          "look": "b"
-        },
-        {
-          "name": "living room",
-          "rect": [4, 10, 11, 15],
+          "name": "kitchen and sitting room",
+          "rect": [5, 3, 19, 10],
           "look": "b"
         },
         {
           "name": "Bramwell's bedroom",
-          "rect": [13, 4, 19, 13],
+          "rect": [1, 5, 3, 8],
           "look": "b",
           "wallpaper": "wallpaper-ironband",
           "floor": "floor-ironplate"
         }
       ],
       "passages": [
-        {
-          "rect": [7, 7, 8, 9],
-          "look": "b"
-        },
-        {
-          "rect": [12, 11, 12, 12],
-          "look": "b"
-        },
-        {
-          "rect": [7, 16, 8, 18],
-          "look": "t"
-        },
-        {
-          "rect": [7, 26, 8, 28],
-          "look": "t"
-        }
+        { "rect": [4, 6, 4, 7], "look": "b" },
+        { "rect": [8, 11, 9, 15], "look": "t" },
+        { "rect": [8, 23, 9, 25], "look": "t" }
       ],
       "steps": [
-        [7, 16],
-        [8, 16]
+        [8, 11],
+        [9, 11]
       ],
       "strips": {
-        "t": {
-          "12": "post",
-          "15": "post"
-        },
-        "b": {
-          "3": "patch",
-          "9": "patch"
-        }
+        "t": { "13": "post", "16": "post" },
+        "b": { "3": "patch", "9": "patch" }
       },
       "builtins": [
-        ["counter-left", 5, 21],
-        ["counter-mid", 6, 21],
-        ["counter-scales", 7, 21],
-        ["counter-mid-b", 8, 21],
-        ["counter-right", 9, 21],
-        ["kcounter", 5, 3],
-        ["ksink", 6, 3],
-        ["kcounter", 7, 3],
-        ["kcounter", 8, 3],
-        ["krange", 9, 3],
-        ["klarder", 10, 3],
-        ["crates", 11, 20],
-        ["forge", 16, 17],
-        ["tool-rack-3", 4, 19],
-        ["tool-rack-2", 9, 19],
-        ["ore-bin-1", 13, 20],
-        ["ore-bin-0", 19, 20],
-        ["anvil", 16, 20],
-        ["ore-bin-1", 19, 22],
-        ["quench-tub", 15, 22],
-        ["grinder", 12, 24],
-        ["bar-rack", 4, 25],
-        ["burrow-rug-0", 6, 14],
-        ["braided-rug-0", 15, 12],
-        ["ledger-painting-0", 7, 9, 12],
-        ["brimmer-wall-lamp-0", 8, 9, 10],
-        ["brimmer-wall-lamp-0", 16, 3, 10],
-        ["quilt-bed-1", 14, 5],
-        ["favour-shelf-0", 18, 4],
-        ["round-burrow-table-0", 6, 6],
-        ["burrow-chair-0", 8, 5],
-        ["burrow-hearth-0", 9, 10],
-        ["burrow-plant-0", 11, 10],
-        ["armchair-0", 5, 12],
-        ["armchair-2", 6, 12],
-        ["burrow-plant-0", 7, 12],
-        ["pantry-shelf-2", 1, 3],
-        ["pantry-shelf-0", 2, 3],
-        ["pantry-shelf-1", 3, 3],
-        ["pantry-shelf-0", 1, 6],
-        ["pantry-shelf-2", 2, 6]
+        ["counter-left", 6, 18],
+        ["counter-mid", 7, 18],
+        ["counter-scales", 8, 18],
+        ["counter-mid-b", 9, 18],
+        ["counter-right", 10, 18],
+        ["crates", 12, 17],
+        ["forge", 17, 14],
+        ["tool-rack-3", 5, 16],
+        ["tool-rack-2", 10, 16],
+        ["ore-bin-1", 14, 17],
+        ["ore-bin-0", 20, 17],
+        ["anvil", 17, 17],
+        ["ore-bin-1", 20, 19],
+        ["quench-tub", 16, 19],
+        ["grinder", 13, 21],
+        ["bar-rack", 5, 22]
       ]
     },
     "hatter": {
       "set": "brimmer",
       "rooms": [
+        { "name": "hat shop", "rect": [1, 29, 17, 36], "look": "t" },
         {
-          "name": "hat shop",
-          "rect": [2, 19, 18, 26],
-          "look": "t"
-        },
-        {
-          "name": "kitchen",
-          "rect": [10, 3, 23, 6],
-          "look": "b"
-        },
-        {
-          "name": "living room",
-          "rect": [8, 11, 18, 15],
-          "look": "b"
+          "name": "Barnaby's sketching room",
+          "rect": [7, 3, 16, 8],
+          "look": "b",
+          "wallpaper": "wallpaper-fern",
+          "floor": "floor-leaf"
         },
         {
           "name": "Cordelia's bedroom",
-          "rect": [1, 10, 6, 14],
+          "rect": [4, 12, 9, 17],
           "look": "b",
           "wallpaper": "wallpaper-linen",
           "floor": "floor-planks"
         },
-        {
-          "name": "Barnaby's bedroom",
-          "rect": [20, 10, 25, 14],
-          "look": "b",
-          "wallpaper": "wallpaper-fern",
-          "floor": "floor-leaf"
-        }
+        { "name": "kitchen", "rect": [14, 14, 20, 18], "look": "b" },
+        { "name": "workroom", "rect": [6, 22, 17, 25], "look": "b" }
       ],
       "passages": [
-        {
-          "rect": [12, 7, 13, 10],
-          "look": "b"
-        },
-        {
-          "rect": [7, 12, 7, 13],
-          "look": "b"
-        },
-        {
-          "rect": [19, 12, 19, 13],
-          "look": "b"
-        },
-        {
-          "rect": [12, 16, 13, 18],
-          "look": "t"
-        },
-        {
-          "rect": [12, 27, 13, 29],
-          "look": "t"
-        }
+        { "rect": [11, 9, 12, 21], "look": "b" },
+        { "rect": [10, 14, 10, 15], "look": "b" },
+        { "rect": [13, 15, 13, 16], "look": "b" },
+        { "rect": [11, 26, 12, 28], "look": "t" },
+        { "rect": [11, 37, 12, 39], "look": "t" }
       ],
       "steps": [
-        [12, 16],
-        [13, 16]
+        [11, 26],
+        [12, 26]
       ],
       "strips": {
-        "t": {
-          "3": "post",
-          "5": "post",
-          "16": "post"
-        },
-        "b": {
-          "9": "patch",
-          "22": "patch"
-        }
+        "t": { "2": "post", "4": "post", "15": "post" },
+        "b": { "9": "patch", "14": "patch" }
       },
       "builtins": [
-        ["shelf-0", 7, 19],
-        ["shelf-5", 8, 19],
-        ["shelf-2", 9, 19],
-        ["shelf-7", 10, 19],
-        ["shelf-4", 11, 19],
-        ["shelf-1", 14, 19],
-        ["shelf-8", 15, 19],
-        ["shelf-3", 16, 19],
-        ["shelf-6", 17, 19],
-        ["shelf-0", 18, 19],
-        ["counter-left", 9, 21],
-        ["counter-mid", 10, 21],
-        ["counter-mid-b", 11, 21],
-        ["counter-right", 12, 21],
-        ["hat-display-0", 2, 23],
-        ["kcounter", 10, 3],
-        ["ksink", 11, 3],
-        ["kcounter", 12, 3],
-        ["kcounter", 13, 3],
-        ["krange", 14, 3],
-        ["kcounter", 15, 3],
-        ["kcounter", 16, 3],
-        ["klarder", 17, 3],
-        ["hat-display-1", 5, 22],
-        ["hat-table", 15, 24],
-        ["sewing-machine", 8, 24],
-        ["dye-pots", 9, 24],
-        ["sewing-table", 2, 25],
-        ["hat-bench", 16, 26],
-        ["burrow-rug-0", 3, 14],
-        ["burrow-rug-0", 14, 14],
-        ["burrow-rug-0", 21, 14],
-        ["brimmer-wall-lamp-0", 11, 10, 10],
-        ["ledger-painting-0", 12, 10, 12],
-        ["brimmer-wall-lamp-0", 4, 9, 10],
-        ["brimmer-wall-lamp-0", 23, 9, 10],
-        ["quilt-bed-1", 2, 11],
-        ["favour-shelf-0", 5, 10],
-        ["favour-shelf-0", 20, 10],
-        ["quilt-bed-1", 24, 11],
-        ["burrow-hearth-0", 13, 11],
-        ["burrow-plant-0", 15, 11],
-        ["armchair-0", 10, 13],
-        ["armchair-2", 11, 13],
-        ["round-burrow-table-0", 14, 6],
-        ["burrow-chair-1", 16, 6],
-        ["burrow-plant-0", 9, 13],
-        ["hat-peg-lamp-0", 12, 13],
-        ["pantry-shelf-1", 19, 3],
-        ["pantry-shelf-0", 20, 3],
-        ["pantry-shelf-2", 21, 3],
-        ["pantry-shelf-1", 22, 3],
-        ["pantry-shelf-2", 23, 3],
-        ["dresser", 22, 6]
+        ["shelf-0", 6, 29],
+        ["shelf-5", 7, 29],
+        ["shelf-2", 8, 29],
+        ["shelf-7", 9, 29],
+        ["shelf-4", 10, 29],
+        ["shelf-1", 13, 29],
+        ["shelf-8", 14, 29],
+        ["shelf-3", 15, 29],
+        ["shelf-6", 16, 29],
+        ["shelf-0", 17, 29],
+        ["counter-left", 8, 31],
+        ["counter-mid", 9, 31],
+        ["counter-mid-b", 10, 31],
+        ["counter-right", 11, 31],
+        ["hat-display-0", 1, 33],
+        ["hat-display-1", 4, 32],
+        ["hat-table", 14, 34],
+        ["sewing-machine", 7, 34],
+        ["dye-pots", 8, 34],
+        ["sewing-table", 1, 35],
+        ["hat-bench", 15, 36]
       ]
     },
     "inn": {
       "set": "brimmer",
       "rooms": [
-        {
-          "name": "tap room",
-          "rect": [1, 15, 22, 30],
-          "look": "t"
-        },
-        {
-          "name": "guest rooms",
-          "rect": [4, 3, 22, 11],
-          "look": "b"
-        },
+        { "name": "tap room", "rect": [1, 15, 22, 30], "look": "t" },
+        { "name": "guest rooms", "rect": [4, 3, 22, 11], "look": "b" },
         {
           "name": "courier's room",
           "rect": [24, 4, 29, 10],
@@ -479,16 +309,8 @@
           "wallpaper": "wallpaper-ashlar",
           "floor": "floor-slate"
         },
-        {
-          "name": "pantry",
-          "rect": [31, 8, 37, 12],
-          "look": "b"
-        },
-        {
-          "name": "kitchen",
-          "rect": [25, 16, 32, 21],
-          "look": "b"
-        },
+        { "name": "pantry", "rect": [31, 8, 37, 12], "look": "b" },
+        { "name": "kitchen", "rect": [25, 16, 32, 21], "look": "b" },
         {
           "name": "Pim's room",
           "rect": [34, 16, 39, 21],
@@ -496,11 +318,7 @@
           "wallpaper": "wallpaper-stars",
           "floor": "floor-starlit"
         },
-        {
-          "name": "family room",
-          "rect": [25, 25, 34, 31],
-          "look": "b"
-        },
+        { "name": "family room", "rect": [25, 25, 34, 31], "look": "b" },
         {
           "name": "Hattie and Podge's bedroom",
           "rect": [36, 25, 42, 31],
@@ -510,55 +328,22 @@
         }
       ],
       "passages": [
-        {
-          "rect": [10, 31, 11, 33],
-          "look": "t"
-        },
-        {
-          "rect": [14, 12, 15, 14],
-          "look": "t"
-        },
-        {
-          "rect": [23, 18, 24, 19],
-          "look": "t"
-        },
-        {
-          "rect": [23, 6, 23, 7],
-          "look": "b"
-        },
-        {
-          "rect": [31, 13, 32, 15],
-          "look": "b"
-        },
-        {
-          "rect": [33, 18, 33, 19],
-          "look": "b"
-        },
-        {
-          "rect": [28, 22, 29, 24],
-          "look": "b"
-        },
-        {
-          "rect": [35, 27, 35, 28],
-          "look": "b"
-        }
+        { "rect": [10, 31, 11, 33], "look": "t" },
+        { "rect": [14, 12, 15, 14], "look": "t" },
+        { "rect": [23, 18, 24, 19], "look": "t" },
+        { "rect": [23, 6, 23, 7], "look": "b" },
+        { "rect": [31, 13, 32, 15], "look": "b" },
+        { "rect": [33, 18, 33, 19], "look": "b" },
+        { "rect": [28, 22, 29, 24], "look": "b" },
+        { "rect": [35, 27, 35, 28], "look": "b" }
       ],
       "steps": [
         [14, 12],
         [15, 12]
       ],
       "strips": {
-        "t": {
-          "4": "post",
-          "9": "post",
-          "14": "post",
-          "20": "post"
-        },
-        "b": {
-          "8": "patch",
-          "27": "patch",
-          "38": "patch"
-        }
+        "t": { "4": "post", "9": "post", "14": "post", "20": "post" },
+        "b": { "8": "patch", "27": "patch", "38": "patch" }
       },
       "builtins": [
         ["counter-left", 3, 18],
@@ -641,147 +426,63 @@
     "sawmill": {
       "set": "brimmer",
       "rooms": [
-        {
-          "name": "shop",
-          "rect": [4, 20, 15, 27],
-          "look": "t"
-        },
-        {
-          "name": "workshop",
-          "rect": [17, 19, 29, 28],
-          "look": "t"
-        },
-        {
-          "name": "Wren's room",
-          "rect": [10, 3, 15, 7],
-          "look": "b",
-          "wallpaper": "wallpaper-daisy",
-          "floor": "floor-rush"
-        },
-        {
-          "name": "living room",
-          "rect": [8, 11, 17, 15],
-          "look": "b"
-        },
+        { "name": "shop", "rect": [3, 22, 14, 29], "look": "t" },
+        { "name": "workshop", "rect": [16, 21, 28, 30], "look": "t" },
         {
           "name": "Tilda and Rufus's bedroom",
-          "rect": [1, 7, 6, 15],
+          "rect": [1, 3, 6, 8],
           "look": "b",
           "wallpaper": "wallpaper-moss",
           "floor": "floor-birch"
         },
         {
-          "name": "kitchen",
-          "rect": [19, 7, 25, 15],
-          "look": "b"
+          "name": "Wren's room",
+          "rect": [19, 3, 24, 8],
+          "look": "b",
+          "wallpaper": "wallpaper-daisy",
+          "floor": "floor-rush"
         },
-        {
-          "name": "pantry",
-          "rect": [27, 10, 29, 14],
-          "look": "b"
-        }
+        { "name": "gallery", "rect": [8, 5, 17, 8], "look": "b" },
+        { "name": "hall", "rect": [3, 12, 24, 17], "look": "t" }
       ],
       "passages": [
-        {
-          "rect": [12, 8, 13, 10],
-          "look": "b"
-        },
-        {
-          "rect": [7, 12, 7, 13],
-          "look": "b"
-        },
-        {
-          "rect": [18, 13, 18, 14],
-          "look": "b"
-        },
-        {
-          "rect": [26, 12, 26, 13],
-          "look": "b"
-        },
-        {
-          "rect": [10, 16, 11, 19],
-          "look": "t"
-        },
-        {
-          "rect": [16, 23, 16, 24],
-          "look": "t"
-        },
-        {
-          "rect": [7, 28, 8, 30],
-          "look": "t"
-        }
+        { "rect": [7, 6, 7, 7], "look": "b" },
+        { "rect": [18, 6, 18, 7], "look": "b" },
+        { "rect": [11, 9, 12, 11], "look": "t" },
+        { "rect": [9, 18, 10, 21], "look": "t" },
+        { "rect": [15, 25, 15, 26], "look": "t" },
+        { "rect": [6, 30, 7, 32], "look": "t" }
       ],
       "steps": [
-        [10, 16],
-        [11, 16]
+        [11, 9],
+        [12, 9]
       ],
       "strips": {
-        "t": {
-          "6": "post",
-          "12": "post",
-          "22": "post",
-          "27": "post"
-        },
-        "b": {
-          "3": "patch",
-          "21": "patch"
-        }
+        "t": { "5": "post", "11": "post", "21": "post", "26": "post" },
+        "b": { "3": "patch", "21": "patch" }
       },
       "builtins": [
-        ["counter-left", 6, 22],
-        ["counter-mid", 7, 22],
-        ["counter-mid-b", 8, 22],
-        ["counter-mid", 9, 22],
-        ["counter-right", 10, 22],
-        ["crates", 10, 26],
-        ["crates", 12, 26],
-        ["crates", 14, 27],
-        ["kcounter", 19, 7],
-        ["ksink", 20, 7],
-        ["kcounter", 21, 7],
-        ["kcounter", 22, 7],
-        ["krange", 23, 7],
-        ["kcounter", 24, 7],
-        ["klarder", 25, 7],
-        ["lumber-rack-0", 17, 19],
-        ["lumber-rack-1", 20, 19],
-        ["lumber-rack-0", 23, 19],
-        ["lumber-rack-1", 26, 19],
-        ["lumber-rack-1", 4, 20],
-        ["lumber-rack-0", 7, 20],
-        ["saw-bench", 20, 22],
-        ["mill-gear-top", 28, 22],
-        ["lumber-stack", 13, 23],
-        ["mill-gear-base", 28, 24],
-        ["lumber-rack-side", 4, 26],
-        ["log-rack-tall", 26, 26],
-        ["log-rack-low", 19, 27],
-        ["burrow-rug-0", 3, 14],
-        ["burrow-rug-0", 11, 15],
-        ["brimmer-wall-lamp-0", 11, 10, 10],
-        ["ledger-painting-0", 13, 10, 12],
-        ["brimmer-wall-lamp-0", 4, 6, 10],
-        ["brimmer-wall-lamp-0", 12, 2, 10],
-        ["quilt-bed-1", 10, 4],
-        ["favour-shelf-0", 14, 3],
-        ["quilt-bed-1", 2, 10],
-        ["favour-shelf-0", 5, 7],
-        ["burrow-hearth-0", 15, 11],
-        ["burrow-plant-0", 17, 11],
-        ["round-burrow-table-0", 21, 13],
-        ["burrow-chair-2", 23, 13],
-        ["armchair-0", 10, 13],
-        ["armchair-2", 11, 13],
-        ["burrow-plant-0", 9, 13],
-        ["hat-peg-lamp-0", 12, 13],
-        ["toy-crate", 14, 7],
-        ["pantry-shelf-0", 27, 10],
-        ["pantry-shelf-2", 28, 10],
-        ["pantry-shelf-1", 29, 10],
-        ["pantry-shelf-0", 29, 11],
-        ["pantry-shelf-2", 29, 12],
-        ["pantry-shelf-0", 29, 13],
-        ["pantry-shelf-1", 27, 14]
+        ["counter-left", 5, 24],
+        ["counter-mid", 6, 24],
+        ["counter-mid-b", 7, 24],
+        ["counter-mid", 8, 24],
+        ["counter-right", 9, 24],
+        ["crates", 9, 28],
+        ["crates", 11, 28],
+        ["crates", 13, 29],
+        ["lumber-rack-0", 16, 21],
+        ["lumber-rack-1", 19, 21],
+        ["lumber-rack-0", 22, 21],
+        ["lumber-rack-1", 25, 21],
+        ["lumber-rack-1", 3, 22],
+        ["lumber-rack-0", 6, 22],
+        ["saw-bench", 19, 24],
+        ["mill-gear-top", 27, 24],
+        ["lumber-stack", 12, 25],
+        ["mill-gear-base", 27, 26],
+        ["lumber-rack-side", 3, 28],
+        ["log-rack-tall", 25, 28],
+        ["log-rack-low", 18, 29]
       ]
     },
     "burrow-gardener": {
@@ -799,55 +500,26 @@
           "rect": [9, 6, 14, 11],
           "look": "b"
         },
-        {
-          "name": "garden room",
-          "rect": [17, 5, 31, 11],
-          "look": "b"
-        }
+        { "name": "garden room", "rect": [17, 5, 31, 11], "look": "b" }
       ],
       "passages": [
-        {
-          "rect": [8, 7, 8, 8],
-          "look": "b"
-        },
-        {
-          "rect": [15, 8, 16, 9],
-          "look": "b"
-        },
-        {
-          "rect": [24, 12, 25, 14],
-          "look": "b"
-        }
+        { "rect": [8, 7, 8, 8], "look": "b" },
+        { "rect": [15, 8, 16, 9], "look": "b" },
+        { "rect": [24, 12, 25, 14], "look": "b" }
       ],
       "steps": [],
       "strips": {
         "t": {},
-        "b": {
-          "11": "patch",
-          "21": "patch",
-          "28": "patch"
-        }
+        "b": { "11": "patch", "21": "patch", "28": "patch" }
       },
       "builtins": []
     },
     "burrow-retired": {
       "set": "brimmer",
       "rooms": [
-        {
-          "name": "kitchen",
-          "rect": [6, 3, 15, 8],
-          "look": "b"
-        },
-        {
-          "name": "pantry",
-          "rect": [17, 3, 23, 8],
-          "look": "b"
-        },
-        {
-          "name": "round parlour",
-          "rect": [9, 12, 22, 24],
-          "look": "b"
-        },
+        { "name": "kitchen", "rect": [6, 3, 15, 8], "look": "b" },
+        { "name": "pantry", "rect": [17, 3, 23, 8], "look": "b" },
+        { "name": "round parlour", "rect": [9, 12, 22, 24], "look": "b" },
         {
           "name": "Hester and Walter's bedroom",
           "rect": [1, 13, 7, 20],
@@ -862,46 +534,20 @@
           "wallpaper": "wallpaper-sprig",
           "floor": "floor-checker"
         },
-        {
-          "name": "sunroom",
-          "rect": [24, 20, 30, 25],
-          "look": "b"
-        }
+        { "name": "sunroom", "rect": [24, 20, 30, 25], "look": "b" }
       ],
       "passages": [
-        {
-          "rect": [13, 9, 14, 11],
-          "look": "b"
-        },
-        {
-          "rect": [17, 9, 18, 11],
-          "look": "b"
-        },
-        {
-          "rect": [8, 15, 8, 16],
-          "look": "b"
-        },
-        {
-          "rect": [23, 15, 23, 16],
-          "look": "b"
-        },
-        {
-          "rect": [23, 20, 23, 21],
-          "look": "b"
-        },
-        {
-          "rect": [15, 25, 16, 26],
-          "look": "b"
-        }
+        { "rect": [13, 9, 14, 11], "look": "b" },
+        { "rect": [17, 9, 18, 11], "look": "b" },
+        { "rect": [8, 15, 8, 16], "look": "b" },
+        { "rect": [23, 15, 23, 16], "look": "b" },
+        { "rect": [23, 20, 23, 21], "look": "b" },
+        { "rect": [15, 25, 16, 26], "look": "b" }
       ],
       "steps": [],
       "strips": {
         "t": {},
-        "b": {
-          "9": "patch",
-          "20": "patch",
-          "27": "patch"
-        }
+        "b": { "9": "patch", "20": "patch", "27": "patch" }
       },
       "builtins": []
     },
@@ -915,16 +561,8 @@
           "wallpaper": "wallpaper-fern",
           "floor": "floor-birch"
         },
-        {
-          "name": "shared nook",
-          "rect": [8, 4, 16, 9],
-          "look": "b"
-        },
-        {
-          "name": "kitchen",
-          "rect": [2, 13, 9, 18],
-          "look": "b"
-        },
+        { "name": "shared nook", "rect": [8, 4, 16, 9], "look": "b" },
+        { "name": "kitchen", "rect": [2, 13, 9, 18], "look": "b" },
         {
           "name": "Thistle's bedroom",
           "rect": [17, 12, 22, 18],
@@ -934,35 +572,14 @@
         }
       ],
       "passages": [
-        {
-          "rect": [7, 6, 7, 7],
-          "look": "b"
-        },
-        {
-          "rect": [12, 10, 13, 13],
-          "look": "b"
-        },
-        {
-          "rect": [10, 14, 15, 15],
-          "look": "b"
-        },
-        {
-          "rect": [16, 14, 16, 15],
-          "look": "b"
-        },
-        {
-          "rect": [4, 19, 5, 21],
-          "look": "b"
-        }
+        { "rect": [7, 6, 7, 7], "look": "b" },
+        { "rect": [12, 10, 13, 13], "look": "b" },
+        { "rect": [10, 14, 15, 15], "look": "b" },
+        { "rect": [16, 14, 16, 15], "look": "b" },
+        { "rect": [4, 19, 5, 21], "look": "b" }
       ],
       "steps": [],
-      "strips": {
-        "t": {},
-        "b": {
-          "12": "patch",
-          "5": "patch"
-        }
-      },
+      "strips": { "t": {}, "b": { "12": "patch", "5": "patch" } },
       "builtins": []
     }
   }

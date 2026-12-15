@@ -21,11 +21,11 @@ const SHOPS = {
 // Interiors rebuilt to their note 86 layouts keep their size here (#853, #855 to #860).
 const REBUILT: Record<string, [number, number]> = {
   "general-store": [31, 34],
-  sawmill: [31, 32],
+  sawmill: [30, 34],
   healer: [22, 29],
-  smithy: [21, 30],
+  smithy: [22, 27],
   library: [35, 34],
-  hatter: [27, 31],
+  hatter: [22, 41],
   "burrow-gardener": [33, 16],
   "burrow-retired": [32, 28],
   "burrow-young": [24, 23],
