@@ -157,8 +157,29 @@ def face(kind):
     return a
 
 
-def bays(n):
-    """Cell boundaries of the bays of an n cell face run."""
+def bays(n, salt=0):
+    """Cell boundaries of the bays of an n cell face run. V4d2 (review fix 10): bay widths 2 to 4
+    cells picked by a hash of the run (`salt`) so neighbouring arches differ whenever the run
+    allows it; without a salt, or a run too short to split, the even partition of before."""
+    if salt and n >= 4:
+        for tries in range(24):
+            h = (salt * 2654435761 + tries * 40503) & 0xFFFFFFFF
+            parts, left = [], n
+            while left > 0:
+                w = 2 + (h >> (2 * len(parts))) % 3
+                if left - w == 1:
+                    w += 1 if w < 4 else -1
+                w = min(w, left)
+                if w == 1 and parts:
+                    parts[-1] += 1
+                    break
+                parts.append(w)
+                left -= w
+            if all(2 <= p <= 5 for p in parts) and all(a != b for a, b in zip(parts, parts[1:])):
+                b = [0]
+                for p in parts:
+                    b.append(b[-1] + p)
+                return b
     nb = max(1, int(round(n / BAY)))
     return [int(round(i * n / nb)) for i in range(nb + 1)]
 
@@ -686,7 +707,7 @@ def render(grid, face_at, floor_at, tiles, door=(), plain=None):
             b.append(n)
             flat |= {(fy, x0 + c) for c in range(n)}
         else:
-            b = bays(n)
+            b = bays(n, fy * 37 + x0 * 11 + n)
             for i in range(len(b) - 1):
                 for c in range(b[i] * TS, b[i + 1] * TS):
                     drops[c] = arch_drop(c + 0.5, b[i] * TS, b[i + 1] * TS)
@@ -793,7 +814,7 @@ SHEET_ROWS = [
     ["cap-top", "cap-left", "cap-right", "cap-bottom", "corner-out-tl", "corner-out-tr", "corner-out-bl",
      "corner-out-br", "doorway", "passage"],
     ["board-a", "board-b", "board-c", "board-d", "reed-mat", "reed-runner"],
-    ["counter-left", "counter-mid", "counter-mid-b", "counter-right", "ward-bed", "willow-screen",
+    ["counter-left", "counter-mid", "counter-mid-b", "counter-right", "ward-bed", "ward-bed-b", "willow-screen",
      "herb-shelf-0", "herb-shelf-1", "herb-shelf-2", "herb-rack", "remedy-shelf-0", "remedy-shelf-1",
      "linen-shelf"],
     ["kcounter", "ksink", "kstove", "klarder", "plant-stand", "stand-elf", "sample-room"],

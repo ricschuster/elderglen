@@ -6,8 +6,8 @@ Draws the whole `src/content/maps/healer.json` (22 by 29, 3 row top walls since 
 the elf set (`seed.py` PNGs, `render` for the rims, the arches and the ribs), with the built-ins
 on the `fixtures` layer's blocks, Aurelle's own rooms furnished from the elf core set (note
 130), the elf furniture corner (the grown arch stand), and a human and a Brimmer standing in it
-on the game's ground shadow. Writes `art-source/build/review/v4d1-healer-3x.png` and the raw set
-at 8x as `v4d1-set-8x.png`.
+on the game's ground shadow. Writes `art-source/build/review/v4d2-healer-3x.png` and the raw set
+at 8x as `v4d2-set-8x.png`.
 
 One look for the whole building (ruling 1), so no room table: every floor cell takes the pale
 boards. Reed mats lie on the ward's and the waiting room's rug cells (ruling 2); the living
@@ -49,11 +49,11 @@ BUILT = [("kcounter", 1, 3), ("ksink", 2, 3), ("kcounter", 3, 3), ("kstove", 4, 
          ("linen-shelf", 5, 19), ("remedy-shelf-0", 6, 19), ("herb-shelf-2", 7, 19),
          ("counter-left", 3, 21), ("counter-mid", 4, 21), ("counter-mid-b", 5, 21), ("counter-right", 6, 21),
          ("plant-stand", 9, 22),
-         ("linen-shelf", 12, 15), ("remedy-shelf-1", 13, 15), ("herb-shelf-0", 14, 15), ("linen-shelf", 15, 15),
-         ("remedy-shelf-0", 16, 15), ("linen-shelf", 17, 15), ("herb-shelf-2", 18, 15),
-         ("remedy-shelf-1", 19, 15), ("linen-shelf", 20, 15),
+         ("linen-shelf", 12, 15), ("remedy-shelf-1", 13, 15), ("herb-shelf-0", 14, 15), ("herb-shelf-1", 15, 15),
+         ("remedy-shelf-0", 16, 15), ("remedy-shelf-1", 17, 15), ("herb-shelf-2", 18, 15),
+         ("remedy-shelf-0", 19, 15), ("linen-shelf", 20, 15),
          # the stretched 2 by 4 bed blocks take the bed at their top (as the Brimmer bed block)
-         ("ward-bed", 13, 17), ("ward-bed", 19, 17), ("ward-bed", 13, 24), ("ward-bed", 19, 24),
+         ("ward-bed", 13, 17), ("ward-bed-b", 19, 17), ("ward-bed-b", 13, 24), ("ward-bed", 19, 24),
          ("willow-screen", 17, 17), ("willow-screen", 17, 24),
          ("stand-elf", 3, 24)]
 MATS = [("reed-mat", 15, 21), ("reed-runner", 4, 23)]
@@ -110,8 +110,29 @@ def rgba(a, pal):
     return Image.fromarray(px.to_rgba(a, pal), "RGBA")
 
 
+def pools(base):
+    """V4d2 (review fix 9): a pale lit pool on the floor under each window by day, a flattened
+    ellipse of floor pixels one ramp step lighter (cream or thatch ramps only, seams stay)."""
+    base = base.copy()
+    for style, fid, tx, row, lift in WALLP:
+        if style is not None or fid != "window":
+            continue
+        cx, cy = (tx + 0.5) * TS, (row + 1) * TS + 5
+        for y in range(int(cy) - 5, int(cy) + 6):
+            for x in range(int(cx) - 11, int(cx) + 12):
+                if not (0 <= y < base.shape[0] and 0 <= x < base.shape[1]):
+                    continue
+                r2 = ((x + 0.5 - cx) / 10.0) ** 2 + ((y + 0.5 - cy) / 4.5) ** 2
+                if r2 > 1 or (r2 > 0.45 and (x + y) % 2):  # a dithered soft edge
+                    continue
+                i = base[y, x]
+                if px.RAMP_OF[i] in ("cream", "thatch") and px.STEP_OF[i] >= 2:
+                    base[y, x] = es.lit(i)
+    return base
+
+
 def compose(base, tiles, pal, fdefs, night=False):
-    out = rgba(base, pal)
+    out = rgba(base if night else pools(base), pal)
     for name, tx, ty in MATS:
         out.alpha_composite(rgba(tiles[name], pal), (tx * TS, ty * TS))
     stand = []
@@ -154,15 +175,15 @@ def main():
     pad, lab = 16, 18
     canvas = Image.new("RGBA", (pad + pw + pad, pad + lab + ph + pad), (50, 46, 44, 255))
     d = ImageDraw.Draw(canvas)
-    d.text((pad, pad), "Healer in the elf set: one grown look, V4d1 value pass (3x)", fill=(235, 225, 205, 255))
+    d.text((pad, pad), "Healer in the elf set: one grown look, V4d2 (3x)", fill=(235, 225, 205, 255))
     canvas.alpha_composite(pic.resize((pw, ph), Image.NEAREST), (pad, pad + lab))
     os.makedirs(REVIEW, exist_ok=True)
-    out = os.path.join(REVIEW, "v4d1-healer-3x.png")
+    out = os.path.join(REVIEW, "v4d2-healer-3x.png")
     canvas.save(out)
     sh = rgba(es.sheet(tiles), pal)
     bg = Image.new("RGBA", sh.size, (122, 108, 94, 255))
     bg.alpha_composite(sh)
-    bg.resize((sh.width * 8, sh.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v4d1-set-8x.png"))
+    bg.resize((sh.width * 8, sh.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v4d2-set-8x.png"))
     print(f"keyframe {os.path.relpath(out, ROOT)} {canvas.width}x{canvas.height}: {len(BUILT)} built-ins, "
           f"{len(FURN)} furniture, {len(WALLP)} wall pieces; set sheet {sh.width}x{sh.height} at 8x")
 

@@ -1846,6 +1846,39 @@ ramps only; `seed.py` stays frozen for tiles (rule code in `render` and `rib` ch
   `v4d1-values.png` (V4b2 and V4d1 at 1.5x; 8x crops of floor, wall face with rib and hearth,
   before over after).
 
+### Built: V4d2 (2026-12-15)
+
+The nice fixes 6 to 10 and the hand draw round. Existing ramps only; the PNGs in
+`art-source/interiors/elf/` are the source, rule code changed only in `bays` (seed.py) and the
+key frame.
+
+- **6, shelves:** tier contents cycled between the six case pictures (a different shift per tier),
+  so no two neighbours match; crowns vary (leaf, none, tied reed bundle, small planter, single
+  curled leaf); a 1 px column of the tier faces is knocked out so the wall shows as a slit between
+  cases instead of a double dark line (in the PNGs, as the cleaner place). Two ward cases changed
+  to other pictures so the nine cases use all six.
+- **7, ward beds:** new `ward-bed-b.png` (one long pillow, striped sage quilt, fold turned on the
+  other side), used for two of the four beds, added to the set sheet. `reed-mat.png` has six runs
+  of missing strands and a frayed right end.
+- **8, counters:** door bands moved to different rows on each of the four counter pictures, the
+  herbal dish on a small stand so it sits higher than the mortar, a lighter lip row and a shadow
+  row under it.
+- **9, lighting:** the 2 px floor shade under wall faces already exists in `render` (step down
+  within 2 px of a non floor cell, V4a), so it is unchanged; added a pale lit pool under each day
+  window in the key frame (cream or thatch floor pixels one step lighter, dithered edge).
+- **10, arches:** `bays(n, salt)` picks bay widths 2 to 4 cells from a hash of the run, adjacent
+  bays differ where the run allows; shelf runs and short runs unchanged.
+- **Hand round:** the floor boards already carried hand marks; a few nail heads added to
+  `board-a` and `board-d`. No even repeat left worth more marks at 8x.
+- **Measured** (same method as V4d1, 3x frame): median grey 152.6 against 152.6 before, so the
+  value is kept.
+- **Judgement calls:** the kitchen `kcounter` doors (four in a row) were not varied (the fix names
+  the waiting room counter); the mat fray removes its right outline column on some rows; azure
+  quilts were tried and dropped as too bright.
+- **Remains:** the owner's look at `art-source/build/review/v4d2-healer-3x.png` (and
+  `v4d2-hand.png`), then the in-game wiring (V4e: sheet, picker, the ward collision rows 15 to 17
+  that block the bed aisles, the `hearth-healer` variant).
+
 ## V5: the dwarf library and built-in lamp light (owner rulings 2026-12-15d)
 
 The library (`library`, 35 by 34; note 86) is the dwarf set's first map. The outside is fine
