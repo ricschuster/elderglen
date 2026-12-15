@@ -1267,3 +1267,38 @@ changed (checked cell by cell against `HEAD`), reformatted manifests reverted. E
   posts and the two front legs differ (the right ring sits a row higher).
 - **rag-runner:** stripes of uneven width with a one pixel wobble at each boundary, 12 small rag ends in neighbouring stripe tones, none dark, (the `% 7` dashes are gone), the fringe repainted as uneven tassels (left 7, right 6, of 2 to 4 px).
 - **Left:** the cushion seam is subtle at 1x (it reads at 2x); the runner flecks are deliberately few.
+
+### W: Brimmer windows (owner rulings 2026-12-15c)
+
+The windows step promised in V2, V3 and P3 item 3, outsides first. The inside plans are bigger than the
+outside lots (note 136 addendum), and inside only the 3 row top wall can carry a window, while the outside
+pictures show the street face. So a window cannot sit opposite its outside window. Rulings:
+
+1. **Match kind, not spot.** Each house takes the window kinds its outside picture shows (`mb3-brimmer-variety-3x.png`):
+   round on the burrow (plaster) rooms, square timber on the timber shop rooms, the hatter's painted frames. Living
+   rooms and bedrooms get windows on the top wall; pantries, passages, store and work rooms get none. The count
+   stays close to the outside's: where a plan has more home rooms than the outside shows windows, the main rooms
+   take them and the rest stay without (rooms deep in the mound). Considered: free placement by look (Stardew,
+   from memory); changing the outsides first to match spot by spot.
+2. **Three kinds.** `round-window` (approved, kept); `round-window-painted`, the hatter's painted frame (the red
+   ring of its outside); `timber-window`, a square mullioned timber window for the timber rooms of the inn, the
+   sawmill, the store and the hatter. The gardener's north window run is a row of `timber-window`. Considered:
+   one picture per house (Stardew, from memory); round only.
+3. **Day pools, dark night** (note 131 ruling 4, confirmed): a soft patch on the floor below each window by day,
+   faded on the indoor night curve; at night the glass shows a dark night blue picture and the lamps and hearths
+   carry the light. Stardew does the same (SC-251, checked from the owner's indoor shots).
+
+Outside counts read from the picture (mound round windows / timber or shop windows): inn 4 / 6 (4 upper, 2 ground
+bays), sawmill 2 / 0 (open workshop front), store 2 / the bay, hatter 3 painted / the bay, smithy 2 / 0 (stone),
+gardener 2 / 0, retired 2 (one behind the tree) / 0, young 2 / 0. The sawmill has no outside timber window; it
+takes `timber-window` in its workshop only if a home room is timber, else none (judgement in W2).
+
+Packages, one agent at a time:
+
+- **W1 pictures:** seed `round-window-painted` and `timber-window` from the `round-window` frame and the inn's
+  outside windows, with `-night` pictures for all three (glass only changes). Shape pass, independent reviewer,
+  hand draw round (as P3f5). Review at 4x on a top wall strip with a human and a Brimmer, day and night.
+- **W2 placement:** a window list per house by ruling 1, placed on the eight maps; the `bface-window` and
+  `tface-window` strips carry the lintel behind each piece, as the farm house's start window. Review all eight.
+- **W3 in game:** village window pieces get the day patch and the night swap the farm house pieces have
+  (`farm-draw.ts`, `windowLight`), so built-in windows painted into map art are not left out. Then the owner's look.
