@@ -76,8 +76,11 @@ export interface RoomsPlan {
   steps: [number, number][];
   /** Face strip kind per map column, per look; others alternate `plain-0` and `plain-1`. */
   strips: Record<string, Record<string, string>>;
-  /** Built-in pieces: picture, tile x, foot row, and optionally px to lift it (wall pieces). */
-  builtins: [string, number, number, number?][];
+  /**
+   * Built-in pieces: picture, tile x, foot row, optionally px to lift it (wall pieces), and
+   * optionally 1 to draw it mirrored left to right within its own footprint (east-facing seats).
+   */
+  builtins: [string, number, number, number?, number?][];
 }
 
 /** A face cell: a 16 by 48 strip, the row of it, and the vault drop per column. */

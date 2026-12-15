@@ -216,8 +216,9 @@ function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
       : undefined;
   const img = (name: string) => tex(set.prefix + name);
   // The built-ins' pictures, standing on their foot cells.
-  const built = plan.builtins.map(([name, x, foot, lift]) => ({
+  const built = plan.builtins.map(([name, x, foot, lift, flip]) => ({
     pic: img(name),
+    flip: flip === 1,
     x,
     foot,
     lift: lift ?? 0,
@@ -325,7 +326,16 @@ function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
         ctx.globalAlpha = 1;
       }
     }
-  for (const b of built)
-    if (b.pic && mine(b.x, b.foot))
-      ctx.drawImage(b.pic, b.x * TS, (b.foot + 1) * TS - b.pic.height - b.lift);
+  for (const b of built) {
+    if (!b.pic || !mine(b.x, b.foot)) continue;
+    const dy = (b.foot + 1) * TS - b.pic.height - b.lift;
+    if (b.flip) {
+      // mirrored inside its own footprint: the tile x stays the left edge
+      ctx.save();
+      ctx.translate(b.x * TS + b.pic.width, dy);
+      ctx.scale(-1, 1);
+      ctx.drawImage(b.pic, 0, 0);
+      ctx.restore();
+    } else ctx.drawImage(b.pic, b.x * TS, dy);
+  }
 }
