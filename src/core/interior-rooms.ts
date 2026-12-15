@@ -516,3 +516,37 @@ export function roomsOf(
   const sets = roomData.sets as unknown as Record<string, RoomSetDef>;
   return { plan, set: sets[plan.set]! };
 }
+
+/** A window built-in of a plan: its picture name, tile x, foot row and lift in px (note 136 W3). */
+export interface WindowBuiltin {
+  name: string;
+  x: number;
+  foot: number;
+  lift: number;
+  flip: boolean;
+}
+
+/** The plan's window built-ins: names holding `window`, not the window seats. */
+export function windowBuiltins(plan: RoomsPlan): WindowBuiltin[] {
+  return plan.builtins
+    .filter(([name]) => name.includes("window") && !name.includes("seat"))
+    .map(([name, x, foot, lift, flip]) => ({
+      name,
+      x,
+      foot,
+      lift: lift ?? 0,
+      flip: flip === 1,
+    }));
+}
+
+/**
+ * Where a window's day patch lies, in px: the window's width, two tiles deep, from the wall foot
+ * row's lower edge (as the farm house's window pieces, `farm-draw.ts`).
+ */
+export function windowPatchRect(
+  w: WindowBuiltin,
+  picWidth: number,
+  ts: number,
+): { x: number; y: number; width: number; height: number } {
+  return { x: w.x * ts, y: (w.foot + 1) * ts, width: picWidth, height: 2 * ts };
+}

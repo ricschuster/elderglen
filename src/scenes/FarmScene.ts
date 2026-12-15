@@ -535,6 +535,8 @@ export class FarmScene extends Phaser.Scene {
   private halos: Phaser.GameObjects.Image[] = [];
   /** The floor patch under each window piece, drawn with the room and faded in `drawGlow`. */
   windowPatches: Phaser.GameObjects.Image[] = [];
+  /** Night pictures over the village windows' glass, alpha `1 - windowLight` (note 136 W3). */
+  windowNights: Phaser.GameObjects.Image[] = [];
   private poolStamp?: Phaser.GameObjects.Image;
   private labelView = "";
   private hatTint = { id: "", color: 0 };
@@ -4137,6 +4139,8 @@ export class FarmScene extends Phaser.Scene {
     const shaft = windowLight(season, clock.minutes);
     const patch = raining ? shaft * WINDOW_RAIN : shaft;
     for (const w of this.windowPatches) w.setAlpha(patch).setVisible(patch > 0);
+    for (const w of this.windowNights)
+      w.setAlpha(1 - shaft).setVisible(shaft < 1);
     if (depth <= 0) {
       this.night.setVisible(false);
       for (const h of this.halos) h.setVisible(false);

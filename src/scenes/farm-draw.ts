@@ -19,6 +19,11 @@ import {
 import { FISH_POND, POND_FISH_SPOTS, pondLook } from "../core/pond";
 import { fertilizerById } from "../core/fertilizer";
 import Phaser from "phaser";
+import {
+  roomsOf,
+  windowBuiltins,
+  windowPatchRect,
+} from "../core/interior-rooms";
 import { animalKey } from "./art-animals";
 import { areaOf } from "../core/areas";
 import { stageOf as fruitStageOf } from "../core/fruittrees";
@@ -244,11 +249,45 @@ function makeWindowPatch(farm: FarmScene): void {
   t.refresh();
 }
 
+/** The built-in windows of a rooms map: a day patch below each and a night picture over the glass (note 136 W3). */
+function drawRoomWindows(farm: FarmScene, ts: number): void {
+  const rooms = roomsOf(farm.mapId);
+  if (!rooms) return;
+  for (const w of windowBuiltins(rooms.plan)) {
+    const key = `${rooms.set.prefix}${w.name}`;
+    if (!farm.textures.exists(key)) continue;
+    const pic = farm.textures.get(key).getSourceImage();
+    if (!farm.textures.exists(WINDOW_PATCH_KEY)) makeWindowPatch(farm);
+    const r = windowPatchRect(w, pic.width, ts);
+    const patch = farm.add
+      .image(r.x + r.width / 2, r.y, WINDOW_PATCH_KEY)
+      .setOrigin(0.5, 0)
+      .setDisplaySize(r.width, r.height)
+      .setBlendMode(Phaser.BlendModes.ADD)
+      .setDepth(DEPTH.decal + 0.5);
+    farm.uiCamera.ignore(patch);
+    farm.sprites.push(patch);
+    farm.windowPatches.push(patch);
+    if (!farm.textures.exists(`${key}-night`)) continue;
+    const night = farm.add
+      .image(w.x * ts, (w.foot + 1) * ts - pic.height - w.lift, `${key}-night`)
+      .setOrigin(0, 0)
+      .setFlipX(w.flip)
+      .setAlpha(0)
+      .setVisible(false)
+      .setDepth(DEPTH.decal + 0.4);
+    farm.uiCamera.ignore(night);
+    farm.sprites.push(night);
+    farm.windowNights.push(night);
+  }
+}
+
 export function drawGround(farm: FarmScene): void {
   farm.ground.clear();
   for (const image of farm.sprites) image.destroy();
   farm.sprites = [];
   farm.windowPatches = [];
+  farm.windowNights = [];
   clearLoops(farm);
   farm.chestDraws = [];
   farm.touch.prune();
@@ -303,6 +342,7 @@ export function drawGround(farm: FarmScene): void {
     if (down) put(down.x, down.y, LADDER_KEY).setDepth(DEPTH.decal);
   }
   if (isHouseMap(farm.mapId)) farm.drawDecor();
+  drawRoomWindows(farm, ts);
   for (const p of farm.state.furniture.each(farm.mapId)) {
     const def = furnitureById(p.id);
     const lampLit = !!def?.light && (isHearth(p.id) ? !!p.lit : farm.lampsOn());
