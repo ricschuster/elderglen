@@ -1604,3 +1604,20 @@ and reads at 1x as a lamp.
   the wall lamp; unlit and lit differ only where they should.
 - **Contexts:** on the shelf over the picture board the cream chimney sits against the dark board and reads best; on
   Wren's cream wall (daisy paper) it is the weakest, still readable thanks to the outline. No clutter flag anywhere.
+
+### Built: W4d (2026-12-15)
+
+W4d applied the W4c fixes by hand with `px` to both frames and re-exported the 16x16 interior sheet. Review:
+`art-source/build/review/w4d-hand.png` (8x, W4b on top, after below, unlit and lit, with 4x crops of the bedroom
+lamps). `check_hung.py` reports 0 flags.
+
+- **Fix 1 (must):** the shade rim (row 5) has a brass lip: x4, x5 `e8cc5d`, x10, x11 `946221`, the rest outline.
+- **Fix 2 (nice):** row 4 x9 to `e8cc5d`, row 14 x6 to `c79c38` as described. One pixel relocated: the review named
+  row 3 x6 as `e8cc5d`, but it is already `fcf39d` there, so the stray highlight went to the nearest `e8cc5d`
+  pixel, row 3 x7, now `fcf39d`.
+- **Fix 3 (nice):** row 13 x7 to `c79c38`, so the stem shades left to right.
+- **Hand draw round:** looked again at 8x, no further marks added; the rest reads as drawn, not placed.
+- **Unlit against lit:** identical outside the glass, flame and spark (same edits in both frames, no new colours).
+- **Review sheet:** the bedroom crops show four of the five lamp spots (matched by pixels); the fifth did not match.
+- **What remains:** the owner's look at the houses (`w2-houses-crops.png`, `w4-bedrooms.png`) and the built-in light
+  pool follow-up.
