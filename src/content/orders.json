@@ -130,8 +130,8 @@
       },
       "place": {
         "map": "inn",
-        "x": 7,
-        "y": 6,
+        "x": 33,
+        "y": 17,
         "name": "the inn kitchen"
       }
     },
@@ -161,8 +161,8 @@
       },
       "place": {
         "map": "inn",
-        "x": 5,
-        "y": 6,
+        "x": 34,
+        "y": 10,
         "name": "the inn pantry"
       }
     },

@@ -457,11 +457,11 @@ const RAW_AISLE_EXCEPTIONS: Record<
   },
   inn: {
     tiles:
-      "27,15 28,15 29,15 30,15 4,9 4,10 24,4 34,15 25,24 24,3 4,3 34,14 4,2 34,22 27,3 37,14 36,11 37,11 36,23 36,22 36,8 37,8 40,22".split(
+      "4,10 4,11 24,5 24,4 4,4 4,3 27,4 25,21 25,22 25,23 25,24 30,20 26,24 27,24 30,16 28,24 29,24 30,24 31,24 32,24 39,19 39,18 37,33 38,33 30,17 36,12 37,12 36,9 37,9".split(
         " ",
       ),
     reason:
-      "owner-checked draft (note 86, 2026-11-11): the bar and stool strips, the bedroom and kitchen doorways of the inn's home wing and the corner nooks are one tile wide",
+      "owner-checked draft (note 86, 2026-11-11) for the guest wing and the courier's room, note 136 P1 plan for the family part (P2c): the guest wing and courier nooks, the kitchen's edge strips beside the big table and the hearth, the hearth's flanks, the pantry shelf corners, Pim's bed nook and the parents' bed ends are one tile wide",
   },
 };
 
@@ -472,7 +472,6 @@ const RAW_AISLE_EXCEPTIONS: Record<
  */
 const V0_INSERTS: Record<string, [number, ...[number, number][]]> = {
   "general-store": [1, [8, 2]],
-  inn: [1, [21, 1], [13, 1]],
   healer: [1, [13, 2], [10, 1], [7, 2]],
   library: [1, [13, 1], [6, 2]],
   outpost: [1],

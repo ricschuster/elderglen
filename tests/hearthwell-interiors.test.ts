@@ -29,7 +29,7 @@ const REBUILT: Record<string, [number, number]> = {
   "burrow-gardener": [33, 16],
   "burrow-retired": [32, 28],
   "burrow-young": [24, 23],
-  inn: [44, 35],
+  inn: [42, 37],
   "fisher-hut": [12, 13],
   "fisher-loft": [11, 11],
 };
