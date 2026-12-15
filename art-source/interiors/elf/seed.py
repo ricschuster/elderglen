@@ -652,10 +652,19 @@ def runs(grid, k):
     return out
 
 
-def render(grid, face_at, floor_at, tiles, door=()):
+def no_trim(strip):
+    """A face strip with the arch trim rows (8 to 12) filled with wall boards (V4d1, shelf runs)."""
+    out = strip.copy()
+    out[8:13] = strip[14:19]
+    return out
+
+
+def render(grid, face_at, floor_at, tiles, door=(), plain=None):
     """The shell of a grid ('F' floor, 'W' wall, '.' void) as palette indices. `face_at(x, y)`
     names the face strip of a wall cell, `floor_at(x, y)` gives the 16x16 floor cell; `door`
-    holds the cells that take the doorway."""
+    holds the cells that take the doorway. `plain(fy, x0, n)` marks face runs with tall shelves in
+    front (V4d1, review fix 5): there the arch trim is dropped and a full height rib stands every
+    `BAY` cells, so the sliver of wall above the shelves reads as ribs, not a bare cap."""
     h, w = len(grid), len(grid[0])
     k = hseed.faces_of(grid)
     HP, WP = h * TS, w * TS
@@ -667,13 +676,21 @@ def render(grid, face_at, floor_at, tiles, door=()):
     # the arcade per face run: drops per px column and the rib columns
     drop_of = {}
     run_px = []
+    flat = set()
     for fy, x0, n in runs(grid, k):
-        b = bays(n)
-        ribs = [(x0 + c) * TS for c in b]
         drops = np.zeros(n * TS, int)
-        for i in range(len(b) - 1):
-            for c in range(b[i] * TS, b[i + 1] * TS):
-                drops[c] = arch_drop(c + 0.5, b[i] * TS, b[i + 1] * TS)
+        if plain is not None and plain(fy, x0, n):
+            b = list(range(0, n, BAY))
+            if n - b[-1] < 2 and len(b) > 1:
+                b.pop()
+            b.append(n)
+            flat |= {(fy, x0 + c) for c in range(n)}
+        else:
+            b = bays(n)
+            for i in range(len(b) - 1):
+                for c in range(b[i] * TS, b[i + 1] * TS):
+                    drops[c] = arch_drop(c + 0.5, b[i] * TS, b[i + 1] * TS)
+        ribs = [(x0 + c) * TS for c in b]
         for c in range(n):
             drop_of[(fy, x0 + c)] = drops[c * TS:(c + 1) * TS]
         run_px.append((fy, x0, n, ribs, drops))
@@ -692,7 +709,8 @@ def render(grid, face_at, floor_at, tiles, door=()):
             elif c == "W" and k[y, x] >= 0:
                 fy = y + 3 - k[y, x]
                 drops = drop_of[(fy, x)]
-                strip = arch_strip(tiles[face_at(x, y)], drops)
+                strip = tiles[face_at(x, y)]
+                strip = no_trim(strip) if (fy, x) in flat else arch_strip(strip, drops)
                 band = np.zeros((TS, TS), bool)
                 top_cell = not (y - k[y, x] - 1 >= 0 and k[y - k[y, x] - 1, x] >= 0)
                 if top_cell:

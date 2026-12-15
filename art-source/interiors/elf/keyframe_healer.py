@@ -98,7 +98,12 @@ def shell(g, w, h, tiles):
         b = tiles["board-" + WEIGHTS[hh % len(WEIGHTS)]]
         return b[(y % 3) * TS:(y % 3 + 1) * TS, (x % 3) * TS:(x % 3 + 1) * TS]
 
-    return es.render(grid, face_at, floor_at, tiles, DOOR)
+    shelves = {(tx, row) for name, tx, row in BUILT if "shelf" in name}
+
+    def plain(fy, x0, n):  # a face run with tall shelves standing in front of it (V4d1 fix 5)
+        return any((x, fy) in shelves for x in range(x0, x0 + n))
+
+    return es.render(grid, face_at, floor_at, tiles, DOOR, plain)
 
 
 def rgba(a, pal):
