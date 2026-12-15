@@ -288,8 +288,11 @@ function drawRoomLamps(farm: FarmScene, ts: number): void {
   const rooms = roomsOf(farm.mapId);
   if (!rooms || !farm.lampsOn()) return;
   for (const l of lampBuiltins(rooms.plan, rooms.set, () => undefined)) {
-    const key = `${l.name}-lit`;
-    if (!farm.textures.exists(key)) continue;
+    // The set's own lit picture first (as the plain one, `art-interiors.ts`), else the furniture sheet's.
+    const key = [`${rooms.set.prefix}${l.name}-lit`, `${l.name}-lit`].find(
+      (k) => farm.textures.exists(k),
+    );
+    if (!key) continue;
     const pic = farm.textures.get(key).getSourceImage();
     const lit = farm.add
       .image(l.x * ts, (l.foot + 1) * ts - pic.height - l.lift, key)
