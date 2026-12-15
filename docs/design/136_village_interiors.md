@@ -1576,3 +1576,31 @@ re-exported.
 - **Placements:** the lamp reads on the favour shelf over its picture board; on the inn drawers the jug, cloth and
   lamp stay readable, so x38 is unchanged.
 - **What remains:** the independent review and the hand draw round (W4c), and the built-in light pool follow-up.
+
+### Review: W4c (2026-12-15)
+
+Independent review of `brimmer-table-lamp-0` and `-lit` at 8x beside the wall lamp and hat peg lamp, and in the
+five bedroom spots at 4x. Verdict: **approve with three small fixes; one must, two nice.** It is the right family
+and reads at 1x as a lamp.
+
+- **Silhouette and read:** a 10x15 lamp with dome shade, cream chimney, collar, font and foot reads at 1x and 4x on
+  the favour shelf, the desk and the round table. On the inn drawers it stands clear of the jug (a gap of about
+  3 px) and reads; not crowded, x38 stays. Scale against the bed and window is right (a lamp, not a lantern).
+- **Family:** same dark brown outline `4c1f14`, same brass ramp `fcf39d`, `e8cc5d`, `c79c38`, `946221`, same chimney
+  and flame treatment as the wall lamp. It belongs. Light is top left (cream glass highlight on the left, step 4
+  shading on the right of shade, font and foot).
+- **Fix 1 (must, rows 5 and 15):** the shade rim (row 5, x3 to x12) and the foot base (row 15, x4 to x11) are ten
+  and eight pixels of flat outline brown with no brass in them. The wall lamp keeps a brass lip inside its outline.
+  Lift the rim to a visible brass edge: on row 5 make x4 and x5 `e8cc5d` (top left lip catching light), and x10, x11
+  `946221`; keep the others outline. This stops the shade reading as a hat brim and gives the shade its edge.
+- **Fix 2 (nice, rows 3 and 4, hand placed marks):** the shade and the foot are too even. The ramp steps run as a clean
+  diagonal staircase on both, and the foot (row 14) mirrors the shade's shading. Break it: on row 3 swap x6 from
+  `e8cc5d` to `fcf39d` (a stray highlight), on row 4 x9 from `c79c38` to `e8cc5d`, and on row 14 x6 to `c79c38`
+  so the foot is not a copy of the shade. The approved pieces carry two or three such stray pixels; this has none.
+- **Fix 3 (nice, row 12 and 13):** the font (row 12, 6 px) drops to a 3 px stem with a hard step; the stem's
+  `e8cc5d` at x7 sits on the dark side. Set row 13 x7 to `c79c38` so the stem is shaded left to right.
+- **Chimney and flame (no change):** glass is bright on the left, shadow strip right, the soft top row from W4b
+  separates it from the shade. Lit flame (2x2 with a tip) and the one pixel spark above the dome are clear and match
+  the wall lamp; unlit and lit differ only where they should.
+- **Contexts:** on the shelf over the picture board the cream chimney sits against the dark board and reads best; on
+  Wren's cream wall (daisy paper) it is the weakest, still readable thanks to the outline. No clutter flag anywhere.
