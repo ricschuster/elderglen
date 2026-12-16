@@ -3030,3 +3030,19 @@ crops (the entry pair, the east bench, the runner end, the table, the hearth bay
 
 Answers to the owner questions: (1) the lit entry hall at dusk is right, not too yellow; (2) as snow unless thinned, see Must;
 (3) the north strip works with the bench once item 2 is done, no more pieces needed.
+
+### Built: V6q6 (2026-12-16)
+
+The fixes from review V6q5 on the T plan hall key frame. New `hand_v6q6.py` reads `marks-v6q4.json`, keeps every dark scuff,
+crack, chip and soot mark, and redraws a third of the pale places as 1 px high, 3 to 5 px streaks on the row under a flag joint
+and short vertical ones along the runner edges; it writes `marks-v6q6.json`, which `keyframe_hall.py` loads. Review images
+`v6q6-hall-3x.png`, `v6q6-hall-dusk-3x.png`, `v6q6-set-8x.png` (not committed). Median grey: day **149**, dusk **93**.
+
+- **Done, Must:** the pale dabs are gone (marks now **594** pixels: 476 dark, 118 pale in streaks, from 3001); the room scuffs that
+  lightened the wood floors are removed.
+- **Done, Should:** the east arch bench is now `brimmer/settle-2` (red cushions, the shared `bench` PNG is untouched); the table
+  cushions are dropped (6 px wide on the seat they still read as tape); the Larder and Foragers' lamp pools are capped at 0.6; the
+  Guests' Board has its own weak pool; the bay pool's tip is wider and fainter.
+- **Done, Could:** loaves a step browner; the runner dashes now take their neighbour's thread (no holes); the rush mats have a dark
+  1 px edge. The brown streak in the bay floor was not found as a mark (only tile specks remain), so it went with the dabs.
+- **Weakest left:** the flag streaks are faint at 3x; the table is bare without the cushions; loaves and mugs are still small.

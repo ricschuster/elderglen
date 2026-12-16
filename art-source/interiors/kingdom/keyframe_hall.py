@@ -9,9 +9,9 @@ warm boards and the big hearth in the Hearth, dressed flags, a rich rug and maro
 Seat. The hub: the plaque with six marks over the hearth, the tank right of it, the Guests' Board in its
 corridor alcove; a scroll at every scroll marker; a room reward object in each room (`seed_hall.py`).
 Windows with night glass, lamps lit at dusk with the round pool, a human and a Brimmer on the game's
-ground shadow. V6q4: a seamless runner, bay lamps, solid piers, the hand placed marks (`marks-v6q4.json`).
-Writes `art-source/build/review/v6q4-hall-3x.png`, `v6q4-hall-dusk-3x.png` and
-`v6q4-set-8x.png` (not committed). The map is not changed.
+ground shadow. V6q4: a seamless runner, bay lamps, solid piers, the hand placed marks (`marks-v6q6.json`).
+Writes `art-source/build/review/v6q6-hall-3x.png`, `v6q6-hall-dusk-3x.png` and
+`v6q6-set-8x.png` (not committed). The map is not changed.
 """
 import importlib.util
 import json
@@ -75,8 +75,8 @@ LAMPS = [(42, 7 * TS - 18), (812, 7 * TS - 18), (184, 21 * TS - 18), (600, 21 * 
          # V6q4: built-in lamps on the two bay piers, with their own pools on the entry hall floor
          (312, 304, 0, (372, 344, 40, 32)), (536, 304, 0, (494, 344, 40, 32))]
 DOOR_POOL = (432, 508, 58, 34, 0.9)  # V6q4: a pool by the door at dusk
-# V6q4: marks, benches, loaves and mugs, cushions
-MARKS = os.path.join(HERE, "marks-v6q4.json")
+# V6q6: marks, benches, loaves and mugs, cushions
+MARKS = os.path.join(HERE, "marks-v6q6.json")
 # rugs: name, px x, px y
 RUGS = [("kingdom/mat-rush", 48, 150), ("rug-seat", 752, 160), ("mat-stall", 258, 104), ("kingdom/mat-rush-steward", 58, 188), ("kingdom/mat-rush-steward", 610, 384)]
 RUNNER = (416, 256, 33 * TS)  # the runner: x, top y, bottom y (door to the great hall, 96 px copies, cropped)
@@ -97,7 +97,7 @@ BUILT = [
     ("kingdom/bench", 352, 28), ("bench-b", 448, 28), ("ladder", 352, 22), ("kingdom/crates-a", 480, 22),
     # the great hall's open floor: hub counters on the south wall, planters, a lectern and a pennant pole
     ("counter-hub-a", 272, 17), ("counter-hub-b", 528, 17), ("elf/plant-stand", 256, 17),
-    ("elf/plant-stand-flip", 592, 17), ("lectern", 464, 16), ("pennant-pole", 492, 16), ("kingdom/bench", 600, 7),
+    ("elf/plant-stand-flip", 592, 17), ("lectern", 464, 16), ("pennant-pole", 492, 16), ("brimmer/settle-2", 616, 7),
 ]
 LIT = {"dwarf/hearth-wide-lit": 44, "dwarf/hearth-lit": 34}  # lit built-ins and their pool radius
 # the Long Table (V6q2): bench row 10, table rows 11 and 12, bench row 13, a stool at each end; flat, no ground shadow
@@ -172,6 +172,11 @@ def tiles_all():
     t = dict(ks.load())
     t.update(sh.load())
     t["runner-v"] = px.read_indexed(os.path.join(HERE, "runner-v.png"))  # V6n2: upright, symmetric, flat light
+    rv = t["runner-v"]  # V6q6: the tan and brown dashes read as holes; the body takes its neighbour's thread
+    for y in range(rv.shape[0]):
+        for x in range(5, 27):
+            if rv[y, x] and px.RAMP_OF[rv[y, x]] == "bark":
+                rv[y, x] = rv[y, x - 2]
     t["elf/plant-stand-flip"] = pic("elf/plant-stand", t)[:, ::-1].copy()
     return t
 
@@ -238,12 +243,7 @@ def stepup(i):
 def wear_rooms(out, t):
     """V6n2: hand placed scuffs on the room floors (a step lighter, only on the room's own floor cells) and
     in the main room under the new tables and by the door."""
-    for name, x0, y0 in WEAR_ROOMS:
-        for dy, row in enumerate(ko.BLOTS[name]):
-            for dx, c in enumerate(row):
-                x, y = x0 + dx, y0 + dy
-                if c == "x" and any(inr(r, x // TS, y // TS) for r, _ in FLOORS):
-                    out[y, x] = stepup(out[y, x])
+    # V6q6: the pale room scuffs are gone (cream stains on wood); only the dark hall wear remains
     for name, x0, y0 in HALL_WEAR:
         for dy, row in enumerate(ko.BLOTS[name]):
             for dx, c in enumerate(row):
@@ -254,17 +254,16 @@ def wear_rooms(out, t):
 def table_things(t, pal, dim):
     """V6q4: red seat cushions on the benches, a loaf or a mug on the cloth (hand drawn 4 to 8 px sprites)."""
     E, R1, R2, R3, G2, B1, B2, C1 = (0, px.INDEX_OF[("cloth", 3)], px.INDEX_OF[("cloth", 2)], px.INDEX_OF[("cloth", 1)],
-                                   px.INDEX_OF[("gold", 2)], px.INDEX_OF[("bark", 3)], px.INDEX_OF[("bark", 1)],
+                                   px.INDEX_OF[("gold", 2)], px.INDEX_OF[("bark", 2)], px.INDEX_OF[("bark", 1)],
                                    px.INDEX_OF[("cream", 3)])
     R0 = px.INDEX_OF.get(("cloth", 4), R1)
-    cushion = np.array([[0] + [R0] * 10 + [0], [R1] * 12, [R2] * 12, [R3] * 12], np.uint8)
+    cushion = np.array([[R1] * 6, [R2] * 6, [R3] * 6], np.uint8)  # V6q6: 6 wide, on the seat top
     loaf = np.array([[0, B1, B1, B1, B1, 0], [B1, B1, G2, B1, G2, B1], [B2, B2, B2, B2, B2, B2]], np.uint8)
     mug = np.array([[C1, C1, C1, 0], [C1, B2, C1, C1], [C1, C1, C1, C1], [C1, C1, C1, 0]], np.uint8)
     out = []
     x0, y = LT
     for i in (3, 9, 15, 21):
-        out.append((rgba(dim(cushion), pal), x0 + i * TS + 2, y + TS * 3 + 5))  # south bench seat
-        out.append((rgba(dim(cushion), pal), x0 + (i + 2) * TS + 2, y + 6))  # north bench seat
+        pass  # V6q6: the 6 px cushions still read as red tape on the seat, so they are dropped
     for i in (5, 11, 17, 23):
         out.append((rgba(dim(loaf), pal), x0 + i * TS + 3, y + TS + 5))
     for i in (7, 13, 19, 4):
@@ -297,6 +296,18 @@ def fill_piers(out, t):
         blk = np.concatenate([a[3:44, :16], b[3:44, :2]], 1).copy()
         blk[:2] = [[px.INDEX_OF.get((px.RAMP_OF[v], max(0, px.STEP_OF[v] - 1)), v) if v else v for v in row] for row in blk[:2]]
         out[295:336, x0:x0 + 18] = blk
+
+
+def edged(a):
+    """V6q6: a dark 1 px edge round a rush mat, so it reads as a rug and not as the herringbone floor."""
+    a = a.copy()
+    on = a > 0
+    p = np.pad(on, 1)
+    inner = on & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:])
+    for y, x in zip(*np.nonzero(inner)):
+        i = int(a[y, x])
+        a[y, x] = px.INDEX_OF.get((px.RAMP_OF[i], max(0, px.STEP_OF[i] - 2)), i)
+    return a
 
 
 def rgba(a, pal):
@@ -335,7 +346,7 @@ def compose(base, t, pal, dusk=False):
 
     out = rgba(dim(base), pal)
     for name, x, y in RUGS:
-        out.alpha_composite(rgba(dim(pic(name, t)), pal), (x, y))
+        out.alpha_composite(rgba(dim(edged(pic(name, t)) if "mat-rush" in name else pic(name, t)), pal), (x, y))
     rx, top, bot = RUNNER
     r96 = rgba(dim(pic("runner-v", t)), pal)  # V6q4: one seamless strip, the fringe only at its two true ends
     strip = Image.new("RGBA", (r96.width, bot - top))
@@ -372,7 +383,7 @@ def compose(base, t, pal, dusk=False):
             glow.append((x + 16, (row + 1) * TS - 6, 44, 30, 1.0))
             glow.append((x + 20, (row + 1) * TS + 32, 28, 50, 0.95))
             glow.append((x + 20, (row + 1) * TS + 70, 16, 36, 0.7))
-            glow.append((x + 20, (row + 1) * TS + 112, 14, 28, 0.5))  # V6q4: on down to the table
+            glow.append((x + 20, (row + 1) * TS + 104, 22, 24, 0.4))  # V6q6: a wider, fainter tip
             fires.append((x + 16, (row + 1) * TS - 4, 26, 18, 0.2))
             fires.append((x + 20, (row + 1) * TS + 26, 16, 40, 0.2))
             fires.append((x + 20, (row + 1) * TS + 70, 10, 34, 0.2))
@@ -409,7 +420,7 @@ def compose(base, t, pal, dusk=False):
         if len(lamp) > 3:  # a bay lamp: its pool on the entry floor
             glow.append(lamp[3] + (1.0,))
         else:  # one soft pool on the floor below the lamp (V6q4: a passage lamp can shift it)
-            glow.append((x + 8 + (lamp[2] if len(lamp) > 2 else 0), fy * TS + 8, 30, 22, 1.0))
+            glow.append((x + 8 + (lamp[2] if len(lamp) > 2 else 0), fy * TS + 8, 30, 22, 0.6 if x in (184, 600) else 1.0))
     cur = np.asarray(out)
     floor = (cur == floor_layer).all(-1) & (cur[..., 3] > 0)
     void = np.array(pal[ks.VOID][:3])
@@ -426,7 +437,10 @@ def compose(base, t, pal, dusk=False):
                 al = np.zeros(floor.shape, bool)
                 al[(row + 1) * TS - im.height:(row + 1) * TS, x:x + im.width] = np.asarray(im)[..., 3] > 0
                 rim |= al
-        wash2(out, pal, glow, floor | rim, rim & ~floor)
+        board = np.zeros(floor.shape, bool)  # V6q6: the Guests' Board catches a weak lamp pool
+        board[304:336, 496:528] = True
+        glow.append((512, 322, 24, 22, 0.8))
+        wash2(out, pal, glow, floor | rim | board, (rim | board) & ~floor)
         for name, x, row in BUILT:  # the fires on top of their pools
             if name in LIT:
                 im = rgba(pic(name, t), pal)
@@ -470,7 +484,7 @@ def set_sheet(t, pal):
     bg = Image.new("RGBA", (im.width, im.height + 10), (122, 108, 94, 255))
     bg.alpha_composite(im, (0, 10))
     big = bg.resize((bg.width * 8, bg.height * 8), Image.NEAREST)
-    ImageDraw.Draw(big).text((8, 6), "V6q4: restored hall pieces (8x)", fill=(235, 225, 205, 255))
+    ImageDraw.Draw(big).text((8, 6), "V6q6: restored hall pieces (8x)", fill=(235, 225, 205, 255))
     return big
 
 
@@ -485,13 +499,13 @@ def main():
     day = compose(base.copy(), t, pal)
     dusk = compose(base.copy(), t, pal, dusk=True)
     os.makedirs(REVIEW, exist_ok=True)
-    kw.framed(day, "Village hall restored, kingdom stone, V6q4 key frame (3x)").save(
-        os.path.join(REVIEW, "v6q4-hall-3x.png"))
-    kw.framed(dusk, "Village hall restored at dusk: lamps and fires lit, night glass, V6q4 (3x)").save(
-        os.path.join(REVIEW, "v6q4-hall-dusk-3x.png"))
-    set_sheet(t, pal).save(os.path.join(REVIEW, "v6q4-set-8x.png"))
+    kw.framed(day, "Village hall restored, kingdom stone, V6q4 key frame V6q6 (3x)").save(
+        os.path.join(REVIEW, "v6q6-hall-3x.png"))
+    kw.framed(dusk, "Village hall restored at dusk: lamps and fires lit, night glass, V6q6 (3x)").save(
+        os.path.join(REVIEW, "v6q6-hall-dusk-3x.png"))
+    set_sheet(t, pal).save(os.path.join(REVIEW, "v6q6-set-8x.png"))
     d, n = kw.grey(day, pal), kw.grey(dusk, pal)
-    print(f"v6q4 hall: day median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f}), "
+    print(f"v6q6 hall: day median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f}), "
           f"dusk median grey {n[2]:.0f} (quartiles {n[1]:.0f} to {n[3]:.0f})")
 
 
