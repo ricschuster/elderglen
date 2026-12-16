@@ -2928,3 +2928,47 @@ stays frozen) redraws the Long Table pieces and `mat-stall`; `keyframe_hall.py` 
 - **Weakest left:** the drape folds read a little stripy at 3x; the table legs are short stubs under the drape; the new chests
   are `crates-c` stand-ins (a log basket and a sack would suit better); the Larder mat peeks out under the table as parquet; the
   marks round is still to come.
+
+### Review: V6q3 (2026-12-16)
+
+Verdict: ready for the owner's look after the two Must fixes (both small). The six rooms read as rooms in one stone building,
+the Long Table reads as a feast table at game scale, the T plan does not read as Stardew's Community Center, and the look of the
+V6n4 frame carries over. Judged on `v6q2-hall-3x.png`, `v6q2-hall-dusk-3x.png`, with 3x crops of the table, the hearth bay, the
+entry hall, the Hearth room at dusk and the Last Seat. Answers: 1 yes, each room has its own floor, hanging and use (wood and
+settles, chequer and throne, rush and herbs, slate and casks); 2 yes, the table carries, the great hall is not too busy but its
+north strip is bare; 3 the plaque, tank and board are clear, the scrolls are still small cards; 4 paths clear; 5 mostly sensible;
+6 no copy; 7 two seam faults.
+
+1. **Must:** the runner has two pale cross bars (3x crop at x 262 to 360, y 190 and y 480 in `entry.png`, about game tile rows 26
+   and 31 at x 25 to 28) that read as tiling seams, not stitching. Remove them, or recolour each to the runner's dark red with a
+   fringe so it reads as one rug in three lengths.
+2. **Must:** the dusk frame has no light in the whole entry hall (rows 18 to 32): the runner, benches, tank and board bays are
+   as dark as the rooms, and the door end is the one place visitors arrive. Add two lamp pools at the bays (tank at 21,21 and the
+   board at 32,21, both have a lamp on the wall in the day frame or should) or a pool at the door, in the Outpost's smooth style.
+3. **Should:** the hearth room's right settle is washed pale yellow at dusk (about 3x x 250 to 340, y 140 to 235 in `hr_dusk.png`):
+   the passage lamp pool and the fire pool overlap and burn it out. Shift the lamp pool 1 tile east or cap the overlap.
+4. **Should:** the hearth bay fire throws no light on the floor in front of it by day or dusk; only a small dark smudge. Add the
+   flame shaped pool down the door line (note 136 V6n3 item 7 asked for it; the dusk pool above the bay is there, but it ends at
+   the wall rather than reaching the table).
+5. **Should:** the six bay and room scrolls are still paper cards about 8 by 14 px (tank 21,21; board 32,21; rooms at 14,20,
+   39,20, 4,6, 49,6). They read as notices. Make each a lectern or wall rail in the room's ribbon colour, 12 by 20 px (V6n3
+   item 9 stays open).
+6. **Should:** the two bays are one-deep black rectangles north of the tank and the board (about x 470 to 500 and 805 to 840 at
+   half size, tiles 21,19 and 32,19). They read as void holes, not niches. Give each a stone back wall two steps darker and a
+   lintel shadow, or put the tank and the board fully inside it.
+7. **Should:** the great hall's north strip (rows 7 to 9, tiles 10 to 44) has only the stall, lectern pennant and two arches
+   in a row of equal gaps; the floor between wall and table is 3 rows of bare flag east and west of the bay. Add a rug or two
+   benches by the arch recesses, or one standing brazier off the table's axis. Do not add more of the same piece.
+8. **Should:** the table cloth is the loudest red in the hall and the benches are plain bars that read as shelves from the
+   north; add a seat cushion or two and a mug or loaf on the cloth so seats read as places. The north bench legs (about 9 px) look
+   like fence posts: shorten them.
+9. **Should:** the plaque (six gems on an oak bar, tile row 2) reads as a jewelled lintel, clear and unlike any Stardew picture, but
+   its right edge touches the top rim by 1 px at about x 445 on the `hearth.png` crop. Pull it in 1 px.
+10. **Could:** the two hub counters are one plinth recoloured, and the two planters are the same plant (V6n3 items 3 and 12
+    carried over); recolour one counter and swap one plant.
+11. **Could:** the Larder mat peeks out under the table as parquet at 3x (about 1000, 620 half size), and the rush floor in the
+    Foragers' Shelf is still a busy herringbone next to the green hanging.
+12. **Could:** the Hearth room wheel and the Last Seat bell jar (at the step, 2200 crop) have no contact shadow of their own; add
+    a soft ellipse each. The Last Seat gold edge inlay stops 1 px short at the north end near the lamp.
+13. **Could:** the human and the Brimmer stand on proper ground shadows and now differ in height; add a third figure near the
+    stall in a later frame to show the scale across the 3 row high north wall.
