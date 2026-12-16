@@ -1,6 +1,7 @@
 import { CELLAR_MAP, isHouseMap } from "../core/house";
 import {
   composeRooms,
+  pieceKey,
   roomsOf,
   vaultRuns,
   ROOMS_VOID,
@@ -215,7 +216,7 @@ function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
     scene.textures.exists(key)
       ? (scene.textures.get(key).getSourceImage() as HTMLImageElement)
       : undefined;
-  const img = (name: string) => tex(set.prefix + name);
+  const img = (name: string) => tex(pieceKey(set.prefix, name));
   // The built-ins' pictures, standing on their foot cells.
   const built = plan.builtins.map(([name, x, foot, lift, flip]) => ({
     pic: img(name),

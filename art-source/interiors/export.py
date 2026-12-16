@@ -118,6 +118,8 @@ def main():
     elf(pal)
     # the dwarf set (note 136 V5e)
     dwarf(pal)
+    # the kingdom stone set (note 136 V6k1)
+    kingdom(pal)
 
 
 
@@ -443,6 +445,81 @@ def dwarf(pal):
     for size, names in DWARF.items():
         write(f"interior-dwarf-{size[0]}x{size[1]}", {n: tiles[n] for n in names}, size[0], size[1], pal, pre,
               foot=True)
+
+
+# the kingdom stone set (V6k1): sheet size -> names, every frozen `kingdom/*.png` the Outpost and steward
+# key frames use; faces, flags, doorway, passage, the named rim pieces, rim and void are the 16x16 sheet
+KINGDOM_FACES = ["face-plain-0", "face-plain-1", "face-plain-2", "face-window", "face-arch-l", "face-arch-m",
+                 "face-arch-r", "face-pier", "face-pier-s"]
+KINGDOM = {
+    (16, 16): ["part-cap-a", "part-cap-b", "part-cap-c"],
+    (16, 24): ["lamp", "lamp-lit"],
+    (16, 32): ["window", "window-night", "notice-side", "notice-side-b", "notice-side-c", "kcounter-latch",
+               "kcounter-open", "crock-shelf-a", "crock-shelf-b", "part-sill"],
+    (24, 24): ["part-leaf"],
+    (24, 32): ["board-news", "board-orders"],
+    (32, 16): ["hang-stitch"],
+    (32, 32): ["crates-a", "crates-b", "crates-c", "ledger-desk", "sack-stack"],
+    (32, 40): ["display-trader"],
+    (32, 48): ["door-rooms"],
+    (48, 32): ["notice-wall"],
+    (48, 48): ["mat-rush-steward"],
+    (64, 24): ["mat-rush"],
+    (64, 28): ["bench"],
+    (64, 48): ["pigeonholes", "pigeonholes-r"],
+    (96, 32): ["counter-outpost", "rug-runner"],
+}
+
+
+def kingdom(pal):
+    spec = importlib.util.spec_from_file_location("kseed", os.path.join(HERE, "kingdom", "seed.py"))
+    ks = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ks)
+    kd = os.path.join(HERE, "kingdom")
+    tiles = {n: px.read_indexed(os.path.join(kd, n + ".png"))
+             for n in [*KINGDOM_FACES, "flag-a", "flag-b", "flag-c", "flag-d", "doorway", "passage",
+                       *[n for v in KINGDOM.values() for n in v]]}
+    data = json.load(open(os.path.join(ROOT, "src", "content", "interior-rooms.json")))["sets"]["kingdom"]
+    out = {}
+    for n in KINGDOM_FACES:
+        for r in range(3):
+            out[f"{n}-{r}"] = tiles[n][r * TS:(r + 1) * TS]
+    for b in data["blocks"]:
+        a = tiles[f"flag-{b}"]
+        for i in range(9):
+            r, c = divmod(i, 3)
+            out[f"flag-{b}-{i}"] = a[r * TS:(r + 1) * TS, c * TS:(c + 1) * TS]
+    for n in ("doorway", "passage"):
+        out[n] = tiles[n]
+    # the named rim pieces: the dwarf `render` (no pilasters, `seed.py` turns them off) on the sample room
+    s = ks.I("stone", 0)
+
+    class Plain(dict):
+        def __missing__(self, k):
+            return np.full((3 * TS, TS), s, np.uint8)
+
+    renders = {}
+    for look, rows in data["samples"].items():
+        renders[look], _ = ks.render(rows, lambda x, y: "face-plain-0", lambda x, y: np.full((TS, TS), s, np.uint8),
+                                     Plain(doorway=np.full((TS, TS), s, np.uint8)))
+    for name, (look, cx, cy) in data["named"].items():
+        cell = renders[look][cy * TS:(cy + 1) * TS, cx * TS:(cx + 1) * TS].copy()
+        cell[cell == s] = 0
+        out[name] = cell
+    rim = np.zeros((TS, TS), np.uint8)
+    K = ks.K
+    for c, i in enumerate([K(2), K(3), K(2), K(4), ks.O, ks.VOID]):
+        rim[:, c] = i
+    out["rim"] = rim
+    out["void"] = np.full((TS, TS), ks.VOID, np.uint8)
+    for n in KINGDOM[(16, 16)]:
+        out[n] = tiles[n]
+    pre = "int-kingdom-"
+    write("interior-kingdom-16x16", out, TS, TS, pal, pre)
+    for size, names in KINGDOM.items():
+        if size != (16, 16):
+            write(f"interior-kingdom-{size[0]}x{size[1]}", {n: tiles[n] for n in names}, size[0], size[1], pal,
+                  pre, foot=True)
 
 
 if __name__ == "__main__":

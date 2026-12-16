@@ -20,6 +20,7 @@ const MAPS = [
   "hall",
 ];
 const WALL = 7;
+const DOOR = 9;
 
 describe("village interior top walls", () => {
   it.each(MAPS)("%s: every floor has 3 wall rows above it", (id) => {
@@ -41,6 +42,9 @@ describe("village interior top walls", () => {
         while (y - k - 1 >= 0 && pic[(y - k - 1) * W + x] === WALL) k++;
         const above = y - k - 1 >= 0 ? pic[(y - k - 1) * W + x]! : 0;
         if (k === 0 && above !== 0) continue;
+        // A doorway in an inner partition (the steward's rooms at 11,13) has only its lintel
+        // above it with floor beyond: that is not a top wall.
+        if (v === DOOR && above !== 0 && above !== WALL) continue;
         if (k < 3) bad.push(`${x},${y} has ${k}`);
       }
     expect(bad.slice(0, 12)).toEqual([]);

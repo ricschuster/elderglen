@@ -173,6 +173,60 @@
         "corner-out-bl": ["d", 1, 7],
         "corner-out-br": ["d", 8, 7]
       }
+    },
+    "kingdom": {
+      "prefix": "int-kingdom-",
+      "lamps": {
+        "lamp": "dwarf-wall-lamp",
+        "int-brimmer-brimmer-wall-lamp-0": "brimmer-wall-lamp",
+        "int-brimmer-hat-peg-lamp-0": "hat-peg-lamp"
+      },
+      "looks": {
+        "k": {
+          "face": "face",
+          "floor": "flag",
+          "floorMix": "distinct",
+          "floorBond": 1,
+          "rim": 0
+        },
+        "t": {
+          "face": "int-brimmer-tface",
+          "floor": "int-brimmer-plank",
+          "floorMix": "stagger",
+          "floorStagger": 2,
+          "rim": 0
+        },
+        "p": {
+          "face": "int-brimmer-bface",
+          "floor": "mat-rush-steward",
+          "floorMix": "cover",
+          "rim": 0
+        }
+      },
+      "blocks": ["a", "b", "c", "d"],
+      "samples": {
+        "k": [
+          "..........",
+          ".WWWWWWWW.",
+          ".WWWWWWWW.",
+          ".WWWWWWWW.",
+          ".WWWWWWWW.",
+          ".WFFFFFFW.",
+          ".WFFFFFFW.",
+          ".WWWWWWWW.",
+          ".........."
+        ]
+      },
+      "named": {
+        "cap-top": ["k", 3, 2],
+        "cap-left": ["k", 1, 5],
+        "cap-right": ["k", 8, 5],
+        "cap-bottom": ["k", 3, 7],
+        "corner-out-tl": ["k", 1, 2],
+        "corner-out-tr": ["k", 8, 2],
+        "corner-out-bl": ["k", 1, 7],
+        "corner-out-br": ["k", 8, 7]
+      }
     }
   },
   "maps": {
@@ -1420,6 +1474,216 @@
         ["lamp", 18.5, 17, 10],
         ["lamp", 20.5, 17, 10],
         ["lamp", 22.5, 17, 10]
+      ]
+    },
+    "outpost": {
+      "set": "kingdom",
+      "rooms": [
+        {
+          "name": "post",
+          "rect": [0, 0, 17, 23],
+          "look": "k"
+        }
+      ],
+      "passages": [],
+      "steps": [],
+      "strips": {
+        "k": {
+          "1": "plain-1",
+          "2": "window",
+          "3": "plain-2",
+          "4": "arch-l",
+          "5": "arch-m",
+          "6": "arch-r",
+          "7": "plain-2",
+          "8": "plain-1",
+          "9": "plain-0",
+          "10": "plain-2",
+          "11": "arch-l",
+          "12": "arch-m",
+          "13": "arch-r",
+          "14": "plain-0",
+          "15": "window",
+          "16": "plain-1"
+        }
+      },
+      "builtins": [
+        ["door-rooms", 8, 2],
+        ["rug-runner", 6, 11],
+        ["mat-rush", 4, 16],
+        ["mat-rush", 10, 16],
+        ["window", 2, 12, 16],
+        ["window", 15, 12, 16],
+        ["pigeonholes", 4, 4],
+        ["pigeonholes-r", 10, 4],
+        ["crates-a", 4, 7],
+        ["crates-b", 12, 7],
+        ["counter-outpost", 5, 8],
+        ["notice-wall", 1, 13],
+        ["board-news", 13.875, 13],
+        ["board-orders", 15.5, 13],
+        ["notice-side", 1, 15],
+        ["bench", 4, 15],
+        ["bench", 10, 15],
+        ["crates-c", 15, 15],
+        ["notice-side-b", 1, 16],
+        ["notice-side-c", 1, 17],
+        ["display-trader", 15, 18],
+        ["lamp", 7, 3, 10],
+        ["lamp", 10, 3, 10, 1],
+        ["lamp", 3, 12, 10],
+        ["lamp", 14, 12, 10, 1]
+      ]
+    },
+    "outpost-rooms": {
+      "set": "kingdom",
+      "rooms": [
+        {
+          "name": "kitchen",
+          "rect": [1, 3, 10, 7],
+          "look": "k"
+        },
+        {
+          "name": "pantry",
+          "rect": [12, 3, 16, 7],
+          "look": "k"
+        },
+        {
+          "name": "sitting room",
+          "rect": [1, 11, 10, 16],
+          "look": "t"
+        },
+        {
+          "name": "Cuthbert's bedroom",
+          "rect": [12, 11, 17, 16],
+          "look": "p"
+        }
+      ],
+      "passages": [
+        {
+          "rect": [11, 4, 11, 5],
+          "look": "k"
+        },
+        {
+          "rect": [5, 8, 6, 10],
+          "look": "k"
+        },
+        {
+          "rect": [11, 13, 11, 14],
+          "look": "t"
+        },
+        {
+          "rect": [5, 17, 6, 18],
+          "look": "k"
+        },
+        {
+          "rect": [11, 11, 11, 11],
+          "look": "k"
+        },
+        {
+          "rect": [11, 3, 11, 3],
+          "look": "k"
+        }
+      ],
+      "steps": [],
+      "strips": {
+        "k": {
+          "1": "plain-2",
+          "2": "plain-1",
+          "3": "window",
+          "4": "plain-2",
+          "5": "plain-1",
+          "6": "plain-0",
+          "7": "plain-2",
+          "8": "window",
+          "9": "plain-0",
+          "10": "plain-2",
+          "11": "pier-s",
+          "12": "plain-0",
+          "13": "plain-2",
+          "14": "window",
+          "15": "plain-0",
+          "16": "plain-2"
+        },
+        "t": {
+          "1": "plain-1",
+          "2": "plain-0",
+          "3": "plain-1",
+          "4": "post",
+          "5": "plain-1",
+          "6": "plain-0",
+          "7": "post",
+          "8": "plain-0",
+          "9": "plain-1",
+          "10": "post"
+        },
+        "p": {
+          "12": "plain-0",
+          "13": "plain-1",
+          "14": "plain-0",
+          "15": "plain-1",
+          "16": "patch",
+          "17": "plain-1"
+        }
+      },
+      "builtins": [
+        ["part-cap-b", 11, 6],
+        ["part-cap-a", 11, 7],
+        ["part-cap-c", 11, 11],
+        ["part-cap-a", 11, 12],
+        ["part-cap-a", 11, 15],
+        ["part-cap-b", 11, 16],
+        ["face-pier-0", 11, 1],
+        ["face-pier-1", 11, 2],
+        ["face-pier-2", 11, 3],
+        ["part-sill", 11, 14],
+        ["part-leaf", 11.375, 14, 8],
+        ["int-brimmer-burrow-rug-0", 5, 16],
+        ["int-brimmer-braided-rug-0", 13, 16],
+        ["window", 3, 2, 16],
+        ["window", 8, 2, 16],
+        ["window", 14, 2, 16],
+        ["int-brimmer-ledger-painting-0", 4, 10, 14],
+        ["hang-stitch", 15.5, 10, 14],
+        ["int-brimmer-brimmer-wall-lamp-0", 6, 2, 14],
+        ["int-brimmer-brimmer-wall-lamp-0", 12, 2, 14],
+        ["int-brimmer-brimmer-wall-lamp-0", 9, 10, 14],
+        ["int-brimmer-brimmer-wall-lamp-0", 12, 10, 14],
+        ["int-brimmer-klarder", 1, 3],
+        ["int-brimmer-kcounter", 2, 3],
+        ["int-brimmer-ksink", 3, 3],
+        ["kcounter-latch", 4, 3],
+        ["int-brimmer-krange", 5, 3],
+        ["int-brimmer-kcounter", 6, 3],
+        ["int-brimmer-kcounter", 7, 3],
+        ["kcounter-open", 8, 3],
+        ["int-brimmer-kcounter", 9, 3],
+        ["int-brimmer-klarder", 10, 3],
+        ["crock-shelf-a", 12, 3],
+        ["int-brimmer-pantry-shelf-0", 13, 3],
+        ["int-brimmer-bin-0", 14, 3],
+        ["crock-shelf-b", 15, 3],
+        ["int-brimmer-pantry-shelf-1", 16, 3],
+        ["int-brimmer-burrow-plant-0", 10, 4],
+        ["int-brimmer-burrow-chair-0", 1, 5],
+        ["int-brimmer-burrow-chair-0", 4, 5],
+        ["sack-stack", 15, 6],
+        ["int-brimmer-round-table-0", 2, 6],
+        ["int-brimmer-burrow-chair-0", 3, 7],
+        ["int-brimmer-bookcase-0", 1, 11],
+        ["int-brimmer-bookcase-1", 2, 11],
+        ["int-brimmer-bookcase-0", 3, 11],
+        ["int-brimmer-inglenook", 7, 11],
+        ["int-brimmer-shelf-0", 13, 11],
+        ["int-brimmer-shelf-1", 14, 11],
+        ["int-brimmer-quilt-bed-0", 15, 12],
+        ["ledger-desk", 2, 14],
+        ["int-brimmer-armchair-0", 7, 14],
+        ["int-brimmer-hat-peg-lamp-0", 8, 14],
+        ["int-brimmer-armchair-0", 9, 14],
+        ["int-brimmer-burrow-chair-0", 2, 15],
+        ["int-brimmer-burrow-plant-0", 10, 16],
+        ["int-brimmer-burrow-plant-0", 12, 16]
       ]
     }
   }

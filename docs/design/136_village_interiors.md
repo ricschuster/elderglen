@@ -2665,3 +2665,74 @@ front edge. Grey p5/25/50/75/95: day 17/84/103/149/198, dusk 16/44/59/93/134. We
 The owner passed the steward's rooms key frame (`v6j-steward-3x.png` and the dusk picture) as drawn.
 The half open bedroom gate still reads as one plank; fix it with the in game package. The owner saw
 holes in the wall top corners in many interiors; that is checked first in the next session.
+
+### Built: V6k1 (2026-12-16)
+
+The kingdom stone set packed and in the rooms picker (no map plan yet; V6k2 is the Outpost, V6l the steward's rooms).
+
+- **Sheets:** `export.py` `kingdom()` packs the frozen `kingdom/*.png` as `int-kingdom-*`:
+  `interior-kingdom-16x16` (78 cells: face rows for plain 0 to 2, window, arch l/m/r, pier, pier-s;
+  flag ninths a to d; doorway, passage, eight named rim pieces, `part-cap-a` to `-c`, `rim`, `void`) and
+  14 sheets by size (lamps, windows and notice sides, boards, hang-stitch, crates and desk, display, door,
+  notice wall, mats, bench, pigeonholes, counter and runner), tall pieces on the cell foot. No `-dn-` rows
+  (no pilasters). No picture changed; the rims are the dwarf `render` on the sample, pilasters off.
+- **Picker:** a `kingdom` set, look `k` (face, `flag`), `lamp` to `dwarf-wall-lamp` (radius 2).
+- **Running bond:** new floor mix `distinct` with `floorBond: 1`. `composeRooms` shifts x by
+  `bond * (y div 3 mod 3)`, then takes the group `(x' div 3, y div 3)` and picks the block as
+  `keyframe_outpost.pick` does (hash, never the block left or the two above). Other sets are untouched.
+- **Test:** `tests/interior-kingdom.test.ts` checks the pieces and the 36 by 30 floor against
+  `tests/fixtures/kingdom-floor.json` (`kingdom/floor_fixture.py`).
+
+### Built: V6k2 (2026-12-16)
+
+The Outpost post room in game, as the key frame `v6d3-outpost-3x.png` (no art changed, the steward's rooms untouched).
+
+- **Plan:** `maps.outpost` in `interior-rooms.json`, set `kingdom`: one room over the map rect, the running bond
+  floor, strips with the north arches (`arch-l/m/r` at columns 4 to 6 and 11 to 13, all three rows), `window`
+  at columns 2 and 15, plain faces by `(x * 5 + y div 4) mod 3`. Built-ins in the key frame's order: `door-rooms`,
+  rugs, windows, standing pieces by foot row, the four `lamp` built-ins last (foot 3 and 12, lift 10, so each hangs
+  14 px under the oak plate; the two east of the door flipped). They light (V5 ruling 4), radius 2. No picker change.
+- **Match:** `art-source/interiors/kingdom/review_v6k2.py` composes the picks from the packed sheets:
+  98.1 percent of pixels equal the key frame by day, the rest is baked wear, soot and the shade (30 percent
+  ramp stand in). `outpost_rims_fixture.py` writes `tests/fixtures/kingdom-outpost-rims.json`; every rule cell
+  (rims, void) equals the key frame, the arch and window strips and the lamp spots are tested too.
+- **Collision:** the west notice stack (1,14) and the east crate top (15,14) and (16,14) were walk through under
+  drawn pieces; now blocked. Doors, the counter service spots and the stairs door stay reachable, no new narrow aisle.
+- **Look:** `art-source/build/review/v6k2-outpost-game.png` and `-dusk.png` (a human and a Brimmer on the shadow).
+- **Judgement calls:** the counter keeps its back row (7) walkable, the staff side; the trader's top 8 px and the
+  window light patch rows stay as they were. Plain face variants on the side walls use the column's value for
+  rows 10 and 11 (the key frame's row 12 changes variant at `y div 4`, one cell).
+- **Not shown in game:** the key frame's baked wear paths on the flags and the soot streaks above the lamps
+  (hand placed pixels on the composed picture), and the dusk dither pools (the game's radial light stands in).
+
+### Built: V6l (2026-12-16)
+
+The steward's rooms (`outpost-rooms`) in game, as the key frame `v6j-steward-3x.png` (no art changed).
+
+- **Picker:** a look's `face` or `floor` may name another set's pieces by full key (`int-...`, `pieceKey`), so
+  the `kingdom` set gains look `t` (Brimmer timber face, plank floor) and `p` (Brimmer plaster face, the
+  `mat-rush-steward` floor). New floor mixes: `stagger` (the key frame's sitting room seams, `floorStagger: 2`)
+  and `cover` (one 48 px picture, a ninth per cell). Built-ins and `lamps` may name full keys too; a lamp's lit
+  picture falls back to the furniture sheet's bare name. Every other plan picks as before.
+- **Plan:** `maps.outpost-rooms`: kitchen and pantry `k`, sitting room `t`, bedroom `p`, the gate doorway `t`.
+  Built-ins in the key frame's order: partition caps, sill and gate leaf, the north `face-pier`, rugs, windows
+  (columns 3, 8, 14, night glass), painting, `hang-stitch`, Brimmer wall lamps, then the Brimmer kitchen,
+  shelves, hearth, `ledger-desk` and Cuthbert's core furniture by foot row. The four wall lamps and the hat
+  peg lamp light (V5 ruling 4).
+- **Map:** (11,0) is wall (the hole over the pier); (11,3) and (11,11) are floor under the pier and cap pieces
+  (still blocked) so the pier faces carry the neighbours' top rim. Collision now blocks the two kitchen chairs
+  and the plants at (10,4) and (12,16). The desk chair (2,15) and the plant at (10,16) stay walkable: blocking
+  them makes one tile nooks. The gate stays open to walk through; the bed, doors and markers stay reachable.
+- **Test:** `steward_rims_fixture.py` writes `tests/fixtures/kingdom-steward-rims.json` (rule cells, faces,
+  floors, lamps from the key frame); the plan matches it cell by cell, every piece is in the sheets.
+- **Look:** `review_v6l.py` writes `v6l-steward-game.png`: 96.0 percent of pixels equal by day. The rest is the
+  south passage one step darker, wear, soot and prop shadows (baked), and the split plank and rush doorway.
+
+### Built: V6m (2026-12-16)
+
+`hand_v6m.py` redraws `part-leaf` (24x24, same canvas, plan cell and lift unchanged) as a gate: two stiles, a
+top and a bottom rail, three oak slats with gaps showing the floor, a dark iron hinge strap and brass pin
+running into the north post, a latch bar and keeper at the free end, and a stippled shadow under it. It is
+drawn face on and sags one pixel in seven toward the free end so it reads as swung out of the doorway. Review
+pictures: `v6m-gate-8x.png` and `v6m-gate-game-3x.png` (a human beside it), plus the refreshed
+`v6l-steward-game.png` and key frames. No fixture change (the leaf is a built-in, not a rim cell).
