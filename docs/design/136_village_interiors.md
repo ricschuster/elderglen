@@ -2682,3 +2682,25 @@ The kingdom stone set packed and in the rooms picker (no map plan yet; V6k2 is t
   `keyframe_outpost.pick` does (hash, never the block left or the two above). Other sets are untouched.
 - **Test:** `tests/interior-kingdom.test.ts` checks the pieces and the 36 by 30 floor against
   `tests/fixtures/kingdom-floor.json` (`kingdom/floor_fixture.py`).
+
+### Built: V6k2 (2026-12-16)
+
+The Outpost post room in game, as the key frame `v6d3-outpost-3x.png` (no art changed, the steward's rooms untouched).
+
+- **Plan:** `maps.outpost` in `interior-rooms.json`, set `kingdom`: one room over the map rect, the running bond
+  floor, strips with the north arches (`arch-l/m/r` at columns 4 to 6 and 11 to 13, all three rows), `window`
+  at columns 2 and 15, plain faces by `(x * 5 + y div 4) mod 3`. Built-ins in the key frame's order: `door-rooms`,
+  rugs, windows, standing pieces by foot row, the four `lamp` built-ins last (foot 3 and 12, lift 10, so each hangs
+  14 px under the oak plate; the two east of the door flipped). They light (V5 ruling 4), radius 2. No picker change.
+- **Match:** `art-source/interiors/kingdom/review_v6k2.py` composes the picks from the packed sheets:
+  98.1 percent of pixels equal the key frame by day, the rest is baked wear, soot and the shade (30 percent
+  ramp stand in). `outpost_rims_fixture.py` writes `tests/fixtures/kingdom-outpost-rims.json`; every rule cell
+  (rims, void) equals the key frame, the arch and window strips and the lamp spots are tested too.
+- **Collision:** the west notice stack (1,14) and the east crate top (15,14) and (16,14) were walk through under
+  drawn pieces; now blocked. Doors, the counter service spots and the stairs door stay reachable, no new narrow aisle.
+- **Look:** `art-source/build/review/v6k2-outpost-game.png` and `-dusk.png` (a human and a Brimmer on the shadow).
+- **Judgement calls:** the counter keeps its back row (7) walkable, the staff side; the trader's top 8 px and the
+  window light patch rows stay as they were. Plain face variants on the side walls use the column's value for
+  rows 10 and 11 (the key frame's row 12 changes variant at `y div 4`, one cell).
+- **Not shown in game:** the key frame's baked wear paths on the flags and the soot streaks above the lamps
+  (hand placed pixels on the composed picture), and the dusk dither pools (the game's radial light stands in).
