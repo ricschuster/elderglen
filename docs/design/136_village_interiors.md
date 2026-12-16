@@ -2972,3 +2972,27 @@ north strip is bare; 3 the plaque, tank and board are clear, the scrolls are sti
     a soft ellipse each. The Last Seat gold edge inlay stops 1 px short at the north end near the lamp.
 13. **Could:** the human and the Brimmer stand on proper ground shadows and now differ in height; add a third figure near the
     stall in a later frame to show the scale across the 3 row high north wall.
+
+### Built: V6q4 (2026-12-16)
+
+The fixes from review V6q3 and the hand placed marks round on the T plan hall key frame. New `hand_v6q4.py` writes
+`marks-v6q4.json`; `keyframe_hall.py` applies it and writes `v6q4-hall-3x.png`, `v6q4-hall-dusk-3x.png`, `v6q4-set-8x.png`
+(not committed). Median grey: day **149** (quartiles 99 to 149), dusk **93** (45 to 96), unchanged.
+
+- **Done, Must:** the runner is one seamless strip (92 px body repeated, the fringe only at its two true ends), so the
+  pale cross bars are gone. The entry hall is lit at dusk: a built-in lamp on each bay pier (day and dusk, V5 ruling 4) with its
+  own pool on the entry floor, and a pool by the door.
+- **Done, Should:** the black bay pockets are solid wall with a lintel shadow (item 6); the settle burn-out is capped and the
+  passage lamp's pool shifted a tile east (3); the bay fire throws a flame shaped pool down to the table at dusk and a soft
+  warm one by day (4); the plaque moved down 1 px (9); a bench under the east arch (7); red seat cushions on both table
+  benches, loaves and mugs on the cloth (8, the bench legs are 2 px stubs already, so left).
+- **Skipped:** scrolls stay as V6n4 (ruled); a brazier or rug for the north strip (one bench only; no new piece); the Could
+  items (counter recolour, plant swap, contact shadows, Larder mat, third figure) and the figure heights (ruled out).
+- **Marks round:** `marks-v6q4.json` holds 3001 explicit pixels: 62 chips, 24 cracks, scuffs at every passage and in front of
+  both hearths, a worn path along the runner and to each end room, wear under the benches and at the table ends, soot above ten
+  lamps and both hearths. Applied to the shell, the floors and the chimney breast (soot).
+- **Weakest left:** the path dabs read as pale blobs beside the runner; the day fire pool is a faint pill; the new east bench
+  looks like a chest of drawers against the wall; loaves and mugs are 5 px smudges; the pier fill is a plain face.
+
+For the owner's look: (1) is the lit entry hall at dusk right, or too yellow at the bays; (2) do the pale wear dabs read as
+a worn path or as snow; (3) is the bench under the east arch wanted, or should the north strip stay bare.
