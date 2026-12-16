@@ -2345,3 +2345,41 @@ of the shell and the Outpost built-ins (counter, pigeonholes, notice walls, the 
 Outpost key frame; **V6b** shape pass; **V6c** independent review; **V6d** fixes and the hand draw
 round; the owner's look (a human and a Brimmer, ground shadows). Then the steward's rooms, then the
 hall (restored key frame first, then ruined), each in game as sheet and plan, then picker.
+
+### Built: V6a (2026-12-16)
+
+- **Files:** `art-source/interiors/kingdom/seed.py` (FROZEN = False; V6b follows) writes 38 PNGs and
+  `set-sheet.png` into `art-source/interiors/kingdom/` (no overwrite without `--force`);
+  `keyframe_outpost.py` draws the whole `outpost.json` (18 by 24) and writes
+  `art-source/build/review/v6a-outpost-3x.png` and `v6a-set-8x.png` (not committed).
+- **Shell:** `face-plain-0` to `-2`: three courses of big rough blocks with irregular, wobbly joints
+  that do not line up, mixed tones, chips and cracks, under an oak plate (lip, lit board, nails).
+  `face-arch-l`, `-r` are one 32 px tall round-arched recess cut in two (voussoir ring, pale
+  lit reveal, sill), used in pairs on the north faces; `face-window` has pale quoins; `door-rooms`
+  (32x48) is the internal top wall door in an arch with oak leaves and iron straps. No pilasters
+  (the arches are the rhythm). Rims and corners come from the dwarf `render` with the pilaster rule off.
+- **Floors:** `flag-a` to `-d`: four irregular layouts of big slabs (one is 2 by 2 cells, others
+  1 by 3 and 2 by 1.5), wobbly joints, chipped corners, dithered worn polish, cracks. `rug-runner`
+  (96x32, the 6 by 2 runner cells: red field, cream and gold stripes, fringe) and `mat-rush` (64x24,
+  herringbone `thatch`) under each bench. `doorway`, `passage`.
+- **Windows:** `window`, `window-night` are the dwarf's round headed window reused (the outside has
+  two small plain ones); one on each side face (tiles 2 and 15) above the notice walls.
+- **Lamps:** `lamp`, `lamp-lit` reuse the dwarf brass lamp; four hang on the stone beside the door
+  and by the windows; the lit picture is for V5 ruling 4.
+- **Built-ins:** `counter-outpost` (96x32: scale, bell, ledger, parcel), `pigeonholes` (64x32, two),
+  `crates-a`, `-b` (32x32), `notice-wall` (48x32), `board-news` and `board-orders` (24x32, side by
+  side, note 57), `notice-side` (16x32, three on the west wall), `bench` (64x28, two),
+  `display-trader` (32x40). No hearth: no fixtures block fits one.
+- **Palette:** the outside's ramps only: `stone` and `limewash` for walls and arches, `wool` for flags,
+  `siding` for oak (as the dwarf set), `gold`, `cloth`, `cream`, `thatch`, `bark`. Median grey of the
+  day key frame (lit pixels, the void left out): **134**, quartiles 84 to 169 (V5a was 130).
+- **Judgement calls:** the arches stand on the north faces beside the door; the pigeonholes (32 tall)
+  leave the arch heads showing. Windows sit on the side faces because the north faces are mostly
+  covered. A human stands at the counter, a Brimmer in the lobby (the default red coat), both on the
+  ground shadow.
+- **For the shape pass:** the plain faces read as pale regular bricks with dash like cracks; make the
+  blocks bigger, rougher and darker with hand placed chips. The recess is small and its inner shade
+  is flat; give it depth and a taller head. `face-window` is dark and odd beside the others. The
+  flags repeat on a 48 px grid and the polish dither is mechanical. The reused window and lamp are
+  dwarf looks; the lamps stand on the stone as small glass tubes. The bench reads thin and the
+  runner is busy; the notice boards are plain squares.
