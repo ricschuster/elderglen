@@ -2532,3 +2532,33 @@ day **142** (quartiles 84 to 149), dusk **99** (53 to 99).
   seeded; the sheets on the notice walls are random placement; the grey sacks read teal; the
   runner has seeded flecks; the pale crates repeat one plank pattern; the stone behind the notice
   walls is a plain strip of the face seed.
+
+### Built: V6d2 (2026-12-16)
+
+The hand draw round, in `art-source/interiors/kingdom/hand_v6d2.py` (run once; the PNGs are the source).
+The key frame (`keyframe_outpost.py`) now writes `v6d2-*` images (not committed) and applies the wear and
+soot overlays and the new dusk pool. Median grey: day **149** (quartiles 89 to 149), dusk **99** (53 to 99).
+
+- **Flags (1):** redrawn from the four layouts in one warm grey family (`stone` 3 body, 4 arris, 2 joint);
+  no whole slab alternates tan and grey. Only flag-b and flag-d have one slightly darker slab (short runs
+  of the next step). Cracks are 1 px, short, `stone` 2 on mid; tan is a faint `cream` 2 tint on a few
+  pixels. The runner's seeded flecks are gone. All marks (cracks, chipped corners, specks) are explicit.
+- **No letters (2, 3):** the orders header carries a crossed key and quill in gold; the slate has seven
+  chalk marks of different shapes (dot, tally, cross, ring, slash, wave, plus), the market day ringed
+  and underlined in gold. The stray "F" marks came from seeded stain streaks: every dark run under 7 rows
+  on the faces is removed (joints stay), then chips and cracks are placed by hand on the plain, window and
+  arch faces and the door piece.
+- **Sacks (4):** undyed sacking in the `wool` ramp, cord necks kept. Judgement call: the `linen` ramp is
+  pink here, so `wool` is the warm grey brown.
+- **Dusk (5):** an 8 by 8 ordered dither whose density falls off round the lamp (radius 26 px, strongest
+  just under it), no square edge.
+- **Hand placed (6):** a worn path from the door to the counter, scuffs before the counter and the boards
+  and a soot streak above each lantern are hand placed in the key frame (bitmaps at explicit pixels, in
+  `keyframe_outpost.py`); the game needs its own placement. Notice walls are composed: large and small
+  sheets overlapping (three on the side piece); the second pale crate has other plank joints and a knot.
+- **Left:** the set sheet's sample room still uses the frozen seed faces (the old marks show there only);
+  the three stacked side notice pieces are one picture.
+- **For the owner's look:** (1) is the floor calm enough, or now too plain; (2) the wear blots on the
+  path read as tan stains, keep or fewer; (3) the slate marks and the key and quill emblem read as signs,
+  not letters.
+

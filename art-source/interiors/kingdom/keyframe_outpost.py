@@ -1,4 +1,4 @@
-"""V6a, V6b1, V6d1 (note 136, V6): the Outpost post room key frame in the kingdom stone set.
+"""V6a, V6b1, V6d2 (note 136, V6): the Outpost post room key frame in the kingdom stone set.
 
     python3 art-source/interiors/kingdom/keyframe_outpost.py
 
@@ -6,7 +6,7 @@ Draws the whole `src/content/maps/outpost.json` (18 by 24, 3 row top walls) at 3
 PNGs (`seed.py`, the dwarf `render` for the rims, no pilasters), the built-ins on the `fixtures`
 layer's blocks (note 86 plan), arches on the north faces, windows on the side faces above the
 notice walls, wall lamps, a human at the counter and a Brimmer in the lobby on the game's ground
-shadow. Writes `art-source/build/review/v6d1-outpost-3x.png`, `v6d1-outpost-dusk-3x.png` and `v6d1-set-8x.png` (not committed).
+shadow. Writes `art-source/build/review/v6d2-outpost-3x.png`, `v6d2-outpost-dusk-3x.png` and `v6d2-set-8x.png` (not committed).
 """
 import importlib.util
 import json
@@ -26,6 +26,7 @@ _spec = importlib.util.spec_from_file_location("kseed", os.path.join(HERE, "seed
 ks = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ks)
 px, TS = ks.px, ks.TS
+K2, K3, K4, CR2 = ks.K(2), ks.K(3), ks.K(4), ks.Cr(2)
 
 MAP = os.path.join(ROOT, "src", "content", "maps", "outpost.json")
 REVIEW = os.path.join(ROOT, "art-source", "build", "review")
@@ -116,28 +117,68 @@ def lamp_centre(tx, top):
     return tx * TS + (11 if tx < 9 else 5), top * TS + 14 + 11
 
 
+BAYER = np.array([[0, 32, 8, 40, 2, 34, 10, 42], [48, 16, 56, 24, 50, 18, 58, 26],
+                  [12, 44, 4, 36, 14, 46, 6, 38], [60, 28, 52, 20, 62, 30, 54, 22],
+                  [3, 35, 11, 43, 1, 33, 9, 41], [51, 19, 59, 27, 49, 17, 57, 25],
+                  [15, 47, 7, 39, 13, 45, 5, 37], [63, 31, 55, 23, 61, 29, 53, 21]]) / 64.0
+
+
 def wash(out, pal):
-    """V6c must 3: a warm dithered wash on the stone, the windows and the boards beside each lit lamp
-    (not baked into the day tiles; the game's L1 pool is a separate matter). Pixels within 7 px go
-    toward warm gold three in four, within 15 px one in two on a checker, snapped to the palette."""
+    """V6d2: a soft round pool of warm light around each lit lamp: an 8 by 8 ordered dither whose
+    density falls off with the distance (densest just under the lamp), snapped to the palette. The
+    pool is centred a little below the lantern; no hard edge."""
     a = np.asarray(out).copy()
     colours = np.array([c[:3] for c in pal], float)
     void = np.array(pal[ks.VOID][:3], float)
     warm = np.array((238, 196, 104), float)
     yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    thr = BAYER[yy % 8, xx % 8]
     for tx, top in LAMPS:
         cx, cy = lamp_centre(tx, top)
-        d = np.hypot((xx - cx) * 0.9, (yy - cy) * 1.15)
-        near = d < 7
-        far = (d >= 7) & (d < 15) & ((xx + yy) % 2 == 0)
-        m = (near & (((xx + yy) % 2 == 0) | (yy % 2 == 0))) | far
+        d = np.hypot(xx - cx, (yy - cy - 4) * 1.1)
+        f = np.clip(1 - d / 26.0, 0, 1) ** 1.4
+        m = (f * 1.15 > thr) & (f > 0)
         m &= a[..., 3] > 0
         m &= np.abs(a[..., :3].astype(float) - void).sum(-1) > 0
-        t = np.where(near, 0.42, 0.3)[m][:, None]
+        t = np.where(f > 0.55, 0.5, 0.34)[m][:, None]
         mix = a[..., :3][m].astype(float) * (1 - t) + warm * t
         idx = np.abs(mix[:, None, :] - colours[None]).sum(-1).argmin(1)
         a[..., :3][m] = colours[idx].astype(np.uint8)
     out.paste(Image.fromarray(a, "RGBA"))
+
+
+# hand placed wear on the flags (cream 2, snapped on the flag tones only): a worn path from the door to
+# the counter, scuffs in front of the counter and the boards. Bitmaps are placed by explicit pixel x, y.
+BLOTS = {
+    "p": ["..xx.xx...", ".xxxxxxx..", "xx.xxxxxx.", ".xxx.xxx..", "..x..xx..."],
+    "q": [".xx..xx.", "xxxxxxxx", ".xx.xxx.", "..xxx..."],
+    "s": ["x.xx.x.", ".x..xx."],
+    "t": ["xx.x.xx", ".xxx..x"],
+}
+WEAR = [("p", 134, 54), ("q", 146, 66), ("p", 138, 78), ("q", 144, 91), ("p", 134, 102), ("q", 142, 114),
+        ("s", 96, 147), ("t", 112, 152), ("s", 130, 148), ("t", 150, 153), ("s", 164, 147),
+        ("s", 222, 226), ("t", 236, 229), ("s", 252, 226), ("t", 262, 230)]
+
+
+def wear(base):
+    flag_tones = (K3, K4)
+    for name, x0, y0 in WEAR:
+        for dy, row in enumerate(BLOTS[name]):
+            for dx, c in enumerate(row):
+                y, x = y0 + dy, x0 + dx
+                if c == "x" and base[y, x] in flag_tones:
+                    base[y, x] = CR2
+
+
+def soot(base):
+    """A hand placed soot streak above each lantern, dark on mid (stone 2 on the face)."""
+    for tx, top in LAMPS:
+        cx = tx * TS + (11 if tx < 9 else 5)
+        y1 = top * TS + 13
+        for k, (dx0, dx1) in enumerate(((0, 2), (0, 2), (0, 1), (0, 1), (1, 1), (0, 0))):
+            for x in range(cx - 1 + dx0, cx - 1 + dx1 + 1):
+                if base[y1 - k * 2, x] in (K3, K4):
+                    base[y1 - k * 2, x] = K2
 
 
 def compose(base, tiles, pal, fdefs, dusk=False):
@@ -193,17 +234,20 @@ def main():
     g, w, h = load()
     tiles = ks.load()
     base, _ = shell(g, w, h, tiles)
+    base = base.copy()
+    wear(base)
+    soot(base)
     day = compose(base, tiles, pal, kf.defs())
     os.makedirs(REVIEW, exist_ok=True)
-    out = os.path.join(REVIEW, "v6d1-outpost-3x.png")
-    framed(day, "Outpost post room in the kingdom stone set, V6d1 (3x)").save(out)
+    out = os.path.join(REVIEW, "v6d2-outpost-3x.png")
+    framed(day, "Outpost post room in the kingdom stone set, V6d2 (3x)").save(out)
     dusk = compose(base, tiles, pal, kf.defs(), dusk=True)
-    framed(dusk, "Outpost at dusk: lamps lit, night glass, V6d1 (3x)").save(
-        os.path.join(REVIEW, "v6d1-outpost-dusk-3x.png"))
+    framed(dusk, "Outpost at dusk: lamps lit, night glass, V6d2 (3x)").save(
+        os.path.join(REVIEW, "v6d2-outpost-dusk-3x.png"))
     sh = rgba(ks.sheet(tiles), pal)
     bg = Image.new("RGBA", sh.size, (122, 108, 94, 255))
     bg.alpha_composite(sh)
-    bg.resize((sh.width * 8, sh.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v6d1-set-8x.png"))
+    bg.resize((sh.width * 8, sh.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v6d2-set-8x.png"))
     med, q1, q3 = median_grey(day, pal)
     dm, dq1, dq3 = median_grey(dusk, pal)
     print(f"dusk median grey {dm:.0f} (quartiles {dq1:.0f} to {dq3:.0f})")
