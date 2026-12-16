@@ -3216,3 +3216,33 @@ the V6q11 result). Review images `v6q13-hall-3x.png`, `v6q13-hall-dusk-3x.png`, 
 
 - **Weakest left:** the pieces are still tall, narrow slabs at 28 by 64, and the cushions are small at 3x so they still lean
   toward red strips; the wall side shade is subtle at dusk.
+
+### Review: V6q14 (2026-12-16)
+
+Verdict: close. Every V6q12 item was done and nothing spills or clashes. The benches now read as benches against the wall, though
+they are still tall for their width and the cushions are still red strips. Judged on `v6q13-set-8x.png`, 3x crops of the entry
+hall (x 1000 to 1640, y 1150 to 1760) at day and dusk, against the V6q11 frames.
+
+V6q12 items: 2 (north stubs) met, the cap is the top edge and the posts are gone, which was the main gate and pallet cue. 3
+(rail darker than seat) met: the rail is a clear darker band on the wall side (west bench left, east bench right) and the seat is
+lighter and lower, with the deeper join shade between. 4 (wall side shade) met and now visible: a dark floor column runs the bench
+length, and the stone beside the rail is a step darker; it stays within 2 columns and does not touch the carpet or the runner
+side. 5 (cushions) partly met: the lit top row, dark lower right row and rounded corners are there, but at 3x they are still two
+saturated red strips with little height. 6 (seat seams) met, the seat is calmer and less door-like. 7 (longer feet) met, the feet
+stand clear of the floor with light under the seat.
+
+Answers: (a) Lengthwise bench: mostly yes. The darker back rail, lighter seat and four legs with open floor between read as a
+bench seen from above and in front, running along the wall. The remaining oddity is proportion, 28 by 64 reads closer to a
+narrow cupboard door on legs than a seat, mainly because the seat is wide and has no front lip shadow. (b) Cushions: they read as
+cushions on the east bench, red pads on wood, but long and thin like bolsters. (c) Day and dusk: no spill, no clash. Palette,
+light direction and outline match the carpet, table and wall. At dusk the wall side shade is quiet but the rail and seat still
+separate, and the east bench cushions stay readable. (d) Compared with V6q11: clearly better, the post and gate look is gone.
+
+1. **Must:** none. Ready for the owner's look.
+2. **Should:** none that block. If the owner finds them too door-like, shorten both benches by one tile row or widen the seat by
+   2 px.
+3. **Could:** give each cushion a 1 px lighter highlight in the middle of the lit top row and a short 2 px seam between the two
+   pads, so they read as plump pads and not as strips.
+4. **Could:** add a 1 px darker row under the seat front edge on the runner side, so the seat has a lip shadow above the apron.
+5. **Could:** give the west bench one plain pad, or a folded cloth, so the two benches are not a bare one and a cushioned one, if
+   the owner wants them to match.
