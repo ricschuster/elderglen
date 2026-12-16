@@ -412,16 +412,16 @@ export function drawFeastProps(farm: FarmScene): void {
   const t = farm.add.graphics();
   const g = farm.add.graphics().setDepth(DEPTH.above);
   farm.uiCamera.ignore([t, g]);
-  const [x0, x1, y] = set.table ?? [0, -1, 0];
-  // Sorted like a person standing on the table's row: the far side stands behind it.
-  t.setDepth(sortDepth(y * ts + ts - 1));
+  const [x0, x1, y, y2 = y] = set.table ?? [0, -1, 0];
+  // Sorted like a person standing on the table's last row: the far side stands behind it.
+  t.setDepth(sortDepth(y2 * ts + ts - 1));
   for (let x = x0; x <= x1; x++) {
     t.fillStyle(0x6b4423, 1)
-      .fillRect(x * ts, y * ts + 3, ts, ts - 6)
+      .fillRect(x * ts, y * ts + 3, ts, (y2 - y + 1) * ts - 6)
       .fillStyle(0x9a6a3a, 1)
       .fillRect(x * ts, y * ts + 3, ts, 4)
       .fillStyle(0x3d2812, 1)
-      .fillRect(x * ts, y * ts + ts - 5, ts, 2);
+      .fillRect(x * ts, y2 * ts + ts - 5, ts, 2);
   }
   for (const [lx, ly] of set.lanterns) {
     const cx = lx * ts + ts / 2;

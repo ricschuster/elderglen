@@ -49,8 +49,8 @@ export interface FestivalLayout {
 
 /** The long table, lantern posts and bonfire of a feast layout. Only the table blocks. */
 export interface FestivalPropSet {
-  /** Table: first x, last x and the row, all inclusive. */
-  table?: readonly [number, number, number];
+  /** Table: first x, last x, the row and an optional last row (a table 2 deep), all inclusive. */
+  table?: readonly [number, number, number, number?];
   /** Lantern posts, drawn on the table ends; they never block. */
   lanterns: readonly Tile[];
   bonfire?: Tile;
@@ -119,6 +119,7 @@ export const LAYOUTS: readonly FestivalLayout[] = Object.entries(
                   r.props.table[0]!,
                   r.props.table[1]!,
                   r.props.table[2]!,
+                  r.props.table[3] ?? r.props.table[2]!,
                 ] as const,
               }
             : {}),

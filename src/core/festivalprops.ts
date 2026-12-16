@@ -28,5 +28,5 @@ export function festivalPropBlocks(
   y: number,
 ): boolean {
   const t = festivalPropsOn(day, mapId, hallRestored)?.table;
-  return !!t && y === t[2] && x >= t[0] && x <= t[1];
+  return !!t && y >= t[2] && y <= (t[3] ?? t[2]) && x >= t[0] && x <= t[1];
 }

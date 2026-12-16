@@ -39,17 +39,17 @@ async function walkThrough(dir, want) {
 }
 /** Where to stand, facing up, to use each room's scroll in the hall map. */
 const SCROLL_STAND = {
-  "foragers-shelf": [4, 2],
-  larder: [4, 14],
-  hearth: [43, 2],
-  "last-seat": [43, 14],
-  "water-room": [28, 6],
-  "guests-board": [35, 10],
+  "foragers-shelf": [14, 21, "up"],
+  larder: [39, 21, "up"],
+  hearth: [4, 7, "up"],
+  "last-seat": [49, 7, "up"],
+  "water-room": [22, 21, "left"],
+  "guests-board": [31, 21, "right"],
 };
 async function openRoom(room) {
-  const [sx, sy] = SCROLL_STAND[room];
+  const [sx, sy, dir] = SCROLL_STAND[room];
   await bot.walkTo(sx, sy);
-  await bot.face("up");
+  await bot.face(dir);
   await bot.key("KeyX", 400);
   const s = await bot.snap();
   if (!s.scenes.includes("hall"))

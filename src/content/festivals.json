@@ -369,10 +369,10 @@
     "placeUpgrade": {
       "map": "hall",
       "zone": {
-        "x": 16,
+        "x": 10,
         "y": 6,
-        "w": 16,
-        "h": 11
+        "w": 34,
+        "h": 12
       },
       "requires": "hall-restored"
     }

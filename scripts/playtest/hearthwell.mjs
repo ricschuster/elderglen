@@ -83,7 +83,7 @@ await bot.shot("hearthwell-arrive");
 
 // The hall and back.
 await door(87, 16, "up", "hall", "the hall door");
-await door(23, 23, "down", "hearthwell", "the hall's own door");
+await door(27, 32, "down", "hearthwell", "the hall's own door");
 
 // The sawmill and the carpenter's counter, and back.
 await door(49, 88, "up", "sawmill", "the sawmill door");

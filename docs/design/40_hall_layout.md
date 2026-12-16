@@ -90,6 +90,23 @@ Tile numbers are from the mockup, for the map build to settle (about 56 by 37 ti
 - Ruined and restored still share one footprint (decision 6); the rooms keep their scrolls and
   rewards (decisions 2 and 4). The feast seating of note 82 moves to the Long Table.
 
+**Built (V6o1, 2026-12-16).** `src/content/maps/hall.json` is 56 by 37 tiles (tile rects are x, y, w, h):
+
+- Great hall 10,6,34,12. Hearth bay 23,3,8,3, the hearth fire at x 25 to 28 on its back row (blocks) and the
+  plaque region 24,2,6,1 in the wall row above. Entry hall 22,18,10,12, narrowing to 25,30,4,3; the
+  door is x 25 to 28 on row 33 (exit 4 tiles wide), the entry point (27,32).
+- Water tank bay 21,19,1,5 and Guests' Board bay 32,19,1,5 (one deep, outside the 10 clear). Their
+  scrolls are at (21,21) and (32,21).
+- Foragers' Shelf 10,21,9,8 and Larder 35,21,9,8, each with a passage 3 by 2 (rows 24 to 25) to the
+  entry hall. Hearth room 1,7,7,10 and The Last Seat 46,7,7,10, each with a passage 2 by 3 (rows 11 to 13).
+  Room scrolls sit in the middle of each room's top edge: (14,20), (39,20), (4,6), (49,6).
+- Long Table 14,11,26,2, in the base collision. 28 seats: north row y 10 and south row y 13 at x 14,
+  16 to 38 (13 each), plus (13,11) and (40,12). Feast starts (23..30,16), feast props in
+  `festival-spots.json` (the table entry takes an optional fourth number, the last row).
+- Herb stall (17,6), lost and found (12,6) and the ledger (36,6) stand on the great hall's top row, blocking
+  one tile each, reached from the row below. The table has no ground art yet (placeholder); the key
+  frame comes later.
+
 ## Proposed details
 
 - **Rooms that are not ready stay open but greyed** (decided 2026-10-31,
