@@ -2727,3 +2727,12 @@ The steward's rooms (`outpost-rooms`) in game, as the key frame `v6j-steward-3x.
   floors, lamps from the key frame); the plan matches it cell by cell, every piece is in the sheets.
 - **Look:** `review_v6l.py` writes `v6l-steward-game.png`: 96.0 percent of pixels equal by day. The rest is the
   south passage one step darker, wear, soot and prop shadows (baked), and the split plank and rush doorway.
+
+### Built: V6m (2026-12-16)
+
+`hand_v6m.py` redraws `part-leaf` (24x24, same canvas, plan cell and lift unchanged) as a gate: two stiles, a
+top and a bottom rail, three oak slats with gaps showing the floor, a dark iron hinge strap and brass pin
+running into the north post, a latch bar and keeper at the free end, and a stippled shadow under it. It is
+drawn face on and sags one pixel in seven toward the free end so it reads as swung out of the doorway. Review
+pictures: `v6m-gate-8x.png` and `v6m-gate-game-3x.png` (a human beside it), plus the refreshed
+`v6l-steward-game.png` and key frames. No fixture change (the leaf is a built-in, not a rim cell).
