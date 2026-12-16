@@ -34,6 +34,8 @@ def faces(grid, w, h):
                 fy += 1
             if fy >= h or grid[fy][x] != "F" or fy - y > 3:
                 continue
+            if x == 11 and (fy == 3 or y in (6, 7, 11, 12, 15, 16)):  # hand pasted: the pier and caps (built-ins)
+                continue
             if fy == 3:
                 s = "face-window" if x in kst.WINDOWS else "face-plain-%d" % ((x * 5) % 3)
             elif x == 11:

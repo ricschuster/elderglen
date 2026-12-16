@@ -1570,10 +1570,18 @@
         },
         {
           "rect": [11, 13, 11, 14],
-          "look": "k"
+          "look": "t"
         },
         {
           "rect": [5, 17, 6, 18],
+          "look": "k"
+        },
+        {
+          "rect": [11, 11, 11, 11],
+          "look": "k"
+        },
+        {
+          "rect": [11, 3, 11, 3],
           "look": "k"
         }
       ],
@@ -1628,9 +1636,6 @@
         ["face-pier-0", 11, 1],
         ["face-pier-1", 11, 2],
         ["face-pier-2", 11, 3],
-        ["face-pier-s-0", 11, 8],
-        ["face-pier-s-1", 11, 9],
-        ["face-pier-s-2", 11, 10],
         ["part-sill", 11, 14],
         ["part-leaf", 11.375, 14, 8],
         ["int-brimmer-burrow-rug-0", 5, 16],
