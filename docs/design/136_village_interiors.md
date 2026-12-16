@@ -2445,3 +2445,61 @@ hall (restored key frame first, then ruined), each in game as sheet and plan, th
   base is busy with straps at 3x and the ledger is small; the chalk slate is hard to read as days;
   the dusk glow of the lamps does not light the stone near it; the second case is a mirror;
   the notice walls are random, not hand composed.
+
+### Review: V6c (2026-12-16)
+
+Read the three V6b2 pictures (day and dusk at 3x, rooms cropped; the counter and the east wall
+pieces at 12x) against the four V6 rulings, the dwarf library (`v5d2-library-3x.png`), the elf healer
+(`v4d2-healer-3x.png`) and the outside (`outpost.png` at 4x). Review only, nothing edited. Measured
+on the non void pixels (grey over 30): day median **132**, quartiles 96 to 146, 24 percent above 150
+and 24 percent below 90; dusk median **100**, quartiles 51 to 122, 3 percent above 150, 42 percent
+below 90. For comparison the library is 112 (74 to 132) and the healer 147 (98 to 166).
+
+**Verdict: the best balanced of the three sets, readable and its own; weak where it should be
+heavy, and the mirrored and repeated props show.** The value split is sound (flags mid, pieces
+dark oak and maroon, arches and lamps bright), the arched pigeonholes, counter, settles, boards,
+lamps and windows all read at 3x, and it is clearly not the dwarf (no brass, no carved band, no
+pilasters) nor the elf (grown cream) nor Brimmer timber. Two rulings are only half met: the big
+rough stone is visible only in two thin 3 row strips, and the Outpost has no hearth or warm
+fitting, so the room is cool grey. Scale of the arches is right (a head above a person).
+
+1. **Must: the flags carry a grey mauve cast and one tone.** About 60 percent of the picture is
+   flag at about 130 to 150, pale slabs mixed with darker ones, and at dusk it stays the same
+   dull mauve plane. Warm it (move `wool` flags toward `siding` or `thatch` tan, a step less
+   violet) and add a rare dark slab or two so the floor does not read as one wash. Keep the lit
+   arrises. The runner (tan with a sage border) and the rush mats are close to the flag value;
+   darken the runner field one step or give it the cloth red of the outside's banner so it reads
+   as a woven runner and not a brown panel.
+2. **Must: crate and parcel clusters are one picture three times.** Left of the counter, right of
+   the counter and by the east boards are the same stack (sack, strapped crate, sealed parcel,
+   same brown, same label chip), mirrored or shifted. Draw two more groups with other colours
+   (grey sacking, a pale deal crate, a barrel, a coil of rope) and place them off the pattern;
+   the counter-top parcel can stay.
+3. **Must: the dusk lamps do not light anything.** The lit lamp is a bright cage but the stone,
+   floor and boards beside it are the day values one step down. That is the V5c finding (point 5)
+   again. Check at L1 that a pool exists; for the picture, add a 3 px warm gold wash on the wall
+   face and the board next to each lamp so the frame shows the intent.
+4. **Should: the big rough stone barely shows.** The outside is pale, neat coursed blocks, and the
+   inside strips are darker and rougher but only three rows tall and half covered by the arches,
+   pigeonholes and boards. Keep the arches, but let the side wall faces (tiles 2 and 15) show more
+   block (move one notice wall off them) and lift the face value slightly toward the outside so
+   the two read as one building (face body about 125 against the flags about 140).
+5. **Should: the trader's slate reads as a rack of ticks, not days.** Seven white tabs over seven
+   short bars; at 3x it looks like a coat rack. Draw seven day letters or seven different short
+   chalk marks (tally, dot, cross), a taller gold underline for market day, and a heavier frame.
+6. **Should: the orders board is four identical slips.** The four sealed slips (white, maroon
+   corner) are one picture. Vary size, tone and seal (one folded, one red wax, one wrapped in
+   string) and give the carved gold header a visible word shape.
+7. **Should: the Brimmer and the human look alike.** Same hair, face and build; the Brimmer is only
+   3 px shorter, and both are the same red family. At 3x the scale test does not show. Make the
+   Brimmer visibly smaller in the review (a head shorter, as the Brimmer reviews showed) and keep
+   its coat sage or azure; give the human a different hair colour.
+8. **Should: the counter front is busy.** Four straps over small planks read as a grille at 3x
+   and the two plank locks look like holes. Reduce to two straps, wider planks, one lock.
+9. **Nice: the second pigeonhole case is a mirror and the shelves beside it are copies.** Change
+   the stock (different cubby fill, a skipped cubby) and swap one parcel shelf for a drawer unit.
+10. **Nice: the east pair, the 24 px news board and the orders board, touch with no gap and share
+    a maroon outline.** Leave 2 px between them or give the news board an oak frame colour closer
+    to the settles.
+11. **Nice: flags still show a visible 5 slab pattern** (the same pale slab by the door and by the
+    counter). Shift the layout choice by band so no two neighbours match.
