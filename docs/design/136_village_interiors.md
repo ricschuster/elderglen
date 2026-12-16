@@ -2659,3 +2659,9 @@ post heads; `part-leaf` is a gate leaf hinged on the north jamb, half open into 
 the whole ramp, so the joints stay irregular. The wall top over the pier is filled. Hand marks: chips and spalls in the
 north stone, soot above range and hearth, a water ring by the basin, plaster chips, an oak scuff path, a worn `ledger-desk`
 front edge. Grey p5/25/50/75/95: day 17/84/103/149/198, dusk 16/44/59/93/134. Weakest: the leaf reads as a single plank.
+
+### Owner's look: V6j (2026-12-16)
+
+The owner passed the steward's rooms key frame (`v6j-steward-3x.png` and the dusk picture) as drawn.
+The half open bedroom gate still reads as one plank; fix it with the in game package. The owner saw
+holes in the wall top corners in many interiors; that is checked first in the next session.
