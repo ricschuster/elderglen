@@ -2503,3 +2503,32 @@ fitting, so the room is cool grey. Scale of the arches is right (a head above a 
     to the settles.
 11. **Nice: flags still show a visible 5 slab pattern** (the same pale slab by the door and by the
     counter). Shift the layout choice by band so no two neighbours match.
+
+### Built: V6d1 (2026-12-16)
+
+One hand script, `art-source/interiors/kingdom/hand_v6d1.py` (run once; the PNGs are the source),
+and the key frame (`keyframe_outpost.py`) now writes `v6d1-*` images (not committed). Median grey:
+day **142** (quartiles 84 to 149), dusk **99** (53 to 99).
+
+- **Must 1 fixed:** flags moved from mauve `wool` to warm grey `stone` and tan `cream`; a dark slab
+  in flag-b and flag-d; the runner field is `cloth` red (sage border kept).
+- **Must 2 fixed:** `crates-a` (barrel, two pale deal crates, rope coil), `crates-b` (two grey
+  sacks, sage painted crate), new `crates-c` (iron bound trunk, jug, leaning planks; the east spot).
+- **Must 3 fixed:** the dusk render adds a warm dithered wash around each lit lamp, snapped to the
+  palette; the day tiles are untouched. The game's L1 pool is not in scope.
+- **Should 4 fixed, as ruled:** no fixture moved; the notice walls are sheets with a drop shadow
+  pinned straight on bare rough stone (no board); the plain faces lift to paler blocks with the joint
+  rows kept dark. The stone is still only 3 rows tall in two strips.
+- **Should 5, 6, 8 fixed:** the slate has seven day letters and a two row gold underline on
+  Thursday; the orders board has a carved word (TASK) and four different slips (wax seal, folded,
+  string wrapped, red bordered and stamped); the counter front has two straps, wide planks, one lock.
+- **Should 7 as ruled:** sprites unchanged in height; the human has a side parting, the Brimmer short hair.
+- **Nice 9, 10, 11 done:** the second case has other stock, skipped cubbies and a drawer unit in place
+  of the shelf; the news board sits 2 px off the orders board; the key frame never repeats a flag
+  layout beside or above (the game floor lookup must do the same, with the running bond).
+- **Judgement calls:** the lift is by whole block regions, so it is random per block; the set sheet
+  lists `crates-c`.
+- **For V6d2 (hand placed marks):** the chips, specks and cracks in faces and flags are still
+  seeded; the sheets on the notice walls are random placement; the grey sacks read teal; the
+  runner has seeded flecks; the pale crates repeat one plank pattern; the stone behind the notice
+  walls is a plain strip of the face seed.

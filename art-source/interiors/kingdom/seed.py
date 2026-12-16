@@ -755,7 +755,7 @@ SHEET_ROWS = [
     ["cap-top", "cap-left", "cap-right", "cap-bottom", "corner-out-tl", "corner-out-tr", "corner-out-bl",
      "corner-out-br", "doorway", "passage"],
     ["flag-a", "flag-b", "flag-c", "flag-d", "mat-rush", "rug-runner"],
-    ["counter-outpost", "pigeonholes", "pigeonholes-r", "crates-a", "crates-b", "notice-wall", "board-news", "board-orders",
+    ["counter-outpost", "pigeonholes", "pigeonholes-r", "crates-a", "crates-b", "crates-c", "notice-wall", "board-news", "board-orders",
      "notice-side"],
     ["bench", "display-trader", "sample-room"],
 ]
