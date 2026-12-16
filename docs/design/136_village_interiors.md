@@ -2793,3 +2793,59 @@ stays FROZEN). Key frame writes `v6n2-hall-3x.png`, `-dusk-3x.png`, `v6n2-set-8x
 - **Dusk:** each lamp and fire also gets a pool on the floor below, so the floors light, not only the walls.
 - Weakest: the ferry and keystone are still tiny at game size; the plank stain streaks are dark red; the hub
   tables are the same drawing as the Foragers' trestle; the breast is lighter than the wall stone.
+
+### Review: V6n3 (2026-12-16)
+
+Verdict: the four restored rooms read as four rooms in one stone building (ruling 3), and the plaque, tank, Guests' Board and
+scrolls are all present. Not ready for the owner's look: the figures are nearly one height, the hub is sparse and repeats its
+furniture, the Last Seat floor is too close to the hall flags, the larder floor is streaked, and the dusk pools are flat discs.
+Measured grey (5/25/50/75/95, void excluded): day 18/74/103/146/189, dusk 18/45/76/90/132 (the Outpost day frame is 43/76/149/149/193,
+so the hall is darker by a median 46; the Outpost approved at 149). Room medians day/dusk: Foragers 103/68, Hearth 96/64, Larder 96/49,
+Last Seat 96/76, hub 146/90. The rooms are all about 96 against a hub at 146, so the rooms read as the dim ones; the dusk drop
+is healthy. The coordinator's five points: 1 confirmed in part, 2 rejected, 3 confirmed, 4 confirmed, 5 confirmed.
+
+1. **Must:** the Brimmer and the human are almost the same height. Measured at 3x: the Brimmer is only about 3 game pixels
+   shorter (head top 95 against 62 on a 4x crop, feet level), under 10 percent, and the broad teal shoulders make it read as a
+   stocky human. Redraw the Brimmer 6 to 7 pixels shorter (about 80 percent of the human), with a larger head to body ratio and
+   the human's shoulders no wider than his. Keep the ginger hair and sage coat. Both stand in the Outpost frame too, so match it.
+2. **Must:** the hub is the weakest room and still sparse. A 20 by 9 floor carries one runner, one stall, two benches, two tables and
+   two planters, all in a symmetric grid, and the centre east and west flags are bare for about 8 columns each. Break the symmetry:
+   add one notice stand or lectern with a scroll on a post near the stall, a bundle of banners or a pennant pole by the door, a
+   rug or rush mat under the stall, a leaning ladder or a stacked crate group by the west wall, and a wall bracket lamp on the
+   plaque wall. Do not add more of the same piece.
+3. **Must:** the south hand-in tables are the Foragers' trestle drawn again (same planks, same blue book, cup and cloth, same
+   trestle legs, twice in the hub and once in a room, three copies). Redraw the hub pair as a stone-based counter: a dressed
+   stone plinth with an oak top and a brass strip, a ledger open on one and baskets on the other, no trestle legs. Keep the
+   trestle for the Foragers' room only.
+4. **Must:** the Last Seat floor (dressed grey flags) is only a step finer than the main room flags (room median 96 against
+   hub 146 but same hue and cut), so the room has no floor of its own. Give it a dark slate or black and white chequer with a
+   gold edge inlay, or the dwarf's pale dressed flags in a cool blue grey, so the throne room reads as set apart from the hub
+   by floor alone.
+5. **Should:** the larder slate floor has dark streaks, confirmed: three horizontal dark dashes at about x 250 to 330 on the
+   room crop (the flipped scuff marks stack into a row of dark bars). Cut the streak darkness by half, tint them to the slate
+   blue, and break the row by placing them at different heights; keep the cracks, which read well.
+6. **Should:** the chimney breast left of the hearth reads as a plain brick block, confirmed in part. It has a cornice and a
+   plaque, but the courses are the same grey as the wall stone and a regular grid, with no taper to a flue. Rejected that it is
+   flat: the cornice and the hood read. Fix: darken the breast two steps against the wall, add a chamfered pilaster on each side
+   and a smoke stain above the opening, and let the first course project like a hearthstone.
+7. **Should:** the dusk pools are flat discs with a visible rim, laid on the floor wherever a lamp sits (the hub floor pools at
+   the stall and the west wall look like stuck on circles), and the two Hearth room pools stack into one yellow patch on the
+   rug. Use the Outpost's smooth pool (solid warm steps, dither only in the thin outer band), and give the main hearth a
+   taller, flame shaped pool across the runner, since that is the hall's one big fire. The hearth by day is lit too, so a
+   fire that is brighter at dusk should gain a rim of light on the settle fronts and the runner.
+8. **Should:** the Foragers' rush floor is bright tan with a busy herringbone, and it is the loudest floor next to a warm green
+   hanging. Cut the weave contrast a further third and drop it a step so the table and the hanging carry, and so the room matches
+   the dim Larder and Hearth.
+9. **Should:** the scrolls are tiny paper cards (about 8 by 12 pixels) pinned beside a door or hanging, and at game size they read
+   as notices, not the scrolls the player opens. Draw each as a standing lectern or a wall scroll rail with a rolled and open
+   parchment, in the room's ribbon colour, at about 12 by 20 pixels. Note 40 treats the scroll as the object the player uses.
+10. **Should:** the corridor arch recesses are flat black holes, and the stub arches read as void. Put a back wall in a stone
+    two steps darker with a lintel shadow, or a niche with a bench, a shelf or a hanging, so each arch holds a thing.
+11. **Could:** the reward objects are small: the Hearth room's cart wheel and the Last Seat's cloche stand mid-floor without
+    contact shadow, and the Larder's cloche and the Foragers' seed basket repeat the glass or basket idea. Enlarge each a quarter
+    and add a soft shadow ellipse; the Last Seat reward (a bell jar on a brass plinth) should sit on a step.
+12. **Could:** both hub benches are the same drawing on the same mat, as are the two planters. Mirror or recolour one bench
+    (cushioned, a red seat pad) and swap one planter for the other plant stand type.
+13. **Could:** the Guests' Board and its garland are dark and small against the grey stone; add a pale wood frame and a ribbon
+    in the board colour so it reads at game size. No Latin letters were found in any picture, and the plaque marks are six
+    distinct colours.
