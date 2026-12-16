@@ -2605,3 +2605,35 @@ The hand shape pass on the steward's rooms key frame (`hand_v6g.py`, run once; t
 - **Sacks:** `sack-stack` redrawn as soft undyed sacks (wool ramp, tied necks, slumped tops, fold shadows).
 - **Wear:** hand placed scuffs and a worn path on the flags, soot specks by the range. Plank floor seams stagger.
 - Key frame writes `v6g-steward-3x.png`, `-dusk-3x.png`, `v6g-set-8x.png` (not committed). Weakest: the gate leaf is tiny.
+
+### Review: V6h (2026-12-16)
+
+Verdict: reads as a Brimmer home in kingdom stone (ruling 4) in kitchen, sitting room and bedroom. Not ready for the owner's
+look: the column 11 partition reads as a stack of cabinets, the gate is a speck, and dusk barely changes the room.
+Measured grey (5/25/50/75/95): day 44/84/103/149/198, dusk 42/53/81/99/157, Outpost 43/76/149/149/193.
+
+1. **Must:** the partition (rows 11 to 15) is a column of near black oak boxes with brass clasps, so it reads as stacked
+   chests, not a wall from above. Redraw `part-cap-a/b/c` as one continuous plaster and timber wall: a plaster body in the
+   bedroom's cream, oak studs every second row, one oak plate on top, clasps removed. Keep the dark only in the stud shade.
+2. **Must:** the gate leaf (`part-leaf`) is tiny and sits beside the partition, so the bedroom does not read as gated.
+   Draw a full cell wide, knee high slatted leaf in oak hanging off a visible jamb post, with a latch, in the door cell.
+3. **Must:** dusk is too weak. The wall lamps give a faint dithered square, the p75 drop is 149 to 99, and the kitchen,
+   pantry and bedroom stay almost day coloured. Widen the `lamps` pools in `keyframe_steward.py` to the V5 round glow with a
+   warm floor tint, and lower the unlit floor and plaster by about 15 percent so the lit pools carry.
+4. **Should:** the day frame is heavier than the Outpost (median 103 against 149) because the sitting room plank floor and
+   dark furniture are all low value. Lift the plank floor two steps and add a light runner under the desk chair.
+5. **Should:** the bedroom rush mat is the brightest, busiest area and pulls the eye from the bed. Cut the weave contrast
+   in `rush-mat` by a third and tint it toward the plank brown.
+6. **Should:** the two oval rugs are the same drawing (blue ring, acorn). Redraw the bedroom one as a plain bound edge
+   with a single colour band, so the pair no longer repeat.
+7. **Should:** the sack stack and the red box beside it float on the flags with a hard dark rim and no contact shadow.
+   Add a soft shadow ellipse under the lowest sacks and drop the outline on the red box.
+8. **Should:** the kitchen reads well but the counter row repeats seven identical cupboards and plates. Vary two
+   cupboard doors (one open, one with a latch bar) and two of the bowls.
+9. **Could:** the stone to plaster seam at the pier (rows 8 to 10) shows a straight vertical cut. Break it with
+   two alternating toothed blocks.
+10. **Could:** floor wear is hand placed but even. Concentrate worn pale patches at the kitchen door, the range front
+    and the passage south, and leave the corners clean.
+11. **Could:** the south passage flags are cleaner and lighter than the room flags. Match their wear and darken them a step.
+12. **Could:** the figures stand on a ground shadow in the kitchen but the dusk figure shadow is not darkened with the
+    floor. Scale the shadow alpha with the dusk tint. No Latin letters or outlined blobs found.
