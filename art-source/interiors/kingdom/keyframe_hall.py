@@ -1,4 +1,4 @@
-"""V6q1 (note 136, V6 rulings 1 to 3): the restored village hall key frame in the kingdom stone set.
+"""V6q2 (note 136, V6 rulings 1 to 3): the restored village hall key frame in the kingdom stone set.
 
     python3 art-source/interiors/kingdom/keyframe_hall.py
 
@@ -9,8 +9,8 @@ warm boards and the big hearth in the Hearth, dressed flags, a rich rug and maro
 Seat. The hub: the plaque with six marks over the hearth, the tank right of it, the Guests' Board in its
 corridor alcove; a scroll at every scroll marker; a room reward object in each room (`seed_hall.py`).
 Windows with night glass, lamps lit at dusk with the round pool, a human and a Brimmer on the game's
-ground shadow. Writes `art-source/build/review/v6q1-hall-3x.png`, `v6q1-hall-dusk-3x.png` and
-`v6q1-set-8x.png` (not committed). The map is not changed.
+ground shadow. Writes `art-source/build/review/v6q2-hall-3x.png`, `v6q2-hall-dusk-3x.png` and
+`v6q2-set-8x.png` (not committed). The map is not changed.
 """
 import importlib.util
 import json
@@ -39,7 +39,7 @@ MAP = os.path.join(ROOT, "src", "content", "maps", "hall.json")
 REVIEW = os.path.join(ROOT, "art-source", "build", "review")
 WALL, SCROLL_GID, DOOR_GID = 7, 11, 9
 
-# rooms (inclusive floor cells) and their floors (ruling 3); V6q1: the T plan, 56 by 37
+# rooms (inclusive floor cells) and their floors (ruling 3); V6q2: the T plan, 56 by 37
 HEA = (1, 7, 7, 16)  # Hearth: warm boards
 SEAT = (46, 7, 52, 16)  # The Last Seat: dressed flags (the dwarf's finer cut), a rich rug
 FOR = (10, 21, 18, 28)  # Foragers' Shelf: rush, green
@@ -63,16 +63,16 @@ WALLP = [
     ("hang-forager", 196, 21 * TS - 22), ("scroll-forager", 224, 20 * TS + 10),
     ("hang-larder", 650, 21 * TS - 22), ("scroll-larder", 624, 20 * TS + 10),
     ("chimney-breast", BX - 48, 0), ("banner-hall", 21 * TS, 6 * TS - 38),
-    ("tank", 21 * TS - 10, 296), ("scroll-water", 21 * TS, 21 * TS),
+    ("tank", 21 * TS - 10, 296), ("scroll-water", 21 * TS, 22 * TS + 2),
     ("guests-board", 32 * TS - 16, 304), ("scroll-guests", 32 * TS, 21 * TS),
     ("hang-stitch", 19 * TS, 24 * TS - 38),
 ]
-LATE = [("plaque", BX - 44, 2)]  # over the hearth's hood: mounted on the chimney breast
+LATE = [("plaque", BX - 44, 6)]  # over the hearth's hood: mounted on the chimney breast
 WINP = [(c * TS, fy * TS - 32) for c, fy in sorted(WINDOWS)]
 LAMPS = [(42, 7 * TS - 18), (812, 7 * TS - 18), (184, 21 * TS - 18), (600, 21 * TS - 18), (352, 6 * TS - 18),
          (496, 6 * TS - 18), (8 * TS, 11 * TS - 18), (44 * TS, 11 * TS - 18)]
 # rugs: name, px x, px y
-RUGS = [("kingdom/mat-rush", 48, 150), ("rug-seat", 752, 160), ("mat-stall", 258, 104)]
+RUGS = [("kingdom/mat-rush", 48, 150), ("rug-seat", 752, 160), ("mat-stall", 258, 104), ("kingdom/mat-rush-steward", 58, 188), ("kingdom/mat-rush-steward", 610, 384)]
 RUNNER = (416, 256, 33 * TS)  # the runner: x, top y, bottom y (door to the great hall, 96 px copies, cropped)
 # standing: name, px x, foot row
 BUILT = [
@@ -84,7 +84,8 @@ BUILT = [
     ("brimmer/cask-stack", 668, 28), ("kingdom/sack-stack", 564, 28), ("reward-larder", 620, 26),
     ("brimmer/trestle-table", 600, 24), ("kingdom/crates-a", 672, 23),
     ("high-seat", 744, 7), ("reward-seat", 816, 9), ("elf/plant-stand", 740, 16), ("elf/plant-stand-flip", 828, 16),
-    ("kingdom/crates-c", 192, 6), ("dwarf/hearth-lit", BX - 16, 3), ("reward-water", 21 * TS, 23),
+    ("kingdom/crates-c", 192, 6), ("kingdom/crates-c", 20, 14), ("brimmer/potting-bench-0", 82, 14),
+    ("kingdom/crates-c", 632, 28), ("dwarf/hearth-lit", BX - 16, 3), ("reward-water", 21 * TS, 24),
     ("ledger-stand", 576, 6), ("herb-stall", 272, 6), ("reward-guests", 32 * TS, 23),
     # entry hall: benches along the south end, a ladder and a crate stack by the bays (aisle x 400 to 464 clear)
     ("kingdom/bench", 352, 28), ("bench-b", 448, 28), ("ladder", 352, 22), ("kingdom/crates-a", 480, 22),
@@ -93,21 +94,21 @@ BUILT = [
     ("elf/plant-stand-flip", 592, 17), ("lectern", 464, 16), ("pennant-pole", 492, 16),
 ]
 LIT = {"dwarf/hearth-wide-lit": 44, "dwarf/hearth-lit": 34}  # lit built-ins and their pool radius
-# the Long Table (V6q1): bench row 10, table rows 11 and 12, bench row 13, a stool at each end; flat, no ground shadow
+# the Long Table (V6q2): bench row 10, table rows 11 and 12, bench row 13, a stool at each end; flat, no ground shadow
 LT = (14 * TS, 10 * TS)
 
 
-RECESS = {(14, 6): "bench", (38, 6): "shelf"}  # V6q1: the arches on the great hall's back wall
+RECESS = {(14, 6): "bench", (38, 6): "shelf"}  # V6q2: the arches on the great hall's back wall
 
 
 def long_table(t):
-    """V6q1: the Long Table pieces laid on the map's rect 14,11,26,2 with benches and end stools: (name, x, y)."""
+    """V6q2: the Long Table pieces laid on the map's rect 14,11,26,2 with benches and end stools: (name, x, y)."""
     x0, y = LT
     out = []
-    for r, tile in ((0, "bench"), (3, "bench")):
+    for r, pre in ((0, "long-bench-n-"), (3, "long-bench-")):
         for i in range(26):
             k = "l" if i == 0 else "r" if i == 25 else "ml" if i % 6 == 3 else "m"
-            out.append(("long-bench-" + k, x0 + i * TS, y + r * TS))
+            out.append((pre + k, x0 + i * TS, y + r * TS))
     out.append(("long-table-l", x0, y + TS))
     for j in range(11):
         k = "ml" if j % 3 == 0 else "mc" if j % 3 == 1 else "m"
@@ -119,7 +120,7 @@ def long_table(t):
 
 
 def fill_recesses(out, t):
-    """V6q1: the black arch recesses get a back wall, a lintel shadow and a thing (statue, pot, bundle, jars, bench)."""
+    """V6q2: the black arch recesses get a back wall, a lintel shadow and a thing (statue, pot, bundle, jars, bench)."""
     for (xl, fy), name in RECESS.items():
         r = pic("recess-" + name, t)
         y0, x0 = (fy - 3) * TS + 22, xl * TS
@@ -130,7 +131,7 @@ def fill_recesses(out, t):
 
 
 def seat_inlay(out):
-    """V6q1: a gold line inlaid round the Last Seat floor, two pixels in from the walls."""
+    """V6q2: a gold line inlaid round the Last Seat floor, two pixels in from the walls."""
     gold = px.INDEX_OF[("gold", 2)]
     x0, y0, x1, y1 = SEAT[0] * TS + 2, SEAT[1] * TS + 2, (SEAT[2] + 1) * TS - 3, (SEAT[3] + 1) * TS - 3
     out[y0, x0:x1 + 1] = gold
@@ -193,7 +194,7 @@ def shell(g, w, h, t):
             if inr(r, x, y):
                 if name.endswith("-"):  # the dressed flags: a layout per block, no neighbour repeat
                     return cut(pic(name + "abcd"[ko.pick(x // 3 + 40, y // 3)], t), x, y)
-                if name == "floor-seat":  # V6q1: a chequer of two dressed stones, 16 px cells
+                if name == "floor-seat":  # V6q2: a chequer of two dressed stones, 16 px cells
                     return pic(name, t)[(y % 2) * TS:(y % 2 + 1) * TS, (x % 2) * TS:(x % 2 + 1) * TS]
                 b = pic(name, t)  # V6n2: flipped per 3 by 3 block, so the 48 px grid does not show
                 v = ko.pick(x // 3 + 11, y // 3 + 5)
@@ -252,7 +253,7 @@ G, H = None, 0
 
 
 def wash2(out, pal, pools, mask):
-    """V6q1: smooth elliptical pools like the Outpost's, but one field: each pixel takes the strongest pool
+    """V6q2: smooth elliptical pools like the Outpost's, but one field: each pixel takes the strongest pool
     (no stacked rings), solid warm steps inside and an ordered dither only in the thin outer band."""
     a = np.asarray(out).copy()
     colours = np.array([c[:3] for c in pal], float)
@@ -278,7 +279,7 @@ def compose(base, t, pal, dusk=False):
     for name, x, y in RUGS:
         out.alpha_composite(rgba(dim(pic(name, t)), pal), (x, y))
     rx, top, bot = RUNNER
-    for y in range(bot - 96, top - 96, -96):  # V6q1: 96 px copies from the door up, the last one cropped
+    for y in range(bot - 96, top - 96, -96):  # V6q2: 96 px copies from the door up, the last one cropped
         im = rgba(dim(pic("runner-v", t)), pal)
         if y < top:
             im = im.crop((0, top - y, im.width, im.height))
@@ -300,7 +301,7 @@ def compose(base, t, pal, dusk=False):
         a = pic(name, t)
         im = rgba(a if name in LIT else dim(a), pal)
         stand.append((im, x, (row + 1) * TS, True))
-        if name == "dwarf/hearth-wide-lit":  # V6q1: one wide pool over the hearth room, no stacked discs
+        if name == "dwarf/hearth-wide-lit":  # V6q2: one wide pool over the hearth room, no stacked discs
             glow.append((x + 24, (row + 1) * TS + 16, 64, 40, 1.0))
             glow.append((x + 24, (row + 1) * TS + 42, 40, 34, 1.0))
         elif name == "dwarf/hearth-lit":  # the bay's fire: a flame shaped pool down the bay and the hall
@@ -365,7 +366,7 @@ def compose(base, t, pal, dusk=False):
 
 
 EXTRA = ["long-table-l", "long-table-m", "long-table-ml", "long-table-mc", "long-table-r", "long-bench-l",
-         "long-bench-m", "long-bench-ml", "long-bench-r", "long-stool", "herb-shelf-hall", "chimney-breast", "floor-hall-rush", "floor-hall-planks", "floor-hall-slate"]
+         "long-bench-m", "long-bench-ml", "long-bench-r", "long-bench-n-l", "long-bench-n-m", "long-bench-n-r", "long-stool", "herb-shelf-hall", "chimney-breast", "floor-hall-rush", "floor-hall-planks", "floor-hall-slate"]
 
 
 def set_sheet(t, pal):
@@ -394,7 +395,7 @@ def set_sheet(t, pal):
     bg = Image.new("RGBA", (im.width, im.height + 10), (122, 108, 94, 255))
     bg.alpha_composite(im, (0, 10))
     big = bg.resize((bg.width * 8, bg.height * 8), Image.NEAREST)
-    ImageDraw.Draw(big).text((8, 6), "V6q1: restored hall pieces (8x)", fill=(235, 225, 205, 255))
+    ImageDraw.Draw(big).text((8, 6), "V6q2: restored hall pieces (8x)", fill=(235, 225, 205, 255))
     return big
 
 
@@ -408,13 +409,13 @@ def main():
     day = compose(base.copy(), t, pal)
     dusk = compose(base.copy(), t, pal, dusk=True)
     os.makedirs(REVIEW, exist_ok=True)
-    kw.framed(day, "Village hall restored, kingdom stone, V6q1 key frame (3x)").save(
-        os.path.join(REVIEW, "v6q1-hall-3x.png"))
-    kw.framed(dusk, "Village hall restored at dusk: lamps and fires lit, night glass, V6q1 (3x)").save(
-        os.path.join(REVIEW, "v6q1-hall-dusk-3x.png"))
-    set_sheet(t, pal).save(os.path.join(REVIEW, "v6q1-set-8x.png"))
+    kw.framed(day, "Village hall restored, kingdom stone, V6q2 key frame (3x)").save(
+        os.path.join(REVIEW, "v6q2-hall-3x.png"))
+    kw.framed(dusk, "Village hall restored at dusk: lamps and fires lit, night glass, V6q2 (3x)").save(
+        os.path.join(REVIEW, "v6q2-hall-dusk-3x.png"))
+    set_sheet(t, pal).save(os.path.join(REVIEW, "v6q2-set-8x.png"))
     d, n = kw.grey(day, pal), kw.grey(dusk, pal)
-    print(f"v6q1 hall: day median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f}), "
+    print(f"v6q2 hall: day median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f}), "
           f"dusk median grey {n[2]:.0f} (quartiles {n[1]:.0f} to {n[3]:.0f})")
 
 

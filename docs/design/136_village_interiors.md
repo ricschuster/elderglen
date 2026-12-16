@@ -2907,3 +2907,24 @@ is re-laid (coordinates and lists only; the look and every piece carry over) and
   depth, no legs under the cloth); the right end cap has a stray corner; the
   hearth room and Larder floors are half empty; the tank sits on the bay's north end overlapping the entry floor; the
   plaque pokes onto the top rim; the rush still reads as parquet.
+
+### Built: V6q2 (2026-12-16)
+
+The hand shape pass on the T plan hall key frame. `hand_v6q2.py` (run once, the PNGs are the source now; `seed_long_table.py`
+stays frozen) redraws the Long Table pieces and `mat-stall`; `keyframe_hall.py` gets coordinate changes and writes
+`v6q2-hall-3x.png`, `v6q2-hall-dusk-3x.png`, `v6q2-set-8x.png` (not committed). Median grey: day **149** (quartiles 99 to
+149), dusk **93** (45 to 93), unchanged.
+
+- **Long Table:** an oak back border with a lit edge, the red runner cloth on top with two gold threads, a lit crest where it
+  turns over the front edge, a hanging drape in 8 px folds with a gold hem, a dark underside with a dithered ground shadow,
+  trestle legs under the ends and every sixth tile. Candlesticks have a brass base and cup, a cream candle and a lit flame. The
+  right cap is the left cap flipped, so the stray corner is gone.
+- **Benches and stools:** a plank seat with a lit nosing, a shadowed face, thick short legs and a shadow, 9 rows against the
+  table's 26. The north row (`long-bench-n-*`) sits one row lower in the table's shade; the south row is brighter. The stool is a
+  round red pad with a button on three legs.
+- **Composition:** the plaque moved down 4 px onto the chimney breast; the tank's scroll moved down a tile and the ferry to row
+  24; the Hearth room gained a chest, a small bench table and a rush mat; the Larder a rush mat and a chest; the herb stall's mat
+  has ragged rush edges, round corners and its green bands broken into the tan.
+- **Weakest left:** the drape folds read a little stripy at 3x; the table legs are short stubs under the drape; the new chests
+  are `crates-c` stand-ins (a log basket and a sack would suit better); the Larder mat peeks out under the table as parquet; the
+  marks round is still to come.
