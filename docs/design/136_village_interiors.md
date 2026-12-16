@@ -2736,3 +2736,147 @@ running into the north post, a latch bar and keeper at the free end, and a stipp
 drawn face on and sags one pixel in seven toward the free end so it reads as swung out of the doorway. Review
 pictures: `v6m-gate-8x.png` and `v6m-gate-game-3x.png` (a human beside it), plus the refreshed
 `v6l-steward-game.png` and key frames. No fixture change (the leaf is a built-in, not a rim cell).
+
+### Built: V6n1 (2026-12-16)
+
+The restored hall (`hall`, 48 by 25) in kingdom stone, seed and key frame only; the map is unchanged. Seed
+`art-source/interiors/kingdom/seed_hall.py` (FROZEN, refuses without `--force`) writes 24 PNGs: five hangings
+(`hang-forager`, `hang-larder`, `hang-hearth`, `banner-seat`, `banner-hall`), `rug-seat`, six `scroll-*` (one
+ribbon colour and mark per room), `plaque` (six lit marks), `tank`, `guests-board`, `ledger-stand`, `herb-stall`,
+`high-seat` and six `reward-*`. Key frame `keyframe_hall.py` writes `v6n1-hall-3x.png`, `v6n1-hall-dusk-3x.png`
+and `v6n1-set-8x.png`. Median grey: day **130** (quartiles 84 to 149), dusk **85** (45 to 93).
+
+- **Shell:** the frozen `face-*` everywhere; arches on the main room's west back wall and the corridor faces;
+  windows only on the back walls of the two north rooms (the outside's windows are on the front, which the
+  top down view does not show; the south rooms back onto the corridor). Main room and corridors: the Outpost
+  flags with the running bond and worn blots along the runner.
+- **Per room (ruling 3):** Foragers' Shelf: the `floor-rush` covering, a green hanging with a leaf, elf herb
+  shelf, Brimmer trestle and potting bench, a plant stand. Larder: `floor-slate`, an azure banner with a sheaf,
+  Brimmer cupboard and casks, the steward's crock shelves and sacks. Hearth: `floor-planks`, a red and amber
+  hanging with a flame, the dwarf `hearth-wide-lit` in the north niche, two settles, a log rack, a rush mat.
+  Last Seat: the dwarf's dressed flags (a finer cut than the hall's), two maroon and gold banners with a crown
+  seat, the `high-seat` between them, the rich `rug-seat`.
+- **Hub:** the dwarf `hearth-lit` under the plaque (the plaque overlaps the hood, as if set on the chimney
+  breast), `banner-hall` to its left, the tank right of it, the scroll, then the ledger stand and the model
+  ferry in the tank alcove; the Outpost runner turned upright from the door to the hearth; two benches on rush
+  mats; the lost and found as `crates-c`; Old Greencoat's stall at the herb stall marker.
+- **Rewards (placeholders):** a seed basket in the foragers' niche, a glass cloche (the greenhouse), a model
+  ferry, a cart wheel leaning in the Hearth, a ribbon garland beside the Guests' Board, a keystone (the bridge).
+- **Judgement calls:** three floors are the player coverings reused, not new pictures; the hearths are lit by
+  day too; every built-in stands on cells the map leaves walkable, so the map pass needs a fixtures layer.
+
+Left for the shape pass: the keystone reads as a bucket and the ferry as a small table; the elf herb shelf
+is pale and off set beside the stone; the coverings read as player floors and tile on a 48 px grid; the
+upright runner keeps its sideways light; the plaque cuts the hearth hood with a hard edge; the hangings are
+flat code fills with plain borders; the larder casks and loose shelf stand mid room; no wear on the room
+floors; the dusk pools mostly land on the walls, the floors stay dark.
+
+### Built: V6n2 (2026-12-16)
+
+The hand shape pass on the restored hall key frame (`hand_v6n2.py`, run once; the PNGs are the source, `seed_hall.py`
+stays FROZEN). Key frame writes `v6n2-hall-3x.png`, `-dusk-3x.png`, `v6n2-set-8x.png` (not committed). Median grey: day
+**114** (quartiles 84 to 149), dusk **93** (45 to 93).
+
+- **Pieces:** the keystone is a stone arch segment on an oak plinth with a brass keystone; the ferry a small steamer
+  (funnel, cabin, brass-striped hull) on a blue stand; the herb shelf is `herb-shelf-hall`, the elf shelf in oak.
+- **Floors:** `floor-hall-rush` (contrast cut a third, three tones to two, tan), `-planks`, `-slate` carry long
+  scuff and stain marks and are flipped per 3 by 3 block, so the 48 px grid is gone. Hand placed scuffs at every
+  room door and in front of the hearths; the main room gets scuffs under the new tables.
+- **Hangings:** the five hangings are dressed (twill, two folds, a diamond band top and bottom, gold tassels) and
+  cast a soft shadow on the stone. `runner-v` is mirrored, so no sideways light.
+- **Hearth wall:** `chimney-breast` (96x48 dressed stone, cornice) sits behind the hearth; the plaque is cut to 14
+  rows and sits on the hood with its own shadow, brass pins and two corbels.
+- **Hub:** two hand-in trestle tables on the south wall, a planter in each south corner; the door to hearth aisle
+  stays clear. The human is brown haired in red, the Brimmer (sage coat, ginger) stands beside, a head shorter.
+- **Larder:** casks to the south-east corner, the loose crock shelf on the north wall, the cloche by the sacks.
+- **Stubs:** the west stub is an arch recess (its lamp dropped); the east stub swaps its lamp for `hang-stitch`.
+- **Dusk:** each lamp and fire also gets a pool on the floor below, so the floors light, not only the walls.
+- Weakest: the ferry and keystone are still tiny at game size; the plank stain streaks are dark red; the hub
+  tables are the same drawing as the Foragers' trestle; the breast is lighter than the wall stone.
+
+### Review: V6n3 (2026-12-16)
+
+Verdict: the four restored rooms read as four rooms in one stone building (ruling 3), and the plaque, tank, Guests' Board and
+scrolls are all present. Not ready for the owner's look: the figures are nearly one height, the hub is sparse and repeats its
+furniture, the Last Seat floor is too close to the hall flags, the larder floor is streaked, and the dusk pools are flat discs.
+Measured grey (5/25/50/75/95, void excluded): day 18/74/103/146/189, dusk 18/45/76/90/132 (the Outpost day frame is 43/76/149/149/193,
+so the hall is darker by a median 46; the Outpost approved at 149). Room medians day/dusk: Foragers 103/68, Hearth 96/64, Larder 96/49,
+Last Seat 96/76, hub 146/90. The rooms are all about 96 against a hub at 146, so the rooms read as the dim ones; the dusk drop
+is healthy. The coordinator's five points: 1 confirmed in part, 2 rejected, 3 confirmed, 4 confirmed, 5 confirmed.
+
+1. **Must:** the Brimmer and the human are almost the same height. Measured at 3x: the Brimmer is only about 3 game pixels
+   shorter (head top 95 against 62 on a 4x crop, feet level), under 10 percent, and the broad teal shoulders make it read as a
+   stocky human. Redraw the Brimmer 6 to 7 pixels shorter (about 80 percent of the human), with a larger head to body ratio and
+   the human's shoulders no wider than his. Keep the ginger hair and sage coat. Both stand in the Outpost frame too, so match it.
+2. **Must:** the hub is the weakest room and still sparse. A 20 by 9 floor carries one runner, one stall, two benches, two tables and
+   two planters, all in a symmetric grid, and the centre east and west flags are bare for about 8 columns each. Break the symmetry:
+   add one notice stand or lectern with a scroll on a post near the stall, a bundle of banners or a pennant pole by the door, a
+   rug or rush mat under the stall, a leaning ladder or a stacked crate group by the west wall, and a wall bracket lamp on the
+   plaque wall. Do not add more of the same piece.
+3. **Must:** the south hand-in tables are the Foragers' trestle drawn again (same planks, same blue book, cup and cloth, same
+   trestle legs, twice in the hub and once in a room, three copies). Redraw the hub pair as a stone-based counter: a dressed
+   stone plinth with an oak top and a brass strip, a ledger open on one and baskets on the other, no trestle legs. Keep the
+   trestle for the Foragers' room only.
+4. **Must:** the Last Seat floor (dressed grey flags) is only a step finer than the main room flags (room median 96 against
+   hub 146 but same hue and cut), so the room has no floor of its own. Give it a dark slate or black and white chequer with a
+   gold edge inlay, or the dwarf's pale dressed flags in a cool blue grey, so the throne room reads as set apart from the hub
+   by floor alone.
+5. **Should:** the larder slate floor has dark streaks, confirmed: three horizontal dark dashes at about x 250 to 330 on the
+   room crop (the flipped scuff marks stack into a row of dark bars). Cut the streak darkness by half, tint them to the slate
+   blue, and break the row by placing them at different heights; keep the cracks, which read well.
+6. **Should:** the chimney breast left of the hearth reads as a plain brick block, confirmed in part. It has a cornice and a
+   plaque, but the courses are the same grey as the wall stone and a regular grid, with no taper to a flue. Rejected that it is
+   flat: the cornice and the hood read. Fix: darken the breast two steps against the wall, add a chamfered pilaster on each side
+   and a smoke stain above the opening, and let the first course project like a hearthstone.
+7. **Should:** the dusk pools are flat discs with a visible rim, laid on the floor wherever a lamp sits (the hub floor pools at
+   the stall and the west wall look like stuck on circles), and the two Hearth room pools stack into one yellow patch on the
+   rug. Use the Outpost's smooth pool (solid warm steps, dither only in the thin outer band), and give the main hearth a
+   taller, flame shaped pool across the runner, since that is the hall's one big fire. The hearth by day is lit too, so a
+   fire that is brighter at dusk should gain a rim of light on the settle fronts and the runner.
+8. **Should:** the Foragers' rush floor is bright tan with a busy herringbone, and it is the loudest floor next to a warm green
+   hanging. Cut the weave contrast a further third and drop it a step so the table and the hanging carry, and so the room matches
+   the dim Larder and Hearth.
+9. **Should:** the scrolls are tiny paper cards (about 8 by 12 pixels) pinned beside a door or hanging, and at game size they read
+   as notices, not the scrolls the player opens. Draw each as a standing lectern or a wall scroll rail with a rolled and open
+   parchment, in the room's ribbon colour, at about 12 by 20 pixels. Note 40 treats the scroll as the object the player uses.
+10. **Should:** the corridor arch recesses are flat black holes, and the stub arches read as void. Put a back wall in a stone
+    two steps darker with a lintel shadow, or a niche with a bench, a shelf or a hanging, so each arch holds a thing.
+11. **Could:** the reward objects are small: the Hearth room's cart wheel and the Last Seat's cloche stand mid-floor without
+    contact shadow, and the Larder's cloche and the Foragers' seed basket repeat the glass or basket idea. Enlarge each a quarter
+    and add a soft shadow ellipse; the Last Seat reward (a bell jar on a brass plinth) should sit on a step.
+12. **Could:** both hub benches are the same drawing on the same mat, as are the two planters. Mirror or recolour one bench
+    (cushioned, a red seat pad) and swap one planter for the other plant stand type.
+13. **Could:** the Guests' Board and its garland are dark and small against the grey stone; add a pale wood frame and a ribbon
+    in the board colour so it reads at game size. No Latin letters were found in any picture, and the plaque marks are six
+    distinct colours.
+
+### Built: V6n4 (2026-12-16)
+
+The fixes from review V6n3 and the hand placed marks round on the restored hall key frame. Hand script
+`art-source/interiors/kingdom/hand_v6n4.py` (run once; the PNGs are the source); `keyframe_hall.py` adjusted for
+composition and dusk. Writes `v6n4-hall-3x.png`, `v6n4-hall-dusk-3x.png`, `v6n4-set-8x.png` (not committed). Median grey:
+day **149** (quartiles 93 to 149), dusk **93** (45 to 97); the V6n2 day frame was 114, so the room floors now carry the median.
+
+- **Done, Must:** hub varied with a lectern, a pennant pole (three pennants), a ladder by the west mouth, a crate stack by the
+  east mouth and a rush mat under the stall; the door to hearth aisle is clear. The south tables are two different stone plinth
+  counters with oak tops and brass strips (a ledger and ink on one, baskets and a cloth on the other). The Last Seat has its own
+  floor: a chequer of two dressed stones with a gold inlay round it. Must 1 ruled: the figures are the game's body sprites, not
+  redrawn; the review shows the sage coat Brimmer and the red human side by side on ground shadows.
+- **Done, Should:** one smooth dusk field (strongest pool wins, no stacked discs), a flame shaped pool down the runner from the
+  main hearth, one wide pool in the Hearth room that also lights the settles and log rack; chimney breast darker with pilasters,
+  a plinth and a stepped taper (the soot dabs sit under the plaque and the hearth, so they barely show); Foragers' rush calmed
+  (no dark dips, one tone); six scrolls redrawn as wall scrolls on an oak rail with rolled ends and a mark each, 16x20; five
+  arch recesses filled (statue niche, pot, stacked bundle, jars on shelves, a bench with a blanket); the larder floor has no
+  dark streaks and is two steps lighter.
+- **Done, Could:** the second hub bench has a red pad, one settle has azure cushions, a stone step under the Last Seat reward.
+- **Skipped:** bigger rewards (a pixel scale of a quarter blurs the hand shapes; props keep their ground shadow); the second
+  planter is only mirrored (no second plant stand picture exists yet).
+- **Marks round:** `marks-v6n4.json` holds 1375 explicit pixels (chips, cracks, scuffs, a worn path door to plaque along
+  the runner, hub to each room along the corridors, soot above every lamp and the wide hearth); applied to the floors and the
+  runner in the key frame. The game needs its own placement.
+- **Weakest left:** the rush still reads as a parquet plait; the stall mat is a hard green rectangle; the pale scrolls are the
+  brightest things in each room; the dusk pool on the runner is tall; the breast's soot is mostly hidden.
+
+For the owner's look: (1) do the hub's lectern, pole, ladder and crates break the symmetry without clutter; (2) is the
+Last Seat chequer set apart enough, or too bright next to the rug; (3) are the arch recesses and the larger scrolls worth
+keeping, or should the scrolls go back to small notices.

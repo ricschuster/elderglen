@@ -57,12 +57,38 @@ menu itself, so the scroll opening a menu is from memory.
    Stardew is not checked; this use is ours. The rest is decor with no
    function. There is no hall keeper character (scope: no deep
    relationships).
-8. **Floor plan follows Stardew's shape** (decided 2026-10-31). The entrance
+8. **Floor plan follows Stardew's shape** (decided 2026-10-31; replaced by decision 9, 2026-12-16). The entrance
    is at the bottom centre of the main room. A corridor leaves the left and
    right sides. The walled rooms hang off the corridors. The Water room tank
    sits on the main room's back wall (right of the hearth) and the Guests'
    Board on a corridor wall. This is a design of function and layout only; the
    look is placeholder until #58.
+
+## Decision 9: the Long Table plan, a T (owner, 2026-12-16)
+
+Replaces decision 8. The old plan (hub with the door at the bottom, corridors left and right,
+a walled room in each corner, tank on the back wall, plaque over the hearth) read as Stardew's
+Community Center at a glance (ADR 0002), and its main room was tight for the Midwinter Feast
+(note 82). The owner chose plan C from five block mockups (A nave, B long hall, C T plan,
+D inner yard, E off-centre door with an apse) and refined it to C5
+(`art-source/build/review/v6p-hall-plan-c5-tee.png`, not committed).
+
+Tile numbers are from the mockup, for the map build to settle (about 56 by 37 tiles):
+
+- **Entry hall:** the door at the bottom centre opens into an entry hall about 10 wide and 12
+  long, running north. The **Water room tank** (west) and the **Guests' Board** (east) stand in
+  shallow bays one tile deep in its side walls, so the hall stays 10 clear (Claude's call, open
+  to the key frame look). The **Foragers' Shelf** (west) and **Larder** (east), about 9 by 8,
+  open off its middle through short passages.
+- **Great hall:** across the north, about 34 wide and 12 tall. The **Long Table** (about 26 by
+  2, 28 seats) runs east to west about 3 rows below the north wall; the open floor south of it
+  meets the top of the entry hall.
+- **Hearth bay:** the great hearth with the **plaque** (decision 7) above it stands in a bay set
+  back about 3 rows into the north wall, about 8 wide, centred on the door line.
+- **End rooms:** the **Hearth room** (west) and **The Last Seat** (east), about 7 by 10, close
+  the two ends of the great hall through short passages.
+- Ruined and restored still share one footprint (decision 6); the rooms keep their scrolls and
+  rewards (decisions 2 and 4). The feast seating of note 82 moves to the Long Table.
 
 ## Proposed details
 
