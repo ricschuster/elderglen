@@ -2561,4 +2561,3 @@ soot overlays and the new dusk pool. Median grey: day **149** (quartiles 89 to 1
 - **For the owner's look:** (1) is the floor calm enough, or now too plain; (2) the wear blots on the
   path read as tan stains, keep or fewer; (3) the slate marks and the key and quill emblem read as signs,
   not letters.
-
