@@ -3087,3 +3087,47 @@ rail and lip carry nicks and nails. Only the existing oak, pad and gold indices.
 `v6q9-hall-dusk-3x.png`, `v6q9-set-8x.png`; median grey day 149, dusk 93 (unchanged).
 
 - **Weakest left:** the seat grain is busy at 3x, so the seams and the wear patch compete; the legs are plain at the hall scale.
+
+### Review: V6q10 (2026-12-16)
+
+Verdict: the turn fixed the bottleneck (the walk stays about 4 tiles wide, the runner and its end are clear, day and dusk), but
+the two benches do not yet read as benches. Judged on `v6q9-set-8x.png` and 3x crops of the entry hall (x 1000 to 1640, y 1150
+to 1760) at day and dusk, against `bench.png`, `bench-b.png`, the long benches and `brimmer/settle-2.png`.
+
+Answers to the questions: (a) they read as tall wardrobes or cabinets standing on end: a 28 by 64 slab seen from the front,
+panelled face on one side, feet only at the south end. The legs are drawn as a cabinet plinth, not as bench legs under a seat.
+(b) Light: consistent, lit top left and shade lower right as on the hall pieces; no change needed. (c) Outline: dark and
+unbroken all round, about the weight of the table and the side-on benches, but it closes the whole slab into one box, which
+adds to the cabinet look. (d) The seat grain: confirmed. It reads as cracked or crackled bark at 3x, and as a dry riverbed at 8x.
+Cause: dark seams run in both directions (long seams plus short cross cracks plus knots plus nail heads plus the wear patch)
+in two dark tones over a light tan, with no flat areas, so there are no planks, only a net of cracks. (e) The red pad reads as
+three red tiles or a vertical strip of lozenges, not cushions, at game scale. (f) Day and dusk: both match the other furniture
+in palette and shade; at dusk the busy seat is the noisiest thing in the hall, noisier than the carved table and the runner.
+(g) Runner walk is clear; nothing overlaps the runner or the room passages.
+
+1. **Must:** the seat grain. In the 28 by 64 pieces, in the seat zone (about x 9 to 24, y 2 to 50), delete the short cross cracks
+   and about two thirds of the knots and nail heads. Keep three or four long, unbroken plank seams running north to south
+   (1 px dark, evenly spaced, each plank 4 to 5 px wide) and one half-step lighter tone per second plank; at most two knots and
+   one wear patch, and make the wear patch one lighter step, not a dark scuff. The seat should be mostly flat tan with a few
+   long lines.
+2. **Must:** make the pieces read as benches, not cabinets. (a) On `bench-w`, remove the three framed door panels on the back
+   rail (rail x 2 to 8, y 4 to 52) and make it one plain plank or two open slats with a lit top cap, as was done for the east arch
+   bench in V6q6. (b) Make the seat visibly lower than the rail: add a 1 to 2 px dark shadow line where the seat meets the rail, and
+   draw the seat lip as the nearest, lightest band so the top reads as a horizontal surface. (c) Break the closed box: leave the
+   seat's outline on the runner side one step lighter than the rail's, and do not outline the seat/rail join in the darkest tone.
+3. **Should:** the legs. Draw a leg at both ends (north end too, a short stub under the cap, 3 px wide) and make the south feet
+   2 px proud of the apron, with a gap of at least 3 px of floor shadow between the two legs so light shows under the seat. Today
+   the apron and plinth are one dark band, which is the cabinet base.
+4. **Should:** the red pad on `bench-b-e`. Make it two long cushions (about 6 by 20 px each) with a 2 px gap between them,
+   spanning the seat width not the rail, a lit top left row, one tuft pixel each, and the dark red lower right row. Remove the third
+   panel pad on the rail so no red sits on the rail face. Match the red used on `settle-2`.
+5. **Should:** at dusk the seat texture and the red pad are brighter than the stone around them. After the grain fix, check the
+   dusk grey of the seat against the table top; if it is still lighter than the table, darken the seat tan one step in the dusk
+   multiply only, not in the PNG.
+6. **Could:** the ground shadow under both benches is a pale smear to the south only (about y 322 to 330 in the crop); extend it
+   2 px along the wall side so the bench sits on the floor, as the table does.
+7. **Could:** add one pixel row of stone shade (wall-side) between the bench rail and the wall so the rail does not merge with the
+   dark wall edge; at present the rail's outline and the wall edge fuse into one thick line (west bench, left edge; east bench,
+   right edge).
+8. **Could:** keep the long-bench plank logic in mind as the reference: the side-on `bench.png` shows the right amount of grain
+   (three or four seams and two knots). Match that density.
