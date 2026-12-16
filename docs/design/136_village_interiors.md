@@ -2880,3 +2880,30 @@ day **149** (quartiles 93 to 149), dusk **93** (45 to 97); the V6n2 day frame wa
 For the owner's look: (1) do the hub's lectern, pole, ladder and crates break the symmetry without clutter; (2) is the
 Last Seat chequer set apart enough, or too bright next to the rug; (3) are the arch recesses and the larger scrolls worth
 keeping, or should the scrolls go back to small notices.
+
+### Built: V6q1 (2026-12-16)
+
+The restored hall key frame redrawn on the T plan map (`hall.json`, 56 by 37, note 40 decision 9, V6o1). `keyframe_hall.py`
+is re-laid (coordinates and lists only; the look and every piece carry over) and writes `v6q1-hall-3x.png`,
+`v6q1-hall-dusk-3x.png`, `v6q1-set-8x.png` (not committed). Median grey: day **149** (quartiles 99 to 149), dusk **93**
+(45 to 93), the same as V6n4. `marks-v6n4.json` belongs to the old map and is not applied; the procedural wear is re-placed.
+
+- **Moved:** the hearth bay has the chimney breast, the lit hearth and the plaque centred on the door line (x 432), the
+  hall banner and two lamps beside it on the great hall's back wall. The great hall's back wall carries four windows, two
+  arch recesses (bench, shelf), the herb stall, lost and found and the ledger stand. The hub counters and planters stand
+  on its south wall, the lectern and the pennant pole by the runner mouth, the human and the Brimmer on ground shadows.
+- **Entry hall:** the runner (`runner-v`, 96 px copies, the top one cropped) from the door to the great hall; two benches
+  at the south end, a ladder and a crate stack by the bays; the tank with its scroll and the model ferry in the west bay, the
+  Guests' Board with its scroll and the garland in the east bay (the bay scroll markers sit on floor, so the key frame
+  draws them as floor, not wall).
+- **End rooms:** Hearth (7 by 10) wide hearth, hanging, two settles, mat, log rack, wheel; Last Seat banner pair, high
+  seat, rug, step, keystone, two planters; Foragers' Shelf (9 by 8) herb shelf, window, hanging, basket, bench table,
+  planter; Larder klarder, shelves, hanging, two tables, casks and sacks. The passages stay clear.
+- **The Long Table:** `seed_long_table.py` (refuses to overwrite without `--force`) writes `long-table-l/-m/-ml/-mc/-r`
+  (32x32, oak and brass, a red runner cloth with a gold thread, a candlestick every sixth tile, trestles at the ends and
+  every sixth tile), `long-bench-l/-m/-ml/-r` (16x16, a row each side) and `long-stool` (16x16, red pad, one at each end).
+  The key frame lays 26 tiles of table with benches on rows 10 and 13 and stools at tiles 13 and 40.
+- **Weakest, for the shape pass:** the table reads as one flat brown bar and the two benches look like the table (no
+  depth, no legs under the cloth); the right end cap has a stray corner; the
+  hearth room and Larder floors are half empty; the tank sits on the bay's north end overlapping the entry floor; the
+  plaque pokes onto the top rim; the rush still reads as parquet.
