@@ -23,6 +23,7 @@ import {
   roomsOf,
   windowBuiltins,
   lampBuiltins,
+  pieceKey,
   windowPatchRect,
 } from "../core/interior-rooms";
 import { animalKey } from "./art-animals";
@@ -255,7 +256,7 @@ function drawRoomWindows(farm: FarmScene, ts: number): void {
   const rooms = roomsOf(farm.mapId);
   if (!rooms) return;
   for (const w of windowBuiltins(rooms.plan)) {
-    const key = `${rooms.set.prefix}${w.name}`;
+    const key = pieceKey(rooms.set.prefix, w.name);
     if (!farm.textures.exists(key)) continue;
     const pic = farm.textures.get(key).getSourceImage();
     if (!farm.textures.exists(WINDOW_PATCH_KEY)) makeWindowPatch(farm);
@@ -288,10 +289,12 @@ function drawRoomLamps(farm: FarmScene, ts: number): void {
   const rooms = roomsOf(farm.mapId);
   if (!rooms || !farm.lampsOn()) return;
   for (const l of lampBuiltins(rooms.plan, rooms.set, () => undefined)) {
-    // The set's own lit picture first (as the plain one, `art-interiors.ts`), else the furniture sheet's.
-    const key = [`${rooms.set.prefix}${l.name}-lit`, `${l.name}-lit`].find(
-      (k) => farm.textures.exists(k),
-    );
+    // The set's own lit picture first (as the plain one, `art-interiors.ts`), else the furniture
+    // sheet's (a piece named by another set's full key, V6l, by its bare name there).
+    const key = [
+      `${pieceKey(rooms.set.prefix, l.name)}-lit`,
+      `${l.name.replace(/^int-[a-z]+-/, "")}-lit`,
+    ].find((k) => farm.textures.exists(k));
     if (!key) continue;
     const pic = farm.textures.get(key).getSourceImage();
     const lit = farm.add
