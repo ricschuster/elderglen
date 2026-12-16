@@ -1460,6 +1460,65 @@
         ["lamp", 20.5, 17, 10],
         ["lamp", 22.5, 17, 10]
       ]
+    },
+    "outpost": {
+      "set": "kingdom",
+      "rooms": [
+        {
+          "name": "post",
+          "rect": [0, 0, 17, 23],
+          "look": "k"
+        }
+      ],
+      "passages": [],
+      "steps": [],
+      "strips": {
+        "k": {
+          "1": "plain-1",
+          "2": "window",
+          "3": "plain-2",
+          "4": "arch-l",
+          "5": "arch-m",
+          "6": "arch-r",
+          "7": "plain-2",
+          "8": "plain-1",
+          "9": "plain-0",
+          "10": "plain-2",
+          "11": "arch-l",
+          "12": "arch-m",
+          "13": "arch-r",
+          "14": "plain-0",
+          "15": "window",
+          "16": "plain-1"
+        }
+      },
+      "builtins": [
+        ["door-rooms", 8, 2],
+        ["rug-runner", 6, 11],
+        ["mat-rush", 4, 16],
+        ["mat-rush", 10, 16],
+        ["window", 2, 12, 16],
+        ["window", 15, 12, 16],
+        ["pigeonholes", 4, 4],
+        ["pigeonholes-r", 10, 4],
+        ["crates-a", 4, 7],
+        ["crates-b", 12, 7],
+        ["counter-outpost", 5, 8],
+        ["notice-wall", 1, 13],
+        ["board-news", 13.875, 13],
+        ["board-orders", 15.5, 13],
+        ["notice-side", 1, 15],
+        ["bench", 4, 15],
+        ["bench", 10, 15],
+        ["crates-c", 15, 15],
+        ["notice-side-b", 1, 16],
+        ["notice-side-c", 1, 17],
+        ["display-trader", 15, 18],
+        ["lamp", 7, 3, 10],
+        ["lamp", 10, 3, 10, 1],
+        ["lamp", 3, 12, 10],
+        ["lamp", 14, 12, 10, 1]
+      ]
     }
   }
 }
