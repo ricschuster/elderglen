@@ -1,4 +1,4 @@
-"""V6a, V6b1 (note 136, V6): the Outpost post room key frame in the kingdom stone set.
+"""V6a, V6b1, V6b2 (note 136, V6): the Outpost post room key frame in the kingdom stone set.
 
     python3 art-source/interiors/kingdom/keyframe_outpost.py
 
@@ -6,7 +6,7 @@ Draws the whole `src/content/maps/outpost.json` (18 by 24, 3 row top walls) at 3
 PNGs (`seed.py`, the dwarf `render` for the rims, no pilasters), the built-ins on the `fixtures`
 layer's blocks (note 86 plan), arches on the north faces, windows on the side faces above the
 notice walls, wall lamps, a human at the counter and a Brimmer in the lobby on the game's ground
-shadow. Writes `art-source/build/review/v6b1-outpost-3x.png` and `v6b1-set-8x.png` (not committed).
+shadow. Writes `art-source/build/review/v6b2-outpost-3x.png`, `v6b2-outpost-dusk-3x.png` and `v6b2-set-8x.png` (not committed).
 """
 import importlib.util
 import json
@@ -34,7 +34,7 @@ WALL, DOOR_GID = 7, 9
 ARCHES = {4: "l", 5: "m", 6: "r", 11: "l", 12: "m", 13: "r"}  # north faces: a tall 48 px arched recess each side of the door
 
 # built-ins: picture, pixel x, foot row (the cell row the foot stands on)
-BUILT = [("pigeonholes", 4 * TS, 4), ("pigeonholes", 10 * TS, 4),
+BUILT = [("pigeonholes", 4 * TS, 4), ("pigeonholes-r", 10 * TS, 4),
          ("crates-a", 4 * TS, 7), ("crates-b", 12 * TS, 7),
          ("counter-outpost", 5 * TS, 8),
          ("notice-wall", 1 * TS, 13), ("board-news", 14 * TS, 13), ("board-orders", 14 * TS + 24, 13),
@@ -97,15 +97,18 @@ def sage_coat(pal):
     return out
 
 
-def compose(base, tiles, pal, fdefs):
-    out = rgba(base, pal)
-    out.alpha_composite(rgba(tiles["door-rooms"], pal), (8 * TS, 0))
+def compose(base, tiles, pal, fdefs, dusk=False):
+    def dim(a):  # at dusk everything but the lit pictures and the people steps one ramp step down
+        return np.vectorize(ks.step_down)(a).astype(np.uint8) if dusk else a
+
+    out = rgba(dim(base), pal)
+    out.alpha_composite(rgba(dim(tiles["door-rooms"]), pal), (8 * TS, 0))
     for name, x, y in RUGS:
-        out.alpha_composite(rgba(tiles[name], pal), (x, y))
+        out.alpha_composite(rgba(dim(tiles[name]), pal), (x, y))
     for name, tx, row, lift in WALLP:
-        im = rgba(tiles[name], pal)
+        im = rgba(tiles[name + ("-night" if dusk else "")], pal)
         out.alpha_composite(im, (tx * TS, (row + 1) * TS - im.height - lift))
-    stand = [(rgba(tiles[n], pal), x, (row + 1) * TS, True) for n, x, row in BUILT]
+    stand = [(rgba(dim(tiles[n]), pal), x, (row + 1) * TS, True) for n, x, row in BUILT]
     human = kf.person("human-m", ["hair-short-back", "body", "eyes", "trousers", "shirt", "boots",
                                   "hair-short-front"])
     brim = sage_coat(pal)
@@ -116,7 +119,7 @@ def compose(base, tiles, pal, fdefs):
         rs.under(out, x + im.width / 2, ground, size, "dirt", 1)
         out.alpha_composite(im, (x, ground - im.height))
     for tx, top in LAMPS:
-        lim = rgba(tiles["lamp"], pal)
+        lim = rgba(tiles["lamp-lit" if dusk else "lamp"], pal)
         if tx >= 9:
             lim = lim.transpose(Image.FLIP_LEFT_RIGHT)  # the arm points away from the door either side
         out.alpha_composite(lim, (tx * TS, top * TS + 14))
@@ -147,12 +150,15 @@ def main():
     base, _ = shell(g, w, h, tiles)
     day = compose(base, tiles, pal, kf.defs())
     os.makedirs(REVIEW, exist_ok=True)
-    out = os.path.join(REVIEW, "v6b1-outpost-3x.png")
-    framed(day, "Outpost post room in the kingdom stone set, V6b1 (3x)").save(out)
+    out = os.path.join(REVIEW, "v6b2-outpost-3x.png")
+    framed(day, "Outpost post room in the kingdom stone set, V6b2 (3x)").save(out)
+    dusk = compose(base, tiles, pal, kf.defs(), dusk=True)
+    framed(dusk, "Outpost at dusk: lamps lit, night glass, V6b2 (3x)").save(
+        os.path.join(REVIEW, "v6b2-outpost-dusk-3x.png"))
     sh = rgba(ks.sheet(tiles), pal)
     bg = Image.new("RGBA", sh.size, (122, 108, 94, 255))
     bg.alpha_composite(sh)
-    bg.resize((sh.width * 8, sh.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v6b1-set-8x.png"))
+    bg.resize((sh.width * 8, sh.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v6b2-set-8x.png"))
     med, q1, q3 = median_grey(day, pal)
     print(f"keyframe {os.path.relpath(out, ROOT)}: {len(BUILT)} built-ins, {len(WALLP)} windows, "
           f"{len(LAMPS)} lamps; median grey {med:.0f} (quartiles {q1:.0f} to {q3:.0f})")

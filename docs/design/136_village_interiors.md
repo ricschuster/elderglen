@@ -2416,3 +2416,32 @@ hall (restored key frame first, then ruined), each in game as sheet and plan, th
 - **For V6b2 (built-ins):** the counter, pigeonholes, crates, boards, bench and trader display are
   still the V6a seeds; pigeonholes hide most of the arch; the bench reads thin; the boards are plain
   squares; the lit lamp is not yet drawn in the key frame.
+
+### Built: V6b2 (2026-12-16)
+
+- **Process:** a one-off hand script, `art-source/interiors/kingdom/hand_v6b2.py` (run once, kept for
+  the record), redrew the built-ins by hand placed pieces; the PNGs are the source now (the seed
+  refuses to overwrite them). One look at the key frame and the set, no fix round.
+- **Arches:** `pigeonholes` (64x48, the right one is `pigeonholes-r`, its mirror) is a case set inside
+  the arch opening: its top steps along the arch head with the dark recess showing around it, so
+  the voussoir ring frames it from crown to jamb. A boss on the head, 3 by 4 cubbies (the top row
+  only in the middle). The stone beside the arch carries a low parcel shelf.
+- **Counter:** heavy oak slab (overhang, grain, lit edge) on rough stone piers and a stone plinth,
+  iron strapped oak planks between; a scale, brass bell, open ledger, quill pot, two parcels.
+- **Benches:** heavy oak settles: solid ends with finials, a high back of three raised panels, a deep
+  seat and apron.
+- **Boards:** news has a shingled hood, a weathered oak frame, a broadsheet and sheets of other
+  sizes; orders has a darker frame, a carved gold header and four sealed slips. The notice walls pin
+  sheets of mixed size and tone on a random, not a grid, placement.
+- **Crates:** `crates-a` (a sack, a crate with a rope and a label, a sealed parcel), `-b` (a
+  stencilled crate, a roped crate, a sack, a letter box). **Trader display:** a chalk slate of seven
+  days with the market day underlined in gold, goods on a cloth table.
+- **Flags:** the worn hollows keep their seed draws but lose the outline: a few darker flecks and a
+  lit lower rim only (nothing else in the flags moved).
+- **Dusk:** `keyframe_outpost.py` also writes a dusk variant (one ramp step down, `lamp-lit`, `window-night`).
+- **Median grey** of the day key frame: **134** (quartiles 89 to 149). Images (not committed):
+  `v6b2-outpost-3x.png`, `v6b2-outpost-dusk-3x.png`, `v6b2-set-8x.png` in `art-source/build/review/`.
+- **For V6c (independent review):** the sacks and parcels share one brown and repeat; the counter
+  base is busy with straps at 3x and the ledger is small; the chalk slate is hard to read as days;
+  the dusk glow of the lamps does not light the stone near it; the second case is a mirror;
+  the notice walls are random, not hand composed.

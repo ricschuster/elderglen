@@ -737,6 +737,7 @@ def seed_tiles(rims=True):
     t["crates-a"], t["crates-b"] = crates(0), crates(1)
     t["notice-wall"], t["notice-side"] = board(48, 32, "slips", 1), board(16, 32, "slips", 2)
     t["board-news"], t["board-orders"] = board(24, 32, "news", 3), board(24, 32, "orders", 4)
+    t["pigeonholes-r"] = t["pigeonholes"][:, ::-1].copy()  # V6b2: the mirror, for the right arch
     t["bench"], t["display-trader"] = bench(), display_trader()
     if rims:
         sm = sample(t)
@@ -754,7 +755,7 @@ SHEET_ROWS = [
     ["cap-top", "cap-left", "cap-right", "cap-bottom", "corner-out-tl", "corner-out-tr", "corner-out-bl",
      "corner-out-br", "doorway", "passage"],
     ["flag-a", "flag-b", "flag-c", "flag-d", "mat-rush", "rug-runner"],
-    ["counter-outpost", "pigeonholes", "crates-a", "crates-b", "notice-wall", "board-news", "board-orders",
+    ["counter-outpost", "pigeonholes", "pigeonholes-r", "crates-a", "crates-b", "notice-wall", "board-news", "board-orders",
      "notice-side"],
     ["bench", "display-trader", "sample-room"],
 ]
