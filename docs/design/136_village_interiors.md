@@ -3060,3 +3060,16 @@ the end; not committed). Median grey: day **149**, dusk **93**, unchanged.
 
 - **Weakest left:** the runner body is now plain with sparse threads and may read bare; the drape folds still repeat in character
   across the sets; the bench grain is faint at 3x; the stall mat's green flecks are the loosest part.
+
+### Built: V6q8 (2026-12-16)
+
+The owner's ask: the two entry hall benches beside the runner were a bottle neck, so they turn 90 degrees and stand against the
+walls. Two new side-view pieces, `bench-w.png` (plain oak, back rail on the west, seat facing east) and `bench-b-e.png` (the red
+pad one, back rail and pad on the east, facing west), 28 by 64, same palette, oak tones and pad as `bench.png` and `bench-b.png`
+(both untouched, still used elsewhere). `seed_bench_turned.py` draws them with explicit mark lists (grain, knots, seat wear, pad
+buttons and weave), no loops or noise. Placed in `keyframe_hall.py` at x 352 and x 484, foot row 29 (tiles 26 to 29 of the entry
+hall, flush with the stone), clear of the room passages (rows 24 to 25), the bay lamps and the runner; the walk is now about 4 tiles
+wide at the narrowing. Review images `v6q8-hall-3x.png`, `v6q8-hall-dusk-3x.png`, `v6q8-set-8x.png`. Median grey unchanged.
+
+- **Weakest left for the shape pass:** the seat plank bands read a little like stripes; the back rail is narrow beside the seat; the
+  red pad is a thin strip at 3x; the south end and legs are plain.

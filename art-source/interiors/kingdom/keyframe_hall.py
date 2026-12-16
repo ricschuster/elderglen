@@ -10,8 +10,8 @@ Seat. The hub: the plaque with six marks over the hearth, the tank right of it, 
 corridor alcove; a scroll at every scroll marker; a room reward object in each room (`seed_hall.py`).
 Windows with night glass, lamps lit at dusk with the round pool, a human and a Brimmer on the game's
 ground shadow. V6q4: a seamless runner, bay lamps, solid piers, the hand placed marks (`marks-v6q6.json`).
-Writes `art-source/build/review/v6q7-hall-3x.png`, `v6q7-hall-dusk-3x.png` and
-`v6q7-set-8x.png` (not committed). The map is not changed.
+Writes `art-source/build/review/v6q8-hall-3x.png`, `v6q8-hall-dusk-3x.png` and
+`v6q8-set-8x.png` (not committed). The map is not changed.
 """
 import importlib.util
 import json
@@ -93,8 +93,8 @@ BUILT = [
     ("kingdom/crates-c", 192, 6), ("kingdom/crates-c", 20, 14), ("brimmer/potting-bench-0", 82, 14),
     ("kingdom/crates-c", 632, 28), ("dwarf/hearth-lit", BX - 16, 3), ("reward-water", 21 * TS, 24),
     ("ledger-stand", 576, 6), ("herb-stall", 272, 6), ("reward-guests", 32 * TS, 23),
-    # entry hall: benches along the south end, a ladder and a crate stack by the bays (aisle x 400 to 464 clear)
-    ("kingdom/bench", 352, 28), ("bench-b", 448, 28), ("ladder", 352, 22), ("kingdom/crates-a", 480, 22),
+    # entry hall: the benches turned against the west and east walls (V6q8, rows 26 to 29), a ladder and a crate stack by the bays (aisle x 400 to 464 clear)
+    ("bench-w", 352, 29), ("bench-b-e", 484, 29), ("ladder", 352, 22), ("kingdom/crates-a", 480, 22),
     # the great hall's open floor: hub counters on the south wall, planters, a lectern and a pennant pole
     ("counter-hub-a", 272, 17), ("counter-hub-b", 528, 17), ("elf/plant-stand", 256, 17),
     ("elf/plant-stand-flip", 592, 17), ("lectern", 464, 16), ("pennant-pole", 492, 16), ("brimmer/settle-2", 616, 7),
@@ -455,7 +455,7 @@ def compose(base, t, pal, dusk=False):
     return out
 
 
-EXTRA = ["long-table-l", "long-table-m", "long-table-ml", "long-table-mc", "long-table-r", "long-table-m2", "long-table-m3", "long-table-ml2", "long-table-mc2", "long-bench-m2", "long-bench-n-m2", "runner-top", "mat-stall", "long-bench-l",
+EXTRA = ["bench-w", "old-bench", "bench-b-e", "old-bench-b", "long-table-l", "long-table-m", "long-table-ml", "long-table-mc", "long-table-r", "long-table-m2", "long-table-m3", "long-table-ml2", "long-table-mc2", "long-bench-m2", "long-bench-n-m2", "runner-top", "mat-stall", "long-bench-l",
          "long-bench-m", "long-bench-ml", "long-bench-r", "long-bench-n-l", "long-bench-n-m", "long-bench-n-r", "long-stool", "old-long-table-m", "old-long-bench-m", "old-long-bench-n-m", "old-long-stool", "old-mat-stall", "old-runner-top", "herb-shelf-hall", "chimney-breast", "floor-hall-rush", "floor-hall-planks", "floor-hall-slate"]
 
 
@@ -485,7 +485,7 @@ def set_sheet(t, pal):
     bg = Image.new("RGBA", (im.width, im.height + 10), (122, 108, 94, 255))
     bg.alpha_composite(im, (0, 10))
     big = bg.resize((bg.width * 8, bg.height * 8), Image.NEAREST)
-    ImageDraw.Draw(big).text((8, 6), "V6q7: hand drawn hall pieces (8x), old at the end", fill=(235, 225, 205, 255))
+    ImageDraw.Draw(big).text((8, 6), "V6q8: turned benches (8x) after the hand drawn pieces, old benches at the end", fill=(235, 225, 205, 255))
     return big
 
 
@@ -496,7 +496,7 @@ def main():
     G, H = g, h
     t = tiles_all()
     import subprocess, tempfile
-    for n in ("long-table-m", "long-bench-m", "long-bench-n-m", "long-stool", "mat-stall", "runner-v"):  # V6q7: before pieces
+    for n in ("long-table-m", "long-bench-m", "long-bench-n-m", "long-stool", "mat-stall", "runner-v", "bench", "bench-b"):  # V6q7: before pieces
         tmp = os.path.join(tempfile.mkdtemp(), "o.png")
         open(tmp, "wb").write(subprocess.check_output(["git", "show", f"HEAD:art-source/interiors/kingdom/{n}.png"], cwd=HERE))
         t["old-" + (n if n != "runner-v" else "runner-top")] = px.read_indexed(tmp)
@@ -508,12 +508,12 @@ def main():
     dusk = compose(base.copy(), t, pal, dusk=True)
     os.makedirs(REVIEW, exist_ok=True)
     kw.framed(day, "Village hall restored, kingdom stone, V6q4 key frame V6q6 (3x)").save(
-        os.path.join(REVIEW, "v6q7-hall-3x.png"))
+        os.path.join(REVIEW, "v6q8-hall-3x.png"))
     kw.framed(dusk, "Village hall restored at dusk: lamps and fires lit, night glass, V6q6 (3x)").save(
-        os.path.join(REVIEW, "v6q7-hall-dusk-3x.png"))
-    set_sheet(t, pal).save(os.path.join(REVIEW, "v6q7-set-8x.png"))
+        os.path.join(REVIEW, "v6q8-hall-dusk-3x.png"))
+    set_sheet(t, pal).save(os.path.join(REVIEW, "v6q8-set-8x.png"))
     d, n = kw.grey(day, pal), kw.grey(dusk, pal)
-    print(f"v6q7 hall: day median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f}), "
+    print(f"v6q8 hall: day median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f}), "
           f"dusk median grey {n[2]:.0f} (quartiles {n[1]:.0f} to {n[3]:.0f})")
 
 
