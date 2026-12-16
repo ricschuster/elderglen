@@ -2561,3 +2561,9 @@ soot overlays and the new dusk pool. Median grey: day **149** (quartiles 89 to 1
 - **For the owner's look:** (1) is the floor calm enough, or now too plain; (2) the wear blots on the
   path read as tan stains, keep or fewer; (3) the slate marks and the key and quill emblem read as signs,
   not letters.
+
+### Owner's look: V6d2 (2026-12-16)
+
+The Outpost key frame (`v6d2-outpost-3x.png`, `-dusk-3x.png`) passed; the owner asked for the
+coordinator's two fixes (the plain side faces by the windows, the three identical stacked notice
+pieces) and then the steward's rooms.
