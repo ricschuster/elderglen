@@ -2637,3 +2637,14 @@ Measured grey (5/25/50/75/95): day 44/84/103/149/198, dusk 42/53/81/99/157, Outp
 11. **Could:** the south passage flags are cleaner and lighter than the room flags. Match their wear and darken them a step.
 12. **Could:** the figures stand on a ground shadow in the kitchen but the dusk figure shadow is not darkened with the
     floor. Scale the shadow alpha with the dusk tint. No Latin letters or outlined blobs found.
+
+### Built: V6i (2026-12-16)
+
+Fixes from review V6h (`hand_v6i.py`, run once; `keyframe_steward.py` writes `v6i-steward-3x.png`, `-dusk-3x.png`, `v6i-set-8x.png`).
+Done: 1 the partition is one plaster and oak wall (plaster flanks, one oak plate, studs in `part-cap-a`, no clasps);
+2 `part-leaf` is a cell wide waist high slatted gate on a jamb post with a latch bar; 3 dusk uses a radius 46 glow, the
+unlit room is darkened by 15 percent; 5 `mat-rush-steward` (calmer, browner); 6 bedroom rug is the Brimmer braided rug;
+7 sack stack and red box lose the rim, stippled contact shadow; 8 `kcounter-open`, `kcounter-latch`; 9 `face-pier-s` has
+toothed blocks; 10 and 11 wear moved to the kitchen door, range front and south passage, passage flags a step darker;
+12 dusk figure and prop shadows get a second pass. 4: floor lift skipped (warm and darker on purpose); the Brimmer
+`rag-runner` is laid under the desk chair. Grey p5/25/50/75/95: day 17/84/103/149/199, dusk 17/45/68/93/159.
