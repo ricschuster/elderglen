@@ -173,6 +173,45 @@
         "corner-out-bl": ["d", 1, 7],
         "corner-out-br": ["d", 8, 7]
       }
+    },
+    "kingdom": {
+      "prefix": "int-kingdom-",
+      "lamps": {
+        "lamp": "dwarf-wall-lamp"
+      },
+      "looks": {
+        "k": {
+          "face": "face",
+          "floor": "flag",
+          "floorMix": "distinct",
+          "floorBond": 1,
+          "rim": 0
+        }
+      },
+      "blocks": ["a", "b", "c", "d"],
+      "samples": {
+        "k": [
+          "..........",
+          ".WWWWWWWW.",
+          ".WWWWWWWW.",
+          ".WWWWWWWW.",
+          ".WWWWWWWW.",
+          ".WFFFFFFW.",
+          ".WFFFFFFW.",
+          ".WWWWWWWW.",
+          ".........."
+        ]
+      },
+      "named": {
+        "cap-top": ["k", 3, 2],
+        "cap-left": ["k", 1, 5],
+        "cap-right": ["k", 8, 5],
+        "cap-bottom": ["k", 3, 7],
+        "corner-out-tl": ["k", 1, 2],
+        "corner-out-tr": ["k", 8, 2],
+        "corner-out-bl": ["k", 1, 7],
+        "corner-out-br": ["k", 8, 7]
+      }
     }
   },
   "maps": {

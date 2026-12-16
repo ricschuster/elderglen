@@ -2665,3 +2665,20 @@ front edge. Grey p5/25/50/75/95: day 17/84/103/149/198, dusk 16/44/59/93/134. We
 The owner passed the steward's rooms key frame (`v6j-steward-3x.png` and the dusk picture) as drawn.
 The half open bedroom gate still reads as one plank; fix it with the in game package. The owner saw
 holes in the wall top corners in many interiors; that is checked first in the next session.
+
+### Built: V6k1 (2026-12-16)
+
+The kingdom stone set packed and in the rooms picker (no map plan yet; V6k2 is the Outpost, V6l the steward's rooms).
+
+- **Sheets:** `export.py` `kingdom()` packs the frozen `kingdom/*.png` as `int-kingdom-*`:
+  `interior-kingdom-16x16` (78 cells: face rows for plain 0 to 2, window, arch l/m/r, pier, pier-s;
+  flag ninths a to d; doorway, passage, eight named rim pieces, `part-cap-a` to `-c`, `rim`, `void`) and
+  14 sheets by size (lamps, windows and notice sides, boards, hang-stitch, crates and desk, display, door,
+  notice wall, mats, bench, pigeonholes, counter and runner), tall pieces on the cell foot. No `-dn-` rows
+  (no pilasters). No picture changed; the rims are the dwarf `render` on the sample, pilasters off.
+- **Picker:** a `kingdom` set, look `k` (face, `flag`), `lamp` to `dwarf-wall-lamp` (radius 2).
+- **Running bond:** new floor mix `distinct` with `floorBond: 1`. `composeRooms` shifts x by
+  `bond * (y div 3 mod 3)`, then takes the group `(x' div 3, y div 3)` and picks the block as
+  `keyframe_outpost.pick` does (hash, never the block left or the two above). Other sets are untouched.
+- **Test:** `tests/interior-kingdom.test.ts` checks the pieces and the 36 by 30 floor against
+  `tests/fixtures/kingdom-floor.json` (`kingdom/floor_fixture.py`).

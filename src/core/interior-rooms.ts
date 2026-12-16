@@ -39,9 +39,16 @@ export interface LookDef {
   floor: string;
   /**
    * `block`: a 3 by 3 block per hash, flipped across; `cell`: each cell its own ninth;
-   * `weighted`: a 3 by 3 block per the elf key frame's hash from `weights`, never flipped.
+   * `weighted`: a 3 by 3 block per the elf key frame's hash from `weights`, never flipped;
+   * `distinct`: the kingdom key frame's hash, but never the block of the block to the left or of
+   * the two above it (V6c nice 11), with the optional `floorBond`.
    */
-  floorMix: "block" | "cell" | "weighted";
+  floorMix: "block" | "cell" | "weighted" | "distinct";
+  /**
+   * `distinct` only: a running bond. Each band of 3 cell rows shifts this many cells per band step
+   * (band index mod 3), so no 48 px grid shows (the kingdom key frame, `keyframe_outpost.floor_at`).
+   */
+  floorBond?: number;
   /** The block list `weighted` picks from (a block named twice is picked twice as often). */
   weights?: string[];
   /** The first rim swatch column of this look's rim (five classes). */
@@ -83,6 +90,33 @@ export interface RoomSetDef {
   named: Record<string, [string, number, number]>;
   /** Built-in lamp pictures of the set, each to the furniture id whose `light` radius it casts (note 136 V5). */
   lamps?: Record<string, string>;
+}
+
+const distinctMemo = new WeakMap<RoomSetDef, Map<number, number>>();
+
+/** The block index of floor group (bx, by) of a `distinct` look (`keyframe_outpost.pick`). */
+function distinctPick(set: RoomSetDef, bx: number, by: number): number {
+  let memo = distinctMemo.get(set);
+  if (!memo) distinctMemo.set(set, (memo = new Map()));
+  const key = by * 4096 + bx;
+  const have = memo.get(key);
+  if (have !== undefined) return have;
+  const bad = new Set<number>();
+  if (bx > 0) bad.add(distinctPick(set, bx - 1, by));
+  if (by > 0) {
+    bad.add(distinctPick(set, bx, by - 1));
+    bad.add(distinctPick(set, bx + 1, by - 1));
+  }
+  let ok = set.blocks.map((_, i) => i).filter((i) => !bad.has(i));
+  if (ok.length === 0) ok = [0];
+  const hh =
+    (Math.imul(bx, 73856093) ^
+      Math.imul(by, 19349663) ^
+      Math.imul(bx * by, 83492791)) &
+    0xffff;
+  const v = ok[hh % ok.length]!;
+  memo.set(key, v);
+  return v;
 }
 
 export type Rect4 = [number, number, number, number];
@@ -751,6 +785,14 @@ export function composeRooms(
     }
     const look = set.looks[inf.look]!;
     const n = set.blocks.length;
+    if (look.floorMix === "distinct") {
+      const by = Math.floor(y / 3);
+      const sx = x + (by % 3) * (look.floorBond ?? 0);
+      return {
+        base: `${look.floor}-${set.blocks[distinctPick(set, Math.floor(sx / 3), by)]}-${(y % 3) * 3 + (sx % 3)}`,
+        overlays: [],
+      };
+    }
     if (look.floorMix === "weighted") {
       // the elf key frame's block per 3 by 3 group (`keyframe_healer.shell`), no flip
       const bx = Math.floor(x / 3);
