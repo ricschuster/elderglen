@@ -2736,3 +2736,37 @@ running into the north post, a latch bar and keeper at the free end, and a stipp
 drawn face on and sags one pixel in seven toward the free end so it reads as swung out of the doorway. Review
 pictures: `v6m-gate-8x.png` and `v6m-gate-game-3x.png` (a human beside it), plus the refreshed
 `v6l-steward-game.png` and key frames. No fixture change (the leaf is a built-in, not a rim cell).
+
+### Built: V6n1 (2026-12-16)
+
+The restored hall (`hall`, 48 by 25) in kingdom stone, seed and key frame only; the map is unchanged. Seed
+`art-source/interiors/kingdom/seed_hall.py` (FROZEN, refuses without `--force`) writes 24 PNGs: five hangings
+(`hang-forager`, `hang-larder`, `hang-hearth`, `banner-seat`, `banner-hall`), `rug-seat`, six `scroll-*` (one
+ribbon colour and mark per room), `plaque` (six lit marks), `tank`, `guests-board`, `ledger-stand`, `herb-stall`,
+`high-seat` and six `reward-*`. Key frame `keyframe_hall.py` writes `v6n1-hall-3x.png`, `v6n1-hall-dusk-3x.png`
+and `v6n1-set-8x.png`. Median grey: day **130** (quartiles 84 to 149), dusk **85** (45 to 93).
+
+- **Shell:** the frozen `face-*` everywhere; arches on the main room's west back wall and the corridor faces;
+  windows only on the back walls of the two north rooms (the outside's windows are on the front, which the
+  top down view does not show; the south rooms back onto the corridor). Main room and corridors: the Outpost
+  flags with the running bond and worn blots along the runner.
+- **Per room (ruling 3):** Foragers' Shelf: the `floor-rush` covering, a green hanging with a leaf, elf herb
+  shelf, Brimmer trestle and potting bench, a plant stand. Larder: `floor-slate`, an azure banner with a sheaf,
+  Brimmer cupboard and casks, the steward's crock shelves and sacks. Hearth: `floor-planks`, a red and amber
+  hanging with a flame, the dwarf `hearth-wide-lit` in the north niche, two settles, a log rack, a rush mat.
+  Last Seat: the dwarf's dressed flags (a finer cut than the hall's), two maroon and gold banners with a crown
+  seat, the `high-seat` between them, the rich `rug-seat`.
+- **Hub:** the dwarf `hearth-lit` under the plaque (the plaque overlaps the hood, as if set on the chimney
+  breast), `banner-hall` to its left, the tank right of it, the scroll, then the ledger stand and the model
+  ferry in the tank alcove; the Outpost runner turned upright from the door to the hearth; two benches on rush
+  mats; the lost and found as `crates-c`; Old Greencoat's stall at the herb stall marker.
+- **Rewards (placeholders):** a seed basket in the foragers' niche, a glass cloche (the greenhouse), a model
+  ferry, a cart wheel leaning in the Hearth, a ribbon garland beside the Guests' Board, a keystone (the bridge).
+- **Judgement calls:** three floors are the player coverings reused, not new pictures; the hearths are lit by
+  day too; every built-in stands on cells the map leaves walkable, so the map pass needs a fixtures layer.
+
+Left for the shape pass: the keystone reads as a bucket and the ferry as a small table; the elf herb shelf
+is pale and off set beside the stone; the coverings read as player floors and tile on a 48 px grid; the
+upright runner keeps its sideways light; the plaque cuts the hearth hood with a hard edge; the hangings are
+flat code fills with plain borders; the larder casks and loose shelf stand mid room; no wear on the room
+floors; the dusk pools mostly land on the walls, the floors stay dark.
