@@ -3131,3 +3131,26 @@ in palette and shade; at dusk the busy seat is the noisiest thing in the hall, n
    right edge).
 8. **Could:** keep the long-bench plank logic in mind as the reference: the side-on `bench.png` shows the right amount of grain
    (three or four seams and two knots). Match that density.
+
+### Built: V6q11 (2026-12-16)
+
+The fix round on the turned entry benches after review V6q10. `hand_v6q11.py` clears and redraws `bench-w.png` and
+`bench-b-e.png` (28 by 64) from explicit rects, strokes and pixel lists, and refuses to run twice (hash check against the V6q9
+result). `seed_bench_turned.py` and `hand_v6q9.py` stay frozen. Existing palette only. Review images `v6q11-hall-3x.png`,
+`v6q11-hall-dusk-3x.png`, `v6q11-set-8x.png`; median grey day 149, dusk 93.
+
+1. Seat grain: cross cracks, nails and the dark wear scuff gone; three planks (4, 4 and 3 px) with two long unbroken seams, the
+   middle plank a half-step lighter, two knots, one lighter wear patch, a few short fine grain runs. Density now matches `bench.png`.
+2. Bench not cabinet: the three framed panels are one plain plank rail with a lit top edge; a 2 px join shade (not the darkest
+   tone) puts the seat lower than the rail; the lip is the lightest band; the runner side outline is one step lighter, the
+   seat and rail join has no outline.
+3. Legs: 3 px north stubs, south feet standing 5 px below a thin 2 row apron, 11 px of open floor between the legs.
+4. Pad (`bench-b-e`): two long cushions (6 by 19 px, 2 px gap) on the seat, lit top left, one tuft each, dark red lower right,
+   in the `settle-2` red; none on the rail.
+5. Dusk: the seat's dusk grey is now close to the carved table top, so no palette step was dropped.
+6. Ground shadow: `keyframe_hall.py` (`turned_bench_shade`) deepens the floor 2 columns along the wall side of each bench.
+7. Rail and wall: the same function darkens one column of stone between each rail and the wall.
+8. Grain density: matched to the side-on bench (see 1).
+
+- **Weakest left:** the pieces are still tall and narrow at 28 by 64, so the north stubs read a little like posts; the wall side
+  floor shadow is faint at 3x.

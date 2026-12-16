@@ -10,8 +10,8 @@ Seat. The hub: the plaque with six marks over the hearth, the tank right of it, 
 corridor alcove; a scroll at every scroll marker; a room reward object in each room (`seed_hall.py`).
 Windows with night glass, lamps lit at dusk with the round pool, a human and a Brimmer on the game's
 ground shadow. V6q4: a seamless runner, bay lamps, solid piers, the hand placed marks (`marks-v6q6.json`).
-Writes `art-source/build/review/v6q9-hall-3x.png`, `v6q9-hall-dusk-3x.png` and
-`v6q9-set-8x.png` (not committed). The map is not changed.
+Writes `art-source/build/review/v6q11-hall-3x.png`, `v6q11-hall-dusk-3x.png` and
+`v6q11-set-8x.png` (not committed). The map is not changed.
 """
 import importlib.util
 import json
@@ -341,6 +341,30 @@ def wash2(out, pal, pools, mask, cap=None):
     out.paste(Image.fromarray(a, "RGBA"))
 
 
+def turned_bench_shade(out, pal):
+    """V6q11: a 1 px column of stone shade between each turned bench's rail and the wall (the rail outline no longer
+    fuses with the wall edge), and a ground shadow 2 px deeper along the wall side. Palette snapped, palette steps only."""
+    cols = np.array([c[:3] for c in pal if c is not None], float)
+    a = np.asarray(out).copy()
+    for name, x, row in BUILT:
+        if name not in ("bench-w", "bench-b-e"):
+            continue
+        top = (row + 1) * TS - 64
+        wx = x + (0 if name == "bench-w" else 27)  # the wall side column of the 28 wide piece
+        sgn = -1 if name == "bench-w" else 1
+        for yy in range(top + 8, top + 50):  # one column of shade, one step darker
+            if a[yy, wx, 3] and a[yy, wx, :3].sum():
+                i = np.abs(cols - a[yy, wx, :3] * 0.8).sum(-1).argmin()
+                a[yy, wx, :3] = cols[i]
+        for k in (1, 2):  # the floor shadow, two more columns along the wall side
+            for yy in range(top + 8, top + 62):
+                px_ = wx + sgn * k
+                if 0 <= px_ < a.shape[1] and a[yy, px_, 3] and a[yy, px_, :3].sum():
+                    i = np.abs(cols - a[yy, px_, :3] * 0.88).sum(-1).argmin()
+                    a[yy, px_, :3] = cols[i]
+    out.paste(Image.fromarray(a, "RGBA"))
+
+
 def compose(base, t, pal, dusk=False):
     def dim(a):
         return np.vectorize(ks.step_down)(a).astype(np.uint8) if dusk else a
@@ -405,6 +429,7 @@ def compose(base, t, pal, dusk=False):
         if dusk:
             rs.under(out, x + im.width / 2, ground, size, "dirt", 1)
         out.alpha_composite(im, (x, ground - im.height))
+    turned_bench_shade(out, pal)
     for name, x, y in LATE:
         out.alpha_composite(rgba(pic(name, t), pal), (x, y))  # the plaque's marks stay lit
     lamps = []
@@ -485,7 +510,7 @@ def set_sheet(t, pal):
     bg = Image.new("RGBA", (im.width, im.height + 10), (122, 108, 94, 255))
     bg.alpha_composite(im, (0, 10))
     big = bg.resize((bg.width * 8, bg.height * 8), Image.NEAREST)
-    ImageDraw.Draw(big).text((8, 6), "V6q9: turned benches (8x) after the hand drawn pieces, old benches at the end", fill=(235, 225, 205, 255))
+    ImageDraw.Draw(big).text((8, 6), "V6q11: turned benches (8x) after the hand drawn pieces, old benches at the end", fill=(235, 225, 205, 255))
     return big
 
 
@@ -508,12 +533,12 @@ def main():
     dusk = compose(base.copy(), t, pal, dusk=True)
     os.makedirs(REVIEW, exist_ok=True)
     kw.framed(day, "Village hall restored, kingdom stone, V6q4 key frame V6q6 (3x)").save(
-        os.path.join(REVIEW, "v6q9-hall-3x.png"))
+        os.path.join(REVIEW, "v6q11-hall-3x.png"))
     kw.framed(dusk, "Village hall restored at dusk: lamps and fires lit, night glass, V6q6 (3x)").save(
-        os.path.join(REVIEW, "v6q9-hall-dusk-3x.png"))
-    set_sheet(t, pal).save(os.path.join(REVIEW, "v6q9-set-8x.png"))
+        os.path.join(REVIEW, "v6q11-hall-dusk-3x.png"))
+    set_sheet(t, pal).save(os.path.join(REVIEW, "v6q11-set-8x.png"))
     d, n = kw.grey(day, pal), kw.grey(dusk, pal)
-    print(f"v6q9 hall: day median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f}), "
+    print(f"v6q11 hall: day median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f}), "
           f"dusk median grey {n[2]:.0f} (quartiles {n[1]:.0f} to {n[3]:.0f})")
 
 
