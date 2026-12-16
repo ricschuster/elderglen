@@ -6,7 +6,7 @@ Draws the whole `src/content/maps/outpost.json` (18 by 24, 3 row top walls) at 3
 PNGs (`seed.py`, the dwarf `render` for the rims, no pilasters), the built-ins on the `fixtures`
 layer's blocks (note 86 plan), arches on the north faces, windows on the side faces above the
 notice walls, wall lamps, a human at the counter and a Brimmer in the lobby on the game's ground
-shadow. Writes `art-source/build/review/v6d2-outpost-3x.png`, `v6d2-outpost-dusk-3x.png` and `v6d2-set-8x.png` (not committed).
+shadow. Writes `art-source/build/review/v6d3-outpost-3x.png`, `v6d3-outpost-dusk-3x.png` and `v6d3-set-8x.png` (not committed).
 """
 import importlib.util
 import json
@@ -39,7 +39,7 @@ BUILT = [("pigeonholes", 4 * TS, 4), ("pigeonholes-r", 10 * TS, 4),
          ("crates-a", 4 * TS, 7), ("crates-b", 12 * TS, 7),
          ("counter-outpost", 5 * TS, 8),
          ("notice-wall", 1 * TS, 13), ("board-news", 14 * TS - 2, 13), ("board-orders", 14 * TS + 24, 13),
-         ("notice-side", 1 * TS, 15), ("notice-side", 1 * TS, 16), ("notice-side", 1 * TS, 17),
+         ("notice-side", 1 * TS, 15), ("notice-side-b", 1 * TS, 16), ("notice-side-c", 1 * TS, 17),
          ("bench", 4 * TS, 15), ("bench", 10 * TS, 15),
          ("crates-c", 15 * TS, 15), ("display-trader", 15 * TS, 18)]
 RUGS = [("rug-runner", 6 * TS, 10 * TS), ("mat-rush", 4 * TS, 15 * TS + 8), ("mat-rush", 10 * TS, 15 * TS + 8)]
@@ -239,15 +239,15 @@ def main():
     soot(base)
     day = compose(base, tiles, pal, kf.defs())
     os.makedirs(REVIEW, exist_ok=True)
-    out = os.path.join(REVIEW, "v6d2-outpost-3x.png")
+    out = os.path.join(REVIEW, "v6d3-outpost-3x.png")
     framed(day, "Outpost post room in the kingdom stone set, V6d2 (3x)").save(out)
     dusk = compose(base, tiles, pal, kf.defs(), dusk=True)
     framed(dusk, "Outpost at dusk: lamps lit, night glass, V6d2 (3x)").save(
-        os.path.join(REVIEW, "v6d2-outpost-dusk-3x.png"))
+        os.path.join(REVIEW, "v6d3-outpost-dusk-3x.png"))
     sh = rgba(ks.sheet(tiles), pal)
     bg = Image.new("RGBA", sh.size, (122, 108, 94, 255))
     bg.alpha_composite(sh)
-    bg.resize((sh.width * 8, sh.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v6d2-set-8x.png"))
+    bg.resize((sh.width * 8, sh.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v6d3-set-8x.png"))
     med, q1, q3 = median_grey(day, pal)
     dm, dq1, dq3 = median_grey(dusk, pal)
     print(f"dusk median grey {dm:.0f} (quartiles {dq1:.0f} to {dq3:.0f})")

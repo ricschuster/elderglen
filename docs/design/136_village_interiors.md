@@ -2567,3 +2567,15 @@ soot overlays and the new dusk pool. Median grey: day **149** (quartiles 89 to 1
 The Outpost key frame (`v6d2-outpost-3x.png`, `-dusk-3x.png`) passed; the owner asked for the
 coordinator's two fixes (the plain side faces by the windows, the three identical stacked notice
 pieces) and then the steward's rooms.
+
+### Built: V6d3 (2026-12-16)
+
+Two fixes, in `art-source/interiors/kingdom/hand_v6d3.py` (run once; the PNGs are the source).
+
+- **Plain side faces:** the four plain and window faces get their block structure back: one full course
+  vertical joint per course (`stone` 1 with a lit arris, wobbling once, never a short run), one darker block,
+  one stain and two or three hand placed chips each. The arch faces and door piece were checked at 8x and kept.
+- **Notice pieces:** three different side pieces, `notice-side`, `notice-side-b` (four sheets, a folded
+  corner) and `notice-side-c` (a small parcel tag on a nail); the key frame stacks them in order, and
+  the seed's sheet name list has them.
+- The key frame writes `v6d3-outpost-3x.png` and `-dusk-3x.png` (not committed). Median grey unchanged.

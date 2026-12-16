@@ -756,7 +756,7 @@ SHEET_ROWS = [
      "corner-out-br", "doorway", "passage"],
     ["flag-a", "flag-b", "flag-c", "flag-d", "mat-rush", "rug-runner"],
     ["counter-outpost", "pigeonholes", "pigeonholes-r", "crates-a", "crates-b", "crates-c", "notice-wall", "board-news", "board-orders",
-     "notice-side"],
+     "notice-side", "notice-side-b", "notice-side-c"],
     ["bench", "display-trader", "sample-room"],
 ]
 NAMES = [n for r in SHEET_ROWS for n in r]
