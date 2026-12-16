@@ -2849,3 +2849,34 @@ is healthy. The coordinator's five points: 1 confirmed in part, 2 rejected, 3 co
 13. **Could:** the Guests' Board and its garland are dark and small against the grey stone; add a pale wood frame and a ribbon
     in the board colour so it reads at game size. No Latin letters were found in any picture, and the plaque marks are six
     distinct colours.
+
+### Built: V6n4 (2026-12-16)
+
+The fixes from review V6n3 and the hand placed marks round on the restored hall key frame. Hand script
+`art-source/interiors/kingdom/hand_v6n4.py` (run once; the PNGs are the source); `keyframe_hall.py` adjusted for
+composition and dusk. Writes `v6n4-hall-3x.png`, `v6n4-hall-dusk-3x.png`, `v6n4-set-8x.png` (not committed). Median grey:
+day **149** (quartiles 93 to 149), dusk **93** (45 to 97); the V6n2 day frame was 114, so the room floors now carry the median.
+
+- **Done, Must:** hub varied with a lectern, a pennant pole (three pennants), a ladder by the west mouth, a crate stack by the
+  east mouth and a rush mat under the stall; the door to hearth aisle is clear. The south tables are two different stone plinth
+  counters with oak tops and brass strips (a ledger and ink on one, baskets and a cloth on the other). The Last Seat has its own
+  floor: a chequer of two dressed stones with a gold inlay round it. Must 1 ruled: the figures are the game's body sprites, not
+  redrawn; the review shows the sage coat Brimmer and the red human side by side on ground shadows.
+- **Done, Should:** one smooth dusk field (strongest pool wins, no stacked discs), a flame shaped pool down the runner from the
+  main hearth, one wide pool in the Hearth room that also lights the settles and log rack; chimney breast darker with pilasters,
+  a plinth and a stepped taper (the soot dabs sit under the plaque and the hearth, so they barely show); Foragers' rush calmed
+  (no dark dips, one tone); six scrolls redrawn as wall scrolls on an oak rail with rolled ends and a mark each, 16x20; five
+  arch recesses filled (statue niche, pot, stacked bundle, jars on shelves, a bench with a blanket); the larder floor has no
+  dark streaks and is two steps lighter.
+- **Done, Could:** the second hub bench has a red pad, one settle has azure cushions, a stone step under the Last Seat reward.
+- **Skipped:** bigger rewards (a pixel scale of a quarter blurs the hand shapes; props keep their ground shadow); the second
+  planter is only mirrored (no second plant stand picture exists yet).
+- **Marks round:** `marks-v6n4.json` holds 1375 explicit pixels (chips, cracks, scuffs, a worn path door to plaque along
+  the runner, hub to each room along the corridors, soot above every lamp and the wide hearth); applied to the floors and the
+  runner in the key frame. The game needs its own placement.
+- **Weakest left:** the rush still reads as a parquet plait; the stall mat is a hard green rectangle; the pale scrolls are the
+  brightest things in each room; the dusk pool on the runner is tall; the breast's soot is mostly hidden.
+
+For the owner's look: (1) do the hub's lectern, pole, ladder and crates break the symmetry without clutter; (2) is the
+Last Seat chequer set apart enough, or too bright next to the rug; (3) are the arch recesses and the larger scrolls worth
+keeping, or should the scrolls go back to small notices.
