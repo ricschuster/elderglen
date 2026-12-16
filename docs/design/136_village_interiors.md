@@ -2704,3 +2704,26 @@ The Outpost post room in game, as the key frame `v6d3-outpost-3x.png` (no art ch
   rows 10 and 11 (the key frame's row 12 changes variant at `y div 4`, one cell).
 - **Not shown in game:** the key frame's baked wear paths on the flags and the soot streaks above the lamps
   (hand placed pixels on the composed picture), and the dusk dither pools (the game's radial light stands in).
+
+### Built: V6l (2026-12-16)
+
+The steward's rooms (`outpost-rooms`) in game, as the key frame `v6j-steward-3x.png` (no art changed).
+
+- **Picker:** a look's `face` or `floor` may name another set's pieces by full key (`int-...`, `pieceKey`), so
+  the `kingdom` set gains look `t` (Brimmer timber face, plank floor) and `p` (Brimmer plaster face, the
+  `mat-rush-steward` floor). New floor mixes: `stagger` (the key frame's sitting room seams, `floorStagger: 2`)
+  and `cover` (one 48 px picture, a ninth per cell). Built-ins and `lamps` may name full keys too; a lamp's lit
+  picture falls back to the furniture sheet's bare name. Every other plan picks as before.
+- **Plan:** `maps.outpost-rooms`: kitchen and pantry `k`, sitting room `t`, bedroom `p`, the gate doorway `t`.
+  Built-ins in the key frame's order: partition caps, sill and gate leaf, the north `face-pier`, rugs, windows
+  (columns 3, 8, 14, night glass), painting, `hang-stitch`, Brimmer wall lamps, then the Brimmer kitchen,
+  shelves, hearth, `ledger-desk` and Cuthbert's core furniture by foot row. The four wall lamps and the hat
+  peg lamp light (V5 ruling 4).
+- **Map:** (11,0) is wall (the hole over the pier); (11,3) and (11,11) are floor under the pier and cap pieces
+  (still blocked) so the pier faces carry the neighbours' top rim. Collision now blocks the two kitchen chairs
+  and the plants at (10,4) and (12,16). The desk chair (2,15) and the plant at (10,16) stay walkable: blocking
+  them makes one tile nooks. The gate stays open to walk through; the bed, doors and markers stay reachable.
+- **Test:** `steward_rims_fixture.py` writes `tests/fixtures/kingdom-steward-rims.json` (rule cells, faces,
+  floors, lamps from the key frame); the plan matches it cell by cell, every piece is in the sheets.
+- **Look:** `review_v6l.py` writes `v6l-steward-game.png`: 96.0 percent of pixels equal by day. The rest is the
+  south passage one step darker, wear, soot and prop shadows (baked), and the split plank and rush doorway.
