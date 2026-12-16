@@ -115,12 +115,14 @@ export const LAYOUTS: readonly FestivalLayout[] = Object.entries(
         props: {
           ...(r.props.table
             ? {
-                table: [
-                  r.props.table[0]!,
-                  r.props.table[1]!,
-                  r.props.table[2]!,
-                  r.props.table[3] ?? r.props.table[2]!,
-                ] as const,
+                table: (r.props.table[3] === undefined
+                  ? [r.props.table[0]!, r.props.table[1]!, r.props.table[2]!]
+                  : [
+                      r.props.table[0]!,
+                      r.props.table[1]!,
+                      r.props.table[2]!,
+                      r.props.table[3],
+                    ]) as unknown as NonNullable<FestivalPropSet["table"]>,
               }
             : {}),
           lanterns: tiles(r.props.lanterns),
