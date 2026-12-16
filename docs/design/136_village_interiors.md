@@ -3073,3 +3073,17 @@ wide at the narrowing. Review images `v6q8-hall-3x.png`, `v6q8-hall-dusk-3x.png`
 
 - **Weakest left for the shape pass:** the seat plank bands read a little like stripes; the back rail is narrow beside the seat; the
   red pad is a thin strip at 3x; the south end and legs are plain.
+
+### Built: V6q9 (2026-12-16)
+
+The shape pass and the hand draw round on the two turned entry benches. `hand_v6q9.py` redraws `bench-w.png` and `bench-b-e.png`
+(28 by 64) from explicit rectangles, stroke lists and pixel lists, and refuses to run twice (it checks the PNGs still hash to the
+V6q8 seed). `seed_bench_turned.py` stays frozen. Shape: the back rail is 7 wide with a lit top edge and an inset panel face;
+the seat edge facing the runner is a four column lip (lit edge, face, shadow under it); the south end is a seat overhang with
+an underside shade, an apron between two legs with foot flares; the north end stays a thin lit cap. The pad is now a cushion
+on each panel with rounded corners, a lit top left, a shaded lower right, a tufted button and weave marks. Hand round: the seat
+planks have broken seams, staggered plank end joints with nail heads, broken grain, knots and seat wear where people sit; the
+rail and lip carry nicks and nails. Only the existing oak, pad and gold indices. Review images `v6q9-hall-3x.png`,
+`v6q9-hall-dusk-3x.png`, `v6q9-set-8x.png`; median grey day 149, dusk 93 (unchanged).
+
+- **Weakest left:** the seat grain is busy at 3x, so the seams and the wear patch compete; the legs are plain at the hall scale.

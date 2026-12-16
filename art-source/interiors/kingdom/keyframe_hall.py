@@ -10,8 +10,8 @@ Seat. The hub: the plaque with six marks over the hearth, the tank right of it, 
 corridor alcove; a scroll at every scroll marker; a room reward object in each room (`seed_hall.py`).
 Windows with night glass, lamps lit at dusk with the round pool, a human and a Brimmer on the game's
 ground shadow. V6q4: a seamless runner, bay lamps, solid piers, the hand placed marks (`marks-v6q6.json`).
-Writes `art-source/build/review/v6q8-hall-3x.png`, `v6q8-hall-dusk-3x.png` and
-`v6q8-set-8x.png` (not committed). The map is not changed.
+Writes `art-source/build/review/v6q9-hall-3x.png`, `v6q9-hall-dusk-3x.png` and
+`v6q9-set-8x.png` (not committed). The map is not changed.
 """
 import importlib.util
 import json
@@ -485,7 +485,7 @@ def set_sheet(t, pal):
     bg = Image.new("RGBA", (im.width, im.height + 10), (122, 108, 94, 255))
     bg.alpha_composite(im, (0, 10))
     big = bg.resize((bg.width * 8, bg.height * 8), Image.NEAREST)
-    ImageDraw.Draw(big).text((8, 6), "V6q8: turned benches (8x) after the hand drawn pieces, old benches at the end", fill=(235, 225, 205, 255))
+    ImageDraw.Draw(big).text((8, 6), "V6q9: turned benches (8x) after the hand drawn pieces, old benches at the end", fill=(235, 225, 205, 255))
     return big
 
 
@@ -508,12 +508,12 @@ def main():
     dusk = compose(base.copy(), t, pal, dusk=True)
     os.makedirs(REVIEW, exist_ok=True)
     kw.framed(day, "Village hall restored, kingdom stone, V6q4 key frame V6q6 (3x)").save(
-        os.path.join(REVIEW, "v6q8-hall-3x.png"))
+        os.path.join(REVIEW, "v6q9-hall-3x.png"))
     kw.framed(dusk, "Village hall restored at dusk: lamps and fires lit, night glass, V6q6 (3x)").save(
-        os.path.join(REVIEW, "v6q8-hall-dusk-3x.png"))
-    set_sheet(t, pal).save(os.path.join(REVIEW, "v6q8-set-8x.png"))
+        os.path.join(REVIEW, "v6q9-hall-dusk-3x.png"))
+    set_sheet(t, pal).save(os.path.join(REVIEW, "v6q9-set-8x.png"))
     d, n = kw.grey(day, pal), kw.grey(dusk, pal)
-    print(f"v6q8 hall: day median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f}), "
+    print(f"v6q9 hall: day median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f}), "
           f"dusk median grey {n[2]:.0f} (quartiles {n[1]:.0f} to {n[3]:.0f})")
 
 
