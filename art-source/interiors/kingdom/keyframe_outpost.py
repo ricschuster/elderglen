@@ -1,4 +1,4 @@
-"""V6a (note 136, V6): the Outpost post room key frame in the kingdom stone set.
+"""V6a, V6b1 (note 136, V6): the Outpost post room key frame in the kingdom stone set.
 
     python3 art-source/interiors/kingdom/keyframe_outpost.py
 
@@ -6,7 +6,7 @@ Draws the whole `src/content/maps/outpost.json` (18 by 24, 3 row top walls) at 3
 PNGs (`seed.py`, the dwarf `render` for the rims, no pilasters), the built-ins on the `fixtures`
 layer's blocks (note 86 plan), arches on the north faces, windows on the side faces above the
 notice walls, wall lamps, a human at the counter and a Brimmer in the lobby on the game's ground
-shadow. Writes `art-source/build/review/v6a-outpost-3x.png` and `v6a-set-8x.png` (not committed).
+shadow. Writes `art-source/build/review/v6b1-outpost-3x.png` and `v6b1-set-8x.png` (not committed).
 """
 import importlib.util
 import json
@@ -31,7 +31,7 @@ MAP = os.path.join(ROOT, "src", "content", "maps", "outpost.json")
 REVIEW = os.path.join(ROOT, "art-source", "build", "review")
 Z = 3
 WALL, DOOR_GID = 7, 9
-ARCHES = {4: "l", 5: "r", 12: "l", 13: "r"}  # north faces: a tall arched recess pair left and right of the door
+ARCHES = {4: "l", 5: "m", 6: "r", 11: "l", 12: "m", 13: "r"}  # north faces: a tall 48 px arched recess each side of the door
 
 # built-ins: picture, pixel x, foot row (the cell row the foot stands on)
 BUILT = [("pigeonholes", 4 * TS, 4), ("pigeonholes", 10 * TS, 4),
@@ -66,7 +66,9 @@ def shell(g, w, h, tiles):
         return "face-plain-%d" % ((x * 5 + y // 4) % 3)
 
     def floor_at(x, y):
-        bx, by = x // 3, y // 3
+        by = y // 3
+        x = x + by % 3  # a running bond: each band of tiles shifts one cell, so no 48 px grid shows
+        bx = x // 3
         hh = (bx * 73856093 ^ by * 19349663 ^ (bx * by * 83492791)) & 0xFFFF
         b = tiles["flag-" + "abcd"[hh % 4]]
         return b[(y % 3) * TS:(y % 3 + 1) * TS, (x % 3) * TS:(x % 3 + 1) * TS]
@@ -76,6 +78,23 @@ def shell(g, w, h, tiles):
 
 def rgba(a, pal):
     return Image.fromarray(px.to_rgba(a, pal), "RGBA")
+
+
+SAGE = {(71, 10, 39): "k0", (107, 15, 43): "k1", (148, 27, 47): "k1", (189, 45, 50): "k2", (224, 96, 76): "k3"}
+
+
+def sage_coat(pal):
+    """The Brimmer in a sage coat, hair-short (not the curls, which add a head's worth of height):
+    shorter than the human by the body and the hair, step for step as V5c item 8."""
+    sh = np.asarray(kf.person("halfling-m", ["shirt"])).copy()
+    for rgb, tok in SAGE.items():
+        m = (sh[..., :3] == rgb).all(-1) & (sh[..., 3] > 0)
+        sh[m, :3] = pal[px.TOKEN_INDEX[tok]][:3]
+    out = kf.person("halfling-m", ["hair-short-back", "body", "eyes", "trousers"])
+    out.alpha_composite(Image.fromarray(sh, "RGBA"))
+    for layer in ("boots", "hair-short-front"):
+        out.alpha_composite(kf.person("halfling-m", [layer]))
+    return out
 
 
 def compose(base, tiles, pal, fdefs):
@@ -89,8 +108,7 @@ def compose(base, tiles, pal, fdefs):
     stand = [(rgba(tiles[n], pal), x, (row + 1) * TS, True) for n, x, row in BUILT]
     human = kf.person("human-m", ["hair-short-back", "body", "eyes", "trousers", "shirt", "boots",
                                   "hair-short-front"])
-    brim = kf.person("halfling-m", ["hair-curls-short-back", "body", "eyes", "trousers", "shirt", "boots",
-                                    "hair-curls-short-front"])
+    brim = sage_coat(pal)
     stand.append((human, 7 * TS, 10 * TS - 2, False))  # a caller at the counter
     stand.append((brim, 8 * TS + 4, 17 * TS - 2, False))  # a Brimmer in the lobby, for the scale
     for im, x, ground, prop in sorted(stand, key=lambda t: t[2]):
@@ -98,7 +116,10 @@ def compose(base, tiles, pal, fdefs):
         rs.under(out, x + im.width / 2, ground, size, "dirt", 1)
         out.alpha_composite(im, (x, ground - im.height))
     for tx, top in LAMPS:
-        out.alpha_composite(rgba(tiles["lamp"], pal), (tx * TS, top * TS + 14))
+        lim = rgba(tiles["lamp"], pal)
+        if tx >= 9:
+            lim = lim.transpose(Image.FLIP_LEFT_RIGHT)  # the arm points away from the door either side
+        out.alpha_composite(lim, (tx * TS, top * TS + 14))
     return out
 
 
@@ -126,12 +147,12 @@ def main():
     base, _ = shell(g, w, h, tiles)
     day = compose(base, tiles, pal, kf.defs())
     os.makedirs(REVIEW, exist_ok=True)
-    out = os.path.join(REVIEW, "v6a-outpost-3x.png")
-    framed(day, "Outpost post room in the kingdom stone set, V6a (3x)").save(out)
+    out = os.path.join(REVIEW, "v6b1-outpost-3x.png")
+    framed(day, "Outpost post room in the kingdom stone set, V6b1 (3x)").save(out)
     sh = rgba(ks.sheet(tiles), pal)
     bg = Image.new("RGBA", sh.size, (122, 108, 94, 255))
     bg.alpha_composite(sh)
-    bg.resize((sh.width * 8, sh.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v6a-set-8x.png"))
+    bg.resize((sh.width * 8, sh.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v6b1-set-8x.png"))
     med, q1, q3 = median_grey(day, pal)
     print(f"keyframe {os.path.relpath(out, ROOT)}: {len(BUILT)} built-ins, {len(WALLP)} windows, "
           f"{len(LAMPS)} lamps; median grey {med:.0f} (quartiles {q1:.0f} to {q3:.0f})")

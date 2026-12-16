@@ -2383,3 +2383,36 @@ hall (restored key frame first, then ruined), each in game as sheet and plan, th
   flags repeat on a 48 px grid and the polish dither is mechanical. The reused window and lamp are
   dwarf looks; the lamps stand on the stone as small glass tubes. The bench reads thin and the
   runner is busy; the notice boards are plain squares.
+
+### Built: V6b1 (2026-12-16)
+
+- **Process:** `seed.py` ran once more (`--force`) for the whole-rule changes below, then
+  `FROZEN = True`: the shell PNGs are the source now. The built-ins are still seeded (V6b2).
+- **Faces:** `face-plain-0` to `-2`, `face-window` are darker warm grey rough blocks (`stone` 2 and
+  3) in three courses with joints that never line up between courses, a ragged lit arris, nibbled
+  corners, pitted hollows, a few stains and cracks (no brick regularity). `face-window` is now plain.
+- **Arches:** one 48 px arch cut in three (`face-arch-l`, `-m`, `-r`; the old `-r` is the right
+  third): springing mid face, crown just under the oak plate, a dressed voussoir ring in alternate
+  tones with radial joints, a deep shaded inside (lit left reveal, dark head and back, a sill).
+  The key frame sets one at tiles 4 to 6 and 11 to 13. The pigeonholes (V6b2) still hide the lower
+  face, so only the head and the spring show above them.
+- **Windows and lamps:** `window`, `window-night` are kingdom ones: a round headed rough stone
+  surround, a deep reveal, an iron upright and two cross bars; night glass `azure` 0 and 1.
+  `lamp`, `lamp-lit` are a wrought iron wall lamp (riveted plate, scrolled arm, brace, a caged
+  lantern with horn panes; lit: a warm flame and a dithered glow). The key frame flips the lamps
+  right of the door so the arm points away from it.
+- **Flags:** four layouts, each with a 32 by 32 slab in a different place; wobbly joints, nibbled
+  corners, ragged arrises, a hand placed worn hollow on big slabs, no regular dither. The key frame
+  shifts each band of 3 cell rows by one cell (a running bond) so no 48 px grid shows; the game
+  floor lookup must do the same.
+- **Runner:** a plain road runner: a tan weft field, a sage woven border, a cream line, cream
+  fringe, a few worn threads. `mat-rush` unchanged.
+- **Key frame:** the Brimmer is in a sage coat (as V5c) with `hair-short`, not the curls; the
+  sprite is 3 px shorter than the human (the art's own body height), not a full head. Median grey of
+  the day frame: **134** (quartiles 84 to 153). Images (not committed):
+  `art-source/build/review/v6b1-outpost-3x.png`, `v6b1-set-8x.png`.
+- **Judgement calls:** the chip and stain rules are seeded, not hand placed; the lantern horn is
+  tan, not glass.
+- **For V6b2 (built-ins):** the counter, pigeonholes, crates, boards, bench and trader display are
+  still the V6a seeds; pigeonholes hide most of the arch; the bench reads thin; the boards are plain
+  squares; the lit lamp is not yet drawn in the key frame.

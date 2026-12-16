@@ -4,12 +4,12 @@
     python3 art-source/interiors/kingdom/seed.py --force    # reseed every PNG (loses hand work)
     python3 art-source/interiors/kingdom/seed.py --sheet    # rebuild set-sheet.png from the PNGs
 
-FROZEN = False: a shape pass (V6b) follows. Rulings 1 and 2 (owner, 2026-12-16), on the human set's
+FROZEN = True: a shape pass (V6b) follows. Rulings 1 and 2 (owner, 2026-12-16), on the human set's
 system (note 133: 16 by 48 face strips, 3 row top walls, the rim rule, 48 by 48 floor blocks):
 
 - **Faces** (16x48): `face-plain-0` to `-2`: the outside's rough big weathered blocks in three
   irregular courses (joints that do not line up, chipped corners, mixed tones) under an oak plate
-  along the top. `face-arch-l`, `-r` (one 32 px arch cut in two): a tall round-arched recess with a
+  along the top. `face-arch-l`, `-r` (48 px, cut in three: -l, -m, -r): a tall round-arched recess with a
   dressed ring. `face-window`: a plain face with pale dressed quoins for the window to sit on.
   `door-rooms` (32x48): the internal top wall door to the steward's rooms, oak leaves in an arch.
   No pilasters: the arches are the rhythm.
@@ -34,7 +34,7 @@ import sys
 
 import numpy as np
 
-FROZEN = False
+FROZEN = True
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
@@ -50,6 +50,10 @@ TS, R = ds.TS, ds.R
 I, step_down, lit, box = ds.I, ds.step_down, ds.lit, ds.box
 O, O1, VOID = ds.O, ds.O1, ds.VOID
 K, Lw, Wo, Sd, Au, Am, Cl, Az, Gl, Cr = ds.K, ds.Lw, ds.Wo, ds.Sd, ds.Au, ds.Am, ds.Cl, ds.Az, ds.Gl, ds.Cr
+
+
+def Sg(s):
+    return I("sage", s)  # the runner field
 
 
 def Th(s):
@@ -79,60 +83,100 @@ def oak_plate(a):
     return a
 
 
-def blocks(w, seed_, joint_p=0.7):
-    """w by 48: three courses of big rough blocks under the oak plate (rows 14 to 47). Joints are
-    irregular and do not line up between courses; blocks are mostly one tone with a few darker and
-    lighter ones; edges are chipped."""
+COURSES = ((14, 24), (25, 36), (37, 46))  # irregular heights; bed joints at the second number
+
+
+def _put(a, y, x, v):
+    if 0 <= y < a.shape[0] and 0 <= x < a.shape[1]:
+        a[y, x] = v
+
+
+def blocks(w, seed_):
+    """w by 48: three courses of big rough, weathered blocks under the oak plate (rows 14 to 47), the
+    outside's kingdom stone carried in. Joints are irregular and never line up between courses;
+    blocks are darker warm grey with a ragged lit arris, hand placed chips, stains and hollows."""
     rng = np.random.default_rng(seed_)
-    a = np.full((48, w), K(3), np.uint8)
-    for y0, y1 in ((14, 24), (25, 35), (36, 46)):  # body rows y0..y1 - 1, bed joint at y1
-        xs, x = [0], int(rng.integers(8, 22))
-        while x < w:
-            xs.append(x)
-            x += int(rng.integers(14, 34))
+    a = np.full((48, w), K(2), np.uint8)
+    prev = []
+    for y0, y1 in COURSES:
+        xs, x = [0], int(rng.integers(4, 22))
+        while x < w - 5:
+            while any(abs(x - v) < 7 for v in prev) and x < w - 5:
+                x += 3
+            if x < w - 5:
+                xs.append(x)
+            x += int(rng.integers(20, 42))
+        prev = xs[1:]
         xs.append(w)
-        wob = 0
         for i in range(len(xs) - 1):
             x0, x1 = xs[i], xs[i + 1]
-            tone = K(3) if rng.random() < 0.6 else (K(2) if rng.random() < 0.55 else K(4))
+            r = rng.random()
+            tone = K(3) if r < 0.38 else K(2)
             a[y0:y1, x0:x1] = tone
-            for x in range(x0, x1):  # a lit top arris, ragged, and a shaded foot
-                if rng.random() < 0.75:
+            for x in range(x0, x1):  # a ragged lit top arris, a shaded foot
+                if rng.random() < 0.7:
                     a[y0, x] = lit(tone)
-                a[y1 - 1, x] = step_down(tone)
-            for _ in range(max(2, (x1 - x0) // 4)):  # tooling specks and weathering
+                    if rng.random() < 0.18:
+                        _put(a, y0 + 1, x, lit(tone))
+                a[y1 - 1, x] = step_down(tone) if rng.random() < 0.85 else tone
+            for _ in range(max(2, (x1 - x0) * (y1 - y0) // 110)):  # tooling and weathering specks
                 yy, xx = int(rng.integers(y0 + 1, y1 - 1)), int(rng.integers(x0, x1))
-                a[yy, xx] = step_down(tone) if rng.random() < 0.6 else lit(tone)
-            if i and x0 < w:  # a wobbly vertical joint, a chip at each end
-                jx = x0
+                a[yy, xx] = step_down(tone) if rng.random() < 0.65 else lit(tone)
+            if x1 - x0 > 14 and rng.random() < 0.25:  # a darker weathered patch, dithered
+                px0, py0 = int(rng.integers(x0 + 2, max(x0 + 3, x1 - 9))), int(rng.integers(y0 + 2, y1 - 5))
+                for yy in range(py0, py0 + int(rng.integers(3, 5))):
+                    for xx in range(px0, px0 + int(rng.integers(5, 9))):
+                        if (xx + yy) % 2 == 0 and xx < x1 - 1:
+                            a[yy, xx] = step_down(tone)
+            if rng.random() < 0.3 and x1 - x0 > 10:  # a stain streak running down from the top
+                sx, ln = int(rng.integers(x0 + 3, x1 - 3)), int(rng.integers(4, 9))
+                for k in range(ln):
+                    _put(a, y0 + 1 + k, sx, step_down(tone))
+                    if k % 2 == 0 and k < ln - 2:
+                        _put(a, y0 + 1 + k, sx + 1, step_down(tone))
+            if rng.random() < 0.4 and x1 - x0 > 8:  # a pitted hollow
+                hx, hy = int(rng.integers(x0 + 3, x1 - 4)), int(rng.integers(y0 + 3, y1 - 3))
+                for dx, dy in ((0, 0), (1, 0), (2, 0), (0, 1), (1, 1)):
+                    _put(a, hy + dy, hx + dx, K(1))
+                _put(a, hy + 2, hx + 1, lit(tone))
+                _put(a, hy + 1, hx + 2, lit(tone))
+            if i:  # the wobbly vertical joint
+                wob, jx = 0, x0
                 for y in range(y0, y1):
-                    wob = max(-1, min(1, wob + int(rng.integers(-1, 2)) if rng.random() < 0.3 else wob))
-                    if 0 <= jx + wob < w:
-                        a[y, jx + wob] = K(1)
-                a[y0, min(w - 1, jx + 1)] = K(1)
-                a[y1 - 1, max(0, jx - 1)] = K(1)
-            if rng.random() < 0.3 and x1 - x0 > 12:  # a crack
-                cx, cy = int(rng.integers(x0 + 3, x1 - 3)), y0 + 2
-                for _ in range(int(rng.integers(3, 6))):
-                    a[cy, cx] = K(1)
+                    if rng.random() < 0.28:
+                        wob = max(-1, min(1, wob + int(rng.integers(-1, 2))))
+                    _put(a, y, jx + wob, K(1))
+                    if rng.random() < 0.55:
+                        _put(a, y, jx + wob + 1, lit(tone))  # the lit edge of the block to the right
+                if rng.random() < 0.5:
+                    _put(a, y0 + int(rng.integers(0, 3)), jx - 1, K(1))
+            # chips: nibbled corners that show the joint shade, and a pale scar where it broke
+            if rng.random() < 0.5:
+                cw, ch = int(rng.integers(1, 4)), int(rng.integers(1, 3))
+                a[y0:y0 + ch, x1 - 1 - cw:x1 - 1] = K(1)
+            if rng.random() < 0.4:
+                cw = int(rng.integers(1, 3))
+                a[y1 - 2:y1 - 1, x0 + 1:x0 + 1 + cw + 1] = K(1)
+                _put(a, y1 - 3, x0 + 2, lit(lit(tone)))
+            if rng.random() < 0.15 and x1 - x0 > 12:  # a crack
+                cx, cy = int(rng.integers(x0 + 4, x1 - 4)), y0 + 2
+                for _ in range(int(rng.integers(3, 7))):
+                    _put(a, cy, cx, K(1))
                     cy += 1
-                    cx += int(rng.integers(-1, 2))
-        a[y1, :] = K(1)  # the bed joint
+                    if rng.random() < 0.5:
+                        cx += int(rng.integers(-1, 2))
+        for x in range(w):  # the bed joint, worn gaps
+            a[y1, x] = K(1) if rng.random() > 0.18 else K(2)
         for x in range(w):
-            if rng.random() < 0.2:
-                a[y1, x] = K(2)  # worn gaps in the joint
+            if rng.random() < 0.1:
+                _put(a, y1 + 1, x, lit(K(2)))
     a[47] = O1
     return a
 
 
 def face(kind):
     seed_ = {"plain-0": 21, "plain-1": 33, "plain-2": 47, "window": 58}[kind]
-    a = blocks(16, seed_)
-    if kind == "window":  # pale dressed quoins either side of where the window sits
-        a[14:46, 0] = Lw(4)
-        a[14:46, 15] = K(4)
-        a[14, :] = Lw(4)
-    return oak_plate(a)
+    return oak_plate(blocks(16, seed_))
 
 
 def arch_masks(w, h, cx, spring, rad, bottom, ring):
@@ -150,35 +194,47 @@ def arch_masks(w, h, cx, spring, rad, bottom, ring):
     return inner, outer & ~inner
 
 
-def voussoirs(a, ring_m, cx, spring):
+def voussoirs(a, ring_m, cx, spring, seed_=5):
+    """The dressed ring: stones of alternate tone with radial joints in the head, courses in the jambs."""
+    rng = np.random.default_rng(seed_)
     ys, xs = np.nonzero(ring_m)
     for y, x in zip(ys, xs):
         if y < spring:
             ang = np.arctan2(spring - y, x - cx)
-            a[y, x] = Lw(4) if int(ang * 7 / np.pi * 2) % 2 else Lw(5)
-            if abs((ang * 7 / np.pi * 2) % 1.0) < 0.12:
+            seg = ang * 9 / np.pi
+            a[y, x] = K(4) if int(seg) % 2 else Lw(3)
+            if seg - int(seg) < 0.17:
                 a[y, x] = K(2)  # a radial joint
         else:
-            a[y, x] = Lw(4) if (y // 6) % 2 else Lw(5)
+            a[y, x] = K(4) if (y // 6) % 2 else Lw(3)
             if y % 6 == 0:
                 a[y, x] = K(2)
+        if rng.random() < 0.05:
+            a[y, x] = K(2)  # a worn stone
 
 
 def arch_face():
-    """32x48: the plain stone with a tall round-arched recess (cut in two strips by the caller)."""
-    a = blocks(32, 77)
-    inner, ring_m = arch_masks(32, 48, 15.5, 29, 10, 43, 3)
-    voussoirs(a, ring_m, 15.5, 29)
+    """48x48: the rough stone with a tall round-arched recess, springing at mid face, crown just under
+    the oak plate, a dressed voussoir ring, a deep shaded inside (cut in three strips by the caller)."""
+    a = blocks(48, 77)
+    cx, spring, rad, ring = 23.5, 31, 12, 3
+    inner, ring_m = arch_masks(48, 48, cx, spring, rad, 43, ring)
+    back, _ = arch_masks(48, 48, cx, spring, rad - 3, 43, 0)
+    voussoirs(a, ring_m, cx, spring)
+    yy, xx = np.mgrid[0:48, 0:48]
     a[inner] = K(1)
-    ys, xs = np.nonzero(inner)
-    for y, x in zip(ys, xs):  # the recess: a lit left reveal, a dark head, a paler lower back
-        a[y, x] = K(1) if (x < 14 or y < 30) else K(2)
-        if x - 6 < 2 and y >= 29:
-            a[y, x] = K(3)
-        if y > 38:
-            a[y, x] = K(2)
-    a[44, 4:28] = K(4)  # the sill step
-    a[45, 4:28] = K(2)
+    wall = inner & back
+    a[wall] = K(0)
+    dark = inner & ~back  # the reveal: the left jamb is lit, the head and right jamb in shade
+    a[dark & (xx < cx) & (yy >= spring - 4)] = K(3)
+    a[dark & (xx < cx) & (yy >= spring - 4) & (xx > cx - rad)] = K(2)
+    for y in range(34, 44):  # the back wall comes up out of the dark towards the floor
+        for x in range(48):
+            if wall[y, x] and y > 40:
+                a[y, x] = K(1)
+    a[43:45, 11:37] = K(4)  # the sill step
+    a[44, 11:37] = K(2)
+    a[45, 11:37] = K(1)
     return oak_plate(a)
 
 
@@ -206,22 +262,42 @@ def door_rooms():
 
 # ---------------------------------------------------------------- floors
 
-LAYOUTS = [
-    [(0, 0, 32, 32), (32, 0, 16, 22), (32, 22, 16, 26), (0, 32, 22, 16), (22, 32, 10, 16)],
-    [(0, 0, 16, 48), (16, 0, 32, 16), (16, 16, 32, 32)],
-    [(0, 0, 30, 22), (30, 0, 18, 30), (0, 22, 30, 26), (30, 30, 18, 18)],
-    [(0, 0, 48, 14), (0, 14, 26, 34), (26, 14, 22, 20), (26, 34, 22, 14)],
+LAYOUTS = [  # each has one big slab (32 by 32) in a different place, and the rest irregular
+    [(0, 0, 32, 32), (32, 0, 16, 20), (32, 20, 16, 28), (0, 32, 20, 16), (20, 32, 12, 16)],
+    [(16, 16, 32, 32), (0, 0, 22, 16), (22, 0, 26, 16), (0, 16, 16, 20), (0, 36, 16, 12)],
+    [(16, 0, 32, 32), (0, 0, 16, 26), (0, 26, 16, 22), (16, 32, 18, 16), (34, 32, 14, 16)],
+    [(0, 16, 32, 32), (0, 0, 30, 16), (30, 0, 18, 16), (32, 16, 16, 32)],
 ]
 
 
+def hollow(a, rng, x0, y0, w, h, body):
+    """A worn hollow: an irregular dish, shaded on its upper left rim, lit on its lower right."""
+    if w < 17 or h < 15:
+        return
+    cx, cy = int(rng.integers(x0 + 8, x0 + w - 8)), int(rng.integers(y0 + 7, y0 + h - 7))
+    rx, ry = int(rng.integers(6, 10)), int(rng.integers(3, 5))
+    ph = rng.random(6) * 0.5
+    m = np.zeros(a.shape, bool)
+    for y in range(cy - ry - 1, cy + ry + 2):
+        for x in range(cx - rx - 1, cx + rx + 2):
+            ang = np.arctan2((y - cy) / ry, (x - cx) / rx)
+            lim = 1.0 + 0.35 * (np.sin(ang * 3 + ph[0] * 6) * ph[1])
+            if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2) < lim and x0 + 1 < x < x0 + w - 2 and y0 + 1 < y < y0 + h - 2:
+                m[y, x] = True
+    for y, x in zip(*np.nonzero(m)):
+        if (not m[y - 1, x] or not m[y, x - 1]) and rng.random() < 0.6:
+            a[y, x] = step_down(body)
+        elif (not m[y + 1, x] or not m[y, x + 1]) and rng.random() < 0.6:
+            a[y, x] = lit(body)
+
+
 def flags(seed_, layout):
-    """48x48 of big worn flags in an irregular layout: wobbly joints, chipped corners, worn polish,
-    tooling specks, a few cracks. One slab is up to 2 by 2 cells."""
+    """48x48 of big worn flags in an irregular layout: wobbly joints, nibbled corners, a ragged lit arris,
+    hand placed hollows, specks, cracks. No regular dither."""
     rng = np.random.default_rng(seed_)
     a = np.zeros((48, 48), np.uint8)
     for (x0, y0, w, h) in layout:
-        body = Wo(4) if rng.random() < 0.45 else Wo(3)
-        a[y0:y0 + h, x0:x0 + w] = body
+        a[y0:y0 + h, x0:x0 + w] = Wo(4) if rng.random() < 0.4 else Wo(3)
     cover = np.zeros((48, 48), int)
     for (x0, y0, w, h) in layout:
         cover[y0:y0 + h, x0:x0 + w] += 1
@@ -229,21 +305,16 @@ def flags(seed_, layout):
     for (x0, y0, w, h) in layout:
         body = a[y0 + h // 2, x0 + w // 2]
         for x in range(x0, x0 + w - 1):  # lit top arris (ragged)
-            if rng.random() < 0.8:
+            if rng.random() < 0.7:
                 a[y0, x] = lit(body)
         for y in range(y0, y0 + h - 1):
-            if rng.random() < 0.8:
+            if rng.random() < 0.7:
                 a[y, x0] = lit(body)
-        for _ in range(w * h // 40):  # specks
+        for _ in range(w * h // 60):  # specks
             yy, xx = int(rng.integers(y0 + 2, y0 + h - 2)), int(rng.integers(x0 + 2, x0 + w - 2))
             a[yy, xx] = step_down(body) if rng.random() < 0.6 else lit(body)
-        for _ in range(int(rng.integers(1, 3))):  # worn polish: a dithered pale patch
-            cx, cy = int(rng.integers(x0 + 4, x0 + w - 4)), int(rng.integers(y0 + 4, y0 + h - 4))
-            for yy in range(cy - 3, cy + 4):
-                for xx in range(cx - 5, cx + 6):
-                    if x0 + 1 < xx < x0 + w - 2 and y0 + 1 < yy < y0 + h - 2 and (xx + yy) % 2 == 0 and \
-                            ((xx - cx) / 5.0) ** 2 + ((yy - cy) / 3.0) ** 2 < 1:
-                        a[yy, xx] = lit(body)
+        if w * h >= 400 and rng.random() < 0.6:
+            hollow(a, rng, x0, y0, w, h, body)
         if rng.random() < 0.3:  # a crack
             cx, cy = x0 + 3, int(rng.integers(y0 + 3, y0 + h - 3))
             for _ in range(int(rng.integers(6, 14))):
@@ -263,8 +334,9 @@ def flags(seed_, layout):
             jy = y0 + h - 1 + (wob if y0 + h < 48 else 0)
             a[jy, x] = Wo(2)
         for cx, cy in ((x0, y0), (x0 + w - 2, y0), (x0, y0 + h - 2), (x0 + w - 2, y0 + h - 2)):
-            if rng.random() < 0.5:
-                a[cy, cx] = Wo(2)  # a chipped corner
+            if rng.random() < 0.6:  # a nibbled corner
+                nw, nh = int(rng.integers(1, 4)), int(rng.integers(1, 3))
+                a[cy:cy + nh, cx:cx + nw] = Wo(2)
     return a
 
 
@@ -282,30 +354,29 @@ def passage():
 
 
 def runner(w=96, h=32, seed_=5):
-    """A woven road runner: a deep red field, cream and gold stripes along the length, a dark
-    binding, fringe on the short ends, two tone weft rows with a few dropped threads."""
+    """A plain road-folk runner: a muted sage field with a fine two tone weft, a simple woven
+    border (a dark binding, a thatch stripe, a thin cream line), cream fringe, a few worn threads."""
     rng = np.random.default_rng(seed_)
     a = np.zeros((h, w), np.uint8)
     for y in range(h):
         for x in range(w):
             e = min(y, h - 1 - y)
             if x < 2 or x >= w - 2:  # the fringe
-                a[y, x] = Cr(3) if (y % 2) == 0 and rng.random() < 0.9 else 0
+                a[y, x] = Cr(3) if (y % 2) == 0 and rng.random() < 0.9 and 1 <= y < h - 1 else 0
                 continue
             if e == 0:
-                a[y, x] = O1
+                a[y, x] = Bk(1)
             elif e == 1:
-                a[y, x] = Cl(0)
+                a[y, x] = Bk(3)
             elif e in (3, 4):
-                a[y, x] = Au(2) if e == 3 else Au(1)
-            elif e in (6, 7):
-                a[y, x] = Cr(3) if e == 6 else Cr(2)
+                a[y, x] = Sg(3) if (x // 3 + e) % 2 or e == 3 else Sg(2)  # a woven stripe
+            elif e == 6:
+                a[y, x] = Cr(2)
             else:
-                a[y, x] = Cl(2) if (y + x // 6) % 2 else Cl(1)
-                if rng.random() < 0.06:
-                    a[y, x] = Cl(1) if a[y, x] == Cl(2) else Cl(2)
-                if h // 2 - 1 <= y <= h // 2 and x % 12 in (4, 5, 6):
-                    a[y, x] = Au(2)  # a row of gold dashes down the middle
+                a[y, x] = Bk(4) if (y + x // 4) % 2 else Th(4)
+    for _ in range(14):  # a few worn threads and a scuff
+        yy, xx = int(rng.integers(8, h - 8)), int(rng.integers(6, w - 6))
+        a[yy, xx:xx + int(rng.integers(2, 5))] = Bk(3) if rng.random() < 0.6 else Bk(5)
     return a
 
 
@@ -330,11 +401,104 @@ def mat():
 
 
 def window(night):
-    return ds.window(night)
+    """16x32: a tall round headed window in a rough dressed stone surround (jamb quoins, a voussoir
+    head), a deep shaded reveal and simple iron glazing bars; night glass is `azure` 0 and 1."""
+    a = np.zeros((32, 16), np.uint8)
+    yy, xx = np.mgrid[0:32, 0:16]
+
+    def shape(r, cy):
+        dx = np.abs(xx - 7.5)
+        return np.where(yy >= cy, (dx <= r) & (yy <= 29), np.hypot(dx, yy - cy) <= r)
+
+    outer = shape(8.0, 7.5)
+    inner = shape(5.0, 8.5) & (yy >= 3) & (yy <= 26)
+    glass = shape(3.5, 9.0) & (yy >= 5) & (yy <= 25)
+    a[outer] = K(1)  # the outline
+    pad = np.pad(outer, 1)
+    sur = outer & pad[:-2, 1:-1] & pad[2:, 1:-1] & pad[1:-1, :-2] & pad[1:-1, 2:]
+    for y, x in zip(*np.nonzero(sur)):
+        ang = np.arctan2(7.5 - y, x - 7.5)
+        if y < 8:
+            seg = ang * 6 / np.pi
+            a[y, x] = K(4) if int(seg) % 2 else K(3)
+            if seg - int(seg) < 0.2:
+                a[y, x] = K(2)
+        else:
+            a[y, x] = (K(4) if x < 8 else K(3)) if (y // 5) % 2 else (K(3) if x < 8 else K(2))  # quoins
+            if y % 5 == 0:
+                a[y, x] = K(2)
+    a[inner] = K(0)  # the deep reveal
+    a[inner & (xx == 3) & (yy >= 9)] = K(2)  # the lit left reveal
+    a[glass] = K(0)
+    for y, x in zip(*np.nonzero(glass)):
+        if night:
+            a[y, x] = Az(1) if (x + y) % 5 else Az(0)
+        else:
+            a[y, x] = Gl(3) if (x < 8 and (x + y) % 6 != 0) else (Gl(2) if x < 8 else Gl(1))
+    for y, x in zip(*np.nonzero(glass)):  # iron glazing bars: one upright, two cross bars
+        if x in (7, 8):
+            a[y, x] = K(0)
+        if y in (13, 19):
+            a[y, x] = K(0)
+    a[27, 0:16] = K(1)
+    a[28, 1:15] = K(4)  # the sill, a stone slab
+    a[29, 1:15] = K(2)
+    a[30, 2:14] = K(1)
+    a[31:, :] = 0
+    return a
 
 
 def lamp(on):
-    return ds.lamp(on)
+    """16x24: a wrought iron wall lamp hung on the stone: a riveted plate, a scrolled arm with a brace,
+    a lantern cage (cap, four posts, horn panes, foot); lit: a warm flame and a dithered glow."""
+    a = np.zeros((24, 16), np.uint8)
+    a[3:13, 2:5] = K(1)  # the wall plate and its rivets
+    a[3:13, 2] = K(0)
+    a[3, 2:5] = K(0)
+    a[12, 2:5] = K(0)
+    a[5, 3], a[10, 3] = K(3), K(3)
+    a[6, 5:11] = K(0)  # the arm
+    a[5, 6:10:2] = K(2)
+    a[5, 10], a[5, 11] = K(0), K(0)  # the scroll curl
+    a[6, 11] = K(0)
+    a[7, 11] = K(0)
+    for k, (y, x) in enumerate(((10, 5), (9, 6), (8, 7))):  # the brace
+        a[y, x] = K(1)
+    a[8, 8] = K(0)
+    a[7, 11] = K(0)  # the hanging ring
+    a[8, 9:14] = K(1)  # the cap
+    a[8, 10:13] = K(2)
+    a[9, 8:15] = K(0)
+    a[9, 11] = K(1)
+    for y in range(10, 18):  # the cage: posts and horn panes
+        a[y, 8], a[y, 14] = K(0), K(0)
+        a[y, 9:14] = (Am(4) if y < 14 else Au(4)) if on else (Th(5) if y < 14 else Th(4))
+        a[y, 9] = (Am(3) if on else Th(6))
+        a[y, 13] = Am(3) if on else Th(3)
+    a[13, 8:15] = K(0)  # the middle band
+    a[18, 8:15] = K(0)  # the foot
+    a[19, 9:14] = K(1)
+    a[20, 11] = K(0)
+    if on:
+        a[10:17, 10:13] = Au(4)  # the flame, a bright core
+        a[11:16, 11] = I("bloom", 2)
+        a[10, 11] = I("bloom", 1)
+        a[12:15, 11] = Cr(4)
+        for y in range(24):  # a dithered glow on the stone round it
+            for x in range(16):
+                if a[y, x] == 0:
+                    d = (x - 11) ** 2 + ((y - 13) * 0.9) ** 2
+                    if d < 14 and (x + y) % 2 == 0:
+                        a[y, x] = Au(3)
+                    elif d < 32 and (x + y) % 2 == 0:
+                        a[y, x] = Am(3)
+                    elif d < 56 and x % 2 == 0 and y % 2 == 0:
+                        a[y, x] = Am(2)
+    else:
+        a[11:13, 10:12] = Cr(4)  # a glint on the horn
+        a[15, 11] = K(1)  # a dark wick
+    return a
+
 
 
 # ---------------------------------------------------------------- built-ins
@@ -561,7 +725,7 @@ def seed_tiles(rims=True):
     for f in ("plain-0", "plain-1", "plain-2", "window"):
         t["face-" + f] = face(f)
     af = arch_face()
-    t["face-arch-l"], t["face-arch-r"] = af[:, :16].copy(), af[:, 16:].copy()
+    t["face-arch-l"], t["face-arch-m"], t["face-arch-r"] = af[:, :16].copy(), af[:, 16:32].copy(), af[:, 32:].copy()
     t["door-rooms"] = door_rooms()
     for i, n in enumerate("abcd"):
         t["flag-" + n] = flags(60 + i, LAYOUTS[i])
@@ -585,7 +749,7 @@ def seed_tiles(rims=True):
 
 
 SHEET_ROWS = [
-    ["face-plain-0", "face-plain-1", "face-plain-2", "face-window", "face-arch-l", "face-arch-r", "door-rooms",
+    ["face-plain-0", "face-plain-1", "face-plain-2", "face-window", "face-arch-l", "face-arch-m", "face-arch-r", "door-rooms",
      "window", "window-night", "lamp", "lamp-lit"],
     ["cap-top", "cap-left", "cap-right", "cap-bottom", "corner-out-tl", "corner-out-tr", "corner-out-bl",
      "corner-out-br", "doorway", "passage"],
