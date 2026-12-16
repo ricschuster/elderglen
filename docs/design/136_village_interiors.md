@@ -2579,3 +2579,17 @@ Two fixes, in `art-source/interiors/kingdom/hand_v6d3.py` (run once; the PNGs ar
   corner) and `notice-side-c` (a small parcel tag on a nail); the key frame stacks them in order, and
   the seed's sheet name list has them.
 - The key frame writes `v6d3-outpost-3x.png` and `-dusk-3x.png` (not committed). Median grey unchanged.
+
+### Built: V6f (2026-12-16)
+
+The steward's rooms (`outpost-rooms`, 19 by 21) as a Brimmer home in stone (ruling 4), key frame only; the
+map is unchanged. Seed `art-source/interiors/kingdom/seed_steward.py` (FROZEN, refuses without `--force`):
+`face-pier` (plaster face, the kingdom oak plate and an oak post, where a plaster partition meets the north
+stone wall), `ledger-desk` (chalk ticks, no letters), `crock-shelf-a`, `-b`, `sack-stack` (undyed). Key frame
+`keyframe_steward.py` writes `v6f-steward-3x.png`, `v6f-steward-dusk-3x.png`, `v6f-set-8x.png`: stone outer
+walls and worn flags in kitchen, pantry and passages; Brimmer timber face and plank floor in the sitting room;
+plaster face and a rush mat floor in Cuthbert's bedroom; one cell partitions drawn as oak topped timber;
+Brimmer kitchen, hearth (inglenook), shelves, core furniture; built-in lamps lit at dusk with the round glow.
+Left for the shape pass: the sack stack still reads close to crates; the partition tops and the stone to
+plaster seam at the north wall pier are code fills, not hand drawn; the bedroom window sits on an inner
+wall (no outside there); the bedroom door cell (11, 13) shows flags, no door leaf; no wear marks on the flags.
