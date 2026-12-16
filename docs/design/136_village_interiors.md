@@ -2593,3 +2593,15 @@ Brimmer kitchen, hearth (inglenook), shelves, core furniture; built-in lamps lit
 Left for the shape pass: the sack stack still reads close to crates; the partition tops and the stone to
 plaster seam at the north wall pier are code fills, not hand drawn; the bedroom window sits on an inner
 wall (no outside there); the bedroom door cell (11, 13) shows flags, no door leaf; no wear marks on the flags.
+
+### Built: V6g (2026-12-16)
+
+The hand shape pass on the steward's rooms key frame (`hand_v6g.py`, run once; the PNGs are the source).
+
+- **Partition:** the column 11 partition is real pieces: `part-cap-a/b/c` (oak plate, lit edge, post joints at the
+  door jambs and ends), `part-sill` (a doorway threshold), `part-leaf` (a low half gate leaf, open, the bedroom is
+  gated). Wall rows 8 to 10 show the plaster pier face; the north pier (`face-pier`) has stone course toothing.
+- **Hanging:** the bedroom window on the inner wall is a framed embroidered panel (`hang-stitch`, no letters).
+- **Sacks:** `sack-stack` redrawn as soft undyed sacks (wool ramp, tied necks, slumped tops, fold shadows).
+- **Wear:** hand placed scuffs and a worn path on the flags, soot specks by the range. Plank floor seams stagger.
+- Key frame writes `v6g-steward-3x.png`, `-dusk-3x.png`, `v6g-set-8x.png` (not committed). Weakest: the gate leaf is tiny.

@@ -1,4 +1,4 @@
-"""V6f (note 136, V6 ruling 4): the Outpost steward's rooms key frame, a Brimmer home in stone.
+"""V6f, V6g (note 136, V6 ruling 4): the Outpost steward's rooms key frame, a Brimmer home in stone.
 
     python3 art-source/interiors/kingdom/keyframe_steward.py
 
@@ -8,8 +8,8 @@ faces on the inner partitions with a plaster pier where one meets the stone (`se
 Brimmer plank and rush floors in the sitting room and bedroom, built-ins on the `fixtures` blocks
 (Brimmer kitchen, pantry, hearth, the ledger desk), Brimmer core furniture, windows with night glass,
 built-in lamps that light up at dusk (round dithered glow), and a human and a Brimmer on the game's
-ground shadow. Writes `art-source/build/review/v6f-steward-3x.png`, `v6f-steward-dusk-3x.png` and
-`v6f-set-8x.png` (not committed).
+ground shadow. Writes `art-source/build/review/v6g-steward-3x.png`, `v6g-steward-dusk-3x.png` and
+`v6g-set-8x.png` (not committed).
 """
 import importlib.util
 import json
@@ -37,6 +37,7 @@ def _load(name, rel):
 ks = ko.ks
 bs = _load("bseed", os.path.join("..", "brimmer", "seed.py"))
 st = _load("sseed", "seed_steward.py")
+PARTS = ("part-cap-a", "part-cap-b", "part-cap-c", "part-sill", "part-leaf", "hang-stitch")
 px, TS = ks.px, ks.TS
 
 MAP = os.path.join(ROOT, "src", "content", "maps", "outpost-rooms.json")
@@ -77,7 +78,7 @@ FURN = [("brimmer", "round-table", 2, 5), ("brimmer", "burrow-chair", 1, 5), ("b
 FURN = [f for f in FURN if not (f[1] == "favour-shelf")]
 # wall pieces: style, id, tile x, face bottom row, lift px
 WALLP = [("kingdom", "window", 3, 2, 16), ("kingdom", "window", 8, 2, 16), ("kingdom", "window", 14, 2, 16),
-         ("brimmer", "ledger-painting", 4, 10, 14), ("brimmer", "timber-window-0", 15, 10, 14),
+         ("brimmer", "ledger-painting", 4, 10, 14), ("steward", "hang-stitch", 15.5, 10, 14),
          ("brimmer", "brimmer-wall-lamp", 6, 2, 14), ("brimmer", "brimmer-wall-lamp", 12, 2, 14),
          ("brimmer", "brimmer-wall-lamp", 9, 10, 14), ("brimmer", "brimmer-wall-lamp", 12, 10, 14)]
 
@@ -93,10 +94,40 @@ def tiles_all():
     t = dict(bs.load())
     t.update(ks.load())
     t.update(st.load())
+    for n in PARTS:
+        t[n] = px.read_indexed(os.path.join(HERE, n + ".png"))
     for n, _, _ in BUILT:  # Brimmer built-ins the set sheet does not list: read their PNGs as they are
         if n not in t:
             t[n] = px.read_indexed(os.path.join(ROOT, "art-source", "interiors", "brimmer", n + ".png"))
+    t["face-pier-s"] = pier_south(t)
     return t
+
+
+def pier_south(tiles):
+    """The pier where the partition runs into the Brimmer wall: the Brimmer plaster top, the oak plate and post."""
+    a = tiles["bface-plain-0"].copy()
+    a[7:, 5:11] = tiles["face-pier"][7:, 5:11]
+    a[7:14, :] = tiles["face-pier"][7:14, :]
+    return a
+
+
+# hand placed wear on the flags and soot by the oven (bitmaps at explicit pixel x, y, flag tones only)
+WEAR = [("p", 84, 276), ("q", 92, 290), ("p", 86, 262), ("q", 90, 154), ("p", 84, 140), ("q", 92, 128), ("p", 86, 116),
+        ("q", 92, 102), ("p", 82, 88), ("s", 36, 68), ("t", 72, 70), ("s", 118, 67), ("t", 134, 70), ("s", 196, 68),
+        ("t", 224, 71), ("s", 248, 100), ("t", 216, 98), ("s", 104, 104)]
+SOOT = [(83, 66), (84, 66), (85, 67), (90, 67), (91, 66), (87, 69), (94, 68), (82, 70), (95, 71)]
+
+
+def wear(base):
+    for name, x0, y0 in WEAR:
+        for dy, row in enumerate(ko.BLOTS[name]):
+            for dx, c in enumerate(row):
+                y, x = y0 + dy, x0 + dx
+                if c == "x" and base[y, x] in (ko.K3, ko.K4):
+                    base[y, x] = ko.CR2
+    for x, y in SOOT:
+        if base[y, x] in (ko.K3, ko.K4):
+            base[y, x] = ko.K2
 
 
 def shell(g, w, h, tiles):
@@ -111,8 +142,8 @@ def shell(g, w, h, tiles):
             if x in WINDOWS:
                 return "face-window"
             return "face-plain-%d" % ((x * 5) % 3)
-        if x == 11:  # where the plaster pier meets the north wall
-            return "face-pier"
+        if x == 11:  # where the plaster pier meets the north wall; below, the pier in the Brimmer wall
+            return "face-pier" if fy == 3 else "face-pier-s"
         if fy == 11 and inr(SIT, x, 11):
             return "tface-post" if x in (4, 7, 10) else "tface-plain-%d" % (x % 2)
         if fy == 11 and inr(BED, x, 11):
@@ -123,8 +154,12 @@ def shell(g, w, h, tiles):
         if inr(SIT, x, y):
             hh = (x // 3 * 73856093 ^ y // 3 * 19349663) & 0xFFFF
             b = tiles["plank-" + "abcd"[hh % 4]]
+            x = x + (y // 3) * 2 + hh % 3  # stagger the seams and nail pairs from block to block
         elif inr(BED, x, y):
             b = cov
+        elif x == 11 and y in (13, 14):  # the doorway: plank floor on the sitting side, rush on the bedroom side
+            pl, rs_ = tiles["plank-a"], cov
+            return np.concatenate([pl[(y % 3) * TS:(y % 3 + 1) * TS, 0:8], rs_[(y % 3) * TS:(y % 3 + 1) * TS, 8:16]], 1)
         else:
             by = y // 3
             xx = x + by % 3
@@ -134,19 +169,22 @@ def shell(g, w, h, tiles):
 
     door = {(5, 19)}
     out, pils = ks.render(grid, face_at, floor_at, tiles, door)
-    # a one cell partition between two rooms: the stone render leaves a rim and a void slot; it is drawn
-    # as the top of a Brimmer timber partition (oak cap, dark outline), so it reads as a wall not a slit
-    for y in range(h):
-        for x in range(1, w - 1):
-            if grid[y][x] == "W" and ((grid[y][x - 1] == "F" and grid[y][x + 1] == "F") or (x == 11 and 8 <= y <= 10)):
-                cell = out[y * TS:(y + 1) * TS, x * TS:(x + 1) * TS]
-                cell[:] = ks.Sd(3)
-                cell[:, 0:2] = ks.Sd(2)
-                cell[:, TS - 2:] = ks.Sd(2)
-                cell[:, 2] = ks.Sd(4)
-                cell[:, 7:9] = ks.Sd(4)
-                cell[:, 0] = ks.O
-                cell[:, TS - 1] = ks.O
+    # the partition at column 11 (note 136, V6g): hand drawn oak caps with post joints, a doorway sill
+    # and a low gate leaf (the bedroom is gated, note 86); the wall rows 8 to 10 keep the plaster pier face
+    def paste(y, x, pic, solid=True):
+        hh, ww = pic.shape
+        reg = out[y:y + hh, x:x + ww]
+        m = np.ones(pic.shape, bool) if solid else pic != 0
+        reg[m] = pic[m]
+
+    for y, k in ((6, "b"), (7, "a"), (11, "c"), (12, "a"), (15, "a"), (16, "b")):
+        paste(y * TS, 11 * TS, tiles["part-cap-" + k])
+    paste(TS, 11 * TS, tiles["face-pier"])  # the north pier: plaster meeting the stone wall (rows 1 to 3)
+    out[8 * TS:8 * TS + 7, 11 * TS:12 * TS] = out[8 * TS:8 * TS + 7, 12 * TS:13 * TS]  # the wall top as its neighbour
+    paste(8 * TS + 7, 11 * TS, tiles["face-pier-s"][7:])  # the pier's plaster face in the wall rows 8 to 10
+    paste(13 * TS, 11 * TS, tiles["part-sill"], solid=False)
+    paste(13 * TS + 1, 12 * TS, tiles["part-leaf"], solid=False)
+    wear(out)
     return out, pils
 
 
@@ -202,7 +240,9 @@ def compose(base, tiles, pal, fdefs, dusk=False):
             if on:
                 glow.append((x + im.width / 2, (ty + fh) * TS - im.height + 10))
     for style, fid, tx, row, lift in WALLP:
-        if style == "kingdom":
+        if style == "steward":
+            im = rgba(dim(tiles[fid]), pal)
+        elif style == "kingdom":
             im = rgba(tiles[fid + ("-night" if dusk else "")], pal)
         elif "window" in fid:
             im = fpic(style, fid + ("-0-night" if dusk else "-0") if not fid.endswith("-0") else
@@ -212,7 +252,7 @@ def compose(base, tiles, pal, fdefs, dusk=False):
             im = fpic(style, fid + ("-0-lit" if on else "-0"), pal, None if on else dim)
             if on:
                 glow.append((tx * TS + 8, (row + 1) * TS - im.height - lift + 12))
-        out.alpha_composite(im, (tx * TS, (row + 1) * TS - im.height - lift))
+        out.alpha_composite(im, (int(tx * TS), (row + 1) * TS - im.height - lift))
     human = kf.person("human-m", ["hair-side-part-back", "body", "eyes", "trousers", "shirt", "boots",
                                   "hair-side-part-front"])
     brim = ko.sage_coat(pal)
@@ -247,12 +287,12 @@ def main():
     base, _ = shell(g, w, h, tiles)
     day = compose(base.copy(), tiles, pal, kf.defs())
     os.makedirs(REVIEW, exist_ok=True)
-    framed(day, "Outpost steward's rooms: a Brimmer home in kingdom stone, V6f (3x)").save(
-        os.path.join(REVIEW, "v6f-steward-3x.png"))
+    framed(day, "Outpost steward's rooms: a Brimmer home in kingdom stone, V6g (3x)").save(
+        os.path.join(REVIEW, "v6g-steward-3x.png"))
     dusk = compose(base.copy(), tiles, pal, kf.defs(), dusk=True)
-    framed(dusk, "Steward's rooms at dusk: lamps lit, night glass, V6f (3x)").save(
-        os.path.join(REVIEW, "v6f-steward-dusk-3x.png"))
-    sheet = [[tiles[n] for n in ("face-pier", "ledger-desk", "crock-shelf-a", "crock-shelf-b", "sack-stack")]]
+    framed(dusk, "Steward's rooms at dusk: lamps lit, night glass, V6g (3x)").save(
+        os.path.join(REVIEW, "v6g-steward-dusk-3x.png"))
+    sheet = [[tiles[n] for n in ("face-pier", "face-pier-s", "ledger-desk", "crock-shelf-a", "crock-shelf-b", "sack-stack", "part-cap-a", "part-cap-b", "part-cap-c", "part-sill", "part-leaf", "hang-stitch")]]
     wd = sum(t.shape[1] + 2 for t in sheet[0]) + 2
     sh = np.zeros((52, wd), np.uint8)
     x = 2
@@ -262,7 +302,7 @@ def main():
     im = rgba(sh, pal)
     bg = Image.new("RGBA", im.size, (122, 108, 94, 255))
     bg.alpha_composite(im)
-    bg.resize((im.width * 8, im.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v6f-set-8x.png"))
+    bg.resize((im.width * 8, im.height * 8), Image.NEAREST).save(os.path.join(REVIEW, "v6g-set-8x.png"))
     print("v6f key frames written to art-source/build/review")
 
 
