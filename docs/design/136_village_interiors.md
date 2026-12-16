@@ -2307,3 +2307,41 @@ The library in game, in the dwarf set (rulings 1 to 4 and the V5d2 art unchanged
   stay reachable, no narrow aisle.
 - **Look:** `art-source/build/review/v5e-library-game.png`. Judgement calls: lamps lit by day indoors
   (built-in lamp rule); chairs at half tiles beside tables stay walk through.
+
+## V6: kingdom stone, the Outpost and the hall (owner rulings 2026-12-16)
+
+The kingdom stone set covers the Outpost post room (`outpost`, 18 by 24), the steward's rooms
+(`outpost-rooms`, 19 by 21) and the hall (`hall`, 48 by 25; note 40). The outsides (note 126) are
+rough, weathered, irregular big blocks with tall round arches, a hipped slate roof and road-folk
+doors (58 px at the hall, 46 at the Outpost, 25 for a Brimmer door). Stardew was checked in the saved
+pictures (`Adventurer's_Guild_Interior.png`, `Restored_community_centre.png`): wood wainscot with
+wallpaper or boards above, plank floors, stone only in an attic or the boiler room, and every
+restored Community Center side room in its own wallpaper and floor.
+
+1. **Walls: rough stone with arches.** The outside's big irregular weathered blocks carried
+   inside, a tall round-arched recess every few columns, an oak plate along the top. Large in scale
+   against a Brimmer. Considered: a stone base with limewashed plaster above; wood panels
+   (Stardew).
+2. **Floor: big worn flags.** Large worn flagstones everywhere, bigger and less exact than the
+   library's dwarf flags, with woven runners and rush mats where people sit or wait. Considered:
+   flags with oak boards in the lived-in rooms; planks with a floor per side room (Stardew).
+3. **Hall rooms: stone, own floor and hangings.** The kingdom stone shell runs through the hall;
+   each restored room gets its own floor and wall hangings (banner colour, tapestry) for its use,
+   plus its built-ins, so each restoration reads as a new room in one building. Considered: an own
+   covering per room (Stardew); one look with built-ins only.
+4. **The steward's rooms: a Brimmer home in stone.** Kingdom stone outer walls, Brimmer timber and
+   plaster partitions inside, Cuthbert's Brimmer core set (note 130). A small home fitted into a
+   building too big for him. Considered: the station shell with a covering in his bedroom only
+   (Stardew, Pierre's); the full burrow look (ruling 3).
+
+Still by the general rulings: 3 row top walls (note 133), windows where the outside shows them with
+night pictures (section W), built-in lamps light up (V5 ruling 4), the hall's ruined and restored
+layers on one footprint (note 40 decisions 3 and 6). Claude's call, open to the owner's look: a
+ruined room is dim with vines, holes, cobwebs and bare walls (note 40), and where the outside's roof
+has fallen a shaft of daylight comes through.
+
+Packages, split as the V4e and V5e lesson says (about 100k each): **V6a** references and the seed
+of the shell and the Outpost built-ins (counter, pigeonholes, notice walls, the news board) with the
+Outpost key frame; **V6b** shape pass; **V6c** independent review; **V6d** fixes and the hand draw
+round; the owner's look (a human and a Brimmer, ground shadows). Then the steward's rooms, then the
+hall (restored key frame first, then ruined), each in game as sheet and plan, then picker.
