@@ -2307,3 +2307,361 @@ The library in game, in the dwarf set (rulings 1 to 4 and the V5d2 art unchanged
   stay reachable, no narrow aisle.
 - **Look:** `art-source/build/review/v5e-library-game.png`. Judgement calls: lamps lit by day indoors
   (built-in lamp rule); chairs at half tiles beside tables stay walk through.
+
+## V6: kingdom stone, the Outpost and the hall (owner rulings 2026-12-16)
+
+The kingdom stone set covers the Outpost post room (`outpost`, 18 by 24), the steward's rooms
+(`outpost-rooms`, 19 by 21) and the hall (`hall`, 48 by 25; note 40). The outsides (note 126) are
+rough, weathered, irregular big blocks with tall round arches, a hipped slate roof and road-folk
+doors (58 px at the hall, 46 at the Outpost, 25 for a Brimmer door). Stardew was checked in the saved
+pictures (`Adventurer's_Guild_Interior.png`, `Restored_community_centre.png`): wood wainscot with
+wallpaper or boards above, plank floors, stone only in an attic or the boiler room, and every
+restored Community Center side room in its own wallpaper and floor.
+
+1. **Walls: rough stone with arches.** The outside's big irregular weathered blocks carried
+   inside, a tall round-arched recess every few columns, an oak plate along the top. Large in scale
+   against a Brimmer. Considered: a stone base with limewashed plaster above; wood panels
+   (Stardew).
+2. **Floor: big worn flags.** Large worn flagstones everywhere, bigger and less exact than the
+   library's dwarf flags, with woven runners and rush mats where people sit or wait. Considered:
+   flags with oak boards in the lived-in rooms; planks with a floor per side room (Stardew).
+3. **Hall rooms: stone, own floor and hangings.** The kingdom stone shell runs through the hall;
+   each restored room gets its own floor and wall hangings (banner colour, tapestry) for its use,
+   plus its built-ins, so each restoration reads as a new room in one building. Considered: an own
+   covering per room (Stardew); one look with built-ins only.
+4. **The steward's rooms: a Brimmer home in stone.** Kingdom stone outer walls, Brimmer timber and
+   plaster partitions inside, Cuthbert's Brimmer core set (note 130). A small home fitted into a
+   building too big for him. Considered: the station shell with a covering in his bedroom only
+   (Stardew, Pierre's); the full burrow look (ruling 3).
+
+Still by the general rulings: 3 row top walls (note 133), windows where the outside shows them with
+night pictures (section W), built-in lamps light up (V5 ruling 4), the hall's ruined and restored
+layers on one footprint (note 40 decisions 3 and 6). Claude's call, open to the owner's look: a
+ruined room is dim with vines, holes, cobwebs and bare walls (note 40), and where the outside's roof
+has fallen a shaft of daylight comes through.
+
+Packages, split as the V4e and V5e lesson says (about 100k each): **V6a** references and the seed
+of the shell and the Outpost built-ins (counter, pigeonholes, notice walls, the news board) with the
+Outpost key frame; **V6b** shape pass; **V6c** independent review; **V6d** fixes and the hand draw
+round; the owner's look (a human and a Brimmer, ground shadows). Then the steward's rooms, then the
+hall (restored key frame first, then ruined), each in game as sheet and plan, then picker.
+
+### Built: V6a (2026-12-16)
+
+- **Files:** `art-source/interiors/kingdom/seed.py` (FROZEN = False; V6b follows) writes 38 PNGs and
+  `set-sheet.png` into `art-source/interiors/kingdom/` (no overwrite without `--force`);
+  `keyframe_outpost.py` draws the whole `outpost.json` (18 by 24) and writes
+  `art-source/build/review/v6a-outpost-3x.png` and `v6a-set-8x.png` (not committed).
+- **Shell:** `face-plain-0` to `-2`: three courses of big rough blocks with irregular, wobbly joints
+  that do not line up, mixed tones, chips and cracks, under an oak plate (lip, lit board, nails).
+  `face-arch-l`, `-r` are one 32 px tall round-arched recess cut in two (voussoir ring, pale
+  lit reveal, sill), used in pairs on the north faces; `face-window` has pale quoins; `door-rooms`
+  (32x48) is the internal top wall door in an arch with oak leaves and iron straps. No pilasters
+  (the arches are the rhythm). Rims and corners come from the dwarf `render` with the pilaster rule off.
+- **Floors:** `flag-a` to `-d`: four irregular layouts of big slabs (one is 2 by 2 cells, others
+  1 by 3 and 2 by 1.5), wobbly joints, chipped corners, dithered worn polish, cracks. `rug-runner`
+  (96x32, the 6 by 2 runner cells: red field, cream and gold stripes, fringe) and `mat-rush` (64x24,
+  herringbone `thatch`) under each bench. `doorway`, `passage`.
+- **Windows:** `window`, `window-night` are the dwarf's round headed window reused (the outside has
+  two small plain ones); one on each side face (tiles 2 and 15) above the notice walls.
+- **Lamps:** `lamp`, `lamp-lit` reuse the dwarf brass lamp; four hang on the stone beside the door
+  and by the windows; the lit picture is for V5 ruling 4.
+- **Built-ins:** `counter-outpost` (96x32: scale, bell, ledger, parcel), `pigeonholes` (64x32, two),
+  `crates-a`, `-b` (32x32), `notice-wall` (48x32), `board-news` and `board-orders` (24x32, side by
+  side, note 57), `notice-side` (16x32, three on the west wall), `bench` (64x28, two),
+  `display-trader` (32x40). No hearth: no fixtures block fits one.
+- **Palette:** the outside's ramps only: `stone` and `limewash` for walls and arches, `wool` for flags,
+  `siding` for oak (as the dwarf set), `gold`, `cloth`, `cream`, `thatch`, `bark`. Median grey of the
+  day key frame (lit pixels, the void left out): **134**, quartiles 84 to 169 (V5a was 130).
+- **Judgement calls:** the arches stand on the north faces beside the door; the pigeonholes (32 tall)
+  leave the arch heads showing. Windows sit on the side faces because the north faces are mostly
+  covered. A human stands at the counter, a Brimmer in the lobby (the default red coat), both on the
+  ground shadow.
+- **For the shape pass:** the plain faces read as pale regular bricks with dash like cracks; make the
+  blocks bigger, rougher and darker with hand placed chips. The recess is small and its inner shade
+  is flat; give it depth and a taller head. `face-window` is dark and odd beside the others. The
+  flags repeat on a 48 px grid and the polish dither is mechanical. The reused window and lamp are
+  dwarf looks; the lamps stand on the stone as small glass tubes. The bench reads thin and the
+  runner is busy; the notice boards are plain squares.
+
+### Built: V6b1 (2026-12-16)
+
+- **Process:** `seed.py` ran once more (`--force`) for the whole-rule changes below, then
+  `FROZEN = True`: the shell PNGs are the source now. The built-ins are still seeded (V6b2).
+- **Faces:** `face-plain-0` to `-2`, `face-window` are darker warm grey rough blocks (`stone` 2 and
+  3) in three courses with joints that never line up between courses, a ragged lit arris, nibbled
+  corners, pitted hollows, a few stains and cracks (no brick regularity). `face-window` is now plain.
+- **Arches:** one 48 px arch cut in three (`face-arch-l`, `-m`, `-r`; the old `-r` is the right
+  third): springing mid face, crown just under the oak plate, a dressed voussoir ring in alternate
+  tones with radial joints, a deep shaded inside (lit left reveal, dark head and back, a sill).
+  The key frame sets one at tiles 4 to 6 and 11 to 13. The pigeonholes (V6b2) still hide the lower
+  face, so only the head and the spring show above them.
+- **Windows and lamps:** `window`, `window-night` are kingdom ones: a round headed rough stone
+  surround, a deep reveal, an iron upright and two cross bars; night glass `azure` 0 and 1.
+  `lamp`, `lamp-lit` are a wrought iron wall lamp (riveted plate, scrolled arm, brace, a caged
+  lantern with horn panes; lit: a warm flame and a dithered glow). The key frame flips the lamps
+  right of the door so the arm points away from it.
+- **Flags:** four layouts, each with a 32 by 32 slab in a different place; wobbly joints, nibbled
+  corners, ragged arrises, a hand placed worn hollow on big slabs, no regular dither. The key frame
+  shifts each band of 3 cell rows by one cell (a running bond) so no 48 px grid shows; the game
+  floor lookup must do the same.
+- **Runner:** a plain road runner: a tan weft field, a sage woven border, a cream line, cream
+  fringe, a few worn threads. `mat-rush` unchanged.
+- **Key frame:** the Brimmer is in a sage coat (as V5c) with `hair-short`, not the curls; the
+  sprite is 3 px shorter than the human (the art's own body height), not a full head. Median grey of
+  the day frame: **134** (quartiles 84 to 153). Images (not committed):
+  `art-source/build/review/v6b1-outpost-3x.png`, `v6b1-set-8x.png`.
+- **Judgement calls:** the chip and stain rules are seeded, not hand placed; the lantern horn is
+  tan, not glass.
+- **For V6b2 (built-ins):** the counter, pigeonholes, crates, boards, bench and trader display are
+  still the V6a seeds; pigeonholes hide most of the arch; the bench reads thin; the boards are plain
+  squares; the lit lamp is not yet drawn in the key frame.
+
+### Built: V6b2 (2026-12-16)
+
+- **Process:** a one-off hand script, `art-source/interiors/kingdom/hand_v6b2.py` (run once, kept for
+  the record), redrew the built-ins by hand placed pieces; the PNGs are the source now (the seed
+  refuses to overwrite them). One look at the key frame and the set, no fix round.
+- **Arches:** `pigeonholes` (64x48, the right one is `pigeonholes-r`, its mirror) is a case set inside
+  the arch opening: its top steps along the arch head with the dark recess showing around it, so
+  the voussoir ring frames it from crown to jamb. A boss on the head, 3 by 4 cubbies (the top row
+  only in the middle). The stone beside the arch carries a low parcel shelf.
+- **Counter:** heavy oak slab (overhang, grain, lit edge) on rough stone piers and a stone plinth,
+  iron strapped oak planks between; a scale, brass bell, open ledger, quill pot, two parcels.
+- **Benches:** heavy oak settles: solid ends with finials, a high back of three raised panels, a deep
+  seat and apron.
+- **Boards:** news has a shingled hood, a weathered oak frame, a broadsheet and sheets of other
+  sizes; orders has a darker frame, a carved gold header and four sealed slips. The notice walls pin
+  sheets of mixed size and tone on a random, not a grid, placement.
+- **Crates:** `crates-a` (a sack, a crate with a rope and a label, a sealed parcel), `-b` (a
+  stencilled crate, a roped crate, a sack, a letter box). **Trader display:** a chalk slate of seven
+  days with the market day underlined in gold, goods on a cloth table.
+- **Flags:** the worn hollows keep their seed draws but lose the outline: a few darker flecks and a
+  lit lower rim only (nothing else in the flags moved).
+- **Dusk:** `keyframe_outpost.py` also writes a dusk variant (one ramp step down, `lamp-lit`, `window-night`).
+- **Median grey** of the day key frame: **134** (quartiles 89 to 149). Images (not committed):
+  `v6b2-outpost-3x.png`, `v6b2-outpost-dusk-3x.png`, `v6b2-set-8x.png` in `art-source/build/review/`.
+- **For V6c (independent review):** the sacks and parcels share one brown and repeat; the counter
+  base is busy with straps at 3x and the ledger is small; the chalk slate is hard to read as days;
+  the dusk glow of the lamps does not light the stone near it; the second case is a mirror;
+  the notice walls are random, not hand composed.
+
+### Review: V6c (2026-12-16)
+
+Read the three V6b2 pictures (day and dusk at 3x, rooms cropped; the counter and the east wall
+pieces at 12x) against the four V6 rulings, the dwarf library (`v5d2-library-3x.png`), the elf healer
+(`v4d2-healer-3x.png`) and the outside (`outpost.png` at 4x). Review only, nothing edited. Measured
+on the non void pixels (grey over 30): day median **132**, quartiles 96 to 146, 24 percent above 150
+and 24 percent below 90; dusk median **100**, quartiles 51 to 122, 3 percent above 150, 42 percent
+below 90. For comparison the library is 112 (74 to 132) and the healer 147 (98 to 166).
+
+**Verdict: the best balanced of the three sets, readable and its own; weak where it should be
+heavy, and the mirrored and repeated props show.** The value split is sound (flags mid, pieces
+dark oak and maroon, arches and lamps bright), the arched pigeonholes, counter, settles, boards,
+lamps and windows all read at 3x, and it is clearly not the dwarf (no brass, no carved band, no
+pilasters) nor the elf (grown cream) nor Brimmer timber. Two rulings are only half met: the big
+rough stone is visible only in two thin 3 row strips, and the Outpost has no hearth or warm
+fitting, so the room is cool grey. Scale of the arches is right (a head above a person).
+
+1. **Must: the flags carry a grey mauve cast and one tone.** About 60 percent of the picture is
+   flag at about 130 to 150, pale slabs mixed with darker ones, and at dusk it stays the same
+   dull mauve plane. Warm it (move `wool` flags toward `siding` or `thatch` tan, a step less
+   violet) and add a rare dark slab or two so the floor does not read as one wash. Keep the lit
+   arrises. The runner (tan with a sage border) and the rush mats are close to the flag value;
+   darken the runner field one step or give it the cloth red of the outside's banner so it reads
+   as a woven runner and not a brown panel.
+2. **Must: crate and parcel clusters are one picture three times.** Left of the counter, right of
+   the counter and by the east boards are the same stack (sack, strapped crate, sealed parcel,
+   same brown, same label chip), mirrored or shifted. Draw two more groups with other colours
+   (grey sacking, a pale deal crate, a barrel, a coil of rope) and place them off the pattern;
+   the counter-top parcel can stay.
+3. **Must: the dusk lamps do not light anything.** The lit lamp is a bright cage but the stone,
+   floor and boards beside it are the day values one step down. That is the V5c finding (point 5)
+   again. Check at L1 that a pool exists; for the picture, add a 3 px warm gold wash on the wall
+   face and the board next to each lamp so the frame shows the intent.
+4. **Should: the big rough stone barely shows.** The outside is pale, neat coursed blocks, and the
+   inside strips are darker and rougher but only three rows tall and half covered by the arches,
+   pigeonholes and boards. Keep the arches, but let the side wall faces (tiles 2 and 15) show more
+   block (move one notice wall off them) and lift the face value slightly toward the outside so
+   the two read as one building (face body about 125 against the flags about 140).
+5. **Should: the trader's slate reads as a rack of ticks, not days.** Seven white tabs over seven
+   short bars; at 3x it looks like a coat rack. Draw seven day letters or seven different short
+   chalk marks (tally, dot, cross), a taller gold underline for market day, and a heavier frame.
+6. **Should: the orders board is four identical slips.** The four sealed slips (white, maroon
+   corner) are one picture. Vary size, tone and seal (one folded, one red wax, one wrapped in
+   string) and give the carved gold header a visible word shape.
+7. **Should: the Brimmer and the human look alike.** Same hair, face and build; the Brimmer is only
+   3 px shorter, and both are the same red family. At 3x the scale test does not show. Make the
+   Brimmer visibly smaller in the review (a head shorter, as the Brimmer reviews showed) and keep
+   its coat sage or azure; give the human a different hair colour.
+8. **Should: the counter front is busy.** Four straps over small planks read as a grille at 3x
+   and the two plank locks look like holes. Reduce to two straps, wider planks, one lock.
+9. **Nice: the second pigeonhole case is a mirror and the shelves beside it are copies.** Change
+   the stock (different cubby fill, a skipped cubby) and swap one parcel shelf for a drawer unit.
+10. **Nice: the east pair, the 24 px news board and the orders board, touch with no gap and share
+    a maroon outline.** Leave 2 px between them or give the news board an oak frame colour closer
+    to the settles.
+11. **Nice: flags still show a visible 5 slab pattern** (the same pale slab by the door and by the
+    counter). Shift the layout choice by band so no two neighbours match.
+
+### Built: V6d1 (2026-12-16)
+
+One hand script, `art-source/interiors/kingdom/hand_v6d1.py` (run once; the PNGs are the source),
+and the key frame (`keyframe_outpost.py`) now writes `v6d1-*` images (not committed). Median grey:
+day **142** (quartiles 84 to 149), dusk **99** (53 to 99).
+
+- **Must 1 fixed:** flags moved from mauve `wool` to warm grey `stone` and tan `cream`; a dark slab
+  in flag-b and flag-d; the runner field is `cloth` red (sage border kept).
+- **Must 2 fixed:** `crates-a` (barrel, two pale deal crates, rope coil), `crates-b` (two grey
+  sacks, sage painted crate), new `crates-c` (iron bound trunk, jug, leaning planks; the east spot).
+- **Must 3 fixed:** the dusk render adds a warm dithered wash around each lit lamp, snapped to the
+  palette; the day tiles are untouched. The game's L1 pool is not in scope.
+- **Should 4 fixed, as ruled:** no fixture moved; the notice walls are sheets with a drop shadow
+  pinned straight on bare rough stone (no board); the plain faces lift to paler blocks with the joint
+  rows kept dark. The stone is still only 3 rows tall in two strips.
+- **Should 5, 6, 8 fixed:** the slate has seven day letters and a two row gold underline on
+  Thursday; the orders board has a carved word (TASK) and four different slips (wax seal, folded,
+  string wrapped, red bordered and stamped); the counter front has two straps, wide planks, one lock.
+- **Should 7 as ruled:** sprites unchanged in height; the human has a side parting, the Brimmer short hair.
+- **Nice 9, 10, 11 done:** the second case has other stock, skipped cubbies and a drawer unit in place
+  of the shelf; the news board sits 2 px off the orders board; the key frame never repeats a flag
+  layout beside or above (the game floor lookup must do the same, with the running bond).
+- **Judgement calls:** the lift is by whole block regions, so it is random per block; the set sheet
+  lists `crates-c`.
+- **For V6d2 (hand placed marks):** the chips, specks and cracks in faces and flags are still
+  seeded; the sheets on the notice walls are random placement; the grey sacks read teal; the
+  runner has seeded flecks; the pale crates repeat one plank pattern; the stone behind the notice
+  walls is a plain strip of the face seed.
+
+### Built: V6d2 (2026-12-16)
+
+The hand draw round, in `art-source/interiors/kingdom/hand_v6d2.py` (run once; the PNGs are the source).
+The key frame (`keyframe_outpost.py`) now writes `v6d2-*` images (not committed) and applies the wear and
+soot overlays and the new dusk pool. Median grey: day **149** (quartiles 89 to 149), dusk **99** (53 to 99).
+
+- **Flags (1):** redrawn from the four layouts in one warm grey family (`stone` 3 body, 4 arris, 2 joint);
+  no whole slab alternates tan and grey. Only flag-b and flag-d have one slightly darker slab (short runs
+  of the next step). Cracks are 1 px, short, `stone` 2 on mid; tan is a faint `cream` 2 tint on a few
+  pixels. The runner's seeded flecks are gone. All marks (cracks, chipped corners, specks) are explicit.
+- **No letters (2, 3):** the orders header carries a crossed key and quill in gold; the slate has seven
+  chalk marks of different shapes (dot, tally, cross, ring, slash, wave, plus), the market day ringed
+  and underlined in gold. The stray "F" marks came from seeded stain streaks: every dark run under 7 rows
+  on the faces is removed (joints stay), then chips and cracks are placed by hand on the plain, window and
+  arch faces and the door piece.
+- **Sacks (4):** undyed sacking in the `wool` ramp, cord necks kept. Judgement call: the `linen` ramp is
+  pink here, so `wool` is the warm grey brown.
+- **Dusk (5):** an 8 by 8 ordered dither whose density falls off round the lamp (radius 26 px, strongest
+  just under it), no square edge.
+- **Hand placed (6):** a worn path from the door to the counter, scuffs before the counter and the boards
+  and a soot streak above each lantern are hand placed in the key frame (bitmaps at explicit pixels, in
+  `keyframe_outpost.py`); the game needs its own placement. Notice walls are composed: large and small
+  sheets overlapping (three on the side piece); the second pale crate has other plank joints and a knot.
+- **Left:** the set sheet's sample room still uses the frozen seed faces (the old marks show there only);
+  the three stacked side notice pieces are one picture.
+- **For the owner's look:** (1) is the floor calm enough, or now too plain; (2) the wear blots on the
+  path read as tan stains, keep or fewer; (3) the slate marks and the key and quill emblem read as signs,
+  not letters.
+
+### Owner's look: V6d2 (2026-12-16)
+
+The Outpost key frame (`v6d2-outpost-3x.png`, `-dusk-3x.png`) passed; the owner asked for the
+coordinator's two fixes (the plain side faces by the windows, the three identical stacked notice
+pieces) and then the steward's rooms.
+
+### Built: V6d3 (2026-12-16)
+
+Two fixes, in `art-source/interiors/kingdom/hand_v6d3.py` (run once; the PNGs are the source).
+
+- **Plain side faces:** the four plain and window faces get their block structure back: one full course
+  vertical joint per course (`stone` 1 with a lit arris, wobbling once, never a short run), one darker block,
+  one stain and two or three hand placed chips each. The arch faces and door piece were checked at 8x and kept.
+- **Notice pieces:** three different side pieces, `notice-side`, `notice-side-b` (four sheets, a folded
+  corner) and `notice-side-c` (a small parcel tag on a nail); the key frame stacks them in order, and
+  the seed's sheet name list has them.
+- The key frame writes `v6d3-outpost-3x.png` and `-dusk-3x.png` (not committed). Median grey unchanged.
+
+### Built: V6f (2026-12-16)
+
+The steward's rooms (`outpost-rooms`, 19 by 21) as a Brimmer home in stone (ruling 4), key frame only; the
+map is unchanged. Seed `art-source/interiors/kingdom/seed_steward.py` (FROZEN, refuses without `--force`):
+`face-pier` (plaster face, the kingdom oak plate and an oak post, where a plaster partition meets the north
+stone wall), `ledger-desk` (chalk ticks, no letters), `crock-shelf-a`, `-b`, `sack-stack` (undyed). Key frame
+`keyframe_steward.py` writes `v6f-steward-3x.png`, `v6f-steward-dusk-3x.png`, `v6f-set-8x.png`: stone outer
+walls and worn flags in kitchen, pantry and passages; Brimmer timber face and plank floor in the sitting room;
+plaster face and a rush mat floor in Cuthbert's bedroom; one cell partitions drawn as oak topped timber;
+Brimmer kitchen, hearth (inglenook), shelves, core furniture; built-in lamps lit at dusk with the round glow.
+Left for the shape pass: the sack stack still reads close to crates; the partition tops and the stone to
+plaster seam at the north wall pier are code fills, not hand drawn; the bedroom window sits on an inner
+wall (no outside there); the bedroom door cell (11, 13) shows flags, no door leaf; no wear marks on the flags.
+
+### Built: V6g (2026-12-16)
+
+The hand shape pass on the steward's rooms key frame (`hand_v6g.py`, run once; the PNGs are the source).
+
+- **Partition:** the column 11 partition is real pieces: `part-cap-a/b/c` (oak plate, lit edge, post joints at the
+  door jambs and ends), `part-sill` (a doorway threshold), `part-leaf` (a low half gate leaf, open, the bedroom is
+  gated). Wall rows 8 to 10 show the plaster pier face; the north pier (`face-pier`) has stone course toothing.
+- **Hanging:** the bedroom window on the inner wall is a framed embroidered panel (`hang-stitch`, no letters).
+- **Sacks:** `sack-stack` redrawn as soft undyed sacks (wool ramp, tied necks, slumped tops, fold shadows).
+- **Wear:** hand placed scuffs and a worn path on the flags, soot specks by the range. Plank floor seams stagger.
+- Key frame writes `v6g-steward-3x.png`, `-dusk-3x.png`, `v6g-set-8x.png` (not committed). Weakest: the gate leaf is tiny.
+
+### Review: V6h (2026-12-16)
+
+Verdict: reads as a Brimmer home in kingdom stone (ruling 4) in kitchen, sitting room and bedroom. Not ready for the owner's
+look: the column 11 partition reads as a stack of cabinets, the gate is a speck, and dusk barely changes the room.
+Measured grey (5/25/50/75/95): day 44/84/103/149/198, dusk 42/53/81/99/157, Outpost 43/76/149/149/193.
+
+1. **Must:** the partition (rows 11 to 15) is a column of near black oak boxes with brass clasps, so it reads as stacked
+   chests, not a wall from above. Redraw `part-cap-a/b/c` as one continuous plaster and timber wall: a plaster body in the
+   bedroom's cream, oak studs every second row, one oak plate on top, clasps removed. Keep the dark only in the stud shade.
+2. **Must:** the gate leaf (`part-leaf`) is tiny and sits beside the partition, so the bedroom does not read as gated.
+   Draw a full cell wide, knee high slatted leaf in oak hanging off a visible jamb post, with a latch, in the door cell.
+3. **Must:** dusk is too weak. The wall lamps give a faint dithered square, the p75 drop is 149 to 99, and the kitchen,
+   pantry and bedroom stay almost day coloured. Widen the `lamps` pools in `keyframe_steward.py` to the V5 round glow with a
+   warm floor tint, and lower the unlit floor and plaster by about 15 percent so the lit pools carry.
+4. **Should:** the day frame is heavier than the Outpost (median 103 against 149) because the sitting room plank floor and
+   dark furniture are all low value. Lift the plank floor two steps and add a light runner under the desk chair.
+5. **Should:** the bedroom rush mat is the brightest, busiest area and pulls the eye from the bed. Cut the weave contrast
+   in `rush-mat` by a third and tint it toward the plank brown.
+6. **Should:** the two oval rugs are the same drawing (blue ring, acorn). Redraw the bedroom one as a plain bound edge
+   with a single colour band, so the pair no longer repeat.
+7. **Should:** the sack stack and the red box beside it float on the flags with a hard dark rim and no contact shadow.
+   Add a soft shadow ellipse under the lowest sacks and drop the outline on the red box.
+8. **Should:** the kitchen reads well but the counter row repeats seven identical cupboards and plates. Vary two
+   cupboard doors (one open, one with a latch bar) and two of the bowls.
+9. **Could:** the stone to plaster seam at the pier (rows 8 to 10) shows a straight vertical cut. Break it with
+   two alternating toothed blocks.
+10. **Could:** floor wear is hand placed but even. Concentrate worn pale patches at the kitchen door, the range front
+    and the passage south, and leave the corners clean.
+11. **Could:** the south passage flags are cleaner and lighter than the room flags. Match their wear and darken them a step.
+12. **Could:** the figures stand on a ground shadow in the kitchen but the dusk figure shadow is not darkened with the
+    floor. Scale the shadow alpha with the dusk tint. No Latin letters or outlined blobs found.
+
+### Built: V6i (2026-12-16)
+
+Fixes from review V6h (`hand_v6i.py`, run once; `keyframe_steward.py` writes `v6i-steward-3x.png`, `-dusk-3x.png`, `v6i-set-8x.png`).
+Done: 1 the partition is one plaster and oak wall (plaster flanks, one oak plate, studs in `part-cap-a`, no clasps);
+2 `part-leaf` is a cell wide waist high slatted gate on a jamb post with a latch bar; 3 dusk uses a radius 46 glow, the
+unlit room is darkened by 15 percent; 5 `mat-rush-steward` (calmer, browner); 6 bedroom rug is the Brimmer braided rug;
+7 sack stack and red box lose the rim, stippled contact shadow; 8 `kcounter-open`, `kcounter-latch`; 9 `face-pier-s` has
+toothed blocks; 10 and 11 wear moved to the kitchen door, range front and south passage, passage flags a step darker;
+12 dusk figure and prop shadows get a second pass. 4: floor lift skipped (warm and darker on purpose); the Brimmer
+`rag-runner` is laid under the desk chair. Grey p5/25/50/75/95: day 17/84/103/149/199, dusk 17/45/68/93/159.
+
+### Built: V6j (2026-12-16)
+
+Fixes after V6i (`hand_v6j.py`, run once; `keyframe_steward.py` writes `v6j-steward-3x.png`, `-dusk-3x.png`, `v6j-set-8x.png`).
+Dusk glow is now the Outpost kind: a smooth round pool (solid warm tint steps, ordered dither only in the thin outer
+band), radius 26 for a wall lamp and 32 for the standing lamp, applied to the bare floor and wall base only so it never
+meshes over furniture; the 15 percent darkening stays. The striped runner is dropped. `part-sill` is a threshold with two
+post heads; `part-leaf` is a gate leaf hinged on the north jamb, half open into the bedroom. South passage flags step down
+the whole ramp, so the joints stay irregular. The wall top over the pier is filled. Hand marks: chips and spalls in the
+north stone, soot above range and hearth, a water ring by the basin, plaster chips, an oak scuff path, a worn `ledger-desk`
+front edge. Grey p5/25/50/75/95: day 17/84/103/149/198, dusk 16/44/59/93/134. Weakest: the leaf reads as a single plank.
+
+### Owner's look: V6j (2026-12-16)
+
+The owner passed the steward's rooms key frame (`v6j-steward-3x.png` and the dusk picture) as drawn.
+The half open bedroom gate still reads as one plank; fix it with the in game package. The owner saw
+holes in the wall top corners in many interiors; that is checked first in the next session.
