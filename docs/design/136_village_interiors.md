@@ -2648,3 +2648,14 @@ unlit room is darkened by 15 percent; 5 `mat-rush-steward` (calmer, browner); 6 
 toothed blocks; 10 and 11 wear moved to the kitchen door, range front and south passage, passage flags a step darker;
 12 dusk figure and prop shadows get a second pass. 4: floor lift skipped (warm and darker on purpose); the Brimmer
 `rag-runner` is laid under the desk chair. Grey p5/25/50/75/95: day 17/84/103/149/199, dusk 17/45/68/93/159.
+
+### Built: V6j (2026-12-16)
+
+Fixes after V6i (`hand_v6j.py`, run once; `keyframe_steward.py` writes `v6j-steward-3x.png`, `-dusk-3x.png`, `v6j-set-8x.png`).
+Dusk glow is now the Outpost kind: a smooth round pool (solid warm tint steps, ordered dither only in the thin outer
+band), radius 26 for a wall lamp and 32 for the standing lamp, applied to the bare floor and wall base only so it never
+meshes over furniture; the 15 percent darkening stays. The striped runner is dropped. `part-sill` is a threshold with two
+post heads; `part-leaf` is a gate leaf hinged on the north jamb, half open into the bedroom. South passage flags step down
+the whole ramp, so the joints stay irregular. The wall top over the pier is filled. Hand marks: chips and spalls in the
+north stone, soot above range and hearth, a water ring by the basin, plaster chips, an oak scuff path, a worn `ledger-desk`
+front edge. Grey p5/25/50/75/95: day 17/84/103/149/198, dusk 16/44/59/93/134. Weakest: the leaf reads as a single plank.

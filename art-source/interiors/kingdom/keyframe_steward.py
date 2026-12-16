@@ -1,4 +1,4 @@
-"""V6f, V6g, V6i (note 136, V6 ruling 4): the Outpost steward's rooms key frame, a Brimmer home in stone.
+"""V6f, V6g, V6i, V6j (note 136, V6 ruling 4): the Outpost steward's rooms key frame, a Brimmer home in stone.
 
     python3 art-source/interiors/kingdom/keyframe_steward.py
 
@@ -8,8 +8,8 @@ faces on the inner partitions with a plaster pier where one meets the stone (`se
 Brimmer plank and rush floors in the sitting room and bedroom, built-ins on the `fixtures` blocks
 (Brimmer kitchen, pantry, hearth, the ledger desk), Brimmer core furniture, windows with night glass,
 built-in lamps that light up at dusk (round dithered glow), and a human and a Brimmer on the game's
-ground shadow. Writes `art-source/build/review/v6i-steward-3x.png`, `v6i-steward-dusk-3x.png` and
-`v6i-set-8x.png` (not committed).
+ground shadow. Writes `art-source/build/review/v6j-steward-3x.png`, `v6j-steward-dusk-3x.png` and
+`v6j-set-8x.png` (not committed).
 """
 import importlib.util
 import json
@@ -100,7 +100,6 @@ def tiles_all():
     for n, _, _ in BUILT:  # Brimmer built-ins the set sheet does not list: read their PNGs as they are
         if n not in t:
             t[n] = px.read_indexed(os.path.join(ROOT, "art-source", "interiors", "brimmer", n + ".png"))
-    t["rag-runner"] = px.read_indexed(os.path.join(ROOT, "art-source", "interiors", "brimmer", "rag-runner.png"))
     return t
 
 
@@ -121,6 +120,44 @@ def wear(base):
     for x, y in SOOT:
         if base[y, x] in (ko.K3, ko.K4):
             base[y, x] = ko.K2
+
+
+# V6j hand placed marks (explicit pixels, one ramp step; walls, oak, plaster and flags only, never the figures)
+CHIPS = [(24, 20), (25, 20), (25, 21), (60, 28), (61, 28), (60, 29), (118, 18), (119, 19), (118, 19), (150, 30),
+         (151, 30), (151, 31), (172, 24), (173, 24), (211, 27), (212, 27), (212, 28), (232, 21), (233, 22),
+         (258, 30), (259, 30), (276, 19), (277, 20), (277, 19)]  # dark chips in the north stone
+SPALL = [(23, 20), (24, 19), (59, 27), (117, 18), (149, 29), (171, 23), (210, 26), (231, 20), (257, 29), (275, 18)]
+SOOT_UP = [(87, 23), (88, 22), (87, 21), (87, 19), (88, 18), (86, 17), (87, 16),  # above the range
+           (133, 154), (133, 152), (134, 150), (133, 148), (133, 146), (132, 143),  # above the hearth
+           (146, 154), (147, 153), (146, 151), (147, 149), (146, 147)]
+RING = [(54, 69), (55, 68), (56, 68), (57, 68), (58, 69), (58, 70), (57, 71), (56, 71), (55, 71), (54, 70),
+        (60, 73), (53, 72)]  # a water ring and two drips on the flags by the basin
+PLASTER = [(200, 140), (201, 141), (232, 150), (233, 150), (219, 146), (260, 144), (261, 144), (261, 145),
+           (214, 172), (216, 173), (219, 172), (222, 173)]  # chips and a scuff at the foot of the bedroom plaster
+OAK_PATH = [(124, 214), (127, 215), (131, 213), (135, 215), (139, 214), (143, 216), (148, 214), (152, 215),
+            (156, 213), (160, 215), (60, 189), (61, 190), (62, 190), (44, 232), (46, 233), (50, 232)]  # scuffs
+RAMPS = ((65, 69), (70, 74), (175, 179))
+
+
+def _ramp(v):
+    for lo, hi in RAMPS:
+        if lo <= v <= hi:
+            return lo, hi
+    return None
+
+
+def marks(base):
+    def step(pts_, d, n=1):
+        for x, y in pts_:
+            r = _ramp(int(base[y, x]))
+            if r:
+                base[y, x] = min(max(int(base[y, x]) + d * n, r[0]), r[1])
+    step(CHIPS, -1)
+    step(SPALL, 1)
+    step(SOOT_UP, -1, 2)
+    step(RING, -1)
+    step(PLASTER, -1)
+    step(OAK_PATH, 1)
 
 
 def shell(g, w, h, tiles):
@@ -176,14 +213,17 @@ def shell(g, w, h, tiles):
     out[8 * TS:8 * TS + 7, 11 * TS:12 * TS] = out[8 * TS:8 * TS + 7, 12 * TS:13 * TS]  # the wall top as its neighbour
     paste(8 * TS + 7, 11 * TS, tiles["face-pier-s"][7:])  # the pier's plaster face in the wall rows 8 to 10
     paste(13 * TS, 11 * TS, tiles["part-sill"], solid=False)
-    paste(13 * TS - 4, 12 * TS, tiles["part-leaf"], solid=False)
+    paste(13 * TS, 11 * TS + 6, tiles["part-leaf"], solid=False)  # half open in the doorway, hinged on the north post
+    out[0:TS, 11 * TS:12 * TS] = out[0:TS, 10 * TS:11 * TS]  # the wall top over the pier: no hole
     for y in range(17, h):  # the south passage flags: one step darker, to match the room flags
         for x in range(w):
             if grid[y][x] == "F":
                 c = out[y * TS:(y + 1) * TS, x * TS:(x + 1) * TS]
-                c[c == ko.K3] = ko.K2
-                c[c == ko.K4] = ko.K3
+                src = c.copy()  # one step down on the whole ramp, joints included, so the joints stay irregular
+                for v in (ko.K2, ko.K3, ko.K4):
+                    c[src == v] = v - 1
     wear(out)
+    marks(out)
     return out, pils
 
 
@@ -210,20 +250,19 @@ def darken(out, pal, f):
     out.paste(Image.fromarray(a, "RGBA"))
 
 
-def wash(out, pal, centres):
-    """V6i: the V5 round glow, wider and warmer than V6g (radius 46, two warm bands plus a floor tint)."""
+def wash(out, pal, centres, floor):
+    """V6j: a smooth round pool like the Outpost's: solid warm tint steps inside, an ordered dither only in
+    a thin outer band. Only on `floor` pixels (the bare floor and wall base), never over furniture."""
     a = np.asarray(out).copy()
     colours = np.array([c[:3] for c in pal], float)
-    void = np.array(pal[ks.VOID][:3], float)
-    warm = np.array((244, 200, 108), float)
+    warm = np.array((238, 196, 104), float)
     yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
     thr = ko.BAYER[yy % 8, xx % 8]
-    for cx, cy in centres:
-        d = np.hypot(xx - cx, (yy - cy - 8) * 1.05)
-        f = np.clip(1 - d / 46.0, 0, 1) ** 1.1
-        m = (f * 1.25 > thr) & (f > 0) & (a[..., 3] > 0)
-        m &= np.abs(a[..., :3].astype(float) - void).sum(-1) > 0
-        t = np.where(f > 0.6, 0.62, np.where(f > 0.3, 0.46, 0.3))[m][:, None]
+    for cx, cy, rad in centres:
+        d = np.hypot(xx - cx, (yy - cy - 4) * 1.1) / rad
+        band = np.clip((1 - d) / 0.22, 0, 1)  # 1 inside, falling to 0 over the outer fifth
+        m = floor & (d < 1) & ((d < 0.78) | (band * 0.9 > thr))
+        t = np.where(d < 0.42, 0.5, np.where(d < 0.78, 0.34, 0.2))[m][:, None]
         mix = a[..., :3][m].astype(float) * (1 - t) + warm * t
         idx = np.abs(mix[:, None, :] - colours[None]).sum(-1).argmin(1)
         a[..., :3][m] = colours[idx].astype(np.uint8)
@@ -236,7 +275,7 @@ def compose(base, tiles, pal, fdefs, dusk=False):
 
     out = rgba(dim(base), pal)
     out.alpha_composite(rgba(dim(tiles["doorway"]), pal), (5 * TS, 19 * TS))
-    out.alpha_composite(rgba(dim(tiles["rag-runner"]), pal), (1 * TS, 15 * TS))  # a light woven runner under the desk chair
+    floor_layer = np.asarray(out).copy()
     stand, glow = [], []
     for name, tx, row in BUILT:
         stand.append((rgba(dim(tiles[name]), pal), tx * TS, (row + 1) * TS, True))
@@ -251,7 +290,7 @@ def compose(base, tiles, pal, fdefs, dusk=False):
             x = round((tx + fw / 2) * TS - im.width / 2)
             stand.append((im, x, int((ty + fh) * TS), True))
             if on:
-                glow.append((x + im.width / 2, (ty + fh) * TS - im.height + 10))
+                glow.append((x + im.width / 2, (ty + fh) * TS - im.height + 10, 32))
     for style, fid, tx, row, lift in WALLP:
         if style == "steward":
             im = rgba(dim(tiles[fid]), pal)
@@ -264,7 +303,7 @@ def compose(base, tiles, pal, fdefs, dusk=False):
             on = dusk and fid == "brimmer-wall-lamp"
             im = fpic(style, fid + ("-0-lit" if on else "-0"), pal, None if on else dim)
             if on:
-                glow.append((tx * TS + 8, (row + 1) * TS - im.height - lift + 12))
+                glow.append((tx * TS + 8, (row + 1) * TS - im.height - lift + 12, 26))
         out.alpha_composite(im, (int(tx * TS), (row + 1) * TS - im.height - lift))
     human = kf.person("human-m", ["hair-side-part-back", "body", "eyes", "trousers", "shirt", "boots",
                                   "hair-side-part-front"])
@@ -278,8 +317,12 @@ def compose(base, tiles, pal, fdefs, dusk=False):
             rs.under(out, x + im.width / 2, ground, size, "dirt", 1)
         out.alpha_composite(im, (x, ground - im.height))
     if dusk:
+        cur = np.asarray(out)
+        floor = (cur == floor_layer).all(-1) & (cur[..., 3] > 0)
+        void = np.array(pal[ks.VOID][:3])
+        floor &= (np.abs(cur[..., :3].astype(int) - void).sum(-1) > 0)
         darken(out, pal, 0.85)
-        wash(out, pal, glow)
+        wash(out, pal, glow, floor)
         for style, fid, tx, row, lift in WALLP:
             if fid == "brimmer-wall-lamp":  # the lit lamps on top of the glow
                 im = fpic(style, fid + "-0-lit", pal)
@@ -303,11 +346,11 @@ def main():
     base, _ = shell(g, w, h, tiles)
     day = compose(base.copy(), tiles, pal, kf.defs())
     os.makedirs(REVIEW, exist_ok=True)
-    framed(day, "Outpost steward's rooms: a Brimmer home in kingdom stone, V6i (3x)").save(
-        os.path.join(REVIEW, "v6i-steward-3x.png"))
+    framed(day, "Outpost steward's rooms: a Brimmer home in kingdom stone, V6j (3x)").save(
+        os.path.join(REVIEW, "v6j-steward-3x.png"))
     dusk = compose(base.copy(), tiles, pal, kf.defs(), dusk=True)
-    framed(dusk, "Steward's rooms at dusk: lamps lit, night glass, V6i (3x)").save(
-        os.path.join(REVIEW, "v6i-steward-dusk-3x.png"))
+    framed(dusk, "Steward's rooms at dusk: lamps lit, night glass, V6j (3x)").save(
+        os.path.join(REVIEW, "v6j-steward-dusk-3x.png"))
     names = ("face-pier", "face-pier-s", "ledger-desk", "crock-shelf-a", "crock-shelf-b", "sack-stack", "part-cap-a",
              "part-cap-b", "part-cap-c", "part-sill", "part-leaf", "hang-stitch", "kcounter-open", "kcounter-latch",
              "mat-rush-steward")
@@ -322,12 +365,12 @@ def main():
     bg = Image.new("RGBA", (im.width, im.height + 10), (122, 108, 94, 255))
     bg.alpha_composite(im, (0, 10))
     big = bg.resize((bg.width * 8, bg.height * 8), Image.NEAREST)
-    ImageDraw.Draw(big).text((8, 6), "V6i: steward's rooms pieces (8x)", fill=(235, 225, 205, 255))
-    big.save(os.path.join(REVIEW, "v6i-set-8x.png"))
+    ImageDraw.Draw(big).text((8, 6), "V6j: steward's rooms pieces (8x)", fill=(235, 225, 205, 255))
+    big.save(os.path.join(REVIEW, "v6j-set-8x.png"))
     for label, pic in (("day", day), ("dusk", dusk)):
         q = grey(pic, pal)
         print(f"{label} grey p5/p25/p50/p75/p95: " + " / ".join(f"{v:.0f}" for v in q))
-    print("v6i key frames written to art-source/build/review")
+    print("v6j key frames written to art-source/build/review")
 
 
 def grey(pic, pal):
