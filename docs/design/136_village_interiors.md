@@ -3154,3 +3154,46 @@ result). `seed_bench_turned.py` and `hand_v6q9.py` stay frozen. Existing palette
 
 - **Weakest left:** the pieces are still tall and narrow at 28 by 64, so the north stubs read a little like posts; the wall side
   floor shadow is faint at 3x.
+
+### Review: V6q12 (2026-12-16)
+
+Verdict: better. The grain is calm, the cabinet panels are gone, the walk is clear and the palette matches the hall. But the two
+benches still read as a plank slab with four posts (a pallet or a low gate lying on its side), not as benches seen lengthwise.
+Judged on `v6q11-set-8x.png`, 3x crops of the entry hall (x 1000 to 1640, y 1150 to 1760) at day and dusk, against `bench.png`,
+`bench-b.png` and `brimmer/settle-2.png`.
+
+V6q10 items: 1 grain met (three planks, two seams, no cross cracks, calm at day and dusk). 2a met (plain rail, no panels).
+2b only partly met: the join shade is there but the rail and seat are almost the same oak tone and width, so the seat does not read
+as a lower surface. 2c met. 3 partly met: the north stubs are drawn, but see below. 4 met in shape (two cushions, no red on the
+rail). 5 met (dusk seat close to the table top). 6 and 7 met but faint, see below. 8 met.
+
+Answers: (a) Posts: confirmed. In the crop the north stubs stand above the end edge as two small dark posts (about 3 px wide, 3 to 4
+px proud of the cap, crop y 132 to 148 on both benches), like bedposts or gate posts. A bench seen from the side-front would have
+its north legs hidden behind the seat or showing only below it. (b) Pallet or door: also confirmed. The whole piece is one flat
+tan slab of near equal brown with a thin lighter outline, a strong vertical plank pattern over the full 7 px rail and 17 px seat,
+and legs only as a row of feet below. That is a door or pallet. The rail and seat read as one plane. (c) Wall-side shade: too
+faint, does not spill. At 3x the stone beside the rail (west bench left edge, east bench right edge) shows no clear step, and the
+floor shadow is only a thin dark line at the south feet. (d) Cushions: they read as two red pills or lozenges, not cushions: the
+shape is long and rounded but flat in colour with one tuft, so they look like red inlay on the plank. (e) Grain: calm at day, calm
+at dusk (no longer the noisiest piece). (f) Hall match: palette, light direction and outline weight match the table and the long
+benches. The turned benches are the only pieces with this much vertical plank stripe, but it is acceptable.
+
+1. **Must:** none.
+2. **Should:** the north stubs (about x 3 to 5 and x 22 to 24, y 0 to 3 of the 28 by 64 sprite, above the cap row). Remove the
+   proud part so the cap is the top edge, and let the north legs show only as a 2 row dark stub below the cap on the runner side,
+   or drop them. This kills the post look, which is the main reason for the gate and pallet read.
+3. **Should:** split the rail from the seat by value. Make the rail (x 2 to 8 on `bench-w`, mirrored on `bench-b-e`) one step darker
+   than the seat, with the lit top cap kept, and make the seat's first two columns at the rail the 2 px join shade in a deeper
+   tone. The seat should then read lighter and lower than the back, as on the side-on `bench.png`. Keep planks only on the seat;
+   leave the rail as one plank with a single long seam.
+4. **Should:** wall-side shade. On both benches, darken the stone column beside the rail by one more step, and make the 2 column
+   floor shadow along the wall side run the full bench length, y 2 to 58, plus one extra column at the south end under the feet.
+   Do this in `turned_bench_shade` in `keyframe_hall.py`. Keep it inside 2 columns so it does not spill onto the runner side.
+5. **Could:** cushions (`bench-b-e`, about x 11 to 20, y 8 to 28 and y 30 to 49). Add a lit top row one step brighter than now and
+   a 1 px dark red lower right row, and round the corners by one pixel, so they have height. Match the `settle-2` pad highlight.
+6. **Could:** thin the vertical seat plank seams to every second one (keep the half-step lighter middle plank) so the seat reads
+   less like a door at 3x.
+7. **Could:** the south feet (y 58 to 63) are 3 px wide and short; make the two outer feet 1 px longer so the bench reads as
+   standing on the floor with light below the seat.
+
+No Must items. Ready for the owner's look after the Should items, or as it stands if the owner accepts the posts.
