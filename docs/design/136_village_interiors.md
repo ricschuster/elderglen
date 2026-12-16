@@ -2996,3 +2996,37 @@ The fixes from review V6q3 and the hand placed marks round on the T plan hall ke
 
 For the owner's look: (1) is the lit entry hall at dusk right, or too yellow at the bays; (2) do the pale wear dabs read as
 a worn path or as snow; (3) is the bench under the east arch wanted, or should the north strip stay bare.
+
+### Review: V6q5 (2026-12-16)
+
+Verdict: ready for the owner's look after one Must (thin the pale wear dabs); the entry hall now reads as lit and finished at
+dusk, the runner is one rug, and the fixes from V6q3 hold. Judged on `v6q4-hall-3x.png`, `v6q4-hall-dusk-3x.png` with 3x and 8x
+crops (the entry pair, the east bench, the runner end, the table, the hearth bay at dusk, the Hearth room, the Larder).
+
+1. **Must:** the pale worn path dabs read as bird droppings or snow, not wear. They are cream, lighter than the flag by a full
+   step, 8 to 12 px wide and shaped like blobs (8x crop of the runner's west side, about x 50 to 170, y 370 to 430; also every
+   passage floor and the Larder and Hearth room floors, where they read as cream stains on wood). Keep the dark scuffs, cracks,
+   chips and soot; drop about two thirds of the pale dabs, and redraw the rest as 1 px high, 3 to 5 px long polish streaks one
+   half step lighter, lying along flag joints and the runner edge only, never as free blobs. Remove them from the wood floors.
+2. **Should:** the east arch bench (x 1560 to 1720, y 290 to 355 in the 3x frame; the two south bench pieces beside the runner are
+   the same piece) reads as a chest of drawers: three framed panels with handle bars over a separate seat slab. Remove the
+   panels and handles; make the back one plain plank or open slats and keep the seat, so it reads as a settle. Colour the south
+   west one red like its pair, or keep it plain, but not a dresser.
+3. **Should:** the red seat cushions on the table benches sit on the far rail and read as red tape or ladybirds from the north
+   (3x frame, x 800 to 1560, y 458 and y 582). Make them 6 px wide, on the seat top, or drop them.
+4. **Should:** the dusk lamp pool in the Larder (about x 480 to 540, y 900 to 960) is a hot yellow smudge on the parquet; cap its
+   alpha to the Outpost style like the entry pools. The bay pools are fine but the notice board at 32,19 is almost black at
+   dusk with its lamp on the far pier; move the board's pool or brighten the board face a step.
+5. **Should:** the hearth bay's dusk pool is a clean cone, but it ends as a thin stripe at the table (x 1130, y 400 to 520) and
+   is hot at its tip. Fade the last 3 rows out and widen the tip.
+6. **Could:** the loaves and mugs on the cloth are 5 px smudges; colour the loaves a step browner so they separate from the
+   white plates and candle grease.
+7. **Could:** the brown and tan dashes on the runner (8x crop y 120 to 170 and y 600 to 650) read as holes; remove them or
+   make them 1 px threads in the border teal.
+8. **Could:** the rush mats in the Hearth room and Larder use the herringbone of the floor itself and are barely a mat at
+   game scale; add a dark 1 px edge or a fringe so they read as separate rugs. The Hearth room mat between the settles is clear.
+9. **Could:** the brown vertical streak in the hearth bay floor (x 1135, y 240 to 390) reads as a rust drip; make it a soot
+   smear in the floor grey, or drop it.
+
+Answers to the owner questions: (1) the lit entry hall at dusk is right, not too yellow; (2) as snow unless thinned, see Must;
+(3) the north strip works with the bench once item 2 is done, no more pieces needed.
