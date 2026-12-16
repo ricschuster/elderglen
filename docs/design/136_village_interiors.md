@@ -3046,3 +3046,17 @@ and short vertical ones along the runner edges; it writes `marks-v6q6.json`, whi
 - **Done, Could:** loaves a step browner; the runner dashes now take their neighbour's thread (no holes); the rush mats have a dark
   1 px edge. The brown streak in the bay floor was not found as a mark (only tile specks remain), so it went with the dabs.
 - **Weakest left:** the flag streaks are faint at 3x; the table is bare without the cushions; loaves and mugs are still small.
+
+### Built: V6q7 (2026-12-16)
+
+The hand draw round on the pieces new to the T plan hall key frame. New `hand_v6q7.py` (run once; the PNGs are the source
+afterwards) replaces every procedural texture with marks from explicit lists: the table's gold threads, drape folds and hem,
+oak grain and ground specks (4 mark sets, A to D); bench plank grain, knots, seat wear and face joints; the stool's weave and leg
+grain; the stall mat's rush weave (row strings); the runner body's lozenges, thread runs and ticks (`runner-v7.png`, which the
+key frame now loads; `runner-v` is untouched). About 2170 marks in all (table 1450, bench 300, mat 250, runner 150, stool 24).
+Variants: table `-m`, `-m2`, `-m3`, `-ml`, `-ml2`, `-mc`, `-mc2` and bench `-m2`, `-n-m2`, placed by explicit lists in
+`keyframe_hall.py`. Review images `v6q7-hall-3x.png`, `v6q7-hall-dusk-3x.png`, `v6q7-set-8x.png` (new pieces plus the old ones at
+the end; not committed). Median grey: day **149**, dusk **93**, unchanged.
+
+- **Weakest left:** the runner body is now plain with sparse threads and may read bare; the drape folds still repeat in character
+  across the sets; the bench grain is faint at 3x; the stall mat's green flecks are the loosest part.

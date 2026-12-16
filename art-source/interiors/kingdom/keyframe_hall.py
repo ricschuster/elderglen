@@ -10,8 +10,8 @@ Seat. The hub: the plaque with six marks over the hearth, the tank right of it, 
 corridor alcove; a scroll at every scroll marker; a room reward object in each room (`seed_hall.py`).
 Windows with night glass, lamps lit at dusk with the round pool, a human and a Brimmer on the game's
 ground shadow. V6q4: a seamless runner, bay lamps, solid piers, the hand placed marks (`marks-v6q6.json`).
-Writes `art-source/build/review/v6q6-hall-3x.png`, `v6q6-hall-dusk-3x.png` and
-`v6q6-set-8x.png` (not committed). The map is not changed.
+Writes `art-source/build/review/v6q7-hall-3x.png`, `v6q7-hall-dusk-3x.png` and
+`v6q7-set-8x.png` (not committed). The map is not changed.
 """
 import importlib.util
 import json
@@ -111,13 +111,14 @@ def long_table(t):
     """V6q2: the Long Table pieces laid on the map's rect 14,11,26,2 with benches and end stools: (name, x, y)."""
     x0, y = LT
     out = []
+    # V6q7: which variant goes where, written out (two or three drawn variants of each middle piece)
+    BENCH_M2 = {0: {2, 5, 8, 12, 14, 17, 22, 24}, 3: {1, 6, 7, 11, 13, 18, 20, 23}}
     for r, pre in ((0, "long-bench-n-"), (3, "long-bench-")):
         for i in range(26):
-            k = "l" if i == 0 else "r" if i == 25 else "ml" if i % 6 == 3 else "m"
+            k = "l" if i == 0 else "r" if i == 25 else "ml" if i % 6 == 3 else "m2" if i in BENCH_M2[r] else "m"
             out.append((pre + k, x0 + i * TS, y + r * TS))
     out.append(("long-table-l", x0, y + TS))
-    for j in range(11):
-        k = "ml" if j % 3 == 0 else "mc" if j % 3 == 1 else "m"
+    for j, k in enumerate(("ml", "mc", "m", "m2", "ml2", "mc2", "m3", "mc", "m2", "ml2", "m3")):
         out.append(("long-table-" + k, x0 + (2 + 2 * j) * TS, y + TS))
     out.append(("long-table-r", x0 + 24 * TS, y + TS))
     out.append(("long-stool", 13 * TS, 11 * TS))
@@ -171,7 +172,7 @@ def pic(name, t):
 def tiles_all():
     t = dict(ks.load())
     t.update(sh.load())
-    t["runner-v"] = px.read_indexed(os.path.join(HERE, "runner-v.png"))  # V6n2: upright, symmetric, flat light
+    t["runner-v"] = px.read_indexed(os.path.join(HERE, "runner-v7.png"))  # V6q7 (V6n2: upright, symmetric, flat light
     rv = t["runner-v"]  # V6q6: the tan and brown dashes read as holes; the body takes its neighbour's thread
     for y in range(rv.shape[0]):
         for x in range(5, 27):
@@ -454,8 +455,8 @@ def compose(base, t, pal, dusk=False):
     return out
 
 
-EXTRA = ["long-table-l", "long-table-m", "long-table-ml", "long-table-mc", "long-table-r", "long-bench-l",
-         "long-bench-m", "long-bench-ml", "long-bench-r", "long-bench-n-l", "long-bench-n-m", "long-bench-n-r", "long-stool", "herb-shelf-hall", "chimney-breast", "floor-hall-rush", "floor-hall-planks", "floor-hall-slate"]
+EXTRA = ["long-table-l", "long-table-m", "long-table-ml", "long-table-mc", "long-table-r", "long-table-m2", "long-table-m3", "long-table-ml2", "long-table-mc2", "long-bench-m2", "long-bench-n-m2", "runner-top", "mat-stall", "long-bench-l",
+         "long-bench-m", "long-bench-ml", "long-bench-r", "long-bench-n-l", "long-bench-n-m", "long-bench-n-r", "long-stool", "old-long-table-m", "old-long-bench-m", "old-long-bench-n-m", "old-long-stool", "old-mat-stall", "old-runner-top", "herb-shelf-hall", "chimney-breast", "floor-hall-rush", "floor-hall-planks", "floor-hall-slate"]
 
 
 def set_sheet(t, pal):
@@ -484,7 +485,7 @@ def set_sheet(t, pal):
     bg = Image.new("RGBA", (im.width, im.height + 10), (122, 108, 94, 255))
     bg.alpha_composite(im, (0, 10))
     big = bg.resize((bg.width * 8, bg.height * 8), Image.NEAREST)
-    ImageDraw.Draw(big).text((8, 6), "V6q6: restored hall pieces (8x)", fill=(235, 225, 205, 255))
+    ImageDraw.Draw(big).text((8, 6), "V6q7: hand drawn hall pieces (8x), old at the end", fill=(235, 225, 205, 255))
     return big
 
 
@@ -494,18 +495,25 @@ def main():
     g, w, h = load()
     G, H = g, h
     t = tiles_all()
+    import subprocess, tempfile
+    for n in ("long-table-m", "long-bench-m", "long-bench-n-m", "long-stool", "mat-stall", "runner-v"):  # V6q7: before pieces
+        tmp = os.path.join(tempfile.mkdtemp(), "o.png")
+        open(tmp, "wb").write(subprocess.check_output(["git", "show", f"HEAD:art-source/interiors/kingdom/{n}.png"], cwd=HERE))
+        t["old-" + (n if n != "runner-v" else "runner-top")] = px.read_indexed(tmp)
+    t["old-runner-top"] = t["old-runner-top"][:40]
+    t["runner-top"] = pic("runner-v7", t)[:40].copy()
     t["chimney-breast"] = apply_marks(pic("chimney-breast", t).copy(), json.load(open(MARKS)), BX - 48, 0)
     base = shell(g, w, h, t)
     day = compose(base.copy(), t, pal)
     dusk = compose(base.copy(), t, pal, dusk=True)
     os.makedirs(REVIEW, exist_ok=True)
     kw.framed(day, "Village hall restored, kingdom stone, V6q4 key frame V6q6 (3x)").save(
-        os.path.join(REVIEW, "v6q6-hall-3x.png"))
+        os.path.join(REVIEW, "v6q7-hall-3x.png"))
     kw.framed(dusk, "Village hall restored at dusk: lamps and fires lit, night glass, V6q6 (3x)").save(
-        os.path.join(REVIEW, "v6q6-hall-dusk-3x.png"))
-    set_sheet(t, pal).save(os.path.join(REVIEW, "v6q6-set-8x.png"))
+        os.path.join(REVIEW, "v6q7-hall-dusk-3x.png"))
+    set_sheet(t, pal).save(os.path.join(REVIEW, "v6q7-set-8x.png"))
     d, n = kw.grey(day, pal), kw.grey(dusk, pal)
-    print(f"v6q6 hall: day median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f}), "
+    print(f"v6q7 hall: day median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f}), "
           f"dusk median grey {n[2]:.0f} (quartiles {n[1]:.0f} to {n[3]:.0f})")
 
 
