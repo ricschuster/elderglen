@@ -2770,3 +2770,26 @@ is pale and off set beside the stone; the coverings read as player floors and ti
 upright runner keeps its sideways light; the plaque cuts the hearth hood with a hard edge; the hangings are
 flat code fills with plain borders; the larder casks and loose shelf stand mid room; no wear on the room
 floors; the dusk pools mostly land on the walls, the floors stay dark.
+
+### Built: V6n2 (2026-12-16)
+
+The hand shape pass on the restored hall key frame (`hand_v6n2.py`, run once; the PNGs are the source, `seed_hall.py`
+stays FROZEN). Key frame writes `v6n2-hall-3x.png`, `-dusk-3x.png`, `v6n2-set-8x.png` (not committed). Median grey: day
+**114** (quartiles 84 to 149), dusk **93** (45 to 93).
+
+- **Pieces:** the keystone is a stone arch segment on an oak plinth with a brass keystone; the ferry a small steamer
+  (funnel, cabin, brass-striped hull) on a blue stand; the herb shelf is `herb-shelf-hall`, the elf shelf in oak.
+- **Floors:** `floor-hall-rush` (contrast cut a third, three tones to two, tan), `-planks`, `-slate` carry long
+  scuff and stain marks and are flipped per 3 by 3 block, so the 48 px grid is gone. Hand placed scuffs at every
+  room door and in front of the hearths; the main room gets scuffs under the new tables.
+- **Hangings:** the five hangings are dressed (twill, two folds, a diamond band top and bottom, gold tassels) and
+  cast a soft shadow on the stone. `runner-v` is mirrored, so no sideways light.
+- **Hearth wall:** `chimney-breast` (96x48 dressed stone, cornice) sits behind the hearth; the plaque is cut to 14
+  rows and sits on the hood with its own shadow, brass pins and two corbels.
+- **Hub:** two hand-in trestle tables on the south wall, a planter in each south corner; the door to hearth aisle
+  stays clear. The human is brown haired in red, the Brimmer (sage coat, ginger) stands beside, a head shorter.
+- **Larder:** casks to the south-east corner, the loose crock shelf on the north wall, the cloche by the sacks.
+- **Stubs:** the west stub is an arch recess (its lamp dropped); the east stub swaps its lamp for `hang-stitch`.
+- **Dusk:** each lamp and fire also gets a pool on the floor below, so the floors light, not only the walls.
+- Weakest: the ferry and keystone are still tiny at game size; the plank stain streaks are dark red; the hub
+  tables are the same drawing as the Foragers' trestle; the breast is lighter than the wall stone.

@@ -1,4 +1,4 @@
-"""V6n1 (note 136, V6 rulings 1 to 3): the restored village hall key frame in the kingdom stone set.
+"""V6n2 (note 136, V6 rulings 1 to 3): the restored village hall key frame in the kingdom stone set.
 
     python3 art-source/interiors/kingdom/keyframe_hall.py
 
@@ -9,8 +9,8 @@ warm boards and the big hearth in the Hearth, dressed flags, a rich rug and maro
 Seat. The hub: the plaque with six marks over the hearth, the tank right of it, the Guests' Board in its
 corridor alcove; a scroll at every scroll marker; a room reward object in each room (`seed_hall.py`).
 Windows with night glass, lamps lit at dusk with the round pool, a human and a Brimmer on the game's
-ground shadow. Writes `art-source/build/review/v6n1-hall-3x.png`, `v6n1-hall-dusk-3x.png` and
-`v6n1-set-8x.png` (not committed). The map is not changed.
+ground shadow. Writes `art-source/build/review/v6n2-hall-3x.png`, `v6n2-hall-dusk-3x.png` and
+`v6n2-set-8x.png` (not committed). The map is not changed.
 """
 import importlib.util
 import json
@@ -44,8 +44,8 @@ FOR = (3, 3, 10, 9)  # Foragers' Shelf: rush, green
 HEA = (37, 3, 44, 9)  # Hearth: warm boards
 LAR = (3, 18, 10, 23)  # Larder: slate
 SEAT = (37, 18, 44, 23)  # The Last Seat: dressed flags (the dwarf's finer cut), a rich rug
-FLOORS = [(FOR, "cov/floor-rush"), (HEA, "cov/floor-planks"), (LAR, "cov/floor-slate"), (SEAT, "dwarf/flag-")]
-ARCHES = {(16, 8): "l", (17, 8): "m", (18, 8): "r", (8, 13): "l", (9, 13): "m", (10, 13): "r",
+FLOORS = [(FOR, "floor-hall-rush"), (HEA, "floor-hall-planks"), (LAR, "floor-hall-slate"), (SEAT, "dwarf/flag-")]
+ARCHES = {(3, 13): "l", (4, 13): "m", (5, 13): "r", (16, 8): "l", (17, 8): "m", (18, 8): "r", (8, 13): "l", (9, 13): "m", (10, 13): "r",
           (11, 13): "l", (12, 13): "m", (13, 13): "r", (37, 13): "l", (38, 13): "m", (39, 13): "r"}
 WINDOWS = {(10, 4), (37, 4)}  # (column, floor row below): the back wall of the two north rooms
 
@@ -55,26 +55,30 @@ WALLP = [
     ("hang-hearth", 612, 26), ("scroll-hearth", 697, 42),
     ("hang-larder", 124, 266), ("scroll-larder", 64, 282),
     ("banner-seat", 592, 266), ("banner-seat", 624, 266), ("scroll-seat", 688, 282),
-    ("banner-hall", 304, 90), ("tank", 414, 88), ("scroll-water", 448, 106),
+    ("chimney-breast", 320, 80), ("banner-hall", 296, 90), ("tank", 414, 88), ("scroll-water", 448, 106),
     ("guests-board", 528, 154), ("scroll-guests", 560, 170), ("reward-guests", 576, 170),
+    ("hang-stitch", 680, 170),
 ]
-LATE = [("plaque", 324, 94)]  # over the hearth's hood: mounted on the chimney breast
+LATE = [("plaque", 324, 82)]  # over the hearth's hood: mounted on the chimney breast
 WINP = [(10 * TS, 16), (37 * TS, 16)]
-LAMPS = [(144, 30), (272, 94), (496, 94), (64, 174), (224, 174), (672, 174), (146, 270), (704, 270), (672, 254)]
+LAMPS = [(144, 30), (272, 94), (496, 94), (224, 174), (146, 270), (704, 270), (672, 254)]
 # rugs: name, px x, px y
 RUGS = [("runner-v", 368, 144), ("runner-v", 368, 240), ("kingdom/mat-rush", 280, 280), ("kingdom/mat-rush", 408, 280),
         ("kingdom/mat-rush", 640, 88), ("rug-seat", 608, 312)]
 # standing: name, px x, foot row
 BUILT = [
-    ("elf/herb-shelf-0", 48, 4), ("reward-forager", 84, 3), ("brimmer/trestle-table", 80, 7),
+    ("herb-shelf-hall", 48, 4), ("reward-forager", 84, 3), ("brimmer/trestle-table", 80, 7),
     ("brimmer/potting-bench-0", 128, 9), ("elf/plant-stand", 160, 6),
     ("dwarf/hearth-wide-lit", 648, 3), ("brimmer/settle-2", 600, 6), ("brimmer/settle-2", 680, 6),
     ("brimmer/log-rack-low", 592, 9), ("reward-hearth", 694, 8),
-    ("brimmer/klarder", 48, 19), ("kingdom/crock-shelf-a", 160, 19), ("kingdom/crock-shelf-b", 144, 23),
-    ("brimmer/cask-stack", 112, 23), ("kingdom/sack-stack", 48, 23), ("reward-larder", 100, 21),
+    ("brimmer/klarder", 48, 19), ("kingdom/crock-shelf-a", 160, 19), ("kingdom/crock-shelf-b", 100, 19),
+    ("brimmer/cask-stack", 142, 23), ("kingdom/sack-stack", 48, 23), ("reward-larder", 100, 23),
     ("high-seat", 600, 19), ("reward-seat", 694, 20),
     ("kingdom/crates-c", 264, 8), ("dwarf/hearth-lit", 352, 8), ("reward-water", 464, 7), ("ledger-stand", 480, 7),
     ("herb-stall", 312, 12), ("kingdom/bench", 280, 17), ("kingdom/bench", 408, 17),
+    # V6n2 hub: hand-in tables along the south wall, planters in the corners; the aisle (x 336 to 432) stays clear
+    ("brimmer/trestle-table", 272, 21), ("brimmer/trestle-table", 432, 21), ("elf/plant-stand", 256, 21),
+    ("elf/plant-stand", 496, 21),
 ]
 LIT = {"dwarf/hearth-wide-lit": 44, "dwarf/hearth-lit": 34}  # lit built-ins and their pool radius
 
@@ -104,7 +108,7 @@ def pic(name, t):
 def tiles_all():
     t = dict(ks.load())
     t.update(sh.load())
-    t["runner-v"] = np.rot90(t["rug-runner"]).copy()  # the Outpost runner turned to run door to hearth
+    t["runner-v"] = px.read_indexed(os.path.join(HERE, "runner-v.png"))  # V6n2: upright, symmetric, flat light
     for n in "abcd":
         pic("dwarf/flag-" + n, t)
     return t
@@ -133,7 +137,13 @@ def shell(g, w, h, t):
             if inr(r, x, y):
                 if name.endswith("-"):  # the dressed flags: a layout per block, no neighbour repeat
                     return cut(pic(name + "abcd"[ko.pick(x // 3 + 40, y // 3)], t), x, y)
-                return cut(pic(name, t), x, y)
+                b = pic(name, t)  # V6n2: flipped per 3 by 3 block, so the 48 px grid does not show
+                v = ko.pick(x // 3 + 11, y // 3 + 5)
+                if v & 1:
+                    b = b[:, ::-1]
+                if v & 2:
+                    b = b[::-1]
+                return cut(b, x, y)
         by = y // 3
         xx = x + by % 3  # the running bond of the Outpost
         return cut(t["flag-" + "abcd"[ko.pick(xx // 3, by)]], xx, y)
@@ -147,11 +157,44 @@ def shell(g, w, h, t):
             for dx, c in enumerate(row):
                 if c == "x" and out[y0 + dy, x0 + dx] in (ko.K3, ko.K4):
                     out[y0 + dy, x0 + dx] = ko.CR2
+    wear_rooms(out, t)
     return out
+
+
+WEAR_ROOMS = [("p", 98, 142), ("q", 108, 130), ("s", 120, 150), ("t", 92, 152), ("s", 110, 118), ("t", 84, 100),
+              ("p", 644, 142), ("q", 652, 130), ("s", 660, 150), ("t", 636, 152), ("s", 650, 70), ("t", 668, 72),
+              ("s", 604, 150), ("p", 98, 292), ("q", 108, 304), ("s", 118, 294), ("t", 90, 298), ("s", 60, 340),
+              ("p", 644, 292), ("q", 652, 304), ("s", 660, 296), ("t", 636, 300), ("s", 604, 330)]
+HALL_WEAR = [("s", 300, 318), ("t", 330, 322), ("s", 450, 318), ("t", 480, 324), ("p", 372, 300), ("q", 360, 318)]
+
+
+def stepup(i):
+    return px.INDEX_OF.get((px.RAMP_OF[i], px.STEP_OF[i] + 1), i) if i else i
+
+
+def wear_rooms(out, t):
+    """V6n2: hand placed scuffs on the room floors (a step lighter, only on the room's own floor cells) and
+    in the main room under the new tables and by the door."""
+    for name, x0, y0 in WEAR_ROOMS:
+        for dy, row in enumerate(ko.BLOTS[name]):
+            for dx, c in enumerate(row):
+                x, y = x0 + dx, y0 + dy
+                if c == "x" and any(inr(r, x // TS, y // TS) for r, _ in FLOORS):
+                    out[y, x] = stepup(out[y, x])
+    for name, x0, y0 in HALL_WEAR:
+        for dy, row in enumerate(ko.BLOTS[name]):
+            for dx, c in enumerate(row):
+                if c == "x" and out[y0 + dy, x0 + dx] in (ko.K3, ko.K4):
+                    out[y0 + dy, x0 + dx] = ko.CR2
 
 
 def rgba(a, pal):
     return Image.fromarray(px.to_rgba(a, pal), "RGBA")
+
+
+HAIR = {(51, 11, 27): (46, 2, 23), (82, 13, 24): (61, 6, 17), (117, 29, 19): (87, 24, 19),
+        (158, 65, 32): (115, 63, 43), (199, 115, 52): (143, 107, 77), (232, 176, 93): (171, 148, 113)}
+G, H = None, 0
 
 
 def compose(base, t, pal, dusk=False):
@@ -164,19 +207,32 @@ def compose(base, t, pal, dusk=False):
     for x, y in WINP:
         out.alpha_composite(rgba(t["window-night" if dusk else "window"], pal), (x, y))
     for name, x, y in WALLP:
-        out.alpha_composite(rgba(dim(pic(name, t)), pal), (x, y))
+        im = rgba(dim(pic(name, t)), pal)
+        if name.startswith(("hang", "banner")):  # V6n2: a soft shadow on the stone, down and right
+            sh = Image.new("RGBA", im.size, (20, 12, 10, 0))
+            sh.putalpha(im.getchannel("A").point(lambda v: 110 if v else 0))
+            out.alpha_composite(sh, (x + 1, y + 2))
+        out.alpha_composite(im, (x, y))
     floor_layer = np.asarray(out).copy()
     stand, glow = [], []
     for name, x, row in BUILT:
         a = pic(name, t)
         im = rgba(a if name in LIT else dim(a), pal)
         stand.append((im, x, (row + 1) * TS, True))
-        if name in LIT:
+        if name in LIT:  # V6n2: the pool lands on the floor in front of the fire, not on the hood
+            glow.append((x + im.width / 2, (row + 1) * TS + 8, LIT[name] + 10))
             glow.append((x + im.width / 2, (row + 1) * TS - 14, LIT[name]))
-    human = kf.person("human-m", ["hair-side-part-back", "body", "eyes", "trousers", "shirt", "boots",
-                                  "hair-side-part-front"])
+    human = Image.new("RGBA", (16, 36))
+    for layer in ("hair-side-part-back", "body", "eyes", "trousers", "shirt", "boots", "hair-side-part-front"):
+        im = kf.person("human-m", [layer])
+        if layer.startswith("hair"):  # V6n2: a dark brown human, the Brimmer keeps the ginger
+            arr = np.asarray(im).copy()
+            for src, dst in HAIR.items():
+                arr[(arr[..., :3] == src).all(-1) & (arr[..., 3] > 0), :3] = dst
+            im = Image.fromarray(arr, "RGBA")
+        human.alpha_composite(im)
     stand.append((human, 21 * TS, 15 * TS - 2, False))  # a caller in the main room
-    stand.append((ko.sage_coat(pal), 26 * TS + 4, 15 * TS - 2, False))  # a Brimmer beside, for the scale
+    stand.append((ko.sage_coat(pal), 19 * TS + 8, 15 * TS - 2, False))  # a Brimmer beside, for the scale
     for im, x, ground, prop in sorted(stand, key=lambda s: s[2]):
         size = rs.prop_size(im.width) if prop else rs.figure_size()
         rs.under(out, x + im.width / 2, ground, size, "dirt", 1)
@@ -192,6 +248,10 @@ def compose(base, t, pal, dusk=False):
             im = im.transpose(Image.FLIP_LEFT_RIGHT)
         lamps.append((im, x, y))
         glow.append((x + 8, y + 12, 26))
+        fy = (y + 12) // TS
+        while fy < H and G[fy, (x + 8) // TS] in (WALL, SCROLL_GID):
+            fy += 1
+        glow.append((x + 8, fy * TS + 10, 34))  # V6n2: and the pool on the floor below the lamp
     if dusk:
         cur = np.asarray(out)
         floor = (cur == floor_layer).all(-1) & (cur[..., 3] > 0)
@@ -212,8 +272,13 @@ def compose(base, t, pal, dusk=False):
     return out
 
 
+EXTRA = ["herb-shelf-hall", "chimney-breast", "floor-hall-rush", "floor-hall-planks", "floor-hall-slate"]
+
+
 def set_sheet(t, pal):
-    names = sh.NAMES
+    for n in EXTRA:
+        pic(n, t)
+    names = sh.NAMES + EXTRA
     rows, cur, wd = [], [], 2
     for n in names:
         a = t[n]
@@ -236,25 +301,27 @@ def set_sheet(t, pal):
     bg = Image.new("RGBA", (im.width, im.height + 10), (122, 108, 94, 255))
     bg.alpha_composite(im, (0, 10))
     big = bg.resize((bg.width * 8, bg.height * 8), Image.NEAREST)
-    ImageDraw.Draw(big).text((8, 6), "V6n1: restored hall pieces (8x)", fill=(235, 225, 205, 255))
+    ImageDraw.Draw(big).text((8, 6), "V6n2: restored hall pieces (8x)", fill=(235, 225, 205, 255))
     return big
 
 
 def main():
     pal = px.variant_palette("home")
+    global G, H
     g, w, h = load()
+    G, H = g, h
     t = tiles_all()
     base = shell(g, w, h, t)
     day = compose(base.copy(), t, pal)
     dusk = compose(base.copy(), t, pal, dusk=True)
     os.makedirs(REVIEW, exist_ok=True)
-    kw.framed(day, "Village hall restored, kingdom stone, V6n1 key frame (3x)").save(
-        os.path.join(REVIEW, "v6n1-hall-3x.png"))
-    kw.framed(dusk, "Village hall restored at dusk: lamps and fires lit, night glass, V6n1 (3x)").save(
-        os.path.join(REVIEW, "v6n1-hall-dusk-3x.png"))
-    set_sheet(t, pal).save(os.path.join(REVIEW, "v6n1-set-8x.png"))
+    kw.framed(day, "Village hall restored, kingdom stone, V6n2 key frame (3x)").save(
+        os.path.join(REVIEW, "v6n2-hall-3x.png"))
+    kw.framed(dusk, "Village hall restored at dusk: lamps and fires lit, night glass, V6n2 (3x)").save(
+        os.path.join(REVIEW, "v6n2-hall-dusk-3x.png"))
+    set_sheet(t, pal).save(os.path.join(REVIEW, "v6n2-set-8x.png"))
     d, n = kw.grey(day, pal), kw.grey(dusk, pal)
-    print(f"v6n1 hall: day median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f}), "
+    print(f"v6n2 hall: day median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f}), "
           f"dusk median grey {n[2]:.0f} (quartiles {n[1]:.0f} to {n[3]:.0f})")
 
 
