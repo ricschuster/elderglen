@@ -3197,3 +3197,22 @@ benches. The turned benches are the only pieces with this much vertical plank st
    standing on the floor with light below the seat.
 
 No Must items. Ready for the owner's look after the Should items, or as it stands if the owner accepts the posts.
+
+### Built: V6q13 (2026-12-16)
+
+The fixes from review V6q12 on the turned entry benches. `hand_v6q13.py` edits `bench-w.png` and `bench-b-e.png` (28 by 64) in
+place from explicit rects, strokes and pixel lists (no noise, existing palette only) and refuses to run twice (hash check against
+the V6q11 result). Review images `v6q13-hall-3x.png`, `v6q13-hall-dusk-3x.png`, `v6q13-set-8x.png`; median grey day 149, dusk 93.
+
+1. North stubs: removed; the end cap (y 4) is the top edge. No stub under the cap (the cap runs straight into the seat).
+2. Rail one palette step darker than the seat (face `B`, seat `C`/`D`), lit top cap kept, one long seam; the join shade is
+   deeper (`70` then `A`), so the seat reads lighter and lower than the rail.
+3. `turned_bench_shade`: the wall side stone column one more step darker; the 2 column floor shadow runs y 2 to 58 (stronger
+   on the near column); one extra shaded row under the south feet. Nothing spills past 2 columns.
+4. Cushions (`bench-b-e`): brighter lit top row, a darker red lower right row, 1 px rounded corners (now filled with the seat
+   plank, the V6q11 corners were transparent holes).
+5. Seat seams thinned to every second one (the seam at x 19 is gone, two planks remain).
+6. Both south legs 1 px longer (feet at y 62 to 63).
+
+- **Weakest left:** the pieces are still tall, narrow slabs at 28 by 64, and the cushions are small at 3x so they still lean
+  toward red strips; the wall side shade is subtle at dusk.

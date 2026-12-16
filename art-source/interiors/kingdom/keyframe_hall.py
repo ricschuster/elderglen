@@ -10,8 +10,8 @@ Seat. The hub: the plaque with six marks over the hearth, the tank right of it, 
 corridor alcove; a scroll at every scroll marker; a room reward object in each room (`seed_hall.py`).
 Windows with night glass, lamps lit at dusk with the round pool, a human and a Brimmer on the game's
 ground shadow. V6q4: a seamless runner, bay lamps, solid piers, the hand placed marks (`marks-v6q6.json`).
-Writes `art-source/build/review/v6q11-hall-3x.png`, `v6q11-hall-dusk-3x.png` and
-`v6q11-set-8x.png` (not committed). The map is not changed.
+Writes `art-source/build/review/v6q13-hall-3x.png`, `v6q13-hall-dusk-3x.png` and
+`v6q13-set-8x.png` (not committed). The map is not changed.
 """
 import importlib.util
 import json
@@ -352,16 +352,21 @@ def turned_bench_shade(out, pal):
         top = (row + 1) * TS - 64
         wx = x + (0 if name == "bench-w" else 27)  # the wall side column of the 28 wide piece
         sgn = -1 if name == "bench-w" else 1
-        for yy in range(top + 8, top + 50):  # one column of shade, one step darker
+        for yy in range(top + 4, top + 55):  # V6q13: the wall side stone column, one more step darker
             if a[yy, wx, 3] and a[yy, wx, :3].sum():
-                i = np.abs(cols - a[yy, wx, :3] * 0.8).sum(-1).argmin()
+                i = np.abs(cols - a[yy, wx, :3] * 0.64).sum(-1).argmin()
                 a[yy, wx, :3] = cols[i]
-        for k in (1, 2):  # the floor shadow, two more columns along the wall side
-            for yy in range(top + 8, top + 62):
+        for k, f in ((1, 0.8), (2, 0.88)):  # V6q13: the 2 column floor shadow, the full length (y 2 to 58)
+            for yy in range(top + 2, top + 59):
                 px_ = wx + sgn * k
                 if 0 <= px_ < a.shape[1] and a[yy, px_, 3] and a[yy, px_, :3].sum():
-                    i = np.abs(cols - a[yy, px_, :3] * 0.88).sum(-1).argmin()
+                    i = np.abs(cols - a[yy, px_, :3] * f).sum(-1).argmin()
                     a[yy, px_, :3] = cols[i]
+        for xx in list(range(x + 1, x + 8)) + list(range(x + 19, x + 26)):  # V6q13: one extra row under the south feet
+            yy = top + 64
+            if a[yy, xx, 3] and a[yy, xx, :3].sum():
+                i = np.abs(cols - a[yy, xx, :3] * 0.8).sum(-1).argmin()
+                a[yy, xx, :3] = cols[i]
     out.paste(Image.fromarray(a, "RGBA"))
 
 
@@ -510,7 +515,7 @@ def set_sheet(t, pal):
     bg = Image.new("RGBA", (im.width, im.height + 10), (122, 108, 94, 255))
     bg.alpha_composite(im, (0, 10))
     big = bg.resize((bg.width * 8, bg.height * 8), Image.NEAREST)
-    ImageDraw.Draw(big).text((8, 6), "V6q11: turned benches (8x) after the hand drawn pieces, old benches at the end", fill=(235, 225, 205, 255))
+    ImageDraw.Draw(big).text((8, 6), "V6q13: turned benches (8x) after the hand drawn pieces, old benches at the end", fill=(235, 225, 205, 255))
     return big
 
 
@@ -533,12 +538,12 @@ def main():
     dusk = compose(base.copy(), t, pal, dusk=True)
     os.makedirs(REVIEW, exist_ok=True)
     kw.framed(day, "Village hall restored, kingdom stone, V6q4 key frame V6q6 (3x)").save(
-        os.path.join(REVIEW, "v6q11-hall-3x.png"))
+        os.path.join(REVIEW, "v6q13-hall-3x.png"))
     kw.framed(dusk, "Village hall restored at dusk: lamps and fires lit, night glass, V6q6 (3x)").save(
-        os.path.join(REVIEW, "v6q11-hall-dusk-3x.png"))
-    set_sheet(t, pal).save(os.path.join(REVIEW, "v6q11-set-8x.png"))
+        os.path.join(REVIEW, "v6q13-hall-dusk-3x.png"))
+    set_sheet(t, pal).save(os.path.join(REVIEW, "v6q13-set-8x.png"))
     d, n = kw.grey(day, pal), kw.grey(dusk, pal)
-    print(f"v6q11 hall: day median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f}), "
+    print(f"v6q13 hall: day median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f}), "
           f"dusk median grey {n[2]:.0f} (quartiles {n[1]:.0f} to {n[3]:.0f})")
 
 
