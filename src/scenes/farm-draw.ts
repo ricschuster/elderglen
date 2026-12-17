@@ -1173,9 +1173,25 @@ export function drawRooms(farm: FarmScene): void {
       const wash = hallWash(hall.roomStatus(room));
       if (!wash) continue;
       const [x0, y0, x1, y1] = regionRect(region);
-      farm.wash
-        .fillStyle(wash[0], wash[1])
-        .fillRect(x0!, y0!, x1! - x0!, y1! - y0!);
+      // Wash only the room's floor, back wall and the walls that ring them, not the void the rect reaches into.
+      const map = farm.map;
+      const inside = (tx: number, ty: number): boolean =>
+        !map.isBlocked(tx, ty) || map.isBackWall(tx, ty);
+      farm.wash.fillStyle(wash[0], wash[1]);
+      for (let ty = Math.floor(y0! / ts); ty < Math.ceil(y1! / ts); ty++) {
+        for (let tx = Math.floor(x0! / ts); tx < Math.ceil(x1! / ts); tx++) {
+          let near = false;
+          for (let dy = -1; dy <= 1 && !near; dy++)
+            for (let dx = -1; dx <= 1 && !near; dx++)
+              near = inside(tx + dx, ty + dy);
+          if (!near) continue;
+          const px = Math.max(tx * ts, x0!);
+          const py = Math.max(ty * ts, y0!);
+          const qx = Math.min((tx + 1) * ts, x1!);
+          const qy = Math.min((ty + 1) * ts, y1!);
+          farm.wash.fillRect(px, py, qx - px, qy - py);
+        }
+      }
     }
     return;
   }
