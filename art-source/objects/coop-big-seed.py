@@ -34,7 +34,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
 import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 
-FROZEN = False
+FROZEN = True
 I = px.INDEX_OF
 for _s in (".png", "-winter.png"):
     if FROZEN and os.path.exists(os.path.join(HERE, "coop-big" + _s)) and "--force" not in sys.argv:
