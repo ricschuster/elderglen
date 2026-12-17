@@ -3273,3 +3273,36 @@ restored composer's loading, shell and helpers, and composes the ruin by region.
   dark fill; the Larder slate and the Last Seat chequer keep a strong colour under the dim; the mixed seam is a hard cut at the
   room edge (a game-side wash will cover it); the hang-stitch and tank bay pieces are dark blocks; the runner was dropped
   (no rotted remnant yet); the shafts are plain dithered bands.
+
+### Built: V6r2 (2026-12-16)
+
+The shape pass on the ruined hall key frame. `art-source/interiors/kingdom/hand_v6r2.py` is a one-shot (refuses a second run by
+hashing the 48 V6r1 pieces) that edits and adds PNGs in `ruin/` from explicit polygons, strokes and pixel lists (no noise,
+existing palette only). `keyframe_hall_ruined.py` got new placement and compose code; `hall.json`, `keyframe_hall.py` and the
+restored outputs are untouched. Review images (not committed): `v6r2-hall-ruined-3x.png`, `v6r2-hall-ruined-dusk-3x.png`,
+`v6r2-hall-mixed-3x.png`, `v6r2-ruin-set-8x.png`.
+
+- **Long Table:** one hand drawn 440 by 64 picture, `table-wreck`, at (212, 164): the top fallen in three tilted slabs (west end
+  on the floor, one standing trestle under it, the middle slab broken flat, the east slab cracked), two trestles thrown on their
+  sides, both benches split and dropped, two stools on their sides, jagged splintered ends, a ground shadow and contact line.
+- **Room floors:** each room's floor ramps are remapped in the ruin compose (wood and parquet to grey timber, the Larder slate to
+  stone, the chequer one step down), then the cold dim. Missing boards with dark gaps (Hearth room, Foragers' Shelf), lifted and
+  missing tiles (Last Seat), missing flags showing earth (hall and Larder), and grime drifts along every wall foot, laid by a
+  run generator and clipped to the map's floor tiles.
+- **Great hall:** drift runs, fallen beam and stone heaps, toppled banner poles, the herb stall, ledger stand and the lost and
+  found crates drawn broken, and flag gaps. The aisle x 400 to 464 and the door stay clear.
+- **Holes:** `hole-big` redrawn as its own shape with broken flag edges and a lit north lip.
+- **Cold hearths:** ash heap, charred log ends, fallen grate, tipped pot with spilled ash, soot streaks on jambs and hood.
+- **Shafts:** stepped hand edges in three zones, a ragged top, a lit floor patch at each foot with debris in it, dust motes, and a
+  ragged roof hole (`roof-hole`) at the wall head (drawn after the dim, so it stays lit, dimmer at dusk).
+- **Mixed seam:** `mixed_frame` pastes the restored regions then dresses each seam with a ruined neighbour: a stone sill
+  (dark gap, lit step, worn lip) on the restored side and drifts, rubble and dust one tile into the passage mouth. Works for any
+  mix of regions (spans in `SEAMS`).
+- **Dark blocks:** `hang-stitch-ruin` is a torn cloth with a lit fold and frayed edge; `tank-ruin` is a cracked empty tank with
+  a dry silt line, glass shards and a chip out of the pane. The runner stays absent (ruling). The tint stays neutral; the snap
+  no longer lands on teal ramps.
+- **Median grey:** restored day 149, ruined day 99, ruined dusk 68, mixed 100.
+- **Weakest:** the dusk frame still reads mauve (the palette snap of the dim, as in V6r1); the roof holes are bright blue blobs;
+  the Larder slate lost its teal and now reads as hall stone with a darker grout; the wreck is dark and heavy next to the pale
+  floor; the earth gaps and herb stall canopy are the most saturated bits.
+
