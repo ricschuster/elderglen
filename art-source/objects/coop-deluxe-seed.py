@@ -34,7 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import px  # noqa: E402
 
-FROZEN = False
+FROZEN = True
 BASE = "3412b1c1"           # the F2h big coop commit
 I = px.INDEX_OF
 for _s in (".png", "-winter.png"):
