@@ -1,0 +1,104 @@
+"""coop-review: the F1a base coop beside the approved cottage (note 137), for review only.
+
+Writes build/review/f1a-coop-3x.png and f1a-coop-winter-3x.png: a grass strip, the cottage on
+the left, the coop to its right at true relative scale, a human and a Brimmer (halfling) by the
+coop door, a cow and a hen at game size, every standing sprite on the game ground shadow
+(placed-machines/redraw/review_shadow.py). Composed at 1x, scaled 3x nearest. The animals are
+painted from their code grids in src/scenes/art-animals.ts (parsed, review use only).
+Run from art-source/: python3 objects/coop-review.py [prefix]  (prefix default f1a)
+"""
+import os
+import re
+import sys
+
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+A = os.path.dirname(HERE)
+ROOT = os.path.dirname(A)
+sys.path.insert(0, os.path.join(A, "tools"))
+sys.path.insert(0, os.path.join(A, "placed-machines", "redraw"))
+import px  # noqa: E402
+import review_shadow as rs  # noqa: E402
+
+OUT = os.path.join(A, "build", "review")
+K = 3
+
+
+def pic(name, variant):
+    idx = px.read_indexed(os.path.join(HERE, name))
+    return Image.fromarray(px.to_rgba(idx, px.variant_palette(variant)), "RGBA")
+
+
+def figure(people):
+    out = Image.new("RGBA", (16, 36))
+    for name in ["hair-short-back", "body", "eyes", "trousers", "shirt", "boots", "hair-short-front"]:
+        im = Image.open(os.path.join(ROOT, "art", "people", people,
+                                     f"people-{people}-{name}.png")).convert("RGBA")
+        out.alpha_composite(im.crop((0, 0, 16, 36)))
+    return out
+
+
+def animal(key):
+    """Paint a GRIDS entry of art-animals.ts as paintGrid does (lit and shade edges, outline)."""
+    src = open(os.path.join(ROOT, "src", "scenes", "art-animals.ts")).read()
+    block = src[src.index(f'"{key}": {{'):]
+    block = block[:block.index("\n  },")]
+    pal = dict(re.findall(r'(\w):\s*"(#[0-9a-f]{6})"', block.split("rows:")[0].split("ramp:")[0]))
+    ramp = {}
+    if "ramp:" in block:
+        for ch, lit, shade in re.findall(r'(\w):\s*\["(#[0-9a-f]{6})",\s*"(#[0-9a-f]{6})"\]', block):
+            ramp[ch] = (lit, shade)
+    rows = re.findall(r'"([^"]+)",', block.split("rows:")[1])
+    h, w = len(rows), max(len(r) for r in rows)
+    at = lambda x, y: rows[y][x] if 0 <= y < h and 0 <= x < len(rows[y]) else "."
+    im = Image.new("RGBA", (w + 2, h + 2))
+    hexc = lambda s: tuple(int(s[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+    for y in range(-1, h + 1):
+        for x in range(-1, w + 1):
+            ch = at(x, y)
+            if ch == ".":
+                if any(at(x + dx, y + dy) != "." for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                    im.putpixel((x + 1, y + 1), hexc("#2a1d17"))
+                continue
+            col = pal.get(ch)
+            if ch in ramp:
+                if at(x, y - 1) == "." or at(x - 1, y) == ".":
+                    col = ramp[ch][0]
+                elif at(x, y + 1) == "." or at(x + 1, y) == ".":
+                    col = ramp[ch][1]
+            if col:
+                im.putpixel((x + 1, y + 1), hexc(col))
+    return im
+
+
+def scene(winter):
+    v = "home-winter" if winter else "home"
+    sfx = "-winter" if winter else ""
+    cot, coop = pic(f"cottage{sfx}.png", v), pic(f"coop{sfx}.png", v)
+    G = 160                       # the ground row the pictures stand on
+    Wd, Hd = 340, G + 14
+    out = Image.new("RGBA", (Wd, Hd), (200, 214, 220, 255) if winter else (150, 196, 214, 255))
+    grass = (226, 232, 236, 255) if winter else (96, 148, 62, 255)
+    out.paste(Image.new("RGBA", (Wd, Hd - (G - 60)), grass), (0, G - 60))
+    cx0 = 6
+    out.alpha_composite(cot, (cx0, G - cot.height + 1))
+    kx = cx0 + cot.width + 14
+    out.alpha_composite(coop, (kx, G - coop.height + 1))
+    human, brim = figure("human-m"), figure("halfling-m")
+    hen, cow = animal("animal-chicken"), animal("animal-cow")
+    # (sprite, left x, bottom row, kind)
+    stand = [(brim, kx - 17, G + 3, "fig"), (human, kx + 1, G + 5, "fig"),
+             (hen, kx + 60, G + 6, "ani"), (cow, kx + 100, G + 4, "ani")]
+    for im, x, b, kind in stand:
+        size = rs.figure_size() if kind == "fig" else rs.figure_size(im.width * 0.7)
+        rs.under(out, x + im.width / 2, b, size, "grass", 1)
+        out.alpha_composite(im, (x, b - im.height + 1))
+    return out.resize((Wd * K, Hd * K), Image.NEAREST)
+
+
+os.makedirs(OUT, exist_ok=True)
+PREFIX = sys.argv[1] if len(sys.argv) > 1 else "f1a"
+for winter, name in ((False, f"{PREFIX}-coop-3x.png"), (True, f"{PREFIX}-coop-winter-3x.png")):
+    scene(winter).save(os.path.join(OUT, name))
+    print("wrote", os.path.join("build", "review", name))

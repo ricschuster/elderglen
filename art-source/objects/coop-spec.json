@@ -1,0 +1,48 @@
+{
+  "comment": "Base coop (note 137, F1a), objects/coop.png and coop-winter.png, seeded by objects/coop-seed.py (to be frozen after the F1b shape pass: the PNGs are then the source). All numbers in the picture's pixels. The bottom 48 rows (52 to 99) are the 6 by 3 tile footprint, 96 wide; the roof rises above it to row 4. The house is x 0 to 64 (wall 4 to 60), the pen x 63 to 95. No overhang past the footprint's width.",
+  "width": 96,
+  "height": 100,
+  "doorX": 24,
+  "baseRow": 95,
+  "anchor": {
+    "x": 48,
+    "y": 99
+  },
+  "door": {
+    "x": 17,
+    "y": 63,
+    "w": 15,
+    "h": 33
+  },
+  "doorstep": {
+    "x": 15,
+    "y": 96,
+    "w": 19,
+    "h": 4
+  },
+  "solid": {
+    "x": 0,
+    "y": 52,
+    "w": 96,
+    "h": 48
+  },
+  "footprint": {
+    "w": 6,
+    "h": 3
+  },
+  "doorTile": {
+    "x": 1,
+    "y": 2
+  },
+  "henHatch": {
+    "x": 45,
+    "y": 80,
+    "w": 8,
+    "h": 8
+  },
+  "vent": {
+    "x": 32,
+    "y": 46,
+    "r": 4
+  }
+}
