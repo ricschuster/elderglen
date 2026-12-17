@@ -15,6 +15,9 @@ barn's doors, the cow in front of them; writes build/review/{prefix}-barn-3x.png
 With --open (F2ch, with --tiers3 or alone): the coops' open hen hatch pictures, names carry -open.
 From F2bg on it also writes the open gate pictures, {prefix}-barn-open-3x.png and
 -open-winter-3x.png, with the human by the people door and the cow by the gate.
+With --barn-tiers (note 137 F2Ba): the cottage, the base barn and the big barn side by side, the
+people by the big barn's doors; writes build/review/{prefix}-barn-big-3x.png and -winter-3x.png,
+with --open the open gate pictures, {prefix}-barn-big-open-3x.png and -open-winter-3x.png.
 """
 import os
 import re
@@ -106,6 +109,32 @@ def barn_scene(winter, stem="barn"):
     return out.resize((Wd * K, Hd * K), Image.NEAREST)
 
 
+def barn_tiers(winter, opened):
+    v = "home-winter" if winter else "home"
+    sfx = ("-open" if opened else "") + ("-winter" if winter else "")
+    cot = pic(f"cottage{'-winter' if winter else ''}.png", v)
+    barn, big = pic(f"barn{sfx}.png", v), pic(f"barn-big{sfx}.png", v)
+    G = 160
+    Wd, Hd = 6 + cot.width + 14 + barn.width + 22 + big.width + 30, G + 14
+    out = Image.new("RGBA", (Wd, Hd), (200, 214, 220, 255) if winter else (150, 196, 214, 255))
+    grass = (226, 232, 236, 255) if winter else (96, 148, 62, 255)
+    out.paste(Image.new("RGBA", (Wd, Hd - (G - 60)), grass), (0, G - 60))
+    out.alpha_composite(cot, (6, G - cot.height + 1))
+    ax = 6 + cot.width + 14
+    out.alpha_composite(barn, (ax, G - barn.height + 1))
+    bx = ax + barn.width + 22
+    out.alpha_composite(big, (bx, G - big.height + 1))
+    human, brim = figure("human-m"), figure("halfling-m")
+    cow = animal("animal-cow")
+    stand = [(human, bx + 16, G + 6, "fig"), (brim, bx + 84, G + 3, "fig"),
+             (cow, bx + 46, G + 9, "ani")]
+    for im, x, b, kind in stand:
+        size = rs.figure_size() if kind == "fig" else rs.figure_size(im.width * 0.7)
+        rs.under(out, x + im.width / 2, b, size, "grass", 1)
+        out.alpha_composite(im, (x, b - im.height + 1))
+    return out.resize((Wd * K, Hd * K), Image.NEAREST)
+
+
 def scene(winter, tiers=0):
     v = "home-winter" if winter else "home"
     sfx = "-winter" if winter else ""
@@ -143,6 +172,13 @@ TIERS = 2 if "--tiers3" in sys.argv else (1 if "--tiers" in sys.argv else 0)
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 PREFIX = ARGS[0] if ARGS else "f1a"
 STEM = ("coop", "coop-big", "coop-deluxe")[TIERS]
+if "--barn-tiers" in sys.argv:
+    OS = "-open" if OPEN else ""
+    for winter, name in ((False, f"{PREFIX}-barn-big{OS}-3x.png"),
+                         (True, f"{PREFIX}-barn-big{OS}-winter-3x.png")):
+        barn_tiers(winter, OPEN).save(os.path.join(OUT, name))
+        print("wrote", os.path.join("build", "review", name))
+    sys.exit(0)
 if "--barn" in sys.argv:
     shots = [(False, "barn", f"{PREFIX}-barn-3x.png"), (True, "barn", f"{PREFIX}-barn-winter-3x.png")]
     if os.path.exists(os.path.join(HERE, "barn-open.png")):

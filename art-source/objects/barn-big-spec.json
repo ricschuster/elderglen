@@ -1,0 +1,95 @@
+{
+  "comment": "Big barn (note 137, F2Ba), objects/barn-big.png and barn-big-winter.png (gate closed), barn-big-open.png and barn-big-open-winter.png (gate open). Seeded by barn-big-seed.py from the base barn pictures at commit 2b16b8c9: every row from the wall plate down (80 to 127) is the base barn's own, so size, anchor, footprint, people door, door tile (1, 3), gate, window and plinth match barn-spec.json. New: a weathered oak shingle roof on the same hip and cross gable silhouette, an oak ridge capping, a scalloped bargeboard with drops, a loft door under a hoist beam (pulley, rope, hook) in the vent's place, two gable struts. All numbers in the picture's pixels.",
+  "width": 112,
+  "height": 128,
+  "doorX": 24,
+  "baseRow": 123,
+  "anchor": {
+    "x": 56,
+    "y": 127
+  },
+  "door": {
+    "x": 17,
+    "y": 91,
+    "w": 15,
+    "h": 33
+  },
+  "doorstep": {
+    "x": 15,
+    "y": 124,
+    "w": 19,
+    "h": 4
+  },
+  "gate": {
+    "x": 41,
+    "y": 82,
+    "w": 30,
+    "h": 42
+  },
+  "gateStep": {
+    "x": 38,
+    "y": 124,
+    "w": 36,
+    "h": 4
+  },
+  "solid": {
+    "x": 0,
+    "y": 64,
+    "w": 112,
+    "h": 64
+  },
+  "footprint": {
+    "w": 7,
+    "h": 4
+  },
+  "doorTile": {
+    "x": 1,
+    "y": 3
+  },
+  "window": {
+    "x": 84,
+    "y": 90,
+    "w": 16,
+    "h": 12
+  },
+  "files": {
+    "closed": "barn-big.png",
+    "closedWinter": "barn-big-winter.png",
+    "open": "barn-big-open.png",
+    "openWinter": "barn-big-open-winter.png"
+  },
+  "roof": {
+    "ridgeRows": [8, 12],
+    "eaveRow": 77,
+    "arrisLeft": [
+      [25, 12],
+      [7, 77]
+    ],
+    "gableApex": [55, 46],
+    "vergeRows": 3,
+    "boardRows": 3
+  },
+  "loftDoor": {
+    "x": 50,
+    "y": 58,
+    "w": 13,
+    "h": 16
+  },
+  "hoistBeam": {
+    "x": 53,
+    "y": 49,
+    "w": 6,
+    "h": 9
+  },
+  "pulley": {
+    "x": 54,
+    "y": 58,
+    "w": 4,
+    "h": 4
+  },
+  "rope": {
+    "x": 57,
+    "y": 62,
+    "hookY": 73
+  }
+}
