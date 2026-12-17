@@ -167,7 +167,13 @@ def fronts(frame, plist, g, state):
 # blocks when the piece has at least BLOCK_PX opaque pixels in its foot row band (the base, not the overhang that
 # `fronts` draws). Pieces named here are walkable on purpose so a guarantee holds (see the built note).
 BLOCK_PX = 40
-UNBLOCK = {"restored": set(), "ruined": set()}  # (tx, ty) tiles freed to keep a guarantee
+# (tx, ty) tiles freed to keep a guarantee: a scroll or the feast start reachable, or no new one tile dead end beside a
+# piece (the lectern at 29,16 holds a feast start; the Hearth room's log rack, the Larder's counters and crates, and the
+# ruined rubble by the Larder and Last Seat scrolls and in room corners each leave one end tile free).
+UNBLOCK = {
+    "restored": {(1, 16), (2, 16), (6, 16), (10, 22), (29, 16), (35, 22), (39, 28), (42, 22), (43, 22)},
+    "ruined": {(2, 16), (6, 16), (11, 28), (12, 21), (23, 29), (36, 21), (38, 21), (39, 21), (49, 7), (52, 7), (52, 9)},
+}
 RUIN_BLOCKS = ("rubble", "beam", "trestle", "barrel-staves", "plank", "pl-", "reward")
 
 

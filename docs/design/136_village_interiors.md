@@ -3806,3 +3806,25 @@ The hall in game as baked region pictures (ruling V6s), no art changed and `hall
 4. **Hall collision follows the room's state.** A restored room blocks its furniture (tables, benches, counters,
    the reward object). A ruined room blocks only big wreckage (rubble heaps, fallen beams, the reward stand); small
    debris and holes stay walkable. Collision changes when the room flips. The main aisle and every door stay clear.
+
+### Built: V6s2 (2026-12-17)
+
+Hall collision per room state (ruling 4). No art and no `hall.json` change.
+
+- **Data:** `bake_hall.py` writes `blocks` (state, then region, then `[tx, ty]`) into `hall-art.json` from the pieces' foot row
+  bands (at least 40 opaque pixels in the tile's base, so the overhang `fronts` draws stays walkable). Restored: every built-in
+  (tables, benches, counters, shelves, rewards, hearths, crates, planters, lectern, pole) except the Long Table benches and
+  stools. Ruined: rubble heaps, beams, trestles, barrel staves, standing planks and the reward stands; the cold hearths, shelves
+  and crates of the ruin, holes and small debris stay walkable.
+- **Game:** `blocking.ts` adds the hall's tiles for each region's state from `Hall.completedRooms` (`hallTileBlocked` in
+  `hall-art.ts`); the map's walls stay the map's. It follows a room flipping with the art.
+- **Counts:** restored 79 tiles (foragers 12, hearth 17, larder 17, last-seat 9, shared 23, water 1), ruined 29 (shared 14,
+  foragers 3, hearth 3, larder 4, last-seat 4, guests 1).
+- **Unblocked to keep a guarantee** (`UNBLOCK`): restored 9 tiles (lectern 29,16 holds a feast start; log rack ends, Larder
+  counter and crate ends, a Shelf end) and ruined 11 (rubble at the Larder and Last Seat scroll tiles, and corner heaps that
+  left a one tile nook). Some pieces are therefore blocked only in the middle.
+- **Judgement:** the Long Table is already blocked by the map (rows 11 and 12); its benches stay walkable as the feast seats
+  and so row 13 stays a cross corridor. Dead ends are counted against the bare map, four way.
+- **Tests:** `tests/hall-collision.test.ts` floods from the door in nine states (all ruined, all restored, each room alone,
+  five of six): door, scrolls, plaque, seats and feast starts reachable, aisle x 25 to 28 clear, no new nook, no cut off floor.
+- **Review:** `art-source/build/review/v6s2-hall-collision.png` (mixed) and `-restored.png`, blocked tiles tinted red.
