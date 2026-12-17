@@ -3777,3 +3777,26 @@ is right for a different floor kind, but see Should 2.
    until the last room is done (handoff 2026-12-16d, note 40 decisions 3 and 6).
 3. Pieces a person can stand behind are drawn in front of the player by foot row, so depth reads as in the rest of
    the game; collision stays the map's.
+
+### Built: V6s1 (2026-12-17)
+
+The hall in game as baked region pictures (ruling V6s), no art changed and `hall.json` untouched.
+
+- **Export:** `kingdom/bake_hall.py` composes the restored and ruined day key frames at 1x without the review figures
+  and cuts them by the seven region rects (walls included; "shared" is the whole map with the room rects clear).
+  `export.py hall` packs `art/interiors/interior-hall-<region>` (restored and ruined), `-seams` and `-fronts`, and
+  writes `src/content/hall-art.json` (rects, rooms, seams, fronts, lamps, windows).
+- **Game:** `src/core/hall-art.ts` picks each region's state from `Hall.completedRooms`; "shared" is ruined until all
+  six rooms are done. `drawHall` (`farm-draw.ts`) draws the pictures with the ground, so a room finished at its scroll
+  shows as soon as the hand-in panel closes (the scene redraws on resume), not only on the next entry.
+- **Seams:** one picture per seam room (Foragers' Shelf, Larder, Hearth room, Last Seat): the pixels the key frame's
+  `seams` change, drawn while the room is restored and "shared" ruined. The bays have no seam, as in the key frame.
+- **Depth:** `hall.json` blocks only the walls, so every standing piece is walk through. Each piece's pixels over
+  walkable cells north of its foot row are a front (59: restored and ruined), sorted by foot like other tall pieces.
+- **Lamps:** the ten built-in lamps light (lit picture and a radius 2 glow, as the Outpost) in restored regions only;
+  the night glass goes over the windows.
+- **Match:** `review_v6s1.py` rebuilds the hall from the sheets: 99.87 percent of pixels equal the ruined and the
+  restored day key frames (100.00 without the review figures), mixed 99.86 (99.98). Review images
+  `v6s1-hall-game.png`, `-mixed.png`, `-restored.png` (people behind the entry hall crates).
+- **Not shown:** the grey wash for rooms not ready, the V6r12 polish, the plaque's marks by finished room (baked
+  all lit), the dusk dither pools and the fires' glow (the game's light stands in), furniture collision.
