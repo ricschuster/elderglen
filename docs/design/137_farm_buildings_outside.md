@@ -239,3 +239,22 @@ with its stable. Look only, never sampled (ADR 0002).
   stamped lumps with a blue grey underside, the lean-to's snow from a hand grid over its
   shingles (a ragged underside and caps on the front edge), the yard snow with hen tracks.
   Review images: `build/review/f2h-coop-big-3x.png` and `f2h-coop-big-winter-3x.png`.
+
+- **F2d (2026-12-17): deluxe coop seed (Opus).** `art-source/objects/coop-deluxe-seed.py`
+  writes `objects/coop-deluxe.png` and `coop-deluxe-winter.png`, the base and big coops' size,
+  anchor, footprint, door and doorstep (96 by 100, anchor (48, 99), door x 17 to 31, rows 63 to
+  95, door tile (1, 2)); numbers in `objects/coop-deluxe-spec.json`. It starts from the F2h big
+  coop as committed (read with `git show`), so the body, the oak shingle roof, the lean-to, the
+  door, peg, window and hatch carry over, and adds the top tier's two marks. A dovecote stands
+  on the nest box lean-to's roof (x 78 to 95): a small limewashed box between oak corner posts,
+  two tiers of pigeonholes over oak landing ledges, a grey dove on a ledge, its own front gable
+  in oak shingle with a bargeboard, an apex drop and the family's round vent, and an iron hen
+  weathervane on its apex; it gives the deluxe a third gable at the right, so the tier reads in
+  silhouette. A feeder fills the left bay: a boxed oak hopper with a little pitched lid hung
+  under the wall plate, a narrow boxed chute down the wall with two strap bands, and an oak
+  trough with grain on the plinth at its foot. Winter: the same on the big coop's winter
+  picture, with snow on the dovecote roof (shingles at its eaves), a lip on its bargeboard,
+  the ledges, the hopper lid and in the trough. Structure pass only; the shape pass, review and
+  hand draw round follow. Review images: `art-source/build/review/f2d-coop-deluxe-3x.png` and
+  `f2d-coop-deluxe-winter-3x.png`, the cottage and the three coops side by side, the human in
+  the deluxe's doorway (`python3 objects/coop-review.py f2d --tiers3`).
