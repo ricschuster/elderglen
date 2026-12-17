@@ -91,3 +91,14 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
 ## Open
 
 - None for the design. F0 (references) is next, then the F1 key frame.
+
+## Done: F0 references (2026-12-17d)
+
+Claude drove the owner's Stardew (Schuster save, tiers and greenhouse state switched by editing a
+copy, restored after). Ten shots, the farmer beside each building, in the git-ignored
+`docs/reference/stardew/screenshots/farm-buildings/`: base, big and deluxe barn and coop side by
+side, greenhouse ruin and repaired, log, plank and stone cabins with stables, silos, the farmhouse
+with its stable. Look only, never sampled (ADR 0002).
+
+- **Building site (not checked):** a silo set to 2 construction days drew nothing on the farm but
+  still blocked the farmer. So proposal 7 (a timber frame picture) is ours, not Stardew's.
