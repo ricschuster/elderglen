@@ -3827,6 +3827,11 @@ Hall collision per room state (ruling 4). No art and no `hall.json` change.
   and so row 13 stays a cross corridor. Dead ends are counted against the bare map, four way.
 - **Tests:** `tests/hall-collision.test.ts` floods from the door in nine states (all ruined, all restored, each room alone,
   five of six): door, scrolls, plaque, seats and feast starts reachable, aisle x 25 to 28 clear, no new nook, no cut off floor.
+- **Fix (owner, 2026-12-17):** the restored `UNBLOCK` list is gone. The owner found the lectern, the Foragers' herb shelf
+  and the Larder cupboard walk through; the log rack, the Hearth reward, the Larder crock shelf and chest were the same.
+  Every restored piece now blocks its base, and `fill_nooks` (`bake_hall.py`) blocks the one tile dead ends this leaves
+  (the tiles behind the tall back wall shelves, 10,21 and 35 to 37,21 and 42 to 43,21; the Hearth gaps 1 to 3,15 and 7,16;
+  the Larder floor 38,28), repeated until none is left. Feast start 7 moved off the lectern to 22,16.
 - **Review:** `art-source/build/review/v6s2-hall-collision.png` (mixed) and `-restored.png`, blocked tiles tinted red.
 
 ### Built: V6s3 (2026-12-17)
