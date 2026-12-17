@@ -161,6 +161,52 @@ def fronts(frame, plist, g, state):
     return out
 
 
+# V6s2 (ruling 4): which pieces block, by state. A restored room blocks its standing furniture (every built-in but the
+# Long Table benches and stools, which are the feast seats and the map already blocks the table); a ruined room blocks
+# big wreckage only: rubble heaps, fallen beams, trestles, barrel staves, standing planks and the reward stands. A tile
+# blocks when the piece has at least BLOCK_PX opaque pixels in its foot row band (the base, not the overhang that
+# `fronts` draws). Pieces named here are walkable on purpose so a guarantee holds (see the built note).
+BLOCK_PX = 40
+UNBLOCK = {"restored": set(), "ruined": set()}  # (tx, ty) tiles freed to keep a guarantee
+RUIN_BLOCKS = ("rubble", "beam", "trestle", "barrel-staves", "plank", "pl-", "reward")
+
+
+def block_tiles(frame_pieces, g, state):
+    """Blocked tiles per region for one state: {region: [[tx, ty], ...]} from the pieces' foot row bands."""
+    walk, _ = walkable(g)
+    out = {}
+    for im, x, foot, ax, ay, name in frame_pieces:
+        if state == "ruined" and not name.startswith(RUIN_BLOCKS):
+            continue
+        a = np.asarray(im)[..., 3] > 0
+        h, w = a.shape
+        top = foot - h
+        frow = (foot - 1) // TS
+        y0 = max(top, frow * TS)
+        band = a[y0 - top:foot - top]
+        region = kr.region_of(ax, ay)
+        for tx in range(x // TS, (x + w - 1) // TS + 1):
+            c0, c1 = max(tx * TS, x) - x, min((tx + 1) * TS, x + w) - x
+            if band[:, c0:c1].sum() < BLOCK_PX:
+                continue
+            if not (0 <= frow < walk.shape[0] and 0 <= tx < walk.shape[1]) or not walk[frow, tx]:
+                continue
+            if (tx, frow) in UNBLOCK[state]:
+                continue
+            out.setdefault(region, set()).add((tx, frow))
+    return {r: sorted([int(a), int(b)] for a, b in v) for r, v in out.items()}
+
+
+def block_pieces(t):
+    """Standing pieces with names, per state, as `pieces` but with the name last (for the block rules)."""
+    ps = pieces(t)
+    rest_names = [n for n, x, row in kh.BUILT]
+    ruin_names = [n for n, x, row in kh.BUILT if n in kr.KEEP]
+    ruin_names += [kr.RUB7.get((x, foot), n) for n, x, foot in kr.STAND]
+    return {"restored": [p + (n,) for p, n in zip(ps["restored"], rest_names)],
+            "ruined": [p + (n,) for p, n in zip(ps["ruined"], ruin_names)]}
+
+
 def seam_pictures(plain, mixed_):
     """Per seam room: the pixels the seams change, cropped (x, y, RGBA)."""
     diff = (plain != mixed_).any(-1)
@@ -201,7 +247,9 @@ def bake():
         regions[n] = {"rect": rect, "room": ROOMS.get(n), "pics": pics}
     ps = pieces(t)
     fr = fronts(rest, ps["restored"], g, "restored") + fronts(ruin, ps["ruined"], g, "ruined")
+    bp = block_pieces(t)
+    blocks = {st: block_tiles(bp[st], g, st) for st in ("restored", "ruined")}
     lamps = [{"x": l[0], "y": l[1], "flip": l[0] > 384, "region": kr.region_of(l[0] + 4, l[1] + 4)} for l in kh.LAMPS]
     windows = [{"x": x, "y": y, "region": kr.region_of(x + 8, y + 16)} for x, y in kh.WINP]
-    return {"regions": regions, "seams": seam_pictures(plain, mix), "fronts": fr, "lamps": lamps, "windows": windows,
+    return {"regions": regions, "seams": seam_pictures(plain, mix), "fronts": fr, "lamps": lamps, "windows": windows, "blocks": blocks,
             "size": (w * TS, h * TS)}

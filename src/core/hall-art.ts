@@ -34,6 +34,8 @@ const data = hallArt as {
   fronts: (Placed & { state: HallState; foot: number })[];
   lamps: { x: number; y: number; flip: boolean; region: string }[];
   windows: { x: number; y: number; region: string }[];
+  /** Blocked tiles [x, y] per state and region (note 136 V6s2), the piece bases written by the export. */
+  blocks: Record<HallState, Record<string, number[][]>>;
 };
 
 export const SHARED_REGION = "shared";
@@ -89,3 +91,35 @@ export function hallLamps(
 
 /** The windows (16 by 32, top left in pixels): the night glass goes over them. */
 export const HALL_WINDOWS: readonly { x: number; y: number }[] = data.windows;
+
+const blockSets: Record<HallState, Map<string, Set<number>>> = {
+  restored: new Map(),
+  ruined: new Map(),
+};
+for (const st of ["restored", "ruined"] as const)
+  for (const [r, tiles] of Object.entries(data.blocks[st]))
+    blockSets[st].set(r, new Set(tiles.map(([x, y]) => y! * 1000 + x!)));
+
+/**
+ * True when a hall furniture or wreckage piece stands on the tile in the shown state (note 136, ruling 4): a
+ * restored region blocks its furniture, a ruined one only big wreckage. The map's walls are the map's.
+ */
+export function hallTileBlocked(
+  states: Record<string, HallState>,
+  x: number,
+  y: number,
+): boolean {
+  const key = y * 1000 + x;
+  for (const r of HALL_REGIONS)
+    if (blockSets[states[r]!].get(r)?.has(key)) return true;
+  return false;
+}
+
+/** The blocked tiles [x, y] of the shown states (the review image and the tests). */
+export function hallBlockedTiles(
+  states: Record<string, HallState>,
+): [number, number][] {
+  return HALL_REGIONS.flatMap((r) => data.blocks[states[r]!][r] ?? []).map(
+    ([x, y]) => [x!, y!],
+  );
+}

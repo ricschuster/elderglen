@@ -555,7 +555,8 @@ def hall():
     sys.path.insert(0, os.path.join(HERE, "kingdom"))
     import bake_hall
     b = bake_hall.bake()
-    data = {"size": list(b["size"]), "regions": {}, "seams": [], "fronts": [], "lamps": b["lamps"], "windows": b["windows"]}
+    data = {"size": list(b["size"]), "regions": {}, "seams": [], "fronts": [], "lamps": b["lamps"], "windows": b["windows"],
+            "blocks": b["blocks"]}
     for n, r in b["regions"].items():
         x0, y0, x1, y1 = r["rect"]
         write_rgba(f"interior-hall-{n}", {f"{n}-{st}": r["pics"][st] for st in ("restored", "ruined")}, x1 - x0, y1 - y0,
