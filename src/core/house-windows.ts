@@ -11,15 +11,18 @@ export interface HouseWindow {
   y: number;
   from: number;
   to: number;
+  /** Pixels right of the tile, to centre the window on a two tile wall (the lintel moves with it). */
+  dx?: number;
 }
 
 /** The picture a built-in window shows when no bought window is hung over it. */
 export const BUILT_IN_WINDOW = "cottage-window";
 
 export const HOUSE_WINDOWS: readonly HouseWindow[] = [
-  // The hall window; from tier 2 column 34 is the stair gap, so it moves left of the stairs.
+  // The hall window; from tier 2 column 34 is the stair gap, so it moves left of the stairs,
+  // centred on the two tile wall there (30 and 31).
   { name: "A", x: 34, y: 29, from: 0, to: 1 },
-  { name: "A", x: 30, y: 29, from: 2, to: 9 },
+  { name: "A", x: 30, y: 29, from: 2, to: 9, dx: 8 },
   // The kitchen: the counters cover the bottom of the face at 23 to 28, so at tier 1 (kitchen
   // 23 to 29) the window is at its free right end, and from tier 2 (21 to 29) at its free left
   // end, away from the hall window at 30.
@@ -49,13 +52,16 @@ export function houseWindowAt(
   return houseWindows(mapId, tier).find((w) => w.x === x && w.y === y);
 }
 
-/** Whether a face cell (x, y) belongs to a built-in window's wall: its column, its three face rows. */
+/**
+ * Whether a face cell (x, y) takes the window lintel strip: its column, its three face rows. A
+ * window moved off the tile grid (`dx`) keeps plain cells; the painter draws its lintel moved.
+ */
 export function houseWindowFace(
   windows: readonly HouseWindow[],
   x: number,
   y: number,
 ): boolean {
-  return windows.some((w) => w.x === x && y <= w.y && y >= w.y - 2);
+  return windows.some((w) => !w.dx && w.x === x && y <= w.y && y >= w.y - 2);
 }
 
 /**

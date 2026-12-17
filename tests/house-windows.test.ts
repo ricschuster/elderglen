@@ -37,10 +37,12 @@ describe("built-in house windows (note 135, 2026-12-17)", () => {
 
   it("the lintel strip covers the window's own three face rows only", () => {
     const ws = houseWindows("house", 2);
-    expect(houseWindowFace(ws, 30, 27)).toBe(true);
-    expect(houseWindowFace(ws, 30, 29)).toBe(true);
-    expect(houseWindowFace(ws, 30, 26)).toBe(false);
+    expect(houseWindowFace(ws, 45, 25)).toBe(true);
+    expect(houseWindowFace(ws, 45, 27)).toBe(true);
+    expect(houseWindowFace(ws, 45, 24)).toBe(false);
     expect(houseWindowFace(ws, 34, 29)).toBe(false);
+    // The hall window at tier 2 is centred off the grid: plain cells, its lintel drawn moved.
+    expect(houseWindowFace(ws, 30, 29)).toBe(false);
   });
 
   it("only a window hangs on a built-in spot, and it hides the built-in picture", () => {

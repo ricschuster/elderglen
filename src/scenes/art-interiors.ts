@@ -124,10 +124,10 @@ function paintHouse(env: MapArtEnv, set: string): void {
   const base = layerBase(layer.name);
   // Collision grids are not pictures.
   if (base === "collision") return;
+  const windows = houseWindows(env.mapId, env.houseTier ?? 0);
   let shell = shells.get(env.layers);
   if (!shell) {
     // A built-in window's wall gets the window lintel strip (note 135, built-in windows).
-    const windows = houseWindows(env.mapId, env.houseTier ?? 0);
     shell = composeShell(env.json, env.layers, (x, y) =>
       houseWindowFace(windows, x, y) ? "window" : defaultStrip(x),
     );
@@ -193,6 +193,27 @@ function paintHouse(env: MapArtEnv, set: string): void {
         ctx.globalAlpha = 1;
       }
     }
+  // A built-in window moved off the grid: the strip's lintel (pixel rows 14 to 19) and sill
+  // (row 38), the only rows where it differs from a plain strip, moved with it.
+  const strip = (r: number) => img(`face-window-${r}`);
+  for (const w of windows) {
+    if (!w.dx || !mine(w.x, w.y)) continue;
+    for (const ry of [14, 15, 16, 17, 18, 19, 38]) {
+      const pic = strip(ry >> 4);
+      if (pic)
+        ctx.drawImage(
+          pic,
+          1,
+          ry % TS,
+          TS - 2,
+          1,
+          w.x * TS + 1 + w.dx,
+          (w.y - 2) * TS + ry,
+          TS - 2,
+          1,
+        );
+    }
+  }
   // Worn hollows: inside the door (I1c key frame).
   const wear = img("wear");
   if (wear) {

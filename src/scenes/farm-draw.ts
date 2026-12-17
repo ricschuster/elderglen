@@ -109,7 +109,7 @@ import { LIGHTNING_ROD } from "../core/lightning";
 import { decorTiles, isFarmDecor } from "../core/farmdecor";
 import { footprintSize, furnitureById, isHearth } from "../core/furniture";
 import { furnitureFrame } from "../core/furnitureart";
-import { shownHouseWindows } from "../core/house-windows";
+import { houseWindowAt, shownHouseWindows } from "../core/house-windows";
 import { CAVE_MAP, caveDehydratorDone } from "../core/cave";
 import {
   GREENHOUSE_FADE_ROW,
@@ -471,9 +471,12 @@ export function drawGround(farm: FarmScene): void {
       const pic = frame
         ? farm.textures.get(frame.key).getSourceImage()
         : undefined;
+      // On a built-in window spot moved off the grid, a hung window moves with it.
+      const dx =
+        houseWindowAt(farm.mapId, farm.state.houseTier, p.x, p.y)?.dx ?? 0;
       const image = farm.add
         .image(
-          pic ? p.x * ts + pic.width / 2 : (p.x + 0.5) * ts,
+          dx + (pic ? p.x * ts + pic.width / 2 : (p.x + 0.5) * ts),
           (p.y + 1) * ts,
           frame?.key ?? ensureFurnitureBox(farm, def, 0),
         )
@@ -487,7 +490,7 @@ export function drawGround(farm: FarmScene): void {
         if (!farm.textures.exists(WINDOW_PATCH_KEY)) makeWindowPatch(farm);
         const [ww] = footprintSize(def, 0);
         const patch = farm.add
-          .image((p.x + ww / 2) * ts, (p.y + 1) * ts, WINDOW_PATCH_KEY)
+          .image((p.x + ww / 2) * ts + dx, (p.y + 1) * ts, WINDOW_PATCH_KEY)
           .setOrigin(0.5, 0)
           .setDisplaySize(ww * ts, 2 * ts)
           .setBlendMode(Phaser.BlendModes.ADD)
