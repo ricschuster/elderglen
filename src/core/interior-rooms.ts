@@ -686,6 +686,9 @@ export function composeRooms(
             else ins[p] = 1;
           }
       } else if (c === "W") fill(rimable, x, y);
+      // a blank map cell beside a room takes the rim too, so the outline runs on up a side wall
+      // the map leaves short beside a face (the wall top corner holes, 2026-12-17)
+      else if (nearRoom(g, x, y)) fill(rimable, x, y);
     }
   // the rounded looks round their room corners; passages join them square
   for (const l of looks) {

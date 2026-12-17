@@ -29,6 +29,7 @@ import {
   dropAt,
   edt,
   roomsOf,
+  ROOMS_VOID,
   vaultRuns,
 } from "../src/core/interior-rooms";
 
@@ -232,6 +233,23 @@ describe.each(Object.keys(V3A))("Brimmer map %s (note 136 V3a)", (id) => {
           for (let dx = -1; dx <= 1; dx++)
             if (!blank(x + dx, y + dy)) near = true;
         if (near && !r.pick(x, y)) holes.push(`${x},${y}`);
+      }
+    expect(holes).toEqual([]);
+  });
+
+  it("runs the outline up beside every face, so no wall top corner has a hole", () => {
+    const r = composeRooms(shell.grid, mp.plan, mp.set, shell.doors);
+    const holes: string[] = [];
+    for (let y = 0; y < mj.height; y++)
+      for (let x = 0; x < mj.width; x++) {
+        if (shell.grid.cells[y * mj.width + x] !== ".") continue;
+        const face = (fx: number) =>
+          fx >= 0 && fx < mj.width && !!r.pick(fx, y)?.face;
+        if (!face(x - 1) && !face(x + 1)) continue;
+        const a = r.pick(x, y);
+        const flat = (v: number) => v === ROOMS_VOID || v === NO_RIM;
+        if (!a || (a.base === "void" && (!a.rule || a.rule.every(flat))))
+          holes.push(`${x},${y}`);
       }
     expect(holes).toEqual([]);
   });
