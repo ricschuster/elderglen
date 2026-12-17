@@ -301,3 +301,27 @@ with its stable. Look only, never sampled (ADR 0002).
   doves are still only specks at 1x, the hopper could show a grain window, the dovecote is still
   tall and narrow. Review images: `build/review/f2dr-coop-deluxe-3x.png` and
   `f2dr-coop-deluxe-winter-3x.png` (`python3 objects/coop-review.py f2dr --tiers3`).
+
+- **F2dh (2026-12-17): deluxe coop hand draw round (Opus).** `art-source/objects/coop-deluxe-hand.py`
+  starts from the F2dr pictures as committed (read with `git show`, so a rerun never applies the
+  round twice) and writes both PNGs. Only the deluxe's own parts are redrawn; the body, main
+  roof, lean-to, window and hatch keep F2h's hand marks. Size, anchor, footprint, door spot and
+  the F2dr shapes unchanged; no dither, noise or generated streaks. Dovecote: its roof laid from
+  a hand grid as the main roof (a dark line at each course's high side with gaps, two pixel
+  joint ticks down the fall line, one tone per shingle, a weathered one, a lifted butt at the
+  eave), the old checker of shingle ends gone; grain ticks on the corner posts and the rat
+  course, a few limewash daubs, two stray dove pixels cleared, the pigeonholes untouched. Doves:
+  a lit head over a mid grey back, a dark tail and belly and a dark beak (the upper one faces
+  right, the lower left), so they hold against the limewash at 1x. Hopper: a framed grain
+  window with grain in it and a lit sill, grain ticks on its boards, grain heaped under its
+  mouth and along the trough by hand. Weathervane: the hen on a clean arrow (a shaft and a
+  chevron head clear of the post). Winter: two small lumps on the dovecote roof, drips into the
+  showing shingles, ragged snow on the ledges with drips under them, a mound on the hopper lid
+  with two drips, a ragged fill in the trough with one grain showing, and four drips along the
+  main roof's right eave band. Big coop carried fix: `art-source/objects/coop-big-winter-strip.py`
+  starts from the F2h winter picture (`git show`) and runs F2dr's `winter_strip` on it (snow to
+  2 to 4 px of the right eave beside the lean-to, a ragged edge per row from the same hand list)
+  plus the same four drips; nothing else on the big coop changes, and that eave now matches the
+  deluxe's pixel for pixel. Left: the dovecote is still tall and narrow; the doves are small
+  birds, not features. Review images: `build/review/f2dh-coop-deluxe-3x.png` and
+  `f2dh-coop-deluxe-winter-3x.png` (`python3 objects/coop-review.py f2dh --tiers3`).
