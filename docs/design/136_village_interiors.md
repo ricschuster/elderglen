@@ -3628,3 +3628,59 @@ Done:
   mixed seams still use `rubble-a`, the three black drapes are unchanged.
 - **Weakest:** the Larder chequer now reads as clean square tiles, tidier than the rest of the ruin; the new beams `db-a` to `-d` are
   small hand drawn shapes that are plainer than the old long beam; the flag-gap and tile-lift turns are only rotations.
+
+### Review: V6r10 (2026-12-16)
+
+Verdict: one Must (the Larder floor kind). The rest is Should or Could. At 1x the frame still reads as an abandoned hall at once (cold
+stone, two broken table halves, light shafts through the roof, holes, weeds, dark drapes), and the Larder no longer glows. Judged on
+`v6r9-hall-ruined-3x.png`, `v6r9-hall-ruined-dusk-3x.png`, `v6r9-hall-mixed-3x.png` and `v6r9-ruin-set-8x.png` against `v6r7-*` and
+`v6q13-hall-3x.png`, with the whole frame at 1x, 3x crops of the Larder (beside the restored one), the Last Seat, the Shelf, the
+Hearth room and the hall, and the dusk and mixed frames.
+
+V6r8 items: 1 met in value (Larder floor now sits at the hall's grey, no pale masses, no dusk glow) but see Must 1; 2 met (the Hearth
+room has plank gaps along the boards and rimmed pits, no two alike); 3 met (the right breach is smaller and lopsided, the pair no
+longer copies); 4 met (four different holes, one gravel, one pebbles, one bare black); 5 met (the beams and planks differ, none sits
+twice in one pose; the new short beams are plainer but fine); 6 met (`hl-b` has a rim and reads as a hole); 7 met (the hood soot and the
+ash fan read at 1x); 8 and 10 partly met (turned, not varied in length); 9, 11 and 12 not done (listed as leftovers, still Could);
+13 met (dusk neutral, scrolls brightest, no glowing floor).
+
+Coordinator's look (Larder too clean and too like The Last Seat): confirmed. In V6r9 the Larder floor is a regular grid of square
+checks, about 16 px a side, in a light and a dark step that alternate, with a straight dark joint grid, a few chips at the corners and
+one hole. The Last Seat is the same thing at the same size in a near identical grey brown. The two rooms now differ only in their
+furniture, and the Larder is tidier than the hall, whose flags are irregular and cracked. The restored Larder in v6q13 is the opposite
+of a chequer: a pale blue grey slate of irregular, rounded flags of several sizes, no straight joint lines at all, with a faint
+mortar line and a few joints that do not meet. The ruin has lost the slate kind; it kept the value and swapped the pattern for the
+other room's. A chequer is also an order the player expects to be broken by ruin, and here it is nearly whole. What would fix it:
+redraw the Larder floor as slate. Irregular flags of 3 or 4 sizes (about 12 x 10 to 24 x 16) in a running bond with the joints
+offset, rounded corners, each flag given its own step (not an alternation) across three close greys, a slightly cooler grey than the
+hall stone (one step toward blue, still neutral under the multiply), a few flags cracked across or missing a corner, and only a thin
+dark joint where flags break. Drop the lit one step checks and the straight 9 by 10 joint grid. Keep the Last Seat as the only
+chequer, and keep it more broken than it is (see Should 3).
+
+Must:
+1. **Larder floor (the kind):** replace the square chequer by irregular slate as above, so the restored room (blue grey slate) and the
+   ruined room (a duller, cracked version of it) are the same kind, and the Larder and The Last Seat stop sharing a pattern. Keep
+   the mean grey at the hall's value (about 87 day), and keep the dark joint, the hole, the gravel and the chips by hand.
+
+Should:
+2. **Mixed frame:** with Must 1 done, check that the Larder reads as the same floor before and after the restore (slate to slate, not
+   chequer to slate). At present the ruined Larder in the Larder-ruined frame jumps from squares to blue slate.
+3. **Last Seat chequer:** it is nearly as regular as the Larder is. Break it more: skip or sink about five checks to bare joint or
+   dark, crack two across, and let a pile of fallen stone sit on one more check, so the chequer is the hall's own kind but
+   visibly ruined.
+4. **Shelf pits:** the Hearth room plank gaps now read well, but the Shelf (the left room) still shows three or four round dark
+   ovals (`bh-` pits near the lower left and right) of one size. Swap two for plank gaps or give them the lit lip.
+5. **Plank gaps in the Hearth room:** six or seven dark horizontal slots of similar length lie at about the same angle; vary two in
+   length and turn one 90 degrees, so they do not read as a set.
+
+Could:
+6. **Leftovers from V6r8 Could 8, 9, 11, 12:** varied `flag-gap` and `tile-lift` lengths, longer vines (every third, two over a
+   window), a `rubble-d` to `-j` heap at the two mixed door seams instead of `rubble-a`, and one black drape torn short.
+7. **Short beams `db-a` to `-d`:** plain beside the long beam; add one cross joint or a nail to one.
+8. **Hall breaches:** the left roof breach still has the beam laid across and the right is smaller; fine, but the left one could lose
+   one of its pale rim stones.
+
+Hand draw round status: complete for the hall pieces. Pits, holes, beams, planks, the wall gaps, the long hole, cobwebs, rubble, vines
+and the chequer marks are all by hand; no stamp repeats noticeably in the hall, the Hearth room or the Larder at 1x or 3x. The only
+repetition left is of kind, not of stamp: the two chequers (Must 1) and the group of Hearth room slots (Should 5). Once Must 1 is
+done and the room is looked at again, it is ready for the owner's look.
