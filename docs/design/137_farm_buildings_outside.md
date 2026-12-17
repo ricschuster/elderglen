@@ -434,7 +434,7 @@ with its stable. Look only, never sampled (ADR 0002).
   posts and door planks. Doors: two ledged and braced leaves, each brace drawn per row from a
   hand list, both rising from the lower left and stopping a plank short of the meeting stiles,
   so the pair reads as two Z braced leaves, not an X or a chevron. Window from a hand grid as
-  the cottage's (dark frame, purple glass, single glints, a reveal shadow, a sill line and its
+  the cottage's (dark frame and glass, single glints, a reveal shadow, a sill line and its
   shadow); the vent slits with a dark frame, a shaded head reveal, a lit side reveal and a sill.
   Winter: the snow's lower edge written per column by hand, with two low lobes heaped on the
   eave (a lit crest, a rounded turn, a blue grey underside, the deepest shade under the lobes),
