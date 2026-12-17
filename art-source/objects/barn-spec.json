@@ -1,23 +1,35 @@
 {
-  "comment": "Base barn (note 137, F2ba), objects/barn.png and barn-winter.png, seeded by objects/barn-seed.py (to be frozen after the F2bb shape pass: the PNGs are then the source). All numbers in the picture's pixels. The bottom 64 rows (64 to 127) are the 7 by 4 tile footprint, 112 wide; the roof rises above it to row 8. The door opening is two plank leaves, x 44 to 67, wider than the door tile (3, 3) (x 48 to 63 of the bottom row), which sits inside it. Room kept for the later tiers: loft door and hoist in the cross gable (vent spot), second door in the right bay (window spot), stone end wall in the left bay. No overhang past the footprint's width.",
+  "comment": "Base barn (note 137, F2ba to F2bg), objects/barn.png and barn-winter.png (gate closed), barn-open.png and barn-open-winter.png (gate open, F2bg). The PNGs are the source (barn-seed.py frozen; barn-doors.py the latest round). All numbers in the picture's pixels. The bottom 64 rows (64 to 127) are the 7 by 4 tile footprint, 112 wide; the roof rises above it to row 8. Owner rulings 4 and 5: one person size door on the 2nd tile, door tile (1, 3) (x 16 to 31 of the bottom row), the base coop's door; a wide animal gate (two leaves, x 41 to 70) centred under the front gable's tie beam, shown open while the animals are out and closed at night. The game still uses door tile (3, 3) until the pictures go in game at F6, when the door tile moves to (1, 3) and the gate opens and closes. Room kept for the later tiers: loft door and hoist in the cross gable (vent spot), the deluxe's wider double gate, a stone end wall round the people door in the left bay. No overhang past the footprint's width.",
   "width": 112,
   "height": 128,
-  "doorX": 56,
+  "doorX": 24,
   "baseRow": 123,
   "anchor": {
     "x": 56,
     "y": 127
   },
   "door": {
-    "x": 44,
-    "y": 82,
-    "w": 24,
-    "h": 42
+    "x": 17,
+    "y": 91,
+    "w": 15,
+    "h": 33
   },
   "doorstep": {
-    "x": 42,
+    "x": 15,
     "y": 124,
-    "w": 28,
+    "w": 19,
+    "h": 4
+  },
+  "gate": {
+    "x": 41,
+    "y": 82,
+    "w": 30,
+    "h": 42
+  },
+  "gateStep": {
+    "x": 38,
+    "y": 124,
+    "w": 36,
     "h": 4
   },
   "solid": {
@@ -31,7 +43,7 @@
     "h": 4
   },
   "doorTile": {
-    "x": 3,
+    "x": 1,
     "y": 3
   },
   "vent": {

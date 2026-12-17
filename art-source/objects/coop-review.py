@@ -12,6 +12,8 @@ With --tiers3 (note 137 F2d): the cottage and all three coops (base, big, deluxe
 the deluxe coop's door; writes build/review/{prefix}-coop-deluxe-3x.png and -winter-3x.png.
 With --barn (note 137 F2ba): the cottage, the base coop and the base barn, the people by the
 barn's doors, the cow in front of them; writes build/review/{prefix}-barn-3x.png and -winter-3x.png.
+From F2bg on it also writes the open gate pictures, {prefix}-barn-open-3x.png and
+-open-winter-3x.png, with the human by the people door and the cow by the gate.
 """
 import os
 import re
@@ -78,10 +80,10 @@ def animal(key):
     return im
 
 
-def barn_scene(winter):
+def barn_scene(winter, stem="barn"):
     v = "home-winter" if winter else "home"
     sfx = "-winter" if winter else ""
-    cot, coop, barn = (pic(f"{n}{sfx}.png", v) for n in ("cottage", "coop", "barn"))
+    cot, coop, barn = (pic(f"{n}{sfx}.png", v) for n in ("cottage", "coop", stem))
     G = 160
     Wd, Hd = 6 + cot.width + 14 + coop.width + 22 + barn.width + 40, G + 14
     out = Image.new("RGBA", (Wd, Hd), (200, 214, 220, 255) if winter else (150, 196, 214, 255))
@@ -94,8 +96,8 @@ def barn_scene(winter):
     out.alpha_composite(barn, (bx, G - barn.height + 1))
     human, brim = figure("human-m"), figure("halfling-m")
     hen, cow = animal("animal-chicken"), animal("animal-cow")
-    stand = [(hen, kx + 70, G + 6, "ani"), (brim, bx + 24, G + 3, "fig"),
-             (human, bx + 70, G + 5, "fig"), (cow, bx + 46, G + 9, "ani")]
+    stand = [(hen, kx + 70, G + 6, "ani"), (brim, bx + 84, G + 3, "fig"),
+             (human, bx - 9, G + 6, "fig"), (cow, bx + 46, G + 9, "ani")]
     for im, x, b, kind in stand:
         size = rs.figure_size() if kind == "fig" else rs.figure_size(im.width * 0.7)
         rs.under(out, x + im.width / 2, b, size, "grass", 1)
@@ -139,8 +141,12 @@ ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 PREFIX = ARGS[0] if ARGS else "f1a"
 STEM = ("coop", "coop-big", "coop-deluxe")[TIERS]
 if "--barn" in sys.argv:
-    for winter, name in ((False, f"{PREFIX}-barn-3x.png"), (True, f"{PREFIX}-barn-winter-3x.png")):
-        barn_scene(winter).save(os.path.join(OUT, name))
+    shots = [(False, "barn", f"{PREFIX}-barn-3x.png"), (True, "barn", f"{PREFIX}-barn-winter-3x.png")]
+    if os.path.exists(os.path.join(HERE, "barn-open.png")):
+        shots += [(False, "barn-open", f"{PREFIX}-barn-open-3x.png"),
+                  (True, "barn-open", f"{PREFIX}-barn-open-winter-3x.png")]
+    for winter, stem, name in shots:
+        barn_scene(winter, stem).save(os.path.join(OUT, name))
         print("wrote", os.path.join("build", "review", name))
     sys.exit(0)
 for winter, name in ((False, f"{PREFIX}-{STEM}-3x.png"), (True, f"{PREFIX}-{STEM}-winter-3x.png")):
