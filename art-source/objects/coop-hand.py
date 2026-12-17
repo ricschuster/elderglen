@@ -18,7 +18,8 @@ the ridge roll, bargeboard, moss, posts, plinth and hurdles are kept as F1r drew
   4. Limewash: lone checker pixels cleared to the panel tone, then hand daub marks (DAUB).
   5. Winter: the summer roof with its bright straw dulled (wet), snow over the ridge side with a hand
      written ragged edge per row (SNOW_L, SNOW_R), drips down the slope (DRIPS), lump shadows
-     (LUMPS) and snow on the verge lip's top; the F1r winter pen, plinth and hurdles kept.
+     (LUMPS) and snow on the verge lip's top; the winter pen floor from WPEN;
+     the F1r plinth and hurdles kept.
 
 Run from art-source/:  python3 objects/coop-hand.py
 """
@@ -67,15 +68,15 @@ def rs(img, x, y):
 # Each streak (s, y, length, step) runs from (s - y, y) toward the eave.
 STREAKS_L = [
     # light straw near the ridge
-    (34, 8, 6, 5), (37, 10, 5, 5), (41, 12, 7, 5), (44, 16, 5, 5), (47, 19, 6, 5),
+    (34, 8, 6, 5), (37, 10, 5, 5), (41, 12, 4, 5), (41, 18, 2, 5), (44, 16, 5, 5), (47, 19, 6, 5),
     (50, 22, 4, 5), (36, 14, 4, 5), (39, 17, 6, 5), (43, 22, 5, 5), (46, 26, 4, 5),
     # the middle: shadowed straw and a few lit tufts
-    (35, 16, 8, 3), (38, 22, 6, 3), (42, 25, 9, 3), (45, 30, 5, 3), (49, 27, 7, 3),
-    (33, 20, 10, 3), (40, 30, 8, 5), (48, 34, 5, 5), (37, 28, 5, 5), (44, 35, 6, 3),
+    (35, 16, 4, 3), (35, 22, 3, 3), (38, 22, 6, 3), (42, 25, 4, 3), (42, 31, 3, 3), (45, 30, 5, 3), (49, 28, 4, 3),
+    (33, 20, 5, 3), (33, 27, 2, 3), (40, 31, 4, 5), (48, 34, 5, 5), (37, 28, 5, 5), (44, 35, 6, 3),
     (51, 30, 6, 3),
     # toward the eave: grooves and odd lit ends
-    (34, 24, 8, 2), (36, 30, 6, 4), (39, 32, 7, 2), (41, 36, 5, 4), (43, 38, 6, 2),
-    (46, 40, 6, 4), (48, 44, 4, 2), (50, 41, 8, 2), (38, 35, 3, 4), (45, 44, 3, 2),
+    (34, 25, 4, 2), (36, 30, 6, 4), (39, 32, 7, 2), (41, 36, 5, 4), (43, 38, 6, 2),
+    (46, 40, 6, 4), (48, 44, 4, 2), (50, 42, 4, 2), (38, 35, 3, 4), (45, 44, 3, 2),
     (33, 30, 3, 4), (40, 42, 4, 2), (35, 38, 4, 2),
 ]
 # Each streak (d, y, length, step) runs from (d + y, y) toward the eave.
@@ -156,7 +157,7 @@ def lip_paint(img, lip):
 
 
 # ================================================================= 3: pen floor
-# a = earth in shade, b = bare earth, c = a scratch (thatch 4), digits = straw (thatch step),
+# a = earth in shade, b = bare earth, c = a scratch (thatch 2, 3, 4: brown, not orange), digits = straw (thatch step),
 # space = open ground (transparent); only floor pixels (thatch, dirt, lawn) are painted
 PEN_X0, PEN_Y0 = 63, 71
 PEN = """
@@ -198,10 +199,8 @@ def pen(img):
                 continue
             if ch == " ":
                 img[y, x] = 0
-            elif ch in "ab":
-                img[y, x] = c("dirt", "ab".index(ch) + 1)
-            elif ch == "c":
-                img[y, x] = c("thatch", 4)
+            elif ch in "abc":
+                img[y, x] = c("thatch", "abc".index(ch) + 2)
             else:
                 img[y, x] = c("thatch", int(ch))
 
@@ -244,7 +243,7 @@ SNOW_R = "0000000000000000000000210312023102131032012310230120130"
 DRIPS = [("L", 30, 2), ("L", 35, 3), ("L", 41, 2), ("L", 47, 3), ("L", 52, 2),
          ("R", 28, 2), ("R", 33, 3), ("R", 39, 2), ("R", 44, 3), ("R", 50, 2)]
 # lump shadows: (x, y) of the lump's foot, a short shadow arc below it
-LUMPS = [(22, 14, 6), (16, 24, 6), (26, 30, 6), (14, 38, 6), (18, 46, 6),
+LUMPS = [(22, 14, 5), (16, 24, 5), (26, 30, 5), (14, 38, 5), (18, 46, 5),
          (40, 12, 5), (46, 22, 5), (42, 32, 5), (49, 40, 5), (44, 47, 5)]
 
 
@@ -296,7 +295,7 @@ def winter(img, plane, lip, summer):
         if snow[y, APX + 1]:
             img[y, APX + 1] = c("lawn", 5)
     for x, y, st in LUMPS:
-        for dx, dy in ((0, 0), (1, 0), (2, 1)):
+        for dx, dy in ((0, 0), (1, 0), (2, 0), (3, 1)):
             if snow[y + dy, x + dx]:
                 img[y + dy, x + dx] = c("lawn", st)
     # snow along the lip's top where the roof above it is snow
@@ -304,6 +303,56 @@ def winter(img, plane, lip, summer):
         for x in range(W):
             if lip[y, x] and y > 0 and snow[y - 1, x] and rs(img, x, y)[0] == "thatch":
                 img[y, x] = c("lawn", 6)
+
+
+# the winter pen floor, rows 71 to 96 from x 63: digits are snow (lawn step in the winter
+# palette, mapped through WSTEP), space open ground, "." kept (the trough); only snow pixels are painted. Shade under
+# the back hurdle with a ragged foot, soft lumps (7 over 5), hen tracks (3), the trough's
+# shadow, a ragged edge into the front hurdle and the ground.
+WPEN = """
+1111111111111111111111111111111
+1311131113311131111311131131113
+3433343334433343433343334433343
+5545455554545555455554555455545
+6665666566666656666665666656666
+6677766666...........6667776666
+6555566666...........6665556666
+6666666666...........6363666666
+6636366666...........6636666666
+6663666666...........6666663636
+6666666666611111111111166666636
+6677766666663333333333666666666
+6555566636666666666666666777666
+6666663636666666666666665556666
+6666666366666677766666666666366
+6677666666666655566666366663636
+6555666666666666666663636677766
+6666667776666666666666666555666
+6666665556666666776666666666666
+6666666666666666555666666666666
+5666666366666666666666667776665
+5666663636666666666666665556665
+5566666666666666666666666666655
+4556666666666677766666666666554
+4455666666666655566666666665544
+ 445 55 456  55 44 5 545 54  4 
+"""
+
+
+# the winter snow ramp is pale from step 2 up, so the grid's digits map onto the steps that
+# still read at 3x: the shadow under the hurdle, tracks and lump undersides go to 0 to 2
+WSTEP = {"1": 0, "3": 1, "4": 1, "5": 2, "6": 5, "7": 7}
+
+
+def winter_pen(img):
+    rows = WPEN.strip("\n").split("\n")
+    for dy, row in enumerate(rows):
+        assert len(row) == 31, (dy, len(row))
+        for dx, ch in enumerate(row):
+            x, y = 63 + dx, 71 + dy
+            if ch == "." or rs(img, x, y)[0] not in ("lawn", "thatch"):
+                continue
+            img[y, x] = 0 if ch == " " else c("lawn", WSTEP[ch])
 
 
 def main():
@@ -316,6 +365,7 @@ def main():
     limewash(summer)
     limewash(wint)
     winter(wint, plane, lip, summer)
+    winter_pen(wint)
     px.write_indexed(summer, os.path.join(HERE, "coop.png"))
     px.write_indexed(wint, os.path.join(HERE, "coop-winter.png"))
     print("wrote objects/coop.png and objects/coop-winter.png")

@@ -152,5 +152,7 @@ with its stable. Look only, never sampled (ADR 0002).
   the boxed floor. Limewash: lone checker pixels cleared, hand daubs placed. Winter: the summer
   roof with its bright straw dulled, snow over the ridge side with a hand written ragged edge
   per row, drips down the slope, lump shadows and snow on the lip's top, thatch showing at the
-  eaves as on the cottage. Review images: `build/review/f1h-coop-3x.png` and
-  `f1h-coop-winter-3x.png`.
+  eaves as on the cottage. Fix round after the coordinator's look: a hand drawn winter pen
+  (lumps, hurdle shade, hen tracks, ragged edge), brown pen earth in place of orange, shorter
+  staggered left plane streaks, firmer snow lumps. Review images: `build/review/f1h-coop-3x.png`
+  and `f1h-coop-winter-3x.png`.
