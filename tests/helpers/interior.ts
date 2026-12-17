@@ -85,16 +85,37 @@ export function unreachableMarkers(id: string): string[] {
   return out;
 }
 
-/** Every counter or service marker has at least two reachable player tiles beside it. */
+/**
+ * Wall-mounted services, read like a sign: one player tile in front is enough (owner,
+ * 2026-12-16). The hall's six room scrolls hang in the top wall of each room or on the tank and
+ * board in the entry hall bays (note 40 decision 9). Counters keep the two-tile rule.
+ */
+export const WALL_FIXTURES: Record<string, string[]> = {
+  hall: [
+    "foragers-shelf",
+    "larder",
+    "hearth",
+    "last-seat",
+    "water-room",
+    "guests-board",
+  ],
+};
+
+/**
+ * Every counter or service marker has at least two reachable player tiles beside it; a wall
+ * fixture (`WALL_FIXTURES`) needs one.
+ */
 export function thinCounters(id: string): string[] {
   const m = maps.get(id);
   const reach = walkable(m);
+  const fixtures = new Set(WALL_FIXTURES[id] ?? []);
   const out: string[] = [];
   for (const s of m.services) {
     const n = SIDES.filter(([dx, dy]) =>
       reach.has(key(s.x + dx, s.y + dy)),
     ).length;
-    if (n < 2) out.push(`service ${s.id} has ${n} player tile(s)`);
+    const need = fixtures.has(s.id) ? 1 : 2;
+    if (n < need) out.push(`service ${s.id} has ${n} player tile(s)`);
   }
   return out;
 }

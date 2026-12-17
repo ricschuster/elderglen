@@ -2880,3 +2880,888 @@ day **149** (quartiles 93 to 149), dusk **93** (45 to 97); the V6n2 day frame wa
 For the owner's look: (1) do the hub's lectern, pole, ladder and crates break the symmetry without clutter; (2) is the
 Last Seat chequer set apart enough, or too bright next to the rug; (3) are the arch recesses and the larger scrolls worth
 keeping, or should the scrolls go back to small notices.
+
+### Built: V6q1 (2026-12-16)
+
+The restored hall key frame redrawn on the T plan map (`hall.json`, 56 by 37, note 40 decision 9, V6o1). `keyframe_hall.py`
+is re-laid (coordinates and lists only; the look and every piece carry over) and writes `v6q1-hall-3x.png`,
+`v6q1-hall-dusk-3x.png`, `v6q1-set-8x.png` (not committed). Median grey: day **149** (quartiles 99 to 149), dusk **93**
+(45 to 93), the same as V6n4. `marks-v6n4.json` belongs to the old map and is not applied; the procedural wear is re-placed.
+
+- **Moved:** the hearth bay has the chimney breast, the lit hearth and the plaque centred on the door line (x 432), the
+  hall banner and two lamps beside it on the great hall's back wall. The great hall's back wall carries four windows, two
+  arch recesses (bench, shelf), the herb stall, lost and found and the ledger stand. The hub counters and planters stand
+  on its south wall, the lectern and the pennant pole by the runner mouth, the human and the Brimmer on ground shadows.
+- **Entry hall:** the runner (`runner-v`, 96 px copies, the top one cropped) from the door to the great hall; two benches
+  at the south end, a ladder and a crate stack by the bays; the tank with its scroll and the model ferry in the west bay, the
+  Guests' Board with its scroll and the garland in the east bay (the bay scroll markers sit on floor, so the key frame
+  draws them as floor, not wall).
+- **End rooms:** Hearth (7 by 10) wide hearth, hanging, two settles, mat, log rack, wheel; Last Seat banner pair, high
+  seat, rug, step, keystone, two planters; Foragers' Shelf (9 by 8) herb shelf, window, hanging, basket, bench table,
+  planter; Larder klarder, shelves, hanging, two tables, casks and sacks. The passages stay clear.
+- **The Long Table:** `seed_long_table.py` (refuses to overwrite without `--force`) writes `long-table-l/-m/-ml/-mc/-r`
+  (32x32, oak and brass, a red runner cloth with a gold thread, a candlestick every sixth tile, trestles at the ends and
+  every sixth tile), `long-bench-l/-m/-ml/-r` (16x16, a row each side) and `long-stool` (16x16, red pad, one at each end).
+  The key frame lays 26 tiles of table with benches on rows 10 and 13 and stools at tiles 13 and 40.
+- **Weakest, for the shape pass:** the table reads as one flat brown bar and the two benches look like the table (no
+  depth, no legs under the cloth); the right end cap has a stray corner; the
+  hearth room and Larder floors are half empty; the tank sits on the bay's north end overlapping the entry floor; the
+  plaque pokes onto the top rim; the rush still reads as parquet.
+
+### Built: V6q2 (2026-12-16)
+
+The hand shape pass on the T plan hall key frame. `hand_v6q2.py` (run once, the PNGs are the source now; `seed_long_table.py`
+stays frozen) redraws the Long Table pieces and `mat-stall`; `keyframe_hall.py` gets coordinate changes and writes
+`v6q2-hall-3x.png`, `v6q2-hall-dusk-3x.png`, `v6q2-set-8x.png` (not committed). Median grey: day **149** (quartiles 99 to
+149), dusk **93** (45 to 93), unchanged.
+
+- **Long Table:** an oak back border with a lit edge, the red runner cloth on top with two gold threads, a lit crest where it
+  turns over the front edge, a hanging drape in 8 px folds with a gold hem, a dark underside with a dithered ground shadow,
+  trestle legs under the ends and every sixth tile. Candlesticks have a brass base and cup, a cream candle and a lit flame. The
+  right cap is the left cap flipped, so the stray corner is gone.
+- **Benches and stools:** a plank seat with a lit nosing, a shadowed face, thick short legs and a shadow, 9 rows against the
+  table's 26. The north row (`long-bench-n-*`) sits one row lower in the table's shade; the south row is brighter. The stool is a
+  round red pad with a button on three legs.
+- **Composition:** the plaque moved down 4 px onto the chimney breast; the tank's scroll moved down a tile and the ferry to row
+  24; the Hearth room gained a chest, a small bench table and a rush mat; the Larder a rush mat and a chest; the herb stall's mat
+  has ragged rush edges, round corners and its green bands broken into the tan.
+- **Weakest left:** the drape folds read a little stripy at 3x; the table legs are short stubs under the drape; the new chests
+  are `crates-c` stand-ins (a log basket and a sack would suit better); the Larder mat peeks out under the table as parquet; the
+  marks round is still to come.
+
+### Review: V6q3 (2026-12-16)
+
+Verdict: ready for the owner's look after the two Must fixes (both small). The six rooms read as rooms in one stone building,
+the Long Table reads as a feast table at game scale, the T plan does not read as Stardew's Community Center, and the look of the
+V6n4 frame carries over. Judged on `v6q2-hall-3x.png`, `v6q2-hall-dusk-3x.png`, with 3x crops of the table, the hearth bay, the
+entry hall, the Hearth room at dusk and the Last Seat. Answers: 1 yes, each room has its own floor, hanging and use (wood and
+settles, chequer and throne, rush and herbs, slate and casks); 2 yes, the table carries, the great hall is not too busy but its
+north strip is bare; 3 the plaque, tank and board are clear, the scrolls are still small cards; 4 paths clear; 5 mostly sensible;
+6 no copy; 7 two seam faults.
+
+1. **Must:** the runner has two pale cross bars (3x crop at x 262 to 360, y 190 and y 480 in `entry.png`, about game tile rows 26
+   and 31 at x 25 to 28) that read as tiling seams, not stitching. Remove them, or recolour each to the runner's dark red with a
+   fringe so it reads as one rug in three lengths.
+2. **Must:** the dusk frame has no light in the whole entry hall (rows 18 to 32): the runner, benches, tank and board bays are
+   as dark as the rooms, and the door end is the one place visitors arrive. Add two lamp pools at the bays (tank at 21,21 and the
+   board at 32,21, both have a lamp on the wall in the day frame or should) or a pool at the door, in the Outpost's smooth style.
+3. **Should:** the hearth room's right settle is washed pale yellow at dusk (about 3x x 250 to 340, y 140 to 235 in `hr_dusk.png`):
+   the passage lamp pool and the fire pool overlap and burn it out. Shift the lamp pool 1 tile east or cap the overlap.
+4. **Should:** the hearth bay fire throws no light on the floor in front of it by day or dusk; only a small dark smudge. Add the
+   flame shaped pool down the door line (note 136 V6n3 item 7 asked for it; the dusk pool above the bay is there, but it ends at
+   the wall rather than reaching the table).
+5. **Should:** the six bay and room scrolls are still paper cards about 8 by 14 px (tank 21,21; board 32,21; rooms at 14,20,
+   39,20, 4,6, 49,6). They read as notices. Make each a lectern or wall rail in the room's ribbon colour, 12 by 20 px (V6n3
+   item 9 stays open).
+6. **Should:** the two bays are one-deep black rectangles north of the tank and the board (about x 470 to 500 and 805 to 840 at
+   half size, tiles 21,19 and 32,19). They read as void holes, not niches. Give each a stone back wall two steps darker and a
+   lintel shadow, or put the tank and the board fully inside it.
+7. **Should:** the great hall's north strip (rows 7 to 9, tiles 10 to 44) has only the stall, lectern pennant and two arches
+   in a row of equal gaps; the floor between wall and table is 3 rows of bare flag east and west of the bay. Add a rug or two
+   benches by the arch recesses, or one standing brazier off the table's axis. Do not add more of the same piece.
+8. **Should:** the table cloth is the loudest red in the hall and the benches are plain bars that read as shelves from the
+   north; add a seat cushion or two and a mug or loaf on the cloth so seats read as places. The north bench legs (about 9 px) look
+   like fence posts: shorten them.
+9. **Should:** the plaque (six gems on an oak bar, tile row 2) reads as a jewelled lintel, clear and unlike any Stardew picture, but
+   its right edge touches the top rim by 1 px at about x 445 on the `hearth.png` crop. Pull it in 1 px.
+10. **Could:** the two hub counters are one plinth recoloured, and the two planters are the same plant (V6n3 items 3 and 12
+    carried over); recolour one counter and swap one plant.
+11. **Could:** the Larder mat peeks out under the table as parquet at 3x (about 1000, 620 half size), and the rush floor in the
+    Foragers' Shelf is still a busy herringbone next to the green hanging.
+12. **Could:** the Hearth room wheel and the Last Seat bell jar (at the step, 2200 crop) have no contact shadow of their own; add
+    a soft ellipse each. The Last Seat gold edge inlay stops 1 px short at the north end near the lamp.
+13. **Could:** the human and the Brimmer stand on proper ground shadows and now differ in height; add a third figure near the
+    stall in a later frame to show the scale across the 3 row high north wall.
+
+### Built: V6q4 (2026-12-16)
+
+The fixes from review V6q3 and the hand placed marks round on the T plan hall key frame. New `hand_v6q4.py` writes
+`marks-v6q4.json`; `keyframe_hall.py` applies it and writes `v6q4-hall-3x.png`, `v6q4-hall-dusk-3x.png`, `v6q4-set-8x.png`
+(not committed). Median grey: day **149** (quartiles 99 to 149), dusk **93** (45 to 96), unchanged.
+
+- **Done, Must:** the runner is one seamless strip (92 px body repeated, the fringe only at its two true ends), so the
+  pale cross bars are gone. The entry hall is lit at dusk: a built-in lamp on each bay pier (day and dusk, V5 ruling 4) with its
+  own pool on the entry floor, and a pool by the door.
+- **Done, Should:** the black bay pockets are solid wall with a lintel shadow (item 6); the settle burn-out is capped and the
+  passage lamp's pool shifted a tile east (3); the bay fire throws a flame shaped pool down to the table at dusk and a soft
+  warm one by day (4); the plaque moved down 1 px (9); a bench under the east arch (7); red seat cushions on both table
+  benches, loaves and mugs on the cloth (8, the bench legs are 2 px stubs already, so left).
+- **Skipped:** scrolls stay as V6n4 (ruled); a brazier or rug for the north strip (one bench only; no new piece); the Could
+  items (counter recolour, plant swap, contact shadows, Larder mat, third figure) and the figure heights (ruled out).
+- **Marks round:** `marks-v6q4.json` holds 3001 explicit pixels: 62 chips, 24 cracks, scuffs at every passage and in front of
+  both hearths, a worn path along the runner and to each end room, wear under the benches and at the table ends, soot above ten
+  lamps and both hearths. Applied to the shell, the floors and the chimney breast (soot).
+- **Weakest left:** the path dabs read as pale blobs beside the runner; the day fire pool is a faint pill; the new east bench
+  looks like a chest of drawers against the wall; loaves and mugs are 5 px smudges; the pier fill is a plain face.
+
+For the owner's look: (1) is the lit entry hall at dusk right, or too yellow at the bays; (2) do the pale wear dabs read as
+a worn path or as snow; (3) is the bench under the east arch wanted, or should the north strip stay bare.
+
+### Review: V6q5 (2026-12-16)
+
+Verdict: ready for the owner's look after one Must (thin the pale wear dabs); the entry hall now reads as lit and finished at
+dusk, the runner is one rug, and the fixes from V6q3 hold. Judged on `v6q4-hall-3x.png`, `v6q4-hall-dusk-3x.png` with 3x and 8x
+crops (the entry pair, the east bench, the runner end, the table, the hearth bay at dusk, the Hearth room, the Larder).
+
+1. **Must:** the pale worn path dabs read as bird droppings or snow, not wear. They are cream, lighter than the flag by a full
+   step, 8 to 12 px wide and shaped like blobs (8x crop of the runner's west side, about x 50 to 170, y 370 to 430; also every
+   passage floor and the Larder and Hearth room floors, where they read as cream stains on wood). Keep the dark scuffs, cracks,
+   chips and soot; drop about two thirds of the pale dabs, and redraw the rest as 1 px high, 3 to 5 px long polish streaks one
+   half step lighter, lying along flag joints and the runner edge only, never as free blobs. Remove them from the wood floors.
+2. **Should:** the east arch bench (x 1560 to 1720, y 290 to 355 in the 3x frame; the two south bench pieces beside the runner are
+   the same piece) reads as a chest of drawers: three framed panels with handle bars over a separate seat slab. Remove the
+   panels and handles; make the back one plain plank or open slats and keep the seat, so it reads as a settle. Colour the south
+   west one red like its pair, or keep it plain, but not a dresser.
+3. **Should:** the red seat cushions on the table benches sit on the far rail and read as red tape or ladybirds from the north
+   (3x frame, x 800 to 1560, y 458 and y 582). Make them 6 px wide, on the seat top, or drop them.
+4. **Should:** the dusk lamp pool in the Larder (about x 480 to 540, y 900 to 960) is a hot yellow smudge on the parquet; cap its
+   alpha to the Outpost style like the entry pools. The bay pools are fine but the notice board at 32,19 is almost black at
+   dusk with its lamp on the far pier; move the board's pool or brighten the board face a step.
+5. **Should:** the hearth bay's dusk pool is a clean cone, but it ends as a thin stripe at the table (x 1130, y 400 to 520) and
+   is hot at its tip. Fade the last 3 rows out and widen the tip.
+6. **Could:** the loaves and mugs on the cloth are 5 px smudges; colour the loaves a step browner so they separate from the
+   white plates and candle grease.
+7. **Could:** the brown and tan dashes on the runner (8x crop y 120 to 170 and y 600 to 650) read as holes; remove them or
+   make them 1 px threads in the border teal.
+8. **Could:** the rush mats in the Hearth room and Larder use the herringbone of the floor itself and are barely a mat at
+   game scale; add a dark 1 px edge or a fringe so they read as separate rugs. The Hearth room mat between the settles is clear.
+9. **Could:** the brown vertical streak in the hearth bay floor (x 1135, y 240 to 390) reads as a rust drip; make it a soot
+   smear in the floor grey, or drop it.
+
+Answers to the owner questions: (1) the lit entry hall at dusk is right, not too yellow; (2) as snow unless thinned, see Must;
+(3) the north strip works with the bench once item 2 is done, no more pieces needed.
+
+### Built: V6q6 (2026-12-16)
+
+The fixes from review V6q5 on the T plan hall key frame. New `hand_v6q6.py` reads `marks-v6q4.json`, keeps every dark scuff,
+crack, chip and soot mark, and redraws a third of the pale places as 1 px high, 3 to 5 px streaks on the row under a flag joint
+and short vertical ones along the runner edges; it writes `marks-v6q6.json`, which `keyframe_hall.py` loads. Review images
+`v6q6-hall-3x.png`, `v6q6-hall-dusk-3x.png`, `v6q6-set-8x.png` (not committed). Median grey: day **149**, dusk **93**.
+
+- **Done, Must:** the pale dabs are gone (marks now **594** pixels: 476 dark, 118 pale in streaks, from 3001); the room scuffs that
+  lightened the wood floors are removed.
+- **Done, Should:** the east arch bench is now `brimmer/settle-2` (red cushions, the shared `bench` PNG is untouched); the table
+  cushions are dropped (6 px wide on the seat they still read as tape); the Larder and Foragers' lamp pools are capped at 0.6; the
+  Guests' Board has its own weak pool; the bay pool's tip is wider and fainter.
+- **Done, Could:** loaves a step browner; the runner dashes now take their neighbour's thread (no holes); the rush mats have a dark
+  1 px edge. The brown streak in the bay floor was not found as a mark (only tile specks remain), so it went with the dabs.
+- **Weakest left:** the flag streaks are faint at 3x; the table is bare without the cushions; loaves and mugs are still small.
+
+### Built: V6q7 (2026-12-16)
+
+The hand draw round on the pieces new to the T plan hall key frame. New `hand_v6q7.py` (run once; the PNGs are the source
+afterwards) replaces every procedural texture with marks from explicit lists: the table's gold threads, drape folds and hem,
+oak grain and ground specks (4 mark sets, A to D); bench plank grain, knots, seat wear and face joints; the stool's weave and leg
+grain; the stall mat's rush weave (row strings); the runner body's lozenges, thread runs and ticks (`runner-v7.png`, which the
+key frame now loads; `runner-v` is untouched). About 2170 marks in all (table 1450, bench 300, mat 250, runner 150, stool 24).
+Variants: table `-m`, `-m2`, `-m3`, `-ml`, `-ml2`, `-mc`, `-mc2` and bench `-m2`, `-n-m2`, placed by explicit lists in
+`keyframe_hall.py`. Review images `v6q7-hall-3x.png`, `v6q7-hall-dusk-3x.png`, `v6q7-set-8x.png` (new pieces plus the old ones at
+the end; not committed). Median grey: day **149**, dusk **93**, unchanged.
+
+- **Weakest left:** the runner body is now plain with sparse threads and may read bare; the drape folds still repeat in character
+  across the sets; the bench grain is faint at 3x; the stall mat's green flecks are the loosest part.
+
+### Built: V6q8 (2026-12-16)
+
+The owner's ask: the two entry hall benches beside the runner were a bottle neck, so they turn 90 degrees and stand against the
+walls. Two new side-view pieces, `bench-w.png` (plain oak, back rail on the west, seat facing east) and `bench-b-e.png` (the red
+pad one, back rail and pad on the east, facing west), 28 by 64, same palette, oak tones and pad as `bench.png` and `bench-b.png`
+(both untouched, still used elsewhere). `seed_bench_turned.py` draws them with explicit mark lists (grain, knots, seat wear, pad
+buttons and weave), no loops or noise. Placed in `keyframe_hall.py` at x 352 and x 484, foot row 29 (tiles 26 to 29 of the entry
+hall, flush with the stone), clear of the room passages (rows 24 to 25), the bay lamps and the runner; the walk is now about 4 tiles
+wide at the narrowing. Review images `v6q8-hall-3x.png`, `v6q8-hall-dusk-3x.png`, `v6q8-set-8x.png`. Median grey unchanged.
+
+- **Weakest left for the shape pass:** the seat plank bands read a little like stripes; the back rail is narrow beside the seat; the
+  red pad is a thin strip at 3x; the south end and legs are plain.
+
+### Built: V6q9 (2026-12-16)
+
+The shape pass and the hand draw round on the two turned entry benches. `hand_v6q9.py` redraws `bench-w.png` and `bench-b-e.png`
+(28 by 64) from explicit rectangles, stroke lists and pixel lists, and refuses to run twice (it checks the PNGs still hash to the
+V6q8 seed). `seed_bench_turned.py` stays frozen. Shape: the back rail is 7 wide with a lit top edge and an inset panel face;
+the seat edge facing the runner is a four column lip (lit edge, face, shadow under it); the south end is a seat overhang with
+an underside shade, an apron between two legs with foot flares; the north end stays a thin lit cap. The pad is now a cushion
+on each panel with rounded corners, a lit top left, a shaded lower right, a tufted button and weave marks. Hand round: the seat
+planks have broken seams, staggered plank end joints with nail heads, broken grain, knots and seat wear where people sit; the
+rail and lip carry nicks and nails. Only the existing oak, pad and gold indices. Review images `v6q9-hall-3x.png`,
+`v6q9-hall-dusk-3x.png`, `v6q9-set-8x.png`; median grey day 149, dusk 93 (unchanged).
+
+- **Weakest left:** the seat grain is busy at 3x, so the seams and the wear patch compete; the legs are plain at the hall scale.
+
+### Review: V6q10 (2026-12-16)
+
+Verdict: the turn fixed the bottleneck (the walk stays about 4 tiles wide, the runner and its end are clear, day and dusk), but
+the two benches do not yet read as benches. Judged on `v6q9-set-8x.png` and 3x crops of the entry hall (x 1000 to 1640, y 1150
+to 1760) at day and dusk, against `bench.png`, `bench-b.png`, the long benches and `brimmer/settle-2.png`.
+
+Answers to the questions: (a) they read as tall wardrobes or cabinets standing on end: a 28 by 64 slab seen from the front,
+panelled face on one side, feet only at the south end. The legs are drawn as a cabinet plinth, not as bench legs under a seat.
+(b) Light: consistent, lit top left and shade lower right as on the hall pieces; no change needed. (c) Outline: dark and
+unbroken all round, about the weight of the table and the side-on benches, but it closes the whole slab into one box, which
+adds to the cabinet look. (d) The seat grain: confirmed. It reads as cracked or crackled bark at 3x, and as a dry riverbed at 8x.
+Cause: dark seams run in both directions (long seams plus short cross cracks plus knots plus nail heads plus the wear patch)
+in two dark tones over a light tan, with no flat areas, so there are no planks, only a net of cracks. (e) The red pad reads as
+three red tiles or a vertical strip of lozenges, not cushions, at game scale. (f) Day and dusk: both match the other furniture
+in palette and shade; at dusk the busy seat is the noisiest thing in the hall, noisier than the carved table and the runner.
+(g) Runner walk is clear; nothing overlaps the runner or the room passages.
+
+1. **Must:** the seat grain. In the 28 by 64 pieces, in the seat zone (about x 9 to 24, y 2 to 50), delete the short cross cracks
+   and about two thirds of the knots and nail heads. Keep three or four long, unbroken plank seams running north to south
+   (1 px dark, evenly spaced, each plank 4 to 5 px wide) and one half-step lighter tone per second plank; at most two knots and
+   one wear patch, and make the wear patch one lighter step, not a dark scuff. The seat should be mostly flat tan with a few
+   long lines.
+2. **Must:** make the pieces read as benches, not cabinets. (a) On `bench-w`, remove the three framed door panels on the back
+   rail (rail x 2 to 8, y 4 to 52) and make it one plain plank or two open slats with a lit top cap, as was done for the east arch
+   bench in V6q6. (b) Make the seat visibly lower than the rail: add a 1 to 2 px dark shadow line where the seat meets the rail, and
+   draw the seat lip as the nearest, lightest band so the top reads as a horizontal surface. (c) Break the closed box: leave the
+   seat's outline on the runner side one step lighter than the rail's, and do not outline the seat/rail join in the darkest tone.
+3. **Should:** the legs. Draw a leg at both ends (north end too, a short stub under the cap, 3 px wide) and make the south feet
+   2 px proud of the apron, with a gap of at least 3 px of floor shadow between the two legs so light shows under the seat. Today
+   the apron and plinth are one dark band, which is the cabinet base.
+4. **Should:** the red pad on `bench-b-e`. Make it two long cushions (about 6 by 20 px each) with a 2 px gap between them,
+   spanning the seat width not the rail, a lit top left row, one tuft pixel each, and the dark red lower right row. Remove the third
+   panel pad on the rail so no red sits on the rail face. Match the red used on `settle-2`.
+5. **Should:** at dusk the seat texture and the red pad are brighter than the stone around them. After the grain fix, check the
+   dusk grey of the seat against the table top; if it is still lighter than the table, darken the seat tan one step in the dusk
+   multiply only, not in the PNG.
+6. **Could:** the ground shadow under both benches is a pale smear to the south only (about y 322 to 330 in the crop); extend it
+   2 px along the wall side so the bench sits on the floor, as the table does.
+7. **Could:** add one pixel row of stone shade (wall-side) between the bench rail and the wall so the rail does not merge with the
+   dark wall edge; at present the rail's outline and the wall edge fuse into one thick line (west bench, left edge; east bench,
+   right edge).
+8. **Could:** keep the long-bench plank logic in mind as the reference: the side-on `bench.png` shows the right amount of grain
+   (three or four seams and two knots). Match that density.
+
+### Built: V6q11 (2026-12-16)
+
+The fix round on the turned entry benches after review V6q10. `hand_v6q11.py` clears and redraws `bench-w.png` and
+`bench-b-e.png` (28 by 64) from explicit rects, strokes and pixel lists, and refuses to run twice (hash check against the V6q9
+result). `seed_bench_turned.py` and `hand_v6q9.py` stay frozen. Existing palette only. Review images `v6q11-hall-3x.png`,
+`v6q11-hall-dusk-3x.png`, `v6q11-set-8x.png`; median grey day 149, dusk 93.
+
+1. Seat grain: cross cracks, nails and the dark wear scuff gone; three planks (4, 4 and 3 px) with two long unbroken seams, the
+   middle plank a half-step lighter, two knots, one lighter wear patch, a few short fine grain runs. Density now matches `bench.png`.
+2. Bench not cabinet: the three framed panels are one plain plank rail with a lit top edge; a 2 px join shade (not the darkest
+   tone) puts the seat lower than the rail; the lip is the lightest band; the runner side outline is one step lighter, the
+   seat and rail join has no outline.
+3. Legs: 3 px north stubs, south feet standing 5 px below a thin 2 row apron, 11 px of open floor between the legs.
+4. Pad (`bench-b-e`): two long cushions (6 by 19 px, 2 px gap) on the seat, lit top left, one tuft each, dark red lower right,
+   in the `settle-2` red; none on the rail.
+5. Dusk: the seat's dusk grey is now close to the carved table top, so no palette step was dropped.
+6. Ground shadow: `keyframe_hall.py` (`turned_bench_shade`) deepens the floor 2 columns along the wall side of each bench.
+7. Rail and wall: the same function darkens one column of stone between each rail and the wall.
+8. Grain density: matched to the side-on bench (see 1).
+
+- **Weakest left:** the pieces are still tall and narrow at 28 by 64, so the north stubs read a little like posts; the wall side
+  floor shadow is faint at 3x.
+
+### Review: V6q12 (2026-12-16)
+
+Verdict: better. The grain is calm, the cabinet panels are gone, the walk is clear and the palette matches the hall. But the two
+benches still read as a plank slab with four posts (a pallet or a low gate lying on its side), not as benches seen lengthwise.
+Judged on `v6q11-set-8x.png`, 3x crops of the entry hall (x 1000 to 1640, y 1150 to 1760) at day and dusk, against `bench.png`,
+`bench-b.png` and `brimmer/settle-2.png`.
+
+V6q10 items: 1 grain met (three planks, two seams, no cross cracks, calm at day and dusk). 2a met (plain rail, no panels).
+2b only partly met: the join shade is there but the rail and seat are almost the same oak tone and width, so the seat does not read
+as a lower surface. 2c met. 3 partly met: the north stubs are drawn, but see below. 4 met in shape (two cushions, no red on the
+rail). 5 met (dusk seat close to the table top). 6 and 7 met but faint, see below. 8 met.
+
+Answers: (a) Posts: confirmed. In the crop the north stubs stand above the end edge as two small dark posts (about 3 px wide, 3 to 4
+px proud of the cap, crop y 132 to 148 on both benches), like bedposts or gate posts. A bench seen from the side-front would have
+its north legs hidden behind the seat or showing only below it. (b) Pallet or door: also confirmed. The whole piece is one flat
+tan slab of near equal brown with a thin lighter outline, a strong vertical plank pattern over the full 7 px rail and 17 px seat,
+and legs only as a row of feet below. That is a door or pallet. The rail and seat read as one plane. (c) Wall-side shade: too
+faint, does not spill. At 3x the stone beside the rail (west bench left edge, east bench right edge) shows no clear step, and the
+floor shadow is only a thin dark line at the south feet. (d) Cushions: they read as two red pills or lozenges, not cushions: the
+shape is long and rounded but flat in colour with one tuft, so they look like red inlay on the plank. (e) Grain: calm at day, calm
+at dusk (no longer the noisiest piece). (f) Hall match: palette, light direction and outline weight match the table and the long
+benches. The turned benches are the only pieces with this much vertical plank stripe, but it is acceptable.
+
+1. **Must:** none.
+2. **Should:** the north stubs (about x 3 to 5 and x 22 to 24, y 0 to 3 of the 28 by 64 sprite, above the cap row). Remove the
+   proud part so the cap is the top edge, and let the north legs show only as a 2 row dark stub below the cap on the runner side,
+   or drop them. This kills the post look, which is the main reason for the gate and pallet read.
+3. **Should:** split the rail from the seat by value. Make the rail (x 2 to 8 on `bench-w`, mirrored on `bench-b-e`) one step darker
+   than the seat, with the lit top cap kept, and make the seat's first two columns at the rail the 2 px join shade in a deeper
+   tone. The seat should then read lighter and lower than the back, as on the side-on `bench.png`. Keep planks only on the seat;
+   leave the rail as one plank with a single long seam.
+4. **Should:** wall-side shade. On both benches, darken the stone column beside the rail by one more step, and make the 2 column
+   floor shadow along the wall side run the full bench length, y 2 to 58, plus one extra column at the south end under the feet.
+   Do this in `turned_bench_shade` in `keyframe_hall.py`. Keep it inside 2 columns so it does not spill onto the runner side.
+5. **Could:** cushions (`bench-b-e`, about x 11 to 20, y 8 to 28 and y 30 to 49). Add a lit top row one step brighter than now and
+   a 1 px dark red lower right row, and round the corners by one pixel, so they have height. Match the `settle-2` pad highlight.
+6. **Could:** thin the vertical seat plank seams to every second one (keep the half-step lighter middle plank) so the seat reads
+   less like a door at 3x.
+7. **Could:** the south feet (y 58 to 63) are 3 px wide and short; make the two outer feet 1 px longer so the bench reads as
+   standing on the floor with light below the seat.
+
+No Must items. Ready for the owner's look after the Should items, or as it stands if the owner accepts the posts.
+
+### Built: V6q13 (2026-12-16)
+
+The fixes from review V6q12 on the turned entry benches. `hand_v6q13.py` edits `bench-w.png` and `bench-b-e.png` (28 by 64) in
+place from explicit rects, strokes and pixel lists (no noise, existing palette only) and refuses to run twice (hash check against
+the V6q11 result). Review images `v6q13-hall-3x.png`, `v6q13-hall-dusk-3x.png`, `v6q13-set-8x.png`; median grey day 149, dusk 93.
+
+1. North stubs: removed; the end cap (y 4) is the top edge. No stub under the cap (the cap runs straight into the seat).
+2. Rail one palette step darker than the seat (face `B`, seat `C`/`D`), lit top cap kept, one long seam; the join shade is
+   deeper (`70` then `A`), so the seat reads lighter and lower than the rail.
+3. `turned_bench_shade`: the wall side stone column one more step darker; the 2 column floor shadow runs y 2 to 58 (stronger
+   on the near column); one extra shaded row under the south feet. Nothing spills past 2 columns.
+4. Cushions (`bench-b-e`): brighter lit top row, a darker red lower right row, 1 px rounded corners (now filled with the seat
+   plank, the V6q11 corners were transparent holes).
+5. Seat seams thinned to every second one (the seam at x 19 is gone, two planks remain).
+6. Both south legs 1 px longer (feet at y 62 to 63).
+
+- **Weakest left:** the pieces are still tall, narrow slabs at 28 by 64, and the cushions are small at 3x so they still lean
+  toward red strips; the wall side shade is subtle at dusk.
+
+### Review: V6q14 (2026-12-16)
+
+Verdict: close. Every V6q12 item was done and nothing spills or clashes. The benches now read as benches against the wall, though
+they are still tall for their width and the cushions are still red strips. Judged on `v6q13-set-8x.png`, 3x crops of the entry
+hall (x 1000 to 1640, y 1150 to 1760) at day and dusk, against the V6q11 frames.
+
+V6q12 items: 2 (north stubs) met, the cap is the top edge and the posts are gone, which was the main gate and pallet cue. 3
+(rail darker than seat) met: the rail is a clear darker band on the wall side (west bench left, east bench right) and the seat is
+lighter and lower, with the deeper join shade between. 4 (wall side shade) met and now visible: a dark floor column runs the bench
+length, and the stone beside the rail is a step darker; it stays within 2 columns and does not touch the carpet or the runner
+side. 5 (cushions) partly met: the lit top row, dark lower right row and rounded corners are there, but at 3x they are still two
+saturated red strips with little height. 6 (seat seams) met, the seat is calmer and less door-like. 7 (longer feet) met, the feet
+stand clear of the floor with light under the seat.
+
+Answers: (a) Lengthwise bench: mostly yes. The darker back rail, lighter seat and four legs with open floor between read as a
+bench seen from above and in front, running along the wall. The remaining oddity is proportion, 28 by 64 reads closer to a
+narrow cupboard door on legs than a seat, mainly because the seat is wide and has no front lip shadow. (b) Cushions: they read as
+cushions on the east bench, red pads on wood, but long and thin like bolsters. (c) Day and dusk: no spill, no clash. Palette,
+light direction and outline match the carpet, table and wall. At dusk the wall side shade is quiet but the rail and seat still
+separate, and the east bench cushions stay readable. (d) Compared with V6q11: clearly better, the post and gate look is gone.
+
+1. **Must:** none. Ready for the owner's look.
+2. **Should:** none that block. If the owner finds them too door-like, shorten both benches by one tile row or widen the seat by
+   2 px.
+3. **Could:** give each cushion a 1 px lighter highlight in the middle of the lit top row and a short 2 px seam between the two
+   pads, so they read as plump pads and not as strips.
+4. **Could:** add a 1 px darker row under the seat front edge on the runner side, so the seat has a lip shadow above the apron.
+5. **Could:** give the west bench one plain pad, or a folded cloth, so the two benches are not a bare one and a cushioned one, if
+   the owner wants them to match.
+
+### Built: V6r1 (2026-12-16)
+
+The seed of the ruined hall key frame on the T plan (56 by 37). `seed_ruin.py` (frozen, refuses to overwrite without `--force`)
+writes 48 pieces to `art-source/interiors/kingdom/ruin/` from explicit ASCII shapes and hand lists (no noise): floor holes
+(`hole-a`, `hole-big`, `hole-plank`, `hole-long`), rubble heaps, dust, fallen beams and planks, broken trestles and stools,
+stave piles, weeds, vines, cobwebs, cracks, wall gaps, and ruined variants derived from the restored PNGs (torn hangings, the six
+reward objects, the tank, the board, the plaque, the cold hearths, the high seat). `keyframe_hall_ruined.py` imports the
+restored composer's loading, shell and helpers, and composes the ruin by region. Review images (not committed):
+`v6r1-hall-ruined-3x.png`, `v6r1-hall-ruined-dusk-3x.png`, `v6r1-hall-mixed-3x.png`, `v6r1-ruin-set-8x.png`.
+
+- **Region split** (pixel rects from the `hall.json` regions, walls included): Foragers' Shelf, Larder, Hearth room, The Last
+  Seat, Water bay, Guests' Board bay, and "shared" (great hall, hearth bay, entry hall, the room passages, the runner). A set of
+  ruined regions chooses what is ruined; the rest is the restored frame pasted by region. The mixed frame (Foragers' Shelf and
+  Larder restored) shows the seams at the room edges.
+- **Ruined look:** a neutral dim (day 0.64, dusk 0.46, palette snapped, regions only), bare walls with wall gaps, cracks and
+  vines, torn hangings, no lamps (bracket stubs), no rugs and no runner, cracked and holed floors, rubble, weeds at wall feet,
+  cobwebs in corners, two daylight shafts in the great hall under a fallen roof spot, the Long Table as scattered trestles,
+  planks and stools on its footprint, cold soot hearths, and each reward object broken or empty (empty basket, broken wheel,
+  shattered cloche, cracked tank without water, bare board, dead wreath, broken boat, crownless stand). Scrolls stay bright.
+  The aisle x 400 to 464 and the door are kept clear of holes and rubble; hall.json is untouched.
+- **Median grey:** restored day 149, ruined day 100, ruined dusk 68 (restored dusk 93), mixed 100 (day).
+- **Weakest for the shape pass:** the wreckage is small and thin at 3x (the table reads as scattered sticks, not a collapsed
+  table); holes are plain ovals, `hole-big` is a 2x scale of `hole-a`; the dust piles are faint; the cold hearths are a flat
+  dark fill; the Larder slate and the Last Seat chequer keep a strong colour under the dim; the mixed seam is a hard cut at the
+  room edge (a game-side wash will cover it); the hang-stitch and tank bay pieces are dark blocks; the runner was dropped
+  (no rotted remnant yet); the shafts are plain dithered bands.
+
+### Built: V6r2 (2026-12-16)
+
+The shape pass on the ruined hall key frame. `art-source/interiors/kingdom/hand_v6r2.py` is a one-shot (refuses a second run by
+hashing the 48 V6r1 pieces) that edits and adds PNGs in `ruin/` from explicit polygons, strokes and pixel lists (no noise,
+existing palette only). `keyframe_hall_ruined.py` got new placement and compose code; `hall.json`, `keyframe_hall.py` and the
+restored outputs are untouched. Review images (not committed): `v6r2-hall-ruined-3x.png`, `v6r2-hall-ruined-dusk-3x.png`,
+`v6r2-hall-mixed-3x.png`, `v6r2-ruin-set-8x.png`.
+
+- **Long Table:** one hand drawn 440 by 64 picture, `table-wreck`, at (212, 164): the top fallen in three tilted slabs (west end
+  on the floor, one standing trestle under it, the middle slab broken flat, the east slab cracked), two trestles thrown on their
+  sides, both benches split and dropped, two stools on their sides, jagged splintered ends, a ground shadow and contact line.
+- **Room floors:** each room's floor ramps are remapped in the ruin compose (wood and parquet to grey timber, the Larder slate to
+  stone, the chequer one step down), then the cold dim. Missing boards with dark gaps (Hearth room, Foragers' Shelf), lifted and
+  missing tiles (Last Seat), missing flags showing earth (hall and Larder), and grime drifts along every wall foot, laid by a
+  run generator and clipped to the map's floor tiles.
+- **Great hall:** drift runs, fallen beam and stone heaps, toppled banner poles, the herb stall, ledger stand and the lost and
+  found crates drawn broken, and flag gaps. The aisle x 400 to 464 and the door stay clear.
+- **Holes:** `hole-big` redrawn as its own shape with broken flag edges and a lit north lip.
+- **Cold hearths:** ash heap, charred log ends, fallen grate, tipped pot with spilled ash, soot streaks on jambs and hood.
+- **Shafts:** stepped hand edges in three zones, a ragged top, a lit floor patch at each foot with debris in it, dust motes, and a
+  ragged roof hole (`roof-hole`) at the wall head (drawn after the dim, so it stays lit, dimmer at dusk).
+- **Mixed seam:** `mixed_frame` pastes the restored regions then dresses each seam with a ruined neighbour: a stone sill
+  (dark gap, lit step, worn lip) on the restored side and drifts, rubble and dust one tile into the passage mouth. Works for any
+  mix of regions (spans in `SEAMS`).
+- **Dark blocks:** `hang-stitch-ruin` is a torn cloth with a lit fold and frayed edge; `tank-ruin` is a cracked empty tank with
+  a dry silt line, glass shards and a chip out of the pane. The runner stays absent (ruling). The tint stays neutral; the snap
+  no longer lands on teal ramps.
+- **Median grey:** restored day 149, ruined day 99, ruined dusk 68, mixed 100.
+- **Weakest:** the dusk frame still reads mauve (the palette snap of the dim, as in V6r1); the roof holes are bright blue blobs;
+  the Larder slate lost its teal and now reads as hall stone with a darker grout; the wreck is dark and heavy next to the pale
+  floor; the earth gaps and herb stall canopy are the most saturated bits.
+
+### Review: V6r3 (2026-12-16)
+
+Verdict: not ready for the owner's look until the four Must items are fixed. At 1x the frame reads as an abandoned hall at
+once (dim stone, a collapsed table, holes, weeds, two light shafts), the six rooms still tell their kinds (the Hearth room by its
+wall pane and wheel, the Larder by the casks and sacks, the Last Seat by the chequer and the crownless stand, the two bays by the
+tank and the board), and the aisle and door are clear. The ruin is a believable value drop (median grey 99 against 149) and the
+mixed frame works. Judged on `v6r2-hall-ruined-3x.png`, `v6r2-hall-ruined-dusk-3x.png`, `v6r2-hall-mixed-3x.png` and
+`v6r2-ruin-set-8x.png` against `v6q13-hall-3x.png`, with a 1x side by side and 3x crops of the table, each room, the entry hall,
+the bays, the seams and dusk. Answers to the coordinator's five points: (a) confirmed, (b) confirmed, (c) confirmed, (d) confirmed
+in part, (e) refuted in part (see items 1, 2, 3, 6 and 12).
+
+1. **Must:** the Hearth room (west) and the Foragers' Shelf wood floors are olive green (crop of `hr.png` at 3x, x 40 to 380,
+   y 150 to 640; the Shelf also carries teal streaks in the parquet joints). Next to the grey great hall they read as moss or slime,
+   not old grey wood. Re-ramp both to a warm silvered grey brown (grey with a slight brown, hue near the hall stone, value a
+   little darker than the flags), and drop the teal joint streaks on the Shelf; keep the green only in the vines and weeds.
+2. **Must:** the two roof holes (great hall north wall head, about 3x x 1160 to 1230 and 1480 to 1550, y 80 to 130) are bright
+   blue-grey blobs with a white core, the brightest and coolest thing in the frame, and read as moons or a mirror (`roof-hole` in
+   the 8x set). Make each a jagged dark gap with a pale warm sky patch no brighter than the shaft's lit floor, broken rafters across
+   it, and a lit lip only on the bottom edge; no blue. At dusk the sky patch should be the dim, not a glowing teal blob.
+3. **Must:** the dusk frame reads mauve (floors in the great hall, entry, both side rooms, and the shaft pools are bright
+   magenta pink at the feet, about 3x x 1100 to 1400, y 700 to 880). The ruling is a neutral tint. Remap the dusk dim to the
+   neutral grey brown ramp (no purple step in the snap), and make the shaft foot pools a dim warm grey, not pink, at most one step
+   lighter than the floor. Check that the value is about 68 median and the hue is within a step of the day frame's stone.
+4. **Must:** the entry hall (rows 18 to 32) is ruined only by three rubble heaps, two holes and a few cracks; the north bays are
+   black rectangles (the board bay at about 3x x 1400 to 1450, y 920 to 1000 is a flat black hole with white specks) and the plaque
+   at the north is a dark bar with near black sockets. The rewards for the entry hall (tank, board, plaque) are the objects most
+   at risk of being unreadable. Give the board bay its stone back wall and a visible torn board with two pinned scraps and the
+   cork frame, as the tank bay has; give the plaque six sockets that are readable (a lit rim on each, one still holding its gem,
+   which is already a blue and a rust one but is lost at 1x). Do this before the hand draw round.
+5. **Should:** the table wreck (440 by 64 at 212,164) is dark and heavy but it does read as a smashed feast table, not as a
+   lumber pile, only up close. At 1x it is one dark mass wider than the aisle and covers eight of the eleven rows of the north
+   floor strip. Lighten its lit faces two steps (the top slabs match the Larder's floor value, so they merge), break the mass into
+   two clear groups with a floor gap of about 3 tiles at the centre, and keep the cloth stub: one torn red scrap (the old table
+   colour) is the only thing that says "feast". Remove the second scatter of sticks on the south (two thin planks at 3x y 640
+   to 700), which adds clutter without a shape.
+6. **Should:** the earth gaps are the most saturated pieces after the roof holes, but they are not an outlier; the brown earth
+   ovals in the Larder (3x about x 560 to 640, y 190 to 260 in `se.png`) and the great hall (about x 1260 to 1330, y 270 to 330)
+   are a red brown that matches the old cloth red. Cut their saturation about a third (toward the hall's brown grey) and break
+   their outline with two flagstones so they are not ovals. The herb stall in the north strip is a bright green lump at 1x
+   (the green drying rack, `ruin-set` row 2): make the herbs dry brown with two green sprigs.
+7. **Should:** reward objects, one by one. Wheel, Larder cask pile, tank and boat read as broken and are good. The basket
+   (Foragers' Shelf, at the west wall) is a tiny dark box and reads as nothing; the wreath is a dark ring with a tail, close to a
+   noose at 3x, so make it a sagging wreath with dry brown leaves; the bell jar of the Last Seat is a lit crate. Each needs a
+   contrast edge and a 1 px lit rim so it separates from the dim floor.
+8. **Should:** the Hearth room and Hearth bay show a dark window with diagonal hatching where the fire was; at 1x it reads as
+   a glazed window, not a cold hearth. Show the hearth mouth with the soot hood, the ash heap and a tipped pot in front, and keep
+   the hatched pane only for the Hearth room's real window.
+9. **Should:** the light logic of the shafts is sound in the day frame (a hole at the wall head, a lit patch near the south
+   at about 45 degrees, motes), but the two shafts fall far from their holes, and the east shaft ends on the same line as the
+   wreck, which hides its foot. Lay the shafts straight from each hole's mouth, shorten them to end about 3 tiles earlier, and
+   have the lit patch fall on bare floor, not under the wreck.
+10. **Should:** the Last Seat chequer keeps its strong dark and olive checks, the highest contrast floor in the frame, and
+    the dark pits in it are squares that read as a pattern. Pull the checks one step toward the hall stone and make the missing
+    tile pits irregular.
+11. **Should:** the mixed seams work: the Foragers' Shelf restored beside the dim passage reads as a repaired room in a ruin,
+    and the stone sill with its lit step is a good threshold. The Larder seam is the same. Two faults: the restored room is the
+    only warm, bright patch and its edge at the sill is a hard cut (add a 1 tile gradient of dim on the restored floor), and the
+    great hall wall on the passage side has no repair, so the restored room's wall hangings float against torn ones. Give the
+    adjoining great hall wall one tile of swept floor on each side of the sill.
+12. **Could:** procedural looking texture the hand draw round must replace: the diagonal rubble heaps (the same two heap
+    shapes in about 20 places), the dust drifts along every wall foot (a continuous uniform brown band), the repeated pit shapes in
+    the Shelf and Last Seat (dark slots of two widths), the wall vines (the same two sprites in a row), and the floor cracks
+    (the same short vertical stroke). Vary each piece by hand and place them in clusters, leaving big floors bare.
+13. **Could:** the cobwebs are very faint and the wall gaps in the great hall read as dark squares; add a visible web
+    in two corners and give each gap rubble below it.
+14. **Could:** the scrolls are the only bright white pieces in the frame, which keeps them readable (ruling), but at dusk they
+    are the same white; dim them one step at dusk so they do not glow, and keep the day frame as is.
+15. **Could:** compared with the restored frame there is no remaining warm accent in the great hall; the loss of the red runner
+    and the red cloth leaves one brown grey. One faded red thing (a torn banner on a fallen pole, near the lectern) would give the
+    eye a place, without the runner (ruling).
+
+### Built: V6r4 (2026-12-16)
+
+The fixes from review V6r3 on the ruined hall key frame. `art-source/interiors/kingdom/hand_v6r4.py` is a one-shot (refuses a
+second run by hashing the 16 V6r2 pieces it rewrites) with explicit rects, strokes, polygons and pixel lists, existing palette
+only; compose, dim and remap changes are in `keyframe_hall_ruined.py`. `hall.json`, game code and the restored frame are
+untouched. Review images (not committed): `v6r4-hall-ruined-3x.png`, `v6r4-hall-ruined-dusk-3x.png`, `v6r4-hall-mixed-3x.png`,
+`v6r4-ruin-set-8x.png`. Median grey: restored day 149, ruined day 100, ruined dusk 68, mixed 100 (V6r2: 99 and 68).
+
+1. **Floors (Must):** the Hearth room and Foragers' Shelf floors map to the timber ramp and snap to a small wood set (timber 1 to
+   3, wool 2, stone 1), so the boards are a silvered grey brown (brown grey with pale grey grain) and the teal joint streaks are
+   gone. Green stays in vines and weeds only. The dim snap no longer lands on teal, blue or purple ramps.
+2. **Roof holes (Must):** `roof-hole` redrawn as a jagged dark gap with a small warm dim sky patch (timber 2 and 3, no brighter
+   than the shaft), three broken rafter ends across it, a lit lip on the bottom edge only. No blue. Dimmer at dusk.
+3. **Dusk (Must):** every ruined region is first dimmed as by day (neutral candidate set for brown and grey sources), then a plain
+   neutral multiply (0.70, 0.69, 0.67) makes dusk, with no palette snap, because the palette has no mid neutral between stone 1
+   and wool 2 and the nearest snap was the purple wool 1. Shaft foot pools are a warm grey, one step above the floor. A game
+   side wash would do the same at run time.
+4. **Bays and plaque (Must):** `board-ruin` has a stone back wall in a cracked timber frame, a torn cork patch, three pinned
+   scraps and one hanging by a single pin. `plaque-ruin` has six readable sockets with lit rims and empty dark centres (all six
+   empty, as the package says; the blue and rust gems are gone). Water bay: the cracked empty tank reads, the bay cobwebs were
+   removed so they no longer net over it and the board.
+5. **Table wreck:** two groups with a 64 px ragged floor gap on the x 400 to 464 aisle line, timber one step lighter, one torn red
+   cloth scrap kept, the thin south planks removed.
+6. **Earth gaps and herb stall:** `flag-gap` redrawn with a jagged broken flagstone edge, grey brown earth (timber 1 and 2, no
+   soil reds). The stall is brown wood with dry brown herbs and two green sprigs.
+7. **Rewards:** the basket (tipped wicker with a torn weave, handle stub, dry stems), the bell jar (lit rim, shards) and the wreath
+   (a half unwound twig ring, three strands, loose ends, a ribbon scrap on the floor, no loop) each have a 1 px lit rim.
+8. **Cold hearths:** both redrawn as a soot black firebox under a grey soot hood with a lit lip, an ash heap, charred log ends and
+   a tipped pot with spilled ash; no hatch, no grid.
+9. **Shafts:** straight down from each roof hole (x 252 and 574, y 98 to 146), shorter, the lit patch on the bare floor north of
+   the wreck.
+10. **Last Seat:** the chequer is pale grey pink and brown (near the hall stone), `tile-gone` and `tile-lift` redrawn as
+    irregular pits.
+11. **Mixed seams:** a 1 tile value gradient (a plain multiply, hue kept) on the restored side of each seam; one swept floor tile
+    on the shared side of the sill, the spill of drifts and rubble moved one tile out.
+12. **Could 13, 14, 15 done:** bigger corner cobwebs; rubble under the five wall gaps; scrolls one step dimmer at dusk only; the
+    banner on the fallen pole near the lectern is faded red (`pole-banner-red`). Could 12 (procedural texture) is left for the
+    hand draw round.
+
+- **Weakest:** the dusk frame is a multiply, not palette steps; the shaft bodies are faint columns (only the foot pools read); the
+    roof hole's sky patch is dim and small; the Larder slate still has olive dark patches; the cold hearths are small and dark at
+    1x; the board and the wreath read only at 3x.
+
+### Review: V6r5 (2026-12-16)
+
+Verdict: ready for the marks and hand draw rounds. No Must items. The V6r3 Musts are met: the Hearth room and Foragers' Shelf
+floors are a silvered grey brown (no teal, no green outside the vines), the roof holes are dark jagged gaps with a dim warm sky
+patch and no blue, the dusk frame is a neutral grey brown (no mauve, shaft pools no longer pink), and the board bay and plaque
+now read (stone back wall, cork frame, scraps, six sockets with lit rims). At 1x the frame reads as an abandoned hall at once
+(dim stone, two broken table halves, holes, weeds, a cold hall). Judged on `v6r4-hall-ruined-3x.png`,
+`v6r4-hall-ruined-dusk-3x.png`, `v6r4-hall-mixed-3x.png` and `v6r4-ruin-set-8x.png` against the V6r2 images and
+`v6q13-hall-3x.png`, with a 1x whole frame and 3x crops of the table, the entry hall, the Hearth room, the Last Seat, the Larder
+and dusk. Answers to the coordinator's look: (a) confirmed, (b) confirmed in part, (c) confirmed (see items 1, 2 and 3).
+
+V6r3 items: 1 met, 2 met, 3 met, 4 met, 5 mostly met (two groups and a gap, but see item 1 below), 6 met, 7 met (wreath no
+longer a noose; basket and bell jar read at 3x), 8 met at 3x (small at 1x), 9 met, 10 met, 11 met, 13 to 15 met, 12 left for
+the hand draw round by design.
+
+1. **Should:** (a) confirmed. The table wreck (both halves, about 3x x 660 to 1900, y 540 to 700) reads olive or green grey at 1x,
+   a cooler and greener hue than the hall stone and the oak of the restored table. It looks like mossy slabs, not old oak, and it
+   is the largest mass in the frame. Shift its planks to a silvered brown (the same hue family as the Hearth room boards),
+   keep the lit faces one step above the stone, and leave the grey only in the grain lines. The red cloth scrap is right.
+2. **Should:** (b) confirmed in part. The two shafts are now a pale floor patch (about 3x x 700 to 830 and x 1700 to 1830,
+   y 190 to 330) with a darker band below, and the dim body from the hole down is nearly invisible, so at 1x the patch reads as a
+   bleached floor, not light from the hole. The hole, the patch and the motes do still line up under each other, so the logic is
+   recoverable. Add a faint two step lighter column of floor and wall between each hole and its patch (a dither on every other
+   pixel), or a narrow lit streak on the wall face under the hole, so the eye connects them.
+3. **Should:** (c) confirmed. The Larder slate (the chequer floor, about 3x x 1700 to 2150, y 1250 to 1450) is a dark olive
+   green grey with lighter pink grey diamonds, the one remaining green floor and cooler than the Shelf and the Last Seat. Shift
+   the dark checks to the same grey brown as the hall stone so only the cask, sacks and shelves carry colour.
+4. **Should:** the Hearth room boards are now lighter and yellower than the hall flags (a warm tan at 1x), so the west bay looks
+   like a lit room next to the dim hall. Pull the boards one step darker and one step greyer, so the Foragers' Shelf and the Hearth
+   room sit at the same value as the Larder.
+5. **Should:** the cold hearths and the Hearth room's window are at best small dark shapes at 1x (the hearth at about 3x x 260 to
+   400, y 190 to 250 in the Hearth room). Raise the soot hood's lit lip one step and put the ash heap two tiles wide so the
+   hearth reads at 1x.
+6. **Could:** the water bay tank and the board bay are fine at 3x, but the board is smaller than the bay and its scraps are one
+   pixel each at 1x; make two scraps two pixels wide.
+7. **Could:** the vines are all one bright green, the highest chroma in the frame. Take them one step darker and make half of
+   them dry brown, so the weeds stay a small accent.
+8. **Could:** the dusk frame is a flat multiply, as agreed. The scrolls are one step dimmer and still the brightest thing, which is
+   right; no change.
+
+Procedural textures the hand draw round must replace, concretely:
+
+- the diagonal rubble heaps: the same two or three shapes in about 20 places (great hall floor, both bays, passages);
+- the dust drifts along every wall foot, a continuous uniform brown scalloped band (dark triangles under the wall in the great
+  hall, entry hall and both side rooms);
+- the floor pits: the Hearth room and Shelf slots (dark horizontal bars of two widths, about 10 in the Shelf) and the round
+  craters in the great hall and the Shelf (the same oval, about 8 times);
+- the floor cracks: the same short vertical stroke, plus the cracked flagstone joints that repeat one pattern across the hall;
+- the wall vines (the same two sprites, about 12 times) and the grass tufts on the floor (one sprite);
+- the wall gaps and the wall breach (the same dark patch with the rubble below);
+- the table plank grain (identical horizontal line rows on both halves and the stub);
+- the Last Seat chequer tiles and its irregular pits (the same four pits);
+- the ash and soot spill around the two hearths and the cobwebs (the same four corner webs).
+Vary each by hand and cluster them, leaving the big floors bare.
+
+### Built: V6r6 (2026-12-16)
+
+The V6r5 fixes and the floor marks round on the ruined hall key frame. `art-source/interiors/kingdom/hand_v6r6.py` is a one-shot
+(refuses a second run by hashing the six V6r4 pieces it rewrites) with explicit spans, polylines and pixel lists, existing
+palette only; it also writes `marks-v6r6.json` (5623 pixels before the one-mark-per-pixel merge). Compose changes are in
+`keyframe_hall_ruined.py`. `hall.json`, game code and the restored frame are untouched. Review images (not committed):
+`v6r6-hall-ruined-3x.png`, `v6r6-hall-ruined-dusk-3x.png`, `v6r6-hall-mixed-3x.png`, `v6r6-ruin-set-8x.png`. Median grey: ruined
+day 100, dusk 68, mixed 100, restored 149 (all unchanged from V6r4).
+
+Part A (V6r5 items):
+
+1. **Table wreck:** the lit timber steps are now wool steps, so after the dim the planks are a silvered brown (timber 2 and a
+   grey brown) with no olive.
+2. **Light logic:** a dithered column (every other pixel, a narrow core) runs from each roof hole to its floor patch.
+3. **Larder:** the dark checks sit at the hall stone grey brown and the light checks one step above; no green floor anywhere.
+   The Larder now reads a little lighter than the hall at dusk (a leftover).
+4. **Hearth room boards:** greyer (hall stone value) with a few tan boards kept for grain.
+5. **Cold hearths:** the hood lip is one step brighter across the full width and a five row ash fan runs wider than the firebox.
+6. **Coulds:** board scraps A, C and E are one pixel wider; vines are one step darker, with `vine-wall` and `vine-corner` variants
+   (dark green, dry brown, half dry, mirrored), picked by hand per placement (6 dry, 4 half, 10 dark green of 20).
+
+Part B (marks round, floors only): the uniform drift band, the repeated crack stroke, the round craters (`hole-a`, `hole-big`) and
+the dust blobs are no longer drawn. Hand placed instead, by explicit lists: **drifts** about 150 spans (thick triangles in every
+corner, thin streaks along wall feet, none on the aisle), **cracks** 60 polylines along flag joints (rows 143, 191, 239 and the
+16 px columns) with branches, in all rooms, passages and the entry hall, **stains** 12 damp patches (rim and dark core),
+**scuffs** about 50 dashes on the old walk lines (passages, hall centre line, the aisle edges) plus 10 thin pale streaks, and
+**36 dry leaf flecks** in the two shaft pools and under the holes. No marks on scrolls (floor tiles only).
+
+- **Weakest left:** the thin wall foot drifts merge into the wall foot shadow and barely read; the stains under rubble are hidden;
+  the hand draw round still owns the piece textures (rubble, pits, vines, chequer, plank grain, ash, cobwebs, wall gaps).
+
+### Built: V6r7 (2026-12-16)
+
+The hand draw round on the ruined hall pieces. `art-source/interiors/kingdom/hand_v6r7.py` is a one-shot (refuses a second run by
+hashing the 17 V6r6 pieces it reads and by checking that no V6r7 piece exists): pixel rows with one glyph per palette step, explicit
+dash, split and pixel lists, no loops that generate texture (the only loops remove the old repeated grain streaks before the hand
+grain is placed), no random, existing palette only. New PNGs sit next to the old ones in `ruin/`; the old rubble, board gap, hole,
+vine, weed, wall gap and cobweb pieces stay as files but the frame no longer uses them. `keyframe_hall_ruined.py` assigns the new
+pieces by hand per placement (dictionaries keyed by position). `hall.json`, game code and the restored frame are untouched. Review
+images (not committed): `v6r7-hall-ruined-3x.png`, `v6r7-hall-ruined-dusk-3x.png`, `v6r7-hall-mixed-3x.png`, `v6r7-ruin-set-8x.png`.
+Median grey: ruined day 100, dusk 68, mixed 100, restored 149 (unchanged).
+
+Counts per kind (pieces drawn, then placements):
+
+1. **Rubble heaps:** 7 new heaps (`rubble-d` to `-j`, 9 to 25 px wide, each with its own stones, a lit top, a contact shadow and loose
+   chips) plus the one big `rubble-c`; 42 placements assigned by hand (the old `rubble-a` and `-b` are no longer used).
+2. **Pits:** 12 broken-board pits (`bh-a` to `-l`, 16 placements in the Hearth room and Shelf), 3 broken-flag holes (`hp-a` to `-c`,
+   4 placements), 1 long hole (`hl-a`), 4 missing chequer tiles (`tg-a` to `-d`, one per placement). Ragged edges, splinters, a lit far lip.
+3. **Vines and grass:** 6 wall vine runs (`vw-a` to `-f`, 15 placements) and 4 corner vines (`vc-a` to `-d`, 5 placements), still
+   coloured per placement (dark, dry, half dry, mirrored) at compose time; 5 new grass tufts (`weed-c` to `-g`), with `weed-a`, `-b`
+   and `-tall` kept, over 34 placements.
+4. **Wall gaps:** 5 gaps (`wg-a` to `-e`), each its own outline; the spill under each is its own heap from item 1.
+5. **Table wreck:** `table-wreck-r7`, the repeated grain streaks removed and 665 grain, knot, split and chip pixels placed by hand on
+   the four slabs (the two halves no longer share rows).
+6. **Last Seat chequer:** `marks-v6r7.json`, 346 pixels: 11 chipped corners, 5 cracked tiles, grime runs along 25 joints, plus the four
+   different tile pits from item 2.
+7. **Hearths:** `hearth-cold-r7` and `hearth-wide-cold-r7`, 338 hand shaped ash and soot pixels, a left spill on the narrow hearth and a
+   central heap with a toppled stone on the wide one, soot streaks on the hoods that differ.
+8. **Cobwebs:** 4 webs (`cw-a` to `-d`, different span and sag, `-d` torn), 14 placements, right corners mirrored.
+
+- **Other stamps, not done (leftovers):** `flag-gap` (6 placements, one shape), `tile-lift` (5), `plank-a/-b/-c`, `debris-beam` (7),
+  `crack-wall`, and the `rubble-a`, `dust-a`, `crack-b` pieces the mixed-frame seams still use for the restored rooms.
+- **Weakest:** the long hole reads as a plain dark oval at 1x, the new vines are close to each other at 1x, and the hearth soot is
+  faint under the dim.
+
+### Review: V6r8 (2026-12-16)
+
+Verdict: one Must (the Larder floor). Everything else is Should or Could. At 1x the frame reads as an abandoned hall at once (cold
+stone, two broken table halves, roof holes with light, weeds, holes in the floors), and each room shows its own kind: the Shelf and
+Hearth room as boarded floors with pits, the Last Seat as a chequer with chipped tiles and a throne, the Larder as casks, sacks and
+shelves. Judged on `v6r7-hall-ruined-3x.png`, `v6r7-hall-ruined-dusk-3x.png`, `v6r7-hall-mixed-3x.png` and `v6r7-ruin-set-8x.png`
+against `v6r4-*` and `v6q13-hall-3x.png`, with 3x crops of every room, the entry hall, both bays and the table, and a dusk and a
+mixed look.
+
+V6r5 items: 1 met (table is a silvered brown), 2 met (the dithered column joins hole, patch and motes), 3 met in hue (no green) but
+see Must 1, 4 met (Hearth room boards now at hall value), 5 mostly met (hood lips read at 3x, the ash fans read; soot is still faint
+at 1x), 6 met, 7 met (vines dark, dry and half dry), 8 no change needed.
+
+Coordinator's look (Larder pale): confirmed, with one correction. Mean grey of the floor, ruined day: Larder 92.9, Last Seat 93.0,
+hall 88.2, Hearth room 88.7, Shelf 86.0 (V6r4 Larder was 63.3, so it went from too dark to the brightest floor). The mean is only
+about 5 over the hall, but the floor reads much paler than that because the light checks now form big merged, lobed pale masses (the
+chequer lost its grid and looks like bleached flags), with soft edges and a mid grey rather than the hall's grain, and the dark
+checks are only slightly darker. It is the brightest large area in the frame after the shaft pools, and at dusk it still glows
+(63.7 against the hall's 61.9). In the mixed frame the restored blue grey Larder makes it look as if the pale floor is what the
+restore is the cleaner copy of; it should read dimmer and dustier than the restored one.
+
+Must:
+
+1. **Larder floor:** pull the light checks two steps down toward the hall stone (so the light and dark checks differ by one clear
+   step, not two) and restore a visible dark joint grid between the checks. Aim for mean grey 86 to 88 day (the hall's value), and
+   keep the floor a grey brown, not a pale grey pink. Then the soft pale masses stop being the brightest floor.
+
+Should:
+2. **Hearth room and Shelf pits (`bh-a` to `-l`, 16 placements):** at 1x they are all the same dark maroon oval with a thin rim; 10
+   to 12 of them read as blobs spotted on the floor, as the V6r5 "round craters" did. Give about half a lit far lip and a visible
+   splintered board end (a pale line on two sides), make four of them elongated along the board run (a plank gap, not an oval), and
+   put no two of one shape in the same column of boards.
+3. **Wall gaps over the two shaft holes (the top wall at about 3x x 660 and x 1490):** the two roof or wall breaches (dark star with
+   a beam laid across) are the same size and the same silhouette, and they sit one under each of the matching shafts, so they read
+   as a pair of copies. Make the right one smaller and lopsided, with no crossing beam, the beam on the left only.
+4. **Broken flag holes (`hp-a` to `-c`, 4 placements):** the same grey gravel in the same ragged brown hole appears four times in
+   the hall (about 3x x 130, 460, 1240, 1440 in the table crop). Give each a different outline, and leave gravel in two and a bare
+   black cavity in one.
+5. **`debris-beam` (7 placements):** the same long diagonal beam shows in 7 places (the hall corners, the Hearth room, the Larder
+   foot, the Shelf); twice it sits on a hole in the same pose. Draw two more variants (a short splintered stub, a beam with a
+   cross joint), and mirror one or more per placement. `plank-a/-b/-c` are the same family and read as repeats in the Hearth room
+   and Shelf; vary them with it.
+6. **`hl-a`:** confirmed a plain dark oval at about 3x x 1200 to 1260, y 320 (north of the aisle). Add a splintered flag rim on
+   two sides and a lit lower lip, or replace it by a `hp` style hole with a different edge.
+7. **Hearth soot:** confirmed faint at 1x in the Hearth room and Shelf. Raise the hood's soot streaks and the ash fan one more
+   step, so the two hearths read at 1x.
+
+Could:
+8. **`flag-gap` (6) and `tile-lift` (5):** the same short dark gap and lifted tile each time; in the hall they sit on the
+   joint lines and do not shout, but vary the lengths and turn two by 90 degrees.
+9. **Vines:** at 1x the 15 wall runs are the same green or brown dash on the wall cap; make every third one longer and trailing to
+   the second wall row, and put two over a window frame. The corner vines are fine.
+10. **`crack-wall`:** the same wall crack in the hall wall; mirror it or shorten it in the bays.
+11. **Mixed frame seams (`rubble-a`, `dust-a`, `crack-b`):** at 3x they do not clash, and the heaps at the bay doors are small;
+    swap `rubble-a` for a `rubble-d` to `-j` heap at each of the two door seams so the last old stamp is gone. Dust at the doors is
+    fine.
+12. **Black drapes:** the same dark fringed drape hangs in the Hearth room, the Shelf and the Larder at about the same size; one
+    could be torn short.
+13. **Dusk:** the neutral multiply holds, the scrolls stay the brightest, and the Larder is the only floor that keeps glowing (fixed
+    by Must 1). No other change.
+
+Hand draw round status: not complete. Rubble, cobwebs, table grain, chequer marks, vines in kind and the wall gaps are by hand and
+read as varied at 3x. Pits, the four flag holes, the beams, the wall gap pair, the long hole and the leftover flag-gap, tile-lift
+and plank stamps still repeat noticeably. Items 2 to 6 are the ones the owner would see.
+
+### Built: V6r9 (2026-12-16)
+
+The V6r8 fixes, which also finish the hand draw round on the ruined hall. `art-source/interiors/kingdom/hand_v6r9.py` is a one-shot
+(refuses a second run by hashing the 18 V6r7 pieces it reads and by checking that no V6r9 piece exists): pixel rows with one glyph per
+palette step, explicit pixel patches and span lists, no random, existing palette only. 35 new PNGs sit next to the old ones in `ruin/`
+and `marks-v6r9.json` (8598 pixels). `keyframe_hall_ruined.py` assigns them by hand per placement. `hall.json`, game code and the
+restored frame are untouched. Review images (not committed): `v6r9-hall-ruined-3x.png`, `v6r9-hall-ruined-dusk-3x.png`,
+`v6r9-hall-mixed-3x.png`, `v6r9-ruin-set-8x.png`. Median grey: ruined day 100, dusk 68, mixed 100, restored 149 (unchanged).
+
+Done:
+
+1. **Must, Larder floor:** the whole slate is one grey brown (hall stone value); the soft pale masses are gone. A hand placed dark joint
+   grid (9 horizontal and 10 vertical joint lines, a few gaps) and 36 lit checks (a one step lighter square in a chequer, four inset
+   variants) now carry the pattern, plus 10 chipped joint corners. Mean floor grey, ruined day, on the floor tiles of each room (same
+   mask for all): Larder 86.9 (V6r7 90.2), hall 89.1, Hearth room 87.9, Shelf 90.0, Last Seat 93.2. Dusk: Larder 60.2 (V6r7 62.4), hall
+   61.1, so it no longer glows. Mixed frame: the Larder is restored there, the ruined rooms are unchanged.
+2. **Pits:** 4 elongated plank gaps along the boards (`bh-m` to `-p`, 22 to 40 px, a lit far lip, splintered ends) and 6 pits with a pale
+   splintered rim on two sides (`bh-a2`, `-c2`, `-e2`, `-f2`, `-h2`, `-j2`); 16 placements, no piece repeats.
+3. **Roof hole pair:** `roof-hole-b` (24 x 23, lopsided, beam on the left only) replaces the right one at x 561.
+4. **Broken flag holes:** `hp-a2` and `hp-e` with gravel, `hp-c2` with a few pebbles, `hp-d` a bare black cavity; four outlines.
+5. **Beams and planks:** 4 new beams (`db-a` to `-d`) and 7 mirrors; the 7 `debris-beam` placements are 7 different pieces or mirrors.
+   3 new planks (`pl-d` to `-f`) and mirrors of `plank-a`, `-b`, `-c`, `pl-e`; 13 placements, neighbours differ.
+6. **`hl-b`:** splintered rim on both ends and a lit lower lip replace `hl-a`.
+7. **Hearth soot:** soot boxes one step darker (stone 1 to 0, 7 boxes) and the ash fan one step lighter (`hearth-cold-r9`,
+   `hearth-wide-cold-r9`).
+8. **Could, partly:** `flag-gap-t` (2 placements) and `tile-lift-t` (2) turned 90 degrees; `crack-wall-m` mirrored at 3 bay placements.
+
+- **Leftovers (Could 8 lengths, 9, 11, 12):** no varied lengths of `flag-gap` and `tile-lift`, no longer vines or vines over windows, the
+  mixed seams still use `rubble-a`, the three black drapes are unchanged.
+- **Weakest:** the Larder chequer now reads as clean square tiles, tidier than the rest of the ruin; the new beams `db-a` to `-d` are
+  small hand drawn shapes that are plainer than the old long beam; the flag-gap and tile-lift turns are only rotations.
+
+### Review: V6r10 (2026-12-16)
+
+Verdict: one Must (the Larder floor kind). The rest is Should or Could. At 1x the frame still reads as an abandoned hall at once (cold
+stone, two broken table halves, light shafts through the roof, holes, weeds, dark drapes), and the Larder no longer glows. Judged on
+`v6r9-hall-ruined-3x.png`, `v6r9-hall-ruined-dusk-3x.png`, `v6r9-hall-mixed-3x.png` and `v6r9-ruin-set-8x.png` against `v6r7-*` and
+`v6q13-hall-3x.png`, with the whole frame at 1x, 3x crops of the Larder (beside the restored one), the Last Seat, the Shelf, the
+Hearth room and the hall, and the dusk and mixed frames.
+
+V6r8 items: 1 met in value (Larder floor now sits at the hall's grey, no pale masses, no dusk glow) but see Must 1; 2 met (the Hearth
+room has plank gaps along the boards and rimmed pits, no two alike); 3 met (the right breach is smaller and lopsided, the pair no
+longer copies); 4 met (four different holes, one gravel, one pebbles, one bare black); 5 met (the beams and planks differ, none sits
+twice in one pose; the new short beams are plainer but fine); 6 met (`hl-b` has a rim and reads as a hole); 7 met (the hood soot and the
+ash fan read at 1x); 8 and 10 partly met (turned, not varied in length); 9, 11 and 12 not done (listed as leftovers, still Could);
+13 met (dusk neutral, scrolls brightest, no glowing floor).
+
+Coordinator's look (Larder too clean and too like The Last Seat): confirmed. In V6r9 the Larder floor is a regular grid of square
+checks, about 16 px a side, in a light and a dark step that alternate, with a straight dark joint grid, a few chips at the corners and
+one hole. The Last Seat is the same thing at the same size in a near identical grey brown. The two rooms now differ only in their
+furniture, and the Larder is tidier than the hall, whose flags are irregular and cracked. The restored Larder in v6q13 is the opposite
+of a chequer: a pale blue grey slate of irregular, rounded flags of several sizes, no straight joint lines at all, with a faint
+mortar line and a few joints that do not meet. The ruin has lost the slate kind; it kept the value and swapped the pattern for the
+other room's. A chequer is also an order the player expects to be broken by ruin, and here it is nearly whole. What would fix it:
+redraw the Larder floor as slate. Irregular flags of 3 or 4 sizes (about 12 x 10 to 24 x 16) in a running bond with the joints
+offset, rounded corners, each flag given its own step (not an alternation) across three close greys, a slightly cooler grey than the
+hall stone (one step toward blue, still neutral under the multiply), a few flags cracked across or missing a corner, and only a thin
+dark joint where flags break. Drop the lit one step checks and the straight 9 by 10 joint grid. Keep the Last Seat as the only
+chequer, and keep it more broken than it is (see Should 3).
+
+Must:
+
+1. **Larder floor (the kind):** replace the square chequer by irregular slate as above, so the restored room (blue grey slate) and the
+   ruined room (a duller, cracked version of it) are the same kind, and the Larder and The Last Seat stop sharing a pattern. Keep
+   the mean grey at the hall's value (about 87 day), and keep the dark joint, the hole, the gravel and the chips by hand.
+
+Should:
+2. **Mixed frame:** with Must 1 done, check that the Larder reads as the same floor before and after the restore (slate to slate, not
+   chequer to slate). At present the ruined Larder in the Larder-ruined frame jumps from squares to blue slate.
+3. **Last Seat chequer:** it is nearly as regular as the Larder is. Break it more: skip or sink about five checks to bare joint or
+   dark, crack two across, and let a pile of fallen stone sit on one more check, so the chequer is the hall's own kind but
+   visibly ruined.
+4. **Shelf pits:** the Hearth room plank gaps now read well, but the Shelf (the left room) still shows three or four round dark
+   ovals (`bh-` pits near the lower left and right) of one size. Swap two for plank gaps or give them the lit lip.
+5. **Plank gaps in the Hearth room:** six or seven dark horizontal slots of similar length lie at about the same angle; vary two in
+   length and turn one 90 degrees, so they do not read as a set.
+
+Could:
+6. **Leftovers from V6r8 Could 8, 9, 11, 12:** varied `flag-gap` and `tile-lift` lengths, longer vines (every third, two over a
+   window), a `rubble-d` to `-j` heap at the two mixed door seams instead of `rubble-a`, and one black drape torn short.
+7. **Short beams `db-a` to `-d`:** plain beside the long beam; add one cross joint or a nail to one.
+8. **Hall breaches:** the left roof breach still has the beam laid across and the right is smaller; fine, but the left one could lose
+   one of its pale rim stones.
+
+Hand draw round status: complete for the hall pieces. Pits, holes, beams, planks, the wall gaps, the long hole, cobwebs, rubble, vines
+and the chequer marks are all by hand; no stamp repeats noticeably in the hall, the Hearth room or the Larder at 1x or 3x. The only
+repetition left is of kind, not of stamp: the two chequers (Must 1) and the group of Hearth room slots (Should 5). Once Must 1 is
+done and the room is looked at again, it is ready for the owner's look.
+
+### Built: V6r11 (2026-12-16)
+
+The V6r10 fixes. `art-source/interiors/kingdom/hand_v6r11.py` is a one-shot (refuses a second run once `ruin/bh-q.png` exists): explicit
+spans, rectangles and polylines and pixel rows, no random, existing palette only. It writes `marks-v6r11.json` (2650 floor marks) and 5 new
+PNGs in `ruin/`. `keyframe_hall_ruined.py` now reads `marks-v6r11.json` instead of `marks-v6r9.json` (the V6r9 Larder chequer marks are no
+longer read; the file stays). `hall.json`, game code and the restored frame are untouched. Review images (not committed):
+`v6r11-hall-ruined-3x.png`, `v6r11-hall-ruined-dusk-3x.png`, `v6r11-hall-mixed-3x.png`, `v6r11-ruin-set-8x.png`. Median grey: ruined day 100,
+dusk 68, mixed 100, restored 149 (unchanged).
+
+Done:
+
+1. **Must, Larder floor as slate:** the restored slate pattern (irregular flags on joints, the `floor-hall-slate` tile) now runs through the
+   ruin dim instead of being flattened (`FLOORMAP` and `SLATE_LEVEL` in `keyframe_hall_ruined.py`). 21 flags each get their own grey (hall
+   stone wool 2 for 14, lit wool 3 for 7), the joints dim to a dirty brown with thin dark gaps, so ruined and restored are the same floor. By
+   hand: 5 cracks across flags (one with a branch), 2 flags with a missing corner (bare dark with a dim ring), 1 sunk flag (stepped down, dark
+   rim), and grime in the joints near the walls (10 rectangles). The chequer and the 9 by 10 joint grid are gone. Mean floor grey, ruined day
+   (floor tiles, my mask): Larder 85.4, hall 88.5 (the V6r9 report used a slightly different mask: Larder 86.9, hall 89.1). Dusk: Larder 58.9,
+   hall 60.6, so it does not glow. A cooler grey (stone 2) read green olive in the hall light and was dropped: the palette has no cooler
+   neutral, so the slate is only cooler by its dirty brown joints and the lit flags.
+2. **Mixed frame:** the Larder is restored there (slate), the ruined rooms are unchanged, and the ruined Larder is slate, so the room goes from
+   slate to slate whichever way it is restored.
+3. **The Last Seat chequer:** 5 checks sunk to bare joint (dark core, dim ring), 2 cracks across checks, and `rubble-j` fallen stone on one more
+   check (802, 238).
+4. **Shelf pits:** `bh-b` and `bh-i` replaced by two plank gaps, `bh-q` (27 px) and `bh-r` (18 px, slanted); the round pits left are the three
+   with a pale rim and the small `bh-d`.
+5. **Hearth room slots:** `bh-m` replaced by the long `bh-s` (40 px), `bh-n` by the slanted `bh-t`, and `bh-g` turned 90 degrees (`bh-g-t`).
+
+- **Already done:** the mixed door seams use `rubble-e` and `rubble-i` (not `rubble-a`) since V6r4.
+- **Leftovers (Could):** varied `flag-gap` and `tile-lift` lengths, longer vines, one drape torn short, a nail on one short beam, one pale
+  rim stone off the left roof breach.
+- **Weakest:** the lit flags are a few large pale blocks, brighter than the hall's flags, and the dark joint gaps are fainter than in the
+  restored room because the mean grey had to stay near the hall's.
+
+### Review: V6r12 (2026-12-16)
+
+Verdict: no Must. The ruined hall key frame is ready for the owner's look. Judged on `v6r11-hall-ruined-3x.png`,
+`v6r11-hall-ruined-dusk-3x.png` and `v6r11-hall-mixed-3x.png` against `v6r9-*` and `v6q13-hall-3x.png`, with the whole frame at 1x and 3x
+crops of the Larder (day, dusk, mixed, beside the restored one), the Last Seat, the Shelf and the Hearth room.
+
+V6r10 items: 1 met (the Larder floor is irregular slate, flags of several sizes with faint joints, no square grid, no chequer); 2 met (the
+mixed frame goes from slate to slate; the restored room is bluer and cleaner but the same kind of floor); 3 met in part (five checks are
+sunk, two cracked, one rubble heap, but see Should 2); 4 met (the Shelf now has two plank gaps among the pits, no row of identical ovals);
+5 met (the Hearth room slots now differ in length and angle, one turned, one slanted, one long); 6 to 8 still Could, listed as leftovers.
+
+The Larder against The Last Seat: distinct. The Last Seat is a hard grid of brown squares with dark joints; the Larder is a soft grey
+slate with rounded flags and only pale dashed joints. They no longer read as one pattern at 1x or 3x. Against the restored Larder it is
+the same floor: the same flag shapes and the same joint layout, dulled to the hall's grey and cracked. Dusk is neutral, no glow.
+
+The 7 lit flags at 1x: they show, but they do not clash. They read as worn, pale patches (three at the left edge and the centre, one
+near the barrels) in a floor that is otherwise a flat grey, a little like light on stone. They are lighter than the hall flags and a
+touch flat in shape, so they are the one thing in the room that looks drawn rather than worn. Not a Must. Because the Larder is the
+room restored next, a lit patch that goes bright once restored is no loss.
+
+Should:
+
+1. **Lit flags:** pull the two largest (left edge by the door seam, and the one left of the barrels) down one wool step, or break each
+   with one crack and a chipped corner, so they read as worn flags and not as pale blocks. The other five are fine.
+2. **Last Seat sunk checks:** the five sunk checks are tidy dark squares with a thin ring and read as a pattern of dark tiles, not
+   as holes. Take one corner off two of them (a missing chip into the neighbouring check) and give one a pale lip, so they look broken.
+3. **Larder joints:** the dark joints are fainter than the restored room's, as the fixer says. Add three or four short dark joint runs
+   where flags break (by hand), no more, so the slate is still visible after the mean grey is kept.
+
+Could:
+4. The leftovers from V6r10 Could 6 to 8: varied `flag-gap` and `tile-lift` lengths, longer vines, one drape torn short, a nail on one
+   short beam, one pale rim stone off the left roof breach.
+5. The Larder hole at the top (bare gravel patch under the left wall) sits the same dark ring as the hall holes; fine, but one
+   plank edge across it would tie it to the Hearth room.
+6. The Shelf and Hearth room are close in value and joint colour; a slightly darker board line in the Shelf would tell them apart.
+
+Hand draw round status: complete. Nothing new clashes at 1x. The Last Seat chequer is still the most regular floor in the frame, which
+is right for a different floor kind, but see Should 2.

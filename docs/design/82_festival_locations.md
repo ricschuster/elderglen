@@ -205,14 +205,15 @@ layout is still to design. One long table runs east to west down the middle; the
 gift exchange is at the villager's seat; households sit together, children at the
 west end, residents at the east end.
 
-Place: `hall.json`, 48 by 20 tiles, main room x 16 to 31, y 6 to 16, entrance
-(23,18), plaque (20,5), the corridor row y 10 to 11 runs the full width.
+Place: `hall.json`, 56 by 37 tiles (the T plan, note 40 decision 9): the feast fills the great hall,
+x 10 to 43, y 6 to 17, entered from the entry hall at x 22 to 31 on its south side.
 
-**Props:** the long table at x 18 to 29, y 11 (12 tiles, blocks). Bunting and
-candles are decoration. The hall scroll and reward objects stay as built.
+**Props:** the Long Table at x 14 to 39, y 11 to 12 (26 by 2, blocks; it is also in the hall's
+base collision). Bunting and candles are decoration, lantern posts at (14,11) and (39,11). The
+hall scroll and reward objects stay as built.
 
-**Player starts (8):** (20,15) to (27,15), in a row below the table, in view of
-the entrance. Row y 13 stays open so players can walk round either side.
+**Player starts (8):** (23,16) to (30,16), in a row on the open floor south of the table, in
+line with the entry hall. Rows 14 to 15 stay open so players can walk round the south side.
 
 **The exchange:** the steward's letter on Winter 18 names the recipient (note
 14, note 61). On the day a lit lantern hangs over their seat. Talk to them and
@@ -220,20 +221,23 @@ give a gift with the usual gift rules; the secret giver then steps forward and h
 is the only hint needed.
 
 **Villager tiles (draft for the owner to check):** 25 people, the 22 town
-residents with Aldreth, plus Korvi, Marl and Maren (decision 5).
+residents with Aldreth, plus Korvi, Marl and Maren (decision 5). The Long Table has 28 seats: 13
+on each long side at x 14, 16 to 38 (north row y 10, south row y 13) and one at each end, (13,11)
+west and (40,12) east.
 
 | Zone | Person | Tile |
 | --- | --- | --- |
-| Head | Cuthbert | (30,11) |
-| West end, children | Fitch, Wren, Pim, Toby | (18,10), (19,10), (18,12), (19,12) |
-| North side | Odette, Dorrie, Tilda, Rufus, Cordelia, Barnaby, Linnet, Thistle, Dunmar, Aurelle | (20,10) to (29,10), in that order |
-| South side | Hattie, Podge, Hester, Walter, Alder, Bramwell | (20,12) to (25,12), in that order |
-| East end, residents | Korvi, Marl, Maren | (27,12), (28,12), (29,12) |
-| Standing at the hearth | Aldreth | (22,7) |
+| Head, east end | Cuthbert | (40,12) |
+| West end, children | Fitch, Wren (north); Pim, Toby (south) | (14,10), (16,10); (14,13), (16,13) |
+| North side | Odette, Dorrie, Tilda, Rufus, Cordelia, Barnaby, Linnet, Thistle, Dunmar, Aurelle | (18,10) to (36,10), every second tile, in that order |
+| South side | Hattie, Podge, Hester, Walter, Alder, Bramwell | (18,13) to (28,13), every second tile, in that order |
+| East side, residents | Korvi, Marl, Maren | (30,13), (32,13), (34,13) |
+| Standing at the hearth | Aldreth | (26,4) |
 
-One south seat (26,12) is left empty. Households sit side by side (the inn,
-store, carpenter and retired couples, the hat-makers) and each child is on the
-west end next to their own side. Hester leaves at 20:30 (decision 6).
+Three seats are left empty: the west end (13,11), (38,10) and the south seats at (36,13) and
+(38,13). Households sit side by side (the inn, store, carpenter and retired couples, the
+hat-makers) and each child is at the west end of their own side. Hester leaves at 20:30
+(decision 6).
 
 Open: the long table's art, the candle and lantern props, the return gifts
 (a short list per year, note 61), and the square version.

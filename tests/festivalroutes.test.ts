@@ -296,7 +296,7 @@ describe("the festival route layer", () => {
     });
     expect(
       festivalWhere(v("cuthbert"), f, 13 * 60, { hallRestored: true }),
-    ).toMatchObject({ map: "hall", x: 30, y: 14 });
+    ).toMatchObject({ map: "hall", x: 40, y: 12 });
   });
 });
 
