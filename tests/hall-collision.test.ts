@@ -148,10 +148,14 @@ describe("hall collision per room state", () => {
 
       it("leaves the main aisle clear and cuts off no floor", () => {
         for (let y = 3; y <= 33; y++)
-          for (let x = 25; x <= 28; x++)
+          for (let x = 25; x <= 28; x++) {
+            // The restored Long Table spans the hall on rows 11 and 12; people walk round it.
+            if (states.shared === "restored" && (y === 11 || y === 12))
+              continue;
             expect(hallTileBlocked(states, x, y), `aisle ${x},${y}`).toBe(
               false,
             );
+          }
         const lost = ok.flatMap((v, i) => (v && !reach.has(i) ? [i] : []));
         const base = flood(wallOk, door);
         expect(

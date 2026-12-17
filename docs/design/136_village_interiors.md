@@ -3841,3 +3841,11 @@ The room wash and the plaque's marks on the baked hall.
   `plaque` (rect, six spots) in `hall-art.json`. `drawPlaqueMarks` draws lit or unlit by `roomComplete` in the hall's
   order (`rooms.json`) in both states; the placeholder squares are gone on the hall.
 - **Review:** `review_v6s3.py` writes `v6s3-hall-wash.png` and `v6s3-plaque-6x.png`.
+
+### Built: V6s4 (2026-12-17)
+
+The owner found the Long Table footprint (14,11,26,2) blocked in the ruined hall, the gap in the wreck included. The
+base `collision` layer of `hall.json` no longer blocks it; `bake_hall.py` blocks the whole footprint in restored
+"shared", and in ruined "shared" the tiles of rows 11 and 12 the wreck picture covers (150 of 256 pixels or more, one
+tile gaps filled). Rows 10 and 13 (feast seats, cross corridor) and the gap at the aisle stay open. The feast layer
+still blocks the table while the feast is held. The aisle test skips rows 11 and 12 when "shared" is restored.
