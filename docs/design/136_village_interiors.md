@@ -3534,3 +3534,67 @@ Counts per kind (pieces drawn, then placements):
   `crack-wall`, and the `rubble-a`, `dust-a`, `crack-b` pieces the mixed-frame seams still use for the restored rooms.
 - **Weakest:** the long hole reads as a plain dark oval at 1x, the new vines are close to each other at 1x, and the hearth soot is
   faint under the dim.
+
+### Review: V6r8 (2026-12-16)
+
+Verdict: one Must (the Larder floor). Everything else is Should or Could. At 1x the frame reads as an abandoned hall at once (cold
+stone, two broken table halves, roof holes with light, weeds, holes in the floors), and each room shows its own kind: the Shelf and
+Hearth room as boarded floors with pits, the Last Seat as a chequer with chipped tiles and a throne, the Larder as casks, sacks and
+shelves. Judged on `v6r7-hall-ruined-3x.png`, `v6r7-hall-ruined-dusk-3x.png`, `v6r7-hall-mixed-3x.png` and `v6r7-ruin-set-8x.png`
+against `v6r4-*` and `v6q13-hall-3x.png`, with 3x crops of every room, the entry hall, both bays and the table, and a dusk and a
+mixed look.
+
+V6r5 items: 1 met (table is a silvered brown), 2 met (the dithered column joins hole, patch and motes), 3 met in hue (no green) but
+see Must 1, 4 met (Hearth room boards now at hall value), 5 mostly met (hood lips read at 3x, the ash fans read; soot is still faint
+at 1x), 6 met, 7 met (vines dark, dry and half dry), 8 no change needed.
+
+Coordinator's look (Larder pale): confirmed, with one correction. Mean grey of the floor, ruined day: Larder 92.9, Last Seat 93.0,
+hall 88.2, Hearth room 88.7, Shelf 86.0 (V6r4 Larder was 63.3, so it went from too dark to the brightest floor). The mean is only
+about 5 over the hall, but the floor reads much paler than that because the light checks now form big merged, lobed pale masses (the
+chequer lost its grid and looks like bleached flags), with soft edges and a mid grey rather than the hall's grain, and the dark
+checks are only slightly darker. It is the brightest large area in the frame after the shaft pools, and at dusk it still glows
+(63.7 against the hall's 61.9). In the mixed frame the restored blue grey Larder makes it look as if the pale floor is what the
+restore is the cleaner copy of; it should read dimmer and dustier than the restored one.
+
+Must:
+1. **Larder floor:** pull the light checks two steps down toward the hall stone (so the light and dark checks differ by one clear
+   step, not two) and restore a visible dark joint grid between the checks. Aim for mean grey 86 to 88 day (the hall's value), and
+   keep the floor a grey brown, not a pale grey pink. Then the soft pale masses stop being the brightest floor.
+
+Should:
+2. **Hearth room and Shelf pits (`bh-a` to `-l`, 16 placements):** at 1x they are all the same dark maroon oval with a thin rim; 10
+   to 12 of them read as blobs spotted on the floor, as the V6r5 "round craters" did. Give about half a lit far lip and a visible
+   splintered board end (a pale line on two sides), make four of them elongated along the board run (a plank gap, not an oval), and
+   put no two of one shape in the same column of boards.
+3. **Wall gaps over the two shaft holes (the top wall at about 3x x 660 and x 1490):** the two roof or wall breaches (dark star with
+   a beam laid across) are the same size and the same silhouette, and they sit one under each of the matching shafts, so they read
+   as a pair of copies. Make the right one smaller and lopsided, with no crossing beam, the beam on the left only.
+4. **Broken flag holes (`hp-a` to `-c`, 4 placements):** the same grey gravel in the same ragged brown hole appears four times in
+   the hall (about 3x x 130, 460, 1240, 1440 in the table crop). Give each a different outline, and leave gravel in two and a bare
+   black cavity in one.
+5. **`debris-beam` (7 placements):** the same long diagonal beam shows in 7 places (the hall corners, the Hearth room, the Larder
+   foot, the Shelf); twice it sits on a hole in the same pose. Draw two more variants (a short splintered stub, a beam with a
+   cross joint), and mirror one or more per placement. `plank-a/-b/-c` are the same family and read as repeats in the Hearth room
+   and Shelf; vary them with it.
+6. **`hl-a`:** confirmed a plain dark oval at about 3x x 1200 to 1260, y 320 (north of the aisle). Add a splintered flag rim on
+   two sides and a lit lower lip, or replace it by a `hp` style hole with a different edge.
+7. **Hearth soot:** confirmed faint at 1x in the Hearth room and Shelf. Raise the hood's soot streaks and the ash fan one more
+   step, so the two hearths read at 1x.
+
+Could:
+8. **`flag-gap` (6) and `tile-lift` (5):** the same short dark gap and lifted tile each time; in the hall they sit on the
+   joint lines and do not shout, but vary the lengths and turn two by 90 degrees.
+9. **Vines:** at 1x the 15 wall runs are the same green or brown dash on the wall cap; make every third one longer and trailing to
+   the second wall row, and put two over a window frame. The corner vines are fine.
+10. **`crack-wall`:** the same wall crack in the hall wall; mirror it or shorten it in the bays.
+11. **Mixed frame seams (`rubble-a`, `dust-a`, `crack-b`):** at 3x they do not clash, and the heaps at the bay doors are small;
+    swap `rubble-a` for a `rubble-d` to `-j` heap at each of the two door seams so the last old stamp is gone. Dust at the doors is
+    fine.
+12. **Black drapes:** the same dark fringed drape hangs in the Hearth room, the Shelf and the Larder at about the same size; one
+    could be torn short.
+13. **Dusk:** the neutral multiply holds, the scrolls stay the brightest, and the Larder is the only floor that keeps glowing (fixed
+    by Must 1). No other change.
+
+Hand draw round status: not complete. Rubble, cobwebs, table grain, chequer marks, vines in kind and the wall gaps are by hand and
+read as varied at 3x. Pits, the four flag holes, the beams, the wall gap pair, the long hole and the leftover flag-gap, tile-lift
+and plank stamps still repeat noticeably. Items 2 to 6 are the ones the owner would see.
