@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import px  # noqa: E402
 
-REV = "HEAD"
+REV = "6b7918fc"  # closed pictures before any hatch work (F2ch2 changed HEAD)
 # stem: (opening left x, frame top row = the row the slide's shadow sits on top of)
 COOPS = {"coop": (45, 78), "coop-big": (53, 80), "coop-deluxe": (53, 80)}
 SILL_ROW, STRAW_ROW, BACK_ROW = 88, 87, 86
