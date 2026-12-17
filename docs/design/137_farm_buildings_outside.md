@@ -281,3 +281,23 @@ with its stable. Look only, never sampled (ADR 0002).
   capping, caps on the tie beam, ledges and flashing, on the hopper lid and in the trough. No
   texture marks, noise or dither. Review images: `build/review/f2db-coop-deluxe-3x.png` and
   `f2db-coop-deluxe-winter-3x.png` (`python3 objects/coop-review.py f2db --tiers3`).
+
+- **F2dr (2026-12-17): deluxe coop review and fixes (Opus).** A fresh reviewer ranked the F2db
+  misses: (1) in winter a strip of bare shingles 9 to 11 px wide ran down the main roof's right
+  eave beside the dovecote and read as an artifact (the big coop's winter has the same strip,
+  left as it is), (2) the feeder read as a turned column (a capital lid, a shaded shaft, a base),
+  (3) the dovecote's two big holes a tier read as tower windows, with a plain limewash stretch
+  above the sole plate, (4) the doves were pale blots at 1x.
+  `art-source/objects/coop-deluxe-review-fix.py` loads the F2db PNGs (kept as
+  `build/coop-deluxe-f2db.png` and `coop-deluxe-winter-f2db.png`) and writes both PNGs. Fixed 1
+  to 4: the winter snow runs on to 2 to 4 px of the right eave with a ragged edge per row from
+  a hand list, as the left plane; the feeder a tall flat box hopper filling the bay under an
+  overhanging lid, horizontal board joints and a lit corner (no round shading), standing in a
+  long low trough that runs in front of the corner post, grain at its foot; each dovecote tier a
+  row of small 2 by 2 pigeonholes (three, or two beside a dove) over a limewash sill, and a
+  projecting oak rat course across the posts closing the plain stretch; the doves compact (head,
+  lit breast, darker belly and tail, a dark beak), one facing each way. Size, anchor, footprint
+  and door spot unchanged; no texture marks, noise or dither. Left for the hand draw round: the
+  doves are still only specks at 1x, the hopper could show a grain window, the dovecote is still
+  tall and narrow. Review images: `build/review/f2dr-coop-deluxe-3x.png` and
+  `f2dr-coop-deluxe-winter-3x.png` (`python3 objects/coop-review.py f2dr --tiers3`).
