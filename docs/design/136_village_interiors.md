@@ -3306,7 +3306,6 @@ restored outputs are untouched. Review images (not committed): `v6r2-hall-ruined
   the Larder slate lost its teal and now reads as hall stone with a darker grout; the wreck is dark and heavy next to the pale
   floor; the earth gaps and herb stall canopy are the most saturated bits.
 
-
 ### Review: V6r3 (2026-12-16)
 
 Verdict: not ready for the owner's look until the four Must items are fixed. At 1x the frame reads as an abandoned hall at
@@ -3416,6 +3415,7 @@ untouched. Review images (not committed): `v6r4-hall-ruined-3x.png`, `v6r4-hall-
 12. **Could 13, 14, 15 done:** bigger corner cobwebs; rubble under the five wall gaps; scrolls one step dimmer at dusk only; the
     banner on the fallen pole near the lectern is faded red (`pole-banner-red`). Could 12 (procedural texture) is left for the
     hand draw round.
+
 - **Weakest:** the dusk frame is a multiply, not palette steps; the shaft bodies are faint columns (only the foot pools read); the
     roof hole's sky patch is dim and small; the Larder slate still has olive dark patches; the cold hearths are small and dark at
     1x; the board and the wreath read only at 3x.
@@ -3461,6 +3461,7 @@ the hand draw round by design.
    right; no change.
 
 Procedural textures the hand draw round must replace, concretely:
+
 - the diagonal rubble heaps: the same two or three shapes in about 20 places (great hall floor, both bays, passages);
 - the dust drifts along every wall foot, a continuous uniform brown scalloped band (dark triangles under the wall in the great
   hall, entry hall and both side rooms);
@@ -3484,6 +3485,7 @@ palette only; it also writes `marks-v6r6.json` (5623 pixels before the one-mark-
 day 100, dusk 68, mixed 100, restored 149 (all unchanged from V6r4).
 
 Part A (V6r5 items):
+
 1. **Table wreck:** the lit timber steps are now wool steps, so after the dim the planks are a silvered brown (timber 2 and a
    grey brown) with no olive.
 2. **Light logic:** a dithered column (every other pixel, a narrow core) runs from each roof hole to its floor patch.
@@ -3500,6 +3502,7 @@ corner, thin streaks along wall feet, none on the aisle), **cracks** 60 polyline
 16 px columns) with branches, in all rooms, passages and the entry hall, **stains** 12 damp patches (rim and dark core),
 **scuffs** about 50 dashes on the old walk lines (passages, hall centre line, the aisle edges) plus 10 thin pale streaks, and
 **36 dry leaf flecks** in the two shaft pools and under the holes. No marks on scrolls (floor tiles only).
+
 - **Weakest left:** the thin wall foot drifts merge into the wall foot shadow and barely read; the stains under rubble are hidden;
   the hand draw round still owns the piece textures (rubble, pits, vines, chequer, plank grain, ash, cobwebs, wall gaps).
 
@@ -3515,6 +3518,7 @@ images (not committed): `v6r7-hall-ruined-3x.png`, `v6r7-hall-ruined-dusk-3x.png
 Median grey: ruined day 100, dusk 68, mixed 100, restored 149 (unchanged).
 
 Counts per kind (pieces drawn, then placements):
+
 1. **Rubble heaps:** 7 new heaps (`rubble-d` to `-j`, 9 to 25 px wide, each with its own stones, a lit top, a contact shadow and loose
    chips) plus the one big `rubble-c`; 42 placements assigned by hand (the old `rubble-a` and `-b` are no longer used).
 2. **Pits:** 12 broken-board pits (`bh-a` to `-l`, 16 placements in the Hearth room and Shelf), 3 broken-flag holes (`hp-a` to `-c`,
@@ -3530,6 +3534,7 @@ Counts per kind (pieces drawn, then placements):
 7. **Hearths:** `hearth-cold-r7` and `hearth-wide-cold-r7`, 338 hand shaped ash and soot pixels, a left spill on the narrow hearth and a
    central heap with a toppled stone on the wide one, soot streaks on the hoods that differ.
 8. **Cobwebs:** 4 webs (`cw-a` to `-d`, different span and sag, `-d` torn), 14 placements, right corners mirrored.
+
 - **Other stamps, not done (leftovers):** `flag-gap` (6 placements, one shape), `tile-lift` (5), `plank-a/-b/-c`, `debris-beam` (7),
   `crack-wall`, and the `rubble-a`, `dust-a`, `crack-b` pieces the mixed-frame seams still use for the restored rooms.
 - **Weakest:** the long hole reads as a plain dark oval at 1x, the new vines are close to each other at 1x, and the hearth soot is
@@ -3557,6 +3562,7 @@ checks are only slightly darker. It is the brightest large area in the frame aft
 restore is the cleaner copy of; it should read dimmer and dustier than the restored one.
 
 Must:
+
 1. **Larder floor:** pull the light checks two steps down toward the hall stone (so the light and dark checks differ by one clear
    step, not two) and restore a visible dark joint grid between the checks. Aim for mean grey 86 to 88 day (the hall's value), and
    keep the floor a grey brown, not a pale grey pink. Then the soft pale masses stop being the brightest floor.
@@ -3609,6 +3615,7 @@ restored frame are untouched. Review images (not committed): `v6r9-hall-ruined-3
 `v6r9-hall-mixed-3x.png`, `v6r9-ruin-set-8x.png`. Median grey: ruined day 100, dusk 68, mixed 100, restored 149 (unchanged).
 
 Done:
+
 1. **Must, Larder floor:** the whole slate is one grey brown (hall stone value); the soft pale masses are gone. A hand placed dark joint
    grid (9 horizontal and 10 vertical joint lines, a few gaps) and 36 lit checks (a one step lighter square in a chequer, four inset
    variants) now carry the pattern, plus 10 chipped joint corners. Mean floor grey, ruined day, on the floor tiles of each room (same
@@ -3624,6 +3631,7 @@ Done:
 7. **Hearth soot:** soot boxes one step darker (stone 1 to 0, 7 boxes) and the ash fan one step lighter (`hearth-cold-r9`,
    `hearth-wide-cold-r9`).
 8. **Could, partly:** `flag-gap-t` (2 placements) and `tile-lift-t` (2) turned 90 degrees; `crack-wall-m` mirrored at 3 bay placements.
+
 - **Leftovers (Could 8 lengths, 9, 11, 12):** no varied lengths of `flag-gap` and `tile-lift`, no longer vines or vines over windows, the
   mixed seams still use `rubble-a`, the three black drapes are unchanged.
 - **Weakest:** the Larder chequer now reads as clean square tiles, tidier than the rest of the ruin; the new beams `db-a` to `-d` are
@@ -3658,6 +3666,7 @@ dark joint where flags break. Drop the lit one step checks and the straight 9 by
 chequer, and keep it more broken than it is (see Should 3).
 
 Must:
+
 1. **Larder floor (the kind):** replace the square chequer by irregular slate as above, so the restored room (blue grey slate) and the
    ruined room (a duller, cracked version of it) are the same kind, and the Larder and The Last Seat stop sharing a pattern. Keep
    the mean grey at the hall's value (about 87 day), and keep the dark joint, the hole, the gravel and the chips by hand.
@@ -3695,6 +3704,7 @@ longer read; the file stays). `hall.json`, game code and the restored frame are 
 dusk 68, mixed 100, restored 149 (unchanged).
 
 Done:
+
 1. **Must, Larder floor as slate:** the restored slate pattern (irregular flags on joints, the `floor-hall-slate` tile) now runs through the
    ruin dim instead of being flattened (`FLOORMAP` and `SLATE_LEVEL` in `keyframe_hall_ruined.py`). 21 flags each get their own grey (hall
    stone wool 2 for 14, lit wool 3 for 7), the joints dim to a dirty brown with thin dark gaps, so ruined and restored are the same floor. By
@@ -3710,6 +3720,7 @@ Done:
 4. **Shelf pits:** `bh-b` and `bh-i` replaced by two plank gaps, `bh-q` (27 px) and `bh-r` (18 px, slanted); the round pits left are the three
    with a pale rim and the small `bh-d`.
 5. **Hearth room slots:** `bh-m` replaced by the long `bh-s` (40 px), `bh-n` by the slanted `bh-t`, and `bh-g` turned 90 degrees (`bh-g-t`).
+
 - **Already done:** the mixed door seams use `rubble-e` and `rubble-i` (not `rubble-a`) since V6r4.
 - **Leftovers (Could):** varied `flag-gap` and `tile-lift` lengths, longer vines, one drape torn short, a nail on one short beam, one pale
   rim stone off the left roof breach.
@@ -3737,6 +3748,7 @@ touch flat in shape, so they are the one thing in the room that looks drawn rath
 room restored next, a lit patch that goes bright once restored is no loss.
 
 Should:
+
 1. **Lit flags:** pull the two largest (left edge by the door seam, and the one left of the barrels) down one wool step, or break each
    with one crack and a chipped corner, so they read as worn flags and not as pale blocks. The other five are fine.
 2. **Last Seat sunk checks:** the five sunk checks are tidy dark squares with a thin ring and read as a pattern of dark tiles, not
