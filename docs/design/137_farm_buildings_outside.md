@@ -328,3 +328,25 @@ with its stable. Look only, never sampled (ADR 0002).
 
 - **F2 coops owner's look (2026-12-17g):** "Coops look good." The big and deluxe coops are
   approved as drawn; F2 goes on to the three barns.
+
+- **F2ba (2026-12-17): base barn seed (Opus).** `art-source/objects/barn-seed.py` writes
+  `objects/barn.png` and `barn-winter.png`, 112 by 128, anchor bottom centre (56, 127); the
+  bottom 64 rows (64 to 127) are the 7 by 4 footprint, the roof rises to row 8. Door opening x 44
+  to 67, rows 82 to 123 (two plank leaves of 12, 42 tall, a person and a cow fit); the door tile
+  (3, 3) is x 48 to 63 of the bottom row, inside it; a flush stone threshold rows 124 to 127.
+  Numbers in `objects/barn-spec.json`. A timber byre seen from its eave side in the base coop's
+  materials and ramps: a fieldstone plinth, limewash between an oak frame (corner posts, wall
+  plate, mid rails, a brace from each corner post), a big hipped thatch roof with rounded
+  shoulders as the cottage's, a block cut ridge with two hazel liggers, the coop's verge lip
+  along the eave. Over the doors a front cross gable in the coop's form (steep thatch, carved
+  bargeboard with drops and an apex pendant, a round louvred vent, a tie beam as the lintel).
+  Ledged and braced doors with strap hinges and a latch bar; a hat peg with a hat left of the
+  doors; two vent slits in the left bay; a small shuttered window in the right bay. Room for
+  the later tiers without moving the body: the big barn's loft door and hoist go in the cross
+  gable (the vent's place), the deluxe's second door in the right bay (the window's place) and
+  its stone end wall in the left bay. Winter: snow as shape on the main roof above a band of
+  eave thatch, the ridge, the cross gable's planes, the lip and verge tops, the plinth ledge and
+  sills, with shade lines at the ridge skirt and the gable's valley; roof colour unchanged.
+  Structure pass only; the F2bb shape pass follows. Review images:
+  `art-source/build/review/f2ba-barn-3x.png` and `f2ba-barn-winter-3x.png`
+  (`python3 objects/coop-review.py f2ba --barn`).
