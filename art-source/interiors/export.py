@@ -36,7 +36,8 @@ column. `int-human-rim` is a swatch: column c (0 to 5) is the colour of rim clas
 the inner bevel, the bevel, the lit edge, the outline, void), for cells the rule draws that no
 named piece covers (`src/core/interior-shell.ts`).
 
-    python3 art-source/interiors/export.py
+    python3 art-source/interiors/export.py          (every set)
+    python3 art-source/interiors/export.py hall     (only the baked hall, note 136 V6s1)
 """
 import importlib.util
 import json
@@ -120,6 +121,8 @@ def main():
     dwarf(pal)
     # the kingdom stone set (note 136 V6k1)
     kingdom(pal)
+    # the village hall's baked region pictures (note 136 V6s1)
+    hall()
 
 
 
@@ -522,5 +525,62 @@ def kingdom(pal):
                   pre, foot=True)
 
 
+def write_rgba(name, pics, cw, ch, prefix):
+    """As `write`, for pictures already in RGBA (the baked hall: washes and seams are not palette steps)."""
+    n = len(pics)
+    cols = min(COLS, n)
+    rows = (n + cols - 1) // cols
+    sheet = np.zeros((rows * ch, cols * cw, 4), np.uint8)
+    for i, a in enumerate(pics.values()):
+        r, c = divmod(i, cols)
+        sheet[r * ch:r * ch + a.shape[0], c * cw:c * cw + a.shape[1]] = a
+    Image.fromarray(sheet, "RGBA").save(os.path.join(OUT, name + ".png"))
+    names = ",\n".join("    " + json.dumps(prefix + k) for k in pics)
+    with open(os.path.join(OUT, name + ".json"), "w") as f:
+        f.write('{\n  "cell": [%d, %d],\n  "names": [\n%s\n  ]\n}\n' % (cw, ch, names))
+    print(f"wrote art/interiors/{name}.png: {n} cells")
+
+
+HALL_FRONT = (64, 48)  # the fronts' cell: each front sits at the cell's top left
+
+
+def hall():
+    """V6s1 (note 136, ruling V6s): the hall's key frames as baked region pictures (`kingdom/bake_hall.py`).
+
+    `interior-hall-<region>` holds `int-hall-<region>-restored` and `-ruined` (the region rect, "shared" the whole
+    map with the six room rects clear), `interior-hall-seams` the seam pictures (`int-hall-seam-<room>`),
+    `interior-hall-fronts` the pieces a person stands behind (`int-hall-front-<i>`). Where each goes is
+    `src/content/hall-art.json`.
+    """
+    sys.path.insert(0, os.path.join(HERE, "kingdom"))
+    import bake_hall
+    b = bake_hall.bake()
+    data = {"size": list(b["size"]), "regions": {}, "seams": [], "fronts": [], "lamps": b["lamps"], "windows": b["windows"]}
+    for n, r in b["regions"].items():
+        x0, y0, x1, y1 = r["rect"]
+        write_rgba(f"interior-hall-{n}", {f"{n}-{st}": r["pics"][st] for st in ("restored", "ruined")}, x1 - x0, y1 - y0,
+                   "int-hall-")
+        data["regions"][n] = {"rect": [x0, y0, x1, y1], **({"room": r["room"]} if r["room"] else {})}
+    seams = b["seams"]
+    cw = max(c.shape[1] for _, _, c in seams.values())
+    ch = max(c.shape[0] for _, _, c in seams.values())
+    write_rgba("interior-hall-seams", {f"seam-{n}": c for n, (_, _, c) in seams.items()}, cw, ch, "int-hall-")
+    data["seams"] = [{"key": f"int-hall-seam-{n}", "region": n, "x": x, "y": y} for n, (x, y, _) in seams.items()]
+    fr = {}
+    for i, f in enumerate(b["fronts"]):
+        fr[f"front-{i}"] = f["pic"]
+        data["fronts"].append({"key": f"int-hall-front-{i}", "region": f["region"], "state": f["state"], "x": f["x"],
+                               "y": f["y"], "foot": f["foot"]})
+    write_rgba("interior-hall-fronts", fr, *HALL_FRONT, "int-hall-")
+    with open(os.path.join(ROOT, "src", "content", "hall-art.json"), "w") as f:
+        json.dump(data, f, indent=2)
+        f.write("\n")
+    print("wrote src/content/hall-art.json")
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["hall"]:
+        os.makedirs(OUT, exist_ok=True)
+        hall()
+    else:
+        main()

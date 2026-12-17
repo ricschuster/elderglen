@@ -1,0 +1,621 @@
+{
+  "size": [896, 592],
+  "regions": {
+    "foragers": {
+      "rect": [144, 288, 304, 480],
+      "room": "foragers-shelf"
+    },
+    "larder": {
+      "rect": [560, 288, 720, 480],
+      "room": "larder"
+    },
+    "hearth": {
+      "rect": [0, 64, 128, 288],
+      "room": "hearth"
+    },
+    "last-seat": {
+      "rect": [736, 64, 864, 288],
+      "room": "last-seat"
+    },
+    "water": {
+      "rect": [304, 288, 368, 384],
+      "room": "water-room"
+    },
+    "guests": {
+      "rect": [496, 288, 560, 384],
+      "room": "guests-board"
+    },
+    "shared": {
+      "rect": [0, 0, 896, 592]
+    }
+  },
+  "seams": [
+    {
+      "key": "int-hall-seam-foragers",
+      "region": "foragers",
+      "x": 283,
+      "y": 384
+    },
+    {
+      "key": "int-hall-seam-larder",
+      "region": "larder",
+      "x": 523,
+      "y": 384
+    },
+    {
+      "key": "int-hall-seam-hearth",
+      "region": "hearth",
+      "x": 107,
+      "y": 176
+    },
+    {
+      "key": "int-hall-seam-last-seat",
+      "region": "last-seat",
+      "x": 699,
+      "y": 176
+    }
+  ],
+  "fronts": [
+    {
+      "key": "int-hall-front-0",
+      "region": "foragers",
+      "state": "restored",
+      "x": 160,
+      "y": 336,
+      "foot": 368
+    },
+    {
+      "key": "int-hall-front-1",
+      "region": "foragers",
+      "state": "restored",
+      "x": 201,
+      "y": 387,
+      "foot": 416
+    },
+    {
+      "key": "int-hall-front-2",
+      "region": "foragers",
+      "state": "restored",
+      "x": 264,
+      "y": 438,
+      "foot": 464
+    },
+    {
+      "key": "int-hall-front-3",
+      "region": "foragers",
+      "state": "restored",
+      "x": 286,
+      "y": 339,
+      "foot": 384
+    },
+    {
+      "key": "int-hall-front-4",
+      "region": "hearth",
+      "state": "restored",
+      "x": 24,
+      "y": 144,
+      "foot": 176
+    },
+    {
+      "key": "int-hall-front-5",
+      "region": "hearth",
+      "state": "restored",
+      "x": 90,
+      "y": 144,
+      "foot": 176
+    },
+    {
+      "key": "int-hall-front-6",
+      "region": "hearth",
+      "state": "restored",
+      "x": 20,
+      "y": 242,
+      "foot": 272
+    },
+    {
+      "key": "int-hall-front-7",
+      "region": "hearth",
+      "state": "restored",
+      "x": 91,
+      "y": 248,
+      "foot": 272
+    },
+    {
+      "key": "int-hall-front-8",
+      "region": "larder",
+      "state": "restored",
+      "x": 560,
+      "y": 336,
+      "foot": 368
+    },
+    {
+      "key": "int-hall-front-9",
+      "region": "larder",
+      "state": "restored",
+      "x": 684,
+      "y": 336,
+      "foot": 368
+    },
+    {
+      "key": "int-hall-front-10",
+      "region": "larder",
+      "state": "restored",
+      "x": 582,
+      "y": 336,
+      "foot": 368
+    },
+    {
+      "key": "int-hall-front-11",
+      "region": "larder",
+      "state": "restored",
+      "x": 671,
+      "y": 417,
+      "foot": 464
+    },
+    {
+      "key": "int-hall-front-12",
+      "region": "larder",
+      "state": "restored",
+      "x": 568,
+      "y": 439,
+      "foot": 464
+    },
+    {
+      "key": "int-hall-front-13",
+      "region": "larder",
+      "state": "restored",
+      "x": 624,
+      "y": 404,
+      "foot": 432
+    },
+    {
+      "key": "int-hall-front-14",
+      "region": "larder",
+      "state": "restored",
+      "x": 601,
+      "y": 371,
+      "foot": 400
+    },
+    {
+      "key": "int-hall-front-15",
+      "region": "larder",
+      "state": "restored",
+      "x": 672,
+      "y": 359,
+      "foot": 384
+    },
+    {
+      "key": "int-hall-front-16",
+      "region": "last-seat",
+      "state": "restored",
+      "x": 821,
+      "y": 139,
+      "foot": 160
+    },
+    {
+      "key": "int-hall-front-17",
+      "region": "last-seat",
+      "state": "restored",
+      "x": 742,
+      "y": 227,
+      "foot": 272
+    },
+    {
+      "key": "int-hall-front-18",
+      "region": "last-seat",
+      "state": "restored",
+      "x": 831,
+      "y": 227,
+      "foot": 272
+    },
+    {
+      "key": "int-hall-front-19",
+      "region": "hearth",
+      "state": "restored",
+      "x": 23,
+      "y": 212,
+      "foot": 240
+    },
+    {
+      "key": "int-hall-front-20",
+      "region": "hearth",
+      "state": "restored",
+      "x": 82,
+      "y": 214,
+      "foot": 240
+    },
+    {
+      "key": "int-hall-front-21",
+      "region": "larder",
+      "state": "restored",
+      "x": 635,
+      "y": 436,
+      "foot": 464
+    },
+    {
+      "key": "int-hall-front-22",
+      "region": "shared",
+      "state": "restored",
+      "x": 353,
+      "y": 420,
+      "foot": 480
+    },
+    {
+      "key": "int-hall-front-23",
+      "region": "shared",
+      "state": "restored",
+      "x": 486,
+      "y": 420,
+      "foot": 480
+    },
+    {
+      "key": "int-hall-front-24",
+      "region": "water",
+      "state": "restored",
+      "x": 354,
+      "y": 336,
+      "foot": 368
+    },
+    {
+      "key": "int-hall-front-25",
+      "region": "shared",
+      "state": "restored",
+      "x": 480,
+      "y": 347,
+      "foot": 368
+    },
+    {
+      "key": "int-hall-front-26",
+      "region": "shared",
+      "state": "restored",
+      "x": 272,
+      "y": 264,
+      "foot": 288
+    },
+    {
+      "key": "int-hall-front-27",
+      "region": "shared",
+      "state": "restored",
+      "x": 528,
+      "y": 261,
+      "foot": 288
+    },
+    {
+      "key": "int-hall-front-28",
+      "region": "shared",
+      "state": "restored",
+      "x": 258,
+      "y": 243,
+      "foot": 288
+    },
+    {
+      "key": "int-hall-front-29",
+      "region": "shared",
+      "state": "restored",
+      "x": 595,
+      "y": 243,
+      "foot": 288
+    },
+    {
+      "key": "int-hall-front-30",
+      "region": "shared",
+      "state": "restored",
+      "x": 464,
+      "y": 242,
+      "foot": 272
+    },
+    {
+      "key": "int-hall-front-31",
+      "region": "shared",
+      "state": "restored",
+      "x": 494,
+      "y": 224,
+      "foot": 272
+    },
+    {
+      "key": "int-hall-front-32",
+      "region": "shared",
+      "state": "restored",
+      "x": 616,
+      "y": 96,
+      "foot": 128
+    },
+    {
+      "key": "int-hall-front-33",
+      "region": "hearth",
+      "state": "ruined",
+      "x": 91,
+      "y": 248,
+      "foot": 272
+    },
+    {
+      "key": "int-hall-front-34",
+      "region": "larder",
+      "state": "ruined",
+      "x": 560,
+      "y": 336,
+      "foot": 368
+    },
+    {
+      "key": "int-hall-front-35",
+      "region": "larder",
+      "state": "ruined",
+      "x": 684,
+      "y": 336,
+      "foot": 368
+    },
+    {
+      "key": "int-hall-front-36",
+      "region": "larder",
+      "state": "ruined",
+      "x": 582,
+      "y": 336,
+      "foot": 368
+    },
+    {
+      "key": "int-hall-front-37",
+      "region": "larder",
+      "state": "ruined",
+      "x": 671,
+      "y": 417,
+      "foot": 464
+    },
+    {
+      "key": "int-hall-front-38",
+      "region": "larder",
+      "state": "ruined",
+      "x": 568,
+      "y": 439,
+      "foot": 464
+    },
+    {
+      "key": "int-hall-front-39",
+      "region": "larder",
+      "state": "ruined",
+      "x": 626,
+      "y": 412,
+      "foot": 432
+    },
+    {
+      "key": "int-hall-front-40",
+      "region": "larder",
+      "state": "ruined",
+      "x": 672,
+      "y": 359,
+      "foot": 384
+    },
+    {
+      "key": "int-hall-front-41",
+      "region": "last-seat",
+      "state": "ruined",
+      "x": 821,
+      "y": 142,
+      "foot": 160
+    },
+    {
+      "key": "int-hall-front-42",
+      "region": "hearth",
+      "state": "ruined",
+      "x": 23,
+      "y": 214,
+      "foot": 240
+    },
+    {
+      "key": "int-hall-front-43",
+      "region": "larder",
+      "state": "ruined",
+      "x": 635,
+      "y": 438,
+      "foot": 464
+    },
+    {
+      "key": "int-hall-front-44",
+      "region": "shared",
+      "state": "ruined",
+      "x": 480,
+      "y": 347,
+      "foot": 368
+    },
+    {
+      "key": "int-hall-front-45",
+      "region": "shared",
+      "state": "ruined",
+      "x": 558,
+      "y": 236,
+      "foot": 244
+    },
+    {
+      "key": "int-hall-front-46",
+      "region": "shared",
+      "state": "ruined",
+      "x": 238,
+      "y": 120,
+      "foot": 132
+    },
+    {
+      "key": "int-hall-front-47",
+      "region": "shared",
+      "state": "ruined",
+      "x": 168,
+      "y": 270,
+      "foot": 278
+    },
+    {
+      "key": "int-hall-front-48",
+      "region": "shared",
+      "state": "ruined",
+      "x": 368,
+      "y": 460,
+      "foot": 468
+    },
+    {
+      "key": "int-hall-front-49",
+      "region": "hearth",
+      "state": "ruined",
+      "x": 20,
+      "y": 235,
+      "foot": 244
+    },
+    {
+      "key": "int-hall-front-50",
+      "region": "hearth",
+      "state": "ruined",
+      "x": 25,
+      "y": 120,
+      "foot": 130
+    },
+    {
+      "key": "int-hall-front-51",
+      "region": "hearth",
+      "state": "ruined",
+      "x": 31,
+      "y": 250,
+      "foot": 262
+    },
+    {
+      "key": "int-hall-front-52",
+      "region": "last-seat",
+      "state": "ruined",
+      "x": 748,
+      "y": 142,
+      "foot": 150
+    },
+    {
+      "key": "int-hall-front-53",
+      "region": "last-seat",
+      "state": "ruined",
+      "x": 779,
+      "y": 188,
+      "foot": 200
+    },
+    {
+      "key": "int-hall-front-54",
+      "region": "foragers",
+      "state": "ruined",
+      "x": 201,
+      "y": 399,
+      "foot": 410
+    },
+    {
+      "key": "int-hall-front-55",
+      "region": "shared",
+      "state": "ruined",
+      "x": 702,
+      "y": 270,
+      "foot": 276
+    },
+    {
+      "key": "int-hall-front-56",
+      "region": "hearth",
+      "state": "ruined",
+      "x": 60,
+      "y": 270,
+      "foot": 276
+    },
+    {
+      "key": "int-hall-front-57",
+      "region": "last-seat",
+      "state": "ruined",
+      "x": 784,
+      "y": 271,
+      "foot": 276
+    },
+    {
+      "key": "int-hall-front-58",
+      "region": "foragers",
+      "state": "ruined",
+      "x": 292,
+      "y": 461,
+      "foot": 470
+    }
+  ],
+  "lamps": [
+    {
+      "x": 42,
+      "y": 94,
+      "flip": false,
+      "region": "hearth"
+    },
+    {
+      "x": 812,
+      "y": 94,
+      "flip": true,
+      "region": "last-seat"
+    },
+    {
+      "x": 184,
+      "y": 318,
+      "flip": false,
+      "region": "foragers"
+    },
+    {
+      "x": 600,
+      "y": 318,
+      "flip": true,
+      "region": "larder"
+    },
+    {
+      "x": 352,
+      "y": 78,
+      "flip": false,
+      "region": "shared"
+    },
+    {
+      "x": 496,
+      "y": 78,
+      "flip": true,
+      "region": "shared"
+    },
+    {
+      "x": 128,
+      "y": 158,
+      "flip": false,
+      "region": "shared"
+    },
+    {
+      "x": 704,
+      "y": 158,
+      "flip": true,
+      "region": "shared"
+    },
+    {
+      "x": 312,
+      "y": 304,
+      "flip": false,
+      "region": "water"
+    },
+    {
+      "x": 536,
+      "y": 304,
+      "flip": true,
+      "region": "guests"
+    }
+  ],
+  "windows": [
+    {
+      "x": 176,
+      "y": 64,
+      "region": "shared"
+    },
+    {
+      "x": 272,
+      "y": 304,
+      "region": "foragers"
+    },
+    {
+      "x": 304,
+      "y": 64,
+      "region": "shared"
+    },
+    {
+      "x": 528,
+      "y": 64,
+      "region": "shared"
+    },
+    {
+      "x": 672,
+      "y": 64,
+      "region": "shared"
+    }
+  ]
+}

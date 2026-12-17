@@ -1,0 +1,207 @@
+"""V6s1 (note 136, owner ruling V6s): the hall's approved key frames baked into region pictures for the game.
+
+Imported by `art-source/interiors/export.py` (`hall()`); not run on its own. Composes the restored day frame
+(`keyframe_hall.py`) and the ruined day frame (`keyframe_hall_ruined.py`) at 1x with the review figures left out
+(no human, no Brimmer, no figure shadows), and cuts them by the seven regions (`REGIONS` of the ruined composer,
+walls included; "shared" is everything outside the six room rects). No art is changed.
+
+- **Seams:** the mixed frame's sill and spill (the ruined composer's `seams`) are cut as one picture per seam room
+  (the pixels where the mixed frame with all four seam rooms restored differs from the plain region paste). The game
+  draws a room's seam when the room is restored and "shared" is still ruined.
+- **Fronts:** the pixels of a standing piece that rise over walkable cells north of its foot row, taken from
+  the baked frame of the piece's region and state, so a person can stand behind it. The game sorts each by its foot.
+- **Lamps and windows:** the restored built-in lamps (lit at night in restored regions only) and the windows.
+"""
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import keyframe_hall as kh  # noqa: E402
+import keyframe_hall_ruined as kr  # noqa: E402
+
+TS = kh.TS
+ROOMS = {"foragers": "foragers-shelf", "larder": "larder", "hearth": "hearth", "last-seat": "last-seat",
+         "water": "water-room", "guests": "guests-board"}
+SEAM_ROOMS = list(kr.SEAMS)
+FIG_GROUND = 16 * TS - 2  # the key frames' review figures stand on this line
+
+
+class _NoFigures:
+    """Leave the key frames' review figures and their ground shadows out while baking."""
+
+    def __enter__(self):
+        self.saved = (kh.kf.person, kh.ko.sage_coat, kh.rs.under, kr.figures)
+        person, under = kh.kf.person, kh.rs.under
+        fig = kh.rs.figure_size()
+
+        def no_person(*a, **k):
+            return Image.new("RGBA", person(*a, **k).size)
+
+        def no_under(out, cx, ground, size, *a):
+            if ground == FIG_GROUND and size == fig:
+                return
+            under(out, cx, ground, size, *a)
+
+        kh.kf.person = no_person
+        kh.ko.sage_coat = lambda pal: Image.new("RGBA", (16, 32))
+        kh.rs.under = no_under
+        kr.figures = lambda *a: None
+        return self
+
+    def __exit__(self, *exc):
+        kh.kf.person, kh.ko.sage_coat, kh.rs.under, kr.figures = self.saved
+
+
+def setup():
+    pal = kh.px.variant_palette("home")
+    g, w, h = kh.load()
+    kh.G, kh.H = g, h
+    t = kh.tiles_all()
+    t.update(kr.ruin_pieces())
+    t["chimney-breast"] = kh.apply_marks(kh.pic("chimney-breast", t).copy(), kh.json.load(open(kh.MARKS)), kh.BX - 48, 0)
+    return pal, g, w, h, t
+
+
+def frames(pal, g, w, h, t, figures=False):
+    """The restored and ruined day frames (RGBA arrays), with or without the review figures."""
+    base = kh.shell(g, w, h, t)
+    if figures:
+        return np.asarray(kh.compose(base.copy(), t, pal)), np.asarray(kr.ruined(base, t, pal, kr.ALL))
+    with _NoFigures():
+        return np.asarray(kh.compose(base.copy(), t, pal)), np.asarray(kr.ruined(base, t, pal, kr.ALL))
+
+
+def mixed(pal, g, w, h, t, rest, restored, figures=False):
+    """The key frame's mixed frame for a set of restored rooms, and the plain paste it starts from (no seams)."""
+    base = kh.shell(g, w, h, t)
+
+    def run():
+        plain = kr.ruined(base, t, pal, kr.ALL - set(restored))
+        a = np.asarray(plain).copy()
+        rm = kr.rect_mask(a.shape, restored)
+        a[rm] = rest[rm]
+        plain = Image.fromarray(a, "RGBA")
+        m = plain.copy()
+        sw = kh.rgba(kr.floor_ruin(base, kr.ALL - set(restored), pal), pal)
+        kr.tint(sw, pal, kr.ALL - set(restored), False)
+        kr.seams(m, pal, t, restored, sw)
+        return np.asarray(plain), np.asarray(m)
+
+    if figures:
+        return run()
+    with _NoFigures():
+        return run()
+
+
+def region_mask(shape, name):
+    if name == "shared":
+        return ~kr.rect_mask(shape, list(kr.REGIONS))
+    return kr.rect_mask(shape, [name])
+
+
+def walkable(g):
+    import json
+    m = json.load(open(kh.MAP))
+    lay = {la["name"]: la for la in m["layers"]}
+    col = np.array(lay["collision"]["data"]).reshape(g.shape)
+    return (np.isin(g, (3, 9)) & (col == 0)), col
+
+
+def pieces(t):
+    """Standing pieces per state: (image array RGBA, x, foot px, anchor x, anchor y)."""
+    rest = [(kh.rgba(kh.pic(n, t), PAL[0]), x, (row + 1) * TS, x + 8, (row + 1) * TS - 4)
+            for n, x, row in kh.BUILT]
+    ruin = []
+    for n, x, row in kh.BUILT:
+        if n in kr.KEEP:
+            v = kr.KEEP[n]
+            a = t["ruin/" + v] if v else kh.pic(n, t)
+            ruin.append((kh.rgba(a, PAL[0]), x, (row + 1) * TS, x + 8, (row + 1) * TS - 4))
+    for n, x, foot in kr.STAND:
+        ruin.append((kh.rgba(t["ruin/" + kr.RUB7.get((x, foot), n)], PAL[0]), x, foot, x + 6, foot - 3))
+    return {"restored": rest, "ruined": ruin}
+
+
+PAL = [None]
+
+
+def fronts(frame, plist, g, state):
+    """The cut out fronts of the standing pieces: (region, state, x, y, foot, RGBA crop). `hall.json` blocks only the
+    walls, so every standing piece is walk through; each one's pixels over walkable cells north of its foot row go in
+    front of a person standing there."""
+    walk, _ = walkable(g)
+    H, W = g.shape
+    out = []
+    for im, x, foot, ax, ay in plist:
+        a = np.asarray(im)[..., 3] > 0
+        h, w = a.shape
+        top = foot - h
+        frow = (foot - 1) // TS
+        region = kr.region_of(ax, ay)
+        m = np.zeros((H * TS, W * TS), bool)
+        ys, xs = np.nonzero(a)
+        ys, xs = ys + top, xs + x
+        ok = (ys >= 0) & (xs >= 0) & (ys < H * TS) & (xs < W * TS)
+        ys, xs = ys[ok], xs[ok]
+        cy, cx = ys // TS, xs // TS
+        keep = walk[cy, cx] & (cy < frow)
+        m[ys[keep], xs[keep]] = True
+        m &= region_mask(m.shape, region)
+        if not m.any():
+            continue
+        yy, xx = np.nonzero(m)
+        y0, y1, x0, x1 = yy.min(), yy.max() + 1, xx.min(), xx.max() + 1
+        crop = frame[y0:y1, x0:x1].copy()
+        crop[~m[y0:y1, x0:x1]] = 0
+        out.append({"region": region, "state": state, "x": int(x0), "y": int(y0), "foot": int(foot), "pic": crop})
+    return out
+
+
+def seam_pictures(plain, mixed_):
+    """Per seam room: the pixels the seams change, cropped (x, y, RGBA)."""
+    diff = (plain != mixed_).any(-1)
+    yy, xx = np.nonzero(diff)
+    near = np.array([np.abs(xx - kr.SEAMS[n][1]) + np.abs(yy - (kr.SEAMS[n][2] + kr.SEAMS[n][3]) // 2)
+                     for n in SEAM_ROOMS]).argmin(0)
+    out = {}
+    for i, n in enumerate(SEAM_ROOMS):
+        sel = near == i
+        ys, xs = yy[sel], xx[sel]
+        y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+        crop = np.zeros((y1 - y0, x1 - x0, 4), np.uint8)
+        crop[ys - y0, xs - x0] = mixed_[ys, xs]
+        out[n] = (int(x0), int(y0), crop)
+    return out
+
+
+def bake():
+    """Everything the export writes: region pictures, seams, fronts, lamps, windows."""
+    pal, g, w, h, t = setup()
+    PAL[0] = pal
+    rest, ruin = frames(pal, g, w, h, t)
+    plain, mix = mixed(pal, g, w, h, t, rest, SEAM_ROOMS)
+    regions = {}
+    for n in [*kr.REGIONS, "shared"]:
+        if n == "shared":
+            m = region_mask(rest.shape, n)
+            pics = {}
+            for st, f in (("restored", rest), ("ruined", ruin)):
+                a = f.copy()
+                a[~m] = 0
+                pics[st] = a
+            rect = (0, 0, w * TS, h * TS)
+        else:
+            x0, y0, x1, y1 = kr.REGIONS[n]
+            pics = {"restored": rest[y0:y1, x0:x1].copy(), "ruined": ruin[y0:y1, x0:x1].copy()}
+            rect = (x0, y0, x1, y1)
+        regions[n] = {"rect": rect, "room": ROOMS.get(n), "pics": pics}
+    ps = pieces(t)
+    fr = fronts(rest, ps["restored"], g, "restored") + fronts(ruin, ps["ruined"], g, "ruined")
+    lamps = [{"x": l[0], "y": l[1], "flip": l[0] > 384, "region": kr.region_of(l[0] + 4, l[1] + 4)} for l in kh.LAMPS]
+    windows = [{"x": x, "y": y, "region": kr.region_of(x + 8, y + 16)} for x, y in kh.WINP]
+    return {"regions": regions, "seams": seam_pictures(plain, mix), "fronts": fr, "lamps": lamps, "windows": windows,
+            "size": (w * TS, h * TS)}
