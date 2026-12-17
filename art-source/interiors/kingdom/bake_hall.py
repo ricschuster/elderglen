@@ -174,6 +174,8 @@ UNBLOCK = {
     "restored": {(1, 16), (2, 16), (6, 16), (10, 22), (29, 16), (35, 22), (39, 28), (42, 22), (43, 22)},
     "ruined": {(2, 16), (6, 16), (11, 28), (12, 21), (23, 29), (36, 21), (38, 21), (39, 21), (49, 7), (52, 7), (52, 9)},
 }
+WRECK_PX = 150  # opaque pixels of 256 for a wreck tile to block
+LONG_TABLE = (14, 11, 26, 2)  # x, y, w, h in tiles (note 40 decision 9)
 RUIN_BLOCKS = ("rubble", "beam", "trestle", "barrel-staves", "plank", "pl-", "reward")
 
 
@@ -278,6 +280,29 @@ def bake():
     fr = fronts(rest, ps["restored"], g, "restored") + fronts(ruin, ps["ruined"], g, "ruined")
     bp = block_pieces(t)
     blocks = {st: block_tiles(bp[st], g, st) for st in ("restored", "ruined")}
+    # The Long Table stands only when "shared" is restored: its footprint blocks there; the ruined hall blocks only the
+    # wreckage on it (owner, 2026-12-17). The feast layer blocks it again while the feast is held.
+    tx0, ty0, tw, th = LONG_TABLE
+    shared = {tuple(p) for p in blocks["restored"].get("shared", [])}
+    shared |= {(x, y) for x in range(tx0, tx0 + tw) for y in range(ty0, ty0 + th)}
+    blocks["restored"]["shared"] = sorted([int(a), int(b)] for a, b in shared)
+    # The ruined Long Table is one hand drawn wreck picture (`kr.TABLE`), not a piece: block rows 11 and 12 where it covers
+    # at least WRECK_PX of a tile, and fill one tile gaps between blocks (no dead end nooks); rows 10 and 13 hold the feast
+    # seats and the cross corridor, and the gap at the aisle stays open.
+    ruined = {tuple(p) for p in blocks["ruined"].get("shared", [])}
+    for n, x, y in kr.TABLE:
+        a = np.asarray(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ruin", n + ".png")).convert("RGBA"))[..., 3] > 0
+        for ty in (11, 12):
+            for tx in range(x // TS, (x + a.shape[1]) // TS + 1):
+                ys = slice(max(0, ty * TS - y), max(0, (ty + 1) * TS - y))
+                xs = slice(max(0, tx * TS - x), max(0, (tx + 1) * TS - x))
+                if a[ys, xs].sum() >= WRECK_PX:
+                    ruined.add((tx, ty))
+    for ty in (11, 12):
+        for tx in range(LONG_TABLE[0], LONG_TABLE[0] + LONG_TABLE[2]):
+            if (tx - 1, ty) in ruined and (tx + 1, ty) in ruined:
+                ruined.add((tx, ty))
+    blocks["ruined"]["shared"] = sorted([int(a), int(b)] for a, b in ruined)
     lamps = [{"x": l[0], "y": l[1], "flip": l[0] > 384, "region": kr.region_of(l[0] + 4, l[1] + 4)} for l in kh.LAMPS]
     windows = [{"x": x, "y": y, "region": kr.region_of(x + 8, y + 16)} for x, y in kh.WINP]
     return {"regions": regions, "seams": seam_pictures(plain, mix), "fronts": fr, "lamps": lamps, "windows": windows, "blocks": blocks,
