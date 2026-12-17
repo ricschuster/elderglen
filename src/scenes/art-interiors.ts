@@ -89,20 +89,26 @@ const VOID_CLASS = 5;
 const shells = new WeakMap<readonly TiledLayer[], Shell>();
 
 /**
- * Whether the layer being painted draws a cell: the topmost ground layer holding it, and the
- * first ground layer for a blank map cell, so the margin and rim the pickers give blank cells
- * beside a room are drawn too (the wall top corner holes, 2026-12-17).
+ * Whether the layer being painted draws a cell: the topmost ground layer holding it, and for
+ * a blank map cell the topmost layer holding a cell beside it, so the margin and rim the
+ * pickers give blank cells beside a room are drawn, inside that layer's canvas (the wall top
+ * corner holes, 2026-12-17).
  */
 function ownsCell(
   env: MapArtEnv,
   shell: Shell,
 ): (x: number, y: number) => boolean {
-  const first = env.layers.findIndex(
-    (l) => layerBase(l.name) === GROUND_LAYER && !!l.data,
-  );
+  const { width, height } = env;
+  const owner = (x: number, y: number) =>
+    x < 0 || y < 0 || x >= width || y >= height
+      ? -1
+      : (shell.owner[y * width + x] ?? -1);
   return (x, y) => {
-    const o = shell.owner[y * env.width + x] ?? -1;
-    return o === env.index || (o < 0 && env.index === first);
+    let o = owner(x, y);
+    if (o < 0)
+      for (let dy = -1; dy <= 1; dy++)
+        for (let dx = -1; dx <= 1; dx++) o = Math.max(o, owner(x + dx, y + dy));
+    return o === env.index;
   };
 }
 
