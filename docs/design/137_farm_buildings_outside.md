@@ -203,3 +203,21 @@ with its stable. Look only, never sampled (ADR 0002).
   courses showing under its snow, caps on the ledges, a snow yard with hen tracks. Review
   images: `build/review/f2b-coop-big-3x.png` and `f2b-coop-big-winter-3x.png`
   (`python3 objects/coop-review.py f2b --tiers`).
+
+- **F2r (2026-12-17): independent review and fixes (Opus).** A fresh reviewer ranked the F2b
+  misses: (1) the grey shingle roof read cold beside the thatch, (2) the lean-to roof read as a
+  fence at 3x and its egg flaps were hard to read at 1x, (3) the finial's stacked rungs read as
+  a ladder, (4) the tuck where the main eave, lean-to and flashing meet was busy, (5) the winter
+  lumps were too pale to read (the winter snow ramp is compressed: only steps 0 to 2 read as
+  shade), (6) the orange newer shingles, (7) the repeated plinth stones under the ramp.
+  `art-source/objects/coop-big-review-fix.py` loads the F2b PNGs (kept as
+  `build/coop-big-f2b.png` and `coop-big-winter-f2b.png`) and writes both PNGs; the winter is
+  rebuilt from the fixed summer with the shape pass's snow. Fixed 1 to 6: the light and mid
+  shingles moved to the bark ramp's warm oak at the same value, about a quarter kept silver as
+  weathered ones; the finial one turned shape (spike, bulb, neck, collar); a plain lead flashing
+  with a shadow on the shingles; the lean-to's course lines as shade with a few dark ticks, no
+  light courses inside the plane; the egg flaps lit board faces in a dark frame with a dark
+  iron strap and a turn button; fewer, rounder winter lumps with a blue grey underside and cast
+  shadow; the newer shingles a step lighter, not orange. Left for the hand draw round: the
+  plinth stones under the ramp, the lean-to roof's stepped top edge (still a little fence like
+  at 3x). Review images: `build/review/f2r-coop-big-3x.png` and `f2r-coop-big-winter-3x.png`.
