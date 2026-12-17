@@ -229,3 +229,28 @@ floors (ruling 2)".
   open. Called from `advanceBuild`'s caller (`sleep.ts`), the debug tier steps, the multiplayer
   state patches (tier, marriage and nursery raises) and on load, so an old save already at tier 3
   gets them once. Casks the player picks up are not put back. Tests: `tests/cellar-casks.test.ts`.
+
+## Built-in windows (added 2026-12-17)
+
+Owner rulings 2026-12-17: the start window could be picked up, which it should not be; tier 0
+with one window is fine, but tiers 1 and 2 need more, and at tier 2 the tier 0 window
+(column 34) lands between the stairs. "Built into the wall. As Stardew, we should be able to
+decorate them though." One window per room's top wall, two in wide rooms. Decorating means
+swapping the window's style.
+
+- **Spots** (x, the face's bottom row, current frame; `HOUSE_WINDOWS` in
+  `src/core/house-windows.ts`): hall A (34, 29) at tiers 0 and 1, moved to (30, 29) from tier 2,
+  where 34 is the stair gap, and drawn 8 px right so it is centred on the two tile wall piece
+  there (owner 2026-12-17; its lintel is drawn moved with it, over plain cells); kitchen K at (26, 27) from tier 1, in the gap between the stove and the second counter, in
+  the post's place on that wall (owner 2026-12-17; the first draft had 29 at tier 1 and 22 from
+  tier 2, because the counters cover the bottom of the face at 23 to 28); bedroom B (45, 27) from tier 1; upstairs U1 (24, 15), U2 (31, 15), U3 (44, 15),
+  U4 (49, 15) from tier 2. Tier 3 has the tier 2 picture.
+- **Built in:** a window is part of the house picture. The face gets the window lintel strip
+  in that window's own wall only (the per column `HOUSE_STRIPS` entry at 34 goes), and the glass
+  is drawn at the spot with the same picture as the human cottage window, with the same day
+  patch on the floor. It is not furniture, so it cannot be picked up.
+- **Swapping the style:** a bought window (any furniture of kind window) hung on a built-in
+  spot replaces its look; picking it up shows the plain built-in window again. No other wall
+  piece hangs on a built-in spot. Bought windows still hang anywhere else on the wall.
+- **Start set:** no window slot any more. Old saves keep the start window they have as
+  furniture; at (34, 29) at tiers 0 and 1 it sits on spot A, so it reads as a swapped style.

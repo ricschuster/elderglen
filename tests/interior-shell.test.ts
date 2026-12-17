@@ -34,7 +34,9 @@ describe("interior shell picker (note 133 I1e)", () => {
       overlays: [],
     });
     expect(base(ROOM, 3, 3)).toMatch(/^face-plain-[01]-2$/);
-    expect(base(ROOM, 3, 0)).toBeUndefined();
+    // the blank row above the wall is margin: void, not a hole (corner holes, 2026-12-17)
+    expect(base(ROOM, 3, 0)).toBe("void");
+    expect(base(gridFromRows(["...", "...", "..W"]), 0, 0)).toBeUndefined();
   });
 
   it("rounds the outer corners and caps the side and bottom walls", () => {

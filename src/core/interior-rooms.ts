@@ -3,6 +3,7 @@ import { floorSource, coveringKey } from "./coverings";
 import {
   faceRow,
   gridFromRows,
+  nearRoom,
   NO_RIM,
   RIM,
   TS,
@@ -685,6 +686,9 @@ export function composeRooms(
             else ins[p] = 1;
           }
       } else if (c === "W") fill(rimable, x, y);
+      // a blank map cell beside a room takes the rim too, so the outline runs on up a side wall
+      // the map leaves short beside a face (the wall top corner holes, 2026-12-17)
+      else if (nearRoom(g, x, y)) fill(rimable, x, y);
     }
   // the rounded looks round their room corners; passages join them square
   for (const l of looks) {
@@ -866,7 +870,8 @@ export function composeRooms(
   const cache = new Map<number, RoomCellArt | null>();
   const pickCell = (x: number, y: number): RoomCellArt | null => {
     const c = cellAt(x, y);
-    if (c === ".") return null;
+    // a blank map cell beside a room is margin, drawn by the rule like a wall (else a black notch)
+    if (c === "." && !nearRoom(g, x, y)) return null;
     const i = y * w + x;
     const cls = classes(x, y);
     const hasRim = cls.some((v) => v !== NO_RIM);

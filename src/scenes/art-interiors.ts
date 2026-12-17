@@ -10,7 +10,14 @@ import {
   type RoomsPlan,
   type RoomsShell,
 } from "../core/interior-rooms";
-import { composeShell, NO_RIM, TS, type Shell } from "../core/interior-shell";
+import {
+  composeShell,
+  defaultStrip,
+  NO_RIM,
+  TS,
+  type Shell,
+} from "../core/interior-shell";
+import { houseWindowFace, houseWindows } from "../core/house-windows";
 import { GROUND_LAYER, layerBase, type TiledLayer } from "../core/map";
 import { stampPlaceholder, type MapArtEnv, type MapArtPass } from "./mapart";
 import { TILES_KEY } from "./placeholder-textures";
@@ -88,14 +95,42 @@ const VOID_CLASS = 5;
 /** One shell per drawn map: every layer of a draw shares the same `layers` list. */
 const shells = new WeakMap<readonly TiledLayer[], Shell>();
 
+/**
+ * Whether the layer being painted draws a cell: the topmost ground layer holding it, and for
+ * a blank map cell the topmost layer holding a cell beside it, so the margin and rim the
+ * pickers give blank cells beside a room are drawn, inside that layer's canvas (the wall top
+ * corner holes, 2026-12-17).
+ */
+function ownsCell(
+  env: MapArtEnv,
+  shell: Shell,
+): (x: number, y: number) => boolean {
+  const { width, height } = env;
+  const owner = (x: number, y: number) =>
+    x < 0 || y < 0 || x >= width || y >= height
+      ? -1
+      : (shell.owner[y * width + x] ?? -1);
+  return (x, y) => {
+    let o = owner(x, y);
+    if (o < 0)
+      for (let dy = -1; dy <= 1; dy++)
+        for (let dx = -1; dx <= 1; dx++) o = Math.max(o, owner(x + dx, y + dy));
+    return o === env.index;
+  };
+}
+
 function paintHouse(env: MapArtEnv, set: string): void {
   const { ctx, scene, layer } = env;
   const base = layerBase(layer.name);
   // Collision grids are not pictures.
   if (base === "collision") return;
+  const windows = houseWindows(env.mapId, env.houseTier ?? 0);
   let shell = shells.get(env.layers);
   if (!shell) {
-    shell = composeShell(env.json, env.layers);
+    // A built-in window's wall gets the window lintel strip (note 135, built-in windows).
+    shell = composeShell(env.json, env.layers, (x, y) =>
+      houseWindowFace(windows, x, y) ? "window" : defaultStrip(x),
+    );
     shells.set(env.layers, shell);
   }
   if (layer.name.startsWith("fixtures")) {
@@ -120,8 +155,7 @@ function paintHouse(env: MapArtEnv, set: string): void {
       : undefined;
   };
   const rim = img("rim")!;
-  const mine = (x: number, y: number) =>
-    shell.owner[y * env.width + x] === env.index;
+  const mine = ownsCell(env, shell);
   for (let y = 0; y < env.height; y++)
     for (let x = 0; x < env.width; x++) {
       if (!mine(x, y)) continue;
@@ -159,24 +193,49 @@ function paintHouse(env: MapArtEnv, set: string): void {
         ctx.globalAlpha = 1;
       }
     }
+  // A built-in window moved off the grid: the strip's lintel (pixel rows 14 to 19) and sill
+  // (row 38), the only rows where it differs from a plain strip, moved with it.
+  const strip = (r: number) => img(`face-window-${r}`);
+  for (const w of windows) {
+    if (!w.dx || !mine(w.x, w.y)) continue;
+    for (const ry of [14, 15, 16, 17, 18, 19, 38]) {
+      const pic = strip(ry >> 4);
+      if (pic)
+        ctx.drawImage(
+          pic,
+          1,
+          ry % TS,
+          TS - 2,
+          1,
+          w.x * TS + 1 + w.dx,
+          (w.y - 2) * TS + ry,
+          TS - 2,
+          1,
+        );
+    }
+  }
   // Worn hollows: inside the door (I1c key frame).
   const wear = img("wear");
   if (wear) {
     for (const e of shell.entries)
       if (mine(e.x, e.y)) ctx.drawImage(wear, e.x * TS, e.y * TS);
   }
-  // Built-in fixtures with art: the set's picture standing on the cell's foot.
+  // Built-in fixtures with art: the set's picture standing on the cell's foot. It is drawn by
+  // the topmost layer holding any cell it covers, so a later tier's wall layer cannot paint over
+  // its top (the tier 2 kitchen: the face rows are ground-t2, the counters' floor ground-t1).
   for (const f of shell.fixtures) {
     const art = FIXTURE_ART[f.name];
-    const pic = art && mine(f.x, f.y) ? img(art) : undefined;
-    if (pic)
-      ctx.drawImage(
-        pic,
-        f.x * TS,
-        (f.y + (FIXTURE_ROWS[f.name] ?? 1)) * TS -
-          (pic as HTMLImageElement).height -
-          (HUNG_LIFT[f.name] ?? 0),
-      );
+    const pic = art ? img(art) : undefined;
+    if (!pic) continue;
+    const bottom =
+      (f.y + (FIXTURE_ROWS[f.name] ?? 1)) * TS - (HUNG_LIFT[f.name] ?? 0);
+    const top = bottom - (pic as HTMLImageElement).height;
+    let owner = -1;
+    for (let y = Math.floor(top / TS); y <= Math.floor((bottom - 1) / TS); y++)
+      for (let x = f.x; x < f.x + f.w; x++)
+        if (x >= 0 && y >= 0 && x < env.width && y < env.height)
+          owner = Math.max(owner, shell.owner[y * env.width + x] ?? -1);
+    if (owner === env.index) ctx.drawImage(pic, f.x * TS, top);
   }
 }
 
@@ -254,8 +313,7 @@ function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
     return;
   }
   const rim = img("rim")!;
-  const mine = (x: number, y: number) =>
-    shell.owner[y * env.width + x] === env.index;
+  const mine = ownsCell(env, shell);
   for (let y = 0; y < env.height; y++)
     for (let x = 0; x < env.width; x++) {
       if (!mine(x, y)) continue;
