@@ -378,3 +378,32 @@ with its stable. Look only, never sampled (ADR 0002).
   the apex), a blue grey valley line, caps on the plinth ledge, the sill and the slit heads.
   Review images: `art-source/build/review/f2bb-barn-3x.png` and `f2bb-barn-winter-3x.png`
   (`python3 objects/coop-review.py f2bb --barn`).
+
+- **F2br (2026-12-17): base barn review and fixes (Opus).** A fresh reviewer ranked the F2bb
+  misses: (1) the main thatch's embossed field left dark blotches and vertical smears that read
+  as rot, not as the cottage's calm thatch, (2) the winter lumps were small arcs that read as
+  cartoon smiles on a flat, banded near white blanket, (3) the cross gable's ridge had bark rungs
+  and read as a ladder, (4) the main ridge was a plain band with a dashed skirt, (5) the mirrored
+  door braces met at the meeting stiles and read as chevrons, with the latch bar crossing them,
+  (6) the gable verge ends hung over the main eave lip into the wall plate (x 31 and 81, rows 80
+  to 83), (7) the hip outlines jittered, (8) the gable planes keep some of the blotchy field,
+  (9) checker pixels in the limewash bays, (10) the vent slits and window still as seeded.
+  `art-source/objects/barn-review-fix.py` loads the F2bb PNGs (kept as `build/barn-f2bb.png`
+  and `barn-winter-f2bb.png`), takes the roof masks from the shape pass run on the seed in
+  memory, and writes both PNGs; the winter is rebuilt from the fixed summer with the shape
+  pass's snow. Fixed 1 to 7: the main thatch a flat value per band (lit under the ridge, darker
+  toward the eave) whose edges break into straw fingers from a hand list, a step darker into the
+  right hip, straw streaks one by one from a hand list, the hips flat (left lit, right shade);
+  the hip outlines step evenly, with the few proud straw ends kept; spars between the ridge
+  liggers and a skirt of points with shade under each point, as the cottage's ridge; the gable
+  ridge a plain rounded roll, lit left and shaded right; the verge ends tucked onto the lip,
+  the wall plate restored under them; the braces stop a plank short of the meeting stiles and
+  the latch bar sits on the middle ledge; winter: a calm blanket with a lit crest above the
+  ragged edge and a soft turn into the right hip, four rounder lumps (lit crest, blue grey
+  underside, cast shadow down right), the ridge points showing through. Size, anchor,
+  footprint, door, door tile, palette and the room for the big and deluxe tiers unchanged; no
+  dither, noise or generated streaks. Left for the hand draw round: the gable planes' blotches
+  (8), the limewash checker (9), the vent slits and window (10), the band edges of the main
+  thatch (they still read a little as courses at 3x), and the door braces, which read as a
+  mirrored pair and could be drawn by hand. Review images: `build/review/f2br-barn-3x.png` and
+  `f2br-barn-winter-3x.png` (`python3 objects/coop-review.py f2br --barn`).
