@@ -3684,3 +3684,34 @@ Hand draw round status: complete for the hall pieces. Pits, holes, beams, planks
 and the chequer marks are all by hand; no stamp repeats noticeably in the hall, the Hearth room or the Larder at 1x or 3x. The only
 repetition left is of kind, not of stamp: the two chequers (Must 1) and the group of Hearth room slots (Should 5). Once Must 1 is
 done and the room is looked at again, it is ready for the owner's look.
+
+### Built: V6r11 (2026-12-16)
+
+The V6r10 fixes. `art-source/interiors/kingdom/hand_v6r11.py` is a one-shot (refuses a second run once `ruin/bh-q.png` exists): explicit
+spans, rectangles and polylines and pixel rows, no random, existing palette only. It writes `marks-v6r11.json` (2650 floor marks) and 5 new
+PNGs in `ruin/`. `keyframe_hall_ruined.py` now reads `marks-v6r11.json` instead of `marks-v6r9.json` (the V6r9 Larder chequer marks are no
+longer read; the file stays). `hall.json`, game code and the restored frame are untouched. Review images (not committed):
+`v6r11-hall-ruined-3x.png`, `v6r11-hall-ruined-dusk-3x.png`, `v6r11-hall-mixed-3x.png`, `v6r11-ruin-set-8x.png`. Median grey: ruined day 100,
+dusk 68, mixed 100, restored 149 (unchanged).
+
+Done:
+1. **Must, Larder floor as slate:** the restored slate pattern (irregular flags on joints, the `floor-hall-slate` tile) now runs through the
+   ruin dim instead of being flattened (`FLOORMAP` and `SLATE_LEVEL` in `keyframe_hall_ruined.py`). 21 flags each get their own grey (hall
+   stone wool 2 for 14, lit wool 3 for 7), the joints dim to a dirty brown with thin dark gaps, so ruined and restored are the same floor. By
+   hand: 5 cracks across flags (one with a branch), 2 flags with a missing corner (bare dark with a dim ring), 1 sunk flag (stepped down, dark
+   rim), and grime in the joints near the walls (10 rectangles). The chequer and the 9 by 10 joint grid are gone. Mean floor grey, ruined day
+   (floor tiles, my mask): Larder 85.4, hall 88.5 (the V6r9 report used a slightly different mask: Larder 86.9, hall 89.1). Dusk: Larder 58.9,
+   hall 60.6, so it does not glow. A cooler grey (stone 2) read green olive in the hall light and was dropped: the palette has no cooler
+   neutral, so the slate is only cooler by its dirty brown joints and the lit flags.
+2. **Mixed frame:** the Larder is restored there (slate), the ruined rooms are unchanged, and the ruined Larder is slate, so the room goes from
+   slate to slate whichever way it is restored.
+3. **The Last Seat chequer:** 5 checks sunk to bare joint (dark core, dim ring), 2 cracks across checks, and `rubble-j` fallen stone on one more
+   check (802, 238).
+4. **Shelf pits:** `bh-b` and `bh-i` replaced by two plank gaps, `bh-q` (27 px) and `bh-r` (18 px, slanted); the round pits left are the three
+   with a pale rim and the small `bh-d`.
+5. **Hearth room slots:** `bh-m` replaced by the long `bh-s` (40 px), `bh-n` by the slanted `bh-t`, and `bh-g` turned 90 degrees (`bh-g-t`).
+- **Already done:** the mixed door seams use `rubble-e` and `rubble-i` (not `rubble-a`) since V6r4.
+- **Leftovers (Could):** varied `flag-gap` and `tile-lift` lengths, longer vines, one drape torn short, a nail on one short beam, one pale
+  rim stone off the left roof breach.
+- **Weakest:** the lit flags are a few large pale blocks, brighter than the hall's flags, and the dark joint gaps are fainter than in the
+  restored room because the mean grey had to stay near the hall's.
