@@ -32,12 +32,17 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
    (F1) built 2026-12-07b.** **Farm home settled 2026-12-12:** the cottage as Oriel's house,
    two floors on one map (note 85), inside follows the outside (note 41 rulings); its
    interior art waits for the furniture talk.
-5b. **Interiors next (owner, 2026-12-13c), in this order:** (1) the farm house inside: the
-    shell art (cob walls, beams, flagstone floor, hearth; note 41 ruling 3, note 85 plan) and how
-    wallpaper and flooring sit on it; (2) the village interiors on the shared shells (note 58),
-    by people style, from the checked layouts (note 86); (3) the furniture stands drawn as part of
-    each shop's interior. Note 133 (2026-12-13): 3 row top walls, wallpaper covers the whole
-    wall, warm near-black outside. Farm house done (notes 133 to 135). Village interiors: note 136, V0 to V3 and H1 to H5 built and approved 2026-12-14b to d (detail in the note and `PRIORITIES_ARCHIVE.md`). Brimmer houses built and approved 2026-12-14e to 15d (archive); left the owner's look in the houses. **V4 healer (elf) and V5 library (dwarf):** in game 2026-12-15f; left the owner's look in game (`v4e-healer-game.png`, `v5e-library-game.png`). **L1 built-in lamp light:** built 2026-12-15e. **V6 kingdom stone (2026-12-16):** Outpost post room and steward's rooms key frames approved, both in game 2026-12-16b (V6k1 to V6m); left the owner's look in game (`v6k2-outpost-game.png`, `v6l-steward-game.png`); **Hall (2026-12-16d):** T plan map built (V6o1); restored (V6q) and ruined (V6r) key frames approved; **in game 2026-12-17 (V6s1 to V6s3):** baked region pictures per room state, collision per state, wash and plaque marks; owner's look passed 2026-12-17c. Wall top corner holes fixed and farm house windows built in (note 135 addendum) 2026-12-17c; left the owner's look at the windows.
+5b. **Interiors (owner, 2026-12-13c):** the farm house (notes 133 to 135) and all twelve Hearthwell
+    interiors plus the hall (note 136, V0 to V6) built and approved; house windows built in and
+    approved 2026-12-17c. Left the owner's looks in game (Brimmer houses, healer, library, Outpost,
+    steward). Detail in `PRIORITIES_ARCHIVE.md`.
+5c. **The other buildings (owner, 2026-12-17d), outsides first, interiors later.** None has new art
+    yet; each needs a design note first (note 126 covered the village only). Order: (1) **farm
+    building outsides:** barn, coop, greenhouse, guest cabin (note 110); (2) **other outsides:**
+    fisher's hut, forest farmstead, beach elf house, Mountain forge hut, hermit's tower, mine room
+    entrance, quarry tent; (3) **interiors later**, by note 133 sets: human cottage (cabin, fisher,
+    farmstead), elf (elf house), dwarf (forge), wizard (tower, new set), small sets (barn, coop,
+    greenhouse, mine room, quarry tent).
 6. **Item icons by the new drawing rules (note 115).** Icons, machines, decor, fruit trees,
    young stages and all five furniture sets done and approved by 2026-12-13 (detail in
    `PRIORITIES_ARCHIVE.md`). Left: the owner's look at the in-game young trees; fruit tree sway;
@@ -46,7 +51,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
 7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
    map float arrays.
 8. **Night lights look: built 2026-12-12** (note 129, approved). **Night indoors build, outdoor curve retune, rain colours, mine light per band built 2026-12-12h** (note 131, rulings 10 to 12). Left: the owner's look in game, indoor look with the cottage art, window and lamp night pictures, dirty-flag light map redraw, guests lighting fires, the castle sub-band light.
-Next: the owner's look at the house windows (handoff 2026-12-17c); creatures and ponds (item 6) after. Owner's looks waiting: night out and indoors, rain, mines (2026-12-12h). The season polish is parked in `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
+Next: item 5c F1, the base coop key frame (note 137 settled, F0 references taken 2026-12-17d); creatures and ponds (item 6) after 5c. Owner's looks waiting: night out and indoors, rain, mines (2026-12-12h). The season polish is parked in `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
 
