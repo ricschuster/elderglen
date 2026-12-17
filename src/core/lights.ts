@@ -2,6 +2,7 @@ import { isFarmMap } from "./farmtypes";
 import { canStand, furnitureById, glowTile, isHearth } from "./furniture";
 import { isHouseMap } from "./house";
 import { lampBuiltins, roomsOf } from "./interior-rooms";
+import { HALL_ART_MAP, hallLamps, hallRegionStates } from "./hall-art";
 import type { Outcome } from "./actions";
 import { isClear } from "./actions";
 import type { FarmMap } from "./map";
@@ -140,6 +141,11 @@ export interface Glow {
   worn?: boolean;
 }
 
+/** The hall's lamp is the kingdom set's `lamp` (`interior-rooms.json` lamps), 16 by 24. */
+const HALL_LAMP_FURNITURE = "dwarf-wall-lamp";
+const HALL_LAMP_RADIUS = 2;
+const HALL_LAMP_HEIGHT = 24;
+
 /**
  * The light layer of a map: every placed light on it, plus the glow of the
  * worn ring around the player at `at`. Only lights that burn now are in it. The scene draws these.
@@ -178,6 +184,21 @@ export function lightLayer(
         radius: l.radius,
         onlyAtNight: true,
       });
+  if (darkOutdoors && mapId === HALL_ART_MAP) {
+    // The hall's built-in lamps (the kingdom set's wall lamp) burn in restored regions only (note 136 V6s1).
+    const states = hallRegionStates(
+      new Set(g.hall.completedRooms.map((r) => r.id)),
+    );
+    const radius =
+      furnitureById(HALL_LAMP_FURNITURE)?.light ?? HALL_LAMP_RADIUS;
+    for (const l of hallLamps(states))
+      out.push({
+        x: l.x / 16,
+        y: (l.y + HALL_LAMP_HEIGHT) / 16 - 1,
+        radius,
+        onlyAtNight: true,
+      });
+  }
   const ring = g.equipment.lightRadius();
   if (at && ring > 0)
     out.push({

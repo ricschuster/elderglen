@@ -1,7 +1,4 @@
 {
   "cell": [128, 224],
-  "names": [
-    "int-hall-hearth-restored",
-    "int-hall-hearth-ruined"
-  ]
+  "names": ["int-hall-hearth-restored", "int-hall-hearth-ruined"]
 }
