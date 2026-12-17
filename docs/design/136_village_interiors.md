@@ -3715,3 +3715,41 @@ Done:
   rim stone off the left roof breach.
 - **Weakest:** the lit flags are a few large pale blocks, brighter than the hall's flags, and the dark joint gaps are fainter than in the
   restored room because the mean grey had to stay near the hall's.
+
+### Review: V6r12 (2026-12-16)
+
+Verdict: no Must. The ruined hall key frame is ready for the owner's look. Judged on `v6r11-hall-ruined-3x.png`,
+`v6r11-hall-ruined-dusk-3x.png` and `v6r11-hall-mixed-3x.png` against `v6r9-*` and `v6q13-hall-3x.png`, with the whole frame at 1x and 3x
+crops of the Larder (day, dusk, mixed, beside the restored one), the Last Seat, the Shelf and the Hearth room.
+
+V6r10 items: 1 met (the Larder floor is irregular slate, flags of several sizes with faint joints, no square grid, no chequer); 2 met (the
+mixed frame goes from slate to slate; the restored room is bluer and cleaner but the same kind of floor); 3 met in part (five checks are
+sunk, two cracked, one rubble heap, but see Should 2); 4 met (the Shelf now has two plank gaps among the pits, no row of identical ovals);
+5 met (the Hearth room slots now differ in length and angle, one turned, one slanted, one long); 6 to 8 still Could, listed as leftovers.
+
+The Larder against The Last Seat: distinct. The Last Seat is a hard grid of brown squares with dark joints; the Larder is a soft grey
+slate with rounded flags and only pale dashed joints. They no longer read as one pattern at 1x or 3x. Against the restored Larder it is
+the same floor: the same flag shapes and the same joint layout, dulled to the hall's grey and cracked. Dusk is neutral, no glow.
+
+The 7 lit flags at 1x: they show, but they do not clash. They read as worn, pale patches (three at the left edge and the centre, one
+near the barrels) in a floor that is otherwise a flat grey, a little like light on stone. They are lighter than the hall flags and a
+touch flat in shape, so they are the one thing in the room that looks drawn rather than worn. Not a Must. Because the Larder is the
+room restored next, a lit patch that goes bright once restored is no loss.
+
+Should:
+1. **Lit flags:** pull the two largest (left edge by the door seam, and the one left of the barrels) down one wool step, or break each
+   with one crack and a chipped corner, so they read as worn flags and not as pale blocks. The other five are fine.
+2. **Last Seat sunk checks:** the five sunk checks are tidy dark squares with a thin ring and read as a pattern of dark tiles, not
+   as holes. Take one corner off two of them (a missing chip into the neighbouring check) and give one a pale lip, so they look broken.
+3. **Larder joints:** the dark joints are fainter than the restored room's, as the fixer says. Add three or four short dark joint runs
+   where flags break (by hand), no more, so the slate is still visible after the mean grey is kept.
+
+Could:
+4. The leftovers from V6r10 Could 6 to 8: varied `flag-gap` and `tile-lift` lengths, longer vines, one drape torn short, a nail on one
+   short beam, one pale rim stone off the left roof breach.
+5. The Larder hole at the top (bare gravel patch under the left wall) sits the same dark ring as the hall holes; fine, but one
+   plank edge across it would tie it to the Hearth room.
+6. The Shelf and Hearth room are close in value and joint colour; a slightly darker board line in the Shelf would tell them apart.
+
+Hand draw round status: complete. Nothing new clashes at 1x. The Last Seat chequer is still the most regular floor in the frame, which
+is right for a different floor kind, but see Should 2.
