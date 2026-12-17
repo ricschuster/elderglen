@@ -488,3 +488,14 @@ with its stable. Look only, never sampled (ADR 0002).
   point for F6 or a later art step: the closed picture shows no slide, so closed and open differ
   mainly by the raised board and the lit straw; a closed picture with the slide down over the
   arch would make the swap read more clearly.
+
+- **F2ch2 (2026-12-17): closed coop hatches (Sonnet).** Ruling 5. `art-source/objects/coop-hatch-closed.py`
+  reads the six closed coop pictures at commit 6b7918fc (before any hatch work) and rewrites
+  them: the slide is down over the whole opening, the same oak board as the raised one in the
+  open pictures (lit top edge, board joint, peg handle, dark underside line at the sill) between
+  guide rails on the wall outside the jambs, no dark hole showing; the frame and the cleated ramp
+  are unchanged. Winter: a little snow on the slide's top edge. Hand placed pixels only. The open
+  pictures are byte identical (do not rerun `coop-hatch-open.py` after this: it reads HEAD, so
+  set its `REV` to 6b7918fc first). Review: `python3 objects/coop-review.py f2ch2 --tiers3` and
+  `--tiers3 --open`; closed shows a solid oak board, open shows the dark arch with lit straw and
+  the raised slide, clearly different at 1x and 3x.
