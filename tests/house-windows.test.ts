@@ -57,6 +57,6 @@ describe("built-in house windows (note 135, 2026-12-17)", () => {
       );
     expect(shown()).toHaveLength(3);
     g.furniture.add("house", 45, 27, BUILT_IN_WINDOW, 0);
-    expect(shown().map((p) => p.x)).toEqual([34, 29]);
+    expect(shown().map((p) => p.x)).toEqual([34, 26]);
   });
 });

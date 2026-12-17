@@ -23,11 +23,9 @@ export const HOUSE_WINDOWS: readonly HouseWindow[] = [
   // centred on the two tile wall there (30 and 31).
   { name: "A", x: 34, y: 29, from: 0, to: 1 },
   { name: "A", x: 30, y: 29, from: 2, to: 9, dx: 8 },
-  // The kitchen: the counters cover the bottom of the face at 23 to 28, so at tier 1 (kitchen
-  // 23 to 29) the window is at its free right end, and from tier 2 (21 to 29) at its free left
-  // end, away from the hall window at 30.
-  { name: "K", x: 29, y: 27, from: 1, to: 1 },
-  { name: "K", x: 22, y: 27, from: 2, to: 9 },
+  // The kitchen: in the gap between the stove and the second counter (owner 2026-12-17); the
+  // window takes the post's place on that wall.
+  { name: "K", x: 26, y: 27, from: 1, to: 9 },
   { name: "B", x: 45, y: 27, from: 1, to: 9 },
   { name: "U1", x: 24, y: 15, from: 2, to: 9 },
   { name: "U2", x: 31, y: 15, from: 2, to: 9 },

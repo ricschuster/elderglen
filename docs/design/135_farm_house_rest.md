@@ -241,10 +241,9 @@ swapping the window's style.
 - **Spots** (x, the face's bottom row, current frame; `HOUSE_WINDOWS` in
   `src/core/house-windows.ts`): hall A (34, 29) at tiers 0 and 1, moved to (30, 29) from tier 2,
   where 34 is the stair gap, and drawn 8 px right so it is centred on the two tile wall piece
-  there (owner 2026-12-17; its lintel is drawn moved with it, over plain cells); kitchen K at (29, 27) at tier 1 and (22, 27) from tier 2 (the counters
-  cover the bottom of the face at 23 to 28, so the window cannot hang over the sink at its
-  normal height; the tier 1 kitchen runs 23 to 29, so its one free stretch is the right end;
-  from tier 2 it runs 21 to 29 and the window takes the left end, away from the hall window); bedroom B (45, 27) from tier 1; upstairs U1 (24, 15), U2 (31, 15), U3 (44, 15),
+  there (owner 2026-12-17; its lintel is drawn moved with it, over plain cells); kitchen K at (26, 27) from tier 1, in the gap between the stove and the second counter, in
+  the post's place on that wall (owner 2026-12-17; the first draft had 29 at tier 1 and 22 from
+  tier 2, because the counters cover the bottom of the face at 23 to 28); bedroom B (45, 27) from tier 1; upstairs U1 (24, 15), U2 (31, 15), U3 (44, 15),
   U4 (49, 15) from tier 2. Tier 3 has the tier 2 picture.
 - **Built in:** a window is part of the house picture. The face gets the window lintel strip
   in that window's own wall only (the per column `HOUSE_STRIPS` entry at 34 goes), and the glass
