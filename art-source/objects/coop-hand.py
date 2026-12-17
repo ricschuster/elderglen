@@ -355,6 +355,53 @@ def winter_pen(img):
             img[y, x] = 0 if ch == " " else c("lawn", WSTEP[ch])
 
 
+# F1h2: the winter pen broken up by hand. LEFTBAND: lawn steps per row from x 63 (the blue grey
+# shade along the wall side, ragged, "." skips); HOLLOWS (x, y, length, step) darker scoops in the
+# open field and TRACKS (x, y) hen prints (a small v); RAILSNOW lumps heaped on the bottom hurdle
+# rail (x, y, step), painted over bark; EDGE a few dips in the snow where it meets the hurdles.
+LEFTBAND = {75: "1221", 76: "12.", 77: "122", 78: "1221", 79: "12", 80: "1221", 81: "122", 82: "12.",
+            83: "1221", 84: "12", 85: "122", 86: "1221", 87: "12", 88: "122"}
+HOLLOWS = [(67, 74, 3, 2), (86, 74, 4, 2), (70, 83, 5, 1), (78, 83, 3, 2), (86, 80, 3, 2), (88, 82, 2, 1),
+           (66, 79, 2, 2), (71, 86, 3, 1), (80, 85, 2, 2), (85, 87, 3, 1), (68, 82, 1, 1), (90, 78, 2, 2),
+           (74, 82, 2, 2), (82, 78, 1, 1), (77, 86, 2, 2), (89, 85, 2, 1), (69, 78, 2, 1)]
+TRACKS = [(68, 80), (86, 83), (72, 84), (79, 87), (88, 77), (66, 85)]
+RAILSNOW = [(64, 89, 7), (65, 89, 7), (66, 89, 5), (73, 89, 5), (74, 89, 7), (75, 89, 7), (76, 89, 5),
+            (83, 89, 7), (84, 89, 7), (85, 89, 5), (89, 89, 5), (90, 89, 7), (91, 89, 7)]
+EDGE = [(70, 88, 1), (71, 88, 2), (81, 88, 1), (87, 88, 2), (91, 87, 2), (92, 86, 1), (92, 84, 2),
+        (92, 81, 1), (92, 78, 2), (91, 75, 2), (92, 76, 1), (68, 90, 1), (80, 90, 2)]
+# the one pixel column x 62 between the wall and the pen, y 71 to 87: floor tones by hand
+SEAM_S = "22323322323322323"   # summer: thatch steps (brown earth and straw)
+SEAM_W = "11251215122152121"   # winter: lawn steps (shade and snow)
+
+
+def winter_pen2(img):
+    for y, row in LEFTBAND.items():
+        for dx, ch in enumerate(row):
+            if ch != "." and rs(img, 63 + dx, y)[0] == "lawn":
+                img[y, 63 + dx] = c("lawn", int(ch) - 1)
+    for x0, y, n, st in HOLLOWS:
+        for x in range(x0, x0 + n):
+            if rs(img, x, y)[0] == "lawn" and rs(img, x, y)[1] >= 5:
+                img[y, x] = c("lawn", st - 1)
+    for x, y in TRACKS:
+        for dx, dy in ((0, 0), (1, 1), (2, 0)):
+            if rs(img, x + dx, y + dy) == ("lawn", 5):
+                img[y + dy, x + dx] = c("lawn", 1)
+    for x, y, st in RAILSNOW:
+        if rs(img, x, y)[0] == "bark":
+            img[y, x] = c("lawn", st)
+    for x, y, st in EDGE:
+        if rs(img, x, y)[0] == "lawn":
+            img[y, x] = c("lawn", st)
+
+
+def seam(img, winter):
+    for k, ch in enumerate(SEAM_W if winter else SEAM_S):
+        y = 71 + k
+        if img[y, 62] == 0:
+            img[y, 62] = c("lawn" if winter else "thatch", int(ch))
+
+
 def main():
     plane, lip = rf.masks()
     summer = f1r("coop.png")
@@ -366,6 +413,9 @@ def main():
     limewash(wint)
     winter(wint, plane, lip, summer)
     winter_pen(wint)
+    winter_pen2(wint)
+    seam(summer, False)
+    seam(wint, True)
     px.write_indexed(summer, os.path.join(HERE, "coop.png"))
     px.write_indexed(wint, os.path.join(HERE, "coop-winter.png"))
     print("wrote objects/coop.png and objects/coop-winter.png")

@@ -156,3 +156,6 @@ with its stable. Look only, never sampled (ADR 0002).
   (lumps, hurdle shade, hen tracks, ragged edge), brown pen earth in place of orange, shorter
   staggered left plane streaks, firmer snow lumps. Review images: `build/review/f1h-coop-3x.png`
   and `f1h-coop-winter-3x.png`.
+  F1h2: the winter pen got a ragged edge, snow lumps on the bottom rail, a blue grey shade band
+  on the wall side, hand placed hollows and hen tracks, and the one pixel seam between the wall
+  and the pen is closed with hand placed floor tones in both seasons.
