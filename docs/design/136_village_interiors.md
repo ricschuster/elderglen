@@ -3502,3 +3502,35 @@ corner, thin streaks along wall feet, none on the aisle), **cracks** 60 polyline
 **36 dry leaf flecks** in the two shaft pools and under the holes. No marks on scrolls (floor tiles only).
 - **Weakest left:** the thin wall foot drifts merge into the wall foot shadow and barely read; the stains under rubble are hidden;
   the hand draw round still owns the piece textures (rubble, pits, vines, chequer, plank grain, ash, cobwebs, wall gaps).
+
+### Built: V6r7 (2026-12-16)
+
+The hand draw round on the ruined hall pieces. `art-source/interiors/kingdom/hand_v6r7.py` is a one-shot (refuses a second run by
+hashing the 17 V6r6 pieces it reads and by checking that no V6r7 piece exists): pixel rows with one glyph per palette step, explicit
+dash, split and pixel lists, no loops that generate texture (the only loops remove the old repeated grain streaks before the hand
+grain is placed), no random, existing palette only. New PNGs sit next to the old ones in `ruin/`; the old rubble, board gap, hole,
+vine, weed, wall gap and cobweb pieces stay as files but the frame no longer uses them. `keyframe_hall_ruined.py` assigns the new
+pieces by hand per placement (dictionaries keyed by position). `hall.json`, game code and the restored frame are untouched. Review
+images (not committed): `v6r7-hall-ruined-3x.png`, `v6r7-hall-ruined-dusk-3x.png`, `v6r7-hall-mixed-3x.png`, `v6r7-ruin-set-8x.png`.
+Median grey: ruined day 100, dusk 68, mixed 100, restored 149 (unchanged).
+
+Counts per kind (pieces drawn, then placements):
+1. **Rubble heaps:** 7 new heaps (`rubble-d` to `-j`, 9 to 25 px wide, each with its own stones, a lit top, a contact shadow and loose
+   chips) plus the one big `rubble-c`; 42 placements assigned by hand (the old `rubble-a` and `-b` are no longer used).
+2. **Pits:** 12 broken-board pits (`bh-a` to `-l`, 16 placements in the Hearth room and Shelf), 3 broken-flag holes (`hp-a` to `-c`,
+   4 placements), 1 long hole (`hl-a`), 4 missing chequer tiles (`tg-a` to `-d`, one per placement). Ragged edges, splinters, a lit far lip.
+3. **Vines and grass:** 6 wall vine runs (`vw-a` to `-f`, 15 placements) and 4 corner vines (`vc-a` to `-d`, 5 placements), still
+   coloured per placement (dark, dry, half dry, mirrored) at compose time; 5 new grass tufts (`weed-c` to `-g`), with `weed-a`, `-b`
+   and `-tall` kept, over 34 placements.
+4. **Wall gaps:** 5 gaps (`wg-a` to `-e`), each its own outline; the spill under each is its own heap from item 1.
+5. **Table wreck:** `table-wreck-r7`, the repeated grain streaks removed and 665 grain, knot, split and chip pixels placed by hand on
+   the four slabs (the two halves no longer share rows).
+6. **Last Seat chequer:** `marks-v6r7.json`, 346 pixels: 11 chipped corners, 5 cracked tiles, grime runs along 25 joints, plus the four
+   different tile pits from item 2.
+7. **Hearths:** `hearth-cold-r7` and `hearth-wide-cold-r7`, 338 hand shaped ash and soot pixels, a left spill on the narrow hearth and a
+   central heap with a toppled stone on the wide one, soot streaks on the hoods that differ.
+8. **Cobwebs:** 4 webs (`cw-a` to `-d`, different span and sag, `-d` torn), 14 placements, right corners mirrored.
+- **Other stamps, not done (leftovers):** `flag-gap` (6 placements, one shape), `tile-lift` (5), `plank-a/-b/-c`, `debris-beam` (7),
+  `crack-wall`, and the `rubble-a`, `dust-a`, `crack-b` pieces the mixed-frame seams still use for the restored rooms.
+- **Weakest:** the long hole reads as a plain dark oval at 1x, the new vines are close to each other at 1x, and the hearth soot is
+  faint under the dim.

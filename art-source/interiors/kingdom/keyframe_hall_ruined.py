@@ -1,4 +1,4 @@
-"""V6r6 (note 136, ruined hall key frame on the T plan): the village hall RUINED (V6r1 seed, V6r2 shape pass `hand_v6r2.py`, V6r4 review fixes `hand_v6r4.py`, V6r6 fixes and floor marks `hand_v6r6.py`, `marks-v6r6.json`).
+"""V6r7 (note 136, ruined hall key frame on the T plan): the village hall RUINED (V6r1 seed, V6r2 shape pass `hand_v6r2.py`, V6r4 review fixes `hand_v6r4.py`, V6r7 fixes and floor marks `hand_v6r7.py`, `marks-v6r7.json`).
 
     python3 art-source/interiors/kingdom/keyframe_hall_ruined.py
 
@@ -7,8 +7,8 @@ frozen ruin pieces (`seed_ruin.py`, `ruin/`). The ruin is split into regions: th
 Hearth room, The Last Seat, Water bay, Guests' Board bay) and "shared" (the great hall, the hearth bay, the entry hall and
 the room passages). A set of ruined regions chooses what is ruined; the rest is the restored frame, pasted by region, so a
 mixed frame shows the seams. Ruin is art on the floor only; `hall.json` collision is unchanged. Scrolls stay lit.
-Writes `art-source/build/review/v6r6-hall-ruined-3x.png`, `v6r6-hall-ruined-dusk-3x.png`, `v6r6-hall-mixed-3x.png`
-and `v6r6-ruin-set-8x.png` (not committed). The map is not changed.
+Writes `art-source/build/review/v6r7-hall-ruined-3x.png`, `v6r7-hall-ruined-dusk-3x.png`, `v6r7-hall-mixed-3x.png`
+and `v6r7-ruin-set-8x.png` (not committed). The map is not changed.
 """
 import importlib.util
 import os
@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import keyframe_hall as kh  # noqa: E402
+import hand_v6r6 as hv6  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("hseed_ruin", os.path.join(HERE, "seed_ruin.py"))
 sr = importlib.util.module_from_spec(_spec)
@@ -115,7 +116,7 @@ def tint(out, pal, regions, dusk):
 
 
 # the Long Table's wreckage: name, x, y (the footprint is x 224..640, y 160..224)
-TABLE = [("table-wreck", 212, 164)]  # one hand drawn picture of the collapsed Long Table (footprint x 224..640, y 176..208)
+TABLE = [("table-wreck-r7", 212, 164)]  # one hand drawn picture of the collapsed Long Table (footprint x 224..640, y 176..208)
 # flat things on the floor (drawn before the standing pieces)
 FLAT = [
     # shared: great hall, bay, entry hall (the centre aisle x 400 to 464 stays clear below y 280)
@@ -183,7 +184,7 @@ KEEP = {"kingdom/crates-c": "crates-c-ruin", "herb-stall": "herb-stall-ruin", "l
         "kingdom/crock-shelf-b": None, "brimmer/cask-stack": None, "kingdom/sack-stack": None,
         "reward-forager": "reward-forager-ruin", "reward-hearth": "reward-hearth-ruin", "reward-larder": "reward-larder-ruin",
         "reward-seat": "reward-seat-ruin", "reward-water": "reward-water-ruin", "reward-guests": "reward-guests-ruin",
-        "dwarf/hearth-wide-lit": "hearth-wide-cold", "dwarf/hearth-lit": "hearth-cold", "high-seat": "high-seat-ruin"}
+        "dwarf/hearth-wide-lit": "hearth-wide-cold-r7", "dwarf/hearth-lit": "hearth-cold-r7", "high-seat": "high-seat-ruin"}
 # V6r2: floor damage by room, missing flags, debris clusters (flat, drawn with the flat pieces)
 FLAT += [
     # Hearth room (wood): missing boards
@@ -207,8 +208,8 @@ STAND += [("rubble-a", 519, 102), ("rubble-a", 186, 344), ("rubble-b", 616, 346)
           ("rubble-a", 700, 276), ("rubble-b", 104, 120), ("rubble-a", 60, 276), ("rubble-a", 780, 276), ("rubble-b", 748, 122),
           ("rubble-a", 840, 122), ("rubble-a", 160, 346), ("rubble-a", 292, 346), ("rubble-a", 580, 346), ("rubble-b", 700, 346),
           ("rubble-a", 290, 470), ("rubble-a", 706, 470), ("rubble-b", 20, 122)]
-# V6r6: the procedural floor texture is gone (wall foot drift band, the repeated crack stroke, the round craters, the dust blobs);
-# the floors carry the hand placed marks in `marks-v6r6.json` instead
+# V6r7: the procedural floor texture is gone (wall foot drift band, the repeated crack stroke, the round craters, the dust blobs);
+# the floors carry the hand placed marks in `marks-v6r7.json` instead
 FLAT = [f for f in FLAT if f[0] not in ("crack-a", "crack-b", "hole-a", "hole-big", "dust-a", "dust-b")]
 # grime drifts: name, side (t b l r, tr bl br: the wall is on that side), x, y (the wall foot line for t b, l r)
 DRIFTS = []
@@ -241,20 +242,20 @@ for _sd, _ln, _a, _b, _sk in (("t", 96, 160, 704, (384, 480)), ("b", 288, 160, 3
 DRIFTS += [("drift-corner", "t", 160, 96), ("drift-corner", "tr", 688, 96), ("drift-corner", "bl", 160, 288), ("drift-corner", "br", 688, 288),
            ("drift-corner", "t", 16, 112), ("drift-corner", "bl", 16, 272), ("drift-corner", "tr", 832, 112), ("drift-corner", "br", 832, 272),
            ("drift-corner", "t", 160, 336), ("drift-corner", "bl", 160, 464), ("drift-corner", "tr", 688, 336), ("drift-corner", "br", 688, 464)]
-DRIFTS = []  # V6r6: not drawn (hand placed drifts in the marks file)
+DRIFTS = []  # V6r7: not drawn (hand placed drifts in the marks file)
 FLOOR_BOUNDS = {"hearth": (16, 112, 128, 272), "last-seat": (736, 112, 848, 272), "foragers": (160, 336, 304, 464), "larder": (560, 336, 704, 464)}
 # floor ramps dimmed and desaturated per room: (ramp, step) -> (ramp, step)
 FLOORMAP = {}
 _WOODSTEP = {7: 4, 6: 4, 5: 3, 4: 4, 3: 1, 2: 1, 1: 1, 0: 1}  # V6r4: a silvered grey brown, old weathered oak (timber ramp, then the wood snap)
 for _s in range(8):
     for _rm in ("siding", "bark", "thatch"):
-        FLOORMAP["hearth", (_rm, _s)] = (("wool", 3) if (_rm == "bark" and _s == 5) else ("wool", 4)) if _s >= 4 else ("timber", _WOODSTEP[_s])  # V6r6: greyer, one step darker (the hall stone value)
+        FLOORMAP["hearth", (_rm, _s)] = (("wool", 3) if (_rm == "bark" and _s == 5) else ("wool", 4)) if _s >= 4 else ("timber", _WOODSTEP[_s])  # V6r7: greyer, one step darker (the hall stone value)
         FLOORMAP["foragers", (_rm, _s)] = ("timber", {5: 4, 4: 3}.get(_s, _WOODSTEP[_s]))
 for _s in range(5):
     FLOORMAP["larder", ("shoal", _s)] = ("stone", min(3, max(1, _s - 1)))
 for _s in range(6):
     FLOORMAP["larder", ("silver", _s)] = ("stone", min(4, max(1, _s - 1)))
-FLOORMAP["larder", ("shoal", 3)] = FLOORMAP["larder", ("shoal", 4)] = FLOORMAP["larder", ("silver", 3)] = ("stone", 3)  # V6r6: dark checks at the hall stone grey brown (wool 2 after the dim)
+FLOORMAP["larder", ("shoal", 3)] = FLOORMAP["larder", ("shoal", 4)] = FLOORMAP["larder", ("silver", 3)] = ("stone", 3)  # V6r7: dark checks at the hall stone grey brown (wool 2 after the dim)
 FLOORMAP["larder", ("silver", 4)] = FLOORMAP["larder", ("silver", 5)] = ("stone", 4)  # and the light checks one step above (wool 3)
 for _s in range(5):  # V6r4: the chequer pulled one step toward the hall stone
     FLOORMAP["last-seat", ("stone", _s)] = ("cream", 3) if _s == 4 else ("thatch", 5) if _s == 3 else ("stone", max(1, _s - 1))
@@ -329,7 +330,7 @@ def draw_shaft(out, pal, dusk, t):
     band = f > 0
     warm = np.array([1.0, 1.0, 0.94]) if not dusk else np.array([1.0, 0.97, 0.9])
     snap_unique(out, band, 1 + f[..., None] * warm, pal, np.array(pal[kh.ks.VOID][:3]))
-    # V6r6: a faint dithered column from each roof hole down to its floor patch (every other pixel, a narrow core, a sparser edge)
+    # V6r7: a faint dithered column from each roof hole down to its floor patch (every other pixel, a narrow core, a sparser edge)
     col = np.zeros((h, w), bool)
     for k, (x0, y0, x1, y1, hw) in enumerate(SHAFTS):
         for y in range(y0 + 2, y1 + 8):
@@ -461,7 +462,7 @@ def seams(out, pal, t, restored, swept=None):
         spill.alpha_composite(kh.rgba(np.ascontiguousarray(tr), pal), (e + 17 if east else e - 17 - tr.shape[1], y0 + 3))
         tr2 = flip(t["ruin/drift-b"], "l" if east else "r")
         spill.alpha_composite(kh.rgba(np.ascontiguousarray(tr2), pal), (e + 17 if east else e - 17 - tr2.shape[1], y1 - 3 - tr2.shape[0]))
-        for nm, dx, yy in (("rubble-a", 5, (y0 + y1) // 2 - 4), ("dust-a", 9, y0 + 9), ("rubble-a", 11, y1 - 12), ("crack-b", 6, y0 + 4)):
+        for nm, dx, yy in (("rubble-e", 5, (y0 + y1) // 2 - 4), ("dust-a", 9, y0 + 9), ("rubble-i", 11, y1 - 12), ("crack-b", 6, y0 + 4)):
             im = kh.rgba(t["ruin/" + nm], pal)
             spill.alpha_composite(im, (e + dx + 14 if east else e - dx - 14 - im.width, yy))
     out.paste(Image.fromarray(a, "RGBA"))
@@ -485,22 +486,76 @@ def figures(out, pal, t):
         out.alpha_composite(im, (x, ground - im.height))
 
 
-# V6r6: the wall vines, a darker green, dry brown or half dry per placement (hand picked): (piece, x, y) -> suffix
+# V6r7: the wall vines, a darker green, dry brown or half dry per placement (hand picked): (piece, x, y) -> suffix
 VINE_VAR = {("vine-wall", 186, 66): "-d", ("vine-wall", 232, 66): "-dry", ("vine-wall", 336, 66): "-half", ("vine-wall", 504, 66): "-d-m",
             ("vine-wall", 612, 66): "-dry-m", ("vine-wall", 690, 66): "-half-m", ("vine-wall", 418, 62): "-dry", ("vine-wall", 28, 76): "-d",
             ("vine-wall", 62, 76): "-dry-m", ("vine-wall", 752, 76): "-half", ("vine-wall", 808, 76): "-d-m", ("vine-wall", 178, 306): "-dry",
             ("vine-wall", 238, 306): "-half-m", ("vine-wall", 586, 306): "-d", ("vine-wall", 660, 306): "-dry",
             ("vine-corner", 164, 68): "-d", ("vine-corner", 408, 262): "-dry", ("vine-corner", 676, 70): "-half", ("vine-corner", 312, 298): "-d",
             ("vine-corner", 536, 298): "-dry"}
+# V6r7: the hand drawn pieces, assigned by hand per placement (no neighbours repeat). (name, x, y) -> new piece
+_BH = ["bh-a", "bh-e", "bh-g", "bh-c", "bh-k", "bh-i", "bh-l", "bh-f", "bh-h", "bh-d", "bh-j", "bh-b", "bh-i", "bh-g", "bh-a", "bh-k"]
+_BG = [("board-gap-a", 24, 128), ("board-gap-b", 70, 160), ("board-gap-c", 36, 196), ("board-gap-a", 74, 230), ("board-gap-b", 28, 262),
+       ("board-gap-c", 92, 126), ("board-gap-c", 64, 264), ("board-gap-b", 24, 222), ("board-gap-b", 164, 356), ("board-gap-c", 230, 372),
+       ("board-gap-a", 246, 440), ("board-gap-b", 184, 456), ("board-gap-c", 160, 396), ("board-gap-c", 214, 420), ("board-gap-c", 266, 340),
+       ("board-gap-a", 170, 424)]
+F7 = dict(zip(_BG, _BH))
+F7.update({("hole-plank", 90, 214): "hp-a", ("hole-plank", 50, 252): "hp-b", ("hole-plank", 176, 380): "hp-c", ("hole-plank", 220, 348): "hp-a",
+           ("hole-long", 462, 112): "hl-a", ("tile-gone", 792, 144): "tg-a", ("tile-gone", 760, 224): "tg-b", ("tile-gone", 824, 208): "tg-c",
+           ("tile-gone", 744, 120): "tg-d"})
+_RUB = {(266, 240): "c", (556, 244): "f", (164, 278): "j", (660, 160): "e", (356, 456): "d", (484, 318): "g", (480, 440): "i", (192, 108): "e",
+        (372, 330): "f", (366, 468): "j", (330, 280): "d", (20, 244): "g", (104, 150): "i", (744, 150): "j", (826, 262): "e", (172, 460): "f",
+        (284, 366): "i", (670, 460): "h", (570, 368): "d", (330, 366): "e", (502, 366): "j", (519, 102): "h", (186, 344): "g", (616, 346): "f",
+        (42, 122): "h", (786, 122): "g", (286, 252): "e", (544, 252): "i", (152, 300): "d", (700, 276): "j", (104, 120): "f", (60, 276): "e",
+        (780, 276): "d", (748, 122): "i", (840, 122): "f", (160, 346): "j", (292, 346): "d", (580, 346): "e", (700, 346): "i", (290, 470): "g",
+        (706, 470): "f", (20, 122): "d"}
+RUB7 = {k: "rubble-" + v for k, v in _RUB.items()}
+_VW = {(186, 66): "vw-a", (232, 66): "vw-b", (336, 66): "vw-c", (504, 66): "vw-d", (612, 66): "vw-e", (690, 66): "vw-f", (418, 62): "vw-c",
+       (28, 76): "vw-f", (62, 76): "vw-d", (752, 76): "vw-e", (808, 76): "vw-b", (178, 306): "vw-c", (238, 306): "vw-a", (586, 306): "vw-e",
+       (660, 306): "vw-d", (164, 68): "vc-a", (408, 262): "vc-c", (676, 70): "vc-b", (312, 298): "vc-d", (536, 298): "vc-b"}
+_WEEDS = ["weed-c", "weed-g", "weed-tall", "weed-d", "weed-e", "weed-f", "weed-a", "weed-tall", "weed-g", "weed-c", "weed-d", "weed-b", "weed-e",
+          "weed-f", "weed-g", "weed-a", "weed-d", "weed-c", "weed-e", "weed-f", "weed-g", "weed-d", "weed-b", "weed-c", "weed-e", "weed-a",
+          "weed-g", "weed-f", "weed-d", "weed-b", "weed-c", "weed-e", "weed-d", "weed-f"]
+_WEBS = [("cw-a", 0), ("cw-b", 1), ("cw-c", 0), ("cw-d", 1), ("cw-b", 0), ("cw-a", 1), ("cw-d", 0), ("cw-c", 1), ("cw-b", 0), ("cw-a", 1),
+         ("cw-c", 0), ("cw-d", 1), ("cw-a", 0), ("cw-b", 1)]  # (web, mirrored to the right wall)
+_GAPS = {(520, 74): "wg-a", (186, 312): "wg-b", (620, 316): "wg-c", (44, 82): "wg-d", (790, 80): "wg-e"}
+
+
+def foliage7(t, pal, n, x, y, wi, wb):
+    """The hand drawn foliage piece for one FOLIAGE entry: (image, x). wi and wb are the running weed and web counters (lists)."""
+    if n.startswith("weed"):
+        n = _WEEDS[wi[0]]
+        wi[0] += 1
+        return kh.rgba(t["ruin/" + n], pal), x
+    if n.startswith("cobweb"):
+        w, mir = _WEBS[wb[0]]
+        wb[0] += 1
+        a = t["ruin/" + w]
+        a = a[:, ::-1] if mir else a
+        return kh.rgba(a, pal), (x + 18 - a.shape[1] if mir else x)
+    if n == "wall-gap":
+        return kh.rgba(t["ruin/" + _GAPS[(x, y)]], pal), x
+    if n.startswith("vine"):
+        a = t["ruin/" + _VW[(x, y)]]
+        suf = VINE_VAR.get((n, x, y), "")
+        kind = suf.replace("-m", "").lstrip("-")
+        if kind:
+            a = hv6.vine_variant(a, kind)
+        if suf.endswith("-m"):
+            a = a[:, ::-1]
+        return kh.rgba(a, pal), x
+    return kh.rgba(t["ruin/" + n], pal), x
+
 MARKS6 = os.path.join(HERE, "marks-v6r6.json")
+MARKS7 = os.path.join(HERE, "marks-v6r7.json")
 
 
 def floor_marks(b, regions):
-    """V6r6: the hand placed floor marks (explicit [x, y, op]) on the room-mapped indexed floor: d, s, u steps, k crack, l and m dry leaves.
+    """V6r7: the hand placed floor marks (explicit [x, y, op]) on the room-mapped indexed floor: d, s, u steps, k crack, l and m dry leaves.
     Floor tiles only, and only in the ruined regions."""
     fm = floor_mask()
     first = {}
-    for x, y, op in kh.json.load(open(MARKS6)):  # one mark per pixel (the strongest darkening wins), so a stain core is not stacked on its rim
+    for x, y, op in kh.json.load(open(MARKS6)) + kh.json.load(open(MARKS7)):  # one mark per pixel (the strongest darkening wins), so a stain core is not stacked on its rim
         k = (x, y)
         if k not in first or (op in "sk" and first[k] in "du") or (op == "k" and first[k] == "s"):
             first[k] = op
@@ -531,7 +586,8 @@ def ruined(base, t, pal, regions, dusk=False):
     draw_drifts(out, pal, t, on)
     for n, x, y in FLAT:
         if on(x + 6, y + 4):
-            clip_paste(out, pc(n), x, y) if n.startswith(("debris", "pole", "flag", "board", "tile")) else out.alpha_composite(pc(n), (x, y))
+            n = F7.get((n, x, y), n)
+            clip_paste(out, pc(n), x, y) if n.startswith(("debris", "pole", "flag", "board", "tile", "bh", "tg")) else out.alpha_composite(pc(n), (x, y))
     for n, x, y in TABLE:
         if sh:
             out.alpha_composite(pc(n), (x, y))
@@ -563,7 +619,7 @@ def ruined(base, t, pal, regions, dusk=False):
         stand.append((kh.rgba(a, pal), x, (row + 1) * TS, True))
     for n, x, foot in STAND:
         if on(x + 6, foot - 3):
-            stand.append((pc(n), x, foot, True))
+            stand.append((pc(RUB7.get((x, foot), n)), x, foot, True))
     for im, x, ground, prop in sorted(stand, key=lambda s: s[2]):
         if "hearth" in str(im) and False:
             pass
@@ -571,9 +627,11 @@ def ruined(base, t, pal, regions, dusk=False):
         out.alpha_composite(im, (x, ground - im.height))
     if sh:
         out.alpha_composite(pc("plaque-ruin"), (kh.BX - 44, 7))
+    wi, wb = [0], [0]
     for n, x, y in FOLIAGE:
+        im, fx = foliage7(t, pal, n, x, y, wi, wb)
         if on(x + 4, y + 4):
-            out.alpha_composite(pc(VINE_VAR.get((n, x, y), "") and n + VINE_VAR[(n, x, y)] or n), (x, y))
+            out.alpha_composite(im, (fx, y))
     tint(out, pal, regions, dusk)
     if sh:
         draw_shaft(out, pal, dusk, t)
@@ -629,7 +687,7 @@ def set_sheet(t, pal):
     bg = Image.new("RGBA", (im.width, im.height + 10), (122, 108, 94, 255))
     bg.alpha_composite(im, (0, 10))
     big = bg.resize((bg.width * 8, bg.height * 8), Image.NEAREST)
-    ImageDraw.Draw(big).text((8, 6), "V6r6: the ruin pieces (8x)", fill=(235, 225, 205, 255))
+    ImageDraw.Draw(big).text((8, 6), "V6r7: the ruin pieces (8x)", fill=(235, 225, 205, 255))
     return big
 
 
@@ -646,11 +704,11 @@ def main():
     rest_day = kh.compose(base.copy(), t, pal)
     mixed = mixed_frame(base, t, pal, rest_day, ["foragers", "larder"])
     os.makedirs(REVIEW, exist_ok=True)
-    kw.framed(day, "Village hall RUINED, all regions, V6r6 (3x)").save(os.path.join(REVIEW, "v6r6-hall-ruined-3x.png"))
-    kw.framed(dusk, "Village hall RUINED at dusk, V6r6 (3x)").save(os.path.join(REVIEW, "v6r6-hall-ruined-dusk-3x.png"))
-    kw.framed(mixed, "Village hall MIXED: Foragers' Shelf and Larder restored, the rest ruined, V6r6 (3x)").save(
-        os.path.join(REVIEW, "v6r6-hall-mixed-3x.png"))
-    set_sheet(t, pal).save(os.path.join(REVIEW, "v6r6-ruin-set-8x.png"))
+    kw.framed(day, "Village hall RUINED, all regions, V6r7 (3x)").save(os.path.join(REVIEW, "v6r7-hall-ruined-3x.png"))
+    kw.framed(dusk, "Village hall RUINED at dusk, V6r7 (3x)").save(os.path.join(REVIEW, "v6r7-hall-ruined-dusk-3x.png"))
+    kw.framed(mixed, "Village hall MIXED: Foragers' Shelf and Larder restored, the rest ruined, V6r7 (3x)").save(
+        os.path.join(REVIEW, "v6r7-hall-mixed-3x.png"))
+    set_sheet(t, pal).save(os.path.join(REVIEW, "v6r7-ruin-set-8x.png"))
     for label, im in (("restored day", rest_day), ("ruined day", day), ("ruined dusk", dusk), ("mixed", mixed)):
         d = kw.grey(im, pal)
         print(f"{label}: median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f})")
