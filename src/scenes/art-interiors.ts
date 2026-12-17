@@ -220,18 +220,22 @@ function paintHouse(env: MapArtEnv, set: string): void {
     for (const e of shell.entries)
       if (mine(e.x, e.y)) ctx.drawImage(wear, e.x * TS, e.y * TS);
   }
-  // Built-in fixtures with art: the set's picture standing on the cell's foot.
+  // Built-in fixtures with art: the set's picture standing on the cell's foot. It is drawn by
+  // the topmost layer holding any cell it covers, so a later tier's wall layer cannot paint over
+  // its top (the tier 2 kitchen: the face rows are ground-t2, the counters' floor ground-t1).
   for (const f of shell.fixtures) {
     const art = FIXTURE_ART[f.name];
-    const pic = art && mine(f.x, f.y) ? img(art) : undefined;
-    if (pic)
-      ctx.drawImage(
-        pic,
-        f.x * TS,
-        (f.y + (FIXTURE_ROWS[f.name] ?? 1)) * TS -
-          (pic as HTMLImageElement).height -
-          (HUNG_LIFT[f.name] ?? 0),
-      );
+    const pic = art ? img(art) : undefined;
+    if (!pic) continue;
+    const bottom =
+      (f.y + (FIXTURE_ROWS[f.name] ?? 1)) * TS - (HUNG_LIFT[f.name] ?? 0);
+    const top = bottom - (pic as HTMLImageElement).height;
+    let owner = -1;
+    for (let y = Math.floor(top / TS); y <= Math.floor((bottom - 1) / TS); y++)
+      for (let x = f.x; x < f.x + f.w; x++)
+        if (x >= 0 && y >= 0 && x < env.width && y < env.height)
+          owner = Math.max(owner, shell.owner[y * env.width + x] ?? -1);
+    if (owner === env.index) ctx.drawImage(pic, f.x * TS, top);
   }
 }
 
