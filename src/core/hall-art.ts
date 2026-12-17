@@ -36,6 +36,8 @@ const data = hallArt as {
   windows: { x: number; y: number; region: string }[];
   /** Blocked tiles [x, y] per state and region (note 136 V6s2), the piece bases written by the export. */
   blocks: Record<HallState, Record<string, number[][]>>;
+  /** The plaque (V6s3): its pixel rect, the six marks' top left spots and their textures. */
+  plaque: { rect: number[]; spots: number[][]; unlit: string; lit: string[] };
 };
 
 export const SHARED_REGION = "shared";
@@ -49,6 +51,10 @@ export const HALL_ROOM_IDS: readonly string[] = HALL_REGIONS.flatMap((r) => {
   const room = data.regions[r]!.room;
   return room ? [room] : [];
 });
+
+/** The hall room id a region stands for (none for "shared"). */
+export const hallRegionRoom = (region: string): string | undefined =>
+  data.regions[region]?.room;
 
 /** Each region's state for a set of completed room ids. */
 export function hallRegionStates(
@@ -123,3 +129,25 @@ export function hallBlockedTiles(
     ([x, y]) => [x!, y!],
   );
 }
+
+/** The plaque's pixel rect [x0, y0, x1, y1] and its six marks (spot top left, 9 by 9) with the unlit and lit keys. */
+export const HALL_PLAQUE = data.plaque;
+
+/** The wash over a hall room that is not ready (locked, or no bundles yet), V6s3: [colour, alpha]. */
+export const HALL_NOT_READY_WASH: readonly [number, number] = [0x606870, 0.35];
+
+/**
+ * The wash over a room's region on the baked hall: none for done and ready (the pictures show the state), a lighter
+ * grey for a room that is not ready. Other maps keep their placeholder wash.
+ */
+export function hallWash(
+  status: "done" | "ready" | "locked" | "empty",
+): readonly [number, number] | undefined {
+  return status === "locked" || status === "empty"
+    ? HALL_NOT_READY_WASH
+    : undefined;
+}
+
+/** The texture key of the mark at an index (one per room in the hall's order): lit or unlit. */
+export const hallMarkKey = (index: number, lit: boolean): string =>
+  lit ? data.plaque.lit[index]! : data.plaque.unlit;

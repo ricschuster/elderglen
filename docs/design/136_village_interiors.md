@@ -3828,3 +3828,16 @@ Hall collision per room state (ruling 4). No art and no `hall.json` change.
 - **Tests:** `tests/hall-collision.test.ts` floods from the door in nine states (all ruined, all restored, each room alone,
   five of six): door, scrolls, plaque, seats and feast starts reachable, aisle x 25 to 28 clear, no new nook, no cut off floor.
 - **Review:** `art-source/build/review/v6s2-hall-collision.png` (mixed) and `-restored.png`, blocked tiles tinted red.
+
+### Built: V6s3 (2026-12-17)
+
+The room wash and the plaque's marks on the baked hall.
+
+- **Wash:** on the hall map with the baked art, `drawRooms` washes only a room that is not ready (locked or no
+  bundles), 0x606870 at 0.35 over its region rect; done and ready get none (`hallWash` in `hall-art.ts`). Other maps
+  keep the placeholder wash.
+- **Plaque:** `bake_hall.marks` cuts one unlit mark from the ruined frame's socket (round mask, not darkened) and six
+  lit marks (the six gems of the restored plaque, one colour each); `export.py hall` writes `interior-hall-marks` and
+  `plaque` (rect, six spots) in `hall-art.json`. `drawPlaqueMarks` draws lit or unlit by `roomComplete` in the hall's
+  order (`rooms.json`) in both states; the placeholder squares are gone on the hall.
+- **Review:** `review_v6s3.py` writes `v6s3-hall-wash.png` and `v6s3-plaque-6x.png`.

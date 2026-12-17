@@ -5,6 +5,10 @@ import {
   HALL_ROOM_IDS,
   hallFronts,
   hallLamps,
+  HALL_PLAQUE,
+  HALL_NOT_READY_WASH,
+  hallMarkKey,
+  hallWash,
   hallRegionKey,
   hallRegionStates,
   hallSeams,
@@ -104,5 +108,36 @@ describe("hall baked pictures", () => {
       hallRegionStates(new Set(HALL_ROOM_IDS.slice(0, 4))),
     ))
       expect(names.has(s.key)).toBe(true);
+  });
+});
+
+describe("hall plaque marks and wash (V6s3)", () => {
+  it("has six 9 by 9 mark spots inside the plaque, in the sheet", () => {
+    const [x0, y0, x1, y1] = HALL_PLAQUE.rect as [
+      number,
+      number,
+      number,
+      number,
+    ];
+    expect(HALL_PLAQUE.spots).toHaveLength(6);
+    expect(HALL_PLAQUE.lit).toHaveLength(6);
+    for (const [x, y] of HALL_PLAQUE.spots as [number, number][]) {
+      expect(x).toBeGreaterThanOrEqual(x0);
+      expect(y).toBeGreaterThanOrEqual(y0);
+      expect(x + 9).toBeLessThanOrEqual(x1);
+      expect(y + 9).toBeLessThanOrEqual(y1);
+    }
+    const names = new Set(sheet("interior-hall-marks").file.names);
+    for (let i = 0; i < 6; i++) {
+      expect(names.has(hallMarkKey(i, true))).toBe(true);
+      expect(names.has(hallMarkKey(i, false))).toBe(true);
+    }
+  });
+
+  it("washes only a room that is not ready", () => {
+    expect(hallWash("done")).toBeUndefined();
+    expect(hallWash("ready")).toBeUndefined();
+    expect(hallWash("locked")).toEqual(HALL_NOT_READY_WASH);
+    expect(hallWash("empty")).toEqual([0x606870, 0.35]);
   });
 });
