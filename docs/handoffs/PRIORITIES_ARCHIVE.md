@@ -686,3 +686,12 @@ Item 6: **Item icons by the new drawing rules (note 115).** Every icon sheet, we
 ## Moved 2026-12-15d: item 5b Brimmer house detail
 
 **Owner 2026-12-14e: a plan of its own per Brimmer house** (note 136 addendum); P1 plans approved, P2a to P2d (all eight maps in game, shop rooms kept) built; P3 furnishing: 21 signature pieces seeded, shape passed and placed in all eight houses (P3a to P3d, 2026-12-14f); P3e and P3e2 independent reviews and placement fixes done 2026-12-14g; P3f1 to P3f4 (flipped east seats, warm soot, settle for two, 5 wide bench, a 3 by 2 table per house, rag runner) built and placed 2026-12-15, P3f5a review and P3f5b and c hand marks on all 27 pieces done, the eight houses approved by the owner 2026-12-15b; windows (note 136 W1 to W4: three kinds, day pools, hung piece checker, table lamps in the small bedrooms) built 2026-12-15c;
+
+## Moved 2026-12-17d: item 5b interiors detail
+
+5b. **Interiors next (owner, 2026-12-13c), in this order:** (1) the farm house inside: the
+    shell art (cob walls, beams, flagstone floor, hearth; note 41 ruling 3, note 85 plan) and how
+    wallpaper and flooring sit on it; (2) the village interiors on the shared shells (note 58),
+    by people style, from the checked layouts (note 86); (3) the furniture stands drawn as part of
+    each shop's interior. Note 133 (2026-12-13): 3 row top walls, wallpaper covers the whole
+    wall, warm near-black outside. Farm house done (notes 133 to 135). Village interiors: note 136, V0 to V3 and H1 to H5 built and approved 2026-12-14b to d (detail in the note and `PRIORITIES_ARCHIVE.md`). Brimmer houses built and approved 2026-12-14e to 15d (archive); left the owner's look in the houses. **V4 healer (elf) and V5 library (dwarf):** in game 2026-12-15f; left the owner's look in game (`v4e-healer-game.png`, `v5e-library-game.png`). **L1 built-in lamp light:** built 2026-12-15e. **V6 kingdom stone (2026-12-16):** Outpost post room and steward's rooms key frames approved, both in game 2026-12-16b (V6k1 to V6m); left the owner's look in game (`v6k2-outpost-game.png`, `v6l-steward-game.png`); **Hall (2026-12-16d):** T plan map built (V6o1); restored (V6q) and ruined (V6r) key frames approved; **in game 2026-12-17 (V6s1 to V6s3):** baked region pictures per room state, collision per state, wash and plaque marks; owner's look passed 2026-12-17c. Wall top corner holes fixed and farm house windows built in (note 135 addendum) 2026-12-17c; left the owner's look at the windows.
