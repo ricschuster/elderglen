@@ -258,3 +258,26 @@ with its stable. Look only, never sampled (ADR 0002).
   hand draw round follow. Review images: `art-source/build/review/f2d-coop-deluxe-3x.png` and
   `f2d-coop-deluxe-winter-3x.png`, the cottage and the three coops side by side, the human in
   the deluxe's doorway (`python3 objects/coop-review.py f2d --tiers3`).
+
+- **F2db (2026-12-17): deluxe coop shape pass (Opus).** `art-source/objects/coop-deluxe-shape-pass.py`
+  starts from the F2d seed output (kept as `build/coop-deluxe-f2d.png` and
+  `coop-deluxe-winter-f2d.png`), clears the dovecote's and the feeder's areas back to the F2h
+  big coop (read with `git show`) and draws them again; the body, main roof, lean-to, window
+  and hatch are untouched. The PNGs are now the source and `coop-deluxe-seed.py` is frozen.
+  Size, anchor, footprint and door spot unchanged. Dovecote: taller for the top tier's mass
+  (gable apex row 27, the body down to the lean-to roof), its roof laid in oak shingle courses
+  as the main roof (one tone per shingle, a joint tick each, lit on the left plane, a verge of
+  shingle ends over the bargeboard, an oak ridge capping), a tie beam under the gable and its
+  round vent, three tiers of pigeonholes over thin oak ledges with their shadow on the wall.
+  Its sole plate follows the lean-to roof's fall, with a lead flashing apron and the plate's
+  shadow on the shingles below. Two grey doves, one on each upper ledge, each on clear
+  limewash (those tiers keep one hole). The weathervane is an iron hen on a short arrow on a
+  plain post, no cross arms. Feeder: a lidded hopper with a wall gap on both sides (a lit lid
+  top over a lid edge, a flat front face with a lit corner, a shade face, a cleat, its shadow
+  on the wall), the bottom stepping in to a short chute with an iron strap; the trough a back
+  rim, grain, a lit lip, a front face, a dark underside on two feet and its shadow on the
+  plinth. Winter: snow on the dovecote roof in the main roof's tones with a ragged edge per
+  column over the showing eave shingles, drips, a lip on the bargeboard, snow on the ridge
+  capping, caps on the tie beam, ledges and flashing, on the hopper lid and in the trough. No
+  texture marks, noise or dither. Review images: `build/review/f2db-coop-deluxe-3x.png` and
+  `f2db-coop-deluxe-winter-3x.png` (`python3 objects/coop-review.py f2db --tiers3`).
