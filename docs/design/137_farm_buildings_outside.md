@@ -221,3 +221,21 @@ with its stable. Look only, never sampled (ADR 0002).
   shadow; the newer shingles a step lighter, not orange. Left for the hand draw round: the
   plinth stones under the ramp, the lean-to roof's stepped top edge (still a little fence like
   at 3x). Review images: `build/review/f2r-coop-big-3x.png` and `f2r-coop-big-winter-3x.png`.
+
+- **F2h (2026-12-17): big coop hand draw round (Opus).** `art-source/objects/coop-big-hand.py`
+  starts from the F2r pictures as committed (read with `git show`, so a rerun never applies the
+  round twice) and writes both PNGs; no dither, noise or generated streaks are left. Shingle
+  roof: each plane laid in courses of unequal width whose lines wander and break by hand, hand
+  placed joints running down the fall line (a two pixel tick at the course line) and one tone
+  per shingle from hand lists (warm and lit oak, weathered silver kept on about a fifth, old
+  dark ones toward the eaves, two newer ones), three lifted shingles per plane with a lit butt
+  and a deeper shadow. Lean-to roof: a hand drawn grid with an unequal stepped back edge, one
+  lifted butt, a lit rim along the edge and clumped courses (one silver shingle), so it reads as
+  a pent roof, not a fence. Plinth: two courses of unequal stones from hand width lists with
+  chips; nothing repeats under the ramp. Limewash: every panel flattened to one base (the
+  checker gone), then hand shade runs beside the posts and hand daubs; grain ticks on the posts
+  and door planks; the yard strip from hand grids with straw. Winter: the eave courses show
+  under a hand written ragged edge per row on both planes, drips down the fall line, hand
+  stamped lumps with a blue grey underside, the lean-to's snow from a hand grid over its
+  shingles (a ragged underside and caps on the front edge), the yard snow with hen tracks.
+  Review images: `build/review/f2h-coop-big-3x.png` and `f2h-coop-big-winter-3x.png`.
