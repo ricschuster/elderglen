@@ -290,6 +290,17 @@ function contactShade(
   return m;
 }
 
+/**
+ * An outside cell touching the house (8 neighbours): drawn as void, so the margin has no
+ * black notches in its corners where the map left the tile blank.
+ */
+export function nearRoom(g: ShellGrid, x: number, y: number): boolean {
+  for (let dy = -1; dy <= 1; dy++)
+    for (let dx = -1; dx <= 1; dx++)
+      if ((dx || dy) && at(g, x + dx, y + dy) !== ".") return true;
+  return false;
+}
+
 /** What to draw at map cell x, y, or null for an outside cell. */
 export function pickCell(
   g: ShellGrid,
@@ -298,7 +309,8 @@ export function pickCell(
   options: PickOptions = {},
 ): CellArt | null {
   const c = at(g, x, y);
-  if (c === ".") return null;
+  if (c === ".")
+    return nearRoom(g, x, y) ? { base: "void", overlays: [] } : null;
   if (c === "F") {
     const stair = options.stairs?.get(y * g.width + x);
     if (stair) return { base: `stair-${stair}`, overlays: [] };

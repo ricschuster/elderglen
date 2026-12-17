@@ -217,6 +217,25 @@ describe.each(Object.keys(V3A))("Brimmer map %s (note 136 V3a)", (id) => {
     expect(mp.plan.set).toBe("brimmer");
   });
 
+  it("draws the blank cells beside a room as margin, so no corner shows a black notch", () => {
+    const r = composeRooms(shell.grid, mp.plan, mp.set, shell.doors);
+    const blank = (x: number, y: number) =>
+      x < 0 || y < 0 || x >= mj.width || y >= mj.height
+        ? true
+        : shell.grid.cells[y * mj.width + x] === ".";
+    const holes: string[] = [];
+    for (let y = 0; y < mj.height; y++)
+      for (let x = 0; x < mj.width; x++) {
+        if (!blank(x, y)) continue;
+        let near = false;
+        for (let dy = -1; dy <= 1; dy++)
+          for (let dx = -1; dx <= 1; dx++)
+            if (!blank(x + dx, y + dy)) near = true;
+        if (near && !r.pick(x, y)) holes.push(`${x},${y}`);
+      }
+    expect(holes).toEqual([]);
+  });
+
   it("puts every floor cell in a room or a passage", () => {
     const loose: string[] = [];
     for (let y = 0; y < mj.height; y++)

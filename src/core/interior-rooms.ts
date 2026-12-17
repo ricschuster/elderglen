@@ -3,6 +3,7 @@ import { floorSource, coveringKey } from "./coverings";
 import {
   faceRow,
   gridFromRows,
+  nearRoom,
   NO_RIM,
   RIM,
   TS,
@@ -866,7 +867,8 @@ export function composeRooms(
   const cache = new Map<number, RoomCellArt | null>();
   const pickCell = (x: number, y: number): RoomCellArt | null => {
     const c = cellAt(x, y);
-    if (c === ".") return null;
+    // a blank map cell beside a room is margin, drawn by the rule like a wall (else a black notch)
+    if (c === "." && !nearRoom(g, x, y)) return null;
     const i = y * w + x;
     const cls = classes(x, y);
     const hasRim = cls.some((v) => v !== NO_RIM);
