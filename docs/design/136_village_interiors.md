@@ -3765,3 +3765,15 @@ Could:
 
 Hand draw round status: complete. Nothing new clashes at 1x. The Last Seat chequer is still the most regular floor in the frame, which
 is right for a different floor kind, but see Should 2.
+
+### Owner ruling: V6s, the hall in game (2026-12-17)
+
+1. **Baked region pictures.** The approved key frames (`keyframe_hall.py` restored, `keyframe_hall_ruined.py`
+   ruined) go into the game as baked pictures cut by the seven regions (six rooms and "shared"), each region with a
+   ruined and a restored picture. Every hand mark stays, so the hall equals the approved frames. This is not the
+   Outpost's plan-from-sheets route (V6k2). Stardew's way (ruined and restored map tiles patched per area) was the
+   other option and was not taken.
+2. **Swap by `Hall.completedRooms`:** a room's region shows restored once that room is done. "Shared" stays ruined
+   until the last room is done (handoff 2026-12-16d, note 40 decisions 3 and 6).
+3. Pieces a person can stand behind are drawn in front of the player by foot row, so depth reads as in the rest of
+   the game; collision stays the map's.
