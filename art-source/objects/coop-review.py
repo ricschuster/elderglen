@@ -5,7 +5,7 @@ the left, the coop to its right at true relative scale, a human and a Brimmer (h
 coop door, a cow and a hen at game size, every standing sprite on the game ground shadow
 (placed-machines/redraw/review_shadow.py). Composed at 1x, scaled 3x nearest. The animals are
 painted from their code grids in src/scenes/art-animals.ts (parsed, review use only).
-Run from art-source/: python3 objects/coop-review.py
+Run from art-source/: python3 objects/coop-review.py [prefix]  (prefix default f1a)
 """
 import os
 import re
@@ -98,6 +98,7 @@ def scene(winter):
 
 
 os.makedirs(OUT, exist_ok=True)
-for winter, name in ((False, "f1a-coop-3x.png"), (True, "f1a-coop-winter-3x.png")):
+PREFIX = sys.argv[1] if len(sys.argv) > 1 else "f1a"
+for winter, name in ((False, f"{PREFIX}-coop-3x.png"), (True, f"{PREFIX}-coop-winter-3x.png")):
     scene(winter).save(os.path.join(OUT, name))
     print("wrote", os.path.join("build", "review", name))

@@ -116,3 +116,14 @@ with its stable. Look only, never sampled (ADR 0002).
   Structure pass only; the F1b shape pass follows, then the seed is frozen. Review images:
   `art-source/build/review/f1a-coop-3x.png` and `f1a-coop-winter-3x.png`
   (`objects/coop-review.py`).
+
+- **F1b (2026-12-17): shape pass.** `art-source/objects/coop-shape-pass.py` redraws the F1a PNGs
+  region by region (it keeps the seed's output in `build/coop-f1a.png`); the PNGs are now the
+  source and `coop-seed.py` is frozen. Size, anchor, footprint, door and hatch spot unchanged.
+  Pen: low woven hazel hurdles with over-and-under rods, uneven stake heads and open gaps, a
+  straw floor, a rounded trough. Roof: the cottage's thatch value, rounded planes, ragged side
+  edges, a thicker rounder verge lip at the apex and eave ends. Hatch: a low opening with a slide
+  board in guides and a solid cleated plank ramp. Plinth of unequal rounded stones; daub bulge
+  and soft shade under the wall plate in the bays. Winter: the same shapes with a softer snow edge
+  at the side eaves and caps on the stake heads. Review images: `build/review/f1b-coop-3x.png`
+  and `f1b-coop-winter-3x.png` (`python3 objects/coop-review.py f1b`).
