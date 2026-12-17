@@ -3419,3 +3419,57 @@ untouched. Review images (not committed): `v6r4-hall-ruined-3x.png`, `v6r4-hall-
 - **Weakest:** the dusk frame is a multiply, not palette steps; the shaft bodies are faint columns (only the foot pools read); the
     roof hole's sky patch is dim and small; the Larder slate still has olive dark patches; the cold hearths are small and dark at
     1x; the board and the wreath read only at 3x.
+
+### Review: V6r5 (2026-12-16)
+
+Verdict: ready for the marks and hand draw rounds. No Must items. The V6r3 Musts are met: the Hearth room and Foragers' Shelf
+floors are a silvered grey brown (no teal, no green outside the vines), the roof holes are dark jagged gaps with a dim warm sky
+patch and no blue, the dusk frame is a neutral grey brown (no mauve, shaft pools no longer pink), and the board bay and plaque
+now read (stone back wall, cork frame, scraps, six sockets with lit rims). At 1x the frame reads as an abandoned hall at once
+(dim stone, two broken table halves, holes, weeds, a cold hall). Judged on `v6r4-hall-ruined-3x.png`,
+`v6r4-hall-ruined-dusk-3x.png`, `v6r4-hall-mixed-3x.png` and `v6r4-ruin-set-8x.png` against the V6r2 images and
+`v6q13-hall-3x.png`, with a 1x whole frame and 3x crops of the table, the entry hall, the Hearth room, the Last Seat, the Larder
+and dusk. Answers to the coordinator's look: (a) confirmed, (b) confirmed in part, (c) confirmed (see items 1, 2 and 3).
+
+V6r3 items: 1 met, 2 met, 3 met, 4 met, 5 mostly met (two groups and a gap, but see item 1 below), 6 met, 7 met (wreath no
+longer a noose; basket and bell jar read at 3x), 8 met at 3x (small at 1x), 9 met, 10 met, 11 met, 13 to 15 met, 12 left for
+the hand draw round by design.
+
+1. **Should:** (a) confirmed. The table wreck (both halves, about 3x x 660 to 1900, y 540 to 700) reads olive or green grey at 1x,
+   a cooler and greener hue than the hall stone and the oak of the restored table. It looks like mossy slabs, not old oak, and it
+   is the largest mass in the frame. Shift its planks to a silvered brown (the same hue family as the Hearth room boards),
+   keep the lit faces one step above the stone, and leave the grey only in the grain lines. The red cloth scrap is right.
+2. **Should:** (b) confirmed in part. The two shafts are now a pale floor patch (about 3x x 700 to 830 and x 1700 to 1830,
+   y 190 to 330) with a darker band below, and the dim body from the hole down is nearly invisible, so at 1x the patch reads as a
+   bleached floor, not light from the hole. The hole, the patch and the motes do still line up under each other, so the logic is
+   recoverable. Add a faint two step lighter column of floor and wall between each hole and its patch (a dither on every other
+   pixel), or a narrow lit streak on the wall face under the hole, so the eye connects them.
+3. **Should:** (c) confirmed. The Larder slate (the chequer floor, about 3x x 1700 to 2150, y 1250 to 1450) is a dark olive
+   green grey with lighter pink grey diamonds, the one remaining green floor and cooler than the Shelf and the Last Seat. Shift
+   the dark checks to the same grey brown as the hall stone so only the cask, sacks and shelves carry colour.
+4. **Should:** the Hearth room boards are now lighter and yellower than the hall flags (a warm tan at 1x), so the west bay looks
+   like a lit room next to the dim hall. Pull the boards one step darker and one step greyer, so the Foragers' Shelf and the Hearth
+   room sit at the same value as the Larder.
+5. **Should:** the cold hearths and the Hearth room's window are at best small dark shapes at 1x (the hearth at about 3x x 260 to
+   400, y 190 to 250 in the Hearth room). Raise the soot hood's lit lip one step and put the ash heap two tiles wide so the
+   hearth reads at 1x.
+6. **Could:** the water bay tank and the board bay are fine at 3x, but the board is smaller than the bay and its scraps are one
+   pixel each at 1x; make two scraps two pixels wide.
+7. **Could:** the vines are all one bright green, the highest chroma in the frame. Take them one step darker and make half of
+   them dry brown, so the weeds stay a small accent.
+8. **Could:** the dusk frame is a flat multiply, as agreed. The scrolls are one step dimmer and still the brightest thing, which is
+   right; no change.
+
+Procedural textures the hand draw round must replace, concretely:
+- the diagonal rubble heaps: the same two or three shapes in about 20 places (great hall floor, both bays, passages);
+- the dust drifts along every wall foot, a continuous uniform brown scalloped band (dark triangles under the wall in the great
+  hall, entry hall and both side rooms);
+- the floor pits: the Hearth room and Shelf slots (dark horizontal bars of two widths, about 10 in the Shelf) and the round
+  craters in the great hall and the Shelf (the same oval, about 8 times);
+- the floor cracks: the same short vertical stroke, plus the cracked flagstone joints that repeat one pattern across the hall;
+- the wall vines (the same two sprites, about 12 times) and the grass tufts on the floor (one sprite);
+- the wall gaps and the wall breach (the same dark patch with the rubble below);
+- the table plank grain (identical horizontal line rows on both halves and the stub);
+- the Last Seat chequer tiles and its irregular pits (the same four pits);
+- the ash and soot spill around the two hearths and the cobwebs (the same four corner webs).
+Vary each by hand and cluster them, leaving the big floors bare.
