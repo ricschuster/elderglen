@@ -162,3 +162,23 @@ with its stable. Look only, never sampled (ADR 0002).
 
 - **F1 owner's look (2026-12-17):** "Same family, yes." The coop is the key frame; F2 starts from
   it. The F1h2 fixes (winter pen, wall seam) followed the look.
+
+- **F2a (2026-12-17): big coop seed (Opus).** `art-source/objects/coop-big-seed.py` writes
+  `objects/coop-big.png` and `coop-big-winter.png`, the base coop's size, anchor, footprint,
+  door and doorstep (96 by 100, anchor (48, 99), door x 17 to 31, rows 63 to 95, door tile
+  (1, 2)); numbers in `objects/coop-big-spec.json`. The base coop grown: the front gable house
+  is wider (x 0 to 74 against 0 to 64, apex x 37), its roof weathered oak shingles at a lower
+  pitch than the thatch (so the wider gable keeps the height, top row 1), courses along the
+  eaves with uneven joints and a few newer, browner shingles, an oak ridge capping, a carved
+  finial. The pen gives way to a nest box lean-to on the right (x 72 to 95): a low limewashed
+  box on the same plinth, a pent shingle roof falling away from the house, three oak egg flaps
+  under a rail, so the nest boxes show from outside. Kept from the base: plinth, limewash
+  between oak posts, the wall plate as lintel, the door, the round vent, the hat peg, the hen
+  hatch and cleated ramp. More worked: a scalloped bargeboard with drops every 4 px, a longer
+  apex pendant, a middle post and brace, a small four pane window for the hens' light. Winter:
+  snow as shape on both planes and the lean-to roof with the eave courses showing under a
+  ragged edge, a lip on the verge, caps on the plinth ledge, sills, flap rail and ramp; the
+  shingle colour is the same all year. Structure pass only; the F2b shape pass follows.
+  Review images: `art-source/build/review/f2a-coop-big-3x.png` and
+  `f2a-coop-big-winter-3x.png`, the cottage, the base coop and the big coop side by side
+  (`python3 objects/coop-review.py f2a --tiers`).
