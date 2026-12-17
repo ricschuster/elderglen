@@ -488,4 +488,3 @@ with its stable. Look only, never sampled (ADR 0002).
   point for F6 or a later art step: the closed picture shows no slide, so closed and open differ
   mainly by the raised board and the lit straw; a closed picture with the slide down over the
   arch would make the swap read more clearly.
-
