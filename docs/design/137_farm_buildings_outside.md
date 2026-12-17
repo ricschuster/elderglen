@@ -182,3 +182,24 @@ with its stable. Look only, never sampled (ADR 0002).
   Review images: `art-source/build/review/f2a-coop-big-3x.png` and
   `f2a-coop-big-winter-3x.png`, the cottage, the base coop and the big coop side by side
   (`python3 objects/coop-review.py f2a --tiers`).
+
+- **F2b (2026-12-17): big coop shape pass (Opus).** `art-source/objects/coop-big-shape-pass.py`
+  starts from the F2a seed output (kept as `build/coop-big-f2a.png`) and writes both PNGs; the
+  PNGs are now the source and `coop-big-seed.py` is frozen. Size, anchor, footprint, door and
+  hatch spot unchanged. Mass: a 6 px verge of stacked shingle ends over a deeper scalloped
+  bargeboard, eave ends that thicken and drop 3 rows over the corner posts, a lit rim along the
+  back verge, an oak ridge capping with board joints and a turned finial outlined against it.
+  Shingles: courses along the eaves with wandering edges and widths, longer shingles with short
+  joint ticks, one value per shingle (no dither), lighter by the ridge and falling toward the
+  eaves and the silhouette, a few proud or newer shingles. Lean-to raised (front edge rows 65 to
+  71): a shingle plane with a thick front edge over a fascia board, its low end 2 px proud of
+  the wall, its high end tucked under the main eave behind a stepped lead flashing with the
+  eave's shadow. Two egg flaps (in place of three), each two boards with a strap hinge and a
+  turn button, a stud between them. The window drawn as the cottage's (dark frame and glass,
+  single glints, reveal shadow, light sill line). A solid cleated plank ramp. Trodden earth with
+  a ragged edge and a little straw along the front. Winter: snow lumps with blue grey
+  undersides, a ragged edge with the eave courses showing dulled, a rim and hanging lumps, snow
+  on the ridge capping and finial, a rounded lip with drips on the verge, the lean-to's butt
+  courses showing under its snow, caps on the ledges, a snow yard with hen tracks. Review
+  images: `build/review/f2b-coop-big-3x.png` and `f2b-coop-big-winter-3x.png`
+  (`python3 objects/coop-review.py f2b --tiers`).
