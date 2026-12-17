@@ -3246,3 +3246,30 @@ separate, and the east bench cushions stay readable. (d) Compared with V6q11: cl
 4. **Could:** add a 1 px darker row under the seat front edge on the runner side, so the seat has a lip shadow above the apron.
 5. **Could:** give the west bench one plain pad, or a folded cloth, so the two benches are not a bare one and a cushioned one, if
    the owner wants them to match.
+
+### Built: V6r1 (2026-12-16)
+
+The seed of the ruined hall key frame on the T plan (56 by 37). `seed_ruin.py` (frozen, refuses to overwrite without `--force`)
+writes 48 pieces to `art-source/interiors/kingdom/ruin/` from explicit ASCII shapes and hand lists (no noise): floor holes
+(`hole-a`, `hole-big`, `hole-plank`, `hole-long`), rubble heaps, dust, fallen beams and planks, broken trestles and stools,
+stave piles, weeds, vines, cobwebs, cracks, wall gaps, and ruined variants derived from the restored PNGs (torn hangings, the six
+reward objects, the tank, the board, the plaque, the cold hearths, the high seat). `keyframe_hall_ruined.py` imports the
+restored composer's loading, shell and helpers, and composes the ruin by region. Review images (not committed):
+`v6r1-hall-ruined-3x.png`, `v6r1-hall-ruined-dusk-3x.png`, `v6r1-hall-mixed-3x.png`, `v6r1-ruin-set-8x.png`.
+
+- **Region split** (pixel rects from the `hall.json` regions, walls included): Foragers' Shelf, Larder, Hearth room, The Last
+  Seat, Water bay, Guests' Board bay, and "shared" (great hall, hearth bay, entry hall, the room passages, the runner). A set of
+  ruined regions chooses what is ruined; the rest is the restored frame pasted by region. The mixed frame (Foragers' Shelf and
+  Larder restored) shows the seams at the room edges.
+- **Ruined look:** a neutral dim (day 0.64, dusk 0.46, palette snapped, regions only), bare walls with wall gaps, cracks and
+  vines, torn hangings, no lamps (bracket stubs), no rugs and no runner, cracked and holed floors, rubble, weeds at wall feet,
+  cobwebs in corners, two daylight shafts in the great hall under a fallen roof spot, the Long Table as scattered trestles,
+  planks and stools on its footprint, cold soot hearths, and each reward object broken or empty (empty basket, broken wheel,
+  shattered cloche, cracked tank without water, bare board, dead wreath, broken boat, crownless stand). Scrolls stay bright.
+  The aisle x 400 to 464 and the door are kept clear of holes and rubble; hall.json is untouched.
+- **Median grey:** restored day 149, ruined day 100, ruined dusk 68 (restored dusk 93), mixed 100 (day).
+- **Weakest for the shape pass:** the wreckage is small and thin at 3x (the table reads as scattered sticks, not a collapsed
+  table); holes are plain ovals, `hole-big` is a 2x scale of `hole-a`; the dust piles are faint; the cold hearths are a flat
+  dark fill; the Larder slate and the Last Seat chequer keep a strong colour under the dim; the mixed seam is a hard cut at the
+  room edge (a game-side wash will cover it); the hang-stitch and tank bay pieces are dark blocks; the runner was dropped
+  (no rotted remnant yet); the shafts are plain dithered bands.
