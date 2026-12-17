@@ -471,3 +471,21 @@ with its stable. Look only, never sampled (ADR 0002).
   the gate opens and closes. Review images: `build/review/f2bg-barn-3x.png`,
   `f2bg-barn-winter-3x.png`, `f2bg-barn-open-3x.png` and `f2bg-barn-open-winter-3x.png` (the
   human by the people door, the cow by the gate; `python3 objects/coop-review.py f2bg --barn`).
+
+- **F2ch (2026-12-17): coop hen hatches open (Sonnet).** Ruling 5. `art-source/objects/coop-hatch-open.py`
+  reads the six coop pictures at HEAD with `git show` and writes `coop-open.png`,
+  `coop-open-winter.png`, `coop-big-open.png`, `coop-big-open-winter.png`, `coop-deluxe-open.png`
+  and `coop-deluxe-open-winter.png`; the closed pictures are unchanged. The closed hatch (F1r) is
+  a low dark arch with no slide board, so the open picture adds one: a 10 by 3 row slide board
+  raised on the wall above the hatch (lit top edge, dark underside, peg handle) between two guide
+  rails, its shadow on the limewash below, a flat run of lit straw on the hatch floor with darker
+  dashes behind it, and a lit sill over the cleated ramp. Same marks on all three coops (the
+  hatch is the same size and shape; the base is 3 rows higher up the wall relative to the
+  frame). Winter: a little snow on the slide's top edge and a trodden patch on the sill. Hand
+  placed pixels only. Each spec JSON gets a `hatch` rect (slide, hatch and sill) and the open
+  file name. Review: `python3 objects/coop-review.py f2ch --tiers3 --open` writes
+  `build/review/f2ch-coop-deluxe-open-3x.png` and `f2ch-coop-deluxe-open-winter-3x.png`. Open
+  point for F6 or a later art step: the closed picture shows no slide, so closed and open differ
+  mainly by the raised board and the lit straw; a closed picture with the slide down over the
+  arch would make the swap read more clearly.
+
