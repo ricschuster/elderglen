@@ -215,16 +215,16 @@ function seedDeficit(s) {
   return def;
 }
 /**
- * Where to stand, facing up, to use each room's scroll in the hall map. Only
+ * Where to stand, and the facing, to use each room's scroll in the T plan hall map (as `bundles.mjs`). Only
  * rooms with bundles are listed in play; the rest are here for completeness.
  */
 const SCROLL_STAND = {
-  "foragers-shelf": [4, 2],
-  larder: [4, 14],
-  hearth: [43, 2],
-  "last-seat": [43, 14],
-  "water-room": [28, 6],
-  "guests-board": [35, 10],
+  "foragers-shelf": [14, 21, "up"],
+  larder: [39, 21, "up"],
+  hearth: [4, 7, "up"],
+  "last-seat": [49, 7, "up"],
+  "water-room": [22, 21, "left"],
+  "guests-board": [31, 21, "right"],
 };
 /** Hand-ins the hall would accept right now: [bundleIdx, bundleId, itemId, room]. */
 function giveList() {
@@ -388,8 +388,8 @@ async function visitHall() {
   const rooms = [...new Set(list0.map((g) => g[3]))];
   for (const room of rooms) {
     // Each room has its own scroll, and its panel lists only its bundles.
-    const [sx, sy] = SCROLL_STAND[room];
-    await openService(sx, sy, "hall", "up");
+    const [sx, sy, dir] = SCROLL_STAND[room];
+    await openService(sx, sy, "hall", dir);
     for (let n = 0; n < 40; n++) {
       const list = (await giveList()).filter((g) => g[3] === room);
       if (list.length === 0) break;
