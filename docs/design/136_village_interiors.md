@@ -3803,9 +3803,9 @@ The hall in game as baked region pictures (ruling V6s), no art changed and `hall
 
 ### Owner ruling: V6s collision (2026-12-17)
 
-4. **Hall collision follows the room's state.** A restored room blocks its furniture (tables, benches, counters,
-   the reward object). A ruined room blocks only big wreckage (rubble heaps, fallen beams, the reward stand); small
-   debris and holes stay walkable. Collision changes when the room flips. The main aisle and every door stay clear.
+**Ruling 4. Hall collision follows the room's state.** A restored room blocks its furniture (tables, benches, counters,
+the reward object). A ruined room blocks only big wreckage (rubble heaps, fallen beams, the reward stand); small
+debris and holes stay walkable. Collision changes when the room flips. The main aisle and every door stay clear.
 
 ### Built: V6s2 (2026-12-17)
 
