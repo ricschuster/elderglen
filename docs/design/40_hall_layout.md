@@ -94,9 +94,11 @@ Tile numbers are from the mockup, for the map build to settle (about 56 by 37 ti
 
 - Great hall 10,6,34,12. Hearth bay 23,3,8,3, the hearth fire at x 25 to 28 on its back row (blocks) and the
   plaque region 24,2,6,1 in the wall row above. Entry hall 22,18,10,12, narrowing to 25,30,4,3; the
-  door is x 25 to 28 on row 33 (exit 4 tiles wide), the entry point (27,32).
+  doorway is x 25 to 28 on row 33 with a one tile exit at (27,33) (owner rule 2026-11-12, every
+  interior door is one tile), the entry point (27,32).
 - Water tank bay 21,19,1,5 and Guests' Board bay 32,19,1,5 (one deep, outside the 10 clear). Their
-  scrolls are at (21,21) and (32,21).
+  scrolls are at (21,21) and (32,21). The six room scrolls are wall fixtures, reached from one tile like a
+  sign (owner, 2026-12-16); counters keep the two tile rule of note 86.
 - Foragers' Shelf 10,21,9,8 and Larder 35,21,9,8, each with a passage 3 by 2 (rows 24 to 25) to the
   entry hall. Hearth room 1,7,7,10 and The Last Seat 46,7,7,10, each with a passage 2 by 3 (rows 11 to 13).
   Room scrolls sit in the middle of each room's top edge: (14,20), (39,20), (4,6), (49,6).

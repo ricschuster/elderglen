@@ -19,6 +19,12 @@ const MAPS = [
   "outpost-rooms",
   "hall",
 ];
+// Blocked ground tiles that are not floor a player stands on: the tops of the hall's tank and
+// board bays (one deep, below the great hall) and the two room scrolls set in the wall row
+// (note 40 decision 9).
+const SKIP: Record<string, string[]> = {
+  hall: ["21,19", "32,19", "14,20", "39,20"],
+};
 const WALL = 7;
 const DOOR = 9;
 
@@ -45,6 +51,7 @@ describe("village interior top walls", () => {
         // A doorway in an inner partition (the steward's rooms at 11,13) has only its lintel
         // above it with floor beyond: that is not a top wall.
         if (v === DOOR && above !== 0 && above !== WALL) continue;
+        if (SKIP[id]?.includes(`${x},${y}`)) continue;
         if (k < 3) bad.push(`${x},${y} has ${k}`);
       }
     expect(bad.slice(0, 12)).toEqual([]);
