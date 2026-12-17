@@ -221,11 +221,13 @@ export function flagBlock(x: number, y: number): string {
   return FLAG_BLOCKS[h % FLAG_BLOCKS.length]!;
 }
 
-/** The farm house's face strip per map column (the key frame's choice: posts, the window over the start window, patches). */
+/**
+ * The farm house's face strip per map column (the key frame's choice: posts, patches). The window
+ * lintel strip goes in a built-in window's own wall only (`houseWindowFace`, note 135).
+ */
 export const HOUSE_STRIPS: Readonly<Record<number, string>> = {
   26: "post",
   33: "post",
-  34: "window",
   38: "post",
   42: "post",
   47: "post",
@@ -250,8 +252,8 @@ export interface CellArt {
 export interface PickOptions {
   /** Cells (y * width + x) that are a doorway out. */
   doors?: ReadonlySet<number>;
-  /** The face strip of a map column. */
-  strip?: (x: number) => string;
+  /** The face strip of a face cell. */
+  strip?: (x: number, y: number) => string;
   /** Stair cells (y * width + x) and their column; drawn before a doorway or a floor. */
   stairs?: ReadonlyMap<number, StairRole>;
 }
@@ -326,7 +328,7 @@ export function pickCell(
   const k = faceRow(g, x, y);
   const cls = rimClasses(g, x, y);
   if (k >= 0) {
-    const strip = (options.strip ?? defaultStrip)(x);
+    const strip = (options.strip ?? defaultStrip)(x, y);
     const art: CellArt = { base: `face-${strip}-${k}`, overlays: [] };
     if (!cls) return art;
     const covered = new Uint8Array(TS * TS);
@@ -382,7 +384,7 @@ export interface Shell {
 export function composeShell(
   json: TiledMapJson,
   layers: readonly TiledLayer[],
-  strip: (x: number) => string = defaultStrip,
+  strip: (x: number, y: number) => string = defaultStrip,
 ): Shell {
   const { width, height } = json;
   const ids = new Int32Array(width * height);

@@ -14,15 +14,7 @@ describe("start furniture follows the player's people (note 133, ruling 4)", () 
         ...g.furniture.save().placed.map((p) => p.id),
       ];
       const style = styleOfPeople(people);
-      for (const kind of [
-        "bed",
-        "hearth",
-        "table",
-        "chair",
-        "rug",
-        "window",
-        "plant",
-      ]) {
+      for (const kind of ["bed", "hearth", "table", "chair", "rug", "plant"]) {
         const found = ids.filter((id) => {
           const f = furnitureById(id);
           return f?.kind === kind && f.style === style;

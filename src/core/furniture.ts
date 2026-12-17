@@ -1,6 +1,7 @@
 import furnitureData from "../content/furniture.json";
 import type { Outcome } from "./actions";
 import { HOUSE_LAYOUT, houseTile5, isHouseMap, legacyHouseTile } from "./house";
+import { houseWindowAt } from "./house-windows";
 import type { FarmMap } from "./map";
 import { itemById } from "./items";
 import { peopleOf, type People } from "./look";
@@ -413,10 +414,13 @@ export function canStand(
   const def = furnitureById(id);
   const tiles = id ? footprintTiles(x, y, def, rot) : [{ x, y }];
   // A wall piece hangs on back wall tiles (blocked, with floor below), free of other wall pieces.
+  // On a built-in house window only a window hangs: it swaps the window's style (note 135).
   if (def?.wall)
     return tiles.every(
       (t) =>
         map.isBackWall(t.x, t.y) &&
+        (def.kind === "window" ||
+          !houseWindowAt(mapId, g.houseTier, t.x, t.y)) &&
         !map.exitAt(t.x, t.y) &&
         !map.entries.some((e) => e.x === t.x && e.y === t.y) &&
         !map.serviceAt(t.x, t.y) &&
@@ -735,7 +739,7 @@ const startSlots = (): { kind: string; at: [number, number][] }[] => [
     kind: "rug",
     at: at5([34, 28], [35, 28]),
   },
-  { kind: "window", at: at5([34, 23]) },
+  // No window: the house's windows are built in (note 135, built-in windows).
   {
     kind: "plant",
     at: at5([40, 26], [40, 27]),

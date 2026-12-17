@@ -109,6 +109,7 @@ import { LIGHTNING_ROD } from "../core/lightning";
 import { decorTiles, isFarmDecor } from "../core/farmdecor";
 import { footprintSize, furnitureById, isHearth } from "../core/furniture";
 import { furnitureFrame } from "../core/furnitureart";
+import { shownHouseWindows } from "../core/house-windows";
 import { CAVE_MAP, caveDehydratorDone } from "../core/cave";
 import {
   GREENHOUSE_FADE_ROW,
@@ -449,7 +450,12 @@ export function drawGround(farm: FarmScene): void {
   drawRoomLamps(farm, ts);
   drawHall(farm);
   drawPlaqueMarks(farm);
-  for (const p of farm.state.furniture.each(farm.mapId)) {
+  // The built-in house windows (note 135) draw as the hung window they look like, unless a bought
+  // window hangs over one.
+  const builtIn = shownHouseWindows(farm.mapId, farm.state.houseTier, (x, y) =>
+    farm.state.furniture.wallAt(farm.mapId, x, y),
+  );
+  for (const p of [...farm.state.furniture.each(farm.mapId), ...builtIn]) {
     const def = furnitureById(p.id);
     const lampLit = !!def?.light && (isHearth(p.id) ? !!p.lit : farm.lampsOn());
     const frame = def

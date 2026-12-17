@@ -10,7 +10,14 @@ import {
   type RoomsPlan,
   type RoomsShell,
 } from "../core/interior-rooms";
-import { composeShell, NO_RIM, TS, type Shell } from "../core/interior-shell";
+import {
+  composeShell,
+  defaultStrip,
+  NO_RIM,
+  TS,
+  type Shell,
+} from "../core/interior-shell";
+import { houseWindowFace, houseWindows } from "../core/house-windows";
 import { GROUND_LAYER, layerBase, type TiledLayer } from "../core/map";
 import { stampPlaceholder, type MapArtEnv, type MapArtPass } from "./mapart";
 import { TILES_KEY } from "./placeholder-textures";
@@ -119,7 +126,11 @@ function paintHouse(env: MapArtEnv, set: string): void {
   if (base === "collision") return;
   let shell = shells.get(env.layers);
   if (!shell) {
-    shell = composeShell(env.json, env.layers);
+    // A built-in window's wall gets the window lintel strip (note 135, built-in windows).
+    const windows = houseWindows(env.mapId, env.houseTier ?? 0);
+    shell = composeShell(env.json, env.layers, (x, y) =>
+      houseWindowFace(windows, x, y) ? "window" : defaultStrip(x),
+    );
     shells.set(env.layers, shell);
   }
   if (layer.name.startsWith("fixtures")) {
