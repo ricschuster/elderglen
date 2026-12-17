@@ -1,0 +1,96 @@
+{
+  "comment": "Deluxe coop (note 137, F2d), objects/coop-deluxe.png and coop-deluxe-winter.png, seeded by objects/coop-deluxe-seed.py from the F2h big coop (frozen after its shape pass: the PNGs are then the source). The same size, anchor, footprint, door and doorstep as the base and big coops (coop-spec.json), so the game's door tile holds. All numbers in the picture's pixels. The bottom 48 rows (52 to 99) are the 6 by 3 tile footprint, 96 wide; the main roof rises above it to row 1. The big coop's house and nest box lean-to kept; a dovecote stands on the lean-to roof (x 78 to 95, its weathervane up to row 12) and a feeder (hopper, chute and trough) fills the left bay. No overhang past the footprint's width.",
+  "width": 96,
+  "height": 100,
+  "doorX": 24,
+  "baseRow": 95,
+  "anchor": {
+    "x": 48,
+    "y": 99
+  },
+  "door": {
+    "x": 17,
+    "y": 63,
+    "w": 15,
+    "h": 33
+  },
+  "doorstep": {
+    "x": 15,
+    "y": 96,
+    "w": 19,
+    "h": 4
+  },
+  "solid": {
+    "x": 0,
+    "y": 52,
+    "w": 96,
+    "h": 48
+  },
+  "footprint": {
+    "w": 6,
+    "h": 3
+  },
+  "doorTile": {
+    "x": 1,
+    "y": 2
+  },
+  "henHatch": {
+    "x": 53,
+    "y": 80,
+    "w": 8,
+    "h": 8
+  },
+  "window": {
+    "x": 51,
+    "y": 66,
+    "w": 11,
+    "h": 9
+  },
+  "nestBoxes": {
+    "x": 72,
+    "y": 72,
+    "w": 24,
+    "h": 24
+  },
+  "vent": {
+    "x": 37,
+    "y": 46,
+    "r": 4
+  },
+  "dovecote": {
+    "x": 78,
+    "y": 12,
+    "w": 18,
+    "h": 51,
+    "body": {
+      "x": 80,
+      "y": 41,
+      "w": 15,
+      "h": 22
+    }
+  },
+  "pigeonholes": {
+    "rows": [45, 52],
+    "ledges": [48, 55]
+  },
+  "feeder": {
+    "hopper": {
+      "x": 5,
+      "y": 59,
+      "w": 10,
+      "h": 12
+    },
+    "chute": {
+      "x": 8,
+      "y": 71,
+      "w": 4,
+      "h": 17
+    },
+    "trough": {
+      "x": 4,
+      "y": 87,
+      "w": 12,
+      "h": 8
+    }
+  }
+}

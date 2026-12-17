@@ -6,6 +6,10 @@ coop door, a cow and a hen at game size, every standing sprite on the game groun
 (placed-machines/redraw/review_shadow.py). Composed at 1x, scaled 3x nearest. The animals are
 painted from their code grids in src/scenes/art-animals.ts (parsed, review use only).
 Run from art-source/: python3 objects/coop-review.py [prefix]  (prefix default f1a)
+With --tiers (note 137 F2): the cottage, the base coop and the big coop side by side, the people
+by the big coop's door; writes build/review/{prefix}-coop-big-3x.png and -winter-3x.png.
+With --tiers3 (note 137 F2d): the cottage and all three coops (base, big, deluxe), the people by
+the deluxe coop's door; writes build/review/{prefix}-coop-deluxe-3x.png and -winter-3x.png.
 """
 import os
 import re
@@ -72,12 +76,12 @@ def animal(key):
     return im
 
 
-def scene(winter):
+def scene(winter, tiers=0):
     v = "home-winter" if winter else "home"
     sfx = "-winter" if winter else ""
     cot, coop = pic(f"cottage{sfx}.png", v), pic(f"coop{sfx}.png", v)
     G = 160                       # the ground row the pictures stand on
-    Wd, Hd = 340, G + 14
+    Wd, Hd = (340 + 110 * tiers), G + 14
     out = Image.new("RGBA", (Wd, Hd), (200, 214, 220, 255) if winter else (150, 196, 214, 255))
     grass = (226, 232, 236, 255) if winter else (96, 148, 62, 255)
     out.paste(Image.new("RGBA", (Wd, Hd - (G - 60)), grass), (0, G - 60))
@@ -85,10 +89,15 @@ def scene(winter):
     out.alpha_composite(cot, (cx0, G - cot.height + 1))
     kx = cx0 + cot.width + 14
     out.alpha_composite(coop, (kx, G - coop.height + 1))
+    for stem in ("coop-big", "coop-deluxe")[:tiers]:   # the next tiers; people by the last
+        kx += coop.width + 16
+        coop = pic(f"{stem}{sfx}.png", v)
+        out.alpha_composite(coop, (kx, G - coop.height + 1))
     human, brim = figure("human-m"), figure("halfling-m")
     hen, cow = animal("animal-chicken"), animal("animal-cow")
     # (sprite, left x, bottom row, kind)
-    stand = [(brim, kx - 17, G + 3, "fig"), (human, kx + 1, G + 5, "fig"),
+    hx = kx + 17 if tiers == 2 else kx + 1   # the deluxe's feeder bay kept in view
+    stand = [(brim, kx - 17, G + 3, "fig"), (human, hx, G + 5, "fig"),
              (hen, kx + 60, G + 6, "ani"), (cow, kx + 100, G + 4, "ani")]
     for im, x, b, kind in stand:
         size = rs.figure_size() if kind == "fig" else rs.figure_size(im.width * 0.7)
@@ -98,7 +107,10 @@ def scene(winter):
 
 
 os.makedirs(OUT, exist_ok=True)
-PREFIX = sys.argv[1] if len(sys.argv) > 1 else "f1a"
-for winter, name in ((False, f"{PREFIX}-coop-3x.png"), (True, f"{PREFIX}-coop-winter-3x.png")):
-    scene(winter).save(os.path.join(OUT, name))
+TIERS = 2 if "--tiers3" in sys.argv else (1 if "--tiers" in sys.argv else 0)
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+PREFIX = ARGS[0] if ARGS else "f1a"
+STEM = ("coop", "coop-big", "coop-deluxe")[TIERS]
+for winter, name in ((False, f"{PREFIX}-{STEM}-3x.png"), (True, f"{PREFIX}-{STEM}-winter-3x.png")):
+    scene(winter, TIERS).save(os.path.join(OUT, name))
     print("wrote", os.path.join("build", "review", name))

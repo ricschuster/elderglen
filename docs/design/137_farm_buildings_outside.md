@@ -139,3 +139,189 @@ with its stable. Look only, never sampled (ADR 0002).
   blanket with a narrow band of eave thatch below, no moss; pen snow with blue-grey shade and
   tracks, hurdles dark with snow on the upper rods and stake heads. Review images:
   `build/review/f1r-coop-3x.png` and `f1r-coop-winter-3x.png`.
+
+- **F1h (2026-12-17): hand draw round (Opus).** `art-source/objects/coop-hand.py` starts from
+  the F1r pictures as committed (read with `git show`, so a rerun never applies the round twice)
+  and writes both PNGs. Roof: a flat base per zone (lit only next to the ridge, darker toward
+  the eaves, a dark line above the lip), then straw streaks placed one by one down the slope
+  from hand lists; ridge roll, bargeboard and moss kept. Thatch value now matches the cottage
+  (planes without outline: mean step 3.68 and luminance 132.9 against the cottage's 3.68 and
+  133.3; F1r was 3.80 and 136.5). Verge lip: one hand chosen profile per row, so the light
+  roll and the dark underside step in a Bayer like rhythm. Pen: a hand drawn grid of a straw
+  mat with ragged edges, bare earth with scuffs and scratches and a ragged foot, in place of
+  the boxed floor. Limewash: lone checker pixels cleared, hand daubs placed. Winter: the summer
+  roof with its bright straw dulled, snow over the ridge side with a hand written ragged edge
+  per row, drips down the slope, lump shadows and snow on the lip's top, thatch showing at the
+  eaves as on the cottage. Fix round after the coordinator's look: a hand drawn winter pen
+  (lumps, hurdle shade, hen tracks, ragged edge), brown pen earth in place of orange, shorter
+  staggered left plane streaks, firmer snow lumps. Review images: `build/review/f1h-coop-3x.png`
+  and `f1h-coop-winter-3x.png`.
+  F1h2: the winter pen got a ragged edge, snow lumps on the bottom rail, a blue grey shade band
+  on the wall side, hand placed hollows and hen tracks, and the one pixel seam between the wall
+  and the pen is closed with hand placed floor tones in both seasons.
+
+- **F1 owner's look (2026-12-17):** "Same family, yes." The coop is the key frame; F2 starts from
+  it. The F1h2 fixes (winter pen, wall seam) followed the look.
+
+- **F2a (2026-12-17): big coop seed (Opus).** `art-source/objects/coop-big-seed.py` writes
+  `objects/coop-big.png` and `coop-big-winter.png`, the base coop's size, anchor, footprint,
+  door and doorstep (96 by 100, anchor (48, 99), door x 17 to 31, rows 63 to 95, door tile
+  (1, 2)); numbers in `objects/coop-big-spec.json`. The base coop grown: the front gable house
+  is wider (x 0 to 74 against 0 to 64, apex x 37), its roof weathered oak shingles at a lower
+  pitch than the thatch (so the wider gable keeps the height, top row 1), courses along the
+  eaves with uneven joints and a few newer, browner shingles, an oak ridge capping, a carved
+  finial. The pen gives way to a nest box lean-to on the right (x 72 to 95): a low limewashed
+  box on the same plinth, a pent shingle roof falling away from the house, three oak egg flaps
+  under a rail, so the nest boxes show from outside. Kept from the base: plinth, limewash
+  between oak posts, the wall plate as lintel, the door, the round vent, the hat peg, the hen
+  hatch and cleated ramp. More worked: a scalloped bargeboard with drops every 4 px, a longer
+  apex pendant, a middle post and brace, a small four pane window for the hens' light. Winter:
+  snow as shape on both planes and the lean-to roof with the eave courses showing under a
+  ragged edge, a lip on the verge, caps on the plinth ledge, sills, flap rail and ramp; the
+  shingle colour is the same all year. Structure pass only; the F2b shape pass follows.
+  Review images: `art-source/build/review/f2a-coop-big-3x.png` and
+  `f2a-coop-big-winter-3x.png`, the cottage, the base coop and the big coop side by side
+  (`python3 objects/coop-review.py f2a --tiers`).
+
+- **F2b (2026-12-17): big coop shape pass (Opus).** `art-source/objects/coop-big-shape-pass.py`
+  starts from the F2a seed output (kept as `build/coop-big-f2a.png`) and writes both PNGs; the
+  PNGs are now the source and `coop-big-seed.py` is frozen. Size, anchor, footprint, door and
+  hatch spot unchanged. Mass: a 6 px verge of stacked shingle ends over a deeper scalloped
+  bargeboard, eave ends that thicken and drop 3 rows over the corner posts, a lit rim along the
+  back verge, an oak ridge capping with board joints and a turned finial outlined against it.
+  Shingles: courses along the eaves with wandering edges and widths, longer shingles with short
+  joint ticks, one value per shingle (no dither), lighter by the ridge and falling toward the
+  eaves and the silhouette, a few proud or newer shingles. Lean-to raised (front edge rows 65 to
+  71): a shingle plane with a thick front edge over a fascia board, its low end 2 px proud of
+  the wall, its high end tucked under the main eave behind a stepped lead flashing with the
+  eave's shadow. Two egg flaps (in place of three), each two boards with a strap hinge and a
+  turn button, a stud between them. The window drawn as the cottage's (dark frame and glass,
+  single glints, reveal shadow, light sill line). A solid cleated plank ramp. Trodden earth with
+  a ragged edge and a little straw along the front. Winter: snow lumps with blue grey
+  undersides, a ragged edge with the eave courses showing dulled, a rim and hanging lumps, snow
+  on the ridge capping and finial, a rounded lip with drips on the verge, the lean-to's butt
+  courses showing under its snow, caps on the ledges, a snow yard with hen tracks. Review
+  images: `build/review/f2b-coop-big-3x.png` and `f2b-coop-big-winter-3x.png`
+  (`python3 objects/coop-review.py f2b --tiers`).
+
+- **F2r (2026-12-17): independent review and fixes (Opus).** A fresh reviewer ranked the F2b
+  misses: (1) the grey shingle roof read cold beside the thatch, (2) the lean-to roof read as a
+  fence at 3x and its egg flaps were hard to read at 1x, (3) the finial's stacked rungs read as
+  a ladder, (4) the tuck where the main eave, lean-to and flashing meet was busy, (5) the winter
+  lumps were too pale to read (the winter snow ramp is compressed: only steps 0 to 2 read as
+  shade), (6) the orange newer shingles, (7) the repeated plinth stones under the ramp.
+  `art-source/objects/coop-big-review-fix.py` loads the F2b PNGs (kept as
+  `build/coop-big-f2b.png` and `coop-big-winter-f2b.png`) and writes both PNGs; the winter is
+  rebuilt from the fixed summer with the shape pass's snow. Fixed 1 to 6: the light and mid
+  shingles moved to the bark ramp's warm oak at the same value, about a quarter kept silver as
+  weathered ones; the finial one turned shape (spike, bulb, neck, collar); a plain lead flashing
+  with a shadow on the shingles; the lean-to's course lines as shade with a few dark ticks, no
+  light courses inside the plane; the egg flaps lit board faces in a dark frame with a dark
+  iron strap and a turn button; fewer, rounder winter lumps with a blue grey underside and cast
+  shadow; the newer shingles a step lighter, not orange. Left for the hand draw round: the
+  plinth stones under the ramp, the lean-to roof's stepped top edge (still a little fence like
+  at 3x). Review images: `build/review/f2r-coop-big-3x.png` and `f2r-coop-big-winter-3x.png`.
+
+- **F2h (2026-12-17): big coop hand draw round (Opus).** `art-source/objects/coop-big-hand.py`
+  starts from the F2r pictures as committed (read with `git show`, so a rerun never applies the
+  round twice) and writes both PNGs; no dither, noise or generated streaks are left. Shingle
+  roof: each plane laid in courses of unequal width whose lines wander and break by hand, hand
+  placed joints running down the fall line (a two pixel tick at the course line) and one tone
+  per shingle from hand lists (warm and lit oak, weathered silver kept on about a fifth, old
+  dark ones toward the eaves, two newer ones), three lifted shingles per plane with a lit butt
+  and a deeper shadow. Lean-to roof: a hand drawn grid with an unequal stepped back edge, one
+  lifted butt, a lit rim along the edge and clumped courses (one silver shingle), so it reads as
+  a pent roof, not a fence. Plinth: two courses of unequal stones from hand width lists with
+  chips; nothing repeats under the ramp. Limewash: every panel flattened to one base (the
+  checker gone), then hand shade runs beside the posts and hand daubs; grain ticks on the posts
+  and door planks; the yard strip from hand grids with straw. Winter: the eave courses show
+  under a hand written ragged edge per row on both planes, drips down the fall line, hand
+  stamped lumps with a blue grey underside, the lean-to's snow from a hand grid over its
+  shingles (a ragged underside and caps on the front edge), the yard snow with hen tracks.
+  Review images: `build/review/f2h-coop-big-3x.png` and `f2h-coop-big-winter-3x.png`.
+
+- **F2d (2026-12-17): deluxe coop seed (Opus).** `art-source/objects/coop-deluxe-seed.py`
+  writes `objects/coop-deluxe.png` and `coop-deluxe-winter.png`, the base and big coops' size,
+  anchor, footprint, door and doorstep (96 by 100, anchor (48, 99), door x 17 to 31, rows 63 to
+  95, door tile (1, 2)); numbers in `objects/coop-deluxe-spec.json`. It starts from the F2h big
+  coop as committed (read with `git show`), so the body, the oak shingle roof, the lean-to, the
+  door, peg, window and hatch carry over, and adds the top tier's two marks. A dovecote stands
+  on the nest box lean-to's roof (x 78 to 95): a small limewashed box between oak corner posts,
+  two tiers of pigeonholes over oak landing ledges, a grey dove on a ledge, its own front gable
+  in oak shingle with a bargeboard, an apex drop and the family's round vent, and an iron hen
+  weathervane on its apex; it gives the deluxe a third gable at the right, so the tier reads in
+  silhouette. A feeder fills the left bay: a boxed oak hopper with a little pitched lid hung
+  under the wall plate, a narrow boxed chute down the wall with two strap bands, and an oak
+  trough with grain on the plinth at its foot. Winter: the same on the big coop's winter
+  picture, with snow on the dovecote roof (shingles at its eaves), a lip on its bargeboard,
+  the ledges, the hopper lid and in the trough. Structure pass only; the shape pass, review and
+  hand draw round follow. Review images: `art-source/build/review/f2d-coop-deluxe-3x.png` and
+  `f2d-coop-deluxe-winter-3x.png`, the cottage and the three coops side by side, the human in
+  the deluxe's doorway (`python3 objects/coop-review.py f2d --tiers3`).
+
+- **F2db (2026-12-17): deluxe coop shape pass (Opus).** `art-source/objects/coop-deluxe-shape-pass.py`
+  starts from the F2d seed output (kept as `build/coop-deluxe-f2d.png` and
+  `coop-deluxe-winter-f2d.png`), clears the dovecote's and the feeder's areas back to the F2h
+  big coop (read with `git show`) and draws them again; the body, main roof, lean-to, window
+  and hatch are untouched. The PNGs are now the source and `coop-deluxe-seed.py` is frozen.
+  Size, anchor, footprint and door spot unchanged. Dovecote: taller for the top tier's mass
+  (gable apex row 27, the body down to the lean-to roof), its roof laid in oak shingle courses
+  as the main roof (one tone per shingle, a joint tick each, lit on the left plane, a verge of
+  shingle ends over the bargeboard, an oak ridge capping), a tie beam under the gable and its
+  round vent, three tiers of pigeonholes over thin oak ledges with their shadow on the wall.
+  Its sole plate follows the lean-to roof's fall, with a lead flashing apron and the plate's
+  shadow on the shingles below. Two grey doves, one on each upper ledge, each on clear
+  limewash (those tiers keep one hole). The weathervane is an iron hen on a short arrow on a
+  plain post, no cross arms. Feeder: a lidded hopper with a wall gap on both sides (a lit lid
+  top over a lid edge, a flat front face with a lit corner, a shade face, a cleat, its shadow
+  on the wall), the bottom stepping in to a short chute with an iron strap; the trough a back
+  rim, grain, a lit lip, a front face, a dark underside on two feet and its shadow on the
+  plinth. Winter: snow on the dovecote roof in the main roof's tones with a ragged edge per
+  column over the showing eave shingles, drips, a lip on the bargeboard, snow on the ridge
+  capping, caps on the tie beam, ledges and flashing, on the hopper lid and in the trough. No
+  texture marks, noise or dither. Review images: `build/review/f2db-coop-deluxe-3x.png` and
+  `f2db-coop-deluxe-winter-3x.png` (`python3 objects/coop-review.py f2db --tiers3`).
+
+- **F2dr (2026-12-17): deluxe coop review and fixes (Opus).** A fresh reviewer ranked the F2db
+  misses: (1) in winter a strip of bare shingles 9 to 11 px wide ran down the main roof's right
+  eave beside the dovecote and read as an artifact (the big coop's winter has the same strip,
+  left as it is), (2) the feeder read as a turned column (a capital lid, a shaded shaft, a base),
+  (3) the dovecote's two big holes a tier read as tower windows, with a plain limewash stretch
+  above the sole plate, (4) the doves were pale blots at 1x.
+  `art-source/objects/coop-deluxe-review-fix.py` loads the F2db PNGs (kept as
+  `build/coop-deluxe-f2db.png` and `coop-deluxe-winter-f2db.png`) and writes both PNGs. Fixed 1
+  to 4: the winter snow runs on to 2 to 4 px of the right eave with a ragged edge per row from
+  a hand list, as the left plane; the feeder a tall flat box hopper filling the bay under an
+  overhanging lid, horizontal board joints and a lit corner (no round shading), standing in a
+  long low trough that runs in front of the corner post, grain at its foot; each dovecote tier a
+  row of small 2 by 2 pigeonholes (three, or two beside a dove) over a limewash sill, and a
+  projecting oak rat course across the posts closing the plain stretch; the doves compact (head,
+  lit breast, darker belly and tail, a dark beak), one facing each way. Size, anchor, footprint
+  and door spot unchanged; no texture marks, noise or dither. Left for the hand draw round: the
+  doves are still only specks at 1x, the hopper could show a grain window, the dovecote is still
+  tall and narrow. Review images: `build/review/f2dr-coop-deluxe-3x.png` and
+  `f2dr-coop-deluxe-winter-3x.png` (`python3 objects/coop-review.py f2dr --tiers3`).
+
+- **F2dh (2026-12-17): deluxe coop hand draw round (Opus).** `art-source/objects/coop-deluxe-hand.py`
+  starts from the F2dr pictures as committed (read with `git show`, so a rerun never applies the
+  round twice) and writes both PNGs. Only the deluxe's own parts are redrawn; the body, main
+  roof, lean-to, window and hatch keep F2h's hand marks. Size, anchor, footprint, door spot and
+  the F2dr shapes unchanged; no dither, noise or generated streaks. Dovecote: its roof laid from
+  a hand grid as the main roof (a dark line at each course's high side with gaps, two pixel
+  joint ticks down the fall line, one tone per shingle, a weathered one, a lifted butt at the
+  eave), the old checker of shingle ends gone; grain ticks on the corner posts and the rat
+  course, a few limewash daubs, two stray dove pixels cleared, the pigeonholes untouched. Doves:
+  a lit head over a mid grey back, a dark tail and belly and a dark beak (the upper one faces
+  right, the lower left), so they hold against the limewash at 1x. Hopper: a framed grain
+  window with grain in it and a lit sill, grain ticks on its boards, grain heaped under its
+  mouth and along the trough by hand. Weathervane: the hen on a clean arrow (a shaft and a
+  chevron head clear of the post). Winter: two small lumps on the dovecote roof, drips into the
+  showing shingles, ragged snow on the ledges with drips under them, a mound on the hopper lid
+  with two drips, a ragged fill in the trough with one grain showing, and four drips along the
+  main roof's right eave band. Big coop carried fix: `art-source/objects/coop-big-winter-strip.py`
+  starts from the F2h winter picture (`git show`) and runs F2dr's `winter_strip` on it (snow to
+  2 to 4 px of the right eave beside the lean-to, a ragged edge per row from the same hand list)
+  plus the same four drips; nothing else on the big coop changes, and that eave now matches the
+  deluxe's pixel for pixel. Left: the dovecote is still tall and narrow; the doves are small
+  birds, not features. Review images: `build/review/f2dh-coop-deluxe-3x.png` and
+  `f2dh-coop-deluxe-winter-3x.png` (`python3 objects/coop-review.py f2dh --tiers3`).
