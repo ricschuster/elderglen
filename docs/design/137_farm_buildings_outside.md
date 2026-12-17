@@ -350,3 +350,31 @@ with its stable. Look only, never sampled (ADR 0002).
   Structure pass only; the F2bb shape pass follows. Review images:
   `art-source/build/review/f2ba-barn-3x.png` and `f2ba-barn-winter-3x.png`
   (`python3 objects/coop-review.py f2ba --barn`).
+
+- **F2bb (2026-12-17): base barn shape pass (Opus).** `art-source/objects/barn-shape-pass.py`
+  starts from the F2ba seed output (kept as `build/barn-f2ba.png` and `barn-winter-f2ba.png`)
+  and writes both PNGs; the PNGs are now the source and `barn-seed.py` is frozen. Size, anchor,
+  footprint, door opening, door tile and the room for the big and deluxe tiers unchanged.
+  Silhouette: the bell shaped roof is now a long hip roof, straight hip slopes from a longer
+  ridge (x 20 to 91), softly rounded only at the shoulders and into the eave, top still at row
+  8, the eave lip at rows 74 to 79; narrow hip end planes inside the outline, the left lit, the
+  right in shade, with a lit and a dark arris. Main thatch: the cottage's value (mean step 3.70
+  against the cottage's 3.68), rounded lumps from a broad embossed field with no dither and no
+  lone pixels, lighter toward the ridge, a dark line above the lip, straw streaks placed one by
+  one down the fall, ragged hip edges with a few straw ends; the stray moss pixels removed. The
+  ridge a block cut band with two hazel liggers and a scalloped skirt, no peg dots. Cross gable:
+  planes lumped the same way, a swept valley into the main thatch (gutter shade on both sides,
+  straw ends crossing it), the gable ridge ending in a rounded cap on the main roof with its
+  shadow on the right plane, the coop's verge lip (thicker and rounder at the apex and the
+  ends), its shadow on the main eave lip. Doors: four planks per leaf with grooves and lit
+  edges, three ledges with cast shadows, braces from the hinge side up to the meeting stiles,
+  dark iron straps with rivets and pintles on the top and bottom ledges, a wooden latch bar with
+  an iron keeper, knots. Plinth of unequal rounded fieldstones in two courses; the bays
+  repainted with the coop's daub bulge and soft shade under the wall plate. Vent slits and
+  window left as seeded. Winter from the summer picture plus snow: wet thatch, a ragged lower
+  edge per column with eave thatch showing below and a shadow under it, a rounded overhang with
+  blue grey undersides, drips, lumps on the blanket, the right hip in blue grey shade, the ridge
+  roll and skirt showing through, a snow lip in runs on the eave and the gable verge (thicker at
+  the apex), a blue grey valley line, caps on the plinth ledge, the sill and the slit heads.
+  Review images: `art-source/build/review/f2bb-barn-3x.png` and `f2bb-barn-winter-3x.png`
+  (`python3 objects/coop-review.py f2bb --barn`).
