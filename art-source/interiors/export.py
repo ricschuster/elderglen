@@ -573,6 +573,11 @@ def hall():
         data["fronts"].append({"key": f"int-hall-front-{i}", "region": f["region"], "state": f["state"], "x": f["x"],
                                "y": f["y"], "foot": f["foot"]})
     write_rgba("interior-hall-fronts", fr, *HALL_FRONT, "int-hall-")
+    mk = b["marks"]
+    write_rgba("interior-hall-marks", {"unlit": mk["unlit"], **{f"lit-{i}": a for i, a in enumerate(mk["lit"])}}, 9, 9,
+               "int-hall-mark-")
+    data["plaque"] = {"rect": mk["plaque"], "spots": mk["spots"], "unlit": "int-hall-mark-unlit",
+                      "lit": [f"int-hall-mark-lit-{i}" for i in range(6)]}
     with open(os.path.join(ROOT, "src", "content", "hall-art.json"), "w") as f:
         json.dump(data, f, indent=2)
         f.write("\n")

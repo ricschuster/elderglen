@@ -230,6 +230,29 @@ def seam_pictures(plain, mixed_):
     return out
 
 
+PLAQUE = (kh.BX - 44, 7, 88, 14)  # x, y, w, h: the plaque over the hearth's hood (`plaque`, 88x14)
+MARK = 9  # a mark's box; mark i is centred (9 + 14 i, 7) in the plaque
+
+
+def marks(rest, ruin):
+    """V6s3: the plaque's six marks. The lit pictures are the six gems cut from the restored frame (cut by the pixels
+    that differ from the plaque's brown, so the dark rim goes with them); the one unlit picture is a socket cut from the
+    ruined frame's plaque (the ruined hand art, not darkened) by the round mask the socket was drawn with."""
+    px, py, _, _ = PLAQUE
+    spots = [(px + 9 + 14 * i - 4, py + 7 - 4) for i in range(6)]
+    lit = []
+    for x, y in spots:
+        a = rest[y:y + MARK, x:x + MARK].copy()
+        bg = a[0, 0].copy()
+        a[(a == bg).all(-1)] = 0
+        lit.append(a)
+    x, y = spots[2]
+    un = ruin[y:y + MARK, x:x + MARK].copy()
+    yy, xx = np.mgrid[-4:5, -4:5]
+    un[np.hypot(xx, yy) > 4.3] = 0
+    return {"plaque": [px, py, px + PLAQUE[2], py + PLAQUE[3]], "spots": [list(s) for s in spots], "unlit": un, "lit": lit}
+
+
 def bake():
     """Everything the export writes: region pictures, seams, fronts, lamps, windows."""
     pal, g, w, h, t = setup()
@@ -258,4 +281,4 @@ def bake():
     lamps = [{"x": l[0], "y": l[1], "flip": l[0] > 384, "region": kr.region_of(l[0] + 4, l[1] + 4)} for l in kh.LAMPS]
     windows = [{"x": x, "y": y, "region": kr.region_of(x + 8, y + 16)} for x, y in kh.WINP]
     return {"regions": regions, "seams": seam_pictures(plain, mix), "fronts": fr, "lamps": lamps, "windows": windows, "blocks": blocks,
-            "size": (w * TS, h * TS)}
+            "marks": marks(rest, ruin), "size": (w * TS, h * TS)}

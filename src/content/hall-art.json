@@ -751,5 +751,25 @@
         [7, 7]
       ]
     }
+  },
+  "plaque": {
+    "rect": [388, 7, 476, 21],
+    "spots": [
+      [393, 10],
+      [407, 10],
+      [421, 10],
+      [435, 10],
+      [449, 10],
+      [463, 10]
+    ],
+    "unlit": "int-hall-mark-unlit",
+    "lit": [
+      "int-hall-mark-lit-0",
+      "int-hall-mark-lit-1",
+      "int-hall-mark-lit-2",
+      "int-hall-mark-lit-3",
+      "int-hall-mark-lit-4",
+      "int-hall-mark-lit-5"
+    ]
   }
 }
