@@ -10,7 +10,12 @@ import {
   refillEnergy,
   setWeather,
   stepHouseTier,
+  debugHours,
+  debugPlaces,
+  type DebugPlace,
 } from "../core/debug";
+import { clockText } from "../core/clock";
+import { maps } from "../content/maps";
 import { stageList } from "../core/stages";
 import { allItems, ITEM_GROUPS } from "../core/items";
 import { QUALITIES, withQuality, type Quality } from "../core/quality";
@@ -41,6 +46,12 @@ export class DebugScene extends Phaser.Scene {
   private quality: Quality = "normal";
   /** The Art list is open (note 119): the keys that came from sheets. */
   private artList = false;
+  /** The hour list is open (note 42, Time). */
+  private hours = false;
+  /** The Go to list is open (note 42): groups, then maps, then a map's ways in. */
+  private places = false;
+  private placeGroup: DebugPlace["group"] | undefined;
+  private placeMap: DebugPlace | undefined;
 
   constructor() {
     super("debug");
@@ -54,6 +65,10 @@ export class DebugScene extends Phaser.Scene {
     this.group = undefined;
     this.quality = "normal";
     this.artList = false;
+    this.hours = false;
+    this.places = false;
+    this.placeGroup = undefined;
+    this.placeMap = undefined;
   }
 
   create(): void {
@@ -79,6 +94,20 @@ export class DebugScene extends Phaser.Scene {
 
   /** Esc: leave the item picker, or close the menu from the top list. */
   private back(): void {
+    if (this.hours) {
+      this.hours = false;
+      this.menu.cursor = 0;
+      this.say("");
+      return;
+    }
+    if (this.places) {
+      if (this.placeMap) this.placeMap = undefined;
+      else if (this.placeGroup) this.placeGroup = undefined;
+      else this.places = false;
+      this.menu.cursor = 0;
+      this.say("");
+      return;
+    }
     if (this.artList) {
       this.artList = false;
       this.menu.cursor = 0;
@@ -119,13 +148,17 @@ export class DebugScene extends Phaser.Scene {
     const g = this.state;
     this.money.setText(`Money ${g.money}g`);
     this.menu.setRows(
-      this.artList
-        ? this.artRows()
-        : this.stages
-          ? this.stageRows()
-          : this.picker
-            ? this.pickerRows()
-            : this.toolRows(),
+      this.hours
+        ? this.hourRows()
+        : this.places
+          ? this.placeRows()
+          : this.artList
+            ? this.artRows()
+            : this.stages
+              ? this.stageRows()
+              : this.picker
+                ? this.pickerRows()
+                : this.toolRows(),
     );
   }
 
@@ -234,6 +267,34 @@ export class DebugScene extends Phaser.Scene {
         ],
       },
       {
+        label: "Time",
+        detail: `${clockText(g.day.clock.minutes)}; a jump keeps you where you stand`,
+        buttons: [
+          {
+            text: "Pick hour",
+            run: () => {
+              this.hours = true;
+              this.menu.cursor = 0;
+              this.say("");
+            },
+          },
+        ],
+      },
+      {
+        label: "Go to",
+        detail: "any map, at one of its ways in",
+        buttons: [
+          {
+            text: "Open",
+            run: () => {
+              this.places = true;
+              this.menu.cursor = 0;
+              this.say("");
+            },
+          },
+        ],
+      },
+      {
         label: "Season",
         detail: `${dateOf(g.day.clock.day).season}; a jump sets day 1 at noon and reloads the map`,
         buttons: (["spring", "summer", "fall", "winter"] as const).map(
@@ -326,6 +387,103 @@ export class DebugScene extends Phaser.Scene {
         ],
       },
     ];
+  }
+
+  /** Whole hours, 6:00 to 1:00: the clock jumps there and the map reloads with you on the same tile. */
+  private hourRows(): Row[] {
+    const g = this.state;
+    return debugHours().map((m) => ({
+      label: clockText(m),
+      detail: m === Math.floor(g.day.clock.minutes / 60) * 60 ? "now" : "",
+      buttons: [
+        {
+          text: "Go",
+          run: () => {
+            g.day.clock.minutes = m;
+            const farm = this.farm();
+            const ts = farm.map.tileSize;
+            this.leaveFor({
+              map: farm.mapId,
+              entry: farm.entryName,
+              x: Math.floor(farm.pos.x / ts),
+              y: Math.floor(farm.pos.y / ts),
+            });
+          },
+        },
+      ],
+    }));
+  }
+
+  /** Go to: the two groups, then the maps of one, then the ways in of a map with more than one. */
+  private placeRows(): Row[] {
+    const all = debugPlaces(maps);
+    const go = (map: string, entry: string) => ({
+      text: "Go",
+      run: () => this.leaveFor({ map, entry }),
+    });
+    if (this.placeMap) {
+      const p = this.placeMap;
+      return p.entries.map((e) => ({
+        label: `${p.map}: ${e}`,
+        buttons: [go(p.map, e)],
+      }));
+    }
+    if (this.placeGroup) {
+      return all
+        .filter((p) => p.group === this.placeGroup)
+        .map((p) => ({
+          label: p.map,
+          detail:
+            p.entries.length > 1 ? `${p.entries.length} ways in` : p.entries[0],
+          buttons: [
+            p.entries.length > 1
+              ? {
+                  text: "Open",
+                  run: () => {
+                    this.placeMap = p;
+                    this.menu.cursor = 0;
+                    this.say("");
+                  },
+                }
+              : go(p.map, p.entries[0]!),
+          ],
+        }));
+    }
+    return (["Indoors", "Outdoors"] as const).map((group) => ({
+      label: group,
+      detail: `${all.filter((p) => p.group === group).length} maps`,
+      buttons: [
+        {
+          text: "Open",
+          run: () => {
+            this.placeGroup = group;
+            this.menu.cursor = 0;
+            this.say("");
+          },
+        },
+      ],
+    }));
+  }
+
+  /** The farm scene's map, entry and player, for a reload in place. */
+  private farm(): {
+    mapId: string;
+    entryName: string;
+    pos: { x: number; y: number };
+    map: { tileSize: number };
+  } {
+    return this.scene.get("farm") as unknown as ReturnType<DebugScene["farm"]>;
+  }
+
+  /** Close the menu and reload the farm scene on a map (as the Season jump does). */
+  private leaveFor(data: {
+    map: string;
+    entry: string;
+    x?: number;
+    y?: number;
+  }): void {
+    this.scene.stop();
+    this.scene.get("farm").scene.restart(data);
   }
 
   /** Art sources (note 119): the count of texture keys by sheet and painter. */

@@ -59,3 +59,36 @@ export function finishBuild(g: GameState): boolean {
 export function refillEnergy(g: GameState): void {
   g.day.energy.restore(g.day.energy.max);
 }
+
+/** A map the debug menu can jump to, with its ways in (note 42, Go to). */
+export interface DebugPlace {
+  map: string;
+  /** Indoors: the map has a "door" entry (houses, shops, rooms); else outdoors. */
+  group: "Indoors" | "Outdoors";
+  /** Entry names, "door" first, then the rest in map order, each once. */
+  entries: string[];
+}
+
+/** Every map by id with its entries, grouped indoors and outdoors, sorted by id. Maps with no entry are left out. */
+export function debugPlaces(maps: {
+  ids: readonly string[];
+  get(id: string): { entries: readonly { name: string }[] };
+}): DebugPlace[] {
+  return [...maps.ids]
+    .sort()
+    .map((map): DebugPlace => {
+      const names = [...new Set(maps.get(map).entries.map((e) => e.name))];
+      const door = names.includes("door");
+      return {
+        map,
+        group: door ? "Indoors" : "Outdoors",
+        entries: door ? ["door", ...names.filter((n) => n !== "door")] : names,
+      };
+    })
+    .filter((p) => p.entries.length > 0);
+}
+
+/** The whole hours the debug menu offers, in minutes since midnight: 6:00 to 1:00 (the day ends at 2:00). */
+export function debugHours(): number[] {
+  return Array.from({ length: 20 }, (_, i) => (6 + i) * 60);
+}

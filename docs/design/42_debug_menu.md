@@ -72,12 +72,20 @@ needs no change to the menu. The picker needs a way to list all items, so
 
 ## Not in the first version
 
-- Teleport to a map or tile. The farm map and its exits are quick enough to
-  walk, and `farmDebug` still reports the position.
 - Unlock-everything buttons (all bundles, all tool tiers). Add one per system
   when a playtest needs it, not before.
-- Time of day. The clock is part of the day length tuning, so a wrong value
-  could hide a bug rather than expose one. Skip to next morning is enough.
+
+## Time and Go to (added 2026-12-17)
+
+The owner asked for both on 2026-12-17; the first version had left them out.
+
+- **Time:** a row opens a list of whole hours, 6:00 to 1:00. Picking one sets the clock
+  there, forward or back, and reloads the map with the player on the same tile.
+- **Go to:** a row opens Indoors and Outdoors (a map with a `door` entry is indoors),
+  then the maps of one by id. A map with one way in goes straight there; a map with
+  more opens its entries (`door` first). It ignores gates and conditions: a dev tool.
+
+`debugHours` and `debugPlaces` in `src/core/debug.ts` hold the lists (unit tested).
 
 ## Console hooks
 

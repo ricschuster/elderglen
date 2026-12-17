@@ -7,7 +7,10 @@ import {
   refillEnergy,
   setWeather,
   stepHouseTier,
+  debugHours,
+  debugPlaces,
 } from "../src/core/debug";
+import { maps } from "../src/content/maps";
 import { MAX_HOUSE_TIER, houseOrderUpgrade, WOOD } from "../src/core/house";
 import { allItems } from "../src/core/items";
 import { newGame } from "../src/core/save";
@@ -87,5 +90,27 @@ describe("item groups for the picker", () => {
   it("every item has a group, so none falls into Other", () => {
     const loose = allItems().filter((i) => i.group === undefined);
     expect(loose.map((i) => i.id)).toEqual([]);
+  });
+});
+
+describe("Go to and Time lists (note 42)", () => {
+  it("lists every map with entries, houses at their door first", () => {
+    const places = debugPlaces(maps);
+    const by = new Map(places.map((p) => [p.map, p]));
+    expect(by.get("general-store")).toMatchObject({ group: "Indoors" });
+    expect(by.get("general-store")!.entries[0]).toBe("door");
+    expect(by.get("hearthwell")!.group).toBe("Outdoors");
+    expect(by.get("hearthwell")!.entries).toContain("from_farm");
+    for (const p of places) {
+      expect(p.entries.length).toBeGreaterThan(0);
+      expect(new Set(p.entries).size).toBe(p.entries.length);
+    }
+  });
+
+  it("offers whole hours from 6:00 to 1:00, inside the day", () => {
+    const h = debugHours();
+    expect(h[0]).toBe(6 * 60);
+    expect(h.at(-1)).toBe(25 * 60);
+    expect(h.every((m) => m % 60 === 0)).toBe(true);
   });
 });
