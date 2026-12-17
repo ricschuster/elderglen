@@ -159,3 +159,6 @@ with its stable. Look only, never sampled (ADR 0002).
   F1h2: the winter pen got a ragged edge, snow lumps on the bottom rail, a blue grey shade band
   on the wall side, hand placed hollows and hen tracks, and the one pixel seam between the wall
   and the pen is closed with hand placed floor tones in both seasons.
+
+- **F1 owner's look (2026-12-17):** "Same family, yes." The coop is the key frame; F2 starts from
+  it. The F1h2 fixes (winter pen, wall seam) followed the look.
