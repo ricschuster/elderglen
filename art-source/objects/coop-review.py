@@ -12,6 +12,7 @@ With --tiers3 (note 137 F2d): the cottage and all three coops (base, big, deluxe
 the deluxe coop's door; writes build/review/{prefix}-coop-deluxe-3x.png and -winter-3x.png.
 With --barn (note 137 F2ba): the cottage, the base coop and the base barn, the people by the
 barn's doors, the cow in front of them; writes build/review/{prefix}-barn-3x.png and -winter-3x.png.
+With --open (F2ch, with --tiers3 or alone): the coops' open hen hatch pictures, names carry -open.
 From F2bg on it also writes the open gate pictures, {prefix}-barn-open-3x.png and
 -open-winter-3x.png, with the human by the people door and the cow by the gate.
 """
@@ -108,7 +109,8 @@ def barn_scene(winter, stem="barn"):
 def scene(winter, tiers=0):
     v = "home-winter" if winter else "home"
     sfx = "-winter" if winter else ""
-    cot, coop = pic(f"cottage{sfx}.png", v), pic(f"coop{sfx}.png", v)
+    osf = "-open" if OPEN else ""     # --open: the hen hatches open (F2ch)
+    cot, coop = pic(f"cottage{sfx}.png", v), pic(f"coop{osf}{sfx}.png", v)
     G = 160                       # the ground row the pictures stand on
     Wd, Hd = (340 + 110 * tiers), G + 14
     out = Image.new("RGBA", (Wd, Hd), (200, 214, 220, 255) if winter else (150, 196, 214, 255))
@@ -120,7 +122,7 @@ def scene(winter, tiers=0):
     out.alpha_composite(coop, (kx, G - coop.height + 1))
     for stem in ("coop-big", "coop-deluxe")[:tiers]:   # the next tiers; people by the last
         kx += coop.width + 16
-        coop = pic(f"{stem}{sfx}.png", v)
+        coop = pic(f"{stem}{osf}{sfx}.png", v)
         out.alpha_composite(coop, (kx, G - coop.height + 1))
     human, brim = figure("human-m"), figure("halfling-m")
     hen, cow = animal("animal-chicken"), animal("animal-cow")
@@ -136,6 +138,7 @@ def scene(winter, tiers=0):
 
 
 os.makedirs(OUT, exist_ok=True)
+OPEN = "--open" in sys.argv
 TIERS = 2 if "--tiers3" in sys.argv else (1 if "--tiers" in sys.argv else 0)
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 PREFIX = ARGS[0] if ARGS else "f1a"
@@ -149,6 +152,7 @@ if "--barn" in sys.argv:
         barn_scene(winter, stem).save(os.path.join(OUT, name))
         print("wrote", os.path.join("build", "review", name))
     sys.exit(0)
-for winter, name in ((False, f"{PREFIX}-{STEM}-3x.png"), (True, f"{PREFIX}-{STEM}-winter-3x.png")):
+OS = "-open" if OPEN else ""
+for winter, name in ((False, f"{PREFIX}-{STEM}{OS}-3x.png"), (True, f"{PREFIX}-{STEM}{OS}-winter-3x.png")):
     scene(winter, TIERS).save(os.path.join(OUT, name))
     print("wrote", os.path.join("build", "review", name))

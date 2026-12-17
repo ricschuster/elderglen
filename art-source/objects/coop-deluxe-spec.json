@@ -92,5 +92,13 @@
       "w": 12,
       "h": 8
     }
+  },
+  "hatch": {
+    "x": 52,
+    "y": 76,
+    "w": 10,
+    "h": 13,
+    "open": "coop-deluxe-open.png",
+    "slide": "raised on the wall, 10 x 3 rows at y=76, rails 1 px either side"
   }
 }

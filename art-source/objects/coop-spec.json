@@ -44,5 +44,13 @@
     "x": 32,
     "y": 46,
     "r": 4
+  },
+  "hatch": {
+    "x": 44,
+    "y": 74,
+    "w": 10,
+    "h": 15,
+    "open": "coop-open.png",
+    "slide": "raised on the wall, 10 x 3 rows at y=74, rails 1 px either side"
   }
 }
