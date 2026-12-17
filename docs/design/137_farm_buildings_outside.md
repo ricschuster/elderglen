@@ -127,3 +127,15 @@ with its stable. Look only, never sampled (ADR 0002).
   and soft shade under the wall plate in the bays. Winter: the same shapes with a softer snow edge
   at the side eaves and caps on the stake heads. Review images: `build/review/f1b-coop-3x.png`
   and `f1b-coop-winter-3x.png` (`python3 objects/coop-review.py f1b`).
+
+- **F1r (2026-12-17): independent review and fixes.** A fresh reviewer (Opus) ranked the F1b
+  misses and fixed them with `art-source/objects/coop-review-fix.py`, which loads the F1b PNG
+  (kept as `build/coop-f1b.png`) and writes both PNGs. Roof planes repainted to the cottage's
+  thatch (one step darker, light falling from the ridge, streaks down the slope, no dither); the
+  ridge a thatch roll with a lighter block cut skirt, no bark ladder; the hen hatch a low dark
+  arch on the sill (guides, slide board and high lintel gone); the pen's back hurdle raised 3 px,
+  a straw mat and bare scratched earth with shade under the back hurdle and the wall, stake
+  shadows, a trough with a top face and a ground shadow, darker hurdles. Winter: one snow
+  blanket with a narrow band of eave thatch below, no moss; pen snow with blue-grey shade and
+  tracks, hurdles dark with snow on the upper rods and stake heads. Review images:
+  `build/review/f1r-coop-3x.png` and `f1r-coop-winter-3x.png`.
