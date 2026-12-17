@@ -1,0 +1,93 @@
+# 137 Farm buildings: the outsides
+
+Status: settled 2026-12-17d (owner rulings below). PRIORITIES item 5c step 1 (owner, 2026-12-17d: outsides first, the
+farm buildings before the others, interiors later). Note 126 covered the village only.
+
+## Scope
+
+| Building | Footprint (tiles) | States today | Drawn today |
+| --- | --- | --- | --- |
+| Coop | 6 by 3, door 2nd tile | base, big, deluxe (note 23); footprint never changes | flat placeholder block |
+| Barn | 7 by 4, door 4th tile | base, big, deluxe (note 23) | flat placeholder block |
+| Silo | 3 by 3 | one | flat placeholder block |
+| Stable | 4 by 2, no door | one; the horse stands in front (note 59) | flat placeholder block |
+| Greenhouse | 6 by 4, door 3rd tile | ruin, repaired (notes 31, 55, 60) | first glimpse art (note 119), spring only, older style |
+| Guest cabin | note 53 placeholder size | three styles: log, stone, plank (note 110) | flat placeholder block |
+| Building site | any of the above | the days of a carpenter job | brown scaffold lines |
+
+Not here: the fish pond (PRIORITIES item 6, ponds), the mailbox and shipping bin (already drawn),
+the farm cottage (approved). Interiors are later (item 5c step 3).
+
+## What Stardew shows (checked)
+
+- **Tiers change the outside** (saved Barn and Coop pages, their tier pictures): the same
+  footprint, a new picture per tier. The barn gains a second door, X braced doors and a loft
+  window; the coop goes from a green plank shed with a wooden roof and hay pen to a bigger
+  building with a tiled roof and a weathervane. The cabin has three styles (saved Cabin page,
+  note 110).
+- The greenhouse look is not checked in a picture (the saved page has no images).
+
+## Lore
+
+- The farm is Oriel's (note 126): a human gardener's place, a cob cottage with a thatch roof.
+- The carpenter is a Brimmer household at the sawmill, "the best joinery in town" (note 126).
+  So a farm building is a human farm's building made by Brimmer hands.
+- The greenhouse ruin is from before the player (note 55), repaired by the Larder reward.
+
+## Proposed (Claude)
+
+1. **One farmstead family with the cottage.** Every farm building reads as part of Oriel's
+   farm: the same limewash, oak and warm ground colours as the cottage, roofs in thatch or oak
+   shingle, a stone plinth. The Brimmer carpenter's hand shows in the joinery: a carved
+   bargeboard, a round hatch or vent, a hat peg by each door. Considered: a Brimmer look (turf
+   roofs, byres dug into a bank), a painted plank barn (Stardew).
+2. **A picture per tier (Stardew, checked).** The footprint stays; each tier adds what its
+   animals need and shows it: the base coop a small thatched hen house with a pen, the big coop
+   longer with a shingle roof and nest boxes, the deluxe with a dovecote gable and the feeder
+   chute; the base barn a timber byre, the big barn a loft door and hoist, the deluxe a second
+   door and a stone end wall.
+3. **Seasons as variants** (as the cottage): roof the same colour all year, snow as shape art,
+   creepers and window boxes by season.
+4. **Doors at person height** (note 126 DR1). Review images show a human, a Brimmer, a cow and a
+   hen on the ground shadow, beside the cottage.
+5. **The greenhouse redrawn** in the new style for every season, ruin and repaired.
+6. **Cabins (note 110): three styles kept,** drawn in the valley's materials: log, stone, plank.
+7. **The building site:** one picture of a timber frame with a stack of planks, sized to the
+   footprint, for every building under a carpenter job.
+
+## Order and packages
+
+- **F0 references:** the owner's Stardew screenshots of the farm buildings at each tier
+  (`reference-driving-stardew`), read before drawing.
+- **F1 key frame:** the base coop beside the cottage: seed, shape pass, reviewer, hand draw
+  round, the owner's look. Every later building starts from it.
+- **F2:** the big and deluxe coop, the three barns.
+- **F3:** silo and stable.
+- **F4:** the greenhouse, ruin and repaired.
+- **F5:** the three cabins and the building site.
+- **F6 in game:** pictures replace the placeholders, the fade behind roofs (as the greenhouse),
+  seasons, snow, night.
+
+## Questions for the owner (2026-12-17d)
+
+- **Q1** The look: one farmstead family with the cottage, a Brimmer look, or a painted plank
+  barn (Stardew).
+- **Q2** Tiers: a new picture per tier (Stardew), or one picture that gains details.
+- **Q3** The greenhouse: an old kingdom glass house (stone base, iron glazing bars, a ruin from
+  the kingdom's time), a timber framed glass house built by the farm, or as Stardew (not
+  checked).
+
+## Owner rulings (2026-12-17d)
+
+1. **Cottage family** (proposal 1): every farm building is part of Oriel's farmstead, limewash,
+   oak, thatch or oak shingle, a stone plinth; the Brimmer carpenter shows in the joinery.
+   Considered: a Brimmer look, a painted plank barn (Stardew, checked).
+2. **A picture per tier (Stardew, checked)** for the coop and the barn (proposal 2).
+   Considered: one picture that gains details.
+3. **The greenhouse is an old kingdom glass house:** a stone base and iron glazing bars, a
+   leftover of the kingdom's time like the hall; the ruin has broken panes and vines, the repair
+   makes it whole. Considered: a farm timber glass house, as Stardew (not checked).
+
+## Open
+
+- None for the design. F0 (references) is next, then the F1 key frame.
