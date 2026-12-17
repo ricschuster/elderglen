@@ -87,6 +87,16 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
 3. **The greenhouse is an old kingdom glass house:** a stone base and iron glazing bars, a
    leftover of the kingdom's time like the hall; the ruin has broken panes and vines, the repair
    makes it whole. Considered: a farm timber glass house, as Stardew (not checked).
+4. **A people door and an animal way (Stardew, checked in the F0 base screenshot), 2026-12-17g.**
+   Every coop and barn has one person size door and a separate way for the animals. The coops
+   already have it (the people door and the hen hatch with its ramp) and stay as drawn. The barn:
+   a wide animal gate centred under the front gable, a person size door to its left on the 2nd
+   tile, so the barn's door tile moves from (3, 3) to (1, 3) when the pictures go in game (F6).
+   The deluxe's planned "second door" becomes a wider double gate. Considered: the people door
+   kept on the 4th tile with the gate in the right bay.
+5. **Open and closed (Stardew, checked in the same screenshot), 2026-12-17g.** The barn gate and
+   every coop's hen hatch get an open picture as well as the closed one; in game they show open
+   while the animals are let out and closed at night (F6). Considered: closed only.
 
 ## Open
 
@@ -407,3 +417,31 @@ with its stable. Look only, never sampled (ADR 0002).
   thatch (they still read a little as courses at 3x), and the door braces, which read as a
   mirrored pair and could be drawn by hand. Review images: `build/review/f2br-barn-3x.png` and
   `f2br-barn-winter-3x.png` (`python3 objects/coop-review.py f2br --barn`).
+
+- **F2bh (2026-12-17): base barn hand draw round (Opus).** `art-source/objects/barn-hand.py`
+  starts from the F2br pictures as committed (read with `git show`, so a rerun never applies the
+  round twice), takes the roof masks from `barn-review-fix.py`, and writes both PNGs; no dither,
+  noise or generated streaks are left. Main thatch: a flat lit zone under the ridge skirt, a mid
+  zone and a darker eave zone whose limits drift with the light (lower on the left, higher toward
+  the shaded right) and break into straw fingers per column from hand strings, so no band edge
+  reads as a course at 3x; straw streaks placed one by one down the fall line; the left hip lit,
+  the right hip one even shade plane with its own hand straw; the arrises and the dark line over
+  the lip kept. Value now matches the cottage and the coop (planes: mean step 3.72 and luminance
+  134.1 against the cottage's 133.3; F2br was brighter). Gable planes: one base per plane (left
+  lit, right shade), a valley shade pixel, straw along the rake; the blotches gone. Limewash:
+  every bay flattened to one base (the checker gone), hand shade under the plate, beside the
+  posts, under the braces and the mid rail and at the plinth, hand daubs; grain ticks on the
+  posts and door planks. Doors: two ledged and braced leaves, each brace drawn per row from a
+  hand list, both rising from the lower left and stopping a plank short of the meeting stiles,
+  so the pair reads as two Z braced leaves, not an X or a chevron. Window from a hand grid as
+  the cottage's (dark frame, purple glass, single glints, a reveal shadow, a sill line and its
+  shadow); the vent slits with a dark frame, a shaded head reveal, a lit side reveal and a sill.
+  Winter: the snow's lower edge written per column by hand, with two low lobes heaped on the
+  eave (a lit crest, a rounded turn, a blue grey underside, the deepest shade under the lobes),
+  wet eave thatch showing under it with a shadow line, drips down the fall line, straw ends at
+  the hip silhouettes, the old floating lumps gone, the blanket turning into the right hip in
+  the ramp's shade steps that read (2 on the turn, 1 on the hip); caps on the slit heads and
+  sills, the window head and sill and the left mid rail; a little snow at the plinth foot. Size,
+  anchor, footprint, door, door tile, palette and the room for the big and deluxe tiers
+  unchanged. Review images: `build/review/f2bh-barn-3x.png` and `f2bh-barn-winter-3x.png`
+  (`python3 objects/coop-review.py f2bh --barn`).
