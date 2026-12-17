@@ -1,4 +1,4 @@
-"""V6r2 (note 136, ruined hall key frame on the T plan): the village hall RUINED, shape pass (V6r1 seed, `hand_v6r2.py`).
+"""V6r4 (note 136, ruined hall key frame on the T plan): the village hall RUINED (V6r1 seed, V6r2 shape pass `hand_v6r2.py`, V6r4 review fixes `hand_v6r4.py`).
 
     python3 art-source/interiors/kingdom/keyframe_hall_ruined.py
 
@@ -7,8 +7,8 @@ frozen ruin pieces (`seed_ruin.py`, `ruin/`). The ruin is split into regions: th
 Hearth room, The Last Seat, Water bay, Guests' Board bay) and "shared" (the great hall, the hearth bay, the entry hall and
 the room passages). A set of ruined regions chooses what is ruined; the rest is the restored frame, pasted by region, so a
 mixed frame shows the seams. Ruin is art on the floor only; `hall.json` collision is unchanged. Scrolls stay lit.
-Writes `art-source/build/review/v6r2-hall-ruined-3x.png`, `v6r2-hall-ruined-dusk-3x.png`, `v6r2-hall-mixed-3x.png`
-and `v6r2-ruin-set-8x.png` (not committed). The map is not changed.
+Writes `art-source/build/review/v6r4-hall-ruined-3x.png`, `v6r4-hall-ruined-dusk-3x.png`, `v6r4-hall-mixed-3x.png`
+and `v6r4-ruin-set-8x.png` (not committed). The map is not changed.
 """
 import importlib.util
 import os
@@ -52,26 +52,66 @@ def rect_mask(shape, names):
     return m
 
 
-def snap_unique(out, mask, mult, pal, void_rgb):
+# the dim snaps to palette steps only. Candidate sets: the full palette minus the teal, blue and purple ramps; for brown and grey
+# sources only the neutral ramps (so no hue drift); for the Hearth room and Shelf floors a small silvered wood set (V6r4)
+_SKIP_R = {"shoal", "silver", "glass", "azure", "water", "shingle", "sage", "root", "needle", "crop"}
+_SKIP_S = {("limewash", 0), ("limewash", 1), ("limewash", 2), ("wool", 0), ("wool", 1), ("linen", 0), ("linen", 1), ("cloth", 0)}
+_NEUTRAL = {("stone", i) for i in range(1, 5)} | {("timber", i) for i in range(5)} | {("wool", i) for i in range(2, 6)} | \
+    {("post", i) for i in range(4)} | {("cream", i) for i in range(5)} | {("void", 0)}
+_WOOD = {("timber", 0), ("timber", 1), ("timber", 2), ("timber", 3), ("wool", 2), ("stone", 1), ("post", 0), ("void", 0)}
+
+
+def _cands(pal, keep):
+    ks = [(i, c) for (r, s), i in px.INDEX_OF.items() if (keep(r, s)) for c in [pal[i]] if c is not None]
+    return np.array([c[:3] for i, c in ks], float)
+
+
+def snap_unique(out, mask, mult, pal, void_rgb, wood=None):
     """Multiply the masked pixels by `mult` (3 values, or an array per pixel) and snap to the palette (palette steps only)."""
-    skip = {px.INDEX_OF[key] for key in px.INDEX_OF if key[0] in ("shoal", "silver", "glass", "azure", "water")}  # no teal drift under the dim
-    cols = np.array([c[:3] if i not in skip else (-999, -999, -999) for i, c in enumerate(pal) if c is not None], float)
+    sets = [_cands(pal, lambda r, s: r not in _SKIP_R and (r, s) not in _SKIP_S), _cands(pal, lambda r, s: (r, s) in _NEUTRAL),
+            _cands(pal, lambda r, s: (r, s) in _WOOD)]
     a = np.asarray(out).copy()
     rgb = a[..., :3]
     mask = mask & (a[..., 3] > 0) & (np.abs(rgb.astype(int) - void_rgb).sum(-1) > 0)
     sel = rgb[mask].astype(float)
     m = mult if np.ndim(mult) == 1 else mult[mask]
-    new = sel * m
-    uniq, inv = np.unique(new.round(1), axis=0, return_inverse=True)
-    idx = np.abs(uniq[:, None, :] - cols[None]).sum(-1).argmin(1)
-    rgb[mask] = cols[idx][inv.reshape(-1)].astype(np.uint8)
+    nb = (sel[:, 1] <= sel[:, 0] + 8) & (sel[:, 2] <= sel[:, 1] + 12) & (sel[:, 0] - sel[:, 2] <= 90)
+    cls = np.where(nb, 1, 0)
+    if wood is not None:
+        cls = np.where(nb & wood[mask], 2, cls)
+    key = np.concatenate([(sel * m).round(1), cls[:, None].astype(float)], axis=1)
+    uniq, inv = np.unique(key, axis=0, return_inverse=True)
+    res = np.zeros((len(uniq), 3))
+    for c in range(3):
+        u = uniq[:, 3] == c
+        if u.any():
+            cs = sets[c]
+            res[u] = cs[np.abs(uniq[u][:, None, :3] - cs[None]).sum(-1).argmin(1)]
+    rgb[mask] = res[inv.reshape(-1)].astype(np.uint8)
+    out.paste(Image.fromarray(a, "RGBA"))
+
+
+DUSK = np.array([0.70, 0.69, 0.67])  # V6r4: a neutral grey brown multiply, no palette snap (the palette has no mid neutral between stone 1 and wool 2)
+
+
+def dusk_wash(out, regions):
+    """The dusk light: one neutral multiply over the ruined regions (no purple step; a game side wash does the same at run time)."""
+    a = np.asarray(out).copy()
+    m = (a[..., 3] > 0) & ~rect_mask(a.shape, ALL - set(regions)) & (np.abs(a[..., :3].astype(int) - np.array([23, 15, 11])).sum(-1) > 0)
+    a[..., :3][m] = (a[..., :3][m] * DUSK).astype(np.uint8)
     out.paste(Image.fromarray(a, "RGBA"))
 
 
 def tint(out, pal, regions, dusk):
     void = np.array(pal[kh.ks.VOID][:3])
-    m = np.ones(np.asarray(out).shape[:2], bool) & ~rect_mask(np.asarray(out).shape, ALL - set(regions))
-    snap_unique(out, m, COLD * FACTOR[dusk], pal, void)
+    shp = np.asarray(out).shape
+    m = np.ones(shp[:2], bool) & ~rect_mask(shp, ALL - set(regions))
+    wood = np.zeros(shp[:2], bool)
+    for n in ("hearth", "foragers"):
+        if n in regions:
+            x0, y0, x1, y1 = FLOOR_BOUNDS[n]
+            wood[y0:y1, x0:x1] = True
+    snap_unique(out, m, COLD * FACTOR[False], pal, void, wood)  # V6r4: dusk is a neutral wash over the day dim (see `dusk_wash`)
 
 
 # the Long Table's wreckage: name, x, y (the footprint is x 224..640, y 160..224)
@@ -133,8 +173,7 @@ FOLIAGE = [
     ("weed-b", 566, 330), ("weed-a", 618, 332), ("vine-wall", 586, 306), ("vine-wall", 660, 306), ("cobweb-l", 560, 304), ("cobweb-r", 696, 304),
     ("weed-b", 566, 458), ("weed-a", 684, 458), ("crack-wall", 640, 310),
     # the bays
-    ("vine-corner", 312, 298), ("weed-a", 340, 378), ("cobweb-l", 336, 306), ("vine-corner", 536, 298), ("weed-a", 518, 378),
-    ("cobweb-r", 520, 306),
+    ("vine-corner", 312, 298), ("weed-a", 340, 378), ("vine-corner", 536, 298), ("weed-a", 518, 378),
 ]
 HANG = {"hang-hearth": "hang-hearth-ruin", "banner-seat": "banner-seat-ruin", "hang-forager": "hang-forager-ruin",
         "hang-larder": "hang-larder-ruin", "banner-hall": "banner-hall-ruin", "hang-stitch": "hang-stitch-ruin",
@@ -159,11 +198,12 @@ FLAT += [
     # missing flags: raw earth
     ("flag-gap", 190, 118), ("flag-gap", 560, 246), ("flag-gap", 300, 246), ("flag-gap", 624, 120), ("flag-gap", 590, 350), ("flag-gap", 672, 440),
     # debris clusters
-    ("debris-beam", 330, 238), ("debris-beam", 618, 108), ("debris-beam", 176, 160), ("pole-banner", 316, 126), ("pole-banner", 560, 252),
+    ("debris-beam", 330, 238), ("debris-beam", 618, 108), ("debris-beam", 176, 160), ("pole-banner-red", 316, 126), ("pole-banner", 560, 252),
     ("pole-banner", 186, 262), ("debris-beam", 600, 440), ("debris-beam", 190, 380), ("pole-banner", 36, 100), ("pole-banner", 752, 276),
     ("debris-beam", 64, 120), ("debris-beam", 800, 258),
 ]
-STAND += [("rubble-a", 286, 252), ("plank-b", 276, 250), ("rubble-a", 544, 252), ("plank-c", 520, 248), ("rubble-b", 152, 300),
+STAND += [("rubble-a", 519, 102), ("rubble-a", 186, 344), ("rubble-b", 616, 346), ("rubble-a", 42, 122), ("rubble-b", 786, 122),  # V6r4: under the wall gaps
+          ("rubble-a", 286, 252), ("plank-b", 276, 250), ("rubble-a", 544, 252), ("plank-c", 520, 248), ("rubble-b", 152, 300),
           ("rubble-a", 700, 276), ("rubble-b", 104, 120), ("rubble-a", 60, 276), ("rubble-a", 780, 276), ("rubble-b", 748, 122),
           ("rubble-a", 840, 122), ("rubble-a", 160, 346), ("rubble-a", 292, 346), ("rubble-a", 580, 346), ("rubble-b", 700, 346),
           ("rubble-a", 290, 470), ("rubble-a", 706, 470), ("rubble-b", 20, 122)]
@@ -201,20 +241,19 @@ DRIFTS += [("drift-corner", "t", 160, 96), ("drift-corner", "tr", 688, 96), ("dr
 FLOOR_BOUNDS = {"hearth": (16, 112, 128, 272), "last-seat": (736, 112, 848, 272), "foragers": (160, 336, 304, 464), "larder": (560, 336, 704, 464)}
 # floor ramps dimmed and desaturated per room: (ramp, step) -> (ramp, step)
 FLOORMAP = {}
+_WOODSTEP = {7: 4, 6: 4, 5: 3, 4: 4, 3: 1, 2: 1, 1: 1, 0: 1}  # V6r4: a silvered grey brown, old weathered oak (timber ramp, then the wood snap)
 for _s in range(8):
-    FLOORMAP["hearth", ("siding", _s)] = ("timber", min(4, max(0, _s - 2)))
-    FLOORMAP["hearth", ("bark", _s)] = ("timber", min(4, max(0, _s - 2)))
-    FLOORMAP["hearth", ("thatch", _s)] = ("timber", min(4, max(0, _s - 2)))
-    FLOORMAP["foragers", ("thatch", _s)] = ("timber", min(4, max(0, _s - 2)))
-    FLOORMAP["foragers", ("siding", _s)] = ("timber", min(4, max(0, _s - 2)))
+    for _rm in ("siding", "bark", "thatch"):
+        FLOORMAP["hearth", (_rm, _s)] = ("timber", 4 if (_rm == "bark" and _s == 5) else _WOODSTEP[_s])
+        FLOORMAP["foragers", (_rm, _s)] = ("timber", {5: 4, 4: 3}.get(_s, _WOODSTEP[_s]))
 for _s in range(5):
     FLOORMAP["larder", ("shoal", _s)] = ("stone", min(3, max(1, _s - 1)))
 for _s in range(6):
     FLOORMAP["larder", ("silver", _s)] = ("stone", min(4, max(1, _s - 1)))
-for _s in range(5):
-    FLOORMAP["last-seat", ("stone", _s)] = ("stone", max(1, _s - 1))
+for _s in range(5):  # V6r4: the chequer pulled one step toward the hall stone
+    FLOORMAP["last-seat", ("stone", _s)] = ("cream", 3) if _s == 4 else ("thatch", 5) if _s == 3 else ("stone", max(1, _s - 1))
     FLOORMAP["last-seat", ("gold", _s)] = ("stone", min(3, max(1, _s - 1)))
-SHAFTS = [(252, 98, 252 + 40, 250, 24), (574, 98, 574 - 38, 250, 22)]  # top x, top y, x at the bottom, bottom y, half width
+SHAFTS = [(252, 98, 252, 146, 22), (574, 98, 574, 146, 22)]  # V6r4: straight down from each roof hole, short; top x, top y, x at the bottom, bottom y, half width
 REMNANT = [(336, 424), (448, 520)]  # runner remnants: from y, to y
 LAMP_BRACKETS = []
 
@@ -246,8 +285,8 @@ def runner_remnant(t, pal, out):
 
 
 JIT = [0, 1, 0, 0, -1, 0, 1, 1, 0, -1, -1, 0, 1, 0, -1, 0, 0, 1, -1, 0]  # hand stepped edge offsets, one per 3 rows
-MOTES = [[(262, 120), (270, 134), (258, 152), (281, 160), (266, 176), (276, 190), (288, 204), (272, 214), (292, 226)],
-         [(566, 122), (560, 140), (572, 158), (552, 170), (560, 188), (548, 204), (556, 218), (540, 230), (566, 150)]]
+MOTES = [[(246, 108), (258, 118), (262, 126), (248, 133), (256, 140), (264, 144), (244, 124)],
+         [(568, 110), (580, 120), (562, 128), (576, 136), (570, 142), (584, 146), (566, 120)]]
 
 
 def shaft_strength(h, w, dusk):
@@ -261,28 +300,28 @@ def shaft_strength(h, w, dusk):
             wd = hw * (0.55 + 0.45 * t)
             j = JIT[((y - y0) // 3 + 7 * k) % len(JIT)]
             j2 = JIT[((y - y0) // 3 + 7 * k + 5) % len(JIT)]
-            for zone, st in ((1.12, 0.17), (0.82, 0.3), (0.46, 0.46)):
+            for zone, st in ((1.12, 0.2), (0.82, 0.26), (0.46, 0.34)):
                 a, b = int(round(xc - wd * zone)) + (j if zone > 1 else 0), int(round(xc + wd * zone)) + (j2 if zone > 1 else -j)
                 if zone < 1 and (y - y0) < 6 + 4 * (zone < 0.6):  # a ragged top: the zones start lower
                     continue
                 f[y, a:b + 1] = np.maximum(f[y, a:b + 1], st)
         cx, cy = x1, y1 + 3  # the lit patch at the foot
-        rx, ry = hw + 10, 13
+        rx, ry = hw + 10, 9
         for y in range(cy - ry, cy + ry + 1):
             half = rx * np.sqrt(max(0.0, 1 - ((y - cy) / ry) ** 2))
             j = JIT[(y + 3 * k) % len(JIT)]
             a, b = int(cx - half) + j, int(cx + half) - j
-            f[y, a:b + 1] = np.maximum(f[y, a:b + 1], 0.34)
+            f[y, a:b + 1] = np.maximum(f[y, a:b + 1], 0.24)
             half2 = half * 0.62
-            f[y, int(cx - half2):int(cx + half2) + 1] = np.maximum(f[y, int(cx - half2):int(cx + half2) + 1], 0.5)
-    return f * (0.55 if dusk else 1.0)
+            f[y, int(cx - half2):int(cx + half2) + 1] = np.maximum(f[y, int(cx - half2):int(cx + half2) + 1], 0.32)
+    return f * (0.8 if dusk else 1.0)
 
 
 def draw_shaft(out, pal, dusk, t):
     h, w = np.asarray(out).shape[:2]
     f = shaft_strength(h, w, dusk)
     band = f > 0
-    warm = np.array([1.0, 1.0, 0.94]) if not dusk else np.array([0.9, 0.95, 1.05])
+    warm = np.array([1.0, 1.0, 0.94]) if not dusk else np.array([1.0, 0.97, 0.9])
     snap_unique(out, band, 1 + f[..., None] * warm, pal, np.array(pal[kh.ks.VOID][:3]))
     a = np.asarray(out).copy()
     hi = np.array(pal[px.INDEX_OF[("stone", 4)]][:3], np.uint8)
@@ -296,7 +335,7 @@ def draw_shaft(out, pal, dusk, t):
         tmp = Image.new("RGBA", out.size, (0, 0, 0, 0))
         tmp.alpha_composite(kh.rgba(t["ruin/roof-hole"], pal), (x, y))
         if dusk:
-            snap_unique(tmp, np.ones((h, w), bool), np.array([0.62, 0.66, 0.78]), pal, np.array(pal[kh.ks.VOID][:3]))
+            snap_unique(tmp, np.ones((h, w), bool), np.array([0.8, 0.78, 0.76]), pal, np.array(pal[kh.ks.VOID][:3]))
         out.alpha_composite(tmp)
 
 
@@ -356,9 +395,28 @@ def floor_ruin(base, regions, pal):
 SEAMS = {"foragers": ("e", 304, 384, 416), "larder": ("w", 560, 384, 416), "hearth": ("e", 128, 176, 224), "last-seat": ("w", 736, 176, 224)}
 
 
-def seams(out, pal, t, restored):
+def seams(out, pal, t, restored, swept=None):
     """Draw the threshold on every restored region's seam with a ruined neighbour, and the spill from the ruined side."""
+    # V6r4: a 1 tile value gradient on the restored side (the restored floor dims toward the sill), and one swept floor tile on the shared side
+    grad = np.ones(np.asarray(out).shape[:2] + (3,))
+    gmask = np.zeros(np.asarray(out).shape[:2], bool)
+    for n in restored:
+        if n not in SEAMS:
+            continue
+        side, e, y0, y1 = SEAMS[n]
+        for d in range(16):
+            x = (e - 6 - d) if side == "e" else (e + 5 + d)
+            grad[y0:y1, x] = 0.76 if d < 4 else 0.84 if d < 8 else 0.92 if d < 12 else 0.96
+            gmask[y0:y1, x] = True
     a = np.asarray(out).copy()
+    a[..., :3][gmask] = (a[..., :3][gmask] * grad[gmask]).astype(np.uint8)  # a plain multiply (hue kept), not a palette snap
+    if swept is not None:
+        sw = np.asarray(swept)
+        for n in restored:
+            if n in SEAMS:
+                side, e, y0, y1 = SEAMS[n]
+                xs = slice(e, e + 17) if side == "e" else slice(e - 17, e)
+                a[y0:y1, xs] = sw[y0:y1, xs]
     cols = {k: np.array(pal[px.INDEX_OF[("stone", k)]][:3], np.uint8) for k in range(5)}
     spill = Image.new("RGBA", out.size, (0, 0, 0, 0))
     for n in restored:
@@ -383,12 +441,12 @@ def seams(out, pal, t, restored):
             a[y, sx, :3] = cols[2]
         pcs = [("drift-a", 1 if east else 0), ("drift-b", 0)]
         tr = flip(t["ruin/drift-a"], "l" if east else "r")
-        spill.alpha_composite(kh.rgba(np.ascontiguousarray(tr), pal), (e + 1 if east else e - 1 - tr.shape[1], y0 + 3))
+        spill.alpha_composite(kh.rgba(np.ascontiguousarray(tr), pal), (e + 17 if east else e - 17 - tr.shape[1], y0 + 3))
         tr2 = flip(t["ruin/drift-b"], "l" if east else "r")
-        spill.alpha_composite(kh.rgba(np.ascontiguousarray(tr2), pal), (e + 1 if east else e - 1 - tr2.shape[1], y1 - 3 - tr2.shape[0]))
+        spill.alpha_composite(kh.rgba(np.ascontiguousarray(tr2), pal), (e + 17 if east else e - 17 - tr2.shape[1], y1 - 3 - tr2.shape[0]))
         for nm, dx, yy in (("rubble-a", 5, (y0 + y1) // 2 - 4), ("dust-a", 9, y0 + 9), ("rubble-a", 11, y1 - 12), ("crack-b", 6, y0 + 4)):
             im = kh.rgba(t["ruin/" + nm], pal)
-            spill.alpha_composite(im, (e + dx if east else e - dx - im.width, yy))
+            spill.alpha_composite(im, (e + dx + 14 if east else e - dx - 14 - im.width, yy))
     out.paste(Image.fromarray(a, "RGBA"))
     dimmed = spill
     snap_unique(dimmed, np.ones(np.asarray(dimmed).shape[:2], bool), COLD * FACTOR[False], pal, np.array(pal[kh.ks.VOID][:3]))
@@ -468,8 +526,14 @@ def ruined(base, t, pal, regions, dusk=False):
         for lx, ly, *_ in kh.LAMPS:  # the bracket stubs where the lamps were
             if on(lx + 4, ly + 4):
                 out.alpha_composite(pc("bracket-broken"), (lx + 4, ly + 8))
-    for name, x, y in scrolls:  # the scrolls stay bright and readable
-        out.alpha_composite(kh.rgba(kh.pic(name, t), pal), (x, y))
+    if dusk:
+        dusk_wash(out, regions)
+    sc = Image.new("RGBA", out.size, (0, 0, 0, 0))
+    for name, x, y in scrolls:  # the scrolls stay bright and readable (one step dimmer at dusk only, V6r4)
+        sc.alpha_composite(kh.rgba(kh.pic(name, t), pal), (x, y))
+    if dusk:
+        snap_unique(sc, np.ones(np.asarray(sc).shape[:2], bool), np.array([0.88, 0.88, 0.88]), pal, np.array(pal[kh.ks.VOID][:3]))
+    out.alpha_composite(sc)
     figures(out, pal, t)
     return out
 
@@ -481,7 +545,9 @@ def mixed_frame(base, t, pal, rest_day, restored):
     a = np.asarray(mixed).copy()
     a[rm] = np.asarray(rest_day)[rm]
     mixed = Image.fromarray(a, "RGBA")
-    seams(mixed, pal, t, restored)
+    sw = kh.rgba(floor_ruin(base, ALL - set(restored), pal), pal)
+    tint(sw, pal, ALL - set(restored), False)
+    seams(mixed, pal, t, restored, sw)
     return mixed
 
 
@@ -509,7 +575,7 @@ def set_sheet(t, pal):
     bg = Image.new("RGBA", (im.width, im.height + 10), (122, 108, 94, 255))
     bg.alpha_composite(im, (0, 10))
     big = bg.resize((bg.width * 8, bg.height * 8), Image.NEAREST)
-    ImageDraw.Draw(big).text((8, 6), "V6r2: the ruin pieces (8x)", fill=(235, 225, 205, 255))
+    ImageDraw.Draw(big).text((8, 6), "V6r4: the ruin pieces (8x)", fill=(235, 225, 205, 255))
     return big
 
 
@@ -526,11 +592,11 @@ def main():
     rest_day = kh.compose(base.copy(), t, pal)
     mixed = mixed_frame(base, t, pal, rest_day, ["foragers", "larder"])
     os.makedirs(REVIEW, exist_ok=True)
-    kw.framed(day, "Village hall RUINED, all regions, V6r2 (3x)").save(os.path.join(REVIEW, "v6r2-hall-ruined-3x.png"))
-    kw.framed(dusk, "Village hall RUINED at dusk, V6r2 (3x)").save(os.path.join(REVIEW, "v6r2-hall-ruined-dusk-3x.png"))
-    kw.framed(mixed, "Village hall MIXED: Foragers' Shelf and Larder restored, the rest ruined, V6r2 (3x)").save(
-        os.path.join(REVIEW, "v6r2-hall-mixed-3x.png"))
-    set_sheet(t, pal).save(os.path.join(REVIEW, "v6r2-ruin-set-8x.png"))
+    kw.framed(day, "Village hall RUINED, all regions, V6r4 (3x)").save(os.path.join(REVIEW, "v6r4-hall-ruined-3x.png"))
+    kw.framed(dusk, "Village hall RUINED at dusk, V6r4 (3x)").save(os.path.join(REVIEW, "v6r4-hall-ruined-dusk-3x.png"))
+    kw.framed(mixed, "Village hall MIXED: Foragers' Shelf and Larder restored, the rest ruined, V6r4 (3x)").save(
+        os.path.join(REVIEW, "v6r4-hall-mixed-3x.png"))
+    set_sheet(t, pal).save(os.path.join(REVIEW, "v6r4-ruin-set-8x.png"))
     for label, im in (("restored day", rest_day), ("ruined day", day), ("ruined dusk", dusk), ("mixed", mixed)):
         d = kw.grey(im, pal)
         print(f"{label}: median grey {d[2]:.0f} (quartiles {d[1]:.0f} to {d[3]:.0f})")

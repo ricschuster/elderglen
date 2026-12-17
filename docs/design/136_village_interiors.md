@@ -3377,3 +3377,45 @@ in part, (e) refuted in part (see items 1, 2, 3, 6 and 12).
 15. **Could:** compared with the restored frame there is no remaining warm accent in the great hall; the loss of the red runner
     and the red cloth leaves one brown grey. One faded red thing (a torn banner on a fallen pole, near the lectern) would give the
     eye a place, without the runner (ruling).
+
+### Built: V6r4 (2026-12-16)
+
+The fixes from review V6r3 on the ruined hall key frame. `art-source/interiors/kingdom/hand_v6r4.py` is a one-shot (refuses a
+second run by hashing the 16 V6r2 pieces it rewrites) with explicit rects, strokes, polygons and pixel lists, existing palette
+only; compose, dim and remap changes are in `keyframe_hall_ruined.py`. `hall.json`, game code and the restored frame are
+untouched. Review images (not committed): `v6r4-hall-ruined-3x.png`, `v6r4-hall-ruined-dusk-3x.png`, `v6r4-hall-mixed-3x.png`,
+`v6r4-ruin-set-8x.png`. Median grey: restored day 149, ruined day 100, ruined dusk 68, mixed 100 (V6r2: 99 and 68).
+
+1. **Floors (Must):** the Hearth room and Foragers' Shelf floors map to the timber ramp and snap to a small wood set (timber 1 to
+   3, wool 2, stone 1), so the boards are a silvered grey brown (brown grey with pale grey grain) and the teal joint streaks are
+   gone. Green stays in vines and weeds only. The dim snap no longer lands on teal, blue or purple ramps.
+2. **Roof holes (Must):** `roof-hole` redrawn as a jagged dark gap with a small warm dim sky patch (timber 2 and 3, no brighter
+   than the shaft), three broken rafter ends across it, a lit lip on the bottom edge only. No blue. Dimmer at dusk.
+3. **Dusk (Must):** every ruined region is first dimmed as by day (neutral candidate set for brown and grey sources), then a plain
+   neutral multiply (0.70, 0.69, 0.67) makes dusk, with no palette snap, because the palette has no mid neutral between stone 1
+   and wool 2 and the nearest snap was the purple wool 1. Shaft foot pools are a warm grey, one step above the floor. A game
+   side wash would do the same at run time.
+4. **Bays and plaque (Must):** `board-ruin` has a stone back wall in a cracked timber frame, a torn cork patch, three pinned
+   scraps and one hanging by a single pin. `plaque-ruin` has six readable sockets with lit rims and empty dark centres (all six
+   empty, as the package says; the blue and rust gems are gone). Water bay: the cracked empty tank reads, the bay cobwebs were
+   removed so they no longer net over it and the board.
+5. **Table wreck:** two groups with a 64 px ragged floor gap on the x 400 to 464 aisle line, timber one step lighter, one torn red
+   cloth scrap kept, the thin south planks removed.
+6. **Earth gaps and herb stall:** `flag-gap` redrawn with a jagged broken flagstone edge, grey brown earth (timber 1 and 2, no
+   soil reds). The stall is brown wood with dry brown herbs and two green sprigs.
+7. **Rewards:** the basket (tipped wicker with a torn weave, handle stub, dry stems), the bell jar (lit rim, shards) and the wreath
+   (a half unwound twig ring, three strands, loose ends, a ribbon scrap on the floor, no loop) each have a 1 px lit rim.
+8. **Cold hearths:** both redrawn as a soot black firebox under a grey soot hood with a lit lip, an ash heap, charred log ends and
+   a tipped pot with spilled ash; no hatch, no grid.
+9. **Shafts:** straight down from each roof hole (x 252 and 574, y 98 to 146), shorter, the lit patch on the bare floor north of
+   the wreck.
+10. **Last Seat:** the chequer is pale grey pink and brown (near the hall stone), `tile-gone` and `tile-lift` redrawn as
+    irregular pits.
+11. **Mixed seams:** a 1 tile value gradient (a plain multiply, hue kept) on the restored side of each seam; one swept floor tile
+    on the shared side of the sill, the spill of drifts and rubble moved one tile out.
+12. **Could 13, 14, 15 done:** bigger corner cobwebs; rubble under the five wall gaps; scrolls one step dimmer at dusk only; the
+    banner on the fallen pole near the lectern is faded red (`pole-banner-red`). Could 12 (procedural texture) is left for the
+    hand draw round.
+- **Weakest:** the dusk frame is a multiply, not palette steps; the shaft bodies are faint columns (only the foot pools read); the
+    roof hole's sky patch is dim and small; the Larder slate still has olive dark patches; the cold hearths are small and dark at
+    1x; the board and the wreath read only at 3x.
