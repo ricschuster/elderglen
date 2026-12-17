@@ -499,3 +499,32 @@ with its stable. Look only, never sampled (ADR 0002).
   set its `REV` to 6b7918fc first). Review: `python3 objects/coop-review.py f2ch2 --tiers3` and
   `--tiers3 --open`; closed shows a solid oak board, open shows the dark arch with lit straw and
   the raised slide, clearly different at 1x and 3x.
+
+- **F2Ba (2026-12-17): big barn seed (Opus).** `art-source/objects/barn-big-seed.py` (`FROZEN`
+  False for now) reads the four base barn pictures at commit 2b16b8c9 with `git show` and
+  writes `barn-big.png`, `barn-big-winter.png` (gate closed), `barn-big-open.png` and
+  `barn-big-open-winter.png` (gate open); numbers in `objects/barn-big-spec.json`. Every row from
+  the wall plate down (80 to 127) is the base barn's own, closed and open, so size (112 by 128),
+  anchor (56, 127), footprint, people door, door tile (1, 3), gate, window, hat peg and plinth
+  match. Proposal 2, stepped up as the big coop (F2a): the thatch gives way to weathered oak
+  shingle on the same silhouette (the long hip and the cross gable kept), warm oak (bark 4 to 6)
+  with silver (timber 3 and 4), some weathered brown and a few newer browner shingles; the front
+  plane's courses run along the eave (4 rows: butt, two face rows, the butt shadow) with
+  staggered joints, the hips and the cross gable's planes have courses running back, the left
+  faces lit, the right in shade; an oak ridge capping with joints, oak hip cappings along both
+  arrises, a short capping back from the cross gable's apex, a valley line, a thin eave over a
+  dark fascia. Cross gable: a thin shingle verge over a three row oak bargeboard with drops every
+  4 px, a small finial. The round vent gives way to a boarded loft door (frame, planks, a ledge,
+  strap hinges, a lit sill) under a hoist beam projecting from the apex (top face, end grain, its
+  shadow), an iron pulley under the end, the rope down to a hook and a tied off end on a cleat.
+  Two short struts from the tie beam into the gable's corners. Winter: snow as shape on the front
+  plane, the hips and the cross gable's planes down to a ragged lower edge (hand offsets) with
+  the eave courses showing under it and a shadow line, a lip on the verge, the valley as a shade
+  crease, caps on the ridge capping, the finial, the hoist beam, the loft sill, the tie beam and
+  the struts; the shingle colour is the same all year. Open: the base barn's open gate under the
+  new roof. Structure pass only (per shingle choices, no dither or noise); a shape pass, a review
+  and a hand round follow. Review images: `build/review/f2Ba-barn-big-3x.png`,
+  `f2Ba-barn-big-winter-3x.png`, `f2Ba-barn-big-open-3x.png` and
+  `f2Ba-barn-big-open-winter-3x.png`, the cottage, the base barn and the big barn side by side,
+  the people and the cow by the big barn (`python3 objects/coop-review.py f2Ba --barn-tiers`,
+  with `--open`).
