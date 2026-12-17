@@ -1,0 +1,48 @@
+{
+  "comment": "Base barn (note 137, F2ba), objects/barn.png and barn-winter.png, seeded by objects/barn-seed.py (to be frozen after the F2bb shape pass: the PNGs are then the source). All numbers in the picture's pixels. The bottom 64 rows (64 to 127) are the 7 by 4 tile footprint, 112 wide; the roof rises above it to row 8. The door opening is two plank leaves, x 44 to 67, wider than the door tile (3, 3) (x 48 to 63 of the bottom row), which sits inside it. Room kept for the later tiers: loft door and hoist in the cross gable (vent spot), second door in the right bay (window spot), stone end wall in the left bay. No overhang past the footprint's width.",
+  "width": 112,
+  "height": 128,
+  "doorX": 56,
+  "baseRow": 123,
+  "anchor": {
+    "x": 56,
+    "y": 127
+  },
+  "door": {
+    "x": 44,
+    "y": 82,
+    "w": 24,
+    "h": 42
+  },
+  "doorstep": {
+    "x": 42,
+    "y": 124,
+    "w": 28,
+    "h": 4
+  },
+  "solid": {
+    "x": 0,
+    "y": 64,
+    "w": 112,
+    "h": 64
+  },
+  "footprint": {
+    "w": 7,
+    "h": 4
+  },
+  "doorTile": {
+    "x": 3,
+    "y": 3
+  },
+  "vent": {
+    "x": 56,
+    "y": 64,
+    "r": 5
+  },
+  "window": {
+    "x": 84,
+    "y": 90,
+    "w": 16,
+    "h": 12
+  }
+}
