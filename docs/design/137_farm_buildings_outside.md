@@ -102,3 +102,17 @@ with its stable. Look only, never sampled (ADR 0002).
 
 - **Building site (not checked):** a silo set to 2 construction days drew nothing on the farm but
   still blocked the farmer. So proposal 7 (a timber frame picture) is ours, not Stardew's.
+
+## Built
+
+- **F1a (date 2026-12-17): base coop seed.** `art-source/objects/coop-seed.py` writes
+  `objects/coop.png` and `coop-winter.png`, 96 by 100, anchor bottom centre (48, 99); the bottom
+  48 rows are the 6 by 3 footprint, the door opening x 17 to 31, rows 63 to 95 (door tile (1, 2)).
+  Numbers in `objects/coop-spec.json`. A front gable hen house in the cottage's materials: a
+  fieldstone plinth, limewashed wattle and daub between oak posts, a steep thatched gable (the
+  cottage's thatch ramp) with a block cut ridge, a carved bargeboard with an apex pendant, a
+  round gable vent, a hat peg by the person height door, a hen hatch with a ramp, and a low
+  wattle pen with a trough. Winter: snow as shape on the roof, verge, hurdles and plinth ledge.
+  Structure pass only; the F1b shape pass follows, then the seed is frozen. Review images:
+  `art-source/build/review/f1a-coop-3x.png` and `f1a-coop-winter-3x.png`
+  (`objects/coop-review.py`).
