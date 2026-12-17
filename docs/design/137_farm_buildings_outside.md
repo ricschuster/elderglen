@@ -445,3 +445,29 @@ with its stable. Look only, never sampled (ADR 0002).
   anchor, footprint, door, door tile, palette and the room for the big and deluxe tiers
   unchanged. Review images: `build/review/f2bh-barn-3x.png` and `f2bh-barn-winter-3x.png`
   (`python3 objects/coop-review.py f2bh --barn`).
+
+- **F2bg (2026-12-17): base barn people door and animal gate (Opus).** Rulings 4 and 5.
+  `art-source/objects/barn-doors.py` starts from the F2bh pictures as committed (read with
+  `git show`, so a rerun is repeatable) and writes `barn.png`, `barn-winter.png` (gate closed),
+  `barn-open.png` and `barn-open-winter.png` (gate open, the people door closed). People door:
+  the base coop's door (planks, ledges, strap hinges, latch) copied from `coop.png` onto the 2nd
+  tile, opening x 17 to 31, rows 91 to 123 (door tile (1, 3)), a stud and a lintel framing it,
+  the coop's stone threshold below. The left bay's vent slits and long brace are gone: the bay is
+  limewash again with the plate shade, a short knee brace from the corner post to the plate and
+  hand daubs; the hat hangs on a peg left of the door. Room is kept round the door for the
+  deluxe's stone end wall. Animal gate: two ledged and braced oak leaves, x 41 to 70 (15 each),
+  rows 82 to 123, under the tie beam between the gable posts, braces drawn per row from hand
+  lists (both rising from the lower left, a plank short of the meeting stiles), long strap
+  hinges, a latch bar on the middle ledge, a wide stone step. Open: the leaves swing in (about 60
+  degrees), each a half width leaf at its jamb whose ledges and strap hinges step up toward the
+  free stile (braces left off, they tangled at half width); a dark interior, a straw floor in
+  flat runs with straw dashes fading into the dark, a timber sill. Leaves swung out or folded
+  back would cover the people door and the window or need rows below the picture, so they swing
+  in; for the same reason the open winter has no snow on the leaves' tops (they are indoors),
+  only a little blown snow on the first straw row and a trodden step. Winter: foot snow and caps
+  on the lintel, the hat and the rail stub. Roof, gable, right bay, window, size, anchor and
+  footprint unchanged. `barn-spec.json`: the people door rect and step, door tile (1, 3), a
+  `gate` and `gateStep` rect; the game keeps door tile (3, 3) until F6, when the tile moves and
+  the gate opens and closes. Review images: `build/review/f2bg-barn-3x.png`,
+  `f2bg-barn-winter-3x.png`, `f2bg-barn-open-3x.png` and `f2bg-barn-open-winter-3x.png` (the
+  human by the people door, the cow by the gate; `python3 objects/coop-review.py f2bg --barn`).
