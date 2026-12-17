@@ -3473,3 +3473,32 @@ Procedural textures the hand draw round must replace, concretely:
 - the Last Seat chequer tiles and its irregular pits (the same four pits);
 - the ash and soot spill around the two hearths and the cobwebs (the same four corner webs).
 Vary each by hand and cluster them, leaving the big floors bare.
+
+### Built: V6r6 (2026-12-16)
+
+The V6r5 fixes and the floor marks round on the ruined hall key frame. `art-source/interiors/kingdom/hand_v6r6.py` is a one-shot
+(refuses a second run by hashing the six V6r4 pieces it rewrites) with explicit spans, polylines and pixel lists, existing
+palette only; it also writes `marks-v6r6.json` (5623 pixels before the one-mark-per-pixel merge). Compose changes are in
+`keyframe_hall_ruined.py`. `hall.json`, game code and the restored frame are untouched. Review images (not committed):
+`v6r6-hall-ruined-3x.png`, `v6r6-hall-ruined-dusk-3x.png`, `v6r6-hall-mixed-3x.png`, `v6r6-ruin-set-8x.png`. Median grey: ruined
+day 100, dusk 68, mixed 100, restored 149 (all unchanged from V6r4).
+
+Part A (V6r5 items):
+1. **Table wreck:** the lit timber steps are now wool steps, so after the dim the planks are a silvered brown (timber 2 and a
+   grey brown) with no olive.
+2. **Light logic:** a dithered column (every other pixel, a narrow core) runs from each roof hole to its floor patch.
+3. **Larder:** the dark checks sit at the hall stone grey brown and the light checks one step above; no green floor anywhere.
+   The Larder now reads a little lighter than the hall at dusk (a leftover).
+4. **Hearth room boards:** greyer (hall stone value) with a few tan boards kept for grain.
+5. **Cold hearths:** the hood lip is one step brighter across the full width and a five row ash fan runs wider than the firebox.
+6. **Coulds:** board scraps A, C and E are one pixel wider; vines are one step darker, with `vine-wall` and `vine-corner` variants
+   (dark green, dry brown, half dry, mirrored), picked by hand per placement (6 dry, 4 half, 10 dark green of 20).
+
+Part B (marks round, floors only): the uniform drift band, the repeated crack stroke, the round craters (`hole-a`, `hole-big`) and
+the dust blobs are no longer drawn. Hand placed instead, by explicit lists: **drifts** about 150 spans (thick triangles in every
+corner, thin streaks along wall feet, none on the aisle), **cracks** 63 polylines along flag joints (rows 143, 191, 239 and the
+16 px columns) with branches, in all rooms, passages and the entry hall, **stains** 14 damp patches (rim and dark core),
+**scuffs** about 50 dashes on the old walk lines (passages, hall centre line, the aisle edges) plus 10 thin pale streaks, and
+**36 dry leaf flecks** in the two shaft pools and under the holes. No marks on scrolls (floor tiles only).
+- **Weakest left:** the thin wall foot drifts merge into the wall foot shadow and barely read; the stains under rubble are hidden;
+  the hand draw round still owns the piece textures (rubble, pits, vines, chequer, plank grain, ash, cobwebs, wall gaps).
