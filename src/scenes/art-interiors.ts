@@ -88,6 +88,24 @@ const VOID_CLASS = 5;
 /** One shell per drawn map: every layer of a draw shares the same `layers` list. */
 const shells = new WeakMap<readonly TiledLayer[], Shell>();
 
+/**
+ * Whether the layer being painted draws a cell: the topmost ground layer holding it, and the
+ * first ground layer for a blank map cell, so the margin and rim the pickers give blank cells
+ * beside a room are drawn too (the wall top corner holes, 2026-12-17).
+ */
+function ownsCell(
+  env: MapArtEnv,
+  shell: Shell,
+): (x: number, y: number) => boolean {
+  const first = env.layers.findIndex(
+    (l) => layerBase(l.name) === GROUND_LAYER && !!l.data,
+  );
+  return (x, y) => {
+    const o = shell.owner[y * env.width + x] ?? -1;
+    return o === env.index || (o < 0 && env.index === first);
+  };
+}
+
 function paintHouse(env: MapArtEnv, set: string): void {
   const { ctx, scene, layer } = env;
   const base = layerBase(layer.name);
@@ -120,8 +138,7 @@ function paintHouse(env: MapArtEnv, set: string): void {
       : undefined;
   };
   const rim = img("rim")!;
-  const mine = (x: number, y: number) =>
-    shell.owner[y * env.width + x] === env.index;
+  const mine = ownsCell(env, shell);
   for (let y = 0; y < env.height; y++)
     for (let x = 0; x < env.width; x++) {
       if (!mine(x, y)) continue;
@@ -254,8 +271,7 @@ function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
     return;
   }
   const rim = img("rim")!;
-  const mine = (x: number, y: number) =>
-    shell.owner[y * env.width + x] === env.index;
+  const mine = ownsCell(env, shell);
   for (let y = 0; y < env.height; y++)
     for (let x = 0; x < env.width; x++) {
       if (!mine(x, y)) continue;
