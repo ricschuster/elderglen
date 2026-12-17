@@ -40,7 +40,23 @@ import {
 import { potLook, potsOf } from "../core/gardenpot";
 import { festivalDayToday, isFestivalMap } from "../core/festivals";
 import { cropById } from "../core/crops";
-import { DEPTH, tileDepth } from "./depth";
+import { DEPTH, sortDepth, tileDepth } from "./depth";
+import {
+  HALL_ART_MAP,
+  HALL_PLAQUE,
+  HALL_REGIONS,
+  HALL_WINDOWS,
+  hallFronts,
+  hallLamps,
+  hallMarkKey,
+  hallRegionKey,
+  hallRegionRoom,
+  hallRegionStates,
+  hallSeams,
+  hallWash,
+  regionRect,
+  SHARED_REGION,
+} from "../core/hall-art";
 import { propShadow } from "./shadows";
 import { objectShadowWidth } from "../core/shadow";
 import { FARM_STORE } from "../core/mapstore";
@@ -307,6 +323,68 @@ function drawRoomLamps(farm: FarmScene, ts: number): void {
   }
 }
 
+/**
+ * The village hall from its baked key frames (note 136 V6s1): each region's restored or ruined
+ * picture by `Hall.completedRooms`, the seams, the fronts sorted by foot, and in restored regions
+ * the lit lamps. Drawn with the ground, so a room finished in the hall shows when its panel closes.
+ */
+function drawHall(farm: FarmScene): void {
+  if (
+    farm.mapId !== HALL_ART_MAP ||
+    !farm.textures.exists(hallRegionKey(SHARED_REGION, "ruined"))
+  )
+    return;
+  const states = hallRegionStates(
+    new Set(farm.state.hall.completedRooms.map((r) => r.id)),
+  );
+  const add = (x: number, y: number, key: string, depth: number) => {
+    if (!farm.textures.exists(key)) return undefined;
+    const image = farm.add.image(x, y, key).setOrigin(0, 0).setDepth(depth);
+    farm.uiCamera.ignore(image);
+    farm.sprites.push(image);
+    return image;
+  };
+  // "shared" first (its picture has the room rects clear), the rooms over it, between the map's layers
+  for (const r of [
+    SHARED_REGION,
+    ...HALL_REGIONS.filter((n) => n !== SHARED_REGION),
+  ]) {
+    const [x0, y0] = regionRect(r);
+    add(x0!, y0!, hallRegionKey(r, states[r]!), DEPTH.map + HALL_PICTURE_DEPTH);
+  }
+  for (const s of hallSeams(states))
+    add(s.x, s.y, s.key, DEPTH.map + HALL_PICTURE_DEPTH + 0.001);
+  for (const f of hallFronts(states))
+    add(f.x, f.y, f.key, sortDepth(f.foot - 4));
+  for (const w of HALL_WINDOWS) {
+    const night = add(w.x, w.y, "int-kingdom-window-night", DEPTH.decal + 0.4);
+    if (!night) continue;
+    night.setAlpha(0).setVisible(false);
+    farm.windowNights.push(night);
+  }
+  if (!farm.lampsOn()) return;
+  for (const l of hallLamps(states))
+    add(l.x, l.y, "int-kingdom-lamp-lit", DEPTH.decal + 0.45)?.setFlipX(l.flip);
+}
+
+/** The plaque's six marks by finished room, over the baked plaque in both states (V6s3). */
+function drawPlaqueMarks(farm: FarmScene): void {
+  const hall = farm.state.hall;
+  hall.rooms.slice(0, HALL_PLAQUE.spots.length).forEach((room, i) => {
+    const [x, y] = HALL_PLAQUE.spots[i]!;
+    const key = hallMarkKey(i, hall.roomComplete(room.id));
+    if (!farm.textures.exists(key)) return;
+    const image = farm.add
+      .image(x!, y!, key)
+      .setOrigin(0, 0)
+      .setDepth(DEPTH.map + HALL_PICTURE_DEPTH + 0.002);
+    farm.uiCamera.ignore(image);
+    farm.sprites.push(image);
+  });
+}
+/** Over the ground layer's canvas (layer 0), under the next map layer (`mapart.ts`, 0.01 a layer). */
+const HALL_PICTURE_DEPTH = 0.005;
+
 export function drawGround(farm: FarmScene): void {
   farm.ground.clear();
   for (const image of farm.sprites) image.destroy();
@@ -369,6 +447,8 @@ export function drawGround(farm: FarmScene): void {
   if (isHouseMap(farm.mapId)) farm.drawDecor();
   drawRoomWindows(farm, ts);
   drawRoomLamps(farm, ts);
+  drawHall(farm);
+  drawPlaqueMarks(farm);
   for (const p of farm.state.furniture.each(farm.mapId)) {
     const def = furnitureById(p.id);
     const lampLit = !!def?.light && (isHearth(p.id) ? !!p.lit : farm.lampsOn());
@@ -1081,6 +1161,40 @@ export function drawRooms(farm: FarmScene): void {
   const { regions, tileSize: ts } = farm.map;
   farm.wash.clear();
   const hall = farm.state.hall;
+  // The hall with its baked art (V6s3): the pictures show done and ready, a room not ready keeps a lighter grey
+  // over its region, and the plaque's marks are pictures (`drawPlaqueMarks`).
+  if (
+    farm.mapId === HALL_ART_MAP &&
+    farm.textures.exists(hallRegionKey(SHARED_REGION, "ruined"))
+  ) {
+    for (const region of HALL_REGIONS) {
+      const room = hallRegionRoom(region);
+      if (!room) continue;
+      const wash = hallWash(hall.roomStatus(room));
+      if (!wash) continue;
+      const [x0, y0, x1, y1] = regionRect(region);
+      // Wash only the room's floor, back wall and the walls that ring them, not the void the rect reaches into.
+      const map = farm.map;
+      const inside = (tx: number, ty: number): boolean =>
+        !map.isBlocked(tx, ty) || map.isBackWall(tx, ty);
+      farm.wash.fillStyle(wash[0], wash[1]);
+      for (let ty = Math.floor(y0! / ts); ty < Math.ceil(y1! / ts); ty++) {
+        for (let tx = Math.floor(x0! / ts); tx < Math.ceil(x1! / ts); tx++) {
+          let near = false;
+          for (let dy = -1; dy <= 1 && !near; dy++)
+            for (let dx = -1; dx <= 1 && !near; dx++)
+              near = inside(tx + dx, ty + dy);
+          if (!near) continue;
+          const px = Math.max(tx * ts, x0!);
+          const py = Math.max(ty * ts, y0!);
+          const qx = Math.min((tx + 1) * ts, x1!);
+          const qy = Math.min((ty + 1) * ts, y1!);
+          farm.wash.fillRect(px, py, qx - px, qy - py);
+        }
+      }
+    }
+    return;
+  }
   for (const r of regions) {
     // A region that names a forage table is a patch of ground, not a hall room.
     if (r.forage !== undefined) continue;

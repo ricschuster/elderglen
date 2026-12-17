@@ -1,4 +1,5 @@
 import { CELLAR_MAP, isHouseMap } from "../core/house";
+import { HALL_ART_MAP, hallRegionKey, SHARED_REGION } from "../core/hall-art";
 import {
   composeRooms,
   pieceKey,
@@ -28,6 +29,16 @@ import { TILES_KEY } from "./placeholder-textures";
 export const interiorsPass: MapArtPass = {
   paint(env) {
     if (env.outdoors) return;
+    // The hall's ground is its baked key frame pictures, drawn with the ground sprites (`drawHall`, note 136 V6s1).
+    if (
+      env.mapId === HALL_ART_MAP &&
+      env.scene.textures.exists(hallRegionKey(SHARED_REGION, "ruined"))
+    ) {
+      const base = layerBase(env.layer.name);
+      if (base !== GROUND_LAYER && base !== "collision")
+        stampPlaceholder(env, TILES_KEY, ALL_IDS);
+      return;
+    }
     const rooms = roomsOf(env.mapId);
     if (rooms && env.scene.textures.exists(`${rooms.set.prefix}rim`)) {
       paintRooms(env, rooms.plan, rooms.set);

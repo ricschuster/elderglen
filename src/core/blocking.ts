@@ -7,6 +7,7 @@ import {
   siloBlocks,
   stableBlocks,
 } from "./animals";
+import { HALL_ART_MAP, hallRegionStates, hallTileBlocked } from "./hall-art";
 import { LEVER_KIND } from "./danger";
 import { furnitureById } from "./furniture";
 import { potAt } from "./gardenpot";
@@ -96,6 +97,13 @@ function furnitureBlocks(
   return !!piece && furnitureById(piece.id)?.kind !== "bed";
 }
 
+/** True on a hall tile held by a piece of the room's current state (restored furniture, ruined wreckage). */
+function hallBlocks(state: GameState, mapId: string, x: number, y: number) {
+  if (mapId !== HALL_ART_MAP) return false;
+  const done = new Set(state.hall.completedRooms.map((r) => r.id));
+  return hallTileBlocked(hallRegionStates(done), x, y);
+}
+
 /**
  * True if the farmer cannot stand on the tile: a wall, tree, rock, machine or
  * a horse left standing there (never one that is ridden or at the stable).
@@ -132,6 +140,7 @@ export function tileBlockedNoHorse(
         (s) => s.x === x && s.y === y,
       )) ||
     furnitureBlocks(state, mapId, x, y) ||
+    hallBlocks(state, mapId, x, y) ||
     !!state.casks.at(x, y, mapId) ||
     !!state.chests.at(mapId, x, y) ||
     !!state.placed.covering(lightMapKey(mapId), x, y) ||

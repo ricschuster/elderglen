@@ -3765,3 +3765,79 @@ Could:
 
 Hand draw round status: complete. Nothing new clashes at 1x. The Last Seat chequer is still the most regular floor in the frame, which
 is right for a different floor kind, but see Should 2.
+
+### Owner ruling: V6s, the hall in game (2026-12-17)
+
+1. **Baked region pictures.** The approved key frames (`keyframe_hall.py` restored, `keyframe_hall_ruined.py`
+   ruined) go into the game as baked pictures cut by the seven regions (six rooms and "shared"), each region with a
+   ruined and a restored picture. Every hand mark stays, so the hall equals the approved frames. This is not the
+   Outpost's plan-from-sheets route (V6k2). Stardew's way (ruined and restored map tiles patched per area) was the
+   other option and was not taken.
+2. **Swap by `Hall.completedRooms`:** a room's region shows restored once that room is done. "Shared" stays ruined
+   until the last room is done (handoff 2026-12-16d, note 40 decisions 3 and 6).
+3. Pieces a person can stand behind are drawn in front of the player by foot row, so depth reads as in the rest of
+   the game; collision stays the map's.
+
+### Built: V6s1 (2026-12-17)
+
+The hall in game as baked region pictures (ruling V6s), no art changed and `hall.json` untouched.
+
+- **Export:** `kingdom/bake_hall.py` composes the restored and ruined day key frames at 1x without the review figures
+  and cuts them by the seven region rects (walls included; "shared" is the whole map with the room rects clear).
+  `export.py hall` packs `art/interiors/interior-hall-<region>` (restored and ruined), `-seams` and `-fronts`, and
+  writes `src/content/hall-art.json` (rects, rooms, seams, fronts, lamps, windows).
+- **Game:** `src/core/hall-art.ts` picks each region's state from `Hall.completedRooms`; "shared" is ruined until all
+  six rooms are done. `drawHall` (`farm-draw.ts`) draws the pictures with the ground, so a room finished at its scroll
+  shows as soon as the hand-in panel closes (the scene redraws on resume), not only on the next entry.
+- **Seams:** one picture per seam room (Foragers' Shelf, Larder, Hearth room, Last Seat): the pixels the key frame's
+  `seams` change, drawn while the room is restored and "shared" ruined. The bays have no seam, as in the key frame.
+- **Depth:** `hall.json` blocks only the walls, so every standing piece is walk through. Each piece's pixels over
+  walkable cells north of its foot row are a front (59: restored and ruined), sorted by foot like other tall pieces.
+- **Lamps:** the ten built-in lamps light (lit picture and a radius 2 glow, as the Outpost) in restored regions only;
+  the night glass goes over the windows.
+- **Match:** `review_v6s1.py` rebuilds the hall from the sheets: 99.87 percent of pixels equal the ruined and the
+  restored day key frames (100.00 without the review figures), mixed 99.86 (99.98). Review images
+  `v6s1-hall-game.png`, `-mixed.png`, `-restored.png` (people behind the entry hall crates).
+- **Not shown:** the grey wash for rooms not ready, the V6r12 polish, the plaque's marks by finished room (baked
+  all lit), the dusk dither pools and the fires' glow (the game's light stands in), furniture collision.
+
+### Owner ruling: V6s collision (2026-12-17)
+
+**Ruling 4. Hall collision follows the room's state.** A restored room blocks its furniture (tables, benches, counters,
+the reward object). A ruined room blocks only big wreckage (rubble heaps, fallen beams, the reward stand); small
+debris and holes stay walkable. Collision changes when the room flips. The main aisle and every door stay clear.
+
+### Built: V6s2 (2026-12-17)
+
+Hall collision per room state (ruling 4). No art and no `hall.json` change.
+
+- **Data:** `bake_hall.py` writes `blocks` (state, then region, then `[tx, ty]`) into `hall-art.json` from the pieces' foot row
+  bands (at least 40 opaque pixels in the tile's base, so the overhang `fronts` draws stays walkable). Restored: every built-in
+  (tables, benches, counters, shelves, rewards, hearths, crates, planters, lectern, pole) except the Long Table benches and
+  stools. Ruined: rubble heaps, beams, trestles, barrel staves, standing planks and the reward stands; the cold hearths, shelves
+  and crates of the ruin, holes and small debris stay walkable.
+- **Game:** `blocking.ts` adds the hall's tiles for each region's state from `Hall.completedRooms` (`hallTileBlocked` in
+  `hall-art.ts`); the map's walls stay the map's. It follows a room flipping with the art.
+- **Counts:** restored 79 tiles (foragers 12, hearth 17, larder 17, last-seat 9, shared 23, water 1), ruined 29 (shared 14,
+  foragers 3, hearth 3, larder 4, last-seat 4, guests 1).
+- **Unblocked to keep a guarantee** (`UNBLOCK`): restored 9 tiles (lectern 29,16 holds a feast start; log rack ends, Larder
+  counter and crate ends, a Shelf end) and ruined 11 (rubble at the Larder and Last Seat scroll tiles, and corner heaps that
+  left a one tile nook). Some pieces are therefore blocked only in the middle.
+- **Judgement:** the Long Table is already blocked by the map (rows 11 and 12); its benches stay walkable as the feast seats
+  and so row 13 stays a cross corridor. Dead ends are counted against the bare map, four way.
+- **Tests:** `tests/hall-collision.test.ts` floods from the door in nine states (all ruined, all restored, each room alone,
+  five of six): door, scrolls, plaque, seats and feast starts reachable, aisle x 25 to 28 clear, no new nook, no cut off floor.
+- **Review:** `art-source/build/review/v6s2-hall-collision.png` (mixed) and `-restored.png`, blocked tiles tinted red.
+
+### Built: V6s3 (2026-12-17)
+
+The room wash and the plaque's marks on the baked hall.
+
+- **Wash:** on the hall map with the baked art, `drawRooms` washes only a room that is not ready (locked or no
+  bundles), 0x606870 at 0.35 over its region rect; done and ready get none (`hallWash` in `hall-art.ts`). Other maps
+  keep the placeholder wash.
+- **Plaque:** `bake_hall.marks` cuts one unlit mark from the ruined frame's socket (round mask, not darkened) and six
+  lit marks (the six gems of the restored plaque, one colour each); `export.py hall` writes `interior-hall-marks` and
+  `plaque` (rect, six spots) in `hall-art.json`. `drawPlaqueMarks` draws lit or unlit by `roomComplete` in the hall's
+  order (`rooms.json`) in both states; the placeholder squares are gone on the hall.
+- **Review:** `review_v6s3.py` writes `v6s3-hall-wash.png` and `v6s3-plaque-6x.png`.
