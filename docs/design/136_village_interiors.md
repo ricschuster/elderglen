@@ -3598,3 +3598,33 @@ Could:
 Hand draw round status: not complete. Rubble, cobwebs, table grain, chequer marks, vines in kind and the wall gaps are by hand and
 read as varied at 3x. Pits, the four flag holes, the beams, the wall gap pair, the long hole and the leftover flag-gap, tile-lift
 and plank stamps still repeat noticeably. Items 2 to 6 are the ones the owner would see.
+
+### Built: V6r9 (2026-12-16)
+
+The V6r8 fixes, which also finish the hand draw round on the ruined hall. `art-source/interiors/kingdom/hand_v6r9.py` is a one-shot
+(refuses a second run by hashing the 18 V6r7 pieces it reads and by checking that no V6r9 piece exists): pixel rows with one glyph per
+palette step, explicit pixel patches and span lists, no random, existing palette only. 35 new PNGs sit next to the old ones in `ruin/`
+and `marks-v6r9.json` (8598 pixels). `keyframe_hall_ruined.py` assigns them by hand per placement. `hall.json`, game code and the
+restored frame are untouched. Review images (not committed): `v6r9-hall-ruined-3x.png`, `v6r9-hall-ruined-dusk-3x.png`,
+`v6r9-hall-mixed-3x.png`, `v6r9-ruin-set-8x.png`. Median grey: ruined day 100, dusk 68, mixed 100, restored 149 (unchanged).
+
+Done:
+1. **Must, Larder floor:** the whole slate is one grey brown (hall stone value); the soft pale masses are gone. A hand placed dark joint
+   grid (9 horizontal and 10 vertical joint lines, a few gaps) and 36 lit checks (a one step lighter square in a chequer, four inset
+   variants) now carry the pattern, plus 10 chipped joint corners. Mean floor grey, ruined day, on the floor tiles of each room (same
+   mask for all): Larder 86.9 (V6r7 90.2), hall 89.1, Hearth room 87.9, Shelf 90.0, Last Seat 93.2. Dusk: Larder 60.2 (V6r7 62.4), hall
+   61.1, so it no longer glows. Mixed frame: the Larder is restored there, the ruined rooms are unchanged.
+2. **Pits:** 4 elongated plank gaps along the boards (`bh-m` to `-p`, 22 to 40 px, a lit far lip, splintered ends) and 6 pits with a pale
+   splintered rim on two sides (`bh-a2`, `-c2`, `-e2`, `-f2`, `-h2`, `-j2`); 16 placements, no piece repeats.
+3. **Roof hole pair:** `roof-hole-b` (24 x 23, lopsided, beam on the left only) replaces the right one at x 561.
+4. **Broken flag holes:** `hp-a2` and `hp-e` with gravel, `hp-c2` with a few pebbles, `hp-d` a bare black cavity; four outlines.
+5. **Beams and planks:** 4 new beams (`db-a` to `-d`) and 7 mirrors; the 7 `debris-beam` placements are 7 different pieces or mirrors.
+   3 new planks (`pl-d` to `-f`) and mirrors of `plank-a`, `-b`, `-c`, `pl-e`; 13 placements, neighbours differ.
+6. **`hl-b`:** splintered rim on both ends and a lit lower lip replace `hl-a`.
+7. **Hearth soot:** soot boxes one step darker (stone 1 to 0, 7 boxes) and the ash fan one step lighter (`hearth-cold-r9`,
+   `hearth-wide-cold-r9`).
+8. **Could, partly:** `flag-gap-t` (2 placements) and `tile-lift-t` (2) turned 90 degrees; `crack-wall-m` mirrored at 3 bay placements.
+- **Leftovers (Could 8 lengths, 9, 11, 12):** no varied lengths of `flag-gap` and `tile-lift`, no longer vines or vines over windows, the
+  mixed seams still use `rubble-a`, the three black drapes are unchanged.
+- **Weakest:** the Larder chequer now reads as clean square tiles, tidier than the rest of the ruin; the new beams `db-a` to `-d` are
+  small hand drawn shapes that are plainer than the old long beam; the flag-gap and tile-lift turns are only rotations.
