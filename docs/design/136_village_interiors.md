@@ -3496,8 +3496,8 @@ Part A (V6r5 items):
 
 Part B (marks round, floors only): the uniform drift band, the repeated crack stroke, the round craters (`hole-a`, `hole-big`) and
 the dust blobs are no longer drawn. Hand placed instead, by explicit lists: **drifts** about 150 spans (thick triangles in every
-corner, thin streaks along wall feet, none on the aisle), **cracks** 63 polylines along flag joints (rows 143, 191, 239 and the
-16 px columns) with branches, in all rooms, passages and the entry hall, **stains** 14 damp patches (rim and dark core),
+corner, thin streaks along wall feet, none on the aisle), **cracks** 60 polylines along flag joints (rows 143, 191, 239 and the
+16 px columns) with branches, in all rooms, passages and the entry hall, **stains** 12 damp patches (rim and dark core),
 **scuffs** about 50 dashes on the old walk lines (passages, hall centre line, the aisle edges) plus 10 thin pale streaks, and
 **36 dry leaf flecks** in the two shaft pools and under the holes. No marks on scrolls (floor tiles only).
 - **Weakest left:** the thin wall foot drifts merge into the wall foot shadow and barely read; the stains under rubble are hidden;
