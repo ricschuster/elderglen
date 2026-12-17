@@ -3800,3 +3800,9 @@ The hall in game as baked region pictures (ruling V6s), no art changed and `hall
   `v6s1-hall-game.png`, `-mixed.png`, `-restored.png` (people behind the entry hall crates).
 - **Not shown:** the grey wash for rooms not ready, the V6r12 polish, the plaque's marks by finished room (baked
   all lit), the dusk dither pools and the fires' glow (the game's light stands in), furniture collision.
+
+### Owner ruling: V6s collision (2026-12-17)
+
+4. **Hall collision follows the room's state.** A restored room blocks its furniture (tables, benches, counters,
+   the reward object). A ruined room blocks only big wreckage (rubble heaps, fallen beams, the reward stand); small
+   debris and holes stay walkable. Collision changes when the room flips. The main aisle and every door stay clear.
