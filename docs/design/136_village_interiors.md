@@ -3832,6 +3832,10 @@ Hall collision per room state (ruling 4). No art and no `hall.json` change.
   Every restored piece now blocks its base, and `fill_nooks` (`bake_hall.py`) blocks the one tile dead ends this leaves
   (the tiles behind the tall back wall shelves, 10,21 and 35 to 37,21 and 42 to 43,21; the Hearth gaps 1 to 3,15 and 7,16;
   the Larder floor 38,28), repeated until none is left. Feast start 7 moved off the lectern to 22,16.
+- **Ruined furniture (owner, 2026-12-17, extends ruling 4):** whole furniture left standing in a ruined room blocks like
+  wreckage: the cupboard, crock shelves, sacks, casks, crates, cold hearths, the high seat, the herb stall, the ledger stand
+  and the reward stands (`kr.KEEP`). Small debris and holes stay walkable. `fill_nooks` runs on the ruined state too; the
+  rubble beside the Hearth and Last Seat scroll spots (3,7 and 50,7) stays walkable so those spots are not dead ends.
 - **Review:** `art-source/build/review/v6s2-hall-collision.png` (mixed) and `-restored.png`, blocked tiles tinted red.
 
 ### Built: V6s3 (2026-12-17)
