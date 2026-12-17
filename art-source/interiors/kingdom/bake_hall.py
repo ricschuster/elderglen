@@ -163,16 +163,19 @@ def fronts(frame, plist, g, state):
 
 # V6s2 (ruling 4): which pieces block, by state. A restored room blocks its standing furniture (every built-in but the
 # Long Table benches and stools, which are the feast seats and the map already blocks the table); a ruined room blocks
-# big wreckage only: rubble heaps, fallen beams, trestles, barrel staves, standing planks and the reward stands. A tile
+# big wreckage (rubble heaps, fallen beams, trestles, barrel staves, standing planks, the reward stands) and the whole
+# furniture left standing in the ruin (`kr.KEEP`: cupboard, shelves, sacks, casks, crates, cold hearths, high seat;
+# owner, 2026-12-17). A tile
 # blocks when the piece has at least BLOCK_PX opaque pixels in its foot row band (the base, not the overhang that
 # `fronts` draws). Pieces named here are walkable on purpose so a guarantee holds (see the built note).
 BLOCK_PX = 40
 # (tx, ty) tiles freed to keep a guarantee: a scroll or the feast start reachable, or no new one tile dead end beside a
 # piece (the lectern at 29,16 holds a feast start; the Hearth room's log rack, the Larder's counters and crates, and the
-# ruined rubble by the Larder and Last Seat scrolls and in room corners each leave one end tile free).
+# ruined rubble by the Hearth, Larder and Last Seat scrolls (3,7 and 50,7: the cold hearth and the high seat block the
+# other side) and in room corners each leave one end tile free).
 UNBLOCK = {
-    "restored": {(1, 16), (2, 16), (6, 16), (10, 22), (29, 16), (35, 22), (39, 28), (42, 22), (43, 22)},
-    "ruined": {(2, 16), (6, 16), (11, 28), (12, 21), (23, 29), (36, 21), (38, 21), (39, 21), (49, 7), (52, 7), (52, 9)},
+    "restored": set(),  # owner, 2026-12-17: every restored piece blocks; `fill_nooks` closes the nooks
+    "ruined": {(3, 7), (50, 7), (2, 16), (11, 28), (12, 21), (23, 29), (36, 21), (38, 21), (39, 21), (49, 7), (52, 7)},
 }
 WRECK_PX = 150  # opaque pixels of 256 for a wreck tile to block
 LONG_TABLE = (14, 11, 26, 2)  # x, y, w, h in tiles (note 40 decision 9)
@@ -184,7 +187,7 @@ def block_tiles(frame_pieces, g, state):
     walk, _ = walkable(g)
     out = {}
     for im, x, foot, ax, ay, name in frame_pieces:
-        if state == "ruined" and not name.startswith(RUIN_BLOCKS):
+        if state == "ruined" and name not in kr.KEEP and not name.startswith(RUIN_BLOCKS):
             continue
         a = np.asarray(im)[..., 3] > 0
         h, w = a.shape
@@ -203,6 +206,56 @@ def block_tiles(frame_pieces, g, state):
                 continue
             out.setdefault(region, set()).add((tx, frow))
     return {r: sorted([int(a), int(b)] for a, b in v) for r, v in out.items()}
+
+
+def fill_nooks(blocks, g):
+    """Owner, 2026-12-17: block every one tile dead end the restored pieces leave (behind the tall shelves on the back
+    wall, gaps between pieces), repeated until none is left. Dead ends of the bare map stay open; so does a tile the
+    player needs (a marker). Each added tile goes to the region it lies in."""
+    import json
+    walk, col = walkable(g)
+    m = json.load(open(kh.MAP))
+    keep = set()
+    for la in m["layers"]:
+        for o in la.get("objects", []):
+            if o.get("type") == "region":  # a room's rect, not a spot the player stands on
+                continue
+            x0, y0 = int(o["x"]) // TS, int(o["y"]) // TS
+            x1 = (int(o["x"]) + max(int(o.get("width", 0)) - 1, 0)) // TS
+            y1 = (int(o["y"]) + max(int(o.get("height", 0)) - 1, 0)) // TS
+            # a service or the plaque is used from a tile beside it: keep those too
+            r = 1 if o.get("type") == "service" or o.get("name") == "plaque" else 0
+            keep |= {(x, y) for x in range(x0 - r, x1 + r + 1) for y in range(y0 - r, y1 + r + 1)}
+    floor = col == 0
+    H, W = floor.shape
+
+    def dead(ok):
+        out = set()
+        for y in range(H):
+            for x in range(W):
+                if ok[y, x] and sum(1 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                                    if 0 <= x + dx < W and 0 <= y + dy < H and ok[y + dy, x + dx]) <= 1:
+                    out.add((x, y))
+        return out
+
+    base = dead(floor)
+    ok = floor.copy()
+    for tiles in blocks.values():
+        for x, y in tiles:
+            ok[y, x] = False
+    added = []
+    while True:
+        new = [p for p in dead(ok) - base if p not in keep]
+        if not new:
+            break
+        for x, y in new:
+            ok[y, x] = False
+            r = kr.region_of(x * TS + 8, y * TS + 8)
+            blocks.setdefault(r, []).append([int(x), int(y)])
+            added.append((x, y))
+    for r in blocks:
+        blocks[r] = sorted(blocks[r])
+    return sorted(added)
 
 
 def block_pieces(t):
@@ -303,6 +356,8 @@ def bake():
             if (tx - 1, ty) in ruined and (tx + 1, ty) in ruined:
                 ruined.add((tx, ty))
     blocks["ruined"]["shared"] = sorted([int(a), int(b)] for a, b in ruined)
+    print("restored nooks filled:", fill_nooks(blocks["restored"], g))
+    print("ruined nooks filled:", fill_nooks(blocks["ruined"], g))
     lamps = [{"x": l[0], "y": l[1], "flip": l[0] > 384, "region": kr.region_of(l[0] + 4, l[1] + 4)} for l in kh.LAMPS]
     windows = [{"x": x, "y": y, "region": kr.region_of(x + 8, y + 16)} for x, y in kh.WINP]
     return {"regions": regions, "seams": seam_pictures(plain, mix), "fronts": fr, "lamps": lamps, "windows": windows, "blocks": blocks,
