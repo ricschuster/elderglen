@@ -325,3 +325,6 @@ with its stable. Look only, never sampled (ADR 0002).
   deluxe's pixel for pixel. Left: the dovecote is still tall and narrow; the doves are small
   birds, not features. Review images: `build/review/f2dh-coop-deluxe-3x.png` and
   `f2dh-coop-deluxe-winter-3x.png` (`python3 objects/coop-review.py f2dh --tiers3`).
+
+- **F2 coops owner's look (2026-12-17g):** "Coops look good." The big and deluxe coops are
+  approved as drawn; F2 goes on to the three barns.
