@@ -3306,3 +3306,74 @@ restored outputs are untouched. Review images (not committed): `v6r2-hall-ruined
   the Larder slate lost its teal and now reads as hall stone with a darker grout; the wreck is dark and heavy next to the pale
   floor; the earth gaps and herb stall canopy are the most saturated bits.
 
+
+### Review: V6r3 (2026-12-16)
+
+Verdict: not ready for the owner's look until the four Must items are fixed. At 1x the frame reads as an abandoned hall at
+once (dim stone, a collapsed table, holes, weeds, two light shafts), the six rooms still tell their kinds (the Hearth room by its
+wall pane and wheel, the Larder by the casks and sacks, the Last Seat by the chequer and the crownless stand, the two bays by the
+tank and the board), and the aisle and door are clear. The ruin is a believable value drop (median grey 99 against 149) and the
+mixed frame works. Judged on `v6r2-hall-ruined-3x.png`, `v6r2-hall-ruined-dusk-3x.png`, `v6r2-hall-mixed-3x.png` and
+`v6r2-ruin-set-8x.png` against `v6q13-hall-3x.png`, with a 1x side by side and 3x crops of the table, each room, the entry hall,
+the bays, the seams and dusk. Answers to the coordinator's five points: (a) confirmed, (b) confirmed, (c) confirmed, (d) confirmed
+in part, (e) refuted in part (see items 1, 2, 3, 6 and 12).
+
+1. **Must:** the Hearth room (west) and the Foragers' Shelf wood floors are olive green (crop of `hr.png` at 3x, x 40 to 380,
+   y 150 to 640; the Shelf also carries teal streaks in the parquet joints). Next to the grey great hall they read as moss or slime,
+   not old grey wood. Re-ramp both to a warm silvered grey brown (grey with a slight brown, hue near the hall stone, value a
+   little darker than the flags), and drop the teal joint streaks on the Shelf; keep the green only in the vines and weeds.
+2. **Must:** the two roof holes (great hall north wall head, about 3x x 1160 to 1230 and 1480 to 1550, y 80 to 130) are bright
+   blue-grey blobs with a white core, the brightest and coolest thing in the frame, and read as moons or a mirror (`roof-hole` in
+   the 8x set). Make each a jagged dark gap with a pale warm sky patch no brighter than the shaft's lit floor, broken rafters across
+   it, and a lit lip only on the bottom edge; no blue. At dusk the sky patch should be the dim, not a glowing teal blob.
+3. **Must:** the dusk frame reads mauve (floors in the great hall, entry, both side rooms, and the shaft pools are bright
+   magenta pink at the feet, about 3x x 1100 to 1400, y 700 to 880). The ruling is a neutral tint. Remap the dusk dim to the
+   neutral grey brown ramp (no purple step in the snap), and make the shaft foot pools a dim warm grey, not pink, at most one step
+   lighter than the floor. Check that the value is about 68 median and the hue is within a step of the day frame's stone.
+4. **Must:** the entry hall (rows 18 to 32) is ruined only by three rubble heaps, two holes and a few cracks; the north bays are
+   black rectangles (the board bay at about 3x x 1400 to 1450, y 920 to 1000 is a flat black hole with white specks) and the plaque
+   at the north is a dark bar with near black sockets. The rewards for the entry hall (tank, board, plaque) are the objects most
+   at risk of being unreadable. Give the board bay its stone back wall and a visible torn board with two pinned scraps and the
+   cork frame, as the tank bay has; give the plaque six sockets that are readable (a lit rim on each, one still holding its gem,
+   which is already a blue and a rust one but is lost at 1x). Do this before the hand draw round.
+5. **Should:** the table wreck (440 by 64 at 212,164) is dark and heavy but it does read as a smashed feast table, not as a
+   lumber pile, only up close. At 1x it is one dark mass wider than the aisle and covers eight of the eleven rows of the north
+   floor strip. Lighten its lit faces two steps (the top slabs match the Larder's floor value, so they merge), break the mass into
+   two clear groups with a floor gap of about 3 tiles at the centre, and keep the cloth stub: one torn red scrap (the old table
+   colour) is the only thing that says "feast". Remove the second scatter of sticks on the south (two thin planks at 3x y 640
+   to 700), which adds clutter without a shape.
+6. **Should:** the earth gaps are the most saturated pieces after the roof holes, but they are not an outlier; the brown earth
+   ovals in the Larder (3x about x 560 to 640, y 190 to 260 in `se.png`) and the great hall (about x 1260 to 1330, y 270 to 330)
+   are a red brown that matches the old cloth red. Cut their saturation about a third (toward the hall's brown grey) and break
+   their outline with two flagstones so they are not ovals. The herb stall in the north strip is a bright green lump at 1x
+   (the green drying rack, `ruin-set` row 2): make the herbs dry brown with two green sprigs.
+7. **Should:** reward objects, one by one. Wheel, Larder cask pile, tank and boat read as broken and are good. The basket
+   (Foragers' Shelf, at the west wall) is a tiny dark box and reads as nothing; the wreath is a dark ring with a tail, close to a
+   noose at 3x, so make it a sagging wreath with dry brown leaves; the bell jar of the Last Seat is a lit crate. Each needs a
+   contrast edge and a 1 px lit rim so it separates from the dim floor.
+8. **Should:** the Hearth room and Hearth bay show a dark window with diagonal hatching where the fire was; at 1x it reads as
+   a glazed window, not a cold hearth. Show the hearth mouth with the soot hood, the ash heap and a tipped pot in front, and keep
+   the hatched pane only for the Hearth room's real window.
+9. **Should:** the light logic of the shafts is sound in the day frame (a hole at the wall head, a lit patch near the south
+   at about 45 degrees, motes), but the two shafts fall far from their holes, and the east shaft ends on the same line as the
+   wreck, which hides its foot. Lay the shafts straight from each hole's mouth, shorten them to end about 3 tiles earlier, and
+   have the lit patch fall on bare floor, not under the wreck.
+10. **Should:** the Last Seat chequer keeps its strong dark and olive checks, the highest contrast floor in the frame, and
+    the dark pits in it are squares that read as a pattern. Pull the checks one step toward the hall stone and make the missing
+    tile pits irregular.
+11. **Should:** the mixed seams work: the Foragers' Shelf restored beside the dim passage reads as a repaired room in a ruin,
+    and the stone sill with its lit step is a good threshold. The Larder seam is the same. Two faults: the restored room is the
+    only warm, bright patch and its edge at the sill is a hard cut (add a 1 tile gradient of dim on the restored floor), and the
+    great hall wall on the passage side has no repair, so the restored room's wall hangings float against torn ones. Give the
+    adjoining great hall wall one tile of swept floor on each side of the sill.
+12. **Could:** procedural looking texture the hand draw round must replace: the diagonal rubble heaps (the same two heap
+    shapes in about 20 places), the dust drifts along every wall foot (a continuous uniform brown band), the repeated pit shapes in
+    the Shelf and Last Seat (dark slots of two widths), the wall vines (the same two sprites in a row), and the floor cracks
+    (the same short vertical stroke). Vary each piece by hand and place them in clusters, leaving big floors bare.
+13. **Could:** the cobwebs are very faint and the wall gaps in the great hall read as dark squares; add a visible web
+    in two corners and give each gap rubble below it.
+14. **Could:** the scrolls are the only bright white pieces in the frame, which keeps them readable (ruling), but at dusk they
+    are the same white; dim them one step at dusk so they do not glow, and keep the day frame as is.
+15. **Could:** compared with the restored frame there is no remaining warm accent in the great hall; the loss of the red runner
+    and the red cloth leaves one brown grey. One faded red thing (a torn banner on a fallen pole, near the lectern) would give the
+    eye a place, without the runner (ruling).
