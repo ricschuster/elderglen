@@ -139,3 +139,18 @@ with its stable. Look only, never sampled (ADR 0002).
   blanket with a narrow band of eave thatch below, no moss; pen snow with blue-grey shade and
   tracks, hurdles dark with snow on the upper rods and stake heads. Review images:
   `build/review/f1r-coop-3x.png` and `f1r-coop-winter-3x.png`.
+
+- **F1h (2026-12-17): hand draw round (Opus).** `art-source/objects/coop-hand.py` starts from
+  the F1r pictures as committed (read with `git show`, so a rerun never applies the round twice)
+  and writes both PNGs. Roof: a flat base per zone (lit only next to the ridge, darker toward
+  the eaves, a dark line above the lip), then straw streaks placed one by one down the slope
+  from hand lists; ridge roll, bargeboard and moss kept. Thatch value now matches the cottage
+  (planes without outline: mean step 3.68 and luminance 132.9 against the cottage's 3.68 and
+  133.3; F1r was 3.80 and 136.5). Verge lip: one hand chosen profile per row, so the light
+  roll and the dark underside step in a Bayer like rhythm. Pen: a hand drawn grid of a straw
+  mat with ragged edges, bare earth with scuffs and scratches and a ragged foot, in place of
+  the boxed floor. Limewash: lone checker pixels cleared, hand daubs placed. Winter: the summer
+  roof with its bright straw dulled, snow over the ridge side with a hand written ragged edge
+  per row, drips down the slope, lump shadows and snow on the lip's top, thatch showing at the
+  eaves as on the cottage. Review images: `build/review/f1h-coop-3x.png` and
+  `f1h-coop-winter-3x.png`.
