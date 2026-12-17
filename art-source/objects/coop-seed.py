@@ -36,7 +36,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
 import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 
-FROZEN = False  # the F1b shape pass follows; then True
+FROZEN = True  # F1b ran, the PNGs are the source
 NAMES = ("coop",)
 I = px.INDEX_OF
 
