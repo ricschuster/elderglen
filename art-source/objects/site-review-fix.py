@@ -18,6 +18,8 @@ running it. Sizes, anchors, footprints, openings and compositions unchanged (sit
   5. Shavings: a small heap of sawdust by each trestle (DUST), none elsewhere.
   6. Winter: the plinths' feet stand in an even drift, as the finished barn's (DRIFT).
 
+Frozen since the F5o hand draw round (site-hand.py); the PNGs are the source, and a run here would
+write the F5n pictures over them.
 Hand lists only: no dither, noise or generated streaks.
 Run from art-source/:  python3 objects/site-review-fix.py
 """

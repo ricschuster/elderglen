@@ -1495,3 +1495,23 @@ with its stable. Look only, never sampled (ADR 0002).
   rafters still step unevenly; the winter's trampled snow is faint at 1x. Review images:
   `art-source/build/review/f5n-site-3x.png` and `f5n-site-winter-3x.png`
   (`python3 objects/coop-review.py f5n --site`).
+- **F5o (2026-12-18): building site hand draw round (Opus).** `art-source/objects/site-hand.py` reads
+  the eight F5n pictures at 8bf91e57 with `git show` (a rerun never applies the round twice) and
+  writes the eight `site-*.png`; `site-review-fix.py` is frozen. **Winter ground:** the pale blue
+  sheet, which read as ice, is gone; a few boot prints lead in through the door, gate or open front
+  with small lumps of kicked up snow, and bare earth is only a thin dark line right under the stacks
+  and trestles. **Summer earth:** an uneven back edge (level on the stable, which looked like two
+  mounds), grass biting into the rim, a pale worn spot or two per picture and a few darker scuffs.
+  **Silo:** the next course's first two stones are lit and bedded on the ledge; the foot's stones
+  are wider, with joints on the steps of the curve. **Stable:** both leaning rafters step one px
+  every four rows. **Hand marks:** the checkered grain on the coop's rafters is now a short run of
+  deeper shade; a few grain and adze marks on beams, posts and boards; the barn's trestle legs splay
+  evenly; the top boards of the barn's and stable's stacks are shorter; one crack a picture and a
+  few lit corners on the stones. Tried and left out: a saw and a mallet on the barn's trestle (they
+  read as clutter; the half sawn board stays) and lichen (stray pixels at 1x). Sizes, anchors,
+  footprints, openings and `site-spec.json` unchanged. New ramps: `siding` 4 and `post` 3 on the
+  earth, `glass` 3 for the prints, `post` 2 for the sheltered earth. Hand lists only: no dither, noise
+  or generated streaks. Weakest now: the winter prints are faint at 1x, and the barn's earth is
+  still a large quiet field. Review images: `art-source/build/review/f5o-site-owner-look.png`
+  (summer over winter), `f5o-site-3x.png` and `f5o-site-winter-3x.png`
+  (`python3 objects/coop-review.py f5o --site`). Waits on the owner's look.
