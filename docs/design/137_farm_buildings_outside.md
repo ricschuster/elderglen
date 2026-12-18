@@ -1545,3 +1545,17 @@ with its stable. Look only, never sampled (ADR 0002).
   Follow-ups: open pictures by day, the barn door tile and the horse (F6c, F6d); the night
   window handling of the cottage (`farm-draw.ts` ~277-320) could be reused for these houses;
   the greenhouse could share `putBuildingPicture`.
+- F6c (the barn door and the open pictures, in game): the barn's people door tile is now (1, 3) of
+  its footprint (`FOOTPRINTS.barn.doorX` 1 in `src/core/animals.ts`; `barnBlocks`, `doorAt`, the
+  placement preview and `mapWithDoors` all follow it, the placeholder block draws it there, and
+  the `barn` and `from_barn` markers in `farm.json` and `farm-woodland.json` moved to match).
+  Nothing saved holds the door tile (a save keeps only the site), so old saves load unchanged: the
+  door simply stands one tile over, 2nd from the left, matching `barn-spec.json` (`door` x 17,
+  w 15, tile 1 of the 112 px picture). `buildingOpen(g, "coop" | "barn")` in `animals.ts` is true
+  while any animal of that building is let out; `farmBuildingPictures` passes it to `coopLookKey`
+  and `barnLookKey`, so the hen hatch and the barn gate draw open by day and closed otherwise. The
+  farm redraws on return from the interior or screen, so no new trigger was needed. It does not
+  look at the clock: an animal left out at night is still out until `endDay`. Review images (3x,
+  player on the barn's new door tile): `art-source/build/review/f6c-open.png`, `f6c-closed.png`.
+  Probed in the browser: the new door tile has the exit and walks, the old one is blocked.
+  Tests: `tests/buildingopen.test.ts`; barn and placement tests moved to door offset 1.

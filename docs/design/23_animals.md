@@ -65,7 +65,7 @@ the base coop, chickens only. Everything else here is still unbuilt.
   placeholders: 4000g, 300 wood, 100 stone, then big 10000g, 400 wood, 150 stone
   and deluxe 20000g, 500 wood, 200 stone, 3 days each). One carpenter job at a
   time across house, coop and barn (`build.building` names which). It stands on
-  the farm at a fixed site (7 by 4 tiles, door bottom row, fourth tile) and
+  the farm at a fixed site (7 by 4 tiles, door bottom row, second tile, note 137) and
   opens as one growing interior, 17, 21 and 24 wide by 13 deep (note 68). It
   holds 4, 8 and 12, counted apart from the coop. The silo and hay are shared.
 - **Species.** Cow (base barn, 1500g, milk every fed night), goat (big barn,
