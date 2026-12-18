@@ -14,6 +14,7 @@ import { evictToLostFound } from "./lostfound";
 import type { FarmMap } from "./map";
 import type { Intent } from "./protocol";
 import {
+  buildingFrontAt,
   buildingRects,
   clutterAt,
   reservedTiles,
@@ -55,6 +56,8 @@ export function cabinBlockers(
     const near = reserved.get(tileKey(tx, ty));
     if (near) return `too close to ${near}`;
     if (rects.some((r) => inRect(r, tx, ty))) return "a farm building";
+    const front = buildingFrontAt(g, mapId, tx, ty);
+    if (front) return front;
     if (ponds.some((r) => inRect(r, tx, ty))) return "a fish pond";
     for (const c of others) {
       if (inRect(cabinRect(c), tx, ty)) return "another cabin";

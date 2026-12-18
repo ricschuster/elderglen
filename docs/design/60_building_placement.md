@@ -59,7 +59,10 @@ placeholders for note 07.
   until the silo is placeable. Last, a spot is refused if it would cut the player
   off from an exit or counter that can be reached now (a walk from the map's
   entries, with the new building as a wall and its door as the only gap). The
-  tile in front of the building's door must be free too.
+  tile in front of the building's door must be free too. Fixed 2026-12-18: buildings, cabins
+  and ponds now all keep off each other's footprints and the tiles in front of their doors (and a
+  cabin's mailbox). Before, a building or pond could cover a cabin, and a cabin or pond could
+  shut in a door.
 - **Build time is unchanged.** A new coop or barn still takes 3 days (note 23)
   and shows its scaffolding on the chosen spot meanwhile. Moving is instant, so
   there is no rebuild.

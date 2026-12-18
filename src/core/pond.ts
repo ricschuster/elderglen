@@ -5,7 +5,7 @@ import { isFarmMap } from "./farmtypes";
 import type { FarmMap } from "./map";
 import { FARM_STORE } from "./mapstore";
 import { mayPlaceOn, placeTag } from "./placeables";
-import { buildingRects } from "./placement";
+import { buildingFrontAt, cabinAt, buildingRects } from "./placement";
 import { FISH_POND, POND_FOOTPRINT } from "./pondsite";
 
 export { FISH_POND, POND_FOOTPRINT };
@@ -234,7 +234,11 @@ export function pondBlockers(
         )
       )
         why = "another pond";
-      else if (!isClear(g, map, tx, ty)) why = "the ground is not clear";
+      else
+        why =
+          buildingFrontAt(g, mapId, tx, ty) ??
+          cabinAt(g, mapId, tx, ty) ??
+          (isClear(g, map, tx, ty) ? undefined : "the ground is not clear");
       if (why) out.push({ x: tx, y: ty, why });
     }
   return out;
@@ -260,9 +264,13 @@ export function pondProblem(
     if (rectsOverlap({ x: p.x, y: p.y, ...POND_FOOTPRINT }, here))
       return "That spot is taken by another pond.";
   for (let ty = y; ty < y + here.h; ty++)
-    for (let tx = x; tx < x + here.w; tx++)
+    for (let tx = x; tx < x + here.w; tx++) {
+      const kept =
+        buildingFrontAt(g, mapId, tx, ty) ?? cabinAt(g, mapId, tx, ty);
+      if (kept) return `That spot is taken by ${kept}.`;
       if (!isClear(g, map, tx, ty) && !pondCovering(g, tx, ty))
         return "The ground there is not clear.";
+    }
   return pondCostProblem(g);
 }
 

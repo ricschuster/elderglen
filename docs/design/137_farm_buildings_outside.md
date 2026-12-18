@@ -125,10 +125,30 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
    **Summer and winter only,** as the other farm buildings: one picture for spring to autumn and
    a snow one, for the ruin and the repaired house (4 pictures). Considered: four seasons each
    (vines turning in autumn); Stardew's seasons not checked.
+9. **The guest cabins, 2026-12-18.** Each is 4 by 3 tiles, door on the 2nd tile, the mailbox (note
+   110) a separate piece below the right end.
+   - **Gable end front (Stardew, checked in the F0 cabin screenshots),** the door under it, a
+     chimney at the side. Considered: the long side to the front as a small cottage; a shape per
+     style.
+   - **Own valley materials:** log is oak logs under thatch; stone is fieldstone under oak shingle,
+     as the silo; plank is limewashed boards under a turf roof. Considered: our version of
+     Stardew's mix (log with a red-brown roof, dark stone with a brown one, pale yellow boards with
+     a green one and round windows, checked in the same screenshots); one thatch roof for all.
+   - **One base picture per style, upgrades add parts.** Considered: a picture per tier (Stardew,
+     saved Cabin page); no change outside.
+   - Claude's detail, open to change at the owner's look: tier 1 adds a small porch hood on posts,
+     tier 2 a loft window in the gable and flower boxes, tier 3 (the cellar) nothing. Every part
+     stays inside the footprint, so the tile in front of the door stays free.
+   - Summer and winter only, as the other farm buildings.
+10. **The building site is an oak timber frame, 2026-12-18,** with a stack of planks and a sawhorse,
+    sized to each footprint: coop 6 by 3, barn 7 by 4, stable 4 by 2, silo 3 by 3. Cabins are built
+    at once and need none. Considered: nothing drawn (Stardew, seen once for a silo in an edited
+    save); a staked plot with string.
 
 ## Open
 
-- None for the design. F3 silo and stable approved 2026-12-18; F4 (greenhouse) is being built.
+- None for the design. F3 silo and stable and F4 greenhouse approved 2026-12-18, and the F5
+  three cabins and the four building sites the same day. Only F6 (the pictures in game) is left.
 
 ## Done: F0 references (2026-12-17d)
 
@@ -1058,3 +1078,441 @@ with its stable. Look only, never sampled (ADR 0002).
   a side face (the oblique view shows none); the ruin floor may still be busy at 1x. Review
   images: `art-source/build/review/f4b-greenhouse-3x.png` and `f4b-greenhouse-winter-3x.png`
   (`python3 objects/coop-review.py f4b --greenhouse`).
+- **F4r (2026-12-18): greenhouse review and fixes (Opus).** A fresh reviewer ranked the F4b
+  misses beside the cottage, the silo and the stable: (1) the fanlight, an owner ruled feature,
+  read at 1x as a small broken half arch: only its upper panes were bright, a double rim, a middle
+  ring and five bars filled the rest, and the tie beam sat on its crown, (2) the ruin's winter
+  floor was a flat white sheet, (3) the repaired front did not read as glass: a flat dark strip
+  in the upper lights over a band of sky, like a landscape, (4) the roof's bars were as dark as
+  the front barge and the ruin's back frame 2 px, so both tended to a flat net of lines, (5) the
+  ruin's summer floor was bright stones scattered evenly, (6) the door's kick panels read as a
+  blue box, (7) small faults: see-through pixels by the step, at two gable posts and in the ruin's
+  snapped transom, a loose rafter bit in the air, gaps by rule in the ruin's bar snow, (8) the
+  ferns' checkerboard, (9) the vines' leaves are small bright specks, (10) the repaired house's
+  winter roof is clean and even, the snow's lip the same under every bar.
+  `art-source/objects/greenhouse-v2-review-fix.py` reads the F4b pictures at 1f34c45a with
+  `git show` (a rerun never applies twice; no file in `build/` needed) and writes the four PNGs
+  and the spec's `fanWindow` (radius 11.5, `crownRow` 63). Fixed 1 to 7: the fanlight redrawn from
+  a hand string, a light rim with a dark line inside, six clear panes, five bars and a solid hub,
+  a row free under the beam, the same shape in the ruin with its breaks; the winter floor with the
+  wall's shadow, hand placed drifts with a soft shaded foot, stones with bare faces under their
+  caps and a few places where earth shows; sky in the upper lights with the back plants' crowns
+  rising into it and the dim inside below the transom, the gable calm sky; a shade under the front
+  barge, the roof's thin bars a step lighter, the ruin's back frame 1 px; the summer floor one
+  heap under the wall's gap, two sunken flags, the sash, three small groups of stones and fewer
+  weeds; the kick panels a step or two down with a thin bead; the small faults repaired. Winter
+  takes every summer change where the F4b winter matched its summer. Size, anchor, footprint, door
+  bay, door and step rows, frame geometry but the fanlight's one row, and palette unchanged; no
+  dither, noise or generated streaks. Left for the hand draw round: 8 (redrawn once, still busy),
+  9, 10, the bean canes' specks, the ruin floor's dry patches (a little lozenge shaped) and the
+  drifts' stepped edges at 8x. Review images: `art-source/build/review/f4r-greenhouse-3x.png`,
+  `f4r-greenhouse-winter-3x.png` (`python3 objects/coop-review.py f4r --greenhouse`) and
+  `f4r-before-after.png`.
+- **F4h (2026-12-18): greenhouse hand draw round (Opus).** `art-source/objects/greenhouse-v2-hand.py`
+  starts from the F4r pictures as committed at e53dfe68 (read with `git show`, so a rerun never
+  applies the round twice; no file in `build/` needed) and writes the four PNGs. The floor mask,
+  the stones and flags and the frame constants come from `greenhouse-v2-review-fix.py`, loaded
+  without running it. (1) The ruin's winter floor: the scale-like lumps are one calm snow field
+  with three broad drifts of their own shapes that run on behind the posts, a bank in the left
+  back corner, a wide one across the door bay and the two bays right of it, one coming in from the
+  right, each with a soft blue grey lee; the wall's shadow with a soft edge, the stones under
+  their caps, one thin place by the wall where earth shows. (2) The vines: leaf clumps of ten hand
+  shapes, lit top left and dark bottom right, over brown stems that follow the winter picture's
+  and show between them; winter keeps its bare stems and few dead leaves. (3) The bean canes are
+  leafy climbers on canes with a few red flowers, the ferns small fountains of arching fronds, the
+  seed trays a few seedlings. (4) The repaired winter roof: the snow's lip by hand, gone, deeper
+  or over the bar in places, and four places where the snow has slid off a purlin and the glass
+  shows. (5) The repaired gable: four soft slanting reflections of uneven length, three with a lit
+  tip. (6) The ruin's summer floor: the dry and damp patches in uneven shapes of their own.
+  (7) Hand marks: small moss clumps on the base (summer only), a few chipped stones, a little wear
+  on the posts and rust at the repaired house's post feet. Winter takes every other summer change
+  where the F4r winter matched its summer. Size, anchor, footprint, door bay, door and step rows,
+  frame, fanlight and palette unchanged; no dither, noise or generated streaks. Still open: the
+  ruin's winter floor is pale at 1x, its drifts read from 3x. Review images:
+  `art-source/build/review/f4h-greenhouse-3x.png`, `f4h-greenhouse-winter-3x.png`
+  (`python3 objects/coop-review.py f4h --greenhouse`), `f4h-before-after.png` and
+  `f4-greenhouse-look-3x.png` (summer over winter).
+- **F4 greenhouse owner's look (2026-12-18):** "Approved." As drawn in F4h, the pale winter ruin
+  floor included. F4 is done; F5 (the cabins and the building site) is next.
+- **F5a (2026-12-18): log cabin seed (Opus).** `art-source/objects/cabin-log-seed.py` writes
+  `objects/cabin-log.png`, `cabin-log-t1.png` and `cabin-log-t2.png` and the three `-winter`
+  pictures, 64 by 100, anchor bottom centre (32, 99); the bottom 48 rows (52 to 99) are the 4 by 3
+  footprint, the ridge rises to row 6 and the chimney to row 0. No overhang past 64 px. Numbers in
+  `objects/cabin-log-spec.json`. Ruling 9 in the cottage family's ramps: the gable end to the
+  front, round oak logs in 6 px courses with pale lime chinking, crossed log ends stacked at both
+  corners, a fieldstone plinth (ledge row 88). The thatch is the barns' cross gable as a whole
+  building: a 7 px verge lip (underside row 28 at the peak, 58 at the eave ends), two slopes
+  running back 15 rows, lit left and shaded right, a block cut ridge with two hazel liggers. A
+  fieldstone chimney (x 45 to 54) comes through the right slope. **Door** on the 2nd tile: the
+  coop's ledged door, leaf x 17 to 30, rows 63 to 95 (33 px), a little left of the peak, under a
+  pegged lintel, on a stone step (x 12 to 35, rows 96 to 99, wide enough for the hood's posts).
+  The cottage's window (x 39 to 54, rows 70 to 81) right of it. The Brimmer hand: a carved
+  bargeboard with drops and a pendant, the lintel's pegs, a small hat on a peg left of the door.
+  **Upgrades are parts over the one base:** tier 1 a shingled pent hood (x 10 to 37, rows 53 to 63)
+  on two oak posts on the step; tier 2 also a loft window in the gable (x 27 to 36, rows 38 to 46)
+  and flower boxes under both windows; tier 3 as tier 2. The script checks that every tier keeps
+  the base's pixels outside the parts' boxes, and its silhouette. Winter: snow as shape on both
+  slopes (lawn 7, 3 and 2 on the shaded right) over a thatch rim at the verge, the chimney, the
+  plinth ledge, the step's ends, the sills and the hood; evergreen sprigs under snow in the boxes;
+  thatch colour unchanged. Structure pass only; the F5b shape pass follows (the thatch's straw is
+  ruled streaks and its left slope has a hard light step at the eave; the logs are straight and
+  all alike; the log ends are one stamp; the hat is a red blob; the hood's shingles read as bricks
+  and stand out little from the logs at 1x in summer; the snow's edges are regular). Review
+  images: `art-source/build/review/f5a-cabin-3x.png` and `f5a-cabin-winter-3x.png`
+  (`python3 objects/coop-review.py f5a --cabin`: the cottage, the base barn and the cabin at tier
+  0, 1 and 2, a human and a Brimmer either side of the tier 0 cabin).
+- **F5b (2026-12-18): log cabin shape pass (Opus).** `art-source/objects/cabin-log-shape-pass.py`
+  reads the six F5a pictures at bc71bdaf with `git show` (a rerun never applies an edit twice),
+  shapes the base, lays the parts over it and writes the six `cabin-log*.png`; the PNGs are now the
+  source and `cabin-log-seed.py` is frozen. All marks are hand lists. Size, anchor, footprint,
+  door, window, step, bargeboard and chimney place are the seed's; every tier still matches the
+  base outside the parts and their shadows. **Thatch:** calm fields that end in straw fingers lying
+  down the slope (the hard light step is gone), single straws, cut ends at the eave ends and under
+  the verge, a rolled ridge with one hazel binding, a scalloped skirt on both slopes and a round cut
+  end over the peak. **Logs:** the joints wander so the logs taper, the lime breaks where two logs
+  touch, six knots, short checks, two weathered logs; ten log ends from six drawings, each in its
+  own place. **Stones:** unequal hand set stones in the plinth and the chimney, a little moss. **The
+  hat is gone:** the barn's hat is 7 px wide and only 4 px are clear between the log ends and the
+  hood's post; the carved bargeboard is the Brimmer hand (`hatPeg` removed from
+  `cabin-log-spec.json`). **Porch hood** (same box): narrow oak shingles in the silo cap's silvered
+  timber with a few brown ones, three courses, a lit top, a ragged edge over the oak rail, a deep
+  shadow on the lintel and door, small knee braces on the posts. It paints only itself and darkens
+  what is under it, so the stone and plank cabins can use it. **Loft window:** a light oak frame
+  and two tall panes; **flower boxes:** red and yellow blooms two pixels across over dark leaves.
+  Winter: one soft cap whose melt edge swells and thins along the verge over bare thatch, the roll
+  a soft fold under it, uneven snow on the hood, plinth ledge and log ends, evergreen sprigs with
+  red berries in the boxes. Review images: `art-source/build/review/f5b-cabin-3x.png` and
+  `f5b-cabin-winter-3x.png`.
+- **F5r (2026-12-18): log cabin review and fixes (Opus).** A fresh reviewer ranked the F5b misses
+  beside the cottage and the base barn: (1) the logs were choppy, short light and dark pieces like
+  patched boards, the lime jumping between two tones and violet under the verge, (2) the ridge's
+  round cut end and its binding read as a drum on the roof, (3) the hood's shingles read as barrel
+  staves with reddish slits, (4) the left slope had parallel bands of short dashes, (5) the right
+  slope behind the chimney was dark enough to read as a hole, (6) the loft window's middle bar was
+  its darkest part, (7) the lintel melted into the log beside it, (8) the winter cap had the drum's
+  fold, ruled scratches and snow spikes on the chimney's foot, (9) the chimney's stones are small
+  and bright and read a little as brick, (10) the plinth's lit stones are dashes.
+  `art-source/objects/cabin-log-review-fix.py` reads the six F5b pictures at 2b7e933a with
+  `git show` (a rerun never applies twice; no file in `build/` needed), fixes the base once and
+  carries it to every tier. Fixed 1 to 8: each log one long round with a lit top and a shaded
+  underside, one quiet lime, at most one step in a joint, four knots, five checks; the ridge is the
+  barn's dormer roll, its back corners rounded by a pixel (the only change of silhouette), its straw
+  running over the edge into the verge; the hood has two courses of tall shingles, silvered and
+  brown of one value, with uneven butts over a shade line, slits without red; the thatch is three
+  calm tones with a few straws, the right slope a step lighter; the loft window's bar is light oak
+  like its frame; the lintel has two dark ends; the snow is one calm cap over a soft ridge with an
+  even row at the chimney's foot. Winter takes every summer change where the F5b winter matched its
+  summer, and every tier still matches the base outside the parts and their shadows. Size, anchor,
+  footprint, door, window, chimney place and palette unchanged; no dither, noise or generated
+  streaks. Left for the hand draw round: 9 and 10; the hood's shingles are still a little blocky and
+  could pass for stone at 1x; the left slope's straws are still a little even. Review images:
+  `art-source/build/review/f5r-cabin-3x.png`, `f5r-cabin-winter-3x.png`
+  (`python3 objects/coop-review.py f5r --cabin`) and `f5r-before-after.png`.
+- **F5h (2026-12-18): log cabin hand draw round (Opus).** `art-source/objects/cabin-log-hand.py`
+  reads the six F5r pictures at d62992da with `git show` (a rerun never applies the round twice; no
+  file in `build/` needed), edits the base once, carries it to every tier and writes the six PNGs.
+  The thatch raster, part boxes and loft window come from `cabin-log-review-fix.py`, loaded without
+  running it. Fixed, worst first: (1) the porch hood, grey and brown blocks that read as masonry, is
+  a small lean-to roof, 18 px wide at the wall and 28 at the eave, all in the bark brown of the silo
+  cap: two courses with uneven butts and a thin shade under each, a few short soft seams instead of
+  joints all the way, a lit top edge, the right end a step down, the light rail replaced by a dark
+  one under the eave; it is a step darker than the logs, so it stands off the wall, and still paints
+  only itself (and the shade under and right of it) for the stone and plank cabins; its snow follows
+  the slope, with the eave course bare; (2) the chimney has fewer, larger stones of their own
+  shapes, lit only at the top left, the right side in shade; (3) the plinth has rounder hand set
+  stones in two courses with thin joints instead of lit dashes; (4) the left thatch slope ends its
+  lit tone in two broad swells, with six straws in unequal groups. Hand marks: moss at the low left
+  log end and at the plinth's foot (summer only), a worn hollow in the step, four straw wisps under
+  the verge, deeper cuts and lit lobes in the carved bargeboard. Winter takes every summer change
+  where the F5r winter matched its summer, and every tier still matches the base outside the parts
+  and their shadows. Size, anchor, footprint, door, window, chimney place, silhouette and palette
+  unchanged; no dither, noise or generated streaks. Review images:
+  `art-source/build/review/f5-cabin-log-look-3x.png` (summer over winter), `f5h-before-after.png`,
+  `f5h-cabin-3x.png` and `f5h-cabin-winter-3x.png` (`python3 objects/coop-review.py f5h --cabin`).
+- **F5 log cabin owner's look (2026-12-18):** "Approved." As drawn in F5h, the porch hood, loft
+  window and flower boxes included. The stone cabin is next, on this shape, door, hood and parts.
+- **F5c (2026-12-18): stone cabin seed (Opus).** `art-source/objects/cabin-stone-seed.py` reads the
+  six approved log cabin pictures at 0de87c1a with `git show` and writes `objects/cabin-stone.png`,
+  `cabin-stone-t1.png` and `cabin-stone-t2.png`, the three `-winter` pictures and
+  `cabin-stone-spec.json` (the log cabin's numbers). Kept from the log cabin: door, lintel, step,
+  window, carved bargeboard and pendant, loft window, flower boxes, and the porch hood through the
+  F5h hood function, its tone unchanged. Redrawn: **walls** of hand listed fieldstones, larger at
+  the bottom, with dressed stones at the corners, beside the door and as one long lintel over the
+  window; a **plinth** of one course of large stones under a lit ledge, 1 px proud of the wall; a
+  **roof** of oak shingle in the silo cap's browns. The slopes run back from the viewer, so a
+  shingle course is a strip of columns 4 px wide, its uneven butts hang outward down the slope and
+  its joints run along it; a thin 4 px verge replaces the 7 px thatch lip, and an oak ridge board
+  the roll. The **chimney** is squared blocks, lit on the left, against the shaded slope.
+  **Silhouette:** the same 64 by 100, anchor, footprint and parts; the roof's back edge is up to
+  2 px straighter at the eave corners and 1 px higher at the ridge board, and the corners are a
+  plain edge (x 2 to 61) where the log ends were ragged. Winter: the log cabin's snow over the new
+  roof, chimney, ledge, lintel and sills. The script checks that every tier keeps the base's pixels
+  outside the parts' boxes, and its silhouette. Structure pass only; the F5d shape pass follows (the
+  roof's browns sit near the thatch's at 1x and its shingles are regular; the chimney's blocks and
+  the plinth are squared enough to hint at brick; the door's left dressed stones are slivers; the
+  winter verge keeps the thatch cabin's snow edge). Review images:
+  `art-source/build/review/f5c-cabin-stone-3x.png` and `f5c-cabin-stone-winter-3x.png`
+  (`python3 objects/coop-review.py f5c --cabin-stone`: the log cabin, the silo, the base barn and
+  the stone cabin at tier 0, 1 and 2, a human and a Brimmer either side of the tier 0 cabin).
+- **F5d (2026-12-18): stone cabin shape pass (Opus).** `art-source/objects/cabin-stone-shape-pass.py`
+  reads the six F5c pictures at a1f28196 with `git show` (a rerun never applies an edit twice; no
+  file in `build/` needed), redraws the base once, carries it to every tier and writes the six
+  `cabin-stone*.png`; the PNGs are now the source and `cabin-stone-seed.py` is frozen. Fixed, worst
+  first: (1) the **roof's** patchwork of blocks is seven courses of oak shingle a side in the silo
+  cap's bark brown, with uneven butts over a thin shade line, a few short soft seams, one broad
+  light near the ridge and two silvered shingles; the right slope is one shade darker with a
+  narrower chimney shadow; the thin verge is notched where a course ends, and the ridge is two worn
+  boards; (2) the **chimney** has unequal rounded stones, lit at the top left, the right side in
+  shade; (3) the **plinth** has large hand set stones of unequal length under a lit ledge; (4) the
+  **corner stones** are rough, unequal and bite into the wall, the slivers by the door are gone, and
+  a shallow arch of five stones replaces the slab over the window; (5) the **wall** keeps its
+  rounded fieldstones, larger low down, a few of them warm, with thinner side joints, and the black
+  under the verge is now a soft shade. A little moss at the plinth's foot (summer only) and a worn
+  mark on the step. Winter takes every summer change where the seed's winter matched its summer; the
+  snow is redrawn to end on the thin verge, stepping at the butts. Size, anchor, footprint,
+  silhouette, door, window, hood, parts and palette unchanged, and every tier still matches the base
+  outside the parts and their shadows (asserted). Hand lists only: no dither, noise or generated
+  streaks. Left for the review: the left slope's courses can read as boards at 1x, the arch's end
+  stones are small, and the warm stones are few. Review images:
+  `art-source/build/review/f5d-cabin-stone-3x.png`, `f5d-cabin-stone-winter-3x.png`
+  (`python3 objects/coop-review.py f5d --cabin-stone`) and `f5d-before-after.png`.
+- **F5e (2026-12-18): stone cabin review and fixes (Opus).** A fresh reviewer ranked the F5d misses
+  beside the log cabin and the silo: (1) the roof's courses drew unbroken upright stripes, so the
+  slopes read as planks, worst on the left, (2) the stripes and body were the porch hood's red
+  brown, and the light band near the thatch's value, (3) the ridge was a pale yellow post standing
+  on the roof, like the log cabin's straw roll, (4) the window's arch was five slivers, its right
+  end lost in the wall, (5) the hood's shadow turned the wall joints right of it into a near black
+  hook, (6) the winter's bare strip had ragged lumps, (7) the chimney met the slope with no contact
+  shade, (8) the wall's stones are nearly all one tone, with little turn to the right, (9) the
+  stones under the sill are small and even. `art-source/objects/cabin-stone-review-fix.py` reads the
+  six F5d pictures at 0e8085cf with `git show` (a rerun never applies twice; no file in `build/`
+  needed), fixes the base once and carries it to every tier. Fixed 1 to 7: the roof is small
+  shingles, 2 to 5 px long, each butt 1 or 2 px out from its neighbour's, with short joints along
+  the slope that break bond from course to course; the left slope is silvered oak in the silo cap's
+  lighter tones with a butt shade near the shingle's value, the right a step down; the ridge is
+  four lapped caps in the same tones; the arch is a keystone between two full end stones; the hook
+  is gone; the chimney stands on a thin shade; the snow's edge is calmer and steps at the new
+  courses. Winter takes every summer change where the F5d winter matched its summer, and every tier
+  still matches the base outside the parts and their shadows (asserted). Size, anchor, footprint,
+  silhouette, door, step, window, chimney place, hood, parts and palette unchanged; hand lists only:
+  no dither, noise or generated streaks. Left for the hand draw round: 8 and 9; the left slope's
+  shingles are fine grained and a little busy at 1x, softer than the silo's broad courses; the
+  ridge caps are even. Review images: `art-source/build/review/f5e-cabin-stone-3x.png`,
+  `f5e-cabin-stone-winter-3x.png` (`python3 objects/coop-review.py f5e --cabin-stone`) and
+  `f5e-before-after.png`.
+- **F5f (2026-12-18): stone cabin hand draw round (Opus).** `art-source/objects/cabin-stone-hand.py`
+  reads the six F5e pictures at 010effcc with `git show` (a rerun never applies the round twice; no
+  file in `build/` needed), edits the base once, carries it to every tier and writes the six PNGs.
+  The wall's raster, the snow, the hood and the loft parts come from the earlier scripts, loaded
+  without running them. Fixed, worst first: (1) the left slope, busy with small light and dark
+  pieces, has six courses instead of seven and larger shingles in two near values, the light only on
+  the lower half of a few shingles in two groups, a butt shade one step under the body, and joints
+  only where listed, so some neighbours merge; the right slope follows with softer joints; (2) the
+  ridge caps are 3, 6, 4 and 5 px long with soft laps and no dark line on the lit side; (3) the
+  wall's right third turns from the light stone by stone (the far corner of each stone a step down,
+  no lit tops), warm stones stand in unequal groups by the door and in the gable, two unequal stones
+  lie under the sill, and the arch's and the plinth's right ends are a step down. Hand marks: a
+  slipped shingle on the left slope, a chipped corner stone, a lichen spot left of the door, the
+  worn step, moss in a lap of the dark slope and taller at the plinth's left foot (moss summer
+  only). Winter takes every summer change where the F5e winter matched its summer, and its snow edge
+  steps at the new courses. Every tier still matches the base outside the parts and their shadows
+  (asserted). Size, anchor, footprint, silhouette, door, window, chimney place, hood, parts and
+  palette unchanged; hand lists only: no dither, noise or generated streaks. Review images:
+  `art-source/build/review/f5-cabin-stone-look-3x.png` (summer over winter), `f5f-before-after.png`,
+  `f5f-cabin-stone-3x.png` and `f5f-cabin-stone-winter-3x.png`
+  (`python3 objects/coop-review.py f5f --cabin-stone`).
+- **F5 stone cabin owner's look (2026-12-18):** "Approved with small touch-up." The touch-up: the
+  moss on the shaded slope, a solid green blob, is a thin broken trail of five pixels (`MOSS` in
+  `cabin-stone-hand.py`; summer only, nothing else changed). The plank cabin is next.
+- **F5g (2026-12-18): plank cabin seed (Opus).** `art-source/objects/cabin-plank-seed.py` reads the
+  six approved log cabin pictures at 0de87c1a with `git show` and writes `objects/cabin-plank.png`,
+  `cabin-plank-t1.png` and `cabin-plank-t2.png`, the three `-winter` pictures and
+  `cabin-plank-spec.json` (the log cabin's numbers). Kept from the log cabin: door, lintel, step,
+  window, carved bargeboard and pendant, loft window, flower boxes, and the porch hood through the
+  F5h hood function, its tone unchanged. Redrawn: **walls** of limewashed boards in the barn's warm
+  off-white, upright and unequal in width with thin cover strips and a bare oak joint, the wash worn
+  to the oak near the foot; plain oak corner posts, a tie beam and a sill beam; three wide level
+  boards in the gable. A low **fieldstone plinth** and a **fieldstone chimney** of unequal stones. A
+  **turf roof**: an oak verge log, a dark line and a brown edge of sod, then grass in three broad
+  greens deeper than the ground, lit on the left slope, with eight tufts and five small flowers.
+  **Silhouette:** the same 64 by 100, anchor, footprint and parts; the turf's back edge is soft and
+  up to 2 px fuller (58 px added), and the corners are a plain edge where the log ends were ragged
+  (14 px removed). The hood's shadow stops at the barn's violet on the pale boards; window, loft
+  window and sill keep their tones. Winter: snow on roof, chimney, hood, plinth ledge, lintel and
+  sills, with the sod and some dry straw brown turf showing at the verge. The script checks that
+  every tier keeps the base's pixels outside the parts' boxes, and its silhouette. Structure pass
+  only; the next shape pass follows (the ridge is a hard line between the lit and the shaded green;
+  the tufts are small and alike; sod and oak verge merge into one brown band at 1x; the cover strips
+  are near even over the window; some plinth and chimney stones are squared). Review images:
+  `art-source/build/review/f5g-cabin-plank-3x.png` and `f5g-cabin-plank-winter-3x.png`
+  (`python3 objects/coop-review.py f5g --cabin-plank`: the log and stone cabins, the base barn and
+  the plank cabin at tier 0, 1 and 2, a human and a Brimmer either side of the tier 0 cabin).
+- **F5i (2026-12-18): plank cabin shape pass (Opus).** (No F5h here: that is the log cabin's round.)
+  `art-source/objects/cabin-plank-shape-pass.py` reads the six F5g pictures at 930e5590 with
+  `git show` (a rerun never applies an edit twice; no file in `build/` needed), redraws the base
+  once, carries it to every tier and writes the six `cabin-plank*.png`; the PNGs are now the source
+  and `cabin-plank-seed.py` is frozen. Fixed, worst first: (1) the **ridge** is no longer a straight
+  line: the light wraps over the top and ends in a broken edge on the shaded slope; (2) the **turf**
+  is broad calm masses with six large unequal clumps of longer grass, some of it bending over the
+  verge and the eaves, the shaded slope has its own lighter swell behind the chimney in place of the
+  near black corner, and the flowers stand in two groups; (3) the **sod** is a thin uneven line of
+  dark earth with a few roots and pebbles, clear of the lit oak verge; (4) the **boards** have
+  unequal widths, dark oak joints and their own tones, butt joints in the gable, three knots where
+  the wash is thin and an uneven worn foot; the cover strips are gone; (5) the **chimney** and the
+  **plinth** take the log cabin's rounded hand set stones, the chimney's right side in shade; (6) the
+  **hood's shadow** on the pale wall is one soft wedge beside the post. **Winter** is one soft cap
+  whose edge swells and thins over a little dull turf, the ridge soft there too, and it takes every
+  summer change where the seed's winter matched its summer. Size, anchor, footprint, silhouette,
+  door, step, window, bargeboard, hood, parts and palette unchanged, and every tier still matches
+  the base outside the parts and their shadows (asserted). Hand lists only: no dither, noise or
+  generated streaks. Left for the review: the lower board wall still has few joints at 1x, as
+  door and window cover most of it; the lit turf is near the ground's green in value; the stones
+  are the log cabin's own lists, so the two cabins share them. Review images:
+  `art-source/build/review/f5i-cabin-plank-3x.png`, `f5i-cabin-plank-winter-3x.png`
+  (`python3 objects/coop-review.py f5i --cabin-plank`) and `f5i-before-after.png`.
+- **F5j (2026-12-18): plank cabin review and fixes (Opus).** A fresh reviewer ranked the F5i misses
+  beside the log and stone cabins: (1) the lit turf was the ground's own green, so on grass the
+  upper left of the roof dissolved and only the outline held it, (2) the turf's edge was ragged over
+  a thin broken earth line, so the roof read as a bush set on the cabin, (3) the lower wall had few
+  joints and passed for plaster, (4) its lone knots read as nails or stains, (5) the turf's clumps
+  were soft patches with no light on them, (6) the chimney and plinth were the log cabin's stones
+  exactly, (7) the winter's bare strip was a grey smear that did not follow the sod, (8) the corner
+  posts and sill beam are near the boards' value, so the frame is weak, (9) the flowers are single
+  bright pixels. `art-source/objects/cabin-plank-review-fix.py` reads the six F5i pictures at
+  16c10f33 with `git show` (a rerun never applies twice; no file in `build/` needed), fixes the base
+  once and carries it to every tier; `cabin-plank-shape-pass.py` is frozen. Fixed 1 to 7: the lit
+  slope's body is a step deeper than the ground, with listed clumps that catch the sun and straw
+  tips, and the shaded slope stays a step under it; the sod is one even layer along the straight oak
+  verge, two rows of earth with cuts between the sods, a shaded underside and a lit lip of grass, a
+  few blades hanging one row; the wall right of the door has five unequal boards with dark joints
+  and one butt joint, where there were four; the two wall knots sit in their grain; the chimney and
+  plinth have their own stone lists; the snow's edge lies on the new sod, hangs over the earth in
+  places and shows a little dull turf in two. Winter takes every summer change where the F5i winter
+  matched its summer, and every tier still matches the base outside the parts and their shadows
+  (asserted). Size, anchor, footprint, silhouette (no pixel added or removed), door, step, window,
+  bargeboard, chimney place, hood, parts and palette unchanged; hand lists only: no dither, noise or
+  generated streaks. Left for the hand draw round: 8 and 9; the straw tips are a little speckled
+  close up; the shaded slope is plain; left of the door there is still only one joint, as the strip
+  is nine px wide. Review images: `art-source/build/review/f5j-cabin-plank-3x.png`,
+  `f5j-cabin-plank-winter-3x.png` (`python3 objects/coop-review.py f5j --cabin-plank`) and
+  `f5j-before-after.png`.
+- **F5k (2026-12-18): plank cabin hand draw round (Opus).** `art-source/objects/cabin-plank-hand.py`
+  reads the six F5j pictures at b2725e54 with `git show` (a rerun never applies the round twice; no
+  file in `build/` needed), edits the base once, carries it to every tier and writes the six PNGs.
+  The boards, the sod, the snow, the hood and the loft parts come from the earlier scripts, loaded
+  without running them; `cabin-plank-review-fix.py` is frozen. Fixed, worst first: (1) the lit
+  slope's speckled straw is gathered into five drawn clumps of unequal size, the largest on the
+  crown, each with a lit top and a shade under it, the straw only in the tops of the two largest,
+  and calm green between; (2) the shaded slope has two quiet clumps of its own, a step or two over
+  its body; (3) the corner posts, the tie beam and the sill beam are darker oak, lit on the left or
+  upper edge, with four pegs; (4) the butt joint over the window is gone, and the board left of the
+  door is pieced from two instead, a step apart in tone; (5) the flowers are two cream heads and a
+  yellow one, two to four px each. Hand marks: that lower board is the replaced one, with thinner
+  limewash, bare oak in its grain and two nails; a nail row over the window (the knot there is
+  gone); a short drip of limewash under the sill, behind the flower box at tier 2 and 3; a dry seed
+  head against the sky, in winter too; the worn step; thin broken moss at the plinth's foot (summer
+  only). Winter takes every summer change where the F5j winter matched its summer; the snow's edge
+  is F5j's, as the sod did not move. Every tier still matches the base outside the parts and their
+  shadows (asserted). The silhouette gains only the seed head's six px, x 19 and 20, y 11 to 15
+  (asserted). Size, anchor, footprint, door, window, chimney place, bargeboard, hood, parts and
+  palette unchanged; hand lists only: no dither, noise or generated streaks. Review images:
+  `art-source/build/review/f5-cabin-plank-look-3x.png` (summer over winter), `f5k-before-after.png`,
+  `f5k-cabin-plank-3x.png` and `f5k-cabin-plank-winter-3x.png`
+  (`python3 objects/coop-review.py f5k --cabin-plank`).
+- **F5 plank cabin owner's look (2026-12-18):** "Approve with touch-ups." The touch-ups: the seed
+  head on the roof, which read as a stray twig, is gone (so the silhouette is F5j's again), and the
+  nail row over the window loses two of its five nails, at x 42 and 46, so it is uneven. Nothing else
+  changed (`cabin-plank-hand.py`). The three cabins are done; the building site (ruling 10) is next.
+- **F5l (2026-12-18): building site seed (Opus).** `art-source/objects/site-seed.py` writes
+  `objects/site-coop.png` (96 by 76), `site-barn.png` (112 by 104), `site-stable.png` (64 by 60)
+  and `site-silo.png` (48 by 96), the four `-winter` pictures and `site-spec.json` (size, anchor,
+  footprint and solid area per picture). Anchor bottom centre on the last row, no overhang past the
+  width. Ruling 10: a few thick timbers of fresh sawn oak (siding 6, 5, 4, a step lighter than the
+  finished farm), each with its own dark line, pegged at the joints, the ground showing through.
+  **Coop:** the gable end on three posts with a king post, the fieldstone plinth open at the door
+  (x 17 to 32), a low trestle in the right bay; at the right the pen's first two fence posts with the
+  long plank stack between them and the carpenter's hat on one. **Barn:** the wall plate on four
+  posts, the cross gable over the gate opening, the main roof up on the left half only (hip rafter,
+  one common rafter, the ridge beam), the right corner post still uncut past the plate; a ladder in
+  the door opening, planks stacked with their ends to us in the gate opening, a trestle with a part
+  sawn board in the right bay. **Stable:** the open front, a low front beam and a high back beam,
+  rafters on the left half only, posts on stone pads, a small stack and a trestle inside. **Silo:** a
+  low ring of fieldstone, a course higher at the left, three upright poles and three hoops, the top
+  one still open; only a small pile of planks, no trestle. The back course of the plinth is drawn
+  nearer than the footprint's back row, under the wall plate, so it does not cross the gable.
+  Winter: snow as shape on the upper side of beams, rafters, post tops, plinth, planks and
+  trestles, with a soft blue edge over it on white ground; the hat keeps no snow. Structure pass
+  only; the next shape pass follows (the plinth stones are squared and even; the timbers are ruler
+  straight with no grain; the joints are lapped, not cut; the barn's stack reads as a crate at 1x;
+  the pen's hat post is thin and dark; the steep barn rafters hold little snow). Review images:
+  `art-source/build/review/f5l-site-3x.png` and `f5l-site-winter-3x.png`
+  (`python3 objects/coop-review.py f5l --site`: each site at the left of its finished base building,
+  in two rows wholly on the ground colour, with a human and a Brimmer).
+- **F5m (2026-12-18): building site shape pass (Opus).** `art-source/objects/site-shape-pass.py`
+  reads the four F5l summer pictures at bc1f608c with `git show` (a rerun never applies an edit
+  twice) and writes the eight `site-*.png`; the PNGs are now the source and `site-seed.py` is frozen.
+  Changed, worst first: (1) the **plinths**, pads and silo ring are rounded fieldstones of mixed
+  sizes set one by one, lit on top, with dark joints that do not line up; (2) the **back course** is
+  a low wall with a lit top face and quieter lines, its uneven foot in a broken strip of bare earth
+  (the footing trench), which keeps it from floating; the coop's stops short of the door post;
+  (3) the **barn's stack** lies lengthwise on two bearers like the coop's, low in the gate opening;
+  (4) the coop's **hat post** is the other pen post's twin and the hat has a wide brim, a band and a
+  crown; the coop's stack is redrawn to match; (5) the **silo's** hoops close round the poles, front
+  halves lit and before them, back halves dark and behind; the ring shows its far inner wall and an
+  earth floor, and its foot is two rows higher so the plank pile lies on the ground before it;
+  (6) the **timbers** have a few edge steps, short grain marks, knots and end grain, and the posts are
+  housed in the beams with the pegs above. **Winter** is the new summer under hand listed uneven snow,
+  now also on the barn's hip and common rafters, the hat, the pen posts and the plinths' feet; snow
+  fills the trench. Sizes, anchors, footprints, openings, compositions and `site-spec.json`
+  unchanged; wood and stone ramps as before, plus `soil` for the bare earth. Hand lists only: no
+  dither, noise or generated streaks. px lint: what is left outside steps 0 and 1 is shavings, ladder
+  rungs, the soft foot of the back course and the snow edge, all on purpose. Left for the review: the
+  back course is still the weakest part at 1x; the silo's earth floor is a sliver; the snowed hat
+  loses some of its crown. Review images: `art-source/build/review/f5m-site-3x.png` and
+  `f5m-site-winter-3x.png` (`python3 objects/coop-review.py f5m --site`).
+- **F5n (2026-12-18): building site review and fixes (Opus).** A fresh reviewer ranked the F5m misses
+  beside the finished buildings: (1) the back plinth course hung in the air between the posts, with
+  reddish crumbs under it, (2) the silo read as a hooped cage in a heap of rubble, its hoop ends as
+  rings and its pile over a third of the stone, (3) the beams and posts stepped so often that sawn
+  oak passed for crooked poles, (4) nothing inside the frames stood on anything, (5) single shavings
+  read as stray pixels, (6) the winter plinth foot was noisy, (7) the snowed hat was a red bar,
+  (8) the trestle legs were speckled. `art-source/objects/site-review-fix.py` reads the four F5m
+  summer pictures at 2f559b9b with `git show` (a rerun never applies a fix twice) and writes the
+  eight `site-*.png`; `site-shape-pass.py` is frozen. Fixed 1 to 8: the **back course** is gone and
+  **trodden bare earth** lies inside the frame in its place, with a broken edge, a few scuffs and
+  blades of grass and no outline (a low flat course was tried and still hung in the air as a rail);
+  the stable's back posts now stand on it; the **edges** of beams and posts run straight, with one
+  step kept on one post a picture; the **silo's** ring is the finished tower's foot, a lit ledge over
+  large stones with the tower's first two stones begun on it, the poles stand on the ledge one px
+  further in, the hoops lap them and end at their edge, and the pile is two boards low at the right;
+  the **hat's** crown is a row taller and keeps only a thin cap of snow; the **shavings** are one
+  small heap of sawdust under each trestle, none in winter or at the silo. **Winter:** the earth is
+  pale trampled snow, bare under the stack and trestle, and the plinths' feet stand in an even drift
+  like the finished barn's. Sizes, anchors, footprints, openings and `site-spec.json` unchanged.
+  New ramps on the sites: `thatch` 4 and `bark` 4 for the earth (`soil` graded too red). Hand lists
+  only: no dither, noise or generated streaks. Left for the hand draw round: the earth is one flat
+  tone close up; the tower's first two stones are dim inside the ring; the stable's leaning
+  rafters still step unevenly; the winter's trampled snow is faint at 1x. Review images:
+  `art-source/build/review/f5n-site-3x.png` and `f5n-site-winter-3x.png`
+  (`python3 objects/coop-review.py f5n --site`).
+- **F5o (2026-12-18): building site hand draw round (Opus).** `art-source/objects/site-hand.py` reads
+  the eight F5n pictures at 8bf91e57 with `git show` (a rerun never applies the round twice) and
+  writes the eight `site-*.png`; `site-review-fix.py` is frozen. **Winter ground:** the pale blue
+  sheet, which read as ice, is gone; a few boot prints lead in through the door, gate or open front
+  with small lumps of kicked up snow, and bare earth is only a thin dark line right under the stacks
+  and trestles. **Summer earth:** an uneven back edge (level on the stable, which looked like two
+  mounds), grass biting into the rim, a pale worn spot or two per picture and a few darker scuffs.
+  **Silo:** the next course's first two stones are lit and bedded on the ledge; the foot's stones
+  are wider, with joints on the steps of the curve. **Stable:** both leaning rafters step one px
+  every four rows. **Hand marks:** the checkered grain on the coop's rafters is now a short run of
+  deeper shade; a few grain and adze marks on beams, posts and boards; the barn's trestle legs splay
+  evenly; the top boards of the barn's and stable's stacks are shorter; one crack a picture and a
+  few lit corners on the stones. Tried and left out: a saw and a mallet on the barn's trestle (they
+  read as clutter; the half sawn board stays) and lichen (stray pixels at 1x). Sizes, anchors,
+  footprints, openings and `site-spec.json` unchanged. New ramps: `siding` 4 and `post` 3 on the
+  earth, `glass` 3 for the prints, `post` 2 for the sheltered earth. Hand lists only: no dither, noise
+  or generated streaks. Weakest now: the winter prints are faint at 1x, and the barn's earth is
+  still a large quiet field. Review images: `art-source/build/review/f5o-site-owner-look.png`
+  (summer over winter), `f5o-site-3x.png` and `f5o-site-winter-3x.png`
+  (`python3 objects/coop-review.py f5o --site`). **Owner's look
+  (2026-12-18): "Approved."** F5 is done; the sites go in game with F6.
