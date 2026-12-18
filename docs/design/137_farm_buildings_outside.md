@@ -646,3 +646,33 @@ with its stable. Look only, never sampled (ADR 0002).
   `-winter-3x.png`, `-open-3x.png` and `-open-winter-3x.png`, the cottage, the big barn and the
   deluxe barn side by side, the people and the cow by the deluxe
   (`python3 objects/coop-review.py f2Da --barn-deluxe`, with `--open`).
+
+- **F2Db (2026-12-17): deluxe barn shape pass (Opus).** `art-source/objects/barn-deluxe-shape-pass.py`
+  starts from the F2Da seed output (kept as `build/barn-deluxe-f2Da.png`, `-winter`, `-open` and
+  `-open-winter`) and writes the four PNGs; the PNGs are now the source and `barn-deluxe-seed.py`
+  is frozen. Size, anchor, palette, the roof planes, the cross gable, the closed gate (x 38 to
+  73) and the people door (x 17 to 31, rows 91 to 123) unchanged. Stone end wall: redrawn from
+  one hand grid; dressed stone (quoins, jambs, lintel, base blocks) in faces of stone 4 with a
+  shade column and row of 3 and clean joints, the rubble in faces of stone 2 with a lit corner,
+  so the two sit two steps apart; a straight shadow row under the wall plate, then a thin rubble
+  course; the long pale lintel cut into three blocks with joints (x 10 to 34, rows 87 to 89), so
+  it reads as stone, not a plank. Quoins long and short (5 and 3), the left jamb long and short
+  against them (5 and 3), both short only in the hat's course; the hat moved to x 7 to 13
+  between them; the right jamb takes the gable post's outer column (3 px, x 32 to 34, the post
+  now x 35 to 37); both jambs carried down to the ground as base blocks, replacing the old
+  timber frame's feet. Cupola: one row lower; a clean hipped cap (1 px a row on the silhouette,
+  arrises at half that, lit left hip, two courses on the front, shade right hip, an eave), a
+  louvre of two thick slats (lit top, shade underside, dark depth at the right) between corner
+  posts, a lit sill, and an iron vane of four rows (a barbed head, a swallowtail, a spindle and a
+  ball). Open: leaves of 8 columns, foreshortened: the free edge drops at the head and lifts at
+  the foot, ledges and hinges follow the leaf, the far columns a step darker. Winter: the cap in
+  the big barn's three snow planes (left hip 7, front 6 and 5, right hip 2, the right arris a
+  crease in 1), a crest, three lobes over the dark eave with two drips, snow on the sill and the
+  cupola's shadow on the blanket; a cap on the lintel with low mounds, a drift on the plinth
+  against the wall, caps on the right base block and the hat. Numbers in the spec. Left for the
+  review: the rubble shows only in thin strips between quoins and jambs (the wall is 13 px left
+  of the door), so the wall reads mostly as dressed stone; the right jamb has no long and short
+  (no room against the post); the vane's head is small at 1x; the snow cap reads by its outline
+  against the blanket. Review images: `build/review/f2Db-barn-deluxe-3x.png`, `-winter-3x.png`,
+  `-open-3x.png` and `-open-winter-3x.png` (`python3 objects/coop-review.py f2Db
+  --barn-deluxe`, with `--open`).
