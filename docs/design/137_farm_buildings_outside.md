@@ -1208,3 +1208,24 @@ with its stable. Look only, never sampled (ADR 0002).
   could pass for stone at 1x; the left slope's straws are still a little even. Review images:
   `art-source/build/review/f5r-cabin-3x.png`, `f5r-cabin-winter-3x.png`
   (`python3 objects/coop-review.py f5r --cabin`) and `f5r-before-after.png`.
+- **F5h (2026-12-18): log cabin hand draw round (Opus).** `art-source/objects/cabin-log-hand.py`
+  reads the six F5r pictures at d62992da with `git show` (a rerun never applies the round twice; no
+  file in `build/` needed), edits the base once, carries it to every tier and writes the six PNGs.
+  The thatch raster, part boxes and loft window come from `cabin-log-review-fix.py`, loaded without
+  running it. Fixed, worst first: (1) the porch hood, grey and brown blocks that read as masonry, is
+  a small lean-to roof, 18 px wide at the wall and 28 at the eave, all in the bark brown of the silo
+  cap: two courses with uneven butts and a thin shade under each, a few short soft seams instead of
+  joints all the way, a lit top edge, the right end a step down, the light rail replaced by a dark
+  one under the eave; it is a step darker than the logs, so it stands off the wall, and still paints
+  only itself (and the shade under and right of it) for the stone and plank cabins; its snow follows
+  the slope, with the eave course bare; (2) the chimney has fewer, larger stones of their own
+  shapes, lit only at the top left, the right side in shade; (3) the plinth has rounder hand set
+  stones in two courses with thin joints instead of lit dashes; (4) the left thatch slope ends its
+  lit tone in two broad swells, with six straws in unequal groups. Hand marks: moss at the low left
+  log end and at the plinth's foot (summer only), a worn hollow in the step, four straw wisps under
+  the verge, deeper cuts and lit lobes in the carved bargeboard. Winter takes every summer change
+  where the F5r winter matched its summer, and every tier still matches the base outside the parts
+  and their shadows. Size, anchor, footprint, door, window, chimney place, silhouette and palette
+  unchanged; no dither, noise or generated streaks. Review images:
+  `art-source/build/review/f5-cabin-log-look-3x.png` (summer over winter), `f5h-before-after.png`,
+  `f5h-cabin-3x.png` and `f5h-cabin-winter-3x.png` (`python3 objects/coop-review.py f5h --cabin`).
