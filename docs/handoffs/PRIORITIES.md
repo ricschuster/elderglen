@@ -50,8 +50,8 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
    S1b built (corners sell their own core set, ruling 5); the stands (S3) are drawn in item 5b.
 7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
    map float arrays.
-8. **Night lights look: built 2026-12-12** (note 129, approved). **Night indoors build, outdoor curve retune, rain colours, mine light per band built 2026-12-12h** (note 131, rulings 10 to 12). Left: the owner's look in game, indoor look with the cottage art, window and lamp night pictures, dirty-flag light map redraw, guests lighting fires, the castle sub-band light.
-Next: item 5c F2, the three barns (base, big, deluxe), each through seed, Opus shape pass, review and hand draw round; the coops are done (base approved 2026-12-17f; big and deluxe through the hand round, owner's look waiting). Creatures and ponds (item 6) after 5c. Owner's looks waiting: night out and indoors, rain, mines (2026-12-12h). The season polish is parked in `PRIORITIES_LATER.md`. Every generated picture still gets a shape pass (`docs/agent-workflow.md`).
+8. **Night lights built 2026-12-12 and 12h** (notes 129 and 131). Left: the owner's look in game, indoor look with the cottage art, window and lamp night pictures, dirty-flag light map redraw, guests lighting fires, castle sub-band light.
+Next: the owner's look at the three barns (note 137 F2, all through the hand round 2026-12-17g, with people door, animal gate, open and closed) and the coop hatches; then F3 (silo, stable), F6 puts the pictures in game (barn door tile to (1, 3)). Coops approved 2026-12-17g. Creatures and ponds (item 6) after 5c. Owner's looks waiting: night out and indoors, rain, mines. Season polish parked in `PRIORITIES_LATER.md`. Every generated picture gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
 
