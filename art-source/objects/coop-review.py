@@ -21,6 +21,8 @@ with --open the open gate pictures, {prefix}-barn-big-open-3x.png and -open-wint
 With --barn-deluxe (note 137 F2Da): the same with the big barn and the deluxe barn, the people by
 the deluxe barn's doors; writes build/review/{prefix}-barn-deluxe-3x.png and -winter-3x.png, with
 --open {prefix}-barn-deluxe-open-3x.png and -open-winter-3x.png.
+With --silo (note 137 F3sa): the cottage, the base barn and the silo side by side, a human and a
+Brimmer by the silo, a hen in front; writes build/review/{prefix}-silo-3x.png and -winter-3x.png.
 """
 import os
 import re
@@ -138,6 +140,31 @@ def barn_tiers(winter, opened, stems=("barn", "barn-big")):
     return out.resize((Wd * K, Hd * K), Image.NEAREST)
 
 
+def silo_scene(winter):
+    v = "home-winter" if winter else "home"
+    sfx = "-winter" if winter else ""
+    cot, barn, silo = (pic(f"{n}{sfx}.png", v) for n in ("cottage", "barn", "silo"))
+    G = 160
+    Wd, Hd = 6 + cot.width + 14 + barn.width + 20 + silo.width + 30, G + 14
+    out = Image.new("RGBA", (Wd, Hd), (200, 214, 220, 255) if winter else (150, 196, 214, 255))
+    grass = (226, 232, 236, 255) if winter else (96, 148, 62, 255)
+    out.paste(Image.new("RGBA", (Wd, Hd - (G - 60)), grass), (0, G - 60))
+    out.alpha_composite(cot, (6, G - cot.height + 1))
+    bx = 6 + cot.width + 14
+    out.alpha_composite(barn, (bx, G - barn.height + 1))
+    sx = bx + barn.width + 20
+    out.alpha_composite(silo, (sx, G - silo.height + 1))
+    human, brim = figure("human-m"), figure("halfling-m")
+    hen = animal("animal-chicken")
+    stand = [(human, sx - 14, G + 6, "fig"), (brim, sx + 50, G + 4, "fig"),
+             (hen, sx + 18, G + 7, "ani")]
+    for im, x, b, kind in stand:
+        size = rs.figure_size() if kind == "fig" else rs.figure_size(im.width * 0.7)
+        rs.under(out, x + im.width / 2, b, size, "grass", 1)
+        out.alpha_composite(im, (x, b - im.height + 1))
+    return out.resize((Wd * K, Hd * K), Image.NEAREST)
+
+
 def scene(winter, tiers=0):
     v = "home-winter" if winter else "home"
     sfx = "-winter" if winter else ""
@@ -175,6 +202,11 @@ TIERS = 2 if "--tiers3" in sys.argv else (1 if "--tiers" in sys.argv else 0)
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 PREFIX = ARGS[0] if ARGS else "f1a"
 STEM = ("coop", "coop-big", "coop-deluxe")[TIERS]
+if "--silo" in sys.argv:
+    for winter, name in ((False, f"{PREFIX}-silo-3x.png"), (True, f"{PREFIX}-silo-winter-3x.png")):
+        silo_scene(winter).save(os.path.join(OUT, name))
+        print("wrote", os.path.join("build", "review", name))
+    sys.exit(0)
 if "--barn-deluxe" in sys.argv:
     OS = "-open" if OPEN else ""
     for winter, name in ((False, f"{PREFIX}-barn-deluxe{OS}-3x.png"),

@@ -763,3 +763,25 @@ with its stable. Look only, never sampled (ADR 0002).
   before. Review images: `build/review/f2-barns-all-3x.png`, `-winter-3x.png`, `-open-3x.png`
   and `-open-winter-3x.png` (the f2P `--barn-tiers` frame plus the rightmost 460 px of the f2P
   `--barn-deluxe` frame).
+
+- **F3sa (2026-12-18): silo seed (Opus).** `art-source/objects/silo-seed.py` writes
+  `objects/silo.png` and `silo-winter.png`, 48 by 124, anchor bottom centre (24, 123); the bottom
+  48 rows (76 to 123) are the 3 by 3 footprint, all solid; the tower and cap rise to row 0, the
+  finial's tip 124 px above the ground (the base barn's ridge is 120). No overhang past 48 px.
+  Numbers in `objects/silo-spec.json` (hatch x 19 to 28, rows 60 to 71). Ruling 6 in the
+  cottage family's ramps: a round fieldstone tower (radius 17, x 7 to 40) on a wider fieldstone
+  plinth drum (radius 20) with a lit ledge, under a conical oak shingle cap (eave radius 21.5,
+  x 2 to 45) in the big barn's shingle colours (oak in bark, silver in timber, a few newer in
+  siding), a dark drip edge and the cap's shadow on the tower's top. Round reads by shading:
+  light from the upper left, the stone and shingle courses curve down at the front and the
+  stones and shingles narrow towards the edges (joints spaced by angle), the far shade a step
+  darker. The Brimmer hand: a carved oak finial (collar, turned neck, banded ball, acorn point)
+  and the hay hatch (ledged oak planks, two strap hinges, a turn button, a pegged oak lintel, a
+  limewashed reveal, a stone sill with hay wisps). No door (one state). A hay fork leans on the
+  plinth's shaded side. Winter: snow as shape on the cap above a bare shingle band at the eave
+  (lawn 7 lit, 6 middle, 5 shade, a jagged edge with a shade line), the finial's top, the plinth
+  ledge, the lintel and the hatch sill; shingle colour unchanged. Structure pass only; the F3sb
+  shape pass follows (the tower's courses still read too regular for fieldstone, the fork's
+  tines are rough). Review images: `art-source/build/review/f3sa-silo-3x.png` and
+  `f3sa-silo-winter-3x.png` (`python3 objects/coop-review.py f3sa --silo`: the cottage, the base
+  barn and the silo with a human, a Brimmer and a hen).
