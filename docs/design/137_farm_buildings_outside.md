@@ -851,3 +851,5 @@ with its stable. Look only, never sampled (ADR 0002).
   footprint, hatch and palette unchanged; no dither, noise or generated streaks. Review images:
   `art-source/build/review/f3sh-silo-3x.png` and `f3sh-silo-winter-3x.png`
   (`python3 objects/coop-review.py f3sh --silo`).
+
+- **F3 silo owner's look (2026-12-18):** "Silo approved." The stable (ruling 7) is next.
