@@ -557,3 +557,33 @@ with its stable. Look only, never sampled (ADR 0002).
   masonry at 1x. Review images: `build/review/f2Bb-barn-big-3x.png`, `-winter-3x.png`,
   `-open-3x.png` and `-open-winter-3x.png`
   (`python3 objects/coop-review.py f2Bb --barn-tiers`, with `--open`).
+
+- **F2Br (2026-12-17): big barn review and fixes (Opus).** A fresh reviewer ranked the F2Bb
+  misses: (1) the front plane read as brickwork, not shingle: wide, short shingles (5 to 8 px by
+  3 to 5) with 2 px joint ticks in a course line of nearly the shingles' own value, (2) the front
+  plane was lighter than the big coop's lit plane (luminance 137 against 122 in the home
+  palette) and nearly flat, lit oak spread over most courses, (3) the cross gable sat flat on
+  the roof with no cast shadow, (4) the winter's ten floating lumps read as smiles on the
+  blanket (the base barn's F2br fault again), (5) the winter's lower edge changed row every
+  column and read as a comb, (6) in winter the left arris and the valley went missing (the
+  valley a dotted line), the blanket one flat white, (7) the scallops on the bargeboard read
+  only at 3x. `art-source/objects/barn-big-review-fix.py` reads the F2Bb pictures at commit
+  f1c7f5af with `git show` (so a rerun is repeatable), imports the shape pass's geometry and
+  writes the four PNGs. Fixed 1 to 6: the front plane redrawn on 13 courses of longer exposure
+  (6 rows at the eave to 4 by the ridge) with the shape pass's gentle wander and a few hand
+  gaps, narrow shingles (3 to 4 px, a few 5) from hand width strings, so each shingle stands
+  taller than wide; a dark butt shadow on every course line, the joints a step darker than the
+  shingle and the whole course high, a lit butt row on each shingle, so horizontals lead and
+  the plane reads as riven oak; new hand tone strings with lit oak only in the top courses,
+  warm oak in the middle, shade and old dark toward the eave (luminance now 131), the silver
+  patches kept; a 2 px cast shadow on the front plane along the gable's right rake. Winter
+  rebuilt from the fixed summer with the shape pass's snow minus its lumps, a calmer hand edge
+  in runs with three low rounded lobes and fewer drips, a soft turn and a blue grey underside
+  on the edge row, the left arris as a crease through the snow, the valley one continuous
+  crease, the gable's shadow on the snow. Rows 80 to 127, size, anchor and palette unchanged;
+  the open pictures share the roof rows. Left: the scallops (7), which need a deeper lobe than
+  3 rows to read at 1x and belong to the hand round; the course lines' one row steps still
+  show at 3x as small breaks; the snow blanket stays calm and near white (steps 5 to 7 of the
+  snow ramp are almost one colour), as the base barn's. Review images:
+  `build/review/f2Br-barn-big-3x.png`, `-winter-3x.png`, `-open-3x.png` and
+  `-open-winter-3x.png` (`python3 objects/coop-review.py f2Br --barn-tiers`, with `--open`).
