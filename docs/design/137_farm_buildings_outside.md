@@ -111,10 +111,24 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
    **Owner, 2026-12-18 (F3tb):** the horse a tad taller, so the opening too: the horse is about
    34 px tall (the review stand-in; the horse sprite is drawn to it), the stable's beam underside
    40 px above the ground.
+8. **The greenhouse is gable end front (Stardew, checked in the F0 greenhouse-repaired
+   screenshot), 2026-12-18.** Ruling 3's kingdom glass house turned with one big glass gable to
+   the front, an arched iron fan window above the door, and the roof running back from it. The
+   door stays on the 3rd tile (a 6 tile front has no middle tile), so it sits a little left of
+   the peak. Chosen from three shape mock-ups (`art-source/build/review/f4-shape-mockups-3x.png`,
+   not kept). Considered: the long side to the front with a gabled glass porch over the door; an
+   iron barrel vault like a palm house.
+   **The ruin is the frame only (Stardew, checked in the F0 greenhouse-ruin screenshot):** the
+   stone base and the bare iron frame, bent and broken in places, no glass left, the rubble
+   floor seen inside, with vines. Considered: the base with bent bars and a few panes left; low
+   walls only.
+   **Summer and winter only,** as the other farm buildings: one picture for spring to autumn and
+   a snow one, for the ruin and the repaired house (4 pictures). Considered: four seasons each
+   (vines turning in autumn); Stardew's seasons not checked.
 
 ## Open
 
-- None for the design. F3 silo and stable approved 2026-12-18; F4 (greenhouse) is next.
+- None for the design. F3 silo and stable approved 2026-12-18; F4 (greenhouse) is being built.
 
 ## Done: F0 references (2026-12-17d)
 
