@@ -26,6 +26,9 @@ Brimmer by the silo, a hen in front; writes build/review/{prefix}-silo-3x.png an
 With --stable (note 137 F3ta): the cottage, the base barn, the silo and the stable side by side, a
 human and a Brimmer by the stable and a flat horse size stand-in (34 by 34, review only) on the
 stable's horse tile; writes build/review/{prefix}-stable-3x.png and -winter-3x.png.
+With --greenhouse (note 137 F4a): the cottage, the repaired greenhouse and the ruin side by side
+(greenhouse-v2*.png), a human and a Brimmer either side of the repaired house's door; writes
+build/review/{prefix}-greenhouse-3x.png and -winter-3x.png.
 """
 import os
 import re
@@ -213,6 +216,32 @@ def stable_scene(winter):
     return out.resize((Wd * K, Hd * K), Image.NEAREST)
 
 
+def greenhouse_scene(winter):
+    v = "home-winter" if winter else "home"
+    sfx = "-winter" if winter else ""
+    cot = pic(f"cottage{sfx}.png", v)
+    rep, ruin = pic(f"greenhouse-v2{sfx}.png", v), pic(f"greenhouse-v2-ruin{sfx}.png", v)
+    G = 160
+    Wd = 6 + cot.width + 14 + rep.width + 24 + ruin.width + 12
+    Hd = G + 14
+    out = Image.new("RGBA", (Wd, Hd), (200, 214, 220, 255) if winter else (150, 196, 214, 255))
+    grass = (226, 232, 236, 255) if winter else (96, 148, 62, 255)
+    out.paste(Image.new("RGBA", (Wd, Hd - (G - 60)), grass), (0, G - 60))
+    out.alpha_composite(cot, (6, G - cot.height + 1))
+    gx = 6 + cot.width + 14
+    out.alpha_composite(rep, (gx, G - rep.height + 1))
+    rx = gx + rep.width + 24
+    out.alpha_composite(ruin, (rx, G - ruin.height + 1))
+    human, brim = figure("human-m"), figure("halfling-m")
+    # the door is the 3rd tile, x 32 to 47 (leaves 33 to 46); the human and the Brimmer either
+    # side of it, so the door stays in view
+    stand = [(human, gx + 16, G + 4, "fig"), (brim, gx + 49, G + 6, "fig")]
+    for im, x, b, kind in stand:
+        rs.under(out, x + im.width / 2, b, rs.figure_size(), "grass", 1)
+        out.alpha_composite(im, (x, b - im.height + 1))
+    return out.resize((Wd * K, Hd * K), Image.NEAREST)
+
+
 def scene(winter, tiers=0):
     v = "home-winter" if winter else "home"
     sfx = "-winter" if winter else ""
@@ -250,6 +279,12 @@ TIERS = 2 if "--tiers3" in sys.argv else (1 if "--tiers" in sys.argv else 0)
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 PREFIX = ARGS[0] if ARGS else "f1a"
 STEM = ("coop", "coop-big", "coop-deluxe")[TIERS]
+if "--greenhouse" in sys.argv:
+    for winter, name in ((False, f"{PREFIX}-greenhouse-3x.png"),
+                         (True, f"{PREFIX}-greenhouse-winter-3x.png")):
+        greenhouse_scene(winter).save(os.path.join(OUT, name))
+        print("wrote", os.path.join("build", "review", name))
+    sys.exit(0)
 if "--stable" in sys.argv:
     for winter, name in ((False, f"{PREFIX}-stable-3x.png"), (True, f"{PREFIX}-stable-winter-3x.png")):
         stable_scene(winter).save(os.path.join(OUT, name))

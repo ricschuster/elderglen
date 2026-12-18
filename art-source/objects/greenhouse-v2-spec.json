@@ -1,0 +1,57 @@
+{
+  "comment": "Greenhouse (note 137, F4a, rulings 3 and 8), objects/greenhouse-v2.png, -winter, -ruin and -ruin-winter (the ruin is the frame only). An old kingdom glass house, gable end to the front: a fieldstone base, iron glazing bars, a glass roof running back. All numbers in the picture's pixels. The bottom 64 rows (48 to 111) are the 6 by 4 tile footprint, 96 wide; the house rises to row 0. Anchor bottom centre. No overhang past the footprint's width. The door is the 3rd tile of the front row (doorTile, x 32 to 47): the leaves x 33 to 46, rows 75 to 108 (doorRowTop 75), a stone step rows 109 to 111. In the ruin the doorway is open, the frame the same geometry.",
+  "width": 96,
+  "height": 112,
+  "anchor": {
+    "x": 48,
+    "y": 111
+  },
+  "solid": {
+    "x": 0,
+    "y": 48,
+    "w": 96,
+    "h": 64
+  },
+  "footprint": {
+    "w": 6,
+    "h": 4
+  },
+  "footprintRows": {
+    "first": 48,
+    "last": 111
+  },
+  "doorTile": {
+    "x": 2,
+    "y": 3
+  },
+  "doorX": {
+    "first": 32,
+    "last": 47
+  },
+  "door": {
+    "x": 33,
+    "y": 75,
+    "w": 14,
+    "h": 34
+  },
+  "doorRows": {
+    "first": 75,
+    "last": 111
+  },
+  "doorRowTop": 75,
+  "step": {
+    "x": 31,
+    "y": 109,
+    "w": 18,
+    "h": 3
+  },
+  "fanWindow": {
+    "cx": 39.5,
+    "springRow": 74,
+    "radius": 7
+  },
+  "peak": {
+    "x": 47.5,
+    "row": 33
+  }
+}

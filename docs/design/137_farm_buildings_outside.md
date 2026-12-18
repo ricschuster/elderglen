@@ -977,3 +977,42 @@ with its stable. Look only, never sampled (ADR 0002).
 
 - **F3 stable owner's look (2026-12-18):** "Approved." F3 (silo and stable) is done; F4 (the greenhouse,
   ruling 3) is next.
+- **F4a (2026-12-18): greenhouse seed (Opus).** `art-source/objects/greenhouse-v2-seed.py` writes
+  `objects/greenhouse-v2.png`, `greenhouse-v2-winter.png`, `greenhouse-v2-ruin.png` and
+  `greenhouse-v2-ruin-winter.png`, 96 by 112, anchor bottom centre (48, 111); the bottom 64 rows
+  (48 to 111) are the 6 by 4 footprint, the house rises to row 0. No overhang past 96 px. The old
+  `greenhouse.png` and `greenhouse-ruin.png` stay until F6. Numbers in
+  `objects/greenhouse-v2-spec.json`. Rulings 3 and 8, shape B of the mock-ups: an old kingdom glass
+  house, gable end to the front. A fieldstone base (a lit coping, three courses of stones of hand
+  set widths, the right end in shade); above it the front wall in six bays of 16 px between iron
+  posts on the tile lines, so the centre post stands under the peak (row 33); an iron tie beam
+  with rivets at the eave (rows 59 to 61); a heavy iron barge up to the peak with a ball finial;
+  a wheel window on the centre line in the gable. Each bay has a round arched head on the transom
+  (row 74), an arcade; the door's bay has the fan window (a double iron line, five spokes, a
+  keystone), so the door reads as one bay of a regular front, a little left of the peak, as
+  meant. **Door** the 3rd tile (x 32 to 47): two glazed iron leaves with kick panels, rivets and
+  brass handles, x 33 to 46, rows 75 to 108 (`doorRowTop` 75, 36 px above the ground), a stone
+  step rows 109 to 111. The glass roof runs back 32 rows in the oblique view: two planes behind
+  the barge, rafters parallel to it every 8 rows, purlins on the post lines and the ridge going up
+  the picture; the left plane lit (glass), the right in shade (shoal), a few sheen streaks.
+  Repaired: sky sheen in the upper panes, plants inside in the crop ramp (bushes, bean canes, two
+  citrus trees with fruit) over a bench edge, so they stay green in the winter palette (the house
+  is warm). Winter: snow on the roof panes between the bars (lit left, a shade under each bar on
+  the right, a melt line above each rafter), on the barge, the tie beam, the transom, the finial,
+  the ledge (banked against the glass in runs) and the step. Ruin (frame only): the same frame
+  with breaks: rafters and a purlin gone, the right barge broken with a hanging end, the tie
+  beam's right end sagging, the transom snapped in the 5th bay, the 5th bay's post bent, two bay
+  arches, a rail, a mullion, part of the wheel and three fan spokes gone, the door leaves gone.
+  Through the frame: the back base wall (32 rows back, with a gap), the side walls' tops, the
+  back tie beam and posts, and the rubble floor (grey stone, earth patches, broken flags, lit
+  stone lumps, weeds, a fallen rafter); the ground shows through the rest. The front base broken
+  in three places with fallen stones. Vines (leaf) up the left corner, two posts and the back
+  wall, hanging from the tie beam. Ruin winter: the vines bare stems (timber), snow drifts on the
+  floor with the lumps and flags standing out, snow on the base tops and on every bar's top.
+  Structure pass only; the F4b shape pass follows (the floor's earth patches and the stone pits
+  are a regular pattern; the vines are stepped strings with leaf clumps by rule; the plants and
+  sheen are rough; the kick panels read heavy; `px lint` counts many outline hits where glass
+  meets the bars, which are the outline here). Review images:
+  `art-source/build/review/f4a-greenhouse-3x.png` and `f4a-greenhouse-winter-3x.png`
+  (`python3 objects/coop-review.py f4a --greenhouse`: the cottage, the repaired house and the ruin,
+  a human and a Brimmer either side of the repaired door).
