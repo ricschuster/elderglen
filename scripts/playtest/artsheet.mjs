@@ -100,7 +100,9 @@ if (process.env.SHEETS_ONLY) {
 async function place(name, data, setup, arg) {
   if (process.env.ONLY && !process.env.ONLY.split(",").includes(name)) return;
   if (setup) await farm(setup, arg);
-  await farm((g, f, s, a) => f.scene.restart(a), data);
+  await farm((g, f, s, a) => {
+    f.scene.restart(a);
+  }, data);
   await sleepMs(1200);
   await farm((g, f) =>
     f.cameras.main.setZoom(Math.max(4, f.cameras.main.zoom)),

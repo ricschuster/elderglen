@@ -77,7 +77,9 @@ for (const name of want) {
       day: process.env.FESTIVAL ? Number(process.env.FESTIVAL) : undefined,
     },
   );
-  await farm((g, f, s, a) => f.scene.restart(a), data);
+  await farm((g, f, s, a) => {
+    f.scene.restart(a);
+  }, data);
   await sleepMs(1200);
   if (!process.env.NOTICE)
     await farm((g, f) => {

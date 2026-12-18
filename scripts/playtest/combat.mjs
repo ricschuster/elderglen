@@ -22,7 +22,12 @@ const farm = (fn, arg) =>
 const shot = (name) =>
   p.screenshot({ path: `${OUT}/shots/combat-${name}.png` });
 const goMap = async (map, entry) => {
-  await farm((g, f, s, a) => f.scene.restart(a), { map, entry });
+  await farm(
+    (g, f, s, a) => {
+      f.scene.restart(a);
+    },
+    { map, entry },
+  );
   await sleepMs(900);
 };
 

@@ -35,7 +35,9 @@ for (let i = 0; i < 40; i++) {
 await farm((g, f, s) => {
   s.day.clock.minutes = 600;
 });
-await farm((g, f) => f.scene.restart({ map: "farm" }));
+await farm((g, f) => {
+  f.scene.restart({ map: "farm" });
+});
 await sleepMs(1500);
 await sleepMs(500);
 // Find feet spots: one covered by exactly two grove trees whose areas overlap most,
