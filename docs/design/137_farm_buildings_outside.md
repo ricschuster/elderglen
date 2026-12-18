@@ -97,10 +97,22 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
 5. **Open and closed (Stardew, checked in the same screenshot), 2026-12-17g.** The barn gate and
    every coop's hen hatch get an open picture as well as the closed one; in game they show open
    while the animals are let out and closed at night (F6). Considered: closed only.
+6. **The silo is a round stone tower, 2026-12-18.** A round fieldstone tower on the plinth with a
+   conical oak shingle cap, a carved Brimmer finial and a small hay hatch high up; snow on the cap
+   in winter. Considered: a thatched granary on staddle stones; a banded round brick tower with a
+   domed metal roof (Stardew, checked in the F0 silos screenshot).
+7. **The stable is our look with the horse inside (Stardew, checked in the F0 farmhouse-stable
+   screenshot), 2026-12-18.** An open fronted oak post shelter in the cottage family (thatched
+   lean-to roof, plinth, hay rack and water trough), deep enough that the horse stands under the
+   roof. At F6 the horse's waiting spot moves from the tile in front of the stable (note 59,
+   `src/core/animals.ts` "Where the horse waits") to a tile inside the stable's front row, and
+   that tile stops blocking. Considered: the horse in front as today; a closed loose box with a
+   half door.
 
 ## Open
 
-- None for the design. F0 (references) is next, then the F1 key frame.
+- None for the design. F3 (silo, rulings 6; stable, ruling 7) is in build: seed, shape pass,
+  independent review, hand draw round, then the owner's look.
 
 ## Done: F0 references (2026-12-17d)
 
