@@ -128,7 +128,7 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
 
 ## Open
 
-- None for the design. F3 silo and stable approved 2026-12-18; F4 (greenhouse) is being built.
+- None for the design. F3 silo and stable and F4 greenhouse approved 2026-12-18; F5 is next.
 
 ## Done: F0 references (2026-12-17d)
 
@@ -1112,3 +1112,5 @@ with its stable. Look only, never sampled (ADR 0002).
   `art-source/build/review/f4h-greenhouse-3x.png`, `f4h-greenhouse-winter-3x.png`
   (`python3 objects/coop-review.py f4h --greenhouse`), `f4h-before-after.png` and
   `f4-greenhouse-look-3x.png` (summer over winter).
+- **F4 greenhouse owner's look (2026-12-18):** "Approved." As drawn in F4h, the pale winter ruin
+  floor included. F4 is done; F5 (the cabins and the building site) is next.
