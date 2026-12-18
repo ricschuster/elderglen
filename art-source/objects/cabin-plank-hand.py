@@ -6,7 +6,7 @@ twice; no file in build/ is needed), edits the base once, carries it to every ti
 and writes objects/cabin-plank.png, -t1, -t2 and their -winter siblings. The boards, the sod, the
 snow, the hood and the loft parts come from the earlier scripts, loaded without running them.
 Size 64 by 100, anchor (32, 99), footprint, door, window, bargeboard, chimney place, hood, parts
-and palette unchanged; the silhouette gains only the seed head's pixels (SEED).
+and palette unchanged; the silhouette unchanged.
 
   1. Turf: the speckled straw is gathered into drawn clumps of unequal size, each with a lit top
      and a shade under it, calm green between; two quiet clumps on the shaded slope (CLUMPS).
@@ -15,7 +15,7 @@ and palette unchanged; the silhouette gains only the seed head's pixels (SEED).
   3. Boards: no butt joint over the window; a replaced lower board left of the door (BUTT, NEW).
   4. Flowers: three small heads, the single bright pixels gone (FLOWERS).
   5. Hand marks: the replaced board and its nails, a nail row over the window, a drip of limewash under
-     the sill, a seed head against the sky, the worn step, moss at the plinth's foot (summer only).
+     the sill, the worn step, moss at the plinth's foot (summer only).
 
 Hand lists only: no dither, noise or generated streaks.
 Run from art-source/:  python3 objects/cabin-plank-hand.py
@@ -73,8 +73,6 @@ CLUMPS = (
 FLOWERS = ((20, 25, "cream", 4), (21, 25, "cream", 4), (20, 26, "cream", 3), (21, 26, "cream", 4),
            (17, 28, "cream", 4), (18, 28, "cream", 3),
            (39, 22, "bloom", 1), (40, 22, "bloom", 1))
-SEED = ((20, 15, "thatch", 3), (20, 14, "thatch", 3), (20, 13, "thatch", 4), (20, 12, "thatch", 5),
-        (19, 12, "thatch", 4), (19, 11, "thatch", 5))
 
 # ================================================================= 2: the oak frame
 # siding steps across each post from its left edge, and down each beam from its top
@@ -108,7 +106,7 @@ MARKS = ((11, 72, "siding", 2), (13, 72, "siding", 2),                       # i
          (11, 79, "siding", 5), (11, 80, "siding", 5), (11, 81, "siding", 5), (11, 82, "siding", 5),
          (13, 76, "siding", 5), (13, 77, "siding", 5), (13, 78, "siding", 5),       # bare oak
          (12, 84, "siding", 5), (13, 84, "siding", 5),
-         (40, 62, "siding", 3), (42, 62, "siding", 3), (46, 62, "siding", 3), (50, 62, "siding", 3),
+         (40, 62, "siding", 3), (50, 62, "siding", 3),
          (52, 62, "siding", 3),                                                     # the nail row
          (41, 84, "limewash", 6), (41, 85, "limewash", 5), (42, 84, "limewash", 6),  # the drip
          (20, 96, "stone", 3), (21, 96, "stone", 2), (22, 96, "stone", 2), (23, 96, "stone", 2),
@@ -136,11 +134,7 @@ def main():
     s1 = s0.copy()
     walls(s1)
     rv.roof(s1, edge, top)
-    for x, y, r, s in SEED:
-        s1[y, x] = c(r, s)
     shape = s0 > 0
-    for x, y, _, _ in SEED:
-        shape[y, x] = True
     w1 = np.where(w0 == s0, s1, w0)
     sp.SNOW = rv.SNOW
     sp.snow(w1, s1, edge, top)
@@ -157,7 +151,7 @@ def main():
             for bx0, by0, bx1, by1 in parts:
                 free[by0:by1 + 1, bx0:bx1 + 1] = False
             assert (pic[free] == base[free]).all(), "a part paints outside its box"
-            assert ((pic > 0) == shape).all(), "the silhouette changed beyond the seed head"
+            assert ((pic > 0) == shape).all(), "the silhouette changed"
         for tier, pic in (("", base), ("-t1", t1), ("-t2", t2)):
             px.write_indexed(pic, os.path.join(HERE, f"cabin-plank{tier}{sfx}.png"))
     print("wrote the six cabin-plank pictures (F5k)")

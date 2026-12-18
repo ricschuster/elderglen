@@ -148,8 +148,7 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
 ## Open
 
 - None for the design. F3 silo and stable and F4 greenhouse approved 2026-12-18, and the F5
-  log and stone cabins the same day; the plank cabin and the building site are settled in rulings 9
-  and 10 and not yet drawn.
+  three cabins the same day; the building site is settled in ruling 10 and not yet drawn.
 
 ## Done: F0 references (2026-12-17d)
 
@@ -1420,3 +1419,7 @@ with its stable. Look only, never sampled (ADR 0002).
   `art-source/build/review/f5-cabin-plank-look-3x.png` (summer over winter), `f5k-before-after.png`,
   `f5k-cabin-plank-3x.png` and `f5k-cabin-plank-winter-3x.png`
   (`python3 objects/coop-review.py f5k --cabin-plank`).
+- **F5 plank cabin owner's look (2026-12-18):** "Approve with touch-ups." The touch-ups: the seed
+  head on the roof, which read as a stray twig, is gone (so the silhouette is F5j's again), and the
+  nail row over the window loses two of its five nails, at x 42 and 46, so it is uneven. Nothing else
+  changed (`cabin-plank-hand.py`). The three cabins are done; the building site (ruling 10) is next.
