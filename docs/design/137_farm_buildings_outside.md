@@ -1183,3 +1183,28 @@ with its stable. Look only, never sampled (ADR 0002).
   a soft fold under it, uneven snow on the hood, plinth ledge and log ends, evergreen sprigs with
   red berries in the boxes. Review images: `art-source/build/review/f5b-cabin-3x.png` and
   `f5b-cabin-winter-3x.png`.
+- **F5r (2026-12-18): log cabin review and fixes (Opus).** A fresh reviewer ranked the F5b misses
+  beside the cottage and the base barn: (1) the logs were choppy, short light and dark pieces like
+  patched boards, the lime jumping between two tones and violet under the verge, (2) the ridge's
+  round cut end and its binding read as a drum on the roof, (3) the hood's shingles read as barrel
+  staves with reddish slits, (4) the left slope had parallel bands of short dashes, (5) the right
+  slope behind the chimney was dark enough to read as a hole, (6) the loft window's middle bar was
+  its darkest part, (7) the lintel melted into the log beside it, (8) the winter cap had the drum's
+  fold, ruled scratches and snow spikes on the chimney's foot, (9) the chimney's stones are small
+  and bright and read a little as brick, (10) the plinth's lit stones are dashes.
+  `art-source/objects/cabin-log-review-fix.py` reads the six F5b pictures at 2b7e933a with
+  `git show` (a rerun never applies twice; no file in `build/` needed), fixes the base once and
+  carries it to every tier. Fixed 1 to 8: each log one long round with a lit top and a shaded
+  underside, one quiet lime, at most one step in a joint, four knots, five checks; the ridge is the
+  barn's dormer roll, its back corners rounded by a pixel (the only change of silhouette), its straw
+  running over the edge into the verge; the hood has two courses of tall shingles, silvered and
+  brown of one value, with uneven butts over a shade line, slits without red; the thatch is three
+  calm tones with a few straws, the right slope a step lighter; the loft window's bar is light oak
+  like its frame; the lintel has two dark ends; the snow is one calm cap over a soft ridge with an
+  even row at the chimney's foot. Winter takes every summer change where the F5b winter matched its
+  summer, and every tier still matches the base outside the parts and their shadows. Size, anchor,
+  footprint, door, window, chimney place and palette unchanged; no dither, noise or generated
+  streaks. Left for the hand draw round: 9 and 10; the hood's shingles are still a little blocky and
+  could pass for stone at 1x; the left slope's straws are still a little even. Review images:
+  `art-source/build/review/f5r-cabin-3x.png`, `f5r-cabin-winter-3x.png`
+  (`python3 objects/coop-review.py f5r --cabin`) and `f5r-before-after.png`.
