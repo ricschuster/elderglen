@@ -805,6 +805,17 @@ export function coopSite(g: { animals: AnimalsState }, mapId: string) {
 }
 
 /** True if a tile is part of the built coop's footprint on this map, other than its door tile. */
+/**
+ * True once a coop, barn or stable is built, or while the carpenter builds it: the
+ * building site's whole footprint is solid (note 137 ruling 10, F6f).
+ */
+function builtOrUnderWay(g: GameState, b: "coop" | "barn" | "stable"): boolean {
+  const a = g.animals;
+  const built =
+    b === "coop" ? a.coopBuilt : b === "barn" ? a.barnBuilt : a.stableBuilt;
+  return built || a.build?.building === b;
+}
+
 export function coopBlocks(
   g: GameState,
   mapId: string,
@@ -812,8 +823,9 @@ export function coopBlocks(
   y: number,
 ): boolean {
   const s = siteOf(g, "coop", mapId);
-  if (!s || !g.animals.coopBuilt) return false;
-  if (x === s.x + 1 && y === s.y + COOP_FOOTPRINT.h - 1) return false;
+  if (!s || !builtOrUnderWay(g, "coop")) return false;
+  if (g.animals.coopBuilt && x === s.x + 1 && y === s.y + COOP_FOOTPRINT.h - 1)
+    return false;
   return (
     x >= s.x &&
     x < s.x + COOP_FOOTPRINT.w &&
@@ -835,7 +847,7 @@ export function siloBlocks(
   y: number,
 ): boolean {
   const s = SILO_SITES[mapId];
-  if (!s || !g.animals.silo) return false;
+  if (!s || (!g.animals.silo && !(g.animals.siloDays > 0))) return false;
   return (
     x >= s.x &&
     x < s.x + SILO_FOOTPRINT.w &&
@@ -852,9 +864,13 @@ export function stableBlocks(
   y: number,
 ): boolean {
   const s = siteOf(g, "stable", mapId);
-  if (!s || !g.animals.stableBuilt) return false;
+  if (!s || !builtOrUnderWay(g, "stable")) return false;
   // The horse stands under the roof on the front row's 2nd tile, which does not block (note 137 F6d).
-  if (x === s.x + FOOTPRINTS.stable.doorX && y === s.y + STABLE_FOOTPRINT.h - 1)
+  if (
+    g.animals.stableBuilt &&
+    x === s.x + FOOTPRINTS.stable.doorX &&
+    y === s.y + STABLE_FOOTPRINT.h - 1
+  )
     return false;
   return (
     x >= s.x &&
@@ -879,8 +895,12 @@ export function barnBlocks(
   y: number,
 ): boolean {
   const s = siteOf(g, "barn", mapId);
-  if (!s || !g.animals.barnBuilt) return false;
-  if (x === s.x + FOOTPRINTS.barn.doorX && y === s.y + BARN_FOOTPRINT.h - 1)
+  if (!s || !builtOrUnderWay(g, "barn")) return false;
+  if (
+    g.animals.barnBuilt &&
+    x === s.x + FOOTPRINTS.barn.doorX &&
+    y === s.y + BARN_FOOTPRINT.h - 1
+  )
     return false;
   return (
     x >= s.x &&

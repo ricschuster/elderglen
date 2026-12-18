@@ -1590,8 +1590,8 @@ with its stable. Look only, never sampled (ADR 0002).
   (`farmBuildingPictures`), sorted and fading like them, and `pictured()` now also covers a
   site, so the brown scaffold lines stay only as the fallback (art off, texture missing). Winter
   picture in winter. Cabins have no site (ruling 10); the farm house `drawBuild` scaffold and the
-  tier upgrade of a built coop or barn are unchanged. Found: the footprint does not block while the
-  building is under way (`coopBlocks` and the others test `built`), as before; a follow-up if the
-  site should be solid. Review images: `art-source/build/review/f6f-sites.png`,
+  tier upgrade of a built coop or barn are unchanged. The site's whole footprint, door tile
+  included, now blocks while the building is under way (spec "the whole footprint is solid";
+  `builtOrUnderWay` in `coopBlocks`, `barnBlocks`, `stableBlocks`, and `siloDays` in `siloBlocks`). Review images: `art-source/build/review/f6f-sites.png`,
   `f6f-sites-winter.png` (coop, barn, stable, silo; the player stands beside the stable and
   silo). F6 is built; the owner's look in game is left.
