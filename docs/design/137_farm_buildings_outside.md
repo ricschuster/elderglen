@@ -853,3 +853,30 @@ with its stable. Look only, never sampled (ADR 0002).
   (`python3 objects/coop-review.py f3sh --silo`).
 
 - **F3 silo owner's look (2026-12-18):** "Silo approved." The stable (ruling 7) is next.
+- **F3ta (2026-12-18): stable seed (Opus).** `art-source/objects/stable-seed.py` writes
+  `objects/stable.png` and `stable-winter.png`, 64 by 72, anchor bottom centre (32, 71); the
+  bottom 32 rows (40 to 71) are the 4 by 2 footprint, the roof rises to row 0, 72 px above the
+  ground. No overhang past 64 px. Numbers in `objects/stable-spec.json`. Ruling 7 in the cottage
+  family's ramps: an open fronted oak post shelter under a thatched lean-to roof rising to the
+  back (a block cut top roll with a hazel ligger at the high back edge, the plane, the coop's
+  rounded lip along the low front eave; the sides lean in a little toward the top). An oak front
+  beam (rows 32 to 36) on two oak corner posts (x 2 to 5 and 58 to 61) standing on stone pads,
+  with knee braces. The open bay is x 6 to 57, rows 37 to 71, open to the ground; the beam's
+  underside is 35 px above the ground, so the horse (a 32 by 28 stand-in) stands under it with
+  room. Inside, dim: the shadow under the roof with rafter feet, a limewashed back wall between
+  oak studs, the fieldstone plinth along the back (lit ledge) and the sides, straw bedding dark at
+  the back and lit toward the front. A slatted oak hay rack full of hay on the back wall above the
+  horse's head, an oak trough with an iron band in the back right corner. The Brimmer hand: the
+  carved front beam (notched drops along its foot, curled beak ends past the posts, peg heads)
+  and a hat peg with a hat on the back wall. **Horse tile (1, 1)**, x 16 to 31 of rows 56 to 71
+  (the game's `FOOTPRINTS.stable.doorX`), `horseTile` in the spec; nothing stands in the front row
+  between the posts. All 8 tiles block today; at F6 the horse tile stops blocking. Winter: snow
+  as shape on the thatch plane above a bare band at the eave (lawn 7, 5 on the shaded right, the
+  verges keep a thatch rim), the top roll, the lip's top, the beam's beak ends, the post pads, a
+  drift blown onto the plinth ledge at the left and the trough's rim, ice on the water; thatch
+  colour unchanged. Structure pass only; the F3tb shape pass follows (the roof reads boxy and its
+  straw courses are ruled streaks; the floor's straw is a regular pattern; the rack's hay, the
+  trough and the hat are rough; the beam's carving wants a real profile). Review images:
+  `art-source/build/review/f3ta-stable-3x.png` and `f3ta-stable-winter-3x.png`
+  (`python3 objects/coop-review.py f3ta --stable`: the cottage, the base barn, the silo and the
+  stable with a human, a Brimmer and the flat horse stand-in on the horse tile).
