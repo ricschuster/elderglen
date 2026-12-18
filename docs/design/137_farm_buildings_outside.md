@@ -831,3 +831,23 @@ with its stable. Look only, never sampled (ADR 0002).
   Left for the hand draw round: 6 to 8, and the cap's top courses, which still read a little
   as laid stones at 8x. Review images: `art-source/build/review/f3sr-silo-3x.png` and
   `f3sr-silo-winter-3x.png` (`python3 objects/coop-review.py f3sr --silo`).
+- **F3sh (2026-12-18): silo hand draw round (Opus).** `art-source/objects/silo-hand.py` starts
+  from the F3sr pictures as committed at bc40a743 (read with `git show`, so a rerun never applies
+  the round twice) and writes both PNGs; it is now the latest round and needs no file in `build/`
+  (F3sr's script still reads `build/silo-f3sa.png`). The cone raster and shingle courses come from
+  `silo-review-fix.py`, loaded without running it. Fixed the F3sr leftovers: (6) the plinth's shade
+  side (x 33 to 41) lifted a step, joints stone 1 and faces stone 2, so the dark net no longer
+  reads as cracks; (7) the cap's shade side gets a fourth, deep level past the shade (faces timber
+  1, butts timber 0, no joints), chosen per shingle from its centre so it follows shingle edges
+  and makes no band; the top three courses under the finial are redrawn from hand joint lists
+  whose joints fan out from the finial's foot, staggered course to course, with a few broken
+  butts, so they read as narrow riven shingles converging on the finial, not laid stones;
+  (8) the winter's bare shingle band at the eave calmed to one tone per light level (the deep
+  level folded into the shade), butts kept, no joints, no silver or newer shingles; the snow
+  shapes and the snow edge's shadow unchanged. Hand marks: two weathered silver shingles on the
+  lit side with a pale corner, a worn dip and a rounded left end on the hatch sill (the hay kept),
+  a small moss clump at the plinth's shaded foot and a dab in a joint above it (summer only).
+  Winter takes every summer change where the F3sr winter matched its summer. Size, anchor,
+  footprint, hatch and palette unchanged; no dither, noise or generated streaks. Review images:
+  `art-source/build/review/f3sh-silo-3x.png` and `f3sh-silo-winter-3x.png`
+  (`python3 objects/coop-review.py f3sh --silo`).
