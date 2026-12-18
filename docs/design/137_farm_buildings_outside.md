@@ -1516,3 +1516,17 @@ with its stable. Look only, never sampled (ADR 0002).
   (summer over winter), `f5o-site-3x.png` and `f5o-site-winter-3x.png`
   (`python3 objects/coop-review.py f5o --site`). **Owner's look
   (2026-12-18): "Approved."** F5 is done; the sites go in game with F6.
+- **F6a (2026-12-18): the pictures into the sheets, the greenhouse swap (Opus).**
+  `scripts/art/export_glimpse.py` writes a new sheet `art/buildings/farm-buildings-<season>` (27
+  keys, winter siblings picked by `source()`, the `-open` pictures included) and `GREENHOUSE` now
+  reads `greenhouse-v2` and `greenhouse-v2-ruin` (anchor 48, 111); the old `greenhouse.png` files
+  stay on disk, unexported. Keys (spring, `glimpseKey` swaps the season):
+  `building-coop[-big|-deluxe][-open]`, `building-barn[-big|-deluxe][-open]`, `building-silo`,
+  `building-stable`, `building-cabin-{log,stone,plank}[-t1|-t2]` (tier 3 draws `-t2`) and
+  `site-{coop,barn,stable,silo}`. `src/core/farmbuildinglooks.ts` builds them
+  (`coopLookKey`, `barnLookKey`, `siloLookKey`, `stableLookKey`, `cabinLookKey`, `siteLookKey`),
+  tested in `tests/farmbuildinglooks.test.ts`. The sheets load by the existing `/art/` glob.
+  `GREENHOUSE_FADE_ROW` is 96 (the top of the door's tile row in the 112 row picture). Review
+  images: `art-source/build/review/f6a-greenhouse-spring.png`, `f6a-greenhouse-winter.png` and
+  `f6a-greenhouse-winter-ruin.png` (in game, 4.5x, spring and winter look right).
+  Left for the next F6 packages: drawing the other buildings, sites and cabins in game.
