@@ -15,7 +15,17 @@ import {
   COOP_MAP,
   GROW_DAYS,
   coopSite,
+  coopVisibleTier,
+  barnVisibleTier,
 } from "../core/animals";
+import {
+  barnLookKey,
+  coopLookKey,
+  siloLookKey,
+  stableLookKey,
+  type BarnTier,
+  type CoopTier,
+} from "../core/farmbuildinglooks";
 import { FISH_POND, POND_FISH_SPOTS, pondLook } from "../core/pond";
 import { fertilizerById } from "../core/fertilizer";
 import Phaser from "phaser";
@@ -631,6 +641,7 @@ export function drawGround(farm: FarmScene): void {
     image.x = (at.x + w / 2) * ts;
     farm.canopies.add(image, GREENHOUSE_FADE_ROW, ts, { alone: true });
   }
+  drawFarmBuildingPictures(farm, put);
   // Fade at once a canopy the player already stands behind, so a redraw never flickers.
   farm.canopies.update(farm.pos.x, farm.pos.y, ts);
 }
@@ -1417,6 +1428,90 @@ export function drawRequestMark(farm: FarmScene): void {
     .fillRect(x + 7, y + 9, 3, 3);
 }
 
+/** True when a picture draws the built building at `site`, so no placeholder block does. */
+function pictured(farm: FarmScene, site: { x: number; y: number }): boolean {
+  return farmBuildingPictures(farm).some(
+    (b) => b.site.x === site.x && b.site.y === site.y,
+  );
+}
+
+const COOP_TIERS: readonly CoopTier[] = ["coop", "big", "deluxe"];
+const BARN_TIERS: readonly BarnTier[] = ["barn", "big", "deluxe"];
+
+/** One built farm building to draw as a picture (note 137 F6b): key, footprint, site. */
+type BuildingPicture = {
+  key: string;
+  site: { x: number; y: number };
+  size: { w: number; h: number };
+};
+
+/**
+ * The closed pictures of the built coop, barn, silo and stable, by tier and season; a
+ * building whose sheet is missing ("Glimpse art off", an unloaded texture) is left out and
+ * its placeholder block draws instead.
+ */
+function farmBuildingPictures(farm: FarmScene): BuildingPicture[] {
+  if (!isFarmMap(farm.mapId)) return [];
+  const season = dateOf(farm.state.day.clock.day).season;
+  if (!hasGlimpseArt(season)) return [];
+  const a = farm.state.animals;
+  const out: BuildingPicture[] = [];
+  const add = (
+    key: string,
+    site: { x: number; y: number } | undefined,
+    size: { w: number; h: number },
+  ) => {
+    if (site && farm.textures.exists(key)) out.push({ key, site, size });
+  };
+  if (a.coopBuilt) {
+    const tier = COOP_TIERS[coopVisibleTier(a.tier)] ?? "coop";
+    add(
+      coopLookKey(tier, false, season),
+      coopSite(farm.state, farm.mapId),
+      COOP_FOOTPRINT,
+    );
+  }
+  if (a.barnBuilt) {
+    const tier = BARN_TIERS[barnVisibleTier(a.barnTier)] ?? "barn";
+    add(
+      barnLookKey(tier, false, season),
+      barnSite(farm.state, farm.mapId),
+      BARN_FOOTPRINT,
+    );
+  }
+  if (a.silo) add(siloLookKey(season), siloSite(farm.mapId), SILO_FOOTPRINT);
+  if (a.stableBuilt)
+    add(
+      stableLookKey(season),
+      siteOf(farm.state, "stable", farm.mapId),
+      STABLE_FOOTPRINT,
+    );
+  return out;
+}
+
+/**
+ * One building picture over its footprint, sorted by the footprint's bottom row and
+ * fading on its own while the feet are behind its roof, like the greenhouse. The fade
+ * row is the top of the bottom tile row (picture height less one tile).
+ */
+function putBuildingPicture(
+  farm: FarmScene,
+  put: (x: number, y: number, key: string) => Phaser.GameObjects.Image,
+  b: BuildingPicture,
+): void {
+  const ts = farm.map.tileSize;
+  const image = put(b.site.x, b.site.y + b.size.h - 1, b.key);
+  image.x = (b.site.x + b.size.w / 2) * ts;
+  farm.canopies.add(image, image.height - ts, ts, { alone: true });
+}
+
+function drawFarmBuildingPictures(
+  farm: FarmScene,
+  put: (x: number, y: number, key: string) => Phaser.GameObjects.Image,
+): void {
+  for (const b of farmBuildingPictures(farm)) putBuildingPicture(farm, put, b);
+}
+
 /** A coop or barn on the farm: a plain block, scaffolding while it is built (note 23). */
 export function drawFarmBuilding(
   farm: FarmScene,
@@ -1428,6 +1523,7 @@ export function drawFarmBuilding(
   roof: number,
 ): void {
   if (!site || (!built && !building)) return;
+  if (built && pictured(farm, site)) return;
   const ts = farm.map.tileSize;
   const x = site.x * ts;
   const y = site.y * ts;
@@ -1547,6 +1643,7 @@ export function drawSilo(farm: FarmScene): void {
   const site = siloSite(farm.mapId);
   const a = farm.state.animals;
   if (!site || (!a.silo && a.siloDays <= 0)) return;
+  if (a.silo && pictured(farm, site)) return;
   const ts = farm.map.tileSize;
   const x = site.x * ts;
   const y = site.y * ts;
