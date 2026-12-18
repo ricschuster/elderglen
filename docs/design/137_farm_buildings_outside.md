@@ -1058,3 +1058,33 @@ with its stable. Look only, never sampled (ADR 0002).
   a side face (the oblique view shows none); the ruin floor may still be busy at 1x. Review
   images: `art-source/build/review/f4b-greenhouse-3x.png` and `f4b-greenhouse-winter-3x.png`
   (`python3 objects/coop-review.py f4b --greenhouse`).
+- **F4r (2026-12-18): greenhouse review and fixes (Opus).** A fresh reviewer ranked the F4b
+  misses beside the cottage, the silo and the stable: (1) the fanlight, an owner ruled feature,
+  read at 1x as a small broken half arch: only its upper panes were bright, a double rim, a middle
+  ring and five bars filled the rest, and the tie beam sat on its crown, (2) the ruin's winter
+  floor was a flat white sheet, (3) the repaired front did not read as glass: a flat dark strip
+  in the upper lights over a band of sky, like a landscape, (4) the roof's bars were as dark as
+  the front barge and the ruin's back frame 2 px, so both tended to a flat net of lines, (5) the
+  ruin's summer floor was bright stones scattered evenly, (6) the door's kick panels read as a
+  blue box, (7) small faults: see-through pixels by the step, at two gable posts and in the ruin's
+  snapped transom, a loose rafter bit in the air, gaps by rule in the ruin's bar snow, (8) the
+  ferns' checkerboard, (9) the vines' leaves are small bright specks, (10) the repaired house's
+  winter roof is clean and even, the snow's lip the same under every bar.
+  `art-source/objects/greenhouse-v2-review-fix.py` reads the F4b pictures at 1f34c45a with
+  `git show` (a rerun never applies twice; no file in `build/` needed) and writes the four PNGs
+  and the spec's `fanWindow` (radius 11.5, `crownRow` 63). Fixed 1 to 7: the fanlight redrawn from
+  a hand string, a light rim with a dark line inside, six clear panes, five bars and a solid hub,
+  a row free under the beam, the same shape in the ruin with its breaks; the winter floor with the
+  wall's shadow, hand placed drifts with a soft shaded foot, stones with bare faces under their
+  caps and a few places where earth shows; sky in the upper lights with the back plants' crowns
+  rising into it and the dim inside below the transom, the gable calm sky; a shade under the front
+  barge, the roof's thin bars a step lighter, the ruin's back frame 1 px; the summer floor one
+  heap under the wall's gap, two sunken flags, the sash, three small groups of stones and fewer
+  weeds; the kick panels a step or two down with a thin bead; the small faults repaired. Winter
+  takes every summer change where the F4b winter matched its summer. Size, anchor, footprint, door
+  bay, door and step rows, frame geometry but the fanlight's one row, and palette unchanged; no
+  dither, noise or generated streaks. Left for the hand draw round: 8 (redrawn once, still busy),
+  9, 10, the bean canes' specks, the ruin floor's dry patches (a little lozenge shaped) and the
+  drifts' stepped edges at 8x. Review images: `art-source/build/review/f4r-greenhouse-3x.png`,
+  `f4r-greenhouse-winter-3x.png` (`python3 objects/coop-review.py f4r --greenhouse`) and
+  `f4r-before-after.png`.
