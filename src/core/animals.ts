@@ -356,7 +356,7 @@ export const COOP_SITES: Record<string, { x: number; y: number }> = {
   "farm-woodland": { x: 14, y: 11 },
 };
 export const COOP_FOOTPRINT = { w: 6, h: 3 } as const;
-/** Where the barn stands: the top left of its 7 by 4 footprint. The door is the bottom row, fourth tile. */
+/** Where the barn stands: the top left of its 7 by 4 footprint. The people door is the bottom row, second tile (note 137 ruling 4); the animal gate is centred. */
 export const BARN_SITES: Record<string, { x: number; y: number }> = {
   farm: { x: 60, y: 20 },
   "farm-woodland": { x: 21, y: 9 },
@@ -746,6 +746,11 @@ export function animalsIn(g: GameState, b: Building): Animal[] {
   return g.animals.animals.filter((a) => SPECIES[a.species].building === b);
 }
 
+/** True while any animal of the building is let out: its hatch or gate shows open (note 137 ruling 5). */
+export function buildingOpen(g: GameState, b: Building): boolean {
+  return animalsIn(g, b).some((a) => a.outside);
+}
+
 /** The tile each animal of a building stands on. Each tier's animals stand on tiles that tier added. */
 export function animalSlots(
   g: GameState,
@@ -764,7 +769,7 @@ export const MAX_SITE = 255;
 /** The footprint of the coop or the barn, and the door tile's offset from its top left. */
 export const FOOTPRINTS = {
   coop: { w: COOP_FOOTPRINT.w, h: COOP_FOOTPRINT.h, doorX: 1, door: true },
-  barn: { w: BARN_FOOTPRINT.w, h: BARN_FOOTPRINT.h, doorX: 3, door: true },
+  barn: { w: BARN_FOOTPRINT.w, h: BARN_FOOTPRINT.h, doorX: 1, door: true },
   /** The stable has no interior and no door: the horse stands in front (note 59). */
   stable: {
     w: STABLE_FOOTPRINT.w,
@@ -872,7 +877,8 @@ export function barnBlocks(
 ): boolean {
   const s = siteOf(g, "barn", mapId);
   if (!s || !g.animals.barnBuilt) return false;
-  if (x === s.x + 3 && y === s.y + BARN_FOOTPRINT.h - 1) return false;
+  if (x === s.x + FOOTPRINTS.barn.doorX && y === s.y + BARN_FOOTPRINT.h - 1)
+    return false;
   return (
     x >= s.x &&
     x < s.x + BARN_FOOTPRINT.w &&

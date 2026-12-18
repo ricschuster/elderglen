@@ -135,13 +135,14 @@ describe("barn building", () => {
     for (const id of Object.keys(BARN_SITES)) {
       const s = BARN_SITES[id]!;
       const exit = maps.get(id).exits.find((e) => e.id === "barn")!;
-      expect({ x: exit.x, y: exit.y }).toEqual({ x: s.x + 3, y: s.y + 3 });
+      expect({ x: exit.x, y: exit.y }).toEqual({ x: s.x + 1, y: s.y + 3 });
       expect(maps.get(id).entry("from_barn")).toMatchObject({
-        x: s.x + 3,
+        x: s.x + 1,
         y: s.y + 4,
       });
       expect(barnBlocks(g, id, s.x, s.y)).toBe(true);
-      expect(barnBlocks(g, id, s.x + 3, s.y + 3)).toBe(false);
+      expect(barnBlocks(g, id, s.x + 1, s.y + 3)).toBe(false);
+      expect(barnBlocks(g, id, s.x + 3, s.y + 3)).toBe(true);
       expect(barnBlocks(newGame(), id, s.x, s.y)).toBe(false);
     }
   });

@@ -8,6 +8,7 @@ import {
   STABLE_FOOTPRINT,
   siteOf,
   barnSite,
+  buildingOpen,
   animalSlots,
   COOP_MAX_TIER,
   COOP_FOOTPRINT,
@@ -1466,7 +1467,7 @@ function farmBuildingPictures(farm: FarmScene): BuildingPicture[] {
   if (a.coopBuilt) {
     const tier = COOP_TIERS[coopVisibleTier(a.tier)] ?? "coop";
     add(
-      coopLookKey(tier, false, season),
+      coopLookKey(tier, buildingOpen(farm.state, "coop"), season),
       coopSite(farm.state, farm.mapId),
       COOP_FOOTPRINT,
     );
@@ -1474,7 +1475,7 @@ function farmBuildingPictures(farm: FarmScene): BuildingPicture[] {
   if (a.barnBuilt) {
     const tier = BARN_TIERS[barnVisibleTier(a.barnTier)] ?? "barn";
     add(
-      barnLookKey(tier, false, season),
+      barnLookKey(tier, buildingOpen(farm.state, "barn"), season),
       barnSite(farm.state, farm.mapId),
       BARN_FOOTPRINT,
     );
@@ -1606,7 +1607,7 @@ export function drawCoop(farm: FarmScene): void {
     farm,
     barnSite(farm.state, farm.mapId),
     BARN_FOOTPRINT,
-    3,
+    1,
     a.barnBuilt,
     a.build?.building === "barn" && !a.barnBuilt,
     0x8f3b2e,

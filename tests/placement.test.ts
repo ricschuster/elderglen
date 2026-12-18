@@ -187,7 +187,7 @@ describe("where a building may stand", () => {
     const W = 16;
     const H = 8;
     const open = (x: number, y: number) =>
-      (y >= 1 && y <= 4) || (x === 6 && y === 5);
+      (y >= 1 && y <= 4) || (x === 4 && y === 5);
     const data = Array.from({ length: W * H }, (_, i) =>
       open(i % W, Math.floor(i / W)) ? 0 : 1,
     );
@@ -319,7 +319,7 @@ describe("ordering, moving and removing", () => {
     // The barn kept its own door.
     const b = BARN_SITES[MAP_ID]!;
     expect(moved.exits.find((e) => e.id === "barn")).toMatchObject({
-      x: b.x + 3,
+      x: b.x + 1,
       y: b.y + 3,
     });
   });
