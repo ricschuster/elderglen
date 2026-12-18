@@ -936,3 +936,28 @@ with its stable. Look only, never sampled (ADR 0002).
   (40 px) and palette unchanged; no dither, noise or generated streaks. Left for the hand draw
   round: 7 and 8. Review images: `art-source/build/review/f3tr-stable-3x.png` and
   `f3tr-stable-winter-3x.png` (`python3 objects/coop-review.py f3tr --stable`).
+- **F3th (2026-12-18): stable hand draw round (Opus).** `art-source/objects/stable-hand.py`
+  starts from the F3tr pictures as committed at 5faa6808 (read with `git show`, so a rerun never
+  applies the round twice; no file in `build/` needed) and writes both PNGs. The roof plane's
+  step row and straw runs, the winter cap's snow edge and its raster come from
+  `stable-review-fix.py`, loaded without running it. Fixed, worst first: (1) the summer roof's
+  right end, a dark block cut straight down with a second darker step, is now one step down from
+  a hand edge per row that moves in straw bundle runs, narrow at the back and wider toward the
+  front eave, the dark straw runs stopping at thatch 3 there, only the cut face a second step;
+  (2) the back wall's right panel, an empty rectangle that read as a lit window, keeps limewash
+  1 like the left panel, the roof's shadow comes down a ragged extra row, a hemp lead rope hangs
+  coiled on a second peg right of the hat so the panel reads as wall with things on it, and the
+  hat's band is a step quieter; (3) the eave lip gets a profile per column from a hand string
+  (lit top with a few brighter straw ends, a mid, a shade under it, the dark underside), its
+  right end a step down on a ragged edge, a few straw ends crossing the dark line above it and
+  four hanging below it; (4) the winter cap gets the barns' read: the roll's top lit, its face a
+  step down with a broken shadow under three lobes, the plane lit at the back and a step down
+  toward the front (from the summer step row, so no line), a lit crest over a rounded blue grey
+  underside along the ragged edge, four small drifts each with a shade run under it, the right
+  end a shade side on the summer roof's edge and a cut face. Hand marks: trodden earth at the
+  front of the horse tile, two wisps of hay dropped on the floor under the rack, a small moss
+  clump on the right post pad (summer only). Winter takes every summer change where the F3tr
+  winter matched its summer. Size, anchor, footprint, horse tile, open bay, beam underside
+  (40 px) and palette unchanged; no dither, noise or generated streaks. Review images:
+  `art-source/build/review/f3th-stable-3x.png` and `f3th-stable-winter-3x.png`
+  (`python3 objects/coop-review.py f3th --stable`).
