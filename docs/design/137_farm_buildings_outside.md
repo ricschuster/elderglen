@@ -805,3 +805,29 @@ with its stable. Look only, never sampled (ADR 0002).
   line under it, ledge snow two pixels thick over the lip with a shadow under the overhang and a
   few drips, its ends edged where they meet the sky, the finial, lintel and sill caps. Review
   images: `art-source/build/review/f3sb-silo-3x.png` and `f3sb-silo-winter-3x.png`.
+- **F3sr (2026-12-18): silo review and fixes (Opus).** A fresh reviewer ranked the F3sb
+  misses beside the cottage, the base barn and the big barn: (1) the cap's shade side was bark 1
+  to 3, a rust red that read as rust or rot, and its lit side bark 6, a pale grey beige, so the
+  cap did not read as the big barn's oak shingle, (2) the cap's shingles were broad mottled
+  patches with few joints, not riven shingle, (3) the tower's shade side (x 33 to 40) had stone
+  0 joints, a near black net that read as cracks, (4) the hay fork stood 41 px, taller than a
+  person (about 31), its shaft in orange stripes, (5) hay wisps hung under the hatch sill as
+  loose yellow dots, (6) the plinth's shade side keeps the same dark joint net, (7) the cap's
+  lit to shade change is mild at 1x, (8) the winter's bare shingle band at the eave is busy.
+  `art-source/objects/silo-review-fix.py` reads the F3sb pictures at c478ed4c with `git show`
+  (a rerun never applies twice), takes the cone raster and the tower geometry from
+  `silo-shape-pass.py` (loaded without its fork block, so the stones behind the old fork are
+  the shape pass's own), and writes both PNGs. Fixed 1 to 5: the cap repainted shingle by
+  shingle on the same cone courses in the big barn roof's oak (lit bark 5 with a few bark 6,
+  bark 4 in the middle, timber 2 in the shade, a few silver and newer shingles from hand tone
+  strings), light chosen per shingle from its centre so the change follows shingle edges and
+  makes no band, shingles about 3 px wide at the front, a dark butt line under every course and
+  a joint on each shingle's shaded side; cone, bell kick, outline, drip edge and finial kept;
+  the tower's shade band lifted a step (joints stone 1); the fork redrawn 34 px tall on the same
+  slant with a plain oak shaft; the wisps laid on the sill. Winter takes every summer change
+  where the F3sb winter matched its summer; the snow edge's shadow on the shingles goes from
+  bark 2 to timber 1; the fork is drawn in front of the ledge snow; the snow shapes unchanged.
+  Size, anchor, footprint, hatch and palette unchanged; no dither, noise or generated streaks.
+  Left for the hand draw round: 6 to 8, and the cap's top courses, which still read a little
+  as laid stones at 8x. Review images: `art-source/build/review/f3sr-silo-3x.png` and
+  `f3sr-silo-winter-3x.png` (`python3 objects/coop-review.py f3sr --silo`).
