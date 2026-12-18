@@ -1088,3 +1088,27 @@ with its stable. Look only, never sampled (ADR 0002).
   drifts' stepped edges at 8x. Review images: `art-source/build/review/f4r-greenhouse-3x.png`,
   `f4r-greenhouse-winter-3x.png` (`python3 objects/coop-review.py f4r --greenhouse`) and
   `f4r-before-after.png`.
+- **F4h (2026-12-18): greenhouse hand draw round (Opus).** `art-source/objects/greenhouse-v2-hand.py`
+  starts from the F4r pictures as committed at e53dfe68 (read with `git show`, so a rerun never
+  applies the round twice; no file in `build/` needed) and writes the four PNGs. The floor mask,
+  the stones and flags and the frame constants come from `greenhouse-v2-review-fix.py`, loaded
+  without running it. (1) The ruin's winter floor: the scale-like lumps are one calm snow field
+  with three broad drifts of their own shapes that run on behind the posts, a bank in the left
+  back corner, a wide one across the door bay and the two bays right of it, one coming in from the
+  right, each with a soft blue grey lee; the wall's shadow with a soft edge, the stones under
+  their caps, one thin place by the wall where earth shows. (2) The vines: leaf clumps of ten hand
+  shapes, lit top left and dark bottom right, over brown stems that follow the winter picture's
+  and show between them; winter keeps its bare stems and few dead leaves. (3) The bean canes are
+  leafy climbers on canes with a few red flowers, the ferns small fountains of arching fronds, the
+  seed trays a few seedlings. (4) The repaired winter roof: the snow's lip by hand, gone, deeper
+  or over the bar in places, and four places where the snow has slid off a purlin and the glass
+  shows. (5) The repaired gable: four soft slanting reflections of uneven length, three with a lit
+  tip. (6) The ruin's summer floor: the dry and damp patches in uneven shapes of their own.
+  (7) Hand marks: small moss clumps on the base (summer only), a few chipped stones, a little wear
+  on the posts and rust at the repaired house's post feet. Winter takes every other summer change
+  where the F4r winter matched its summer. Size, anchor, footprint, door bay, door and step rows,
+  frame, fanlight and palette unchanged; no dither, noise or generated streaks. Still open: the
+  ruin's winter floor is pale at 1x, its drifts read from 3x. Review images:
+  `art-source/build/review/f4h-greenhouse-3x.png`, `f4h-greenhouse-winter-3x.png`
+  (`python3 objects/coop-review.py f4h --greenhouse`), `f4h-before-after.png` and
+  `f4-greenhouse-look-3x.png` (summer over winter).
