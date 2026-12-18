@@ -729,3 +729,25 @@ with its stable. Look only, never sampled (ADR 0002).
   transparency) as before. Review images: `build/review/f2Dh-barn-deluxe-3x.png`,
   `-winter-3x.png`, `-open-3x.png` and `-open-winter-3x.png` (`python3 objects/coop-review.py
   f2Dh --barn-deluxe`, with `--open`).
+
+- **F2P (2026-12-17): barns polish pass (Opus).** `art-source/objects/barn-polish.py` reads all
+  twelve barn pictures at commit d489fbe9 with `git show` (so a rerun never applies the pass
+  twice) and writes them back; every mark from a hand list, no dither, noise or generated
+  streaks. Big barn roof (and the deluxe's, the same roof, carried where its pixels match): a
+  few whole silver shingles in each long silver run near the ridge turn to oak, so no silver
+  run is longer than 8 px and the courses no longer read as light bands; the three moss clumps
+  grow to mounds of 13 to 19 px with a lit top (leaf 5), a body and a dark foot, so they read at
+  1x (summer only, as F2Bh). Deluxe: the winter cupola cap's right hip drops two snow steps, a
+  clear shade side against the lit ridge snow; the rubble stones' lit tops go one step up and
+  the course over the lintel gets lit middles, so the rounding reads at 1x; the gate and door
+  step wear and the chip go a step darker. Base and big barn left bay: the knee brace over the
+  hat read as two crossed sticks and is one clean brace now (the right bay's, mirrored, a row
+  shorter so the hat has air); the hat brim's dark underside loses its end pixels so it no
+  longer butts the post. Set consistency: the people door step is worn in the middle on all
+  three tiers, and the base and big barns' plinth corner carries the deluxe's small moss clump.
+  Winter takes every summer change where its pixel matched; the open pictures take every closed
+  change outside the gate rect, their open leaves untouched (asserted). Size, anchor, palette,
+  the people door and the gate rects unchanged; winter outline warnings on transparency as
+  before. Review images: `build/review/f2-barns-all-3x.png`, `-winter-3x.png`, `-open-3x.png`
+  and `-open-winter-3x.png` (the f2P `--barn-tiers` frame plus the rightmost 460 px of the f2P
+  `--barn-deluxe` frame).
