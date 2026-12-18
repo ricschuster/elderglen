@@ -1530,3 +1530,18 @@ with its stable. Look only, never sampled (ADR 0002).
   images: `art-source/build/review/f6a-greenhouse-spring.png`, `f6a-greenhouse-winter.png` and
   `f6a-greenhouse-winter-ruin.png` (in game, 4.5x, spring and winter look right).
   Left for the next F6 packages: drawing the other buildings, sites and cabins in game.
+- F6b (the coop, barn, silo and stable in game, closed pictures only): in the farm map's object
+  pass `drawFarmBuildingPictures` (`src/scenes/farm-draw.ts`) draws each built building's
+  picture by tier and season: `coopLookKey` and `barnLookKey` with the visible tier (0, 1, 2 to
+  `coop`/`big`/`deluxe`, `barn`/`big`/`deluxe`), `siloLookKey`, `stableLookKey`, always
+  `open` false. Each sorts by its footprint's bottom row, is centred over the footprint and
+  fades on its own like the greenhouse (`alone`); the fade row is the picture height less one
+  tile (coop 84, barn 112, silo 108, stable 54). Fallback: with `hasGlimpseArt(season)` false or
+  the texture missing, the old placeholder block draws (`pictured` makes the placeholders skip
+  a building that has a picture). Scaffold lines while building are unchanged (sites are F6f).
+  The stable's horse placeholder is unchanged. Review images (3x, spring and winter, tier 1 to 3
+  stacked, player at the coop door): `art-source/build/review/f6b-buildings.png`,
+  `f6b-buildings-winter.png`; `f6b-fade.png` has the player behind the barn roof.
+  Follow-ups: open pictures by day, the barn door tile and the horse (F6c, F6d); the night
+  window handling of the cottage (`farm-draw.ts` ~277-320) could be reused for these houses;
+  the greenhouse could share `putBuildingPicture`.
