@@ -1448,3 +1448,25 @@ with its stable. Look only, never sampled (ADR 0002).
   `art-source/build/review/f5l-site-3x.png` and `f5l-site-winter-3x.png`
   (`python3 objects/coop-review.py f5l --site`: each site at the left of its finished base building,
   in two rows wholly on the ground colour, with a human and a Brimmer).
+- **F5m (2026-12-18): building site shape pass (Opus).** `art-source/objects/site-shape-pass.py`
+  reads the four F5l summer pictures at bc1f608c with `git show` (a rerun never applies an edit
+  twice) and writes the eight `site-*.png`; the PNGs are now the source and `site-seed.py` is frozen.
+  Changed, worst first: (1) the **plinths**, pads and silo ring are rounded fieldstones of mixed
+  sizes set one by one, lit on top, with dark joints that do not line up; (2) the **back course** is
+  a low wall with a lit top face and quieter lines, its uneven foot in a broken strip of bare earth
+  (the footing trench), which keeps it from floating; the coop's stops short of the door post;
+  (3) the **barn's stack** lies lengthwise on two bearers like the coop's, low in the gate opening;
+  (4) the coop's **hat post** is the other pen post's twin and the hat has a wide brim, a band and a
+  crown; the coop's stack is redrawn to match; (5) the **silo's** hoops close round the poles, front
+  halves lit and before them, back halves dark and behind; the ring shows its far inner wall and an
+  earth floor, and its foot is two rows higher so the plank pile lies on the ground before it;
+  (6) the **timbers** have a few edge steps, short grain marks, knots and end grain, and the posts are
+  housed in the beams with the pegs above. **Winter** is the new summer under hand listed uneven snow,
+  now also on the barn's hip and common rafters, the hat, the pen posts and the plinths' feet; snow
+  fills the trench. Sizes, anchors, footprints, openings, compositions and `site-spec.json`
+  unchanged; wood and stone ramps as before, plus `soil` for the bare earth. Hand lists only: no
+  dither, noise or generated streaks. px lint: what is left outside steps 0 and 1 is shavings, ladder
+  rungs, the soft foot of the back course and the snow edge, all on purpose. Left for the review: the
+  back course is still the weakest part at 1x; the silo's earth floor is a sliver; the snowed hat
+  loses some of its crown. Review images: `art-source/build/review/f5m-site-3x.png` and
+  `f5m-site-winter-3x.png` (`python3 objects/coop-review.py f5m --site`).

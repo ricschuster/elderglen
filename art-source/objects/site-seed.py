@@ -21,11 +21,10 @@ plate, so it never crosses the gable.
 Light from the upper left. Winter: snow as shape on the upper side of beams, rafters, post tops,
 plinth, planks and sawhorses, with a soft edge over it so it keeps its shape on white ground.
 
-The seed of the next shape pass. Run from art-source/:
-    python3 objects/site-seed.py
-Structure pass only: masses, proportions, values, silhouette. It is frozen after the next shape
-pass: set FROZEN = True then; the PNGs are the source and this script refuses to write over them
-unless --force.
+Structure pass only: masses, proportions, values, silhouette. Frozen since the F5m shape pass
+(site-shape-pass.py): the PNGs are the source and this script refuses to write over them unless
+--force. Run from art-source/:
+    python3 objects/site-seed.py --force
 """
 import json
 import os
@@ -39,7 +38,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
 import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 
-FROZEN = False
+FROZEN = True
 NAMES = ("site-coop", "site-barn", "site-stable", "site-silo")
 I = px.INDEX_OF
 
