@@ -19,6 +19,8 @@ the porch hood come from cabin-log-hand.py, loaded without running it. Size 64 b
      on the thin verge, stepping at the butts (SNOW_L, SNOW_R).
   7. Moss at the plinth's foot (summer only), a worn mark on the step.
 
+Frozen since the F5e review fixes (cabin-stone-review-fix.py), which load its helpers; the PNGs are
+the source, and a run here would write the F5d pictures over them.
 Hand lists only: no dither, noise or generated streaks.
 Run from art-source/:  python3 objects/cabin-stone-shape-pass.py
 """

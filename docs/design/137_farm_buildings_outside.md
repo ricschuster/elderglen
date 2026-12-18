@@ -1277,3 +1277,27 @@ with its stable. Look only, never sampled (ADR 0002).
   stones are small, and the warm stones are few. Review images:
   `art-source/build/review/f5d-cabin-stone-3x.png`, `f5d-cabin-stone-winter-3x.png`
   (`python3 objects/coop-review.py f5d --cabin-stone`) and `f5d-before-after.png`.
+- **F5e (2026-12-18): stone cabin review and fixes (Opus).** A fresh reviewer ranked the F5d misses
+  beside the log cabin and the silo: (1) the roof's courses drew unbroken upright stripes, so the
+  slopes read as planks, worst on the left, (2) the stripes and body were the porch hood's red
+  brown, and the light band near the thatch's value, (3) the ridge was a pale yellow post standing
+  on the roof, like the log cabin's straw roll, (4) the window's arch was five slivers, its right
+  end lost in the wall, (5) the hood's shadow turned the wall joints right of it into a near black
+  hook, (6) the winter's bare strip had ragged lumps, (7) the chimney met the slope with no contact
+  shade, (8) the wall's stones are nearly all one tone, with little turn to the right, (9) the
+  stones under the sill are small and even. `art-source/objects/cabin-stone-review-fix.py` reads the
+  six F5d pictures at 0e8085cf with `git show` (a rerun never applies twice; no file in `build/`
+  needed), fixes the base once and carries it to every tier. Fixed 1 to 7: the roof is small
+  shingles, 2 to 5 px long, each butt 1 or 2 px out from its neighbour's, with short joints along
+  the slope that break bond from course to course; the left slope is silvered oak in the silo cap's
+  lighter tones with a butt shade near the shingle's value, the right a step down; the ridge is
+  four lapped caps in the same tones; the arch is a keystone between two full end stones; the hook
+  is gone; the chimney stands on a thin shade; the snow's edge is calmer and steps at the new
+  courses. Winter takes every summer change where the F5d winter matched its summer, and every tier
+  still matches the base outside the parts and their shadows (asserted). Size, anchor, footprint,
+  silhouette, door, step, window, chimney place, hood, parts and palette unchanged; hand lists only:
+  no dither, noise or generated streaks. Left for the hand draw round: 8 and 9; the left slope's
+  shingles are fine grained and a little busy at 1x, softer than the silo's broad courses; the
+  ridge caps are even. Review images: `art-source/build/review/f5e-cabin-stone-3x.png`,
+  `f5e-cabin-stone-winter-3x.png` (`python3 objects/coop-review.py f5e --cabin-stone`) and
+  `f5e-before-after.png`.
