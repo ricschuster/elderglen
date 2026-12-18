@@ -1397,3 +1397,26 @@ with its stable. Look only, never sampled (ADR 0002).
   is nine px wide. Review images: `art-source/build/review/f5j-cabin-plank-3x.png`,
   `f5j-cabin-plank-winter-3x.png` (`python3 objects/coop-review.py f5j --cabin-plank`) and
   `f5j-before-after.png`.
+- **F5k (2026-12-18): plank cabin hand draw round (Opus).** `art-source/objects/cabin-plank-hand.py`
+  reads the six F5j pictures at b2725e54 with `git show` (a rerun never applies the round twice; no
+  file in `build/` needed), edits the base once, carries it to every tier and writes the six PNGs.
+  The boards, the sod, the snow, the hood and the loft parts come from the earlier scripts, loaded
+  without running them; `cabin-plank-review-fix.py` is frozen. Fixed, worst first: (1) the lit
+  slope's speckled straw is gathered into five drawn clumps of unequal size, the largest on the
+  crown, each with a lit top and a shade under it, the straw only in the tops of the two largest,
+  and calm green between; (2) the shaded slope has two quiet clumps of its own, a step or two over
+  its body; (3) the corner posts, the tie beam and the sill beam are darker oak, lit on the left or
+  upper edge, with four pegs; (4) the butt joint over the window is gone, and the board left of the
+  door is pieced from two instead, a step apart in tone; (5) the flowers are two cream heads and a
+  yellow one, two to four px each. Hand marks: that lower board is the replaced one, with thinner
+  limewash, bare oak in its grain and two nails; a nail row over the window (the knot there is
+  gone); a short drip of limewash under the sill, behind the flower box at tier 2 and 3; a dry seed
+  head against the sky, in winter too; the worn step; thin broken moss at the plinth's foot (summer
+  only). Winter takes every summer change where the F5j winter matched its summer; the snow's edge
+  is F5j's, as the sod did not move. Every tier still matches the base outside the parts and their
+  shadows (asserted). The silhouette gains only the seed head's six px, x 19 and 20, y 11 to 15
+  (asserted). Size, anchor, footprint, door, window, chimney place, bargeboard, hood, parts and
+  palette unchanged; hand lists only: no dither, noise or generated streaks. Review images:
+  `art-source/build/review/f5-cabin-plank-look-3x.png` (summer over winter), `f5k-before-after.png`,
+  `f5k-cabin-plank-3x.png` and `f5k-cabin-plank-winter-3x.png`
+  (`python3 objects/coop-review.py f5k --cabin-plank`).

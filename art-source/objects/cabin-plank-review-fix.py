@@ -18,6 +18,8 @@ place, hood, parts and palette unchanged.
   Winter takes every summer change where the F5i winter matched its summer; the snow's edge is
   redrawn over the new sod (SNOW).
 
+Frozen since the F5k hand draw round (cabin-plank-hand.py), which loads its helpers; the PNGs are
+the source, and a run here would write the F5j pictures over them.
 Hand lists only: no dither, noise or generated streaks.
 Run from art-source/:  python3 objects/cabin-plank-review-fix.py
 """
