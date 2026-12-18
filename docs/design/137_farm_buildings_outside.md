@@ -1371,3 +1371,29 @@ with its stable. Look only, never sampled (ADR 0002).
   are the log cabin's own lists, so the two cabins share them. Review images:
   `art-source/build/review/f5i-cabin-plank-3x.png`, `f5i-cabin-plank-winter-3x.png`
   (`python3 objects/coop-review.py f5i --cabin-plank`) and `f5i-before-after.png`.
+- **F5j (2026-12-18): plank cabin review and fixes (Opus).** A fresh reviewer ranked the F5i misses
+  beside the log and stone cabins: (1) the lit turf was the ground's own green, so on grass the
+  upper left of the roof dissolved and only the outline held it, (2) the turf's edge was ragged over
+  a thin broken earth line, so the roof read as a bush set on the cabin, (3) the lower wall had few
+  joints and passed for plaster, (4) its lone knots read as nails or stains, (5) the turf's clumps
+  were soft patches with no light on them, (6) the chimney and plinth were the log cabin's stones
+  exactly, (7) the winter's bare strip was a grey smear that did not follow the sod, (8) the corner
+  posts and sill beam are near the boards' value, so the frame is weak, (9) the flowers are single
+  bright pixels. `art-source/objects/cabin-plank-review-fix.py` reads the six F5i pictures at
+  16c10f33 with `git show` (a rerun never applies twice; no file in `build/` needed), fixes the base
+  once and carries it to every tier; `cabin-plank-shape-pass.py` is frozen. Fixed 1 to 7: the lit
+  slope's body is a step deeper than the ground, with listed clumps that catch the sun and straw
+  tips, and the shaded slope stays a step under it; the sod is one even layer along the straight oak
+  verge, two rows of earth with cuts between the sods, a shaded underside and a lit lip of grass, a
+  few blades hanging one row; the wall right of the door has five unequal boards with dark joints
+  and one butt joint, where there were four; the two wall knots sit in their grain; the chimney and
+  plinth have their own stone lists; the snow's edge lies on the new sod, hangs over the earth in
+  places and shows a little dull turf in two. Winter takes every summer change where the F5i winter
+  matched its summer, and every tier still matches the base outside the parts and their shadows
+  (asserted). Size, anchor, footprint, silhouette (no pixel added or removed), door, step, window,
+  bargeboard, chimney place, hood, parts and palette unchanged; hand lists only: no dither, noise or
+  generated streaks. Left for the hand draw round: 8 and 9; the straw tips are a little speckled
+  close up; the shaded slope is plain; left of the door there is still only one joint, as the strip
+  is nine px wide. Review images: `art-source/build/review/f5j-cabin-plank-3x.png`,
+  `f5j-cabin-plank-winter-3x.png` (`python3 objects/coop-review.py f5j --cabin-plank`) and
+  `f5j-before-after.png`.

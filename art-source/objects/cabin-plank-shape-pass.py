@@ -17,6 +17,8 @@ chimney place and palette unchanged.
   6. The hood's shadow on the pale wall is one soft shape (HOOD_SHADE).
   7. Winter: one soft cap whose edge swells and thins over a little dull turf (SNOW).
 
+Frozen since the F5j review fixes (cabin-plank-review-fix.py), which loads its helpers; the PNGs are
+the source, and a run here would write the F5i pictures over them.
 Hand lists only: no dither, noise or generated streaks.
 Run from art-source/:  python3 objects/cabin-plank-shape-pass.py
 """
