@@ -20,6 +20,7 @@ import {
   barnVisibleTier,
 } from "../core/animals";
 import {
+  cabinLookKey,
   barnLookKey,
   coopLookKey,
   siloLookKey,
@@ -77,6 +78,7 @@ import {
   cabinDoorTile,
   cabinMailboxTile,
   cabinRect,
+  type Cabin,
   type CabinStyle,
 } from "../core/cabins";
 import { tapReady } from "../core/tapper";
@@ -1328,6 +1330,36 @@ export function drawShrine(farm: FarmScene): void {
   });
 }
 
+/**
+ * The drawn timber post box (note 119 step 11.8a) on tile (tx, ty) where the clutter art
+ * draws; it stands on its tile like a prop, sorted with the figures, with a soft shadow
+ * (step 12.20; the picture's post is its middle, a pixel left of the tile's). Look only:
+ * the service tile and its collision are as before. False when the art is off.
+ */
+function putMailboxPicture(
+  farm: FarmScene,
+  tx: number,
+  ty: number,
+  flagUp: boolean,
+): boolean {
+  const ts = farm.map.tileSize;
+  const looks = clutterLooks(farm);
+  const key = looks && mailboxLookKey(flagUp, looks);
+  if (!key || !farm.textures.exists(key)) return false;
+  const x = tx * ts;
+  const y = ty * ts;
+  const shadow = propShadow(farm, x + ts / 2 - 1, y + ts - 1, 10);
+  farm.uiCamera.ignore(shadow);
+  farm.sprites.push(shadow);
+  const image = farm.add
+    .image(x + ts / 2, y + ts, key)
+    .setOrigin(0.5, 1)
+    .setDepth(tileDepth(ty, ts));
+  farm.uiCamera.ignore(image);
+  farm.sprites.push(image);
+  return true;
+}
+
 /** The farm mailbox: a post and box, with the flag up while mail waits (note 51). */
 export function drawMailbox(farm: FarmScene): void {
   const spot = farm.map.services.find((s) => s.kind === "mailbox");
@@ -1337,25 +1369,7 @@ export function drawMailbox(farm: FarmScene): void {
   const y = spot.y * ts;
   // The farm's own mailbox is the host's, whoever is looking.
   const flagUp = farm.state.players.get(LOCAL_PLAYER).mail.flagUp;
-  // The drawn timber post box (note 119 step 11.8a) where the clutter art draws; it
-  // stands on its tile like a prop, sorted with the figures. Look only: the service
-  // tile and its collision are as before.
-  const looks = clutterLooks(farm);
-  const key = looks && mailboxLookKey(flagUp, looks);
-  if (key && farm.textures.exists(key)) {
-    // A soft shadow under the post, so it stands by the cottage and not like the bin
-    // (step 12.20; the picture's post is its middle, a pixel left of the tile's).
-    const shadow = propShadow(farm, x + ts / 2 - 1, y + ts - 1, 10);
-    farm.uiCamera.ignore(shadow);
-    farm.sprites.push(shadow);
-    const image = farm.add
-      .image(x + ts / 2, y + ts, key)
-      .setOrigin(0.5, 1)
-      .setDepth(tileDepth(spot.y, ts));
-    farm.uiCamera.ignore(image);
-    farm.sprites.push(image);
-    return;
-  }
+  if (putMailboxPicture(farm, spot.x, spot.y, flagUp)) return;
   const g = farm.wash;
   g.fillStyle(0x6f4a22, 1).fillRect(x + 7, y + 8, 2, ts - 8);
   g.fillStyle(0x3f6f9a, 1).fillRect(x + 3, y + 3, 10, 6);
@@ -1382,27 +1396,32 @@ export function drawCabins(farm: FarmScene): void {
   if (!isFarmMap(farm.mapId)) return;
   const ts = farm.map.tileSize;
   const g = farm.wash;
+  const pictured = new Set(cabinPictures(farm).map((p) => p.cabin));
   for (const c of farm.state.cabins?.cabins ?? []) {
-    const col = CABIN_COLOURS[c.style];
-    const r = cabinRect(c);
-    g.fillStyle(col.wall, 1).fillRect(r.x * ts, r.y * ts, r.w * ts, r.h * ts);
-    g.fillStyle(col.roof, 1).fillRect(r.x * ts, r.y * ts, r.w * ts, ts);
-    const d = cabinDoorTile(c);
-    g.fillStyle(0x3a2412, 1).fillRect(
-      d.x * ts + 3,
-      d.y * ts + 2,
-      ts - 6,
-      ts - 2,
-    );
-    const m = cabinMailboxTile(c);
-    const x = m.x * ts;
-    const y = m.y * ts;
-    g.fillStyle(0x6f4a22, 1).fillRect(x + 7, y + 8, 2, ts - 8);
-    g.fillStyle(0x3f6f9a, 1).fillRect(x + 3, y + 3, 10, 6);
     const mail =
       c.ownerKey !== null && farm.state.players.has(c.ownerKey)
         ? farm.state.players.get(c.ownerKey).mail.flagUp
         : false;
+    const m = cabinMailboxTile(c);
+    if (pictured.has(c)) {
+      if (putMailboxPicture(farm, m.x, m.y, mail)) continue;
+    } else {
+      const col = CABIN_COLOURS[c.style];
+      const r = cabinRect(c);
+      g.fillStyle(col.wall, 1).fillRect(r.x * ts, r.y * ts, r.w * ts, r.h * ts);
+      g.fillStyle(col.roof, 1).fillRect(r.x * ts, r.y * ts, r.w * ts, ts);
+      const d = cabinDoorTile(c);
+      g.fillStyle(0x3a2412, 1).fillRect(
+        d.x * ts + 3,
+        d.y * ts + 2,
+        ts - 6,
+        ts - 2,
+      );
+    }
+    const x = m.x * ts;
+    const y = m.y * ts;
+    g.fillStyle(0x6f4a22, 1).fillRect(x + 7, y + 8, 2, ts - 8);
+    g.fillStyle(0x3f6f9a, 1).fillRect(x + 3, y + 3, 10, 6);
     g.fillStyle(0xd8483a, 1);
     if (mail) g.fillRect(x + 12, y - 1, 2, 6).fillRect(x + 12, y - 1, 4, 2);
     else g.fillRect(x + 12, y + 5, 3, 2);
@@ -1506,11 +1525,33 @@ function putBuildingPicture(
   farm.canopies.add(image, image.height - ts, ts, { alone: true });
 }
 
+/**
+ * The guests' cabin pictures (note 137 F6e) by style, the cabin's own interior tier and
+ * season, each with its cabin; a cabin whose sheet is missing is left out and its
+ * placeholder block draws instead.
+ */
+export function cabinPictures(
+  farm: FarmScene,
+): (BuildingPicture & { cabin: Cabin })[] {
+  if (!isFarmMap(farm.mapId)) return [];
+  const season = dateOf(farm.state.day.clock.day).season;
+  if (!hasGlimpseArt(season)) return [];
+  const out: (BuildingPicture & { cabin: Cabin })[] = [];
+  for (const c of farm.state.cabins?.cabins ?? []) {
+    const tier = Math.max(0, Math.min(3, c.tier)) as 0 | 1 | 2 | 3;
+    const key = cabinLookKey(c.style, tier, season);
+    if (farm.textures.exists(key))
+      out.push({ key, site: c, size: cabinRect(c), cabin: c });
+  }
+  return out;
+}
+
 function drawFarmBuildingPictures(
   farm: FarmScene,
   put: (x: number, y: number, key: string) => Phaser.GameObjects.Image,
 ): void {
   for (const b of farmBuildingPictures(farm)) putBuildingPicture(farm, put, b);
+  for (const b of cabinPictures(farm)) putBuildingPicture(farm, put, b);
 }
 
 /** A coop or barn on the farm: a plain block, scaffolding while it is built (note 23). */

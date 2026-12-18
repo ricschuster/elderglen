@@ -389,6 +389,7 @@ import {
   drawBuild,
   drawFurnace,
   drawShrine,
+  cabinPictures,
   drawCabins,
   drawMailbox,
   glimpseArtOn,
@@ -3763,6 +3764,15 @@ export class FarmScene extends Phaser.Scene {
     else this.open(shipping ? "shipping" : "report", { report });
   }
 
+  /** Whether a cabin door's picture draws, so its tag hides under it (note 137 F6e). */
+  private cabinDrawn(id: string): boolean {
+    const owner = id.startsWith("cabin-") ? cabinOwnerOfId(id) : undefined;
+    return (
+      owner !== undefined &&
+      cabinPictures(this).some((p) => p.cabin.ownerKey === owner)
+    );
+  }
+
   /** The tag over a guest's cabin door or mailbox, with the occupant's name (note 110), or undefined for any other id. */
   private cabinLabel(id: string): string | undefined {
     const owner = cabinOwnerOfId(id);
@@ -3808,7 +3818,7 @@ export class FarmScene extends Phaser.Scene {
         text,
         rect,
         exit,
-        drawn: hasGlimpseArt("exit", e.id),
+        drawn: hasGlimpseArt("exit", e.id) || this.cabinDrawn(e.id),
       });
     }
     for (const s of this.map.services) {
@@ -3825,7 +3835,10 @@ export class FarmScene extends Phaser.Scene {
         text,
         rect,
         exit: isWayService(s.kind),
-        drawn: hasGlimpseArt("service", s.kind),
+        // A cabin's mailbox keeps its tag: it tells whose cabin it is (note 137 F6e).
+        drawn:
+          hasGlimpseArt("service", s.kind) &&
+          cabinOwnerOfId(s.id) === undefined,
       });
     }
     this.labelTags = [];
