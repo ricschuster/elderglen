@@ -364,7 +364,7 @@ export function placementProblem(
 }
 
 /** Clear the empty tilled soil under a footprint. Only called once the spot is free, so no crop is there. */
-function clearSoilUnder(g: GameState, r: Rect): void {
+export function clearSoilUnder(g: GameState, r: Rect): void {
   for (let y = r.y; y < r.y + r.h; y++)
     for (let x = r.x; x < r.x + r.w; x++) g.farm.clearEmpty(x, y);
 }

@@ -87,6 +87,21 @@ The owner asked for both on 2026-12-17; the first version had left them out.
 
 `debugHours` and `debugPlaces` in `src/core/debug.ts` hold the lists (unit tested).
 
+## Farm buildings (added 2026-12-18)
+
+The owner asked for it on 2026-12-18, to see each farm building without the carpenter. A row
+opens a list; every change is free and at once, and the map reloads when the menu closes.
+
+- **Coop and barn:** tier down or up, none to 3. **Stable and silo:** build or remove.
+- **Greenhouse:** repair only. It fills the first two hall rooms, since the Larder is what repairs
+  it; a new game or a stage gives the ruin back.
+- **Guest cabins:** add a log, stone or plank one, up to the cap, or remove the newest empty one.
+- A new building stands on its usual site, or on the nearest spot the placement rules allow (the
+  silo's spot is fixed). Nothing on the ground is cleared. A coop or barn does not shrink below
+  what its animals need.
+
+The rules are in `src/core/debug.ts` (unit tested).
+
 ## Console hooks
 
 `window.farmGive` and `window.farmDebug` stay, because the playtest scripts in

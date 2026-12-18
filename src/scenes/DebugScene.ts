@@ -2,7 +2,23 @@ import { fertilizerById } from "../core/fertilizer";
 import Phaser from "phaser";
 import type { GameState } from "../core/save";
 import type { Skill } from "../core/skills";
+import { footprintAt, siloSiteRect } from "../core/placement";
+import { siteOf, type Building } from "../core/animals";
 import {
+  CABIN_STYLES,
+  CABIN_STYLE_NAMES,
+  cabinRect,
+  freeCabins,
+} from "../core/cabins";
+import { farmTypeById, isFarmMap } from "../core/farmtypes";
+import { greenhouseRepaired } from "../core/greenhouse";
+import {
+  addCabin,
+  debugBuildingTier,
+  removeFreeCabin,
+  repairGreenhouse,
+  setBuildingTier,
+  setSilo,
   finishBuild,
   giveItem,
   giveMoney,
@@ -52,6 +68,10 @@ export class DebugScene extends Phaser.Scene {
   private places = false;
   private placeGroup: DebugPlace["group"] | undefined;
   private placeMap: DebugPlace | undefined;
+  /** The Farm buildings list is open (note 42). */
+  private buildings = false;
+  /** A farm building changed, so closing the menu reloads the map to draw it. */
+  private rebuilt = false;
 
   constructor() {
     super("debug");
@@ -69,6 +89,8 @@ export class DebugScene extends Phaser.Scene {
     this.places = false;
     this.placeGroup = undefined;
     this.placeMap = undefined;
+    this.buildings = false;
+    this.rebuilt = false;
   }
 
   create(): void {
@@ -94,6 +116,12 @@ export class DebugScene extends Phaser.Scene {
 
   /** Esc: leave the item picker, or close the menu from the top list. */
   private back(): void {
+    if (this.buildings) {
+      this.buildings = false;
+      this.menu.cursor = 0;
+      this.say("");
+      return;
+    }
     if (this.hours) {
       this.hours = false;
       this.menu.cursor = 0;
@@ -135,6 +163,10 @@ export class DebugScene extends Phaser.Scene {
       this.refresh();
       return;
     }
+    if (this.rebuilt) {
+      this.reloadFarm();
+      return;
+    }
     this.scene.stop();
     this.scene.resume("farm");
   }
@@ -158,7 +190,9 @@ export class DebugScene extends Phaser.Scene {
               ? this.stageRows()
               : this.picker
                 ? this.pickerRows()
-                : this.toolRows(),
+                : this.buildings
+                  ? this.buildingRows()
+                  : this.toolRows(),
     );
   }
 
@@ -374,6 +408,20 @@ export class DebugScene extends Phaser.Scene {
         ],
       },
       {
+        label: "Farm buildings",
+        detail: "coop, barn, stable, silo, greenhouse, cabins",
+        buttons: [
+          {
+            text: "Open",
+            run: () => {
+              this.buildings = true;
+              this.menu.cursor = 0;
+              this.say("");
+            },
+          },
+        ],
+      },
+      {
         label: "Energy",
         detail: `${Math.ceil(g.day.energy.current)}`,
         buttons: [
@@ -387,6 +435,109 @@ export class DebugScene extends Phaser.Scene {
         ],
       },
     ];
+  }
+
+  /** Farm buildings, up or down at once and free; the farm redraws when the menu closes. */
+  private buildingRows(): Row[] {
+    const g = this.state;
+    const did = (problem: string | undefined) => {
+      if (problem === undefined) this.rebuilt = true;
+      this.say(problem ?? "Done. It shows when you close the menu.");
+    };
+    const tiered = (label: string, b: Building, max: number): Row => {
+      const tier = debugBuildingTier(g, b);
+      const to = (text: string, t: number) => ({
+        text,
+        enabled: t >= 0 && t <= max,
+        run: () => did(setBuildingTier(g, b, t)),
+      });
+      return {
+        label,
+        detail: tier === 0 ? "not built" : max === 1 ? "built" : `tier ${tier}`,
+        buttons:
+          max === 1
+            ? [tier === 0 ? to("Build", 1) : to("Remove", 0)]
+            : [to("Tier -", tier - 1), to("Tier +", tier + 1)],
+      };
+    };
+    const silo = g.animals.silo;
+    const repaired = greenhouseRepaired(g);
+    const cabins = g.cabins?.cabins ?? [];
+    return [
+      tiered("Coop", "coop", 3),
+      tiered("Barn", "barn", 3),
+      tiered("Stable", "stable", 1),
+      {
+        label: "Silo",
+        detail: silo ? "built" : "not built",
+        buttons: [
+          {
+            text: silo ? "Remove" : "Build",
+            run: () => {
+              setSilo(g, !silo);
+              did(undefined);
+            },
+          },
+        ],
+      },
+      {
+        label: "Greenhouse",
+        detail: repaired
+          ? "repaired"
+          : "ruin; a repair fills the first two hall rooms",
+        buttons: [
+          {
+            text: "Repair",
+            enabled: !repaired,
+            run: () => did(repairGreenhouse(g)),
+          },
+        ],
+      },
+      {
+        label: "Guest cabins",
+        detail: `${cabins.length} on the farm`,
+        buttons: [
+          ...CABIN_STYLES.map((style) => ({
+            text: `+${CABIN_STYLE_NAMES[style]}`,
+            run: () => did(addCabin(g, style)),
+          })),
+          {
+            text: "Remove",
+            enabled: !!g.cabins && freeCabins(g.cabins).length > 0,
+            run: () =>
+              did(removeFreeCabin(g) ? undefined : "No empty cabin to remove."),
+          },
+        ],
+      },
+    ];
+  }
+
+  /** Reload the map in place, moving the player out of a building that now stands on them or is gone. */
+  private reloadFarm(): void {
+    const g = this.state;
+    const farm = this.farm();
+    const ts = farm.map.tileSize;
+    const x = Math.floor(farm.pos.x / ts);
+    const y = Math.floor(farm.pos.y / ts);
+    const home = farmTypeById(g.farmType).map;
+    for (const b of ["coop", "barn"] as const)
+      if (farm.mapId === b && debugBuildingTier(g, b) === 0) {
+        this.leaveFor({ map: home, entry: `from_${b}` });
+        return;
+      }
+    const under = (r: { x: number; y: number; w: number; h: number }) =>
+      x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
+    const rects = (["coop", "barn", "stable"] as const).flatMap((b) => {
+      const s = siteOf(g, b, farm.mapId);
+      return s && debugBuildingTier(g, b) > 0 ? [footprintAt(b, s.x, s.y)] : [];
+    });
+    const silo = g.animals.silo ? siloSiteRect(farm.mapId) : undefined;
+    if (silo) rects.push(silo);
+    for (const c of g.cabins?.cabins ?? []) rects.push(cabinRect(c));
+    const at = { map: farm.mapId, entry: farm.entryName };
+    this.leaveFor(
+      isFarmMap(farm.mapId) && rects.some(under) ? at : { ...at, x, y },
+    );
   }
 
   /** Whole hours, 6:00 to 1:00: the clock jumps there and the map reloads with you on the same tile. */

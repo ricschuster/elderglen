@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
+import { buyAnimal, isBuilt, siteOf } from "../src/core/animals";
+import { cabinRect, MAX_CABINS } from "../src/core/cabins";
+import { farmMapOf, farmTypeById, FARM_TYPES } from "../src/core/farmtypes";
+import { greenhouseRepaired } from "../src/core/greenhouse";
+import { doorAt, placementProblem } from "../src/core/placement";
 import {
+  addCabin,
+  debugBuildingTier,
+  removeFreeCabin,
+  repairGreenhouse,
+  setBuildingTier,
+  setSilo,
   finishBuild,
   giveItem,
   giveMoney,
@@ -112,5 +123,78 @@ describe("Go to and Time lists (note 42)", () => {
     expect(h[0]).toBe(6 * 60);
     expect(h.at(-1)).toBe(25 * 60);
     expect(h.every((m) => m % 60 === 0)).toBe(true);
+  });
+});
+
+describe("Farm buildings (note 42)", () => {
+  it("builds each building on every farm type, on a spot the rules allow", () => {
+    for (const t of FARM_TYPES)
+      for (const b of ["coop", "barn", "stable"] as const) {
+        const g = newGame();
+        g.farmType = t.id;
+        expect(setBuildingTier(g, b, 1)).toBeUndefined();
+        expect(isBuilt(g.animals, b)).toBe(true);
+        const s = siteOf(g, b, t.map)!;
+        expect(
+          placementProblem(g, farmMapOf(g), t.map, b, s.x, s.y),
+        ).toBeUndefined();
+      }
+  });
+
+  it("steps a coop up and down, and takes it away", () => {
+    const g = newGame();
+    expect(debugBuildingTier(g, "coop")).toBe(0);
+    for (const tier of [1, 2, 3, 2, 0]) {
+      expect(setBuildingTier(g, "coop", tier)).toBeUndefined();
+      expect(debugBuildingTier(g, "coop")).toBe(tier);
+    }
+    expect(g.animals.sites.coop).toBeUndefined();
+    expect(setBuildingTier(g, "coop", 4)).toBeDefined();
+  });
+
+  it("keeps a coop that has an animal in it", () => {
+    const g = newGame();
+    setBuildingTier(g, "coop", 1);
+    g.money = 100000;
+    expect(buyAnimal(g, "chicken", "Pip")).toBeTruthy();
+    expect(setBuildingTier(g, "coop", 0)).toMatch(/animals/);
+    expect(debugBuildingTier(g, "coop")).toBe(1);
+  });
+
+  it("builds and removes the silo, and repairs the greenhouse", () => {
+    const g = newGame();
+    setSilo(g, true);
+    expect(g.animals.silo).toBe(true);
+    setSilo(g, false);
+    expect(g.animals.silo).toBe(false);
+    expect(repairGreenhouse(g)).toBeUndefined();
+    expect(greenhouseRepaired(g)).toBe(true);
+  });
+
+  it("never stands a cabin in front of the coop door", () => {
+    const g = newGame();
+    setBuildingTier(g, "coop", 1);
+    for (let i = 0; i < MAX_CABINS; i++) addCabin(g, "log");
+    const s = siteOf(g, "coop", farmTypeById(g.farmType).map)!;
+    const door = doorAt("coop", s.x, s.y);
+    for (const c of g.cabins!.cabins.map((c) => cabinRect(c)))
+      expect(
+        door.x >= c.x &&
+          door.x < c.x + c.w &&
+          door.y + 1 >= c.y &&
+          door.y + 1 < c.y + c.h,
+      ).toBe(false);
+  });
+
+  it("adds cabins up to the cap for free, and removes empty ones", () => {
+    const g = newGame();
+    const money = g.money;
+    expect(removeFreeCabin(g)).toBe(false);
+    for (let i = 0; i < MAX_CABINS; i++)
+      expect(addCabin(g, "log")).toBeUndefined();
+    expect(addCabin(g, "stone")).toBeDefined();
+    expect(g.money).toBe(money);
+    expect(removeFreeCabin(g)).toBe(true);
+    expect(g.cabins!.cabins).toHaveLength(MAX_CABINS - 1);
   });
 });

@@ -1,8 +1,36 @@
+import {
+  BUILDINGS,
+  SPECIES,
+  animalsIn,
+  isBuilt,
+  siteOf,
+  tierOf,
+  type Building,
+} from "./animals";
+import {
+  CABIN_PRICE,
+  buyCabin,
+  cabinRect,
+  demolishCabin,
+  freeCabins,
+  newCabinBook,
+  type CabinStyle,
+} from "./cabins";
+import { cabinBlockers } from "./cabinmove";
 import { stockCellar } from "./cask";
+import { farmMapOf, farmTypeById } from "./farmtypes";
+import { newHorse } from "./horse";
 import { MAX_HOUSE_TIER } from "./house";
 import { itemById } from "./items";
+import {
+  buildingRects,
+  clearSoilUnder,
+  footprintAt,
+  placementBlockers,
+} from "./placement";
 import type { GameState } from "./save";
 import type { Skill } from "./skills";
+import { applyStatePatch } from "./statepatch";
 import type { Weather } from "./weather";
 
 /**
@@ -52,6 +80,146 @@ export function finishBuild(g: GameState): boolean {
   g.houseTier = g.houseBuild.tier;
   stockCellar(g);
   g.houseBuild = undefined;
+  return true;
+}
+
+/** The free tile nearest to `from` on the farm, or undefined when `free` says no everywhere. */
+function nearestTile(
+  g: GameState,
+  from: { x: number; y: number },
+  free: (x: number, y: number) => boolean,
+): { x: number; y: number } | undefined {
+  const map = farmMapOf(g);
+  const tiles: { x: number; y: number; d: number }[] = [];
+  for (let y = 0; y < map.height; y++)
+    for (let x = 0; x < map.width; x++)
+      tiles.push({ x, y, d: (x - from.x) ** 2 + (y - from.y) ** 2 });
+  tiles.sort((a, b) => a.d - b.d);
+  return tiles.find((t) => free(t.x, t.y));
+}
+
+/** The tier of a coop, barn or stable, 0 when it is not built. */
+export function debugBuildingTier(g: GameState, b: Building): number {
+  return isBuilt(g.animals, b) ? tierOf(g.animals, b) : 0;
+}
+
+/**
+ * Set a coop, barn or stable to a tier at once and free, 0 for none (note 42). A new one stands on its
+ * usual site, or the nearest free spot by the placement rules. Returns why not, or undefined when done.
+ */
+export function setBuildingTier(
+  g: GameState,
+  b: Building,
+  tier: number,
+): string | undefined {
+  const a = g.animals;
+  const { noun, maxTier, capacities } = BUILDINGS[b];
+  if (tier < 0 || tier > maxTier) return `The ${noun} has no tier ${tier}.`;
+  const living = animalsIn(g, b);
+  if (
+    living.length > (tier === 0 ? 0 : capacities[tier - 1]!) ||
+    living.some((x) => SPECIES[x.species].tier > tier)
+  )
+    return `The ${noun} has animals that need this tier. Sell them first.`;
+  if (b === "coop" && a.incubator && tier < tierOf(a, b))
+    return "There is an egg in the incubator. Wait for it to hatch.";
+  const ordered = a.build?.building === b;
+  if (tier > 0 && !isBuilt(a, b) && !ordered) {
+    const map = farmMapOf(g);
+    const mapId = farmTypeById(g.farmType).map;
+    const cabins = (g.cabins?.cabins ?? []).map((c) => cabinRect(c));
+    const usual = siteOf(g, b, mapId);
+    const spot =
+      usual &&
+      nearestTile(g, usual, (x, y) => {
+        const f = footprintAt(b, x, y);
+        return (
+          !cabins.some(
+            (c) =>
+              f.x < c.x + c.w &&
+              c.x < f.x + f.w &&
+              f.y < c.y + c.h &&
+              c.y < f.y + f.h,
+          ) && placementBlockers(g, map, mapId, b, x, y).length === 0
+        );
+      });
+    if (!spot) return `There is no free spot for a ${noun}. Clear some ground.`;
+    a.sites[b] = { x: spot.x, y: spot.y };
+    clearSoilUnder(g, footprintAt(b, spot.x, spot.y));
+  }
+  if (ordered) a.build = undefined;
+  if (b === "coop") {
+    a.coopBuilt = tier > 0;
+    a.tier = Math.max(1, tier);
+    if (tier === 0) a.heaters.coop = false;
+  } else if (b === "barn") {
+    a.barnBuilt = tier > 0;
+    a.barnTier = Math.max(1, tier);
+    if (tier === 0) a.heaters.barn = false;
+  } else {
+    a.stableBuilt = tier > 0;
+    if (tier === 0) {
+      a.horse = newHorse();
+      a.mounted = false;
+    }
+  }
+  if (tier === 0) delete a.sites[b];
+  return undefined;
+}
+
+/** Put the silo up on its fixed spot, or take it down with its hay. */
+export function setSilo(g: GameState, built: boolean): void {
+  g.animals.silo = built;
+  g.animals.siloDays = 0;
+  if (!built) g.animals.hay = 0;
+}
+
+/** Repair the greenhouse by filling the Larder, and the room before it that opens it. Returns why not, or undefined. */
+export function repairGreenhouse(g: GameState): string | undefined {
+  return applyStatePatch(g, { hallRooms: ["foragers-shelf", "larder"] })
+    .problems[0];
+}
+
+/** Stand a free cabin of a style at the free spot nearest the coop's usual site. Returns why not, or undefined. */
+export function addCabin(g: GameState, style: CabinStyle): string | undefined {
+  const map = farmMapOf(g);
+  const mapId = farmTypeById(g.farmType).map;
+  // Two clear tiles around every building and cabin, so no door is shut in.
+  const taken = [
+    ...buildingRects(g, mapId),
+    ...(g.cabins?.cabins ?? []).map((c) => cabinRect(c)),
+  ];
+  type Box = ReturnType<typeof cabinRect>;
+  const near = (a: Box, b: Box) =>
+    a.x < b.x + b.w + 2 &&
+    b.x < a.x + a.w + 2 &&
+    a.y < b.y + b.h + 2 &&
+    b.y < a.y + a.h + 2;
+  const spot = nearestTile(
+    g,
+    siteOf(g, "coop", mapId) ?? { x: 0, y: 0 },
+    (x, y) =>
+      !taken.some((r) => near(r, cabinRect({ x, y }))) &&
+      cabinBlockers(g, map, mapId, -1, x, y).length === 0,
+  );
+  if (!spot) return "There is no free spot for a cabin. Clear some ground.";
+  const book = g.cabins ?? newCabinBook("converted");
+  const site = { x: spot.x, y: spot.y };
+  const r = buyCabin(book, CABIN_PRICE, site, () => false, style);
+  if (!r.ok)
+    return r.reason === "cap"
+      ? "The farm has all the cabins it can hold."
+      : "The cabin will not go there.";
+  g.cabins = r.book;
+  clearSoilUnder(g, cabinRect(site));
+  return undefined;
+}
+
+/** Take down the newest cabin nobody lives in. False if there is none. */
+export function removeFreeCabin(g: GameState): boolean {
+  const last = g.cabins && freeCabins(g.cabins).at(-1);
+  if (!g.cabins || !last) return false;
+  g.cabins = demolishCabin(g.cabins, last.id)?.book ?? g.cabins;
   return true;
 }
 
