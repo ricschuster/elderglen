@@ -1348,3 +1348,26 @@ with its stable. Look only, never sampled (ADR 0002).
   `art-source/build/review/f5g-cabin-plank-3x.png` and `f5g-cabin-plank-winter-3x.png`
   (`python3 objects/coop-review.py f5g --cabin-plank`: the log and stone cabins, the base barn and
   the plank cabin at tier 0, 1 and 2, a human and a Brimmer either side of the tier 0 cabin).
+- **F5i (2026-12-18): plank cabin shape pass (Opus).** (No F5h here: that is the log cabin's round.)
+  `art-source/objects/cabin-plank-shape-pass.py` reads the six F5g pictures at 930e5590 with
+  `git show` (a rerun never applies an edit twice; no file in `build/` needed), redraws the base
+  once, carries it to every tier and writes the six `cabin-plank*.png`; the PNGs are now the source
+  and `cabin-plank-seed.py` is frozen. Fixed, worst first: (1) the **ridge** is no longer a straight
+  line: the light wraps over the top and ends in a broken edge on the shaded slope; (2) the **turf**
+  is broad calm masses with six large unequal clumps of longer grass, some of it bending over the
+  verge and the eaves, the shaded slope has its own lighter swell behind the chimney in place of the
+  near black corner, and the flowers stand in two groups; (3) the **sod** is a thin uneven line of
+  dark earth with a few roots and pebbles, clear of the lit oak verge; (4) the **boards** have
+  unequal widths, dark oak joints and their own tones, butt joints in the gable, three knots where
+  the wash is thin and an uneven worn foot; the cover strips are gone; (5) the **chimney** and the
+  **plinth** take the log cabin's rounded hand set stones, the chimney's right side in shade; (6) the
+  **hood's shadow** on the pale wall is one soft wedge beside the post. **Winter** is one soft cap
+  whose edge swells and thins over a little dull turf, the ridge soft there too, and it takes every
+  summer change where the seed's winter matched its summer. Size, anchor, footprint, silhouette,
+  door, step, window, bargeboard, hood, parts and palette unchanged, and every tier still matches
+  the base outside the parts and their shadows (asserted). Hand lists only: no dither, noise or
+  generated streaks. Left for the review: the lower board wall still has few joints at 1x, as
+  door and window cover most of it; the lit turf is near the ground's green in value; the stones
+  are the log cabin's own lists, so the two cabins share them. Review images:
+  `art-source/build/review/f5i-cabin-plank-3x.png`, `f5i-cabin-plank-winter-3x.png`
+  (`python3 objects/coop-review.py f5i --cabin-plank`) and `f5i-before-after.png`.

@@ -18,8 +18,8 @@ Outside the parts' boxes every tier has the base's pixels (asserted).
 
 Run from art-source/:
     python3 objects/cabin-plank-seed.py
-Structure pass only: masses, materials, ramps, values. It is frozen after the next shape pass: the
-PNGs are then the source and this script refuses to write over them unless --force.
+Structure pass only: masses, materials, ramps, values. It is frozen since the F5i shape pass
+(cabin-plank-shape-pass.py): the PNGs are the source and this script refuses to write over them unless --force.
 Hand lists only: no dither, noise or generated streaks.
 """
 import importlib.util
@@ -32,7 +32,7 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FROZEN = False
+FROZEN = True                                       # since the F5i shape pass
 TIERS = ("", "-t1", "-t2")
 for _t in TIERS:
     for _s in ("", "-winter"):
