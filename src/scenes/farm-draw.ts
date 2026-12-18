@@ -24,6 +24,7 @@ import {
   barnLookKey,
   coopLookKey,
   siloLookKey,
+  siteLookKey,
   stableLookKey,
   type BarnTier,
   type CoopTier,
@@ -1448,7 +1449,7 @@ export function drawRequestMark(farm: FarmScene): void {
     .fillRect(x + 7, y + 9, 3, 3);
 }
 
-/** True when a picture draws the built building at `site`, so no placeholder block does. */
+/** True when a picture draws the building or its site at `site`, so no placeholder block does. */
 function pictured(farm: FarmScene, site: { x: number; y: number }): boolean {
   return farmBuildingPictures(farm).some(
     (b) => b.site.x === site.x && b.site.y === site.y,
@@ -1500,6 +1501,27 @@ function farmBuildingPictures(farm: FarmScene): BuildingPicture[] {
     );
   }
   if (a.silo) add(siloLookKey(season), siloSite(farm.mapId), SILO_FOOTPRINT);
+  // The building sites (ruling 10): the carpenter's frame while the building is under way.
+  if (!a.coopBuilt && a.build?.building === "coop")
+    add(
+      siteLookKey("coop", season),
+      coopSite(farm.state, farm.mapId),
+      COOP_FOOTPRINT,
+    );
+  if (!a.barnBuilt && a.build?.building === "barn")
+    add(
+      siteLookKey("barn", season),
+      barnSite(farm.state, farm.mapId),
+      BARN_FOOTPRINT,
+    );
+  if (!a.stableBuilt && a.build?.building === "stable")
+    add(
+      siteLookKey("stable", season),
+      siteOf(farm.state, "stable", farm.mapId),
+      STABLE_FOOTPRINT,
+    );
+  if (!a.silo && a.siloDays > 0)
+    add(siteLookKey("silo", season), siloSite(farm.mapId), SILO_FOOTPRINT);
   if (a.stableBuilt)
     add(
       stableLookKey(season),
@@ -1565,7 +1587,7 @@ export function drawFarmBuilding(
   roof: number,
 ): void {
   if (!site || (!built && !building)) return;
-  if (built && pictured(farm, site)) return;
+  if (pictured(farm, site)) return;
   const ts = farm.map.tileSize;
   const x = site.x * ts;
   const y = site.y * ts;
@@ -1695,7 +1717,7 @@ export function drawSilo(farm: FarmScene): void {
   const site = siloSite(farm.mapId);
   const a = farm.state.animals;
   if (!site || (!a.silo && a.siloDays <= 0)) return;
-  if (a.silo && pictured(farm, site)) return;
+  if (pictured(farm, site)) return;
   const ts = farm.map.tileSize;
   const x = site.x * ts;
   const y = site.y * ts;
