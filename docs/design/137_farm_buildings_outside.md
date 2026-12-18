@@ -1325,3 +1325,26 @@ with its stable. Look only, never sampled (ADR 0002).
 - **F5 stone cabin owner's look (2026-12-18):** "Approved with small touch-up." The touch-up: the
   moss on the shaded slope, a solid green blob, is a thin broken trail of five pixels (`MOSS` in
   `cabin-stone-hand.py`; summer only, nothing else changed). The plank cabin is next.
+- **F5g (2026-12-18): plank cabin seed (Opus).** `art-source/objects/cabin-plank-seed.py` reads the
+  six approved log cabin pictures at 0de87c1a with `git show` and writes `objects/cabin-plank.png`,
+  `cabin-plank-t1.png` and `cabin-plank-t2.png`, the three `-winter` pictures and
+  `cabin-plank-spec.json` (the log cabin's numbers). Kept from the log cabin: door, lintel, step,
+  window, carved bargeboard and pendant, loft window, flower boxes, and the porch hood through the
+  F5h hood function, its tone unchanged. Redrawn: **walls** of limewashed boards in the barn's warm
+  off-white, upright and unequal in width with thin cover strips and a bare oak joint, the wash worn
+  to the oak near the foot; plain oak corner posts, a tie beam and a sill beam; three wide level
+  boards in the gable. A low **fieldstone plinth** and a **fieldstone chimney** of unequal stones. A
+  **turf roof**: an oak verge log, a dark line and a brown edge of sod, then grass in three broad
+  greens deeper than the ground, lit on the left slope, with eight tufts and five small flowers.
+  **Silhouette:** the same 64 by 100, anchor, footprint and parts; the turf's back edge is soft and
+  up to 2 px fuller (58 px added), and the corners are a plain edge where the log ends were ragged
+  (14 px removed). The hood's shadow stops at the barn's violet on the pale boards; window, loft
+  window and sill keep their tones. Winter: snow on roof, chimney, hood, plinth ledge, lintel and
+  sills, with the sod and some dry straw brown turf showing at the verge. The script checks that
+  every tier keeps the base's pixels outside the parts' boxes, and its silhouette. Structure pass
+  only; the next shape pass follows (the ridge is a hard line between the lit and the shaded green;
+  the tufts are small and alike; sod and oak verge merge into one brown band at 1x; the cover strips
+  are near even over the window; some plinth and chimney stones are squared). Review images:
+  `art-source/build/review/f5g-cabin-plank-3x.png` and `f5g-cabin-plank-winter-3x.png`
+  (`python3 objects/coop-review.py f5g --cabin-plank`: the log and stone cabins, the base barn and
+  the plank cabin at tier 0, 1 and 2, a human and a Brimmer either side of the tier 0 cabin).

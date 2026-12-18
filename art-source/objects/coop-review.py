@@ -35,6 +35,9 @@ side, a human and a Brimmer by the tier 0 cabin; writes build/review/{prefix}-ca
 With --cabin-stone (note 137 F5c): the approved log cabin at tier 0, the silo, the base barn and the
 stone cabin at tier 0, 1 and 2, the people by the tier 0 stone cabin; writes
 build/review/{prefix}-cabin-stone-3x.png and -winter-3x.png.
+With --cabin-plank (note 137 F5g): the approved log and stone cabins at tier 0, the base barn and
+the plank cabin at tier 0, 1 and 2, the people by the tier 0 plank cabin; writes
+build/review/{prefix}-cabin-plank-3x.png and -winter-3x.png.
 """
 import os
 import re
@@ -250,7 +253,8 @@ def greenhouse_scene(winter):
 
 # what stands left of each cabin style, for comparison: (picture, gap to the next)
 CABIN_SIDE = {"log": (("cottage", 14), ("barn", 28)),
-              "stone": (("cabin-log", 16), ("silo", 16), ("barn", 28))}
+              "stone": (("cabin-log", 16), ("silo", 16), ("barn", 28)),
+              "plank": (("cabin-log", 16), ("cabin-stone", 16), ("barn", 28))}
 
 
 def cabin_scene(winter, style="log"):
@@ -318,7 +322,8 @@ TIERS = 2 if "--tiers3" in sys.argv else (1 if "--tiers" in sys.argv else 0)
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 PREFIX = ARGS[0] if ARGS else "f1a"
 STEM = ("coop", "coop-big", "coop-deluxe")[TIERS]
-for flag, style, stem in (("--cabin", "log", "cabin"), ("--cabin-stone", "stone", "cabin-stone")):
+for flag, style, stem in (("--cabin", "log", "cabin"), ("--cabin-stone", "stone", "cabin-stone"),
+                          ("--cabin-plank", "plank", "cabin-plank")):
     if flag in sys.argv:
         for winter, name in ((False, f"{PREFIX}-{stem}-3x.png"), (True, f"{PREFIX}-{stem}-winter-3x.png")):
             cabin_scene(winter, style).save(os.path.join(OUT, name))
