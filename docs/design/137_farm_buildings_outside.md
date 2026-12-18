@@ -125,10 +125,30 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
    **Summer and winter only,** as the other farm buildings: one picture for spring to autumn and
    a snow one, for the ruin and the repaired house (4 pictures). Considered: four seasons each
    (vines turning in autumn); Stardew's seasons not checked.
+9. **The guest cabins, 2026-12-18.** Each is 4 by 3 tiles, door on the 2nd tile, the mailbox (note
+   110) a separate piece below the right end.
+   - **Gable end front (Stardew, checked in the F0 cabin screenshots),** the door under it, a
+     chimney at the side. Considered: the long side to the front as a small cottage; a shape per
+     style.
+   - **Own valley materials:** log is oak logs under thatch; stone is fieldstone under oak shingle,
+     as the silo; plank is limewashed boards under a turf roof. Considered: our version of
+     Stardew's mix (log with a red-brown roof, dark stone with a brown one, pale yellow boards with
+     a green one and round windows, checked in the same screenshots); one thatch roof for all.
+   - **One base picture per style, upgrades add parts.** Considered: a picture per tier (Stardew,
+     saved Cabin page); no change outside.
+   - Claude's detail, open to change at the owner's look: tier 1 adds a small porch hood on posts,
+     tier 2 a loft window in the gable and flower boxes, tier 3 (the cellar) nothing. Every part
+     stays inside the footprint, so the tile in front of the door stays free.
+   - Summer and winter only, as the other farm buildings.
+10. **The building site is an oak timber frame, 2026-12-18,** with a stack of planks and a sawhorse,
+    sized to each footprint: coop 6 by 3, barn 7 by 4, stable 4 by 2, silo 3 by 3. Cabins are built
+    at once and need none. Considered: nothing drawn (Stardew, seen once for a silo in an edited
+    save); a staked plot with string.
 
 ## Open
 
-- None for the design. F3 silo and stable and F4 greenhouse approved 2026-12-18; F5 is next.
+- None for the design. F3 silo and stable and F4 greenhouse approved 2026-12-18; F5 (cabins and building site)
+  is settled in rulings 9 and 10 and not yet drawn.
 
 ## Done: F0 references (2026-12-17d)
 
