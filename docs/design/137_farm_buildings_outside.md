@@ -147,8 +147,9 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
 
 ## Open
 
-- None for the design. F3 silo and stable and F4 greenhouse approved 2026-12-18; F5 (cabins and building site)
-  is settled in rulings 9 and 10 and not yet drawn.
+- None for the design. F3 silo and stable and F4 greenhouse approved 2026-12-18, and the F5
+  log cabin the same day; the stone and plank cabins and the building site are settled in rulings 9
+  and 10 and not yet drawn.
 
 ## Done: F0 references (2026-12-17d)
 
@@ -1229,3 +1230,5 @@ with its stable. Look only, never sampled (ADR 0002).
   unchanged; no dither, noise or generated streaks. Review images:
   `art-source/build/review/f5-cabin-log-look-3x.png` (summer over winter), `f5h-before-after.png`,
   `f5h-cabin-3x.png` and `f5h-cabin-winter-3x.png` (`python3 objects/coop-review.py f5h --cabin`).
+- **F5 log cabin owner's look (2026-12-18):** "Approved." As drawn in F5h, the porch hood, loft
+  window and flower boxes included. The stone cabin is next, on this shape, door, hood and parts.
