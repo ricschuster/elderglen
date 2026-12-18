@@ -127,22 +127,14 @@ export function setBuildingTier(
   if (tier > 0 && !isBuilt(a, b) && !ordered) {
     const map = farmMapOf(g);
     const mapId = farmTypeById(g.farmType).map;
-    const cabins = (g.cabins?.cabins ?? []).map((c) => cabinRect(c));
     const usual = siteOf(g, b, mapId);
     const spot =
       usual &&
-      nearestTile(g, usual, (x, y) => {
-        const f = footprintAt(b, x, y);
-        return (
-          !cabins.some(
-            (c) =>
-              f.x < c.x + c.w &&
-              c.x < f.x + f.w &&
-              f.y < c.y + c.h &&
-              c.y < f.y + f.h,
-          ) && placementBlockers(g, map, mapId, b, x, y).length === 0
-        );
-      });
+      nearestTile(
+        g,
+        usual,
+        (x, y) => placementBlockers(g, map, mapId, b, x, y).length === 0,
+      );
     if (!spot) return `There is no free spot for a ${noun}. Clear some ground.`;
     a.sites[b] = { x: spot.x, y: spot.y };
     clearSoilUnder(g, footprintAt(b, spot.x, spot.y));

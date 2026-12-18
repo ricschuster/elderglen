@@ -14,6 +14,7 @@ import {
   buildingProblem,
   type Building,
 } from "./animals";
+import { cabinDoorTile, cabinMailboxTile, cabinRect } from "./cabins";
 import {
   GREENHOUSE_FOOTPRINT,
   greenhouseRepaired,
@@ -195,6 +196,42 @@ export function buildingRects(g: GameState, mapId: string): Rect[] {
   return out;
 }
 
+/** The building whose door (or the stable's waiting spot) opens onto a tile, in words, or undefined. */
+export function buildingFrontAt(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+  except?: Placeable,
+): string | undefined {
+  for (const b of PLACEABLES) {
+    if (b === except) continue;
+    const r = placedFootprint(g, b, mapId);
+    if (!r) continue;
+    const d = doorAt(b, r.x, r.y);
+    if (x === d.x && y === d.y + 1) return `the door of your ${NAME[b]}`;
+  }
+  return undefined;
+}
+
+/** The cabin on a farm tile, or the cabin whose door or mailbox needs it, in words, or undefined (note 110). */
+export function cabinAt(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+): string | undefined {
+  if (!hasSites(mapId)) return undefined;
+  for (const c of g.cabins?.cabins ?? []) {
+    if (inRect(cabinRect(c), x, y)) return "a cabin";
+    const d = cabinDoorTile(c);
+    const m = cabinMailboxTile(c);
+    if ((x === d.x && y === d.y + 1) || (x === m.x && y === m.y))
+      return "a cabin's door or mailbox";
+  }
+  return undefined;
+}
+
 /**
  * Every tile that stops `b` with its top left on (x, y), each with a reason.
  * Empty means the spot is free. The tile in front of the door counts too, so a
@@ -225,11 +262,11 @@ export function placementBlockers(
     const near = reserved.get(tileKey(tx, ty));
     if (near) return `too close to ${near}`;
     for (const { o, r } of others) {
-      if (!r) continue;
-      if (inRect(r, tx, ty)) return `your ${NAME[o]}`;
-      const d = doorAt(o, r.x, r.y);
-      if (tx === d.x && ty === d.y + 1) return `the door of your ${NAME[o]}`;
+      if (r && inRect(r, tx, ty)) return `your ${NAME[o]}`;
     }
+    const kept =
+      buildingFrontAt(g, mapId, tx, ty, b) ?? cabinAt(g, mapId, tx, ty);
+    if (kept) return kept;
     if (siloRect && inRect(siloRect, tx, ty)) return "the silo's spot";
     if (ponds.some((r) => inRect(r, tx, ty))) return "a fish pond";
     if (g.chests.at(mapId, tx, ty)) return "a chest";
