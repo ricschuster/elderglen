@@ -1571,3 +1571,16 @@ with its stable. Look only, never sampled (ADR 0002).
   `art-source/build/review/f6d-stable.png`, `f6d-stable-winter.png`. Probed in the browser: the
   horse tile does not block, the back row and post do, the tile in front is free and aims at the
   horse. Test: `tests/horse.test.ts`.
+- F6e (guest cabins, in game): `cabinPictures(farm)` in `src/scenes/farm-draw.ts` gives each cabin
+  its `cabinLookKey(style, tier, season)` picture (tier is the cabin's own interior `Cabin.tier`,
+  3 draws the tier 2 picture, a cabin being upgraded keeps its current picture). They draw in the
+  same pass as the other building pictures (`drawFarmBuildingPictures`), so they sort by the
+  footprint's bottom row and fade behind the roof (fade row 84). A cabin whose sheet is missing
+  ("Glimpse art off", other seasons, unloaded texture) keeps the coloured block. The mailbox post
+  of each cabin uses the farm mailbox picture and prop shadow (`putMailboxPicture`, shared with
+  `drawMailbox`) with the flag from the occupant's mail; otherwise the placeholder post. Name tags:
+  the cabin DOOR tag hides under its picture (`FarmScene.cabinDrawn`, by the `cabin-` exit id, so
+  no per-cabin entry in `GLIMPSE_ART`); the cabin MAILBOX tag stays so players can tell whose cabin
+  it is. Review images (3x, log, stone and plank at tier 0 and tier 2):
+  `art-source/build/review/f6e-cabins.png`, `f6e-cabins-winter.png` (the player stands behind the
+  middle cabin in the top shot, which shows the fade).
