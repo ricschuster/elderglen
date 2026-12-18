@@ -676,3 +676,32 @@ with its stable. Look only, never sampled (ADR 0002).
   against the blanket. Review images: `build/review/f2Db-barn-deluxe-3x.png`, `-winter-3x.png`,
   `-open-3x.png` and `-open-winter-3x.png` (`python3 objects/coop-review.py f2Db
   --barn-deluxe`, with `--open`).
+
+- **F2Dr (2026-12-17): deluxe barn review and fixes (Opus).** A fresh reviewer ranked the F2Db
+  misses: (1) the stone end wall read as pale tiles: the dressed stone was flat faces of stone 4
+  (the palest step) with a shade column and row, lighter than the cottage chimney and plinth it
+  should match and the brightest patch on the front after the limewash, (2) the rubble, in faces
+  of stone 2 beside joints of 1, read as joint coloured gaps between the quoins and the jamb,
+  not as stones, (3) in winter the drift (rows 114 to 116) sat on the wall stones above the
+  plinth and read as a floating band, flecks sat on the joint rows (x 7 and 13 at row 95, the
+  right base block at row 116), and the left bay had lost the plinth's top and foot snow that
+  the right bay keeps, (4) the vane's barbed head and square tail were the same size and read as
+  a wrench or a bone, (5) the cupola's cap had no cast shadow, so the snow cap read only by its
+  outline against the blanket. `art-source/objects/barn-deluxe-review-fix.py` reads the F2Db
+  pictures at commit f9299c7a with `git show` (so a rerun is repeatable) and writes the four
+  PNGs. Fixed 1 to 5: every wall stone reshaded in the cottage chimney's way on the F2Db stone
+  grid and joints: dressed stone a lit top row of 4, a body of 3, a shade column and foot row of
+  2, the quoins with a lit left arris of 4 on the corner; rubble a lit top of 3, a body of 2 and
+  a dark foot corner of 1, a step under the dressed work, so the bay now reads as the
+  chimney's stone; the winter wall rebuilt from the fixed summer with only ledge snow (the
+  lintel cap, the hat's crown) and the plinth's top and foot snow from the big barn's winter;
+  the vane an arrow (a longer head pointing west, a tail plate with a swallowtail notch and a lit
+  middle, the spindle and ball on the cupola's axis); a 2 px cast shadow from the cap's right
+  hip onto the roof. Size, anchor, palette, the people door, the gate rect, the roof and the
+  cross gable unchanged; the open pictures take every changed pixel of the closed ones, so they
+  share everything but the gate. Left for the hand round: the rubble strips stay 3 to 5 px
+  wide (the wall is 13 px left of the door) and the right jamb still has no long and short; the
+  winter cap's left hip merges with the ridge snow at rows 7 and 8; the vane is one dark row at
+  1x; the winter's outline warnings (39 on transparency) are the big barn's plinth and roof snow.
+  Review images: `build/review/f2Dr-barn-deluxe-3x.png`, `-winter-3x.png`, `-open-3x.png` and
+  `-open-winter-3x.png` (`python3 objects/coop-review.py f2Dr --barn-deluxe`, with `--open`).
