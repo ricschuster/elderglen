@@ -320,9 +320,28 @@ BUILDINGS = [
 WHEEL = [(f"mill-wheel-spring-{k}", f"objects/mill-wheel-{k}.png", (32, 79)) for k in range(8)]
 # The greenhouse (step 11.1): the day 1 ruin and the house the Larder reward repairs.
 GREENHOUSE = [
-    ("building-greenhouse-ruin-spring", "objects/greenhouse-ruin.png", (48, 75)),
-    ("building-greenhouse-spring", "objects/greenhouse.png", (48, 75)),
+    # Note 137 F4: the v2 glass house, 96 by 112 (6 by 4 tiles), anchored at its bottom centre.
+    ("building-greenhouse-ruin-spring", "objects/greenhouse-v2-ruin.png", (48, 111)),
+    ("building-greenhouse-spring", "objects/greenhouse-v2.png", (48, 111)),
 ]
+# The farm buildings (note 137 F6a): one picture each, a `-winter` sibling by source(); the
+# `-open` pictures are their own sources. Keys are built by src/core/farmbuildinglooks.ts.
+_COOP = ["", "-big", "-deluxe"]
+_BARN = ["", "-big", "-deluxe"]
+FARM_BUILDINGS = (
+    [(f"building-coop{t}{o}-spring", f"objects/coop{t}{o}.png", (48, 99))
+     for t in _COOP for o in ("", "-open")]
+    + [(f"building-barn{t}{o}-spring", f"objects/barn{t}{o}.png", (56, 127))
+       for t in _BARN for o in ("", "-open")]
+    + [("building-silo-spring", "objects/silo.png", (24, 123)),
+       ("building-stable-spring", "objects/stable.png", (32, 69))]
+    + [(f"building-cabin-{k}{t}-spring", f"objects/cabin-{k}{t}.png", (32, 99))
+       for k in ("log", "stone", "plank") for t in ("", "-t1", "-t2")]
+    + [("site-coop-spring", "objects/site-coop.png", (48, 75)),
+       ("site-barn-spring", "objects/site-barn.png", (56, 103)),
+       ("site-stable-spring", "objects/site-stable.png", (32, 59)),
+       ("site-silo-spring", "objects/site-silo.png", (24, 95))]
+)
 # Field clutter (note 119 step 10.6): small stones, boulders (look only, a stone rock all
 # the same) and weeds, each anchored at its bottom centre; the painter picks one per tile.
 CLUTTER = [
@@ -1118,6 +1137,7 @@ def export(pal):
     objects("objects", "tea-bush-spring", tea, pal)
     objects("buildings", "buildings-spring", BUILDINGS, pal)
     objects("buildings", "greenhouse-spring", GREENHOUSE, pal)
+    objects("buildings", "farm-buildings-spring", FARM_BUILDINGS, pal)
     objects("buildings", "mill-wheel-spring", WHEEL, pal)
     clutter = []
     for key, src in CLUTTER:
