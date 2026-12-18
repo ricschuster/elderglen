@@ -911,3 +911,28 @@ with its stable. Look only, never sampled (ADR 0002).
   eave, the post pads, a drift on the plinth ledge, ice in the trough, snow blown in at the front
   corners. Review images: `art-source/build/review/f3tb-stable-3x.png` and
   `f3tb-stable-winter-3x.png`.
+- **F3tr (2026-12-18): stable review and fixes (Opus).** A fresh reviewer ranked the F3tb
+  misses beside the cottage, the base barn and the silo: (1) the winter cap was thin and read as
+  stripes, the ligger and the skirt as dashes over a bare thatch band and a dashed snow lip on the
+  eave, (2) the summer roof's tufts and streaks made crumbs at 1x, the roll's face flat bands and
+  the skirt a repeat of six, (3) the hat's 14 px brim made a red blob, the loudest thing in the
+  picture, (4) the bay did not read dim: the back wall's left panel read as a lit window, the
+  plinth's lit stones and the trough's water were bright, (5) the floor straw's bright flecks made
+  noise at 1x, (6) two see-through pixels beside the post pads, (7) the eave lip is a bright flat
+  band, (8) the back wall's right panel still reads a little lavender.
+  `art-source/objects/stable-review-fix.py` reads the F3tb pictures at 9e055a94 with `git show` (a rerun never
+  applies twice; no file in `build/` needed) and writes both PNGs. Fixed 1 to 6: winter one soft
+  cap from the roll down over the plane (ligger and skirt covered), its lower edge ragged from a
+  hand list: in most columns the snow runs onto the lip's top or hangs over its front, in five
+  flat bottomed pockets it stops short and wet thatch shows, a soft blue grey underside and the
+  cap's shadow on the thatch, shade at the right end, three small lumps; summer the plane
+  repainted calm like the barns' thatch (thatch 4 at the back, 5 toward the eave, the step row
+  per column from a hand string, long lit and a few dark straw runs from hand lists, the right end
+  a step down), cut straw ends on the roll, skirt scallops of their own widths with soft notches;
+  the hat redrawn at the barn hat's size (3 px crown, band, 7 px brim) on its peg; the wall's left
+  panel, its stud, the plinth's lit stones and the water a step down (one glint kept); the floor's
+  flecks one step over the floor; the two pixels filled. Winter takes every summer change where the
+  F3tb winter matched its summer. Size, anchor, footprint, horse tile, open bay, beam underside
+  (40 px) and palette unchanged; no dither, noise or generated streaks. Left for the hand draw
+  round: 7 and 8. Review images: `art-source/build/review/f3tr-stable-3x.png` and
+  `f3tr-stable-winter-3x.png` (`python3 objects/coop-review.py f3tr --stable`).
