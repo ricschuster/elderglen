@@ -38,6 +38,9 @@ build/review/{prefix}-cabin-stone-3x.png and -winter-3x.png.
 With --cabin-plank (note 137 F5g): the approved log and stone cabins at tier 0, the base barn and
 the plank cabin at tier 0, 1 and 2, the people by the tier 0 plank cabin; writes
 build/review/{prefix}-cabin-plank-3x.png and -winter-3x.png.
+With --site (note 137 F5l): the building sites (site-*.png), each beside its finished base building,
+in two rows wholly on the ground colour, a human and a Brimmer in each row; writes
+build/review/{prefix}-site-3x.png and -winter-3x.png.
 """
 import os
 import re
@@ -285,6 +288,32 @@ def cabin_scene(winter, style="log"):
     return out.resize((Wd * K, Hd * K), Image.NEAREST)
 
 
+def site_scene(winter):
+    """Two rows, all on the ground: coop and barn, then stable and silo, the site at the left of
+    its finished building; a human and a Brimmer between the pairs."""
+    v = "home-winter" if winter else "home"
+    sfx = "-winter" if winter else ""
+    rows = [(("coop", "barn"), 138), (("stable", "silo"), 280)]
+    Wd, Hd = 578, 294
+    grass = (226, 232, 236, 255) if winter else (96, 148, 62, 255)
+    out = Image.new("RGBA", (Wd, Hd), grass)
+    human, brim = figure("human-m"), figure("halfling-m")
+    for names, G in rows:
+        x = 24
+        for i, n in enumerate(names):
+            for stem in (f"site-{n}", n):
+                im = pic(f"{stem}{sfx}.png", v)
+                out.alpha_composite(im, (x, G - im.height + 1))
+                x += im.width + 12
+            if i == 0:
+                for fig, b in ((human, G + 4), (brim, G + 6)):
+                    rs.under(out, x + 8, b, rs.figure_size(), "grass", 1)
+                    out.alpha_composite(fig, (x, b - fig.height + 1))
+                    x += 20
+                x += 8
+    return out.resize((Wd * K, Hd * K), Image.NEAREST)
+
+
 def scene(winter, tiers=0):
     v = "home-winter" if winter else "home"
     sfx = "-winter" if winter else ""
@@ -329,6 +358,11 @@ for flag, style, stem in (("--cabin", "log", "cabin"), ("--cabin-stone", "stone"
             cabin_scene(winter, style).save(os.path.join(OUT, name))
             print("wrote", os.path.join("build", "review", name))
         sys.exit(0)
+if "--site" in sys.argv:
+    for winter, name in ((False, f"{PREFIX}-site-3x.png"), (True, f"{PREFIX}-site-winter-3x.png")):
+        site_scene(winter).save(os.path.join(OUT, name))
+        print("wrote", os.path.join("build", "review", name))
+    sys.exit(0)
 if "--greenhouse" in sys.argv:
     for winter, name in ((False, f"{PREFIX}-greenhouse-3x.png"),
                          (True, f"{PREFIX}-greenhouse-winter-3x.png")):

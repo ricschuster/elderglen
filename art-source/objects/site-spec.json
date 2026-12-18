@@ -1,0 +1,79 @@
+{
+  "comment": "The building site (note 137, F5l, ruling 10): one picture per building under way, objects/site-*.png with a -winter sibling, seeded by objects/site-seed.py. All numbers in the picture's pixels. Anchor bottom centre on the last row, as the finished building; no overhang past the width. The whole footprint is solid. The frame is open: the ground shows through.",
+  "site-coop": {
+    "of": "coop",
+    "width": 96,
+    "height": 76,
+    "anchor": {
+      "x": 48,
+      "y": 75
+    },
+    "footprint": {
+      "w": 6,
+      "h": 3
+    },
+    "solid": {
+      "x": 0,
+      "y": 28,
+      "w": 96,
+      "h": 48
+    }
+  },
+  "site-barn": {
+    "of": "barn",
+    "width": 112,
+    "height": 104,
+    "anchor": {
+      "x": 56,
+      "y": 103
+    },
+    "footprint": {
+      "w": 7,
+      "h": 4
+    },
+    "solid": {
+      "x": 0,
+      "y": 40,
+      "w": 112,
+      "h": 64
+    }
+  },
+  "site-stable": {
+    "of": "stable",
+    "width": 64,
+    "height": 60,
+    "anchor": {
+      "x": 32,
+      "y": 59
+    },
+    "footprint": {
+      "w": 4,
+      "h": 2
+    },
+    "solid": {
+      "x": 0,
+      "y": 28,
+      "w": 64,
+      "h": 32
+    }
+  },
+  "site-silo": {
+    "of": "silo",
+    "width": 48,
+    "height": 96,
+    "anchor": {
+      "x": 24,
+      "y": 95
+    },
+    "footprint": {
+      "w": 3,
+      "h": 3
+    },
+    "solid": {
+      "x": 0,
+      "y": 48,
+      "w": 48,
+      "h": 48
+    }
+  }
+}

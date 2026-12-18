@@ -1423,3 +1423,28 @@ with its stable. Look only, never sampled (ADR 0002).
   head on the roof, which read as a stray twig, is gone (so the silhouette is F5j's again), and the
   nail row over the window loses two of its five nails, at x 42 and 46, so it is uneven. Nothing else
   changed (`cabin-plank-hand.py`). The three cabins are done; the building site (ruling 10) is next.
+- **F5l (2026-12-18): building site seed (Opus).** `art-source/objects/site-seed.py` writes
+  `objects/site-coop.png` (96 by 76), `site-barn.png` (112 by 104), `site-stable.png` (64 by 60)
+  and `site-silo.png` (48 by 96), the four `-winter` pictures and `site-spec.json` (size, anchor,
+  footprint and solid area per picture). Anchor bottom centre on the last row, no overhang past the
+  width. Ruling 10: a few thick timbers of fresh sawn oak (siding 6, 5, 4, a step lighter than the
+  finished farm), each with its own dark line, pegged at the joints, the ground showing through.
+  **Coop:** the gable end on three posts with a king post, the fieldstone plinth open at the door
+  (x 17 to 32), a low trestle in the right bay; at the right the pen's first two fence posts with the
+  long plank stack between them and the carpenter's hat on one. **Barn:** the wall plate on four
+  posts, the cross gable over the gate opening, the main roof up on the left half only (hip rafter,
+  one common rafter, the ridge beam), the right corner post still uncut past the plate; a ladder in
+  the door opening, planks stacked with their ends to us in the gate opening, a trestle with a part
+  sawn board in the right bay. **Stable:** the open front, a low front beam and a high back beam,
+  rafters on the left half only, posts on stone pads, a small stack and a trestle inside. **Silo:** a
+  low ring of fieldstone, a course higher at the left, three upright poles and three hoops, the top
+  one still open; only a small pile of planks, no trestle. The back course of the plinth is drawn
+  nearer than the footprint's back row, under the wall plate, so it does not cross the gable.
+  Winter: snow as shape on the upper side of beams, rafters, post tops, plinth, planks and
+  trestles, with a soft blue edge over it on white ground; the hat keeps no snow. Structure pass
+  only; the next shape pass follows (the plinth stones are squared and even; the timbers are ruler
+  straight with no grain; the joints are lapped, not cut; the barn's stack reads as a crate at 1x;
+  the pen's hat post is thin and dark; the steep barn rafters hold little snow). Review images:
+  `art-source/build/review/f5l-site-3x.png` and `f5l-site-winter-3x.png`
+  (`python3 objects/coop-review.py f5l --site`: each site at the left of its finished base building,
+  in two rows wholly on the ground colour, with a human and a Brimmer).
