@@ -528,3 +528,32 @@ with its stable. Look only, never sampled (ADR 0002).
   `f2Ba-barn-big-open-winter-3x.png`, the cottage, the base barn and the big barn side by side,
   the people and the cow by the big barn (`python3 objects/coop-review.py f2Ba --barn-tiers`,
   with `--open`).
+
+- **F2Bb (2026-12-17): big barn shape pass (Opus).** `art-source/objects/barn-big-shape-pass.py`
+  starts from the F2Ba seed output (kept as `build/barn-big-f2Ba.png`, `-winter`, `-open` and
+  `-open-winter`) and writes the four PNGs; the PNGs are now the source and `barn-big-seed.py`
+  is frozen. Rows 80 to 127, size, anchor and palette unchanged. Silhouette: one straight hip
+  line per side from the top row (x 23 and 88) to the eave (x 0 and 111, row 72), the
+  thatch's rounded shoulders gone, the ridge capping's ends chamfered along it, a square eave.
+  Front plane: 16 courses of unequal height (5 at the eave to 3 by the ridge) whose lines
+  wander by a row and break in hand placed gaps, narrower shingles (5 to 8 px) from hand width
+  lists, a 2 px joint tick per shingle under the line, one tone per shingle from hand strings
+  (lit oak toward the ridge, a few old dark ones toward the eave, three newer ones), weathered
+  silver in nine larger hand placed patches (lighter silver above row 32). Hips: courses
+  parallel to the silhouette, the left hip lit with tones per shingle, the right hip one even
+  shade; arris cappings with a lit and a shade face and joints, the left one casting a line of
+  shadow on the front plane. Cross gable: planes in courses running back, a 3 row verge of
+  stacked ends, the bargeboard with a scalloped lower edge (lobes) and a drop at each cusp,
+  outlined against the limewash; a loft door of 12 by 14 inside its frame (two ledged leaves,
+  strap ends, a lit sill), the hoist beam over it (a lit arris, end grain, its shadow down the
+  wall and across the door head), an iron pulley, one rope and a hook (the tied off end and
+  cleat dropped, so nothing reads as rungs); the struts redrawn. Winter: from the fixed summer
+  plus snow: a crest on the ridge in three places, a ragged edge per column (hand list) with
+  the two or three eave courses showing, the snow's shadow line, drips, rounded lobes with
+  undersides in steps 0 and 1, the right hip and the gable's right plane in steps 0 to 1, the
+  valley as a crease, a lip on the verge, caps on the beam, the loft sill, the tie beam and the
+  struts. Open: the same roof over the open gate. Left for the review: the scallops are small
+  on so steep a rake and read only at 3x; the front courses can still lean a little toward
+  masonry at 1x. Review images: `build/review/f2Bb-barn-big-3x.png`, `-winter-3x.png`,
+  `-open-3x.png` and `-open-winter-3x.png`
+  (`python3 objects/coop-review.py f2Bb --barn-tiers`, with `--open`).
