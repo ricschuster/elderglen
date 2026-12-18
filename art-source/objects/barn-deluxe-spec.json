@@ -1,0 +1,158 @@
+{
+  "comment": "Deluxe barn (note 137, F2Da), objects/barn-deluxe.png and barn-deluxe-winter.png (gate closed), barn-deluxe-open.png and barn-deluxe-open-winter.png (gate open). Seeded by barn-deluxe-seed.py from the big barn pictures at commit a660ebaa (F2Bh): size, anchor, footprint, palette, roof, cross gable, loft door, hoist, window, people door, door tile (1, 3) and hat peg as barn-big-spec.json. New: a wider double gate (x 38 to 73, two leaves of 18) under the unchanged tie beam with the gable posts moved out as its jambs, a wider gate step, a stone end wall of coursed rubble in the left bay with quoins and a dressed door surround under a lintel, and a louvred cupola on the ridge with an iron arrow vane. All numbers in the picture's pixels.",
+  "width": 112,
+  "height": 128,
+  "doorX": 24,
+  "baseRow": 123,
+  "anchor": {
+    "x": 56,
+    "y": 127
+  },
+  "door": {
+    "x": 17,
+    "y": 91,
+    "w": 15,
+    "h": 33
+  },
+  "doorstep": {
+    "x": 15,
+    "y": 124,
+    "w": 19,
+    "h": 4
+  },
+  "gate": {
+    "x": 38,
+    "y": 82,
+    "w": 36,
+    "h": 42
+  },
+  "gateStep": {
+    "x": 35,
+    "y": 124,
+    "w": 42,
+    "h": 4
+  },
+  "solid": {
+    "x": 0,
+    "y": 64,
+    "w": 112,
+    "h": 64
+  },
+  "footprint": {
+    "w": 7,
+    "h": 4
+  },
+  "doorTile": {
+    "x": 1,
+    "y": 3
+  },
+  "window": {
+    "x": 84,
+    "y": 90,
+    "w": 16,
+    "h": 12
+  },
+  "files": {
+    "closed": "barn-deluxe.png",
+    "closedWinter": "barn-deluxe-winter.png",
+    "open": "barn-deluxe-open.png",
+    "openWinter": "barn-deluxe-open-winter.png"
+  },
+  "roof": {
+    "ridgeRows": [8, 12],
+    "eaveRow": 77,
+    "silhouette": [
+      [23, 8],
+      [0, 72]
+    ],
+    "arrisLeft": [
+      [25, 12],
+      [7, 77]
+    ],
+    "gableApex": [55, 46],
+    "vergeRows": 3,
+    "boardRows": 3
+  },
+  "loftDoor": {
+    "x": 49,
+    "y": 59,
+    "w": 14,
+    "h": 17
+  },
+  "hoistBeam": {
+    "x": 53,
+    "y": 53,
+    "w": 6,
+    "h": 6
+  },
+  "pulley": {
+    "x": 54,
+    "y": 59,
+    "w": 5,
+    "h": 5
+  },
+  "rope": {
+    "x": 57,
+    "y": 64,
+    "hookY": 71
+  },
+  "gatePosts": {
+    "left": {
+      "x": 34,
+      "w": 4
+    },
+    "right": {
+      "x": 74,
+      "w": 5
+    }
+  },
+  "stoneWall": {
+    "x": 3,
+    "y": 83,
+    "w": 31,
+    "h": 34
+  },
+  "quoins": {
+    "x": 4,
+    "y": 83,
+    "long": 7,
+    "short": 4
+  },
+  "doorSurround": {
+    "left": {
+      "x": 13,
+      "w": 4
+    },
+    "right": {
+      "x": 32,
+      "w": 2
+    },
+    "y": 91,
+    "h": 26
+  },
+  "lintel": {
+    "x": 12,
+    "y": 87,
+    "w": 22,
+    "h": 4
+  },
+  "cupola": {
+    "x": 46,
+    "y": 3,
+    "w": 20,
+    "h": 17,
+    "body": {
+      "x": 49,
+      "y": 10,
+      "w": 14,
+      "h": 10
+    },
+    "louvreRows": [12, 14, 16]
+  },
+  "vane": {
+    "x": 51,
+    "y": 0,
+    "w": 9,
+    "h": 3
+  }
+}

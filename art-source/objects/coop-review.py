@@ -18,6 +18,9 @@ From F2bg on it also writes the open gate pictures, {prefix}-barn-open-3x.png an
 With --barn-tiers (note 137 F2Ba): the cottage, the base barn and the big barn side by side, the
 people by the big barn's doors; writes build/review/{prefix}-barn-big-3x.png and -winter-3x.png,
 with --open the open gate pictures, {prefix}-barn-big-open-3x.png and -open-winter-3x.png.
+With --barn-deluxe (note 137 F2Da): the same with the big barn and the deluxe barn, the people by
+the deluxe barn's doors; writes build/review/{prefix}-barn-deluxe-3x.png and -winter-3x.png, with
+--open {prefix}-barn-deluxe-open-3x.png and -open-winter-3x.png.
 """
 import os
 import re
@@ -109,11 +112,11 @@ def barn_scene(winter, stem="barn"):
     return out.resize((Wd * K, Hd * K), Image.NEAREST)
 
 
-def barn_tiers(winter, opened):
+def barn_tiers(winter, opened, stems=("barn", "barn-big")):
     v = "home-winter" if winter else "home"
     sfx = ("-open" if opened else "") + ("-winter" if winter else "")
     cot = pic(f"cottage{'-winter' if winter else ''}.png", v)
-    barn, big = pic(f"barn{sfx}.png", v), pic(f"barn-big{sfx}.png", v)
+    barn, big = (pic(f"{n}{sfx}.png", v) for n in stems)
     G = 160
     Wd, Hd = 6 + cot.width + 14 + barn.width + 22 + big.width + 30, G + 14
     out = Image.new("RGBA", (Wd, Hd), (200, 214, 220, 255) if winter else (150, 196, 214, 255))
@@ -172,6 +175,13 @@ TIERS = 2 if "--tiers3" in sys.argv else (1 if "--tiers" in sys.argv else 0)
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 PREFIX = ARGS[0] if ARGS else "f1a"
 STEM = ("coop", "coop-big", "coop-deluxe")[TIERS]
+if "--barn-deluxe" in sys.argv:
+    OS = "-open" if OPEN else ""
+    for winter, name in ((False, f"{PREFIX}-barn-deluxe{OS}-3x.png"),
+                         (True, f"{PREFIX}-barn-deluxe{OS}-winter-3x.png")):
+        barn_tiers(winter, OPEN, ("barn-big", "barn-deluxe")).save(os.path.join(OUT, name))
+        print("wrote", os.path.join("build", "review", name))
+    sys.exit(0)
 if "--barn-tiers" in sys.argv:
     OS = "-open" if OPEN else ""
     for winter, name in ((False, f"{PREFIX}-barn-big{OS}-3x.png"),
