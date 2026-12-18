@@ -148,7 +148,7 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
 ## Open
 
 - None for the design. F3 silo and stable and F4 greenhouse approved 2026-12-18, and the F5
-  log cabin the same day; the stone and plank cabins and the building site are settled in rulings 9
+  log and stone cabins the same day; the plank cabin and the building site are settled in rulings 9
   and 10 and not yet drawn.
 
 ## Done: F0 references (2026-12-17d)
@@ -1322,3 +1322,6 @@ with its stable. Look only, never sampled (ADR 0002).
   `art-source/build/review/f5-cabin-stone-look-3x.png` (summer over winter), `f5f-before-after.png`,
   `f5f-cabin-stone-3x.png` and `f5f-cabin-stone-winter-3x.png`
   (`python3 objects/coop-review.py f5f --cabin-stone`).
+- **F5 stone cabin owner's look (2026-12-18):** "Approved with small touch-up." The touch-up: the
+  moss on the shaded slope, a solid green blob, is a thin broken trail of five pixels (`MOSS` in
+  `cabin-stone-hand.py`; summer only, nothing else changed). The plank cabin is next.
