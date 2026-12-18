@@ -1232,3 +1232,26 @@ with its stable. Look only, never sampled (ADR 0002).
   `f5h-cabin-3x.png` and `f5h-cabin-winter-3x.png` (`python3 objects/coop-review.py f5h --cabin`).
 - **F5 log cabin owner's look (2026-12-18):** "Approved." As drawn in F5h, the porch hood, loft
   window and flower boxes included. The stone cabin is next, on this shape, door, hood and parts.
+- **F5c (2026-12-18): stone cabin seed (Opus).** `art-source/objects/cabin-stone-seed.py` reads the
+  six approved log cabin pictures at 0de87c1a with `git show` and writes `objects/cabin-stone.png`,
+  `cabin-stone-t1.png` and `cabin-stone-t2.png`, the three `-winter` pictures and
+  `cabin-stone-spec.json` (the log cabin's numbers). Kept from the log cabin: door, lintel, step,
+  window, carved bargeboard and pendant, loft window, flower boxes, and the porch hood through the
+  F5h hood function, its tone unchanged. Redrawn: **walls** of hand listed fieldstones, larger at
+  the bottom, with dressed stones at the corners, beside the door and as one long lintel over the
+  window; a **plinth** of one course of large stones under a lit ledge, 1 px proud of the wall; a
+  **roof** of oak shingle in the silo cap's browns. The slopes run back from the viewer, so a
+  shingle course is a strip of columns 4 px wide, its uneven butts hang outward down the slope and
+  its joints run along it; a thin 4 px verge replaces the 7 px thatch lip, and an oak ridge board
+  the roll. The **chimney** is squared blocks, lit on the left, against the shaded slope.
+  **Silhouette:** the same 64 by 100, anchor, footprint and parts; the roof's back edge is up to
+  2 px straighter at the eave corners and 1 px higher at the ridge board, and the corners are a
+  plain edge (x 2 to 61) where the log ends were ragged. Winter: the log cabin's snow over the new
+  roof, chimney, ledge, lintel and sills. The script checks that every tier keeps the base's pixels
+  outside the parts' boxes, and its silhouette. Structure pass only; the F5d shape pass follows (the
+  roof's browns sit near the thatch's at 1x and its shingles are regular; the chimney's blocks and
+  the plinth are squared enough to hint at brick; the door's left dressed stones are slivers; the
+  winter verge keeps the thatch cabin's snow edge). Review images:
+  `art-source/build/review/f5c-cabin-stone-3x.png` and `f5c-cabin-stone-winter-3x.png`
+  (`python3 objects/coop-review.py f5c --cabin-stone`: the log cabin, the silo, the base barn and
+  the stone cabin at tier 0, 1 and 2, a human and a Brimmer either side of the tier 0 cabin).

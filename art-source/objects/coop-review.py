@@ -32,6 +32,9 @@ build/review/{prefix}-greenhouse-3x.png and -winter-3x.png.
 With --cabin (note 137 F5a): the cottage, the base barn and the log cabin at tier 0, 1 and 2 side by
 side, a human and a Brimmer by the tier 0 cabin; writes build/review/{prefix}-cabin-3x.png and
 -winter-3x.png.
+With --cabin-stone (note 137 F5c): the approved log cabin at tier 0, the silo, the base barn and the
+stone cabin at tier 0, 1 and 2, the people by the tier 0 stone cabin; writes
+build/review/{prefix}-cabin-stone-3x.png and -winter-3x.png.
 """
 import os
 import re
@@ -245,22 +248,28 @@ def greenhouse_scene(winter):
     return out.resize((Wd * K, Hd * K), Image.NEAREST)
 
 
-def cabin_scene(winter):
+# what stands left of each cabin style, for comparison: (picture, gap to the next)
+CABIN_SIDE = {"log": (("cottage", 14), ("barn", 28)),
+              "stone": (("cabin-log", 16), ("silo", 16), ("barn", 28))}
+
+
+def cabin_scene(winter, style="log"):
     v = "home-winter" if winter else "home"
     sfx = "-winter" if winter else ""
-    cot, barn = (pic(f"{n}{sfx}.png", v) for n in ("cottage", "barn"))
-    cabins = [pic(f"cabin-log{t}{sfx}.png", v) for t in ("", "-t1", "-t2")]
+    side = [(pic(f"{n}{sfx}.png", v), gap) for n, gap in CABIN_SIDE[style]]
+    cabins = [pic(f"cabin-{style}{t}{sfx}.png", v) for t in ("", "-t1", "-t2")]
     G = 160
     cw = cabins[0].width
-    Wd = 6 + cot.width + 14 + barn.width + 28 + 3 * cw + 2 * 22 + 10
+    tx = 6 + sum(im.width + gap for im, gap in side)
+    Wd = tx + 3 * cw + 2 * 22 + 10
     Hd = G + 14
     out = Image.new("RGBA", (Wd, Hd), (200, 214, 220, 255) if winter else (150, 196, 214, 255))
     grass = (226, 232, 236, 255) if winter else (96, 148, 62, 255)
     out.paste(Image.new("RGBA", (Wd, Hd - (G - 60)), grass), (0, G - 60))
-    out.alpha_composite(cot, (6, G - cot.height + 1))
-    bx = 6 + cot.width + 14
-    out.alpha_composite(barn, (bx, G - barn.height + 1))
-    tx = bx + barn.width + 28
+    x = 6
+    for im, gap in side:
+        out.alpha_composite(im, (x, G - im.height + 1))
+        x += im.width + gap
     for i, cab in enumerate(cabins):
         out.alpha_composite(cab, (tx + i * (cw + 22), G - cab.height + 1))
     human, brim = figure("human-m"), figure("halfling-m")
@@ -309,11 +318,12 @@ TIERS = 2 if "--tiers3" in sys.argv else (1 if "--tiers" in sys.argv else 0)
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 PREFIX = ARGS[0] if ARGS else "f1a"
 STEM = ("coop", "coop-big", "coop-deluxe")[TIERS]
-if "--cabin" in sys.argv:
-    for winter, name in ((False, f"{PREFIX}-cabin-3x.png"), (True, f"{PREFIX}-cabin-winter-3x.png")):
-        cabin_scene(winter).save(os.path.join(OUT, name))
-        print("wrote", os.path.join("build", "review", name))
-    sys.exit(0)
+for flag, style, stem in (("--cabin", "log", "cabin"), ("--cabin-stone", "stone", "cabin-stone")):
+    if flag in sys.argv:
+        for winter, name in ((False, f"{PREFIX}-{stem}-3x.png"), (True, f"{PREFIX}-{stem}-winter-3x.png")):
+            cabin_scene(winter, style).save(os.path.join(OUT, name))
+            print("wrote", os.path.join("build", "review", name))
+        sys.exit(0)
 if "--greenhouse" in sys.argv:
     for winter, name in ((False, f"{PREFIX}-greenhouse-3x.png"),
                          (True, f"{PREFIX}-greenhouse-winter-3x.png")):
