@@ -1301,3 +1301,24 @@ with its stable. Look only, never sampled (ADR 0002).
   ridge caps are even. Review images: `art-source/build/review/f5e-cabin-stone-3x.png`,
   `f5e-cabin-stone-winter-3x.png` (`python3 objects/coop-review.py f5e --cabin-stone`) and
   `f5e-before-after.png`.
+- **F5f (2026-12-18): stone cabin hand draw round (Opus).** `art-source/objects/cabin-stone-hand.py`
+  reads the six F5e pictures at 010effcc with `git show` (a rerun never applies the round twice; no
+  file in `build/` needed), edits the base once, carries it to every tier and writes the six PNGs.
+  The wall's raster, the snow, the hood and the loft parts come from the earlier scripts, loaded
+  without running them. Fixed, worst first: (1) the left slope, busy with small light and dark
+  pieces, has six courses instead of seven and larger shingles in two near values, the light only on
+  the lower half of a few shingles in two groups, a butt shade one step under the body, and joints
+  only where listed, so some neighbours merge; the right slope follows with softer joints; (2) the
+  ridge caps are 3, 6, 4 and 5 px long with soft laps and no dark line on the lit side; (3) the
+  wall's right third turns from the light stone by stone (the far corner of each stone a step down,
+  no lit tops), warm stones stand in unequal groups by the door and in the gable, two unequal stones
+  lie under the sill, and the arch's and the plinth's right ends are a step down. Hand marks: a
+  slipped shingle on the left slope, a chipped corner stone, a lichen spot left of the door, the
+  worn step, moss in a lap of the dark slope and taller at the plinth's left foot (moss summer
+  only). Winter takes every summer change where the F5e winter matched its summer, and its snow edge
+  steps at the new courses. Every tier still matches the base outside the parts and their shadows
+  (asserted). Size, anchor, footprint, silhouette, door, window, chimney place, hood, parts and
+  palette unchanged; hand lists only: no dither, noise or generated streaks. Review images:
+  `art-source/build/review/f5-cabin-stone-look-3x.png` (summer over winter), `f5f-before-after.png`,
+  `f5f-cabin-stone-3x.png` and `f5f-cabin-stone-winter-3x.png`
+  (`python3 objects/coop-review.py f5f --cabin-stone`).

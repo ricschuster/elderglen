@@ -17,6 +17,8 @@ anchor (32, 99), footprint, silhouette, door, step, window, hood, parts and pale
   Winter takes every summer change where the F5d winter matched its summer; the snow's edge is
   redrawn over the new butts (SNOW_L, SNOW_R).
 
+Frozen since the F5f hand draw round (cabin-stone-hand.py), which loads its helpers; the PNGs are
+the source, and a run here would write the F5e pictures over them.
 Hand lists only: no dither, noise or generated streaks.
 Run from art-source/:  python3 objects/cabin-stone-review-fix.py
 """
