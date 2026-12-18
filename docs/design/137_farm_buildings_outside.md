@@ -148,7 +148,7 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
 ## Open
 
 - None for the design. F3 silo and stable and F4 greenhouse approved 2026-12-18, and the F5
-  three cabins the same day; the building site is settled in ruling 10 and not yet drawn.
+  three cabins and the four building sites the same day. Only F6 (the pictures in game) is left.
 
 ## Done: F0 references (2026-12-17d)
 
@@ -1514,4 +1514,5 @@ with its stable. Look only, never sampled (ADR 0002).
   or generated streaks. Weakest now: the winter prints are faint at 1x, and the barn's earth is
   still a large quiet field. Review images: `art-source/build/review/f5o-site-owner-look.png`
   (summer over winter), `f5o-site-3x.png` and `f5o-site-winter-3x.png`
-  (`python3 objects/coop-review.py f5o --site`). Waits on the owner's look.
+  (`python3 objects/coop-review.py f5o --site`). **Owner's look
+  (2026-12-18): "Approved."** F5 is done; the sites go in game with F6.

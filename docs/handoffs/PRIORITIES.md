@@ -19,9 +19,8 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
 2. **Player and villagers on the note 15 bodies: built 2026-12-04 and 05b** (#1056). Left the
    owner's look and edits to `src/content/villager-looks.json`.
 2b. **New game screen** (owner, 2026-12-04; notes 121, 122): one screen with name, farm,
-    look, pet and farm type. **Built 2026-12-04 to 2026-12-05m:** ten bodies, the creator
-    screen, the pet, 30 hairstyles, eyes, face items and facial hair, all shape passed (built
-    detail in `PRIORITIES_ARCHIVE.md`). Left, in order: garments (part list to design first),
+    look, pet and farm type. **Built 2026-12-04 to 2026-12-05m** (detail in
+    `PRIORITIES_ARCHIVE.md`). Left, in order: garments (part list to design first),
     the creator pickers, mirror and guest variant, the lines package (ruling 13), creator
     follow-ups, the owner's look at the creator and the pets.
 3. **Crops: built 2026-12-05d** (note 123). Left the owner's look.
@@ -51,7 +50,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
 7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
    map float arrays.
 8. **Night lights built 2026-12-12 and 12h** (notes 129 and 131). Left: the owner's look in game, indoor look with the cottage art, window and lamp night pictures, dirty-flag light map redraw, guests lighting fires, castle sub-band light.
-Next: draw F5 (three cabins approved 2026-12-18; the building site is left, note 137 rulings 9 and 10), then F6 in game; greenhouse (F4), silo and stable (F3) approved 2026-12-18 (horse about 34 px, horse stands inside the stable at F6); the three barns done 2026-12-17g, F6 puts the pictures in game (barn door tile to (1, 3)). Coops approved 2026-12-17g. Creatures and ponds (item 6) after 5c. Owner's looks waiting: night out and indoors, rain, mines. Season polish parked in `PRIORITIES_LATER.md`. Every generated picture gets a shape pass (`docs/agent-workflow.md`).
+Next: **F6, all farm building pictures in game** (note 137; list in handoff 2026-12-18b). All farm building art approved by 2026-12-18: coops, barns, silo, stable, greenhouse, three cabins, four building sites. Creatures and ponds (item 6) after 5c. Owner's looks waiting: night out and indoors, rain, mines. Season polish parked in `PRIORITIES_LATER.md`. Every generated picture gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
 
