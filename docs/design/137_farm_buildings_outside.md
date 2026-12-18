@@ -87,6 +87,16 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
 3. **The greenhouse is an old kingdom glass house:** a stone base and iron glazing bars, a
    leftover of the kingdom's time like the hall; the ruin has broken panes and vines, the repair
    makes it whole. Considered: a farm timber glass house, as Stardew (not checked).
+4. **A people door and an animal way (Stardew, checked in the F0 base screenshot), 2026-12-17g.**
+   Every coop and barn has one person size door and a separate way for the animals. The coops
+   already have it (the people door and the hen hatch with its ramp) and stay as drawn. The barn:
+   a wide animal gate centred under the front gable, a person size door to its left on the 2nd
+   tile, so the barn's door tile moves from (3, 3) to (1, 3) when the pictures go in game (F6).
+   The deluxe's planned "second door" becomes a wider double gate. Considered: the people door
+   kept on the 4th tile with the gate in the right bay.
+5. **Open and closed (Stardew, checked in the same screenshot), 2026-12-17g.** The barn gate and
+   every coop's hen hatch get an open picture as well as the closed one; in game they show open
+   while the animals are let out and closed at night (F6). Considered: closed only.
 
 ## Open
 
@@ -325,3 +335,419 @@ with its stable. Look only, never sampled (ADR 0002).
   deluxe's pixel for pixel. Left: the dovecote is still tall and narrow; the doves are small
   birds, not features. Review images: `build/review/f2dh-coop-deluxe-3x.png` and
   `f2dh-coop-deluxe-winter-3x.png` (`python3 objects/coop-review.py f2dh --tiers3`).
+
+- **F2 coops owner's look (2026-12-17g):** "Coops look good." The big and deluxe coops are
+  approved as drawn; F2 goes on to the three barns.
+
+- **F2ba (2026-12-17): base barn seed (Opus).** `art-source/objects/barn-seed.py` writes
+  `objects/barn.png` and `barn-winter.png`, 112 by 128, anchor bottom centre (56, 127); the
+  bottom 64 rows (64 to 127) are the 7 by 4 footprint, the roof rises to row 8. Door opening x 44
+  to 67, rows 82 to 123 (two plank leaves of 12, 42 tall, a person and a cow fit); the door tile
+  (3, 3) is x 48 to 63 of the bottom row, inside it; a flush stone threshold rows 124 to 127.
+  Numbers in `objects/barn-spec.json`. A timber byre seen from its eave side in the base coop's
+  materials and ramps: a fieldstone plinth, limewash between an oak frame (corner posts, wall
+  plate, mid rails, a brace from each corner post), a big hipped thatch roof with rounded
+  shoulders as the cottage's, a block cut ridge with two hazel liggers, the coop's verge lip
+  along the eave. Over the doors a front cross gable in the coop's form (steep thatch, carved
+  bargeboard with drops and an apex pendant, a round louvred vent, a tie beam as the lintel).
+  Ledged and braced doors with strap hinges and a latch bar; a hat peg with a hat left of the
+  doors; two vent slits in the left bay; a small shuttered window in the right bay. Room for
+  the later tiers without moving the body: the big barn's loft door and hoist go in the cross
+  gable (the vent's place), the deluxe's second door in the right bay (the window's place) and
+  its stone end wall in the left bay. Winter: snow as shape on the main roof above a band of
+  eave thatch, the ridge, the cross gable's planes, the lip and verge tops, the plinth ledge and
+  sills, with shade lines at the ridge skirt and the gable's valley; roof colour unchanged.
+  Structure pass only; the F2bb shape pass follows. Review images:
+  `art-source/build/review/f2ba-barn-3x.png` and `f2ba-barn-winter-3x.png`
+  (`python3 objects/coop-review.py f2ba --barn`).
+
+- **F2bb (2026-12-17): base barn shape pass (Opus).** `art-source/objects/barn-shape-pass.py`
+  starts from the F2ba seed output (kept as `build/barn-f2ba.png` and `barn-winter-f2ba.png`)
+  and writes both PNGs; the PNGs are now the source and `barn-seed.py` is frozen. Size, anchor,
+  footprint, door opening, door tile and the room for the big and deluxe tiers unchanged.
+  Silhouette: the bell shaped roof is now a long hip roof, straight hip slopes from a longer
+  ridge (x 20 to 91), softly rounded only at the shoulders and into the eave, top still at row
+  8, the eave lip at rows 74 to 79; narrow hip end planes inside the outline, the left lit, the
+  right in shade, with a lit and a dark arris. Main thatch: the cottage's value (mean step 3.70
+  against the cottage's 3.68), rounded lumps from a broad embossed field with no dither and no
+  lone pixels, lighter toward the ridge, a dark line above the lip, straw streaks placed one by
+  one down the fall, ragged hip edges with a few straw ends; the stray moss pixels removed. The
+  ridge a block cut band with two hazel liggers and a scalloped skirt, no peg dots. Cross gable:
+  planes lumped the same way, a swept valley into the main thatch (gutter shade on both sides,
+  straw ends crossing it), the gable ridge ending in a rounded cap on the main roof with its
+  shadow on the right plane, the coop's verge lip (thicker and rounder at the apex and the
+  ends), its shadow on the main eave lip. Doors: four planks per leaf with grooves and lit
+  edges, three ledges with cast shadows, braces from the hinge side up to the meeting stiles,
+  dark iron straps with rivets and pintles on the top and bottom ledges, a wooden latch bar with
+  an iron keeper, knots. Plinth of unequal rounded fieldstones in two courses; the bays
+  repainted with the coop's daub bulge and soft shade under the wall plate. Vent slits and
+  window left as seeded. Winter from the summer picture plus snow: wet thatch, a ragged lower
+  edge per column with eave thatch showing below and a shadow under it, a rounded overhang with
+  blue grey undersides, drips, lumps on the blanket, the right hip in blue grey shade, the ridge
+  roll and skirt showing through, a snow lip in runs on the eave and the gable verge (thicker at
+  the apex), a blue grey valley line, caps on the plinth ledge, the sill and the slit heads.
+  Review images: `art-source/build/review/f2bb-barn-3x.png` and `f2bb-barn-winter-3x.png`
+  (`python3 objects/coop-review.py f2bb --barn`).
+
+- **F2br (2026-12-17): base barn review and fixes (Opus).** A fresh reviewer ranked the F2bb
+  misses: (1) the main thatch's embossed field left dark blotches and vertical smears that read
+  as rot, not as the cottage's calm thatch, (2) the winter lumps were small arcs that read as
+  cartoon smiles on a flat, banded near white blanket, (3) the cross gable's ridge had bark rungs
+  and read as a ladder, (4) the main ridge was a plain band with a dashed skirt, (5) the mirrored
+  door braces met at the meeting stiles and read as chevrons, with the latch bar crossing them,
+  (6) the gable verge ends hung over the main eave lip into the wall plate (x 31 and 81, rows 80
+  to 83), (7) the hip outlines jittered, (8) the gable planes keep some of the blotchy field,
+  (9) checker pixels in the limewash bays, (10) the vent slits and window still as seeded.
+  `art-source/objects/barn-review-fix.py` loads the F2bb PNGs (kept as `build/barn-f2bb.png`
+  and `barn-winter-f2bb.png`), takes the roof masks from the shape pass run on the seed in
+  memory, and writes both PNGs; the winter is rebuilt from the fixed summer with the shape
+  pass's snow. Fixed 1 to 7: the main thatch a flat value per band (lit under the ridge, darker
+  toward the eave) whose edges break into straw fingers from a hand list, a step darker into the
+  right hip, straw streaks one by one from a hand list, the hips flat (left lit, right shade);
+  the hip outlines step evenly, with the few proud straw ends kept; spars between the ridge
+  liggers and a skirt of points with shade under each point, as the cottage's ridge; the gable
+  ridge a plain rounded roll, lit left and shaded right; the verge ends tucked onto the lip,
+  the wall plate restored under them; the braces stop a plank short of the meeting stiles and
+  the latch bar sits on the middle ledge; winter: a calm blanket with a lit crest above the
+  ragged edge and a soft turn into the right hip, four rounder lumps (lit crest, blue grey
+  underside, cast shadow down right), the ridge points showing through. Size, anchor,
+  footprint, door, door tile, palette and the room for the big and deluxe tiers unchanged; no
+  dither, noise or generated streaks. Left for the hand draw round: the gable planes' blotches
+  (8), the limewash checker (9), the vent slits and window (10), the band edges of the main
+  thatch (they still read a little as courses at 3x), and the door braces, which read as a
+  mirrored pair and could be drawn by hand. Review images: `build/review/f2br-barn-3x.png` and
+  `f2br-barn-winter-3x.png` (`python3 objects/coop-review.py f2br --barn`).
+
+- **F2bh (2026-12-17): base barn hand draw round (Opus).** `art-source/objects/barn-hand.py`
+  starts from the F2br pictures as committed (read with `git show`, so a rerun never applies the
+  round twice), takes the roof masks from `barn-review-fix.py`, and writes both PNGs; no dither,
+  noise or generated streaks are left. Main thatch: a flat lit zone under the ridge skirt, a mid
+  zone and a darker eave zone whose limits drift with the light (lower on the left, higher toward
+  the shaded right) and break into straw fingers per column from hand strings, so no band edge
+  reads as a course at 3x; straw streaks placed one by one down the fall line; the left hip lit,
+  the right hip one even shade plane with its own hand straw; the arrises and the dark line over
+  the lip kept. Value now matches the cottage and the coop (planes: mean step 3.72 and luminance
+  134.1 against the cottage's 133.3; F2br was brighter). Gable planes: one base per plane (left
+  lit, right shade), a valley shade pixel, straw along the rake; the blotches gone. Limewash:
+  every bay flattened to one base (the checker gone), hand shade under the plate, beside the
+  posts, under the braces and the mid rail and at the plinth, hand daubs; grain ticks on the
+  posts and door planks. Doors: two ledged and braced leaves, each brace drawn per row from a
+  hand list, both rising from the lower left and stopping a plank short of the meeting stiles,
+  so the pair reads as two Z braced leaves, not an X or a chevron. Window from a hand grid as
+  the cottage's (dark frame and glass, single glints, a reveal shadow, a sill line and its
+  shadow); the vent slits with a dark frame, a shaded head reveal, a lit side reveal and a sill.
+  Winter: the snow's lower edge written per column by hand, with two low lobes heaped on the
+  eave (a lit crest, a rounded turn, a blue grey underside, the deepest shade under the lobes),
+  wet eave thatch showing under it with a shadow line, drips down the fall line, straw ends at
+  the hip silhouettes, the old floating lumps gone, the blanket turning into the right hip in
+  the ramp's shade steps that read (2 on the turn, 1 on the hip); caps on the slit heads and
+  sills, the window head and sill and the left mid rail; a little snow at the plinth foot. Size,
+  anchor, footprint, door, door tile, palette and the room for the big and deluxe tiers
+  unchanged. Review images: `build/review/f2bh-barn-3x.png` and `f2bh-barn-winter-3x.png`
+  (`python3 objects/coop-review.py f2bh --barn`).
+
+- **F2bg (2026-12-17): base barn people door and animal gate (Opus).** Rulings 4 and 5.
+  `art-source/objects/barn-doors.py` starts from the F2bh pictures as committed (read with
+  `git show`, so a rerun is repeatable) and writes `barn.png`, `barn-winter.png` (gate closed),
+  `barn-open.png` and `barn-open-winter.png` (gate open, the people door closed). People door:
+  the base coop's door (planks, ledges, strap hinges, latch) copied from `coop.png` onto the 2nd
+  tile, opening x 17 to 31, rows 91 to 123 (door tile (1, 3)), a stud and a lintel framing it,
+  the coop's stone threshold below. The left bay's vent slits and long brace are gone: the bay is
+  limewash again with the plate shade, a short knee brace from the corner post to the plate and
+  hand daubs; the hat hangs on a peg left of the door. Room is kept round the door for the
+  deluxe's stone end wall. Animal gate: two ledged and braced oak leaves, x 41 to 70 (15 each),
+  rows 82 to 123, under the tie beam between the gable posts, braces drawn per row from hand
+  lists (both rising from the lower left, a plank short of the meeting stiles), long strap
+  hinges, a latch bar on the middle ledge, a wide stone step. Open: the leaves swing in (about 60
+  degrees), each a half width leaf at its jamb whose ledges and strap hinges step up toward the
+  free stile (braces left off, they tangled at half width); a dark interior, a straw floor in
+  flat runs with straw dashes fading into the dark, a timber sill. Leaves swung out or folded
+  back would cover the people door and the window or need rows below the picture, so they swing
+  in; for the same reason the open winter has no snow on the leaves' tops (they are indoors),
+  only a little blown snow on the first straw row and a trodden step. Winter: foot snow and caps
+  on the lintel, the hat and the rail stub. Roof, gable, right bay, window, size, anchor and
+  footprint unchanged. `barn-spec.json`: the people door rect and step, door tile (1, 3), a
+  `gate` and `gateStep` rect; the game keeps door tile (3, 3) until F6, when the tile moves and
+  the gate opens and closes. Review images: `build/review/f2bg-barn-3x.png`,
+  `f2bg-barn-winter-3x.png`, `f2bg-barn-open-3x.png` and `f2bg-barn-open-winter-3x.png` (the
+  human by the people door, the cow by the gate; `python3 objects/coop-review.py f2bg --barn`).
+
+- **F2ch (2026-12-17): coop hen hatches open (Sonnet).** Ruling 5. `art-source/objects/coop-hatch-open.py`
+  reads the six coop pictures at HEAD with `git show` and writes `coop-open.png`,
+  `coop-open-winter.png`, `coop-big-open.png`, `coop-big-open-winter.png`, `coop-deluxe-open.png`
+  and `coop-deluxe-open-winter.png`; the closed pictures are unchanged. The closed hatch (F1r) is
+  a low dark arch with no slide board, so the open picture adds one: a 10 by 3 row slide board
+  raised on the wall above the hatch (lit top edge, dark underside, peg handle) between two guide
+  rails, its shadow on the limewash below, a flat run of lit straw on the hatch floor with darker
+  dashes behind it, and a lit sill over the cleated ramp. Same marks on all three coops (the
+  hatch is the same size and shape; the base is 3 rows higher up the wall relative to the
+  frame). Winter: a little snow on the slide's top edge and a trodden patch on the sill. Hand
+  placed pixels only. Each spec JSON gets a `hatch` rect (slide, hatch and sill) and the open
+  file name. Review: `python3 objects/coop-review.py f2ch --tiers3 --open` writes
+  `build/review/f2ch-coop-deluxe-open-3x.png` and `f2ch-coop-deluxe-open-winter-3x.png`. Open
+  point for F6 or a later art step: the closed picture shows no slide, so closed and open differ
+  mainly by the raised board and the lit straw; a closed picture with the slide down over the
+  arch would make the swap read more clearly.
+
+- **F2ch2 (2026-12-17): closed coop hatches (Sonnet).** Ruling 5. `art-source/objects/coop-hatch-closed.py`
+  reads the six closed coop pictures at commit 6b7918fc (before any hatch work) and rewrites
+  them: the slide is down over the whole opening, the same oak board as the raised one in the
+  open pictures (lit top edge, board joint, peg handle, dark underside line at the sill) between
+  guide rails on the wall outside the jambs, no dark hole showing; the frame and the cleated ramp
+  are unchanged. Winter: a little snow on the slide's top edge. Hand placed pixels only. The open
+  pictures are byte identical (do not rerun `coop-hatch-open.py` after this: it reads HEAD, so
+  set its `REV` to 6b7918fc first). Review: `python3 objects/coop-review.py f2ch2 --tiers3` and
+  `--tiers3 --open`; closed shows a solid oak board, open shows the dark arch with lit straw and
+  the raised slide, clearly different at 1x and 3x.
+
+- **F2Ba (2026-12-17): big barn seed (Opus).** `art-source/objects/barn-big-seed.py` (`FROZEN`
+  False for now) reads the four base barn pictures at commit 2b16b8c9 with `git show` and
+  writes `barn-big.png`, `barn-big-winter.png` (gate closed), `barn-big-open.png` and
+  `barn-big-open-winter.png` (gate open); numbers in `objects/barn-big-spec.json`. Every row from
+  the wall plate down (80 to 127) is the base barn's own, closed and open, so size (112 by 128),
+  anchor (56, 127), footprint, people door, door tile (1, 3), gate, window, hat peg and plinth
+  match. Proposal 2, stepped up as the big coop (F2a): the thatch gives way to weathered oak
+  shingle on the same silhouette (the long hip and the cross gable kept), warm oak (bark 4 to 6)
+  with silver (timber 3 and 4), some weathered brown and a few newer browner shingles; the front
+  plane's courses run along the eave (4 rows: butt, two face rows, the butt shadow) with
+  staggered joints, the hips and the cross gable's planes have courses running back, the left
+  faces lit, the right in shade; an oak ridge capping with joints, oak hip cappings along both
+  arrises, a short capping back from the cross gable's apex, a valley line, a thin eave over a
+  dark fascia. Cross gable: a thin shingle verge over a three row oak bargeboard with drops every
+  4 px, a small finial. The round vent gives way to a boarded loft door (frame, planks, a ledge,
+  strap hinges, a lit sill) under a hoist beam projecting from the apex (top face, end grain, its
+  shadow), an iron pulley under the end, the rope down to a hook and a tied off end on a cleat.
+  Two short struts from the tie beam into the gable's corners. Winter: snow as shape on the front
+  plane, the hips and the cross gable's planes down to a ragged lower edge (hand offsets) with
+  the eave courses showing under it and a shadow line, a lip on the verge, the valley as a shade
+  crease, caps on the ridge capping, the finial, the hoist beam, the loft sill, the tie beam and
+  the struts; the shingle colour is the same all year. Open: the base barn's open gate under the
+  new roof. Structure pass only (per shingle choices, no dither or noise); a shape pass, a review
+  and a hand round follow. Review images: `build/review/f2Ba-barn-big-3x.png`,
+  `f2Ba-barn-big-winter-3x.png`, `f2Ba-barn-big-open-3x.png` and
+  `f2Ba-barn-big-open-winter-3x.png`, the cottage, the base barn and the big barn side by side,
+  the people and the cow by the big barn (`python3 objects/coop-review.py f2Ba --barn-tiers`,
+  with `--open`).
+
+- **F2Bb (2026-12-17): big barn shape pass (Opus).** `art-source/objects/barn-big-shape-pass.py`
+  starts from the F2Ba seed output (kept as `build/barn-big-f2Ba.png`, `-winter`, `-open` and
+  `-open-winter`) and writes the four PNGs; the PNGs are now the source and `barn-big-seed.py`
+  is frozen. Rows 80 to 127, size, anchor and palette unchanged. Silhouette: one straight hip
+  line per side from the top row (x 23 and 88) to the eave (x 0 and 111, row 72), the
+  thatch's rounded shoulders gone, the ridge capping's ends chamfered along it, a square eave.
+  Front plane: 16 courses of unequal height (5 at the eave to 3 by the ridge) whose lines
+  wander by a row and break in hand placed gaps, narrower shingles (5 to 8 px) from hand width
+  lists, a 2 px joint tick per shingle under the line, one tone per shingle from hand strings
+  (lit oak toward the ridge, a few old dark ones toward the eave, three newer ones), weathered
+  silver in nine larger hand placed patches (lighter silver above row 32). Hips: courses
+  parallel to the silhouette, the left hip lit with tones per shingle, the right hip one even
+  shade; arris cappings with a lit and a shade face and joints, the left one casting a line of
+  shadow on the front plane. Cross gable: planes in courses running back, a 3 row verge of
+  stacked ends, the bargeboard with a scalloped lower edge (lobes) and a drop at each cusp,
+  outlined against the limewash; a loft door of 12 by 14 inside its frame (two ledged leaves,
+  strap ends, a lit sill), the hoist beam over it (a lit arris, end grain, its shadow down the
+  wall and across the door head), an iron pulley, one rope and a hook (the tied off end and
+  cleat dropped, so nothing reads as rungs); the struts redrawn. Winter: from the fixed summer
+  plus snow: a crest on the ridge in three places, a ragged edge per column (hand list) with
+  the two or three eave courses showing, the snow's shadow line, drips, rounded lobes with
+  undersides in steps 0 and 1, the right hip and the gable's right plane in steps 0 to 1, the
+  valley as a crease, a lip on the verge, caps on the beam, the loft sill, the tie beam and the
+  struts. Open: the same roof over the open gate. Left for the review: the scallops are small
+  on so steep a rake and read only at 3x; the front courses can still lean a little toward
+  masonry at 1x. Review images: `build/review/f2Bb-barn-big-3x.png`, `-winter-3x.png`,
+  `-open-3x.png` and `-open-winter-3x.png`
+  (`python3 objects/coop-review.py f2Bb --barn-tiers`, with `--open`).
+
+- **F2Br (2026-12-17): big barn review and fixes (Opus).** A fresh reviewer ranked the F2Bb
+  misses: (1) the front plane read as brickwork, not shingle: wide, short shingles (5 to 8 px by
+  3 to 5) with 2 px joint ticks in a course line of nearly the shingles' own value, (2) the front
+  plane was lighter than the big coop's lit plane (luminance 137 against 122 in the home
+  palette) and nearly flat, lit oak spread over most courses, (3) the cross gable sat flat on
+  the roof with no cast shadow, (4) the winter's ten floating lumps read as smiles on the
+  blanket (the base barn's F2br fault again), (5) the winter's lower edge changed row every
+  column and read as a comb, (6) in winter the left arris and the valley went missing (the
+  valley a dotted line), the blanket one flat white, (7) the scallops on the bargeboard read
+  only at 3x. `art-source/objects/barn-big-review-fix.py` reads the F2Bb pictures at commit
+  f1c7f5af with `git show` (so a rerun is repeatable), imports the shape pass's geometry and
+  writes the four PNGs. Fixed 1 to 6: the front plane redrawn on 13 courses of longer exposure
+  (6 rows at the eave to 4 by the ridge) with the shape pass's gentle wander and a few hand
+  gaps, narrow shingles (3 to 4 px, a few 5) from hand width strings, so each shingle stands
+  taller than wide; a dark butt shadow on every course line, the joints a step darker than the
+  shingle and the whole course high, a lit butt row on each shingle, so horizontals lead and
+  the plane reads as riven oak; new hand tone strings with lit oak only in the top courses,
+  warm oak in the middle, shade and old dark toward the eave (luminance now 131), the silver
+  patches kept; a 2 px cast shadow on the front plane along the gable's right rake. Winter
+  rebuilt from the fixed summer with the shape pass's snow minus its lumps, a calmer hand edge
+  in runs with three low rounded lobes and fewer drips, a soft turn and a blue grey underside
+  on the edge row, the left arris as a crease through the snow, the valley one continuous
+  crease, the gable's shadow on the snow. Rows 80 to 127, size, anchor and palette unchanged;
+  the open pictures share the roof rows. Left: the scallops (7), which need a deeper lobe than
+  3 rows to read at 1x and belong to the hand round; the course lines' one row steps still
+  show at 3x as small breaks; the snow blanket stays calm and near white (steps 5 to 7 of the
+  snow ramp are almost one colour), as the base barn's. Review images:
+  `build/review/f2Br-barn-big-3x.png`, `-winter-3x.png`, `-open-3x.png` and
+  `-open-winter-3x.png` (`python3 objects/coop-review.py f2Br --barn-tiers`, with `--open`).
+
+- **F2Bh (2026-12-17): big barn hand draw round (Opus).** `art-source/objects/barn-big-hand.py`
+  starts from the F2Br pictures as committed (read with `git show` at 568d12e0, so a rerun never
+  applies the round twice), imports the geometry and the front plane painter from
+  `barn-big-review-fix.py` and writes the four PNGs; no dither, noise or generated streaks.
+  Front courses: each course one straight line (the one row wander steps read as small breaks
+  at 3x) with the review's few hand gaps where a butt sits flat; nine darker old shingles set
+  by hand in the tone strings; six lifted shingles, each with a lit butt and a second, softer
+  shadow row under it. Moss on the north side: small hand clumps on the butt lines low on the
+  shaded right hip and the front plane's lower right (leaf ramp), summer only. Bargeboard: the
+  3 row scallops gave way to a clean straight lower edge (a dark line) with a 2 px drop every
+  4 px and a soft limewash shadow line, so the board reads at 1x. Loft door: lighter planks
+  (siding 2, 4, 3) and lit ledges so it reads as boards, not a hole; the rope a step lighter
+  with its shadow; a J hook redrawn from a hand list. Winter, from the fixed summer: three
+  planes on the blanket, as the base barn's, in the snow ramp's own steps: the left hip lit
+  (7), the front plane one step down (5, 6 under the ridge), the right hip and the gable's
+  right plane one shade step (2); the left arris a soft crease (3, with 4 beside it on the
+  front), the right arris a crease in 1. Size, anchor, palette and rows 80 to 127 unchanged;
+  the open pictures share the roof rows. Left: the moss clumps are small at 1x; the silver
+  patches now sit in straight courses and can read as light bands near the ridge; the loft
+  door's planks stay warm red brown (the siding ramp). Review images:
+  `build/review/f2Bh-barn-big-3x.png`, `-winter-3x.png`, `-open-3x.png` and
+  `-open-winter-3x.png` (`python3 objects/coop-review.py f2Bh --barn-tiers`, with `--open`).
+
+- **F2Da (2026-12-17): deluxe barn seed (Opus).** `art-source/objects/barn-deluxe-seed.py`
+  (`FROZEN` False for now) reads the F2Bh big barn pictures at commit a660ebaa with `git show`
+  and writes `barn-deluxe.png`, `barn-deluxe-winter.png` (gate closed), `barn-deluxe-open.png`
+  and `barn-deluxe-open-winter.png` (gate open); numbers in `objects/barn-deluxe-spec.json`. Size
+  (112 by 128), anchor (56, 127), footprint, palette, the roof, the cross gable with its loft
+  door and hoist, the right bay and window, the people door (x 17 to 31, rows 91 to 123, door
+  tile (1, 3)) and the hat peg are the big barn's. Ruling 4, the wider double gate: x 38 to 73
+  (two leaves of 18, six planks each, against 41 to 70), still centred under the tie beam; the
+  gable posts move out to the beam's ends and become the jambs (x 34 to 37 and 74 to 78), so the
+  cross gable is unchanged and the window still fits; braces, grain and knots from hand lists,
+  14 px strap hinges, a longer latch bar, a wider stone step (x 35 to 76). A stone end wall in
+  the left bay (x 3 to 33, rows 83 to 116, over the plinth): coursed rubble in the cottage
+  chimney's and plinth's stone ramp, eight courses of hand stone widths a step darker than the
+  dressed work, quoins long and short at the corner, the people door in a dressed stone surround
+  (jamb stones left and right) under a long lintel stone; the knee brace, stud and timber lintel
+  are gone, the hat hangs on an iron peg in the stone. The roof line mark: a louvred cupola on the
+  ridge (body x 49 to 62, three oak louvres over the dark, a lit sill) under a little hipped oak
+  shingle cap, with an iron ball and arrow vane, centred over the gate. Chosen because the big
+  barn's silhouette is one long flat ridge: a vertical mark in its middle breaks it as the
+  deluxe coop's third gable did, reads from across the farm, stacks gate, loft door and cupola on
+  one axis, and is what a hay barn needs (air over the loft). Only 8 rows sit above the ridge, so
+  the body stands on the front plane under the ridge capping and the cap and vane fill the rows
+  above. Considered: a second cross gable or dormers, which do not fit beside the people door or
+  do not change the silhouette. Open: the base barn's open gate (F2bg) redrawn for 36 wide, a
+  9 column leaf at each jamb, the straw floor and sill widened by six hand columns. Winter: the
+  big barn's winter roof with snow on the cupola cap and sill and its shadow on the blanket, foot
+  snow on the plinth, caps on the lintel, the hat and the top quoin; the open winter has the
+  blown snow and a trodden step. Structure pass only; a shape pass, a review and a hand round
+  follow. For the shape pass: the rubble and the dressed stone sit close in value (stone steps 2
+  to 4), the right door jamb stones are only 2 px between the door and the gable post, the hat
+  covers the left jamb, the cupola's cap steps by 2 px per row and its vane is 3 rows, the open
+  leaves are tall for their swing. Review images: `build/review/f2Da-barn-deluxe-3x.png`,
+  `-winter-3x.png`, `-open-3x.png` and `-open-winter-3x.png`, the cottage, the big barn and the
+  deluxe barn side by side, the people and the cow by the deluxe
+  (`python3 objects/coop-review.py f2Da --barn-deluxe`, with `--open`).
+
+- **F2Db (2026-12-17): deluxe barn shape pass (Opus).** `art-source/objects/barn-deluxe-shape-pass.py`
+  starts from the F2Da seed output (kept as `build/barn-deluxe-f2Da.png`, `-winter`, `-open` and
+  `-open-winter`) and writes the four PNGs; the PNGs are now the source and `barn-deluxe-seed.py`
+  is frozen. Size, anchor, palette, the roof planes, the cross gable, the closed gate (x 38 to
+  73) and the people door (x 17 to 31, rows 91 to 123) unchanged. Stone end wall: redrawn from
+  one hand grid; dressed stone (quoins, jambs, lintel, base blocks) in faces of stone 4 with a
+  shade column and row of 3 and clean joints, the rubble in faces of stone 2 with a lit corner,
+  so the two sit two steps apart; a straight shadow row under the wall plate, then a thin rubble
+  course; the long pale lintel cut into three blocks with joints (x 10 to 34, rows 87 to 89), so
+  it reads as stone, not a plank. Quoins long and short (5 and 3), the left jamb long and short
+  against them (5 and 3), both short only in the hat's course; the hat moved to x 7 to 13
+  between them; the right jamb takes the gable post's outer column (3 px, x 32 to 34, the post
+  now x 35 to 37); both jambs carried down to the ground as base blocks, replacing the old
+  timber frame's feet. Cupola: one row lower; a clean hipped cap (1 px a row on the silhouette,
+  arrises at half that, lit left hip, two courses on the front, shade right hip, an eave), a
+  louvre of two thick slats (lit top, shade underside, dark depth at the right) between corner
+  posts, a lit sill, and an iron vane of four rows (a barbed head, a swallowtail, a spindle and a
+  ball). Open: leaves of 8 columns, foreshortened: the free edge drops at the head and lifts at
+  the foot, ledges and hinges follow the leaf, the far columns a step darker. Winter: the cap in
+  the big barn's three snow planes (left hip 7, front 6 and 5, right hip 2, the right arris a
+  crease in 1), a crest, three lobes over the dark eave with two drips, snow on the sill and the
+  cupola's shadow on the blanket; a cap on the lintel with low mounds, a drift on the plinth
+  against the wall, caps on the right base block and the hat. Numbers in the spec. Left for the
+  review: the rubble shows only in thin strips between quoins and jambs (the wall is 13 px left
+  of the door), so the wall reads mostly as dressed stone; the right jamb has no long and short
+  (no room against the post); the vane's head is small at 1x; the snow cap reads by its outline
+  against the blanket. Review images: `build/review/f2Db-barn-deluxe-3x.png`, `-winter-3x.png`,
+  `-open-3x.png` and `-open-winter-3x.png` (`python3 objects/coop-review.py f2Db
+  --barn-deluxe`, with `--open`).
+
+- **F2Dr (2026-12-17): deluxe barn review and fixes (Opus).** A fresh reviewer ranked the F2Db
+  misses: (1) the stone end wall read as pale tiles: the dressed stone was flat faces of stone 4
+  (the palest step) with a shade column and row, lighter than the cottage chimney and plinth it
+  should match and the brightest patch on the front after the limewash, (2) the rubble, in faces
+  of stone 2 beside joints of 1, read as joint coloured gaps between the quoins and the jamb,
+  not as stones, (3) in winter the drift (rows 114 to 116) sat on the wall stones above the
+  plinth and read as a floating band, flecks sat on the joint rows (x 7 and 13 at row 95, the
+  right base block at row 116), and the left bay had lost the plinth's top and foot snow that
+  the right bay keeps, (4) the vane's barbed head and square tail were the same size and read as
+  a wrench or a bone, (5) the cupola's cap had no cast shadow, so the snow cap read only by its
+  outline against the blanket. `art-source/objects/barn-deluxe-review-fix.py` reads the F2Db
+  pictures at commit f9299c7a with `git show` (so a rerun is repeatable) and writes the four
+  PNGs. Fixed 1 to 5: every wall stone reshaded in the cottage chimney's way on the F2Db stone
+  grid and joints: dressed stone a lit top row of 4, a body of 3, a shade column and foot row of
+  2, the quoins with a lit left arris of 4 on the corner; rubble a lit top of 3, a body of 2 and
+  a dark foot corner of 1, a step under the dressed work, so the bay now reads as the
+  chimney's stone; the winter wall rebuilt from the fixed summer with only ledge snow (the
+  lintel cap, the hat's crown) and the plinth's top and foot snow from the big barn's winter;
+  the vane an arrow (a longer head pointing west, a tail plate with a swallowtail notch and a lit
+  middle, the spindle and ball on the cupola's axis); a 2 px cast shadow from the cap's right
+  hip onto the roof. Size, anchor, palette, the people door, the gate rect, the roof and the
+  cross gable unchanged; the open pictures take every changed pixel of the closed ones, so they
+  share everything but the gate. Left for the hand round: the rubble strips stay 3 to 5 px
+  wide (the wall is 13 px left of the door) and the right jamb still has no long and short; the
+  winter cap's left hip merges with the ridge snow at rows 7 and 8; the vane is one dark row at
+  1x; the winter's outline warnings (39 on transparency) are the big barn's plinth and roof snow.
+  Review images: `build/review/f2Dr-barn-deluxe-3x.png`, `-winter-3x.png`, `-open-3x.png` and
+  `-open-winter-3x.png` (`python3 objects/coop-review.py f2Dr --barn-deluxe`, with `--open`).
+
+- **F2Dh (2026-12-17): deluxe barn hand draw round (Opus).** `art-source/objects/barn-deluxe-hand.py`
+  reads the F2Dr pictures at commit f64ad7e5 with `git show` (so a rerun never applies the round
+  twice) and writes the four PNGs; every mark from a hand list, no dither, noise or generated
+  streaks. Rubble: the short quoins (x 4 to 5) and the short jamb stones (x 15 to 16) are now 2
+  px, so long and short reads 5 against 2 and the rubble between them widens to 4 px; each rubble
+  stone redrawn from one hand grid as a rounded stone (joint corners, a lit top and left edge, a
+  dark foot), so it reads as rubble against the square dressed quoins; the course over the lintel
+  is four uneven stones (6, 4, 7 and 5 px) with rounded ends. Right jamb: no room for long and
+  short against the gable post, so a clean dressed edge, a lit arris down the door side of every
+  stone. Vane: a solid 5 px arrow head pointing west and a larger tail flag with a lit middle and
+  a swallowtail notch, so it reads as arrow and tail at 1x. Winter cupola: the ridge snow against
+  the cap's left hip drops to shade (5 and 6), so the cap stands off it. Accents: two small moss
+  clumps in the low joints and on the plinth corner (leaf 2 and 3); the gate step's lip worn in
+  the middle with a chip, the door step worn in the middle; on the gate a crack and a damp dark
+  plank foot on the left leaf and a nailed patch board with its shadow on the right, so the
+  leaves no longer mirror. Winter takes every summer change where its pixel matched (snow kept);
+  the open pictures take every closed change outside the gate rect, and their open leaves are
+  untouched (checked). Size, anchor, palette, the people door, the gate rect and the roof
+  unchanged. Left: the winter cap still parts from the ridge mainly by its outline; the step wear
+  is faint at 1x; the rubble stones are small rounded blobs at 1x; winter outline warnings (39 on
+  transparency) as before. Review images: `build/review/f2Dh-barn-deluxe-3x.png`,
+  `-winter-3x.png`, `-open-3x.png` and `-open-winter-3x.png` (`python3 objects/coop-review.py
+  f2Dh --barn-deluxe`, with `--open`).
+
+- **F2P (2026-12-17): barns polish pass (Opus).** `art-source/objects/barn-polish.py` reads all
+  twelve barn pictures at commit d489fbe9 with `git show` (so a rerun never applies the pass
+  twice) and writes them back; every mark from a hand list, no dither, noise or generated
+  streaks. Big barn roof (and the deluxe's, the same roof, carried where its pixels match): a
+  few whole silver shingles in each long silver run near the ridge turn to oak, so no silver
+  run is longer than 8 px and the courses no longer read as light bands; the three moss clumps
+  grow to mounds of 13 to 19 px with a lit top (leaf 5), a body and a dark foot, so they read at
+  1x (summer only, as F2Bh). Deluxe: the winter cupola cap's right hip drops two snow steps, a
+  clear shade side against the lit ridge snow; the rubble stones' lit tops go one step up and
+  the course over the lintel gets lit middles, so the rounding reads at 1x; the gate and door
+  step wear and the chip go a step darker. Base and big barn left bay: the knee brace over the
+  hat read as two crossed sticks and is one clean brace now (the right bay's, mirrored, a row
+  shorter so the hat has air); the hat brim's dark underside loses its end pixels so it no
+  longer butts the post. Set consistency: the people door step is worn in the middle on all
+  three tiers, and the base and big barns' plinth corner carries the deluxe's small moss clump.
+  Winter takes every summer change where its pixel matched; the open pictures take every closed
+  change outside the gate rect, their open leaves untouched (asserted). Size, anchor, palette,
+  the people door and the gate rects unchanged; winter outline warnings on transparency as
+  before. Review images: `build/review/f2-barns-all-3x.png`, `-winter-3x.png`, `-open-3x.png`
+  and `-open-winter-3x.png` (the f2P `--barn-tiers` frame plus the rightmost 460 px of the f2P
+  `--barn-deluxe` frame).
