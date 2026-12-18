@@ -587,3 +587,26 @@ with its stable. Look only, never sampled (ADR 0002).
   snow ramp are almost one colour), as the base barn's. Review images:
   `build/review/f2Br-barn-big-3x.png`, `-winter-3x.png`, `-open-3x.png` and
   `-open-winter-3x.png` (`python3 objects/coop-review.py f2Br --barn-tiers`, with `--open`).
+
+- **F2Bh (2026-12-17): big barn hand draw round (Opus).** `art-source/objects/barn-big-hand.py`
+  starts from the F2Br pictures as committed (read with `git show` at 568d12e0, so a rerun never
+  applies the round twice), imports the geometry and the front plane painter from
+  `barn-big-review-fix.py` and writes the four PNGs; no dither, noise or generated streaks.
+  Front courses: each course one straight line (the one row wander steps read as small breaks
+  at 3x) with the review's few hand gaps where a butt sits flat; nine darker old shingles set
+  by hand in the tone strings; six lifted shingles, each with a lit butt and a second, softer
+  shadow row under it. Moss on the north side: small hand clumps on the butt lines low on the
+  shaded right hip and the front plane's lower right (leaf ramp), summer only. Bargeboard: the
+  3 row scallops gave way to a clean straight lower edge (a dark line) with a 2 px drop every
+  4 px and a soft limewash shadow line, so the board reads at 1x. Loft door: lighter planks
+  (siding 2, 4, 3) and lit ledges so it reads as boards, not a hole; the rope a step lighter
+  with its shadow; a J hook redrawn from a hand list. Winter, from the fixed summer: three
+  planes on the blanket, as the base barn's, in the snow ramp's own steps: the left hip lit
+  (7), the front plane one step down (5, 6 under the ridge), the right hip and the gable's
+  right plane one shade step (2); the left arris a soft crease (3, with 4 beside it on the
+  front), the right arris a crease in 1. Size, anchor, palette and rows 80 to 127 unchanged;
+  the open pictures share the roof rows. Left: the moss clumps are small at 1x; the silver
+  patches now sit in straight courses and can read as light bands near the ridge; the loft
+  door's planks stay warm red brown (the siding ramp). Review images:
+  `build/review/f2Bh-barn-big-3x.png`, `-winter-3x.png`, `-open-3x.png` and
+  `-open-winter-3x.png` (`python3 objects/coop-review.py f2Bh --barn-tiers`, with `--open`).
