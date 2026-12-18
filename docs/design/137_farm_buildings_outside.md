@@ -705,3 +705,27 @@ with its stable. Look only, never sampled (ADR 0002).
   1x; the winter's outline warnings (39 on transparency) are the big barn's plinth and roof snow.
   Review images: `build/review/f2Dr-barn-deluxe-3x.png`, `-winter-3x.png`, `-open-3x.png` and
   `-open-winter-3x.png` (`python3 objects/coop-review.py f2Dr --barn-deluxe`, with `--open`).
+
+- **F2Dh (2026-12-17): deluxe barn hand draw round (Opus).** `art-source/objects/barn-deluxe-hand.py`
+  reads the F2Dr pictures at commit f64ad7e5 with `git show` (so a rerun never applies the round
+  twice) and writes the four PNGs; every mark from a hand list, no dither, noise or generated
+  streaks. Rubble: the short quoins (x 4 to 5) and the short jamb stones (x 15 to 16) are now 2
+  px, so long and short reads 5 against 2 and the rubble between them widens to 4 px; each rubble
+  stone redrawn from one hand grid as a rounded stone (joint corners, a lit top and left edge, a
+  dark foot), so it reads as rubble against the square dressed quoins; the course over the lintel
+  is four uneven stones (6, 4, 7 and 5 px) with rounded ends. Right jamb: no room for long and
+  short against the gable post, so a clean dressed edge, a lit arris down the door side of every
+  stone. Vane: a solid 5 px arrow head pointing west and a larger tail flag with a lit middle and
+  a swallowtail notch, so it reads as arrow and tail at 1x. Winter cupola: the ridge snow against
+  the cap's left hip drops to shade (5 and 6), so the cap stands off it. Accents: two small moss
+  clumps in the low joints and on the plinth corner (leaf 2 and 3); the gate step's lip worn in
+  the middle with a chip, the door step worn in the middle; on the gate a crack and a damp dark
+  plank foot on the left leaf and a nailed patch board with its shadow on the right, so the
+  leaves no longer mirror. Winter takes every summer change where its pixel matched (snow kept);
+  the open pictures take every closed change outside the gate rect, and their open leaves are
+  untouched (checked). Size, anchor, palette, the people door, the gate rect and the roof
+  unchanged. Left: the winter cap still parts from the ridge mainly by its outline; the step wear
+  is faint at 1x; the rubble stones are small rounded blobs at 1x; winter outline warnings (39 on
+  transparency) as before. Review images: `build/review/f2Dh-barn-deluxe-3x.png`,
+  `-winter-3x.png`, `-open-3x.png` and `-open-winter-3x.png` (`python3 objects/coop-review.py
+  f2Dh --barn-deluxe`, with `--open`).
