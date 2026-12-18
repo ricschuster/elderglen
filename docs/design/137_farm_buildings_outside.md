@@ -1161,3 +1161,25 @@ with its stable. Look only, never sampled (ADR 0002).
   images: `art-source/build/review/f5a-cabin-3x.png` and `f5a-cabin-winter-3x.png`
   (`python3 objects/coop-review.py f5a --cabin`: the cottage, the base barn and the cabin at tier
   0, 1 and 2, a human and a Brimmer either side of the tier 0 cabin).
+- **F5b (2026-12-18): log cabin shape pass (Opus).** `art-source/objects/cabin-log-shape-pass.py`
+  reads the six F5a pictures at bc71bdaf with `git show` (a rerun never applies an edit twice),
+  shapes the base, lays the parts over it and writes the six `cabin-log*.png`; the PNGs are now the
+  source and `cabin-log-seed.py` is frozen. All marks are hand lists. Size, anchor, footprint,
+  door, window, step, bargeboard and chimney place are the seed's; every tier still matches the
+  base outside the parts and their shadows. **Thatch:** calm fields that end in straw fingers lying
+  down the slope (the hard light step is gone), single straws, cut ends at the eave ends and under
+  the verge, a rolled ridge with one hazel binding, a scalloped skirt on both slopes and a round cut
+  end over the peak. **Logs:** the joints wander so the logs taper, the lime breaks where two logs
+  touch, six knots, short checks, two weathered logs; ten log ends from six drawings, each in its
+  own place. **Stones:** unequal hand set stones in the plinth and the chimney, a little moss. **The
+  hat is gone:** the barn's hat is 7 px wide and only 4 px are clear between the log ends and the
+  hood's post; the carved bargeboard is the Brimmer hand (`hatPeg` removed from
+  `cabin-log-spec.json`). **Porch hood** (same box): narrow oak shingles in the silo cap's silvered
+  timber with a few brown ones, three courses, a lit top, a ragged edge over the oak rail, a deep
+  shadow on the lintel and door, small knee braces on the posts. It paints only itself and darkens
+  what is under it, so the stone and plank cabins can use it. **Loft window:** a light oak frame
+  and two tall panes; **flower boxes:** red and yellow blooms two pixels across over dark leaves.
+  Winter: one soft cap whose melt edge swells and thins along the verge over bare thatch, the roll
+  a soft fold under it, uneven snow on the hood, plinth ledge and log ends, evergreen sprigs with
+  red berries in the boxes. Review images: `art-source/build/review/f5b-cabin-3x.png` and
+  `f5b-cabin-winter-3x.png`.
