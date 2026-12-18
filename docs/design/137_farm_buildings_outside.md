@@ -114,8 +114,7 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
 
 ## Open
 
-- None for the design. F3 (silo, rulings 6; stable, ruling 7) is in build: seed, shape pass,
-  independent review, hand draw round, then the owner's look.
+- None for the design. F3 silo and stable approved 2026-12-18; F4 (greenhouse) is next.
 
 ## Done: F0 references (2026-12-17d)
 
@@ -961,3 +960,6 @@ with its stable. Look only, never sampled (ADR 0002).
   (40 px) and palette unchanged; no dither, noise or generated streaks. Review images:
   `art-source/build/review/f3th-stable-3x.png` and `f3th-stable-winter-3x.png`
   (`python3 objects/coop-review.py f3th --stable`).
+
+- **F3 stable owner's look (2026-12-18):** "Approved." F3 (silo and stable) is done; F4 (the greenhouse,
+  ruling 3) is next.
