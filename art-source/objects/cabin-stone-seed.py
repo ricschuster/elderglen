@@ -18,9 +18,9 @@ Outside the parts' boxes every tier has the base's pixels (asserted).
 
 Run from art-source/:
     python3 objects/cabin-stone-seed.py
-Structure pass only: masses, materials, ramps, values. It is frozen after the F5d shape pass:
-then set FROZEN = True; the PNGs are the source and this script refuses to write over them unless
---force. Hand lists only: no dither, noise or generated streaks.
+Structure pass only: masses, materials, ramps, values. Frozen since the F5d shape pass
+(cabin-stone-shape-pass.py): the PNGs are the source and this script refuses to write over them
+unless --force. Hand lists only: no dither, noise or generated streaks.
 """
 import importlib.util
 import io
@@ -32,7 +32,7 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FROZEN = False
+FROZEN = True
 TIERS = ("", "-t1", "-t2")
 for _t in TIERS:
     for _s in ("", "-winter"):

@@ -1255,3 +1255,25 @@ with its stable. Look only, never sampled (ADR 0002).
   `art-source/build/review/f5c-cabin-stone-3x.png` and `f5c-cabin-stone-winter-3x.png`
   (`python3 objects/coop-review.py f5c --cabin-stone`: the log cabin, the silo, the base barn and
   the stone cabin at tier 0, 1 and 2, a human and a Brimmer either side of the tier 0 cabin).
+- **F5d (2026-12-18): stone cabin shape pass (Opus).** `art-source/objects/cabin-stone-shape-pass.py`
+  reads the six F5c pictures at a1f28196 with `git show` (a rerun never applies an edit twice; no
+  file in `build/` needed), redraws the base once, carries it to every tier and writes the six
+  `cabin-stone*.png`; the PNGs are now the source and `cabin-stone-seed.py` is frozen. Fixed, worst
+  first: (1) the **roof's** patchwork of blocks is seven courses of oak shingle a side in the silo
+  cap's bark brown, with uneven butts over a thin shade line, a few short soft seams, one broad
+  light near the ridge and two silvered shingles; the right slope is one shade darker with a
+  narrower chimney shadow; the thin verge is notched where a course ends, and the ridge is two worn
+  boards; (2) the **chimney** has unequal rounded stones, lit at the top left, the right side in
+  shade; (3) the **plinth** has large hand set stones of unequal length under a lit ledge; (4) the
+  **corner stones** are rough, unequal and bite into the wall, the slivers by the door are gone, and
+  a shallow arch of five stones replaces the slab over the window; (5) the **wall** keeps its
+  rounded fieldstones, larger low down, a few of them warm, with thinner side joints, and the black
+  under the verge is now a soft shade. A little moss at the plinth's foot (summer only) and a worn
+  mark on the step. Winter takes every summer change where the seed's winter matched its summer; the
+  snow is redrawn to end on the thin verge, stepping at the butts. Size, anchor, footprint,
+  silhouette, door, window, hood, parts and palette unchanged, and every tier still matches the base
+  outside the parts and their shadows (asserted). Hand lists only: no dither, noise or generated
+  streaks. Left for the review: the left slope's courses can read as boards at 1x, the arch's end
+  stones are small, and the warm stones are few. Review images:
+  `art-source/build/review/f5d-cabin-stone-3x.png`, `f5d-cabin-stone-winter-3x.png`
+  (`python3 objects/coop-review.py f5d --cabin-stone`) and `f5d-before-after.png`.
