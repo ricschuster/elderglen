@@ -108,6 +108,9 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
    `src/core/animals.ts` "Where the horse waits") to a tile inside the stable's front row, and
    that tile stops blocking. Considered: the horse in front as today; a closed loose box with a
    half door.
+   **Owner, 2026-12-18 (F3tb):** the horse a tad taller, so the opening too: the horse is about
+   34 px tall (the review stand-in; the horse sprite is drawn to it), the stable's beam underside
+   40 px above the ground.
 
 ## Open
 
