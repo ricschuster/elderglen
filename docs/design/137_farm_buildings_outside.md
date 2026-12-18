@@ -1134,3 +1134,30 @@ with its stable. Look only, never sampled (ADR 0002).
   `f4-greenhouse-look-3x.png` (summer over winter).
 - **F4 greenhouse owner's look (2026-12-18):** "Approved." As drawn in F4h, the pale winter ruin
   floor included. F4 is done; F5 (the cabins and the building site) is next.
+- **F5a (2026-12-18): log cabin seed (Opus).** `art-source/objects/cabin-log-seed.py` writes
+  `objects/cabin-log.png`, `cabin-log-t1.png` and `cabin-log-t2.png` and the three `-winter`
+  pictures, 64 by 100, anchor bottom centre (32, 99); the bottom 48 rows (52 to 99) are the 4 by 3
+  footprint, the ridge rises to row 6 and the chimney to row 0. No overhang past 64 px. Numbers in
+  `objects/cabin-log-spec.json`. Ruling 9 in the cottage family's ramps: the gable end to the
+  front, round oak logs in 6 px courses with pale lime chinking, crossed log ends stacked at both
+  corners, a fieldstone plinth (ledge row 88). The thatch is the barns' cross gable as a whole
+  building: a 7 px verge lip (underside row 28 at the peak, 58 at the eave ends), two slopes
+  running back 15 rows, lit left and shaded right, a block cut ridge with two hazel liggers. A
+  fieldstone chimney (x 45 to 54) comes through the right slope. **Door** on the 2nd tile: the
+  coop's ledged door, leaf x 17 to 30, rows 63 to 95 (33 px), a little left of the peak, under a
+  pegged lintel, on a stone step (x 12 to 35, rows 96 to 99, wide enough for the hood's posts).
+  The cottage's window (x 39 to 54, rows 70 to 81) right of it. The Brimmer hand: a carved
+  bargeboard with drops and a pendant, the lintel's pegs, a small hat on a peg left of the door.
+  **Upgrades are parts over the one base:** tier 1 a shingled pent hood (x 10 to 37, rows 53 to 63)
+  on two oak posts on the step; tier 2 also a loft window in the gable (x 27 to 36, rows 38 to 46)
+  and flower boxes under both windows; tier 3 as tier 2. The script checks that every tier keeps
+  the base's pixels outside the parts' boxes, and its silhouette. Winter: snow as shape on both
+  slopes (lawn 7, 3 and 2 on the shaded right) over a thatch rim at the verge, the chimney, the
+  plinth ledge, the step's ends, the sills and the hood; evergreen sprigs under snow in the boxes;
+  thatch colour unchanged. Structure pass only; the F5b shape pass follows (the thatch's straw is
+  ruled streaks and its left slope has a hard light step at the eave; the logs are straight and
+  all alike; the log ends are one stamp; the hat is a red blob; the hood's shingles read as bricks
+  and stand out little from the logs at 1x in summer; the snow's edges are regular). Review
+  images: `art-source/build/review/f5a-cabin-3x.png` and `f5a-cabin-winter-3x.png`
+  (`python3 objects/coop-review.py f5a --cabin`: the cottage, the base barn and the cabin at tier
+  0, 1 and 2, a human and a Brimmer either side of the tier 0 cabin).

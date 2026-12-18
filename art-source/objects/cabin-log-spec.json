@@ -1,0 +1,95 @@
+{
+  "comment": "Log guest cabin (note 137, F5a, ruling 9), objects/cabin-log.png (tier 0), cabin-log-t1.png (tier 1: the porch hood) and cabin-log-t2.png (tier 2 and 3: also the loft window and the flower boxes), each with a -winter sibling; seeded by objects/cabin-log-seed.py (frozen after the F5b shape pass: the PNGs are then the source). Same size and silhouette in every tier; the parts are drawn over the base. All numbers in the picture's pixels. The bottom 48 rows (52 to 99) are the 4 by 3 tile footprint, 64 wide; the roof rises above it and the chimney to row 0. Anchor bottom centre. No overhang past the footprint's width. The door is on the front row's 2nd tile; the gable's peak is on the centre. The mailbox (note 110) is a separate piece on the tile below the right end; the tile in front of the door stays free.",
+  "width": 64,
+  "height": 100,
+  "anchor": {
+    "x": 32,
+    "y": 99
+  },
+  "baseRow": 95,
+  "solid": {
+    "x": 0,
+    "y": 52,
+    "w": 64,
+    "h": 48
+  },
+  "footprint": {
+    "w": 4,
+    "h": 3
+  },
+  "doorTile": {
+    "x": 1,
+    "y": 2
+  },
+  "door": {
+    "x": 17,
+    "y": 63,
+    "w": 14,
+    "h": 33
+  },
+  "doorstep": {
+    "x": 12,
+    "y": 96,
+    "w": 24,
+    "h": 4
+  },
+  "window": {
+    "x": 39,
+    "y": 70,
+    "w": 16,
+    "h": 12
+  },
+  "chimneyTop": {
+    "x": 50,
+    "y": 0
+  },
+  "hatPeg": {
+    "x": 9,
+    "y": 71
+  },
+  "hood": {
+    "fromTier": 1,
+    "x": 10,
+    "y": 53,
+    "w": 28,
+    "h": 11,
+    "posts": [
+      {
+        "x": 13,
+        "y": 64,
+        "w": 2,
+        "h": 33
+      },
+      {
+        "x": 33,
+        "y": 64,
+        "w": 2,
+        "h": 33
+      }
+    ]
+  },
+  "loftWindow": {
+    "fromTier": 2,
+    "x": 27,
+    "y": 38,
+    "w": 10,
+    "h": 9
+  },
+  "flowerBoxes": {
+    "fromTier": 2,
+    "boxes": [
+      {
+        "x": 38,
+        "y": 81,
+        "w": 18,
+        "h": 5
+      },
+      {
+        "x": 26,
+        "y": 46,
+        "w": 12,
+        "h": 5
+      }
+    ]
+  }
+}
