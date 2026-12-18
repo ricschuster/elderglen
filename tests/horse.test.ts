@@ -151,16 +151,17 @@ describe("the stable", () => {
     expect(buildingProblem(h, "stable")).toContain("busy");
   });
 
-  it("covers 4 by 2 tiles, all solid, with the horse's place in front", () => {
+  it("covers 4 by 2 tiles, solid but for the horse's tile in the front row", () => {
     const g = stabled();
     const s = siteOf(g, "stable", "farm")!;
+    const home = stableHome(g, "farm")!;
+    expect(home).toEqual({ x: s.x + 1, y: s.y + STABLE_FOOTPRINT.h - 1 });
     for (let dx = 0; dx < STABLE_FOOTPRINT.w; dx++)
       for (let dy = 0; dy < STABLE_FOOTPRINT.h; dy++)
-        expect(stableBlocks(g, "farm", s.x + dx, s.y + dy)).toBe(true);
+        expect(stableBlocks(g, "farm", s.x + dx, s.y + dy)).toBe(
+          !(s.x + dx === home.x && s.y + dy === home.y),
+        );
     expect(stableBlocks(g, "farm", s.x + 4, s.y)).toBe(false);
-    const home = stableHome(g, "farm")!;
-    expect(stableBlocks(g, "farm", home.x, home.y)).toBe(false);
-    expect(home.y).toBe(s.y + STABLE_FOOTPRINT.h);
   });
 
   it("blocks clutter and the tile in front, like the coop", () => {

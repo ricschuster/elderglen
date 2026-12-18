@@ -1559,3 +1559,15 @@ with its stable. Look only, never sampled (ADR 0002).
   player on the barn's new door tile): `art-source/build/review/f6c-open.png`, `f6c-closed.png`.
   Probed in the browser: the new door tile has the exit and walks, the old one is blocked.
   Tests: `tests/buildingopen.test.ts`; barn and placement tests moved to door offset 1.
+- F6d (the horse inside the stable, in game): `stableHome` in `src/core/animals.ts` is now the
+  stable's `horseTile`, the front row's 2nd tile (offset (1, 1), `FOOTPRINTS.stable.doorX`), and
+  `stableBlocks` leaves that tile open; the back row, the two corner post tiles and the trough tile
+  stay solid. The tile in front of it is the stable's door tile (`doorAt`), so placement still keeps
+  it clear and the player reaches the horse from there facing up; mounting, the whistle and the day
+  end return all read `horseSpot` and moved with it. Nothing saved holds the old home tile (a save
+  keeps the stable site; a horse left out keeps its own spot). The placeholder horse is drawn on
+  its own graphics (`FarmScene.horseGfx`) sorted just over the stable picture on that row, so it
+  shows under the roof in front of the back wall. Review images (3x, player beside the stable):
+  `art-source/build/review/f6d-stable.png`, `f6d-stable-winter.png`. Probed in the browser: the
+  horse tile does not block, the back row and post do, the tile in front is free and aims at the
+  horse. Test: `tests/horse.test.ts`.

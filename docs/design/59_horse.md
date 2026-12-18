@@ -9,13 +9,13 @@ game (`19_valley_layout.md`, area sizes).
 Numbers are placeholders for note 07.
 
 - **Stable.** A fifth carpenter row, placed with the placement screen of note 60
-  (Place, Move, Take down). 4 by 2 tiles, all solid, no interior. 10,000g, 100
+  (Place, Move, Take down). 4 by 2 tiles, all solid but the horse's tile, no interior. 10,000g, 100
   Hardwood and 5 iron bars (real Hardwood since 2026-11-07, note 43), two
   days, horse included. One carpenter job at a time, like the coop and barn.
   Taking it down returns half (5,000g, 50 Hardwood, 2 iron bars) and the horse
   leaves with it, name and all.
-- **The horse** waits on the tile in front of the stable (the tile placement
-  keeps free). The morning report says when the stable is finished.
+- **The horse** waits inside the stable, on its front row's 2nd tile (note 137
+  F6d; that tile does not block, the tile in front of it stays free). The morning report says when the stable is finished.
 - **Riding.** Action facing the horse gets on, Action again gets off, anywhere.
   Tools and fishing are refused while mounted. Speed is 6.6 over our run speed
   of 5, a factor of 1.32 (the saved Speed page). Terrain costs do not exist yet.

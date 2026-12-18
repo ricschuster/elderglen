@@ -586,6 +586,8 @@ export class FarmScene extends Phaser.Scene {
   /** Bombs the host is counting down for this guest, drawn blinking until the blast message (note 109). */
   guestLit: { x: number; y: number; until: number }[] = [];
   wash!: Phaser.GameObjects.Graphics;
+  /** The placeholder horse, sorted over the stable picture (note 137 F6d). */
+  horseGfx?: Phaser.GameObjects.Graphics;
   /** Tracker arrows at the screen edge, on the UI camera (note 07). */
   trackerGfx!: Phaser.GameObjects.Graphics;
   /** Dusk over the farm: fades in toward nightfall, which moves by season. */
@@ -896,7 +898,8 @@ export class FarmScene extends Phaser.Scene {
       dateOf(this.state.day.clock.day).season,
     );
     this.wash = this.add.graphics().setDepth(DEPTH.decal + 1);
-    world.push(this.ground, this.wash);
+    this.horseGfx = this.add.graphics();
+    world.push(this.ground, this.wash, this.horseGfx);
     // A floor made in dangerous mode takes a red tint over the ground (placeholder).
     if (this.floorState?.dangerous)
       world.push(

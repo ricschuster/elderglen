@@ -1628,15 +1628,25 @@ export function drawStable(farm: FarmScene): void {
     a.build?.building === "stable" && !a.stableBuilt,
     0x7a5a3a,
   );
+  const g = farm.horseGfx?.clear();
+  if (!g) return;
   const spot = farm.horseSpot();
   if (!spot) return;
   const ts = farm.map.tileSize;
-  farm.wash
-    .fillStyle(0x8a5a33, 1)
-    .fillRect(spot.x * ts + 3, spot.y * ts + ts - 14, ts - 6, 14);
-  farm.wash
-    .fillStyle(0x5b3a1e, 1)
-    .fillRect(spot.x * ts + ts - 8, spot.y * ts + ts - 18, 5, 6);
+  // Over the stable picture on the same row, so the horse shows under the roof.
+  g.setDepth(tileDepth(spot.y, ts) + 0.05);
+  g.fillStyle(0x8a5a33, 1).fillRect(
+    spot.x * ts + 3,
+    spot.y * ts + ts - 14,
+    ts - 6,
+    14,
+  );
+  g.fillStyle(0x5b3a1e, 1).fillRect(
+    spot.x * ts + ts - 8,
+    spot.y * ts + ts - 18,
+    5,
+    6,
+  );
 }
 
 /** The silo: a round grey tower, scaffolding while it is built. */
