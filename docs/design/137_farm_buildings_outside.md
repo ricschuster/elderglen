@@ -65,7 +65,7 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
 - **F3:** silo and stable.
 - **F4:** the greenhouse, ruin and repaired.
 - **F5:** the three cabins and the building site.
-- **F6 in game:** pictures replace the placeholders, the fade behind roofs (as the greenhouse),
+- **F6 in game (built 2026-12-18, owner's look in game left):** pictures replace the placeholders, the fade behind roofs (as the greenhouse),
   seasons, snow, night.
 
 ## Questions for the owner (2026-12-17d)
@@ -148,7 +148,7 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
 ## Open
 
 - None for the design. F3 silo and stable and F4 greenhouse approved 2026-12-18, and the F5
-  three cabins and the four building sites the same day. Only F6 (the pictures in game) is left.
+  three cabins and the four building sites the same day. F6 (the pictures in game) was built 2026-12-18; the owner's look in game is left.
 
 ## Done: F0 references (2026-12-17d)
 
@@ -1584,3 +1584,14 @@ with its stable. Look only, never sampled (ADR 0002).
   it is. Review images (3x, log, stone and plank at tier 0 and tier 2):
   `art-source/build/review/f6e-cabins.png`, `f6e-cabins-winter.png` (the player stands behind the
   middle cabin in the top shot, which shows the fade).
+- **F6f, the building sites in game (2026-12-18):** while the carpenter builds a coop, barn,
+  stable (`a.build.building`, not yet built) or silo (`siloDays > 0`), its `siteLookKey(of, season)`
+  picture draws on the footprint in the same pass as the building pictures
+  (`farmBuildingPictures`), sorted and fading like them, and `pictured()` now also covers a
+  site, so the brown scaffold lines stay only as the fallback (art off, texture missing). Winter
+  picture in winter. Cabins have no site (ruling 10); the farm house `drawBuild` scaffold and the
+  tier upgrade of a built coop or barn are unchanged. Found: the footprint does not block while the
+  building is under way (`coopBlocks` and the others test `built`), as before; a follow-up if the
+  site should be solid. Review images: `art-source/build/review/f6f-sites.png`,
+  `f6f-sites-winter.png` (coop, barn, stable, silo; the player stands beside the stable and
+  silo). F6 is built; the owner's look in game is left.
