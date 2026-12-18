@@ -15,6 +15,8 @@ edit twice), redraws what read wrong and writes objects/site-{coop,barn,stable,s
   6. Timbers: edge steps (NICKS), grain, knots (GRAIN, KNOTS) and cut joints (SEATS).
   7. Winter: the new summer pictures under hand listed snow (SNOW), a digit of depth a column.
 
+Frozen since the F5n review fixes (site-review-fix.py), which loads its helpers; the PNGs are the
+source, and a run here would write the F5m pictures over them.
 Hand lists only: no dither, noise or generated streaks.
 Run from art-source/:  python3 objects/site-shape-pass.py
 """

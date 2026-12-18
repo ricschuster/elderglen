@@ -1470,3 +1470,28 @@ with its stable. Look only, never sampled (ADR 0002).
   back course is still the weakest part at 1x; the silo's earth floor is a sliver; the snowed hat
   loses some of its crown. Review images: `art-source/build/review/f5m-site-3x.png` and
   `f5m-site-winter-3x.png` (`python3 objects/coop-review.py f5m --site`).
+- **F5n (2026-12-18): building site review and fixes (Opus).** A fresh reviewer ranked the F5m misses
+  beside the finished buildings: (1) the back plinth course hung in the air between the posts, with
+  reddish crumbs under it, (2) the silo read as a hooped cage in a heap of rubble, its hoop ends as
+  rings and its pile over a third of the stone, (3) the beams and posts stepped so often that sawn
+  oak passed for crooked poles, (4) nothing inside the frames stood on anything, (5) single shavings
+  read as stray pixels, (6) the winter plinth foot was noisy, (7) the snowed hat was a red bar,
+  (8) the trestle legs were speckled. `art-source/objects/site-review-fix.py` reads the four F5m
+  summer pictures at 2f559b9b with `git show` (a rerun never applies a fix twice) and writes the
+  eight `site-*.png`; `site-shape-pass.py` is frozen. Fixed 1 to 8: the **back course** is gone and
+  **trodden bare earth** lies inside the frame in its place, with a broken edge, a few scuffs and
+  blades of grass and no outline (a low flat course was tried and still hung in the air as a rail);
+  the stable's back posts now stand on it; the **edges** of beams and posts run straight, with one
+  step kept on one post a picture; the **silo's** ring is the finished tower's foot, a lit ledge over
+  large stones with the tower's first two stones begun on it, the poles stand on the ledge one px
+  further in, the hoops lap them and end at their edge, and the pile is two boards low at the right;
+  the **hat's** crown is a row taller and keeps only a thin cap of snow; the **shavings** are one
+  small heap of sawdust under each trestle, none in winter or at the silo. **Winter:** the earth is
+  pale trampled snow, bare under the stack and trestle, and the plinths' feet stand in an even drift
+  like the finished barn's. Sizes, anchors, footprints, openings and `site-spec.json` unchanged.
+  New ramps on the sites: `thatch` 4 and `bark` 4 for the earth (`soil` graded too red). Hand lists
+  only: no dither, noise or generated streaks. Left for the hand draw round: the earth is one flat
+  tone close up; the tower's first two stones are dim inside the ring; the stable's leaning
+  rafters still step unevenly; the winter's trampled snow is faint at 1x. Review images:
+  `art-source/build/review/f5n-site-3x.png` and `f5n-site-winter-3x.png`
+  (`python3 objects/coop-review.py f5n --site`).
