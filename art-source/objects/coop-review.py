@@ -21,6 +21,14 @@ with --open the open gate pictures, {prefix}-barn-big-open-3x.png and -open-wint
 With --barn-deluxe (note 137 F2Da): the same with the big barn and the deluxe barn, the people by
 the deluxe barn's doors; writes build/review/{prefix}-barn-deluxe-3x.png and -winter-3x.png, with
 --open {prefix}-barn-deluxe-open-3x.png and -open-winter-3x.png.
+With --silo (note 137 F3sa): the cottage, the base barn and the silo side by side, a human and a
+Brimmer by the silo, a hen in front; writes build/review/{prefix}-silo-3x.png and -winter-3x.png.
+With --stable (note 137 F3ta): the cottage, the base barn, the silo and the stable side by side, a
+human and a Brimmer by the stable and a flat horse size stand-in (34 by 34, review only) on the
+stable's horse tile; writes build/review/{prefix}-stable-3x.png and -winter-3x.png.
+With --greenhouse (note 137 F4a): the cottage, the repaired greenhouse and the ruin side by side
+(greenhouse-v2*.png), a human and a Brimmer either side of the repaired house's door; writes
+build/review/{prefix}-greenhouse-3x.png and -winter-3x.png.
 """
 import os
 import re
@@ -138,6 +146,102 @@ def barn_tiers(winter, opened, stems=("barn", "barn-big")):
     return out.resize((Wd * K, Hd * K), Image.NEAREST)
 
 
+def silo_scene(winter):
+    v = "home-winter" if winter else "home"
+    sfx = "-winter" if winter else ""
+    cot, barn, silo = (pic(f"{n}{sfx}.png", v) for n in ("cottage", "barn", "silo"))
+    G = 160
+    Wd, Hd = 6 + cot.width + 14 + barn.width + 20 + silo.width + 30, G + 14
+    out = Image.new("RGBA", (Wd, Hd), (200, 214, 220, 255) if winter else (150, 196, 214, 255))
+    grass = (226, 232, 236, 255) if winter else (96, 148, 62, 255)
+    out.paste(Image.new("RGBA", (Wd, Hd - (G - 60)), grass), (0, G - 60))
+    out.alpha_composite(cot, (6, G - cot.height + 1))
+    bx = 6 + cot.width + 14
+    out.alpha_composite(barn, (bx, G - barn.height + 1))
+    sx = bx + barn.width + 20
+    out.alpha_composite(silo, (sx, G - silo.height + 1))
+    human, brim = figure("human-m"), figure("halfling-m")
+    hen = animal("animal-chicken")
+    stand = [(human, sx - 14, G + 6, "fig"), (brim, sx + 50, G + 4, "fig"),
+             (hen, sx + 18, G + 7, "ani")]
+    for im, x, b, kind in stand:
+        size = rs.figure_size() if kind == "fig" else rs.figure_size(im.width * 0.7)
+        rs.under(out, x + im.width / 2, b, size, "grass", 1)
+        out.alpha_composite(im, (x, b - im.height + 1))
+    return out.resize((Wd * K, Hd * K), Image.NEAREST)
+
+
+def horse_standin():
+    """A flat horse size silhouette (34 long, 34 tall incl. the head), head to the left."""
+    from PIL import ImageDraw
+    im = Image.new("RGBA", (34, 34))
+    d = ImageDraw.Draw(im)
+    col = (74, 46, 30, 235)
+    d.ellipse((7, 11, 31, 23), fill=col)                     # body
+    for lx in (9, 12, 26, 29):                               # legs
+        d.rectangle((lx, 19, lx + 1, 33), fill=col)
+    d.polygon([(8, 17), (13, 13), (7, 2), (3, 5)], fill=col)  # neck
+    d.ellipse((0, 0, 8, 7), fill=col)                        # head
+    d.polygon([(0, 4), (3, 3), (2, 11), (0, 10)], fill=col)  # muzzle
+    d.polygon([(30, 13), (33, 15), (33, 26), (31, 25)], fill=col)   # tail
+    return im
+
+
+def stable_scene(winter):
+    v = "home-winter" if winter else "home"
+    sfx = "-winter" if winter else ""
+    cot, barn, silo, st = (pic(f"{n}{sfx}.png", v) for n in ("cottage", "barn", "silo", "stable"))
+    G = 160
+    Wd = 6 + cot.width + 14 + barn.width + 16 + silo.width + 24 + st.width + 30
+    Hd = G + 14
+    out = Image.new("RGBA", (Wd, Hd), (200, 214, 220, 255) if winter else (150, 196, 214, 255))
+    grass = (226, 232, 236, 255) if winter else (96, 148, 62, 255)
+    out.paste(Image.new("RGBA", (Wd, Hd - (G - 60)), grass), (0, G - 60))
+    out.alpha_composite(cot, (6, G - cot.height + 1))
+    bx = 6 + cot.width + 14
+    out.alpha_composite(barn, (bx, G - barn.height + 1))
+    sx = bx + barn.width + 16
+    out.alpha_composite(silo, (sx, G - silo.height + 1))
+    tx = sx + silo.width + 24
+    out.alpha_composite(st, (tx, G - st.height + 1))
+    # the horse on the horse tile (1, 1): x 16 to 31 of the stable's front row
+    horse = horse_standin()
+    rs.under(out, tx + 26, G - 1, rs.figure_size(horse.width * 0.7), "grass", 1)
+    out.alpha_composite(horse, (tx + 10, G - 1 - horse.height + 1))
+    human, brim = figure("human-m"), figure("halfling-m")
+    stand = [(human, tx - 15, G + 6, "fig"), (brim, tx + 46, G + 8, "fig")]
+    for im, x, b, kind in stand:
+        rs.under(out, x + im.width / 2, b, rs.figure_size(), "grass", 1)
+        out.alpha_composite(im, (x, b - im.height + 1))
+    return out.resize((Wd * K, Hd * K), Image.NEAREST)
+
+
+def greenhouse_scene(winter):
+    v = "home-winter" if winter else "home"
+    sfx = "-winter" if winter else ""
+    cot = pic(f"cottage{sfx}.png", v)
+    rep, ruin = pic(f"greenhouse-v2{sfx}.png", v), pic(f"greenhouse-v2-ruin{sfx}.png", v)
+    G = 160
+    Wd = 6 + cot.width + 14 + rep.width + 24 + ruin.width + 12
+    Hd = G + 14
+    out = Image.new("RGBA", (Wd, Hd), (200, 214, 220, 255) if winter else (150, 196, 214, 255))
+    grass = (226, 232, 236, 255) if winter else (96, 148, 62, 255)
+    out.paste(Image.new("RGBA", (Wd, Hd - (G - 60)), grass), (0, G - 60))
+    out.alpha_composite(cot, (6, G - cot.height + 1))
+    gx = 6 + cot.width + 14
+    out.alpha_composite(rep, (gx, G - rep.height + 1))
+    rx = gx + rep.width + 24
+    out.alpha_composite(ruin, (rx, G - ruin.height + 1))
+    human, brim = figure("human-m"), figure("halfling-m")
+    # the door is the 3rd tile, x 32 to 47 (leaves 33 to 46); the human and the Brimmer either
+    # side of it, so the door stays in view
+    stand = [(human, gx + 16, G + 4, "fig"), (brim, gx + 49, G + 6, "fig")]
+    for im, x, b, kind in stand:
+        rs.under(out, x + im.width / 2, b, rs.figure_size(), "grass", 1)
+        out.alpha_composite(im, (x, b - im.height + 1))
+    return out.resize((Wd * K, Hd * K), Image.NEAREST)
+
+
 def scene(winter, tiers=0):
     v = "home-winter" if winter else "home"
     sfx = "-winter" if winter else ""
@@ -175,6 +279,22 @@ TIERS = 2 if "--tiers3" in sys.argv else (1 if "--tiers" in sys.argv else 0)
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 PREFIX = ARGS[0] if ARGS else "f1a"
 STEM = ("coop", "coop-big", "coop-deluxe")[TIERS]
+if "--greenhouse" in sys.argv:
+    for winter, name in ((False, f"{PREFIX}-greenhouse-3x.png"),
+                         (True, f"{PREFIX}-greenhouse-winter-3x.png")):
+        greenhouse_scene(winter).save(os.path.join(OUT, name))
+        print("wrote", os.path.join("build", "review", name))
+    sys.exit(0)
+if "--stable" in sys.argv:
+    for winter, name in ((False, f"{PREFIX}-stable-3x.png"), (True, f"{PREFIX}-stable-winter-3x.png")):
+        stable_scene(winter).save(os.path.join(OUT, name))
+        print("wrote", os.path.join("build", "review", name))
+    sys.exit(0)
+if "--silo" in sys.argv:
+    for winter, name in ((False, f"{PREFIX}-silo-3x.png"), (True, f"{PREFIX}-silo-winter-3x.png")):
+        silo_scene(winter).save(os.path.join(OUT, name))
+        print("wrote", os.path.join("build", "review", name))
+    sys.exit(0)
 if "--barn-deluxe" in sys.argv:
     OS = "-open" if OPEN else ""
     for winter, name in ((False, f"{PREFIX}-barn-deluxe{OS}-3x.png"),

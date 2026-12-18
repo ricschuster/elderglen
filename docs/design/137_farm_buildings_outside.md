@@ -97,10 +97,38 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
 5. **Open and closed (Stardew, checked in the same screenshot), 2026-12-17g.** The barn gate and
    every coop's hen hatch get an open picture as well as the closed one; in game they show open
    while the animals are let out and closed at night (F6). Considered: closed only.
+6. **The silo is a round stone tower, 2026-12-18.** A round fieldstone tower on the plinth with a
+   conical oak shingle cap, a carved Brimmer finial and a small hay hatch high up; snow on the cap
+   in winter. Considered: a thatched granary on staddle stones; a banded round brick tower with a
+   domed metal roof (Stardew, checked in the F0 silos screenshot).
+7. **The stable is our look with the horse inside (Stardew, checked in the F0 farmhouse-stable
+   screenshot), 2026-12-18.** An open fronted oak post shelter in the cottage family (thatched
+   lean-to roof, plinth, hay rack and water trough), deep enough that the horse stands under the
+   roof. At F6 the horse's waiting spot moves from the tile in front of the stable (note 59,
+   `src/core/animals.ts` "Where the horse waits") to a tile inside the stable's front row, and
+   that tile stops blocking. Considered: the horse in front as today; a closed loose box with a
+   half door.
+   **Owner, 2026-12-18 (F3tb):** the horse a tad taller, so the opening too: the horse is about
+   34 px tall (the review stand-in; the horse sprite is drawn to it), the stable's beam underside
+   40 px above the ground.
+8. **The greenhouse is gable end front (Stardew, checked in the F0 greenhouse-repaired
+   screenshot), 2026-12-18.** Ruling 3's kingdom glass house turned with one big glass gable to
+   the front, an arched iron fan window above the door, and the roof running back from it. The
+   door stays on the 3rd tile (a 6 tile front has no middle tile), so it sits a little left of
+   the peak. Chosen from three shape mock-ups (`art-source/build/review/f4-shape-mockups-3x.png`,
+   not kept). Considered: the long side to the front with a gabled glass porch over the door; an
+   iron barrel vault like a palm house.
+   **The ruin is the frame only (Stardew, checked in the F0 greenhouse-ruin screenshot):** the
+   stone base and the bare iron frame, bent and broken in places, no glass left, the rubble
+   floor seen inside, with vines. Considered: the base with bent bars and a few panes left; low
+   walls only.
+   **Summer and winter only,** as the other farm buildings: one picture for spring to autumn and
+   a snow one, for the ruin and the repaired house (4 pictures). Considered: four seasons each
+   (vines turning in autumn); Stardew's seasons not checked.
 
 ## Open
 
-- None for the design. F0 (references) is next, then the F1 key frame.
+- None for the design. F3 silo and stable approved 2026-12-18; F4 (greenhouse) is being built.
 
 ## Done: F0 references (2026-12-17d)
 
@@ -751,3 +779,282 @@ with its stable. Look only, never sampled (ADR 0002).
   before. Review images: `build/review/f2-barns-all-3x.png`, `-winter-3x.png`, `-open-3x.png`
   and `-open-winter-3x.png` (the f2P `--barn-tiers` frame plus the rightmost 460 px of the f2P
   `--barn-deluxe` frame).
+
+- **F3sa (2026-12-18): silo seed (Opus).** `art-source/objects/silo-seed.py` writes
+  `objects/silo.png` and `silo-winter.png`, 48 by 124, anchor bottom centre (24, 123); the bottom
+  48 rows (76 to 123) are the 3 by 3 footprint, all solid; the tower and cap rise to row 0, the
+  finial's tip 124 px above the ground (the base barn's ridge is 120). No overhang past 48 px.
+  Numbers in `objects/silo-spec.json` (hatch x 19 to 28, rows 60 to 71). Ruling 6 in the
+  cottage family's ramps: a round fieldstone tower (radius 17, x 7 to 40) on a wider fieldstone
+  plinth drum (radius 20) with a lit ledge, under a conical oak shingle cap (eave radius 21.5,
+  x 2 to 45) in the big barn's shingle colours (oak in bark, silver in timber, a few newer in
+  siding), a dark drip edge and the cap's shadow on the tower's top. Round reads by shading:
+  light from the upper left, the stone and shingle courses curve down at the front and the
+  stones and shingles narrow towards the edges (joints spaced by angle), the far shade a step
+  darker. The Brimmer hand: a carved oak finial (collar, turned neck, banded ball, acorn point)
+  and the hay hatch (ledged oak planks, two strap hinges, a turn button, a pegged oak lintel, a
+  limewashed reveal, a stone sill with hay wisps). No door (one state). A hay fork leans on the
+  plinth's shaded side. Winter: snow as shape on the cap above a bare shingle band at the eave
+  (lawn 7 lit, 6 middle, 5 shade, a jagged edge with a shade line), the finial's top, the plinth
+  ledge, the lintel and the hatch sill; shingle colour unchanged. Structure pass only; the F3sb
+  shape pass follows (the tower's courses still read too regular for fieldstone, the fork's
+  tines are rough). Review images: `art-source/build/review/f3sa-silo-3x.png` and
+  `f3sa-silo-winter-3x.png` (`python3 objects/coop-review.py f3sa --silo`: the cottage, the base
+  barn and the silo with a human, a Brimmer and a hen).
+- **F3sb (2026-12-18): silo shape pass (Opus).** `art-source/objects/silo-shape-pass.py` starts
+  from the F3sa seed output (kept as `build/silo-f3sa.png` and `silo-winter-f3sa.png`) and writes
+  both PNGs; the PNGs are now the source and `silo-seed.py` is frozen. Size, anchor, footprint,
+  hatch and palette unchanged; the finial, the hatch, its lintel, sill and hinges kept from the
+  seed. Tower: fieldstone, not cut block. Stones laid per course in drum coordinates (arc length
+  round the tower, rows down the curved courses), unequal widths and heights, each a rounded
+  blob that may bulge into the next course so the joints wander; lit tops toward the upper left,
+  a shaded underside on the right, rounded top corners, dark joints; the lowest courses bigger,
+  taller stones; lit left, shade right, the stones narrowing toward the edges. Plinth drum:
+  bigger, coarser stones in two rough courses a little darker than the tower, capstones on the
+  ledge lip with breaks between them and a shadow line under the lip, so the ledge reads as a
+  projecting course. Cap: the same cone with a slight bell kick at the eave (about a pixel of
+  flare over the last courses), one outline tone, calmer shingle tones (fewer silver, oak
+  varying a step), butt shadows broken shingle by shingle so the courses read at 1x without
+  banding. The hay fork redrawn and kept: a clean two pixel shaft, an iron ferrule and crossbar,
+  three light tines (the outer two splayed) against the tower's shaded side. Winter from the
+  summer picture: cap snow with a lower edge ragged in runs of two to four columns and a shade
+  line under it, ledge snow two pixels thick over the lip with a shadow under the overhang and a
+  few drips, its ends edged where they meet the sky, the finial, lintel and sill caps. Review
+  images: `art-source/build/review/f3sb-silo-3x.png` and `f3sb-silo-winter-3x.png`.
+- **F3sr (2026-12-18): silo review and fixes (Opus).** A fresh reviewer ranked the F3sb
+  misses beside the cottage, the base barn and the big barn: (1) the cap's shade side was bark 1
+  to 3, a rust red that read as rust or rot, and its lit side bark 6, a pale grey beige, so the
+  cap did not read as the big barn's oak shingle, (2) the cap's shingles were broad mottled
+  patches with few joints, not riven shingle, (3) the tower's shade side (x 33 to 40) had stone
+  0 joints, a near black net that read as cracks, (4) the hay fork stood 41 px, taller than a
+  person (about 31), its shaft in orange stripes, (5) hay wisps hung under the hatch sill as
+  loose yellow dots, (6) the plinth's shade side keeps the same dark joint net, (7) the cap's
+  lit to shade change is mild at 1x, (8) the winter's bare shingle band at the eave is busy.
+  `art-source/objects/silo-review-fix.py` reads the F3sb pictures at c478ed4c with `git show`
+  (a rerun never applies twice), takes the cone raster and the tower geometry from
+  `silo-shape-pass.py` (loaded without its fork block, so the stones behind the old fork are
+  the shape pass's own), and writes both PNGs. Fixed 1 to 5: the cap repainted shingle by
+  shingle on the same cone courses in the big barn roof's oak (lit bark 5 with a few bark 6,
+  bark 4 in the middle, timber 2 in the shade, a few silver and newer shingles from hand tone
+  strings), light chosen per shingle from its centre so the change follows shingle edges and
+  makes no band, shingles about 3 px wide at the front, a dark butt line under every course and
+  a joint on each shingle's shaded side; cone, bell kick, outline, drip edge and finial kept;
+  the tower's shade band lifted a step (joints stone 1); the fork redrawn 34 px tall on the same
+  slant with a plain oak shaft; the wisps laid on the sill. Winter takes every summer change
+  where the F3sb winter matched its summer; the snow edge's shadow on the shingles goes from
+  bark 2 to timber 1; the fork is drawn in front of the ledge snow; the snow shapes unchanged.
+  Size, anchor, footprint, hatch and palette unchanged; no dither, noise or generated streaks.
+  Left for the hand draw round: 6 to 8, and the cap's top courses, which still read a little
+  as laid stones at 8x. Review images: `art-source/build/review/f3sr-silo-3x.png` and
+  `f3sr-silo-winter-3x.png` (`python3 objects/coop-review.py f3sr --silo`).
+- **F3sh (2026-12-18): silo hand draw round (Opus).** `art-source/objects/silo-hand.py` starts
+  from the F3sr pictures as committed at bc40a743 (read with `git show`, so a rerun never applies
+  the round twice) and writes both PNGs; it is now the latest round and needs no file in `build/`
+  (F3sr's script still reads `build/silo-f3sa.png`). The cone raster and shingle courses come from
+  `silo-review-fix.py`, loaded without running it. Fixed the F3sr leftovers: (6) the plinth's shade
+  side (x 33 to 41) lifted a step, joints stone 1 and faces stone 2, so the dark net no longer
+  reads as cracks; (7) the cap's shade side gets a fourth, deep level past the shade (faces timber
+  1, butts timber 0, no joints), chosen per shingle from its centre so it follows shingle edges
+  and makes no band; the top three courses under the finial are redrawn from hand joint lists
+  whose joints fan out from the finial's foot, staggered course to course, with a few broken
+  butts, so they read as narrow riven shingles converging on the finial, not laid stones;
+  (8) the winter's bare shingle band at the eave calmed to one tone per light level (the deep
+  level folded into the shade), butts kept, no joints, no silver or newer shingles; the snow
+  shapes and the snow edge's shadow unchanged. Hand marks: two weathered silver shingles on the
+  lit side with a pale corner, a worn dip and a rounded left end on the hatch sill (the hay kept),
+  a small moss clump at the plinth's shaded foot and a dab in a joint above it (summer only).
+  Winter takes every summer change where the F3sr winter matched its summer. Size, anchor,
+  footprint, hatch and palette unchanged; no dither, noise or generated streaks. Review images:
+  `art-source/build/review/f3sh-silo-3x.png` and `f3sh-silo-winter-3x.png`
+  (`python3 objects/coop-review.py f3sh --silo`).
+
+- **F3 silo owner's look (2026-12-18):** "Silo approved." The stable (ruling 7) is next.
+- **F3ta (2026-12-18): stable seed (Opus).** `art-source/objects/stable-seed.py` writes
+  `objects/stable.png` and `stable-winter.png`, 64 by 72, anchor bottom centre (32, 71); the
+  bottom 32 rows (40 to 71) are the 4 by 2 footprint, the roof rises to row 0, 72 px above the
+  ground. No overhang past 64 px. Numbers in `objects/stable-spec.json`. Ruling 7 in the cottage
+  family's ramps: an open fronted oak post shelter under a thatched lean-to roof rising to the
+  back (a block cut top roll with a hazel ligger at the high back edge, the plane, the coop's
+  rounded lip along the low front eave; the sides lean in a little toward the top). An oak front
+  beam (rows 32 to 36) on two oak corner posts (x 2 to 5 and 58 to 61) standing on stone pads,
+  with knee braces. The open bay is x 6 to 57, rows 37 to 71, open to the ground; the beam's
+  underside is 35 px above the ground, so the horse (a 32 by 28 stand-in) stands under it with
+  room. Inside, dim: the shadow under the roof with rafter feet, a limewashed back wall between
+  oak studs, the fieldstone plinth along the back (lit ledge) and the sides, straw bedding dark at
+  the back and lit toward the front. A slatted oak hay rack full of hay on the back wall above the
+  horse's head, an oak trough with an iron band in the back right corner. The Brimmer hand: the
+  carved front beam (notched drops along its foot, curled beak ends past the posts, peg heads)
+  and a hat peg with a hat on the back wall. **Horse tile (1, 1)**, x 16 to 31 of rows 56 to 71
+  (the game's `FOOTPRINTS.stable.doorX`), `horseTile` in the spec; nothing stands in the front row
+  between the posts. All 8 tiles block today; at F6 the horse tile stops blocking. Winter: snow
+  as shape on the thatch plane above a bare band at the eave (lawn 7, 5 on the shaded right, the
+  verges keep a thatch rim), the top roll, the lip's top, the beam's beak ends, the post pads, a
+  drift blown onto the plinth ledge at the left and the trough's rim, ice on the water; thatch
+  colour unchanged. Structure pass only; the F3tb shape pass follows (the roof reads boxy and its
+  straw courses are ruled streaks; the floor's straw is a regular pattern; the rack's hay, the
+  trough and the hat are rough; the beam's carving wants a real profile). Review images:
+  `art-source/build/review/f3ta-stable-3x.png` and `f3ta-stable-winter-3x.png`
+  (`python3 objects/coop-review.py f3ta --stable`: the cottage, the base barn, the silo and the
+  stable with a human, a Brimmer and the flat horse stand-in on the horse tile).
+- **F3tb (2026-12-18): stable shape pass (Opus).** `art-source/objects/stable-shape-pass.py`
+  starts from the F3ta seed output (kept as `build/stable-f3ta.png` and `stable-winter-f3ta.png`)
+  and writes both PNGs; the PNGs are now the source and `stable-seed.py` is frozen. **Size
+  change** (owner, 2026-12-18: the horse a tad taller, so the opening too): 64 by 70 (from 72),
+  anchor (32, 69), footprint 4 by 2 unchanged (now rows 38 to 69), horse tile (1, 1) unchanged
+  (x 16 to 31 of rows 54 to 69). The beam's underside rises from 35 to 40 px above the ground
+  (`beamUnderside` 29, the open bay x 6 to 57, rows 30 to 69); the roof's back rise is trimmed
+  by 7 rows (the roof is rows 0 to 24) so the bay is the main shape. `stable-spec.json`
+  updated. The review horse stand-in in `coop-review.py` is now 34 by 34 (from 32 by 28) and
+  stands under the beam with clear air. Roof: a lean-to sloping down to the viewer, straight
+  sides leaning in one pixel per seven rows, square cut ends (a lit cut face left, shade right),
+  the block cut roll with a hazel ligger and scalloped skirt at the high back edge, thatch in
+  overlapping tufts laid in uneven courses (a light butt run on each tuft's left, a broken shadow
+  under its right half), lighter toward the front eave, straw streaks placed one by one, a dark
+  line over the coop's rounded lip, the lip crisp and square at both ends; no moss. The carved
+  beam: a lit top arris, a notched foot with rounded drops hanging 2 px into the dark of the
+  bay, beak ends curled under past the posts, a carved roundel over each post. The bay rebuilt
+  to the taller opening: a deeper shadow with rafter feet, the limewashed back wall between oak
+  studs, a plinth of unequal fieldstones. Loose floor straw: patchy tone, single straws at many
+  angles. The hay rack a slatted manger with a rounded hay heap and hanging wisps; the hat a
+  round crown, band and brim on a peg; the trough a dark edged oak box with a water top and
+  glint, a lit front rim, an iron band with rivets, two feet and a shadow, so it reads at 1x.
+  Winter from the summer picture: wet thatch, the cap lit snow over the whole plane (shade
+  snow only at the right end), a ragged lower edge in runs over a thatch band at the eave with a
+  blue grey underside and its shadow, lumps, the roll's skirt showing, a snow lip in runs on the
+  eave, the post pads, a drift on the plinth ledge, ice in the trough, snow blown in at the front
+  corners. Review images: `art-source/build/review/f3tb-stable-3x.png` and
+  `f3tb-stable-winter-3x.png`.
+- **F3tr (2026-12-18): stable review and fixes (Opus).** A fresh reviewer ranked the F3tb
+  misses beside the cottage, the base barn and the silo: (1) the winter cap was thin and read as
+  stripes, the ligger and the skirt as dashes over a bare thatch band and a dashed snow lip on the
+  eave, (2) the summer roof's tufts and streaks made crumbs at 1x, the roll's face flat bands and
+  the skirt a repeat of six, (3) the hat's 14 px brim made a red blob, the loudest thing in the
+  picture, (4) the bay did not read dim: the back wall's left panel read as a lit window, the
+  plinth's lit stones and the trough's water were bright, (5) the floor straw's bright flecks made
+  noise at 1x, (6) two see-through pixels beside the post pads, (7) the eave lip is a bright flat
+  band, (8) the back wall's right panel still reads a little lavender.
+  `art-source/objects/stable-review-fix.py` reads the F3tb pictures at 9e055a94 with `git show` (a rerun never
+  applies twice; no file in `build/` needed) and writes both PNGs. Fixed 1 to 6: winter one soft
+  cap from the roll down over the plane (ligger and skirt covered), its lower edge ragged from a
+  hand list: in most columns the snow runs onto the lip's top or hangs over its front, in five
+  flat bottomed pockets it stops short and wet thatch shows, a soft blue grey underside and the
+  cap's shadow on the thatch, shade at the right end, three small lumps; summer the plane
+  repainted calm like the barns' thatch (thatch 4 at the back, 5 toward the eave, the step row
+  per column from a hand string, long lit and a few dark straw runs from hand lists, the right end
+  a step down), cut straw ends on the roll, skirt scallops of their own widths with soft notches;
+  the hat redrawn at the barn hat's size (3 px crown, band, 7 px brim) on its peg; the wall's left
+  panel, its stud, the plinth's lit stones and the water a step down (one glint kept); the floor's
+  flecks one step over the floor; the two pixels filled. Winter takes every summer change where the
+  F3tb winter matched its summer. Size, anchor, footprint, horse tile, open bay, beam underside
+  (40 px) and palette unchanged; no dither, noise or generated streaks. Left for the hand draw
+  round: 7 and 8. Review images: `art-source/build/review/f3tr-stable-3x.png` and
+  `f3tr-stable-winter-3x.png` (`python3 objects/coop-review.py f3tr --stable`).
+- **F3th (2026-12-18): stable hand draw round (Opus).** `art-source/objects/stable-hand.py`
+  starts from the F3tr pictures as committed at 5faa6808 (read with `git show`, so a rerun never
+  applies the round twice; no file in `build/` needed) and writes both PNGs. The roof plane's
+  step row and straw runs, the winter cap's snow edge and its raster come from
+  `stable-review-fix.py`, loaded without running it. Fixed, worst first: (1) the summer roof's
+  right end, a dark block cut straight down with a second darker step, is now one step down from
+  a hand edge per row that moves in straw bundle runs, narrow at the back and wider toward the
+  front eave, the dark straw runs stopping at thatch 3 there, only the cut face a second step;
+  (2) the back wall's right panel, an empty rectangle that read as a lit window, keeps limewash
+  1 like the left panel, the roof's shadow comes down a ragged extra row, a hemp lead rope hangs
+  coiled on a second peg right of the hat so the panel reads as wall with things on it, and the
+  hat's band is a step quieter; (3) the eave lip gets a profile per column from a hand string
+  (lit top with a few brighter straw ends, a mid, a shade under it, the dark underside), its
+  right end a step down on a ragged edge, a few straw ends crossing the dark line above it and
+  four hanging below it; (4) the winter cap gets the barns' read: the roll's top lit, its face a
+  step down with a broken shadow under three lobes, the plane lit at the back and a step down
+  toward the front (from the summer step row, so no line), a lit crest over a rounded blue grey
+  underside along the ragged edge, four small drifts each with a shade run under it, the right
+  end a shade side on the summer roof's edge and a cut face. Hand marks: trodden earth at the
+  front of the horse tile, two wisps of hay dropped on the floor under the rack, a small moss
+  clump on the right post pad (summer only). Winter takes every summer change where the F3tr
+  winter matched its summer. Size, anchor, footprint, horse tile, open bay, beam underside
+  (40 px) and palette unchanged; no dither, noise or generated streaks. Review images:
+  `art-source/build/review/f3th-stable-3x.png` and `f3th-stable-winter-3x.png`
+  (`python3 objects/coop-review.py f3th --stable`).
+
+- **F3 stable owner's look (2026-12-18):** "Approved." F3 (silo and stable) is done; F4 (the greenhouse,
+  ruling 3) is next.
+- **F4a (2026-12-18): greenhouse seed (Opus).** `art-source/objects/greenhouse-v2-seed.py` writes
+  `objects/greenhouse-v2.png`, `greenhouse-v2-winter.png`, `greenhouse-v2-ruin.png` and
+  `greenhouse-v2-ruin-winter.png`, 96 by 112, anchor bottom centre (48, 111); the bottom 64 rows
+  (48 to 111) are the 6 by 4 footprint, the house rises to row 0. No overhang past 96 px. The old
+  `greenhouse.png` and `greenhouse-ruin.png` stay until F6. Numbers in
+  `objects/greenhouse-v2-spec.json`. Rulings 3 and 8, shape B of the mock-ups: an old kingdom glass
+  house, gable end to the front. A fieldstone base (a lit coping, three courses of stones of hand
+  set widths, the right end in shade); above it the front wall in six bays of 16 px between iron
+  posts on the tile lines, so the centre post stands under the peak (row 33); an iron tie beam
+  with rivets at the eave (rows 59 to 61); a heavy iron barge up to the peak with a ball finial;
+  a wheel window on the centre line in the gable. Each bay has a round arched head on the transom
+  (row 74), an arcade; the door's bay has the fan window (a double iron line, five spokes, a
+  keystone), so the door reads as one bay of a regular front, a little left of the peak, as
+  meant. **Door** the 3rd tile (x 32 to 47): two glazed iron leaves with kick panels, rivets and
+  brass handles, x 33 to 46, rows 75 to 108 (`doorRowTop` 75, 36 px above the ground), a stone
+  step rows 109 to 111. The glass roof runs back 32 rows in the oblique view: two planes behind
+  the barge, rafters parallel to it every 8 rows, purlins on the post lines and the ridge going up
+  the picture; the left plane lit (glass), the right in shade (shoal), a few sheen streaks.
+  Repaired: sky sheen in the upper panes, plants inside in the crop ramp (bushes, bean canes, two
+  citrus trees with fruit) over a bench edge, so they stay green in the winter palette (the house
+  is warm). Winter: snow on the roof panes between the bars (lit left, a shade under each bar on
+  the right, a melt line above each rafter), on the barge, the tie beam, the transom, the finial,
+  the ledge (banked against the glass in runs) and the step. Ruin (frame only): the same frame
+  with breaks: rafters and a purlin gone, the right barge broken with a hanging end, the tie
+  beam's right end sagging, the transom snapped in the 5th bay, the 5th bay's post bent, two bay
+  arches, a rail, a mullion, part of the wheel and three fan spokes gone, the door leaves gone.
+  Through the frame: the back base wall (32 rows back, with a gap), the side walls' tops, the
+  back tie beam and posts, and the rubble floor (grey stone, earth patches, broken flags, lit
+  stone lumps, weeds, a fallen rafter); the ground shows through the rest. The front base broken
+  in three places with fallen stones. Vines (leaf) up the left corner, two posts and the back
+  wall, hanging from the tie beam. Ruin winter: the vines bare stems (timber), snow drifts on the
+  floor with the lumps and flags standing out, snow on the base tops and on every bar's top.
+  Structure pass only; the F4b shape pass follows (the floor's earth patches and the stone pits
+  are a regular pattern; the vines are stepped strings with leaf clumps by rule; the plants and
+  sheen are rough; the kick panels read heavy; `px lint` counts many outline hits where glass
+  meets the bars, which are the outline here). Review images:
+  `art-source/build/review/f4a-greenhouse-3x.png` and `f4a-greenhouse-winter-3x.png`
+  (`python3 objects/coop-review.py f4a --greenhouse`: the cottage, the repaired house and the ruin,
+  a human and a Brimmer either side of the repaired door).
+- **F4b (2026-12-18): greenhouse shape pass (Opus).** `art-source/objects/greenhouse-v2-shape-pass.py`
+  reads the F4a seed pictures at d68123ed with `git show` (a rerun never applies the pass twice;
+  no file in `build/` needed) and writes the four PNGs and the spec; the PNGs are now the source
+  and `greenhouse-v2-seed.py` is frozen (not to be rerun). The stone base is kept from the seed,
+  and in the ruin the back base wall and the side walls' tops; the rest is redrawn at shape level.
+  Size 96 by 112, anchor (48, 111), footprint, door bay (x 32 to 47, leaves 33 to 46, rows 75 to
+  108) and step rows unchanged. **Entrance:** the seed's small wheel window in the gable and the
+  door's small arch are gone; a big half wheel fanlight stands over the door, centred on it
+  (x 39.5), springing from the transom (row 74) with its crown under the tie beam (row 62) and a
+  keystone into the beam: a double rim, a middle ring, a hub and five radiating bars, bright
+  glass. The door's jambs run up into it, so door and fanlight read as one entrance; the plain
+  bays lose their arched heads (a straight top light with a mullion), so the fanlight is the one
+  curve of the front. Small brackets under the tie beam at the posts. `greenhouse-v2-spec.json`
+  `fanWindow` now radius 12.5 with `crownRow` 62. **Depth:** the roof planes are glass seen from
+  above, a step lighter than the upright gable (the left plane glass 3 at the back to glass 2 at
+  the eave, the right in shade), thin glazing bars down the slope, purlins running back, a ridge
+  with a beaded cresting, a ball finial at the front peak and a knob at the back peak, a thin back
+  barge, gutters on the side eaves, and the back tie beam and back transom seen faintly through the
+  glass. **Glass:** the cottage windows' ramp; sky in the upper panes, a darker band below, the
+  back benches' plants dim through two panes (sage) and the front benches' foliage (crop) with
+  ragged tops from hand strings, two citrus trees in tubs, bean canes with flowers, ferns and seed
+  trays, a few hand placed glints. **Step and door:** a worn stone slab (lit top with a worn dip,
+  a front face, chipped ends); the door's riveted kick grid that read as a drain is a raised iron
+  panel per leaf. **Ruin:** the same frame with breaks spread over it (a snapped purlin hanging on
+  the left plane, a sagging rafter, a missing back barge length and a snapped rafter on the right,
+  the right barge cracked, a gable post gone, a bent gable post, the fanlight's right quarter and
+  two bars gone with one hanging, the transom snapped in the 1st bay, the 5th bay's sash gone, a
+  bent post, a slight tie beam sag, the front finial's ball gone), rust on a few bars; the back
+  frame (tie beam, transom, posts) seen through it. The floor bare earth with old flags of their
+  own shapes, a heap of fallen stones under the back wall's gap, single stones with shadows, a
+  sash lying flat with a corner of glass and two shards, weeds and grass; the front base's broken
+  places show the floor behind a jagged top. Vines from four roots, woody and 2 px at the base,
+  climbing beside the posts and along the tie beam and transom, tendrils hanging, leaves in
+  clumps of their own shapes. **Winter** from these summer pictures, snow only on top faces: the
+  roof panes (lit left, blue grey on the shade plane, a soft lip at each pane's front, a ragged
+  melt at the eave), the barges, ridge, finials, tie beam, the base ledge banked in runs, the
+  step; in the ruin the floor (stones show their faces and shadows, the sash's bars and weeds
+  poke through), the wall tops and each horizontal or sloping bar's top; the vines bare with a
+  few dead leaves. Left for the review: the roof's depth reads from value and the ridge, not from
+  a side face (the oblique view shows none); the ruin floor may still be busy at 1x. Review
+  images: `art-source/build/review/f4b-greenhouse-3x.png` and `f4b-greenhouse-winter-3x.png`
+  (`python3 objects/coop-review.py f4b --greenhouse`).
