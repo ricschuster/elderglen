@@ -8,6 +8,7 @@ import {
   STABLE_FOOTPRINT,
   siteOf,
   barnSite,
+  buildingOpen,
   animalSlots,
   COOP_MAX_TIER,
   COOP_FOOTPRINT,
@@ -15,7 +16,19 @@ import {
   COOP_MAP,
   GROW_DAYS,
   coopSite,
+  coopVisibleTier,
+  barnVisibleTier,
 } from "../core/animals";
+import {
+  cabinLookKey,
+  barnLookKey,
+  coopLookKey,
+  siloLookKey,
+  siteLookKey,
+  stableLookKey,
+  type BarnTier,
+  type CoopTier,
+} from "../core/farmbuildinglooks";
 import { FISH_POND, POND_FISH_SPOTS, pondLook } from "../core/pond";
 import { fertilizerById } from "../core/fertilizer";
 import Phaser from "phaser";
@@ -66,6 +79,7 @@ import {
   cabinDoorTile,
   cabinMailboxTile,
   cabinRect,
+  type Cabin,
   type CabinStyle,
 } from "../core/cabins";
 import { tapReady } from "../core/tapper";
@@ -631,6 +645,7 @@ export function drawGround(farm: FarmScene): void {
     image.x = (at.x + w / 2) * ts;
     farm.canopies.add(image, GREENHOUSE_FADE_ROW, ts, { alone: true });
   }
+  drawFarmBuildingPictures(farm, put);
   // Fade at once a canopy the player already stands behind, so a redraw never flickers.
   farm.canopies.update(farm.pos.x, farm.pos.y, ts);
 }
@@ -1316,6 +1331,36 @@ export function drawShrine(farm: FarmScene): void {
   });
 }
 
+/**
+ * The drawn timber post box (note 119 step 11.8a) on tile (tx, ty) where the clutter art
+ * draws; it stands on its tile like a prop, sorted with the figures, with a soft shadow
+ * (step 12.20; the picture's post is its middle, a pixel left of the tile's). Look only:
+ * the service tile and its collision are as before. False when the art is off.
+ */
+function putMailboxPicture(
+  farm: FarmScene,
+  tx: number,
+  ty: number,
+  flagUp: boolean,
+): boolean {
+  const ts = farm.map.tileSize;
+  const looks = clutterLooks(farm);
+  const key = looks && mailboxLookKey(flagUp, looks);
+  if (!key || !farm.textures.exists(key)) return false;
+  const x = tx * ts;
+  const y = ty * ts;
+  const shadow = propShadow(farm, x + ts / 2 - 1, y + ts - 1, 10);
+  farm.uiCamera.ignore(shadow);
+  farm.sprites.push(shadow);
+  const image = farm.add
+    .image(x + ts / 2, y + ts, key)
+    .setOrigin(0.5, 1)
+    .setDepth(tileDepth(ty, ts));
+  farm.uiCamera.ignore(image);
+  farm.sprites.push(image);
+  return true;
+}
+
 /** The farm mailbox: a post and box, with the flag up while mail waits (note 51). */
 export function drawMailbox(farm: FarmScene): void {
   const spot = farm.map.services.find((s) => s.kind === "mailbox");
@@ -1325,25 +1370,7 @@ export function drawMailbox(farm: FarmScene): void {
   const y = spot.y * ts;
   // The farm's own mailbox is the host's, whoever is looking.
   const flagUp = farm.state.players.get(LOCAL_PLAYER).mail.flagUp;
-  // The drawn timber post box (note 119 step 11.8a) where the clutter art draws; it
-  // stands on its tile like a prop, sorted with the figures. Look only: the service
-  // tile and its collision are as before.
-  const looks = clutterLooks(farm);
-  const key = looks && mailboxLookKey(flagUp, looks);
-  if (key && farm.textures.exists(key)) {
-    // A soft shadow under the post, so it stands by the cottage and not like the bin
-    // (step 12.20; the picture's post is its middle, a pixel left of the tile's).
-    const shadow = propShadow(farm, x + ts / 2 - 1, y + ts - 1, 10);
-    farm.uiCamera.ignore(shadow);
-    farm.sprites.push(shadow);
-    const image = farm.add
-      .image(x + ts / 2, y + ts, key)
-      .setOrigin(0.5, 1)
-      .setDepth(tileDepth(spot.y, ts));
-    farm.uiCamera.ignore(image);
-    farm.sprites.push(image);
-    return;
-  }
+  if (putMailboxPicture(farm, spot.x, spot.y, flagUp)) return;
   const g = farm.wash;
   g.fillStyle(0x6f4a22, 1).fillRect(x + 7, y + 8, 2, ts - 8);
   g.fillStyle(0x3f6f9a, 1).fillRect(x + 3, y + 3, 10, 6);
@@ -1370,27 +1397,32 @@ export function drawCabins(farm: FarmScene): void {
   if (!isFarmMap(farm.mapId)) return;
   const ts = farm.map.tileSize;
   const g = farm.wash;
+  const pictured = new Set(cabinPictures(farm).map((p) => p.cabin));
   for (const c of farm.state.cabins?.cabins ?? []) {
-    const col = CABIN_COLOURS[c.style];
-    const r = cabinRect(c);
-    g.fillStyle(col.wall, 1).fillRect(r.x * ts, r.y * ts, r.w * ts, r.h * ts);
-    g.fillStyle(col.roof, 1).fillRect(r.x * ts, r.y * ts, r.w * ts, ts);
-    const d = cabinDoorTile(c);
-    g.fillStyle(0x3a2412, 1).fillRect(
-      d.x * ts + 3,
-      d.y * ts + 2,
-      ts - 6,
-      ts - 2,
-    );
-    const m = cabinMailboxTile(c);
-    const x = m.x * ts;
-    const y = m.y * ts;
-    g.fillStyle(0x6f4a22, 1).fillRect(x + 7, y + 8, 2, ts - 8);
-    g.fillStyle(0x3f6f9a, 1).fillRect(x + 3, y + 3, 10, 6);
     const mail =
       c.ownerKey !== null && farm.state.players.has(c.ownerKey)
         ? farm.state.players.get(c.ownerKey).mail.flagUp
         : false;
+    const m = cabinMailboxTile(c);
+    if (pictured.has(c)) {
+      if (putMailboxPicture(farm, m.x, m.y, mail)) continue;
+    } else {
+      const col = CABIN_COLOURS[c.style];
+      const r = cabinRect(c);
+      g.fillStyle(col.wall, 1).fillRect(r.x * ts, r.y * ts, r.w * ts, r.h * ts);
+      g.fillStyle(col.roof, 1).fillRect(r.x * ts, r.y * ts, r.w * ts, ts);
+      const d = cabinDoorTile(c);
+      g.fillStyle(0x3a2412, 1).fillRect(
+        d.x * ts + 3,
+        d.y * ts + 2,
+        ts - 6,
+        ts - 2,
+      );
+    }
+    const x = m.x * ts;
+    const y = m.y * ts;
+    g.fillStyle(0x6f4a22, 1).fillRect(x + 7, y + 8, 2, ts - 8);
+    g.fillStyle(0x3f6f9a, 1).fillRect(x + 3, y + 3, 10, 6);
     g.fillStyle(0xd8483a, 1);
     if (mail) g.fillRect(x + 12, y - 1, 2, 6).fillRect(x + 12, y - 1, 4, 2);
     else g.fillRect(x + 12, y + 5, 3, 2);
@@ -1417,6 +1449,133 @@ export function drawRequestMark(farm: FarmScene): void {
     .fillRect(x + 7, y + 9, 3, 3);
 }
 
+/** True when a picture draws the building or its site at `site`, so no placeholder block does. */
+function pictured(farm: FarmScene, site: { x: number; y: number }): boolean {
+  return farmBuildingPictures(farm).some(
+    (b) => b.site.x === site.x && b.site.y === site.y,
+  );
+}
+
+const COOP_TIERS: readonly CoopTier[] = ["coop", "big", "deluxe"];
+const BARN_TIERS: readonly BarnTier[] = ["barn", "big", "deluxe"];
+
+/** One built farm building to draw as a picture (note 137 F6b): key, footprint, site. */
+type BuildingPicture = {
+  key: string;
+  site: { x: number; y: number };
+  size: { w: number; h: number };
+};
+
+/**
+ * The closed pictures of the built coop, barn, silo and stable, by tier and season; a
+ * building whose sheet is missing ("Glimpse art off", an unloaded texture) is left out and
+ * its placeholder block draws instead.
+ */
+function farmBuildingPictures(farm: FarmScene): BuildingPicture[] {
+  if (!isFarmMap(farm.mapId)) return [];
+  const season = dateOf(farm.state.day.clock.day).season;
+  if (!hasGlimpseArt(season)) return [];
+  const a = farm.state.animals;
+  const out: BuildingPicture[] = [];
+  const add = (
+    key: string,
+    site: { x: number; y: number } | undefined,
+    size: { w: number; h: number },
+  ) => {
+    if (site && farm.textures.exists(key)) out.push({ key, site, size });
+  };
+  if (a.coopBuilt) {
+    const tier = COOP_TIERS[coopVisibleTier(a.tier)] ?? "coop";
+    add(
+      coopLookKey(tier, buildingOpen(farm.state, "coop"), season),
+      coopSite(farm.state, farm.mapId),
+      COOP_FOOTPRINT,
+    );
+  }
+  if (a.barnBuilt) {
+    const tier = BARN_TIERS[barnVisibleTier(a.barnTier)] ?? "barn";
+    add(
+      barnLookKey(tier, buildingOpen(farm.state, "barn"), season),
+      barnSite(farm.state, farm.mapId),
+      BARN_FOOTPRINT,
+    );
+  }
+  if (a.silo) add(siloLookKey(season), siloSite(farm.mapId), SILO_FOOTPRINT);
+  // The building sites (ruling 10): the carpenter's frame while the building is under way.
+  if (!a.coopBuilt && a.build?.building === "coop")
+    add(
+      siteLookKey("coop", season),
+      coopSite(farm.state, farm.mapId),
+      COOP_FOOTPRINT,
+    );
+  if (!a.barnBuilt && a.build?.building === "barn")
+    add(
+      siteLookKey("barn", season),
+      barnSite(farm.state, farm.mapId),
+      BARN_FOOTPRINT,
+    );
+  if (!a.stableBuilt && a.build?.building === "stable")
+    add(
+      siteLookKey("stable", season),
+      siteOf(farm.state, "stable", farm.mapId),
+      STABLE_FOOTPRINT,
+    );
+  if (!a.silo && a.siloDays > 0)
+    add(siteLookKey("silo", season), siloSite(farm.mapId), SILO_FOOTPRINT);
+  if (a.stableBuilt)
+    add(
+      stableLookKey(season),
+      siteOf(farm.state, "stable", farm.mapId),
+      STABLE_FOOTPRINT,
+    );
+  return out;
+}
+
+/**
+ * One building picture over its footprint, sorted by the footprint's bottom row and
+ * fading on its own while the feet are behind its roof, like the greenhouse. The fade
+ * row is the top of the bottom tile row (picture height less one tile).
+ */
+function putBuildingPicture(
+  farm: FarmScene,
+  put: (x: number, y: number, key: string) => Phaser.GameObjects.Image,
+  b: BuildingPicture,
+): void {
+  const ts = farm.map.tileSize;
+  const image = put(b.site.x, b.site.y + b.size.h - 1, b.key);
+  image.x = (b.site.x + b.size.w / 2) * ts;
+  farm.canopies.add(image, image.height - ts, ts, { alone: true });
+}
+
+/**
+ * The guests' cabin pictures (note 137 F6e) by style, the cabin's own interior tier and
+ * season, each with its cabin; a cabin whose sheet is missing is left out and its
+ * placeholder block draws instead.
+ */
+export function cabinPictures(
+  farm: FarmScene,
+): (BuildingPicture & { cabin: Cabin })[] {
+  if (!isFarmMap(farm.mapId)) return [];
+  const season = dateOf(farm.state.day.clock.day).season;
+  if (!hasGlimpseArt(season)) return [];
+  const out: (BuildingPicture & { cabin: Cabin })[] = [];
+  for (const c of farm.state.cabins?.cabins ?? []) {
+    const tier = Math.max(0, Math.min(3, c.tier)) as 0 | 1 | 2 | 3;
+    const key = cabinLookKey(c.style, tier, season);
+    if (farm.textures.exists(key))
+      out.push({ key, site: c, size: cabinRect(c), cabin: c });
+  }
+  return out;
+}
+
+function drawFarmBuildingPictures(
+  farm: FarmScene,
+  put: (x: number, y: number, key: string) => Phaser.GameObjects.Image,
+): void {
+  for (const b of farmBuildingPictures(farm)) putBuildingPicture(farm, put, b);
+  for (const b of cabinPictures(farm)) putBuildingPicture(farm, put, b);
+}
+
 /** A coop or barn on the farm: a plain block, scaffolding while it is built (note 23). */
 export function drawFarmBuilding(
   farm: FarmScene,
@@ -1428,6 +1587,7 @@ export function drawFarmBuilding(
   roof: number,
 ): void {
   if (!site || (!built && !building)) return;
+  if (pictured(farm, site)) return;
   const ts = farm.map.tileSize;
   const x = site.x * ts;
   const y = site.y * ts;
@@ -1510,7 +1670,7 @@ export function drawCoop(farm: FarmScene): void {
     farm,
     barnSite(farm.state, farm.mapId),
     BARN_FOOTPRINT,
-    3,
+    1,
     a.barnBuilt,
     a.build?.building === "barn" && !a.barnBuilt,
     0x8f3b2e,
@@ -1531,15 +1691,25 @@ export function drawStable(farm: FarmScene): void {
     a.build?.building === "stable" && !a.stableBuilt,
     0x7a5a3a,
   );
+  const g = farm.horseGfx?.clear();
+  if (!g) return;
   const spot = farm.horseSpot();
   if (!spot) return;
   const ts = farm.map.tileSize;
-  farm.wash
-    .fillStyle(0x8a5a33, 1)
-    .fillRect(spot.x * ts + 3, spot.y * ts + ts - 14, ts - 6, 14);
-  farm.wash
-    .fillStyle(0x5b3a1e, 1)
-    .fillRect(spot.x * ts + ts - 8, spot.y * ts + ts - 18, 5, 6);
+  // Over the stable picture on the same row, so the horse shows under the roof.
+  g.setDepth(tileDepth(spot.y, ts) + 0.05);
+  g.fillStyle(0x8a5a33, 1).fillRect(
+    spot.x * ts + 3,
+    spot.y * ts + ts - 14,
+    ts - 6,
+    14,
+  );
+  g.fillStyle(0x5b3a1e, 1).fillRect(
+    spot.x * ts + ts - 8,
+    spot.y * ts + ts - 18,
+    5,
+    6,
+  );
 }
 
 /** The silo: a round grey tower, scaffolding while it is built. */
@@ -1547,6 +1717,7 @@ export function drawSilo(farm: FarmScene): void {
   const site = siloSite(farm.mapId);
   const a = farm.state.animals;
   if (!site || (!a.silo && a.siloDays <= 0)) return;
+  if (pictured(farm, site)) return;
   const ts = farm.map.tileSize;
   const x = site.x * ts;
   const y = site.y * ts;

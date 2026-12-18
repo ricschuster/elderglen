@@ -50,7 +50,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
 7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
    map float arrays.
 8. **Night lights built 2026-12-12 and 12h** (notes 129 and 131). Left: the owner's look in game, indoor look with the cottage art, window and lamp night pictures, dirty-flag light map redraw, guests lighting fires, castle sub-band light.
-Next: **F6, all farm building pictures in game** (note 137; list in handoff 2026-12-18b). All farm building art approved by 2026-12-18: coops, barns, silo, stable, greenhouse, three cabins, four building sites. Creatures and ponds (item 6) after 5c. Owner's looks waiting: night out and indoors, rain, mines. Season polish parked in `PRIORITIES_LATER.md`. Every generated picture gets a shape pass (`docs/agent-workflow.md`).
+**F6 built 2026-12-18c** (note 137): all farm building pictures in game (coops, barns, silo, stable, greenhouse, cabins, building sites), barn door on (1, 3), gates open while animals are out, horse inside the stable. Left: the owner's look in game. Next: 5c (2), the other outsides, design note first. Creatures and ponds (item 6) after 5c. Owner's looks waiting: night out and indoors, rain, mines. Season polish parked in `PRIORITIES_LATER.md`. Every generated picture gets a shape pass (`docs/agent-workflow.md`).
 
 ## NOW: finish M3b (agreed 2026-11-12)
 

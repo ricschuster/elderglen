@@ -65,7 +65,7 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
 - **F3:** silo and stable.
 - **F4:** the greenhouse, ruin and repaired.
 - **F5:** the three cabins and the building site.
-- **F6 in game:** pictures replace the placeholders, the fade behind roofs (as the greenhouse),
+- **F6 in game (built 2026-12-18, owner's look in game left):** pictures replace the placeholders, the fade behind roofs (as the greenhouse),
   seasons, snow, night.
 
 ## Questions for the owner (2026-12-17d)
@@ -148,7 +148,7 @@ the farm cottage (approved). Interiors are later (item 5c step 3).
 ## Open
 
 - None for the design. F3 silo and stable and F4 greenhouse approved 2026-12-18, and the F5
-  three cabins and the four building sites the same day. Only F6 (the pictures in game) is left.
+  three cabins and the four building sites the same day. F6 (the pictures in game) was built 2026-12-18; the owner's look in game is left.
 
 ## Done: F0 references (2026-12-17d)
 
@@ -1516,3 +1516,82 @@ with its stable. Look only, never sampled (ADR 0002).
   (summer over winter), `f5o-site-3x.png` and `f5o-site-winter-3x.png`
   (`python3 objects/coop-review.py f5o --site`). **Owner's look
   (2026-12-18): "Approved."** F5 is done; the sites go in game with F6.
+- **F6a (2026-12-18): the pictures into the sheets, the greenhouse swap (Opus).**
+  `scripts/art/export_glimpse.py` writes a new sheet `art/buildings/farm-buildings-<season>` (27
+  keys, winter siblings picked by `source()`, the `-open` pictures included) and `GREENHOUSE` now
+  reads `greenhouse-v2` and `greenhouse-v2-ruin` (anchor 48, 111); the old `greenhouse.png` files
+  stay on disk, unexported. Keys (spring, `glimpseKey` swaps the season):
+  `building-coop[-big|-deluxe][-open]`, `building-barn[-big|-deluxe][-open]`, `building-silo`,
+  `building-stable`, `building-cabin-{log,stone,plank}[-t1|-t2]` (tier 3 draws `-t2`) and
+  `site-{coop,barn,stable,silo}`. `src/core/farmbuildinglooks.ts` builds them
+  (`coopLookKey`, `barnLookKey`, `siloLookKey`, `stableLookKey`, `cabinLookKey`, `siteLookKey`),
+  tested in `tests/farmbuildinglooks.test.ts`. The sheets load by the existing `/art/` glob.
+  `GREENHOUSE_FADE_ROW` is 96 (the top of the door's tile row in the 112 row picture). Review
+  images: `art-source/build/review/f6a-greenhouse-spring.png`, `f6a-greenhouse-winter.png` and
+  `f6a-greenhouse-winter-ruin.png` (in game, 4.5x, spring and winter look right).
+  Left for the next F6 packages: drawing the other buildings, sites and cabins in game.
+- F6b (the coop, barn, silo and stable in game, closed pictures only): in the farm map's object
+  pass `drawFarmBuildingPictures` (`src/scenes/farm-draw.ts`) draws each built building's
+  picture by tier and season: `coopLookKey` and `barnLookKey` with the visible tier (0, 1, 2 to
+  `coop`/`big`/`deluxe`, `barn`/`big`/`deluxe`), `siloLookKey`, `stableLookKey`, always
+  `open` false. Each sorts by its footprint's bottom row, is centred over the footprint and
+  fades on its own like the greenhouse (`alone`); the fade row is the picture height less one
+  tile (coop 84, barn 112, silo 108, stable 54). Fallback: with `hasGlimpseArt(season)` false or
+  the texture missing, the old placeholder block draws (`pictured` makes the placeholders skip
+  a building that has a picture). Scaffold lines while building are unchanged (sites are F6f).
+  The stable's horse placeholder is unchanged. Review images (3x, spring and winter, tier 1 to 3
+  stacked, player at the coop door): `art-source/build/review/f6b-buildings.png`,
+  `f6b-buildings-winter.png`; `f6b-fade.png` has the player behind the barn roof.
+  Follow-ups: open pictures by day, the barn door tile and the horse (F6c, F6d); the night
+  window handling of the cottage (`farm-draw.ts` ~277-320) could be reused for these houses;
+  the greenhouse could share `putBuildingPicture`.
+- F6c (the barn door and the open pictures, in game): the barn's people door tile is now (1, 3) of
+  its footprint (`FOOTPRINTS.barn.doorX` 1 in `src/core/animals.ts`; `barnBlocks`, `doorAt`, the
+  placement preview and `mapWithDoors` all follow it, the placeholder block draws it there, and
+  the `barn` and `from_barn` markers in `farm.json` and `farm-woodland.json` moved to match).
+  Nothing saved holds the door tile (a save keeps only the site), so old saves load unchanged: the
+  door simply stands one tile over, 2nd from the left, matching `barn-spec.json` (`door` x 17,
+  w 15, tile 1 of the 112 px picture). `buildingOpen(g, "coop" | "barn")` in `animals.ts` is true
+  while any animal of that building is let out; `farmBuildingPictures` passes it to `coopLookKey`
+  and `barnLookKey`, so the hen hatch and the barn gate draw open by day and closed otherwise. The
+  farm redraws on return from the interior or screen, so no new trigger was needed. It does not
+  look at the clock: an animal left out at night is still out until `endDay`. Review images (3x,
+  player on the barn's new door tile): `art-source/build/review/f6c-open.png`, `f6c-closed.png`.
+  Probed in the browser: the new door tile has the exit and walks, the old one is blocked.
+  Tests: `tests/buildingopen.test.ts`; barn and placement tests moved to door offset 1.
+- F6d (the horse inside the stable, in game): `stableHome` in `src/core/animals.ts` is now the
+  stable's `horseTile`, the front row's 2nd tile (offset (1, 1), `FOOTPRINTS.stable.doorX`), and
+  `stableBlocks` leaves that tile open; the back row, the two corner post tiles and the trough tile
+  stay solid. The tile in front of it is the stable's door tile (`doorAt`), so placement still keeps
+  it clear and the player reaches the horse from there facing up; mounting, the whistle and the day
+  end return all read `horseSpot` and moved with it. Nothing saved holds the old home tile (a save
+  keeps the stable site; a horse left out keeps its own spot). The placeholder horse is drawn on
+  its own graphics (`FarmScene.horseGfx`) sorted just over the stable picture on that row, so it
+  shows under the roof in front of the back wall. Review images (3x, player beside the stable):
+  `art-source/build/review/f6d-stable.png`, `f6d-stable-winter.png`. Probed in the browser: the
+  horse tile does not block, the back row and post do, the tile in front is free and aims at the
+  horse. Test: `tests/horse.test.ts`.
+- F6e (guest cabins, in game): `cabinPictures(farm)` in `src/scenes/farm-draw.ts` gives each cabin
+  its `cabinLookKey(style, tier, season)` picture (tier is the cabin's own interior `Cabin.tier`,
+  3 draws the tier 2 picture, a cabin being upgraded keeps its current picture). They draw in the
+  same pass as the other building pictures (`drawFarmBuildingPictures`), so they sort by the
+  footprint's bottom row and fade behind the roof (fade row 84). A cabin whose sheet is missing
+  ("Glimpse art off", other seasons, unloaded texture) keeps the coloured block. The mailbox post
+  of each cabin uses the farm mailbox picture and prop shadow (`putMailboxPicture`, shared with
+  `drawMailbox`) with the flag from the occupant's mail; otherwise the placeholder post. Name tags:
+  the cabin DOOR tag hides under its picture (`FarmScene.cabinDrawn`, by the `cabin-` exit id, so
+  no per-cabin entry in `GLIMPSE_ART`); the cabin MAILBOX tag stays so players can tell whose cabin
+  it is. Review images (3x, log, stone and plank at tier 0 and tier 2):
+  `art-source/build/review/f6e-cabins.png`, `f6e-cabins-winter.png` (the player stands behind the
+  middle cabin in the top shot, which shows the fade).
+- **F6f, the building sites in game (2026-12-18):** while the carpenter builds a coop, barn,
+  stable (`a.build.building`, not yet built) or silo (`siloDays > 0`), its `siteLookKey(of, season)`
+  picture draws on the footprint in the same pass as the building pictures
+  (`farmBuildingPictures`), sorted and fading like them, and `pictured()` now also covers a
+  site, so the brown scaffold lines stay only as the fallback (art off, texture missing). Winter
+  picture in winter. Cabins have no site (ruling 10); the farm house `drawBuild` scaffold and the
+  tier upgrade of a built coop or barn are unchanged. The site's whole footprint, door tile
+  included, now blocks while the building is under way (spec "the whole footprint is solid";
+  `builtOrUnderWay` in `coopBlocks`, `barnBlocks`, `stableBlocks`, and `siloDays` in `siloBlocks`). Review images: `art-source/build/review/f6f-sites.png`,
+  `f6f-sites-winter.png` (coop, barn, stable, silo; the player stands beside the stable and
+  silo). F6 is built; the owner's look in game is left.

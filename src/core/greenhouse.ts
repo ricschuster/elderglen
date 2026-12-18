@@ -80,8 +80,8 @@ export const greenhouseLookKey = (repaired: boolean, season: string): string =>
   `building-greenhouse${repaired ? "" : "-ruin"}-${season}`;
 
 /**
- * The picture row (from its top, 76 rows) where the greenhouse's fade area ends: the top
+ * The picture row (from its top, 112 rows) where the greenhouse's fade area ends: the top
  * of the door's tile row. Feet above it (behind the roof) fade the house; the player on
  * the door tile does not.
  */
-export const GREENHOUSE_FADE_ROW = 60;
+export const GREENHOUSE_FADE_ROW = 96;

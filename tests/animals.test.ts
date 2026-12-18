@@ -19,6 +19,8 @@ import {
   advanceSilo,
   orderSilo,
   siloBlocks,
+  barnBlocks,
+  siteOf,
   siloProblem,
   SILO_COST,
   SILO_SITES,
@@ -244,6 +246,17 @@ describe("buying and care", () => {
     g.animals.silo = true;
     expect(siloBlocks(g, "farm", s.x + 2, s.y + 2)).toBe(true);
     expect(siloBlocks(g, "farm", s.x + 3, s.y)).toBe(false);
+  });
+
+  it("a building site's whole footprint blocks while it is under way (note 137 F6f)", () => {
+    const g = coopGame();
+    const s = SILO_SITES.farm!;
+    g.animals.siloDays = 2;
+    expect(siloBlocks(g, "farm", s.x, s.y + 2)).toBe(true);
+    g.animals.build = { building: "barn", daysLeft: 2, tier: 1 };
+    const b = siteOf(g, "barn", "farm")!;
+    // The door tile is solid too while it is a site.
+    expect(barnBlocks(g, "farm", b.x + 1, b.y + 3)).toBe(true);
   });
 
   it("pets once a day for friendship and mood", () => {

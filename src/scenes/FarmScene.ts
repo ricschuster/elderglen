@@ -389,6 +389,7 @@ import {
   drawBuild,
   drawFurnace,
   drawShrine,
+  cabinPictures,
   drawCabins,
   drawMailbox,
   glimpseArtOn,
@@ -586,6 +587,8 @@ export class FarmScene extends Phaser.Scene {
   /** Bombs the host is counting down for this guest, drawn blinking until the blast message (note 109). */
   guestLit: { x: number; y: number; until: number }[] = [];
   wash!: Phaser.GameObjects.Graphics;
+  /** The placeholder horse, sorted over the stable picture (note 137 F6d). */
+  horseGfx?: Phaser.GameObjects.Graphics;
   /** Tracker arrows at the screen edge, on the UI camera (note 07). */
   trackerGfx!: Phaser.GameObjects.Graphics;
   /** Dusk over the farm: fades in toward nightfall, which moves by season. */
@@ -896,7 +899,8 @@ export class FarmScene extends Phaser.Scene {
       dateOf(this.state.day.clock.day).season,
     );
     this.wash = this.add.graphics().setDepth(DEPTH.decal + 1);
-    world.push(this.ground, this.wash);
+    this.horseGfx = this.add.graphics();
+    world.push(this.ground, this.wash, this.horseGfx);
     // A floor made in dangerous mode takes a red tint over the ground (placeholder).
     if (this.floorState?.dangerous)
       world.push(
@@ -3760,6 +3764,15 @@ export class FarmScene extends Phaser.Scene {
     else this.open(shipping ? "shipping" : "report", { report });
   }
 
+  /** Whether a cabin door's picture draws, so its tag hides under it (note 137 F6e). */
+  private cabinDrawn(id: string): boolean {
+    const owner = id.startsWith("cabin-") ? cabinOwnerOfId(id) : undefined;
+    return (
+      owner !== undefined &&
+      cabinPictures(this).some((p) => p.cabin.ownerKey === owner)
+    );
+  }
+
   /** The tag over a guest's cabin door or mailbox, with the occupant's name (note 110), or undefined for any other id. */
   private cabinLabel(id: string): string | undefined {
     const owner = cabinOwnerOfId(id);
@@ -3805,7 +3818,7 @@ export class FarmScene extends Phaser.Scene {
         text,
         rect,
         exit,
-        drawn: hasGlimpseArt("exit", e.id),
+        drawn: hasGlimpseArt("exit", e.id) || this.cabinDrawn(e.id),
       });
     }
     for (const s of this.map.services) {
@@ -3822,7 +3835,10 @@ export class FarmScene extends Phaser.Scene {
         text,
         rect,
         exit: isWayService(s.kind),
-        drawn: hasGlimpseArt("service", s.kind),
+        // A cabin's mailbox keeps its tag: it tells whose cabin it is (note 137 F6e).
+        drawn:
+          hasGlimpseArt("service", s.kind) &&
+          cabinOwnerOfId(s.id) === undefined,
       });
     }
     this.labelTags = [];

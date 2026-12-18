@@ -356,7 +356,7 @@ export const COOP_SITES: Record<string, { x: number; y: number }> = {
   "farm-woodland": { x: 14, y: 11 },
 };
 export const COOP_FOOTPRINT = { w: 6, h: 3 } as const;
-/** Where the barn stands: the top left of its 7 by 4 footprint. The door is the bottom row, fourth tile. */
+/** Where the barn stands: the top left of its 7 by 4 footprint. The people door is the bottom row, second tile (note 137 ruling 4); the animal gate is centred. */
 export const BARN_SITES: Record<string, { x: number; y: number }> = {
   farm: { x: 60, y: 20 },
   "farm-woodland": { x: 21, y: 9 },
@@ -746,6 +746,11 @@ export function animalsIn(g: GameState, b: Building): Animal[] {
   return g.animals.animals.filter((a) => SPECIES[a.species].building === b);
 }
 
+/** True while any animal of the building is let out: its hatch or gate shows open (note 137 ruling 5). */
+export function buildingOpen(g: GameState, b: Building): boolean {
+  return animalsIn(g, b).some((a) => a.outside);
+}
+
 /** The tile each animal of a building stands on. Each tier's animals stand on tiles that tier added. */
 export function animalSlots(
   g: GameState,
@@ -764,8 +769,8 @@ export const MAX_SITE = 255;
 /** The footprint of the coop or the barn, and the door tile's offset from its top left. */
 export const FOOTPRINTS = {
   coop: { w: COOP_FOOTPRINT.w, h: COOP_FOOTPRINT.h, doorX: 1, door: true },
-  barn: { w: BARN_FOOTPRINT.w, h: BARN_FOOTPRINT.h, doorX: 3, door: true },
-  /** The stable has no interior and no door: the horse stands in front (note 59). */
+  barn: { w: BARN_FOOTPRINT.w, h: BARN_FOOTPRINT.h, doorX: 1, door: true },
+  /** The stable has no interior and no door: the horse stands in its front row (note 59, 137). */
   stable: {
     w: STABLE_FOOTPRINT.w,
     h: STABLE_FOOTPRINT.h,
@@ -800,6 +805,17 @@ export function coopSite(g: { animals: AnimalsState }, mapId: string) {
 }
 
 /** True if a tile is part of the built coop's footprint on this map, other than its door tile. */
+/**
+ * True once a coop, barn or stable is built, or while the carpenter builds it: the
+ * building site's whole footprint is solid (note 137 ruling 10, F6f).
+ */
+function builtOrUnderWay(g: GameState, b: "coop" | "barn" | "stable"): boolean {
+  const a = g.animals;
+  const built =
+    b === "coop" ? a.coopBuilt : b === "barn" ? a.barnBuilt : a.stableBuilt;
+  return built || a.build?.building === b;
+}
+
 export function coopBlocks(
   g: GameState,
   mapId: string,
@@ -807,8 +823,9 @@ export function coopBlocks(
   y: number,
 ): boolean {
   const s = siteOf(g, "coop", mapId);
-  if (!s || !g.animals.coopBuilt) return false;
-  if (x === s.x + 1 && y === s.y + COOP_FOOTPRINT.h - 1) return false;
+  if (!s || !builtOrUnderWay(g, "coop")) return false;
+  if (g.animals.coopBuilt && x === s.x + 1 && y === s.y + COOP_FOOTPRINT.h - 1)
+    return false;
   return (
     x >= s.x &&
     x < s.x + COOP_FOOTPRINT.w &&
@@ -830,7 +847,7 @@ export function siloBlocks(
   y: number,
 ): boolean {
   const s = SILO_SITES[mapId];
-  if (!s || !g.animals.silo) return false;
+  if (!s || (!g.animals.silo && !(g.animals.siloDays > 0))) return false;
   return (
     x >= s.x &&
     x < s.x + SILO_FOOTPRINT.w &&
@@ -839,7 +856,7 @@ export function siloBlocks(
   );
 }
 
-/** True if a tile is part of the built stable's footprint on this map. The whole of it blocks. */
+/** True if a tile is part of the built stable's footprint on this map, other than the horse's tile. */
 export function stableBlocks(
   g: GameState,
   mapId: string,
@@ -847,7 +864,14 @@ export function stableBlocks(
   y: number,
 ): boolean {
   const s = siteOf(g, "stable", mapId);
-  if (!s || !g.animals.stableBuilt) return false;
+  if (!s || !builtOrUnderWay(g, "stable")) return false;
+  // The horse stands under the roof on the front row's 2nd tile, which does not block (note 137 F6d).
+  if (
+    g.animals.stableBuilt &&
+    x === s.x + FOOTPRINTS.stable.doorX &&
+    y === s.y + STABLE_FOOTPRINT.h - 1
+  )
+    return false;
   return (
     x >= s.x &&
     x < s.x + STABLE_FOOTPRINT.w &&
@@ -856,11 +880,11 @@ export function stableBlocks(
   );
 }
 
-/** Where the horse waits beside the stable: the tile in front of it. */
+/** Where the horse waits: the stable's horse tile, the front row's 2nd tile, under the roof (note 137 F6d). */
 export function stableHome(g: GameState, mapId: string) {
   const s = siteOf(g, "stable", mapId);
   if (!s || !g.animals.stableBuilt) return undefined;
-  return { x: s.x + FOOTPRINTS.stable.doorX, y: s.y + STABLE_FOOTPRINT.h };
+  return { x: s.x + FOOTPRINTS.stable.doorX, y: s.y + STABLE_FOOTPRINT.h - 1 };
 }
 
 /** True if a tile is part of the built barn's footprint on this map, other than its door tile. */
@@ -871,8 +895,13 @@ export function barnBlocks(
   y: number,
 ): boolean {
   const s = siteOf(g, "barn", mapId);
-  if (!s || !g.animals.barnBuilt) return false;
-  if (x === s.x + 3 && y === s.y + BARN_FOOTPRINT.h - 1) return false;
+  if (!s || !builtOrUnderWay(g, "barn")) return false;
+  if (
+    g.animals.barnBuilt &&
+    x === s.x + FOOTPRINTS.barn.doorX &&
+    y === s.y + BARN_FOOTPRINT.h - 1
+  )
+    return false;
   return (
     x >= s.x &&
     x < s.x + BARN_FOOTPRINT.w &&
