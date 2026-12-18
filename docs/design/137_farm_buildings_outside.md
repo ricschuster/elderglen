@@ -610,3 +610,39 @@ with its stable. Look only, never sampled (ADR 0002).
   door's planks stay warm red brown (the siding ramp). Review images:
   `build/review/f2Bh-barn-big-3x.png`, `-winter-3x.png`, `-open-3x.png` and
   `-open-winter-3x.png` (`python3 objects/coop-review.py f2Bh --barn-tiers`, with `--open`).
+
+- **F2Da (2026-12-17): deluxe barn seed (Opus).** `art-source/objects/barn-deluxe-seed.py`
+  (`FROZEN` False for now) reads the F2Bh big barn pictures at commit a660ebaa with `git show`
+  and writes `barn-deluxe.png`, `barn-deluxe-winter.png` (gate closed), `barn-deluxe-open.png`
+  and `barn-deluxe-open-winter.png` (gate open); numbers in `objects/barn-deluxe-spec.json`. Size
+  (112 by 128), anchor (56, 127), footprint, palette, the roof, the cross gable with its loft
+  door and hoist, the right bay and window, the people door (x 17 to 31, rows 91 to 123, door
+  tile (1, 3)) and the hat peg are the big barn's. Ruling 4, the wider double gate: x 38 to 73
+  (two leaves of 18, six planks each, against 41 to 70), still centred under the tie beam; the
+  gable posts move out to the beam's ends and become the jambs (x 34 to 37 and 74 to 78), so the
+  cross gable is unchanged and the window still fits; braces, grain and knots from hand lists,
+  14 px strap hinges, a longer latch bar, a wider stone step (x 35 to 76). A stone end wall in
+  the left bay (x 3 to 33, rows 83 to 116, over the plinth): coursed rubble in the cottage
+  chimney's and plinth's stone ramp, eight courses of hand stone widths a step darker than the
+  dressed work, quoins long and short at the corner, the people door in a dressed stone surround
+  (jamb stones left and right) under a long lintel stone; the knee brace, stud and timber lintel
+  are gone, the hat hangs on an iron peg in the stone. The roof line mark: a louvred cupola on the
+  ridge (body x 49 to 62, three oak louvres over the dark, a lit sill) under a little hipped oak
+  shingle cap, with an iron ball and arrow vane, centred over the gate. Chosen because the big
+  barn's silhouette is one long flat ridge: a vertical mark in its middle breaks it as the
+  deluxe coop's third gable did, reads from across the farm, stacks gate, loft door and cupola on
+  one axis, and is what a hay barn needs (air over the loft). Only 8 rows sit above the ridge, so
+  the body stands on the front plane under the ridge capping and the cap and vane fill the rows
+  above. Considered: a second cross gable or dormers, which do not fit beside the people door or
+  do not change the silhouette. Open: the base barn's open gate (F2bg) redrawn for 36 wide, a
+  9 column leaf at each jamb, the straw floor and sill widened by six hand columns. Winter: the
+  big barn's winter roof with snow on the cupola cap and sill and its shadow on the blanket, foot
+  snow on the plinth, caps on the lintel, the hat and the top quoin; the open winter has the
+  blown snow and a trodden step. Structure pass only; a shape pass, a review and a hand round
+  follow. For the shape pass: the rubble and the dressed stone sit close in value (stone steps 2
+  to 4), the right door jamb stones are only 2 px between the door and the gable post, the hat
+  covers the left jamb, the cupola's cap steps by 2 px per row and its vane is 3 rows, the open
+  leaves are tall for their swing. Review images: `build/review/f2Da-barn-deluxe-3x.png`,
+  `-winter-3x.png`, `-open-3x.png` and `-open-winter-3x.png`, the cottage, the big barn and the
+  deluxe barn side by side, the people and the cow by the deluxe
+  (`python3 objects/coop-review.py f2Da --barn-deluxe`, with `--open`).
