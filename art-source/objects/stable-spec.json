@@ -1,14 +1,14 @@
 {
-  "comment": "Stable (note 137, F3ta, ruling 7), objects/stable.png and stable-winter.png. An open fronted oak post shelter under a thatched lean-to roof rising to the back, on a fieldstone plinth along the back and sides; a hay rack, a hat peg and a trough inside. One state, no door. All numbers in the picture's pixels. The bottom 32 rows (40 to 71) are the 4 by 2 tile footprint, 64 wide; the roof rises above it to row 0, 72 px above the ground. Anchor bottom centre. No overhang past the footprint's width. The open bay (between the corner posts, under the beam) is open to the ground: the horse stands inside on horseTile, the front row's 2nd tile (x 16 to 31 of rows 56 to 71), the game's FOOTPRINTS.stable.doorX. Blocking: today all 8 footprint tiles block; at F6 the horse's waiting spot moves from in front of the stable to horseTile and that tile stops blocking (the back row, the corner tiles with the posts and the trough's tile stay solid). The eave beam's underside is 35 px above the ground.",
+  "comment": "Stable (note 137, F3ta seed, F3tb shape pass, ruling 7), objects/stable.png and stable-winter.png; the PNGs are the source (stable-shape-pass.py reproduces F3tb, stable-seed.py is frozen). An open fronted oak post shelter under a thatched lean-to roof sloping down to the front, on a fieldstone plinth along the back and sides; a hay rack, a hat peg and a trough inside. One state, no door. All numbers in the picture's pixels. The bottom 32 rows (38 to 69) are the 4 by 2 tile footprint, 64 wide; the roof rises above it to row 0, 70 px above the ground. Anchor bottom centre. No overhang past the footprint's width. The open bay (between the corner posts, under the beam) is open to the ground: the horse stands inside on horseTile, the front row's 2nd tile (x 16 to 31 of rows 54 to 69), the game's FOOTPRINTS.stable.doorX. Blocking: today all 8 footprint tiles block; at F6 the horse's waiting spot moves from in front of the stable to horseTile and that tile stops blocking (the back row, the corner tiles with the posts and the trough's tile stay solid). The eave beam's underside (beamUnderside, its bottom row) is 40 px above the ground; its carved drops hang 2 px lower.",
   "width": 64,
-  "height": 72,
+  "height": 70,
   "anchor": {
     "x": 32,
-    "y": 71
+    "y": 69
   },
   "solid": {
     "x": 0,
-    "y": 40,
+    "y": 38,
     "w": 64,
     "h": 32
   },
@@ -22,9 +22,9 @@
   },
   "openBay": {
     "x": 6,
-    "y": 37,
+    "y": 30,
     "w": 52,
-    "h": 35
+    "h": 40
   },
-  "beamUnderside": 36
+  "beamUnderside": 29
 }

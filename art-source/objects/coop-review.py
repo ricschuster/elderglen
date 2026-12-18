@@ -24,7 +24,7 @@ the deluxe barn's doors; writes build/review/{prefix}-barn-deluxe-3x.png and -wi
 With --silo (note 137 F3sa): the cottage, the base barn and the silo side by side, a human and a
 Brimmer by the silo, a hen in front; writes build/review/{prefix}-silo-3x.png and -winter-3x.png.
 With --stable (note 137 F3ta): the cottage, the base barn, the silo and the stable side by side, a
-human and a Brimmer by the stable and a flat horse size stand-in (32 by 28, review only) on the
+human and a Brimmer by the stable and a flat horse size stand-in (34 by 34, review only) on the
 stable's horse tile; writes build/review/{prefix}-stable-3x.png and -winter-3x.png.
 """
 import os
@@ -169,18 +169,18 @@ def silo_scene(winter):
 
 
 def horse_standin():
-    """A flat horse size silhouette (32 long, 28 tall incl. the head), head to the left."""
+    """A flat horse size silhouette (34 long, 34 tall incl. the head), head to the left."""
     from PIL import ImageDraw
-    im = Image.new("RGBA", (32, 28))
+    im = Image.new("RGBA", (34, 34))
     d = ImageDraw.Draw(im)
     col = (74, 46, 30, 235)
-    d.ellipse((7, 9, 29, 19), fill=col)                      # body
-    for lx in (9, 12, 24, 27):                               # legs
-        d.rectangle((lx, 16, lx + 1, 27), fill=col)
-    d.polygon([(8, 14), (12, 11), (6, 2), (3, 4)], fill=col)  # neck
-    d.ellipse((0, 0, 7, 6), fill=col)                        # head
-    d.polygon([(0, 4), (3, 3), (2, 9), (0, 8)], fill=col)    # muzzle
-    d.polygon([(28, 11), (31, 13), (31, 22), (29, 21)], fill=col)   # tail
+    d.ellipse((7, 11, 31, 23), fill=col)                     # body
+    for lx in (9, 12, 26, 29):                               # legs
+        d.rectangle((lx, 19, lx + 1, 33), fill=col)
+    d.polygon([(8, 17), (13, 13), (7, 2), (3, 5)], fill=col)  # neck
+    d.ellipse((0, 0, 8, 7), fill=col)                        # head
+    d.polygon([(0, 4), (3, 3), (2, 11), (0, 10)], fill=col)  # muzzle
+    d.polygon([(30, 13), (33, 15), (33, 26), (31, 25)], fill=col)   # tail
     return im
 
 

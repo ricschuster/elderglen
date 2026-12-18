@@ -880,3 +880,31 @@ with its stable. Look only, never sampled (ADR 0002).
   `art-source/build/review/f3ta-stable-3x.png` and `f3ta-stable-winter-3x.png`
   (`python3 objects/coop-review.py f3ta --stable`: the cottage, the base barn, the silo and the
   stable with a human, a Brimmer and the flat horse stand-in on the horse tile).
+- **F3tb (2026-12-18): stable shape pass (Opus).** `art-source/objects/stable-shape-pass.py`
+  starts from the F3ta seed output (kept as `build/stable-f3ta.png` and `stable-winter-f3ta.png`)
+  and writes both PNGs; the PNGs are now the source and `stable-seed.py` is frozen. **Size
+  change** (owner, 2026-12-18: the horse a tad taller, so the opening too): 64 by 70 (from 72),
+  anchor (32, 69), footprint 4 by 2 unchanged (now rows 38 to 69), horse tile (1, 1) unchanged
+  (x 16 to 31 of rows 54 to 69). The beam's underside rises from 35 to 40 px above the ground
+  (`beamUnderside` 29, the open bay x 6 to 57, rows 30 to 69); the roof's back rise is trimmed
+  by 7 rows (the roof is rows 0 to 24) so the bay is the main shape. `stable-spec.json`
+  updated. The review horse stand-in in `coop-review.py` is now 34 by 34 (from 32 by 28) and
+  stands under the beam with clear air. Roof: a lean-to sloping down to the viewer, straight
+  sides leaning in one pixel per seven rows, square cut ends (a lit cut face left, shade right),
+  the block cut roll with a hazel ligger and scalloped skirt at the high back edge, thatch in
+  overlapping tufts laid in uneven courses (a light butt run on each tuft's left, a broken shadow
+  under its right half), lighter toward the front eave, straw streaks placed one by one, a dark
+  line over the coop's rounded lip, the lip crisp and square at both ends; no moss. The carved
+  beam: a lit top arris, a notched foot with rounded drops hanging 2 px into the dark of the
+  bay, beak ends curled under past the posts, a carved roundel over each post. The bay rebuilt
+  to the taller opening: a deeper shadow with rafter feet, the limewashed back wall between oak
+  studs, a plinth of unequal fieldstones. Loose floor straw: patchy tone, single straws at many
+  angles. The hay rack a slatted manger with a rounded hay heap and hanging wisps; the hat a
+  round crown, band and brim on a peg; the trough a dark edged oak box with a water top and
+  glint, a lit front rim, an iron band with rivets, two feet and a shadow, so it reads at 1x.
+  Winter from the summer picture: wet thatch, the cap lit snow over the whole plane (shade
+  snow only at the right end), a ragged lower edge in runs over a thatch band at the eave with a
+  blue grey underside and its shadow, lumps, the roll's skirt showing, a snow lip in runs on the
+  eave, the post pads, a drift on the plinth ledge, ice in the trough, snow blown in at the front
+  corners. Review images: `art-source/build/review/f3tb-stable-3x.png` and
+  `f3tb-stable-winter-3x.png`.
