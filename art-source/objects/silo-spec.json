@@ -1,5 +1,5 @@
 {
-  "comment": "Silo (note 137, F3sa, ruling 6), objects/silo.png and silo-winter.png. A round fieldstone tower on the fieldstone plinth under a conical oak shingle cap with a carved Brimmer finial; one state, no door: it is filled through the hay hatch high on the tower. All numbers in the picture's pixels. The bottom 48 rows (76 to 123) are the 3 by 3 tile footprint, 48 wide, all solid; the tower and cap rise above it to row 0 (the finial's tip, 124 px above the ground, the base barn's ridge is 120). Anchor bottom centre. No overhang past the footprint's width. The seed (silo-seed.py) is the source until the F3sb shape pass.",
+  "comment": "Silo (note 137, F3sa, ruling 6), objects/silo.png and silo-winter.png. A round fieldstone tower on the fieldstone plinth under a conical oak shingle cap with a carved Brimmer finial; one state, no door: it is filled through the hay hatch high on the tower. All numbers in the picture's pixels. The bottom 48 rows (76 to 123) are the 3 by 3 tile footprint, 48 wide, all solid; the tower and cap rise above it to row 0 (the finial's tip, 124 px above the ground, the base barn's ridge is 120). Anchor bottom centre. No overhang past the footprint's width. Since the F3sb shape pass (silo-shape-pass.py) the PNGs are the source; silo-seed.py is frozen.",
   "width": 48,
   "height": 124,
   "anchor": {

@@ -785,3 +785,23 @@ with its stable. Look only, never sampled (ADR 0002).
   tines are rough). Review images: `art-source/build/review/f3sa-silo-3x.png` and
   `f3sa-silo-winter-3x.png` (`python3 objects/coop-review.py f3sa --silo`: the cottage, the base
   barn and the silo with a human, a Brimmer and a hen).
+- **F3sb (2026-12-18): silo shape pass (Opus).** `art-source/objects/silo-shape-pass.py` starts
+  from the F3sa seed output (kept as `build/silo-f3sa.png` and `silo-winter-f3sa.png`) and writes
+  both PNGs; the PNGs are now the source and `silo-seed.py` is frozen. Size, anchor, footprint,
+  hatch and palette unchanged; the finial, the hatch, its lintel, sill and hinges kept from the
+  seed. Tower: fieldstone, not cut block. Stones laid per course in drum coordinates (arc length
+  round the tower, rows down the curved courses), unequal widths and heights, each a rounded
+  blob that may bulge into the next course so the joints wander; lit tops toward the upper left,
+  a shaded underside on the right, rounded top corners, dark joints; the lowest courses bigger,
+  taller stones; lit left, shade right, the stones narrowing toward the edges. Plinth drum:
+  bigger, coarser stones in two rough courses a little darker than the tower, capstones on the
+  ledge lip with breaks between them and a shadow line under the lip, so the ledge reads as a
+  projecting course. Cap: the same cone with a slight bell kick at the eave (about a pixel of
+  flare over the last courses), one outline tone, calmer shingle tones (fewer silver, oak
+  varying a step), butt shadows broken shingle by shingle so the courses read at 1x without
+  banding. The hay fork redrawn and kept: a clean two pixel shaft, an iron ferrule and crossbar,
+  three light tines (the outer two splayed) against the tower's shaded side. Winter from the
+  summer picture: cap snow with a lower edge ragged in runs of two to four columns and a shade
+  line under it, ledge snow two pixels thick over the lip with a shadow under the overhang and a
+  few drips, its ends edged where they meet the sky, the finial, lintel and sill caps. Review
+  images: `art-source/build/review/f3sb-silo-3x.png` and `f3sb-silo-winter-3x.png`.

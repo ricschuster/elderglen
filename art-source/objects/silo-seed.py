@@ -33,7 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import px  # noqa: E402
 
-FROZEN = False
+FROZEN = True
 NAMES = ("silo",)
 I = px.INDEX_OF
 
