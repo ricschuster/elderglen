@@ -1016,3 +1016,45 @@ with its stable. Look only, never sampled (ADR 0002).
   `art-source/build/review/f4a-greenhouse-3x.png` and `f4a-greenhouse-winter-3x.png`
   (`python3 objects/coop-review.py f4a --greenhouse`: the cottage, the repaired house and the ruin,
   a human and a Brimmer either side of the repaired door).
+- **F4b (2026-12-18): greenhouse shape pass (Opus).** `art-source/objects/greenhouse-v2-shape-pass.py`
+  reads the F4a seed pictures at d68123ed with `git show` (a rerun never applies the pass twice;
+  no file in `build/` needed) and writes the four PNGs and the spec; the PNGs are now the source
+  and `greenhouse-v2-seed.py` is frozen (not to be rerun). The stone base is kept from the seed,
+  and in the ruin the back base wall and the side walls' tops; the rest is redrawn at shape level.
+  Size 96 by 112, anchor (48, 111), footprint, door bay (x 32 to 47, leaves 33 to 46, rows 75 to
+  108) and step rows unchanged. **Entrance:** the seed's small wheel window in the gable and the
+  door's small arch are gone; a big half wheel fanlight stands over the door, centred on it
+  (x 39.5), springing from the transom (row 74) with its crown under the tie beam (row 62) and a
+  keystone into the beam: a double rim, a middle ring, a hub and five radiating bars, bright
+  glass. The door's jambs run up into it, so door and fanlight read as one entrance; the plain
+  bays lose their arched heads (a straight top light with a mullion), so the fanlight is the one
+  curve of the front. Small brackets under the tie beam at the posts. `greenhouse-v2-spec.json`
+  `fanWindow` now radius 12.5 with `crownRow` 62. **Depth:** the roof planes are glass seen from
+  above, a step lighter than the upright gable (the left plane glass 3 at the back to glass 2 at
+  the eave, the right in shade), thin glazing bars down the slope, purlins running back, a ridge
+  with a beaded cresting, a ball finial at the front peak and a knob at the back peak, a thin back
+  barge, gutters on the side eaves, and the back tie beam and back transom seen faintly through the
+  glass. **Glass:** the cottage windows' ramp; sky in the upper panes, a darker band below, the
+  back benches' plants dim through two panes (sage) and the front benches' foliage (crop) with
+  ragged tops from hand strings, two citrus trees in tubs, bean canes with flowers, ferns and seed
+  trays, a few hand placed glints. **Step and door:** a worn stone slab (lit top with a worn dip,
+  a front face, chipped ends); the door's riveted kick grid that read as a drain is a raised iron
+  panel per leaf. **Ruin:** the same frame with breaks spread over it (a snapped purlin hanging on
+  the left plane, a sagging rafter, a missing back barge length and a snapped rafter on the right,
+  the right barge cracked, a gable post gone, a bent gable post, the fanlight's right quarter and
+  two bars gone with one hanging, the transom snapped in the 1st bay, the 5th bay's sash gone, a
+  bent post, a slight tie beam sag, the front finial's ball gone), rust on a few bars; the back
+  frame (tie beam, transom, posts) seen through it. The floor bare earth with old flags of their
+  own shapes, a heap of fallen stones under the back wall's gap, single stones with shadows, a
+  sash lying flat with a corner of glass and two shards, weeds and grass; the front base's broken
+  places show the floor behind a jagged top. Vines from four roots, woody and 2 px at the base,
+  climbing beside the posts and along the tie beam and transom, tendrils hanging, leaves in
+  clumps of their own shapes. **Winter** from these summer pictures, snow only on top faces: the
+  roof panes (lit left, blue grey on the shade plane, a soft lip at each pane's front, a ragged
+  melt at the eave), the barges, ridge, finials, tie beam, the base ledge banked in runs, the
+  step; in the ruin the floor (stones show their faces and shadows, the sash's bars and weeds
+  poke through), the wall tops and each horizontal or sloping bar's top; the vines bare with a
+  few dead leaves. Left for the review: the roof's depth reads from value and the ridge, not from
+  a side face (the oblique view shows none); the ruin floor may still be busy at 1x. Review
+  images: `art-source/build/review/f4b-greenhouse-3x.png` and `f4b-greenhouse-winter-3x.png`
+  (`python3 objects/coop-review.py f4b --greenhouse`).
