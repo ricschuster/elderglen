@@ -41,7 +41,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import px  # noqa: E402
 
-FROZEN = False
+FROZEN = True
 REV = "2b16b8c9"     # the commit holding the base barn pictures (F2bg) this seed grows from
 W, H = 112, 128
 NAMES = ("barn-big.png", "barn-big-winter.png", "barn-big-open.png", "barn-big-open-winter.png")
