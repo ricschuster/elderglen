@@ -229,50 +229,62 @@ def beach_elf():
         for y in range(60, 131):
             x = int(cx + f * bow(y))
             for dx, st in ((0, 5), (1, 4), (2, 2)):
-                c.put(x + dx - 1, y, "limewash", st + (1 if dx == 0 else 0))
+                c.put(x + dx - 1, y, "cream", {5: 4, 4: 3, 2: 2}[st] if dx else 4)
             c.put(x + 2, y, "post", 1)
-    c.rect(int(cx - 55), 128, int(cx + 55), 130, "limewash", 5)  # a driftwood sill
+    c.rect(int(cx - 55), 128, int(cx + 55), 130, "cream", 4)  # a driftwood sill
     c.rect(int(cx - 55), 131, int(cx + 55), 131, "post", 1)
     # the living crown over the ribs, as the healer's
     def crown(x, y):
-        return ((x - cx) / 58.0) ** 2 + ((y - 62) / 54.0) ** 2 <= 1 and y <= 70
-    for y in range(6, 71):
+        """An irregular living crown: a low broad dome and a taller second lobe on the right,
+        lumpy, overhanging the walls at the bottom like the healer's leaf roofs."""
+        if y > 72 + int(2 * math.sin(x * 0.7)):
+            return False
+        out = False
+        for ccx, rx, ry in ((cx - 8, 58, 46), (cx + 32, 30, 66)):
+            dx, dy = (x - ccx) / rx, (y - 66) / ry
+            ang = math.atan2(dy, dx)
+            lump = 1 + 0.07 * math.sin(5 * ang + 1) + 0.05 * math.sin(11 * ang)
+            over = 1 + 0.10 * max(0.0, dy) ** 2
+            if (dx / over) ** 2 + dy ** 2 <= lump ** 2:
+                out = True
+        return out
+    for y in range(2, 74):
         for x in range(144):
             if crown(x, y):
-                s_ = 4 if (x - cx) < -14 else 3 if (x - cx) < 26 else 2
+                s_ = 3 if (x - cx) < -14 else 2 if (x - cx) < 26 else 1
                 c.put(x, y, "meadow", s_)
     for k in range(-6, 7):  # ribs run up through the crown, pale and lit
         f = k / 6.5
         for t in np.linspace(0, math.pi / 2, 100):
             x = int(cx + 58 * f * math.sin(t))
-            y = int(62 - 54 * math.cos(t))
+            y = int(66 - (46 if f < 0.3 else 62) * math.cos(t))
             if crown(x, y) and (y + k) % 5:
-                c.put(x, y, "limewash", 5)
-    for _ in range(900):  # grass tufts and sandy blades
+                c.put(x, y, "cream", 4)
+    for _ in range(1500):  # grass tufts and sandy blades
         x, y = int(r.integers(10, 134)), int(r.integers(6, 70))
         if crown(x, y):
-            h = int(r.integers(3, 8))
-            col = ("meadow", int(r.choice([5, 6]))) if r.random() < 0.7 else ("grain", int(r.choice([1, 2])))
+            h = int(r.integers(2, 5))
+            col = ("meadow", int(r.choice([3, 4, 5]))) if r.random() < 0.7 else ("grain", int(r.choice([1, 2])))
             for j in range(h):
                 c.put(x + int(j * 0.3 * (1 if x > cx else -1)), y - j, *col)
             if r.random() < 0.2:  # sea thrift
                 c.put(x, y - h, "blossom", 1)
                 c.put(x + 1, y - h, "blossom", 2)
                 c.put(x, y - h - 1, "blossom", 0)
-    for y in range(6, 71):
+    for y in range(2, 74):
         for x in range(144):
             if crown(x, y) and not (crown(x - 1, y) and crown(x + 1, y) and crown(x, y - 1)):
                 c.put(x, y, "meadow", 1)
     mb.window_round(c, 34, 96, r=5)
     mb.window_round(c, 110, 96, r=5)
-    arch_door(c, 72, 130, w=22, h=34, body=("limewash", 5), hi=("limewash", 6), lo=("post", 3))
+    arch_door(c, 72, 130, w=22, h=34, body=("cream", 4), hi=("cream", 4), lo=("post", 3))
     for k in range(18):  # shells round the door
         t = math.pi * k / 17
         x, y = int(72 + 16 * math.cos(t)), int(96 - 20 * math.sin(t))
-        c.put(x, y, "limewash", 6)
+        c.put(x, y, "cream", 4)
         c.put(x, y + 1, "blossom", 1 if k % 3 else 0)
     for sx in range(50, 96, 5):
-        c.put(sx, 134, "limewash", 6)
+        c.put(sx, 134, "cream", 4)
         c.put(sx + 1, 134, "blossom", 1)
     c.line(116, 70, 124, 70, "post", 2)  # a pole from the crown, the glass float hanging
     c.rect(124, 70, 124, 90, "post", 1)
@@ -287,70 +299,171 @@ def beach_elf():
     return c
 
 
-# ---- Dwarf: the forge hut (10 by 7: canvas 160 by 150, the slope overhangs) -----------------------
-def forge():
+# ---- Dwarf: the forge hut (10 by 7: canvas 160 by 150, sunk into the Mountain slope) --------------
+FORGE_DOOR_X = (32, 47)  # the map door: third tile from the left of the 10 tile footprint
+ACX, ASPR = 56, 112      # arch centre x, springing line y
+
+
+def _arch_in(x, y, rx, ry):
+    if y >= ASPR:
+        return abs(x - ACX) <= rx
+    return ((x - ACX) / rx) ** 2 + ((y - ASPR) / ry) ** 2 <= 1
+
+
+def forge(open_=True):
     c = C(160, 150, 44)
-    for x in range(160):  # the slope behind
-        top = 14 + int(abs(x - 60) * 0.3) + int(2 * math.sin(x * 0.2))
-        for y in range(top, 70):
-            s = 5 if (x + y) % 9 else 4
-            if y - top < 2:
-                s = 3
-            c.put(x, y, "turf", s if y < 56 else 3)
-    mb.stone_patches(c, 8, 24, 46, seed=4)
-    mb.chimney(c, 100, 0, 62, w=24, smoke=False, cap_extra=2)
-    c.rect(106, 3, 118, 4, "amber", 1)
-    c.rect(108, 4, 116, 4, "gold", 2)
-    c.masonry(4, 58, 155, 149, ch=6)  # squat rough walls
-    for x in range(0, 160):
-        c.put(x, 52, "stone", 4)
-        c.put(x, 53, "stone", 3 if x % 14 else 1)
-        c.put(x, 60, "stone", 0)
-    for x in range(2, 158):
-        for y in range(54, 60):
-            c.put(x, y, "stone", 2 if (x // 9 + y) % 3 else 3)
-    for px_ in (4, 150):
-        c.rect(px_, 60, px_ + 5, 149, "stone", 2)
-        c.rect(px_, 60, px_, 149, "stone", 4)
-    c.rect(26, 84, 112, 149, "stone", 0)  # the open bay
-    c.rect(28, 88, 110, 149, "void", 0)
-    c.rect(22, 78, 116, 86, "post", 3)
-    c.rect(22, 78, 116, 78, "post", 4)
-    c.rect(22, 86, 116, 86, "post", 0)
-    c.rect(22, 80, 25, 149, "post", 2)
-    c.rect(113, 80, 116, 149, "post", 2)
-    c.rect(22, 80, 22, 149, "post", 3)
-    for y in range(120, 150):  # hearth glow
-        for x in range(30, 108):
-            d = abs(x - 56) / 26.0 + (149 - y) / 30.0
-            if d < 0.6 or (d < 1.0 and (x + y) % 2 == 0):
+    top = lambda x: int(16 + 0.36 * abs(x - 112) + 3 * math.sin(x * 0.2))
+    # the squat rough masonry face, then the slope and the banks over it
+    c.masonry(0, 62, 159, 149, ch=6)
+    for x in range(160):  # the slope behind and above: turf over rock
+        for y in range(top(x), 66):
+            s = 3 if (x * 5 + y * 3) % 7 else 2
+            if (x + y) % 11 == 0:
+                s = 4
+            if y - top(x) < 2:
+                s = 5
+            c.put(x, y, "turf", s if y < 52 else 2)
+    mb.stone_patches(c, 14, 24, 56, seed=4, big=1.2)
+    for x in range(160):  # bare rock ledge where the slope meets the face
+        for y in range(58, 68):
+            if (x * 3 + y * 5) % 11 < 7 and y > 58 + int(3 * math.sin(x * 0.3)):
+                c.put(x, y, "stone", 2 if (x + y) % 3 else 3)
+        c.put(x, 66, "stone", 1)
+    bank = lambda y: 9 + int(12 * (149 - y) / 87)
+    for y in range(62, 150):  # banks of rock and turf down both sides
+        for x in range(160):
+            if x < bank(y) + int(2 * math.sin(y * 0.4)) or x > 159 - bank(y) - int(2 * math.sin(y * 0.5 + 1)):
+                low = y > 120
+                v = c.rng.random()
+                c.put(x, y, "stone" if (low and v < 0.7) or v < 0.25 else "turf", 2 if v < 0.3 else 2 if v < 0.75 else 3)
+    for x in list(range(0, 18)) + list(range(142, 160)):
+        for y in range(70, 150):
+            if c.ramp_at(x, y) == "turf" and (x * 7 + y * 3) % 17 == 0:
+                c.disc(x, y, 2, "stone", 3)
+    # the chimney rising out of the slope
+    mb.chimney(c, 112, 0, 62, w=24, smoke=False, cap_extra=2)
+    # the wide dwarf cut arch: dressed voussoirs, jamb stones, a carved keystone
+    for y in range(ASPR - 52, 150):
+        for x in range(0, 112):
+            if _arch_in(x, y, 36, 38) and not _arch_in(x, y, 28, 30):
+                ang = math.atan2(ASPR - y, x - ACX) if y < ASPR else None
+                if ang is not None:
+                    seg = int(ang / (math.pi / 11))
+                    s = 4 if seg % 2 else 3
+                    if (ang / (math.pi / 11)) % 1 < 0.08:
+                        s = 1
+                else:
+                    s = 4 if ((y - ASPR) // 8) % 2 == (x < ACX) else 3
+                    if (y - ASPR) % 8 == 7:
+                        s = 1
+                if not _arch_in(x, y, 36, 38) or (y < ASPR and not _arch_in(x, y + 1, 36, 38)):
+                    s = 4
+                c.put(x, y, "stone", s)
+    c.rect(ACX - 5, ASPR - 40, ACX + 5, ASPR - 29, "stone", 4)  # keystone, carved
+    c.rect(ACX - 5, ASPR - 40, ACX - 5, ASPR - 29, "stone", 1)
+    c.rect(ACX + 5, ASPR - 40, ACX + 5, ASPR - 29, "stone", 1)
+    for k in range(4):
+        c.put(ACX - k, ASPR - 36 + k, "stone", 0)
+        c.put(ACX + k, ASPR - 36 + k, "stone", 0)
+        c.put(ACX - k, ASPR - 36 - k + 6, "stone", 0)
+        c.put(ACX + k, ASPR - 36 - k + 6, "stone", 0)
+    c.rect(ACX - 40, 149, ACX + 40, 149, "stone", 1)  # the step
+    inside = [(x, y) for y in range(ASPR - 32, 150) for x in range(0, 112) if _arch_in(x, y, 28, 30)]
+    if open_:
+        for x, y in inside:  # dark inside
+            c.put(x, y, "void", 0)
+        for x, y in inside:  # back wall and hearth glow
+            d = abs(x - 44) / 24.0 + (149 - y) / 36.0
+            if d < 0.55 or (d < 0.95 and (x + y) % 2 == 0):
                 c.put(x, y, "amber", 2 if d < 0.4 else 1)
-    c.rect(44, 136, 70, 149, "stone", 1)
-    c.rect(46, 140, 68, 149, "amber", 3)
-    c.rect(52, 144, 62, 149, "gold", 3)
-    mb.anvil(c, 72, 130)
-    c.box(94, 132, 110, 148, ("post", 3), ("post", 1), ("post", 4))  # quench tub
-    c.rect(96, 134, 108, 138, "water", 3)
-    c.rect(96, 134, 108, 134, "water", 5)
-    mb.lantern(c, 126, 84)  # the lamp that stays lit
-    c.box(122, 128, 144, 148, ("post", 2), ("post", 1), ("post", 3))  # ore bin
-    for k in range(20):
-        c.put(124 + (k * 7) % 19, 124 + (k * 3) % 5, "stone", 3 if k % 2 else 4)
-        c.put(125 + (k * 5) % 17, 127 + k % 3, "gold", 2 if k % 5 == 0 else 3)
-    c.rect(122, 128, 144, 128, "post", 4)
-    for sx in range(0, 160, 7):
-        for yy in range(62, 62 + int(abs(math.sin(sx)) * 12) + 4):
-            if c.ramp_at(sx, yy) == "stone":
-                c.put(sx, yy, "stone", 1)
+            elif y > 100 and (x // 6 + y // 6) % 5 == 0:
+                c.put(x, y, "stone", 0)
+        c.rect(32, 132, 52, 149, "stone", 1)  # the forge hearth
+        c.rect(34, 138, 50, 149, "amber", 3)
+        c.rect(38, 142, 46, 149, "gold", 3)
+        c.rect(30, 126, 54, 131, "stone", 2)
+        c.rect(30, 126, 54, 126, "stone", 4)
+        mb.anvil(c, 58, 128)
+        c.box(76, 134, 88, 148, ("post", 3), ("post", 1), ("post", 4))  # quench tub
+        c.rect(78, 136, 86, 139, "water", 3)
+        c.rect(78, 136, 86, 136, "water", 5)
+        # the doors swung back flat against the stone either side, heavy timber with iron
+        for lx0, lx1 in ((1, 24), (88, 111)):
+            c.rect(lx0, 84, lx1, 149, "post", 3)
+            for x in range(lx0, lx1 + 1, 5):
+                c.rect(x, 84, x, 149, "post", 1)
+            c.rect(lx0, 84, lx1, 85, "post", 4)
+            c.rect(lx0, 148, lx1, 149, "post", 1)
+            c.rect(lx0, 84, lx0, 149, "post", 1)
+            c.rect(lx1, 84, lx1, 149, "post", 1)
+            for yy in (94, 126):
+                c.rect(lx0, yy, lx1, yy + 2, "stone", 1)
+                c.rect(lx0, yy, lx1, yy, "stone", 3)
+                for x in range(lx0 + 2, lx1, 5):
+                    c.put(x, yy + 1, "stone", 4)
+        c.rect(23, 100, 24, 104, "stone", 0)  # hinges
+        c.rect(88, 100, 89, 104, "stone", 0)
+    else:
+        for x, y in inside:  # the closed leaves: heavy timber, iron straps, ring
+            k = (x - (ACX - 28)) % 5
+            c.put(x, y, "post", 1 if k == 4 else 4 if k == 0 else 3)
+            if x in (ACX - 1, ACX):
+                c.put(x, y, "post", 0)
+        for yy in (ASPR - 22, ASPR - 2, ASPR + 22):
+            for x in range(ACX - 28, ACX + 29):
+                if _arch_in(x, yy, 28, 30):
+                    c.put(x, yy, "stone", 1)
+                    c.put(x, yy + 1, "stone", 3 if x % 4 else 4)
+                    c.put(x, yy + 2, "stone", 0)
+        for x, y in inside:
+            if (x - ACX) % 9 == 4 and y % 6 == 3:
+                c.put(x, y, "stone", 4)  # rivets
+        c.ring(ACX - 6, 124, 3.5, "stone", 4)
+        c.ring(ACX + 6, 124, 3.5, "stone", 4)
+        c.rect(ACX - 7, 119, ACX - 5, 120, "stone", 2)
+        c.rect(ACX + 5, 119, ACX + 7, 120, "stone", 2)
+    # a lamp that stays lit, beside the arch (open) 
+    if open_:
+        mb.lantern(c, 126, 76)
+    # the chimney mouth: bright when open, a faint glow when shut
+    if open_:
+        c.rect(118, 3, 130, 4, "amber", 1)
+        c.rect(120, 4, 128, 4, "gold", 2)
+    else:
+        c.rect(120, 3, 128, 3, "amber", 0)
+        c.rect(122, 3, 126, 3, "amber", 1)
+    # put-out props while the counter serves
+    if open_:
+        mb.crate(c, 3, 134, 20, 15)  # an ore crate heaped
+        for k in range(14):
+            c.put(5 + (k * 5) % 15, 132 + (k * 3) % 4, "stone", 3 if k % 2 else 4)
+            c.put(6 + (k * 7) % 13, 133 + k % 3, "gold", 2 if k % 4 == 0 else 3)
+        c.rect(118, 118, 119, 149, "post", 2)  # sign board on a post
+        c.box(108, 100, 132, 118, ("post", 3), ("post", 1), ("post", 4))
+        c.rect(116, 104, 124, 106, "stone", 1)  # an anvil glyph
+        c.rect(118, 107, 122, 108, "stone", 1)
+        c.rect(117, 109, 123, 111, "stone", 1)
+        c.rect(120, 94, 120, 100, "post", 1)
+        c.rect(131, 130, 158, 133, "post", 4)  # a bench with tools and lamps for sale
+        c.rect(131, 134, 158, 134, "post", 1)
+        for lx in (134, 154):
+            c.rect(lx, 135, lx + 1, 149, "post", 2)
+        for k, lx in enumerate((135, 142, 149)):
+            c.rect(lx, 121, lx + 4, 129, "stone", 1)  # lamps
+            c.rect(lx + 1, 123, lx + 3, 127, "amber", 3)
+            c.rect(lx + 2, 124, lx + 2, 126, "gold", 3)
+            c.rect(lx + 1, 119, lx + 3, 120, "stone", 2)
+        for tx in (136, 144, 152):  # tools laid in front
+            c.rect(tx, 126, tx + 1, 129, "post", 2)
     c.outline()
     return c
 
 
 # ---- Hermit: the crooked tower (7 by 7: canvas 112 by 200) ----------------------------------------
 def tower():
-    W, H = 112, 200
+    W, H = 144, 200
     t = C(W, H, 45)
-    cx, base, top = 54, H - 1, 74
+    cx, base, top = 70, H - 1, 74
     ts = C(W, H, 46)
     ts.masonry(0, top, W - 1, base, ch=6)
     for y in range(top, base + 1):
@@ -386,11 +499,12 @@ def tower():
         if t.ramp_at(x, eave + 3) == "silver":
             t.put(x, eave + 3, "silver", 1)
     c = C(W, H, 47)
+    OX = 12
 
     jit = np.random.default_rng(12).integers(-2, 3, 40)
 
     def lean(y):
-        cone = 0.28 * (top - y) if y < top else 0
+        cone = 0.14 * (top - y) if y < top else 0
         return int(round(0.17 * (base - y) + 4 * math.sin((base - y) * 0.05) + jit[(base - y) // 6] + cone)) - 8
 
     shift_rows(t, c, lean)
@@ -400,19 +514,19 @@ def tower():
     for k in range(9):
         c.disc(cx - 40 + k * 10, base - 1, 3, "stone", 2 if k % 2 else 3)
     for y in range(150, 160):  # the lean-to herb garden
-        for x in range(0, 30):
-            if x + (y - 150) * 3 < 40:
+        for x in range(OX, OX + 30):
+            if x - OX + (y - 150) * 3 < 40:
                 c.put(x, y, "post", 3 if (x + y) % 4 else 1)
-    c.rect(2, 160, 3, 199, "post", 2)
-    c.rect(26, 156, 27, 199, "post", 2)
+    c.rect(OX + 2, 160, OX + 3, 199, "post", 2)
+    c.rect(OX + 26, 156, OX + 27, 199, "post", 2)
     for k in range(6):  # drying bunches
-        bx = 5 + k * 4
+        bx = OX + 5 + k * 4
         c.line(bx, 161, bx, 166, "post", 1)
         c.rect(bx - 1, 166, bx + 1, 172, "leaf" if k % 2 else "bloom", 3 if k % 2 else 1)
-    c.rect(2, 190, 30, 199, "soil", 2)
-    for x in range(4, 30, 4):
+    c.rect(OX + 2, 190, OX + 30, 199, "soil", 2)
+    for x in range(OX + 4, OX + 30, 4):
         c.rect(x, 186, x + 2, 190, "leaf", 3)
-    for bx, col in ((34, "glass"), (40, "azure"), (46, "emerald")):  # bottles by the door
+    for bx, col in ((OX + 34, "glass"), (OX + 40, "azure"), (OX + 46, "emerald")):  # bottles by the door
         c.rect(bx, 190, bx + 3, 199, col, 1)
         c.rect(bx + 1, 186, bx + 2, 189, col, 1)
     c.outline()
@@ -483,8 +597,8 @@ def quarry():
             if (x - 40) % 11 == 0:
                 s = 1
             if y == apex or abs(abs(x - 40) - hw) <= 1:
-                s = 4 if x < 40 else 1
-            c.put(x, y, "limewash", s + 2)
+                s = 4 if x < 40 else 5
+            c.put(x, y, "cream", {1: 1, 2: 2, 3: 3, 4: 4, 5: 1}[s])
             if (x * 7 + y * 13) % 29 == 0:
                 c.put(x, y, "post", 4)
     c.line(40, apex, 4, 54, "post", 2)
@@ -518,7 +632,8 @@ BUILDINGS = [
     ("Fisher's hut", "10x7", fisher),
     ("Forest farmstead", "9x5", farmstead),
     ("Beach elf house", "9x7", beach_elf),
-    ("Forge hut", "10x7", forge),
+    ("Forge hut, open", "10x7", lambda: forge(True)),
+    ("Forge hut, shut", "10x7", lambda: forge(False)),
     ("Hermit's tower", "7x7", tower),
     ("Mine mouth", "5x4", mine),
     ("Quarry tent", "5x4", quarry),
@@ -546,17 +661,24 @@ def main():
     imgs = []
     for name, fp, fn in BUILDINGS:
         img = mb.rgba(fn().a)
-        img.save(os.path.join(OUT, name.lower().replace("'", "").replace(" ", "-") + ".png"))
+        img.save(os.path.join(OUT, name.lower().replace("'", "").replace(",", "").replace(" ", "-") + ".png"))
+        if name.startswith("Forge"):  # review only: mark the map door tile (third tile from the left)
+            img = img.copy()
+            for x in range(FORGE_DOOR_X[0], FORGE_DOOR_X[1] + 1):
+                img.putpixel((x, img.height - 1), (255, 0, 255, 255))
+            for x in (FORGE_DOOR_X[0], FORGE_DOOR_X[1]):
+                for y in range(img.height - 5, img.height):
+                    img.putpixel((x, y), (255, 0, 255, 255))
         imgs.append((f"{name} {fp}", with_people(img, human, brimmer, f"{name} {fp}")))
     appr = []
     for i, (f, lab) in enumerate(APPROVED):
         img = mb.rgba(px.read_indexed(os.path.join(OBJ, f + ".png")))
         appr.append((("approved, for comparison: " if i == 0 else "approved: ") + lab,
                      with_people(img, human, brimmer)))
-    layout = [appr[:3], appr[3:], imgs[0:2], imgs[2:4], imgs[4:7]]
+    layout = [appr[:3], appr[3:], imgs[0:2], imgs[2:3], imgs[3:5], imgs[5:8]]
     for scale in (1, 3):
         mb.sheet_set(scale, f"o1-other-set-{scale}x.png", layout, fs=10)
-    print(f"O1: 7 buildings in {OUT}; sheets o1-other-set-1x/3x.png in {REVIEW}")
+    print(f"O1 round 2: 7 buildings (forge open and shut = 8 pictures) in {OUT}; sheets o1-other-set-1x/3x.png in {REVIEW}")
 
 
 if __name__ == "__main__":

@@ -46,7 +46,8 @@ asked that every shop show from outside whether it is open.
 
 ## Packages (proposed)
 
-- **D1 mock:** the forge hut in both states in the note 138 O1 round (now).
+- **D1 mock:** the forge hut in both states in the note 138 O1 round (now). Drawn 2026-12-19 in O1
+  round 2: `forge-hut-open`, `forge-hut-shut`.
 - **D2 rules:** door times for the four outlying shops in `shops.json` (ruling 1), `DOORS` and the
   locked line for their maps, and the open door walked through (ruling 2); tests.
 - **D3 art:** door overlays and prop kits per people, with each building's own art package

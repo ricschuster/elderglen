@@ -142,4 +142,22 @@ Judgement calls: the two burrows reuse the approved gardener recipe at new width
 rough ellipse, not the healer's exact outline; the tower is about six farmer heights, two more than the Stardew scale reference; the
 tent is small against the reference; ribs and tent use limewash, which reads warm.
 
-Next: O1 drawn; next the owner's look at `o1-other-set-3x.png`, then O2.
+### Round 2 (2026-12-19)
+
+- **Forge hut:** now two pictures, `forge-hut-open` and `forge-hut-shut`, the front following note
+  139 (ruling 3, proposed 2): one wide dwarf cut arch (dressed voussoirs, carved keystone) with
+  heavy timber double doors, swung back flat against the stone when open (forge, anvil and quench
+  tub seen inside; sign board, tool and lamp bench and ore crate put out in front), shut with
+  iron straps and rings, no props and a faint glow at the chimney only. The arch spans the map
+  door tile (third tile from the left, marked magenta on the sheets). Sunk into the Mountain
+  slope: turf and rock banked over the back and down both sides, stone face only at the front,
+  the chimney rising out of the slope, rougher masonry than the library.
+- **Beach elf house:** the crown has the healer's grown outline (lumpy, overhanging, a taller
+  lobe on the right), in dune grass and pink thrift; ribs pale driftwood (cream ramp, grey buff).
+- **Hermit's tower:** canvas widened and the cone tip lean reduced, so the whole cone shows,
+  still crooked and tipped.
+- **Warm limewash:** elf ribs and quarry tent canvas moved to the cream ramp (driftwood, oiled
+  canvas), no limewash left on them.
+- Sheets show the forge twice side by side, each with a human and a Brimmer.
+
+Next: owner's look at `o1-other-set-3x.png`, then O2.
