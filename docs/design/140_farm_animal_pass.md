@@ -241,3 +241,9 @@ informational, close to A2c's).
   - The young sleep frames (duckling especially) are still small and plain; the kit graze down
     is the A2c drawing with only a light added.
   - Duck and duckling graze down still sit a head under a dome; it reads at 1x, less so at 8x.
+
+## Owner's look: coop batch approved (2026-12-19f)
+
+The owner looked at `a2-coop-marks.png` and the two animated previews (`a2-coop-anim.gif`, every
+pose in place; `a2-coop-walk.gif`, walking across at 22 px a second) and approved the coop batch
+as drawn. A2 is done. The preview frame times (160 ms and 100 ms) are placeholders for A4.
