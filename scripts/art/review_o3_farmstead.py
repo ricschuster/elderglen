@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Review sheets for the note 138 O3 seed: the forest farmstead (shut, open with props, winter)
 beside the approved burrow-gardener, hatter and barn, each with a human and a Brimmer on the game
-ground shadow. Writes art-source/build/review/o3-farmstead-seed-1x.png and -3x.png (not committed)."""
+ground shadow. Writes art-source/build/review/o3-farmstead-seed-1x.png and -3x.png, and the
+8x detail sheet o3-farmstead-hand-8x.png (none committed)."""
 import os
 import sys
 
@@ -33,8 +34,8 @@ def farmstead(state, winter=False, props=False):
     if props:
         p = load("farmstead-props", winter)
         # on the landing beside the red door (frame x 59 to 85), clear of both windows and the bays:
-        # sign and churn left of the door, bale right of it; feet on the apron (y 160 to 165)
-        for (x, w, at) in ((0, 24, 8), (48, 16, 36), (24, 24, 92)):
+        # sign left of the door, bale and churn right of it; feet on the apron (y 160 to 165)
+        for (x, w, at) in ((0, 24, 4), (24, 24, 88), (48, 16, 112)):
             out.alpha_composite(p.crop((x, 0, x + w, 32)), (at, out.height - 32))
     for x in range(DOOR_X[0], DOOR_X[1] + 1):  # review only: the map door tile
         out.putpixel((x, out.height - 1), (255, 0, 255, 255))
@@ -58,6 +59,44 @@ def _h(fig):
     return fig.height - ys[0]
 
 
+def detail():
+    """8x crops of the hand pass, each row a farmstead part beside the matching approved part."""
+    from PIL import ImageDraw
+
+    def crop(n, box, door=None):
+        winter = n.endswith("-winter")
+        im = load(n, winter)
+        out = Image.new("RGBA", im.size, (190, 200, 215, 255) if winter else (112, 140, 70, 255))
+        out.alpha_composite(im)
+        if door:
+            out.alpha_composite(load("farmstead-door-" + door, winter))
+        return out.crop(box)
+
+    f, g, b = "farmstead", "burrow-gardener", "barn"
+    rows = [
+        ("home: turf, earth, door / gardener", crop(f, (0, 44, 128, 160), "shut"), crop(g, (0, 36, 128, 128))),
+        ("byre: thatch, gable / barn", crop(f, (124, 60, 252, 112)), crop(b, (0, 4, 112, 84))),
+        ("byre: empty stall, trough, hay / barn", crop(f, (124, 104, 252, 160)), crop("barn-open", (0, 72, 112, 128))),
+        ("winter home / gardener", crop(f + "-winter", (0, 36, 128, 160), "shut"), crop(g + "-winter", (0, 36, 128, 128))),
+        ("winter byre / barn", crop(f + "-winter", (124, 56, 256, 160)), crop(b + "-winter", (0, 4, 112, 128))),
+        ("props", load("farmstead-props"), None),
+    ]
+    k, gap = 8, 24
+    wide = max(a.width + (c.width if c else 0) for _, a, c in rows) * k + gap
+    out = Image.new("RGB", (wide, sum(max(a.height, c.height if c else 0) * k + gap for _, a, c in rows)), (60, 60, 60))
+    draw, y = ImageDraw.Draw(out), 0
+    for label, a, c in rows:
+        draw.text((4, y + 2), label, fill=(255, 255, 255), font=mb.font(16))
+        x = 0
+        for im in (a, c):
+            if im:
+                big = im.resize((im.width * k, im.height * k), Image.NEAREST)
+                out.paste(big, (x, y + gap), big)
+                x += big.width + gap
+        y += max(a.height, c.height if c else 0) * k + gap
+    out.save(os.path.join(mb.REVIEW, "o3-farmstead-hand-8x.png"))
+
+
 def main():
     os.makedirs(mb.REVIEW, exist_ok=True)
     human, brimmer = figure("human-m", "hair-short"), figure("halfling-f", "hair-short")
@@ -73,6 +112,7 @@ def main():
         f = mb.font(fs * (1 if scale == 1 else 2))
         padded = [[(lab, widen(img, lab, f)) for lab, img in row] for row in layout]
         mb.sheet_set(scale, f"o3-farmstead-seed-{scale}x.png", padded, fs=fs)
+    detail()
     print(f"O3 review: farmstead shut/open/winter, Brimmer {_h(brimmer)} px vs human {_h(human)} px; "
           f"sheets o3-farmstead-seed-1x/3x.png in {mb.REVIEW}")
 

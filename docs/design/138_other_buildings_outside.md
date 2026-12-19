@@ -289,4 +289,70 @@ Owner rulings 2026-12-19: the red round home door is the shop door and stays whe
 - Winter: the same code, `needle` for the turf at the same step, snow cap, dusting on the face and footing, snow cap on the chimney, byre winter kept.
 - Weak spots left: the earth face is still a wide plain area beside the gardener's; the bank over the roof reads as a separate lobe; the winter crown is a flat dark teal like the hatter's; byre (out of scope): thatch is flat, the rick is loud gold.
 
-Next session: the owner has comments on the farmstead; discuss them before any more art.
+### New shape (owner's ruling, 2026-12-19c)
+
+The owner agreed to a new shape instead of another polish pass, and asked for the byre to look more like the approved barn:
+
+- **One long, low hill.** Turf runs to the ground on the left flank, over the home, and down behind the byre roof, so the byre looks dug into the same bank. No separate lobe over the byre, no zigzag seam.
+- **Home:** earth shows only as a patch round the red door, as on the gardener's burrow; two larger windows with heavy stone rings, level with each other; stones in a few groups, not scattered; a shorter chimney on the hill, not at its edge.
+- **Byre:** built like the approved barn: its deep thatch with a soft outline, thick eave, oak frame, limewash and rubble stone footing.
+- **No drawn cow** (owner, later the same day: a drawn one looks static). The left bay is an empty open stall, and two live cows walk around outside. They walk in a fenced yard in front of the byre (see "Farmstead yard").
+- **Hay** duller, so the red door stays the brightest thing.
+- **Unchanged:** the 16 by 8 lot, the 256 by 160 canvas, the red door's place, map door (90, 22), the byre open with no overlay, props clear of every opening.
+
+### Built: new shape (2026-12-19)
+
+- `art-source/objects/farmstead-hill.py` draws `farmstead.png` and `farmstead-winter.png` from nothing (a rerun gives the same bytes). It replaces `farmstead-seed.py`, `farmstead-shape-pass.py` and `farmstead-burrow.py`; do not run those again, they would overwrite or misread the new pictures.
+- Hill: one outline from x 2 to 254, crown row 48 over the home (x about 74), row 63 behind the middle of the byre's ridge, then round and down to the ground at the far right. Earth is a patch from x about 35 to 112 at the lip (row 103) and 20 to 121 at the foot, turf on both sides.
+- Home: windows at (39, 127) and (105, 127), glass radius 6, heavy ring, sill; four groups of stones; chimney x 101 to 109, rows 64 to 83, in the turf on the right shoulder.
+- Byre: walls x 132 to 242, eave x 127 to 247 (rows 105 to 109), ridge top row 70, small thatched gable with the loft hatch over the middle (x 187). Bays x 137 to 172 and 202 to 237, rows 118 to 158, timber framed with curved braces. Cow about 31 px long and 31 px tall to the horns, behind a low rail; stacked bales and loose hay; trough between. No rick: the hill's own flank closes the right end.
+- Hay is now `thatch`, `post` and `bark`, no `gold`, also on the bale in `farmstead-props.png`. `farmstead-door-open.png` has a dark room with one low glow. Review script: sign at x 4, bale at x 88, churn at x 112, so both windows, the door and both bays stay clear.
+- Winter: the same shapes; one snow cap along the crown, a blanket on the thatch with wet straw at the eave, snow on chimney, sills, stones and footing.
+- Weak spots left for the hand pass: the turf mottling is generated and a little blotchy between crown and lip; the byre's straw streaks and hips are generated where the barn's are hand placed; in winter the roof's right hip and the hill's snow nearly touch; the lower bales read a little like crates; the trough sits close in colour to the frame; the earth face is wider than the gardener's and plain above the door.
+
+Model: Opus, medium
+
+#### Hand pass (2026-12-19)
+
+`art-source/objects/farmstead-hand.py` holds the placements (lists and character grids, no noise). It swaps them into the hill script's parts, so the composition and joins stay. The PNGs are the source now; the hand, hill, burrow and shape pass scripts refuse to run without `--force`.
+
+- **Turf:** one lit zone down the left flank and along the crown, a mid zone, a dark bank; bladed edges per column, a few clumps over their own shade, quiet ground between, a few flower specks.
+- **Earth:** lit left, dark right, broken layer lines and slabs, four stone groups with a lit side and a cast shadow, four short roots, grass in uneven locks.
+- **Thatch:** the barn's recipe: three zones broken into straw fingers, single straws by hand, both hips one clean line, block cut ridge with broad scallops, rolled eave with its shade on the wall plate.
+- **Byre:** straw bales with pressed in twine and loose heaps; the cow's head, body, patches and legs redrawn in the same pose; a grey stone trough with water and a dark outline; limewash with a corner brace and soft patches.
+- **Winter:** dark turf between the roof's right hip and the hill's edge, the cap ends blunt on the left flank with small drifts below, a small drift at the chimney's foot, blue grey smoke, soft shading and drips on the thatch's blanket.
+- **Overlays:** the red door is one step brighter in both states, now the gardener's red; its shape is unchanged. The bale prop is straw in the bay's colours.
+
+Weak spots: the earth face is still wider and emptier than the gardener's above the door; the three light clumps over the home are close in shape; the byre's front is darker and simpler than the barn's; the bale prop's dark edge still makes it a little solid.
+
+Model: Opus, medium
+
+#### Review fixes and hand draw (2026-12-19)
+
+An independent review found seven faults; all were fixed in the placement lists of `farmstead-hand.py`, so a forced rerun still gives the same PNGs.
+
+- **Turf:** the two flat bands are now interlocking clumps, each drawn once, with odd blades at their edges. The row change rate over the home went from 0.13 to 0.23 (hatter 0.25, fisher's hut 0.32, whole picture). Deep green gathers toward the byre, and tufts run down both flanks.
+- **Earth:** blades hang over it with a dark line under each, grass bites into both sides, there is more earth beside the left window, and crumbs and pebbles lie in the face.
+- **Left bay:** no cow, rail or post. It is an empty stall with a planked back wall, one cross rail, a hay rack, shaded side walls and a straw floor. The right bay has the same planks above the hay.
+- **Byre:** end stones square to the ground, the brace let into post, rail and plate, loose straw on the roof's side edges.
+- **Winter:** a broken blue grey shadow and a shallow dip replace the black line behind the ridge; snow tapers down the right flank. Smoke is now separate puffs in both pictures.
+- **Props:** the churn has a lid, neck, sloped shoulder and two loop handles; the sign's ear has separate grains.
+
+Weak spots: the mid green clumps in the lit crown are still close in size; the hanging blades are shorter and less massed than the gardener's; the planks are brown, between the old dark fill and the oak frame, so the stall stays dim beside the limewash; the churn's handles are thin and hard to see at 1x.
+
+Model: Opus, medium
+
+## Farmstead yard (owner, 2026-12-19c)
+
+The owner chose a fenced yard in front of the byre, as at the Stardew ranch (owner's screenshot: open archways onto a dirt yard, a fence between it and the shop path, two cows loose in it). Forest map coordinates:
+
+- **Yard:** inside x 95 to 107, y 23 to 28 (13 by 6). Trodden earth with an uneven edge, running up to the byre's open left stall (x 95 and 96), grass toward the corners.
+- **Fence:** x 94 from y 23 to 29, along y 29 to x 108, and up x 108 to the north-east paddock (x 103 to 108, y 16 to 22), whose bottom rail closes the top. One fence tile at (102, 22) closes the gap beside the house. The player cannot enter; it is scenery.
+- **Lane:** from x 95 to 97 to x 91 to 93, y 23 to 34, reaching the red door's entry (90, 23). The old lane and the road stub east of x 93 go back to grass.
+- **Paddocks:** the lower right one (x 101 to 106, y 26 to 32) goes. The west one and the north-east one stay.
+- **Dressing** (hay by the fence, hoof marks, grass tufts) comes with the building's art in game (O6).
+- **Cows:** none yet. Two cows with two coats come with the farm animal pass (`PRIORITIES.md` item 6b): they walk, graze and rest, and are in by night, in rain and in winter.
+
+Built (2026-12-19): fence, yard earth, lane, trimmed road stub, lower right paddock removed, fence tile at (102, 22) in `forest.json`; flood fill test in `tests/forest-part2.test.ts`. Model: Sonnet, medium.
+
+Owner's look (2026-12-19c): the farmstead picture is approved, so O3 is done. Left for O6: the building, door overlays and props in game; a wooden post and rail fence for the yard and paddocks (the fence tile still draws as a stone wall); the yard dressing. Next: O4, the elf house (crown was spiky in the mock) and the hermit's tower.

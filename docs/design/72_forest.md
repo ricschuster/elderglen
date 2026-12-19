@@ -64,7 +64,7 @@ y119 +----------------------[Farm road]-----------+
 | Mountain road and exit | East edge, x 119, y 60 to 66 | 7 tall | Road runs west to the junction |
 | Massive log | West end, x 6 to 9, y 14 to 17 | 4 by 4, one object | Steel axe or better. The Secret Woods exit sits behind it at x 0 |
 | Lake | x 34 to 64, y 12 to 34 | about 30 by 22 | Shore path 3 tiles wide on the south and east |
-| Farmstead | x 84 to 108, y 14 to 38 | 25 by 25 | Keeper's house door at (90, 22) (house 16 by 8, x 86 to 101, y 15 to 22, since 2026-12-19, note 138 O3), three paddocks, scenery only |
+| Farmstead | x 84 to 108, y 14 to 38 | 25 by 25 | Keeper's house door at (90, 22) (house 16 by 8, x 86 to 101, y 15 to 22, since 2026-12-19, note 138 O3), two paddocks and a fenced yard in front of the byre, scenery only |
 | Hermit's tower | x 10 to 34, y 84 to 104 | 25 by 21 | Tower door at (22, 92), garden, a ring of toadstools (scenery) |
 | Wanderer's camp | x 80 to 90, y 78 to 88 | 11 by 11 | Fire, tent, bench. No interior (note 58). He wanders the roads |
 | Onion bank | x 96 to 103, y 72 to 77 | 8 by 6 | A tillable patch of spring onions each spring morning (saved Cindersap page) |
@@ -277,9 +277,11 @@ Built:
   south to y 95, with a spur (x 23 to 30, y 93 to 95) to the tower door; a spur (x 75 to
   89, y 84 to 86) runs from the farm road into the camp. All on the `paths` layer.
 - Farmstead: the keeper's house (x 86 to 101, y 15 to 22 since 2026-12-19, note 138 O3; was x 92 to 100, y 18 to 22), door exit `farmstead` at
-  (90, 22), entry `from_farmstead` (90, 23) (moved 2026-12-19 to the red door, note 138 O3). Three fenced paddocks (x 85 to 90, y 26 to
-  32; x 101 to 106, y 26 to 32; x 103 to 108, y 16 to 22, moved one tile right 2026-12-19), scenery only, no animals drawn
-  (no art yet), closed rings that cannot be entered. Interior `forest-farmstead` (12 by 8)
+  (90, 22), entry `from_farmstead` (90, 23) (moved 2026-12-19 to the red door, note 138 O3). Two fenced paddocks (x 85 to 90, y 26 to
+  32; x 103 to 108, y 16 to 22, moved one tile right 2026-12-19; the lower right one, x 101 to 106, y 26 to 32, went on
+  2026-12-19) and a fenced earth yard in front of the byre (x 95 to 107, y 23 to 28, fence x 94 and 108, y 29, plus a
+  fence tile at (102, 22); the lane runs x 91 to 93, y 23 to 34, and the road stub east of x 93 is grass), scenery only,
+  no animals drawn (no art yet), closed rings that cannot be entered. Interior `forest-farmstead` (12 by 8)
   with the keeper's counter, service kind `keeper`.
 - Keeper's counter (`KeeperScene`): sells young animals for each coop and barn the player
   has built, and hay by 10 bales, and shows one piece of advice a day. This replaces the
