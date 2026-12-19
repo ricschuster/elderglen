@@ -214,6 +214,12 @@ independent review, hand draw round, owner's look.
 - Judgement calls: the base picture shows an open dark doorway, the shut overlay is the full round door, the open overlay is the door ajar with the hat hung out on the peg (only when open). Props stand on the landing in the gaps beside the door (rack x 45, sign x 92, bucket under the left sill x 26, feet row 129) so none covers a window.
 - Weak spots for the shape pass: the water strip is thin (11 rows) and busy with posts and reeds, the dome is plain, the jetty is only 16 px long, the hat on the peg is tiny, and the right flank of the bank is plain soil.
 
+### Shape pass (2026-12-19)
+
+- `fisher-hut-shape-pass.py` rebuilt the hut; `fisher-hut-seed.py` is `FROZEN = True`. Dome: clumped light and dark masses, lumpy outline, tufts, flower specks, a lumpier turf lip; roots and stones on the right flank of the soil face.
+- Water: a calm band with ripple strokes, stilts with a ring and reflection, three tall reed clumps. Jetty: plank deck with board ends, two piles, a woven wicker trap (the left trap redrawn the same). Net: diamond mesh with sag; windows two rows taller; a blue hat with a gold band on the peg. Winter follows (needle turf, snow, no specks).
+- Left: the jetty is still only 18 px long (the canvas ends at the right edge), the dome right half is darker than the lit left, and the stair and shut door overlay are as seeded.
+
 ## O3 seed: forest farmstead (2026-12-19)
 
 Owner 2026-12-19: the round home door is the shop door; the map door moves to it; the byre is always open, scenery.
