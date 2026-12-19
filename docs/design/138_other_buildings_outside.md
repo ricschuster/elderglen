@@ -163,4 +163,12 @@ tent is small against the reference; ribs and tent use limewash, which reads war
 **Owner's look (2026-12-19): the concepts look good.** O1 approved as the direction, forge open
 and shut included; the weak spots listed above are left to the drawing packages.
 
-Next: O2, the key frame of the forge hut (open and shut, note 139) and the mine mouth.
+## O2 seed (2026-12-19)
+
+Seeds `art-source/objects/forge-hut-seed.py` and `mine-mouth-seed.py` write the forge hut (building,
+winter, shut and open door overlays, put-out props sheet) and the mine mouth (with winter). The
+forge arch is lower than in the mock, covers the 4th tile (the door tile), and the slope is rockier
+with a lighter turf mantle. Review sheets: `art-source/build/review/o2-seed-1x.png` and `3x.png`
+(`scripts/art/review_o2.py`, not committed). Both seeds have `FROZEN = False` for the shape pass.
+
+Next: O2 shape pass (separate agent), then independent review and the hand draw round.

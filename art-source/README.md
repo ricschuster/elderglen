@@ -104,6 +104,16 @@ a laid hedge one tile deep: leaf, from the bush's stamps on the mass maps `hedge
 laid stems on bark at the foot, hawthorn blossom on linen; material group
 `leaf,bark,linen`). The middle pieces' left and right columns join the next piece, so
 `lint` counts them as outline violations on purpose.
+Note 138 O2 (seed, before the shape pass): `objects/forge-hut.png` and `forge-hut-winter.png`
+(160 by 150, anchor the door's foot (56, 149), door tile (18, 46) on the Mountain map, the 4th
+tile from the left): the dwarf forge hut sunk into the slope, with the wide dressed arch as the
+door. `forge-hut-door-shut.png` and `forge-hut-door-open.png` (160 by 150, door leaves only) are
+the note 139 overlays; `forge-hut-props.png` (80 by 32) holds the put-out props in three cells,
+sign board (0, 0, 24, 32), bench (24, 0, 32, 32), ore crate (56, 0, 24, 32). Seeded by
+`objects/forge-hut-seed.py`. `objects/mine-mouth.png` and `mine-mouth-winter.png` (80 by 96,
+anchor (40, 95), lot x 66 to 70, y 7 to 10, door (68, 10)): the old dwarf portal in the cliff,
+rail leaving to the lower left. Seeded by `objects/mine-mouth-seed.py`. Both seeds have
+`FROZEN = False` until the shape pass sets it; review sheets from `scripts/art/review_o2.py`.
 Version 10's cottage round (note 117, "Next" item 1) adds `cottage` (118 by 70, anchor
 bottom centre (59, 69); top left at scene (0, 0), the wall's foot on row 65, the door over
 col 4), the house of the new direction, structure pass only. Seeded once by
