@@ -487,3 +487,5 @@ Weak spots: the lit plane's snow shade is still faint at 1x (the home-winter law
 Review: `art-source/build/review/o5-tent-seed-1x.png` and `-3x.png`.
 
 Model: Opus, medium
+
+Owner's look (2026-12-19e): the quarry tent is approved as drawn (summer and winter, 3 by 3 lot), the weak spots above agreed as known. O5 is done, and with it all seven outsides (O2 to O5). Next: O6 in game, including moving Marl's service spot and the fire tile from the old camp hut to the tent and removing the hut.
