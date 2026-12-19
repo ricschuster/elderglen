@@ -57,7 +57,12 @@ async function close() {
     throw new Error(`overlay did not close: ${await active()}`);
 }
 async function goMap(map, entry) {
-  await farm((g, f, s, a) => f.scene.restart(a), { map, entry });
+  await farm(
+    (g, f, s, a) => {
+      f.scene.restart(a);
+    },
+    { map, entry },
+  );
   await sleepMs(900);
   const d = await bot.dbg();
   if (d.map !== map) throw new Error(`wanted map ${map}, on ${d.map}`);

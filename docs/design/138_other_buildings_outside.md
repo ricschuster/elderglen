@@ -1,0 +1,112 @@
+# 138 The other buildings: the outsides
+
+Status: settled 2026-12-18d (owner rulings below). PRIORITIES item 5c step 2 (owner,
+2026-12-17d: outsides first, then interiors by note 133 sets). Note 126 covered the village and
+note 137 the farm buildings.
+
+## Scope
+
+| Building | Map, place | Footprint (tiles) | Who lives or works there | Interior today |
+| --- | --- | --- | --- | --- |
+| Fisher's hut | River delta, east shore of the marsh lake, door (38, 28) | 10 by 7 | The fisher (F, halfling, candidate): rods, bait, lures | `fisher-hut` and `fisher-loft` (ladder up) |
+| Forest farmstead | Forest north-east, keeper's house x 92 to 100, y 18 to 22, door (96, 22), three paddocks | 9 by 5 house | The keeper (F, halfling, candidate): animals, hay | `forest-farmstead`, shop and home |
+| Beach elf house | Beach, on a dune, door (78, 30) | 9 by 7 | The odd elf (F, elf, candidate): the Homeward pin | `beach-elf-house`, shop and home |
+| Forge hut | Mountain, x 15 to 24, y 40 to 46 | 10 by 7 | The smith dwarf (F, dwarf, candidate): ore, lamps | `forge`, 20 by 16 plan (note 86) |
+| Hermit's tower | Forest south-west, x 19 to 25, y 86 to 92, door (22, 92) | 7 by 7 | Rosmarin, the hermit witch (wizard race) | `hermit-tower`, tall plan 19 by 28 (note 86) |
+| Mine mouth | Mountain north-east, door (68, 10), cart stop beside it | 5 by 4 | Nobody; Maren (trainer, human) lives in the `mine-room` behind the entrance hall | `mine` hall, `mine-room` |
+| Quarry tent | Quarry camp, x 8 to 12, y 30 to 33, fire at (14, 35) | 5 by 4 | Marl, the stonekeeper dwarf (lives there, no trade; note 78) | `quarry-tent`, 10 by 8 |
+
+All seven are drawn today as placeholder roof and wall tiles. The Forest, Mountain, River
+delta, Beach and Quarry maps are themselves still in the code-painted placeholder art (note
+119 covered the farm only). Not here: the Wanderer's camp tent in the Forest (no interior,
+note 72), the rockfall and the ruined Quarry bridge (map art), interiors (step 3).
+
+## What Stardew shows (not checked)
+
+From memory, not checked against pictures (SC rows below). Willy's fish shop is a plank
+building on the pier; Marnie's ranch is a red farmhouse with a barn look; Elliott's cabin on the
+beach is a small log cabin; Clint's blacksmith is in town, a stone and timber shop; the Wizard's
+tower is a tall round stone tower with a pointed roof; the mines entrance is a dark opening in
+the cliff with a timber frame and a minecart; Linus lives in a small tent by a fire. These are
+references for scale and readability only.
+
+## Lore (settled elsewhere)
+
+- **Looks follow the residents** (note 126): Brimmers (halflings) build burrows in turf banks,
+  with a built shopfront where they trade (ruling 3); elves grow their houses (the healer: pale
+  curved timber, trained plants); dwarves cut fine masonry (the library: dressed stone, carved
+  lintel, a lamp that stays lit); humans are visitors; old kingdom stone is the look of the past.
+- **The hermit's home is a crooked tower of mossy stone** (note 09, owner 2026-11-09).
+- **Marl is the stonekeeper**, a hermit like figure in a camp (note 78); the dwarves built the
+  road's bridges and stonework (note 09).
+- **Doors at person height** (note 126 DR1); review images show a human and a Brimmer on the
+  ground shadow (feedback rules).
+
+## Proposed (Claude)
+
+1. **Each by its resident (note 126's rule, taken outside town).**
+   - **Fisher's hut:** a Brimmer shopfront and burrow at the water. A low plank frontage on short
+     stilts over the reeds with the shop window, nets drying on poles, eel traps and a small
+     jetty; the burrow in the bank behind, turf roofed, one round window, a smoking chimney.
+   - **Forest farmstead:** a Brimmer farm burrow. A long turf bank with round windows, a timber
+     byre front with a wide door (the animal shop counter), a hay rick and the paddock gates;
+     roofs and fences in the same oak as the farm buildings (note 137) so it reads as a farm.
+   - **Beach elf house:** grown, as the healer, in shore materials. Pale driftwood ribs in curved
+     lines, dune grass and sea thrift trained over the roof, woven reed screens, shells set in
+     the door frame. The odd elf's quirk shows in one odd thing (a hanging glass float).
+   - **Forge hut:** dwarf masonry, rougher than the library: squat dressed stone set into the
+     slope, a broad chimney with a glow, an open bay with the anvil and quench tub, a brass lamp
+     that stays lit, ore in a bin.
+   - **Hermit's tower:** the crooked tower of mossy stone, leaning, a crooked slate cone roof,
+     a round window high up, a lean-to herb garden at its foot, bottles and drying bunches; the
+     toadstool ring stays map scenery.
+   - **Mine mouth:** dwarf cut: a stone portal in the cliff with a carved lintel, timber props
+     inside, a lamp, the rail leaving it to the cart stop. Old and worn, older than the forge.
+   - **Quarry tent:** a dwarf's tent: heavy oiled canvas over a low dry stone wall, a stone ringed
+     fire, tools and a stack of dressed blocks.
+2. **Seasons as variants** (as the cottage and note 137): snow as shape art, plants by season.
+3. **Night:** lit windows and lamps come with the night pass for these buildings later
+   (note 129 rules); the forge glow and the mine lamp are the first to show.
+4. **Pictures now, on placeholder ground.** Each picture is drawn and reviewed on a patch of the
+   new farm ground beside a human and a Brimmer, then placed in game over today's tiles. The
+   area ground art comes later with each area's own key frame; the picture does not wait for it.
+5. **The footprints stay** (doors and exits stay where the maps have them). Where a picture
+   needs more room (the tower is tall, the forge sits into a slope), it overhangs upward, as
+   the Outpost tower does; only roof rows fade.
+
+## Order and packages (proposed)
+
+- **O0 references:** the owner's Stardew screenshots of the seven counterparts
+  (`reference-driving-stardew`), read before drawing (feedback: art references first).
+- **O1 mock-ups:** the seven as rough silhouettes in the game palette, as a set (note 126 MB1),
+  for one owner look.
+- **O2 key frame:** the forge hut and the mine mouth together (the Mountain is visited daily),
+  through seed, shape pass, independent review and the hand draw round, then the owner's look.
+- **O3:** the fisher's hut and the farmstead (the Brimmer pair). **O4:** the elf house and the
+  tower. **O5:** the quarry tent.
+- **O6 in game:** pictures replace the placeholder tiles, roof fade, seasons.
+
+## Questions for the owner (2026-12-18d)
+
+- **Q1** The look: each building by its resident (proposal 1), or as Stardew's counterparts
+  (from memory, not checked: a plank shop on the pier, a ranch house, a log cabin on the beach,
+  a stone tower, a cliff opening, a tent).
+- **Q2** The two halfling homes (fisher, farmstead): Brimmer shopfront and burrow as in town, or
+  timber buildings without a burrow (closer to Stardew's fish shop and ranch, not checked).
+- **Q3** The mine mouth: dwarf cut stone portal, or a rough cave opening with timber props
+  (Stardew, from memory, not checked).
+- **Q4** Pictures now on the placeholder area maps (proposal 4), or wait for each area's ground
+  art first (Stardew: not applicable, it ships finished maps).
+
+## Owner rulings (2026-12-18d)
+
+1. **Each building by its resident** (proposal 1, all seven looks as proposed). Considered: as
+   Stardew's counterparts (from memory, not checked, SC-252).
+2. **The fisher's hut and the farmstead are Brimmer shopfront and burrow,** as in town (note
+   126 ruling 3). Considered: timber buildings without a burrow (Stardew, not checked).
+3. **The mine mouth is a dwarf cut stone portal.** Considered: a rough cave opening with timber
+   props (Stardew, from memory, not checked).
+4. **Pictures now, on the placeholder area maps** (proposal 4); each area's ground art comes
+   later with its own key frame.
+
+Next: O0, the owner's Stardew screenshots of the seven counterparts, then O1 mock-ups.

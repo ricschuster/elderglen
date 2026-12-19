@@ -337,7 +337,9 @@ if (saplings)
     },
     { kinds: SAPLING_KINDS, xs: SAPLING_XS, ys: SAPLING_YS },
   );
-await farm((g, f) => f.scene.restart({ map: "farm" }));
+await farm((g, f) => {
+  f.scene.restart({ map: "farm" });
+});
 await sleepMs(1500);
 const SPOTS =
   touch ||
@@ -1681,7 +1683,9 @@ async function summerSheet() {
       await farm((g, f, s) => {
         s.day.clock.day += 28;
       });
-      await farm((g, f) => f.scene.restart({ map: "farm" }));
+      await farm((g, f) => {
+        f.scene.restart({ map: "farm" });
+      });
       await sleepMs(1500);
     }
     await farm((g, f, s) => {
@@ -1990,7 +1994,9 @@ async function southExitSheet() {
     await sleepMs(600);
     if (at !== map) {
       await farm(
-        (g, f, s, a) => f.scene.restart({ map: a.map, entry: a.entry }),
+        (g, f, s, a) => {
+          f.scene.restart({ map: a.map, entry: a.entry });
+        },
         {
           map,
           entry: map === "delta" ? "from_farm" : undefined,
