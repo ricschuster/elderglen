@@ -36,22 +36,42 @@ def forge(state, winter=False, props=False):
     return out
 
 
+def widen(img, label, f):
+    """Pad the picture on the right so its centred label cannot run into the next one."""
+    need = int(f.getlength(label)) + 10
+    if img.width >= need:
+        return img
+    out = Image.new("RGBA", (need, img.height), (0, 0, 0, 0))
+    out.alpha_composite(img, (0, 0))
+    return out
+
+
+def _h(fig):
+    ys = [y for y in range(fig.height) if any(fig.getpixel((x, y))[3] for x in range(fig.width))]
+    return fig.height - ys[0]
+
+
 def main():
     os.makedirs(mb.REVIEW, exist_ok=True)
-    human, brimmer = figure("human-m", "hair-short"), figure("halfling-f", "hair-bob")
+    # Same hair on both so the height difference is the body: the Brimmer (halfling-f, row 0 frame 0)
+    # stands about 3 px shorter than the human (human-m).
+    human, brimmer = figure("human-m", "hair-short"), figure("halfling-f", "hair-short")
     wp = lambda i: with_people(i, human, brimmer)
-    appr = [("approved, for comparison: library", wp(load("library"))), ("approved: smithy", wp(load("smithy")))]
+    appr = [("approved: library", wp(load("library"))), ("approved: smithy", wp(load("smithy")))]
     layout = [
         appr,
-        [("forge hut open (building + open leaves + props)", wp(forge("open", props=True))),
-         ("forge hut shut (no props)", wp(forge("shut")))],
+        [("forge hut open + props", wp(forge("open", props=True))),
+         ("forge hut shut", wp(forge("shut")))],
         [("forge hut winter, shut", wp(forge("shut", winter=True))),
          ("mine mouth", wp(load("mine-mouth")))],
         [("mine mouth winter", wp(load("mine-mouth-winter")))],
     ]
-    for scale in (1, 3):
-        mb.sheet_set(scale, f"o2-seed-{scale}x.png", layout, fs=10)
-    print(f"O2 seed review: forge open/shut/winter, mine mouth and winter; sheets o2-seed-1x/3x.png in {mb.REVIEW}")
+    for scale, fs in ((1, 8), (3, 5)):  # sheet_set draws labels at fs (1x) or 2 * fs (3x), then scales
+        f = mb.font(fs * (1 if scale == 1 else 2))
+        padded = [[(lab, widen(img, lab, f)) for lab, img in row] for row in layout]
+        mb.sheet_set(scale, f"o2-seed-{scale}x.png", padded, fs=fs)
+    print(f"O2 review: forge open/shut/winter + mine mouth, Brimmer {_h(brimmer)} px vs human {_h(human)} px, "
+          f"ground shadow on all; sheets o2-seed-1x/3x.png in {mb.REVIEW}")
 
 
 if __name__ == "__main__":
