@@ -442,3 +442,5 @@ Weak spots: the tower reads a little darker than the approved stone at 1x (moss 
 Review: `art-source/build/review/o4-tower-seed-1x.png` and `-3x.png`.
 
 Model: Opus, medium
+
+Owner's look (2026-12-19d): the hermit's tower looks good, approved as drawn (summer and winter), the weak spots above agreed as known. O4 is done. Next: O5, the quarry tent, then O6 in game.
