@@ -226,6 +226,12 @@ independent review, hand draw round, owner's look.
 - Fixed by hand, summer and winter alike: the turf dome smoothed (single-pixel speckle merged into larger clumps) and its right half lifted one step in organic patches, so it no longer reads darker than the left; the goods windows calmed (no linen bars, net checker or bottle glints, glass plain behind three bottles and the crates).
 - Left: the jetty is still short (canvas edge, 144 px wide), the winter dome is flat in value, the rod rack prop is a muddle of browns at 1x, the line coil was not found as a separate form (net and coil share the left corner).
 
+### Roof after the owner's look (2026-12-19)
+
+- Owner: "Most of the fisher's hut looks good. The roof needs a bit of work compared to the approved buildings." Only the roof changed, by hand on the PNGs (seed frozen).
+- Turf dome redrawn to the hatter's and store's: a rounder silhouette (higher in the middle, rounded shoulders, a few tufts), light from the upper left on the leaf ramp (light left, dark right and underside), larger calm masses with fine mottling, sparse specks, a lobed dark lip over the soil face, turf round the chimney foot. Winter: the same dome on the `needle` ramp with snow caps on the crown and lumps.
+- Tile eave: three courses with a light top edge, dark undersides and offset joints, clean ends, a shadow band on the planks below; the winter eave keeps its snow line.
+
 ## O3 seed: forest farmstead (2026-12-19)
 
 Owner rulings 2026-12-19: the red round home door is the shop door and stays where it is; the map door is (90, 22), on it. The byre is always open scenery with no overlay. The farmstead is much bigger (it was too small for a home plus animal space), 16 by 8 tiles.
