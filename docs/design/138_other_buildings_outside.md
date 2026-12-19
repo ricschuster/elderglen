@@ -216,10 +216,10 @@ independent review, hand draw round, owner's look.
 
 ## O3 seed: forest farmstead (2026-12-19)
 
-Owner 2026-12-19: the round home door is the shop door (on the map door tile); the byre is always open, scenery.
+Owner 2026-12-19: the round home door is the shop door; the map door moves to it; the byre is always open, scenery.
 
 - Files (`art-source/objects/`): `farmstead-seed.py` (`FROZEN = False`), `farmstead.png`, `farmstead-winter.png`, `farmstead-door-shut.png`, `farmstead-door-open.png`, `farmstead-props.png` (sign board, hay bale, milk churn, cells 24, 24 and 16 wide by 32). Review: `scripts/art/review_o3_farmstead.py`.
-- Canvas 144 by 112 (9 tiles, 32 px for the bank and chimney), bottom anchored. The red round door (centre x 72, foot row 110) covers the middle-column door tile, x 64 to 79. Shut = round red door; open = ajar, dark doorway with glow, the leaf swung in, hat peg and hat (as the fisher's hut).
-- The byre (x 90 to 139, barn thatch, limewash and oak) is in the base picture with its upper leaves folded back, a cow's head and hay inside and the closed lower leaf's oak ledge; no overlay. A long low plain turf bank, a rounded rick and oak fence at the left, a fence post at the right edge.
-- Judgement calls: hay is the `gold` ramp (`grain` has too few steps); byre at the right and rick at the left for balance; the bank base moved to row 110 so the door stands on the foot row. Winter: turf maps to `needle` at the same step (as the approved winters), snow on the bank, thatch, soil lip and ledges.
-- Weak spots for the shape pass: the byre's upper leaves are narrow slats, the cow is small, the rick is plain, the review sign overlaps the rick (placement only).
+- Canvas 144 by 112 (9 tiles, 32 px for the bank and chimney), bottom anchored. The red round door stays at the left: centre x 24, body x 14 to 34, frame x 11 to 37, foot row 110, centred on the 2nd tile column (picture x 16 to 31); the map door tile moves there. Shut = round red door; open = ajar, dark doorway with glow, the leaf swung in, hat peg and hat (as the fisher's hut).
+- The byre (x 48 to 96, centre, barn thatch, limewash and oak) is in the base picture, always open: upper leaves folded back, a cow's head and hay inside, the closed lower leaf's oak ledge; no overlay. A long low plain turf bank, a rounded rick and oak fence at the right.
+- Judgement calls: hay is the `gold` ramp (`grain` has too few steps); the bank base is row 110 so the door stands on the foot row. Winter: turf maps to `needle` at the same step (as the approved winters), snow on the bank, thatch, soil lip and ledges.
+- Weak spots for the shape pass: the byre's upper leaves are narrow slats, the cow is small, the rick is plain, the door body (21 px) cannot sit inside one 16 px column.
