@@ -380,3 +380,22 @@ Owner's look (2026-12-19c): the farmstead picture is approved, so O3 is done. Le
 - Review: `art-source/build/review/o4-elf-seed-3x.png` and `-1x.png` (now showing the shape pass).
 - Left: the shade side still reads a little like foliage (large calm teal masses, few strokes); the dried winter thrift reads as brown specks; the shut screen is only partly free of a plank read at 1x; outline lint lists unoutlined edges (non-strict, as the other buildings).
 - Model: Opus, medium.
+
+### Review and hand draw (2026-12-19)
+
+An independent review against the healer, the fisher's hut, the burrow-gardener and the hatter found six faults. All were fixed in the tables of `art-source/objects/elf-house-hand.py`, which runs the frozen shape pass with three parts swapped and then places marks from lists (no noise), so a rerun gives the same PNGs.
+
+1. **Shade side read as tree foliage:** large calm teal masses with few strokes. Now the same dune grass in shadow: less saturated (sage 2, 1, 0 in place of needle 3, 2, 1), each clump's shade body combed into downward strokes (light at the top, dark below, the comb line set per column), dark blade tips hanging from each rim over the clump below, a few light blade tips and eight dry straw tips. The leaf green tufts on the outline are on the crown's grey-green. Row change rate in the shade went from 0.32 to 0.37 (lit side 0.49).
+2. **Shut screen read as planks at 1x:** redrawn as 21 single reeds of uneven tone (light, mid, two dark, one pale straw), ragged cut ends under the arch with the dark doorway showing, joints at odd heights, two cord ties that sag in the middle and shade the reeds under them, the shell toggle on a cord loop.
+3. **Winter thrift read as brown specks:** removed; four pale seed heads on stems on the lit side.
+4. **Holes in the crown** (66 px) showed the wall through as dark slits, like eyes, at the middle and above the door. Filled as shade grass.
+5. **Winter:** a ledge of snow ran past the crown's right edge; cut back and outlined.
+6. **Marks:** light catches on the ribs' edges, six blade tips over the crown's outline, sand crumbs at the foot, a glint on the float and one on each window.
+
+Light direction, value range, door place and props were in line with the approved set; the props were left as the shape pass drew them.
+
+Weak spots: the large lower right shade clump is still one calm mass at 1x, only combed; the lit side is pale silver against a pale wall, so the eave line carries the split; the winter seed heads are barely visible at 1x; the open door overlay was not changed; outline lint lists unoutlined edges (non-strict, as the other buildings).
+
+Review: `art-source/build/review/o4-elf-seed-1x.png` and `-3x.png`.
+
+Model: Opus, medium
