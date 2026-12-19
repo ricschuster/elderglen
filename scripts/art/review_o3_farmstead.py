@@ -76,7 +76,7 @@ def detail():
     rows = [
         ("home: turf, earth, door / gardener", crop(f, (0, 44, 128, 160), "shut"), crop(g, (0, 36, 128, 128))),
         ("byre: thatch, gable / barn", crop(f, (124, 60, 252, 112)), crop(b, (0, 4, 112, 84))),
-        ("byre: cow, trough, hay / barn", crop(f, (124, 104, 252, 160)), crop(b, (0, 72, 112, 128))),
+        ("byre: empty stall, trough, hay / barn", crop(f, (124, 104, 252, 160)), crop("barn-open", (0, 72, 112, 128))),
         ("winter home / gardener", crop(f + "-winter", (0, 36, 128, 160), "shut"), crop(g + "-winter", (0, 36, 128, 128))),
         ("winter byre / barn", crop(f + "-winter", (124, 56, 256, 160)), crop(b + "-winter", (0, 4, 112, 128))),
         ("props", load("farmstead-props"), None),
