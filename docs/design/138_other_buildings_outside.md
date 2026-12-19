@@ -243,6 +243,16 @@ independent review, hand draw round, owner's look.
 - Review: `art-source/build/review/o3-fisher-burrow-3x.png`, `o3-fisher-burrow-vs-approved-3x.png` (fisher, gardener, hatter), `o3-fisher-seed-3x.png`.
 - Left: the old soil flank right of the eave (x 132 to 139, rows 90 to 100) is kept as is, so the mound's right side drops straight into it; the face's left and right sides are near vertical; the earth face is a large calm area under a fairly dark crown; the winter crown is flat in value like the other winter domes; the stones are small beside the hatter's.
 
+### Burrow outline (2026-12-19)
+
+- Owner: the burrow still read as a turf cap on a soil box, and an old soil strip dropped past the eave's right end. Both fixed in `art-source/objects/fisher-hut-burrow.py` (re-runs safely on its own output: it clears rows 0 to 89 and reads rows 90 down and the smoke wisps from the PNGs).
+- Profile: the loaf is now a superellipse cut short of its full width (`TEND` 0.78, exponent 2.2) and scaled so the eave row is full width, so the sides keep curving out to the eave instead of dropping vertical. Mound moved to centre x 67, half width 65, so it ends on the eave (x 1 to 131) with a pixel or two of overhang; chimney moved to x 98 to 109, stones, root and window kept in the face.
+- Lip: the turf lip drops towards both sides (cubic in the distance from the centre) so the turf wraps down the flanks; a one to two pixel turf rim (lit left, dark right) runs down each side of the earth face to the eave; corner tufts at both eave ends.
+- Old strip: `fisher-hut.png` rows 90 to 102 for x 132 and right are cleared by the script (the wall side below row 102 is kept). Left end checked: the eave starts at x 1 and the mound at x 2, clean.
+- Winter follows from the same script. A short hand round added six lit soil marks, four moss (needle in winter) marks at stone feet and the corner tufts.
+- Review: `art-source/build/review/o3-fisher-burrow-vs-approved-3x.png` (fisher, gardener, hatter, fisher winter), `o3-fisher-seed-3x.png`.
+- Left: the brown wall side block right of the eave (x 132 to 139, from row 103 down) now starts abruptly under the mound's end; the earth face is still a wide calm area next to the hatter's; the winter crown is flat in value.
+
 ## O3 seed: forest farmstead (2026-12-19)
 
 Owner rulings 2026-12-19: the red round home door is the shop door and stays where it is; the map door is (90, 22), on it. The byre is always open scenery with no overlay. The farmstead is much bigger (it was too small for a home plus animal space), 16 by 8 tiles.
