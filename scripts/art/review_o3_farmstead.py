@@ -33,8 +33,8 @@ def farmstead(state, winter=False, props=False):
     if props:
         p = load("farmstead-props", winter)
         # on the landing beside the red door (frame x 59 to 85), clear of both windows and the bays:
-        # sign and churn left of the door, bale right of it; feet on the apron (y 160 to 165)
-        for (x, w, at) in ((0, 24, 8), (48, 16, 36), (24, 24, 92)):
+        # sign left of the door, bale and churn right of it; feet on the apron (y 160 to 165)
+        for (x, w, at) in ((0, 24, 4), (24, 24, 88), (48, 16, 112)):
             out.alpha_composite(p.crop((x, 0, x + w, 32)), (at, out.height - 32))
     for x in range(DOOR_X[0], DOOR_X[1] + 1):  # review only: the map door tile
         out.putpixel((x, out.height - 1), (255, 0, 255, 255))
