@@ -197,8 +197,9 @@ Mountain (note 74 "Built status (2026-11-09, #649)") and the dwarf's camp.
   Foragers' Shelf complete (owner answer 1). No saved flag for the gate. The morning
   report says once that the bridge is mended (`SleepReport.quarryBridge`, remembered by
   the world flag `quarry-told`).
-- **Camp:** a hut (solid, no interior) at x 8 to 12, y 30 to 33, a fire at (14, 35)
-  and the dwarf's post at (11, 35), a `stonekeeper` service. One line a day from
+- **Camp:** moved 2026-12-19 (note 138 O6 P1): the old hut at x 8 to 12, y 30 to 33, its fire
+  and the post at (11, 35) are gone; the dwarf's post is at (9, 9) beside the quarry tent
+  (note 138; the fire is drawn in the tent picture), a `stonekeeper` service. One line a day from
   `CAMP_LINES`. Placeholder tiles stand in for the dwarf and the fire.
 - **Choices where the notes were silent:**
   - Hard rock has no kind of its own yet, so it spawns as plain stone. A nightly attempt

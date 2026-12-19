@@ -14,7 +14,7 @@ note 137 the farm buildings.
 | Forge hut | Mountain, x 15 to 24, y 40 to 46 | 10 by 7 | The smith dwarf (F, dwarf, candidate): ore, lamps | `forge`, 20 by 16 plan (note 86) |
 | Hermit's tower | Forest south-west, x 19 to 25, y 86 to 92, door (22, 92) | 7 by 7 | Rosmarin, the hermit witch (wizard race) | `hermit-tower`, tall plan 19 by 28 (note 86) |
 | Mine mouth | Mountain north-east, door (68, 10), cart stop beside it | 5 by 4 | Nobody; Maren (trainer, human) lives in the `mine-room` behind the entrance hall | `mine` hall, `mine-room` |
-| Quarry tent | Quarry camp, x 8 to 12, y 30 to 33, fire at (14, 35) | 5 by 4 | Marl, the stonekeeper dwarf (lives there, no trade; note 78) | `quarry-tent`, 10 by 8 |
+| Quarry tent | Quarry, x 10 to 12, y 7 to 9, door (11, 9) (fixed 2026-12-19 from the map; the first draft's camp hut at x 8 to 12, y 30 to 33 with the fire tile (14, 35) and Marl's service spot (11, 35) has no door) | 3 by 3 (was 5 by 4) | Marl, the stonekeeper dwarf (lives there, no trade; note 78) | `quarry-tent`, 10 by 8 |
 
 All seven are drawn today as placeholder roof and wall tiles. The Forest, Mountain, River
 delta, Beach and Quarry maps are themselves still in the code-painted placeholder art (note
@@ -444,3 +444,148 @@ Review: `art-source/build/review/o4-tower-seed-1x.png` and `-3x.png`.
 Model: Opus, medium
 
 Owner's look (2026-12-19d): the hermit's tower looks good, approved as drawn (summer and winter), the weak spots above agreed as known. O4 is done. Next: O5, the quarry tent, then O6 in game.
+
+## O5 seed: quarry tent (2026-12-19)
+
+- Files: `art-source/objects/quarry-tent-seed.py` (`FROZEN = False`; imports `mock_buildings.C` only, no approved script or PNG changed) writes `quarry-tent.png` and `quarry-tent-winter.png`; review script `scripts/art/review_o5_tent.py`, sheets `art-source/build/review/o5-tent-seed-1x.png` and `-3x.png` (not committed; the summer row on the farm ground patch, the winter row on the same patch in snow on the home-winter palette, the approved forge hut and hermit's tower above at the same scale). No door overlays and no props (note 139: the quarry dwarf keeps counter hours with no door lock); the picture shows the entrance as it always is, flaps tied back.
+- The real lot: the table's camp (x 8 to 12, y 30 to 33, fire (14, 35)) is the first draft's hut from `scripts/drafts/gen-quarry-map.mjs`, still on the map with its fire tile and Marl's `stonekeeper` service spot (11, 35), but it has no door. The enterable tent is a later 3 by 3 block of placeholder tiles at x 10 to 12, y 7 to 9 (roof rows 7 and 8, wall row 9), with the door object `tent` at (11, 9) and `from_tent` at (11.5, 10.5). The table row is fixed. Whether the old camp hut goes and where Marl stands and the fire tile sit (beside the tent) is for O6 in game.
+- Canvas and door: 48 by 64 (the 3 tile footprint, not widened, plus one tile of overhang upward), bottom anchored, row 63 the dark foot line; door (11, 9) is the middle tile column (picture x 16 to 31); the entrance centre x 24, 11 px wide, from row 31 to its foot on row 62 (32 px; human 31, Brimmer 28), a dressed threshold stone on rows 61 and 62.
+- Drawn: a ridge tent with the gable end to the front, seen in the game's top-down view, so both roof planes show above the front gable as bands 22 rows deep: the left plane lit (cream 3 and 4), the right in shade (cream 1 and 2), a lit fold at the ridge, a lit lip and a dark crease at each front rake, seams running down the slopes, a sag band between ridge and eave. The front gable on cream 3 with vertical seams, oil and dirt darker towards the hem, a few stains, two stitched patches. Shear poles crossed and lashed over both ends of the ridge (timber). The hem lies on a low dry stone wall (flat fieldstones in rough courses, dark gaps, lit tops, no mortar, a little moss at the foot), pegged with rope loops to four stones. The entrance a slit widening to the wall, the inside dark, the flaps tied back (left one lit). In front on the left tile a stack of three dressed blocks (lit tops, shaded sides, chisel marks) with the pick leaning on it (ash haft, curved iron head); on the right tile a stone ringed fire (crossed logs, small flames, ash, a thin wisp of smoke).
+- Winter: snow over the lit roof plane, the shade plane in shaded snow with streaks where it slid off, a band of canvas left along both front rakes, a drift along the back rake that lifts the silhouette a pixel or two; caps on the blocks, the pick head and the ring stones, broken snow on the wall top between the pegs, a little at the threshold's ends; the gable stays canvas, the fire burns.
+- Judgement calls: the canvas stays 48 wide (the 3 tile lot) and only one tile tall over the footprint, so the tent is small beside the forge hut and the tower, as a tent should be; the gable is front facing so the entrance sits on the door tile with the props on the solid tiles either side; the fire is drawn in the picture (right front tile) because the map's fire tile is at the old camp; the low wall is about knee high on a human, the entrance a stoop for a human and upright for a Brimmer or a dwarf; canvas on the cream ramp throughout, poles on timber, the pick haft on timber, the head on stone.
+- Weak spots for the shape pass: the roof planes are straight parallelograms (no sag in the silhouette, the back rake a straight line); the seams and the sag band are regular; the hem's dips between pegs are faint; the flaps are flat triangles; the wall's stones are even rectangles and read busy beside the smooth canvas; the blocks and the pick crowd the left tile and the pick head is thin; the fire is small and the ring stones blobby; the winter snow on the planes is flat fills with no lumps; the shear poles are thin at 1x; outline lint lists unoutlined edges (non-strict, as the other buildings).
+- Model: Opus, medium.
+
+### Shape pass (2026-12-19)
+
+- `art-source/objects/quarry-tent-shape-pass.py` redraws the tent from the seed's geometry (canvas 48 by 64, foot row 63, wall top row 52, door centre x 24, front apex row 26, depth 22, the entrance slit from row 31 widening to 11 px over the door tile x 16 to 31, threshold stone on rows 61 and 62 unchanged); `quarry-tent-seed.py` is `FROZEN = True` and the PNGs are the source. The script imports the frozen seed for its helpers only.
+- Canvas: the front rakes sag about a pixel between apex and eave and the back rake about two, so the silhouette dips between the poles; each plane bellies in a soft trough between ridge and eave (darker on both planes) with a lit crest near the eave, tension folds run from the pole tops into the belly, two wobbling seams of uneven spacing per plane, a darker dip at mid ridge (the sagging ridge), the side eaves notch in between their pegs. The front rake is a continuous crease with the overhang's shadow under it. Values brought down: the lit plane is mostly cream 3 with cream 4 at the ridge and crest, the shade plane cream 2 with cream 1 only in the trough core, the gable cream 3 grading to cream 2 towards the hem with oil and dirt in soft noise patches, two wobbling stitched seams, four drape folds and a stitched patch; the hem scallops up between its four pegs, with a dark rolled edge, rope loops and stone pegs.
+- Flaps: rolled, bunched cloth either side of the opening, bulging above and below a cord tie (row 44) with a short tail, wrapped folds across each roll; the left roll lit, the right in shade.
+- Wall: rounded fieldstones of varied size (3 to 8 px) in three loose courses, some set a row lower, dark gaps, two or three tones, upright jamb stones either side of the entrance, a little moss at the foot.
+- Left tile: three dressed blocks with crisp lit tops (stone 4 over a stone 2 face, dark outline all round, short chisel marks), the smaller one on top; the pick leans from the ground right of the stack onto the canvas: a 2 px ash haft with a dark edge on the shade side and a curved iron head on the silver ramp (point left, chisel right, lit top, an eye round the haft), readable at 1x.
+- Fire: bigger, three flame tongues leaning a little right (amber outside, gold inside), crossed logs on an ash bed, rounded ring stones with lit tops and a dark outline that sets them off the wall, three embers and three small smoke puffs.
+- Shear poles: 2 px wide (lit and shade face), longer tips above both ridge ends, a lashing where they cross.
+- Winter: the lit plane under a deep layer, shaded in the belly, with a lumpy step at mid depth, a few lumps, a broken lower edge with a shaded lip and its shadow on the canvas band left along the front rake; the shade plane in thinner shaded snow with slide streaks down the slope in broken lengths, snow piled at the eave and three slid lumps; a lumpy drift along the back rake that lifts the silhouette one to three pixels with a lit top on the lit side; caps with lumps and lips on the blocks, the pick head and the ring stones, broken snow on the wall top between the pegs, the threshold's ends. Snow on lawn 2 to 7, its outline lawn 0.
+- Review script: the ground shadow under the sprites and the tent on the winter row is now a snow shadow (lawn 1 on the home-winter palette), not green.
+- Review: `art-source/build/review/o5-tent-seed-1x.png` and `-3x.png` (now showing the shape pass).
+- Left: the wall shows only between the props and above them (the blocks and the fire cover most of it); the lit plane's snow reads near flat at 1x (the lumps are faint); the block outlines are heavy in winter; the bright share is higher than the forge hut's (light canvas); the smoke puffs are small grey marks; outline lint lists unoutlined edges (non-strict, as the other buildings).
+- Model: Opus, medium.
+
+### Review and hand draw (2026-12-19)
+
+An independent review against the forge hut, the hermit's tower and the beach elf house at 1x and 8x found the faults below; the read (a small pale ridge tent, gable to the front, the entrance on the door tile), light direction (upper left), the sagging rakes and bellied planes, the rolled flaps, the shear poles and the flames were in line and were kept. The bright share stays higher than the forge hut's: that is the light canvas. All fixes are in the tables of `art-source/objects/quarry-tent-hand.py`, which runs the frozen shape pass with two parts swapped (its random draws kept in the same order, so the wall's stones and the winter lumps do not move), then post-processes the winter picture and places marks from lists (no new noise), so a rerun gives the same PNGs.
+
+1. **Wall hidden behind the props:** the third block is now a low offcut at the foot (rows 58 to 62) and the fire ring moved right and shrank (centre x 41, radii 4.8 by 2.4), so the dry stone wall shows between the stack and the door and between the door and the fire.
+2. **Heavy block outlines (summer and winter):** the outline follows the light: the top and left edges stone 1, the right and bottom stone 0 (the outer silhouette stays stone 0); the ring stones the same. The pick head's outline is silver 1 on its lit top and silver 0 underneath, not navy all round.
+3. **Small smoke:** a wisp of six rounded puffs (wool 3 to 5, lit upper left) that grow and drift up from the flames.
+4. **Flat winter snow on the lit plane:** a broad shade in the belly (lawn 3 to 5: home-winter's lawn 4 to 7 are near white, so the visible shade is lawn 3 and 4) and six lumps with a lit top, a lawn 1 and 2 underside and a shadow to the right.
+5. **Thin, dashed outline against the snow ground:** the shape pass left the canvas outline (cream 0, brown) and the snow outline (lawn 0, blue) alternating along the rakes, and old outline pixels inside the drift. Now one continuous lawn 0 outline round the snowed roof, the leftovers inside the drift take the snow round them, and a rim of shaded snow (lawn 2 on the lit side, lawn 1 on the shade side) runs inside it, so the roof holds its shape on the snow ground at 1x.
+6. **Marks:** light catches on the lit canvas edge, the block and wall stone tops and the shear poles (`CATCH`); a row of stitches on the lit plane and on the gable (`STITCHES`); soot from the fire on the gable (`SOOT`); four embers over the fire (`EMBERS`); three glints on the pick (point, top, chisel; `GLINTS`); stone crumbs at the foot (`CRUMBS`); snow lumps on the wall top and the fire ring in winter (`WALL_LUMPS`).
+
+Weak spots: the lit plane's snow shade is still faint at 1x (the home-winter lawn steps are close; going darker would compete with the shade plane); the doubled pale outline is the strongest the snow ramp gives, so the snowed roof is lighter at its edge than the approved buildings' dark masses; the wall still shows only in short lengths between the props, as a knee high wall behind a stack and a fire must; the smoke puffs read as soft grey marks over the shade side of the gable; outline lint lists unoutlined edges (non-strict, as the other buildings).
+
+Review: `art-source/build/review/o5-tent-seed-1x.png` and `-3x.png`.
+
+Model: Opus, medium
+
+Owner's look (2026-12-19e): the quarry tent is approved as drawn (summer and winter, 3 by 3 lot), the weak spots above agreed as known. O5 is done, and with it all seven outsides (O2 to O5). Next: O6 in game, including moving Marl's service spot and the fire tile from the old camp hut to the tent and removing the hut.
+
+## O6 P1 built: pictures in game (2026-12-19)
+
+Model: Sonnet, medium. Branch `feat/o4-elf-house`. The seven approved pictures draw over today's
+placeholder tiles; door overlays and put-out props are a later package.
+
+- **What draws where:** `scripts/art/export_glimpse.py` exports each picture into
+  `art/buildings/buildings-<season>` as `<id>-spring` (the summer picture; winter by the sibling,
+  `glimpseKey` gives `-summer`, `-fall`, `-winter`, so spring, summer and autumn show the summer
+  picture). `src/scenes/art-village.ts` `paintVillage` now also reads an `OUTLYING` table per map
+  (delta, forest, mountain, quarry): key, lot box and door column. Each picture stands with
+  `footOrigin` on the door's foot, sorted by `sortDepth`, with the canopy fade (`WOOD_CANOPY_DATA`,
+  `FADE_ALONE_DATA`) and a foot shadow, and its lot's wall and roof tiles are not stamped.
+  Hearthwell behaviour is unchanged. Collision is untouched. The table is in code, not `lot-<id>`
+  regions: these maps have no lot regions and the door tiles are empty ground.
+- **Door anchor table** (the export anchor is the door column's centre x and the bottom row; the
+  map door tile is the picture's door):
+
+| Picture | Map, lot | Door tile | Anchor (x, y) | Size |
+| --- | --- | --- | --- | --- |
+| `fisher-hut` | delta, x 40 to 48, y 34 to 40 | (44, 40) | (72, 143) | 144 by 144 |
+| `farmstead` | forest, x 86 to 101, y 15 to 22 | (90, 22) | (72, 159) | 256 by 160 |
+| `beach-elf-house` | delta, x 77 to 83, y 23 to 27 | (80, 27) | (56, 127) | 112 by 128 |
+| `forge-hut` | mountain, x 15 to 24, y 40 to 46 | (18, 46) | (56, 149) | 160 by 150 |
+| `hermit-tower` | forest, x 19 to 25, y 86 to 92 | (22, 92) | (56, 199) | 112 by 200 |
+| `mine-mouth` | mountain, x 66 to 70, y 7 to 10 | (68, 10) | (40, 95) | 80 by 96 |
+| `quarry-tent` | quarry, x 10 to 12, y 7 to 9 | (11, 9) | (24, 63) | 48 by 64 |
+
+- **Quarry camp move (owner, 2026-12-19e):** the first draft's camp hut (x 8 to 12, y 30 to 33),
+  its door tile, the fire tile (14, 35) and Marl's post (11, 35) are gone from `quarry.json`; the
+  camp ground there is plain earth again and the spur path is removed. Marl's `stonekeeper`
+  service and its placeholder tile stand at (9, 9), beside the tent's left wall (solid); a path
+  runs from the entry road at (11, 22) north to `from_tent` (11, 10). The fire is the tent
+  picture's own (right front tile, already solid), so no separate fire tile. Updated:
+  `tests/quarry.test.ts`, `scripts/playtest/quarry.mjs`, `scripts/drafts/gen-quarry-map.mjs`,
+  one `CAMP_LINES` word (hut to tent) and note 78.
+- **Check:** `scripts/playtest/outlying-ingame.mjs <out> [summer|winter|both]` visits each door and
+  crops each building with the player beside it, into `art-source/build/review/o6-ingame/` (not
+  committed). Result: all seven drawn, summer and winter; walker behind the tower (tile 22, 85)
+  and the farmstead (tile 90, 14) both fade the picture to alpha 0.55. Targeted tests (quarry,
+  mountain, artsheets, interact) pass.
+- **Follow-ups:** door overlays and props by shop state (`*-door-open`, `*-door-shut`, `*-props`);
+  the dwarf post and the shop tiles are still placeholder tiles; the quarry's old camp ground
+  is bare earth; the Forest's `objects-frostday` and other event layers still stamp the shell
+  tiles of these lots as placeholders (not checked); area ground art per key frame; the quarry
+  tent pad (`pad-a`) now holds Marl's post.
+
+## O6 P3 built: farmstead fence and yard (2026-12-19)
+
+Model: Sonnet, medium. Branch `feat/o4-elf-house`.
+
+- **Fence:** `src/core/fenceart.ts` holds `FENCE_BOXES` (per map, boxes of tiles) and `fencePieces`;
+  `src/scenes/art-fence.ts` `paintFences` (called from `structuresPass` after `paintVillage`) draws
+  each wall tile inside a box as the approved `fence-post` and `fence-rail` pictures (the farm's
+  `boundary-<season>-post-a`, `post-b`, `rail` keys, so winter and the other seasons come by
+  sibling), as depth sorted images, and the stone wall is not stamped there. A post stands on every
+  tile (post-a under 0.6 by cell hash); a rail joins two tiles side by side. North to south runs
+  are posts only (the rail picture is a side view). Forest boxes: the yard (x 94 to 108, y 23 to
+  29), the north-east paddock (x 103 to 108, y 16 to 22), the tile (102, 22) and the west paddock
+  (x 85 to 90, y 26 to 32). More placeholder fence tiles on another map take a new entry in
+  `FENCE_BOXES`. The standard farm's north fence and Hearthwell's square fence are untouched.
+  Collision is unchanged.
+- **Yard dressing:** `YARD_DRESSING` (hand placed): two ornamental hay bales
+  (`farmdecor-ornamental-hay-bale`, standing, sorted) by the fence, and seven flat grass tufts
+  (`ground-meadow-<season>-tuft-a` to `d`) drawn on the layer. No collision.
+- **Check:** `scripts/playtest/farmstead-fence.mjs <out> [summer|winter]` crops the farmstead, yard
+  and paddocks with the player in the yard and south of the south rail, into
+  `art-source/build/review/o6-fence/` (not committed). Result: 72 post pictures each season; the
+  player draws in front of the south rail when south of it. `tests/fenceart.test.ts` is new.
+- **Follow-ups:** hoof marks (no picture exists; a small flat stamp is needed); the
+  `objects-frostday` event layer still stamps the stone wall at these tiles on that day; the hay
+  bale at (106, 24) sits on the earth edge and may want moving once the yard ground art lands.
+
+## O6 P2 built: door overlays and props (2026-12-19)
+
+Model: Sonnet, medium. Branch `feat/o4-elf-house`.
+
+- **Rule:** `doorLook(state)` in `src/core/shophours.ts` (tested in `tests/shopdoorlook.test.ts`): closed shows the
+  door shut overlay and no props; door shows the door open and no props; open shows the door open and the
+  props. `shopDoorStates(g, mapId)` gives the state of every shop door on a map by exit id.
+- **Art:** `scripts/art/export_glimpse.py` exports `<id>-door-shut`, `<id>-door-open` (same size and anchor as the
+  picture) and `<id>-prop-0..2` (one cell each, cropped from the props sheet with a `path#x,y,w,h` source, anchored
+  at the bottom left) into `art/buildings/buildings-<season>`. There are no winter siblings for overlays or props, so
+  winter is the summer picture on the season's palette.
+- **In game:** `src/scenes/art-village.ts` `OUTLYING` gains a `door` entry per shop (exit id, picture id, the door
+  foot pixel, props with their picture x and width, the feet row: fisher 129, elf 127, farmstead 165 and forge 155,
+  the last two on the apron below the wall). `paintDoor` adds both overlays (depth a hair over the picture, same
+  fade) and the props (depth sorted, never behind the picture, foot shadow each), all tagged `SHOP_DOOR_DATA`.
+  Props are scenery only; no collision changed. `FarmScene.applyShopDoors` shows the right parts for the state and
+  `checkShopDoors` (called from `drawGlow` every frame, acts when the clock minute changes) re-applies it, so a
+  door changes with the hour without a repaint. Hearthwell is unchanged.
+- **Delta:** the elf lot's grass (x 77 to 83, y 23 to 27, door tile included) is sand like its surroundings.
+- **Check:** `scripts/playtest/shop-doors-ingame.mjs <out> [summer|winter|both]` shoots each shop closed, door and open
+  (the fisher has no door-only window: doorClose equals close), with place labels hidden, on day 3 of the season
+  (day 1 of summer is a Monday and shuts the farmstead). One live check moves the forge's clock from 8:50 to 9:00
+  with the scene running: shut to open with props. Review images: `art-source/build/review/o6-doors/` (not committed).
+- **Follow-ups:** the winter ground around the delta and forest lots still draws green in the shots (map ground, not
+  this package); the forge door-only shot (19:10) is dim in winter; the Hearthwell eight need their overlays.
+
+Owner's look (2026-12-19e): O6 approved as built (pictures in game, door overlays and props, farmstead fence, quarry camp). Note 138 is done apart from the follow-ups in handoff 2026-12-19e.

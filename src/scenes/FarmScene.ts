@@ -153,6 +153,7 @@ import {
   WOOD_SHADOW_DATA,
   woodMarginOf,
 } from "./art-terrain";
+import { SHOP_DOOR_DATA } from "./art-village";
 import {
   WalkState,
   syncVillagers as syncVillagerSprites,
@@ -207,6 +208,8 @@ import {
   doorShopId,
   doorShutLine,
   shopDoorOpen,
+  doorLook,
+  shopDoorStates,
 } from "../core/shophours";
 import { FURN_STAND_STOCK } from "../core/furniturecorners";
 
@@ -860,6 +863,12 @@ export class FarmScene extends Phaser.Scene {
       },
       MAP_PASSES,
     );
+    this.doorParts = [];
+    for (const drawn of painted)
+      for (const o of drawn.objects)
+        if (o.getData(SHOP_DOOR_DATA) !== undefined) this.doorParts.push(o);
+    this.doorSig = undefined;
+    this.applyShopDoors();
     for (const drawn of painted) {
       world.push(...drawn.objects);
       if (
@@ -2612,6 +2621,9 @@ export class FarmScene extends Phaser.Scene {
   /** Open a screen over the farm. The farm is paused until it closes. */
   /** The tabbed in-game menu (note 49), on a tab. */
   private resumedAt = 0;
+  private doorSig: string | undefined;
+  private doorParts: Phaser.GameObjects.GameObject[] = [];
+  private doorStamp = "";
 
   private openMenu(tab: string): void {
     if (this.leaving || this.marching) return;
@@ -4138,6 +4150,37 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /**
+   * Show each shop door's overlay and props for its state (note 139 settled detail 1, via
+   * `doorLook`): the art holds both overlays and the props, tagged, and only the visibility
+   * changes, so a door changes with the hour without a repaint.
+   */
+  private applyShopDoors(): void {
+    const states = shopDoorStates(this.state, this.mapId);
+    this.doorSig = JSON.stringify(states);
+    for (const o of this.doorParts) {
+      const [exit = "", part] = (o.getData(SHOP_DOOR_DATA) as string).split(
+        "|",
+      );
+      const state = states[exit];
+      const look = state && doorLook(state);
+      (o as Phaser.GameObjects.Image).setVisible(
+        !!look && (part === "props" ? look.props : look.overlay === part),
+      );
+    }
+  }
+
+  /** Checked when the clock minute changes only. */
+  private checkShopDoors(): void {
+    const clock = this.state.day.clock;
+    const stamp = `${clock.day}|${clock.minutes}`;
+    if (stamp === this.doorStamp) return;
+    this.doorStamp = stamp;
+    if (this.doorParts.length === 0) return;
+    if (JSON.stringify(shopDoorStates(this.state, this.mapId)) !== this.doorSig)
+      this.applyShopDoors();
+  }
+
+  /**
    * The light map (notes 89 and 129): the night colour over the camera's view, multiplied
    * onto the world, with a pool lifted at each placed light and the worn ring, plus a soft
    * halo at lamp heads. Placed lights show once it is dusk outdoors, and always in the mines.
@@ -4150,6 +4193,7 @@ export class FarmScene extends Phaser.Scene {
     if (this.lampsWereOn !== undefined && this.lampsWereOn !== on)
       this.render();
     this.lampsWereOn = on;
+    this.checkShopDoors();
     const season = dateOf(clock.day).season;
     const outdoors = this.openAir;
     const raining = outdoors && isRaining(this.state.weather);

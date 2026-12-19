@@ -23,8 +23,9 @@ const LOT_KEYS: Readonly<Record<string, string>> = {
   sawmill: "sawmill-spring",
 };
 
-/** The shell tile ids a drawn picture replaces. */
-const SHELL = [TILE.wall, TILE.roof, TILE.door];
+/** Data key on a shop door's overlay or prop: "<exit id>|shut", "|open" or "|props". */
+export const SHOP_DOOR_DATA = "shopDoor";
+type DoorPart = "shut" | "open" | "props";
 
 interface Box {
   x: number;
@@ -32,6 +33,128 @@ interface Box {
   w: number;
   h: number;
 }
+
+/**
+ * The outlying buildings (note 138 O6 P1): per map, each picture's spring key (the sheet's
+ * summer picture, `glimpseKey` gives the winter sibling), its lot in tiles (the shell tiles
+ * the picture replaces) and the door column. The picture's anchor is its door's foot, so the
+ * picture's door lands on the map's door tile whatever its place in the picture. The lot's
+ * bottom row is the door's row. Doors are the maps' `exit` markers.
+ */
+interface Outlying {
+  key: string;
+  lot: Box;
+  doorX: number;
+  /** The shop door's exit id and the picture id of its overlays and props (note 138 O6 P2). */
+  door?: {
+    exit: string;
+    id: string;
+    /** The door foot's pixel in the picture (the export anchor). */
+    anchorX: number;
+    anchorY: number;
+    props: readonly Prop[];
+    /** The picture row the props' feet stand on. */
+    feet: number;
+  };
+}
+/** A put-out prop: sheet cell, the picture x of its left edge, its width. */
+type Prop = readonly [index: number, at: number, width: number];
+const OUTLYING: Readonly<Record<string, readonly Outlying[]>> = {
+  delta: [
+    {
+      key: "fisher-hut-spring",
+      lot: { x: 40, y: 34, w: 9, h: 7 },
+      doorX: 44,
+      door: {
+        exit: "fisher",
+        id: "fisher-hut",
+        anchorX: 72,
+        anchorY: 143,
+        props: [
+          [0, 92, 16],
+          [1, 45, 16],
+          [2, 26, 24],
+        ],
+        feet: 129,
+      },
+    },
+    {
+      key: "beach-elf-house-spring",
+      lot: { x: 77, y: 23, w: 7, h: 5 },
+      doorX: 80,
+      door: {
+        exit: "elf",
+        id: "beach-elf-house",
+        anchorX: 56,
+        anchorY: 127,
+        props: [
+          [0, 0, 16],
+          [1, 96, 16],
+          [2, 72, 24],
+        ],
+        feet: 127,
+      },
+    },
+  ],
+  forest: [
+    {
+      key: "farmstead-spring",
+      lot: { x: 86, y: 15, w: 16, h: 8 },
+      doorX: 90,
+      door: {
+        exit: "farmstead",
+        id: "farmstead",
+        anchorX: 72,
+        anchorY: 159,
+        props: [
+          [0, 4, 24],
+          [1, 88, 24],
+          [2, 112, 16],
+        ],
+        feet: 165,
+      },
+    },
+    {
+      key: "hermit-tower-spring",
+      lot: { x: 19, y: 86, w: 7, h: 7 },
+      doorX: 22,
+    },
+  ],
+  mountain: [
+    {
+      key: "forge-hut-spring",
+      lot: { x: 15, y: 40, w: 10, h: 7 },
+      doorX: 18,
+      door: {
+        exit: "forge",
+        id: "forge-hut",
+        anchorX: 56,
+        anchorY: 149,
+        props: [
+          [0, 104, 24],
+          [1, 128, 32],
+          [2, -19, 24],
+        ],
+        feet: 155,
+      },
+    },
+    {
+      key: "mine-mouth-spring",
+      lot: { x: 66, y: 7, w: 5, h: 4 },
+      doorX: 68,
+    },
+  ],
+  quarry: [
+    {
+      key: "quarry-tent-spring",
+      lot: { x: 10, y: 7, w: 3, h: 3 },
+      doorX: 11,
+    },
+  ],
+};
+
+/** The shell tile ids a drawn picture replaces. */
+const SHELL = [TILE.wall, TILE.roof, TILE.door];
 
 /** The map's regions named `name`, in tiles. */
 function regionOf(env: MapArtEnv, name: string): Box | undefined {
@@ -60,21 +183,24 @@ function regionOf(env: MapArtEnv, name: string): Box | undefined {
 export function paintVillage(env: MapArtEnv): Set<string> {
   const skip = new Set<string>();
   // Once, on the layer that holds the shell tiles (the passes run on every layer).
-  if (!VILLAGE_MAPS.includes(env.mapId) || env.layer.name !== "objects")
-    return skip;
+  if (env.layer.name !== "objects") return skip;
+  const outlying = OUTLYING[env.mapId];
+  if (!VILLAGE_MAPS.includes(env.mapId) && !outlying) return skip;
   const have = (key: string): boolean => env.scene.textures.exists(key);
   const season = (key: string): string => glimpseKey(key, env.season);
 
-  const stand = (key: string, lot: Box): boolean => {
+  let placed: Phaser.GameObjects.Image | undefined;
+  const stand = (key: string, lot: Box, column?: number): boolean => {
     if (!have(key)) return false;
     const { ts } = env;
     const doorY = lot.y + lot.h - 1;
-    let doorX = lot.x + Math.floor(lot.w / 2);
-    for (let x = lot.x; x < lot.x + lot.w; x++)
-      if (env.tile(x, doorY) === TILE.door) {
-        doorX = x;
-        break;
-      }
+    let doorX = column ?? lot.x + Math.floor(lot.w / 2);
+    if (column === undefined)
+      for (let x = lot.x; x < lot.x + lot.w; x++)
+        if (env.tile(x, doorY) === TILE.door) {
+          doorX = x;
+          break;
+        }
     const x = (doorX + 0.5) * ts;
     const y = (doorY + 1) * ts;
     const image = footOrigin(env.scene.add.image(x, y, key), key)
@@ -84,7 +210,51 @@ export function paintVillage(env: MapArtEnv): Set<string> {
     image.setData(WOOD_CANOPY_DATA, image.originY * image.height);
     env.add(image);
     env.add(footShadow(env.scene, x, y - 1, lot.w * ts * 0.8));
+    placed = image;
     return true;
+  };
+
+  /**
+   * The shop door's overlay over the picture and, when the shop is open, its props (note 138
+   * O6 P2). Overlays share the picture's anchor and fade; props stand in front on their own,
+   * scenery only (no collision), each with a foot shadow.
+   */
+  const paintDoor = (o: Outlying, pic: Phaser.GameObjects.Image): void => {
+    const d = o.door;
+    if (!d) return;
+    const tag = <T extends Phaser.GameObjects.GameObject>(
+      object: T,
+      part: DoorPart,
+    ): T => env.add(object.setData(SHOP_DOOR_DATA, `${d.exit}|${part}`));
+    for (const part of ["shut", "open"] as const) {
+      const overlayKey = season(`${d.id}-door-${part}-spring`);
+      if (!have(overlayKey)) continue;
+      const over = footOrigin(
+        env.scene.add.image(pic.x, pic.y, overlayKey),
+        overlayKey,
+      )
+        .setDepth(pic.depth + 0.001)
+        .setData(FADE_ALONE_DATA, true);
+      over.setData(WOOD_CANOPY_DATA, pic.getData(WOOD_CANOPY_DATA));
+      tag(over, part);
+    }
+    // Picture coordinates: the door's foot is picture pixel (anchor x, d.anchorY), on pic's foot.
+    const left = pic.x - d.anchorX;
+    const footY = pic.y + (d.feet - d.anchorY);
+    for (const [n, at, width] of d.props) {
+      const key = season(`${d.id}-prop-${n}-spring`);
+      if (!have(key)) continue;
+      tag(
+        footOrigin(env.scene.add.image(left + at, footY, key), key).setDepth(
+          Math.max(sortDepth(footY), pic.depth + 0.002),
+        ),
+        "props",
+      );
+      tag(
+        footShadow(env.scene, left + at + width / 2, footY - 1, width * 0.9),
+        "props",
+      );
+    }
   };
 
   const drawn = (lot: Box): void => {
@@ -93,6 +263,13 @@ export function paintVillage(env: MapArtEnv): Set<string> {
         if (SHELL.includes(env.tile(x, y) as (typeof SHELL)[number]))
           skip.add(`${x},${y}`);
   };
+
+  for (const o of outlying ?? [])
+    if (stand(season(o.key), o.lot, o.doorX)) {
+      drawn(o.lot);
+      if (placed) paintDoor(o, placed);
+    }
+  if (!VILLAGE_MAPS.includes(env.mapId)) return skip;
 
   for (const [id, spring] of Object.entries(LOT_KEYS)) {
     const lot = regionOf(env, `lot-${id}`);
@@ -181,7 +358,7 @@ function paintSquareProps(
 function paintHall(
   env: MapArtEnv,
   hall: Box,
-  stand: (key: string, lot: Box) => boolean,
+  stand: (key: string, lot: Box, column?: number) => boolean,
   drawn: (lot: Box) => void,
   season: (key: string) => string,
 ): void {

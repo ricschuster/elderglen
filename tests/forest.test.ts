@@ -357,10 +357,11 @@ describe("grove regrowth (SC-30)", () => {
     expect(w.trees.count).toBeGreaterThan(100);
     const mature = [...w.trees.each()].filter((t) => t.stage === MATURE_STAGE);
     expect(mature.length).toBeGreaterThan(20);
-    // Every tree stands on a spot the map placed, so the groves stay in place.
+    // Every tree stands on a spot the map placed, so the groves stay in place. Stumps are
+    // the nightly debris (`returnDebris`), which may land on any free tile.
     const placed = new Set(forest.trees.map((s) => `${s.x},${s.y}`));
     for (const t of w.trees.each())
-      expect(placed.has(`${t.x},${t.y}`)).toBe(true);
+      if (!t.stump) expect(placed.has(`${t.x},${t.y}`)).toBe(true);
   });
 });
 

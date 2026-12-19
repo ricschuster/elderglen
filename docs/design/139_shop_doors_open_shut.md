@@ -54,6 +54,8 @@ asked that every shop show from outside whether it is open.
 - **D2 built 2026-12-19:** `src/core/shophours.ts` keys `DOORS` by `"<mapId>:<exitId>"` (the eight
   Hearthwell lots plus `delta:fisher`, `forest:farmstead`, `delta:elf`, `mountain:forge`) and adds
   `shopDoorOpen`; `FarmScene.useDoor` locks any shop door by hours (locked line and `door.locked`).
+- **D3 built 2026-12-19 for the outlying four** (fisher, farmstead, beach elf house, forge): door
+  overlays and put-out props by shop state, see note 138 "O6 P2 built". Hearthwell's eight wait for their art.
 - Walk-through rule: in the open air an exit that is a shop door with state `open` or `door` is
   walked onto with no click (`isWalkThrough`); a shut one still needs the click. Homes, barns and
   cabins keep the click. The four door tiles are not blocked, so stepping on them works.

@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import type { Season } from "../core/calendar";
 import type { TiledLayer, TiledMapJson } from "../core/map";
+import type { ShopState } from "../core/villagers";
 import { DEPTH } from "./depth";
 
 /**
@@ -40,6 +41,8 @@ export interface MapArtOptions {
   houseTier?: number;
   /** Whether the village hall is restored (Hearthwell's hall picture); false when not given. */
   hallRestored?: boolean;
+  /** The state of each shop door on this map, by exit id (note 139); empty when not given. */
+  shopStates?: Readonly<Record<string, ShopState>>;
 }
 
 /** What a pass sees while it paints one layer. */

@@ -53,7 +53,7 @@ export const CAMP_LINES: readonly string[] = [
   "The stonekeeper does not look up. 'Mind the loose ones. They come back every night.'",
   "The stonekeeper warms his hands at the fire. 'Good stone here. Better than a quiet life.'",
   "The stonekeeper grunts. 'Leave the flat ground clear. Set your machines there.'",
-  "The stonekeeper taps the wall of his hut. 'A bridge wants stone. Someday I will build a bigger one.'",
+  "The stonekeeper taps the wall of his tent. 'A bridge wants stone. Someday I will build a bigger one.'",
   "The stonekeeper nods at the rubble. 'Break it, and tomorrow there is more.'",
 ];
 
