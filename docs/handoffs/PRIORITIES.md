@@ -40,6 +40,9 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
    `PRIORITIES_ARCHIVE.md`). Left: the owner's look at the in-game young trees; fruit tree sway;
    the potted fern leaflets; then creatures (16), ponds (2). **Sellers (note 132):** S1, S2 and
    S1b built (corners sell their own core set, ruling 5); the stands (S3) are drawn in item 5b.
+6b. **Farm animal pass (owner, 2026-12-19):** chicken, duck, rabbit, cow, goat, sheep, pig and the
+    young in `art-animals.ts` are still placeholders, one still frame each: new art with walking.
+    Then two cows (two coats) walk the farmstead's fenced yard, in by night, rain and winter.
 7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
    map float arrays.
 8. **Night lights built 2026-12-12 and 12h** (notes 129 and 131). Left: the owner's look in game, indoor look with the cottage art, window and lamp night pictures, dirty-flag light map redraw, guests lighting fires, castle sub-band light.
