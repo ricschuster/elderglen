@@ -1,7 +1,6 @@
 # 139 Shop doors: open and shut
 
-Status: three owner rulings 2026-12-19 (below); the rest is proposed, to settle with the O1 look
-(note 138). Came out of the forge hut front in note 138 O1: the owner liked an open look, and
+Status: settled 2026-12-19 (owner rulings 1 to 3, then proposals 1 to 5 settled as written). Came out of the forge hut front in note 138 O1: the owner liked an open look, and
 asked that every shop show from outside whether it is open.
 
 ## Today (note 79 "Shop hours", `src/core/villagers.ts` `shopState`, `src/core/shophours.ts`)
@@ -27,7 +26,7 @@ asked that every shop show from outside whether it is open.
    Considered: door only (too small a change, owner); a second full open and shut picture of
    each front (too much drawing, owner); no open look at all (Stardew, from memory, not checked).
 
-## Proposed (Claude, to settle)
+## Settled details (proposed by Claude, owner settled all five 2026-12-19)
 
 1. **States to pictures:** closed shows the door shut and no props; door shows the door open and
    no props (the keeper has gone home, the goods are in); open shows the door open and the props.
