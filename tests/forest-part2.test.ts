@@ -96,16 +96,32 @@ describe("the Forest's farmstead, tower and camp (note 72, part 2)", () => {
     expect(serviceLabel("camp", "camp")).toBe("Camp Fire");
   });
 
-  it("has three paddocks that are fenced scenery and cannot be entered", () => {
+  it("has two paddocks and a fenced yard, all scenery that cannot be entered", () => {
     const walkable = forest.reachable(forest.entry("from_farm")!);
     for (const [x, y] of <[number, number][]>[
       [87, 29],
-      [103, 29],
       [104, 19],
+      // The yard in front of the byre (note 138, farmstead yard).
+      [95, 23],
+      [96, 26],
+      [101, 25],
+      [107, 28],
     ]) {
       expect(forest.isBlocked(x, y)).toBe(false);
       expect(walkable.has(`${x},${y}`)).toBe(false);
     }
+    // The lower right paddock is gone, the fence tile beside the house stands.
+    expect(forest.isBlocked(101, 26)).toBe(false);
+    expect(forest.isBlocked(104, 32)).toBe(false);
+    expect(forest.isBlocked(102, 22)).toBe(true);
+    // The yard fence is closed, and the lane still reaches the red door.
+    for (let y = 23; y <= 29; y++) expect(forest.isBlocked(94, y)).toBe(true);
+    for (let x = 94; x <= 108; x++) expect(forest.isBlocked(x, 29)).toBe(true);
+    for (let y = 23; y <= 28; y++) expect(forest.isBlocked(108, y)).toBe(true);
+    for (const at of ["90,23", "92,30", "93,34", "93,36"])
+      expect(walkable.has(at)).toBe(true);
+    // Round the fence: the east side of the farmstead stays walkable.
+    expect(walkable.has("109,26")).toBe(true);
   });
 
   it("keeps the old Forest intact: the groves and the lake road still work", () => {

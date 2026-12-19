@@ -352,3 +352,5 @@ The owner chose a fenced yard in front of the byre, as at the Stardew ranch (own
 - **Paddocks:** the lower right one (x 101 to 106, y 26 to 32) goes. The west one and the north-east one stay.
 - **Dressing** (hay by the fence, hoof marks, grass tufts) comes with the building's art in game (O6).
 - **Cows:** none yet. Two cows with two coats come with the farm animal pass (`PRIORITIES.md` item 6b): they walk, graze and rest, and are in by night, in rain and in winter.
+
+Built (2026-12-19): fence, yard earth, lane, trimmed road stub, lower right paddock removed, fence tile at (102, 22) in `forest.json`; flood fill test in `tests/forest-part2.test.ts`. Model: Sonnet, medium.
