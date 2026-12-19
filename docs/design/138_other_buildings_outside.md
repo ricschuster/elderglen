@@ -298,3 +298,15 @@ The owner agreed to a new shape instead of another polish pass, and asked for th
 - **Byre:** built like the approved barn: its deep thatch with a soft outline, thick eave, oak frame, limewash and rubble stone footing.
 - **Cow** standing in its stall, not a head on the wall. **Hay** duller, so the red door stays the brightest thing.
 - **Unchanged:** the 16 by 8 lot, the 256 by 160 canvas, the red door's place, map door (90, 22), the byre open with no overlay, props clear of every opening.
+
+### Built: new shape (2026-12-19)
+
+- `art-source/objects/farmstead-hill.py` draws `farmstead.png` and `farmstead-winter.png` from nothing (a rerun gives the same bytes). It replaces `farmstead-seed.py`, `farmstead-shape-pass.py` and `farmstead-burrow.py`; do not run those again, they would overwrite or misread the new pictures.
+- Hill: one outline from x 2 to 254, crown row 48 over the home (x about 74), row 63 behind the middle of the byre's ridge, then round and down to the ground at the far right. Earth is a patch from x about 35 to 112 at the lip (row 103) and 20 to 121 at the foot, turf on both sides.
+- Home: windows at (39, 127) and (105, 127), glass radius 6, heavy ring, sill; four groups of stones; chimney x 101 to 109, rows 64 to 83, in the turf on the right shoulder.
+- Byre: walls x 132 to 242, eave x 127 to 247 (rows 105 to 109), ridge top row 70, small thatched gable with the loft hatch over the middle (x 187). Bays x 137 to 172 and 202 to 237, rows 118 to 158, timber framed with curved braces. Cow about 31 px long and 31 px tall to the horns, behind a low rail; stacked bales and loose hay; trough between. No rick: the hill's own flank closes the right end.
+- Hay is now `thatch`, `post` and `bark`, no `gold`, also on the bale in `farmstead-props.png`. `farmstead-door-open.png` has a dark room with one low glow. Review script: sign at x 4, bale at x 88, churn at x 112, so both windows, the door and both bays stay clear.
+- Winter: the same shapes; one snow cap along the crown, a blanket on the thatch with wet straw at the eave, snow on chimney, sills, stones and footing.
+- Weak spots left for the hand pass: the turf mottling is generated and a little blotchy between crown and lip; the byre's straw streaks and hips are generated where the barn's are hand placed; in winter the roof's right hip and the hill's snow nearly touch; the lower bales read a little like crates; the trough sits close in colour to the frame; the earth face is wider than the gardener's and plain above the door.
+
+Model: Opus, medium
