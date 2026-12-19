@@ -159,3 +159,44 @@ What the frames show (they feed SC-253 to SC-255):
   the young sleep frames are still ellipse built; outlines are the coat's darkest step everywhere
   (like the pets), so the brown chicken's outline is warm; `px lint` lists 350 outline pixels not
   on step 0 or 1 (feet, beaks and white marks touching transparency), left on purpose.
+
+## Built: A2c coop review (2026-12-19)
+
+Independent review of the six A2b sheets, crop by crop at 8x and as a player sees them at 4x
+beside the person and the pets. Review image: `art-source/build/review/a2-coop-review.png`.
+
+- **Findings, worst first:**
+  1. Kit (`rabbit-young`): its walk rows were as big as the adult rabbit (a 10 by 11 square
+     block, 14 px tall with the ears) and boxy, with a hard dark line across the body; it did
+     not read as young at 4x, and its graze and sleep frames were much smaller, so the size
+     popped between poses.
+  2. Chick and duckling read alike: both yellow, both a long low body with a pointed tail in the
+     side view (a toy duck shape); only the bill told them apart.
+  3. Young sleep frame 1 (chick and duckling): the 1 px swell copied a dark outline row into the
+     body, so the breathing frame showed a dark hole.
+  4. Rabbit graze down: loose outline pixels beside and under the head (paws drawn as single dark
+     dots); frame 1 had a dark band across the face. Kit graze down read as a bat face.
+  5. Rabbit and kit sleep: a 1 px outline notch under the tail and a stray bump under the belly;
+     the loaf stood 1 px above the cell floor.
+  6. Chicken graze right: the head ran to the last column, so the comb had no outline on its
+     right side.
+  7. Left for the hand marks round (not fixed): the chicken side wing is a plain rounded panel;
+     the chicken back view reads a little like a shield or bag; the duck back speculum is a
+     blob; the young graze down frames (head under a wide body) look like a mushroom cap at 8x,
+     fine at 1x; the kit graze right is a little smaller than its walk side; the rabbit side
+     hop frame 1 has busy dark ear pixels.
+- **Fixed with `px`:** the kit's walk rows redrawn at young size (8 px wide head, 10 px body,
+  short 3 px ears, 11 px tall: about two thirds of the adult), front and back as a pear shaped
+  bun with the hop raised 1 px, side as a gathered crouch, stretch, crouch, landing; kit graze
+  down redrawn as a rounded back hump with the lowered head in front and the ears laid back. The
+  chick's side walk, graze right and sleep redrawn round (ball body, small head, 1 px beak, soft
+  `wool` 2 wing in place of the dark panel), so the chick is a round ball and the duckling keeps
+  the long low body and flat bill. Duckling sleep frame 1 rebuilt as frame 0 with one body row
+  added. Rabbit graze down given a solid base (haunches either side of the head) on the cell
+  floor; rabbit and kit sleep moved down to the floor with the notch and bump closed. Chicken
+  graze right moved 1 px left and the comb outlined.
+- **Left for the hand marks round:** eyes (closed eye on the chick sleep is a 2 px `wool` 1
+  dash), highlights on the top left of every body (the rabbit and kit bodies are flat `wool` 3),
+  feather marks on the chicken wing and duck back, fur marks on the rabbit haunch, the items in
+  finding 7. Cell size, layout, coat ramp and outline rule unchanged; `px lint` outline counts
+  are informational as before (feet, beaks, white marks on transparency).
