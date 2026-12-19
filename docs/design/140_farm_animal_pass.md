@@ -102,3 +102,31 @@ What the frames show (they feed SC-253 to SC-255):
 
 - Whether the bought animal's coat is picked by the player or at random (proposed random).
 - The time of the morning walk out (proposed: on waking, staggered over the first game hour).
+
+## Built: A2a coop seed (2026-12-19)
+
+- **Files:** `art-source/animals/animal-seed.py` (seed, `FROZEN = False`; set True after the shape
+  pass), `art-source/animals/review.py`, six indexed sheets `chicken.png`, `chicken-young.png`,
+  `duck.png`, `duck-young.png`, `rabbit.png`, `rabbit-young.png` (64 by 80), and
+  `src/content/animal-coats.json`. Review image: `art-source/build/review/a2-coop-seed.png` (git-ignored).
+  No export and no game hook-up yet (package A4).
+- **Layout (every sheet, 16 by 16 cells):** row 0 walk down 0 to 3; row 1 walk right 0 to 3 (left is
+  the mirror); row 2 walk up 0 to 3; row 3 graze down 0, graze down 1, graze right 0, graze right 1;
+  row 4 sleep 0, sleep 1 (swells 1 px), two spare cells. Walk frames 0 and 2 stand, 1 and 3 step
+  (chicken and duck drop the body 1 row, the rabbit hops up 1 row). Feet on row 15 when standing.
+- **Colour:** main feather or fur on the `wool` ramp; fixed: eyes, beaks and feet (amber, gold),
+  combs and wattles (fruit), the drake's green head (leaf), white parts (linen), rabbit ears and
+  nose (blossom).
+- **Coats:** chicken `#ece6d6` (white) and `#9a5a32` (brown); duck `#a89070` (mallard brown, green
+  head fixed); rabbit `#9a8670` (grey-brown, my pick). The young have their own keys
+  (`chicken-young`, `duck-young`, `rabbit-young`: chick yellow or brown, duckling yellow, bunny
+  light grey-brown), so a chick is not the adult's colour.
+- **Weak spots for the shape pass:** the adult graze right frames (head and neck pasted over the
+  chest, body shifted 1 px left, tail loses a column); the rabbit graze right (head ellipse and ears
+  read as a lump); graze down frames (head shifted onto the body, no neck); the sleep mounds (plain
+  ellipses, head tuck and wing not drawn, breathing is only the top edge); the young are
+  ellipse built, so round and generic, the chick and duckling differ only by beak; the rabbit side
+  view (ears, white tail sticking out of the cell edge, hind leg); the up views (tails are a few
+  pixels, the duck and chicken back look like the front without a face); the walk legs (only a
+  step swap, no real stride); outlines are the main ramp's darkest step, so beaks and comb have
+  no dark edge.
