@@ -107,7 +107,7 @@ def mound(c, winter):
             v = (y - FACE) / (BASE - FACE)
             lvl = 3.0 - 0.9 * u - 0.5 * v + (face_noise[y, x] - 0.5) * 1.6
             if (y - FACE - 4) % 6 == 0 or (y - FACE - 4 + int(2 * math.sin(x * 0.2))) % 6 == 0:
-                lvl -= 0.9  # a layer line
+                lvl -= 1.3  # a layer line
             elif (y - FACE - 5) % 6 == 0:
                 lvl += 0.5
             s = 2 if lvl < 2.3 else 3 if lvl < 3.5 else 4
@@ -119,12 +119,13 @@ def mound(c, winter):
                 s = 1 if y == BASE else min(s, 2)  # above the eave
             c.put(x, y, "soil", s)
     # earth speckle: pebbles and flecks
-    for _ in range(80):
+    for _ in range(125):
         x, y = int(rng.integers(XL, XR)), int(rng.integers(FACE + 3, BASE - 2))
-        if m[y, x]:
+        if m[y, x] and not (25 <= x <= 35 and 72 <= y <= 84):
             c.put(x, y, "dirt", 1 if rng.random() < 0.6 else 2)
     # stones in the earth: (cx, cy, rx, ry)
-    for (sx, sy, rx, ry) in ((16, 80, 3, 2), (47, 73, 3, 2), (58, 81, 4, 3), (84, 75, 3, 2), (96, 82, 3, 2), (116, 74, 4, 2), (112, 84, 2, 1), (70, 68, 2, 1)):
+    for (sx, sy, rx, ry) in ((16, 80, 3, 2), (47, 73, 3, 2), (58, 81, 4, 3), (84, 75, 3, 2), (96, 82, 3, 2), (116, 74, 4, 2), (112, 84, 2, 1), (70, 68, 2, 1),
+                           (66, 77, 2, 1), (70, 79, 1, 1), (101, 78, 2, 1), (105, 80, 1, 1), (50, 85, 2, 1), (54, 86, 1, 1), (125, 82, 2, 1), (121, 85, 1, 1)):
         for y in range(sy - ry - 1, sy + ry + 2):
             for x in range(sx - rx - 1, sx + rx + 2):
                 d = ((x - sx) / (rx + 0.5)) ** 2 + ((y - sy) / (ry + 0.5)) ** 2
@@ -142,7 +143,8 @@ def mound(c, winter):
                 c.put(x, sy + ry + 1, "soil", 1)  # the stone's shadow on the earth
     # roots hanging from the turf lip
     for (rx0, steps) in ((38, ((0, 3), (1, 3), (0, 3), (-1, 2))), (90, ((0, 2), (-1, 3), (0, 3), (1, 3), (1, 2))),
-                         (114, ((0, 3), (1, 2), (0, 3), (-1, 3)))):
+                         (114, ((0, 3), (1, 2), (0, 3), (-1, 3))),
+                         (66, ((0, 2), (1, 2), (0, 2), (-1, 2))), (104, ((0, 2), (-1, 2), (0, 2), (1, 2))), (24, ((0, 2), (1, 2), (0, 2)))):
         x, y = rx0, lip[rx0]
         for dx, dy in steps:
             for _ in range(dy):
@@ -350,11 +352,14 @@ def winter_snow(a, m):
     S7, S6, S5, S4 = (I[("lawn", k)] for k in (7, 6, 5, 4))
     mm = m
     snow = np.zeros((h, w), bool)
+    lump = smooth_noise(41, 2)
+    lump2 = smooth_noise(57, 2)
     for y in range(TOP, FACE + 4):
         for x in range(w):
             if not mm[y, x] or ramp(x, y) in ("stone", "lawn"):
                 continue
-            thick = 1.4 + 4.6 * max(0.0, 1 - (y - TOP) / 50.0) ** 1.5
+            # a cover over the crown: thick on top, thinning down the flanks, with a soft lumpy lower edge
+            thick = 2.0 + 5.5 * max(0.0, 1 - (y - TOP) / 44.0) ** 1.2 + 8.0 * (lump[y, x] - 0.5) + (2.0 if lump2[y, x] > 0.7 else 0.0)
             dist = 99.0
             for dx, dy in ((0, -1), (-1, 0), (1, 0), (-1, -1), (1, -1)):
                 k = 1
@@ -372,6 +377,11 @@ def winter_snow(a, m):
         pm = np.pad(~mm, 1)
         out_n = sum(pm[1 + dy : 1 + dy + h, 1 + dx : 1 + dx + w].astype(int) for dy in (-1, 0, 1) for dx in (-1, 0, 1))
         snow = mm & ((n + out_n >= 5) | (snow & (n + out_n >= 4)))
+    patch = smooth_noise(63, 5)
+    for y in range(TOP + 16, FACE - 1):  # a few drifts and patches lower down
+        for x in range(XL - 4, XR + 5):
+            if mm[y, x] and patch[y, x] > 0.68 and y < FACE - 1:
+                snow[y, x] = True
     for y in range(h):
         for x in range(w):
             if ramp(x, y) in ("stone", "lawn"):
@@ -402,6 +412,49 @@ def winter_snow(a, m):
     return out
 
 
+def side_wall(c, winter):
+    """The hut's wooden end wall at the right, below the eave end: vertical planks on the front's wood
+    ramp, a darker side face, a dark top cap and a shaded corner. The trap, jetty and stone foot in
+    front of it are kept."""
+    rng = np.random.default_rng(5)
+    X0, X1, Y0, Y1 = 128, 141, 102, 127
+    for y in range(Y0, Y1 + 1):
+        for x in range(X0, X1 + 1):
+            cur = c.a[y, x]
+            if cur and px.RAMP_OF[cur] in ("thatch", "limewash", "stone") or (cur and px.RAMP_OF[cur] == "post" and y > 125):
+                continue
+            if cur and px.RAMP_OF[cur] not in ("soil", "post", "roof"):
+                continue
+            k = y - Y0
+            if y == Y0:
+                st = 1
+            elif k == 1:
+                st = 4  # the cap board's lit edge
+            elif k == 2:
+                st = 1  # shadow under the cap
+            elif k == 3:
+                st = 2
+            elif x == X0:
+                st = 1  # the corner post's shaded edge
+            elif x in (133, 138):
+                st = 1  # plank seams
+            else:
+                st = 2
+                if x in (129, 134, 139) and rng.random() < 0.7:
+                    st = 3  # lit left edge of a plank
+                elif rng.random() < 0.07:
+                    st = 1  # a grain fleck
+            c.put(x, y, "post", st)
+    for (hx, hy) in ((131, 108), (136, 114), (141, 110), (130, 120), (135, 122), (140, 118)):  # plank joints
+        c.put(hx, hy, "post", 1)
+        c.put(hx + 1, hy, "post", 1)
+    if winter:
+        for x in range(X0 + 1, X1 + 1):
+            c.put(x, Y0 + 1, "lawn", 6 if x % 3 else 7)
+            if x % 4 == 0:
+                c.put(x, Y0 + 2, "lawn", 5)
+
+
 def build(winter):
     old = px.read_indexed(os.path.join(HERE, "fisher-hut-winter.png" if winter else "fisher-hut.png"))
     smoke = [(x, y, old[y, x]) for y in range(19) for x in range(W) if old[y, x] and px.RAMP_OF[old[y, x]] == "wool"]
@@ -411,6 +464,7 @@ def build(winter):
     c.a[: BASE + 1, :] = 0  # the old dome, soil box and chimney go; the tile eave starts at 90
     c.a[BASE + 1 : 103, 132:] = 0  # the old soil strip beyond the eave end
     m = mound(c, winter)
+    side_wall(c, winter)
     # hand placed marks: lit soil on layer lines, moss at stone feet, corner tufts at the eave ends
     for (hx, hy) in ((14, 85), (38, 87), (74, 85), (92, 78), (104, 86), (126, 80)):
         c.put(hx, hy, "soil", 4)
@@ -429,6 +483,14 @@ def build(winter):
         if xx in (cx - 2, cx - 1, cx + w - 1, cx + w):
             c.put(xx, bot, "leaf", 4)
     if winter:
+        vn, vn2 = smooth_noise(71, 3), smooth_noise(73, 1)
+        for y in range(TOP, FACE):  # value variation in the needle turf under the snow
+            for x in range(W):
+                if m[y, x] and px.RAMP_OF[c.a[y, x]] == "needle":
+                    st = px.STEP_OF[c.a[y, x]]
+                    d = (vn[y, x] - 0.5) * 2.6 + (vn2[y, x] - 0.5) * 0.8 - 0.5 * (x - CX) / HALF
+                    st2 = st + (1 if d > 0.55 else -1 if d < -0.7 else 0)
+                    c.a[y, x] = I[("needle", max(1, min(6, st2)))]
         c.a = winter_snow(c.a.copy(), m)
     c.outline()
     for x, y, v in smoke:
