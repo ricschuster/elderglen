@@ -354,3 +354,5 @@ The owner chose a fenced yard in front of the byre, as at the Stardew ranch (own
 - **Cows:** none yet. Two cows with two coats come with the farm animal pass (`PRIORITIES.md` item 6b): they walk, graze and rest, and are in by night, in rain and in winter.
 
 Built (2026-12-19): fence, yard earth, lane, trimmed road stub, lower right paddock removed, fence tile at (102, 22) in `forest.json`; flood fill test in `tests/forest-part2.test.ts`. Model: Sonnet, medium.
+
+Owner's look (2026-12-19c): the farmstead picture is approved, so O3 is done. Left for O6: the building, door overlays and props in game; a wooden post and rail fence for the yard and paddocks (the fence tile still draws as a stone wall); the yard dressing. Next: O4, the elf house (crown was spiky in the mock) and the hermit's tower.

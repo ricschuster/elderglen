@@ -33,7 +33,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
     approved 2026-12-17c. Left the owner's looks in game (Brimmer houses, healer, library, Outpost,
     steward). Detail in `PRIORITIES_ARCHIVE.md`.
 5c. **The other buildings (owner, 2026-12-17d), outsides first, interiors later.** (1) farm
-    buildings (note 137, F6 built); (2) the other seven outsides (note 138, O2 and the fisher approved); (3)
+    buildings (note 137, F6 built); (2) the other seven outsides (note 138, O2 and O3 approved); (3)
     interiors later, by note 133 sets (human, elf, dwarf, wizard, small sets).
 6. **Item icons by the new drawing rules (note 115).** Icons, machines, decor, fruit trees,
    young stages and all five furniture sets done and approved by 2026-12-13 (detail in
@@ -46,7 +46,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
 7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
    map float arrays.
 8. **Night lights built 2026-12-12 and 12h** (notes 129 and 131). Left: the owner's look in game, indoor look with the cottage art, window and lamp night pictures, dirty-flag light map redraw, guests lighting fires, castle sub-band light.
-**F6 built 2026-12-18c** (note 137); left the owner's look in game. **5c (2), other outsides (note 138):** O0 to O2 approved 2026-12-19; O3 fisher's hut approved 2026-12-19b (burrow from the hatter's mound code); next the farmstead (owner has comments, discuss first; 16 by 8 lot built), then O4, O5, O6 in game. **Shop doors (note 139, settled 2026-12-19):** D2 rules built (outlying four lock, open door walked through); D3 door overlays and props go with each building's art. Creatures and ponds (item 6) after 5c. Owner's looks waiting: night out and indoors, rain, mines. Season polish parked in `PRIORITIES_LATER.md`.
+**F6 built 2026-12-18c** (note 137); left the owner's look in game. **5c (2), other outsides (note 138):** O0 to O2 approved 2026-12-19; O3 fisher's hut approved 2026-12-19b (burrow from the hatter's mound code); farmstead approved 2026-12-19c, its yard on the map; next O4, O5, then O6 in game (with a wooden fence). **Shop doors (note 139, settled 2026-12-19):** D2 rules built (outlying four lock, open door walked through); D3 door overlays and props go with each building's art. Creatures and ponds (item 6) after 5c. Owner's looks waiting: night out and indoors, rain, mines. Season polish parked in `PRIORITIES_LATER.md`.
 
 ## NOW: finish M3b (agreed 2026-11-12)
 
