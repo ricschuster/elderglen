@@ -27,7 +27,7 @@ counter is open), then the props when the counter serves.
 Anchor: the door's foot (72, 129), the middle column. Door tile (44, 40) on the Delta map, the 5th
 tile from the left (picture x 64 to 79), last tile row; lot x 40 to 48, y 34 to 40, 9 by 7 tiles.
 
-The seed of the shape pass (O3). Run from art-source/:
+The seed of the shape pass (O3), now frozen (fisher-hut-shape-pass.py is the pass). Run from art-source/:
     python3 objects/fisher-hut-seed.py
 Once the shape pass has run, set FROZEN = True: the PNGs are then the source and this script
 refuses to write over them unless --force.
@@ -44,7 +44,7 @@ import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 from mock_other_buildings import burrow_mound, reeds, smoke  # noqa: E402
 
-FROZEN = False
+FROZEN = True
 NAMES = ("fisher-hut",)
 SUFFIXES = (".png", "-winter.png", "-door-shut.png", "-door-open.png", "-props.png")
 I = px.INDEX_OF
