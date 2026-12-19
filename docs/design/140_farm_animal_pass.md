@@ -465,3 +465,47 @@ standing, the outline rule and sizes unchanged. Sheep, shorn sheep and pig are l
 - `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
   another material): cow 33 + 122, calf 6 + 102, goat 72 + 24, kid 16 + 28, fixed parts and marks
   at the coat edge, left on purpose.
+
+## Built: A3d-2 sheep and pig hand marks (2026-12-19)
+
+Hand marks round on `sheep.png`, `sheep-young.png`, `sheep-shorn.png`, `pig.png` and
+`pig-young.png`, with the shape items handed over by A3c done first, all as hand placed pixels
+(scratch scripts on the PNGs, no generated noise). Review image:
+`art-source/build/review/a3-barn-marks.png` (now all nine barn sheets); `preview.py --batch barn`
+rebuilt the GIFs. Cells, layout, the `wool` ramp, fixed part colours, hooves on row 31 when
+standing, the outline rule and sizes unchanged.
+
+- **Shape fixes:**
+  - Stride legs (walk right frames 1 and 3, all five sheets) redrawn at the standing legs' width
+    (sheep, lamb and shorn 1 px inside a `hair` 0 edge; pig 2 px, piglet 1 px with 2 px trotters),
+    in 2 row steps: the lifted pair forward and 1 row up, the planted pair stretched back.
+  - Front and back walks: frames 1 and 3 lift the body and head 1 px, as A3d-1.
+  - Pig and piglet sleep: the head lowered 1 row so the chin rests on the ground, a folded front
+    leg with its trotter tucked under the chin, the hind leg and trotter under the rump, a haunch
+    curve and a belly shade row; the neck seam softened to `wool` 2. The breathing frame swells
+    the back by repeating an inside row.
+  - Shorn sheep side (walk and graze right): a rounded barrel with a full rump and a level belly
+    (the tucked waist and thigh tapers are gone), a short neck step, a rounded wool cap and a
+    softer ear edge. Size, legs and pose set unchanged.
+  - Piglet snout disc (front walk and graze down) narrowed from 6 to 4 px inside, nostrils at
+    its lower corners.
+  - Shorn sleep: a folded front leg lying forward with the hoof at its tip.
+- **Marks placed, the same frame to frame (front and back step frames carry them 1 px up):**
+  sheep and lamb curls fade into `wool` 3 on the lower right and into `wool` 2 along the belly;
+  bigger lit clumps and a `wool` 5 back ridge on the top left; two middle curls removed to break
+  the rhythm; a lit rump tuft on the side and back views; a darker far cheek on the fronts (the
+  face is already the top `linen` step, so the near cheek stays as it is). Shorn: a lit back row
+  with `wool` 5 pixels, a lit rump, a haunch line, sparse stubble and a lower right shade. Pig and
+  piglet: lit haunch and back, a belly and lower right shade, an ear fold line, a lit tail curl
+  pixel, a dark side nostril, neck creases, cheek lights and a darker far cheek on the fronts.
+  Closed sleep eyes were already 2 px dark dashes on all five.
+- **Weak spots for the owner's look:**
+  - The piglet front snout still has a dark rim and can read as an open mouth at 4x.
+  - Sheep and lamb marks are faint on the light coat at 1x; the curl fade was done by turning
+    lit curl pixels down by region, then hand clumps on top.
+  - Shorn graze right keeps the old head and neck; only the body and shoulder were redrawn.
+  - Stride legs on the sheep cross under the body in frame 3; the sheep legs stay thin (1 px).
+  - Sleep breathing frames take the same marks as frame 0, so a mark can sit 1 row off there.
+- `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
+  another material): sheep 20 + 41, lamb 20 + 44, shorn 7 + 57, pig 36 + 87, piglet 4 + 44,
+  fixed parts and marks at the coat edge, left on purpose.
