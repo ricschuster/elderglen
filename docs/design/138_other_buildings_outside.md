@@ -296,7 +296,8 @@ The owner agreed to a new shape instead of another polish pass, and asked for th
 - **One long, low hill.** Turf runs to the ground on the left flank, over the home, and down behind the byre roof, so the byre looks dug into the same bank. No separate lobe over the byre, no zigzag seam.
 - **Home:** earth shows only as a patch round the red door, as on the gardener's burrow; two larger windows with heavy stone rings, level with each other; stones in a few groups, not scattered; a shorter chimney on the hill, not at its edge.
 - **Byre:** built like the approved barn: its deep thatch with a soft outline, thick eave, oak frame, limewash and rubble stone footing.
-- **Cow** standing in its stall, not a head on the wall. **Hay** duller, so the red door stays the brightest thing.
+- **No drawn cow** (owner, later the same day: a drawn one looks static). The left bay is an empty open stall, and two live cows walk around outside. Where they walk (fenced yard or loose) is still open.
+- **Hay** duller, so the red door stays the brightest thing.
 - **Unchanged:** the 16 by 8 lot, the 256 by 160 canvas, the red door's place, map door (90, 22), the byre open with no overlay, props clear of every opening.
 
 ### Built: new shape (2026-12-19)
