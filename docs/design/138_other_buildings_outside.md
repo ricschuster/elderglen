@@ -8,8 +8,8 @@ note 137 the farm buildings.
 
 | Building | Map, place | Footprint (tiles) | Who lives or works there | Interior today |
 | --- | --- | --- | --- | --- |
-| Fisher's hut | River delta, east shore of the marsh lake, door (38, 28) | 10 by 7 | The fisher (F, halfling, candidate): rods, bait, lures | `fisher-hut` and `fisher-loft` (ladder up) |
-| Forest farmstead | Forest north-east, keeper's house x 92 to 100, y 18 to 22, door (96, 22), three paddocks | 9 by 5 house | The keeper (F, halfling, candidate): animals, hay | `forest-farmstead`, shop and home |
+| Fisher's hut | River delta, east shore of the marsh lake, door (44, 40) | 9 by 7 | The fisher (F, halfling, candidate): rods, bait, lures | `fisher-hut` and `fisher-loft` (ladder up) |
+| Forest farmstead | Forest north-east, keeper's house x 86 to 101, y 15 to 22, door (90, 22) (owner 2026-12-19: bigger, door on the red door), three paddocks | 16 by 8 house (was 9 by 5) | The keeper (F, halfling, candidate): animals, hay | `forest-farmstead`, shop and home |
 | Beach elf house | Beach, on a dune, door (78, 30) | 9 by 7 | The odd elf (F, elf, candidate): the Homeward pin | `beach-elf-house`, shop and home |
 | Forge hut | Mountain, x 15 to 24, y 40 to 46 | 10 by 7 | The smith dwarf (F, dwarf, candidate): ore, lamps | `forge`, 20 by 16 plan (note 86) |
 | Hermit's tower | Forest south-west, x 19 to 25, y 86 to 92, door (22, 92) | 7 by 7 | Rosmarin, the hermit witch (wizard race) | `hermit-tower`, tall plan 19 by 28 (note 86) |
@@ -194,5 +194,99 @@ edge, so it stands just left of the picture (D3 placement decides).
 **Owner's look (2026-12-19): approved**, summer and winter (the winter rows drawn on the
 `home-winter` palette, where the snow is white), the weak spots above agreed as known.
 
+## O2 weak spots fix (2026-12-19)
+
+Hand edits on the PNGs (seeds stay frozen), summer and winter alike. Mine mouth: the flank slabs
+now differ in width (7 to 14 px) and height (joints moved), left and right unmirrored; the apron
+has a straight track leaving the portal (rails splay, K4 light edge and K1 dark edge, sleepers
+widen and thicken downward) in place of the sideways staircase. Forge hut: the tier B boulder
+seams are offset from the tier A seams (brick bond), three tier A seams are broken, and short
+joins split the wide stones. The ore crate and everything else stay as approved.
+
+Owner's look (2026-12-19): the O2 fixes look good. O2 is approved.
+
 Next: O3, the fisher's hut and the farmstead (the Brimmer pair), the same way: seed, shape pass,
 independent review, hand draw round, owner's look.
+
+## O3 seed: fisher's hut (2026-12-19)
+
+- Files: `art-source/objects/fisher-hut-seed.py` (`FROZEN = False`) writes `fisher-hut.png`, `-winter`, `-door-shut`, `-door-open` and `-props` (56 by 32: sign 16 by 32, rod rack 16 by 32, fish bucket and crate 24 by 16); review script `scripts/art/review_o3_fisher.py`.
+- Canvas 144 by 144 (9 tiles wide; the map says 9 by 7, door (44, 40), not the O1 mock's 10 by 7; 16 rows overhang for the dome, chimney and smoke). Door centre x 72, foot row 129, the middle column (picture x 64 to 79); a plank stair runs down that column to the bottom edge.
+- Rerun 1: plank frontage on tall stilts in a strip of water, fish-trade goods in the windows, plain domed turf burrow (leaf ramp, no crop rows), clearer net, plank jetty with a wicker trap, a soft warm fill in the doorway, winter on the needle ramp with a snow ledge on the soil face and an ice edge.
+- Judgement calls: the base picture shows an open dark doorway, the shut overlay is the full round door, the open overlay is the door ajar with the hat hung out on the peg (only when open). Props stand on the landing in the gaps beside the door (rack x 45, sign x 92, bucket under the left sill x 26, feet row 129) so none covers a window.
+- Weak spots for the shape pass: the water strip is thin (11 rows) and busy with posts and reeds, the dome is plain, the jetty is only 16 px long, the hat on the peg is tiny, and the right flank of the bank is plain soil.
+
+### Shape pass (2026-12-19)
+
+- `fisher-hut-shape-pass.py` rebuilt the hut; `fisher-hut-seed.py` is `FROZEN = True`. Dome: clumped light and dark masses, lumpy outline, tufts, flower specks, a lumpier turf lip; roots and stones on the right flank of the soil face.
+- Water: a calm band with ripple strokes, stilts with a ring and reflection, three tall reed clumps. Jetty: plank deck with board ends, two piles, a woven wicker trap (the left trap redrawn the same). Net: diamond mesh with sag; windows two rows taller; a blue hat with a gold band on the peg. Winter follows (needle turf, snow, no specks).
+- Left: the jetty is still only 18 px long (the canvas ends at the right edge), the dome right half is darker than the lit left, and the stair and shut door overlay are as seeded.
+
+### Review and hand draw round (2026-12-19)
+
+- Kept by the reviewer: the plank frontage on stilts, the red round door and its overlays (shut, ajar with the blue hat), the roof tiles, the net, the stilts and reeds, the props art, the winter palette (needle turf, snow tones match the approved winters).
+- Fixed by hand, summer and winter alike: the turf dome smoothed (single-pixel speckle merged into larger clumps) and its right half lifted one step in organic patches, so it no longer reads darker than the left; the goods windows calmed (no linen bars, net checker or bottle glints, glass plain behind three bottles and the crates).
+- Left: the jetty is still short (canvas edge, 144 px wide), the winter dome is flat in value, the rod rack prop is a muddle of browns at 1x, the line coil was not found as a separate form (net and coil share the left corner).
+
+### Roof after the owner's look (2026-12-19)
+
+- Owner: "Most of the fisher's hut looks good. The roof needs a bit of work compared to the approved buildings." Only the roof changed, by hand on the PNGs (seed frozen).
+- Turf dome redrawn to the hatter's and store's: a rounder silhouette (higher in the middle, rounded shoulders, a few tufts), light from the upper left on the leaf ramp (light left, dark right and underside), larger calm masses with fine mottling, sparse specks, a lobed dark lip over the soil face, turf round the chimney foot. Winter: the same dome on the `needle` ramp with snow caps on the crown and lumps.
+- Tile eave: three courses with a light top edge, dark undersides and offset joints, clean ends, a shadow band on the planks below; the winter eave keeps its snow line.
+
+### Burrow rebuilt from the hatter code (2026-12-19)
+
+- Owner: the fisher's burrow looked a pass short of the approved buildings and its shape was off (a turf cap on a straight sided soil box). `art-source/objects/fisher-hut-burrow.py` copies the hatter's `mound()` and helpers (`Canvas`, `smooth_noise`, `half_width`, `mound_mask`, `lip_of`, `chimney`, `snow_cap`, `winter_snow`) with the fisher's numbers; `hatter-shape-pass.py` is untouched and not imported.
+- It reads the current `fisher-hut.png` and `-winter.png`, clears rows 0 to 89 (old dome, soil box, chimney), draws the new mound, and keeps row 90 down (tile eave, front, door, windows, stilts, water, net, jetty) and the smoke wisps. The door overlays are unchanged (they sit below the eave, no overlap).
+- One loaf mound (CX 72, half width 67, crown row 24, lip row 64, eave row 89), flatter and wider than the hatter's (profile exponent 2.7 against 2.35), earth face inside the outline. All five missing passes are in: turf light from the upper left with blade strokes and lit left and dark right rims; hanging blade fringe, dark band and roots under the lip; warm earth face with layer lines, shaded under the lip and to the right, eight stones with lit side and shadow, pebble flecks; turf blades spilling over the eave rows and tufts at both ends; chimney redrawn at the same place (x 100 to 111) with turf round its foot. Stones, roots, flower clusters and the window (moved up to (30, 78) so the eave shade does not clip it) have new positions.
+- Winter: turf on the needle ramp at the same step, hatter's snow cap and earth dusting (the roof keeps its own snow). Then a hand round of single pixels: six lit soil pixels on layer lines and four moss (needle in winter) pixels at stone feet.
+- Review: `art-source/build/review/o3-fisher-burrow-3x.png`, `o3-fisher-burrow-vs-approved-3x.png` (fisher, gardener, hatter), `o3-fisher-seed-3x.png`.
+- Left: the old soil flank right of the eave (x 132 to 139, rows 90 to 100) is kept as is, so the mound's right side drops straight into it; the face's left and right sides are near vertical; the earth face is a large calm area under a fairly dark crown; the winter crown is flat in value like the other winter domes; the stones are small beside the hatter's.
+
+### Burrow outline (2026-12-19)
+
+- Owner: the burrow still read as a turf cap on a soil box, and an old soil strip dropped past the eave's right end. Both fixed in `art-source/objects/fisher-hut-burrow.py` (re-runs safely on its own output: it clears rows 0 to 89 and reads rows 90 down and the smoke wisps from the PNGs).
+- Profile: the loaf is now a superellipse cut short of its full width (`TEND` 0.78, exponent 2.2) and scaled so the eave row is full width, so the sides keep curving out to the eave instead of dropping vertical. Mound moved to centre x 67, half width 65, so it ends on the eave (x 1 to 131) with a pixel or two of overhang; chimney moved to x 98 to 109, stones, root and window kept in the face.
+- Lip: the turf lip drops towards both sides (cubic in the distance from the centre) so the turf wraps down the flanks; a one to two pixel turf rim (lit left, dark right) runs down each side of the earth face to the eave; corner tufts at both eave ends.
+- Old strip: `fisher-hut.png` rows 90 to 102 for x 132 and right are cleared by the script (the wall side below row 102 is kept). Left end checked: the eave starts at x 1 and the mound at x 2, clean.
+- Winter follows from the same script. A short hand round added six lit soil marks, four moss (needle in winter) marks at stone feet and the corner tufts.
+- Review: `art-source/build/review/o3-fisher-burrow-vs-approved-3x.png` (fisher, gardener, hatter, fisher winter), `o3-fisher-seed-3x.png`.
+- Left: the brown wall side block right of the eave (x 132 to 139, from row 103 down) now starts abruptly under the mound's end; the earth face is still a wide calm area next to the hatter's; the winter crown is flat in value.
+
+### Final weak spots (2026-12-19)
+
+- All in `art-source/objects/fisher-hut-burrow.py` (re-runs safely; winter follows).
+- End block: the dark soil block right of the eave (x 128 to 141, rows 102 to 127) is now the hut's wooden end wall: vertical planks on the front's wood ramp, a darker side face, plank seams and lit plank edges, a cap board with a shadow under it, a shaded corner post, and the outline closes it against the eave end. Trap, jetty and the stone foot stay in front. Winter: snow on the cap board and a few drips.
+- Earth face: two more root runs from the turf lip (x 24, 66, 104 added), four more stone pairs (eight stones become sixteen), about 55 more pebble flecks (kept clear of the window) and a stronger layer line.
+- Winter crown: the snow is now a cover over the top of the crown, thick on top and thinning down the flanks, with a soft lumpy lower edge, a few drifts lower on the crown, and value variation in the needle turf showing under it.
+- Review: `art-source/build/review/o3-fisher-burrow-vs-approved-3x.png` (fisher, gardener, hatter, fisher winter, hatter winter), `o3-fisher-seed-3x.png`.
+- Left: the winter drifts are small next to the hatter's rim; the end wall is plain by design.
+
+Owner's look (2026-12-19): approved after these fixes. The fisher's hut is done.
+
+## O3 seed: forest farmstead (2026-12-19)
+
+Owner rulings 2026-12-19: the red round home door is the shop door and stays where it is; the map door is (90, 22), on it. The byre is always open scenery with no overlay. The farmstead is much bigger (it was too small for a home plus animal space), 16 by 8 tiles.
+
+- Files (`art-source/objects/`): `farmstead-seed.py` (`FROZEN = False`), `farmstead.png`, `farmstead-winter.png`, `farmstead-door-shut.png`, `farmstead-door-open.png`, `farmstead-props.png` (sign board, hay bale, milk churn, cells 24, 24 and 16 wide by 32). Review: `scripts/art/review_o3_farmstead.py`.
+- Canvas 256 by 160 (16 by 8 tiles, Forest x 86 to 101, y 15 to 22, plus 32 px for the bank, chimney and roof), bottom anchored. The red round door: centre x 72, body x 62 to 82, frame 59 to 85, foot row 158, on the 5th tile column (picture x 64 to 79), the map door (90, 22). Shut = round red door; open = ajar, dark doorway with a soft warm fill low in it, leaf swung in, hat peg and hat.
+- Left about 7 tiles: a tall turf bank like the hatter's dome, soil face with stones, two round windows with stone rings, a chimney with smoke. Right about 9 tiles (x 112 to 250): the byre, barn thatch with thick rounded eaves, limewash and oak, two open arched bays (left: oak ledge and a cow's head; right: stacked hay), a loft hatch, a water trough between, a hay rick at the right end. No overlay.
+- Props go beside the red door on the landing (sign and churn left, bale right), clear of the door, both windows and both bays.
+- Judgement calls: hay is the `gold` ramp (`grain` has too few steps); the rick sits at the far right end, not between the parts, so props and bays stay clear; the fence of the 9 by 5 seed is dropped for the rick. Winter: turf maps to `needle` at the same step, snow on the bank, thatch, soil lip and ledges.
+- Weak spots for the shape pass: the soil face is a large plain area, the cow and trough are small, the bays are flat inside, the rick is plain, no paddock gate or fence yet.
+
+### Shape pass (2026-12-19)
+
+- `farmstead-shape-pass.py` edited the seed's PNGs in place; `farmstead-seed.py` is `FROZEN = True`. Dome: hatter's leaf greens in clumped masses (majority filter), lumpy outline, tufts, flower specks, lumpy turf lip; a turf shoulder spills over the byre's left roof edge and a soil buttress with stones laps the gable wall.
+- Byre: barn-style thatch (soft combed layers, thick eave with a dark underside, ridge roll with bindings, lower and wider); bays with a plank back wall, partitions and straw; a 12 by 10 cow head with patches, ears and horn stubs; trough with water highlights; rick moved in from the canvas edge, rounded, with rope ties.
+- Soil face: plain soil with grouped set stones and a stone footing, windows kept. Open overlay: three flat warm bands, a blue hat on the peg. Smoke: three puffs. Winter follows (needle turf, snow, no specks).
+- Left: the dome's lit and shaded halves still meet in a soft diagonal, the roof reads a little flat beside the barn's, the rick is bright, the winter dome's tufts give a spiky snow fringe.
+
+### Burrow rebuilt from the hatter code (2026-12-19)
+
+- Owner: the farmstead burrow (like the fisher's) missed a pass against the approved buildings and its shape was off. `art-source/objects/farmstead-burrow.py` copies the hatter's `mound()` and helpers (Canvas, smooth_noise, half_width, mound_mask, lip_of, chimney, smoke, snow_cap, winter_snow; `hatter-shape-pass.py` untouched) and redraws the left part of `farmstead.png` and `farmstead-winter.png`. The byre, door overlays, props, canvas, foot row and door place are unchanged.
+- Passes: one loaf mound (crown top y 40, flatter than the hatter, centre x 64, half width 61, sides curving to the ground); turf as a broad light slope from the upper left with blade strokes, lit left rim, dark right rim; hanging blade fringe with roots; warm earth face with layer lines, 19 stones in a few groups (lit side, shadow below) and pebble flecks; a turf bank over the byre's left roof edge with the same fringe; two courses of set stone at the foot; a dark shade round the red door's frame; chimney redrawn at x 30 to 38 with the smoke. Windows copied from the old PNG (centres (28, 122) and (102, 118)) with a new sill.
+- Winter: the same code, `needle` for the turf at the same step, snow cap, dusting on the face and footing, snow cap on the chimney, byre winter kept.
+- Weak spots left: the earth face is still a wide plain area beside the gardener's; the bank over the roof reads as a separate lobe; the winter crown is a flat dark teal like the hatter's; byre (out of scope): thatch is flat, the rick is loud gold.
+
+Next session: the owner has comments on the farmstead; discuss them before any more art.
