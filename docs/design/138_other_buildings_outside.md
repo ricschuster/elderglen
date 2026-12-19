@@ -122,25 +122,24 @@ barn from `art-source/objects/`) at the same scale; materials follow them (turf 
 limewash cob and thatch for the farm, pale grown timber for the elf, light ashlar and slate for
 the dwarf).
 
-- **Fisher's hut (10 by 7):** turf burrow with chimney and round window behind; plank frontage
+- **Fisher's hut (10 by 7):** turf burrow (the approved burrow recipe: dark soil face with stones, roof garden) with chimney and round window behind; plank frontage
   on stilts over reeds with a goods window, red tile eave, jetty, net on poles, eel traps.
-- **Forest farmstead (9 by 5):** long turf burrow with red round door; limewash and oak byre
+- **Forest farmstead (9 by 5):** long turf burrow (approved recipe) with red round door; limewash and oak byre
   front under thatch with a half door counter, hay rick, paddock gate.
-- **Beach elf house (9 by 7):** pale ribbed dome, dune grass and thrift over the roof, reed
-  screens, arched door ringed with shells, one hanging glass float, sand dune base.
+- **Beach elf house (9 by 7):** the healer's grown shape on the shore: a crown of dune grass and sea thrift over
+  bowed driftwood ribs, reed screens between the ribs, arched door ringed with shells, one
+  hanging glass float.
 - **Forge hut (10 by 7):** squat rough masonry under a turf slope, broad glowing chimney, open
   bay with anvil, quench tub and hearth, brass lamp, ore bin.
-- **Hermit's tower (7 by 7, 200 px tall):** leaning mossy stone, crooked slate cone, round windows,
+- **Hermit's tower (7 by 7, 200 px tall):** visibly leaning mossy stone with offset bands, slate cone tipped to one side, round windows,
   lean-to herb garden with bunches, bottles by the door.
 - **Mine mouth (5 by 4):** cliff with turf lip, dressed portal with carved lintel, timber
   props inside, lamp, rail to a buffer stop.
 - **Quarry tent (5 by 4):** oiled canvas ridge tent over a dry stone wall, stone ringed fire,
   pick, dressed block stack.
 
-Judgement calls: the burrow mound is the shared MB1 loaf (its soil reads tan, lighter than the
-approved burrow soil, to fix in O3); the elf dome is a simple half ellipse, not the healer's
-shape; the tower is about six farmer heights, two more than the Stardew scale reference; the
-tent is small against the reference; tent, dune and ribs use limewash, which reads warm.
-Review labels in the last row run together.
+Judgement calls: the two burrows reuse the approved gardener recipe at new widths; the elf crown is a
+rough ellipse, not the healer's exact outline; the tower is about six farmer heights, two more than the Stardew scale reference; the
+tent is small against the reference; ribs and tent use limewash, which reads warm.
 
 Next: O1 drawn; next the owner's look at `o1-other-set-3x.png`, then O2.

@@ -89,11 +89,40 @@ def shift_rows(src, dst, fn):
                 dst.a[y, x + sh] = src.a[y, x]
 
 
+def burrow_mound(c, cx, half, top, shoulder, face_top, base, seed=3):
+    """The approved burrow-gardener recipe: mb.mound with a dark soil face (dirt recoloured to soil)
+    set with stones, and crop rows, flowers and leafy tufts growing over the turf top."""
+    mb.mound(c, cx, half, top, shoulder, face_top, base)
+    r = np.random.default_rng(seed)
+    for y in range(c.h):
+        for x in range(c.w):
+            if c.ramp_at(x, y) == "dirt":
+                c.put(x, y, "soil", int(px.STEP_OF[c.a[y, x]]))
+    for _ in range(60):  # stones in the soil face
+        x, y = int(r.integers(cx - half + 4, cx + half - 4)), int(r.integers(face_top + 3, base - 6))
+        if c.ramp_at(x, y) == "soil" and c.ramp_at(x + 3, y) == "soil":
+            k = float(r.choice([1.5, 2, 2.5]))
+            c.disc(x, y, k, "stone", 3)
+            c.put(x - 1, y - 1, "stone", 4)
+            c.rect(int(x - k), int(y + k), int(x + k), int(y + k), "stone", 1)
+    for k, y in enumerate(range(top + 8, shoulder - 6, 7)):  # roof garden rows
+        for x in range(cx - half + 12, cx + half - 8):
+            if c.ramp_at(x, y) == "turf" and c.ramp_at(x, y + 2) == "turf":
+                c.put(x, y, "soil", 3)
+                c.put(x, y + 1, "soil", 3)
+                c.put(x, y + 2, "soil", 1)
+                if x % 5 == k % 5:
+                    c.put(x, y - 2, "crop", 4)
+                    c.put(x, y - 1, "crop", 3)
+                    c.put(x + 1, y - 1, "crop", 4)
+                if x % 9 == 4 and k % 2:
+                    c.put(x, y - 2, "bloom", 1 + (x // 9) % 2)
+
+
 # ---- Brimmer: the fisher's hut (10 by 7: canvas 160 by 140) ---------------------------------------
 def fisher():
     c = C(160, 140, 41)
-    mb.mound(c, 98, 56, 20, 48, 58, 98, footing=False)
-    mb.stone_patches(c, 6, 28, 50, seed=3)
+    burrow_mound(c, 98, 56, 20, 48, 58, 98)
     mb.window_round(c, 124, 76)
     mb.chimney(c, 84, 8, 38, w=12, smoke=False)
     smoke(c, 90, 6)
@@ -135,8 +164,7 @@ def fisher():
 # ---- Brimmer: the forest farmstead (9 by 5: canvas 144 by 112) ------------------------------------
 def farmstead():
     c = C(144, 112, 42)
-    mb.mound(c, 72, 68, 18, 52, 62, 104, footing=True)
-    mb.stone_patches(c, 8, 28, 54, seed=9)
+    burrow_mound(c, 72, 68, 18, 52, 62, 104, seed=9)
     mb.window_round(c, 14, 78, flower_box=[("cloth", 4), ("gold", 3)])
     mb.window_round(c, 130, 78)
     mb.chimney(c, 28, 6, 40, w=10, smoke=False)
@@ -181,72 +209,78 @@ def farmstead():
 
 # ---- Elf: the beach house (9 by 7: canvas 144 by 140) ---------------------------------------------
 def beach_elf():
+    """The healer's grown shape on the shore: a living crown (dune grass and thrift) over bowed
+    driftwood ribs, reed screens between the ribs, an arched door ringed with shells."""
     c = C(144, 140, 43)
     cx = 72
-    for y in range(96, 140):  # the dune under the house
-        hw = 70 - max(0, 100 - y) * 1.2
+    r = np.random.default_rng(7)
+    # the body: bowed ribs with woven reed screens between them
+    def bow(y):
+        return 50 + 6 * math.sin((y - 64) / 66.0 * math.pi)
+    for y in range(64, 130):
+        hw = bow(y)
         for x in range(int(cx - hw), int(cx + hw) + 1):
-            c.put(x, y, "limewash", 5 if (x * 3 + y) % 7 else 6)
-
-    def dome(x, y):
-        return ((x - cx) / 56.0) ** 2 + ((y - 78) / 64.0) ** 2 <= 1 and y <= 112
-
-    for y in range(14, 113):  # pale grown timber like the healer (sage boards)
+            c.put(x, y, "sage", 2 if (x + (y // 4) * 2) % 5 else 1)
+            if (y // 4 + x // 3) % 7 == 0:
+                c.put(x, y, "sage", 3)
+    nrib = 7
+    for k in range(nrib):
+        f = -1 + 2 * k / (nrib - 1)
+        for y in range(60, 131):
+            x = int(cx + f * bow(y))
+            for dx, st in ((0, 5), (1, 4), (2, 2)):
+                c.put(x + dx - 1, y, "limewash", st + (1 if dx == 0 else 0))
+            c.put(x + 2, y, "post", 1)
+    c.rect(int(cx - 55), 128, int(cx + 55), 130, "limewash", 5)  # a driftwood sill
+    c.rect(int(cx - 55), 131, int(cx + 55), 131, "post", 1)
+    # the living crown over the ribs, as the healer's
+    def crown(x, y):
+        return ((x - cx) / 58.0) ** 2 + ((y - 62) / 54.0) ** 2 <= 1 and y <= 70
+    for y in range(6, 71):
         for x in range(144):
-            if dome(x, y):
-                c.put(x, y, "sage", 4 if (x - cx) < -14 else 3 if (x - cx) < 26 else 2)
-    for k in range(-5, 6):  # curved driftwood ribs
-        f = k / 5.5
-        for t in np.linspace(0, math.pi / 2, 120):
-            x = int(cx + 56 * f * math.sin(t))
-            y = int(78 - 64 * math.cos(t))
-            for dx in (0, 1):
-                if dome(x + dx, y):
-                    c.put(x + dx, y, "limewash" if dx == 0 else "post", 6 if dx == 0 else 2)
-        for y in range(78, 113):
-            x = int(cx + 56 * f)
-            if dome(x, y):
-                c.put(x, y, "limewash", 6)
-                c.put(x + 1, y, "post", 2)
-    for y in range(14, 113):
-        for x in range(144):
-            if dome(x, y) and not (dome(x - 1, y) and dome(x + 1, y) and dome(x, y - 1)):
-                c.put(x, y, "post", 1)
-    r = np.random.default_rng(7)  # dune grass and thrift over the roof
-    for _ in range(520):
-        x, y = int(r.integers(10, 134)), int(r.integers(16, 78))
-        if dome(x, y) and ((x - cx) ** 2 / 3200.0 + (y - 30) ** 2 / 1100.0) < 1.2:
-            h = int(r.integers(3, 9))
-            for k in range(h):
-                c.put(x + int(k * 0.25 * (1 if x > cx else -1)), y - k, "meadow", 5 - (k > h - 3))
-            if r.random() < 0.18:
+            if crown(x, y):
+                s_ = 4 if (x - cx) < -14 else 3 if (x - cx) < 26 else 2
+                c.put(x, y, "meadow", s_)
+    for k in range(-6, 7):  # ribs run up through the crown, pale and lit
+        f = k / 6.5
+        for t in np.linspace(0, math.pi / 2, 100):
+            x = int(cx + 58 * f * math.sin(t))
+            y = int(62 - 54 * math.cos(t))
+            if crown(x, y) and (y + k) % 5:
+                c.put(x, y, "limewash", 5)
+    for _ in range(900):  # grass tufts and sandy blades
+        x, y = int(r.integers(10, 134)), int(r.integers(6, 70))
+        if crown(x, y):
+            h = int(r.integers(3, 8))
+            col = ("meadow", int(r.choice([5, 6]))) if r.random() < 0.7 else ("grain", int(r.choice([1, 2])))
+            for j in range(h):
+                c.put(x + int(j * 0.3 * (1 if x > cx else -1)), y - j, *col)
+            if r.random() < 0.2:  # sea thrift
                 c.put(x, y - h, "blossom", 1)
                 c.put(x + 1, y - h, "blossom", 2)
-    for sx0, sx1 in ((22, 54), (90, 122)):  # woven reed screens
-        for x in range(sx0, sx1 + 1):
-            for y in range(70, 126):
-                c.put(x, y, "grain", 1 if (x + (y // 4) * 2) % 5 else 0)
-        c.rect(sx0, 70, sx1, 71, "post", 3)
-        c.rect(sx0, 124, sx1, 125, "post", 1)
-    c.rect(56, 120, 88, 139, "limewash", 4)
-    mb.window_round(c, 38, 94, r=5)
-    arch_door(c, 72, 128, w=22, h=34, body=("limewash", 5), hi=("limewash", 6), lo=("post", 3))
-    for k in range(18):  # shells set round the door
+                c.put(x, y - h - 1, "blossom", 0)
+    for y in range(6, 71):
+        for x in range(144):
+            if crown(x, y) and not (crown(x - 1, y) and crown(x + 1, y) and crown(x, y - 1)):
+                c.put(x, y, "meadow", 1)
+    mb.window_round(c, 34, 96, r=5)
+    mb.window_round(c, 110, 96, r=5)
+    arch_door(c, 72, 130, w=22, h=34, body=("limewash", 5), hi=("limewash", 6), lo=("post", 3))
+    for k in range(18):  # shells round the door
         t = math.pi * k / 17
-        x, y = int(72 + 16 * math.cos(t)), int(94 - 20 * math.sin(t))
+        x, y = int(72 + 16 * math.cos(t)), int(96 - 20 * math.sin(t))
         c.put(x, y, "limewash", 6)
         c.put(x, y + 1, "blossom", 1 if k % 3 else 0)
-    for sx in range(52, 96, 5):
-        c.put(sx, 138, "limewash", 6)
-        c.put(sx + 1, 138, "blossom", 1)
-    c.line(104, 70, 112, 66, "post", 2)  # the odd thing: a glass float on a curved pole
-    c.line(112, 66, 116, 72, "post", 2)
-    c.rect(116, 72, 116, 80, "post", 1)
-    c.disc(116, 88, 6, "azure", 3)
-    c.disc(115, 87, 3.5, "azure", 4)
-    c.put(113, 85, "glass", 3)
-    c.ring(116, 88, 6.3, "azure", 1)
-    for gx in (6, 14, 128, 136):
+    for sx in range(50, 96, 5):
+        c.put(sx, 134, "limewash", 6)
+        c.put(sx + 1, 134, "blossom", 1)
+    c.line(116, 70, 124, 70, "post", 2)  # a pole from the crown, the glass float hanging
+    c.rect(124, 70, 124, 90, "post", 1)
+    c.disc(124, 98, 6, "azure", 3)
+    c.disc(123, 97, 3.5, "azure", 4)
+    c.put(121, 95, "glass", 3)
+    c.ring(124, 98, 6.3, "azure", 1)
+    for gx in (4, 12, 128, 136):
         for k in range(5):
             c.put(gx + (k % 2), 138 - k, "meadow", 5)
     c.outline()
@@ -353,8 +387,11 @@ def tower():
             t.put(x, eave + 3, "silver", 1)
     c = C(W, H, 47)
 
+    jit = np.random.default_rng(12).integers(-2, 3, 40)
+
     def lean(y):
-        return int(round(0.09 * (base - y) + 3.2 * math.sin((base - y) * 0.045))) - 6
+        cone = 0.28 * (top - y) if y < top else 0
+        return int(round(0.17 * (base - y) + 4 * math.sin((base - y) * 0.05) + jit[(base - y) // 6] + cone)) - 8
 
     shift_rows(t, c, lean)
     mb.window_round(c, cx + lean(100), 100, r=6)
@@ -490,10 +527,10 @@ APPROVED = [("smithy", "smithy"), ("healer", "healer"), ("library", "library"),
             ("burrow-gardener", "burrow"), ("barn", "barn")]
 
 
-def with_people(img, human, brimmer):
+def with_people(img, human, brimmer, label=""):
     """The building, then a human and a Brimmer standing on the same ground line."""
     gap = 10
-    out = Image.new("RGBA", (img.width + gap + 44, img.height), (0, 0, 0, 0))
+    out = Image.new("RGBA", (max(img.width + gap + 44, len(label) * 7 + 12), img.height), (0, 0, 0, 0))
     out.alpha_composite(img, (0, 0))
     x = img.width + gap
     out.alpha_composite(human, (x, img.height - 36))
@@ -510,7 +547,7 @@ def main():
     for name, fp, fn in BUILDINGS:
         img = mb.rgba(fn().a)
         img.save(os.path.join(OUT, name.lower().replace("'", "").replace(" ", "-") + ".png"))
-        imgs.append((f"{name} {fp}", with_people(img, human, brimmer)))
+        imgs.append((f"{name} {fp}", with_people(img, human, brimmer, f"{name} {fp}")))
     appr = []
     for i, (f, lab) in enumerate(APPROVED):
         img = mb.rgba(px.read_indexed(os.path.join(OBJ, f + ".png")))
