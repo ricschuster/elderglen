@@ -194,6 +194,15 @@ edge, so it stands just left of the picture (D3 placement decides).
 **Owner's look (2026-12-19): approved**, summer and winter (the winter rows drawn on the
 `home-winter` palette, where the snow is white), the weak spots above agreed as known.
 
+## O2 weak spots fix (2026-12-19)
+
+Hand edits on the PNGs (seeds stay frozen), summer and winter alike. Mine mouth: the flank slabs
+now differ in width (7 to 14 px) and height (joints moved), left and right unmirrored; the apron
+has a straight track leaving the portal (rails splay, K4 light edge and K1 dark edge, sleepers
+widen and thicken downward) in place of the sideways staircase. Forge hut: the tier B boulder
+seams are offset from the tier A seams (brick bond), three tier A seams are broken, and short
+joins split the wide stones. The ore crate and everything else stay as approved.
+
 Next: O3, the fisher's hut and the farmstead (the Brimmer pair), the same way: seed, shape pass,
 independent review, hand draw round, owner's look.
 
