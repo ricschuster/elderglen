@@ -200,3 +200,44 @@ beside the person and the pets. Review image: `art-source/build/review/a2-coop-r
   feather marks on the chicken wing and duck back, fur marks on the rabbit haunch, the items in
   finding 7. Cell size, layout, coat ramp and outline rule unchanged; `px lint` outline counts
   are informational as before (feet, beaks, white marks on transparency).
+
+## Built: A2d coop hand marks (2026-12-19)
+
+Hand marks round on the six coop sheets, with the shape fixes left from A2c done first, all with
+`px` (placed pixel by pixel, no generated noise). Review image:
+`art-source/build/review/a2-coop-marks.png`. Cell size, layout, coat ramp, fixed part colours,
+feet on the bottom row and the outline rule unchanged; `px lint` passes on all six (outline counts
+informational, close to A2c's).
+
+- **Shape fixes:**
+  - Chicken back view: the shield shaped tail block is gone. The tail now rises in feathers on
+    the right of the back with a rib down its middle, the head and comb show over the left
+    shoulder (the hen glances aside), and the folded wings show as curved lines on both sides.
+  - Duck back view: a rounded top under the green head and white ring, folded wings as panels on
+    both sides, a lit back between them and a small green tail curl over a dark tail point. An
+    earlier V of wing lines read as a face and was dropped.
+  - Duck graze: front view is the raised rump with the head lowered under it, the bill on the
+    ground; frame 1 tips the tail up and wags it, the ring hides and the bill presses in. Side
+    view tilts the body from a raised tail down to the head, the bill on the ground, frame 1
+    steeper with the head lower. The duckling side graze got the same tilt and a head set off by
+    an outline.
+  - Rabbit side hop frame 1 (the stretch): redrawn with a full body (5 rows deep), one clean ear
+    laid back, the hind legs stretched back and the forelegs reaching forward.
+  - Young graze down (chick, duckling): a rounded back hump with the lowered head in front of it,
+    the beak or bill on the ground and the feet either side, so no stem under a cap.
+- **Marks placed, kept the same frame to frame (walk frames 1 and 3 carry them 1 px up):**
+  the lit steps on the top left of every body (`wool` 4, one `wool` 5 pixel on the head and back of
+  the chicken, duck, chick and duckling), a `wool` 2 shade on the lower right, the chicken wing
+  lit along its top with feather splits along the primaries, the duck wing lit top left with
+  feather splits, rabbit and kit haunch lights with one fur stroke each, cheek lights on the
+  rabbit and kit fronts, the chest light under the chicken wattle and the duck's chest. Closed
+  sleep eyes are now a 2 px dark dash on all six (chick and duckling were `wool` 1, the duck and
+  rabbit had none showing). The scuts were already white and stay.
+- **Weak spots for the owner's look:**
+  - The chicken back is a three-quarter glance, not a straight back; if it should be square on,
+    it needs another try (every square-on draft here read as a shield or a heart).
+  - On the white chicken the marks are faint (the light ramp compresses); they show on brown.
+  - The duck back tail curl is two pixels and reads as a dot at 1x.
+  - The young sleep frames (duckling especially) are still small and plain; the kit graze down
+    is the A2c drawing with only a light added.
+  - Duck and duckling graze down still sit a head under a dome; it reads at 1x, less so at 8x.
