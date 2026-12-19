@@ -220,6 +220,12 @@ independent review, hand draw round, owner's look.
 - Water: a calm band with ripple strokes, stilts with a ring and reflection, three tall reed clumps. Jetty: plank deck with board ends, two piles, a woven wicker trap (the left trap redrawn the same). Net: diamond mesh with sag; windows two rows taller; a blue hat with a gold band on the peg. Winter follows (needle turf, snow, no specks).
 - Left: the jetty is still only 18 px long (the canvas ends at the right edge), the dome right half is darker than the lit left, and the stair and shut door overlay are as seeded.
 
+### Review and hand draw round (2026-12-19)
+
+- Kept by the reviewer: the plank frontage on stilts, the red round door and its overlays (shut, ajar with the blue hat), the roof tiles, the net, the stilts and reeds, the props art, the winter palette (needle turf, snow tones match the approved winters).
+- Fixed by hand, summer and winter alike: the turf dome smoothed (single-pixel speckle merged into larger clumps) and its right half lifted one step in organic patches, so it no longer reads darker than the left; the goods windows calmed (no linen bars, net checker or bottle glints, glass plain behind three bottles and the crates).
+- Left: the jetty is still short (canvas edge, 144 px wide), the winter dome is flat in value, the rod rack prop is a muddle of browns at 1x, the line coil was not found as a separate form (net and coil share the left corner).
+
 ## O3 seed: forest farmstead (2026-12-19)
 
 Owner 2026-12-19: the round home door is the shop door; the map door moves to it; the byre is always open, scenery.
